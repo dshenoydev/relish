@@ -1,0 +1,4601 @@
+{
+ "pathways": [
+  {
+   "id": "glycolysis",
+   "name": "Glycolysis",
+   "category": "energy",
+   "oneLiner": "Splitting glucose in two, in the cytosol, for quick ATP without needing oxygen.",
+   "what": "Every cell splits glucose into two pyruvates in its cytosol, netting two ATP and two NADH. With oxygen, the pyruvate goes on to the mitochondria. Without oxygen, or in a red cell that has no mitochondria at all, pyruvate becomes lactate so NAD+ can be handed back and the splitting can continue.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol"
+   ],
+   "cells": [
+    "red-blood-cell",
+    "skeletal-muscle-fiber",
+    "neuron"
+   ],
+   "flux": "Red cells run on glycolysis alone, and about 200 billion new ones enter the blood every day, roughly two million a second (van Wijk 2005; Muckenthaler 2017).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Glucose → glucose-6-phosphate",
+     "enzyme": "Hexokinase",
+     "cofactors": [
+      "magnesium"
+     ],
+     "note": "Traps glucose inside the cell. Cellular ATP exists mainly as its magnesium complex, MgATP (LPI)."
+    },
+    {
+     "n": 2,
+     "reaction": "Fructose-6-phosphate → fructose-1,6-bisphosphate",
+     "enzyme": "Phosphofructokinase-1",
+     "cofactors": [
+      "magnesium"
+     ],
+     "note": "The committed, physiologically irreversible step."
+    },
+    {
+     "n": 3,
+     "reaction": "Fructose-1,6-bisphosphate → two triose phosphates",
+     "enzyme": "Aldolase",
+     "note": "The six-carbon sugar is cut into two three-carbon halves."
+    },
+    {
+     "n": 4,
+     "reaction": "Glyceraldehyde-3-phosphate → 1,3-bisphosphoglycerate",
+     "enzyme": "Glyceraldehyde-3-phosphate dehydrogenase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "NAD+ from niacin accepts electrons here; two NADH per glucose."
+    },
+    {
+     "n": 5,
+     "reaction": "1,3-Bisphosphoglycerate → 3-phosphoglycerate",
+     "enzyme": "Phosphoglycerate kinase",
+     "cofactors": [
+      "magnesium"
+     ],
+     "note": "First ATP made."
+    },
+    {
+     "n": 6,
+     "reaction": "Phosphoenolpyruvate → pyruvate",
+     "enzyme": "Pyruvate kinase",
+     "cofactors": [
+      "magnesium"
+     ],
+     "note": "Second ATP made; physiologically irreversible."
+    },
+    {
+     "n": 7,
+     "reaction": "Pyruvate → lactate",
+     "enzyme": "Lactate dehydrogenase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Regenerates NAD+ when oxygen is short or mitochondria are absent."
+    }
+   ],
+   "nutrients": [
+    "magnesium",
+    "niacin"
+   ],
+   "whenBlocked": "If NAD+ runs short, glyceraldehyde-3-phosphate dehydrogenase stalls and the flow stops. Red cells have no other way to make ATP, so inherited defects in glycolytic enzymes shorten their lives and cause haemolytic anaemia (van Wijk 2005).",
+   "links": [
+    {
+     "label": "Reactome: Glycolysis",
+     "url": "https://reactome.org/content/detail/R-HSA-70171"
+    },
+    {
+     "label": "KEGG: Glycolysis / Gluconeogenesis (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00010"
+    }
+   ],
+   "refs": [
+    "rx-glycolysis",
+    "rx-pyruvate",
+    "vanwijk-2005",
+    "muckenthaler-2017",
+    "up-pfkm",
+    "up-pgk1",
+    "up-pkm",
+    "lpi-magnesium"
+   ]
+  },
+  {
+   "id": "pentose-phosphate",
+   "name": "Pentose phosphate pathway",
+   "category": "defence",
+   "oneLiner": "A side road off glycolysis that makes NADPH for defence and ribose for DNA.",
+   "what": "Some glucose-6-phosphate is diverted here. The oxidative branch makes NADPH, which keeps glutathione in its reduced, protective form and feeds fat and steroid synthesis. The non-oxidative branch, run by thiamin-dependent transketolase, reshuffles sugars to supply ribose for nucleotides or return carbon to glycolysis.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol"
+   ],
+   "cells": [
+    "red-blood-cell",
+    "hepatocyte"
+   ],
+   "flux": "It supplies a substantial fraction of the cytoplasm's NADPH (Reactome). What is counted is failure: G6PD deficiency, the commonest human enzyme defect, affects more than 400 million people (Cappellini 2008).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Glucose-6-phosphate → 6-phosphoglucono-δ-lactone",
+     "enzyme": "Glucose-6-phosphate dehydrogenase (G6PD)",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Rate-setting step; makes the first NADPH."
+    },
+    {
+     "n": 2,
+     "reaction": "6-Phosphoglucono-δ-lactone → 6-phosphogluconate",
+     "enzyme": "6-Phosphogluconolactonase",
+     "note": "Opens the lactone ring."
+    },
+    {
+     "n": 3,
+     "reaction": "6-Phosphogluconate → ribulose-5-phosphate + CO2",
+     "enzyme": "6-Phosphogluconate dehydrogenase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Second NADPH."
+    },
+    {
+     "n": 4,
+     "reaction": "Ribulose-5-phosphate → ribose-5-phosphate",
+     "enzyme": "Ribose-5-phosphate isomerase",
+     "note": "Ribose for RNA, DNA and coenzymes."
+    },
+    {
+     "n": 5,
+     "reaction": "Ribulose-5-phosphate → xylulose-5-phosphate",
+     "enzyme": "Ribulose-5-phosphate epimerase",
+     "note": "Prepares the two-carbon donor."
+    },
+    {
+     "n": 6,
+     "reaction": "Xylulose-5-P + ribose-5-P → sedoheptulose-7-P + glyceraldehyde-3-P",
+     "enzyme": "Transketolase",
+     "cofactors": [
+      "thiamin",
+      "magnesium"
+     ],
+     "note": "Thiamin as thiamin diphosphate moves a two-carbon unit."
+    },
+    {
+     "n": 7,
+     "reaction": "Sedoheptulose-7-P + glyceraldehyde-3-P → erythrose-4-P + fructose-6-P",
+     "enzyme": "Transaldolase",
+     "note": "Moves a three-carbon unit."
+    },
+    {
+     "n": 8,
+     "reaction": "Xylulose-5-P + erythrose-4-P → glyceraldehyde-3-P + fructose-6-P",
+     "enzyme": "Transketolase",
+     "cofactors": [
+      "thiamin",
+      "magnesium"
+     ],
+     "note": "Carbon returns to glycolysis."
+    }
+   ],
+   "nutrients": [
+    "niacin",
+    "thiamin",
+    "magnesium"
+   ],
+   "whenBlocked": "With faulty G6PD, red cells cannot keep glutathione reduced. Oxidants from fava beans, infections or drugs such as primaquine then damage them, and they burst: acute haemolytic anaemia (Mak and Shah; Cappellini 2008). Thiamin shortage lowers transketolase early, which is why red-cell transketolase is a classic thiamin test (LPI).",
+   "links": [
+    {
+     "label": "Reactome: Pentose phosphate pathway",
+     "url": "https://reactome.org/content/detail/R-HSA-71336"
+    },
+    {
+     "label": "KEGG: Pentose phosphate pathway (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00030"
+    }
+   ],
+   "refs": [
+    "rx-ppp",
+    "cappellini-2008",
+    "mak-g6pd",
+    "up-tkt",
+    "lpi-thiamin"
+   ]
+  },
+  {
+   "id": "pyruvate-dehydrogenase",
+   "name": "Pyruvate dehydrogenase complex",
+   "category": "energy",
+   "oneLiner": "The gate where sugar's carbon enters the mitochondria; five B-vitamin-derived cofactors work in one machine.",
+   "what": "Pyruvate from glycolysis enters the mitochondrion and is cut to acetyl-CoA, losing one carbon as CO2. The complex needs thiamin, lipoic acid, coenzyme A from pantothenic acid, FAD from riboflavin and NAD+ from niacin. Acetyl-CoA then feeds the citric acid cycle, fat synthesis or ketones, depending on tissue and state.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol",
+    "mitochondria"
+   ],
+   "cells": [
+    "neuron",
+    "cardiomyocyte",
+    "skeletal-muscle-fiber",
+    "hepatocyte"
+   ],
+   "flux": "Glycolysis alone yields 2 ATP per glucose; passing pyruvate through this gate opens the way to a theoretical 32 in total (Reactome).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Pyruvate (cytosol) → pyruvate (mitochondrial matrix)",
+     "enzyme": "Mitochondrial pyruvate carrier",
+     "note": "Pyruvate crosses the inner membrane."
+    },
+    {
+     "n": 2,
+     "reaction": "Pyruvate + TPP → hydroxyethyl-TPP + CO2",
+     "enzyme": "E1, pyruvate dehydrogenase (PDHA1)",
+     "cofactors": [
+      "thiamin",
+      "magnesium"
+     ],
+     "note": "The decarboxylation; thiamin diphosphate holds the two-carbon fragment."
+    },
+    {
+     "n": 3,
+     "reaction": "Hydroxyethyl group → acetyl-lipoamide → acetyl-CoA",
+     "enzyme": "E2, dihydrolipoyl transacetylase (DLAT)",
+     "cofactors": [
+      "alpha-lipoic-acid",
+      "pantothenic-acid"
+     ],
+     "note": "A lipoyl arm swings the acetyl group to coenzyme A."
+    },
+    {
+     "n": 4,
+     "reaction": "Reduced lipoamide → oxidised lipoamide; NAD+ → NADH",
+     "enzyme": "E3, dihydrolipoyl dehydrogenase (DLD)",
+     "cofactors": [
+      "riboflavin",
+      "niacin"
+     ],
+     "note": "FAD resets the lipoyl arm and passes electrons to NAD+."
+    },
+    {
+     "n": 5,
+     "reaction": "Pyruvate → lactate when the gate is shut",
+     "enzyme": "Lactate dehydrogenase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Overflow route in low oxygen or when the complex fails."
+    }
+   ],
+   "nutrients": [
+    "thiamin",
+    "alpha-lipoic-acid",
+    "pantothenic-acid",
+    "riboflavin",
+    "niacin",
+    "magnesium"
+   ],
+   "whenBlocked": "Without thiamin, pyruvate cannot become acetyl-CoA. Pyruvate backs up and spills into lactate, giving lactic acidosis. Nerves, brain and heart suffer, as in beriberi and Wernicke's encephalopathy (LPI thiamin).",
+   "links": [
+    {
+     "label": "Reactome: Pyruvate metabolism",
+     "url": "https://reactome.org/content/detail/R-HSA-70268"
+    }
+   ],
+   "refs": [
+    "rx-pyruvate",
+    "rx-etc",
+    "up-pdha1",
+    "up-dlat",
+    "up-dld",
+    "lpi-thiamin",
+    "lpi-pantothenic",
+    "lpi-riboflavin"
+   ]
+  },
+  {
+   "id": "tca-cycle",
+   "name": "Citric acid (Krebs) cycle",
+   "category": "energy",
+   "oneLiner": "A turning wheel inside mitochondria that strips electrons from acetyl groups for the respiratory chain.",
+   "what": "Acetyl-CoA from sugar, fat, ketones and amino acids joins oxaloacetate to make citrate. Eight steps later oxaloacetate is back, two carbons have left as CO2, and the electrons are loaded onto three NADH and one FADH2. The cycle also lends intermediates for heme, amino acids and glucose.",
+   "shape": "cycle",
+   "compartments": [
+    "mitochondria"
+   ],
+   "cells": [
+    "cardiomyocyte",
+    "hepatocyte",
+    "neuron",
+    "skeletal-muscle-fiber",
+    "proximal-tubule-cell"
+   ],
+   "flux": "Each turn yields 3 NADH, 1 FADH2 and 1 GTP or ATP (Reactome). Downstream, adults regenerate roughly their own body weight in ATP each day (Törnroth-Horsefield 2008).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Acetyl-CoA + oxaloacetate → citrate",
+     "enzyme": "Citrate synthase",
+     "cofactors": [
+      "pantothenic-acid"
+     ],
+     "note": "Coenzyme A is released to be reused."
+    },
+    {
+     "n": 2,
+     "reaction": "Citrate → isocitrate",
+     "enzyme": "Aconitase",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "An iron-sulphur cluster does the chemistry."
+    },
+    {
+     "n": 3,
+     "reaction": "Isocitrate → α-ketoglutarate + CO2",
+     "enzyme": "Isocitrate dehydrogenase (NAD)",
+     "cofactors": [
+      "niacin",
+      "magnesium",
+      "manganese"
+     ],
+     "note": "First NADH and first CO2."
+    },
+    {
+     "n": 4,
+     "reaction": "α-Ketoglutarate → succinyl-CoA + CO2",
+     "enzyme": "α-Ketoglutarate dehydrogenase complex",
+     "cofactors": [
+      "thiamin",
+      "alpha-lipoic-acid",
+      "pantothenic-acid",
+      "riboflavin",
+      "niacin",
+      "magnesium"
+     ],
+     "note": "Built like pyruvate dehydrogenase; the second thiamin gate."
+    },
+    {
+     "n": 5,
+     "reaction": "Succinyl-CoA → succinate",
+     "enzyme": "Succinyl-CoA synthetase",
+     "note": "Makes GTP or ATP directly. Succinyl-CoA also seeds heme."
+    },
+    {
+     "n": 6,
+     "reaction": "Succinate → fumarate",
+     "enzyme": "Succinate dehydrogenase (complex II)",
+     "cofactors": [
+      "riboflavin",
+      "iron"
+     ],
+     "note": "FAD takes the electrons straight into the respiratory chain."
+    },
+    {
+     "n": 7,
+     "reaction": "Fumarate → malate",
+     "enzyme": "Fumarase",
+     "note": "Adds water."
+    },
+    {
+     "n": 8,
+     "reaction": "Malate → oxaloacetate",
+     "enzyme": "Malate dehydrogenase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Third NADH; the wheel is ready to turn again."
+    }
+   ],
+   "nutrients": [
+    "pantothenic-acid",
+    "iron",
+    "niacin",
+    "magnesium",
+    "manganese",
+    "thiamin",
+    "alpha-lipoic-acid",
+    "riboflavin"
+   ],
+   "whenBlocked": "Thiamin shortage slows α-ketoglutarate dehydrogenase as well as pyruvate dehydrogenase, so less fuel reaches the cycle and pyruvate and lactate accumulate (LPI thiamin). FAD from riboflavin and iron-sulphur clusters are built into succinate dehydrogenase and aconitase (UniProt).",
+   "links": [
+    {
+     "label": "Reactome: Citric acid cycle",
+     "url": "https://reactome.org/content/detail/R-HSA-71403"
+    },
+    {
+     "label": "KEGG: Citrate cycle (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00020"
+    }
+   ],
+   "refs": [
+    "rx-tca",
+    "tornroth-2008",
+    "up-aco2",
+    "up-idh3a",
+    "up-ogdh",
+    "up-sdha",
+    "lpi-thiamin",
+    "lpi-riboflavin"
+   ]
+  },
+  {
+   "id": "oxidative-phosphorylation",
+   "name": "Electron transport and oxidative phosphorylation",
+   "category": "energy",
+   "oneLiner": "Electrons fall to oxygen through iron and copper centres; the energy spins ATP synthase.",
+   "what": "NADH and FADH2 hand electrons to four complexes in the inner mitochondrial membrane. As electrons pass flavins, iron-sulphur clusters, coenzyme Q, heme cytochromes and copper, protons are pumped out. They flow back through ATP synthase, which makes ATP from ADP and phosphate. Oxygen, the last acceptor, becomes water.",
+   "shape": "linear",
+   "compartments": [
+    "mitochondria"
+   ],
+   "cells": [
+    "cardiomyocyte",
+    "skeletal-muscle-fiber",
+    "neuron",
+    "hepatocyte",
+    "proximal-tubule-cell"
+   ],
+   "flux": "Adults turn over roughly their own body weight in ATP each day (Törnroth-Horsefield 2008). Each NADH is worth about 2.5 ATP, each FADH2 about 1.5 (Reactome).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "NADH → complex I → coenzyme Q",
+     "enzyme": "NADH:ubiquinone oxidoreductase (complex I)",
+     "cofactors": [
+      "niacin",
+      "riboflavin",
+      "iron"
+     ],
+     "note": "FMN takes electrons from NADH and iron-sulphur clusters relay them; protons pumped."
+    },
+    {
+     "n": 2,
+     "reaction": "Succinate / FADH2 → complex II → coenzyme Q",
+     "enzyme": "Succinate dehydrogenase (complex II)",
+     "cofactors": [
+      "riboflavin",
+      "iron"
+     ],
+     "note": "Entry point that bypasses complex I."
+    },
+    {
+     "n": 3,
+     "reaction": "Coenzyme Q shuttles electrons to complex III",
+     "enzyme": "Ubiquinone (coenzyme Q10)",
+     "cofactors": [
+      "coenzyme-q10"
+     ],
+     "note": "A mobile carrier within the inner membrane."
+    },
+    {
+     "n": 4,
+     "reaction": "Complex III → cytochrome c",
+     "enzyme": "Cytochrome bc1 complex (complex III)",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Heme cytochromes and the Rieske [2Fe-2S] centre; more protons pumped."
+    },
+    {
+     "n": 5,
+     "reaction": "Cytochrome c → complex IV",
+     "enzyme": "Cytochrome c",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "A small heme protein carrying one electron at a time."
+    },
+    {
+     "n": 6,
+     "reaction": "4 e− + O2 + 4 H+ → 2 H2O",
+     "enzyme": "Cytochrome c oxidase (complex IV)",
+     "cofactors": [
+      "copper",
+      "iron"
+     ],
+     "note": "Copper A and B centres and two heme a groups hand electrons to oxygen."
+    },
+    {
+     "n": 7,
+     "reaction": "ADP + phosphate → ATP",
+     "enzyme": "ATP synthase (complex V)",
+     "cofactors": [
+      "magnesium",
+      "phosphorus"
+     ],
+     "note": "Proton flow drives the rotor; the catalytic β subunit binds magnesium."
+    },
+    {
+     "n": 8,
+     "reaction": "ATP (matrix) ⇄ ADP (cytosol)",
+     "enzyme": "ADP/ATP translocase",
+     "note": "Exports new ATP, brings ADP back."
+    }
+   ],
+   "nutrients": [
+    "niacin",
+    "riboflavin",
+    "iron",
+    "copper",
+    "coenzyme-q10",
+    "magnesium",
+    "phosphorus"
+   ],
+   "whenBlocked": "Block the chain anywhere and oxygen use and ATP output fall together; cyanide and carbon monoxide do this chemically (Reactome). Nutritionally, cytochrome c oxidase needs copper (LPI copper), and the chain relies on iron in six heme proteins and six iron-sulphur centres (IOM iron).",
+   "links": [
+    {
+     "label": "Reactome: Respiratory electron transport",
+     "url": "https://reactome.org/content/detail/R-HSA-611105"
+    },
+    {
+     "label": "KEGG: Oxidative phosphorylation (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00190"
+    }
+   ],
+   "refs": [
+    "rx-etc",
+    "tornroth-2008",
+    "up-ndufs1",
+    "up-sdha",
+    "up-mtco2",
+    "lpi-copper",
+    "lpi-magnesium",
+    "iom-iron",
+    "up-ndufv1",
+    "up-uqcrfs1",
+    "up-mtco1",
+    "up-atp5f1b"
+   ]
+  },
+  {
+   "id": "beta-oxidation",
+   "name": "Fatty acid β-oxidation",
+   "category": "energy",
+   "oneLiner": "Fat is carried into mitochondria on carnitine and snipped two carbons at a time.",
+   "what": "Between meals and during long effort, fatty acids released from fat tissue are activated with coenzyme A, carried across the mitochondrial membrane on carnitine, then shortened by two carbons per turn. Each turn yields one acetyl-CoA, one NADH and one FADH2. Heart, muscle and kidney lean on this fuel; the liver turns the surplus acetyl-CoA into ketones.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol",
+    "mitochondria"
+   ],
+   "cells": [
+    "cardiomyocyte",
+    "skeletal-muscle-fiber",
+    "hepatocyte",
+    "proximal-tubule-cell"
+   ],
+   "flux": "The heart's constant energy demand is met primarily by β-oxidation of long-chain fatty acids (Lopaschuk 2010). Each turn of the spiral gives 1 NADH, 1 FADH2 and 1 acetyl-CoA (Reactome).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Fatty acid + CoA + ATP → fatty acyl-CoA",
+     "enzyme": "Acyl-CoA synthetase",
+     "cofactors": [
+      "pantothenic-acid"
+     ],
+     "note": "Activation: the fat is tagged with coenzyme A."
+    },
+    {
+     "n": 2,
+     "reaction": "Acyl-CoA + carnitine → acylcarnitine",
+     "enzyme": "Carnitine palmitoyltransferase 1 (CPT1)",
+     "cofactors": [
+      "carnitine"
+     ],
+     "note": "The controlled entry point for long-chain fat."
+    },
+    {
+     "n": 3,
+     "reaction": "Acylcarnitine crosses the inner membrane → acyl-CoA",
+     "enzyme": "Carnitine–acylcarnitine translocase; CPT2",
+     "cofactors": [
+      "carnitine",
+      "pantothenic-acid"
+     ],
+     "note": "Carnitine is swapped back for coenzyme A in the matrix."
+    },
+    {
+     "n": 4,
+     "reaction": "Acyl-CoA → trans-Δ2-enoyl-CoA",
+     "enzyme": "Acyl-CoA dehydrogenases (e.g. MCAD)",
+     "cofactors": [
+      "riboflavin"
+     ],
+     "note": "FAD takes the first pair of electrons."
+    },
+    {
+     "n": 5,
+     "reaction": "Enoyl-CoA → 3-hydroxyacyl-CoA",
+     "enzyme": "Enoyl-CoA hydratase",
+     "note": "Adds water across the double bond."
+    },
+    {
+     "n": 6,
+     "reaction": "3-Hydroxyacyl-CoA → 3-ketoacyl-CoA",
+     "enzyme": "3-Hydroxyacyl-CoA dehydrogenase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "NAD+ takes the second pair of electrons."
+    },
+    {
+     "n": 7,
+     "reaction": "3-Ketoacyl-CoA + CoA → acetyl-CoA + shorter acyl-CoA",
+     "enzyme": "Thiolase",
+     "cofactors": [
+      "pantothenic-acid"
+     ],
+     "note": "Releases two carbons; the shorter chain goes round again."
+    },
+    {
+     "n": 8,
+     "reaction": "Propionyl-CoA → methylmalonyl-CoA → succinyl-CoA",
+     "enzyme": "Propionyl-CoA carboxylase; methylmalonyl-CoA mutase",
+     "cofactors": [
+      "biotin",
+      "vitamin-b12"
+     ],
+     "note": "Finishing odd-chain fats: a biotin carboxylase, then a B12 enzyme."
+    }
+   ],
+   "nutrients": [
+    "carnitine",
+    "pantothenic-acid",
+    "riboflavin",
+    "niacin",
+    "biotin",
+    "vitamin-b12"
+   ],
+   "whenBlocked": "If fat cannot enter mitochondria or its first oxidation stalls, heart, muscle and kidney lose a large share of their between-meal fuel (Talley; Lopaschuk 2010), and the liver has less acetyl-CoA for ketones. Short of B12, methylmalonyl-CoA cannot become succinyl-CoA (IOM B12).",
+   "links": [
+    {
+     "label": "Reactome: Mitochondrial fatty acid beta-oxidation",
+     "url": "https://reactome.org/content/detail/R-HSA-77289"
+    },
+    {
+     "label": "KEGG: Fatty acid degradation (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00071"
+    }
+   ],
+   "refs": [
+    "rx-fao",
+    "rx-carnitine",
+    "rx-ketone",
+    "lopaschuk-2010",
+    "talley-fao",
+    "up-acadm",
+    "up-pcca",
+    "up-mmut",
+    "iom-b12",
+    "lpi-pantothenic"
+   ]
+  },
+  {
+   "id": "gluconeogenesis",
+   "name": "Gluconeogenesis",
+   "category": "energy",
+   "oneLiner": "Liver and kidney build new glucose from lactate, amino acids and glycerol when food runs out.",
+   "what": "The brain and red cells need glucose even during a fast. Liver and kidney rebuild it from lactate, alanine and other amino acids, and glycerol. Most steps are glycolysis in reverse, but four one-way steps need their own enzymes; the first is a biotin carboxylase. Only these two organs can release the finished glucose into blood.",
+   "shape": "linear",
+   "compartments": [
+    "mitochondria",
+    "cytosol"
+   ],
+   "cells": [
+    "hepatocyte",
+    "proximal-tubule-cell"
+   ],
+   "flux": "After an overnight fast gluconeogenesis supplies about half of the glucose entering blood; after 42 hours, almost all (Landau 1996). An NMR study found 64% in the first 22 hours, rising to 96% late in a 68-hour fast (Rothman 1991).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Lactate → pyruvate",
+     "enzyme": "Lactate dehydrogenase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Lactate from muscle and red cells returns to the liver: the Cori cycle."
+    },
+    {
+     "n": 2,
+     "reaction": "Pyruvate + CO2 + ATP → oxaloacetate",
+     "enzyme": "Pyruvate carboxylase",
+     "cofactors": [
+      "biotin",
+      "manganese"
+     ],
+     "note": "The biotin gate, inside mitochondria."
+    },
+    {
+     "n": 3,
+     "reaction": "Oxaloacetate → malate → oxaloacetate (cytosol)",
+     "enzyme": "Malate dehydrogenases",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "A shuttle that also carries reducing power out."
+    },
+    {
+     "n": 4,
+     "reaction": "Oxaloacetate + GTP → phosphoenolpyruvate",
+     "enzyme": "Phosphoenolpyruvate carboxykinase",
+     "cofactors": [
+      "manganese"
+     ],
+     "note": "Second bypass step; hormonally regulated."
+    },
+    {
+     "n": 5,
+     "reaction": "Phosphoenolpyruvate → fructose-1,6-bisphosphate",
+     "enzyme": "Reversible glycolytic enzymes",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Uses NADH at the glyceraldehyde-3-phosphate step."
+    },
+    {
+     "n": 6,
+     "reaction": "Fructose-1,6-bisphosphate → fructose-6-phosphate",
+     "enzyme": "Fructose-1,6-bisphosphatase",
+     "cofactors": [
+      "magnesium"
+     ],
+     "note": "Third bypass."
+    },
+    {
+     "n": 7,
+     "reaction": "Glucose-6-phosphate → glucose",
+     "enzyme": "Glucose-6-phosphatase",
+     "note": "Final bypass; only liver and kidney release free glucose."
+    }
+   ],
+   "nutrients": [
+    "biotin",
+    "manganese",
+    "magnesium",
+    "niacin"
+   ],
+   "whenBlocked": "Every biotin carboxylase depends on dietary biotin. In volunteers fed raw egg white, whose avidin binds biotin, urine showed within two weeks that a biotin carboxylase had slowed (IOM biotin). Pyruvate carboxylase is the entry gate here, and manganese sits in it and in PEPCK (LPI manganese).",
+   "links": [
+    {
+     "label": "Reactome: Gluconeogenesis",
+     "url": "https://reactome.org/content/detail/R-HSA-70263"
+    },
+    {
+     "label": "KEGG: Glycolysis / Gluconeogenesis (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00010"
+    }
+   ],
+   "refs": [
+    "rx-gng",
+    "rx-pyruvate",
+    "landau-1996",
+    "rothman-1991",
+    "up-pc",
+    "up-pck1",
+    "up-fbp1",
+    "iom-biotin",
+    "lpi-biotin",
+    "lpi-manganese"
+   ]
+  },
+  {
+   "id": "glycogen",
+   "name": "Glycogen synthesis and breakdown",
+   "category": "energy",
+   "oneLiner": "Glucose stored as branched chains in liver and muscle, released by a vitamin B6 enzyme.",
+   "what": "After a meal, liver and muscle string glucose into glycogen, a branched polymer primed on the protein glycogenin. Between meals, glycogen phosphorylase, which carries vitamin B6 as PLP, clips glucose back off. Liver glycogen feeds the blood; muscle glycogen is kept for the muscle's own work.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol",
+    "lysosome"
+   ],
+   "cells": [
+    "hepatocyte",
+    "skeletal-muscle-fiber"
+   ],
+   "flux": "After an overnight fast gluconeogenesis supplies about half of the glucose entering blood, leaving roughly half to liver glycogen; by 42 hours gluconeogenesis supplies almost all of it (Landau 1996).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Glucose-6-phosphate → glucose-1-phosphate",
+     "enzyme": "Phosphoglucomutase",
+     "note": "Shared with other pathways."
+    },
+    {
+     "n": 2,
+     "reaction": "Glucose-1-phosphate + UTP → UDP-glucose",
+     "enzyme": "UDP-glucose pyrophosphorylase",
+     "note": "Activates each glucose for building."
+    },
+    {
+     "n": 3,
+     "reaction": "UDP-glucose → primer chain on glycogenin",
+     "enzyme": "Glycogenin",
+     "note": "The protein glucosylates itself to start a particle."
+    },
+    {
+     "n": 4,
+     "reaction": "Chain extension by α-1,4 links",
+     "enzyme": "Glycogen synthase",
+     "note": "Liver and muscle use separate isozymes, regulated independently."
+    },
+    {
+     "n": 5,
+     "reaction": "Branches added by α-1,6 links",
+     "enzyme": "Glycogen branching enzyme",
+     "note": "Branches make many ends for fast release."
+    },
+    {
+     "n": 6,
+     "reaction": "Glycogen + phosphate → glucose-1-phosphate",
+     "enzyme": "Glycogen phosphorylase",
+     "cofactors": [
+      "vitamin-b6",
+      "phosphorus"
+     ],
+     "note": "PLP-dependent; the release step."
+    },
+    {
+     "n": 7,
+     "reaction": "Branch points removed; one free glucose per branch",
+     "enzyme": "Debranching enzyme",
+     "note": "Clears the last residues of each branch."
+    },
+    {
+     "n": 8,
+     "reaction": "Glycogen → glucose in lysosomes",
+     "enzyme": "Acid α-glucosidase",
+     "note": "A minor lysosomal route."
+    }
+   ],
+   "nutrients": [
+    "vitamin-b6",
+    "phosphorus"
+   ],
+   "whenBlocked": "Much of our vitamin B6 sits in muscle, bound to glycogen phosphorylase (LPI B6). An inherited loss of muscle phosphorylase, McArdle disease, shows what a stalled release step does: at the start of effort muscle cannot reach its own glucose, bringing fatigue and cramps (Adeva-Andany 2016).",
+   "links": [
+    {
+     "label": "Reactome: Glycogen breakdown",
+     "url": "https://reactome.org/content/detail/R-HSA-70221"
+    },
+    {
+     "label": "Reactome: Glycogen synthesis",
+     "url": "https://reactome.org/content/detail/R-HSA-3322077"
+    }
+   ],
+   "refs": [
+    "rx-glycogen-syn",
+    "rx-glycogen-brk",
+    "landau-1996",
+    "up-pygl",
+    "lpi-b6",
+    "adeva-2016"
+   ]
+  },
+  {
+   "id": "ketogenesis",
+   "name": "Ketogenesis",
+   "category": "energy",
+   "oneLiner": "In a long fast, the liver turns fat into ketones that the brain can burn.",
+   "what": "When carbohydrate is scarce, liver mitochondria get more acetyl-CoA from β-oxidation than they can burn. They join it into acetoacetate and β-hydroxybutyrate and export them. Heart and muscle take these ketones as fuel, sparing glucose for the brain, and in prolonged starvation the brain switches to them too.",
+   "shape": "linear",
+   "compartments": [
+    "mitochondria"
+   ],
+   "cells": [
+    "hepatocyte",
+    "neuron",
+    "cardiomyocyte",
+    "skeletal-muscle-fiber"
+   ],
+   "flux": "In people fasting for five to six weeks, β-hydroxybutyrate and acetoacetate replaced glucose as the brain's main fuel (Owen 1967). In the fed state production is low (Reactome).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "2 Acetyl-CoA → acetoacetyl-CoA",
+     "enzyme": "Acetyl-CoA acetyltransferase (thiolase)",
+     "cofactors": [
+      "pantothenic-acid"
+     ],
+     "note": "Acetyl units come from β-oxidation."
+    },
+    {
+     "n": 2,
+     "reaction": "Acetoacetyl-CoA + acetyl-CoA → HMG-CoA",
+     "enzyme": "HMG-CoA synthase 2 (mitochondrial)",
+     "cofactors": [
+      "pantothenic-acid"
+     ],
+     "note": "The ketogenic isoform, made in the liver."
+    },
+    {
+     "n": 3,
+     "reaction": "HMG-CoA → acetoacetate + acetyl-CoA",
+     "enzyme": "HMG-CoA lyase",
+     "note": "Releases the first ketone body."
+    },
+    {
+     "n": 4,
+     "reaction": "Acetoacetate + NADH → β-hydroxybutyrate",
+     "enzyme": "β-Hydroxybutyrate dehydrogenase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "The main circulating ketone."
+    },
+    {
+     "n": 5,
+     "reaction": "Ketones exported and burned by heart, muscle and brain",
+     "enzyme": "Uptake and oxidation in other tissues",
+     "note": "Heart and skeletal muscle use them as main fuel in carbohydrate shortage."
+    }
+   ],
+   "nutrients": [
+    "pantothenic-acid",
+    "niacin"
+   ],
+   "whenBlocked": "Ketogenesis rarely fails for want of a vitamin. The danger is the reverse: in untreated diabetes production outruns use, and blood turns acidic (Reactome). Because its acetyl-CoA comes from β-oxidation, anything that stalls fat burning also starves this pathway.",
+   "links": [
+    {
+     "label": "Reactome: Synthesis of ketone bodies",
+     "url": "https://reactome.org/content/detail/R-HSA-77111"
+    }
+   ],
+   "refs": [
+    "rx-ketone",
+    "rx-fao",
+    "owen-1967"
+   ]
+  },
+  {
+   "id": "one-carbon-methionine",
+   "name": "One-carbon (folate–methionine) cycle",
+   "category": "biosynthesis",
+   "oneLiner": "Folate and B12 pass single carbons around to make methionine and SAM, the methyl donor.",
+   "what": "Folate carries one-carbon units. Methionine synthase uses methyl-folate and vitamin B12 to turn homocysteine back into methionine. Methionine becomes S-adenosylmethionine (SAM), which donates methyl groups to DNA, creatine, phospholipids and neurotransmitters. What is left, homocysteine, is recycled or sent down transsulfuration.",
+   "shape": "cycle",
+   "compartments": [
+    "cytosol",
+    "mitochondria"
+   ],
+   "cells": [
+    "hepatocyte",
+    "erythroblast",
+    "neuron"
+   ],
+   "flux": "At least 50 SAM-dependent methylations are known (Stead 2006). Creatine synthesis alone uses about 40% of labile SAM methyl groups (Brosnan 2011), and phosphatidylcholine made by PEMT is another major consumer (Stead 2006).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Serine + THF → glycine + 5,10-methylene-THF",
+     "enzyme": "Serine hydroxymethyltransferase",
+     "cofactors": [
+      "vitamin-b6",
+      "folate"
+     ],
+     "note": "PLP loads a carbon onto folate."
+    },
+    {
+     "n": 2,
+     "reaction": "5,10-Methylene-THF → 5-methyl-THF",
+     "enzyme": "Methylenetetrahydrofolate reductase (MTHFR)",
+     "cofactors": [
+      "riboflavin",
+      "folate",
+      "niacin"
+     ],
+     "note": "FAD-dependent; uses NADPH."
+    },
+    {
+     "n": 3,
+     "reaction": "Homocysteine + 5-methyl-THF → methionine + THF",
+     "enzyme": "Methionine synthase",
+     "cofactors": [
+      "vitamin-b12",
+      "folate",
+      "zinc"
+     ],
+     "note": "Methylcobalamin carries the methyl; a zinc enzyme."
+    },
+    {
+     "n": 4,
+     "reaction": "Inactive cob(II)alamin → methylcobalamin",
+     "enzyme": "Methionine synthase reductase",
+     "cofactors": [
+      "riboflavin"
+     ],
+     "note": "FAD and FMN reactivate the B12 enzyme."
+    },
+    {
+     "n": 5,
+     "reaction": "Methionine + ATP → S-adenosylmethionine (SAM)",
+     "enzyme": "Methionine adenosyltransferase",
+     "cofactors": [
+      "magnesium",
+      "potassium"
+     ],
+     "note": "Makes the universal methyl donor."
+    },
+    {
+     "n": 6,
+     "reaction": "SAM → S-adenosylhomocysteine + methylated product",
+     "enzyme": "Methyltransferases (e.g. GAMT, PEMT, DNMTs)",
+     "note": "Methyls go to creatine, phosphatidylcholine, DNA and more."
+    },
+    {
+     "n": 7,
+     "reaction": "S-adenosylhomocysteine → homocysteine + adenosine",
+     "enzyme": "Adenosylhomocysteinase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Uses a bound NAD+."
+    },
+    {
+     "n": 8,
+     "reaction": "Homocysteine + betaine → methionine + dimethylglycine",
+     "enzyme": "Betaine–homocysteine methyltransferase",
+     "cofactors": [
+      "betaine",
+      "choline",
+      "zinc"
+     ],
+     "note": "A folate-independent back road, fed by choline via betaine."
+    }
+   ],
+   "nutrients": [
+    "folate",
+    "vitamin-b12",
+    "vitamin-b6",
+    "riboflavin",
+    "niacin",
+    "zinc",
+    "magnesium",
+    "potassium",
+    "methionine",
+    "betaine",
+    "choline"
+   ],
+   "whenBlocked": "Short of folate or B12, methionine synthase slows and homocysteine rises (LPI B12). Both deficiencies leave too little 5,10-methylene-THF for DNA, so dividing marrow cells turn megaloblastic; the anaemia of B12 lack is indistinguishable from folate lack (IOM folate, IOM B12).",
+   "links": [
+    {
+     "label": "Reactome: Metabolism of folate and pterines",
+     "url": "https://reactome.org/content/detail/R-HSA-196757"
+    },
+    {
+     "label": "KEGG: One carbon pool by folate (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00670"
+    }
+   ],
+   "refs": [
+    "rx-folate",
+    "rx-sulfur",
+    "brosnan-2011",
+    "stead-2006",
+    "up-shmt1",
+    "up-mthfr",
+    "up-mtr",
+    "up-mtrr",
+    "up-mat1a",
+    "up-ahcy",
+    "up-bhmt",
+    "lpi-folate",
+    "lpi-b12",
+    "lpi-riboflavin",
+    "iom-folate",
+    "iom-b12"
+   ]
+  },
+  {
+   "id": "transsulfuration-glutathione",
+   "name": "Transsulfuration and glutathione",
+   "category": "defence",
+   "oneLiner": "Two B6 enzymes turn homocysteine into cysteine, the scarce ingredient of glutathione.",
+   "what": "Humans cannot make sulfur amino acids from scratch, but they can move sulfur from methionine to cysteine. Homocysteine joins serine and is split, by two PLP enzymes, into cysteine. Cysteine, glutamate and glycine then make glutathione, the cell's main non-protein thiol, which selenium peroxidases spend and a riboflavin enzyme restores.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol"
+   ],
+   "cells": [
+    "hepatocyte",
+    "red-blood-cell",
+    "neuron"
+   ],
+   "flux": "Glutathione sits in every mammalian tissue at 1–10 mM, highest in liver (Lu 2013).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Homocysteine + serine → cystathionine",
+     "enzyme": "Cystathionine β-synthase",
+     "cofactors": [
+      "vitamin-b6"
+     ],
+     "note": "Commits homocysteine to leave the methionine cycle."
+    },
+    {
+     "n": 2,
+     "reaction": "Cystathionine → cysteine + α-ketobutyrate",
+     "enzyme": "Cystathionine γ-lyase",
+     "cofactors": [
+      "vitamin-b6"
+     ],
+     "note": "Also a source of hydrogen sulphide, a signalling gas."
+    },
+    {
+     "n": 3,
+     "reaction": "Glutamate + cysteine + ATP → γ-glutamylcysteine",
+     "enzyme": "Glutamate–cysteine ligase",
+     "note": "Rate-limiting; cysteine supply sets the pace."
+    },
+    {
+     "n": 4,
+     "reaction": "γ-Glutamylcysteine + glycine + ATP → glutathione",
+     "enzyme": "Glutathione synthetase",
+     "cofactors": [
+      "glycine",
+      "magnesium"
+     ],
+     "note": "Completes the tripeptide."
+    },
+    {
+     "n": 5,
+     "reaction": "2 GSH + H2O2 → GSSG + 2 H2O",
+     "enzyme": "Glutathione peroxidase",
+     "cofactors": [
+      "selenium"
+     ],
+     "note": "Selenocysteine in the active site."
+    },
+    {
+     "n": 6,
+     "reaction": "GSSG + NADPH → 2 GSH",
+     "enzyme": "Glutathione reductase",
+     "cofactors": [
+      "riboflavin",
+      "niacin"
+     ],
+     "note": "FAD-dependent; NADPH comes from the pentose phosphate pathway."
+    }
+   ],
+   "nutrients": [
+    "methionine",
+    "cysteine",
+    "vitamin-b6",
+    "glycine",
+    "magnesium",
+    "selenium",
+    "riboflavin",
+    "niacin"
+   ],
+   "whenBlocked": "Without enough B6, both transsulfuration enzymes slow and homocysteine has fewer exits. Cysteine availability and glutamate–cysteine ligase set how fast glutathione is made (Lu 2013), so low sulfur amino acid intake thins the defence. Riboflavin is needed to recycle oxidised glutathione (LPI riboflavin).",
+   "links": [
+    {
+     "label": "Reactome: Glutathione synthesis and recycling",
+     "url": "https://reactome.org/content/detail/R-HSA-174403"
+    },
+    {
+     "label": "KEGG: Cysteine and methionine metabolism (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00270"
+    }
+   ],
+   "refs": [
+    "rx-sulfur",
+    "rx-transsulf",
+    "rx-gsh",
+    "lu-2013",
+    "up-cbs",
+    "up-cth",
+    "up-gss",
+    "up-gpx1",
+    "up-gsr",
+    "lpi-riboflavin",
+    "lpi-selenium"
+   ]
+  },
+  {
+   "id": "urea-cycle",
+   "name": "Urea cycle",
+   "category": "defence",
+   "oneLiner": "The liver turns toxic ammonia from protein into harmless urea for the kidneys.",
+   "what": "Breaking down amino acids frees ammonia, which is toxic to the brain. Liver cells fix it, with bicarbonate, into carbamoyl phosphate in the mitochondria, then pass it round a loop of ornithine, citrulline, argininosuccinate and arginine. Arginase, a manganese enzyme, cuts arginine to release urea and regenerate ornithine.",
+   "shape": "cycle",
+   "compartments": [
+    "mitochondria",
+    "cytosol"
+   ],
+   "cells": [
+    "hepatocyte"
+   ],
+   "flux": "Urea carries most of the nitrogen the kidneys excrete; ammonia is only about a tenth under basal conditions (Weiner 2015). Inherited urea-cycle defects occur in about 1 in 8,000 births (Häberle 2012).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Amino groups → glutamate and aspartate",
+     "enzyme": "Aminotransferases (e.g. aspartate aminotransferase)",
+     "cofactors": [
+      "vitamin-b6"
+     ],
+     "note": "PLP enzymes collect nitrogen from many amino acids."
+    },
+    {
+     "n": 2,
+     "reaction": "NH3 + HCO3− + 2 ATP → carbamoyl phosphate",
+     "enzyme": "Carbamoyl phosphate synthetase 1",
+     "note": "Needs N-acetylglutamate as its essential activator."
+    },
+    {
+     "n": 3,
+     "reaction": "Carbamoyl phosphate + ornithine → citrulline",
+     "enzyme": "Ornithine transcarbamylase",
+     "note": "Inside mitochondria."
+    },
+    {
+     "n": 4,
+     "reaction": "Citrulline + aspartate → argininosuccinate",
+     "enzyme": "Argininosuccinate synthetase",
+     "note": "Aspartate brings the second nitrogen."
+    },
+    {
+     "n": 5,
+     "reaction": "Argininosuccinate → arginine + fumarate",
+     "enzyme": "Argininosuccinate lyase",
+     "note": "Fumarate links back to the citric acid cycle."
+    },
+    {
+     "n": 6,
+     "reaction": "Arginine + H2O → urea + ornithine",
+     "enzyme": "Arginase 1",
+     "cofactors": [
+      "manganese"
+     ],
+     "note": "Two manganese ions per subunit; ornithine returns to the mitochondria."
+    }
+   ],
+   "nutrients": [
+    "vitamin-b6",
+    "manganese",
+    "arginine"
+   ],
+   "whenBlocked": "When a urea-cycle enzyme is missing, ammonia rises in blood and injures the brain; hyperammonaemia is the hallmark of these inherited disorders (Häberle 2012). Diet rarely blocks the cycle, but treatment uses arginine and nitrogen scavengers.",
+   "links": [
+    {
+     "label": "Reactome: Urea cycle",
+     "url": "https://reactome.org/content/detail/R-HSA-70635"
+    },
+    {
+     "label": "KEGG: Arginine biosynthesis (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00220"
+    }
+   ],
+   "refs": [
+    "rx-urea",
+    "weiner-2015",
+    "haberle-2012",
+    "up-arg1",
+    "up-got2"
+   ]
+  },
+  {
+   "id": "heme-synthesis",
+   "name": "Heme synthesis",
+   "category": "biosynthesis",
+   "oneLiner": "Eight enzymes build the iron ring of hemoglobin, starting with a B6 step in mitochondria.",
+   "what": "Heme is made in almost every cell, but mostly in red-cell precursors. It starts in mitochondria with glycine and succinyl-CoA, joined by a PLP enzyme. The pyrrole rings are assembled in the cytosol, then return to the mitochondria, where ferrochelatase inserts iron. Zinc, riboflavin and B6 all work along the way.",
+   "shape": "linear",
+   "compartments": [
+    "mitochondria",
+    "cytosol"
+   ],
+   "cells": [
+    "erythroblast",
+    "hepatocyte"
+   ],
+   "flux": "About 85% of heme is made in erythroid cells (Reactome). Each day the body makes about 20 mL of new blood, holding 6 g of hemoglobin and 20 mg of iron (Muckenthaler 2017).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Succinyl-CoA + glycine → 5-aminolevulinate (ALA)",
+     "enzyme": "ALA synthase (ALAS2 in red-cell precursors)",
+     "cofactors": [
+      "vitamin-b6",
+      "glycine"
+     ],
+     "note": "First step, in mitochondria."
+    },
+    {
+     "n": 2,
+     "reaction": "2 ALA → porphobilinogen",
+     "enzyme": "ALA dehydratase",
+     "cofactors": [
+      "zinc"
+     ],
+     "note": "Zinc enzyme in the cytosol; lead inactivates it."
+    },
+    {
+     "n": 3,
+     "reaction": "4 Porphobilinogen → hydroxymethylbilane",
+     "enzyme": "Porphobilinogen deaminase",
+     "note": "Four rings strung in a chain."
+    },
+    {
+     "n": 4,
+     "reaction": "Hydroxymethylbilane → uroporphyrinogen III",
+     "enzyme": "Uroporphyrinogen III synthase",
+     "note": "The chain closes into a ring."
+    },
+    {
+     "n": 5,
+     "reaction": "Uroporphyrinogen III → coproporphyrinogen III",
+     "enzyme": "Uroporphyrinogen decarboxylase",
+     "note": "Side chains trimmed."
+    },
+    {
+     "n": 6,
+     "reaction": "Coproporphyrinogen III → protoporphyrinogen IX",
+     "enzyme": "Coproporphyrinogen oxidase",
+     "note": "Back into the mitochondria."
+    },
+    {
+     "n": 7,
+     "reaction": "Protoporphyrinogen IX → protoporphyrin IX",
+     "enzyme": "Protoporphyrinogen oxidase",
+     "cofactors": [
+      "riboflavin"
+     ],
+     "note": "FAD-dependent."
+    },
+    {
+     "n": 8,
+     "reaction": "Protoporphyrin IX + Fe2+ → heme",
+     "enzyme": "Ferrochelatase",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Iron goes in last; lead also blocks this step."
+    }
+   ],
+   "nutrients": [
+    "vitamin-b6",
+    "glycine",
+    "zinc",
+    "riboflavin",
+    "iron"
+   ],
+   "whenBlocked": "Without B6, hemoglobin synthesis falls and red cells come out small: microcytic anaemia (IOM B6). Without iron, ferrochelatase has nothing to insert. Lead jams two steps, ALA dehydratase and ferrochelatase (Reactome).",
+   "links": [
+    {
+     "label": "Reactome: Heme biosynthesis",
+     "url": "https://reactome.org/content/detail/R-HSA-189451"
+    },
+    {
+     "label": "KEGG: Porphyrin metabolism (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00860"
+    }
+   ],
+   "refs": [
+    "rx-heme",
+    "muckenthaler-2017",
+    "up-alas2",
+    "up-alad",
+    "up-ppox",
+    "up-fech",
+    "iom-b6"
+   ]
+  },
+  {
+   "id": "collagen-synthesis",
+   "name": "Collagen synthesis",
+   "category": "structure",
+   "oneLiner": "Vitamin C, iron and copper turn raw collagen chains into strong, cross-linked fibres.",
+   "what": "Fibroblasts and bone cells make collagen, the most abundant protein in mammals. In the endoplasmic reticulum, prolines and lysines are hydroxylated by iron enzymes that need vitamin C. Three chains wind into a triple helix, are secreted, trimmed by zinc proteases, and locked together outside the cell by copper-dependent lysyl oxidase.",
+   "shape": "linear",
+   "compartments": [
+    "er",
+    "extracellular"
+   ],
+   "cells": [
+    "fibroblast",
+    "osteoblast"
+   ],
+   "flux": "Skin collagen has a half-life of about 15 years and cartilage collagen about 117 years (Verzijl 2000). The core of the adult Achilles tendon is laid down in youth and essentially not renewed (Heinemeier 2013).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Pro-α chains made into the ER",
+     "enzyme": "Ribosome and ER translocation",
+     "cofactors": [
+      "proline",
+      "lysine"
+     ],
+     "note": "Chains rich in proline and lysine."
+    },
+    {
+     "n": 2,
+     "reaction": "Proline → 4-hydroxyproline",
+     "enzyme": "Prolyl 4-hydroxylase",
+     "cofactors": [
+      "vitamin-c",
+      "iron"
+     ],
+     "note": "4-Hydroxyproline helps stabilise the triple helix."
+    },
+    {
+     "n": 3,
+     "reaction": "Lysine → hydroxylysine",
+     "enzyme": "Lysyl hydroxylase",
+     "cofactors": [
+      "vitamin-c",
+      "iron"
+     ],
+     "note": "Creates sites for sugars and cross-links."
+    },
+    {
+     "n": 4,
+     "reaction": "Hydroxylysine glycosylated",
+     "enzyme": "Glycosyltransferases",
+     "note": "Galactose and glucose added."
+    },
+    {
+     "n": 5,
+     "reaction": "Three chains align and fold into a triple helix",
+     "enzyme": "Chain association via C-propeptides",
+     "note": "Folds from the C-terminus toward the N-terminus."
+    },
+    {
+     "n": 6,
+     "reaction": "Procollagen secreted; propeptides cut off",
+     "enzyme": "Procollagen N- and C-proteinases",
+     "cofactors": [
+      "zinc"
+     ],
+     "note": "Zinc metalloproteinases release tropocollagen."
+    },
+    {
+     "n": 7,
+     "reaction": "Fibrils assemble and cross-link",
+     "enzyme": "Lysyl oxidase",
+     "cofactors": [
+      "copper"
+     ],
+     "note": "Copper enzyme stabilises fibrils."
+    }
+   ],
+   "nutrients": [
+    "vitamin-c",
+    "iron",
+    "zinc",
+    "copper",
+    "proline",
+    "lysine"
+   ],
+   "whenBlocked": "Without vitamin C, collagen hydroxylation falters, and poor wound healing is a symptom of deficiency (LPI vitamin C). Copper shortage weakens lysyl oxidase cross-links, and copper deficiency brings connective-tissue defects in vessels and bone (IOM copper).",
+   "links": [
+    {
+     "label": "Reactome: Collagen biosynthesis and modifying enzymes",
+     "url": "https://reactome.org/content/detail/R-HSA-1650814"
+    }
+   ],
+   "refs": [
+    "rx-collagen",
+    "ricard-blum-2011",
+    "verzijl-2000",
+    "heinemeier-2013",
+    "up-p4ha1",
+    "up-plod1",
+    "up-lox",
+    "lpi-vitc",
+    "iom-copper"
+   ]
+  },
+  {
+   "id": "visual-cycle",
+   "name": "Visual (retinoid) cycle",
+   "category": "sensing",
+   "oneLiner": "Light bends vitamin A in the rod; the pigment epithelium bends it back.",
+   "what": "Rhodopsin in each rod holds 11-cis-retinal, made from vitamin A. A photon flips it to all-trans, which triggers the signal and bleaches the pigment. The spent retinoid is reduced, carried to the retinal pigment epithelium, stored as an ester, bent back to 11-cis by an iron enzyme, and returned to the rod to rebuild rhodopsin.",
+   "shape": "cycle",
+   "compartments": [
+    "membrane",
+    "cytosol"
+   ],
+   "cells": [
+    "rod-photoreceptor",
+    "retinal-pigment-epithelium"
+   ],
+   "flux": "In isolated human rods, 80–90% of released all-trans-retinal is reduced to retinol with a rate constant of 0.24–0.55 per minute (Chen 2024). Full dark adaptation after a strong bleach takes tens of minutes, paced by 11-cis-retinal delivery (Lamb and Pugh 2004).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Rhodopsin (11-cis-retinal) + light → all-trans-retinal",
+     "enzyme": "Rhodopsin",
+     "cofactors": [
+      "vitamin-a"
+     ],
+     "note": "The only light-dependent step."
+    },
+    {
+     "n": 2,
+     "reaction": "All-trans-retinal → all-trans-retinol",
+     "enzyme": "Retinol dehydrogenase 8",
+     "cofactors": [
+      "vitamin-a",
+      "niacin"
+     ],
+     "note": "NADPH-dependent reduction in the outer segment."
+    },
+    {
+     "n": 3,
+     "reaction": "All-trans-retinol carried to the pigment epithelium",
+     "enzyme": "Interphotoreceptor retinoid-binding protein",
+     "cofactors": [
+      "vitamin-a"
+     ],
+     "note": "Speeds removal of retinol from human rods."
+    },
+    {
+     "n": 4,
+     "reaction": "All-trans-retinol → all-trans-retinyl ester",
+     "enzyme": "Lecithin retinol acyltransferase (LRAT)",
+     "cofactors": [
+      "vitamin-a"
+     ],
+     "note": "Stored as an ester, ready for isomerisation."
+    },
+    {
+     "n": 5,
+     "reaction": "All-trans-retinyl ester → 11-cis-retinol",
+     "enzyme": "RPE65 isomerohydrolase",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "An iron enzyme bends the molecule back."
+    },
+    {
+     "n": 6,
+     "reaction": "11-cis-retinol → 11-cis-retinal",
+     "enzyme": "Retinol dehydrogenase 5",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "NAD-dependent oxidation in the pigment epithelium."
+    },
+    {
+     "n": 7,
+     "reaction": "11-cis-retinal + opsin → rhodopsin",
+     "enzyme": "Spontaneous in the rod outer segment",
+     "cofactors": [
+      "vitamin-a"
+     ],
+     "note": "Pigment rebuilt; the rod can see again."
+    }
+   ],
+   "nutrients": [
+    "vitamin-a",
+    "iron",
+    "niacin"
+   ],
+   "whenBlocked": "Short of vitamin A, too little 11-cis-retinal reaches the rods, rhodopsin rebuilds slowly and the eye takes far longer to adjust to dim light (Lamb and Pugh 2004). Impaired dark adaptation, night blindness, is the earliest symptom of vitamin A deficiency (LPI vitamin A).",
+   "links": [
+    {
+     "label": "Reactome: The canonical retinoid cycle in rods",
+     "url": "https://reactome.org/content/detail/R-HSA-2453902"
+    },
+    {
+     "label": "KEGG: Retinol metabolism (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00830"
+    }
+   ],
+   "refs": [
+    "rx-retinoid",
+    "chen-2024",
+    "lamb-2004",
+    "up-rdh8",
+    "up-rpe65",
+    "up-rdh5",
+    "lpi-vita"
+   ]
+  },
+  {
+   "id": "thyroid-hormone",
+   "name": "Thyroid hormone synthesis and activation",
+   "category": "signalling",
+   "oneLiner": "Iodine is fixed onto tyrosines by a heme enzyme; selenium enzymes activate the hormone elsewhere.",
+   "what": "Thyroid cells pump iodide in from blood and attach it to tyrosines on thyroglobulin, using hydrogen peroxide and thyroid peroxidase, a heme-iron enzyme. Coupled tyrosines become T4 and some T3, stored in the follicle until needed. In liver, brain and other tissues, selenium-containing deiodinases remove one iodine to make active T3.",
+   "shape": "linear",
+   "compartments": [
+    "membrane",
+    "extracellular",
+    "lysosome",
+    "cytosol"
+   ],
+   "cells": [
+    "thyrocyte",
+    "hepatocyte",
+    "neuron"
+   ],
+   "flux": "Iodine makes up 65% of the weight of T4 (IOM iodine). The thyroid secretes only about 20% of each day's T3; the rest comes from deiodinases converting T4 in other tissues (Salvatore 2022).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Iodide pumped from blood into the thyroid cell",
+     "enzyme": "Sodium/iodide symporter (NIS)",
+     "cofactors": [
+      "iodine",
+      "sodium"
+     ],
+     "note": "Sodium gradient drives iodide uptake."
+    },
+    {
+     "n": 2,
+     "reaction": "Thyroglobulin secreted into the follicle",
+     "enzyme": "Thyroglobulin",
+     "cofactors": [
+      "tyrosine"
+     ],
+     "note": "Each monomer offers about 30 tyrosines."
+    },
+    {
+     "n": 3,
+     "reaction": "NADPH + O2 → H2O2",
+     "enzyme": "Dual oxidase 2 (DUOX2)",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Makes the hydrogen peroxide the peroxidase needs."
+    },
+    {
+     "n": 4,
+     "reaction": "Iodide + tyrosine residues → MIT and DIT",
+     "enzyme": "Thyroid peroxidase",
+     "cofactors": [
+      "iodine",
+      "iron",
+      "calcium"
+     ],
+     "note": "Heme-iron enzyme; iodination of thyroglobulin."
+    },
+    {
+     "n": 5,
+     "reaction": "MIT/DIT coupling → T4 and T3 on thyroglobulin",
+     "enzyme": "Thyroid peroxidase",
+     "cofactors": [
+      "iodine",
+      "iron"
+     ],
+     "note": "Hormone is stored in colloid."
+    },
+    {
+     "n": 6,
+     "reaction": "Thyroglobulin cleaved; T4 and T3 released to blood",
+     "enzyme": "Lysosomal proteases",
+     "note": "Triggered by TSH."
+    },
+    {
+     "n": 7,
+     "reaction": "Leftover MIT/DIT → iodide recycled",
+     "enzyme": "Iodotyrosine deiodinase",
+     "cofactors": [
+      "riboflavin",
+      "iodine"
+     ],
+     "note": "FMN enzyme saves iodine."
+    },
+    {
+     "n": 8,
+     "reaction": "T4 → T3 in target tissues",
+     "enzyme": "Iodothyronine deiodinases (DIO1, DIO2)",
+     "cofactors": [
+      "selenium"
+     ],
+     "note": "Selenocysteine enzymes make the active hormone."
+    }
+   ],
+   "nutrients": [
+    "iodine",
+    "selenium",
+    "iron",
+    "tyrosine",
+    "niacin",
+    "riboflavin",
+    "calcium",
+    "sodium"
+   ],
+   "whenBlocked": "With too little iodine the gland cannot finish the hormone; iodine deficiency disorders range from goitre and hypothyroidism to cretinism (IOM iodine). Severe iron deficiency lowers thyroid peroxidase activity, and selenium is needed to convert T4 to active T3 (LPI iodine).",
+   "links": [
+    {
+     "label": "Reactome: Thyroxine biosynthesis",
+     "url": "https://reactome.org/content/detail/R-HSA-209968"
+    },
+    {
+     "label": "KEGG: Thyroid hormone synthesis (human)",
+     "url": "https://www.kegg.jp/pathway/hsa04918"
+    }
+   ],
+   "refs": [
+    "rx-thyroxine",
+    "iom-iodine",
+    "salvatore-2022",
+    "up-slc5a5",
+    "up-duox2",
+    "up-tpo",
+    "up-iyd",
+    "up-dio2",
+    "lpi-iodine",
+    "lpi-selenium"
+   ]
+  },
+  {
+   "id": "vitamin-k-cycle",
+   "name": "Vitamin K cycle and γ-carboxylation",
+   "category": "defence",
+   "oneLiner": "Vitamin K gives clotting proteins calcium-gripping claws, then is recycled to do it again.",
+   "what": "Clotting factors and bone proteins are made with glutamates that must be carboxylated before they can bind calcium. In the endoplasmic reticulum, γ-glutamyl carboxylase does this using reduced vitamin K, which becomes an epoxide. VKORC1 reduces the epoxide back, so a small store of vitamin K is reused many times.",
+   "shape": "cycle",
+   "compartments": [
+    "er"
+   ],
+   "cells": [
+    "hepatocyte",
+    "osteoblast"
+   ],
+   "flux": "One carboxylase handles all eight clotting-related substrates, carboxylating each cluster of glutamates before release (Reactome). The body stores little vitamin K and recycles it many times (LPI vitamin K).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Dietary K1 (leaves) and K2 (menaquinones) absorbed with fat",
+     "enzyme": "Chylomicron transport to liver and bone",
+     "cofactors": [
+      "vitamin-k1",
+      "vitamin-k2"
+     ],
+     "note": "Carried like other dietary lipids."
+    },
+    {
+     "n": 2,
+     "reaction": "Vitamin K quinone → vitamin K hydroquinone",
+     "enzyme": "Vitamin K epoxide reductase (VKORC1)",
+     "cofactors": [
+      "vitamin-k1",
+      "vitamin-k2"
+     ],
+     "note": "Makes the active, reduced form."
+    },
+    {
+     "n": 3,
+     "reaction": "Carboxylase binds its protein by the propeptide",
+     "enzyme": "γ-Glutamyl carboxylase (GGCX)",
+     "note": "Recognises the substrate's docking motif."
+    },
+    {
+     "n": 4,
+     "reaction": "Glutamate → γ-carboxyglutamate (Gla); KH2 → K epoxide",
+     "enzyme": "γ-Glutamyl carboxylase",
+     "cofactors": [
+      "vitamin-k1",
+      "vitamin-k2"
+     ],
+     "note": "Vitamin K is spent as epoxide."
+    },
+    {
+     "n": 5,
+     "reaction": "Gla residues bind calcium ions",
+     "enzyme": "Prothrombin, factors VII, IX, X, proteins C and S",
+     "cofactors": [
+      "calcium"
+     ],
+     "note": "Calcium binding lets them work in clotting."
+    },
+    {
+     "n": 6,
+     "reaction": "Vitamin K epoxide → vitamin K quinone",
+     "enzyme": "VKORC1",
+     "cofactors": [
+      "vitamin-k1",
+      "vitamin-k2"
+     ],
+     "note": "The recycling step warfarin blocks."
+    },
+    {
+     "n": 7,
+     "reaction": "Osteocalcin carboxylated in osteoblasts",
+     "enzyme": "γ-Glutamyl carboxylase",
+     "cofactors": [
+      "vitamin-k2",
+      "calcium"
+     ],
+     "note": "The same cycle serves bone proteins."
+    }
+   ],
+   "nutrients": [
+    "vitamin-k1",
+    "vitamin-k2",
+    "calcium"
+   ],
+   "whenBlocked": "Without enough vitamin K, clotting factors leave the liver under-carboxylated and inactive; prothrombin time lengthens and severe cases bleed (IOM vitamin K). Warfarin works by blocking VKORC1, the recycling step (UniProt).",
+   "links": [
+    {
+     "label": "Reactome: Gamma-carboxylation of protein precursors",
+     "url": "https://reactome.org/content/detail/R-HSA-159740"
+    },
+    {
+     "label": "Reactome: Metabolism of vitamin K",
+     "url": "https://reactome.org/content/detail/R-HSA-6806664"
+    }
+   ],
+   "refs": [
+    "rx-gla",
+    "rx-vitk",
+    "up-ggcx",
+    "up-vkorc1",
+    "lpi-vitk",
+    "iom-vitk"
+   ]
+  },
+  {
+   "id": "bone-mineralization",
+   "name": "Vitamin D activation and bone mineralisation",
+   "category": "structure",
+   "oneLiner": "Sunlight, liver and kidney make vitamin D active, so gut and bone can lay down calcium phosphate.",
+   "what": "Keratinocytes in skin make vitamin D3 under UVB (Bikle 2011); liver and kidney hydroxylate it into calcitriol, which raises calcium and phosphate absorption from the gut. Osteoblasts lay a collagen matrix and mineralise it with hydroxyapatite, helped by alkaline phosphatase. Osteoclasts dissolve old bone, so the skeleton is rebuilt through life.",
+   "shape": "linear",
+   "compartments": [
+    "membrane",
+    "mitochondria",
+    "extracellular"
+   ],
+   "cells": [
+    "keratinocyte",
+    "hepatocyte",
+    "proximal-tubule-cell",
+    "enterocyte",
+    "osteoblast",
+    "osteoclast"
+   ],
+   "flux": "Adult cortical bone turns over at about 2–3% a year. In each remodelling cycle, resorption takes 2–4 weeks and formation 4–6 months (Clarke 2008). About 99% of body calcium is in bones and teeth (LPI calcium).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "7-Dehydrocholesterol + UVB → previtamin D3 → vitamin D3",
+     "enzyme": "Photochemical reaction in skin",
+     "cofactors": [
+      "vitamin-d"
+     ],
+     "note": "UVB, most effective at about 280–320 nm (Bikle 2011)."
+    },
+    {
+     "n": 2,
+     "reaction": "Vitamin D → 25-hydroxyvitamin D",
+     "enzyme": "Vitamin D 25-hydroxylase (CYP2R1) in liver",
+     "cofactors": [
+      "vitamin-d",
+      "iron"
+     ],
+     "note": "Heme enzyme; makes 25(OH)D, the circulating form."
+    },
+    {
+     "n": 3,
+     "reaction": "25(OH)D → 1,25-dihydroxyvitamin D (calcitriol)",
+     "enzyme": "1α-Hydroxylase (CYP27B1) in kidney",
+     "cofactors": [
+      "vitamin-d",
+      "iron"
+     ],
+     "note": "Mitochondrial heme enzyme; tightly regulated by PTH."
+    },
+    {
+     "n": 4,
+     "reaction": "Calcitriol raises calcium and phosphate absorption",
+     "enzyme": "Enterocytes of duodenum and jejunum",
+     "cofactors": [
+      "calcium",
+      "phosphorus"
+     ],
+     "note": "Mainly in the upper small intestine."
+    },
+    {
+     "n": 5,
+     "reaction": "Collagen matrix (osteoid) laid down",
+     "enzyme": "Osteoblasts",
+     "cofactors": [
+      "vitamin-c"
+     ],
+     "note": "See collagen synthesis."
+    },
+    {
+     "n": 6,
+     "reaction": "Phosphate released; mineral inhibitors removed",
+     "enzyme": "Tissue-nonspecific alkaline phosphatase",
+     "cofactors": [
+      "zinc",
+      "magnesium"
+     ],
+     "note": "Raises local phosphate for crystal growth."
+    },
+    {
+     "n": 7,
+     "reaction": "Ca2+ + PO43− → hydroxyapatite Ca10(PO4)6(OH)2",
+     "enzyme": "Mineral deposition in matrix",
+     "cofactors": [
+      "calcium",
+      "phosphorus"
+     ],
+     "note": "Mineral makes up 50–70% of bone."
+    },
+    {
+     "n": 8,
+     "reaction": "Osteocalcin γ-carboxylated",
+     "enzyme": "γ-Glutamyl carboxylase",
+     "cofactors": [
+      "vitamin-k2"
+     ],
+     "note": "A vitamin K protein; its exact role in bone is still debated."
+    },
+    {
+     "n": 9,
+     "reaction": "Old bone dissolved",
+     "enzyme": "Osteoclasts",
+     "note": "Resorption starts each remodelling cycle."
+    }
+   ],
+   "nutrients": [
+    "vitamin-d",
+    "calcium",
+    "phosphorus",
+    "magnesium",
+    "zinc",
+    "vitamin-k2",
+    "vitamin-c",
+    "iron"
+   ],
+   "whenBlocked": "Severe vitamin D deficiency leaves new bone poorly mineralised: rickets in children, osteomalacia in adults (LPI vitamin D). Low blood magnesium brings resistance to PTH and to some effects of vitamin D (LPI magnesium).",
+   "links": [
+    {
+     "label": "PMC: Normal bone anatomy and physiology (Clarke 2008)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3152283/"
+    }
+   ],
+   "refs": [
+    "iom-vitd",
+    "iom-magnesium",
+    "clarke-2008",
+    "up-cyp2r1",
+    "up-cyp27b1",
+    "up-alpl",
+    "rx-vitk",
+    "lpi-vitd",
+    "lpi-calcium",
+    "lpi-phosphorus",
+    "bikle-2011",
+    "lpi-magnesium"
+   ]
+  },
+  {
+   "id": "monoamine-synthesis",
+   "name": "Monoamine neurotransmitter synthesis",
+   "category": "signalling",
+   "oneLiner": "Iron, B6, copper and vitamin C turn tyrosine and tryptophan into dopamine, noradrenaline and serotonin.",
+   "what": "Neurons and gut cells make signalling amines from amino acids. Iron hydroxylases add an oxygen, and a single PLP decarboxylase removes a carboxyl group to make dopamine or serotonin. Copper and vitamin C then turn dopamine into noradrenaline; a SAM methylation makes adrenaline. In the pineal gland, serotonin becomes melatonin.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol",
+    "membrane"
+   ],
+   "cells": [
+    "neuron",
+    "hepatocyte"
+   ],
+   "flux": "More than 90% of our serotonin is made in the gut, not the brain (Yano 2015).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Phenylalanine → tyrosine",
+     "enzyme": "Phenylalanine hydroxylase (liver)",
+     "cofactors": [
+      "phenylalanine",
+      "iron"
+     ],
+     "note": "Iron enzyme; supplies tyrosine."
+    },
+    {
+     "n": 2,
+     "reaction": "Tyrosine → L-DOPA",
+     "enzyme": "Tyrosine hydroxylase",
+     "cofactors": [
+      "tyrosine",
+      "iron"
+     ],
+     "note": "Iron enzyme; first step toward dopamine."
+    },
+    {
+     "n": 3,
+     "reaction": "L-DOPA → dopamine",
+     "enzyme": "Aromatic L-amino acid decarboxylase",
+     "cofactors": [
+      "vitamin-b6"
+     ],
+     "note": "PLP-dependent."
+    },
+    {
+     "n": 4,
+     "reaction": "Dopamine → noradrenaline",
+     "enzyme": "Dopamine β-hydroxylase",
+     "cofactors": [
+      "copper",
+      "vitamin-c"
+     ],
+     "note": "Two copper ions per subunit; vitamin C is a required cofactor."
+    },
+    {
+     "n": 5,
+     "reaction": "Noradrenaline → adrenaline",
+     "enzyme": "Phenylethanolamine N-methyltransferase",
+     "cofactors": [
+      "methionine"
+     ],
+     "note": "Methyl from SAM."
+    },
+    {
+     "n": 6,
+     "reaction": "Tryptophan → 5-hydroxytryptophan",
+     "enzyme": "Tryptophan hydroxylase (TPH1 gut, TPH2 brain)",
+     "cofactors": [
+      "tryptophan",
+      "iron"
+     ],
+     "note": "Iron enzyme; first step toward serotonin."
+    },
+    {
+     "n": 7,
+     "reaction": "5-Hydroxytryptophan → serotonin",
+     "enzyme": "Aromatic L-amino acid decarboxylase",
+     "cofactors": [
+      "vitamin-b6"
+     ],
+     "note": "The same PLP enzyme as step 3."
+    },
+    {
+     "n": 8,
+     "reaction": "Serotonin → melatonin",
+     "enzyme": "Serotonin N-acetyltransferase; then O-methyltransferase",
+     "cofactors": [
+      "pantothenic-acid",
+      "methionine"
+     ],
+     "note": "Acetyl-CoA and SAM, in the pineal gland."
+    }
+   ],
+   "nutrients": [
+    "phenylalanine",
+    "tyrosine",
+    "tryptophan",
+    "iron",
+    "vitamin-b6",
+    "copper",
+    "vitamin-c",
+    "methionine",
+    "pantothenic-acid"
+   ],
+   "whenBlocked": "PLP runs the decarboxylase that makes both dopamine and serotonin, and failing neurotransmitter decarboxylases may explain the convulsions of severe B6 deficiency (IOM B6). Copper and vitamin C are both needed at dopamine β-hydroxylase (LPI copper, LPI vitamin C).",
+   "links": [
+    {
+     "label": "Reactome: Catecholamine biosynthesis",
+     "url": "https://reactome.org/content/detail/R-HSA-209905"
+    },
+    {
+     "label": "Reactome: Serotonin and melatonin biosynthesis",
+     "url": "https://reactome.org/content/detail/R-HSA-209931"
+    }
+   ],
+   "refs": [
+    "rx-catechol",
+    "rx-serotonin",
+    "yano-2015",
+    "up-pah",
+    "up-th",
+    "up-ddc",
+    "up-dbh",
+    "up-tph2",
+    "iom-b6",
+    "lpi-copper",
+    "lpi-vitc"
+   ]
+  },
+  {
+   "id": "nad-synthesis",
+   "name": "NAD synthesis (from niacin and tryptophan)",
+   "category": "biosynthesis",
+   "oneLiner": "Niacin, or tryptophan the long way round, becomes NAD, the electron carrier of hundreds of reactions.",
+   "what": "Cells need NAD+ and NADP+ for most redox reactions. They make it three ways: from dietary nicotinic acid, from nicotinamide salvaged after NAD is used, or de novo from tryptophan along the kynurenine pathway, which leans on riboflavin, B6 and iron enzymes. The last route is slow and inefficient.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol",
+    "mitochondria",
+    "nucleus"
+   ],
+   "cells": [
+    "hepatocyte",
+    "neuron"
+   ],
+   "flux": "By convention 60 mg of tryptophan yields 1 mg of niacin, one niacin equivalent (IOM niacin).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Tryptophan → N-formylkynurenine",
+     "enzyme": "Tryptophan 2,3-dioxygenase (liver)",
+     "cofactors": [
+      "tryptophan",
+      "iron"
+     ],
+     "note": "Heme enzyme; opens the indole ring."
+    },
+    {
+     "n": 2,
+     "reaction": "Kynurenine → 3-hydroxykynurenine",
+     "enzyme": "Kynurenine 3-monooxygenase",
+     "cofactors": [
+      "riboflavin"
+     ],
+     "note": "FAD-dependent."
+    },
+    {
+     "n": 3,
+     "reaction": "3-Hydroxykynurenine → 3-hydroxyanthranilate",
+     "enzyme": "Kynureninase",
+     "cofactors": [
+      "vitamin-b6"
+     ],
+     "note": "PLP-dependent; most sensitive to low B6."
+    },
+    {
+     "n": 4,
+     "reaction": "3-Hydroxyanthranilate → quinolinate",
+     "enzyme": "3-Hydroxyanthranilate 3,4-dioxygenase",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Iron enzyme; ring then closes spontaneously."
+    },
+    {
+     "n": 5,
+     "reaction": "Quinolinate → nicotinate mononucleotide",
+     "enzyme": "Quinolinate phosphoribosyltransferase",
+     "note": "Joins the niacin route."
+    },
+    {
+     "n": 6,
+     "reaction": "Nicotinic acid → nicotinate mononucleotide",
+     "enzyme": "Nicotinate phosphoribosyltransferase",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "The Preiss–Handler route for dietary niacin."
+    },
+    {
+     "n": 7,
+     "reaction": "Nicotinate mononucleotide → nicotinate adenine dinucleotide",
+     "enzyme": "NMN/NaMN adenylyltransferase",
+     "cofactors": [
+      "zinc",
+      "magnesium"
+     ],
+     "note": "Shared step."
+    },
+    {
+     "n": 8,
+     "reaction": "Nicotinate adenine dinucleotide → NAD+",
+     "enzyme": "NAD+ synthetase",
+     "cofactors": [
+      "glutamine"
+     ],
+     "note": "Glutamine donates the amide."
+    },
+    {
+     "n": 9,
+     "reaction": "Nicotinamide → NMN → NAD+",
+     "enzyme": "NAMPT, then NMNAT",
+     "cofactors": [
+      "niacin"
+     ],
+     "note": "Salvage recycles nicotinamide after NAD is consumed."
+    },
+    {
+     "n": 10,
+     "reaction": "NAD+ → NADP+",
+     "enzyme": "NAD kinase",
+     "note": "Makes the biosynthetic partner."
+    }
+   ],
+   "nutrients": [
+    "tryptophan",
+    "niacin",
+    "riboflavin",
+    "vitamin-b6",
+    "iron",
+    "zinc",
+    "magnesium",
+    "glutamine"
+   ],
+   "whenBlocked": "With little niacin and little tryptophan, NAD runs low and pellagra follows; it was common where maize, low in both, was the staple (IOM niacin). Low B6 mainly slows kynureninase, cutting NAD made from tryptophan (LPI B6).",
+   "links": [
+    {
+     "label": "Reactome: Nicotinate metabolism",
+     "url": "https://reactome.org/content/detail/R-HSA-196807"
+    },
+    {
+     "label": "KEGG: Nicotinate and nicotinamide metabolism (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00760"
+    }
+   ],
+   "refs": [
+    "rx-nicotinate",
+    "iom-niacin",
+    "up-tdo2",
+    "up-kmo",
+    "up-kynu",
+    "up-haao",
+    "up-nmnat1",
+    "lpi-niacin",
+    "lpi-b6"
+   ]
+  },
+  {
+   "id": "eicosanoid-synthesis",
+   "name": "Eicosanoid synthesis",
+   "category": "signalling",
+   "oneLiner": "Membrane fatty acids are cut free and oxidised into short-lived signals for pain, fever and clotting.",
+   "what": "Eicosanoids are local messengers made on demand from arachidonic acid, a 20-carbon omega-6 fat stored in membranes. Phospholipase A2 releases it; iron-containing cyclooxygenases and lipoxygenases then make prostaglandins, thromboxanes and leukotrienes. Myeloid white cells such as neutrophils make leukotriene B4 (Crooks 1998). Eicosanoids act near where they are made and break down within seconds to minutes.",
+   "shape": "linear",
+   "compartments": [
+    "membrane",
+    "cytosol"
+   ],
+   "cells": [
+    "neutrophil"
+   ],
+   "flux": "Free arachidonate is normally very low, so the rate is set by phospholipase A2. Eicosanoids have half-lives of seconds to minutes (Reactome).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Membrane phospholipid → free arachidonic acid",
+     "enzyme": "Cytosolic phospholipase A2",
+     "cofactors": [
+      "arachidonic-acid"
+     ],
+     "note": "The rate-setting release."
+    },
+    {
+     "n": 2,
+     "reaction": "Arachidonic acid → PGG2 → PGH2",
+     "enzyme": "Cyclooxygenase-1 and -2 (PTGS1/2)",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Heme enzymes; the target of aspirin and NSAIDs."
+    },
+    {
+     "n": 3,
+     "reaction": "PGH2 → prostaglandin E2",
+     "enzyme": "Microsomal prostaglandin E synthase-1",
+     "note": "Needs glutathione; a fever and pain signal."
+    },
+    {
+     "n": 4,
+     "reaction": "PGH2 → thromboxane or prostacyclin",
+     "enzyme": "Thromboxane and prostacyclin synthases",
+     "note": "Opposing clotting signals."
+    },
+    {
+     "n": 5,
+     "reaction": "Arachidonic acid → 5-HPETE → leukotrienes",
+     "enzyme": "5-Lipoxygenase",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Non-heme iron enzyme; leukotrienes drive inflammation."
+    },
+    {
+     "n": 6,
+     "reaction": "Linoleic and arachidonic acids → hydroperoxy acids",
+     "enzyme": "12/15-Lipoxygenase (ALOX15)",
+     "cofactors": [
+      "iron",
+      "linoleic-acid"
+     ],
+     "note": "Also acts on other polyunsaturated fats."
+    },
+    {
+     "n": 7,
+     "reaction": "Arachidonic acid or DHA → ω-hydroxylated products (e.g. 20-HETE)",
+     "enzyme": "Cytochrome P450 4F2",
+     "cofactors": [
+      "omega-3-dha"
+     ],
+     "note": "A P450 route; the same enzyme hydroxylates DHA."
+    },
+    {
+     "n": 8,
+     "reaction": "Eicosanoids → inactive products",
+     "enzyme": "Largely spontaneous breakdown",
+     "note": "Seconds to minutes: signals stay local."
+    }
+   ],
+   "nutrients": [
+    "arachidonic-acid",
+    "linoleic-acid",
+    "omega-3-dha",
+    "iron"
+   ],
+   "whenBlocked": "Usually no vitamin limits this pathway; release of arachidonate by phospholipase A2 does (Reactome). The commonest block is deliberate: aspirin and other NSAIDs inhibit the cyclooxygenases, which is how they ease pain and fever (UniProt PTGS1, PTGS2).",
+   "links": [
+    {
+     "label": "Reactome: Arachidonate metabolism",
+     "url": "https://reactome.org/content/detail/R-HSA-2142753"
+    },
+    {
+     "label": "KEGG: Arachidonic acid metabolism (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00590"
+    }
+   ],
+   "refs": [
+    "rx-arachidonate",
+    "up-ptgs1",
+    "up-ptgs2",
+    "up-ptges",
+    "up-alox5",
+    "up-alox15",
+    "up-cyp4f2",
+    "crooks-1998"
+   ]
+  },
+  {
+   "id": "antioxidant-network",
+   "name": "Antioxidant enzyme network",
+   "category": "defence",
+   "oneLiner": "Copper, zinc, manganese, iron and selenium enzymes, with vitamins C and E, defuse oxygen by-products.",
+   "what": "Respiration and other redox enzymes leak superoxide and hydrogen peroxide, which are useful signals in small amounts and damaging in excess. Superoxide dismutases turn superoxide into peroxide; catalase, glutathione peroxidases and peroxiredoxins turn peroxide into water. In membranes vitamin E stops lipid peroxidation chains, and vitamin C resets vitamin E.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol",
+    "mitochondria",
+    "extracellular",
+    "membrane"
+   ],
+   "cells": [
+    "red-blood-cell",
+    "hepatocyte",
+    "neutrophil",
+    "neuron"
+   ],
+   "flux": "Mitochondria are the main source of hydrogen peroxide in most cells (Reactome). Glutathione, the main peroxide buffer, sits at 1–10 mM in tissues (Lu 2013).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "2 O2•− + 2 H+ → H2O2 + O2 (cytosol, intermembrane space)",
+     "enzyme": "Cu/Zn superoxide dismutase (SOD1)",
+     "cofactors": [
+      "copper",
+      "zinc"
+     ],
+     "note": "Catalytic copper, structural zinc."
+    },
+    {
+     "n": 2,
+     "reaction": "2 O2•− + 2 H+ → H2O2 + O2 (mitochondrial matrix)",
+     "enzyme": "Mn superoxide dismutase (SOD2)",
+     "cofactors": [
+      "manganese"
+     ],
+     "note": "The main mitochondrial antioxidant enzyme."
+    },
+    {
+     "n": 3,
+     "reaction": "2 H2O2 → 2 H2O + O2",
+     "enzyme": "Catalase",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Heme enzyme."
+    },
+    {
+     "n": 4,
+     "reaction": "H2O2 or lipid peroxide + 2 GSH → water or alcohol + GSSG",
+     "enzyme": "Glutathione peroxidases (GPx1–4)",
+     "cofactors": [
+      "selenium"
+     ],
+     "note": "Selenocysteine at the active site."
+    },
+    {
+     "n": 5,
+     "reaction": "Peroxiredoxin–thioredoxin reset",
+     "enzyme": "Thioredoxin reductase",
+     "cofactors": [
+      "selenium",
+      "riboflavin"
+     ],
+     "note": "A selenium and FAD enzyme."
+    },
+    {
+     "n": 6,
+     "reaction": "GSSG → 2 GSH",
+     "enzyme": "Glutathione reductase",
+     "cofactors": [
+      "riboflavin",
+      "niacin"
+     ],
+     "note": "Needs NADPH from the pentose phosphate pathway."
+    },
+    {
+     "n": 7,
+     "reaction": "Lipid peroxyl radical + α-tocopherol → lipid hydroperoxide + tocopheroxyl radical",
+     "enzyme": "Non-enzymatic, in membranes",
+     "cofactors": [
+      "vitamin-e"
+     ],
+     "note": "Breaks the chain reaction."
+    },
+    {
+     "n": 8,
+     "reaction": "Tocopheroxyl radical + ascorbate → α-tocopherol",
+     "enzyme": "Non-enzymatic",
+     "cofactors": [
+      "vitamin-c"
+     ],
+     "note": "Vitamin C regenerates vitamin E."
+    }
+   ],
+   "nutrients": [
+    "copper",
+    "zinc",
+    "manganese",
+    "iron",
+    "selenium",
+    "riboflavin",
+    "niacin",
+    "vitamin-e",
+    "vitamin-c"
+   ],
+   "whenBlocked": "Remove one link and the load shifts. Glutathione peroxidases and thioredoxin reductases carry selenocysteine, and low selenium intake lowers glutathione peroxidase activity (LPI selenium). With too little G6PD, red cells defend poorly against oxidants and can burst (Mak and Shah).",
+   "links": [
+    {
+     "label": "Reactome: Detoxification of reactive oxygen species",
+     "url": "https://reactome.org/content/detail/R-HSA-3299685"
+    },
+    {
+     "label": "KEGG: Glutathione metabolism (human)",
+     "url": "https://www.kegg.jp/pathway/hsa00480"
+    }
+   ],
+   "refs": [
+    "rx-ros",
+    "lu-2013",
+    "up-sod1",
+    "up-sod2",
+    "up-cat",
+    "up-gpx1",
+    "up-txnrd1",
+    "up-gsr",
+    "lpi-selenium",
+    "lpi-manganese",
+    "lpi-zinc",
+    "lpi-vite",
+    "mak-g6pd"
+   ]
+  },
+  {
+   "id": "creatine-phosphocreatine",
+   "name": "Creatine synthesis and the phosphocreatine shuttle",
+   "category": "energy",
+   "oneLiner": "Kidney and liver build creatine; muscle and brain use it as an instant ATP reserve.",
+   "what": "Creatine is made mainly in kidney and liver, in two steps: arginine and glycine are joined, then SAM adds a methyl group. Muscle and brain take it up and store it as phosphocreatine, which hands its phosphate back to ADP within moments of a sprint. A little breaks down each day to creatinine, which the kidneys excrete.",
+   "shape": "linear",
+   "compartments": [
+    "mitochondria",
+    "cytosol"
+   ],
+   "cells": [
+    "proximal-tubule-cell",
+    "hepatocyte",
+    "skeletal-muscle-fiber",
+    "neuron",
+    "cardiomyocyte"
+   ],
+   "flux": "70 kg men aged 20–39 lose about 2 g of creatinine a day. Diet replaces about half in meat and fish eaters; vegetarians make virtually all of it. Synthesis uses about 40% of labile SAM methyl groups (Brosnan 2011).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Arginine + glycine → guanidinoacetate + ornithine",
+     "enzyme": "Arginine:glycine amidinotransferase (AGAT)",
+     "cofactors": [
+      "arginine",
+      "glycine"
+     ],
+     "note": "A mitochondrial enzyme."
+    },
+    {
+     "n": 2,
+     "reaction": "Guanidinoacetate + SAM → creatine",
+     "enzyme": "Guanidinoacetate N-methyltransferase (GAMT)",
+     "cofactors": [
+      "methionine"
+     ],
+     "note": "SAM supplies the methyl."
+    },
+    {
+     "n": 3,
+     "reaction": "Creatine taken up into muscle and brain",
+     "enzyme": "Creatine transporter SLC6A8",
+     "cofactors": [
+      "creatine"
+     ],
+     "note": "Uptake into consumer tissues."
+    },
+    {
+     "n": 4,
+     "reaction": "Creatine + ATP ⇄ phosphocreatine + ADP",
+     "enzyme": "Creatine kinase",
+     "cofactors": [
+      "phosphorus"
+     ],
+     "note": "Stores high-energy phosphate at rest."
+    },
+    {
+     "n": 5,
+     "reaction": "Phosphocreatine + ADP → creatine + ATP",
+     "enzyme": "Creatine kinase",
+     "cofactors": [
+      "phosphorus"
+     ],
+     "note": "Short-term buffer in bursts of work."
+    },
+    {
+     "n": 6,
+     "reaction": "Phosphocreatine → creatinine (excreted)",
+     "enzyme": "Spontaneous",
+     "note": "The daily loss that synthesis must replace."
+    }
+   ],
+   "nutrients": [
+    "arginine",
+    "glycine",
+    "methionine",
+    "creatine",
+    "phosphorus"
+   ],
+   "whenBlocked": "No vitamin cofactor gates this pathway, but it leans on methylation: creatine synthesis spends about 40% of SAM methyl groups, so folate, B12 and methionine supply matter (Brosnan 2011). Vegetarians eat almost no creatine and depend on making it (Brosnan 2011); in a 2019–20 survey, 39% of Indian adults called themselves vegetarian (Pew 2021).",
+   "links": [
+    {
+     "label": "Reactome: Creatine metabolism",
+     "url": "https://reactome.org/content/detail/R-HSA-71288"
+    }
+   ],
+   "refs": [
+    "rx-creatine",
+    "brosnan-2011",
+    "pew-2021-diet"
+   ]
+  },
+  {
+   "id": "iron-handling",
+   "name": "Iron absorption, transport and recycling",
+   "category": "sensing",
+   "oneLiner": "The body absorbs a little iron, recycles a lot, and uses copper and vitamin C to move it.",
+   "what": "Iron losses are small, so absorption sets how much iron the body holds. Gut cells reduce dietary iron with an ascorbate-linked reductase, take it up, and export it through ferroportin; copper ferroxidases load it onto transferrin. Macrophages recycle iron from old red cells. The liver hormone hepcidin senses stores and shuts ferroportin when there is enough.",
+   "shape": "linear",
+   "compartments": [
+    "membrane",
+    "cytosol",
+    "mitochondria",
+    "extracellular"
+   ],
+   "cells": [
+    "enterocyte",
+    "hepatocyte",
+    "erythroblast",
+    "red-blood-cell"
+   ],
+   "flux": "Each day the gut exports only 1–2 mg of iron to blood, while macrophages recycle 20–25 mg from old red cells (Muckenthaler 2017).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Fe3+ → Fe2+ at the gut brush border",
+     "enzyme": "Duodenal cytochrome b (DcytB)",
+     "cofactors": [
+      "iron",
+      "vitamin-c"
+     ],
+     "note": "Ascorbate-dependent reductase."
+    },
+    {
+     "n": 2,
+     "reaction": "Fe2+ enters the enterocyte",
+     "enzyme": "Divalent metal transporter 1 (DMT1)",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "The main non-heme iron door."
+    },
+    {
+     "n": 3,
+     "reaction": "Fe2+ stored as ferritin or exported",
+     "enzyme": "Ferritin; ferroportin",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Ferroportin exports iron to blood."
+    },
+    {
+     "n": 4,
+     "reaction": "Fe2+ → Fe3+ for loading onto transferrin",
+     "enzyme": "Hephaestin (gut) and ceruloplasmin (plasma)",
+     "cofactors": [
+      "copper"
+     ],
+     "note": "Copper ferroxidases."
+    },
+    {
+     "n": 5,
+     "reaction": "Transferrin–iron taken up by cells",
+     "enzyme": "Transferrin receptor 1",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Endocytosed; iron mainly routed to mitochondria for heme and iron-sulphur clusters."
+    },
+    {
+     "n": 6,
+     "reaction": "Old red cells engulfed; iron re-exported",
+     "enzyme": "Macrophages via ferroportin",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Supplies most iron for new red cells."
+    },
+    {
+     "n": 7,
+     "reaction": "Hepcidin binds ferroportin and blocks export",
+     "enzyme": "Hepcidin (from liver)",
+     "note": "Rises with iron stores and inflammation; falls when marrow needs iron."
+    }
+   ],
+   "nutrients": [
+    "iron",
+    "vitamin-c",
+    "copper"
+   ],
+   "whenBlocked": "Copper deficiency brings anaemia, and ceruloplasmin defects trap iron in cells because the ferroxidase step fails (IOM copper). Inflammation raises hepcidin and locks iron away from the marrow (Ganz 2013).",
+   "links": [
+    {
+     "label": "Reactome: Iron uptake and transport",
+     "url": "https://reactome.org/content/detail/R-HSA-917937"
+    }
+   ],
+   "refs": [
+    "rx-iron",
+    "lpi-iron",
+    "muckenthaler-2017",
+    "ganz-2013",
+    "up-cybrd1",
+    "up-heph",
+    "up-cp",
+    "iom-iron",
+    "iom-copper"
+   ]
+  },
+  {
+   "id": "nucleotide-synthesis",
+   "name": "Nucleotide (purine, pyrimidine, thymidylate) synthesis",
+   "category": "biosynthesis",
+   "oneLiner": "Folate carbons, amino-acid nitrogens and ribose from sugar build the letters of DNA.",
+   "what": "Dividing cells must build new DNA and RNA. Purines are assembled on ribose phosphate from glycine, glutamine, aspartate, CO2 and two folate-carried carbons. Pyrimidines start from glutamine, bicarbonate and aspartate, with an FMN enzyme in mitochondria. Iron-containing ribonucleotide reductase makes DNA building blocks, and folate supplies the methyl that turns dUMP into thymidylate.",
+   "shape": "linear",
+   "compartments": [
+    "cytosol",
+    "mitochondria"
+   ],
+   "cells": [
+    "erythroblast",
+    "enterocyte",
+    "t-cell"
+   ],
+   "flux": "The body replaces about 330 billion cells a day, close to 90% of them blood cells, and each must copy its DNA (Sender 2021). Activated T cells need new pyrimidines to multiply (Peeters 2021).",
+   "steps": [
+    {
+     "n": 1,
+     "reaction": "Ribose-5-phosphate → PRPP",
+     "enzyme": "PRPP synthetase",
+     "note": "Ribose comes from the pentose phosphate pathway."
+    },
+    {
+     "n": 2,
+     "reaction": "PRPP + glutamine → 5-phosphoribosylamine",
+     "enzyme": "Amidophosphoribosyltransferase",
+     "cofactors": [
+      "glutamine",
+      "magnesium",
+      "iron"
+     ],
+     "note": "First purine step; an iron-sulphur enzyme."
+    },
+    {
+     "n": 3,
+     "reaction": "Ring built from glycine, aspartate, CO2 and two formyl-folates → IMP",
+     "enzyme": "Purine pathway enzymes",
+     "cofactors": [
+      "glycine",
+      "folate"
+     ],
+     "note": "10-Formyl-THF donates two carbons."
+    },
+    {
+     "n": 4,
+     "reaction": "IMP → AMP and GMP",
+     "enzyme": "IMP branch-point enzymes",
+     "note": "The two purine letters."
+    },
+    {
+     "n": 5,
+     "reaction": "Glutamine + bicarbonate + aspartate → dihydroorotate",
+     "enzyme": "CAD (multifunctional enzyme)",
+     "cofactors": [
+      "glutamine"
+     ],
+     "note": "First three pyrimidine steps."
+    },
+    {
+     "n": 6,
+     "reaction": "Dihydroorotate → orotate",
+     "enzyme": "Dihydroorotate dehydrogenase",
+     "cofactors": [
+      "riboflavin"
+     ],
+     "note": "FMN enzyme on the inner mitochondrial membrane."
+    },
+    {
+     "n": 7,
+     "reaction": "Orotate + PRPP → UMP",
+     "enzyme": "UMP synthase",
+     "note": "All other pyrimidines derive from UMP."
+    },
+    {
+     "n": 8,
+     "reaction": "Ribonucleotides → deoxyribonucleotides",
+     "enzyme": "Ribonucleotide reductase",
+     "cofactors": [
+      "iron"
+     ],
+     "note": "Iron centre makes the radical that removes an oxygen."
+    },
+    {
+     "n": 9,
+     "reaction": "dUMP + 5,10-methylene-THF → dTMP",
+     "enzyme": "Thymidylate synthase",
+     "cofactors": [
+      "folate"
+     ],
+     "note": "Folate gives the methyl of thymine."
+    },
+    {
+     "n": 10,
+     "reaction": "Dihydrofolate → tetrahydrofolate",
+     "enzyme": "Dihydrofolate reductase",
+     "cofactors": [
+      "folate",
+      "niacin"
+     ],
+     "note": "NADPH-dependent; keeps folate in its working form."
+    }
+   ],
+   "nutrients": [
+    "folate",
+    "vitamin-b12",
+    "glutamine",
+    "glycine",
+    "magnesium",
+    "iron",
+    "riboflavin",
+    "niacin"
+   ],
+   "whenBlocked": "Short of folate, or of B12 which keeps folate usable, cells lack 5,10-methylene-THF for thymidylate. Marrow and other fast-dividing cells turn megaloblastic, giving large red cells and hypersegmented neutrophils (IOM folate, IOM B12).",
+   "links": [
+    {
+     "label": "Reactome: Purine ribonucleoside monophosphate biosynthesis",
+     "url": "https://reactome.org/content/detail/R-HSA-73817"
+    },
+    {
+     "label": "Reactome: Pyrimidine biosynthesis",
+     "url": "https://reactome.org/content/detail/R-HSA-500753"
+    }
+   ],
+   "refs": [
+    "rx-purine",
+    "rx-pyrimidine",
+    "sender-2021",
+    "up-ppat",
+    "up-dhodh",
+    "up-rrm2",
+    "up-dhfr",
+    "iom-folate",
+    "iom-b12",
+    "peeters-2021"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "rx-glycolysis",
+   "title": "Reactome pathway: Glycolysis (R-HSA-70171)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-70171",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-ppp",
+   "title": "Reactome pathway: Pentose phosphate pathway (R-HSA-71336)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-71336",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-pyruvate",
+   "title": "Reactome pathway: Pyruvate metabolism (R-HSA-70268)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-70268",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-tca",
+   "title": "Reactome pathway: Citric acid cycle (TCA cycle) (R-HSA-71403)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-71403",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-etc",
+   "title": "Reactome pathway: Respiratory electron transport (R-HSA-611105)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-611105",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-fao",
+   "title": "Reactome pathway: Mitochondrial fatty acid beta-oxidation (R-HSA-77289)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-77289",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-carnitine",
+   "title": "Reactome pathway: Carnitine shuttle (R-HSA-200425)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-200425",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-gng",
+   "title": "Reactome pathway: Gluconeogenesis (R-HSA-70263)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-70263",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-glycogen-syn",
+   "title": "Reactome pathway: Glycogen synthesis (R-HSA-3322077)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-3322077",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-glycogen-brk",
+   "title": "Reactome pathway: Glycogen breakdown (glycogenolysis) (R-HSA-70221)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-70221",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-ketone",
+   "title": "Reactome pathway: Synthesis of ketone bodies (R-HSA-77111)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-77111",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-sulfur",
+   "title": "Reactome pathway: Sulfur amino acid metabolism (R-HSA-1614635)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-1614635",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-folate",
+   "title": "Reactome pathway: Metabolism of folate and pterines (R-HSA-196757)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-196757",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-transsulf",
+   "title": "Reactome pathway: Cysteine formation from homocysteine (R-HSA-1614603)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-1614603",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-gsh",
+   "title": "Reactome pathway: Glutathione synthesis and recycling (R-HSA-174403)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-174403",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-urea",
+   "title": "Reactome pathway: Urea cycle (R-HSA-70635)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-70635",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-heme",
+   "title": "Reactome pathway: Heme biosynthesis (R-HSA-189451)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-189451",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-collagen",
+   "title": "Reactome pathway: Collagen biosynthesis and modifying enzymes (R-HSA-1650814)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-1650814",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-retinoid",
+   "title": "Reactome pathway: The canonical retinoid cycle in rods (twilight vision) (R-HSA-2453902)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-2453902",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-thyroxine",
+   "title": "Reactome pathway: Thyroxine biosynthesis (R-HSA-209968)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-209968",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-gla",
+   "title": "Reactome pathway: Gamma-carboxylation of protein precursors (R-HSA-159740)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-159740",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-vitk",
+   "title": "Reactome pathway: Metabolism of vitamin K (R-HSA-6806664)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-6806664",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-catechol",
+   "title": "Reactome pathway: Catecholamine biosynthesis (R-HSA-209905)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-209905",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-serotonin",
+   "title": "Reactome pathway: Serotonin and melatonin biosynthesis (R-HSA-209931)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-209931",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-nicotinate",
+   "title": "Reactome pathway: Nicotinate metabolism (R-HSA-196807)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-196807",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-arachidonate",
+   "title": "Reactome pathway: Arachidonate metabolism (R-HSA-2142753)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-2142753",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-ros",
+   "title": "Reactome pathway: Detoxification of reactive oxygen species (R-HSA-3299685)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-3299685",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-creatine",
+   "title": "Reactome pathway: Creatine metabolism (R-HSA-71288)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-71288",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-iron",
+   "title": "Reactome pathway: Iron uptake and transport (R-HSA-917937)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-917937",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-purine",
+   "title": "Reactome pathway: Purine ribonucleoside monophosphate biosynthesis (R-HSA-73817)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-73817",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "rx-pyrimidine",
+   "title": "Reactome pathway: Pyrimidine biosynthesis (R-HSA-500753)",
+   "publisher": "Reactome Knowledgebase",
+   "year": 2026,
+   "url": "https://reactome.org/content/detail/R-HSA-500753",
+   "type": "database",
+   "authors": "Reactome Knowledgebase (EMBL-EBI, OICR, NYU Langone Health)",
+   "expertise": "Expert-curated, peer-reviewed human pathway database; each reaction is literature-referenced"
+  },
+  {
+   "id": "up-pfkm",
+   "title": "UniProtKB P08237: ATP-dependent 6-phosphofructokinase, muscle type (PFKM) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P08237/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-pgk1",
+   "title": "UniProtKB P00558: Phosphoglycerate kinase 1 (PGK1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00558/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-pkm",
+   "title": "UniProtKB P14618: Pyruvate kinase PKM (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P14618/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-tkt",
+   "title": "UniProtKB P29401: Transketolase (TKT) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P29401/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-pdha1",
+   "title": "UniProtKB P08559: Pyruvate dehydrogenase E1 subunit alpha (PDHA1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P08559/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-dlat",
+   "title": "UniProtKB P10515: Dihydrolipoyllysine acetyltransferase, PDH complex E2 (DLAT) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P10515/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-dld",
+   "title": "UniProtKB P09622: Dihydrolipoyl dehydrogenase (DLD) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P09622/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-aco2",
+   "title": "UniProtKB Q99798: Aconitase, mitochondrial (ACO2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q99798/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-idh3a",
+   "title": "UniProtKB P50213: Isocitrate dehydrogenase [NAD] subunit alpha (IDH3A) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P50213/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ogdh",
+   "title": "UniProtKB Q02218: 2-oxoglutarate dehydrogenase E1 (OGDH) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q02218/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-sdha",
+   "title": "UniProtKB P31040: Succinate dehydrogenase flavoprotein subunit (SDHA) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P31040/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ndufs1",
+   "title": "UniProtKB P28331: NADH-ubiquinone oxidoreductase 75 kDa subunit (NDUFS1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P28331/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-mtco2",
+   "title": "UniProtKB P00403: Cytochrome c oxidase subunit 2 (MT-CO2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00403/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-acadm",
+   "title": "UniProtKB P11310: Medium-chain acyl-CoA dehydrogenase (ACADM) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P11310/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-pcca",
+   "title": "UniProtKB P05165: Propionyl-CoA carboxylase alpha (PCCA) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P05165/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-mmut",
+   "title": "UniProtKB P22033: Methylmalonyl-CoA mutase (MMUT) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P22033/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-pc",
+   "title": "UniProtKB P11498: Pyruvate carboxylase (PC) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P11498/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-pck1",
+   "title": "UniProtKB P35558: Phosphoenolpyruvate carboxykinase, cytosolic (PCK1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P35558/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-fbp1",
+   "title": "UniProtKB P09467: Fructose-1,6-bisphosphatase 1 (FBP1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P09467/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-pygl",
+   "title": "UniProtKB P06737: Glycogen phosphorylase, liver form (PYGL) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P06737/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-shmt1",
+   "title": "UniProtKB P34896: Serine hydroxymethyltransferase, cytosolic (SHMT1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P34896/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-mthfr",
+   "title": "UniProtKB P42898: Methylenetetrahydrofolate reductase (MTHFR) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P42898/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-mtr",
+   "title": "UniProtKB Q99707: Methionine synthase (MTR) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q99707/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-mtrr",
+   "title": "UniProtKB Q9UBK8: Methionine synthase reductase (MTRR) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q9UBK8/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-mat1a",
+   "title": "UniProtKB Q00266: S-adenosylmethionine synthase type 1 (MAT1A) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q00266/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ahcy",
+   "title": "UniProtKB P23526: Adenosylhomocysteinase (AHCY) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P23526/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-bhmt",
+   "title": "UniProtKB Q93088: Betaine-homocysteine S-methyltransferase 1 (BHMT) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q93088/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-cbs",
+   "title": "UniProtKB P35520: Cystathionine beta-synthase (CBS) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P35520/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-cth",
+   "title": "UniProtKB P32929: Cystathionine gamma-lyase (CTH) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P32929/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-gss",
+   "title": "UniProtKB P48637: Glutathione synthetase (GSS) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P48637/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-gpx1",
+   "title": "UniProtKB P07203: Glutathione peroxidase 1 (GPX1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P07203/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-gsr",
+   "title": "UniProtKB P00390: Glutathione reductase (GSR) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00390/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-arg1",
+   "title": "UniProtKB P05089: Arginase-1 (ARG1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P05089/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-got2",
+   "title": "UniProtKB P00505: Aspartate aminotransferase, mitochondrial (GOT2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00505/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-alas2",
+   "title": "UniProtKB P22557: 5-aminolevulinate synthase, erythroid (ALAS2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P22557/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-alad",
+   "title": "UniProtKB P13716: Delta-aminolevulinic acid dehydratase (ALAD) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P13716/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ppox",
+   "title": "UniProtKB P50336: Protoporphyrinogen oxidase (PPOX) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P50336/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-fech",
+   "title": "UniProtKB P22830: Ferrochelatase (FECH) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P22830/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-p4ha1",
+   "title": "UniProtKB P13674: Prolyl 4-hydroxylase subunit alpha-1 (P4HA1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P13674/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-plod1",
+   "title": "UniProtKB Q02809: Lysyl hydroxylase 1 (PLOD1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q02809/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-lox",
+   "title": "UniProtKB P28300: Lysyl oxidase (LOX) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P28300/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-rdh8",
+   "title": "UniProtKB Q9NYR8: Retinol dehydrogenase 8 (RDH8) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q9NYR8/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-rpe65",
+   "title": "UniProtKB Q16518: Retinoid isomerohydrolase (RPE65) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q16518/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-rdh5",
+   "title": "UniProtKB Q92781: Retinol dehydrogenase 5 (RDH5) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q92781/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-slc5a5",
+   "title": "UniProtKB Q92911: Sodium/iodide symporter (SLC5A5, NIS) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q92911/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-duox2",
+   "title": "UniProtKB Q9NRD8: Dual oxidase 2 (DUOX2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q9NRD8/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-tpo",
+   "title": "UniProtKB P07202: Thyroid peroxidase (TPO) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P07202/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-iyd",
+   "title": "UniProtKB Q6PHW0: Iodotyrosine deiodinase 1 (IYD) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q6PHW0/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-dio2",
+   "title": "UniProtKB Q92813: Type II iodothyronine deiodinase (DIO2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q92813/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-vkorc1",
+   "title": "UniProtKB Q9BQB6: Vitamin K epoxide reductase complex subunit 1 (VKORC1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q9BQB6/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ggcx",
+   "title": "UniProtKB P38435: Vitamin K-dependent gamma-carboxylase (GGCX) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P38435/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-cyp2r1",
+   "title": "UniProtKB Q6VVX0: Vitamin D 25-hydroxylase (CYP2R1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q6VVX0/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-cyp27b1",
+   "title": "UniProtKB O15528: 25-hydroxyvitamin D 1-alpha-hydroxylase (CYP27B1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/O15528/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-alpl",
+   "title": "UniProtKB P05186: Alkaline phosphatase, tissue-nonspecific (ALPL) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P05186/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-pah",
+   "title": "UniProtKB P00439: Phenylalanine-4-hydroxylase (PAH) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00439/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-th",
+   "title": "UniProtKB P07101: Tyrosine 3-monooxygenase (TH) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P07101/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ddc",
+   "title": "UniProtKB P20711: Aromatic-L-amino-acid decarboxylase (DDC) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P20711/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-dbh",
+   "title": "UniProtKB P09172: Dopamine beta-hydroxylase (DBH) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P09172/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-tph2",
+   "title": "UniProtKB Q8IWU9: Tryptophan 5-hydroxylase 2 (TPH2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q8IWU9/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-tdo2",
+   "title": "UniProtKB P48775: Tryptophan 2,3-dioxygenase (TDO2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P48775/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-kmo",
+   "title": "UniProtKB O15229: Kynurenine 3-monooxygenase (KMO) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/O15229/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-kynu",
+   "title": "UniProtKB Q16719: Kynureninase (KYNU) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q16719/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-haao",
+   "title": "UniProtKB P46952: 3-hydroxyanthranilate 3,4-dioxygenase (HAAO) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P46952/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-nmnat1",
+   "title": "UniProtKB Q9HAN9: NMN/NaMN adenylyltransferase 1 (NMNAT1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q9HAN9/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ptgs1",
+   "title": "UniProtKB P23219: Prostaglandin G/H synthase 1 (PTGS1, COX-1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P23219/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ptgs2",
+   "title": "UniProtKB P35354: Prostaglandin G/H synthase 2 (PTGS2, COX-2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P35354/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ptges",
+   "title": "UniProtKB O14684: Prostaglandin E synthase (PTGES) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/O14684/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-alox5",
+   "title": "UniProtKB P09917: Arachidonate 5-lipoxygenase (ALOX5) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P09917/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-alox15",
+   "title": "UniProtKB P16050: Polyunsaturated fatty acid lipoxygenase ALOX15 (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P16050/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-cyp4f2",
+   "title": "UniProtKB P78329: Cytochrome P450 4F2 (CYP4F2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P78329/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-sod1",
+   "title": "UniProtKB P00441: Superoxide dismutase [Cu-Zn] (SOD1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00441/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-sod2",
+   "title": "UniProtKB P04179: Superoxide dismutase [Mn] (SOD2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P04179/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-cat",
+   "title": "UniProtKB P04040: Catalase (CAT) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P04040/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-txnrd1",
+   "title": "UniProtKB Q16881: Thioredoxin reductase 1 (TXNRD1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q16881/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-cybrd1",
+   "title": "UniProtKB Q53TN4: Duodenal cytochrome b (CYBRD1, DcytB) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q53TN4/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-heph",
+   "title": "UniProtKB Q9BQS7: Hephaestin (HEPH) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q9BQS7/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-cp",
+   "title": "UniProtKB P00450: Ceruloplasmin (CP) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00450/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-ppat",
+   "title": "UniProtKB Q06203: Amidophosphoribosyltransferase (PPAT) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q06203/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-dhodh",
+   "title": "UniProtKB Q02127: Dihydroorotate dehydrogenase (DHODH) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/Q02127/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-rrm2",
+   "title": "UniProtKB P31350: Ribonucleotide reductase subunit M2 (RRM2) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P31350/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-dhfr",
+   "title": "UniProtKB P00374: Dihydrofolate reductase (DHFR) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00374/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "lpi-thiamin",
+   "title": "Thiamin — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/thiamin",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-riboflavin",
+   "title": "Riboflavin — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/riboflavin",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-niacin",
+   "title": "Niacin — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/niacin",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-pantothenic",
+   "title": "Pantothenic Acid — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/pantothenic-acid",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-b6",
+   "title": "Vitamin B6 — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B6",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-biotin",
+   "title": "Biotin — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/biotin",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-folate",
+   "title": "Folate — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/folate",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-b12",
+   "title": "Vitamin B12 — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B12",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-vitk",
+   "title": "Vitamin K — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-K",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-vitc",
+   "title": "Vitamin C — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-C",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-vita",
+   "title": "Vitamin A — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-A",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-vite",
+   "title": "Vitamin E — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-E",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-vitd",
+   "title": "Vitamin D — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-D",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-selenium",
+   "title": "Selenium — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/selenium",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-iodine",
+   "title": "Iodine — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/iodine",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-copper",
+   "title": "Copper — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/copper",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-iron",
+   "title": "Iron — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/iron",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-magnesium",
+   "title": "Magnesium — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/magnesium",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-zinc",
+   "title": "Zinc — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/zinc",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-manganese",
+   "title": "Manganese — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/manganese",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-calcium",
+   "title": "Calcium — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/calcium",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "lpi-phosphorus",
+   "title": "Phosphorus — Micronutrient Information Center",
+   "publisher": "Linus Pauling Institute, Oregon State University",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/phosphorus",
+   "type": "fact-sheet",
+   "authors": "Linus Pauling Institute Micronutrient Information Center",
+   "expertise": "University research institute's expert-written, peer-reviewed micronutrient article"
+  },
+  {
+   "id": "iom-niacin",
+   "title": "Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline — Niacin",
+   "publisher": "National Academies Press",
+   "year": 1998,
+   "url": "https://www.nationalacademies.org/read/6015/chapter/8",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 1998 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-b6",
+   "title": "Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline — Vitamin B6",
+   "publisher": "National Academies Press",
+   "year": 1998,
+   "url": "https://www.nationalacademies.org/read/6015/chapter/9",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 1998 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-folate",
+   "title": "Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline — Folate",
+   "publisher": "National Academies Press",
+   "year": 1998,
+   "url": "https://www.nationalacademies.org/read/6015/chapter/10",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 1998 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-b12",
+   "title": "Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline — Vitamin B12",
+   "publisher": "National Academies Press",
+   "year": 1998,
+   "url": "https://www.nationalacademies.org/read/6015/chapter/11",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 1998 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-biotin",
+   "title": "Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline — Biotin",
+   "publisher": "National Academies Press",
+   "year": 1998,
+   "url": "https://www.nationalacademies.org/read/6015/chapter/13",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 1998 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-vitd",
+   "title": "Dietary Reference Intakes for Calcium, Phosphorus, Magnesium, Vitamin D, and Fluoride — Vitamin D",
+   "publisher": "National Academies Press",
+   "year": 1997,
+   "url": "https://www.nationalacademies.org/read/5776/chapter/9",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 1997 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-magnesium",
+   "title": "Dietary Reference Intakes for Calcium, Phosphorus, Magnesium, Vitamin D, and Fluoride — Magnesium",
+   "publisher": "National Academies Press",
+   "year": 1997,
+   "url": "https://www.nationalacademies.org/read/5776/chapter/8",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 1997 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-vitk",
+   "title": "Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, … and Zinc — Vitamin K",
+   "publisher": "National Academies Press",
+   "year": 2001,
+   "url": "https://www.nationalacademies.org/read/10026/chapter/7",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 2001 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-copper",
+   "title": "Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, … and Zinc — Copper",
+   "publisher": "National Academies Press",
+   "year": 2001,
+   "url": "https://www.nationalacademies.org/read/10026/chapter/9",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 2001 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-iodine",
+   "title": "Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, … and Zinc — Iodine",
+   "publisher": "National Academies Press",
+   "year": 2001,
+   "url": "https://www.nationalacademies.org/read/10026/chapter/10",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 2001 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "iom-iron",
+   "title": "Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, … and Zinc — Iron",
+   "publisher": "National Academies Press",
+   "year": 2001,
+   "url": "https://www.nationalacademies.org/read/10026/chapter/11",
+   "type": "guideline",
+   "authors": "Institute of Medicine (US) Food and Nutrition Board",
+   "expertise": "Institute of Medicine 2001 — the US/Canada Dietary Reference Intakes expert panel report"
+  },
+  {
+   "id": "tornroth-2008",
+   "title": "Opening and closing the metabolite gate (Törnroth-Horsefield, Neutze)",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "year": 2008,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2604989/",
+   "type": "review",
+   "authors": "Törnroth-Horsefield S, Neutze R",
+   "expertise": "Peer-reviewed commentary by structural biologists, PNAS 2008"
+  },
+  {
+   "id": "vanwijk-2005",
+   "title": "The energy-less red blood cell is lost: erythrocyte enzyme abnormalities of glycolysis",
+   "publisher": "Blood",
+   "year": 2005,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16051738/",
+   "type": "review",
+   "authors": "van Wijk R, van Solinge WW",
+   "expertise": "Peer-reviewed review by red-cell enzymology laboratory, Blood 2005"
+  },
+  {
+   "id": "cappellini-2008",
+   "title": "Glucose-6-phosphate dehydrogenase deficiency",
+   "publisher": "The Lancet",
+   "year": 2008,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18177777/",
+   "type": "review",
+   "authors": "Cappellini MD, Fiorelli G",
+   "expertise": "Peer-reviewed clinical review by haematologists, Lancet 2008"
+  },
+  {
+   "id": "mak-g6pd",
+   "title": "Glucose-6-Phosphate Dehydrogenase Deficiency (StatPearls)",
+   "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+   "year": 2025,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29262208/",
+   "type": "review",
+   "authors": "Mak GK, Shah M",
+   "expertise": "Peer-reviewed clinical reference chapter, updated 2025"
+  },
+  {
+   "id": "sender-2021",
+   "title": "The distribution of cellular turnover in the human body",
+   "publisher": "Nature Medicine",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33432173/",
+   "type": "mechanism",
+   "authors": "Sender R, Milo R",
+   "expertise": "Quantitative whole-body estimate by Weizmann Institute systems biologists, Nature Medicine 2021"
+  },
+  {
+   "id": "muckenthaler-2017",
+   "title": "A red carpet for iron metabolism",
+   "publisher": "Cell",
+   "year": 2017,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5706455/",
+   "type": "review",
+   "authors": "Muckenthaler MU, Rivella S, Hentze MW, Galy B",
+   "expertise": "Peer-reviewed review by leading iron-biology groups, Cell 2017"
+  },
+  {
+   "id": "ganz-2013",
+   "title": "Systemic iron homeostasis",
+   "publisher": "Physiological Reviews",
+   "year": 2013,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24137020/",
+   "type": "review",
+   "authors": "Ganz T",
+   "expertise": "Peer-reviewed review by a discoverer of hepcidin biology, Physiol Rev 2013"
+  },
+  {
+   "id": "verzijl-2000",
+   "title": "Effect of collagen turnover on the accumulation of advanced glycation end products",
+   "publisher": "Journal of Biological Chemistry",
+   "year": 2000,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10976109/",
+   "type": "mechanism",
+   "authors": "Verzijl N, DeGroot J, Thorpe SR, et al.",
+   "expertise": "Peer-reviewed human tissue study using aspartate racemization dating, J Biol Chem 2000"
+  },
+  {
+   "id": "heinemeier-2013",
+   "title": "Lack of tissue renewal in human adult Achilles tendon is revealed by nuclear bomb 14C",
+   "publisher": "FASEB Journal",
+   "year": 2013,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23401563/",
+   "type": "mechanism",
+   "authors": "Heinemeier KM, Schjerling P, Heinemeier J, et al.",
+   "expertise": "Peer-reviewed bomb-pulse carbon-14 study of 28 human tendons, FASEB J 2013"
+  },
+  {
+   "id": "lamb-2004",
+   "title": "Dark adaptation and the retinoid cycle of vision",
+   "publisher": "Progress in Retinal and Eye Research",
+   "year": 2004,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15177205/",
+   "type": "review",
+   "authors": "Lamb TD, Pugh EN Jr",
+   "expertise": "Peer-reviewed review by photoreceptor physiologists, Prog Retin Eye Res 2004"
+  },
+  {
+   "id": "chen-2024",
+   "title": "The first steps of the visual cycle in human rod and cone photoreceptors",
+   "publisher": "Investigative Ophthalmology & Visual Science",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11223620/",
+   "type": "mechanism",
+   "authors": "Chen C, Adler L 4th, Milliken C, et al.",
+   "expertise": "Peer-reviewed measurement in isolated human photoreceptors, IOVS 2024"
+  },
+  {
+   "id": "owen-1967",
+   "title": "Brain metabolism during fasting",
+   "publisher": "Journal of Clinical Investigation",
+   "year": 1967,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/6061736/",
+   "type": "mechanism",
+   "authors": "Owen OE, Morgan AP, Kemp HG, et al.",
+   "expertise": "Classic human catheterisation study from George Cahill's group, J Clin Invest 1967"
+  },
+  {
+   "id": "rothman-1991",
+   "title": "Quantitation of hepatic glycogenolysis and gluconeogenesis in fasting humans with 13C NMR",
+   "publisher": "Science",
+   "year": 1991,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/1948033/",
+   "type": "mechanism",
+   "authors": "Rothman DL, Magnusson I, Katz LD, et al.",
+   "expertise": "Peer-reviewed human NMR study, Science 1991"
+  },
+  {
+   "id": "landau-1996",
+   "title": "Contributions of gluconeogenesis to glucose production in the fasted state",
+   "publisher": "Journal of Clinical Investigation",
+   "year": 1996,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/8755648/",
+   "type": "mechanism",
+   "authors": "Landau BR, Wahren J, Chandramouli V, et al.",
+   "expertise": "Peer-reviewed human deuterated-water tracer study, J Clin Invest 1996"
+  },
+  {
+   "id": "lopaschuk-2010",
+   "title": "Myocardial fatty acid metabolism in health and disease",
+   "publisher": "Physiological Reviews",
+   "year": 2010,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20086077/",
+   "type": "review",
+   "authors": "Lopaschuk GD, Ussher JR, Folmes CD, et al.",
+   "expertise": "Peer-reviewed review by cardiac metabolism researchers, Physiol Rev 2010"
+  },
+  {
+   "id": "talley-fao",
+   "title": "Biochemistry, Fatty Acid Oxidation (StatPearls)",
+   "publisher": "StatPearls Publishing (NCBI Bookshelf)",
+   "year": 2023,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32310462/",
+   "type": "review",
+   "authors": "Talley JT, Mohiuddin SS",
+   "expertise": "Peer-reviewed medical reference chapter, 2023"
+  },
+  {
+   "id": "adeva-2016",
+   "title": "Glycogen metabolism in humans",
+   "publisher": "BBA Clinical",
+   "year": 2016,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4802397/",
+   "type": "review",
+   "authors": "Adeva-Andany MM, González-Lucán M, Donapetry-García C, et al.",
+   "expertise": "Peer-reviewed review of human glycogen metabolism and its disorders, BBA Clin 2016"
+  },
+  {
+   "id": "stead-2006",
+   "title": "Is it time to reevaluate methyl balance in humans?",
+   "publisher": "American Journal of Clinical Nutrition",
+   "year": 2006,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16400042/",
+   "type": "review",
+   "authors": "Stead LM, Brosnan JT, Brosnan ME, et al.",
+   "expertise": "Peer-reviewed analysis by methyl-metabolism researchers, Am J Clin Nutr 2006"
+  },
+  {
+   "id": "brosnan-2011",
+   "title": "The metabolic burden of creatine synthesis",
+   "publisher": "Amino Acids",
+   "year": 2011,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21387089/",
+   "type": "review",
+   "authors": "Brosnan JT, da Silva RP, Brosnan ME",
+   "expertise": "Peer-reviewed quantitative review by amino-acid metabolism researchers, Amino Acids 2011"
+  },
+  {
+   "id": "lu-2013",
+   "title": "Glutathione synthesis",
+   "publisher": "Biochimica et Biophysica Acta",
+   "year": 2013,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3549305/",
+   "type": "review",
+   "authors": "Lu SC",
+   "expertise": "Peer-reviewed review by a glutathione researcher (Keck School of Medicine USC), BBA 2013"
+  },
+  {
+   "id": "weiner-2015",
+   "title": "Urea and ammonia metabolism and the control of renal nitrogen excretion",
+   "publisher": "Clinical Journal of the American Society of Nephrology",
+   "year": 2015,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4527031/",
+   "type": "review",
+   "authors": "Weiner ID, Mitch WE, Sands JM",
+   "expertise": "Peer-reviewed review by nephrologists, CJASN 2015"
+  },
+  {
+   "id": "haberle-2012",
+   "title": "Suggested guidelines for the diagnosis and management of urea cycle disorders",
+   "publisher": "Orphanet Journal of Rare Diseases",
+   "year": 2012,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3488504/",
+   "type": "guideline",
+   "authors": "Häberle J, Boddaert N, Burlina A, et al.",
+   "expertise": "European expert-consensus clinical guideline, 2012"
+  },
+  {
+   "id": "clarke-2008",
+   "title": "Normal bone anatomy and physiology",
+   "publisher": "Clinical Journal of the American Society of Nephrology",
+   "year": 2008,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3152283/",
+   "type": "review",
+   "authors": "Clarke B",
+   "expertise": "Peer-reviewed review by a Mayo Clinic bone specialist, CJASN 2008"
+  },
+  {
+   "id": "salvatore-2022",
+   "title": "The relevance of T3 in the management of hypothyroidism",
+   "publisher": "Lancet Diabetes & Endocrinology",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9987447/",
+   "type": "review",
+   "authors": "Salvatore D, Porcelli T, Ettleson MD, Bianco AC",
+   "expertise": "Peer-reviewed review by thyroid-hormone researchers, Lancet Diabetes Endocrinol 2022"
+  },
+  {
+   "id": "ricard-blum-2011",
+   "title": "The collagen family",
+   "publisher": "Cold Spring Harbor Perspectives in Biology",
+   "year": 2011,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3003457/",
+   "type": "review",
+   "authors": "Ricard-Blum S",
+   "expertise": "Peer-reviewed review by a collagen biochemist, CSH Perspect Biol 2011"
+  },
+  {
+   "id": "yano-2015",
+   "title": "Indigenous bacteria from the gut microbiota regulate host serotonin biosynthesis",
+   "publisher": "Cell",
+   "year": 2015,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4393509/",
+   "type": "mechanism",
+   "authors": "Yano JM, Yu K, Donaldson GP, et al.",
+   "expertise": "Peer-reviewed Caltech study, Cell 2015"
+  },
+  {
+   "id": "up-ndufv1",
+   "title": "UniProtKB P49821: NADH dehydrogenase [ubiquinone] flavoprotein 1 (NDUFV1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P49821/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-uqcrfs1",
+   "title": "UniProtKB P47985: Cytochrome b-c1 complex subunit Rieske (UQCRFS1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P47985/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-mtco1",
+   "title": "UniProtKB P00395: Cytochrome c oxidase subunit 1 (MT-CO1) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P00395/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "up-atp5f1b",
+   "title": "UniProtKB P06576: ATP synthase F1 subunit beta (ATP5F1B) (human)",
+   "publisher": "UniProt Consortium",
+   "year": 2026,
+   "url": "https://www.uniprot.org/uniprotkb/P06576/entry",
+   "type": "database",
+   "authors": "UniProt Consortium",
+   "expertise": "Reviewed Swiss-Prot entry; cofactor and location annotations curated from published experiments"
+  },
+  {
+   "id": "bikle-2011",
+   "title": "Vitamin D metabolism and function in the skin",
+   "publisher": "Molecular and Cellular Endocrinology",
+   "year": 2011,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3188673/",
+   "type": "review",
+   "authors": "Bikle DD",
+   "expertise": "Narrative review by a UCSF/VA endocrinologist who studies vitamin D in skin, Mol Cell Endocrinol 2011"
+  },
+  {
+   "id": "crooks-1998",
+   "title": "Leukotriene B4",
+   "publisher": "International Journal of Biochemistry & Cell Biology",
+   "year": 1998,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9608670/",
+   "type": "review",
+   "authors": "Crooks SW, Stockley RA",
+   "expertise": "Short narrative review by respiratory-medicine researchers, Queen Elizabeth Hospital Birmingham"
+  },
+  {
+   "id": "peeters-2021",
+   "title": "Mitochondrial-linked de novo pyrimidine biosynthesis dictates human T-cell proliferation but not expression of effector molecules",
+   "publisher": "Frontiers in Immunology",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8652221/",
+   "type": "mechanism",
+   "authors": "Peeters MJW, Aehnlich P, Pizzella A, et al.",
+   "expertise": "Laboratory study in activated human T cells, Herlev Hospital and University of Copenhagen"
+  },
+  {
+   "id": "pew-2021-diet",
+   "title": "In India, 81% limit meat in diet and 39% say they are vegetarian",
+   "publisher": "Pew Research Center",
+   "year": 2021,
+   "url": "https://www.pewresearch.org/short-reads/2021/07/08/eight-in-ten-indians-limit-meat-in-their-diets-and-four-in-ten-consider-themselves-vegetarian/",
+   "type": "survey",
+   "authors": "Pew Research Center",
+   "expertise": "Nationally representative survey, 29,999 face-to-face interviews, Nov 2019 to Mar 2020; \"vegetarian\" self-defined"
+  }
+ ]
+}

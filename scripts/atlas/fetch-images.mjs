@@ -16,7 +16,7 @@ function collectWiki(node, out) {
   if (Array.isArray(node)) node.forEach((x) => collectWiki(x, out));
   else if (node && typeof node === "object") {
     for (const [k, v] of Object.entries(node)) {
-      if (k === "wiki" && typeof v === "string" && v.trim()) out.add(v.trim());
+      if ((k === "wiki" || /Wiki$/.test(k)) && typeof v === "string" && v.trim()) out.add(v.trim());
       else collectWiki(v, out);
     }
   }

@@ -35,6 +35,16 @@ for (let i = 0; i < pmids.length; i += 100) {
   await sleep(400);
 }
 for (const u of others) {
+  // DOIs: confirm in the Crossref registry (publishers often bot-wall the landing page).
+  const doi = u.match(/doi\.org\/(10\.\d{4,}\/[^\s?#]+)/)?.[1];
+  if (doi) {
+    await sleep(300);
+    try {
+      const j = await (await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`)).json();
+      const t = j?.message?.title?.[0];
+      if (t) { ok.push(`${u} — Crossref: "${t.slice(0, 90)}"`); continue; }
+    } catch {}
+  }
   let status = 0;
   for (let attempt = 0; attempt < 2 && !(status >= 200 && status < 400); attempt++) {
     await sleep(1500);

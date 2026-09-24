@@ -28,6 +28,17 @@ did their worker briefs themselves because other applications held the CPU above
 | B | Body sites, archetypes, journey of a meal, labels, shelf loss | `body-b.json` | [b-body/LOG.md](b-body/LOG.md) |
 | P | Psychology of eating (added at the owner's request for behavioral experts) | `behavior-p.json` | [p-psychology/LOG.md](p-psychology/LOG.md) |
 
+**Round 2 (2026-09-24, owner's follow-up):** practical questions, deficiency cascades, a cell atlas,
+the chemistry, and illness case studies, under [PROTOCOL-2.md](PROTOCOL-2.md).
+
+| Queen | Territory | Output | Log |
+|---|---|---|---|
+| Q | 11 practical questions (takeout, minimum vegetables, ancestry without lab tests, unhappiness, rushing lunch, trusting your body, "feel fine" vs chronic disease, and more) plus a 4-week rotation | `questions.json` | [q-questions/LOG.md](q-questions/LOG.md) |
+| C1–C3 | "When you run out": what fails first, stores, stages, how the body compensates, for all 78 nutrients | `cascades-*.json` | [c1-cascades](c1-cascades/LOG.md), [c2-cascades](c2-cascades/LOG.md), [c3-cascades](c3-cascades/LOG.md) |
+| X | 25 pathways, step by step, with enzyme, nutrient cofactor, compartment, cells and flux | `pathways.json` | [x-chemistry/LOG.md](x-chemistry/LOG.md) |
+| Cell | 21 cell types: organ → tissue → cell zoom, a drawn cell with compartments, counts, turnover, what each consumes and how it copes without | `cells.json` | [cell-atlas/LOG.md](cell-atlas/LOG.md) |
+| D | 24 illness case studies (infection, inherited, autoimmune, chronic, treatment) | `cases.json` | [d-cases/LOG.md](d-cases/LOG.md) |
+
 External datasets ingested by script (`scripts/atlas/fetch-worldbank.mjs`):
 - World Bank World Development Indicators (WHO/UNICEF source data): anaemia in women, children and
   pregnant women; vitamin A supplementation; iodised salt; stunting. Latest year per country.

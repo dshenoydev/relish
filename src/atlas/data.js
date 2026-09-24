@@ -120,6 +120,27 @@ const behaviorFiles = pick("behavior-");
 const behaviorRefs = refIndex(behaviorFiles.flatMap((b) => b.refs || []));
 export const behavior = behaviorFiles.flatMap((b) => b.behavior || []);
 
+// ---------- part 2: cascades, pathways, cells, questions, cases ----------
+const cascadeFiles = pick("cascades-");
+const pathwayFiles = pick("pathways");
+const cellFiles = pick("cells");
+const questionFiles = pick("questions");
+const caseFiles = pick("cases");
+const part2Refs = refIndex([...cascadeFiles, ...pathwayFiles, ...cellFiles, ...questionFiles, ...caseFiles].flatMap((f) => [
+  ...(f.refs || []),
+  ...(f.rotation?.refs && typeof f.rotation.refs[0] === "object" ? f.rotation.refs : []),
+]));
+export const cascadeByNutrient = new Map(cascadeFiles.flatMap((f) => f.cascades || []).filter((c) => c.nutrient).map((c) => [c.nutrient, c]));
+export const pathways = pathwayFiles.flatMap((f) => f.pathways || []);
+export const pathwayById = new Map(pathways.map((p) => [p.id, p]));
+export const cells = cellFiles.flatMap((f) => f.cells || []);
+export const cellById = new Map(cells.map((c) => [c.id, c]));
+export const questions = questionFiles.flatMap((f) => f.questions || []);
+export const rotation = questionFiles.map((f) => f.rotation).find((r) => r && Array.isArray(r.weeks)) || null;
+export const cases = caseFiles.flatMap((f) => f.cases || []);
+export function pathwayName(id) { return pathwayById.get(id)?.name || id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }
+export function cellName(id) { return cellById.get(id)?.name || id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }
+
 // ---------- credibility ----------
 export const TIERS = {
   1: "Authoritative body",
@@ -143,7 +164,7 @@ export function imageFor(wiki) {
 export const worldbank = files["./data/worldbank.json"] || { layers: [] };
 
 // ---------- ref resolution ----------
-const globalRefs = new Map([...geoRefs, ...bodyRefs, ...frontierRefs, ...behaviorRefs]);
+const globalRefs = new Map([...geoRefs, ...bodyRefs, ...frontierRefs, ...behaviorRefs, ...part2Refs]);
 /** Resolve ref ids against a local index first, then the shared geo/body/frontier indexes. */
 export function resolveRefs(ids, local) {
   if (!Array.isArray(ids)) return [];

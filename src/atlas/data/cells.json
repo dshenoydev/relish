@@ -1,0 +1,2702 @@
+{
+  "cells": [
+    {
+      "id": "rod-photoreceptor",
+      "name": "Rod photoreceptor",
+      "shape": "rod",
+      "bodySite": "eyes",
+      "tissue": "Retina, outer nuclear layer",
+      "zoom": {
+        "organWiki": "Human eye",
+        "tissueWiki": "Retina",
+        "cellWiki": "Rod cell"
+      },
+      "skim": "A long, thin light-catcher at the back of the eye. It stacks hundreds of membrane discs full of rhodopsin and turns single photons into signals for night vision.",
+      "count": "About 92 million rods per retina, range 78–107 million (Curcio 1990, eight adult retinas)",
+      "turnover": "Each rod adds 80–90 new discs a day and replaces its whole outer segment every 9–13 days (rhesus monkey; Young 1971)",
+      "pathways": [
+        {
+          "id": "visual-cycle",
+          "compartments": [
+            "membrane"
+          ],
+          "note": "Light flips 11-cis-retinal inside rhodopsin to all-trans; the spent retinal leaves for the pigment epithelium to be reset."
+        },
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Retinas turn most glucose into lactate even with oxygen present, as tumours do; evidence points to photoreceptors as the main site."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Mitochondria crowd the inner segment, the ellipsoid, right below the disc stack."
+        },
+        {
+          "id": "antioxidant-network",
+          "compartments": [
+            "membrane"
+          ],
+          "note": "Disc membranes rich in DHA sit in bright light and oxygen, a setting that invites lipid oxidation."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-a",
+          "role": "Its aldehyde, 11-cis-retinal, is the light-sensitive part of rhodopsin."
+        },
+        {
+          "id": "omega-3-dha",
+          "role": "The main fatty acid of disc membranes; the retina holds on to it even when intake is low."
+        },
+        {
+          "id": "zinc",
+          "role": "Needed for the enzyme that converts retinol to retinal."
+        },
+        {
+          "id": "vitamin-e",
+          "role": "Fat-soluble antioxidant carried in membranes."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "vitamin-a",
+          "effect": "Rhodopsin cannot be rebuilt fast enough after light bleaches it, so dark adaptation slows. Night blindness is the earliest symptom of deficiency.",
+          "compensation": "The liver releases stored retinyl esters as retinol bound to its carrier protein, keeping vision normal until stores run low."
+        },
+        {
+          "nutrient": "zinc",
+          "effect": "Zinc is needed to make retinal and retinol-binding protein; low zinc is linked to less vitamin A released from the liver, which may contribute to night blindness.",
+          "compensation": "No rod-level workaround is described in the cited sources; the effect runs through the vitamin A supply."
+        },
+        {
+          "nutrient": "omega-3-dha",
+          "effect": "Mechanism only: low intake could in principle limit DHA for new discs; the cited source describes no deficiency effect on rods.",
+          "compensation": "The retina conserves and recycles DHA, so membranes stay rich in it even when omega-3 intake is low."
+        }
+      ],
+      "refs": [
+        "curcio-1990",
+        "young-1971",
+        "hurley-2021",
+        "lpi-vita",
+        "ods-vita",
+        "lpi-zn",
+        "lpi-efa",
+        "lpi-vite"
+      ]
+    },
+    {
+      "id": "retinal-pigment-epithelium",
+      "name": "Retinal pigment epithelium cell",
+      "shape": "epithelial",
+      "bodySite": "eyes",
+      "tissue": "Retina, pigmented layer against the choroid",
+      "zoom": {
+        "organWiki": "Human eye",
+        "tissueWiki": "Retina",
+        "cellWiki": "Retinal pigment epithelium"
+      },
+      "skim": "A dark, hexagonal nurse cell under the photoreceptors. Every day it eats their worn disc tips, recycles vitamin A back into light-ready form and hands them fuel.",
+      "count": "About 3.6 million per eye, range 2.1–4.7 million; density falls about 0.3% a year with age (Panda-Jonas 1996, 53 eyes)",
+      "turnover": "Each cell engulfs and digests 2,000–4,000 rod discs daily (rhesus monkey; Young 1971)",
+      "pathways": [
+        {
+          "id": "visual-cycle",
+          "compartments": [
+            "er",
+            "cytosol"
+          ],
+          "note": "Recycles all-trans-retinal back to 11-cis-retinal and returns it to the photoreceptors."
+        },
+        {
+          "id": "beta-oxidation",
+          "compartments": [
+            "mitochondria",
+            "lysosome"
+          ],
+          "note": "Fatty acids freed from digested outer-segment tips are burned in RPE mitochondria."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "RPE mitochondrial respiration is required for retinal survival in animal studies."
+        },
+        {
+          "id": "antioxidant-network",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Constant phagocytosis of oxidisable membranes in an oxygen-rich layer."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-a",
+          "role": "Takes up retinol from the blood and runs the chemistry that resets it for vision."
+        },
+        {
+          "id": "omega-3-dha",
+          "role": "Takes in DHA-rich disc tips every day as it digests shed outer segments."
+        },
+        {
+          "id": "zinc",
+          "role": "Needed for the retinol-to-retinal step and for retinol-binding protein."
+        },
+        {
+          "id": "vitamin-e",
+          "role": "Membrane antioxidant in a cell that handles oxidised lipids all day."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "vitamin-a",
+          "effect": "Less 11-cis-retinal returns to the rods, so the visual cycle stalls and night vision fails first.",
+          "compensation": "Liver stores buffer the supply; blood retinol does not fall until those stores are almost gone."
+        },
+        {
+          "nutrient": "zinc",
+          "effect": "Zinc is part of retinol-binding protein and the enzyme that makes retinal, so vitamin A handling can suffer.",
+          "compensation": "No RPE-level workaround is described in the cited sources."
+        },
+        {
+          "nutrient": "omega-3-dha",
+          "effect": "No specific deficiency effect on the RPE is described in the cited sources.",
+          "compensation": "The retina conserves and recycles DHA even when omega-3 intake is low."
+        }
+      ],
+      "refs": [
+        "panda-jonas-1996",
+        "young-1971",
+        "hurley-2021",
+        "lpi-vita",
+        "ods-vita",
+        "lpi-zn",
+        "lpi-efa",
+        "lpi-vite"
+      ]
+    },
+    {
+      "id": "erythroblast",
+      "name": "Erythroblast",
+      "shape": "generic",
+      "bodySite": "blood",
+      "tissue": "Red bone marrow, erythroblastic islands around a nurse macrophage",
+      "zoom": {
+        "organWiki": "Bone marrow",
+        "tissueWiki": "Haematopoiesis",
+        "cellWiki": "Nucleated red blood cell"
+      },
+      "skim": "The red cell's growing stage in the marrow. It divides fast, fills itself with haemoglobin, then throws out its own nucleus to become a reticulocyte.",
+      "count": "Marrow must supply about 2 × 10^11 new red cells a day, roughly 2.4 million every second (Dzierzak 2013)",
+      "turnover": "Four to five rapid divisions take a pro-erythroblast to a reticulocyte, which then matures in about a week (Dzierzak 2013)",
+      "pathways": [
+        {
+          "id": "heme-synthesis",
+          "compartments": [
+            "mitochondria",
+            "cytosol"
+          ],
+          "note": "Builds the iron-carrying heme for haemoglobin; the pathway needs vitamin B6."
+        },
+        {
+          "id": "iron-handling",
+          "compartments": [
+            "membrane",
+            "cytosol",
+            "mitochondria"
+          ],
+          "note": "Pulls in transferrin iron and delivers it to mitochondria for heme."
+        },
+        {
+          "id": "nucleotide-synthesis",
+          "compartments": [
+            "nucleus",
+            "cytosol"
+          ],
+          "note": "Fast division needs a steady supply of DNA building blocks made with folate."
+        },
+        {
+          "id": "one-carbon-methionine",
+          "compartments": [
+            "cytosol",
+            "mitochondria",
+            "nucleus"
+          ],
+          "note": "Vitamin B12 regenerates the folate form needed for DNA synthesis."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "iron",
+          "role": "Sits at the centre of each heme in haemoglobin."
+        },
+        {
+          "id": "folate",
+          "role": "Carries one-carbon units to make thymidine and purines for DNA."
+        },
+        {
+          "id": "vitamin-b12",
+          "role": "Keeps folate in circulation through methionine synthase."
+        },
+        {
+          "id": "vitamin-b6",
+          "role": "PLP is a coenzyme for heme synthesis."
+        },
+        {
+          "id": "copper",
+          "role": "Copper ferroxidases load iron onto transferrin for delivery."
+        },
+        {
+          "id": "riboflavin",
+          "role": "FAD is needed by the folate enzyme MTHFR."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "iron",
+          "effect": "Heme runs short, so cells divide into small, pale (microcytic, hypochromic) red cells.",
+          "compensation": "Hepcidin falls, letting the gut absorb more iron and stores release theirs, before anaemia appears."
+        },
+        {
+          "nutrient": "folate",
+          "effect": "DNA synthesis lags behind cell growth, so cells swell into large, immature megaloblasts.",
+          "compensation": "Megaloblastic anaemia takes months to show, partly because circulating red cells last about four months."
+        },
+        {
+          "nutrient": "vitamin-b12",
+          "effect": "Folate gets trapped in an unusable form, giving the same megaloblastic picture as folate deficiency.",
+          "compensation": "Body stores of about 1–5 mg mean deficiency can take several years to show; about 1–2% of a large oral dose is absorbed passively."
+        },
+        {
+          "nutrient": "vitamin-b6",
+          "effect": "Heme synthesis can slow, which may lead to a microcytic anaemia.",
+          "compensation": "Severe deficiency is uncommon; people with alcohol dependence are thought to be most at risk."
+        },
+        {
+          "nutrient": "copper",
+          "effect": "Iron cannot be loaded onto transferrin efficiently, so anaemia can appear despite iron being present.",
+          "compensation": "Uncommon; seen with gut defects or high supplemental zinc, and corrected by restoring copper."
+        }
+      ],
+      "refs": [
+        "dzierzak-2013",
+        "lpi-fe",
+        "lpi-folate",
+        "lpi-b12",
+        "lpi-b6",
+        "lpi-cu",
+        "lpi-riboflavin",
+        "ods-b12"
+      ]
+    },
+    {
+      "id": "red-blood-cell",
+      "name": "Red blood cell",
+      "shape": "rbc",
+      "bodySite": "blood",
+      "tissue": "Circulating blood",
+      "zoom": {
+        "organWiki": "Circulatory system",
+        "tissueWiki": "Blood",
+        "cellWiki": "Red blood cell"
+      },
+      "skim": "A biconcave bag of haemoglobin with no nucleus and no mitochondria. It carries oxygen out and carbon dioxide back for about four months, running on glucose alone.",
+      "count": "About 25 trillion, some 84% of all human cells by number (Sender 2016)",
+      "turnover": "Lives about 120 days; about 2.4 million new ones enter the blood every second (Dzierzak 2013)",
+      "pathways": [
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Its only ATP source, since it has no mitochondria."
+        },
+        {
+          "id": "pentose-phosphate",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "The main source of NADPH in a cell without mitochondria."
+        },
+        {
+          "id": "antioxidant-network",
+          "compartments": [
+            "cytosol",
+            "membrane"
+          ],
+          "note": "Glutathione, vitamin C and vitamin E guard haemoglobin and the membrane against oxidants."
+        },
+        {
+          "id": "transsulfuration-glutathione",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Glutathione is recycled by an FAD-dependent reductase using NADPH."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "iron",
+          "role": "Binds oxygen inside each haemoglobin heme."
+        },
+        {
+          "id": "riboflavin",
+          "role": "FAD for glutathione reductase, which recycles glutathione."
+        },
+        {
+          "id": "niacin",
+          "role": "Forms NADPH and NADH, the cell's reducing power."
+        },
+        {
+          "id": "selenium",
+          "role": "Part of glutathione peroxidase, which clears hydrogen peroxide."
+        },
+        {
+          "id": "vitamin-e",
+          "role": "Sits in the membrane and limits peroxide-driven haemolysis."
+        },
+        {
+          "id": "vitamin-c",
+          "role": "Water-soluble antioxidant in the red cell's defence set."
+        },
+        {
+          "id": "magnesium",
+          "role": "ATP exists mainly as a magnesium complex; glycolysis depends on it."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "vitamin-e",
+          "effect": "Membranes oxidise more easily and cells can burst early (haemolysis), reported in children with severe deficiency.",
+          "compensation": "Deficiency rarely comes from diet alone; it is mainly seen with fat malabsorption or genetic defects in vitamin E transport."
+        },
+        {
+          "nutrient": "riboflavin",
+          "effect": "Glutathione reductase, an FAD enzyme, loses activity and glutathione recycling weakens.",
+          "compensation": "None described in the cited sources; the review notes low riboflavin can weaken red-cell antioxidant defence."
+        },
+        {
+          "nutrient": "selenium",
+          "effect": "Glutathione peroxidase activity falls, leaving peroxides for other defences to handle.",
+          "compensation": "The red cell also has catalase and peroxiredoxin 2 to clear peroxide; how much of the gap they cover is not stated."
+        },
+        {
+          "nutrient": "iron",
+          "effect": "The cell cannot fix the problem itself; new red cells are simply made smaller and paler.",
+          "compensation": "Much of the daily iron need is met by recycling iron from old red cells."
+        }
+      ],
+      "refs": [
+        "sender-2016",
+        "dzierzak-2013",
+        "kuhn-2017",
+        "lpi-fe",
+        "lpi-riboflavin",
+        "lpi-niacin",
+        "lpi-se",
+        "lpi-vite",
+        "lpi-mg"
+      ]
+    },
+    {
+      "id": "hepatocyte",
+      "name": "Hepatocyte",
+      "shape": "generic",
+      "bodySite": "liver",
+      "tissue": "Liver lobule, plates of cells between blood sinusoids",
+      "zoom": {
+        "organWiki": "Liver",
+        "tissueWiki": "Lobules of liver",
+        "cellWiki": "Hepatocyte"
+      },
+      "skim": "The liver's workhorse. It makes glucose between meals, packs fat for export, builds clotting factors, starts activating vitamin D and banks iron and vitamin A.",
+      "count": "About 230 billion, uncertain by roughly 1.5-fold either way (Sender–Milo turnover dataset)",
+      "turnover": "Renewed continuously for life; the average adult hepatocyte is under three years old (Heinke 2022, radiocarbon dating)",
+      "pathways": [
+        {
+          "id": "gluconeogenesis",
+          "compartments": [
+            "mitochondria",
+            "cytosol",
+            "er"
+          ],
+          "note": "Makes new glucose from lactate, amino acids and glycerol during fasting."
+        },
+        {
+          "id": "glycogen",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Stores glucose after meals and releases it between them."
+        },
+        {
+          "id": "beta-oxidation",
+          "compartments": [
+            "mitochondria",
+            "peroxisome"
+          ],
+          "note": "Burns fatty acids for fuel during fasting."
+        },
+        {
+          "id": "ketogenesis",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Turns fat into ketones for the brain and muscle in long fasts."
+        },
+        {
+          "id": "urea-cycle",
+          "compartments": [
+            "mitochondria",
+            "cytosol"
+          ],
+          "note": "Converts ammonia from protein breakdown into urea; arginase needs manganese."
+        },
+        {
+          "id": "one-carbon-methionine",
+          "compartments": [
+            "cytosol",
+            "mitochondria",
+            "nucleus"
+          ],
+          "note": "Methyl groups from folate, B12, choline and betaine keep methylation running."
+        },
+        {
+          "id": "vitamin-k-cycle",
+          "compartments": [
+            "er"
+          ],
+          "note": "Carboxylates clotting factors so they can bind calcium."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "choline",
+          "role": "Needed to package fat into VLDL for export."
+        },
+        {
+          "id": "vitamin-k1",
+          "role": "Activates the liver-made clotting factors."
+        },
+        {
+          "id": "vitamin-d",
+          "role": "Hydroxylated here into 25-hydroxyvitamin D, the circulating form."
+        },
+        {
+          "id": "vitamin-a",
+          "role": "Most stored vitamin A sits in the liver as retinyl esters."
+        },
+        {
+          "id": "iron",
+          "role": "Stored here; hepatocytes also make hepcidin, the iron-control hormone."
+        },
+        {
+          "id": "manganese",
+          "role": "Activates arginase in the urea cycle and PEPCK in gluconeogenesis."
+        },
+        {
+          "id": "folate",
+          "role": "One-carbon carrier for methylation and nucleotide synthesis."
+        },
+        {
+          "id": "vitamin-b12",
+          "role": "Liver stores of B12 buffer years of low intake."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "choline",
+          "effect": "Fat cannot be exported as VLDL, so it accumulates as fatty liver; some people also develop muscle damage.",
+          "compensation": "The body makes choline only in small amounts; genes, sex and hormones set who is vulnerable."
+        },
+        {
+          "nutrient": "vitamin-k1",
+          "effect": "Clotting factors leave the liver unfinished and cannot bind calcium, so bleeding risk rises.",
+          "compensation": "With little storage capacity, the vitamin K cycle reuses each molecule many times."
+        },
+        {
+          "nutrient": "vitamin-a",
+          "effect": "The liver's retinyl-ester bank is drawn down to keep blood retinol steady.",
+          "compensation": "Blood retinol holds normal until liver stores are nearly exhausted, which is why blood tests catch deficiency late."
+        },
+        {
+          "nutrient": "iron",
+          "effect": "Iron reserves are drawn down before red cells change.",
+          "compensation": "Hepatocytes cut hepcidin output, which opens the gut's iron gates and releases stored iron."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "sender-milo-2021",
+        "heinke-2022",
+        "lpi-choline",
+        "lpi-vitk",
+        "lpi-vitd",
+        "ods-vita",
+        "lpi-fe",
+        "lpi-mn",
+        "lpi-folate",
+        "lpi-b12"
+      ]
+    },
+    {
+      "id": "enterocyte",
+      "name": "Enterocyte",
+      "shape": "epithelial",
+      "bodySite": "gut",
+      "tissue": "Small-intestine villus lining",
+      "zoom": {
+        "organWiki": "Small intestine",
+        "tissueWiki": "Intestinal villus",
+        "cellWiki": "Enterocyte"
+      },
+      "skim": "The absorbing cell of the small intestine. It lives only days, climbing from crypt to villus tip while it pulls iron, zinc, calcium and fats out of food.",
+      "count": "About 120 billion epithelial cells line the small intestine (Sender–Milo turnover dataset)",
+      "turnover": "Lifespan about 5 days (5.3 ± 1.7) (Sender–Milo turnover dataset)",
+      "pathways": [
+        {
+          "id": "iron-handling",
+          "compartments": [
+            "membrane",
+            "cytosol"
+          ],
+          "note": "Absorbs dietary iron and exports it through ferroportin, the gate hepcidin closes."
+        },
+        {
+          "id": "nucleotide-synthesis",
+          "compartments": [
+            "nucleus",
+            "cytosol"
+          ],
+          "note": "Crypt cells divide constantly and need folate-built DNA precursors."
+        },
+        {
+          "id": "one-carbon-methionine",
+          "compartments": [
+            "cytosol",
+            "mitochondria",
+            "nucleus"
+          ],
+          "note": "Folate and B12 keep one-carbon units flowing for DNA and methylation."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "iron",
+          "role": "Absorbed here, in amounts set by the liver's hepcidin signal."
+        },
+        {
+          "id": "zinc",
+          "role": "Absorbed here; high supplemental zinc can cause copper depletion."
+        },
+        {
+          "id": "vitamin-d",
+          "role": "Its active form raises calcium absorption from the gut."
+        },
+        {
+          "id": "calcium",
+          "role": "Absorbed across this lining, more efficiently when vitamin D is sufficient."
+        },
+        {
+          "id": "folate",
+          "role": "DNA synthesis in fast-dividing cells depends on folate."
+        },
+        {
+          "id": "vitamin-b12",
+          "role": "Absorbed in the last part of the small intestine bound to intrinsic factor."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "iron",
+          "effect": "Iron runs low everywhere while this cell sits at the gate.",
+          "compensation": "Hepcidin drops, ferroportin stays open, and the enterocyte passes more dietary iron into the blood."
+        },
+        {
+          "nutrient": "vitamin-d",
+          "effect": "Calcium absorption cannot rise enough to meet need.",
+          "compensation": "Parathyroid hormone rises and pulls calcium from the skeleton to keep blood calcium normal."
+        },
+        {
+          "nutrient": "zinc",
+          "effect": "Severe deficiency brings chronic diarrhoea, rashes and poor growth.",
+          "compensation": "Acquired deficiency comes mainly from malabsorption or chronic alcohol use; acrodermatitis enteropathica is an inherited form."
+        },
+        {
+          "nutrient": "folate",
+          "effect": "DNA synthesis slows in a lining that must be rebuilt every few days.",
+          "compensation": "No cell-level workaround is described in the cited sources."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "sender-milo-2021",
+        "lpi-fe",
+        "ods-fe",
+        "lpi-zn",
+        "lpi-cu",
+        "lpi-vitd",
+        "lpi-ca",
+        "lpi-folate",
+        "lpi-b12"
+      ]
+    },
+    {
+      "id": "parietal-cell",
+      "name": "Parietal cell",
+      "shape": "epithelial",
+      "bodySite": "stomach",
+      "tissue": "Gastric (oxyntic) glands of the stomach body and fundus",
+      "zoom": {
+        "organWiki": "Stomach",
+        "tissueWiki": "Gastric glands",
+        "cellWiki": "Parietal cell"
+      },
+      "skim": "A mitochondria-packed pump in the stomach wall. It pours out hydrochloric acid at pH below 2 and secretes intrinsic factor, the escort vitamin B12 needs.",
+      "count": "No reliable parietal-only census; they are part of about 17 billion cells lining the stomach (Sender–Milo turnover dataset)",
+      "turnover": "In mice the parietal lineage lives about 90–120 days, against 5–7 days for surface mucous cells (mouse studies reviewed in Engevik 2020); human figures are not established",
+      "pathways": [
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Abundant mitochondria supply ATP to the H+/K+ pump."
+        },
+        {
+          "id": "tca-cycle",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Feeds electrons to the respiratory chain that powers acid output."
+        },
+        {
+          "id": "iron-handling",
+          "compartments": [
+            "extracellular"
+          ],
+          "note": "Stomach acid helps absorb minerals, including non-heme iron, further down the gut."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-b12",
+          "role": "Intrinsic factor from this cell carries B12 to the ileum."
+        },
+        {
+          "id": "iron",
+          "role": "Acid helps absorption of dietary non-heme iron."
+        },
+        {
+          "id": "calcium",
+          "role": "Acid aids absorption of calcium carbonate supplements taken with food."
+        },
+        {
+          "id": "chloride",
+          "role": "Paired with hydrogen ions to make hydrochloric acid."
+        },
+        {
+          "id": "potassium",
+          "role": "Cycles through the H+/K+ ATPase that pumps acid."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "vitamin-b12",
+          "effect": "When parietal cells are lost, as in pernicious anaemia, no intrinsic factor is made and B12 cannot be absorbed normally.",
+          "compensation": "Body stores of 1–5 mg last years; about 1–2% of a large oral dose is absorbed passively."
+        },
+        {
+          "nutrient": "iron",
+          "effect": "Low acid output reduces absorption of non-heme iron.",
+          "compensation": "Heme iron from meat is more bioavailable; hepcidin falls to raise uptake."
+        },
+        {
+          "nutrient": "calcium",
+          "effect": "With little acid, calcium carbonate supplements are absorbed less well; they are advised with meals.",
+          "compensation": "Calcium citrate does not need acid and is preferred for people with achlorhydria."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "engevik-2020",
+        "lpi-b12",
+        "ods-b12",
+        "lpi-fe",
+        "ods-fe",
+        "lpi-ca"
+      ]
+    },
+    {
+      "id": "neuron",
+      "name": "Neuron",
+      "shape": "neuron",
+      "bodySite": "brain",
+      "tissue": "Grey matter of the brain and spinal cord",
+      "zoom": {
+        "organWiki": "Brain",
+        "tissueWiki": "Cerebral cortex",
+        "cellWiki": "Neuron"
+      },
+      "skim": "A signalling cell with a long axon and branching dendrites. It fires electrical impulses and releases neurotransmitters, and almost never divides again after development.",
+      "count": "About 86 billion in the adult male brain, only 19% of them in the cerebral cortex (Azevedo 2009)",
+      "turnover": "Most last a lifetime; the Sender–Milo estimates put neuron turnover close to zero next to other cell types",
+      "pathways": [
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Glucose is the brain's main fuel."
+        },
+        {
+          "id": "pyruvate-dehydrogenase",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Thiamin-dependent gateway from glucose into the mitochondria."
+        },
+        {
+          "id": "tca-cycle",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Alpha-ketoglutarate dehydrogenase, another thiamin enzyme, sits in the cycle."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Pays for the ion pumping behind every impulse."
+        },
+        {
+          "id": "monoamine-synthesis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "B6-dependent decarboxylase makes serotonin and dopamine; copper enzyme makes noradrenaline."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "thiamin",
+          "role": "Cofactor for pyruvate and alpha-ketoglutarate dehydrogenases."
+        },
+        {
+          "id": "vitamin-b6",
+          "role": "PLP makes serotonin, dopamine and GABA."
+        },
+        {
+          "id": "vitamin-b12",
+          "role": "Protects myelin and supports neurotransmitter synthesis."
+        },
+        {
+          "id": "choline",
+          "role": "Precursor of acetylcholine."
+        },
+        {
+          "id": "omega-3-dha",
+          "role": "The main polyunsaturated fat of neuronal membranes."
+        },
+        {
+          "id": "copper",
+          "role": "Dopamine beta-hydroxylase and other cuproenzymes of the nervous system."
+        },
+        {
+          "id": "iron",
+          "role": "Heme cytochromes in mitochondria."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "thiamin",
+          "effect": "Glucose fuel cannot enter the mitochondria efficiently; Wernicke's encephalopathy can follow, with confusion, unsteady gait and abnormal eye movements.",
+          "compensation": "None that lasts; untreated, the damage can become irreversible, and the condition is thought to be underdiagnosed."
+        },
+        {
+          "nutrient": "vitamin-b6",
+          "effect": "Neurotransmitter synthesis falls; infants fed a faulty B6-deficient formula developed seizures.",
+          "compensation": "Severe deficiency is uncommon; people with alcohol dependence are thought to be most at risk."
+        },
+        {
+          "nutrient": "vitamin-b12",
+          "effect": "Myelin around cranial, spinal and peripheral nerves is damaged; in about a quarter of cases nerve signs are the only symptom.",
+          "compensation": "Body stores of about 1–5 mg mean symptoms can take several years to appear."
+        },
+        {
+          "nutrient": "copper",
+          "effect": "Neurological problems appear, including in genetic copper failure (Menkes disease).",
+          "compensation": "Rare; causes include gut defects and high supplemental zinc."
+        }
+      ],
+      "refs": [
+        "azevedo-2009",
+        "milo-turnover-data",
+        "lpi-thiamin",
+        "lpi-b6",
+        "lpi-b12",
+        "lpi-choline",
+        "lpi-efa",
+        "lpi-cu",
+        "lpi-fe",
+        "ods-b12"
+      ]
+    },
+    {
+      "id": "oligodendrocyte",
+      "name": "Oligodendrocyte",
+      "shape": "neuron",
+      "bodySite": "brain",
+      "tissue": "White matter of the brain and spinal cord",
+      "zoom": {
+        "organWiki": "Brain",
+        "tissueWiki": "White matter",
+        "cellWiki": "Oligodendrocyte"
+      },
+      "skim": "A glial cell that wraps many neighbouring axons in myelin, a fatty insulating sheath. It keeps the cells for decades but keeps rebuilding the myelin.",
+      "count": "Part of about 85 billion non-neuronal cells in the brain (Azevedo 2009); their number in the corpus callosum is set in childhood (Yeung 2014)",
+      "turnover": "About 1 in 300 oligodendrocytes is replaced per year, while their myelin is exchanged at a high rate (Yeung 2014)",
+      "pathways": [
+        {
+          "id": "one-carbon-methionine",
+          "compartments": [
+            "cytosol",
+            "mitochondria",
+            "nucleus"
+          ],
+          "note": "Supplies methyl groups; B12 deficiency damages myelin through this route."
+        },
+        {
+          "id": "iron-handling",
+          "compartments": [
+            "membrane",
+            "cytosol"
+          ],
+          "note": "Takes up iron from ferritin rather than transferrin to support myelin building."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Energy for making and maintaining large amounts of membrane."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-b12",
+          "role": "Needed to preserve the myelin sheath."
+        },
+        {
+          "id": "iron",
+          "role": "Supports progenitor survival and myelin protein production."
+        },
+        {
+          "id": "copper",
+          "role": "A copper enzyme is needed to make phospholipids of the myelin sheath."
+        },
+        {
+          "id": "choline",
+          "role": "Builds phosphatidylcholine and sphingomyelin, membrane lipids used in myelin."
+        },
+        {
+          "id": "iodine",
+          "role": "Thyroid hormone drives brain development, including myelination."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "vitamin-b12",
+          "effect": "Myelin in spinal cord, cranial and peripheral nerves is damaged.",
+          "compensation": "Body stores of about 1–5 mg mean symptoms can take several years to appear."
+        },
+        {
+          "nutrient": "iron",
+          "effect": "Iron deficiency leads to hypomyelination in humans and animal models.",
+          "compensation": "Lab work suggests oligodendrocytes, which lack transferrin receptors in the body, take iron mainly from H-ferritin."
+        },
+        {
+          "nutrient": "copper",
+          "effect": "Neurological problems can follow; copper enzymes are needed to make myelin's phospholipids.",
+          "compensation": "Rare; causes include gut defects and high supplemental zinc."
+        },
+        {
+          "nutrient": "iodine",
+          "effect": "Hypothyroidism in development harms brain growth; severe cases cause cretinism.",
+          "compensation": "The thyroid enlarges into a goitre in an attempt to trap more iodine from the blood."
+        }
+      ],
+      "refs": [
+        "azevedo-2009",
+        "yeung-2014",
+        "todorich-2011",
+        "lpi-b12",
+        "lpi-cu",
+        "lpi-choline",
+        "lpi-i",
+        "ods-i",
+        "ods-b12"
+      ]
+    },
+    {
+      "id": "skeletal-muscle-fiber",
+      "name": "Skeletal muscle fibre",
+      "shape": "muscle",
+      "bodySite": "muscle",
+      "tissue": "Skeletal muscle, bundled into fascicles",
+      "zoom": {
+        "organWiki": "Skeletal muscle",
+        "tissueWiki": "Muscle fascicle",
+        "cellWiki": "Muscle cell"
+      },
+      "skim": "A single cell up to many centimetres long with hundreds of nuclei. It turns ATP into pulling force and stores glycogen and creatine phosphate for bursts.",
+      "count": "No reliable whole-body count exists; the best published estimate is smaller than its own uncertainty. Fibres are long, multinucleated cells, and together muscle holds a large share of the body’s cell mass.",
+      "turnover": "Very slow; estimated average lifespan about 50 years, ±19 years (Sender–Milo turnover dataset)",
+      "pathways": [
+        {
+          "id": "glycogen",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Stored glucose broken down for quick energy; the phosphorylase enzyme carries B6."
+        },
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Fast ATP for sprints."
+        },
+        {
+          "id": "creatine-phosphocreatine",
+          "compartments": [
+            "cytosol",
+            "mitochondria"
+          ],
+          "note": "Phosphocreatine refills ATP in the first seconds of effort."
+        },
+        {
+          "id": "beta-oxidation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Carnitine shuttles long-chain fats in to be burned at rest and in long efforts."
+        },
+        {
+          "id": "tca-cycle",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Oxidises fuel for endurance."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Makes most ATP during sustained work, with magnesium-bound ATP synthase."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "magnesium",
+          "role": "ATP exists mainly as a magnesium complex; ATP synthase needs it."
+        },
+        {
+          "id": "potassium",
+          "role": "Sets the membrane potential that lets the fibre fire."
+        },
+        {
+          "id": "carnitine",
+          "role": "Moves long-chain fatty acids into mitochondria."
+        },
+        {
+          "id": "iron",
+          "role": "In myoglobin and the cytochromes of energy production."
+        },
+        {
+          "id": "vitamin-d",
+          "role": "Deficiency causes muscle weakness and pain."
+        },
+        {
+          "id": "vitamin-b6",
+          "role": "Bound to glycogen phosphorylase."
+        },
+        {
+          "id": "creatine",
+          "role": "Stored as phosphocreatine for instant ATP."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "potassium",
+          "effect": "Membrane potential shifts, causing fatigue, weakness and, when severe, paralysis.",
+          "compensation": "Usually caused by losses from vomiting, diarrhoea or diuretics; stopping the loss and replacing potassium is the fix."
+        },
+        {
+          "nutrient": "magnesium",
+          "effect": "Muscle spasms and tetany can appear in marked deficiency.",
+          "compensation": "Kidneys limit magnesium excretion when intake is low."
+        },
+        {
+          "nutrient": "vitamin-d",
+          "effect": "Muscle weakness and pain, documented in children and adults.",
+          "compensation": "Parathyroid hormone rises to keep blood calcium normal, drawing calcium from bone."
+        },
+        {
+          "nutrient": "vitamin-e",
+          "effect": "Severe deficiency brings muscle weakness, nerve damage and poor coordination.",
+          "compensation": "Rare; usually due to fat malabsorption or genetic defects in vitamin E transport."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "sender-2016",
+        "lpi-mg",
+        "lpi-k",
+        "lpi-carnitine",
+        "lpi-fe",
+        "lpi-vitd",
+        "lpi-b6",
+        "lpi-vite"
+      ]
+    },
+    {
+      "id": "cardiomyocyte",
+      "name": "Cardiomyocyte",
+      "shape": "muscle",
+      "bodySite": "heart",
+      "tissue": "Myocardium, heart muscle",
+      "zoom": {
+        "organWiki": "Heart",
+        "tissueWiki": "Cardiac muscle",
+        "cellWiki": "Muscle cell"
+      },
+      "skim": "A branched, striated heart-muscle cell linked to its neighbours so the heart beats as one. It never rests, and would run out of ATP in seconds without resupply.",
+      "count": "About 3.2 billion (Sender–Milo turnover dataset)",
+      "turnover": "About 1% renewed per year at age 25, falling to 0.45% at 75; fewer than half are ever replaced (Bergmann 2009)",
+      "pathways": [
+        {
+          "id": "beta-oxidation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Fatty acids supply about 40–60% of the heart's mitochondrial ATP."
+        },
+        {
+          "id": "tca-cycle",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Oxidises fats, glucose, lactate and ketones."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Normally makes about 95% of the heart's ATP."
+        },
+        {
+          "id": "creatine-phosphocreatine",
+          "compartments": [
+            "cytosol",
+            "mitochondria"
+          ],
+          "note": "Carries energy from mitochondria to the contractile machinery."
+        },
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "About 5% of ATP; rises in the failing heart."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "thiamin",
+          "role": "Pyruvate dehydrogenase cofactor for glucose oxidation."
+        },
+        {
+          "id": "selenium",
+          "role": "Selenoproteins protect against oxidative damage."
+        },
+        {
+          "id": "magnesium",
+          "role": "ATP exists mainly bound to magnesium."
+        },
+        {
+          "id": "potassium",
+          "role": "Sets resting membrane potential and heart rhythm."
+        },
+        {
+          "id": "carnitine",
+          "role": "Shuttles fatty acids into mitochondria."
+        },
+        {
+          "id": "iron",
+          "role": "Heme cytochromes and myoglobin."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "thiamin",
+          "effect": "Wet beriberi: energy production falters and congestive heart failure can follow.",
+          "compensation": "No lasting compensation; a fast heart rate and an enlarged heart are signs of wet beriberi itself."
+        },
+        {
+          "nutrient": "selenium",
+          "effect": "Prolonged deficiency likely contributes to Keshan cardiomyopathy; cardiomyopathy also appeared on selenium-free intravenous feeding.",
+          "compensation": "Intravenous feeds now routinely include selenium."
+        },
+        {
+          "nutrient": "potassium",
+          "effect": "Severe hypokalaemia can cause fatal arrhythmias.",
+          "compensation": "Losses from vomiting, diarrhoea or diuretics drive it; severe cases are a medical emergency."
+        },
+        {
+          "nutrient": "magnesium",
+          "effect": "Mechanism only: magnesium is needed to move potassium and calcium across membranes for normal heart rhythm, so that transport would falter.",
+          "compensation": "Kidneys reduce magnesium excretion when intake is low."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "bergmann-2009",
+        "lopaschuk-2021",
+        "lpi-thiamin",
+        "lpi-se",
+        "lpi-mg",
+        "lpi-k",
+        "lpi-carnitine",
+        "lpi-fe"
+      ]
+    },
+    {
+      "id": "osteoblast",
+      "name": "Osteoblast",
+      "shape": "bone",
+      "bodySite": "bones",
+      "tissue": "Bone surfaces at remodelling sites",
+      "zoom": {
+        "organWiki": "Bone",
+        "tissueWiki": "Osteon",
+        "cellWiki": "Osteoblast"
+      },
+      "skim": "The bone-builder. It lays down collagen scaffolding, then mineralises it. When done, most die and the rest become osteocytes or lining cells.",
+      "count": "No census exists; each cortical remodelling cycle leaves an osteon, and the adult skeleton holds about 21 million cortical osteons (Clarke 2008)",
+      "turnover": "About 10% of the adult skeleton is remodelled each year (van Bosse 2024); after a formation phase, 50–70% of osteoblasts die by apoptosis (Clarke 2008)",
+      "pathways": [
+        {
+          "id": "collagen-synthesis",
+          "compartments": [
+            "er",
+            "golgi",
+            "extracellular"
+          ],
+          "note": "Makes type I collagen; collagenous proteins are 85–90% of bone protein."
+        },
+        {
+          "id": "bone-mineralization",
+          "compartments": [
+            "extracellular"
+          ],
+          "note": "Calcium phosphate crystals are deposited in the new collagen."
+        },
+        {
+          "id": "vitamin-k-cycle",
+          "compartments": [
+            "er"
+          ],
+          "note": "Carboxylates osteocalcin and other bone Gla proteins."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-c",
+          "role": "Cofactor for collagen hydroxylation."
+        },
+        {
+          "id": "vitamin-d",
+          "role": "Keeps enough calcium and phosphate available for mineral."
+        },
+        {
+          "id": "vitamin-k2",
+          "role": "Activates osteocalcin by gamma-carboxylation."
+        },
+        {
+          "id": "calcium",
+          "role": "The main mineral of bone."
+        },
+        {
+          "id": "phosphorus",
+          "role": "Partners calcium in bone crystal."
+        },
+        {
+          "id": "copper",
+          "role": "Lysyl oxidase cross-links collagen."
+        },
+        {
+          "id": "manganese",
+          "role": "Needed for collagen production in wound healing."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "vitamin-c",
+          "effect": "Collagen cannot be finished properly; scurvy brings poor wound closure, bruising and joint pain.",
+          "compensation": "Plasma vitamin C is tightly controlled by gut absorption and kidney reabsorption, which slows losses."
+        },
+        {
+          "nutrient": "vitamin-d",
+          "effect": "New bone matrix is not mineralised: rickets in children, osteomalacia in adults.",
+          "compensation": "Parathyroid hormone rises to hold blood calcium, at the skeleton's expense."
+        },
+        {
+          "nutrient": "calcium",
+          "effect": "Too little mineral for new bone.",
+          "compensation": "Parathyroid hormone and vitamin D keep blood calcium steady by drawing on bone."
+        },
+        {
+          "nutrient": "copper",
+          "effect": "Bone abnormalities, including osteoporosis, have been described in copper-deficient infants and young children.",
+          "compensation": "Rare; mostly from gut defects, excess zinc or Menkes disease."
+        }
+      ],
+      "refs": [
+        "clarke-2008",
+        "vanbosse-2024",
+        "lpi-vitc",
+        "lpi-vitd",
+        "lpi-vitk",
+        "lpi-ca",
+        "lpi-cu",
+        "lpi-mn"
+      ]
+    },
+    {
+      "id": "osteoclast",
+      "name": "Osteoclast",
+      "shape": "bone",
+      "bodySite": "bones",
+      "tissue": "Bone surfaces, in resorption pits",
+      "zoom": {
+        "organWiki": "Bone",
+        "tissueWiki": "Bone remodeling",
+        "cellWiki": "Osteoclast"
+      },
+      "skim": "A giant, many-nucleated cell formed from monocyte-macrophage precursors in the blood. It seals onto bone, dissolves mineral and digests collagen, clearing old bone and releasing calcium.",
+      "count": "No census exists; osteoclasts work at many remodelling sites at once across the skeleton (Kenkre 2018)",
+      "turnover": "Each resorption phase lasts about 2–4 weeks (Clarke 2008); about 10% of the adult skeleton is remodelled per year (van Bosse 2024)",
+      "pathways": [
+        {
+          "id": "bone-mineralization",
+          "compartments": [
+            "extracellular",
+            "membrane"
+          ],
+          "note": "Runs in reverse here: pumped hydrogen ions drop the sealed pit to about pH 4.5 and dissolve mineral."
+        },
+        {
+          "id": "collagen-synthesis",
+          "compartments": [
+            "lysosome",
+            "extracellular"
+          ],
+          "note": "Also in reverse: cathepsin K and other lysosomal enzymes digest the collagen matrix left behind."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Energy for pumping acid into the resorption pit."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "calcium",
+          "role": "Low intake raises parathyroid hormone, which drives resorption."
+        },
+        {
+          "id": "vitamin-d",
+          "role": "Deficiency raises parathyroid hormone and bone breakdown."
+        },
+        {
+          "id": "phosphorus",
+          "role": "Released from bone with calcium."
+        },
+        {
+          "id": "magnesium",
+          "role": "Needed for normal parathyroid hormone signalling and calcium balance."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "calcium",
+          "effect": "Osteoclasts are driven to dissolve more bone.",
+          "compensation": "This is the compensation: parathyroid hormone and vitamin D protect blood calcium at the skeleton's expense."
+        },
+        {
+          "nutrient": "vitamin-d",
+          "effect": "Secondary hyperparathyroidism increases bone breakdown and can lead to osteoporosis.",
+          "compensation": "Blood calcium is held normal by drawing on bone, which hides the cost."
+        },
+        {
+          "nutrient": "magnesium",
+          "effect": "Severe deficiency lowers blood calcium; parathyroid hormone output falls and its action is blunted.",
+          "compensation": "Kidneys limit magnesium loss when intake is low."
+        }
+      ],
+      "refs": [
+        "kenkre-2018",
+        "clarke-2008",
+        "vanbosse-2024",
+        "lpi-ca",
+        "lpi-vitd",
+        "lpi-mg"
+      ]
+    },
+    {
+      "id": "thyrocyte",
+      "name": "Thyroid follicular cell",
+      "shape": "epithelial",
+      "bodySite": "thyroid",
+      "tissue": "Thyroid follicles around a lake of colloid",
+      "zoom": {
+        "organWiki": "Endocrine system",
+        "tissueWiki": "Thyroid",
+        "cellWiki": "Thyroid follicular cell"
+      },
+      "skim": "A cube-shaped cell lining a sphere of colloid. It traps iodine from blood, attaches it to thyroglobulin, then digests the protein to release T4 and T3.",
+      "count": "Not reliably counted in humans; no whole-gland census found",
+      "turnover": "Turnover time about 8.5 years; each cell divides roughly five times during adult life (Coclet 1989)",
+      "pathways": [
+        {
+          "id": "thyroid-hormone",
+          "compartments": [
+            "membrane",
+            "extracellular",
+            "lysosome"
+          ],
+          "note": "Iodine is trapped, attached to thyroglobulin in the colloid, then freed as hormone by lysosomal enzymes."
+        },
+        {
+          "id": "antioxidant-network",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Selenium glutathione peroxidases clear hydrogen peroxide and lipid peroxides."
+        },
+        {
+          "id": "iron-handling",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Iron status affects thyroid peroxidase activity."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "iodine",
+          "role": "The defining atom of T4 and T3."
+        },
+        {
+          "id": "selenium",
+          "role": "Deiodinases and glutathione peroxidases are selenoproteins."
+        },
+        {
+          "id": "iron",
+          "role": "Severe iron deficiency reduces thyroid peroxidase activity."
+        },
+        {
+          "id": "tyrosine",
+          "role": "Hormone is built on tyrosine residues of thyroglobulin."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "iodine",
+          "effect": "Hormone output falls and TSH stays high.",
+          "compensation": "The gland enlarges into a goitre, an attempt to trap more iodine from the blood."
+        },
+        {
+          "nutrient": "selenium",
+          "effect": "Antioxidant protection may fall; low selenium may contribute to autoimmune thyroid disease.",
+          "compensation": "In healthy people the thyroid is usually protected from swings in selenium supply."
+        },
+        {
+          "nutrient": "iron",
+          "effect": "Severe iron-deficiency anaemia lowers thyroid peroxidase activity and alters the TSH response.",
+          "compensation": "No cell-level workaround is described; the effect adds to any iodine shortage."
+        }
+      ],
+      "refs": [
+        "coclet-1989",
+        "lpi-i",
+        "ods-i",
+        "lpi-se",
+        "lpi-fe"
+      ]
+    },
+    {
+      "id": "beta-cell",
+      "name": "Pancreatic beta cell",
+      "shape": "generic",
+      "bodySite": "pancreas",
+      "tissue": "Islets of Langerhans",
+      "zoom": {
+        "organWiki": "Pancreas",
+        "tissueWiki": "Pancreatic islets",
+        "cellWiki": "Beta cell"
+      },
+      "skim": "An insulin factory in the islets. It senses blood glucose through its own metabolism and releases insulin stored with zinc in secretory granules.",
+      "count": "About 3.2 million islets in one carefully mapped donor pancreas (Ionescu-Tirgoviste 2015); beta-cell mass is about 50% higher with obesity (Saisho 2013)",
+      "turnover": "Substantial renewal happens only in the first three decades; labelling found no dividing beta cells in eight people over 30 (Perl 2010)",
+      "pathways": [
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Glucose metabolism sets the cell's electrical activity and so its insulin output."
+        },
+        {
+          "id": "tca-cycle",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Glucose-derived fuel is oxidised."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Metabolic signals change electrical activity, raising calcium and triggering insulin release."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "zinc",
+          "role": "Used to make and store insulin in granules; released with the hormone."
+        },
+        {
+          "id": "magnesium",
+          "role": "Supplementation may improve insulin sensitivity in people at risk."
+        },
+        {
+          "id": "calcium",
+          "role": "A rise in cytoplasmic calcium triggers release of insulin granules."
+        },
+        {
+          "id": "thiamin",
+          "role": "Pyruvate dehydrogenase cofactor for glucose oxidation."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "zinc",
+          "effect": "Insulin synthesis and storage in granules depend on zinc.",
+          "compensation": "Whether zinc intake changes diabetes risk in people is not settled."
+        },
+        {
+          "nutrient": "magnesium",
+          "effect": "Low magnesium is linked to metabolic disorders including type 2 diabetes.",
+          "compensation": "Kidneys conserve magnesium; supplements may improve insulin sensitivity in people at risk."
+        },
+        {
+          "nutrient": "thiamin",
+          "effect": "Mechanism only: pyruvate dehydrogenase would slow, so glucose is oxidised less completely.",
+          "compensation": "Low plasma thiamin is reported in people with diabetes; correcting it may reduce vascular complications, but evidence is limited."
+        }
+      ],
+      "refs": [
+        "ionescu-2015",
+        "perl-2010",
+        "rorsman-2018",
+        "lpi-zn",
+        "lpi-mg",
+        "lpi-ca",
+        "lpi-thiamin",
+        "saisho-2013"
+      ]
+    },
+    {
+      "id": "adipocyte",
+      "name": "Adipocyte",
+      "shape": "fat",
+      "tissue": "White adipose tissue",
+      "zoom": {
+        "organWiki": "Adipose tissue",
+        "tissueWiki": "White adipose tissue",
+        "cellWiki": "Adipocyte"
+      },
+      "skim": "A single fat droplet with a thin rim of cytoplasm. It stores energy and fat-soluble nutrients, then releases fatty acids when the body needs them.",
+      "count": "About 34 billion (Sender–Milo turnover dataset); the number is set in childhood and adolescence and stays constant even after weight loss (Spalding 2008)",
+      "turnover": "About 10% renewed each year at all adult ages and body sizes (Spalding 2008)",
+      "pathways": [
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Supplies glycerol backbone for storing fat."
+        },
+        {
+          "id": "pentose-phosphate",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Makes NADPH for building fatty acids."
+        },
+        {
+          "id": "beta-oxidation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Some fat is burned in place; most is released to other tissues."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "linoleic-acid",
+          "role": "Stored in the droplet and released between meals."
+        },
+        {
+          "id": "vitamin-d",
+          "role": "Sequestered in body fat, making it less available with high fat mass."
+        },
+        {
+          "id": "vitamin-e",
+          "role": "Fat-soluble; stored in tissue and released slowly."
+        },
+        {
+          "id": "pantothenic-acid",
+          "role": "Coenzyme A carries fatty acids through synthesis and breakdown."
+        },
+        {
+          "id": "niacin",
+          "role": "NADPH and NADH for fat metabolism."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "linoleic-acid",
+          "effect": "Essential fatty acid deficiency brings a scaly rash, poor growth and poor wound healing.",
+          "compensation": "Adipose stores buffer short gaps; high insulin, as with glucose-only intravenous feeding, blocks their release."
+        },
+        {
+          "nutrient": "vitamin-d",
+          "effect": "Vitamin D can be sequestered in body fat, making it less available to people with higher fat mass.",
+          "compensation": "None described; the stored vitamin D is simply less available to the rest of the body."
+        },
+        {
+          "nutrient": "vitamin-e",
+          "effect": "Severe deficiency is rare in people with normal fat absorption.",
+          "compensation": "It is mainly seen with fat malabsorption or genetic defects in vitamin E transport."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "spalding-2008",
+        "sender-2016",
+        "lpi-efa",
+        "lpi-vitd",
+        "lpi-vite",
+        "lpi-b5",
+        "lpi-niacin"
+      ]
+    },
+    {
+      "id": "fibroblast",
+      "name": "Fibroblast",
+      "shape": "generic",
+      "bodySite": "skin",
+      "tissue": "Dermis and other connective tissue",
+      "zoom": {
+        "organWiki": "Skin",
+        "tissueWiki": "Dermis",
+        "cellWiki": "Fibroblast"
+      },
+      "skim": "A spindle-shaped builder in connective tissue. It spins collagen and elastin, the ropes that give skin, tendons and scars their strength.",
+      "count": "About 26 billion dermal fibroblasts, a hundred times fewer than older estimates (Sender 2016)",
+      "turnover": "Human fibroblast lifespan has not been measured; the Sender–Milo dataset lists no lifespan",
+      "pathways": [
+        {
+          "id": "collagen-synthesis",
+          "compartments": [
+            "er",
+            "golgi",
+            "extracellular"
+          ],
+          "note": "Hydroxylation in the ER, triple-helix assembly, then cross-linking outside the cell."
+        },
+        {
+          "id": "antioxidant-network",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Vitamin C keeps the hydroxylase enzymes' iron reduced."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Supplies ATP for making and exporting large amounts of protein."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-c",
+          "role": "Cofactor for collagen hydroxylation."
+        },
+        {
+          "id": "iron",
+          "role": "The hydroxylase enzymes carry iron."
+        },
+        {
+          "id": "copper",
+          "role": "Lysyl oxidase cross-links collagen and elastin."
+        },
+        {
+          "id": "zinc",
+          "role": "Needed for normal wound healing."
+        },
+        {
+          "id": "manganese",
+          "role": "Activates an enzyme that supplies proline for collagen."
+        },
+        {
+          "id": "proline",
+          "role": "Much of collagen's backbone, hydroxylated for strength."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "vitamin-c",
+          "effect": "Unfinished collagen: poor wound closure, easy bruising, hair and tooth loss.",
+          "compensation": "Plasma levels are defended by gut absorption and kidney reabsorption."
+        },
+        {
+          "nutrient": "copper",
+          "effect": "Weak collagen and elastin cross-links; connective tissue abnormalities.",
+          "compensation": "Rare; usually from gut defects, high supplemental zinc or Menkes disease."
+        },
+        {
+          "nutrient": "zinc",
+          "effect": "Wound healing is impaired.",
+          "compensation": "No cell-level workaround is described in the cited sources."
+        },
+        {
+          "nutrient": "manganese",
+          "effect": "Collagen production during wound healing may suffer.",
+          "compensation": "Manganese deficiency is quite rare in humans."
+        }
+      ],
+      "refs": [
+        "sender-2016",
+        "milo-turnover-data",
+        "lpi-vitc",
+        "lpi-fe",
+        "lpi-cu",
+        "lpi-zn",
+        "lpi-mn"
+      ]
+    },
+    {
+      "id": "keratinocyte",
+      "name": "Keratinocyte",
+      "shape": "epithelial",
+      "bodySite": "skin",
+      "tissue": "Epidermis, from basal layer to stratum corneum",
+      "zoom": {
+        "organWiki": "Skin",
+        "tissueWiki": "Epidermis",
+        "cellWiki": "Keratinocyte"
+      },
+      "skim": "The main cell of the epidermis. Born in the basal layer, it fills with keratin, flattens and dies as a protective shingle. It also makes vitamin D in sunlight.",
+      "count": "About 120 billion epidermal cells (Sender–Milo turnover dataset)",
+      "turnover": "Average epidermal cell lifespan about 31 days (Sender–Milo); whole-epidermis turnover about 39 days (Weinstein 1984)",
+      "pathways": [
+        {
+          "id": "nucleotide-synthesis",
+          "compartments": [
+            "nucleus",
+            "cytosol"
+          ],
+          "note": "Basal cells divide steadily to replace what flakes away."
+        },
+        {
+          "id": "antioxidant-network",
+          "compartments": [
+            "cytosol",
+            "membrane"
+          ],
+          "note": "The outermost living cells face sunlight and oxygen."
+        },
+        {
+          "id": "nad-synthesis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "NAD is made from niacin and tryptophan; sun-exposed skin is where pellagra shows."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-d",
+          "role": "Made here from 7-dehydrocholesterol when UVB hits the skin."
+        },
+        {
+          "id": "vitamin-a",
+          "role": "Retinoic acid guides cell differentiation throughout the body, skin included."
+        },
+        {
+          "id": "niacin",
+          "role": "Forms NAD for energy and DNA repair."
+        },
+        {
+          "id": "zinc",
+          "role": "Deficiency brings characteristic skin rashes."
+        },
+        {
+          "id": "linoleic-acid",
+          "role": "An essential fat whose absence causes scaly dermatitis."
+        },
+        {
+          "id": "riboflavin",
+          "role": "FAD and FMN for redox reactions."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "niacin",
+          "effect": "Pellagra: a thick, scaly, darkly pigmented rash on sun-exposed skin.",
+          "compensation": "The body can make NAD from tryptophan; historically pellagra followed diets built on corn or sorghum."
+        },
+        {
+          "nutrient": "vitamin-a",
+          "effect": "Follicular hyperkeratosis: excess keratin plugs hair follicles.",
+          "compensation": "Liver stores keep blood retinol normal until they are nearly depleted."
+        },
+        {
+          "nutrient": "zinc",
+          "effect": "Characteristic skin rashes, seen dramatically in acrodermatitis enteropathica.",
+          "compensation": "Acquired deficiency comes mainly from malabsorption or chronic alcohol use."
+        },
+        {
+          "nutrient": "linoleic-acid",
+          "effect": "Scaly rash and poor wound healing.",
+          "compensation": "Mainly seen with fat-free intravenous feeding, where signs appeared within 7–10 days as high insulin blocked release of stored fat."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "weinstein-1984",
+        "lpi-vitd",
+        "lpi-vita",
+        "lpi-niacin",
+        "lpi-zn",
+        "lpi-efa",
+        "lpi-riboflavin",
+        "ods-vita"
+      ]
+    },
+    {
+      "id": "t-cell",
+      "name": "T cell",
+      "shape": "generic",
+      "bodySite": "immune",
+      "tissue": "Lymph nodes, spleen, thymus and blood",
+      "zoom": {
+        "organWiki": "Lymphatic system",
+        "tissueWiki": "Lymph node",
+        "cellWiki": "T cell"
+      },
+      "skim": "A lymphocyte that recognises infected or abnormal cells. It rests quietly for months, then on alarm divides into thousands of copies and switches to fast glucose burning.",
+      "count": "About 710 billion mature T cells (Sender–Milo turnover dataset)",
+      "turnover": "Average lifespan about 320 days (Sender–Milo turnover dataset)",
+      "pathways": [
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Activated T cells shift to aerobic glycolysis, like other rapidly dividing cells."
+        },
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Resting T cells favour efficient mitochondrial ATP."
+        },
+        {
+          "id": "nucleotide-synthesis",
+          "compartments": [
+            "nucleus",
+            "cytosol"
+          ],
+          "note": "Clonal expansion needs DNA building blocks."
+        },
+        {
+          "id": "one-carbon-methionine",
+          "compartments": [
+            "cytosol",
+            "mitochondria",
+            "nucleus"
+          ],
+          "note": "Folate and B12 supply one-carbon units for DNA."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "zinc",
+          "role": "Supports T-cell function; supplements raised T-cell counts in older adults."
+        },
+        {
+          "id": "vitamin-a",
+          "role": "Retinoic acid made by antigen-presenting cells steers naive helper T cells into regulatory T cells."
+        },
+        {
+          "id": "vitamin-c",
+          "role": "In lab studies, stimulates lymphocyte production and function."
+        },
+        {
+          "id": "folate",
+          "role": "Supplies DNA precursors for rapid division."
+        },
+        {
+          "id": "selenium",
+          "role": "Selenoproteins limit oxidative stress."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "zinc",
+          "effect": "Immune deficiency is a hallmark of zinc deficiency.",
+          "compensation": "In older adults, 25 mg/day for three months raised helper and cytotoxic T-cell counts."
+        },
+        {
+          "nutrient": "vitamin-a",
+          "effect": "Susceptibility to infection rises.",
+          "compensation": "Liver stores protect until they are nearly depleted."
+        },
+        {
+          "nutrient": "folate",
+          "effect": "DNA synthesis slows, which limits cells that must divide fast, as activated T cells do.",
+          "compensation": "No cell-level workaround is described in the cited sources."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "pearce-2013",
+        "lpi-zn",
+        "lpi-vita",
+        "lpi-vitc",
+        "lpi-folate",
+        "lpi-se",
+        "ods-vita"
+      ]
+    },
+    {
+      "id": "neutrophil",
+      "name": "Neutrophil",
+      "shape": "generic",
+      "bodySite": "immune",
+      "tissue": "Bone marrow, blood and sites of infection",
+      "zoom": {
+        "organWiki": "Bone marrow",
+        "tissueWiki": "Blood",
+        "cellWiki": "Neutrophil"
+      },
+      "skim": "The most common white blood cell, first to reach an infection. It engulfs microbes and kills them with a burst of oxidants, then dies within days.",
+      "count": "About 640 billion across marrow and blood (Sender–Milo turnover dataset)",
+      "turnover": "About 60 billion made daily; total lifespan around 6–7 days, circulating half-life classically under 7 hours (Sender–Milo dataset; Tak 2013)",
+      "pathways": [
+        {
+          "id": "glycolysis",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Glucose is the main fuel, ending as lactate; mitochondrial glucose oxidation is very low."
+        },
+        {
+          "id": "pentose-phosphate",
+          "compartments": [
+            "cytosol"
+          ],
+          "note": "Makes NADPH for the NADPH oxidase that produces superoxide."
+        },
+        {
+          "id": "antioxidant-network",
+          "compartments": [
+            "cytosol",
+            "extracellular"
+          ],
+          "note": "Handles its own oxidant burst."
+        },
+        {
+          "id": "eicosanoid-synthesis",
+          "compartments": [
+            "membrane",
+            "cytosol"
+          ],
+          "note": "Releases lipid mediators that call in other cells."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-c",
+          "role": "In lab studies, supports neutrophil motility and microbe killing."
+        },
+        {
+          "id": "copper",
+          "role": "Deficiency lowers neutrophil numbers."
+        },
+        {
+          "id": "folate",
+          "role": "Deficiency leaves neutrophils hypersegmented."
+        },
+        {
+          "id": "vitamin-b12",
+          "role": "Deficiency also causes hypersegmented neutrophils."
+        },
+        {
+          "id": "iron",
+          "role": "Heme peroxidases make microbe-killing oxidants."
+        },
+        {
+          "id": "arachidonic-acid",
+          "role": "Substrate for lipid mediators released by neutrophils."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "copper",
+          "effect": "Neutropenia, which raises infection risk.",
+          "compensation": "Rare; usually from gut defects, high supplemental zinc or Menkes disease."
+        },
+        {
+          "nutrient": "folate",
+          "effect": "Neutrophils become hypersegmented, a visible sign on a blood smear.",
+          "compensation": "No cell-level workaround is described in the cited sources."
+        },
+        {
+          "nutrient": "vitamin-c",
+          "effect": "Lab studies show vitamin C supports neutrophil motility and killing; how far low intake weakens them in people is unclear.",
+          "compensation": "Neutrophils accumulate vitamin C to high concentrations, which protects them from their own oxidants."
+        }
+      ],
+      "refs": [
+        "milo-turnover-data",
+        "tak-2013",
+        "curi-2020",
+        "lpi-vitc",
+        "lpi-cu",
+        "lpi-folate",
+        "lpi-b12",
+        "lpi-fe"
+      ]
+    },
+    {
+      "id": "proximal-tubule-cell",
+      "name": "Proximal tubule cell",
+      "shape": "epithelial",
+      "bodySite": "kidneys",
+      "tissue": "Nephron, proximal convoluted tubule",
+      "zoom": {
+        "organWiki": "Kidney",
+        "tissueWiki": "Nephron",
+        "cellWiki": "Proximal tubule"
+      },
+      "skim": "A brush-bordered kidney cell that pulls back most of what the kidney filters. It reclaims salt, water and nutrients, and makes active vitamin D.",
+      "count": "One proximal tubule per nephron: about 0.9–1 million nephrons per kidney, range 200,000 to over 2.5 million (Bertram 2011)",
+      "turnover": "No new nephrons form after about 36 weeks of gestation, and nephrons are lost with age (Bertram 2011); tubule-cell turnover itself is not given here",
+      "pathways": [
+        {
+          "id": "oxidative-phosphorylation",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Powers the basolateral sodium pump that drives reabsorption."
+        },
+        {
+          "id": "gluconeogenesis",
+          "compartments": [
+            "mitochondria",
+            "cytosol",
+            "er"
+          ],
+          "note": "Makes glucose, like the liver, and more of it in acidosis."
+        },
+        {
+          "id": "tca-cycle",
+          "compartments": [
+            "mitochondria"
+          ],
+          "note": "Reclaimed citrate and glutamine are oxidised here."
+        }
+      ],
+      "nutrients": [
+        {
+          "id": "vitamin-d",
+          "role": "Converted here to its active hormone, 1,25-dihydroxyvitamin D."
+        },
+        {
+          "id": "phosphorus",
+          "role": "Reabsorbed here; recovery falls in acidosis."
+        },
+        {
+          "id": "sodium",
+          "role": "60–70% of filtered sodium chloride is reabsorbed here."
+        },
+        {
+          "id": "glutamine",
+          "role": "Broken down to make ammonia and bicarbonate in acidosis."
+        },
+        {
+          "id": "magnesium",
+          "role": "Kidney limits its excretion when intake is low."
+        }
+      ],
+      "whenLacking": [
+        {
+          "nutrient": "vitamin-d",
+          "effect": "Less active vitamin D is made, so calcium absorption falls.",
+          "compensation": "Activation here is regulated by parathyroid hormone, calcium, phosphate and FGF-23; parathyroid hormone rises when calcium runs low."
+        },
+        {
+          "nutrient": "magnesium",
+          "effect": "Blood magnesium would fall.",
+          "compensation": "The kidney limits urinary magnesium loss when intake is low."
+        },
+        {
+          "nutrient": "phosphorus",
+          "effect": "Low phosphate brings muscle weakness and bone fragility.",
+          "compensation": "Kidney reabsorption rises when intake falls; inherited phosphate-wasting disorders show what happens when this fails."
+        }
+      ],
+      "refs": [
+        "bertram-2011",
+        "curthoys-2014",
+        "lpi-vitd",
+        "lpi-p",
+        "lpi-mg"
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "id": "sender-2016",
+      "title": "Revised estimates for the number of human and bacteria cells in the body",
+      "publisher": "PLoS Biology",
+      "authors": "Sender R, Fuchs S, Milo R",
+      "year": 2016,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+      "type": "review",
+      "expertise": "Weizmann Institute census of human cell numbers, built from primary measurements"
+    },
+    {
+      "id": "sender-milo-2021",
+      "title": "The distribution of cellular turnover in the human body",
+      "publisher": "Nature Medicine",
+      "authors": "Sender R, Milo R",
+      "year": 2021,
+      "url": "https://www.nature.com/articles/s41591-020-01182-9",
+      "type": "review",
+      "expertise": "Peer-reviewed synthesis of lifespan and mass for all major human cell types; ~330 billion cells replaced daily"
+    },
+    {
+      "id": "milo-turnover-data",
+      "title": "cellular_turnover: data and code for 'The distribution of cellular turnover in the human body' (Summary.xlsx)",
+      "publisher": "Milo Lab, Weizmann Institute (GitHub)",
+      "authors": "Sender R, Milo R",
+      "year": 2021,
+      "url": "https://github.com/milo-lab/cellular_turnover",
+      "type": "database",
+      "expertise": "Per-cell-type counts and lifespans behind the Nature Medicine 2021 paper, with uncertainty ranges"
+    },
+    {
+      "id": "curcio-1990",
+      "title": "Human photoreceptor topography",
+      "publisher": "Journal of Comparative Neurology",
+      "authors": "Curcio CA, Sloan KR, Kalina RE, Hendrickson AE",
+      "year": 1990,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2324310/",
+      "type": "mechanism",
+      "expertise": "Whole-mount counts of rods and cones in eight human retinas; the standard reference for photoreceptor numbers"
+    },
+    {
+      "id": "young-1971",
+      "title": "The renewal of rod and cone outer segments in the rhesus monkey",
+      "publisher": "Journal of Cell Biology",
+      "authors": "Young RW",
+      "year": 1971,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2108322/",
+      "type": "mechanism",
+      "expertise": "Classic radiolabel study that discovered outer-segment renewal; primate data the author judged applicable to humans"
+    },
+    {
+      "id": "panda-jonas-1996",
+      "title": "Retinal pigment epithelial cell count, distribution, and correlations in normal human eyes",
+      "publisher": "American Journal of Ophthalmology",
+      "authors": "Panda-Jonas S, Jonas JB, Jakobczyk-Zmija M",
+      "year": 1996,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8623888/",
+      "type": "mechanism",
+      "expertise": "Direct counts in 53 normal human donor eyes"
+    },
+    {
+      "id": "hurley-2021",
+      "title": "Retina metabolism and metabolism in the pigmented epithelium: a busy intersection",
+      "publisher": "Annual Review of Vision Science",
+      "authors": "Hurley JB",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8922051/",
+      "type": "review",
+      "expertise": "Annual Review by a leading University of Washington retinal-metabolism laboratory"
+    },
+    {
+      "id": "dzierzak-2013",
+      "title": "Erythropoiesis: development and differentiation",
+      "publisher": "Cold Spring Harbor Perspectives in Medicine",
+      "authors": "Dzierzak E, Philipsen S",
+      "year": 2013,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3684002/",
+      "type": "review",
+      "expertise": "Peer-reviewed review by two erythropoiesis research groups (Edinburgh, Rotterdam)"
+    },
+    {
+      "id": "kuhn-2017",
+      "title": "Red blood cell function and dysfunction: redox regulation, nitric oxide metabolism, anemia",
+      "publisher": "Antioxidants & Redox Signaling",
+      "authors": "Kuhn V, Diederich L, Keller TCS 4th, et al.",
+      "year": 2017,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5421513/",
+      "type": "review",
+      "expertise": "Peer-reviewed review of red-cell redox biology"
+    },
+    {
+      "id": "heinke-2022",
+      "title": "Diploid hepatocytes drive physiological liver renewal in adult humans",
+      "publisher": "Cell Systems",
+      "authors": "Heinke P, Rost F, Rode J, et al.",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35649419/",
+      "type": "mechanism",
+      "expertise": "Radiocarbon (bomb-pulse 14C) birth-dating of human liver cells"
+    },
+    {
+      "id": "engevik-2020",
+      "title": "The physiology of the gastric parietal cell",
+      "publisher": "Physiological Reviews",
+      "authors": "Engevik AC, Kaji I, Goldenring JR",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327232/",
+      "type": "review",
+      "expertise": "Physiological Reviews monograph from Vanderbilt's gastric-physiology laboratory"
+    },
+    {
+      "id": "azevedo-2009",
+      "title": "Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain",
+      "publisher": "Journal of Comparative Neurology",
+      "authors": "Azevedo FA, Carvalho LR, Grinberg LT, et al.",
+      "year": 2009,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19226510/",
+      "type": "mechanism",
+      "expertise": "Isotropic-fractionator counts in adult human brains; source of the 86-billion-neuron figure"
+    },
+    {
+      "id": "yeung-2014",
+      "title": "Dynamics of oligodendrocyte generation and myelination in the human brain",
+      "publisher": "Cell",
+      "authors": "Yeung MS, Zdunek S, Bergmann O, et al.",
+      "year": 2014,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25417154/",
+      "type": "mechanism",
+      "expertise": "Karolinska 14C birth-dating of human oligodendrocytes"
+    },
+    {
+      "id": "todorich-2011",
+      "title": "H-ferritin is the major source of iron for oligodendrocytes",
+      "publisher": "Glia",
+      "authors": "Todorich B, Zhang X, Connor JR",
+      "year": 2011,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21446040/",
+      "type": "mechanism",
+      "expertise": "Penn State laboratory study; abstract summarises human and animal evidence that iron deficiency causes hypomyelination"
+    },
+    {
+      "id": "bergmann-2009",
+      "title": "Evidence for cardiomyocyte renewal in humans",
+      "publisher": "Science",
+      "authors": "Bergmann O, Bhardwaj RD, Bernard S, et al.",
+      "year": 2009,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2991140/",
+      "type": "mechanism",
+      "expertise": "Karolinska 14C birth-dating of human heart-muscle cells"
+    },
+    {
+      "id": "lopaschuk-2021",
+      "title": "Cardiac energy metabolism in heart failure",
+      "publisher": "Circulation Research",
+      "authors": "Lopaschuk GD, Karwi QG, Tian R, Wende AR, Abel ED",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136750/",
+      "type": "review",
+      "expertise": "Circulation Research review by cardiac-metabolism specialists"
+    },
+    {
+      "id": "clarke-2008",
+      "title": "Normal bone anatomy and physiology",
+      "publisher": "Clinical Journal of the American Society of Nephrology",
+      "authors": "Clarke B",
+      "year": 2008,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3152283/",
+      "type": "review",
+      "expertise": "Mayo Clinic endocrinologist's peer-reviewed review"
+    },
+    {
+      "id": "vanbosse-2024",
+      "title": "Bone equilibria and disruptions",
+      "publisher": "Journal of the Pediatric Orthopaedic Society of North America",
+      "authors": "van Bosse HJP",
+      "year": 2024,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12088274/",
+      "type": "review",
+      "expertise": "Peer-reviewed orthopaedic review of bone homeostasis"
+    },
+    {
+      "id": "kenkre-2018",
+      "title": "The bone remodelling cycle",
+      "publisher": "Annals of Clinical Biochemistry",
+      "authors": "Kenkre JS, Bassett JHD",
+      "year": 2018,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29368538/",
+      "type": "review",
+      "expertise": "Imperial College London review of remodelling biology"
+    },
+    {
+      "id": "coclet-1989",
+      "title": "Cell population kinetics in dog and human adult thyroid",
+      "publisher": "Clinical Endocrinology",
+      "authors": "Coclet J, Foureau F, Ketelbant P, Galand P, Dumont JE",
+      "year": 1989,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2627756/",
+      "type": "mechanism",
+      "expertise": "Labelling-index study of human thyroid tissue, Free University of Brussels"
+    },
+    {
+      "id": "perl-2010",
+      "title": "Significant human beta-cell turnover is limited to the first three decades of life",
+      "publisher": "Journal of Clinical Endocrinology & Metabolism",
+      "authors": "Perl S, Kushner JA, Buchholz BA, et al.",
+      "year": 2010,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3050099/",
+      "type": "mechanism",
+      "expertise": "NIH study combining thymidine-analogue labelling and 14C dating in human pancreas"
+    },
+    {
+      "id": "ionescu-2015",
+      "title": "A 3D map of the islet routes throughout the healthy human pancreas",
+      "publisher": "Scientific Reports",
+      "authors": "Ionescu-Tirgoviste C, Gagniuc PA, Gubceac E, et al.",
+      "year": 2015,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586491/",
+      "type": "mechanism",
+      "expertise": "Slice-by-slice islet count in one healthy donor pancreas (single specimen)"
+    },
+    {
+      "id": "spalding-2008",
+      "title": "Dynamics of fat cell turnover in humans",
+      "publisher": "Nature",
+      "authors": "Spalding KL, Arner E, Westermark PO, et al.",
+      "year": 2008,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18454136/",
+      "type": "mechanism",
+      "expertise": "Karolinska 14C birth-dating of human fat cells"
+    },
+    {
+      "id": "weinstein-1984",
+      "title": "Cell proliferation in normal epidermis",
+      "publisher": "Journal of Investigative Dermatology",
+      "authors": "Weinstein GD, McCullough JL, Ross P",
+      "year": 1984,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6725985/",
+      "type": "mechanism",
+      "expertise": "Tritiated-thymidine kinetics in normal human epidermis"
+    },
+    {
+      "id": "tak-2013",
+      "title": "What's your age again? Determination of human neutrophil half-lives revisited",
+      "publisher": "Journal of Leukocyte Biology",
+      "authors": "Tak T, Tesselaar K, Pillay J, Borghans JA, Koenderman L",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23625199/",
+      "type": "review",
+      "expertise": "Utrecht review of labelling studies of neutrophil lifespan"
+    },
+    {
+      "id": "curi-2020",
+      "title": "The critical role of cell metabolism for essential neutrophil functions",
+      "publisher": "Cellular Physiology and Biochemistry",
+      "authors": "Curi R, Levada-Pires AC, Silva EBD, et al.",
+      "year": 2020,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32589830/",
+      "type": "review",
+      "expertise": "Peer-reviewed review of neutrophil metabolism"
+    },
+    {
+      "id": "pearce-2013",
+      "title": "Fueling immunity: insights into metabolism and lymphocyte function",
+      "publisher": "Science",
+      "authors": "Pearce EL, Poffenberger MC, Chang CH, Jones RG",
+      "year": 2013,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4486656/",
+      "type": "review",
+      "expertise": "Science review by immunometabolism researchers"
+    },
+    {
+      "id": "bertram-2011",
+      "title": "Human nephron number: implications for health and disease",
+      "publisher": "Pediatric Nephrology",
+      "authors": "Bertram JF, Douglas-Denton RN, Diouf B, Hughson MD, Hoy WE",
+      "year": 2011,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21604189/",
+      "type": "review",
+      "expertise": "Monash University review of stereological nephron counts"
+    },
+    {
+      "id": "curthoys-2014",
+      "title": "Proximal tubule function and response to acidosis",
+      "publisher": "Clinical Journal of the American Society of Nephrology",
+      "authors": "Curthoys NP, Moe OW",
+      "year": 2014,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4152816/",
+      "type": "review",
+      "expertise": "Peer-reviewed renal physiology review"
+    },
+    {
+      "id": "lpi-vita",
+      "title": "Vitamin A — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2024,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-A",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-vitd",
+      "title": "Vitamin D — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2017,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-D",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-vite",
+      "title": "Vitamin E — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2024,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-E",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-vitk",
+      "title": "Vitamin K — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2022,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-K",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-vitc",
+      "title": "Vitamin C — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2025,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-C",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-thiamin",
+      "title": "Thiamin — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2021,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/thiamin",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-riboflavin",
+      "title": "Riboflavin — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2022,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/riboflavin",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-niacin",
+      "title": "Niacin — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2018,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/niacin",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-b5",
+      "title": "Pantothenic Acid — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2023,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/pantothenic-acid",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-b6",
+      "title": "Vitamin B6 — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2024,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B6",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-folate",
+      "title": "Folate — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2023,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/folate",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-b12",
+      "title": "Vitamin B12 — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2023,
+      "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B12",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-choline",
+      "title": "Choline — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2023,
+      "url": "https://lpi.oregonstate.edu/mic/other-nutrients/choline",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-ca",
+      "title": "Calcium — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2017,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/calcium",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-p",
+      "title": "Phosphorus — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2026,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/phosphorus",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-mg",
+      "title": "Magnesium — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2025,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/magnesium",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-k",
+      "title": "Potassium — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2019,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/potassium",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-fe",
+      "title": "Iron — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2016,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/iron",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-zn",
+      "title": "Zinc — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2019,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/zinc",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-cu",
+      "title": "Copper — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2024,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/copper",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-mn",
+      "title": "Manganese — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2021,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/manganese",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-i",
+      "title": "Iodine — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2024,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/iodine",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-se",
+      "title": "Selenium — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2024,
+      "url": "https://lpi.oregonstate.edu/mic/minerals/selenium",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-efa",
+      "title": "Essential Fatty Acids — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2019,
+      "url": "https://lpi.oregonstate.edu/mic/other-nutrients/essential-fatty-acids",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "lpi-carnitine",
+      "title": "L-Carnitine — Micronutrient Information Center",
+      "publisher": "Linus Pauling Institute, Oregon State University",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2019,
+      "url": "https://lpi.oregonstate.edu/mic/dietary-factors/L-carnitine",
+      "type": "fact-sheet",
+      "expertise": "Expert-reviewed micronutrient monograph from Oregon State University's Linus Pauling Institute"
+    },
+    {
+      "id": "ods-b12",
+      "title": "Vitamin B12 — Health Professional Fact Sheet",
+      "publisher": "NIH Office of Dietary Supplements",
+      "authors": "NIH Office of Dietary Supplements",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "type": "fact-sheet",
+      "expertise": "US National Institutes of Health expert fact sheet for clinicians"
+    },
+    {
+      "id": "ods-fe",
+      "title": "Iron — Health Professional Fact Sheet",
+      "publisher": "NIH Office of Dietary Supplements",
+      "authors": "NIH Office of Dietary Supplements",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "type": "fact-sheet",
+      "expertise": "US National Institutes of Health expert fact sheet for clinicians"
+    },
+    {
+      "id": "ods-i",
+      "title": "Iodine — Health Professional Fact Sheet",
+      "publisher": "NIH Office of Dietary Supplements",
+      "authors": "NIH Office of Dietary Supplements",
+      "year": 2024,
+      "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+      "type": "fact-sheet",
+      "expertise": "US National Institutes of Health expert fact sheet for clinicians"
+    },
+    {
+      "id": "ods-vita",
+      "title": "Vitamin A and Carotenoids — Health Professional Fact Sheet",
+      "publisher": "NIH Office of Dietary Supplements",
+      "authors": "NIH Office of Dietary Supplements",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "type": "fact-sheet",
+      "expertise": "US National Institutes of Health expert fact sheet for clinicians"
+    },
+    {
+      "id": "rorsman-2018",
+      "title": "Pancreatic beta-cell electrical activity and insulin secretion: of mice and men",
+      "publisher": "Physiological Reviews",
+      "authors": "Rorsman P, Ashcroft FM",
+      "year": 2018,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5866358/",
+      "type": "review",
+      "expertise": "Physiological Reviews monograph by two Oxford leaders in beta-cell physiology"
+    },
+    {
+      "id": "saisho-2013",
+      "title": "Beta-cell mass and turnover in humans: effects of obesity and aging",
+      "publisher": "Diabetes Care",
+      "authors": "Saisho Y, Butler AE, Manesso E, et al.",
+      "year": 2013,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3526241/",
+      "type": "mechanism",
+      "expertise": "UCLA autopsy study of 167 non-diabetic pancreases"
+    }
+  ]
+}

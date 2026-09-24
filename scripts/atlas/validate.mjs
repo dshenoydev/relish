@@ -128,6 +128,30 @@ for (const f of files) {
   }
 }
 
+// cross-file: part-2 links (cells, pathways, nutrients) must point at real records
+{
+  const read = (f) => (fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")) : null);
+  const pw = read("pathways.json"), ce = read("cells.json");
+  const pwIds = new Set((pw?.pathways || []).map((p) => p.id));
+  const ceIds = new Set((ce?.cells || []).map((c) => c.id));
+  const checkN = (f, id, w) => { if (id && !nutrientIds.has(id)) Wn(f, `${w}: nutrient "${id}" is not in the index (shown as plain text)`); };
+  for (const p of pw?.pathways || []) {
+    (p.steps || []).forEach((s) => (s.cofactors || []).forEach((n) => checkN("pathways.json", n, `${p.id} step ${s.n}`)));
+    (p.cells || []).forEach((c) => ceIds.size && !ceIds.has(c) && Wn("pathways.json", `${p.id}: cell "${c}" has no record`));
+  }
+  for (const c of ce?.cells || []) {
+    (c.pathways || []).forEach((p) => pwIds.size && !pwIds.has(p.id) && Wn("cells.json", `${c.id}: pathway "${p.id}" has no record`));
+    (c.nutrients || []).forEach((n) => checkN("cells.json", n.id, c.id));
+  }
+  for (const f of files.filter((x) => x.startsWith("cascades-"))) {
+    for (const k of read(f)?.cascades || []) {
+      checkN(f, k.nutrient, "cascade");
+      (k.pathways || []).forEach((p) => pwIds.size && !pwIds.has(p) && Wn(f, `${k.nutrient}: pathway "${p}" has no record`));
+      (k.stages || []).forEach((s) => (s.cells || []).forEach((c) => ceIds.size && !ceIds.has(c) && Wn(f, `${k.nutrient}: cell "${c}" has no record`)));
+    }
+  }
+}
+
 // cross-file: species ids referenced by nutrients must exist
 for (const u of nutrientRefsUsed) {
   const [, sid, f, nid] = u.split(":");

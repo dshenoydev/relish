@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { nutrients, nutrientClasses, CLASS_LABEL, STATUS_LABEL, has, speciesById, nutrientName } from "./data";
 import { Fold, Refs, Evidence, Verdict, Structure, Chip, Text } from "./ui";
+import { CascadeTakeaway, Cascade } from "./Part2";
 
 const SITE_LABEL = {
   brain: "Brain", eyes: "Eyes", thyroid: "Thyroid", heart: "Heart", lungs: "Lungs", liver: "Liver", stomach: "Stomach",
@@ -51,7 +52,7 @@ function Requirement({ n }) {
   );
 }
 
-function NutrientDetail({ n, onMap, onBody }) {
+function NutrientDetail({ n, onMap, onBody, onCell, onPathway }) {
   const foods = (n.foods || []).filter((f) => has(f.food));
   const cond = (n.conditional || []).filter((c) => has(c.state));
   const anc = (n.ancestry || []).filter((a) => has(a.claim));
@@ -65,6 +66,7 @@ function NutrientDetail({ n, onMap, onBody }) {
         <Structure nutrient={n} />
         <div className="nd-lede">
           <p className="nd-why">{n.why}</p>
+          <CascadeTakeaway nutrientId={n.id} />
           <div className="nd-sites">
             {(n.bodySites || []).map((s) => (
               <Chip key={s} onClick={() => onBody(s)}>{SITE_LABEL[s] || s}</Chip>
@@ -81,6 +83,8 @@ function NutrientDetail({ n, onMap, onBody }) {
       <Fold title="What it does, reaction by reaction" meta={`${(n.reactions || []).length}`} level={2} when={has(n.reactions)}>
         <Reactions n={n} />
       </Fold>
+
+      <Cascade nutrientId={n.id} onCell={onCell} onPathway={onPathway} />
 
       <Fold title="Where to find it" meta={`${foods.length} foods`} level={2} when={foods.length > 0}>
         <ul className="foods">
@@ -164,7 +168,7 @@ function NutrientDetail({ n, onMap, onBody }) {
   );
 }
 
-export default function NutrientIndex({ onMap, onBody, focus }) {
+export default function NutrientIndex({ onMap, onBody, onCell, onPathway, focus }) {
   const [cls, setCls] = useState("all");
   const [status, setStatus] = useState("all");
   const [q, setQ] = useState("");
@@ -243,7 +247,7 @@ export default function NutrientIndex({ onMap, onBody, focus }) {
                 <span className={`nrow-status st-${n.status}`}>{STATUS_LABEL[n.status] || n.status}</span>
                 <span className="nrow-chev" aria-hidden="true" />
               </button>
-              {isOpen && <NutrientDetail n={n} onMap={onMap} onBody={onBody} />}
+              {isOpen && <NutrientDetail n={n} onMap={onMap} onBody={onBody} onCell={onCell} onPathway={onPathway} />}
             </li>
           );
         })}

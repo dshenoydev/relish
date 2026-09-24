@@ -1,0 +1,153 @@
+/* ─── An Atlas of Nutrients · part 2 (cascades, questions, cells, chemistry, cases) ─── */
+
+/* takeaway + cascade */
+.atlas .takeaway { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--oxblood); background: rgba(194, 90, 56, 0.07); font-size: 16px; max-width: 62ch; }
+.atlas .takeaway-k { display: block; font-family: var(--sans); font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 3px; }
+.atlas .stages { list-style: none; padding: 0; margin: 12px 0 12px 11px; border-left: 1px solid var(--rule-2); }
+.atlas .stages li { position: relative; padding: 0 0 14px 22px; }
+.atlas .st-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+.atlas .st-n { position: absolute; left: -11px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--paper-3); border: 1px solid var(--ink-2); display: grid; place-items: center; font-family: var(--mono); font-size: 11px; }
+.atlas .st-time { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+.atlas .st-comp { color: var(--teal); }
+.atlas .mini-k { font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; align-self: center; }
+.atlas .chip-cell { border-style: dashed; }
+.atlas .chip-path { border-color: var(--oxblood); color: var(--oxblood); }
+
+/* questions */
+.atlas .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+@media (max-width: 420px) { .atlas .qgrid { grid-template-columns: 1fr; } }
+.atlas .qcard { border: 1px solid var(--rule-2); background: var(--paper-3); padding: 20px 20px 10px; display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 72px; }
+.atlas .q-q { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.12; margin: 0; }
+.atlas .q-short { font-size: 17.5px; margin: 0; }
+.atlas .q-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 4px 0; }
+@media (max-width: 420px) { .atlas .q-nums { grid-template-columns: 1fr; } }
+.atlas .q-nums div { padding: 6px 0; border-top: 1px dotted var(--rule-2); }
+.atlas .q-nums dt { font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.atlas .q-nums dd { margin: 2px 0 0; font-family: var(--display); font-size: 20px; line-height: 1.15; }
+.atlas .q-do { margin: 4px 0 0; padding: 10px 12px; background: rgba(31, 61, 46, 0.07); border-left: 3px solid var(--teal); font-size: 15px; }
+.atlas .q-do span { display: block; font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 2px; }
+.atlas .subplate { margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--rule-2); }
+.atlas .subplate-h { font-family: var(--display); font-weight: 400; font-size: 32px; margin: 0 0 12px; }
+.atlas .rot-seg { margin: 6px 0 12px; }
+.atlas .rot-theme { font-family: var(--display); font-style: italic; font-size: 21px; margin: 0 0 12px; color: var(--teal); }
+.atlas .rot-meals { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.atlas .rot-meal { border: 1px solid var(--rule); background: var(--paper-3); padding: 14px; }
+.atlas .rot-cuisine { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ochre); }
+.atlas .rot-dish { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.1; margin: 4px 0 6px; }
+
+/* cell atlas */
+.atlas .cell-picker { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; scrollbar-width: thin; }
+.atlas .cp { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 13px; border: 1px solid var(--rule-2); background: var(--paper-3); border-radius: 10px; text-align: left; min-width: 150px; }
+.atlas .cp.is-active { background: var(--ink); color: var(--paper-3); border-color: var(--ink); }
+.atlas .cp-name { font-family: var(--display); font-size: 18px; line-height: 1.1; }
+.atlas .cp-site { font-family: var(--sans); font-size: 10.5px; opacity: 0.7; }
+.atlas .cell-view { border: 1px solid var(--rule-2); background: var(--paper-3); padding: clamp(16px, 3vw, 28px); }
+.atlas .cell-top { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin-bottom: 18px; }
+@media (max-width: 860px) { .atlas .cell-top { grid-template-columns: 1fr; } }
+.atlas .cell-name { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4vw, 46px); line-height: 1; margin: 4px 0 10px; }
+.atlas .cell-skim { font-size: 18px; margin: 0 0 12px; max-width: 56ch; }
+.atlas .cell-facts { margin: 0; display: grid; gap: 6px; }
+.atlas .cell-facts div { display: grid; grid-template-columns: 90px 1fr; gap: 10px; font-size: 14.5px; }
+.atlas .cell-facts dt { font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding-top: 2px; }
+.atlas .cell-facts dd { margin: 0; }
+.atlas .zoom { list-style: none; padding: 0; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.atlas .zoom li { display: flex; flex-direction: column; align-items: center; position: relative; }
+.atlas .zoom li + li { margin-left: 22px; }
+.atlas .zoom li + li::before { content: ""; position: absolute; left: -20px; top: 50px; width: 16px; height: 1px; background: var(--ink-2); }
+.atlas .zoom-k { font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.atlas .cell-mid { display: grid; grid-template-columns: minmax(280px, 1.1fr) 1fr; gap: 22px; align-items: start; margin-bottom: 12px; }
+@media (max-width: 860px) { .atlas .cell-mid { grid-template-columns: 1fr; } }
+.atlas .celldiag { margin: 0; border: 1px solid var(--rule); background: #fffdf7; padding: 8px; }
+.atlas .celldiag svg { width: 100%; height: auto; display: block; }
+.atlas .c-extra { fill: transparent; }
+.atlas .c-outline { fill: #fbf1e6; stroke: var(--ink-2); stroke-width: 2; }
+.atlas .c-dimple { fill: #f3dccb; stroke: none; }
+.atlas .c-discs { stroke: var(--indigo); stroke-width: 2; opacity: .55; }
+.atlas .c-stria { stroke: var(--oxblood); stroke-width: 1.5; opacity: .18; }
+.atlas .c-villi { stroke: var(--ink-2); stroke-width: 2; }
+.atlas .c-matrix { stroke: var(--ink-3); stroke-width: 3; opacity: .4; }
+.atlas .c-myelin { fill: #efe6cf; stroke: var(--ink-3); stroke-width: 1; }
+.atlas .c-axon { fill: none; stroke-width: 4; }
+.atlas .c-droplet { fill: #f6e7b8; stroke: var(--ochre); stroke-width: 1; }
+.atlas .c-part { font-family: var(--sans); font-size: 10px; fill: var(--ink-3); }
+.atlas .c-nucleus circle:first-child, .atlas .c-nucleus-flat { fill: #e8dcf0; stroke: var(--indigo); stroke-width: 1.5; }
+.atlas .c-nucleolus { fill: var(--indigo); opacity: .35; }
+.atlas .c-mito ellipse { fill: #f7dccd; stroke: var(--oxblood); stroke-width: 1.4; }
+.atlas .c-cristae { fill: none; stroke: var(--oxblood); stroke-width: 1; }
+.atlas .c-er, .atlas .c-golgi path { fill: none; stroke: var(--teal); stroke-width: 1.6; opacity: .75; }
+.atlas .c-lyso { fill: #f0e3c2; stroke: var(--ochre); stroke-width: 1.3; }
+.atlas .c-perox { fill: #e3eadc; stroke: var(--olive); stroke-width: 1.3; }
+.atlas .celldiag :is(.c-mito, .c-nucleus, .c-nucleus-flat, .c-er, .c-golgi, .c-lyso, .c-perox, .c-outline) { transition: opacity .25s, stroke-width .25s, filter .25s; }
+.atlas .celldiag[class*="lit-"] :is(.c-mito, .c-nucleus, .c-nucleus-flat, .c-er, .c-golgi, .c-lyso, .c-perox) { opacity: .28; }
+.atlas .lit-mitochondria .c-mito, .atlas .lit-nucleus .c-nucleus, .atlas .lit-nucleus .c-nucleus-flat, .atlas .lit-er .c-er, .atlas .lit-golgi .c-golgi, .atlas .lit-lysosome .c-lyso, .atlas .lit-peroxisome .c-perox { opacity: 1 !important; filter: drop-shadow(0 0 4px rgba(194, 90, 56, .75)); }
+.atlas .lit-membrane .c-outline { stroke: var(--oxblood); stroke-width: 4; }
+.atlas .lit-cytosol .c-outline { fill: #f8dccb; }
+.atlas .lit-extracellular .c-extra { fill: rgba(31, 61, 46, 0.07); }
+@media (prefers-reduced-motion: reduce) { .atlas .celldiag * { transition: none !important; } }
+.atlas .celldiag-key { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 4px 0; font-family: var(--sans); font-size: 11px; color: var(--ink-3); }
+.atlas .celldiag-key span.is-lit { color: var(--oxblood); font-weight: 700; }
+.atlas .ck { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--ink-3); }
+.atlas .ck-mitochondria { background: #f7dccd; }
+.atlas .ck-nucleus { background: #e8dcf0; }
+.atlas .ck-er, .atlas .ck-golgi { background: #d5e5df; }
+.atlas .ck-lysosome { background: #f0e3c2; }
+.atlas .ck-peroxisome { background: #e3eadc; }
+.atlas .ck-cytosol { background: #fbf1e6; }
+.atlas .ck-membrane { background: transparent; border-width: 2px; }
+.atlas .ck-extracellular { background: rgba(31, 61, 46, .12); }
+.atlas .cell-paths ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.atlas .cell-paths li { padding: 8px 0; border-bottom: 1px dotted var(--rule-2); }
+.atlas .cell-paths li.is-on .cpath b { color: var(--oxblood); }
+.atlas .cpath { background: none; border: 0; padding: 0; text-align: left; display: flex; flex-direction: column; }
+.atlas .cpath b { font-family: var(--display); font-weight: 400; font-size: 20px; }
+.atlas .cpath-where { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+.atlas .lacking { list-style: none; padding: 0; margin: 0; }
+.atlas .lacking li { padding: 10px 0; border-bottom: 1px dotted var(--rule-2); }
+
+/* chemistry */
+.atlas .chem .chips { margin-bottom: 12px; }
+.atlas .pw-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; margin-bottom: 14px; }
+.atlas .pw-pick { text-align: left; border: 1px solid var(--rule); background: var(--paper-3); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; border-radius: 8px; }
+.atlas .pw-pick.is-a { border-color: var(--oxblood); box-shadow: inset 3px 0 0 var(--oxblood); }
+.atlas .pw-pick.is-b { border-color: var(--teal); box-shadow: inset 3px 0 0 var(--teal); }
+.atlas .pw-pick-name { font-family: var(--display); font-size: 19px; line-height: 1.1; }
+.atlas .pw-pick-line { font-size: 13px; color: var(--ink-3); line-height: 1.35; }
+.atlas .pw-compare-ctl { margin-bottom: 12px; }
+.atlas .pw-stage { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.atlas .pw-stage.is-pair { grid-template-columns: 1fr 1fr; }
+@media (max-width: 960px) { .atlas .pw-stage.is-pair { grid-template-columns: 1fr; } }
+.atlas .pw-panel { border: 1px solid var(--rule-2); background: var(--paper-3); padding: 20px; }
+.atlas .pw-name { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; margin: 4px 0 8px; }
+.atlas .pw-flux { margin: 6px 0 12px; font-size: 15px; padding: 8px 12px; background: rgba(178, 125, 43, 0.1); border-left: 3px solid var(--ochre); }
+.atlas .pw-flux span { display: block; font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #7b5716; }
+.atlas .pw-steps { list-style: none; padding: 0; margin: 0 0 12px; }
+.atlas .pw-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 8px 0; position: relative; }
+.atlas .pw-steps.is-linear li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 34px; bottom: -6px; width: 1px; background: var(--ink-3); }
+.atlas .pw-n { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ink-2); display: grid; place-items: center; font-family: var(--mono); font-size: 11.5px; background: var(--paper-3); position: relative; z-index: 1; }
+.atlas .pw-rx { font-size: 15.5px; font-weight: 500; }
+.atlas .pw-enz { font-size: 13.5px; font-style: italic; color: var(--ink-2); }
+.atlas .pw-co { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.atlas .co { font-family: var(--sans); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 0; background: var(--oxblood); color: var(--paper-3); }
+.atlas .co:disabled { background: var(--ink-3); }
+.atlas .pw-note { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.atlas .pw-cycle { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: start; }
+@media (max-width: 560px) { .atlas .pw-cycle { grid-template-columns: 1fr; } .atlas .pw-ring { max-width: 220px; } }
+.atlas .pw-ring { width: 100%; height: auto; }
+.atlas .ring { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.atlas .ring-node { fill: var(--paper-3); stroke: var(--ink-2); stroke-width: 1.3; }
+.atlas .ring-node.has-co { fill: var(--oxblood); stroke: var(--oxblood); }
+.atlas .ring-n { font-family: var(--mono); font-size: 10px; fill: var(--ink); }
+.atlas .has-co + .ring-n { fill: var(--paper-3); }
+.atlas .ring-arrow { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.atlas .ring-label { font-family: var(--display); font-size: 18px; fill: var(--ink-2); }
+
+/* cases */
+.atlas .cases .chips { margin-bottom: 12px; }
+.atlas .case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+@media (max-width: 420px) { .atlas .case-grid { grid-template-columns: 1fr; } }
+.atlas .case { border: 1px solid var(--rule); background: var(--paper-3); padding: 18px; }
+.atlas .case-top { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+.atlas .case-name { font-family: var(--display); font-weight: 400; font-size: 25px; line-height: 1.05; margin: 2px 0 0; }
+.atlas .case-changes { list-style: none; padding: 0; margin: 6px 0; }
+.atlas .case-changes li { padding: 7px 0; border-bottom: 1px dotted var(--rule-2); }
+.atlas .d-toxic-risk, .atlas .d-loses-more { color: var(--oxblood); }

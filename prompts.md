@@ -105,6 +105,27 @@ Status legend: `idea` → `researched` → `specified` → `building` → `shipp
   protocol in `research/atlas/`, scripts in `scripts/atlas/` (World Bank + Passarelli 2024 layers,
   Wikipedia images, validator with link check).
 
+### P-009 · Atlas round 2: practical answers, cascades, cells, chemistry, illness
+- **Date:** 2026-09-24 · **Status:** shipped to preview (same branch and URL as P-008)
+- **Ask (condensed, verbatim fragments):** "How many times a week can I get takeout before I'm
+  screwed ... What is the minimum amount of vegetable AKA effort ... how do ethnicity, genetics play
+  into the nutrients I need ... is there any other way to tell without getting blood work ...
+  people can order rotational, custom meals ... 'I want to live a good life till everything goes
+  wrong' ... what are the major nutritional causes of unhappiness ... Gametime decisions: rush to a
+  meeting ... snarfing down half my lunch ... How much can I really 'trust my body'? ... How often
+  do 'feel fine' and 'I'm about to obtain a chronic condition' overlap? ... case studies of what if
+  I contract a particular disease, pathogenic or genetic ... the chemistry side ... pentose
+  phosphate pathway, glycolysis ... organizing by cell type ... What happens when you're lacking
+  vitamin A? How does the body compensate? ... exhaustively for every case ... a 3D holistic
+  approach ... here's what eye cells look like ... drop-down-able, but the skim should still give
+  people a good sense."
+- **Interpretation:** "3D holistic" was built as an organ → tissue → cell zoom with photographs,
+  plus a drawn cell whose compartments light up per pathway, rather than a WebGL model.
+- **Corrections to the ask found by research:** "salt appetite" is not a reliable body signal in
+  healthy people; there is no evidence-based safe number of takeout meals per week.
+- **Output:** plates II Questions, III Gametime, XI Cell atlas, XII Chemistry, XIII Illness; a
+  "If you go without it" takeaway and a cascade drop-down in every index entry.
+
 ### P-005 · prompts.md living archive
 - **Date:** 2026-09-23 · **Status:** shipped (this file)
 - **Ask (verbatim):** "Start a prompts.md file so that we can have a living archive of all the

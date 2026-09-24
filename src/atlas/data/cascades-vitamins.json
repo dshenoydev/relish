@@ -1,0 +1,513 @@
+{
+  "cascades": [
+    {
+      "nutrient": "vitamin-a",
+      "takeaway": "Skip it and night vision fails first: rods cannot rebuild rhodopsin without retinal. Later the surface of the eye dries out and infections hit harder.",
+      "firstToFail": "Night vision (rod photoreceptors), then the surface of the eye",
+      "stores": "About 80% of vitamin A sits in the liver as retinyl esters, packed into lipid droplets of stellate cells. The US benchmark of 20 µg per gram of liver is meant to cover about four months without intake, a figure resting mostly on rat studies.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Months; longer when the liver starts full",
+          "whatHappens": "Liver retinyl esters are split and sent out as retinol bound to retinol-binding protein. Blood retinol stays normal, so a blood test looks reassuring while the reserve shrinks.",
+          "compensation": "Stellate cells and hepatocytes release stored retinol to hold blood levels steady until the liver is nearly empty.",
+          "cells": ["hepatocyte"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Once liver stores are almost gone",
+          "whatHappens": "Blood retinol falls. Rods regenerate rhodopsin slowly, so the eyes take longer to adjust after a light goes out.",
+          "compensation": "The visual cycle recycles retinal between rods and the pigment epithelium, but retinoid that is lost cannot be replaced from within.",
+          "cells": ["rod-photoreceptor", "retinal-pigment-epithelium"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Continued deficiency",
+          "whatHappens": "Night blindness, then Bitot's spots, a dry conjunctiva and cornea, corneal ulcers and blindness. Measles and diarrhoea become more severe and more often fatal.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["rod-photoreceptor", "t-cell"]
+        }
+      ],
+      "pathways": ["visual-cycle"],
+      "whoFirst": "Young children and pregnant women eating few animal foods or coloured vegetables, preterm babies born with small liver stores, and people who cannot absorb fat, as in cystic fibrosis.",
+      "bodyCanMake": "Not from scratch. The enzyme BCO1 cuts plant beta-carotene into retinal, so orange and green vegetables count, though common gene variants make some people poorer converters.",
+      "refs": ["ods-vita", "lpi-vita", "grumet-2016", "tanumihardjo-2021"]
+    },
+    {
+      "nutrient": "vitamin-d",
+      "takeaway": "Run low and bone pays: without vitamin D the gut cannot absorb enough calcium, so parathyroid hormone pulls it from the skeleton. Children get rickets; adults, soft bones.",
+      "firstToFail": "Calcium absorption in the gut, then bone mineralisation",
+      "stores": "Vitamin D made in skin or eaten is parked in fat or turned into 25(OH)D in the liver. Blood 25(OH)D has a half-life of about 15 days; the active hormone, calcitriol, lasts only hours.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Weeks to months (25(OH)D half-life about 15 days)",
+          "whatHappens": "Blood 25(OH)D drifts below 50 nmol/L (20 ng/mL). Nothing is felt.",
+          "compensation": "The kidney holds calcitriol steady: calcitriol usually does not fall until deficiency is severe, which is why it is a poor test of status.",
+          "cells": ["hepatocyte", "proximal-tubule-cell"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Months",
+          "whatHappens": "The gut cannot raise calcium absorption enough. Parathyroid hormone rises and calcium is pulled out of bone to keep blood calcium normal: secondary hyperparathyroidism.",
+          "compensation": "Parathyroid hormone switches on 1α-hydroxylase (CYP27B1) in the kidney to squeeze more calcitriol from what 25(OH)D remains, and osteoclasts release skeletal calcium.",
+          "cells": ["enterocyte", "proximal-tubule-cell", "osteoclast"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Sustained 25(OH)D below about 30 nmol/L (12 ng/mL)",
+          "whatHappens": "Rickets in children: bowed legs, slow growth, low-calcium seizures. Osteomalacia in adults: bone pain and muscle weakness. In older adults, faster bone loss and osteoporosis.",
+          "compensation": "Compensation exhausted; new bone matrix is laid down but not mineralised.",
+          "cells": ["osteoblast", "skeletal-muscle-fiber"]
+        }
+      ],
+      "pathways": ["bone-mineralization"],
+      "whoFirst": "Breastfed infants without supplements, older adults, people with dark skin or little sun on bare skin, and people with obesity, fat malabsorption or gastric bypass. In India, CNNS found 14–24% of children and adolescents below 12 ng/mL.",
+      "bodyCanMake": "Yes, in skin: UVB at about 290–320 nm turns 7-dehydrocholesterol into vitamin D3. Glass blocks UVB, and older or darker skin makes less, so sunlight alone does not guarantee enough.",
+      "refs": ["ods-vitd", "lpi-vitd", "cnns-2019"]
+    },
+    {
+      "nutrient": "vitamin-e",
+      "takeaway": "Slow to show a gap. When it does, nerves fail first: balance and sensation fade as long nerve fibres lose their fat-soluble antioxidant.",
+      "firstToFail": "Sensory nerves and the spinocerebellar pathways that keep balance",
+      "stores": "Real but hard to measure. Adults who develop fat malabsorption may not show nerve damage for 10 to 20 years, while babies born severely deficient decline quickly.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Months to years",
+          "whatHappens": "Blood alpha-tocopherol falls. In a test tube, red cells break more easily when exposed to hydrogen peroxide.",
+          "compensation": "The liver protein α-TTP picks out alpha-tocopherol and loads it into lipoproteins for other tissues, while other forms are excreted. Vitamin C turns used tocopheroxyl radicals back into working vitamin E.",
+          "cells": ["hepatocyte", "red-blood-cell"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Years in adults; faster in infants",
+          "whatHappens": "Balance and feeling in the hands and feet begin to fade. The likely mechanism is oxidation of fatty nerve membranes; human evidence comes mainly from malabsorption and the genetic disorder AVED.",
+          "compensation": "Little beyond recycling by vitamin C.",
+          "cells": ["neuron"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "10–20 years after fat malabsorption begins in adults",
+          "whatHappens": "Spinocerebellar ataxia, peripheral neuropathy, muscle weakness, damage to the retina and weaker immune responses.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["neuron", "skeletal-muscle-fiber", "t-cell"]
+        }
+      ],
+      "pathways": ["antioxidant-network"],
+      "whoFirst": "Not people eating ordinary diets. Deficiency follows fat malabsorption (cystic fibrosis, Crohn's disease, blocked bile flow), abetalipoproteinaemia, or AVED, an inherited fault in the TTPA gene.",
+      "bodyCanMake": "No. Plants and other photosynthetic organisms make tocopherols. Humans can only stretch what they eat, by recycling used vitamin E with vitamin C.",
+      "refs": ["ods-vite", "lpi-vite"]
+    },
+    {
+      "nutrient": "vitamin-k1",
+      "takeaway": "Bleeding is the sign you see, but bone likely goes short first: by the triage theory, the liver keeps scarce vitamin K for clotting, leaving bone's osteocalcin undercarboxylated.",
+      "firstToFail": "Carboxylation of bone and artery proteins (silent), then clotting factors (bleeding)",
+      "stores": "Very small and quickly used up. A recycling loop, the vitamin K cycle, lets each molecule be reused many times, which is why adults rarely run out.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Short: stores are small and turn over fast",
+          "whatHappens": "Blood phylloquinone falls. Dietary K1 is steered preferentially to the liver.",
+          "compensation": "The vitamin K epoxide reductase (VKORC1) regenerates the active hydroquinone, so a little vitamin K carboxylates many proteins.",
+          "cells": ["hepatocyte"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Before any bleeding",
+          "whatHappens": "Proteins made outside the liver, such as osteocalcin in bone and matrix Gla protein in arteries, are left undercarboxylated and bind calcium poorly.",
+          "compensation": "Triage: liver clotting factors, which are essential for survival, keep their supply while bone and vessel proteins go short. This framework rests partly on mouse knockout data.",
+          "cells": ["osteoblast", "hepatocyte"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Mainly with malabsorption, anticoagulants, or in newborns",
+          "whatHappens": "Prothrombin time lengthens: easy bruising and bleeding from gums, nose or gut. Newborns without a birth dose can bleed into the brain.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["hepatocyte"]
+        }
+      ],
+      "pathways": ["vitamin-k-cycle", "bone-mineralization"],
+      "whoFirst": "Newborns: little crosses the placenta, breast milk is low and clotting factors start low, hence the vitamin K dose at birth. Adults with fat malabsorption, or on warfarin-type drugs that block recycling.",
+      "bodyCanMake": "Plants make K1 for photosynthesis; humans cannot. Tissues can convert K1 into menaquinone-4, and colon bacteria make other menaquinones, but how much of those is absorbed is unclear.",
+      "refs": ["ods-vitk", "lpi-vitk", "mccann-ames-2009"]
+    },
+    {
+      "nutrient": "vitamin-k2",
+      "takeaway": "Same job as K1, and probably the same order of failure: clotting is protected, bone and artery proteins go short first. Whether food K2 matters separately from K1 is unsettled.",
+      "firstToFail": "Undercarboxylated osteocalcin and matrix Gla protein (silent), then clotting",
+      "stores": "Small, like all vitamin K. No normal blood range exists for menaquinones, so K2 status cannot yet be measured in populations.",
+      "stages": [
+        {
+          "stage": "Function falters",
+          "timescale": "Before any bleeding",
+          "whatHappens": "Bone and vessel-wall proteins are carboxylated less completely when total vitamin K runs short.",
+          "compensation": "Tissues make menaquinone-4 from K1, and the vitamin K cycle reuses each molecule many times. The liver keeps clotting factors supplied first.",
+          "cells": ["osteoblast"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Only when all vitamin K forms are short",
+          "whatHappens": "Bleeding, as with low K1.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["hepatocyte"]
+        }
+      ],
+      "pathways": ["vitamin-k-cycle", "bone-mineralization"],
+      "whoFirst": "The same people as for K1: newborns without a birth dose, people with fat malabsorption, and those on warfarin-type anticoagulants.",
+      "bodyCanMake": "Partly. Tissues convert K1 into menaquinone-4 without any bacteria. Colon bacteria make longer menaquinones, but how much crosses into the body is unclear; fermented foods such as natto carry them.",
+      "refs": ["ods-vitk", "lpi-vitk", "mccann-ames-2009"]
+    },
+    {
+      "nutrient": "vitamin-c",
+      "takeaway": "Skip it and connective tissue fails: without vitamin C, collagen cannot be finished, so gums bleed, tiny vessels leak and wounds heal poorly. Fatigue comes even earlier.",
+      "firstToFail": "Fatigue and low mood, then gums, skin and small blood vessels (collagen)",
+      "stores": "Total body vitamin C runs from about 2 g when full down to about 300 mg near scurvy. White blood cells, eyes, adrenals, pituitary and brain hold the highest concentrations.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Weeks",
+          "whatHappens": "Plasma vitamin C falls first; tissues with high concentrations follow.",
+          "compensation": "Blood levels are guarded by gut absorption, tissue transport and reabsorption in the kidney, so losses shrink as intake falls.",
+          "cells": ["enterocyte", "proximal-tubule-cell"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "One to three months",
+          "whatHappens": "Weakness, malaise, joint aches, poor appetite and low mood. Fatigue may reflect less carnitine, needed to burn fat, and less noradrenaline, both made by vitamin C-dependent enzymes.",
+          "compensation": "Little left: humans cannot make more.",
+          "cells": ["skeletal-muscle-fiber", "neuron"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Signs can appear within a month on under 10 mg a day; body pool near 300 mg",
+          "whatHappens": "Scurvy: swollen bleeding gums, pinpoint bleeds, bruising, corkscrew hairs, poor wound healing, loose teeth and anaemia. Fatal if untreated, yet about 10 mg a day prevents it.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["fibroblast", "keratinocyte"]
+        }
+      ],
+      "pathways": ["collagen-synthesis", "antioxidant-network", "monoamine-synthesis"],
+      "whoFirst": "Smokers (who need 35 mg a day more), older adults on narrow diets, and critically ill patients. Among Indians aged 60 and over, 74% in the north and 46% in the south were deficient in a study published in 2011.",
+      "bodyCanMake": "No. Humans carry a broken GULO gene, the last step of vitamin C synthesis. Anthropoid primates, guinea pigs, some bats and some songbirds lost it too, apparently regardless of diet.",
+      "refs": ["ods-vitc", "lpi-vitc", "souza-2021", "ravindran-2011", "drouin-2011"]
+    },
+    {
+      "nutrient": "thiamin",
+      "takeaway": "Skip it and the brain and heart fail first: without thiamin, pyruvate dehydrogenase stalls, and glucose-hungry tissues cannot turn sugar into energy.",
+      "firstToFail": "Energy supply in brain and heart (pyruvate dehydrogenase)",
+      "stores": "Only about 25–30 mg in an adult, 80% as thiamin diphosphate, with a short half-life. Malnutrition lasting more than three to four weeks can empty the reserve.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "About 3–4 weeks",
+          "whatHappens": "Thiamin diphosphate falls in red cells and the liver; red-cell transketolase activity drops. Appetite fades and weight falls.",
+          "compensation": "Very little: the store is small and there is no large reserve to release.",
+          "cells": ["red-blood-cell", "hepatocyte"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Weeks",
+          "whatHappens": "Pyruvate dehydrogenase and α-ketoglutarate dehydrogenase slow. Pyruvate and lactate build up, pH falls, and cells that burn glucose fast run short of ATP.",
+          "compensation": "Cells fall back on glycolysis, which yields lactate and little ATP: a stopgap that deepens the acidosis.",
+          "cells": ["neuron", "cardiomyocyte"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Weeks to months",
+          "whatHappens": "Wet beriberi (heart failure, swollen legs), dry beriberi (neuropathy, wasting) or Wernicke's encephalopathy: confusion, unsteady gait and abnormal eye movements, with damage to the thalami and mammillary bodies.",
+          "compensation": "Compensation exhausted; untreated brain damage can leave Korsakoff's memory loss.",
+          "cells": ["neuron", "cardiomyocyte"]
+        }
+      ],
+      "pathways": ["pyruvate-dehydrogenase", "tca-cycle", "pentose-phosphate"],
+      "whoFirst": "People with alcohol dependence (up to 80% become deficient), after bariatric surgery, older adults, and breastfed infants of thiamin-poor mothers; a Srinagar hospital still sees infantile beriberi with lactic acidosis.",
+      "bodyCanMake": "No. Plants, fungi and many bacteria make thiamin, and genome surveys suggest many common gut bacteria can, but humans are not known to meet their needs this way.",
+      "refs": ["ods-thiamin", "lpi-thiamin", "manzo-2014", "qureshi-2021", "magnusdottir-2015"]
+    },
+    {
+      "nutrient": "riboflavin",
+      "takeaway": "Riboflavin rarely fails alone. As FAD and FMN it runs energy, glutathione and other B vitamins, so lips, tongue and skin crack first, and B6 and niacin falter with it.",
+      "firstToFail": "Mouth, lips and tongue; red-cell glutathione reductase (a lab sign)",
+      "stores": "Small amounts in liver, heart and kidneys. Healthy adults excrete at least 120 µg a day in urine; under 40 µg a day indicates deficiency.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Weeks (human timelines are poorly documented)",
+          "whatHappens": "Urinary riboflavin falls. Red-cell glutathione reductase loses its FAD, the basis of the EGRAC blood test.",
+          "compensation": "With little stored, urinary losses track intake and fall with it; colon bacteria supply some free riboflavin.",
+          "cells": ["red-blood-cell"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Often silent; widespread low status goes undetected",
+          "whatHappens": "Less FMN slows activation of vitamin B6 to PLP, and less FAD slows the conversion of tryptophan to niacin.",
+          "cells": ["hepatocyte"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Months of low intake, usually with other B-vitamin gaps",
+          "whatHappens": "Ariboflavinosis: sore red throat, cracked lips and mouth corners, magenta tongue, scaly dermatitis, new blood vessels in the cornea and a normocytic anaemia.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["keratinocyte", "erythroblast"]
+        }
+      ],
+      "pathways": ["oxidative-phosphorylation", "beta-oxidation", "transsulfuration-glutathione", "nad-synthesis"],
+      "whoFirst": "People who eat little milk, eggs or meat, often with other B-vitamin shortfalls, and pregnant women. At Belagavi, Karnataka, over 80% of rural first-trimester women had inadequate intakes.",
+      "bodyCanMake": "No. Plants, fungi and many bacteria make it. Colon bacteria release free riboflavin that the large intestine can absorb, more on plant-based diets, but the amount is uncertain.",
+      "refs": ["ods-riboflavin", "lpi-riboflavin", "lander-2019"]
+    },
+    {
+      "nutrient": "niacin",
+      "takeaway": "Run short of niacin and tryptophan together and sunlit skin, gut and mind fail: every cell needs NAD. Pellagra's three Ds follow: dermatitis, diarrhoea, dementia.",
+      "firstToFail": "Skin exposed to sun, gut lining and mood",
+      "stores": "Essentially none. Red cells keep a small NAD pool, and no test measures total body niacin; status is read from urinary methylated metabolites.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Weeks: there is no store to draw on",
+          "whatHappens": "Urinary niacin metabolites fall, and the red-cell NAD to NADP ratio drops below 1.",
+          "compensation": "The liver makes NAD from tryptophan, about 1 mg niacin per 60 mg tryptophan, but only when riboflavin, B6 and iron are adequate.",
+          "cells": ["hepatocyte", "red-blood-cell"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Weeks to months",
+          "whatHappens": "Fast-renewing and sun-stressed cells run short of NAD: a bright red tongue, sore mouth, poor appetite, fatigue, headache and apathy.",
+          "cells": ["keratinocyte", "enterocyte", "neuron"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Months",
+          "whatHappens": "Pellagra: a thick, dark, symmetric rash on sun-exposed skin, diarrhoea, depression, disorientation and memory loss; death if untreated.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["keratinocyte", "enterocyte", "neuron"]
+        }
+      ],
+      "pathways": ["nad-synthesis", "glycolysis", "oxidative-phosphorylation"],
+      "whoFirst": "People living on untreated maize with little animal protein, people with alcohol dependence or anorexia, and people with Hartnup disease, carcinoid tumours or long-term isoniazid treatment.",
+      "bodyCanMake": "Yes, partly: the liver makes NAD from tryptophan at roughly 60 mg tryptophan per 1 mg niacin. That is why protein-rich diets protect even when niacin itself is low.",
+      "refs": ["ods-niacin", "lpi-niacin", "who-pellagra-2000"]
+    },
+    {
+      "nutrient": "pantothenic-acid",
+      "takeaway": "Almost impossible to run out of, since nearly every food has some. When it did fail, in wartime prison camps, the feet burned and tingled first.",
+      "firstToFail": "Nerves of the feet (burning, numbness), with fatigue and poor sleep",
+      "stores": "Poorly defined. About half of food pantothenic acid is absorbed; typical urinary loss is about 2.6 mg a day, and under 1 mg suggests deficiency.",
+      "stages": [
+        {
+          "stage": "Function falters",
+          "timescale": "Seen only in experiments that also used an antagonist",
+          "whatHappens": "Volunteers given a pantothenate kinase inhibitor plus a deficient diet had headache, fatigue, insomnia, gut upset and numb, tingling hands and feet.",
+          "compensation": "Unclear, but real: volunteers on a pantothenic acid-free diet alone showed no clear signs, only listlessness and fatigue.",
+          "cells": ["neuron"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Severe, prolonged malnutrition",
+          "whatHappens": "Burning, numb feet in World War II prisoners in the Philippines, Burma and Japan, relieved specifically by pantothenic acid.",
+          "cells": ["neuron"]
+        }
+      ],
+      "pathways": ["tca-cycle", "beta-oxidation"],
+      "whoFirst": "Only people with severe malnutrition. A rare inherited fault in pantothenate kinase 2 (PANK2) causes a brain disease with iron build-up, but that is genetic, not dietary.",
+      "bodyCanMake": "No. Plants and many microbes make it, and genome surveys suggest many gut bacteria can, but their contribution to human needs is unknown.",
+      "refs": ["ods-b5", "lpi-b5", "magnusdottir-2015"]
+    },
+    {
+      "nutrient": "vitamin-b6",
+      "takeaway": "Short of B6, the brain feels it early: PLP helps build neurotransmitters, and some women on a diet almost free of B6 showed abnormal brain waves within 12 days.",
+      "firstToFail": "Brain signalling (EEG changes), then skin, mouth and red cells",
+      "stores": "No dedicated store. Much of your PLP sits in muscle, bound to glycogen phosphorylase, and large doses are quickly excreted in urine.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Days to weeks",
+          "whatHappens": "Plasma PLP falls toward 20 nmol/L, the level used to set the US RDA.",
+          "cells": ["hepatocyte"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Within 12 days in some volunteers",
+          "whatHappens": "Two of eight young women on a diet almost free of B6 developed abnormal EEG tracings; blood markers did not predict who.",
+          "compensation": "The changes reversed with 0.5 mg a day of vitamin B6.",
+          "cells": ["neuron"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Longer or more severe deficiency",
+          "whatHappens": "Microcytic anaemia, because PLP starts haem synthesis; scaling lips, cracked mouth corners, swollen tongue, depression and confusion; seizures in infants.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["erythroblast", "neuron", "keratinocyte"]
+        }
+      ],
+      "pathways": ["heme-synthesis", "monoamine-synthesis", "transsulfuration-glutathione", "glycogen"],
+      "whoFirst": "People with alcohol dependence, obesity, malabsorption such as coeliac disease, and pregnant women. At Belagavi, Karnataka, over 80% of rural first-trimester women had inadequate intakes.",
+      "bodyCanMake": "No. Plants and microbes make it, and genome surveys suggest many gut bacteria can, but their share of human supply is unknown.",
+      "refs": ["ods-b6", "lpi-b6", "kretsch-1991", "lander-2019", "magnusdottir-2015"]
+    },
+    {
+      "nutrient": "biotin",
+      "takeaway": "Rarely lacking, but raw egg white can cause it: avidin locks biotin away, carboxylase enzymes slow, and hair, the skin around the face, and mood go first.",
+      "firstToFail": "Biotin-dependent carboxylases (a silent urine marker), then hair and skin",
+      "stores": "Mostly in the liver. Free biotin is well absorbed, and healthy adults carry 133–329 pmol/L in serum.",
+      "stages": [
+        {
+          "stage": "Function falters",
+          "timescale": "Weeks",
+          "whatHappens": "Methylcrotonyl-CoA carboxylase slows, so urine carries more 3-hydroxyisovaleric acid; carboxylase activity falls in white blood cells.",
+          "compensation": "The enzyme biotinidase frees biotin from digested proteins and old carboxylases so it can be reused.",
+          "cells": ["hepatocyte", "t-cell"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Many weeks to years of raw egg white or unsupplemented IV feeding",
+          "whatHappens": "Thinning hair that can progress to total loss, a scaly red rash around eyes, nose and mouth, depression, lethargy and tingling limbs; in infants, low muscle tone.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["keratinocyte", "neuron"]
+        }
+      ],
+      "pathways": ["gluconeogenesis", "tca-cycle"],
+      "whoFirst": "People with inherited biotinidase deficiency, long-term raw egg white eaters and patients on unsupplemented IV nutrition. At least a third of pregnant women may reach marginal status, judged by urine markers.",
+      "bodyCanMake": "No. Some bacteria, yeasts, moulds, algae and plants make it, and genome surveys suggest many gut bacteria can, but how much reaches human tissue is unclear.",
+      "refs": ["ods-biotin", "lpi-biotin", "magnusdottir-2015"]
+    },
+    {
+      "nutrient": "folate",
+      "takeaway": "Skip folate and dividing cells fail first: marrow cannot copy DNA fast enough, so red cells come out large and few. Early in pregnancy, the neural tube may not close.",
+      "firstToFail": "Bone marrow (megaloblastic anaemia); in early pregnancy, neural tube closure",
+      "stores": "An adult holds 15–30 mg, about half in the liver. Victor Herbert became anaemic four months into a folate-poor diet in 1962; a vegetarian repeating the experiment took 19 months to empty his liver.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Weeks",
+          "whatHappens": "Serum folate falls first; red-cell folate, a longer-term measure, follows.",
+          "compensation": "The liver releases its folate store into the blood; a larger starting store stretches this stage.",
+          "cells": ["hepatocyte"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Weeks to months",
+          "whatHappens": "Neutrophils become hypersegmented, the first visible sign that dividing marrow cells lack folate to make DNA.",
+          "cells": ["erythroblast", "neutrophil"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "About 4 months in Herbert's experiment; far longer with full stores",
+          "whatHappens": "Megaloblastic anaemia: fatigue, breathlessness, palpitations, sore tongue and mouth ulcers. In early pregnancy, higher risk of neural tube defects.",
+          "compensation": "Compensation exhausted.",
+          "cells": ["erythroblast", "red-blood-cell"]
+        }
+      ],
+      "pathways": ["one-carbon-methionine", "nucleotide-synthesis"],
+      "whoFirst": "Women who are or may become pregnant, people with alcohol dependence, and anyone eating few greens or legumes. In India, CNNS 2016–18 found red-cell folate deficiency in 23–37% of children and adolescents.",
+      "bodyCanMake": "No. Plants and bacteria make folate; humans lack the pathway. Genome surveys suggest many gut bacteria make it, but their contribution to human status is unclear.",
+      "refs": ["ods-folate", "lpi-folate", "golding-2018", "cnns-2019", "magnusdottir-2015"]
+    },
+    {
+      "nutrient": "vitamin-b12",
+      "takeaway": "Run short of B12 and blood and nerves fail: marrow makes giant red cells because folate gets trapped, and myelin decays, rarely in the optic nerve.",
+      "firstToFail": "Blood markers (methylmalonic acid, homocysteine), then marrow and myelinated nerves",
+      "stores": "Adults store 1–5 mg, about 1,000–2,000 days of typical intake, so symptoms can take years. B12 in bile is reabsorbed, which slows the drain unless intrinsic factor is missing.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Years with normal absorption; faster without intrinsic factor",
+          "whatHappens": "Liver stores shrink and serum B12 falls.",
+          "compensation": "Enterohepatic recycling: B12 secreted in bile is reabsorbed with intrinsic factor. In pernicious anaemia both food and bile B12 are lost, so stores empty faster.",
+          "cells": ["hepatocyte", "parietal-cell"]
+        },
+        {
+          "stage": "Function falters",
+          "timescale": "Before symptoms",
+          "whatHappens": "Methylmalonyl-CoA mutase and methionine synthase slow, so methylmalonic acid and homocysteine rise in blood.",
+          "cells": ["hepatocyte", "neuron"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Years",
+          "whatHappens": "Folate is trapped in an unusable form, so marrow makes megaloblastic cells. Myelin degenerates: numbness, poor balance, memory loss, rarely painless loss of central vision. In about 25% of cases nerves are the only sign.",
+          "compensation": "Compensation exhausted; nerve damage may not fully reverse.",
+          "cells": ["erythroblast", "oligodendrocyte", "neuron"]
+        }
+      ],
+      "pathways": ["one-carbon-methionine", "nucleotide-synthesis", "tca-cycle"],
+      "whoFirst": "Older adults with atrophic gastritis (10–30% of those over 60), people with pernicious anaemia or gut surgery, vegetarians, and babies of vegan mothers. In Pune, 73% of adults had raised methylmalonic acid.",
+      "bodyCanMake": "No. B12 synthesis is confined to a few bacteria and archaea; animals, including humans, get it from microbes, directly or through food.",
+      "refs": ["ods-b12", "lpi-b12", "ata-2020", "refsum-2001", "fang-2017"]
+    },
+    {
+      "nutrient": "choline",
+      "takeaway": "Skip choline and the liver fails first: without phosphatidylcholine it cannot package fat for export, so fat builds up. Some people also get muscle damage.",
+      "firstToFail": "Liver (fat export in VLDL), then muscle",
+      "stores": "No true store, yet plasma choline does not fall below half of normal even after a week without food, probably because membrane phospholipids are broken down to supply it.",
+      "stages": [
+        {
+          "stage": "Stores drawn down",
+          "timescale": "Days",
+          "whatHappens": "Plasma choline dips and membrane phospholipids are drawn on.",
+          "compensation": "The liver makes phosphatidylcholine from scratch by the PEMT pathway, which estrogen switches on.",
+          "cells": ["hepatocyte"]
+        },
+        {
+          "stage": "Clinical disease",
+          "timescale": "Within 42 days on under 50 mg a day",
+          "whatHappens": "On a controlled low-choline diet, 77% of men and 80% of postmenopausal women developed fatty liver or muscle damage, against 44% of premenopausal women. All recovered when choline returned.",
+          "compensation": "Estrogen-driven PEMT protected many premenopausal women; in the rest it was not enough.",
+          "cells": ["hepatocyte", "skeletal-muscle-fiber"]
+        }
+      ],
+      "pathways": ["one-carbon-methionine"],
+      "whoFirst": "Men, postmenopausal women and people with common PEMT gene variants, plus pregnant women, whose need rises. At Belagavi, Karnataka, over 80% of rural first-trimester women ate too little.",
+      "bodyCanMake": "Partly. The liver makes phosphatidylcholine via PEMT, boosted by estrogen, but not enough to meet needs, so some must come from food such as eggs.",
+      "refs": ["ods-choline", "lpi-choline", "fischer-2007", "lander-2019"]
+    }
+  ],
+  "refs": [
+    { "id": "ods-vita", "title": "Vitamin A and Carotenoids — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated March 2025" },
+    { "id": "lpi-vita", "title": "Vitamin A — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2024, "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-A", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2024" },
+    { "id": "grumet-2016", "title": "Hepatic Retinyl Ester Hydrolases and the Mobilization of Retinyl Ester Stores", "publisher": "Nutrients", "year": 2016, "url": "https://pubmed.ncbi.nlm.nih.gov/28035980/", "type": "review", "authors": "Grumet L, Taschler U, Lass A", "expertise": "Peer-reviewed review by lipid-metabolism biochemists, University of Graz" },
+    { "id": "tanumihardjo-2021", "title": "Biological evidence to define a vitamin A deficiency cutoff using total liver vitamin A reserves", "publisher": "Experimental Biology and Medicine", "year": 2021, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113730/", "type": "review", "authors": "Tanumihardjo SA", "expertise": "Review by a leading vitamin A status researcher, University of Wisconsin-Madison; critiques the DRI liver-reserve criteria" },
+    { "id": "ods-vitd", "title": "Vitamin D — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated June 2025" },
+    { "id": "lpi-vitd", "title": "Vitamin D — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2017, "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-D", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2017" },
+    { "id": "cnns-2019", "title": "Comprehensive National Nutrition Survey (CNNS) 2016–2018: National Report", "publisher": "Ministry of Health and Family Welfare, Government of India; UNICEF; Population Council", "year": 2019, "url": "https://nhm.gov.in/WriteReadData/l892s/1405796031571201348.pdf", "type": "survey", "authors": "MoHFW, UNICEF, Population Council", "expertise": "Nationally representative biomarker survey of 112,316 Indian children and adolescents" },
+    { "id": "ods-vite", "title": "Vitamin E — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2021, "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated March 2021" },
+    { "id": "lpi-vite", "title": "Vitamin E — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2024, "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-E", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2024" },
+    { "id": "ods-vitk", "title": "Vitamin K — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2021, "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated March 2021" },
+    { "id": "lpi-vitk", "title": "Vitamin K — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2022, "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-K", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2022" },
+    { "id": "mccann-ames-2009", "title": "Vitamin K, an example of triage theory: is micronutrient inadequacy linked to diseases of aging?", "publisher": "American Journal of Clinical Nutrition", "year": 2009, "url": "https://pubmed.ncbi.nlm.nih.gov/19692494/", "type": "review", "authors": "McCann JC, Ames BN", "expertise": "Peer-reviewed review from Children's Hospital Oakland Research Institute; ranks 16 vitamin K-dependent proteins using mouse knockout data" },
+    { "id": "ods-vitc", "title": "Vitamin C — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated July 2025" },
+    { "id": "lpi-vitc", "title": "Vitamin C — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2025, "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-C", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2025" },
+    { "id": "souza-2021", "title": "Scurvy: hard to remember, easy to diagnose and treat", "publisher": "Anais Brasileiros de Dermatologia", "year": 2021, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8007537/", "type": "review", "authors": "Souza PRM, Dupont L, Rodrigues FE", "expertise": "Peer-reviewed clinical case and review by hospital dermatologists, Porto Alegre" },
+    { "id": "ravindran-2011", "title": "Prevalence and risk factors for vitamin C deficiency in north and south India: a two centre population based study in people aged 60 years and over", "publisher": "PLoS One", "year": 2011, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3232233/", "type": "survey", "authors": "Ravindran RD, Vashist P, Gupta SK, et al.", "expertise": "Population-based biomarker survey of 5,638 older Indians" },
+    { "id": "drouin-2011", "title": "The genetics of vitamin C loss in vertebrates", "publisher": "Current Genomics", "year": 2011, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3145266/", "type": "review", "authors": "Drouin G, Godin JR, Pagé B", "expertise": "Peer-reviewed review of GULO gene loss across vertebrates" },
+    { "id": "ods-thiamin", "title": "Thiamin — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2023, "url": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated February 2023" },
+    { "id": "lpi-thiamin", "title": "Thiamin — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2021, "url": "https://lpi.oregonstate.edu/mic/vitamins/thiamin", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2021" },
+    { "id": "manzo-2014", "title": "MR Imaging Findings in Alcoholic and Nonalcoholic Acute Wernicke's Encephalopathy: A Review", "publisher": "BioMed Research International", "year": 2014, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4094710/", "type": "review", "authors": "Manzo G, De Gennaro A, Cozzolino A, Serino A, Fenza G, Manto A", "expertise": "Peer-reviewed review by neuroradiologists, University of Naples Federico II" },
+    { "id": "qureshi-2021", "title": "Infantile thiamine deficiency: Redefining the clinical patterns", "publisher": "Nutrition", "year": 2021, "url": "https://pubmed.ncbi.nlm.nih.gov/33461052/", "type": "cohort", "authors": "Qureshi UA, Bhat AS, Qureshi U, et al.", "expertise": "Clinical case series of 43 thiamine-responsive infants from a Srinagar paediatric hospital" },
+    { "id": "magnusdottir-2015", "title": "Systematic genome assessment of B-vitamin biosynthesis suggests co-operation among gut microbes", "publisher": "Frontiers in Genetics", "year": 2015, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403557/", "type": "mechanism", "authors": "Magnúsdóttir S, Ravcheev D, de Crécy-Lagard V, Thiele I", "expertise": "Genome analysis of 256 common human gut bacteria for eight B-vitamin pathways" },
+    { "id": "ods-riboflavin", "title": "Riboflavin — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2022, "url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated May 2022" },
+    { "id": "lpi-riboflavin", "title": "Riboflavin — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2022, "url": "https://lpi.oregonstate.edu/mic/vitamins/riboflavin", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2022" },
+    { "id": "lander-2019", "title": "Pregnant Women in Four Low-Middle Income Countries Have a High Prevalence of Inadequate Dietary Intakes That Are Improved by Dietary Diversity", "publisher": "Nutrients", "year": 2019, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6682861/", "type": "survey", "authors": "Lander RL, Hambidge KM, Westcott JE, et al.", "expertise": "Dietary survey of 966 pregnant women within an RCT, including Belagavi, India" },
+    { "id": "ods-niacin", "title": "Niacin — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2022, "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated November 2022" },
+    { "id": "lpi-niacin", "title": "Niacin — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2018, "url": "https://lpi.oregonstate.edu/mic/vitamins/niacin", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2018" },
+    { "id": "who-pellagra-2000", "title": "Pellagra and its prevention and control in major emergencies (WHO/NHD/00.10)", "publisher": "World Health Organization", "year": 2000, "url": "https://www.cdc.gov/immigrant-refugee-health/media/pdfs/Pellagra-WHO.pdf", "type": "guideline", "authors": "WHO Department of Nutrition for Health and Development", "expertise": "WHO technical guidance on pellagra, hosted by the US CDC" },
+    { "id": "ods-b5", "title": "Pantothenic Acid — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2026, "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated May 2026" },
+    { "id": "lpi-b5", "title": "Pantothenic Acid — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2023, "url": "https://lpi.oregonstate.edu/mic/vitamins/pantothenic-acid", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2023" },
+    { "id": "ods-b6", "title": "Vitamin B6 — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2023, "url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated June 2023" },
+    { "id": "lpi-b6", "title": "Vitamin B6 — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2024, "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B6", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2024" },
+    { "id": "kretsch-1991", "title": "Electroencephalographic changes and periodontal status during short-term vitamin B-6 depletion of young, nonpregnant women", "publisher": "American Journal of Clinical Nutrition", "year": 1991, "url": "https://pubmed.ncbi.nlm.nih.gov/2021133/", "type": "rct", "authors": "Kretsch MJ, Sauberlich HE, Newbrun E", "expertise": "USDA metabolic-ward depletion study in 8 women" },
+    { "id": "ods-biotin", "title": "Biotin — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2022, "url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated January 2022" },
+    { "id": "lpi-biotin", "title": "Biotin — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2023, "url": "https://lpi.oregonstate.edu/mic/vitamins/biotin", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2023" },
+    { "id": "ods-folate", "title": "Folate — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2022, "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated November 2022" },
+    { "id": "lpi-folate", "title": "Folate — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2023, "url": "https://lpi.oregonstate.edu/mic/vitamins/folate", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2023" },
+    { "id": "golding-2018", "title": "Experimental folate deficiency in human subjects: what is the influence of vitamin C status on time taken to develop megaloblastic anaemia?", "publisher": "BMC Hematology", "year": 2018, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6007024/", "type": "review", "authors": "Golding PH", "expertise": "Peer-reviewed analysis comparing Herbert's 1962 self-experiment with the author's own folate-depletion self-experiment" },
+    { "id": "ods-b12", "title": "Vitamin B12 — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated July 2025" },
+    { "id": "lpi-b12", "title": "Vitamin B12 — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2023, "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B12", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2023" },
+    { "id": "ata-2020", "title": "Optic neuropathy as a presenting feature of vitamin B-12 deficiency: A systematic review of literature and a case report", "publisher": "Annals of Medicine and Surgery", "year": 2020, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7653199/", "type": "review", "authors": "Ata F, Bint I Bilal A, Javed S, et al.", "expertise": "Systematic review of published case reports by internists and radiologists, Hamad Medical Corporation, Doha" },
+    { "id": "refsum-2001", "title": "Hyperhomocysteinemia and elevated methylmalonic acid indicate a high prevalence of cobalamin deficiency in Asian Indians", "publisher": "American Journal of Clinical Nutrition", "year": 2001, "url": "https://pubmed.ncbi.nlm.nih.gov/11470726/", "type": "cohort", "authors": "Refsum H, Yajnik CS, Gadkari M, et al.", "expertise": "Primary biomarker study of 204 adults in Pune" },
+    { "id": "fang-2017", "title": "Microbial production of vitamin B12: a review and future perspectives", "publisher": "Microbial Cell Factories", "year": 2017, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5282855/", "type": "review", "authors": "Fang H, Kang J, Zhang D", "expertise": "Peer-reviewed review of B12 biosynthesis and industrial fermentation" },
+    { "id": "ods-choline", "title": "Choline — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2022, "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/", "type": "fact-sheet", "authors": "NIH ODS", "expertise": "NIH Office of Dietary Supplements expert fact sheet, updated June 2022" },
+    { "id": "lpi-choline", "title": "Choline — Micronutrient Information Center", "publisher": "Linus Pauling Institute, Oregon State University", "year": 2023, "url": "https://lpi.oregonstate.edu/mic/other-nutrients/choline", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University research institute monograph, expert-reviewed 2023" },
+    { "id": "fischer-2007", "title": "Sex and menopausal status influence human dietary requirements for the nutrient choline", "publisher": "American Journal of Clinical Nutrition", "year": 2007, "url": "https://pubmed.ncbi.nlm.nih.gov/17490963/", "type": "rct", "authors": "Fischer LM, daCosta KA, Kwock L, et al.", "expertise": "Controlled depletion-repletion feeding study in 57 adults, University of North Carolina (Zeisel laboratory)" }
+  ]
+}

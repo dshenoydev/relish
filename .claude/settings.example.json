@@ -1,0 +1,33 @@
+{
+  "$comment": "PROPOSED hooks and permissions for Relish (from research/11-claude-meta-system). Copy to .claude/settings.json to opt in. Hook scripts referenced here still need to be written under .claude/hooks/ (specs in research/11-claude-meta-system/raw/hooks-agents-workflows-and-automation.md). Requires Git Bash on PATH on Windows.",
+  "permissions": {
+    "allow": [
+      "Bash(npm run build)",
+      "Bash(npm run newsletter -- --list)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "deny": [
+      "Read(./.dev.vars)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push --force*)",
+      "Bash(npm run newsletter -- * --send*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-placeholders.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

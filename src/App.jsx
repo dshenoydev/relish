@@ -3,6 +3,7 @@ import Homepage from './homepage';
 import ArticleApp from './article';
 import ProfileApp from './creator';
 import GoalApp from './goal';
+import WelcomePage from './welcome';
 import leanConfig from './config/lean';
 import strengthConfig from './config/strength';
 import longevityConfig from './config/longevity';
@@ -16,6 +17,7 @@ export default function App() {
       <Route path="/lean" element={<GoalApp config={leanConfig} />} />
       <Route path="/strength" element={<GoalApp config={strengthConfig} />} />
       <Route path="/longevity" element={<GoalApp config={longevityConfig} />} />
+      <Route path="/welcome" element={<WelcomePage />} />
     </Routes>
   );
 }

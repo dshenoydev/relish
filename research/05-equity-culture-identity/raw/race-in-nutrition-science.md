@@ -1,0 +1,68 @@
+---
+title: Race in nutrition science — clinical cutoffs, folk genetics, and who the evidence was built on
+queen: 05-equity-culture-identity
+worker: race-in-nutrition-science
+date: 2026-09-23
+topic_tags: [bmi, race-correction, egfr, lactase, vitamin-d, salt-sensitivity, thrifty-gene, trial-representation, south-asian]
+meta_level: double-meta
+relish_relevance: high
+confidence: medium-high
+sources_count: 22
+---
+
+## Summary (5 sentences max)
+Most "race-based" numbers in nutrition are one of two things: a real population-level difference in body composition or physiology that a white-derived cutoff captures badly (BMI in South Asians), or a folk-genetic story that never had genomic support (thrifty gene, slavery-hypertension). Mainstream medicine has been actively de-racializing algorithms since 2020 (eGFR 2021) while simultaneously adding ancestry-aware thresholds where data support them (BMI 23 for Asians; South Asian ancestry as an ASCVD risk enhancer). The distinction Relish must teach is "ancestry as a signal that a generic cutoff misclassifies you" versus "race as biological essence". The cohorts that generated most Western nutrition guidance were overwhelmingly white; DASH (60% Black participants) is the notable counter-example. The famous 2017 global lactose-malabsorption map that underwrites "Asians can't do dairy" was retracted in January 2025.
+
+## Key findings (bulleted, each with an inline source [n])
+- **BMI cutoffs.** The 2004 WHO expert consultation found that T2D/CVD risk in Asian populations rises well below BMI 25 and proposed additional "public health action points" at 23, 27.5, 32.5 and 37.5 rather than one Asian cutoff, because the observed-risk threshold varied 22–25 across Asian populations [1]. In 1.47 million English adults the BMI at which South Asians matched white T2D incidence at BMI 30 was **23.9**; Chinese 26.9; Arab 26.6; Black 28.1 [2]. The ADA has recommended diabetes screening at BMI ≥23 for Asian Americans since 2015 [3]. NICE (2022) tells clinicians to lower thresholds for South Asian, Chinese, Middle Eastern, Black African and African-Caribbean adults and to use waist-to-height ratio <0.5 as a central-adiposity check for everyone [4]. The mechanism is body composition, not "race": two doctors with identical BMI 22.3 had 21.2% (Indian) versus 9.1% (British) body fat — the "Y-Y paradox" [5].
+- **eGFR is the template for removing race.** The NKF-ASN task force (Sept 2021) recommended immediate national adoption of the CKD-EPI 2021 creatinine equation refit without the race coefficient, plus wider cystatin C use, after reviewing >20 approaches [6]. Vyas, Eisenstein & Jones (NEJM 2020) catalogued race "corrections" across nephrology, obstetrics, urology, cardiology and pulmonology and showed they route resources away from Black patients [7]. Nutrition inherits this: CKD protein-restriction advice keyed to eGFR stage reached Black patients later under the old equation.
+- **Lactase persistence.** Lactase non-persistence is the ancestral human state; persistence arose independently in Northern Europe (LCT −13910*T) and in several African and Middle Eastern pastoralist populations [8]. About 65% of adults worldwide have reduced lactase activity after infancy, from ~5% in Northern Europeans to >90% in some East Asian groups [9]. The widely cited Storhaug et al. 2017 country map (Lancet Gastro Hep) was **retracted in January 2025** because several national estimates came from non-representative subpopulations [10]. Malabsorption ≠ intolerance: symptoms depend on dose, matrix (yogurt, hard cheese, milk with meals) and colonic adaptation, so "can't have dairy" is the wrong message even for non-persistent people.
+- **Vitamin D and skin.** Black Americans had lower total 25(OH)D (15.6 vs 25.8 ng/mL) and lower vitamin D-binding protein (168 vs 337 μg/mL), leaving estimated bioavailable 25(OH)D similar (2.9 vs 3.1 ng/mL); VDBP genotype explained ~79% of binding-protein variance [11]. The 2024 Endocrine Society guideline recommends against routine 25(OH)D screening in adults with dark complexion, calling self-identified race an "inaccurate and otherwise problematic proxy" for pigmentation — reversing its 2011 position [12].
+- **Salt sensitivity.** The "slavery hypothesis" (Grim) that the Middle Passage selected for sodium retention was dismantled by Kaufman & Hall (2003) on historical, demographic and genetic grounds [13]; physiology educators have called for it to stop being taught [14]. Salt sensitivity of blood pressure is common in every group (~50% of hypertensives, ~25% of normotensives) with higher measured prevalence in Black adults [15]; when potassium intake exceeds US guideline levels one 2021 analysis found no racial disparity [16], and a 2023 Hypertension review frames the difference as unresolved ancestry-versus-epigenetic-versus-social causation [17]. Practical message: everyone benefits from less sodium and more potassium; nobody is "genetically doomed".
+- **Thrifty gene.** Neel's 1962 hypothesis has no genomic support: obesity-associated alleles show no signature of past positive selection, famine mortality is low and does not favour the fat, and Speakman's "drifty gene" (relaxed predation) explains the data at least as well [18]. Relish should never use "thrifty gene" to explain South Asian or Indigenous diabetes risk.
+- **Race is a social category in epidemiology.** NASEM (2023) defines race as "a sociopolitically constructed system for classifying and ranking human beings" and instructs researchers to stop using race as a proxy for genetic ancestry and to justify every population descriptor [19]. A 2020 review of the nutrition literature found race routinely used as an unexplained biological variable rather than as a marker of exposure to racism, food environment and income [20].
+- **Who the evidence was built on.** A 2023 systematic review found very few robust clinical nutrition interventions designed for racial/ethnic-minority outcomes; most compared Black with White and everyone else was "vastly underrepresented"; the first Nurses' Health Study cohort was ~97% white and FFQs validate worse in minority adults [21]. DASH is the honourable exception: 60% of its 459 participants were Black [22].
+
+## What Relish should do with this (concrete: feature, article, data, policy, or process)
+1. **Drop BMI as a headline metric on goal tracks.** Use waist-to-height ratio (<0.5) as the universal check and show BMI with an ancestry-aware overlay ("if your family is South Asian, the act line is ~23, not 25") [1][2][4]. One component change plus one explainer.
+2. **Article: "Your BMI was calibrated on someone else."** The Y-Y paradox story [5] is exactly Relish's voice — concrete, non-shaming, cited.
+3. **Editorial policy: "ancestry-aware, never race-essentialist".** State population-level differences only with the mechanism (fat distribution, VDBP, lactase genotype, potassium intake), never with "genes" as an unexplained cause. Ban "thrifty gene" and "slavery hypothesis" except when being debunked.
+4. **Myth card rewrite: dairy.** "Most adults on Earth make less lactase after childhood — and most of them can still eat yogurt and hard cheese." Use the 2025 retraction [10] as a research-literacy lesson (Dr. Lin Wei track).
+5. **Evidence-grade widget addition:** show "who was in this study" (percent non-white, sex split) beside the 1–5 evidence rating for each diet and each major claim [21][22].
+6. **Vitamin D article** for Black and South Asian readers: total vs bioavailable, and why the 2024 guideline moved away from complexion-based screening [11][12], while noting many South Asians are measurably low.
+
+## Adjacent-field connections (what other domain does this touch?)
+- **02 nutrition-science-data:** evidence grading needs a "population studied" field; FFQ validity by ethnicity.
+- **04 content-editorial:** style-guide rules for population descriptors (NASEM's 13 recommendations are a ready checklist).
+- **10 business-strategy-legal:** race-keyed advice creates disparate-impact exposure (see queen README triple-meta).
+- **Nephrology:** the eGFR story is the best public explainer of "a coefficient is a value judgment".
+
+## Open questions / what we could not verify
+- Percentage non-white in PREDIMED and other landmark European diet trials (not fetched; PREDIMED was Spanish and effectively all white European).
+- Whether NICE's threshold adjustment is a blanket −2.5 kg/m² or only for class-3 obesity; the fetched summary suggested both readings [4]. Verify NG246 full text before publishing numbers.
+- No peer-reviewed global replacement for the retracted Storhaug map located; use NIH ranges [9] and Itan 2010 [8].
+- Itan 2010 [8] cited from memory of a stable publication and not re-fetched; confirm URL before publication.
+
+## Sources
+[1] WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. Lancet 2004;363:157-63 — https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(03)15268-3/abstract — (2004, expert consultation)
+[2] Caleyachetty R et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England. Lancet Diabetes Endocrinol 2021;9:419-26 — https://www.thelancet.com/journals/landia/article/PIIS2213-8587(21)00088-7/fulltext — (2021, cohort)
+[3] Hsu WC et al. BMI cut points to identify at-risk Asian Americans for type 2 diabetes screening. Diabetes Care 2015;38:150-8 — https://diabetesjournals.org/care/article/38/1/150/37769/ — (2015, ADA position analysis)
+[4] NICE. Keep the size of your waist to less than half of your height (NG246 press summary, 2022) — https://www.nice.org.uk/news/articles/keep-the-size-of-your-waist-to-less-than-half-of-your-height-nice--recommends — (2022, guideline)
+[5] Yajnik CS, Yudkin JS. The Y-Y paradox. Lancet 2004;363:163 — https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(03)15269-5/fulltext — (2004, correspondence)
+[6] Delgado C et al. A unifying approach for GFR estimation: recommendations of the NKF-ASN Task Force on Reassessing the Inclusion of Race in Diagnosing Kidney Disease. 2021 — https://pubmed.ncbi.nlm.nih.gov/34556489/ — (2021, task-force report)
+[7] Vyas DA, Eisenstein LG, Jones DS. Hidden in Plain Sight — reconsidering the use of race correction in clinical algorithms. NEJM 2020;383:874-82 — https://www.nejm.org/doi/full/10.1056/NEJMms2004740 — (2020, perspective)
+[8] Itan Y et al. A worldwide correlation of lactase persistence phenotype and genotypes. BMC Evol Biol 2010;10:36 — https://bmcecolevol.biomedcentral.com/articles/10.1186/1471-2148-10-36 — (2010, genetic review; not re-fetched)
+[9] MedlinePlus Genetics. Lactose intolerance — https://medlineplus.gov/genetics/condition/lactose-intolerance/ — (NIH reference)
+[10] Retraction — Country, regional, and global estimates for lactose malabsorption in adults. Lancet Gastroenterol Hepatol 2025 — https://www.thelancet.com/journals/langas/article/PIIS2468-1253(24)00398-4/fulltext — (2025, retraction notice)
+[11] Powe CE et al. Vitamin D-binding protein and vitamin D status of Black Americans and White Americans. NEJM 2013;369:1991-2000 — https://www.nejm.org/doi/full/10.1056/NEJMoa1306357 — (2013, cohort)
+[12] Demay MB et al. Vitamin D for the prevention of disease: an Endocrine Society clinical practice guideline. JCEM 2024 — https://pubmed.ncbi.nlm.nih.gov/38828931/ — (2024, guideline)
+[13] Kaufman JS, Hall SA. The slavery hypertension hypothesis: dissemination and appeal of a modern race theory. Epidemiology 2003;14:111-8 — https://pubmed.ncbi.nlm.nih.gov/12500059/ — (2003, critique)
+[14] Lujan HL, DiCarlo SE. The "African gene" theory: it is time to stop teaching and promoting the slavery hypertension hypothesis. Adv Physiol Educ 2018 — https://journals.physiology.org/doi/full/10.1152/advan.00070.2018 — (2018, commentary)
+[15] Elijovich F et al. Salt sensitivity of blood pressure: AHA scientific statement (2016), and commentary — https://pubmed.ncbi.nlm.nih.gov/28650918/ — (2016/2017, statement + commentary)
+[16] No evidence of racial disparities in blood pressure salt sensitivity when potassium intake exceeds levels recommended in the US dietary guidelines. Am J Physiol Heart Circ Physiol 2021 — https://journals.physiology.org/doi/full/10.1152/ajpheart.00980.2020 — (2021, analysis)
+[17] Salt sensitivity of blood pressure in Black people: the need to sort out ancestry versus epigenetic versus social determinants of its causation. Hypertension 2023 — https://www.ahajournals.org/doi/10.1161/HYPERTENSIONAHA.123.17951 — (2023, review)
+[18] Speakman JR. Thrifty genes for obesity, an attractive but flawed idea, and an alternative perspective: the drifty gene hypothesis. Int J Obes 2008 — https://www.nature.com/articles/ijo2008161 — (2008, review)
+[19] NASEM. Using Population Descriptors in Genetics and Genomics Research: A New Framework for an Evolving Field (2023) — https://www.nationalacademies.org/read/26902/chapter/2 — (2023, consensus report)
+[20] Race, ethnicity, and racism in the nutrition literature: an update for 2020. Adv Nutr 2020 — https://pmc.ncbi.nlm.nih.gov/articles/PMC7727473/ — (2020, review)
+[21] A systematic review of literature on the representation of racial and ethnic minority groups in clinical nutrition interventions. Adv Nutr 2023 — https://www.sciencedirect.com/science/article/pii/S216183132300025X — (2023, systematic review)
+[22] Appel LJ et al. A clinical trial of the effects of dietary patterns on blood pressure (DASH). NEJM 1997;336:1117-24 — https://www.nejm.org/doi/full/10.1056/NEJM199704173361601 — (1997, RCT)

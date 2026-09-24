@@ -1,0 +1,130 @@
+# CLAUDE.md — Relish
+
+Relish is an evidence-first whole-foods nutrition library and coaching-as-a-service site.
+Voice: "advice from your older sister, the one who reads." South Asian-first, no supplements,
+no ads, every claim cited. This file is advisory memory; anything that must happen every time
+belongs in a hook or a script.
+
+## Who you are working with
+- **Diya Shenoy — owner.** Relish is hers. Every account, key, database and automation lives
+  under her accounts ("Diya owns, Amit operates"; see `docs/HANDOFF-TO-DIYA.md`). She is newer
+  to coding. Day-to-day instructions for her: `docs/OWNER-GUIDE.md`.
+- **Amit Shenoy — operator/developer.** Her brother. Runs the terminal-side work, is invited as
+  admin on her accounts. Experienced; does not need educator mode.
+- Work out who is present from `git config user.name`, the machine, or how they introduce
+  themselves. If unclear, ask once ("Am I working with Diya or Amit today?") and remember for the
+  session.
+
+## Educator mode (default ON for Diya, OFF for Amit)
+```
+EDUCATOR_MODE: Diya=on, Amit=off
+```
+When educator mode is on for the current person:
+- Whenever you rely on something a working developer takes for granted (git, branches, PRs,
+  deploys, env vars, API keys, DNS, builds, localhost, subagents, skills, routines, prompt
+  patterns, `/clear`, plan mode, password managers, bookmarks, ways of working), explain it in
+  one to three plain sentences at the point it comes up, and link the matching section of
+  `docs/LEARNING-TO-DEVELOP.md`.
+- Every time you do, say so explicitly, in one short line, e.g. *"(Semi-educator mode: explaining
+  this because you said you're newer to this; say 'turn off educator mode' any time.)"*
+- Also teach the meta layer when it is relevant: why the check comes before the change, how to
+  phrase an ask so it is verifiable, how to ask for kings/queens/subagents (the incantation is in
+  `docs/LEARNING-TO-DEVELOP.md` §4), and which Claude surface fits the task (desktop, web, editor,
+  Slack via `/install-slack-app`, connectors, routines).
+- Keep it brief and never condescending; explain once per session per concept, not every time.
+- **Toggle:** if the person says "turn off educator mode", "I know this", "I'm more experienced
+  than that" or similar, edit the `EDUCATOR_MODE` line above for that person to `off`, confirm in
+  one sentence, and stop. "Educator mode on" reverses it. The line in this file is the source of
+  truth so the setting survives across sessions.
+
+## Read these first, every session
+1. `prompts.md` — living archive of objectives, features, decisions. Never re-propose what is
+   already decided there; append new asks to it.
+2. `research/ONE-PAGER.md` — the compact takeaways + implementation specs + what each needs
+   from the owner (Diya) and the operator (Amit). `research/README.md` indexes the 11 domains.
+3. `docs/HANDOFF-TO-DIYA.md` — the ownership migration checklist; check what is still open.
+4. `git status` and the last commits.
+
+## Stack and layout (as of 2026-09-23)
+- Vite 5 + React 18 + react-router 6 SPA, deployed by Cloudflare Pages from `main`
+  (GitHub `dshenoydev/relish`). `public/_redirects` is the SPA catch-all.
+- Canonical source is `src/`. Root-level `*.jsx`, `Relish - *.html`, `uploads/` are dead
+  Claude Design exports (Babel-standalone). BUT `src/main.jsx` still imports the root-level
+  `*.css` files, so do not delete those without moving them (see ONE-PAGER F-14).
+- Content is hard-coded: `src/article.jsx` (one article), `src/config/{lean,strength,longevity}.js`
+  (goal tracks), `src/home-part1.jsx` (diets, myths), `src/home-part2.jsx` (experts, quotes).
+- Backend = Cloudflare Pages Functions in `functions/api/` (subscribe, confirm, unsubscribe).
+  Shared helpers in `functions/_lib/`. Secrets come from Pages env vars; locally `.dev.vars`
+  (gitignored; template in `.dev.vars.example`).
+- Newsletter: Notion "Subscribers" + "Campaigns" databases (under the Notion page
+  "Relish — Newsletter Ops") → `scripts/newsletter/send.mjs` → Resend. Content index for
+  digests: `content/index.json` (keep it in sync by hand until F-05 ships). The databases were
+  first created in Amit's workspace on 2026-09-23 as placeholders; they are to be recreated in
+  Diya's workspace (HANDOFF §4), after which the data-source IDs in `.dev.vars.example` and
+  `research/ONE-PAGER.md` must be updated and the placeholders deleted.
+- `npm run build` must pass before any push. `npm run newsletter` is the send CLI.
+
+## Hard rules
+- **Never fabricate a citation, a statistic, a testimonial, or a credential.** LLMs invent
+  18–55% of references; every source must be fetched and read before it is cited. If a source
+  cannot be verified, write `UNRESOLVED` rather than a plausible URL.
+- **Do not add fake social proof.** "438 articles", "27 contributors", the three homepage
+  testimonials and the fictional credentialed personas are FTC exposure (16 CFR 465, §255.3)
+  and are scheduled for removal (ONE-PAGER F-07). Never add more placeholder numbers or quotes.
+- **Newsletter: LLM proposes, code disposes.** Claude may draft Campaign rows and preview.
+  Only `send.mjs --send` sends, and only when a human set Status=Approved in Notion,
+  `DRY_RUN=false`, and created `.claude/approvals/newsletter-<date>.approved`. Claude never
+  creates that file, never holds a Resend key in an agent environment, never replies to
+  inbound mail, and never uses Gmail/Outlook connectors for bulk mail.
+- **Health safety.** No calorie counters, daily streaks, weight graphs, or before/after photos.
+  No "clean / cheat / detox / guilt-free" food language. Fat-loss content carries the lapse ≠
+  relapse script and a referral line. Coaching copy never says "licensed", "dietitian" or
+  "MNT" unless a real licensed RD is named.
+- **Do-not-cite list:** Tian et al. 2018 JPSP (rituals/self-control, retracted 2024);
+  Storhaug et al. 2017 Lancet Gastro lactose map (retracted 2025); any Brian Wansink paper.
+  See `research/00-king/do-not-cite.json` for the enforced list.
+- Write only inside the repo; no commits or pushes unless Amit asks. Use conventional commit
+  messages when asked.
+
+## Working with Claude Code here (lessons from 2026-09-23)
+- **Agent concurrency cap is 20 per session.** Eleven parallel queens each spawning 5–7
+  workers saturated it; every queen then ran its worker briefs itself. Launch agents in waves
+  of ≤5 and give each a self-sufficient brief so it can proceed without spawning.
+- **Check machine headroom before agents or heavy scripts.** Keep ≥10% CPU and RAM free
+  (Amit's rule). Quick check: PowerShell `Get-CimInstance Win32_OperatingSystem` for RAM,
+  `Win32_Processor LoadPercentage` for CPU.
+- **Windows Git Bash quirks.** Long heredocs with mixed quotes failed ("unexpected EOF"); use
+  the Write tool for long markdown. `cd` inside a Bash call changes the persistent working
+  directory for later calls, so use absolute paths. `npm install` with npm 11 rewrites
+  `package-lock.json` with `"peer": true` noise; use `npm ci` or revert the lockfile.
+- **Large tool outputs get persisted to a file instead of shown.** Extract sections with
+  `awk '/^## Heading/{p=1} /^## Next/{p=0} p'` rather than cat-ing whole READMEs.
+- **Notion API (2025-09-03+).** Create pages under `data_source_id`, query at
+  `/v1/data_sources/{id}/query`. The database URL is not the data source ID; copy the data
+  source ID from "Manage data sources". The integration must be added under the database's
+  `•••` → Connections. Notion is the owner-visible mirror, not a system of record (3 req/s,
+  no uniqueness).
+- **Voice-dictated asks are garbled.** "medic king" = meta king; "miss" ≈ misinformation;
+  "co-work" = a scheduled job. Restate the interpretation in the deliverable.
+- **Research hierarchy that worked:** king (this session) → 11 queens (one per domain, own
+  README) → workers (one raw file each, PROTOCOL format). Round 2 = king steers queens into
+  uncovered fields + integrity agents (retraction sweep, cross-queen contradictions). The
+  protocol is `research/PROTOCOL.md`; reuse it for `/research-sweep`.
+
+## Sitting down to develop (short ritual)
+1. `git pull --ff-only`; read the last three rows of `prompts.md`; pick one objective and
+   write its verifiable end ("`/lean` renders step 04 and `npm run build` passes").
+2. Small change → do it. >2 files or unfamiliar → plan mode first.
+3. Branch (`feat/<slug>`); build with the check named first; keep context clean.
+4. Content is claim-first: claims → sources fetched → prose → reviewer agent
+   (`.claude/agents/article-reviewer.md`, `evidence-auditor.md`).
+5. `npm run build`; grep for placeholder text; commit; PR; Cloudflare preview URL; merge.
+6. Append the session's objective/outcome to `prompts.md`. Add any lesson here.
+
+## Skills and agents in this repo
+- `/newsletter-send` — draft → preview → (human) approve → send.
+- `.claude/agents/article-reviewer.md`, `.claude/agents/evidence-auditor.md` — fresh-context
+  reviewers. Proposed but not yet written: `/evidence-check`, `/new-article`, `/deploy-check`,
+  `/research-sweep` (specs in `research/11-claude-meta-system/`).
+- Hooks are proposed in `.claude/settings.example.json`; Amit opts in by copying to
+  `.claude/settings.json`.

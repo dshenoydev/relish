@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { RelishLogo, RelishStamp } from './logo';
+import { useSubscribeForm } from './lib/useSubscribeForm';
 
 const GoalConfigContext = React.createContext(null);
 
@@ -70,8 +71,8 @@ function GoalHero() {
 
 function GoalSignup() {
   const C = React.useContext(GoalConfigContext);
-  const [email, setEmail] = useState("");
-  const [done, setDone] = useState(false);
+  const { email, setEmail, status, confirm, error, onSubmit, honeypotProps, turnstileRef } = useSubscribeForm("goal");
+  const done = status === "sent";
   return (
     <section id="signup" className="goal-signup">
       <div className="shell">
@@ -85,7 +86,7 @@ function GoalSignup() {
               The full guide on this page as a PDF, plus a short note every Tuesday with one thing worth knowing for {C.shortName.toLowerCase()}. Unsubscribe in one click. Never sold, never spammed.
             </p>
           </div>
-          <form className="goal-signup-form" onSubmit={(e) => { e.preventDefault(); if (email) setDone(true); }}>
+          <form className="goal-signup-form" onSubmit={onSubmit}>
             {!done ? (
               <>
                 <input
@@ -95,17 +96,24 @@ function GoalSignup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
-                <button type="submit" className="btn goal-btn-primary btn-arrow">Send the pack</button>
+                <input type="text" {...honeypotProps} />
+                <div ref={turnstileRef}></div>
+                <button type="submit" className="btn goal-btn-primary btn-arrow" disabled={status === "sending"}>
+                  {status === "sending" ? "Sending…" : "Send the pack"}
+                </button>
+                {status === "error" && <div role="alert" style={{ opacity: 0.9, fontSize: 14 }}>{error}</div>}
                 <div className="goal-signup-fine">
-                  <span>✓ The 22-page PDF</span>
-                  <span>✓ Weekly Tuesday notes</span>
+                  <span>✓ The {C.shortName} guide</span>
+                  <span>✓ Notes when there's news</span>
                   <span>✓ Unsubscribe instantly</span>
                 </div>
               </>
             ) : (
               <div className="goal-signup-done">
-                <div className="serif" style={{ fontSize: 30 }}>On its way.</div>
-                <div style={{ opacity: 0.8, marginTop: 8 }}>Check your inbox. Reply to that email and you'll get to a human.</div>
+                <div className="serif" style={{ fontSize: 30 }}>{confirm ? "One more click." : "You're in."}</div>
+                <div style={{ opacity: 0.8, marginTop: 8 }}>
+                  {confirm ? "We sent a confirmation link. Check your inbox, then spam." : "Reply to any Relish email and you'll get to a human."}
+                </div>
               </div>
             )}
           </form>

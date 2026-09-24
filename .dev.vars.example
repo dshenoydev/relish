@@ -1,0 +1,24 @@
+# Copy to .dev.vars (gitignored) for `npx wrangler pages dev ./dist` local testing,
+# and enter the same names in Cloudflare Pages -> Settings -> Variables and Secrets (Encrypt).
+
+# ---- Stage 1: signup -> Notion (required) ----
+NOTION_TOKEN=ntn_xxx                      # Notion developer portal -> internal integration secret
+NOTION_SUBSCRIBERS_DS_ID=                 # Subscribers DB -> ... -> Manage data sources -> Copy data source ID (placeholder DBs are in Amit's workspace until HANDOFF §4 recreates them in Diya's)
+NOTION_CAMPAIGNS_DS_ID=                   # Campaigns database data source ID (used by scripts/newsletter)
+
+# ---- Stage 2: bot protection (optional) ----
+TURNSTILE_SECRET=                         # Cloudflare -> Turnstile -> widget secret
+# Client side (public, goes in Pages env too): VITE_TURNSTILE_SITE_KEY=
+
+# ---- Stage 3: double opt-in + newsletter sending (optional until Resend is set up) ----
+RESEND_API_KEY=re_xxx                     # Resend -> API keys -> sending-only, restricted to news.<domain>
+EMAIL_FROM=Relish <letters@news.example.com>
+EMAIL_REPLY_TO=hello@example.com          # a human mailbox; no agent ever reads it
+SITE_URL=https://relish.example.com       # used to build confirm/unsubscribe links
+DAILY_SALT=change-me                      # salts the stored IP hash
+CONSENT_TEXT_VERSION=v1-2026-09
+POSTAL_ADDRESS=Relish Media LLC, <street>, <city>, MA <zip>   # CAN-SPAM footer
+
+# ---- Newsletter send script guards (scripts/newsletter/send.mjs) ----
+DRY_RUN=true                              # default; flip to false only for a real send
+MAX_RECIPIENTS=500                        # hard cap per send

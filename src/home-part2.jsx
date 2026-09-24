@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { RelishLogo, RelishStamp } from './logo';
+import { useSubscribeForm } from './lib/useSubscribeForm';
 
 const GOALS = [
   {
@@ -254,8 +255,8 @@ export function CommunitySection() {
 }
 
 export function EmailCapture() {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
+  const { email, setEmail, status, confirm, error, onSubmit, honeypotProps, turnstileRef } = useSubscribeForm("homepage");
+  const sent = status === "sent";
   return (
     <section className="email-section">
       <div className="shell">
@@ -269,9 +270,7 @@ export function EmailCapture() {
               22 pages. Every diet trope you've heard, rechecked against the research. No upsell, no funnel — just the document.
             </p>
           </div>
-          <form
-            className="email-form"
-            onSubmit={(e) => { e.preventDefault(); if (email) setSent(true); }}>
+          <form className="email-form" onSubmit={onSubmit}>
             {!sent ? (
               <>
                 <input
@@ -280,13 +279,21 @@ export function EmailCapture() {
                   placeholder="you@actually-yours.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)} />
-                <button type="submit" className="btn btn-terracotta btn-arrow">Send it over</button>
-                <small>One email. Unsubscribe in one click. We don't sell anything to anyone.</small>
+                <input type="text" {...honeypotProps} />
+                <div ref={turnstileRef}></div>
+                <button type="submit" className="btn btn-terracotta btn-arrow" disabled={status === "sending"}>
+                  {status === "sending" ? "Sending…" : "Send it over"}
+                </button>
+                {status === "error"
+                  ? <small role="alert" style={{ color: "#f5c7b5" }}>{error}</small>
+                  : <small>One email. Unsubscribe in one click. We don't sell anything to anyone.</small>}
               </>
             ) : (
               <div className="email-sent">
-                <div className="serif" style={{ fontSize: 28, color: "var(--cream-soft)" }}>On its way.</div>
-                <div style={{ color: "rgba(244,237,221,0.78)", marginTop: 8 }}>Check your inbox in a minute. Check spam in five.</div>
+                <div className="serif" style={{ fontSize: 28, color: "var(--cream-soft)" }}>{confirm ? "One more click." : "You're in."}</div>
+                <div style={{ color: "rgba(244,237,221,0.78)", marginTop: 8 }}>
+                  {confirm ? "We sent a confirmation link. Check your inbox in a minute. Check spam in five." : "We'll write when there's something worth reading."}
+                </div>
               </div>
             )}
           </form>

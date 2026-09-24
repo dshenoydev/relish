@@ -78,6 +78,33 @@ Status legend: `idea` → `researched` → `specified` → `building` → `shipp
   then she should be able to tell you that and you should be able to change that as well."
 - **Mechanism:** `EDUCATOR_MODE: Diya=on, Amit=off` line in CLAUDE.md; Claude edits it on request.
 
+### P-008 · The Nutrient Atlas (evolutionary + geospatial map of nutrition)
+- **Date:** 2026-09-24 · **Status:** shipped to preview (branch `feat/nutrient-atlas`, https://relish-nutrient-atlas.vercel.app; not yet merged into Relish)
+- **Ask (condensed, verbatim fragments):** "the evolutionary and geospatial map of nutrition ... on a
+  separate branch and deployed to my personal Vercel for now, with the flexibility to be deployed as a
+  subpage within Relish later on ... a focus on India ... where are nutrients concentrated, and why is
+  that causal? Fish have a ton of omega-3s. Why? ... an atlas of all the micronutrients at the top
+  that's drop-downable ... structure ... key reactions ... cell type, cell state, how often ...
+  conditional nutrients ... a geothermal [geospatial] map ... causal reasoning as to why certain
+  nutrients are scarce in certain areas because of the climate ... evolution ... ethnicity or culture
+  may predispose them ... thought experiments ... bacteria, fungi ... circular snapshot [images] ...
+  seasons ... civilizations cut off from certain nutrients ... an exhaustive list of every single
+  nutrient a human needs and ... would want ... the next protein ... Mediking, Queens, and research
+  agents ... look like National Geographic ... voice of David Attenborough ... concise, dropdowns ...
+  a second pass over everything to make sure there are no hallucinations, that everything has a link,
+  and that there are no empty dropdown bars ... a human body spatial map ... archetypes (gym-goer vs
+  thinker) ... civilizations ... how much we need vs what labels say ... nutrient preservation at the
+  store ... label accuracy."
+- **Follow-up (verbatim):** "one of the big sells of Relish is that it is credible and it has
+  recommendations sourced from experts: both experts in psychology ... and experts in nutrition ...
+  include the links to all of those sources and associate credibility with them ... match the style
+  of Relish ... if you come across any interesting ideas ... add them in."
+- **Reframed honestly:** "intellectual vs barbaric civilizations" is not an evidence-based category;
+  the atlas tells specific civilizations' documented diet stories instead.
+- **Output:** `/atlas` route (`src/atlas/`), data in `src/atlas/data/*.json`, research logs and
+  protocol in `research/atlas/`, scripts in `scripts/atlas/` (World Bank + Passarelli 2024 layers,
+  Wikipedia images, validator with link check).
+
 ### P-005 · prompts.md living archive
 - **Date:** 2026-09-23 · **Status:** shipped (this file)
 - **Ask (verbatim):** "Start a prompts.md file so that we can have a living archive of all the

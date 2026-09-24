@@ -1,0 +1,77 @@
+# The Nutrient Atlas — research log
+
+**Built:** 2026-09-24 · **Branch:** `feat/nutrient-atlas` · **Live preview:** https://relish-nutrient-atlas.vercel.app
+**Page:** `/atlas` (`src/atlas/AtlasPage.jsx`) · **Data:** `src/atlas/data/*.json` · **Contract:** [PROTOCOL.md](PROTOCOL.md)
+
+## What the atlas is
+One long, navigable page in twelve plates: an index of every nutrient a human needs (and a few we
+are glad of), opened by drop-downs within drop-downs; hidden hunger at planetary scale; a world map
+of where nutrients concentrate and why (geology, climate, ocean, season), with country layers and an
+India frame; living things across all kingdoms and why they carry what they carry; thought
+experiments; civilizations shaped by diet; the body, with lifestyle archetypes; the psychology of
+eating; labels and shelf losses; the candidates for "the next protein"; and method and sources.
+
+## How it was researched
+**King** (the orchestrating session) wrote the protocol and schema, built the page and the tooling,
+steered the teams, and ran the second pass. **Eight queens** each owned one territory and one
+output file. **Workers** were used where the machine and the 20-agent cap allowed; several queens
+did their worker briefs themselves because other applications held the CPU above 90%.
+
+| Queen | Territory | Output | Log |
+|---|---|---|---|
+| N1 | 13 vitamins, K1/K2 split, choline | `nutrients-vitamins.json`, `species-n1.json` | [n1-vitamins/LOG.md](n1-vitamins/LOG.md) |
+| N2 | 21 minerals and trace elements | `nutrients-minerals.json`, `species-n2.json` | [n2-minerals/LOG.md](n2-minerals/LOG.md) |
+| N3 | 5 fatty acids, 16 essential and conditional amino acids | `nutrients-fats-aminos.json`, `species-n3.json` | [n3-fats-aminos/LOG.md](n3-fats-aminos/LOG.md) |
+| N4 | 21 beneficial compounds, water, fibre; "the next protein" | `nutrients-bioactives.json`, `frontier-n4.json`, `species-n4.json` | [n4-bioactives/LOG.md](n4-bioactives/LOG.md) |
+| G | Zones, seasons, civilizations, ancestry, hidden hunger, India states | `geo-g.json` | [g-geography/LOG.md](g-geography/LOG.md) |
+| S | 60 species across kingdoms, thought experiments | `species-core.json`, `experiments-s.json` | [s-species/LOG.md](s-species/LOG.md) |
+| B | Body sites, archetypes, journey of a meal, labels, shelf loss | `body-b.json` | [b-body/LOG.md](b-body/LOG.md) |
+| P | Psychology of eating (added at the owner's request for behavioral experts) | `behavior-p.json` | [p-psychology/LOG.md](p-psychology/LOG.md) |
+
+External datasets ingested by script (`scripts/atlas/fetch-worldbank.mjs`):
+- World Bank World Development Indicators (WHO/UNICEF source data): anaemia in women, children and
+  pregnant women; vitamin A supplementation; iodised salt; stunting. Latest year per country.
+- Passarelli et al. 2024, *Lancet Global Health*, doi:10.1016/S2214-109X(24)00276-6: modelled
+  prevalence of inadequate intake for 15 micronutrients in 185 countries (authors' public CSV).
+
+## The second pass
+Every data file was re-checked by an independent verifier following
+[verification/VERIFIER-BRIEF.md](verification/VERIFIER-BRIEF.md): open the cited source, find the
+number, correct / soften / remove. Each verifier's claim-by-claim table is in
+[verification/](verification/). The king then ran `scripts/atlas/validate.mjs --net`, which fails on
+empty fields, placeholders, dangling ref ids, do-not-cite sources and dead links, and warns on any
+source missing its `authors` or `expertise` line. Results: [verification/REPORT.md](verification/REPORT.md).
+
+A browser audit of the deployed page opened all drop-downs (640 at the time) and found none empty
+and no broken images. Table cells with no documented value say "not documented".
+
+## Decisions and reframings
+- "Intellectual versus barbaric civilizations" is not an evidence-based category. Plate VII tells
+  specific civilizations' documented diet stories (nixtamalization and pellagra, polished rice and
+  beriberi, iodine and cretinism, Inuit organ meats and vitamin C) instead.
+- "Thinking hard raises nutrient needs" has no good evidence; the brain's energy use barely rises
+  during tasks. The thinker archetype says so.
+- Chromium is a candidate, not an established essential (EFSA 2014). PQQ's 2003 "new vitamin"
+  claim was refuted in 2005. Taurine's longevity result (Singh 2023) is animal data, challenged in 2025.
+- Retracted or banned sources (Wansink; Tian 2018; Storhaug 2017 lactose map) are not cited except
+  as retraction notices. The list is `research/00-king/do-not-cite.json`.
+- Where two teams described the same species, the verified core record wins the text; nutrient
+  tags and sources merge.
+- Map zone radii are display estimates, not measured areas. Species pins are representative points
+  in native range; several are nominal and marked so in the logs.
+
+## Known limits
+- The official ICMR-NIN 2020 Short Report PDF could not be downloaded (locked Drive embed); several
+  India values rest on a faithful college-hosted copy and match the official brief note where the two overlap.
+- Iodine in India: the Short Report says 140 µg, the brief note's table prints 150; both are shown.
+- The Passarelli layers are modelled estimates for 2018, not measurements.
+- Images are Wikipedia lead images, linked to their pages; nine titles have none and show no image.
+
+## Rebuilding
+```
+node scripts/atlas/fetch-worldbank.mjs   # country layers
+node scripts/atlas/fetch-images.mjs      # Wikipedia snapshots
+node scripts/atlas/validate.mjs --net    # must report 0 errors
+npm run build
+vercel deploy --prod --scope mittfaces-projects
+```

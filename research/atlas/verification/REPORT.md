@@ -1,0 +1,304 @@
+# Nutrient Atlas — verification report
+
+Run: 2026-09-24T08:06:46.278Z · mode: full (network)
+
+| Check | Result |
+|---|---|
+| Data files | 14 |
+| Nutrients | 78 |
+| Species | 89 |
+| Unique URLs | 617 |
+| URLs reachable (2xx/3xx) | 519 / 617 |
+| Errors | 0 |
+| Warnings | 173 |
+
+## Errors
+None.
+
+## Warnings
+- pubchem: Water → CID 962 = "Water"
+- pubchem: Creatine → CID 586 = "Creatine"
+- pubchem: Carnitine → CID 10917 = "(-)-Carnitine"
+- pubchem: Coenzyme Q10 → CID 5281915 = "Coenzyme Q10"
+- pubchem: Alpha-lipoic acid → CID 864 = "alpha Lipoic acid"
+- pubchem: Inositol → CID 892 = "An inositol"
+- pubchem: Betaine → CID 247 = "Betaine"
+- pubchem: Beta-carotene → CID 5280489 = "Beta-Carotene"
+- pubchem: Lutein and zeaxanthin → CID 5281243 = "Lutein A"
+- pubchem: Lycopene → CID 446925 = "Lycopene"
+- pubchem: Astaxanthin → CID 5281224 = "Astaxanthin"
+- pubchem: Curcuminoids → CID 969516 = "Curcumin"
+- pubchem: Sulforaphane → CID 5350 = "Sulforaphane"
+- pubchem: Ergothioneine → CID 5351619 = "Ergothioneine"
+- pubchem: Queuine → CID 135398670 = "Queuine"
+- pubchem: Pyrroloquinoline quinone → CID 1024 = "Pyrroloquinoline Quinone"
+- pubchem: Dietary nitrate → CID 943 = "Nitrate"
+- pubchem: Polyamines (spermidine) → CID 1102 = "Spermidine"
+- pubchem: Linoleic acid → CID 5280450 = "Linoleic Acid"
+- pubchem: Alpha-linolenic acid (ALA) → CID 5280934 = "Linolenic Acid"
+- pubchem: Eicosapentaenoic acid (EPA) → CID 5282847 = "Eicosapentaenoic Acid"
+- pubchem: Docosahexaenoic acid (DHA) → CID 445580 = "Doconexent"
+- pubchem: Arachidonic acid → CID 444899 = "Arachidonic Acid"
+- pubchem: Histidine → CID 6274 = "L-Histidine"
+- pubchem: Isoleucine → CID 6306 = "L-Isoleucine"
+- pubchem: Leucine → CID 6106 = "L-Leucine"
+- pubchem: Lysine → CID 5962 = "L-Lysine"
+- pubchem: Methionine → CID 6137 = "L-Methionine"
+- pubchem: Phenylalanine → CID 6140 = "L-Phenylalanine"
+- pubchem: Threonine → CID 6288 = "L-Threonine"
+- pubchem: Tryptophan → CID 6305 = "L-Tryptophan"
+- pubchem: Valine → CID 6287 = "L-Valine"
+- pubchem: Arginine → CID 6322 = "L-Arginine"
+- pubchem: Cysteine → CID 5862 = "L-(+)-Cysteine"
+- pubchem: Glutamine → CID 5961 = "L-Glutamine"
+- pubchem: Glycine → CID 750 = "Glycine"
+- pubchem: Proline → CID 145742 = "L-Proline"
+- pubchem: Tyrosine → CID 6057 = "L-Tyrosine"
+- pubchem: Taurine → CID 1123 = "Taurine"
+- pubchem: Calcium → CID 5460341 = "Calcium"
+- pubchem: Phosphorus → CID 5462309 = "Phosphorus"
+- pubchem: Magnesium → CID 5462224 = "Magnesium"
+- pubchem: Sodium → CID 5360545 = "Sodium"
+- pubchem: Potassium → CID 5462222 = "Potassium"
+- pubchem: Chloride → CID 312 = "Chloride"
+- pubchem: Sulfur → CID 5362487 = "Sulfur"
+- pubchem: Iron → CID 23925 = "Iron"
+- pubchem: Zinc → CID 23994 = "Zinc"
+- pubchem: Copper → CID 23978 = "Copper"
+- pubchem: Manganese → CID 23930 = "Manganese"
+- pubchem: Iodine → CID 807 = "Iodine"
+- pubchem: Selenium → CID 6326970 = "Selenium"
+- pubchem: Molybdenum → CID 23932 = "Molybdenum"
+- pubchem: Chromium → CID 23976 = "Chromium"
+- pubchem: Fluoride → CID 28179 = "Fluoride Ion"
+- pubchem: Cobalt → CID 104730 = "Cobalt"
+- pubchem: Boron → CID 5462311 = "Boron"
+- pubchem: Silicon → CID 5461123 = "Silicon"
+- pubchem: Nickel → CID 935 = "Nickel"
+- pubchem: Vanadium → CID 23990 = "Vanadium"
+- pubchem: Vitamin A → CID 445354 = "Retinol"
+- pubchem: Vitamin D → CID 5280795 = "Vitamin D3"
+- pubchem: Vitamin E → CID 14985 = "alpha-Tocopherol"
+- pubchem: Vitamin K1 (phylloquinone) → CID 5284607 = "Phylloquinone"
+- pubchem: Vitamin K2 (menaquinones) → CID 5287554 = "Menaquinone 7"
+- pubchem: Vitamin C → CID 54670067 = "L-Ascorbic Acid"
+- pubchem: Thiamin (vitamin B1) → CID 1130 = "Thiamine"
+- pubchem: Riboflavin (vitamin B2) → CID 493570 = "Riboflavin"
+- pubchem: Niacin (vitamin B3) → CID 938 = "Nicotinic Acid"
+- pubchem: Pantothenic acid (vitamin B5) → CID 6613 = "Pantothenic Acid"
+- pubchem: Vitamin B6 → CID 1054 = "Pyridoxine"
+- pubchem: Biotin (vitamin B7) → CID 171548 = "Biotin"
+- pubchem: Folate (vitamin B9) → CID 135398658 = "Folic Acid"
+- pubchem: Vitamin B12 → CID 166596686 = "Cyanocobalamin"
+- pubchem: Choline → CID 305 = "Choline"
+- behavior-p.json: link returned 403 (often bot-blocking, verify by hand) https://doi.org/10.1509/jmkg.70.4.170
+- behavior-p.json: link returned 403 (often bot-blocking, verify by hand) https://doi.org/10.1002/ejsp.674
+- behavior-p.json: link returned 403 (often bot-blocking, verify by hand) https://doi.org/10.1257/aer.20140481
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Fluoride-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Phosphorus-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://doi.org/10.1152/japplphysiol.91397.2008
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/1570096
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://doi.org/10.1002/jsfa.2825
+- body-b.json: link returned 403 (often bot-blocking, verify by hand) https://doi.org/10.1002/jsfa.2824
+- experiments-s.json: link returned 403 (often bot-blocking, verify by hand) https://onlinelibrary.wiley.com/doi/abs/10.1111/gcb.13295
+- frontier-n4.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/25884661/
+- geo-g.json: link returned 403 (often bot-blocking, verify by hand) https://doi.org/10.1210/er.2009-0011
+- geo-g.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/23462585/
+- geo-g.json: link returned 403 (often bot-blocking, verify by hand) https://academic.oup.com/aje/article-abstract/95/1/26/129549
+- geo-g.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/12468609/
+- geo-g.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/19103647/
+- nutrients-bioactives.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/26762459/
+- nutrients-bioactives.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/21390529/
+- nutrients-bioactives.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Carnitine-HealthProfessional/
+- nutrients-bioactives.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/23764390/
+- nutrients-bioactives.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/12730414/
+- nutrients-bioactives.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/8602180/
+- nutrients-bioactives.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/36252717/
+- nutrients-bioactives.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/28074653/
+- nutrients-bioactives.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/28530594/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/17622276/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/30488422/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/31590264/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/12323090/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/19269799/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/19301095/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/16702333/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/22995213/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/30360490/
+- nutrients-fats-aminos.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/2352336/
+- nutrients-minerals.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/37741845/
+- nutrients-minerals.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/22796883/
+- nutrients-minerals.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/
+- nutrients-minerals.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/28923728/
+- nutrients-minerals.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/
+- nutrients-minerals.json: link returned 403 (often bot-blocking, verify by hand) https://doi.org/10.2903/j.efsa.2014.3845
+- nutrients-minerals.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/
+- nutrients-minerals.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/11935176/
+- nutrients-vitamins.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/15117714/
+- nutrients-vitamins.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/23183292/
+- nutrients-vitamins.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/
+- nutrients-vitamins.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/1251810/
+- nutrients-vitamins.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/1750108/
+- nutrients-vitamins.json: link returned 403 (often bot-blocking, verify by hand) https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/1491605/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/33336946/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/39601959/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/1482558/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/10552771/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/21140195/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/20530908/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/32627985/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/19288256/
+- species-core.json: link returned 403 (often bot-blocking, verify by hand) https://academic.oup.com/mbe/article/28/10/2921/973459
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/2394316/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/11452122/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/38796833/
+- species-core.json: link returned 403 (often bot-blocking, verify by hand) https://academic.oup.com/femsre/article/45/4/fuab003/6081095
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/21620505/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/36312453/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/33926061/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/22463064/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/32408082/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/18234383/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/36296606/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/24423529/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/25948782/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/15793573/
+- species-core.json: link returned 429 (often bot-blocking, verify by hand) https://pubmed.ncbi.nlm.nih.gov/34792094/
+- behavior-p.json: link returned -1 (often bot-blocking, verify by hand) https://publications.azimpremjiuniversity.edu.in/372/
+## Recheck of rate-limited and bot-blocked links
+Run: 2026-09-24T08:12:21.033Z
+
+Confirmed: 54 · Still unconfirmed: 44
+
+### Still unconfirmed (open by hand in a browser)
+- https://doi.org/10.1509/jmkg.70.4.170 — HTTP 403
+- https://doi.org/10.1002/ejsp.674 — HTTP 403
+- https://doi.org/10.1257/aer.20140481 — HTTP 403
+- https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Fluoride-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Phosphorus-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/ — HTTP 403
+- https://doi.org/10.1152/japplphysiol.91397.2008 — HTTP 403
+- https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/ — HTTP 403
+- https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/1570096 — HTTP 403
+- https://doi.org/10.1002/jsfa.2825 — HTTP 403
+- https://doi.org/10.1002/jsfa.2824 — HTTP 403
+- https://onlinelibrary.wiley.com/doi/abs/10.1111/gcb.13295 — HTTP 403
+- https://doi.org/10.1210/er.2009-0011 — HTTP 403
+- https://academic.oup.com/aje/article-abstract/95/1/26/129549 — HTTP 403
+- https://ods.od.nih.gov/factsheets/Carnitine-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/ — HTTP 403
+- https://doi.org/10.2903/j.efsa.2014.3845 — HTTP 403
+- https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/ — HTTP 403
+- https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/ — HTTP 403
+- https://academic.oup.com/mbe/article/28/10/2921/973459 — HTTP 403
+- https://academic.oup.com/femsre/article/45/4/fuab003/6081095 — HTTP 403
+
+### Confirmed
+- https://pubmed.ncbi.nlm.nih.gov/25884661/ — PubMed: "The queuine micronutrient: charting a course from microbe to man."
+- https://pubmed.ncbi.nlm.nih.gov/23462585/ — PubMed: "Daily dietary selenium intake in a high selenium area of Enshi, China."
+- https://pubmed.ncbi.nlm.nih.gov/12468609/ — PubMed: "A randomized, 4-month mango and fat supplementation trial improved vitamin A status among "
+- https://pubmed.ncbi.nlm.nih.gov/19103647/ — PubMed: "Two common single nucleotide polymorphisms in the gene encoding beta-carotene 15,15'-monox"
+- https://pubmed.ncbi.nlm.nih.gov/26762459/ — PubMed: "Diet-induced extinctions in the gut microbiota compound over generations."
+- https://pubmed.ncbi.nlm.nih.gov/21390529/ — PubMed: "Creatine deficiency syndromes and the importance of creatine synthesis in the brain."
+- https://pubmed.ncbi.nlm.nih.gov/23764390/ — PubMed: "Potential role and therapeutic interests of myo-inositol in metabolic diseases."
+- https://pubmed.ncbi.nlm.nih.gov/12730414/ — PubMed: "Concentrations of choline-containing compounds and betaine in common foods."
+- https://pubmed.ncbi.nlm.nih.gov/8602180/ — PubMed: "Effects of a combination of beta carotene and vitamin A on lung cancer and cardiovascular "
+- https://pubmed.ncbi.nlm.nih.gov/36252717/ — PubMed: "Liver Injury Associated with Turmeric-A Growing Problem: Ten Cases from the Drug-Induced L"
+- https://pubmed.ncbi.nlm.nih.gov/28074653/ — PubMed: "The Essential Medicinal Chemistry of Curcumin."
+- https://pubmed.ncbi.nlm.nih.gov/28530594/ — PubMed: "Mushrooms: A rich source of the antioxidants ergothioneine and glutathione."
+- https://pubmed.ncbi.nlm.nih.gov/17622276/ — PubMed: "Extremely limited synthesis of long chain polyunsaturates in adults: implications for thei"
+- https://pubmed.ncbi.nlm.nih.gov/30488422/ — PubMed: "Omega-6 fats for the primary and secondary prevention of cardiovascular disease."
+- https://pubmed.ncbi.nlm.nih.gov/31590264/ — PubMed: "Alpha-Linolenic and Linoleic Fatty Acids in the Vegan Diet: Do They Require Dietary Refere"
+- https://pubmed.ncbi.nlm.nih.gov/12323090/ — PubMed: "Conversion of alpha-linolenic acid to eicosapentaenoic, docosapentaenoic and docosahexaeno"
+- https://pubmed.ncbi.nlm.nih.gov/19269799/ — PubMed: "alpha-Linolenic acid supplementation and conversion to n-3 long-chain polyunsaturated fatt"
+- https://pubmed.ncbi.nlm.nih.gov/19301095/ — PubMed: "Amino acids: metabolism, functions, and nutrition."
+- https://pubmed.ncbi.nlm.nih.gov/16702333/ — PubMed: "The sulfur-containing amino acids: an overview."
+- https://pubmed.ncbi.nlm.nih.gov/22995213/ — PubMed: "Glutathione synthesis."
+- https://pubmed.ncbi.nlm.nih.gov/30360490/ — PubMed: "Glutamine: Metabolism and Immune Function, Supplementation and Clinical Translation."
+- https://pubmed.ncbi.nlm.nih.gov/2352336/ — PubMed: "The taurine content of common foodstuffs."
+- https://pubmed.ncbi.nlm.nih.gov/37741845/ — PubMed: "Awareness, behavior, and determinants of dietary salt intake in adults: results from the N"
+- https://pubmed.ncbi.nlm.nih.gov/22796883/ — PubMed: "Nutritional immunity: transition metals at the pathogen-host interface."
+- https://pubmed.ncbi.nlm.nih.gov/28923728/ — PubMed: "Natural variation of selenium in Brazil nuts and soils from the Amazon region."
+- https://pubmed.ncbi.nlm.nih.gov/11935176/ — PubMed: "Microbial production of vitamin B12."
+- https://pubmed.ncbi.nlm.nih.gov/15117714/ — PubMed: "Vitamin C deficiency and depletion in the United States: the Third National Health and Nut"
+- https://pubmed.ncbi.nlm.nih.gov/23183292/ — PubMed: "The discovery of thiamin."
+- https://pubmed.ncbi.nlm.nih.gov/1251810/ — PubMed: "Effect of vitamin B6 on leucine-induced changes in human subjects."
+- https://pubmed.ncbi.nlm.nih.gov/1750108/ — PubMed: "Lack of relationship between sorghum consumption, mycotoxin contamination and pellagra in "
+- https://pubmed.ncbi.nlm.nih.gov/1491605/ — PubMed: "Positional specificity of gastric hydrolysis of long-chain n-3 polyunsaturated fatty acids"
+- https://pubmed.ncbi.nlm.nih.gov/33336946/ — PubMed: "Antarctic Krill (Euphausia superba) Oil: A Comprehensive Review of Chemical Composition, E"
+- https://pubmed.ncbi.nlm.nih.gov/39601959/ — PubMed: "A Zinc Uptake Transporter ZIP1-II Is Involved in Zinc Accumulation in the Hepatopancreas o"
+- https://pubmed.ncbi.nlm.nih.gov/1482558/ — PubMed: "Fatty-acyl esters of retinol (vitamin A) in the liver of the harp seal (Phoca groenlandica"
+- https://pubmed.ncbi.nlm.nih.gov/10552771/ — PubMed: "Cholecalciferol and 25-hydroxycholecalciferol content of chicken egg yolk as affected by t"
+- https://pubmed.ncbi.nlm.nih.gov/21140195/ — PubMed: "Inactivation dates of the human and guinea pig vitamin C genes."
+- https://pubmed.ncbi.nlm.nih.gov/20530908/ — PubMed: "Diversity and genomes of uncultured microbial symbionts in the termite gut."
+- https://pubmed.ncbi.nlm.nih.gov/32627985/ — PubMed: "The influence of selenium deficiency on chosen biochemical parameters and histopathologica"
+- https://pubmed.ncbi.nlm.nih.gov/19288256/ — PubMed: "Comparative fatty acid profiles of wild and farmed tropical freshwater fish rohu (Labeo ro"
+- https://pubmed.ncbi.nlm.nih.gov/2394316/ — PubMed: "Metabolism of carotenoid pigments in birds."
+- https://pubmed.ncbi.nlm.nih.gov/11452122/ — PubMed: "Production of polyunsaturated fatty acids by polyketide synthases in both prokaryotes and "
+- https://pubmed.ncbi.nlm.nih.gov/38796833/ — PubMed: "Delta-5 elongase knockout reduces docosahexaenoic acid and lipid synthesis and increases h"
+- https://pubmed.ncbi.nlm.nih.gov/21620505/ — PubMed: "New insights into physiology and metabolism of Propionibacterium freudenreichii."
+- https://pubmed.ncbi.nlm.nih.gov/36312453/ — PubMed: "Nutritional Health Perspective of Natto: A Critical Review."
+- https://pubmed.ncbi.nlm.nih.gov/33926061/ — PubMed: "Microbial and Genetic Resources for Cobalamin (Vitamin B12) Biosynthesis: From Ecosystems "
+- https://pubmed.ncbi.nlm.nih.gov/22463064/ — PubMed: "Mutualistic interactions between vitamin B12 -dependent algae and heterotrophic bacteria e"
+- https://pubmed.ncbi.nlm.nih.gov/32408082/ — PubMed: "Structural basis of ergothioneine biosynthesis."
+- https://pubmed.ncbi.nlm.nih.gov/18234383/ — PubMed: "Growth rate and medium composition strongly affect folate content in Saccharomyces cerevis"
+- https://pubmed.ncbi.nlm.nih.gov/36296606/ — PubMed: "Psidium guajava L. An Incalculable but Underexplored Food Crop: Its Phytochemistry, Ethnop"
+- https://pubmed.ncbi.nlm.nih.gov/24423529/ — PubMed: "Phytochemical divergence in 45 accessions of Terminalia ferdinandiana (Kakadu plum)."
+- https://pubmed.ncbi.nlm.nih.gov/25948782/ — PubMed: "A Randomized Trial of Iron-Biofortified Pearl Millet in School Children in India."
+- https://pubmed.ncbi.nlm.nih.gov/15793573/ — PubMed: "Improving the nutritional value of Golden Rice through increased pro-vitamin A content."
+- https://pubmed.ncbi.nlm.nih.gov/34792094/ — PubMed: "The effect of zinc-biofortified rice on zinc status of Bangladeshi preschool children: a r"
+- https://publications.azimpremjiuniversity.edu.in/372/ — HTTP 200
+
+## Final resolution of the 44 "still unconfirmed" links (2026-09-24)
+- **31 NIH Office of Dietary Supplements fact sheets**: the ODS server returns 403 to scripted requests from this machine. Each was opened from a real browser session on ods.od.nih.gov; all 31 returned HTTP 200 with the expected fact-sheet title.
+- **9 DOIs** (publisher bot walls): each resolved in the Crossref registry to the cited title and journal (Journal of Marketing, Eur J Soc Psychol, American Economic Review, J Appl Physiol, J Sci Food Agric ×2, Global Change Biology, Endocrine Reviews, EFSA Journal).
+- **4 journal pages** (JAMA Internal Medicine, Am J Epidemiology, Mol Biol Evol, FEMS Microbiol Rev) sit behind a Cloudflare browser check, which was not bypassed. Each reference title matched its Crossref record (10.1001/jamainternmed.2013.3812, 10.1093/oxfordjournals.aje.a121365, 10.1093/molbev/msr124, 10.1093/femsre/fuab003).
+
+**Result: 617 of 617 source URLs confirmed to exist.** 0 dead links. 0 validation errors.

@@ -1,0 +1,34 @@
+{
+  "datasets": [
+    {
+      "name": "Passarelli et al. 2024: national prevalence of inadequate intake, 15 micronutrients x 185 countries (2018)",
+      "url": "https://raw.githubusercontent.com/cfree14/global_intake_inadequacies/HEAD/output/2018_national_nutrient_intake_inadequacy_estimates.csv",
+      "format": "CSV (220 KB); columns nutrient, continent, iso3, country, npeople, ndeficient, pdeficient",
+      "notes": "Food-only intake, no fortification or supplements; pdeficient is a 0–1 fraction. Global totals per nutrient are in tables/gdd_approach/TableS1_global_inadequacies.csv in the same repo. Verified HTTP 200 on 2026-09-24 (repo commit d99ed2a)."
+    },
+    {
+      "name": "Passarelli et al. 2024: inadequacy by country x 34 age–sex groups (2018)",
+      "url": "https://raw.githubusercontent.com/cfree14/global_intake_inadequacies/HEAD/output/2018_subnational_nutrient_intake_inadequacy_estimates_simple.csv",
+      "format": "CSV (19.7 MB)",
+      "notes": "Use for sex or age splits (e.g. women vs men for iron, iodine). Verified HTTP 200 on 2026-09-24."
+    },
+    {
+      "name": "Our World in Data: prevalence of anaemia among women of reproductive age (15–49), by country and year",
+      "url": "https://ourworldindata.org/grapher/prevalence-of-anemia-in-women-of-reproductive-age-aged-15-29.csv",
+      "format": "CSV (122 KB); columns Entity, Code, Year, value (%)",
+      "notes": "Despite the slug, the column is women 15–49; the series runs 2000–2023 (India 53.7%, World 30.7% in 2023). Verified HTTP 200 on 2026-09-24; the OWID children-anaemia slugs tried returned 404."
+    },
+    {
+      "name": "NFHS-5 India Report (state tables for anaemia and iodized salt)",
+      "url": "https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf",
+      "format": "PDF (10.9 MB)",
+      "notes": "Tables 10.13, 10.16 and 10.24 give all 36 states/UTs; extracted with pdftotext -raw."
+    },
+    {
+      "name": "CNNS 2016–18 National Report (state biomarker tables)",
+      "url": "https://nhm.gov.in/WriteReadData/l892s/1405796031571201348.pdf",
+      "format": "PDF (2.7 MB)",
+      "notes": "Chapters 6–7 give state tables for anaemia, iron, vitamin A, D, zinc, B12 and folate for ages 1–4, 5–9 and 10–19."
+    }
+  ]
+}

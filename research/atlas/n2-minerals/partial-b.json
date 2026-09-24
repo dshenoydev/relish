@@ -1,0 +1,2243 @@
+[
+  {
+    "id": "manganese",
+    "name": "Manganese",
+    "aka": [
+      "Mn"
+    ],
+    "class": "trace-element",
+    "subclass": "essential trace element",
+    "status": "essential",
+    "element": {
+      "symbol": "Mn",
+      "number": 25
+    },
+    "oneLiner": "A quiet metal inside the enzymes that clear ammonia, tame superoxide and build cartilage.",
+    "why": "Manganese sits in the active site of mitochondrial superoxide dismutase, liver arginase and pyruvate carboxylase. Without it, superoxide lingers, ammonia is harder to clear and new glucose is harder to make. Food supplies plenty: whole grains, nuts, pulses, leafy greens and tea. Real deficiency is almost never seen; the documented harm comes from breathing dust or drinking contaminated water.",
+    "reactions": [
+      {
+        "name": "Superoxide dismutation",
+        "enzyme": "Manganese superoxide dismutase (SOD2)",
+        "role": "A manganese ion at the active site turns superoxide radicals into hydrogen peroxide",
+        "tissue": "Every cell with mitochondria",
+        "compartment": "Mitochondrial matrix",
+        "cellState": "Active whenever mitochondria respire and leak electrons",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-mn",
+          "uniprot-sod2"
+        ]
+      },
+      {
+        "name": "Final step of the urea cycle",
+        "enzyme": "Arginase-1",
+        "role": "Manganese-dependent enzyme that splits arginine into urea and ornithine, disposing of ammonia from amino acid breakdown",
+        "tissue": "Liver hepatocytes",
+        "compartment": "Cytosol",
+        "cellState": "Scales with amino acid breakdown",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-mn",
+          "uniprot-arg1"
+        ]
+      },
+      {
+        "name": "First step of gluconeogenesis",
+        "enzyme": "Pyruvate carboxylase",
+        "role": "Uses biotin and manganese to turn pyruvate into oxaloacetate on the road to new glucose",
+        "tissue": "Liver and kidney",
+        "compartment": "Mitochondrial matrix",
+        "cellState": "Fasting, between meals and overnight",
+        "frequency": "Rises with every overnight fast",
+        "refs": [
+          "lpi-mn",
+          "uniprot-pc"
+        ]
+      },
+      {
+        "name": "Proteoglycan synthesis",
+        "enzyme": "Glycosyltransferases",
+        "role": "Manganese-requiring enzymes that attach sugars to build the proteoglycans of cartilage and bone",
+        "tissue": "Cartilage and bone-forming cells",
+        "compartment": "Golgi apparatus",
+        "cellState": "Growth and tissue repair",
+        "frequency": "Continuous in growing and remodelling tissue",
+        "refs": [
+          "lpi-mn"
+        ]
+      }
+    ],
+    "bodySites": [
+      "bones",
+      "liver",
+      "pancreas",
+      "kidneys",
+      "brain"
+    ],
+    "requirement": {
+      "adult": "2.3 mg/day men; 1.8 mg/day women; 2.0 mg pregnancy; 2.6 mg lactation (US AI, 2001; data too thin for an EAR)",
+      "india": "4 mg/day adults (ICMR-NIN 2020 recommended intake for trace elements)",
+      "ul": "11 mg/day adults (US UL, 2001)",
+      "labelDV": "2.3 mg (US FDA Daily Value)",
+      "turnover": "Body holds about 10-20 mg, 25-40% of it in bone; more than 90% of absorbed manganese leaves through bile into faeces",
+      "refs": [
+        "ods-mn",
+        "lpi-mn",
+        "icmr-2020"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Mussels, blue, cooked",
+        "amount": "5.8 mg per 3 oz (85 g)",
+        "refs": [
+          "ods-mn"
+        ]
+      },
+      {
+        "food": "Hazelnuts, dry roasted",
+        "amount": "1.6 mg per 1 oz (28 g)",
+        "refs": [
+          "ods-mn"
+        ]
+      },
+      {
+        "food": "Brown rice, cooked",
+        "amount": "1.1 mg per 1/2 cup",
+        "southAsian": true,
+        "refs": [
+          "ods-mn"
+        ]
+      },
+      {
+        "food": "Chickpeas (chana), cooked",
+        "amount": "0.9 mg per 1/2 cup",
+        "southAsian": true,
+        "refs": [
+          "ods-mn"
+        ]
+      },
+      {
+        "food": "Spinach (palak), boiled",
+        "amount": "0.8 mg per 1/2 cup",
+        "southAsian": true,
+        "refs": [
+          "ods-mn"
+        ]
+      },
+      {
+        "food": "Black tea, brewed",
+        "amount": "0.18-0.77 mg per 8 oz cup",
+        "southAsian": true,
+        "refs": [
+          "lpi-mn"
+        ]
+      },
+      {
+        "food": "Pineapple, raw",
+        "amount": "0.8 mg per 1/2 cup",
+        "refs": [
+          "ods-mn"
+        ]
+      }
+    ],
+    "conditional": [
+      {
+        "state": "Iron deficiency",
+        "effect": "Raises manganese absorption and brain accumulation, making excess more likely",
+        "evidence": "moderate",
+        "refs": [
+          "lpi-mn",
+          "ods-mn"
+        ]
+      },
+      {
+        "state": "Chronic liver disease",
+        "effect": "Weak clearance through bile makes manganese neurotoxicity more likely",
+        "evidence": "moderate",
+        "refs": [
+          "ods-mn"
+        ]
+      },
+      {
+        "state": "Newborns on parenteral nutrition",
+        "effect": "Exposure runs about 100 times that of breastfed infants, with higher neurotoxicity risk",
+        "evidence": "moderate",
+        "refs": [
+          "lpi-mn"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "Manganese deficiency (almost never seen)",
+      "signs": "Only a handful of experimental cases: transient skin rash, lower serum cholesterol, abnormal glucose tolerance, bone demineralization; poor growth suggested in children.",
+      "global": "Very rare. The last US Total Diet Study estimate (1982-89 data) found intakes meeting or exceeding the AI.",
+      "refs": [
+        "lpi-mn",
+        "ods-mn"
+      ]
+    },
+    "excess": {
+      "text": "Manganism: tremor, muscle spasm, unsteady gait, mood change, then a Parkinson-like picture. It strikes welders, miners and smelters who breathe the dust, and people drinking water with very high manganese (in some cases 28 mg/L). No toxicity has been shown from food. The US UL rests on blood manganese rising above the normal 4-15 µg/L range.",
+      "refs": [
+        "ods-mn",
+        "lpi-mn"
+      ]
+    },
+    "concentrators": {
+      "text": "The tea plant grows in acid soils, where manganese dissolves freely, and tolerates it with Mn-CDF transporter genes that move and park the metal. Made tea has been measured at up to about 15,900 µg manganese per gram at the extreme, and most of it passes into the cup.",
+      "species": [
+        "tea-plant"
+      ],
+      "refs": [
+        "zhao-2024",
+        "karak-2017"
+      ]
+    },
+    "deeper": [
+      {
+        "title": "Iron and manganese share a door",
+        "body": "Manganese and iron compete for absorption. A meal rich in iron lowers manganese uptake; iron deficiency does the opposite, raising absorption and letting more manganese reach the brain. That is why iron-deficient people, people with liver disease, and infants on intravenous feeding sit at the risky end of the manganese curve. Calcium, magnesium, phytate and oxalate may trim absorption a little. For most people eating grains, dal and tea, the worry is not too little manganese but whether their water is clean.",
+        "refs": [
+          "lpi-mn",
+          "ods-mn"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Linus Pauling Institute: Manganese",
+        "url": "https://lpi.oregonstate.edu/mic/minerals/manganese"
+      },
+      {
+        "label": "NIH ODS: Manganese fact sheet",
+        "url": "https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional/"
+      }
+    ],
+    "refs": [
+      {
+        "id": "lpi-mn",
+        "title": "Manganese",
+        "publisher": "Linus Pauling Institute Micronutrient Information Center, Oregon State University",
+        "year": 2010,
+        "url": "https://lpi.oregonstate.edu/mic/minerals/manganese",
+        "type": "fact-sheet",
+        "authors": "Linus Pauling Institute MIC",
+        "expertise": "Oregon State University Micronutrient Information Center, expert-reviewed 2010"
+      },
+      {
+        "id": "ods-mn",
+        "title": "Manganese - Health Professional Fact Sheet",
+        "publisher": "NIH Office of Dietary Supplements",
+        "year": 2021,
+        "url": "https://ods.od.nih.gov/factsheets/Manganese-HealthProfessional/",
+        "type": "fact-sheet",
+        "authors": "NIH ODS",
+        "expertise": "NIH Office of Dietary Supplements health professional fact sheet, updated 2021"
+      },
+      {
+        "id": "icmr-2020",
+        "title": "Short Report of Nutrient Requirements for Indians: Recommended Dietary Allowances and Estimated Average Requirements 2020",
+        "publisher": "ICMR-National Institute of Nutrition",
+        "year": 2020,
+        "url": "https://drklbcollege.ac.in/wp-content/uploads/2020/03/DOC-20220614-WA0002_-1.pdf",
+        "type": "guideline",
+        "authors": "ICMR-NIN Expert Group on Nutrient Requirement for Indians",
+        "expertise": "Official Indian RDA/EAR report, ICMR-NIN 2020 (college-hosted copy of the Short Report)"
+      },
+      {
+        "id": "uniprot-sod2",
+        "title": "P04179 SODM_HUMAN Superoxide dismutase [Mn], mitochondrial",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P04179/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-arg1",
+        "title": "P05089 ARGI1_HUMAN Arginase-1",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P05089/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-pc",
+        "title": "P11498 PYC_HUMAN Pyruvate carboxylase, mitochondrial",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P11498/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "zhao-2024",
+        "title": "Mn-CDF family genes enhance the manganese tolerance of the tea plants (Camellia sinensis) under acidic condition",
+        "publisher": "Plant Physiology and Biochemistry",
+        "year": 2024,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39369648/",
+        "type": "mechanism",
+        "authors": "Zhao Y, et al.",
+        "expertise": "Peer-reviewed plant physiology study of tea manganese transporters"
+      },
+      {
+        "id": "karak-2017",
+        "title": "Micronutrients (B, Co, Cu, Fe, Mn, Mo, and Zn) content in made tea (Camellia sinensis L.) and tea infusion with health prospect: a critical review",
+        "publisher": "Critical Reviews in Food Science and Nutrition",
+        "year": 2017,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26478953/",
+        "type": "review",
+        "authors": "Karak T, et al.",
+        "expertise": "Critical review with Tocklai Tea Research Institute (Assam) authors"
+      }
+    ]
+  },
+  {
+    "id": "iodine",
+    "name": "Iodine",
+    "aka": [
+      "iodide",
+      "I"
+    ],
+    "class": "trace-element",
+    "subclass": "essential trace element",
+    "status": "essential",
+    "element": {
+      "symbol": "I",
+      "number": 53
+    },
+    "oneLiner": "The heavy atom that makes thyroid hormone; the thyroid hoards most of the body supply.",
+    "why": "Iodide is trapped by the thyroid and stitched onto thyroglobulin to make T4 and T3, the hormones a growing fetal brain depends on. Soils in mountains and flood-prone river valleys are poor in it, so crops are too. Iodized salt changed that: about 92% of Indians now use it.",
+    "reactions": [
+      {
+        "name": "Iodide trapping",
+        "enzyme": "Sodium/iodide symporter (NIS, SLC5A5)",
+        "role": "Carries iodide into thyroid cells together with sodium",
+        "tissue": "Thyroid follicular cells",
+        "compartment": "Plasma membrane",
+        "cellState": "Stepped up when TSH is high",
+        "frequency": "Continuous; the thyroid uses about 80 µg iodine a day",
+        "refs": [
+          "uniprot-nis",
+          "ods-i",
+          "lpi-i"
+        ]
+      },
+      {
+        "name": "Thyroglobulin iodination",
+        "enzyme": "Thyroid peroxidase (TPO)",
+        "role": "Attaches iodine to tyrosines on thyroglobulin; breaking the protein down later releases T4 and T3",
+        "tissue": "Thyroid",
+        "compartment": "Thyroid follicle",
+        "cellState": "Driven by TSH",
+        "frequency": "Continuous",
+        "refs": [
+          "uniprot-tpo",
+          "lpi-i"
+        ]
+      },
+      {
+        "name": "T4 to T3 activation",
+        "enzyme": "Iodothyronine deiodinases (selenium enzymes)",
+        "role": "Remove one iodine from T4 to make active T3; links iodine status to selenium status",
+        "tissue": "Thyroid hormone target tissues",
+        "compartment": "Inside target cells",
+        "cellState": "Continuous; tuned to local hormone demand",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-i",
+          "uniprot-dio1"
+        ]
+      }
+    ],
+    "bodySites": [
+      "thyroid",
+      "brain",
+      "reproductive"
+    ],
+    "requirement": {
+      "adult": "150 µg/day adults; 220 µg pregnancy; 290 µg lactation (US RDA, 2001). WHO suggests 250 µg in pregnancy.",
+      "india": "140 µg/day adults, EAR 95 µg; 220 µg pregnancy; 280 µg lactation (ICMR-NIN 2020; computed 133 µg, rounded to 140)",
+      "ul": "1,100 µg/day adults (US UL, 2001; ICMR-NIN 2020 TUL also 1,100 µg)",
+      "labelDV": "150 µg (US FDA Daily Value)",
+      "turnover": "Adults hold 15-20 mg, 70-80% of it in the thyroid; more than 90% of intake leaves in urine",
+      "refs": [
+        "ods-i",
+        "lpi-i",
+        "icmr-2020"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Cod, baked",
+        "amount": "146 µg per 3 oz (85 g)",
+        "refs": [
+          "ods-i"
+        ]
+      },
+      {
+        "food": "Nori seaweed, dried",
+        "amount": "116 µg per 2 tbsp (5 g)",
+        "refs": [
+          "ods-i"
+        ]
+      },
+      {
+        "food": "Oysters, cooked",
+        "amount": "93 µg per 3 oz",
+        "refs": [
+          "ods-i"
+        ]
+      },
+      {
+        "food": "Greek yogurt, plain, nonfat",
+        "amount": "87 µg per 3/4 cup",
+        "refs": [
+          "ods-i"
+        ]
+      },
+      {
+        "food": "Milk, nonfat",
+        "amount": "84 µg per cup (samples ranged 38-160 µg)",
+        "refs": [
+          "ods-i"
+        ]
+      },
+      {
+        "food": "Iodized salt",
+        "amount": "78 µg per 1/4 teaspoon",
+        "southAsian": true,
+        "refs": [
+          "ods-i"
+        ]
+      },
+      {
+        "food": "Egg, hard boiled",
+        "amount": "31 µg per large egg",
+        "refs": [
+          "ods-i"
+        ]
+      }
+    ],
+    "conditional": [
+      {
+        "state": "Pregnancy",
+        "effect": "RDA rises from 150 to 220 µg/day (US) and 140 to 220 µg/day (India); deficiency harms the fetal brain",
+        "evidence": "strong",
+        "refs": [
+          "ods-i",
+          "icmr-2020"
+        ]
+      },
+      {
+        "state": "Lactation",
+        "effect": "RDA rises to 290 µg/day (US) and 280 µg/day (India)",
+        "evidence": "strong",
+        "refs": [
+          "ods-i",
+          "icmr-2020"
+        ]
+      },
+      {
+        "state": "Goitrogen-rich diets in iodine-poor areas",
+        "effect": "Cassava, millet, cruciferous vegetables and soy isoflavones can interfere with thyroid function when iodine is short",
+        "evidence": "moderate",
+        "refs": [
+          "lpi-i"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "Iodine deficiency disorders (goitre, hypothyroidism, cretinism)",
+      "signs": "Goitre comes first. Below about 10-20 µg/day, hypothyroidism. In pregnancy: miscarriage, stillbirth, growth retardation and brain damage; severe deficiency in the womb causes cretinism.",
+      "global": "Estimates differ. LPI cites about 1.9 billion people with insufficient intake; ODS counts 25 countries, about 683 million people, where it remains a public health problem. About 88% of households worldwide use iodized salt.",
+      "india": "Iodine-poor soils put the whole subcontinent at risk. Children born in iodine-deficient regions average 13.5 fewer IQ points. About 92% of the population now consumes iodized salt.",
+      "refs": [
+        "ods-i",
+        "lpi-i",
+        "yadav-2018"
+      ]
+    },
+    "excess": {
+      "text": "Too much can cause the same goitre and hypothyroidism as too little, plus thyroiditis. Salt iodization in deficient areas has raised iodine-induced hyperthyroidism, mostly in older people with long-standing nodular goitre. High-dose iodine and kelp supplements can exceed the 1,100 µg UL; seaweeds range from 16 to 2,984 µg per gram.",
+      "refs": [
+        "ods-i",
+        "lpi-i"
+      ]
+    },
+    "concentrators": {
+      "text": "Kelps are the strongest iodine accumulators among living things. They hold it as iodide, which scavenges reactive oxygen; under stress they release it, and at the shore it reacts with ozone to seed particles that help clouds form.",
+      "species": [
+        "kelp"
+      ],
+      "refs": [
+        "kupper-2008",
+        "ods-i"
+      ]
+    },
+    "deeper": [
+      {
+        "title": "A salt story",
+        "body": "Mountains such as the Himalayas and flood-prone river valleys of South and Southeast Asia are among the most iodine-poor places on earth; rain and floods carry iodine out of young soils. In India the whole population was once at risk. The fix was cheap: add iodine to salt. India's programme now reaches about 92% of people, a public health success built by government, salt makers, scientists and civil society. The job is not finished; the aim is sustained elimination, state by state.",
+        "refs": [
+          "ods-i",
+          "yadav-2018"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Linus Pauling Institute: Iodine",
+        "url": "https://lpi.oregonstate.edu/mic/minerals/iodine"
+      },
+      {
+        "label": "NIH ODS: Iodine fact sheet",
+        "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/"
+      }
+    ],
+    "refs": [
+      {
+        "id": "lpi-i",
+        "title": "Iodine",
+        "publisher": "Linus Pauling Institute Micronutrient Information Center, Oregon State University",
+        "year": 2024,
+        "url": "https://lpi.oregonstate.edu/mic/minerals/iodine",
+        "type": "fact-sheet",
+        "authors": "Linus Pauling Institute MIC",
+        "expertise": "Oregon State University Micronutrient Information Center, expert-reviewed 2024"
+      },
+      {
+        "id": "ods-i",
+        "title": "Iodine - Health Professional Fact Sheet",
+        "publisher": "NIH Office of Dietary Supplements",
+        "year": 2024,
+        "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+        "type": "fact-sheet",
+        "authors": "NIH ODS",
+        "expertise": "NIH Office of Dietary Supplements health professional fact sheet, updated 2024"
+      },
+      {
+        "id": "icmr-2020",
+        "title": "Short Report of Nutrient Requirements for Indians: Recommended Dietary Allowances and Estimated Average Requirements 2020",
+        "publisher": "ICMR-National Institute of Nutrition",
+        "year": 2020,
+        "url": "https://drklbcollege.ac.in/wp-content/uploads/2020/03/DOC-20220614-WA0002_-1.pdf",
+        "type": "guideline",
+        "authors": "ICMR-NIN Expert Group on Nutrient Requirement for Indians",
+        "expertise": "Official Indian RDA/EAR report, ICMR-NIN 2020 (college-hosted copy of the Short Report)"
+      },
+      {
+        "id": "yadav-2018",
+        "title": "National Iodine Deficiency Disorders Control Programme: Current status & future strategy",
+        "publisher": "Indian Journal of Medical Research",
+        "year": 2018,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30666977/",
+        "type": "review",
+        "authors": "Yadav K, Pandav CS",
+        "expertise": "Review by AIIMS and Iodine Global Network researchers in IJMR"
+      },
+      {
+        "id": "kupper-2008",
+        "title": "Iodide accumulation provides kelp with an inorganic antioxidant impacting atmospheric chemistry",
+        "publisher": "Proceedings of the National Academy of Sciences USA",
+        "year": 2008,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18458346/",
+        "type": "mechanism",
+        "authors": "Küpper FC, et al.",
+        "expertise": "PNAS mechanism study using X-ray absorption spectroscopy"
+      },
+      {
+        "id": "uniprot-nis",
+        "title": "Q92911 SC5A5_HUMAN Sodium/iodide cotransporter",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/Q92911/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-tpo",
+        "title": "P07202 PERT_HUMAN Thyroid peroxidase",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P07202/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-dio1",
+        "title": "P49895 IOD1_HUMAN Type I iodothyronine deiodinase",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P49895/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      }
+    ]
+  },
+  {
+    "id": "selenium",
+    "name": "Selenium",
+    "aka": [
+      "Se",
+      "selenocysteine",
+      "selenomethionine"
+    ],
+    "class": "trace-element",
+    "subclass": "essential trace element",
+    "status": "essential",
+    "element": {
+      "symbol": "Se",
+      "number": 34
+    },
+    "oneLiner": "Built into about 25 proteins as selenocysteine, it guards cells and activates thyroid hormone.",
+    "why": "Selenium enters proteins as selenocysteine, the working atom of glutathione peroxidases, thioredoxin reductases and the deiodinases that turn T4 into T3. How much reaches a plate depends on the soil. Chinese villages on selenium-poor ground got Keshan heart disease; a seleniferous pocket of Punjab shows the opposite, hair and nail loss.",
+    "reactions": [
+      {
+        "name": "Peroxide removal",
+        "enzyme": "Glutathione peroxidase 1 (GPX1)",
+        "role": "Selenocysteine at the active site uses glutathione to reduce hydrogen peroxide and lipid hydroperoxides",
+        "tissue": "Most cells",
+        "compartment": "Cytosol",
+        "cellState": "Oxidative stress",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-se",
+          "uniprot-gpx1"
+        ]
+      },
+      {
+        "name": "Thyroid hormone activation",
+        "enzyme": "Type I iodothyronine deiodinase (DIO1)",
+        "role": "Selenium enzyme that removes one iodine from T4 to make active T3",
+        "tissue": "Thyroid hormone target tissues",
+        "compartment": "Inside target cells",
+        "cellState": "Continuous; tuned to hormone demand",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-se",
+          "uniprot-dio1"
+        ]
+      },
+      {
+        "name": "Redox regulation",
+        "enzyme": "Thioredoxin reductases",
+        "role": "Selenoproteins that keep thioredoxin reduced, supporting redox signalling and DNA synthesis",
+        "tissue": "Most cells",
+        "compartment": "Cytosol and mitochondria",
+        "cellState": "Growth and oxidative stress",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-se",
+          "ods-se"
+        ]
+      }
+    ],
+    "bodySites": [
+      "thyroid",
+      "muscle",
+      "heart",
+      "joints"
+    ],
+    "requirement": {
+      "adult": "55 µg/day adults; 60 µg pregnancy; 70 µg lactation (US RDA, 2000)",
+      "india": "40 µg/day adults (ICMR-NIN 2020 adequate intake)",
+      "ul": "400 µg/day adults (US UL, 2000), set from hair and nail loss",
+      "labelDV": "55 µg (US FDA Daily Value)",
+      "turnover": "About 28-46% of stored selenium sits in skeletal muscle; urine is the main exit, with lungs and faeces at high intakes",
+      "refs": [
+        "ods-se",
+        "lpi-se",
+        "icmr-2020"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Brazil nuts",
+        "amount": "544 µg per 1 oz (6-8 nuts); 68-91 µg per nut, varying widely by origin",
+        "refs": [
+          "ods-se"
+        ]
+      },
+      {
+        "food": "Tuna, yellowfin, cooked",
+        "amount": "92 µg per 3 oz",
+        "refs": [
+          "ods-se"
+        ]
+      },
+      {
+        "food": "Sardines, canned in oil, with bone",
+        "amount": "45 µg per 3 oz",
+        "refs": [
+          "ods-se"
+        ]
+      },
+      {
+        "food": "Shrimp, cooked",
+        "amount": "42 µg per 3 oz",
+        "refs": [
+          "ods-se"
+        ]
+      },
+      {
+        "food": "Spaghetti, cooked",
+        "amount": "33 µg per cup",
+        "refs": [
+          "ods-se"
+        ]
+      },
+      {
+        "food": "Chicken, light meat, roasted",
+        "amount": "22 µg per 3 oz",
+        "refs": [
+          "ods-se"
+        ]
+      },
+      {
+        "food": "Cottage cheese, 1% fat",
+        "amount": "20 µg per cup",
+        "refs": [
+          "ods-se"
+        ]
+      }
+    ],
+    "conditional": [
+      {
+        "state": "Diets of crops from selenium-poor soils",
+        "effect": "Lowest intakes in the world occur in parts of China with mainly vegetarian diets and poor soils; low intakes also seen among vegans in some European countries",
+        "evidence": "strong",
+        "refs": [
+          "ods-se"
+        ]
+      },
+      {
+        "state": "Coexisting iodine deficiency",
+        "effect": "Selenium deficiency may worsen iodine deficiency and raise the risk of congenital hypothyroidism in infants",
+        "evidence": "moderate",
+        "refs": [
+          "ods-se"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "Keshan disease and Kashin-Beck disease",
+      "signs": "Keshan disease: a cardiomyopathy of women of childbearing age and young children. Kashin-Beck disease: an osteoarthropathy of the joints. Deficiency alone rarely causes illness; it seems to need a second stress.",
+      "global": "Keshan disease was identified in 1935 in low-selenium parts of China, where adults ate at most 10 µg/day; at least 20 µg/day protects. Selenium supplements cut its risk by 86% in a 2018 meta-analysis.",
+      "refs": [
+        "ods-se",
+        "lpi-se"
+      ]
+    },
+    "excess": {
+      "text": "Selenosis: garlic breath and a metallic taste first, then brittle, falling hair and nails, rash, nausea and nerve problems. In 2008, 201 people were poisoned by a liquid supplement carrying 200 times its labelled selenium. In the seleniferous villages of Punjab, a study of 680 adults linked higher selenium to hair and nail loss, garlic odour and overall selenosis.",
+      "refs": [
+        "ods-se",
+        "chawla-2020"
+      ]
+    },
+    "evolution": {
+      "text": "Selenium in food follows the rock beneath it. Brazil nuts from Mato Grosso held a median 2.07 mg/kg; from Amazonas, 68.15 mg/kg, because richer and less acidic soils let the trees take up more. New Zealand's low intakes rose once it imported high-selenium wheat.",
+      "refs": [
+        "silva-2017",
+        "ods-se"
+      ]
+    },
+    "concentrators": {
+      "text": "The Brazil nut tree draws selenium from Amazon soils into its protein-rich seeds. Total soil selenium raises the load; soil acidity lowers it. A single nut can supply from 11% to 288% of an adult man's daily need, depending on where it grew.",
+      "species": [
+        "brazil-nut"
+      ],
+      "refs": [
+        "silva-2017"
+      ]
+    },
+    "deeper": [
+      {
+        "title": "Supplements and cancer",
+        "body": "Early observational studies suggested people with more selenium got less cancer. A 2018 Cochrane review found lower cancer risk in cohorts with the highest selenium status, but rated the certainty very low because of confounding and poor exposure measures, and found no dose-response. Intervention trials in people who were already adequately nourished did not show that selenium supplements prevent cancer. For most eaters, a varied diet with pulses, grains, eggs, fish or meat meets the need; a daily Brazil nut habit can overshoot.",
+        "refs": [
+          "ods-se",
+          "lpi-se"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Linus Pauling Institute: Selenium",
+        "url": "https://lpi.oregonstate.edu/mic/minerals/selenium"
+      },
+      {
+        "label": "NIH ODS: Selenium fact sheet",
+        "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/"
+      }
+    ],
+    "refs": [
+      {
+        "id": "lpi-se",
+        "title": "Selenium",
+        "publisher": "Linus Pauling Institute Micronutrient Information Center, Oregon State University",
+        "year": 2024,
+        "url": "https://lpi.oregonstate.edu/mic/minerals/selenium",
+        "type": "fact-sheet",
+        "authors": "Linus Pauling Institute MIC",
+        "expertise": "Oregon State University Micronutrient Information Center, expert-reviewed 2024"
+      },
+      {
+        "id": "ods-se",
+        "title": "Selenium - Health Professional Fact Sheet",
+        "publisher": "NIH Office of Dietary Supplements",
+        "year": 2025,
+        "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
+        "type": "fact-sheet",
+        "authors": "NIH ODS",
+        "expertise": "NIH Office of Dietary Supplements health professional fact sheet, updated 2025"
+      },
+      {
+        "id": "icmr-2020",
+        "title": "Short Report of Nutrient Requirements for Indians: Recommended Dietary Allowances and Estimated Average Requirements 2020",
+        "publisher": "ICMR-National Institute of Nutrition",
+        "year": 2020,
+        "url": "https://drklbcollege.ac.in/wp-content/uploads/2020/03/DOC-20220614-WA0002_-1.pdf",
+        "type": "guideline",
+        "authors": "ICMR-NIN Expert Group on Nutrient Requirement for Indians",
+        "expertise": "Official Indian RDA/EAR report, ICMR-NIN 2020 (college-hosted copy of the Short Report)"
+      },
+      {
+        "id": "chawla-2020",
+        "title": "Exposure to a high selenium environment in Punjab, India: Biomarkers and health conditions",
+        "publisher": "Science of the Total Environment",
+        "year": 2020,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31862262/",
+        "type": "cohort",
+        "authors": "Chawla R, et al.",
+        "expertise": "Field study of 680 adults in seleniferous Punjab, CMC Ludhiana and Modena"
+      },
+      {
+        "id": "silva-2017",
+        "title": "Natural variation of selenium in Brazil nuts and soils from the Amazon region",
+        "publisher": "Chemosphere",
+        "year": 2017,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28923728/",
+        "type": "survey",
+        "authors": "Silva Junior EC, et al.",
+        "expertise": "Soil and nut survey across the Brazilian Amazon, Embrapa and Federal University of Lavras"
+      },
+      {
+        "id": "uniprot-gpx1",
+        "title": "P07203 GPX1_HUMAN Glutathione peroxidase 1",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P07203/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-dio1",
+        "title": "P49895 IOD1_HUMAN Type I iodothyronine deiodinase",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P49895/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      }
+    ]
+  },
+  {
+    "id": "molybdenum",
+    "name": "Molybdenum",
+    "aka": [
+      "Mo",
+      "molybdenum cofactor",
+      "Moco"
+    ],
+    "class": "trace-element",
+    "subclass": "essential trace element",
+    "status": "essential",
+    "element": {
+      "symbol": "Mo",
+      "number": 42
+    },
+    "oneLiner": "A metal carried on a pterin cofactor, needed by four enzymes that clear sulfite and purines.",
+    "why": "Molybdenum works only inside the molybdenum cofactor, which four human enzymes need: sulfite oxidase, xanthine oxidase, aldehyde oxidase and mARC. Sulfite oxidase matters most; babies born unable to make the cofactor suffer severe brain damage. Dietary deficiency has almost never been seen. Pulses such as lobia (black-eyed peas) are the richest source.",
+    "reactions": [
+      {
+        "name": "Sulfite to sulfate",
+        "enzyme": "Sulfite oxidase (SUOX)",
+        "role": "Oxidizes sulfite to sulfate, the last step in breaking down methionine and cysteine",
+        "tissue": "Tissues breaking down sulfur amino acids",
+        "compartment": "Mitochondria",
+        "cellState": "Continuous",
+        "frequency": "Every molecule of cysteine fully broken down passes through it",
+        "refs": [
+          "lpi-mo",
+          "uniprot-suox"
+        ]
+      },
+      {
+        "name": "Purine breakdown to uric acid",
+        "enzyme": "Xanthine oxidase (xanthine dehydrogenase/oxidase)",
+        "role": "Turns hypoxanthine into xanthine and xanthine into uric acid",
+        "tissue": "Purine-degrading tissues",
+        "compartment": "Cytosol",
+        "cellState": "Continuous; rises with nucleotide turnover",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-mo",
+          "uniprot-xdh"
+        ]
+      },
+      {
+        "name": "Drug and aldehyde oxidation",
+        "enzyme": "Aldehyde oxidase (AOX1)",
+        "role": "Hydroxylates aldehydes and ring compounds, helping clear drugs and toxins",
+        "tissue": "Drug-metabolizing tissues",
+        "compartment": "Cytosol",
+        "cellState": "When drugs or dietary heterocycles are present",
+        "frequency": "Intermittent",
+        "refs": [
+          "lpi-mo",
+          "uniprot-aox1"
+        ]
+      },
+      {
+        "name": "N-hydroxylated compound reduction",
+        "enzyme": "Mitochondrial amidoxime reducing component (mARC1)",
+        "role": "With cytochrome b5 and its reductase, reduces mutagenic N-hydroxylated bases and activates amidoxime prodrugs",
+        "tissue": "Many tissues",
+        "compartment": "Mitochondria",
+        "cellState": "Detoxification and prodrug activation",
+        "frequency": "Intermittent",
+        "refs": [
+          "lpi-mo",
+          "uniprot-marc1"
+        ]
+      }
+    ],
+    "bodySites": [
+      "liver",
+      "kidneys",
+      "adrenals",
+      "bones",
+      "brain"
+    ],
+    "requirement": {
+      "adult": "45 µg/day adults; 50 µg pregnancy and lactation (US RDA, 2001)",
+      "ul": "2,000 µg/day adults (US UL, 2001)",
+      "labelDV": "45 µg (US FDA Daily Value)",
+      "turnover": "Stored as molybdopterin in liver, kidney, adrenal glands and bone; the kidneys set levels and excrete the excess quickly",
+      "refs": [
+        "ods-mo",
+        "lpi-mo"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Black-eyed peas (lobia), boiled",
+        "amount": "288 µg per 1/2 cup",
+        "southAsian": true,
+        "refs": [
+          "ods-mo"
+        ]
+      },
+      {
+        "food": "Beef liver, pan fried",
+        "amount": "104 µg per 3 oz",
+        "refs": [
+          "ods-mo"
+        ]
+      },
+      {
+        "food": "Lima beans, boiled",
+        "amount": "104 µg per 1/2 cup",
+        "refs": [
+          "ods-mo"
+        ]
+      },
+      {
+        "food": "Yogurt, plain, low fat",
+        "amount": "26 µg per cup",
+        "refs": [
+          "ods-mo"
+        ]
+      },
+      {
+        "food": "Milk, 2%",
+        "amount": "22 µg per cup",
+        "refs": [
+          "ods-mo"
+        ]
+      },
+      {
+        "food": "Potato, baked with skin",
+        "amount": "16 µg per medium potato",
+        "refs": [
+          "ods-mo"
+        ]
+      },
+      {
+        "food": "White rice, long grain, cooked",
+        "amount": "13 µg per 1/2 cup",
+        "southAsian": true,
+        "refs": [
+          "ods-mo"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "Molybdenum cofactor deficiency (inherited); dietary deficiency almost never seen",
+      "signs": "Inherited: sulfite builds up, causing seizures and severe encephalopathy, often fatal within days of birth; type A can now be treated with cPMP. Acquired: one 1981 patient on molybdenum-free intravenous feeding developed rapid heart and breathing, headache, night blindness and coma, reversed by molybdenum.",
+      "global": "No dietary deficiency has been reported in healthy people; US intakes average 76 µg/day for women and 109 µg/day for men.",
+      "refs": [
+        "ods-mo",
+        "lpi-mo"
+      ]
+    },
+    "excess": {
+      "text": "Food rarely causes harm because the kidneys flush molybdenum out quickly. In a part of Armenia with molybdenum-rich soil, people eating 10-15 mg/day had aching joints, gout-like symptoms and high blood uric acid. Industrial mining and metalwork exposure can cause acute toxicity.",
+      "refs": [
+        "ods-mo"
+      ]
+    },
+    "evolution": {
+      "text": "Molybdenum is essential to virtually all life. Its enzymes drive steps in the global carbon, nitrogen and sulfur cycles. In nitrogen-fixing bacteria it sits in the iron-molybdenum cluster of nitrogenase, the enzyme that makes air nitrogen usable.",
+      "refs": [
+        "lpi-mo",
+        "uniprot-nifd"
+      ]
+    },
+    "concentrators": {
+      "text": "Pulses such as beans, lentils and peas are the richest sources; grains and nuts are good; animal foods, fruit and most vegetables are poor. How much a crop holds depends on molybdenum in its soil and irrigation water.",
+      "refs": [
+        "lpi-mo",
+        "ods-mo"
+      ]
+    },
+    "links": [
+      {
+        "label": "Linus Pauling Institute: Molybdenum",
+        "url": "https://lpi.oregonstate.edu/mic/minerals/molybdenum"
+      },
+      {
+        "label": "NIH ODS: Molybdenum fact sheet",
+        "url": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/"
+      }
+    ],
+    "refs": [
+      {
+        "id": "lpi-mo",
+        "title": "Molybdenum",
+        "publisher": "Linus Pauling Institute Micronutrient Information Center, Oregon State University",
+        "year": 2021,
+        "url": "https://lpi.oregonstate.edu/mic/minerals/molybdenum",
+        "type": "fact-sheet",
+        "authors": "Linus Pauling Institute MIC",
+        "expertise": "Oregon State University Micronutrient Information Center, expert-reviewed 2021"
+      },
+      {
+        "id": "ods-mo",
+        "title": "Molybdenum - Health Professional Fact Sheet",
+        "publisher": "NIH Office of Dietary Supplements",
+        "year": 2021,
+        "url": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/",
+        "type": "fact-sheet",
+        "authors": "NIH ODS",
+        "expertise": "NIH Office of Dietary Supplements health professional fact sheet, updated 2021"
+      },
+      {
+        "id": "uniprot-suox",
+        "title": "P51687 SUOX_HUMAN Sulfite oxidase, mitochondrial",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P51687/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-xdh",
+        "title": "P47989 XDH_HUMAN Xanthine dehydrogenase/oxidase",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P47989/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-aox1",
+        "title": "Q06278 AOXA_HUMAN Aldehyde oxidase",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/Q06278/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-marc1",
+        "title": "Q5VT66 MARC1_HUMAN Mitochondrial amidoxime-reducing component 1",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/Q5VT66/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-nifd",
+        "title": "P07328 NIFD_AZOVI Nitrogenase molybdenum-iron protein alpha chain (Azotobacter vinelandii)",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P07328/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      }
+    ]
+  },
+  {
+    "id": "chromium",
+    "name": "Chromium",
+    "aka": [
+      "trivalent chromium",
+      "Cr(III)",
+      "Cr"
+    ],
+    "class": "trace-element",
+    "subclass": "ultratrace element (essentiality disputed)",
+    "status": "candidate",
+    "element": {
+      "symbol": "Cr",
+      "number": 24
+    },
+    "oneLiner": "Once called essential for insulin action; Europe's food-safety panel now finds no requirement at all.",
+    "why": "Trivalent chromium was proposed to help insulin work, perhaps through a small peptide called chromodulin. The evidence has thinned. EFSA (2014) found no proof of essentiality and no benefit in healthy people, and set no intake value. The US still lists a 2001 Adequate Intake, and ICMR-NIN suggests 50 µg. We show both, and the doubt.",
+    "reactions": [
+      {
+        "name": "Proposed insulin potentiation",
+        "enzyme": "Chromodulin (low-molecular-weight chromium-binding substance), proposed",
+        "role": "Hypothesized to bind the activated insulin receptor and amplify its signal; shown to help carry chromium out toward the urine",
+        "tissue": "Insulin target tissues",
+        "compartment": "Not established",
+        "cellState": "After meals, when insulin rises (proposed)",
+        "frequency": "Not measured in humans",
+        "refs": [
+          "lpi-cr",
+          "ods-cr"
+        ]
+      },
+      {
+        "name": "Transport in blood",
+        "enzyme": "Transferrin",
+        "role": "Chromium competes for one of the iron-binding sites on this transport protein",
+        "tissue": "Blood plasma",
+        "compartment": "Extracellular fluid",
+        "cellState": "Always",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-cr"
+        ]
+      }
+    ],
+    "bodySites": [
+      "blood",
+      "kidneys"
+    ],
+    "requirement": {
+      "adult": "35 µg/day men, 25 µg/day women aged 19-50; 30 and 20 µg over 50 (US AI, 2001; no EAR could be set). EFSA (2014) set no reference value.",
+      "india": "50 µg/day adults (ICMR-NIN 2020 suggested intake)",
+      "ul": "None set (US FNB 2001 found no adverse effects from food or supplements; caution in kidney and liver disease)",
+      "labelDV": "35 µg (US FDA Daily Value)",
+      "turnover": "Healthy people absorb only about 0.15 µg/day from a balanced diet; excreted mainly in urine; no validated status test exists",
+      "refs": [
+        "ods-cr",
+        "lpi-cr",
+        "efsa-cr-2014",
+        "icmr-2020"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Grape juice",
+        "amount": "7.5 µg per cup",
+        "refs": [
+          "ods-cr"
+        ]
+      },
+      {
+        "food": "Whole-wheat English muffin",
+        "amount": "3.6 µg per muffin",
+        "refs": [
+          "ods-cr"
+        ]
+      },
+      {
+        "food": "Brewer's yeast",
+        "amount": "3.3 µg per tablespoon",
+        "refs": [
+          "ods-cr"
+        ]
+      },
+      {
+        "food": "Orange juice",
+        "amount": "2.2 µg per cup",
+        "refs": [
+          "ods-cr"
+        ]
+      },
+      {
+        "food": "Beef",
+        "amount": "2.0 µg per 3 oz",
+        "refs": [
+          "ods-cr"
+        ]
+      },
+      {
+        "food": "Apple with peel",
+        "amount": "1.4 µg per medium apple",
+        "refs": [
+          "ods-cr"
+        ]
+      },
+      {
+        "food": "Green beans",
+        "amount": "1.1 µg per 1/2 cup",
+        "refs": [
+          "ods-cr"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "No established deficiency",
+      "signs": "Three long-term intravenous-feeding patients (1970s-80s) had high blood sugar, weight loss and neuropathy that improved with chromium, but later review found the solutions were not properly analysed, so these cases do not prove deficiency.",
+      "global": "Never reported in healthy populations. Food values are unreliable because steel tools contaminate samples.",
+      "refs": [
+        "ods-cr",
+        "lpi-cr"
+      ]
+    },
+    "excess": {
+      "text": "No UL exists for dietary trivalent chromium. Hexavalent chromium is a different, toxic industrial by-product of stainless steel making, not a food form. Supplement trials used hundreds of micrograms a day; the US FDA calls any link between chromium picolinate and lower diabetes risk highly uncertain.",
+      "refs": [
+        "ods-cr"
+      ]
+    },
+    "deeper": [
+      {
+        "title": "Two agencies, two answers",
+        "body": "In 2001 the US Food and Nutrition Board treated chromium as essential because of its apparent effect on insulin, and set an AI from usual intakes. In 2014 the European Food Safety Authority looked again. Animal attempts to create deficiency gave inconsistent results; the parenteral-feeding cases could not show reversibility or a dose-response; and in the one study that tracked total intake, supplements did not change glucose in healthy people. EFSA set no requirement and no AI. The US has not re-reviewed chromium since. ICMR-NIN 2020 still suggests 50 µg a day.",
+        "refs": [
+          "efsa-cr-2014",
+          "lpi-cr",
+          "ods-cr",
+          "icmr-2020"
+        ]
+      },
+      {
+        "title": "Supplements and blood sugar",
+        "body": "Trials of chromium picolinate in diabetes, metabolic syndrome and PCOS give mixed results. A 24-week trial of 1,000 µg/day in 137 people with type 2 diabetes did not improve insulin sensitivity, fasting glucose or HbA1c. The American Diabetes Association (2015) found the evidence insufficient for routine use. In 1996 the US Federal Trade Commission ruled there was no scientific basis for chromium weight-loss claims.",
+        "refs": [
+          "ods-cr",
+          "lpi-cr"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Linus Pauling Institute: Chromium",
+        "url": "https://lpi.oregonstate.edu/mic/minerals/chromium"
+      },
+      {
+        "label": "NIH ODS: Chromium fact sheet",
+        "url": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/"
+      }
+    ],
+    "refs": [
+      {
+        "id": "lpi-cr",
+        "title": "Chromium",
+        "publisher": "Linus Pauling Institute Micronutrient Information Center, Oregon State University",
+        "year": 2024,
+        "url": "https://lpi.oregonstate.edu/mic/minerals/chromium",
+        "type": "fact-sheet",
+        "authors": "Linus Pauling Institute MIC",
+        "expertise": "Oregon State University Micronutrient Information Center, expert-reviewed 2024"
+      },
+      {
+        "id": "ods-cr",
+        "title": "Chromium - Health Professional Fact Sheet",
+        "publisher": "NIH Office of Dietary Supplements",
+        "year": 2022,
+        "url": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/",
+        "type": "fact-sheet",
+        "authors": "NIH ODS",
+        "expertise": "NIH Office of Dietary Supplements health professional fact sheet, updated 2022"
+      },
+      {
+        "id": "efsa-cr-2014",
+        "title": "Scientific Opinion on Dietary Reference Values for chromium",
+        "publisher": "EFSA Panel on Dietetic Products, Nutrition and Allergies (EFSA Journal 12(10):3845)",
+        "year": 2014,
+        "url": "https://doi.org/10.2903/j.efsa.2014.3845",
+        "type": "guideline",
+        "authors": "EFSA NDA Panel",
+        "expertise": "EFSA NDA Panel scientific opinion on dietary reference values"
+      },
+      {
+        "id": "icmr-2020",
+        "title": "Short Report of Nutrient Requirements for Indians: Recommended Dietary Allowances and Estimated Average Requirements 2020",
+        "publisher": "ICMR-National Institute of Nutrition",
+        "year": 2020,
+        "url": "https://drklbcollege.ac.in/wp-content/uploads/2020/03/DOC-20220614-WA0002_-1.pdf",
+        "type": "guideline",
+        "authors": "ICMR-NIN Expert Group on Nutrient Requirement for Indians",
+        "expertise": "Official Indian RDA/EAR report, ICMR-NIN 2020 (college-hosted copy of the Short Report)"
+      }
+    ]
+  },
+  {
+    "id": "fluoride",
+    "name": "Fluoride",
+    "aka": [
+      "fluorine",
+      "F-"
+    ],
+    "class": "trace-element",
+    "subclass": "beneficial trace element",
+    "status": "beneficial",
+    "element": {
+      "symbol": "F",
+      "number": 9
+    },
+    "oneLiner": "Not needed for life, but it hardens enamel against acid; too much mottles teeth and stiffens bones.",
+    "why": "Fluoride slips into the hydroxyapatite of teeth and bone, forming fluorapatite that resists acid. That is why fluoridated water cuts decay. Its only deficiency sign is more cavities, so it counts as beneficial, not essential. The margin is narrow: India runs a fluorosis programme in 163 districts across 19 states and union territories.",
+    "reactions": [
+      {
+        "name": "Fluorapatite formation",
+        "enzyme": "Hydroxyapatite crystal (mineral lattice, no enzyme)",
+        "role": "Fluoride replaces hydroxyl ions to form fluorapatite, or packs into the crystal to raise its density; this hardens enamel and steadies bone mineral",
+        "tissue": "Tooth enamel and bone",
+        "compartment": "Extracellular mineral matrix",
+        "cellState": "Greatest while teeth and bones are forming; young children retain up to 80% of absorbed fluoride",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-f",
+          "ods-f"
+        ]
+      },
+      {
+        "name": "Caries inhibition at the tooth surface",
+        "enzyme": "None; acts on enamel chemistry",
+        "role": "Slows the acid demineralization that oral bacteria cause when they ferment food",
+        "tissue": "Teeth",
+        "compartment": "Enamel surface",
+        "cellState": "After eating, when plaque acid rises",
+        "frequency": "Every meal and snack",
+        "refs": [
+          "ods-f"
+        ]
+      }
+    ],
+    "bodySites": [
+      "teeth",
+      "bones"
+    ],
+    "requirement": {
+      "adult": "4 mg/day men; 3 mg/day women, including pregnancy and lactation (US AI, 1997, set to cut caries without causing fluorosis)",
+      "ul": "10 mg/day adults (US UL)",
+      "turnover": "Adults hold about 2.6 g, roughly 95% in bones and teeth; about half of absorbed fluoride is retained and half leaves in urine",
+      "refs": [
+        "ods-f",
+        "lpi-f"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Black tea, brewed",
+        "amount": "0.07-1.5 mg per cup, depending on tea and source",
+        "southAsian": true,
+        "refs": [
+          "ods-f"
+        ]
+      },
+      {
+        "food": "Coffee, brewed",
+        "amount": "0.22 mg per cup",
+        "refs": [
+          "ods-f"
+        ]
+      },
+      {
+        "food": "Crab, canned",
+        "amount": "0.21 mg per 100 g",
+        "refs": [
+          "lpi-f"
+        ]
+      },
+      {
+        "food": "Shrimp, canned",
+        "amount": "0.17 mg per 3 oz",
+        "refs": [
+          "ods-f"
+        ]
+      },
+      {
+        "food": "Raisins",
+        "amount": "0.08 mg per 1/4 cup",
+        "refs": [
+          "ods-f"
+        ]
+      },
+      {
+        "food": "Potato, russet, baked",
+        "amount": "0.08 mg per medium potato",
+        "refs": [
+          "ods-f"
+        ]
+      },
+      {
+        "food": "Rice, cooked",
+        "amount": "0.04 mg per 1/2 cup",
+        "southAsian": true,
+        "refs": [
+          "ods-f"
+        ]
+      }
+    ],
+    "conditional": [
+      {
+        "state": "Heavy tea drinking",
+        "effect": "Rare skeletal fluorosis cases reported in people drinking very large volumes of tea",
+        "evidence": "moderate",
+        "refs": [
+          "lpi-f"
+        ]
+      },
+      {
+        "state": "Infants fed formula mixed with fluoridated water",
+        "effect": "Higher risk of mild dental fluorosis while teeth form",
+        "evidence": "moderate",
+        "refs": [
+          "lpi-f"
+        ]
+      },
+      {
+        "state": "Long-term voriconazole",
+        "effect": "The antifungal contains fluoride; months of use can raise blood fluoride",
+        "evidence": "moderate",
+        "refs": [
+          "ods-f"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "No deficiency disease; more tooth decay",
+      "signs": "Higher rates of dental caries at all ages.",
+      "global": "A 2015 Cochrane review (mostly pre-1975 studies) found children with fluoridated water had 35% fewer decayed, missing or filled baby teeth and 26% fewer permanent ones.",
+      "refs": [
+        "ods-f",
+        "lpi-f"
+      ]
+    },
+    "excess": {
+      "text": "Dental fluorosis ranges from faint white flecks to brown stains and pitting. Skeletal fluorosis brings joint pain and stiffness; the crippling form needs over 10 mg/day for at least 10 years. India's fluorosis programme covers 163 districts across 19 states and UTs; its desirable drinking-water limit is 1.0 mg/L. A 2024 US NTP review linked water above 1.5 mg/L to lower child IQ; a 2023 meta-analysis found no link at US fluoridation levels.",
+      "refs": [
+        "lpi-f",
+        "ods-f",
+        "nhm-nppcf"
+      ]
+    },
+    "concentrators": {
+      "text": "The tea plant pulls fluoride from soil and ships it to its leaves as fluoride and fluoride-aluminium complexes, locking it in cell walls and vacuoles. That tolerance lets tea hold far more fluoride than most plants, and some of it leaves the leaf in every cup.",
+      "species": [
+        "tea-plant"
+      ],
+      "refs": [
+        "peng-2021",
+        "lpi-f"
+      ]
+    },
+    "deeper": [
+      {
+        "title": "Beneficial, not essential",
+        "body": "A nutrient earns the word essential when going without it causes a disease that it alone cures. Fluoride fails that test: without it people still grow and live, only with more cavities. So the US set an Adequate Intake based on the amount that cuts caries most without mottling teeth, not a requirement. The same chemistry works in both directions. A little fluoride in enamel makes it harder; years of high-fluoride groundwater, common in parts of India, load bone until joints stiffen.",
+        "refs": [
+          "lpi-f",
+          "ods-f",
+          "nhm-nppcf"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Linus Pauling Institute: Fluoride",
+        "url": "https://lpi.oregonstate.edu/mic/minerals/fluoride"
+      },
+      {
+        "label": "NIH ODS: Fluoride fact sheet",
+        "url": "https://ods.od.nih.gov/factsheets/Fluoride-HealthProfessional/"
+      }
+    ],
+    "refs": [
+      {
+        "id": "lpi-f",
+        "title": "Fluoride",
+        "publisher": "Linus Pauling Institute Micronutrient Information Center, Oregon State University",
+        "year": 2021,
+        "url": "https://lpi.oregonstate.edu/mic/minerals/fluoride",
+        "type": "fact-sheet",
+        "authors": "Linus Pauling Institute MIC",
+        "expertise": "Oregon State University Micronutrient Information Center, expert-reviewed 2021"
+      },
+      {
+        "id": "ods-f",
+        "title": "Fluoride - Health Professional Fact Sheet",
+        "publisher": "NIH Office of Dietary Supplements",
+        "year": 2025,
+        "url": "https://ods.od.nih.gov/factsheets/Fluoride-HealthProfessional/",
+        "type": "fact-sheet",
+        "authors": "NIH ODS",
+        "expertise": "NIH Office of Dietary Supplements health professional fact sheet, updated 2025"
+      },
+      {
+        "id": "nhm-nppcf",
+        "title": "National Programme for Prevention & Control of Fluorosis (NPPCF)",
+        "publisher": "National Health Mission, Ministry of Health and Family Welfare, Government of India",
+        "year": 2025,
+        "url": "https://nhm.gov.in/index1.php?lang=1&level=3&sublinkid=1055&lid=611",
+        "type": "guideline",
+        "authors": "National Health Mission, MoHFW, Government of India",
+        "expertise": "Government of India national programme page"
+      },
+      {
+        "id": "peng-2021",
+        "title": "Fluoride absorption, transportation and tolerance mechanism in Camellia sinensis, and its bioavailability and health risk assessment: a systematic review",
+        "publisher": "Journal of the Science of Food and Agriculture",
+        "year": 2021,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32623727/",
+        "type": "review",
+        "authors": "Peng CY, et al.",
+        "expertise": "Systematic review from the State Key Laboratory of Tea Plant Biology, Anhui"
+      }
+    ]
+  },
+  {
+    "id": "cobalt",
+    "name": "Cobalt",
+    "aka": [
+      "Co",
+      "cobalamin cobalt"
+    ],
+    "class": "trace-element",
+    "subclass": "trace element (required only as vitamin B12)",
+    "status": "essential",
+    "element": {
+      "symbol": "Co",
+      "number": 27
+    },
+    "oneLiner": "Humans need cobalt only as the metal heart of vitamin B12, which only microbes can build.",
+    "why": "There is no requirement for free cobalt. The need is for vitamin B12, a corrin ring built around one cobalt atom. Only certain bacteria and archaea make it. In humans, B12 serves just two enzymes, methionine synthase and methylmalonyl-CoA mutase. Count cobalt as essential only in that packaged form.",
+    "reactions": [
+      {
+        "name": "Methionine regeneration",
+        "enzyme": "Methionine synthase (MTR), methylcobalamin-dependent",
+        "role": "Moves a methyl group from folate to homocysteine, making methionine and freeing folate for DNA synthesis",
+        "tissue": "All cells, especially dividing blood cells",
+        "compartment": "Cytosol",
+        "cellState": "Continuous; heavy in dividing cells",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-b12",
+          "uniprot-mtr"
+        ]
+      },
+      {
+        "name": "Methylmalonyl-CoA to succinyl-CoA",
+        "enzyme": "Methylmalonyl-CoA mutase (MMUT), adenosylcobalamin-dependent",
+        "role": "Feeds carbon from some fats and amino acids into the citric acid cycle",
+        "tissue": "Many tissues",
+        "compartment": "Mitochondrial matrix",
+        "cellState": "Continuous",
+        "frequency": "Continuous",
+        "refs": [
+          "lpi-b12",
+          "uniprot-mmut"
+        ]
+      }
+    ],
+    "bodySites": [
+      "blood",
+      "nerves",
+      "brain"
+    ],
+    "requirement": {
+      "adult": "No cobalt requirement; the need is met as vitamin B12, 2.4 µg/day adults (US RDA, 1998)",
+      "india": "Vitamin B12 2.2 µg/day adults (ICMR-NIN 2020 RDA)",
+      "turnover": "B12 stores can exceed 2,500 µg and turn over slowly, so deficiency takes years to appear",
+      "refs": [
+        "lpi-b12",
+        "icmr-2020"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Clams, steamed",
+        "amount": "84.1 µg vitamin B12 per 3 oz",
+        "refs": [
+          "lpi-b12"
+        ]
+      },
+      {
+        "food": "Mussels, steamed",
+        "amount": "20.4 µg vitamin B12 per 3 oz",
+        "refs": [
+          "lpi-b12"
+        ]
+      },
+      {
+        "food": "Mackerel, Atlantic, cooked",
+        "amount": "16.2 µg vitamin B12 per 3 oz",
+        "refs": [
+          "lpi-b12"
+        ]
+      },
+      {
+        "food": "Crab, Alaska king, steamed",
+        "amount": "9.8 µg vitamin B12 per 3 oz",
+        "refs": [
+          "lpi-b12"
+        ]
+      },
+      {
+        "food": "Nutritional yeast",
+        "amount": "8.8 µg vitamin B12 per tablespoon",
+        "refs": [
+          "lpi-b12"
+        ]
+      },
+      {
+        "food": "Beef, lean, grilled",
+        "amount": "7.0 µg vitamin B12 per 3 oz",
+        "refs": [
+          "lpi-b12"
+        ]
+      }
+    ],
+    "conditional": [
+      {
+        "state": "Vegetarian and vegan diets",
+        "effect": "Any vegetarian diet sharply raises B12 deficiency prevalence; vegans need fortified foods or supplements",
+        "evidence": "strong",
+        "refs": [
+          "lpi-b12"
+        ]
+      },
+      {
+        "state": "Older age with atrophic gastritis",
+        "effect": "Affects 10-30% of people over 60 and blocks absorption of food-bound B12",
+        "evidence": "strong",
+        "refs": [
+          "lpi-b12"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "Vitamin B12 deficiency (no separate cobalt deficiency is known in humans)",
+      "signs": "Raised homocysteine and methylmalonic acid; folate trapped in an unusable form, giving megaloblastic anaemia; nerve damage.",
+      "global": "Uncommon in healthy adults; more common in older people and in vegetarians of all ages.",
+      "refs": [
+        "lpi-b12"
+      ]
+    },
+    "evolution": {
+      "text": "Vitamin B12 is one of the most complex small molecules in nature, and only certain prokaryotes can build it. Microbes use it widely, as cofactor, light sensor and gene switch. Mammals kept just two jobs for it. Cobalt is seated in the corrin ring by dedicated microbial machinery.",
+      "refs": [
+        "osman-2021",
+        "martens-2002"
+      ]
+    },
+    "concentrators": {
+      "text": "Animals do not make B12; they gather it from microbes, in the gut or in the food chain, and store it. Filter-feeding shellfish such as clams and mussels carry the most per serving.",
+      "refs": [
+        "lpi-b12",
+        "martens-2002"
+      ]
+    },
+    "links": [
+      {
+        "label": "Linus Pauling Institute: Vitamin B12",
+        "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B12"
+      }
+    ],
+    "refs": [
+      {
+        "id": "lpi-b12",
+        "title": "Vitamin B12",
+        "publisher": "Linus Pauling Institute Micronutrient Information Center, Oregon State University",
+        "year": 2023,
+        "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-B12",
+        "type": "fact-sheet",
+        "authors": "Linus Pauling Institute MIC",
+        "expertise": "Oregon State University Micronutrient Information Center, expert-reviewed 2023"
+      },
+      {
+        "id": "icmr-2020",
+        "title": "Short Report of Nutrient Requirements for Indians: Recommended Dietary Allowances and Estimated Average Requirements 2020",
+        "publisher": "ICMR-National Institute of Nutrition",
+        "year": 2020,
+        "url": "https://drklbcollege.ac.in/wp-content/uploads/2020/03/DOC-20220614-WA0002_-1.pdf",
+        "type": "guideline",
+        "authors": "ICMR-NIN Expert Group on Nutrient Requirement for Indians",
+        "expertise": "Official Indian RDA/EAR report, ICMR-NIN 2020 (college-hosted copy of the Short Report)"
+      },
+      {
+        "id": "osman-2021",
+        "title": "The requirement for cobalt in vitamin B12: A paradigm for protein metalation",
+        "publisher": "Biochimica et Biophysica Acta - Molecular Cell Research",
+        "year": 2021,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33096143/",
+        "type": "review",
+        "authors": "Osman D, et al.",
+        "expertise": "Peer-reviewed review by B12 biosynthesis and metalation researchers"
+      },
+      {
+        "id": "martens-2002",
+        "title": "Microbial production of vitamin B12",
+        "publisher": "Applied Microbiology and Biotechnology",
+        "year": 2002,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11935176/",
+        "type": "review",
+        "authors": "Martens JH, et al.",
+        "expertise": "Peer-reviewed review of microbial B12 biosynthesis"
+      },
+      {
+        "id": "uniprot-mtr",
+        "title": "Q99707 METH_HUMAN Methionine synthase",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/Q99707/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      },
+      {
+        "id": "uniprot-mmut",
+        "title": "P22033 MUTA_HUMAN Methylmalonyl-CoA mutase, mitochondrial",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P22033/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      }
+    ]
+  },
+  {
+    "id": "boron",
+    "name": "Boron",
+    "aka": [
+      "B",
+      "borate",
+      "boric acid"
+    ],
+    "class": "trace-element",
+    "subclass": "ultratrace element",
+    "status": "candidate",
+    "element": {
+      "symbol": "B",
+      "number": 5
+    },
+    "oneLiner": "Plentiful in fruit, nuts and pulses, with hints of benefit to bone, but no proven human job.",
+    "why": "The US Food and Nutrition Board found no clear function and set no RDA or AI. Low-boron diets shifted calcium and magnesium losses and hormone levels in small human studies, and fish and frog embryos develop poorly without it. A UL of 20 mg/day guards against reproductive harm seen in rats. Diets supply about 1 mg a day.",
+    "bodySites": [
+      "bones"
+    ],
+    "requirement": {
+      "adult": "No RDA, AI or EAR (US FNB 2001); WHO estimates an acceptable safe range of 1-13 mg/day for adults",
+      "ul": "20 mg/day adults (US UL, 2001), from developmental effects in rats",
+      "turnover": "About 85-90% is absorbed; it does not build up in most tissues, though bone, nails and hair hold more; urine carries off the excess",
+      "refs": [
+        "ods-b",
+        "iom-2001-ch13"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Prune juice",
+        "amount": "1.43 mg per cup",
+        "refs": [
+          "ods-b"
+        ]
+      },
+      {
+        "food": "Avocado, raw",
+        "amount": "1.07 mg per 1/2 cup",
+        "refs": [
+          "ods-b"
+        ]
+      },
+      {
+        "food": "Raisins",
+        "amount": "0.95 mg per 1.5 oz",
+        "refs": [
+          "ods-b"
+        ]
+      },
+      {
+        "food": "Peach",
+        "amount": "0.80 mg per medium fruit",
+        "refs": [
+          "ods-b"
+        ]
+      },
+      {
+        "food": "Apple",
+        "amount": "0.66 mg per medium fruit",
+        "refs": [
+          "ods-b"
+        ]
+      },
+      {
+        "food": "Peanuts (moongphali), roasted",
+        "amount": "0.48 mg per 1 oz",
+        "southAsian": true,
+        "refs": [
+          "ods-b"
+        ]
+      }
+    ],
+    "conditional": [
+      {
+        "state": "Vegetarian diets",
+        "effect": "Intakes run higher because boron is plentiful in plant foods",
+        "evidence": "moderate",
+        "refs": [
+          "ods-b",
+          "iom-2001-ch13"
+        ]
+      },
+      {
+        "state": "Bodybuilding supplements",
+        "effect": "Can add 1.5-20 mg/day and may push total intake past the UL",
+        "evidence": "moderate",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "No established human deficiency",
+      "signs": "Limited data: reduced mental alertness; in postmenopausal women on about 0.25 mg per 2,000 kcal, more calcium and magnesium lost in urine and lower serum estrogen.",
+      "global": "Median US intakes are 0.87-1.35 mg/day in adults.",
+      "refs": [
+        "ods-b",
+        "iom-2001-ch13"
+      ]
+    },
+    "excess": {
+      "text": "No harm has been shown from boron in food or water. Swallowing boric acid or borax from cleaning products and pesticides causes nausea, vomiting, diarrhoea, rash, convulsions and vascular collapse; reported accidental doses ranged from 18 to 9,713 mg, mostly in children under six.",
+      "refs": [
+        "ods-b"
+      ]
+    },
+    "evolution": {
+      "text": "Boron follows the weather. Heavy rain leaches it from soil, so Brazil, Japan and most of the United States are boron-poor; arid regions such as California and parts of Turkey, Argentina, Chile, Russia, China and Peru hold more, and their crops follow.",
+      "refs": [
+        "ods-b"
+      ]
+    },
+    "deeper": [
+      {
+        "title": "Hints, not proof",
+        "body": "Small trials gave people with osteoarthritis 6 mg/day boron as calcium fructoborate for two weeks and saw lower inflammatory markers. Animal studies tie boron deficiency to weak bone and delayed growth plates. Observational studies link higher intakes to less prostate, lung and cervical cancer. None of this adds up to a requirement: no human deficiency disease has been pinned down, and no dose-response has been shown. Boron stays a candidate.",
+        "refs": [
+          "ods-b",
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "NIH ODS: Boron fact sheet",
+        "url": "https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/"
+      },
+      {
+        "label": "IOM 2001 DRI report, chapter 13 (arsenic, boron, nickel, silicon, vanadium)",
+        "url": "https://nap.nationalacademies.org/read/10026/chapter/15"
+      }
+    ],
+    "refs": [
+      {
+        "id": "ods-b",
+        "title": "Boron - Health Professional Fact Sheet",
+        "publisher": "NIH Office of Dietary Supplements",
+        "year": 2022,
+        "url": "https://ods.od.nih.gov/factsheets/Boron-HealthProfessional/",
+        "type": "fact-sheet",
+        "authors": "NIH ODS",
+        "expertise": "NIH Office of Dietary Supplements health professional fact sheet, updated 2022"
+      },
+      {
+        "id": "iom-2001-ch13",
+        "title": "Arsenic, Boron, Nickel, Silicon, and Vanadium. In: Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc",
+        "publisher": "Institute of Medicine, National Academies Press",
+        "year": 2001,
+        "url": "https://nap.nationalacademies.org/read/10026/chapter/15",
+        "type": "guideline",
+        "authors": "Institute of Medicine, Food and Nutrition Board",
+        "expertise": "US/Canada Dietary Reference Intakes report, National Academies 2001"
+      }
+    ]
+  },
+  {
+    "id": "silicon",
+    "name": "Silicon",
+    "aka": [
+      "Si",
+      "silicic acid",
+      "silica"
+    ],
+    "class": "trace-element",
+    "subclass": "ultratrace element",
+    "status": "candidate",
+    "element": {
+      "symbol": "Si",
+      "number": 14
+    },
+    "oneLiner": "Abundant in grains and beer, linked to bone and collagen in animals, never shown required by humans.",
+    "why": "Chicks and rats short of silicon grow misshapen skulls and weak bone, and silicon seems to support prolyl hydroxylase, an enzyme of collagen building. In humans no function has been found, so no RDA, AI or UL exists. Plant foods carry most of it, refining strips it out, and beer, coffee and water supply over half.",
+    "reactions": [
+      {
+        "name": "Collagen formation (animal evidence)",
+        "enzyme": "Prolyl hydroxylase",
+        "role": "Silicon appears to contribute to this enzyme's activity during collagen formation",
+        "tissue": "Bone and connective tissue",
+        "compartment": "Endoplasmic reticulum",
+        "cellState": "Growth and bone formation, shown in chicks and rats",
+        "frequency": "Not measured in humans",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "bodySites": [
+      "bones",
+      "skin"
+    ],
+    "requirement": {
+      "adult": "No EAR, RDA or AI (US FNB 2001); US mean intakes 40 mg/day men and 19 mg/day women",
+      "ul": "None set; data insufficient (US FNB 2001)",
+      "turnover": "Up to half of ingested silicon leaves in urine; blood carries it as free silicic acid; aorta, trachea, bone, tendon and skin hold most of it",
+      "refs": [
+        "iom-2001-ch13"
+      ]
+    },
+    "deficiency": {
+      "name": "No human deficiency described",
+      "signs": "In chicks: skull and long-bone abnormalities. In rats: lower bone hydroxyproline and alkaline and acid phosphatases.",
+      "global": "Not documented in humans.",
+      "refs": [
+        "iom-2001-ch13"
+      ]
+    },
+    "concentrators": {
+      "text": "Rice is a typical silicon-accumulating plant. A root transporter from the aquaporin family, Lsi1, pulls silicon in; switch it down and uptake falls. Silicon keeps rice stems upright and raises resistance to pests, disease and stress.",
+      "species": [
+        "rice"
+      ],
+      "refs": [
+        "ma-2006"
+      ]
+    },
+    "deeper": [
+      {
+        "title": "Where the silicon goes",
+        "body": "In the US Total Diet Study, beverages including beer, coffee and water gave 55% of silicon intake, grains 14% and vegetables 8%. Refining grain removes much of it. Silicate anticaking and antifoaming additives raise the silicon in processed food, but little of that form is absorbed. People with kidney failure carry about twice the serum silicon of healthy controls, because urine is the main exit.",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "IOM 2001 DRI report, chapter 13 (arsenic, boron, nickel, silicon, vanadium)",
+        "url": "https://nap.nationalacademies.org/read/10026/chapter/15"
+      }
+    ],
+    "refs": [
+      {
+        "id": "iom-2001-ch13",
+        "title": "Arsenic, Boron, Nickel, Silicon, and Vanadium. In: Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc",
+        "publisher": "Institute of Medicine, National Academies Press",
+        "year": 2001,
+        "url": "https://nap.nationalacademies.org/read/10026/chapter/15",
+        "type": "guideline",
+        "authors": "Institute of Medicine, Food and Nutrition Board",
+        "expertise": "US/Canada Dietary Reference Intakes report, National Academies 2001"
+      },
+      {
+        "id": "ma-2006",
+        "title": "A silicon transporter in rice",
+        "publisher": "Nature",
+        "year": 2006,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16572174/",
+        "type": "mechanism",
+        "authors": "Ma JF, et al.",
+        "expertise": "Nature paper identifying the rice silicon transporter Lsi1"
+      }
+    ]
+  },
+  {
+    "id": "nickel",
+    "name": "Nickel",
+    "aka": [
+      "Ni"
+    ],
+    "class": "trace-element",
+    "subclass": "ultratrace element",
+    "status": "candidate",
+    "element": {
+      "symbol": "Ni",
+      "number": 28
+    },
+    "oneLiner": "Essential for many microbes and for rats, but no human role has ever been shown.",
+    "why": "Nickel is the metal in urease, which the stomach bacterium Helicobacter pylori needs to live in acid. Rats deprived of nickel grow poorly and show low haemoglobin. In humans no biochemical function is known, so no RDA or AI exists. A UL of 1 mg/day for soluble nickel salts guards against toxicity.",
+    "reactions": [
+      {
+        "name": "Urea hydrolysis in stomach bacteria",
+        "enzyme": "Urease (Helicobacter pylori)",
+        "role": "Two nickel ions per subunit at the active site split urea; the bacterium relies on this enzyme to live in the acid stomach",
+        "tissue": "Helicobacter pylori on the human stomach lining",
+        "compartment": "Bacterial cell",
+        "cellState": "During colonization of the stomach",
+        "frequency": "Continuous while infection lasts",
+        "refs": [
+          "uniprot-hp-ureb",
+          "ge-2013"
+        ]
+      }
+    ],
+    "bodySites": [
+      "stomach",
+      "thyroid",
+      "adrenals",
+      "skin"
+    ],
+    "requirement": {
+      "adult": "No EAR, RDA or AI (US FNB 2001); usual US adult intake 74-100 µg/day from food",
+      "ul": "1.0 mg/day soluble nickel salts, adults (US UL, 2001), from reduced weight gain in rats",
+      "turnover": "Usually under 10% of dietary nickel is absorbed; most leaves in faeces, absorbed nickel in urine; thyroid and adrenals hold the highest tissue levels",
+      "refs": [
+        "iom-2001-ch13"
+      ]
+    },
+    "foods": [
+      {
+        "food": "Nuts (US Total Diet Study group average)",
+        "amount": "128 µg per 100 g",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      },
+      {
+        "food": "Legumes (US Total Diet Study group average)",
+        "amount": "55 µg per 100 g",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      },
+      {
+        "food": "Chocolate products",
+        "amount": "Some exceed 100 µg per 100 g",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "conditional": [
+      {
+        "state": "Nickel allergy from skin contact, or kidney disease",
+        "effect": "Distinctly susceptible to excess nickel; may not be protected by the UL",
+        "evidence": "moderate",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      },
+      {
+        "state": "Cooking acidic food in stainless steel",
+        "effect": "Can raise the nickel content of the food",
+        "evidence": "weak",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "No human deficiency described",
+      "signs": "In rats: retarded growth, low haemoglobin, impaired glucose metabolism.",
+      "global": "Not documented in humans; no studies of its nutritional importance in people exist.",
+      "refs": [
+        "iom-2001-ch13"
+      ]
+    },
+    "excess": {
+      "text": "Ordinary diets cause no known harm. The UL applies to soluble nickel salts and is set from rat studies, divided by a large safety factor. People already sensitized to nickel through skin contact are the group most likely to react.",
+      "refs": [
+        "iom-2001-ch13"
+      ]
+    },
+    "concentrators": {
+      "text": "Helicobacter pylori walks a tightrope: it imports nickel, stores it in dedicated proteins and delivers it to urease through a chain of chaperones, while keeping free nickel low enough to avoid poisoning itself.",
+      "species": [
+        "helicobacter-pylori"
+      ],
+      "refs": [
+        "ge-2013"
+      ]
+    },
+    "links": [
+      {
+        "label": "IOM 2001 DRI report, chapter 13 (arsenic, boron, nickel, silicon, vanadium)",
+        "url": "https://nap.nationalacademies.org/read/10026/chapter/15"
+      }
+    ],
+    "refs": [
+      {
+        "id": "iom-2001-ch13",
+        "title": "Arsenic, Boron, Nickel, Silicon, and Vanadium. In: Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc",
+        "publisher": "Institute of Medicine, National Academies Press",
+        "year": 2001,
+        "url": "https://nap.nationalacademies.org/read/10026/chapter/15",
+        "type": "guideline",
+        "authors": "Institute of Medicine, Food and Nutrition Board",
+        "expertise": "US/Canada Dietary Reference Intakes report, National Academies 2001"
+      },
+      {
+        "id": "ge-2013",
+        "title": "Nickel trafficking system responsible for urease maturation in Helicobacter pylori",
+        "publisher": "World Journal of Gastroenterology",
+        "year": 2013,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24363511/",
+        "type": "review",
+        "authors": "Ge RG, et al.",
+        "expertise": "Peer-reviewed review of Helicobacter pylori nickel trafficking"
+      },
+      {
+        "id": "uniprot-hp-ureb",
+        "title": "P69996 URE1_HELPY Urease subunit beta (Helicobacter pylori)",
+        "publisher": "UniProt",
+        "year": 2026,
+        "url": "https://www.uniprot.org/uniprotkb/P69996/entry",
+        "type": "database",
+        "authors": "UniProt Consortium",
+        "expertise": "Curated UniProtKB protein entry with cofactor annotation"
+      }
+    ]
+  },
+  {
+    "id": "vanadium",
+    "name": "Vanadium",
+    "aka": [
+      "V",
+      "vanadyl",
+      "vanadate"
+    ],
+    "class": "trace-element",
+    "subclass": "ultratrace element",
+    "status": "candidate",
+    "element": {
+      "symbol": "V",
+      "number": 23
+    },
+    "oneLiner": "Mimics insulin in lab animals at large doses; no human function, no requirement, a firm upper limit.",
+    "why": "In rats vanadium lowers blood glucose and blocks various phosphatases and ATPases; deprived goats miscarry more and make less milk. No function has been found in humans, so no RDA or AI exists. Diabetes trials used about 100 times usual intake. A UL of 1.8 mg/day rests on kidney lesions in rats.",
+    "reactions": [
+      {
+        "name": "Enzyme inhibition (pharmacological)",
+        "enzyme": "Phosphatases, ATPases and phosphoryl-transfer enzymes",
+        "role": "Vanadium inhibits these enzymes and mimics insulin in laboratory animals; not a known physiological role in humans",
+        "tissue": "Laboratory animal tissues",
+        "compartment": "Cell membranes and cytosol",
+        "cellState": "High-dose exposure",
+        "frequency": "Not a routine physiological event",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "bodySites": [
+      "kidneys",
+      "blood"
+    ],
+    "requirement": {
+      "adult": "No EAR, RDA or AI (US FNB 2001); usual adult intake 6-18 µg/day",
+      "ul": "1.8 mg/day adults (US UL, 2001), from kidney lesions in rats; applies to food, water and supplements together",
+      "turnover": "Under 5% of ingested vanadium is absorbed; absorbed vanadate becomes vanadyl and binds transferrin and ferritin",
+      "refs": [
+        "iom-2001-ch13"
+      ]
+    },
+    "conditional": [
+      {
+        "state": "Weight-training supplements",
+        "effect": "Up to 60 mg/day vanadyl sulfate (18.6 mg vanadium), about ten times the UL",
+        "evidence": "moderate",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "deficiency": {
+      "name": "No human deficiency described",
+      "signs": "In goats: more abortions and lower milk yield. In rats: altered thyroid peroxidase response to iodine.",
+      "global": "Not documented in humans.",
+      "refs": [
+        "iom-2001-ch13"
+      ]
+    },
+    "excess": {
+      "text": "Food has never been shown to cause harm. Supplement users have reported green tongue, fatigue, lethargy and focal neurological lesions, though not consistently or in a dose-related way. Most serious toxicity comes from breathing industrial vanadium pentoxide, which is not a food form.",
+      "refs": [
+        "iom-2001-ch13"
+      ]
+    },
+    "deeper": [
+      {
+        "title": "Where it hides",
+        "body": "Mushrooms, shellfish, black pepper, parsley and dill seed are the richest foods, and processed foods carry more than fresh ones. Beer and wine may add some. Even so, adults eat only 6-18 µg a day, and under 5% of it is absorbed. The large doses once tried in diabetes, 100-125 mg of vanadium salts a day, cut insulin needs in type 1 diabetes but sit far above anything a diet provides.",
+        "refs": [
+          "iom-2001-ch13"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "IOM 2001 DRI report, chapter 13 (arsenic, boron, nickel, silicon, vanadium)",
+        "url": "https://nap.nationalacademies.org/read/10026/chapter/15"
+      }
+    ],
+    "refs": [
+      {
+        "id": "iom-2001-ch13",
+        "title": "Arsenic, Boron, Nickel, Silicon, and Vanadium. In: Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc",
+        "publisher": "Institute of Medicine, National Academies Press",
+        "year": 2001,
+        "url": "https://nap.nationalacademies.org/read/10026/chapter/15",
+        "type": "guideline",
+        "authors": "Institute of Medicine, Food and Nutrition Board",
+        "expertise": "US/Canada Dietary Reference Intakes report, National Academies 2001"
+      }
+    ]
+  }
+]

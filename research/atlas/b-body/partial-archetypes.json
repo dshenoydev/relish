@@ -1,0 +1,687 @@
+{
+  "archetypes": [
+    {
+      "id": "endurance-athlete",
+      "name": "The endurance athlete",
+      "portrait": "Mile thirty. The shoes strike the road nine hundred times a kilometre, and each strike crushes a few red cells in the soles of the feet. Salt dries in white tide-lines on the cap. This runner is not eating for a race. She is replacing what the race quietly carries off.",
+      "wiki": "Marathon",
+      "needs": [
+        {
+          "nutrient": "iron",
+          "direction": "higher-loss",
+          "why": "Iron leaves through sweat, through red cells crushed by repeated foot strikes (foot-strike hemolysis), and through gut bleeding linked to painkillers. Exercise also raises hepcidin, which cuts iron absorption for hours afterward. People training hard may need 30–70% more iron than sedentary people (US estimate). About 15–35% of female athlete cohorts are iron deficient.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-exercise",
+            "sim-2019"
+          ]
+        },
+        {
+          "nutrient": "sodium",
+          "direction": "higher-loss",
+          "why": "Sweat carries sodium out at roughly 10–70 mmol/L across the whole body, and local sweat ranges about 10–90 mmol/L between athletes. The spread is wide, so two runners in the same race can lose very different amounts of salt. Heat acclimation lowers sweat sodium.",
+          "evidence": "strong",
+          "refs": [
+            "baker-2017"
+          ]
+        },
+        {
+          "nutrient": "water",
+          "direction": "higher-loss",
+          "why": "Whole-body sweat rates in athletes typically run 0.5–2.0 L per hour, and about 2% of athletes exceed 3 L per hour in extreme heat or effort. Sessions longer than an hour, or in heat or altitude, call for replacing fluid and electrolytes.",
+          "evidence": "strong",
+          "refs": [
+            "baker-2017",
+            "ods-exercise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength-athlete",
+      "name": "The strength athlete",
+      "portrait": "The bar bends slightly at the top of the lift. Inside the thigh, torn fibres are already signalling for repair, and the repair crew runs on amino acids. Over months the fibres thicken. The question is how much protein that rebuilding actually uses, and where the curve flattens.",
+      "wiki": "Powerlifting",
+      "needs": [
+        {
+          "nutrient": "leucine",
+          "direction": "higher-need",
+          "why": "A meta-analysis of 49 trials (1,863 adults) found extra protein during resistance training added strength and lean mass, but gains in fat-free mass plateaued beyond about 1.6 g protein/kg/day. Leucine arrives with that protein; the trials tested total protein, not leucine alone. US sports guidance gives 1.2–2.0 g/kg/day for athletes.",
+          "evidence": "moderate",
+          "refs": [
+            "morton-2018",
+            "ods-exercise"
+          ]
+        },
+        {
+          "nutrient": "creatine",
+          "direction": "higher-need",
+          "why": "Creatine is made in the body and eaten in small amounts, mostly in meat and fish, so no one needs it in the dietary sense. Extra creatine improves repeated short bursts such as sprinting and lifting. Vegetarians carry less creatine in muscle and may respond more to supplements than meat eaters.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-exercise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knowledge-worker",
+      "name": "The thinker",
+      "portrait": "A desk, a deadline, a cold cup of tea. The brain is two percent of the weight in the chair and burns about a fifth of the oxygen. It feels as though hard thinking must burn more. Measured, it barely does. The thinker's plate looks much like anyone's.",
+      "wiki": "The Thinker",
+      "needs": [
+        {
+          "nutrient": "thiamin",
+          "direction": "no-change",
+          "why": "Thiamin runs enzymes of glucose metabolism, and the adult brain uses about 20% of resting oxygen and calories. But attempts to measure whole-brain metabolism during intense mental work have not found a change; local shifts are usually 5% or less. No evidence says thinkers need more than the adult RDA (1.2 mg/day men, 1.1 mg/day women, US).",
+          "evidence": "weak",
+          "refs": [
+            "raichle-2002",
+            "ods-thiamin"
+          ]
+        },
+        {
+          "nutrient": "tyrosine",
+          "direction": "no-change",
+          "why": "Tyrosine is the raw material for dopamine and noradrenaline. A 2015 review found supplemental tyrosine may help performance in short, stressful or cognitively demanding bouts, but only when those transmitters are temporarily depleted. That is a situational effect in small studies, not evidence of a higher everyday requirement.",
+          "evidence": "weak",
+          "refs": [
+            "jongkees-2015"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pregnant-lactating",
+      "name": "The pregnant or breastfeeding mother",
+      "portrait": "Two heartbeats share one bloodstream. By the third trimester the baby's brain is gathering fat from the mother's blood faster than at any other time. Then, after birth, the supply line moves outward to milk. For about eighteen months, one body is building another.",
+      "wiki": "Pregnancy",
+      "needs": [
+        {
+          "nutrient": "folate",
+          "direction": "higher-need",
+          "why": "The US RDA rises from 400 to 600 µg DFE/day in pregnancy and 500 in lactation. Because the neural tube closes early, often before a pregnancy is known, anyone who could become pregnant is advised to take 400 µg/day folic acid from supplements or fortified food on top of food folate.",
+          "evidence": "strong",
+          "refs": [
+            "ods-folate"
+          ]
+        },
+        {
+          "nutrient": "iron",
+          "direction": "higher-need",
+          "why": "The US RDA jumps from 18 to 27 mg/day in pregnancy to build extra blood and the baby's stores, and drops to 9–10 mg/day in lactation. In India, a pooled analysis of 270 studies found iron deficiency most common in pregnant women, at about 61%.",
+          "evidence": "strong",
+          "refs": [
+            "ods-iron",
+            "venkatesh-2021"
+          ]
+        },
+        {
+          "nutrient": "iodine",
+          "direction": "higher-need",
+          "why": "The thyroid of mother and baby both run on iodine. The US RDA rises from 150 µg/day to 220 µg/day in pregnancy and 290 µg/day in lactation. Adequacy is judged by median urinary iodine of 150–249 µg/L in pregnant women.",
+          "evidence": "strong",
+          "refs": [
+            "ods-iodine"
+          ]
+        },
+        {
+          "nutrient": "choline",
+          "direction": "higher-need",
+          "why": "The US Adequate Intake is 450 mg/day in pregnancy and 550 mg/day in lactation, against 425 mg/day for other adult women. About 90–95% of pregnant women in the US eat less than the AI, and prenatal supplements typically contain little or none.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-choline"
+          ]
+        },
+        {
+          "nutrient": "omega-3-dha",
+          "direction": "higher-need",
+          "why": "DHA piles up in the fetal brain and retina fastest in the third trimester. EFSA advises an extra 100–200 mg/day DHA in pregnancy on top of the 250 mg/day EPA+DHA for all adults. The US sets no DHA intake; vegetarian and vegan mothers are advised to ask about algal EPA/DHA.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-omega3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "older-adult",
+      "name": "The older adult",
+      "portrait": "Grandmother still walks to the temple every morning. But her stomach makes less acid than it did at forty, her skin makes less vitamin D in the same sun, and her muscles answer a meal of protein more slowly. The plate can stay the same size. What is on it matters more.",
+      "wiki": "Old age",
+      "needs": [
+        {
+          "nutrient": "vitamin-b12",
+          "direction": "lower-absorption",
+          "why": "Atrophic gastritis cuts stomach acid and intrinsic factor, so B12 bound in food is poorly released and absorbed. It affects about 2% of people overall but 8–9% of adults aged 65 and over. Depending on the cutoff, 3–43% of community-dwelling older adults are B12 deficient. Free B12 in fortified foods or supplements is absorbed normally.",
+          "evidence": "strong",
+          "refs": [
+            "ods-b12"
+          ]
+        },
+        {
+          "nutrient": "leucine",
+          "direction": "higher-need",
+          "why": "Ageing muscle responds less to each meal of protein. The PROT-AGE group recommends at least 1.0–1.2 g protein/kg/day for adults over 65, 1.2 g/kg or more for active people, and 1.2–1.5 g/kg for most with acute or chronic illness, except those with severe kidney disease. Leucine-rich protein comes with that total.",
+          "evidence": "moderate",
+          "refs": [
+            "bauer-2013"
+          ]
+        },
+        {
+          "nutrient": "vitamin-d",
+          "direction": "higher-need",
+          "why": "Skin makes less vitamin D with age, and older adults spend more time indoors. The US RDA rises from 15 µg (600 IU)/day to 20 µg (800 IU)/day after age 70.",
+          "evidence": "strong",
+          "refs": [
+            "ods-vitd"
+          ]
+        },
+        {
+          "nutrient": "calcium",
+          "direction": "higher-need",
+          "why": "Falling estrogen after menopause reduces calcium absorption and speeds bone loss, about 1% of bone mineral density a year. The US RDA rises to 1,200 mg/day for women from age 51 and men from age 71.",
+          "evidence": "strong",
+          "refs": [
+            "ods-calcium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vegan-indian-vegetarian",
+      "name": "The Indian vegetarian or vegan",
+      "portrait": "A steel thali: dal, rice, two rotis, sabzi, a spoon of pickle. Many generations have eaten this way without meat. The plate is rich in legumes and grains. It is thinner in the few things that animals concentrate, and the grains hold some of their minerals tightly.",
+      "wiki": "Thali",
+      "needs": [
+        {
+          "nutrient": "vitamin-b12",
+          "direction": "higher-need",
+          "why": "Natural B12 comes only from animal foods, so vegans and vegetarians face higher deficiency risk. In Pune, 47% of 204 adults had total B12 below 150 pmol/L, and about 75% had metabolic signs of deficiency, only partly explained by vegetarian diet. Fortified foods or supplements lower the risk. ICMR-NIN 2020 RDA: 2.2 µg/day.",
+          "evidence": "strong",
+          "refs": [
+            "ods-b12",
+            "refsum-2001",
+            "icmr-2020"
+          ]
+        },
+        {
+          "nutrient": "iron",
+          "direction": "lower-absorption",
+          "why": "Non-heme iron from plants is absorbed at about 5–12% from vegetarian diets versus 14–18% from mixed diets, so US guidance sets vegetarian needs at 1.8 times the RDA. Phytate in grains and beans lowers uptake; vitamin C raises it. ICMR-NIN 2020 RDA for adult Indian women is 29 mg/day.",
+          "evidence": "strong",
+          "refs": [
+            "ods-iron",
+            "icmr-2020"
+          ]
+        },
+        {
+          "nutrient": "zinc",
+          "direction": "lower-absorption",
+          "why": "Phytates in legumes and whole grains bind zinc; absorption ranges from about 5% to over 50% depending on phytate load. Vegetarians usually have lower zinc intake and serum zinc. Soaking beans, grains and seeds, and eating fermented foods, can improve uptake. ICMR-NIN 2020 RDA: 17 mg/day men, 13 mg/day women.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-zinc",
+            "icmr-2020"
+          ]
+        },
+        {
+          "nutrient": "omega-3-dha",
+          "direction": "higher-need",
+          "why": "Plant foods supply ALA, not DHA. The liver converts ALA to EPA and then DHA at reported rates below 15%, so eating DHA directly, from fish or algal oil, is the only practical way to raise its levels. Vegetarian and vegan diets without algal oil supply almost none.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-omega3"
+          ]
+        },
+        {
+          "nutrient": "iodine",
+          "direction": "higher-need",
+          "why": "Seafood, eggs and dairy are among the best iodine sources. Vegans and others who eat little or none of these may fall short. ICMR-NIN 2020 RDA is 150 µg/day for adults.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-iodine",
+            "icmr-2020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy-drinker",
+      "name": "The heavy drinker",
+      "portrait": "Ethanol is a calorie with nothing attached. It fills the stomach and leaves the plate half-eaten. Then it works on the gut wall, the liver and the kidneys, turning away some vitamins at the door and flushing minerals out the back. The damage is quiet until it is not.",
+      "wiki": "Alcoholic beverage",
+      "needs": [
+        {
+          "nutrient": "thiamin",
+          "direction": "lower-absorption",
+          "why": "Up to 80% of people with chronic alcoholism develop thiamin deficiency: ethanol reduces thiamin absorption, liver storage and activation, and diets are often poor. Wernicke-Korsakoff syndrome, the brain disorder that follows, is about 8–10 times more common in chronic alcoholism than in the general population.",
+          "evidence": "strong",
+          "refs": [
+            "ods-thiamin"
+          ]
+        },
+        {
+          "nutrient": "folate",
+          "direction": "higher-loss",
+          "why": "Alcohol interferes with folate absorption and uptake by the liver, speeds its breakdown and raises its loss in urine. People with alcohol use disorder also tend to eat diets low in folate.",
+          "evidence": "strong",
+          "refs": [
+            "ods-folate"
+          ]
+        },
+        {
+          "nutrient": "magnesium",
+          "direction": "higher-loss",
+          "why": "Magnesium deficiency is common in chronic alcoholism. Poor intake, vomiting and diarrhea, pancreatitis, kidney losses in urine, phosphate and vitamin D depletion, ketoacidosis and liver-driven hormonal changes all lower magnesium status.",
+          "evidence": "strong",
+          "refs": [
+            "ods-magnesium"
+          ]
+        },
+        {
+          "nutrient": "zinc",
+          "direction": "higher-loss",
+          "why": "Low zinc status appears in 30–50% of people with alcohol use disorder. Ethanol lowers zinc absorption from the gut and raises zinc excretion in urine, and a narrow diet adds to the shortfall.",
+          "evidence": "strong",
+          "refs": [
+            "ods-zinc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "high-altitude",
+      "name": "The high-altitude dweller or trainee",
+      "portrait": "At 2,400 metres each breath holds fewer oxygen molecules. The kidneys notice within hours and signal the marrow to make more red cells. Every new red cell needs iron. The air is also thin and dry, and each breath carries water away as a faint plume.",
+      "wiki": "Ladakh",
+      "needs": [
+        {
+          "nutrient": "iron",
+          "direction": "higher-need",
+          "why": "Hypoxia suppresses hepcidin and drives red-cell production, which raises iron demand. A review of altitude training at about 1,600–2,400 m flags increased iron requirements as a main nutrition risk; athletes in studies gained most red-cell mass with supervised iron supplements of about 100–200 mg elemental iron daily. Test status first.",
+          "evidence": "moderate",
+          "refs": [
+            "stellingwerff-2019",
+            "sim-2019"
+          ]
+        },
+        {
+          "nutrient": "water",
+          "direction": "higher-loss",
+          "why": "Breathing dry air faster loses more water, and early altitude exposure brings diuresis and a shrinking plasma volume. Together these can raise water needs substantially, though exact figures at moderate altitude are understudied. Watching urine and daily body mass is the practical check.",
+          "evidence": "moderate",
+          "refs": [
+            "stellingwerff-2019"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hot-climate-heavy-sweater",
+      "name": "The heavy sweater in a hot climate",
+      "portrait": "May in Nagpur, a construction site, forty-five degrees in the shade that nobody has. The shirt goes dark in a spreading map. Sweat is mostly water, but it tastes of salt for a reason. Over a long day, what it carries out adds up.",
+      "wiki": "Perspiration",
+      "needs": [
+        {
+          "nutrient": "water",
+          "direction": "higher-loss",
+          "why": "Whole-body sweat rates typically run 0.5–2.0 L per hour in active people and can exceed 3 L per hour under extreme heat or effort. Body mass change across a work bout is the simplest way to estimate it.",
+          "evidence": "strong",
+          "refs": [
+            "baker-2017"
+          ]
+        },
+        {
+          "nutrient": "sodium",
+          "direction": "higher-loss",
+          "why": "Sweat sodium ranges widely, about 10–90 mmol/L in local sweat and about 10–70 mmol/L across the whole body, so some people lose several times more salt than others. Heat acclimation lowers sweat sodium over days to weeks.",
+          "evidence": "strong",
+          "refs": [
+            "baker-2017"
+          ]
+        },
+        {
+          "nutrient": "potassium",
+          "direction": "higher-loss",
+          "why": "Sweat carries potassium too, but at only about 2–8 mmol/L, close to blood levels and fairly steady regardless of sweat rate. The loss is real but small next to sodium.",
+          "evidence": "moderate",
+          "refs": [
+            "baker-2017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office-worker-low-sun",
+      "name": "The indoor or night-shift worker",
+      "portrait": "Mumbai has sunlight to spare. Yet the office worker leaves at eight and returns at nine, lit by screens. The night nurse does it in reverse, sleeping behind drawn curtains while the sun is up. Sunshine outside the window does nothing for skin behind glass. A sunny country can still run short of the sunshine vitamin.",
+      "wiki": "Office",
+      "needs": [
+        {
+          "nutrient": "vitamin-d",
+          "direction": "higher-need",
+          "why": "Indoor workers averaged 40.6 nmol/L 25(OH)D versus 66.7 in outdoor workers; shift workers averaged 33.8. Below 50 nmol/L: 80% of shift workers, 78% of indoor workers, 48% of outdoor workers (71-study review). In India, pooled deficiency is about 61%, with high heterogeneity. The need is unchanged; sunlight supply shrinks.",
+          "evidence": "moderate",
+          "refs": [
+            "sowah-2017",
+            "venkatesh-2021",
+            "ods-vitd"
+          ]
+        },
+        {
+          "nutrient": "calcium",
+          "direction": "no-change",
+          "why": "The calcium requirement does not change indoors, but vitamin D is what lets the gut absorb calcium. Low vitamin D reduces calcium absorption and contributes to osteoporosis, so the two shortfalls travel together. Adult US RDA stays 1,000 mg/day; ICMR-NIN 2020 RDA is also 1,000 mg/day.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-vitd",
+            "ods-calcium",
+            "icmr-2020"
+          ]
+        },
+        {
+          "nutrient": "fiber",
+          "direction": "no-change",
+          "why": "No study shows shift work raises the requirement for any nutrient other than the vitamin D shortfall. What changes is the pattern: reviews find skipped meals, night snacking, fewer core foods and more discretionary foods, and about 264 kJ/day more energy in rotating shift workers. The risk is a thinner diet, not a different need.",
+          "evidence": "weak",
+          "refs": [
+            "clark-2023",
+            "souza-2019"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teen-growth-spurt",
+      "name": "The teenager in a growth spurt",
+      "portrait": "Trousers that fit in June are short by December. In these few years the skeleton lays down bone faster than it ever will again, and blood volume climbs to match a larger frame. For girls, monthly periods begin. Growth is expensive, and it is billed in minerals.",
+      "wiki": "Adolescence",
+      "needs": [
+        {
+          "nutrient": "iron",
+          "direction": "higher-need",
+          "why": "The US RDA for ages 14–18 is 15 mg/day for girls, above the 11 mg/day for boys, because menstruation adds blood loss to growth. Teenage girls are named among groups at risk of insufficient iron intake.",
+          "evidence": "strong",
+          "refs": [
+            "ods-iron",
+            "ods-exercise"
+          ]
+        },
+        {
+          "nutrient": "calcium",
+          "direction": "higher-need",
+          "why": "For ages 9–18 the US RDA is 1,300 mg/day, the highest of any life stage, set from intakes linked to bone accumulation and positive calcium balance. Adults need 1,000 mg/day.",
+          "evidence": "strong",
+          "refs": [
+            "ods-calcium"
+          ]
+        },
+        {
+          "nutrient": "zinc",
+          "direction": "higher-need",
+          "why": "Zinc supports growth, and deficiency impairs it in children. The US RDA for ages 14–18 is 11 mg/day for boys and 9 mg/day for girls, compared with 8 mg/day for ages 9–13 and for adult women.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-zinc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metformin-or-ppi",
+      "name": "The person on metformin or acid-reducers",
+      "portrait": "Two small pills, one for blood sugar, one for heartburn, taken for years without a second thought. Both do their jobs. Both also change the gut, one at the stomach's acid tap and one further down. Over years, the effects on a few nutrients add up quietly.",
+      "wiki": "Proton-pump inhibitor",
+      "needs": [
+        {
+          "nutrient": "vitamin-b12",
+          "direction": "lower-absorption",
+          "why": "Metformin, first-line treatment for diabetes and prediabetes, might reduce B12 absorption and can significantly lower serum B12. Proton pump inhibitors and H2 blockers slow acid release, so less B12 is freed from food. Prolonged use of either is a listed cause of deficiency.",
+          "evidence": "strong",
+          "refs": [
+            "ods-b12"
+          ]
+        },
+        {
+          "nutrient": "magnesium",
+          "direction": "higher-loss",
+          "why": "Prolonged PPI use, typically more than a year, can cause low blood magnesium. In cases reviewed by the US FDA, supplements failed to correct it in 25%, and the PPI had to be stopped. FDA advises checking magnesium before and during long-term PPI treatment.",
+          "evidence": "strong",
+          "refs": [
+            "ods-magnesium"
+          ]
+        },
+        {
+          "nutrient": "iron",
+          "direction": "lower-absorption",
+          "why": "Stomach acid helps absorb non-heme iron, so PPIs can reduce it. Up to 10 years of PPI use was not linked to iron deficiency in people with normal stores, but people already iron deficient may respond less well to iron supplements while on PPIs.",
+          "evidence": "moderate",
+          "refs": [
+            "ods-iron"
+          ]
+        }
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "id": "ods-iron",
+      "title": "Iron — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-exercise",
+      "title": "Dietary Supplements for Exercise and Athletic Performance — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2024,
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-b12",
+      "title": "Vitamin B12 — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-zinc",
+      "title": "Zinc — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2026,
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-vitd",
+      "title": "Vitamin D — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-magnesium",
+      "title": "Magnesium — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2026,
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-thiamin",
+      "title": "Thiamin — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2023,
+      "url": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-folate",
+      "title": "Folate — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2022,
+      "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-iodine",
+      "title": "Iodine — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2024,
+      "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-choline",
+      "title": "Choline — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2022,
+      "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-calcium",
+      "title": "Calcium — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2026,
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "ods-omega3",
+      "title": "Omega-3 Fatty Acids — Fact Sheet for Health Professionals",
+      "publisher": "NIH Office of Dietary Supplements",
+      "year": 2025,
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "type": "fact-sheet"
+    },
+    {
+      "id": "icmr-2020",
+      "title": "A Brief Note on Nutrient Requirements for Indians, the Recommended Dietary Allowances (RDA) and the Estimated Average Requirements (EAR), ICMR-NIN 2020",
+      "publisher": "ICMR-National Institute of Nutrition, Hyderabad",
+      "year": 2020,
+      "url": "https://www.nin.res.in/rdabook/brief_note.pdf",
+      "type": "guideline"
+    },
+    {
+      "id": "morton-2018",
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults (Morton et al., Br J Sports Med 52:376–384)",
+      "publisher": "British Journal of Sports Medicine",
+      "year": 2018,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+      "type": "meta-analysis"
+    },
+    {
+      "id": "raichle-2002",
+      "title": "Appraising the brain's energy budget (Raichle and Gusnard, PNAS 99:10237–10239)",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "year": 2002,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC124895/",
+      "type": "review"
+    },
+    {
+      "id": "jongkees-2015",
+      "title": "Effect of tyrosine supplementation on clinical and healthy populations under stress or cognitive demands: a review (Jongkees et al., J Psychiatr Res 70:50–57)",
+      "publisher": "Journal of Psychiatric Research",
+      "year": 2015,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26424423/",
+      "type": "review"
+    },
+    {
+      "id": "baker-2017",
+      "title": "Sweating rate and sweat sodium concentration in athletes: a review of methodology and intra/interindividual variability (Baker, Sports Med 47 Suppl 1:111–128)",
+      "publisher": "Sports Medicine",
+      "year": 2017,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5371639/",
+      "type": "review"
+    },
+    {
+      "id": "sim-2019",
+      "title": "Iron considerations for the athlete: a narrative review (Sim et al., Eur J Appl Physiol 119:1463–1478)",
+      "publisher": "European Journal of Applied Physiology",
+      "year": 2019,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31055680/",
+      "type": "review"
+    },
+    {
+      "id": "stellingwerff-2019",
+      "title": "Nutrition and altitude: strategies to enhance adaptation, improve performance and maintain health: a narrative review (Stellingwerff et al., Sports Med 49 Suppl 2:169–184)",
+      "publisher": "Sports Medicine",
+      "year": 2019,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6901429/",
+      "type": "review"
+    },
+    {
+      "id": "bauer-2013",
+      "title": "Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group (Bauer et al., J Am Med Dir Assoc 14:542–559)",
+      "publisher": "Journal of the American Medical Directors Association",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23867520/",
+      "type": "guideline"
+    },
+    {
+      "id": "sowah-2017",
+      "title": "Vitamin D levels and deficiency with different occupations: a systematic review (Sowah et al., BMC Public Health 17:519)",
+      "publisher": "BMC Public Health",
+      "year": 2017,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28637448/",
+      "type": "review"
+    },
+    {
+      "id": "venkatesh-2021",
+      "title": "Micronutrient's deficiency in India: a systematic review and meta-analysis (Venkatesh et al., J Nutr Sci 10:e110)",
+      "publisher": "Journal of Nutritional Science",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8727714/",
+      "type": "meta-analysis"
+    },
+    {
+      "id": "refsum-2001",
+      "title": "Hyperhomocysteinemia and elevated methylmalonic acid indicate a high prevalence of cobalamin deficiency in Asian Indians (Refsum et al., Am J Clin Nutr 74:233–241)",
+      "publisher": "American Journal of Clinical Nutrition",
+      "year": 2001,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11470726/",
+      "type": "survey"
+    },
+    {
+      "id": "clark-2023",
+      "title": "Dietary patterns under the influence of rotational shift work schedules: a systematic review and meta-analysis (Clark et al., Adv Nutr)",
+      "publisher": "Advances in Nutrition",
+      "year": 2023,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36805319/",
+      "type": "meta-analysis"
+    },
+    {
+      "id": "souza-2019",
+      "title": "The effect of shift work on eating habits: a systematic review (Souza et al., Scand J Work Environ Health 45:7–21)",
+      "publisher": "Scandinavian Journal of Work, Environment and Health",
+      "year": 2019,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30088659/",
+      "type": "review"
+    }
+  ],
+  "log": [
+    "ODS fact sheets return HTTP 403 to WebFetch; fetched with curl and a browser user agent (Iron 2025, B12 2025, Zinc 2026, Vitamin D 2025, Magnesium 2026, Thiamin 2023, Folate 2022, Iodine 2024, Choline 2022, Calcium 2026, Omega-3 2025, Exercise 2024). Every number above was matched to page text.",
+    "Iron fact sheet (2025) no longer has an athletes section; athlete iron losses (sweat, foot-strike hemolysis, GI bleeding, hepcidin) and the 30–70% extra-iron figure come from the ODS Exercise and Athletic Performance sheet instead.",
+    "Requested '10–30% of over-50s have atrophic gastritis' is NOT in the current ODS B12 sheet; it now says 8–9% of adults 65+ (2% overall) and 3–43% of older adults B12 deficient. Used the current figures.",
+    "Requested 'zinc phytate factor 1.5 / 50% more for vegetarians' is NOT in the current ODS zinc sheet (2026 revision); used its wording instead (absorption 5% to >50% by phytate load; lower intake and serum zinc in vegetarians). Rejected the 1.5 factor as unverified in a fetched source.",
+    "FDA 2011 PPI-magnesium safety communication: fda.gov URLs (ucm245011 and the slug URL) return 404; the >1 year and 25% facts are cited via the ODS magnesium sheet, which cites the FDA review.",
+    "Morton 2018 (PMID 28698222) abstract fetched: 49 RCTs, 1,863 participants, FFM plateau beyond 1.62 g/kg/day; erratum 2020 noted, not a retraction.",
+    "Raichle and Gusnard 2002 (PMC124895) fetched: brain ~2% body weight, ~20% of oxygen and calories; whole-brain metabolism unchanged in intense mental activity; local task changes usually 5% or less.",
+    "Tyrosine: used Jongkees 2015 review (PMID 26424423). Rejected Jongkees 2017 Cortex (PMID 28384480) because PubMed tags it as a Retracted Publication.",
+    "Drake 2013 J Clin Sleep Med (PMID 24235903, 400 mg caffeine 6 h before bed disrupts sleep) fetched but not used: caffeine is not in the allowed nutrient list. Available to the queen for site text.",
+    "India: Venkatesh 2021 pooled 270 studies (vitamin D deficiency ~61%, B12 ~53%, iron ~54%, iron 61% in pregnant women; high heterogeneity). Refsum 2001 Pune (n=204): 47% B12 <150 pmol/L, ~75% metabolic deficiency, only partly explained by vegetarian diet.",
+    "ICMR-NIN 2020 brief note (nin.res.in PDF) fetched: adult RDAs used (iron women 29 mg, zinc 17/13 mg, B12 2.2 µg, iodine 150 µg, calcium 1,000 mg). It has no pregnancy or adolescent micronutrient rows, so pregnancy and teen numbers are US DRI only; ICMR pregnancy figures remain unverified.",
+    "Shift work: no source found showing a changed requirement beyond vitamin D; Sowah 2017, Clark 2023 and Souza 2019 describe exposure and eating-pattern changes. Written as no-change with weak evidence.",
+    "Wikipedia titles checked via the MediaWiki API; 'Sweat' redirects to 'Perspiration' and 'Alcoholic drink' to 'Alcoholic beverage', so the target titles are used.",
+    "Merged metformin and PPI into one archetype to keep 12.",
+    "Merged shift-worker into office-worker-low-sun (now 'The indoor or night-shift worker') to hold the count at 12; kept id office-worker-low-sun."
+  ]
+}

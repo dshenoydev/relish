@@ -63,6 +63,13 @@ When educator mode is on for the current person:
   Diya's workspace (HANDOFF §4), after which the data-source IDs in `.dev.vars.example` and
   `research/ONE-PAGER.md` must be updated and the placeholders deleted.
 - `npm run build` must pass before any push. `npm run newsletter` is the send CLI.
+- **Nutrient Atlas** (branch `feat/nutrient-atlas`): lazy route `/atlas` → `src/atlas/AtlasPage.jsx`.
+  Data is JSON in `src/atlas/data/`, merged by filename prefix in `src/atlas/data.js`
+  (`nutrients-`, `species-`, `geo-`, `body-`, `behavior-`, `frontier-`, `experiments-`). Contract:
+  `research/atlas/PROTOCOL.md`. Before shipping data: `node scripts/atlas/fetch-images.mjs`,
+  `node scripts/atlas/validate.mjs --net` (must report 0 errors). Vercel project
+  `relish-nutrient-atlas` (Amit's personal scope `mittfaces-projects`); `vercel.json` redirects `/`
+  to `/atlas` on Vercel only. To embed in Relish later, just link to `/atlas` on Cloudflare.
 
 ## Hard rules
 - **Never fabricate a citation, a statistic, a testimonial, or a credential.** LLMs invent
@@ -97,6 +104,16 @@ When educator mode is on for the current person:
   the Write tool for long markdown. `cd` inside a Bash call changes the persistent working
   directory for later calls, so use absolute paths. `npm install` with npm 11 rewrites
   `package-lock.json` with `"peer": true` noise; use `npm ci` or revert the lockfile.
+- **Never embed regexes or backslash escapes in shell-quoted Python/Node one-liners.** On this box,
+  `\r` and `\n` inside heredoc/`-e` strings became literal CR/LF characters in the written file and
+  broke the script three times in a row. Use the Edit/Write tools for any code containing
+  backslashes.
+- **The Chrome browser tool cannot reach this machine's localhost.** Check visuals on a Vercel or
+  Cloudflare preview instead. Vercel per-deployment URLs are behind Vercel login; the project's
+  production alias (`<project>.vercel.app`) is public. Screenshots can time out when other apps
+  (Zed, Devin) saturate the CPU; retry after a real scroll gesture.
+- **CSS scoping:** a base rule like `.atlas button { font: inherit }` outranks `.chip`. Put base
+  element rules inside `:where(...)` so component classes win.
 - **Large tool outputs get persisted to a file instead of shown.** Extract sections with
   `awk '/^## Heading/{p=1} /^## Next/{p=0} p'` rather than cat-ing whole READMEs.
 - **Notion API (2025-09-03+).** Create pages under `data_source_id`, query at

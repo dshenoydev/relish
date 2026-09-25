@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import "./atlas.css";
 import "./atlas-part2.css";
+import "./planner/planner.css";
+import PlanBuilder from "./planner/PlanBuilder";
 import { counts, nutrients, CLASS_LABEL, nutrientClasses } from "./data";
 import { Plate, CredibilitySummary } from "./ui";
 import { RelishLogo } from "../logo";
@@ -14,20 +16,21 @@ const CONTENTS = [
   ["index", "I", "The index of nutrients"],
   ["questions", "II", "Questions people actually ask"],
   ["gametime", "III", "Gametime decisions"],
-  ["hunger", "IV", "Hidden hunger"],
-  ["world", "V", "The world, and why"],
-  ["india", "VI", "The India lens"],
-  ["living", "VII", "Living things"],
-  ["experiments", "VIII", "Thought experiments"],
-  ["civilizations", "IX", "Civilizations"],
-  ["body", "X", "The body and the lives we lead"],
-  ["cells", "XI", "The cell atlas"],
-  ["chemistry", "XII", "The chemistry"],
-  ["cases", "XIII", "When illness changes the arithmetic"],
-  ["mind", "XIV", "The mind at the table"],
-  ["labels", "XV", "The label and the shelf"],
-  ["frontier", "XVI", "The next protein"],
-  ["method", "XVII", "Method and sources"],
+  ["plan", "IV", "Build your plan"],
+  ["hunger", "V", "Hidden hunger"],
+  ["world", "VI", "The world, and why"],
+  ["india", "VII", "The India lens"],
+  ["living", "VIII", "Living things"],
+  ["experiments", "IX", "Thought experiments"],
+  ["civilizations", "X", "Civilizations"],
+  ["body", "XI", "The body and the lives we lead"],
+  ["cells", "XII", "The cell atlas"],
+  ["chemistry", "XIII", "The chemistry"],
+  ["cases", "XIV", "When illness changes the arithmetic"],
+  ["mind", "XV", "The mind at the table"],
+  ["labels", "XVI", "The label and the shelf"],
+  ["frontier", "XVII", "The next protein"],
+  ["method", "XVIII", "Method and sources"],
 ];
 
 function scrollTo(id) {
@@ -131,72 +134,77 @@ export default function AtlasPage({ embedded = false }) {
           <FieldQuestions group="gametime" onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="IV" id="hunger" kicker="The deficiency you cannot see" title="Hidden hunger"
+        <Plate n="IV" id="plan" kicker="Prototypes you can stack" title="Build your plan"
+          dek="Stack the lives you lead, the weightlifter and the thinker, the night-shift runner, turn the knobs, and the month rebuilds itself: eight cooking sessions, twenty-four dishes, portions sized to you.">
+          <PlanBuilder />
+        </Plate>
+
+        <Plate n="V" id="hunger" kicker="The deficiency you cannot see" title="Hidden hunger"
           dek="A person can eat enough calories and still starve of something smaller. These are the numbers at the scale of the planet.">
           <HiddenHunger />
         </Plate>
 
-        <Plate n="V" id="world" kicker="Geology, climate, ocean, season" title="The world, and why"
+        <Plate n="VI" id="world" kicker="Geology, climate, ocean, season" title="The world, and why"
           dek="Nutrients are not scattered evenly. Young mountains lose their iodine to the rain, cold seas grow the oils, and the sun's angle decides who makes vitamin D in January.">
           <WorldMap nutrient={mapNutrient} setNutrient={setMapNutrient} onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="VI" id="india" kicker="Where most of our readers begin" title="The India lens"
+        <Plate n="VII" id="india" kicker="Where most of our readers begin" title="The India lens"
           dek="A subcontinent of monsoon soils, vegetarian traditions and old adaptations. What the surveys measure, what the land gives, and what ancestry changes.">
           <IndiaLens onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="VII" id="living" kicker="Bacteria to whales" title="Living things"
+        <Plate n="VIII" id="living" kicker="Bacteria to whales" title="Living things"
           dek="Almost nothing we eat made its own nutrients for our sake. Each one is a solution to some older problem: cold water, bright sun, a missing gene.">
           <LivingThings onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="VIII" id="experiments" kicker="Move one creature, change one thing" title="Thought experiments"
+        <Plate n="IX" id="experiments" kicker="Move one creature, change one thing" title="Thought experiments"
           dek="Some of these have been run, by accident or by design. Others are reasoned from what we know. Each is labelled.">
           <ThoughtExperiments />
         </Plate>
 
-        <Plate n="IX" id="civilizations" kicker="Diets that shaped peoples" title="Civilizations"
+        <Plate n="X" id="civilizations" kicker="Diets that shaped peoples" title="Civilizations"
           dek="Societies cut off from a nutrient, societies that gave one up on purpose, and societies that learned the hard way what their food was missing.">
           <Civilizations onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="X" id="body" kicker="The lives we choose decide what we burn" title="The body and the lives we lead"
+        <Plate n="XI" id="body" kicker="The lives we choose decide what we burn" title="The body and the lives we lead"
           dek="Where each nutrient ends up, and how a runner, a new mother, a night-shift nurse or a vegetarian grandmother draws down different stores.">
           <BodyMap focusNutrient={bodyNutrient} setFocusNutrient={setBodyNutrient} focusSite={bodySite} onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="XI" id="cells" kicker="Organ, tissue, cell, organelle" title="The cell atlas"
+        <Plate n="XII" id="cells" kicker="Organ, tissue, cell, organelle" title="The cell atlas"
           dek="Most of what a nutrient does, it does inside a particular kind of cell. Zoom from the organ to the cell, see what runs inside it, and watch what happens when a supply runs out.">
           <CellAtlas focus={cellFocus} onOpenNutrient={openNutrient} onPathway={showPathway} />
         </Plate>
 
-        <Plate n="XII" id="chemistry" kicker="The reactions, side by side" title="The chemistry"
+        <Plate n="XIII" id="chemistry" kicker="The reactions, side by side" title="The chemistry"
           dek="The pathways that keep a body running, step by step, with the vitamin or mineral each step cannot do without. Put any two side by side.">
           <Chemistry focus={pathFocus} onOpenNutrient={openNutrient} onCell={showCell} />
         </Plate>
 
-        <Plate n="XIII" id="cases" kicker="Infection, inheritance, treatment" title="When illness changes the arithmetic"
+        <Plate n="XIV" id="cases" kicker="Infection, inheritance, treatment" title="When illness changes the arithmetic"
           dek="A disease can raise a need, block an absorption, or turn a nutrient into a hazard. These case files show how, and where only a clinician should decide.">
           <Cases onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="XIV" id="mind" kicker="Psychology of eating" title="The mind at the table"
+        <Plate n="XV" id="mind" kicker="Psychology of eating" title="The mind at the table"
           dek="Knowing where a nutrient lives is half of it. The other half is why people with the food in reach still do not eat it, and what reliably changes that.">
           <MindAtTable onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="XV" id="labels" kicker="A side study" title="The label and the shelf"
+        <Plate n="XVI" id="labels" kicker="A side study" title="The label and the shelf"
           dek="What a nutrition label promises, how it was measured, how far it may drift, and how much of the vitamin survives the journey from field to pan.">
           <LabelsAndShelf />
         </Plate>
 
-        <Plate n="XVI" id="frontier" kicker="Twenty years ago it was protein" title="The next protein"
+        <Plate n="XVII" id="frontier" kicker="Twenty years ago it was protein" title="The next protein"
           dek="Candidates for the next nutrient everyone talks about, graded without enthusiasm. Most will not make it. One or two might.">
           <NextProtein onOpenNutrient={openNutrient} />
         </Plate>
 
-        <Plate n="XVII" id="method" kicker="How this atlas was made" title="Method and sources">
+        <Plate n="XVIII" id="method" kicker="How this atlas was made" title="Method and sources">
           <div className="method">
             <p className="prose">
               A lead researcher set the questions; fifteen research teams each took a territory (vitamins, minerals, fats and amino acids,

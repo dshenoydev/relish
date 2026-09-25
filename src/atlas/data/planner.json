@@ -1,0 +1,631 @@
+{
+  "prototypes": [
+    {
+      "id": "strength",
+      "name": "The weightlifter",
+      "label": "Resistance training: free weights, machines, body-weight work",
+      "wiki": "Weight training",
+      "blurb": "Lifts two to four times a week. Needs more protein, spread across meals, and carbohydrate enough to train. Energy cost per session is smaller than it feels.",
+      "activity": {
+        "metLight": 3.5,
+        "metModerate": 5.0,
+        "metVigorous": 6.0,
+        "compendiumCodes": "02054 resistance training, multiple exercises, 8-15 reps (3.5 MET); 02052 squats, deadlift (5.0 MET); 02050 power lifting or body building, vigorous (6.0 MET); 02035 circuit training, moderate (5.0 MET)",
+        "refs": ["herrmann-2024", "compendium-conditioning"]
+      },
+      "defaultSessions": 3,
+      "defaultMinutes": 60,
+      "proteinGPerKg": {
+        "light": 1.4,
+        "moderate": 1.6,
+        "vigorous": 2.0,
+        "refs": ["jager-2017", "morton-2018", "ods-exercise"]
+      },
+      "sweat": {
+        "litresPerHour": 0.6,
+        "note": "Relish default, not a measured value: chosen inside the usual 0.5 to 2.0 L per hour range. Weighing before and after a session shows your own rate.",
+        "refs": ["baker-2017", "sawka-2007"]
+      },
+      "adjustments": [
+        {
+          "nutrient": "protein",
+          "text": "Past about 1.6 g/kg a day, extra protein added no further muscle in 49 trials. Split it into meals of roughly 0.25 g/kg (20 to 40 g), every three to four hours.",
+          "evidence": "strong",
+          "refs": ["morton-2018", "jager-2017"]
+        },
+        {
+          "nutrient": "leucine",
+          "text": "ISSN suggests each protein-rich meal carry about 0.7 to 3 g of leucine alongside all the essential amino acids; whole-food protein can supply both.",
+          "evidence": "moderate",
+          "refs": ["jager-2017"]
+        },
+        {
+          "nutrient": "creatine",
+          "text": "Creatine monohydrate, 3 to 5 g a day, has strong trial evidence for gains in strength training and a long safety record in healthy adults. Relish plans food; whether to take it is your call.",
+          "evidence": "strong",
+          "refs": ["kreider-2017", "ods-exercise"]
+        },
+        {
+          "nutrient": "water",
+          "text": "The planner adds 0.6 L of water per training hour, a Relish default inside the usual 0.5 to 2.0 L range. Weighing before and after a session shows your own rate.",
+          "evidence": "weak",
+          "refs": ["baker-2017", "sawka-2007"]
+        }
+      ],
+      "whatChanges": "More of the plate turns to protein: dal and curd, eggs, paneer, fish or chicken at every meal rather than piled into one. Grains stay, because lifting runs on stored carbohydrate too. The extra energy is modest, a few hundred kilocalories on training days.",
+      "refs": ["jager-2017", "morton-2018", "kreider-2017", "herrmann-2024"]
+    },
+    {
+      "id": "endurance",
+      "name": "The runner or rider",
+      "label": "Endurance training: running, cycling, swimming, long sessions",
+      "wiki": "Endurance training",
+      "blurb": "Trains long and often. Carbohydrate scales with the hours, iron and sodium leave faster, and eating too little for the training is the quiet risk.",
+      "activity": {
+        "metLight": 6.0,
+        "metModerate": 8.5,
+        "metVigorous": 10.5,
+        "compendiumCodes": "12010 jog/walk combination (6.0 MET); 12030 running 5.0-5.2 mph (8.5 MET); 12060 running 6.7 mph (10.5 MET); cycling alternatives 01020 10-11.9 mph (6.8 MET), 01030 12-13.9 mph (8.0 MET), 01040 14-15.9 mph (10.0 MET)",
+        "refs": ["herrmann-2024", "compendium-running", "compendium-bicycling"]
+      },
+      "defaultSessions": 4,
+      "defaultMinutes": 60,
+      "proteinGPerKg": {
+        "light": 1.2,
+        "moderate": 1.4,
+        "vigorous": 1.6,
+        "refs": ["thomas-2016", "ods-exercise"]
+      },
+      "sweat": {
+        "litresPerHour": 1.2,
+        "note": "Relish default, not a measured value: chosen inside the usual 0.5 to 2.0 L per hour range. Weighing before and after a session shows your own rate.",
+        "refs": ["baker-2017", "sawka-2007"]
+      },
+      "adjustments": [
+        {
+          "nutrient": "iron",
+          "key": "iron",
+          "multiplier": 1.3,
+          "text": "The US DRI report estimates iron needs about 30% higher with regular intense exercise, and by one estimate up to 70% higher in athletes. The planner adds the 30%.",
+          "evidence": "moderate",
+          "refs": ["iom-2001-iron", "ods-exercise"]
+        },
+        {
+          "nutrient": "carbohydrate",
+          "text": "Daily carbohydrate climbs with training time: about 5 to 7 g/kg for an hour a day, 6 to 10 g/kg for one to three hours.",
+          "evidence": "strong",
+          "refs": ["burke-2011", "bytomski-2018", "ods-exercise"]
+        },
+        {
+          "nutrient": "sodium",
+          "text": "Sweat sodium varies widely, about 10 to 70 mmol per litre across the whole body, which is roughly 230 to 1,600 mg of sodium per litre of sweat.",
+          "evidence": "moderate",
+          "refs": ["baker-2017"]
+        },
+        {
+          "nutrient": "energy",
+          "text": "Eating too little for the training load harms hormones, bone and performance in women and men. The planner's largest cut is 15% of estimated needs; if you train hard, keep to maintain.",
+          "evidence": "strong",
+          "refs": ["mountjoy-2023"]
+        },
+        {
+          "nutrient": "water",
+          "text": "The planner adds 1.2 L of water per training hour, a Relish default inside the usual 0.5 to 2.0 L range. Weigh yourself before and after a session to find your own.",
+          "evidence": "weak",
+          "refs": ["baker-2017", "sawka-2007"]
+        }
+      ],
+      "whatChanges": "Bigger grain portions on long days: rice, roti, poha, potatoes, fruit. Iron-rich foods such as rajma, chana and greens, with a squeeze of lemon or amla alongside. A pinch more salt on sweaty weeks, and fluids tested against your own sweat rather than a rule.",
+      "refs": ["burke-2011", "iom-2001-iron", "baker-2017", "mountjoy-2023"]
+    },
+    {
+      "id": "thinker",
+      "name": "The thinker",
+      "label": "Desk-bound knowledge work: studying, coding, writing",
+      "wiki": "Knowledge worker",
+      "blurb": "Works with the mind for long hours. Hard thinking barely changes energy or vitamin needs; regular meals, sleep, caffeine timing and water do the work.",
+      "activity": {
+        "metLight": 1.0,
+        "metModerate": 1.3,
+        "metVigorous": 1.5,
+        "compendiumCodes": "09030 sitting, reading (1.0 MET); 09040 sitting, writing, desk work, typing (1.3 MET); 11582 sitting, computer work (1.3 MET); 11580 sitting tasks, light effort, office work (1.5 MET)",
+        "refs": ["herrmann-2024", "compendium-misc", "compendium-occupation"]
+      },
+      "defaultSessions": 0,
+      "defaultMinutes": 0,
+      "proteinGPerKg": {
+        "light": 0.8,
+        "moderate": 0.8,
+        "vigorous": 0.8,
+        "refs": ["ods-exercise"]
+      },
+      "adjustments": [
+        {
+          "nutrient": "energy",
+          "text": "The brain is about 2% of body weight yet uses about 20% of resting energy, a rate that barely moves during mental work. We found no evidence that cognitive work raises vitamin or mineral needs.",
+          "evidence": "strong",
+          "refs": ["raichle-2002"]
+        },
+        {
+          "nutrient": "caffeine",
+          "text": "400 mg of caffeine taken even six hours before bed cut measured sleep. Keep strong coffee or tea to the first half of the day.",
+          "evidence": "moderate",
+          "refs": ["drake-2013"]
+        },
+        {
+          "nutrient": "energy",
+          "text": "In 11 pooled studies, partial sleep loss raised daily intake by about 385 kcal on average, with no rise in energy spent. Sleep is part of the plan.",
+          "evidence": "moderate",
+          "refs": ["alkhatib-2017"]
+        },
+        {
+          "nutrient": "water",
+          "text": "Attention and executive function slip measurably once water loss passes about 2% of body weight. A bottle on the desk is the cheapest help.",
+          "evidence": "moderate",
+          "refs": ["wittbrodt-2018"]
+        }
+      ],
+      "whatChanges": "The plate stays the everyday balanced plate. What changes is rhythm: three proper meals instead of grazing, the last strong coffee before lunch, water in sight, and a bedtime that protects the next day's appetite and focus.",
+      "refs": ["raichle-2002", "drake-2013", "alkhatib-2017", "wittbrodt-2018"]
+    },
+    {
+      "id": "shift-worker",
+      "name": "The night-shift worker",
+      "label": "Night or rotating shifts: nurses, call centres, security, drivers",
+      "wiki": "Shift work",
+      "blurb": "Sleeps by day and works by night. Little daylight means little vitamin D; eating in the small hours strains blood-sugar control.",
+      "activity": {
+        "metLight": 1.5,
+        "metModerate": 2.3,
+        "metVigorous": 3.3,
+        "compendiumCodes": "11580 sitting tasks, office work (1.5 MET); 11650 patient care, healthcare activities (2.3 MET); 11610 standing, light/moderate effort, nursing patient care, packing boxes (3.3 MET); 11791 walking on job, very slow (2.0 MET)",
+        "refs": ["herrmann-2024", "compendium-occupation"]
+      },
+      "defaultSessions": 0,
+      "defaultMinutes": 0,
+      "proteinGPerKg": {
+        "light": 0.8,
+        "moderate": 0.8,
+        "vigorous": 0.8,
+        "refs": ["ods-exercise"]
+      },
+      "adjustments": [
+        {
+          "nutrient": "vitamin-d",
+          "text": "In a review of occupations, about 80% of shift workers had vitamin D below 50 nmol/L, against 48% of outdoor workers. Put vitamin D foods on the plate and ask about a blood test.",
+          "evidence": "moderate",
+          "refs": ["sowah-2017", "ods-vitd"]
+        },
+        {
+          "nutrient": "energy",
+          "text": "In a 14-day simulated night-work trial, restricting meals to daytime prevented the glucose intolerance that night-time eating caused. Eat the main meal before the shift; keep the night light.",
+          "evidence": "moderate",
+          "refs": ["chellappa-2021", "lowden-2010"]
+        },
+        {
+          "nutrient": "energy",
+          "text": "In pooled short-term studies, partial sleep loss raised intake by about 385 kcal a day. Protecting daytime sleep may help keep appetite steady.",
+          "evidence": "moderate",
+          "refs": ["alkhatib-2017"]
+        }
+      ],
+      "whatChanges": "A proper meal before the shift, a small planned snack in the middle of the night instead of the vending machine, breakfast before sleep kept light. Eggs, fatty fish and fortified milk for vitamin D, and time in daylight on days off.",
+      "refs": ["sowah-2017", "chellappa-2021", "lowden-2010"]
+    },
+    {
+      "id": "heat-labour",
+      "name": "The heat worker",
+      "label": "Hot climate or heavy physical work: construction, farms, kitchens, delivery",
+      "wiki": "Occupational heat stress",
+      "blurb": "Works hard in the heat for hours. Water and salt pour out in sweat, appetite can dip, and energy needs rise with the load.",
+      "activity": {
+        "metLight": 2.8,
+        "metModerate": 4.5,
+        "metVigorous": 6.5,
+        "compendiumCodes": "11475 manual labour, light (2.8 MET); 11476 manual labour, moderate (4.5 MET); 11477 manual labour, vigorous (6.5 MET); 11540 shovelling, digging ditches (7.3 MET); 11050 carrying heavy loads such as bricks (8.0 MET); 11195 rice planting (3.8 MET)",
+        "refs": ["herrmann-2024", "compendium-occupation"]
+      },
+      "defaultSessions": 5,
+      "defaultMinutes": 240,
+      "proteinGPerKg": {
+        "light": 0.8,
+        "moderate": 1.0,
+        "vigorous": 1.2,
+        "refs": ["ods-exercise", "nin-brief-2020"]
+      },
+      "sweat": {
+        "litresPerHour": 0.8,
+        "note": "Relish default, not a measured value: inside the usual 0.5 to 2.0 L per hour range and close to NIOSH's cup every 15 to 20 minutes.",
+        "refs": ["niosh-heat", "baker-2017"]
+      },
+      "adjustments": [
+        {
+          "nutrient": "water",
+          "text": "NIOSH advises a cup (about 240 ml) of water every 15 to 20 minutes of moderate work in heat, and no more than six cups an hour. The planner adds 0.8 L per working hour, a Relish default.",
+          "evidence": "strong",
+          "refs": ["niosh-heat"]
+        },
+        {
+          "nutrient": "protein",
+          "text": "No study sets protein needs for manual work. The planner's 1.0 and 1.2 g/kg for moderate and vigorous labour are Relish defaults, below the 1.2 to 2.0 g/kg advised for athletes.",
+          "evidence": "none",
+          "refs": ["ods-exercise", "nin-brief-2020"]
+        },
+        {
+          "nutrient": "sodium",
+          "text": "Heat and hard work raise sodium lost in sweat. For sweating that lasts hours, NIOSH advises drinks with electrolytes; Relish suggests nimbu pani with a pinch of salt as a home version.",
+          "evidence": "strong",
+          "refs": ["niosh-heat", "icmr-dgi-2024", "baker-2017"]
+        },
+        {
+          "nutrient": "energy",
+          "text": "Heat may blunt appetite: men resting at 30 °C ate less at lunch, but a 16-hour stay at 32 °C changed nothing. Plan meals rather than waiting for hunger.",
+          "evidence": "weak",
+          "refs": ["zakrzewski-2021", "charlot-2022"]
+        }
+      ],
+      "whatChanges": "Water on a schedule, not on thirst. Salt lost in hours of sweat needs replacing; salted buttermilk, lemon water and dal carry it back. Cool, wet foods such as curd rice and fruit are easier to eat when heat takes the appetite.",
+      "refs": ["niosh-heat", "baker-2017", "icmr-dgi-2024"]
+    },
+    {
+      "id": "walker",
+      "name": "The walker",
+      "label": "Daily walking or an active commute on foot",
+      "wiki": "Walking",
+      "blurb": "Walks most days, to work, to the market or for its own sake. The energy cost is modest; the benefit to health is large.",
+      "activity": {
+        "metLight": 3.0,
+        "metModerate": 3.8,
+        "metVigorous": 4.8,
+        "compendiumCodes": "17170 walking 2.5 mph, level (3.0 MET); 17190 walking 2.8-3.4 mph, moderate pace (3.8 MET); 17200 walking 3.5-3.9 mph, brisk (4.8 MET); 17270 walking to work or class (4.0 MET)",
+        "refs": ["herrmann-2024", "compendium-walking"]
+      },
+      "defaultSessions": 7,
+      "defaultMinutes": 40,
+      "proteinGPerKg": {
+        "light": 0.8,
+        "moderate": 0.8,
+        "vigorous": 0.8,
+        "refs": ["ods-exercise", "bauer-2013"]
+      },
+      "sweat": {
+        "litresPerHour": 0.5,
+        "note": "Relish default, not a measured value: the low end of the usual 0.5 to 2.0 L per hour range.",
+        "refs": ["baker-2017"]
+      },
+      "adjustments": [
+        {
+          "nutrient": "energy",
+          "text": "Forty brisk minutes cost a 70 kg adult roughly 180 kcal above rest. Walking changes health far more than it changes the menu.",
+          "evidence": "strong",
+          "refs": ["herrmann-2024", "compendium-walking"]
+        },
+        {
+          "nutrient": "energy",
+          "text": "In 15 cohorts, deaths fell with more daily steps until about 6,000 to 8,000 steps for adults over 60 and 8,000 to 10,000 for younger adults.",
+          "evidence": "moderate",
+          "refs": ["paluch-2022"]
+        },
+        {
+          "nutrient": "protein",
+          "text": "For adults over 65, the PROT-AGE group advises at least 1.0 to 1.2 g/kg of protein a day, and 1.2 g/kg or more for those who exercise or are otherwise active.",
+          "evidence": "moderate",
+          "refs": ["bauer-2013"]
+        },
+        {
+          "nutrient": "water",
+          "text": "The planner adds 0.5 L of water per walking hour, a Relish default at the low end of the usual 0.5 to 2.0 L sweat range; more in hot months.",
+          "evidence": "weak",
+          "refs": ["baker-2017"]
+        }
+      ],
+      "whatChanges": "Very little on the plate: the everyday balanced plate, with a small snack for long walks and water in hot months. For older walkers, a little more protein at each meal. The walking itself is the intervention.",
+      "refs": ["herrmann-2024", "paluch-2022", "bauer-2013"]
+    }
+  ],
+  "baseline": {
+    "bmr": {
+      "equation": "Mifflin-St Jeor",
+      "male": "10w + 6.25h − 5a + 5",
+      "female": "10w + 6.25h − 5a − 161",
+      "units": "w = weight in kg, h = height in cm, a = age in years; result in kcal/day",
+      "note": "Derived from 498 adults aged 19 to 78. The best of four common equations, it still misses measured resting energy by more than 10% in some people, and ethnic minorities were underrepresented in its testing. ICMR-NIN found the FAO/WHO/UNU BMR equations run 10 to 12% high for Indian adults.",
+      "refs": ["mifflin-1990", "frankenfield-2005", "nin-brief-2020"]
+    },
+    "pal": {
+      "sedentary": 1.4,
+      "light": 1.53,
+      "active": 1.76,
+      "note": "PAL multiplies BMR to cover the whole day. 1.40 is the floor of the FAO sedentary range and the value ICMR-NIN 2020 adopted for sedentary Indians. Exercise added separately uses (MET − 1) × kg × hours, because 1 MET is roughly 1 kcal/kg/h already counted in BMR.",
+      "refs": ["fao-2004", "nin-brief-2020", "herrmann-2024"]
+    },
+    "proteinGPerKg": {
+      "rda": 0.8,
+      "india": 0.83,
+      "indiaCerealBased": 1.0,
+      "olderAdult": 1.0,
+      "olderAdultActive": 1.2,
+      "refs": ["ods-exercise", "nin-brief-2020", "bauer-2013"]
+    },
+    "carbGPerKgByDailyTrainingMinutes": [
+      { "upTo": 0, "gPerKg": 3 },
+      { "upTo": 60, "gPerKg": 5 },
+      { "upTo": 180, "gPerKg": 6 },
+      { "upTo": 999, "gPerKg": 8 }
+    ],
+    "carbRefs": ["burke-2011", "bytomski-2018", "ods-exercise"],
+    "carbNote": "Each tier is the low end of an IOC range: 5 for about an hour a day (5 to 7), 6 for one to three hours (6 to 10), 8 beyond that (8 to 12 is for 4 to 5 hours or more). The 3 g/kg for no training and the use of these athlete tiers for heavy manual work are Relish defaults.",
+    "fatMinPctEnergy": 20,
+    "fatRefs": ["ods-exercise", "thomas-2016"],
+    "fiberGPer1000kcal": 14,
+    "fiberRefs": ["lpi-fiber"],
+    "waterBaseLitres": { "female": 2.0, "male": 2.5 },
+    "waterRefs": ["efsa-drv-2017", "icmr-dgi-2024"],
+    "sodiumMaxMg": 2000,
+    "sodiumRefs": ["who-salt", "icmr-dgi-2024"],
+    "goals": [
+      { "id": "maintain", "energyFactor": 1.0 },
+      { "id": "lean", "energyFactor": 0.85, "proteinFloorGPerKg": 1.6 },
+      { "id": "gain", "energyFactor": 1.1 }
+    ],
+    "goalRefs": ["garthe-2011", "helms-2014-bb", "jensen-2014", "helms-2014-sr", "jager-2017", "iraki-2019", "slater-2019"],
+    "goalNotes": [
+      { "id": "lean", "text": "The 15% cut is a Relish default, set at the gentle end of the evidence. In one trial, athletes who cut intake about 19% and lost 0.7% of body weight a week gained lean mass; a 30% cut gained none. Protein stays at 1.6 g/kg or more while eating less.", "refs": ["garthe-2011", "helms-2014-bb", "helms-2014-sr", "jager-2017"] },
+      { "id": "gain", "text": "The 10% surplus is a Relish default, the low end of the 10 to 20% one review suggests for novice and intermediate lifters. No study has pinned the ideal surplus, so the planner starts small.", "refs": ["iraki-2019", "slater-2019"] }
+    ],
+    "exclusions": "Not for pregnancy or breastfeeding, anyone under 18, anyone underweight, a history of eating disorders, kidney disease, or diabetes treated with insulin or sulfonylureas. Nor for anyone managing a medical condition through diet. Please plan with a doctor or registered dietitian instead.",
+    "exclusionRefs": ["ods-iron", "nin-brief-2020", "kdigo-2024", "colberg-2016", "mountjoy-2023", "helms-2014-bb", "thomas-2016"]
+  },
+  "rda": {
+    "female_19_50": { "calcium": 1000, "iron": 18, "magnesium": 320, "potassium": 2600, "zinc": 8, "vitaminA": 700, "vitaminC": 75, "folate": 400, "vitaminB12": 2.4, "vitaminD": 15, "vitaminB6": 1.3, "choline": 425, "vitaminK": 90 },
+    "male_19_50": { "calcium": 1000, "iron": 8, "magnesium": 420, "potassium": 3400, "zinc": 11, "vitaminA": 900, "vitaminC": 90, "folate": 400, "vitaminB12": 2.4, "vitaminD": 15, "vitaminB6": 1.3, "choline": 550, "vitaminK": 120 },
+    "female_51_plus": { "calcium": 1200, "iron": 8, "magnesium": 320, "potassium": 2600, "zinc": 8, "vitaminA": 700, "vitaminC": 75, "folate": 400, "vitaminB12": 2.4, "vitaminD": 15, "vitaminB6": 1.5, "choline": 425, "vitaminK": 90 },
+    "male_51_plus": { "calcium": 1000, "iron": 8, "magnesium": 420, "potassium": 3400, "zinc": 11, "vitaminA": 900, "vitaminC": 90, "folate": 400, "vitaminB12": 2.4, "vitaminD": 15, "vitaminB6": 1.7, "choline": 550, "vitaminK": 120 },
+    "notes": [
+      "US DRIs as tabulated by NIH ODS. Potassium, choline and vitamin K are Adequate Intakes, not RDAs.",
+      "Magnesium for ages 19 to 30 is slightly lower (women 310 mg, men 400 mg); the 31 to 50 value is used for the whole band.",
+      "Over 70: calcium rises to 1,200 mg for men and vitamin D to 20 µg for everyone. The 51-plus columns use the 51 to 70 values.",
+      "Vitamin A in µg RAE, folate in µg DFE."
+    ],
+    "refs": ["ods-calcium", "ods-iron", "ods-magnesium", "ods-potassium", "ods-zinc", "ods-vita", "ods-vitc", "ods-folate", "ods-b12", "ods-vitd", "ods-b6", "ods-choline", "ods-vitk"]
+  },
+  "rdaIndia": {
+    "female": { "calcium": 1000, "iron": 29, "magnesium": 370, "zinc": 13, "vitaminA": 840, "vitaminC": 65, "folate": 220, "vitaminB12": 2.2, "vitaminD": 15, "vitaminB6": 1.9 },
+    "male": { "calcium": 1000, "iron": 19, "magnesium": 440, "zinc": 17, "vitaminA": 1000, "vitaminC": 80, "folate": 300, "vitaminB12": 2.2, "vitaminD": 15, "vitaminB6": 2.4 },
+    "notes": [
+      "ICMR-NIN 2020 RDAs for adult women (55 kg reference) and men (65 kg reference), from Tables 3 and 4 of the summary note.",
+      "Vitamin D is given as 600 IU, which is 15 µg.",
+      "The 2020 summary note gives no potassium, choline or vitamin K values, so those keys are left out.",
+      "ICMR-NIN itself recommends the lower EAR, not the RDA, for planning an individual's diet."
+    ],
+    "refs": ["nin-brief-2020"]
+  },
+  "patterns": [
+    {
+      "id": "omnivore",
+      "name": "Omnivore",
+      "label": "Eats meat, fish, eggs and dairy",
+      "adjustments": [
+        {
+          "nutrient": "iron",
+          "text": "No pattern-specific increases. Meat carries haem iron, and a mixed Western diet absorbs about 18% of its iron against about 10% for a vegetarian diet.",
+          "evidence": "strong",
+          "refs": ["iom-2001-iron"]
+        }
+      ]
+    },
+    {
+      "id": "pescatarian",
+      "name": "Pescatarian",
+      "label": "Vegetarian plus fish and seafood",
+      "adjustments": [
+        {
+          "nutrient": "omega-3-dha",
+          "text": "Fatty fish are the direct food source of EPA and DHA: 85 g of cooked farmed salmon holds about 1.2 g DHA and 0.6 g EPA.",
+          "evidence": "strong",
+          "refs": ["ods-omega3"]
+        },
+        {
+          "nutrient": "iodine",
+          "text": "Seafood is among the best iodine sources: 85 g of baked cod holds about 146 µg, near a full day's need.",
+          "evidence": "strong",
+          "refs": ["ods-iodine"]
+        },
+        {
+          "nutrient": "iron",
+          "text": "The 1.8-times iron rule was set for diets without meat; fish adds some haem iron. The planner keeps the standard target and favours iron-rich plants.",
+          "evidence": "weak",
+          "refs": ["iom-2001-iron"]
+        }
+      ]
+    },
+    {
+      "id": "eggetarian",
+      "name": "Eggetarian",
+      "label": "Vegetarian plus eggs",
+      "adjustments": [
+        {
+          "nutrient": "iron",
+          "key": "iron",
+          "multiplier": 1.8,
+          "text": "Iron from plant-based diets is absorbed less well, so the US iron requirement for vegetarians is 1.8 times higher.",
+          "evidence": "strong",
+          "refs": ["iom-2001-iron", "ods-iron"]
+        },
+        {
+          "nutrient": "zinc",
+          "key": "zinc",
+          "multiplier": 1.5,
+          "text": "Phytate in grains and legumes binds zinc; the requirement may be up to 50% higher for vegetarians, most of all strict ones. The planner uses the full 50%.",
+          "evidence": "moderate",
+          "refs": ["iom-2001-zinc", "ods-zinc"]
+        },
+        {
+          "nutrient": "vitamin-b12",
+          "text": "Natural B12 comes only from animal foods. One egg holds about 0.5 µg and a cup of milk about 1.3 µg, against a need of 2.4 µg.",
+          "evidence": "strong",
+          "refs": ["ods-b12"]
+        }
+      ]
+    },
+    {
+      "id": "vegetarian",
+      "name": "Vegetarian",
+      "label": "Lacto-vegetarian: dairy, no meat, fish or eggs",
+      "adjustments": [
+        {
+          "nutrient": "iron",
+          "key": "iron",
+          "multiplier": 1.8,
+          "text": "Iron from plant-based diets is absorbed less well, so the US iron requirement for vegetarians is 1.8 times higher.",
+          "evidence": "strong",
+          "refs": ["iom-2001-iron", "ods-iron"]
+        },
+        {
+          "nutrient": "zinc",
+          "key": "zinc",
+          "multiplier": 1.5,
+          "text": "Phytate in grains and legumes binds zinc; the requirement may be up to 50% higher for vegetarians, most of all strict ones. The planner uses the full 50%.",
+          "evidence": "moderate",
+          "refs": ["iom-2001-zinc", "ods-zinc"]
+        },
+        {
+          "nutrient": "vitamin-b12",
+          "text": "Vegetarians have a higher risk of B12 deficiency. Milk and curd help, about 1.3 µg per cup of milk; fortified foods fill the gap.",
+          "evidence": "strong",
+          "refs": ["ods-b12"]
+        },
+        {
+          "nutrient": "omega-3-dha",
+          "text": "ICMR-NIN names long-chain omega-3 and B12 as nutrients of concern for vegetarians. Flax, chia, walnuts and greens supply ALA, of which only a little becomes EPA and DHA.",
+          "evidence": "moderate",
+          "refs": ["icmr-dgi-2024", "ods-omega3"]
+        },
+        {
+          "nutrient": "protein",
+          "text": "On cereal-heavy diets with lower-quality protein, ICMR-NIN puts the requirement at 1 g/kg rather than 0.83; aim for cereal, pulse and milk in about a 3 : 1 : 2.5 ratio.",
+          "evidence": "moderate",
+          "refs": ["nin-brief-2020"]
+        }
+      ]
+    },
+    {
+      "id": "vegan",
+      "name": "Vegan",
+      "label": "No animal foods at all",
+      "adjustments": [
+        {
+          "nutrient": "vitamin-b12",
+          "text": "Vegans need a reliable B12 source: fortified foods or a supplement. No unfortified plant food is a reliable source.",
+          "evidence": "strong",
+          "refs": ["melina-2016", "ods-b12"]
+        },
+        {
+          "nutrient": "iron",
+          "key": "iron",
+          "multiplier": 1.8,
+          "text": "Iron from plant-based diets is absorbed less well, so the US iron requirement for vegetarians and vegans is 1.8 times higher.",
+          "evidence": "strong",
+          "refs": ["iom-2001-iron", "ods-iron"]
+        },
+        {
+          "nutrient": "zinc",
+          "key": "zinc",
+          "multiplier": 1.5,
+          "text": "The zinc requirement may be up to 50% higher for strict vegetarians eating mostly grains and legumes. The planner uses the full 50%.",
+          "evidence": "moderate",
+          "refs": ["iom-2001-zinc", "ods-zinc"]
+        },
+        {
+          "nutrient": "vitamin-d",
+          "text": "Vitamin D deficiency is more common on vegan diets. Sunlight and fortified foods help; ask about a blood test.",
+          "evidence": "moderate",
+          "refs": ["ods-vitd"]
+        },
+        {
+          "nutrient": "iodine",
+          "text": "Without dairy, eggs or seafood, iodine can run short. Use iodised salt, within the salt limit.",
+          "evidence": "moderate",
+          "refs": ["ods-iodine"]
+        },
+        {
+          "nutrient": "calcium",
+          "text": "People who avoid dairy, including vegans, are at higher risk of low calcium intake. Tofu set with calcium sulfate and calcium-fortified soy milk carry about as much per serving as dairy milk.",
+          "evidence": "moderate",
+          "refs": ["ods-calcium"]
+        },
+        {
+          "nutrient": "omega-3-dha",
+          "text": "Vegans get no direct EPA or DHA from food. ALA from flax, chia and walnuts converts only a little; the evidence on whether this matters is thin.",
+          "evidence": "weak",
+          "refs": ["ods-omega3", "icmr-dgi-2024"]
+        }
+      ]
+    }
+  ],
+  "refs": [
+    { "id": "mifflin-1990", "title": "A new predictive equation for resting energy expenditure in healthy individuals", "publisher": "American Journal of Clinical Nutrition", "year": 1990, "url": "https://pubmed.ncbi.nlm.nih.gov/2305711/", "type": "cohort", "authors": "Mifflin MD, St Jeor ST, Hill LA, et al.", "expertise": "Original derivation of the Mifflin-St Jeor equation from indirect calorimetry in 498 healthy adults" },
+    { "id": "frankenfield-2005", "title": "Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review", "publisher": "Journal of the American Dietetic Association", "year": 2005, "url": "https://pubmed.ncbi.nlm.nih.gov/15883556/", "type": "review", "authors": "Frankenfield D, Roth-Yousey L, Compher C", "expertise": "American Dietetic Association evidence-analysis systematic review of four common BMR equations" },
+    { "id": "fao-2004", "title": "Human energy requirements: Report of a Joint FAO/WHO/UNU Expert Consultation, chapter 5, Energy requirements of adults", "publisher": "Food and Agriculture Organization of the United Nations", "year": 2004, "url": "https://www.fao.org/4/y5686e/y5686e07.htm", "type": "guideline", "authors": "FAO/WHO/UNU Expert Consultation", "expertise": "International expert consultation that set PAL categories used worldwide, including by ICMR-NIN" },
+    { "id": "nin-brief-2020", "title": "A Brief Note on Nutrient Requirements for Indians, the Recommended Dietary Allowances (RDA) and the Estimated Average Requirements (EAR), ICMR-NIN 2020", "publisher": "ICMR-National Institute of Nutrition, Hyderabad", "year": 2020, "url": "https://www.nin.res.in/rdabook/brief_note.pdf", "type": "guideline", "authors": "ICMR-NIN Expert Group on Nutrient Requirements for Indians", "expertise": "India's official nutrient reference values, set by the national nutrition institute's expert group" },
+    { "id": "icmr-dgi-2024", "title": "Dietary Guidelines for Indians, 2024", "publisher": "ICMR-National Institute of Nutrition, Hyderabad", "year": 2024, "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf", "type": "guideline", "authors": "ICMR-NIN", "expertise": "India's national food-based dietary guidelines from the Indian Council of Medical Research" },
+    { "id": "herrmann-2024", "title": "2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities", "publisher": "Journal of Sport and Health Science", "year": 2024, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10818145/", "type": "database", "authors": "Herrmann SD, Willis EA, Ainsworth BE, et al.", "expertise": "Standard reference for MET values; 1,114 activities from 701 papers, open access" },
+    { "id": "compendium-conditioning", "title": "2024 Adult Compendium: Conditioning Exercise (codes 02xxx)", "publisher": "Compendium of Physical Activities", "year": 2024, "url": "https://pacompendium.com/conditioning-exercise", "type": "database", "authors": "Herrmann SD, Ainsworth BE, et al.", "expertise": "Official online tables of the 2024 Adult Compendium, maintained by its authors" },
+    { "id": "compendium-running", "title": "2024 Adult Compendium: Running (codes 12xxx)", "publisher": "Compendium of Physical Activities", "year": 2024, "url": "https://pacompendium.com/running", "type": "database", "authors": "Herrmann SD, Ainsworth BE, et al.", "expertise": "Official online tables of the 2024 Adult Compendium, maintained by its authors" },
+    { "id": "compendium-bicycling", "title": "2024 Adult Compendium: Bicycling (codes 01xxx)", "publisher": "Compendium of Physical Activities", "year": 2024, "url": "https://pacompendium.com/bicycling", "type": "database", "authors": "Herrmann SD, Ainsworth BE, et al.", "expertise": "Official online tables of the 2024 Adult Compendium, maintained by its authors" },
+    { "id": "compendium-walking", "title": "2024 Adult Compendium: Walking (codes 17xxx)", "publisher": "Compendium of Physical Activities", "year": 2024, "url": "https://pacompendium.com/walking", "type": "database", "authors": "Herrmann SD, Ainsworth BE, et al.", "expertise": "Official online tables of the 2024 Adult Compendium, maintained by its authors" },
+    { "id": "compendium-occupation", "title": "2024 Adult Compendium: Occupation (codes 11xxx)", "publisher": "Compendium of Physical Activities", "year": 2024, "url": "https://pacompendium.com/occupation", "type": "database", "authors": "Herrmann SD, Ainsworth BE, et al.", "expertise": "Official online tables of the 2024 Adult Compendium, maintained by its authors" },
+    { "id": "compendium-misc", "title": "2024 Adult Compendium: Miscellaneous (codes 09xxx)", "publisher": "Compendium of Physical Activities", "year": 2024, "url": "https://pacompendium.com/miscellaneous", "type": "database", "authors": "Herrmann SD, Ainsworth BE, et al.", "expertise": "Official online tables of the 2024 Adult Compendium, maintained by its authors" },
+    { "id": "ods-exercise", "title": "Dietary Supplements for Exercise and Athletic Performance — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2024, "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet summarising the ACSM/AND/DC position and the US RDA; updated April 2024" },
+    { "id": "thomas-2016", "title": "American College of Sports Medicine Joint Position Statement. Nutrition and Athletic Performance", "publisher": "Medicine and Science in Sports and Exercise", "year": 2016, "url": "https://pubmed.ncbi.nlm.nih.gov/26891166/", "type": "guideline", "authors": "Thomas DT, Erdman KA, Burke LM", "expertise": "Joint position of the Academy of Nutrition and Dietetics, Dietitians of Canada and ACSM; recommends referral to a registered dietitian" },
+    { "id": "jager-2017", "title": "International Society of Sports Nutrition Position Stand: protein and exercise", "publisher": "Journal of the International Society of Sports Nutrition", "year": 2017, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/", "type": "guideline", "authors": "Jäger R, Kerksick CM, Campbell BI, et al.", "expertise": "Society position stand; several authors have supplement-industry affiliations, so it is read beside ACSM and Morton 2018" },
+    { "id": "morton-2018", "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults", "publisher": "British Journal of Sports Medicine", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/", "type": "meta-analysis", "authors": "Morton RW, Murphy KT, McKellar SR, et al.", "expertise": "Meta-analysis of 49 RCTs (1,863 participants); one author reports dairy-council funding" },
+    { "id": "helms-2014-sr", "title": "A systematic review of dietary protein during caloric restriction in resistance trained lean athletes: a case for higher intakes", "publisher": "International Journal of Sport Nutrition and Exercise Metabolism", "year": 2014, "url": "https://pubmed.ncbi.nlm.nih.gov/24092765/", "type": "review", "authors": "Helms ER, Zinn C, Rowlands DS, Brown SR", "expertise": "Systematic review of six studies in lean, energy-restricted, resistance-trained adults" },
+    { "id": "helms-2014-bb", "title": "Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation", "publisher": "Journal of the International Society of Sports Nutrition", "year": 2014, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/", "type": "review", "authors": "Helms ER, Aragon AA, Fitschen PJ", "expertise": "Narrative review; recommends 0.5 to 1% weekly loss and flags eating-disorder risk in aesthetic sport" },
+    { "id": "garthe-2011", "title": "Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes", "publisher": "International Journal of Sport Nutrition and Exercise Metabolism", "year": 2011, "url": "https://pubmed.ncbi.nlm.nih.gov/21558571/", "type": "rct", "authors": "Garthe I, Raastad T, Refsnes PE, Koivisto A, Sundgot-Borgen J", "expertise": "Randomised trial in 24 elite athletes comparing 0.7% and 1.4% weekly weight loss" },
+    { "id": "jensen-2014", "title": "2013 AHA/ACC/TOS guideline for the management of overweight and obesity in adults", "publisher": "Circulation", "year": 2014, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/", "type": "guideline", "authors": "Jensen MD, Ryan DH, Apovian CM, et al.", "expertise": "American Heart Association, American College of Cardiology and The Obesity Society clinical guideline; prescribes 500 or 750 kcal/day deficits" },
+    { "id": "iraki-2019", "title": "Nutrition Recommendations for Bodybuilders in the Off-Season: A Narrative Review", "publisher": "Sports (Basel)", "year": 2019, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/", "type": "review", "authors": "Iraki J, Fitschen P, Espinar S, Helms E", "expertise": "Narrative review; suggests a 10 to 20% energy surplus for novice and intermediate lifters" },
+    { "id": "slater-2019", "title": "Is an Energy Surplus Required to Maximize Skeletal Muscle Hypertrophy Associated With Resistance Training", "publisher": "Frontiers in Nutrition", "year": 2019, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6710320/", "type": "review", "authors": "Slater GJ, Dieter BP, Marsh DJ, et al.", "expertise": "Review concluding the ideal surplus for muscle gain has never been validated" },
+    { "id": "bauer-2013", "title": "Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group", "publisher": "Journal of the American Medical Directors Association", "year": 2013, "url": "https://pubmed.ncbi.nlm.nih.gov/23867520/", "type": "guideline", "authors": "Bauer J, Biolo G, Cederholm T, et al.", "expertise": "European Union Geriatric Medicine Society study group position paper on protein for adults over 65" },
+    { "id": "burke-2011", "title": "Carbohydrates for training and competition", "publisher": "Journal of Sports Sciences", "year": 2011, "url": "https://pubmed.ncbi.nlm.nih.gov/21660838/", "type": "guideline", "authors": "Burke LM, Hawley JA, Wong SH, Jeukendrup AE", "expertise": "IOC 2010 consensus paper on sports nutrition; source of the 3-5, 5-7, 6-10 and 8-12 g/kg/day tiers" },
+    { "id": "bytomski-2018", "title": "Fueling for Performance", "publisher": "Sports Health", "year": 2018, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5753973/", "type": "review", "authors": "Bytomski JR", "expertise": "Open-access review reproducing the ACSM, ISSN and IOC carbohydrate tables; used here to read the IOC tiers" },
+    { "id": "lpi-fiber", "title": "Fiber", "publisher": "Linus Pauling Institute Micronutrient Information Center, Oregon State University", "year": 2019, "url": "https://lpi.oregonstate.edu/mic/other-nutrients/fiber", "type": "review", "authors": "Linus Pauling Institute", "expertise": "University micronutrient reference; explains the Institute of Medicine fibre AI of 14 g per 1,000 kcal" },
+    { "id": "efsa-drv-2017", "title": "Dietary Reference Values for nutrients: Summary report (Water)", "publisher": "European Food Safety Authority", "year": 2017, "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf", "type": "guideline", "authors": "EFSA Panel on Dietetic Products, Nutrition and Allergies", "expertise": "EU scientific panel; adequate total water intake 2.0 L/day women, 2.5 L/day men, from food and drink" },
+    { "id": "who-salt", "title": "Sodium reduction — Fact sheet", "publisher": "World Health Organization", "year": 2026, "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction", "type": "fact-sheet", "authors": "WHO", "expertise": "WHO recommendation: under 2,000 mg sodium (5 g salt) a day for adults" },
+    { "id": "sawka-2007", "title": "American College of Sports Medicine position stand. Exercise and fluid replacement", "publisher": "Medicine and Science in Sports and Exercise", "year": 2007, "url": "https://pubmed.ncbi.nlm.nih.gov/17277604/", "type": "guideline", "authors": "American College of Sports Medicine; Sawka MN, Burke LM, Eichner ER, et al.", "expertise": "ACSM position stand; sweat rates vary so much that fluid plans should be individual, by weighing before and after" },
+    { "id": "baker-2017", "title": "Sweating Rate and Sweat Sodium Concentration in Athletes: A Review of Methodology and Intra/Interindividual Variability", "publisher": "Sports Medicine", "year": 2017, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5371639/", "type": "review", "authors": "Baker LB", "expertise": "Review by a Gatorade Sports Science Institute (PepsiCo) employee, disclosed in the paper; numbers agree with ACSM" },
+    { "id": "niosh-heat", "title": "Heat Stress: Workplace Recommendations", "publisher": "CDC National Institute for Occupational Safety and Health", "year": 2026, "url": "https://www.cdc.gov/niosh/heat-stress/recommendations/index.html", "type": "guideline", "authors": "CDC NIOSH", "expertise": "US federal occupational-health guidance on hydration in heat; last reviewed July 2026" },
+    { "id": "zakrzewski-2021", "title": "Acute exposure to a hot ambient temperature reduces energy intake but does not affect gut hormones in men during rest", "publisher": "British Journal of Nutrition", "year": 2021, "url": "https://pubmed.ncbi.nlm.nih.gov/32693846/", "type": "rct", "authors": "Zakrzewski-Fruer JK, Horsfall RN, Cottrill D, Hough J", "expertise": "Crossover laboratory trial in 13 men at 10, 20 and 30 °C, University of Bedfordshire" },
+    { "id": "charlot-2022", "title": "The impact of 16-h heat exposure on appetite and food reward in adults", "publisher": "Appetite", "year": 2022, "url": "https://pubmed.ncbi.nlm.nih.gov/35753442/", "type": "rct", "authors": "Charlot K, Millet J, Pasquier F, et al.", "expertise": "Crossover laboratory trial in 16 adults at 22 and 32 °C, French armed forces biomedical research institute" },
+    { "id": "raichle-2002", "title": "Appraising the brain's energy budget", "publisher": "Proceedings of the National Academy of Sciences", "year": 2002, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC124895/", "type": "review", "authors": "Raichle ME, Gusnard DA", "expertise": "Commentary by leading brain-imaging neuroscientists at Washington University" },
+    { "id": "drake-2013", "title": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed", "publisher": "Journal of Clinical Sleep Medicine", "year": 2013, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/", "type": "rct", "authors": "Drake C, Roehrs T, Shambroom J, Roth T", "expertise": "Placebo-controlled trial from the Henry Ford Hospital sleep centre, with objective sleep monitoring" },
+    { "id": "alkhatib-2017", "title": "The effects of partial sleep deprivation on energy balance: a systematic review and meta-analysis", "publisher": "European Journal of Clinical Nutrition", "year": 2017, "url": "https://pubmed.ncbi.nlm.nih.gov/27804960/", "type": "meta-analysis", "authors": "Al Khatib HK, Harding SV, Darzi J, Pot GK", "expertise": "Meta-analysis of 11 controlled studies (172 participants), King's College London" },
+    { "id": "wittbrodt-2018", "title": "Dehydration Impairs Cognitive Performance: A Meta-analysis", "publisher": "Medicine and Science in Sports and Exercise", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29933347/", "type": "meta-analysis", "authors": "Wittbrodt MT, Millard-Stafford M", "expertise": "Meta-analysis of 33 studies, Georgia Institute of Technology" },
+    { "id": "sowah-2017", "title": "Vitamin D levels and deficiency with different occupations: a systematic review", "publisher": "BMC Public Health", "year": 2017, "url": "https://pubmed.ncbi.nlm.nih.gov/28637448/", "type": "review", "authors": "Sowah D, Fan X, Dennett L, Hagtvedt R, Straube S", "expertise": "Systematic review comparing vitamin D status across occupations, University of Alberta" },
+    { "id": "chellappa-2021", "title": "Daytime eating prevents internal circadian misalignment and glucose intolerance in night work", "publisher": "Science Advances", "year": 2021, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641939/", "type": "rct", "authors": "Chellappa SL, Qian J, Vujovic N, et al.", "expertise": "Randomised 14-day in-laboratory circadian trial, Brigham and Women's Hospital and Harvard Medical School" },
+    { "id": "lowden-2010", "title": "Eating and shift work — effects on habits, metabolism and performance", "publisher": "Scandinavian Journal of Work, Environment and Health", "year": 2010, "url": "https://pubmed.ncbi.nlm.nih.gov/20143038/", "type": "review", "authors": "Lowden A, Moreno C, Holmbäck U, Lennernäs M, Tucker P", "expertise": "Occupational-health review by shift-work researchers, with dietary guidance for shift workers" },
+    { "id": "paluch-2022", "title": "Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts", "publisher": "Lancet Public Health", "year": 2022, "url": "https://pubmed.ncbi.nlm.nih.gov/35247352/", "type": "meta-analysis", "authors": "Paluch AE, Bajpai S, Bassett DR, et al.; Steps for Health Collaborative", "expertise": "Pooled analysis of 47,471 adults in 15 cohorts, CDC-funded" },
+    { "id": "kreider-2017", "title": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine", "publisher": "Journal of the International Society of Sports Nutrition", "year": 2017, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/", "type": "guideline", "authors": "Kreider RB, Kalman DS, Antonio J, et al.", "expertise": "Society position stand; consistent with the independent NIH ODS summary" },
+    { "id": "mountjoy-2023", "title": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)", "publisher": "British Journal of Sports Medicine", "year": 2023, "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/", "type": "guideline", "authors": "Mountjoy M, Ackerman KE, Bailey DM, et al.", "expertise": "IOC expert consensus on low energy availability in female and male athletes" },
+    { "id": "colberg-2016", "title": "Physical Activity/Exercise and Diabetes: A Position Statement of the American Diabetes Association", "publisher": "Diabetes Care", "year": 2016, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6908414/", "type": "guideline", "authors": "Colberg SR, Sigal RJ, Yardley JE, et al.", "expertise": "American Diabetes Association position statement; exercise hypoglycaemia risk with insulin or sulfonylureas" },
+    { "id": "kdigo-2024", "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", "publisher": "Kidney International", "year": 2024, "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/", "type": "guideline", "authors": "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group", "expertise": "International nephrology guideline; 0.8 g/kg protein in CKD G3-G5 and avoid more than 1.3 g/kg" },
+    { "id": "melina-2016", "title": "Position of the Academy of Nutrition and Dietetics: Vegetarian Diets", "publisher": "Journal of the Academy of Nutrition and Dietetics", "year": 2016, "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/", "type": "guideline", "authors": "Melina V, Craig W, Levin S", "expertise": "Registered dietitians' professional body position paper" },
+    { "id": "iom-2001-iron", "title": "Iron. In: Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc", "publisher": "National Academies Press (Institute of Medicine)", "year": 2001, "url": "https://nap.nationalacademies.org/read/10026/chapter/11", "type": "guideline", "authors": "Institute of Medicine, Food and Nutrition Board", "expertise": "The US DRI report itself; source of the 1.8-times vegetarian and 30% exercise iron adjustments" },
+    { "id": "iom-2001-zinc", "title": "Zinc. In: Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc", "publisher": "National Academies Press (Institute of Medicine)", "year": 2001, "url": "https://nap.nationalacademies.org/read/10026/chapter/14", "type": "guideline", "authors": "Institute of Medicine, Food and Nutrition Board", "expertise": "The US DRI report itself; states zinc needs may be up to 50% higher for vegetarians" },
+    { "id": "ods-calcium", "title": "Calcium — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2026, "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table; updated June 2026" },
+    { "id": "ods-iron", "title": "Iron — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table, including pregnancy values; updated September 2025" },
+    { "id": "ods-magnesium", "title": "Magnesium — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2026, "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table; updated January 2026" },
+    { "id": "ods-potassium", "title": "Potassium — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2022, "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the 2019 NASEM Adequate Intakes; updated June 2022" },
+    { "id": "ods-zinc", "title": "Zinc — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2026, "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table; updated January 2026" },
+    { "id": "ods-vita", "title": "Vitamin A and Carotenoids — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table; updated March 2025" },
+    { "id": "ods-vitc", "title": "Vitamin C — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table; updated July 2025" },
+    { "id": "ods-folate", "title": "Folate — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2022, "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table; updated November 2022" },
+    { "id": "ods-b12", "title": "Vitamin B12 — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table and food values; updated July 2025" },
+    { "id": "ods-vitd", "title": "Vitamin D — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table; updated June 2025" },
+    { "id": "ods-b6", "title": "Vitamin B6 — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2023, "url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US RDA table; updated June 2023" },
+    { "id": "ods-choline", "title": "Choline — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2022, "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US Adequate Intakes; updated June 2022" },
+    { "id": "ods-vitk", "title": "Vitamin K — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2021, "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet with the US Adequate Intakes; updated March 2021" },
+    { "id": "ods-iodine", "title": "Iodine — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2024, "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet; names vegans as at risk and lists food iodine values" },
+    { "id": "ods-omega3", "title": "Omega-3 Fatty Acids — Fact Sheet for Health Professionals", "publisher": "NIH Office of Dietary Supplements", "year": 2025, "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/", "type": "fact-sheet", "authors": "NIH Office of Dietary Supplements", "expertise": "NIH ODS expert fact sheet; ALA is the only essential omega-3 and has an AI; no DRI exists for EPA or DHA" }
+  ]
+}

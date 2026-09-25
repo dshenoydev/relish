@@ -126,6 +126,25 @@ Status legend: `idea` → `researched` → `specified` → `building` → `shipp
 - **Output:** plates II Questions, III Gametime, XI Cell atlas, XII Chemistry, XIII Illness; a
   "If you go without it" takeaway and a cascade drop-down in every index entry.
 
+### P-010 · Plan builder: combinable prototypes, knobs, and a month of batch cooking
+- **Date:** 2026-09-25 · **Status:** shipped to preview (plate IV of the atlas)
+- **Ask (verbatim):** "Now take this one step further and construct prototypes that we can combine.
+  The weightlifting thinker is for different things to do. Construct the diet that should go on for
+  that particular thing and then we can move knots to commit to different levels and different
+  activities. The nutritional plan for that should change too. That should improve the variety of
+  nutritional information we should offer, assuming we work twice a week for 4 weeks (so that's 8
+  batches of 3 unique meals each and keeping each meal week). Build that."
+- **Interpretation:** "knots" = knobs; "work twice a week" = batch-cook twice a week; "keeping" =
+  how long each dish keeps. 8 cooking sessions × 3 dishes (morning, midday, evening) = 24 unique
+  dishes a month, none repeated. Twice a week matches USDA's 3–4 day leftover rule.
+- **Built:** 6 stackable prototypes (weightlifter, runner/rider, thinker, night-shift worker, heat
+  worker, walker) with knobs (days, minutes or hours, intensity); personal knobs (sex, age, weight,
+  height, goal, diet pattern, exclusions, household size); targets with reasons and evidence grades;
+  74-recipe library (44 South Asian, 30 global) whose nutrients are computed from USDA SR Legacy and
+  IFCT 2017; portions scaled per person; add-ons to close gaps; shopping list per batch; freeze notes
+  when a dish keeps fewer days than its batch; month coverage and an honest gaps panel.
+- **Relish policy kept:** no calorie counting. Energy only sizes portions and sits in a drop-down.
+
 ### P-005 · prompts.md living archive
 - **Date:** 2026-09-23 · **Status:** shipped (this file)
 - **Ask (verbatim):** "Start a prompts.md file so that we can have a living archive of all the

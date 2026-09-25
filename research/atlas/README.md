@@ -39,6 +39,20 @@ the chemistry, and illness case studies, under [PROTOCOL-2.md](PROTOCOL-2.md).
 | Cell | 21 cell types: organ → tissue → cell zoom, a drawn cell with compartments, counts, turnover, what each consumes and how it copes without | `cells.json` | [cell-atlas/LOG.md](cell-atlas/LOG.md) |
 | D | 24 illness case studies (infection, inherited, autoimmune, chronic, treatment) | `cases.json` | [d-cases/LOG.md](d-cases/LOG.md) |
 
+**Round 3 (2026-09-25): the plan builder** under [PROTOCOL-3.md](PROTOCOL-3.md).
+
+| Queen | Territory | Output | Log |
+|---|---|---|---|
+| K | The science behind every knob: energy (Mifflin-St Jeor, PAL, Compendium METs), protein, carbohydrate, fat, fibre, water, sodium; US and ICMR reference intakes; diet-pattern and activity adjustments | `planner.json` | [k-planner/LOG.md](k-planner/LOG.md) |
+| R1 | 44 South Asian batch-friendly recipes and add-ons | `recipes-south-asian.json` | [r1-recipes/LOG.md](r1-recipes/LOG.md) |
+| R2 | 30 global batch-friendly recipes | `recipes-global.json` | [r2-recipes/LOG.md](r2-recipes/LOG.md) |
+
+Recipe nutrients are not written by hand: `scripts/atlas/build-foods.mjs` compiles every
+ingredient from USDA FoodData Central SR Legacy (CC0) and the Indian Food Composition Tables 2017
+into `foods.json`, and the engine (`src/atlas/planner/engine.js`) sums them. R1 caught and fixed a
+unit bug in that script (IFCT values are stored in grams). `scripts/atlas/test-planner.mjs` checks
+four profiles for 24 unique dishes, diet and exclusion filters, and coverage.
+
 External datasets ingested by script (`scripts/atlas/fetch-worldbank.mjs`):
 - World Bank World Development Indicators (WHO/UNICEF source data): anaemia in women, children and
   pregnant women; vitamin A supplementation; iodised salt; stunting. Latest year per country.

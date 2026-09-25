@@ -138,6 +138,13 @@ export const cellById = new Map(cells.map((c) => [c.id, c]));
 export const questions = questionFiles.flatMap((f) => f.questions || []);
 export const rotation = questionFiles.map((f) => f.rotation).find((r) => r && Array.isArray(r.weeks)) || null;
 export const cases = caseFiles.flatMap((f) => f.cases || []);
+// ---------- part 3: plan builder ----------
+export const planner = pick("planner")[0] || null;
+export const recipes = pick("recipes-").flatMap((f) => f.recipes || []);
+export const foodTable = (pick("foods")[0] || {}).foods || {};
+const plannerRefs = refIndex([...pick("planner"), ...pick("recipes-")].flatMap((f) => f.refs || []));
+for (const [k, v] of plannerRefs) part2Refs.set(k, v);
+
 export function pathwayName(id) { return pathwayById.get(id)?.name || id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }
 export function cellName(id) { return cellById.get(id)?.name || id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }
 

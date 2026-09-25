@@ -37,6 +37,7 @@ async function worker() {
   while (i < list.length) {
     const t = list[i++];
     if (prev[t]?.thumb) { out[t] = prev[t]; continue; }
+    await new Promise((r) => setTimeout(r, 700)); // stay under Wikipedia's REST rate limit
     try {
       const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, "_"))}`, { headers: { "user-agent": UA } });
       if (!res.ok) { missing.push(`${t} (HTTP ${res.status})`); continue; }
@@ -53,7 +54,7 @@ async function worker() {
     }
   }
 }
-await Promise.all(Array.from({ length: 6 }, worker));
+await Promise.all(Array.from({ length: 2 }, worker));
 
 // verify the rewritten 400px thumbnails actually exist; fall back to the API's own URL if not
 for (const [t, v] of Object.entries(out)) {

@@ -70,6 +70,10 @@ When educator mode is on for the current person:
   `node scripts/atlas/validate.mjs --net` (must report 0 errors). Vercel project
   `relish-nutrient-atlas` (Amit's personal scope `mittfaces-projects`); `vercel.json` redirects `/`
   to `/atlas` on Vercel only. To embed in Relish later, just link to `/atlas` on Cloudflare.
+- **Plan builder** (atlas plate IV): `src/atlas/planner/`. Recipes in `src/atlas/data/recipes-*.json`
+  reference ingredients as `usda:<fdc_id>` or `ifct:<code>`; run `node scripts/atlas/build-foods.mjs`
+  after editing recipes (needs the SR Legacy CSV + `@ifct2017/compositions`; set FOOD_DATA_DIR), then
+  `node scripts/atlas/test-planner.mjs`. Never hand-type nutrient values into recipes.
 
 ## Hard rules
 - **Never fabricate a citation, a statistic, a testimonial, or a credential.** LLMs invent

@@ -8,6 +8,11 @@ import { plant, stash, toggleHave, useGarden } from "../gardenStore";
 import { usePlanState, usePlanModel } from "../../atlas/planner/planStore";
 import { minimumSolved } from "../../atlas/data";
 import { EXPORT_TARGETS, SHOP_TARGETS, shopRows, shopText, shopTitle } from "../exports";
+import { Fold } from "../../ui/Fold.jsx";
+import Icon from "../../ui/Icon.jsx";
+import { EXPORT_ICONS } from "../scrolly";
+
+const FIRST = 6;
 
 const byPattern = (p) => (p === "vegan" ? "strength-woman-vegan" : ["vegetarian", "eggetarian"].includes(p) ? "strength-woman-vegetarian" : "strength-man-omnivore");
 const fmtG = (g) => (g >= 1000 ? `${(Math.round(g / 100) / 10).toLocaleString()} kg` : `${Math.max(1, Math.round(g))} g`);
@@ -38,15 +43,27 @@ export default function ShopExport({ cp, id, ui }) {
   const title = from === "meals" || !b ? "Relish shopping list: a week of the three meals" : shopTitle(b);
   const src = cp.sourceLabels || {};
   const amazon = EXPORT_TARGETS.amazon;
+  const item = (r) => (
+    <li key={r.id} className={g.have[r.id] ? "is-have" : ""}>
+      <label>
+        <input type="checkbox" checked={!!g.have[r.id]} onChange={() => toggleHave(r.id)} />
+        <span className="st-list-name">{r.display}</span>
+        <span className="st-list-g">{fmtG(r.grams)}</span>
+      </label>
+      <a className="st-list-search" href={amazon.search(r.name)} target="_blank" rel="noopener noreferrer" aria-label={`Search Amazon for ${r.name}`}><Icon name="search" size={16} /></a>
+    </li>
+  );
 
   return (
     <CheckpointCard kicker={cp.kicker} title={cp.title} intro={cp.intro} success={fire} className="st-cp-shop">
       {Array.isArray(cp.rules) && cp.rules.length > 0 && (
-        <ol className="st-rules">
-          {cp.rules.map((r, i) => (
-            <li key={i}><b>{r.rule}</b> {r.why} <SourcePill src={r.src} /></li>
-          ))}
-        </ol>
+        <Fold icon="info" title={cp.rulesTitle || "Three money rules"} preview={cp.rules[0].rule} className="st-fold" level={4}>
+          <ol className="st-rules">
+            {cp.rules.map((r, i) => (
+              <li key={i}><b>{r.rule}</b> {r.why} <SourcePill src={r.src} /></li>
+            ))}
+          </ol>
+        </Fold>
       )}
       {b && (
         <div className="st-seg" role="tablist" aria-label="Which list">
@@ -55,23 +72,21 @@ export default function ShopExport({ cp, id, ui }) {
         </div>
       )}
       <fieldset className="st-list">
-        <legend className="st-list-l">{cp.haveLabel || "Tick what you already have"}</legend>
-        <ul>
-          {rows.map((r) => (
-            <li key={r.id} className={g.have[r.id] ? "is-have" : ""}>
-              <label>
-                <input type="checkbox" checked={!!g.have[r.id]} onChange={() => toggleHave(r.id)} />
-                <span className="st-list-name">{r.display}</span>
-                <span className="st-list-g">{fmtG(r.grams)}</span>
-              </label>
-              <a className="st-list-search" href={amazon.search(r.name)} target="_blank" rel="noopener noreferrer" aria-label={`Search Amazon for ${r.name}`}>Amazon ↗</a>
-            </li>
-          ))}
-        </ul>
+        <legend className="st-list-l"><Icon name="list" size={18} /> {cp.listTitle || "Shopping list"} <span className="st-list-count">{left.length} of {rows.length} left</span></legend>
+        <p className="st-list-help">{cp.haveLabel || "Tick what you already have"}</p>
+        <ul>{rows.slice(0, FIRST).map(item)}</ul>
+        {rows.length > FIRST && (
+          <details className="st-list-more">
+            <summary className="st-list-more-btn">Show all ({rows.length - FIRST} more) <Icon name="chevron" size={16} /></summary>
+            <ul>{rows.slice(FIRST).map(item)}</ul>
+          </details>
+        )}
       </fieldset>
-      <ExportRow ids={SHOP_TARGETS} ui={ui}
-        getPayload={() => ({ title, text: shopText(left, title), items: left, slug: "relish-shopping-list" })}
-        onDone={() => { plant(id, "fruit"); stash("shop", { title, text: shopText(left, title), kind: "shop" }); setFire((f) => f + 1); setSaved(true); }} />
+      <Fold icon="share" title={cp.takeTitle || "Send the list"} preview={cp.takePreview} className="st-fold st-take" level={4}>
+        <ExportRow ids={SHOP_TARGETS} ui={ui} icons={EXPORT_ICONS}
+          getPayload={() => ({ title, text: shopText(left, title), items: left, slug: "relish-shopping-list" })}
+          onDone={() => { plant(id, "fruit"); stash("shop", { title, text: shopText(left, title), kind: "shop" }); setFire((f) => f + 1); setSaved(true); }} />
+      </Fold>
       {saved && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.exportDone}</p>}
     </CheckpointCard>
   );

@@ -4,6 +4,7 @@
 import { Link } from "react-router-dom";
 import { CheckpointCard } from "../bits";
 import { BasketList } from "../Basket";
+import { Fold } from "../../ui/Fold.jsx";
 
 const openChat = () => document.querySelector(".st-chat .ar-launch")?.click();
 
@@ -27,9 +28,11 @@ export default function Finale({ cp, ui, chapters = [] }) {
         <Link to="/atlas" className="st-btn st-btn-big st-btn-ink">{cp.atlasCta || "Open the atlas"} →</Link>
       </div>
       {doors.length > 0 && (
-        <ul className="st-doors">
-          {doors.map(([pid, label]) => <li key={pid}><Link to={`/atlas#${pid}`}>{label}</Link></li>)}
-        </ul>
+        <Fold icon="map" title={cp.doorsTitle || "Every atlas page this story points to"} preview={`${doors.length} pages: ${doors.slice(0, 3).map((d) => d[1]).join(", ")}…`} className="st-fold" level={4}>
+          <ul className="st-doors">
+            {doors.map(([pid, label]) => <li key={pid}><Link to={`/atlas#${pid}`}>{label}</Link></li>)}
+          </ul>
+        </Fold>
       )}
       {cp.signoff && <p className="st-signoff">{cp.signoff}</p>}
     </CheckpointCard>

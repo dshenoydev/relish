@@ -157,11 +157,12 @@
   .atlas .start-art { position: absolute; right: clamp(16px, 4vw, 40px); top: clamp(12px, 3vw, 28px); width: 230px; margin: 0; }
   .atlas .start:has(.start-art) .start-promise { max-width: min(60ch, calc(100% - 270px)); min-height: 160px; }
 }
-.atlas .plate-head:has(> .plate-art) { grid-template-columns: 110px 1fr minmax(150px, 240px); }
-.atlas .plate-art { grid-column: 3; grid-row: 1 / span 4; align-self: start; }
+.atlas .plate-head:has(> .plate-art) { grid-template-columns: 1fr minmax(120px, 200px); }
+.atlas .plate-art { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
 @media (max-width: 720px) {
+  /* decorative: never push the plate's content down on a phone */
   .atlas .plate-head:has(> .plate-art) { grid-template-columns: 1fr; }
-  .atlas .plate-art { grid-column: 1; grid-row: auto; width: min(70%, 280px); margin-top: 14px; }
+  .atlas .plate-art { display: none; }
 }
 
 /* ─── reduced motion: everything stands still, nothing is lost ─── */

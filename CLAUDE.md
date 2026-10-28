@@ -104,6 +104,13 @@ When educator mode is on for the current person:
   from `rates.json`; `node scripts/you/test-plan.mjs`. **Activity finder** `functions/api/activities.js` (+ `_lib/activities.js`,
   `node scripts/you/test-finder.mjs`): OpenStreetMap Overpass + Nominatim, Origin-locked, Groq only words the sentence and is
   name-checked. Overpass is a free public service and goes down (502s on 2026-10-28); the UI shows "busy".
+  **Shared UI** `src/ui/` (rules + look in `docs/ui-mobile.md`): `TopBar` on every page, `PageHead`, `Fold`, `MoreList`,
+  `Icon`, `PixelIcon`, `RouteTransition`; check phones with `node scripts/ui/phone-shots.mjs` (PowerShell, not Git Bash).
+  **Glossary** `src/content/glossary.json` (177 terms) → underlined `<Term>` popovers via `glossify` in the article reader,
+  page `/glossary`; check `node scripts/glossary/check-glossary.mjs`. **Chatbot-readable**: `npm run build` runs
+  `scripts/seo/prerender.mjs` (static HTML per route as `<route>.html`, JSON-LD, sitemap, robots, llms.txt, llms-full.txt,
+  .md twins); check `node scripts/seo/check-prerender.mjs`. Never add a `/* /index.html 200` catch-all to `_redirects`
+  (it shadows the pre-rendered files; Pages does SPA fallback itself when there is no top-level 404.html).
   Gemini image generation is blocked on the org Google account in Chrome "Browser 1"; use `/u/1/`, and its
   "Create image" tool, and expect failures when the machine's CPU is saturated. Article pages must not import the
   atlas data: use `story/scrollyCore`, `story/bitsLite`, `story/exportCore` (not `scrolly`/`bits`/`exports`);

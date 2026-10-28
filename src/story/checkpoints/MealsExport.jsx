@@ -10,7 +10,12 @@ import { minimumSolved } from "../../atlas/data";
 import { usePlanState } from "../../atlas/planner/planStore";
 import { MEAL_TARGETS, mealsMarkdown, mealsHtml, mealsCsv, mealsIcs, mealsGcalUrl, mealsPrintHtml } from "../exports";
 
+import { Fold } from "../../ui/Fold.jsx";
+import Icon from "../../ui/Icon.jsx";
+import { EXPORT_ICONS } from "../scrolly";
+
 const SLOT = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
+const SLOT_ICON = { breakfast: "spark", lunch: "bowl", dinner: "moon" };
 const byPattern = (p) => (p === "vegan" ? "strength-woman-vegan" : ["vegetarian", "eggetarian"].includes(p) ? "strength-woman-vegetarian" : "strength-man-omnivore");
 
 export default function MealsExport({ cp, id, ui }) {
@@ -50,19 +55,29 @@ export default function MealsExport({ cp, id, ui }) {
             <motion.article key={`${sol.profile}-${m.slot}`} className="st-meal"
               initial={reduced ? false : { opacity: 0, y: 30, rotate: i % 2 ? 2 : -2 }} animate={{ opacity: 1, y: 0, rotate: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: -20 }} transition={{ type: "spring", stiffness: 220, damping: 20, delay: i * 0.08 }}>
-              <span className="st-meal-slot">{SLOT[m.slot] || m.slot}</span>
+              <p className="st-meal-slot"><Icon name={SLOT_ICON[m.slot] || "bowl"} size={16} /> {SLOT[m.slot] || m.slot}</p>
               <h4>{m.name}</h4>
               {m.cuisine && <p className="st-meal-c">{m.cuisine}</p>}
-              <ul className="st-meal-items">
-                {(m.items || []).map((it) => <li key={it.food + it.as}><b>{Math.max(1, Math.round(it.grams))} g</b> {it.as}</li>)}
-              </ul>
-              {m.method && <details className="st-meal-how"><summary>{ui?.method || "How"}</summary><p>{m.method}</p>{m.keeps && <p><i>{m.keeps}</i></p>}</details>}
+              <details className="st-meal-how">
+                <summary>
+                  <span>{cp.recipeLabel || "Ingredients and method"}</span>
+                  <span className="st-meal-peek">{(m.items || []).length} items</span>
+                  <Icon name="chevron" size={16} className="st-meal-chev" />
+                </summary>
+                <ul className="st-meal-items">
+                  {(m.items || []).map((it) => <li key={it.food + it.as}><b>{Math.max(1, Math.round(it.grams))} g</b> <span>{it.as}</span></li>)}
+                </ul>
+                {m.method && <p className="st-meal-method">{m.method}</p>}
+                {m.keeps && <p className="st-meal-keeps"><i>{m.keeps}</i></p>}
+              </details>
             </motion.article>
           ))}
         </AnimatePresence>
       </div>
-      <ExportRow ids={MEAL_TARGETS} ui={ui} getPayload={() => payload} labels={labels}
-        onDone={() => { plant(id, "fruit"); stash("meals", { title, text: payload.markdown, markdown: payload.markdown, html: payload.html, kind: "meals" }); setFire((f) => f + 1); setSaved(true); }} />
+      <Fold icon="download" title={cp.takeTitle || "Take them with you"} preview={cp.takePreview} className="st-fold st-take" level={4}>
+        <ExportRow ids={MEAL_TARGETS} ui={ui} getPayload={() => payload} labels={labels} icons={EXPORT_ICONS}
+          onDone={() => { plant(id, "fruit"); stash("meals", { title, text: payload.markdown, markdown: payload.markdown, html: payload.html, kind: "meals" }); setFire((f) => f + 1); setSaved(true); }} />
+      </Fold>
       {saved && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.exportDone}</p>}
     </CheckpointCard>
   );

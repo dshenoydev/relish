@@ -248,6 +248,14 @@ export default function AskRelish({ onOpenNutrient, onJump }) {
   const scroller = useRef(null);
   const panel = useRef(null);
 
+  // on phones the launcher waits until the reader is past the page head, so it never sits over the first screen
+  const [away, setAway] = useState(true);
+  useEffect(() => {
+    const on = () => setAway(window.scrollY < 480);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   useEffect(() => saveMsgs(messages), [messages]);
   useEffect(() => () => abort.current?.abort(), []);
   useEffect(() => { if (open) setTimeout(() => field.current?.focus(), 30); }, [open]);
@@ -327,7 +335,7 @@ export default function AskRelish({ onOpenNutrient, onJump }) {
   return (
     <>
       {!open && (
-        <button ref={launcher} type="button" className="ar-launch" onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <button ref={launcher} type="button" className={`ar-launch${away ? " is-away" : ""}`} onClick={() => setOpen(true)} aria-haspopup="dialog">
           <Sprout /> <span>Ask Relish</span>
         </button>
       )}

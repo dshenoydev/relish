@@ -190,8 +190,8 @@ export default function QuickStart({ onOpenNutrient, onJump }) {
     <div className="qs">
       <div className="qs-you">
         <p className="qs-guess">
-          <b>Your plan is already built</b> for a guess at you: a {s.age}-year-old {s.sex === "female" ? "woman" : "man"}, {s.weightKg} kg, {s.heightCm} cm,
-          eating {pattern}, {preset ? preset.name.replace(/^The /, "the ").toLowerCase() : "your own mix of days"}. Change anything and it rebuilds.
+          <b>Built for a guess at you:</b> a {s.age}-year-old {s.sex === "female" ? "woman" : "man"}, {s.weightKg} kg, {s.heightCm} cm,
+          eating {pattern}, {preset ? preset.name.replace(/^The /, "the ").toLowerCase() : "your own mix of days"}. Change anything; it rebuilds.
         </p>
         <div className="qs-controls">
           <div className="seg seg-sm">{[["female", "Woman"], ["male", "Man"]].map(([k, l]) => <button key={k} type="button" className={s.sex === k ? "is-active" : ""} onClick={() => set({ sex: k })}>{l}</button>)}</div>
@@ -202,7 +202,7 @@ export default function QuickStart({ onOpenNutrient, onJump }) {
           <div className="qs-row"><span className="mini-k">Your days</span><div className="chips">{PRESETS.map((p) => <Chip key={p.name} active={preset === p} onClick={() => set({ on: p.on })}>{p.name}</Chip>)}</div></div>
           <div className="qs-row"><span className="mini-k">Goal</span><div className="seg seg-sm">{GOALS.map(([k, l]) => <button key={k} type="button" className={s.goal === k ? "is-active" : ""} onClick={() => set({ goal: k })}>{l}</button>)}</div></div>
         </div>
-        <button type="button" className="xlink" onClick={() => onJump("plan")}>Everything else (allergies, household, how you cook) is in Plate VI →</button>
+        <button type="button" className="xlink" onClick={() => onJump("plan")}>Allergies, household, how you cook: Plate VI →</button>
       </div>
 
       <div className="qs-beyond">
@@ -211,15 +211,18 @@ export default function QuickStart({ onOpenNutrient, onJump }) {
           <figcaption>The plate: a meal's shape</figcaption>
         </figure>
         <div className="qs-bar-wrap">
-          <div className="qs-bar-head"><b>{met} of {items.length}</b> met on an average day of your month <span>· the bar: what's in it, for your body</span></div>
+          <div className="qs-bar-head"><b>{met} of {items.length}</b> met on an average day of your month</div>
           <FlyBar items={items} onPick={pick} />
         </div>
       </div>
+      <details className="qs-why-fold">
+        <summary>Why a bar, not just the plate?</summary>
       <p className="qs-why prose small">
         The Healthy Eating Plate gives a meal its shape: half vegetables and fruit, a quarter whole grains, a quarter protein. Its sections are
         proportions, not amounts, and it names no single vitamin or mineral. <Refs ids={["hsph-plate"]} inline /> So a plate can look right and still
         leave your week short. The bar goes beyond the plate: the same food, counted against what your body needs. Tap any column to read about that nutrient.
       </p>
+      </details>
 
       <div className="qs-insights">
         <h3 className="pb-h">What to do with it</h3>

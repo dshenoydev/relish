@@ -173,13 +173,14 @@ export default function NutrientIndex({ onMap, onBody, onCell, onPathway, focus 
   const [status, setStatus] = useState("all");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(() => new Set());
+  const [all, setAll] = useState(false);
 
   useEffect(() => {
     const m = window.location.hash.match(/n=([a-z0-9-]+)/);
-    if (m) setOpen(new Set([m[1]]));
+    if (m) { setOpen(new Set([m[1]])); setAll(true); }
   }, []);
   useEffect(() => {
-    if (focus) setOpen((s) => new Set([...s, focus]));
+    if (focus) { setOpen((s) => new Set([...s, focus])); setAll(true); }
   }, [focus]);
 
   const list = useMemo(() => {
@@ -203,6 +204,10 @@ export default function NutrientIndex({ onMap, onBody, onCell, onPathway, focus 
       return next;
     });
 
+  // a preview of the index until the reader filters, searches, asks for all, or arrives at an entry
+  const PREVIEW = 8;
+  const filtered = !!q.trim() || cls !== "all" || status !== "all";
+  const shown = all || filtered || list.length <= PREVIEW + 1 ? list : list.slice(0, PREVIEW);
   const statuses = [...new Set(nutrients.map((n) => n.status))].filter(Boolean);
 
   if (!nutrients.length) return <p className="empty-note">The index is being compiled.</p>;
@@ -231,7 +236,7 @@ export default function NutrientIndex({ onMap, onBody, onCell, onPathway, focus 
       </div>
 
       <ol className="index-list">
-        {list.map((n) => {
+        {shown.map((n) => {
           const isOpen = open.has(n.id);
           return (
             <li key={n.id} id={`n-${n.id}`} className={`nrow cls-${n.class}${isOpen ? " is-open" : ""}`}>
@@ -252,6 +257,11 @@ export default function NutrientIndex({ onMap, onBody, onCell, onPathway, focus 
           );
         })}
       </ol>
+      {shown.length < list.length && (
+        <button type="button" className="more-btn" onClick={() => setAll(true)}>
+          Show all {list.length} nutrients <span className="more-n">+{list.length - shown.length}</span>
+        </button>
+      )}
       {list.length === 0 && <p className="empty-note">Nothing matches “{q}”. Try a food, a mineral, or a body part.</p>}
     </div>
   );

@@ -1,23 +1,34 @@
-// /articles: the library. "I'm coming to Relish because…" finder, the Boston year as a month ribbon (tap a month to
-// see what's useful then), search, and filters by kind. Reads only catalog.json, never article bodies.
+// /articles: the library. A plain head, the "What brings you here?" finder, then browse: search, month and kind
+// filters, and every shelf as a fold (preview first, open if curious). Reads only catalog.json, never article bodies.
+// Layout rules: docs/ui-mobile.md.
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { MotionConfig, motion, AnimatePresence } from "framer-motion";
 import { useReducedMotion, FORCE_MOTION } from "../story/motion";
 import "../story/story.css";
 import "./articles.css";
-import HandTitle from "../story/HandTitle";
-import { RelishLogo } from "../logo";
 import IntentFinder, { ArticleCard, HelpCard } from "./IntentFinder";
-import ArticleArt from "./ArticleArt";
 import { Motif } from "./ArticleScene";
-import { CATALOG, search, recommend, rightNow, nowMonth, KIND_LABEL, MONTHS } from "./recommend";
-import { SEASON_CLIP, artReady } from "./art";
+import ArNav from "./ArNav";
+import { PageHead, Fold, MoreList } from "../ui/Fold.jsx";
+import { CATALOG, search, recommend, rightNow, nowMonth, MONTHS } from "./recommend";
+import { KIND_ICON } from "./meta";
 
 const SEASON_OF = (m) => (m === 12 || m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "fall");
 const MOTIF_OF = { winter: "snow", spring: "petals", summer: "sun", fall: "leaves" };
+const SEASONS = [["winter", "Winter", "moon"], ["spring", "Spring", "leaf"], ["summer", "Summer", "spark"], ["fall", "Fall", "leaf"]];
 const KIND_ORDER = ["rescue", "train", "cook", "sleep", "quest", "mind", "science", "season", "festival", "vacation", "stretch", "work", "life", "goal", "home", "start"];
-const KIND_PLURAL = { rescue: "When it goes off the rails", train: "Train", cook: "Kitchen life", sleep: "Sleep", quest: "Side quests: find what feeds you", mind: "Mindset", science: "How it works", season: "Seasons", festival: "Festivals & fasts", vacation: "Getaways", stretch: "Hard stretches", work: "Work", life: "Life stages", goal: "Goals & conditions", home: "Home & culture", start: "Start here" };
+const KIND_PLURAL = { rescue: "When it goes off the rails", train: "Train", cook: "Kitchen life", sleep: "Sleep", quest: "Side quests", mind: "Mindset", science: "How it works", season: "Seasons", festival: "Festivals & fasts", vacation: "Getaways", stretch: "Hard stretches", work: "Work", life: "Life stages", goal: "Goals & conditions", home: "Home & culture", start: "Start here" };
+const preview = (items) => items.slice(0, 3).map((a) => a.title).join(" · ");
+const card = (a) => <ArticleCard key={a.slug} a={a} />;
+
+function Shelf({ id, icon, title, items, open = false, initial = 6 }) {
+  if (!items.length) return null;
+  return (
+    <Fold id={id} icon={icon} title={title} meta={String(items.length)} preview={preview(items)} defaultOpen={open} className="ar-fold">
+      <MoreList items={items} initial={initial} render={card} className="ar-grid" />
+    </Fold>
+  );
+}
 
 export default function LibraryPage() {
   const reduced = useReducedMotion();
@@ -30,7 +41,7 @@ export default function LibraryPage() {
 
   useEffect(() => {
     const prev = document.title;
-    document.title = "The Relish year · Relish";
+    document.title = "Library · Relish";
     return () => { document.title = prev; };
   }, []);
   useEffect(() => {
@@ -50,108 +61,72 @@ export default function LibraryPage() {
   const filtered = !!(q.trim() || kind || month);
   // the same help cards as the finder: crisis, eating-disorder, medical red flags, no money for food
   const safety = useMemo(() => (q.trim() ? recommend(q).safety : null), [q]);
-  const monthFest = (m) => CATALOG.filter((a) => a.months.includes(m) && (a.kind === "festival" || a.kind === "vacation" || a.kind === "stretch")).map((a) => a.title);
-  const clip = SEASON_CLIP[season];
-  const pop = (i) => (reduced ? {} : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 }, transition: { type: "spring", stiffness: 240, damping: 24, delay: Math.min(i, 12) * 0.03 } });
+  const kinds = KIND_ORDER.filter((k) => CATALOG.some((a) => a.kind === k));
 
   return (
-    <MotionConfig reducedMotion={FORCE_MOTION ? "never" : "user"}>
-      <div className={`story ar ar-lib ar-season-${season}${FORCE_MOTION ? " force-motion" : ""}`}>
-        <a className="st-skip" href="#ar-lib-main">Skip to the articles</a>
-        <nav className="st-bar" aria-label="Relish">
-          <Link to="/" className="st-bar-home" aria-label="Relish home"><RelishLogo variant="pom" size={0.56} /></Link>
-          <span className="ar-bar-r">
-            <Link to="/for" className="st-bar-atlas">Find your corner</Link>
-            <Link to="/play" className="st-bar-atlas">Arcade</Link>
-            <Link to="/you" className="st-bar-atlas">Future you</Link>
-            <Link to="/story" className="st-bar-atlas">The short version →</Link>
-          </span>
-        </nav>
+    <div className={`story ar ar-lib ar-season-${season}${FORCE_MOTION ? " force-motion" : ""}`}>
+      <a className="st-skip" href="#ar-lib-main">Skip to the articles</a>
+      <ArNav here="/articles" />
 
-        <header className="ar-hero ar-lib-hero">
-          <Motif motif={MOTIF_OF[season]} reduced={reduced} count={24} />
-          <div className="ar-hero-inner">
-            <span className="st-kicker">Boston · all year</span>
-            <HandTitle as="h1" text="The Relish year" className="ar-title" />
-            <p className="ar-dek">Short, scrollable, actually useful. Seasons, festivals, getaways and the long grey stretches in between. {CATALOG.length} of them, every fact sourced.</p>
-          </div>
-          {artReady(clip) && <div className="ar-hero-art ar-lib-clip"><ArticleArt name={clip} /></div>}
-        </header>
+      <div className="ar-lib-head">
+        <Motif motif={MOTIF_OF[season]} reduced={reduced} count={10} />
+        <PageHead icon="book" kicker="Library" title="The Relish year"
+          lede={`${CATALOG.length} three-minute reads for life in Boston. Every fact sourced.`} />
+      </div>
 
-        <IntentFinder compact />
+      <IntentFinder compact title="What brings you here?" idleList={false} />
 
-        <section className="ar-year" aria-labelledby="ar-year-t">
-          <h2 id="ar-year-t" className="ar-block-title">Your year in Boston</h2>
-          <div className="ar-ribbon" role="group" aria-label="Pick a month">
+      <main id="ar-lib-main" className="ar-lib-main">
+        <section className="ar-browse" aria-labelledby="ar-browse-t">
+          <h2 id="ar-browse-t" className="ar-h2">Browse</h2>
+          <label className="ar-search">
+            <span className="sr-only">Search articles</span>
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: diwali, night shift, toddler…" />
+          </label>
+          <div className="ar-row" role="group" aria-label="Pick a month">
             {MONTHS.map((name, i) => {
               const m = i + 1;
-              const s = SEASON_OF(m);
-              const fest = monthFest(m);
               return (
-                <motion.button key={m} type="button" className={`ar-month ar-s-${s}${m === here ? " is-here" : ""}${m === month ? " is-on" : ""}`}
-                  aria-pressed={m === month} onClick={() => setMonth(m === month ? 0 : m)}
-                  initial={reduced ? false : { opacity: 0, y: 30, rotate: i % 2 ? 4 : -4 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                  viewport={{ once: true }} transition={{ type: "spring", stiffness: 200, damping: 18, delay: i * 0.04 }}>
-                  {m === here && <span className="ar-here">you are here</span>}
-                  <span className="ar-month-n">{name}</span>
-                  <span className="ar-month-f">{fest.slice(0, 2).join(" · ") || " "}</span>
-                  <span className="ar-month-c">{CATALOG.filter((a) => a.months.includes(m)).length} reads</span>
-                </motion.button>
+                <button key={m} type="button" className={`rl-chip ar-mchip${m === here ? " is-here" : ""}${m === month ? " is-on" : ""}`}
+                  aria-pressed={m === month} onClick={() => setMonth(m === month ? 0 : m)}>
+                  {name}{m === here && <small> · now</small>}
+                </button>
               );
             })}
           </div>
+          <div className="ar-row" role="group" aria-label="Filter by kind">
+            <button type="button" className={`rl-chip${!kind ? " is-on" : ""}`} aria-pressed={!kind} onClick={() => setKind("")}>All</button>
+            {kinds.map((k) => (
+              <button key={k} type="button" className={`rl-chip${kind === k ? " is-on" : ""}`} aria-pressed={kind === k} onClick={() => setKind(kind === k ? "" : k)}>{KIND_PLURAL[k]}</button>
+            ))}
+          </div>
+          {filtered && (
+            <p className="ar-count" role="status">{list.length} article{list.length === 1 ? "" : "s"}{month ? ` for ${MONTHS[month - 1]}` : ""} · <button type="button" className="ar-clear" onClick={() => { setQ(""); setKind(""); setMonth(0); }}>clear</button></p>
+          )}
         </section>
 
-        <main id="ar-lib-main" className="ar-lib-main">
-          <div className="ar-filters">
-            <label className="ar-search">
-              <span className="sr-only">Search articles</span>
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: diwali, night shift, ozempic, toddler…" />
-            </label>
-            <div className="ar-kinds" role="group" aria-label="Filter by kind">
-              <button type="button" className={`rl-chip${!kind ? " is-on" : ""}`} onClick={() => setKind("")}>All</button>
-              {KIND_ORDER.filter((k) => CATALOG.some((a) => a.kind === k)).map((k) => (
-                <button key={k} type="button" className={`rl-chip${kind === k ? " is-on" : ""}`} onClick={() => setKind(kind === k ? "" : k)}>{KIND_PLURAL[k]}</button>
-              ))}
-            </div>
-            {filtered && (
-              <p className="ar-count" role="status">{list.length} article{list.length === 1 ? "" : "s"}{month ? ` for ${MONTHS[month - 1]}` : ""} · <button type="button" className="ar-clear" onClick={() => { setQ(""); setKind(""); setMonth(0); }}>clear</button></p>
-            )}
+        {filtered && safety && <HelpCard kind={safety} />}
+        {filtered ? (
+          <MoreList items={safety === "crisis" || safety === "medical" ? [] : list} initial={12} render={card} className="ar-grid" />
+        ) : (
+          <div className="ar-shelves">
+            <Shelf id="now" icon="clock" title={`Right now · ${MONTHS[here - 1]}`} items={rightNow(here, 4)} open initial={4} />
+            <h2 className="ar-h2">By season</h2>
+            {SEASONS.map(([s, name, icon]) => <Shelf key={s} id={s} icon={icon} title={name} items={CATALOG.filter((a) => a.season === s)} />)}
+            <h2 className="ar-h2">By topic</h2>
+            {kinds.map((k) => {
+              // the off-the-rails shelf opens on its hub
+              const items = CATALOG.filter((a) => a.kind === k).sort((x, y) => (y.slug === "back-on-track") - (x.slug === "back-on-track"));
+              return <Shelf key={k} id={`k-${k}`} icon={KIND_ICON[k] || "leaf"} title={KIND_PLURAL[k]} items={items} />;
+            })}
           </div>
+        )}
+      </main>
 
-          {filtered && safety && <HelpCard kind={safety} />}
-          {filtered ? (
-            <div className="ar-grid">
-              <AnimatePresence mode="popLayout">
-                {(safety === "crisis" || safety === "medical" ? [] : list).map((a, i) => <motion.div key={a.slug} layout={!reduced} {...pop(i)}><ArticleCard a={a} /></motion.div>)}
-              </AnimatePresence>
-            </div>
-          ) : (
-            <>
-              <section className="ar-shelf">
-                <h2 className="ar-block-title">Right now in Boston</h2>
-                <div className="ar-grid">{rightNow(here, 6).map((a, i) => <motion.div key={a.slug} {...pop(i)}><ArticleCard a={a} big={i === 0} /></motion.div>)}</div>
-              </section>
-              {KIND_ORDER.map((k) => {
-                // the off-the-rails shelf opens on its hub
-                const items = CATALOG.filter((a) => a.kind === k).sort((x, y) => (y.slug === "back-on-track") - (x.slug === "back-on-track"));
-                if (!items.length) return null;
-                return (
-                  <section key={k} className="ar-shelf">
-                    <h2 className="ar-block-title">{KIND_PLURAL[k]}</h2>
-                    <div className="ar-grid">{items.map((a) => <ArticleCard key={a.slug} a={a} />)}</div>
-                  </section>
-                );
-              })}
-            </>
-          )}
-        </main>
-
-        <footer className="st-foot">
-          <p>Relish explains food; it doesn't diagnose or treat. Every article links its sources.</p>
-          <p><Link to="/story">The short version</Link> · <Link to="/atlas">The full atlas</Link></p>
-        </footer>
-      </div>
-    </MotionConfig>
+      <footer className="st-foot">
+        <p>Relish explains food; it doesn't diagnose or treat. Every article links its sources.</p>
+        <p><Link to="/story">The short version</Link> · <Link to="/atlas">The full atlas</Link> · <Link to="/glossary">Words, decoded</Link></p>
+      </footer>
+    </div>
   );
 }

@@ -7,7 +7,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { FORCE_MOTION, useReducedMotion } from "../story/motion";
 import "../story/story.css";
 import "./play.css";
-import { RelishLogo } from "../logo";
+import TopBar from "../ui/TopBar.jsx";
 import { GAMES, GAME } from "./registry";
 import { award, usePrizes } from "./kit/prizes";
 import { FxLayer, confetti } from "./kit/fx";
@@ -31,14 +31,9 @@ function Shell({ title, children, back }) {
     <MotionConfig reducedMotion={FORCE_MOTION ? "never" : "user"}>
       <div className={`story pk${FORCE_MOTION ? " force-motion" : ""}`}>
         <a className="st-skip" href="#pk-main">Skip to the game</a>
-        <nav className="st-bar pk-bar" aria-label="Relish">
-          <Link to="/" className="st-bar-home" aria-label="Relish home"><RelishLogo variant="pom" size={0.56} /></Link>
-          <span className="pk-bar-r">
-            {back && <Link to="/play" className="st-bar-atlas">← Arcade</Link>}
-            <button type="button" className="pk-sound" aria-pressed={on} onClick={() => setSound(!on)}>{on ? "🔊 Sound on" : "🔈 Sound off"}</button>
-            <Link to="/articles" className="st-bar-atlas">Articles →</Link>
-          </span>
-        </nav>
+        <TopBar here="/play" tone="dark" extra={
+          <button type="button" className="rl-key pk-sound" aria-pressed={on} aria-label={on ? "Sound on. Turn off" : "Sound off. Turn on"} onClick={() => setSound(!on)}>{on ? "🔊" : "🔈"}<span>{on ? "Sound on" : "Sound off"}</span></button>
+        } />
         <FxLayer />
         {children}
         <footer className="st-foot">

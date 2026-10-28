@@ -84,11 +84,11 @@ export const CHAPTERS = [
       { text: "Every fact here comes with its source. Tap the little dot and nerd out.", cue: "dot" },
     ],
     nerdOut: [["start", "Start here in the full atlas"]],
-    checkpoint: { type: "intro", label: "Scroll, I'll keep it short", hint: "Keep scrolling. Things will slide in. That's the fun part." },
+    checkpoint: { type: "intro", label: "Scroll, I'll keep it short", hint: "Things slide in as you go." },
   },
 
   {
-    id: "hunger", n: 1,
+    id: "hunger", n: 1, label: "Hunger and fullness",
     title: "Full is not fed",
     hand: { word: "बस", latin: "bas", gloss: "enough" },
     scene: "hunger",
@@ -140,7 +140,7 @@ export const CHAPTERS = [
   },
 
   {
-    id: "gaps", n: 2,
+    id: "gaps", n: 2, label: "Nutrients you may lack",
     title: "What you're probably short on",
     hand: { word: "थोड़ा", latin: "thoda", gloss: "a little" },
     scene: "gaps",
@@ -167,9 +167,9 @@ export const CHAPTERS = [
     nerdOut: [["india", "The India lens"], ["regions", "Fill the gap where you live"]],
     checkpoint: {
       type: "plan3",
-      intro: "Tell me three things. I'll show the three nutrients a plan like yours most often runs short on, and what to eat about it.",
+      intro: "Three taps. I'll show where a plan like yours runs short, and what to eat.",
       prompts: { sex: "You are", pattern: "You eat", goal: "You're after" },
-      result: "Your likely three. Not a blood test, just the planner doing maths on everyday meals.",
+      result: "Your likely three. Planner maths, not a blood test.",
       clinicianLine: "Worried about a real deficiency? A clinician with your bloodwork beats any scroll story.",
       nutrients: {
         iron: {
@@ -238,7 +238,7 @@ export const CHAPTERS = [
   },
 
   {
-    id: "pairing", n: 3,
+    id: "pairing", n: 3, label: "Food pairings",
     title: "Foods have chemistry",
     hand: { word: "जोड़ी", latin: "jodi", gloss: "a matched pair" },
     scene: "pairing",
@@ -265,7 +265,7 @@ export const CHAPTERS = [
     nerdOut: [["table", "Chai with dinner? Tea, coffee and iron"], ["chemistry", "The chemistry"]],
     checkpoint: {
       type: "pairs",
-      intro: "Match or clash? Drag each pair where it belongs.",
+      intro: "Match or clash? Drag or tap.",
       success: "Matchmaker energy. You just made three meals absorb better.",
       pairs: [
         {
@@ -298,7 +298,7 @@ export const CHAPTERS = [
   },
 
   {
-    id: "meals", n: 4,
+    id: "meals", n: 4, label: "Three everyday meals",
     title: "Three meals, everything covered",
     hand: { word: "रोज़", latin: "roz", gloss: "every day" },
     scene: "meals",
@@ -330,21 +330,23 @@ export const CHAPTERS = [
     nerdOut: [["minimum", "The bare-minimum three"], ["plan", "Build your plan"]],
     checkpoint: {
       type: "meals-export",
-      intro: "Here are three meals that cover the day. Take them wherever you plan your week.",
-      sub: "Pick your eater. The meals come straight from the atlas planner, every number computed, none typed by hand.",
+      intro: "Three meals that cover the day. Pick your eater.",
+      sub: "Every number is computed by the atlas planner, none typed by hand.",
+      takeTitle: "Take them with you",
+      takePreview: "Notion, .md, CSV, calendar or print",
       formats: {
-        notion: "Copy for Notion",
-        markdown: "Download .md",
-        csv: "Download CSV",
-        ics: "Add prep days to my calendar",
-        print: "Print it for the fridge",
+        notion: "Notion",
+        markdown: ".md",
+        csv: "CSV",
+        ics: "Prep days",
+        print: "Print",
       },
       success: "Saved. Future you, standing at the fridge, says thanks.",
     },
   },
 
   {
-    id: "timing", n: 5,
+    id: "timing", n: 5, label: "When to eat",
     title: "Your body owns a clock",
     hand: { word: "समय", latin: "samay", gloss: "time" },
     scene: "timing",
@@ -407,7 +409,7 @@ export const CHAPTERS = [
   },
 
   {
-    id: "myths", n: 6,
+    id: "myths", n: 6, label: "Food myths",
     title: "Myths, roasted",
     hand: { word: "बकवास", latin: "bakwaas", gloss: "nonsense" },
     scene: "myths",
@@ -420,7 +422,7 @@ export const CHAPTERS = [
     nerdOut: [["myths", "Mythbusters"]],
     checkpoint: {
       type: "swipe",
-      intro: "Six myths. Your thumbs decide.",
+      intro: "Six myths. You judge.",
       success: "Six for six or not, you now know more than the family group chat.",
       items: [
         {
@@ -464,7 +466,7 @@ export const CHAPTERS = [
   },
 
   {
-    id: "treats", n: 7,
+    id: "treats", n: 7, label: "Treats, minus the guilt",
     title: "Dessert isn't a moral event",
     hand: { word: "मीठा", latin: "meetha", gloss: "something sweet" },
     scene: "treats",
@@ -496,7 +498,7 @@ export const CHAPTERS = [
     nerdOut: [["treats", "Treats and thinking traps"]],
     checkpoint: {
       type: "reframe",
-      intro: "Which of these has lived in your head? Tap one.",
+      intro: "Had one of these thoughts? Tap it.",
       saveLabel: "Save this reframe",
       success: "Saved to your basket. Read it next time the thought shows up.",
       items: [
@@ -529,7 +531,7 @@ export const CHAPTERS = [
   },
 
   {
-    id: "shop", n: 8,
+    id: "shop", n: 8, label: "Grocery shopping",
     title: "Shop like a main character",
     hand: { word: "थैला", latin: "thaila", gloss: "shopping bag" },
     scene: "shop",
@@ -556,7 +558,11 @@ export const CHAPTERS = [
     nerdOut: [["groceries", "Where to buy, and who you feed"], ["cost", "Cost, and eating away from home"]],
     checkpoint: {
       type: "shop-export",
-      intro: "Your list, built from your plan's next cook (or a week of the three meals). Three rules ride along.",
+      intro: "Your list, from your plan's next cook or a week of the three meals.",
+      rulesTitle: "Three money rules",
+      listTitle: "Shopping list",
+      takeTitle: "Send the list",
+      takePreview: "Notes, Keep, AnyList, a cart or .txt",
       rules: [
         {
           rule: "Buy store brand for single-ingredient staples: rice, oats, beans, flour, oil.",
@@ -579,7 +585,7 @@ export const CHAPTERS = [
   },
 
   {
-    id: "coach", n: 9,
+    id: "coach", n: 9, label: "A free AI coach",
     title: "Hire a coach for $0",
     hand: { word: "शाबाश", latin: "shabaash", gloss: "well done" },
     scene: "coach",
@@ -602,7 +608,8 @@ export const CHAPTERS = [
     nerdOut: [["plan", "Build your plan"], ["minimum", "The bare-minimum three"]],
     checkpoint: {
       type: "coach",
-      intro: "Your coach prompt, with your plan baked in. One tap to open it in the chatbot of your choice.",
+      intro: "A coach prompt with your plan baked in. One tap opens it in a chatbot.",
+      previewLabel: "See the full prompt",
       promptIntro: [
         "You are my personal food and movement coach. Be warm, direct and a little funny, like an older sister who reads the research.",
         "Before you give me any advice, ask me 5 to 8 questions about my routine, my kitchen, what I like to eat, how I like to move, and what I want. Wait for my answers.",
@@ -617,14 +624,14 @@ export const CHAPTERS = [
         "- Check in with me once a week: ask what worked, what was hard, and suggest one small change for the next week.",
         "Here is my plan from Relish so far:",
       ].join("\n"),
-      targets: { chatgpt: "Open in ChatGPT", claude: "Open in Claude", gemini: "Open in Gemini", copy: "Just copy it" },
+      targets: { chatgpt: "ChatGPT", claude: "Claude", gemini: "Gemini", copy: "Copy" },
       privacyLine: "Your age, weight and height never go in a link. Add them yourself after you paste, if you want to.",
       success: "Copied. Paste it in, answer its questions, and you've got a coach.",
     },
   },
 
   {
-    id: "finale", n: 10,
+    id: "finale", n: 10, label: "Your basket",
     title: "Your garden, grown",
     hand: { word: "चलो", latin: "chalo", gloss: "let's go" },
     scene: "finale",
@@ -638,11 +645,12 @@ export const CHAPTERS = [
     checkpoint: {
       type: "finale",
       basketTitle: "Your basket",
-      basketIntro: "Everything you made along the way, ready to take with you.",
-      basketEmpty: "Your basket's empty. Scroll back up and grab a plan, a list or a coach. I'll wait.",
-      atlasLine: "Want the deep end? The full atlas has every nutrient, every food and every source.",
+      basketIntro: "Everything you made, ready to take.",
+      basketEmpty: "Empty so far. Grab a plan, a list or a coach above.",
+      atlasLine: "Every nutrient, food and source lives in the full atlas.",
       atlasCta: "Open the full atlas",
-      chatLine: "Got a question I didn't answer? Ask Relish. It cites its sources and never judges your midnight snack.",
+      chatLine: "A question I didn't answer? Ask Relish. It cites sources and never judges your midnight snack.",
+      doorsTitle: "Every atlas page this story points to",
       chatCta: "Ask Relish",
       signoff: "Now go eat like you mean it.",
     },
@@ -651,6 +659,22 @@ export const CHAPTERS = [
 
 // ---- microcopy ----
 export const UI = {
+  // orientation: the cover's one-line lede, the contents fold, the sticky "3 of 10 · Food pairings" bar, chapter heads
+  lede: "Ten short chapters on eating well. Every fact links to its source.",
+  contents: { title: "What's inside", preview: "Ten chapters, each ends with something to try" },
+  chapterWord: "Chapter",
+  of: "of",
+  facts: (n) => (n === 1 ? "1 sourced fact" : `${n} sourced facts`),
+  then: {
+    quiz: "a quick quiz",
+    plan3: "your likely gaps in three taps",
+    pairs: "a match-or-clash game",
+    "meals-export": "three meals to take with you",
+    swipe: "a myth swipe",
+    reframe: "a kinder thought to keep",
+    "shop-export": "your shopping list",
+    coach: "a coach prompt to copy",
+  },
   buttons: {
     start: "Start scrolling",
     next: "Next",
@@ -694,7 +718,7 @@ export const UI = {
   },
   basket: {
     title: "Your basket",
-    empty: "Your basket's empty. Scroll back up and grab a plan, a list or a coach. I'll wait.",
+    empty: "Empty so far. Grab a plan, a list or a coach in the story.",
     clear: "Empty the basket",
     clearConfirm: "Empty everything? Your garden stays.",
   },
@@ -715,7 +739,7 @@ export const UI = {
     fallback: "Copied. Open the app and paste it in.",
     coach: "Copied. Paste it into the chat and send.",
   },
-  reducedMotion: "Motion is off because your device asked for less. Everything still works; it just sits still.",
+  reducedMotion: "Motion is off, as your device asked. Everything still works.",
   sourceNote: "Every fact links to the study or fact sheet it came from.",
   footer: {
     disclaimer: "This explains; it doesn't prescribe. If you are pregnant, managing a condition, or taking medication, talk to a clinician who can see your bloodwork before changing what you take.",

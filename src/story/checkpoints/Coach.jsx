@@ -6,6 +6,8 @@ import { CheckpointCard, ExportRow } from "../bits";
 import { plant, stash } from "../gardenStore";
 import { usePlanState, usePlanModel } from "../../atlas/planner/planStore";
 import { COACH_TARGETS, coachPrompt } from "../exports";
+import { Fold } from "../../ui/Fold.jsx";
+import { EXPORT_ICONS } from "../scrolly";
 
 function Num({ label, value, onChange, min, max, unit }) {
   return (
@@ -29,10 +31,9 @@ export default function Coach({ cp, id, ui }) {
 
   return (
     <CheckpointCard kicker={cp.kicker} title={cp.title} intro={cp.intro} success={fire} className="st-cp-coach">
-      <details className="st-prompt">
-        <summary>{cp.previewLabel || "See the whole prompt"}</summary>
+      <Fold icon="text" title={cp.previewLabel || "See the full prompt"} preview={String(full).split("\n")[0].split(". ")[0]} className="st-fold st-prompt-fold" level={4}>
         <pre>{full}</pre>
-      </details>
+      </Fold>
       <label className="st-check">
         <input type="checkbox" checked={body} onChange={(e) => setBody(e.target.checked)} />
         <span>{cp.bodyLabel || "Also copy my age, weight and height (clipboard only, never in a link)"}</span>
@@ -45,7 +46,7 @@ export default function Coach({ cp, id, ui }) {
         </div>
       )}
       {cp.privacyLine && <p className="st-cp-note">{cp.privacyLine}</p>}
-      <ExportRow ids={COACH_TARGETS} ui={ui} labels={cp.targets || {}}
+      <ExportRow ids={COACH_TARGETS} ui={ui} labels={cp.targets || {}} icons={EXPORT_ICONS}
         getPayload={() => ({ title: "Relish coach prompt", text: safe, bodyText: full, slug: "relish-coach-prompt" })}
         onDone={() => { plant(id, "fruit"); stash("coach", { title: "Coach prompt", text: safe, kind: "coach" }); setFire((f) => f + 1); setSaved(true); }} />
       {saved && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.exportDone}</p>}

@@ -1,7 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap");
 /* The Relish Arcade (/play). A night-market palette on the story's tokens: ink ground, warm string-light glows, glossy
-   cabinets that tilt in 3D under the pointer. Game-specific styles live with each game (games/*.css) under .pk-g-<id>. */
-.pk { --pk-bg: #16140f; --pk-bg-2: #221e16; --pk-fg: #fbf7ee; --pk-dim: rgba(251, 247, 238, 0.72);
+   cabinets that tilt in 3D under the pointer. Game-specific styles live with each game (games/*.css) under .pk-g-<id>.
+   `.story.pk` so the night ground wins over story.css's paper ground whichever chunk's CSS loads last. */
+.story.pk, .pk { --pk-bg: #16140f; --pk-bg-2: #221e16; --pk-fg: #fbf7ee; --pk-dim: rgba(251, 247, 238, 0.72);
   background: radial-gradient(1200px 600px at 20% -10%, rgba(227, 163, 59, 0.22), transparent 60%),
     radial-gradient(900px 500px at 100% 10%, rgba(201, 69, 46, 0.18), transparent 60%), var(--pk-bg);
   color: var(--pk-fg); min-height: 100svh; }

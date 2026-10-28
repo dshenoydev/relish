@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "../story/motion";
 import COMMUNITY from "../content/community.json";
+import { Fold } from "../ui/Fold.jsx";
 
 const pop = (reduced, i = 0) => (reduced ? {} : {
   initial: { opacity: 0, y: 24, rotate: i % 2 ? 1.5 : -1.5 }, whileInView: { opacity: 1, y: 0, rotate: 0 },
@@ -14,10 +15,19 @@ const Href = ({ href, className, children }) => (/^\//.test(href || "") && !/#/.
   ? <Link to={href} className={className}>{children}</Link>
   : <a href={href || "/#community"} className={className}>{children}</a>);
 
-export function AgentsCant() {
+export function AgentsCant({ folded = false }) {
   const c = COMMUNITY.agentsCant;
   const reduced = useReducedMotion();
   if (!c?.enabled) return null;
+  // compact: a fold with the title as its heading and the intro as the preview
+  if (folded) return (
+    <Fold icon="people" title={c.title} preview={c.intro} className="ar-agents-fold">
+      <ul className="ar-agents-list">
+        {(c.items || []).map((x, i) => <li key={i}><span aria-hidden="true">✗</span> {x}</li>)}
+      </ul>
+      {c.outro && <p className="ar-agents-outro">{c.outro}</p>}
+    </Fold>
+  );
   return (
     <section className="ar-block ar-agents" aria-labelledby="ar-agents-t">
       <span className="st-cp-kicker">{c.kicker}</span>

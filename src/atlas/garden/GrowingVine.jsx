@@ -36,7 +36,7 @@ function run(el) {
     }
   };
   const layout = () => {
-    const plates = [...document.querySelectorAll(".atlas section.plate")];
+    const plates = [...document.querySelectorAll(".atlas .plate[id]")];
     const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     if (marks.length !== plates.length) {
       box.textContent = "";

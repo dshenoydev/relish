@@ -3,7 +3,7 @@ import {
   regionsData, minimumData, minimumSolved, timingData, tableData, treatsData, modelsData, costData, groceriesData,
   foodTable, nutrientById, nutrientName, has,
 } from "./data";
-import { Refs, Evidence, Snapshot, Chip, Fold } from "./ui";
+import { Refs, Evidence, Snapshot, Chip, Fold, Sub, MoreGrid } from "./ui";
 
 const n0 = (x) => (Number.isFinite(x) ? x : 0);
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: d }) : "—");
@@ -37,7 +37,7 @@ export function SectionCard({ s }) {
 export function Sections({ list }) {
   const l = (list || []).filter((s) => has(s.title));
   if (!l.length) return null;
-  return <div className="secgrid">{l.map((s) => <SectionCard key={s.id || s.title} s={s} />)}</div>;
+  return <MoreGrid className="secgrid" items={l} initial={4} noun="answers" render={(s) => <SectionCard key={s.id || s.title} s={s} />} />;
 }
 
 /* ================= Your body, other bodies ================= */
@@ -52,7 +52,7 @@ export function ExperimentTracker({ experiments }) {
   if (!state) {
     return (
       <div className="exp">
-        <p className="prose">Pick one change. Live as usual for seven days, then make the change for seven more. Rate a few things each evening. At the end, compare the two weeks. Your answers stay in this browser; nothing is sent anywhere.</p>
+        <p className="prose">Pick one change: a week as usual, then a week with the change. Rate a few things each evening, then compare. Answers stay in this browser; nothing is sent.</p>
         <div className="exp-pick">
           {list.map((e) => (
             <button key={e.id} type="button" className="exp-card" onClick={() => setState({ id: e.id, start: new Date().toISOString().slice(0, 10), days: {} })}>
@@ -108,7 +108,7 @@ export function ModelsPlate() {
     <div className="models">
       {has(m.intro) && <p className="models-intro">{m.intro}</p>}
       <Sections list={m.sections} />
-      <Fold title="Case files: bodies that taught everyone else" meta={`${(m.cases || []).length}`} level={1} open when={has(m.cases)}>
+      <Fold title="Case files: bodies that taught everyone else" meta={`${(m.cases || []).length}`} level={1} when={has(m.cases)}>
         <div className="case-grid">
           {(m.cases || []).filter((c) => has(c.name)).map((c) => (
             <article key={c.id} className="case">
@@ -122,10 +122,9 @@ export function ModelsPlate() {
           ))}
         </div>
       </Fold>
-      <div className="subplate">
-        <h3 className="subplate-h">Run a two-week experiment on yourself</h3>
+      <Sub title="Run a two-week experiment on yourself">
         <ExperimentTracker experiments={m.experiments} />
-      </div>
+      </Sub>
     </div>
   );
 }
@@ -208,15 +207,14 @@ export function RegionsPlate({ onOpenNutrient }) {
           </div>
         </div>
       )}
-      <div className="subplate">
-        <h3 className="subplate-h">Fill any gap: what one ordinary portion gives you</h3>
+      <Sub title="Fill any gap: what one ordinary portion gives you">
         <div className="gapfind-ctl">
           <label className="ctl"><span>Nutrient</span><select value={nut} onChange={(e) => setNut(e.target.value)}>{FINDABLE.filter((x) => nutrientById.has(x)).map((x) => <option key={x} value={x}>{nutrientName(x)}</option>)}</select></label>
           <label className="ctl"><span>Kitchen</span><select value={tag} onChange={(e) => setTag(e.target.value)}><option value="">Any</option>{tags.map((t) => <option key={t} value={t}>{t.replace(/-/g, " ")}</option>)}</select></label>
         </div>
         <RankedFoods nutrient={nut} tag={tag || null} limit={12} />
         <p className="prose small">Amounts per portion are computed from USDA FoodData Central and India's Food Composition Tables.</p>
-      </div>
+      </Sub>
     </div>
   );
 }
@@ -279,8 +277,7 @@ export function TimingPlate() {
     <div className="timing">
       <Sections list={t.sections} />
       {has(t.ayurveda) && (
-        <div className="subplate">
-          <h3 className="subplate-h">Ayurveda, claim by claim</h3>
+        <Sub title="Ayurveda, claim by claim">
           {has(t.ayurvedaIntro) && <p className="prose">{t.ayurvedaIntro}</p>}
           <div className="table-wrap">
             <table className="lbl ayur">
@@ -292,7 +289,7 @@ export function TimingPlate() {
               </tbody>
             </table>
           </div>
-        </div>
+        </Sub>
       )}
     </div>
   );
@@ -305,7 +302,7 @@ export function TablePlate() {
   return (
     <div className="tableplate">
       {has(t.digestion) && (
-        <Fold title="The journey of a mouthful, and how long each step takes" meta={`${t.digestion.length} stops`} level={1} open>
+        <Fold title="The journey of a mouthful, and how long each step takes" meta={`${t.digestion.length} stops`} level={1}>
           <ol className="journey">
             {t.digestion.map((d) => (
               <li key={d.step}><div className="j-no">{d.step}</div><div className="j-place">{d.place}</div>{has(d.timing) && <div className="st-time">{d.timing}</div>}<p className="prose small">{d.text} <Refs ids={d.refs} inline /></p></li>
@@ -315,8 +312,7 @@ export function TablePlate() {
       )}
       <Sections list={t.sections} />
       {has(t.eatingOut) && (
-        <div className="subplate">
-          <h3 className="subplate-h">Eating out, by kind of place</h3>
+        <Sub title="Eating out, by kind of place">
           <div className="case-grid">
             {t.eatingOut.filter((e) => has(e.name)).map((e) => (
               <article key={e.id} className="case">
@@ -329,7 +325,7 @@ export function TablePlate() {
               </article>
             ))}
           </div>
-        </div>
+        </Sub>
       )}
     </div>
   );
@@ -381,11 +377,10 @@ export function TreatsPlate() {
   if (!t) return <p className="empty-note">This plate is being researched.</p>;
   return (
     <div className="treats">
-      <div className="subplate subplate-first">
-        <h3 className="subplate-h">The thinking-trap escape room</h3>
-        <p className="prose">Each room is a moment you will recognise. Choose what you would really do; every choice is allowed. Then see the pattern behind the thought, and one small test you can run tomorrow.</p>
+      <Sub first open title="The thinking-trap escape room">
+        <p className="prose">Choose what you would really do; every choice is allowed. Then see the pattern behind the thought, and one small test for tomorrow.</p>
         <EscapeRoom rooms={t.rooms} />
-      </div>
+      </Sub>
       <Sections list={t.sections} />
       {has(t.nostalgia) && (
         <Fold title="The snacks we grew up on" meta={`${t.nostalgia.length}`} level={1}>
@@ -408,10 +403,9 @@ export function CostPlate() {
     <div className="cost">
       <Sections list={c.sections} />
       {has(c.travel) && (
-        <div className="subplate">
-          <h3 className="subplate-h">Away from home: trips, holidays, getaways</h3>
+        <Sub title="Away from home: trips, holidays, getaways">
           <Sections list={c.travel} />
-        </div>
+        </Sub>
       )}
       {has(c.prices) && (
         <Fold title="The price list behind the budget solve" meta={`${c.prices.length + (groceriesData?.prices?.length || 0)} foods`} level={1}>

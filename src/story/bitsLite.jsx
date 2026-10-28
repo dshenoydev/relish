@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useReducedMotion } from "./motion";
 import { EXPORT_TARGETS, canShare, runExport } from "./exportCore";
+import Icon from "../ui/Icon.jsx";
 
 export function SourcePill({ src, className = "" }) {
   if (!src?.url) return null;
@@ -82,8 +83,9 @@ export function CheckpointCard({ kicker, title, intro, success, children, classN
   );
 }
 
-/** A row of export buttons driven by EXPORT_TARGETS. getPayload() is called on click. */
-export function ExportRow({ ids, getPayload, ui, onDone, labels = {} }) {
+/** A row of export buttons driven by EXPORT_TARGETS. getPayload() is called on click.
+ *  Optional `icons`: { id: iconName } (src/ui/Icon.jsx names) shown before each label. */
+export function ExportRow({ ids, getPayload, ui, onDone, labels = {}, icons }) {
   const [note, setNote] = useState("");
   const share = canShare();
   const shown = ids.filter((id) => EXPORT_TARGETS[id] && !(EXPORT_TARGETS[id].needsShare && !share));
@@ -95,6 +97,7 @@ export function ExportRow({ ids, getPayload, ui, onDone, labels = {} }) {
           return (
             <button key={id} type="button" className={`st-btn st-ex-${id}${t.caution ? " is-best" : ""}`}
               onClick={async () => { const m = await runExport(id, getPayload(id), ui); setNote(m); onDone?.(id); }}>
+              {icons?.[id] && <Icon name={icons[id]} size={16} />}
               {labels[id] || t.label}
               {t.caution && <span className="st-best" title="No official import: this copies the list and opens the site">β</span>}
             </button>

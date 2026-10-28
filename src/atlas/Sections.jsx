@@ -3,7 +3,7 @@ import {
   species, KINGDOMS, nutrientName, nutrientById, thoughtExperiments, civilizations, hiddenHunger, indiaStates, zones, ancestry,
   labels, nextProtein, has, speciesById, behavior,
 } from "./data";
-import { Refs, Evidence, Verdict, Snapshot, Chip, Fold } from "./ui";
+import { Refs, Evidence, Verdict, Snapshot, Chip, Fold, MoreGrid } from "./ui";
 import { KINGDOM_COLOR } from "./WorldMap";
 
 /* ---------------- Hidden hunger ---------------- */
@@ -117,8 +117,7 @@ export function LivingThings({ onOpenNutrient }) {
         </select>
       </div>
 
-      <div className="gallery">
-        {list.map((s) => (
+      <MoreGrid className="gallery" items={list} initial={8} noun="living things" render={(s) => (
           <article key={s.id} className={`sp${openId === s.id ? " is-open" : ""}`}>
             <button type="button" className="sp-head" onClick={() => setOpenId(openId === s.id ? null : s.id)} aria-expanded={openId === s.id}>
               <Snapshot wiki={s.wiki} size={104} alt={s.name} />
@@ -140,8 +139,8 @@ export function LivingThings({ onOpenNutrient }) {
               </div>
             )}
           </article>
-        ))}
-      </div>
+        )}
+      />
 
       <Fold title="The concentration matrix: which living things carry which nutrients" level={1} when={matrixNutrients.length > 0}>
         <div className="matrix-wrap">
@@ -205,8 +204,7 @@ export function Civilizations({ onOpenNutrient }) {
         <Chip active={kind === "all"} onClick={() => setKind("all")}>All</Chip>
         {kinds.map((k) => (<Chip key={k} active={kind === k} onClick={() => setKind(k)}>{CIV_KIND[k] || k}</Chip>))}
       </div>
-      <div className="civ-grid">
-        {list.map((c) => (
+      <MoreGrid className="civ-grid" items={list} initial={6} noun="civilizations" render={(c) => (
           <article key={c.id} className={`civ-card k-${c.kind}`}>
             <Snapshot wiki={c.wiki} size={96} alt={c.name} />
             <div className="dp-kicker">{CIV_KIND[c.kind] || c.kind}{c.period ? ` · ${c.period}` : ""}</div>
@@ -218,8 +216,8 @@ export function Civilizations({ onOpenNutrient }) {
             </div>
             <Refs ids={c.refs} inline />
           </article>
-        ))}
-      </div>
+        )}
+      />
     </div>
   );
 }
@@ -274,8 +272,7 @@ export function NextProtein({ onOpenNutrient }) {
   const list = nextProtein.filter((x) => has(x.nutrient) && has(x.claim));
   if (!list.length) return <p className="empty-note">The frontier is being surveyed.</p>;
   return (
-    <div className="np">
-      {list.map((x) => (
+    <MoreGrid className="np" items={list} initial={6} noun="candidates" render={(x) => (
         <article key={x.nutrient} className="np-card">
           <div className="np-top">
             <button type="button" className="np-name" onClick={() => nutrientById.has(x.nutrient) && onOpenNutrient(x.nutrient)}>{nutrientName(x.nutrient)}</button>
@@ -286,8 +283,8 @@ export function NextProtein({ onOpenNutrient }) {
           {has(x.whyNotYet) && <p className="prose small"><b>Why not yet.</b> {x.whyNotYet}</p>}
           <Refs ids={x.refs} inline />
         </article>
-      ))}
-    </div>
+      )}
+    />
   );
 }
 
@@ -296,8 +293,7 @@ export function MindAtTable({ onOpenNutrient }) {
   const list = behavior.filter((b) => has(b.title) && has(b.idea));
   if (!list.length) return <p className="empty-note">This plate is being compiled.</p>;
   return (
-    <div className="mind">
-      {list.map((b) => (
+    <MoreGrid className="mind" items={list} initial={6} noun="barriers" render={(b) => (
         <article key={b.id} className="mind-card">
           <div className="mind-top">
             <Snapshot wiki={b.wiki} size={72} alt={b.title} />
@@ -317,7 +313,7 @@ export function MindAtTable({ onOpenNutrient }) {
           )}
           <Fold title="Sources" level={2} when={has(b.refs)}><Refs ids={b.refs} /></Fold>
         </article>
-      ))}
-    </div>
+      )}
+    />
   );
 }

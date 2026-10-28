@@ -141,7 +141,7 @@ export default function Tour({ meta, onJump }) {
     <>
       <button type="button" className="tour-launch" onClick={() => setOpen(true)}>
         <span className="tour-launch-ring" aria-hidden="true" />
-        Take the tour
+        <span className="tour-long">Take the tour</span><span className="tour-short">Tour</span>
       </button>
       {open && (
         <div className="tour-scrim" onClick={close}>

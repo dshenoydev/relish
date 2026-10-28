@@ -2,7 +2,7 @@
 // and the household. Each renders nothing until its data file exists.
 import { useMemo, useState } from "react";
 import { mythsData, appetiteData, shortsData, triageData, groceriesData, householdData, kitchenData, has, usesPowder } from "./data";
-import { Refs, Evidence, Chip, Fold } from "./ui";
+import { Refs, Evidence, Chip, Fold, Sub, MoreGrid } from "./ui";
 import { Sections } from "./Part4";
 
 const Empty = ({ what }) => <p className="empty-note">{what} is being researched.</p>;
@@ -39,8 +39,7 @@ export function MythsPlate() {
         </div>
       </div>
       <p className="prose small">{list.length} of {d.myths.length} claims.</p>
-      <div className="mythgrid">
-        {list.map((m) => (
+      <MoreGrid className="mythgrid" items={list} initial={6} noun="claims" render={(m) => (
           <article key={m.id} className={`myth v-${m.verdict}`}>
             <div className="myth-top"><span className="myth-v">{VERDICT_LABEL[m.verdict] || m.verdict}</span>{has(m.era) && <span className="myth-era">{m.era}</span>}</div>
             <h4 className="myth-claim">“{m.claim}”</h4>
@@ -50,8 +49,8 @@ export function MythsPlate() {
             <div className="q-meta"><Evidence level={m.evidence} /> <Refs ids={m.refs} inline /></div>
             <Fold title="Where it came from" level={2} when={has(m.origin)}><p className="prose small">{m.origin}</p></Fold>
           </article>
-        ))}
-      </div>
+        )}
+      />
     </div>
   );
 }
@@ -114,17 +113,15 @@ export function AppetitePlate() {
       {has(d.intro) && <p className="prose">{d.intro}</p>}
       <Sections list={d.sections} />
       {has(d.scenarios) && (
-        <div className="subplate">
-          <h3 className="subplate-h">When the day goes differently</h3>
-          <div className="scengrid">{d.scenarios.map((s) => <Scenario key={s.id} s={s} />)}</div>
-        </div>
+        <Sub title="When the day goes differently">
+          <MoreGrid className="scengrid" items={d.scenarios} initial={4} noun="days" render={(s) => <Scenario key={s.id} s={s} />} />
+        </Sub>
       )}
       {personas.length > 0 && (
-        <div className="subplate">
-          <h3 className="subplate-h">Days that look like yours</h3>
+        <Sub title="Days that look like yours">
           <div className="chips">{personas.map((p, i) => <Chip key={p.id} active={who === i} onClick={() => setWho(i)}>{p.name}</Chip>)}</div>
           {personas[who] && <Persona p={personas[who]} />}
-        </div>
+        </Sub>
       )}
     </div>
   );
@@ -156,15 +153,13 @@ export function ShortsPlate() {
   return (
     <div>
       <Sections list={d.sections} />
-      <div className="subplate">
-        <h3 className="subplate-h">Treats worth making</h3>
+      <Sub title="Treats worth making">
         <p className="prose small">Videos play from the creator's own channel. Ingredients come from the recipe the creator wrote down; the steps are ours. The plan builder can slot these in as extras.</p>
         <div className="chips">
           <Chip active={cuisine === "all"} onClick={() => setCuisine("all")}>All</Chip>
           {cuisines.map((c) => <Chip key={c} active={cuisine === c} onClick={() => setCuisine(c)}>{c}</Chip>)}
         </div>
-        <div className="shortgrid">
-          {list.map((s) => (
+        <MoreGrid className="shortgrid" items={list} initial={4} noun="treats" render={(s) => (
             <article key={s.id} className="short">
               <Embed s={s} />
               <h4 className="dish-name">{s.title}</h4>
@@ -179,9 +174,9 @@ export function ShortsPlate() {
                 {has(s.recipeSource) && <p className="prose small"><a href={s.recipeSource} target="_blank" rel="noreferrer">The creator's written recipe</a></p>}
               </Fold>
             </article>
-          ))}
-        </div>
-      </div>
+          )}
+        />
+      </Sub>
     </div>
   );
 }
@@ -194,20 +189,17 @@ export function TriagePlate() {
     <div>
       <Sections list={d.sections} />
       {has(d.dropFirst) && (
-        <div className="subplate">
-          <h3 className="subplate-h">When things hit the fan, drop these first</h3>
+        <Sub title="When things hit the fan, drop these first">
           <ol className="dropfirst">
             {[...d.dropFirst].sort((a, b) => a.rank - b.rank).map((x) => (
               <li key={x.rank}><b>{x.item}</b>{has(x.keep) && <span className="df-keep">Keep: {x.keep}</span>} {has(x.why) && <span className="prose small">{x.why}</span>} <Refs ids={x.refs} inline /></li>
             ))}
           </ol>
-        </div>
+        </Sub>
       )}
       {has(d.cookTypes) && (
-        <div className="subplate">
-          <h3 className="subplate-h">Which cook are you?</h3>
-          <div className="secgrid">
-            {d.cookTypes.map((c) => (
+        <Sub title="Which cook are you?">
+          <MoreGrid className="secgrid" items={d.cookTypes} initial={4} render={(c) => (
               <article key={c.id} className="sec">
                 <h3 className="sec-t">{c.name}</h3>
                 {has(c.portrait) && <p className="sec-skim">{c.portrait}</p>}
@@ -216,9 +208,9 @@ export function TriagePlate() {
                 {has(c.pitfalls) && <p className="prose small"><em>Watch for:</em> {c.pitfalls}</p>}
                 <Refs ids={c.refs} inline />
               </article>
-            ))}
-          </div>
-        </div>
+            )}
+          />
+        </Sub>
       )}
     </div>
   );
@@ -231,8 +223,7 @@ export function GroceriesPlate() {
   return (
     <div>
       {has(g?.channels) && (
-        <div className="chan-grid">
-          {g.channels.map((c) => (
+        <MoreGrid className="chan-grid" items={g.channels} initial={4} noun="places to shop" render={(c) => (
             <article key={c.id} className="sec">
               <h3 className="sec-t">{c.name}</h3>
               {has(c.howPricesWork) && <p className="prose small">{c.howPricesWork}</p>}
@@ -241,23 +232,22 @@ export function GroceriesPlate() {
               {has(c.watch) && <p className="prose small"><em>Watch:</em> {c.watch}</p>}
               <Refs ids={c.refs} inline />
             </article>
-          ))}
-        </div>
+          )}
+        />
       )}
       <Sections list={g?.sections} />
-      {has(h?.sections) && <div className="subplate"><h3 className="subplate-h">Cooking for a household</h3><Sections list={h.sections} /></div>}
+      {has(h?.sections) && <Sub title="Cooking for a household"><Sections list={h.sections} /></Sub>}
       {has(h?.allergens) && (
-        <div className="subplate">
-          <h3 className="subplate-h">Allergens: where they hide, what to swap</h3>
+        <Sub title="Allergens: where they hide, what to swap">
           <table className="atab">
             <thead><tr><th>Allergen</th><th>Labelled</th><th>Hides in</th><th>Swap</th></tr></thead>
             <tbody>{h.allergens.map((a) => <tr key={a.id}><th>{a.name}</th><td>{a.labelled}</td><td>{a.hides}</td><td>{a.swap} <Refs ids={a.refs} inline /></td></tr>)}</tbody>
           </table>
-        </div>
+        </Sub>
       )}
-      {has(k?.pantrySections) && <div className="subplate"><h3 className="subplate-h">Stocking a pantry</h3><Sections list={k.pantrySections} /></div>}
-      {has(k?.containers) &&<div className="subplate"><h3 className="subplate-h">Containers</h3><Sections list={k.containers} /></div>}
-      {has(k?.storage) && <div className="subplate"><h3 className="subplate-h">Fridge, freezer, thawing</h3><Sections list={k.storage} /></div>}
+      {has(k?.pantrySections) && <Sub title="Stocking a pantry"><Sections list={k.pantrySections} /></Sub>}
+      {has(k?.containers) &&<Sub title="Containers"><Sections list={k.containers} /></Sub>}
+      {has(k?.storage) && <Sub title="Fridge, freezer, thawing"><Sections list={k.storage} /></Sub>}
     </div>
   );
 }

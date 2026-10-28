@@ -11,7 +11,7 @@ import { SceneFrame, SceneFriend, stageOf, spring } from "./common";
 
 export const CUES = ["hello", "promise", "dot"];
 
-export function CoverHero({ chapter, hint }) {
+export function CoverHero({ chapter, hint, lede }) {
   const reduced = useReducedMotion();
   const fruit = storyArtReady("title-fruit");
   return (
@@ -22,11 +22,13 @@ export function CoverHero({ chapter, hint }) {
           <motion.h1 className="st-cover-title is-art"
             initial={reduced ? false : { opacity: 0, y: 30, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 90, damping: 16, delay: 0.1 }}>
-            <StoryArt name="title-fruit" className="st-title-art" alt={chapter?.title ? `${chapter.title}, spelled in fruit and vegetables` : undefined} />
+            <span className="sr-only">{chapter?.title}</span>
+            <StoryArt name="title-fruit" className="st-title-art" alt="" />
           </motion.h1>
         ) : (
           <HandTitle as="h1" text={chapter?.title || ""} className="st-cover-title" />
         )}
+        {lede && <p className="st-cover-lede">{lede}</p>}
         <StoryArt name="vid-hero" className="st-cover-video" />
       </div>
       <Cameo kind="mango" from="left" className="st-peek st-peek-l" size={92} voxel />

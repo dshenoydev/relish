@@ -1,6 +1,6 @@
 # Nutrient Atlas — verification report
 
-Run: 2026-10-21T03:03:23.274Z · mode: structural
+Run: 2026-10-28T22:53:37.567Z · mode: structural
 
 | Check | Result |
 |---|---|

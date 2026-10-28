@@ -1,9 +1,10 @@
-// An article card (thumb, kind, title, minutes). Kept apart from the finder so article and audience pages can show
-// cards without loading the finder's catalog and lexicon. Styles live in finder.css.
+// An article card (thumb, kind chip with icon, title, one-line dek, minutes). Kept apart from the finder so article and
+// audience pages can show cards without loading the finder's catalog and lexicon. Styles live in finder.css.
 import { Link } from "react-router-dom";
 import ArticleArt from "./ArticleArt";
 import { artReady } from "./art";
-import { KIND_LABEL } from "./meta";
+import { KIND_LABEL, KIND_ICON } from "./meta";
+import Icon from "../ui/Icon.jsx";
 import "./finder.css";
 
 const GLYPH = { winter: "❄️", spring: "🌸", summer: "☀️", fall: "🍁", any: "🍲" };
@@ -21,10 +22,10 @@ export function ArticleCard({ a, big = false, onPick }) {
     <Link to={`/articles/${a.slug}`} className={`rl-card${big ? " is-big" : ""}`} onClick={onPick}>
       <ArticleThumb a={a} big={big} />
       <span className="rl-card-b">
-        <span className="rl-card-k">{KIND_LABEL[a.kind] || a.kind} · {a.when}</span>
+        <span className="rl-card-k"><Icon name={KIND_ICON[a.kind] || "leaf"} size={13} strokeWidth={2.2} /> {KIND_LABEL[a.kind] || a.kind}</span>
         <span className="rl-card-t">{a.title}</span>
-        {big && <span className="rl-card-d">{a.dek}</span>}
-        <span className="rl-card-m">{a.minutes} min scroll →</span>
+        {a.dek && <span className="rl-card-d">{a.dek}</span>}
+        <span className="rl-card-m"><Icon name="clock" size={13} strokeWidth={2.2} /> {a.minutes || 3} min</span>
       </span>
     </Link>
   );

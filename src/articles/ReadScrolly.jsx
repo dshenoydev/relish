@@ -9,8 +9,11 @@ import { useActiveStep } from "../story/scrollyCore";
 import { SourcePill } from "../story/bitsLite";
 import { SceneCtx } from "../story/sceneCtx";
 import { beatsOf, markParts } from "./beats";
+import { useGlossify, capFor } from "../glossary/glossify";
 
-function Beats({ beats, mark, shown }) {
+function Beats({ beats, mark, shown, gk = "" }) {
+  const gloss = useGlossify();
+  const budget = { left: capFor(beats.join(" ")) }; // glossary underlines: ~1 per 25 words across the whole step
   let marked = false;
   return beats.map((b, k) => {
     const parts = !marked ? markParts(b, mark) : null;
@@ -18,14 +21,14 @@ function Beats({ beats, mark, shown }) {
     const state = k < shown - 1 ? "is-past" : k === shown - 1 ? "is-now" : "is-next";
     return (
       <span key={k} className={`rd-beat ${state}`}>
-        {parts ? <>{parts[0]}<mark className="rd-mark">{parts[1]}</mark>{parts[2]}</> : b}
+        {parts ? <>{gloss(parts[0], `${gk}.${k}a`, budget)}<mark className="rd-mark">{parts[1]}</mark>{gloss(parts[2], `${gk}.${k}c`, budget)}</> : gloss(b, `${gk}.${k}`, budget)}
         {k < beats.length - 1 ? " " : ""}
       </span>
     );
   });
 }
 
-function Step({ step, i, setRef, isActive, icon, still }) {
+function Step({ step, i, setRef, isActive, icon, still, glossKey = "" }) {
   const beats = beatsOf(step);
   const slot = useRef(null);
   const [shown, setShown] = useState(still ? beats.length : 1);
@@ -40,14 +43,14 @@ function Step({ step, i, setRef, isActive, icon, still }) {
     <div className="rd-slot" ref={(el) => { slot.current = el; setRef(i)(el); }} data-step={i} style={{ "--beats": beats.length }}>
       <article className={`rd-step${isActive ? " is-active" : ""}${all ? " is-done" : ""}`}>
         {icon && <span className="rd-icon" aria-hidden="true">{icon}</span>}
-        <p className="rd-text"><Beats beats={beats} mark={step.mark} shown={still ? beats.length : shown} /></p>
+        <p className="rd-text"><Beats beats={beats} mark={step.mark} shown={still ? beats.length : shown} gk={`${glossKey}.${i}`} /></p>
         {step.fact?.src?.url && <div className={`rd-src${all ? " is-on" : ""}`}><SourcePill src={step.fact.src} /></div>}
       </article>
     </div>
   );
 }
 
-export default function ReadScrolly({ steps = [], side = "left", Scene, sceneProps = {}, icons = [], still = false }) {
+export default function ReadScrolly({ steps = [], side = "left", Scene, sceneProps = {}, icons = [], still = false, glossKey = "" }) {
   const reduced = useReducedMotion();
   const [active, setRef] = useActiveStep(steps.length);
   const cue = steps[active]?.cue || "";
@@ -60,7 +63,7 @@ export default function ReadScrolly({ steps = [], side = "left", Scene, scenePro
       </div>
       <div className="rd-steps">
         {steps.map((s, i) => (
-          <Step key={i} step={s} i={i} setRef={setRef} isActive={i === active} icon={icons[i] || null} still={still || !!reduced} />
+          <Step key={i} step={s} i={i} setRef={setRef} isActive={i === active} icon={icons[i] || null} still={still || !!reduced} glossKey={glossKey} />
         ))}
       </div>
     </div>

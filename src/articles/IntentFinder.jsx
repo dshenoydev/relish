@@ -29,7 +29,7 @@ const load = () => { try { return localStorage.getItem(KEY) || ""; } catch { ret
 const save = (q) => { try { if (q) localStorage.setItem(KEY, q); else localStorage.removeItem(KEY); } catch { /* private mode */ } };
 export { ArticleCard, ArticleThumb };
 
-export default function IntentFinder({ title = "What brings you to Relish?", compact = false, presets = 6, initial = "" }) {
+export default function IntentFinder({ title = "What brings you to Relish?", compact = false, presets = 6, initial = "", idleList = true }) {
   const reduced = useReducedMotion();
   const [q, setQ] = useState(() => initial || load());
   const [shown, setShown] = useState(q);
@@ -60,18 +60,18 @@ export default function IntentFinder({ title = "What brings you to Relish?", com
         <AnimatePresence mode="popLayout">
           {res.best ? (
             <motion.div key={`best-${res.best.slug}`} className="rl-best" {...pop(0)}>
-              <p className="rl-res-h">This one's perfect for you</p>
+              <p className="rl-res-h">Best fit</p>
               <ArticleCard a={res.best} big />
             </motion.div>
           ) : shown.trim() && !res.safety ? (
             <motion.p key="none" className="rl-res-none" {...pop(0)}>
-              {res.near ? "No exact match. These are close:" : "Nothing exact yet. Here's what's good right now in Boston;"} or <Link to="/articles">browse everything</Link>.
+              {res.near ? "No exact match; these are close." : "Nothing exact yet."} Or <Link to="/articles">browse all</Link>.
             </motion.p>
           ) : null}
         </AnimatePresence>
-        {res.more.length > 0 && (
+        {res.more.length > 0 && (idleList || shown.trim()) && (
           <div className="rl-more">
-            <p className="rl-res-h">{res.best ? "See these too" : res.near ? "Closest reads" : "Right now in Boston"}</p>
+            <p className="rl-res-h">{res.best ? "Also good" : res.near ? "Closest reads" : "Right now"}</p>
             <div className="rl-more-grid">
               <AnimatePresence mode="popLayout">
                 {res.more.map((a, i) => <motion.div key={a.slug} {...pop(i + 1)}><ArticleCard a={a} /></motion.div>)}

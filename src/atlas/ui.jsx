@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { has, resolveRefs, imageFor, tierOf, TIERS, allRefs } from "./data";
 import Art from "./garden/Illustration";
 import { plateArt } from "./garden/art";
@@ -26,23 +27,64 @@ export function Refs({ ids, local, inline = false }) {
     return (
       <span className="refs-inline">
         {refs.map((r, i) => (
-          <a key={r.id + i} href={r.url} target="_blank" rel="noreferrer" title={`${TIERS[tierOf(r)]}: ${r.title}${r.authors ? " Â· " + r.authors : ""}${r.publisher ? " Â· " + r.publisher : ""}${r.year ? " Â· " + r.year : ""}`}>
+          <a key={r.id + i} href={r.url} target="_blank" rel="noreferrer" title={`${TIERS[tierOf(r)]}: ${r.title}${r.authors ? " · " + r.authors : ""}${r.publisher ? " · " + r.publisher : ""}${r.year ? " · " + r.year : ""}`}>
             [{i + 1}]
           </a>
         ))}
       </span>
     );
+  const item = (r) => (
+    <li key={r.id}>
+      <span className={`cred cred-${tierOf(r)}`}>{TIERS[tierOf(r)]}</span>
+      <a href={r.url} target="_blank" rel="noreferrer">{r.title}</a>
+      {(r.authors || r.expertise) && <span className="ref-who">{[r.authors, r.expertise].filter(Boolean).join(". ")}</span>}
+      <span className="ref-meta">{[r.publisher, r.year].filter(Boolean).join(" · ")}</span>
+    </li>
+  );
+  // long source lists show the first few; the rest stay one tap away (numbering continues)
+  const FIRST = 6;
   return (
-    <ol className="refs">
-      {refs.map((r) => (
-        <li key={r.id}>
-          <span className={`cred cred-${tierOf(r)}`}>{TIERS[tierOf(r)]}</span>
-          <a href={r.url} target="_blank" rel="noreferrer">{r.title}</a>
-          {(r.authors || r.expertise) && <span className="ref-who">{[r.authors, r.expertise].filter(Boolean).join(". ")}</span>}
-          <span className="ref-meta">{[r.publisher, r.year].filter(Boolean).join(" Â· ")}</span>
-        </li>
-      ))}
-    </ol>
+    <>
+      <ol className="refs">{refs.slice(0, FIRST).map(item)}</ol>
+      {refs.length > FIRST + 1 && (
+        <details className="refs-more">
+          <summary>All {refs.length} sources</summary>
+          <ol className="refs" start={FIRST + 1}>{refs.slice(FIRST).map(item)}</ol>
+        </details>
+      )}
+      {refs.length === FIRST + 1 && <ol className="refs" start={FIRST + 1}>{refs.slice(FIRST).map(item)}</ol>}
+    </>
+  );
+}
+
+/** A long grid or list: the first `initial` items, then one button to show the rest in place (keeps the grid layout). */
+export function MoreGrid({ items, render, initial = 6, className = "", as: Tag = "div", noun = "" }) {
+  const [all, setAll] = useState(false);
+  const list = items || [];
+  const shown = all || list.length <= initial + 1 ? list : list.slice(0, initial);
+  return (
+    <>
+      <Tag className={className}>{shown.map(render)}</Tag>
+      {shown.length < list.length && (
+        <button type="button" className="more-btn" onClick={() => setAll(true)}>
+          Show all {list.length}{noun ? ` ${noun}` : ""} <span className="more-n">+{list.length - shown.length}</span>
+        </button>
+      )}
+    </>
+  );
+}
+
+/** A sub-section inside a plate: a titled drop-down, closed unless `open`. */
+export function Sub({ title, meta, open = false, first = false, children }) {
+  return (
+    <details className={`subplate sub-fold${first ? " subplate-first" : ""}`} open={open || undefined}>
+      <summary>
+        <h3 className="subplate-h">{title}</h3>
+        {meta != null && <span className="fold-meta">{meta}</span>}
+        <span className="fold-chev" aria-hidden="true" />
+      </summary>
+      <div className="sub-body">{children}</div>
+    </details>
   );
 }
 
@@ -117,19 +159,31 @@ export function Chip({ children, onClick, active, tone }) {
 }
 
 // `art` names an illustration in garden/art.js; by default a plate shows "plate-<id>" once that file is ready.
-export function Plate({ n, id, kicker, title, dek, art, children }) {
+// Each plate is a native <details>: closed it is a one-line preview (numeral, title, kicker, count); open it is the plate.
+// AtlasPage's scrollTo/jump open the plate (and any closed ancestor) before scrolling to something inside it.
+export function Plate({ n, id, kicker, title, dek, art, meta, open = false, children }) {
   const artName = art === undefined ? plateArt(id) : art;
   return (
-    <section className="plate" id={id}>
-      <header className="plate-head">
-        <div className="plate-no">Plate {n}</div>
-        <div className="plate-kicker">{kicker}</div>
-        <h2 className="plate-title">{title}</h2>
-        {dek && <p className="plate-dek">{dek}</p>}
-        {artName && <Art name={artName} className="plate-art" />}
-      </header>
-      {children}
-    </section>
+    <details className="plate" id={id} open={open || undefined}>
+      <summary className="plate-sum">
+        <span className="plate-no" aria-hidden="true">{n}</span>
+        <span className="plate-text">
+          <h2 className="plate-title" aria-label={`Plate ${n}: ${title}`}>{title}</h2>
+          {kicker && <span className="plate-kicker">{kicker}</span>}
+        </span>
+        {meta != null && <span className="plate-meta">{meta}</span>}
+        <span className="fold-chev" aria-hidden="true" />
+      </summary>
+      <div className="plate-body">
+        {(dek || artName) && (
+          <div className="plate-head">
+            {dek && <p className="plate-dek">{dek}</p>}
+            {artName && <Art name={artName} className="plate-art" />}
+          </div>
+        )}
+        {children}
+      </div>
+    </details>
   );
 }
 

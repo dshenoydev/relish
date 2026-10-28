@@ -3,7 +3,7 @@ import {
   cascadeByNutrient, pathways, pathwayById, pathwayName, cells, cellById, cellName, questions, rotation, cases,
   nutrientById, nutrientName, has, imageFor,
 } from "./data";
-import { Refs, Evidence, Snapshot, Chip, Fold } from "./ui";
+import { Refs, Evidence, Snapshot, Chip, Fold, MoreGrid } from "./ui";
 import CellDiagram from "./CellDiagram";
 
 const go = (id) => {
@@ -98,7 +98,7 @@ function QuestionCard({ q, onOpenNutrient }) {
 export function FieldQuestions({ group, onOpenNutrient }) {
   const list = questions.filter((q) => q.group === group && has(q.question) && has(q.short));
   if (!list.length) return <p className="empty-note">These answers are being researched.</p>;
-  return <div className="qgrid">{list.map((q) => <QuestionCard key={q.id} q={q} onOpenNutrient={onOpenNutrient} />)}</div>;
+  return <MoreGrid className="qgrid" items={list} initial={6} noun="questions" render={(q) => <QuestionCard key={q.id} q={q} onOpenNutrient={onOpenNutrient} />} />;
 }
 
 export function Rotation({ onOpenNutrient }) {
@@ -389,8 +389,7 @@ export function Cases({ onOpenNutrient }) {
         <Chip active={kind === "all"} onClick={() => setKind("all")}>All {cases.length}</Chip>
         {kinds.map((k) => (<Chip key={k} active={kind === k} onClick={() => setKind(k)}>{KIND[k] || k}</Chip>))}
       </div>
-      <div className="case-grid">
-        {list.map((c) => (
+      <MoreGrid className="case-grid" items={list} initial={6} noun="case files" render={(c) => (
           <article key={c.id} className="case">
             <div className="case-top">
               <Snapshot wiki={c.wiki} size={76} alt={c.name} />
@@ -413,8 +412,8 @@ export function Cases({ onOpenNutrient }) {
             <Fold title="How common" level={2} when={has(c.prevalence)}><p className="prose small">{c.prevalence}</p></Fold>
             <Fold title="Sources" level={2} when={has(c.refs)}><Refs ids={c.refs} /></Fold>
           </article>
-        ))}
-      </div>
+        )}
+      />
     </div>
   );
 }

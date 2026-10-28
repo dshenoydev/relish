@@ -551,3 +551,173 @@
   .story:not(.force-motion) :is(.ff-bob, .is-wave .ff-wave, .is-wave .st-voxel, .sc-bob, .sc-tick, .sc-caret) { animation: none !important; }
   .story:not(.force-motion) :is(.st-btn, .st-opt, .st-tap, .st-bin) { transition: none !important; }
 }
+
+/* ═══ /story only (docs/ui-mobile.md): orientation bar, folds, clean cards, phone spacing.
+   Everything below is scoped to .st-page (the StoryPage root) so articles, /play and /you keep their own look. ═══ */
+.story.st-page {
+  --rl-ink: var(--ink); --rl-muted: var(--ink-3); --rl-accent: var(--oxblood); --rl-card: var(--paper-3); --rl-line: var(--rule-2); --rl-radius: 18px;
+}
+.story.st-page .st-chapter { scroll-margin-top: 60px; }
+.story.st-page .rl-fold-title, .story.st-page .rl-fold-preview { font-family: var(--sans); }
+.story.st-page .rl-fold-title { font-size: 16px; font-weight: 700; }
+.story.st-page .rl-fold-sum { padding: 10px 14px; }
+.story.st-page .rl-fold-body { padding: 0 14px 14px; }
+.story.st-page .rl-fold-icon { width: 34px; height: 34px; }
+
+/* top bar: logo · where am I (tap for the chapter list) · atlas */
+.story.st-page .st-bar { gap: 8px; }
+.story.st-page .st-bar-atlas { gap: 6px; flex: none; }
+.story.st-page .st-bar-atlas-s { display: none; }
+.story.st-page .st-where { position: relative; flex: 0 1 auto; min-width: 0; }
+.story.st-page .st-where-sum {
+  position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 6px 12px 6px 14px;
+  border-radius: 999px; border: 1px solid var(--rule); background: rgba(251, 247, 238, 0.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; list-style: none; overflow: hidden;
+}
+.story.st-page .st-where-sum::-webkit-details-marker { display: none; }
+.story.st-page .st-where-n { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--oxblood); white-space: nowrap; }
+.story.st-page .st-where-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.story.st-page .st-where-chev { color: var(--ink-3); transition: transform 0.2s; }
+.story.st-page .st-where-d[open] .st-where-chev { transform: rotate(180deg); }
+.story.st-page .st-where-list {
+  position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; width: min(320px, calc(100vw - 24px)); max-height: 72svh; overflow-y: auto;
+  margin: 0; padding: 6px; list-style: none; background: var(--paper-3); border: 1px solid var(--rule-2); border-radius: 18px; box-shadow: var(--shadow-lift);
+}
+.story.st-page .st-where-list a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 12px; text-decoration: none; color: var(--ink); font-family: var(--sans); font-size: 15px; }
+.story.st-page .st-where-list a:hover, .story.st-page .st-where-list li.is-cur a { background: var(--paper-2); }
+.story.st-page .st-where-list li.is-cur a { font-weight: 700; }
+.story.st-page .st-where-line { position: absolute; left: 16px; right: 16px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--oxblood); transform-origin: 0 50%; pointer-events: none; }
+
+/* cover: plain lede + contents fold */
+.story.st-page .st-cover-lede { max-width: 32ch; margin: 14px auto 0; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.4; color: var(--ink-2); }
+.story.st-page .st-contents { position: relative; z-index: 3; width: min(calc(100% - 2 * var(--gutter)), 560px); margin: 0 auto; }
+.story.st-page .st-contents-list { list-style: none; margin: 0; padding: 0; }
+.story.st-page .st-contents-list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-height: 44px; padding: 8px 4px; border-bottom: 1px dashed var(--rule);
+  text-decoration: none; color: var(--ink); font-family: var(--sans); font-size: 15px;
+}
+.story.st-page .st-contents-list li:last-child a { border-bottom: 0; }
+.story.st-page .st-contents-t { font-family: var(--hand); font-size: 20px; line-height: 1; color: var(--ink-3); }
+
+/* chapter heads: a plain kicker and a "what's here" line around the hand title */
+.story.st-page .st-ch-n { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oxblood); }
+.story.st-page .st-ch-num { font-family: var(--mono); font-weight: 500; letter-spacing: 0.08em; padding: 2px 8px; border: 1px solid currentColor; border-radius: 999px; }
+.story.st-page .st-ch-what { margin-top: 4px; max-width: 38ch; font-family: var(--sans); font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+
+/* nerd out: a fold */
+.story.st-page .st-nerd { display: block; max-width: 760px; margin: 4vh auto 0; padding: 0 var(--gutter); }
+.story.st-page .st-nerd-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.story.st-page .st-nerd-link { gap: 6px; }
+
+/* folds inside checkpoint cards */
+.story.st-page .st-cp .rl-fold { background: #fff; border-color: var(--rule); }
+.story.st-page .st-take { margin-top: 14px; }
+
+/* export buttons: an icon grid that wraps, never a row that runs into the list */
+.story.st-page .st-ex-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+.story.st-page .st-ex-row .st-btn { justify-content: flex-start; min-width: 0; padding: 10px 14px; text-align: left; line-height: 1.2; }
+.story.st-page .st-ex-row .st-btn .rl-icon { color: var(--oxblood); }
+.story.st-page .st-ex-row .st-btn-ink .rl-icon { color: inherit; }
+
+/* pairs: each food is its own box so long names wrap cleanly */
+.story.st-page .st-pair-ab { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em; min-width: 0; }
+
+/* meal cards: slot, name, cuisine; ingredients and method fold */
+.story.st-page .st-meal { display: flex; flex-direction: column; min-width: 0; }
+.story.st-page .st-meal-slot { display: flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oxblood); }
+.story.st-page .st-meal h4 { margin: 6px 0 4px; overflow-wrap: anywhere; }
+.story.st-page .st-meal-c { font-family: var(--sans); font-size: 13px; }
+.story.st-page .st-meal-how { margin-top: auto; padding-top: 8px; font-size: 14px; }
+.story.st-page .st-meal-how summary {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; border-top: 1px dashed var(--rule-2); list-style: none;
+  font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--teal); cursor: pointer;
+}
+.story.st-page .st-meal-how summary::-webkit-details-marker { display: none; }
+.story.st-page .st-meal-peek { margin-left: auto; font-weight: 500; color: var(--ink-3); }
+.story.st-page .st-meal-chev { color: var(--ink-3); transition: transform 0.2s; }
+.story.st-page .st-meal-how[open] .st-meal-chev { transform: rotate(180deg); }
+.story.st-page .st-meal-items { margin-top: 4px; }
+.story.st-page .st-meal-items li { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 6px; }
+.story.st-page .st-meal-items b { min-width: 0; }
+.story.st-page .st-meal-method, .story.st-page .st-meal-keeps { margin-top: 10px; font-size: 14px; line-height: 1.45; }
+.story.st-page .st-meal-keeps { color: var(--ink-3); }
+
+/* shopping list: first six, then "show all"; never a nested scroll box */
+.story.st-page .st-list-l { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; width: 100%; }
+.story.st-page .st-list-count { margin-left: auto; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.story.st-page .st-list-help { margin: 0 0 8px; font-family: var(--sans); font-size: 13px; color: var(--ink-3); }
+.story.st-page .st-list ul { max-height: none; overflow: visible; }
+.story.st-page .st-list-more { margin-top: 8px; }
+.story.st-page .st-list-more > summary { list-style: none; }
+.story.st-page .st-list-more > summary::-webkit-details-marker { display: none; }
+.story.st-page .st-list-more-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--rule-2); border-radius: 999px;
+  background: var(--paper-3); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.story.st-page .st-list-more[open] > .st-list-more-btn { display: none; }
+.story.st-page .st-list-name { min-width: 0; overflow-wrap: anywhere; }
+.story.st-page .st-list-search { justify-content: center; min-width: 44px; color: var(--teal); }
+
+/* coach prompt: wraps, never overflows; long text scrolls inside the fold */
+.story.st-page .st-prompt-fold { margin-bottom: 14px; }
+.story.st-page .st-prompt-fold pre {
+  margin: 0; max-height: 50svh; overflow: auto; padding: 10px 12px; border-radius: 12px; background: var(--paper);
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink-2);
+}
+.story.st-page .st-basket-pre { overflow-wrap: anywhere; }
+.story.st-page .st-doors { margin-top: 0; }
+
+/* ─── phones: next text always on screen, mascots small and out of the way ─── */
+@media (max-width: 640px) {
+  .story.st-page .st-bar { padding: 6px 12px; }
+  .story.st-page .st-bar-home { flex: none; }
+  .story.st-page .st-where { flex: 1 1 auto; }
+  .story.st-page .st-where-sum { width: 100%; padding: 6px 10px 6px 12px; }
+  .story.st-page .st-bar-atlas { padding: 10px 12px; }
+  .story.st-page .st-bar-atlas-t { display: none; }
+  .story.st-page .st-bar-atlas-s { display: inline; }
+
+  .story.st-page .st-cover { min-height: 0; justify-content: flex-start; padding: 68px var(--gutter) 20px; }
+  .story.st-page .st-cover-title { margin-top: 8px; }
+  .story.st-page .st-cover-video { width: min(74vw, 340px); margin-top: 14px; }
+  .story.st-page :is(.st-peek-l, .st-peek-bl, .st-peek-br) { display: none; }
+  .story.st-page .st-peek-r { top: 58px; right: 4px; scale: 0.55; transform-origin: 100% 0; }
+  .story.st-page .st-scroll-hint { position: static; transform: none; width: auto; margin: 14px auto 0; }
+  .story.st-page .st-hint-l { font-size: 26px; }
+
+  .story.st-page .st-chapter { padding: 36px 0 20px; }
+  .story.st-page .st-ch-cover { padding-top: 8px; }
+  .story.st-page .st-ch-head, .story.st-page .st-ch-head.st-side-right { align-items: flex-start; text-align: left; margin-bottom: 4px; padding-right: calc(var(--gutter) + 52px); }
+  .story.st-page .st-ch-head .st-hand-title { font-size: clamp(40px, 11.5vw, 56px); }
+  .story.st-page .st-ch-cameo, .story.st-page .st-ch-cameo-l { top: 0; left: auto; right: var(--gutter); width: 46px !important; height: 54px !important; }
+
+  .story.st-page .st-steps { padding: 16svh var(--gutter) 10svh; }
+  .story.st-page .st-step-slot { min-height: 48svh; }
+  .story.st-page .st-step-slot:last-child { min-height: 36svh; }
+  .story.st-page .st-step { padding: 16px 18px 14px; }
+  .story.st-page .st-step-icon { width: 26px; height: 26px; margin-bottom: 4px; }
+  .story.st-page .st-step-text { font-size: 19px; }
+
+  .story.st-page .st-cp { margin-top: 12px; padding: 20px 16px; }
+  .story.st-page .st-cp-intro { font-size: 18px; margin-bottom: 12px; }
+  .story.st-page .st-nerd { margin-top: 16px; }
+  .story.st-page .st-foot { padding-top: 48px; }
+}
+
+/* reduced motion on phones: no sticky stage at all, the scene sits above its cards and everything is visible */
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .story.st-page:not(.force-motion) .st-scene { position: relative; height: 52svh; }
+  .story.st-page:not(.force-motion) .st-steps { margin-top: 0; padding: 0 var(--gutter) 8px; display: grid; gap: 12px; }
+  .story.st-page:not(.force-motion) .st-step-slot, .story.st-page:not(.force-motion) .st-step-slot:last-child { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story.st-page:not(.force-motion) :is(.st-where-chev, .st-meal-chev) { transition: none; }
+}
+
+/* site top bar (src/ui/TopBar.jsx) + the chapter "where am I" strip pinned just under it */
+.story .rl-top { --rl-accent: var(--oxblood); }
+.story.st-page .st-where-strip { position: sticky; top: 76px; z-index: 45; display: flex; justify-content: center; height: 0; overflow: visible; pointer-events: none; }
+.story.st-page .st-where-strip > * { pointer-events: auto; max-width: min(420px, calc(100vw - 24px)); }
+@media (max-width: 640px) {
+  .story.st-page .st-where-strip { top: 64px; }
+}

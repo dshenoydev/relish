@@ -1,1 +1,7 @@
-/* /index.html 200
+# No SPA catch-all here on purpose. Cloudflare Pages docs (configuration/redirects): "Redirects are always followed,
+# regardless of whether or not an asset matches the incoming request", so `/* /index.html 200` would shadow the
+# pre-rendered pages that scripts/seo/prerender.mjs writes (articles/<slug>.html etc.). Pages already falls back to
+# the SPA without it (configuration/serving-pages): "If your project does not include a top-level 404.html file,
+# Pages assumes that you are deploying a single-page application ... serves the root (/) for any incoming path that
+# does not correspond to a static asset". So: never add a top-level 404.html, and never add the catch-all back.
+# (The atlas preview's `/ /story 302` is written at deploy time by scripts/atlas/deploy-atlas.mjs, never here.)

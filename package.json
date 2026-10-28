@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/articles/build-catalog.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/seo/prerender.mjs",
+    "check:seo": "node scripts/seo/check-prerender.mjs",
     "check:articles": "node scripts/articles/check-articles.mjs",
     "preview": "vite preview",
     "newsletter": "node scripts/newsletter/send.mjs",

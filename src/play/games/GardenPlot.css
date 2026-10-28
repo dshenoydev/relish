@@ -1,0 +1,251 @@
+/* Plot Twist: an isometric kitchen garden in CSS 3D. The ground plane is rotateX(55deg) rotateZ(45deg) with no perspective
+   (orthographic), so the JS can project tile centres exactly and draw upright crops, the scarecrow and the basket flat
+   over it in painter's order. Soil blocks and the grass slab get real side faces. */
+@property --gp-sky-top { syntax: "<color>"; inherits: true; initial-value: #f2a07b; }
+@property --gp-sky-bot { syntax: "<color>"; inherits: true; initial-value: #ffe1b3; }
+
+section.pk-g-garden-plot { --soil: #8b5a32; --soil-hi: #a8743f; --soil-lo: #5b3a1c; --grass: #7fa63f; --grass-hi: #a9cc5a; --grass-lo: #4d6d22;
+  position: relative; overflow-x: clip; color: var(--pk-fg, #fbf7ee); font-family: var(--sans); }
+
+/* HUD */
+.pk-g-garden-plot .gp-hud { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.pk-g-garden-plot .gp-pill { display: inline-grid; justify-items: center; min-width: 74px; padding: 6px 14px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(251, 247, 238, .14), rgba(251, 247, 238, .05)); border: 1px solid rgba(251, 247, 238, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 14px rgba(0, 0, 0, .3); }
+.pk-g-garden-plot .gp-pill small { font: 800 10px var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.pk-g-garden-plot .gp-pill b { font: 800 22px / 1.1 var(--mono); }
+.pk-g-garden-plot .gp-sun-pill b { color: var(--g-lemon, #e9c84d); }
+
+/* layout: meters first on phones, beside the plot on wide screens */
+.pk-g-garden-plot .gp-layout { display: grid; gap: 16px; grid-template-areas: "side" "scene"; }
+.pk-g-garden-plot .gp-scenecol { grid-area: scene; min-width: 0; display: grid; justify-items: center; gap: 12px; }
+.pk-g-garden-plot .gp-side { grid-area: side; display: grid; gap: 12px; align-content: start; }
+@media (min-width: 900px) {
+  .pk-g-garden-plot .gp-layout { grid-template-columns: minmax(0, 1fr) 290px; grid-template-areas: "scene side"; gap: 24px; }
+  .pk-g-garden-plot .gp-side { position: sticky; top: 76px; }
+}
+
+/* ---------- the scene ---------- */
+.pk-g-garden-plot .gp-scene { position: relative; overflow: hidden; border-radius: 26px; outline: none; cursor: pointer; touch-action: manipulation;
+  background:
+    radial-gradient(70% 22% at 18% calc(var(--gp-top) + 30px), rgba(77, 109, 34, .55), transparent 70%),
+    radial-gradient(60% 18% at 86% calc(var(--gp-top) + 24px), rgba(77, 109, 34, .45), transparent 70%),
+    linear-gradient(180deg, var(--gp-sky-top), var(--gp-sky-bot) calc(var(--gp-top) + 20px), #9cbf5a calc(var(--gp-top) + 21px), #5f8a2c);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -10px 30px rgba(0, 0, 0, .25), 0 22px 50px rgba(0, 0, 0, .5);
+  transition: --gp-sky-top 1.4s ease, --gp-sky-bot 1.4s ease; }
+.pk-g-garden-plot.is-reduced .gp-scene { transition: none; }
+.pk-g-garden-plot .gp-scene:focus-visible { box-shadow: 0 0 0 4px var(--g-mango, #e3a33b), 0 22px 50px rgba(0, 0, 0, .5); }
+.pk-g-garden-plot .gp-sky { position: absolute; inset: 0; pointer-events: none; }
+.pk-g-garden-plot .gp-sun { position: absolute; width: calc(var(--T) * .8); height: calc(var(--T) * .8); margin: calc(var(--T) * -.4) 0 0 calc(var(--T) * -.4);
+  border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fffbe0, #ffd65a 55%, #f4a93a);
+  box-shadow: 0 0 30px 10px rgba(255, 214, 90, .55), 0 0 80px 30px rgba(255, 200, 80, .25);
+  transition: left 1.2s cubic-bezier(.3, .8, .3, 1), top 1.2s cubic-bezier(.3, .8, .3, 1); }
+.pk-g-garden-plot.is-reduced .gp-sun { transition: none; }
+.pk-g-garden-plot .gp-moon { position: absolute; width: calc(var(--T) * .6); height: calc(var(--T) * .6); border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffef4, #e6e2c8); box-shadow: inset calc(var(--T) * -.12) calc(var(--T) * -.06) 0 rgba(150, 140, 110, .4), 0 0 30px rgba(255, 255, 230, .45); }
+.pk-g-garden-plot .gp-stars { position: absolute; inset: 0 0 auto 0; height: var(--gp-top);
+  background-image: radial-gradient(1.5px 1.5px at 12% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 50%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 48% 14%, #fff, transparent), radial-gradient(1px 1px at 63% 40%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90% 60%, #fff, transparent), radial-gradient(1px 1px at 22% 74%, #fff, transparent); animation: gp-fadein 1s both; }
+.pk-g-garden-plot .gp-rainbow { position: absolute; left: 10%; right: 10%; top: calc(var(--gp-top) * .1); height: calc(var(--gp-top) * 1.6); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: radial-gradient(closest-side at 50% 100%, transparent 72%, rgba(201, 69, 46, .55) 74%, rgba(227, 163, 59, .55) 78%, rgba(233, 200, 77, .55) 82%,
+    rgba(134, 162, 76, .55) 86%, rgba(95, 176, 230, .5) 90%, rgba(62, 74, 109, .45) 94%, transparent 96%); animation: gp-fadein 1.2s both; }
+.pk-g-garden-plot .gp-cloud { position: absolute; top: var(--y); left: -30%; width: calc(var(--T) * 1.8); height: calc(var(--T) * .5); border-radius: 999px;
+  background: rgba(255, 255, 255, .85); box-shadow: calc(var(--T) * .4) calc(var(--T) * -.2) 0 calc(var(--T) * .02) rgba(255, 255, 255, .85);
+  animation: gp-cloud var(--dur) linear infinite; animation-delay: var(--d); opacity: .9; }
+.pk-g-garden-plot .gp-cloud.is-small { transform: scale(.65); opacity: .7; }
+@keyframes gp-cloud { to { left: 120%; } }
+@keyframes gp-fadein { from { opacity: 0; } }
+
+/* the ground plane (orthographic iso) */
+.pk-g-garden-plot .gp-ground { position: absolute; transform-style: preserve-3d; transform: rotateX(55deg) rotateZ(45deg); pointer-events: none; }
+.pk-g-garden-plot .gp-ground * { transform-style: preserve-3d; }
+.pk-g-garden-plot .gp-slab { position: absolute; inset: calc(var(--rim) * -1); }
+.pk-g-garden-plot .gp-slab-top { position: absolute; inset: 0; border-radius: 6px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .12) 0 2px, transparent 3px) 0 0 / 18px 18px,
+    radial-gradient(circle at 70% 60%, rgba(40, 70, 10, .25) 0 1.5px, transparent 2.5px) 0 0 / 14px 14px,
+    linear-gradient(135deg, var(--grass-hi), var(--grass) 45%, #6b9235);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .15); }
+.pk-g-garden-plot .gp-slab-s { position: absolute; left: 0; top: 100%; width: 100%; height: var(--sd); transform-origin: 50% 0; transform: rotateX(-90deg);
+  background: linear-gradient(180deg, var(--grass-lo) 0 16%, #7a4b26 16% 44%, #6a4020 44% 70%, #573418 70%); }
+.pk-g-garden-plot .gp-slab-e { position: absolute; left: 100%; top: 0; width: var(--sd); height: 100%; transform-origin: 0 50%; transform: rotateY(90deg);
+  background: linear-gradient(90deg, #3e5a1b 0 16%, #5f3a1c 16% 44%, #523117 44% 70%, #432812 70%); }
+.pk-g-garden-plot .gp-fence-n, .pk-g-garden-plot .gp-fence-w { position: absolute; --fh: calc(var(--rim) * 1.5 + 6px); }
+.pk-g-garden-plot .gp-fence-n { left: 3%; width: 94%; top: calc(var(--fh) * -1); height: var(--fh); transform-origin: 50% 100%; transform: rotateX(-90deg);
+  background:
+    linear-gradient(180deg, transparent 26%, #b98a52 26% 38%, transparent 38% 64%, #b98a52 64% 76%, transparent 76%),
+    repeating-linear-gradient(90deg, #f1dcb0 0 7px, #d9bd86 7px 9px, transparent 9px 15px); }
+.pk-g-garden-plot .gp-fence-w { top: 3%; height: 94%; left: calc(var(--fh) * -1); width: var(--fh); transform-origin: 100% 50%; transform: rotateY(90deg);
+  background:
+    linear-gradient(90deg, transparent 26%, #a37645 26% 38%, transparent 38% 64%, #a37645 64% 76%, transparent 76%),
+    repeating-linear-gradient(180deg, #e2c995 0 7px, #c4a46d 7px 9px, transparent 9px 15px); }
+
+/* soil blocks */
+.pk-g-garden-plot .gp-tile { position: absolute; }
+.pk-g-garden-plot .gp-tile-top { position: absolute; inset: 2px; border-radius: 4px; transform: translateZ(var(--d));
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .18), transparent 50%), linear-gradient(135deg, var(--soil-hi), var(--soil));
+  box-shadow: inset 0 0 0 2px rgba(255, 230, 190, .14); transition: background .2s, box-shadow .2s; }
+.pk-g-garden-plot .gp-tile.is-planted .gp-tile-top {
+  background: repeating-linear-gradient(45deg, rgba(0, 0, 0, .18) 0 3px, transparent 3px 8px), linear-gradient(135deg, #7a4a26, #5f3a1c); }
+.pk-g-garden-plot .gp-tile-s { position: absolute; left: 2px; right: 2px; top: calc(100% - 2px); height: var(--d); transform-origin: 50% 0;
+  transform: translateZ(var(--d)) rotateX(-90deg); background: linear-gradient(180deg, #6e4422, #4e2f15); }
+.pk-g-garden-plot .gp-tile-e { position: absolute; top: 2px; bottom: 2px; left: calc(100% - 2px); width: var(--d); transform-origin: 0 50%;
+  transform: translateZ(var(--d)) rotateY(90deg); background: linear-gradient(90deg, #5a3519, #3f2510); }
+.pk-g-garden-plot .gp-tile.is-hover .gp-tile-top { box-shadow: inset 0 0 0 3px var(--g-lemon, #e9c84d), 0 0 18px rgba(233, 200, 77, .8); }
+.pk-g-garden-plot .gp-tile.is-taken .gp-tile-top { box-shadow: inset 0 0 0 3px var(--g-tomato, #c9452e); }
+.pk-g-garden-plot .gp-tile.is-dig .gp-tile-top { box-shadow: inset 0 0 0 3px var(--g-mango, #e3a33b), 0 0 16px rgba(227, 163, 59, .8); }
+.pk-g-garden-plot .gp-tile.is-cursor .gp-tile-top { box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--ink, #1a1a17), 0 0 20px rgba(255, 255, 255, .7); }
+.pk-g-garden-plot .gp-roots { position: absolute; inset: 14%; border-radius: 50%; opacity: 0; transition: opacity .4s; }
+.pk-g-garden-plot .gp-tile.is-bloom .gp-roots { opacity: 1;
+  background: radial-gradient(circle, rgba(255, 236, 140, .75), rgba(233, 200, 77, .25) 55%, transparent 70%);
+  box-shadow: 0 0 0 2px rgba(255, 236, 140, .7), 0 0 14px rgba(255, 220, 100, .9); animation: gp-ring 2.4s ease-in-out infinite; }
+@keyframes gp-ring { 50% { box-shadow: 0 0 0 4px rgba(255, 236, 140, .35), 0 0 22px rgba(255, 220, 100, 1); } }
+
+/* ---------- upright props, drawn flat over the ground ---------- */
+.pk-g-garden-plot .gp-props { position: absolute; inset: 0; pointer-events: none; }
+.pk-g-garden-plot .gp-props > div { position: absolute; width: 0; height: 0; }
+
+.pk-g-garden-plot .gp-crop.is-gone { opacity: 0; transition: opacity .2s; }
+.pk-g-garden-plot .gp-shadow { position: absolute; width: calc(var(--T) * .62); height: calc(var(--T) * .22); left: calc(var(--T) * -.31); top: calc(var(--T) * -.11);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 15, 5, .5), transparent); }
+.pk-g-garden-plot .gp-crop-pop { position: absolute; left: calc(var(--T) * -.5); bottom: 0; width: var(--T); display: flex; justify-content: center; transform-origin: 50% 100%; }
+.pk-g-garden-plot .gp-crop-bob { transform-origin: 50% 100%; }
+.pk-g-garden-plot .is-rain .gp-crop-bob { animation: gp-bounce .42s ease-in-out 4; }
+@keyframes gp-bounce { 0%, 100% { transform: translateY(0) scale(1, 1); } 30% { transform: translateY(0) scale(1.12, .86); } 60% { transform: translateY(-9px) scale(.94, 1.08); } }
+.pk-g-garden-plot .gp-crop-sway { display: flex; flex-direction: column-reverse; align-items: center; transform-origin: 50% 100%; animation: gp-sway 3.4s ease-in-out infinite; }
+@keyframes gp-sway { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+.pk-g-garden-plot .gp-stem { position: relative; width: 4px; height: calc(var(--T) * .2); margin-top: -4px; border-radius: 2px; background: linear-gradient(90deg, #4d7a22, #79a83b); }
+.pk-g-garden-plot .gp-stem i { position: absolute; bottom: 2px; width: calc(var(--T) * .22); height: calc(var(--T) * .11); border-radius: 100% 0;
+  background: linear-gradient(135deg, #a9cc5a, #5d8a2a); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15); }
+.pk-g-garden-plot .gp-stem i:first-child { right: 3px; transform: rotate(-20deg); transform-origin: 100% 100%; }
+.pk-g-garden-plot .gp-stem i:last-child { left: 3px; transform: scaleX(-1) rotate(-20deg); transform-origin: 0 100%; }
+.pk-g-garden-plot .gp-crop .pk-sprite { filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .35)); }
+.pk-g-garden-plot .gp-spark { position: absolute; left: calc(var(--T) * .14); top: calc(var(--T) * -1.05); font-size: calc(var(--T) * .32); line-height: 1;
+  animation: gp-twinkle 1.6s ease-in-out infinite; text-shadow: 0 0 8px rgba(255, 230, 120, .9); }
+@keyframes gp-twinkle { 50% { transform: scale(1.3) rotate(15deg); opacity: .7; } }
+
+/* scarecrow, built from blocks */
+.pk-g-garden-plot .gp-scarecrow > span { position: absolute; display: block; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .22), inset 2px 2px 0 rgba(255, 255, 255, .25); }
+.pk-g-garden-plot .gp-scarecrow { animation: gp-lean 5s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes gp-lean { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.pk-g-garden-plot .gp-sc-pole { left: calc(var(--T) * -.05); bottom: 0; width: calc(var(--T) * .1); height: calc(var(--T) * 1.55); background: #7a4f28; }
+.pk-g-garden-plot .gp-sc-arms { left: calc(var(--T) * -.55); bottom: calc(var(--T) * 1.0); width: calc(var(--T) * 1.1); height: calc(var(--T) * .12); background: #8a5c2f; }
+.pk-g-garden-plot .gp-sc-body { left: calc(var(--T) * -.24); bottom: calc(var(--T) * .5); width: calc(var(--T) * .48); height: calc(var(--T) * .62); z-index: 1; border-radius: 3px;
+  background: linear-gradient(90deg, transparent 58%, #e9c84d 58% 80%, transparent 80%) 0 70% / 100% 26% no-repeat, linear-gradient(180deg, #c9452e, #a6371f); }
+.pk-g-garden-plot .gp-sc-head { left: calc(var(--T) * -.17); bottom: calc(var(--T) * 1.1); width: calc(var(--T) * .34); height: calc(var(--T) * .32); z-index: 2; border-radius: 6px;
+  background: radial-gradient(circle at 32% 45%, #3a2a1a 0 6%, transparent 7%), radial-gradient(circle at 68% 45%, #3a2a1a 0 6%, transparent 7%),
+    radial-gradient(60% 30% at 50% 78%, transparent 55%, #8a5c2f 58% 66%, transparent 69%), #e8cf97; }
+.pk-g-garden-plot .gp-sc-hat { left: calc(var(--T) * -.3); bottom: calc(var(--T) * 1.38); width: calc(var(--T) * .6); height: calc(var(--T) * .08); z-index: 3; border-radius: 3px;
+  background: #d9b25a; }
+.pk-g-garden-plot .gp-sc-hat::after { content: ""; position: absolute; left: 25%; right: 25%; bottom: 100%; height: calc(var(--T) * .18); border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #e7c46b 0 70%, #c9452e 70%); box-shadow: inset -3px 0 0 rgba(0, 0, 0, .18); }
+
+/* watering can */
+.pk-g-garden-plot .gp-can > span { position: absolute; display: block; }
+.pk-g-garden-plot .gp-can-body { left: calc(var(--T) * -.2); bottom: 0; width: calc(var(--T) * .42); height: calc(var(--T) * .34); border-radius: 5px 5px 7px 7px; z-index: 1;
+  background: linear-gradient(90deg, #4f8f8a, #7cc2b9 40%, #3f7570); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .2), inset 0 3px 0 rgba(255, 255, 255, .35); }
+.pk-g-garden-plot .gp-can-spout { left: calc(var(--T) * .14); bottom: calc(var(--T) * .14); width: calc(var(--T) * .34); height: calc(var(--T) * .07);
+  background: #4f8f8a; transform: rotate(-38deg); transform-origin: 0 50%; border-radius: 2px; }
+.pk-g-garden-plot .gp-can-handle { left: calc(var(--T) * -.12); bottom: calc(var(--T) * .26); width: calc(var(--T) * .26); height: calc(var(--T) * .18);
+  border: 3px solid #3f7570; border-bottom: 0; border-radius: 12px 12px 0 0; }
+
+/* basket */
+.pk-g-garden-plot .gp-basket > span { position: absolute; display: block; }
+.pk-g-garden-plot .gp-basket-back { left: calc(var(--T) * -.48); bottom: calc(var(--T) * .2); width: calc(var(--T) * .96); height: calc(var(--T) * .26); border-radius: 50%;
+  background: radial-gradient(closest-side, #3d2410, #6b4321); }
+.pk-g-garden-plot .gp-basket-front { left: calc(var(--T) * -.5); bottom: 0; width: var(--T); height: calc(var(--T) * .36); border-radius: 0 0 46% 46% / 0 0 80% 80%; z-index: 1;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .14) 0 2px, transparent 2px 9px), repeating-linear-gradient(0deg, #c9964f 0 5px, #a8773a 5px 8px);
+  box-shadow: inset 0 3px 0 #e3b872, 0 4px 6px rgba(0, 0, 0, .3); }
+.pk-g-garden-plot .gp-basket.is-filling { animation: gp-basket .3s ease-in-out 6; }
+@keyframes gp-basket { 50% { transform: scale(1.08, .92); } }
+
+/* butterflies */
+.pk-g-garden-plot .gp-fly { position: absolute; left: calc(18% + var(--k) * 27%); top: calc(var(--gp-top) * .9 + var(--k) * 12%); z-index: 200; font-size: calc(var(--T) * .32);
+  animation: gp-drift calc(11s + var(--k) * 3s) ease-in-out infinite, gp-flap .28s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -4s), 0s; }
+@keyframes gp-drift { 0%, 100% { translate: 0 0; } 25% { translate: 40px -30px; } 50% { translate: -10px -60px; } 75% { translate: -50px -14px; } }
+@keyframes gp-flap { to { scale: .35 1; } }
+
+/* rain */
+.pk-g-garden-plot .gp-rain { position: absolute; inset: 0; pointer-events: none; z-index: 250; background: rgba(60, 80, 110, .18); animation: gp-fadein .3s both; }
+.pk-g-garden-plot .gp-rain i { position: absolute; top: -20px; width: 2px; height: 16px; border-radius: 2px; transform: rotate(12deg);
+  background: linear-gradient(180deg, transparent, rgba(220, 240, 255, .9)); animation: gp-drop .7s linear infinite; }
+@keyframes gp-drop { to { translate: calc(var(--gp-h) * -.2) calc(var(--gp-h) + 30px); } }
+
+/* end stamps */
+.pk-g-garden-plot .gp-stamp, .pk-g-garden-plot .gp-duskmsg { position: absolute; left: 50%; top: 34%; z-index: 300; translate: -50% -50%; pointer-events: none; white-space: nowrap; }
+.pk-g-garden-plot .gp-stamp { font: 700 clamp(40px, 9vw, 64px) / 1 var(--hand); color: var(--g-lemon, #e9c84d); padding: 6px 22px; border: 5px solid currentColor; border-radius: 18px;
+  background: rgba(26, 26, 23, .55); text-shadow: 0 3px 0 #7c5314; }
+.pk-g-garden-plot .gp-duskmsg { font: 700 clamp(36px, 8vw, 56px) / 1 var(--hand); color: #fff3c4; text-shadow: 0 0 20px rgba(255, 220, 140, .7); }
+
+/* ---------- seed tray ---------- */
+.pk-g-garden-plot .gp-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; padding: 12px 8px; border-radius: 22px;
+  background: linear-gradient(180deg, #6b4321, #4f3016); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .18), inset 0 -6px 0 rgba(0, 0, 0, .25), 0 12px 26px rgba(0, 0, 0, .4); }
+.pk-g-garden-plot .gp-seed { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; width: 94px; min-height: 96px; padding: 8px 5px 7px;
+  border: 0; border-radius: 14px; cursor: grab; touch-action: none; color: var(--ink, #1a1a17); font: 700 12px / 1.15 var(--sans); text-align: center;
+  background: linear-gradient(180deg, #fbf3dd, #efe0b8); box-shadow: inset 0 3px 0 #fff, inset 0 -4px 0 rgba(0, 0, 0, .12), 0 4px 0 #3a2310, 0 8px 14px rgba(0, 0, 0, .3);
+  transition: transform .15s, box-shadow .15s; }
+.pk-g-garden-plot .gp-seed:hover:not(:disabled) { transform: translateY(-3px) rotate(-1.5deg); }
+.pk-g-garden-plot .gp-seed:active:not(:disabled) { cursor: grabbing; }
+.pk-g-garden-plot .gp-seed.is-sel { transform: translateY(-5px) scale(1.04); background: linear-gradient(180deg, #fff6c9, #f2d873);
+  box-shadow: inset 0 3px 0 #fff, 0 0 0 3px var(--g-lemon, #e9c84d), 0 0 22px rgba(233, 200, 77, .7), 0 9px 0 #3a2310; }
+.pk-g-garden-plot .gp-seed:disabled { opacity: .5; cursor: default; }
+.pk-g-garden-plot .gp-seed:focus-visible { outline: 3px solid var(--g-mango, #e3a33b); outline-offset: 3px; }
+.pk-g-garden-plot .gp-seed-name { font-size: 12px; }
+.pk-g-garden-plot .gp-seed-best { font: 800 10.5px var(--mono); color: var(--c, #6f7f3c); }
+.pk-g-garden-plot .gp-seed-tag { position: absolute; top: -7px; right: -4px; padding: 2px 6px; border-radius: 999px; font: 800 9px var(--sans); letter-spacing: .02em;
+  background: var(--g-pea, #86a24c); color: #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.pk-g-garden-plot .gp-spade { background: linear-gradient(180deg, #e9e4d6, #cfc6b0); }
+.pk-g-garden-plot .gp-spade-icon { display: block; width: 38px; height: 38px;
+  background: linear-gradient(180deg, transparent 0 44%, #7a4f28 44%) 50% 0 / 6px 60% no-repeat,
+    radial-gradient(60% 70% at 50% 30%, #c8ced6 0 60%, #8b939e 62%, transparent 64%) 50% 100% / 26px 22px no-repeat,
+    linear-gradient(90deg, #7a4f28, #7a4f28) 50% 0 / 18px 5px no-repeat; }
+.pk-g-garden-plot .gp-seedinfo { margin: 0; max-width: 640px; font: 400 15px / 1.45 var(--read); text-align: center; color: var(--pk-fg, #fbf7ee); }
+.pk-g-garden-plot .gp-seedinfo .pk-sprite { vertical-align: middle; }
+.pk-g-garden-plot .gp-seedinfo span { filter: brightness(1.7) saturate(.8); font-family: var(--mono); font-size: 13px; }
+
+/* ---------- meters + lanterns ---------- */
+.pk-g-garden-plot .gp-meters { display: grid; gap: 8px 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding: 12px; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(251, 247, 238, .1), rgba(251, 247, 238, .04)); border: 1px solid rgba(251, 247, 238, .14); }
+@media (min-width: 900px) { .pk-g-garden-plot .gp-meters { grid-template-columns: 1fr; } }
+.pk-g-garden-plot .gp-meter { display: grid; gap: 4px; }
+.pk-g-garden-plot .gp-meter-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; font-size: 13px; }
+.pk-g-garden-plot .gp-meter-head b { text-transform: capitalize; }
+.pk-g-garden-plot .gp-meter-head span { font: 700 12px var(--mono); opacity: .9; }
+.pk-g-garden-plot .gp-meter-head em { font-style: normal; color: var(--g-lemon, #e9c84d); }
+.pk-g-garden-plot .gp-meter-head small { opacity: .65; }
+.pk-g-garden-plot .gp-bar { position: relative; height: 14px; border-radius: 999px; overflow: hidden; background: rgba(0, 0, 0, .35);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .45), 0 1px 0 rgba(255, 255, 255, .12); }
+.pk-g-garden-plot .gp-bar-real, .pk-g-garden-plot .gp-bar-bonus { position: absolute; inset: 0; transform-origin: 0 50%; border-radius: 999px; }
+.pk-g-garden-plot .gp-bar-real { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c) 60%);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2); filter: brightness(1.35); }
+.pk-g-garden-plot .gp-bar-bonus { background: repeating-linear-gradient(135deg, #f6d77c 0 5px, #fff3c4 5px 10px); opacity: .9; }
+.pk-g-garden-plot .gp-meter.is-full .gp-bar { box-shadow: 0 0 0 2px var(--g-lemon, #e9c84d), 0 0 14px rgba(233, 200, 77, .6); }
+.pk-g-garden-plot .gp-meter.is-full .gp-meter-head b { color: var(--g-lemon, #e9c84d); }
+
+.pk-g-garden-plot .gp-lanterns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 10px; border-radius: 18px; background: rgba(0, 0, 0, .22); }
+.pk-g-garden-plot .gp-lantern { display: grid; justify-items: center; gap: 4px; min-width: 64px; font: 700 11px var(--sans); opacity: .55; transition: opacity .3s; }
+.pk-g-garden-plot .gp-lantern i { position: relative; width: 22px; height: 28px; border-radius: 8px 8px 10px 10px; background: #5b4630;
+  box-shadow: inset 0 0 0 2px #3a2a1a, 0 -6px 0 -3px #3a2a1a; }
+.pk-g-garden-plot .gp-lantern i::before { content: ""; position: absolute; left: 50%; top: -9px; width: 2px; height: 6px; background: #3a2a1a; }
+.pk-g-garden-plot .gp-lantern.is-lit { opacity: 1; }
+.pk-g-garden-plot .gp-lantern.is-lit i { background: radial-gradient(circle at 50% 55%, #fff6c9, #ffd36b 45%, #e3a33b);
+  box-shadow: inset 0 0 0 2px #7c5314, 0 0 18px 4px rgba(255, 211, 107, .65); animation: gp-flicker 2.2s ease-in-out infinite; }
+@keyframes gp-flicker { 40% { filter: brightness(1.15); } 60% { filter: brightness(.92); } }
+
+/* ---------- notes ---------- */
+.pk-g-garden-plot .gp-note, .pk-g-garden-plot .gp-source { margin: 14px 0 0; font: 400 15px / 1.5 var(--read); color: var(--pk-dim, rgba(251, 247, 238, .72)); max-width: 72ch; }
+.pk-g-garden-plot .gp-source { font-size: 13px; font-family: var(--sans); }
+.pk-g-garden-plot .gp-note a, .pk-g-garden-plot .gp-source a { color: var(--pk-fg, #fbf7ee); }
+.pk-g-garden-plot .gp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- portal: drag ghost + harvest flyers ---------- */
+.gp-portal.pk-g-garden-plot { position: fixed; inset: 0; pointer-events: none; z-index: 62; }
+.pk-g-garden-plot .gp-ghost { position: absolute; left: -24px; top: -40px; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .4)); }
+.pk-g-garden-plot .gp-ghost .gp-spade-icon { width: 48px; height: 48px; }
+.pk-g-garden-plot .gp-flyer { position: absolute; margin: -24px 0 0 -24px; }
+
+@media (max-width: 420px) {
+  .pk-g-garden-plot .gp-seed { width: 88px; min-height: 92px; }
+  .pk-g-garden-plot .gp-tray { gap: 6px; padding: 10px 4px; }
+}

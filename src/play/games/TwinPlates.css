@@ -1,0 +1,100 @@
+/* Twin Plates: cards on a felt card table. Every selector lives under .pk-g-twin-plates (docs/play.md). */
+.pk-g-twin-plates { --tp-felt: #2b6b48; --tp-felt-2: #18432c; --tp-wood: #6b3f22; --tp-back: #8f1d2c; --tp-back-2: #5e1020;
+  display: grid; gap: 14px; overflow-x: clip; }
+.pk-g-twin-plates .tp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* HUD */
+.pk-g-twin-plates .tp-hud { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.pk-g-twin-plates .tp-pill { font: 700 15px var(--sans); padding: 7px 14px; border-radius: 999px; background: rgba(251, 247, 238, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(251, 247, 238, 0.2); }
+.pk-g-twin-plates .tp-pill b { font: 800 18px var(--mono); color: var(--g-lemon); }
+.pk-g-twin-plates .tp-keys { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.pk-g-twin-plates .tp-keys i { font: 700 12px var(--sans); font-style: normal; padding: 4px 9px; border-radius: 999px; color: #fff; background: var(--nc);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25); }
+
+/* the table */
+.pk-g-twin-plates .tp-table { perspective: 1300px; perspective-origin: 50% 0%; }
+.pk-g-twin-plates .tp-felt { position: relative; padding: clamp(12px, 2.6vw, 28px); border-radius: 30px; transform: rotateX(9deg); transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 35%, rgba(255, 255, 255, 0.14), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.035) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
+    radial-gradient(ellipse at 50% 40%, var(--tp-felt), var(--tp-felt-2) 85%);
+  box-shadow: inset 0 0 0 6px var(--tp-wood), inset 0 0 0 8px #3f2312, inset 0 10px 30px rgba(0, 0, 0, 0.45), 0 30px 60px rgba(0, 0, 0, 0.55), 0 8px 0 #2a170c; }
+.pk-g-twin-plates .tp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 18px); max-width: 760px; margin: 0 auto;
+  transform-style: preserve-3d; }
+.pk-g-twin-plates .tp-slot, .pk-g-twin-plates .tp-enter { transform-style: preserve-3d; min-width: 0; }
+
+/* a card */
+.pk-g-twin-plates .tp-card { --rx: 0deg; --ry: 0deg; --mx: 50%; --lift: 0px; position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; min-height: 44px;
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 14px; -webkit-tap-highlight-color: transparent;
+  transform-style: preserve-3d; transform: translateZ(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .18s ease-out; touch-action: manipulation; }
+.pk-g-twin-plates .tp-card:hover { --lift: 10px; }
+.pk-g-twin-plates .tp-card:focus-visible { outline: 3px solid var(--g-lemon); outline-offset: 4px; }
+.pk-g-twin-plates .tp-card.is-matched { --lift: 16px; cursor: default; }
+.pk-g-twin-plates .tp-card.is-swapping { --lift: 34px; }
+.pk-g-twin-plates .tp-flip { position: absolute; inset: 0; display: block; transform-style: preserve-3d; border-radius: inherit; }
+.pk-g-twin-plates .tp-back, .pk-g-twin-plates .tp-face { position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+
+/* back: pomegranate lattice */
+.pk-g-twin-plates .tp-back { display: grid; place-items: center; background: linear-gradient(155deg, #b02a3a, var(--tp-back) 45%, var(--tp-back-2));
+  box-shadow: inset 0 0 0 4px #fbf7ee, inset 0 0 0 6px rgba(0, 0, 0, 0.15), inset 0 -6px 0 rgba(0, 0, 0, 0.22), 0 10px 18px rgba(0, 0, 0, 0.45); }
+.pk-g-twin-plates .tp-back-pattern { position: absolute; inset: 8px; border-radius: 9px; opacity: .9;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(251, 247, 238, 0.55) 0 2px, transparent 2.5px) 0 0 / 16px 16px,
+    radial-gradient(circle at 50% 50%, rgba(233, 200, 77, 0.6) 0 1.6px, transparent 2px) 8px 8px / 16px 16px,
+    conic-gradient(from 45deg at 50% 50%, rgba(255, 255, 255, 0.07) 0 25%, transparent 0 50%, rgba(255, 255, 255, 0.07) 0 75%, transparent 0) 0 0 / 16px 16px;
+  box-shadow: inset 0 0 0 1.5px rgba(233, 200, 77, 0.55); }
+.pk-g-twin-plates .tp-medal { position: relative; width: 52%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6d8, #f4eddd 55%, #d9c89d); box-shadow: 0 0 0 3px #e9c84d, 0 6px 12px rgba(0, 0, 0, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.12); }
+.pk-g-twin-plates .tp-medal svg { width: 78%; height: 78%; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.25)); }
+.pk-g-twin-plates .tp-sheen { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent calc(var(--mx) - 30%), rgba(255, 255, 255, 0.38) var(--mx), transparent calc(var(--mx) + 22%)); opacity: .55;
+  transition: opacity .2s; }
+.pk-g-twin-plates .tp-card:hover .tp-sheen { opacity: .95; }
+
+/* face */
+.pk-g-twin-plates .tp-face { transform: rotateY(180deg); display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: center; gap: 3px;
+  padding: 8px 6px 8px; text-align: center; color: var(--ink);
+  background: radial-gradient(circle at 50% 30%, #fff, #fbf7ee 55%, #efe4cb);
+  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px color-mix(in srgb, var(--nc) 55%, transparent), inset 0 -6px 0 rgba(0, 0, 0, 0.1), 0 10px 18px rgba(0, 0, 0, 0.4); }
+.pk-g-twin-plates .tp-art { display: grid; place-items: center; min-height: 0; }
+.pk-g-twin-plates .tp-art .pk-sprite { --sp: clamp(38px, 10vw, 84px); width: var(--sp) !important; height: var(--sp) !important; font-size: calc(var(--sp) * 0.52) !important; }
+.pk-g-twin-plates .tp-name { font: 800 clamp(11px, 2.5vw, 15px) / 1.1 var(--sans); max-width: 100%; overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.pk-g-twin-plates .tp-chip { display: grid; justify-items: center; gap: 0; padding: 3px 8px 4px; border-radius: 9px; color: #fff; background: var(--nc); max-width: 100%;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.pk-g-twin-plates .tp-chip-n { font: 700 clamp(9px, 2vw, 11px) / 1.1 var(--sans); letter-spacing: .06em; text-transform: uppercase; opacity: .92; }
+.pk-g-twin-plates .tp-chip b { font: 800 clamp(11px, 2.4vw, 14px) / 1.15 var(--mono); white-space: nowrap; }
+
+/* matched */
+.pk-g-twin-plates .tp-card.is-matched .tp-face { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px var(--nc), 0 0 0 3px color-mix(in srgb, var(--nc) 60%, #fff),
+  0 0 28px 4px color-mix(in srgb, var(--nc) 70%, transparent), 0 18px 26px rgba(0, 0, 0, 0.45); }
+.pk-g-twin-plates .tp-card.is-swapping .tp-face { animation: tp-glow .9s ease-out; }
+@keyframes tp-glow { 0% { filter: brightness(1); } 35% { filter: brightness(1.25) saturate(1.2); } 100% { filter: brightness(1); } }
+.pk-g-twin-plates .tp-stamp { position: absolute; top: 6%; right: -6%; transform: translateZ(30px) rotate(-14deg); pointer-events: none;
+  font: 400 clamp(16px, 3.6vw, 24px) / 1 var(--display); letter-spacing: .04em; color: #fff; padding: 4px 8px 5px; border-radius: 8px;
+  background: var(--nc); border: 2px solid #fff; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.2); }
+
+/* miss */
+.pk-g-twin-plates .tp-card.is-miss .tp-face { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px #c9452e, 0 10px 18px rgba(0, 0, 0, 0.4); }
+
+/* status + source */
+.pk-g-twin-plates .tp-status { margin: 4px 0 0; min-height: 2.8em; font: 400 clamp(17px, 1vw + 13px, 20px) / 1.4 var(--read); color: var(--pk-fg, #fbf7ee); }
+.pk-g-twin-plates .tp-source { margin: 0; font: 400 13px / 1.5 var(--sans); color: var(--pk-dim, rgba(251, 247, 238, 0.72)); }
+.pk-g-twin-plates .tp-source a { color: inherit; }
+
+@media (max-width: 600px) {
+  .pk-g-twin-plates .tp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pk-g-twin-plates .tp-felt { transform: rotateX(4deg); border-radius: 22px; }
+  .pk-g-twin-plates .tp-face { padding: 6px 4px; }
+  .pk-g-twin-plates .tp-chip { padding: 2px 5px 3px; }
+  .pk-g-twin-plates .tp-keys { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-g-twin-plates .tp-felt { transform: none; }
+  .pk-g-twin-plates .tp-card { transition: none; }
+}

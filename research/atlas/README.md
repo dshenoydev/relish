@@ -53,6 +53,32 @@ into `foods.json`, and the engine (`src/atlas/planner/engine.js`) sums them. R1 
 unit bug in that script (IFCT values are stored in grams). `scripts/atlas/test-planner.mjs` checks
 four profiles for 24 unique dishes, diet and exclusion filters, and coverage.
 
+**Rounds 4–6 (2026-09-27): practice, the kitchen plan, myths and hunger** under
+[PROTOCOL-4.md](PROTOCOL-4.md), [PROTOCOL-5.md](PROTOCOL-5.md), [PROTOCOL-6.md](PROTOCOL-6.md).
+Queens worked without workers (session agent cap); every file then had an independent verifier.
+
+| Queen | Territory | Output | Log | Verification |
+|---|---|---|---|---|
+| Region | Typical foods, gaps and complement foods for 26 regions (US states, India zones, 6 countries) | `regions.json` | [region/LOG.md](region/LOG.md) | [regions.md](verification/regions.md) |
+| Minimum | Three-meal templates for lifters; solved by LP in `scripts/atlas/solve-minimum.mjs` | `minimum.json` → `minimum-solved.json` | [minimum/LOG.md](minimum/LOG.md) | [minimum.md](verification/minimum.md) |
+| Timing | Meal timing, snacking, Ayurveda (claims graded; doshas not validated) | `timing.json` | [timing/LOG.md](timing/LOG.md) | [timing.md](verification/timing.md) |
+| Table | Digestion, fullness, water, tea/coffee, chewing, screens, eating out | `table.json` | [table/LOG.md](table/LOG.md) | [table.md](verification/table.md) |
+| Treats | Treats, thinking traps (escape room), nostalgic snacks | `treats.json` | [treats/LOG.md](treats/LOG.md) | [treats.md](verification/treats.md) |
+| Models | Your body vs other bodies, case studies, self-experiments | `models.json` | [models/LOG.md](models/LOG.md) | [models.md](verification/models.md) |
+| Cost | Prices, stores, travel | `cost.json` | [cost/LOG.md](cost/LOG.md) | — |
+| Shorts | 33 creator treats (official embeds, creator-written recipes) | `shorts.json` | [shorts/LOG.md](shorts/LOG.md) | [shorts.md](verification/shorts.md) |
+| Substitute | When not to listen to a recipe; drop-first list; cook types | `triage.json` | [substitute/LOG.md](substitute/LOG.md) | [triage.md](verification/triage.md) |
+| Kitchen | Equipment, containers, pantry, storage; allergen/equipment tags for every recipe | `kitchen.json`, `annotations.json` | [kitchen/LOG.md](kitchen/LOG.md) | [kitchen.md](verification/kitchen.md) |
+| Groceries | Delivery vs in-store channels, coupons, 48 USDA prices | `groceries.json` | [groceries/LOG.md](groceries/LOG.md) | [groceries.md](verification/groceries.md) |
+| Household | Energy by age (NASEM 2023), allergens in Indian kitchens, off-the-rails weeks | `household.json` | [household/LOG.md](household/LOG.md) | [household.md](verification/household.md) |
+| Myths | 85 myths, ancient to social-media | `myths.json` | [myths/LOG.md](myths/LOG.md) | [myths.md](verification/myths.md) |
+| Hunger | Fasting, hunger signals, skipped meals and compensation, 6 schedule personas | `hunger.json` | [hunger/LOG.md](hunger/LOG.md) | [hunger.md](verification/hunger.md) |
+
+Premises the research corrected: Texas is not short of selenium (its gap is produce); AI recipes are
+not shown to be "outdated" (they are vague on portions and low on sodium estimates); the spinach
+decimal-point story is itself a myth. Creator treats built on protein powder are shown and labelled
+but kept out of the plan builder (Relish is whole-food only).
+
 External datasets ingested by script (`scripts/atlas/fetch-worldbank.mjs`):
 - World Bank World Development Indicators (WHO/UNICEF source data): anaemia in women, children and
   pregnant women; vitamin A supplementation; iodised salt; stunting. Latest year per country.

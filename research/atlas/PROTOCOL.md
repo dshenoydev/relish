@@ -59,7 +59,7 @@ sentences, one vivid image per paragraph, no hype. Write as if pointing at the t
 ```json
 { "id": "ods-vitc", "title": "Vitamin C — Health Professional Fact Sheet", "publisher": "NIH Office of Dietary Supplements", "year": 2021, "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/", "type": "fact-sheet" }
 ```
-`type`: `fact-sheet` | `guideline` | `review` | `meta-analysis` | `rct` | `cohort` | `survey` | `mechanism` | `database` | `book` | `news` | `encyclopedia`
+`type`: `fact-sheet` | `guideline` | `review` | `meta-analysis` | `rct` | `cohort` | `case-report` | `survey` | `mechanism` | `database` | `book` | `news` | `encyclopedia`
 
 **Credibility (added 2026-09-24, owner request).** Relish's promise is expert-sourced advice, from
 both nutrition science and the psychology of eating. Every ref should also carry, where you can

@@ -332,3 +332,22 @@ out) is added once research/17-audiences/o-order-out lands.
 | AH | pickup-not-delivery | Pick it up, skip the fees | cook any | none | a-desi-menu | P-Y1 |
 | AH | supermarket-is-takeout | The supermarket is takeout too | cook any | none | scene-shop | P-Y1 P-L2 |
 | AH | plant-bowl-math | Plant bowls: more fibre, less protein | cook any | none | scene-pairing | P-Y1 P-X3 |
+
+## Round 5 catalog (evolution, 2026-10-28): 6 articles
+From Amit's ask (evolution, food history, lifespan, longevity). Research and the claims table with exact quotes:
+`research/18-evolution/` (README + `raw/<slug>.md`). All `science` kind, big-read format, ending on "How we know".
+Corrections carried: low historical averages were driven by child deaths, not adults dying young (Gurven & Kaplan
+2007); India's life expectancy at birth was ~23 in 1911, so "Indians lived very long until recently" holds only for
+adults who survived childhood; AMY1 duplications predate farming (Mathieson 2018, Bolognini 2024), lactase persistence
+spread within ~7,000 years; the endurance-running hypothesis is debated; Blue Zone age records are disputed (Newman
+preprint vs. validation studies and Austad & Pes 2025); in 1911 even Indian adults had short
+lives (age 20: ~28 more years, MoSPI table).
+
+| Writer | Slug | Title | Kind / months | Motif | Art | Personas |
+|---|---|---|---|---|---|---|
+| AI | evolution-timescale | Is your body older than farming? | science any | none | scene-gaps | P-F2 P-G16 P-H12 |
+| AI | built-to-move | Built to walk, then rest | science any | none | a-marathon | P-F2 P-X2 P-Z3 P-G16 |
+| AI | how-eating-changed | How did eating change, fire to dal-chawal? | science any | none | scene-meals | P-F2 P-H10 P-H11 |
+| AI | food-industry-timeline | Mills, tins, packets: food's factory years | science any | none | scene-shop | P-F2 P-G16 P-U03 |
+| AI | life-expectancy-over-time | Did our grandparents really live longer? | science any | none | scene-coach | P-F2 P-H11 P-F5 P-L12 |
+| AI | who-lives-longest | Where do people really live longest? | science any | none | scene-pairing | P-G16 P-F2 P-Z3 P-H12 |

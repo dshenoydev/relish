@@ -1,0 +1,346 @@
+{
+  "slug": "life-expectancy-over-time",
+  "title": "Did our grandparents really live longer?",
+  "dek": "India's life expectancy at birth: about 23 in 1911, about 72 now. Here's why, and what earlier generations did get right.",
+  "skim": [
+    "No: a baby born in India in 1911 could expect about 23 years; today, about 72.",
+    "Even Indian adults died younger then: a 20-year-old in 1911 could expect about 28 more years.",
+    "Keep the walking and home-cooked dal; keep vaccines, checkups and clean water too."
+  ],
+  "kind": "science",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "The next time someone says 'people used to live longer'",
+  "personas": [
+    "P-F2",
+    "P-H11",
+    "P-F5",
+    "P-L12"
+  ],
+  "intents": [
+    "did people live longer in the past",
+    "life expectancy history",
+    "indian life expectancy over time",
+    "life expectancy in india 1900",
+    "did our grandparents live longer",
+    "why was life expectancy so low in the past",
+    "life expectancy at birth vs adult",
+    "how long did cavemen live",
+    "hunter gatherer lifespan",
+    "kerala life expectancy",
+    "which indian state lives longest",
+    "were indians healthier before",
+    "pehle log zyada jeete the",
+    "were people more active in the past",
+    "child mortality history"
+  ],
+  "tags": [
+    "science",
+    "history",
+    "longevity",
+    "india"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-coach",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "The average is a trick",
+      "steps": [
+        {
+          "text": "Sunday lunch. Papa: 'Our grandparents lived to 90 on ghee and walking. Today everyone's sick at 50.' Half right. Let's find which half.",
+          "cue": "🍛 Sunday lunch",
+          "beats": [
+            "Sunday lunch.",
+            "Papa: 'Our grandparents lived to 90 on ghee and walking. Today everyone's sick at 50.'",
+            "Half right. Let's find which half."
+          ],
+          "mark": "Half right."
+        },
+        {
+          "text": "Life expectancy at birth averages everyone, babies included. When many children die young, the average sinks, even if plenty of adults reach 70.",
+          "cue": "🧮 the average",
+          "beats": [
+            "Life expectancy at birth averages everyone, babies included.",
+            "When many children die young, the average sinks, even if plenty of adults reach 70."
+          ],
+          "mark": "averages everyone, babies included"
+        },
+        {
+          "text": "Take forager groups studied by anthropologists: life expectancy at birth ran 21 to 37 years, because on average only 57% of children reached 15.",
+          "cue": "👶 57% to 15",
+          "fact": {
+            "claim": "Gurven and Kaplan 2007 (Population and Development Review): on average 57% of children born survive to age 15 among hunter-gatherers; among traditional hunter-gatherers, life expectancy at birth varies from 21 to 37 years.",
+            "src": "gurven2007"
+          },
+          "beats": [
+            "Take forager groups studied by anthropologists:",
+            "life expectancy at birth ran 21 to 37 years, because on average only 57% of children reached 15."
+          ],
+          "mark": "only 57% of children reached 15"
+        },
+        {
+          "text": "In those forager groups, adults who made it often lived long: the most common age of adult death was about 72, ranging from 68 to 78.",
+          "cue": "👴 about 72",
+          "fact": {
+            "claim": "Gurven and Kaplan 2007: the average modal age of adult death for hunter-gatherers is 72, with a range of 68-78 years.",
+            "src": "gurven2007"
+          },
+          "beats": [
+            "In those forager groups, adults who made it often lived long:",
+            "the most common age of adult death was about 72, ranging from 68 to 78."
+          ],
+          "mark": "adults who made it often lived long"
+        },
+        {
+          "text": "Of forager teens who reached 15, 64% made it to 45. So 'everyone died at 30' is wrong. So is 'everyone lived to 90'.",
+          "cue": "⚖️ both wrong",
+          "fact": {
+            "claim": "Gurven and Kaplan 2007: of those who reach age 15, 64 percent of traditional hunter-gatherers and 61 percent of forager-horticulturalists reach age 45; expected remaining life at 45 is about two decades.",
+            "src": "gurven2007"
+          },
+          "beats": [
+            "Of forager teens who reached 15, 64% made it to 45.",
+            "So 'everyone died at 30' is wrong.",
+            "So is 'everyone lived to 90'."
+          ],
+          "mark": "So is 'everyone lived to 90'."
+        }
+      ]
+    },
+    {
+      "title": "India's numbers",
+      "steps": [
+        {
+          "text": "India, 1911: life expectancy at birth was about 23 years. By 1941 it was about 33; by 1950, about 41.",
+          "cue": "📜 1911",
+          "fact": {
+            "claim": "Our World in Data long-run life expectancy series (India, from Zijdeman et al. 2015 before 1950 and UN WPP after): 23.1 in 1911, 24.9 in 1921, 32.6 in 1941, 41.2 in 1950.",
+            "src": "owid"
+          },
+          "beats": [
+            "India, 1911: life expectancy at birth was about 23 years.",
+            "By 1941 it was about 33; by 1950, about 41."
+          ],
+          "mark": "about 23 years"
+        },
+        {
+          "text": "Even Indian adults died younger then. In 1911, a 20-year-old could expect about 27 to 28 more years. By 2000–04, it was about 50 more.",
+          "cue": "🧑 age 20",
+          "fact": {
+            "claim": "MoSPI Table 2.9 (from Statistical Abstract India): expectation of life at age 20 in 1911 was 27.5 years for males and 28.0 for females; in 2000-04 it was 49.5 for males and 53.1 for females. At birth in 1911: 22.6 males, 23.3 females.",
+            "src": "mospi"
+          },
+          "beats": [
+            "Even Indian adults died younger then.",
+            "In 1911, a 20-year-old could expect about 27 to 28 more years.",
+            "By 2000–04, it was about 50 more."
+          ],
+          "mark": "Even Indian adults died younger then."
+        },
+        {
+          "text": "And survivors tell the story. The grandparents we remember are the ones who made it; the brothers and sisters who died as babies aren't at the table.",
+          "cue": "🪑 the table",
+          "beats": [
+            "And survivors tell the story.",
+            "The grandparents we remember are the ones who made it;",
+            "the brothers and sisters who died as babies aren't at the table."
+          ],
+          "mark": "the ones who made it"
+        },
+        {
+          "text": "Today it's about 72, in World Bank figures for 2024. Your grandparents lived through the biggest jump on record.",
+          "cue": "📈 about 72",
+          "fact": {
+            "claim": "World Bank, life expectancy at birth, total (SP.DYN.LE00.IN): India 72.2 years in 2024.",
+            "src": "worldBank"
+          },
+          "beats": [
+            "Today it's about 72, in World Bank figures for 2024.",
+            "Your grandparents lived through the biggest jump on record."
+          ],
+          "mark": "the biggest jump on record"
+        },
+        {
+          "text": "Kerala led early: 62.0 years in 1970–75, when Uttar Pradesh had 43.0. By 2016–20, Delhi led overall at 75.8, and Kerala's women lived longest, at 78.0.",
+          "cue": "🌴 Kerala",
+          "fact": {
+            "claim": "SRS Abridged Life Tables 2016-20 (Registrar General of India): Kerala in 1970-75 recorded the highest life expectancy at birth, 62.0 years, and Uttar Pradesh the lowest, 43.0; in 2016-20 India was 70.0, highest NCT of Delhi at 75.8, and the highest female life expectancy was in Kerala (78.0).",
+            "src": "srs2020"
+          },
+          "beats": [
+            "Kerala led early: 62.0 years in 1970–75, when Uttar Pradesh had 43.0.",
+            "By 2016–20, Delhi led overall at 75.8, and Kerala's women lived longest, at 78.0."
+          ],
+          "mark": "Kerala led early"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Old Indian figures before 1950 were reconstructed by historians (Zijdeman et al.) from censuses and records, and India's borders changed in 1947. Read 23 as 'roughly 23'.",
+          "cue": "🔍 reconstructions",
+          "fact": {
+            "claim": "Our World in Data: for country-level data before 1950 it uses the Human Mortality Database and Zijdeman et al. (2015); after 1950, UN World Population Prospects. India 1911: 23.1.",
+            "src": "owid"
+          },
+          "beats": [
+            "Old Indian figures before 1950 were reconstructed by historians (Zijdeman et al.) from censuses and records,",
+            "and India's borders changed in 1947.",
+            "Read 23 as 'roughly 23'."
+          ],
+          "mark": "Read 23 as 'roughly 23'."
+        },
+        {
+          "text": "Modern Indian numbers come from the Sample Registration System, a large ongoing survey that double-records births and deaths in sample areas.",
+          "cue": "📋 SRS",
+          "fact": {
+            "claim": "SRS Abridged Life Tables 2016-20: the Sample Registration System is a large-scale demographic sample survey based on a dual recording system, providing fertility and mortality estimates for states, rural and urban areas.",
+            "src": "srs2020"
+          },
+          "beats": [
+            "Modern Indian numbers come from the Sample Registration System,",
+            "a large ongoing survey that double-records births and deaths in sample areas."
+          ],
+          "mark": "double-records births and deaths"
+        },
+        {
+          "text": "Hypothesis: about seven decades is the human body's built-in run in ancestral conditions. Gurven and Kaplan propose it; better data from more groups would test it.",
+          "cue": "🧪 seven decades",
+          "fact": {
+            "claim": "Gurven and Kaplan 2007: the modal age of adult death is about seven decades; 'We hypothesize that human bodies are designed to function well for about seven decades in the environment in which our species evolved.'",
+            "src": "gurven2007"
+          },
+          "beats": [
+            "Hypothesis: about seven decades is the human body's built-in run in ancestral conditions.",
+            "Gurven and Kaplan propose it; better data from more groups would test it."
+          ],
+          "mark": "about seven decades"
+        },
+        {
+          "text": "Papa has a point about movement, though: in an ICMR survey across four regions of India, 65.0% of city adults were inactive, versus 50.0% in villages.",
+          "cue": "🏙️ movement",
+          "fact": {
+            "claim": "Anjana et al. 2014 (ICMR-INDIAB phase 1, four regions: Tamil Nadu, Maharashtra, Jharkhand, Chandigarh; 14,227 adults; GPAQ questionnaire): inactivity was higher in urban than rural areas (65.0% vs 50.0%).",
+            "src": "anjana2014"
+          },
+          "beats": [
+            "Papa has a point about movement, though:",
+            "in an ICMR survey across four regions of India, 65.0% of city adults were inactive, versus 50.0% in villages."
+          ],
+          "mark": "Papa has a point about movement"
+        },
+        {
+          "text": "What to keep from your grandparents: daily walking, dal and sabzi at home. What to keep from today: vaccines, checkups, clean water. You get both.",
+          "cue": "🤝 keep both",
+          "beats": [
+            "What to keep from your grandparents: daily walking, dal and sabzi at home.",
+            "What to keep from today: vaccines, checkups, clean water.",
+            "You get both."
+          ],
+          "mark": "You get both."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Lifespan check",
+    "items": [
+      {
+        "q": "Why were old life expectancy averages so low?",
+        "options": [
+          "Adults all died around 30",
+          "Many children died young, pulling the average down",
+          "People lied about their ages"
+        ],
+        "answer": 1,
+        "why": "Averages include babies. In the forager groups studied, only about 57% of children reached 15, which drags the average down.",
+        "src": "gurven2007"
+      },
+      {
+        "q": "In 1911, about how many more years could a 20-year-old in India expect?",
+        "options": [
+          "About 28",
+          "About 60",
+          "About 5"
+        ],
+        "answer": 0,
+        "why": "About 27.5 more years for men and 28.0 for women: even adults died much younger than today.",
+        "src": "mospi"
+      },
+      {
+        "q": "Which state's women had India's longest life expectancy in 2016–20?",
+        "options": [
+          "Kerala",
+          "Bihar",
+          "Punjab"
+        ],
+        "answer": 0,
+        "why": "Kerala's women: 78.0 years, the highest for females; Delhi led overall at 75.8.",
+        "src": "srs2020"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your long-life card",
+    "checklist": [
+      "This week's one thing: when someone quotes an old lifespan, ask: at birth, or for adults?",
+      "Walk daily like your grandparents did: errands on foot, stairs, a dinner walk",
+      "Keep dal, sabzi and roti or rice as your default plate",
+      "Keep vaccines up to date for yourself and your parents",
+      "Ask your doctor how often to check blood pressure and blood sugar",
+      "Ask an elder about their daily routine, and borrow one habit"
+    ],
+    "prompt": "Be my patient history-and-health tutor, the older sister who reads.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nExplain the difference between life expectancy at birth and how long adults lived, using hunter-gatherers and India from 1911 to today as examples.\nTell me what Kerala's numbers show, and how these figures are measured and where they're rough.\nThen help me pick habits worth keeping from my grandparents' generation and from modern medicine, for me and for my parents.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Caring for parents over 60? At each visit, ask their doctor about blood pressure, blood sugar, vaccines and falls. Sudden weakness, confusion or chest pain is an emergency: call 911 in the US, or your local emergency number.",
+  "related": [
+    "who-lives-longest",
+    "built-to-move",
+    "feeding-a-parent",
+    "grandma-was-right"
+  ],
+  "refs": {
+    "gurven2007": {
+      "title": "Longevity Among Hunter-Gatherers: A Cross-Cultural Examination (Gurven and Kaplan, Population and Development Review 2007)",
+      "url": "https://doi.org/10.1111/j.1728-4457.2007.00171.x"
+    },
+    "owid": {
+      "title": "Life expectancy, long-run data: India (Our World in Data; Zijdeman et al. 2015, HMD, UN WPP 2024)",
+      "url": "https://ourworldindata.org/grapher/life-expectancy?country=~IND"
+    },
+    "worldBank": {
+      "title": "Life expectancy at birth, total (years), SP.DYN.LE00.IN (World Bank)",
+      "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN"
+    },
+    "srs2020": {
+      "title": "SRS Abridged Life Tables 2016-2020 (Office of the Registrar General and Census Commissioner, India)",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/44377/download/48050/SRS-Abridged_Life_Tables_2016-2020.pdf"
+    },
+    "anjana2014": {
+      "title": "Physical activity and inactivity patterns in India: results from the ICMR-INDIAB study (Phase-1) (Anjana et al., IJBNPA 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24571915/"
+    },
+    "mospi": {
+      "title": "Table 2.9: Life expectancy, India 1881-2004, at birth and ages 10-70 (MoSPI, from Statistical Abstract India)",
+      "url": "https://mospi.gov.in/sites/default/files/reports_and_publication/cso_research_and_publication_unit/COSIOIESIOTSDVOL-2/health-2-9.pdf"
+    }
+  }
+}

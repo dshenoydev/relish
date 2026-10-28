@@ -30,6 +30,14 @@ for (const sweep of [SWEEP, path.join(ROOT, "research/14-off-the-rails"), path.j
     try { sources.push([dir, JSON.parse(m[1])]); } catch (e) { console.error(`skip ${dir}: ${e.message}`); }
   }
 }
+// round 5 (research/18-evolution: evolution, food history, lifespan): one README at the folder root, same block format
+for (const dir of ["research/18-evolution"]) {
+  const f = path.join(ROOT, dir, "README.md");
+  if (!fs.existsSync(f)) continue;
+  const m = fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n").split("## Search lexicon")[1]?.match(/```json\n([\s\S]*?)```/);
+  if (!m) continue;
+  try { sources.push([path.basename(dir), JSON.parse(m[1])]); } catch (e) { console.error(`skip ${dir}: ${e.message}`); }
+}
 
 const CRISIS_RE = /(want to die|wanna die|kill myself|end it all|end my life|suicid|self harm|self-harm|hurt myself|cut myself|don'?t want to (live|be here)|dont want to (live|be here)|no point (anymore|living)|want to disappear|marna chah|jeene ka mann nahi|zinda nahi rehna)/;
 const SAFETY_TOPIC = /safety|crisis|red-flag|ed-safety|safety_route/;

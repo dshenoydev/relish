@@ -1,0 +1,310 @@
+{
+  "slug": "cbt-i-explained",
+  "title": "The sleep fix that works",
+  "dek": "Not a pill, not a gummy. A short therapy called CBT-I is what doctors put first for long-term insomnia.",
+  "skim": [
+    "For insomnia that lasts, ask your doctor about CBT-I before pills.",
+    "Keep one wake-up time every day; go to bed only when sleepy.",
+    "After a bad night, don't sleep in or nap; keep your usual schedule."
+  ],
+  "hand": {
+    "word": "नींद",
+    "latin": "neend",
+    "gloss": "sleep"
+  },
+  "kind": "sleep",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any night you're awake at 3 am, again",
+  "personas": ["P-Z6"],
+  "intents": [
+    "can't sleep",
+    "cant sleep at night",
+    "insomnia",
+    "insomnia treatment without pills",
+    "awake at 3am every night",
+    "cbt-i",
+    "cbti",
+    "cbt for insomnia",
+    "sleep therapy",
+    "what actually works for insomnia",
+    "do sleeping pills work",
+    "neend nahi aati",
+    "chronic insomnia what to do",
+    "sleep hygiene not working",
+    "how to fix my sleep schedule",
+    "can't fall asleep for months"
+  ],
+  "tags": ["sleep", "insomnia", "cbt-i", "habits"],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "a-night-shift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "What doctors put first",
+      "steps": [
+        {
+          "text": "It's 2:47 am. You've counted sheep, tried an app, and drunk the haldi doodh. Still awake. There's a fix with actual evidence, and it isn't a pill.",
+          "cue": "🌙 2:47 am",
+          "beats": [
+            "It's 2:47 am.",
+            "You've counted sheep, tried an app, and drunk the haldi doodh. Still awake.",
+            "There's a fix with actual evidence, and it isn't a pill."
+          ],
+          "mark": "a fix with actual evidence"
+        },
+        {
+          "text": "It's called CBT-I: cognitive behavioural therapy for insomnia. The American College of Physicians says it should be the first treatment for adults with chronic insomnia.",
+          "cue": "🩺 first-line",
+          "fact": {
+            "claim": "ACP 2016 guideline: CBT-I should be the initial treatment for all adults with chronic insomnia disorder (strong recommendation, moderate-quality evidence).",
+            "src": "qaseem2016"
+          },
+          "beats": [
+            "It's called CBT-I: cognitive behavioural therapy for insomnia.",
+            "The American College of Physicians says it should be the first treatment for adults with chronic insomnia."
+          ],
+          "mark": "the first treatment"
+        },
+        {
+          "text": "Sleep doctors agree. The American Academy of Sleep Medicine gives full CBT-I a strong recommendation, its firmest kind.",
+          "cue": "✅ strong rec",
+          "fact": {
+            "claim": "AASM 2021 guideline: strong recommendation for multicomponent CBT-I in adults with chronic insomnia; the other behavioural options got conditional recommendations.",
+            "src": "edinger2021"
+          },
+          "beats": [
+            "Sleep doctors agree.",
+            "The American Academy of Sleep Medicine gives full CBT-I a strong recommendation, its firmest kind."
+          ],
+          "mark": "a strong recommendation"
+        },
+        {
+          "text": "Pills come later, if at all. The physicians' guideline says to talk medicine through with your doctor only if CBT-I alone hasn't worked.",
+          "cue": "💊 later, maybe",
+          "fact": {
+            "claim": "ACP 2016: clinicians should use shared decision-making about adding medication in adults in whom CBT-I alone was unsuccessful (weak recommendation, low-quality evidence).",
+            "src": "qaseem2016"
+          },
+          "beats": [
+            "Pills come later, if at all.",
+            "The physicians' guideline says to talk medicine through with your doctor only if CBT-I alone hasn't worked."
+          ],
+          "mark": "Pills come later, if at all."
+        },
+        {
+          "text": "Where to get it: the NHS says a GP may offer CBT face-to-face with a therapist or through an online self-help programme. Ask your doctor what's near you.",
+          "cue": "💻 online works",
+          "fact": {
+            "claim": "NHS: a GP may offer cognitive behavioural therapy for insomnia, face-to-face with a therapist or through an online self-help programme.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Where to get it: the NHS says a GP may offer CBT face-to-face with a therapist or through an online self-help programme.",
+            "Ask your doctor what's near you."
+          ],
+          "mark": "an online self-help programme"
+        }
+      ]
+    },
+    {
+      "title": "What's inside it",
+      "steps": [
+        {
+          "text": "Stimulus control: the bed is for sleep, not scrolling or worrying. Your brain learns the bed the way it learns the cooker whistle means dal's ready.",
+          "cue": "🛏️ bed = sleep",
+          "fact": {
+            "claim": "AASM 2021 lists stimulus control as one behavioural therapy for chronic insomnia (conditional recommendation as a single component) and as part of multicomponent CBT-I.",
+            "src": "edinger2021"
+          },
+          "beats": [
+            "Stimulus control: the bed is for sleep, not scrolling or worrying.",
+            "Your brain learns the bed the way it learns the cooker whistle means dal's ready."
+          ],
+          "mark": "the bed is for sleep"
+        },
+        {
+          "text": "Sleep restriction: for a while, time in bed shrinks to match the sleep you actually get, then widens. Do this one with a trained clinician, not a reel.",
+          "cue": "⏳ with a pro",
+          "fact": {
+            "claim": "AASM 2021 lists sleep restriction therapy as a behavioural treatment for chronic insomnia (conditional recommendation as a single component).",
+            "src": "edinger2021"
+          },
+          "beats": [
+            "Sleep restriction: for a while, time in bed shrinks to match the sleep you actually get, then widens.",
+            "Do this one with a trained clinician, not a reel."
+          ],
+          "mark": "with a trained clinician"
+        },
+        {
+          "text": "Relaxation training is in the kit too: slowing your body on purpose, like letting the cooker release its steam before you open it.",
+          "cue": "🫧 let off steam",
+          "fact": {
+            "claim": "AASM 2021 lists relaxation therapy among the behavioural treatments for chronic insomnia (conditional recommendation).",
+            "src": "edinger2021"
+          },
+          "beats": [
+            "Relaxation training is in the kit too:",
+            "slowing your body on purpose, like letting the cooker release its steam before you open it."
+          ],
+          "mark": "slowing your body on purpose"
+        },
+        {
+          "text": "Sleep hygiene alone (no late chai, a dark room) isn't treatment. Sleep doctors suggest not using it as the only therapy.",
+          "cue": "🧼 not enough alone",
+          "fact": {
+            "claim": "AASM 2021: conditional recommendation against using sleep hygiene as a single-component therapy for chronic insomnia.",
+            "src": "edinger2021"
+          },
+          "beats": [
+            "Sleep hygiene alone (no late chai, a dark room) isn't treatment.",
+            "Sleep doctors suggest not using it as the only therapy."
+          ],
+          "mark": "isn't treatment"
+        },
+        {
+          "text": "Why? A review found the individual hygiene rules are largely untested on their own. Sensible baseline, not the whole fix.",
+          "cue": "🔬 untested",
+          "fact": {
+            "claim": "Irish et al. 2015: sleep hygiene behaviours are associated with sleep, but the direct effects of individual sleep hygiene recommendations are largely untested in the general population.",
+            "src": "irish2015"
+          },
+          "beats": [
+            "Why? A review found the individual hygiene rules are largely untested on their own.",
+            "Sensible baseline, not the whole fix."
+          ],
+          "mark": "Sensible baseline, not the whole fix."
+        }
+      ]
+    },
+    {
+      "title": "Start tonight",
+      "steps": [
+        {
+          "text": "Pick one wake-up time and keep it, weekends too. The CDC's first sleep tip is the same bed and wake time every day.",
+          "cue": "⏰ one alarm",
+          "fact": {
+            "claim": "CDC: go to bed and get up at the same time every day.",
+            "src": "cdcSleep"
+          },
+          "beats": [
+            "Pick one wake-up time and keep it, weekends too.",
+            "The CDC's first sleep tip is the same bed and wake time every day."
+          ],
+          "mark": "Pick one wake-up time and keep it"
+        },
+        {
+          "text": "Go to bed only when you feel sleepy, not just because it's 10:30. The NHS puts that at the top of its list.",
+          "cue": "😴 sleepy first",
+          "fact": {
+            "claim": "NHS insomnia advice: only go to bed when you feel sleepy, and get up at the same time every day.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Go to bed only when you feel sleepy, not just because it's 10:30.",
+            "The NHS puts that at the top of its list."
+          ],
+          "mark": "only when you feel sleepy"
+        },
+        {
+          "text": "Bad night? Don't sleep in, don't nap. The NHS says keep to your usual schedule. 'Slept four hours. Now what?' covers the food side.",
+          "cue": "☕ no lie-in",
+          "fact": {
+            "claim": "NHS insomnia advice: do not nap during the day and do not sleep in after a poor night; keep to your usual sleep schedule.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Bad night? Don't sleep in, don't nap.",
+            "The NHS says keep to your usual schedule.",
+            "'Slept four hours. Now what?' covers the food side."
+          ],
+          "mark": "Don't sleep in, don't nap."
+        },
+        {
+          "text": "That's the rule. It bends for night-shift workers, new parents, and anyone with apnoea signs, pain or low mood: ask a clinician to tailor it.",
+          "cue": "🧭 tailored",
+          "beats": [
+            "That's the rule.",
+            "It bends for night-shift workers, new parents, and anyone with apnoea signs, pain or low mood: ask a clinician to tailor it."
+          ],
+          "mark": "ask a clinician to tailor it"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Sleep fix check",
+    "items": [
+      {
+        "q": "What do US physicians recommend first for chronic insomnia?",
+        "options": ["A sleeping pill", "CBT-I", "Magnesium gummies"],
+        "answer": 1,
+        "why": "The ACP guideline makes CBT-I the initial treatment; medicine is a shared decision only if CBT-I alone fails.",
+        "src": "qaseem2016"
+      },
+      {
+        "q": "Is sleep hygiene on its own a treatment for insomnia?",
+        "options": ["Yes, it's the main one", "No, sleep doctors advise against it as the only therapy", "Only in winter"],
+        "answer": 1,
+        "why": "The AASM suggests not using sleep hygiene as a single therapy. It's a baseline, not the fix.",
+        "src": "edinger2021"
+      },
+      {
+        "q": "You slept badly. What does the NHS suggest for today?",
+        "options": ["Sleep in till noon", "A long afternoon nap", "Keep your usual schedule"],
+        "answer": 2,
+        "why": "No sleeping in, no daytime naps: keep to your usual schedule.",
+        "src": "nhsInsomnia"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your sleep-fix card",
+    "checklist": [
+      "Set one wake-up alarm and keep it seven days a week",
+      "Go to bed only when you feel sleepy",
+      "Use the bed for sleep; scroll and worry somewhere else",
+      "After a bad night: no lie-in, no nap, usual schedule",
+      "If it's been months, ask your doctor about CBT-I (face-to-face or online)",
+      "Leave sleep restriction to a trained clinician",
+      "Mention snoring, gasping, leg urges, low mood or pain to your doctor"
+    ],
+    "calendar": [
+      {
+        "title": "Same wake-up time",
+        "time": "07:00",
+        "minutes": 5,
+        "repeat": "daily",
+        "count": 14,
+        "note": "One wake time every day, weekends too. Adjust the time to your life."
+      }
+    ],
+    "prompt": "Be my calm, practical older sister who reads the research. I've had trouble sleeping for a while and I want to understand CBT-I.\nGround rules: no supplements, no sleeping pills unless a doctor prescribes them, whole-food Indian home kitchen friendly if food comes up, no calorie counting, and tell me when something needs a doctor.\nExplain the parts of CBT-I in plain words, which parts I can start on my own, and which (like sleep restriction) need a clinician.\nIf I mention loud snoring, stopping breathing, leg urges at night, low mood, pain or a new medicine, tell me to see a doctor.\nAsk me three questions first, then give me a plan for the next two weeks."
+  },
+  "careLine": "See your doctor if poor sleep has lasted months, habit changes haven't helped, or it's hard to cope with daily life, and ask about CBT-I. Loud snoring, gasping or stopping breathing in sleep needs a check for sleep apnoea. Don't drive when you feel sleepy.",
+  "related": ["good-habits-still-awake", "two-minute-wind-down", "after-a-bad-night", "move-today-sleep-tonight"],
+  "refs": {
+    "qaseem2016": {
+      "title": "Management of Chronic Insomnia Disorder in Adults: A Clinical Practice Guideline From the American College of Physicians",
+      "url": "https://doi.org/10.7326/M15-2175"
+    },
+    "edinger2021": {
+      "title": "Behavioral and psychological treatments for chronic insomnia disorder in adults: an American Academy of Sleep Medicine clinical practice guideline",
+      "url": "https://doi.org/10.5664/jcsm.8986"
+    },
+    "irish2015": {
+      "title": "The role of sleep hygiene in promoting public health: A review of empirical evidence",
+      "url": "https://doi.org/10.1016/j.smrv.2014.10.001"
+    },
+    "nhsInsomnia": {
+      "title": "Insomnia (NHS)",
+      "url": "https://www.nhs.uk/conditions/insomnia/"
+    },
+    "cdcSleep": {
+      "title": "About Sleep (CDC)",
+      "url": "https://www.cdc.gov/sleep/about/index.html"
+    }
+  }
+}

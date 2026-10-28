@@ -1,0 +1,332 @@
+{
+  "slug": "cookout-season",
+  "title": "Cookout rules",
+  "dek": "Paneer tikka on the grill, Nani in the shade: food safety and heat sense for a New England summer.",
+  "skim": [
+    "Put perishable food away within 2 hours, or 1 hour above 90°F.",
+    "Use a food thermometer and keep raw marinade away from cooked food.",
+    "Keep elders shaded with water; call 911 for heat stroke signs."
+  ],
+  "hand": {
+    "word": "गर्मी",
+    "latin": "garmi",
+    "gloss": "summer heat"
+  },
+  "kind": "season",
+  "season": "summer",
+  "months": [
+    6,
+    7,
+    8
+  ],
+  "when": "June–August cookouts, Fourth of July, beach days",
+  "personas": [
+    "P-L11",
+    "P-W5",
+    "P-H1"
+  ],
+  "intents": [
+    "how long can food sit out at a bbq",
+    "potato salad left out safe",
+    "cookout food safety",
+    "what temperature to cook chicken on the grill",
+    "indian bbq ideas",
+    "vegetarian grill ideas desi",
+    "heat wave elderly parent",
+    "signs of heat stroke",
+    "how much water in hot weather",
+    "working outside in the heat what to drink",
+    "picnic food that won't spoil",
+    "fourth of july food for indian family"
+  ],
+  "tags": [
+    "summer",
+    "food-safety",
+    "heat",
+    "grilling",
+    "older-adults",
+    "outdoor-work"
+  ],
+  "sensitive": false,
+  "motif": "sun",
+  "art": "a-cookout",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The 2-hour rule (1 in a heatwave)",
+      "steps": [
+        {
+          "text": "Fourth of July, 3 pm, 92°F. The raita has been on the picnic table since noon. Masi says it's fine. Masi is wrong.",
+          "cue": "🌡️ 92°F, 3 pm",
+          "beats": [
+            "Fourth of July, 3 pm, 92°F.",
+            "The raita has been on the picnic table since noon.",
+            "Masi says it's fine. Masi is wrong."
+          ],
+          "mark": "Masi is wrong."
+        },
+        {
+          "text": "Perishable food shouldn't sit out more than 2 hours. Above 90°F, make that 1 hour. Raita, chaat, potato salad, cut fruit: all on the clock.",
+          "cue": "⏲️ 2 h, or 1",
+          "fact": {
+            "claim": "Never leave perishable food out for more than 2 hours, or 1 hour if it's exposed to temperatures above 90°F.",
+            "src": "cdcPrevent"
+          },
+          "beats": [
+            "Perishable food shouldn't sit out more than 2 hours.",
+            "Above 90°F, make that 1 hour.",
+            "Raita, chaat, potato salad, cut fruit: all on the clock."
+          ],
+          "mark": "more than 2 hours"
+        },
+        {
+          "text": "Bacteria multiply fast between 40°F and 140°F. So keep cold food on ice, in the shade, and bring out small bowls you refill.",
+          "cue": "🧊 small bowls",
+          "fact": {
+            "claim": "Bacteria multiply quickly between 40°F and 140°F; keep refrigerators at 40°F or below.",
+            "src": "cdcPrevent"
+          },
+          "beats": [
+            "Bacteria multiply fast between 40°F and 140°F.",
+            "So keep cold food on ice, in the shade, and bring out small bowls you refill."
+          ],
+          "mark": "keep cold food on ice"
+        },
+        {
+          "text": "Leftovers go in the cooler or fridge before that clock runs out, and get eaten within 3 to 4 days. Otherwise, bye.",
+          "cue": "📦 3–4 days",
+          "fact": {
+            "claim": "USDA: refrigerate cooked leftovers within 2 hours (1 hour above 90°F) and eat them within 3 to 4 days.",
+            "src": "fsisLeftovers"
+          },
+          "beats": [
+            "Leftovers go in the cooler or fridge before that clock runs out,",
+            "and get eaten within 3 to 4 days. Otherwise, bye."
+          ],
+          "mark": "within 3 to 4 days"
+        }
+      ]
+    },
+    {
+      "title": "Grill like you own a thermometer",
+      "steps": [
+        {
+          "text": "The only way to know meat is cooked is a food thermometer. Not colour. Not vibes. Not your uncle's 'trust me'.",
+          "cue": "🌡️ use the probe",
+          "fact": {
+            "claim": "The only way to tell if food is safely cooked is to use a food thermometer.",
+            "src": "cdcPrevent"
+          },
+          "beats": [
+            "The only way to know meat is cooked is a food thermometer.",
+            "Not colour. Not vibes. Not your uncle's 'trust me'."
+          ],
+          "mark": "a food thermometer"
+        },
+        {
+          "text": "Chicken tikka: 165°F. Seekh kebab or burgers: 160°F. Lamb chops and whole cuts: 145°F, then rest 3 minutes.",
+          "cue": "🍗 165 / 160 / 145",
+          "fact": {
+            "claim": "Poultry 165°F; ground meats including burgers 160°F; whole cuts of beef, veal, lamb and pork 145°F, then rest 3 minutes.",
+            "src": "cdcPrevent"
+          },
+          "beats": [
+            "Chicken tikka: 165°F.",
+            "Seekh kebab or burgers: 160°F.",
+            "Lamb chops and whole cuts: 145°F, then rest 3 minutes."
+          ],
+          "mark": "then rest 3 minutes"
+        },
+        {
+          "text": "Raw marinade stays away from everything else: separate tray, separate tongs, separate brush. Don't pour it on cooked food.",
+          "cue": "🥢 two sets of tongs",
+          "fact": {
+            "claim": "Keep raw or marinating meat, poultry, seafood and eggs separate from all other foods.",
+            "src": "cdcPrevent"
+          },
+          "beats": [
+            "Raw marinade stays away from everything else: separate tray, separate tongs, separate brush.",
+            "Don't pour it on cooked food."
+          ],
+          "mark": "Raw marinade stays away"
+        },
+        {
+          "text": "Vegetarian grill heroes: paneer tikka, tandoori mushrooms, corn with lime and chilli, chana salad. Faster, cheaper, and nobody needs a probe.",
+          "cue": "🧀 paneer tikka",
+          "beats": [
+            "Vegetarian grill heroes: paneer tikka, tandoori mushrooms, corn with lime and chilli, chana salad.",
+            "Faster, cheaper, and nobody needs a probe."
+          ],
+          "mark": "Vegetarian grill heroes"
+        }
+      ]
+    },
+    {
+      "title": "Heat sense for elders and workers",
+      "steps": [
+        {
+          "text": "Some people feel heat harder: people over 65, small kids, pregnant women, people with heart disease or asthma, and anyone working or exercising outside.",
+          "cue": "👵 who's at risk",
+          "fact": {
+            "claim": "CDC lists people 65 or older, infants and young children, pregnant women, people with asthma or heart disease, and outdoor workers and exercisers as at greater risk from heat.",
+            "src": "cdcHeat"
+          },
+          "beats": [
+            "Some people feel heat harder:",
+            "people over 65, small kids, pregnant women, people with heart disease or asthma, and anyone working or exercising outside."
+          ],
+          "mark": "Some people feel heat harder"
+        },
+        {
+          "text": "Put Nani in the shade with a full water bottle and refill it all afternoon. Go easy on sugary drinks, caffeine and alcohol.",
+          "cue": "💧 refill all day",
+          "fact": {
+            "claim": "CDC advises drinking plenty of fluids, carrying and refilling a water bottle, staying in the shade, and limiting drinks high in sugar, caffeine and alcohol.",
+            "src": "cdcHeat"
+          },
+          "beats": [
+            "Put Nani in the shade with a full water bottle and refill it all afternoon.",
+            "Go easy on sugary drinks, caffeine and alcohol."
+          ],
+          "mark": "a full water bottle"
+        },
+        {
+          "text": "Working a shift outside? Occupational guidance is about a cup of water every 15 to 20 minutes. Keep cold water where you actually work.",
+          "cue": "👷 cup every 15–20",
+          "fact": {
+            "claim": "NIOSH: for moderate activities in the heat lasting less than 2 hours, drink 1 cup (8 oz) of water every 15–20 minutes.",
+            "src": "nioshHeat"
+          },
+          "beats": [
+            "Working a shift outside?",
+            "Occupational guidance is about a cup of water every 15 to 20 minutes.",
+            "Keep cold water where you actually work."
+          ],
+          "mark": "a cup of water"
+        },
+        {
+          "text": "Confusion, slurred speech, fainting, seizures, or very hot skin? That's heat stroke. Call 911 now and start cooling them down.",
+          "cue": "🚨 call 911",
+          "fact": {
+            "claim": "Heat stroke signs include confusion, slurred speech, loss of consciousness, hot dry skin or profuse sweating, seizures and very high body temperature; call 911.",
+            "src": "nioshIllness"
+          },
+          "beats": [
+            "Confusion, slurred speech, fainting, seizures, or very hot skin? That's heat stroke.",
+            "Call 911 now and start cooling them down."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Cookout myth or fact?",
+    "items": [
+      {
+        "claim": "On a 95°F day, potato salad is fine for two hours.",
+        "verdict": false,
+        "why": "Above 90°F the limit is 1 hour for perishable food.",
+        "src": "cdcPrevent"
+      },
+      {
+        "claim": "If the chicken isn't pink inside, it's done.",
+        "verdict": false,
+        "why": "Colour can mislead; only a thermometer reading 165°F tells you poultry is safe.",
+        "src": "cdcPrevent"
+      },
+      {
+        "claim": "Raw marinade makes a great sauce for the cooked kebabs.",
+        "verdict": false,
+        "why": "Keep raw and marinating meat separate from other foods.",
+        "src": "cdcPrevent"
+      },
+      {
+        "claim": "Older relatives are more vulnerable to heat.",
+        "verdict": true,
+        "why": "CDC lists people 65 and older among those at greater risk on hot days.",
+        "src": "cdcHeat"
+      },
+      {
+        "claim": "Confusion on a hot day can just be tiredness, so wait it out.",
+        "verdict": false,
+        "why": "Confusion and altered mental status are heat-stroke signs; call 911.",
+        "src": "nioshIllness"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your cookout card",
+    "checklist": [
+      "Pack a food thermometer with the grill tools.",
+      "Bring separate trays and tongs for raw and cooked food.",
+      "Serve cold dishes in small bowls on ice; refill from the cooler.",
+      "Set a phone timer: 2 hours for food out, 1 hour above 90°F.",
+      "Seat older relatives and kids in shade with a full water bottle.",
+      "Pack cold water for anyone working outside and drink a cup every 15–20 minutes.",
+      "Eat leftovers within 3 to 4 days."
+    ],
+    "shop": [
+      "Paneer",
+      "Curd",
+      "Mushrooms",
+      "Corn on the cob",
+      "Bell peppers",
+      "Onions",
+      "Lemons",
+      "Kala chana",
+      "Cucumbers",
+      "Watermelon",
+      "Chicken thighs",
+      "Ice"
+    ],
+    "calendar": [
+      {
+        "title": "Food back on ice",
+        "time": "13:00",
+        "minutes": 5,
+        "repeat": "once",
+        "count": 1,
+        "note": "Perishables out 2 hours max, 1 hour above 90°F."
+      },
+      {
+        "title": "Water round",
+        "time": "14:00",
+        "minutes": 5,
+        "repeat": "once",
+        "count": 1,
+        "note": "Refill bottles for Nani, the kids and whoever's on the grill."
+      }
+    ],
+    "prompt": "You are my food coach for summer cookouts in New England.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI'm hosting a cookout for a family with grandparents, kids and some vegetarians, on a hot day.\nPlan a menu with vegetarian grill options, plus a food-safety timeline: food out no more than 2 hours, or 1 hour above 90°F, and safe internal temperatures.\nInclude a hydration plan for older relatives and anyone working outside.\nTell me the heat-stroke signs that mean call 911.\nAsk me three questions first, then give me the menu, shopping list and timeline."
+  },
+  "careLine": "Confusion, slurred speech, fainting, seizures or very hot skin on a hot day mean heat stroke: call 911. Vomiting, diarrhoea or fever after a cookout that lasts more than a day or two, especially in an older adult, a child or someone pregnant: call your doctor.",
+  "related": [
+    "farmers-market-season",
+    "vacation-mode",
+    "strong-at-65",
+    "night-shift-plate"
+  ],
+  "refs": {
+    "cdcPrevent": {
+      "title": "Preventing Food Poisoning",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    "fsisLeftovers": {
+      "title": "Leftovers and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+    },
+    "cdcHeat": {
+      "title": "About Heat and Your Health",
+      "url": "https://www.cdc.gov/heat-health/about/index.html"
+    },
+    "nioshHeat": {
+      "title": "Heat Stress: Workplace Recommendations",
+      "url": "https://www.cdc.gov/niosh/heat-stress/recommendations/index.html"
+    },
+    "nioshIllness": {
+      "title": "Heat-related Illnesses",
+      "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+    }
+  }
+}

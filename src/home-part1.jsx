@@ -30,7 +30,7 @@ export function Nav({ active, onJump, logoVariant }) {
   );
 }
 
-export function Hero({ headline, sub, paths }) {
+export function Hero({ headline, sub, paths, onPath }) {
   return (
     <section id="top" className="hero">
       <div className="shell hero-grid">
@@ -41,7 +41,7 @@ export function Hero({ headline, sub, paths }) {
 
           <div className="path-grid">
             {paths.map((p, i) =>
-              <button key={i} className={"path-card path-" + i}>
+              <button key={i} className={"path-card path-" + i} onClick={() => onPath?.(p.replace(/\s+/g, " ").trim())}>
                 <span className="path-num">0{i + 1}</span>
                 <span className="path-label">{p}</span>
                 <span className="path-arrow">→</span>

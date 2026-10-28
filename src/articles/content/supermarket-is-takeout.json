@@ -1,0 +1,315 @@
+{
+  "slug": "supermarket-is-takeout",
+  "title": "The supermarket is takeout too",
+  "dek": "Five minutes, no stove: the shelves that make a dinner, three no-cook plates, and how to make them taste like home.",
+  "skim": [
+    "Walk in: canned chickpeas, a salad kit, yogurt cups, boiled eggs.",
+    "Chickpeas tipped into a salad kit is a full no-cook dinner.",
+    "Chaat masala, lemon and yogurt make it taste like home."
+  ],
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Walking past a grocery store when you were about to order in",
+  "personas": ["P-Y1", "P-L2"],
+  "intents": [
+    "no cook dinner from grocery store",
+    "cheap dinner trader joes",
+    "trader joes high protein no cook",
+    "what to buy for dinner without cooking",
+    "grocery store dinner instead of takeout",
+    "cheaper than takeout",
+    "dinner in 5 minutes",
+    "no stove dinner ideas",
+    "dorm dinner no kitchen",
+    "college student cheap protein",
+    "salad kit with chickpeas",
+    "high protein dinner under 5 dollars",
+    "ready to eat protein grocery",
+    "chana chaat quick",
+    "bina pakaye dinner",
+    "lazy dinner ideas"
+  ],
+  "tags": ["takeout", "groceries", "no-cook", "budget", "protein", "living-alone"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-shop",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The five-minute shelf map",
+      "steps": [
+        {
+          "text": "It's 7:15, you're walking past Trader Joe's or Market Basket, and you were about to order in. Go in. Five minutes, no stove.",
+          "cue": "🛒 go in",
+          "beats": [
+            "It's 7:15, you're walking past Trader Joe's or Market Basket, and you were about to order in.",
+            "Go in. Five minutes, no stove."
+          ],
+          "mark": "Go in. Five minutes, no stove."
+        },
+        {
+          "text": "Aisle one: canned beans and chickpeas. A Trader Joe's can of black beans is 21 g protein for $0.99. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🥫 the cans",
+          "fact": {
+            "claim": "Trader Joe's Black Beans, 15.5 oz can: $0.99 (Trader Joe's web price, no store selected, read 2026-10-28); 6 g protein per serving x about 3.5 servings, about 21 g per can, from the product's nutrition panel.",
+            "src": "tj-black-beans"
+          },
+          "beats": [
+            "Aisle one: canned beans and chickpeas.",
+            "A Trader Joe's can of black beans is 21 g protein for $0.99.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "canned beans and chickpeas"
+        },
+        {
+          "text": "Aisle two: salad kits. Washed, chopped, dressing in the bag. That's your plant, done.",
+          "cue": "🥬 the kit",
+          "beats": [
+            "Aisle two: salad kits.",
+            "Washed, chopped, dressing in the bag.",
+            "That's your plant, done."
+          ],
+          "mark": "That's your plant, done."
+        },
+        {
+          "text": "The fridge case: Greek yogurt cups and hard-boiled eggs. One yogurt cup is 15 g protein for $0.99. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🥚 the fridge case",
+          "fact": {
+            "claim": "Trader Joe's Nonfat Plain Greek Yogurt, 5.3 oz cup: $0.99 (web price, no store selected, read 2026-10-28), 15 g protein per cup from the product record.",
+            "src": "tj-yogurt"
+          },
+          "beats": [
+            "The fridge case: Greek yogurt cups and hard-boiled eggs.",
+            "One yogurt cup is 15 g protein for $0.99.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "Greek yogurt cups and hard-boiled eggs"
+        },
+        {
+          "text": "The freezer and soup shelf: lentil soup, ready lentil pouches, frozen paneer dishes, shelled edamame. A microwave minute still counts as no-cook.",
+          "cue": "❄️ the freezer",
+          "beats": [
+            "The freezer and soup shelf: lentil soup, ready lentil pouches, frozen paneer dishes, shelled edamame.",
+            "A microwave minute still counts as no-cook."
+          ],
+          "mark": "A microwave minute still counts"
+        }
+      ]
+    },
+    {
+      "title": "Three no-cook plates",
+      "steps": [
+        {
+          "text": "Plate one: a can of chickpeas, rinsed, tipped into a salad kit. About 31 g protein, $5.18. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🥗 plate one",
+          "fact": {
+            "claim": "Trader Joe's Avocado Ranch Salad Kit $3.99 (about 10.5 g protein per kit) plus Organic Garbanzo Beans $1.19 (about 21 g per can): $5.18 and about 31 g protein. Web prices, no store selected, read 2026-10-28.",
+            "src": "tj-avocado-kit"
+          },
+          "beats": [
+            "Plate one: a can of chickpeas, rinsed, tipped into a salad kit.",
+            "About 31 g protein, $5.18.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "chickpeas, rinsed, tipped into a salad kit"
+        },
+        {
+          "text": "Plate two: lentil vegetable soup plus a yogurt cup on the side. 27 g protein for $3.48. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🍲 plate two",
+          "fact": {
+            "claim": "Trader Joe's Organic Lentil Vegetable Soup, 15 oz: $2.49, 12 g protein and 9 g fibre; plus a $0.99 Greek yogurt cup (15 g): 27 g protein for $3.48. Web prices, no store selected, read 2026-10-28.",
+            "src": "tj-lentil-soup"
+          },
+          "beats": [
+            "Plate two: lentil vegetable soup plus a yogurt cup on the side.",
+            "27 g protein for $3.48.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "lentil vegetable soup plus a yogurt cup"
+        },
+        {
+          "text": "Plate three: two hard-boiled eggs, a third of the salad kit, a banana. One 6-pack of eggs is three dinners like this.",
+          "cue": "🍌 plate three",
+          "fact": {
+            "claim": "Trader Joe's Cage Free Hard Cooked Eggs, 6-pack: 6 g protein per egg, 36 g per pack, about three meals of two eggs.",
+            "src": "tj-eggs"
+          },
+          "beats": [
+            "Plate three: two hard-boiled eggs, a third of the salad kit, a banana.",
+            "One 6-pack of eggs is three dinners like this."
+          ],
+          "mark": "three dinners like this"
+        },
+        {
+          "text": "Leftover chickpeas or kit? Covered container, into the fridge. Eat them within three to four days; when in doubt, throw it out.",
+          "cue": "🧊 the rest",
+          "fact": {
+            "claim": "USDA FSIS: refrigerate leftovers within 2 hours; they keep 3 to 4 days in the refrigerator.",
+            "src": "fsis-leftovers"
+          },
+          "beats": [
+            "Leftover chickpeas or kit? Covered container, into the fridge.",
+            "Eat them within three to four days; when in doubt, throw it out."
+          ],
+          "mark": "within three to four days"
+        }
+      ]
+    },
+    {
+      "title": "Make it taste like home",
+      "steps": [
+        {
+          "text": "Chana chaat in two minutes: chickpeas, chaat masala, lemon, chopped onion if you have it. Street-food energy, desk-dinner effort.",
+          "cue": "🍋 chana chaat",
+          "beats": [
+            "Chana chaat in two minutes: chickpeas, chaat masala, lemon, chopped onion if you have it.",
+            "Street-food energy, desk-dinner effort."
+          ],
+          "mark": "Chana chaat in two minutes"
+        },
+        {
+          "text": "A Madras lentils pouch, warmed, over the salad kit greens: hot dal on cold leaves, 14 g protein per pouch. Weird? Try it once.",
+          "cue": "🫘 dal on greens",
+          "fact": {
+            "claim": "Trader Joe's Madras Lentils pouch, 10 oz (about 2 servings): 7 g protein per serving, about 14 g per pouch, and about 10 g fibre.",
+            "src": "tj-madras"
+          },
+          "beats": [
+            "A Madras lentils pouch, warmed, over the salad kit greens: hot dal on cold leaves, 14 g protein per pouch.",
+            "Weird? Try it once."
+          ],
+          "mark": "hot dal on cold leaves"
+        },
+        {
+          "text": "Frozen paneer tikka masala, 14 g protein, with a big handful of bagged spinach stirred in while it's hot. Now there's a plant.",
+          "cue": "🧀 paneer plus",
+          "fact": {
+            "claim": "Trader Joe's Paneer Tikka Masala, 9 oz frozen single serving: 14 g protein, 5 g fibre; the sauce is tomato-based but not a vegetable serving.",
+            "src": "tj-paneer-tikka"
+          },
+          "beats": [
+            "Frozen paneer tikka masala, 14 g protein, with a big handful of bagged spinach stirred in while it's hot.",
+            "Now there's a plant."
+          ],
+          "mark": "bagged spinach stirred in"
+        },
+        {
+          "text": "Yogurt cup, a pinch of salt and cumin, a chopped cucumber: raita. The fastest side in the store.",
+          "cue": "🥒 raita",
+          "beats": [
+            "Yogurt cup, a pinch of salt and cumin, a chopped cucumber: raita.",
+            "The fastest side in the store."
+          ],
+          "mark": "raita"
+        },
+        {
+          "text": "Who this bends for: on a low-salt plan, or managing kidney disease? Canned and ready foods vary a lot in sodium. Check the label and ask your doctor what fits.",
+          "cue": "🩺 check the label",
+          "beats": [
+            "Who this bends for: on a low-salt plan, or managing kidney disease?",
+            "Canned and ready foods vary a lot in sodium.",
+            "Check the label and ask your doctor what fits."
+          ],
+          "mark": "Check the label"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Supermarket dinner check",
+    "items": [
+      {
+        "q": "Which no-cook plate has the most protein?",
+        "options": [
+          "A salad kit on its own",
+          "A can of chickpeas tipped into a salad kit",
+          "A banana and a yogurt cup"
+        ],
+        "answer": 1,
+        "why": "The kit alone is about 10.5 g; add a can of chickpeas and it's about 31 g, for $5.18 in our October check.",
+        "src": "tj-avocado-kit"
+      },
+      {
+        "q": "You opened a can of chickpeas and used half. Now what?",
+        "options": [
+          "Leave it on the counter for tomorrow",
+          "Covered, into the fridge; eat within three to four days",
+          "Taste it next week to check"
+        ],
+        "answer": 1,
+        "why": "USDA advises refrigerating leftovers within 2 hours and using them within 3 to 4 days. Tasting isn't a safety test.",
+        "src": "fsis-leftovers"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your supermarket-takeout card",
+    "checklist": [
+      "On an order-in night, walk into the nearest grocery store instead",
+      "Grab a protein: canned chickpeas or beans, yogurt cups, boiled eggs",
+      "Grab a plant: a salad kit or bagged spinach",
+      "Plate one: chickpeas tipped into a salad kit",
+      "Keep chaat masala and a lemon at home for chana chaat",
+      "Fridge leftovers covered; eat within three to four days",
+      "On a low-salt plan? Check sodium labels and ask your doctor"
+    ],
+    "shop": [
+      "Canned chickpeas",
+      "Canned black beans",
+      "Salad kit",
+      "Greek yogurt cups",
+      "Hard-boiled eggs",
+      "Lentil vegetable soup",
+      "Ready lentil pouch",
+      "Bagged spinach",
+      "Cucumber",
+      "Bananas",
+      "Lemons",
+      "Chaat masala"
+    ],
+    "prompt": "Be my practical older sister. I don't cook much and I usually order in, but I walk past a grocery store most evenings.\nGround rules: whole foods where possible, no supplements, no calorie counting, protein first then a plant, Indian flavours welcome, nothing that needs a stove, and tell me when something needs a doctor.\nGive me five no-cook dinners I can assemble in five minutes from a regular US supermarket, each with a protein and a vegetable.\nAdd one way to make each taste South Asian (chaat masala, lemon, raita, a ready dal).\nTell me how long leftovers keep in the fridge.\nAsk me three questions first (what store, what I eat, what I have at home), then give me my list for this week."
+  },
+  "careLine": "If money for food is tight, call the National Hunger Hotline (1-866-348-6479), Project Bread's FoodSource Hotline in Massachusetts (1-800-645-8333) or 211. On a low-sodium diet or managing kidney disease, ask your doctor or a registered dietitian which ready foods fit.",
+  "related": [
+    "order-out-by-budget",
+    "five-minute-protein-shelf",
+    "nothing-in-the-fridge",
+    "gas-station-dinner"
+  ],
+  "refs": {
+    "tj-black-beans": {
+      "title": "Trader Joe's Black Beans (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/black-beans-009636"
+    },
+    "tj-yogurt": {
+      "title": "Trader Joe's Nonfat Plain Greek Yogurt, 5.3 oz (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/yogurt-greek-plain-5-3-oz-fat-free-0-062905"
+    },
+    "tj-avocado-kit": {
+      "title": "Trader Joe's Avocado Ranch Salad Kit (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/r-salad-complete-avocado-ranch-072567"
+    },
+    "tj-lentil-soup": {
+      "title": "Trader Joe's Organic Lentil Vegetable Soup (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/soup-lentil-vegetable-organic-072306"
+    },
+    "tj-eggs": {
+      "title": "Trader Joe's Cage Free Hard Cooked Eggs (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/eggs-hard-cooked-cage-free-091909"
+    },
+    "tj-madras": {
+      "title": "Trader Joe's Madras Lentils (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/meal-indian-madras-lentils-048085"
+    },
+    "tj-paneer-tikka": {
+      "title": "Trader Joe's Paneer Tikka Masala (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/paneer-tikka-masala-099143"
+    },
+    "fsis-leftovers": {
+      "title": "Leftovers and Food Safety (USDA FSIS)",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+    }
+  }
+}

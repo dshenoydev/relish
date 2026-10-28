@@ -1,0 +1,333 @@
+{
+  "slug": "cart-not-aisle",
+  "title": "Order groceries, skip the aisle",
+  "dek": "Use online ordering to dodge the cookie aisle and pester power, without giving up good fresh produce.",
+  "skim": [
+    "Plan the week's dinners, then fill a saved staples cart after you've eaten.",
+    "Search items by name and skip the deals page.",
+    "Buy fresh produce in person, or leave clear notes for the picker."
+  ],
+  "hand": {
+    "word": "सूची",
+    "latin": "soochi",
+    "gloss": "the list"
+  },
+  "kind": "home",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any week you shop with kids, or shop tired",
+  "personas": [
+    "P-U04",
+    "P-H4"
+  ],
+  "intents": [
+    "does online grocery shopping save money",
+    "grocery delivery vs store",
+    "stop impulse buying groceries",
+    "instacart healthy shopping",
+    "can i use snap online",
+    "ebt online groceries",
+    "how to make a grocery list",
+    "weekly grocery list indian vegetarian",
+    "online sabzi order fresh",
+    "kids beg for candy at the store",
+    "i buy junk when shopping hungry",
+    "grocery pickup healthy",
+    "bigbasket list",
+    "blinkit healthy items",
+    "healthy grocery haul",
+    "kirana list"
+  ],
+  "tags": [
+    "groceries",
+    "online-shopping",
+    "snap",
+    "budget",
+    "kids",
+    "planning"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-shop",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Why the cart can beat the aisle",
+      "steps": [
+        {
+          "text": "Saturday at Market Basket. Two kids, one cart, one mission. By aisle six you somehow own three boxes of cookies nobody planned. Been there.",
+          "cue": "🛒 aisle six",
+          "beats": [
+            "Saturday at Market Basket. Two kids, one cart, one mission.",
+            "By aisle six you somehow own three boxes of cookies nobody planned.",
+            "Been there."
+          ],
+          "mark": "three boxes of cookies nobody planned"
+        },
+        {
+          "text": "In a Maryland study of 310 SNAP-eligible families, shoppers were 49% less likely to buy sweets online. Some said it freed them from the kids' pester power.",
+          "cue": "🍬 fewer sweets",
+          "fact": {
+            "claim": "Trude et al. 2022 (Appetite, via NYU): among 310 SNAP-eligible Maryland families, shoppers were 49% less likely to buy sweets online than in person; some said online shopping helped avoid impulse purchases and freed them from children's pressure to buy sweets.",
+            "src": "nyu-trude"
+          },
+          "beats": [
+            "In a Maryland study of 310 SNAP-eligible families, shoppers were 49% less likely to buy sweets online.",
+            "Some said it freed them from the kids' pester power."
+          ],
+          "mark": "less likely to buy sweets online"
+        },
+        {
+          "text": "The catch: the same shoppers were 70% less likely to buy fresh produce, meat and seafood online. They didn't trust a stranger to pick their tomatoes.",
+          "cue": "🍅 the catch",
+          "fact": {
+            "claim": "Trude et al. 2022 (via NYU): online shoppers were 70% less likely to buy fresh fruits and vegetables and meat and seafood online than in person, partly because they did not trust hired shoppers to pick quality products.",
+            "src": "nyu-trude"
+          },
+          "beats": [
+            "The catch: the same shoppers were 70% less likely to buy fresh produce, meat and seafood online.",
+            "They didn't trust a stranger to pick their tomatoes."
+          ],
+          "mark": "less likely to buy fresh produce"
+        },
+        {
+          "text": "Some nudges help. In a small pilot, online shoppers who got meal-planning and produce tips spent about $6.84 more on fruit and veg, with no bigger total bill.",
+          "cue": "🥦 +$6.84 produce",
+          "fact": {
+            "claim": "Gustafson et al. 2022 pilot (KY, MD, NC): online shoppers receiving texts on meal planning, recipes and affordable produce reported spending USD 6.84 more on fruits and vegetables than brick-and-mortar shoppers; total spending did not differ significantly; authors call results suggestive.",
+            "src": "gustafson2022"
+          },
+          "beats": [
+            "Some nudges help.",
+            "In a small pilot, online shoppers who got meal-planning and produce tips spent about $6.84 more on fruit and veg, with no bigger total bill."
+          ],
+          "mark": "Some nudges help."
+        }
+      ]
+    },
+    {
+      "title": "Build the list once",
+      "steps": [
+        {
+          "text": "Plan the week's meals first, then shop. Meal planners eat more varied food; the list is just the plan, wearing shoes.",
+          "cue": "🗒️ plan first",
+          "fact": {
+            "claim": "NutriNet-Santé, 40,554 adults: meal planning was associated with greater food variety and better guideline adherence (cross-sectional).",
+            "src": "ducrot2017"
+          },
+          "beats": [
+            "Plan the week's meals first, then shop.",
+            "Meal planners eat more varied food; the list is just the plan, wearing shoes."
+          ],
+          "mark": "Plan the week's meals first"
+        },
+        {
+          "text": "Save one 'staples' cart: dal, rice, atta, oats, eggs, milk, dahi, frozen spinach, frozen peas, onions, tomatoes. Reorder it every week, then add the extras.",
+          "cue": "💾 saved cart",
+          "beats": [
+            "Save one 'staples' cart: dal, rice, atta, oats, eggs, milk, dahi, frozen spinach, frozen peas, onions, tomatoes.",
+            "Reorder it every week, then add the extras."
+          ],
+          "mark": "Save one 'staples' cart"
+        },
+        {
+          "text": "Search for the item by name. Don't scroll the deals page. In one online-supermarket trial, banners nudged people toward some of the promoted items.",
+          "cue": "🔎 search, don't scroll",
+          "fact": {
+            "claim": "Bunten et al. 2022 RCT on an online supermarket: banners promoting healthier versions of products encouraged purchases of some of the promoted products.",
+            "src": "bunten2022"
+          },
+          "beats": [
+            "Search for the item by name.",
+            "Don't scroll the deals page.",
+            "In one online-supermarket trial, banners nudged people toward some of the promoted items."
+          ],
+          "mark": "Search for the item by name."
+        },
+        {
+          "text": "Fill the cart after dinner, not before. Hungry-you adds the family-size chips; fed-you remembers the methi.",
+          "cue": "🍽️ shop fed",
+          "beats": [
+            "Fill the cart after dinner, not before.",
+            "Hungry-you adds the family-size chips; fed-you remembers the methi."
+          ],
+          "mark": "Fill the cart after dinner"
+        }
+      ]
+    },
+    {
+      "title": "Keep the fresh stuff fresh",
+      "steps": [
+        {
+          "text": "Don't trust the picker? Split it. The app brings the heavy, boring stuff; you buy sabzi and fruit in person weekly, at the farmers market or corner shop.",
+          "cue": "🧺 split the shop",
+          "beats": [
+            "Don't trust the picker? Split it.",
+            "The app brings the heavy, boring stuff; you buy sabzi and fruit in person weekly, at the farmers market or corner shop."
+          ],
+          "mark": "buy sabzi and fruit in person"
+        },
+        {
+          "text": "Or coach the picker. Use the notes box if your app has one: 'firm tomatoes, green bananas, no yellow spinach leaves'. Be the aunty of notes.",
+          "cue": "✍️ notes box",
+          "beats": [
+            "Or coach the picker.",
+            "Use the notes box if your app has one: 'firm tomatoes, green bananas, no yellow spinach leaves'.",
+            "Be the aunty of notes."
+          ],
+          "mark": "Or coach the picker."
+        },
+        {
+          "text": "On SNAP? Massachusetts is on USDA's list of states where SNAP works online at approved stores. Benefits can't pay delivery, service or convenience fees, so compare pickup.",
+          "cue": "🧾 SNAP online",
+          "fact": {
+            "claim": "USDA: Massachusetts is listed among states participating in SNAP online purchasing; SNAP benefits cannot be used to pay fees of any type, such as delivery, service or convenience fees.",
+            "src": "usda-snap-online"
+          },
+          "beats": [
+            "On SNAP?",
+            "Massachusetts is on USDA's list of states where SNAP works online at approved stores.",
+            "Benefits can't pay delivery, service or convenience fees, so compare pickup."
+          ],
+          "mark": "compare pickup"
+        },
+        {
+          "text": "Pick a delivery slot you'll be home for. Milk, paneer and chicken on a warm porch are on the same 2-hour clock as everything else.",
+          "cue": "⏲️ 2-hour clock",
+          "fact": {
+            "claim": "CDC: never leave perishable food out for more than 2 hours, or 1 hour if exposed to temperatures above 90°F.",
+            "src": "cdc-prevent"
+          },
+          "beats": [
+            "Pick a delivery slot you'll be home for.",
+            "Milk, paneer and chicken on a warm porch are on the same 2-hour clock as everything else."
+          ],
+          "mark": "a delivery slot you'll be home for"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Cart or aisle?",
+    "items": [
+      {
+        "claim": "Families buy fewer sweets when they shop online.",
+        "verdict": true,
+        "why": "In a Maryland SNAP study, shoppers were 49% less likely to buy sweets online.",
+        "src": "nyu-trude"
+      },
+      {
+        "claim": "Online shopping always means more fresh produce.",
+        "verdict": false,
+        "why": "The same families were 70% less likely to buy fresh produce online.",
+        "src": "nyu-trude"
+      },
+      {
+        "claim": "SNAP can cover the delivery fee.",
+        "verdict": false,
+        "why": "Benefits can't pay delivery, service or convenience fees.",
+        "src": "usda-snap-online"
+      },
+      {
+        "claim": "Simple tips can shift an online cart towards produce.",
+        "verdict": "kind of",
+        "why": "A small pilot found about $6.84 more on fruit and veg; the authors call it suggestive.",
+        "src": "gustafson2022"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your online cart card",
+    "checklist": [
+      "Write the week's dinners before you open the app",
+      "Save a staples cart and reorder it weekly",
+      "Search items by name; skip the deals and banners",
+      "Fill the cart after a meal, not when you're hungry",
+      "Buy fresh produce in person once a week, or leave clear notes for the picker",
+      "If you use SNAP, check pickup to skip fees benefits can't cover",
+      "Be home for delivery and get cold items into the fridge fast"
+    ],
+    "shop": [
+      "Toor dal",
+      "Rice",
+      "Whole-wheat atta",
+      "Oats",
+      "Eggs",
+      "Milk",
+      "Dahi",
+      "Frozen spinach",
+      "Frozen peas",
+      "Onions",
+      "Tomatoes",
+      "Bananas",
+      "Apples",
+      "Chana"
+    ],
+    "calendar": [
+      {
+        "title": "Fill the cart",
+        "time": "20:00",
+        "minutes": 15,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "After dinner. Plan dinners, reorder the staples cart, search by name."
+      },
+      {
+        "title": "Fresh produce run",
+        "time": "10:00",
+        "minutes": 45,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Sabzi and fruit in person: farmers market or the corner shop."
+      }
+    ],
+    "prompt": "You are my grocery coach for a South Asian family that orders groceries online.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, budget-aware, and tell me when something needs a doctor.\nI shop with kids at home and want fewer impulse sweets without losing fresh fruit and vegetables. I may use SNAP.\nHelp me plan seven dinners, then turn them into a saved staples cart plus a short weekly fresh list I'll buy in person.\nSuggest notes I can leave for the shopper so produce comes back good, and cheaper swaps for anything pricey.\nAsk me three questions first, then give me a plan and list for this week."
+  },
+  "careLine": "Running short on food? In Massachusetts call Project Bread's FoodSource Hotline, 1-800-645-8333 (free, confidential, 180 languages), to check SNAP eligibility and find pantries near you.",
+  "related": [
+    "budget-desi-week",
+    "farmers-market-season",
+    "sunday-pot",
+    "read-the-back"
+  ],
+  "refs": {
+    "nyu-trude": {
+      "title": "Study finds SNAP-eligible families less likely to buy fresh foods and sweets when grocery shopping online",
+      "url": "https://steinhardt.nyu.edu/news/study-finds-snap-eligible-families-less-likely-buy-fresh-foods-and-sweets-when-grocery"
+    },
+    "gustafson2022": {
+      "title": "Online Pilot Grocery Intervention among Rural and Urban Residents Aimed to Improve Purchasing Habits",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8775883/"
+    },
+    "bunten2022": {
+      "title": "Encouraging healthier grocery purchases online: A randomised controlled trial and lessons learned",
+      "url": "https://researchportal.northumbria.ac.uk/en/publications/encouraging-healthier-grocery-purchases-online-a-randomised-contr/"
+    },
+    "ducrot2017": {
+      "title": "Meal planning is associated with food variety, diet quality and body weight status in a large sample of French adults",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/"
+    },
+    "usda-snap-online": {
+      "title": "Stores Accepting SNAP Online",
+      "url": "https://www.fna.usda.gov/snap/online"
+    },
+    "cdc-prevent": {
+      "title": "Preventing Food Poisoning",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    }
+  }
+}

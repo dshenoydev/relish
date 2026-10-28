@@ -1,0 +1,290 @@
+{
+  "slug": "snoring-isnt-funny",
+  "title": "Snoring isn't funny",
+  "dek": "Loud snoring plus tired days can be sleep apnoea, even at a 'normal' weight. The signs, a quick screen, what to do.",
+  "skim": [
+    "Loud snoring, gasping, stopped breathing, tired days: those are apnoea signs.",
+    "Ask your doctor about STOP-Bang; a 'normal' weight isn't a pass.",
+    "Bring a witness or a recording to the GP; never drive drowsy."
+  ],
+  "hand": {
+    "word": "खर्राटे",
+    "latin": "kharrate",
+    "gloss": "snoring"
+  },
+  "kind": "sleep",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The morning after someone recorded your snoring",
+  "personas": ["P-Z8", "P-G8"],
+  "intents": [
+    "snoring",
+    "loud snoring",
+    "husband snores loudly",
+    "stop breathing at night",
+    "gasping in sleep",
+    "sleep apnea",
+    "sleep apnoea",
+    "sleep apnea normal weight",
+    "thin people sleep apnea",
+    "always tired even after 8 hours",
+    "wake up with headache every morning",
+    "stop-bang",
+    "stop bang test",
+    "fall asleep driving",
+    "snoring is it serious",
+    "kharrate band kaise kare",
+    "dad snores and stops breathing"
+  ],
+  "tags": ["sleep", "apnoea", "red-flags", "snoring"],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "a-night-shift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The signs",
+      "steps": [
+        {
+          "text": "Your family jokes that you snore like a pressure cooker. You sleep eight hours and still wake up tired. The joke might be a symptom.",
+          "cue": "😴 the joke",
+          "beats": [
+            "Your family jokes that you snore like a pressure cooker.",
+            "You sleep eight hours and still wake up tired.",
+            "The joke might be a symptom."
+          ],
+          "mark": "The joke might be a symptom."
+        },
+        {
+          "text": "Sleep apnoea means your breathing stops and starts while you sleep. Night signs: loud snoring, gasping, snorting or choking noises, waking often.",
+          "cue": "😮‍💨 night signs",
+          "fact": {
+            "claim": "NHS: sleep apnoea symptoms during sleep include breathing stopping and starting, making gasping, snorting or choking noises, waking up a lot and loud snoring.",
+            "src": "nhsApnoea"
+          },
+          "beats": [
+            "Sleep apnoea means your breathing stops and starts while you sleep.",
+            "Night signs: loud snoring, gasping, snorting or choking noises, waking often."
+          ],
+          "mark": "your breathing stops and starts"
+        },
+        {
+          "text": "Day signs: feeling very tired, trouble concentrating, mood swings, headaches in the morning.",
+          "cue": "🌅 day signs",
+          "fact": {
+            "claim": "NHS: daytime symptoms of sleep apnoea include feeling very tired, finding it hard to concentrate, mood swings and a headache when you wake up.",
+            "src": "nhsApnoea"
+          },
+          "beats": [
+            "Day signs: feeling very tired, trouble concentrating, mood swings, headaches in the morning."
+          ],
+          "mark": "feeling very tired"
+        },
+        {
+          "text": "It isn't only older, heavier men. The NHS lists a large neck, family history, alcohol, smoking, big tonsils and back-sleeping. Children and young adults get it too.",
+          "cue": "👥 not just one type",
+          "fact": {
+            "claim": "NHS: sleep apnoea is more common with obesity, a large neck, older age, family history, alcohol, smoking, large tonsils or adenoids and sleeping on your back; children and young adults can also get it.",
+            "src": "nhsApnoea"
+          },
+          "beats": [
+            "It isn't only older, heavier men.",
+            "The NHS lists a large neck, family history, alcohol, smoking, big tonsils and back-sleeping.",
+            "Children and young adults get it too."
+          ],
+          "mark": "It isn't only older, heavier men."
+        },
+        {
+          "text": "So if your BMI is 'normal', don't let that talk you out of asking. The other risks still count, and so do the symptoms.",
+          "cue": "⚖️ ask anyway",
+          "beats": [
+            "So if your BMI is 'normal', don't let that talk you out of asking.",
+            "The other risks still count, and so do the symptoms."
+          ],
+          "mark": "talk you out of asking"
+        }
+      ]
+    },
+    {
+      "title": "A two-minute screen",
+      "steps": [
+        {
+          "text": "Doctors use STOP-Bang: eight yes/no questions. Snoring, Tired, Observed stopped breathing, high blood Pressure; then BMI, Age, Neck size, Gender (male).",
+          "cue": "✔️ STOP-Bang",
+          "fact": {
+            "claim": "Chung et al. 2016: STOP-Bang has eight dichotomous items: snoring, tiredness, observed apnoea, high blood pressure, BMI, age, neck circumference and male gender; total score 0 to 8.",
+            "src": "chung2016"
+          },
+          "beats": [
+            "Doctors use STOP-Bang: eight yes/no questions.",
+            "Snoring, Tired, Observed stopped breathing, high blood Pressure;",
+            "then BMI, Age, Neck size, Gender (male)."
+          ],
+          "mark": "eight yes/no questions"
+        },
+        {
+          "text": "A score of 0 to 2 is low risk for moderate-to-severe apnoea. 5 to 8 is high. 3 to 4 sits in the middle and needs more checks.",
+          "cue": "📊 the bands",
+          "fact": {
+            "claim": "Chung et al. 2016: STOP-Bang 0-2 classifies low risk for moderate-to-severe OSA, 5-8 high risk; for 3-4, further criteria are needed for classification.",
+            "src": "chung2016"
+          },
+          "beats": [
+            "A score of 0 to 2 is low risk for moderate-to-severe apnoea.",
+            "5 to 8 is high.",
+            "3 to 4 sits in the middle and needs more checks."
+          ],
+          "mark": "sits in the middle"
+        },
+        {
+          "text": "It's a sensitive net: in the research, a score of 3 or more caught 93% of moderate-to-severe cases. It flags; it doesn't diagnose.",
+          "cue": "🎣 a wide net",
+          "fact": {
+            "claim": "Chung et al. 2016: a STOP-Bang score of 3 or more had 93% sensitivity for moderate-to-severe OSA (AHI over 15) and 100% for severe OSA.",
+            "src": "chung2016"
+          },
+          "beats": [
+            "It's a sensitive net:",
+            "in the research, a score of 3 or more caught 93% of moderate-to-severe cases.",
+            "It flags; it doesn't diagnose."
+          ],
+          "mark": "It flags; it doesn't diagnose."
+        },
+        {
+          "text": "Rule, then who it bends for: the BMI question only scores above 35. A leaner person with apnoea scores lower, so tell your doctor every symptom.",
+          "cue": "🔍 bends here",
+          "fact": {
+            "claim": "Chung et al. 2016: the STOP-Bang BMI item uses a threshold of BMI over 35 kg/m2.",
+            "src": "chung2016"
+          },
+          "beats": [
+            "Rule, then who it bends for: the BMI question only scores above 35.",
+            "A leaner person with apnoea scores lower, so tell your doctor every symptom."
+          ],
+          "mark": "tell your doctor every symptom"
+        }
+      ]
+    },
+    {
+      "title": "What to do next",
+      "steps": [
+        {
+          "text": "Book a GP visit and say it plainly: snoring, stopped breathing, tired all day. They can refer you to a sleep clinic; testing is usually overnight at home.",
+          "cue": "🩺 say it plainly",
+          "fact": {
+            "claim": "NHS: see a GP if you have the main symptoms; they may refer you to a sleep clinic, where you wear devices overnight to monitor breathing and heartbeat, usually at home.",
+            "src": "nhsApnoea"
+          },
+          "beats": [
+            "Book a GP visit and say it plainly: snoring, stopped breathing, tired all day.",
+            "They can refer you to a sleep clinic; testing is usually overnight at home."
+          ],
+          "mark": "Book a GP visit"
+        },
+        {
+          "text": "Bring a witness. A partner, a roommate, or your mum's phone recording from the next room knows what your nights sound like.",
+          "cue": "🎙️ bring a witness",
+          "beats": [
+            "Bring a witness.",
+            "A partner, a roommate, or your mum's phone recording from the next room knows what your nights sound like."
+          ],
+          "mark": "Bring a witness."
+        },
+        {
+          "text": "Skip the nightcap. Alcohol gets you to sleep faster, then disrupts the second half of the night.",
+          "cue": "🍷 skip it",
+          "fact": {
+            "claim": "Ebrahim et al. 2013 review: alcohol shortens time to fall asleep at all doses but disrupts sleep in the second half of the night.",
+            "src": "ebrahim2013"
+          },
+          "beats": [
+            "Skip the nightcap.",
+            "Alcohol gets you to sleep faster, then disrupts the second half of the night."
+          ],
+          "mark": "Skip the nightcap."
+        },
+        {
+          "text": "Drowsy? Don't drive. The NHS says that if diagnosed apnoea leaves you very sleepy, you must not drive until that's under control.",
+          "cue": "🚗 don't drive",
+          "fact": {
+            "claim": "NHS: if you have sleep apnoea and excessive sleepiness is confirmed, you must not drive until symptoms like feeling very tired are under control.",
+            "src": "nhsApnoea"
+          },
+          "beats": [
+            "Drowsy? Don't drive.",
+            "The NHS says that if diagnosed apnoea leaves you very sleepy, you must not drive until that's under control."
+          ],
+          "mark": "Don't drive."
+        },
+        {
+          "text": "The NHS says sleep apnoea can be serious if it isn't diagnosed and treated. So the snoring joke gets one more laugh, then a GP visit.",
+          "cue": "😄 then the GP",
+          "fact": {
+            "claim": "NHS: sleep apnoea can be serious if it's not diagnosed and treated.",
+            "src": "nhsApnoea"
+          },
+          "beats": [
+            "The NHS says sleep apnoea can be serious if it isn't diagnosed and treated.",
+            "So the snoring joke gets one more laugh, then a GP visit."
+          ],
+          "mark": "one more laugh, then a GP visit"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Snoring check",
+    "items": [
+      {
+        "q": "Who can get sleep apnoea?",
+        "options": ["Only older, heavy men", "Anyone, including children and young adults", "Only people who snore every night"],
+        "answer": 1,
+        "why": "The NHS says children and young adults can get it too, and lists many risks besides weight.",
+        "src": "nhsApnoea"
+      },
+      {
+        "q": "What does a STOP-Bang score of 3 or more do?",
+        "options": ["Diagnoses apnoea", "Flags most moderate-to-severe cases for testing", "Rules apnoea out"],
+        "answer": 1,
+        "why": "It caught 93% of moderate-to-severe cases in the research. It's a screen; diagnosis needs overnight testing.",
+        "src": "chung2016"
+      },
+      {
+        "q": "Your apnoea is diagnosed and you're very sleepy in the day. Driving?",
+        "options": ["Fine with extra chai", "Not until the sleepiness is under control", "Only short trips"],
+        "answer": 1,
+        "why": "The NHS says you must not drive until symptoms like feeling very tired are under control.",
+        "src": "nhsApnoea"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your snoring card",
+    "checklist": [
+      "Ask someone to listen, or record a night on your phone",
+      "Note the day signs: tiredness, poor focus, mood swings, morning headaches",
+      "Go through the eight STOP-Bang questions with your doctor",
+      "Book a GP visit, even if your BMI is 'normal'",
+      "Skip alcohol close to bed",
+      "Never drive drowsy"
+    ],
+    "prompt": "Be my practical older sister who reads the research. I (or someone at home) snore loudly and wake up tired, and I want to know whether it could be sleep apnoea.\nGround rules: no supplements, no gadgets or mouth tape from ads, whole foods if food comes up, no calorie counting, no weight-loss talk, and tell me clearly when to see a doctor.\nHelp me list the symptoms to tell my GP, explain the STOP-Bang questions in plain words, and plan how to record a night or bring a witness.\nIf I mention stopping breathing, choking or falling asleep while driving, tell me to see a doctor soon and not to drive drowsy.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If someone has seen you stop breathing, gasp or choke in your sleep, or you snore loudly and feel very tired in the day, see your GP and ask about a sleep study. If you ever nod off while driving, stop driving and get seen soon.",
+  "related": ["good-habits-still-awake", "cbt-i-explained", "after-a-bad-night"],
+  "refs": {
+    "nhsApnoea": {
+      "title": "Sleep apnoea (NHS)",
+      "url": "https://www.nhs.uk/conditions/sleep-apnoea/"
+    },
+    "chung2016": {
+      "title": "STOP-Bang Questionnaire: A Practical Approach to Screen for Obstructive Sleep Apnea",
+      "url": "https://doi.org/10.1378/chest.15-0903"
+    },
+    "ebrahim2013": {
+      "title": "Alcohol and sleep I: effects on normal sleep",
+      "url": "https://doi.org/10.1111/acer.12006"
+    }
+  }
+}

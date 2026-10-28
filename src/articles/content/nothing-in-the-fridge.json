@@ -1,0 +1,339 @@
+{
+  "slug": "nothing-in-the-fridge",
+  "title": "Fridge empty, dinner anyway",
+  "dek": "Delivery cancelled, one egg, frozen peas. Five 10-minute plates, a backup shelf, and what the can dates mean.",
+  "skim": [
+    "Make a ten-minute plate from the shelf: bhurji with peas, poha, chilla, dal-rice, chana.",
+    "Read can dates as quality; bin bulging, leaking or badly dented cans.",
+    "Build a backup shelf once, and call 211 if money is the problem."
+  ],
+  "hand": {
+    "word": "कुछ नहीं",
+    "latin": "kuch nahin",
+    "gloss": "nothing (in the fridge)"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any night the plan, the shop or the delivery fell through",
+  "personas": [
+    "P-K05",
+    "P-K06",
+    "P-K04"
+  ],
+  "intents": [
+    "nothing in the fridge",
+    "fridge khali hai",
+    "ghar mein kuch nahi hai",
+    "nothing to eat at home",
+    "empty fridge dinner",
+    "no groceries what to cook",
+    "grocery delivery cancelled",
+    "instacart didnt come",
+    "10 minute dinner",
+    "5 ingredient meal",
+    "kya banau",
+    "kids hungry now",
+    "too tired to cook",
+    "pantry staples list",
+    "emergency food list",
+    "are frozen vegetables healthy",
+    "is expired can safe",
+    "dented can",
+    "cant afford groceries",
+    "plan fell through"
+  ],
+  "tags": [
+    "pantry",
+    "quick-meals",
+    "frozen-vegetables",
+    "budget",
+    "food-help",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-blizzard-pantry",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Ten minutes, five plates",
+      "steps": [
+        {
+          "text": "Thursday, 8 pm. The delivery got cancelled. The fridge holds one egg, ketchup and a lonely lemon. The freezer has peas. Good news: that's dinner.",
+          "cue": "🥚 one egg, peas",
+          "beats": [
+            "Thursday, 8 pm. The delivery got cancelled.",
+            "The fridge holds one egg, ketchup and a lonely lemon.",
+            "The freezer has peas.",
+            "Good news: that's dinner."
+          ],
+          "mark": "that's dinner"
+        },
+        {
+          "text": "Plate one: egg bhurji with frozen peas, onion if you have it, on toast or roti. Cook until yolk and white are firm, no runny bits.",
+          "cue": "🍳 bhurji + peas",
+          "fact": {
+            "claim": "FDA: cook eggs until both the yolk and the white are firm; scrambled eggs should not be runny.",
+            "src": "fda-eggs"
+          },
+          "beats": [
+            "Plate one: egg bhurji with frozen peas, onion if you have it, on toast or roti.",
+            "Cook until yolk and white are firm, no runny bits."
+          ],
+          "mark": "egg bhurji with frozen peas"
+        },
+        {
+          "text": "Plates two to five: poha with peanuts and peas; besan chilla; masoor dal with rice; canned chana with lemon, onion and chaat masala. All from the shelf.",
+          "cue": "🫘 shelf plates",
+          "beats": [
+            "Plates two to five: poha with peanuts and peas; besan chilla; masoor dal with rice; canned chana with lemon, onion and chaat masala.",
+            "All from the shelf."
+          ],
+          "mark": "All from the shelf."
+        },
+        {
+          "text": "Frozen veg is not a downgrade. In lab tests, frozen produce kept its vitamins about as well as fresh produce that had sat in the fridge five days.",
+          "cue": "❄️ frozen counts",
+          "fact": {
+            "claim": "Li et al. 2017: in most comparisons vitamin content did not differ among fresh, frozen and fresh-stored (5 days refrigerated) produce; where it did, frozen outperformed fresh-stored more often. The study was industry-funded.",
+            "src": "li2017"
+          },
+          "beats": [
+            "Frozen veg is not a downgrade.",
+            "In lab tests, frozen produce kept its vitamins about as well as fresh produce that had sat in the fridge five days."
+          ],
+          "mark": "Frozen veg is not a downgrade."
+        }
+      ]
+    },
+    {
+      "title": "Read the shelf, not the panic",
+      "steps": [
+        {
+          "text": "That 'best if used by' date on the can? It's about quality, not safety. Except infant formula, food past its date should still be safe if stored well and not spoiled.",
+          "cue": "📅 date = quality",
+          "fact": {
+            "claim": "USDA FSIS: except for infant formula, dates are not an indicator of safety; if the date passes during home storage, a product should still be safe and wholesome if handled properly until spoilage is evident.",
+            "src": "fsis-dating"
+          },
+          "beats": [
+            "That 'best if used by' date on the can?",
+            "It's about quality, not safety.",
+            "Except infant formula, food past its date should still be safe if stored well and not spoiled."
+          ],
+          "mark": "about quality, not safety"
+        },
+        {
+          "text": "Canned beans, fish and veg keep 2 to 5 years on the shelf. Canned tomatoes and other high-acid cans, 12 to 18 months.",
+          "cue": "🥫 2–5 years",
+          "fact": {
+            "claim": "USDA FSIS: low-acid canned goods keep 2 to 5 years on the shelf; high-acid canned goods keep 12 to 18 months.",
+            "src": "fsis-shelf"
+          },
+          "beats": [
+            "Canned beans, fish and veg keep 2 to 5 years on the shelf.",
+            "Canned tomatoes and other high-acid cans, 12 to 18 months."
+          ],
+          "mark": "keep 2 to 5 years"
+        },
+        {
+          "text": "But bin any can that's bulging, leaking or badly dented, any jar with a bulging lid, and anything that spurts when opened. Don't taste it.",
+          "cue": "🚫 bulging = bin",
+          "fact": {
+            "claim": "USDA FSIS: never use food from leaking, bulging or badly dented cans, cracked jars or jars with loose or bulging lids, food with a foul odor, or any container that spurts liquid when opened.",
+            "src": "fsis-shelf"
+          },
+          "beats": [
+            "But bin any can that's bulging, leaking or badly dented, any jar with a bulging lid, and anything that spurts when opened.",
+            "Don't taste it."
+          ],
+          "mark": "bin any can that's bulging"
+        },
+        {
+          "text": "Build the backup shelf once: masoor, poha, besan, rice, two cans of chana, a can of fish, peanuts, frozen peas and spinach, eggs. It's dinner insurance.",
+          "cue": "🗄️ backup shelf",
+          "beats": [
+            "Build the backup shelf once: masoor, poha, besan, rice, two cans of chana, a can of fish, peanuts, frozen peas and spinach, eggs.",
+            "It's dinner insurance."
+          ],
+          "mark": "Build the backup shelf once"
+        }
+      ]
+    },
+    {
+      "title": "If it's money, not time",
+      "steps": [
+        {
+          "text": "If the fridge is empty because money is tight, that's not a cooking problem, and you don't have to solve it alone. Dial 211 anywhere in the US; every call is confidential.",
+          "cue": "🤝 you're not alone",
+          "fact": {
+            "claim": "211 connects callers to local help, lists food programs and benefits among its categories, and says every call is completely confidential.",
+            "src": "us211"
+          },
+          "beats": [
+            "If the fridge is empty because money is tight, that's not a cooking problem, and you don't have to solve it alone.",
+            "Dial 211 anywhere in the US; every call is confidential."
+          ]
+        },
+        {
+          "text": "USDA's National Hunger Hotline, 1-866-348-6479, weekdays 8 am to 8 pm ET, finds meal sites, food banks and programs near you.",
+          "cue": "📞 1-866-3-HUNGRY",
+          "fact": {
+            "claim": "USDA: the National Hunger Hotline, 1-866-3-HUNGRY (1-866-348-6479), Monday–Friday 8 am–8 pm ET, connects callers to meal sites, food banks and other services near them.",
+            "src": "usda-hotline"
+          },
+          "beats": [
+            "USDA's National Hunger Hotline, 1-866-348-6479,",
+            "weekdays 8 am to 8 pm ET, finds meal sites, food banks and programs near you."
+          ]
+        },
+        {
+          "text": "In Massachusetts, Project Bread's FoodSource Hotline is 1-800-645-8333: free, confidential, in 180 languages.",
+          "cue": "📞 Project Bread / 211",
+          "fact": {
+            "claim": "Project Bread: the FoodSource Hotline, 1-800-645-8333, offers food assistance in 180 languages and is always free and confidential for Massachusetts residents.",
+            "src": "projectbread"
+          },
+          "beats": [
+            "In Massachusetts, Project Bread's FoodSource Hotline is 1-800-645-8333:",
+            "free, confidential, in 180 languages."
+          ]
+        },
+        {
+          "text": "One more check, gently: if the fridge stays empty on purpose so you won't eat, or a night of grazing turns into skipping tomorrow, read Recovery comes first.",
+          "cue": "💛 recovery-first",
+          "beats": [
+            "One more check, gently:",
+            "if the fridge stays empty on purpose so you won't eat, or a night of grazing turns into skipping tomorrow, read Recovery comes first."
+          ]
+        },
+        {
+          "text": "Your if-then card: if the delivery fails, then it's bhurji and peas, and I reorder for tomorrow. No heroics needed.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Your if-then card: if the delivery fails, then it's bhurji and peas, and I reorder for tomorrow.",
+            "No heroics needed."
+          ],
+          "mark": "Your if-then card"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Shelf or bin?",
+    "items": [
+      {
+        "claim": "A can of chana a month past its 'best by' date must be thrown out.",
+        "verdict": false,
+        "why": "Dates are about quality, not safety; it should be fine if stored well and not spoiled.",
+        "src": "fsis-dating"
+      },
+      {
+        "claim": "A bulging can is fine if you boil the contents.",
+        "verdict": false,
+        "why": "Bulging, leaking or badly dented cans are a botulism warning. Bin them.",
+        "src": "fsis-shelf"
+      },
+      {
+        "claim": "Frozen peas are nutritionally useless next to fresh.",
+        "verdict": false,
+        "why": "Frozen produce held vitamins about as well as fresh produce stored 5 days in the fridge.",
+        "src": "li2017"
+      },
+      {
+        "claim": "Runny scrambled eggs are fine for a quick dinner.",
+        "verdict": false,
+        "why": "FDA says cook until yolk and white are firm; scrambled eggs shouldn't be runny.",
+        "src": "fda-eggs"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your empty-fridge card",
+    "checklist": [
+      "Keep a backup shelf: masoor, poha, besan, rice, canned chana, canned fish",
+      "Keep frozen peas and spinach and a dozen eggs",
+      "Five plates: bhurji, poha, chilla, masoor-rice, chana chaat",
+      "Cook eggs until firm",
+      "Dates on cans mean quality; bin bulging, leaking or badly dented cans",
+      "Money tight? National Hunger Hotline 1-866-348-6479, Project Bread 1-800-645-8333 (MA), or dial 211"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Poha",
+      "Besan",
+      "Rice",
+      "Canned chana",
+      "Canned tuna or sardines",
+      "Peanuts",
+      "Frozen peas",
+      "Frozen spinach",
+      "Eggs",
+      "Onions",
+      "Lemons"
+    ],
+    "calendar": [
+      {
+        "title": "Backup shelf check",
+        "time": "11:00",
+        "minutes": 10,
+        "repeat": "weekly",
+        "count": 4,
+        "note": "Is the shelf stocked? Masoor, poha, besan, two cans, frozen peas, eggs."
+      }
+    ],
+    "prompt": "You are my pantry coach for an Indian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, budget-conscious, and tell me when something needs a doctor.\nSome nights my fridge is empty because a delivery failed or I didn't shop, and I'm tired.\nHelp me build a backup shelf and freezer list that lasts, and five dinners I can make in 10 minutes from it, each with protein and a vegetable.\nIf I say money is the problem, point me to the National Hunger Hotline, Project Bread (Massachusetts) or 211 before anything else.\nAsk me three questions first, then give me my shelf list and a plan for this week."
+  },
+  "careLine": "Can't afford food right now? Call USDA's National Hunger Hotline, 1-866-348-6479 (weekdays 8 am–8 pm ET); in Massachusetts, Project Bread's FoodSource Hotline, 1-800-645-8333; or dial 211 for local food programs. If not eating has become a pattern, talk to your doctor or call ANAD, 1-888-375-7767.",
+  "related": [
+    "snowed-in-pantry",
+    "budget-desi-week",
+    "back-on-track",
+    "forgot-to-soak"
+  ],
+  "refs": {
+    "fda-eggs": {
+      "title": "What You Need to Know About Egg Safety",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety"
+    },
+    "li2017": {
+      "title": "Selected Nutrient Analyses of Fresh, Fresh-Stored, and Frozen Fruits and Vegetables (Li et al., J Food Compos Anal 2017)",
+      "url": "https://digitalcommons.montclair.edu/nutr-foodstudies-facpubs/93"
+    },
+    "fsis-dating": {
+      "title": "Food Product Dating",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating"
+    },
+    "fsis-shelf": {
+      "title": "Shelf-Stable Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food"
+    },
+    "usda-hotline": {
+      "title": "USDA National Hunger Hotline",
+      "url": "https://www.fna.usda.gov/national-hunger-hotline"
+    },
+    "projectbread": {
+      "title": "Get Help | Project Bread",
+      "url": "https://www.projectbread.org/get-help"
+    },
+    "us211": {
+      "title": "211: Connecting you to expert, caring help",
+      "url": "https://www.211.org/"
+    }
+  }
+}

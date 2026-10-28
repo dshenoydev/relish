@@ -1,0 +1,382 @@
+{
+  "slug": "menopause-bones",
+  "title": "Menopause, bones and you",
+  "dek": "Bone loss speeds up around menopause. Calcium foods, protein, strength work, and the scan to ask about.",
+  "skim": [
+    "Eat calcium foods: ragi, a katori of curd, chaulai and moringa greens.",
+    "Do weight-bearing and resistance work, with protein on every plate.",
+    "Ask your doctor about a DXA scan and vitamin D; book for any bleeding."
+  ],
+  "hand": {
+    "word": "हड्डी",
+    "latin": "haddi",
+    "gloss": "bone"
+  },
+  "kind": "life",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Perimenopause and after",
+  "personas": [
+    "P-L9"
+  ],
+  "intents": [
+    "menopause diet indian women",
+    "calcium foods without milk",
+    "is ragi good for bones",
+    "bone loss after menopause",
+    "when should i get a bone density test",
+    "dexa scan menopause",
+    "strength training for osteoporosis",
+    "vitamin d deficiency south asian women",
+    "my mother has osteoporosis what should i eat",
+    "perimenopause protein",
+    "til calcium",
+    "bleeding after menopause"
+  ],
+  "tags": [
+    "menopause",
+    "bones",
+    "calcium",
+    "vitamin-d",
+    "strength",
+    "protein"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-pairing",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "What's happening to your bones",
+      "steps": [
+        {
+          "text": "Your mother's back curved in her sixties, and now you're wondering. Hot flushes at 2 am give you plenty of time to wonder.",
+          "cue": "🌡️ 2 am flush",
+          "beats": [
+            "Your mother's back curved in her sixties, and now you're wondering.",
+            "Hot flushes at 2 am give you plenty of time to wonder."
+          ],
+          "mark": "now you're wondering"
+        },
+        {
+          "text": "In SWAN, a study of 1,902 women, bone density barely moved in early perimenopause, then fell substantially late in it and in the first years after.",
+          "cue": "📉 the fast years",
+          "fact": {
+            "claim": "In SWAN, bone mineral density changed little in early perimenopause and fell substantially in late perimenopause and the first postmenopausal years.",
+            "src": "swan"
+          },
+          "beats": [
+            "In SWAN, a study of 1,902 women, bone density barely moved in early perimenopause,",
+            "then fell substantially late in it and in the first years after."
+          ],
+          "mark": "fell substantially late in it"
+        },
+        {
+          "text": "Honest footnote: SWAN didn't include South Asian women. We're borrowing its data and assuming it transfers. Reasonable, not proven.",
+          "cue": "🧾 borrowed data",
+          "fact": {
+            "claim": "SWAN's multiethnic cohort included African American, Caucasian, Chinese and Japanese women, not South Asian women.",
+            "src": "swan"
+          },
+          "beats": [
+            "Honest footnote: SWAN didn't include South Asian women.",
+            "We're borrowing its data and assuming it transfers.",
+            "Reasonable, not proven."
+          ],
+          "mark": "Reasonable, not proven."
+        },
+        {
+          "text": "After menopause, falling estrogen means you absorb less calcium and lose more of it. NIH puts the bone loss at about 1% a year.",
+          "cue": "🦴 about 1% a year",
+          "fact": {
+            "claim": "NIH ODS: after menopause, lower estrogen reduces calcium absorption and increases urinary loss; women lose about 1% of bone mineral density a year.",
+            "src": "odsCa"
+          },
+          "beats": [
+            "After menopause, falling estrogen means you absorb less calcium and lose more of it.",
+            "NIH puts the bone loss at about 1% a year."
+          ],
+          "mark": "absorb less calcium and lose more"
+        },
+        {
+          "text": "Vitamin D deficiency is common in South Asian adults, and more so in women. Ask your doctor whether to test. Any pills or dose are theirs to decide.",
+          "cue": "☀️ ask about D",
+          "fact": {
+            "claim": "A meta-analysis found a pooled vitamin D deficiency prevalence of 68% among South Asian adults, higher in women.",
+            "src": "siddiqee2021"
+          },
+          "beats": [
+            "Vitamin D deficiency is common in South Asian adults, and more so in women.",
+            "Ask your doctor whether to test.",
+            "Any pills or dose are theirs to decide."
+          ],
+          "mark": "Ask your doctor whether to test."
+        }
+      ]
+    },
+    {
+      "title": "Bones on a thali",
+      "steps": [
+        {
+          "text": "Ragi is a calcium standout: about 364 mg per 100 g in the Indian food tables. Ragi dosa, ragi mudde, ragi porridge. All in.",
+          "cue": "🌾 ragi wins",
+          "fact": {
+            "claim": "The Indian Food Composition Tables list ragi (finger millet) at 364 mg calcium per 100 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "Ragi is a calcium standout: about 364 mg per 100 g in the Indian food tables.",
+            "Ragi dosa, ragi mudde, ragi porridge. All in."
+          ],
+          "mark": "Ragi is a calcium standout"
+        },
+        {
+          "text": "Til looks huge on paper, but much of its calcium sits in the hull as oxalate, which absorbs poorly. Still lovely in chutney and chikki.",
+          "cue": "🌰 til, with a catch",
+          "fact": {
+            "claim": "A Japanese analysis found about half of whole sesame seed calcium is calcium oxalate, nearly all of it in the hull.",
+            "src": "ishii2000"
+          },
+          "beats": [
+            "Til looks huge on paper, but much of its calcium sits in the hull as oxalate, which absorbs poorly.",
+            "Still lovely in chutney and chikki."
+          ],
+          "mark": "which absorbs poorly"
+        },
+        {
+          "text": "Curd is the easy win. NIH lists plain low-fat yogurt at about 415 mg calcium per cup. A katori with lunch does a lot.",
+          "cue": "🥣 katori of curd",
+          "fact": {
+            "claim": "NIH ODS lists plain low-fat yogurt at 415 mg calcium per 8 oz.",
+            "src": "odsCa"
+          },
+          "beats": [
+            "Curd is the easy win.",
+            "NIH lists plain low-fat yogurt at about 415 mg calcium per cup.",
+            "A katori with lunch does a lot."
+          ],
+          "mark": "Curd is the easy win."
+        },
+        {
+          "text": "Greens pull weight too: chaulai (amaranth) and moringa leaves both read over 300 mg per 100 g. Curry leaves are higher still, at tadka quantities.",
+          "cue": "🥬 greens count",
+          "fact": {
+            "claim": "IFCT lists green amaranth leaves at 330 mg, drumstick leaves at 314 mg and curry leaves at 659 mg calcium per 100 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "Greens pull weight too: chaulai (amaranth) and moringa leaves both read over 300 mg per 100 g.",
+            "Curry leaves are higher still, at tadka quantities."
+          ],
+          "mark": "Greens pull weight too"
+        },
+        {
+          "text": "Vitamin D in food is scarce. Hilsa, sardines and eggs carry a little, per the Indian tables. Your doctor can tell you if that's enough.",
+          "cue": "🐟 a little D",
+          "fact": {
+            "claim": "IFCT lists vitamin D3 in hilsa, sardine and boiled country-hen egg at a few micrograms per 100 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "Vitamin D in food is scarce.",
+            "Hilsa, sardines and eggs carry a little, per the Indian tables.",
+            "Your doctor can tell you if that's enough."
+          ],
+          "mark": "Vitamin D in food is scarce."
+        }
+      ]
+    },
+    {
+      "title": "Muscle, strength and the scan",
+      "steps": [
+        {
+          "text": "Bones answer to load. The NHS recommends weight-bearing exercise plus resistance work: press-ups, weights or the gym machines you've been side-eyeing.",
+          "cue": "🏋️ lift something",
+          "fact": {
+            "claim": "The NHS recommends weight-bearing and resistance exercise for bone strength, with press-ups, weightlifting and weight equipment as resistance examples.",
+            "src": "nhsOsteo"
+          },
+          "beats": [
+            "Bones answer to load.",
+            "The NHS recommends weight-bearing exercise plus resistance work: press-ups, weights or the gym machines you've been side-eyeing."
+          ],
+          "mark": "Bones answer to load."
+        },
+        {
+          "text": "Protein keeps the muscle that carries those bones. Put dal, paneer, curd, eggs, chana or fish on every plate, not just dinner.",
+          "cue": "🍳 every plate",
+          "beats": [
+            "Protein keeps the muscle that carries those bones.",
+            "Put dal, paneer, curd, eggs, chana or fish on every plate, not just dinner."
+          ],
+          "mark": "on every plate, not just dinner"
+        },
+        {
+          "text": "Ask about a bone density (DXA) scan. US guidance recommends screening at 65, or earlier after menopause if your risk is higher.",
+          "cue": "🩻 ask for the scan",
+          "fact": {
+            "claim": "The USPSTF recommends osteoporosis screening for women 65 and older and for postmenopausal women under 65 at increased risk, using DXA bone density.",
+            "src": "uspstf"
+          },
+          "beats": [
+            "Ask about a bone density (DXA) scan.",
+            "US guidance recommends screening at 65, or earlier after menopause if your risk is higher."
+          ],
+          "mark": "Ask about a bone density (DXA) scan."
+        },
+        {
+          "text": "Go in with a short list: your mother's history, your vitamin D question, and whether a scan makes sense now. Doctors love a prepared patient.",
+          "cue": "📋 bring the list",
+          "beats": [
+            "Go in with a short list: your mother's history, your vitamin D question, and whether a scan makes sense now.",
+            "Doctors love a prepared patient."
+          ],
+          "mark": "Go in with a short list"
+        },
+        {
+          "text": "Any bleeding after menopause, even a little, even once: book your doctor. Not panic, but don't sit on it.",
+          "cue": "🩺 book it",
+          "fact": {
+            "claim": "The NHS advises seeing a GP for any vaginal bleeding after menopause, even a small amount or a single episode.",
+            "src": "nhsBleed"
+          },
+          "beats": [
+            "Any bleeding after menopause, even a little, even once: book your doctor.",
+            "Not panic, but don't sit on it."
+          ],
+          "mark": "book your doctor"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Bone check",
+    "items": [
+      {
+        "q": "When did bone density fall fastest in SWAN?",
+        "options": [
+          "Early perimenopause",
+          "Late perimenopause and the first years after",
+          "Only after 80"
+        ],
+        "answer": 1,
+        "why": "Density barely changed early, then fell substantially in late perimenopause and early postmenopause.",
+        "src": "swan"
+      },
+      {
+        "q": "Which is a calcium standout in the Indian food tables?",
+        "options": [
+          "White rice",
+          "Ragi",
+          "Cucumber"
+        ],
+        "answer": 1,
+        "why": "Ragi reads about 364 mg calcium per 100 g in IFCT.",
+        "src": "ifct"
+      },
+      {
+        "q": "What kind of exercise does the NHS suggest for bones?",
+        "options": [
+          "Only gentle stretching",
+          "Weight-bearing plus resistance work",
+          "None after 50"
+        ],
+        "answer": 1,
+        "why": "Both weight-bearing and resistance exercise help bone strength.",
+        "src": "nhsOsteo"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your bones card",
+    "checklist": [
+      "Add ragi to two breakfasts this week: dosa, porridge or roti",
+      "Have a katori of curd or yogurt with one meal a day",
+      "Cook a greens dish (chaulai, moringa or palak) three times this week",
+      "Do two strength sessions this week: wall press-ups, bands, weights or machines",
+      "Put a protein food on every plate, not just dinner",
+      "Ask your doctor about a bone density scan and vitamin D",
+      "Book a doctor's visit for any bleeding after menopause"
+    ],
+    "shop": [
+      "Ragi flour",
+      "Curd",
+      "Paneer",
+      "Amaranth leaves",
+      "Moringa leaves",
+      "Curry leaves",
+      "Til",
+      "Eggs",
+      "Sardines",
+      "Kabuli chana",
+      "Tofu",
+      "Palak"
+    ],
+    "calendar": [
+      {
+        "title": "Strength session",
+        "time": "07:30",
+        "minutes": 30,
+        "repeat": "weekly",
+        "count": 12,
+        "note": "Weight-bearing plus resistance work: wall press-ups, bands, weights. Add a second weekly slot when this one sticks."
+      }
+    ],
+    "prompt": "You are my food and strength coach for perimenopause and menopause.\nGround rules: whole foods only, no supplements or doses (my doctor decides those), no calorie counting, no weight-loss talk, Indian home kitchen friendly, and tell me when something needs a doctor.\nI'm worried about bone loss because it runs in my family.\nHelp me fit calcium foods like ragi, curd, greens and til into my week, put protein on every plate, and start simple strength training at home.\nRemind me which questions to take to my doctor: bone density scan, vitamin D, HRT.\nIf I mention bleeding after menopause, tell me to book my doctor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Ask your doctor about a bone density (DXA) scan, vitamin D testing and whether HRT suits you; calcium or vitamin D pills are their call, not ours. Any bleeding after menopause, even once, needs a doctor's visit soon.",
+  "related": [
+    "strong-at-65",
+    "sankranti-season",
+    "vegetarian-muscle",
+    "heart-in-a-desi-kitchen"
+  ],
+  "refs": {
+    "swan": {
+      "title": "Bone mineral density changes during the menopause transition in a multiethnic cohort of women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18160467/"
+    },
+    "odsCa": {
+      "title": "Calcium — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+    },
+    "siddiqee2021": {
+      "title": "High prevalence of vitamin D deficiency among the South Asian adults: a systematic review and meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34627207/"
+    },
+    "ifct": {
+      "title": "Indian Food Composition Tables 2017",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf"
+    },
+    "ishii2000": {
+      "title": "Distribution of Calcium in Sesame Seeds",
+      "url": "https://www.jstage.jst.go.jp/article/cookeryscience1995/33/3/33_372/_article"
+    },
+    "nhsOsteo": {
+      "title": "Prevention - Osteoporosis",
+      "url": "https://www.nhs.uk/conditions/osteoporosis/prevention/"
+    },
+    "uspstf": {
+      "title": "Recommendation: Osteoporosis to Prevent Fractures: Screening",
+      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening"
+    },
+    "nhsBleed": {
+      "title": "Postmenopausal bleeding",
+      "url": "https://www.nhs.uk/conditions/post-menopausal-bleeding/"
+    }
+  }
+}

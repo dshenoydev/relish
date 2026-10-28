@@ -1,0 +1,375 @@
+{
+  "slug": "budget-desi-week",
+  "title": "A desi week on a budget",
+  "dek": "Dal, rice, eggs, frozen sabzi and store brands: a whole week of real food when money is tight.",
+  "skim": [
+    "Check SNAP and WIC, or call FoodSource, before anything else.",
+    "Buy dried dal and beans, frozen sabzi and store brands.",
+    "Cook one dal pot and rice Sunday; fridge leftovers within 2 hours."
+  ],
+  "hand": {
+    "word": "बचत",
+    "latin": "bachat",
+    "gloss": "savings"
+  },
+  "kind": "home",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any week the money has to stretch",
+  "personas": [
+    "P-H4"
+  ],
+  "intents": [
+    "cheap indian meals for the week",
+    "eating healthy on a tight budget",
+    "what can i buy with snap",
+    "wic foods indian recipes",
+    "cheapest protein",
+    "are store brands as good",
+    "is frozen vegetables as healthy as fresh",
+    "food pantry near me boston",
+    "dal rice eggs budget meal plan",
+    "running out of money for groceries",
+    "how to stretch groceries family",
+    "cheap vegetarian protein"
+  ],
+  "tags": [
+    "budget",
+    "groceries",
+    "snap",
+    "wic",
+    "batch-cooking",
+    "frozen"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-shop",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "You are not the only one",
+      "steps": [
+        {
+          "text": "It's the 24th. The EBT balance is low, payday is Friday, and three people still want dinner. Breathe. Dal has fed families through worse.",
+          "cue": "🗓️ the 24th",
+          "beats": [
+            "It's the 24th.",
+            "The EBT balance is low, payday is Friday, and three people still want dinner.",
+            "Breathe. Dal has fed families through worse."
+          ],
+          "mark": "Dal has fed families through worse."
+        },
+        {
+          "text": "This is common, not shameful. In 2024, 13.7% of US households were food insecure, and 18.4% of households with children.",
+          "cue": "🤝 not alone",
+          "fact": {
+            "claim": "USDA ERS: 13.7% of US households (18.3 million) were food insecure in 2024; 18.4% of households with children.",
+            "src": "ers-foodsec"
+          },
+          "beats": [
+            "This is common, not shameful.",
+            "In 2024, 13.7% of US households were food insecure, and 18.4% of households with children."
+          ],
+          "mark": "common, not shameful"
+        },
+        {
+          "text": "SNAP is food money for low-income families, there to stretch the grocery budget. Using it is what it's for. Nobody at the register is judging your dal.",
+          "cue": "🧾 SNAP",
+          "fact": {
+            "claim": "USDA: SNAP provides food benefits to low-income families to supplement their grocery budget.",
+            "src": "fns-snap"
+          },
+          "beats": [
+            "SNAP is food money for low-income families, there to stretch the grocery budget.",
+            "Using it is what it's for.",
+            "Nobody at the register is judging your dal."
+          ],
+          "mark": "Using it is what it's for."
+        },
+        {
+          "text": "WIC covers pregnancy, new moms, breastfeeding and kids under 5, with foods like fruit, vegetables and dairy, plus nutrition help. Dads and grandparents raising little ones can apply too.",
+          "cue": "🍼 WIC",
+          "fact": {
+            "claim": "USDA: WIC serves women who are pregnant, recently pregnant or breastfeeding and children under 5; anyone raising kids under 5 can apply for them; it offers foods including fruits, vegetables and dairy, and nutrition education.",
+            "src": "fns-wic"
+          },
+          "beats": [
+            "WIC covers pregnancy, new moms, breastfeeding and kids under 5, with foods like fruit, vegetables and dairy, plus nutrition help.",
+            "Dads and grandparents raising little ones can apply too."
+          ],
+          "mark": "WIC covers pregnancy, new moms, breastfeeding"
+        },
+        {
+          "text": "In Massachusetts, Project Bread's FoodSource Hotline (1-800-645-8333) is free, works in 180 languages, checks if you qualify for SNAP and lists pantries near you.",
+          "cue": "📞 FoodSource",
+          "fact": {
+            "claim": "Project Bread's FoodSource Hotline, 1-800-645-8333, is free and confidential for Massachusetts residents, offers help in 180 languages, checks SNAP eligibility and gives nearby pantry lists.",
+            "src": "projectbread"
+          },
+          "beats": [
+            "In Massachusetts, Project Bread's FoodSource Hotline (1-800-645-8333) is free,",
+            "works in 180 languages, checks if you qualify for SNAP and lists pantries near you."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The cheap shelf is the good shelf",
+      "steps": [
+        {
+          "text": "Dried beans and lentils are the cheapest protein in the store: about 17 cents per 10 g of protein from dried beans. Dried lentils averaged $1.96 a pound.",
+          "cue": "🫘 pulses first",
+          "fact": {
+            "claim": "Using USDA ERS 2023 prices, 10 g of protein from dried black or navy beans costs about $0.17; dried lentils averaged $1.96 per lb in 2023.",
+            "src": "ers-fv"
+          },
+          "beats": [
+            "Dried beans and lentils are the cheapest protein in the store:",
+            "about 17 cents per 10 g of protein from dried beans.",
+            "Dried lentils averaged $1.96 a pound."
+          ],
+          "mark": "the cheapest protein in the store"
+        },
+        {
+          "text": "Dried beats canned by about three to one: black beans cost 26 cents a cup dried, 78 canned. A pressure cooker gives you the time back.",
+          "cue": "⏲️ dried + cooker",
+          "fact": {
+            "claim": "In 2023, black beans cost $0.26 per cup-equivalent dried and $0.78 canned.",
+            "src": "ers-fv"
+          },
+          "beats": [
+            "Dried beats canned by about three to one:",
+            "black beans cost 26 cents a cup dried, 78 canned.",
+            "A pressure cooker gives you the time back."
+          ],
+          "mark": "Dried beats canned"
+        },
+        {
+          "text": "Frozen sabzi is not second best. Frozen produce kept its vitamins as well as fresh, and often beat fresh that sat five days in the fridge.",
+          "cue": "🧊 frozen wins",
+          "fact": {
+            "claim": "Across eight fruits and vegetables, frozen samples mostly matched fresh for vitamin C, beta-carotene and folate, and beat five-day fridge-stored fresh more often than the reverse.",
+            "src": "li2017"
+          },
+          "beats": [
+            "Frozen sabzi is not second best.",
+            "Frozen produce kept its vitamins as well as fresh, and often beat fresh that sat five days in the fridge."
+          ],
+          "mark": "Frozen sabzi is not second best."
+        },
+        {
+          "text": "Frozen spinach cost $2.47 a pound in 2023, fresh $4.50. Palak dal, saag, spinach-egg bhurji: same greens, half the money, nothing wilting.",
+          "cue": "🥬 $2.47 a lb",
+          "fact": {
+            "claim": "ERS 2023: frozen spinach $2.47 per lb against $4.50 for fresh.",
+            "src": "ers-fv"
+          },
+          "beats": [
+            "Frozen spinach cost $2.47 a pound in 2023, fresh $4.50.",
+            "Palak dal, saag, spinach-egg bhurji: same greens, half the money, nothing wilting."
+          ],
+          "mark": "same greens, half the money"
+        },
+        {
+          "text": "Store brands usually cost 25 to 30% less. About two-thirds of eggs and frozen vegetables sold are already store brand. Rice, oats, oil: same story.",
+          "cue": "🏷️ store brand",
+          "fact": {
+            "claim": "Consumer Reports: store brands typically sell 25–30% below name brands; about two-thirds of eggs and frozen vegetables sold are store brand.",
+            "src": "cr-storebrands"
+          },
+          "beats": [
+            "Store brands usually cost 25 to 30% less.",
+            "About two-thirds of eggs and frozen vegetables sold are already store brand.",
+            "Rice, oats, oil: same story."
+          ],
+          "mark": "cost 25 to 30% less"
+        }
+      ]
+    },
+    {
+      "title": "The week, planned",
+      "steps": [
+        {
+          "text": "Families on tight budgets already shop smart: federal research found they paid 4.8% less for the same foods, through store brands, sales and bigger packs.",
+          "cue": "🧠 you know this",
+          "fact": {
+            "claim": "USDA ERS scanner-data research found low-income households paid 4.8% less in the same food categories, partly via store brands, sales and larger packages.",
+            "src": "ers-economize"
+          },
+          "beats": [
+            "Families on tight budgets already shop smart:",
+            "federal research found they paid 4.8% less for the same foods,",
+            "through store brands, sales and bigger packs."
+          ],
+          "mark": "already shop smart"
+        },
+        {
+          "text": "Sunday: one big pot of toor or masoor dal and a pot of rice. Monday dal-chawal, Tuesday dal with roti, Wednesday dal-rice khichdi.",
+          "cue": "🍲 Sunday pot",
+          "beats": [
+            "Sunday: one big pot of toor or masoor dal and a pot of rice.",
+            "Monday dal-chawal, Tuesday dal with roti, Wednesday dal-rice khichdi."
+          ],
+          "mark": "Sunday: one big pot"
+        },
+        {
+          "text": "Thursday: egg curry with frozen peas. Friday: chana or rajma from the dried bag. Saturday: potato-cabbage sabzi with roti. Cheap, hot, desi.",
+          "cue": "🥚 Thursday",
+          "beats": [
+            "Thursday: egg curry with frozen peas.",
+            "Friday: chana or rajma from the dried bag.",
+            "Saturday: potato-cabbage sabzi with roti.",
+            "Cheap, hot, desi."
+          ],
+          "mark": "Cheap, hot, desi."
+        },
+        {
+          "text": "Cook big, cool fast. Get leftovers into the fridge within 2 hours, in shallow boxes, and eat them within 3 to 4 days.",
+          "cue": "📦 shallow boxes",
+          "fact": {
+            "claim": "USDA: refrigerate cooked food within 2 hours, in shallow containers; leftovers keep 3–4 days.",
+            "src": "fsis-leftovers"
+          },
+          "beats": [
+            "Cook big, cool fast.",
+            "Get leftovers into the fridge within 2 hours, in shallow boxes, and eat them within 3 to 4 days."
+          ],
+          "mark": "Cook big, cool fast."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Budget myth or fact?",
+    "items": [
+      {
+        "claim": "Frozen vegetables are less nutritious than fresh.",
+        "verdict": false,
+        "why": "Frozen mostly matched fresh, and often beat fresh stored for five days.",
+        "src": "li2017"
+      },
+      {
+        "claim": "Dried beans are cheaper than canned.",
+        "verdict": true,
+        "why": "About 26 cents a cup dried against 78 canned in 2023.",
+        "src": "ers-fv"
+      },
+      {
+        "claim": "Store brands are usually much cheaper.",
+        "verdict": true,
+        "why": "Typically 25–30% below name brands.",
+        "src": "cr-storebrands"
+      },
+      {
+        "claim": "Hardly anyone in the US struggles to afford food.",
+        "verdict": false,
+        "why": "13.7% of households were food insecure in 2024.",
+        "src": "ers-foodsec"
+      },
+      {
+        "claim": "Cooked dal keeps a whole week in the fridge.",
+        "verdict": false,
+        "why": "USDA says 3–4 days; freeze the rest.",
+        "src": "fsis-leftovers"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your budget week card",
+    "checklist": [
+      "If you're hungry now, call the FoodSource Hotline (MA) or 211 before anything else",
+      "Check whether you qualify for SNAP, and WIC if you're pregnant or have kids under 5",
+      "Buy dal, rice, atta and oil as store brand or in big bags",
+      "Keep three frozen vegetables in the freezer: spinach, peas, mixed veg",
+      "Cook one big dal pot and one rice pot on Sunday",
+      "Use eggs and dried chana or rajma for the rest of the week's protein",
+      "Freeze anything you won't eat within 3 to 4 days"
+    ],
+    "shop": [
+      "Toor dal",
+      "Masoor dal",
+      "Dried chana",
+      "Rice",
+      "Whole-wheat atta",
+      "Eggs",
+      "Frozen spinach",
+      "Frozen peas",
+      "Frozen mixed vegetables",
+      "Potatoes",
+      "Cabbage",
+      "Onions",
+      "Canned tomatoes",
+      "Milk"
+    ],
+    "calendar": [
+      {
+        "title": "Sunday big pot",
+        "time": "15:00",
+        "minutes": 90,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "One dal, one rice, one dried-bean soak for Friday. Shallow boxes in the fridge within 2 hours."
+      }
+    ],
+    "prompt": "You are my budget food coach for a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, cheap staples first (dal, rice, atta, eggs, dried beans, frozen vegetables, store brands), and tell me when something needs a doctor.\nMy household is on a tight weekly food budget and may use SNAP or WIC.\nPlan seven dinners and simple breakfasts that reuse one or two big pots, with a shopping list grouped by store section.\nDo not suggest specialty or expensive ingredients; offer a cheaper swap for anything that costs more.\nIf I say we are hungry right now, give me the 211 and food pantry suggestion first.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Hungry right now? In Massachusetts call Project Bread's FoodSource Hotline, 1-800-645-8333 (free, 180 languages), or dial 211 to reach your local 211 for food programs and other help. Pregnant or have a child under 5? Ask your clinic or the hotline about WIC.",
+  "related": [
+    "snowed-in-pantry",
+    "farmers-market-season",
+    "move-in-day",
+    "one-pot-three-plates"
+  ],
+  "refs": {
+    "ers-foodsec": {
+      "title": "Food Security in the U.S.: Key Statistics & Graphics",
+      "url": "https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/key-statistics-graphics"
+    },
+    "fns-snap": {
+      "title": "Supplemental Nutrition Assistance Program (SNAP)",
+      "url": "https://www.fns.usda.gov/snap/supplemental-nutrition-assistance-program"
+    },
+    "fns-wic": {
+      "title": "WIC: USDA's Special Supplemental Nutrition Program for Women, Infants, and Children",
+      "url": "https://www.fns.usda.gov/wic"
+    },
+    "projectbread": {
+      "title": "Get Help Directory | Project Bread",
+      "url": "https://projectbread.org/get-help"
+    },
+    "ers-fv": {
+      "title": "Fruit and Vegetable Prices (2023 data)",
+      "url": "https://www.ers.usda.gov/data-products/fruit-and-vegetable-prices"
+    },
+    "li2017": {
+      "title": "Selected nutrient analyses of fresh, fresh-stored, and frozen fruits and vegetables",
+      "url": "https://digitalcommons.montclair.edu/nutr-foodstudies-facpubs/93/"
+    },
+    "cr-storebrands": {
+      "title": "How Store-Brand Groceries Can Help You Save",
+      "url": "https://www.consumerreports.org/money/store-private-label-brands/how-store-brand-groceries-can-help-you-save-a4379816935/"
+    },
+    "ers-economize": {
+      "title": "How Low-Income Households Economize on Groceries",
+      "url": "https://www.ers.usda.gov/amber-waves/2006/april/how-low-income-households-economize-on-groceries"
+    },
+    "fsis-leftovers": {
+      "title": "Leftovers and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "slug": "swap-it-in",
+  "title": "No dahi? Swap it in",
+  "dek": "Halfway through a recipe and something's missing. Tested swaps first, kitchen-tradition swaps clearly labelled.",
+  "skim": [
+    "Out of buttermilk? Lemon or vinegar plus milk, or plain yogurt cup for cup.",
+    "Thicken with flour, a cornstarch slurry, roasted besan or mashed dal.",
+    "Keep a small swap shelf, and check the swap card before the store."
+  ],
+  "hand": {
+    "word": "बदलो",
+    "latin": "badlo",
+    "gloss": "swap it"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any time the tub is empty mid-recipe",
+  "personas": [
+    "P-K09",
+    "P-K05"
+  ],
+  "intents": [
+    "no buttermilk",
+    "buttermilk substitute",
+    "chaas nahi hai",
+    "no curd",
+    "dahi nahi hai",
+    "curd substitute for marinade",
+    "yogurt substitute curry",
+    "no tomato",
+    "tamatar khatam",
+    "no onion",
+    "pyaz nahi hai",
+    "no ginger garlic",
+    "adrak lehsun nahi",
+    "no lemon",
+    "nimbu nahi hai",
+    "lemon substitute",
+    "no cornstarch",
+    "cornflour substitute",
+    "what can i use instead of"
+  ],
+  "tags": [
+    "cooking-rescue",
+    "substitutions",
+    "pantry",
+    "jain"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-pairing",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Mid-recipe, missing one thing",
+      "steps": [
+        {
+          "text": "The marinade's half done and the dahi tub is empty. Don't grab your keys. There's almost always a swap on the shelf.",
+          "cue": "🫙 empty tub",
+          "beats": [
+            "The marinade's half done and the dahi tub is empty.",
+            "Don't grab your keys.",
+            "There's almost always a swap on the shelf."
+          ],
+          "mark": "a swap on the shelf"
+        },
+        {
+          "text": "No buttermilk or chaas: 1 tablespoon lemon juice or vinegar in a cup, top up with milk to 1 cup, wait 5 minutes. Tested swap.",
+          "cue": "✅ tested",
+          "fact": {
+            "claim": "University of Illinois Extension: for 1 cup buttermilk, use 1 tablespoon lemon juice or vinegar plus enough milk to make 1 cup; let sit 5 minutes.",
+            "src": "illinois-subs"
+          },
+          "beats": [
+            "No buttermilk or chaas: 1 tablespoon lemon juice or vinegar in a cup,",
+            "top up with milk to 1 cup, wait 5 minutes.",
+            "Tested swap."
+          ],
+          "mark": "top up with milk to 1 cup"
+        },
+        {
+          "text": "Have dahi but no buttermilk? Plain yogurt swaps for buttermilk cup for cup. Tested swap.",
+          "cue": "✅ tested",
+          "fact": {
+            "claim": "Utah State University Extension: 1 cup plain yogurt can substitute for 1 cup buttermilk.",
+            "src": "usu-subs"
+          },
+          "beats": [
+            "Have dahi but no buttermilk?",
+            "Plain yogurt swaps for buttermilk cup for cup.",
+            "Tested swap."
+          ],
+          "mark": "cup for cup"
+        },
+        {
+          "text": "No lemon: use ½ teaspoon vinegar for every teaspoon of lemon juice. Tested swap.",
+          "cue": "✅ tested",
+          "fact": {
+            "claim": "Utah State University Extension: substitute 1/2 teaspoon vinegar for 1 teaspoon lemon juice.",
+            "src": "usu-subs"
+          },
+          "beats": [
+            "No lemon: use ½ teaspoon vinegar for every teaspoon of lemon juice.",
+            "Tested swap."
+          ],
+          "mark": "½ teaspoon vinegar"
+        },
+        {
+          "text": "No cornstarch to thicken: 2 tablespoons all-purpose flour for each tablespoon of cornstarch. Tested swap.",
+          "cue": "✅ tested",
+          "fact": {
+            "claim": "University of Illinois Extension: use 2 tablespoons all-purpose flour for each 1 tablespoon cornstarch when thickening.",
+            "src": "illinois-subs"
+          },
+          "beats": [
+            "No cornstarch to thicken: 2 tablespoons all-purpose flour for each tablespoon of cornstarch.",
+            "Tested swap."
+          ],
+          "mark": "2 tablespoons all-purpose flour"
+        }
+      ]
+    },
+    {
+      "title": "Desi swaps (kitchen tradition, not lab-tested)",
+      "steps": [
+        {
+          "text": "No university kitchen has tested these. They're tradition, from homes that ran out long before you did. Taste as you go.",
+          "cue": "🏠 tradition",
+          "beats": [
+            "No university kitchen has tested these.",
+            "They're tradition, from homes that ran out long before you did.",
+            "Taste as you go."
+          ],
+          "mark": "Taste as you go."
+        },
+        {
+          "text": "No tomato: a spoon of whisked dahi stirred in off the heat, a little tamarind, or a pinch of amchur for the tang.",
+          "cue": "🍅 no tomato",
+          "beats": [
+            "No tomato:",
+            "a spoon of whisked dahi stirred in off the heat, a little tamarind, or a pinch of amchur for the tang."
+          ],
+          "mark": "whisked dahi stirred in off the heat"
+        },
+        {
+          "text": "No onion, ginger or garlic, or a Jain kitchen: a little more tomato, a pinch of hing in hot oil, and dry ginger powder.",
+          "cue": "🧅 no onion",
+          "beats": [
+            "No onion, ginger or garlic, or a Jain kitchen:",
+            "a little more tomato, a pinch of hing in hot oil, and dry ginger powder."
+          ],
+          "mark": "a pinch of hing in hot oil"
+        },
+        {
+          "text": "No dahi for the marinade: the lemon-and-milk mix gives the tang. It won't be as thick, so marinate in a smaller bowl.",
+          "cue": "🍗 marinade",
+          "beats": [
+            "No dahi for the marinade: the lemon-and-milk mix gives the tang.",
+            "It won't be as thick, so marinate in a smaller bowl."
+          ],
+          "mark": "the lemon-and-milk mix"
+        },
+        {
+          "text": "Thickening without cornstarch or flour: roasted besan, or mash some of the dal into itself. Old trick, still works.",
+          "cue": "🥄 besan",
+          "beats": [
+            "Thickening without cornstarch or flour:",
+            "roasted besan, or mash some of the dal into itself.",
+            "Old trick, still works."
+          ],
+          "mark": "roasted besan"
+        }
+      ]
+    },
+    {
+      "title": "Next time, easier",
+      "steps": [
+        {
+          "text": "Know your slurry: 1 tablespoon cornstarch to 2 tablespoons cool water, stirred into the pot.",
+          "cue": "🫗 slurry",
+          "fact": {
+            "claim": "Texas A&M AgriLife: a cornstarch slurry is 1 tablespoon cornstarch to 2 tablespoons cool water.",
+            "src": "tamu-thicken"
+          },
+          "beats": [
+            "Know your slurry:",
+            "1 tablespoon cornstarch to 2 tablespoons cool water, stirred into the pot."
+          ],
+          "mark": "Know your slurry"
+        },
+        {
+          "text": "If the recipe needs something I don't have, then I check the swap card before I check the store. Tape it inside a cupboard door.",
+          "cue": "🃏 if-then card",
+          "beats": [
+            "If the recipe needs something I don't have, then I check the swap card before I check the store.",
+            "Tape it inside a cupboard door."
+          ],
+          "mark": "check the swap card"
+        },
+        {
+          "text": "Keep a small swap shelf: vinegar, milk, besan, hing, amchur, tamarind, canned tomatoes. That covers most of this page.",
+          "cue": "🗄️ swap shelf",
+          "beats": [
+            "Keep a small swap shelf: vinegar, milk, besan, hing, amchur, tamarind, canned tomatoes.",
+            "That covers most of this page."
+          ],
+          "mark": "Keep a small swap shelf"
+        },
+        {
+          "text": "Missing the main protein? Keep the structure, swap the star: eggs or canned chana into the same masala. Dinner still happens.",
+          "cue": "🥚 swap the star",
+          "beats": [
+            "Missing the main protein?",
+            "Keep the structure, swap the star: eggs or canned chana into the same masala.",
+            "Dinner still happens."
+          ],
+          "mark": "Keep the structure, swap the star"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Swap check",
+    "items": [
+      {
+        "q": "The recipe says 1 cup buttermilk. You have milk and a lemon.",
+        "options": [
+          "1 tablespoon lemon juice, milk to 1 cup, wait 5 minutes",
+          "Just use plain milk",
+          "Half lemon juice, half milk"
+        ],
+        "answer": 0,
+        "why": "That's the extension-listed swap.",
+        "src": "illinois-subs"
+      },
+      {
+        "q": "No lemon for 1 teaspoon of lemon juice. How much vinegar?",
+        "options": [
+          "1 tablespoon",
+          "½ teaspoon",
+          "None, skip it"
+        ],
+        "answer": 1,
+        "why": "Half a teaspoon of vinegar replaces a teaspoon of lemon juice.",
+        "src": "usu-subs"
+      },
+      {
+        "q": "You need 1 tablespoon cornstarch to thicken. You have flour.",
+        "options": [
+          "1 tablespoon flour",
+          "2 tablespoons flour",
+          "4 tablespoons flour"
+        ],
+        "answer": 1,
+        "why": "Use twice as much flour as cornstarch.",
+        "src": "illinois-subs"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your swap card",
+    "checklist": [
+      "Buttermilk: 1 Tbsp lemon or vinegar, milk to 1 cup, wait 5 min (tested)",
+      "Buttermilk: plain dahi, cup for cup (tested)",
+      "Lemon: ½ tsp vinegar per 1 tsp lemon juice (tested)",
+      "Cornstarch: 2 Tbsp flour per 1 Tbsp (tested)",
+      "Tomato: dahi off the heat, tamarind or amchur (tradition)",
+      "Onion and garlic: more tomato, hing, dry ginger (tradition)",
+      "Tape this card inside a cupboard door"
+    ],
+    "shop": [
+      "White vinegar",
+      "Besan",
+      "Hing",
+      "Amchur",
+      "Tamarind",
+      "Canned tomatoes",
+      "Dry ginger powder",
+      "Milk"
+    ],
+    "prompt": "You are my kitchen swap coach for a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI'm in the middle of a recipe and I'm missing an ingredient.\nFor every swap you suggest, label it clearly as either tested (from a university extension or similar) or kitchen tradition, and give amounts.\nIf a swap changes the taste or texture, tell me how and what to adjust.\nAsk me three questions first (the recipe, what's missing, what I do have), then give me the swap."
+  },
+  "careLine": "Swapping because of a food allergy or coeliac disease? Check every label, and ask your doctor or a registered dietitian for a safe swap list; tradition swaps aren't allergy advice.",
+  "related": [
+    "rescue-the-gravy",
+    "vegetarian-and-jain-gaps",
+    "nothing-in-the-fridge",
+    "back-on-track"
+  ],
+  "refs": {
+    "illinois-subs": {
+      "title": "Recipe Substitutions",
+      "url": "https://extension.illinois.edu/food/recipe-substitutions"
+    },
+    "usu-subs": {
+      "title": "List of Ingredient Substitutions for Cooking and Baking",
+      "url": "https://extension.usu.edu/archive/list-of-ingredient-substitutions-for-cooking-and-baking"
+    },
+    "tamu-thicken": {
+      "title": "Thickening Your Sauces",
+      "url": "https://dinnertonight.tamu.edu/thickening-your-sauces/"
+    }
+  }
+}

@@ -42,5 +42,18 @@ for (const c of cases) {
     if (c.profile.excludes.some((x) => (d.contains || []).includes(x))) { console.log(`  FAIL: excluded ingredient in ${d.id}`); fail++; }
   }
 }
+// cadences: every cadence must give unique dishes and cover 28 days
+{
+  const c = cases[0];
+  const t = computeTargets(planner, c.profile);
+  for (const cadence of ["twice", "weekly", "biweekly", "monthly"]) {
+    const plan = buildPlan({ recipes, foods, targets: t, profile: c.profile, seed: 3, options: { cadence, flavors: ["spicy"], timeCost: 0.8, allergies: ["peanuts"] } });
+    const ids = plan.batches.flatMap((b) => b.dishes.map((d) => d.id));
+    const days = plan.batches.reduce((s, b) => s + b.days, 0);
+    console.log(`cadence ${cadence}: batches ${plan.batches.length} · dishes ${ids.length} · unique ${new Set(ids).size} · days ${days} · shortfall ${plan.shortfall}`);
+    if (new Set(ids).size !== ids.length) { console.log("  FAIL: repeated dish"); fail++; }
+    if (days !== 28) { console.log("  FAIL: not 28 days"); fail++; }
+  }
+}
 console.log(fail ? `\n${fail} FAILURES` : "\nall checks passed");
 process.exit(fail ? 1 : 0);

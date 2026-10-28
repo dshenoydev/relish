@@ -1,0 +1,336 @@
+{
+  "slug": "save-the-sabzi",
+  "title": "Your vegetable drawer, rescued",
+  "dek": "Limp dhania, soft tomatoes, spotty bananas: a twenty-minute rescue, and a freezer habit that stops the waste.",
+  "skim": [
+    "Revive limp greens in ice water; bin anything slimy or moldy.",
+    "Scald and freeze soft tomatoes; wrap herbs and mash bananas for the freezer.",
+    "Cook the oldest first, buy for four dinners, label every bag."
+  ],
+  "hand": {
+    "word": "सब्ज़ी",
+    "latin": "sabzi",
+    "gloss": "vegetables"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    6,
+    7,
+    8,
+    9,
+    11
+  ],
+  "when": "Farmers' market season and the week after Thanksgiving",
+  "personas": [
+    "P-K11"
+  ],
+  "intents": [
+    "wilted spinach what to do",
+    "palak murjha gaya",
+    "wilted lettuce revive",
+    "dhania kharab ho raha",
+    "how to freeze coriander",
+    "freeze mint leaves",
+    "soft tomatoes what to do",
+    "tomatoes going bad",
+    "overripe bananas",
+    "bananas turning black",
+    "bought too much produce",
+    "vegetables going bad",
+    "can i freeze spinach",
+    "blanching vegetables",
+    "food waste at home",
+    "sabzi kharab hone wali hai",
+    "use up vegetables",
+    "farmers market haul too much"
+  ],
+  "tags": [
+    "food-waste",
+    "freezer",
+    "produce",
+    "farmers-market"
+  ],
+  "sensitive": false,
+  "motif": "leaves",
+  "art": "a-farmers-market",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The next twenty minutes",
+      "steps": [
+        {
+          "text": "Thursday. The crisper holds limp dhania, soft tomatoes, spotty bananas and a sad bunch of palak. Twenty minutes, and most of it lives.",
+          "cue": "🥬 Thursday drawer",
+          "beats": [
+            "Thursday.",
+            "The crisper holds limp dhania, soft tomatoes, spotty bananas and a sad bunch of palak.",
+            "Twenty minutes, and most of it lives."
+          ],
+          "mark": "most of it lives"
+        },
+        {
+          "text": "Wilted greens: slice, soak in ice water 15 to 20 minutes, dry well. Any slime, discoloration or mold? That one goes in the bin.",
+          "cue": "🧊 ice bath",
+          "fact": {
+            "claim": "Harvard Nutrition Source: slice wilted vegetables and soak in ice water for 15–20 minutes, then dry; worth saving unless there are clear signs of spoilage (discoloration, slime, mold).",
+            "src": "harvard-waste"
+          },
+          "beats": [
+            "Wilted greens: slice, soak in ice water 15 to 20 minutes, dry well.",
+            "Any slime, discoloration or mold? That one goes in the bin."
+          ],
+          "mark": "soak in ice water"
+        },
+        {
+          "text": "Soft tomatoes: dip in boiling water 30 seconds, core and peel, freeze whole or in pieces. Cooking only after that: hello, gravy base.",
+          "cue": "🍅 scald and freeze",
+          "fact": {
+            "claim": "NCHFP: dip tomatoes in boiling water for 30 seconds to loosen skins, core and peel, freeze whole or in pieces; use only for cooking or seasoning.",
+            "src": "nchfp-tomatoes"
+          },
+          "beats": [
+            "Soft tomatoes: dip in boiling water 30 seconds, core and peel, freeze whole or in pieces.",
+            "Cooking only after that: hello, gravy base."
+          ],
+          "mark": "freeze whole or in pieces"
+        },
+        {
+          "text": "Dhania or pudina fading: wash, pat dry, wrap a few sprigs, bag and freeze. Cook with them later; frozen herbs go limp as garnish.",
+          "cue": "🌿 freeze herbs",
+          "fact": {
+            "claim": "NCHFP: wash, drain and pat herbs dry, wrap a few sprigs in freezer wrap, bag, seal and freeze; frozen herbs suit cooked dishes, not garnish.",
+            "src": "nchfp-herbs"
+          },
+          "beats": [
+            "Dhania or pudina fading: wash, pat dry, wrap a few sprigs, bag and freeze.",
+            "Cook with them later; frozen herbs go limp as garnish."
+          ],
+          "mark": "wrap a few sprigs, bag and freeze"
+        },
+        {
+          "text": "Spotty bananas: peel, mash, seal in a container, freeze. Future banana-oat pancakes, or a lassi on a hot afternoon.",
+          "cue": "🍌 mash and freeze",
+          "fact": {
+            "claim": "NCHFP: for bananas, peel, mash thoroughly, package in a moisture-vapor resistant container, seal and freeze (it also adds ascorbic acid for colour).",
+            "src": "nchfp-bananas"
+          },
+          "beats": [
+            "Spotty bananas: peel, mash, seal in a container, freeze.",
+            "Future banana-oat pancakes, or a lassi on a hot afternoon."
+          ],
+          "mark": "peel, mash, seal in a container, freeze"
+        }
+      ]
+    },
+    {
+      "title": "Why it's worth twenty minutes",
+      "steps": [
+        {
+          "text": "Vegetables are the most-wasted food group in US homes: 22% of the vegetable supply went uneaten at the consumer level in 2010.",
+          "cue": "📊 22%",
+          "fact": {
+            "claim": "USDA ERS: consumer-level loss in 2010 was 21% of the food supply; by group, vegetables 22%, dairy 20%, fruit 19%.",
+            "src": "ers-loss"
+          },
+          "beats": [
+            "Vegetables are the most-wasted food group in US homes:",
+            "22% of the vegetable supply went uneaten at the consumer level in 2010."
+          ],
+          "mark": "the most-wasted food group"
+        },
+        {
+          "text": "A family of four spends almost $3,000 a year on food that never gets eaten, says the EPA. That's a lot of paneer.",
+          "cue": "💸 $3,000",
+          "fact": {
+            "claim": "EPA: the average family of four spends almost $3,000 per year on food that does not get eaten.",
+            "src": "epa-waste"
+          },
+          "beats": [
+            "A family of four spends almost $3,000 a year on food that never gets eaten, says the EPA.",
+            "That's a lot of paneer."
+          ],
+          "mark": "food that never gets eaten"
+        },
+        {
+          "text": "The freezer is the hero. One study cited by Harvard found frozen food led to 47% less household waste than fresh.",
+          "cue": "❄️ 47% less",
+          "fact": {
+            "claim": "Harvard Nutrition Source, citing Martindale 2017: frozen food results in 47% less household food waste than fresh food.",
+            "src": "harvard-waste"
+          },
+          "beats": [
+            "The freezer is the hero.",
+            "One study cited by Harvard found frozen food led to 47% less household waste than fresh."
+          ],
+          "mark": "The freezer is the hero."
+        },
+        {
+          "text": "Freezing palak or beans? Blanch first. A quick dunk in boiling water slows the enzymes that steal flavour, colour and texture.",
+          "cue": "♨️ blanch",
+          "fact": {
+            "claim": "NCHFP: blanching slows or stops the action of enzymes which cause loss of flavor, color and texture.",
+            "src": "nchfp-freeze"
+          },
+          "beats": [
+            "Freezing palak or beans? Blanch first.",
+            "A quick dunk in boiling water slows the enzymes that steal flavour, colour and texture."
+          ],
+          "mark": "Blanch first."
+        }
+      ]
+    },
+    {
+      "title": "Next week, easier",
+      "steps": [
+        {
+          "text": "If it's Thursday, then I open the crisper and rescue first, shop second. Put it on the calendar.",
+          "cue": "🃏 if-then card",
+          "beats": [
+            "If it's Thursday, then I open the crisper and rescue first, shop second.",
+            "Put it on the calendar."
+          ],
+          "mark": "rescue first, shop second"
+        },
+        {
+          "text": "Cook the oldest first. Soft tomatoes and tired greens go into tonight's dal, soup or stir-fry; firm vegetables can wait.",
+          "cue": "🍲 oldest first",
+          "fact": {
+            "claim": "EPA: use past-their-prime produce in soups, stir-fries, sauces or baked goods.",
+            "src": "epa-waste"
+          },
+          "beats": [
+            "Cook the oldest first.",
+            "Soft tomatoes and tired greens go into tonight's dal, soup or stir-fry; firm vegetables can wait."
+          ],
+          "mark": "Cook the oldest first."
+        },
+        {
+          "text": "At the market, buy for four dinners, not seven. Saturday-you is an optimist. Thursday-you is tired and wants takeout.",
+          "cue": "🧺 buy for four",
+          "beats": [
+            "At the market, buy for four dinners, not seven.",
+            "Saturday-you is an optimist.",
+            "Thursday-you is tired and wants takeout."
+          ],
+          "mark": "buy for four dinners, not seven"
+        },
+        {
+          "text": "Label every freezer bag with what it is and the date. Future-you will not remember what the green lump is.",
+          "cue": "🏷️ label it",
+          "fact": {
+            "claim": "Harvard Nutrition Source: label frozen items with the storage date and check freezer contents regularly.",
+            "src": "harvard-waste"
+          },
+          "beats": [
+            "Label every freezer bag with what it is and the date.",
+            "Future-you will not remember what the green lump is."
+          ],
+          "mark": "Label every freezer bag"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Save it or bin it?",
+    "items": [
+      {
+        "claim": "Limp but clean spinach can be revived in ice water.",
+        "verdict": true,
+        "why": "Slice and soak 15–20 minutes, unless it's slimy, discoloured or moldy.",
+        "src": "harvard-waste"
+      },
+      {
+        "claim": "Slimy greens are fine if you rinse them well.",
+        "verdict": false,
+        "why": "Slime is a spoilage sign. Bin it.",
+        "src": "harvard-waste"
+      },
+      {
+        "claim": "Frozen dhania makes a great garnish.",
+        "verdict": false,
+        "why": "Frozen herbs go limp when thawed; use them in cooking.",
+        "src": "nchfp-herbs"
+      },
+      {
+        "claim": "Frozen tomatoes work for gravy.",
+        "verdict": true,
+        "why": "Thawed tomatoes are soft, so use them for cooking and seasoning.",
+        "src": "nchfp-tomatoes"
+      },
+      {
+        "claim": "Vegetables are the most-wasted food group in US homes.",
+        "verdict": true,
+        "why": "22% of the vegetable supply went uneaten at the consumer level.",
+        "src": "ers-loss"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your drawer rescue card",
+    "checklist": [
+      "Thursday: open the crisper before you shop",
+      "Revive limp greens in ice water; bin anything slimy or moldy",
+      "Scald, peel and freeze soft tomatoes for gravy",
+      "Wrap and freeze dhania and pudina for cooking",
+      "Mash and freeze spotty bananas",
+      "Blanch greens and beans before freezing",
+      "Label and date every freezer bag"
+    ],
+    "shop": [
+      "Freezer bags",
+      "Masking tape and a marker",
+      "Frozen spinach",
+      "Frozen peas"
+    ],
+    "calendar": [
+      {
+        "title": "Crisper rescue",
+        "time": "19:00",
+        "minutes": 20,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Revive, scald, wrap, freeze. Cook the oldest first tonight."
+      }
+    ],
+    "prompt": "You are my food-waste coach for a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI have produce about to go bad and I want to save what's safe and use it up this week.\nFollow food safety: anything slimy, discoloured or moldy goes in the bin; blanch vegetables before freezing.\nTell me what to freeze, what to cook tonight, and two or three dishes (dal, sabzi, soup, paratha) that use the oldest items first.\nAsk me three questions first (what's in my drawer, how many I cook for, my freezer space), then give me a plan for this week."
+  },
+  "careLine": "When in doubt, throw it out: smell and looks can't prove produce is safe. Vomiting, diarrhoea or fever after a meal that won't settle, or blood in your stool: call your doctor.",
+  "related": [
+    "farmers-market-season",
+    "fridge-clock",
+    "kal-ka-khana-remix",
+    "back-on-track"
+  ],
+  "refs": {
+    "harvard-waste": {
+      "title": "Tackling Food Waste at Home",
+      "url": "https://nutritionsource.hsph.harvard.edu/sustainability/food-waste/food-waste-home/"
+    },
+    "nchfp-tomatoes": {
+      "title": "Freezing Tomatoes",
+      "url": "https://nchfp.uga.edu/how/freeze/vegetable/freezing-tomatoes/"
+    },
+    "nchfp-herbs": {
+      "title": "Freezing Fresh Herbs",
+      "url": "https://nchfp.uga.edu/how/freeze/vegetable/freezing-fresh-herbs/"
+    },
+    "nchfp-bananas": {
+      "title": "Freezing Bananas",
+      "url": "https://nchfp.uga.edu/how/freeze/fruits/freezing-bananas/"
+    },
+    "nchfp-freeze": {
+      "title": "Freezing (National Center for Home Food Preservation)",
+      "url": "https://nchfp.uga.edu/how/freeze/"
+    },
+    "ers-loss": {
+      "title": "ERS's Food Loss Data Help Inform the Food Waste Discussion",
+      "url": "https://www.ers.usda.gov/amber-waves/2013/june/ers-food-loss-data-help-inform-the-food-waste-discussion"
+    },
+    "epa-waste": {
+      "title": "Preventing Wasted Food at Home",
+      "url": "https://www.epa.gov/recycle/preventing-wasted-food-home"
+    }
+  }
+}

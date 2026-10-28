@@ -1,0 +1,64 @@
+/* The "I'm coming to Relish because…" finder and article cards. Scoped to .rl-finder / .rl-card so it can sit on
+   the homepage (different base CSS) as well as inside the story/article pages. */
+.rl-finder, .rl-card, .rl-thumb {
+  --rl-paper: #fbf7ee; --rl-paper-2: #f4eddd; --rl-ink: #1a1a17; --rl-ink-2: #3a3a33; --rl-ink-3: #6f6a5c;
+  --rl-rule: rgba(26, 26, 23, 0.14); --rl-teal: #1f3d2e; --rl-ox: #c25a38; --rl-ochre: #b27d2b;
+  --rl-hand: "Caveat", "Segoe Print", cursive; --rl-sans: "Manrope", system-ui, sans-serif; --rl-read: "Newsreader", Georgia, serif;
+}
+.rl-finder { box-sizing: border-box; max-width: 980px; margin: 0 auto; padding: 40px 16px; color: var(--rl-ink); font-family: var(--rl-read); }
+.rl-finder *, .rl-card *, .rl-card { box-sizing: border-box; }
+.rl-finder.is-compact { padding: 24px 16px; }
+.rl-finder-title { font-family: var(--rl-hand); font-weight: 700; font-size: clamp(40px, 7vw, 72px); line-height: 0.95; margin: 0 0 14px; color: var(--rl-teal); }
+.rl-ask { display: grid; gap: 6px; padding: 14px 16px; border-radius: 22px; background: var(--rl-paper); border: 2px solid var(--rl-ink);
+  box-shadow: 4px 5px 0 rgba(26, 26, 23, 0.85); }
+.rl-ask-l { font-family: var(--rl-sans); font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rl-ox); }
+.rl-ask input { width: 100%; border: 0; outline: 0; background: transparent; font: 400 clamp(20px, 3vw, 26px)/1.3 var(--rl-read); color: var(--rl-ink); padding: 2px 0; }
+.rl-ask:focus-within { box-shadow: 4px 5px 0 var(--rl-ox); }
+.rl-hint { margin: 8px 4px 0; font: 600 12px/1.4 var(--rl-sans); color: var(--rl-ink-3); }
+.rl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.rl-chip { font: 600 14px/1.2 var(--rl-sans); color: var(--rl-ink-2); background: var(--rl-paper); border: 1.5px dashed var(--rl-rule); border-radius: 999px;
+  padding: 10px 14px; min-height: 44px; cursor: pointer; transition: transform 0.15s, border-color 0.15s, background 0.15s; }
+.rl-chip:hover { transform: translateY(-2px) rotate(-1deg); border-color: var(--rl-teal); border-style: solid; }
+.rl-chip.is-on { background: var(--rl-teal); color: var(--rl-paper); border: 1.5px solid var(--rl-teal); }
+.rl-res { margin-top: 18px; display: grid; gap: 18px; }
+.rl-res-h { margin: 0 0 8px; font-family: var(--rl-hand); font-size: 30px; font-weight: 700; color: var(--rl-ox); line-height: 1; }
+.rl-res-none { margin: 0; font-size: 18px; color: var(--rl-ink-2); }
+.rl-more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+/* cards */
+.rl-card { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; text-decoration: none; color: var(--rl-ink);
+  background: var(--rl-paper); border: 1.5px solid var(--rl-rule); border-radius: 18px; padding: 10px; height: 100%;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
+.rl-card:hover { transform: translateY(-3px) rotate(-0.4deg); box-shadow: 0 14px 30px rgba(60, 44, 20, 0.16); border-color: var(--rl-teal); color: var(--rl-ink); }
+.rl-card.is-big { grid-template-columns: minmax(120px, 34%) 1fr; padding: 14px; border: 2px solid var(--rl-ink); box-shadow: 5px 6px 0 rgba(26, 26, 23, 0.85); }
+.rl-card-b { display: grid; gap: 4px; min-width: 0; }
+.rl-card-k { font: 800 11px/1.2 var(--rl-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--rl-ox); }
+.rl-card-t { font-family: var(--rl-hand); font-weight: 700; font-size: 28px; line-height: 0.95; }
+.rl-card.is-big .rl-card-t { font-size: clamp(34px, 5vw, 52px); }
+.rl-card-d { font-size: 17px; line-height: 1.35; color: var(--rl-ink-2); }
+.rl-card-m { font: 700 12px/1.2 var(--rl-sans); color: var(--rl-teal); }
+.rl-thumb { display: grid; place-items: center; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--rl-paper-2); }
+.rl-thumb.is-big { aspect-ratio: 4 / 3; }
+.rl-thumb .st-art { width: 100%; height: 100%; margin: 0; display: grid; place-items: center; }
+.rl-thumb img, .rl-thumb video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rl-thumb-g { font-size: 34px; }
+.rl-thumb.is-big .rl-thumb-g { font-size: 64px; }
+.rl-s-winter { background: linear-gradient(160deg, #e6eef4, #cfdbe6); }
+.rl-s-spring { background: linear-gradient(160deg, #f8e6ea, #e8f0d8); }
+.rl-s-summer { background: linear-gradient(160deg, #fbecc4, #f6d7a8); }
+.rl-s-fall   { background: linear-gradient(160deg, #f6dcc0, #e9c29b); }
+.rl-s-any    { background: linear-gradient(160deg, #f4eddd, #ebe1c9); }
+@media (max-width: 560px) {
+  .rl-card.is-big { grid-template-columns: 1fr; }
+  .rl-more-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .rl-chip, .rl-card { transition: none; } }
+
+/* help cards (crisis / eating disorder / medical red flag), shown above any result */
+.rl-help { border-radius: 18px; padding: 16px 18px; border: 2px solid var(--rl-ox); background: #fff4ee; color: var(--rl-ink); }
+.rl-help-crisis { border-color: #7a2e1a; background: #fff0ea; }
+.rl-help-medical { border-color: #9a3b2a; background: #fff6f0; }
+.rl-help-t { margin: 0 0 6px; font-family: var(--rl-hand); font-size: 30px; font-weight: 700; line-height: 1.05; color: #7a2e1a; }
+.rl-help-b { margin: 0 0 10px; font-size: 18px; line-height: 1.45; }
+.rl-help ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font: 700 15px/1.4 var(--rl-sans); }
+.rl-help a { color: var(--rl-teal); }

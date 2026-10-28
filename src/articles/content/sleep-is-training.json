@@ -1,0 +1,357 @@
+{
+  "slug": "sleep-is-training",
+  "title": "Sleep is part of the workout",
+  "dek": "One sleepless night cut next-day muscle building by 18%. Here's what sleep does for lifting, and a plan for short-sleep weeks.",
+  "skim": [
+    "Treat sleep as a training session: one bad night slows muscle building.",
+    "On a short-sleep week, keep training and move caffeine earlier.",
+    "Feed the whole day with protein, then pay the sleep back."
+  ],
+  "hand": {
+    "word": "नींद",
+    "latin": "neend",
+    "gloss": "sleep"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The night before leg day, or any short-sleep week",
+  "personas": ["P-X3", "P-X4"],
+  "intents": [
+    "sleep and muscle",
+    "does sleep build muscle",
+    "gains and sleep",
+    "sleep recovery gym",
+    "bad sleep workout",
+    "no sleep lifting",
+    "can i lift on 4 hours sleep",
+    "should i go to the gym after no sleep",
+    "testosterone sleep",
+    "growth hormone sleep",
+    "deep sleep muscle",
+    "pre workout at night ruins sleep",
+    "sleep for gains",
+    "slept badly skip gym",
+    "not growing despite training",
+    "recovery tips lifting"
+  ],
+  "tags": ["sleep", "lifting", "recovery", "muscle", "caffeine"],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "a-lift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "What one bad night does",
+      "steps": [
+        {
+          "text": "Leg day tomorrow, and it's 1:40 am. You're still watching gym reels. Here's what the lab says that night costs your muscles.",
+          "cue": "🌙 1:40 am",
+          "beats": [
+            "Leg day tomorrow, and it's 1:40 am.",
+            "You're still watching gym reels.",
+            "Here's what the lab says that night costs your muscles."
+          ],
+          "mark": "that night costs your muscles"
+        },
+        {
+          "text": "In a crossover study of 13 young adults, one night with no sleep cut muscle building the next afternoon by 18%.",
+          "cue": "📉 minus 18%",
+          "fact": {
+            "claim": "Lamon et al. 2021, randomised crossover, 13 healthy young adults (7 men, 6 women): one night of total sleep deprivation reduced postprandial muscle protein synthesis by 18%.",
+            "src": "lamon2021"
+          },
+          "beats": [
+            "In a crossover study of 13 young adults,",
+            "one night with no sleep cut muscle building the next afternoon by 18%."
+          ],
+          "mark": "one night with no sleep"
+        },
+        {
+          "text": "Same study: cortisol, a stress hormone, rose about a fifth. Testosterone, a building hormone, fell about a quarter.",
+          "cue": "⚖️ hormones tilt",
+          "fact": {
+            "claim": "Lamon et al. 2021: sleep deprivation increased plasma cortisol by 21% and decreased plasma testosterone by 24%.",
+            "src": "lamon2021"
+          },
+          "beats": [
+            "Same study: cortisol, a stress hormone, rose about a fifth.",
+            "Testosterone, a building hormone, fell about a quarter."
+          ],
+          "mark": "Testosterone, a building hormone, fell"
+        },
+        {
+          "text": "Breakdown markers didn't move. Picture a building site: the demolition crew kept its pace, but fewer bricklayers showed up.",
+          "cue": "🧱 fewer builders",
+          "fact": {
+            "claim": "Lamon et al. 2021: no difference was found in gene markers of muscle protein degradation; the change was in synthesis.",
+            "src": "lamon2021"
+          },
+          "beats": [
+            "Breakdown markers didn't move.",
+            "Picture a building site: the demolition crew kept its pace, but fewer bricklayers showed up."
+          ],
+          "mark": "fewer bricklayers showed up"
+        },
+        {
+          "text": "It's not just all-nighters. Ten young men spent a week at 5 hours a night. Their daytime testosterone dropped 10 to 15%.",
+          "cue": "📅 a short week",
+          "fact": {
+            "claim": "Leproult & Van Cauter 2011: in 10 healthy young men, one week of sleep restriction to 5 hours a night decreased daytime testosterone by 10% to 15%. Small convenience sample.",
+            "src": "leproult2011"
+          },
+          "beats": [
+            "It's not just all-nighters.",
+            "Ten young men spent a week at 5 hours a night.",
+            "Their daytime testosterone dropped 10 to 15%."
+          ],
+          "mark": "a week at 5 hours a night"
+        }
+      ]
+    },
+    {
+      "title": "Why sleep builds",
+      "steps": [
+        {
+          "text": "Growth hormone pulses soon after you fall asleep, tied to deep sleep. In 8 men, a drug that deepened that sleep doubled the pulse.",
+          "cue": "🌊 deep sleep",
+          "fact": {
+            "claim": "Van Cauter et al. 1997: in 8 healthy young men, GHB (a drug that stimulates slow-wave sleep) doubled growth hormone secretion by enlarging the first GH pulse after sleep onset, correlated with stage IV sleep. A drug study, not a recommendation.",
+            "src": "vanCauter1997"
+          },
+          "beats": [
+            "Growth hormone pulses soon after you fall asleep, tied to deep sleep.",
+            "In 8 men, a drug that deepened that sleep doubled the pulse."
+          ],
+          "mark": "tied to deep sleep"
+        },
+        {
+          "text": "Deep sleep shrinks fast. In 149 men, it fell from about 19% of sleep at ages 16 to 25, to about 3% by 36 to 50.",
+          "cue": "⏳ by your 30s",
+          "fact": {
+            "claim": "Van Cauter, Leproult & Plat 2000: in 149 healthy men, deep slow-wave sleep fell from 18.9% of sleep (age 16-25) to 3.4% (age 36-50).",
+            "src": "vanCauter2000"
+          },
+          "beats": [
+            "Deep sleep shrinks fast.",
+            "In 149 men, it fell from about 19% of sleep at ages 16 to 25, to about 3% by 36 to 50."
+          ],
+          "mark": "Deep sleep shrinks fast."
+        },
+        {
+          "text": "Sleep loss drains fuel too. Ten athletes kept awake for 30 hours started the next session with less muscle glycogen, and sprinted slower.",
+          "cue": "⛽ less fuel",
+          "fact": {
+            "claim": "Skein et al. 2011: 10 male team-sport athletes after 30 h without sleep had lower pre-exercise muscle glycogen (209 vs 274 mmol/kg dry weight) and slower sprint times.",
+            "src": "skein2011"
+          },
+          "beats": [
+            "Sleep loss drains fuel too.",
+            "Ten athletes kept awake for 30 hours started the next session with less muscle glycogen, and sprinted slower."
+          ],
+          "mark": "Sleep loss drains fuel too."
+        },
+        {
+          "text": "Honest scale: small studies, mostly young men. The big idea, that sleep debt tilts muscle toward breakdown, began as a 2011 hypothesis. It's still being tested.",
+          "cue": "🔬 still testing",
+          "fact": {
+            "claim": "Dattilo et al. 2011 proposed, as a hypothesis paper without new data, that sleep debt lowers protein synthesis and raises degradation, hindering muscle recovery.",
+            "src": "dattilo2011"
+          },
+          "beats": [
+            "Honest scale: small studies, mostly young men.",
+            "The big idea, that sleep debt tilts muscle toward breakdown, began as a 2011 hypothesis.",
+            "It's still being tested."
+          ],
+          "mark": "small studies, mostly young men"
+        }
+      ]
+    },
+    {
+      "title": "Your short-sleep week plan",
+      "steps": [
+        {
+          "text": "Bad week ahead? Keep training. Men sleeping 4 hours for five nights lost glucose handling and muscle building. Those who did three interval sessions didn't.",
+          "cue": "🏃 keep training",
+          "fact": {
+            "claim": "Saner et al. 2021: in 24 young men, five nights of 4 h in bed reduced glucose tolerance, mitochondrial function and sarcoplasmic protein synthesis; these changes were not seen in the group that did three high-intensity interval sessions.",
+            "src": "saner2021"
+          },
+          "beats": [
+            "Bad week ahead? Keep training.",
+            "Men sleeping 4 hours for five nights lost glucose handling and muscle building.",
+            "Those who did three interval sessions didn't."
+          ],
+          "mark": "Keep training."
+        },
+        {
+          "text": "Then pay the sleep back. College basketball players who slept nearly two hours more a night for 5 to 7 weeks sprinted faster and shot better.",
+          "cue": "🏀 sleep it back",
+          "fact": {
+            "claim": "Mah et al. 2011: 11 Stanford varsity basketball players extended sleep by about 111 min a night for 5-7 weeks; sprint time improved (16.2 to 15.5 s) and free throws rose 9%. No control group.",
+            "src": "mah2011"
+          },
+          "beats": [
+            "Then pay the sleep back.",
+            "College basketball players who slept nearly two hours more a night for 5 to 7 weeks sprinted faster and shot better."
+          ],
+          "mark": "pay the sleep back"
+        },
+        {
+          "text": "Pre-workout at 7 pm? Caffeine delays sleep, shortens it and thins deep sleep. Older lifters may feel it more.",
+          "cue": "☕ caffeine early",
+          "fact": {
+            "claim": "Clark & Landolt 2017 systematic review: caffeine typically prolonged sleep latency, reduced total sleep time and reduced slow-wave sleep; older adults may be more sensitive.",
+            "src": "clark2017"
+          },
+          "beats": [
+            "Pre-workout at 7 pm?",
+            "Caffeine delays sleep, shortens it and thins deep sleep.",
+            "Older lifters may feel it more."
+          ],
+          "mark": "Caffeine delays sleep, shortens it"
+        },
+        {
+          "text": "Feed the day, not just the night. Eggs or chana at breakfast, dal at lunch, dahi or paneer at dinner. 'Spread your protein, or total it?' has more.",
+          "cue": "🍛 feed the day",
+          "beats": [
+            "Feed the day, not just the night.",
+            "Eggs or chana at breakfast, dal at lunch, dahi or paneer at dinner.",
+            "'Spread your protein, or total it?' has more."
+          ],
+          "mark": "Feed the day, not just the night."
+        },
+        {
+          "text": "Where it bends: new parents, shift workers and anyone with insomnia can't just sleep more. Train anyway, rest when you can, and read 'The sleep fix that works'.",
+          "cue": "👶 real life",
+          "beats": [
+            "Where it bends: new parents, shift workers and anyone with insomnia can't just sleep more.",
+            "Train anyway, rest when you can, and read 'The sleep fix that works'."
+          ],
+          "mark": "Train anyway, rest when you can"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Sleep and gains check",
+    "items": [
+      {
+        "q": "After one night with no sleep, what dipped in the muscle study?",
+        "options": [
+          "Muscle breakdown went way up",
+          "Muscle building fell by about a fifth",
+          "Nothing changed"
+        ],
+        "answer": 1,
+        "why": "Muscle protein synthesis fell 18%, while breakdown markers didn't change.",
+        "src": "lamon2021"
+      },
+      {
+        "q": "You'll sleep badly all week. What did the evidence favour?",
+        "options": [
+          "Skip the gym until you've slept",
+          "Keep a few hard sessions going",
+          "Double the caffeine"
+        ],
+        "answer": 1,
+        "why": "In a five-night short-sleep trial, men who did three interval sessions didn't show the drops in glucose handling and muscle building.",
+        "src": "saner2021"
+      },
+      {
+        "q": "When does deep sleep shrink most?",
+        "options": [
+          "After 70",
+          "Between your late teens and midlife",
+          "It never changes"
+        ],
+        "answer": 1,
+        "why": "In 149 men, deep sleep fell from about 19% to about 3% of sleep between ages 16-25 and 36-50.",
+        "src": "vanCauter2000"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your sleep-is-training card",
+    "checklist": [
+      "Count sleep as part of the programme, not what's left over",
+      "Short-sleep week: keep two or three sessions, don't cancel them all",
+      "Move pre-workout, chai and coffee earlier in the day",
+      "Protein at every meal: eggs or chana, dal, dahi or paneer",
+      "Pay sleep back with earlier nights, not just weekend lie-ins",
+      "Rate how rested you feel 1 to 5 for two weeks; no trackers needed",
+      "Snoring, gasping or months of bad nights: book a doctor visit"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Chana",
+      "Eggs",
+      "Dahi",
+      "Paneer",
+      "Rice",
+      "Peanuts",
+      "Bananas",
+      "Frozen spinach"
+    ],
+    "calendar": [
+      {
+        "title": "Last caffeine of the day",
+        "time": "14:00",
+        "minutes": 5,
+        "repeat": "weekdays",
+        "count": 10,
+        "note": "Pre-workout and chai included. Move this to fit your bedtime."
+      },
+      {
+        "title": "Screens down, lights low",
+        "time": "22:30",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 14,
+        "note": "Sleep is part of tomorrow's session."
+      }
+    ],
+    "prompt": "Be my practical older sister who reads the research. I lift weights and my sleep is often short or broken.\nGround rules: whole foods only, no supplements or powders, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me treat sleep as part of training: a realistic bedtime routine, where to put caffeine and pre-workout, how to train on a short-sleep week, and protein at each meal from dal, dahi, paneer, eggs and chana.\nIf I mention loud snoring, gasping, or months of bad sleep, tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you sleep badly most nights for weeks, snore loudly or gasp in your sleep, or feel drowsy driving, see a doctor: insomnia and sleep apnoea are common and treatable.",
+  "related": ["protein-spread-or-total", "cbt-i-explained", "recomp-for-real", "after-a-bad-night"],
+  "refs": {
+    "lamon2021": {
+      "title": "The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment",
+      "url": "https://doi.org/10.14814/phy2.14660"
+    },
+    "leproult2011": {
+      "title": "Effect of 1 week of sleep restriction on testosterone levels in young healthy men",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4445839/"
+    },
+    "vanCauter1997": {
+      "title": "Simultaneous stimulation of slow-wave sleep and growth hormone secretion by gamma-hydroxybutyrate in normal young men",
+      "url": "https://doi.org/10.1172/JCI119587"
+    },
+    "vanCauter2000": {
+      "title": "Age-related changes in slow wave sleep and REM sleep and relationship with growth hormone and cortisol levels in healthy men",
+      "url": "https://doi.org/10.1001/jama.284.7.861"
+    },
+    "skein2011": {
+      "title": "Intermittent-sprint performance and muscle glycogen after 30 h of sleep deprivation",
+      "url": "https://doi.org/10.1249/MSS.0b013e31820abc5a"
+    },
+    "dattilo2011": {
+      "title": "Sleep and muscle recovery: endocrinological and molecular basis for a new and promising hypothesis",
+      "url": "https://doi.org/10.1016/j.mehy.2011.04.017"
+    },
+    "saner2021": {
+      "title": "Exercise mitigates sleep-loss-induced changes in glucose tolerance, mitochondrial function, sarcoplasmic protein synthesis, and diurnal rhythms",
+      "url": "https://doi.org/10.1016/j.molmet.2020.101110"
+    },
+    "mah2011": {
+      "title": "The effects of sleep extension on the athletic performance of collegiate basketball players",
+      "url": "https://doi.org/10.5665/SLEEP.1132"
+    },
+    "clark2017": {
+      "title": "Coffee, caffeine, and sleep: a systematic review of epidemiological studies and randomized controlled trials",
+      "url": "https://doi.org/10.1016/j.smrv.2016.01.006"
+    }
+  }
+}

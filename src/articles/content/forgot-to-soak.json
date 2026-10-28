@@ -1,0 +1,322 @@
+{
+  "slug": "forgot-to-soak",
+  "title": "Forgot to soak? Still dal",
+  "dek": "Rajma-chawal night, dry rajma. No-soak dals, the one-hour quick soak, a rinsed can, and the slow-cooker rule.",
+  "skim": [
+    "Tonight, switch to masoor, which needs no soaking, or drain and rinse canned rajma.",
+    "Never put dry rajma in a slow cooker; cook it until fully soft.",
+    "Next time, soak overnight in the fridge, or freeze a cooked batch."
+  ],
+  "hand": {
+    "word": "भिगोना",
+    "latin": "bhigona",
+    "gloss": "to soak"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+  ],
+  "when": "Any night, most often in rajma-and-chole season, Oct–Mar",
+  "personas": [
+    "P-K04",
+    "P-K05"
+  ],
+  "intents": [
+    "forgot to soak rajma",
+    "rajma bhigona bhool gaya",
+    "chana bhigoye nahi",
+    "forgot to soak chickpeas",
+    "forgot to soak chole",
+    "can i cook rajma without soaking",
+    "unsoaked rajma pressure cooker",
+    "quick soak beans",
+    "quick soak method",
+    "which dal no soak",
+    "dal without soaking",
+    "masoor dal quick",
+    "canned rajma",
+    "canned chickpeas salty",
+    "rinse canned beans",
+    "raw kidney beans slow cooker",
+    "is undercooked rajma dangerous",
+    "no soak dal recipe"
+  ],
+  "tags": [
+    "dal",
+    "beans",
+    "rajma",
+    "chana",
+    "food-safety",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-meals",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Tonight, in ten minutes",
+      "steps": [
+        {
+          "text": "7 pm. It was rajma-chawal night. The rajma is still dry in the dabba, the kids are circling. No crisis. You have three ways out.",
+          "cue": "🫘 rajma, still dry",
+          "beats": [
+            "7 pm. It was rajma-chawal night.",
+            "The rajma is still dry in the dabba, the kids are circling.",
+            "No crisis. You have three ways out."
+          ],
+          "mark": "You have three ways out."
+        },
+        {
+          "text": "Way one: switch dal. Masoor, and lentils in general, need no soaking at all. Masoor tadka with rice is on the table in about half an hour.",
+          "cue": "🟠 masoor, no soak",
+          "fact": {
+            "claim": "University of Nebraska–Lincoln Extension: lentils, split peas and black-eyed peas do not need to be soaked.",
+            "src": "unl-beans"
+          },
+          "beats": [
+            "Way one: switch dal.",
+            "Masoor, and lentils in general, need no soaking at all.",
+            "Masoor tadka with rice is on the table in about half an hour."
+          ],
+          "mark": "need no soaking at all"
+        },
+        {
+          "text": "Way two: canned rajma or chana. Properly processed canned kidney beans are fine. Drain and rinse them first.",
+          "cue": "🥫 can, rinsed",
+          "fact": {
+            "claim": "FDA: in canned and properly cooked kidney beans, the low levels of PHA won't affect you.",
+            "src": "fda-toxins"
+          },
+          "beats": [
+            "Way two: canned rajma or chana.",
+            "Properly processed canned kidney beans are fine.",
+            "Drain and rinse them first."
+          ],
+          "mark": "Drain and rinse them first."
+        },
+        {
+          "text": "Rinsing matters. Draining canned beans cut sodium by about 36%; draining plus rinsing, about 41%. Thirty seconds under the tap.",
+          "cue": "🚿 −41% sodium",
+          "fact": {
+            "claim": "Today's Dietitian, reporting University of Tennessee work: draining canned beans reduced sodium by 36%, and draining plus rinsing by 41%.",
+            "src": "td-beans"
+          },
+          "beats": [
+            "Rinsing matters.",
+            "Draining canned beans cut sodium by about 36%; draining plus rinsing, about 41%.",
+            "Thirty seconds under the tap."
+          ],
+          "mark": "Rinsing matters."
+        },
+        {
+          "text": "Way three, for tomorrow: the quick soak. Boil the dry beans 2 to 3 minutes, take off the heat, cover, and leave at least an hour.",
+          "cue": "⏲️ quick soak",
+          "fact": {
+            "claim": "University of Nebraska–Lincoln Extension quick soak: heat to boiling, boil 2–3 minutes, remove from heat, cover and soak for at least 1 hour.",
+            "src": "unl-beans"
+          },
+          "beats": [
+            "Way three, for tomorrow: the quick soak.",
+            "Boil the dry beans 2 to 3 minutes, take off the heat, cover, and leave at least an hour."
+          ],
+          "mark": "the quick soak"
+        }
+      ]
+    },
+    {
+      "title": "Why rajma is the strict one",
+      "steps": [
+        {
+          "text": "Raw or undercooked kidney beans carry a lectin called PHA. Enough of it causes nausea, severe vomiting and diarrhea. Chewy rajma isn't just a texture problem.",
+          "cue": "⚠️ PHA",
+          "fact": {
+            "claim": "FDA: phytohaemagglutinin (PHA) is a lectin found in raw or undercooked beans; at high levels it can cause nausea, severe vomiting and diarrhea.",
+            "src": "fda-toxins"
+          },
+          "beats": [
+            "Raw or undercooked kidney beans carry a lectin called PHA.",
+            "Enough of it causes nausea, severe vomiting and diarrhea.",
+            "Chewy rajma isn't just a texture problem."
+          ],
+          "mark": "a lectin called PHA"
+        },
+        {
+          "text": "FDA's fix: soak at least 5 hours, drain, then boil in fresh water for at least 30 minutes. A hard boil, not a gentle simmer.",
+          "cue": "🔥 5 h + 30 min boil",
+          "fact": {
+            "claim": "FDA: soaking the beans for a minimum of 5 hours and then boiling them in fresh water for at least 30 minutes will remove and destroy this toxin.",
+            "src": "fda-toxins"
+          },
+          "beats": [
+            "FDA's fix: soak at least 5 hours, drain, then boil in fresh water for at least 30 minutes.",
+            "A hard boil, not a gentle simmer."
+          ],
+          "mark": "A hard boil, not a gentle simmer."
+        },
+        {
+          "text": "So never dry rajma straight into a slow cooker. FDA says slow cookers don't get hot enough to destroy the toxin in kidney beans.",
+          "cue": "🚫 no slow cooker",
+          "fact": {
+            "claim": "FDA Bad Bug Book: slow cookers don't get hot enough to destroy the toxin in kidney beans; don't use them to cook these beans or dishes containing them.",
+            "src": "fda-bbb"
+          },
+          "beats": [
+            "So never dry rajma straight into a slow cooker.",
+            "FDA says slow cookers don't get hot enough to destroy the toxin in kidney beans."
+          ],
+          "mark": "never dry rajma"
+        },
+        {
+          "text": "Pressure cooker? Extension cooks say pre-soaking isn't always needed there. Exact unsoaked whistle times vary by cooker, so cook until fully soft, no bite at all.",
+          "cue": "🔔 cook till soft",
+          "fact": {
+            "claim": "UNL Extension, citing North Dakota State Extension: when using a pressure cooker, pre-soaking the beans was not always necessary.",
+            "src": "unl-beans"
+          },
+          "beats": [
+            "Pressure cooker? Extension cooks say pre-soaking isn't always needed there.",
+            "Exact unsoaked whistle times vary by cooker, so cook until fully soft, no bite at all."
+          ],
+          "mark": "cook until fully soft"
+        }
+      ]
+    },
+    {
+      "title": "Make next time easy",
+      "steps": [
+        {
+          "text": "Overnight soak, the easy way: beans in cold water in the fridge, 8 hours or overnight. Set it up while the chai brews.",
+          "cue": "🌙 soak overnight",
+          "fact": {
+            "claim": "University of Nebraska–Lincoln Extension: the overnight soak is the easiest method; refrigerate the beans in cold water for 8 hours or overnight.",
+            "src": "unl-beans"
+          },
+          "beats": [
+            "Overnight soak, the easy way: beans in cold water in the fridge, 8 hours or overnight.",
+            "Set it up while the chai brews."
+          ],
+          "mark": "beans in cold water in the fridge"
+        },
+        {
+          "text": "Better still: cook a big batch of rajma or chole once, freeze it flat in meal-size bags, and forgetting stops mattering.",
+          "cue": "🧊 batch + freeze",
+          "beats": [
+            "Better still: cook a big batch of rajma or chole once, freeze it flat in meal-size bags,",
+            "and forgetting stops mattering."
+          ],
+          "mark": "freeze it flat in meal-size bags"
+        },
+        {
+          "text": "Your if-then card: if the rajma isn't soaked, then it's masoor tonight and the rajma soaks for tomorrow. Keep two cans of chana as the backup-backup.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Your if-then card: if the rajma isn't soaked, then it's masoor tonight and the rajma soaks for tomorrow.",
+            "Keep two cans of chana as the backup-backup."
+          ],
+          "mark": "it's masoor tonight"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Soak or no soak?",
+    "items": [
+      {
+        "claim": "Masoor dal needs soaking overnight.",
+        "verdict": false,
+        "why": "Lentils don't need to be soaked.",
+        "src": "unl-beans"
+      },
+      {
+        "claim": "Dry rajma can go straight into the slow cooker all day.",
+        "verdict": false,
+        "why": "Slow cookers don't get hot enough to destroy the PHA toxin in kidney beans.",
+        "src": "fda-bbb"
+      },
+      {
+        "claim": "Canned rajma is safe to use.",
+        "verdict": true,
+        "why": "Canned and properly cooked kidney beans have PHA levels that won't affect you.",
+        "src": "fda-toxins"
+      },
+      {
+        "claim": "Rinsing canned beans cuts the salt a lot.",
+        "verdict": true,
+        "why": "Draining and rinsing reduced sodium by about 41%.",
+        "src": "td-beans"
+      },
+      {
+        "claim": "A quick soak takes 10 minutes.",
+        "verdict": false,
+        "why": "Boil 2–3 minutes, then cover and soak at least 1 hour.",
+        "src": "unl-beans"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your forgot-to-soak card",
+    "checklist": [
+      "No soak needed: masoor and other lentils",
+      "Canned rajma or chana: drain and rinse",
+      "Quick soak: boil 2–3 minutes, cover, rest at least 1 hour",
+      "Rajma: soak at least 5 hours, then boil hard 30 minutes in fresh water",
+      "Never cook dry rajma in a slow cooker",
+      "Cook rajma until fully soft, no bite",
+      "Freeze a batch of cooked rajma or chole in meal-size bags"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Moong dal",
+      "Canned rajma",
+      "Canned chana",
+      "Dry rajma",
+      "Dry kabuli chana",
+      "Onions",
+      "Tomatoes"
+    ],
+    "calendar": [
+      {
+        "title": "Soak tomorrow's rajma",
+        "time": "21:30",
+        "minutes": 2,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Cold water, into the fridge, 8 hours or overnight."
+      }
+    ],
+    "prompt": "You are my dal and beans coach for an Indian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, follow FDA guidance on kidney beans, and tell me when something needs a doctor.\nI often forget to soak rajma or chana, and dinner is in under an hour.\nGive me a decision card for that moment (which dals need no soak, when to use a can, how to quick-soak), and three 30-minute no-soak dinners.\nNever suggest cooking dry kidney beans in a slow cooker, and remind me that rajma must be cooked until fully soft.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Nausea, severe vomiting or diarrhea after eating undercooked rajma: sip fluids and see a doctor if you can't keep liquids down, see blood, run a fever above 102°F or show signs of dehydration.",
+  "related": [
+    "forgot-to-defrost",
+    "nothing-in-the-fridge",
+    "first-time-cook",
+    "back-on-track"
+  ],
+  "refs": {
+    "unl-beans": {
+      "title": "How to Cook Dry Beans from Scratch",
+      "url": "https://food.unl.edu/article/how-cook-dry-beans-scratch"
+    },
+    "fda-toxins": {
+      "title": "Natural Toxins in Food",
+      "url": "https://www.fda.gov/food/chemical-contaminants-pesticides/natural-toxins-food"
+    },
+    "fda-bbb": {
+      "title": "Bad Bug Book: Foodborne Pathogenic Microorganisms and Natural Toxins, 2nd ed. (FDA, 2012)",
+      "url": "https://www.fda.gov/media/83271/download"
+    },
+    "td-beans": {
+      "title": "Reducing Sodium in Canned Beans: Easier Than 1-2-3",
+      "url": "https://www.todaysdietitian.com/reducing-sodium-in-canned-beans-easier-than-1-2-3/"
+    }
+  }
+}

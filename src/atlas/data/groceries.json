@@ -1,0 +1,1794 @@
+{
+ "channels": [
+  {
+   "id": "instacart",
+   "name": "Instacart",
+   "kind": "delivery-marketplace",
+   "howPricesWork": "Item prices on the app can sit above shelf price, set with the retailer. Then a service fee, a delivery fee (waived for Instacart+ on $10+ orders), an optional tip, and sometimes priority or long-distance fees.",
+   "numbers": [
+    {
+     "label": "Instacart+ membership",
+     "value": "$99/year or $9.99/month; $0 delivery on orders $10+ ($35+ at Costco); service fees still apply",
+     "refs": [
+      "instacart-plus"
+     ]
+    },
+    {
+     "label": "Mandatory service fee",
+     "value": "Up to 15% of the order, per the FTC complaint settled for $60 million in Dec 2025",
+     "refs": [
+      "ftc-instacart-2025"
+     ]
+    },
+    {
+     "label": "Same basket, different shoppers",
+     "value": "Totals varied about 7% on average; single items up to 23% (437 volunteers in Sep 2025 tests; published Dec 2025)",
+     "refs": [
+      "groundwork-2025"
+     ]
+    },
+    {
+     "label": "Pickup",
+     "value": "No service fee on pickup orders",
+     "refs": [
+      "instacart-fees"
+     ]
+    }
+   ],
+   "bestFor": "A big planned order from a store that prices at shelf level on the app, or pickup, which skips the service fee.",
+   "watch": "Compare three item prices to the shelf before trusting the app. Instacart ended price tests on 22 Dec 2025.",
+   "refs": [
+    "instacart-fees",
+    "instacart-plus",
+    "ftc-instacart-2025",
+    "groundwork-2025",
+    "cr-instacart-2025",
+    "nbcla-instacart-2021"
+   ]
+  },
+  {
+   "id": "doordash",
+   "name": "DoorDash (grocery and convenience)",
+   "kind": "restaurant-delivery",
+   "howPricesWork": "Merchants set item prices. DoorDash adds a variable service fee (typically 15% of subtotal where regulated), a per-merchant delivery fee, small-order and long-distance fees, and a tip. DashPass waives delivery above a subtotal minimum.",
+   "numbers": [
+    {
+     "label": "DashPass",
+     "value": "$9.99/month or $96/year; $0 delivery and reduced service fee on eligible orders over the subtotal minimum",
+     "refs": [
+      "doordash-dashpass"
+     ]
+    },
+    {
+     "label": "Service fee",
+     "value": "Variable; typically 15% of subtotal in fee-capped markets",
+     "refs": [
+      "doordash-fees"
+     ]
+    }
+   ],
+   "bestFor": "A few missing items tonight, when the alternative is a takeaway dinner.",
+   "watch": "Small-order fees and percentage service fees make a $15 top-up the most expensive way to buy food.",
+   "refs": [
+    "doordash-dashpass",
+    "doordash-fees"
+   ]
+  },
+  {
+   "id": "uber-eats",
+   "name": "Uber Eats (grocery)",
+   "kind": "restaurant-delivery",
+   "howPricesWork": "Stores control app prices; some match shelf prices, others mark up. Delivery fee $0 to $7.99, service fee about $2.85 to $7.75, priority and bag fees. Uber One waives delivery on eligible grocery orders.",
+   "numbers": [
+    {
+     "label": "Uber One",
+     "value": "$9.99/month or $96/year; $0 delivery on eligible grocery orders; $0 service fee on orders $60+",
+     "refs": [
+      "uber-grocery-cost"
+     ]
+    },
+    {
+     "label": "Standard fees",
+     "value": "Delivery $0-$7.99; service fee typically $2.85-$7.75; priority $1.49-$4.99; bags from $0.10",
+     "refs": [
+      "uber-grocery-cost"
+     ]
+    }
+   ],
+   "bestFor": "Uber One members placing a $60+ order at a store that shows 'in-store pricing'.",
+   "watch": "Look for the in-store pricing label; without it, assume a markup.",
+   "refs": [
+    "uber-grocery-cost"
+   ]
+  },
+  {
+   "id": "amazon-fresh",
+   "name": "Amazon Fresh (delivery and stores)",
+   "kind": "retailer-delivery",
+   "howPricesWork": "Amazon sells its own groceries, so there is no third-party markup. Prime members pay a delivery fee that falls as the basket grows; pickup is free for Prime members.",
+   "numbers": [
+    {
+     "label": "Prime delivery fee tiers (from Oct 2023)",
+     "value": "$9.95 under $50; $6.95 for $50-$100; free over $100",
+     "refs": [
+      "gd-amazon-fresh-2023"
+     ]
+    },
+    {
+     "label": "Amazon Fresh stores, Washington DC area",
+     "value": "About 15% below the all-store average on a 150-item list",
+     "refs": [
+      "checkbook-dc-2025"
+     ]
+    }
+   ],
+   "bestFor": "Prime households that can batch one $100+ order a week.",
+   "watch": "Fee tiers change; check the current tiers at checkout before assuming free delivery.",
+   "refs": [
+    "gd-amazon-fresh-2023",
+    "checkbook-dc-2025"
+   ]
+  },
+  {
+   "id": "whole-foods",
+   "name": "Whole Foods Market (store and delivery)",
+   "kind": "retailer-delivery",
+   "howPricesWork": "Shelf prices run above area averages; Prime members get an extra 10% off sale items. Delivery is a flat fee per order, or a monthly grocery subscription with a $25 minimum.",
+   "numbers": [
+    {
+     "label": "Price level, Boston area",
+     "value": "17% above the all-store average (150-item list, Nov 2025)",
+     "refs": [
+      "checkbook-boston-2025"
+     ]
+    },
+    {
+     "label": "Price level, Washington DC area",
+     "value": "About 14% above average",
+     "refs": [
+      "checkbook-dc-2025"
+     ]
+    },
+    {
+     "label": "Delivery",
+     "value": "$9.95 per order (since Oct 2021), or $9.99/month or $99.99/year subscription for $25+ orders",
+     "refs": [
+      "gd-wfm-fee-2021",
+      "wfm-amazon"
+     ]
+    },
+    {
+     "label": "Prime in-store",
+     "value": "Extra 10% off storewide sales",
+     "refs": [
+      "wfm-amazon"
+     ]
+    }
+   ],
+   "bestFor": "Specific items you trust there (bulk bins, fish counter), bought on sale with Prime.",
+   "watch": "A whole weekly shop here costs roughly a sixth more than the area average.",
+   "refs": [
+    "checkbook-boston-2025",
+    "checkbook-dc-2025",
+    "gd-wfm-fee-2021",
+    "wfm-amazon"
+   ]
+  },
+  {
+   "id": "walmart",
+   "name": "Walmart (store, pickup, Walmart+)",
+   "kind": "retailer-delivery",
+   "howPricesWork": "Low shelf prices; supercenters sell identical items below traditional supermarkets. Walmart+ covers delivery on $35+ orders; below that a $6.99 minimum-order fee applies.",
+   "numbers": [
+    {
+     "label": "Walmart+",
+     "value": "$98/year or $12.95/month; free delivery on $35+; $6.99 fee below $35",
+     "refs": [
+      "nbc-walmart-plus-2026"
+     ]
+    },
+    {
+     "label": "Price level",
+     "value": "10% below average (Boston); 13% below (Washington DC)",
+     "refs": [
+      "checkbook-boston-2025",
+      "checkbook-dc-2025"
+     ]
+    },
+    {
+     "label": "Discount formats vs supermarkets",
+     "value": "Identical items 7.5% cheaper on average (range 3-28%), 2004-06 scanner data",
+     "refs": [
+      "ers-err105-2010"
+     ]
+    }
+   ],
+   "bestFor": "Suburban and rural households building a weekly base at low shelf prices.",
+   "watch": "The monthly plan costs about $155 a year; the annual plan is the cheaper way in.",
+   "refs": [
+    "nbc-walmart-plus-2026",
+    "checkbook-boston-2025",
+    "checkbook-dc-2025",
+    "ers-err105-2010"
+   ]
+  },
+  {
+   "id": "costco",
+   "name": "Costco (warehouse and Same-Day)",
+   "kind": "warehouse",
+   "howPricesWork": "Annual membership buys access to bulk packs. Same-Day delivery through Instacart marks items above warehouse price to pay for delivery, and needs a $35 minimum.",
+   "numbers": [
+    {
+     "label": "Membership",
+     "value": "$65/year Gold Star; $130/year Executive with a 2% annual reward",
+     "refs": [
+      "costco-membership"
+     ]
+    },
+    {
+     "label": "Same-Day markup",
+     "value": "Costco says items are 'marked up higher than your local warehouse'",
+     "refs": [
+      "costco-sameday"
+     ]
+    },
+    {
+     "label": "Fresh basket delivered vs warehouse",
+     "value": "31% more overall (items 24-46% higher), Consumer Reports, 2018",
+     "refs": [
+      "cr-costco-2018"
+     ]
+    }
+   ],
+   "bestFor": "Freezer and pantry staples you use fast: frozen vegetables, rice, oats, eggs, nuts, olive oil.",
+   "watch": "Bulk only saves money if you finish it. Delivered Costco loses most of the price edge.",
+   "refs": [
+    "costco-membership",
+    "costco-sameday",
+    "cr-costco-2018"
+   ]
+  },
+  {
+   "id": "aldi",
+   "name": "ALDI",
+   "kind": "in-store",
+   "howPricesWork": "Small stores, few items, mostly its own brands, low overhead. The cheapest measured chain in both Checkbook surveys. The weekly specials change on Wednesdays.",
+   "numbers": [
+    {
+     "label": "Price level, Boston area",
+     "value": "28% below the all-store average",
+     "refs": [
+      "checkbook-boston-2025"
+     ]
+    },
+    {
+     "label": "Price level, Washington DC area",
+     "value": "36% below the all-store average",
+     "refs": [
+      "checkbook-dc-2025"
+     ]
+    },
+    {
+     "label": "Weekly cycle",
+     "value": "Wednesday to Tuesday (e.g. 23-29 Sep 2026)",
+     "refs": [
+      "aldi-finds"
+     ]
+    }
+   ],
+   "bestFor": "The weekly base: produce, eggs, dairy, canned beans, frozen vegetables, oats.",
+   "watch": "Limited range; you will still need a second store for spices, pulses and specialty items.",
+   "refs": [
+    "checkbook-boston-2025",
+    "checkbook-dc-2025",
+    "aldi-finds"
+   ]
+  },
+  {
+   "id": "stop-and-shop",
+   "name": "Stop & Shop and other conventional supermarkets",
+   "kind": "in-store",
+   "howPricesWork": "Full-range supermarkets price near the area average and move volume through the weekly circular, loyalty-card prices and digital coupons loaded to the card.",
+   "numbers": [
+    {
+     "label": "Price level, Boston area",
+     "value": "Wegmans about 3% below Stop & Shop and level with Shaw's; Market Basket 15% below average",
+     "refs": [
+      "checkbook-boston-2025"
+     ]
+    },
+    {
+     "label": "Weekly cycle",
+     "value": "Circular runs Friday to Thursday (e.g. 25 Sep-1 Oct 2026)",
+     "refs": [
+      "stopshop-circular"
+     ]
+    },
+    {
+     "label": "Giant, Harris Teeter, Safeway (DC)",
+     "value": "Similar to each other; about 25% above Walmart",
+     "refs": [
+      "checkbook-dc-2025"
+     ]
+    }
+   ],
+   "bestFor": "One-stop shopping, when you build the week around the front page of the circular.",
+   "watch": "Paying list price on everything; the regular shelf price is the one to avoid.",
+   "refs": [
+    "checkbook-boston-2025",
+    "stopshop-circular",
+    "checkbook-dc-2025"
+   ]
+  },
+  {
+   "id": "indian-grocery",
+   "name": "Indian and other ethnic grocers",
+   "kind": "ethnic-grocery",
+   "howPricesWork": "Large packs of spices, pulses, rice and flour move fast; produce often comes through separate wholesalers. Standard branded items can cost more than at a supermarket.",
+   "numbers": [
+    {
+     "label": "Latino tiendas vs supermarkets, San Diego",
+     "value": "A week of recommended produce cost $3.00 less; skim milk cost more ($3.29 vs $2.69)",
+     "refs": [
+      "emond-2012"
+     ]
+    },
+    {
+     "label": "Large ethnic stores, Durham NC",
+     "value": "Highest median healthy-food affordability score of all store types audited",
+     "refs": [
+      "xie-2025"
+     ]
+    },
+    {
+     "label": "Patel Brothers",
+     "value": "About 52 stores in 20 states; its Swad house brand covers pulses, spices, ghee and oils",
+     "refs": [
+      "patel-wiki"
+     ]
+    }
+   ],
+   "bestFor": "Spices, dals, basmati and atta, ghee, curry leaves, green chillies, paneer, and produce you cannot find elsewhere.",
+   "watch": "No published price survey of Indian grocers exists; compare unit prices yourself.",
+   "refs": [
+    "emond-2012",
+    "xie-2025",
+    "patel-wiki"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "delivered-basket-cost",
+   "title": "What does a delivered basket really cost?",
+   "skim": "Delivery adds three layers: item markups, fees and tips. Together they have added a third or more to measured baskets. Pickup and store-priced apps remove most of it.",
+   "body": "Start with the shelf. Some stores list items on delivery apps at their shelf price; others add a markup to pay for the shopper. Then comes a service fee, which the FTC said added as much as 15% on Instacart, a delivery fee unless you pay for a membership, and a tip for the person doing the work. A Los Angeles TV test found 15-17% item markups at one supermarket on Instacart and 35% more in total once fees and tip were added. Consumer Reports found a delivered Costco fresh basket cost 31% more than the same food in the warehouse. The same app may even show different shoppers different prices: a December 2025 test found basket totals varied about 7% for identical items.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "Service fee ceiling alleged by the FTC",
+     "value": "Up to 15% of the order",
+     "refs": [
+      "ftc-instacart-2025"
+     ]
+    },
+    {
+     "label": "Supermarket order on Instacart, LA 2021",
+     "value": "Items 15-17% above shelf; 35% more in total with fees and tip",
+     "refs": [
+      "nbcla-instacart-2021"
+     ]
+    },
+    {
+     "label": "Costco fresh basket delivered",
+     "value": "31% more than in the warehouse (2018)",
+     "refs": [
+      "cr-costco-2018"
+     ]
+    },
+    {
+     "label": "Same basket, different shoppers",
+     "value": "Average 7% spread; one item 23% (Dec 2025)",
+     "refs": [
+      "groundwork-2025"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Pick up instead of delivery when you can; Instacart charges no service fee on pickup.",
+     "why": "Pickup keeps the markup question but removes the service fee and the tip; some retailers charge a pickup fee in place of a delivery fee.",
+     "evidence": "strong",
+     "refs": [
+      "instacart-fees"
+     ]
+    },
+    {
+     "rule": "Before a big app order, check three staple prices against the store's own site.",
+     "why": "Stores set app prices themselves, and some price above the shelf.",
+     "evidence": "moderate",
+     "refs": [
+      "uber-grocery-cost",
+      "nbcla-instacart-2021"
+     ]
+    },
+    {
+     "rule": "Tip generously when you do use delivery; the fee is not the tip.",
+     "why": "Instacart states the service fee does not go to the shopper.",
+     "evidence": "strong",
+     "refs": [
+      "instacart-fees"
+     ]
+    }
+   ],
+   "tryThis": "For two weeks, put the same planned list in your delivery app and in the store's own site. Write down both totals, fees included, and how much time the trip took. Then decide with your own numbers.",
+   "refs": [
+    "ftc-instacart-2025",
+    "nbcla-instacart-2021",
+    "cr-costco-2018",
+    "groundwork-2025",
+    "instacart-fees",
+    "uber-grocery-cost"
+   ]
+  },
+  {
+   "id": "value-of-your-time",
+   "title": "Is delivery worth it once you count your time?",
+   "skim": "A grocery trip takes about 45 minutes of shopping plus travel. Delivery can be worth its cost for people short on time, but online baskets are bigger and hold fewer fresh vegetables.",
+   "body": "Americans who shop for groceries on a given day spend about 46 minutes doing it, before travel. Put a price on that hour and delivery can pay for itself: if a delivered order costs $25 more than the same shop in person and the trip takes an hour door to door, delivery wins whenever your spare hour is worth more than $25 to you. Two studies temper that. Maine households spent 44% more per online (curbside pickup) transaction and bought more items each time, though less on candy and desserts. Across two million trips, Instacart baskets carried 5-7% fewer impulse snacks but 13% fewer fresh vegetables, and repeated the same items twice as often. Delivery trades a little variety for time.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "Time grocery shopping, on days people shop",
+     "value": "0.76 hours (about 46 minutes), excluding travel; 13.9% of people shop on an average day (2024)",
+     "refs": [
+      "atus-2024"
+     ]
+    },
+    {
+     "label": "Online vs in-store spend per transaction",
+     "value": "$113.58 vs $78.88 (44% more); fewer candy and dessert purchases",
+     "refs": [
+      "zatz-2021"
+     ]
+    },
+    {
+     "label": "Instacart vs in-store baskets",
+     "value": "5-7% fewer impulse purchases; 13% fewer fresh vegetables",
+     "refs": [
+      "chintala-2024"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Price your hour honestly, then compare it with the delivery premium on your usual list.",
+     "why": "The trade depends on your wage, your commute and whether shopping is a chore or a pleasure; averages cannot decide it for you.",
+     "evidence": "weak",
+     "refs": [
+      "atus-2024"
+     ]
+    },
+    {
+     "rule": "If you order online, add vegetables to the saved list on purpose.",
+     "why": "Online baskets carried 13% fewer fresh vegetables and repeat the same items more often.",
+     "evidence": "moderate",
+     "refs": [
+      "chintala-2024"
+     ]
+    }
+   ],
+   "tryThis": "Alternate one in-store week and one pickup or delivery week for a month. Rate each week 1-5 for stress, how many vegetables you ate, and money spent. Keep whichever pattern scored better for you.",
+   "refs": [
+    "atus-2024",
+    "zatz-2021",
+    "chintala-2024"
+   ]
+  },
+  {
+   "id": "urban-suburban-rural",
+   "title": "City, suburb or countryside: which channel fits?",
+   "skim": "Cities have every option and delivery reaches almost everyone. Suburbs favour one big car trip to a discount store. Rural households often have no delivery at all and fewer large stores nearby.",
+   "body": "Location changes the arithmetic more than any coupon. In eight states, 93% of urban food-desert census tracts were fully covered by online grocery delivery; none of 59 rural food-desert tracts were. In North Carolina, healthy online grocery options were 68% more common in urban tracts. Nationally, households travel past closer stores to reach the one they prefer: 3.8 miles on average to the usual store against 2.1 miles to the nearest. Households 10 or more miles from a supermarket buy more at small grocery, dollar and convenience stores, and in one ERS comparison convenience stores charged more than grocery stores: milk 5%, bread 10% and cereal 25% more. Rural shoppers also buy more of their packaged food at mass merchandisers and dollar stores.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "Food-desert tracts fully covered by delivery",
+     "value": "Urban 93.0%; rural 0% (8 states)",
+     "refs": [
+      "brandt-2019"
+     ]
+    },
+    {
+     "label": "Distance to usual store vs nearest large store",
+     "value": "3.8 vs 2.1 miles (FoodAPS)",
+     "refs": [
+      "ers-eib180-2017"
+     ]
+    },
+    {
+     "label": "Convenience store vs grocery store prices",
+     "value": "Milk +5%, bread +10%, cereal +25%",
+     "refs": [
+      "ers-fooddeserts-2010"
+     ]
+    },
+    {
+     "label": "Healthy online grocery availability",
+     "value": "68% higher in urban NC census tracts (PRR 1.68)",
+     "refs": [
+      "mcguirt-2022"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Urban: use store-priced pickup or delivery and walk to a discount grocer for produce.",
+     "why": "Delivery coverage is near universal in cities, and the cheapest chains undercut averages by 15-36%.",
+     "evidence": "moderate",
+     "refs": [
+      "brandt-2019",
+      "checkbook-dc-2025"
+     ]
+    },
+    {
+     "rule": "Suburban: one planned trip a week to a discount store, a monthly warehouse run.",
+     "why": "Driving is already sunk; a supercenter or ALDI cuts the shelf price most.",
+     "evidence": "moderate",
+     "refs": [
+      "ers-err105-2010",
+      "checkbook-boston-2025"
+     ]
+    },
+    {
+     "rule": "Rural: stock the freezer and pantry so the small store is not the main store.",
+     "why": "Small stores charge more for staples, and delivery often does not reach rural tracts.",
+     "evidence": "moderate",
+     "refs": [
+      "ers-fooddeserts-2010",
+      "brandt-2019"
+     ]
+    }
+   ],
+   "refs": [
+    "brandt-2019",
+    "ers-eib180-2017",
+    "ers-fooddeserts-2010",
+    "mcguirt-2022",
+    "lacko-2020",
+    "checkbook-dc-2025",
+    "ers-err105-2010",
+    "checkbook-boston-2025"
+   ]
+  },
+  {
+   "id": "store-type-baskets",
+   "title": "How far apart are store prices, measured?",
+   "skim": "For the same list, the cheapest chain can cost a third less than the priciest. ALDI was cheapest in both 2025 Checkbook surveys; Whole Foods sat 14-17% above average.",
+   "body": "Consumers' Checkbook sends shoppers into stores with a 150-item list and prices the same basket everywhere. In Boston (Nov 2025), ALDI came in 28% below the all-store average, Price Rite 17%, Market Basket 15%, Walmart 10%, and Whole Foods 17% above. In the Washington area ALDI was 36% below average, Lidl 21%, Amazon Fresh about 15%, Walmart 13%, Whole Foods 14% above. Federal economists found the same pattern with scanner data: identical items cost 7.5% less on average at supercenters and other discount formats. Checkbook's own arithmetic: a family spending $300 a week saves $2,652 a year from a 17% gap.",
+   "evidence": "strong",
+   "numbers": [
+    {
+     "label": "Boston area, vs all-store average",
+     "value": "ALDI -28%, Price Rite -17%, Market Basket -15%, Walmart -10%, Whole Foods +17%",
+     "refs": [
+      "checkbook-boston-2025"
+     ]
+    },
+    {
+     "label": "Washington DC area, vs average",
+     "value": "ALDI -36%, Lidl -21%, Amazon Fresh about -15%, Walmart -13%, Whole Foods about +14%",
+     "refs": [
+      "checkbook-dc-2025"
+     ]
+    },
+    {
+     "label": "Identical UPCs, discount formats vs supermarkets",
+     "value": "7.5% lower on average (range 3-28%)",
+     "refs": [
+      "ers-err105-2010"
+     ]
+    },
+    {
+     "label": "What a 17% gap is worth",
+     "value": "$2,652 a year at $300 a week",
+     "refs": [
+      "checkbook-boston-2025"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Choose the base store by measured price, then add one specialty stop.",
+     "why": "The gap between chains dwarfs what coupons save on a typical list.",
+     "evidence": "strong",
+     "refs": [
+      "checkbook-boston-2025",
+      "checkbook-dc-2025"
+     ]
+    }
+   ],
+   "refs": [
+    "checkbook-boston-2025",
+    "checkbook-dc-2025",
+    "ers-err105-2010"
+   ]
+  },
+  {
+   "id": "weekly-ads-coupons",
+   "title": "When do weekly ads change, and when to scan?",
+   "skim": "Kroger and ALDI restart their sales on Wednesday; Stop & Shop starts on Friday; check your own store's day. Check the new ad the evening it posts, plan meals around the front page, and load digital coupons before you go.",
+   "body": "Weekly circulars are a calendar. Kroger's new ad goes live at midnight Eastern on Wednesday in most regions. ALDI's specials run Wednesday to Tuesday. Stop & Shop's circular runs Friday to Thursday. Whole Foods gives Prime members an extra 10% off items already on sale. Coupons have moved to phones: more than half of the 871 million coupons redeemed in 2024 were digital, loaded to a loyalty card, and paper inserts made up 3%. Only about 1.3% of coupons issued get used, so treat them as a bonus on things you already buy, not a reason to buy. A detour for a coupon costs time and fuel.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "Kroger new weekly ad",
+     "value": "Midnight ET Wednesday (Thursday in parts of IN, IL, MO)",
+     "refs": [
+      "kroger-weekly"
+     ]
+    },
+    {
+     "label": "ALDI weekly cycle",
+     "value": "Wednesday to Tuesday",
+     "refs": [
+      "aldi-finds"
+     ]
+    },
+    {
+     "label": "Stop & Shop circular",
+     "value": "Friday to Thursday",
+     "refs": [
+      "stopshop-circular"
+     ]
+    },
+    {
+     "label": "Coupons redeemed",
+     "value": "0.87 billion in 2024; 0.81 billion in 2025",
+     "refs": [
+      "inmar-2026"
+     ]
+    },
+    {
+     "label": "Digital share and redemption rate, 2024",
+     "value": "Over half digital; 1.3% of coupons issued were redeemed",
+     "refs": [
+      "inmar-2025"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Read the new ad the night it posts; write meals around the front-page produce and protein.",
+     "why": "Front-page items are the deepest cuts, and planning meals around them beats clipping small coupons.",
+     "evidence": "weak",
+     "refs": [
+      "kroger-weekly"
+     ]
+    },
+    {
+     "rule": "Load digital coupons in the store app before leaving home.",
+     "why": "Most redeemed coupons are now digital and attach to the loyalty card at checkout.",
+     "evidence": "moderate",
+     "refs": [
+      "inmar-2025"
+     ]
+    },
+    {
+     "rule": "Skip any coupon that needs an extra trip or an item you would not buy.",
+     "why": "Redemption rates are low and savings per coupon are small next to fuel, time and impulse buys.",
+     "evidence": "weak",
+     "refs": [
+      "inmar-2025"
+     ]
+    }
+   ],
+   "tryThis": "For two weeks, open your main store's ad the evening it changes and pick two dinners from its front page. Note what you spent against a normal week.",
+   "refs": [
+    "kroger-weekly",
+    "aldi-finds",
+    "stopshop-circular",
+    "wfm-amazon",
+    "inmar-2026",
+    "inmar-2025"
+   ]
+  },
+  {
+   "id": "store-brands",
+   "title": "Are store brands worth it?",
+   "skim": "Store brands usually cost 25-30% less. Chefs buy them more often than other shoppers for staples like salt and sugar, which suggests that for simple staples the brand premium buys little.",
+   "body": "Private-label groceries typically sell 25-30% below name brands and now make up about 24% of US grocery purchases. For simple, standardised foods the product inside is often the same kind of thing: about two-thirds of eggs and frozen vegetables sold are store brand. A telling test comes from economists who watched informed shoppers. Professional chefs put 12 percentage points less of their pantry-staple spending into national brands than similar non-chefs. Households on tight budgets already use this lever: federal scanner-data research found they paid 4.8% less for the same food categories, partly through store brands, sales and bigger packs.",
+   "evidence": "strong",
+   "numbers": [
+    {
+     "label": "Store brand price gap",
+     "value": "Typically 25-30% below name brands",
+     "refs": [
+      "cr-storebrands-2026"
+     ]
+    },
+    {
+     "label": "Store brand share of US grocery purchases",
+     "value": "24% (March 2026), up from 17.7% in 2021",
+     "refs": [
+      "cr-storebrands-2026"
+     ]
+    },
+    {
+     "label": "Chefs vs non-chefs",
+     "value": "12 percentage points less spending on national brands for staples",
+     "refs": [
+      "bronnenberg-2014"
+     ]
+    },
+    {
+     "label": "Low-income households",
+     "value": "Paid 4.8% less in four food categories by economising",
+     "refs": [
+      "ers-economize-2006"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Buy store brand for single-ingredient staples: oats, rice, beans, frozen vegetables, flour, sugar, oils, milk.",
+     "why": "Informed buyers choose store brands for staples, and the price gap is 25-30%.",
+     "evidence": "strong",
+     "refs": [
+      "bronnenberg-2014",
+      "cr-storebrands-2026"
+     ]
+    },
+    {
+     "rule": "Keep a name brand only where you taste the difference.",
+     "why": "Economists found misinformation explains only a small share of food brand premiums, so taste can fairly decide.",
+     "evidence": "moderate",
+     "refs": [
+      "bronnenberg-2014"
+     ]
+    }
+   ],
+   "tryThis": "Swap three pantry staples to store brand for two weeks. Rate taste 1-5 each time you use them. Keep the swaps you rated 4 or 5.",
+   "refs": [
+    "cr-storebrands-2026",
+    "bronnenberg-2014",
+    "ers-economize-2006"
+   ]
+  },
+  {
+   "id": "warehouse-clubs",
+   "title": "Does a warehouse club pay for itself?",
+   "skim": "Only if you finish what you buy. The $65 fee needs real savings on things you already eat, and same-day delivery gives back much of the warehouse price edge.",
+   "body": "A Costco Gold Star membership costs $65 a year; Executive costs $130 and returns 2% of qualifying spend. That fee is the first thing your savings must cover. The foods that suit bulk are the ones that keep: frozen vegetables and fruit, rice, oats, dried pulses, nuts in the freezer, olive oil, eggs for a family. Fresh produce in family packs saves money only if none of it is thrown out. Delivery changes the picture: Costco says Same-Day prices are marked up above the warehouse, and Consumer Reports measured a delivered fresh basket at 31% more.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "Membership",
+     "value": "$65 Gold Star; $130 Executive with 2% reward",
+     "refs": [
+      "costco-membership"
+     ]
+    },
+    {
+     "label": "Same-Day delivered fresh basket",
+     "value": "31% more than in the warehouse",
+     "refs": [
+      "cr-costco-2018"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Join only if your yearly staple savings clearly beat $65; track one month of receipts first.",
+     "why": "The fee is fixed; savings depend on what you actually buy and finish.",
+     "evidence": "weak",
+     "refs": [
+      "costco-membership"
+     ]
+    },
+    {
+     "rule": "Buy bulk in forms that keep: frozen, dried, canned, or freezable.",
+     "why": "Waste erases the unit-price advantage of large packs.",
+     "evidence": "weak",
+     "refs": [
+      "ers-economize-2006"
+     ]
+    }
+   ],
+   "refs": [
+    "costco-membership",
+    "cr-costco-2018",
+    "costco-sameday",
+    "ers-economize-2006"
+   ]
+  },
+  {
+   "id": "pickup-middle-path",
+   "title": "Is pickup the middle path?",
+   "skim": "Usually yes. Pickup keeps store prices, drops most fees, and still saves the time spent walking aisles.",
+   "body": "Curbside pickup sits between the two worlds. Instacart charges no service fee on pickup orders. Amazon has offered free pickup to Prime members on all Amazon Fresh orders and on Whole Foods orders of $35 or more. You still drive, but the 46 minutes in the aisles shrink to a few at the curb, and research on online baskets suggests fewer impulse snacks come home. The same research warns that online lists drift toward repetition, so review the saved list each week.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "Instacart pickup",
+     "value": "No service fee",
+     "refs": [
+      "instacart-fees"
+     ]
+    },
+    {
+     "label": "Amazon Fresh and Whole Foods pickup",
+     "value": "Free for Prime members: all Amazon Fresh orders; Whole Foods orders of $35+ (2023)",
+     "refs": [
+      "gd-amazon-fresh-2023"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Use pickup for the heavy, predictable part of the list; walk the store for produce when you can.",
+     "why": "Pickup saves fees and time on staples; choosing your own produce keeps variety up.",
+     "evidence": "weak",
+     "refs": [
+      "chintala-2024",
+      "instacart-fees"
+     ]
+    }
+   ],
+   "refs": [
+    "instacart-fees",
+    "gd-amazon-fresh-2023",
+    "chintala-2024",
+    "atus-2024"
+   ]
+  },
+  {
+   "id": "ethnic-grocers",
+   "title": "Indian and other ethnic grocers: what to buy there",
+   "skim": "Buy spices, pulses, rice, atta, ghee and South Asian produce at an Indian grocer; buy milk and branded packaged goods elsewhere. The best evidence covers Latino tiendas; Indian grocers are unmeasured.",
+   "body": "The one careful price audit we found compared Latino tiendas and supermarkets in San Diego: produce cost less per pound in most tiendas, and a week of recommended fruit and vegetables was $3 cheaper, but skim milk cost more and lean beef was hard to find. A 2025 Durham study found large ethnic stores scored highest on healthy-food affordability. No published survey prices Indian grocers against supermarkets, so we cannot give you a percentage. What we can say is where they are strong: large packs of whole and ground spices, a dozen dals, basmati and atta by the 10-pound bag, curry leaves and green chillies. Patel Brothers, the largest chain, has about 52 stores in 20 states and its own Swad brand.",
+   "evidence": "weak",
+   "numbers": [
+    {
+     "label": "Tiendas vs supermarkets, weekly recommended produce",
+     "value": "$3.00 cheaper; skim milk $3.29 vs $2.69",
+     "refs": [
+      "emond-2012"
+     ]
+    },
+    {
+     "label": "Dried lentils, US retail average",
+     "value": "$1.96/lb (2023)",
+     "refs": [
+      "ers-fv-2023"
+     ]
+    },
+    {
+     "label": "Dried kidney beans, US average",
+     "value": "$2.00/lb (2023)",
+     "refs": [
+      "ers-fv-2023"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Compare price per pound, not per pack, for dal, rice and spices at both stores.",
+     "why": "Pack sizes differ so much that sticker prices mislead; unit price is the only fair comparison.",
+     "evidence": "moderate",
+     "refs": [
+      "ers-fv-2023"
+     ]
+    },
+    {
+     "rule": "Buy whole spices in large packs, and keep them sealed and dark.",
+     "why": "Large packs are where ethnic grocers are strongest; whole spices hold flavour longer than ground.",
+     "evidence": "weak",
+     "refs": [
+      "patel-wiki"
+     ]
+    },
+    {
+     "rule": "Buy milk, eggs and lean meat at the discount supermarket.",
+     "why": "In the tienda audit, milk cost more and lean beef was rarely stocked.",
+     "evidence": "moderate",
+     "refs": [
+      "emond-2012"
+     ]
+    }
+   ],
+   "tryThis": "Price five things you buy every month (a dal, rice, cumin, turmeric, ghee) per pound at your Indian grocer and your supermarket. Write both down once; that list decides where each item lives.",
+   "refs": [
+    "emond-2012",
+    "xie-2025",
+    "patel-wiki",
+    "ers-fv-2023"
+   ]
+  },
+  {
+   "id": "fees-and-fairness",
+   "title": "Hidden fees and personalised prices: what changed",
+   "skim": "Regulators are moving. The FTC settled with Instacart for $60 million in 2025 and in 2026 asked whether all delivery apps should show total prices up front.",
+   "body": "In December 2025 the FTC settled claims that Instacart advertised free delivery while charging a mandatory service fee of up to 15%; Instacart agreed to refund $60 million. Days later, after a volunteer study showed different shoppers different prices for the same items, Instacart said it would stop letting retailers run price tests on its platform. In April 2026 the FTC opened public comment on a possible rule for all food and grocery delivery apps, covering total-price disclosure, price differences between app and store, and personalised pricing. Until rules settle, the total at checkout is the only price that matters.",
+   "evidence": "strong",
+   "numbers": [
+    {
+     "label": "Instacart FTC refunds",
+     "value": "$60 million (18 Dec 2025)",
+     "refs": [
+      "ftc-instacart-2025"
+     ]
+    },
+    {
+     "label": "Grubhub FTC settlement",
+     "value": "$25 million (Dec 2024)",
+     "refs": [
+      "ftc-delivery-rule-2026"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Judge an app by the checkout total, never by the 'free delivery' banner.",
+     "why": "Mandatory service fees, not delivery fees, were the hidden cost the FTC challenged.",
+     "evidence": "strong",
+     "refs": [
+      "ftc-instacart-2025"
+     ]
+    }
+   ],
+   "refs": [
+    "ftc-instacart-2025",
+    "cr-instacart-2025",
+    "groundwork-2025",
+    "ftc-delivery-rule-2026"
+   ]
+  }
+ ],
+ "prices": [
+  {
+   "food": "usda:169997",
+   "label": "Cilantro (coriander leaves), fresh",
+   "pricePer100g": 0.247,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75109550, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "ifct:G009",
+   "label": "Coriander leaves (US price)",
+   "pricePer100g": 0.247,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75109550, per 100 g edible portion, nominal 2017-18 dollars; Priced as US cilantro"
+  },
+  {
+   "food": "usda:170005",
+   "label": "Scallions (spring onions)",
+   "pricePer100g": 0.604,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75117010, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:169230",
+   "label": "Garlic, fresh",
+   "pricePer100g": 0.968,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75111500, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "ifct:G011",
+   "label": "Garlic (US price)",
+   "pricePer100g": 0.968,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75111500, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:170497",
+   "label": "Green chilli (hot pepper), fresh",
+   "pricePer100g": 0.502,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75121000, per 100 g edible portion, nominal 2017-18 dollars; Includes jalapeno"
+  },
+  {
+   "food": "ifct:G008",
+   "label": "Green chillies (US price)",
+   "pricePer100g": 0.502,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75121000, per 100 g edible portion, nominal 2017-18 dollars; Priced as US hot chili pepper, includes jalapeno"
+  },
+  {
+   "food": "ifct:D031",
+   "label": "Brinjal / eggplant (US price)",
+   "pricePer100g": 0.487,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75111200, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:170390",
+   "label": "Bok choy (Chinese cabbage)",
+   "pricePer100g": 0.427,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75104000, per 100 g edible portion, nominal 2017-18 dollars; Includes napa cabbage"
+  },
+  {
+   "food": "usda:169385",
+   "label": "Fennel bulb",
+   "pricePer100g": 0.723,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75109010, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:170416",
+   "label": "Parsley, fresh",
+   "pricePer100g": 1.11,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75119000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:169957",
+   "label": "Bean sprouts (mung or soy)",
+   "pricePer100g": 0.775,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75101000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:169130",
+   "label": "Plantain, ripe",
+   "pricePer100g": 0.212,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 71905000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:167747",
+   "label": "Lemon juice",
+   "pricePer100g": 0.383,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 61204000, per 100 g edible portion, nominal 2017-18 dollars; 100% juice, form not specified"
+  },
+  {
+   "food": "ifct:E033",
+   "label": "Lemon juice (US price)",
+   "pricePer100g": 0.383,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 61204000, per 100 g edible portion, nominal 2017-18 dollars; 100% juice, form not specified"
+  },
+  {
+   "food": "usda:168156",
+   "label": "Lime juice",
+   "pricePer100g": 0.614,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 61207000, per 100 g edible portion, nominal 2017-18 dollars; 100% juice, form not specified"
+  },
+  {
+   "food": "usda:170392",
+   "label": "Kimchi",
+   "pricePer100g": 1.307,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 75502520, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:171413",
+   "label": "Olive oil",
+   "pricePer100g": 1.037,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 82104000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:171412",
+   "label": "Coconut oil",
+   "pricePer100g": 1.268,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 82101500, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:171016",
+   "label": "Sesame oil",
+   "pricePer100g": 2.252,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 82107000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:173412",
+   "label": "Ghee (clarified butter)",
+   "pricePer100g": 3.191,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 81204000, per 100 g edible portion, nominal 2017-18 dollars; FDC 'butter oil, anhydrous' priced as ghee"
+  },
+  {
+   "food": "usda:170150",
+   "label": "Sesame seeds",
+   "pricePer100g": 4.405,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 43103000, per 100 g edible portion, nominal 2017-18 dollars; Small-jar supermarket prices dominate"
+  },
+  {
+   "food": "usda:170554",
+   "label": "Chia seeds",
+   "pricePer100g": 1.251,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 43108010, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:169414",
+   "label": "Flax seeds",
+   "pricePer100g": 0.861,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 43104000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:170567",
+   "label": "Almonds, raw",
+   "pricePer100g": 1.93,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 42101000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "ifct:H001",
+   "label": "Almonds (US price)",
+   "pricePer100g": 1.93,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 42101000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:170187",
+   "label": "Walnuts",
+   "pricePer100g": 1.741,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 42116000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:170591",
+   "label": "Pine nuts",
+   "pricePer100g": 6.669,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 42113000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "ifct:H012",
+   "label": "Groundnuts / peanuts, raw (US price)",
+   "pricePer100g": 0.466,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 42111040, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:172470",
+   "label": "Peanut butter",
+   "pricePer100g": 0.514,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 42202000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:169640",
+   "label": "Honey",
+   "pricePer100g": 1.032,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 91302010, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:172684",
+   "label": "Rye bread",
+   "pricePer100g": 0.674,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 51401010, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:172475",
+   "label": "Tofu",
+   "pricePer100g": 0.599,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 41420010, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:174277",
+   "label": "Soy sauce",
+   "pricePer100g": 0.586,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 41420300, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:175215",
+   "label": "Soy milk",
+   "pricePer100g": 0.169,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 11320000, per 100 g edible portion, nominal 2017-18 dollars; All soy milks, not only unsweetened fortified"
+  },
+  {
+   "food": "usda:175167",
+   "label": "Salmon, raw",
+   "pricePer100g": 1.968,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 26137100, per 100 g edible portion, nominal 2017-18 dollars; All raw salmon, farmed and wild"
+  },
+  {
+   "food": "usda:175156",
+   "label": "Tuna, fresh, raw",
+   "pricePer100g": 2.203,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 26153100, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:173709",
+   "label": "Tuna, canned",
+   "pricePer100g": 1.259,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 26155110, per 100 g edible portion, nominal 2017-18 dollars; Oil or water pack not specified"
+  },
+  {
+   "food": "usda:175139",
+   "label": "Sardines, canned in oil",
+   "pricePer100g": 1.327,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 26139180, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:174183",
+   "label": "Anchovies, canned",
+   "pricePer100g": 4.014,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 26101180, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:171247",
+   "label": "Parmesan, grated",
+   "pricePer100g": 1.913,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 14108010, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:170847",
+   "label": "Mozzarella, part skim",
+   "pricePer100g": 1.065,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 14107030, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:171248",
+   "label": "Ricotta",
+   "pricePer100g": 0.521,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 14201500, per 100 g edible portion, nominal 2017-18 dollars; Fat level not specified"
+  },
+  {
+   "food": "usda:173420",
+   "label": "Feta",
+   "pricePer100g": 2.022,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 14104400, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:172223",
+   "label": "Queso fresco",
+   "pricePer100g": 0.931,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 14133000, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "usda:170874",
+   "label": "Buttermilk, low fat",
+   "pricePer100g": 0.174,
+   "currency": "USD",
+   "year": 2018,
+   "source": "ers-ppnap",
+   "note": "ERS PP-NAP 2017/18, FNDDS 11115100, per 100 g edible portion, nominal 2017-18 dollars"
+  },
+  {
+   "food": "ifct:B020",
+   "label": "Rajma / kidney beans, dried (US price)",
+   "pricePer100g": 0.44,
+   "currency": "USD",
+   "year": 2023,
+   "source": "ers-fv-2023",
+   "note": "As purchased; ERS 'Kidney beans, dried' $2.00/lb, 2023 national average"
+  },
+  {
+   "food": "usda:174284",
+   "label": "Red lentils (masoor), dried",
+   "pricePer100g": 0.432,
+   "currency": "USD",
+   "year": 2023,
+   "source": "ers-fv-2023",
+   "note": "As purchased; ERS 'Lentils, dried', all lentil types $1.96/lb, 2023 national average"
+  }
+ ],
+ "refs": [
+  {
+   "id": "instacart-fees",
+   "title": "Instacart fees and taxes (Help Center)",
+   "publisher": "Instacart",
+   "year": 2026,
+   "url": "https://www.instacart.com/help/section/360007902791/360039164252",
+   "type": "fact-sheet",
+   "authors": "Instacart",
+   "expertise": "The company's own fee disclosure page, read 27 Sep 2026"
+  },
+  {
+   "id": "instacart-plus",
+   "title": "Instacart+ membership page",
+   "publisher": "Instacart",
+   "year": 2026,
+   "url": "https://www.instacart.com/instacart-plus",
+   "type": "fact-sheet",
+   "authors": "Instacart",
+   "expertise": "The company's own membership terms, read 27 Sep 2026"
+  },
+  {
+   "id": "ftc-instacart-2025",
+   "title": "Instacart to Pay $60 Million in Consumer Refunds to Settle FTC Lawsuit Over Allegations it Engaged in Deceptive Tactics",
+   "publisher": "US Federal Trade Commission",
+   "year": 2025,
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2025/12/instacart-pay-60-million-consumer-refunds-settle-ftc-lawsuit-over-allegations-it-engaged-deceptive",
+   "type": "fact-sheet",
+   "authors": "US Federal Trade Commission",
+   "expertise": "Federal consumer-protection regulator; settlement announcement, 18 Dec 2025"
+  },
+  {
+   "id": "ftc-delivery-rule-2026",
+   "title": "FTC Seeks Public Comment on Unfair and Deceptive Fee Practices in Online Food and Grocery Delivery Services",
+   "publisher": "US Federal Trade Commission",
+   "year": 2026,
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2026/04/ftc-seeks-public-comment-unfair-deceptive-fee-practices-online-food-grocery-delivery-services",
+   "type": "fact-sheet",
+   "authors": "US Federal Trade Commission",
+   "expertise": "Federal regulator opening a possible nationwide rule on delivery fees, 14 Apr 2026"
+  },
+  {
+   "id": "groundwork-2025",
+   "title": "Same Cart, Different Price: Instacart's Price Experiments Cost Families at Checkout",
+   "publisher": "Groundwork Collaborative, Consumer Reports, More Perfect Union",
+   "year": 2025,
+   "url": "https://groundworkcollaborative.org/work/instacart/",
+   "type": "survey",
+   "authors": "Wells K, Owens L, Han A, Smith A",
+   "expertise": "Think-tank research team (Wells, Owens et al.) with Consumer Reports; live test with 437 volunteer shoppers in 4 cities, 193 usable submissions analysed; methods and data published"
+  },
+  {
+   "id": "cr-instacart-2025",
+   "title": "Instacart Stops Pricing Tests on Its Platform Amid Outrage From Customers",
+   "publisher": "Consumer Reports",
+   "year": 2025,
+   "url": "https://www.consumerreports.org/money/questionable-business-practices/instacart-stops-ai-pricing-experiments-a1176475852/",
+   "type": "news",
+   "authors": "Kravitz D",
+   "expertise": "Consumer Reports investigative reporter; nonprofit consumer testing organisation"
+  },
+  {
+   "id": "nbcla-instacart-2021",
+   "title": "Instacart Might Be Costing You More Than You Realize",
+   "publisher": "NBC Los Angeles",
+   "year": 2021,
+   "url": "https://www.nbclosangeles.com/investigations/instacart-cost-delivery-fee/2524359/",
+   "type": "news",
+   "authors": "Mac R, Roher C",
+   "expertise": "Local TV investigation that bought the same items in store and on Instacart"
+  },
+  {
+   "id": "doordash-dashpass",
+   "title": "What is DashPass?",
+   "publisher": "DoorDash Help Center",
+   "year": 2026,
+   "url": "https://help.doordash.com/en-us/consumers/article/what-is-dashpass",
+   "type": "fact-sheet",
+   "authors": "DoorDash",
+   "expertise": "The company's own membership terms, read 27 Sep 2026"
+  },
+  {
+   "id": "doordash-fees",
+   "title": "What fees do I pay on Caviar and DoorDash?",
+   "publisher": "DoorDash Help Center",
+   "year": 2026,
+   "url": "https://help.doordash.com/consumers/s/article/What-fees-do-I-pay",
+   "type": "fact-sheet",
+   "authors": "DoorDash",
+   "expertise": "The company's own fee disclosure page, read 27 Sep 2026"
+  },
+  {
+   "id": "uber-grocery-cost",
+   "title": "Grocery Delivery across the US: Fees, Pricing and Membership Guide",
+   "publisher": "Uber",
+   "year": 2026,
+   "url": "https://www.uber.com/us/en/blog/grocery-delivery-cost/",
+   "type": "fact-sheet",
+   "authors": "Uber Technologies",
+   "expertise": "The company's own grocery fee guide, read 27 Sep 2026"
+  },
+  {
+   "id": "gd-amazon-fresh-2023",
+   "title": "Amazon Fresh lowers its free delivery threshold to $100",
+   "publisher": "Grocery Dive",
+   "year": 2023,
+   "url": "https://www.grocerydive.com/news/amazon-fresh-lowers-free-grocery-delivery-threshold/695848/",
+   "type": "news",
+   "authors": "Moran CD",
+   "expertise": "Grocery trade publication reporting Amazon's announced fee tiers, 6 Oct 2023"
+  },
+  {
+   "id": "wfm-amazon",
+   "title": "Amazon and Prime benefits at Whole Foods Market",
+   "publisher": "Whole Foods Market",
+   "year": 2026,
+   "url": "https://www.wholefoodsmarket.com/amazon",
+   "type": "fact-sheet",
+   "authors": "Whole Foods Market (Amazon)",
+   "expertise": "The retailer's own Prime benefit and delivery-subscription terms, read 27 Sep 2026"
+  },
+  {
+   "id": "gd-wfm-fee-2021",
+   "title": "Whole Foods expanding $10 delivery fee nationwide",
+   "publisher": "Grocery Dive",
+   "year": 2021,
+   "url": "https://www.grocerydive.com/news/whole-foods-expanding-10-delivery-fee-nationwide/607165/",
+   "type": "news",
+   "authors": "Wells J",
+   "expertise": "Grocery trade publication; fee confirmed by a Whole Foods spokesperson"
+  },
+  {
+   "id": "nbc-walmart-plus-2026",
+   "title": "Everything you need to know about a Walmart+ membership",
+   "publisher": "NBC News Select",
+   "year": 2026,
+   "url": "https://www.nbcnews.com/select/shopping/what-walmart-plus-rcna263677",
+   "type": "news",
+   "authors": "Morris A",
+   "expertise": "Consumer journalism summarising Walmart's published terms, updated 25 Sep 2026"
+  },
+  {
+   "id": "costco-sameday",
+   "title": "Same-Day Delivery Powered by Instacart FAQs",
+   "publisher": "Costco Customer Service",
+   "year": 2026,
+   "url": "https://customerservice.costco.com/app/answers/detail/a_id/8150/~/same-day-delivery-powered-by-instacart-faqs",
+   "type": "fact-sheet",
+   "authors": "Costco Wholesale",
+   "expertise": "The retailer's own statement on delivery pricing, read 27 Sep 2026"
+  },
+  {
+   "id": "costco-membership",
+   "title": "What is the difference between each type of membership?",
+   "publisher": "Costco Customer Service",
+   "year": 2026,
+   "url": "https://customerservice.costco.com/app/answers/answer_view/a_id/857/~/what-is-the-difference-between-each-type-of-membership",
+   "type": "fact-sheet",
+   "authors": "Costco Wholesale",
+   "expertise": "The retailer's own membership price list, read 27 Sep 2026"
+  },
+  {
+   "id": "cr-costco-2018",
+   "title": "Is Costco's Same-Day Fresh Food Delivery Worth It?",
+   "publisher": "Consumer Reports",
+   "year": 2018,
+   "url": "https://www.consumerreports.org/food-shopping/is-costcos-same-day-fresh-food-delivery-worth-it",
+   "type": "survey",
+   "authors": "Stanger T",
+   "expertise": "Consumer Reports priced a nine-item fresh basket in warehouse and online over several weeks"
+  },
+  {
+   "id": "checkbook-boston-2025",
+   "title": "Which Grocery Stores Offer the Best Prices and Quality? (Boston area)",
+   "publisher": "Boston Consumers' Checkbook",
+   "year": 2025,
+   "url": "https://www.checkbook.org/boston-area/supermarkets/articles/Which-Grocery-Stores-Offer-the-Best-Prices-and-Quality-2057",
+   "type": "survey",
+   "authors": "Brasler K",
+   "expertise": "Nonprofit consumer group; shoppers priced a 150-item list at area stores, Nov 2025"
+  },
+  {
+   "id": "checkbook-dc-2025",
+   "title": "Which Grocery Stores Offer the Best Prices and Quality? (Washington area)",
+   "publisher": "Washington Consumers' Checkbook",
+   "year": 2025,
+   "url": "https://www.checkbook.org/washington-area/supermarkets/articles/Which-Grocery-Stores-Offer-the-Best-Prices-and-Quality-2052",
+   "type": "survey",
+   "authors": "Brasler K",
+   "expertise": "Nonprofit consumer group; shoppers priced a 150-item list at area stores, Nov 2025"
+  },
+  {
+   "id": "ers-err105-2010",
+   "title": "How Much Lower Are Prices at Discount Stores? An Examination of Retail Food Prices (ERR-105)",
+   "publisher": "USDA Economic Research Service",
+   "year": 2010,
+   "url": "https://www.ers.usda.gov/publications/44761",
+   "type": "survey",
+   "authors": "Leibtag E, Barker C, Dutko P",
+   "expertise": "Federal economists comparing identical UPCs across store formats with 2004-06 Nielsen Homescan data"
+  },
+  {
+   "id": "ers-economize-2006",
+   "title": "How Low-Income Households Economize on Groceries",
+   "publisher": "USDA Economic Research Service, Amber Waves",
+   "year": 2006,
+   "url": "https://www.ers.usda.gov/amber-waves/2006/april/how-low-income-households-economize-on-groceries",
+   "type": "review",
+   "authors": "Leibtag E",
+   "expertise": "Federal economist summarising household scanner-data research on store brands, sales and package size"
+  },
+  {
+   "id": "ers-eib180-2017",
+   "title": "The Influence of Foodstore Access on Grocery Shopping and Food Spending (EIB-180)",
+   "publisher": "USDA Economic Research Service",
+   "year": 2017,
+   "url": "https://www.ers.usda.gov/sites/default/files/_laserfiche/publications/85442/EIB-180.pdf?v=76305",
+   "type": "survey",
+   "authors": "Ver Ploeg M, Larimore E, Wilde P",
+   "expertise": "Federal analysis of the nationally representative FoodAPS survey of household food acquisition"
+  },
+  {
+   "id": "ers-fooddeserts-2010",
+   "title": "Access to Affordable, Nutritious Food Is Limited in 'Food Deserts'",
+   "publisher": "USDA Economic Research Service, Amber Waves",
+   "year": 2010,
+   "url": "https://www.ers.usda.gov/amber-waves/2010/march/access-to-affordable-nutritious-food-is-limited-in-food-deserts",
+   "type": "review",
+   "authors": "Ver Ploeg M",
+   "expertise": "Summary of the ERS report to Congress on food access"
+  },
+  {
+   "id": "lacko-2020",
+   "title": "Urban vs. Rural Socioeconomic Differences in the Nutritional Quality of Household Packaged Food Purchases by Store Type",
+   "publisher": "International Journal of Environmental Research and Public Health",
+   "year": 2020,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7589700/",
+   "type": "cohort",
+   "authors": "Lacko A, Ng SW, Popkin B",
+   "expertise": "UNC nutrition epidemiologists; Nielsen Homescan panel 2010-2018"
+  },
+  {
+   "id": "brandt-2019",
+   "title": "Availability of Grocery Delivery to Food Deserts in States Participating in the Online Purchase Pilot",
+   "publisher": "JAMA Network Open",
+   "year": 2019,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6902750/",
+   "type": "survey",
+   "authors": "Brandt EJ, Silvestri DM, Mande JR, Holland ML, Ross JS",
+   "expertise": "Yale and Tufts researchers; census-tract analysis across 8 states, peer reviewed"
+  },
+  {
+   "id": "mcguirt-2022",
+   "title": "Evidence of Geospatial and Socioeconomic Disparities in Access to Online Grocery Shopping for Fresh and Frozen Produce in North Carolina",
+   "publisher": "Journal of the Academy of Nutrition and Dietetics",
+   "year": 2022,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35569729/",
+   "type": "survey",
+   "authors": "McGuirt JT, Jilcott Pitts SB, Labban JD, et al.",
+   "expertise": "Nutrition researchers; 2,162 North Carolina census tracts, peer reviewed"
+  },
+  {
+   "id": "zatz-2021",
+   "title": "Comparing Online and In-Store Grocery Purchases",
+   "publisher": "Journal of Nutrition Education and Behavior",
+   "year": 2021,
+   "url": "https://pure.johnshopkins.edu/en/publications/comparing-online-and-in-store-grocery-purchases/",
+   "type": "cohort",
+   "authors": "Zatz LY, Moran AJ, Franckle RL, et al.; senior author Rimm EB",
+   "expertise": "Harvard and Johns Hopkins researchers; 5,573 transactions from 137 Maine households, peer reviewed"
+  },
+  {
+   "id": "chintala-2024",
+   "title": "Browsing the Aisles or Browsing the App? How Online Grocery Shopping is Changing What We Buy",
+   "publisher": "Marketing Science",
+   "year": 2024,
+   "url": "https://ideas.repec.org/a/inm/ormksc/v43y2024i3p506-522.html",
+   "type": "cohort",
+   "authors": "Chintala SC, Liaukonyte J, Yang N",
+   "expertise": "Peer-reviewed analysis of about two million in-store and Instacart trips"
+  },
+  {
+   "id": "atus-2024",
+   "title": "American Time Use Survey, Table A-1: Time spent in detailed primary activities, 2024 annual averages",
+   "publisher": "US Bureau of Labor Statistics",
+   "year": 2025,
+   "url": "https://www.bls.gov/tus/tables/a1-2024.pdf",
+   "type": "database",
+   "authors": "US Bureau of Labor Statistics",
+   "expertise": "Official national time-use survey"
+  },
+  {
+   "id": "inmar-2026",
+   "title": "2026 Promotion Industry Analysis: Total Industry Coupon Trends and Insights",
+   "publisher": "Inmar Intelligence",
+   "year": 2026,
+   "url": "https://www.inmar.com/blog/insights/martech/2026-promotion-industry-analysis-total-industry-coupon-trends-insights",
+   "type": "survey",
+   "authors": "Inmar Intelligence",
+   "expertise": "The largest US coupon clearinghouse reporting industry-wide redemption counts; commercial source"
+  },
+  {
+   "id": "inmar-2025",
+   "title": "As Grocery Costs Increase, Coupon Use Rises For The Second Straight Year",
+   "publisher": "Coupons in the News",
+   "year": 2025,
+   "url": "https://couponsinthenews.com/2025/02/24/as-grocery-costs-increase-coupon-use-rises-for-the-second-straight-year/",
+   "type": "news",
+   "authors": "Coupons in the News",
+   "expertise": "Trade news reporting Inmar's 2024 redemption figures"
+  },
+  {
+   "id": "kroger-weekly",
+   "title": "Weekly Ad FAQs",
+   "publisher": "Kroger",
+   "year": 2026,
+   "url": "https://www.kroger.com/hc/help/faqs/ways-to-save/weekly-ads",
+   "type": "fact-sheet",
+   "authors": "Kroger",
+   "expertise": "The retailer's own statement of when its weekly ad changes, read 27 Sep 2026"
+  },
+  {
+   "id": "aldi-finds",
+   "title": "This Week's ALDI Finds",
+   "publisher": "ALDI US",
+   "year": 2026,
+   "url": "https://www.aldi.us/weekly-specials/this-weeks-aldi-finds",
+   "type": "fact-sheet",
+   "authors": "ALDI US",
+   "expertise": "The retailer's own weekly page, showing the 23-29 Sep 2026 (Wednesday to Tuesday) cycle"
+  },
+  {
+   "id": "stopshop-circular",
+   "title": "Stop and Shop Circular (9/25/26 - 10/1/26)",
+   "publisher": "Lady Savings",
+   "year": 2026,
+   "url": "https://www.ladysavings.com/stopandshop-weekly-ad/",
+   "type": "news",
+   "authors": "Lady Savings",
+   "expertise": "Coupon site mirroring the store circular; used only as a pointer for the Friday start date"
+  },
+  {
+   "id": "cr-storebrands-2026",
+   "title": "How Store-Brand Groceries Can Help You Save",
+   "publisher": "Consumer Reports",
+   "year": 2026,
+   "url": "https://www.consumerreports.org/money/store-private-label-brands/how-store-brand-groceries-can-help-you-save-a4379816935/",
+   "type": "news",
+   "authors": "Stanger T",
+   "expertise": "Consumer Reports money reporter citing Circana and PLMA market data, 4 May 2026"
+  },
+  {
+   "id": "bronnenberg-2014",
+   "title": "Do Pharmacists Buy Bayer? Informed Shoppers and the Brand Premium (NBER w20295; QJE 2015)",
+   "publisher": "National Bureau of Economic Research",
+   "year": 2014,
+   "url": "https://www.nber.org/papers/w20295",
+   "type": "cohort",
+   "authors": "Bronnenberg BJ, Dube JP, Gentzkow M, Shapiro JM",
+   "expertise": "Economists at Chicago and Stanford; Nielsen Homescan across 241 food and drink categories"
+  },
+  {
+   "id": "emond-2012",
+   "title": "Do Latino and non-Latino grocery stores differ in the availability and affordability of healthy food items in a low-income, metropolitan region?",
+   "publisher": "Public Health Nutrition",
+   "year": 2012,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21733278/",
+   "type": "survey",
+   "authors": "Emond JA, Madanat HN, Ayala GX",
+   "expertise": "UC San Diego and SDSU researchers; audit of 25 stores by three independent observers, peer reviewed"
+  },
+  {
+   "id": "xie-2025",
+   "title": "Beyond supermarkets: ethnic stores, food environments, and the limits of the Food Access Research Atlas",
+   "publisher": "Frontiers in Public Health",
+   "year": 2025,
+   "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1655436/full",
+   "type": "survey",
+   "authors": "Xie R",
+   "expertise": "Duke University; NEMS audits of 47 Durham stores, peer reviewed"
+  },
+  {
+   "id": "patel-wiki",
+   "title": "Patel Brothers",
+   "publisher": "Wikipedia",
+   "year": 2026,
+   "url": "https://en.wikipedia.org/wiki/Patel_Brothers",
+   "type": "encyclopedia",
+   "authors": "Wikipedia contributors",
+   "expertise": "Background pointer only, for store count and house brand"
+  },
+  {
+   "id": "ers-ppnap",
+   "title": "Purchase to Plate National Average Prices for NHANES (PP-NAP), 2017/2018",
+   "publisher": "USDA Economic Research Service",
+   "year": 2023,
+   "url": "https://www.ers.usda.gov/data-products/purchase-to-plate",
+   "type": "database",
+   "authors": "Carlson A, Lowe C, Page E (USDA ERS)",
+   "expertise": "Federal price per 100 edible grams for every NHANES food, built from IRI InfoScan 2017/18 scanner data"
+  },
+  {
+   "id": "ers-fv-2023",
+   "title": "Fruit and Vegetable Prices (2023 data)",
+   "publisher": "USDA Economic Research Service",
+   "year": 2025,
+   "url": "https://www.ers.usda.gov/data-products/fruit-and-vegetable-prices",
+   "type": "database",
+   "authors": "Hyman J, Stewart H (USDA ERS)",
+   "expertise": "Federal average retail price per pound for 150+ products from Circana scanner data"
+  }
+ ]
+}

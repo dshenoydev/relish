@@ -1,0 +1,297 @@
+{
+  "slug": "first-trail",
+  "title": "Your first real hike",
+  "dek": "Pack the Ten Essentials, tell someone your plan, start short, and bring trail food that tastes like home.",
+  "skim": [
+    "Pack the National Park Service's Ten Essentials, even for a day hike.",
+    "Tell someone your trail and return time; start short, with a friend.",
+    "Carry extra no-cook food and water; bring every wrapper home."
+  ],
+  "hand": {
+    "word": "पगडंडी",
+    "latin": "pagdandi",
+    "gloss": "footpath"
+  },
+  "kind": "quest",
+  "season": "any",
+  "months": [5, 6, 7, 8, 9, 10],
+  "when": "Late spring to leaf season",
+  "personas": ["P-Z3"],
+  "intents": [
+    "first hike",
+    "camping beginner",
+    "what to pack hiking",
+    "ten essentials",
+    "beginner hikes near boston",
+    "day hike checklist",
+    "what to eat on a hike",
+    "hiking snacks indian",
+    "how far should my first hike be",
+    "fall foliage hike beginner",
+    "hiking with friends first time",
+    "white mountains beginner",
+    "trekking ke liye kya le jaye",
+    "is hiking safe alone"
+  ],
+  "tags": ["movement", "hiking", "outdoors", "safety", "side-quests"],
+  "sensitive": false,
+  "motif": "leaves",
+  "art": "a-farmers-market",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Pack the ten",
+      "steps": [
+        {
+          "text": "Saturday, a trail an hour outside Boston, and a backpack that's mostly snacks. The National Park Service's Ten Essentials fix that. Here they are, in pairs.",
+          "cue": "🎒 the ten",
+          "fact": {
+            "claim": "The NPS publishes a Ten Essentials list for hikers: navigation, sun protection, extra clothing, illumination, first aid, fire, repair kit and tools, nutrition (extra food), hydration (water and treatment), emergency shelter.",
+            "src": "npsTen"
+          },
+          "beats": [
+            "Saturday, a trail an hour outside Boston, and a backpack that's mostly snacks.",
+            "The National Park Service's Ten Essentials fix that.",
+            "Here they are, in pairs."
+          ],
+          "mark": "Ten Essentials"
+        },
+        {
+          "text": "Find your way and save your skin: navigation (a map, compass or GPS) and sun protection (sunglasses, sunscreen, a hat).",
+          "cue": "🧭 way + sun",
+          "fact": {
+            "claim": "NPS Ten Essentials: navigation (map, compass, GPS) and sun protection (sunglasses, sunscreen, hat).",
+            "src": "npsTen"
+          },
+          "beats": [
+            "Find your way and save your skin:",
+            "navigation (a map, compass or GPS) and sun protection (sunglasses, sunscreen, a hat)."
+          ],
+          "mark": "Find your way and save your skin"
+        },
+        {
+          "text": "Extra clothing for the worst weather you might meet: layers, gloves, a rain shell. Plus light: a flashlight or headlamp.",
+          "cue": "🧥 layers + light",
+          "fact": {
+            "claim": "NPS Ten Essentials: extra clothing (jacket, hat, gloves, rain shell, layers) and illumination (flashlight, headlamp).",
+            "src": "npsTen"
+          },
+          "beats": [
+            "Extra clothing for the worst weather you might meet: layers, gloves, a rain shell.",
+            "Plus light: a flashlight or headlamp."
+          ],
+          "mark": "Extra clothing"
+        },
+        {
+          "text": "A first-aid kit and fire: matches or a lighter. Then a repair kit: duct tape, a knife or multi-tool.",
+          "cue": "🩹 fix kit",
+          "fact": {
+            "claim": "NPS Ten Essentials: first-aid supplies; fire (matches or lighter, fire starters); repair kit and tools (duct tape, knife, multi-tool, scissors).",
+            "src": "npsTen"
+          },
+          "beats": [
+            "A first-aid kit and fire: matches or a lighter.",
+            "Then a repair kit: duct tape, a knife or multi-tool."
+          ],
+          "mark": "A first-aid kit"
+        },
+        {
+          "text": "Extra food, water with a way to treat it, and emergency shelter like a space blanket. That's ten. It fits in a daypack.",
+          "cue": "🔟 that's ten",
+          "fact": {
+            "claim": "NPS Ten Essentials: nutrition (extra food), hydration (water and water treatment supplies), emergency shelter (tent, space blanket, tarp or bivy).",
+            "src": "npsTen"
+          },
+          "beats": [
+            "Extra food, water with a way to treat it, and emergency shelter like a space blanket.",
+            "That's ten. It fits in a daypack."
+          ],
+          "mark": "emergency shelter like a space blanket"
+        }
+      ]
+    },
+    {
+      "title": "Plan before you go",
+      "steps": [
+        {
+          "text": "Tell someone where you're going and when to expect you back. A text to a friend with the trail name and a time counts.",
+          "cue": "📱 tell someone",
+          "fact": {
+            "claim": "NPS: tell someone where you're going and when to expect you back.",
+            "src": "npsTen"
+          },
+          "beats": [
+            "Tell someone where you're going and when to expect you back.",
+            "A text to a friend with the trail name and a time counts."
+          ],
+          "mark": "Tell someone where you're going"
+        },
+        {
+          "text": "Weather can turn fast up there. The NPS says pack clothing for the most extreme conditions you could face, not the forecast you're hoping for.",
+          "cue": "⛈️ it turns",
+          "fact": {
+            "claim": "NPS: prepare for sudden changes in weather by packing extra clothing for the most extreme conditions you could face.",
+            "src": "npsTen"
+          },
+          "beats": [
+            "Weather can turn fast up there.",
+            "The NPS says pack clothing for the most extreme conditions you could face, not the forecast you're hoping for."
+          ],
+          "mark": "the most extreme conditions"
+        },
+        {
+          "text": "Start short: a loop you could finish before lunch, with a friend. Add distance once you know how your knees feel going downhill.",
+          "cue": "🔁 short loop",
+          "beats": [
+            "Start short: a loop you could finish before lunch, with a friend.",
+            "Add distance once you know how your knees feel going downhill."
+          ],
+          "mark": "Start short"
+        },
+        {
+          "text": "The rule bends for some. Asthma, a heart or joint condition, pregnancy, little kids or older parents along? Pick a flatter, shorter loop and ask your doctor what's sensible.",
+          "cue": "🩺 bends",
+          "beats": [
+            "The rule bends for some.",
+            "Asthma, a heart or joint condition, pregnancy, little kids or older parents along?",
+            "Pick a flatter, shorter loop and ask your doctor what's sensible."
+          ],
+          "mark": "Pick a flatter, shorter loop"
+        }
+      ]
+    },
+    {
+      "title": "Trail food, desi style",
+      "steps": [
+        {
+          "text": "The NPS list says pack an extra day's supply of food, ideally no-cook. So pack more than you think, and things that don't need a stove.",
+          "cue": "🥪 extra day",
+          "fact": {
+            "claim": "NPS Ten Essentials: pack an extra day's supply of food, preferably no-cook items with good nutritional value.",
+            "src": "npsTen"
+          },
+          "beats": [
+            "The NPS list says pack an extra day's supply of food, ideally no-cook.",
+            "So pack more than you think, and things that don't need a stove."
+          ],
+          "mark": "an extra day's supply of food"
+        },
+        {
+          "text": "Desi trail mix: roasted chana, peanuts, dates, a couple of methi theplas, an apple. Theplas taste good cold and don't squash.",
+          "cue": "🫓 theplas",
+          "beats": [
+            "Desi trail mix: roasted chana, peanuts, dates, a couple of methi theplas, an apple.",
+            "Theplas taste good cold and don't squash."
+          ],
+          "mark": "Desi trail mix"
+        },
+        {
+          "text": "Water first: carry plenty and know where water is along the way. Drinking from a stream? Treat it first.",
+          "cue": "💧 treat it",
+          "fact": {
+            "claim": "NPS: identify water sources before your trip and treat that water with water treatment supplies.",
+            "src": "npsTen"
+          },
+          "beats": [
+            "Water first: carry plenty and know where water is along the way.",
+            "Drinking from a stream? Treat it first."
+          ],
+          "mark": "Treat it first."
+        },
+        {
+          "text": "Leave no trace: every wrapper, peel and date pit comes home with you. Yes, even the orange peel.",
+          "cue": "🍊 pack it out",
+          "fact": {
+            "claim": "NPS Ten Essentials page tells hikers to leave no trace.",
+            "src": "npsTen"
+          },
+          "beats": [
+            "Leave no trace: every wrapper, peel and date pit comes home with you.",
+            "Yes, even the orange peel."
+          ],
+          "mark": "Leave no trace"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Trailhead check",
+    "items": [
+      {
+        "q": "How much extra food does the NPS Ten Essentials list say to carry?",
+        "options": [
+          "None on a day hike",
+          "An extra day's supply, ideally no-cook",
+          "One granola bar"
+        ],
+        "answer": 1,
+        "why": "The list says an extra day's supply of food, preferably no-cook.",
+        "src": "npsTen"
+      },
+      {
+        "q": "Before you leave, you should…",
+        "options": [
+          "Post it after you're back",
+          "Tell someone where you're going and when you'll be back",
+          "Nothing, it's a short trail"
+        ],
+        "answer": 1,
+        "why": "The NPS says tell someone your plans and when to expect you.",
+        "src": "npsTen"
+      },
+      {
+        "q": "The stream looks clear. Can you drink it straight?",
+        "options": [
+          "Yes, if it's moving",
+          "Treat it first",
+          "Only in the mountains"
+        ],
+        "answer": 1,
+        "why": "The Ten Essentials include water treatment supplies for exactly this.",
+        "src": "npsTen"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your first-trail card",
+    "checklist": [
+      "Pack the Ten Essentials: map, sun, layers, light, first aid, fire, repair kit, extra food, water plus treatment, shelter",
+      "Text a friend the trail name and your return time",
+      "Pick a short loop and go with someone",
+      "Pack clothes for the worst weather, not the forecast",
+      "Carry extra no-cook food: chana, peanuts, dates, theplas, fruit",
+      "Bring every wrapper and peel home"
+    ],
+    "shop": [
+      "Roasted chana",
+      "Roasted peanuts",
+      "Dates",
+      "Apples",
+      "Oranges",
+      "Whole wheat atta",
+      "Methi leaves",
+      "Dahi",
+      "Almonds"
+    ],
+    "calendar": [
+      {
+        "title": "Make theplas for the hike",
+        "time": "19:00",
+        "minutes": 40,
+        "repeat": "once",
+        "count": 1,
+        "note": "The night before; they pack well cold."
+      }
+    ],
+    "prompt": "Be my warm, practical older sister. I want to do my first real day hike and I don't know what to pack or how far to go.\nGround rules: safety first, no calorie counting, no weight talk, no supplements, no-cook whole-food trail snacks from an Indian kitchen, and tell me when something needs a doctor.\nHelp me choose a short beginner trail type near where I live, build a Ten Essentials packing list, write a text to send a friend with my plan, and plan trail food and water.\nAsk me three questions first, then give me a plan for this weekend."
+  },
+  "careLine": "Ask your doctor what distance and climb are right if you have asthma, a heart or joint condition, or are pregnant. On the trail, chest pain, confusion, a fall with a head knock, or someone who can't walk out means call 911.",
+  "related": ["side-quests", "farmers-market-season", "join-a-league"],
+  "refs": {
+    "npsTen": {
+      "title": "The Ten Essentials (National Park Service)",
+      "url": "https://www.nps.gov/articles/10essentials.htm"
+    }
+  }
+}

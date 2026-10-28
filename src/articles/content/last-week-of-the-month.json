@@ -1,0 +1,331 @@
+{
+  "slug": "last-week-of-the-month",
+  "title": "Five days till payday",
+  "dek": "Account low, fridge low, kids home. Who to call, the cheapest desi plates, and staying safe with diabetes.",
+  "skim": [
+    "Call the National Hunger Hotline or 211 before you cook.",
+    "Lean on dal, chana, eggs and frozen vegetables for five plates.",
+    "With diabetes, tell your doctor this week if food is running short."
+  ],
+  "hand": {
+    "word": "महीने का आख़िर",
+    "latin": "mahine ka aakhir",
+    "gloss": "end of the month"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "The last week of any month",
+  "personas": [
+    "P-D-09"
+  ],
+  "intents": [
+    "no money for food",
+    "mahine ka end paise nahi",
+    "broke until payday",
+    "5 days till payday food",
+    "snap ran out",
+    "food stamps ran out",
+    "ebt ran out end of month",
+    "cheapest healthy food",
+    "cheap protein",
+    "sasta protein",
+    "dal chawal every day ok",
+    "cheap meals for kids",
+    "salary nahi aayi khana",
+    "skip meals to save money",
+    "food pantry near me",
+    "diabetes no money for food",
+    "low budjet meals"
+  ],
+  "tags": [
+    "budget",
+    "food-help",
+    "snap",
+    "diabetes",
+    "pulses",
+    "family"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-meals",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Tonight, if the cupboard's bare",
+      "steps": [
+        {
+          "text": "It's the 26th. The account is low, SNAP is spent, the kids are home. This is common: 13.7% of US households were food insecure in 2024.",
+          "cue": "🗓️ the 26th",
+          "fact": {
+            "claim": "USDA ERS: 13.7% of US households (18.3 million) were food insecure at some time during 2024; 18.4% of households with children.",
+            "src": "ers-foodsec"
+          },
+          "beats": [
+            "It's the 26th. The account is low, SNAP is spent, the kids are home.",
+            "This is common: 13.7% of US households were food insecure in 2024."
+          ],
+          "mark": "This is common"
+        },
+        {
+          "text": "Call before you cook. The National Hunger Hotline, 1-866-348-6479, weekdays 8 am to 8 pm ET, finds food banks and meal sites near you.",
+          "cue": "📞 hunger hotline",
+          "fact": {
+            "claim": "USDA: the National Hunger Hotline, 1-866-3-HUNGRY (1-866-348-6479), operates Monday–Friday 8 a.m.–8 p.m. ET and connects callers with emergency food providers, assistance programs and social services.",
+            "src": "fns-hotline"
+          },
+          "beats": [
+            "Call before you cook.",
+            "The National Hunger Hotline, 1-866-348-6479, weekdays 8 am to 8 pm ET, finds food banks and meal sites near you."
+          ],
+          "mark": "Call before you cook."
+        },
+        {
+          "text": "In Massachusetts, Project Bread's FoodSource Hotline, 1-800-645-8333, is free, confidential, works in 180 languages and checks SNAP eligibility. Anywhere in the US, dial 211.",
+          "cue": "📞 FoodSource",
+          "fact": {
+            "claim": "Project Bread's FoodSource Hotline, 1-800-645-8333, is free and confidential for Massachusetts residents, offers help in 180 languages, checks SNAP eligibility and points to local pantries and free meals for kids.",
+            "src": "projectbread"
+          },
+          "beats": [
+            "In Massachusetts, Project Bread's FoodSource Hotline, 1-800-645-8333, is free, confidential, works in 180 languages and checks SNAP eligibility.",
+            "Anywhere in the US, dial 211."
+          ]
+        },
+        {
+          "text": "Skipping your own meals so the kids eat? So many parents do. You still need to eat. That's exactly what these lines are for.",
+          "cue": "🤝 you too",
+          "beats": [
+            "Skipping your own meals so the kids eat? So many parents do.",
+            "You still need to eat. That's exactly what these lines are for."
+          ],
+          "mark": "You still need to eat."
+        }
+      ]
+    },
+    {
+      "title": "The cheapest plates are already desi",
+      "steps": [
+        {
+          "text": "Dal, chana, rajma: a 2024 analysis of US price data found pulses among the cheapest protein sources. You're already ahead.",
+          "cue": "🫘 pulses win",
+          "fact": {
+            "claim": "Drewnowski and Conrad 2024: pulses were among the lowest-cost protein sources using USDA nutrient and price data (authors disclose industry ties).",
+            "src": "drewnowski2024"
+          },
+          "beats": [
+            "Dal, chana, rajma: a 2024 analysis of US price data found pulses among the cheapest protein sources.",
+            "You're already ahead."
+          ],
+          "mark": "pulses among the cheapest protein sources"
+        },
+        {
+          "text": "Frozen spinach and peas are real vegetables. Frozen produce mostly kept its vitamins as well as fresh, and nothing wilts before payday.",
+          "cue": "🧊 frozen counts",
+          "fact": {
+            "claim": "Across eight fruits and vegetables, frozen samples mostly matched fresh for vitamin C, beta-carotene and folate (industry-funded study).",
+            "src": "li2017"
+          },
+          "beats": [
+            "Frozen spinach and peas are real vegetables.",
+            "Frozen produce mostly kept its vitamins as well as fresh, and nothing wilts before payday."
+          ],
+          "mark": "Frozen spinach and peas are real vegetables."
+        },
+        {
+          "text": "Five plates, five days: dal-chawal, egg curry with frozen peas, chana with roti, palak khichdi, peanut poha. Repeat without apology.",
+          "cue": "🍲 five plates",
+          "beats": [
+            "Five plates, five days: dal-chawal, egg curry with frozen peas, chana with roti, palak khichdi, peanut poha.",
+            "Repeat without apology."
+          ],
+          "mark": "Repeat without apology."
+        },
+        {
+          "text": "Eggs are cheap protein. Cook them till yolk and white are firm, and finish leftover egg curry within 3 to 4 days.",
+          "cue": "🥚 eggs",
+          "fact": {
+            "claim": "FDA: cook eggs until yolks and whites are firm; use leftover egg dishes within 3 to 4 days.",
+            "src": "fda-eggs"
+          },
+          "beats": [
+            "Eggs are cheap protein.",
+            "Cook them till yolk and white are firm, and finish leftover egg curry within 3 to 4 days."
+          ],
+          "mark": "Eggs are cheap protein."
+        }
+      ]
+    },
+    {
+      "title": "Diabetes, month-end, and next month",
+      "steps": [
+        {
+          "text": "Living with diabetes? Month-end matters. Among low-income Californians, hospital admissions for low blood sugar rose 27% in the month's last week versus its first.",
+          "cue": "🩸 month-end lows",
+          "fact": {
+            "claim": "Seligman et al. 2014 (California admissions 2000–2008): hypoglycemia admission risk was 27% higher in the last week of the month than the first, among low-income people only.",
+            "src": "seligman2014"
+          },
+          "beats": [
+            "Living with diabetes? Month-end matters.",
+            "Among low-income Californians, hospital admissions for low blood sugar rose 27% in the month's last week versus its first."
+          ],
+          "mark": "Month-end matters."
+        },
+        {
+          "text": "If food is running short, tell your doctor or diabetes educator this week. Some medicines may need changing on low-food days. Never change them on your own.",
+          "cue": "🩺 tell your clinic",
+          "beats": [
+            "If food is running short, tell your doctor or diabetes educator this week.",
+            "Some medicines may need changing on low-food days. Never change them on your own."
+          ],
+          "mark": "tell your doctor or diabetes educator"
+        },
+        {
+          "text": "If it's the 20th, then I check the shelf and call the hotline early, before it's empty. Help is easier to get a few days ahead.",
+          "cue": "🃏 if-then card",
+          "beats": [
+            "If it's the 20th, then I check the shelf and call the hotline early, before it's empty.",
+            "Help is easier to get a few days ahead."
+          ],
+          "mark": "call the hotline early"
+        },
+        {
+          "text": "When money lands: staples first (dal, rice, atta, eggs, frozen vegetables, oil), then one treat on the list, because you're a person.",
+          "cue": "🛒 payday list",
+          "beats": [
+            "When money lands: staples first (dal, rice, atta, eggs, frozen vegetables, oil),",
+            "then one treat on the list, because you're a person."
+          ],
+          "mark": "staples first"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Month-end check",
+    "items": [
+      {
+        "q": "Food's running out and it's Tuesday. First move?",
+        "options": [
+          "Skip your own meals quietly",
+          "Call the National Hunger Hotline or 211",
+          "Wait until payday"
+        ],
+        "answer": 1,
+        "why": "The hotline connects you with food providers near you, weekdays 8 am–8 pm ET.",
+        "src": "fns-hotline"
+      },
+      {
+        "q": "Which is among the cheapest protein sources?",
+        "options": [
+          "Pulses like dal and chana",
+          "Protein bars",
+          "Deli meat"
+        ],
+        "answer": 0,
+        "why": "Pulses ranked among the lowest-cost proteins in US price data.",
+        "src": "drewnowski2024"
+      },
+      {
+        "q": "You have diabetes and food runs short at month-end. What helps?",
+        "options": [
+          "Skip meals to stretch food",
+          "Tell your doctor or diabetes educator",
+          "Stop your medicine"
+        ],
+        "answer": 1,
+        "why": "Low-income hypoglycemia admissions rise 27% at month's end; your clinic can plan with you.",
+        "src": "seligman2014"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your month-end card",
+    "checklist": [
+      "Save the National Hunger Hotline (1-866-348-6479) and 211 in your phone",
+      "In Massachusetts, save FoodSource (1-800-645-8333)",
+      "Keep dal, rice, eggs, peanuts and frozen vegetables as the month-end shelf",
+      "Cook one pot everyone shares; nobody skips",
+      "With diabetes: tell your clinic when food runs short",
+      "On the 20th, check the shelf and call early",
+      "Payday: staples first, then one treat"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Toor dal",
+      "Dried chana",
+      "Rice",
+      "Whole-wheat atta",
+      "Eggs",
+      "Peanuts",
+      "Poha",
+      "Frozen spinach",
+      "Frozen peas",
+      "Onions",
+      "Oil"
+    ],
+    "calendar": [
+      {
+        "title": "Month-end shelf check",
+        "time": "18:00",
+        "minutes": 15,
+        "repeat": "once",
+        "count": 1,
+        "note": "Check the shelf on the 20th. If it's thin, call the hotline or 211 now, not on the 28th."
+      }
+    ],
+    "prompt": "You are my month-end food coach for a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, cheapest staples first (dal, rice, atta, eggs, peanuts, frozen vegetables), and tell me when something needs a doctor.\nMoney is tight for the last few days of the month and I'm feeding a family; we may use SNAP.\nPlan five dinners and simple breakfasts from one or two shared pots, with no skipped meals for anyone.\nIf someone in the house has diabetes, keep meals regular and remind me to talk to their clinic.\nIf I say we have no food right now, give me the National Hunger Hotline and 211 first.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "No food right now? Call the National Hunger Hotline, 1-866-348-6479 (weekdays 8 am–8 pm ET), Project Bread's FoodSource Hotline in Massachusetts, 1-800-645-8333, or dial 211. Have diabetes? Tell your doctor or diabetes educator when food runs short; month-end lows are real (Seligman 2014). Never stop or change a medicine on your own.",
+  "related": [
+    "budget-desi-week",
+    "diabetes-family-kitchen",
+    "nothing-in-the-fridge",
+    "back-on-track"
+  ],
+  "refs": {
+    "ers-foodsec": {
+      "title": "Food Security in the U.S.: Key Statistics & Graphics",
+      "url": "https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/key-statistics-graphics"
+    },
+    "fns-hotline": {
+      "title": "National Hunger Hotline (USDA Food and Nutrition Service)",
+      "url": "https://www.fns.usda.gov/national-hunger-hotline"
+    },
+    "projectbread": {
+      "title": "Get Help Directory | Project Bread",
+      "url": "https://projectbread.org/get-help"
+    },
+    "drewnowski2024": {
+      "title": "Pulse crops: nutrient density, affordability, and environmental impact",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39246405/"
+    },
+    "li2017": {
+      "title": "Selected nutrient analyses of fresh, fresh-stored, and frozen fruits and vegetables",
+      "url": "https://digitalcommons.montclair.edu/nutr-foodstudies-facpubs/93/"
+    },
+    "fda-eggs": {
+      "title": "What You Need to Know About Egg Safety",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety"
+    },
+    "seligman2014": {
+      "title": "Exhaustion of food budgets at month's end and hospital admissions for hypoglycemia",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24395943/"
+    }
+  }
+}

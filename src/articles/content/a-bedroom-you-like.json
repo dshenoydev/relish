@@ -1,0 +1,261 @@
+{
+  "slug": "a-bedroom-you-like",
+  "title": "A bedroom you actually like",
+  "dek": "Cool, dark, quiet, devices out: the basics with evidence. Then cheap tips for dorms and shared rooms, clearly labelled as tips.",
+  "skim": [
+    "Keep the room cool, dark and quiet; the charger lives across the room.",
+    "Cheap fixes: a warm lamp, a dark sheet blackout, earplugs or a fan.",
+    "Keep the bed for sleep; work and scrolling happen somewhere else."
+  ],
+  "hand": {
+    "word": "कमरा",
+    "latin": "kamra",
+    "gloss": "room"
+  },
+  "kind": "sleep",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The first week in a new room, or any week the old one stopped working",
+  "personas": ["P-Z2", "P-Z3"],
+  "intents": [
+    "bedroom setup for sleep",
+    "best bedroom for sleep",
+    "too hot to sleep",
+    "radiator too hot can't sleep",
+    "cheap blackout curtains",
+    "room too bright to sleep",
+    "noisy roommate",
+    "roommate keeps light on",
+    "dorm room sleep tips",
+    "phone in bed",
+    "working from bed",
+    "small room sleep",
+    "shared room sleep",
+    "how to make my room cozy",
+    "street noise can't sleep",
+    "hostel room neend"
+  ],
+  "tags": ["sleep", "bedroom", "dorm", "habits"],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "a-winter-window",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The basics with evidence",
+      "steps": [
+        {
+          "text": "Laundry on the bed, laptop on the pillow, a ceiling light like an interrogation room. Anyone would sleep badly here. Let's fix the room, cheaply.",
+          "cue": "🛏️ the room",
+          "beats": [
+            "Laundry on the bed, laptop on the pillow, a ceiling light like an interrogation room.",
+            "Anyone would sleep badly here.",
+            "Let's fix the room, cheaply."
+          ],
+          "mark": "fix the room, cheaply"
+        },
+        {
+          "text": "Cool: the CDC says keep the bedroom quiet, relaxing and at a cool temperature. A Boston radiator on full blast doesn't count.",
+          "cue": "❄️ cool room",
+          "fact": {
+            "claim": "CDC: keep your bedroom quiet, relaxing, and at a cool temperature.",
+            "src": "cdcSleep"
+          },
+          "beats": [
+            "Cool: the CDC says keep the bedroom quiet, relaxing and at a cool temperature.",
+            "A Boston radiator on full blast doesn't count."
+          ],
+          "mark": "at a cool temperature"
+        },
+        {
+          "text": "Dark and quiet: the NHS suggests curtains, blinds, an eye mask or earplugs. And a comfortable mattress, pillows and covers.",
+          "cue": "🌑 dark, quiet",
+          "fact": {
+            "claim": "NHS insomnia advice: keep the bedroom dark and quiet (curtains, blinds, an eye mask or earplugs if needed) and make sure the mattress, pillows and covers are comfortable.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Dark and quiet: the NHS suggests curtains, blinds, an eye mask or earplugs.",
+            "And a comfortable mattress, pillows and covers."
+          ],
+          "mark": "Dark and quiet"
+        },
+        {
+          "text": "Devices off at least 30 minutes before bed, says the CDC. Easiest trick: the charger lives across the room, not by your pillow.",
+          "cue": "🔌 charger across",
+          "fact": {
+            "claim": "CDC: turn off electronic devices at least 30 minutes before bedtime.",
+            "src": "cdcSleep"
+          },
+          "beats": [
+            "Devices off at least 30 minutes before bed, says the CDC.",
+            "Easiest trick: the charger lives across the room, not by your pillow."
+          ],
+          "mark": "the charger lives across the room"
+        },
+        {
+          "text": "This isn't fussiness. Noise, a room that's too hot or cold, and an uncomfortable bed are all on the NHS list of common insomnia causes.",
+          "cue": "📋 real causes",
+          "fact": {
+            "claim": "NHS lists noise, a room that's too hot or cold and uncomfortable beds among the most common causes of insomnia.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "This isn't fussiness.",
+            "Noise, a room that's too hot or cold, and an uncomfortable bed are all on the NHS list of common insomnia causes."
+          ],
+          "mark": "This isn't fussiness."
+        }
+      ]
+    },
+    {
+      "title": "Cheap tips (tips, not science)",
+      "steps": [
+        {
+          "text": "Tip: a warm, low lamp for the last hour instead of the overhead light. Your 'winding down' signal, priced at one bulb.",
+          "cue": "💡 one lamp",
+          "beats": [
+            "Tip: a warm, low lamp for the last hour instead of the overhead light.",
+            "Your 'winding down' signal, priced at one bulb."
+          ],
+          "mark": "a warm, low lamp"
+        },
+        {
+          "text": "Tip: no blackout curtains? Hang a dark bedsheet or towel over the curtain rod. Hostel-room approved, landlord-proof.",
+          "cue": "🌚 sheet blackout",
+          "beats": [
+            "Tip: no blackout curtains?",
+            "Hang a dark bedsheet or towel over the curtain rod.",
+            "Hostel-room approved, landlord-proof."
+          ],
+          "mark": "a dark bedsheet or towel"
+        },
+        {
+          "text": "Tip: foam earplugs for a snoring roommate or the street, or a fan for steady noise. A fan also helps keep the room cool.",
+          "cue": "🌀 fan on",
+          "beats": [
+            "Tip: foam earplugs for a snoring roommate or the street, or a fan for steady noise.",
+            "A fan also helps keep the room cool."
+          ],
+          "mark": "foam earplugs"
+        },
+        {
+          "text": "Tip: one thing you love to look at. A print, a plant, Nani's old dupatta as a throw. You're allowed to like your room.",
+          "cue": "🪴 one lovely thing",
+          "beats": [
+            "Tip: one thing you love to look at.",
+            "A print, a plant, Nani's old dupatta as a throw.",
+            "You're allowed to like your room."
+          ],
+          "mark": "one thing you love to look at"
+        }
+      ]
+    },
+    {
+      "title": "Bed means sleep",
+      "steps": [
+        {
+          "text": "Sleep doctors have a name for this: stimulus control, one part of CBT-I. The bed becomes a cue for sleep, not for work or worry.",
+          "cue": "🛌 bed = sleep",
+          "fact": {
+            "claim": "AASM 2021 guideline lists stimulus control as a behavioural therapy for chronic insomnia (conditional recommendation) and a component of multicomponent CBT-I.",
+            "src": "edinger2021"
+          },
+          "beats": [
+            "Sleep doctors have a name for this: stimulus control, one part of CBT-I.",
+            "The bed becomes a cue for sleep, not for work or worry."
+          ],
+          "mark": "a cue for sleep"
+        },
+        {
+          "text": "Tip: so laptops, Netflix and doom-scrolling happen at the desk or on a floor cushion. Even in a tiny room, the bed stays for sleeping.",
+          "cue": "💻 off the bed",
+          "beats": [
+            "Tip: so laptops, Netflix and doom-scrolling happen at the desk or on a floor cushion.",
+            "Even in a tiny room, the bed stays for sleeping."
+          ],
+          "mark": "the bed stays for sleeping"
+        },
+        {
+          "text": "Shared room? Tip: agree on lights-out in one line. 'Lamp off at 12 on weeknights? I'll wear headphones after.' Ask, don't announce.",
+          "cue": "🤝 one-line deal",
+          "beats": [
+            "Shared room? Tip: agree on lights-out in one line.",
+            "'Lamp off at 12 on weeknights? I'll wear headphones after.'",
+            "Ask, don't announce."
+          ],
+          "mark": "agree on lights-out"
+        },
+        {
+          "text": "Lying awake for ages? Get up, do something calm in dim light, and come back when sleepy. The NHS rule: bed only when you feel sleepy.",
+          "cue": "🌙 up, then back",
+          "fact": {
+            "claim": "NHS insomnia advice: only go to bed when you feel sleepy.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Lying awake for ages? Get up, do something calm in dim light, and come back when sleepy.",
+            "The NHS rule: bed only when you feel sleepy."
+          ],
+          "mark": "bed only when you feel sleepy"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Bedroom check",
+    "items": [
+      {
+        "q": "Which bedroom does the CDC describe?",
+        "options": ["Warm and bright", "Quiet, relaxing and cool", "Whatever has the best Wi-Fi"],
+        "answer": 1,
+        "why": "The CDC says quiet, relaxing and at a cool temperature.",
+        "src": "cdcSleep"
+      },
+      {
+        "q": "Why keep work and scrolling off the bed?",
+        "options": ["It's rude to the bed", "Stimulus control: the bed becomes a cue for sleep", "It isn't in any guideline"],
+        "answer": 1,
+        "why": "Stimulus control is one of the behavioural therapies in sleep doctors' insomnia guideline and a part of CBT-I.",
+        "src": "edinger2021"
+      },
+      {
+        "q": "Are noise, heat and a bad bed real insomnia causes or fussiness?",
+        "options": ["Fussiness", "Real causes on the NHS list", "Only for light sleepers"],
+        "answer": 1,
+        "why": "The NHS lists noise, a too-hot or too-cold room and uncomfortable beds among the most common causes.",
+        "src": "nhsInsomnia"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your bedroom card",
+    "checklist": [
+      "Cool the room: window cracked, radiator down or a fan on",
+      "Make it dark: curtains, an eye mask, or a dark sheet over the rod",
+      "Quiet it: foam earplugs or a fan for steady noise",
+      "Move the phone charger across the room",
+      "Swap the ceiling light for a warm lamp in the last hour",
+      "Clear the bed: no laptop, no laundry pile",
+      "Agree on lights-out with your roommate in one line"
+    ],
+    "prompt": "Be my practical older sister. I want to set up my bedroom for better sleep on a student or first-job budget. It may be a small or shared room.\nGround rules: no supplements, no sleeping pills, no expensive gadgets, label anything that is just a tip rather than evidence, and tell me when my sleep problem needs a doctor.\nCover temperature, light, noise, the bed, where my phone and laptop live, and a polite one-line script for a roommate.\nIf I mention months of bad sleep, loud snoring, gasping or low mood, tell me to see a doctor.\nAsk me three questions first, then give me a plan I can do this weekend."
+  },
+  "careLine": "If you've fixed the room and still sleep badly for months, or it's hard to cope with daily life, see a doctor and ask about CBT-I. Loud snoring or stopping breathing in sleep needs a check for sleep apnoea.",
+  "related": ["two-minute-wind-down", "cbt-i-explained", "winter-dark-at-4", "finals-season"],
+  "refs": {
+    "cdcSleep": {
+      "title": "About Sleep (CDC)",
+      "url": "https://www.cdc.gov/sleep/about/index.html"
+    },
+    "nhsInsomnia": {
+      "title": "Insomnia (NHS)",
+      "url": "https://www.nhs.uk/conditions/insomnia/"
+    },
+    "edinger2021": {
+      "title": "Behavioral and psychological treatments for chronic insomnia disorder in adults: an American Academy of Sleep Medicine clinical practice guideline",
+      "url": "https://doi.org/10.5664/jcsm.8986"
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "slug": "pickup-not-delivery",
+  "title": "Pick it up, skip the fees",
+  "dek": "Same bowl, smaller bill. What delivery adds on top, the cheaper routes, and when delivery is exactly right.",
+  "skim": [
+    "Order ahead for pickup on the restaurant's own app.",
+    "Keep the tip; cut the fees and markups instead.",
+    "When delivery is right, search the dish and order two meals."
+  ],
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Before you tap 'place order' on a delivery app",
+  "personas": ["P-Y1", "P-C9"],
+  "intents": [
+    "is uber one actually saving me money",
+    "is dashpass worth it",
+    "why is doordash so expensive",
+    "doordash fees massachusetts",
+    "delivery fees are insane",
+    "pickup vs delivery price",
+    "are delivery app prices higher than in store",
+    "how to save money on takeout",
+    "cheaper than doordash",
+    "free delivery not free",
+    "should i tip on delivery",
+    "how much does delivery add",
+    "order ahead pickup",
+    "group order split delivery fee",
+    "spending too much on food delivery",
+    "delivery charges bahut zyada"
+  ],
+  "tags": ["takeout", "delivery-apps", "budget", "eating-out", "pickup"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-desi-menu",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "What delivery adds",
+      "steps": [
+        {
+          "text": "The bowl is the same. The bill isn't. Here's what stacks on top when dinner comes to your door, and how to skip most of it.",
+          "cue": "🧾 same bowl",
+          "beats": [
+            "The bowl is the same. The bill isn't.",
+            "Here's what stacks on top when dinner comes to your door, and how to skip most of it."
+          ],
+          "mark": "The bill isn't."
+        },
+        {
+          "text": "Layer one: on DoorDash in Massachusetts, the service fee is 15% of your subtotal on most orders. That's before anything else.",
+          "cue": "➕ service fee",
+          "fact": {
+            "claim": "DoorDash's fee page: in Massachusetts (among other markets) the service fee may vary but is 15% of the subtotal for most orders; DashPass members typically pay 5% on eligible restaurant orders; a minimum service fee may apply.",
+            "src": "doordash-fees"
+          },
+          "beats": [
+            "Layer one: on DoorDash in Massachusetts, the service fee is 15% of your subtotal on most orders.",
+            "That's before anything else."
+          ],
+          "mark": "the service fee"
+        },
+        {
+          "text": "Layer two: a delivery fee that varies by restaurant, sometimes a small-order fee, then tax.",
+          "cue": "➕ more fees",
+          "fact": {
+            "claim": "DoorDash lists a delivery fee that is a flat fee per order varying by merchant, and a small-order fee that may be charged when the subtotal is below a set amount, plus tax and other fees in some cases.",
+            "src": "doordash-fees"
+          },
+          "beats": [
+            "Layer two: a delivery fee that varies by restaurant,",
+            "sometimes a small-order fee, then tax."
+          ],
+          "mark": "a delivery fee that varies"
+        },
+        {
+          "text": "Layer three: the menu itself can cost more in the app. DoorDash doesn't require restaurants to match their in-store prices; it only recommends it.",
+          "cue": "🏷️ app prices",
+          "fact": {
+            "claim": "DoorDash's merchant learning center (2024) says restaurants set their own DoorDash menu prices; DoorDash recommends, but does not require, matching in-store prices.",
+            "src": "doordash-menu"
+          },
+          "beats": [
+            "Layer three: the menu itself can cost more in the app.",
+            "DoorDash doesn't require restaurants to match their in-store prices; it only recommends it."
+          ],
+          "mark": "the menu itself can cost more"
+        },
+        {
+          "text": "Keep the tip. DoorDash says every dollar you tip goes to your Dasher. Trim fees and markups, never the person carrying your dinner.",
+          "cue": "🙏 keep the tip",
+          "fact": {
+            "claim": "DoorDash's fee page: tipping is optional and every dollar you tip goes to your Dasher.",
+            "src": "doordash-fees"
+          },
+          "beats": [
+            "Keep the tip.",
+            "DoorDash says every dollar you tip goes to your Dasher.",
+            "Trim fees and markups, never the person carrying your dinner."
+          ],
+          "mark": "Keep the tip."
+        }
+      ]
+    },
+    {
+      "title": "Cheaper routes",
+      "steps": [
+        {
+          "text": "Order ahead for pickup on the restaurant's own app. A Chipotle chicken bowl was $9.95 at the counter. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🏃 pickup",
+          "fact": {
+            "claim": "Chipotle burrito bowl with chicken: $9.95 on chipotle.com's pickup menu for 553 Boylston St, Boston, read 2026-10-28.",
+            "src": "chipotle-order"
+          },
+          "beats": [
+            "Order ahead for pickup on the restaurant's own app.",
+            "A Chipotle chicken bowl was $9.95 at the counter.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "Order ahead for pickup"
+        },
+        {
+          "text": "Walking past it anyway? The T stop, the gym, the walk home. Set a pickup time and grab it on the way.",
+          "cue": "🚇 on the way",
+          "beats": [
+            "Walking past it anyway? The T stop, the gym, the walk home.",
+            "Set a pickup time and grab it on the way."
+          ],
+          "mark": "grab it on the way"
+        },
+        {
+          "text": "Memberships trim the fee, not the order. DashPass cuts DoorDash's service fee to 5% on eligible restaurant orders. Worth it only if you'd order that often anyway.",
+          "cue": "🎟️ memberships",
+          "fact": {
+            "claim": "DoorDash's fee page: DashPass members typically pay a 5% service fee on eligible restaurant orders, versus 15% for most orders in Massachusetts.",
+            "src": "doordash-fees"
+          },
+          "beats": [
+            "Memberships trim the fee, not the order.",
+            "DashPass cuts DoorDash's service fee to 5% on eligible restaurant orders.",
+            "Worth it only if you'd order that often anyway."
+          ],
+          "mark": "trim the fee, not the order"
+        },
+        {
+          "text": "Ordering with roommates or the office? Do one group order. One delivery fee shared beats four, and a bigger basket dodges the small-order fee.",
+          "cue": "👯 group order",
+          "beats": [
+            "Ordering with roommates or the office? Do one group order.",
+            "One delivery fee shared beats four, and a bigger basket dodges the small-order fee."
+          ],
+          "mark": "Do one group order."
+        },
+        {
+          "text": "Groceries stack up too. In one TV test, a supermarket order on a delivery app cost about 35% more than in store, fees and tip included.",
+          "cue": "🛒 groceries too",
+          "fact": {
+            "claim": "NBC Los Angeles (2021) bought the same supermarket items in store and on Instacart: items were 15-17% above shelf price, and about 35% more in total once fees and tip were added. One test, one store.",
+            "src": "nbcla2021"
+          },
+          "beats": [
+            "Groceries stack up too.",
+            "In one TV test, a supermarket order on a delivery app cost about 35% more than in store, fees and tip included."
+          ],
+          "mark": "Groceries stack up too."
+        }
+      ]
+    },
+    {
+      "title": "When delivery is right",
+      "steps": [
+        {
+          "text": "Sick, snowed in, alone with a toddler, or simply done? Delivery is the right call. Paying for help is not a failure.",
+          "cue": "❄️ right call",
+          "beats": [
+            "Sick, snowed in, alone with a toddler, or simply done?",
+            "Delivery is the right call.",
+            "Paying for help is not a failure."
+          ],
+          "mark": "Delivery is the right call."
+        },
+        {
+          "text": "Then make it count. Search the dish, don't scroll the feed. In one study of a delivery platform, about four in five items were discretionary foods.",
+          "cue": "🔍 search the dish",
+          "fact": {
+            "claim": "Wang et al. 2021: of 13,841 items from 202 popular outlets on one Australian delivery platform, 80.5% were discretionary foods. Cross-sectional.",
+            "src": "wang2021"
+          },
+          "beats": [
+            "Then make it count. Search the dish, don't scroll the feed.",
+            "In one study of a delivery platform, about four in five items were discretionary foods."
+          ],
+          "mark": "Search the dish, don't scroll the feed."
+        },
+        {
+          "text": "Choose the bowl, not the combo. Type 'extra veg, please' in the notes. Worst case, they say no.",
+          "cue": "🥦 extra veg",
+          "beats": [
+            "Choose the bowl, not the combo.",
+            "Type 'extra veg, please' in the notes.",
+            "Worst case, they say no."
+          ],
+          "mark": "Choose the bowl, not the combo."
+        },
+        {
+          "text": "Order enough for two meals, so one set of fees covers tomorrow's lunch. Fridge the second half within two hours.",
+          "cue": "🍱 two meals",
+          "fact": {
+            "claim": "USDA FSIS: refrigerate leftovers within 2 hours; they keep 3 to 4 days in the refrigerator.",
+            "src": "fsis-leftovers"
+          },
+          "beats": [
+            "Order enough for two meals, so one set of fees covers tomorrow's lunch.",
+            "Fridge the second half within two hours."
+          ],
+          "mark": "Order enough for two meals"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Pickup or delivery?",
+    "items": [
+      {
+        "q": "Where does the extra cost on a delivery order come from?",
+        "options": [
+          "Only the tip",
+          "Service fee, delivery fee, possible menu markups, tax and tip",
+          "Nothing, the app price is the counter price"
+        ],
+        "answer": 1,
+        "why": "DoorDash lists a 15% service fee on most Massachusetts orders plus a delivery fee, possible small-order fee and tax; restaurants may also price their app menu higher.",
+        "src": "doordash-fees"
+      },
+      {
+        "q": "Which cost should you not try to cut?",
+        "options": [
+          "The tip",
+          "The service fee",
+          "The delivery fee"
+        ],
+        "answer": 0,
+        "why": "DoorDash says every tipped dollar goes to the Dasher. Cut fees with pickup or a group order instead.",
+        "src": "doordash-fees"
+      },
+      {
+        "q": "Is a delivery membership worth it?",
+        "options": [
+          "Always, delivery becomes free",
+          "Only if you'd order that often anyway",
+          "Never"
+        ],
+        "answer": 1,
+        "why": "DashPass lowers the service fee to 5% on eligible restaurant orders; it saves money only on orders you were going to place anyway.",
+        "src": "doordash-fees"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your pickup card",
+    "checklist": [
+      "Order ahead for pickup on the restaurant's own app",
+      "Pick a pickup spot on your way home (T stop, gym, office)",
+      "Keep the tip; cut fees with pickup or one group order",
+      "Keep a membership only if you'd order that often anyway",
+      "On delivery nights: search the dish, choose the bowl, ask for extra veg",
+      "Order two meals and fridge the second within two hours"
+    ],
+    "prompt": "Be my practical older sister. I order delivery a lot and I suspect the fees are eating my money, but I'm not going to start cooking every night.\nGround rules: whole foods where possible, no supplements, no calorie counting, protein first then a plant, Indian food welcome, and tell me when something needs a doctor.\nHelp me move most of my orders to pickup: which of my usual places I could pick up from on my way home, how to order ahead, and whether my delivery membership is worth keeping.\nFor nights delivery is the right call, give me one bowl-style order per place with a vegetable in it.\nNever suggest skimping on the tip.\nAsk me three questions first (my usual places, my route home, how often I order), then give me a plan for this week."
+  },
+  "careLine": "If delivery costs are crowding out groceries or rent, call the National Hunger Hotline (1-866-348-6479), Project Bread's FoodSource Hotline in Massachusetts (1-800-645-8333) or 211. If you're ordering in because you're sick and can't keep fluids down, call your doctor.",
+  "related": [
+    "order-out-by-budget",
+    "supermarket-is-takeout",
+    "the-app-at-10pm"
+  ],
+  "refs": {
+    "doordash-fees": {
+      "title": "What fees do I pay? (DoorDash Help Center)",
+      "url": "https://help.doordash.com/en-us/consumers/article/what-fees-do-i-pay"
+    },
+    "doordash-menu": {
+      "title": "How Menu Pricing Could Impact Your Sales (DoorDash Merchant Learning Center, 2024)",
+      "url": "https://merchants.doordash.com/en-us/learning-center/menu-pricing-insights"
+    },
+    "chipotle-order": {
+      "title": "Chipotle burrito bowl builder (pickup, 553 Boylston St, Boston)",
+      "url": "https://www.chipotle.com/order/build/burrito-bowl"
+    },
+    "nbcla2021": {
+      "title": "Instacart Might Be Costing You More Than You Realize (NBC Los Angeles)",
+      "url": "https://www.nbclosangeles.com/investigations/instacart-cost-delivery-fee/2524359/"
+    },
+    "wang2021": {
+      "title": "Hunger for home delivery: cross-sectional analysis of the nutritional quality of complete menus on an online food delivery platform in Australia",
+      "url": "https://research.bond.edu.au/en/publications/hunger-for-home-delivery-cross-sectional-analysis-of-the-nutritio/"
+    },
+    "fsis-leftovers": {
+      "title": "Leftovers and Food Safety (USDA FSIS)",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+    }
+  }
+}

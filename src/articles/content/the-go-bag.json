@@ -1,0 +1,333 @@
+{
+  "slug": "the-go-bag",
+  "title": "The bag that saves dinner",
+  "dek": "Caught out with nothing to eat, again? Eat something now, then build a no-fridge bag that waits for you.",
+  "skim": [
+    "Eat something now: milk or yogurt, a banana, plain nuts, then a proper dinner.",
+    "Pack a no-fridge bag: roasted chana, nuts, crackers, whole fruit, one pull-tab can.",
+    "Restock after use, keep perishables cold, and pack nut butters small for flights."
+  ],
+  "hand": {
+    "word": "झोला",
+    "latin": "jhola",
+    "gloss": "cloth bag"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Long days, late trains, delays, hospital nights",
+  "personas": [
+    "P-E02",
+    "P-E03",
+    "P-E04"
+  ],
+  "intents": [
+    "go bag snacks",
+    "emergency snacks for my bag",
+    "shelf stable protein snacks",
+    "roasted chana snack travel",
+    "snacks that dont need fridge",
+    "non perishable protein",
+    "what to keep in my purse snack",
+    "desk drawer snacks healthy",
+    "how long can packed lunch stay out",
+    "lunch in hot car safe",
+    "tiffin kitna der bahar rakh sakte",
+    "is yogurt ok without fridge",
+    "always caught without food",
+    "car snacks healthy",
+    "vending machine healthy",
+    "vending machine protein",
+    "travel snacks indian",
+    "keep forgetting to eat"
+  ],
+  "tags": [
+    "snacks",
+    "travel",
+    "food-safety",
+    "protein",
+    "planning",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-tiffin",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Right now, with what's near",
+      "steps": [
+        {
+          "text": "Third time this month: the meeting ran long, the Red Line stalled, it's 7:15 and you've eaten nothing since noon. Let's fix tonight, then fix it for good.",
+          "cue": "🚇 7:15 pm",
+          "beats": [
+            "Third time this month: the meeting ran long,",
+            "the Red Line stalled, it's 7:15 and you've eaten nothing since noon.",
+            "Let's fix tonight, then fix it for good."
+          ],
+          "mark": "fix tonight, then fix it for good"
+        },
+        {
+          "text": "Nearest store: milk or a yogurt, a banana, plain nuts. That's a real snack-meal. Eat it standing up if you have to.",
+          "cue": "🥛 eat now",
+          "beats": [
+            "Nearest store: milk or a yogurt, a banana, plain nuts.",
+            "That's a real snack-meal.",
+            "Eat it standing up if you have to."
+          ],
+          "mark": "That's a real snack-meal."
+        },
+        {
+          "text": "Only a vending machine? Pick the item whose first ingredient is nuts, peanuts, seeds, cheese or fruit. That's the CDC's snack test too.",
+          "cue": "🥜 first ingredient",
+          "fact": {
+            "claim": "CDC food service sample standards: for packaged snacks, one qualifying option is that the first ingredient is a fruit, vegetable, dairy product or protein food.",
+            "src": "cdc-snack"
+          },
+          "beats": [
+            "Only a vending machine?",
+            "Pick the item whose first ingredient is nuts, peanuts, seeds, cheese or fruit.",
+            "That's the CDC's snack test too."
+          ],
+          "mark": "whose first ingredient is nuts"
+        },
+        {
+          "text": "Then have a proper dinner when you get home, even a small one. No skipping it because you 'already snacked'. You're refuelling, not keeping score.",
+          "cue": "🍲 still dinner",
+          "beats": [
+            "Then have a proper dinner when you get home, even a small one.",
+            "No skipping it because you 'already snacked'.",
+            "You're refuelling, not keeping score."
+          ],
+          "mark": "have a proper dinner"
+        }
+      ]
+    },
+    {
+      "title": "Build the bag (no fridge needed)",
+      "steps": [
+        {
+          "text": "The core: roasted chana, peanuts or almonds, a small jar of peanut butter, khakhra or whole-grain crackers, and whole fruit like apples or bananas.",
+          "cue": "🎒 the core",
+          "beats": [
+            "The core: roasted chana, peanuts or almonds, a small jar of peanut butter, khakhra or whole-grain crackers,",
+            "and whole fruit like apples or bananas."
+          ],
+          "mark": "roasted chana, peanuts or almonds"
+        },
+        {
+          "text": "Add one pull-tab can: tuna, sardines or chickpeas. Protein that waits in a drawer for the day you need it.",
+          "cue": "🥫 one can",
+          "beats": [
+            "Add one pull-tab can: tuna, sardines or chickpeas.",
+            "Protein that waits in a drawer for the day you need it."
+          ],
+          "mark": "Add one pull-tab can"
+        },
+        {
+          "text": "Why these: CDC's perishable list is animal proteins, milk products, cut fruit, some vegetables and cooked leftovers. Whole fruit, nuts and roasted chana aren't on it.",
+          "cue": "✅ no clock",
+          "fact": {
+            "claim": "CDC lists animal proteins such as beef, pork and fish, milk-based products, sliced or cut fruit, some vegetables and cooked leftovers as perishable foods.",
+            "src": "cdc-foodsafety"
+          },
+          "beats": [
+            "Why these: CDC's perishable list is animal proteins, milk products, cut fruit, some vegetables and cooked leftovers.",
+            "Whole fruit, nuts and roasted chana aren't on it."
+          ],
+          "mark": "Whole fruit, nuts and roasted chana"
+        },
+        {
+          "text": "Nuts, seeds and nut butters even get a pass on CDC's saturated-fat limit for snacks. Count them in without side-eye.",
+          "cue": "🥜 nuts are fine",
+          "fact": {
+            "claim": "CDC food service sample standards exempt nuts, seeds and nut/seed butters from the saturated-fat limit for snacks.",
+            "src": "cdc-snack"
+          },
+          "beats": [
+            "Nuts, seeds and nut butters even get a pass on CDC's saturated-fat limit for snacks.",
+            "Count them in without side-eye."
+          ],
+          "mark": "Count them in without side-eye."
+        },
+        {
+          "text": "Your if-then card: if I eat from the bag, then I restock it that night. A bag is only useful full.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Your if-then card: if I eat from the bag, then I restock it that night.",
+            "A bag is only useful full."
+          ],
+          "mark": "then I restock it that night"
+        }
+      ]
+    },
+    {
+      "title": "What needs ice, what flies",
+      "steps": [
+        {
+          "text": "Yogurt, paneer, boiled eggs and cut fruit are perishable: out of the fridge max 2 hours, or 1 hour above 90°F, like a hot car.",
+          "cue": "🧊 2-hour rule",
+          "fact": {
+            "claim": "CDC: never leave perishable food out for more than 2 hours, or 1 hour if exposed to temperatures above 90°F, like a hot car or picnic.",
+            "src": "cdc-foodsafety"
+          },
+          "beats": [
+            "Yogurt, paneer, boiled eggs and cut fruit are perishable:",
+            "out of the fridge max 2 hours, or 1 hour above 90°F, like a hot car."
+          ],
+          "mark": "out of the fridge max 2 hours"
+        },
+        {
+          "text": "Tiffin sat in a hot car all afternoon? Bin the perishable part. Eat the whole fruit and nuts, buy a protein on the way.",
+          "cue": "🗑️ when in doubt",
+          "beats": [
+            "Tiffin sat in a hot car all afternoon?",
+            "Bin the perishable part.",
+            "Eat the whole fruit and nuts, buy a protein on the way."
+          ],
+          "mark": "Bin the perishable part."
+        },
+        {
+          "text": "Flying? Solid food is fine in carry-on; liquids and gels over 3.4 oz aren't. Treat peanut butter and hummus like gels and pack small.",
+          "cue": "✈️ solids fly",
+          "fact": {
+            "claim": "TSA: solid food items can go in carry-on or checked bags; liquid or gel food items larger than 3.4 oz are not allowed in carry-on bags.",
+            "src": "tsa-food"
+          },
+          "beats": [
+            "Flying?",
+            "Solid food is fine in carry-on; liquids and gels over 3.4 oz aren't.",
+            "Treat peanut butter and hummus like gels and pack small."
+          ],
+          "mark": "Solid food is fine in carry-on"
+        },
+        {
+          "text": "Allergies at home? Check labels on every refill, since recipes change. The nine major US allergens include sesame and peanuts.",
+          "cue": "⚠️ check labels",
+          "fact": {
+            "claim": "FDA: the major food allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame.",
+            "src": "fda-allergies"
+          },
+          "beats": [
+            "Allergies at home?",
+            "Check labels on every refill, since recipes change.",
+            "The nine major US allergens include sesame and peanuts."
+          ],
+          "mark": "Check labels on every refill"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Bag check",
+    "items": [
+      {
+        "q": "Which belongs in a bag with no ice?",
+        "options": [
+          "Yogurt cup",
+          "Roasted chana and an apple",
+          "Boiled eggs"
+        ],
+        "answer": 1,
+        "why": "Milk products, eggs and other animal proteins are perishable; whole fruit and roasted chana are not on CDC's list.",
+        "src": "cdc-foodsafety"
+      },
+      {
+        "q": "Packed lunch with paneer sat in a 95°F car for two hours. Now?",
+        "options": [
+          "Eat it, it's only two hours",
+          "Throw out the paneer part",
+          "Smell it to decide"
+        ],
+        "answer": 1,
+        "why": "Above 90°F the limit is 1 hour. Smell isn't a reliable test; when in doubt, throw it out.",
+        "src": "cdc-foodsafety"
+      },
+      {
+        "q": "Can a big jar of peanut butter go in your carry-on?",
+        "options": [
+          "Yes, it's solid",
+          "Treat it like a gel: over 3.4 oz won't fly in carry-on",
+          "Only if unopened"
+        ],
+        "answer": 1,
+        "why": "Liquid and gel foods over 3.4 oz aren't allowed in carry-on; spreads are safest treated as gels.",
+        "src": "tsa-food"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your go-bag card",
+    "checklist": [
+      "Pack roasted chana, nuts, a small peanut butter, khakhra or crackers",
+      "Add two whole fruits and one pull-tab can of fish or chickpeas",
+      "Restock the same night you use it",
+      "Perishables only with an ice pack, and out no more than 2 hours",
+      "Vending backup: first ingredient nuts, seeds, cheese or fruit",
+      "Flying: keep spreads small or pack them in checked bags",
+      "Still eat a real dinner after a bag snack"
+    ],
+    "shop": [
+      "Roasted chana",
+      "Peanuts",
+      "Almonds",
+      "Peanut butter",
+      "Khakhra",
+      "Whole-grain crackers",
+      "Apples",
+      "Bananas",
+      "Canned tuna",
+      "Canned chickpeas"
+    ],
+    "calendar": [
+      {
+        "title": "Restock the go-bag",
+        "time": "20:00",
+        "minutes": 10,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Chana, nuts, peanut butter, crackers, two fruits, one can. Swap out anything old."
+      }
+    ],
+    "prompt": "You are my coach for not getting caught out without food.\nGround rules: whole foods, no supplements and no protein bars, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI keep ending up hungry with nothing to eat: long workdays, delays, commutes, sometimes travel.\nHelp me build a small bag that needs no fridge, with protein and fruit, that fits my bag or desk, and a simple restock habit.\nTell me which foods need ice and how long they can sit out, and which ones are fine on a plane.\nAsk me three questions first, then give me a packing list for this week."
+  },
+  "careLine": "Feeling shaky, sweaty or confused when you go long without food, especially on diabetes medicine: talk to your doctor about it. Lips or throat swelling after a snack: epinephrine if prescribed, then emergency services.",
+  "related": [
+    "back-on-track",
+    "road-trip-packed",
+    "stranded-at-the-gate",
+    "snack-duty"
+  ],
+  "refs": {
+    "cdc-snack": {
+      "title": "Sample Language: Nutrition (Food Service Guidelines Toolkit)",
+      "url": "https://www.cdc.gov/food-service-guidelines-toolkit/php/strategize-act/policies-and-contracts-policy-framework-for-nutrition.html"
+    },
+    "cdc-foodsafety": {
+      "title": "Four Steps to Food Safety",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    "tsa-food": {
+      "title": "What Can I Bring? Food",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    },
+    "fda-allergies": {
+      "title": "Food Allergies",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+    }
+  }
+}

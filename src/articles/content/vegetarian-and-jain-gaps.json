@@ -1,0 +1,410 @@
+{
+  "slug": "vegetarian-and-jain-gaps",
+  "title": "Vegetarian, done right",
+  "dek": "B12, iron, zinc and protein for vegetarian and Jain kitchens: what to pair, what to test, what to ask.",
+  "skim": [
+    "Ask your doctor for a B12 blood test; milk, curd, paneer and eggs supply it.",
+    "Squeeze lemon on dal and move chai an hour away from meals.",
+    "Pair cereal with pulse; flavour with hing, jeera, tomato, curry leaves and lemon."
+  ],
+  "hand": {
+    "word": "शाकाहारी",
+    "latin": "shakahari",
+    "gloss": "vegetarian"
+  },
+  "kind": "home",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any week, any kitchen without meat",
+  "personas": [
+    "P-H5",
+    "P-L1"
+  ],
+  "intents": [
+    "vegetarian b12 deficiency",
+    "jain diet protein",
+    "jain food no onion garlic protein",
+    "iron for vegetarians indian",
+    "do vegetarians get enough protein",
+    "why am i always tired vegetarian",
+    "lemon on dal iron",
+    "does chai block iron",
+    "zinc vegetarian diet",
+    "which test for b12",
+    "teenage girl anaemia vegetarian",
+    "no root vegetables diet nutrition"
+  ],
+  "tags": [
+    "vegetarian",
+    "jain",
+    "b12",
+    "iron",
+    "zinc",
+    "protein"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-gaps",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The B12 talk",
+      "steps": [
+        {
+          "text": "Dinner before sunset. No onion, no garlic, no potato. Still the best dal in the building. Your kitchen works. Let's just check three gaps.",
+          "cue": "🌅 before sunset",
+          "beats": [
+            "Dinner before sunset. No onion, no garlic, no potato.",
+            "Still the best dal in the building.",
+            "Your kitchen works.",
+            "Let's just check three gaps."
+          ],
+          "mark": "Your kitchen works."
+        },
+        {
+          "text": "B12 is made only by bacteria, and plants don't carry it. In a vegetarian kitchen, milk, curd, paneer and eggs are the natural sources.",
+          "cue": "🦠 bacteria-made",
+          "fact": {
+            "claim": "Vitamin B12 is made only by microbes; natural dietary sources are animal foods, so vegetarian and vegan diets carry higher deficiency risk.",
+            "src": "ods-b12"
+          },
+          "beats": [
+            "B12 is made only by bacteria, and plants don't carry it.",
+            "In a vegetarian kitchen, milk, curd, paneer and eggs are the natural sources."
+          ],
+          "mark": "made only by bacteria"
+        },
+        {
+          "text": "Dairy counts. A cup of milk has about 1.3 µg, and dairy B12 is absorbed roughly three times better than B12 from meat.",
+          "cue": "🥛 dairy counts",
+          "fact": {
+            "claim": "ODS: 2% milk has about 1.3 µg B12 per cup; dairy B12 is about three times as bioavailable as meat B12.",
+            "src": "ods-b12"
+          },
+          "beats": [
+            "Dairy counts.",
+            "A cup of milk has about 1.3 µg, and dairy B12 is absorbed roughly three times better than B12 from meat."
+          ],
+          "mark": "Dairy counts."
+        },
+        {
+          "text": "In 119 healthy vegetarian graduates in Pune, about half were B12-deficient by the study's definition. Feeling fine is not a test result.",
+          "cue": "🧪 half of them",
+          "fact": {
+            "claim": "In 119 healthy vegetarian graduates in Pune, about half were B12-deficient by the authors' definition.",
+            "src": "naik2018"
+          },
+          "beats": [
+            "In 119 healthy vegetarian graduates in Pune, about half were B12-deficient by the study's definition.",
+            "Feeling fine is not a test result."
+          ],
+          "mark": "Feeling fine is not a test result."
+        },
+        {
+          "text": "So ask your doctor for a B12 blood test. If you're low, they decide the fix, often a prescription. Not us, not a reel, not the chemist uncle.",
+          "cue": "🩺 ask for the test",
+          "beats": [
+            "So ask your doctor for a B12 blood test.",
+            "If you're low, they decide the fix, often a prescription.",
+            "Not us, not a reel, not the chemist uncle."
+          ],
+          "mark": "a B12 blood test"
+        }
+      ]
+    },
+    {
+      "title": "Iron and zinc, unlocked",
+      "steps": [
+        {
+          "text": "Vegetarians need about 1.8 times more iron, because plant iron is absorbed less. That's chemistry, not a character flaw.",
+          "cue": "⚙️ 1.8×",
+          "fact": {
+            "claim": "US guidance sets iron needs for vegetarians at about 1.8 times the RDA because nonheme iron is less bioavailable.",
+            "src": "ods-iron"
+          },
+          "beats": [
+            "Vegetarians need about 1.8 times more iron, because plant iron is absorbed less.",
+            "That's chemistry, not a character flaw."
+          ],
+          "mark": "about 1.8 times more iron"
+        },
+        {
+          "text": "Squeeze lemon on the dal. Add amla, guava or tomato. Vitamin C strongly improves the absorption of plant iron.",
+          "cue": "🍋 lemon on dal",
+          "fact": {
+            "claim": "Vitamin C strongly improves non-heme iron absorption.",
+            "src": "lpi-iron"
+          },
+          "beats": [
+            "Squeeze lemon on the dal.",
+            "Add amla, guava or tomato.",
+            "Vitamin C strongly improves the absorption of plant iron."
+          ],
+          "mark": "Squeeze lemon on the dal."
+        },
+        {
+          "text": "Move the chai an hour away from meals. In absorption studies, black tea with a meal cut iron uptake by 79 to 94%. Milk didn't rescue it.",
+          "cue": "☕ chai at 4",
+          "fact": {
+            "claim": "Black tea with a test meal reduced non-haem iron absorption by 79–94%; adding milk made little difference.",
+            "src": "hurrell1999"
+          },
+          "beats": [
+            "Move the chai an hour away from meals.",
+            "In absorption studies, black tea with a meal cut iron uptake by 79 to 94%.",
+            "Milk didn't rescue it."
+          ],
+          "mark": "Move the chai an hour away"
+        },
+        {
+          "text": "No roots needed for iron: per 100 g, whole chana has 6.8 mg, whole urad 6.0, and ragi and amaranth leaves 4.6 each.",
+          "cue": "🫘 chana 6.8",
+          "fact": {
+            "claim": "IFCT 2017: whole Bengal gram 6.8 mg, whole black gram 6.0 mg, ragi 4.6 mg and green amaranth leaves 4.6 mg iron per 100 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "No roots needed for iron:",
+            "per 100 g, whole chana has 6.8 mg, whole urad 6.0, and ragi and amaranth leaves 4.6 each."
+          ],
+          "mark": "No roots needed for iron"
+        },
+        {
+          "text": "Zinc gets blocked by phytate in grains and pulses. Soaking, and fermented foods like idli and dhokla, can help you absorb more.",
+          "cue": "🫓 ferment it",
+          "fact": {
+            "claim": "Phytate in legumes and whole grains binds zinc; soaking beans, grains and seeds and eating fermented foods can improve zinc absorption.",
+            "src": "ods-zn"
+          },
+          "beats": [
+            "Zinc gets blocked by phytate in grains and pulses.",
+            "Soaking, and fermented foods like idli and dhokla, can help you absorb more."
+          ],
+          "mark": "fermented foods like idli and dhokla"
+        }
+      ]
+    },
+    {
+      "title": "Protein, no meat required",
+      "steps": [
+        {
+          "text": "Well-planned vegetarian diets are adequate at every life stage, says the Academy of Nutrition and Dietetics. 'Plan' is the key word.",
+          "cue": "✅ every age",
+          "fact": {
+            "claim": "The Academy of Nutrition and Dietetics states that appropriately planned vegetarian diets are healthful and nutritionally adequate for all stages of the life cycle.",
+            "src": "melina2016"
+          },
+          "beats": [
+            "Well-planned vegetarian diets are adequate at every life stage, says the Academy of Nutrition and Dietetics.",
+            "'Plan' is the key word."
+          ],
+          "mark": "adequate at every life stage"
+        },
+        {
+          "text": "Cereal plus pulse covers all the essential amino acids: dal-chawal, rajma-roti, idli-sambar. Your thali figured this out centuries ago.",
+          "cue": "🍛 grain + dal",
+          "fact": {
+            "claim": "ICMR-NIN notes that cereals combined with pulses provide all essential amino acids.",
+            "src": "icmr-dgi"
+          },
+          "beats": [
+            "Cereal plus pulse covers all the essential amino acids:",
+            "dal-chawal, rajma-roti, idli-sambar.",
+            "Your thali figured this out centuries ago."
+          ],
+          "mark": "Cereal plus pulse"
+        },
+        {
+          "text": "A Jain protein day: moong dal chilla, paneer bhurji with tomato, chana, curd, peanuts, roasted makhana. Every family's rules differ, so ask before you cook for one.",
+          "cue": "🥜 Jain day",
+          "beats": [
+            "A Jain protein day:",
+            "moong dal chilla, paneer bhurji with tomato, chana, curd, peanuts, roasted makhana.",
+            "Every family's rules differ, so ask before you cook for one."
+          ],
+          "mark": "ask before you cook for one"
+        },
+        {
+          "text": "No onion-garlic flavour: hing in hot ghee, jeera, tomato, curry leaves, lemon. Buying hing? Some brands cut it with wheat flour, so read the label.",
+          "cue": "🧂 hing check",
+          "fact": {
+            "claim": "Compounded asafoetida is resin cut with flour, and some brands use wheat flour.",
+            "src": "beyondceliac-spices"
+          },
+          "beats": [
+            "No onion-garlic flavour:",
+            "hing in hot ghee, jeera, tomato, curry leaves, lemon.",
+            "Buying hing? Some brands cut it with wheat flour, so read the label."
+          ],
+          "mark": "read the label"
+        },
+        {
+          "text": "Teen girls, listen up: 59.1% of Indian girls aged 15 to 19 were anaemic in NFHS-5. Always tired? Ask for a haemoglobin test.",
+          "cue": "👧 get tested",
+          "fact": {
+            "claim": "NFHS-5 (2019–21) found anaemia in 59.1% of girls aged 15–19, the highest of any age band among women.",
+            "src": "nfhs5"
+          },
+          "beats": [
+            "Teen girls, listen up:",
+            "59.1% of Indian girls aged 15 to 19 were anaemic in NFHS-5.",
+            "Always tired? Ask for a haemoglobin test."
+          ],
+          "mark": "Ask for a haemoglobin test."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Pair it right",
+    "items": [
+      {
+        "q": "Best drink partner for an iron-rich dal lunch?",
+        "options": [
+          "A cup of chai",
+          "Lemon or amla on the side",
+          "Coffee"
+        ],
+        "answer": 1,
+        "why": "Vitamin C helps plant iron; tea with a meal cut absorption by 79–94%.",
+        "src": "hurrell1999"
+      },
+      {
+        "q": "Where does B12 come from in a vegetarian kitchen?",
+        "options": [
+          "Spinach",
+          "Milk, curd, paneer and eggs",
+          "Dal"
+        ],
+        "answer": 1,
+        "why": "Plants don't carry B12; natural sources are animal foods, including dairy.",
+        "src": "ods-b12"
+      },
+      {
+        "q": "Can a vegetarian diet cover protein needs?",
+        "options": [
+          "Only with meat",
+          "Yes, when it's well planned",
+          "Only with powders"
+        ],
+        "answer": 1,
+        "why": "The Academy of Nutrition and Dietetics says planned vegetarian diets are adequate at every life stage.",
+        "src": "melina2016"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your vegetarian card",
+    "checklist": [
+      "Ask your doctor for B12 and haemoglobin tests at your next visit",
+      "Put milk, curd or paneer in at least two meals a day",
+      "Squeeze lemon on dal, or add amla, guava or tomato to iron-rich meals",
+      "Move chai to an hour before or after meals",
+      "Eat whole chana or urad at least three times a week",
+      "Make one fermented dish a week: idli, dosa or dhokla",
+      "Pair a grain with a pulse at lunch and dinner"
+    ],
+    "shop": [
+      "Whole chana",
+      "Whole urad",
+      "Moong dal",
+      "Ragi flour",
+      "Amaranth leaves",
+      "Milk",
+      "Plain curd",
+      "Paneer",
+      "Lemons",
+      "Amla",
+      "Guava",
+      "Tomatoes",
+      "Peanuts",
+      "Hing (check the label)"
+    ],
+    "calendar": [
+      {
+        "title": "Book B12 and haemoglobin test",
+        "time": "10:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "Ask your doctor; they decide what, if anything, to prescribe."
+      },
+      {
+        "title": "Chai break, away from lunch",
+        "time": "16:00",
+        "minutes": 15,
+        "repeat": "daily",
+        "count": 21,
+        "note": "Tea with a meal blocks plant iron; mid-afternoon is a better slot."
+      }
+    ],
+    "prompt": "You are my vegetarian food coach for an Indian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, and tell me when something needs a doctor or a blood test.\nMy household is lacto-vegetarian, and some days we follow Jain rules (no onion, garlic, potato or other root vegetables, and eating before sunset).\nHelp me cover protein, iron, zinc and B12 from food: grain-and-pulse pairings, vitamin C with iron-rich meals, tea away from meals, dairy at most meals, and fermented dishes.\nIf I mention tiredness, tingling, heavy periods or pregnancy, tell me to ask my doctor for tests instead of guessing.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Tired all the time, breathless, tingling hands or feet, or heavy periods? Ask your doctor for haemoglobin and B12 tests; if anything is low, your doctor may prescribe treatment. Pregnant or planning to be? Talk to your OB about B12 and iron early.",
+  "related": [
+    "vegetarian-muscle",
+    "teen-fuel",
+    "fasting-season",
+    "grandma-was-right"
+  ],
+  "refs": {
+    "ods-b12": {
+      "title": "Vitamin B12 — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+    },
+    "naik2018": {
+      "title": "Identification of vitamin B12 deficiency in vegetarian Indians",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29446340/"
+    },
+    "ods-iron": {
+      "title": "Iron — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+    },
+    "lpi-iron": {
+      "title": "Iron",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/iron"
+    },
+    "hurrell1999": {
+      "title": "Inhibition of non-haem iron absorption in man by polyphenolic-containing beverages",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10999016/"
+    },
+    "ifct": {
+      "title": "Indian Food Composition Tables 2017, Table 5: Minerals and Trace Elements",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf"
+    },
+    "ods-zn": {
+      "title": "Zinc — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+    },
+    "melina2016": {
+      "title": "Position of the Academy of Nutrition and Dietetics: vegetarian diets",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/"
+    },
+    "icmr-dgi": {
+      "title": "Dietary Guidelines for Indians, 2024",
+      "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+    },
+    "beyondceliac-spices": {
+      "title": "Which Spices, Seasonings and Herbs are Gluten-Free?",
+      "url": "https://www.beyondceliac.org/gluten-free-diet/is-it-gluten-free/spices-seasonings-herbs/"
+    },
+    "nfhs5": {
+      "title": "National Family Health Survey (NFHS-5), 2019–21: India Report",
+      "url": "https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf"
+    }
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "slug": "journey-of-an-energy-drink",
+  "title": "What's inside an energy drink",
+  "dek": "One label, read line by line. The caffeine is the main act; the blend amounts aren't disclosed. Not for teens.",
+  "skim": [
+    "Teens: pediatricians say energy-drink stimulants have no place in your diet.",
+    "One 200 mg can is EFSA's single-dose line for healthy adults.",
+    "Half the caffeine can still be circulating hours later; mind your bedtime."
+  ],
+  "hand": {
+    "word": "नींद",
+    "latin": "neend",
+    "gloss": "sleep"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time a can looks like the answer",
+  "personas": ["P-F2", "P-L2"],
+  "intents": [
+    "what's in an energy drink",
+    "how much caffeine in an energy drink",
+    "are energy drinks bad for you",
+    "is celsius safe",
+    "energy drink before exam",
+    "energy drinks for teens",
+    "can a 16 year old drink energy drinks",
+    "what is taurine",
+    "what is guarana",
+    "energy drink and alcohol",
+    "energy drink at night can't sleep",
+    "how many energy drinks a day is safe",
+    "caffeine powder dangerous",
+    "red bull monster celsius caffeine",
+    "energy drink peeke neend nahi aati",
+    "pre workout drink caffeine"
+  ],
+  "tags": ["science", "journey", "caffeine", "energy-drinks", "teens", "labels"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-treats",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "The teen box, then the label",
+      "steps": [
+        {
+          "text": "Teen box first. Pediatricians say the caffeine and other stimulants in energy drinks have no place in children's or teens' diets. The can below says not for under-18s, too.",
+          "cue": "🛑 teen box",
+          "fact": {
+            "claim": "American Academy of Pediatrics clinical report (2011): caffeine and other stimulant substances contained in energy drinks have no place in the diet of children and adolescents.",
+            "src": "aap2011"
+          },
+          "beats": [
+            "Teen box first.",
+            "Pediatricians say the caffeine and other stimulants in energy drinks have no place in children's or teens' diets.",
+            "The can below says not for under-18s, too."
+          ]
+        },
+        {
+          "text": "Our example, picked only because its label is public: Celsius Sparkling Orange, 12 fl oz. A retailer's label lists 200 mg caffeine, 0 g sugar and sucralose.",
+          "cue": "🥫 one can",
+          "fact": {
+            "claim": "Giant Food product listing for Celsius Live Fit Sparkling Orange, 12 oz can: caffeine content 200 mg; 10 calories, 0 g sugar; ingredients include sucralose.",
+            "src": "giantCelsius"
+          },
+          "beats": [
+            "Our example, picked only because its label is public: Celsius Sparkling Orange, 12 fl oz.",
+            "A retailer's label lists 200 mg caffeine, 0 g sugar and sucralose."
+          ],
+          "mark": "200 mg caffeine"
+        },
+        {
+          "text": "The rest of the list: taurine, guarana seed extract, caffeine, green tea extract, glucuronolactone, ginger root and B vitamins. How much of each, the label doesn't say.",
+          "cue": "📜 the blend",
+          "fact": {
+            "claim": "Giant Food listing, ingredients: carbonated water, citric acid, taurine, guarana seed extract, caffeine, green tea extract, sucralose, calcium carbonate, ascorbic acid, glucuronolactone, ginger root extract, B vitamins, chromium chelate, biotin; amounts of the blend are not listed.",
+            "src": "giantCelsius"
+          },
+          "beats": [
+            "The rest of the list: taurine, guarana seed extract, caffeine, green tea extract, glucuronolactone, ginger root and B vitamins.",
+            "How much of each, the label doesn't say."
+          ],
+          "mark": "the label doesn't say"
+        },
+        {
+          "text": "Label warnings: 'Do not exceed (2) servings per day,' and not for children under 18 or women who are pregnant or nursing. Relish describes it; we don't recommend it.",
+          "cue": "⚠️ warnings",
+          "fact": {
+            "claim": "Giant Food listing, warnings: 'Do not exceed (2) servings per day'; not recommended for children under 18 or women pregnant or nursing.",
+            "src": "giantCelsius"
+          },
+          "beats": [
+            "Label warnings: 'Do not exceed (2) servings per day,' and not for children under 18 or women who are pregnant or nursing.",
+            "Relish describes it; we don't recommend it."
+          ]
+        },
+        {
+          "text": "Guarana counts as caffeine too: its seeds can be up to 6% caffeine. Whether the 200 mg includes guarana's share, we couldn't confirm. Check the can.",
+          "cue": "🌰 guarana",
+          "fact": {
+            "claim": "Schimpl et al. 2013 review: guarana is valued for its stimulant property because of its high caffeine content, which can be up to 6% in the seeds.",
+            "src": "schimpl2013"
+          },
+          "beats": [
+            "Guarana counts as caffeine too: its seeds can be up to 6% caffeine.",
+            "Whether the 200 mg includes guarana's share, we couldn't confirm.",
+            "Check the can."
+          ],
+          "mark": "Guarana counts as caffeine too"
+        }
+      ]
+    },
+    {
+      "title": "The caffeine, start to finish",
+      "steps": [
+        {
+          "text": "The rule for healthy adults: EFSA says single doses up to 200 mg, and up to 400 mg a day, raise no safety concerns. One can is that whole single dose.",
+          "cue": "📏 the line",
+          "fact": {
+            "claim": "EFSA 2015: for healthy adults, single doses of caffeine up to 200 mg (about 3 mg/kg) and intakes up to 400 mg per day (about 5.7 mg/kg) do not raise safety concerns, except in pregnancy.",
+            "src": "efsaCaffeine"
+          },
+          "beats": [
+            "The rule for healthy adults: EFSA says single doses up to 200 mg, and up to 400 mg a day, raise no safety concerns.",
+            "One can is that whole single dose."
+          ],
+          "mark": "One can is that whole single dose."
+        },
+        {
+          "text": "Cans vary a lot. FDA puts energy drinks at 41 to 246 mg per 12 oz. So 'one can' tells you little until you read the number.",
+          "cue": "🔢 read it",
+          "fact": {
+            "claim": "FDA: energy drinks contain 41–246 mg caffeine per 12 fl oz (and 54–328 mg per 16 fl oz).",
+            "src": "fdaCaffeine"
+          },
+          "beats": [
+            "Cans vary a lot.",
+            "FDA puts energy drinks at 41 to 246 mg per 12 oz.",
+            "So 'one can' tells you little until you read the number."
+          ],
+          "mark": "read the number"
+        },
+        {
+          "text": "Then the coffee journey: almost fully absorbed within about 45 minutes, cleared by liver CYP1A2. With a 2.5 to 4.5 hour half-life, half is still circulating hours later.",
+          "cue": "⏳ hours later",
+          "fact": {
+            "claim": "Malviya et al. 2023: caffeine is almost fully absorbed within 45 minutes; adult half-life varies from 2.5 to 4.5 hours.",
+            "src": "malviya2023"
+          },
+          "beats": [
+            "Then the coffee journey: almost fully absorbed within about 45 minutes, cleared by liver CYP1A2.",
+            "With a 2.5 to 4.5 hour half-life, half is still circulating hours later."
+          ],
+          "mark": "half is still circulating hours later"
+        },
+        {
+          "text": "EFSA: as little as 100 mg close to bedtime can affect sleep in some adults. A 4 pm can is a bedtime decision.",
+          "cue": "🌙 bedtime",
+          "fact": {
+            "claim": "EFSA 2015: single doses of 100 mg (about 1.4 mg/kg) may affect sleep duration and patterns in some adults, particularly when consumed close to bedtime.",
+            "src": "efsaCaffeine"
+          },
+          "beats": [
+            "EFSA: as little as 100 mg close to bedtime can affect sleep in some adults.",
+            "A 4 pm can is a bedtime decision."
+          ],
+          "mark": "a bedtime decision"
+        },
+        {
+          "text": "Who it bends for: if pregnant or breastfeeding, EFSA's line is 200 mg a day, total. For teens it's 3 mg per kg a day, and pediatricians say none.",
+          "cue": "🔀 bends",
+          "fact": {
+            "claim": "EFSA 2015: for pregnant and lactating women, caffeine from all sources up to 200 mg per day raises no safety concerns for the foetus; for children and adolescents a level of 3 mg/kg body weight per day is proposed.",
+            "src": "efsaCaffeine"
+          },
+          "beats": [
+            "Who it bends for: if pregnant or breastfeeding, EFSA's line is 200 mg a day, total.",
+            "For teens it's 3 mg per kg a day, and pediatricians say none."
+          ],
+          "mark": "Who it bends for"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Agency risk assessments pool many studies to find doses with no safety concern. EFSA found the other usual energy-drink ingredients don't change the safety of single caffeine doses up to 200 mg.",
+          "cue": "🏛️ agencies",
+          "fact": {
+            "claim": "EFSA 2015: consumption of other constituents of energy drinks at concentrations commonly present would not affect the safety of single doses of caffeine up to 200 mg.",
+            "src": "efsaCaffeine"
+          },
+          "beats": [
+            "Agency risk assessments pool many studies to find doses with no safety concern.",
+            "EFSA found the other usual energy-drink ingredients don't change the safety of single caffeine doses up to 200 mg."
+          ],
+          "mark": "pool many studies"
+        },
+        {
+          "text": "Taurine and glucuronolactone: in 2009 EFSA found the levels then used 'not of safety concern'. It didn't evaluate energy drinks as a whole.",
+          "cue": "🧪 taurine",
+          "fact": {
+            "claim": "NutraIngredients (2009) reporting EFSA's opinion: taurine and D-glucurono-gamma-lactone at the levels used in energy drinks are not of safety concern; the opinion did not assess the drinks themselves.",
+            "src": "efsa2009press"
+          },
+          "beats": [
+            "Taurine and glucuronolactone: in 2009 EFSA found the levels then used 'not of safety concern'.",
+            "It didn't evaluate energy drinks as a whole."
+          ],
+          "mark": "didn't evaluate energy drinks as a whole"
+        },
+        {
+          "text": "With alcohol? EFSA found up to about 0.65 g per kg of alcohol didn't change single-dose caffeine safety, and caffeine is unlikely to mask feeling drunk. That's not a green light.",
+          "cue": "🍸 not a mixer",
+          "fact": {
+            "claim": "EFSA 2015: alcohol up to about 0.65 g/kg body weight (blood alcohol about 0.08%) would not affect the safety of single caffeine doses up to 200 mg; at these levels caffeine is unlikely to mask the subjective perception of alcohol intoxication.",
+            "src": "efsaCaffeine"
+          },
+          "beats": [
+            "With alcohol?",
+            "EFSA found up to about 0.65 g per kg of alcohol didn't change single-dose caffeine safety, and caffeine is unlikely to mask feeling drunk.",
+            "That's not a green light."
+          ],
+          "mark": "That's not a green light."
+        },
+        {
+          "text": "Labels have limits: blends hide amounts, and retailer copies can be wrong. The page we read tagged this zero-sugar can as containing corn syrup. The can in your hand wins.",
+          "cue": "🔍 check the can",
+          "fact": {
+            "claim": "The Giant Food listing for this 0 g sugar can also carries a product property 'Contains High-Fructose Corn Syrup: true', which does not match its own ingredient list.",
+            "src": "giantCelsius"
+          },
+          "beats": [
+            "Labels have limits: blends hide amounts, and retailer copies can be wrong.",
+            "The page we read tagged this zero-sugar can as containing corn syrup.",
+            "The can in your hand wins."
+          ],
+          "mark": "The can in your hand wins."
+        },
+        {
+          "text": "One hard line: concentrated or powdered caffeine. FDA says toxic effects like seizures can come from about 1,200 mg taken fast, less than half a teaspoon of pure powder.",
+          "cue": "🚫 no powders",
+          "fact": {
+            "claim": "FDA: toxic effects, like seizures, can be observed with rapid consumption of around 1,200 mg of caffeine, or less than 1/2 teaspoon of pure caffeine.",
+            "src": "fdaCaffeine"
+          },
+          "beats": [
+            "One hard line: concentrated or powdered caffeine.",
+            "FDA says toxic effects like seizures can come from about 1,200 mg taken fast, less than half a teaspoon of pure powder."
+          ],
+          "mark": "concentrated or powdered caffeine"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Energy drink check",
+    "items": [
+      {
+        "q": "What do pediatricians say about energy drinks for teens?",
+        "options": ["Fine after sport", "No place in their diet", "One a day is okay"],
+        "answer": 1,
+        "why": "The AAP report says the caffeine and stimulants in energy drinks have no place in children's and teens' diets.",
+        "src": "aap2011"
+      },
+      {
+        "q": "EFSA's single-dose caffeine line for healthy adults is…",
+        "options": ["50 mg", "200 mg", "1,200 mg"],
+        "answer": 1,
+        "why": "Single doses up to 200 mg raise no safety concerns for healthy adults; 1,200 mg taken fast is FDA's toxicity warning.",
+        "src": "efsaCaffeine"
+      },
+      {
+        "q": "Does 'one can' tell you the caffeine dose?",
+        "options": ["Yes, they're all the same", "No: FDA lists 41 to 246 mg per 12 oz", "Only for sugar-free cans"],
+        "answer": 1,
+        "why": "Energy drinks vary widely, so read the milligrams on the can.",
+        "src": "fdaCaffeine"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your can-reading card",
+    "checklist": [
+      "Read the milligrams; cans range from 41 to 246 mg per 12 oz",
+      "Add energy drinks to your chai and coffee when you count the day's caffeine",
+      "Keep cans far from bedtime; even 100 mg can affect sleep",
+      "Under 18, pregnant or nursing: skip them, as the label itself says",
+      "Never use caffeine powders or concentrates",
+      "Don't mix with alcohol to stay up longer",
+      "Tired every afternoon? Try water, a snack with protein, or a short walk first"
+    ],
+    "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods and drinks only, no supplements, no pre-workout products, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nExplain what is in a typical energy drink and what each ingredient does in the body, with the caffeine journey (absorption, the adenosine receptor, liver clearance, sleep) in plain words and one analogy per idea.\nSay clearly which facts come from agency risk assessments, which from studies in people, and which are unknown because the label hides amounts.\nThen help me plan two or three ways to handle afternoon slumps or study nights without energy drinks.\nIf I'm under 18, pregnant or have heart symptoms, tell me to talk to a doctor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Chest pain, a racing or irregular heartbeat, fainting, seizures or confusion after an energy drink: call 911. A child or teen who feels unwell after one should see a doctor today.",
+  "related": ["journey-of-caffeine", "chai-and-coffee-math", "finals-season"],
+  "refs": {
+    "aap2011": {
+      "title": "Sports drinks and energy drinks for children and adolescents: are they appropriate? (AAP clinical report, Pediatrics 2011)",
+      "url": "https://doi.org/10.1542/peds.2011-0965"
+    },
+    "giantCelsius": {
+      "title": "Celsius Live Fit Sparkling Orange Energy Drink, 12 oz can (Giant Food product listing)",
+      "url": "https://giantfoodstores.com/groceries/product/celsius-live-fit-sparkling-orange-energy-drink-12-oz-can/260234"
+    },
+    "schimpl2013": {
+      "title": "Guarana: revisiting a highly caffeinated plant from the Amazon (Schimpl et al., J Ethnopharmacol 2013)",
+      "url": "https://doi.org/10.1016/j.jep.2013.08.023"
+    },
+    "efsaCaffeine": {
+      "title": "Caffeine (EFSA topic page on the 2015 Scientific Opinion)",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
+    },
+    "fdaCaffeine": {
+      "title": "Spilling the Beans: How Much Caffeine is Too Much? (FDA)",
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+    },
+    "malviya2023": {
+      "title": "Caffeine – essentials for anaesthesiologists: a narrative review (Malviya et al., J Anaesthesiol Clin Pharmacol 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10805209/"
+    },
+    "efsa2009press": {
+      "title": "EFSA backs energy drink ingredients (NutraIngredients, 12 February 2009)",
+      "url": "https://www.nutraingredients.com/Article/2009/02/12/EFSA-backs-energy-drink-ingredients/"
+    }
+  }
+}

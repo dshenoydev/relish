@@ -1,0 +1,337 @@
+{
+  "slug": "protein-spread-or-total",
+  "title": "Spread your protein, or total it?",
+  "dek": "The even-split studies, the 30 g myth, and the honest answer: get the total, then anchor one meal.",
+  "skim": [
+    "Get the day's total protein first; it matters most.",
+    "Make at least one meal clearly protein-rich; breakfast is the easy win.",
+    "No 30 g limit: a big protein dinner isn't wasted."
+  ],
+  "hand": {
+    "word": "बाँटना",
+    "latin": "baantna",
+    "gloss": "to share out"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any day you wonder if dinner 'counts'",
+  "personas": [
+    "P-X3",
+    "P-X4",
+    "P-X7"
+  ],
+  "intents": [
+    "protein per meal",
+    "30g protein limit",
+    "30 gram limit",
+    "body can only absorb 30g protein",
+    "protein timing",
+    "protein at breakfast",
+    "even protein",
+    "anabolic window",
+    "is protein wasted if you eat too much at once",
+    "how to spread protein through the day",
+    "protein kitna roz",
+    "breakfast protein indian",
+    "one big protein meal ok",
+    "protein distribution older adults",
+    "bro science protein absorption"
+  ],
+  "tags": [
+    "fitness",
+    "protein",
+    "myths",
+    "protein-timing",
+    "breakfast",
+    "older-adults"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-meals",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The case for spreading",
+      "steps": [
+        {
+          "text": "Chai and two biscuits for breakfast, a light lunch, then dal, paneer and chicken at 9 pm. Familiar? That's a skewed protein day.",
+          "cue": "☕ chai-biscuit",
+          "beats": [
+            "Chai and two biscuits for breakfast, a light lunch, then dal, paneer and chicken at 9 pm.",
+            "Familiar?",
+            "That's a skewed protein day."
+          ],
+          "mark": "a skewed protein day"
+        },
+        {
+          "text": "Spread fans cite a small study: 8 adults ate the same protein evenly or mostly at dinner. Even meals gave 25% more muscle-building over 24 hours.",
+          "cue": "🧪 n = 8",
+          "fact": {
+            "claim": "Mamerow et al. 2014, 7-day crossover in 8 adults: even protein (about 31/30/33 g) versus skewed (about 11/16/63 g) gave 25% higher 24-h mixed muscle protein synthesis. Small study; a marker, not muscle gain.",
+            "src": "mamerow2014"
+          },
+          "beats": [
+            "Spread fans cite a small study: 8 adults ate the same protein evenly or mostly at dinner.",
+            "Even meals gave 25% more muscle-building over 24 hours."
+          ],
+          "mark": "Even meals gave 25% more"
+        },
+        {
+          "text": "Another: after lifting, 20 g every 3 hours beat 10 g every 90 minutes and 40 g every 6 hours. Trained young men, whey, one 12-hour window.",
+          "cue": "⏰ 20 g × 4",
+          "fact": {
+            "claim": "Areta et al. 2013, 24 trained men after resistance exercise, 80 g whey over 12 h: 4 × 20 g every 3 h gave more myofibrillar protein synthesis than 8 × 10 g every 1.5 h or 2 × 40 g every 6 h.",
+            "src": "areta2013"
+          },
+          "beats": [
+            "Another: after lifting, 20 g every 3 hours beat 10 g every 90 minutes and 40 g every 6 hours.",
+            "Trained young men, whey, one 12-hour window."
+          ],
+          "mark": "20 g every 3 hours"
+        },
+        {
+          "text": "The idea is a band rehearsing: four steady practices beat one marathon session the night before the gig. Nice image. Now the other side.",
+          "cue": "🎸 the theory",
+          "beats": [
+            "The idea is a band rehearsing: four steady practices beat one marathon session the night before the gig.",
+            "Nice image.",
+            "Now the other side."
+          ],
+          "mark": "four steady practices"
+        }
+      ]
+    },
+    {
+      "title": "The case for the total",
+      "steps": [
+        {
+          "text": "In 20 adults aged 52 to 75, eating more protein per day raised muscle-building. Even versus uneven meals made no difference.",
+          "cue": "📊 quantity wins",
+          "fact": {
+            "claim": "Kim et al. 2015, randomised trial in 20 adults aged 52–75: 1.5 vs 0.8 g/kg/day raised net protein balance and muscle protein synthesis; even (33/33/33%) vs uneven (15/20/65%) patterns had no demonstrated effect.",
+            "src": "kim2015"
+          },
+          "beats": [
+            "In 20 adults aged 52 to 75, eating more protein per day raised muscle-building.",
+            "Even versus uneven meals made no difference."
+          ],
+          "mark": "Even versus uneven meals made no difference."
+        },
+        {
+          "text": "The '30 g limit' myth: in a tracer study, 100 g after exercise gave a bigger, longer response than 25 g, lasting over 12 hours.",
+          "cue": "🚫 no 30 g cap",
+          "fact": {
+            "claim": "Trommelen et al. 2023: after exercise, 100 g protein gave a greater and more prolonged (>12 h) anabolic response than 25 g, with negligible extra amino-acid oxidation.",
+            "src": "trommelen2023"
+          },
+          "beats": [
+            "The '30 g limit' myth:",
+            "in a tracer study, 100 g after exercise gave a bigger, longer response than 25 g, lasting over 12 hours."
+          ],
+          "mark": "The '30 g limit' myth"
+        },
+        {
+          "text": "Timing trials agree. Once total protein was counted, eating it around the workout made no difference to strength or size.",
+          "cue": "⏱️ no window",
+          "fact": {
+            "claim": "Schoenfeld, Aragon & Krieger 2013 meta-regression: no significant effect of protein timing on strength or hypertrophy once covariates were controlled; total protein was the strongest predictor.",
+            "src": "schoenfeld2013"
+          },
+          "beats": [
+            "Timing trials agree.",
+            "Once total protein was counted, eating it around the workout made no difference to strength or size."
+          ],
+          "mark": "Once total protein was counted"
+        },
+        {
+          "text": "A 2020 review calls the spread evidence 'limited and inconsistent', and says it can't be separated from how much people ate overall.",
+          "cue": "📚 the review",
+          "fact": {
+            "claim": "Hudson, Bergia & Campbell 2020 review: evidence that an 'optimal' protein distribution improves muscle outcomes is limited and inconsistent; distribution cannot be sufficiently disentangled from quantity.",
+            "src": "hudson2020"
+          },
+          "beats": [
+            "A 2020 review calls the spread evidence 'limited and inconsistent',",
+            "and says it can't be separated from how much people ate overall."
+          ],
+          "mark": "'limited and inconsistent'"
+        }
+      ]
+    },
+    {
+      "title": "The desi fix, and how we know",
+      "steps": [
+        {
+          "text": "The rule: total first. Then make at least one meal clearly protein-rich. For people already eating a fair amount, that's what the review backs.",
+          "cue": "1️⃣ one anchor",
+          "fact": {
+            "claim": "Hudson et al. 2020: for adults already eating 0.8–1.3 g/kg/day, the evidence supports at least one meal with enough protein to maximally stimulate muscle protein synthesis, independent of distribution.",
+            "src": "hudson2020"
+          },
+          "beats": [
+            "The rule: total first.",
+            "Then make at least one meal clearly protein-rich.",
+            "For people already eating a fair amount, that's what the review backs."
+          ],
+          "mark": "total first"
+        },
+        {
+          "text": "Breakfast is the easy win: dahi with poha, eggs, besan chilla, paneer bhurji. In a small trial, a protein-rich breakfast raised fullness through the day.",
+          "cue": "🍳 breakfast win",
+          "fact": {
+            "claim": "Leidy et al. 2013, crossover in 20 young women who usually skipped breakfast: a 35 g protein breakfast increased daily fullness more than a 13 g breakfast and reduced evening high-fat snacking; daily energy intake did not differ.",
+            "src": "leidy2013"
+          },
+          "beats": [
+            "Breakfast is the easy win: dahi with poha, eggs, besan chilla, paneer bhurji.",
+            "In a small trial, a protein-rich breakfast raised fullness through the day."
+          ],
+          "mark": "Breakfast is the easy win"
+        },
+        {
+          "text": "Who it bends for: over 65, or a small eater? Spreading helps you reach the total. In 1,741 older adults, more even meals tracked with stronger muscles.",
+          "cue": "👵 older adults",
+          "fact": {
+            "claim": "Farsijani et al. 2017 (NuAge, 1,741 adults aged 67–84, observational): more even mealtime protein distribution was associated with greater muscle strength, but not with slower 3-year decline.",
+            "src": "farsijani2017"
+          },
+          "beats": [
+            "Who it bends for: over 65, or a small eater? Spreading helps you reach the total.",
+            "In 1,741 older adults, more even meals tracked with stronger muscles."
+          ],
+          "mark": "Spreading helps you reach the total."
+        },
+        {
+          "text": "Do genes or night-owl clocks change the best split? We found no study. Hypothesis only: a trial comparing splits by chronotype would test it.",
+          "cue": "❓ untested",
+          "beats": [
+            "Do genes or night-owl clocks change the best split?",
+            "We found no study.",
+            "Hypothesis only: a trial comparing splits by chronotype would test it."
+          ],
+          "mark": "We found no study."
+        },
+        {
+          "text": "How we know: tracer studies measure muscle-building for hours, a thermometer, not a photo. Months-long trials of actual gains settle it, and they favour the total.",
+          "cue": "🔬 how we know",
+          "fact": {
+            "claim": "Schoenfeld et al. 2013 pooled randomised training trials (20 strength, 23 hypertrophy) measuring actual gains: total protein, not timing, predicted hypertrophy.",
+            "src": "schoenfeld2013"
+          },
+          "beats": [
+            "How we know: tracer studies measure muscle-building for hours, a thermometer, not a photo.",
+            "Months-long trials of actual gains settle it, and they favour the total."
+          ],
+          "mark": "they favour the total"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Spread or total?",
+    "items": [
+      {
+        "claim": "Your body can only use 30 g of protein at a time.",
+        "verdict": false,
+        "why": "100 g after exercise gave a bigger, longer response than 25 g in a tracer study.",
+        "src": "trommelen2023"
+      },
+      {
+        "claim": "Even protein meals beat a skewed day in every study.",
+        "verdict": false,
+        "why": "One small study found that; a trial in 52–75-year-olds found only the total mattered.",
+        "src": "kim2015"
+      },
+      {
+        "claim": "Getting the daily total right matters most.",
+        "verdict": true,
+        "why": "In the timing meta-analysis, total protein was the strongest predictor of gains.",
+        "src": "schoenfeld2013"
+      },
+      {
+        "claim": "Spreading protein is pointless for everyone.",
+        "verdict": "kind of",
+        "why": "For small eaters and older adults it helps reach the total, and one solid protein meal matters.",
+        "src": "hudson2020"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your protein-split card",
+    "checklist": [
+      "Get the day's total first: a protein at every meal",
+      "Make one meal clearly protein-rich every day",
+      "Upgrade breakfast: dahi, eggs, besan chilla or paneer bhurji",
+      "Stop worrying that a big protein dinner is 'wasted'",
+      "Over 65 or a small eater: add a protein snack to reach the total",
+      "Forget the 30-minute window; just eat a normal meal after training"
+    ],
+    "shop": [
+      "Dahi",
+      "Eggs",
+      "Besan",
+      "Paneer",
+      "Poha",
+      "Moong dal",
+      "Roasted chana",
+      "Milk"
+    ],
+    "prompt": "Be my practical older sister who reads the studies. My protein is skewed: light breakfast, small lunch, big dinner, and I'm not sure whether that matters.\nGround rules: whole foods only, no protein powders or supplements, no calorie counting, Indian home kitchen friendly, vegetarian options first, and tell me when something needs a doctor.\nHelp me check whether my daily total looks reasonable, pick one meal to anchor with protein, and suggest three easy desi breakfast upgrades.\nIf I'm over 65, eat very little, or have kidney disease, adjust for that and tell me to check with my doctor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Kidney disease or a doctor-set protein limit: follow your clinician's plan, not general targets. Eating very little, losing weight without trying, or getting weaker with age: see your doctor and ask about a registered dietitian.",
+  "related": [
+    "find-the-protein",
+    "strong-at-65",
+    "gym-myths-checked",
+    "five-minute-protein-shelf"
+  ],
+  "refs": {
+    "mamerow2014": {
+      "title": "Dietary protein distribution positively influences 24-h muscle protein synthesis in healthy adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24477298/"
+    },
+    "areta2013": {
+      "title": "Timing and distribution of protein ingestion during prolonged recovery from resistance exercise alters myofibrillar protein synthesis",
+      "url": "https://doi.org/10.1113/jphysiol.2012.244897"
+    },
+    "kim2015": {
+      "title": "Quantity of dietary protein intake, but not pattern of intake, affects net protein balance primarily through differences in protein synthesis in older adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25352437/"
+    },
+    "trommelen2023": {
+      "title": "The anabolic response to protein ingestion during recovery from exercise has no upper limit in magnitude and duration in vivo in humans",
+      "url": "https://doi.org/10.1016/j.xcrm.2023.101324"
+    },
+    "schoenfeld2013": {
+      "title": "The effect of protein timing on muscle strength and hypertrophy: a meta-analysis",
+      "url": "https://doi.org/10.1186/1550-2783-10-53"
+    },
+    "hudson2020": {
+      "title": "Protein Distribution and Muscle-Related Outcomes: Does the Evidence Support the Concept?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32429355/"
+    },
+    "leidy2013": {
+      "title": "Beneficial effects of a higher-protein breakfast on the appetitive, hormonal, and neural signals controlling energy intake regulation in overweight/obese, \"breakfast-skipping,\" late-adolescent girls",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23446906/"
+    },
+    "farsijani2017": {
+      "title": "Even mealtime distribution of protein intake is associated with greater muscle strength, but not with 3-y physical function decline, in free-living older adults: the NuAge study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28515070/"
+    }
+  }
+}

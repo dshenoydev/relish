@@ -1,0 +1,330 @@
+{
+  "slug": "good-habits-still-awake",
+  "title": "Doing everything right, still awake",
+  "dek": "Good food and exercise help sleep, but they don't guarantee it. What else breaks sleep, and when to see a doctor.",
+  "skim": [
+    "Good food and exercise help sleep a little; they don't guarantee it.",
+    "Snoring, gasping, leg urges, low mood, pain or new medicines: tell a doctor.",
+    "For insomnia that lasts months, ask about CBT-I, the first-line fix."
+  ],
+  "hand": {
+    "word": "सच",
+    "latin": "sach",
+    "gloss": "the truth"
+  },
+  "kind": "sleep",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When the habits are good and the nights still aren't",
+  "personas": ["P-Z6", "P-Z7"],
+  "intents": [
+    "eat well exercise still can't sleep",
+    "i do everything right and still can't sleep",
+    "why can't i sleep even though i work out",
+    "healthy but insomnia",
+    "gym every day still can't sleep",
+    "is insomnia genetic",
+    "insomnia gene",
+    "caregiver tired",
+    "looking after parent no sleep",
+    "caring for mom with dementia exhausted",
+    "new baby no sleep",
+    "night feeds exhausted",
+    "always tired even after sleeping",
+    "awake at 3am",
+    "when to see a doctor for insomnia",
+    "restless legs at night",
+    "can't sleep anxiety",
+    "sab kuch sahi kar raha hoon phir bhi neend nahi"
+  ],
+  "tags": ["sleep", "insomnia", "red-flags", "caregiving"],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "a-winter-window",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "It's not your effort",
+      "steps": [
+        {
+          "text": "You eat dal and sabzi. You lift four times a week. Chai stops at 2. It's still midnight and you're wide awake. Rude.",
+          "cue": "🌙 still awake",
+          "beats": [
+            "You eat dal and sabzi. You lift four times a week. Chai stops at 2.",
+            "It's still midnight and you're wide awake.",
+            "Rude."
+          ],
+          "mark": "you're wide awake"
+        },
+        {
+          "text": "Exercise does help sleep, modestly. Across 66 studies, benefits were small to moderate. Help is real; a guarantee it isn't.",
+          "cue": "🏋️ helps a little",
+          "fact": {
+            "claim": "Kredlow et al. 2015 meta-analysis of 66 studies: acute exercise had small benefits for several sleep measures; regular exercise had small-to-moderate benefits, including moderate benefits for sleep quality.",
+            "src": "kredlow2015"
+          },
+          "beats": [
+            "Exercise does help sleep, modestly.",
+            "Across 66 studies, benefits were small to moderate.",
+            "Help is real; a guarantee it isn't."
+          ],
+          "mark": "a guarantee it isn't"
+        },
+        {
+          "text": "There's no single insomnia gene. A study of 1.3 million people found 202 gene regions, together explaining 2.6% of the differences. Think dimmer switches, not one switch.",
+          "cue": "🧬 not one gene",
+          "fact": {
+            "claim": "Jansen et al. 2019 genome-wide study of 1,331,010 people: 202 risk loci for insomnia, together explaining 2.6% of the variance.",
+            "src": "jansen2019"
+          },
+          "beats": [
+            "There's no single insomnia gene.",
+            "A study of 1.3 million people found 202 gene regions, together explaining 2.6% of the differences.",
+            "Think dimmer switches, not one switch."
+          ],
+          "mark": "no single insomnia gene"
+        },
+        {
+          "text": "Caring for a parent with dementia? A review of 35 studies found caregivers sleep the equivalent of 2.4 to 3.5 hours less each week. That's life, not laziness.",
+          "cue": "🤲 caring costs sleep",
+          "fact": {
+            "claim": "Gao et al. 2019 meta-analysis (35 studies, 3,268 dementia caregivers): caregivers had lower sleep durations akin to losing 2.42 to 3.50 hours each week, and worse sleep quality.",
+            "src": "gao2019"
+          },
+          "beats": [
+            "Caring for a parent with dementia?",
+            "A review of 35 studies found caregivers sleep the equivalent of 2.4 to 3.5 hours less each week.",
+            "That's life, not laziness."
+          ],
+          "mark": "That's life, not laziness."
+        },
+        {
+          "text": "New baby? In a long-running study of 2,541 women, mothers' sleep fell by 62 minutes a night in the first three months, and hadn't fully recovered six years on.",
+          "cue": "🍼 night feeds",
+          "fact": {
+            "claim": "Richter et al. 2019 (2,541 women, 2,118 men, followed up to 6 years after first birth): in the first 3 months after birth, mothers' sleep duration fell 62 minutes and fathers' 13 minutes versus before pregnancy; neither fully returned to pre-pregnancy levels within 6 years.",
+            "src": "richter2019"
+          },
+          "beats": [
+            "New baby?",
+            "In a long-running study of 2,541 women, mothers' sleep fell by 62 minutes a night in the first three months,",
+            "and hadn't fully recovered six years on."
+          ],
+          "mark": "hadn't fully recovered six years on"
+        }
+      ]
+    },
+    {
+      "title": "Look for these",
+      "steps": [
+        {
+          "text": "The NHS list of sleep breakers is long: stress, anxiety, depression, noise, heat, shift work, jet lag, restless legs, menopause, overactive thyroid, long-term pain, many medicines.",
+          "cue": "📋 the long list",
+          "fact": {
+            "claim": "NHS lists causes of insomnia including stress, anxiety or depression, noise, a room too hot or cold, jet lag, shift work, restless legs syndrome, overactive thyroid, menopause, long-term pain, snoring or interrupted breathing, and many medicines.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "The NHS list of sleep breakers is long:",
+            "stress, anxiety, depression, noise, heat, shift work, jet lag,",
+            "restless legs, menopause, overactive thyroid, long-term pain, many medicines."
+          ],
+          "mark": "sleep breakers is long"
+        },
+        {
+          "text": "Someone says you stop breathing, gasp or snore loudly? You wake exhausted, with morning headaches? Those are sleep apnoea signs. Young adults get it too.",
+          "cue": "😮‍💨 apnoea signs",
+          "fact": {
+            "claim": "NHS: sleep apnoea symptoms include breathing stopping and starting, gasping or choking, loud snoring, feeling very tired in the day and morning headaches; children and young adults can also get it.",
+            "src": "nhsApnoea"
+          },
+          "beats": [
+            "Someone says you stop breathing, gasp or snore loudly?",
+            "You wake exhausted, with morning headaches?",
+            "Those are sleep apnoea signs. Young adults get it too."
+          ],
+          "mark": "sleep apnoea signs"
+        },
+        {
+          "text": "A quick screen called STOP-Bang asks eight yes/no questions. In research, three or more yeses caught 93% of moderate-to-severe apnoea. Your doctor can run it.",
+          "cue": "✔️ 8 questions",
+          "fact": {
+            "claim": "Chung et al. 2016: STOP-Bang has eight yes/no items; a score of 3 or more had 93% sensitivity for moderate-to-severe obstructive sleep apnoea.",
+            "src": "chung2016"
+          },
+          "beats": [
+            "A quick screen called STOP-Bang asks eight yes/no questions.",
+            "In research, three or more yeses caught 93% of moderate-to-severe apnoea.",
+            "Your doctor can run it."
+          ],
+          "mark": "STOP-Bang"
+        },
+        {
+          "text": "A 'normal' weight isn't a pass. The NHS also lists age, family history, alcohol, smoking, large tonsils and sleeping on your back. Ask anyway.",
+          "cue": "⚖️ not a pass",
+          "fact": {
+            "claim": "NHS: sleep apnoea risk factors include obesity, a large neck, older age, family history, alcohol, smoking, large tonsils or adenoids and sleeping on your back.",
+            "src": "nhsApnoea"
+          },
+          "beats": [
+            "A 'normal' weight isn't a pass.",
+            "The NHS also lists age, family history, alcohol, smoking, large tonsils and sleeping on your back.",
+            "Ask anyway."
+          ],
+          "mark": "A 'normal' weight isn't a pass."
+        },
+        {
+          "text": "A strong urge to move your legs at night, with tingling or throbbing? Restless legs is linked to iron and dopamine. Ask your GP to check.",
+          "cue": "🦵 restless legs",
+          "fact": {
+            "claim": "NHS: restless legs syndrome causes a strong need to move the legs, worst at night; it is thought to be linked to iron and dopamine levels; see a GP if it stops you sleeping.",
+            "src": "nhsRls"
+          },
+          "beats": [
+            "A strong urge to move your legs at night, with tingling or throbbing?",
+            "Restless legs is linked to iron and dopamine.",
+            "Ask your GP to check."
+          ],
+          "mark": "linked to iron and dopamine"
+        }
+      ]
+    },
+    {
+      "title": "What actually helps",
+      "steps": [
+        {
+          "text": "For chronic insomnia, the first-line fix is CBT-I, a short therapy that changes sleep thoughts and habits. Physicians' guidelines put it before pills.",
+          "cue": "🩺 CBT-I first",
+          "fact": {
+            "claim": "ACP 2016: CBT-I should be the initial treatment for adults with chronic insomnia; medication only via shared decision-making if CBT-I alone fails.",
+            "src": "qaseem2016"
+          },
+          "beats": [
+            "For chronic insomnia, the first-line fix is CBT-I, a short therapy that changes sleep thoughts and habits.",
+            "Physicians' guidelines put it before pills."
+          ],
+          "mark": "the first-line fix is CBT-I"
+        },
+        {
+          "text": "Caregivers, this one's for you: in the same review, caregivers who got a sleep programme slept better than those who didn't. Help exists; ask for it.",
+          "cue": "🫶 ask for help",
+          "fact": {
+            "claim": "Gao et al. 2019: caregivers who participated in sleep intervention trials had better sleep quality than controls (Hedges g 0.35).",
+            "src": "gao2019"
+          },
+          "beats": [
+            "Caregivers, this one's for you:",
+            "in the same review, caregivers who got a sleep programme slept better than those who didn't.",
+            "Help exists; ask for it."
+          ],
+          "mark": "Help exists; ask for it."
+        },
+        {
+          "text": "See a doctor if it's been months, habit changes haven't helped, or you're struggling to cope with daily life. Bring your list: snoring, legs, mood, pain, medicines.",
+          "cue": "📝 bring a list",
+          "fact": {
+            "claim": "NHS: see a GP if changing sleep habits has not helped, you've had trouble sleeping for months, or insomnia is making it hard to cope with daily life.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "See a doctor if it's been months, habit changes haven't helped, or you're struggling to cope with daily life.",
+            "Bring your list: snoring, legs, mood, pain, medicines."
+          ],
+          "mark": "Bring your list"
+        },
+        {
+          "text": "If the nights feel hopeless or you're thinking of harming yourself, call or text 988 (US) or Tele-MANAS 14416 (India), any hour.",
+          "cue": "🤍 any hour",
+          "beats": [
+            "If the nights feel hopeless or you're thinking of harming yourself,",
+            "call or text 988 (US) or Tele-MANAS 14416 (India), any hour."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "True or not?",
+    "items": [
+      {
+        "claim": "If you eat well and exercise, you'll sleep well.",
+        "verdict": "kind of",
+        "why": "Exercise helps sleep modestly across 66 studies, but stress, pain, apnoea, shift work and more still break sleep.",
+        "src": "kredlow2015"
+      },
+      {
+        "claim": "Insomnia comes from one faulty gene.",
+        "verdict": false,
+        "why": "202 gene regions together explained just 2.6% of the variance. Many small pieces, not one switch.",
+        "src": "jansen2019"
+      },
+      {
+        "claim": "Only older, heavy men get sleep apnoea.",
+        "verdict": false,
+        "why": "The NHS says children and young adults can get it too, and lists several risks besides weight.",
+        "src": "nhsApnoea"
+      },
+      {
+        "claim": "Caring for someone with dementia costs real sleep.",
+        "verdict": true,
+        "why": "Caregivers slept the equivalent of 2.4 to 3.5 hours less each week, and sleep programmes helped.",
+        "src": "gao2019"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your still-awake card",
+    "checklist": [
+      "Keep the good habits; they help, they just aren't a guarantee",
+      "Ask someone if you snore, gasp or stop breathing at night",
+      "Note any leg urges, low mood, anxiety, pain or new medicine",
+      "Book a doctor if it's been months or daily life is hard to cope with",
+      "Ask your doctor about CBT-I and the STOP-Bang screen",
+      "Caregivers and new parents: ask for a sleep programme and for help with nights",
+      "Never drive when you feel sleepy",
+      "Save 988 (US) and Tele-MANAS 14416 (India)"
+    ],
+    "prompt": "Be my calm, practical older sister who reads the research. I eat reasonably well and exercise, and I still sleep badly. I want to work out what might be going on before I see a doctor.\nGround rules: no supplements, no sleeping pills unless a doctor prescribes them, whole foods, no calorie counting, Indian home kitchen friendly if food comes up, and tell me clearly when something needs a doctor.\nHelp me make a short list for my appointment: possible sleep breakers (stress, low mood, pain, medicines, shift work, caregiving, a new baby), apnoea and restless-legs signs to mention, and a question about CBT-I.\nAsk me three questions first, then give me the list and a plan for the next week."
+  },
+  "careLine": "See a doctor if poor sleep has lasted months, habit changes haven't helped, or it's hard to cope with daily life; if someone has seen you stop breathing or gasp in your sleep; if leg urges keep you awake; or if low mood, anxiety, pain, a new medicine, pregnancy or menopause came with the bad nights. Never drive when sleepy. In crisis, call or text 988 (US) or Tele-MANAS 14416 (India).",
+  "related": ["cbt-i-explained", "snoring-isnt-funny", "move-today-sleep-tonight", "after-a-bad-night"],
+  "refs": {
+    "kredlow2015": {
+      "title": "The effects of physical activity on sleep: a meta-analytic review",
+      "url": "https://doi.org/10.1007/s10865-015-9617-6"
+    },
+    "jansen2019": {
+      "title": "Genome-wide analysis of insomnia in 1,331,010 individuals identifies new risk loci and functional pathways",
+      "url": "https://doi.org/10.1038/s41588-018-0333-3"
+    },
+    "nhsInsomnia": {
+      "title": "Insomnia (NHS)",
+      "url": "https://www.nhs.uk/conditions/insomnia/"
+    },
+    "gao2019": {
+      "title": "Sleep Duration and Sleep Quality in Caregivers of Patients With Dementia: A Systematic Review and Meta-analysis",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2019.9891"
+    },
+    "richter2019": {
+      "title": "Long-term effects of pregnancy and childbirth on sleep satisfaction and duration of first-time and experienced mothers and fathers",
+      "url": "https://doi.org/10.1093/sleep/zsz015"
+    },
+    "nhsApnoea": {
+      "title": "Sleep apnoea (NHS)",
+      "url": "https://www.nhs.uk/conditions/sleep-apnoea/"
+    },
+    "chung2016": {
+      "title": "STOP-Bang Questionnaire: A Practical Approach to Screen for Obstructive Sleep Apnea",
+      "url": "https://doi.org/10.1378/chest.15-0903"
+    },
+    "nhsRls": {
+      "title": "Restless legs syndrome (NHS)",
+      "url": "https://www.nhs.uk/conditions/restless-legs-syndrome/"
+    },
+    "qaseem2016": {
+      "title": "Management of Chronic Insomnia Disorder in Adults: A Clinical Practice Guideline From the American College of Physicians",
+      "url": "https://doi.org/10.7326/M15-2175"
+    }
+  }
+}

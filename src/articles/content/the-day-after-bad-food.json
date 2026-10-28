@@ -1,0 +1,344 @@
+{
+  "slug": "the-day-after-bad-food",
+  "title": "Stomach bug? Sip, rest, watch",
+  "dek": "Up all night after a dodgy meal, or your mother is. Fluids first, the go-now signs, then gentle food.",
+  "skim": [
+    "Small, frequent sips; ORS if diarrhea is severe; skip cola and juice.",
+    "Check the go-now signs; call sooner for parents over 65, under-5s, pregnancy.",
+    "Eat when able, plain khichdi or curd rice; wash hands 20 seconds."
+  ],
+  "hand": {
+    "word": "पेट ख़राब",
+    "latin": "pet kharaab",
+    "gloss": "upset stomach"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any time; summer picnics and winter stomach-bug season most",
+  "personas": [
+    "P-K13",
+    "P-K10",
+    "P-D-04"
+  ],
+  "intents": [
+    "food poisoning what to eat",
+    "ate bad food",
+    "stomach upset after eating",
+    "pet kharab hai",
+    "loose motions",
+    "ulti ho rahi hai",
+    "vomiting after eating out",
+    "food poisoning how long",
+    "what to eat after vomiting",
+    "ors for food poisoning",
+    "sports drink for diarrhea",
+    "is it food poisoning or stomach flu",
+    "when to see doctor food poisoning",
+    "food poisoning elderly parent",
+    "food poisoning pregnant",
+    "stomach bug day two",
+    "can i drink coke for diarrhea",
+    "sick after leftovers"
+  ],
+  "tags": [
+    "food-poisoning",
+    "stomach-bug",
+    "hydration",
+    "older-adults",
+    "pregnancy",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-rasam",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Right now: sips",
+      "steps": [
+        {
+          "text": "3 am. Last night's biryani is staging a protest, or your mother's been sick since dinner. First, check the go-now list at the bottom. Then: sips.",
+          "cue": "🌙 3 am, again",
+          "beats": [
+            "3 am. Last night's biryani is staging a protest, or your mother's been sick since dinner.",
+            "First, check the go-now list at the bottom.",
+            "Then: sips."
+          ],
+          "mark": "check the go-now list"
+        },
+        {
+          "text": "Vomiting or diarrhea? Drink plenty of fluids to stay ahead of dehydration. Small, frequent sips if you feel sick; gulps tend to come back.",
+          "cue": "💧 small sips",
+          "fact": {
+            "claim": "NHS: replace lost fluids regularly, taking small sips if you feel sick.",
+            "src": "nhs-dv"
+          },
+          "beats": [
+            "Vomiting or diarrhea? Drink plenty of fluids to stay ahead of dehydration.",
+            "Small, frequent sips if you feel sick; gulps tend to come back."
+          ],
+          "mark": "Small, frequent sips"
+        },
+        {
+          "text": "Diarrhea severe? Oral rehydration solution (ORS) beats everything. Sports drinks don't replace the losses correctly for that, CDC says.",
+          "cue": "🧂 ORS",
+          "fact": {
+            "claim": "CDC clinical overview: if diarrhea is severe, drink oral rehydration solution to replace fluid losses; sports drinks do not replace the losses correctly and should not be used to treat diarrheal illness.",
+            "src": "cdc-clin"
+          },
+          "beats": [
+            "Diarrhea severe? Oral rehydration solution (ORS) beats everything.",
+            "Sports drinks don't replace the losses correctly for that, CDC says."
+          ],
+          "mark": "Oral rehydration solution (ORS)"
+        },
+        {
+          "text": "Skip the cola and fruit juice; NHS says they can make diarrhea worse. Water, ORS, thin chaas or a clear soup are kinder.",
+          "cue": "🚫 no fizz, no juice",
+          "fact": {
+            "claim": "NHS: avoid fruit juice and fizzy drinks, which can make diarrhoea worse.",
+            "src": "nhs-dv"
+          },
+          "beats": [
+            "Skip the cola and fruit juice; NHS says they can make diarrhea worse.",
+            "Water, ORS, thin chaas or a clear soup are kinder."
+          ],
+          "mark": "Skip the cola and fruit juice"
+        },
+        {
+          "text": "Rest. Don't reach for anti-diarrhea pills if there's high fever or blood in the stool; they can make it worse. Ask the pharmacist before giving kids anything.",
+          "cue": "🛌 rest",
+          "fact": {
+            "claim": "CDC: antidiarrheal medications should be avoided if there is high fever or blood in the stools because they may make the illness worse.",
+            "src": "cdc-clin"
+          },
+          "beats": [
+            "Rest. Don't reach for anti-diarrhea pills if there's high fever or blood in the stool; they can make it worse.",
+            "Ask the pharmacist before giving kids anything."
+          ],
+          "mark": "Don't reach for anti-diarrhea pills"
+        }
+      ]
+    },
+    {
+      "title": "Watch: when to go now",
+      "steps": [
+        {
+          "text": "See a doctor for bloody diarrhea, diarrhea over 3 days, fever above 102°F, vomiting that won't let you keep liquids down, or signs of dehydration.",
+          "cue": "🚨 the five signs",
+          "fact": {
+            "claim": "CDC: see a doctor for bloody diarrhea, diarrhea lasting more than 3 days, fever above 102°F, vomiting that keeps you from holding down liquids, or signs of dehydration.",
+            "src": "cdc-symptoms"
+          },
+          "beats": [
+            "See a doctor for bloody diarrhea, diarrhea over 3 days, fever above 102°F,",
+            "vomiting that won't let you keep liquids down, or signs of dehydration."
+          ]
+        },
+        {
+          "text": "Dehydration looks like peeing much less, a dry mouth and throat, dizziness on standing. In little ones: few or no tears, unusually sleepy or fussy.",
+          "cue": "🥀 dry signs",
+          "fact": {
+            "claim": "CDC: signs of dehydration include decreased urination, dry mouth and throat, and dizziness when standing up; dehydrated children may cry with few or no tears and be unusually sleepy or fussy.",
+            "src": "cdc-noro"
+          },
+          "beats": [
+            "Dehydration looks like peeing much less, a dry mouth and throat, dizziness on standing.",
+            "In little ones: few or no tears, unusually sleepy or fussy."
+          ],
+          "mark": "peeing much less"
+        },
+        {
+          "text": "Double or blurry vision, drooping eyelids, slurred speech, trouble swallowing or breathing after eating? That can be botulism. Emergency room now. Do not wait.",
+          "cue": "⚠️ ER now",
+          "fact": {
+            "claim": "CDC: botulism symptoms include difficulty swallowing, double or blurry vision, drooping eyelids, slurred speech and difficulty breathing; botulism is a medical emergency, so see a doctor or go to the emergency room immediately.",
+            "src": "cdc-botulism"
+          },
+          "beats": [
+            "Double or blurry vision, drooping eyelids, slurred speech, trouble swallowing or breathing after eating?",
+            "That can be botulism. Emergency room now. Do not wait."
+          ]
+        },
+        {
+          "text": "Lower the bar for calling if it's a parent over 65: nearly half of older adults with a lab-confirmed foodborne illness end up in hospital. Same for under-5s.",
+          "cue": "👵 65+: call sooner",
+          "fact": {
+            "claim": "CDC: nearly half of people aged 65 and older with a lab-confirmed foodborne illness are hospitalized; children under 5 are three times more likely to be hospitalized with Salmonella.",
+            "src": "cdc-risk"
+          },
+          "beats": [
+            "Lower the bar for calling if it's a parent over 65:",
+            "nearly half of older adults with a lab-confirmed foodborne illness end up in hospital.",
+            "Same for under-5s."
+          ],
+          "mark": "Lower the bar for calling"
+        },
+        {
+          "text": "Pregnant? You're 10 times more likely to get Listeria. Fever with flu-like aches after a dodgy meal: call your OB today, even if you feel only mildly ill.",
+          "cue": "🤰 call your OB",
+          "fact": {
+            "claim": "CDC: pregnant women are 10 times more likely to get a Listeria infection; see your doctor if you are pregnant and have a fever and other flu-like symptoms.",
+            "src": "cdc-risk"
+          },
+          "beats": [
+            "Pregnant? You're 10 times more likely to get Listeria.",
+            "Fever with flu-like aches after a dodgy meal: call your OB today, even if you feel only mildly ill."
+          ],
+          "mark": "call your OB today"
+        }
+      ]
+    },
+    {
+      "title": "Day two: back to food, gently",
+      "steps": [
+        {
+          "text": "Eat when you feel able. Nothing to prove, no schedule. Go easy on fatty or spicy food for now; plain khichdi or curd rice is a kind start.",
+          "cue": "🍚 when ready",
+          "fact": {
+            "claim": "NHS: eat when you feel able to, and consider avoiding fatty or spicy foods.",
+            "src": "nhs-dv"
+          },
+          "beats": [
+            "Eat when you feel able. Nothing to prove, no schedule.",
+            "Go easy on fatty or spicy food for now; plain khichdi or curd rice is a kind start."
+          ],
+          "mark": "Eat when you feel able."
+        },
+        {
+          "text": "Vomiting usually stops in a day or two; diarrhea usually within 5 to 7 days. Stay off work until you've had none for 2 days.",
+          "cue": "📆 1–2 days, then 2 more",
+          "fact": {
+            "claim": "NHS: vomiting usually stops in 1 or 2 days and diarrhoea usually within 5 to 7 days; stay off work or school until you have had no sickness or diarrhoea for at least 2 days.",
+            "src": "nhs-dv"
+          },
+          "beats": [
+            "Vomiting usually stops in a day or two; diarrhea usually within 5 to 7 days.",
+            "Stay off work until you've had none for 2 days."
+          ],
+          "mark": "Stay off work"
+        },
+        {
+          "text": "Keep it from doing the rounds at home. Wash hands with soap and water for at least 20 seconds, especially before cooking for anyone else.",
+          "cue": "🧼 soap, 20 s",
+          "fact": {
+            "claim": "CDC: wash your hands often with soap and water for at least 20 seconds.",
+            "src": "cdc-noro"
+          },
+          "beats": [
+            "Keep it from doing the rounds at home.",
+            "Wash hands with soap and water for at least 20 seconds, especially before cooking for anyone else."
+          ],
+          "mark": "Wash hands with soap and water"
+        },
+        {
+          "text": "One honest check: if part of you is pleased about being sick, or you make yourself throw up after eating, that matters. Read Recovery comes first, or call ANAD, 1-888-375-7767.",
+          "cue": "💛 recovery-first",
+          "beats": [
+            "One honest check: if part of you is pleased about being sick, or you make yourself throw up after eating, that matters.",
+            "Read Recovery comes first, or call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Sip or see a doctor?",
+    "items": [
+      {
+        "q": "Best drink for severe diarrhea?",
+        "options": [
+          "Cola",
+          "Sports drink",
+          "Oral rehydration solution"
+        ],
+        "answer": 2,
+        "why": "CDC: use ORS for severe diarrhea; sports drinks don't replace losses correctly.",
+        "src": "cdc-clin"
+      },
+      {
+        "q": "Which of these means see a doctor?",
+        "options": [
+          "Two loose motions today",
+          "Fever above 102°F",
+          "Not hungry for dinner"
+        ],
+        "answer": 1,
+        "why": "Fever above 102°F is one of CDC's five see-a-doctor signs.",
+        "src": "cdc-symptoms"
+      },
+      {
+        "q": "Blurry, double vision after eating from a swollen can?",
+        "options": [
+          "Sleep it off",
+          "Drink ORS and wait",
+          "Emergency room now"
+        ],
+        "answer": 2,
+        "why": "These can be botulism signs, a medical emergency. Do not wait.",
+        "src": "cdc-botulism"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your stomach-bug card",
+    "checklist": [
+      "Small, frequent sips; ORS for severe diarrhea",
+      "Skip cola and fruit juice",
+      "See a doctor: blood, fever above 102°F, can't keep liquids down, dehydration, diarrhea over 3 days",
+      "Emergency room now for vision, speech, swallowing or breathing trouble",
+      "Call sooner for anyone pregnant, over 65, under 5 or immunocompromised",
+      "Eat plain food when you feel able",
+      "Soap-and-water hands; off work until 2 days after the last episode"
+    ],
+    "prompt": "You are my recovery coach after a stomach bug or food poisoning, for an Indian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, follow CDC and NHS guidance, and tell me clearly when to see a doctor or go to the emergency room.\nSomeone in my home has had vomiting or diarrhea after a meal and is starting to feel better.\nFirst list the warning signs that mean we should get medical help, including for older adults, pregnant people and young children.\nThen help me plan fluids for today and gentle meals for the next two days.\nAsk me three questions first, then give me the plan."
+  },
+  "careLine": "Go now: bloody diarrhea, fever above 102°F, vomiting that won't let you keep liquids down, signs of dehydration (very little pee, dry mouth, dizzy standing) or diarrhea over 3 days means see a doctor today; double or blurry vision, drooping eyelids, slurred speech, or trouble swallowing or breathing means the emergency room now. Pregnant with a fever, over 65, under 5 or immunocompromised: call your doctor at the first sign.",
+  "related": [
+    "dal-smells-off",
+    "gut-trouble",
+    "flu-season-kitchen",
+    "back-on-track"
+  ],
+  "refs": {
+    "nhs-dv": {
+      "title": "Diarrhoea and vomiting - NHS",
+      "url": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/"
+    },
+    "cdc-clin": {
+      "title": "Clinical Overview: Food Safety",
+      "url": "https://www.cdc.gov/food-safety/hcp/clinical-overview/index.html"
+    },
+    "cdc-symptoms": {
+      "title": "Food Poisoning Symptoms",
+      "url": "https://www.cdc.gov/food-safety/signs-symptoms/index.html"
+    },
+    "cdc-noro": {
+      "title": "About Norovirus",
+      "url": "https://www.cdc.gov/norovirus/about/index.html"
+    },
+    "cdc-botulism": {
+      "title": "Symptoms of Botulism",
+      "url": "https://www.cdc.gov/botulism/signs-symptoms/index.html"
+    },
+    "cdc-risk": {
+      "title": "People at Increased Risk for Food Poisoning",
+      "url": "https://www.cdc.gov/food-safety/risk-factors/index.html"
+    }
+  }
+}

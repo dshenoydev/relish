@@ -1,0 +1,343 @@
+{
+  "slug": "the-flush-is-a-signal",
+  "title": "When alcohol makes you flush",
+  "dek": "A red face after one drink can mean a toxic by-product is piling up. The gene, the risk, the fix.",
+  "skim": [
+    "Flushing after a drink can mean acetaldehyde is building up; take it seriously.",
+    "If you flush and keep drinking, the oesophageal cancer risk is real.",
+    "Less alcohol helps everyone's heart; no gene test needed."
+  ],
+  "hand": {
+    "word": "लाल",
+    "latin": "laal",
+    "gloss": "red"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The morning after your face went red at the party",
+  "personas": ["P-F2"],
+  "intents": [
+    "why does my face turn red when i drink",
+    "asian flush",
+    "alcohol flush reaction",
+    "red face after one beer",
+    "is alcohol flush dangerous",
+    "aldh2 deficiency",
+    "alcohol flush cancer risk",
+    "do indians get asian flush",
+    "flushing after wine south asian",
+    "face goes red after drinking",
+    "alcohol makes my heart race",
+    "is it safe to drink if i flush",
+    "how much alcohol is safe",
+    "does drinking less help your heart",
+    "daaru peene se chehra laal"
+  ],
+  "tags": ["genes", "alcohol", "cancer-risk", "heart", "evidence"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-treats",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "Two cuts, one jam",
+      "steps": [
+        {
+          "text": "One beer at the house party and your face goes tomato red. Friends laugh. Your body is actually sending you a memo.",
+          "cue": "🍺 tomato red",
+          "beats": [
+            "One beer at the house party and your face goes tomato red.",
+            "Friends laugh.",
+            "Your body is actually sending you a memo."
+          ],
+          "mark": "sending you a memo"
+        },
+        {
+          "text": "Your liver handles alcohol in two cuts. The first turns it into acetaldehyde, a toxic chemical. An enzyme called ALDH2 makes the second cut and clears it.",
+          "cue": "✂️ two cuts",
+          "fact": {
+            "claim": "ALDH2 (acetaldehyde dehydrogenase 2) is a key enzyme for alcohol metabolism in humans; its Glu504Lys polymorphism affects catalytic activity.",
+            "src": "ald2021"
+          },
+          "beats": [
+            "Your liver handles alcohol in two cuts.",
+            "The first turns it into acetaldehyde, a toxic chemical.",
+            "An enzyme called ALDH2 makes the second cut and clears it."
+          ],
+          "mark": "acetaldehyde, a toxic chemical"
+        },
+        {
+          "text": "A variant called ALDH2*2 blunts those second scissors. Acetaldehyde piles up, and the face flushes.",
+          "cue": "🔴 the flush",
+          "fact": {
+            "claim": "Brooks et al. 2009 (PLoS Medicine) describe the alcohol flushing response, due to ALDH2 deficiency, as an unrecognised risk factor for oesophageal cancer from alcohol consumption.",
+            "src": "brooks2009"
+          },
+          "beats": [
+            "A variant called ALDH2*2 blunts those second scissors.",
+            "Acetaldehyde piles up, and the face flushes."
+          ],
+          "mark": "Acetaldehyde piles up"
+        },
+        {
+          "text": "That variant is common in East Asian populations, shaped by chance plus possible pressures like hepatitis B and high-altitude living.",
+          "cue": "🗺️ East Asia",
+          "fact": {
+            "claim": "A 2021 review: the ALDH2 Glu504Lys allele has a high-frequency distribution in East Asian populations, produced by random mutation and genetic drift, with possible selective effects from hepatitis B infection and high-elevation hypoxia.",
+            "src": "ald2021"
+          },
+          "beats": [
+            "That variant is common in East Asian populations,",
+            "shaped by chance plus possible pressures like hepatitis B and high-altitude living."
+          ],
+          "mark": "common in East Asian populations"
+        }
+      ]
+    },
+    {
+      "title": "The risk, honestly",
+      "steps": [
+        {
+          "text": "Researchers have called flushing an unrecognised warning sign for oesophageal cancer in people who keep drinking. A question a doctor can simply ask.",
+          "cue": "⚠️ warning sign",
+          "fact": {
+            "claim": "Brooks et al. 2009: the alcohol flushing response is an unrecognised risk factor for oesophageal cancer from alcohol consumption.",
+            "src": "brooks2009"
+          },
+          "beats": [
+            "Researchers have called flushing an unrecognised warning sign for oesophageal cancer in people who keep drinking.",
+            "A question a doctor can simply ask."
+          ],
+          "mark": "an unrecognised warning sign"
+        },
+        {
+          "text": "In Korean men, one copy of the variant came with 2.75 times the odds of oesophageal cancer. How much they drank changed the link.",
+          "cue": "📊 one copy",
+          "fact": {
+            "claim": "Korean case-control study (783 cases, 8,732 controls): in men, the OR for oesophageal cancer was 2.75 (95% CI 2.34-3.23) for GA heterozygotes versus GG, and the association was modified by alcohol consumption.",
+            "src": "kor2021"
+          },
+          "beats": [
+            "In Korean men, one copy of the variant came with 2.75 times the odds of oesophageal cancer.",
+            "How much they drank changed the link."
+          ],
+          "mark": "How much they drank changed the link."
+        },
+        {
+          "text": "Two copies? The odds were far lower, likely because those men can barely drink at all. The risk lives in the variant plus alcohol.",
+          "cue": "🧬 two copies",
+          "fact": {
+            "claim": "Same Korean study: men with the AA genotype had an OR of 0.08 (95% CI 0.00-0.35) versus GG.",
+            "src": "kor2021"
+          },
+          "beats": [
+            "Two copies? The odds were far lower, likely because those men can barely drink at all.",
+            "The risk lives in the variant plus alcohol."
+          ],
+          "mark": "the variant plus alcohol"
+        },
+        {
+          "text": "Honest wobble: a 2023 meta-analysis found this variant pointing the other way, and its genetic test of alcohol itself found no causal link. Method shifts the numbers.",
+          "cue": "🤷 numbers shift",
+          "fact": {
+            "claim": "A 2023 meta-analysis of 23 publications found ALDH2 rs671 associated with reduced ESCC risk (OR 0.60) in the additive model; its Mendelian randomisation analysis did not find a causal effect of alcohol on oesophageal cancer.",
+            "src": "eso2023"
+          },
+          "beats": [
+            "Honest wobble: a 2023 meta-analysis found this variant pointing the other way,",
+            "and its genetic test of alcohol itself found no causal link.",
+            "Method shifts the numbers."
+          ],
+          "mark": "Method shifts the numbers."
+        }
+      ]
+    },
+    {
+      "title": "The rule for everyone",
+      "steps": [
+        {
+          "text": "Now the clean part. Across 261,991 people, carriers of a variant in another alcohol gene, ADH1B, drank 17.2% less alcohol.",
+          "cue": "🧪 261,991 people",
+          "fact": {
+            "claim": "Holmes et al. 2014 (BMJ), Mendelian randomisation of 56 studies, 261,991 people of European descent: ADH1B rs1229984 A-allele carriers consumed 17.2% fewer units of alcohol per week.",
+            "src": "holmes2014"
+          },
+          "beats": [
+            "Now the clean part.",
+            "Across 261,991 people, carriers of a variant in another alcohol gene, ADH1B, drank 17.2% less alcohol."
+          ],
+          "mark": "drank 17.2% less alcohol"
+        },
+        {
+          "text": "They had lower odds of heart disease, and the benefit held at every drinking level. Less alcohol helped even light drinkers.",
+          "cue": "❤️ every level",
+          "fact": {
+            "claim": "Holmes et al. 2014: carriers had lower odds of coronary heart disease (OR 0.90, 0.84-0.96); the protective association was the same across all categories of alcohol consumption, suggesting reduction is beneficial even for light to moderate drinkers.",
+            "src": "holmes2014"
+          },
+          "beats": [
+            "They had lower odds of heart disease, and the benefit held at every drinking level.",
+            "Less alcohol helped even light drinkers."
+          ],
+          "mark": "Less alcohol helped even light drinkers."
+        },
+        {
+          "text": "The rule: less alcohol is better, no test required. If you flush, take it as a louder nudge to drink less, or skip it.",
+          "cue": "🥤 drink less",
+          "beats": [
+            "The rule: less alcohol is better, no test required.",
+            "If you flush, take it as a louder nudge to drink less, or skip it."
+          ],
+          "mark": "less alcohol is better, no test required"
+        },
+        {
+          "text": "Who it bends for: if you're not East Asian, don't assume it's this gene. Flushing has other causes, so ask your doctor.",
+          "cue": "🩺 other causes",
+          "beats": [
+            "Who it bends for: if you're not East Asian, don't assume it's this gene.",
+            "Flushing has other causes, so ask your doctor."
+          ],
+          "mark": "don't assume it's this gene"
+        },
+        {
+          "text": "Want help cutting down? SAMHSA's National Helpline, 1-800-662-4357, is free, confidential and open 24/7. If you drink heavily daily, talk to a doctor before stopping.",
+          "cue": "📞 SAMHSA 24/7",
+          "fact": {
+            "claim": "SAMHSA's National Helpline, 1-800-662-HELP (4357), is a free, confidential, 24/7 treatment referral and information service in English and Spanish.",
+            "src": "samhsa"
+          },
+          "beats": [
+            "Want help cutting down? SAMHSA's National Helpline, 1-800-662-4357, is free, confidential and open 24/7.",
+            "If you drink heavily daily, talk to a doctor before stopping."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Case-control studies compare people with a disease to people without. Great for rare cancers, but they can't fully untangle gene from habit.",
+          "cue": "⚖️ case-control",
+          "fact": {
+            "claim": "The Korean ALDH2 study was a case-control design: 783 hospital-based cases and 8,732 population-based controls, with drinking and smoking from records or questionnaires.",
+            "src": "kor2021"
+          },
+          "beats": [
+            "Case-control studies compare people with a disease to people without.",
+            "Great for rare cancers, but they can't fully untangle gene from habit."
+          ],
+          "mark": "can't fully untangle gene from habit"
+        },
+        {
+          "text": "Mendelian randomisation uses genes as nature's coin toss. You don't choose your ADH1B, so it works like a lifelong trial of drinking less.",
+          "cue": "🪙 nature's coin",
+          "fact": {
+            "claim": "Holmes et al. 2014 used ADH1B rs1229984 as an instrument (Mendelian randomisation) to investigate the causal role of alcohol in cardiovascular disease.",
+            "src": "holmes2014"
+          },
+          "beats": [
+            "Mendelian randomisation uses genes as nature's coin toss.",
+            "You don't choose your ADH1B, so it works like a lifelong trial of drinking less."
+          ],
+          "mark": "genes as nature's coin toss"
+        },
+        {
+          "text": "Meta-analyses pool many studies. Their answer depends on what they pool and how they model drinking. That's why the flush numbers disagree.",
+          "cue": "🧺 pooled",
+          "fact": {
+            "claim": "The 2023 meta-analysis pooled 23 publications on four ALDH2/ADH1B variants in additive and allelic models; its rs671 estimate (OR 0.60) contrasts with the Korean case-control estimate for heterozygous men.",
+            "src": "eso2023"
+          },
+          "beats": [
+            "Meta-analyses pool many studies.",
+            "Their answer depends on what they pool and how they model drinking.",
+            "That's why the flush numbers disagree."
+          ],
+          "mark": "how they model drinking"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Flush check",
+    "items": [
+      {
+        "q": "What builds up when ALDH2 is slow?",
+        "options": [
+          "Sugar",
+          "Acetaldehyde, a toxic by-product of alcohol",
+          "Water"
+        ],
+        "answer": 1,
+        "why": "The flush is acetaldehyde piling up because the second cut is slow.",
+        "src": "brooks2009"
+      },
+      {
+        "q": "In Korean men, who carried the higher oesophageal cancer odds?",
+        "options": [
+          "Men with one copy of the variant",
+          "Men with two copies",
+          "Men with none"
+        ],
+        "answer": 0,
+        "why": "One copy came with 2.75 times the odds; drinking modified the link.",
+        "src": "kor2021"
+      },
+      {
+        "q": "Did the ADH1B study find a 'safe' level where drinking less stopped helping the heart?",
+        "options": [
+          "Yes, under two drinks",
+          "No: the benefit held at every drinking level",
+          "Only for heavy drinkers"
+        ],
+        "answer": 1,
+        "why": "Protection was the same across all consumption categories.",
+        "src": "holmes2014"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your flush card",
+    "checklist": [
+      "If you flush after drinking, treat it as a reason to drink less or not at all",
+      "Tell your doctor you flush; it's a useful question in a check-up",
+      "Pick an alcohol-free drink you like for parties",
+      "Eat a real meal before any evening out",
+      "Don't buy a gene test to decide how much to drink",
+      "If you drink heavily every day, talk to a doctor before stopping",
+      "Save SAMHSA's helpline: 1-800-662-4357"
+    ],
+    "prompt": "Be my calm, practical older sister who reads the science. My face goes red when I drink, and I want to understand what that means and drink less without being the boring one at parties.\nGround rules: whole foods only, no supplements, no calorie counting, no gene tests, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me with alcohol-free drinks I'd actually enjoy, a pre-party meal plan, and a few easy lines to say when someone offers a drink.\nIf I describe heavy daily drinking, shaking or sweating when I stop, or trouble cutting down, tell me to see a doctor or call a helpline.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Tell your doctor if you flush when you drink. If you drink heavily every day, talk to a doctor before you stop: withdrawal can become life-threatening, and seizures, severe confusion or hallucinations mean call 911. For free, confidential, 24/7 referrals, call SAMHSA at 1-800-662-4357.",
+  "related": ["journey-of-alcohol", "dry-month-plate", "office-party-december", "your-dna-is-not-a-meal-plan"],
+  "refs": {
+    "ald2021": {
+      "title": "Origin and Spread of the ALDH2 Glu504Lys Allele",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36939783/"
+    },
+    "brooks2009": {
+      "title": "The alcohol flushing response: an unrecognized risk factor for esophageal cancer from alcohol consumption",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19320537/"
+    },
+    "kor2021": {
+      "title": "Association between ALDH2 polymorphism and esophageal cancer risk in South Koreans: a case-control study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33750341/"
+    },
+    "eso2023": {
+      "title": "Relationship between esophageal squamous cell carcinoma risk and alcohol-related ALDH2 and ADH1B polymorphisms: Evidence from a meta-analysis and Mendelian randomization analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37795758/"
+    },
+    "holmes2014": {
+      "title": "Association between alcohol and cardiovascular disease: Mendelian randomisation analysis based on individual participant data",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25011450/"
+    },
+    "samhsa": {
+      "title": "SAMHSA's National Helpline",
+      "url": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+    }
+  }
+}

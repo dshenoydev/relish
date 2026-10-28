@@ -1,0 +1,335 @@
+{
+  "slug": "five-minute-protein-shelf",
+  "title": "The five-minute protein shelf",
+  "dek": "Stock it on Sunday and a protein meal is five minutes away, even at 9:40 pm after practice.",
+  "skim": [
+    "Fridge: eggs, hung curd, paneer, tofu, frozen cooked dal.",
+    "Shelf: canned chana or rajma, roasted chana, peanuts, sattu, tuna.",
+    "Pick a five-minute build; spread a few across the day."
+  ],
+  "hand": {
+    "word": "झटपट",
+    "latin": "jhatpat",
+    "gloss": "in a flash"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Every Sunday restock, every late night after training",
+  "personas": [
+    "P-X6",
+    "P-X3"
+  ],
+  "intents": [
+    "high protein snacks indian",
+    "quick protein after gym",
+    "5 minute high protein meal",
+    "veg protein without cooking",
+    "protein without eggs",
+    "paneer protein",
+    "too tired to cook after gym",
+    "protein pantry list",
+    "what to keep in fridge for protein",
+    "quick vegetarian protein dinner",
+    "jain protein snacks",
+    "late night protein after practice",
+    "protein kitna roz",
+    "is dal enough protein",
+    "shakahari protein"
+  ],
+  "tags": [
+    "fitness",
+    "protein",
+    "pantry",
+    "no-cook",
+    "vegetarian",
+    "quick"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-sunday-pot",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Stock it once",
+      "steps": [
+        {
+          "text": "It's 9:40 pm, practice ran late, and cooking is not happening. A protein shelf turns dinner into opening a door, not making a decision.",
+          "cue": "🕘 9:40 pm",
+          "beats": [
+            "It's 9:40 pm, practice ran late, and cooking is not happening.",
+            "A protein shelf turns dinner into opening a door, not making a decision."
+          ],
+          "mark": "opening a door, not making a decision"
+        },
+        {
+          "text": "Fridge: eggs, dahi or hung curd, paneer, firm tofu, and a box of cooked dal in the freezer from Sunday's pot.",
+          "cue": "🧊 fridge",
+          "beats": [
+            "Fridge: eggs, dahi or hung curd, paneer, firm tofu,",
+            "and a box of cooked dal in the freezer from Sunday's pot."
+          ],
+          "mark": "cooked dal in the freezer"
+        },
+        {
+          "text": "Shelf: canned chana or rajma, roasted chana, peanuts, sattu, canned tuna or sardines, bread or atta, bananas and dates.",
+          "cue": "🥫 shelf",
+          "beats": [
+            "Shelf: canned chana or rajma, roasted chana, peanuts, sattu,",
+            "canned tuna or sardines, bread or atta, bananas and dates."
+          ],
+          "mark": "canned chana or rajma, roasted chana"
+        },
+        {
+          "text": "Who it bends for: vegan? Tofu and soy milk replace dairy. Jain? Skip eggs and fish; paneer, dahi and chana carry it. Allergies beat any list.",
+          "cue": "🔁 your version",
+          "beats": [
+            "Who it bends for: vegan? Tofu and soy milk replace dairy.",
+            "Jain? Skip eggs and fish; paneer, dahi and chana carry it.",
+            "Allergies beat any list."
+          ],
+          "mark": "Allergies beat any list."
+        }
+      ]
+    },
+    {
+      "title": "Five builds, five minutes",
+      "steps": [
+        {
+          "text": "Hung curd with roasted chana on top: 150 g of plain nonfat Greek-style curd is about 15 g protein before the chana joins.",
+          "cue": "🥣 curd + chana",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 170894): plain nonfat Greek yogurt has 10.19 g protein per 100 g, about 15.3 g per 150 g.",
+            "src": "fdcGreekYogurt"
+          },
+          "beats": [
+            "Hung curd with roasted chana on top:",
+            "150 g of plain nonfat Greek-style curd is about 15 g protein before the chana joins."
+          ],
+          "mark": "Hung curd with roasted chana"
+        },
+        {
+          "text": "Two boiled eggs and a slice of whole-wheat toast. The eggs alone bring about 12.6 g of protein. Yolks stay in.",
+          "cue": "🥚 eggs on toast",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 171287): whole egg has 12.56 g protein per 100 g (about two large eggs).",
+            "src": "fdcEgg"
+          },
+          "beats": [
+            "Two boiled eggs and a slice of whole-wheat toast.",
+            "The eggs alone bring about 12.6 g of protein.",
+            "Yolks stay in."
+          ],
+          "mark": "Two boiled eggs"
+        },
+        {
+          "text": "Paneer, pan-seared with chaat masala and lemon. 100 g carries about 19 g of protein and takes four minutes.",
+          "cue": "🧀 seared paneer",
+          "fact": {
+            "claim": "IFCT 2017 (L003): paneer has 18.86 g protein per 100 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "Paneer, pan-seared with chaat masala and lemon.",
+            "100 g carries about 19 g of protein and takes four minutes."
+          ],
+          "mark": "pan-seared with chaat masala"
+        },
+        {
+          "text": "Tofu bhurji: crumble 100 g of firm tofu with onion, haldi and chilli. About 17 g of protein, very little washing up.",
+          "cue": "🍳 tofu bhurji",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 172475): firm tofu (calcium sulfate) has 17.27 g protein per 100 g.",
+            "src": "fdcTofu"
+          },
+          "beats": [
+            "Tofu bhurji: crumble 100 g of firm tofu with onion, haldi and chilli.",
+            "About 17 g of protein, very little washing up."
+          ],
+          "mark": "Tofu bhurji"
+        },
+        {
+          "text": "Tuna and a roti: an 85 g drained can is about 16.5 g of protein. Add onion, lemon, green chilli, done.",
+          "cue": "🐟 tuna roll",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 173709): light tuna canned in water, drained, has 19.44 g protein per 100 g, about 16.5 g per 85 g.",
+            "src": "fdcTuna"
+          },
+          "beats": [
+            "Tuna and a roti: an 85 g drained can is about 16.5 g of protein.",
+            "Add onion, lemon, green chilli, done."
+          ],
+          "mark": "Tuna and a roti"
+        }
+      ]
+    },
+    {
+      "title": "Make it a habit",
+      "steps": [
+        {
+          "text": "Spread the builds across the day. In a lab study, 20 g every 3 hours beat tiny snacks or two huge servings for muscle-building.",
+          "cue": "⏰ spread",
+          "fact": {
+            "claim": "Areta et al. 2013, 24 trained men after resistance exercise: 4 × 20 g whey every 3 h gave more myofibrillar protein synthesis than 8 × 10 g or 2 × 40 g over 12 h.",
+            "src": "areta2013"
+          },
+          "beats": [
+            "Spread the builds across the day.",
+            "In a lab study, 20 g every 3 hours beat tiny snacks or two huge servings for muscle-building."
+          ],
+          "mark": "Spread the builds across the day."
+        },
+        {
+          "text": "But the day's total matters most. In a meta-analysis of timing trials, total protein was the strongest predictor of muscle gain.",
+          "cue": "📊 total first",
+          "fact": {
+            "claim": "Schoenfeld, Aragon & Krieger 2013 meta-regression: total protein intake was the strongest predictor of hypertrophy; timing had no significant effect once covariates were controlled.",
+            "src": "schoenfeld2013"
+          },
+          "beats": [
+            "But the day's total matters most.",
+            "In a meta-analysis of timing trials, total protein was the strongest predictor of muscle gain."
+          ],
+          "mark": "the day's total matters most"
+        },
+        {
+          "text": "Restock on Sunday: one list, one trip. Shelf empty by Wednesday? That's useful information, not a failure. Buy a bit more next time.",
+          "cue": "🛒 Sunday restock",
+          "beats": [
+            "Restock on Sunday: one list, one trip.",
+            "Shelf empty by Wednesday? That's useful information, not a failure.",
+            "Buy a bit more next time."
+          ],
+          "mark": "one list, one trip"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Shelf check",
+    "items": [
+      {
+        "q": "Which five-minute build carries about 19 g of protein?",
+        "options": [
+          "100 g pan-seared paneer",
+          "One plain biscuit",
+          "A cup of black tea"
+        ],
+        "answer": 0,
+        "why": "Paneer has about 19 g protein per 100 g (IFCT 2017).",
+        "src": "ifct"
+      },
+      {
+        "q": "What matters most for muscle gain across a day?",
+        "options": [
+          "Eating within 30 minutes of the gym",
+          "The day's total protein",
+          "Only breakfast"
+        ],
+        "answer": 1,
+        "why": "In the timing meta-analysis, total protein was the strongest predictor of gains.",
+        "src": "schoenfeld2013"
+      },
+      {
+        "q": "Your shelf is empty by Wednesday. What does that mean?",
+        "options": [
+          "You failed",
+          "Useful information: buy a bit more next Sunday",
+          "Stop eating protein"
+        ],
+        "answer": 1,
+        "why": "Spreading protein across the day helps, so a shelf that runs out means it's working; restock bigger.",
+        "src": "areta2013"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your protein shelf card",
+    "checklist": [
+      "Fridge: eggs, hung curd or Greek yogurt, paneer, firm tofu",
+      "Freezer: two boxes of cooked dal from Sunday's pot",
+      "Shelf: canned chana or rajma, roasted chana, peanuts, sattu, canned tuna",
+      "Learn two five-minute builds by heart",
+      "Spread a few protein stops across the day",
+      "Restock on Sunday from one list"
+    ],
+    "shop": [
+      "Eggs",
+      "Greek yogurt",
+      "Paneer",
+      "Firm tofu",
+      "Masoor dal",
+      "Canned chana",
+      "Canned rajma",
+      "Roasted chana",
+      "Peanuts",
+      "Sattu",
+      "Canned tuna",
+      "Whole-wheat bread",
+      "Bananas",
+      "Dates"
+    ],
+    "calendar": [
+      {
+        "title": "Restock the protein shelf",
+        "time": "11:00",
+        "minutes": 30,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "One list, one trip; cook and freeze a dal pot."
+      }
+    ],
+    "prompt": "Be my practical older sister who trains. I come home late and tired after practice or the gym and need protein meals that take five minutes.\nGround rules: whole foods only, no protein powders or supplements, no calorie counting, Indian home kitchen friendly, vegetarian options first, and tell me when something needs a doctor.\nHelp me build a fridge, freezer and shelf list, six five-minute protein builds, and a Sunday restock routine.\nAsk me three questions first (diet, budget, kitchen), then give me a shopping list and a plan for this week."
+  },
+  "careLine": "Always exhausted despite eating well, or losing weight without trying while training: see a doctor or a sports dietitian. Kidney disease or a doctor-set protein limit changes these builds: follow your clinician.",
+  "related": [
+    "dorm-protein-no-stove",
+    "protein-spread-or-total",
+    "vegetarian-muscle",
+    "back-on-track"
+  ],
+  "refs": {
+    "fdcGreekYogurt": {
+      "title": "Yogurt, Greek, plain, nonfat (USDA FoodData Central, FDC 170894)",
+      "url": "https://fdc.nal.usda.gov/food-details/170894/nutrients"
+    },
+    "fdcEgg": {
+      "title": "Egg, whole, raw, fresh (USDA FoodData Central, FDC 171287)",
+      "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients"
+    },
+    "ifct": {
+      "title": "Indian Food Composition Tables 2017",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf"
+    },
+    "fdcTofu": {
+      "title": "Tofu, raw, firm, prepared with calcium sulfate (USDA FoodData Central, FDC 172475)",
+      "url": "https://fdc.nal.usda.gov/food-details/172475/nutrients"
+    },
+    "fdcTuna": {
+      "title": "Fish, tuna, light, canned in water, drained solids (USDA FoodData Central, FDC 173709)",
+      "url": "https://fdc.nal.usda.gov/food-details/173709/nutrients"
+    },
+    "areta2013": {
+      "title": "Timing and distribution of protein ingestion during prolonged recovery from resistance exercise alters myofibrillar protein synthesis",
+      "url": "https://doi.org/10.1113/jphysiol.2012.244897"
+    },
+    "schoenfeld2013": {
+      "title": "The effect of protein timing on muscle strength and hypertrophy: a meta-analysis",
+      "url": "https://doi.org/10.1186/1550-2783-10-53"
+    }
+  }
+}

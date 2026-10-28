@@ -1,0 +1,299 @@
+{
+  "slug": "fuel-for-the-work",
+  "title": "Carbs by the session",
+  "dek": "An easy jog and a 30 k long run need different plates. Match carbs to the work; never run on empty.",
+  "skim": [
+    "Easy day, usual plate; hard day, add a carb; rest day, keep the protein.",
+    "Skipping carbs to 'train low' is no shortcut.",
+    "Missed periods, stress fractures or feeling flat: see a sports-medicine doctor."
+  ],
+  "hand": {
+    "word": "ईंधन",
+    "latin": "indhan",
+    "gloss": "fuel"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Planning a training week's plates",
+  "personas": ["P-X2", "P-X6"],
+  "intents": [
+    "how many carbs for running",
+    "carbs on rest day",
+    "should i eat carbs before a run",
+    "train low carb running",
+    "fasted running good or bad",
+    "carb loading indian food",
+    "half marathon diet",
+    "running nutrition vegetarian",
+    "what to eat on hard training days",
+    "college athlete two a days food",
+    "dining hall food for athletes",
+    "eating too little training",
+    "missed period running",
+    "red-s signs",
+    "under fuelling symptoms",
+    "always tired training"
+  ],
+  "tags": ["running", "endurance", "carbohydrate", "reds", "training"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-marathon",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Fuel the work in front of you",
+      "steps": [
+        {
+          "text": "Tuesday is an easy 5 k. Saturday is a 30 k long run. Same breakfast both days? Your legs notice the difference.",
+          "cue": "🏃 two runs",
+          "beats": [
+            "Tuesday is an easy 5 k. Saturday is a 30 k long run.",
+            "Same breakfast both days?",
+            "Your legs notice the difference."
+          ],
+          "mark": "Your legs notice the difference."
+        },
+        {
+          "text": "Sports scientists call it 'fuel for the work required': match carbohydrate to what the next session demands. More on hard days, less on easy ones.",
+          "cue": "⛽ match the work",
+          "fact": {
+            "claim": "Impey et al. 2018 present the 'fuel for the work required' paradigm, in which carbohydrate availability is adjusted to the demands of the upcoming training session(s).",
+            "src": "impey2018"
+          },
+          "beats": [
+            "Sports scientists call it 'fuel for the work required':",
+            "match carbohydrate to what the next session demands.",
+            "More on hard days, less on easy ones."
+          ],
+          "mark": "fuel for the work required"
+        },
+        {
+          "text": "Training low-carb on purpose lit up cell signals, but performance improved in only about a third of 11 studies. Skipping carbs is no shortcut.",
+          "cue": "🚫 no shortcut",
+          "fact": {
+            "claim": "Impey et al. 2018: train-low augmented cell signalling (73% of 11 studies), but improved exercise performance in only 37% of 11 studies (63% showed no change).",
+            "src": "impey2018"
+          },
+          "beats": [
+            "Training low-carb on purpose lit up cell signals,",
+            "but performance improved in only about a third of 11 studies.",
+            "Skipping carbs is no shortcut."
+          ],
+          "mark": "Skipping carbs is no shortcut."
+        },
+        {
+          "text": "Hard endurance blocks need a lot. Sports guidance says 8 to 12 g of carbohydrate per kg a day fills muscle fuel stores best.",
+          "cue": "🔋 full tank",
+          "fact": {
+            "claim": "Kerksick et al. 2017 ISSN position stand: endogenous glycogen stores are maximised by a high-carbohydrate diet of 8-12 g/kg/day, and are depleted most by high-volume exercise.",
+            "src": "kerksick2017"
+          },
+          "beats": [
+            "Hard endurance blocks need a lot.",
+            "Sports guidance says 8 to 12 g of carbohydrate per kg a day fills muscle fuel stores best."
+          ],
+          "mark": "fills muscle fuel stores best"
+        },
+        {
+          "text": "Too little fuel is its own injury. Low energy, with low carbohydrate playing a growing role, drives REDs in women and men.",
+          "cue": "⚠️ REDs",
+          "fact": {
+            "claim": "Mountjoy et al. 2023 IOC consensus: REDs is a syndrome of harmful health and performance outcomes in female and male athletes exposed to low energy availability; new data show a growing role of low carbohydrate availability.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "Too little fuel is its own injury.",
+            "Low energy, with low carbohydrate playing a growing role, drives REDs in women and men."
+          ],
+          "mark": "Too little fuel is its own injury."
+        }
+      ]
+    },
+    {
+      "title": "A week of plates",
+      "steps": [
+        {
+          "text": "Easy day: your usual plate. Dal, roti, sabzi, dahi. A gentle 40 minutes doesn't need a mountain of extra rice.",
+          "cue": "🥗 easy day",
+          "beats": [
+            "Easy day: your usual plate. Dal, roti, sabzi, dahi.",
+            "A gentle 40 minutes doesn't need a mountain of extra rice."
+          ],
+          "mark": "Easy day: your usual plate."
+        },
+        {
+          "text": "Hard day: add a carb. An extra katori of rice at lunch, poha before an evening session, a banana in your bag.",
+          "cue": "🍚 hard day",
+          "beats": [
+            "Hard day: add a carb.",
+            "An extra katori of rice at lunch, poha before an evening session, a banana in your bag."
+          ],
+          "mark": "Hard day: add a carb."
+        },
+        {
+          "text": "Long-run eve: something familiar and easy on the stomach, like khichdi or curd rice. Try it before a normal long run first.",
+          "cue": "🌙 the night before",
+          "beats": [
+            "Long-run eve: something familiar and easy on the stomach, like khichdi or curd rice.",
+            "Try it before a normal long run first."
+          ],
+          "mark": "something familiar and easy on the stomach"
+        },
+        {
+          "text": "Rest day: keep the protein. In a small tracer study of endurance men, protein needs looked highest on the recovery day, not the run day.",
+          "cue": "🛋️ rest day",
+          "fact": {
+            "claim": "Moore et al. 2024 (endurance-trained males, IAAO method): protein requirements may be greatest on recovery days and were not changed by 10 vs 20 km runs.",
+            "src": "moore2024"
+          },
+          "beats": [
+            "Rest day: keep the protein.",
+            "In a small tracer study of endurance men, protein needs looked highest on the recovery day, not the run day."
+          ],
+          "mark": "Rest day: keep the protein."
+        },
+        {
+          "text": "Dining hall? Same logic. Hit the rice or pasta station on hard days, and keep dal, eggs or yogurt at every meal.",
+          "cue": "🏫 dining hall",
+          "beats": [
+            "Dining hall? Same logic.",
+            "Hit the rice or pasta station on hard days, and keep dal, eggs or yogurt at every meal."
+          ],
+          "mark": "Same logic."
+        }
+      ]
+    },
+    {
+      "title": "Warning lights, and who it bends for",
+      "steps": [
+        {
+          "text": "Where it bends: the big carb numbers are for hard endurance blocks and two-a-days, not a weekend jog. Most weeks, your normal plate plus a hard-day extra does it.",
+          "cue": "🎚️ bends with load",
+          "beats": [
+            "Where it bends: the big carb numbers are for hard endurance blocks and two-a-days, not a weekend jog.",
+            "Most weeks, your normal plate plus a hard-day extra does it."
+          ],
+          "mark": "not a weekend jog"
+        },
+        {
+          "text": "Warning lights: a missed or irregular period, a stress fracture, low libido, feeling flat for weeks. Those mean a sports-medicine doctor, not more miles.",
+          "cue": "🚨 warning lights",
+          "fact": {
+            "claim": "IOC 2023 REDs consensus: the best-documented consequences of problematic low energy availability are impaired reproductive function and bone health in female and male athletes; low libido is an emerging indicator in males, and mood disturbance is a psychological indicator.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "Warning lights: a missed or irregular period, a stress fracture, low libido, feeling flat for weeks.",
+            "Those mean a sports-medicine doctor, not more miles."
+          ],
+          "mark": "a missed or irregular period"
+        },
+        {
+          "text": "Ask for a sports dietitian. The main sports-nutrition position statement says athletes should be referred to a board-certified sports dietitian for a personal plan.",
+          "cue": "🧑‍⚕️ sports RD",
+          "fact": {
+            "claim": "Thomas, Erdman & Burke 2016 (AND, Dietitians of Canada, ACSM joint position): well-chosen nutrition improves performance and recovery; athletes should be referred to a registered dietitian, ideally a board-certified specialist in sports dietetics (CSSD), for a personalised plan.",
+            "src": "thomas2016"
+          },
+          "beats": [
+            "Ask for a sports dietitian.",
+            "The main sports-nutrition position statement says athletes should be referred to a board-certified sports dietitian for a personal plan."
+          ],
+          "mark": "Ask for a sports dietitian."
+        },
+        {
+          "text": "Under-fuelled one week? It's a lapse, not a relapse. The next ordinary meal is the plan. No fasting or extra miles to 'balance' anything.",
+          "cue": "🔁 next meal",
+          "beats": [
+            "Under-fuelled one week? It's a lapse, not a relapse.",
+            "The next ordinary meal is the plan.",
+            "No fasting or extra miles to 'balance' anything."
+          ],
+          "mark": "The next ordinary meal is the plan."
+        },
+        {
+          "text": "ED check: running to burn food off, or fear of eating on rest days, is the real red flag. Read 'Recovery comes first' or call ANAD, 1-888-375-7767.",
+          "cue": "🤍 recovery-first",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline at 1-888-375-7767.",
+            "src": "anad"
+          },
+          "beats": [
+            "ED check: running to burn food off, or fear of eating on rest days, is the real red flag.",
+            "Read 'Recovery comes first' or call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Fuel-the-work check",
+    "items": [
+      {
+        "q": "What does 'fuel for the work required' mean?",
+        "options": ["Same carbs every day", "Match carbs to the next session", "Cut carbs to train harder"],
+        "answer": 1,
+        "why": "The framework adjusts carbohydrate to what the upcoming session demands.",
+        "src": "impey2018"
+      },
+      {
+        "q": "Training low-carb on purpose improved performance in how many of 11 studies?",
+        "options": ["All of them", "About a third", "None"],
+        "answer": 1,
+        "why": "Cell signals rose in most studies, but performance improved in only 37%.",
+        "src": "impey2018"
+      },
+      {
+        "q": "Your period stopped after a mileage jump. What is it?",
+        "options": ["A sign you're getting fitter", "A REDs warning light: see a doctor", "Nothing to worry about"],
+        "answer": 1,
+        "why": "Impaired reproductive function is one of the best-documented consequences of low energy availability.",
+        "src": "reds2023"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your fuel-the-work card",
+    "checklist": [
+      "Look at tomorrow's session before you plan tonight's plate",
+      "Easy day: your usual dal, roti, sabzi, dahi",
+      "Hard day: add a katori of rice, poha or a banana",
+      "Long-run eve: khichdi or curd rice you've tried before",
+      "Rest day: keep protein at every meal",
+      "Missed period, bone pain or flat for weeks: book a sports-medicine visit",
+      "Save ANAD's helpline: 1-888-375-7767"
+    ],
+    "shop": ["Rice", "Poha", "Atta", "Moong dal", "Masoor dal", "Dahi", "Eggs", "Bananas", "Dates", "Milk", "Oats"],
+    "prompt": "Be my practical older sister who reads sports-nutrition research. I train for running or a college sport, and I want my food to match each session.\nGround rules: whole foods only, no supplements, gels or powders, no calorie counting, no weight-loss plans, Indian home kitchen or dining-hall friendly, and tell me when something needs a doctor.\nHelp me label each day of my training week as easy, hard, long or rest, and give me a simple plate for each, with more carbohydrate on hard and long days and protein every day.\nIf I mention missed or irregular periods, stress fractures, low libido, low mood or fear of eating, tell me to see a sports-medicine doctor or a sports dietitian.\nAsk me three questions first, then give me a plan for this training week."
+  },
+  "careLine": "Missed or irregular periods, a stress fracture or bone pain, low libido, or feeling flat and exhausted for weeks: see a sports-medicine doctor and ask for a board-certified sports dietitian (CSSD). If you are restricting food or training to burn it off, call ANAD's free helpline, 1-888-375-7767.",
+  "related": ["fuel-inside-the-long-run", "marathon-monday", "tired-runner-check-iron", "back-on-track"],
+  "refs": {
+    "impey2018": {
+      "title": "Fuel for the Work Required: A Theoretical Framework for Carbohydrate Periodization and the Glycogen Threshold Hypothesis",
+      "url": "https://doi.org/10.1007/s40279-018-0867-7"
+    },
+    "kerksick2017": {
+      "title": "International Society of Sports Nutrition position stand: nutrient timing",
+      "url": "https://doi.org/10.1186/s12970-017-0189-4"
+    },
+    "reds2023": {
+      "title": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/"
+    },
+    "moore2024": {
+      "title": "Protein requirements may be lower on a training compared to rest day but are not influenced by moderate training volumes in endurance trained males",
+      "url": "https://doi.org/10.1139/apnm-2023-0297"
+    },
+    "thomas2016": {
+      "title": "Position of the Academy of Nutrition and Dietetics, Dietitians of Canada, and the American College of Sports Medicine: Nutrition and Athletic Performance",
+      "url": "https://doi.org/10.1016/j.jand.2015.12.006"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline (ANAD)",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

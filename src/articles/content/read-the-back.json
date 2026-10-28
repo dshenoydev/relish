@@ -1,0 +1,329 @@
+{
+  "slug": "read-the-back",
+  "title": "Read the back of the packet",
+  "dek": "Serving size, the 5/20 rule, added sugar, salt, allergens and dates, in two minutes and with zero maths.",
+  "skim": [
+    "Compare two packets at the same serving size, and read the first ingredients.",
+    "Use 5/20: aim low on sodium, saturated fat and added sugars.",
+    "Read the 'Contains' line every time; treat 'best if used by' as quality."
+  ],
+  "hand": {
+    "word": "पढ़ो",
+    "latin": "padho",
+    "gloss": "read it"
+  },
+  "kind": "start",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any shop, especially the snack aisle",
+  "personas": [
+    "P-U03",
+    "P-U05"
+  ],
+  "intents": [
+    "how to read nutrition label",
+    "how to read food label",
+    "what does %dv mean",
+    "what is daily value",
+    "what is added sugar on label",
+    "serving size is so small",
+    "sodium on label high or low",
+    "high sodium namkeen",
+    "label kaise padhe",
+    "how to know if biscuit is healthy",
+    "whole wheat on label real",
+    "ingredients list order",
+    "best before vs use by",
+    "is sesame an allergen",
+    "may contain traces meaning",
+    "how to check allergens on imported indian snacks",
+    "fssai label warning",
+    "india front of pack label",
+    "told to cut salt and sugar",
+    "nutrition lable"
+  ],
+  "tags": [
+    "labels",
+    "sodium",
+    "added-sugar",
+    "allergens",
+    "date-labels",
+    "groceries"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-shop",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Flip it over",
+      "steps": [
+        {
+          "text": "Aisle four at the desi store. Two packets of namkeen, same price, both shouting 'healthy!' on the front. Flip them over. The back never shouts.",
+          "cue": "🔄 flip it",
+          "beats": [
+            "Aisle four at the desi store.",
+            "Two packets of namkeen, same price, both shouting 'healthy!' on the front.",
+            "Flip them over. The back never shouts."
+          ],
+          "mark": "Flip them over."
+        },
+        {
+          "text": "Serving size first. It's a reference amount so you can compare foods, not a rule for how much to eat. Compare two packets at the same serving.",
+          "cue": "🥄 same serving",
+          "fact": {
+            "claim": "FDA: the serving size is not a recommendation of how much you should eat or drink; use %DV to compare products, making sure the serving size is the same.",
+            "src": "fda-label"
+          },
+          "beats": [
+            "Serving size first.",
+            "It's a reference amount so you can compare foods, not a rule for how much to eat.",
+            "Compare two packets at the same serving."
+          ],
+          "mark": "Compare two packets at the same serving."
+        },
+        {
+          "text": "Ingredients run heaviest first. If sugar, maida or palm oil is first or second on the list, there's a lot of it in there.",
+          "cue": "📋 first = most",
+          "fact": {
+            "claim": "FDA: on a product label, ingredients are listed in descending order of predominance by weight.",
+            "src": "fda-ingredients"
+          },
+          "beats": [
+            "Ingredients run heaviest first.",
+            "If sugar, maida or palm oil is first or second on the list, there's a lot of it in there."
+          ],
+          "mark": "Ingredients run heaviest first."
+        },
+        {
+          "text": "'Whole wheat' on the front? Check the back. If whole wheat flour isn't the first grain listed, there's more of something else.",
+          "cue": "🌾 atta or maida?",
+          "fact": {
+            "claim": "FDA: ingredients are listed in descending order of predominance by weight, so the first-listed ingredient is present in the greatest amount.",
+            "src": "fda-ingredients"
+          },
+          "beats": [
+            "'Whole wheat' on the front? Check the back.",
+            "If whole wheat flour isn't the first grain listed, there's more of something else."
+          ],
+          "mark": "the first grain listed"
+        }
+      ]
+    },
+    {
+      "title": "5 is low, 20 is high",
+      "steps": [
+        {
+          "text": "Here's the whole trick. Look at %DV: 5% or less per serving is low, 20% or more is high. No maths, no counting, no calculator.",
+          "cue": "🔢 5 / 20",
+          "fact": {
+            "claim": "FDA: 5% DV or less of a nutrient per serving is considered low; 20% DV or more is considered high.",
+            "src": "fda-label"
+          },
+          "beats": [
+            "Here's the whole trick. Look at %DV:",
+            "5% or less per serving is low, 20% or more is high.",
+            "No maths, no counting, no calculator."
+          ],
+          "mark": "5% or less per serving is low"
+        },
+        {
+          "text": "Aim low on three: saturated fat, sodium, added sugars. Aim high on fibre, calcium, iron, potassium and vitamin D.",
+          "cue": "⬇️ 3 / ⬆️ 5",
+          "fact": {
+            "claim": "FDA: nutrients to get less of are saturated fat, sodium and added sugars; nutrients to get more of are dietary fiber, vitamin D, calcium, iron and potassium.",
+            "src": "fda-label"
+          },
+          "beats": [
+            "Aim low on three: saturated fat, sodium, added sugars.",
+            "Aim high on fibre, calcium, iron, potassium and vitamin D."
+          ],
+          "mark": "Aim low on three"
+        },
+        {
+          "text": "Told to cut salt? Namkeen, papad, instant noodles and pickles: put two packets side by side and take the one whose sodium %DV is nearer 5 than 20.",
+          "cue": "🧂 sodium %DV",
+          "beats": [
+            "Told to cut salt?",
+            "Namkeen, papad, instant noodles and pickles: put two packets side by side and take the one whose sodium %DV is nearer 5 than 20."
+          ],
+          "mark": "put two packets side by side"
+        },
+        {
+          "text": "'Includes Added Sugars' means those grams sit inside Total Sugars. Added sugar is the line to watch on biscuits, cereal and that 'healthy' granola.",
+          "cue": "🍪 added sugar",
+          "fact": {
+            "claim": "FDA: the word 'includes' before Added Sugars indicates that Added Sugars are included in the Total Sugars amount.",
+            "src": "fda-label"
+          },
+          "beats": [
+            "'Includes Added Sugars' means those grams sit inside Total Sugars.",
+            "Added sugar is the line to watch on biscuits, cereal and that 'healthy' granola."
+          ],
+          "mark": "Added sugar is the line to watch"
+        },
+        {
+          "text": "The calorie line? Skip it if it doesn't serve you. Use this label for salt, sugar, fibre and allergens. It's information, not a scoreboard.",
+          "cue": "🙅 not a scoreboard",
+          "beats": [
+            "The calorie line? Skip it if it doesn't serve you.",
+            "Use this label for salt, sugar, fibre and allergens.",
+            "It's information, not a scoreboard."
+          ],
+          "mark": "information, not a scoreboard"
+        }
+      ]
+    },
+    {
+      "title": "Allergens, dates, and India's new labels",
+      "steps": [
+        {
+          "text": "The US has nine major allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame. Sesame joined in 2023, so til counts.",
+          "cue": "⚠️ the big nine",
+          "fact": {
+            "claim": "FDA: the major food allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame; requirements apply to sesame as of January 1, 2023.",
+            "src": "fda-allergy"
+          },
+          "beats": [
+            "The US has nine major allergens: milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame.",
+            "Sesame joined in 2023, so til counts."
+          ],
+          "mark": "so til counts"
+        },
+        {
+          "text": "Look for 'Contains: milk, wheat' near the ingredients, or the source in brackets, like 'whey (milk)'. 'May contain' lines aren't required, so a missing one isn't a promise.",
+          "cue": "🔍 'Contains'",
+          "fact": {
+            "claim": "FDA: a major allergen's food source must appear in parentheses after the ingredient or in a 'Contains' statement; advisory 'may contain' statements are not required by law.",
+            "src": "fda-allergy"
+          },
+          "beats": [
+            "Look for 'Contains: milk, wheat' near the ingredients, or the source in brackets, like 'whey (milk)'.",
+            "'May contain' lines aren't required, so a missing one isn't a promise."
+          ],
+          "mark": "a missing one isn't a promise"
+        },
+        {
+          "text": "'Best if used by' is about taste and quality, not safety (baby formula is the exception). Date confusion drives an estimated fifth of consumer food waste.",
+          "cue": "📅 best by ≠ unsafe",
+          "fact": {
+            "claim": "FDA: 'Best if Used By' indicates when a product will be of best flavour and quality; except for infant formula, quality date labels are not federally required; date confusion accounts for an estimated 20 percent of consumer food waste.",
+            "src": "fda-waste"
+          },
+          "beats": [
+            "'Best if used by' is about taste and quality, not safety (baby formula is the exception).",
+            "Date confusion drives an estimated fifth of consumer food waste."
+          ],
+          "mark": "about taste and quality, not safety"
+        },
+        {
+          "text": "In India, FSSAI has proposed a red hexagon warning on packets high in added sugar, added fat or salt. The Supreme Court reserved its order on 28 September 2026.",
+          "cue": "🛑 red hexagon",
+          "fact": {
+            "claim": "LiveLaw, 28 Sep 2026: the Supreme Court reserved its order on front-of-pack warning labels; FSSAI proposed a red hexagonal warning when a product exceeds the threshold for any one of added sugar, added fat or salt, with thresholds based on ICMR-NIN's Dietary Guidelines for Indians 2024.",
+            "src": "livelaw-fop"
+          },
+          "beats": [
+            "In India, FSSAI has proposed a red hexagon warning on packets high in added sugar, added fat or salt.",
+            "The Supreme Court reserved its order on 28 September 2026."
+          ],
+          "mark": "a red hexagon warning"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Label check",
+    "items": [
+      {
+        "q": "A namkeen packet says sodium 22% DV per serving. Is that high or low?",
+        "options": [
+          "High",
+          "Low",
+          "Can't tell without maths"
+        ],
+        "answer": 0,
+        "why": "20% DV or more per serving is high.",
+        "src": "fda-label"
+      },
+      {
+        "q": "A biscuit pack lists 'refined wheat flour, sugar, palm oil, whole wheat flour'. What's there most of?",
+        "options": [
+          "Whole wheat flour",
+          "Refined wheat flour",
+          "They're all equal"
+        ],
+        "answer": 1,
+        "why": "Ingredients are listed heaviest first.",
+        "src": "fda-ingredients"
+      },
+      {
+        "q": "Your yogurt's 'Best if used by' date was yesterday. What does that date mean?",
+        "options": [
+          "It's now unsafe",
+          "Peak quality has passed; check it for spoilage",
+          "Freeze it immediately"
+        ],
+        "answer": 1,
+        "why": "'Best if Used By' is about quality, not safety.",
+        "src": "fda-waste"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your label card",
+    "checklist": [
+      "Compare two packets at the same serving size",
+      "Read the first three ingredients before anything else",
+      "Use the 5/20 rule on sodium, saturated fat and added sugars",
+      "Pick the packet with more fibre when the rest is a tie",
+      "For allergies, read the 'Contains' line every time, even on a brand you know",
+      "Treat 'best if used by' as a quality date: look, then decide",
+      "Ignore front-of-pack words like 'healthy' and 'multigrain' until you've read the back"
+    ],
+    "prompt": "You are my label-reading coach for a South Asian household that shops at both US supermarkets and desi grocers.\nGround rules: whole foods first, no supplements, no calorie counting or calorie maths, Indian home kitchen friendly, and tell me when something needs a doctor.\nTeach me to compare two packets using serving size, the ingredient order, and the FDA 5%/20% Daily Value rule for sodium, saturated fat, added sugars and fibre.\nI may be cutting salt and sugar on a doctor's advice, and someone in my home may have a food allergy, so explain the 'Contains' line and that 'may contain' statements are voluntary.\nNever tell me a product is safe for an allergy; tell me to check with the maker or my allergist.\nAsk me three questions first, then give me a plan for this week's shop."
+  },
+  "careLine": "Lips, tongue or throat swelling, trouble breathing, or hives with dizziness after eating: use prescribed epinephrine and call 911 now. Told to cut salt or sugar? Ask your doctor for a referral to a registered dietitian. If reading labels has started to feel scary or takes over your day, read recovery-first or call ANAD at 1-888-375-7767.",
+  "related": [
+    "heart-in-a-desi-kitchen",
+    "prediabetes-first-steps",
+    "cart-not-aisle",
+    "back-to-school-lunches"
+  ],
+  "refs": {
+    "fda-label": {
+      "title": "How to Understand and Use the Nutrition Facts Label",
+      "url": "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label"
+    },
+    "fda-ingredients": {
+      "title": "Types of Food Ingredients",
+      "url": "https://www.fda.gov/food/food-additives-and-gras-ingredients-information-consumers/types-food-ingredients"
+    },
+    "fda-allergy": {
+      "title": "Food Allergies",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+    },
+    "fda-waste": {
+      "title": "How to Cut Food Waste and Maintain Food Safety",
+      "url": "https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety"
+    },
+    "livelaw-fop": {
+      "title": "'Why One Year Needed To Place Front-of-Pack Labels On Packaged Food?': Supreme Court Asks FSSAI, Reserves Judgment",
+      "url": "https://www.livelaw.in/top-stories/why-one-year-needed-to-place-front-of-pack-labels-on-packaged-food-supreme-court-asks-fssai-reserves-judgment-552122"
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "slug": "power-cut-fridge",
+  "title": "Power's out. Save the fridge",
+  "dek": "Doors shut, the 4/48/24 clock, what to keep, what to toss, and never cook with charcoal indoors.",
+  "skim": [
+    "Keep fridge and freezer doors shut; past 4 hours, move perishables to a cooler.",
+    "Never cook with a grill, camp stove or generator indoors.",
+    "When power returns, toss perishables, refreeze anything with ice crystals, never taste-test."
+  ],
+  "hand": {
+    "word": "बिजली गई",
+    "latin": "bijli gayi",
+    "gloss": "the power's gone"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    6,
+    7,
+    8,
+    9,
+    12
+  ],
+  "when": "Winter storms and summer heat waves in New England; load-shedding back home",
+  "personas": [
+    "P-K03",
+    "P-D-08"
+  ],
+  "intents": [
+    "power went out fridge",
+    "power cut fridge food",
+    "light chali gayi fridge",
+    "bijli nahi hai fridge",
+    "how long does fridge stay cold",
+    "fridge off overnight",
+    "freezer thawed",
+    "can i refreeze after power cut",
+    "can i refreeze chicken",
+    "is my food safe after power outage",
+    "storm power outage food",
+    "milk left out power cut",
+    "paneer after power outage",
+    "freezer burn safe",
+    "cook on grill indoors power out",
+    "camp stove inside",
+    "what to throw out after power outage",
+    "ice crystals refreeze",
+    "insulin power outage fridge"
+  ],
+  "tags": [
+    "food-safety",
+    "power-outage",
+    "freezer",
+    "storm",
+    "heat",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "r-outage",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Hour zero: shut the doors",
+      "steps": [
+        {
+          "text": "The lights die mid-storm. The freezer is full of your mom's parathas and a month of keema. First move: stop opening the doors. Every peek lets the cold out.",
+          "cue": "🔦 lights out",
+          "beats": [
+            "The lights die mid-storm. The freezer is full of your mom's parathas and a month of keema.",
+            "First move: stop opening the doors.",
+            "Every peek lets the cold out."
+          ],
+          "mark": "stop opening the doors"
+        },
+        {
+          "text": "Doors closed, the fridge keeps food safe about 4 hours. A full freezer holds about 48 hours, a half-full one about 24.",
+          "cue": "⏱️ 4 / 48 / 24",
+          "fact": {
+            "claim": "CDC: with doors closed, food stays safe up to 4 hours in a refrigerator, 48 hours in a full freezer and 24 hours in a half-full freezer.",
+            "src": "cdc-emergency"
+          },
+          "beats": [
+            "Doors closed, the fridge keeps food safe about 4 hours.",
+            "A full freezer holds about 48 hours, a half-full one about 24."
+          ],
+          "mark": "keeps food safe about 4 hours"
+        },
+        {
+          "text": "Heading past 4 hours? Move milk, dahi, paneer and leftovers into a cooler packed with ice or frozen gel packs, aiming for 40°F or below.",
+          "cue": "🧊 cooler + ice",
+          "fact": {
+            "claim": "CDC: if the power has been out 4 hours, move refrigerated perishables into a cooler and keep them at 40°F or below with ice or frozen gel packs.",
+            "src": "cdc-emergency"
+          },
+          "beats": [
+            "Heading past 4 hours?",
+            "Move milk, dahi, paneer and leftovers into a cooler packed with ice or frozen gel packs, aiming for 40°F or below."
+          ],
+          "mark": "into a cooler packed with ice"
+        },
+        {
+          "text": "Cooking in the dark? Never a charcoal grill, hibachi or camping stove inside the house. No generator indoors or in the garage either. Carbon monoxide is the danger.",
+          "cue": "⚠️ no grill inside",
+          "fact": {
+            "claim": "CDC: never use a charcoal grill, hibachi, lantern or portable camping stove inside a home, tent or camper; never use a generator inside your home, basement or garage.",
+            "src": "cdc-power"
+          },
+          "beats": [
+            "Cooking in the dark? Never a charcoal grill, hibachi or camping stove inside the house.",
+            "No generator indoors or in the garage either.",
+            "Carbon monoxide is the danger."
+          ],
+          "mark": "Carbon monoxide is the danger."
+        },
+        {
+          "text": "Fridge medicines like insulin: after a long outage CDC says toss and replace them, unless the label says otherwise. Call your pharmacist or doctor today; never just stop a medicine.",
+          "cue": "💊 call pharmacy",
+          "fact": {
+            "claim": "CDC: throw away any medication that should be refrigerated after a long outage, unless the drug's label says otherwise, and replace refrigerated drugs as soon as possible.",
+            "src": "cdc-power"
+          },
+          "beats": [
+            "Fridge medicines like insulin: after a long outage CDC says toss and replace them, unless the label says otherwise.",
+            "Call your pharmacist or doctor today; never just stop a medicine."
+          ],
+          "mark": "Call your pharmacist or doctor today"
+        }
+      ]
+    },
+    {
+      "title": "Power's back: keep or toss",
+      "steps": [
+        {
+          "text": "Fridge without power over 4 hours: toss meat, fish, eggs, milk, dahi, cooked rice, dal, sabzi and gravies. Never taste to check.",
+          "cue": "🗑️ 4 h = toss",
+          "fact": {
+            "claim": "FoodSafety.gov: discard refrigerated perishable food such as meat, poultry, fish, eggs and leftovers after 4 hours without power; milk, yogurt, buttermilk, cooked rice, cooked vegetables and soups and stews are discarded; never taste food to determine its safety.",
+            "src": "fsgov-outage"
+          },
+          "beats": [
+            "Fridge without power over 4 hours: toss meat, fish, eggs, milk, dahi, cooked rice, dal, sabzi and gravies.",
+            "Never taste to check."
+          ],
+          "mark": "Never taste to check."
+        },
+        {
+          "text": "Usually fine to keep: hard cheese like cheddar, butter, uncut whole fruit and veg, bread, pickles, ketchup, peanut butter. Paneer and soft cheese go.",
+          "cue": "✅ the keep list",
+          "fact": {
+            "claim": "FoodSafety.gov chart: hard cheeses, butter, uncut fresh fruit and vegetables, bread, pickles, catsup and peanut butter are kept; soft cheeses such as queso blanco, ricotta and mozzarella are discarded after more than 2 hours above 40°F.",
+            "src": "fsgov-outage"
+          },
+          "beats": [
+            "Usually fine to keep: hard cheese like cheddar, butter, uncut whole fruit and veg, bread, pickles, ketchup, peanut butter.",
+            "Paneer and soft cheese go."
+          ],
+          "mark": "Paneer and soft cheese go."
+        },
+        {
+          "text": "Freezer check: anything with ice crystals, or at 40°F or below, can be refrozen or cooked. Parathas and bread refreeze either way.",
+          "cue": "❄️ crystals = ok",
+          "fact": {
+            "claim": "FoodSafety.gov: food may be refrozen if it still contains ice crystals or is at 40°F or below; breads and rolls can be refrozen even after more than 2 hours above 40°F.",
+            "src": "fsgov-outage"
+          },
+          "beats": [
+            "Freezer check: anything with ice crystals, or at 40°F or below, can be refrozen or cooked.",
+            "Parathas and bread refreeze either way."
+          ],
+          "mark": "can be refrozen or cooked"
+        },
+        {
+          "text": "Your nose can't settle it. You can't judge safety by how food looks or smells. When in doubt, throw it out, painful as it is.",
+          "cue": "👃 not a test",
+          "fact": {
+            "claim": "FDA: you can't rely on appearance or odor to judge food safety after an outage.",
+            "src": "fda-outage"
+          },
+          "beats": [
+            "Your nose can't settle it.",
+            "You can't judge safety by how food looks or smells.",
+            "When in doubt, throw it out, painful as it is."
+          ],
+          "mark": "When in doubt, throw it out"
+        },
+        {
+          "text": "Grey, leathery patches on the chicken? That's freezer burn: dry, not unsafe. Trim it before or after cooking.",
+          "cue": "🍗 freezer burn ok",
+          "fact": {
+            "claim": "USDA FSIS: freezer burn does not make food unsafe, merely dry in spots; cut freezer-burned portions away before or after cooking.",
+            "src": "fsis-freezing"
+          },
+          "beats": [
+            "Grey, leathery patches on the chicken?",
+            "That's freezer burn: dry, not unsafe.",
+            "Trim it before or after cooking."
+          ],
+          "mark": "dry, not unsafe"
+        }
+      ]
+    },
+    {
+      "title": "Before the next storm",
+      "steps": [
+        {
+          "text": "Put a thermometer in the fridge and one in the freezer. After an outage, they answer the keep-or-toss question in two seconds.",
+          "cue": "🌡️ two thermometers",
+          "fact": {
+            "claim": "FDA: keep appliance thermometers in the refrigerator and freezer; the freezer should be at or below 0°F and the refrigerator at or below 40°F.",
+            "src": "fda-outage"
+          },
+          "beats": [
+            "Put a thermometer in the fridge and one in the freezer.",
+            "After an outage, they answer the keep-or-toss question in two seconds."
+          ],
+          "mark": "Put a thermometer in the fridge"
+        },
+        {
+          "text": "Freeze bottles of water and gel packs now. They keep the freezer cold and give you drinking water if the taps fail.",
+          "cue": "🧊 freeze water",
+          "fact": {
+            "claim": "FDA: freeze containers of water, ice and gel packs to help keep food cold and to provide drinking water if your supply fails.",
+            "src": "fda-outage"
+          },
+          "beats": [
+            "Freeze bottles of water and gel packs now.",
+            "They keep the freezer cold and give you drinking water if the taps fail."
+          ],
+          "mark": "Freeze bottles of water"
+        },
+        {
+          "text": "Keep a no-fridge dinner shelf: poha, canned chana, peanut butter, crackers, fruit that keeps. Your if-then: if the power goes, then it's chana chaat by torchlight.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Keep a no-fridge dinner shelf: poha, canned chana, peanut butter, crackers, fruit that keeps.",
+            "Your if-then: if the power goes, then it's chana chaat by torchlight."
+          ],
+          "mark": "a no-fridge dinner shelf"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Outage check",
+    "items": [
+      {
+        "q": "Power's been out 2 hours. The fridge door?",
+        "options": [
+          "Open it to check the paneer",
+          "Keep it shut",
+          "Unplug it"
+        ],
+        "answer": 1,
+        "why": "A closed fridge keeps food safe about 4 hours. Every peek lets the cold out.",
+        "src": "cdc-emergency"
+      },
+      {
+        "q": "Power back after 8 hours. Dahi smells fine. Keep it?",
+        "options": [
+          "Yes, it smells fine",
+          "Taste a spoon",
+          "Throw it out"
+        ],
+        "answer": 2,
+        "why": "Yogurt is discarded after more than 2 hours above 40°F, and never taste to check.",
+        "src": "fsgov-outage"
+      },
+      {
+        "q": "Frozen keema still has ice crystals after the outage.",
+        "options": [
+          "Refreeze or cook it",
+          "Throw it out",
+          "Thaw it on the counter"
+        ],
+        "answer": 0,
+        "why": "Food with ice crystals, or at 40°F or below, can be refrozen or cooked.",
+        "src": "fsgov-outage"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your outage card",
+    "checklist": [
+      "Keep the fridge and freezer doors shut",
+      "Fridge 4 hours, full freezer 48, half-full 24",
+      "Past 4 hours: perishables into a cooler with ice, at 40°F or below",
+      "Toss perishables that were above 40°F too long; never taste to check",
+      "Refreeze or cook anything with ice crystals or at 40°F or below",
+      "Never use a grill, camp stove or generator indoors or in the garage",
+      "Put thermometers in the fridge and freezer; freeze water bottles now",
+      "Call the pharmacist about refrigerated medicines"
+    ],
+    "shop": [
+      "Poha",
+      "Canned chana",
+      "Canned rajma",
+      "Peanut butter",
+      "Crackers",
+      "Roasted chana",
+      "Apples",
+      "Oranges"
+    ],
+    "calendar": [
+      {
+        "title": "Outage kit check",
+        "time": "10:00",
+        "minutes": 15,
+        "repeat": "once",
+        "count": 1,
+        "note": "Fridge and freezer thermometers in, water bottles frozen, cooler and gel packs findable, torch charged."
+      }
+    ],
+    "prompt": "You are my food-safety coach for power cuts in a South Asian home.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, follow CDC, FDA and USDA outage guidance, and tell me when something needs a doctor.\nOur area gets storm outages and summer heat waves, and our freezer holds homemade parathas, meat and frozen vegetables.\nGive me an outage plan: what to do in the first hour, a keep-or-toss checklist for when power returns, and three no-fridge, no-stove meals.\nNever suggest tasting or sniffing food to judge it, and never suggest cooking indoors with a grill, camp stove or generator.\nAsk me three questions first, then give me the plan."
+  },
+  "careLine": "Headache, dizziness, weakness, nausea or confusion while a generator or fuel-burning device is running: get everyone into fresh air and call 911, since these are carbon monoxide symptoms. Vomiting, bloody diarrhea or a fever above 102°F after eating outage food: see a doctor.",
+  "related": [
+    "snowed-in-pantry",
+    "fridge-clock",
+    "the-day-after-bad-food",
+    "back-on-track"
+  ],
+  "refs": {
+    "cdc-emergency": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html"
+    },
+    "cdc-power": {
+      "title": "What to Do to Protect Yourself During a Power Outage",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html"
+    },
+    "fsgov-outage": {
+      "title": "Food Safety During Power Outage",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage"
+    },
+    "fda-outage": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods"
+    },
+    "fsis-freezing": {
+      "title": "Freezing and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety"
+    }
+  }
+}

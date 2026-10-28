@@ -1,0 +1,400 @@
+{
+  "slug": "weight-does-the-work",
+  "title": "Gout, reflux, liver: weight helps",
+  "dek": "Three common problems, one pill each, and one food-side lever with the most evidence. What the trials say, without a ban list.",
+  "skim": [
+    "Gout: allopurinol is first-line; dal and spinach weren't linked to gout.",
+    "Reflux: earlier dinner and a raised bed head beat food ban lists.",
+    "Fatty liver: weight loss works when reached, and a drug now exists."
+  ],
+  "hand": {
+    "word": "थोड़ा-थोड़ा",
+    "latin": "thoda-thoda",
+    "gloss": "little by little"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When the report says uric acid, reflux or fatty liver",
+  "personas": ["P-G8", "P-G6"],
+  "intents": [
+    "gout diet indian",
+    "can i eat dal with gout",
+    "uric acid high what not to eat",
+    "uric acid badha hua hai",
+    "spinach and gout",
+    "allopurinol or diet",
+    "acid reflux at night",
+    "foods to avoid for acid reflux",
+    "does spicy food cause reflux",
+    "gerd without medicine",
+    "can i stop omeprazole",
+    "fatty liver medicine",
+    "resmetirom",
+    "grade 1 fatty liver diet",
+    "does losing weight help reflux",
+    "gas aur acidity raat ko"
+  ],
+  "tags": ["gout", "reflux", "fatty-liver", "weight", "drugs-vs-diet", "evidence"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-coach",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "Gout",
+      "steps": [
+        {
+          "text": "Big toe on fire at 3 a.m. Burning chest after a late dinner. 'Fatty liver' on a scan. Three problems, one pill each, and one shared food-side lever.",
+          "cue": "🔥 3 a.m.",
+          "beats": [
+            "Big toe on fire at 3 a.m. Burning chest after a late dinner. 'Fatty liver' on a scan.",
+            "Three problems, one pill each, and one shared food-side lever."
+          ],
+          "mark": "one shared food-side lever"
+        },
+        {
+          "text": "Gout is uric acid forming crystals in a joint. Allopurinol is a pair of scissors that cuts the enzyme making uric acid, xanthine oxidase.",
+          "cue": "✂️ the enzyme",
+          "fact": {
+            "claim": "ChEMBL curates allopurinol as an inhibitor of xanthine dehydrogenase (xanthine oxidase), the enzyme that produces uric acid.",
+            "src": "chemblGout"
+          },
+          "beats": [
+            "Gout is uric acid forming crystals in a joint.",
+            "Allopurinol is a pair of scissors that cuts the enzyme making uric acid, xanthine oxidase."
+          ],
+          "mark": "the enzyme making uric acid"
+        },
+        {
+          "text": "The rheumatologists' guideline calls allopurinol the preferred first-line long-term treatment, strongly recommended for frequent flares, with a urate target under 6.",
+          "cue": "📋 first-line",
+          "fact": {
+            "claim": "ACR 2020 gout guideline: allopurinol is the preferred first-line urate-lowering therapy; urate-lowering therapy is strongly recommended for tophi, radiographic damage or frequent flares, treating to a serum urate target below 6 mg/dL.",
+            "src": "acr2020"
+          },
+          "beats": [
+            "The rheumatologists' guideline calls allopurinol the preferred first-line long-term treatment,",
+            "strongly recommended for frequent flares, with a urate target under 6."
+          ],
+          "mark": "preferred first-line long-term treatment"
+        },
+        {
+          "text": "Food helps less than you'd hope. DASH-style eating lowered uric acid by 0.35 mg/dL overall, and by more in people who started high.",
+          "cue": "🥗 a nudge",
+          "fact": {
+            "claim": "Juraschek 2016 (ancillary to a randomised feeding trial, 103 adults, weight held constant): DASH lowered serum uric acid by 0.35 mg/dL, and by 1.29 mg/dL in the 8 people starting at 7 mg/dL or higher.",
+            "src": "juraschek2016"
+          },
+          "beats": [
+            "Food helps less than you'd hope.",
+            "DASH-style eating lowered uric acid by 0.35 mg/dL overall, and by more in people who started high."
+          ],
+          "mark": "Food helps less than you'd hope."
+        },
+        {
+          "text": "Good news for dal lovers: in 47,150 men, meat and seafood went with more gout and dairy with less. Purine-rich vegetables showed no link.",
+          "cue": "🫘 dal is fine",
+          "fact": {
+            "claim": "Choi 2004 (prospective cohort, 47,150 men, 12 years): highest vs lowest quintile RR 1.41 for meat, 1.51 for seafood, 0.56 for dairy; purine-rich vegetables and total protein were not associated with gout.",
+            "src": "choi2004"
+          },
+          "beats": [
+            "Good news for dal lovers: in 47,150 men, meat and seafood went with more gout and dairy with less.",
+            "Purine-rich vegetables showed no link."
+          ],
+          "mark": "Purine-rich vegetables showed no link."
+        }
+      ]
+    },
+    {
+      "title": "Reflux",
+      "steps": [
+        {
+          "text": "Reflux tablets called PPIs, like omeprazole, block the stomach's acid pump. Think of turning down the tap, not fixing the leaky valve.",
+          "cue": "🚰 the tap",
+          "fact": {
+            "claim": "ChEMBL curates omeprazole as a potassium-transporting ATPase (gastric proton pump) inhibitor.",
+            "src": "chemblPpi"
+          },
+          "beats": [
+            "Reflux tablets called PPIs, like omeprazole, block the stomach's acid pump.",
+            "Think of turning down the tap, not fixing the leaky valve."
+          ],
+          "mark": "block the stomach's acid pump"
+        },
+        {
+          "text": "Food ban lists have thin evidence. A review of 100 studies found no published proof that cutting chocolate, coffee or spicy food helps. Skip what bothers you; no blanket bans.",
+          "cue": "🌶️ no ban list",
+          "fact": {
+            "claim": "Kaltenbach 2006 evidence review (100 relevant studies, 16 trials): no published evidence of the efficacy of dietary measures for GERD; weight loss and head-of-bed elevation were effective (evidence B).",
+            "src": "kaltenbach2006"
+          },
+          "beats": [
+            "Food ban lists have thin evidence.",
+            "A review of 100 studies found no published proof that cutting chocolate, coffee or spicy food helps.",
+            "Skip what bothers you; no blanket bans."
+          ],
+          "mark": "Food ban lists have thin evidence."
+        },
+        {
+          "text": "What has trial support: weight loss, an earlier dinner and raising the head of the bed. Late evening meals raised lying-down acid in trials.",
+          "cue": "🛏️ raise the bed",
+          "fact": {
+            "claim": "Ness-Jensen 2016 systematic review: weight loss reduced oesophageal acid exposure in 2 RCTs; late evening meals increased supine acid exposure vs early meals; head-of-bed elevation reduced supine acid time from 21% to 15%.",
+            "src": "nessjensen2016"
+          },
+          "beats": [
+            "What has trial support: weight loss, an earlier dinner and raising the head of the bed.",
+            "Late evening meals raised lying-down acid in trials."
+          ],
+          "mark": "an earlier dinner"
+        },
+        {
+          "text": "Both together beat either alone. In 29,610 Norwegians, those who lost the most weight had about four times the odds of losing symptoms on weekly tablets.",
+          "cue": "🤝 better together",
+          "fact": {
+            "claim": "HUNT cohort (29,610 people, about 11 years): a BMI drop of more than 3.5 units gave OR 3.95 for losing reflux symptoms with at least weekly antireflux medication, and 1.98 without regular medication.",
+            "src": "hunt2013"
+          },
+          "beats": [
+            "Both together beat either alone.",
+            "In 29,610 Norwegians, those who lost the most weight had about four times the odds of losing symptoms on weekly tablets."
+          ],
+          "mark": "Both together beat either alone."
+        },
+        {
+          "text": "See a doctor, not a food list, if food gets stuck in your throat, you're often being sick, or you're losing weight without trying.",
+          "cue": "🚩 red flags",
+          "fact": {
+            "claim": "NHS: see a GP if heartburn persists despite lifestyle changes and pharmacy medicines, happens most days, or comes with food getting stuck in your throat, frequent vomiting or unexplained weight loss.",
+            "src": "nhsReflux"
+          },
+          "beats": [
+            "See a doctor, not a food list, if food gets stuck in your throat,",
+            "you're often being sick, or you're losing weight without trying."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fatty liver",
+      "steps": [
+        {
+          "text": "Fatty liver with inflammation, MASH, now has a drug. Resmetirom switches on a liver thyroid-hormone receptor. In a year, it cleared MASH in 26–30% versus 10%.",
+          "cue": "💊 new drug",
+          "fact": {
+            "claim": "MAESTRO-NASH (RCT, 966 patients with biopsy-confirmed NASH, fibrosis F1B–F3, 52 weeks): resmetirom, a liver-directed thyroid hormone receptor beta-selective agonist, resolved NASH in 25.9% (80 mg) and 29.9% (100 mg) vs 9.7% on placebo. Industry-funded.",
+            "src": "maestro2024"
+          },
+          "beats": [
+            "Fatty liver with inflammation, MASH, now has a drug.",
+            "Resmetirom switches on a liver thyroid-hormone receptor.",
+            "In a year, it cleared MASH in 26–30% versus 10%."
+          ],
+          "mark": "now has a drug"
+        },
+        {
+          "text": "In a lifestyle study, it cleared in 25% overall and 90% of people who lost 10% or more. The hard part: only 30% lost even 5%.",
+          "cue": "🧗 the hard part",
+          "fact": {
+            "claim": "Vilar-Gomez 2015 (prospective cohort, 293 patients, 52 weeks): NASH resolved in 25% overall and in 90% of those losing 10% or more of body weight; only 30% lost 5% or more.",
+            "src": "vilar2015"
+          },
+          "beats": [
+            "In a lifestyle study, it cleared in 25% overall and 90% of people who lost 10% or more.",
+            "The hard part: only 30% lost even 5%."
+          ],
+          "mark": "The hard part"
+        },
+        {
+          "text": "Who the drug is for: it was tested in people with liver scarring, stages F1B to F3. Your hepatologist decides. 'Your liver on 5 and 10' has the kitchen plan.",
+          "cue": "🩺 hepatologist",
+          "fact": {
+            "claim": "MAESTRO-NASH enrolled adults with biopsy-confirmed NASH and fibrosis stage F1B, F2 or F3.",
+            "src": "maestro2024"
+          },
+          "beats": [
+            "Who the drug is for: it was tested in people with liver scarring, stages F1B to F3.",
+            "Your hepatologist decides.",
+            "'Your liver on 5 and 10' has the kitchen plan."
+          ],
+          "mark": "Your hepatologist decides."
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "The gout-food links come from a cohort: people watched for years, not assigned diets. It shows what travels together, not what causes what.",
+          "cue": "👀 watched, not assigned",
+          "fact": {
+            "claim": "Choi 2004 was a prospective cohort that assessed diet by food-frequency questionnaire every four years.",
+            "src": "choi2004"
+          },
+          "beats": [
+            "The gout-food links come from a cohort: people watched for years, not assigned diets.",
+            "It shows what travels together, not what causes what."
+          ],
+          "mark": "what travels together"
+        },
+        {
+          "text": "Weight loss for gout: a review of 10 studies, only one randomised. Six of eight showed fewer attacks, but the quality was rated low.",
+          "cue": "📉 low quality",
+          "fact": {
+            "claim": "Nielsen 2017 systematic review: 10 studies (1 RCT) in overweight or obese gout patients; 6 of 8 showed beneficial effects on attacks; evidence quality low to moderate; temporary flares after bariatric surgery.",
+            "src": "nielsen2017"
+          },
+          "beats": [
+            "Weight loss for gout: a review of 10 studies, only one randomised.",
+            "Six of eight showed fewer attacks, but the quality was rated low."
+          ],
+          "mark": "only one randomised"
+        },
+        {
+          "text": "Liver: drug numbers from a randomised trial, weight numbers from a cohort in Havana. Different people, different designs. Side by side, never head to head.",
+          "cue": "⚖️ not head to head",
+          "fact": {
+            "claim": "Vilar-Gomez 2015 was a prospective, non-randomised study of 293 patients at a tertiary centre in Havana, Cuba.",
+            "src": "vilar2015"
+          },
+          "beats": [
+            "Liver: drug numbers from a randomised trial, weight numbers from a cohort in Havana.",
+            "Different people, different designs.",
+            "Side by side, never head to head."
+          ],
+          "mark": "Side by side, never head to head."
+        },
+        {
+          "text": "A slip on any weight plan is a fork in the road, not the end. If it turns into skipped meals, fasting or purging, call ANAD, 1-888-375-7767.",
+          "cue": "🤍 ED check",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline at 1-888-375-7767, Monday to Friday.",
+            "src": "anad"
+          },
+          "beats": [
+            "A slip on any weight plan is a fork in the road, not the end.",
+            "If it turns into skipped meals, fasting or purging, call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Myth or evidence? Swipe",
+    "items": [
+      {
+        "claim": "With gout, you have to give up dal and spinach.",
+        "verdict": false,
+        "why": "In a 47,150-man cohort, purine-rich vegetables weren't linked to gout; meat and seafood were.",
+        "src": "choi2004"
+      },
+      {
+        "claim": "A strict reflux food-ban list is well proven.",
+        "verdict": false,
+        "why": "A review of 100 studies found no published evidence that dietary measures work; weight loss and raising the bed head did.",
+        "src": "kaltenbach2006"
+      },
+      {
+        "claim": "An earlier dinner can ease night-time reflux.",
+        "verdict": true,
+        "why": "In trials, late evening meals increased lying-down acid exposure compared with early meals.",
+        "src": "nessjensen2016"
+      },
+      {
+        "claim": "Food can replace allopurinol for frequent gout flares.",
+        "verdict": false,
+        "why": "DASH lowered uric acid only modestly; the guideline puts allopurinol first for frequent flares.",
+        "src": "acr2020"
+      },
+      {
+        "claim": "Losing weight helped reflux tablets work better.",
+        "verdict": true,
+        "why": "In the HUNT cohort, weight loss went with much higher odds of losing symptoms among people on weekly tablets.",
+        "src": "hunt2013"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your three-problem card",
+    "checklist": [
+      "Keep any prescribed allopurinol, PPI or liver medicine; changes go through your doctor",
+      "Gout: keep dal, rajma and greens; go lighter on meat and seafood; dahi is welcome",
+      "Reflux: finish dinner three to four hours before bed",
+      "Reflux: raise the head of the bed on blocks, not extra pillows",
+      "Skip the foods that clearly bother you, without a blanket ban list",
+      "Pick one slow, kind habit for weight, never a crash plan",
+      "Know the red flags: food sticking, frequent vomiting, losing weight without trying"
+    ],
+    "shop": ["Masoor dal", "Rajma", "Spinach", "Dahi", "Milk", "Seasonal fruit", "Oats", "Cucumbers"],
+    "calendar": [
+      {
+        "title": "Kitchen closes",
+        "time": "20:00",
+        "minutes": 5,
+        "repeat": "daily",
+        "count": 21,
+        "note": "Late evening meals raised night-time acid in trials."
+      }
+    ],
+    "prompt": "Be my calm, practical older sister who reads the research. I'm dealing with one or more of gout, acid reflux or fatty liver, and I want to know what food can do alongside any medicine.\nGround rules: whole foods only, no supplements, no calorie counting, no crash diets or skipped meals, Indian home kitchen friendly, and never suggest stopping or changing a medicine; that is my doctor's decision.\nTell me which food changes have real evidence and which are myths, especially about dal, spinach and spicy food.\nHelp me move dinner earlier and build slow, kind eating habits for a week.\nTell me which symptoms mean I should see a doctor soon or get urgent help.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "A hot, swollen joint with fever or feeling very unwell needs an urgent appointment; it can be a joint infection. Reflux with food sticking, frequent vomiting or weight loss without trying needs a doctor, not a food list. Never stop allopurinol, a PPI or any medicine on your own. If weight goals turn into skipping meals or purging, call ANAD (1-888-375-7767).",
+  "related": ["fatty-liver", "pressure-pill-or-plate", "metformin-or-the-walk", "gut-trouble"],
+  "refs": {
+    "chemblGout": {
+      "title": "ChEMBL mechanism record: allopurinol (CHEMBL1467)",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL1467"
+    },
+    "acr2020": {
+      "title": "2020 American College of Rheumatology Guideline for the Management of Gout",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32391934/"
+    },
+    "juraschek2016": {
+      "title": "Effects of the Dietary Approaches to Stop Hypertension (DASH) Diet and Sodium Intake on Serum Uric Acid",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27523583/"
+    },
+    "choi2004": {
+      "title": "Purine-rich foods, dairy and protein intake, and the risk of gout in men",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15014182/"
+    },
+    "nielsen2017": {
+      "title": "Weight loss for overweight and obese individuals with gout: a systematic review of longitudinal studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28866649/"
+    },
+    "chemblPpi": {
+      "title": "ChEMBL mechanism record: omeprazole (CHEMBL1503)",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL1503"
+    },
+    "kaltenbach2006": {
+      "title": "Are lifestyle measures effective in patients with gastroesophageal reflux disease? An evidence-based approach",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16682569/"
+    },
+    "nessjensen2016": {
+      "title": "Lifestyle Intervention in Gastroesophageal Reflux Disease",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25956834/"
+    },
+    "hunt2013": {
+      "title": "Weight loss and reduction in gastroesophageal reflux. A prospective population-based cohort study: the HUNT study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23358462/"
+    },
+    "nhsReflux": {
+      "title": "Heartburn and acid reflux (NHS)",
+      "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
+    },
+    "maestro2024": {
+      "title": "A Phase 3, Randomized, Controlled Trial of Resmetirom in NASH with Liver Fibrosis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38324483/"
+    },
+    "vilar2015": {
+      "title": "Weight Loss Through Lifestyle Modification Significantly Reduces Features of Nonalcoholic Steatohepatitis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25865049/"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline (ANAD)",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

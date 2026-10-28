@@ -1,0 +1,335 @@
+{
+  "slug": "stronger-not-just-bigger",
+  "title": "Stronger, not just bigger",
+  "dek": "Strength comes from the bar. Food is the support act, sleep is the stagehand. Here's the recipe the trials actually back.",
+  "skim": [
+    "Lift heavy, several sets, each muscle at least twice a week.",
+    "Spread protein over four stops a day; about 1.6 g/kg is the ceiling.",
+    "Sleep and rest days are part of the programme, not a break from it."
+  ],
+  "hand": {
+    "word": "ज़ोर",
+    "latin": "zor",
+    "gloss": "strength, force"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When the lifts stall and the reels get loud",
+  "personas": ["P-X3", "P-X4", "P-X7"],
+  "intents": [
+    "how to get stronger fast",
+    "get stronger",
+    "strength kaise badhaye",
+    "squat stuck",
+    "squat pr",
+    "increase bench",
+    "deadlift plateau",
+    "how many sets per week",
+    "how often train each muscle",
+    "heavy or light weights for strength",
+    "progressive overload diet",
+    "powerlifting diet indian",
+    "strong banna hai",
+    "how much protein to get stronger",
+    "does protein make you stronger",
+    "sleep and gains",
+    "vegetarian strength training food"
+  ],
+  "tags": ["strength", "lifting", "protein", "sleep", "training"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-lift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Train it",
+      "steps": [
+        {
+          "text": "Your squat has stalled at the same weight for a month. The reels say eat more protein. The trials say look at the bar first.",
+          "cue": "🏋️ stuck squat",
+          "beats": [
+            "Your squat has stalled at the same weight for a month.",
+            "The reels say eat more protein.",
+            "The trials say look at the bar first."
+          ],
+          "mark": "look at the bar first"
+        },
+        {
+          "text": "Good news first. Across 178 strength studies, every lifting programme tested made people stronger than doing nothing. You can't pick a wrong one.",
+          "cue": "✅ any plan works",
+          "fact": {
+            "claim": "Currier et al. 2023 Bayesian network meta-analysis (178 strength studies, n=5097): every resistance-training prescription was superior to non-exercise control for strength and hypertrophy.",
+            "src": "currier2023"
+          },
+          "beats": [
+            "Good news first.",
+            "Across 178 strength studies, every lifting programme tested made people stronger than doing nothing.",
+            "You can't pick a wrong one."
+          ],
+          "mark": "every lifting programme tested made people stronger"
+        },
+        {
+          "text": "For maximum strength, go heavy: above 80% of your one-rep max. The top-ranked plan was heavy, several sets, three times a week.",
+          "cue": "🔝 heavy, 3x",
+          "fact": {
+            "claim": "Currier et al. 2023: higher-load (>80% 1RM) prescriptions maximised strength; higher-load, multiset, thrice-weekly training was the highest-ranked prescription for strength.",
+            "src": "currier2023"
+          },
+          "beats": [
+            "For maximum strength, go heavy: above 80% of your one-rep max.",
+            "The top-ranked plan was heavy, several sets, three times a week."
+          ],
+          "mark": "For maximum strength, go heavy"
+        },
+        {
+          "text": "Sets add up. Strength rose with weekly sets in a graded way, and the lowest-volume plans did the least.",
+          "cue": "📈 more sets",
+          "fact": {
+            "claim": "Ralston et al. 2017 meta-analysis: a graded dose-response between weekly sets and strength gain; medium and high weekly sets were more effective than low weekly sets, which produced the smallest gains.",
+            "src": "ralston2017"
+          },
+          "beats": [
+            "Sets add up.",
+            "Strength rose with weekly sets in a graded way, and the lowest-volume plans did the least."
+          ],
+          "mark": "Sets add up."
+        },
+        {
+          "text": "Hit each muscle at least twice a week. With total work matched, twice beat once for size. Whether three beats two is still unknown.",
+          "cue": "2️⃣ twice a week",
+          "fact": {
+            "claim": "Schoenfeld et al. 2016 meta-analysis (10 studies): on a volume-equated basis, training muscle groups twice a week gave superior hypertrophy to once a week; whether three times beats twice remains to be determined.",
+            "src": "schoenfeld2016"
+          },
+          "beats": [
+            "Hit each muscle at least twice a week.",
+            "With total work matched, twice beat once for size.",
+            "Whether three beats two is still unknown."
+          ],
+          "mark": "each muscle at least twice a week"
+        }
+      ]
+    },
+    {
+      "title": "Feed it",
+      "steps": [
+        {
+          "text": "Food is the support act. Across 49 trials, extra protein added about 2.5 kg to a one-rep max over a programme. Real, but modest.",
+          "cue": "🎭 support act",
+          "fact": {
+            "claim": "Morton et al. 2018 meta-analysis of 49 RCTs (n=1863): protein supplementation during resistance training increased 1RM strength by about 2.49 kg.",
+            "src": "morton2018"
+          },
+          "beats": [
+            "Food is the support act.",
+            "Across 49 trials, extra protein added about 2.5 kg to a one-rep max over a programme.",
+            "Real, but modest."
+          ],
+          "mark": "Food is the support act."
+        },
+        {
+          "text": "Protein has a ceiling. Lean-mass gains levelled off at about 1.6 g per kg of body weight a day. More is fine; it just stopped adding muscle.",
+          "cue": "🧱 the ceiling",
+          "fact": {
+            "claim": "Morton et al. 2018: protein intakes above about 1.6 g/kg/day (break point 1.62) gave no further resistance-training gains in fat-free mass.",
+            "src": "morton2018"
+          },
+          "beats": [
+            "Protein has a ceiling.",
+            "Lean-mass gains levelled off at about 1.6 g per kg of body weight a day.",
+            "More is fine; it just stopped adding muscle."
+          ],
+          "mark": "Protein has a ceiling."
+        },
+        {
+          "text": "Spread it out. In a 12-hour lab study, 20 g every three hours beat both small sips and two big doses. Think four protein stops a day.",
+          "cue": "🕒 four stops",
+          "fact": {
+            "claim": "Areta et al. 2013 (24 trained men, 80 g whey over 12 h after lifting): 4 x 20 g every 3 h stimulated more myofibrillar protein synthesis than 8 x 10 g or 2 x 40 g.",
+            "src": "areta2013"
+          },
+          "beats": [
+            "Spread it out.",
+            "In a 12-hour lab study, 20 g every three hours beat both small sips and two big doses.",
+            "Think four protein stops a day."
+          ],
+          "mark": "Spread it out."
+        },
+        {
+          "text": "A day of stops: poha with peanuts, dal-chawal with dahi, paneer bhurji and roti, a glass of milk at night. No powder needed.",
+          "cue": "🍛 four plates",
+          "beats": [
+            "A day of stops: poha with peanuts, dal-chawal with dahi, paneer bhurji and roti, a glass of milk at night.",
+            "No powder needed."
+          ],
+          "mark": "No powder needed."
+        },
+        {
+          "text": "Carbs fuel the heavy work. A review of lifters' nutrition says to eat enough carbohydrate to power resistance training. Rice and roti belong on lifting days.",
+          "cue": "🍚 carbs welcome",
+          "fact": {
+            "claim": "Iraki et al. 2019 narrative review: lifters should consume sufficient carbohydrate (at least 3-5 g/kg/day) to support the energy demands of resistance exercise.",
+            "src": "iraki2019"
+          },
+          "beats": [
+            "Carbs fuel the heavy work.",
+            "A review of lifters' nutrition says to eat enough carbohydrate to power resistance training.",
+            "Rice and roti belong on lifting days."
+          ],
+          "mark": "Rice and roti belong on lifting days."
+        }
+      ]
+    },
+    {
+      "title": "Recover it, and who it bends for",
+      "steps": [
+        {
+          "text": "Sleep is part of the programme. One night without sleep cut muscle protein building by 18% the next day in 13 young adults.",
+          "cue": "😴 sleep counts",
+          "fact": {
+            "claim": "Lamon et al. 2021 randomised crossover (13 young adults): one night of total sleep deprivation reduced muscle protein synthesis by 18%.",
+            "src": "lamon2021"
+          },
+          "beats": [
+            "Sleep is part of the programme.",
+            "One night without sleep cut muscle protein building by 18% the next day in 13 young adults."
+          ],
+          "mark": "Sleep is part of the programme."
+        },
+        {
+          "text": "Rest days aren't lazy days. Put them in the plan like a lift. 'Rest days count too' has the details.",
+          "cue": "🛋️ rest is training",
+          "beats": [
+            "Rest days aren't lazy days.",
+            "Put them in the plan like a lift.",
+            "'Rest days count too' has the details."
+          ],
+          "mark": "Rest days aren't lazy days."
+        },
+        {
+          "text": "Where it bends: age and experience. Extra protein helped less as people got older, and more in trained lifters. Over 40? Lean on the lifting itself.",
+          "cue": "🎂 bends with age",
+          "fact": {
+            "claim": "Morton et al. 2018: the effect of protein supplementation on fat-free mass gains fell with increasing age and was larger in resistance-trained individuals.",
+            "src": "morton2018"
+          },
+          "beats": [
+            "Where it bends: age and experience.",
+            "Extra protein helped less as people got older, and more in trained lifters.",
+            "Over 40? Lean on the lifting itself."
+          ],
+          "mark": "Where it bends: age and experience."
+        },
+        {
+          "text": "Teens are the other exception: no gram targets. Puberty, training and normal family meals drive most gains; extra products add little for most.",
+          "cue": "🧒 teens differ",
+          "fact": {
+            "claim": "LaBotz et al. 2016 AAP clinical report: physical maturation in adolescence brings large strength gains; for most young athletes, performance-enhancing substances add no significant gains beyond puberty, training and appropriate nutrition.",
+            "src": "labotz2016"
+          },
+          "beats": [
+            "Teens are the other exception: no gram targets.",
+            "Puberty, training and normal family meals drive most gains; extra products add little for most."
+          ],
+          "mark": "Puberty, training and normal family meals"
+        },
+        {
+          "text": "Sharp pain mid-lift, a joint that swells, or numbness down a limb? Stop that lift and see a doctor or physio before you load it again.",
+          "cue": "🩺 pain check",
+          "beats": [
+            "Sharp pain mid-lift, a joint that swells, or numbness down a limb?",
+            "Stop that lift and see a doctor or physio before you load it again."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Strength recipe check",
+    "items": [
+      {
+        "q": "What built maximum strength best in the big network meta-analysis?",
+        "options": ["Light weights, high reps", "Heavy loads, several sets", "More protein, same training"],
+        "answer": 1,
+        "why": "Loads above 80% of a one-rep max maximised strength; heavy, multi-set, thrice-weekly training ranked top.",
+        "src": "currier2023"
+      },
+      {
+        "q": "Past about 1.6 g of protein per kg a day, what happened to lean-mass gains?",
+        "options": ["They kept climbing", "They levelled off", "They reversed"],
+        "answer": 1,
+        "why": "In 49 trials, intakes above about 1.6 g/kg/day added no further fat-free mass.",
+        "src": "morton2018"
+      },
+      {
+        "q": "One sleepless night did what to muscle protein building?",
+        "options": ["Nothing", "Cut it by about 18%", "Doubled it"],
+        "answer": 1,
+        "why": "In 13 young adults, one night of total sleep loss cut muscle protein synthesis by 18%.",
+        "src": "lamon2021"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your strength card",
+    "checklist": [
+      "Lift two or three times a week, each muscle at least twice",
+      "Go heavy on your main lifts, with several sets",
+      "Add a set before you add a new exercise",
+      "Four protein stops a day: dal, dahi, paneer, eggs, chana, milk",
+      "Rice or roti on lifting days",
+      "Protect sleep the night before and after a heavy day",
+      "Put rest days in the plan"
+    ],
+    "shop": ["Eggs", "Paneer", "Dahi", "Masoor dal", "Chana", "Milk", "Peanuts", "Poha", "Rice", "Atta", "Tofu"],
+    "calendar": [
+      {
+        "title": "Heavy day",
+        "time": "18:00",
+        "minutes": 60,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Main lifts heavy, several sets. Dal-chawal or paneer and roti after."
+      }
+    ],
+    "prompt": "Be my practical older sister who reads the research. I want to get stronger, not just bigger, and my main lifts have stalled.\nGround rules: whole foods only, no supplements or powders, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor or physio.\nHelp me set up two or three lifting days a week with heavy main lifts and enough weekly sets, then plan four protein stops a day from dal, dahi, paneer, eggs, chana and milk, with rice or roti on lifting days.\nIf I mention sharp pain, swelling, numbness, or wanting to cut food to make a weight class, tell me to see a professional.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Sharp or worsening pain, swelling, numbness, or chest pain or dizziness while lifting: stop and see a doctor or physiotherapist. For a personal food plan around a heavy training block, ask for a board-certified sports dietitian (CSSD).",
+  "related": ["lifting-at-forty-five", "rest-day-is-training", "vegetarian-muscle", "protein-spread-or-total"],
+  "refs": {
+    "currier2023": {
+      "title": "Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis",
+      "url": "https://doi.org/10.1136/bjsports-2023-106807"
+    },
+    "ralston2017": {
+      "title": "The Effect of Weekly Set Volume on Strength Gain: A Meta-Analysis",
+      "url": "https://doi.org/10.1007/s40279-017-0762-7"
+    },
+    "schoenfeld2016": {
+      "title": "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
+      "url": "https://doi.org/10.1007/s40279-016-0543-8"
+    },
+    "morton2018": {
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608"
+    },
+    "areta2013": {
+      "title": "Timing and distribution of protein ingestion during prolonged recovery from resistance exercise alters myofibrillar protein synthesis",
+      "url": "https://doi.org/10.1113/jphysiol.2012.244897"
+    },
+    "iraki2019": {
+      "title": "Nutrition Recommendations for Bodybuilders in the Off-Season: A Narrative Review",
+      "url": "https://doi.org/10.3390/sports7070154"
+    },
+    "lamon2021": {
+      "title": "The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment",
+      "url": "https://doi.org/10.14814/phy2.14660"
+    },
+    "labotz2016": {
+      "title": "Use of Performance-Enhancing Substances (AAP clinical report)",
+      "url": "https://doi.org/10.1542/peds.2016-1300"
+    }
+  }
+}

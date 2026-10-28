@@ -1,0 +1,315 @@
+{
+  "slug": "free-food-at-work",
+  "title": "Sandwiches and cookies again",
+  "dek": "Fourth catered meeting this week? Add a protein and a vegetable without refusing anything, and stock the drawer.",
+  "skim": [
+    "At the platter, take protein first, then add salad, fruit or vegetables.",
+    "Refuse nothing; have the cookie sitting down, and add rather than cut.",
+    "Stock a work drawer with chana, peanuts and fruit, and ask for veg options."
+  ],
+  "hand": {
+    "word": "दफ़्तर",
+    "latin": "daftar",
+    "gloss": "office"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Catered meetings, conferences, pizza Fridays",
+  "personas": [
+    "P-E05"
+  ],
+  "intents": [
+    "conference lunch healthy",
+    "office pizza what to do",
+    "catered lunch protein",
+    "free food at work",
+    "too much free food at work",
+    "office snacks every day",
+    "work lunch is always sandwiches",
+    "boxed lunch protein",
+    "conference food healthy",
+    "team lunch pizza again",
+    "birthday cake at work every week",
+    "breakroom donuts",
+    "networking event food",
+    "office catering vegetarian protein",
+    "office khana pizza",
+    "meeting mein snacks",
+    "work offsite food",
+    "desk drawer snacks"
+  ],
+  "tags": [
+    "work",
+    "eating-out",
+    "protein",
+    "vegetables",
+    "snacks",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-office-party",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "At the platter, right now",
+      "steps": [
+        {
+          "text": "Thursday, 12:30. Fourth catered meeting this week. Sandwich platter, a bowl of chips, a small mountain of cookies. You have four minutes before slides.",
+          "cue": "🥪 12:30",
+          "beats": [
+            "Thursday, 12:30. Fourth catered meeting this week.",
+            "Sandwich platter, a bowl of chips, a small mountain of cookies.",
+            "You have four minutes before slides."
+          ],
+          "mark": "Fourth catered meeting this week."
+        },
+        {
+          "text": "Protein first: the chicken, egg, cheese or hummus sandwich, or a bean or chicken salad. Then a plant: the side salad, fruit tray, carrots by the dip.",
+          "cue": "🔎 protein, plant",
+          "beats": [
+            "Protein first: the chicken, egg, cheese or hummus sandwich, or a bean or chicken salad.",
+            "Then a plant: the side salad, fruit tray, carrots by the dip."
+          ],
+          "mark": "Protein first"
+        },
+        {
+          "text": "Take the sandwich and add the salad or fruit. Skip nothing in protest. Today's goal is adding, not refusing.",
+          "cue": "➕ add, don't subtract",
+          "beats": [
+            "Take the sandwich and add the salad or fruit.",
+            "Skip nothing in protest.",
+            "Today's goal is adding, not refusing."
+          ],
+          "mark": "adding, not refusing"
+        },
+        {
+          "text": "Pizza Friday? Two slices plus whatever vegetables are near the dip. Plain cheese only? Add a handful of chana or nuts from your drawer.",
+          "cue": "🍕 two + veg",
+          "beats": [
+            "Pizza Friday? Two slices plus whatever vegetables are near the dip.",
+            "Plain cheese only? Add a handful of chana or nuts from your drawer."
+          ],
+          "mark": "Two slices plus whatever vegetables"
+        },
+        {
+          "text": "Cookie? Have one, sitting down, with your coffee. It's a cookie, not a verdict on you.",
+          "cue": "🍪 one, enjoyed",
+          "beats": [
+            "Cookie? Have one, sitting down, with your coffee.",
+            "It's a cookie, not a verdict on you."
+          ],
+          "mark": "Have one, sitting down"
+        }
+      ]
+    },
+    {
+      "title": "It's not you, it's the platter",
+      "steps": [
+        {
+          "text": "Nearly a quarter (23.4%) of US working adults got food at work in a given week. You're not the only one living on meeting food.",
+          "cue": "🏢 23.4%",
+          "fact": {
+            "claim": "Onufrak et al. 2019: 23.4% of working adults obtained foods at work during the study week.",
+            "src": "onufrak2019"
+          },
+          "beats": [
+            "Nearly a quarter (23.4%) of US working adults got food at work in a given week.",
+            "You're not the only one living on meeting food."
+          ],
+          "mark": "got food at work"
+        },
+        {
+          "text": "More than 70% of those workplace calories were free: meetings, events, the break room. Free food is the work diet.",
+          "cue": "🆓 70% free",
+          "fact": {
+            "claim": "ASN press release on the Onufrak FoodAPS analysis: more than 70 percent of the calories from workplace food were obtained for free.",
+            "src": "newswise-work"
+          },
+          "beats": [
+            "More than 70% of those workplace calories were free: meetings, events, the break room.",
+            "Free food is the work diet."
+          ],
+          "mark": "Free food is the work diet."
+        },
+        {
+          "text": "The usual suspects: pizza, soft drinks, cookies, cake and candy. Heavy on sodium and refined grains, light on whole grains and fruit.",
+          "cue": "🍰 usual suspects",
+          "fact": {
+            "claim": "Onufrak et al. 2019: leading foods obtained at work were pizza, regular soft drinks, cookies or brownies, cakes and pies, and candy; work foods were high in empty calories, sodium and refined grains and low in whole grains and fruit.",
+            "src": "onufrak2019"
+          },
+          "beats": [
+            "The usual suspects: pizza, soft drinks, cookies, cake and candy.",
+            "Heavy on sodium and refined grains, light on whole grains and fruit."
+          ],
+          "mark": "light on whole grains and fruit"
+        },
+        {
+          "text": "Food away from home generally means fewer vegetables. So vegetables and fruit are the thing to add. That's the whole strategy.",
+          "cue": "🥕 add the plant",
+          "fact": {
+            "claim": "USDA ERS ERR-90: food away from home reduces diet quality for the average adult; dinner away from home reduces vegetable servings relative to energy intake.",
+            "src": "ers-err90"
+          },
+          "beats": [
+            "Food away from home generally means fewer vegetables.",
+            "So vegetables and fruit are the thing to add.",
+            "That's the whole strategy."
+          ],
+          "mark": "the thing to add"
+        }
+      ]
+    },
+    {
+      "title": "Stock the drawer",
+      "steps": [
+        {
+          "text": "Drawer kit: roasted chana, peanuts, a jar of peanut butter, apples or bananas, khakhra, a pull-tab can of tuna or chickpeas.",
+          "cue": "🗄️ drawer kit",
+          "beats": [
+            "Drawer kit:",
+            "roasted chana, peanuts, a jar of peanut butter, apples or bananas, khakhra, a pull-tab can of tuna or chickpeas."
+          ],
+          "mark": "Drawer kit"
+        },
+        {
+          "text": "Office fridge? Add dahi, boiled eggs and milk on Monday. Label them; office fridges are a shared kingdom.",
+          "cue": "🥛 Monday fridge",
+          "beats": [
+            "Office fridge? Add dahi, boiled eggs and milk on Monday.",
+            "Label them; office fridges are a shared kingdom."
+          ],
+          "mark": "dahi, boiled eggs and milk"
+        },
+        {
+          "text": "Your if-then card: if lunch is the platter again, then I take the sandwich, add salad or fruit, and top up with drawer chana.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Your if-then card:",
+            "if lunch is the platter again, then I take the sandwich, add salad or fruit, and top up with drawer chana."
+          ],
+          "mark": "Your if-then card"
+        },
+        {
+          "text": "Vegetarian or Jain and the platter is all meat? Send one email to whoever orders: 'Could we add a bean salad or paneer wrap?' It changes every meeting after.",
+          "cue": "📧 one email",
+          "beats": [
+            "Vegetarian or Jain and the platter is all meat?",
+            "Send one email to whoever orders: 'Could we add a bean salad or paneer wrap?'",
+            "It changes every meeting after."
+          ],
+          "mark": "Send one email to whoever orders"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Platter check",
+    "items": [
+      {
+        "q": "About how much of the calories people get from workplace food are free?",
+        "options": [
+          "About 10%",
+          "More than 70%",
+          "About half"
+        ],
+        "answer": 1,
+        "why": "The FoodAPS analysis found more than 70% of workplace food calories were free.",
+        "src": "newswise-work"
+      },
+      {
+        "q": "What's the best move at a sandwich-and-cookie lunch?",
+        "options": [
+          "Skip lunch in protest",
+          "Take a protein sandwich and add salad or fruit",
+          "Only eat cookies, then skip dinner"
+        ],
+        "answer": 1,
+        "why": "Work food runs low in whole grains and fruit, so add a plant and protein rather than refuse.",
+        "src": "onufrak2019"
+      },
+      {
+        "q": "Eating away from home tends to lower what?",
+        "options": [
+          "Vegetables",
+          "Salt",
+          "Nothing"
+        ],
+        "answer": 0,
+        "why": "USDA ERS found dinner away from home reduces vegetable servings.",
+        "src": "ers-err90"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your meeting-food card",
+    "checklist": [
+      "At any platter, pick the protein first, then a plant",
+      "Add salad or fruit instead of refusing anything",
+      "Pizza day: two slices plus vegetables",
+      "Stock the drawer: chana, peanuts, peanut butter, fruit, khakhra, one can",
+      "Office fridge on Mondays: dahi, boiled eggs, milk",
+      "Email the person who orders catering with one vegetarian protein idea",
+      "Have one cookie you actually want, sitting down"
+    ],
+    "shop": [
+      "Roasted chana",
+      "Peanuts",
+      "Peanut butter",
+      "Khakhra",
+      "Apples",
+      "Bananas",
+      "Canned chickpeas",
+      "Dahi",
+      "Eggs"
+    ],
+    "calendar": [
+      {
+        "title": "Restock the desk drawer",
+        "time": "09:00",
+        "minutes": 10,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Monday: chana, nuts, fruit; dahi and eggs if there's an office fridge."
+      }
+    ],
+    "prompt": "You are my coach for eating at work.\nGround rules: whole foods, no supplements and no protein bars, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nMy workweek is full of catered meetings, pizza days, conference lunches and break-room treats.\nHelp me add protein and vegetables at those meals without refusing food or making it awkward, plan a desk-drawer kit, and draft a short friendly note to whoever orders catering with one or two vegetarian protein ideas.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Always hungry, tired after lunch, or told your blood sugar or blood pressure is up? Ask your doctor for a check and a registered dietitian referral.",
+  "related": [
+    "back-on-track",
+    "meeting-day-plate",
+    "office-party-december",
+    "jain-at-the-work-dinner"
+  ],
+  "refs": {
+    "onufrak2019": {
+      "title": "Foods and beverages obtained at worksites in the United States",
+      "url": "https://doi.org/10.1016/j.jand.2018.11.011"
+    },
+    "newswise-work": {
+      "title": "Large study finds workplace foods contribute to unhealthy eating",
+      "url": "https://www.newswise.com/articles/large-study-finds-workplace-foods-contribute-to-unhealthy-eating"
+    },
+    "ers-err90": {
+      "title": "The Impact of Food Away From Home on Adult Diet Quality",
+      "url": "https://ers.usda.gov/publications/46354"
+    }
+  }
+}

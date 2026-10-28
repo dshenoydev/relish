@@ -1,0 +1,335 @@
+{
+  "slug": "snowed-in-pantry",
+  "title": "Snowed in, still fed",
+  "dek": "A nor'easter pantry for a desi kitchen, what to do when the power goes, and how to feed Nani through it.",
+  "skim": [
+    "Stock poha, rice, dal, canned chana, nuts, UHT milk, water and a manual can opener.",
+    "Power out: keep doors shut; after 4 hours, throw out fridge perishables.",
+    "Freeze soft protein portions for elders and set up a daily check-in call."
+  ],
+  "hand": {
+    "word": "भंडार",
+    "latin": "bhandaar",
+    "gloss": "pantry"
+  },
+  "kind": "season",
+  "season": "winter",
+  "months": [
+    12,
+    1,
+    2,
+    3
+  ],
+  "when": "Dec–Mar storm season in New England",
+  "personas": [
+    "P-H1",
+    "P-H4",
+    "P-L11",
+    "P-L12"
+  ],
+  "intents": [
+    "blizzard pantry list",
+    "what to stock before a snowstorm",
+    "nor'easter food prep",
+    "power outage how long is fridge food safe",
+    "is food in the freezer ok after power cut",
+    "can i cook on a grill indoors in a power outage",
+    "storm food for elderly parent",
+    "cheap emergency food list",
+    "indian pantry staples for winter storm",
+    "what to eat when snowed in",
+    "milk safe after power outage",
+    "how much water to store for a storm"
+  ],
+  "tags": [
+    "storm",
+    "pantry",
+    "food-safety",
+    "power-outage",
+    "older-adults",
+    "budget"
+  ],
+  "sensitive": false,
+  "motif": "snow",
+  "art": "a-blizzard-pantry",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The storm shelf",
+      "steps": [
+        {
+          "text": "The forecast says 18 inches and Market Basket is out of bread. Again. Good news: a desi pantry was built for this. Dal doesn't panic.",
+          "cue": "❄️ 18 inches",
+          "beats": [
+            "The forecast says 18 inches and Market Basket is out of bread.",
+            "Again.",
+            "Good news: a desi pantry was built for this.",
+            "Dal doesn't panic."
+          ],
+          "mark": "a desi pantry was built for this"
+        },
+        {
+          "text": "The official kit: several days of non-perishable food, a gallon of water per person per day, and a manual can opener. Yes, the can opener.",
+          "cue": "🥫 can opener!",
+          "fact": {
+            "claim": "Ready.gov's basic kit includes at least a several-day supply of non-perishable food, one gallon of water per person per day for several days, and a manual can opener.",
+            "src": "readyKit"
+          },
+          "beats": [
+            "The official kit:",
+            "several days of non-perishable food, a gallon of water per person per day, and a manual can opener.",
+            "Yes, the can opener."
+          ],
+          "mark": "a manual can opener"
+        },
+        {
+          "text": "Your storm shelf: poha, rice, masoor and moong dal, canned chana and rajma, peanut butter, roasted chana, nuts, dates, UHT milk, crackers and fruit that keeps, like apples and oranges.",
+          "cue": "🫘 the shelf",
+          "beats": [
+            "Your storm shelf:",
+            "poha, rice, masoor and moong dal, canned chana and rajma, peanut butter, roasted chana, nuts, dates, UHT milk, crackers and fruit that keeps, like apples and oranges."
+          ],
+          "mark": "Your storm shelf"
+        },
+        {
+          "text": "Cook ahead the day before: a pot of dal, a tray of parathas, boiled eggs. Freeze some flat. Frozen food at 0°F stays safe; dal tastes best within 2–3 months.",
+          "cue": "🧊 freeze flat",
+          "fact": {
+            "claim": "USDA says food kept frozen at 0°F is safe indefinitely; storage times are for quality, with soups and stews best within 2 to 3 months.",
+            "src": "fsisFreezing"
+          },
+          "beats": [
+            "Cook ahead the day before: a pot of dal, a tray of parathas, boiled eggs.",
+            "Freeze some flat.",
+            "Frozen food at 0°F stays safe; dal tastes best within 2–3 months."
+          ],
+          "mark": "Cook ahead the day before"
+        }
+      ]
+    },
+    {
+      "title": "When the power goes",
+      "steps": [
+        {
+          "text": "Rule one: keep the fridge and freezer doors shut. A closed fridge keeps food safe for about 4 hours. Stop checking on the paneer.",
+          "cue": "🚪 doors shut",
+          "fact": {
+            "claim": "Keep refrigerator and freezer doors closed; a refrigerator keeps food safe for about 4 hours without power.",
+            "src": "cdcOutage"
+          },
+          "beats": [
+            "Rule one: keep the fridge and freezer doors shut.",
+            "A closed fridge keeps food safe for about 4 hours.",
+            "Stop checking on the paneer."
+          ],
+          "mark": "keep the fridge and freezer doors shut"
+        },
+        {
+          "text": "A full freezer holds about 48 hours, a half-full one about 24. Another reason to fill it with frozen peas and parathas before the storm.",
+          "cue": "🥶 full = 48 h",
+          "fact": {
+            "claim": "A full freezer keeps food safe for 48 hours and a half-full freezer for 24 hours.",
+            "src": "cdcOutage"
+          },
+          "beats": [
+            "A full freezer holds about 48 hours, a half-full one about 24.",
+            "Another reason to fill it with frozen peas and parathas before the storm."
+          ],
+          "mark": "A full freezer holds about 48 hours"
+        },
+        {
+          "text": "After 4 hours without power, throw out fridge meat, fish, eggs, milk and leftovers. Never taste to check. When in doubt, throw it out. Painful, but cheaper than the ER.",
+          "cue": "🗑️ doubt = out",
+          "fact": {
+            "claim": "After 4 hours without power, throw out refrigerated meat, fish, eggs, milk and leftovers; never taste food to check, and when in doubt, throw it out.",
+            "src": "cdcOutage"
+          },
+          "beats": [
+            "After 4 hours without power, throw out fridge meat, fish, eggs, milk and leftovers.",
+            "Never taste to check.",
+            "When in doubt, throw it out.",
+            "Painful, but cheaper than the ER."
+          ],
+          "mark": "When in doubt, throw it out."
+        },
+        {
+          "text": "No grills, camp stoves or generators indoors, not even the garage. Don't heat the house with the gas oven. Carbon monoxide gives no warning.",
+          "cue": "⚠️ no grill inside",
+          "fact": {
+            "claim": "Never use generators, grills or other gasoline-, propane- or charcoal-burning devices inside the home, garage or carport; don't heat the home with a gas oven.",
+            "src": "cdcCO"
+          },
+          "beats": [
+            "No grills, camp stoves or generators indoors, not even the garage.",
+            "Don't heat the house with the gas oven.",
+            "Carbon monoxide gives no warning."
+          ],
+          "mark": "Carbon monoxide gives no warning."
+        },
+        {
+          "text": "Dark-house menu: poha soaked soft with peanuts and lemon, canned chana chaat, peanut butter on crackers, dates and nuts. No stove needed. Still a meal.",
+          "cue": "🔦 no-cook menu",
+          "beats": [
+            "Dark-house menu: poha soaked soft with peanuts and lemon, canned chana chaat, peanut butter on crackers, dates and nuts.",
+            "No stove needed. Still a meal."
+          ],
+          "mark": "No stove needed."
+        }
+      ]
+    },
+    {
+      "title": "Feeding the elders through it",
+      "steps": [
+        {
+          "text": "Older adults need more protein than younger ones, not less. Experts suggest at least 1.0–1.2 g per kg a day for people over 65.",
+          "cue": "👵 protein matters",
+          "fact": {
+            "claim": "PROT-AGE recommends at least 1.0–1.2 g/kg/day of protein for people over 65, more if active or ill; severe kidney disease is the exception.",
+            "src": "protage2013"
+          },
+          "beats": [
+            "Older adults need more protein than younger ones, not less.",
+            "Experts suggest at least 1.0–1.2 g per kg a day for people over 65."
+          ],
+          "mark": "more protein than younger ones, not less"
+        },
+        {
+          "text": "Storm-proof soft protein for Nani: moong dal khichdi, curd rice, besan chilla, soft paneer bhurji. Freeze in single portions so one can be warmed alone.",
+          "cue": "🍚 soft + single",
+          "beats": [
+            "Storm-proof soft protein for Nani: moong dal khichdi, curd rice, besan chilla, soft paneer bhurji.",
+            "Freeze in single portions so one can be warmed alone."
+          ],
+          "mark": "soft protein for Nani"
+        },
+        {
+          "text": "Before the snow: refill prescriptions, note medicine times next to meals, and set up a daily check-in call with any parent who lives alone.",
+          "cue": "📞 daily check-in",
+          "beats": [
+            "Before the snow:",
+            "refill prescriptions, note medicine times next to meals,",
+            "and set up a daily check-in call with any parent who lives alone."
+          ],
+          "mark": "a daily check-in call"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Storm-day check",
+    "items": [
+      {
+        "q": "Power's been out 2 hours. Fridge door?",
+        "options": [
+          "Open it to check",
+          "Keep it closed",
+          "Move everything outside"
+        ],
+        "answer": 1,
+        "why": "A closed fridge keeps food safe for about 4 hours. Every peek lets the cold out.",
+        "src": "cdcOutage"
+      },
+      {
+        "q": "Power's been out 6 hours. The milk smells fine. Drink it?",
+        "options": [
+          "Yes, it smells fine",
+          "Taste a sip first",
+          "Throw it out"
+        ],
+        "answer": 2,
+        "why": "After 4 hours without power, throw out refrigerated milk, and never taste food to check its safety.",
+        "src": "cdcOutage"
+      },
+      {
+        "q": "It's freezing and dark. Can you run the charcoal grill in the garage to cook dinner?",
+        "options": [
+          "Yes, with the door open",
+          "No, never inside the house or garage",
+          "Only for 10 minutes"
+        ],
+        "answer": 1,
+        "why": "Grills, generators and other fuel-burning devices must never be used inside the home, garage or carport.",
+        "src": "cdcCO"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your storm card",
+    "checklist": [
+      "Stock several days of non-perishable food, including no-cook options.",
+      "Store a gallon of water per person per day for several days.",
+      "Buy a manual can opener and keep it with the canned chana.",
+      "Fill the freezer before the storm: it holds cold longer when full.",
+      "Cook one pot of dal and freeze single portions the day before.",
+      "Keep fridge and freezer doors shut in an outage; after 4 hours, throw out perishables.",
+      "Never cook with a grill, camp stove or generator indoors.",
+      "Refill medicines and set a daily call with any parent who lives alone."
+    ],
+    "shop": [
+      "Poha",
+      "Rice",
+      "Masoor dal",
+      "Moong dal",
+      "Canned chana",
+      "Canned rajma",
+      "Peanut butter",
+      "Roasted chana",
+      "Dates",
+      "Peanuts",
+      "UHT milk",
+      "Crackers",
+      "Apples",
+      "Oranges"
+    ],
+    "calendar": [
+      {
+        "title": "Storm shelf check",
+        "time": "10:00",
+        "minutes": 20,
+        "repeat": "once",
+        "count": 1,
+        "note": "Before storm season: food for several days, water, can opener, flashlight."
+      },
+      {
+        "title": "Call Mom/Dad",
+        "time": "18:00",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 3,
+        "note": "During a storm: food, medicines, heat, phone charged."
+      }
+    ],
+    "prompt": "You are my food coach for New England storm season.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, budget-conscious, and tell me when something needs a doctor.\nI want a storm pantry for several days that works even if the power goes out, including no-cook meals.\nI also cook for an older parent who needs soft, protein-rich food in single portions.\nFollow official food-safety rules: keep the fridge closed, discard perishables after 4 hours without power, never taste to check.\nNever suggest cooking indoors with a grill, camp stove or generator.\nAsk me three questions first, then give me a storm-week plan and a shopping list."
+  },
+  "careLine": "If anyone feels sick, dizzy or confused while a generator or other fuel-burning device is running nearby, get everyone outside and call 911. If an older parent stops eating, gets confused or falls during a storm, call their doctor; if money for food is the problem, call Project Bread's FoodSource Hotline or dial 2-1-1.",
+  "related": [
+    "power-cut-fridge",
+    "winter-dark-at-4",
+    "feeding-a-parent",
+    "budget-desi-week",
+    "flu-season-kitchen"
+  ],
+  "refs": {
+    "readyKit": {
+      "title": "Build A Kit",
+      "url": "https://www.ready.gov/kit"
+    },
+    "fsisFreezing": {
+      "title": "Freezing and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety"
+    },
+    "cdcOutage": {
+      "title": "Discarding Food After a Power Outage",
+      "url": "https://www.cdc.gov/natural-disasters/psa-toolkit/discarding-food-after-a-power-outage.html"
+    },
+    "cdcCO": {
+      "title": "Avoiding Carbon Monoxide Poisoning",
+      "url": "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html"
+    },
+    "protage2013": {
+      "title": "Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23867520/"
+    }
+  }
+}

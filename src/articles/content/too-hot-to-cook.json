@@ -1,0 +1,346 @@
+{
+  "slug": "too-hot-to-cook",
+  "title": "Too hot to cook, still fed",
+  "dek": "Top floor, no AC, July. No-stove plates, food that stays safe, and the heat signs that mean 911.",
+  "skim": [
+    "Keep the stove off: curd rice, chana chaat, raita, sprouts, chaas.",
+    "Fridge leftovers within 2 hours, 1 hour above 90°F; bin what sat warm.",
+    "Drink plenty, protect medicines from heat, call 911 for heat stroke."
+  ],
+  "hand": {
+    "word": "गर्मी",
+    "latin": "garmi",
+    "gloss": "heat"
+  },
+  "kind": "season",
+  "season": "summer",
+  "months": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "when": "Jun–Sep heat waves in Boston",
+  "personas": [
+    "P-S10"
+  ],
+  "intents": [
+    "too hot to cook",
+    "what to eat when its too hot to cook",
+    "too hot to eat",
+    "no ac apartment",
+    "no ac heatwave food",
+    "heat wave meals",
+    "no cook dinner",
+    "no cook meals indian",
+    "no stove recipes",
+    "summer no cook lunch",
+    "garmi mein kya khaye",
+    "chaas recipe",
+    "is it safe to eat food after power cut",
+    "fridge off 5 hours",
+    "how much water in heatwave",
+    "on water pills heatwave",
+    "heat stroke symptoms",
+    "heatwav"
+  ],
+  "tags": [
+    "heat",
+    "summer",
+    "food-safety",
+    "medications",
+    "no-cook",
+    "boston"
+  ],
+  "sensitive": false,
+  "motif": "sun",
+  "art": "a-cookout",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The stove stays off",
+      "steps": [
+        {
+          "text": "Top floor, July, no AC. The fan is pushing hot air around, and the thought of a tadka makes you want to lie on the floor.",
+          "cue": "🥵 top floor",
+          "beats": [
+            "Top floor, July, no AC.",
+            "The fan is pushing hot air around, and the thought of a tadka makes you want to lie on the floor."
+          ],
+          "mark": "Top floor, July, no AC."
+        },
+        {
+          "text": "Good news: cooking less is official heat advice. Ready.gov says use your oven less to help keep your home cooler.",
+          "cue": "🔥 oven off",
+          "fact": {
+            "claim": "Ready.gov: use your oven less to help reduce the temperature in your home.",
+            "src": "readyHeat"
+          },
+          "beats": [
+            "Good news: cooking less is official heat advice.",
+            "Ready.gov says use your oven less to help keep your home cooler."
+          ],
+          "mark": "cooking less is official heat advice"
+        },
+        {
+          "text": "No-stove plates: curd rice from yesterday's rice, canned chana chaat, cucumber raita, sprouts with lemon, mango or watermelon on the side.",
+          "cue": "🥒 no flame",
+          "beats": [
+            "No-stove plates: curd rice from yesterday's rice, canned chana chaat, cucumber raita, sprouts with lemon,",
+            "mango or watermelon on the side."
+          ],
+          "mark": "No-stove plates"
+        },
+        {
+          "text": "Chaas is the summer hero: curd, cold water, salt, roasted jeera, a little mint. Shake, pour over ice, sip slowly.",
+          "cue": "🥛 chaas",
+          "beats": [
+            "Chaas is the summer hero: curd, cold water, salt, roasted jeera, a little mint.",
+            "Shake, pour over ice, sip slowly."
+          ],
+          "mark": "Chaas is the summer hero"
+        },
+        {
+          "text": "Need rice? Run the rice cooker in the cool early morning, then get it into the fridge fast. Microwave beats a hot stove.",
+          "cue": "🌅 cook at 6 am",
+          "beats": [
+            "Need rice? Run the rice cooker in the cool early morning, then get it into the fridge fast.",
+            "Microwave beats a hot stove."
+          ],
+          "mark": "in the cool early morning"
+        }
+      ]
+    },
+    {
+      "title": "Keep the food safe",
+      "steps": [
+        {
+          "text": "In heat, leftovers go in the fridge within 2 hours, or within 1 hour if it's above 90°F. Curd rice included.",
+          "cue": "⏲️ 2 hours, 1 if hot",
+          "fact": {
+            "claim": "USDA: refrigerate cooked leftovers within 2 hours (1 hour above 90°F).",
+            "src": "fsisLeftovers"
+          },
+          "beats": [
+            "In heat, leftovers go in the fridge within 2 hours, or within 1 hour if it's above 90°F.",
+            "Curd rice included."
+          ],
+          "mark": "within 1 hour if it's above 90°F"
+        },
+        {
+          "text": "Power cut? A closed fridge keeps food cold for about 4 hours. A full freezer holds about 48 hours, a half-full one about 24.",
+          "cue": "🔌 keep it shut",
+          "fact": {
+            "claim": "USDA FSIS: a refrigerator keeps food cold about four hours if the door stays closed; a full freezer holds temperature about 48 hours (24 if half-full).",
+            "src": "fsisHeat"
+          },
+          "beats": [
+            "Power cut? A closed fridge keeps food cold for about 4 hours.",
+            "A full freezer holds about 48 hours, a half-full one about 24."
+          ],
+          "mark": "A closed fridge"
+        },
+        {
+          "text": "Perishables like eggs and leftovers that sat above 40°F for 2 hours or more go in the bin. Never taste food to check.",
+          "cue": "🗑️ when in doubt",
+          "fact": {
+            "claim": "USDA FSIS: discard perishables such as meat, eggs and leftovers that were above 40°F for two hours or more; never taste food to determine safety.",
+            "src": "fsisHeat"
+          },
+          "beats": [
+            "Perishables like eggs and leftovers that sat above 40°F for 2 hours or more go in the bin.",
+            "Never taste food to check."
+          ],
+          "mark": "Never taste food to check."
+        },
+        {
+          "text": "Painful, yes. Throwing out a pot of dal hurts the heart. A stomach bug in a heat wave hurts more.",
+          "cue": "💔 bin the dal",
+          "beats": [
+            "Painful, yes. Throwing out a pot of dal hurts the heart.",
+            "A stomach bug in a heat wave hurts more."
+          ],
+          "mark": "A stomach bug in a heat wave"
+        }
+      ]
+    },
+    {
+      "title": "Water, medicines, red flags",
+      "steps": [
+        {
+          "text": "Drink plenty of fluids: water, chaas, nimbu pani with less sugar, watery fruit. Ready.gov's line is simple: stay hydrated.",
+          "cue": "💧 keep sipping",
+          "fact": {
+            "claim": "Ready.gov: drink plenty of fluids to stay hydrated.",
+            "src": "readyHeat"
+          },
+          "beats": [
+            "Drink plenty of fluids: water, chaas, nimbu pani with less sugar, watery fruit.",
+            "Ready.gov's line is simple: stay hydrated."
+          ],
+          "mark": "Drink plenty of fluids"
+        },
+        {
+          "text": "Some medicines blunt thirst: water pills, ACE inhibitors, ARBs. The CDC tells doctors to consider adjusting fluid limits on hot days. Ask yours.",
+          "cue": "💊 ask about fluids",
+          "fact": {
+            "claim": "CDC lists diuretics, ACE inhibitors and ARBs as causes of reduced thirst and advises clinicians to consider adjusting fluid restrictions on hot days.",
+            "src": "cdcHeatMeds"
+          },
+          "beats": [
+            "Some medicines blunt thirst: water pills, ACE inhibitors, ARBs.",
+            "The CDC tells doctors to consider adjusting fluid limits on hot days. Ask yours."
+          ],
+          "mark": "Some medicines blunt thirst"
+        },
+        {
+          "text": "Insulin weakens in heat, inhalers can burst, EpiPens may underdeliver. Never leave medicines in a hot car.",
+          "cue": "🚗 not in the car",
+          "fact": {
+            "claim": "CDC: insulin may become less effective in prolonged heat, inhalers can burst in hot environments, and EpiPens may deliver less epinephrine when exposed to heat.",
+            "src": "cdcHeatMeds"
+          },
+          "beats": [
+            "Insulin weakens in heat, inhalers can burst, EpiPens may underdeliver.",
+            "Never leave medicines in a hot car."
+          ],
+          "mark": "Never leave medicines in a hot car."
+        },
+        {
+          "text": "A fan isn't enough on the worst days. No AC? Find a cooling center, and check on older neighbours and family.",
+          "cue": "🏢 cooling center",
+          "fact": {
+            "claim": "Ready.gov: do not rely on a fan as your primary cooling device; if AC isn't available find a cooling center; check on family, older adults and neighbours.",
+            "src": "readyHeat"
+          },
+          "beats": [
+            "A fan isn't enough on the worst days.",
+            "No AC? Find a cooling center, and check on older neighbours and family."
+          ],
+          "mark": "Find a cooling center"
+        },
+        {
+          "text": "Heat stroke is an emergency: body temperature above 103°F, red, hot, dry skin. Call 911 or get to a hospital right away.",
+          "cue": "🚨 call 911",
+          "fact": {
+            "claim": "Ready.gov: heat stroke signs include body temperature above 103°F and red, hot, dry skin; call 9-1-1 or go to a hospital immediately.",
+            "src": "readyHeat"
+          },
+          "beats": [
+            "Heat stroke is an emergency: body temperature above 103°F, red, hot, dry skin.",
+            "Call 911 or get to a hospital right away."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Heat-wave check",
+    "items": [
+      {
+        "q": "It's 94°F and lunch is done. When do leftovers need to be in the fridge?",
+        "options": [
+          "Within 1 hour",
+          "Within 4 hours",
+          "By bedtime"
+        ],
+        "answer": 0,
+        "why": "Above 90°F, refrigerate within 1 hour.",
+        "src": "fsisLeftovers"
+      },
+      {
+        "q": "The power's been out 5 hours and the fridge stayed shut. What about the dal?",
+        "options": [
+          "Fine, fridges hold for a day",
+          "Throw it out if it sat above 40°F for 2+ hours",
+          "Taste it to check"
+        ],
+        "answer": 1,
+        "why": "A closed fridge holds about 4 hours; perishables above 40°F for 2 hours or more should be discarded, and never taste-tested.",
+        "src": "fsisHeat"
+      },
+      {
+        "q": "You take a water pill and you're not thirsty in a heat wave. What's the move?",
+        "options": [
+          "Drink only when thirsty",
+          "Ask your doctor how much to drink on hot days",
+          "Stop the pill"
+        ],
+        "answer": 1,
+        "why": "Diuretics can blunt thirst; CDC tells clinicians to consider adjusting fluid advice on hot days. Never stop a medicine on your own.",
+        "src": "cdcHeatMeds"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your heat-wave card",
+    "checklist": [
+      "Stock five no-stove plates: curd rice, chana chaat, raita, sprouts, fruit",
+      "Make a jug of chaas or nimbu pani and keep it cold",
+      "Fridge leftovers within 1 hour on days above 90°F",
+      "Keep the fridge shut in a power cut and bin perishables if in doubt",
+      "If you take water pills or blood-pressure medicine, ask your doctor about fluids on hot days",
+      "Keep medicines out of hot cars and sunny windowsills",
+      "Find your nearest cooling center and check on an older neighbour"
+    ],
+    "shop": [
+      "Curd",
+      "Rice",
+      "Canned chickpeas",
+      "Cucumbers",
+      "Tomatoes",
+      "Onions",
+      "Lemons",
+      "Mint",
+      "Moong sprouts",
+      "Watermelon",
+      "Mangoes",
+      "Roasted jeera powder"
+    ],
+    "calendar": [
+      {
+        "title": "Check on a neighbour or elder",
+        "time": "18:00",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 7,
+        "note": "During a heat wave: a knock or a call. Ask if they're drinking and cool enough."
+      },
+      {
+        "title": "Cook rice while it's cool",
+        "time": "06:30",
+        "minutes": 20,
+        "repeat": "daily",
+        "count": 7,
+        "note": "Rice cooker early, fridge it fast, no-stove plates the rest of the day."
+      }
+    ],
+    "prompt": "You are my food coach for a heat wave. My home has no air conditioning and I don't want to use the stove.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nGive me no-cook or microwave meals, cooling drinks, and simple food-safety rules for leftovers and power cuts.\nIf I mention medicines like water pills or blood-pressure tablets, tell me to ask my doctor about fluids rather than guessing.\nIf I describe heat-stroke signs like a very high temperature, confusion, or hot dry skin, tell me to call 911 first.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Heat stroke (body temperature above 103°F, red, hot, dry skin, confusion) is an emergency: call 911. If you take water pills, ACE inhibitors or ARBs, or have a fluid limit, ask your doctor how much to drink on hot days, and never stop a medicine on your own.",
+  "related": [
+    "cookout-season",
+    "snowed-in-pantry",
+    "low-spoon-kitchen",
+    "water-without-the-math"
+  ],
+  "refs": {
+    "readyHeat": {
+      "title": "Extreme Heat",
+      "url": "https://www.ready.gov/heat"
+    },
+    "fsisLeftovers": {
+      "title": "Leftovers and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+    },
+    "fsisHeat": {
+      "title": "USDA offers food safety tips for areas affected by Western heat wave",
+      "url": "https://www.wlj.net/usda-offers-food-safety-tips-for-areas-affected-by-western-heat-wave"
+    },
+    "cdcHeatMeds": {
+      "title": "Heat and Medications – Guidance for Clinicians",
+      "url": "https://www.cdc.gov/heat-health/hcp/clinical-guidance/heat-and-medications-guidance-for-clinicians.html"
+    }
+  }
+}

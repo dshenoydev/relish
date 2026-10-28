@@ -1,0 +1,320 @@
+{
+  "slug": "kitchen-lab",
+  "title": "Your kitchen is a lab",
+  "dek": "Why onions brown, why rice softens, why tadka smells like that. Food chemistry in plain words, and one experiment a week.",
+  "skim": [
+    "Brown onions three ways and note the difference: golden, not burnt.",
+    "Test rice water ratios; cool leftover rice within an hour, reheat once.",
+    "Change one variable per cook, ventilate, and keep a notebook."
+  ],
+  "hand": {
+    "word": "प्रयोग",
+    "latin": "prayog",
+    "gloss": "experiment"
+  },
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any night you want to know why",
+  "personas": ["P-Y3"],
+  "intents": [
+    "why do you bloom spices in oil",
+    "why bloom spices",
+    "tadka science",
+    "chhaunk kyun lagate hain",
+    "tempering spices why",
+    "maillard reaction",
+    "why onions brown",
+    "how to brown onions properly",
+    "rice starch",
+    "why soak rice",
+    "rice water ratio",
+    "food chemistry",
+    "kitchen science experiments",
+    "is fried food acrylamide dangerous",
+    "kitchen ventilation tadka smoke",
+    "gas stove fumes"
+  ],
+  "tags": ["cooking", "science", "food-chemistry", "spices", "rice", "ventilation"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-pairing",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Browning: onions three ways",
+      "steps": [
+        {
+          "text": "Same onion, same pan, three masalas: sweated soft, golden, deep brown. Your mom does this by eye. Tonight you run it as an experiment.",
+          "cue": "🧅 three ways",
+          "beats": [
+            "Same onion, same pan, three masalas: sweated soft, golden, deep brown.",
+            "Your mom does this by eye.",
+            "Tonight you run it as an experiment."
+          ],
+          "mark": "run it as an experiment"
+        },
+        {
+          "text": "Browning is the Maillard reaction: a sugar bonding with a protein's amino group, like dancers swapping partners into new flavours. Temperature, time, pH and moisture steer it.",
+          "cue": "💃 Maillard",
+          "fact": {
+            "claim": "de Oliveira et al. 2016 (review): the Maillard reaction is a covalent bond between a reducing carbohydrate and a protein's amino group; it depends on temperature, time, pH and moisture.",
+            "src": "deOliveira2016"
+          },
+          "beats": [
+            "Browning is the Maillard reaction: a sugar bonding with a protein's amino group, like dancers swapping partners into new flavours.",
+            "Temperature, time, pH and moisture steer it."
+          ],
+          "mark": "Temperature, time, pH and moisture steer it."
+        },
+        {
+          "text": "Test the moisture lever: a crowded pan of onions versus a roomy one, same flame. Note which colours first and how each masala tastes.",
+          "cue": "🍳 crowded vs roomy",
+          "beats": [
+            "Test the moisture lever: a crowded pan of onions versus a roomy one, same flame.",
+            "Note which colours first and how each masala tastes."
+          ],
+          "mark": "Test the moisture lever"
+        },
+        {
+          "text": "Golden, not burnt. High-heat frying and roasting can form acrylamide from sugars and asparagine; boiling and steaming typically don't. The FDA doesn't say stop eating fried food.",
+          "cue": "🟡 golden",
+          "fact": {
+            "claim": "FDA Acrylamide Q&A: acrylamide forms from sugars and asparagine during high-temperature cooking (frying, roasting, baking), more with longer or hotter cooking; boiling and steaming do not typically form it; FDA does not advise stopping eating fried foods.",
+            "src": "fdaAcrylamide"
+          },
+          "beats": [
+            "Golden, not burnt.",
+            "High-heat frying and roasting can form acrylamide from sugars and asparagine; boiling and steaming typically don't.",
+            "The FDA doesn't say stop eating fried food."
+          ],
+          "mark": "Golden, not burnt."
+        }
+      ]
+    },
+    {
+      "title": "Starch and the spice bloom",
+      "steps": [
+        {
+          "text": "A rice grain is starch packed like a tightly folded suitcase. Hot water unpacks it: gelatinisation. Food scientists name temperature, moisture and time as the controls.",
+          "cue": "🧳 gelatinisation",
+          "fact": {
+            "claim": "Lund 1984 (review): starch gelatinization is influenced by time, temperature, moisture, ingredients and processing conditions.",
+            "src": "lund1984"
+          },
+          "beats": [
+            "A rice grain is starch packed like a tightly folded suitcase.",
+            "Hot water unpacks it: gelatinisation.",
+            "Food scientists name temperature, moisture and time as the controls."
+          ],
+          "mark": "Hot water unpacks it"
+        },
+        {
+          "text": "Experiment two: same rice, three water ratios, or soaked versus not. Taste, note the texture, keep the winner as your house ratio.",
+          "cue": "🍚 ratios",
+          "beats": [
+            "Experiment two: same rice, three water ratios, or soaked versus not.",
+            "Taste, note the texture, keep the winner as your house ratio."
+          ],
+          "mark": "three water ratios"
+        },
+        {
+          "text": "Cooling changes starch too. In 12 adults, cooked, cooled and reheated chickpea pasta had double the resistant starch of fresh. We couldn't verify a matching rice study.",
+          "cue": "❄️ resistant starch",
+          "fact": {
+            "claim": "Bojarczuk et al. 2024 (12 healthy adults): cooling and reheating boiled chickpea pasta raised resistant starch from 1.83 to 3.65 g/100 g and lowered GI from 39 to 33. Not rice.",
+            "src": "bojarczuk2024"
+          },
+          "beats": [
+            "Cooling changes starch too.",
+            "In 12 adults, cooked, cooled and reheated chickpea pasta had double the resistant starch of fresh.",
+            "We couldn't verify a matching rice study."
+          ],
+          "mark": "Cooling changes starch too."
+        },
+        {
+          "text": "Cooling rice? Do it fast. Spores survive cooking, so get it out of the cooker, cool within an hour, fridge it, eat within a day, reheat once.",
+          "cue": "⏱️ rice rule",
+          "fact": {
+            "claim": "Food Standards Scotland: Bacillus cereus spores survive cooking; chill rice ideally within 1 hour, take it out of the cooker to cool faster, store no more than 24 hours, reheat until steaming hot, never more than once.",
+            "src": "fssRice"
+          },
+          "beats": [
+            "Cooling rice? Do it fast.",
+            "Spores survive cooking, so get it out of the cooker, cool within an hour, fridge it, eat within a day, reheat once."
+          ],
+          "mark": "Spores survive cooking"
+        },
+        {
+          "text": "Tadka is the loud experiment. Shallow-frying 16 spices in oil released over 100 aroma compounds into the air. Hot oil uncorks the perfume bottle.",
+          "cue": "🌶️ the bloom",
+          "fact": {
+            "claim": "Kumar et al. 2025: 16 herbs and spices shallow-fried individually in rapeseed oil released over 100 volatile organic compounds; frying spices in a curry was linked to monoterpene emissions; heated oil alone produced aldehydes.",
+            "src": "kumar2025"
+          },
+          "beats": [
+            "Tadka is the loud experiment.",
+            "Shallow-frying 16 spices in oil released over 100 aroma compounds into the air.",
+            "Hot oil uncorks the perfume bottle."
+          ],
+          "mark": "Hot oil uncorks the perfume bottle."
+        }
+      ]
+    },
+    {
+      "title": "Run one experiment",
+      "steps": [
+        {
+          "text": "Lab rule: change one variable per cook. Onion time, or water ratio, or tadka seconds. Change three at once and you won't know what worked.",
+          "cue": "🔬 one variable",
+          "beats": [
+            "Lab rule: change one variable per cook.",
+            "Onion time, or water ratio, or tadka seconds.",
+            "Change three at once and you won't know what worked."
+          ],
+          "mark": "change one variable per cook"
+        },
+        {
+          "text": "Ventilate the lab. Gas stoves are a main indoor source of nitrogen dioxide. The EPA's advice: an exhaust fan over the stove, vented outdoors.",
+          "cue": "🌬️ fan on",
+          "fact": {
+            "claim": "US EPA: unvented combustion appliances such as gas stoves are primary indoor NO2 sources; levels in homes with gas stoves often exceed outdoor levels; install and use an exhaust fan vented to outdoors over gas stoves.",
+            "src": "epaNo2"
+          },
+          "beats": [
+            "Ventilate the lab.",
+            "Gas stoves are a main indoor source of nitrogen dioxide.",
+            "The EPA's advice: an exhaust fan over the stove, vented outdoors."
+          ],
+          "mark": "vented outdoors"
+        },
+        {
+          "text": "Who it bends for: asthma or young children at home. EPA notes nitrogen dioxide can irritate some asthmatic airways and raise infection risk in young kids. Fan on, every time.",
+          "cue": "🧒 extra care",
+          "fact": {
+            "claim": "US EPA: low-level NO2 exposure may cause increased bronchial reactivity in some asthmatics and increased risk of respiratory infections, especially in young children.",
+            "src": "epaNo2"
+          },
+          "beats": [
+            "Who it bends for: asthma or young children at home.",
+            "EPA notes nitrogen dioxide can irritate some asthmatic airways and raise infection risk in young kids.",
+            "Fan on, every time."
+          ],
+          "mark": "Fan on, every time."
+        },
+        {
+          "text": "Keep a notebook: date, dish, the one change, verdict. By week four your notes are a recipe: your own house dal.",
+          "cue": "📓 lab notes",
+          "beats": [
+            "Keep a notebook: date, dish, the one change, verdict.",
+            "By week four your notes are a recipe: your own house dal."
+          ],
+          "mark": "your own house dal"
+        },
+        {
+          "text": "How we know: browning and starch facts come from lab reviews, the spice study measured air in a test kitchen, and your notebook is a sample of one.",
+          "cue": "🧪 how we know",
+          "beats": [
+            "How we know: browning and starch facts come from lab reviews,",
+            "the spice study measured air in a test kitchen,",
+            "and your notebook is a sample of one."
+          ],
+          "mark": "your notebook is a sample of one"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Lab or legend?",
+    "items": [
+      {
+        "claim": "Browning needs a sugar and a protein, and moisture changes how it goes.",
+        "verdict": true,
+        "why": "The Maillard reaction bonds a reducing sugar with an amino group; temperature, time, pH and moisture steer it.",
+        "src": "deOliveira2016"
+      },
+      {
+        "claim": "Boiling dal forms as much acrylamide as deep-frying.",
+        "verdict": false,
+        "why": "Acrylamide forms during high-heat frying, roasting and baking; boiling and steaming typically don't form it.",
+        "src": "fdaAcrylamide"
+      },
+      {
+        "claim": "Reheating rice really hot makes badly stored rice safe.",
+        "verdict": false,
+        "why": "Spores survive cooking and can make toxin; cool fast, eat within a day, reheat only once.",
+        "src": "fssRice"
+      },
+      {
+        "claim": "Frying spices in oil releases aroma compounds into the air.",
+        "verdict": true,
+        "why": "Shallow-frying 16 spices released over 100 volatile compounds.",
+        "src": "kumar2025"
+      },
+      {
+        "claim": "Cooled rice is proven to have more resistant starch.",
+        "verdict": "kind of",
+        "why": "It was shown for chickpea pasta in 12 adults; we couldn't verify a matching rice study.",
+        "src": "bojarczuk2024"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your lab card",
+    "checklist": [
+      "Brown onions three ways in one week and taste the difference",
+      "Try crowded versus roomy pan, same flame",
+      "Test three rice water ratios; keep your house ratio",
+      "Cool leftover rice within an hour, eat within a day, reheat once",
+      "Bloom whole spices in oil for tadka with the fan running",
+      "Change one variable per cook and write it down",
+      "Golden, not burnt"
+    ],
+    "shop": [
+      "Onions",
+      "Basmati rice",
+      "Sona masoori rice",
+      "Toor dal",
+      "Cumin seeds",
+      "Mustard seeds",
+      "Dried red chillies",
+      "Curry leaves",
+      "Ghee or mustard oil",
+      "Tomatoes"
+    ],
+    "prompt": "Be my older sister who studied chemistry and loves to cook. I want to understand why cooking works and run small experiments in my Indian home kitchen.\nGround rules: whole foods, no supplements, no calorie counting, no health claims beyond what good sources say, safe rice handling (cool within an hour, reheat once), good ventilation, and tell me when something needs a doctor.\nDesign four weekly experiments (onion browning, rice water ratio, tadka timing, and a house dal), each changing one variable, with what to observe and a simple notebook template.\nExplain the chemistry in plain words with one everyday analogy each.\nAsk me three questions first, then give me week one."
+  },
+  "careLine": "If cooking smoke or fumes set off wheezing or asthma at home, tell your doctor and ventilate every time. If a pan catches fire: lid on, flame off, never water; if it spreads, get out and call 911.",
+  "related": ["cook-like-you-play", "fridge-clock", "rice-cooker-rules", "first-time-cook"],
+  "refs": {
+    "deOliveira2016": {
+      "title": "Food Protein-polysaccharide Conjugates Obtained via the Maillard Reaction: A Review",
+      "url": "https://doi.org/10.1080/10408398.2012.755669"
+    },
+    "fdaAcrylamide": {
+      "title": "Acrylamide Questions and Answers (FDA)",
+      "url": "https://www.fda.gov/food/process-contaminants-food/acrylamide-questions-and-answers"
+    },
+    "lund1984": {
+      "title": "Influence of time, temperature, moisture, ingredients, and processing conditions on starch gelatinization",
+      "url": "https://doi.org/10.1080/10408398409527391"
+    },
+    "bojarczuk2024": {
+      "title": "The Effect of Cooking and Cooling Chickpea Pasta on Resistant Starch Content, Glycemic Response, and Glycemic Index in Healthy Adults",
+      "url": "https://doi.org/10.3390/metabo14110585"
+    },
+    "fssRice": {
+      "title": "Rice (Food Standards Scotland)",
+      "url": "https://foodstandards.gov.scot/consumers/food-safety/at-home/rice"
+    },
+    "kumar2025": {
+      "title": "Fingerprinting the emissions of volatile organic compounds emitted from the cooking of oils, herbs, and spices",
+      "url": "https://doi.org/10.1039/d4em00579a"
+    },
+    "epaNo2": {
+      "title": "Nitrogen Dioxide's Impact on Indoor Air Quality (US EPA)",
+      "url": "https://www.epa.gov/indoor-air-quality-iaq/nitrogen-dioxides-impact-indoor-air-quality"
+    }
+  }
+}

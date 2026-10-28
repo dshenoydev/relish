@@ -1,0 +1,333 @@
+{
+  "slug": "farmers-market-season",
+  "title": "Market days",
+  "dek": "What Massachusetts actually grows each month, how SNAP stretches further at the market, and what to cook with the haul.",
+  "skim": [
+    "Shop what's in season: berries in summer, corn and eggplant from July, pumpkins in fall.",
+    "On SNAP? Use your monthly HIP money on farm fruit and veg; it resets monthly.",
+    "Plan two dishes before shopping, cook in one Sunday hour, and freeze extras."
+  ],
+  "hand": {
+    "word": "बाज़ार",
+    "latin": "bazaar",
+    "gloss": "market"
+  },
+  "kind": "season",
+  "season": "summer",
+  "months": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "when": "June–October market season in Massachusetts",
+  "personas": [
+    "P-H4",
+    "P-W6",
+    "P-H1"
+  ],
+  "intents": [
+    "what's in season in massachusetts",
+    "farmers market boston what to buy",
+    "snap at farmers market massachusetts",
+    "hip healthy incentives program how it works",
+    "cheap vegetables summer boston",
+    "how to use a csa box",
+    "indian recipes with zucchini",
+    "what to do with too much corn",
+    "freeze summer vegetables",
+    "cooking for one farmers market",
+    "when are strawberries in season massachusetts",
+    "pumpkin season new england"
+  ],
+  "tags": [
+    "seasonal",
+    "farmers-market",
+    "snap",
+    "budget",
+    "massachusetts",
+    "batch-cooking"
+  ],
+  "sensitive": false,
+  "motif": "sun",
+  "art": "a-farmers-market",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "What's actually in season",
+      "steps": [
+        {
+          "text": "Saturday, 9 am, the market on your town common. Tote bag, cash and card. The whole place smells like summer. Let's shop like we mean it.",
+          "cue": "🧺 sat 9 am",
+          "beats": [
+            "Saturday, 9 am, the market on your town common.",
+            "Tote bag, cash and card. The whole place smells like summer.",
+            "Let's shop like we mean it."
+          ],
+          "mark": "the market on your town common"
+        },
+        {
+          "text": "Massachusetts opens with asparagus in May and strawberries in June. Blueberries take July and August. Eat them by the fistful.",
+          "cue": "🍓 june berries",
+          "fact": {
+            "claim": "The MDAR availability calendar shows Massachusetts asparagus in May, strawberries in June, and blueberries in July and August.",
+            "src": "mdarCalendar"
+          },
+          "beats": [
+            "Massachusetts opens with asparagus in May and strawberries in June.",
+            "Blueberries take July and August.",
+            "Eat them by the fistful."
+          ],
+          "mark": "asparagus in May and strawberries in June"
+        },
+        {
+          "text": "Corn-on-the-cob, eggplant and peppers start in July. That's bhutta with lime and chilli, baingan bharta, and stuffed shimla mirch season.",
+          "cue": "🌽 bhutta season",
+          "fact": {
+            "claim": "The MDAR calendar shows Massachusetts sweet corn, eggplant and peppers available from July.",
+            "src": "mdarCalendar"
+          },
+          "beats": [
+            "Corn-on-the-cob, eggplant and peppers start in July.",
+            "That's bhutta with lime and chilli, baingan bharta, and stuffed shimla mirch season."
+          ],
+          "mark": "start in July"
+        },
+        {
+          "text": "Spinach runs May to October, so palak paneer is basically local. Pumpkins arrive September through November: kaddu ki sabzi, pumpkin sambar.",
+          "cue": "🎃 kaddu time",
+          "fact": {
+            "claim": "The MDAR calendar shows Massachusetts spinach from May to October and pumpkins from September to November.",
+            "src": "mdarCalendar"
+          },
+          "beats": [
+            "Spinach runs May to October, so palak paneer is basically local.",
+            "Pumpkins arrive September through November: kaddu ki sabzi, pumpkin sambar."
+          ],
+          "mark": "palak paneer is basically local"
+        }
+      ]
+    },
+    {
+      "title": "Make SNAP go further",
+      "steps": [
+        {
+          "text": "On SNAP in Massachusetts? You're already in HIP, the Healthy Incentives Program. No sign-up. It puts money back for fruit and veg bought from farms.",
+          "cue": "💳 HIP is automatic",
+          "fact": {
+            "claim": "Massachusetts households on SNAP are automatically able to use HIP, which applies state funds when EBT is used for fruits and vegetables at participating farms.",
+            "src": "hipFaq"
+          },
+          "beats": [
+            "On SNAP in Massachusetts? You're already in HIP, the Healthy Incentives Program. No sign-up.",
+            "It puts money back for fruit and veg bought from farms."
+          ],
+          "mark": "You're already in HIP"
+        },
+        {
+          "text": "Monthly HIP: $40 for 1–2 people, $60 for 3–5, $80 for 6 or more. It resets on the first of the month and doesn't roll over. Spend it.",
+          "cue": "📆 use it monthly",
+          "fact": {
+            "claim": "Monthly HIP is $40 for households of 1–2, $60 for 3–5 and $80 for 6+; it restarts on the first of each month and does not roll over.",
+            "src": "hipFaq"
+          },
+          "beats": [
+            "Monthly HIP: $40 for 1–2 people, $60 for 3–5, $80 for 6 or more.",
+            "It resets on the first of the month and doesn't roll over. Spend it."
+          ],
+          "mark": "doesn't roll over"
+        },
+        {
+          "text": "Works at farmers markets, farm stands, mobile markets and CSA farm shares, not supermarkets. Look for the HIP sign, or ask the farmer.",
+          "cue": "🔎 look for HIP",
+          "fact": {
+            "claim": "HIP is processed at participating farmers markets, farm stands, mobile markets and CSA farm share programs; grocery and convenience stores do not participate.",
+            "src": "hipFaq"
+          },
+          "beats": [
+            "Works at farmers markets, farm stands, mobile markets and CSA farm shares, not supermarkets.",
+            "Look for the HIP sign, or ask the farmer."
+          ],
+          "mark": "not supermarkets"
+        },
+        {
+          "text": "One catch: you need any SNAP balance, even a penny, for HIP to work. And frozen, canned and dried produce from HIP vendors count too.",
+          "cue": "🪙 keep a penny",
+          "fact": {
+            "claim": "HIP needs a positive SNAP balance of any amount; eligible items include fresh, canned, dried and frozen fruits and vegetables without added salt, sugar, fat or oil.",
+            "src": "hipFaq"
+          },
+          "beats": [
+            "One catch: you need any SNAP balance, even a penny, for HIP to work.",
+            "And frozen, canned and dried produce from HIP vendors count too."
+          ],
+          "mark": "any SNAP balance, even a penny"
+        }
+      ]
+    },
+    {
+      "title": "Cook the haul",
+      "steps": [
+        {
+          "text": "Living alone, it's easy to buy beautiful veg and let it rot. People who live alone tend to eat fewer vegetables. Plan two dishes before you shop.",
+          "cue": "🧾 plan two dishes",
+          "fact": {
+            "claim": "A review of 41 papers found people living alone ate less varied diets with fewer fruits and vegetables.",
+            "src": "hanna2015"
+          },
+          "beats": [
+            "Living alone, it's easy to buy beautiful veg and let it rot.",
+            "People who live alone tend to eat fewer vegetables.",
+            "Plan two dishes before you shop."
+          ],
+          "mark": "Plan two dishes before you shop."
+        },
+        {
+          "text": "Sunday sabzi sprint: zucchini chana dal, aloo-beans, bhindi if you find it. One pot of dal on the side. Three meals for the week, done in an hour.",
+          "cue": "🔪 sunday sprint",
+          "beats": [
+            "Sunday sabzi sprint: zucchini chana dal, aloo-beans, bhindi if you find it.",
+            "One pot of dal on the side.",
+            "Three meals for the week, done in an hour."
+          ],
+          "mark": "Sunday sabzi sprint"
+        },
+        {
+          "text": "Too many berries or too much corn? Freeze them. Food kept at 0°F stays safe indefinitely; flavour is best within months. Winter-you gets summer back.",
+          "cue": "🧊 freeze summer",
+          "fact": {
+            "claim": "USDA says food kept frozen at 0°F is safe indefinitely; recommended storage times are for quality only.",
+            "src": "fsisFreezing"
+          },
+          "beats": [
+            "Too many berries or too much corn? Freeze them.",
+            "Food kept at 0°F stays safe indefinitely; flavour is best within months.",
+            "Winter-you gets summer back."
+          ],
+          "mark": "Freeze them."
+        },
+        {
+          "text": "Feeding a big family? Buy the 'seconds' box of bruised tomatoes. Ugly tomato, same rasam.",
+          "cue": "🍅 seconds box",
+          "beats": [
+            "Feeding a big family? Buy the 'seconds' box of bruised tomatoes.",
+            "Ugly tomato, same rasam."
+          ],
+          "mark": "the 'seconds' box"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Market-day check",
+    "items": [
+      {
+        "q": "It's mid-June in Massachusetts. Which fruit is at the market?",
+        "options": [
+          "Strawberries",
+          "Pumpkins",
+          "Apples only"
+        ],
+        "answer": 0,
+        "why": "The state availability calendar puts Massachusetts strawberries in June; pumpkins come September to November.",
+        "src": "mdarCalendar"
+      },
+      {
+        "q": "You get SNAP. How do you sign up for HIP?",
+        "options": [
+          "Apply online",
+          "You don't: it's automatic",
+          "Ask your landlord"
+        ],
+        "answer": 1,
+        "why": "Massachusetts SNAP households can use HIP automatically; there's no special sign-up.",
+        "src": "hipFaq"
+      },
+      {
+        "q": "You didn't use your HIP this month. What happens?",
+        "options": [
+          "It rolls over",
+          "It's gone; it resets on the 1st",
+          "It doubles"
+        ],
+        "answer": 1,
+        "why": "HIP restarts on the first of each month and unused amounts don't carry over.",
+        "src": "hipFaq"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your market card",
+    "checklist": [
+      "Find your nearest HIP market or farm stand at DTAFinder.com.",
+      "Plan two dishes before you shop, then buy for those.",
+      "If you get SNAP, use your monthly HIP before the 1st resets it.",
+      "Buy what's in season this month: berries in June–August, corn and eggplant from July, pumpkins from September.",
+      "Batch-cook one sabzi and one dal on market day.",
+      "Freeze extra berries, corn or chopped greens flat in bags.",
+      "Ask farmers for a 'seconds' box for cooking."
+    ],
+    "shop": [
+      "Strawberries",
+      "Blueberries",
+      "Corn on the cob",
+      "Zucchini",
+      "Eggplant",
+      "Bell peppers",
+      "Spinach",
+      "Green beans",
+      "Tomatoes",
+      "Pumpkin",
+      "Chana dal",
+      "Masoor dal",
+      "Onions",
+      "Ginger"
+    ],
+    "calendar": [
+      {
+        "title": "Market day",
+        "time": "09:00",
+        "minutes": 60,
+        "repeat": "weekly",
+        "count": 20,
+        "note": "Two dishes planned, tote bag, EBT or card. Look for the HIP sign."
+      },
+      {
+        "title": "Use this month's HIP",
+        "time": "10:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "HIP resets on the 1st and does not roll over."
+      }
+    ],
+    "prompt": "You are my food coach for Massachusetts farmers market season.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, budget-first, and tell me when something needs a doctor.\nTell me what is in season this month in Massachusetts and give me Indian dishes that use it.\nHelp me plan two dishes before I shop and batch-cook on market day, and show me what to freeze.\nIf I mention SNAP, remind me that Massachusetts HIP gives money back on fruit and vegetables at participating farms.\nIf money for food is tight, point me to Project Bread's FoodSource Hotline.\nAsk me three questions first, then give me a plan and shopping list for this week."
+  },
+  "careLine": "If you're skipping meals because money is short, call Project Bread's FoodSource Hotline or dial 2-1-1 for food help near you. For questions about your SNAP or HIP balance, call EBT Customer Service at (800) 997-2555.",
+  "related": [
+    "budget-desi-week",
+    "cookout-season",
+    "one-pot-three-plates",
+    "snowed-in-pantry"
+  ],
+  "refs": {
+    "mdarCalendar": {
+      "title": "Massachusetts-Grown Produce Availability Calendar",
+      "url": "https://www.mass.gov/doc/produce-availability-chart/download"
+    },
+    "hipFaq": {
+      "title": "Massachusetts Healthy Incentives Program (HIP) Frequently Asked Questions",
+      "url": "https://www.mass.gov/info-details/massachusetts-healthy-incentives-program-hip-frequently-asked-questions"
+    },
+    "hanna2015": {
+      "title": "Relationship between living alone and food and nutrient intake",
+      "url": "https://doi.org/10.1093/nutrit/nuv024"
+    },
+    "fsisFreezing": {
+      "title": "Freezing and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety"
+    }
+  }
+}

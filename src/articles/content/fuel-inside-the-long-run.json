@@ -1,0 +1,317 @@
+{
+  "slug": "fuel-inside-the-long-run",
+  "title": "Mid-run fuel, desi edition",
+  "dek": "Dates, bananas and gud do the gel's job. How much per hour, what to pack, and what to eat after.",
+  "skim": [
+    "One hour: a little, or a rinse. Two to three hours: up to 60 g hourly.",
+    "Pack dates, a banana or a piece of gud, and practise in training.",
+    "After: carbohydrate plus protein, like curd rice or chana chaat."
+  ],
+  "hand": {
+    "word": "खजूर",
+    "latin": "khajoor",
+    "gloss": "dates"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [3, 4, 9, 10],
+  "when": "Long-run weekends before a spring or fall race",
+  "personas": ["P-X2", "P-X5"],
+  "intents": [
+    "what to eat during a long run",
+    "what to eat during run",
+    "gels alternative",
+    "natural energy gel",
+    "dates for running",
+    "banana during marathon",
+    "jaggery for running",
+    "how many carbs per hour running",
+    "marathon fuel indian",
+    "long run food",
+    "half marathon fueling",
+    "hitting the wall marathon",
+    "cycling food long ride",
+    "recovery meal after long run",
+    "fielding all day snack",
+    "carbs per hour ultra"
+  ],
+  "tags": ["running", "endurance", "carbohydrate", "long-run", "training"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-marathon",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "How much, by the hour",
+      "steps": [
+        {
+          "text": "Mile 9 of 16 on Comm Ave, and the tank is empty. The gels taste like a lab made jam. Your kitchen has options.",
+          "cue": "🏃 mile 9",
+          "beats": [
+            "Mile 9 of 16 on Comm Ave, and the tank is empty.",
+            "The gels taste like a lab made jam.",
+            "Your kitchen has options."
+          ],
+          "mark": "Your kitchen has options."
+        },
+        {
+          "text": "About an hour? A small amount of carbohydrate, or even a mouth rinse with a sweet drink, helped performance. You don't need a picnic.",
+          "cue": "⏱️ one hour",
+          "fact": {
+            "claim": "Jeukendrup 2014: during exercise lasting about 1 h, a mouth rinse or small amounts of carbohydrate can give a performance benefit.",
+            "src": "jeukendrup2014"
+          },
+          "beats": [
+            "About an hour?",
+            "A small amount of carbohydrate, or even a mouth rinse with a sweet drink, helped performance.",
+            "You don't need a picnic."
+          ],
+          "mark": "You don't need a picnic."
+        },
+        {
+          "text": "Two to three hours: up to about 60 g of carbohydrate an hour. That's roughly what your body can burn from one sugar source.",
+          "cue": "⏱️ 2–3 hours",
+          "fact": {
+            "claim": "Jeukendrup 2014: a single carbohydrate source can be oxidised at up to about 60 g/h, and this is the recommendation for exercise lasting 2-3 h.",
+            "src": "jeukendrup2014"
+          },
+          "beats": [
+            "Two to three hours: up to about 60 g of carbohydrate an hour.",
+            "That's roughly what your body can burn from one sugar source."
+          ],
+          "mark": "60 g of carbohydrate an hour"
+        },
+        {
+          "text": "Ultra efforts: about 90 g an hour, and it has to mix sugar types so the gut doesn't back up. That's specialist territory.",
+          "cue": "⛰️ ultra",
+          "fact": {
+            "claim": "Jeukendrup 2014: for ultra-endurance events the recommendation is about 90 g/h, which must come from multiple transportable carbohydrates to allow high oxidation and avoid carbohydrate accumulating in the intestine.",
+            "src": "jeukendrup2014"
+          },
+          "beats": [
+            "Ultra efforts: about 90 g an hour,",
+            "and it has to mix sugar types so the gut doesn't back up.",
+            "That's specialist territory."
+          ],
+          "mark": "it has to mix sugar types"
+        },
+        {
+          "text": "Sports guidance agrees in broad strokes: about 30 to 60 g an hour in hard sessions past 70 minutes, taken a little every 10 to 15 minutes.",
+          "cue": "🥤 little and often",
+          "fact": {
+            "claim": "Kerksick et al. 2017 ISSN position stand: for extended high-intensity exercise, about 30-60 g carbohydrate per hour, consumed every 10-15 min, particularly in bouts beyond 70 min.",
+            "src": "kerksick2017"
+          },
+          "beats": [
+            "Sports guidance agrees in broad strokes:",
+            "about 30 to 60 g an hour in hard sessions past 70 minutes,",
+            "taken a little every 10 to 15 minutes."
+          ],
+          "mark": "a little every 10 to 15 minutes"
+        }
+      ]
+    },
+    {
+      "title": "What to pack",
+      "steps": [
+        {
+          "text": "Dates: 40 g of deglet noor dates carry about 30 g of carbohydrate. Soft, cheap and already pocket-sized.",
+          "cue": "🌴 dates",
+          "fact": {
+            "claim": "USDA FoodData Central (SR Legacy 171726): deglet noor dates have 75.03 g carbohydrate (by difference) per 100 g, so 40 g gives about 30 g.",
+            "src": "fdcDates"
+          },
+          "beats": [
+            "Dates: 40 g of deglet noor dates carry about 30 g of carbohydrate.",
+            "Soft, cheap and already pocket-sized."
+          ],
+          "mark": "Soft, cheap and already pocket-sized."
+        },
+        {
+          "text": "A banana: a 120 g one carries about 27 g. Half at the turnaround, half later, if your stomach likes it.",
+          "cue": "🍌 banana",
+          "fact": {
+            "claim": "USDA FoodData Central (SR Legacy 173944): raw banana has 22.84 g carbohydrate per 100 g, so 120 g gives about 27 g.",
+            "src": "fdcBanana"
+          },
+          "beats": [
+            "A banana: a 120 g one carries about 27 g.",
+            "Half at the turnaround, half later, if your stomach likes it."
+          ],
+          "mark": "Half at the turnaround"
+        },
+        {
+          "text": "Jaggery: a 20 g piece of gud carries about 17 g. Break it small so it's easy to chew on the move.",
+          "cue": "🟫 gud",
+          "fact": {
+            "claim": "IFCT 2017 (ICMR-NIN, code I001): cane jaggery has 84.87 g carbohydrate per 100 g, so 20 g gives about 17 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "Jaggery: a 20 g piece of gud carries about 17 g.",
+            "Break it small so it's easy to chew on the move."
+          ],
+          "mark": "Break it small"
+        },
+        {
+          "text": "Practise in training, never first on race day. Try one food per long run, note how your stomach took it, and keep what works.",
+          "cue": "🧪 test it",
+          "beats": [
+            "Practise in training, never first on race day.",
+            "Try one food per long run, note how your stomach took it, and keep what works."
+          ],
+          "mark": "never first on race day"
+        },
+        {
+          "text": "Carry water too, and refill it. In heat, CDC also advises going easy on drinks heavy in sugar, caffeine or alcohol.",
+          "cue": "💧 water",
+          "fact": {
+            "claim": "CDC advises carrying a water bottle and refilling it through the day, and limiting drinks high in sugar, caffeine and alcohol in heat.",
+            "src": "cdcHeat"
+          },
+          "beats": [
+            "Carry water too, and refill it.",
+            "In heat, CDC also advises going easy on drinks heavy in sugar, caffeine or alcohol."
+          ],
+          "mark": "Carry water too, and refill it."
+        }
+      ]
+    },
+    {
+      "title": "After, and who it bends for",
+      "steps": [
+        {
+          "text": "Training again soon? Carbohydrate plus protein after the run helps refill muscle fuel faster when time is short.",
+          "cue": "🔄 refill",
+          "fact": {
+            "claim": "Kerksick et al. 2017 ISSN position stand: when rapid restoration of glycogen is required, strategies include combining carbohydrate with protein.",
+            "src": "kerksick2017"
+          },
+          "beats": [
+            "Training again soon?",
+            "Carbohydrate plus protein after the run helps refill muscle fuel faster when time is short."
+          ],
+          "mark": "Carbohydrate plus protein after the run"
+        },
+        {
+          "text": "Curd rice with a pickle, chana chaat with onion and lemon, or poha with peanuts and a glass of milk. Each does both jobs.",
+          "cue": "🍚 curd rice",
+          "beats": [
+            "Curd rice with a pickle, chana chaat with onion and lemon, or poha with peanuts and a glass of milk.",
+            "Each does both jobs."
+          ],
+          "mark": "Each does both jobs."
+        },
+        {
+          "text": "Where it bends: the hourly advice doesn't scale with body weight, but it comes down when you're running slowly, because you burn less carbohydrate.",
+          "cue": "🐢 slower pace",
+          "fact": {
+            "claim": "Jeukendrup 2014: carbohydrate intake advice is independent of body weight and training status, and may need to be adjusted downward when absolute exercise intensity is low.",
+            "src": "jeukendrup2014"
+          },
+          "beats": [
+            "Where it bends: the hourly advice doesn't scale with body weight,",
+            "but it comes down when you're running slowly, because you burn less carbohydrate."
+          ],
+          "mark": "doesn't scale with body weight"
+        },
+        {
+          "text": "Six hours of fielding works the same way: small, regular carbs at drinks and tea breaks. 'Six hours on the field' has the cricket plan.",
+          "cue": "🏏 cricket too",
+          "beats": [
+            "Six hours of fielding works the same way: small, regular carbs at drinks and tea breaks.",
+            "'Six hours on the field' has the cricket plan."
+          ],
+          "mark": "small, regular carbs"
+        },
+        {
+          "text": "Dizzy, confused, or vomiting mid-run? Stop, get to shade and get help. If it doesn't settle quickly, call 911.",
+          "cue": "🚑 stop",
+          "beats": [
+            "Dizzy, confused, or vomiting mid-run?",
+            "Stop, get to shade and get help. If it doesn't settle quickly, call 911."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Mid-run fuel check",
+    "items": [
+      {
+        "q": "A 2.5-hour long run. Roughly how much carbohydrate per hour?",
+        "options": ["None", "Up to about 60 g", "About 150 g"],
+        "answer": 1,
+        "why": "For 2-3 hours, up to about 60 g an hour is what one sugar source can supply.",
+        "src": "jeukendrup2014"
+      },
+      {
+        "q": "About how much carbohydrate is in 40 g of deglet noor dates?",
+        "options": ["About 5 g", "About 30 g", "About 60 g"],
+        "answer": 1,
+        "why": "Dates are about 75 g carbohydrate per 100 g, so 40 g gives about 30 g.",
+        "src": "fdcDates"
+      },
+      {
+        "q": "Does the hourly carb advice depend on your body weight?",
+        "options": ["Yes, always", "No, but it comes down at slow, easy pace", "Only for men"],
+        "answer": 1,
+        "why": "The guidance is independent of body weight and may be adjusted downward at low intensity.",
+        "src": "jeukendrup2014"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your long-run fuel card",
+    "checklist": [
+      "Under about an hour: a sip or a bite is plenty",
+      "Two to three hours: aim for up to about 60 g of carbohydrate an hour",
+      "Pack dates, a banana or small pieces of gud in a zip bag",
+      "Eat a little every 10 to 15 minutes once you're past the first hour",
+      "Test every food on a training run, never first on race day",
+      "Carry water and refill it",
+      "After: curd rice, chana chaat or poha with milk"
+    ],
+    "shop": ["Dates", "Bananas", "Jaggery", "Rice", "Dahi", "Kala chana", "Poha", "Peanuts", "Milk", "Lemons"],
+    "calendar": [
+      {
+        "title": "Long run: pack the fuel",
+        "time": "20:00",
+        "minutes": 10,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Zip bag of dates or gud, a banana, a filled bottle. Try one new food per run."
+      }
+    ],
+    "prompt": "Be my practical older sister who reads sports-nutrition research. I'm training for a half or full marathon (or a long day of sport) and want to fuel with real food instead of gels.\nGround rules: whole foods only, no supplements, gels or powders, no calorie counting, no weight-loss talk, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me plan carbohydrate per hour for my long runs using dates, bananas, jaggery and similar foods, a way to test them in training, and a recovery meal for after.\nIf I mention dizziness, confusion, vomiting, missed periods or stress fractures, tell me to get medical help.\nAsk me three questions first, then give me a plan for my next three long runs."
+  },
+  "careLine": "Dizziness, confusion, vomiting or collapse during a run is an emergency: stop, cool down and call 911. Repeated gut trouble on long runs, missed periods or bone pain: see a sports-medicine doctor and ask about a sports dietitian (CSSD).",
+  "related": ["fuel-for-the-work", "marathon-monday", "cricket-day-fuel"],
+  "refs": {
+    "jeukendrup2014": {
+      "title": "A step towards personalized sports nutrition: carbohydrate intake during exercise",
+      "url": "https://doi.org/10.1007/s40279-014-0148-z"
+    },
+    "kerksick2017": {
+      "title": "International Society of Sports Nutrition position stand: nutrient timing",
+      "url": "https://doi.org/10.1186/s12970-017-0189-4"
+    },
+    "fdcDates": {
+      "title": "Dates, deglet noor (USDA FoodData Central, SR Legacy 171726)",
+      "url": "https://fdc.nal.usda.gov/food-details/171726/nutrients"
+    },
+    "fdcBanana": {
+      "title": "Bananas, raw (USDA FoodData Central, SR Legacy 173944)",
+      "url": "https://fdc.nal.usda.gov/food-details/173944/nutrients"
+    },
+    "ifct": {
+      "title": "Indian Food Composition Tables 2017 (ICMR-NIN)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf"
+    },
+    "cdcHeat": {
+      "title": "About Heat and Your Health (CDC)",
+      "url": "https://www.cdc.gov/heat-health/about/index.html"
+    }
+  }
+}

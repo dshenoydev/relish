@@ -1,0 +1,305 @@
+{
+  "slug": "fatty-liver",
+  "title": "Your liver on 5 and 10",
+  "dek": "An ultrasound said 'fatty liver' and nobody explained it. Here's the new name, the numbers that matter, and what to skip.",
+  "skim": [
+    "Ask your doctor about your liver tests and an A1c.",
+    "Aim for slow, steady change with daily walks, not a crash diet.",
+    "Skip liver cleanses and curcumin capsules; build a half-sabzi plate."
+  ],
+  "hand": {
+    "word": "जिगर",
+    "latin": "jigar",
+    "gloss": "liver"
+  },
+  "kind": "goal",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any time of year",
+  "personas": [
+    "P-G10"
+  ],
+  "intents": [
+    "ultrasound says fatty liver what now",
+    "what is masld",
+    "fatty liver indian diet",
+    "fatty liver but i'm not fat",
+    "how much weight loss for fatty liver",
+    "does turmeric help fatty liver",
+    "liver cleanse does it work",
+    "nafld renamed masld",
+    "fatty liver and diabetes risk",
+    "grade 1 fatty liver what to eat",
+    "alcohol and fatty liver"
+  ],
+  "tags": [
+    "liver",
+    "masld",
+    "insulin-resistance",
+    "south-asian"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-gaps",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The incidental finding",
+      "steps": [
+        {
+          "text": "Ultrasound for something else. The report says 'fatty liver'. The doctor says 'lose weight, cut alcohol' and moves on. Wait, what?",
+          "cue": "🩻 the report",
+          "beats": [
+            "Ultrasound for something else.",
+            "The report says 'fatty liver'.",
+            "The doctor says 'lose weight, cut alcohol' and moves on.",
+            "Wait, what?"
+          ],
+          "mark": "The report says 'fatty liver'."
+        },
+        {
+          "text": "It has a new name: MASLD. A panel of 236 experts renamed it, partly to drop stigmatising language. Not your fault, still worth acting on.",
+          "cue": "🏷️ new name",
+          "fact": {
+            "claim": "NAFLD and NASH were renamed MASLD and MASH by a multisociety Delphi consensus of 236 panellists, partly to remove stigmatising language.",
+            "src": "rinella2023"
+          },
+          "beats": [
+            "It has a new name: MASLD.",
+            "A panel of 236 experts renamed it, partly to drop stigmatising language.",
+            "Not your fault, still worth acting on."
+          ],
+          "mark": "a new name: MASLD"
+        },
+        {
+          "text": "The ADA lists it among conditions that signal insulin resistance and justify a diabetes test. Ask your doctor about your A1c.",
+          "cue": "❓ ask about A1c",
+          "fact": {
+            "claim": "ADA 2025 lists MASLD among conditions associated with insulin resistance that are risk factors for diabetes screening.",
+            "src": "ada2025"
+          },
+          "beats": [
+            "The ADA lists it among conditions that signal insulin resistance and justify a diabetes test.",
+            "Ask your doctor about your A1c."
+          ],
+          "mark": "Ask your doctor about your A1c."
+        }
+      ]
+    },
+    {
+      "title": "Your liver on 5 and 10",
+      "steps": [
+        {
+          "text": "In 293 people with biopsy-proven NASH, those who lost 10% or more of body weight through lifestyle change saw NASH resolve in 90%.",
+          "cue": "🔟 the big one",
+          "fact": {
+            "claim": "In 293 patients with biopsy-proven NASH, weight loss of 10% or more through lifestyle change was followed by NASH resolution in 90%.",
+            "src": "vilar2015"
+          },
+          "beats": [
+            "In 293 people with biopsy-proven NASH,",
+            "those who lost 10% or more of body weight through lifestyle change saw NASH resolve in 90%."
+          ],
+          "mark": "saw NASH resolve in 90%"
+        },
+        {
+          "text": "At 10% or more, liver scarring also regressed in 45%. Good news, for once, from a medical report.",
+          "cue": "🌱 scarring eased",
+          "fact": {
+            "claim": "With 10% or more weight loss, fibrosis regressed in 45% of patients.",
+            "src": "vilar2015"
+          },
+          "beats": [
+            "At 10% or more, liver scarring also regressed in 45%.",
+            "Good news, for once, from a medical report."
+          ],
+          "mark": "liver scarring also regressed"
+        },
+        {
+          "text": "Smaller still counted: at 5% or more, NASH resolved in 58%. Slow and steady is a real strategy, not a consolation prize.",
+          "cue": "5️⃣ also counts",
+          "fact": {
+            "claim": "Weight loss of 5% or more was followed by NASH resolution in 58% of patients.",
+            "src": "vilar2015"
+          },
+          "beats": [
+            "Smaller still counted: at 5% or more, NASH resolved in 58%.",
+            "Slow and steady is a real strategy, not a consolation prize."
+          ],
+          "mark": "Smaller still counted"
+        },
+        {
+          "text": "Not a promise, and not a race. A gentle plate, daily walks and a doctor tracking your liver beat a crash diet you quit by March.",
+          "cue": "🐢 slow wins",
+          "beats": [
+            "Not a promise, and not a race.",
+            "A gentle plate, daily walks and a doctor tracking your liver beat a crash diet you quit by March."
+          ],
+          "mark": "not a race"
+        }
+      ]
+    },
+    {
+      "title": "What helps, what to skip",
+      "steps": [
+        {
+          "text": "Skip the liver cleanse and turmeric shots. NIH says there isn't enough evidence to conclude turmeric helps any health purpose.",
+          "cue": "🚫 no cleanse",
+          "fact": {
+            "claim": "NCCIH says not enough is known to conclude whether turmeric or curcumin is beneficial for any health purpose.",
+            "src": "nccih"
+          },
+          "beats": [
+            "Skip the liver cleanse and turmeric shots.",
+            "NIH says there isn't enough evidence to conclude turmeric helps any health purpose."
+          ],
+          "mark": "Skip the liver cleanse"
+        },
+        {
+          "text": "Worse, highly absorbable curcumin products may harm the liver, NIH warns. Turmeric in your dal is fine. Capsules for a liver? No.",
+          "cue": "⚠️ capsules, no",
+          "fact": {
+            "claim": "NCCIH warns that highly bioavailable curcumin formulations may harm the liver, with liver damage reported in some people.",
+            "src": "nccih"
+          },
+          "beats": [
+            "Worse, highly absorbable curcumin products may harm the liver, NIH warns.",
+            "Turmeric in your dal is fine.",
+            "Capsules for a liver? No."
+          ],
+          "mark": "may harm the liver"
+        },
+        {
+          "text": "The plate: half sabzi, a quarter dal, chana, paneer or fish, a quarter whole grain. Less maida, fewer sweet drinks, fruit whole.",
+          "cue": "🍽️ the plate",
+          "beats": [
+            "The plate: half sabzi, a quarter dal, chana, paneer or fish, a quarter whole grain.",
+            "Less maida, fewer sweet drinks, fruit whole."
+          ],
+          "mark": "half sabzi"
+        },
+        {
+          "text": "Alcohol: ask your doctor what's safe for your liver, and be honest about how much is normal in your circle. Doctors have heard it all.",
+          "cue": "🍺 be honest",
+          "beats": [
+            "Alcohol: ask your doctor what's safe for your liver,",
+            "and be honest about how much is normal in your circle.",
+            "Doctors have heard it all."
+          ],
+          "mark": "be honest"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Liver quiz",
+    "items": [
+      {
+        "q": "Why was NAFLD renamed MASLD?",
+        "options": [
+          "Marketing",
+          "Partly to drop stigmatising language",
+          "It's a different disease now"
+        ],
+        "answer": 1,
+        "why": "A 236-person multisociety panel renamed it, partly to remove stigma.",
+        "src": "rinella2023"
+      },
+      {
+        "q": "With 5% or more weight loss, NASH resolved in about…",
+        "options": [
+          "Nobody",
+          "58%",
+          "Everyone"
+        ],
+        "answer": 1,
+        "why": "Smaller changes still counted; at 10% or more it was 90%.",
+        "src": "vilar2015"
+      },
+      {
+        "q": "Turmeric capsules for your liver?",
+        "options": [
+          "Proven to help",
+          "NIH warns some products may harm the liver",
+          "Required"
+        ],
+        "answer": 1,
+        "why": "Highly bioavailable curcumin products may harm the liver; turmeric in cooking is a different thing.",
+        "src": "nccih"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your liver card",
+    "checklist": [
+      "Ask your doctor for your liver tests and an A1c, and what they mean for you",
+      "Walk ten minutes after dinner most nights",
+      "Swap one sweet drink a day for water, chaas or nimbu pani without sugar",
+      "Build lunch and dinner as half sabzi, a quarter protein, a quarter whole grain",
+      "Have an honest alcohol conversation with your doctor",
+      "Throw out (or don't buy) the liver cleanse"
+    ],
+    "shop": [
+      "Toor dal",
+      "Kala chana",
+      "Paneer",
+      "Eggs",
+      "Brown rice",
+      "Whole wheat atta",
+      "Cauliflower",
+      "Spinach",
+      "Cucumbers",
+      "Lemons",
+      "Apples"
+    ],
+    "calendar": [
+      {
+        "title": "Walk after dinner",
+        "time": "20:00",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 30,
+        "note": "Small, steady change counts for your liver."
+      }
+    ],
+    "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no herbal or cleanse products, no calorie counting, Indian home kitchen friendly, don't interpret my lab results, and tell me when something should go to my doctor or a liver specialist. My situation: an ultrasound found fatty liver (MASLD), and I was told to lose weight and cut alcohol, without much else. I'd like a slow, steady plan I can stick to with my family's food. Help me build simple plates from dal, sabzi and whole grains, cut back on sweet drinks and refined flour, and add walking. Ask me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Abnormal liver enzymes, a fibrosis score on your report, or any worry about alcohol: see your primary care doctor or a hepatologist. Tell them about every herbal product you take, and skip 'liver cleanse' products.",
+  "related": [
+    "prediabetes-first-steps",
+    "screen-at-23",
+    "heart-in-a-desi-kitchen"
+  ],
+  "refs": {
+    "rinella2023": {
+      "title": "A multisociety Delphi consensus statement on new fatty liver disease nomenclature",
+      "url": "https://doi.org/10.1097/HEP.0000000000000520"
+    },
+    "ada2025": {
+      "title": "2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635041/"
+    },
+    "vilar2015": {
+      "title": "Weight Loss Through Lifestyle Modification Significantly Reduces Features of Nonalcoholic Steatohepatitis",
+      "url": "https://doi.org/10.1053/j.gastro.2015.04.005"
+    },
+    "nccih": {
+      "title": "Turmeric: Usefulness and Safety",
+      "url": "https://www.nccih.nih.gov/health/turmeric"
+    }
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "slug": "desi-menu-decoder",
+  "title": "Ordering desi, the smart way",
+  "dek": "Tandoor first, dal on the side, one naan shared, raita over pickle, and an allergy script that works.",
+  "skim": [
+    "Start at the tandoor and add a dal or vegetable side.",
+    "Pick roti over naan, raita over pickle, and one fewer dish.",
+    "Tell your server about allergies every time, and ask how it's made."
+  ],
+  "hand": {
+    "word": "ढाबा",
+    "latin": "dhaba",
+    "gloss": "roadside eatery"
+  },
+  "kind": "life",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any curry night, buffet lunch or takeout order",
+  "personas": [
+    "P-U07",
+    "P-U10"
+  ],
+  "intents": [
+    "what to order at an indian restaurant",
+    "healthiest thing at an indian restaurant",
+    "is butter chicken bad",
+    "is tikka masala unhealthy",
+    "tandoori chicken healthy",
+    "dal makhani vs dal tadka",
+    "naan or roti which is better",
+    "is naan bad for you",
+    "paneer tikka or paneer butter masala",
+    "low salt indian food order",
+    "indian buffet tips",
+    "papad and pickle salt",
+    "is raita healthy",
+    "restaurant portions too big",
+    "box half my meal",
+    "nut allergy indian restaurant",
+    "do indian curries have nuts",
+    "how to tell restaurant about allergy",
+    "desi resturant order",
+    "healthy curry order"
+  ],
+  "tags": [
+    "eating-out",
+    "restaurants",
+    "salt",
+    "portions",
+    "allergies",
+    "takeout"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-desi-menu",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Indian food isn't the problem",
+      "steps": [
+        {
+          "text": "Friday, 7:30 pm, Central Square. The menu runs four pages, and your friend has already ordered butter chicken, garlic naan and the pickle tray. Let's talk.",
+          "cue": "🍛 Friday, 7:30",
+          "beats": [
+            "Friday, 7:30 pm, Central Square.",
+            "The menu runs four pages, and your friend has already ordered butter chicken, garlic naan and the pickle tray.",
+            "Let's talk."
+          ],
+          "mark": "Let's talk."
+        },
+        {
+          "text": "Eating out is no longer a treat; it's most of how Americans spend on food. In 2023, 58.5% of US food spending went to food away from home.",
+          "cue": "🧾 58.5%",
+          "fact": {
+            "claim": "USDA ERS: food away from home accounted for 58.5 percent of total US food spending in 2023.",
+            "src": "ers-fafh2024"
+          },
+          "beats": [
+            "Eating out is no longer a treat; it's most of how Americans spend on food.",
+            "In 2023, 58.5% of US food spending went to food away from home."
+          ],
+          "mark": "most of how Americans spend on food"
+        },
+        {
+          "text": "On average, eating out lowers diet quality, and dinner out means fewer vegetables. So ordering well is an everyday skill, not a special-occasion one.",
+          "cue": "🥗 fewer veg out",
+          "fact": {
+            "claim": "USDA ERS ERR-90: for the average adult, food away from home reduces diet quality; dinner away from home reduces the number of vegetable servings eaten relative to energy intake.",
+            "src": "ers-err90"
+          },
+          "beats": [
+            "On average, eating out lowers diet quality, and dinner out means fewer vegetables.",
+            "So ordering well is an everyday skill, not a special-occasion one."
+          ],
+          "mark": "ordering well is an everyday skill"
+        },
+        {
+          "text": "Same cuisine, five times the salt. UK takeaway curries ranged from 1.37 g salt a portion (vegetable korma) to 6.81 g (chicken tikka masala). The order matters.",
+          "cue": "🧂 5× spread",
+          "fact": {
+            "claim": "Action on Salt 2010 survey: takeaway curries ranged from 1.37 g salt per portion (vegetable korma) to 6.81 g (chicken tikka masala).",
+            "src": "aos-curry"
+          },
+          "beats": [
+            "Same cuisine, five times the salt.",
+            "UK takeaway curries ranged from 1.37 g salt a portion (vegetable korma) to 6.81 g (chicken tikka masala).",
+            "The order matters."
+          ],
+          "mark": "five times the salt"
+        }
+      ]
+    },
+    {
+      "title": "The order",
+      "steps": [
+        {
+          "text": "Start at the tandoor: chicken tikka, tandoori fish, paneer tikka. UK health advice picks tandoori over creamy curries like korma, pasanda and masala.",
+          "cue": "🔥 tandoor first",
+          "fact": {
+            "claim": "nidirect: go for lower-fat options such as tandoori or madras with chicken, prawns or vegetables; avoid creamy curries such as korma, pasanda or masala.",
+            "src": "nidirect"
+          },
+          "beats": [
+            "Start at the tandoor: chicken tikka, tandoori fish, paneer tikka.",
+            "UK health advice picks tandoori over creamy curries like korma, pasanda and masala."
+          ],
+          "mark": "Start at the tandoor"
+        },
+        {
+          "text": "Add one side that's mostly pulses or vegetables: dal tadka, chana masala, bhindi, saag. Same advice says veg sides and dhal are good options.",
+          "cue": "🫘 dal on the side",
+          "fact": {
+            "claim": "nidirect: have plenty of vegetables; vegetable side dishes or dhal are good options.",
+            "src": "nidirect"
+          },
+          "beats": [
+            "Add one side that's mostly pulses or vegetables: dal tadka, chana masala, bhindi, saag.",
+            "Same advice says veg sides and dhal are good options."
+          ],
+          "mark": "mostly pulses or vegetables"
+        },
+        {
+          "text": "Roti over naan, plain rice over pulao. Still want the garlic naan? One, torn and shared around the table. It's the best part; nobody's banning it.",
+          "cue": "🫓 one naan, shared",
+          "fact": {
+            "claim": "nidirect: base your meal on starchy foods but choose plain rice and chapatti instead of pilau rice and naan.",
+            "src": "nidirect"
+          },
+          "beats": [
+            "Roti over naan, plain rice over pulao.",
+            "Still want the garlic naan? One, torn and shared around the table.",
+            "It's the best part; nobody's banning it."
+          ],
+          "mark": "Roti over naan, plain rice over pulao."
+        },
+        {
+          "text": "Swap the lime pickle for raita. Over half the pickles and chutneys tested were saltier than seawater; raita and mango chutney had about 0.2 g a portion.",
+          "cue": "🥒 raita yes",
+          "fact": {
+            "claim": "Action on Salt: 29 of 52 pickles and chutneys were saltier than Atlantic seawater weight for weight; cucumber mint raita and mango chutney had 0.2 g salt per portion.",
+            "src": "aos-curry"
+          },
+          "beats": [
+            "Swap the lime pickle for raita.",
+            "Over half the pickles and chutneys tested were saltier than seawater; raita and mango chutney had about 0.2 g a portion."
+          ],
+          "mark": "Swap the lime pickle for raita."
+        },
+        {
+          "text": "Order one fewer dish than people at the table. People consistently eat more when served bigger portions. Box the rest before you're stuffed.",
+          "cue": "📦 box it",
+          "fact": {
+            "claim": "Cochrane review of 72 RCTs (NIHR summary): people consistently ate more food when offered larger-sized portions; moderate-quality evidence.",
+            "src": "hollands2015"
+          },
+          "beats": [
+            "Order one fewer dish than people at the table.",
+            "People consistently eat more when served bigger portions. Box the rest before you're stuffed."
+          ],
+          "mark": "one fewer dish than people"
+        }
+      ]
+    },
+    {
+      "title": "Allergy? Say it every time",
+      "steps": [
+        {
+          "text": "Massachusetts menus must say: tell your server before ordering if anyone in your party has a food allergy. Do it every time, even at your regular place.",
+          "cue": "🗣️ tell the server",
+          "fact": {
+            "claim": "FARE: Massachusetts requires menus to carry 'Before placing your order, please inform your server if a person in your party has a food allergy.'",
+            "src": "fare-restaurants"
+          },
+          "beats": [
+            "Massachusetts menus must say: tell your server before ordering if anyone in your party has a food allergy.",
+            "Do it every time, even at your regular place."
+          ],
+          "mark": "Do it every time"
+        },
+        {
+          "text": "Why every time: in a CDC survey of restaurants, only 44% of managers and 33% of servers had food-allergy training, and 78% had no separate allergen-free equipment.",
+          "cue": "⚠️ 1 in 3 servers",
+          "fact": {
+            "claim": "CDC MMWR 2017: 44.4% of managers, 40.8% of food workers and 33.3% of servers had food allergy training; 78.0% of managers reported no dedicated equipment for allergen-free food.",
+            "src": "mmwr-allergy"
+          },
+          "beats": [
+            "Why every time: in a CDC survey of restaurants, only 44% of managers and 33% of servers had food-allergy training,",
+            "and 78% had no separate allergen-free equipment."
+          ],
+          "mark": "had food-allergy training"
+        },
+        {
+          "text": "Restaurant food made to order doesn't carry the allergen labels a packet does. So ask how it's made: nut paste in the gravy? Peanut or sesame in chutney? Shared fryer?",
+          "cue": "❓ ask how it's made",
+          "fact": {
+            "claim": "FDA: FALCPA labeling requirements do not apply to foods placed in a wrapper or container in response to a consumer's order, such as at restaurants.",
+            "src": "fda-allergy"
+          },
+          "beats": [
+            "Restaurant food made to order doesn't carry the allergen labels a packet does.",
+            "So ask how it's made: nut paste in the gravy? Peanut or sesame in chutney? Shared fryer?"
+          ],
+          "mark": "ask how it's made"
+        },
+        {
+          "text": "If the answers sound unsure, it's okay to leave. Carry your prescribed epinephrine, and never accept 'a little is fine'. Your safety beats anyone's awkwardness.",
+          "cue": "🚪 okay to leave",
+          "beats": [
+            "If the answers sound unsure, it's okay to leave.",
+            "Carry your prescribed epinephrine, and never accept 'a little is fine'.",
+            "Your safety beats anyone's awkwardness."
+          ],
+          "mark": "it's okay to leave"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Order like you read",
+    "items": [
+      {
+        "q": "Which order follows UK health advice for an Indian takeaway?",
+        "options": [
+          "Korma with pilau and naan",
+          "Chicken tikka with dal and plain rice",
+          "Pasanda with extra naan"
+        ],
+        "answer": 1,
+        "why": "Tandoori dishes, dhal or vegetable sides and plain rice are the suggested swaps.",
+        "src": "nidirect"
+      },
+      {
+        "q": "What's the lower-salt side?",
+        "options": [
+          "Lime pickle",
+          "Raita",
+          "Both are about the same"
+        ],
+        "answer": 1,
+        "why": "Raita had about 0.2 g salt a portion; many pickles were saltier than seawater.",
+        "src": "aos-curry"
+      },
+      {
+        "q": "You have a nut allergy. When do you tell the server?",
+        "options": [
+          "Only at new restaurants",
+          "Before ordering, every time",
+          "Only if the dish looks creamy"
+        ],
+        "answer": 1,
+        "why": "Massachusetts menus ask you to tell your server before placing your order.",
+        "src": "fare-restaurants"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your menu decoder card",
+    "checklist": [
+      "Pick one tandoor dish as the main",
+      "Add one dal or vegetable side",
+      "Choose roti or plain rice; share one naan if you want it",
+      "Ask for raita instead of the pickle tray",
+      "Order one fewer dish than people, and box leftovers early",
+      "Allergy: tell the server before ordering, every time, and ask how dishes are made",
+      "Fridge the leftovers within 2 hours of leaving"
+    ],
+    "prompt": "You are my eating-out coach for Indian restaurants and takeout.\nGround rules: whole foods mindset, no supplements, no calorie counting, keep the food I love, and tell me when something needs a doctor.\nI eat Indian food out once or twice a week and want meals with protein and vegetables and less salt.\nWhen I paste a menu, suggest one main, one dal or vegetable side, a bread or rice choice and a sauce, and tell me what to share or box.\nIf I mention a food allergy, give me questions to ask the server and remind me to tell them before ordering; never say a dish is safe.\nAsk me three questions first, then help me with my next order."
+  },
+  "careLine": "Lips, tongue or throat swelling, trouble breathing, or hives with dizziness after eating: use prescribed epinephrine and call 911. Watching blood pressure or told to cut salt? Ask your doctor for a registered dietitian referral.",
+  "related": [
+    "find-the-protein",
+    "heart-in-a-desi-kitchen",
+    "the-app-at-10pm",
+    "many-kitchens",
+    "road-warrior"
+  ],
+  "refs": {
+    "ers-fafh2024": {
+      "title": "U.S. Consumers Increased Spending on Food Away From Home in 2023, Driving Overall Food Spending Growth",
+      "url": "https://ers.usda.gov/amber-waves/2024/october/u-s-consumers-increased-spending-on-food-away-from-home-in-2023-driving-overall-food-spending-growth"
+    },
+    "ers-err90": {
+      "title": "The Impact of Food Away From Home on Adult Diet Quality",
+      "url": "https://ers.usda.gov/publications/46354"
+    },
+    "aos-curry": {
+      "title": "Curry survey 2010 | Action on Salt",
+      "url": "https://actiononsalt.org.uk/news/surveys/2010/curries"
+    },
+    "nidirect": {
+      "title": "Healthier takeaways",
+      "url": "https://www.nidirect.gov.uk/articles/healthier-takeaways-0"
+    },
+    "hollands2015": {
+      "title": "Larger portion, package or tableware size may increase food consumption",
+      "url": "https://evidence.nihr.ac.uk/alert/larger-portion-package-or-tableware-size-may-increase-food-consumption"
+    },
+    "fare-restaurants": {
+      "title": "Food Allergies and Restaurants",
+      "url": "https://www.foodallergy.org/food-allergies-and-restaurants"
+    },
+    "mmwr-allergy": {
+      "title": "Restaurant Food Allergy Practices — Six Selected Sites, United States, 2014",
+      "url": "https://www.cdc.gov/mmwr/volumes/66/wr/mm6615a2.htm"
+    },
+    "fda-allergy": {
+      "title": "Food Allergies",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+    }
+  }
+}

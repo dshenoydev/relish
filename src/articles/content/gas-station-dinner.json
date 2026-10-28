@@ -1,0 +1,323 @@
+{
+  "slug": "gas-station-dinner",
+  "title": "Gas station, kids starving",
+  "dek": "Road trip ran long and the only stop is a gas station. Cooler first, then one protein and one fruit each.",
+  "skim": [
+    "At a gas station, hit the cooler first, then fruit, then the shelf.",
+    "Everyone gets one protein, one fruit, one water or milk.",
+    "Next trip, pack a no-ice car bag; tomorrow's breakfast is just breakfast."
+  ],
+  "hand": {
+    "word": "रास्ता",
+    "latin": "raasta",
+    "gloss": "the road"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    5,
+    6,
+    7,
+    8,
+    11,
+    12
+  ],
+  "when": "Road trips, long drives, holiday weekends",
+  "personas": [
+    "P-E04"
+  ],
+  "intents": [
+    "gas station healthy snack",
+    "gas station food high protein",
+    "healthy food at gas station road trip",
+    "kids hungry road trip what to buy",
+    "petrol pump pe kya khaye",
+    "convenience store healthy dinner",
+    "7 eleven healthy food",
+    "wawa healthy options",
+    "cvs healthy snacks",
+    "walgreens protein snack",
+    "pharmacy food dinner",
+    "only gas station open",
+    "road trip dinner gas station",
+    "truck stop healthy food",
+    "healthy snacks at a gas station for kids",
+    "gas staion food",
+    "protien at gas station",
+    "what to eat at a rest stop"
+  ],
+  "tags": [
+    "road-trip",
+    "kids",
+    "eating-out",
+    "protein",
+    "food-safety",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "sun",
+  "art": "r-gas-station",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Shelf by shelf, ten minutes",
+      "steps": [
+        {
+          "text": "7:40 pm on the Pike. Two kids melting down in the back, one exit for miles, and it's a gas station. Okay. In and out in ten.",
+          "cue": "⛽ 7:40 pm",
+          "beats": [
+            "7:40 pm on the Pike.",
+            "Two kids melting down in the back, one exit for miles, and it's a gas station.",
+            "Okay. In and out in ten."
+          ],
+          "mark": "In and out in ten."
+        },
+        {
+          "text": "Cooler first. Look for milk, yogurt drinks, string cheese, boiled eggs, hummus cups. 'Look for', because every store stocks differently.",
+          "cue": "🧊 cooler first",
+          "beats": [
+            "Cooler first.",
+            "Look for milk, yogurt drinks, string cheese, boiled eggs, hummus cups.",
+            "'Look for', because every store stocks differently."
+          ],
+          "mark": "Cooler first."
+        },
+        {
+          "text": "Then the counter fruit: bananas, apples, oranges. Then the shelf: plain nuts, peanut-butter crackers, a pull-tab can of tuna or beans.",
+          "cue": "🍌 fruit, then shelf",
+          "beats": [
+            "Then the counter fruit: bananas, apples, oranges.",
+            "Then the shelf: plain nuts, peanut-butter crackers, a pull-tab can of tuna or beans."
+          ],
+          "mark": "Then the counter fruit"
+        },
+        {
+          "text": "The formula: everyone gets one protein, one fruit, one water or milk. Kids pick their own inside the rule. Fewer fights. Honestly.",
+          "cue": "👧 1 + 1 + 1",
+          "beats": [
+            "The formula: everyone gets one protein, one fruit, one water or milk.",
+            "Kids pick their own inside the rule.",
+            "Fewer fights. Honestly."
+          ],
+          "mark": "one protein, one fruit"
+        },
+        {
+          "text": "Packaged snack doubt? Read the first ingredient. Nuts, cheese, milk or fruit first is a good sign. Pharmacy instead? Same scan, starting at the fridge.",
+          "cue": "🔎 first ingredient",
+          "fact": {
+            "claim": "CDC food service sample standards: for packaged snacks, one qualifying option is that the first ingredient is a fruit, vegetable, dairy product or protein food.",
+            "src": "cdc-snack"
+          },
+          "beats": [
+            "Packaged snack doubt? Read the first ingredient.",
+            "Nuts, cheese, milk or fruit first is a good sign.",
+            "Pharmacy instead? Same scan, starting at the fridge."
+          ],
+          "mark": "Read the first ingredient."
+        }
+      ]
+    },
+    {
+      "title": "The store isn't on your side",
+      "steps": [
+        {
+          "text": "In 105 corner stores, gas stations, pharmacies and dollar stores, purchases scored 36.4 on a 100-point diet-quality index. Sugary drinks were the top buy.",
+          "cue": "🥤 36.4 of 100",
+          "fact": {
+            "claim": "Caspi et al. 2017: among 661 customers at 105 corner stores, gas-marts, pharmacies and dollar stores, the mean HEI-2010 score was 36.4 and sugar-sweetened beverages were the most common purchase.",
+            "src": "caspi2017"
+          },
+          "beats": [
+            "In 105 corner stores, gas stations, pharmacies and dollar stores, purchases scored 36.4 on a 100-point diet-quality index.",
+            "Sugary drinks were the top buy."
+          ],
+          "mark": "Sugary drinks were the top buy."
+        },
+        {
+          "text": "And 74% of those shoppers came for the location. That's you tonight: a convenience stop, not a test of your parenting.",
+          "cue": "📍 74%",
+          "fact": {
+            "claim": "Caspi et al. 2017: 74% of participants cited convenient location as the primary draw to the store.",
+            "src": "caspi2017"
+          },
+          "beats": [
+            "And 74% of those shoppers came for the location.",
+            "That's you tonight: a convenience stop, not a test of your parenting."
+          ],
+          "mark": "not a test of your parenting"
+        },
+        {
+          "text": "So water or milk instead of the soda fridge is the single biggest swap. The rest is a road dinner, and road dinners are allowed.",
+          "cue": "💧 water swap",
+          "beats": [
+            "So water or milk instead of the soda fridge is the single biggest swap.",
+            "The rest is a road dinner, and road dinners are allowed."
+          ],
+          "mark": "the single biggest swap"
+        },
+        {
+          "text": "Tomorrow's breakfast is just breakfast. Nobody needs to make up for a gas-station night, least of all the kids.",
+          "cue": "🌞 next meal",
+          "beats": [
+            "Tomorrow's breakfast is just breakfast.",
+            "Nobody needs to make up for a gas-station night, least of all the kids."
+          ],
+          "mark": "Tomorrow's breakfast is just breakfast."
+        }
+      ]
+    },
+    {
+      "title": "Next trip, packed",
+      "steps": [
+        {
+          "text": "Pack a car bag that needs no ice: roasted chana, nuts, peanut butter, crackers, whole fruit, water. None are on CDC's perishable list.",
+          "cue": "🎒 no-ice bag",
+          "fact": {
+            "claim": "CDC lists animal proteins, milk-based products, sliced or cut fruit, some vegetables and cooked leftovers as perishable foods.",
+            "src": "cdc-foodsafety"
+          },
+          "beats": [
+            "Pack a car bag that needs no ice:",
+            "roasted chana, nuts, peanut butter, crackers, whole fruit, water.",
+            "None are on CDC's perishable list."
+          ],
+          "mark": "a car bag that needs no ice"
+        },
+        {
+          "text": "Bringing yogurt, paneer sandwiches or cut fruit? Use a cooler with ice packs. Perishables out max 2 hours, or 1 hour above 90°F, like a hot car.",
+          "cue": "🧊 cooler rules",
+          "fact": {
+            "claim": "CDC: never leave perishable food out for more than 2 hours, or 1 hour if exposed to temperatures above 90°F, like a hot car or picnic.",
+            "src": "cdc-foodsafety"
+          },
+          "beats": [
+            "Bringing yogurt, paneer sandwiches or cut fruit?",
+            "Use a cooler with ice packs.",
+            "Perishables out max 2 hours, or 1 hour above 90°F, like a hot car."
+          ],
+          "mark": "Use a cooler with ice packs."
+        },
+        {
+          "text": "Your if-then card: if we're starving and it's only a gas station, then cooler first, and everyone gets one protein and one fruit.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Your if-then card:",
+            "if we're starving and it's only a gas station, then cooler first, and everyone gets one protein and one fruit."
+          ],
+          "mark": "Your if-then card"
+        },
+        {
+          "text": "Food allergy in the car? Read every label, even on a familiar snack bought somewhere new. The nine major US allergens include sesame.",
+          "cue": "⚠️ read labels",
+          "fact": {
+            "claim": "FDA: the major food allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame.",
+            "src": "fda-allergies"
+          },
+          "beats": [
+            "Food allergy in the car?",
+            "Read every label, even on a familiar snack bought somewhere new.",
+            "The nine major US allergens include sesame."
+          ],
+          "mark": "Read every label"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Pit-stop check",
+    "items": [
+      {
+        "q": "First stop inside the gas station?",
+        "options": [
+          "Chips aisle",
+          "The cooler",
+          "The slushie machine"
+        ],
+        "answer": 1,
+        "why": "Protein (milk, cheese, eggs, yogurt) lives in the cooler; the front of the store is where sugary drinks lead purchases.",
+        "src": "caspi2017"
+      },
+      {
+        "q": "Packaged snack test?",
+        "options": [
+          "Fewest ingredients wins",
+          "First ingredient is a fruit, dairy or protein food",
+          "Says 'natural' on it"
+        ],
+        "answer": 1,
+        "why": "CDC's snack standard uses the first ingredient as the test.",
+        "src": "cdc-snack"
+      },
+      {
+        "q": "Cut fruit in the car on a 95°F day. How long is it okay out of the cooler?",
+        "options": [
+          "All day",
+          "Up to 1 hour",
+          "Up to 4 hours"
+        ],
+        "answer": 1,
+        "why": "Above 90°F, perishables shouldn't sit out more than 1 hour.",
+        "src": "cdc-foodsafety"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your road-stop card",
+    "checklist": [
+      "Cooler first: milk, yogurt drinks, cheese, boiled eggs",
+      "Then whole fruit, then plain nuts or peanut-butter crackers",
+      "One protein, one fruit, one water or milk per person",
+      "Read the first ingredient on any packaged snack",
+      "Swap soda for water or milk",
+      "Pack a no-ice car bag before every long drive",
+      "Perishables in a cooler, out no more than 2 hours (1 hour if hot)"
+    ],
+    "shop": [
+      "Roasted chana",
+      "Peanuts",
+      "Peanut butter",
+      "Whole-grain crackers",
+      "Apples",
+      "Bananas",
+      "Oranges",
+      "Water bottles"
+    ],
+    "calendar": [
+      {
+        "title": "Pack the car bag",
+        "time": "19:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "The night before the drive: chana, nuts, peanut butter, crackers, fruit, water, cooler packs in the freezer."
+      }
+    ],
+    "prompt": "You are my road-trip food coach.\nGround rules: whole foods, no supplements and no protein bars, no calorie counting, Indian vegetarian friendly, kid friendly, and tell me when something needs a doctor.\nWe're a family on a long drive and sometimes the only stop is a gas station, a pharmacy or a rest stop.\nWhen I tell you what the store has, help me pick one protein, one fruit and a drink for each person, and point out anything allergy-related to double-check on labels.\nAlso help me pack a car bag that needs no ice for next time.\nAsk me three questions first, then give me a plan for our next trip."
+  },
+  "careLine": "Vomiting, bloody diarrhoea, high fever or signs of dehydration in a child after road food: call your paediatrician or urgent care. Swelling or trouble breathing after eating: epinephrine if prescribed, then 911.",
+  "related": [
+    "back-on-track",
+    "road-trip-packed",
+    "the-go-bag",
+    "find-the-protein"
+  ],
+  "refs": {
+    "cdc-snack": {
+      "title": "Sample Language: Nutrition (Food Service Guidelines Toolkit)",
+      "url": "https://www.cdc.gov/food-service-guidelines-toolkit/php/strategize-act/policies-and-contracts-policy-framework-for-nutrition.html"
+    },
+    "caspi2017": {
+      "title": "Food and beverage purchases in corner stores, gas-marts, pharmacies and dollar stores",
+      "url": "https://experts.umn.edu/en/publications/food-and-beverage-purchases-in-corner-stores-gas-marts-pharmacies/"
+    },
+    "cdc-foodsafety": {
+      "title": "Four Steps to Food Safety",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    "fda-allergies": {
+      "title": "Food Allergies",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+    }
+  }
+}

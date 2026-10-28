@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import React from 'react';
+// "I'm coming to Relish because…" → recommended mini-articles. Lazy so the homepage bundle stays small.
+const IntentFinder = lazy(() => import('./articles/IntentFinder'));
 import { Nav, Hero, DietsSection, MythsSection } from './home-part1';
 import { GoalsSection, QuizBanner, ExpertsSection, TrustBar, CommunitySection, EmailCapture, Footer } from './home-part2';
 import { useTweaks, TweaksPanel, TweakSection, TweakSelect, TweakColor, TweakToggle } from './tweaks-panel';
@@ -47,6 +49,12 @@ function applyPalette(p) {
 export default function App() {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
   const [active, setActive] = useState("foundations");
+  const [why, setWhy] = useState("");
+  const onPath = (text) => {
+    setWhy(text);
+    const el = document.getElementById("finder");
+    if (el) window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
+  };
 
   useEffect(() => { applyPalette(t.palette); }, [t.palette]);
 
@@ -83,7 +91,11 @@ export default function App() {
           headline={hl.h.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br/>}{line}</React.Fragment>)}
           sub={hl.s}
           paths={paths}
+          onPath={onPath}
         />
+        <div id="finder" style={{ scrollMarginTop: 80, minHeight: 320 }}>
+          <Suspense fallback={null}><IntentFinder initial={why} /></Suspense>
+        </div>
         <div id="nutrition" style={{ scrollMarginTop: 80 }}></div>
         <DietsSection />
         <MythsSection />

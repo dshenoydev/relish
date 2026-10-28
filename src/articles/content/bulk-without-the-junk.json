@@ -1,0 +1,310 @@
+{
+  "slug": "bulk-without-the-junk",
+  "title": "Bulking, minus the junk",
+  "dek": "No gallon of shake, no pizza a day. A small, slow surplus of real food, and lifting that asks for it.",
+  "skim": [
+    "Lift first; food only builds what training asks for.",
+    "Add to meals you already eat: extra roti, rice, ghee, peanuts, milk.",
+    "Track strength, not the scale; skip mass gainers and boosters."
+  ],
+  "hand": {
+    "word": "ख़ुराक",
+    "latin": "khuraak",
+    "gloss": "a helping, one's diet"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When you want size and the internet says eat everything",
+  "personas": ["P-X7", "P-X3"],
+  "intents": [
+    "how to bulk",
+    "lean bulk indian diet",
+    "dirty bulk vs lean bulk",
+    "bulking without junk food",
+    "weight gain gym diet vegetarian",
+    "mass gainer alternative",
+    "do i need a mass gainer",
+    "patla hoon body banana hai",
+    "weight badhana hai gym",
+    "hardgainer diet",
+    "skinny guy gain muscle",
+    "high calorie healthy indian snacks",
+    "bulk up vegetarian",
+    "how fast should i gain when bulking",
+    "size badhana hai",
+    "small appetite gain muscle"
+  ],
+  "tags": ["bulking", "muscle", "lifting", "protein", "appetite"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-lift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "How big a surplus",
+      "steps": [
+        {
+          "text": "The internet says eat everything: pizza, shakes, a gallon of milk a day. You'd gain, sure. The question is what.",
+          "cue": "🍕 eat everything?",
+          "beats": [
+            "The internet says eat everything: pizza, shakes, a gallon of milk a day.",
+            "You'd gain, sure.",
+            "The question is what."
+          ],
+          "mark": "The question is what."
+        },
+        {
+          "text": "Training is the signal. Food only builds what lifting asks for. Across 119 studies, every lifting programme built more size than doing nothing.",
+          "cue": "🏋️ lift first",
+          "fact": {
+            "claim": "Currier et al. 2023 network meta-analysis (119 hypertrophy studies, n=3364): all resistance-training prescriptions were superior to non-exercise control for hypertrophy.",
+            "src": "currier2023"
+          },
+          "beats": [
+            "Training is the signal.",
+            "Food only builds what lifting asks for.",
+            "Across 119 studies, every lifting programme built more size than doing nothing."
+          ],
+          "mark": "Training is the signal."
+        },
+        {
+          "text": "Go small. A review of natural lifters' off-season eating recommends a modest surplus and slow gain, and even more caution once you're advanced.",
+          "cue": "🐢 slow and small",
+          "fact": {
+            "claim": "Iraki et al. 2019 narrative review: a modest energy surplus with slow weekly gain for novice/intermediate natural bodybuilders; advanced bodybuilders should be more conservative with the surplus and weekly gain, to avoid unnecessary body fat.",
+            "src": "iraki2019"
+          },
+          "beats": [
+            "Go small.",
+            "A review of natural lifters' off-season eating recommends a modest surplus and slow gain,",
+            "and even more caution once you're advanced."
+          ],
+          "mark": "Go small."
+        },
+        {
+          "text": "Track strength, not the scale. Are your lifts climbing? Do shirts fit tighter across the shoulders? That's the feedback loop.",
+          "cue": "📈 lifts, not scale",
+          "beats": [
+            "Track strength, not the scale.",
+            "Are your lifts climbing? Do shirts fit tighter across the shoulders?",
+            "That's the feedback loop."
+          ],
+          "mark": "Track strength, not the scale."
+        },
+        {
+          "text": "Had a junk-food week? That's a lapse, not a relapse. The next ordinary meal is the plan. No skipped meals to make up for it.",
+          "cue": "🔁 next meal",
+          "beats": [
+            "Had a junk-food week? That's a lapse, not a relapse.",
+            "The next ordinary meal is the plan.",
+            "No skipped meals to make up for it."
+          ],
+          "mark": "a lapse, not a relapse"
+        }
+      ]
+    },
+    {
+      "title": "What to add",
+      "steps": [
+        {
+          "text": "Add to meals you already eat: an extra roti or katori of rice, a spoon of ghee on the dal, peanuts in the poha.",
+          "cue": "➕ one more roti",
+          "beats": [
+            "Add to meals you already eat:",
+            "an extra roti or katori of rice, a spoon of ghee on the dal, peanuts in the poha."
+          ],
+          "mark": "Add to meals you already eat"
+        },
+        {
+          "text": "Snacks that carry their weight: peanut chikki, banana with a glass of milk, a chana-peanut mix. 30 g of peanuts has about 7.7 g of protein.",
+          "cue": "🥜 real snacks",
+          "fact": {
+            "claim": "USDA FoodData Central (SR Legacy 172430): raw peanuts have 25.8 g protein per 100 g, so 30 g gives about 7.7 g.",
+            "src": "fdcPeanuts"
+          },
+          "beats": [
+            "Snacks that carry their weight: peanut chikki, banana with a glass of milk, a chana-peanut mix.",
+            "30 g of peanuts has about 7.7 g of protein."
+          ],
+          "mark": "Snacks that carry their weight"
+        },
+        {
+          "text": "Protein: about 1.6 g per kg a day reached the plateau for lean mass in 49 trials. More won't hurt, but it won't add muscle.",
+          "cue": "🧱 enough protein",
+          "fact": {
+            "claim": "Morton et al. 2018 meta-analysis of 49 RCTs: protein intakes above about 1.6 g/kg/day gave no further resistance-training gains in fat-free mass.",
+            "src": "morton2018"
+          },
+          "beats": [
+            "Protein: about 1.6 g per kg a day reached the plateau for lean mass in 49 trials.",
+            "More won't hurt, but it won't add muscle."
+          ],
+          "mark": "reached the plateau for lean mass"
+        },
+        {
+          "text": "Carbs are welcome. Lifters' guidance says eat enough carbohydrate to power resistance training. Rice, roti, poha and oats are cheap, honest fuel.",
+          "cue": "🍚 carbs welcome",
+          "fact": {
+            "claim": "Iraki et al. 2019: remaining energy should come from carbohydrate, with a focus on sufficient amounts (at least 3-5 g/kg/day) to support the energy demands of resistance exercise.",
+            "src": "iraki2019"
+          },
+          "beats": [
+            "Carbs are welcome.",
+            "Lifters' guidance says eat enough carbohydrate to power resistance training.",
+            "Rice, roti, poha and oats are cheap, honest fuel."
+          ],
+          "mark": "Carbs are welcome."
+        },
+        {
+          "text": "Make energy balls instead of buying bars: dates, almonds, peanuts and oats, rolled by hand. Hebbars Kitchen has a video of the method.",
+          "cue": "🟤 energy balls",
+          "fact": {
+            "claim": "Hebbars Kitchen publishes an energy/protein balls recipe video (video ID TfKHXc5-kqs, confirmed through YouTube oEmbed on the chef's own recipe page).",
+            "src": "hebbarsBalls"
+          },
+          "beats": [
+            "Make energy balls instead of buying bars: dates, almonds, peanuts and oats, rolled by hand.",
+            "Hebbars Kitchen has a video of the method."
+          ],
+          "mark": "Make energy balls instead of buying bars"
+        }
+      ]
+    },
+    {
+      "title": "Watch-outs, and who it bends for",
+      "steps": [
+        {
+          "text": "Where it bends: teens. Puberty, training and normal family meals drive most gains. No surplus maths, no products; three solid meals and snacks.",
+          "cue": "🧒 teens differ",
+          "fact": {
+            "claim": "LaBotz et al. 2016 AAP clinical report: adolescent maturation brings large strength gains, and for most young athletes performance-enhancing substances give no significant gains beyond puberty, training and appropriate nutrition.",
+            "src": "labotz2016"
+          },
+          "beats": [
+            "Where it bends: teens.",
+            "Puberty, training and normal family meals drive most gains.",
+            "No surplus maths, no products; three solid meals and snacks."
+          ],
+          "mark": "Where it bends: teens."
+        },
+        {
+          "text": "Skip mass gainers and boosters. Legal performance products used by young athletes have high contamination rates and are linked to later steroid use.",
+          "cue": "🚫 no boosters",
+          "fact": {
+            "claim": "LaBotz et al. 2016: concerns with legal performance-enhancing substances (over-the-counter dietary supplements) in youth include high rates of product contamination and correlation with future anabolic steroid use.",
+            "src": "labotz2016"
+          },
+          "beats": [
+            "Skip mass gainers and boosters.",
+            "Legal performance products used by young athletes have high contamination rates and are linked to later steroid use."
+          ],
+          "mark": "Skip mass gainers and boosters."
+        },
+        {
+          "text": "Small appetite? Add a snack between meals and drink some of it: lassi, milk, a banana shake. If appetite stays low for weeks, see a doctor.",
+          "cue": "🥛 drink some",
+          "beats": [
+            "Small appetite? Add a snack between meals and drink some of it: lassi, milk, a banana shake.",
+            "If appetite stays low for weeks, see a doctor."
+          ],
+          "mark": "drink some of it"
+        },
+        {
+          "text": "If no size ever feels big enough, that's worth a conversation, not a bigger bulk. 'Big enough is a feeling' explains the signs.",
+          "cue": "🤍 big enough",
+          "beats": [
+            "If no size ever feels big enough, that's worth a conversation, not a bigger bulk.",
+            "'Big enough is a feeling' explains the signs."
+          ],
+          "mark": "not a bigger bulk"
+        },
+        {
+          "text": "ED check: eating past fullness until it hurts, or panic when you miss a meal, is a red flag. Call ANAD, 1-888-375-7767.",
+          "cue": "🤍 recovery-first",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline at 1-888-375-7767.",
+            "src": "anad"
+          },
+          "beats": [
+            "ED check: eating past fullness until it hurts, or panic when you miss a meal, is a red flag.",
+            "Call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Bulk check",
+    "items": [
+      {
+        "q": "What size of surplus does the lifters' review recommend?",
+        "options": ["As much as you can eat", "A modest surplus, slow gain", "No surplus at all"],
+        "answer": 1,
+        "why": "A modest surplus with slow weekly gain adds muscle without unnecessary fat; advanced lifters go even slower.",
+        "src": "iraki2019"
+      },
+      {
+        "q": "Past about 1.6 g of protein per kg a day, what happens to lean-mass gains?",
+        "options": ["They keep climbing", "They level off", "They double"],
+        "answer": 1,
+        "why": "In 49 trials, intakes above about 1.6 g/kg/day gave no further fat-free mass.",
+        "src": "morton2018"
+      },
+      {
+        "q": "A teammate offers you a 'legal' mass booster. The concern?",
+        "options": ["None, it's legal", "High contamination rates and links to later steroid use", "It's too expensive"],
+        "answer": 1,
+        "why": "The AAP flags contamination and a correlation with future steroid use for legal performance products in youth.",
+        "src": "labotz2016"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your real-food bulk card",
+    "checklist": [
+      "Lift on a plan two to four times a week",
+      "Add one extra roti or katori of rice to two meals a day",
+      "A spoon of ghee on dal, peanuts in poha",
+      "Two real snacks a day: chikki, banana and milk, chana-peanut mix",
+      "Protein at every meal: dal, paneer, dahi, eggs, chana",
+      "Track lifts and how clothes fit, not the scale",
+      "No mass gainers or boosters"
+    ],
+    "shop": ["Atta", "Rice", "Ghee", "Peanuts", "Jaggery", "Bananas", "Milk", "Dahi", "Paneer", "Eggs", "Oats", "Dates", "Almonds"],
+    "prompt": "Be my practical older sister who reads the research. I lift and want to gain muscle size without living on junk food or shakes.\nGround rules: whole foods only, no supplements, mass gainers, powders or boosters, no calorie counting, no scale tracking, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me add a little to the meals I already eat (extra roti, rice, ghee, peanuts, milk), plan two real snacks a day, and keep protein at every meal from dal, paneer, dahi, eggs and chana.\nIf I mention never feeling big enough, steroids, eating until it hurts, or panic around missed meals, point me to a doctor and the ANAD helpline.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If appetite stays low for weeks, you lose weight without trying, or eating feels out of control, see your doctor. If no size ever feels like enough, or you're tempted by steroids or boosters, call ANAD's free helpline (1-888-375-7767) or talk to your doctor.",
+  "related": ["gym-myths-checked", "never-big-enough", "gain-weight-the-right-way", "back-on-track"],
+  "refs": {
+    "currier2023": {
+      "title": "Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis",
+      "url": "https://doi.org/10.1136/bjsports-2023-106807"
+    },
+    "iraki2019": {
+      "title": "Nutrition Recommendations for Bodybuilders in the Off-Season: A Narrative Review",
+      "url": "https://doi.org/10.3390/sports7070154"
+    },
+    "fdcPeanuts": {
+      "title": "Peanuts, all types, raw (USDA FoodData Central, SR Legacy 172430)",
+      "url": "https://fdc.nal.usda.gov/food-details/172430/nutrients"
+    },
+    "morton2018": {
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608"
+    },
+    "hebbarsBalls": {
+      "title": "Energy balls / protein ladoo recipe video (Hebbars Kitchen, YouTube)",
+      "url": "https://www.youtube.com/watch?v=TfKHXc5-kqs"
+    },
+    "labotz2016": {
+      "title": "Use of Performance-Enhancing Substances (AAP clinical report)",
+      "url": "https://doi.org/10.1542/peds.2016-1300"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline (ANAD)",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

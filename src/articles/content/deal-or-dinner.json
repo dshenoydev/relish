@@ -1,0 +1,326 @@
+{
+  "slug": "deal-or-dinner",
+  "title": "Is the deal worth dinner?",
+  "dek": "Free delivery, 30% off, a member price. What the deal really costs, what it's built to sell, and our double-value gut check.",
+  "skim": [
+    "Delivery stacks app markups and fees on prices already rising faster than groceries.",
+    "Subscriptions are built to make you order more often. Watch the pattern.",
+    "Ask: would I pay full price, and does this deal make me order more?"
+  ],
+  "hand": {
+    "word": "सौदा",
+    "latin": "sauda",
+    "gloss": "a deal"
+  },
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any night the app says you saved",
+  "personas": ["P-Y1"],
+  "intents": [
+    "is uber one actually saving me money",
+    "is dashpass worth it",
+    "is doordash worth it",
+    "uber one worth it",
+    "free delivery is it really free",
+    "delivery fees are too much",
+    "food delivery too expensive",
+    "is this deal worth it",
+    "fast food deals worth it",
+    "bogo fast food",
+    "combo meal deal",
+    "value menu every day",
+    "takeout every night",
+    "delivery app addiction",
+    "har roz order karta hoon",
+    "khana mangwana band karna hai",
+    "swiggy zomato habit",
+    "how much does takeout cost me"
+  ],
+  "tags": ["delivery-apps", "deals", "takeout", "money", "cooking", "habits"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-desi-menu",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The real price",
+      "steps": [
+        {
+          "text": "Free delivery. 30% off. A little banner that says you saved. It's 7:40 pm, you're tired, the app is open. Let's check the math together.",
+          "cue": "📱 7:40 pm",
+          "beats": [
+            "Free delivery. 30% off. A little banner that says you saved.",
+            "It's 7:40 pm, you're tired, the app is open.",
+            "Let's check the math together."
+          ],
+          "mark": "Let's check the math together."
+        },
+        {
+          "text": "Start with the menu. US restaurant prices rose 3.5% in the year to September 2026; groceries rose 1.8%. The gap keeps opening.",
+          "cue": "📈 prices",
+          "fact": {
+            "claim": "USDA ERS Food Price Outlook (updated 2026-10-23): food-away-from-home prices were 3.5% higher in September 2026 than a year earlier; food-at-home prices 1.8% higher. 2006–2025 averages: 3.5% vs 2.6% a year.",
+            "src": "ers2026"
+          },
+          "beats": [
+            "Start with the menu.",
+            "US restaurant prices rose 3.5% in the year to September 2026; groceries rose 1.8%.",
+            "The gap keeps opening."
+          ],
+          "mark": "The gap keeps opening."
+        },
+        {
+          "text": "Then delivery stacks on top. A LendingTree analysis found delivery cost about 80% more than picking up the same meal, roughly $9 extra an order.",
+          "cue": "🛵 +80%",
+          "fact": {
+            "claim": "A LendingTree analysis (5 chains, 10 largest US cities, reported by Consumer Reports/KJRH 2025) found ordering delivery cost 79.5% more than picking up the same meal, about $9.30 more per order. Industry analysis.",
+            "src": "lendingtree"
+          },
+          "beats": [
+            "Then delivery stacks on top.",
+            "A LendingTree analysis found delivery cost about 80% more than picking up the same meal, roughly $9 extra an order."
+          ],
+          "mark": "delivery stacks on top"
+        },
+        {
+          "text": "Grocery apps do it too. Australia's consumer group CHOICE found baskets cost 7–13% more in the app, and 20–39% more once fees landed.",
+          "cue": "🛒 two layers",
+          "fact": {
+            "claim": "CHOICE (Sept–Oct 2025): a 13-item basket cost 7–13% more on DoorDash, Uber Eats and Milkrun than in store before fees, and 20–39% more after delivery fees. Consumer-group basket test.",
+            "src": "choice2025"
+          },
+          "beats": [
+            "Grocery apps do it too.",
+            "Australia's consumer group CHOICE found baskets cost 7–13% more in the app, and 20–39% more once fees landed."
+          ],
+          "mark": "Grocery apps do it too."
+        },
+        {
+          "text": "And the US hidden-fee rule won't catch it. The FTC's final junk-fee rule covers live-event tickets and short-term stays, not food delivery.",
+          "cue": "🧾 not covered",
+          "fact": {
+            "claim": "DLA Piper summary: the FTC's final junk-fees rule (December 2024) applies only to live-event tickets and short-term lodging; the 2023 proposal had been economy-wide.",
+            "src": "ftcJunk"
+          },
+          "beats": [
+            "And the US hidden-fee rule won't catch it.",
+            "The FTC's final junk-fee rule covers live-event tickets and short-term stays, not food delivery."
+          ],
+          "mark": "not food delivery"
+        }
+      ]
+    },
+    {
+      "title": "What the deal is really selling",
+      "steps": [
+        {
+          "text": "DoorDash's own operating chief said members in its DashPass pilot raised how often they ordered by 50 percent. That's the company's claim, not a study.",
+          "cue": "🔁 more often",
+          "fact": {
+            "claim": "Adweek: DoorDash COO Christopher Payne said that after the California and Texas pilot, the typical DashPass member increased order frequency by 50 percent. Company claim.",
+            "src": "dashpass"
+          },
+          "beats": [
+            "DoorDash's own operating chief said members in its DashPass pilot raised how often they ordered by 50 percent.",
+            "That's the company's claim, not a study."
+          ],
+          "mark": "raised how often they ordered"
+        },
+        {
+          "text": "Uber's CEO said Uber One members made up 32% of its delivery bookings in 2022. The membership isn't a discount. It's a habit with a monthly fee.",
+          "cue": "💳 a habit",
+          "fact": {
+            "claim": "PYMNTS: on the Q2 2022 earnings call, Uber's CEO said Uber One members accounted for 32% of delivery gross bookings. Earnings-call quote.",
+            "src": "uberone"
+          },
+          "beats": [
+            "Uber's CEO said Uber One members made up 32% of its delivery bookings in 2022.",
+            "The membership isn't a discount.",
+            "It's a habit with a monthly fee."
+          ],
+          "mark": "a habit with a monthly fee"
+        },
+        {
+          "text": "No shame here. On a given day, 36.6% of US adults eat fast food, and the share rises with income. It's not a 'bad choices' story.",
+          "cue": "🍔 everyone",
+          "fact": {
+            "claim": "CDC NCHS Data Brief 322: 36.6% of US adults ate fast food on a given day in 2013–2016; 31.7% of lower-income, 36.4% of middle-income and 42.0% of higher-income adults.",
+            "src": "cdcFastFood"
+          },
+          "beats": [
+            "No shame here.",
+            "On a given day, 36.6% of US adults eat fast food, and the share rises with income.",
+            "It's not a 'bad choices' story."
+          ],
+          "mark": "No shame here."
+        },
+        {
+          "text": "What matters is how often. Adults in homes that cooked dinner 6–7 nights a week averaged 1.6 fast-food meals weekly, versus 3.4 in homes that rarely cooked.",
+          "cue": "🍳 how often",
+          "fact": {
+            "claim": "Wolfson & Bleich 2015 (NHANES 2007–2010, 9,569 adults, cross-sectional): households cooking dinner 6–7 times a week averaged about 1.6 fast-food meals a week vs 3.4 in households cooking 0–1 times, with less sugar and fat.",
+            "src": "wolfson2015"
+          },
+          "beats": [
+            "What matters is how often.",
+            "Adults in homes that cooked dinner 6–7 nights a week averaged 1.6 fast-food meals weekly, versus 3.4 in homes that rarely cooked."
+          ],
+          "mark": "What matters is how often."
+        },
+        {
+          "text": "In a study of 200 workers, eating fast food more often went with a poorer diet. One meal isn't the story. The pattern is.",
+          "cue": "🧩 the pattern",
+          "fact": {
+            "claim": "Barnes et al. 2016 (200 working adults): more frequent fast food was linked cross-sectionally with higher energy intake and lower diet quality; small 6-month changes were not significantly tied to overall diet quality.",
+            "src": "barnes2016"
+          },
+          "beats": [
+            "In a study of 200 workers, eating fast food more often went with a poorer diet.",
+            "One meal isn't the story. The pattern is."
+          ],
+          "mark": "One meal isn't the story."
+        }
+      ]
+    },
+    {
+      "title": "Our double-value rule",
+      "steps": [
+        {
+          "text": "Our rule of thumb, not science: a deal should be worth twice what it costs you, in money and in the dinner you'd have cooked.",
+          "cue": "✌️ worth twice",
+          "beats": [
+            "Our rule of thumb, not science:",
+            "a deal should be worth twice what it costs you, in money and in the dinner you'd have cooked."
+          ],
+          "mark": "Our rule of thumb, not science"
+        },
+        {
+          "text": "Two questions before you tap. Would I order this at full price? Does this deal make me order more often than I planned?",
+          "cue": "❓ two questions",
+          "beats": [
+            "Two questions before you tap.",
+            "Would I order this at full price?",
+            "Does this deal make me order more often than I planned?"
+          ],
+          "mark": "Two questions before you tap."
+        },
+        {
+          "text": "Passes: half-price biryani with friends on Friday, a night you'd have gone out anyway. Fails: free delivery that turns one order a week into four.",
+          "cue": "✅ pass / ❌ fail",
+          "beats": [
+            "Passes: half-price biryani with friends on Friday, a night you'd have gone out anyway.",
+            "Fails: free delivery that turns one order a week into four."
+          ],
+          "mark": "turns one order a week into four"
+        },
+        {
+          "text": "Who it bends for: a sick day, a new-baby week, a double shift, a broken stove. Then ordering is the right call. Rules serve you.",
+          "cue": "🤒 bends",
+          "beats": [
+            "Who it bends for: a sick day, a new-baby week, a double shift, a broken stove.",
+            "Then ordering is the right call. Rules serve you."
+          ],
+          "mark": "Then ordering is the right call."
+        },
+        {
+          "text": "The pay-off is real. Seattle adults who cooked often spent less on food overall, $273 versus $330 a person a month, with better diet scores.",
+          "cue": "💰 pay-off",
+          "fact": {
+            "claim": "Tiwari et al. 2017 (437 King County adults, cross-sectional): high vs low home-cooking groups spent $273 vs $330 per person per month on food, with higher HEI-2010 scores and no significant rise in at-home spending.",
+            "src": "tiwari2017"
+          },
+          "beats": [
+            "The pay-off is real.",
+            "Seattle adults who cooked often spent less on food overall, $273 versus $330 a person a month, with better diet scores."
+          ],
+          "mark": "spent less on food overall"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Deal or dinner?",
+    "items": [
+      {
+        "q": "Free delivery all month. What is the membership mostly designed to change?",
+        "options": ["The price of each meal", "How often you order", "The size of your order"],
+        "answer": 1,
+        "why": "DoorDash itself said its pilot members ordered 50% more often. The real product is your frequency.",
+        "src": "dashpass"
+      },
+      {
+        "q": "Which is the bigger deal for your diet?",
+        "options": ["One burger on Friday", "Ordering most nights of the week", "Neither matters"],
+        "answer": 1,
+        "why": "The evidence is about how often you eat fast food, not single meals.",
+        "src": "barnes2016"
+      },
+      {
+        "q": "Is the double-value rule a proven finding?",
+        "options": ["Yes, from a big trial", "No, it's our rule of thumb", "Yes, the FTC set it"],
+        "answer": 1,
+        "why": "No study tests it. The price gaps (delivery about 80% over pickup) make it a sensible gut check.",
+        "src": "lendingtree"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your deal-or-dinner card",
+    "checklist": [
+      "Before tapping, ask: would I order this at full price?",
+      "Then ask: does this deal make me order more often than I planned?",
+      "Check your last month of orders: how many nights, not how much food",
+      "Pick up instead of delivery when it's on your way",
+      "Keep one 15-minute fallback dinner in the house for tired nights",
+      "Let the rule bend on sick days, double shifts and new-baby weeks",
+      "If a membership turned one order a week into four, pause it for a month"
+    ],
+    "prompt": "Be my practical, no-shame older sister. I order food from delivery apps a lot, partly because a membership makes delivery feel free.\nGround rules: whole foods, no supplements, no calorie counting, no guilt about any single meal, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me use a simple gut check: would I order this at full price, and does this deal make me order more often? Treat that as a rule of thumb, not science.\nHelp me spot which nights I order out of habit versus real need, and give me two easy home dinners for those habit nights.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If money for food is tight, the National Hunger Hotline (1-866-348-6479), Project Bread in Massachusetts (1-800-645-8333) or 211 can help. If ordering in has become the only way you get through low or anxious days for weeks, tell your doctor.",
+  "related": ["the-app-at-10pm", "delivery-math", "budget-desi-week", "taste-it-make-it"],
+  "refs": {
+    "ers2026": {
+      "title": "USDA ERS Food Price Outlook: Summary Findings",
+      "url": "https://www.ers.usda.gov/data-products/food-price-outlook/summary-findings"
+    },
+    "lendingtree": {
+      "title": "Restaurant food delivery apps can nearly double your meal costs, study finds (Consumer Reports via KJRH, on a LendingTree analysis)",
+      "url": "https://www.kjrh.com/money/consumer/consumer-reports/restaurant-food-delivery-apps-can-nearly-double-your-meal-costs-study-finds"
+    },
+    "choice2025": {
+      "title": "DoorDash, Milkrun and Uber Eats grocery delivery costs compared (CHOICE)",
+      "url": "https://www.choice.com.au/shopping/everyday-shopping/supermarkets/articles/doordash-milkrun-and-uber-eats-grocery-delivery-costs-compared"
+    },
+    "ftcJunk": {
+      "title": "FTC passes rule prohibiting junk fees (DLA Piper)",
+      "url": "https://www.dlapiper.com/en-am/insights/publications/2024/12/ftc-passes-rule-prohibiting-junk-fees"
+    },
+    "dashpass": {
+      "title": "DoorDash rolls out subscription service for food deliveries (Adweek)",
+      "url": "https://www.adweek.com/digital/doordash-rolls-out-subscription-service-for-food-deliveries/"
+    },
+    "uberone": {
+      "title": "1 in 3 Uber Eats orders come from paid subscribers (PYMNTS)",
+      "url": "https://www.pymnts.com/news/delivery/2022/1-in-3-uber-eats-orders-come-from-paid-subscribers/"
+    },
+    "cdcFastFood": {
+      "title": "Fast Food Consumption Among Adults in the United States, 2013–2016 (NCHS Data Brief 322)",
+      "url": "https://www.cdc.gov/nchs/products/databriefs/db322.htm"
+    },
+    "wolfson2015": {
+      "title": "Is cooking at home associated with better diet quality or weight-loss intention?",
+      "url": "https://www.cambridge.org/core/journals/public-health-nutrition/article/is-cooking-at-home-associated-with-better-diet-quality-or-weightloss-intention/B2C8C168FFA377DD2880A217DB6AF26F"
+    },
+    "barnes2016": {
+      "title": "Fast-food consumption, diet quality and body weight: cross-sectional and prospective associations in a community sample of working adults",
+      "url": "https://doi.org/10.1017/S1368980015001871"
+    },
+    "tiwari2017": {
+      "title": "Cooking at Home: A Strategy to Comply With U.S. Dietary Guidelines at No Extra Cost",
+      "url": "https://doi.org/10.1016/j.amepre.2017.01.017"
+    }
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "slug": "strong-at-65",
+  "title": "Strong at 65",
+  "dek": "Protein without a big plate, soft food that still nourishes, small-batch cooking, and when to call the doctor.",
+  "skim": [
+    "Spread protein through the day: curd at breakfast, dal at lunch, egg or paneer at tea.",
+    "Cook soft food in small batches and freeze single katoris.",
+    "Ask about a B12 test, and tell the doctor about red flags."
+  ],
+  "hand": {
+    "word": "दम",
+    "latin": "dam",
+    "gloss": "strength, stamina"
+  },
+  "kind": "life",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any time after 65",
+  "personas": [
+    "P-L11"
+  ],
+  "intents": [
+    "protein for older adults",
+    "how much protein after 65",
+    "soft foods for elderly indian",
+    "cooking for one senior",
+    "small appetite old age",
+    "losing muscle with age",
+    "b12 deficiency elderly",
+    "metformin and b12",
+    "food for dentures",
+    "exercise for seniors strength",
+    "loss of appetite elderly when to worry",
+    "food and medicine interactions"
+  ],
+  "tags": [
+    "older-adults",
+    "protein",
+    "soft-food",
+    "b12",
+    "strength",
+    "cooking-for-one"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "char-carrot",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Protein, spread out",
+      "steps": [
+        {
+          "text": "Small appetite, a weaker bite, cooking for one or two. And you still want to climb the temple steps without stopping halfway. Very reasonable.",
+          "cue": "🛕 the steps",
+          "beats": [
+            "Small appetite, a weaker bite, cooking for one or two.",
+            "And you still want to climb the temple steps without stopping halfway.",
+            "Very reasonable."
+          ],
+          "mark": "climb the temple steps"
+        },
+        {
+          "text": "Older adults need more protein than younger ones, says the PROT-AGE group, to keep muscle, recover from illness and stay independent.",
+          "cue": "💪 more, not less",
+          "fact": {
+            "claim": "PROT-AGE states that older adults need more dietary protein than younger adults to support health, recovery from illness and functionality.",
+            "src": "protage"
+          },
+          "beats": [
+            "Older adults need more protein than younger ones, says the PROT-AGE group,",
+            "to keep muscle, recover from illness and stay independent."
+          ],
+          "mark": "need more protein than younger ones"
+        },
+        {
+          "text": "With a long-term illness, most people need even more. The big exception is severe kidney disease, where protein may need limiting. Ask first.",
+          "cue": "🫘 kidneys first",
+          "fact": {
+            "claim": "PROT-AGE: most older adults with acute or chronic disease need more protein; those with severe kidney disease not on dialysis may need to limit it.",
+            "src": "protage"
+          },
+          "beats": [
+            "With a long-term illness, most people need even more.",
+            "The big exception is severe kidney disease, where protein may need limiting.",
+            "Ask first."
+          ],
+          "mark": "severe kidney disease"
+        },
+        {
+          "text": "A small appetite can't fit it all at dinner, so spread it: curd at breakfast, dal at lunch, egg or paneer at tea. Timing science isn't settled; this is practical.",
+          "cue": "⏰ spread it",
+          "fact": {
+            "claim": "PROT-AGE says protein timing may be relevant but evidence is not yet sufficient for specific recommendations.",
+            "src": "protage"
+          },
+          "beats": [
+            "A small appetite can't fit it all at dinner, so spread it:",
+            "curd at breakfast, dal at lunch, egg or paneer at tea.",
+            "Timing science isn't settled; this is practical."
+          ],
+          "mark": "so spread it"
+        },
+        {
+          "text": "Pair it with movement. PROT-AGE recommends both endurance and resistance exercise, at whatever level is safe for you. Chair stands count.",
+          "cue": "🪑 chair stands",
+          "fact": {
+            "claim": "PROT-AGE recommends both endurance- and resistance-type exercise at individualised levels that are safe and tolerated.",
+            "src": "protage"
+          },
+          "beats": [
+            "Pair it with movement.",
+            "PROT-AGE recommends both endurance and resistance exercise, at whatever level is safe for you.",
+            "Chair stands count."
+          ],
+          "mark": "Chair stands count."
+        }
+      ]
+    },
+    {
+      "title": "Soft, small and still good",
+      "steps": [
+        {
+          "text": "The Indian guidelines for older people call for well-cooked, soft food with less salt. Our kitchens were built for this: khichdi, dal, idli, upma, curd rice.",
+          "cue": "🍚 soft is home",
+          "fact": {
+            "claim": "ICMR-NIN's guidance for the elderly recommends well-cooked, soft food with less salt.",
+            "src": "icmrDgi"
+          },
+          "beats": [
+            "The Indian guidelines for older people call for well-cooked, soft food with less salt.",
+            "Our kitchens were built for this: khichdi, dal, idli, upma, curd rice."
+          ],
+          "mark": "well-cooked, soft food with less salt"
+        },
+        {
+          "text": "Soft protein, very little chewing: moong dal, paneer bhurji, scrambled egg, curd, besan cheela, mashed rajma, steamed fish.",
+          "cue": "🥚 easy to chew",
+          "beats": [
+            "Soft protein, very little chewing:",
+            "moong dal, paneer bhurji, scrambled egg, curd, besan cheela, mashed rajma, steamed fish."
+          ],
+          "mark": "Soft protein, very little chewing"
+        },
+        {
+          "text": "Small-batch trick: cook one pot of dal, keep two portions in the fridge, freeze the rest in single katoris. One session, several meals.",
+          "cue": "🧊 freeze katoris",
+          "beats": [
+            "Small-batch trick: cook one pot of dal, keep two portions in the fridge, freeze the rest in single katoris.",
+            "One session, several meals."
+          ],
+          "mark": "freeze the rest in single katoris"
+        },
+        {
+          "text": "The CDC counts people 65+ as higher risk for listeria. Heat deli meat until steaming, and skip unheated queso fresco-type cheese and raw milk.",
+          "cue": "🔥 heat it",
+          "fact": {
+            "claim": "CDC lists people 65 or older among groups at higher risk of listeria and advises avoiding unheated deli meat, unheated queso fresco-type cheese and raw milk.",
+            "src": "cdcListeria"
+          },
+          "beats": [
+            "The CDC counts people 65+ as higher risk for listeria.",
+            "Heat deli meat until steaming, and skip unheated queso fresco-type cheese and raw milk."
+          ],
+          "mark": "Heat deli meat until steaming"
+        }
+      ]
+    },
+    {
+      "title": "Signs worth a call",
+      "steps": [
+        {
+          "text": "Vitamin B12 runs low in 3–43% of older adults, especially with some stomach conditions. The diabetes medicine metformin can lower it too. Ask for a test.",
+          "cue": "🧪 test B12",
+          "fact": {
+            "claim": "NIH ODS: 3–43% of community-dwelling older adults have B12 deficiency, especially with atrophic gastritis, and metformin can reduce B12 levels.",
+            "src": "odsB12"
+          },
+          "beats": [
+            "Vitamin B12 runs low in 3–43% of older adults, especially with some stomach conditions.",
+            "The diabetes medicine metformin can lower it too.",
+            "Ask for a test."
+          ],
+          "mark": "Ask for a test."
+        },
+        {
+          "text": "In India, about half of older adults are at risk of malnutrition, a large review found. Meals that quietly shrink are worth noticing.",
+          "cue": "🍽️ notice it",
+          "fact": {
+            "claim": "A meta-analysis estimated 18.3% of older adults in India are malnourished and 48.2% are at risk of malnutrition.",
+            "src": "kushwaha2020"
+          },
+          "beats": [
+            "In India, about half of older adults are at risk of malnutrition, a large review found.",
+            "Meals that quietly shrink are worth noticing."
+          ],
+          "mark": "Meals that quietly shrink"
+        },
+        {
+          "text": "Red flags for the doctor: eating less week after week, clothes loosening without trying, falls, or coughing and choking while eating.",
+          "cue": "🚩 red flags",
+          "beats": [
+            "Red flags for the doctor:",
+            "eating less week after week, clothes loosening without trying, falls, or coughing and choking while eating."
+          ],
+          "mark": "Red flags for the doctor"
+        },
+        {
+          "text": "Medicines and food can clash. Grapefruit, for one, interacts with some drugs. Ask your pharmacist about each medicine you take.",
+          "cue": "💊 ask the pharmacist",
+          "fact": {
+            "claim": "The FDA says grapefruit juice interacts with some medicines and advises asking your doctor or pharmacist.",
+            "src": "fdaGrapefruit"
+          },
+          "beats": [
+            "Medicines and food can clash.",
+            "Grapefruit, for one, interacts with some drugs.",
+            "Ask your pharmacist about each medicine you take."
+          ],
+          "mark": "Ask your pharmacist"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Strength check",
+    "items": [
+      {
+        "q": "What does PROT-AGE say about protein after 65?",
+        "options": [
+          "You need less",
+          "You need more than younger adults",
+          "It doesn't matter"
+        ],
+        "answer": 1,
+        "why": "Older adults need more protein to keep muscle, recover and stay independent, unless severe kidney disease says otherwise.",
+        "src": "protage"
+      },
+      {
+        "q": "Who's at higher risk from listeria?",
+        "options": [
+          "Only children",
+          "Adults 65 and older, among others",
+          "Nobody who cooks at home"
+        ],
+        "answer": 1,
+        "why": "CDC lists people 65 or older as a higher-risk group.",
+        "src": "cdcListeria"
+      },
+      {
+        "q": "On metformin and feeling tingly and tired?",
+        "options": [
+          "Ignore it",
+          "Ask your doctor about a B12 test",
+          "Eat more sweets"
+        ],
+        "answer": 1,
+        "why": "Metformin can lower B12, and deficiency is common in older adults.",
+        "src": "odsB12"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your strong-at-65 card",
+    "checklist": [
+      "Add a protein food to breakfast and to tea time this week",
+      "Cook one pot of dal and freeze single portions",
+      "Choose soft proteins: moong dal, paneer, eggs, curd, besan cheela",
+      "Do something for strength twice this week: chair stands, wall press-ups, stairs",
+      "Ask your doctor about a B12 test, especially if you take metformin or are vegetarian",
+      "Take your medicine list to the pharmacist and ask about food",
+      "Tell your doctor if appetite drops, you fall, or eating makes you cough"
+    ],
+    "shop": [
+      "Moong dal",
+      "Masoor dal",
+      "Paneer",
+      "Curd",
+      "Eggs",
+      "Besan",
+      "Rava",
+      "Poha",
+      "Milk",
+      "Bananas",
+      "Spinach",
+      "Rice"
+    ],
+    "calendar": [
+      {
+        "title": "Tea-time protein",
+        "time": "16:00",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 14,
+        "note": "Curd, an egg, paneer or a besan cheela with your chai. Small appetite, spread it out."
+      }
+    ],
+    "prompt": "You are a kind, practical food and strength coach for an older adult.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, soft textures where chewing is hard, less salt, and tell me when something needs a doctor or pharmacist.\nI have a small appetite and cook for one or two people.\nHelp me spread protein across breakfast, lunch, tea time and dinner with soft foods like dal, paneer, eggs and curd.\nGive me small-batch cooking ideas that freeze well, and simple strength exercises I can do at home safely.\nIf I mention kidney disease, appetite loss, falls, or coughing while eating, tell me to see my doctor first.\nAsk me three questions first, then give me a plan for this week. Please use short sentences."
+  },
+  "careLine": "See your doctor for eating less without meaning to, losing weight without trying, falls, or coughing or choking while eating (ask about a swallowing assessment). Kidney disease changes protein advice, so ask before eating more, and take every medicine-and-food question to your pharmacist.",
+  "related": [
+    "feeding-a-parent",
+    "menopause-bones",
+    "snowed-in-pantry",
+    "flu-season-kitchen"
+  ],
+  "refs": {
+    "protage": {
+      "title": "Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23867520/"
+    },
+    "icmrDgi": {
+      "title": "Dietary Guidelines for Indians 2024",
+      "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+    },
+    "cdcListeria": {
+      "title": "Preventing Listeria Infection",
+      "url": "https://www.cdc.gov/listeria/prevention/index.html"
+    },
+    "odsB12": {
+      "title": "Vitamin B12 — Fact Sheet for Health Professionals",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+    },
+    "kushwaha2020": {
+      "title": "Estimates of malnutrition and risk of malnutrition among the elderly (≥60 years) in India: a systematic review and meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32805453/"
+    },
+    "fdaGrapefruit": {
+      "title": "Grapefruit Juice and Some Drugs Don't Mix",
+      "url": "https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix"
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "slug": "night-shift-plate",
+  "title": "Night shift, fed right",
+  "dek": "What the lab evidence says about eating on nights, what it doesn't, and a plan worth trying.",
+  "skim": [
+    "Eat your main meal before the shift, while it's still day.",
+    "On shift, keep food light and packed; skip the vending machine.",
+    "Stop coffee early in the night; home to a small breakfast and sleep."
+  ],
+  "hand": {
+    "word": "रात",
+    "latin": "raat",
+    "gloss": "night"
+  },
+  "kind": "work",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any night shift or pager week",
+  "personas": [
+    "P-W5"
+  ],
+  "intents": [
+    "what to eat on night shift",
+    "night shift meals",
+    "nurse night shift food",
+    "on call week eating",
+    "pager week meal plan",
+    "stop the 4am vending machine run",
+    "should i eat at 3am",
+    "how to sleep after a night shift",
+    "coffee on night shift",
+    "resident overnight call food",
+    "shift work and mood"
+  ],
+  "tags": [
+    "work",
+    "shift-work",
+    "timing",
+    "sleep",
+    "caffeine"
+  ],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "a-night-shift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "What we know (lab evidence)",
+      "steps": [
+        {
+          "text": "It's 3:40 am. The vending machine hums. Six kinds of chips, one sad granola bar. You deserve better, and so does your 7 am self.",
+          "cue": "🌙 3:40 am",
+          "beats": [
+            "It's 3:40 am. The vending machine hums. Six kinds of chips, one sad granola bar.",
+            "You deserve better, and so does your 7 am self."
+          ],
+          "mark": "You deserve better"
+        },
+        {
+          "text": "Lab evidence badge: most of this comes from one small, tightly controlled trial of simulated night work. Twenty people. Not a real ward.",
+          "cue": "🧪 lab evidence",
+          "fact": {
+            "claim": "The findings come from secondary analyses of a randomised trial of simulated night work with 20 participants.",
+            "src": "chellappa2025"
+          },
+          "beats": [
+            "Lab evidence badge: most of this comes from one small, tightly controlled trial of simulated night work.",
+            "Twenty people. Not a real ward."
+          ],
+          "mark": "one small, tightly controlled trial"
+        },
+        {
+          "text": "In that 14-day trial, eating day and night raised depression-like mood by 26%. Eating only in daytime prevented it.",
+          "cue": "🌞 daytime eating",
+          "fact": {
+            "claim": "In a 14-day simulated night-work trial, eating during day and night increased depression-like mood by 26% and anxiety-like mood by 16%; daytime-only eating prevented this.",
+            "src": "qian2022"
+          },
+          "beats": [
+            "In that 14-day trial, eating day and night raised depression-like mood by 26%.",
+            "Eating only in daytime prevented it."
+          ],
+          "mark": "Eating only in daytime prevented it."
+        },
+        {
+          "text": "Same trial: daytime-only eating also blunted the bad changes in cardiovascular-risk markers. Promising. Still a lab.",
+          "cue": "❤️ heart markers",
+          "fact": {
+            "claim": "Daytime eating during simulated night work mitigated adverse changes in cardiovascular risk factors.",
+            "src": "chellappa2025"
+          },
+          "beats": [
+            "Same trial: daytime-only eating also blunted the bad changes in cardiovascular-risk markers.",
+            "Promising. Still a lab."
+          ],
+          "mark": "Promising. Still a lab."
+        },
+        {
+          "text": "Real-world reviews say the evidence is still insufficient to write shift-worker diet guidelines. So treat this as an experiment, not law.",
+          "cue": "🤔 not law yet",
+          "fact": {
+            "claim": "A systematic review found the evidence insufficient to formulate evidence-based dietary guidelines for shift workers.",
+            "src": "booker2026"
+          },
+          "beats": [
+            "Real-world reviews say the evidence is still insufficient to write shift-worker diet guidelines.",
+            "So treat this as an experiment, not law."
+          ],
+          "mark": "an experiment, not law"
+        }
+      ]
+    },
+    {
+      "title": "A plan worth trying",
+      "steps": [
+        {
+          "text": "Main meal before your shift, while it's still day-ish: dal, rice or roti, a sabzi, curd. Real food before the pager starts.",
+          "cue": "🍛 eat before",
+          "beats": [
+            "Main meal before your shift, while it's still day-ish: dal, rice or roti, a sabzi, curd.",
+            "Real food before the pager starts."
+          ],
+          "mark": "Main meal before your shift"
+        },
+        {
+          "text": "On shift, keep it light and small: a banana, roasted chana, a cup of curd or buttermilk. Water within reach.",
+          "cue": "🍌 light on shift",
+          "beats": [
+            "On shift, keep it light and small: a banana, roasted chana, a cup of curd or buttermilk.",
+            "Water within reach."
+          ],
+          "mark": "keep it light and small"
+        },
+        {
+          "text": "Pack it. Vending is not on your side: only about a third of US workers with machines said healthy items were available.",
+          "cue": "🎒 pack it",
+          "fact": {
+            "claim": "Only about 35% of people with vending machines at work said healthy items were available.",
+            "src": "onufrak2018"
+          },
+          "beats": [
+            "Pack it.",
+            "Vending is not on your side: only about a third of US workers with machines said healthy items were available."
+          ],
+          "mark": "Pack it."
+        },
+        {
+          "text": "Your bedtime is after the shift. Caffeine even six hours before bed disrupted sleep in a trial, so stop coffee early in the night.",
+          "cue": "☕ stop early",
+          "fact": {
+            "claim": "Caffeine taken 0, 3 or 6 h before bed each disrupted sleep compared with placebo.",
+            "src": "drake2013"
+          },
+          "beats": [
+            "Your bedtime is after the shift.",
+            "Caffeine even six hours before bed disrupted sleep in a trial, so stop coffee early in the night."
+          ],
+          "mark": "stop coffee early in the night"
+        },
+        {
+          "text": "Home: a small breakfast, blackout curtains, sleep. Make the big family meal the one before your next shift. Bas.",
+          "cue": "😴 then sleep",
+          "beats": [
+            "Home: a small breakfast, blackout curtains, sleep.",
+            "Make the big family meal the one before your next shift. Bas."
+          ],
+          "mark": "a small breakfast, blackout curtains, sleep"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Night-shift check",
+    "items": [
+      {
+        "q": "Where does the 'eat mainly in daytime' idea come from?",
+        "options": [
+          "A small lab trial of simulated night work",
+          "Large studies of real hospital staff",
+          "Official shift-worker guidelines"
+        ],
+        "answer": 0,
+        "why": "It comes from a 20-person simulated night-work trial; field evidence is still thin.",
+        "src": "chellappa2025"
+      },
+      {
+        "q": "Do official, evidence-based diet guidelines for shift workers exist yet?",
+        "options": [
+          "Yes, for nurses",
+          "No, reviews say evidence is insufficient",
+          "Only for night eating windows"
+        ],
+        "answer": 1,
+        "why": "A 2026 systematic review called the evidence insufficient to write guidelines.",
+        "src": "booker2026"
+      },
+      {
+        "q": "Did time-restricted eating windows clearly improve shift workers' glucose?",
+        "options": [
+          "Yes, a lot",
+          "No, effects were non-significant and certainty very low",
+          "Only in nurses"
+        ],
+        "answer": 1,
+        "why": "A 2025 meta-analysis found non-significant glucose effects, with very low certainty.",
+        "src": "koh2025"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your night-shift card",
+    "checklist": [
+      "Eat your main meal before the shift starts.",
+      "Pack two light on-shift snacks: fruit, roasted chana, curd or buttermilk.",
+      "Fill a water bottle before you clock in.",
+      "Set a last-coffee reminder about 9 hours before you expect to sleep.",
+      "After the shift, have a small breakfast, then sleep somewhere dark.",
+      "Treat daytime-only eating as an experiment for two weeks; notice your mood and sleep."
+    ],
+    "shop": [
+      "Bananas",
+      "Apples",
+      "Roasted chana",
+      "Peanuts",
+      "Curd",
+      "Buttermilk",
+      "Masoor dal",
+      "Rice",
+      "Frozen mixed vegetables",
+      "Eggs"
+    ],
+    "calendar": [
+      {
+        "title": "Main meal before shift",
+        "time": "17:30",
+        "minutes": 30,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Adjust to your shift start. Main meal while it is still day-ish."
+      },
+      {
+        "title": "Last coffee on shift",
+        "time": "00:00",
+        "minutes": 5,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Set this about 9 hours before you plan to sleep after the shift."
+      }
+    ],
+    "prompt": "You are my food coach for night shifts and on-call weeks.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor or occupational health.\nI work nights and often end up eating from vending machines in the early hours.\nI want to try eating my main meals in daytime and keeping night food light, and I know the evidence for this is mostly from lab studies.\nHelp me plan pre-shift meals, packable on-shift snacks, and when to stop caffeine before I sleep.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Can't sleep after shifts, nodding off on the drive home, managing diabetes around shifts, or pregnant: talk to your doctor or occupational health before changing your eating pattern.",
+  "related": [
+    "meeting-day-plate",
+    "road-warrior",
+    "team-food"
+  ],
+  "refs": {
+    "qian2022": {
+      "title": "Daytime eating prevents mood vulnerability in night work",
+      "url": "https://doi.org/10.1073/pnas.2206348119"
+    },
+    "chellappa2025": {
+      "title": "Daytime eating during simulated night work mitigates changes in cardiovascular risk factors",
+      "url": "https://doi.org/10.1038/s41467-025-57846-y"
+    },
+    "booker2026": {
+      "title": "A systematic review of nutrition interventions for shift workers, with subgroup analysis of first responder populations",
+      "url": "https://doi.org/10.1111/jhn.70340"
+    },
+    "koh2025": {
+      "title": "Effectiveness of time-restricted eating on shift workers' glucose metabolism: a systematic review and meta-analysis",
+      "url": "https://doi.org/10.3390/nu17101689"
+    },
+    "onufrak2018": {
+      "title": "Worksite food and physical activity environments and wellness supports reported by employed adults in the United States, 2013",
+      "url": "https://doi.org/10.1177/0890117116664709"
+    },
+    "drake2013": {
+      "title": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed",
+      "url": "https://doi.org/10.5664/jcsm.3170"
+    }
+  }
+}

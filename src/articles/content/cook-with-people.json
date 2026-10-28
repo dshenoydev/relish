@@ -1,0 +1,255 @@
+{
+  "slug": "cook-with-people",
+  "title": "Cook on the phone with Mom",
+  "dek": "Homesick and cooking alone? Prop up the phone, call home while the cooker whistles, and learn one family dish at a time.",
+  "skim": [
+    "Call family while you cook and learn one dish per call.",
+    "Ask them to show the 'andaaz' and turn it into real measures.",
+    "Make it a standing weekly call-and-cook, with family or a friend."
+  ],
+  "hand": {
+    "word": "साथ",
+    "latin": "saath",
+    "gloss": "together"
+  },
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any evening the kitchen feels too quiet",
+  "personas": ["P-Y5"],
+  "intents": [
+    "learn my mom's recipes",
+    "maa ki recipe",
+    "mom's dal recipe",
+    "cook on video call",
+    "cook with friends",
+    "cooking alone lonely",
+    "homesick food",
+    "miss home food",
+    "ghar ka khana yaad aata hai",
+    "how to learn family recipes",
+    "write down grandma's recipes",
+    "nani ki recipe",
+    "cook along with a friend online",
+    "make cooking fun",
+    "eating alone every night"
+  ],
+  "tags": ["cooking", "social", "family", "homesick", "living-alone", "habits"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-move-in",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Why company helps",
+      "steps": [
+        {
+          "text": "Sunday, 9 am in Boston, evening at home. You miss Mom's dal so much it's embarrassing. Here's the fix: call her, and cook it together.",
+          "cue": "📞 Sunday call",
+          "beats": [
+            "Sunday, 9 am in Boston, evening at home.",
+            "You miss Mom's dal so much it's embarrassing.",
+            "Here's the fix: call her, and cook it together."
+          ],
+          "mark": "call her, and cook it together"
+        },
+        {
+          "text": "A review of 11 cooking-programme studies found gains in socialising, self-esteem, quality of life and mood. The studies were weak, so call it promising, not proven.",
+          "cue": "💛 promising",
+          "fact": {
+            "claim": "Farmer, Touchton-Leonard & Ross 2018 systematic review (11 studies): cooking interventions showed positive influences on socialization, self-esteem, quality of life and affect; research quality was weak (non-randomised, unvalidated tools, small samples).",
+            "src": "farmer2018"
+          },
+          "beats": [
+            "A review of 11 cooking-programme studies found gains in socialising, self-esteem, quality of life and mood.",
+            "The studies were weak, so call it promising, not proven."
+          ],
+          "mark": "promising, not proven"
+        },
+        {
+          "text": "People cook more when they have time and close relationships, a review of 38 mostly snapshot studies found. Company and cooking travel together.",
+          "cue": "🤝 together",
+          "fact": {
+            "claim": "Mills et al. 2017 systematic review (38 studies, mostly cross-sectional): determinants of home cooking included time availability, employment and close relationships; health links need further confirmation.",
+            "src": "mills2017"
+          },
+          "beats": [
+            "People cook more when they have time and close relationships, a review of 38 mostly snapshot studies found.",
+            "Company and cooking travel together."
+          ],
+          "mark": "Company and cooking travel together."
+        }
+      ]
+    },
+    {
+      "title": "The call-and-cook",
+      "steps": [
+        {
+          "text": "Set up: phone on a stand, away from the flame and the sink. Rice in the cooker before you dial. One dish per call, not the whole thali.",
+          "cue": "📱 on a stand",
+          "beats": [
+            "Set up: phone on a stand, away from the flame and the sink.",
+            "Rice in the cooker before you dial.",
+            "One dish per call, not the whole thali."
+          ],
+          "mark": "One dish per call"
+        },
+        {
+          "text": "Mom says 'andaaz se'. Ask her to show you: hold up the spoon, show the colour of the onions, let you hear the tadka crackle.",
+          "cue": "👀 show me",
+          "beats": [
+            "Mom says 'andaaz se'.",
+            "Ask her to show you: hold up the spoon, show the colour of the onions, let you hear the tadka crackle."
+          ],
+          "mark": "Ask her to show you"
+        },
+        {
+          "text": "Translate as you go. Her 'a fistful' becomes your measuring cup; her 'till it smells right' becomes your timer. Write both down.",
+          "cue": "✍️ translate",
+          "beats": [
+            "Translate as you go.",
+            "Her 'a fistful' becomes your measuring cup; her 'till it smells right' becomes your timer.",
+            "Write both down."
+          ],
+          "mark": "Translate as you go."
+        },
+        {
+          "text": "The phone stays on while the cooker whistles. Count the whistles together. It's the closest thing to standing beside her.",
+          "cue": "🔔 whistles",
+          "beats": [
+            "The phone stays on while the cooker whistles.",
+            "Count the whistles together.",
+            "It's the closest thing to standing beside her."
+          ],
+          "mark": "Count the whistles together."
+        }
+      ]
+    },
+    {
+      "title": "Make it a standing date",
+      "steps": [
+        {
+          "text": "Same day, same time, every week. Habit researchers say a cue you meet regularly, inside a routine you already have, is what makes a new action stick.",
+          "cue": "🗓️ same time",
+          "fact": {
+            "claim": "Gardner, Lally & Wardle 2012: choose a consistent time and place within an existing daily routine; repetition in a stable context builds a habit; missing the occasional day is fine.",
+            "src": "gardner2012"
+          },
+          "beats": [
+            "Same day, same time, every week.",
+            "Habit researchers say a cue you meet regularly, inside a routine you already have, is what makes a new action stick."
+          ],
+          "mark": "Same day, same time, every week."
+        },
+        {
+          "text": "The call is the reward that gets you to the stove. That's like temptation bundling, which raised gym visits in one trial. Borrowed from exercise, not tested on cooking.",
+          "cue": "🎁 the reward",
+          "fact": {
+            "claim": "Milkman et al. 2014 field experiment: tying tempting audiobooks to the gym raised gym visits (51% in the full condition); effects faded over time. Exercise, not cooking.",
+            "src": "milkman2014"
+          },
+          "beats": [
+            "The call is the reward that gets you to the stove.",
+            "That's like temptation bundling, which raised gym visits in one trial.",
+            "Borrowed from exercise, not tested on cooking."
+          ],
+          "mark": "The call is the reward"
+        },
+        {
+          "text": "Who it bends for: if calls home are hard, or there's no one to call, cook along with a friend or roommate on video. Same recipe, same night. Company is the point.",
+          "cue": "👯 cook-along",
+          "beats": [
+            "Who it bends for: if calls home are hard, or there's no one to call, cook along with a friend or roommate on video.",
+            "Same recipe, same night. Company is the point."
+          ],
+          "mark": "Company is the point."
+        },
+        {
+          "text": "Keep a family recipe card: dish, who taught it, her measures, your measures, one memory. Ten cards in, you've got the cookbook nobody wrote down.",
+          "cue": "🗂️ recipe card",
+          "beats": [
+            "Keep a family recipe card: dish, who taught it, her measures, your measures, one memory.",
+            "Ten cards in, you've got the cookbook nobody wrote down."
+          ],
+          "mark": "the cookbook nobody wrote down"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Call-and-cook check",
+    "items": [
+      {
+        "q": "What did a review of cooking programmes find about mood and social life?",
+        "options": ["Proven big benefits", "Promising gains, from weak studies", "No effect at all"],
+        "answer": 1,
+        "why": "Eleven studies showed gains in socialising, self-esteem and mood, but quality was weak.",
+        "src": "farmer2018"
+      },
+      {
+        "q": "What makes a weekly call-and-cook most likely to stick?",
+        "options": ["Calling whenever you remember", "The same day and time, inside an existing routine", "A daily streak counter"],
+        "answer": 1,
+        "why": "A consistent cue within an existing routine is what builds a habit; an occasional miss is fine.",
+        "src": "gardner2012"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your call-and-cook card",
+    "checklist": [
+      "Pick one family dish to learn first",
+      "Phone on a stand, away from the flame and sink",
+      "Rice in the cooker before you dial",
+      "Ask them to show the andaaz, then write your own measures",
+      "Set a standing weekly call-and-cook time",
+      "No one to call? Cook along with a friend on video, same recipe",
+      "Start a family recipe card for every dish you learn"
+    ],
+    "shop": [
+      "Toor dal",
+      "Masoor dal",
+      "Rice",
+      "Onions",
+      "Tomatoes",
+      "Ginger",
+      "Garlic",
+      "Cumin seeds",
+      "Mustard seeds",
+      "Turmeric",
+      "Fresh coriander"
+    ],
+    "calendar": [
+      {
+        "title": "Call-and-cook",
+        "time": "10:00",
+        "minutes": 45,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "One family dish per call. Rice on before you dial."
+      }
+    ],
+    "prompt": "Be my warm older sister. I live away from family, I miss home food, and I want to learn family recipes by cooking with my mom (or a friend) over video calls.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, safe setup (phone away from flame and water), and tell me when something needs a doctor.\nHelp me plan a weekly call-and-cook: which dish to learn first, what to set up before the call, and questions to ask so 'andaaz se' turns into measures I can repeat.\nGive me a simple family recipe card template.\nAsk me three questions first, then give me a plan for this week's call."
+  },
+  "careLine": "If loneliness or homesickness has turned into low mood most days, poor sleep or not eating, tell your doctor or campus counselling. In crisis, call or text 988 (US) or Tele-MANAS 14416 (India).",
+  "related": ["new-city-new-kitchen", "first-time-cook", "taste-it-make-it", "habits-take-two-months"],
+  "refs": {
+    "farmer2018": {
+      "title": "Psychosocial Benefits of Cooking Interventions: A Systematic Review",
+      "url": "https://doi.org/10.1177/1090198117736352"
+    },
+    "mills2017": {
+      "title": "Health and social determinants and outcomes of home cooking: A systematic review of observational studies",
+      "url": "https://doi.org/10.1016/j.appet.2016.12.022"
+    },
+    "gardner2012": {
+      "title": "Making health habitual: the psychology of 'habit-formation' and general practice",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505409/"
+    },
+    "milkman2014": {
+      "title": "Holding the Hunger Games Hostage at the Gym: An Evaluation of Temptation Bundling",
+      "url": "https://doi.org/10.1287/mnsc.2013.1784"
+    }
+  }
+}

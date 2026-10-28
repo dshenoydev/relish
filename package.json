@@ -4,12 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/articles/build-catalog.mjs",
     "build": "vite build",
+    "check:articles": "node scripts/articles/check-articles.mjs",
     "preview": "vite preview",
-    "newsletter": "node scripts/newsletter/send.mjs"
+    "newsletter": "node scripts/newsletter/send.mjs",
+    "deploy:atlas": "node scripts/atlas/deploy-atlas.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",
+    "framer-motion": "^11.11.17",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.23.1",
@@ -19,6 +23,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
     "i18n-iso-countries": "^7.14.0",
+    "javascript-lp-solver": "^1.0.3",
     "vite": "^5.2.11"
   }
 }

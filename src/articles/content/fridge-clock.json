@@ -1,0 +1,373 @@
+{
+  "slug": "fridge-clock",
+  "title": "How long is the dal good?",
+  "dek": "The 2-hour rule, fridge days for every pot, rice's one-day rule, and why sniffing isn't testing.",
+  "skim": [
+    "Fridge cooked food within 2 hours, or 1 hour above 90°F.",
+    "Keep leftovers 3 to 4 days; eat rice within 24 hours, reheat once.",
+    "Reheat to 165°F, and when in doubt, throw it out."
+  ],
+  "hand": {
+    "word": "बासी",
+    "latin": "baasi",
+    "gloss": "yesterday's food"
+  },
+  "kind": "home",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Every week; extra care in summer heat and holiday leftovers",
+  "personas": [
+    "P-U02",
+    "P-U06"
+  ],
+  "intents": [
+    "how long can i keep dal in the fridge",
+    "dal kitne din chalti hai fridge mein",
+    "how many days is curry good for",
+    "is 5 day old chicken curry safe",
+    "i left the dal out all night",
+    "food left out overnight safe",
+    "does reheating kill bacteria",
+    "it smells fine is it ok",
+    "2 hour rule food",
+    "fridge temperature what should it be",
+    "can you reheat rice",
+    "rice left in cooker overnight",
+    "basi chawal kha sakte hain",
+    "fried rice syndrome",
+    "leftover biryani how long",
+    "bacha hua khana kitne din",
+    "when to throw out leftovers",
+    "leftover safty"
+  ],
+  "tags": [
+    "leftovers",
+    "food-safety",
+    "rice",
+    "fridge",
+    "reheating"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-blizzard-pantry",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The counter clock",
+      "steps": [
+        {
+          "text": "1 am. The dal has sat on the stove since dinner. You're asking the internet if it's fine. Sweetheart, the internet and I need to talk.",
+          "cue": "🕐 1 am, dal out",
+          "beats": [
+            "1 am.",
+            "The dal has sat on the stove since dinner. You're asking the internet if it's fine.",
+            "Sweetheart, the internet and I need to talk."
+          ],
+          "mark": "asking the internet if it's fine"
+        },
+        {
+          "text": "Cooked food gets 2 hours out of the fridge. Above 90°F (a July kitchen, a hot car) it gets 1 hour. Then fridge, or bye.",
+          "cue": "⏲️ 2 h, or 1",
+          "fact": {
+            "claim": "CDC: never leave perishable food out for more than 2 hours, or 1 hour if exposed to temperatures above 90°F.",
+            "src": "cdc-prevent"
+          },
+          "beats": [
+            "Cooked food gets 2 hours out of the fridge.",
+            "Above 90°F (a July kitchen, a hot car) it gets 1 hour.",
+            "Then fridge, or bye."
+          ],
+          "mark": "2 hours out of the fridge"
+        },
+        {
+          "text": "Bacteria multiply fast between 40°F and 140°F. Set the fridge at 40°F or below and the freezer at 0°F. A cheap fridge thermometer settles arguments.",
+          "cue": "🌡️ 40°F / 0°F",
+          "fact": {
+            "claim": "CDC: bacteria multiply rapidly in the Danger Zone between 40°F and 140°F; keep the refrigerator at 40°F or below and the freezer at 0°F or below.",
+            "src": "cdc-prevent"
+          },
+          "beats": [
+            "Bacteria multiply fast between 40°F and 140°F.",
+            "Set the fridge at 40°F or below and the freezer at 0°F.",
+            "A cheap fridge thermometer settles arguments."
+          ],
+          "mark": "A cheap fridge thermometer"
+        },
+        {
+          "text": "Hot food can go straight into the fridge. Split the big pot into shallow boxes so it cools fast. Waiting for it to 'cool down first' is the mistake.",
+          "cue": "📦 shallow, now",
+          "fact": {
+            "claim": "USDA FSIS: divide large amounts into shallow containers to cool rapidly; hot food can be placed directly in the refrigerator.",
+            "src": "fsis-leftovers"
+          },
+          "beats": [
+            "Hot food can go straight into the fridge.",
+            "Split the big pot into shallow boxes so it cools fast.",
+            "Waiting for it to 'cool down first' is the mistake."
+          ],
+          "mark": "straight into the fridge"
+        },
+        {
+          "text": "Don't jam the fridge full after a party. Cold air has to move around the boxes to keep them cold.",
+          "cue": "🌀 leave room",
+          "fact": {
+            "claim": "FDA: don't crowd the refrigerator or freezer so tightly that air can't circulate.",
+            "src": "fda-storing"
+          },
+          "beats": [
+            "Don't jam the fridge full after a party.",
+            "Cold air has to move around the boxes to keep them cold."
+          ],
+          "mark": "Don't jam the fridge full"
+        }
+      ]
+    },
+    {
+      "title": "The fridge clock",
+      "steps": [
+        {
+          "text": "Dal, sabzi, chole, chicken curry, keema: 3 to 4 days in the fridge. Five-day-old chicken curry? Hard pass, my love.",
+          "cue": "🗓️ 3–4 days",
+          "fact": {
+            "claim": "USDA FSIS: leftovers can be kept in the refrigerator for 3 to 4 days.",
+            "src": "fsis-leftovers"
+          },
+          "beats": [
+            "Dal, sabzi, chole, chicken curry, keema: 3 to 4 days in the fridge.",
+            "Five-day-old chicken curry? Hard pass, my love."
+          ],
+          "mark": "3 to 4 days in the fridge"
+        },
+        {
+          "text": "Rice is the exception. Its spores survive cooking. Cool it within about an hour, eat it within 24 hours, and reheat it only once. Biryani and pulao count.",
+          "cue": "🍚 rice: 1 day",
+          "fact": {
+            "claim": "Food Standards Scotland: uncooked rice can contain Bacillus cereus spores that survive cooking; chill cooked rice ideally within 1 hour, do not store longer than 24 hours before eating, never reheat more than once.",
+            "src": "fss-rice"
+          },
+          "beats": [
+            "Rice is the exception. Its spores survive cooking.",
+            "Cool it within about an hour, eat it within 24 hours, and reheat it only once.",
+            "Biryani and pulao count."
+          ],
+          "mark": "Rice is the exception."
+        },
+        {
+          "text": "Rice cooker on keep-warm all night? Rice held hot must stay above 60°C (140°F). If you can't be sure yours does, cool and fridge it instead.",
+          "cue": "🔌 keep-warm",
+          "fact": {
+            "claim": "HealthyWA: keep cooked rice hot (above 60°C) or cool it quickly and store it in a refrigerator below 5°C, in shallow containers less than 10 cm deep.",
+            "src": "healthywa-rice"
+          },
+          "beats": [
+            "Rice cooker on keep-warm all night?",
+            "Rice held hot must stay above 60°C (140°F).",
+            "If you can't be sure yours does, cool and fridge it instead."
+          ],
+          "mark": "cool and fridge it instead"
+        },
+        {
+          "text": "Freezer: frozen leftovers are safe indefinitely at 0°F but taste best within 3 to 4 months. Label the box with the date. Future-you can't read minds.",
+          "cue": "❄️ label it",
+          "fact": {
+            "claim": "USDA FSIS: leftovers can be frozen for 3 to 4 months; although safe indefinitely, they lose moisture and flavour when stored longer.",
+            "src": "fsis-leftovers"
+          },
+          "beats": [
+            "Freezer: frozen leftovers are safe indefinitely at 0°F but taste best within 3 to 4 months.",
+            "Label the box with the date.",
+            "Future-you can't read minds."
+          ],
+          "mark": "taste best within 3 to 4 months"
+        }
+      ]
+    },
+    {
+      "title": "Reheat, don't sniff",
+      "steps": [
+        {
+          "text": "Reheat leftovers to 165°F. Dal, sambar and gravies get a proper rolling boil. In the microwave, cover, stir and check more than one spot.",
+          "cue": "🔥 165°F",
+          "fact": {
+            "claim": "USDA FSIS: reheat leftovers to 165°F; bring sauces, soups and gravies to a rolling boil; in the microwave, cover and rotate and check the temperature in several places because microwaves have cold spots.",
+            "src": "fsis-leftovers"
+          },
+          "beats": [
+            "Reheat leftovers to 165°F.",
+            "Dal, sambar and gravies get a proper rolling boil.",
+            "In the microwave, cover, stir and check more than one spot."
+          ],
+          "mark": "Reheat leftovers to 165°F."
+        },
+        {
+          "text": "Rice left out overnight? Reheating won't save it. Heat doesn't kill the spores or the toxin they've already made. Into the bin, with love.",
+          "cue": "🚫 no do-overs",
+          "fact": {
+            "claim": "HealthyWA: reheating cooked rice does not kill the spores or any toxins that have already been produced.",
+            "src": "healthywa-rice"
+          },
+          "beats": [
+            "Rice left out overnight? Reheating won't save it.",
+            "Heat doesn't kill the spores or the toxin they've already made.",
+            "Into the bin, with love."
+          ],
+          "mark": "Reheating won't save it."
+        },
+        {
+          "text": "The sniff test is not a test. Food can make you sick even when it doesn't look, smell or taste spoiled. Your nose is lovely; it's just not a lab.",
+          "cue": "👃 not a test",
+          "fact": {
+            "claim": "FDA: food can make you sick even when it doesn't look, smell, or taste spoiled.",
+            "src": "fda-storing"
+          },
+          "beats": [
+            "The sniff test is not a test.",
+            "Food can make you sick even when it doesn't look, smell or taste spoiled.",
+            "Your nose is lovely; it's just not a lab."
+          ],
+          "mark": "The sniff test is not a test."
+        },
+        {
+          "text": "When in doubt, throw it out. Check the fridge every day or two, and toss anything questionable. Losing one box beats losing two days to the bathroom.",
+          "cue": "🗑️ in doubt, out",
+          "fact": {
+            "claim": "FDA: check leftovers daily for spoilage; if you're not sure or the food looks questionable, throw it out.",
+            "src": "fda-storing"
+          },
+          "beats": [
+            "When in doubt, throw it out.",
+            "Check the fridge every day or two, and toss anything questionable.",
+            "Losing one box beats losing two days to the bathroom."
+          ],
+          "mark": "When in doubt, throw it out."
+        },
+        {
+          "text": "Unsure about paneer, chutney or that opened jar? The free FoodKeeper app lists pantry, fridge and freezer times for almost every food.",
+          "cue": "📱 FoodKeeper",
+          "fact": {
+            "claim": "FDA: the FoodKeeper app, developed by USDA, Cornell University and the Food Marketing Institute, is a guide to how long virtually every food lasts in the pantry, refrigerator and freezer.",
+            "src": "fda-waste"
+          },
+          "beats": [
+            "Unsure about paneer, chutney or that opened jar?",
+            "The free FoodKeeper app lists pantry, fridge and freezer times for almost every food."
+          ],
+          "mark": "FoodKeeper app"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Keep it or toss it?",
+    "items": [
+      {
+        "claim": "Dal left on the stove overnight is fine if you boil it well.",
+        "verdict": false,
+        "why": "USDA says throw away perishable food left at room temperature more than 2 hours.",
+        "src": "fsis-leftovers"
+      },
+      {
+        "claim": "Sunday's chicken curry is still good on Wednesday.",
+        "verdict": true,
+        "why": "Leftovers keep 3 to 4 days in the fridge.",
+        "src": "fsis-leftovers"
+      },
+      {
+        "claim": "Two-day-old rice from the fridge is fine to reheat.",
+        "verdict": false,
+        "why": "Cooked rice should be eaten within 24 hours.",
+        "src": "fss-rice"
+      },
+      {
+        "claim": "If it smells fine, it's safe.",
+        "verdict": false,
+        "why": "Food can make you sick without looking, smelling or tasting spoiled.",
+        "src": "fda-storing"
+      },
+      {
+        "claim": "You must let hot food cool on the counter before it goes in the fridge.",
+        "verdict": false,
+        "why": "Hot food can go straight into the fridge, in shallow containers.",
+        "src": "fsis-leftovers"
+      },
+      {
+        "claim": "Frozen dal is still safe after six months.",
+        "verdict": "kind of",
+        "why": "Frozen food is safe indefinitely at 0°F, but quality drops after 3 to 4 months.",
+        "src": "fsis-leftovers"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your fridge clock card",
+    "checklist": [
+      "Put a thermometer in the fridge: 40°F or below; freezer 0°F",
+      "Fridge cooked food within 2 hours, 1 hour on a hot day",
+      "Split big pots into shallow boxes and fridge them hot",
+      "Write the date on every box",
+      "Eat dal, sabzi and curries within 3 to 4 days; freeze the rest",
+      "Eat cooked rice within 24 hours and reheat it only once",
+      "Reheat to steaming; bring dal and gravies to a rolling boil",
+      "When in doubt, throw it out"
+    ],
+    "calendar": [
+      {
+        "title": "Fridge sweep",
+        "time": "20:00",
+        "minutes": 5,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Anything cooked 3 to 4 days ago: eat it, freeze it or toss it. Rice older than a day goes."
+      }
+    ],
+    "prompt": "You are my food-safety coach for a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, follow USDA, CDC and FDA guidance, and tell me when something needs a doctor.\nI cook big pots of dal, sabzi, curry and rice and eat them over several days.\nHelp me build a simple fridge and freezer plan: which dishes keep 3 to 4 days, which to freeze, and how to handle rice (eaten within 24 hours, reheated once).\nIf I describe food that sat out too long, tell me plainly to throw it out; do not suggest reheating it to make it safe.\nIf I describe symptoms of food poisoning, tell me when to call a doctor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Vomiting that won't stop, blood in your stool, signs of dehydration or a high fever after eating leftovers: call your doctor today. Pregnant, over 65, feeding a baby or immunocompromised? Ask your doctor which leftovers are safe for you.",
+  "related": [
+    "dal-smells-off",
+    "sunday-pot",
+    "cookout-season",
+    "thanksgiving-plate",
+    "snowed-in-pantry"
+  ],
+  "refs": {
+    "cdc-prevent": {
+      "title": "Preventing Food Poisoning",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    "fsis-leftovers": {
+      "title": "Leftovers and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+    },
+    "fda-storing": {
+      "title": "Are You Storing Food Safely?",
+      "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"
+    },
+    "fss-rice": {
+      "title": "Rice | Food Standards Scotland",
+      "url": "https://foodstandards.gov.scot/consumers/food-safety/at-home/rice"
+    },
+    "healthywa-rice": {
+      "title": "Safe cooling of cooked rice",
+      "url": "https://www.healthywa.wa.gov.au/Articles/S_T/Safe-cooling-of-cooked-rice"
+    },
+    "fda-waste": {
+      "title": "How to Cut Food Waste and Maintain Food Safety",
+      "url": "https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety"
+    }
+  }
+}

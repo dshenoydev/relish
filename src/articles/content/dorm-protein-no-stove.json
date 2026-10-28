@@ -1,0 +1,324 @@
+{
+  "slug": "dorm-protein-no-stove",
+  "title": "Dorm protein, no stove",
+  "dek": "A mini-fridge, a microwave and a meal plan are enough to fuel two-a-days. Here's where the protein lives.",
+  "skim": [
+    "Keep Greek yogurt, paneer and boiled eggs in the mini-fridge.",
+    "Shelf: roasted chana, peanuts, tuna cans; reheat hall dal till steaming.",
+    "At the hall, find the protein first, about four times a day."
+  ],
+  "hand": {
+    "word": "हॉस्टल",
+    "latin": "hostel",
+    "gloss": "dorm"
+  },
+  "kind": "train",
+  "season": "fall",
+  "months": [
+    8,
+    9,
+    1
+  ],
+  "when": "Move-in and the first weeks of term",
+  "personas": [
+    "P-X6",
+    "P-L2"
+  ],
+  "intents": [
+    "dorm protein",
+    "college athlete food",
+    "no kitchen protein",
+    "dining hall protein",
+    "hostel protein",
+    "pg mein protein",
+    "high protein without cooking",
+    "mini fridge protein snacks",
+    "microwave protein meals",
+    "protein in dorm room",
+    "two a days what to eat",
+    "college athlete meal plan",
+    "vegetarian protein dining hall",
+    "cheap protein for students",
+    "no stove high protein"
+  ],
+  "tags": [
+    "fitness",
+    "college",
+    "dorm",
+    "protein",
+    "no-cook",
+    "student"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-move-in",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The mini-fridge",
+      "steps": [
+        {
+          "text": "Two-a-days, a mini-fridge, a microwave and a meal plan. No stove. Your protein is fine. It just lives in different places now.",
+          "cue": "🧊 mini-fridge",
+          "beats": [
+            "Two-a-days, a mini-fridge, a microwave and a meal plan. No stove.",
+            "Your protein is fine.",
+            "It just lives in different places now."
+          ],
+          "mark": "It just lives in different places"
+        },
+        {
+          "text": "Greek yogurt is your MVP. A 150 g tub of plain nonfat carries about 15 g of protein. Add a banana and you're out the door.",
+          "cue": "🥣 yogurt MVP",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 170894): plain nonfat Greek yogurt has 10.19 g protein per 100 g, so about 15.3 g per 150 g.",
+            "src": "fdcGreekYogurt"
+          },
+          "beats": [
+            "Greek yogurt is your MVP.",
+            "A 150 g tub of plain nonfat carries about 15 g of protein.",
+            "Add a banana and you're out the door."
+          ],
+          "mark": "Greek yogurt is your MVP."
+        },
+        {
+          "text": "Paneer keeps well in a mini-fridge: 100 g has about 19 g of protein. Cube it, dust with chaat masala, microwave thirty seconds.",
+          "cue": "🧀 paneer cubes",
+          "fact": {
+            "claim": "IFCT 2017 (L003): paneer has 18.86 g protein per 100 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "Paneer keeps well in a mini-fridge: 100 g has about 19 g of protein.",
+            "Cube it, dust with chaat masala, microwave thirty seconds."
+          ],
+          "mark": "Cube it, dust with chaat masala"
+        },
+        {
+          "text": "Grab two boiled eggs at breakfast service. Two large eggs carry about 12.6 g of protein, and yes, keep the yolks.",
+          "cue": "🥚 two eggs",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 171287): whole egg has 12.56 g protein per 100 g; two large eggs are about 100 g.",
+            "src": "fdcEgg"
+          },
+          "beats": [
+            "Grab two boiled eggs at breakfast service.",
+            "Two large eggs carry about 12.6 g of protein, and yes, keep the yolks."
+          ],
+          "mark": "Grab two boiled eggs"
+        }
+      ]
+    },
+    {
+      "title": "The shelf",
+      "steps": [
+        {
+          "text": "Roasted chana lives in your backpack. A 30 g handful gives roughly 5 to 6 g of protein, plus a satisfying crunch in lecture.",
+          "cue": "🎒 chana stash",
+          "fact": {
+            "claim": "IFCT 2017 (B002): whole bengal gram has 18.77 g protein per 100 g, about 5.6 g per 30 g (raw values used as a proxy for roasted chana).",
+            "src": "ifct"
+          },
+          "beats": [
+            "Roasted chana lives in your backpack.",
+            "A 30 g handful gives roughly 5 to 6 g of protein, plus a satisfying crunch in lecture."
+          ],
+          "mark": "Roasted chana lives in your backpack."
+        },
+        {
+          "text": "Peanuts pull their weight too: 30 g is about 7.7 g of protein. Pair them with a banana before practice.",
+          "cue": "🥜 peanuts",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 172430): peanuts have 25.8 g protein per 100 g, about 7.7 g per 30 g.",
+            "src": "fdcPeanuts"
+          },
+          "beats": [
+            "Peanuts pull their weight too: 30 g is about 7.7 g of protein.",
+            "Pair them with a banana before practice."
+          ],
+          "mark": "Peanuts pull their weight too"
+        },
+        {
+          "text": "A tuna can is a whole meal's protein: 85 g drained is about 16.5 g. Fork it onto hall rice with lemon and chilli flakes.",
+          "cue": "🐟 tuna can",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 173709): light tuna canned in water, drained, has 19.44 g protein per 100 g, about 16.5 g per 85 g.",
+            "src": "fdcTuna"
+          },
+          "beats": [
+            "A tuna can is a whole meal's protein: 85 g drained is about 16.5 g.",
+            "Fork it onto hall rice with lemon and chilli flakes."
+          ],
+          "mark": "a whole meal's protein"
+        },
+        {
+          "text": "Microwave rescue: take a box of dining-hall dal and rice back, chill it, and reheat until steaming hot all the way through.",
+          "cue": "♨️ steaming hot",
+          "beats": [
+            "Microwave rescue: take a box of dining-hall dal and rice back, chill it,",
+            "and reheat until steaming hot all the way through."
+          ],
+          "mark": "reheat until steaming hot"
+        }
+      ]
+    },
+    {
+      "title": "The dining hall",
+      "steps": [
+        {
+          "text": "The rule: find the protein, then a plant, then the carbs. Dal, eggs, beans, tofu or chicken first, then the salad bar, then rice or pasta.",
+          "cue": "🍽️ protein first",
+          "beats": [
+            "The rule: find the protein, then a plant, then the carbs.",
+            "Dal, eggs, beans, tofu or chicken first, then the salad bar, then rice or pasta."
+          ],
+          "mark": "find the protein, then a plant"
+        },
+        {
+          "text": "Spread it into about four protein stops a day. In a lab study, 20 g every 3 hours beat tiny snacks or two huge servings.",
+          "cue": "⏰ four stops",
+          "fact": {
+            "claim": "Areta et al. 2013, 24 trained men after resistance exercise: 80 g whey over 12 h as 4 × 20 g every 3 h gave more myofibrillar protein synthesis than 8 × 10 g or 2 × 40 g.",
+            "src": "areta2013"
+          },
+          "beats": [
+            "Spread it into about four protein stops a day.",
+            "In a lab study, 20 g every 3 hours beat tiny snacks or two huge servings."
+          ],
+          "mark": "about four protein stops a day"
+        },
+        {
+          "text": "Long practice? Carbs are part of the kit. For sessions past about 70 minutes, guidelines suggest about 30 to 60 g of carbs an hour.",
+          "cue": "🍌 fuel during",
+          "fact": {
+            "claim": "ISSN nutrient-timing position stand (Kerksick 2017): for extended high-intensity exercise, about 30–60 g carbohydrate per hour, particularly in bouts beyond 70 minutes.",
+            "src": "kerksick2017"
+          },
+          "beats": [
+            "Long practice? Carbs are part of the kit.",
+            "For sessions past about 70 minutes, guidelines suggest about 30 to 60 g of carbs an hour."
+          ],
+          "mark": "Carbs are part of the kit."
+        },
+        {
+          "text": "Who it bends for: vegan or Jain? Tofu, soy milk, peanuts and chana carry it. Training hard but always tired, injured or missing periods? See student health.",
+          "cue": "🩺 student health",
+          "fact": {
+            "claim": "The 2023 IOC consensus on REDs: problematic low energy availability most clearly impairs reproductive function and bone health, in female and male athletes.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "Who it bends for: vegan or Jain? Tofu, soy milk, peanuts and chana carry it.",
+            "Training hard but always tired, injured or missing periods? See student health."
+          ],
+          "mark": "Tofu, soy milk, peanuts and chana"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Dorm protein check",
+    "items": [
+      {
+        "q": "Which mini-fridge item carries the most protein per serving?",
+        "options": [
+          "150 g plain Greek yogurt",
+          "A small apple",
+          "A slice of white bread"
+        ],
+        "answer": 0,
+        "why": "Plain nonfat Greek yogurt has about 15 g protein in a 150 g tub.",
+        "src": "fdcGreekYogurt"
+      },
+      {
+        "q": "Which protein pattern did best in the 12-hour lab study?",
+        "options": [
+          "8 small 10 g doses",
+          "4 doses of 20 g every 3 hours",
+          "2 huge 40 g doses"
+        ],
+        "answer": 1,
+        "why": "20 g every 3 hours beat both the tiny and the huge patterns for muscle protein synthesis.",
+        "src": "areta2013"
+      },
+      {
+        "q": "Practice runs past 70 minutes. Carbs during?",
+        "options": [
+          "Never",
+          "About 30–60 g an hour, per guidelines",
+          "Only after"
+        ],
+        "answer": 1,
+        "why": "The ISSN suggests about 30–60 g carbohydrate an hour for long, hard sessions.",
+        "src": "kerksick2017"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your dorm protein card",
+    "checklist": [
+      "Stock the mini-fridge: plain Greek yogurt, paneer, boiled eggs",
+      "Keep roasted chana and peanuts in your backpack",
+      "Keep two tuna cans (or a jar of peanut butter) on the shelf",
+      "At the hall: protein first, then a plant, then the carbs",
+      "Aim for about four protein stops spread across the day",
+      "Pack a banana or dates for practices longer than an hour",
+      "Reheat saved hall food until steaming hot all the way through"
+    ],
+    "shop": [
+      "Plain Greek yogurt",
+      "Paneer",
+      "Eggs",
+      "Roasted chana",
+      "Peanuts",
+      "Canned tuna",
+      "Bananas",
+      "Dates",
+      "Soy milk",
+      "Chaat masala"
+    ],
+    "prompt": "Be my practical older sister who played college sport. I live in a dorm with a mini-fridge, a microwave and a dining-hall meal plan, no stove, and I train twice a day.\nGround rules: whole foods only, no protein powders or supplements, no calorie counting, budget-friendly, vegetarian and Indian-snack friendly, and tell me when something needs a doctor.\nHelp me with a mini-fridge and shelf list, four protein stops a day built from the dining hall plus my room, and what to carry for long practices.\nIf I mention always being tired, injuries, or missed periods, tell me to see student health.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Always exhausted, getting stress injuries, dizzy at practice, or missing periods while training: see student health or a sports-medicine doctor, and ask for a sports dietitian. If food or training feels out of control, ANAD's free helpline is 1-888-375-7767.",
+  "related": [
+    "find-the-protein",
+    "move-in-day",
+    "five-minute-protein-shelf",
+    "shaadi-season-still-training"
+  ],
+  "refs": {
+    "fdcGreekYogurt": {
+      "title": "Yogurt, Greek, plain, nonfat (USDA FoodData Central, FDC 170894)",
+      "url": "https://fdc.nal.usda.gov/food-details/170894/nutrients"
+    },
+    "ifct": {
+      "title": "Indian Food Composition Tables 2017",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf"
+    },
+    "fdcEgg": {
+      "title": "Egg, whole, raw, fresh (USDA FoodData Central, FDC 171287)",
+      "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients"
+    },
+    "fdcPeanuts": {
+      "title": "Peanuts, all types, raw (USDA FoodData Central, FDC 172430)",
+      "url": "https://fdc.nal.usda.gov/food-details/172430/nutrients"
+    },
+    "fdcTuna": {
+      "title": "Fish, tuna, light, canned in water, drained solids (USDA FoodData Central, FDC 173709)",
+      "url": "https://fdc.nal.usda.gov/food-details/173709/nutrients"
+    },
+    "areta2013": {
+      "title": "Timing and distribution of protein ingestion during prolonged recovery from resistance exercise alters myofibrillar protein synthesis",
+      "url": "https://doi.org/10.1113/jphysiol.2012.244897"
+    },
+    "kerksick2017": {
+      "title": "International society of sports nutrition position stand: nutrient timing",
+      "url": "https://doi.org/10.1186/s12970-017-0189-4"
+    },
+    "reds2023": {
+      "title": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/"
+    }
+  }
+}

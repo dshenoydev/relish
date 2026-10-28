@@ -1,0 +1,303 @@
+{
+  "slug": "after-the-buffet",
+  "title": "You went back four times",
+  "dek": "Uncomfortable after the buffet? Stop, water, a slow walk. Why variety does this, and the one-plate trick.",
+  "skim": [
+    "Stop now: put the plate down, drink water, sit, then take a slow stroll.",
+    "Tonight, eat your usual dal, sabzi, roti. Nothing to compensate.",
+    "Next buffet: walk it first, then one plate, one trip, half vegetables."
+  ],
+  "hand": {
+    "word": "भरपेट",
+    "latin": "bharpet",
+    "gloss": "stomach full"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Sunday lunch buffets, brunches, hotel spreads, unlimited thalis",
+  "personas": [
+    "P-E12"
+  ],
+  "intents": [
+    "too full after buffet",
+    "went back to buffet 4 times",
+    "went back for thirds",
+    "what to eat after buffet",
+    "overate at indian buffet",
+    "lunch buffet overate",
+    "all you can eat regret",
+    "how to eat at a buffet",
+    "buffet tips not to overeat",
+    "ate every katori",
+    "unlimited thali overate",
+    "brunch buffet ate too much",
+    "why do i eat more at buffets",
+    "hotel buffet overeating",
+    "sunday buffet too much",
+    "bufett ate too much"
+  ],
+  "tags": [
+    "buffets",
+    "eating-out",
+    "overeating",
+    "variety",
+    "lapse"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "r-buffet",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Fourth trip. Now what?",
+      "steps": [
+        {
+          "text": "Sunday buffet, trip four. Gulab jamun on a plate that once held three kinds of chaat. Your waistband has filed a complaint.",
+          "cue": "🍮 trip four",
+          "beats": [
+            "Sunday buffet, trip four.",
+            "Gulab jamun on a plate that once held three kinds of chaat.",
+            "Your waistband has filed a complaint."
+          ],
+          "mark": "Sunday buffet, trip four."
+        },
+        {
+          "text": "Done is done. Put the plate down, ask for water, sit a few minutes. No fifth trip to 'get your money's worth'.",
+          "cue": "💧 water, sit",
+          "beats": [
+            "Done is done.",
+            "Put the plate down, ask for water, sit a few minutes.",
+            "No fifth trip to 'get your money's worth'."
+          ],
+          "mark": "Put the plate down"
+        },
+        {
+          "text": "Then stroll, slowly: around the block or along the Charles. Light walking lowers post-meal sugar compared with staying seated.",
+          "cue": "🚶 easy stroll",
+          "fact": {
+            "claim": "Buffey 2022 meta-analysis: light walking breaks during prolonged sitting lowered post-meal glucose and insulin compared with uninterrupted sitting.",
+            "src": "buffey2022"
+          },
+          "beats": [
+            "Then stroll, slowly: around the block or along the Charles.",
+            "Light walking lowers post-meal sugar compared with staying seated."
+          ],
+          "mark": "Then stroll, slowly"
+        },
+        {
+          "text": "Heavy and bloated is plain indigestion. Chest, jaw or arm pain, or shortness of breath, is not: get help right away.",
+          "cue": "🚨 red flags",
+          "fact": {
+            "claim": "NIDDK lists bloating and feeling stuffed as indigestion symptoms, and says to see a doctor right away for pain in the chest, jaw, neck or arm, or shortness of breath.",
+            "src": "niddkIndigestion"
+          },
+          "beats": [
+            "Heavy and bloated is plain indigestion.",
+            "Chest, jaw or arm pain, or shortness of breath, is not: get help right away."
+          ],
+          "mark": "get help right away"
+        }
+      ]
+    },
+    {
+      "title": "Why buffets do this",
+      "steps": [
+        {
+          "text": "Variety is the trick. Offered four sandwich fillings instead of one, people ate about a third more.",
+          "cue": "🥪 four fillings",
+          "fact": {
+            "claim": "Rolls 1981: people ate about a third more when offered sandwiches with four different fillings than with one.",
+            "src": "rolls1981"
+          },
+          "beats": [
+            "Variety is the trick.",
+            "Offered four sandwich fillings instead of one, people ate about a third more."
+          ],
+          "mark": "Variety is the trick."
+        },
+        {
+          "text": "The more different the foods, the bigger the effect. A twenty-dish buffet is that experiment, supersized.",
+          "cue": "🔁 more variety",
+          "fact": {
+            "claim": "Rolls 1981 concluded that the more different the foods are, the greater the increase in intake is likely to be.",
+            "src": "rolls1981"
+          },
+          "beats": [
+            "The more different the foods, the bigger the effect.",
+            "A twenty-dish buffet is that experiment, supersized."
+          ],
+          "mark": "the bigger the effect"
+        },
+        {
+          "text": "And you came with family. Across 42 studies, people eat more with friends than alone; with strangers, no clear effect.",
+          "cue": "👨‍👩‍👧 company",
+          "fact": {
+            "claim": "Ruddock 2019 meta-analysis of 42 studies: people ate more with friends than alone; no clear effect with strangers.",
+            "src": "ruddock2019"
+          },
+          "beats": [
+            "And you came with family.",
+            "Across 42 studies, people eat more with friends than alone; with strangers, no clear effect."
+          ],
+          "mark": "eat more with friends than alone"
+        },
+        {
+          "text": "So this was the setting, not a character flaw. Tonight's dinner is your usual dal, sabzi, roti. Nothing to compensate.",
+          "cue": "🍲 usual dinner",
+          "beats": [
+            "So this was the setting, not a character flaw.",
+            "Tonight's dinner is your usual dal, sabzi, roti.",
+            "Nothing to compensate."
+          ],
+          "mark": "the setting, not a character flaw"
+        }
+      ]
+    },
+    {
+      "title": "The one-plate survey, next time",
+      "steps": [
+        {
+          "text": "Walk the whole buffet first, empty-handed. Then fill one plate in one trip, and come back for dessert if you want it.",
+          "cue": "👀 look first",
+          "fact": {
+            "claim": "Diabetes UK: look at everything on a buffet before choosing, make one trip with one plate, then return for dessert if you want it.",
+            "src": "diabetesUk"
+          },
+          "beats": [
+            "Walk the whole buffet first, empty-handed.",
+            "Then fill one plate in one trip, and come back for dessert if you want it."
+          ],
+          "mark": "Walk the whole buffet first"
+        },
+        {
+          "text": "Fill half that plate with vegetables: salad, sabzi, chana. Your favourites get the other half.",
+          "cue": "🥗 half veg",
+          "fact": {
+            "claim": "OSF HealthCare: at a buffet, take one trip with one plate and fill half of it with vegetables.",
+            "src": "osf"
+          },
+          "beats": [
+            "Fill half that plate with vegetables: salad, sabzi, chana.",
+            "Your favourites get the other half."
+          ],
+          "mark": "Fill half that plate with vegetables"
+        },
+        {
+          "text": "If-then card: 'If I'm heading back for a third plate, then I get a chai first and decide after.'",
+          "cue": "☕ chai first",
+          "beats": [
+            "If-then card:",
+            "'If I'm heading back for a third plate, then I get a chai first and decide after.'"
+          ],
+          "mark": "I get a chai first"
+        },
+        {
+          "text": "ED check: if buffets often end in feeling out of control, eating in secret, or skipping meals to make up, read recovery-first or call ANAD, 1-888-375-7767.",
+          "cue": "🤍 recovery-first",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline at 1-888-375-7767, Monday to Friday.",
+            "src": "anad"
+          },
+          "beats": [
+            "ED check: if buffets often end in feeling out of control, eating in secret, or skipping meals to make up,",
+            "read recovery-first or call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Buffet brain: true or false?",
+    "items": [
+      {
+        "claim": "More variety on the table makes people eat more.",
+        "verdict": true,
+        "why": "Four sandwich fillings instead of one led to about a third more eaten.",
+        "src": "rolls1981"
+      },
+      {
+        "claim": "Eating more with family means you lack willpower.",
+        "verdict": false,
+        "why": "Eating more with friends is one of the most consistent findings in eating research.",
+        "src": "ruddock2019"
+      },
+      {
+        "claim": "Looking at the whole buffet before you pick helps.",
+        "verdict": true,
+        "why": "Diabetes UK advises surveying everything first, then one plate in one trip.",
+        "src": "diabetesUk"
+      },
+      {
+        "claim": "A gentle walk after a big meal does nothing.",
+        "verdict": false,
+        "why": "Light walking lowers post-meal sugar compared with sitting still.",
+        "src": "buffey2022"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your after-the-buffet card",
+    "checklist": [
+      "Stop now, drink water, sit a few minutes",
+      "Take an easy ten-minute stroll",
+      "Have your usual dinner tonight; don't skip it",
+      "Next buffet, walk the whole spread first, plate empty",
+      "One plate, one trip, half vegetables; dessert after if you want it",
+      "Write your if-then card for the third-plate moment",
+      "Know the red flags: chest, jaw or arm pain, or breathlessness"
+    ],
+    "prompt": "Be my kind, practical older sister. I just went back to a buffet four times and I'm uncomfortable.\nGround rules: whole foods focus, no supplements, no calorie counting, no skipping meals or 'making up for it', Indian food friendly, and tell me clearly when something needs a doctor.\nHelp me with tonight's ordinary dinner, a relaxed walk, and a simple one-plate plan for the next buffet (Indian lunch buffets, brunches, hotel breakfasts).\nIf I mention feeling out of control, eating in secret or wanting to purge or fast, point me to a doctor and the ANAD helpline.\nAsk me three questions first, then give me a plan for tonight and the next buffet."
+  },
+  "careLine": "Chest, jaw, neck or arm pain, or shortness of breath after a big meal: call 911. If buffets or big meals often end with feeling out of control, eating in secret, or fasting or purging to make up, call ANAD's free helpline (1-888-375-7767, weekdays) or see your doctor.",
+  "related": [
+    "the-day-after-the-feast",
+    "half-in-the-box",
+    "desi-menu-decoder",
+    "back-on-track"
+  ],
+  "refs": {
+    "buffey2022": {
+      "title": "The acute effects of interrupting prolonged sitting time in adults with standing and light-intensity walking on biomarkers of cardiometabolic health: systematic review and meta-analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325803/"
+    },
+    "niddkIndigestion": {
+      "title": "Symptoms & Causes of Indigestion (NIDDK)",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/indigestion-dyspepsia/symptoms-causes"
+    },
+    "rolls1981": {
+      "title": "Variety in a meal enhances food intake in man",
+      "url": "https://pure.psu.edu/en/publications/variety-in-a-meal-enhances-food-intake-in-man/"
+    },
+    "ruddock2019": {
+      "title": "A systematic review and meta-analysis of the social facilitation of eating",
+      "url": "https://doi.org/10.1093/ajcn/nqz155"
+    },
+    "diabetesUk": {
+      "title": "Eating out with diabetes (Diabetes UK)",
+      "url": "https://www.diabetes.org.uk/living-with-diabetes/eating/out-and-about/eating-out-with-diabetes"
+    },
+    "osf": {
+      "title": "Healthy dining decisions (OSF HealthCare)",
+      "url": "https://www.osfhealthcare.org/saint-francis/services/weight-management/behavioral-weight-loss/education-portal/dining-out"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline (ANAD)",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "slug": "flu-season-kitchen",
+  "title": "Sick-day kitchen",
+  "dek": "Rasam, khichdi, fluids and rest: what helps when the house gets sick, and when to call the doctor.",
+  "skim": [
+    "Get flu shots for everyone 6 months and up, ideally by October's end.",
+    "Offer fluids, khichdi and small soft meals with a little protein.",
+    "Know the warning signs, call early if high-risk, and freeze khichdi now."
+  ],
+  "hand": {
+    "word": "आराम",
+    "latin": "aaram",
+    "gloss": "rest"
+  },
+  "kind": "season",
+  "season": "winter",
+  "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+  ],
+  "when": "Oct–Mar, Boston flu season",
+  "personas": [
+    "P-L11",
+    "P-L12",
+    "P-H1",
+    "P-H11"
+  ],
+  "intents": [
+    "what to eat when you have the flu",
+    "khichdi when sick",
+    "rasam for a cold",
+    "does vitamin c stop colds",
+    "haldi doodh for cold",
+    "do any foods help your immune system",
+    "feeding an elderly parent with flu",
+    "what to feed a sick kid",
+    "when to see a doctor for flu",
+    "when should i get a flu shot",
+    "how much to drink when sick",
+    "sick day meals for the whole family"
+  ],
+  "tags": [
+    "flu",
+    "illness",
+    "hydration",
+    "older-adults",
+    "caregiving",
+    "myths"
+  ],
+  "sensitive": false,
+  "motif": "leaves",
+  "art": "a-rasam",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The 'immunity' aisle, roasted",
+      "steps": [
+        {
+          "text": "October in Boston: one cough at daycare and suddenly the whole house is on the couch. Let's set up the sick-day kitchen.",
+          "cue": "🤧 day one",
+          "beats": [
+            "October in Boston: one cough at daycare and suddenly the whole house is on the couch.",
+            "Let's set up the sick-day kitchen."
+          ],
+          "mark": "set up the sick-day kitchen"
+        },
+        {
+          "text": "No food is a force field. Across 29 trials, regular vitamin C didn't prevent colds in the general population. It shortened them a little.",
+          "cue": "🍊 not a shield",
+          "fact": {
+            "claim": "A Cochrane review found regular vitamin C did not prevent colds in the general population but shortened them by about 8% in adults and 14% in children.",
+            "src": "hemila2013"
+          },
+          "beats": [
+            "No food is a force field.",
+            "Across 29 trials, regular vitamin C didn't prevent colds in the general population.",
+            "It shortened them a little."
+          ],
+          "mark": "No food is a force field."
+        },
+        {
+          "text": "Haldi doodh? No trial has tested it for colds, and curcumin absorbs poorly. Drink it for the warmth, not a cure.",
+          "cue": "🥛 cosy, not cure",
+          "fact": {
+            "claim": "No trial has tested turmeric milk for colds, and curcumin is poorly absorbed.",
+            "src": "nccihTurmeric"
+          },
+          "beats": [
+            "Haldi doodh? No trial has tested it for colds, and curcumin absorbs poorly.",
+            "Drink it for the warmth, not a cure."
+          ],
+          "mark": "for the warmth, not a cure"
+        },
+        {
+          "text": "What grandma got right: rest, warm fluids, soft food. That's exactly the boring advice health services give.",
+          "cue": "👵 she knew",
+          "fact": {
+            "claim": "The NHS advises people with flu to rest and sleep and drink plenty of water to avoid dehydration.",
+            "src": "nhsFlu"
+          },
+          "beats": [
+            "What grandma got right: rest, warm fluids, soft food.",
+            "That's exactly the boring advice health services give."
+          ],
+          "mark": "rest, warm fluids, soft food"
+        },
+        {
+          "text": "Real protection is the flu shot. CDC says everyone 6 months and older should get one every season, ideally by the end of October.",
+          "cue": "💉 by Oct 31",
+          "fact": {
+            "claim": "CDC: everyone 6 months and older, with rare exceptions, should get a flu vaccine every season, ideally by the end of October.",
+            "src": "cdcFluVaccine"
+          },
+          "beats": [
+            "Real protection is the flu shot.",
+            "CDC says everyone 6 months and older should get one every season, ideally by the end of October."
+          ],
+          "mark": "Real protection is the flu shot."
+        }
+      ]
+    },
+    {
+      "title": "Rasam, khichdi, fluids",
+      "steps": [
+        {
+          "text": "Fluids first: water, rasam, dal ka pani, nimbu pani. The NHS hydration check is pale yellow or clear pee.",
+          "cue": "💧 pale yellow",
+          "fact": {
+            "claim": "The NHS says to drink plenty of water to avoid dehydration; urine should be pale yellow or clear.",
+            "src": "nhsFlu"
+          },
+          "beats": [
+            "Fluids first: water, rasam, dal ka pani, nimbu pani.",
+            "The NHS hydration check is pale yellow or clear pee."
+          ],
+          "mark": "Fluids first"
+        },
+        {
+          "text": "Khichdi is the sick-day hero: soft, warm, salty, and dal with rice still covers the essential amino acids.",
+          "cue": "🍚 khichdi",
+          "fact": {
+            "claim": "ICMR-NIN: cereals eaten with pulses together provide all the essential amino acids.",
+            "src": "icmrDgi"
+          },
+          "beats": [
+            "Khichdi is the sick-day hero:",
+            "soft, warm, salty, and dal with rice still covers the essential amino acids."
+          ],
+          "mark": "Khichdi is the sick-day hero"
+        },
+        {
+          "text": "Appetite gone? Small bowls often beat one big plate. Curd rice, idli, soup, a banana. Eat what stays down.",
+          "cue": "🥣 small bowls",
+          "beats": [
+            "Appetite gone? Small bowls often beat one big plate.",
+            "Curd rice, idli, soup, a banana.",
+            "Eat what stays down."
+          ],
+          "mark": "Small bowls often beat one big plate."
+        },
+        {
+          "text": "Older parent sick? Illness raises their protein needs. A katori of dal, an egg or some curd at each small meal helps.",
+          "cue": "🥚 a little protein",
+          "fact": {
+            "claim": "PROT-AGE recommends more protein for older adults with acute or chronic disease than for healthy older adults.",
+            "src": "protage2013"
+          },
+          "beats": [
+            "Older parent sick? Illness raises their protein needs.",
+            "A katori of dal, an egg or some curd at each small meal helps."
+          ],
+          "mark": "Illness raises their protein needs."
+        },
+        {
+          "text": "Kids: CDC counts no pee for 8 hours, a dry mouth and no tears as dehydration. That's a call-now sign.",
+          "cue": "🚩 no tears",
+          "fact": {
+            "claim": "CDC lists dehydration (no urine for 8 hours, dry mouth, no tears when crying) among emergency warning signs of flu in children.",
+            "src": "cdcFluSigns"
+          },
+          "beats": [
+            "Kids: CDC counts no pee for 8 hours, a dry mouth and no tears as dehydration.",
+            "That's a call-now sign."
+          ],
+          "mark": "a call-now sign"
+        }
+      ]
+    },
+    {
+      "title": "Know when to call",
+      "steps": [
+        {
+          "text": "Flu antivirals are prescription medicines that work best started within two days of symptoms. Asthma, diabetes or heart disease? Call your provider early.",
+          "cue": "📞 two days",
+          "fact": {
+            "claim": "CDC: flu antivirals are prescription medicines that work best when started within two days of symptoms; people at higher risk should contact a provider right away.",
+            "src": "cdcFluTreatment"
+          },
+          "beats": [
+            "Flu antivirals are prescription medicines that work best started within two days of symptoms.",
+            "Asthma, diabetes or heart disease? Call your provider early."
+          ],
+          "mark": "within two days of symptoms"
+        },
+        {
+          "text": "Adults, get care now for trouble breathing, chest pressure that won't ease, confusion, or a fever that improves and then returns.",
+          "cue": "🚑 go now",
+          "fact": {
+            "claim": "CDC's adult emergency warning signs include difficulty breathing, persistent chest pain or pressure, confusion, and fever or cough that improve then return or worsen.",
+            "src": "cdcFluSigns"
+          },
+          "beats": [
+            "Adults, get care now for trouble breathing, chest pressure that won't ease,",
+            "confusion, or a fever that improves and then returns."
+          ],
+          "mark": "get care now"
+        },
+        {
+          "text": "Stay home until you've been improving and fever-free for 24 hours without fever medicine. Your coworkers thank you.",
+          "cue": "🛋️ 24 hours",
+          "fact": {
+            "claim": "CDC: stay home, and resume normal activities once symptoms have been improving and you've had no fever, without fever reducers, for at least 24 hours.",
+            "src": "cdcFluTreatment"
+          },
+          "beats": [
+            "Stay home until you've been improving and fever-free for 24 hours without fever medicine.",
+            "Your coworkers thank you."
+          ],
+          "mark": "fever-free for 24 hours"
+        },
+        {
+          "text": "Ask about the COVID vaccine too. CDC says people up to date with it have a lower risk of severe illness.",
+          "cue": "💉 ask too",
+          "fact": {
+            "claim": "CDC: people who are up to date with their COVID-19 vaccine have lower risk of severe illness.",
+            "src": "cdcCovidVaccine"
+          },
+          "beats": [
+            "Ask about the COVID vaccine too.",
+            "CDC says people up to date with it have a lower risk of severe illness."
+          ],
+          "mark": "Ask about the COVID vaccine too."
+        },
+        {
+          "text": "Freeze two boxes of khichdi or dal now, before anyone's sick. Future you, under a blanket, says thanks.",
+          "cue": "🧊 freeze now",
+          "beats": [
+            "Freeze two boxes of khichdi or dal now, before anyone's sick.",
+            "Future you, under a blanket, says thanks."
+          ],
+          "mark": "Freeze two boxes of khichdi or dal"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Sick-day myths",
+    "items": [
+      {
+        "claim": "Plenty of vitamin C stops you catching colds.",
+        "verdict": false,
+        "why": "In 29 trials it didn't prevent colds in the general population. It shortened them slightly.",
+        "src": "hemila2013"
+      },
+      {
+        "claim": "Haldi doodh cures a cold.",
+        "verdict": "kind of",
+        "why": "Unproven: no trial has tested it and curcumin absorbs poorly. The warm comfort is real.",
+        "src": "nccihTurmeric"
+      },
+      {
+        "claim": "Drink plenty when you have flu.",
+        "verdict": true,
+        "why": "Health services advise plenty of fluids to avoid dehydration.",
+        "src": "nhsFlu"
+      },
+      {
+        "claim": "Flu shots are only for older people.",
+        "verdict": false,
+        "why": "CDC recommends one every season for nearly everyone 6 months and older.",
+        "src": "cdcFluVaccine"
+      },
+      {
+        "claim": "Flu antivirals work best if started early.",
+        "verdict": true,
+        "why": "Best within two days of symptoms, and they need a prescription.",
+        "src": "cdcFluTreatment"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your sick-day card",
+    "checklist": [
+      "Book flu shots for everyone 6 months and up, ideally by the end of October",
+      "Ask your doctor about this season's COVID vaccine",
+      "Freeze two boxes of khichdi or dal before anyone gets sick",
+      "Keep a water bottle by every sick bed and check for pale yellow pee",
+      "Offer small, soft meals with a little protein: dal, egg, curd",
+      "Write the doctor's after-hours number on the fridge",
+      "Call early for anyone 65+, pregnant, very young, or with asthma, diabetes or heart disease"
+    ],
+    "shop": [
+      "Moong dal",
+      "Rice",
+      "Tamarind",
+      "Tomatoes",
+      "Ginger",
+      "Plain curd",
+      "Bananas",
+      "Lemons",
+      "Eggs",
+      "Coconut water",
+      "Frozen mixed vegetables"
+    ],
+    "calendar": [
+      {
+        "title": "Flu shots for the family",
+        "time": "10:00",
+        "minutes": 60,
+        "repeat": "once",
+        "count": 1,
+        "note": "CDC: ideally by the end of October."
+      }
+    ],
+    "prompt": "You are my sick-day kitchen helper. Be calm, kind and practical.\nRules: whole foods only, no supplements, vitamins or herbal remedies, no calorie counting.\nSomeone in my household is sick with a cold or flu. We cook Indian home food: rasam, khichdi, dal, curd rice, idli, soup.\nHelp me plan soft, easy meals and fluids for the next few days, including for an older parent or a child if I mention one.\nBe honest when a home remedy is comfort rather than cure.\nTell me clearly which symptoms mean calling a doctor or going to urgent care.\nAsk me three questions first, then give me a plan for the next three days."
+  },
+  "careLine": "Call a doctor early if the sick person is 65 or older, pregnant, very young, or has asthma, diabetes or heart disease; flu antivirals work best within two days. Call 911 or go to the ER for trouble breathing, chest pain, confusion, or a child with no pee for 8 hours.",
+  "related": [
+    "grandma-was-right",
+    "feeding-a-parent",
+    "one-pot-three-plates",
+    "winter-dark-at-4"
+  ],
+  "refs": {
+    "hemila2013": {
+      "title": "Vitamin C for preventing and treating the common cold",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23440782/"
+    },
+    "nccihTurmeric": {
+      "title": "Turmeric",
+      "url": "https://www.nccih.nih.gov/health/turmeric"
+    },
+    "nhsFlu": {
+      "title": "Flu",
+      "url": "https://www.nhs.uk/conditions/flu/"
+    },
+    "cdcFluVaccine": {
+      "title": "Key Facts About Seasonal Flu Vaccine",
+      "url": "https://www.cdc.gov/flu/vaccines/keyfacts.html"
+    },
+    "icmrDgi": {
+      "title": "Dietary Guidelines for Indians 2024",
+      "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+    },
+    "protage2013": {
+      "title": "Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23867520/"
+    },
+    "cdcFluSigns": {
+      "title": "Signs and Symptoms of Flu",
+      "url": "https://www.cdc.gov/flu/signs-symptoms/index.html"
+    },
+    "cdcFluTreatment": {
+      "title": "Treatment of Flu",
+      "url": "https://www.cdc.gov/flu/treatment/index.html"
+    },
+    "cdcCovidVaccine": {
+      "title": "COVID-19 Vaccines",
+      "url": "https://www.cdc.gov/covid/vaccines/index.html"
+    }
+  }
+}

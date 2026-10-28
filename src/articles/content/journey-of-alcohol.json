@@ -1,0 +1,325 @@
+{
+  "slug": "journey-of-alcohol",
+  "title": "Alcohol's two-step liver trip",
+  "dek": "Two enzymes, one toxic middle step, and a liver that works at its own steady pace. Not a reason to start drinking.",
+  "skim": [
+    "Don't drink? CDC says don't start. Under 21, pregnant or in recovery: none.",
+    "Your liver clears about 7 g an hour; one US drink is 14 g.",
+    "Alcohol speeds sleep onset, then breaks up the second half of the night."
+  ],
+  "hand": {
+    "word": "जिगर",
+    "latin": "jigar",
+    "gloss": "liver (and, in songs, heart)"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time you want to know what a drink really does",
+  "personas": ["P-F2", "P-G16"],
+  "intents": [
+    "how does the liver break down alcohol",
+    "alcohol metabolism step by step",
+    "what is acetaldehyde",
+    "how long does one drink take to leave your body",
+    "how many grams in a standard drink",
+    "why do i flush when i drink",
+    "asian flush aldh2",
+    "does alcohol help you sleep",
+    "why do you pee so much when drinking",
+    "does coffee sober you up",
+    "alcohol and medicines liver enzyme",
+    "cyp2e1 alcohol",
+    "daaru liver pe kya karti hai",
+    "is a little alcohol safe",
+    "alcohol and sleep second half of night",
+    "how does a breathalyzer work"
+  ],
+  "tags": ["science", "journey", "alcohol", "liver", "sleep", "genetics"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-treats",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "Before the first sip",
+      "steps": [
+        {
+          "text": "Safety box first. If you don't drink, CDC says don't start for any reason. Under 21, pregnant, in recovery or on interacting medicines? Don't drink at all.",
+          "cue": "🛑 safety box",
+          "fact": {
+            "claim": "CDC: if you don't drink, don't start for any reason; people who are under 21, pregnant or might be, recovering from alcohol use disorder, or taking interacting medications should not drink at all.",
+            "src": "cdcModerate"
+          },
+          "beats": [
+            "Safety box first.",
+            "If you don't drink, CDC says don't start for any reason.",
+            "Under 21, pregnant, in recovery or on interacting medicines? Don't drink at all."
+          ]
+        },
+        {
+          "text": "One US standard drink holds about 14 g of pure alcohol: 12 oz of 5% beer, 5 oz of 12% wine, or 1.5 oz of 40% spirits.",
+          "cue": "🍺 one drink",
+          "fact": {
+            "claim": "NIAAA: in the United States one standard drink contains about 14 grams (0.6 fl oz) of pure alcohol, found in 12 oz of regular beer (about 5%), 5 oz of wine (about 12%) or 1.5 oz of distilled spirits (about 40%).",
+            "src": "niaaaDrink"
+          },
+          "beats": [
+            "One US standard drink holds about 14 g of pure alcohol: 12 oz of 5% beer, 5 oz of 12% wine, or 1.5 oz of 40% spirits."
+          ],
+          "mark": "about 14 g of pure alcohol"
+        },
+        {
+          "text": "A little is oxidised in the stomach by gastric ADH before it's absorbed. It's lower when you've fasted, but its overall importance is controversial.",
+          "cue": "🫃 first pass",
+          "fact": {
+            "claim": "Cederbaum 2012 review: some first-pass oxidation of alcohol occurs in the stomach via gastric ADH, lower in the fasting state; the overall significance of gastric first-pass metabolism is controversial.",
+            "src": "cederbaum2012"
+          },
+          "beats": [
+            "A little is oxidised in the stomach by gastric ADH before it's absorbed.",
+            "It's lower when you've fasted, but its overall importance is controversial."
+          ],
+          "mark": "its overall importance is controversial"
+        },
+        {
+          "text": "Alcohol isn't stored like fat or glycogen. It sits in your body water until it's broken down; a breathalyser reads it at about 2100 to 1, blood to breath.",
+          "cue": "💧 body water",
+          "fact": {
+            "claim": "Cederbaum 2012: alcohol is not stored and remains in body water until eliminated; breath ethanol is in equilibrium with blood at a blood:breath partition coefficient of about 2100:1.",
+            "src": "cederbaum2012"
+          },
+          "beats": [
+            "Alcohol isn't stored like fat or glycogen.",
+            "It sits in your body water until it's broken down; a breathalyser reads it at about 2100 to 1, blood to breath."
+          ],
+          "mark": "Alcohol isn't stored like fat"
+        },
+        {
+          "text": "It also turns down vasopressin, the hormone that tells your kidneys to hold on to water. So you pee more while drinking.",
+          "cue": "🚻 vasopressin",
+          "fact": {
+            "claim": "NIAAA: alcohol suppresses the release of vasopressin, a brain hormone that signals the kidneys to retain fluid, so alcohol increases urination and fluid loss.",
+            "src": "niaaaHangover"
+          },
+          "beats": [
+            "It also turns down vasopressin, the hormone that tells your kidneys to hold on to water.",
+            "So you pee more while drinking."
+          ],
+          "mark": "turns down vasopressin"
+        }
+      ]
+    },
+    {
+      "title": "Two enzymes, one toxic middle",
+      "steps": [
+        {
+          "text": "Step one, mostly in the liver: alcohol dehydrogenase (ADH, genes like ADH1B and ADH1C) turns ethanol into acetaldehyde. Picture a two-runner relay.",
+          "cue": "🏃 the relay",
+          "fact": {
+            "claim": "Cederbaum 2012: most alcohol is oxidised in the liver; class I ADH (ADH1B, ADH1C) oxidises ethanol to acetaldehyde, reducing NAD+ to NADH.",
+            "src": "cederbaum2012"
+          },
+          "beats": [
+            "Step one, mostly in the liver: alcohol dehydrogenase (ADH, genes like ADH1B and ADH1C) turns ethanol into acetaldehyde.",
+            "Picture a two-runner relay."
+          ],
+          "mark": "turns ethanol into acetaldehyde"
+        },
+        {
+          "text": "The baton is nasty. Acetaldehyde is a mutagen and an animal carcinogen that damages DNA. The handover is the dangerous part.",
+          "cue": "☣️ the baton",
+          "fact": {
+            "claim": "Brooks et al. 2009: acetaldehyde, made from ethanol by ADH, is a mutagen and animal carcinogen that causes DNA damage.",
+            "src": "brooks2009"
+          },
+          "beats": [
+            "The baton is nasty.",
+            "Acetaldehyde is a mutagen and an animal carcinogen that damages DNA.",
+            "The handover is the dangerous part."
+          ],
+          "mark": "The handover is the dangerous part."
+        },
+        {
+          "text": "Step two: ALDH2 in your mitochondria turns acetaldehyde into acetate. The liver averages about 7 g of alcohol an hour, so one US drink takes about two hours (our maths).",
+          "cue": "⏱️ two hours",
+          "fact": {
+            "claim": "Cederbaum 2012: mitochondrial low-Km ALDH oxidises most acetaldehyde to acetate; average elimination is about 7 g/hour. With NIAAA's 14 g US drink, that is about 2 hours per drink (our arithmetic).",
+            "src": "cederbaum2012"
+          },
+          "beats": [
+            "Step two: ALDH2 in your mitochondria turns acetaldehyde into acetate.",
+            "The liver averages about 7 g of alcohol an hour, so one US drink takes about two hours (our maths)."
+          ],
+          "mark": "about two hours"
+        },
+        {
+          "text": "Who it bends for: a common East Asian variant, ALDH2*2, cuts the enzyme's activity over 100-fold even with one copy. About 36% of East Asians flush.",
+          "cue": "🔴 the flush",
+          "fact": {
+            "claim": "Brooks et al. 2009: about 36% of East Asians (Japanese, Chinese, Koreans) show the flushing response; in ALDH2 Lys/Glu heterozygotes the reduction in ALDH2 activity is more than 100-fold.",
+            "src": "brooks2009"
+          },
+          "beats": [
+            "Who it bends for: a common East Asian variant, ALDH2*2, cuts the enzyme's activity over 100-fold even with one copy.",
+            "About 36% of East Asians flush."
+          ],
+          "mark": "Who it bends for"
+        },
+        {
+          "text": "Backup route: CYP2E1 handles about 10% at low levels and more as levels climb. Heavy drinking ramps it up, which also changes how some medicines are processed.",
+          "cue": "🔁 backup route",
+          "fact": {
+            "claim": "Cederbaum 2012: at low alcohol concentrations CYP2E1 may account for about 10% of the liver's alcohol-oxidising capacity, rising in relevance at higher blood alcohol; CYP2E1 is induced by chronic alcohol and affects drug metabolism.",
+            "src": "cederbaum2012"
+          },
+          "beats": [
+            "Backup route: CYP2E1 handles about 10% at low levels and more as levels climb.",
+            "Heavy drinking ramps it up, which also changes how some medicines are processed."
+          ],
+          "mark": "changes how some medicines are processed"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Lab sleep recordings show alcohol speeds sleep onset, then fragments the second half of the night and delays the first REM. It is not a sleep aid.",
+          "cue": "🌙 the night",
+          "fact": {
+            "claim": "Ebrahim et al. 2013 review of sleep studies in healthy volunteers: at all doses alcohol shortens sleep onset, consolidates the first half and increases disruption in the second half; onset of the first REM period is delayed at all doses.",
+            "src": "ebrahim2013"
+          },
+          "beats": [
+            "Lab sleep recordings show alcohol speeds sleep onset, then fragments the second half of the night and delays the first REM.",
+            "It is not a sleep aid."
+          ],
+          "mark": "It is not a sleep aid."
+        },
+        {
+          "text": "Both relay steps turn NAD+ into NADH, like filling every empty shopping bag at once. Short of empty bags, the liver slows fatty-acid oxidation and new glucose-making.",
+          "cue": "🛍️ full bags",
+          "fact": {
+            "claim": "Cederbaum 2012 (redox-ratio measurements): ADH and ALDH both reduce NAD+ to NADH; the lower NAD+/NADH ratio inhibits glycolysis, the citric acid cycle, pyruvate dehydrogenase, fatty acid oxidation and gluconeogenesis, and favours ketogenesis.",
+            "src": "cederbaum2012"
+          },
+          "beats": [
+            "Both relay steps turn NAD+ into NADH, like filling every empty shopping bag at once.",
+            "Short of empty bags, the liver slows fatty-acid oxidation and new glucose-making."
+          ],
+          "mark": "slows fatty-acid oxidation"
+        },
+        {
+          "text": "The flush-cancer link is case-control genetics: in Japan and Taiwan, ALDH2*2 carriers who drank had 3.7 to 18.1 times the odds of oesophageal cancer.",
+          "cue": "🧬 case-control",
+          "fact": {
+            "claim": "Brooks et al. 2009: case-control studies in Japan and Taiwan found odds ratios of 3.7 to 18.1 for oesophageal squamous cell carcinoma in drinking ALDH2 heterozygotes, after adjusting for alcohol intake.",
+            "src": "brooks2009"
+          },
+          "beats": [
+            "The flush-cancer link is case-control genetics: in Japan and Taiwan, ALDH2*2 carriers who drank had 3.7 to 18.1 times the odds of oesophageal cancer."
+          ],
+          "mark": "ALDH2*2 carriers who drank"
+        },
+        {
+          "text": "Brooks's estimate of 540 million ALDH2-deficient people counts Japanese, Chinese and Korean populations. South Asian and flushing? Don't assume it's this gene; ask a doctor.",
+          "cue": "🗺️ not your map",
+          "fact": {
+            "claim": "Brooks et al. 2009: based on Japanese, Chinese and Korean population sizes and ALDH2 deficiency frequencies, at least 540 million ALDH2-deficient individuals worldwide.",
+            "src": "brooks2009"
+          },
+          "beats": [
+            "Brooks's estimate of 540 million ALDH2-deficient people counts Japanese, Chinese and Korean populations.",
+            "South Asian and flushing? Don't assume it's this gene; ask a doctor."
+          ],
+          "mark": "Don't assume it's this gene"
+        },
+        {
+          "text": "Cutting back and slipped? That's a lapse, not a relapse: the next choice counts. Free, confidential, 24/7 referrals: SAMHSA, 1-800-662-4357.",
+          "cue": "🤝 next choice",
+          "fact": {
+            "claim": "SAMHSA's National Helpline, 1-800-662-4357, is a free, confidential, 24/7, 365-day-a-year treatment referral and information service.",
+            "src": "samhsa"
+          },
+          "beats": [
+            "Cutting back and slipped? That's a lapse, not a relapse: the next choice counts.",
+            "Free, confidential, 24/7 referrals: SAMHSA, 1-800-662-4357."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Alcohol journey check",
+    "items": [
+      {
+        "q": "What does ADH turn ethanol into?",
+        "options": ["Acetate", "Acetaldehyde", "Glucose"],
+        "answer": 1,
+        "why": "ADH makes acetaldehyde; ALDH2 then turns it into acetate.",
+        "src": "cederbaum2012"
+      },
+      {
+        "q": "Roughly how long does the liver need for one 14 g US drink?",
+        "options": ["15 minutes", "About two hours", "Exactly one hour, always"],
+        "answer": 1,
+        "why": "The liver averages about 7 g an hour, so about two hours per 14 g drink.",
+        "src": "cederbaum2012"
+      },
+      {
+        "q": "A drink before bed…",
+        "options": ["Improves the whole night", "Speeds sleep onset, then fragments the second half", "Has no effect"],
+        "answer": 1,
+        "why": "Sleep studies show faster onset, a consolidated first half and a disrupted second half.",
+        "src": "ebrahim2013"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your alcohol facts card",
+    "checklist": [
+      "Don't drink? Don't start; no health reason requires it",
+      "Under 21, pregnant, in recovery or on interacting medicines: no alcohol",
+      "Count in standard drinks: about 14 g each, about two liver-hours apiece",
+      "Skip alcohol as a sleep aid; it breaks up the second half of the night",
+      "Ask your pharmacist whether any of your medicines interact with alcohol",
+      "Flush when you drink? Treat it as a signal and talk to a doctor",
+      "Save SAMHSA's helpline: 1-800-662-4357"
+    ],
+    "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, never encourage me to start or keep drinking, and tell me when something needs a doctor.\nExplain how the body handles alcohol step by step (ADH, acetaldehyde, ALDH2, CYP2E1, the liver's redox shift, sleep), with one everyday analogy per idea and whether each fact comes from people or lab studies.\nIf I want to cut back, help me plan non-alcoholic drinks and evenings I'd enjoy, and treat a slip as a lapse, not a failure.\nIf I mention daily heavy drinking, shakes, medicines or pregnancy, tell me to talk to a doctor before changing anything, and give me the SAMHSA helpline.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you drink heavily every day, talk to a doctor before you stop: withdrawal can become life-threatening. Seizures, severe confusion, hallucinations or an irregular heartbeat mean call 911. For free, confidential, 24/7 referrals, call SAMHSA at 1-800-662-4357.",
+  "related": ["the-flush-is-a-signal", "dry-month-plate", "fatty-liver", "after-a-bad-night"],
+  "refs": {
+    "cdcModerate": {
+      "title": "About Moderate Alcohol Use (CDC)",
+      "url": "https://www.cdc.gov/alcohol/about-alcohol-use/moderate-alcohol-use.html"
+    },
+    "niaaaDrink": {
+      "title": "What Is A Standard Drink? (NIAAA)",
+      "url": "https://www.niaaa.nih.gov/alcohols-effects-health/what-standard-drink"
+    },
+    "cederbaum2012": {
+      "title": "Alcohol metabolism (Cederbaum, Clin Liver Dis 2012)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3484320/"
+    },
+    "niaaaHangover": {
+      "title": "Hangovers (NIAAA fact sheet)",
+      "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers"
+    },
+    "brooks2009": {
+      "title": "The alcohol flushing response: an unrecognized risk factor for esophageal cancer from alcohol consumption (Brooks et al., PLoS Med 2009)",
+      "url": "https://doi.org/10.1371/journal.pmed.1000050"
+    },
+    "ebrahim2013": {
+      "title": "Alcohol and sleep I: effects on normal sleep (Ebrahim et al., Alcohol Clin Exp Res 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23347102/"
+    },
+    "samhsa": {
+      "title": "SAMHSA's National Helpline",
+      "url": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+    }
+  }
+}

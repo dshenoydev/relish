@@ -1,0 +1,267 @@
+{
+  "slug": "taste-it-make-it",
+  "title": "Loved it? Cook it Saturday",
+  "dek": "Free work lunch is a tasting menu. Eat it, name the dish you loved, cook your version at the weekend.",
+  "skim": [
+    "If the free lunch is your lunch, eat it, and take seconds when offered.",
+    "Name the dish you loved: ask, snap the label, note what's in it.",
+    "Cook a five-ingredient version on Saturday and add it to your rotation."
+  ],
+  "hand": {
+    "word": "स्वाद",
+    "latin": "swaad",
+    "gloss": "taste"
+  },
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The day the catering was actually great",
+  "personas": ["P-Y7"],
+  "intents": [
+    "free food at work every day is that ok",
+    "free food at work",
+    "office catering",
+    "free lunch every day",
+    "event food",
+    "office party food",
+    "catering wala khana",
+    "make the dish at home",
+    "recreate restaurant dish",
+    "how to make the curry i had at work",
+    "copy a restaurant recipe",
+    "what was that dish called",
+    "learn a new dish",
+    "weekend cooking project",
+    "free food is my lunch"
+  ],
+  "tags": ["work", "free-food", "cooking", "curiosity", "weekend", "money"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-office-party",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "First, eat",
+      "steps": [
+        {
+          "text": "Thursday, 12:15. Someone ordered from the good place. The paneer thing is gone in eight minutes and you're still thinking about it at 3.",
+          "cue": "🍱 12:15 pm",
+          "beats": [
+            "Thursday, 12:15. Someone ordered from the good place.",
+            "The paneer thing is gone in eight minutes and you're still thinking about it at 3."
+          ],
+          "mark": "still thinking about it"
+        },
+        {
+          "text": "Rule one: if the free lunch is your lunch, eat it. Take the extra if it's offered. This is about adding, never skipping.",
+          "cue": "✅ eat it",
+          "beats": [
+            "Rule one: if the free lunch is your lunch, eat it.",
+            "Take the extra if it's offered.",
+            "This is about adding, never skipping."
+          ],
+          "mark": "the free lunch is your lunch"
+        },
+        {
+          "text": "Plenty of people at the platter are stretching a month. In 2024, 13.7% of US households were food insecure at some point.",
+          "cue": "🤝 no judging",
+          "fact": {
+            "claim": "USDA ERS: 13.7 percent (18.3 million) of US households were food insecure at some time during 2024.",
+            "src": "ersFoodSecurity"
+          },
+          "beats": [
+            "Plenty of people at the platter are stretching a month.",
+            "In 2024, 13.7% of US households were food insecure at some point."
+          ],
+          "mark": "stretching a month"
+        },
+        {
+          "text": "Who it bends for: allergies, halal, vegetarian, Jain, no-onion-garlic. Ask the organiser what's in each tray. Bonus: that's step one of learning the dish.",
+          "cue": "🏷️ ask first",
+          "beats": [
+            "Who it bends for: allergies, halal, vegetarian, Jain, no-onion-garlic.",
+            "Ask the organiser what's in each tray.",
+            "Bonus: that's step one of learning the dish."
+          ],
+          "mark": "Ask the organiser what's in each tray."
+        }
+      ]
+    },
+    {
+      "title": "Get curious",
+      "steps": [
+        {
+          "text": "Treat it like a free tasting menu. Pick the one dish you'd happily eat again. Just one.",
+          "cue": "⭐ one dish",
+          "beats": [
+            "Treat it like a free tasting menu.",
+            "Pick the one dish you'd happily eat again. Just one."
+          ],
+          "mark": "a free tasting menu"
+        },
+        {
+          "text": "Get its name. Snap the caterer's label or menu, or ask whoever ordered. 'Paneer thing' becomes paneer lababdar, and now you can search it.",
+          "cue": "📸 snap the label",
+          "beats": [
+            "Get its name.",
+            "Snap the caterer's label or menu, or ask whoever ordered.",
+            "'Paneer thing' becomes paneer lababdar, and now you can search it."
+          ],
+          "mark": "Get its name."
+        },
+        {
+          "text": "Taste like a detective. Smoky or tangy? Creamy from cashew or from cream? Whole spices or ground? Two notes in your phone.",
+          "cue": "🕵️ two notes",
+          "beats": [
+            "Taste like a detective.",
+            "Smoky or tangy? Creamy from cashew or from cream? Whole spices or ground?",
+            "Two notes in your phone."
+          ],
+          "mark": "Taste like a detective."
+        },
+        {
+          "text": "Liking a dish and feeling able to cook it go together. In a UK survey of 633 adults, both predicted eating more beans and lentils.",
+          "cue": "💛 liking + skill",
+          "fact": {
+            "claim": "Appleton 2024 (633 UK adults, cross-sectional): enjoyment and perceived cooking abilities were each important predictors of legume and pulse consumption; perceived ability reduced the importance of enjoyment.",
+            "src": "appleton2024"
+          },
+          "beats": [
+            "Liking a dish and feeling able to cook it go together.",
+            "In a UK survey of 633 adults, both predicted eating more beans and lentils."
+          ],
+          "mark": "feeling able to cook it"
+        }
+      ]
+    },
+    {
+      "title": "Make your version Saturday",
+      "steps": [
+        {
+          "text": "Search the dish, read two recipes, and cut it down to about five main ingredients. Your version, not the caterer's. Nani's rules don't apply.",
+          "cue": "✂️ five things",
+          "beats": [
+            "Search the dish, read two recipes, and cut it down to about five main ingredients.",
+            "Your version, not the caterer's. Nani's rules don't apply."
+          ],
+          "mark": "cut it down to about five"
+        },
+        {
+          "text": "Cook it Saturday, when nobody's rushing you. Make enough for two dinners. Compare it with your detective notes, then tweak one thing next time.",
+          "cue": "🍳 Saturday",
+          "beats": [
+            "Cook it Saturday, when nobody's rushing you.",
+            "Make enough for two dinners.",
+            "Compare it with your detective notes, then tweak one thing next time."
+          ],
+          "mark": "Cook it Saturday"
+        },
+        {
+          "text": "Keep it by adding, not cutting. Habit researchers advise picking a new action to add, at the same time and place, rather than giving one up.",
+          "cue": "➕ add it",
+          "fact": {
+            "claim": "Gardner, Lally & Wardle 2012: advise selecting a new behaviour rather than giving up an existing one, done at a consistent time and place within an existing routine.",
+            "src": "gardner2012"
+          },
+          "beats": [
+            "Keep it by adding, not cutting.",
+            "Habit researchers advise picking a new action to add, at the same time and place, rather than giving one up."
+          ],
+          "mark": "adding, not cutting"
+        },
+        {
+          "text": "So: Saturday is 'the dish from work' slot. One new dish a month and by next year you've got a rotation the office paid to inspire.",
+          "cue": "🗓️ a slot",
+          "beats": [
+            "So: Saturday is 'the dish from work' slot.",
+            "One new dish a month and by next year you've got a rotation the office paid to inspire."
+          ],
+          "mark": "'the dish from work' slot"
+        },
+        {
+          "text": "Don't expect it to feel automatic soon. In a habit study, routines took about 66 days on average, and some took far longer.",
+          "cue": "⏳ give it time",
+          "fact": {
+            "claim": "Lally et al. 2010 via BPS Research Digest: 82 people completed; automaticity plateaued after about 66 days on average, range 18 to a predicted 254 days.",
+            "src": "lallyBps"
+          },
+          "beats": [
+            "Don't expect it to feel automatic soon.",
+            "In a habit study, routines took about 66 days on average, and some took far longer."
+          ],
+          "mark": "Don't expect it to feel automatic soon."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Taste it, make it",
+    "items": [
+      {
+        "q": "Free catered lunch, and money's tight this month. The move?",
+        "options": ["Have a small plate to be good", "Eat it, and take the extra if it's offered", "Skip it and eat later"],
+        "answer": 1,
+        "why": "Free food is food. 13.7% of US households were food insecure in 2024; this piece is about adding, never skipping.",
+        "src": "ersFoodSecurity"
+      },
+      {
+        "q": "What helps a new dish stick?",
+        "options": ["Cutting something else out", "Adding it at a set time, like a Saturday slot", "Waiting until you feel like it"],
+        "answer": 1,
+        "why": "Habit advice: add a new behaviour at a consistent time and place, rather than giving one up.",
+        "src": "gardner2012"
+      },
+      {
+        "q": "Liking food and cooking skill: what did the UK survey find?",
+        "options": ["Only liking mattered", "Both predicted eating more pulses", "Neither mattered"],
+        "answer": 1,
+        "why": "Enjoyment and perceived cooking ability each predicted eating more legumes and pulses.",
+        "src": "appleton2024"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your taste-it card",
+    "checklist": [
+      "If the free lunch is your lunch, eat it, and take seconds when offered",
+      "Pick one dish you loved this week",
+      "Get its name: snap the label or ask who ordered",
+      "Write two tasting notes (smoky? tangy? creamy from what?)",
+      "Search it, read two recipes, trim to about five main ingredients",
+      "Cook it Saturday and make enough for two dinners",
+      "Tweak one thing next time, and keep a monthly 'dish from work' slot"
+    ],
+    "calendar": [
+      {
+        "title": "Cook the dish from work",
+        "time": "11:00",
+        "minutes": 75,
+        "repeat": "once",
+        "count": 1,
+        "note": "Your version, about five ingredients, enough for two dinners."
+      }
+    ],
+    "prompt": "Be my curious, encouraging older sister who loves to cook. I tasted a dish at a work lunch or event and want to make my own version this weekend.\nGround rules: whole foods, no supplements, no calorie counting, no talk of resisting free food (if it's my lunch, I eat it), Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me work out what the dish probably is from my description, then write a simpler home version with about five main ingredients, a shopping list, and enough for two dinners.\nTell me one thing to tweak next time to get closer to what I tasted.\nAsk me three questions first, then give me a recipe and plan for Saturday."
+  },
+  "careLine": "If free food is how you're getting through the month, the National Hunger Hotline (1-866-348-6479), Project Bread in Massachusetts (1-800-645-8333) or 211 can connect you to more. If you have a food allergy and react to catered food, use your prescribed treatment and call 911 for trouble breathing.",
+  "related": ["free-food-at-work", "deal-or-dinner", "cook-with-people", "first-time-cook"],
+  "refs": {
+    "ersFoodSecurity": {
+      "title": "Food Security in the U.S.: Key Statistics & Graphics (USDA ERS)",
+      "url": "https://www.ers.usda.gov/topics/food-nutrition-assistance/food-security-in-the-us/key-statistics-graphics"
+    },
+    "appleton2024": {
+      "title": "The importance of enjoyment, sensory properties and perceived cooking abilities in legume and pulse consumption: a questionnaire study",
+      "url": "https://doi.org/10.1017/s1368980024001058"
+    },
+    "gardner2012": {
+      "title": "Making health habitual: the psychology of 'habit-formation' and general practice",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505409/"
+    },
+    "lallyBps": {
+      "title": "How to form a habit (BPS Research Digest, on Lally et al. 2010)",
+      "url": "https://bps.org.uk/research-digest/how-form-habit"
+    }
+  }
+}

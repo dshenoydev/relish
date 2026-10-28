@@ -1,0 +1,297 @@
+{
+  "slug": "too-much-namak",
+  "title": "Too salty or too spicy?",
+  "dek": "Three dilution moves in five minutes, the truth about the potato trick, and milk for chili burn.",
+  "skim": [
+    "Add unsalted volume, swap out salty liquid, and serve with plain rice and roti.",
+    "Skip the potato trick; for chili burn, hand out milk, not soda.",
+    "Add salt in pinches near the end, and taste the gravy as you go."
+  ],
+  "hand": {
+    "word": "नमक",
+    "latin": "namak",
+    "gloss": "salt"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any dinner that went salty or fiery; peaks in hosting season, Oct–Dec",
+  "personas": [
+    "P-K08"
+  ],
+  "intents": [
+    "namak zyada ho gaya",
+    "sabzi mein namak zyada",
+    "dal mein namak zyada",
+    "too much salt in curry",
+    "oversalted dal fix",
+    "how to fix salty curry",
+    "does potato remove salt",
+    "potato salt trick",
+    "tooo salty",
+    "mirchi zyada ho gayi",
+    "too spicy how to fix",
+    "teekha ho gaya",
+    "curry too hot for kids",
+    "mouth burning chili",
+    "milk for spicy food",
+    "does yogurt help spice",
+    "in laws coming food too salty",
+    "fix spicy dal"
+  ],
+  "tags": [
+    "cooking-rescue",
+    "salt",
+    "spice",
+    "hosting",
+    "myths"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "r-rescue-pot",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The next five minutes",
+      "steps": [
+        {
+          "text": "The sabzi tastes like the sea and the in-laws just rang the bell. Breathe. Salty is a concentration problem, and concentration can be fixed.",
+          "cue": "🔔 doorbell",
+          "beats": [
+            "The sabzi tastes like the sea and the in-laws just rang the bell.",
+            "Breathe.",
+            "Salty is a concentration problem, and concentration can be fixed."
+          ],
+          "mark": "Salty is a concentration problem"
+        },
+        {
+          "text": "Move one: add unsalted volume. More of the same vegetable, rinsed canned chana, plain boiled potato, chopped tomato. Same salt, bigger pot, milder bite.",
+          "cue": "➕ add volume",
+          "beats": [
+            "Move one: add unsalted volume.",
+            "More of the same vegetable, rinsed canned chana, plain boiled potato, chopped tomato.",
+            "Same salt, bigger pot, milder bite."
+          ],
+          "mark": "add unsalted volume"
+        },
+        {
+          "text": "Move two, for dal or gravy: ladle out a cup of the salty liquid, top up with plain water, simmer a few minutes.",
+          "cue": "🥄 swap the liquid",
+          "beats": [
+            "Move two, for dal or gravy:",
+            "ladle out a cup of the salty liquid, top up with plain water, simmer a few minutes."
+          ],
+          "mark": "top up with plain water"
+        },
+        {
+          "text": "Now it's too thin? Simmer uncovered, or stir in 1 tablespoon cornstarch mixed with 2 tablespoons cool water.",
+          "cue": "🫗 thicken",
+          "fact": {
+            "claim": "Texas A&M AgriLife: thicken by reduction, or with a slurry of 1 tablespoon cornstarch to 2 tablespoons cool water.",
+            "src": "tamu-thicken"
+          },
+          "beats": [
+            "Now it's too thin?",
+            "Simmer uncovered, or stir in 1 tablespoon cornstarch mixed with 2 tablespoons cool water."
+          ],
+          "mark": "Simmer uncovered"
+        },
+        {
+          "text": "Move three: let the plate dilute it. Serve with plain rice, plain roti and unsalted dahi, and nobody will notice.",
+          "cue": "🍚 plain sides",
+          "beats": [
+            "Move three: let the plate dilute it.",
+            "Serve with plain rice, plain roti and unsalted dahi, and nobody will notice."
+          ],
+          "mark": "let the plate dilute it"
+        }
+      ]
+    },
+    {
+      "title": "The potato, honestly, and the fire",
+      "steps": [
+        {
+          "text": "The potato trick? Nobody has tested it in a peer-reviewed study. A potato may soak up some salty gravy, but there's no proof it pulls salt out. Dilute instead.",
+          "cue": "🥔 untested",
+          "beats": [
+            "The potato trick? Nobody has tested it in a peer-reviewed study.",
+            "A potato may soak up some salty gravy, but there's no proof it pulls salt out.",
+            "Dilute instead."
+          ],
+          "mark": "Dilute instead."
+        },
+        {
+          "text": "Too spicy instead? Hand out milk. In a 72-person taste test, whole and skim milk cut chili burn the most, and skim worked as well as whole.",
+          "cue": "🥛 milk, any kind",
+          "fact": {
+            "claim": "Nolden, Lenart and Hayes 2019 (n=72): whole milk, skim milk and a sweet fruit drink gave the largest reductions in capsaicin burn; whole and skim milk did not differ.",
+            "src": "nolden2019"
+          },
+          "beats": [
+            "Too spicy instead? Hand out milk.",
+            "In a 72-person taste test, whole and skim milk cut chili burn the most, and skim worked as well as whole."
+          ],
+          "mark": "Hand out milk."
+        },
+        {
+          "text": "A sweet fruit drink came close to milk. Water helped a little. Seltzer and other fizzy drinks did the least. Put down the soda.",
+          "cue": "🚫 skip the fizz",
+          "fact": {
+            "claim": "In the same trial, water reduced burn compared with no rinse, while carbonated drinks (seltzer, cola, non-alcoholic beer) were generally less effective.",
+            "src": "nolden2019"
+          },
+          "beats": [
+            "A sweet fruit drink came close to milk. Water helped a little.",
+            "Seltzer and other fizzy drinks did the least.",
+            "Put down the soda."
+          ],
+          "mark": "Put down the soda."
+        },
+        {
+          "text": "In the pot: add volume, stir in dahi off the heat, a pinch of jaggery. That's kitchen tradition, not a lab result. Put raita on the table.",
+          "cue": "🥣 raita on standby",
+          "beats": [
+            "In the pot: add volume, stir in dahi off the heat, a pinch of jaggery.",
+            "That's kitchen tradition, not a lab result.",
+            "Put raita on the table."
+          ],
+          "mark": "Put raita on the table."
+        }
+      ]
+    },
+    {
+      "title": "Why it matters, and next time",
+      "steps": [
+        {
+          "text": "Salt is worth watching anyway. WHO's adult limit is under 5 g of salt a day. The world averages about 11 g.",
+          "cue": "🧂 under 5 g",
+          "fact": {
+            "claim": "WHO recommends adults consume less than 2000 mg sodium (under 5 g salt) a day; the global adult average in 2021 was about 4,278 mg sodium, roughly 11 g salt.",
+            "src": "who-salt"
+          },
+          "beats": [
+            "Salt is worth watching anyway.",
+            "WHO's adult limit is under 5 g of salt a day.",
+            "The world averages about 11 g."
+          ],
+          "mark": "under 5 g of salt a day"
+        },
+        {
+          "text": "In a national Indian survey, adults averaged 8 g of salt a day, and fewer than a third knew high salt could affect health.",
+          "cue": "🇮🇳 8 g a day",
+          "fact": {
+            "claim": "National NCD Monitoring Survey, India (spot urine): mean salt intake 8.0 g/day (men 8.9, women 7.1); fewer than one-third of adults knew high salt intake could affect health.",
+            "src": "mathur2023"
+          },
+          "beats": [
+            "In a national Indian survey, adults averaged 8 g of salt a day,",
+            "and fewer than a third knew high salt could affect health."
+          ],
+          "mark": "fewer than a third knew"
+        },
+        {
+          "text": "If the sabzi is nearly done, then I add salt in pinches and taste the gravy. Salt goes in last, not first.",
+          "cue": "🤏 salt last",
+          "beats": [
+            "If the sabzi is nearly done, then I add salt in pinches and taste the gravy.",
+            "Salt goes in last, not first."
+          ],
+          "mark": "Salt goes in last, not first."
+        },
+        {
+          "text": "Still salty after all that? Serve it anyway, with plain rice. A slightly salty dinner with family beats a perfect one nobody is eating.",
+          "cue": "❤️ serve it",
+          "beats": [
+            "Still salty after all that? Serve it anyway, with plain rice.",
+            "A slightly salty dinner with family beats a perfect one nobody is eating."
+          ],
+          "mark": "Serve it anyway"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Salt and spice: true or not?",
+    "items": [
+      {
+        "claim": "A raw potato pulls salt out of curry.",
+        "verdict": "kind of",
+        "why": "Untested. It may soak up some salty gravy, but nobody has shown it removes salt. Adding unsalted volume is plain arithmetic; use that."
+      },
+      {
+        "claim": "Full-fat milk cools chili burn better than skim.",
+        "verdict": false,
+        "why": "In a 72-person trial, whole and skim milk worked equally well.",
+        "src": "nolden2019"
+      },
+      {
+        "claim": "Water is the best fix for a burning mouth.",
+        "verdict": false,
+        "why": "Water helped a little; milk and a sweet drink did far better.",
+        "src": "nolden2019"
+      },
+      {
+        "claim": "Most adults eat more salt than WHO advises.",
+        "verdict": true,
+        "why": "The world averages about 11 g of salt a day against a limit under 5 g.",
+        "src": "who-salt"
+      },
+      {
+        "claim": "Adding more unsalted dal or vegetables makes the dish taste less salty.",
+        "verdict": true,
+        "why": "Same salt, more food: the concentration drops."
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your salty-spicy rescue card",
+    "checklist": [
+      "Too salty: add unsalted volume (vegetables, rinsed chana, tomato, plain potato)",
+      "Dal or gravy: ladle out salty liquid and top up with water",
+      "Too thin after: simmer uncovered or add a cornstarch slurry",
+      "Too spicy: serve milk (skim is fine), dahi or raita, not water or soda",
+      "Serve with plain rice and roti to dilute on the plate",
+      "Next time, salt in pinches at the end"
+    ],
+    "prompt": "You are my kitchen rescue coach for a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nA dish I'm cooking turned out too salty or too spicy and guests are arriving soon.\nUse dilution (unsalted volume, swapping out liquid), plain sides, and milk or dahi for chili burn. Don't suggest the potato trick as a fix; it is untested.\nGive me the fastest fix for my dish in steps, and one habit so it doesn't happen again.\nAsk me three questions first (what dish, how salty or spicy, what's in my kitchen), then give me the fix."
+  },
+  "careLine": "Cooking for someone with high blood pressure, heart failure or kidney disease? Ask their doctor or a registered dietitian how much salt suits them. Mouth burn that comes with swelling of the lips or throat, or trouble breathing, is an emergency: call 911.",
+  "related": [
+    "rescue-the-gravy",
+    "back-on-track",
+    "heart-in-a-desi-kitchen",
+    "swap-it-in"
+  ],
+  "refs": {
+    "tamu-thicken": {
+      "title": "Thickening Your Sauces",
+      "url": "https://dinnertonight.tamu.edu/thickening-your-sauces/"
+    },
+    "nolden2019": {
+      "title": "Putting out the fire: efficacy of common beverages in reducing oral burn from capsaicin",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6620146/"
+    },
+    "who-salt": {
+      "title": "Salt reduction (WHO fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"
+    },
+    "mathur2023": {
+      "title": "Awareness, behavior, and determinants of dietary salt intake in adults: results from the National NCD Monitoring Survey, India",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10517942/"
+    }
+  }
+}

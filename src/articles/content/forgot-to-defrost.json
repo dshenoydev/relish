@@ -1,0 +1,330 @@
+{
+  "slug": "forgot-to-defrost",
+  "title": "The chicken is still frozen",
+  "dek": "7 pm, the bag is a brick. Cold water, microwave or cook it frozen, never the counter. Or pivot.",
+  "skim": [
+    "Thaw in cold water, in the microwave, or just cook it frozen.",
+    "Never thaw on the counter or in hot water; check 165°F.",
+    "Too tired? Pivot to egg bhurji or canned chana masala."
+  ],
+  "hand": {
+    "word": "बर्फ़",
+    "latin": "barf",
+    "gloss": "ice"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any weeknight the morning got away from you",
+  "personas": [
+    "P-K04"
+  ],
+  "intents": [
+    "forgot to defrost",
+    "forgot to defrost chicken",
+    "forgot to take chicken out",
+    "chicken still frozen",
+    "meat still frozen",
+    "can i cook frozen chicken",
+    "cook chicken from frozen",
+    "thaw chicken fast",
+    "defrost in microwave",
+    "thaw in cold water",
+    "thaw in hot water",
+    "left meat on counter to thaw",
+    "frozen chicken slow cooker",
+    "frozen chicken crock pot",
+    "keema frozen",
+    "defrost karna bhool gayi",
+    "chicken barf jaisa hai",
+    "dinner in an hour frozen meat"
+  ],
+  "tags": [
+    "food-safety",
+    "thawing",
+    "chicken",
+    "weeknight",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-timing",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Pick a route, right now",
+      "steps": [
+        {
+          "text": "7 pm. Kids at the table, the chicken in the freezer bag is a brick, and dinner was meant for 8. You have three safe routes. Pick one.",
+          "cue": "🧱 7 pm, still frozen",
+          "beats": [
+            "7 pm.",
+            "Kids at the table, the chicken in the freezer bag is a brick, and dinner was meant for 8.",
+            "You have three safe routes. Pick one."
+          ],
+          "mark": "three safe routes"
+        },
+        {
+          "text": "Route one, cold water: chicken in a leak-proof bag, under cold tap water, change the water every 30 minutes. A one-pound pack can thaw in an hour or less.",
+          "cue": "💧 cold, every 30 min",
+          "fact": {
+            "claim": "USDA FSIS: in a leak-proof bag submerged in cold tap water, changed every 30 minutes, a package of about a pound may thaw in an hour or less; cook it immediately once thawed.",
+            "src": "fsis-thaw"
+          },
+          "beats": [
+            "Route one, cold water:",
+            "chicken in a leak-proof bag, under cold tap water, change the water every 30 minutes.",
+            "A one-pound pack can thaw in an hour or less."
+          ],
+          "mark": "Route one, cold water"
+        },
+        {
+          "text": "Route two, the microwave's defrost setting. Then cook it straight away, because some edges start warming into the danger zone.",
+          "cue": "📟 defrost, then cook",
+          "fact": {
+            "claim": "USDA FSIS: after thawing in the microwave, cook immediately, because some areas of the food may become warm and begin to cook during thawing.",
+            "src": "fsis-thaw"
+          },
+          "beats": [
+            "Route two, the microwave's defrost setting.",
+            "Then cook it straight away, because some edges start warming into the danger zone."
+          ],
+          "mark": "cook it straight away"
+        },
+        {
+          "text": "Route three, cook it frozen. It's safe from the frozen state; it just takes about 50% longer. Great for curry: brown the masala, add the chicken, simmer longer.",
+          "cue": "⏱️ +50% time",
+          "fact": {
+            "claim": "USDA FSIS: it is safe to cook foods from the frozen state; cooking will take approximately 50% longer than for thawed or fresh meat and poultry.",
+            "src": "fsis-thaw"
+          },
+          "beats": [
+            "Route three, cook it frozen.",
+            "It's safe from the frozen state; it just takes about 50% longer.",
+            "Great for curry: brown the masala, add the chicken, simmer longer."
+          ],
+          "mark": "Route three, cook it frozen."
+        },
+        {
+          "text": "Check it's done: chicken to 165°F, keema and other ground meat to 160°F. A cheap probe thermometer is a weeknight hero.",
+          "cue": "🌡️ 165 / 160°F",
+          "fact": {
+            "claim": "FDA: cook poultry to 165°F and ground meat to 160°F, checked with a food thermometer.",
+            "src": "fda-handling"
+          },
+          "beats": [
+            "Check it's done: chicken to 165°F, keema and other ground meat to 160°F.",
+            "A cheap probe thermometer is a weeknight hero."
+          ],
+          "mark": "chicken to 165°F"
+        }
+      ]
+    },
+    {
+      "title": "The tempting shortcuts, and why not",
+      "steps": [
+        {
+          "text": "Hot water or the counter? Both are on USDA's no list. The outside sits in the danger zone while the middle's still frozen.",
+          "cue": "🚫 no hot water",
+          "fact": {
+            "claim": "USDA FSIS: perishable foods should never be thawed on the counter or in hot water; the outer layer can be in the Danger Zone between 40 and 140°F while the center is still frozen.",
+            "src": "fsis-thaw"
+          },
+          "beats": [
+            "Hot water or the counter? Both are on USDA's no list.",
+            "The outside sits in the danger zone while the middle's still frozen."
+          ],
+          "mark": "Both are on USDA's no list."
+        },
+        {
+          "text": "Left it on the counter all day? It sat out far longer than 2 hours. That one goes, sweetheart. Not worth the night you'd have.",
+          "cue": "🗑️ counter all day",
+          "fact": {
+            "claim": "USDA FSIS: perishable foods must not be left at room temperature for more than two hours; thawing on the counter all day is not considered safe.",
+            "src": "fsis-thaw"
+          },
+          "beats": [
+            "Left it on the counter all day?",
+            "It sat out far longer than 2 hours. That one goes, sweetheart.",
+            "Not worth the night you'd have."
+          ],
+          "mark": "That one goes"
+        },
+        {
+          "text": "Frozen chicken straight into the slow cooker, or the cooker's slow-cook mode? USDA says always thaw meat before it goes in a slow cooker.",
+          "cue": "🍲 slow cooker: thaw first",
+          "fact": {
+            "claim": "USDA FSIS: always thaw meat or poultry before putting it into a slow cooker.",
+            "src": "fsis-slow"
+          },
+          "beats": [
+            "Frozen chicken straight into the slow cooker, or the cooker's slow-cook mode?",
+            "USDA says always thaw meat before it goes in a slow cooker."
+          ],
+          "mark": "always thaw meat"
+        }
+      ]
+    },
+    {
+      "title": "The pivot, and next time",
+      "steps": [
+        {
+          "text": "Too tired for any route? Pivot. Egg bhurji with frozen peas and roti, cooked until yolk and white are firm. Dinner in fifteen.",
+          "cue": "🍳 bhurji pivot",
+          "fact": {
+            "claim": "FDA: cook eggs until both the yolk and the white are firm; scrambled eggs should not be runny.",
+            "src": "fda-eggs"
+          },
+          "beats": [
+            "Too tired for any route? Pivot.",
+            "Egg bhurji with frozen peas and roti, cooked until yolk and white are firm.",
+            "Dinner in fifteen."
+          ],
+          "mark": "Egg bhurji with frozen peas and roti"
+        },
+        {
+          "text": "Or chana masala from a can: drain, rinse, into the onion-tomato masala, squeeze of lemon. A 15-minute curry nobody will call a backup.",
+          "cue": "🥫 canned chana",
+          "beats": [
+            "Or chana masala from a can:",
+            "drain, rinse, into the onion-tomato masala, squeeze of lemon.",
+            "A 15-minute curry nobody will call a backup."
+          ],
+          "mark": "chana masala from a can"
+        },
+        {
+          "text": "Next time: Sunday night, move Monday and Tuesday's packs to the fridge. Chicken needs a full day there. Your if-then: if it's still frozen at 6, then I cook it frozen.",
+          "cue": "🃏 if-then",
+          "fact": {
+            "claim": "USDA FSIS: even small amounts of frozen food, such as a pound of ground meat or boneless chicken breasts, require a full day to thaw in the refrigerator.",
+            "src": "fsis-thaw"
+          },
+          "beats": [
+            "Next time: Sunday night, move Monday and Tuesday's packs to the fridge.",
+            "Chicken needs a full day there.",
+            "Your if-then: if it's still frozen at 6, then I cook it frozen."
+          ],
+          "mark": "Chicken needs a full day there."
+        },
+        {
+          "text": "Freeze meat flat, in meal-size bags, with the date on. One pack, one dinner, no chiselling a brick apart at 7 pm.",
+          "cue": "📦 freeze flat",
+          "beats": [
+            "Freeze meat flat, in meal-size bags, with the date on.",
+            "One pack, one dinner, no chiselling a brick apart at 7 pm."
+          ],
+          "mark": "Freeze meat flat"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Thaw check",
+    "items": [
+      {
+        "q": "Fastest safe way to thaw a pound of chicken?",
+        "options": [
+          "Hot water in the sink",
+          "Cold water, changed every 30 minutes",
+          "On the counter near the stove"
+        ],
+        "answer": 1,
+        "why": "Cold water in a leak-proof bag, changed every 30 minutes, can thaw a pound in an hour or less.",
+        "src": "fsis-thaw"
+      },
+      {
+        "q": "Can you cook chicken curry from frozen?",
+        "options": [
+          "Yes, about 50% longer",
+          "No, never",
+          "Only in a slow cooker"
+        ],
+        "answer": 0,
+        "why": "Cooking from frozen is safe; it takes about 50% longer.",
+        "src": "fsis-thaw"
+      },
+      {
+        "q": "Frozen chicken into the slow cooker in the morning?",
+        "options": [
+          "Fine",
+          "Thaw it first",
+          "Fine on high"
+        ],
+        "answer": 1,
+        "why": "USDA says always thaw meat or poultry before putting it in a slow cooker.",
+        "src": "fsis-slow"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your still-frozen card",
+    "checklist": [
+      "Cold water in a leak-proof bag, changed every 30 minutes, then cook right away",
+      "Or microwave-defrost, then cook right away",
+      "Or cook from frozen, about 50% longer",
+      "Never thaw on the counter or in hot water",
+      "Thaw before anything goes in a slow cooker",
+      "Chicken to 165°F, keema to 160°F",
+      "Backup: egg bhurji with frozen peas, or canned chana masala",
+      "Sunday night: move two packs to the fridge"
+    ],
+    "shop": [
+      "Eggs",
+      "Frozen peas",
+      "Canned chana",
+      "Onions",
+      "Tomatoes",
+      "Whole wheat atta"
+    ],
+    "calendar": [
+      {
+        "title": "Fridge-thaw the next two dinners",
+        "time": "21:00",
+        "minutes": 2,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Move two meal-size packs from freezer to fridge. They need a full day."
+      }
+    ],
+    "prompt": "You are my weeknight dinner coach for a South Asian family kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, follow USDA and FDA thawing rules, and tell me when something needs a doctor.\nI often get home and find the chicken or keema still frozen, and the kids are hungry.\nGive me a decision card: when to use cold water, the microwave or cook-from-frozen, and how to adapt a curry for frozen meat.\nAlso give me three no-meat backup dinners that take 15 minutes.\nNever suggest thawing on the counter, in hot water or in a slow cooker.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If someone gets vomiting, diarrhea or stomach cramps after a meal, keep them sipping fluids; see a doctor for bloody diarrhea, a fever above 102°F, vomiting that stops them keeping liquids down, or signs of dehydration.",
+  "related": [
+    "nothing-in-the-fridge",
+    "forgot-to-soak",
+    "back-on-track",
+    "sunday-pot"
+  ],
+  "refs": {
+    "fsis-thaw": {
+      "title": "The Big Thaw — Safe Defrosting Methods",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods"
+    },
+    "fsis-slow": {
+      "title": "Slow Cookers and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/slow-cookers-and-food-safety"
+    },
+    "fda-handling": {
+      "title": "Safe Food Handling",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling"
+    },
+    "fda-eggs": {
+      "title": "What You Need to Know About Egg Safety",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety"
+    }
+  }
+}

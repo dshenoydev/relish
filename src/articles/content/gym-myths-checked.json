@@ -1,0 +1,319 @@
+{
+  "slug": "gym-myths-checked",
+  "title": "Yolks, soy, windows: checked",
+  "dek": "Bin the yolks, fear the tofu, sprint to the shake. Five gym myths against the trials, and what to eat instead.",
+  "skim": [
+    "Eat the whole egg; tofu and soya chunks are fine protein.",
+    "Total protein over the day matters more than a 30-minute window.",
+    "Light or heavy builds size if you push hard; bulk slowly, not dirty."
+  ],
+  "hand": {
+    "word": "सच",
+    "latin": "sach",
+    "gloss": "truth"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When the locker-room advice gets loud",
+  "personas": ["P-X7", "P-X3"],
+  "intents": [
+    "gym myths",
+    "bro science",
+    "egg yolk bad for gym",
+    "should i eat egg yolk",
+    "egg white vs whole egg",
+    "soy testosterone",
+    "soy estrogen men",
+    "soya chunks side effects for men",
+    "anabolic window",
+    "protein within 30 minutes",
+    "30 gram protein limit",
+    "light weights for muscle",
+    "toning vs building",
+    "dirty bulk",
+    "more protein more muscle",
+    "do i need a protein shake after gym"
+  ],
+  "tags": ["myths", "protein", "eggs", "soy", "lifting"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-lift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The egg",
+      "steps": [
+        {
+          "text": "Leg day, then six egg whites on a plate and a sad pile of yolks in the bin. Stop. The yolk was pulling its weight.",
+          "cue": "🥚 save the yolk",
+          "beats": [
+            "Leg day, then six egg whites on a plate and a sad pile of yolks in the bin.",
+            "Stop.",
+            "The yolk was pulling its weight."
+          ],
+          "mark": "The yolk was pulling its weight."
+        },
+        {
+          "text": "In a crossover trial of 10 trained men, whole eggs after lifting built more muscle protein than egg whites with the same protein.",
+          "cue": "🍳 whole wins",
+          "fact": {
+            "claim": "van Vliet et al. 2017 crossover trial (10 resistance-trained men): whole eggs (18 g protein, 17 g fat) after resistance exercise stimulated more myofibrillar protein synthesis than egg whites matched for protein.",
+            "src": "vanVliet2017"
+          },
+          "beats": [
+            "In a crossover trial of 10 trained men,",
+            "whole eggs after lifting built more muscle protein than egg whites with the same protein."
+          ],
+          "mark": "whole eggs after lifting built more"
+        },
+        {
+          "text": "The likely reason: whole egg did more to move the muscle-building switch, mTOR, into place. Something beyond protein in the yolk seems to help.",
+          "cue": "🔧 the switch",
+          "fact": {
+            "claim": "Abou Sawan et al. 2018 (same trial): only whole-egg ingestion increased mTOR colocalisation with the lysosome after exercise, suggesting non-protein dietary factors influence the post-exercise response.",
+            "src": "abouSawan2018"
+          },
+          "beats": [
+            "The likely reason: whole egg did more to move the muscle-building switch, mTOR, into place.",
+            "Something beyond protein in the yolk seems to help."
+          ],
+          "mark": "Something beyond protein in the yolk"
+        },
+        {
+          "text": "Where it bends: ten young men is a small study. If your doctor has you watching cholesterol, ask how many eggs fit your week.",
+          "cue": "🩺 bends here",
+          "beats": [
+            "Where it bends: ten young men is a small study.",
+            "If your doctor has you watching cholesterol, ask how many eggs fit your week."
+          ],
+          "mark": "ask how many eggs fit your week"
+        }
+      ]
+    },
+    {
+      "title": "Soy, the window, the 30 g cap",
+      "steps": [
+        {
+          "text": "Myth: soy lowers testosterone. A meta-analysis of 41 studies found no effect on testosterone or estrogen in men, whatever the dose or duration.",
+          "cue": "🌱 soy is fine",
+          "fact": {
+            "claim": "Reed et al. 2021 meta-analysis (41 studies): no significant effect of soy protein or isoflavones on total or free testosterone, estradiol, estrone or SHBG in men, regardless of dose or study duration.",
+            "src": "reed2021"
+          },
+          "beats": [
+            "Myth: soy lowers testosterone.",
+            "A meta-analysis of 41 studies found no effect on testosterone or estrogen in men, whatever the dose or duration."
+          ],
+          "mark": "no effect on testosterone or estrogen"
+        },
+        {
+          "text": "So tofu bhurji and soya chunk curry count. Firm tofu has about 17 g of protein per 100 g.",
+          "cue": "🍲 tofu bhurji",
+          "fact": {
+            "claim": "USDA FoodData Central (SR Legacy 172475): firm tofu prepared with calcium sulfate has 17.27 g protein per 100 g.",
+            "src": "fdcTofu"
+          },
+          "beats": [
+            "So tofu bhurji and soya chunk curry count.",
+            "Firm tofu has about 17 g of protein per 100 g."
+          ],
+          "mark": "tofu bhurji and soya chunk curry count"
+        },
+        {
+          "text": "Myth: eat within 30 minutes or lose your gains. Once total protein was accounted for, timing made no difference to strength or size.",
+          "cue": "⏰ no stopwatch",
+          "fact": {
+            "claim": "Schoenfeld, Aragon & Krieger 2013 meta-regression: with covariates controlled, protein timing had no significant effect on strength or hypertrophy; total protein intake was the strongest predictor of hypertrophy.",
+            "src": "schoenfeld2013"
+          },
+          "beats": [
+            "Myth: eat within 30 minutes or lose your gains.",
+            "Once total protein was accounted for, timing made no difference to strength or size."
+          ],
+          "mark": "timing made no difference"
+        },
+        {
+          "text": "What mattered was the day's total. Eat a proper meal when you get home; no need to sprint past the locker room.",
+          "cue": "🏠 dinner counts",
+          "fact": {
+            "claim": "Schoenfeld et al. 2013: consuming adequate protein together with resistance exercise is the key factor for maximising muscle protein accretion; total protein intake predicted hypertrophy most strongly.",
+            "src": "schoenfeld2013"
+          },
+          "beats": [
+            "What mattered was the day's total.",
+            "Eat a proper meal when you get home; no need to sprint past the locker room."
+          ],
+          "mark": "the day's total"
+        },
+        {
+          "text": "Myth: your body can only use 30 g at once. In a tracer study, 100 g gave a bigger, longer response than 25 g, with little burned off.",
+          "cue": "🍽️ no 30 g cap",
+          "fact": {
+            "claim": "Trommelen et al. 2023: ingesting 100 g protein after exercise gave a greater and more prolonged (>12 h) anabolic response than 25 g, with a negligible effect on amino acid oxidation.",
+            "src": "trommelen2023"
+          },
+          "beats": [
+            "Myth: your body can only use 30 g at once.",
+            "In a tracer study, 100 g gave a bigger, longer response than 25 g, with little burned off."
+          ],
+          "mark": "your body can only use 30 g"
+        }
+      ]
+    },
+    {
+      "title": "Light weights, dirty bulks, endless protein",
+      "steps": [
+        {
+          "text": "Myth: light weights only 'tone'. Across 21 studies with sets taken to failure, light and heavy loads built similar size. Heavy still won for max strength.",
+          "cue": "🪶 light works",
+          "fact": {
+            "claim": "Schoenfeld et al. 2017 meta-analysis (21 studies, sets to failure): hypertrophy was similar between low- and high-load training, while 1RM strength gains favoured high loads.",
+            "src": "schoenfeld2017"
+          },
+          "beats": [
+            "Myth: light weights only 'tone'.",
+            "Across 21 studies with sets taken to failure, light and heavy loads built similar size.",
+            "Heavy still won for max strength."
+          ],
+          "mark": "light and heavy loads built similar size"
+        },
+        {
+          "text": "Myth: dirty bulk to grow. A review of natural lifters recommends a modest surplus and slow gain, to add muscle without needless fat.",
+          "cue": "🍕 no dirty bulk",
+          "fact": {
+            "claim": "Iraki et al. 2019 narrative review: in the off-season, natural bodybuilders should use a modest energy surplus with slow weekly gain, aiming to increase muscle without adding unnecessary body fat.",
+            "src": "iraki2019"
+          },
+          "beats": [
+            "Myth: dirty bulk to grow.",
+            "A review of natural lifters recommends a modest surplus and slow gain, to add muscle without needless fat."
+          ],
+          "mark": "a modest surplus and slow gain"
+        },
+        {
+          "text": "Myth: more protein, more muscle, forever. In 49 pooled trials, lean-mass gains levelled off at about 1.6 g per kg a day.",
+          "cue": "🧱 a ceiling",
+          "fact": {
+            "claim": "Morton et al. 2018 meta-analysis of 49 RCTs: protein intakes above about 1.6 g/kg/day gave no further gains in fat-free mass.",
+            "src": "morton2018"
+          },
+          "beats": [
+            "Myth: more protein, more muscle, forever.",
+            "In 49 pooled trials, lean-mass gains levelled off at about 1.6 g per kg a day."
+          ],
+          "mark": "lean-mass gains levelled off"
+        },
+        {
+          "text": "Spot a myth by its sales pitch. If the fix is a tub, a stack or a stopwatch, check the trial before your wallet.",
+          "cue": "🕵️ follow the pitch",
+          "beats": [
+            "Spot a myth by its sales pitch.",
+            "If the fix is a tub, a stack or a stopwatch, check the trial before your wallet."
+          ],
+          "mark": "check the trial before your wallet"
+        },
+        {
+          "text": "If no amount of progress feels big enough, or you're eyeing boosters, read 'Big enough is a feeling'. Legal youth performance products often turn out contaminated.",
+          "cue": "🤍 big enough",
+          "fact": {
+            "claim": "LaBotz et al. 2016 AAP clinical report: concerns about legal performance-enhancing substances in youth include high rates of product contamination and correlation with future anabolic steroid use.",
+            "src": "labotz2016"
+          },
+          "beats": [
+            "If no amount of progress feels big enough, or you're eyeing boosters, read 'Big enough is a feeling'.",
+            "Legal youth performance products often turn out contaminated."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Myth or not?",
+    "items": [
+      {
+        "claim": "Throw away the yolks for better gains.",
+        "verdict": false,
+        "why": "Whole eggs after lifting built more muscle protein than protein-matched egg whites in a small trial.",
+        "src": "vanVliet2017"
+      },
+      {
+        "claim": "Soy lowers testosterone in men.",
+        "verdict": false,
+        "why": "Across 41 studies, soy and isoflavones did not change testosterone or estrogen, at any dose or duration.",
+        "src": "reed2021"
+      },
+      {
+        "claim": "Miss the 30-minute window and you lose your gains.",
+        "verdict": false,
+        "why": "With total protein accounted for, timing made no significant difference.",
+        "src": "schoenfeld2013"
+      },
+      {
+        "claim": "Light weights can build muscle size.",
+        "verdict": true,
+        "why": "Taken to failure, light and heavy loads built similar size; heavy still wins for max strength.",
+        "src": "schoenfeld2017"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your myth-buster card",
+    "checklist": [
+      "Eat the whole egg (ask your doctor if you're watching cholesterol)",
+      "Put tofu or soya chunks on the menu this week",
+      "Eat a proper meal after training, whenever you get home",
+      "Count protein stops across the day, not minutes after the gym",
+      "Mix heavy and lighter sets; push both hard",
+      "Bulk slowly, with real meals",
+      "Before buying a tub, look for the trial"
+    ],
+    "shop": ["Eggs", "Firm tofu", "Soya chunks", "Paneer", "Dahi", "Masoor dal", "Rice", "Atta", "Peanuts", "Milk"],
+    "prompt": "Be my practical older sister who reads the research. I keep hearing gym advice about egg yolks, soy, the 30-minute window, the 30 g limit and dirty bulking, and I want to know what to actually eat.\nGround rules: whole foods only, no supplements, powders or boosters, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me build a week of meals with whole eggs or tofu, protein spread across the day, and a slow, real-food approach if I want to gain size.\nIf I mention steroids, boosters, never feeling big enough, or cutting food to look a certain way, point me to a doctor and the ANAD helpline.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If no amount of muscle ever feels like enough, or you're thinking about steroids or boosters, talk to your doctor; ANAD's free eating-disorders helpline (1-888-375-7767) is open to everyone, including people worried about muscle. If you've been told to watch cholesterol, ask your doctor how eggs fit.",
+  "related": ["bulk-without-the-junk", "never-big-enough", "dal-chawal-full-set", "protein-spread-or-total"],
+  "refs": {
+    "vanVliet2017": {
+      "title": "Consumption of whole eggs promotes greater stimulation of postexercise muscle protein synthesis than consumption of isonitrogenous amounts of egg whites in young men",
+      "url": "https://doi.org/10.3945/ajcn.117.159855"
+    },
+    "abouSawan2018": {
+      "title": "Whole egg, but not egg white, ingestion induces mTOR colocalization with the lysosome after resistance exercise",
+      "url": "https://doi.org/10.1152/ajpcell.00225.2018"
+    },
+    "reed2021": {
+      "title": "Neither soy nor isoflavone intake affects male reproductive hormones: An expanded and updated meta-analysis of clinical studies",
+      "url": "https://doi.org/10.1016/j.reprotox.2020.12.019"
+    },
+    "fdcTofu": {
+      "title": "Tofu, raw, firm, prepared with calcium sulfate (USDA FoodData Central, SR Legacy 172475)",
+      "url": "https://fdc.nal.usda.gov/food-details/172475/nutrients"
+    },
+    "schoenfeld2013": {
+      "title": "The effect of protein timing on muscle strength and hypertrophy: a meta-analysis",
+      "url": "https://doi.org/10.1186/1550-2783-10-53"
+    },
+    "trommelen2023": {
+      "title": "The anabolic response to protein ingestion during recovery from exercise has no upper limit in magnitude and duration in vivo in humans",
+      "url": "https://doi.org/10.1016/j.xcrm.2023.101324"
+    },
+    "schoenfeld2017": {
+      "title": "Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis",
+      "url": "https://doi.org/10.1519/JSC.0000000000002200"
+    },
+    "iraki2019": {
+      "title": "Nutrition Recommendations for Bodybuilders in the Off-Season: A Narrative Review",
+      "url": "https://doi.org/10.3390/sports7070154"
+    },
+    "morton2018": {
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608"
+    },
+    "labotz2016": {
+      "title": "Use of Performance-Enhancing Substances (AAP clinical report)",
+      "url": "https://doi.org/10.1542/peds.2016-1300"
+    }
+  }
+}

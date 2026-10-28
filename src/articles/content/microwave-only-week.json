@@ -1,0 +1,345 @@
+{
+  "slug": "microwave-only-week",
+  "title": "Stove's dead. Microwave works",
+  "dek": "Broken stove, empty cylinder or a kitchen in boxes: a week of protein and sabzi from a microwave and kettle.",
+  "skim": [
+    "Make a microwave chana-spinach bowl tonight, and rinse canned beans first.",
+    "Cover, stir and turn; let food stand; check reheats with a thermometer.",
+    "Lean on frozen sabzi and pulses, and rotate four simple plates all week."
+  ],
+  "hand": {
+    "word": "जुगाड़",
+    "latin": "jugaad",
+    "gloss": "making it work"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any week without a stove; peaks in move-in season",
+  "personas": [
+    "P-K07",
+    "P-D-08"
+  ],
+  "intents": [
+    "stove broken what to eat",
+    "no stove",
+    "gas cylinder khatam",
+    "cylinder khatam kya banaye",
+    "only microwave",
+    "microwave only meals indian",
+    "kettle only food",
+    "kettle poha",
+    "microwave dal",
+    "microwave eggs safe",
+    "microwave food cold in middle",
+    "kitchen renovation meals",
+    "no kitchen for weeks",
+    "moving week food",
+    "dorm food no kitchen",
+    "hotel room food healthy",
+    "can i eat raw sprouts",
+    "how to reheat dal in microwave safely"
+  ],
+  "tags": [
+    "microwave",
+    "no-stove",
+    "renovation",
+    "moving",
+    "food-safety",
+    "pulses"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-move-in",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Tonight, in ten minutes",
+      "steps": [
+        {
+          "text": "The landlord says the repair is a week out. Or the cylinder ran out on a Sunday. Fine. A microwave and a kettle can feed you well for seven days.",
+          "cue": "🔌 two appliances",
+          "beats": [
+            "The landlord says the repair is a week out.",
+            "Or the cylinder ran out on a Sunday.",
+            "Fine.",
+            "A microwave and a kettle can feed you well for seven days."
+          ],
+          "mark": "A microwave and a kettle"
+        },
+        {
+          "text": "Tonight's bowl: a can of chana, frozen spinach, a spoon of canned tomato, jeera, salt. Cover, microwave, stir, microwave again. Dinner, with protein and greens.",
+          "cue": "🥫 chana bowl",
+          "beats": [
+            "Tonight's bowl: a can of chana, frozen spinach, a spoon of canned tomato, jeera, salt.",
+            "Cover, microwave, stir, microwave again.",
+            "Dinner, with protein and greens."
+          ],
+          "mark": "Tonight's bowl"
+        },
+        {
+          "text": "Rinse that can first. In a University of Tennessee test, draining cut the sodium in canned beans by 36%, and draining plus rinsing by 41%.",
+          "cue": "🚰 rinse it",
+          "fact": {
+            "claim": "Jones and Mount (University of Tennessee) found draining alone reduced sodium in canned beans by 36%, and draining plus rinsing by 41%.",
+            "src": "td-beans"
+          },
+          "beats": [
+            "Rinse that can first.",
+            "In a University of Tennessee test, draining cut the sodium in canned beans by 36%,",
+            "and draining plus rinsing by 41%."
+          ],
+          "mark": "Rinse that can first."
+        },
+        {
+          "text": "Kettle only? Pour boiling water over poha, cover two minutes, drain. Add peanuts, onion, lemon and a can of tuna or chana. Done.",
+          "cue": "☕ kettle poha",
+          "beats": [
+            "Kettle only?",
+            "Pour boiling water over poha, cover two minutes, drain.",
+            "Add peanuts, onion, lemon and a can of tuna or chana.",
+            "Done."
+          ],
+          "mark": "Pour boiling water over poha"
+        }
+      ]
+    },
+    {
+      "title": "The microwave rules that matter",
+      "steps": [
+        {
+          "text": "Microwaves heat unevenly: hot edge, cold middle. So cover the bowl, stir, and turn it partway through.",
+          "cue": "🔄 cover, stir",
+          "fact": {
+            "claim": "FDA: when cooking in a microwave oven, cover food, stir, and rotate for even cooking.",
+            "src": "fda-handling"
+          },
+          "beats": [
+            "Microwaves heat unevenly: hot edge, cold middle.",
+            "So cover the bowl, stir, and turn it partway through."
+          ],
+          "mark": "cover the bowl, stir, and turn it"
+        },
+        {
+          "text": "Then wait a few minutes. Standing time lets the cold spots soak up heat from the hot ones, so the food finishes cooking.",
+          "cue": "⏳ let it stand",
+          "fact": {
+            "claim": "CDC: letting food sit for a few minutes after microwaving allows cold spots to absorb heat from hotter areas.",
+            "src": "cdc-foursteps"
+          },
+          "beats": [
+            "Then wait a few minutes.",
+            "Standing time lets the cold spots soak up heat from the hot ones, so the food finishes cooking."
+          ],
+          "mark": "Then wait a few minutes."
+        },
+        {
+          "text": "Reheated leftovers should reach 165°F. A cheap food thermometer settles every argument. Poke the middle, not the edge.",
+          "cue": "🌡️ 165°F",
+          "fact": {
+            "claim": "CDC: when reheating, use a food thermometer to make sure microwaved food reaches 165°F.",
+            "src": "cdc-foursteps"
+          },
+          "beats": [
+            "Reheated leftovers should reach 165°F.",
+            "A cheap food thermometer settles every argument.",
+            "Poke the middle, not the edge."
+          ],
+          "mark": "Poke the middle, not the edge."
+        },
+        {
+          "text": "Egg in a mug: whisk, microwave in short bursts, stir between. It's done when yolk and white are firm, with nothing runny.",
+          "cue": "🥚 mug bhurji",
+          "fact": {
+            "claim": "FDA: cook eggs until both yolks and whites are firm.",
+            "src": "fda-eggs"
+          },
+          "beats": [
+            "Egg in a mug: whisk, microwave in short bursts, stir between.",
+            "It's done when yolk and white are firm, with nothing runny."
+          ],
+          "mark": "microwave in short bursts"
+        },
+        {
+          "text": "Moong sprouts? Cook them thoroughly. Raw sprouts are a real risk for anyone over 65, under 5, pregnant, or with a weak immune system.",
+          "cue": "🌱 cook sprouts",
+          "fact": {
+            "claim": "CDC: cook sprouts thoroughly; it is especially important for older adults, children under 5, people with weakened immune systems and pregnant women to avoid raw sprouts.",
+            "src": "cdc-sprouts"
+          },
+          "beats": [
+            "Moong sprouts? Cook them thoroughly.",
+            "Raw sprouts are a real risk for anyone over 65, under 5, pregnant, or with a weak immune system."
+          ],
+          "mark": "Cook them thoroughly."
+        }
+      ]
+    },
+    {
+      "title": "Make the week easy",
+      "steps": [
+        {
+          "text": "If the stove dies, then I make the chana bowl. One fallback, decided now, beats seven nights of 'what do I even eat'.",
+          "cue": "🃏 if-then card",
+          "beats": [
+            "If the stove dies, then I make the chana bowl.",
+            "One fallback, decided now, beats seven nights of 'what do I even eat'."
+          ],
+          "mark": "One fallback, decided now"
+        },
+        {
+          "text": "Frozen sabzi is your vegetable stall this week. Frozen produce mostly kept its vitamins as well as fresh, and often beat fresh kept five days.",
+          "cue": "🧊 frozen counts",
+          "fact": {
+            "claim": "Across eight fruits and vegetables, frozen samples mostly matched fresh for vitamin C, beta-carotene and folate, and beat five-day refrigerated fresh more often than the reverse (industry-funded study).",
+            "src": "li2017"
+          },
+          "beats": [
+            "Frozen sabzi is your vegetable stall this week.",
+            "Frozen produce mostly kept its vitamins as well as fresh, and often beat fresh kept five days."
+          ],
+          "mark": "Frozen sabzi is your vegetable stall"
+        },
+        {
+          "text": "Let pulses carry the protein. A 2024 analysis of US price data found beans, lentils and chickpeas among the cheapest protein sources.",
+          "cue": "🫘 pulses",
+          "fact": {
+            "claim": "Drewnowski and Conrad 2024: pulses were among the lowest-cost protein sources using USDA nutrient and price data (authors disclose industry ties).",
+            "src": "drewnowski2024"
+          },
+          "beats": [
+            "Let pulses carry the protein.",
+            "A 2024 analysis of US price data found beans, lentils and chickpeas among the cheapest protein sources."
+          ],
+          "mark": "Let pulses carry the protein."
+        },
+        {
+          "text": "Rotate four plates: chana-spinach bowl, egg mug with peas, kettle poha with tuna, microwave masoor dal stirred often. Repeat. Nobody is grading this week.",
+          "cue": "🔁 four plates",
+          "beats": [
+            "Rotate four plates: chana-spinach bowl, egg mug with peas, kettle poha with tuna, microwave masoor dal stirred often.",
+            "Repeat.",
+            "Nobody is grading this week."
+          ],
+          "mark": "Rotate four plates"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Microwave week check",
+    "items": [
+      {
+        "q": "The dal is hot at the edge and cold in the middle. Now what?",
+        "options": [
+          "Eat the hot bits",
+          "Stir, cover, let it stand, then check",
+          "Microwave longer without stirring"
+        ],
+        "answer": 1,
+        "why": "Cover, stir and rotate for even cooking, and let it stand so the cold spots catch up.",
+        "src": "fda-handling"
+      },
+      {
+        "q": "Nani wants a raw moong sprout salad. What do you serve?",
+        "options": [
+          "Raw sprouts, they're healthy",
+          "Sprouts cooked thoroughly",
+          "Raw sprouts rinsed twice"
+        ],
+        "answer": 1,
+        "why": "People over 65 should avoid raw sprouts; cook them thoroughly.",
+        "src": "cdc-sprouts"
+      },
+      {
+        "q": "The canned chana tastes salty. Best quick fix?",
+        "options": [
+          "Drain and rinse it",
+          "Add more masala",
+          "Skip beans all week"
+        ],
+        "answer": 0,
+        "why": "Draining plus rinsing cut sodium by about 41% in testing.",
+        "src": "td-beans"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your no-stove week card",
+    "checklist": [
+      "Write one fallback: if the stove dies, then I make the chana bowl",
+      "Stock two cans of chana or rajma and drain and rinse them",
+      "Keep frozen spinach and peas for the vegetables",
+      "Cover, stir and let microwaved food stand before eating",
+      "Get a cheap food thermometer and reheat leftovers to 165°F",
+      "Cook eggs until yolk and white are firm",
+      "Cook sprouts thoroughly, especially for elders, kids or anyone pregnant"
+    ],
+    "shop": [
+      "Canned chana",
+      "Canned rajma",
+      "Frozen spinach",
+      "Frozen peas",
+      "Eggs",
+      "Poha",
+      "Masoor dal",
+      "Peanuts",
+      "Canned tuna",
+      "Canned tomatoes",
+      "Onions",
+      "Lemons"
+    ],
+    "prompt": "You are my no-stove meal coach for a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nFor about a week I only have a microwave and a kettle (no stove, no pressure cooker).\nFollow food safety: cover, stir and let microwaved food stand; reheat leftovers to 165°F; cook eggs firm; cook sprouts thoroughly.\nGive me four rotating dinners and quick breakfasts with protein and vegetables, using cans, frozen vegetables, eggs, poha and dal.\nInclude a short shopping list and the order to cook things in a microwave.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Cooking for someone pregnant, over 65, very young or with a weak immune system? Keep everything steaming hot, and call their doctor for fever, vomiting or diarrhoea after a meal. Never cook on a camp stove, grill or charcoal indoors.",
+  "related": [
+    "back-on-track",
+    "nothing-in-the-fridge",
+    "move-in-day",
+    "fridge-clock"
+  ],
+  "refs": {
+    "td-beans": {
+      "title": "Reducing Sodium in Canned Beans: Easier Than 1-2-3",
+      "url": "https://www.todaysdietitian.com/reducing-sodium-in-canned-beans-easier-than-1-2-3/"
+    },
+    "fda-handling": {
+      "title": "Safe Food Handling",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling"
+    },
+    "cdc-foursteps": {
+      "title": "Four Steps to Food Safety",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    "fda-eggs": {
+      "title": "What You Need to Know About Egg Safety",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety"
+    },
+    "cdc-sprouts": {
+      "title": "Salmonella Outbreak Linked to Alfalfa Sprouts",
+      "url": "https://cdc.gov/salmonella/outbreaks/typhimurium-12-22/index.html"
+    },
+    "li2017": {
+      "title": "Selected nutrient analyses of fresh, fresh-stored, and frozen fruits and vegetables",
+      "url": "https://digitalcommons.montclair.edu/nutr-foodstudies-facpubs/93/"
+    },
+    "drewnowski2024": {
+      "title": "Pulse crops: nutrient density, affordability, and environmental impact",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39246405/"
+    }
+  }
+}

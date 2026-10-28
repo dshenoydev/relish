@@ -1,0 +1,373 @@
+{
+  "slug": "screen-at-23",
+  "title": "The number is 23",
+  "dek": "South Asian with a 'normal' BMI and a parent with diabetes? Here's why to ask for a test.",
+  "skim": [
+    "South Asian? The ADA says consider diabetes testing from a BMI of 23.",
+    "Ask your doctor for an A1c or fasting glucose test, out loud.",
+    "Walk ten minutes after dinner; plate half sabzi, quarter dal, quarter rice or roti."
+  ],
+  "hand": {
+    "word": "जाँच",
+    "latin": "jaanch",
+    "gloss": "check-up"
+  },
+  "kind": "goal",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any time, ideally at your next check-up",
+  "personas": [
+    "P-W10",
+    "P-L10",
+    "P-G6"
+  ],
+  "intents": [
+    "my bmi is normal but my dad has diabetes",
+    "should i get tested for diabetes",
+    "bmi 23 asian diabetes screening",
+    "south asian diabetes risk normal weight",
+    "thin but prediabetic",
+    "what test should i ask my doctor for",
+    "a1c test when to get it",
+    "family history of diabetes indian",
+    "can diet prevent diabetes",
+    "diabetes prevention program india",
+    "just told i have prediabetes",
+    "why do indians get diabetes at lower weight"
+  ],
+  "tags": [
+    "diabetes",
+    "screening",
+    "south-asian",
+    "prevention",
+    "family-history"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-gaps",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Why 23, not 25",
+      "steps": [
+        {
+          "text": "Your doctor says your BMI is 'normal'. Your dad has diabetes. So does your masi. Something doesn't add up. You're right to ask.",
+          "cue": "🤨 'normal'?",
+          "beats": [
+            "Your doctor says your BMI is 'normal'.",
+            "Your dad has diabetes. So does your masi.",
+            "Something doesn't add up.",
+            "You're right to ask."
+          ],
+          "mark": "You're right to ask."
+        },
+        {
+          "text": "The usual US cut-off for overweight is a BMI of 25. For people of Asian ancestry, the ADA says consider testing from 23.",
+          "cue": "🔢 23, not 25",
+          "fact": {
+            "claim": "ADA Standards of Care 2025 Table 2.5: consider testing adults with overweight or obesity, BMI ≥25 or ≥23 in individuals of Asian ancestry, who have one or more risk factors.",
+            "src": "ada2025"
+          },
+          "beats": [
+            "The usual US cut-off for overweight is a BMI of 25.",
+            "For people of Asian ancestry, the ADA says consider testing from 23."
+          ],
+          "mark": "consider testing from 23"
+        },
+        {
+          "text": "The US Preventive Services Task Force agrees: a BMI of 23 or more may be the right cut point for Asian Americans.",
+          "cue": "✅ USPSTF too",
+          "fact": {
+            "claim": "USPSTF: data suggest that a BMI of 23 or greater may be an appropriate cut point in Asian American persons.",
+            "src": "uspstf2021"
+          },
+          "beats": [
+            "The US Preventive Services Task Force agrees:",
+            "a BMI of 23 or more may be the right cut point for Asian Americans."
+          ],
+          "mark": "the right cut point for Asian Americans"
+        },
+        {
+          "text": "Why? In a US study, 23% of South Asians had diabetes versus 6% of white adults, and insulin-making capacity was lowest at every BMI.",
+          "cue": "📊 23% vs 6%",
+          "fact": {
+            "claim": "MASALA found age-adjusted diabetes prevalence of 23% in US South Asians versus 6% in whites, with the lowest beta-cell function at every BMI.",
+            "src": "kanaya2014"
+          },
+          "beats": [
+            "Why?",
+            "In a US study, 23% of South Asians had diabetes versus 6% of white adults,",
+            "and insulin-making capacity was lowest at every BMI."
+          ],
+          "mark": "lowest at every BMI"
+        },
+        {
+          "text": "A parent or sibling with diabetes is on the ADA risk-factor list. And from age 35, the ADA says everyone should start testing.",
+          "cue": "👨‍👩‍👧 family counts",
+          "fact": {
+            "claim": "ADA Table 2.5 lists a first-degree relative with diabetes as a risk factor and says testing should begin at age 35 for all other people.",
+            "src": "ada2025"
+          },
+          "beats": [
+            "A parent or sibling with diabetes is on the ADA risk-factor list.",
+            "And from age 35, the ADA says everyone should start testing."
+          ],
+          "mark": "on the ADA risk-factor list"
+        }
+      ]
+    },
+    {
+      "title": "Ask for the test",
+      "steps": [
+        {
+          "text": "The ask is one sentence: 'With my family history and South Asian background, can I get an A1c or fasting glucose test?' Say it. Out loud.",
+          "cue": "🗣️ one sentence",
+          "beats": [
+            "The ask is one sentence:",
+            "'With my family history and South Asian background, can I get an A1c or fasting glucose test?'",
+            "Say it. Out loud."
+          ],
+          "mark": "The ask is one sentence"
+        },
+        {
+          "text": "Those are standard screening tests. The USPSTF lists fasting glucose or HbA1c, or an oral glucose tolerance test.",
+          "cue": "🩸 the tests",
+          "fact": {
+            "claim": "USPSTF lists fasting plasma glucose or HbA1c, or an oral glucose tolerance test, as screening tests.",
+            "src": "uspstf2021"
+          },
+          "beats": [
+            "Those are standard screening tests.",
+            "The USPSTF lists fasting glucose or HbA1c, or an oral glucose tolerance test."
+          ],
+          "mark": "standard screening tests"
+        },
+        {
+          "text": "Normal result? The ADA says repeat at least every three years. Told you have prediabetes? Test yearly. Your doctor sets the plan.",
+          "cue": "📅 retest",
+          "fact": {
+            "claim": "ADA Table 2.5: if results are normal, repeat testing at a minimum of 3-year intervals; people with prediabetes should be tested yearly.",
+            "src": "ada2025"
+          },
+          "beats": [
+            "Normal result? The ADA says repeat at least every three years.",
+            "Told you have prediabetes? Test yearly.",
+            "Your doctor sets the plan."
+          ],
+          "mark": "repeat at least every three years"
+        },
+        {
+          "text": "Your result is a conversation with your doctor, not with me. I don't read labs. Ever. I just help you get to the appointment.",
+          "cue": "👩‍⚕️ doctor's job",
+          "beats": [
+            "Your result is a conversation with your doctor, not with me.",
+            "I don't read labs. Ever.",
+            "I just help you get to the appointment."
+          ],
+          "mark": "a conversation with your doctor"
+        }
+      ]
+    },
+    {
+      "title": "Food can move this",
+      "steps": [
+        {
+          "text": "In the big US prevention trial, a lifestyle programme cut new diabetes by 58%. Metformin managed 31%. Food and walking won.",
+          "cue": "🚶 58%",
+          "fact": {
+            "claim": "In the Diabetes Prevention Program, lifestyle intervention reduced diabetes incidence by 58% versus 31% for metformin.",
+            "src": "dpp2002"
+          },
+          "beats": [
+            "In the big US prevention trial, a lifestyle programme cut new diabetes by 58%.",
+            "Metformin managed 31%.",
+            "Food and walking won."
+          ],
+          "mark": "cut new diabetes by 58%"
+        },
+        {
+          "text": "In India, in younger, leaner Asian Indians, lifestyle advice cut risk by 28.5%. Smaller, still real, and in people like your family.",
+          "cue": "🇮🇳 28.5%",
+          "fact": {
+            "claim": "In the Indian Diabetes Prevention Programme, among younger, leaner Asian Indians (mean BMI 25.8), lifestyle modification reduced risk by 28.5%.",
+            "src": "idpp2006"
+          },
+          "beats": [
+            "In India, in younger, leaner Asian Indians, lifestyle advice cut risk by 28.5%.",
+            "Smaller, still real, and in people like your family."
+          ],
+          "mark": "younger, leaner Asian Indians"
+        },
+        {
+          "text": "In Kerala, lay leaders ran group sessions in the community, and the prevention programme was workable there. Bring a cousin.",
+          "cue": "👥 do it together",
+          "fact": {
+            "claim": "The Kerala Diabetes Prevention Program delivered peer-led group sessions by lay leaders in an Indian community setting.",
+            "src": "kdpp2020"
+          },
+          "beats": [
+            "In Kerala, lay leaders ran group sessions in the community, and the prevention programme was workable there.",
+            "Bring a cousin."
+          ],
+          "mark": "lay leaders ran group sessions"
+        },
+        {
+          "text": "Keep your mother's food. Add a ten-minute walk after dinner: in type 2 diabetes, it lowered after-meal glucose more than one daily walk.",
+          "cue": "🌙 walk after dinner",
+          "fact": {
+            "claim": "In adults with type 2 diabetes, walking for 10 minutes after each meal lowered after-meal glucose more than one daily walk, most after dinner.",
+            "src": "reynolds2016"
+          },
+          "beats": [
+            "Keep your mother's food.",
+            "Add a ten-minute walk after dinner: in type 2 diabetes, it lowered after-meal glucose more than one daily walk."
+          ],
+          "mark": "a ten-minute walk after dinner"
+        },
+        {
+          "text": "Plate it: half sabzi, a quarter dal or chana, a quarter rice or roti. Same kitchen, new proportions. Your dad can eat this too.",
+          "cue": "🍽️ new proportions",
+          "beats": [
+            "Plate it: half sabzi, a quarter dal or chana, a quarter rice or roti.",
+            "Same kitchen, new proportions.",
+            "Your dad can eat this too."
+          ],
+          "mark": "half sabzi, a quarter dal or chana"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Should you ask?",
+    "items": [
+      {
+        "q": "South Asian, BMI 24, a parent with diabetes. What does the ADA say?",
+        "options": [
+          "You're fine, BMI is normal",
+          "Consider testing",
+          "Only test after 60"
+        ],
+        "answer": 1,
+        "why": "For people of Asian ancestry, the ADA uses BMI ≥23 plus a risk factor such as a first-degree relative with diabetes.",
+        "src": "ada2025"
+      },
+      {
+        "q": "Which tests does the USPSTF list for screening?",
+        "options": [
+          "Cholesterol only",
+          "Fasting glucose or HbA1c (or an OGTT)",
+          "A home weight check"
+        ],
+        "answer": 1,
+        "why": "USPSTF lists fasting plasma glucose, HbA1c, or an oral glucose tolerance test.",
+        "src": "uspstf2021"
+      },
+      {
+        "q": "Did lifestyle change help in leaner Asian Indians?",
+        "options": [
+          "Yes, risk fell 28.5%",
+          "No effect",
+          "It only worked in the US"
+        ],
+        "answer": 0,
+        "why": "The Indian Diabetes Prevention Programme found a 28.5% risk reduction.",
+        "src": "idpp2006"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your screen-at-23 card",
+    "checklist": [
+      "Book a check-up and ask: 'Can I get an A1c or fasting glucose test?'",
+      "Tell your doctor about family history: parents, siblings, and your South Asian background.",
+      "Put a reminder on your calendar to retest when your doctor advises.",
+      "Take a ten-minute walk after dinner, most nights.",
+      "Plate dinner as half sabzi, a quarter dal or chana, a quarter rice or roti.",
+      "Share this with one family member who should ask too."
+    ],
+    "shop": [
+      "Masoor dal",
+      "Kabuli chana",
+      "Rajma",
+      "Whole-wheat atta",
+      "Brown rice",
+      "Frozen spinach",
+      "Methi",
+      "Cabbage",
+      "Curd",
+      "Guavas",
+      "Peanuts",
+      "Cucumbers"
+    ],
+    "calendar": [
+      {
+        "title": "Call to book a check-up (ask for an A1c)",
+        "time": "09:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "Mention family history and South Asian background. Your doctor interprets the result."
+      },
+      {
+        "title": "Ten-minute walk after dinner",
+        "time": "20:30",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 30,
+        "note": "Round the block, the stairs, or the hallway if it's snowing."
+      }
+    ],
+    "prompt": "You are my food coach for diabetes prevention in a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI am South Asian, my weight is considered normal, and diabetes runs in my family.\nNever interpret lab results for me; tell me to take them to my doctor.\nHelp me keep my family's food while changing proportions, and add walking after meals.\nAlso help me prepare what to say to my doctor when I ask for an A1c or fasting glucose test.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Ask your doctor for an A1c or fasting glucose test, especially with a family history of diabetes. Very thirsty, peeing often, losing weight without trying, or pregnant: see a doctor promptly.",
+  "related": [
+    "prediabetes-first-steps",
+    "diabetes-family-kitchen",
+    "heart-in-a-desi-kitchen",
+    "team-food"
+  ],
+  "refs": {
+    "ada2025": {
+      "title": "2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2025 (Table 2.5)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635041/"
+    },
+    "uspstf2021": {
+      "title": "Screening for Prediabetes and Type 2 Diabetes",
+      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes"
+    },
+    "kanaya2014": {
+      "title": "Understanding the high prevalence of diabetes in U.S. South Asians compared with four racial/ethnic groups: the MASALA and MESA studies",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030091/"
+    },
+    "dpp2002": {
+      "title": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin",
+      "url": "https://doi.org/10.1056/NEJMoa012512"
+    },
+    "idpp2006": {
+      "title": "The Indian Diabetes Prevention Programme (IDPP-1)",
+      "url": "https://doi.org/10.1007/s00125-005-0097-z"
+    },
+    "kdpp2020": {
+      "title": "Cost-effectiveness of a lifestyle intervention in high-risk individuals for diabetes: Kerala Diabetes Prevention Program",
+      "url": "https://doi.org/10.1186/s12916-020-01704-9"
+    },
+    "reynolds2016": {
+      "title": "Advice to walk after meals is more effective for lowering postprandial glycaemia in type 2 diabetes mellitus than advice that does not specify timing: a randomised crossover study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27747394/"
+    }
+  }
+}

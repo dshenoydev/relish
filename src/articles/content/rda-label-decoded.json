@@ -1,0 +1,324 @@
+{
+  "slug": "rda-label-decoded",
+  "title": "What your RDA really means",
+  "dek": "EAR, RDA, AI, UL, %DV and India's own numbers: what each covers, which to plan with, and who they don't fit.",
+  "skim": [
+    "On a label, 5% DV or less is low; 20% or more is high.",
+    "Plan meals with NIN's EAR; the RDA is a safety margin.",
+    "These are for healthy people; pregnancy, illness or medicines change needs."
+  ],
+  "hand": {
+    "word": "ज़रूरत",
+    "latin": "zaroorat",
+    "gloss": "need"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time an app or a label gives you a percentage",
+  "personas": ["P-F2"],
+  "intents": [
+    "what is rda",
+    "ear vs rda",
+    "daily value label",
+    "percent daily value",
+    "icmr rda",
+    "nin 2020",
+    "how much protein india",
+    "recommended dietary allowance meaning",
+    "what does %dv mean",
+    "is 20 percent daily value a lot",
+    "app says i'm low on iron",
+    "icmr protein per kg",
+    "what is the upper limit for vitamins",
+    "rda vs daily value",
+    "nutrition label meaning india"
+  ],
+  "tags": ["science", "labels", "reference-values", "protein", "india"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-shop",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Four numbers, one label",
+      "steps": [
+        {
+          "text": "Your app says you hit 63% of your iron RDA today. Panic? Depends which number it means, and who that number was built for.",
+          "cue": "📱 63% of what?",
+          "beats": [
+            "Your app says you hit 63% of your iron RDA today. Panic?",
+            "Depends which number it means, and who that number was built for."
+          ],
+          "mark": "who that number was built for"
+        },
+        {
+          "text": "EAR: the intake that meets the needs of half of healthy people. RDA: enough for nearly all, 97 to 98%. Think median versus safety margin.",
+          "cue": "📏 half vs nearly all",
+          "fact": {
+            "claim": "NIH ODS: the Estimated Average Requirement meets the requirements of 50% of healthy individuals; the Recommended Dietary Allowance is sufficient for nearly all (97-98%) healthy individuals.",
+            "src": "ods"
+          },
+          "beats": [
+            "EAR: the intake that meets the needs of half of healthy people.",
+            "RDA: enough for nearly all, 97 to 98%.",
+            "Think median versus safety margin."
+          ],
+          "mark": "median versus safety margin"
+        },
+        {
+          "text": "AI is the stand-in when evidence is too thin for an RDA. UL is the ceiling: the most per day unlikely to cause harm.",
+          "cue": "🔝 the ceiling",
+          "fact": {
+            "claim": "NIH ODS: the Adequate Intake is established when evidence is insufficient to develop an RDA; the Tolerable Upper Intake Level is the maximum daily intake unlikely to cause adverse health effects.",
+            "src": "ods"
+          },
+          "beats": [
+            "AI is the stand-in when evidence is too thin for an RDA.",
+            "UL is the ceiling: the most per day unlikely to cause harm."
+          ],
+          "mark": "UL is the ceiling"
+        },
+        {
+          "text": "The label's %DV uses one FDA number per nutrient, for everyone. It's often, but not always, close to your own RDA.",
+          "cue": "🏷️ one number",
+          "fact": {
+            "claim": "NIH ODS: one value per nutrient, the Daily Value, is selected for food and supplement labels; a DV is often, but not always, similar to one's RDA or AI. DVs were developed by the FDA.",
+            "src": "ods"
+          },
+          "beats": [
+            "The label's %DV uses one FDA number per nutrient, for everyone.",
+            "It's often, but not always, close to your own RDA."
+          ],
+          "mark": "one FDA number per nutrient"
+        },
+        {
+          "text": "The quick read: 5% DV or less per serving is low; 20% or more is high. Handy for comparing fibre, sodium or added sugar between two packs.",
+          "cue": "🔢 5 low, 20 high",
+          "fact": {
+            "claim": "FDA: as a general guide, 5% DV or less of a nutrient per serving is considered low and 20% DV or more is considered high.",
+            "src": "fda"
+          },
+          "beats": [
+            "The quick read: 5% DV or less per serving is low; 20% or more is high.",
+            "Handy for comparing fibre, sodium or added sugar between two packs."
+          ],
+          "mark": "The quick read"
+        }
+      ]
+    },
+    {
+      "title": "India's version, and who it bends for",
+      "steps": [
+        {
+          "text": "ICMR-NIN's 2010 report gave only RDAs. The 2020 update added EARs, and upper limits too, because more foods are now fortified.",
+          "cue": "🇮🇳 2020 update",
+          "fact": {
+            "claim": "ICMR-NIN 2020 brief note: the 2010 committee derived only RDAs (no EAR); the 2020 committee defined EARs and, since several foods are now fortified, tolerable upper limits.",
+            "src": "nin2020"
+          },
+          "beats": [
+            "ICMR-NIN's 2010 report gave only RDAs.",
+            "The 2020 update added EARs, and upper limits too, because more foods are now fortified."
+          ],
+          "mark": "The 2020 update added EARs"
+        },
+        {
+          "text": "NIN's advice: plan menus with the EAR, not the RDA. Planning everyone to the RDA pushes most people well past what they need.",
+          "cue": "🍽️ plan with EAR",
+          "fact": {
+            "claim": "ICMR-NIN 2020: RDAs are not recommended for menu planning; using the RDA as the reference shifts the whole population above requirements, so the committee recommended the EAR for adequacy estimation and diet planning. EARs are approximately 80% of the RDA.",
+            "src": "nin2020"
+          },
+          "beats": [
+            "NIN's advice: plan menus with the EAR, not the RDA.",
+            "Planning everyone to the RDA pushes most people well past what they need."
+          ],
+          "mark": "plan menus with the EAR"
+        },
+        {
+          "text": "Adult protein: EAR 0.66 g per kg a day, RDA 0.83. But on mostly-cereal diets with lower-quality protein, NIN uses 1 g per kg. Dal and dahi help.",
+          "cue": "🫘 protein per kg",
+          "fact": {
+            "claim": "ICMR-NIN 2020: protein EAR 0.66 g/kg/day and RDA 0.83 g/kg/day for healthy Indian adults; a footnote states that for people eating cereal-based diets with low-quality protein, requirements are 1 g/kg/day. The recommended cereal-legume-milk ratio was improved to 3:1:2.5.",
+            "src": "nin2020"
+          },
+          "beats": [
+            "Adult protein: EAR 0.66 g per kg a day, RDA 0.83.",
+            "But on mostly-cereal diets with lower-quality protein, NIN uses 1 g per kg.",
+            "Dal and dahi help."
+          ],
+          "mark": "mostly-cereal diets"
+        },
+        {
+          "text": "NIN also lowered adults' energy estimates: global equations overestimated Indians' resting burn by 10 to 12%. Context for the tables, not a target for you.",
+          "cue": "🔥 not a target",
+          "fact": {
+            "claim": "ICMR-NIN 2020: FAO/WHO/UNU equations can overestimate Indians' BMR by 10-12%; the committee reduced BMR estimates a further 5% for adults, lowering energy requirements versus 2010.",
+            "src": "nin2020"
+          },
+          "beats": [
+            "NIN also lowered adults' energy estimates: global equations overestimated Indians' resting burn by 10 to 12%.",
+            "Context for the tables, not a target for you."
+          ],
+          "mark": "not a target for you"
+        },
+        {
+          "text": "The rule: these values are for apparently healthy people. Pregnancy, breastfeeding, illness, some medicines and older age change needs. That's a doctor conversation.",
+          "cue": "🩺 who it bends for",
+          "fact": {
+            "claim": "Yetley et al. 2017: DRIs are used in planning and assessing the diets of apparently healthy individuals and population groups.",
+            "src": "yetley2017"
+          },
+          "beats": [
+            "The rule: these values are for apparently healthy people.",
+            "Pregnancy, breastfeeding, illness, some medicines and older age change needs.",
+            "That's a doctor conversation."
+          ],
+          "mark": "for apparently healthy people"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Needs are measured by adding up losses, by balance studies (intake equals losses), or by what keeps a function normal, like bones or blood pressure.",
+          "cue": "⚖️ balance studies",
+          "fact": {
+            "claim": "ICMR-NIN 2020: vitamin and mineral EARs and RDAs are derived by factorial methods (losses plus bioavailability), balance studies (intake minus losses equals zero), or maintenance of optimal function such as BP or bone density.",
+            "src": "nin2020"
+          },
+          "beats": [
+            "Needs are measured by adding up losses,",
+            "by balance studies (intake equals losses),",
+            "or by what keeps a function normal, like bones or blood pressure."
+          ],
+          "mark": "balance studies"
+        },
+        {
+          "text": "Needs vary even among healthy people, like shoe sizes in one family. That's why there are two numbers. One low day is noise; a pattern is worth a look.",
+          "cue": "👟 a spread",
+          "fact": {
+            "claim": "ICMR-NIN 2020: nutrient requirement is not the same in all people and can vary considerably even among normal, healthy individuals; the EAR is the median and the RDA an upper percentile of that distribution.",
+            "src": "nin2020"
+          },
+          "beats": [
+            "Needs vary even among healthy people, like shoe sizes in one family.",
+            "That's why there are two numbers.",
+            "One low day is noise; a pattern is worth a look."
+          ],
+          "mark": "One low day is noise"
+        },
+        {
+          "text": "These numbers were built to prevent deficiency. Building them to prevent heart disease or diabetes is much harder, and sometimes no value was set.",
+          "cue": "🧱 deficiency first",
+          "fact": {
+            "claim": "Yetley et al. 2017: DRIs based on deficiency and toxicity worked well; basing them on chronic disease endpoints proved more challenging, and some values were not established despite supportive evidence.",
+            "src": "yetley2017"
+          },
+          "beats": [
+            "These numbers were built to prevent deficiency.",
+            "Building them to prevent heart disease or diabetes is much harder, and sometimes no value was set."
+          ],
+          "mark": "built to prevent deficiency"
+        },
+        {
+          "text": "Committees have conflicts too. One analysis found 95% of a 20-member US guideline panel had food or pharma industry ties.",
+          "cue": "🧑‍⚖️ panels too",
+          "fact": {
+            "claim": "Mialon et al. 2022: 95% of the 20 members of the 2020 US Dietary Guidelines Advisory Committee had conflicts of interest with food and/or pharmaceutical industry actors, not publicly disclosed.",
+            "src": "mialon2022"
+          },
+          "beats": [
+            "Committees have conflicts too.",
+            "One analysis found 95% of a 20-member US guideline panel had food or pharma industry ties."
+          ],
+          "mark": "Committees have conflicts too."
+        },
+        {
+          "text": "A rebuttal says those ties were listed out of context, and the USDA ethics office found members fully compliant. Read both sides; the debate is open.",
+          "cue": "↔️ both sides",
+          "fact": {
+            "claim": "Kraak 2023: Mialon et al. enumerated conflicts removed from their original context; the USDA ethics office concluded the 20 members were in full compliance with federal ethics rules.",
+            "src": "kraak2023"
+          },
+          "beats": [
+            "A rebuttal says those ties were listed out of context, and the USDA ethics office found members fully compliant.",
+            "Read both sides; the debate is open."
+          ],
+          "mark": "the debate is open"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Label-reading check",
+    "items": [
+      {
+        "q": "A cereal box says one serving has 25% DV of iron. That's…",
+        "options": ["Low", "High", "Impossible to tell"],
+        "answer": 1,
+        "why": "20% DV or more per serving is high; 5% or less is low.",
+        "src": "fda"
+      },
+      {
+        "q": "Which number does ICMR-NIN say to plan meals with?",
+        "options": ["The EAR", "The RDA", "The upper limit"],
+        "answer": 0,
+        "why": "Planning to the RDA pushes most people past their needs; NIN recommends the EAR for planning.",
+        "src": "nin2020"
+      },
+      {
+        "q": "The RDA is set to cover…",
+        "options": ["Half of healthy people", "Nearly all healthy people, 97 to 98%", "Everyone, including people who are ill"],
+        "answer": 1,
+        "why": "The EAR covers half; the RDA nearly all healthy people. Neither is set for illness.",
+        "src": "ods"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your label card",
+    "checklist": [
+      "Read %DV per serving: 5% or less is low, 20% or more is high",
+      "Use %DV to compare two packs, not to score your day",
+      "When an app says '% of RDA', remember the RDA is a safety margin",
+      "Plan everyday Indian meals with NIN's EAR in mind",
+      "On a mostly cereal diet, add dal, dahi, eggs or paneer for better protein",
+      "Treat energy tables as context, never as a target",
+      "Ask your doctor about your needs if you're pregnant, ill or on long-term medicines"
+    ],
+    "shop": ["Masoor dal", "Chana", "Dahi", "Eggs", "Paneer", "Rajma"],
+    "prompt": "Be my practical older sister who actually understands nutrition labels.\nGround rules: whole foods only, no supplements, no calorie counting or calorie targets, Indian home kitchen friendly, and tell me when something needs a doctor or a registered dietitian.\nExplain EAR, RDA, AI, UL and %DV in plain words, using ICMR-NIN 2020 for India and FDA labels for the US.\nThen help me read two labels I'll describe and plan one ordinary day of meals that covers protein and iron with dal, sabzi, dahi and grains.\nDon't give me personal targets; describe general ranges and when I'd need a professional.\nAsk me three questions first, then walk me through it."
+  },
+  "careLine": "If you're pregnant, breastfeeding, older, managing a kidney, liver or gut condition, or on long-term medicines, your needs may differ from these tables: ask your doctor or a registered dietitian. A label number alone is not a reason to start a supplement on your own.",
+  "related": ["who-paid-for-that-study", "how-we-know", "find-the-protein", "iron-food-or-tablet"],
+  "refs": {
+    "ods": {
+      "title": "Nutrient Recommendations and Databases (NIH Office of Dietary Supplements)",
+      "url": "https://ods.od.nih.gov/HealthInformation/nutrientrecommendations.aspx"
+    },
+    "fda": {
+      "title": "Daily Value on the Nutrition and Supplement Facts Labels (FDA)",
+      "url": "https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels"
+    },
+    "nin2020": {
+      "title": "A Brief Note on Nutrient Requirements for Indians, the Recommended Dietary Allowances (RDA) and the Estimated Average Requirements (EAR), ICMR-NIN 2020",
+      "url": "https://www.nin.res.in/rdabook/brief_note.pdf"
+    },
+    "yetley2017": {
+      "title": "Options for basing Dietary Reference Intakes (DRIs) on chronic disease endpoints: report from a joint US-/Canadian-sponsored working group",
+      "url": "https://doi.org/10.3945/ajcn.116.139097"
+    },
+    "mialon2022": {
+      "title": "Conflicts of interest for members of the US 2020 dietary guidelines advisory committee",
+      "url": "https://doi.org/10.1017/S1368980022000672"
+    },
+    "kraak2023": {
+      "title": "Perspective: Examining Conflicts of Interest for Professional Service within the 2020 Dietary Guidelines Advisory Committee",
+      "url": "https://doi.org/10.1016/j.advnut.2023.03.009"
+    }
+  }
+}

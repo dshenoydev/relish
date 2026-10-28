@@ -145,6 +145,82 @@ Status legend: `idea` → `researched` → `specified` → `building` → `shipp
   when a dish keeps fewer days than its batch; month coverage and an honest gaps panel.
 - **Relish policy kept:** no calorie counting. Energy only sizes portions and sits in a drop-down.
 
+### P-011 · Atlas part 4: regions, the bare-minimum three, timing, the table, treats, your body
+- **Date:** 2026-09-27 · **Status:** built on `feat/nutrient-atlas`, verification in progress
+- **Ask (summary of a long voice-dictated message):** typical foods and gaps by region with
+  complementary foods ("if people in Texas don't get enough selenium, what should they eat");
+  a bare-minimum rotation of one breakfast, one lunch and one dinner that covers every micronutrient
+  for someone lifting; snacking; Ayurveda researched deeply but labelled a pseudoscience with the
+  grounded intuitions kept; meal timing (biggest breakfast? nothing 3 h before bed? sugar at night);
+  the core message "everybody's body is different, and other bodies are still good models", with
+  case studies and self-tracking; mindful eating (water, tea/coffee, chewing, screens, speed,
+  temperature, fullness); eating out; treats and the thinking traps before them, as a mini-game;
+  nostalgic snacks; ED-safe framing throughout.
+- **Built:** `research/atlas/PROTOCOL-4.md`; `regions.json`, `minimum.json` + an LP solver
+  (`scripts/atlas/solve-minimum.mjs` → `minimum-solved.json`), `timing.json`, `table.json`,
+  `treats.json` (thought-pattern escape room), `models.json` (case studies, 14-day self-experiment
+  tracker with no streaks); "Start here" doors under the cover.
+- **Honest findings:** the Texas-selenium premise is not supported (US intake ≈ 2× the RDA; Texas's
+  real gap is produce). Jakubowicz big-breakfast trials flagged as one group with outsized effects.
+
+### P-012 · Cost as a factor
+- **Date:** 2026-09-27 · **Status:** built (`cost.json`, plate "Cost, and eating away from home")
+- **Ask:** budget vs not, is it worth it, Indian and convenience stores, cooking large portions
+  economically, principles for vacations ("I'm away, I can do whatever").
+
+### P-013 · Part 5: the kitchen plan, creator treats, recipe triage, groceries, household
+- **Date:** 2026-09-27 · **Status:** UI built; queens still researching
+- **Ask (summary):** short-form creator treats (protein muffins, pancakes, cookies) embedded with the
+  recipe; when not to listen to a recipe (AI recipes, halve the oil?, what to skip, what goes first
+  when things hit the fan); cook types; is prep worth it; quickest ingredients; a time-vs-cost slider;
+  flavours; optional Ayurvedic lean; height/weight scaling; monthly lineups; Notion import; a
+  copy-paste Claude prompt that emails before each prep (weekly/biweekly/bimonthly with freezing);
+  kitchen and one-time-cost checklist with deal links; prep-frequency and "off the rails" bars;
+  starter pantry for people who just moved; allergies; household portions by age; coupon day;
+  grocery channel cost-benefit by location. "Somebody should be able to come there and instantly
+  understand what the site is about to give them."
+- **Decisions:** video = official embeds only (YouTube nocookie on click, TikTok link-out); ingredients
+  only from the creator's written recipe, steps in our words; buy links are plain store searches, no
+  affiliate tags; Ayurvedic lean is a flavour preference only.
+- **Built:** `PROTOCOL-5.md`; plan builder v2 (cook type, cadence twice/weekly/biweekly/monthly,
+  time↔money slider, flavours, allergies, household members by age, off-the-rails, coupon day,
+  location → Maps links, moved-in pantry); outputs: equipment + pantry checklists, Notion CSV and
+  Markdown, shopping CSV, Claude automation prompt.
+
+### P-014 · Mythbusters, fasting and hunger, schedule personas
+- **Date:** 2026-09-27 · **Status:** shipped and fact-checked (`PROTOCOL-6.md`); not yet committed
+- **Ask:** mythbusters across all of history and recent trends (sleepy-girl mocktail, lemon juice,
+  juice cleanses); how often to fast; eat when not hungry? wait when hungry?; how full after a meal;
+  heavy breakfast and lunch, not hungry for dinner: skip it? effects? compensatory math? eat the next
+  breakfast earlier and space meals out?; personas: the flexible riser, and the commuter with a
+  two-hour train each way who packs lunch and dinner.
+- **Built:** `myths.json` (85 claims, 8 categories, every one fact-checked); `hunger.json` (17
+  sections, 8 scenarios with sourced "math", 6 schedule personas incl. the flexible riser and the
+  two-hour commuter). Plates "Mythbusters" and "Hunger, fullness and fasting".
+- **Honest findings:** skipping dinner after a heavy breakfast and lunch left 24-hour blood sugar
+  unchanged in a chamber study; the body only compensates loosely and over days, not meal to meal.
+
+### P-015 · A rapid, persona-sorted animated tour of the atlas
+- **Date:** 2026-10-10 · **Status:** shipped (not yet committed)
+- **Ask (verbatim):** "Add an animation to the nutrition atlas screen showing all the different
+  features and the main takeaways from each thing, and build it for different personalities. If
+  somebody's trying to gain a more aesthetic physique, then they should be most interested in these
+  areas. If they're more of a scientist or a curious person, then they may want to look at these
+  aspects. If they are a nutritionist or somebody who wants to learn more about nutrition
+  specifically, they should look at these aspects. Walk them through the main features of the site
+  rapidly with an animation."
+- **Built:** `src/atlas/Tour.jsx`, a "Take the tour" button in the nav. Opens a picker for four
+  paths — a leaner/stronger look, the mechanism (scientist/curious), nutrition studied properly
+  (nutritionist), or just the shape of it (no agenda) — each a 7–8 stop auto-advancing sequence
+  (Instagram-story-style progress bars, ~5s/stop, click a bar or use arrow keys to jump) with a
+  one-line "why this, for you" angle per stop plus a neutral description, and an "Open this
+  section" button that closes the tour and scrolls there. Respects `prefers-reduced-motion`
+  (no autoplay; manual next only).
+- **Content choices (not fabricated data, just framing of what each plate already contains):**
+  physique → plan, minimum, timing, appetite, body, treats, cost. Scientist → index, chemistry,
+  cells, world, civilizations, myths, frontier. Nutritionist → index, hunger, regions, minimum,
+  groceries, cases, method.
+
 ### P-005 · prompts.md living archive
 - **Date:** 2026-09-23 · **Status:** shipped (this file)
 - **Ask (verbatim):** "Start a prompts.md file so that we can have a living archive of all the
@@ -228,6 +304,15 @@ Status legend: `idea` → `researched` → `specified` → `building` → `shipp
 | Date | Session | Objective | Outcome |
 |------|---------|-----------|---------|
 | 2026-09-23 | king session (Claude Fable 5.1) | Lay of the land + living docs + newsletter feature | 11 queens, 80 raw files, `research/README.md`, `research/ONE-PAGER.md`, `CLAUDE.md`, this file; F-01/F-02 code scaffolded; Notion Subscribers + Campaigns DBs created; nothing committed (Amit to commit) |
+| 2026-10-21 | Amit | Atlas: move preview Vercel → Cloudflare Pages; quick start with auto-built plan, flying-nutrient bar "beyond the Healthy Eating Plate", interlinks + back trail | `npm run deploy:atlas`; `src/atlas/planner/{QuickStart.jsx,planStore.js,quickstart.css}` (quick start and plate VI share one plan state); bar columns and gap notes open the nutrient's index entry; "Back to …" pill + browser Back return to the exact spot; Harvard plate page fetched and cited (`hsph-plate`); uncommitted |
+| 2026-10-21 | Amit | Atlas: calmer fly-in (cloud → arc → permanent clickable tokens); garden theme (moving grass, fruit friends that wave and open their nutrient, a margin vine, a nav sprout, 13 Gemini-painted illustrations in mixed print styles); "Ask Relish" chat on Groq with exports to other assistants, Instacart, recipe apps | `src/atlas/garden/`, `public/atlas/garden/*.webp` (manifest `art.js`; plate-frontier has no image yet); `functions/api/{chat,instacart}.js`, `src/atlas/chat/`; Groq key is a Pages secret (prod + preview), model `openai/gpt-oss-120b` (the only large chat model on the key); Instacart needs `INSTACART_API_KEY` or falls back to copy + open; Method plate credits Gemini; uncommitted |
+| 2026-10-23 | Amit | "The Short Version": NYT-style scroll story for laypeople on top of the atlas, in Diya's sassy voice (humour by register, no celebrity names), minimal text, things sliding in from the sides, handwritten/fruit lettering, voxel characters and animated clips, checkpoints to check understanding, and exports (meal plan to Notion, AI-coach prompt to ChatGPT/Claude/Gemini, shopping list to notes/Alexa/Amazon/Instacart) | Plan `docs/story-plan.md`; route `/story` (`src/story/`), preview `/` → `/story`; copy `src/story/copy.js` checked by `scripts/story/check-copy.mjs` (every fact paraphrases a data entry, URLs must exist in data refs); export behaviour per `docs/story-exports.md` (Alexa list API closed 2024, Amazon Fresh POST unspecified → search links, Gemini has no prefill); art: 15 Gemini images + 4 Flow (Veo) clips in `public/story/`; progress is a garden bed, not a bar; uncommitted |
+| 2026-10-23 | Amit | Delete the old Vercel atlas project; an exhaustive, citable persona set (end users, small use cases, generic/onboarding visitors, partners) ahead of a conversation with a manager about food, focus and meetings | Vercel `relish-nutrient-atlas` deleted; `research/12-personas/` (5 raw files, 79 personas, ~122 sources; all 51 DOIs resolved and title-matched; README with index, coverage-by-surface, asset backlog, decisions; `interview-guide-manager.md`); personas are internal composites, never published as people; uncommitted |
+| 2026-10-24 | Amit | Turn the personas into scrollable, animated, practical mini-articles themed on the Boston year (seasons, festivals, vacations as quick reminders, the burnout stretches), exhaustive coverage, searchable; "I'm coming to Relish because…" recommends one article + more; end every article with the AI-coach export, a "some things can't be done by agents" block and a reusable, editable Diya/community/free-consultation block; Gemini art + Flow clips | 56 articles (`src/articles/content/*.json`, 7 writer agents; all 62 end-user personas covered; ~61 new sources link-checked), `/articles` library (finder, month ribbon, search, filters) and `/articles/:slug`; finder also on the homepage under the hero (path cards fill it) and `/home` on the preview; exports per article: checklist (Notion/notes/print/.md), shopping list (share/Alexa/Amazon/Instacart), calendar reminders (.ics/Google), AI-coach prompt (ChatGPT/Claude/Gemini); blocks in `src/content/community.json` (weight line hidden on sensitive articles; CTA href is a placeholder until Diya gives a booking link); 23 Gemini images + 6 Flow clips in `public/articles/`; article pages don't load the 2.8 MB atlas data; uncommitted |
+| 2026-10-24 | Amit | "get lean" found nothing and "look good" found menopause: do an exhaustive sweep of how people say things, a king → queens → workers persona sweep for missing practical use cases (incl. people who want to look good; looking good is a side effect of eating well, eating healthy and feeling good), and fill the gaps with research-grounded articles | `research/13-gap-sweep/` (king brief, queens A/U/S/Q, 12 workers, ~240 sources; 61 new personas); 43 new articles (99 total; all 123 end-user personas covered; 197 new sources, 0 dead, DOI titles match); new finder engine (phrase-first matching, stemming, rarity weighting, Hinglish phonetic key, typo repair, honest fallback) over a generated 173-topic / ~3,800-phrase lexicon; safety help cards (crisis 988 + Tele-MANAS 14416, ANAD, medical red flags) in `src/content/safety.json`; tests: 47 golden queries + 12 safety cases + 99% lexicon reach; 8 new Gemini images; Gawash 2023 (retracted) added to do-not-cite; uncommitted |
+| 2026-10-27 | Amit | Explore recovery: real life goes off the rails (forgot to prep, need something quick, the fridge spoiled, eating out: how full to eat, where the protein and vegetables are; how to cope when it all derails). An equally deep, exhaustive king → queens → workers search of everything that can go wrong, then an article for each recovery use case, in context | `research/14-off-the-rails/` (king brief; queens K kitchen fails, E eating out, D derailed days, C coping; 12 workers; ~220 failure rows; 47 personas; ~240 sources); 47 new kind=`rescue` articles (146 total; shelf "When it goes off the rails" opens on the hub `back-on-track`; all 170 end-user personas covered; 326 new sources, 0 dead, DOI titles match); new food-money help card (National Hunger Hotline, Project Bread, 211) + ~120 new ED-compensation / food-poisoning / botulism / CO / fasting red-flag safety phrases; help cards now also on the library search; lexicon 230 topics / ~5,100 phrases; tests: 75 golden queries + 22 safety cases + 99% lexicon reach; 9 new Gemini images; uncommitted |
+| 2026-10-28 | Amit | (1) NYT-style formatting: big text, images in the background/side/popping up, each scroll adds words, skimmable; research how attention media capture and keep attention and apply it to every article; same article in different voices by age and goal, with a toggle and a first-visit ask. (2) Go-live gap analysis: what's missing, what stops people starting, who tried this before (right/wrong), big-picture lifestyle levers. (3) Landing pages per audience (gym, scientists, dads 40+, high schoolers, athletes…) in their own words; a scientist track (food journeys bite to excretion, genes × geography, drugs vs diet, UPF/soda/alcohol/coffee/Celsius molecularly, unknowns, who funds research); fitness (strength, endurance, hypertrophy, protein, recipes, pantry, party food made at home); sleep × muscle × appetite; deals vs cooking, falling in love with cooking by personality, kitchen safety; side quests (Volo, intramurals, school sports, Ironman ladder) and loving sleep; meta/hidden curriculum (commitment, implementation intentions, Type B ordering out with a budget slider, protein timing, when to trust your body, why believe any of this); mini-games | Research `15-attention-and-voice` (newsrooms, readability & media, attention elsewhere, voices), `16-go-live/b-landscape-and-levers`, `17-audiences` (j journeys, g genes, m drugs, s sleep/unknowns/funding, f fitness, q side quests & sleep, c cooking life, x meta, o ordering out). Big-read engine (`ReadScrolly.jsx`: 22–31px text, beats revealed per scroll, highlighter marks, art beside/corner, 10-second version, progress bar, video pause buttons); every article has beats/marks/skim; 5 voices (Didi, Quick, Easy read, Playful, Deep dive) for all 234 articles with locks (sensitive → Easy only; money → no Playful), checker enforces numbers/helplines; 88 new round-4 articles (234 total, 6 new kinds, 194 personas covered); `/for` audience pages (10); 3 games (Which has more?, Complete the set, budget slider); lexicon 306 topics; finder 95 golden + 22 safety pass; 621 new sources, 0 DOI title problems, 12 dead links fixed (Trader Joe's URL format, CDC move); `docs/go-live-analysis.md`. Corrected beliefs: dal isn't leucine-poor, habits ~2 months, good habits ≠ guaranteed sleep, all-or-nothing backfires, Type A/B weak; uncommitted |
+| 2026-10-28 | Amit | What's still missing for the three goals (reliable info that changes a routine; feeling you need a coach like Diya; fun)? Many more mini-games across genres (world-building, RTS, MOBA, exploration, puzzle, matching, memory) with really good, 3D, poppy graphics (Gemini assets OK). Then: a "build your character" Future You (height/weight/activities; effort → who you'll be in 3/6/12 months with off weeks counted; outcome → what it takes), an API activity finder near you (rank, cost filter, three to try + plan B), calendar preview/connection, and "ask a friend" | `/play` arcade: hub with tilting cabinets, sticker book, printable pantry-poster prize; 6 new games (Thali Crush match-3, Twin Plates memory, Order Up! real-time, The Long Way Down exploration canvas, Guard the Night lane defence, Plot Twist isometric garden) + 2 classics; `/you` Future You (CSS-3D voxel avatar, abilities not a body, 24 sourced rates, adherence modelled as our assumption, outcome verdicts, week grid, .ics import/export, Google Calendar links, Web Share friend nudge, Diya block); `functions/api/activities.js` (OSM Overpass/Nominatim, Groq-worded but name-checked). MOBA → single-player lane defence (a MOBA needs multiplayer). Weight is optional, on-device, used only for a protein range; no projected body (hard rule). Gemini sprite sheets failed (org account blocked; /u/1 freezes under CPU load); emoji tokens stand in. Overpass down at deploy time; uncommitted |
 
 ---
 

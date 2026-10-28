@@ -1,0 +1,316 @@
+{
+  "slug": "mold-trim-or-toss",
+  "title": "Mold on the paneer? Read this",
+  "dek": "One fuzzy spot. Hard cheese and firm veg get a trim; paneer, dahi and bread go. Here's the table.",
+  "skim": [
+    "Don't sniff it; toss moldy paneer, dahi, bread, leftovers, jam and nuts.",
+    "Trim 1 inch around and below on hard cheese and firm veg.",
+    "Wipe the shelf, use leftovers in 3 to 4 days, freeze half the paneer."
+  ],
+  "hand": {
+    "word": "फफूंद",
+    "latin": "phaphoond",
+    "gloss": "mold"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any time; humid summer kitchens grow it fastest",
+  "personas": [
+    "P-K02",
+    "P-K01"
+  ],
+  "intents": [
+    "mold on paneer",
+    "mould on paneer",
+    "paneer slimy",
+    "can i cut mold off cheese",
+    "moldy bread just one spot",
+    "bread pe fungus",
+    "fungus lag gaya",
+    "dahi pe fungus",
+    "mold on curd",
+    "mold on yogurt",
+    "green spot on bread",
+    "is a little mold ok",
+    "mold on cheddar",
+    "mold on jam",
+    "mold on tomatoes",
+    "is moldy cheese safe",
+    "hate wasting food mold"
+  ],
+  "tags": [
+    "food-safety",
+    "mold",
+    "dairy",
+    "bread",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "r-fridge",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Right now, by the fridge",
+      "steps": [
+        {
+          "text": "You open the paneer for tonight's palak paneer and there's a fuzzy green dot. You hate wasting it. I know. Here's the fast answer.",
+          "cue": "🟢 one fuzzy dot",
+          "beats": [
+            "You open the paneer for tonight's palak paneer and there's a fuzzy green dot.",
+            "You hate wasting it. I know.",
+            "Here's the fast answer."
+          ],
+          "mark": "a fuzzy green dot"
+        },
+        {
+          "text": "First: don't sniff it. Breathing in mold can cause respiratory trouble. Look, decide, bag it if it's going.",
+          "cue": "🚫 no sniffing",
+          "fact": {
+            "claim": "USDA FSIS: don't sniff the moldy item; this can cause respiratory trouble.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "First: don't sniff it.",
+            "Breathing in mold can cause respiratory trouble.",
+            "Look, decide, bag it if it's going."
+          ],
+          "mark": "don't sniff it"
+        },
+        {
+          "text": "Paneer, dahi and soft cheese: toss the whole thing. Wet foods can be contaminated below the surface, and bacteria can grow along with the mold.",
+          "cue": "🗑️ soft = toss",
+          "fact": {
+            "claim": "USDA FSIS: soft cheese and yogurt with mold should be discarded; foods with high moisture can be contaminated below the surface, and moldy foods may have bacteria growing along with the mold.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "Paneer, dahi and soft cheese: toss the whole thing.",
+            "Wet foods can be contaminated below the surface, and bacteria can grow along with the mold."
+          ],
+          "mark": "toss the whole thing"
+        },
+        {
+          "text": "Hard cheese like cheddar or Parmesan: keep it. Cut at least 1 inch around and below the spot, keep the knife out of the mold, rewrap in fresh wrap.",
+          "cue": "🧀 hard = trim 1 in",
+          "fact": {
+            "claim": "USDA FSIS: for hard cheese, cut off at least 1 inch around and below the mold spot, keep the knife out of the mold, and re-cover in fresh wrap; mold generally cannot penetrate deep into the product.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "Hard cheese like cheddar or Parmesan: keep it.",
+            "Cut at least 1 inch around and below the spot,",
+            "keep the knife out of the mold, rewrap in fresh wrap."
+          ],
+          "mark": "Cut at least 1 inch around"
+        },
+        {
+          "text": "Bread with one green spot? The whole loaf goes. Porous food is contaminated below what you can see.",
+          "cue": "🍞 loaf goes",
+          "fact": {
+            "claim": "USDA FSIS: discard moldy bread and baked goods; porous foods can be contaminated below the surface.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "Bread with one green spot?",
+            "The whole loaf goes.",
+            "Porous food is contaminated below what you can see."
+          ],
+          "mark": "The whole loaf goes."
+        }
+      ]
+    },
+    {
+      "title": "The trim-or-toss table",
+      "steps": [
+        {
+          "text": "Firm veg like carrots, cabbage, capsicum: trim 1 inch around the spot and cook the rest. Soft ones like tomatoes, cucumbers, peaches: toss.",
+          "cue": "🥕 firm trim, soft toss",
+          "fact": {
+            "claim": "USDA FSIS: small mold spots can be cut off firm fruits and vegetables (at least 1 inch around and below); soft fruits and vegetables such as cucumbers, peaches and tomatoes should be discarded.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "Firm veg like carrots, cabbage, capsicum: trim 1 inch around the spot and cook the rest.",
+            "Soft ones like tomatoes, cucumbers, peaches: toss."
+          ],
+          "mark": "trim 1 inch around the spot"
+        },
+        {
+          "text": "Moldy cooked rice, dal, sabzi or leftover chicken: toss. Jams and jellies too; scooping the top off doesn't fix them.",
+          "cue": "🍲 cooked = toss",
+          "fact": {
+            "claim": "USDA FSIS: discard moldy cooked leftover meat, casseroles, and cooked grain and pasta; microbiologists recommend against scooping mold out of jams and jellies and using the rest.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "Moldy cooked rice, dal, sabzi or leftover chicken: toss.",
+            "Jams and jellies too; scooping the top off doesn't fix them."
+          ],
+          "mark": "scooping the top off doesn't fix them"
+        },
+        {
+          "text": "Peanut butter, nuts and legumes with mold: toss. Some molds make toxins, and nuts and grains are where the worst ones live.",
+          "cue": "🥜 nuts = toss",
+          "fact": {
+            "claim": "USDA FSIS: discard moldy peanut butter, legumes and nuts; mycotoxins are produced by certain molds found primarily in grain and nut crops.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "Peanut butter, nuts and legumes with mold: toss.",
+            "Some molds make toxins, and nuts and grains are where the worst ones live."
+          ],
+          "mark": "Some molds make toxins"
+        },
+        {
+          "text": "Achaar with a white film or fuzz? No official rule covers it, so the sister rule wins: when in doubt, throw it out.",
+          "cue": "🫙 doubt = out",
+          "fact": {
+            "claim": "FoodSafety.gov: when in doubt, throw it out.",
+            "src": "fsgov-outage"
+          },
+          "beats": [
+            "Achaar with a white film or fuzz?",
+            "No official rule covers it, so the sister rule wins:",
+            "when in doubt, throw it out."
+          ],
+          "mark": "when in doubt, throw it out"
+        }
+      ]
+    },
+    {
+      "title": "Fewer fuzzy surprises",
+      "steps": [
+        {
+          "text": "After you bin it, wipe the shelf where it sat and check what it touched. Mold spreads fast in fruit and veg.",
+          "cue": "🧽 wipe the spot",
+          "fact": {
+            "claim": "USDA FSIS: clean the refrigerator or pantry where moldy food was stored and check nearby items it might have touched; mold spreads quickly in fruits and vegetables.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "After you bin it, wipe the shelf where it sat and check what it touched.",
+            "Mold spreads fast in fruit and veg."
+          ],
+          "mark": "wipe the shelf where it sat"
+        },
+        {
+          "text": "Mold grows even in the fridge. Use leftovers within 3 to 4 days and don't leave perishables out more than 2 hours.",
+          "cue": "🗓️ 3–4 days",
+          "fact": {
+            "claim": "USDA FSIS: molds can grow at refrigerator temperatures; use leftovers within 3 to 4 days and don't leave perishables out of the refrigerator more than 2 hours.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "Mold grows even in the fridge.",
+            "Use leftovers within 3 to 4 days and don't leave perishables out more than 2 hours."
+          ],
+          "mark": "Mold grows even in the fridge."
+        },
+        {
+          "text": "Buy paneer in smaller blocks, or freeze half the day you buy it. Your if-then: if the paneer's gone, then it's chana or egg bhurji with the palak.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Buy paneer in smaller blocks, or freeze half the day you buy it.",
+            "Your if-then: if the paneer's gone, then it's chana or egg bhurji with the palak."
+          ],
+          "mark": "freeze half the day you buy it"
+        },
+        {
+          "text": "Every few months, wipe the fridge with a tablespoon of baking soda in a quart of water. Rinse, dry. Spores build up in fridges and dishcloths.",
+          "cue": "🧼 baking soda",
+          "fact": {
+            "claim": "USDA FSIS: clean the inside of the refrigerator every few months with 1 tablespoon of baking soda dissolved in a quart of water, then rinse and dry.",
+            "src": "fsis-mold"
+          },
+          "beats": [
+            "Every few months, wipe the fridge with a tablespoon of baking soda in a quart of water.",
+            "Rinse, dry.",
+            "Spores build up in fridges and dishcloths."
+          ],
+          "mark": "baking soda in a quart of water"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Trim it or toss it?",
+    "items": [
+      {
+        "claim": "Paneer with one fuzzy spot: cut it off and cook the rest.",
+        "verdict": false,
+        "why": "Soft, wet cheese is discarded; it can be contaminated below the surface.",
+        "src": "fsis-mold"
+      },
+      {
+        "claim": "Cheddar with a spot: cut an inch around and below, keep the rest.",
+        "verdict": true,
+        "why": "Mold generally can't penetrate deep into hard cheese.",
+        "src": "fsis-mold"
+      },
+      {
+        "claim": "Bread with one green dot: tear off that slice and eat the loaf.",
+        "verdict": false,
+        "why": "Porous foods are contaminated below the surface. The loaf goes.",
+        "src": "fsis-mold"
+      },
+      {
+        "claim": "A moldy carrot can be trimmed.",
+        "verdict": true,
+        "why": "Firm, low-moisture vegetables can be trimmed at least 1 inch around and below the spot.",
+        "src": "fsis-mold"
+      },
+      {
+        "claim": "Sniff the mold to see how bad it is.",
+        "verdict": false,
+        "why": "Sniffing moldy food can cause respiratory trouble.",
+        "src": "fsis-mold"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your trim-or-toss card",
+    "checklist": [
+      "Don't sniff moldy food; look, decide, bag it",
+      "Toss: paneer, dahi, soft cheese, bread, cooked leftovers, jam, nuts",
+      "Trim 1 inch around and below: hard cheese, firm veg",
+      "Toss soft fruit and veg like tomatoes and peaches",
+      "Wipe the shelf and check what the moldy food touched",
+      "Use leftovers within 3 to 4 days",
+      "Buy paneer in small blocks or freeze half"
+    ],
+    "prompt": "You are my kitchen coach for a South Asian home.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, follow USDA FSIS mold guidance, and tell me when something needs a doctor.\nI keep finding mold on paneer, dahi, bread and vegetables, and I hate wasting food.\nNever tell me to scrape mold off soft or wet foods; tell me plainly what to throw out.\nHelp me buy and store dairy, bread and vegetables so less of it goes moldy, and give me two backup dinners for when the paneer is gone.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you feel sick after eating something moldy (vomiting, bloody diarrhea, a fever above 102°F, or signs of dehydration), see a doctor. If mold in your home is causing breathing trouble or allergy symptoms, talk to your doctor.",
+  "related": [
+    "dal-smells-off",
+    "fridge-clock",
+    "keep-your-dahi",
+    "back-on-track"
+  ],
+  "refs": {
+    "fsis-mold": {
+      "title": "Molds on Food: Are They Dangerous?",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/molds-food-are-they-dangerous"
+    },
+    "fsgov-outage": {
+      "title": "Food Safety During Power Outage",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage"
+    }
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "slug": "drinks-first",
+  "title": "Drinks first, then everything",
+  "dek": "Happy hour became the whole menu? Not weakness, chemistry. Water now, food before drinks next time, no penance.",
+  "skim": [
+    "Switch to water now, and order a protein if you're still hungry.",
+    "Tomorrow, eat an ordinary breakfast, lunch and dinner, with no penance.",
+    "Next time, order food before the first drink and one water per round."
+  ],
+  "hand": {
+    "word": "पहले",
+    "latin": "pehle",
+    "gloss": "first"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "After-work drinks, December parties, Friday nights",
+  "personas": [
+    "P-E11"
+  ],
+  "intents": [
+    "drank then ate everything",
+    "why am i hungrier when i drink",
+    "alcohol makes me hungry",
+    "happy hour turned into dinner",
+    "ate everything after drinks",
+    "bar food high protein",
+    "only fries at the bar",
+    "what to eat at a bar",
+    "drunk munchies",
+    "ate the whole menu after drinks",
+    "drinking on empty stomach",
+    "should i eat before drinking",
+    "peeke bahut khaya",
+    "daaru ke baad khana",
+    "beer and pakode",
+    "after work drinks food",
+    "drinks before dinner overeating"
+  ],
+  "tags": [
+    "alcohol",
+    "eating-out",
+    "overeating",
+    "work",
+    "lapse"
+  ],
+  "sensitive": false,
+  "motif": "confetti",
+  "art": "a-office-party",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Tonight, right now",
+      "steps": [
+        {
+          "text": "Happy hour was 'one drink'. It's 9:30, the fries are gone, the nachos are going, and you're reading the dessert menu. Okay.",
+          "cue": "🍟 9:30 pm",
+          "beats": [
+            "Happy hour was 'one drink'.",
+            "It's 9:30, the fries are gone, the nachos are going, and you're reading the dessert menu.",
+            "Okay."
+          ],
+          "mark": "Happy hour was 'one drink'."
+        },
+        {
+          "text": "Switch to water now. Still hungry? Order something with protein: wings, kebab skewers, a bean dish, a bowl of nuts.",
+          "cue": "💧 switch",
+          "beats": [
+            "Switch to water now.",
+            "Still hungry? Order something with protein: wings, kebab skewers, a bean dish, a bowl of nuts."
+          ],
+          "mark": "Switch to water now."
+        },
+        {
+          "text": "Heading home? Leave a gap before lying down if you can. Alcohol and fatty food are common reflux triggers.",
+          "cue": "🛏️ give it time",
+          "fact": {
+            "claim": "NIDDK: eating at least 3 hours before lying down may help night-time reflux; alcohol and fatty foods are common triggers.",
+            "src": "niddkGerd"
+          },
+          "beats": [
+            "Heading home? Leave a gap before lying down if you can.",
+            "Alcohol and fatty food are common reflux triggers."
+          ],
+          "mark": "Leave a gap before lying down"
+        },
+        {
+          "text": "Then water and bed. Tomorrow is an ordinary day: breakfast, lunch, dinner. No penance meal, no punishment run.",
+          "cue": "🌙 water, bed",
+          "beats": [
+            "Then water and bed.",
+            "Tomorrow is an ordinary day: breakfast, lunch, dinner.",
+            "No penance meal, no punishment run."
+          ],
+          "mark": "Tomorrow is an ordinary day"
+        }
+      ]
+    },
+    {
+      "title": "Why drinks do this",
+      "steps": [
+        {
+          "text": "It isn't weakness. Across 22 studies, people ate more food after alcohol than after a non-alcoholic drink.",
+          "cue": "🍷 it's chemistry",
+          "fact": {
+            "claim": "Kwok 2019 meta-analysis of 22 studies (701 adults, mostly 18–37): alcoholic drinks increased food energy intake compared with non-alcoholic drinks.",
+            "src": "kwok2019"
+          },
+          "beats": [
+            "It isn't weakness.",
+            "Across 22 studies, people ate more food after alcohol than after a non-alcoholic drink."
+          ],
+          "mark": "It isn't weakness."
+        },
+        {
+          "text": "And nobody ate less to make room for the drinks. Alcohol adds; appetite doesn't subtract.",
+          "cue": "➕ no swap",
+          "fact": {
+            "claim": "Kwok 2019: food intake did not decrease after alcohol; there was no compensation for the energy in alcoholic drinks.",
+            "src": "kwok2019"
+          },
+          "beats": [
+            "And nobody ate less to make room for the drinks.",
+            "Alcohol adds; appetite doesn't subtract."
+          ],
+          "mark": "Alcohol adds; appetite doesn't subtract."
+        },
+        {
+          "text": "In a small lab study, wine before or with lunch mostly boosted the starter. The bar snacks are where the evening tips over.",
+          "cue": "🥨 the starter",
+          "fact": {
+            "claim": "Caton 2007: in 11 men, wine as an aperitif or with lunch increased lunch intake, mainly through the starter.",
+            "src": "caton2007"
+          },
+          "beats": [
+            "In a small lab study, wine before or with lunch mostly boosted the starter.",
+            "The bar snacks are where the evening tips over."
+          ],
+          "mark": "where the evening tips over"
+        },
+        {
+          "text": "Same study: the men ate a bit less on the following days, without trying. No need to force a 'make-up' day.",
+          "cue": "🧘 no make-up day",
+          "fact": {
+            "claim": "Caton 2007: participants adjusted their intake on the days after the laboratory sessions in all conditions.",
+            "src": "caton2007"
+          },
+          "beats": [
+            "Same study: the men ate a bit less on the following days, without trying.",
+            "No need to force a 'make-up' day."
+          ],
+          "mark": "No need to force a 'make-up' day."
+        }
+      ]
+    },
+    {
+      "title": "Next happy hour",
+      "steps": [
+        {
+          "text": "If-then card: 'If I'm handed a menu, then I order food with protein first.' Add one water per round, ordered with the drink.",
+          "cue": "🍢 food first",
+          "beats": [
+            "If-then card:",
+            "'If I'm handed a menu, then I order food with protein first.'",
+            "Add one water per round, ordered with the drink."
+          ],
+          "mark": "order food with protein first"
+        },
+        {
+          "text": "Diabetes? Alcohol can cause lows, especially on an empty stomach. Eat first, and know your low signs: shaky, sweaty, confused.",
+          "cue": "🍬 eat first",
+          "fact": {
+            "claim": "NHS: alcohol can cause low blood sugar, especially when drunk without eating; never drink on an empty stomach.",
+            "src": "nhsHypo"
+          },
+          "beats": [
+            "Diabetes? Alcohol can cause lows, especially on an empty stomach.",
+            "Eat first, and know your low signs: shaky, sweaty, confused."
+          ],
+          "mark": "Eat first"
+        },
+        {
+          "text": "Drinking more than you mean to, often? SAMHSA's National Helpline, 1-800-662-4357, is free, confidential and open 24/7.",
+          "cue": "📞 SAMHSA",
+          "fact": {
+            "claim": "SAMHSA's National Helpline, 1-800-662-HELP (4357), is a free, confidential, 24/7 treatment referral and information service.",
+            "src": "samhsa"
+          },
+          "beats": [
+            "Drinking more than you mean to, often?",
+            "SAMHSA's National Helpline, 1-800-662-4357, is free, confidential and open 24/7."
+          ]
+        },
+        {
+          "text": "Drinking heavily every day? Don't quit cold turkey alone. Withdrawal can turn life-threatening; talk to a doctor first.",
+          "cue": "🩺 doctor first",
+          "fact": {
+            "claim": "MedlinePlus: alcohol withdrawal affects people who drink heavily regularly and suddenly stop; it can quickly become life-threatening.",
+            "src": "medlineWithdrawal"
+          },
+          "beats": [
+            "Drinking heavily every day? Don't quit cold turkey alone.",
+            "Withdrawal can turn life-threatening; talk to a doctor first."
+          ],
+          "mark": "Don't quit cold turkey alone."
+        },
+        {
+          "text": "ED check: if nights out end in secret eating, feeling out of control, or fasting or purging to make up, read recovery-first or call ANAD, 1-888-375-7767.",
+          "cue": "🤍 recovery-first",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline at 1-888-375-7767, Monday to Friday.",
+            "src": "anad"
+          },
+          "beats": [
+            "ED check: if nights out end in secret eating, feeling out of control, or fasting or purging to make up,",
+            "read recovery-first or call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Drinks and appetite: true or false?",
+    "items": [
+      {
+        "claim": "Alcohol makes people eat more food.",
+        "verdict": true,
+        "why": "Across 22 studies, people ate more after alcohol than after a non-alcoholic drink.",
+        "src": "kwok2019"
+      },
+      {
+        "claim": "People naturally eat less to make room for drinks.",
+        "verdict": false,
+        "why": "No compensation was found for the energy in alcoholic drinks.",
+        "src": "kwok2019"
+      },
+      {
+        "claim": "Most of the extra eating happens at the starters.",
+        "verdict": "kind of",
+        "why": "In one small study, wine mainly boosted the starter. Small study, but it matches the bar-snack moment.",
+        "src": "caton2007"
+      },
+      {
+        "claim": "With diabetes, drinking on an empty stomach is fine.",
+        "verdict": false,
+        "why": "Alcohol can cause low blood sugar, especially without food.",
+        "src": "nhsHypo"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your drinks-first card",
+    "checklist": [
+      "Tonight: switch to water, and order a protein if you're still hungry",
+      "Leave a gap before lying down if heartburn is a thing for you",
+      "Tomorrow: ordinary breakfast, lunch and dinner",
+      "Next time, order food before the first drink",
+      "One glass of water per round",
+      "With diabetes: eat first and know your low signs",
+      "Save SAMHSA's helpline: 1-800-662-4357"
+    ],
+    "prompt": "Be my honest, non-judgmental older sister. After-work drinks keep turning into eating the whole menu.\nGround rules: whole foods focus, no supplements, no calorie counting, no skipping meals or 'make-up' days, Indian food friendly, and tell me clearly when something needs a doctor.\nHelp me plan what to order before and with drinks at the bars and restaurants I go to, so there's protein and a vegetable, plus a water habit I'll actually keep.\nIf I mention diabetes, remind me about low blood sugar and to ask my care team; never suggest medicine doses.\nIf I describe drinking more than I mean to, point me to SAMHSA's helpline and a doctor.\nAsk me three questions first, then give me a plan for my next three nights out."
+  },
+  "careLine": "Drinking more than you mean to, or every day: SAMHSA's National Helpline (1-800-662-4357, free, 24/7); if you drink heavily daily, see a doctor before you stop, because withdrawal can be dangerous. Diabetes and shaky, sweaty or confused after drinking: treat it as a low and call 911 if it's severe. Fasting or purging after nights out: ANAD, 1-888-375-7767.",
+  "related": [
+    "the-morning-after",
+    "dry-month-plate",
+    "office-party-december",
+    "back-on-track"
+  ],
+  "refs": {
+    "niddkGerd": {
+      "title": "Eating, Diet, & Nutrition for GER & GERD (NIDDK)",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition"
+    },
+    "kwok2019": {
+      "title": "Effect of alcohol consumption on food energy intake: a systematic review and meta-analysis",
+      "url": "https://doi.org/10.1017/S0007114518003677"
+    },
+    "caton2007": {
+      "title": "Acute effects of an alcoholic drink on food intake: aperitif versus co-ingestion",
+      "url": "https://doi.org/10.1016/j.physbeh.2006.09.028"
+    },
+    "nhsHypo": {
+      "title": "Low blood sugar (hypoglycaemia) (NHS)",
+      "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+    },
+    "samhsa": {
+      "title": "SAMHSA's National Helpline",
+      "url": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+    },
+    "medlineWithdrawal": {
+      "title": "Alcohol withdrawal (MedlinePlus Medical Encyclopedia)",
+      "url": "https://medlineplus.gov/ency/article/000764.htm"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline (ANAD)",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

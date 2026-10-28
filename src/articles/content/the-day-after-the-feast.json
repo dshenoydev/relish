@@ -1,0 +1,349 @@
+{
+  "slug": "the-day-after-the-feast",
+  "title": "The morning after the feast",
+  "dek": "Heavy after the shaadi or Diwali dinner? Breakfast as usual, water, a walk for fun. No penance, ever.",
+  "skim": [
+    "Eat your usual breakfast, lunch and dinner at the usual times.",
+    "No penance meal, no punishment run; move because it feels good.",
+    "Next feast, finish eating about three hours before lying down."
+  ],
+  "hand": {
+    "word": "दावत",
+    "latin": "daawat",
+    "gloss": "feast"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    10,
+    11,
+    12
+  ],
+  "when": "The morning after any wedding, Diwali, Thanksgiving or New Year feast",
+  "personas": [
+    "P-E01",
+    "P-E10",
+    "P-C2"
+  ],
+  "intents": [
+    "ate too much yesterday",
+    "what to eat the day after a big meal",
+    "should i skip breakfast after a big dinner",
+    "can i undo overeating",
+    "how to burn off last night",
+    "workout to burn off diwali sweets",
+    "fell off the wagon after the wedding",
+    "overate at shaadi",
+    "shaadi mein bahut kha liya",
+    "kal raat zyada kha liya",
+    "diwali pe zyada kha liya",
+    "overate on thanksgiving",
+    "feel heavy after the weekend",
+    "pet bhaari lag raha hai",
+    "monday after a food weekend",
+    "how to get back on track after a party",
+    "day after thanksgiving what to eat",
+    "kal kam khaungi",
+    "overeatin yesterday"
+  ],
+  "tags": [
+    "lapse",
+    "overeating",
+    "festivals",
+    "weddings",
+    "compensation",
+    "indigestion"
+  ],
+  "sensitive": false,
+  "motif": "diyas",
+  "art": "r-feast-morning",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "This morning, start here",
+      "steps": [
+        {
+          "text": "Morning after the sangeet. Your stomach feels like it swallowed the DJ, and you're lacing up for a punishment run. Sit down a sec.",
+          "cue": "👟 laces down",
+          "beats": [
+            "Morning after the sangeet.",
+            "Your stomach feels like it swallowed the DJ, and you're lacing up for a punishment run.",
+            "Sit down a sec."
+          ],
+          "mark": "Sit down a sec."
+        },
+        {
+          "text": "Plainly: no penance meal, no punishment run. Today is an ordinary day, with breakfast, lunch and dinner at their usual times.",
+          "cue": "🍽️ ordinary day",
+          "beats": [
+            "Plainly: no penance meal, no punishment run.",
+            "Today is an ordinary day, with breakfast, lunch and dinner at their usual times."
+          ],
+          "mark": "Today is an ordinary day"
+        },
+        {
+          "text": "Eat breakfast anyway, the kind you'd have any Tuesday: poha with peanuts, idli-sambar, eggs and toast, or dahi with fruit. Water alongside.",
+          "cue": "🥣 usual breakfast",
+          "beats": [
+            "Eat breakfast anyway, the kind you'd have any Tuesday: poha with peanuts, idli-sambar, eggs and toast, or dahi with fruit.",
+            "Water alongside."
+          ],
+          "mark": "Eat breakfast anyway"
+        },
+        {
+          "text": "Heavy, bloated, burpy? That's classic indigestion after a big meal. If it hasn't eased after a few days, see a doctor.",
+          "cue": "🫃 just indigestion",
+          "fact": {
+            "claim": "NIDDK lists upper-belly discomfort, feeling stuffed, bloating, nausea and belching as indigestion symptoms, and advises seeing a doctor if indigestion does not improve.",
+            "src": "niddkIndigestion"
+          },
+          "beats": [
+            "Heavy, bloated, burpy? That's classic indigestion after a big meal.",
+            "If it hasn't eased after a few days, see a doctor."
+          ],
+          "mark": "classic indigestion after a big meal"
+        },
+        {
+          "text": "Not indigestion: chest, jaw, neck or arm pain, trouble swallowing, vomiting blood, black stools. Any of those, get medical help now.",
+          "cue": "🚨 red flags",
+          "fact": {
+            "claim": "NIDDK: see a doctor right away for pain in the chest, jaw, neck or arm, difficulty or pain swallowing, vomit with blood, or black tarry stools.",
+            "src": "niddkIndigestion"
+          },
+          "beats": [
+            "Not indigestion: chest, jaw, neck or arm pain, trouble swallowing, vomiting blood, black stools.",
+            "Any of those, get medical help now."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Why skipping backfires",
+      "steps": [
+        {
+          "text": "Your body doesn't run a refund desk. Young adults overfed in a lab didn't eat less afterwards; intake went straight back to normal.",
+          "cue": "🧾 no refunds",
+          "fact": {
+            "claim": "Levitsky 2005: after overfeeding, young adults' daily intake was not suppressed and returned immediately to baseline.",
+            "src": "levitsky2005"
+          },
+          "beats": [
+            "Your body doesn't run a refund desk.",
+            "Young adults overfed in a lab didn't eat less afterwards; intake went straight back to normal."
+          ],
+          "mark": "intake went straight back to normal"
+        },
+        {
+          "text": "One big day of eating left next-day appetite, hunger hormones and intake unchanged in a trial. Nothing broke. Nothing needs fixing.",
+          "cue": "🧪 one day",
+          "fact": {
+            "claim": "Deighton 2019: a single day of overfeeding did not change next-day appetite, appetite-related gut hormones or ad libitum energy intake.",
+            "src": "deighton2019"
+          },
+          "beats": [
+            "One big day of eating left next-day appetite, hunger hormones and intake unchanged in a trial.",
+            "Nothing broke. Nothing needs fixing."
+          ],
+          "mark": "Nothing needs fixing."
+        },
+        {
+          "text": "What does backfire: fasting. In 496 teenage girls followed for five years, fasting for weight control predicted later binge eating.",
+          "cue": "⚠️ fasting",
+          "fact": {
+            "claim": "Stice 2008: in 496 adolescent girls followed five years, fasting for weight control predicted onset of recurrent binge eating and bulimic pathology.",
+            "src": "stice2008"
+          },
+          "beats": [
+            "What does backfire: fasting.",
+            "In 496 teenage girls followed for five years, fasting for weight control predicted later binge eating."
+          ],
+          "mark": "What does backfire: fasting."
+        },
+        {
+          "text": "Dieters in a large US study were two to three times likelier to develop binge eating over five years. Restriction is the risky move, not the feast.",
+          "cue": "🔁 the rebound",
+          "fact": {
+            "claim": "Goldschmidt 2012: dieters were two to three times more likely than non-dieters to develop binge eating over five-year follow-ups (n=1,827).",
+            "src": "goldschmidt2012"
+          },
+          "beats": [
+            "Dieters in a large US study were two to three times likelier to develop binge eating over five years.",
+            "Restriction is the risky move, not the feast."
+          ],
+          "mark": "Restriction is the risky move"
+        },
+        {
+          "text": "Fasting, purging or exercising to 'burn it off' are compensating, and they're eating-disorder signs. Move today because it feels good, never as payment.",
+          "cue": "🚶 joy, not payment",
+          "fact": {
+            "claim": "NIMH lists vomiting, laxatives, excessive exercise and fasting as behaviours used to get rid of food in bulimia nervosa.",
+            "src": "nimhEd"
+          },
+          "beats": [
+            "Fasting, purging or exercising to 'burn it off' are compensating, and they're eating-disorder signs.",
+            "Move today because it feels good, never as payment."
+          ],
+          "mark": "never as payment"
+        }
+      ]
+    },
+    {
+      "title": "Make the next feast easier",
+      "steps": [
+        {
+          "text": "You ate more because you were with people you love. Across 42 studies, people eat more with friends than alone. That's the setting, not a flaw.",
+          "cue": "👯 good company",
+          "fact": {
+            "claim": "Ruddock 2019 meta-analysis of 42 studies: people ate more with friends than alone; no clear effect with strangers.",
+            "src": "ruddock2019"
+          },
+          "beats": [
+            "You ate more because you were with people you love.",
+            "Across 42 studies, people eat more with friends than alone.",
+            "That's the setting, not a flaw."
+          ],
+          "mark": "the setting, not a flaw"
+        },
+        {
+          "text": "Heartburn after the late plate? Next time, finish eating about three hours before you lie down. Alcohol and fatty, spicy food are common triggers.",
+          "cue": "🔥 3-hour gap",
+          "fact": {
+            "claim": "NIDDK: eating at least 3 hours before lying down may help night-time reflux; alcohol, fatty foods and spicy dishes are common triggers.",
+            "src": "niddkGerd"
+          },
+          "beats": [
+            "Heartburn after the late plate?",
+            "Next time, finish eating about three hours before you lie down.",
+            "Alcohol and fatty, spicy food are common triggers."
+          ],
+          "mark": "about three hours before you lie down"
+        },
+        {
+          "text": "Write one card: 'If I wake up heavy after a feast, then I eat my usual breakfast and take a walk with a cousin.'",
+          "cue": "🗂️ if-then",
+          "beats": [
+            "Write one card: 'If I wake up heavy after a feast, then I eat my usual breakfast and take a walk with a cousin.'"
+          ],
+          "mark": "my usual breakfast"
+        },
+        {
+          "text": "ED check: if feasts end in secret eating, feeling out of control, or the urge to fast or purge, read recovery-first or call ANAD, 1-888-375-7767.",
+          "cue": "🤍 recovery-first",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline at 1-888-375-7767, Monday to Friday.",
+            "src": "anad"
+          },
+          "beats": [
+            "ED check: if feasts end in secret eating, feeling out of control, or the urge to fast or purge,",
+            "read recovery-first or call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Morning-after myth or fact?",
+    "items": [
+      {
+        "claim": "After a big feast, your appetite drops the next day to balance it out.",
+        "verdict": false,
+        "why": "In a trial, one day of overeating left next-day appetite and intake unchanged. It doesn't need balancing either.",
+        "src": "deighton2019"
+      },
+      {
+        "claim": "Skipping breakfast is a smart way to make up for last night.",
+        "verdict": false,
+        "why": "Fasting for weight control predicted later binge eating in a five-year study.",
+        "src": "stice2008"
+      },
+      {
+        "claim": "Eating more at a family wedding is normal.",
+        "verdict": true,
+        "why": "People eat more with friends and family than alone, across 42 studies.",
+        "src": "ruddock2019"
+      },
+      {
+        "claim": "Chest or arm pain after a big dinner is probably just indigestion.",
+        "verdict": false,
+        "why": "NIDDK says chest, jaw, neck or arm pain needs a doctor right away.",
+        "src": "niddkIndigestion"
+      },
+      {
+        "claim": "A run to 'burn it off' is a healthy habit.",
+        "verdict": false,
+        "why": "Exercising to get rid of food is a compensating behaviour NIMH links to eating disorders. Move for joy instead.",
+        "src": "nimhEd"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your day-after card",
+    "checklist": [
+      "Eat your usual breakfast, at your usual time",
+      "Lunch and dinner as normal: dal or eggs, a sabzi, roti or rice",
+      "Drink water through the morning",
+      "Walk because it feels good, not to pay anything back",
+      "Know the red flags: chest, jaw or arm pain, black stools, vomiting blood",
+      "Next late feast, leave about three hours before lying down",
+      "Write your if-then card for the next feast morning",
+      "Save ANAD's helpline: 1-888-375-7767"
+    ],
+    "shop": [
+      "Poha",
+      "Peanuts",
+      "Eggs",
+      "Dahi",
+      "Bananas",
+      "Moong dal",
+      "Spinach"
+    ],
+    "prompt": "Be my kind, practical older sister the morning after a big feast (a wedding, Diwali or Thanksgiving dinner).\nGround rules: whole foods only, no supplements, no calorie counting, no fasting, no skipping meals, no 'burn it off' workouts, Indian home kitchen friendly, and tell me clearly when something needs a doctor.\nI ate a lot last night and feel heavy. I want today to be an ordinary day.\nHelp me plan a normal breakfast, lunch and dinner with protein and vegetables, and suggest a relaxed walk I'd enjoy.\nIf I mention secret eating, feeling out of control, purging or wanting to fast, point me to a doctor and the ANAD helpline.\nAsk me three questions first, then give me a plan for today."
+  },
+  "careLine": "Chest, jaw, neck or arm pain, trouble swallowing, vomiting blood or black stools after a big meal: get medical help now. If overeating comes with secret eating, feeling out of control, or fasting, purging or exercising to make up for it, call ANAD's free helpline (1-888-375-7767, weekdays) or see your doctor; in crisis, call or text 988.",
+  "related": [
+    "back-on-track",
+    "recovery-first",
+    "wedding-season",
+    "one-slip-not-the-day"
+  ],
+  "refs": {
+    "levitsky2005": {
+      "title": "Imprecise control of energy intake: absence of a reduction in food intake following overfeeding in young adults",
+      "url": "https://doi.org/10.1016/j.physbeh.2005.01.004"
+    },
+    "deighton2019": {
+      "title": "A single day of mixed-macronutrient overfeeding does not elicit compensatory appetite or energy intake responses but exaggerates postprandial lipaemia during the next day in healthy young men",
+      "url": "https://doi.org/10.1017/S0007114519000205"
+    },
+    "stice2008": {
+      "title": "Fasting increases risk for onset of binge eating and bulimic pathology: a 5-year prospective study",
+      "url": "https://doi.org/10.1037/a0013644"
+    },
+    "goldschmidt2012": {
+      "title": "Which dieters are at risk for the onset of binge eating? A prospective study of adolescents and young adults",
+      "url": "https://doi.org/10.1016/j.jadohealth.2011.11.001"
+    },
+    "niddkIndigestion": {
+      "title": "Symptoms & Causes of Indigestion (NIDDK)",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/indigestion-dyspepsia/symptoms-causes"
+    },
+    "niddkGerd": {
+      "title": "Eating, Diet, & Nutrition for GER & GERD (NIDDK)",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition"
+    },
+    "nimhEd": {
+      "title": "Eating Disorders: About More Than Food (NIMH)",
+      "url": "https://www.nimh.nih.gov/health/publications/eating-disorders"
+    },
+    "ruddock2019": {
+      "title": "A systematic review and meta-analysis of the social facilitation of eating",
+      "url": "https://doi.org/10.1093/ajcn/nqz155"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline (ANAD)",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

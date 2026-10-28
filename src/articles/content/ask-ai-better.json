@@ -1,0 +1,353 @@
+{
+  "slug": "ask-ai-better",
+  "title": "Ask the bot, but better",
+  "dek": "Use ChatGPT or Claude for food questions safely: ask for sources, check them, and never ask it for doses.",
+  "skim": [
+    "Ask the bot for sources, then open them before you trust it.",
+    "Never ask a chatbot for doses, lab results or medicine changes.",
+    "Name allergies up front, and treat its salt numbers as a guess."
+  ],
+  "hand": {
+    "word": "सवाल",
+    "latin": "sawaal",
+    "gloss": "question"
+  },
+  "kind": "start",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Your first visit, or any time you open a chatbot",
+  "personas": [
+    "P-F4",
+    "P-F1",
+    "P-F2",
+    "P-F3",
+    "P-F6",
+    "P-F7",
+    "P-F8",
+    "P-Q4"
+  ],
+  "intents": [
+    "can i trust chatgpt for nutrition",
+    "is ai diet advice safe",
+    "how to ask chatgpt about food",
+    "best prompt for meal plan",
+    "chatgpt made up a study",
+    "ai meal plan indian food",
+    "how do i check sources",
+    "read without animations",
+    "large text version",
+    "slow internet text only",
+    "do i need an account",
+    "i'm tired of tracking apps",
+    "where is my plan from last time"
+  ],
+  "tags": [
+    "ai",
+    "sources",
+    "accessibility",
+    "getting-started",
+    "prompts"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-coach",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Everyone's asking the bot",
+      "steps": [
+        {
+          "text": "11:48 pm. You asked a chatbot 'is ghee bad for cholesterol' before you even opened a search bar. Same. Let's make that safer, not shameful.",
+          "cue": "🤖 11:48 pm",
+          "beats": [
+            "11:48 pm. You asked a chatbot 'is ghee bad for cholesterol' before you even opened a search bar.",
+            "Same.",
+            "Let's make that safer, not shameful."
+          ],
+          "mark": "safer, not shameful"
+        },
+        {
+          "text": "You're in good company: 17% of US adults use AI chatbots for health information at least monthly, and 25% of under-30s.",
+          "cue": "📊 17%",
+          "fact": {
+            "claim": "KFF (2024): 17% of US adults use AI chatbots at least monthly for health information, 25% of adults under 30.",
+            "src": "kff2024"
+          },
+          "beats": [
+            "You're in good company:",
+            "17% of US adults use AI chatbots for health information at least monthly, and 25% of under-30s."
+          ],
+          "mark": "You're in good company"
+        },
+        {
+          "text": "But trust is low. Only 29% trust chatbots to be reliable on health, and 56% of users aren't confident the answers are accurate.",
+          "cue": "🤨 29% trust",
+          "fact": {
+            "claim": "KFF (2024): only 29% trust AI chatbots for reliable health information; 56% of AI users are not confident the answers are accurate.",
+            "src": "kff2024"
+          },
+          "beats": [
+            "But trust is low.",
+            "Only 29% trust chatbots to be reliable on health, and 56% of users aren't confident the answers are accurate."
+          ],
+          "mark": "But trust is low."
+        },
+        {
+          "text": "Fair. In one test, 55% of GPT-3.5's citations and 18% of GPT-4's didn't exist. A confident reference can be pure fiction.",
+          "cue": "👻 fake refs",
+          "fact": {
+            "claim": "Across 636 citations on 42 topics, 55% of GPT-3.5 citations and 18% of GPT-4 citations were fabricated.",
+            "src": "walters2023"
+          },
+          "beats": [
+            "Fair. In one test, 55% of GPT-3.5's citations and 18% of GPT-4's didn't exist.",
+            "A confident reference can be pure fiction."
+          ],
+          "mark": "can be pure fiction"
+        },
+        {
+          "text": "When researchers asked two chatbots for 108 meal plans, every plan fell short on vitamin D, and the vegan plans lacked B12.",
+          "cue": "🥗 gaps",
+          "fact": {
+            "claim": "All 108 meal plans from ChatGPT and Bard fell below the vitamin D reference intake; vegan plans also lacked B12.",
+            "src": "hieronimus2024"
+          },
+          "beats": [
+            "When researchers asked two chatbots for 108 meal plans,",
+            "every plan fell short on vitamin D, and the vegan plans lacked B12."
+          ],
+          "mark": "every plan fell short on vitamin D"
+        }
+      ]
+    },
+    {
+      "title": "Ask better",
+      "steps": [
+        {
+          "text": "Ask for sources, then open them. If the link doesn't load, or the study doesn't say that, the answer doesn't count. Thirty seconds, every time.",
+          "cue": "🔎 open the link",
+          "beats": [
+            "Ask for sources, then open them.",
+            "If the link doesn't load, or the study doesn't say that, the answer doesn't count.",
+            "Thirty seconds, every time."
+          ],
+          "mark": "Ask for sources, then open them."
+        },
+        {
+          "text": "Never ask a bot for doses, lab results or medicine changes. 'Should I stop my metformin?' is a doctor question. Every single time.",
+          "cue": "🩺 not the bot",
+          "beats": [
+            "Never ask a bot for doses, lab results or medicine changes.",
+            "'Should I stop my metformin?' is a doctor question.",
+            "Every single time."
+          ],
+          "mark": "is a doctor question"
+        },
+        {
+          "text": "Treat its nutrition numbers as a guess. Five chatbots came close on calories for ready meals but consistently underestimated sodium.",
+          "cue": "🧂 salt is off",
+          "fact": {
+            "claim": "Five chatbots estimated calories and macronutrients of convenience meals at 70–90% accuracy but consistently underestimated sodium and saturated fat.",
+            "src": "hsuan2025"
+          },
+          "beats": [
+            "Treat its nutrition numbers as a guess.",
+            "Five chatbots came close on calories for ready meals but consistently underestimated sodium."
+          ],
+          "mark": "Treat its nutrition numbers as a guess."
+        },
+        {
+          "text": "Name every allergy and diet up front, then reread the ingredients yourself. ChatGPT's allergy diets were mostly accurate, but some were harmful.",
+          "cue": "⚠️ allergies first",
+          "fact": {
+            "claim": "ChatGPT-generated diets for food allergies were generally accurate but sometimes harmful.",
+            "src": "niszczota2023"
+          },
+          "beats": [
+            "Name every allergy and diet up front, then reread the ingredients yourself.",
+            "ChatGPT's allergy diets were mostly accurate, but some were harmful."
+          ],
+          "mark": "Name every allergy and diet up front"
+        },
+        {
+          "text": "Answer too jargon-y? Ask it to explain like it's talking to your Nani. Only 12% of US adults scored proficient in health literacy. Plain words help everyone.",
+          "cue": "👵 plain words",
+          "fact": {
+            "claim": "NAAL 2003: 12% of US adults had proficient health literacy, 53% intermediate, 22% basic and 14% below basic.",
+            "src": "naal2003"
+          },
+          "beats": [
+            "Answer too jargon-y? Ask it to explain like it's talking to your Nani.",
+            "Only 12% of US adults scored proficient in health literacy.",
+            "Plain words help everyone."
+          ],
+          "mark": "Plain words help everyone."
+        }
+      ]
+    },
+    {
+      "title": "Relish, your way",
+      "steps": [
+        {
+          "text": "Ten seconds to spare? Read the cue stickers and do the checkpoint. That's the whole article in miniature. Then send it to a friend.",
+          "cue": "⚡ ten seconds",
+          "beats": [
+            "Ten seconds to spare?",
+            "Read the cue stickers and do the checkpoint.",
+            "That's the whole article in miniature. Then send it to a friend."
+          ],
+          "mark": "Read the cue stickers"
+        },
+        {
+          "text": "'Just the text', top of every article, turns off motion and art and reads straight down. Easier on screen readers, older phones and tired eyes.",
+          "cue": "📄 just the text",
+          "beats": [
+            "'Just the text', top of every article, turns off motion and art and reads straight down.",
+            "Easier on screen readers, older phones and tired eyes."
+          ],
+          "mark": "'Just the text'"
+        },
+        {
+          "text": "Need bigger letters? Zoom in. The standard we aim for asks text to resize to 200% and reflow at 320 px with no sideways scrolling.",
+          "cue": "🔠 zoom it",
+          "fact": {
+            "claim": "WCAG 2.2 AA requires text resizable to 200% and reflow at 320 CSS px without two-dimensional scrolling.",
+            "src": "wcag22"
+          },
+          "beats": [
+            "Need bigger letters? Zoom in.",
+            "The standard we aim for asks text to resize to 200% and reflow at 320 px with no sideways scrolling."
+          ],
+          "mark": "Zoom in."
+        },
+        {
+          "text": "Slow data? Text mode skips the art. The median mobile web page weighed about 2.3 MB in 2024, which hurts on a prepaid plan.",
+          "cue": "📶 low data",
+          "fact": {
+            "claim": "HTTP Archive: the median mobile page weighed 2,311 KB in October 2024.",
+            "src": "almanac2024"
+          },
+          "beats": [
+            "Slow data? Text mode skips the art.",
+            "The median mobile web page weighed about 2.3 MB in 2024, which hurts on a prepaid plan."
+          ],
+          "mark": "Text mode skips the art."
+        },
+        {
+          "text": "No account, no logging, no streaks. Print the card, copy it to Notes, or paste the coach prompt into your own chatbot. Every fact has a source pill to tap.",
+          "cue": "🚫 no account",
+          "beats": [
+            "No account, no logging, no streaks.",
+            "Print the card, copy it to Notes, or paste the coach prompt into your own chatbot.",
+            "Every fact has a source pill to tap."
+          ],
+          "mark": "No account, no logging, no streaks."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Bot or not?",
+    "items": [
+      {
+        "claim": "If a chatbot gives a citation, the study exists.",
+        "verdict": false,
+        "why": "18% of GPT-4's citations in one test did not exist.",
+        "src": "walters2023"
+      },
+      {
+        "claim": "Most people fully trust chatbot health answers.",
+        "verdict": false,
+        "why": "Only 29% trust them to be reliable.",
+        "src": "kff2024"
+      },
+      {
+        "claim": "Chatbot salt estimates are reliable.",
+        "verdict": false,
+        "why": "Five chatbots consistently underestimated sodium.",
+        "src": "hsuan2025"
+      },
+      {
+        "claim": "AI meal plans can miss nutrients.",
+        "verdict": true,
+        "why": "All 108 tested plans fell short on vitamin D.",
+        "src": "hieronimus2024"
+      },
+      {
+        "claim": "Telling the bot about allergies guarantees a safe plan.",
+        "verdict": "kind of",
+        "why": "Mostly accurate, but some allergy diets were harmful. Reread the ingredients.",
+        "src": "niszczota2023"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your ask-better card",
+    "checklist": [
+      "Always ask the chatbot for sources, then open at least one",
+      "Never ask a chatbot for doses, lab interpretation or medicine changes",
+      "State every allergy and diet in your first message",
+      "Treat salt, oil and calorie numbers from a bot as guesses",
+      "Ask for plain language if an answer is confusing",
+      "Use 'Just the text' or zoom when you want calm, big, plain reading",
+      "Paste a Relish coach prompt instead of starting from scratch"
+    ],
+    "prompt": "You are my careful food and nutrition helper.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nFor every factual claim, give me a source I can open (NIH, ICMR-NIN, WHO, CDC or a peer-reviewed study) and say how strong the evidence is. If you are not sure a source exists, say so instead of guessing; never invent a study or link.\nNever give me doses, interpret my lab results, or tell me to change a medicine; send those questions to my doctor or pharmacist.\nUse plain, short sentences.\nAsk me three questions first about what I want help with, then answer."
+  },
+  "careLine": "Anything about medicine doses, lab results, pregnancy, diabetes medication or an eating disorder goes to a real clinician, not a chatbot. If food or tracking has started to feel compulsive, ANAD's free helpline is 1-888-375-7767.",
+  "related": [
+    "the-11pm-reset-plan",
+    "forward-checker",
+    "new-year-not-new-you",
+    "longevity-without-hype",
+    "grandma-was-right"
+  ],
+  "refs": {
+    "kff2024": {
+      "title": "KFF Health Misinformation Tracking Poll: Artificial Intelligence and Health Information",
+      "url": "https://www.kff.org/health-information-trust/poll-finding/kff-health-misinformation-tracking-poll-artificial-intelligence-and-health-information/"
+    },
+    "walters2023": {
+      "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37679503/"
+    },
+    "hieronimus2024": {
+      "title": "Can the AI tools ChatGPT and Bard generate energy, macro- and micro-nutrient sufficient meal plans for different dietary patterns?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39102765/"
+    },
+    "hsuan2025": {
+      "title": "Comparison of Accuracy in the Evaluation of Nutritional Labels on Commercial Ready-to-Eat Meal Boxes Between Professional Nutritionists and Chatbots",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41097121/"
+    },
+    "niszczota2023": {
+      "title": "The credibility of dietary advice formulated by ChatGPT: Robo-diets for people with food allergies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37269717/"
+    },
+    "naal2003": {
+      "title": "The Health Literacy of America's Adults: Results from the 2003 National Assessment of Adult Literacy",
+      "url": "https://nces.ed.gov/pubs2006/2006483.pdf"
+    },
+    "wcag22": {
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    "almanac2024": {
+      "title": "Web Almanac 2024: Page Weight",
+      "url": "https://almanac.httparchive.org/en/2024/page-weight"
+    }
+  }
+}

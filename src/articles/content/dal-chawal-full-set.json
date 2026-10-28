@@ -1,0 +1,328 @@
+{
+  "slug": "dal-chawal-full-set",
+  "title": "Dal and rice: a complete set",
+  "dek": "Dal isn't 'incomplete' and it isn't short on leucine. It pairs with rice like drums with bass. Here's the maths.",
+  "skim": [
+    "Pair a pulse with a grain: dal-chawal, rajma-chawal, idli-sambar, chole-roti.",
+    "Dal's real gap is digestion, not leucine: choose split dal, eat a bigger katori.",
+    "Add dahi, paneer or eggs when you need more protein per meal."
+  ],
+  "hand": {
+    "word": "जोड़ी",
+    "latin": "jodi",
+    "gloss": "a pair"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When someone at the gym calls dal 'incomplete'",
+  "personas": ["P-X3", "P-H2"],
+  "intents": [
+    "dal chawal complete protein",
+    "is dal a complete protein",
+    "incomplete protein vegetarian",
+    "complete protein vegetarian indian",
+    "does dal have leucine",
+    "leucine in lentils",
+    "limiting amino acid",
+    "diaas dal",
+    "amino acids in dal and rice",
+    "is dal enough for muscle",
+    "dal mein protein",
+    "vegetarian protein quality",
+    "rajma chawal protein",
+    "do i need to combine proteins at every meal",
+    "plant protein vs egg protein",
+    "shakahari protein"
+  ],
+  "tags": ["protein", "vegetarian", "amino-acids", "dal", "lifting"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-pairing",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The alphabet",
+      "steps": [
+        {
+          "text": "Your gym friend says dal is 'incomplete protein'. Your nani has served dal-chawal for decades. Only one of them is wrong, and it isn't nani.",
+          "cue": "🍛 nani's plate",
+          "beats": [
+            "Your gym friend says dal is 'incomplete protein'.",
+            "Your nani has served dal-chawal for decades.",
+            "Only one of them is wrong, and it isn't nani."
+          ],
+          "mark": "it isn't nani"
+        },
+        {
+          "text": "Proteins are words; amino acids are the letters. A few letters your body can't write itself, so food must supply them. These are the essential ones.",
+          "cue": "🔤 letters",
+          "fact": {
+            "claim": "FAO 2013 (Food and Nutrition Paper 92) assesses protein quality against human requirements for the dietary indispensable (essential) amino acids, which must come from food.",
+            "src": "fao2013"
+          },
+          "beats": [
+            "Proteins are words; amino acids are the letters.",
+            "A few letters your body can't write itself, so food must supply them.",
+            "These are the essential ones."
+          ],
+          "mark": "food must supply them"
+        },
+        {
+          "text": "Run short of one essential letter and the sentence stops there. That's the limiting amino acid. Think of a band with no drummer: no gig.",
+          "cue": "🥁 no drummer",
+          "fact": {
+            "claim": "FAO 2013: protein quality scores are based on the first-limiting amino acid, the indispensable amino acid in shortest supply relative to requirement.",
+            "src": "fao2013"
+          },
+          "beats": [
+            "Run short of one essential letter and the sentence stops there.",
+            "That's the limiting amino acid.",
+            "Think of a band with no drummer: no gig."
+          ],
+          "mark": "the limiting amino acid"
+        },
+        {
+          "text": "Leucine is the start button for muscle building. Researchers name low leucine as one reason some plant proteins lag. Keep that in mind for the myth below.",
+          "cue": "▶️ start button",
+          "fact": {
+            "claim": "van Vliet, Burd & van Loon 2015: most plant proteins have relatively low leucine content, which may further reduce their anabolic properties compared with animal proteins.",
+            "src": "vanVliet2015"
+          },
+          "beats": [
+            "Leucine is the start button for muscle building.",
+            "Researchers name low leucine as one reason some plant proteins lag.",
+            "Keep that in mind for the myth below."
+          ],
+          "mark": "Leucine is the start button"
+        }
+      ]
+    },
+    {
+      "title": "The swap",
+      "steps": [
+        {
+          "text": "Dal's short letter is the sulphur pair, methionine plus cysteine. Masoor has 22.5 mg per gram of protein against a target of 23. Just shy.",
+          "cue": "🫘 dal's gap",
+          "fact": {
+            "claim": "USDA FoodData Central (SR Legacy 174284, raw red lentils): methionine + cysteine is about 22.5 mg per g protein; FAO 2013's older child/adolescent/adult scoring pattern for sulphur amino acids is 23 mg/g.",
+            "src": "fdcMasoor"
+          },
+          "beats": [
+            "Dal's short letter is the sulphur pair, methionine plus cysteine.",
+            "Masoor has 22.5 mg per gram of protein against a target of 23.",
+            "Just shy."
+          ],
+          "mark": "the sulphur pair"
+        },
+        {
+          "text": "Rice runs short on lysine: about 36 mg per gram against 48. Dal is rich in lysine, about 73 mg. Each fills the other's gap.",
+          "cue": "🍚 rice's gap",
+          "fact": {
+            "claim": "USDA FoodData Central (SR Legacy 168877 white rice, 174284 red lentils): lysine about 36 mg/g protein in rice and about 73 mg/g in lentils, against FAO 2013's adult pattern of 48 mg/g.",
+            "src": "fdcRice"
+          },
+          "beats": [
+            "Rice runs short on lysine: about 36 mg per gram against 48.",
+            "Dal is rich in lysine, about 73 mg.",
+            "Each fills the other's gap."
+          ],
+          "mark": "Each fills the other's gap."
+        },
+        {
+          "text": "A lab digestion model agrees. On a protein-quality proxy, lentil protein alone scored 0.48, rice 0.81, and lentil plus rice 0.98.",
+          "cue": "🧪 the lab agrees",
+          "fact": {
+            "claim": "Boeck et al. 2024, in vitro (INFOGEST) model of protein isolates in emulsions: proxy in vitro DIAAS was 0.48 for lentil, 0.81 for rice and 0.98 for lentil + rice.",
+            "src": "boeck2024"
+          },
+          "beats": [
+            "A lab digestion model agrees.",
+            "On a protein-quality proxy, lentil protein alone scored 0.48, rice 0.81, and lentil plus rice 0.98."
+          ],
+          "mark": "lentil plus rice"
+        },
+        {
+          "text": "Our rough estimate, from USDA tables, puts dal-chawal in the 'good' protein-quality band. That's our arithmetic, not a measured score.",
+          "cue": "📝 our estimate",
+          "fact": {
+            "claim": "FAO 2013 proposes DIAAS cut-offs of 100 or more for excellent/high and 75-99 for good. Relish's own estimate (our arithmetic from USDA amino-acid data and Indian digestibility studies, not a measured DIAAS) puts a 1:2 dry dal-to-rice mix in the good band.",
+            "src": "fao2013"
+          },
+          "beats": [
+            "Our rough estimate, from USDA tables, puts dal-chawal in the 'good' protein-quality band.",
+            "That's our arithmetic, not a measured score."
+          ],
+          "mark": "the 'good' protein-quality band"
+        },
+        {
+          "text": "Same trick, other plates: rajma-chawal, idli-sambar, chole-roti, dal-roti. India's dietary guidelines say cereals plus pulses give all the essential amino acids.",
+          "cue": "🤝 teamwork",
+          "fact": {
+            "claim": "ICMR-NIN Dietary Guidelines for Indians 2024: cereals combined with pulses provide all essential amino acids.",
+            "src": "icmrDgi"
+          },
+          "beats": [
+            "Same trick, other plates: rajma-chawal, idli-sambar, chole-roti, dal-roti.",
+            "India's dietary guidelines say cereals plus pulses give all the essential amino acids."
+          ],
+          "mark": "cereals plus pulses"
+        }
+      ]
+    },
+    {
+      "title": "The leucine myth, and who it bends for",
+      "steps": [
+        {
+          "text": "Myth: dal has no leucine. On USDA's tables, masoor protein is about 7.6% leucine and egg about 8.5%. Close cousins, not strangers.",
+          "cue": "🥚 close cousins",
+          "fact": {
+            "claim": "USDA FoodData Central SR Legacy: leucine is about 7.6% of protein in raw red lentils (174284) and about 8.5-8.6% in egg (173424 hard-boiled, 171287 raw).",
+            "src": "fdcMasoor"
+          },
+          "beats": [
+            "Myth: dal has no leucine.",
+            "On USDA's tables, masoor protein is about 7.6% leucine and egg about 8.5%.",
+            "Close cousins, not strangers."
+          ],
+          "mark": "Myth: dal has no leucine."
+        },
+        {
+          "text": "The real gap is digestion. In Indian adults, chickpea, pea and mung protein were about 63 to 75% digestible; whole boiled egg was about 89%.",
+          "cue": "🔍 the real gap",
+          "fact": {
+            "claim": "Kashyap et al. 2019 (Indian adults, dual-isotope method): true ileal indispensable amino acid digestibility was 74.6% chickpea, 71.6% yellow pea, 63.2% mung. Kashyap et al. 2018: whole boiled egg 89.4%.",
+            "src": "kashyap2019"
+          },
+          "beats": [
+            "The real gap is digestion.",
+            "In Indian adults, chickpea, pea and mung protein were about 63 to 75% digestible; whole boiled egg was about 89%."
+          ],
+          "mark": "The real gap is digestion."
+        },
+        {
+          "text": "Dehull it. Split mung digested about 8% better than whole mung. Your mother's yellow moong dal was ahead of the lab.",
+          "cue": "🟡 split dal",
+          "fact": {
+            "claim": "Kashyap et al. 2019: true ileal IAA digestibility of mung bean improved from 63.2% to 70.9% after dehulling; the authors say dehulling improves protein digestibility by about 8%.",
+            "src": "kashyap2019"
+          },
+          "beats": [
+            "Dehull it.",
+            "Split mung digested about 8% better than whole mung.",
+            "Your mother's yellow moong dal was ahead of the lab."
+          ],
+          "mark": "Dehull it."
+        },
+        {
+          "text": "So eat a bigger katori, or add dahi, paneer or an egg. Eating more plant protein, or mixing sources, are the fixes researchers name.",
+          "cue": "🥣 bigger katori",
+          "fact": {
+            "claim": "van Vliet, Burd & van Loon 2015: strategies to improve the anabolic properties of plant proteins include consuming greater amounts and ingesting multiple protein sources for a more balanced amino acid profile.",
+            "src": "vanVliet2015"
+          },
+          "beats": [
+            "So eat a bigger katori, or add dahi, paneer or an egg.",
+            "Eating more plant protein, or mixing sources, are the fixes researchers name."
+          ],
+          "mark": "a bigger katori, or add dahi"
+        },
+        {
+          "text": "Where it bends: a 150 g katori of cooked dal gives about 13.5 g protein, because it's mostly water. Lifters who need more add a second protein.",
+          "cue": "⚖️ density",
+          "fact": {
+            "claim": "USDA FoodData Central (SR Legacy 172421): cooked boiled lentils have 9.02 g protein per 100 g, so 150 g gives about 13.5 g.",
+            "src": "fdcLentilsCooked"
+          },
+          "beats": [
+            "Where it bends: a 150 g katori of cooked dal gives about 13.5 g protein, because it's mostly water.",
+            "Lifters who need more add a second protein."
+          ],
+          "mark": "add a second protein"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Dal myth or fact?",
+    "items": [
+      {
+        "claim": "Dal has almost no leucine.",
+        "verdict": false,
+        "why": "Per gram of protein, masoor is about 7.6% leucine and egg about 8.5% on USDA's tables.",
+        "src": "fdcMasoor"
+      },
+      {
+        "claim": "Dal and rice cover each other's weak amino acid.",
+        "verdict": true,
+        "why": "Pulses are short on the sulphur pair and rich in lysine; rice is the reverse. Cereals plus pulses give all essential amino acids.",
+        "src": "icmrDgi"
+      },
+      {
+        "claim": "Dal protein is digested as well as egg protein.",
+        "verdict": false,
+        "why": "Legumes were about 63-75% digestible in Indian adults; whole boiled egg about 89%.",
+        "src": "kashyap2018"
+      },
+      {
+        "claim": "Dal-chawal has a measured DIAAS of exactly 84.",
+        "verdict": false,
+        "why": "No measured score exists for home dal-chawal; our rough estimate only places it in FAO's 'good' band.",
+        "src": "fao2013"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your full-set card",
+    "checklist": [
+      "Pair a pulse with a grain at most meals: dal-chawal, rajma-chawal, idli-sambar, chole-roti",
+      "Choose split dals (yellow moong, masoor, toor) often",
+      "Make the katori bigger when you're training hard",
+      "Add dahi, paneer or an egg for a denser meal",
+      "Tell your gym friend dal has leucine; digestion is the real gap"
+    ],
+    "shop": ["Masoor dal", "Yellow moong dal", "Toor dal", "Rajma", "Chana", "Rice", "Atta", "Idli rice", "Urad dal", "Dahi", "Paneer"],
+    "prompt": "Be my practical older sister who reads nutrition research. I'm vegetarian, I lift, and I want my dal-based meals to do a good job for muscle.\nGround rules: whole foods only, no supplements or protein powders, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor or dietitian.\nHelp me pair pulses with grains across the day (dal-chawal, rajma-chawal, idli-sambar, chole-roti), pick split dals that digest better, and add dahi, paneer or eggs where a meal is light on protein.\nDo not invent nutrient numbers; say 'check USDA or IFCT' instead.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you have kidney disease, are pregnant, or are a teen athlete, ask your doctor or a registered dietitian before changing how much protein you eat. Bloating or pain with every pulse is worth a doctor visit too.",
+  "related": ["vegetarian-muscle", "journey-of-dal-chawal", "gym-myths-checked", "protein-spread-or-total"],
+  "refs": {
+    "fao2013": {
+      "title": "Dietary protein quality evaluation in human nutrition (FAO Food and Nutrition Paper 92)",
+      "url": "https://www.fao.org/ag/humannutrition/35978-02317b979a686a57aa4593304ffc17f06.pdf"
+    },
+    "vanVliet2015": {
+      "title": "The Skeletal Muscle Anabolic Response to Plant- versus Animal-Based Protein Consumption",
+      "url": "https://doi.org/10.3945/jn.114.204305"
+    },
+    "fdcMasoor": {
+      "title": "Lentils, pink or red, raw (USDA FoodData Central, SR Legacy 174284)",
+      "url": "https://fdc.nal.usda.gov/food-details/174284/nutrients"
+    },
+    "fdcRice": {
+      "title": "Rice, white, long-grain, regular, raw, enriched (USDA FoodData Central, SR Legacy 168877)",
+      "url": "https://fdc.nal.usda.gov/food-details/168877/nutrients"
+    },
+    "fdcLentilsCooked": {
+      "title": "Lentils, mature seeds, cooked, boiled, without salt (USDA FoodData Central, SR Legacy 172421)",
+      "url": "https://fdc.nal.usda.gov/food-details/172421/nutrients"
+    },
+    "boeck2024": {
+      "title": "Protein digestibility and techno-functional performance of milk-alternative prototypes based on combinations of lentil and cereal protein",
+      "url": "https://doi.org/10.1039/d4fo04103h"
+    },
+    "icmrDgi": {
+      "title": "Dietary Guidelines for Indians, 2024 (ICMR-NIN)",
+      "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+    },
+    "kashyap2019": {
+      "title": "True ileal digestibility of legumes determined by dual-isotope tracer method in Indian adults",
+      "url": "https://doi.org/10.1093/ajcn/nqz159"
+    },
+    "kashyap2018": {
+      "title": "Ileal digestibility of intrinsically labeled hen's egg and meat protein determined with the dual stable isotope tracer method in Indian adults",
+      "url": "https://doi.org/10.1093/ajcn/nqy178"
+    }
+  }
+}

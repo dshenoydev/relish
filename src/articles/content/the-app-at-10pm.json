@@ -1,0 +1,330 @@
+{
+  "slug": "the-app-at-10pm",
+  "title": "The app at 10 p.m.",
+  "dek": "Decide before you open it, search the dish, build the plate: a two-minute rule for delivery apps.",
+  "skim": [
+    "Decide the dish before opening the app, then search it by name.",
+    "Build the plate: one protein, one vegetable, one carb; order the regular.",
+    "Keep a default-orders note and a 10 pm shelf of eggs, bread, dahi."
+  ],
+  "hand": {
+    "word": "भूख",
+    "latin": "bhookh",
+    "gloss": "hunger"
+  },
+  "kind": "home",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any late, tired, hungry evening",
+  "personas": [
+    "P-U08"
+  ],
+  "intents": [
+    "healthiest thing on doordash",
+    "healthy ubereats order",
+    "what to order on swiggy healthy",
+    "zomato healthy order",
+    "swiggy pe kya order karu",
+    "i order food every night",
+    "stop ordering takeout",
+    "takeout every day bad",
+    "late night food order",
+    "cheap healthy delivery",
+    "delivery app addiction",
+    "too lazy to cook ordering again",
+    "spending too much on doordash",
+    "ordering in instead of cooking",
+    "healthy takeaway",
+    "what to eat when living alone and tired",
+    "blinkit late night snacks"
+  ],
+  "tags": [
+    "delivery-apps",
+    "takeout",
+    "eating-out",
+    "living-alone",
+    "late-night",
+    "defaults"
+  ],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "a-night-shift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The app is not neutral",
+      "steps": [
+        {
+          "text": "10:04 pm. Couch, phone, thumb already on the app. You're hungry, tired and about to let a homepage choose dinner. Pause. Two minutes, I promise.",
+          "cue": "📱 10:04 pm",
+          "beats": [
+            "10:04 pm. Couch, phone, thumb already on the app.",
+            "You're hungry, tired and about to let a homepage choose dinner.",
+            "Pause. Two minutes, I promise."
+          ],
+          "mark": "let a homepage choose dinner"
+        },
+        {
+          "text": "Researchers coded 13,841 menu items from 202 popular outlets on one delivery platform. 80.5% were discretionary: the fried, sweet, sometimes-food.",
+          "cue": "🍟 80.5%",
+          "fact": {
+            "claim": "Wang et al. 2021: of 13,841 menu items from 202 popular outlets on a Sydney delivery platform, 80.5% were discretionary.",
+            "src": "wang2021"
+          },
+          "beats": [
+            "Researchers coded 13,841 menu items from 202 popular outlets on one delivery platform.",
+            "80.5% were discretionary: the fried, sweet, sometimes-food."
+          ],
+          "mark": "the fried, sweet, sometimes-food"
+        },
+        {
+          "text": "Those items were 2.5 times as likely to be tagged 'most popular' and 6.5 times as likely to come in a value bundle. That badge is marketing, not a review.",
+          "cue": "🏷️ 'most popular'",
+          "fact": {
+            "claim": "Wang et al. 2021: discretionary items had higher odds of a 'most popular' tag (OR 2.5) and of being offered as a value bundle (OR 6.5).",
+            "src": "wang2021"
+          },
+          "beats": [
+            "Those items were 2.5 times as likely to be tagged 'most popular' and 6.5 times as likely to come in a value bundle.",
+            "That badge is marketing, not a review."
+          ],
+          "mark": "That badge is marketing, not a review."
+        },
+        {
+          "text": "And you're not weird. In a Delhi survey of 439 young adults, weekly ordering was the most common pattern and most lived alone. Convenience was the top reason.",
+          "cue": "🤝 so common",
+          "fact": {
+            "claim": "Singh et al. 2024 (Delhi/NCR, 439 adults aged 18–29, cross-sectional): ordering once a week was most common (67.9%), 64.7% lived alone, and convenience of home delivery was the top reason (81.5%).",
+            "src": "singh2024"
+          },
+          "beats": [
+            "And you're not weird.",
+            "In a Delhi survey of 439 young adults, weekly ordering was the most common pattern and most lived alone.",
+            "Convenience was the top reason."
+          ],
+          "mark": "you're not weird"
+        }
+      ]
+    },
+    {
+      "title": "The two-minute rule",
+      "steps": [
+        {
+          "text": "Decide before you open it. Say the dish out loud: 'dal and roti', 'chicken tikka and salad', 'idli-sambar'. Then open the app.",
+          "cue": "🗣️ decide first",
+          "beats": [
+            "Decide before you open it.",
+            "Say the dish out loud: 'dal and roti', 'chicken tikka and salad', 'idli-sambar'.",
+            "Then open the app."
+          ],
+          "mark": "Decide before you open it."
+        },
+        {
+          "text": "Search the dish by name. Skip the homepage, the banners and the combo deals. You came for idli, not a 'family feast for one'.",
+          "cue": "🔎 search, don't scroll",
+          "beats": [
+            "Search the dish by name.",
+            "Skip the homepage, the banners and the combo deals.",
+            "You came for idli, not a 'family feast for one'."
+          ],
+          "mark": "Search the dish by name."
+        },
+        {
+          "text": "Build the plate: one protein, one vegetable, one carb. Tandoori chicken, kachumber, roti. Paneer tikka, dal, rice. Rajma bowl with salad. Done.",
+          "cue": "🍽️ protein + veg + carb",
+          "beats": [
+            "Build the plate: one protein, one vegetable, one carb.",
+            "Tandoori chicken, kachumber, roti. Paneer tikka, dal, rice. Rajma bowl with salad. Done."
+          ],
+          "mark": "one protein, one vegetable, one carb"
+        },
+        {
+          "text": "Big chains (20 or more locations) must give you written nutrition info on request, including sodium, fibre and protein. Use it as information, not a scoreboard.",
+          "cue": "📄 ask for the sheet",
+          "fact": {
+            "claim": "FDA: chains with 20 or more locations must provide written nutrition information upon request, including sodium, fiber, protein, sugars and fats.",
+            "src": "fda-menu"
+          },
+          "beats": [
+            "Big chains (20 or more locations) must give you written nutrition info on request, including sodium, fibre and protein.",
+            "Use it as information, not a scoreboard."
+          ],
+          "mark": "written nutrition info on request"
+        },
+        {
+          "text": "Order the regular, not the large. People reliably eat more from bigger portions, so let tomorrow's lunch have the second half.",
+          "cue": "🥡 half for lunch",
+          "fact": {
+            "claim": "Cochrane review of 72 RCTs (NIHR summary): people consistently ate more when offered larger-sized portions.",
+            "src": "hollands2015"
+          },
+          "beats": [
+            "Order the regular, not the large.",
+            "People reliably eat more from bigger portions, so let tomorrow's lunch have the second half."
+          ],
+          "mark": "Order the regular, not the large."
+        }
+      ]
+    },
+    {
+      "title": "Make the default yours",
+      "steps": [
+        {
+          "text": "Keep a 'default orders' note on your phone: three dishes from three places you trust. Tired-you just picks one. Decision fatigue, defeated.",
+          "cue": "📝 default list",
+          "beats": [
+            "Keep a 'default orders' note on your phone: three dishes from three places you trust.",
+            "Tired-you just picks one. Decision fatigue, defeated."
+          ],
+          "mark": "a 'default orders' note"
+        },
+        {
+          "text": "Stock a 10 pm shelf: eggs, bread, dahi, poha, frozen peas. Egg bhurji on toast is ready before the driver has even left the restaurant.",
+          "cue": "🥚 10 pm shelf",
+          "beats": [
+            "Stock a 10 pm shelf: eggs, bread, dahi, poha, frozen peas.",
+            "Egg bhurji on toast is ready before the driver has even left the restaurant."
+          ],
+          "mark": "Stock a 10 pm shelf"
+        },
+        {
+          "text": "Leftover half? Into the fridge within 2 hours, eaten within 3 to 4 days. That's Thursday's lunch sorted, at no extra delivery fee.",
+          "cue": "🧊 2 hours",
+          "fact": {
+            "claim": "USDA FSIS: refrigerate leftovers within 2 hours; they keep 3 to 4 days in the refrigerator.",
+            "src": "fsis-leftovers"
+          },
+          "beats": [
+            "Leftover half? Into the fridge within 2 hours, eaten within 3 to 4 days.",
+            "That's Thursday's lunch sorted, at no extra delivery fee."
+          ],
+          "mark": "Into the fridge within 2 hours"
+        },
+        {
+          "text": "No shame in ordering. The goal isn't zero takeout; it's fewer dinners chosen by a homepage at 10 pm. Two Sunday-pot boxes make the app optional.",
+          "cue": "💛 no shame",
+          "beats": [
+            "No shame in ordering.",
+            "The goal isn't zero takeout; it's fewer dinners chosen by a homepage at 10 pm.",
+            "Two Sunday-pot boxes make the app optional."
+          ],
+          "mark": "No shame in ordering."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "App or you?",
+    "items": [
+      {
+        "claim": "'Most popular' means it's what's best for you.",
+        "verdict": false,
+        "why": "Discretionary items were 2.5 times as likely to carry the 'most popular' tag.",
+        "src": "wang2021"
+      },
+      {
+        "claim": "Most items on delivery menus are sometimes-foods.",
+        "verdict": true,
+        "why": "80.5% of 13,841 menu items studied were discretionary.",
+        "src": "wang2021"
+      },
+      {
+        "claim": "You can ask a big chain for sodium and fibre info.",
+        "verdict": true,
+        "why": "Chains with 20+ locations must give written nutrition info on request.",
+        "src": "fda-menu"
+      },
+      {
+        "claim": "Ordering a bigger portion doesn't change how much you eat.",
+        "verdict": false,
+        "why": "People consistently eat more when offered larger portions.",
+        "src": "hollands2015"
+      },
+      {
+        "claim": "Last night's delivery curry is fine on day three.",
+        "verdict": true,
+        "why": "Leftovers fridged within 2 hours keep 3 to 4 days.",
+        "src": "fsis-leftovers"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your 10 p.m. card",
+    "checklist": [
+      "Decide the dish before you open the app",
+      "Search by name; skip the homepage and combo deals",
+      "Build protein + vegetable + carb",
+      "Order regular size and save half for lunch",
+      "Keep a 'default orders' note with three trusted dishes",
+      "Stock eggs, bread, dahi and poha for a 10-minute dinner",
+      "Fridge leftovers within 2 hours"
+    ],
+    "shop": [
+      "Eggs",
+      "Whole-wheat bread",
+      "Dahi",
+      "Poha",
+      "Frozen peas",
+      "Frozen spinach",
+      "Onions",
+      "Tomatoes",
+      "Bananas",
+      "Paneer",
+      "Oats"
+    ],
+    "calendar": [
+      {
+        "title": "Decide dinner",
+        "time": "17:30",
+        "minutes": 2,
+        "repeat": "weekdays",
+        "count": 20,
+        "note": "Pick tonight's dinner now, before you're hungry: cook, box, or one default order."
+      }
+    ],
+    "prompt": "You are my takeout coach. I live alone and often order food late at night when I'm tired.\nGround rules: whole foods mindset, no supplements, no calorie counting, Indian food friendly, and tell me when something needs a doctor.\nHelp me write a 'default orders' list: three dishes from local places that give me protein, a vegetable and a carb.\nThen give me a 10-minute home fallback for nights I don't want to order, using eggs, dal, poha, dahi or frozen vegetables.\nIf I describe eating that feels out of control or secret, gently point me to an eating-disorder helpline instead of tips.\nAsk me three questions first, then give me my default list and a plan for this week."
+  },
+  "careLine": "If late-night eating feels out of control, happens in secret, or leaves you feeling awful about yourself, that's worth real support: see your doctor or call the ANAD helpline at 1-888-375-7767. If you're in crisis, call or text 988.",
+  "related": [
+    "sunday-pot",
+    "desi-menu-decoder",
+    "wfh-kitchen",
+    "night-shift-plate"
+  ],
+  "refs": {
+    "wang2021": {
+      "title": "Hunger for home delivery: cross-sectional analysis of the nutritional quality of complete menus on an online food delivery platform in Australia",
+      "url": "https://research.bond.edu.au/en/publications/hunger-for-home-delivery-cross-sectional-analysis-of-the-nutritio/"
+    },
+    "singh2024": {
+      "title": "Online shopping addiction for food delivery apps and health risk behavior among emerging adults",
+      "url": "https://ijip.in/articles/food-delivery-apps/"
+    },
+    "fda-menu": {
+      "title": "Menu Labeling Requirements",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/menu-labeling-requirements"
+    },
+    "hollands2015": {
+      "title": "Larger portion, package or tableware size may increase food consumption",
+      "url": "https://evidence.nihr.ac.uk/alert/larger-portion-package-or-tableware-size-may-increase-food-consumption"
+    },
+    "fsis-leftovers": {
+      "title": "Leftovers and Food Safety",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+    }
+  }
+}

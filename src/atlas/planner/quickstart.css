@@ -1,0 +1,73 @@
+/* Quick start: guessed plan, quick knobs, the bar that nutrients fly into, and the back-trail pill. */
+.atlas .qs { display: grid; gap: 18px; margin: 0 0 26px; padding: clamp(14px, 2.4vw, 22px); border: 1px solid var(--rule-2); border-radius: 16px; background: var(--paper-3); }
+.atlas .qs-guess { font-family: var(--read); font-size: 17px; line-height: 1.45; margin: 0 0 12px; max-width: 70ch; }
+.atlas .qs-guess b { font-family: var(--display); font-weight: 400; font-size: 21px; color: var(--oxblood); }
+.atlas .qs-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 18px; align-items: center; }
+.atlas .qs-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.atlas .qs-knob { display: grid; gap: 2px; font-size: 13px; color: var(--ink-2); }
+.atlas .qs-knob b { font-family: var(--mono); font-weight: 500; color: var(--ink); }
+.atlas .qs-knob input { width: 100%; accent-color: var(--teal); }
+.atlas .xlink { background: none; border: 0; padding: 0; margin: 6px 0 0; color: var(--teal); font: inherit; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.atlas .xlink:hover, .atlas .xlink:focus-visible { color: var(--oxblood); }
+
+.atlas .qs-beyond { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: end; }
+.atlas .qs-plate-fig { margin: 0; text-align: center; }
+.atlas .qs-plate { width: 130px; height: 130px; }
+.atlas .qs-plate-rim { fill: var(--paper); stroke: var(--rule-2); }
+.atlas .qs-w-veg { fill: color-mix(in srgb, var(--olive) 55%, var(--paper-3)); }
+.atlas .qs-w-grain { fill: color-mix(in srgb, var(--ochre) 50%, var(--paper-3)); }
+.atlas .qs-w-prot { fill: color-mix(in srgb, var(--oxblood) 45%, var(--paper-3)); }
+.atlas .qs-plate text { font-family: var(--sans); font-size: 7.5px; fill: var(--ink); text-anchor: middle; }
+.atlas .qs-plate-fig figcaption { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.atlas .qs-bar-head { font-size: 14px; margin: 0 0 8px; }
+.atlas .qs-bar-head b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--teal); }
+.atlas .qs-bar-head span { color: var(--ink-3); }
+
+.atlas .qs-stage { position: relative; padding: 130px 0 0; overflow: visible; transition: padding-top 0.6s ease; }
+.atlas .qs-stage.is-settled { padding-top: 64px; }
+.atlas .qs-cols { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px; }
+.atlas .qs-col { display: grid; justify-items: center; gap: 3px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--ink); font: inherit; }
+.atlas .qs-tube { position: relative; width: 100%; max-width: 34px; height: 150px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--paper); overflow: hidden; }
+.atlas .qs-col-ok .qs-tube { background: color-mix(in srgb, var(--olive) 12%, var(--paper)); border-color: var(--olive); }
+.atlas .qs-col-low .qs-tube { border-color: var(--oxblood); border-style: dashed; }
+.atlas .qs-target { position: absolute; left: 0; right: 0; top: 0; border-top: 2px dashed var(--ink-3); }
+/* a landed nutrient: stays in its slot (five slots = the full target) */
+.atlas .qs-tok { position: absolute; left: 50%; bottom: calc(4px + (var(--i) + 0.5) * (100% - 8px) / 5); width: min(24px, calc(100% - 4px)); aspect-ratio: 1; transform: translate(-50%, 50%); border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--paper-3); animation: qs-land 0.32s ease-out; }
+@keyframes qs-land { 0% { transform: translate(-50%, 50%) scale(1.25); } 100% { transform: translate(-50%, 50%) scale(1); } }
+.atlas .qs-col:hover .qs-tube, .atlas .qs-col:focus-visible .qs-tube { border-color: var(--teal); box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 25%, transparent); }
+.atlas .qs-sym { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.atlas .qs-pct { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
+.atlas .qs-layer { position: absolute; inset: 0; pointer-events: none; }
+.atlas .qs-p { position: absolute; left: 0; top: 0; width: 24px; height: 24px; will-change: transform; animation: qs-appear 0.6s ease-out both; }
+.atlas .qs-p-in { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--paper-3); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16); animation: qs-bob 2.4s ease-in-out infinite alternate; }
+@keyframes qs-appear { from { opacity: 0; } }
+@keyframes qs-bob { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+.atlas .qs-p-in, .atlas .qs-tok { background: var(--ochre); }
+.atlas .qs-p-min { background: var(--teal); }
+.atlas .qs-p-macro { background: var(--oxblood); }
+.atlas .qs-why { max-width: 78ch; margin: 0; }
+.atlas .qs-insights ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; }
+.atlas .qs-insights .xlink { margin-left: 4px; }
+.atlas .qs-excl { margin-top: 12px; }
+.atlas .cb-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+
+.atlas .back-pill { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px); padding: 10px 16px; border: 1px solid var(--teal); border-radius: 999px; background: var(--teal); color: var(--paper-3); font-family: var(--sans); font-size: 14px; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); animation: qs-pill 0.25s ease; }
+.atlas .back-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atlas .back-pill:hover, .atlas .back-pill:focus-visible { background: var(--oxblood); border-color: var(--oxblood); }
+@keyframes qs-pill { from { transform: translateY(12px); opacity: 0; } }
+
+@media (max-width: 720px) {
+  .atlas .qs-beyond { grid-template-columns: 1fr; }
+  .atlas .qs-plate-fig { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .atlas .qs-plate { width: 84px; height: 84px; }
+  .atlas .qs-cols { gap: 3px; }
+  .atlas .qs-tube { height: 120px; border-radius: 7px; }
+  .atlas .qs-sym { font-size: 10px; }
+  .atlas .qs-pct { font-size: 9px; }
+  .atlas .qs-stage { padding-top: 110px; }
+  .atlas .qs-stage.is-settled { padding-top: 56px; }
+  .atlas .qs-p-in, .atlas .qs-tok { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas .qs-tok, .atlas .back-pill { animation: none; }
+}

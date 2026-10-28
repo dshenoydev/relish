@@ -1,0 +1,357 @@
+{
+  "slug": "party-food-made-at-home",
+  "title": "Party food, made at home",
+  "dek": "Samosas, tikka, pizza night, cold coffee. Keep the taste, shift the proportions, and let the snack carry some protein.",
+  "skim": [
+    "Same ingredients and spices; more dal, chana, paneer, dahi and vegetables.",
+    "Bake, tawa or air-fry instead of deep-frying.",
+    "Paste any recipe into the swap prompt; check numbers yourself."
+  ],
+  "hand": {
+    "word": "घर का",
+    "latin": "ghar ka",
+    "gloss": "homemade"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Party nights, match nights, any weekend",
+  "personas": [
+    "P-X8",
+    "P-X7"
+  ],
+  "intents": [
+    "healthy samosa",
+    "baked samosa",
+    "protein bar homemade",
+    "high protein snacks indian",
+    "healthy pizza",
+    "protein chaat",
+    "paneer tikka at home",
+    "healthy kulfi",
+    "homemade cold coffee",
+    "air fryer pakora",
+    "party snacks for gym people",
+    "make restaurant food healthier at home",
+    "high protein party food",
+    "roti pizza",
+    "paneer burger recipe",
+    "smoothie bowl with yogurt"
+  ],
+  "tags": [
+    "fitness",
+    "make-at-home",
+    "party",
+    "recipes",
+    "protein",
+    "cooking"
+  ],
+  "sensitive": false,
+  "motif": "confetti",
+  "art": "a-office-party",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The swap rule",
+      "steps": [
+        {
+          "text": "The samosa tray, pizza night, the cold-coffee run. You don't have to quit party food. Make it at home, a little stronger.",
+          "cue": "🎊 party food",
+          "beats": [
+            "The samosa tray, pizza night, the cold-coffee run.",
+            "You don't have to quit party food.",
+            "Make it at home, a little stronger."
+          ],
+          "mark": "Make it at home, a little stronger."
+        },
+        {
+          "text": "The rule: same core ingredients, same spices, same crunch. Shift the amounts toward dal, chana, paneer, dahi and vegetables, with less frying oil.",
+          "cue": "⚖️ shift amounts",
+          "beats": [
+            "The rule: same core ingredients, same spices, same crunch.",
+            "Shift the amounts toward dal, chana, paneer, dahi and vegetables, with less frying oil."
+          ],
+          "mark": "same core ingredients, same spices"
+        },
+        {
+          "text": "Samosas: start from a classic Punjabi recipe, then our twist. Atta dough, peas and crumbled paneer in the potato, baked or air-fried.",
+          "cue": "🥟 baked samosa",
+          "fact": {
+            "claim": "Kunal Kapur's classic Punjabi samosa recipe video (fried); baking, the atta dough and the peas-and-paneer filling are Relish's changes.",
+            "src": "vidSamosa"
+          },
+          "beats": [
+            "Samosas: start from a classic Punjabi recipe, then our twist.",
+            "Atta dough, peas and crumbled paneer in the potato, baked or air-fried."
+          ],
+          "mark": "baked or air-fried"
+        },
+        {
+          "text": "Pakoras: more besan, more onion and spinach, cooked on a tawa or in an air fryer. Here's the classic fried version to riff on.",
+          "cue": "🧅 besan-forward",
+          "fact": {
+            "claim": "Kunal Kapur's aloo-pyaaz pakora recipe video (classic fried); the besan-forward batter and tawa or air fryer are Relish's changes.",
+            "src": "vidPakora"
+          },
+          "beats": [
+            "Pakoras: more besan, more onion and spinach, cooked on a tawa or in an air fryer.",
+            "Here's the classic fried version to riff on."
+          ],
+          "mark": "more besan, more onion and spinach"
+        },
+        {
+          "text": "Who it bends for: dairy trouble? Use soy yogurt and tofu. Nut allergy? Skip the peanuts. Jain? Swap potato for raw banana or paneer.",
+          "cue": "🔁 swaps",
+          "beats": [
+            "Who it bends for: dairy trouble? Use soy yogurt and tofu.",
+            "Nut allergy? Skip the peanuts.",
+            "Jain? Swap potato for raw banana or paneer."
+          ],
+          "mark": "Use soy yogurt and tofu"
+        }
+      ]
+    },
+    {
+      "title": "Five to try this month",
+      "steps": [
+        {
+          "text": "Paneer tikka, no tandoor: hung-curd marinade, capsicum and onion, seared on a tawa. Party-proof and protein-rich.",
+          "cue": "🍢 tawa tikka",
+          "fact": {
+            "claim": "Hebbars Kitchen achari paneer tikka on a tawa recipe video; the hung-curd marinade is Relish's change.",
+            "src": "vidTikka"
+          },
+          "beats": [
+            "Paneer tikka, no tandoor: hung-curd marinade, capsicum and onion, seared on a tawa.",
+            "Party-proof and protein-rich."
+          ],
+          "mark": "Paneer tikka, no tandoor"
+        },
+        {
+          "text": "Kala chana chaat: boiled chana, onion, tomato, chutneys, and a spoon of dahi on top. Tangy, crunchy, and genuinely filling.",
+          "cue": "🥗 chana chaat",
+          "fact": {
+            "claim": "Hebbars Kitchen black chana chaat recipe video; the dahi topping is Relish's addition.",
+            "src": "vidChaat"
+          },
+          "beats": [
+            "Kala chana chaat: boiled chana, onion, tomato, chutneys, and a spoon of dahi on top.",
+            "Tangy, crunchy, and genuinely filling."
+          ],
+          "mark": "Kala chana chaat"
+        },
+        {
+          "text": "Pizza night: a roti base on the tawa, a little mozzarella, crumbled paneer, capsicum and tomato. Ready before the delivery app loads.",
+          "cue": "🍕 roti pizza",
+          "fact": {
+            "claim": "Kunal Kapur's roti pizza on tawa recipe video; the paneer topping is Relish's addition.",
+            "src": "vidPizza"
+          },
+          "beats": [
+            "Pizza night: a roti base on the tawa, a little mozzarella, crumbled paneer, capsicum and tomato.",
+            "Ready before the delivery app loads."
+          ],
+          "mark": "a roti base on the tawa"
+        },
+        {
+          "text": "Cold coffee: mostly milk, cocoa instead of syrup, a little jaggery, lots of ice. Café vibes, kitchen budget.",
+          "cue": "🧋 cold coffee",
+          "fact": {
+            "claim": "Kunal Kapur's cold coffee / mocha recipe video; the milk-heavy, cocoa-and-jaggery version is Relish's shift.",
+            "src": "vidCoffee"
+          },
+          "beats": [
+            "Cold coffee: mostly milk, cocoa instead of syrup, a little jaggery, lots of ice.",
+            "Café vibes, kitchen budget."
+          ],
+          "mark": "cocoa instead of syrup"
+        },
+        {
+          "text": "Burger night: a paneer patty in a whole-wheat bun, with tomato and onion. Or use a beetroot tikki as the patty.",
+          "cue": "🍔 paneer burger",
+          "fact": {
+            "claim": "Kunal Kapur's spicy paneer burger recipe video; the whole-wheat bun is Relish's swap.",
+            "src": "vidBurger"
+          },
+          "beats": [
+            "Burger night: a paneer patty in a whole-wheat bun, with tomato and onion.",
+            "Or use a beetroot tikki as the patty."
+          ],
+          "mark": "a paneer patty in a whole-wheat bun"
+        }
+      ]
+    },
+    {
+      "title": "Make your own swap",
+      "steps": [
+        {
+          "text": "Smoothie bowl, not juice: Greek yogurt base, banana, oats, a spoon of peanut butter. 150 g plain nonfat Greek yogurt alone has about 15 g protein.",
+          "cue": "🥣 yogurt bowl",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 170894): plain nonfat Greek yogurt has 10.19 g protein per 100 g, about 15.3 g per 150 g.",
+            "src": "fdcGreekYogurt"
+          },
+          "beats": [
+            "Smoothie bowl, not juice: Greek yogurt base, banana, oats, a spoon of peanut butter.",
+            "150 g plain nonfat Greek yogurt alone has about 15 g protein."
+          ],
+          "mark": "Greek yogurt base"
+        },
+        {
+          "text": "Kulfi stays: reduce the milk slowly, add pistachio, and use less sugar than the recipe asks. Dessert is allowed to be dessert.",
+          "cue": "🍨 kulfi",
+          "fact": {
+            "claim": "Kunal Kapur's classic malai kulfi recipe video; less sugar is Relish's change.",
+            "src": "vidKulfi"
+          },
+          "beats": [
+            "Kulfi stays: reduce the milk slowly, add pistachio, and use less sugar than the recipe asks.",
+            "Dessert is allowed to be dessert."
+          ],
+          "mark": "Dessert is allowed to be dessert."
+        },
+        {
+          "text": "Any recipe: paste it into an AI chat with the swap prompt on your card. Make the AI leave numbers blank; check them yourself on USDA FoodData Central.",
+          "cue": "🤖 swap prompt",
+          "beats": [
+            "Any recipe: paste it into an AI chat with the swap prompt on your card.",
+            "Make the AI leave numbers blank; check them yourself on USDA FoodData Central."
+          ],
+          "mark": "the swap prompt on your card"
+        },
+        {
+          "text": "ED check: party food is just food. No making up for it after. If eating feels out of control, read 'Recovery comes first' or call ANAD, 1-888-375-7767.",
+          "cue": "🤍 recovery-first",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline at 1-888-375-7767.",
+            "src": "anad"
+          },
+          "beats": [
+            "ED check: party food is just food. No making up for it after.",
+            "If eating feels out of control, read 'Recovery comes first' or call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Swap or flop?",
+    "items": [
+      {
+        "claim": "A good home swap keeps the same core ingredients and spices.",
+        "verdict": true,
+        "why": "That's the whole rule: same taste, shifted proportions.",
+        "src": "vidSamosa"
+      },
+      {
+        "claim": "Paneer tikka needs a tandoor.",
+        "verdict": false,
+        "why": "A tawa does the job; there are verified no-oven versions.",
+        "src": "vidTikka"
+      },
+      {
+        "claim": "A plain Greek-yogurt bowl carries real protein.",
+        "verdict": true,
+        "why": "150 g plain nonfat Greek yogurt has about 15 g protein.",
+        "src": "fdcGreekYogurt"
+      },
+      {
+        "claim": "Let the AI make up the nutrition numbers.",
+        "verdict": false,
+        "why": "Ask it to leave them blank; compute them from USDA FoodData Central or IFCT.",
+        "src": "fdcGreekYogurt"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your party-food card",
+    "checklist": [
+      "Pick one party snack you buy often and make the home version this week",
+      "Keep the spices and texture; shift toward dal, chana, paneer, dahi, vegetables",
+      "Bake, tawa or air-fry instead of deep-frying",
+      "Try one: tawa paneer tikka, chana chaat, roti pizza, cold coffee, paneer burger",
+      "Use the swap prompt below for anything else",
+      "Check any numbers yourself on USDA FoodData Central or IFCT 2017"
+    ],
+    "shop": [
+      "Paneer",
+      "Hung curd or Greek yogurt",
+      "Kala chana",
+      "Besan",
+      "Atta",
+      "Frozen peas",
+      "Spinach",
+      "Capsicum",
+      "Onions",
+      "Tomatoes",
+      "Milk",
+      "Cocoa powder",
+      "Jaggery",
+      "Pistachios"
+    ],
+    "prompt": "Rewrite this recipe so it tastes the same and keeps the same core ingredients, with healthier proportions.\nRules: whole foods only, no protein powders or supplements, no artificial sweeteners, no calorie counting.\nRaise protein and fibre by changing amounts (more dal, chana, paneer, dahi, eggs or vegetables; less sugar and frying oil).\nPrefer baking, tawa or air-frying over deep-frying. Keep the spices and the texture. Indian home kitchen friendly.\nList exact gram weights. Do NOT invent nutrient numbers; leave them blank for me to compute from USDA FoodData Central or IFCT 2017.\nAvoid diet words like 'guilt'. If I mention a medical condition or allergy, tell me to check with my doctor.\nAsk me what the recipe is and who it's for first, then give me the rewritten recipe."
+  },
+  "careLine": "Food allergy, coeliac disease, diabetes or kidney disease changes the swaps: check them with your doctor or a registered dietitian. If food feels out of control, call ANAD's free helpline (1-888-375-7767).",
+  "related": [
+    "taste-it-make-it",
+    "shaadi-season-still-training",
+    "five-minute-protein-shelf",
+    "free-food-at-work"
+  ],
+  "refs": {
+    "vidSamosa": {
+      "title": "Samosa Recipe | Punjabi Samosa (Kunal Kapur, YouTube)",
+      "url": "https://www.youtube.com/watch?v=M5pVQGcwBXo"
+    },
+    "vidPakora": {
+      "title": "Aloo Pyaaz Ke Pakore (Kunal Kapur, YouTube)",
+      "url": "https://www.youtube.com/watch?v=EFefA3Jzh-4"
+    },
+    "vidTikka": {
+      "title": "Achari paneer tikka on tawa (Hebbars Kitchen, YouTube)",
+      "url": "https://www.youtube.com/watch?v=bicycxKliPs"
+    },
+    "vidChaat": {
+      "title": "Black chana chaat recipe (Hebbars Kitchen, YouTube)",
+      "url": "https://www.youtube.com/watch?v=rCWCQsKkv1Q"
+    },
+    "vidPizza": {
+      "title": "Roti Pizza on Tawa (Kunal Kapur, YouTube)",
+      "url": "https://www.youtube.com/watch?v=LHBgM-Zu4uo"
+    },
+    "vidCoffee": {
+      "title": "Cold Coffee / Mocha (Kunal Kapur, YouTube)",
+      "url": "https://www.youtube.com/watch?v=hRJWI4dOWeA"
+    },
+    "vidBurger": {
+      "title": "Spicy Paneer Burger Recipe at home (Kunal Kapur, YouTube)",
+      "url": "https://www.youtube.com/watch?v=IaLZB6RF7Ok"
+    },
+    "vidKulfi": {
+      "title": "Malai Kulfi (Kunal Kapur, YouTube)",
+      "url": "https://www.youtube.com/watch?v=o-RKtgZ0AUA"
+    },
+    "fdcGreekYogurt": {
+      "title": "Yogurt, Greek, plain, nonfat (USDA FoodData Central, FDC 170894)",
+      "url": "https://fdc.nal.usda.gov/food-details/170894/nutrients"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline (ANAD)",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

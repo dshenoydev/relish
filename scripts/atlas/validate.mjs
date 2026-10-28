@@ -29,6 +29,9 @@ const LIMIT = { oneLiner: 22, why: 75 };
 const doNotCite = JSON.parse(fs.readFileSync(path.join(ROOT, "research/00-king/do-not-cite.json"), "utf8"));
 const dncEntries = Array.isArray(doNotCite) ? doNotCite : doNotCite.entries || doNotCite.items || [];
 const dncDois = new Set(dncEntries.map((d) => (d.doi || "").toLowerCase()).filter(Boolean));
+const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+// title-only entries (no DOI known): match the first 45 characters of the title
+const dncTitles = dncEntries.filter((d) => !d.doi && d.title && !/wansink/i.test(d.title)).map((d) => norm(d.title).slice(0, 45)).filter((t) => t.length > 20);
 
 // walk every value; flag empties and placeholders; lint text
 function walk(node, file, where) {
@@ -64,6 +67,7 @@ function checkRefs(refs, file, where) {
     if (r.url && !/^https?:\/\//.test(r.url)) E(file, `${where}: bad url ${r.url}`);
     const doi = (r.url || "").match(/10\.\d{4,}\/[^\s?#]+/)?.[0]?.toLowerCase();
     if (doi && dncDois.has(doi)) E(file, `${where}: cites do-not-cite DOI ${doi}`);
+    if (dncTitles.some((t) => norm(r.title).includes(t) && !/^retraction/.test(norm(r.title)))) E(file, `${where}: cites a do-not-cite title: ${r.title}`);
     if (/wansink/i.test(r.title || "") || /wansink/i.test(r.authors || "")) E(file, `${where}: Wansink citation`);
     if (!r.authors || !r.expertise) Wn(file, `${where}: ref "${r.id}" lacks ${!r.authors ? "authors" : ""}${!r.authors && !r.expertise ? " and " : ""}${!r.expertise ? "expertise" : ""}`);
     ids.add(r.id);
@@ -196,7 +200,12 @@ if (NET) {
     }
   }
   await Promise.all(Array.from({ length: 10 }, worker));
+  // FoodData Central food pages are a JavaScript app that answers 404 to any non-browser client;
+  // the id is checked against the SR Legacy index instead (research/atlas/plan/food-index-usda.tsv).
+  const fdcIndex = (() => { try { return fs.readFileSync(path.join(ROOT, "research/atlas/plan/food-index-usda.tsv"), "utf8"); } catch { return ""; } })();
   for (const [u, r] of Object.entries(linkResults)) {
+    const fdc = u.match(/^https:\/\/fdc\.nal\.usda\.gov\/food-details\/(\d+)\//);
+    if (fdc) { if (!fdcIndex.includes(`usda:${fdc[1]}\t`)) E(r.files[0], `FoodData Central id not in SR Legacy index ${u}`); continue; }
     if (r.status === 404 || r.status === 410) E(r.files[0], `dead link (${r.status}) ${u}`);
     else if (r.status < 200 || r.status >= 400) Wn(r.files[0], `link returned ${r.status} (often bot-blocking, verify by hand) ${u}`);
   }

@@ -84,6 +84,16 @@ for (const f of fs.readdirSync(DATA).filter((x) => x.startsWith("recipes-") && x
   const d = JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
   for (const r of d.recipes || []) for (const ing of r.ingredients || []) used.add(ing.food);
 }
+// Part 4: foods used by the regional complements, the bare-minimum templates and the price list.
+const readIf = (f) => (fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")) : null);
+const reg = readIf("regions.json");
+for (const c of reg?.complementFoods || []) used.add(c.food);
+for (const r of reg?.regions || []) for (const c of r.complements || []) for (const f of c.foods || []) used.add(f);
+for (const t of readIf("minimum.json")?.templates || []) for (const c of t.components || []) used.add(c.food);
+for (const p of readIf("cost.json")?.prices || []) used.add(p.food);
+for (const p of readIf("groceries.json")?.prices || []) used.add(p.food);
+for (const s of readIf("shorts.json")?.shorts || []) for (const ing of s.ingredients || []) used.add(ing.food);
+for (const id of [...used]) if (!/^(usda|ifct):/.test(id || "")) used.delete(id);
 const usdaIds = new Set([...used].filter((u) => u.startsWith("usda:")).map((u) => u.slice(5)));
 const wantN = new Map(Object.entries(USDA_N).map(([k, id]) => [String(id), k]));
 const usdaVals = new Map();

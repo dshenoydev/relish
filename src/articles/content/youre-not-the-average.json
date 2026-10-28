@@ -1,0 +1,340 @@
+{
+  "slug": "youre-not-the-average",
+  "title": "You're not the average. Probably.",
+  "dek": "Trials report averages, and people really do vary. But most 'it doesn't work for me' is noise. Here's how to tell.",
+  "skim": [
+    "Start with the general rule; it usually fits you too.",
+    "Check if you're outside the trial: pregnancy, age, medicines, a diagnosis, shift work.",
+    "Never drop walking, sleep or vegetables because 'I'm a non-responder'."
+  ],
+  "hand": {
+    "word": "अपना",
+    "latin": "apna",
+    "gloss": "your own"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time advice 'didn't work for you'",
+  "personas": ["P-F2", "P-G16"],
+  "intents": [
+    "doesn't work for me",
+    "non-responder",
+    "my body is different",
+    "genetics diet",
+    "personalised nutrition",
+    "zoe",
+    "everyone is different",
+    "is personalized nutrition worth it",
+    "why does a diet work for others but not me",
+    "does a cgm diet work",
+    "my blood sugar spikes are different",
+    "am i a non responder to exercise",
+    "i do fine on 5 hours sleep",
+    "is general health advice right for me",
+    "sabka body alag hota hai"
+  ],
+  "tags": ["science", "personalisation", "evidence", "glucose", "exercise"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-myths",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "What a trial result means",
+      "steps": [
+        {
+          "text": "You tried the walk after dinner for two weeks. Nothing. Your cousin swears by it. Is your body different, or was the test?",
+          "cue": "🚶 two weeks, nothing",
+          "beats": [
+            "You tried the walk after dinner for two weeks. Nothing.",
+            "Your cousin swears by it.",
+            "Is your body different, or was the test?"
+          ],
+          "mark": "or was the test?"
+        },
+        {
+          "text": "A trial reports an average effect. It quietly assumes people respond alike, and that assumption is rarely tested.",
+          "cue": "📊 an average",
+          "fact": {
+            "claim": "Senn 2004 (BMJ): most drug trials assume that patients respond consistently to treatment, but the assumption is rarely tested.",
+            "src": "senn2004"
+          },
+          "beats": [
+            "A trial reports an average effect.",
+            "It quietly assumes people respond alike, and that assumption is rarely tested."
+          ],
+          "mark": "rarely tested"
+        },
+        {
+          "text": "Real variation exists. In one family study, 481 people did the same 20-week training. Some gained almost no fitness; others gained more than double the average.",
+          "cue": "🏃 real spread",
+          "fact": {
+            "claim": "Bouchard et al. 1999, HERITAGE (481 sedentary adults, 98 families, 20 weeks): VO2max rose about 400 mL/min on average, with some gaining little or nothing and others more than 1.0 L/min; maximal heritability of the response was 47%.",
+            "src": "bouchard1999"
+          },
+          "beats": [
+            "Real variation exists.",
+            "In one family study, 481 people did the same 20-week training.",
+            "Some gained almost no fitness; others gained more than double the average."
+          ],
+          "mark": "Real variation exists."
+        },
+        {
+          "text": "Meals too. After identical meals, blood-sugar responses varied widely from person to person, and genes explained little of it.",
+          "cue": "🍚 same plate",
+          "fact": {
+            "claim": "Berry et al. 2020, PREDICT 1 (1,002 UK adults): large between-person variation after identical meals (glucose CV 68%, triglyceride 103%); genetic variants explained 9.5% of glucose variation. Several authors are linked to Zoe.",
+            "src": "berry2020"
+          },
+          "beats": [
+            "Meals too.",
+            "After identical meals, blood-sugar responses varied widely from person to person, and genes explained little of it."
+          ],
+          "mark": "genes explained little of it"
+        }
+      ]
+    },
+    {
+      "title": "Why 'non-responder' is usually noise",
+      "steps": [
+        {
+          "text": "Bodies wobble day to day, and an extreme first reading drifts back toward normal on its own. Like judging a batter on one innings. Both can fake 'non-responders'.",
+          "cue": "🏏 one innings",
+          "fact": {
+            "claim": "Atkinson & Batterham 2015: within-subject random variation and regression to the mean can make large individual differences in response appear even when everyone's true response is identical.",
+            "src": "atkinson2015"
+          },
+          "beats": [
+            "Bodies wobble day to day, and an extreme first reading drifts back toward normal on its own.",
+            "Like judging a batter on one innings.",
+            "Both can fake 'non-responders'."
+          ],
+          "mark": "Both can fake 'non-responders'."
+        },
+        {
+          "text": "The honest test: compare how spread out the changes are in the treated group versus a control group. If the spreads match, the 'differences' are mostly noise.",
+          "cue": "↔️ compare spreads",
+          "fact": {
+            "claim": "Atkinson & Batterham 2015: true individual response differences are quantified only by comparing the SD of changes in the intervention arm with that in a comparator arm; when the SDs are similar, true differences are clinically unimportant.",
+            "src": "atkinson2015"
+          },
+          "beats": [
+            "The honest test: compare how spread out the changes are in the treated group versus a control group.",
+            "If the spreads match, the 'differences' are mostly noise."
+          ],
+          "mark": "the 'differences' are mostly noise"
+        },
+        {
+          "text": "Same person, same meal, same glucose monitor, a week apart: the readings agreed only weakly. Repeating one meal varied as much as switching meals.",
+          "cue": "📉 same meal, twice",
+          "fact": {
+            "claim": "Hengist et al. 2025 (30 inpatients without diabetes, 1,189 duplicate meals about a week apart): within-person reliability was low (ICC 0.28 Abbott, 0.17 Dexcom); variability for duplicate meals was similar to that between different meals.",
+            "src": "hengist2025"
+          },
+          "beats": [
+            "Same person, same meal, same glucose monitor, a week apart: the readings agreed only weakly.",
+            "Repeating one meal varied as much as switching meals."
+          ],
+          "mark": "agreed only weakly"
+        },
+        {
+          "text": "And two monitors worn at the same time ranked the same person's meals differently. The gadget isn't a verdict.",
+          "cue": "⌚ two monitors",
+          "fact": {
+            "claim": "Howard et al. 2020: 16 adults wore two different CGMs simultaneously across 760 meals; the devices ranked the same person's meals differently (Kendall tau 0.43).",
+            "src": "howard2020"
+          },
+          "beats": [
+            "And two monitors worn at the same time ranked the same person's meals differently.",
+            "The gadget isn't a verdict."
+          ],
+          "mark": "The gadget isn't a verdict."
+        }
+      ]
+    },
+    {
+      "title": "Rule first, then you",
+      "steps": [
+        {
+          "text": "The rule: start with the trial average. It comes from many people, and it's usually right for you too.",
+          "cue": "1️⃣ the rule",
+          "beats": [
+            "The rule: start with the trial average.",
+            "It comes from many people, and it's usually right for you too."
+          ],
+          "mark": "start with the trial average"
+        },
+        {
+          "text": "It bends if you're outside who was studied: pregnancy, older age, a diagnosis, insulin or GLP-1 drugs, an eating-disorder history, shift work. Then ask your doctor.",
+          "cue": "↪️ when it bends",
+          "beats": [
+            "It bends if you're outside who was studied:",
+            "pregnancy, older age, a diagnosis, insulin or GLP-1 drugs, an eating-disorder history, shift work.",
+            "Then ask your doctor."
+          ],
+          "mark": "outside who was studied"
+        },
+        {
+          "text": "Personalised diets promise more. In a trial of 156 adults with prediabetes or diabetes, a glucose-algorithm diet did no better than a standard one.",
+          "cue": "🤖 algorithm vs standard",
+          "fact": {
+            "claim": "Kharmats et al. 2023, Personal Diet Study (156 adults with prediabetes or moderately controlled type 2 diabetes): a personalised glucose-algorithm diet did not reduce glycaemic variability or HbA1c more than a standardised low-fat diet (P = 0.92).",
+            "src": "kharmats2023"
+          },
+          "beats": [
+            "Personalised diets promise more.",
+            "In a trial of 156 adults with prediabetes or diabetes, a glucose-algorithm diet did no better than a standard one."
+          ],
+          "mark": "did no better than a standard one"
+        },
+        {
+          "text": "A bigger app-run trial beat standard advice on triglycerides, slightly, but not on LDL, glucose or blood pressure. The app's own company ran it.",
+          "cue": "📱 slight edge",
+          "fact": {
+            "claim": "Bermingham et al. 2024 (347 US adults, 18 weeks): a personalised app programme lowered triglycerides slightly more than standard advice (-0.13 mmol/L); LDL did not differ, nor did glucose, insulin or blood pressure. Many authors are ZOE founders, staff or consultants.",
+            "src": "bermingham2024"
+          },
+          "beats": [
+            "A bigger app-run trial beat standard advice on triglycerides, slightly, but not on LDL, glucose or blood pressure.",
+            "The app's own company ran it."
+          ],
+          "mark": "slightly"
+        },
+        {
+          "text": "Never use 'I'm a non-responder' to drop walking, sleep or vegetables. A flat result on one number can hide gains on others.",
+          "cue": "🥦 keep the basics",
+          "beats": [
+            "Never use 'I'm a non-responder' to drop walking, sleep or vegetables.",
+            "A flat result on one number can hide gains on others."
+          ],
+          "mark": "drop walking, sleep or vegetables"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Averages come from randomised trials: a coin flip decides who gets what, like a fair toss before a match, so the groups differ only by the change tested.",
+          "cue": "🪙 the toss",
+          "beats": [
+            "Averages come from randomised trials: a coin flip decides who gets what, like a fair toss before a match,",
+            "so the groups differ only by the change tested."
+          ],
+          "mark": "a coin flip decides who gets what"
+        },
+        {
+          "text": "Showing that you differ needs more: repeated measures on the same person, or a control group's spread to compare against. Few studies have done it.",
+          "cue": "🔁 repeat it",
+          "fact": {
+            "claim": "Atkinson & Batterham 2015: a comparator arm or a prior repeatability study is needed to quantify true interindividual differences; very few researchers have compared these SDs before claiming individual differences.",
+            "src": "atkinson2015"
+          },
+          "beats": [
+            "Showing that you differ needs more:",
+            "repeated measures on the same person, or a control group's spread to compare against.",
+            "Few studies have done it."
+          ],
+          "mark": "Few studies have done it."
+        },
+        {
+          "text": "'I'm fine on five hours'? A rare ADRB1 gene change does let some people need less sleep. Rare is the word. Assume you're not one.",
+          "cue": "🌙 rare",
+          "fact": {
+            "claim": "Shi et al. 2019: a rare mutation in the beta-1 adrenergic receptor gene was found in humans who require fewer hours of sleep than most.",
+            "src": "shi2019"
+          },
+          "beats": [
+            "'I'm fine on five hours'?",
+            "A rare ADRB1 gene change does let some people need less sleep.",
+            "Rare is the word. Assume you're not one."
+          ],
+          "mark": "Assume you're not one."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "You, or the noise?",
+    "items": [
+      {
+        "claim": "A change did nothing for me in two weeks, so I'm a non-responder.",
+        "verdict": false,
+        "why": "Day-to-day wobble and regression to the mean can fake non-response. Test longer, and repeat.",
+        "src": "atkinson2015"
+      },
+      {
+        "claim": "People really do differ in how much fitness they gain from the same training.",
+        "verdict": true,
+        "why": "In HERITAGE, gains ranged from almost none to more than double the average.",
+        "src": "bouchard1999"
+      },
+      {
+        "claim": "One glucose-monitor reading tells me how my body handles that food.",
+        "verdict": false,
+        "why": "The same meal a week apart agreed only weakly on the same monitor.",
+        "src": "hengist2025"
+      },
+      {
+        "claim": "Personalised diet apps clearly beat standard advice.",
+        "verdict": "kind of",
+        "why": "One company-run trial found a slight triglyceride edge; LDL, glucose and blood pressure didn't differ.",
+        "src": "bermingham2024"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your average-or-me card",
+    "checklist": [
+      "Start from the general rule and assume it applies to you",
+      "List anything that puts you outside a trial: pregnancy, age, medicines, a diagnosis, shift work",
+      "Give a change weeks, not days, before judging it",
+      "Judge on what matters: energy, hunger, sleep, a lab value your doctor tracks",
+      "Repeat a test before you ban a food",
+      "Keep walking, sleep and vegetables even if one number didn't move"
+    ],
+    "prompt": "Be my honest, science-reading older sister.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI tried a piece of standard advice (like walking after dinner, more dal, earlier dinner or more sleep) and it 'didn't work for me'.\nHelp me work out whether I'm genuinely outside the people it was tested on (age, pregnancy, medicines, a diagnosis, shift work) or whether my test was too short or too noisy.\nIf it's noise, suggest how to test it fairly; if I'm a special case, tell me what to ask my doctor.\nAsk me three questions first, then give me your read."
+  },
+  "careLine": "If you have a diagnosis, are pregnant, or take medicines like insulin, GLP-1 drugs or blood thinners, ask your doctor how general advice applies to you. Never stop or change a medicine on your own.",
+  "related": ["run-a-fair-test", "how-we-know", "your-dna-is-not-a-meal-plan", "longevity-without-hype"],
+  "refs": {
+    "senn2004": {
+      "title": "Individual response to treatment: is it a valid assumption?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15499115/"
+    },
+    "bouchard1999": {
+      "title": "Familial aggregation of VO2max response to exercise training: results from the HERITAGE Family Study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10484570/"
+    },
+    "berry2020": {
+      "title": "Human postprandial responses to food and potential for precision nutrition",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32528151/"
+    },
+    "atkinson2015": {
+      "title": "True and false interindividual differences in the physiological response to an intervention",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25823596/"
+    },
+    "hengist2025": {
+      "title": "Imprecision nutrition? Intraindividual variability of glucose responses to duplicate presented meals in adults without diabetes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39755436/"
+    },
+    "howard2020": {
+      "title": "Imprecision nutrition? Different simultaneous continuous glucose monitors provide discordant meal rankings for incremental postprandial glucose in subjects without diabetes",
+      "url": "https://doi.org/10.1093/ajcn/nqaa198"
+    },
+    "kharmats2023": {
+      "title": "A randomized clinical trial comparing low-fat with precision nutrition-based diets for weight loss: impact on glycemic variability and HbA1c",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37236549/"
+    },
+    "bermingham2024": {
+      "title": "Effects of a personalized nutrition program on cardiometabolic health: a randomized controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38714898/"
+    },
+    "shi2019": {
+      "title": "A Rare Mutation of β1-Adrenergic Receptor Affects Sleep/Wake Behaviors",
+      "url": "https://doi.org/10.1016/j.neuron.2019.07.026"
+    }
+  }
+}

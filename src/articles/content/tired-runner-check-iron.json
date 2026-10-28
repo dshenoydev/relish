@@ -1,0 +1,294 @@
+{
+  "slug": "tired-runner-check-iron",
+  "title": "Tired runner? Check your iron",
+  "dek": "Easy runs feel hard and stairs leave you puffing. Iron runs low in many runners. Test first, eat for it, no guessing.",
+  "skim": [
+    "Ask your doctor for a blood test with ferritin before you guess.",
+    "Iron food daily, with lemon or tomato; chai between meals, not with them.",
+    "Iron tablets only if your clinician prescribes them."
+  ],
+  "hand": {
+    "word": "लोहा",
+    "latin": "loha",
+    "gloss": "iron"
+  },
+  "kind": "train",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When easy runs stop feeling easy",
+  "personas": ["P-X2"],
+  "intents": [
+    "always tired runner",
+    "tired all the time running",
+    "low ferritin runner",
+    "iron for runners",
+    "iron deficiency athlete",
+    "anaemia athlete",
+    "khoon ki kami",
+    "vegetarian runner iron",
+    "breathless on easy runs",
+    "running performance dropped suddenly",
+    "does tea block iron",
+    "heavy periods and running",
+    "should i take iron tablets",
+    "ferritin test for athletes",
+    "iron rich indian food"
+  ],
+  "tags": ["iron", "running", "endurance", "women", "vegetarian"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-marathon",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Why runners run low",
+      "steps": [
+        {
+          "text": "Your easy pace feels like a tempo run. The stairs at Park Street leave you puffing. Before blaming your training plan, ask about iron.",
+          "cue": "🥵 easy feels hard",
+          "beats": [
+            "Your easy pace feels like a tempo run.",
+            "The stairs at Park Street leave you puffing.",
+            "Before blaming your training plan, ask about iron."
+          ],
+          "mark": "ask about iron"
+        },
+        {
+          "text": "It's common. Iron deficiency shows up in about 15 to 35% of female athlete groups, and in 5 to 11% of male ones.",
+          "cue": "📊 common",
+          "fact": {
+            "claim": "Sim et al. 2019 narrative review: iron deficiency is most common in female athletes (about 15-35% of athlete cohorts deficient), and about 5-11% of male athlete cohorts also present with it.",
+            "src": "sim2019"
+          },
+          "beats": [
+            "It's common.",
+            "Iron deficiency shows up in about 15 to 35% of female athlete groups, and in 5 to 11% of male ones."
+          ],
+          "mark": "It's common."
+        },
+        {
+          "text": "Two drains at once: monthly periods, and iron losses that come with endurance training itself.",
+          "cue": "🚰 two drains",
+          "fact": {
+            "claim": "Alaunyte et al. 2015 review: female endurance athletes are at increased risk of compromised iron status due to iron losses through menstruation and exercise-induced mechanisms.",
+            "src": "alaunyte2015"
+          },
+          "beats": [
+            "Two drains at once:",
+            "monthly periods, and iron losses that come with endurance training itself."
+          ],
+          "mark": "Two drains at once"
+        },
+        {
+          "text": "Then a gatekeeper. Hard exercise raises hepcidin, the body's master iron hormone. Think of it as a bouncer at the gut's door, letting less iron through.",
+          "cue": "🚪 the bouncer",
+          "fact": {
+            "claim": "Sim et al. 2019: exercise-induced increases in hepcidin, the master iron-regulatory hormone, contribute to altered iron metabolism in athletes.",
+            "src": "sim2019"
+          },
+          "beats": [
+            "Then a gatekeeper.",
+            "Hard exercise raises hepcidin, the body's master iron hormone.",
+            "Think of it as a bouncer at the gut's door, letting less iron through."
+          ],
+          "mark": "a bouncer at the gut's door"
+        }
+      ]
+    },
+    {
+      "title": "Food first",
+      "steps": [
+        {
+          "text": "Diet can help. A review of female athletes found iron-focused eating can help hold iron status up in hard training, though studies are still few.",
+          "cue": "🍽️ food helps",
+          "fact": {
+            "claim": "Alaunyte et al. 2015: although studies using dietary modification are still scarce, dietary iron interventions can assist in maintaining iron status in female athletes, especially during intensive training.",
+            "src": "alaunyte2015"
+          },
+          "beats": [
+            "Diet can help.",
+            "A review of female athletes found iron-focused eating can help hold iron status up in hard training,",
+            "though studies are still few."
+          ],
+          "mark": "Diet can help."
+        },
+        {
+          "text": "Put an iron food on the plate daily: kala chana, rajma, masoor, ragi, chaulai. Whole Bengal gram has about 6.8 mg per 100 g.",
+          "cue": "🫘 iron daily",
+          "fact": {
+            "claim": "IFCT 2017: whole Bengal gram (kala chana, B002) has 6.78 mg iron per 100 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "Put an iron food on the plate daily: kala chana, rajma, masoor, ragi, chaulai.",
+            "Whole Bengal gram has about 6.8 mg per 100 g."
+          ],
+          "mark": "an iron food on the plate daily"
+        },
+        {
+          "text": "Add vitamin C to the same meal: lemon on the chana, tomato in the rajma, amla or guava on the side. It strongly helps plant iron get in.",
+          "cue": "🍋 add lemon",
+          "fact": {
+            "claim": "Linus Pauling Institute: vitamin C strongly enhances the absorption of nonheme iron.",
+            "src": "lpiIron"
+          },
+          "beats": [
+            "Add vitamin C to the same meal: lemon on the chana, tomato in the rajma, amla or guava on the side.",
+            "It strongly helps plant iron get in."
+          ],
+          "mark": "Add vitamin C to the same meal"
+        },
+        {
+          "text": "Move the chai. Black tea with a meal cut plant iron absorption by 79 to 94% in one study; milk barely helped. Drink it between meals.",
+          "cue": "☕ chai later",
+          "fact": {
+            "claim": "Hurrell et al. 1999: black tea with a bread test meal reduced non-haem iron absorption by 79-94%; adding milk to tea or coffee had little or no influence.",
+            "src": "hurrell1999"
+          },
+          "beats": [
+            "Move the chai.",
+            "Black tea with a meal cut plant iron absorption by 79 to 94% in one study; milk barely helped.",
+            "Drink it between meals."
+          ],
+          "mark": "Move the chai."
+        },
+        {
+          "text": "Eat enough, too. Under-fuelling, and low carbs in particular, feed REDs. A hard training week needs more food, not less.",
+          "cue": "🍚 enough food",
+          "fact": {
+            "claim": "Mountjoy et al. 2023 IOC consensus: REDs follows low energy availability, with emerging data on the growing role of low carbohydrate availability.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "Eat enough, too.",
+            "Under-fuelling, and low carbs in particular, feed REDs.",
+            "A hard training week needs more food, not less."
+          ],
+          "mark": "more food, not less"
+        }
+      ]
+    },
+    {
+      "title": "Test, don't guess",
+      "steps": [
+        {
+          "text": "Tiredness has many causes, so test before you treat. Ask your doctor for a blood test that includes ferritin, your body's iron savings account.",
+          "cue": "🩸 get tested",
+          "beats": [
+            "Tiredness has many causes, so test before you treat.",
+            "Ask your doctor for a blood test that includes ferritin, your body's iron savings account."
+          ],
+          "mark": "test before you treat"
+        },
+        {
+          "text": "Iron tablets only on a clinician's advice. A review notes side effects and a risk of iron toxicity with them, which is why we never recommend them.",
+          "cue": "💊 only if prescribed",
+          "fact": {
+            "claim": "Alaunyte et al. 2015: conventional oral iron supplementation has been criticised because of side effects and increased risk of iron toxicity.",
+            "src": "alaunyte2015"
+          },
+          "beats": [
+            "Iron tablets only on a clinician's advice.",
+            "A review notes side effects and a risk of iron toxicity with them, which is why we never recommend them."
+          ],
+          "mark": "Iron tablets only on a clinician's advice."
+        },
+        {
+          "text": "Where it bends: heavy periods, a mostly vegetarian plate, big mileage and altitude camps all shift your iron. Tell your doctor which apply.",
+          "cue": "🎚️ who it bends for",
+          "fact": {
+            "claim": "Sim et al. 2019 review the impact of sex hormones, diet, training and environmental stress such as altitude on athletes' iron status.",
+            "src": "sim2019"
+          },
+          "beats": [
+            "Where it bends: heavy periods, a mostly vegetarian plate, big mileage and altitude camps all shift your iron.",
+            "Tell your doctor which apply."
+          ],
+          "mark": "Tell your doctor which apply."
+        },
+        {
+          "text": "Missed periods or a stress fracture along with the tiredness? That's a REDs warning too. See a sports-medicine doctor.",
+          "cue": "🚨 REDs check",
+          "fact": {
+            "claim": "IOC 2023 REDs consensus: the best-documented consequences of problematic low energy availability are impairments of reproductive function and bone health in female and male athletes.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "Missed periods or a stress fracture along with the tiredness?",
+            "That's a REDs warning too. See a sports-medicine doctor."
+          ],
+          "mark": "That's a REDs warning too."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Iron check",
+    "items": [
+      {
+        "q": "Why do runners often run low on iron?",
+        "options": ["They eat too much dal", "Periods, training losses and a hepcidin rise", "Running burns iron as fuel"],
+        "answer": 1,
+        "why": "Menstrual and exercise losses drain iron, and exercise raises hepcidin, which reduces absorption.",
+        "src": "sim2019"
+      },
+      {
+        "q": "When is the best time for your chai?",
+        "options": ["With your iron-rich lunch", "Between meals", "It makes no difference with milk"],
+        "answer": 1,
+        "why": "Black tea cut plant iron absorption by 79-94% with a meal, and milk barely changed that.",
+        "src": "hurrell1999"
+      },
+      {
+        "q": "Should a tired runner start iron tablets on their own?",
+        "options": ["Yes, more iron is always better", "No: get tested, and take them only if prescribed", "Only in winter"],
+        "answer": 1,
+        "why": "Iron supplements carry side effects and a risk of iron toxicity; they belong on a clinician's advice.",
+        "src": "alaunyte2015"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your iron card",
+    "checklist": [
+      "Book a doctor visit and ask for a blood test that includes ferritin",
+      "One iron food daily: kala chana, rajma, masoor, ragi or chaulai",
+      "Add lemon, tomato, amla or guava to that meal",
+      "Move chai and coffee to between meals",
+      "Eat more, not less, on hard training weeks",
+      "No iron tablets unless your clinician prescribes them",
+      "Missed periods or bone pain: see a sports-medicine doctor"
+    ],
+    "shop": ["Kala chana", "Rajma", "Masoor dal", "Ragi flour", "Frozen spinach", "Lemons", "Tomatoes", "Guava", "Amla", "Eggs"],
+    "prompt": "Be my practical older sister who reads the research. I'm a runner and I've felt unusually tired, and I want to eat for good iron while I wait for a blood test.\nGround rules: whole foods only, no supplements or iron tablets unless my doctor prescribes them, no calorie counting, mostly vegetarian Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me put one iron-rich food on my plate each day with a vitamin C partner, move my tea and coffee away from meals, and make sure I eat enough on hard training days.\nIf I mention missed periods, stress fractures, heavy bleeding, breathlessness at rest or chest pain, tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Unusual tiredness, breathlessness on easy runs, heavy periods or a racing heart: see your doctor and ask for a blood test that includes ferritin. Take iron tablets only if a clinician prescribes them. Missed periods or a stress fracture: see a sports-medicine doctor.",
+  "related": ["fuel-for-the-work", "vegetarian-and-jain-gaps", "hair-fall-and-food", "marathon-monday"],
+  "refs": {
+    "sim2019": {
+      "title": "Iron considerations for the athlete: a narrative review",
+      "url": "https://doi.org/10.1007/s00421-019-04157-y"
+    },
+    "alaunyte2015": {
+      "title": "Iron and the female athlete: a review of dietary treatment methods for improving iron status and exercise performance",
+      "url": "https://doi.org/10.1186/s12970-015-0099-2"
+    },
+    "ifct": {
+      "title": "Indian Food Composition Tables 2017 (ICMR-NIN)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf"
+    },
+    "lpiIron": {
+      "title": "Iron (Linus Pauling Institute Micronutrient Information Center)",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/iron"
+    },
+    "hurrell1999": {
+      "title": "Inhibition of non-haem iron absorption in man by polyphenolic-containing beverages",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10999016/"
+    },
+    "reds2023": {
+      "title": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/"
+    }
+  }
+}

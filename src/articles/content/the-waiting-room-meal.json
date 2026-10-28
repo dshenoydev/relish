@@ -1,0 +1,345 @@
+{
+  "slug": "the-waiting-room-meal",
+  "title": "Eating in the hospital corridor",
+  "dek": "Someone you love is in the ER or ICU. Yogurt and fruit is a meal tonight. Here's the rest.",
+  "skim": [
+    "Tonight, yogurt, a banana and nuts counts as a meal.",
+    "Pick protein then a plant; at vending, first ingredient nuts or fruit.",
+    "Set a three-hour eat alarm and say yes to home food."
+  ],
+  "hand": {
+    "word": "सेवा",
+    "latin": "seva",
+    "gloss": "care, service"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "ER nights, ICU vigils, long hospital stays",
+  "personas": [
+    "P-E03",
+    "P-D-06"
+  ],
+  "intents": [
+    "hospital cafeteria food",
+    "what to eat in hospital waiting room",
+    "dad in er havent eaten",
+    "mom in hospital what do i eat",
+    "eating while caregiving",
+    "icu family food",
+    "hospital vending machine healthy",
+    "staying overnight in hospital food",
+    "forgot to eat at the hospital",
+    "2am hospital food",
+    "hospital canteen veg option",
+    "hospital mein kya khaye",
+    "caregiver not eating",
+    "too stressed to eat",
+    "relatives bringing food hospital",
+    "chai and biscuits all day",
+    "mummy hospital mein hai",
+    "hosptial cafeteria"
+  ],
+  "tags": [
+    "caregiving",
+    "hospital",
+    "stress",
+    "eating-out",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-night-shift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Eat something in the next ten minutes",
+      "steps": [
+        {
+          "text": "2:10 am. Dad's in the ER, or it's day three on the ICU family-lounge chair. You've had chai, biscuits and nothing else. This one's for you.",
+          "cue": "🏥 2:10 am",
+          "beats": [
+            "2:10 am.",
+            "Dad's in the ER, or it's day three on the ICU family-lounge chair.",
+            "You've had chai, biscuits and nothing else.",
+            "This one's for you."
+          ],
+          "mark": "This one's for you."
+        },
+        {
+          "text": "Permission first: yogurt, a banana and a handful of nuts is a meal tonight. So is milk with fruit. Nobody's grading this.",
+          "cue": "🍌 that's a meal",
+          "beats": [
+            "Permission first: yogurt, a banana and a handful of nuts is a meal tonight.",
+            "So is milk with fruit.",
+            "Nobody's grading this."
+          ],
+          "mark": "is a meal tonight"
+        },
+        {
+          "text": "Cafeteria open? Expect fruit, not a balanced hot plate. In 12 children's hospitals, only about 7% of entrées rated healthy, but nearly all offered fruit.",
+          "cue": "🍎 fruit is there",
+          "fact": {
+            "claim": "UCLA study of 12 California children's hospitals (14 venues): about 7% of 359 entrées were rated healthy; nearly all hospitals offered fruit; all offered low-fat or skim milk.",
+            "src": "ucla-hospital"
+          },
+          "beats": [
+            "Cafeteria open?",
+            "Expect fruit, not a balanced hot plate.",
+            "In 12 children's hospitals, only about 7% of entrées rated healthy, but nearly all offered fruit."
+          ],
+          "mark": "Expect fruit"
+        },
+        {
+          "text": "Scan for protein, then a plant: eggs, yogurt, milk, dal or a bean soup, a salad bar with chana or paneer, an egg or cheese sandwich.",
+          "cue": "🥚 protein, plant",
+          "beats": [
+            "Scan for protein, then a plant:",
+            "eggs, yogurt, milk, dal or a bean soup, a salad bar with chana or paneer, an egg or cheese sandwich."
+          ],
+          "mark": "Scan for protein, then a plant"
+        },
+        {
+          "text": "Only a vending machine? Pick the item whose first ingredient is nuts, peanuts, cheese or fruit. CDC's food-service standards use that same test.",
+          "cue": "🥜 first ingredient",
+          "fact": {
+            "claim": "CDC food service sample standards: for packaged snacks, one qualifying option is that the first ingredient is a fruit, vegetable, dairy product or protein food; nuts, seeds and nut butters are exempt from the saturated-fat limit.",
+            "src": "cdc-snack"
+          },
+          "beats": [
+            "Only a vending machine?",
+            "Pick the item whose first ingredient is nuts, peanuts, cheese or fruit.",
+            "CDC's food-service standards use that same test."
+          ],
+          "mark": "first ingredient"
+        }
+      ]
+    },
+    {
+      "title": "Why you forgot to eat",
+      "steps": [
+        {
+          "text": "Not a character flaw. In a classic study of 52 relatives of ICU patients, family members reported eating less and sleeping less, and worse.",
+          "cue": "😮‍💨 it's common",
+          "fact": {
+            "claim": "Halm et al. 1993: in 52 family members of ICU patients, respondents reported reduced nutritional intake and less, poorer-quality sleep.",
+            "src": "halm1993"
+          },
+          "beats": [
+            "Not a character flaw.",
+            "In a classic study of 52 relatives of ICU patients, family members reported eating less and sleeping less, and worse."
+          ],
+          "mark": "Not a character flaw."
+        },
+        {
+          "text": "In that study, stress peaked at admission and eased considerably over the following weeks. The first days are the hardest; plan food for them.",
+          "cue": "📉 first days hardest",
+          "fact": {
+            "claim": "Halm et al. 1993: family stress peaked at ICU admission, plateaued around day 6 and dropped considerably by day 28.",
+            "src": "halm1993"
+          },
+          "beats": [
+            "In that study, stress peaked at admission and eased considerably over the following weeks.",
+            "The first days are the hardest; plan food for them."
+          ],
+          "mark": "plan food for them"
+        },
+        {
+          "text": "Relatives there also smoked, drank and used more medicines. Noticing that in yourself is a signal to get support, not to tough it out.",
+          "cue": "🚩 watch yourself",
+          "fact": {
+            "claim": "Halm et al. 1993: family members reported more smoking, alcohol use and use of over-the-counter and prescription medicines.",
+            "src": "halm1993"
+          },
+          "beats": [
+            "Relatives there also smoked, drank and used more medicines.",
+            "Noticing that in yourself is a signal to get support, not to tough it out."
+          ],
+          "mark": "a signal to get support"
+        },
+        {
+          "text": "Set one phone alarm every three hours: 'eat something, drink something.' Your brain is busy. Let the phone remember.",
+          "cue": "⏰ every 3 hours",
+          "beats": [
+            "Set one phone alarm every three hours: 'eat something, drink something.'",
+            "Your brain is busy.",
+            "Let the phone remember."
+          ],
+          "mark": "one phone alarm every three hours"
+        }
+      ]
+    },
+    {
+      "title": "Make tomorrow easier",
+      "steps": [
+        {
+          "text": "Say yes to the dabba. When someone asks 'what can I bring?', answer: dal-rice, curd rice, cut fruit, in containers you can share.",
+          "cue": "🍱 say yes",
+          "beats": [
+            "Say yes to the dabba.",
+            "When someone asks 'what can I bring?', answer: dal-rice, curd rice, cut fruit, in containers you can share."
+          ],
+          "mark": "Say yes to the dabba."
+        },
+        {
+          "text": "Home food needs a clock: perishables out no more than 2 hours, or 1 hour above 90°F. Ask whether the family lounge has a fridge.",
+          "cue": "⏲️ 2-hour rule",
+          "fact": {
+            "claim": "CDC: never leave perishable food out for more than 2 hours, or 1 hour if exposed to temperatures above 90°F.",
+            "src": "cdc-foodsafety"
+          },
+          "beats": [
+            "Home food needs a clock: perishables out no more than 2 hours, or 1 hour above 90°F.",
+            "Ask whether the family lounge has a fridge."
+          ],
+          "mark": "no more than 2 hours"
+        },
+        {
+          "text": "Keep a bag in the car: roasted chana, nuts, peanut butter, whole fruit, water. That's the 2 am plan, done once.",
+          "cue": "🎒 car bag",
+          "beats": [
+            "Keep a bag in the car: roasted chana, nuts, peanut butter, whole fruit, water.",
+            "That's the 2 am plan, done once."
+          ],
+          "mark": "Keep a bag in the car"
+        },
+        {
+          "text": "Ask the nurses' station where food is served after hours. One question saves the next night.",
+          "cue": "❓ ask once",
+          "beats": [
+            "Ask the nurses' station where food is served after hours.",
+            "One question saves the next night."
+          ],
+          "mark": "Ask the nurses' station"
+        },
+        {
+          "text": "Sick after reheated food? Bloody diarrhoea, fever over 102°F, or you can't keep liquids down means a doctor, even mid-vigil. You're in the right building.",
+          "cue": "🩺 red flags",
+          "fact": {
+            "claim": "CDC: see a doctor for bloody diarrhea, diarrhea lasting more than 3 days, fever over 102°F, vomiting so often you cannot keep liquids down, or signs of dehydration.",
+            "src": "cdc-symptoms"
+          },
+          "beats": [
+            "Sick after reheated food?",
+            "Bloody diarrhoea, fever over 102°F, or you can't keep liquids down means a doctor, even mid-vigil.",
+            "You're in the right building."
+          ],
+          "mark": "means a doctor, even mid-vigil"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Vigil check",
+    "items": [
+      {
+        "q": "2 am hospital cafeteria. What can you count on most?",
+        "options": [
+          "A balanced hot entrée",
+          "Fruit",
+          "A full salad bar"
+        ],
+        "answer": 1,
+        "why": "Only about 7% of entrées rated healthy in the UCLA study, but nearly all hospitals offered fruit.",
+        "src": "ucla-hospital"
+      },
+      {
+        "q": "Is it normal to forget to eat while a parent is in the ICU?",
+        "options": [
+          "No, it means you're not coping",
+          "Yes, ICU families commonly report eating and sleeping less",
+          "Only for first-timers"
+        ],
+        "answer": 1,
+        "why": "Relatives in a study of ICU families reported reduced intake and poorer sleep.",
+        "src": "halm1993"
+      },
+      {
+        "q": "Aunty's dabba has been on the lounge table for three hours. Now?",
+        "options": [
+          "Eat it, it's home food",
+          "Throw out the perishable parts; past 2 hours is unsafe",
+          "Taste it to check"
+        ],
+        "answer": 1,
+        "why": "Perishables shouldn't sit out more than 2 hours. When in doubt, throw it out.",
+        "src": "cdc-foodsafety"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your waiting-room card",
+    "checklist": [
+      "Tonight: yogurt or milk, a fruit, a handful of nuts counts as a meal",
+      "Cafeteria: protein first (eggs, yogurt, dal, chana, paneer), then a plant",
+      "Vending: first ingredient nuts, peanuts, cheese or fruit",
+      "Set a phone alarm every three hours to eat and drink",
+      "Say yes to home food; ask for dal-rice, curd rice, cut fruit",
+      "Fridge perishables within 2 hours",
+      "Keep a no-fridge bag in the car"
+    ],
+    "shop": [
+      "Roasted chana",
+      "Peanuts",
+      "Almonds",
+      "Peanut butter",
+      "Bananas",
+      "Apples",
+      "Water bottles"
+    ],
+    "calendar": [
+      {
+        "title": "Eat something, drink something",
+        "time": "09:00",
+        "minutes": 5,
+        "repeat": "daily",
+        "count": 7,
+        "note": "Repeat every three hours while you're at the hospital. Yogurt and fruit counts."
+      }
+    ],
+    "prompt": "You are my food coach while someone I love is in hospital.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, keep it very simple, and tell me when I should see a doctor myself.\nI'm spending long days and nights at a hospital. I have a cafeteria with limited hours, vending machines, and relatives who want to bring food.\nGive me three no-thought meal combos from a cafeteria or vending machine, a short list I can text relatives about what to bring, and a reminder routine to eat and drink.\nBe kind and brief; I'm tired.\nAsk me three questions first, then give me a plan for the next three days."
+  },
+  "careLine": "Not eating or sleeping for days, or leaning on alcohol or pills to get through: tell a nurse or ask for the hospital social worker or chaplain. In crisis, call or text 988 (US) or Tele-MANAS 14416 (India).",
+  "related": [
+    "back-on-track",
+    "feeding-a-parent",
+    "when-grief-takes-appetite",
+    "the-go-bag"
+  ],
+  "refs": {
+    "ucla-hospital": {
+      "title": "Food served in children's hospitals rated largely unhealthy",
+      "url": "https://www.uclahealth.org/news/release/food-served-in-childrens-hospitals-rated-largely-unhealthy"
+    },
+    "cdc-snack": {
+      "title": "Sample Language: Nutrition (Food Service Guidelines Toolkit)",
+      "url": "https://www.cdc.gov/food-service-guidelines-toolkit/php/strategize-act/policies-and-contracts-policy-framework-for-nutrition.html"
+    },
+    "halm1993": {
+      "title": "Behavioral responses of family members during critical illness",
+      "url": "https://ideas.repec.org/a/sae/clnure/v2y1993i4p414-437.html"
+    },
+    "cdc-foodsafety": {
+      "title": "Four Steps to Food Safety",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    "cdc-symptoms": {
+      "title": "Symptoms of Food Poisoning",
+      "url": "https://www.cdc.gov/food-safety/signs-symptoms/index.html"
+    }
+  }
+}

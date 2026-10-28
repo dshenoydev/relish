@@ -1,0 +1,362 @@
+{
+  "slug": "gluten-free-desi-kitchen",
+  "title": "Gluten-free, still very desi",
+  "dek": "Test before you quit gluten. Then rice, besan and dal carry the plate, and you learn the sneaky stuff.",
+  "skim": [
+    "See a doctor for celiac testing before you quit gluten.",
+    "Build plates on rice, poha, besan, makki, kuttu, rajgira and dal.",
+    "Give gluten-free cooking its own tawa, and read hing and malt labels."
+  ],
+  "hand": {
+    "word": "आटा",
+    "latin": "atta",
+    "gloss": "flour"
+  },
+  "kind": "home",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any time gluten is on the question list",
+  "personas": [
+    "P-U16"
+  ],
+  "intents": [
+    "gluten free indian",
+    "gluten free roti",
+    "is besan gluten free",
+    "is sooji gluten free",
+    "does hing have gluten",
+    "celiac indian food",
+    "do i have celiac",
+    "should i go gluten free",
+    "celiac test before quitting gluten",
+    "gluten intolerance symptoms",
+    "gluten free atta",
+    "celiac vs gluten sensitivity",
+    "gluten free indian breakfast",
+    "wheat allergy indian food",
+    "gluten free restaurant indian",
+    "coeliac",
+    "glutten",
+    "roti makes me bloated"
+  ],
+  "tags": [
+    "celiac",
+    "gluten",
+    "gut",
+    "labels",
+    "home-cooking"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-sadya",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Test first, then quit",
+      "steps": [
+        {
+          "text": "Bloated every time you eat roti, and the internet says 'just go gluten-free'. Hold that thought for one doctor visit.",
+          "cue": "🫓 hold on",
+          "beats": [
+            "Bloated every time you eat roti, and the internet says 'just go gluten-free'.",
+            "Hold that thought for one doctor visit."
+          ],
+          "mark": "Hold that thought for one doctor visit."
+        },
+        {
+          "text": "Celiac is a serious autoimmune disease: gluten sets off an attack on the small intestine. It affects about 1 in 100 people worldwide.",
+          "cue": "🧬 1 in 100",
+          "fact": {
+            "claim": "Celiac Disease Foundation: celiac disease is a serious autoimmune disease in which gluten triggers damage to the small intestine; it affects an estimated 1 in 100 people worldwide.",
+            "src": "cdf"
+          },
+          "beats": [
+            "Celiac is a serious autoimmune disease:",
+            "gluten sets off an attack on the small intestine.",
+            "It affects about 1 in 100 people worldwide."
+          ],
+          "mark": "a serious autoimmune disease"
+        },
+        {
+          "text": "Only about 30% of people with it are properly diagnosed. Parents, children and siblings of someone with celiac carry a 1 in 10 risk.",
+          "cue": "👨‍👩‍👧 family risk",
+          "fact": {
+            "claim": "Celiac Disease Foundation: only about 30% are properly diagnosed; first-degree relatives have a 1 in 10 risk.",
+            "src": "cdf"
+          },
+          "beats": [
+            "Only about 30% of people with it are properly diagnosed.",
+            "Parents, children and siblings of someone with celiac carry a 1 in 10 risk."
+          ],
+          "mark": "Parents, children and siblings"
+        },
+        {
+          "text": "Get tested before you quit gluten. Going gluten-free first can throw off the blood tests and biopsy.",
+          "cue": "🩸 test first",
+          "fact": {
+            "claim": "NIDDK: doctors don't recommend starting a gluten-free diet before diagnostic testing because it can affect test results; diagnosis uses blood tests and small-intestine biopsies.",
+            "src": "niddkDx"
+          },
+          "beats": [
+            "Get tested before you quit gluten.",
+            "Going gluten-free first can throw off the blood tests and biopsy."
+          ],
+          "mark": "Get tested before you quit gluten."
+        },
+        {
+          "text": "Symptoms overlap with IBS and lactose intolerance, which is why your gut alone can't make the call.",
+          "cue": "🤔 looks alike",
+          "fact": {
+            "claim": "NIDDK: celiac disease isn't diagnosed from symptoms alone because some symptoms resemble other digestive disorders such as IBS or lactose intolerance.",
+            "src": "niddkDx"
+          },
+          "beats": [
+            "Symptoms overlap with IBS and lactose intolerance, which is why your gut alone can't make the call."
+          ],
+          "mark": "your gut alone can't make the call"
+        }
+      ]
+    },
+    {
+      "title": "What carries the plate",
+      "steps": [
+        {
+          "text": "Gluten lives in wheat (atta, maida, sooji or semolina, durum, spelt), barley, rye, triticale, and anything with malt.",
+          "cue": "🌾 the list",
+          "fact": {
+            "claim": "NIDDK: gluten occurs in wheat (including durum, emmer, semolina and spelt), barley (including malt), rye and triticale.",
+            "src": "niddkDiet"
+          },
+          "beats": [
+            "Gluten lives in wheat (atta, maida, sooji or semolina, durum, spelt),",
+            "barley, rye, triticale, and anything with malt."
+          ],
+          "mark": "Gluten lives in wheat"
+        },
+        {
+          "text": "Naturally gluten-free: rice, potatoes, vegetables, fruit, meat and fish. Flours from rice, corn, beans, buckwheat and amaranth are safe too.",
+          "cue": "🍚 the yes list",
+          "fact": {
+            "claim": "NIDDK: meat, fish, fruits, vegetables, rice and potatoes are naturally gluten-free; flours from potatoes, rice, corn, soy, nuts, cassava, amaranth, quinoa, buckwheat or beans are safe.",
+            "src": "niddkDiet"
+          },
+          "beats": [
+            "Naturally gluten-free: rice, potatoes, vegetables, fruit, meat and fish.",
+            "Flours from rice, corn, beans, buckwheat and amaranth are safe too."
+          ],
+          "mark": "Naturally gluten-free"
+        },
+        {
+          "text": "Translation: idli, dosa, poha, besan chilla, makki roti, kuttu and rajgira, every dal and sabzi. Rava idli is sooji, so no. Buy flours labelled gluten-free.",
+          "cue": "🥞 still desi",
+          "beats": [
+            "Translation: idli, dosa, poha, besan chilla, makki roti, kuttu and rajgira, every dal and sabzi.",
+            "Rava idli is sooji, so no.",
+            "Buy flours labelled gluten-free."
+          ],
+          "mark": "Rava idli is sooji, so no."
+        },
+        {
+          "text": "Oats are fine for most people with celiac, but only ones labelled gluten-free. Cross-contact with wheat is common.",
+          "cue": "🥣 GF oats only",
+          "fact": {
+            "claim": "NIDDK: most people with celiac disease can safely eat moderate amounts of oats, but they must be labeled gluten-free because cross-contact with gluten grains is common.",
+            "src": "niddkDiet"
+          },
+          "beats": [
+            "Oats are fine for most people with celiac, but only ones labelled gluten-free.",
+            "Cross-contact with wheat is common."
+          ],
+          "mark": "only ones labelled gluten-free"
+        },
+        {
+          "text": "Packaged gluten-free snacks can be higher in fat and sugar than the regular kind. Plain dal-chawal still wins.",
+          "cue": "🍪 not a halo",
+          "fact": {
+            "claim": "NIDDK: some packaged gluten-free foods are higher in fat and sugar than their gluten-containing versions.",
+            "src": "niddkDiet"
+          },
+          "beats": [
+            "Packaged gluten-free snacks can be higher in fat and sugar than the regular kind.",
+            "Plain dal-chawal still wins."
+          ],
+          "mark": "Plain dal-chawal still wins."
+        }
+      ]
+    },
+    {
+      "title": "The sneaky stuff",
+      "steps": [
+        {
+          "text": "Shared toasters, sifters, colanders and frying oil can all pass gluten along. Give the gluten-free roti its own tawa and its own dabba.",
+          "cue": "🍳 own tawa",
+          "fact": {
+            "claim": "Celiac Disease Foundation lists shared toasters, colanders, flour sifters, containers and frying oil shared with breaded foods as sources of cross-contact.",
+            "src": "cdfSources"
+          },
+          "beats": [
+            "Shared toasters, sifters, colanders and frying oil can all pass gluten along.",
+            "Give the gluten-free roti its own tawa and its own dabba."
+          ],
+          "mark": "its own tawa and its own dabba"
+        },
+        {
+          "text": "Hing powder can be blended with flour. Read the label every single time, or buy one that says gluten-free.",
+          "cue": "🧂 check the hing",
+          "beats": [
+            "Hing powder can be blended with flour.",
+            "Read the label every single time, or buy one that says gluten-free."
+          ],
+          "mark": "Hing powder can be blended with flour."
+        },
+        {
+          "text": "Wheat is one of the nine major US allergens, so packets must declare it. Barley and malt aren't on that list, so read the ingredients too.",
+          "cue": "🏷️ read both",
+          "fact": {
+            "claim": "FDA: the nine major food allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame, and must be declared on packaged food labels.",
+            "src": "fdaAllergies"
+          },
+          "beats": [
+            "Wheat is one of the nine major US allergens, so packets must declare it.",
+            "Barley and malt aren't on that list, so read the ingredients too."
+          ],
+          "mark": "Barley and malt aren't on that list"
+        },
+        {
+          "text": "Beer, ale, lager and malt drinks can contain gluten. On FDA-regulated foods, a 'gluten-free' label means under 20 parts per million.",
+          "cue": "🍺 beer too",
+          "fact": {
+            "claim": "NIDDK: beer, ales, lagers and malt beverages may contain gluten; FDA-regulated foods labeled gluten-free must contain fewer than 20 ppm of gluten.",
+            "src": "niddkDiet"
+          },
+          "beats": [
+            "Beer, ale, lager and malt drinks can contain gluten.",
+            "On FDA-regulated foods, a 'gluten-free' label means under 20 parts per million."
+          ],
+          "mark": "malt drinks can contain gluten"
+        },
+        {
+          "text": "A registered dietitian can teach you shopping, cooking and eating out, and check you get enough fibre, iron and calcium.",
+          "cue": "🧑‍⚕️ RD visit",
+          "fact": {
+            "claim": "NIDDK: a registered dietitian can help identify and avoid gluten; a gluten-free diet without guidance may lack fiber, iron and calcium.",
+            "src": "niddkDiet"
+          },
+          "beats": [
+            "A registered dietitian can teach you shopping, cooking and eating out,",
+            "and check you get enough fibre, iron and calcium."
+          ],
+          "mark": "A registered dietitian"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Gluten check",
+    "items": [
+      {
+        "q": "You suspect celiac. What comes first?",
+        "options": [
+          "Quit gluten for a month and see",
+          "Get tested while still eating gluten",
+          "Buy gluten-free atta"
+        ],
+        "answer": 1,
+        "why": "Going gluten-free before testing can make the results inaccurate.",
+        "src": "niddkDx"
+      },
+      {
+        "q": "Which of these contains gluten?",
+        "options": [
+          "Besan",
+          "Sooji (semolina)",
+          "Rice flour"
+        ],
+        "answer": 1,
+        "why": "Semolina is a form of wheat. Bean flour and rice flour are safe.",
+        "src": "niddkDiet"
+      },
+      {
+        "q": "Oats on a celiac plate are…",
+        "options": [
+          "Always fine",
+          "Fine only if labelled gluten-free",
+          "Never allowed"
+        ],
+        "answer": 1,
+        "why": "Most people with celiac can eat moderate amounts, but only oats labelled gluten-free, because cross-contact is common.",
+        "src": "niddkDiet"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your gluten-free kitchen card",
+    "checklist": [
+      "Ask your doctor about celiac testing before you change what you eat",
+      "If a parent, child or sibling has celiac, ask about testing too",
+      "Once diagnosed, book a registered dietitian",
+      "Stock rice, poha, besan, makki atta, kuttu, rajgira and every dal",
+      "Give gluten-free cooking its own tawa, toaster, sifter and storage dabba",
+      "Read the hing label every time, and buy one marked gluten-free",
+      "Read the ingredients for barley and malt, not just the 'Contains' line"
+    ],
+    "shop": [
+      "Rice",
+      "Poha",
+      "Besan",
+      "Makki atta",
+      "Kuttu atta",
+      "Rajgira",
+      "Toor dal",
+      "Moong dal",
+      "Urad dal",
+      "Potatoes",
+      "Gluten-free oats",
+      "Gluten-free hing"
+    ],
+    "prompt": "You are my gluten-free kitchen coach for an Indian home.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor or registered dietitian.\nI think gluten might be a problem for me, or I have recently been diagnosed with celiac disease.\nIf I haven't been tested, remind me to get tested before going gluten-free.\nHelp me build a week of desi meals around rice, besan, dal and other gluten-free flours, and set up my kitchen to avoid cross-contact.\nNever tell me a packaged product is safe; teach me what to look for on the label.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Test before you quit gluten: ask your doctor for celiac blood tests while you're still eating it. If you're diagnosed, see a registered dietitian, and if a parent, child or sibling has celiac, ask about testing too.",
+  "related": [
+    "gut-trouble",
+    "desi-menu-decoder",
+    "read-the-back",
+    "keep-your-dahi"
+  ],
+  "refs": {
+    "cdf": {
+      "title": "What is Celiac Disease?",
+      "url": "https://celiac.org/about-celiac-disease/what-is-celiac-disease/"
+    },
+    "cdfSources": {
+      "title": "Sources of Gluten",
+      "url": "https://celiac.org/gluten-free-living/what-is-gluten/sources-of-gluten/"
+    },
+    "niddkDx": {
+      "title": "Diagnosis of Celiac Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/diagnosis"
+    },
+    "niddkDiet": {
+      "title": "Eating, Diet, & Nutrition for Celiac Disease",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition"
+    },
+    "fdaAllergies": {
+      "title": "Food Allergies: What You Need to Know",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+    }
+  }
+}

@@ -140,10 +140,57 @@ export const rotation = questionFiles.map((f) => f.rotation).find((r) => r && Ar
 export const cases = caseFiles.flatMap((f) => f.cases || []);
 // ---------- part 3: plan builder ----------
 export const planner = pick("planner")[0] || null;
-export const recipes = pick("recipes-").flatMap((f) => f.recipes || []);
+/** Relish is whole-food only: creator treats built on protein powder are shown, labelled, but not planned. */
+const POWDER = /whey|protein powder|casein|isolate|pea protein/i;
+export const usesPowder = (s) => (s.ingredients || []).some((i) => POWDER.test(`${i.as || ""} ${(pick("foods")[0]?.foods || {})[i.food]?.name || ""}`));
+export const recipes = [
+  ...pick("recipes-").flatMap((f) => f.recipes || []),
+  // creator treats from short-form video: stored per batch, converted to per serving
+  ...((files["./data/shorts.json"] || {}).shorts || []).filter((x) => x.id && Array.isArray(x.ingredients) && !usesPowder(x)).map((x) => ({
+    ...x, isShort: true, slot: x.slot || "addon", name: x.title, prepMinutes: x.prepMinutes || 25,
+    ingredients: x.ingredients.map((g) => ({ ...g, grams: (Number(g.grams) || 0) / Math.max(1, Number(x.servings) || 1) })),
+  })),
+];
 export const foodTable = (pick("foods")[0] || {}).foods || {};
 const plannerRefs = refIndex([...pick("planner"), ...pick("recipes-")].flatMap((f) => f.refs || []));
 for (const [k, v] of plannerRefs) part2Refs.set(k, v);
+
+// ---------- part 4: practice ----------
+const p4 = (name) => pick(name)[0] || null;
+export const regionsData = p4("regions");
+// exact file names here: "minimum-solved.json" would also match a "minimum" prefix
+export const minimumData = files["./data/minimum.json"] || null;
+export const minimumSolved = files["./data/minimum-solved.json"] || null;
+export const timingData = p4("timing");
+export const tableData = p4("table");
+export const treatsData = p4("treats");
+export const modelsData = p4("models");
+export const costData = p4("cost");
+for (const f of [regionsData, minimumData, timingData, tableData, treatsData, modelsData, costData]) {
+  for (const r of f?.refs || []) if (r && r.id && r.url) part2Refs.set(r.id, r);
+}
+
+// ---------- part 5: the kitchen plan ----------
+export const annotations = (files["./data/annotations.json"] || {}).recipes || {};
+export const kitchenData = files["./data/kitchen.json"] || null;
+export const groceriesData = files["./data/groceries.json"] || null;
+export const householdData = files["./data/household.json"] || null;
+export const triageData = files["./data/triage.json"] || null;
+export const shortsData = files["./data/shorts.json"] || null;
+// part 6: myths, appetite and schedules
+export const mythsData = files["./data/myths.json"] || null;
+export const appetiteData = files["./data/hunger.json"] || null;
+for (const f of [kitchenData, groceriesData, householdData, triageData, shortsData, mythsData, appetiteData]) {
+  for (const r of f?.refs || []) if (r && r.id && r.url) part2Refs.set(r.id, r);
+}
+/** USD price per gram, merged from cost.json and groceries.json (first sourced price wins). */
+export const pricePerGram = (() => {
+  const m = new Map();
+  for (const f of [files["./data/cost.json"], files["./data/groceries.json"]]) {
+    for (const p of f?.prices || []) if (p.currency === "USD" && p.pricePer100g > 0 && !m.has(p.food)) m.set(p.food, p.pricePer100g / 100);
+  }
+  return m;
+})();
 
 export function pathwayName(id) { return pathwayById.get(id)?.name || id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }
 export function cellName(id) { return cellById.get(id)?.name || id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }
@@ -156,7 +203,7 @@ export const TIERS = {
   4: "Dataset",
   5: "Background",
 };
-const TYPE_TIER = { guideline: 1, "fact-sheet": 1, "meta-analysis": 2, review: 2, rct: 3, cohort: 3, survey: 3, mechanism: 3, database: 4, book: 5, encyclopedia: 5, news: 5 };
+const TYPE_TIER = { guideline: 1, "fact-sheet": 1, "meta-analysis": 2, review: 2, rct: 3, cohort: 3, "case-report": 3, model: 3, survey: 3, mechanism: 3, database: 4, book: 5, encyclopedia: 5, news: 5 };
 export function tierOf(ref) { return TYPE_TIER[ref?.type] || 5; }
 
 // ---------- images (built by scripts/atlas/fetch-images.mjs) ----------

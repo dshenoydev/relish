@@ -1,0 +1,333 @@
+{
+  "slug": "order-out-by-budget",
+  "title": "Ordering out? Set your budget",
+  "dek": "Not cooking tonight? Pick a number first, then buy the most protein with a plant in it for that money.",
+  "skim": [
+    "Pick tonight's budget before you open any app.",
+    "Protein first, a plant second, the rest third.",
+    "Save one go-to order per budget, veg side already in."
+  ],
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any night you're ordering instead of cooking",
+  "personas": ["P-Y1", "P-C9"],
+  "intents": [
+    "what to order with 10 dollars",
+    "cheapest healthy takeout",
+    "best protein per dollar fast food",
+    "healthy takeout on a budget",
+    "what should i order for dinner",
+    "i'm not cooking tonight",
+    "high protein takeout boston",
+    "cheap high protein dinner near me",
+    "chipotle or cava which is healthier",
+    "best chipotle bowl for protein",
+    "cava bowl high protein",
+    "ordering out every night",
+    "is takeout ever healthy",
+    "too lazy to cook what to order",
+    "takeout under 15 dollars",
+    "aaj khana nahi banana",
+    "order kya karu",
+    "healthy order for under 5 dollars"
+  ],
+  "tags": ["takeout", "eating-out", "budget", "protein", "delivery-apps", "defaults"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-desi-menu",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Know your number",
+      "steps": [
+        {
+          "text": "It's 8:40 pm, you're not cooking, and the app is already open. Fine. Before you scroll, decide one thing: how much tonight is worth.",
+          "cue": "💵 pick a number",
+          "beats": [
+            "It's 8:40 pm, you're not cooking, and the app is already open.",
+            "Fine.",
+            "Before you scroll, decide one thing: how much tonight is worth."
+          ],
+          "mark": "how much tonight is worth"
+        },
+        {
+          "text": "Then the order of operations: protein first, a plant second, the rest third. Same scan as 'Find the protein, then a plant'.",
+          "cue": "🥇 protein first",
+          "beats": [
+            "Then the order of operations: protein first, a plant second, the rest third.",
+            "Same scan as 'Find the protein, then a plant'."
+          ],
+          "mark": "protein first, a plant second"
+        },
+        {
+          "text": "Don't guess the protein. Chains with 20 or more locations must give you written protein and fibre numbers if you ask. Read those two; skip the rest.",
+          "cue": "📄 ask for the sheet",
+          "fact": {
+            "claim": "Under the FDA menu labeling rule, chain restaurants with 20 or more locations must post calories and provide additional written nutrition information, including protein, fibre and sodium, on request.",
+            "src": "fda-menu"
+          },
+          "beats": [
+            "Don't guess the protein.",
+            "Chains with 20 or more locations must give you written protein and fibre numbers if you ask.",
+            "Read those two; skip the rest."
+          ],
+          "mark": "Don't guess the protein."
+        },
+        {
+          "text": "Slide your budget below. It ranks real orders by protein per dollar, nudges plant picks up, and keeps a vegetable in by default.",
+          "cue": "🎚️ slide it",
+          "beats": [
+            "Slide your budget below.",
+            "It ranks real orders by protein per dollar, nudges plant picks up, and keeps a vegetable in by default."
+          ],
+          "mark": "Slide your budget below."
+        }
+      ]
+    },
+    {
+      "title": "What each budget buys",
+      "steps": [
+        {
+          "text": "$5: the supermarket wins. A can of chickpeas plus a salad kit, about 31 g protein, $5.18. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🥫 five dollars",
+          "fact": {
+            "claim": "Trader Joe's Organic Garbanzo Beans, 15.5 oz can: $1.19, about 21 g protein per can (6 g x 3.5 servings). Avocado Ranch Salad Kit: $3.99, about 10.5 g protein. Together $5.18 and about 31 g protein. Trader Joe's web price (no store selected), read 2026-10-28.",
+            "src": "tj-garbanzo"
+          },
+          "beats": [
+            "$5: the supermarket wins.",
+            "A can of chickpeas plus a salad kit, about 31 g protein, $5.18.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "the supermarket wins"
+        },
+        {
+          "text": "$10: a Chipotle chicken bowl with black beans and fajita veg, 45 g protein and 11 g fibre, $9.95. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🌯 ten dollars",
+          "fact": {
+            "claim": "Chipotle burrito bowl with chicken, black beans, brown rice, fajita veg, tomato salsa and lettuce: $9.95 on the pickup menu at 553 Boylston St, Boston (2026-10-28); 45 g protein and 11 g fibre summed from Chipotle's US Nutrition Facts (3-2025).",
+            "src": "chipotle-order"
+          },
+          "beats": [
+            "$10: a Chipotle chicken bowl with black beans and fajita veg,",
+            "45 g protein and 11 g fibre, $9.95.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "chicken bowl with black beans"
+        },
+        {
+          "text": "$15: CAVA's build-your-own bowl, black lentils plus chicken plus greens. 49 g protein, 20 g fibre, $12.45. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🥗 fifteen dollars",
+          "fact": {
+            "claim": "CAVA build-your-own grains bowl with black lentils, grilled chicken and Super Greens: $12.45 base price on the Downtown Crossing (Boston) pickup menu, 2026-10-28; components 18 + 28 + 3 g protein and 20 g fibre from CAVA's Nutrition & Allergen Guide.",
+            "src": "cava-menu"
+          },
+          "beats": [
+            "$15: CAVA's build-your-own bowl, black lentils plus chicken plus greens.",
+            "49 g protein, 20 g fibre, $12.45.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "black lentils plus chicken"
+        },
+        {
+          "text": "$20: dal tadka plus a plain naan, $17. Our estimate: about 40 g protein. Ask for a salad side. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🍛 twenty dollars",
+          "fact": {
+            "claim": "Namastay Boston (636 Beacon St) own ordering page, 2026-10-28: dal tadka $13, plain naan $4. Our estimate from USDA FNDDS generic recipes: 1 cup dal about 20.6 g protein, one naan about 19.6 g. Restaurant recipes and portions differ. One restaurant only.",
+            "src": "namastay"
+          },
+          "beats": [
+            "$20: dal tadka plus a plain naan, $17.",
+            "Our estimate: about 40 g protein. Ask for a salad side.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "dal tadka plus a plain naan"
+        },
+        {
+          "text": "Above $20 you're mostly buying convenience, not more protein. Fine sometimes. Or split it: tonight's bowl, plus beans and a salad kit for tomorrow.",
+          "cue": "🧾 over twenty",
+          "beats": [
+            "Above $20 you're mostly buying convenience, not more protein.",
+            "Fine sometimes.",
+            "Or split it: tonight's bowl, plus beans and a salad kit for tomorrow."
+          ],
+          "mark": "buying convenience, not more protein"
+        }
+      ]
+    },
+    {
+      "title": "Make it a habit",
+      "steps": [
+        {
+          "text": "Save one order per budget in your notes app: the five, the ten, the fifteen. Tired you just picks a number.",
+          "cue": "📝 three orders",
+          "beats": [
+            "Save one order per budget in your notes app: the five, the ten, the fifteen.",
+            "Tired you just picks a number."
+          ],
+          "mark": "Save one order per budget"
+        },
+        {
+          "text": "Make it your app favourite, veg side already in. When one restaurant chain made healthier sides the default in kids' meals, more got ordered, and revenue still grew.",
+          "cue": "⭐ the default",
+          "fact": {
+            "claim": "Anzman-Frasca et al. 2015 (352,192 children's meal orders at a regional US chain): after healthy sides became the default, orders of healthy sides rose and fries and soda fell; restaurant revenue continued to increase. Pre/post, one chain.",
+            "src": "anzman2015"
+          },
+          "beats": [
+            "Make it your app favourite, veg side already in.",
+            "When one restaurant chain made healthier sides the default in kids' meals, more got ordered, and revenue still grew."
+          ],
+          "mark": "veg side already in"
+        },
+        {
+          "text": "Pick at 4 pm, not 9 pm. In workplace field studies, lunches ordered ahead came out lighter than ones ordered hungry. 'Decide before you're hungry' has the how.",
+          "cue": "⏰ pick at 4",
+          "fact": {
+            "claim": "VanEpps, Downs & Loewenstein 2016 (two field studies of online cafeteria lunch orders, 690 employees, plus a student study): lunch calories fell about 38 kcal for each hour between ordering and eating; advance orders were about 10% lighter.",
+            "src": "vanepps2016"
+          },
+          "beats": [
+            "Pick at 4 pm, not 9 pm.",
+            "In workplace field studies, lunches ordered ahead came out lighter than ones ordered hungry.",
+            "'Decide before you're hungry' has the how."
+          ],
+          "mark": "Pick at 4 pm, not 9 pm."
+        },
+        {
+          "text": "Prices drift and menus rotate. Re-check your three orders each season, and swap one if it's gone.",
+          "cue": "🍂 each season",
+          "beats": [
+            "Prices drift and menus rotate.",
+            "Re-check your three orders each season, and swap one if it's gone."
+          ],
+          "mark": "Re-check your three orders each season"
+        },
+        {
+          "text": "Went over the number? It's one meal. No skipped breakfast tomorrow, no making up for it. Next order, back to your number.",
+          "cue": "🤍 one meal",
+          "beats": [
+            "Went over the number? It's one meal.",
+            "No skipped breakfast tomorrow, no making up for it.",
+            "Next order, back to your number."
+          ],
+          "mark": "It's one meal."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Budget order check",
+    "items": [
+      {
+        "q": "You have about $5 and want real protein with a plant. Best move?",
+        "options": [
+          "The cheapest app combo",
+          "Supermarket: a can of chickpeas plus a salad kit",
+          "Skip dinner and save it"
+        ],
+        "answer": 1,
+        "why": "In our Boston price check the supermarket beat every restaurant per dollar: chickpeas plus a salad kit came to about 31 g protein for $5.18.",
+        "src": "tj-avocado-kit"
+      },
+      {
+        "q": "At Chipotle, which bowl gives the most protein for $9.95?",
+        "options": [
+          "Chicken with black beans and fajita veg",
+          "Veggie with guac",
+          "They're all the same protein"
+        ],
+        "answer": 0,
+        "why": "The bowl price is set by your protein choice, not by grams. Chicken, sofritas and veggie all cost the same; chicken carries the most protein.",
+        "src": "chipotle-nutrition"
+      },
+      {
+        "q": "Which habit has field evidence behind it?",
+        "options": [
+          "Deciding your order hours ahead",
+          "Ordering when you're starving so you enjoy it more",
+          "Scrolling every restaurant before choosing"
+        ],
+        "answer": 0,
+        "why": "In workplace field studies, lunches ordered well ahead came out lighter than lunches ordered just before eating.",
+        "src": "vanepps2016"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your budget order card",
+    "checklist": [
+      "Pick tonight's budget before opening any app",
+      "Scan for protein first, a plant second, the rest third",
+      "Under $5: walk into the supermarket (beans or chickpeas plus a salad kit)",
+      "Save one go-to order for $5, $10 and $15 in your notes",
+      "Set each as an app favourite with the veg side already in",
+      "Choose tonight's order by 4 pm when you can",
+      "Re-check prices each season; went over? It's one meal, no making up"
+    ],
+    "calendar": [
+      {
+        "title": "Pick tonight's order (budget first)",
+        "time": "16:00",
+        "repeat": "weekdays",
+        "count": 10
+      }
+    ],
+    "prompt": "Be my practical older sister. I'm not going to cook most nights and I'm going to order out, and I want to do it smartly.\nGround rules: whole foods where possible, no supplements, no calorie counting, protein first then a plant, Indian food welcome, and tell me when something needs a doctor.\nHelp me build three go-to orders: one around $5 (a supermarket option is fine), one around $10 and one around $15, from places near me.\nFor each, name the protein, the plant, and one swap that adds a vegetable.\nNo guilt if I go over budget, and no skipping meals to make up for it.\nAsk me three questions first (where I live, what I like, what's nearby), then give me my three orders.",
+    "shop": [
+      "Canned chickpeas",
+      "Canned black beans",
+      "Salad kit",
+      "Greek yogurt cups",
+      "Hard-boiled eggs",
+      "Lentil soup"
+    ]
+  },
+  "careLine": "If takeout is eating money you need for rent or groceries, call the National Hunger Hotline (1-866-348-6479), Project Bread's FoodSource Hotline in Massachusetts (1-800-645-8333) or 211. If you've been ordering in because cooking or eating feels hard for weeks, talk to your doctor.",
+  "related": [
+    "decide-before-youre-hungry",
+    "pickup-not-delivery",
+    "find-the-protein",
+    "the-app-at-10pm"
+  ],
+  "refs": {
+    "fda-menu": {
+      "title": "Menu Labeling Requirements",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/menu-labeling-requirements"
+    },
+    "tj-garbanzo": {
+      "title": "Trader Joe's Organic Garbanzo Beans (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/org-garbanzo-beans-050261"
+    },
+    "tj-avocado-kit": {
+      "title": "Trader Joe's Avocado Ranch Salad Kit (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/r-salad-complete-avocado-ranch-072567"
+    },
+    "chipotle-order": {
+      "title": "Chipotle burrito bowl builder (pickup, 553 Boylston St, Boston)",
+      "url": "https://www.chipotle.com/order/build/burrito-bowl"
+    },
+    "chipotle-nutrition": {
+      "title": "Chipotle US Nutrition Facts (3-2025)",
+      "url": "https://www.chipotle.com/content/dam/chipotle/menu/nutrition/US-Nutrition-Facts-Paper-Menu-3-2025.pdf"
+    },
+    "cava-menu": {
+      "title": "CAVA menu (Downtown Crossing pickup) and Nutrition & Allergen Guide",
+      "url": "https://cava.com/menu"
+    },
+    "namastay": {
+      "title": "Namastay Boston, online ordering (636 Beacon St)",
+      "url": "https://www.toasttab.com/local/order/namastay-boston-636-beacon-st"
+    },
+    "anzman2015": {
+      "title": "Changes in children's meal orders following healthy menu modifications at a regional U.S. restaurant chain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25919925/"
+    },
+    "vanepps2016": {
+      "title": "Advance Ordering for Healthier Eating? Field Experiments on the Relationship Between the Meal Order-Consumption Time Delay and Meal Content",
+      "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/AdvOrderFieldExp.pdf"
+    }
+  }
+}

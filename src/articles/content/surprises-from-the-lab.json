@@ -1,0 +1,342 @@
+{
+  "slug": "surprises-from-the-lab",
+  "title": "Surprises from the lab",
+  "dek": "Willpower isn't a tank, breakfast isn't magic, and 10,000 steps isn't the line. Well-tested findings that surprised scientists too.",
+  "skim": [
+    "Build habits once instead of relying on willpower at 8 pm.",
+    "Protect weekday sleep; a Sunday lie-in doesn't repay the week.",
+    "Walk more than now; you don't need 10,000 steps to benefit."
+  ],
+  "hand": {
+    "word": "हैरानी",
+    "latin": "hairani",
+    "gloss": "surprise"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time someone at dinner says 'everyone knows…'",
+  "personas": ["P-F2", "P-G16"],
+  "intents": [
+    "myths busted",
+    "surprising nutrition facts",
+    "fasted cardio",
+    "breakfast most important meal",
+    "10000 steps",
+    "willpower myth",
+    "is breakfast really that important",
+    "does fasted cardio burn more fat",
+    "how many steps do i actually need",
+    "can the body only absorb 30g protein",
+    "does sleeping in on weekends help",
+    "is ego depletion real",
+    "do workouts make you hungrier",
+    "does eating late make you hungrier",
+    "nutrition facts that surprised scientists"
+  ],
+  "tags": ["science", "myths", "habits", "sleep", "steps", "protein"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-myths",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "Eating",
+      "steps": [
+        {
+          "text": "Some findings made researchers say 'huh'. Here are the well-tested ones, with how sure we are. Bring them to the next family debate.",
+          "cue": "🤯 huh",
+          "beats": [
+            "Some findings made researchers say 'huh'.",
+            "Here are the well-tested ones, with how sure we are.",
+            "Bring them to the next family debate."
+          ],
+          "mark": "with how sure we are"
+        },
+        {
+          "text": "Breakfast isn't a weight-loss trick. Across 13 trials, adding it didn't help, though the trials were short and mostly low quality. Eat it if you like it.",
+          "cue": "🥣 not magic",
+          "fact": {
+            "claim": "Sievert et al. 2019 meta-analysis of 13 RCTs: adding breakfast did not help weight loss; breakfast eaters had slightly higher daily energy intake. Trials were short and at high or unclear risk of bias.",
+            "src": "sievert2019"
+          },
+          "beats": [
+            "Breakfast isn't a weight-loss trick.",
+            "Across 13 trials, adding it didn't help, though the trials were short and mostly low quality.",
+            "Eat it if you like it."
+          ],
+          "mark": "Eat it if you like it."
+        },
+        {
+          "text": "Same food, eaten later in the day, made people hungrier and shifted their hunger hormones, in a tightly controlled crossover trial.",
+          "cue": "🕙 later = hungrier",
+          "fact": {
+            "claim": "Vujović et al. 2022 randomised controlled crossover: late versus early isocaloric eating increased hunger and the ghrelin:leptin ratio and lowered waketime energy expenditure, with nutrient intake, activity, sleep and light controlled.",
+            "src": "vujovic2022"
+          },
+          "beats": [
+            "Same food, eaten later in the day, made people hungrier and shifted their hunger hormones,",
+            "in a tightly controlled crossover trial."
+          ],
+          "mark": "made people hungrier"
+        },
+        {
+          "text": "A big protein meal isn't 'wasted'. In one tracer study after exercise, 100 g at once drove a bigger, longer muscle response than 25 g.",
+          "cue": "🍗 no ceiling",
+          "fact": {
+            "claim": "Trommelen et al. 2023 (quadruple isotope tracer study after exercise): ingesting 100 g protein produced a greater and more prolonged (>12 h) anabolic response than 25 g; amino acid oxidation was negligible.",
+            "src": "trommelen2023"
+          },
+          "beats": [
+            "A big protein meal isn't 'wasted'.",
+            "In one tracer study after exercise, 100 g at once drove a bigger, longer muscle response than 25 g."
+          ],
+          "mark": "isn't 'wasted'"
+        }
+      ]
+    },
+    {
+      "title": "Moving",
+      "steps": [
+        {
+          "text": "Energy burned doesn't climb forever with activity. Across five populations, total daily burn rose at lower activity, then levelled off at higher activity.",
+          "cue": "📈 then flat",
+          "fact": {
+            "claim": "Pontzer et al. 2016 (332 adults, five populations, doubly labelled water): total energy expenditure rose with physical activity at lower levels and plateaued at higher levels.",
+            "src": "pontzer2016"
+          },
+          "beats": [
+            "Energy burned doesn't climb forever with activity.",
+            "Across five populations, total daily burn rose at lower activity, then levelled off at higher activity."
+          ],
+          "mark": "then levelled off"
+        },
+        {
+          "text": "Fasted morning cardio changed body fat no more than fed cardio over four weeks, in a small trial of 20 women. Have the banana if you want it.",
+          "cue": "🍌 have the banana",
+          "fact": {
+            "claim": "Schoenfeld et al. 2014: 20 young women randomised to fasted or fed steady-state cardio for 4 weeks showed no between-group differences in fat mass or other outcomes.",
+            "src": "schoenfeld2014"
+          },
+          "beats": [
+            "Fasted morning cardio changed body fat no more than fed cardio over four weeks, in a small trial of 20 women.",
+            "Have the banana if you want it."
+          ],
+          "mark": "Have the banana if you want it."
+        },
+        {
+          "text": "10,000 steps isn't the line. In adults 60 and over, lower death risk levelled off around 6,000 to 8,000 steps a day; under 60, around 8,000 to 10,000.",
+          "cue": "👟 not 10,000",
+          "fact": {
+            "claim": "Paluch et al. 2022 meta-analysis of 15 cohorts (47,471 adults): mortality risk fell with more steps until 6,000-8,000 steps/day in adults 60+ and 8,000-10,000 in adults under 60. Observational.",
+            "src": "paluch2022"
+          },
+          "beats": [
+            "10,000 steps isn't the line.",
+            "In adults 60 and over, lower death risk levelled off around 6,000 to 8,000 steps a day; under 60, around 8,000 to 10,000."
+          ],
+          "mark": "10,000 steps isn't the line."
+        },
+        {
+          "text": "One workout doesn't unleash rebound hunger. On average, single sessions don't trigger compensating appetite, though people vary a lot.",
+          "cue": "🏋️ no rebound",
+          "fact": {
+            "claim": "Dorling et al. 2018 review: single bouts of exercise induce a short-term energy deficit without stimulating compensatory appetite, with large variability between individuals.",
+            "src": "dorling2018"
+          },
+          "beats": [
+            "One workout doesn't unleash rebound hunger.",
+            "On average, single sessions don't trigger compensating appetite, though people vary a lot."
+          ],
+          "mark": "doesn't unleash rebound hunger"
+        }
+      ]
+    },
+    {
+      "title": "Sleep and the mind",
+      "steps": [
+        {
+          "text": "A Sunday lie-in doesn't repay the week. When short nights resumed on Monday, insulin sensitivity still dropped and after-dinner snacking rose.",
+          "cue": "🛌 no refund",
+          "fact": {
+            "claim": "Depner et al. 2019 (36 young adults): ad libitum weekend recovery sleep did not prevent reduced insulin sensitivity or increased after-dinner energy intake when insufficient sleep resumed.",
+            "src": "depner2019"
+          },
+          "beats": [
+            "A Sunday lie-in doesn't repay the week.",
+            "When short nights resumed on Monday, insulin sensitivity still dropped and after-dinner snacking rose."
+          ],
+          "mark": "doesn't repay the week"
+        },
+        {
+          "text": "Willpower isn't a tank that empties by 8 pm. A 23-lab replication found an effect so small its range included zero.",
+          "cue": "🔋 not a tank",
+          "fact": {
+            "claim": "Hagger et al. 2016 Registered Replication Report (23 labs, N = 2,141): ego-depletion effect d = 0.04, 95% CI -0.07 to 0.15.",
+            "src": "hagger2016"
+          },
+          "beats": [
+            "Willpower isn't a tank that empties by 8 pm.",
+            "A 23-lab replication found an effect so small its range included zero."
+          ],
+          "mark": "Willpower isn't a tank"
+        },
+        {
+          "text": "'Disciplined' people resist less, not more. Across six studies, they leaned on habits for snacks, exercise and sleep. Set it up once; let it run.",
+          "cue": "🔁 habits win",
+          "fact": {
+            "claim": "Galla & Duckworth 2015 (6 studies, N = 2,274): people with better self-control reported less effortful inhibition; beneficial habits for healthy snacking, exercise and consistent sleep mediated the link.",
+            "src": "galla2015"
+          },
+          "beats": [
+            "'Disciplined' people resist less, not more.",
+            "Across six studies, they leaned on habits for snacks, exercise and sleep.",
+            "Set it up once; let it run."
+          ],
+          "mark": "Set it up once; let it run."
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Most of these are randomised trials or pooled trials. The steps finding is observational: steps and long life travel together, which isn't proof one causes the other.",
+          "cue": "🔗 travel together",
+          "fact": {
+            "claim": "Paluch et al. 2022 pooled participant-level data from 15 prospective cohorts; the findings are associations between step counts and all-cause mortality.",
+            "src": "paluch2022"
+          },
+          "beats": [
+            "Most of these are randomised trials or pooled trials.",
+            "The steps finding is observational: steps and long life travel together, which isn't proof one causes the other."
+          ],
+          "mark": "isn't proof one causes the other"
+        },
+        {
+          "text": "Small trials can miss real effects. With only 20 women in the cardio study, 'no difference' means none found, not none possible.",
+          "cue": "🔍 none found",
+          "fact": {
+            "claim": "Schoenfeld et al. 2014 randomised 20 women (10 per group) for 4 weeks.",
+            "src": "schoenfeld2014"
+          },
+          "beats": [
+            "Small trials can miss real effects.",
+            "With only 20 women in the cardio study, 'no difference' means none found, not none possible."
+          ],
+          "mark": "none found, not none possible"
+        },
+        {
+          "text": "When a famous effect fails pre-registered tests across dozens of labs, as willpower depletion did again in 36 labs, it stops being taught here as fact.",
+          "cue": "🧹 retired",
+          "fact": {
+            "claim": "Vohs et al. 2021 preregistered multisite test (36 labs, N = 3,531): confirmatory analyses found a nonsignificant ego-depletion effect (d = 0.06); Bayesian analysis favoured the null.",
+            "src": "vohs2021"
+          },
+          "beats": [
+            "When a famous effect fails pre-registered tests across dozens of labs,",
+            "as willpower depletion did again in 36 labs,",
+            "it stops being taught here as fact."
+          ],
+          "mark": "stops being taught here as fact"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Myth or lab-tested?",
+    "items": [
+      {
+        "claim": "Willpower runs out by evening, so plan around an empty tank.",
+        "verdict": false,
+        "why": "Two big multi-lab tests found almost no depletion effect. Habits are the better plan.",
+        "src": "hagger2016"
+      },
+      {
+        "claim": "Adding breakfast helps weight loss.",
+        "verdict": false,
+        "why": "Across 13 trials it didn't; the trials were short and low quality.",
+        "src": "sievert2019"
+      },
+      {
+        "claim": "A Sunday lie-in undoes a week of short nights.",
+        "verdict": false,
+        "why": "Insulin sensitivity still fell once short sleep resumed.",
+        "src": "depner2019"
+      },
+      {
+        "claim": "You need 10,000 steps a day to get any benefit.",
+        "verdict": false,
+        "why": "Benefits appeared well below that; in adults 60+ they levelled off around 6,000 to 8,000.",
+        "src": "paluch2022"
+      },
+      {
+        "claim": "The same food, eaten later, can leave you hungrier.",
+        "verdict": true,
+        "why": "In a tightly controlled crossover trial, late eating raised hunger.",
+        "src": "vujovic2022"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your lab-surprises card",
+    "checklist": [
+      "Set up habits once (a shopping list, a fixed walk) instead of relying on willpower",
+      "Eat breakfast if it suits you, skip it if it doesn't",
+      "Move the bigger meal earlier when life allows",
+      "Walk more than you do now; 10,000 isn't the entry ticket",
+      "Protect weekday sleep instead of banking on Sunday",
+      "Eat protein in portions you enjoy; a big serving isn't wasted"
+    ],
+    "prompt": "Be my myth-busting older sister who checks the actual studies.\nGround rules: whole foods only, no supplements, no calorie counting, no weight targets, Indian home kitchen friendly, and tell me when something needs a doctor.\nI'll list some 'everyone knows' health beliefs from my family and friends (breakfast, willpower, steps, fasted cardio, protein limits, weekend sleep).\nFor each, tell me what well-run studies found, how sure we are (trial, pooled trials or observational), and one practical takeaway for an Indian home kitchen.\nAsk me three questions first, then go through my list."
+  },
+  "careLine": "If you have diabetes, heart disease, or take medicines that affect blood sugar or blood pressure, ask your doctor before changing meal timing, exercising fasted or starting a new activity plan. Poor sleep that lasts despite good habits deserves a doctor's visit.",
+  "related": ["how-we-know", "youre-not-the-average", "protein-spread-or-total", "the-late-dinner-clock"],
+  "refs": {
+    "sievert2019": {
+      "title": "Effect of breakfast on weight and energy intake: systematic review and meta-analysis of randomised controlled trials",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30700403/"
+    },
+    "vujovic2022": {
+      "title": "Late isocaloric eating increases hunger, decreases energy expenditure, and modifies metabolic pathways in adults with overweight and obesity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36198293/"
+    },
+    "trommelen2023": {
+      "title": "The anabolic response to protein ingestion during recovery from exercise has no upper limit in magnitude and duration in vivo in humans",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38118410/"
+    },
+    "pontzer2016": {
+      "title": "Constrained Total Energy Expenditure and Metabolic Adaptation to Physical Activity in Adult Humans",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26832439/"
+    },
+    "schoenfeld2014": {
+      "title": "Body composition changes associated with fasted versus non-fasted aerobic exercise",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25429252/"
+    },
+    "paluch2022": {
+      "title": "Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35247352/"
+    },
+    "dorling2018": {
+      "title": "Acute and Chronic Effects of Exercise on Appetite, Energy Intake, and Appetite-Related Hormones: The Modulating Effect of Adiposity, Sex, and Habitual Physical Activity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30131457/"
+    },
+    "depner2019": {
+      "title": "Ad libitum Weekend Recovery Sleep Fails to Prevent Metabolic Dysregulation during a Repeating Pattern of Insufficient Sleep and Weekend Recovery Sleep",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30827911/"
+    },
+    "hagger2016": {
+      "title": "A Multilab Preregistered Replication of the Ego-Depletion Effect",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27474142/"
+    },
+    "galla2015": {
+      "title": "More than resisting temptation: Beneficial habits mediate the relationship between self-control and positive life outcomes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25643222/"
+    },
+    "vohs2021": {
+      "title": "A Multisite Preregistered Paradigmatic Test of the Ego-Depletion Effect",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34520296/"
+    }
+  }
+}

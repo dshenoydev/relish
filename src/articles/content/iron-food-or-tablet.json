@@ -1,0 +1,347 @@
+{
+  "slug": "iron-food-or-tablet",
+  "title": "Low iron: food, tablet, both",
+  "dek": "Spinach or a tablet? The only head-to-head trial says tablets are faster, food keeps going, and the cause matters most.",
+  "skim": [
+    "Find the cause of low iron first; it's a symptom, not a diagnosis.",
+    "For real anaemia, tablets lead; food iron is slow but keeps climbing.",
+    "Chai between meals, lemon on the chana; no self-dosing tablets."
+  ],
+  "hand": {
+    "word": "लोहा",
+    "latin": "loha",
+    "gloss": "iron"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The week a report says 'low ferritin'",
+  "personas": ["P-F2"],
+  "intents": [
+    "low ferritin what to eat",
+    "iron deficiency food or tablets",
+    "can diet fix anemia",
+    "vegetarian iron deficiency",
+    "spinach for iron does it work",
+    "iron tablets or food",
+    "always tired low iron",
+    "khoon ki kami kya khaye",
+    "hemoglobin kam hai",
+    "best way to absorb iron",
+    "tea and iron absorption",
+    "should i take iron every day",
+    "why is my iron low",
+    "ferritin 9",
+    "iron rich indian food"
+  ],
+  "tags": ["iron", "anaemia", "vegetarian", "drugs-vs-diet", "evidence"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-gaps",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "The head-to-head",
+      "steps": [
+        {
+          "text": "Tired for months, and the report says ferritin is low. Spinach or a tablet? The rule: find the cause first. For real anaemia, tablets usually lead.",
+          "cue": "😴 tired again",
+          "beats": [
+            "Tired for months, and the report says ferritin is low.",
+            "Spinach or a tablet?",
+            "The rule: find the cause first. For real anaemia, tablets usually lead."
+          ],
+          "mark": "find the cause first"
+        },
+        {
+          "text": "In a 12-week trial, iron tablets lifted ferritin, your iron savings account, from 9 to 25. A high-iron diet lifted it from 9 to 11.",
+          "cue": "🏦 savings account",
+          "fact": {
+            "claim": "Patterson 2001 (RCT, 44 iron-deficient women, 12 weeks): mean serum ferritin rose from 9.0 to 24.8 µg/L with 105 mg/day iron and from 8.9 to 11.0 µg/L on a high-iron diet.",
+            "src": "patterson2001"
+          },
+          "beats": [
+            "In a 12-week trial, iron tablets lifted ferritin, your iron savings account, from 9 to 25.",
+            "A high-iron diet lifted it from 9 to 11."
+          ],
+          "mark": "your iron savings account"
+        },
+        {
+          "text": "Six months later, the diet group was still climbing, to 15. Slow, but heading the right way.",
+          "cue": "🐢 still climbing",
+          "fact": {
+            "claim": "In Patterson 2001, the diet group continued to improve during the 6-month follow-up, to a mean ferritin of 15.2 µg/L; the tablet group stayed stable at 24.2.",
+            "src": "patterson2001"
+          },
+          "beats": [
+            "Six months later, the diet group was still climbing, to 15.",
+            "Slow, but heading the right way."
+          ],
+          "mark": "still climbing"
+        },
+        {
+          "text": "Haemoglobin, the protein that actually carries oxygen, rose significantly only with tablets.",
+          "cue": "🩸 haemoglobin",
+          "fact": {
+            "claim": "In Patterson 2001, mean haemoglobin tended to improve in both groups, but the change was significant only in the supplement group.",
+            "src": "patterson2001"
+          },
+          "beats": [
+            "Haemoglobin, the protein that actually carries oxygen,",
+            "rose significantly only with tablets."
+          ],
+          "mark": "only with tablets"
+        },
+        {
+          "text": "Tiredness eased about equally in both groups. So feeling better isn't proof your iron is fixed. The repeat blood test is.",
+          "cue": "🧪 retest",
+          "fact": {
+            "claim": "Patterson 2001 (fatigue paper): both the supplement and diet groups showed similar improvements in fatigue, vitality and mental health scores, while ferritin rose more with supplements.",
+            "src": "pattersonFatigue"
+          },
+          "beats": [
+            "Tiredness eased about equally in both groups.",
+            "So feeling better isn't proof your iron is fixed.",
+            "The repeat blood test is."
+          ],
+          "mark": "The repeat blood test is."
+        }
+      ]
+    },
+    {
+      "title": "Why food iron is slow",
+      "steps": [
+        {
+          "text": "We absorb only 14–18% of the iron in mixed diets, and 5–12% from vegetarian ones, when our stores are empty.",
+          "cue": "🥬 5–12%",
+          "fact": {
+            "claim": "Hurrell and Egli 2010: iron bioavailability is estimated at 14–18% for mixed diets and 5–12% for vegetarian diets in subjects with no iron stores.",
+            "src": "hurrell2010"
+          },
+          "beats": [
+            "We absorb only 14–18% of the iron in mixed diets,",
+            "and 5–12% from vegetarian ones, when our stores are empty."
+          ],
+          "mark": "5–12% from vegetarian ones"
+        },
+        {
+          "text": "Tea polyphenols, phytate and calcium slow it. Vitamin C and meat speed it. So: chai between meals, lemon on the chana.",
+          "cue": "🍋 lemon on chana",
+          "fact": {
+            "claim": "Hurrell and Egli 2010: phytate, polyphenols and calcium inhibit iron absorption; ascorbic acid and muscle tissue enhance it, though effects are more modest across a varied multi-meal diet.",
+            "src": "hurrell2010"
+          },
+          "beats": [
+            "Tea polyphenols, phytate and calcium slow it.",
+            "Vitamin C and meat speed it.",
+            "So: chai between meals, lemon on the chana."
+          ],
+          "mark": "chai between meals, lemon on the chana"
+        },
+        {
+          "text": "Surprise: your body's own iron status sways absorption more than the plate does. Your gut is a gatekeeper, not an open door.",
+          "cue": "🚧 gatekeeper",
+          "fact": {
+            "claim": "Hurrell and Egli 2010: iron status of the individual generally has a greater effect on iron bioavailability than diet composition.",
+            "src": "hurrell2010"
+          },
+          "beats": [
+            "Surprise: your body's own iron status sways absorption more than the plate does.",
+            "Your gut is a gatekeeper, not an open door."
+          ],
+          "mark": "a gatekeeper, not an open door"
+        },
+        {
+          "text": "The gatekeeper is a hormone, hepcidin. Daily tablets raised it; alternate-day doses absorbed better, 21.8% versus 16.3%. Dosing is your clinician's call.",
+          "cue": "📅 every other day?",
+          "fact": {
+            "claim": "Stoffel 2017 (isotope RCTs, iron-depleted women): consecutive-day dosing raised serum hepcidin; cumulative fractional absorption was 21.8% on alternate days vs 16.3% on consecutive days.",
+            "src": "stoffel2017"
+          },
+          "beats": [
+            "The gatekeeper is a hormone, hepcidin.",
+            "Daily tablets raised it; alternate-day doses absorbed better, 21.8% versus 16.3%.",
+            "Dosing is your clinician's call."
+          ],
+          "mark": "The gatekeeper is a hormone, hepcidin."
+        }
+      ]
+    },
+    {
+      "title": "Find the cause",
+      "steps": [
+        {
+          "text": "Low iron is a symptom, not a diagnosis. Doctors look for the reason, like an ulcer or heavy periods, and may test poo for hidden blood.",
+          "cue": "🔎 the reason",
+          "fact": {
+            "claim": "NHS: iron deficiency anaemia is often caused by blood loss or pregnancy; the GP treats once the reason is found (for example an ulcer or heavy periods) and may use a faecal immunochemical test to look for blood in poo.",
+            "src": "nhsIda"
+          },
+          "beats": [
+            "Low iron is a symptom, not a diagnosis.",
+            "Doctors look for the reason, like an ulcer or heavy periods, and may test poo for hidden blood."
+          ],
+          "mark": "a symptom, not a diagnosis"
+        },
+        {
+          "text": "Who needs tablets regardless: low red cells, pregnancy, heavy periods, or no clear cause. The NHS says a course often runs about six months.",
+          "cue": "💊 who needs them",
+          "fact": {
+            "claim": "NHS: if the blood test shows a low red blood cell count, iron tablets are recommended, usually for about 6 months; iron deficiency anaemia is often due to blood loss or pregnancy.",
+            "src": "nhsIda"
+          },
+          "beats": [
+            "Who needs tablets regardless: low red cells, pregnancy, heavy periods, or no clear cause.",
+            "The NHS says a course often runs about six months."
+          ],
+          "mark": "Who needs tablets regardless"
+        },
+        {
+          "text": "Relish's atlas has cases on coeliac disease, hookworm and H. pylori. Ask your doctor which ones apply to you. Spinach won't evict a worm.",
+          "cue": "🪱 the atlas",
+          "beats": [
+            "Relish's atlas has cases on coeliac disease, hookworm and H. pylori.",
+            "Ask your doctor which ones apply to you.",
+            "Spinach won't evict a worm."
+          ],
+          "mark": "Spinach won't evict a worm."
+        },
+        {
+          "text": "Iron tablets only on a clinician's advice, never on ours. Keep them away from children: the NHS warns an overdose in a young child can be fatal.",
+          "cue": "🔐 out of reach",
+          "fact": {
+            "claim": "NHS: keep iron supplement tablets out of the reach of children; an overdose of iron in a young child can be fatal.",
+            "src": "nhsIda"
+          },
+          "beats": [
+            "Iron tablets only on a clinician's advice, never on ours.",
+            "Keep them away from children: the NHS warns an overdose in a young child can be fatal."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "The food-versus-tablet trial was randomised but small: 44 Australian women on meat-inclusive diets. It's the only head-to-head we found.",
+          "cue": "🔬 44 women",
+          "fact": {
+            "claim": "Patterson 2001 randomised 44 iron-deficient Australian women of childbearing age to iron supplementation or a high-iron diet.",
+            "src": "patterson2001"
+          },
+          "beats": [
+            "The food-versus-tablet trial was randomised but small: 44 Australian women on meat-inclusive diets.",
+            "It's the only head-to-head we found."
+          ],
+          "mark": "randomised but small"
+        },
+        {
+          "text": "Absorption numbers come from isotope studies: iron tagged like a tracked parcel, then traced into red blood cells two weeks later.",
+          "cue": "📦 tracked parcel",
+          "fact": {
+            "claim": "Stoffel 2017 measured iron absorption using stable-isotope-labelled ferrous sulfate, assessed by isotopic label abundance in erythrocytes 14 days after administration.",
+            "src": "stoffel2017"
+          },
+          "beats": [
+            "Absorption numbers come from isotope studies:",
+            "iron tagged like a tracked parcel, then traced into red blood cells two weeks later."
+          ],
+          "mark": "like a tracked parcel"
+        },
+        {
+          "text": "Hypothesis: a vegetarian Indian high-iron diet works slower than that Australian one. A trial in vegetarian South Asian women would test it.",
+          "cue": "💭 hypothesis",
+          "beats": [
+            "Hypothesis: a vegetarian Indian high-iron diet works slower than that Australian one.",
+            "A trial in vegetarian South Asian women would test it."
+          ],
+          "mark": "would test it"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Iron check",
+    "items": [
+      {
+        "q": "In the head-to-head trial, what did the high-iron diet do over 12 weeks?",
+        "options": ["Matched the tablets", "Raised ferritin a little, then kept climbing", "Lowered ferritin"],
+        "answer": 1,
+        "why": "Ferritin went from 9 to 11 on diet (25 on tablets), and the diet group reached 15 six months later.",
+        "src": "patterson2001"
+      },
+      {
+        "q": "What's the smarter chai habit for iron?",
+        "options": ["Chai with every meal", "Chai between meals", "Chai only with spinach"],
+        "answer": 1,
+        "why": "Tea polyphenols inhibit iron absorption; vitamin C helps it.",
+        "src": "hurrell2010"
+      },
+      {
+        "q": "Your tiredness lifted on a new diet. Is your iron fixed?",
+        "options": ["Yes, feeling better proves it", "Not necessarily; retest", "Only if you also drink juice"],
+        "answer": 1,
+        "why": "Fatigue improved similarly in both groups even though ferritin rose much more on tablets.",
+        "src": "pattersonFatigue"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your iron card",
+    "checklist": [
+      "Ask your doctor what is causing the low iron before changing anything",
+      "If tablets are prescribed, take them exactly as directed; dosing is their call",
+      "Add vitamin C to iron meals: lemon on chana, amla, guava or tomato on the side",
+      "Move chai and coffee to between meals",
+      "Eat dal, rajma, chana and greens most days; eggs, fish or meat if you eat them",
+      "Book a repeat blood test; feeling better isn't the same as being refilled",
+      "Keep any iron tablets locked away from children"
+    ],
+    "shop": ["Kala chana", "Rajma", "Masoor dal", "Spinach", "Eggs", "Lemons", "Guavas", "Amla", "Tomatoes", "Chicken or fish (if you eat it)"],
+    "calendar": [
+      {
+        "title": "Chai break between meals",
+        "time": "16:00",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 30,
+        "note": "Tea slows iron absorption; keep it away from lunch and dinner."
+      },
+      {
+        "title": "Book repeat iron test",
+        "time": "09:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "Ask your doctor when to recheck ferritin and haemoglobin."
+      }
+    ],
+    "prompt": "Be my calm, practical older sister who reads the research. A blood test says my iron is low, and I want to know what food can do and when tablets are needed.\nGround rules: whole foods only, no supplements unless a clinician prescribes them, no calorie counting, Indian home kitchen friendly (I may be vegetarian), and never tell me to start, stop or change a medicine on my own.\nExplain in plain words what the diet-versus-tablet trial found and why food iron is slow.\nHelp me plan a week of iron-friendly meals with a vitamin C food at each, and move my chai between meals.\nGive me questions to ask my doctor about the cause, and tell me which symptoms need a doctor soon.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Low iron needs a cause found, not just a diet change: see your doctor. Go sooner if you're pregnant, have very heavy periods, black or bloody stools, or breathlessness and a racing heart. Iron tablets only on a clinician's advice, kept out of children's reach.",
+  "related": ["tired-runner-check-iron", "food-and-mood-careful", "bones-drug-or-dairy", "how-we-know"],
+  "refs": {
+    "patterson2001": {
+      "title": "Dietary treatment of iron deficiency in women of childbearing age",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11684534/"
+    },
+    "pattersonFatigue": {
+      "title": "Dietary and supplement treatment of iron deficiency results in improvements in general health and fatigue in Australian women of childbearing age",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11506061/"
+    },
+    "hurrell2010": {
+      "title": "Iron bioavailability and dietary reference values",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20200263/"
+    },
+    "stoffel2017": {
+      "title": "Iron absorption from oral iron supplements given on consecutive versus alternate days and as single morning doses versus twice-daily split dosing in iron-depleted women: two open-label, randomised controlled trials",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29032957/"
+    },
+    "nhsIda": {
+      "title": "Iron deficiency anaemia (NHS)",
+      "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+    }
+  }
+}

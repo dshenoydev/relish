@@ -1,0 +1,309 @@
+{
+  "slug": "bones-drug-or-dairy",
+  "title": "Broken once? Food isn't enough",
+  "dek": "After a break from a small fall, milk alone won't cut it. Three receipts: the pill, the calcium, the barbell.",
+  "skim": [
+    "After a break from a small fall, ask about bone medicine.",
+    "Food calcium has no trial showing it prevents fractures; keep dahi anyway.",
+    "Supervised heavy lifting built spine density; start with a coach or physio."
+  ],
+  "hand": {
+    "word": "हड्डी",
+    "latin": "haddi",
+    "gloss": "bone"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "After a fracture, or a DXA report that says osteoporosis",
+  "personas": ["P-G16"],
+  "intents": [
+    "osteoporosis diet or medicine",
+    "do i need alendronate",
+    "can calcium replace bone medicine",
+    "milk for bones after fracture",
+    "broke my wrist small fall",
+    "osteoporosis natural treatment",
+    "bisphosphonate scared side effects",
+    "heavy lifting for osteoporosis",
+    "can weights help bone density",
+    "haddi kamzor hai kya khaye",
+    "fosamax or diet",
+    "dexa scan low t score what now",
+    "is dairy good for bones",
+    "mum broke her hip calcium"
+  ],
+  "tags": ["bones", "osteoporosis", "calcium", "strength", "drugs-vs-diet", "evidence"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-coach",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The drug's receipt",
+      "steps": [
+        {
+          "text": "Black ice, one slip, a broken wrist. Mum says drink more milk. The rule: after a break from a small fall, ask your doctor about bone medicine.",
+          "cue": "🧊 one slip",
+          "beats": [
+            "Black ice, one slip, a broken wrist.",
+            "Mum says drink more milk.",
+            "The rule: after a break from a small fall, ask your doctor about bone medicine."
+          ],
+          "mark": "ask your doctor about bone medicine"
+        },
+        {
+          "text": "In women who already had a spine fracture, alendronate cut new ones from 15% to 8% over three years. Roughly half.",
+          "cue": "💊 roughly half",
+          "fact": {
+            "claim": "FIT (RCT, 2,027 women with low bone mass and an existing vertebral fracture, 36 months): new morphometric vertebral fractures 8.0% on alendronate vs 15.0% on placebo (RR 0.53).",
+            "src": "fit1996"
+          },
+          "beats": [
+            "In women who already had a spine fracture, alendronate cut new ones from 15% to 8% over three years.",
+            "Roughly half."
+          ],
+          "mark": "Roughly half."
+        },
+        {
+          "text": "Hip fractures were lower too, about half the risk. Stomach side effects were no more common than on placebo.",
+          "cue": "🦴 hips too",
+          "fact": {
+            "claim": "In FIT, the relative hazard for hip fracture was 0.49 with alendronate, and adverse experiences, including upper-gastrointestinal disorders, did not differ significantly from placebo.",
+            "src": "fit1996"
+          },
+          "beats": [
+            "Hip fractures were lower too, about half the risk.",
+            "Stomach side effects were no more common than on placebo."
+          ],
+          "mark": "Hip fractures were lower too"
+        },
+        {
+          "text": "How it works: bone is always being demolished and rebuilt. Alendronate jams an enzyme the demolition crew needs, farnesyl diphosphate synthase. Less demolition, more bone kept.",
+          "cue": "🏗️ demolition crew",
+          "fact": {
+            "claim": "ChEMBL curates alendronate sodium as a farnesyl diphosphate synthase inhibitor.",
+            "src": "chemblBone"
+          },
+          "beats": [
+            "How it works: bone is always being demolished and rebuilt.",
+            "Alendronate jams an enzyme the demolition crew needs, farnesyl diphosphate synthase.",
+            "Less demolition, more bone kept."
+          ],
+          "mark": "jams an enzyme the demolition crew needs"
+        }
+      ]
+    },
+    {
+      "title": "Calcium's receipt",
+      "steps": [
+        {
+          "text": "Here's the surprise. A big BMJ review found only two trials of food calcium and fractures, with 262 people between them.",
+          "cue": "😮 only two",
+          "fact": {
+            "claim": "Bolland 2015 systematic review: only two eligible randomised trials of dietary calcium sources and fracture (n=262).",
+            "src": "bolland2015"
+          },
+          "beats": [
+            "Here's the surprise.",
+            "A big BMJ review found only two trials of food calcium and fractures, with 262 people between them."
+          ],
+          "mark": "only two trials"
+        },
+        {
+          "text": "Across 44 cohort studies, most found no link between dietary calcium, milk or dairy and fractures.",
+          "cue": "🥛 no link",
+          "fact": {
+            "claim": "Bolland 2015: 50 reports from 44 cohort studies; most reported no association between dietary calcium, milk (25/28) or dairy (11/13) intake and fracture.",
+            "src": "bolland2015"
+          },
+          "beats": [
+            "Across 44 cohort studies,",
+            "most found no link between dietary calcium, milk or dairy and fractures."
+          ],
+          "mark": "most found no link"
+        },
+        {
+          "text": "That doesn't make dahi useless. It means 'more milk instead of medicine' has no trial behind it. Keep the curd. Keep the pill.",
+          "cue": "🥣 keep both",
+          "beats": [
+            "That doesn't make dahi useless.",
+            "It means 'more milk instead of medicine' has no trial behind it.",
+            "Keep the curd. Keep the pill."
+          ],
+          "mark": "Keep the curd. Keep the pill."
+        },
+        {
+          "text": "Calcium pills? The same review called the evidence weak and inconsistent, with no effect in the most careful trials. Your doctor's call, not ours.",
+          "cue": "🤔 pills?",
+          "fact": {
+            "claim": "Bolland 2015: evidence that calcium supplements prevent fractures is weak and inconsistent; in the trials at lowest risk of bias (n=44,505) there was no effect at any site.",
+            "src": "bolland2015"
+          },
+          "beats": [
+            "Calcium pills?",
+            "The same review called the evidence weak and inconsistent, with no effect in the most careful trials.",
+            "Your doctor's call, not ours."
+          ],
+          "mark": "weak and inconsistent"
+        }
+      ]
+    },
+    {
+      "title": "The barbell's receipt",
+      "steps": [
+        {
+          "text": "Bones answer to load. In the LIFTMOR trial, women with low bone mass did supervised heavy lifts, 30 minutes twice a week, for eight months.",
+          "cue": "🏋️ twice a week",
+          "fact": {
+            "claim": "LIFTMOR (RCT, 101 postmenopausal women with low bone mass): 8 months of twice-weekly, 30-minute supervised high-intensity resistance and impact training (5 sets of 5 at over 85% of 1RM) vs low-intensity home exercise.",
+            "src": "liftmor2018"
+          },
+          "beats": [
+            "Bones answer to load.",
+            "In the LIFTMOR trial, women with low bone mass did supervised heavy lifts, 30 minutes twice a week, for eight months."
+          ],
+          "mark": "Bones answer to load."
+        },
+        {
+          "text": "Spine density rose 2.9%, against a 1.2% drop on gentle home exercise. One minor back spasm was the only reported problem.",
+          "cue": "📈 +2.9%",
+          "fact": {
+            "claim": "LIFTMOR: lumbar spine BMD +2.9% with training vs -1.2% with home exercise; femoral neck +0.3% vs -1.9%; one adverse event (minor lower back spasm).",
+            "src": "liftmor2018"
+          },
+          "beats": [
+            "Spine density rose 2.9%, against a 1.2% drop on gentle home exercise.",
+            "One minor back spasm was the only reported problem."
+          ],
+          "mark": "Spine density rose"
+        },
+        {
+          "text": "Who it bends for: these were otherwise healthy women, very closely supervised. Start with a physio or qualified coach, never alone with a heavy bar.",
+          "cue": "🧑‍🏫 supervised",
+          "fact": {
+            "claim": "LIFTMOR authors report the training was efficacious with no serious adverse events under highly supervised conditions in otherwise healthy postmenopausal women with low to very low bone mass.",
+            "src": "liftmor2018"
+          },
+          "beats": [
+            "Who it bends for: these were otherwise healthy women, very closely supervised.",
+            "Start with a physio or qualified coach, never alone with a heavy bar."
+          ],
+          "mark": "very closely supervised"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "FIT counted fractures, the thing you actually care about. LIFTMOR measured bone density, a stand-in. Lifting has no fracture data yet.",
+          "cue": "🎯 the real outcome",
+          "fact": {
+            "claim": "LIFTMOR's outcomes were bone mineral density, cortical thickness, height and functional performance, not fractures; FIT's primary endpoint was new vertebral fractures.",
+            "src": "liftmor2018"
+          },
+          "beats": [
+            "FIT counted fractures, the thing you actually care about.",
+            "LIFTMOR measured bone density, a stand-in.",
+            "Lifting has no fracture data yet."
+          ],
+          "mark": "a stand-in"
+        },
+        {
+          "text": "The calcium verdict leans on cohorts: people watched, not assigned. Cohorts can miss a real effect, which is why the missing trials matter.",
+          "cue": "👀 watched",
+          "fact": {
+            "claim": "Bolland 2015 found two small dietary-calcium RCTs and otherwise relied on cohort studies; it concluded there is no clinical trial evidence that increasing dietary calcium prevents fractures.",
+            "src": "bolland2015"
+          },
+          "beats": [
+            "The calcium verdict leans on cohorts: people watched, not assigned.",
+            "Cohorts can miss a real effect, which is why the missing trials matter."
+          ],
+          "mark": "people watched, not assigned"
+        },
+        {
+          "text": "Verdict: of these three, only the medicine has trials showing it prevents the next break. Food and lifting are partners. Never stop a medicine yourself.",
+          "cue": "⚖️ verdict",
+          "beats": [
+            "Verdict: of these three, only the medicine has trials showing it prevents the next break.",
+            "Food and lifting are partners.",
+            "Never stop a medicine yourself."
+          ],
+          "mark": "Food and lifting are partners."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Bone receipts check",
+    "items": [
+      {
+        "q": "In women who already had a spine fracture, what did alendronate do?",
+        "options": ["Nothing measurable", "Cut new spine fractures roughly in half", "Only raised bone density"],
+        "answer": 1,
+        "why": "New vertebral fractures fell from 15.0% to 8.0% over three years.",
+        "src": "fit1996"
+      },
+      {
+        "q": "How many trials tested food calcium against fractures in the BMJ review?",
+        "options": ["Dozens", "Two small ones", "None at all"],
+        "answer": 1,
+        "why": "Only two eligible trials with 262 people; most cohort studies found no link.",
+        "src": "bolland2015"
+      },
+      {
+        "q": "What did supervised heavy lifting change in LIFTMOR?",
+        "options": ["Spine bone density went up", "Fractures halved", "Nothing, and injuries rose"],
+        "answer": 0,
+        "why": "Spine density rose 2.9% versus a 1.2% fall; fractures weren't measured.",
+        "src": "liftmor2018"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your bone card",
+    "checklist": [
+      "Had a break from a small fall? Ask your doctor about a DXA scan and bone medicine",
+      "Take any prescribed bone medicine exactly as directed; changes go through your doctor",
+      "Keep dahi, paneer, ragi and greens on the menu for overall eating, not as a swap",
+      "Ask your doctor or physio whether supervised strength training suits you",
+      "Find a coach or physio before lifting heavy; never start alone",
+      "Make the house fall-proof: lights on stairs, grips in the bathroom, boots for ice"
+    ],
+    "shop": ["Dahi", "Paneer", "Milk", "Ragi flour", "Chaulai (amaranth) leaves", "Eggs", "Chana", "Tofu"],
+    "calendar": [
+      {
+        "title": "Strength session (supervised)",
+        "time": "18:00",
+        "minutes": 30,
+        "repeat": "weekly",
+        "count": 16,
+        "note": "LIFTMOR trained twice a week; add a second slot once your coach agrees."
+      }
+    ],
+    "prompt": "Be my calm, practical older sister who reads the research. I (or my parent) have low bone density or broke a bone in a small fall, and I want to know what food, exercise and medicine each do.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, never suggest stopping or changing a medicine, and any heavy lifting only with a qualified coach or physio.\nExplain in plain words what the alendronate, calcium and LIFTMOR studies found and what each could not show.\nHelp me write questions for the doctor and plan a week of meals with dahi, ragi, paneer and greens.\nTell me which symptoms or situations need a doctor soon.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "After any break from a small fall, ask your doctor about a bone density (DXA) scan and whether bone medicine is right for you. Never stop alendronate or any medicine on your own, and start heavy lifting only with a physio or qualified coach.",
+  "related": ["menopause-bones", "lifting-at-forty-five", "iron-food-or-tablet", "how-we-know"],
+  "refs": {
+    "fit1996": {
+      "title": "Randomised trial of effect of alendronate on risk of fracture in women with existing vertebral fractures",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8950879/"
+    },
+    "chemblBone": {
+      "title": "ChEMBL mechanism record: alendronate sodium (CHEMBL675)",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json?molecule_chembl_id=CHEMBL675"
+    },
+    "bolland2015": {
+      "title": "Calcium intake and risk of fracture: systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26420387/"
+    },
+    "liftmor2018": {
+      "title": "High-Intensity Resistance and Impact Training Improves Bone Mineral Density and Physical Function in Postmenopausal Women With Osteopenia and Osteoporosis: The LIFTMOR Randomized Controlled Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28975661/"
+    }
+  }
+}

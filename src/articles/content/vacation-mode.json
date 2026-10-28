@@ -1,0 +1,308 @@
+{
+  "slug": "vacation-mode",
+  "title": "Out of office, still fed",
+  "dek": "Cape, Maine, Florida or a cruise: five rules, no earning your food, back home feeling like yourself.",
+  "skim": [
+    "Skip the pre-trip crash diet; holiday food is just food, not a reward.",
+    "Protein at breakfast, water before thirst, walk after big meals, protect sleep, drink less.",
+    "Home again: no punishment week, just the next normal dinner."
+  ],
+  "hand": {
+    "word": "छुट्टी",
+    "latin": "chhutti",
+    "gloss": "holiday"
+  },
+  "kind": "vacation",
+  "season": "summer",
+  "months": [
+    6,
+    7,
+    8,
+    12
+  ],
+  "when": "Any trip; summer and December holidays especially",
+  "personas": [
+    "P-F3",
+    "P-G13",
+    "P-W4"
+  ],
+  "intents": [
+    "how to eat on vacation",
+    "cruise buffet tips",
+    "do i need to diet before vacation",
+    "earn my food on holiday",
+    "vacation without tracking",
+    "hotel breakfast protein",
+    "how much alcohol is ok on vacation",
+    "staying hydrated at the beach",
+    "cape cod weekend food",
+    "back from vacation reset",
+    "eating well on a road trip",
+    "not sleeping on holiday hungry"
+  ],
+  "tags": [
+    "vacation",
+    "travel",
+    "no-tracking",
+    "alcohol",
+    "sleep"
+  ],
+  "sensitive": false,
+  "motif": "sun",
+  "art": "a-vacation",
+  "minutes": 2,
+  "sections": [
+    {
+      "title": "Before you go: no 'earning' it",
+      "steps": [
+        {
+          "text": "Skip the crash diet before the trip. Dieters told a diet was coming next week ate more in a taste test. The 'last supper' effect is real-ish.",
+          "cue": "🚫 no pre-diet",
+          "fact": {
+            "claim": "Restrained eaters told they would diet the next week ate more in a taste test.",
+            "src": "urbszat"
+          },
+          "beats": [
+            "Skip the crash diet before the trip.",
+            "Dieters told a diet was coming next week ate more in a taste test.",
+            "The 'last supper' effect is real-ish."
+          ],
+          "mark": "Skip the crash diet"
+        },
+        {
+          "text": "Food on holiday isn't a reward you earn with a run or pay off with a skipped lunch. It's just food, in a nicer place. Hell yes.",
+          "cue": "🏖️ just food",
+          "beats": [
+            "Food on holiday isn't a reward you earn with a run or pay off with a skipped lunch.",
+            "It's just food, in a nicer place.",
+            "Hell yes."
+          ],
+          "mark": "just food, in a nicer place"
+        },
+        {
+          "text": "No apps, no logging, no streaks. Five rules, on one card. That's the whole system.",
+          "cue": "📇 one card",
+          "beats": [
+            "No apps, no logging, no streaks.",
+            "Five rules, on one card.",
+            "That's the whole system."
+          ],
+          "mark": "Five rules, on one card."
+        }
+      ]
+    },
+    {
+      "title": "The five rules",
+      "steps": [
+        {
+          "text": "One: protein at breakfast. Eggs, yogurt, the omelette station. Spreading protein across meals made more muscle protein than piling it into dinner.",
+          "cue": "🍳 eggs first",
+          "fact": {
+            "claim": "Adults eating about 30 g protein at each of three meals made 25% more muscle protein over 24 hours than with a dinner-heavy split.",
+            "src": "mamerow"
+          },
+          "beats": [
+            "One: protein at breakfast.",
+            "Eggs, yogurt, the omelette station.",
+            "Spreading protein across meals made more muscle protein than piling it into dinner."
+          ],
+          "mark": "protein at breakfast"
+        },
+        {
+          "text": "Two: water before you're thirsty. Mild dehydration left women with worse mood, concentration and headaches. Beach, boat, sun: refill every time you pass a tap.",
+          "cue": "💧 refill",
+          "fact": {
+            "claim": "At about 1.4% body-mass loss from dehydration, women had worse mood, concentration and headache, though most cognitive tasks were unaffected.",
+            "src": "armstrong"
+          },
+          "beats": [
+            "Two: water before you're thirsty.",
+            "Mild dehydration left women with worse mood, concentration and headaches.",
+            "Beach, boat, sun: refill every time you pass a tap."
+          ],
+          "mark": "water before you're thirsty"
+        },
+        {
+          "text": "Three: walk after the big meals. Ten minutes after each meal beat one long daily walk for after-meal blood sugar in type 2 diabetes.",
+          "cue": "🚶 10 min walk",
+          "fact": {
+            "claim": "In type 2 diabetes, a 10-minute walk after each meal lowered after-meal blood sugar more than one daily walk.",
+            "src": "reynolds"
+          },
+          "beats": [
+            "Three: walk after the big meals.",
+            "Ten minutes after each meal beat one long daily walk for after-meal blood sugar in type 2 diabetes."
+          ],
+          "mark": "walk after the big meals"
+        },
+        {
+          "text": "Four: protect sleep. Two short nights left young men about a quarter hungrier. Late nights are fine. Three in a row, your appetite notices.",
+          "cue": "😴 sleep",
+          "fact": {
+            "claim": "After two nights of short sleep, hunger rose about a quarter, with ghrelin up and leptin down, in 12 young men.",
+            "src": "spiegel"
+          },
+          "beats": [
+            "Four: protect sleep.",
+            "Two short nights left young men about a quarter hungrier.",
+            "Late nights are fine. Three in a row, your appetite notices."
+          ],
+          "mark": "protect sleep"
+        },
+        {
+          "text": "Five: alcohol, plainly. CDC calls one drink or less a day moderate for women, two or less for men, and says less is better than more.",
+          "cue": "🍹 fewer is fine",
+          "fact": {
+            "claim": "Moderate drinking is two drinks or less in a day for men and one drink or less for women; drinking less is better for health than drinking more.",
+            "src": "cdcAlcohol"
+          },
+          "beats": [
+            "Five: alcohol, plainly.",
+            "CDC calls one drink or less a day moderate for women, two or less for men,",
+            "and says less is better than more."
+          ],
+          "mark": "less is better than more"
+        }
+      ]
+    },
+    {
+      "title": "Flying, cruising, coming home",
+      "steps": [
+        {
+          "text": "Flying across time zones? Stay hydrated and skip excess alcohol. CDC says dehydration can make jet lag feel worse.",
+          "cue": "✈️ water on board",
+          "fact": {
+            "claim": "Stay hydrated because volume depletion can worsen physical symptoms of jet lag; avoid excess alcohol.",
+            "src": "cdcJetLag"
+          },
+          "beats": [
+            "Flying across time zones?",
+            "Stay hydrated and skip excess alcohol.",
+            "CDC says dehydration can make jet lag feel worse."
+          ],
+          "mark": "Stay hydrated and skip excess alcohol."
+        },
+        {
+          "text": "Buffet or cruise: one lap to look, then one plate. Half vegetables or fruit, a protein, then whatever looks best. Seconds are allowed. Planning is the trick.",
+          "cue": "🛳️ look first",
+          "beats": [
+            "Buffet or cruise: one lap to look, then one plate.",
+            "Half vegetables or fruit, a protein, then whatever looks best.",
+            "Seconds are allowed. Planning is the trick."
+          ],
+          "mark": "one lap to look, then one plate"
+        },
+        {
+          "text": "Home again: no punishment week. Next normal dal, rice and sabzi dinner, a walk, an early night. You're back.",
+          "cue": "🏠 normal dinner",
+          "beats": [
+            "Home again: no punishment week.",
+            "Next normal dal, rice and sabzi dinner, a walk, an early night.",
+            "You're back."
+          ],
+          "mark": "no punishment week"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Vacation myths",
+    "items": [
+      {
+        "claim": "Diet hard before the trip so you can relax there.",
+        "verdict": false,
+        "why": "Anticipating a diet made restrained eaters eat more, not less.",
+        "src": "urbszat"
+      },
+      {
+        "claim": "Protein at breakfast is worth the omelette queue.",
+        "verdict": true,
+        "why": "Spreading protein across three meals beat a dinner-heavy split for muscle protein.",
+        "src": "mamerow"
+      },
+      {
+        "claim": "A short walk after dinner does something.",
+        "verdict": true,
+        "why": "Ten minutes after meals lowered after-meal blood sugar in type 2 diabetes.",
+        "src": "reynolds"
+      },
+      {
+        "claim": "Drinks don't count because you're on holiday.",
+        "verdict": false,
+        "why": "CDC's guidance doesn't take holidays off: less is better for health than more.",
+        "src": "cdcAlcohol"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your out-of-office card",
+    "checklist": [
+      "Pack a refillable water bottle and use it every time you pass a tap.",
+      "Get protein at breakfast: eggs, yogurt, paneer, beans, leftovers.",
+      "Walk ten minutes after the biggest meal of the day.",
+      "Aim for two good nights' sleep in every three.",
+      "Decide your drinks for the night before the first one.",
+      "Pack nuts and fruit for the drive or the flight.",
+      "First night home: a normal dinner and an early night."
+    ],
+    "shop": [
+      "Roasted chana",
+      "Almonds",
+      "Peanuts",
+      "Apples",
+      "Bananas",
+      "Clementines",
+      "Greek yogurt cups",
+      "Hard-boiled eggs"
+    ],
+    "calendar": [
+      {
+        "title": "Post-dinner walk",
+        "time": "20:00",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 7,
+        "note": "Ten minutes, any pace. Beach counts."
+      }
+    ],
+    "prompt": "Be my food coach for a short trip (a beach weekend, a road trip, a cruise or a work trip).\nGround rules: whole foods only, no supplements, no calorie counting, no tracking, no 'earning' or 'burning off' food.\nI eat South Asian food at home and want to enjoy local food on the trip without feeling awful.\nUse five simple rules: protein at breakfast, water, a short walk after big meals, sleep, and alcohol in plain terms.\nHelp me with buffets, restaurants, snacks for travel days and the first meal back home.\nTell me when something needs a doctor, for example diabetes medicine and time zones.\nAsk me three questions first, then give me a plan for this trip."
+  },
+  "careLine": "Crossing time zones with diabetes medicine or insulin? Ask your doctor how to time doses before you fly. If holidays set off a cycle of bingeing and restricting, the ANAD helpline is 1-888-375-7767.",
+  "related": [
+    "visiting-family-in-india",
+    "road-warrior",
+    "cookout-season",
+    "new-year-not-new-you"
+  ],
+  "refs": {
+    "urbszat": {
+      "title": "Eat, drink, and be merry, for tomorrow we diet: effects of anticipated deprivation on food intake in restrained and unrestrained eaters",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12003461/"
+    },
+    "mamerow": {
+      "title": "Dietary protein distribution positively influences 24-h muscle protein synthesis in healthy adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24477298/"
+    },
+    "armstrong": {
+      "title": "Mild dehydration affects mood in healthy young women",
+      "url": "https://doi.org/10.3945/jn.111.142000"
+    },
+    "reynolds": {
+      "title": "Advice to walk after meals is more effective for lowering postprandial glycaemia in type 2 diabetes mellitus than advice that does not specify timing: a randomised crossover study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27747394/"
+    },
+    "spiegel": {
+      "title": "Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15583226/"
+    },
+    "cdcAlcohol": {
+      "title": "About Moderate Alcohol Use (CDC)",
+      "url": "https://www.cdc.gov/alcohol/about-alcohol-use/moderate-alcohol-use.html"
+    },
+    "cdcJetLag": {
+      "title": "Jet Lag Disorder (CDC Yellow Book)",
+      "url": "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html"
+    }
+  }
+}

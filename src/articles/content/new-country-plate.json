@@ -1,0 +1,377 @@
+{
+  "slug": "new-country-plate",
+  "title": "New country, home plate",
+  "dek": "Keep the dal and atta, skip the soda drift, find the pantry, and leave your roommate's vitamin stash alone.",
+  "skim": [
+    "Keep dal with rice or roti, and water or chaas as your drink.",
+    "Use the campus food pantry; ask the international office about benefits and visas.",
+    "Skip the roommate's vitamins; ask campus health about vitamin D or B12."
+  ],
+  "hand": {
+    "word": "परदेस",
+    "latin": "pardes",
+    "gloss": "a faraway land"
+  },
+  "kind": "start",
+  "season": "fall",
+  "months": [
+    1,
+    8,
+    9
+  ],
+  "when": "Arrival months: Aug–Sept and January intake",
+  "personas": [
+    "P-S06",
+    "P-S07",
+    "P-L2"
+  ],
+  "intents": [
+    "international student groceries",
+    "indian student in usa food",
+    "f1 student cheap food",
+    "where to buy atta in usa",
+    "missing ghar ka khana",
+    "mummy ke haath ka khana",
+    "gained weight after coming to us",
+    "freshman 15 indian",
+    "dining hall food making me sick",
+    "food pantry for students",
+    "can international students use food pantry",
+    "is food pantry only for poor",
+    "roommate gave me supplements",
+    "do i need vitamins in usa",
+    "new to usa indian food",
+    "bread instead of roti",
+    "eating more junk since moving",
+    "pardes mein khana",
+    "kids want american food only",
+    "first year in us food"
+  ],
+  "tags": [
+    "newcomers",
+    "students",
+    "immigrants",
+    "pantry",
+    "budget",
+    "home-food"
+  ],
+  "sensitive": false,
+  "motif": "leaves",
+  "art": "a-new-country",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Why the plate drifts",
+      "steps": [
+        {
+          "text": "You landed at Logan with two suitcases, one of them mostly masala. Three weeks later it's dining-hall pizza and a Coke. Happens to almost everyone.",
+          "cue": "🛬 week three",
+          "beats": [
+            "You landed at Logan with two suitcases, one of them mostly masala.",
+            "Three weeks later it's dining-hall pizza and a Coke.",
+            "Happens to almost everyone."
+          ],
+          "mark": "Happens to almost everyone."
+        },
+        {
+          "text": "International students in focus groups described bigger portions, late-night eating, skipped breakfasts and soda as the default drink. Not weakness. Just the new food around you.",
+          "cue": "🥤 the drift",
+          "fact": {
+            "claim": "In focus groups with 44 international students at three US universities, students described larger portions, late-night eating, skipped breakfast and soda as a main drink.",
+            "src": "alakaam2020"
+          },
+          "beats": [
+            "International students in focus groups described bigger portions, late-night eating, skipped breakfasts and soda as the default drink.",
+            "Not weakness.",
+            "Just the new food around you."
+          ],
+          "mark": "Not weakness."
+        },
+        {
+          "text": "Home food got harder too: fewer international markets, no car, and okra that's 'not fresh here'. Most said they gained weight in the first stretch.",
+          "cue": "🫛 where's the bhindi",
+          "fact": {
+            "claim": "Students reported trouble finding fresh produce and traditional foods, limited transport and few international markets; a majority reported gaining weight.",
+            "src": "alakaam2020"
+          },
+          "beats": [
+            "Home food got harder too: fewer international markets, no car, and okra that's 'not fresh here'.",
+            "Most said they gained weight in the first stretch."
+          ],
+          "mark": "Home food got harder too"
+        },
+        {
+          "text": "For South Asian families who move west, the common slide is whole grains and pulses swapped for refined carbs, more meat and dairy, and less fibre.",
+          "cue": "🍞 roti → bread",
+          "fact": {
+            "claim": "A review of South Asians in Europe found a switch from whole grains and pulses to more refined carbohydrates with low fibre, plus more meat and dairy after migration.",
+            "src": "holmboe2012"
+          },
+          "beats": [
+            "For South Asian families who move west,",
+            "the common slide is whole grains and pulses swapped for refined carbs, more meat and dairy, and less fibre."
+          ],
+          "mark": "pulses swapped for refined carbs"
+        },
+        {
+          "text": "But 'just eat like back home' isn't the full fix. In US South Asians, stronger traditional ties went with more fried snacks, sweets and high-fat dairy.",
+          "cue": "🪔 not all nostalgia",
+          "fact": {
+            "claim": "In the MASALA study, stronger traditional cultural beliefs and practices were associated with more of a fried snacks, sweets and high-fat dairy pattern.",
+            "src": "gadgil2020"
+          },
+          "beats": [
+            "But 'just eat like back home' isn't the full fix.",
+            "In US South Asians, stronger traditional ties went with more fried snacks, sweets and high-fat dairy."
+          ],
+          "mark": "isn't the full fix"
+        }
+      ]
+    },
+    {
+      "title": "Keep the good bits of home",
+      "steps": [
+        {
+          "text": "Keep dal with rice or roti on the rotation. Together they cover all the essential amino acids. Protein, sorted, at student prices.",
+          "cue": "🫘 dal + roti",
+          "fact": {
+            "claim": "ICMR-NIN: cereals eaten with pulses together provide all the essential amino acids.",
+            "src": "icmrDgi"
+          },
+          "beats": [
+            "Keep dal with rice or roti on the rotation.",
+            "Together they cover all the essential amino acids.",
+            "Protein, sorted, at student prices."
+          ],
+          "mark": "Keep dal with rice or roti"
+        },
+        {
+          "text": "Find your atta: an Indian store, the international aisle, or one big bag split with flatmates on a group run. Keep a frozen-veg bag for sabzi nights.",
+          "cue": "🛒 atta run",
+          "beats": [
+            "Find your atta: an Indian store, the international aisle, or one big bag split with flatmates on a group run.",
+            "Keep a frozen-veg bag for sabzi nights."
+          ],
+          "mark": "Find your atta"
+        },
+        {
+          "text": "Keep the mithai and namkeen for festivals and care packages from home, not the daily desk drawer. Bring the dal and sabzi along every day.",
+          "cue": "🍬 festival food",
+          "beats": [
+            "Keep the mithai and namkeen for festivals and care packages from home, not the daily desk drawer.",
+            "Bring the dal and sabzi along every day."
+          ],
+          "mark": "for festivals and care packages"
+        },
+        {
+          "text": "Water or chaas as the everyday drink, soda as the occasional one. Carry a bottle to class and refill it.",
+          "cue": "💧 bottle in bag",
+          "beats": [
+            "Water or chaas as the everyday drink, soda as the occasional one.",
+            "Carry a bottle to class and refill it."
+          ],
+          "mark": "Water or chaas as the everyday drink"
+        },
+        {
+          "text": "Vegetarian? Ask campus health about a B12 check at some point. Among vegetarian graduates in Pune, about half ran low.",
+          "cue": "🥛 B12 check",
+          "fact": {
+            "claim": "Among 119 healthy vegetarian graduates in Pune, about half were vitamin B12-deficient by the authors' definition.",
+            "src": "naik2018"
+          },
+          "beats": [
+            "Vegetarian? Ask campus health about a B12 check at some point.",
+            "Among vegetarian graduates in Pune, about half ran low."
+          ],
+          "mark": "Ask campus health about a B12 check"
+        }
+      ]
+    },
+    {
+      "title": "Money, pantries, and that vitamin stash",
+      "steps": [
+        {
+          "text": "Food money tight? You're not alone. In one US university survey, 26.8% of international students were food insecure.",
+          "cue": "🧺 big company",
+          "fact": {
+            "claim": "In a survey of 853 students at a US university, 26.8% of international students were food insecure.",
+            "src": "glick2025"
+          },
+          "beats": [
+            "Food money tight? You're not alone.",
+            "In one US university survey, 26.8% of international students were food insecure."
+          ],
+          "mark": "You're not alone."
+        },
+        {
+          "text": "The campus food pantry is for students, not 'other people'. International students in that same study used the on-campus pantry more than other groups did.",
+          "cue": "🏫 campus pantry",
+          "fact": {
+            "claim": "International students used more nutrition assistance programs, including the on-campus food pantry, than other student groups.",
+            "src": "glick2025"
+          },
+          "beats": [
+            "The campus food pantry is for students, not 'other people'.",
+            "International students in that same study used the on-campus pantry more than other groups did."
+          ],
+          "mark": "The campus food pantry is for students"
+        },
+        {
+          "text": "Questions about food benefits and your visa? Ask your international student office or financial aid office. Not a group chat, not us.",
+          "cue": "🛂 ask the office",
+          "beats": [
+            "Questions about food benefits and your visa?",
+            "Ask your international student office or financial aid office.",
+            "Not a group chat, not us."
+          ],
+          "mark": "Ask your international student office"
+        },
+        {
+          "text": "Your roommate's vitamin pile? Most students in one study started pills on friends' advice, no prescription. Skip the stash; ask campus health what you actually need.",
+          "cue": "💊 skip the stash",
+          "fact": {
+            "claim": "Most international students in the focus groups began taking supplements in the US without a prescription, often on friends' or family's advice; vitamin D was most often suggested.",
+            "src": "alakaam2020"
+          },
+          "beats": [
+            "Your roommate's vitamin pile?",
+            "Most students in one study started pills on friends' advice, no prescription.",
+            "Skip the stash; ask campus health what you actually need."
+          ],
+          "mark": "Skip the stash"
+        },
+        {
+          "text": "A real reason to ask campus health about a blood test: South Asians living in the West often run low on vitamin D, especially through the dark months.",
+          "cue": "🩸 test, don't guess",
+          "fact": {
+            "claim": "Vitamin D deficiency is common in western-dwelling South Asians, with severe deficiency in 27–60% depending on season.",
+            "src": "darling2020"
+          },
+          "beats": [
+            "A real reason to ask campus health about a blood test:",
+            "South Asians living in the West often run low on vitamin D, especially through the dark months."
+          ],
+          "mark": "often run low on vitamin D"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "New-country myth check",
+    "items": [
+      {
+        "claim": "The campus food pantry is only for really poor students.",
+        "verdict": false,
+        "why": "It's for any student who needs it. International students in one study used it more than other groups.",
+        "src": "glick2025"
+      },
+      {
+        "claim": "Going back to exactly how we ate at home fixes everything.",
+        "verdict": "kind of",
+        "why": "Keep the dal and whole grains; in US South Asians, strong tradition also came with more fried snacks and sweets.",
+        "src": "gadgil2020"
+      },
+      {
+        "claim": "Everyone needs to start vitamins the week they arrive.",
+        "verdict": false,
+        "why": "Lots of students start pills on friends' advice. A blood test and your doctor should decide, not the hostel group chat.",
+        "src": "alakaam2020"
+      },
+      {
+        "claim": "Swapping roti for white bread is a small change.",
+        "verdict": false,
+        "why": "Moving from whole grains and pulses to refined carbs is the main slide that drops fibre after migration.",
+        "src": "holmboe2012"
+      },
+      {
+        "claim": "Dal with rice or roti is a full protein.",
+        "verdict": true,
+        "why": "Cereals and pulses together provide all the essential amino acids.",
+        "src": "icmrDgi"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your new-country card",
+    "checklist": [
+      "Find the nearest Indian store or international aisle and buy one bag of atta",
+      "Save your campus food pantry's address and hours in your phone",
+      "Cook one pot of dal this week and freeze half",
+      "Make water or chaas your default drink; carry a refillable bottle",
+      "Keep sweets and namkeen for festivals, not the daily drawer",
+      "Book a campus health visit and ask whether you need a vitamin D or B12 test",
+      "Ask the international student office about food help before you need it"
+    ],
+    "shop": [
+      "Whole-wheat atta",
+      "Toor dal",
+      "Masoor dal",
+      "Rice",
+      "Frozen spinach",
+      "Frozen mixed vegetables",
+      "Canned chickpeas",
+      "Onions",
+      "Tomatoes",
+      "Plain curd",
+      "Eggs",
+      "Bananas"
+    ],
+    "calendar": [
+      {
+        "title": "Sunday dal and atta run",
+        "time": "11:00",
+        "minutes": 90,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "One shop, one pot of dal, freeze half."
+      },
+      {
+        "title": "Ask campus health about vitamin D and B12",
+        "time": "10:00",
+        "minutes": 15,
+        "repeat": "once",
+        "count": 1,
+        "note": "Book before your first New England winter."
+      }
+    ],
+    "prompt": "You are my food coach for my first year in a new country. Be warm, practical and a little funny.\nRules: whole foods only, no supplements, no calorie counting or targets, and never comment on my body.\nI'm a South Asian student or newcomer in the US with a small kitchen, a tight budget and limited time.\nHelp me keep home staples (dal, atta, rice, sabzi, curd) on my plate and cut down on soda and late-night snacks.\nUse ingredients I can find at a regular supermarket or an Indian store, and suggest frozen and canned options.\nRemind me about campus food pantries and to ask campus health, not friends, about vitamins or tests.\nTell me when something needs a doctor or campus health instead of a meal plan.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Skipping meals because money is short? Your campus food pantry or 211 can help today; ask the international student office about food benefits and your visa. Unusual tiredness, tingling, or low mood that won't lift means a visit to campus health.",
+  "related": [
+    "move-in-day",
+    "budget-desi-week",
+    "finals-season",
+    "vegetarian-and-jain-gaps"
+  ],
+  "refs": {
+    "alakaam2020": {
+      "title": "Eating habits and dietary acculturation effects among international college students in the United States",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327396"
+    },
+    "holmboe2012": {
+      "title": "Changes in dietary habits after migration and consequences for health: a focus on South Asians in Europe",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492807"
+    },
+    "gadgil2020": {
+      "title": "Acculturation is Associated with Dietary Patterns in South Asians in America",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7968473"
+    },
+    "glick2025": {
+      "title": "Food Insecurity Predictors Differ for White, Multicultural, and International College Students",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11767435/"
+    },
+    "icmrDgi": {
+      "title": "Dietary Guidelines for Indians 2024",
+      "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+    },
+    "darling2020": {
+      "title": "Vitamin D deficiency in western dwelling South Asian populations: an unrecognised epidemic",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32046797/"
+    },
+    "naik2018": {
+      "title": "Identification of vitamin B12 deficiency in vegetarian Indians",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29446340/"
+    }
+  }
+}

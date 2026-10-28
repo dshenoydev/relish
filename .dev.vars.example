@@ -19,6 +19,14 @@ DAILY_SALT=change-me                      # salts the stored IP hash
 CONSENT_TEXT_VERSION=v1-2026-09
 POSTAL_ADDRESS=Relish Media LLC, <street>, <city>, MA <zip>   # CAN-SPAM footer
 
+# ---- Ask Relish chat (functions/api/chat.js) ----
+GROQ_API_KEY=gsk_xxx                      # console.groq.com -> API keys. Prod: wrangler pages secret put GROQ_API_KEY --project-name relish-nutrient-atlas
+GROQ_MODEL=openai/gpt-oss-120b        # optional override; must be a model your key lists at /openai/v1/models
+
+# ---- Instacart shopping-list pages (functions/api/instacart.js, optional) ----
+INSTACART_API_KEY=keys.xxx                # Instacart Developer Dashboard -> API Keys
+INSTACART_ENV=development                 # "production" -> connect.instacart.com; otherwise connect.dev.instacart.tools
+
 # ---- Newsletter send script guards (scripts/newsletter/send.mjs) ----
 DRY_RUN=true                              # default; flip to false only for a real send
 MAX_RECIPIENTS=500                        # hard cap per send

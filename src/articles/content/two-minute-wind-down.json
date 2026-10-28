@@ -1,0 +1,334 @@
+{
+  "slug": "two-minute-wind-down",
+  "title": "The two-minute wind-down",
+  "dek": "Two routines: a two-minute one for tired nights, a longer one when you have time. Plus what to skip late.",
+  "skim": [
+    "Short: brush, floss, mouthwash, phone across the room, lights out.",
+    "Long: tomorrow's to-do list, calming music, a paper book under a lamp.",
+    "Skip late chai, nightcaps, big late meals and hard late workouts."
+  ],
+  "hand": {
+    "word": "धीरे",
+    "latin": "dheere",
+    "gloss": "slowly"
+  },
+  "kind": "sleep",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Tonight, at whatever hour bedtime turns out to be",
+  "personas": ["P-Z6", "P-Z2"],
+  "intents": [
+    "bedtime routine",
+    "night routine",
+    "wind down before bed",
+    "how to wind down",
+    "can't switch off at night",
+    "racing thoughts at night",
+    "mind won't shut up at night",
+    "to do list before bed",
+    "journaling before bed",
+    "music to sleep",
+    "does reading before bed help",
+    "phone in bed",
+    "stop scrolling before bed",
+    "quick bedtime routine",
+    "college sleep routine",
+    "raat ko neend nahi aati",
+    "what not to eat before bed"
+  ],
+  "tags": ["sleep", "routine", "wind-down", "caffeine", "alcohol"],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "a-night-shift",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The two-minute version",
+      "steps": [
+        {
+          "text": "It's 12:40, class is at 9, and the reel queue is bottomless. You don't need a spa ritual. You need two minutes.",
+          "cue": "📱 12:40 am",
+          "beats": [
+            "It's 12:40, class is at 9, and the reel queue is bottomless.",
+            "You don't need a spa ritual.",
+            "You need two minutes."
+          ],
+          "mark": "You need two minutes."
+        },
+        {
+          "text": "Brush, floss, mouthwash. That's not sleep science, it's a cue: the same three moves every night, like the cooker whistle telling you dinner's done.",
+          "cue": "🪥 the cue",
+          "beats": [
+            "Brush, floss, mouthwash.",
+            "That's not sleep science, it's a cue:",
+            "the same three moves every night, like the cooker whistle telling you dinner's done."
+          ],
+          "mark": "it's a cue"
+        },
+        {
+          "text": "Phone on the charger across the room. The CDC suggests devices off at least 30 minutes before bed; across the room is the two-minute version.",
+          "cue": "🔌 across the room",
+          "fact": {
+            "claim": "CDC: turn off electronic devices at least 30 minutes before bedtime.",
+            "src": "cdcSleep"
+          },
+          "beats": [
+            "Phone on the charger across the room.",
+            "The CDC suggests devices off at least 30 minutes before bed;",
+            "across the room is the two-minute version."
+          ],
+          "mark": "Phone on the charger across the room."
+        },
+        {
+          "text": "Lights out, room dark and quiet. The NHS suggests curtains, blinds, an eye mask or earplugs if you need them.",
+          "cue": "🌑 lights out",
+          "fact": {
+            "claim": "NHS insomnia advice: make sure your bedroom is dark and quiet, using curtains, blinds, an eye mask or earplugs if needed.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Lights out, room dark and quiet.",
+            "The NHS suggests curtains, blinds, an eye mask or earplugs if you need them."
+          ],
+          "mark": "Lights out, room dark and quiet."
+        },
+        {
+          "text": "Same alarm tomorrow, even after a late night. The CDC's first tip is going to bed and getting up at the same time every day.",
+          "cue": "⏰ same alarm",
+          "fact": {
+            "claim": "CDC: go to bed and get up at the same time every day.",
+            "src": "cdcSleep"
+          },
+          "beats": [
+            "Same alarm tomorrow, even after a late night.",
+            "The CDC's first tip is going to bed and getting up at the same time every day."
+          ],
+          "mark": "Same alarm tomorrow"
+        }
+      ]
+    },
+    {
+      "title": "The long version, 20 to 40 minutes",
+      "steps": [
+        {
+          "text": "Got more time? The NHS says unwind for at least an hour before bed, with a bath or a book. Swap the ceiling light for a lamp.",
+          "cue": "🛁 an hour",
+          "fact": {
+            "claim": "NHS insomnia advice: relax at least 1 hour before bed, for example take a bath or read a book.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Got more time?",
+            "The NHS says unwind for at least an hour before bed, with a bath or a book.",
+            "Swap the ceiling light for a lamp."
+          ],
+          "mark": "unwind for at least an hour"
+        },
+        {
+          "text": "Open a notebook and journal forward: five minutes on tomorrow's to-do list, as specific as you can. 'Email the prof. Buy dahi. Call Nani.'",
+          "cue": "📝 5-min list",
+          "beats": [
+            "Open a notebook and journal forward:",
+            "five minutes on tomorrow's to-do list, as specific as you can.",
+            "'Email the prof. Buy dahi. Call Nani.'"
+          ],
+          "mark": "journal forward"
+        },
+        {
+          "text": "Why forward? In a sleep-lab study of 57 young adults, to-do writers fell asleep faster than people listing what they'd already done. More specific lists, faster sleep.",
+          "cue": "🔬 57 sleepers",
+          "fact": {
+            "claim": "Scullin et al. 2018 (57 adults aged 18-30, overnight polysomnography): writing a to-do list for 5 minutes led to falling asleep significantly faster than writing about completed activities; more specific to-do lists were linked to faster sleep onset.",
+            "src": "scullin2018"
+          },
+          "beats": [
+            "Why forward?",
+            "In a sleep-lab study of 57 young adults, to-do writers fell asleep faster than people listing what they'd already done.",
+            "More specific lists, faster sleep."
+          ],
+          "mark": "to-do writers fell asleep faster"
+        },
+        {
+          "text": "Put on music you find calming. A Cochrane review of 13 trials found music probably improves how well people with insomnia feel they slept.",
+          "cue": "🎶 calm music",
+          "fact": {
+            "claim": "Jespersen et al. 2022 Cochrane review (13 trials, 1,007 adults with insomnia): music probably improves self-rated sleep quality (moderate certainty); evidence for falling asleep faster is low certainty; no adverse events reported.",
+            "src": "jespersen2022"
+          },
+          "beats": [
+            "Put on music you find calming.",
+            "A Cochrane review of 13 trials found music probably improves how well people with insomnia feel they slept."
+          ],
+          "mark": "music you find calming"
+        },
+        {
+          "text": "Then a paper book under a warm lamp. That's a tip: we found no trial testing it, though the NHS names a book as one way to unwind.",
+          "cue": "📖 a paper book",
+          "fact": {
+            "claim": "NHS insomnia advice gives reading a book as an example of how to relax at least 1 hour before bed. No trial of reading before bed was found by our research team.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Then a paper book under a warm lamp.",
+            "That's a tip: we found no trial testing it, though the NHS names a book as one way to unwind."
+          ],
+          "mark": "a paper book under a warm lamp"
+        }
+      ]
+    },
+    {
+      "title": "What to skip late",
+      "steps": [
+        {
+          "text": "Chai and coffee: stop at least six hours before bed. In a lab study, caffeine six hours out still cut sleep by more than an hour.",
+          "cue": "☕ 6 h cut-off",
+          "fact": {
+            "claim": "Drake et al. 2013 (12 healthy sleepers): 400 mg caffeine taken 6 hours before bed still reduced objectively measured total sleep by more than 1 hour; the NHS also advises no tea or coffee within 6 hours of bed.",
+            "src": "drake2013"
+          },
+          "beats": [
+            "Chai and coffee: stop at least six hours before bed.",
+            "In a lab study, caffeine six hours out still cut sleep by more than an hour."
+          ],
+          "mark": "stop at least six hours before bed"
+        },
+        {
+          "text": "A nightcap gets you to sleep faster, then breaks up the second half of the night and delays dream sleep. Bad trade.",
+          "cue": "🍷 bad trade",
+          "fact": {
+            "claim": "Ebrahim et al. 2013 review: alcohol shortens time to fall asleep at all doses but disrupts sleep in the second half of the night and delays the first REM period.",
+            "src": "ebrahim2013"
+          },
+          "beats": [
+            "A nightcap gets you to sleep faster,",
+            "then breaks up the second half of the night and delays dream sleep.",
+            "Bad trade."
+          ],
+          "mark": "Bad trade."
+        },
+        {
+          "text": "No big meal right before bed; the NHS and CDC both say so. Working nights? 'Night shift, fed right' has the timing.",
+          "cue": "🍛 not too late",
+          "fact": {
+            "claim": "NHS: do not eat a large meal late at night. CDC: avoid large meals and alcohol before bedtime.",
+            "src": "cdcSleep"
+          },
+          "beats": [
+            "No big meal right before bed; the NHS and CDC both say so.",
+            "Working nights? 'Night shift, fed right' has the timing."
+          ],
+          "mark": "No big meal right before bed"
+        },
+        {
+          "text": "Hard workouts go earlier: the NHS says no exercise within 4 hours of bed. Move the lift to morning or lunch.",
+          "cue": "🏋️ earlier",
+          "fact": {
+            "claim": "NHS insomnia advice: do not exercise at least 4 hours before bed; exercise regularly during the day.",
+            "src": "nhsInsomnia"
+          },
+          "beats": [
+            "Hard workouts go earlier:",
+            "the NHS says no exercise within 4 hours of bed.",
+            "Move the lift to morning or lunch."
+          ],
+          "mark": "Hard workouts go earlier"
+        },
+        {
+          "text": "Seen magnesium gummies all over your feed? Not part of this routine. Take it only if your clinician prescribes it; 'Magnesium for sleep, honestly' explains why.",
+          "cue": "🚫 no gummies",
+          "beats": [
+            "Seen magnesium gummies all over your feed? Not part of this routine.",
+            "Take it only if your clinician prescribes it; 'Magnesium for sleep, honestly' explains why."
+          ],
+          "mark": "only if your clinician prescribes it"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Wind-down check",
+    "items": [
+      {
+        "q": "Which bedtime writing helped people fall asleep faster in the lab?",
+        "options": ["A list of what I did today", "Tomorrow's to-do list", "No writing at all"],
+        "answer": 1,
+        "why": "To-do writers fell asleep faster than people listing completed tasks, and more specific lists did better.",
+        "src": "scullin2018"
+      },
+      {
+        "q": "What does a nightcap do to sleep?",
+        "options": ["Deeper sleep all night", "Faster to sleep, rougher second half", "Nothing at all"],
+        "answer": 1,
+        "why": "Alcohol shortens time to sleep but disrupts the second half of the night and delays REM.",
+        "src": "ebrahim2013"
+      },
+      {
+        "q": "How long before bed does the CDC suggest switching devices off?",
+        "options": ["At least 30 minutes", "Five minutes", "It doesn't matter"],
+        "answer": 0,
+        "why": "The CDC suggests turning electronic devices off at least 30 minutes before bedtime.",
+        "src": "cdcSleep"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your wind-down card",
+    "checklist": [
+      "Two-minute night: brush, floss, mouthwash, phone across the room, lights out",
+      "Long night: lamp on, five-minute to-do list for tomorrow",
+      "Then calming music or a paper book",
+      "Same alarm tomorrow, weekends too",
+      "Last chai or coffee at least six hours before bed",
+      "No nightcap, no big late meal, no hard workout within four hours of bed",
+      "Magnesium only if your clinician prescribes it"
+    ],
+    "calendar": [
+      {
+        "title": "Start the wind-down",
+        "time": "22:30",
+        "minutes": 30,
+        "repeat": "daily",
+        "count": 14,
+        "note": "Lamp on, phone to the charger, five-minute to-do list. Shift the time to your bedtime."
+      },
+      {
+        "title": "Last chai of the day",
+        "time": "15:00",
+        "minutes": 5,
+        "repeat": "weekdays",
+        "count": 10,
+        "note": "About six hours before an 11 pm bedtime."
+      }
+    ],
+    "prompt": "Be my calm, practical older sister. I want a bedtime wind-down I'll actually do: a two-minute version for tired nights and a 20 to 40 minute version for nights with time.\nGround rules: no supplements unless a clinician prescribes them, no sleeping pills, whole foods, no calorie counting, Indian home kitchen friendly, and tell me when my sleep problem needs a doctor.\nInclude a five-minute to-do list, calming music or a paper book, a caffeine cut-off, and what to skip late (alcohol, big meals, hard workouts).\nIf I mention snoring, gasping, leg urges, low mood or months of bad sleep, tell me to see a doctor.\nAsk me three questions first, then give me both routines for this week."
+  },
+  "careLine": "If you've slept badly for months, routines haven't helped, or it's hard to cope with daily life, see a doctor and ask about CBT-I. Loud snoring, gasping or stopping breathing in sleep needs a check for sleep apnoea. Don't drive when you feel sleepy.",
+  "related": ["cbt-i-explained", "a-bedroom-you-like", "chai-and-coffee-math", "finals-season"],
+  "refs": {
+    "cdcSleep": {
+      "title": "About Sleep (CDC)",
+      "url": "https://www.cdc.gov/sleep/about/index.html"
+    },
+    "nhsInsomnia": {
+      "title": "Insomnia (NHS)",
+      "url": "https://www.nhs.uk/conditions/insomnia/"
+    },
+    "scullin2018": {
+      "title": "The effects of bedtime writing on difficulty falling asleep: A polysomnographic study comparing to-do lists and completed activity lists",
+      "url": "https://doi.org/10.1037/xge0000374"
+    },
+    "jespersen2022": {
+      "title": "Listening to music for insomnia in adults (Cochrane review)",
+      "url": "https://doi.org/10.1002/14651858.CD010459.pub3"
+    },
+    "drake2013": {
+      "title": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed",
+      "url": "https://doi.org/10.5664/jcsm.3170"
+    },
+    "ebrahim2013": {
+      "title": "Alcohol and sleep I: effects on normal sleep",
+      "url": "https://doi.org/10.1111/acer.12006"
+    }
+  }
+}

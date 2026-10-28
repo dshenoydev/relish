@@ -1,0 +1,346 @@
+{
+  "slug": "your-dna-is-not-a-meal-plan",
+  "title": "Your DNA is not dinner",
+  "dek": "Two big trials tested diets matched to people's genes. Neither found the genes helped. Here's what actually personalises a plate.",
+  "skim": [
+    "Gene-matched diets added nothing in two strong trials; skip the kit.",
+    "Personalise from your real diet, family history and blood tests.",
+    "Four exceptions matter: G6PD, HFE iron, lactase, pregnancy B12."
+  ],
+  "hand": {
+    "word": "थाली",
+    "latin": "thaali",
+    "gloss": "plate"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When a DNA diet kit shows up in your feed",
+  "personas": ["P-F2", "P-G16"],
+  "intents": [
+    "dna diet test worth it",
+    "diet based on my genes",
+    "nutrigenetic test",
+    "genetic diet plan",
+    "ancestry kit diet advice",
+    "eat for your genes",
+    "does personalized nutrition work",
+    "gene based diet india",
+    "should i do a dna test for weight loss",
+    "low carb or low fat for my genes",
+    "polygenic score south asian",
+    "ancestry diet",
+    "diet for indian genes",
+    "dna kit meal plan",
+    "personalised diet without dna test"
+  ],
+  "tags": ["genes", "testing", "personalisation", "trials", "evidence"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-myths",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "The two trials",
+      "steps": [
+        {
+          "text": "A kit promises a diet written for your DNA. Spit in a tube, wait, get a PDF with your name on it. Should you?",
+          "cue": "🧪 the kit",
+          "beats": [
+            "A kit promises a diet written for your DNA.",
+            "Spit in a tube, wait, get a PDF with your name on it.",
+            "Should you?"
+          ],
+          "mark": "a diet written for your DNA"
+        },
+        {
+          "text": "Food4Me tested it across seven European countries. Personalised advice beat standard advice: people ate less red meat, salt and saturated fat.",
+          "cue": "🇪🇺 seven countries",
+          "fact": {
+            "claim": "Food4Me RCT (seven European countries, 1,269 completers): personalised nutrition advice led to lower red meat, salt and saturated fat intake, higher folate and higher Healthy Eating Index scores than conventional advice.",
+            "src": "food4me2017"
+          },
+          "beats": [
+            "Food4Me tested it across seven European countries.",
+            "Personalised advice beat standard advice: people ate less red meat, salt and saturated fat."
+          ],
+          "mark": "Personalised advice beat standard advice"
+        },
+        {
+          "text": "But adding blood tests, or blood tests plus genes, did nothing extra. What worked was attention to what people actually ate.",
+          "cue": "🍽️ your real diet",
+          "fact": {
+            "claim": "Food4Me: there was no evidence that including phenotypic, or phenotypic plus genotypic, information enhanced the effectiveness of personalised advice based on individual baseline diet.",
+            "src": "food4me2017"
+          },
+          "beats": [
+            "But adding blood tests, or blood tests plus genes, did nothing extra.",
+            "What worked was attention to what people actually ate."
+          ],
+          "mark": "attention to what people actually ate"
+        },
+        {
+          "text": "DIETFITS put 609 adults on healthy low-fat or low-carb diets for a year. Their gene pattern didn't predict who did better on which.",
+          "cue": "⚖️ 609 adults",
+          "fact": {
+            "claim": "DIETFITS RCT (609 adults, 12 months): no significant diet-genotype pattern interaction (P = .20); neither genotype pattern nor insulin secretion helped identify which diet was better for whom.",
+            "src": "dietfits2018"
+          },
+          "beats": [
+            "DIETFITS put 609 adults on healthy low-fat or low-carb diets for a year.",
+            "Their gene pattern didn't predict who did better on which."
+          ],
+          "mark": "didn't predict who did better"
+        }
+      ]
+    },
+    {
+      "title": "The honest counter-evidence",
+      "steps": [
+        {
+          "text": "Gene results can nudge behaviour. In a trial of 138 young adults, those told they had a 'risk' ACE variant cut their salt after a year.",
+          "cue": "🧂 a nudge",
+          "fact": {
+            "claim": "Nielsen and El-Sohemy 2014 RCT (n = 138): at 12 months, participants with the risk version of ACE advised to limit sodium reduced intake significantly versus control; no change at 3 months.",
+            "src": "nielsen2014"
+          },
+          "beats": [
+            "Gene results can nudge behaviour.",
+            "In a trial of 138 young adults, those told they had a 'risk' ACE variant cut their salt after a year."
+          ],
+          "mark": "Gene results can nudge behaviour."
+        },
+        {
+          "text": "In another trial of 140 people, a gene-guided lifestyle programme cut fat intake more than the standard one did.",
+          "cue": "🥗 another nudge",
+          "fact": {
+            "claim": "NOW RCT (n = 140): only the nutrigenomics-guided group significantly reduced total fat intake over 12 months (36.0% to 30.2% of energy).",
+            "src": "now2020"
+          },
+          "beats": [
+            "In another trial of 140 people,",
+            "a gene-guided lifestyle programme cut fat intake more than the standard one did."
+          ],
+          "mark": "cut fat intake"
+        },
+        {
+          "text": "Both were small, relied on self-reported eating and tracked single nutrients. A review of 26 such studies rated their risk of bias only 'fair'.",
+          "cue": "🔍 small print",
+          "fact": {
+            "claim": "Horne et al. 2018 systematic review: 26 studies included; overall risk of bias rated 'fair', consideration of behaviour-change theory 'poor'.",
+            "src": "horne2018"
+          },
+          "beats": [
+            "Both were small, relied on self-reported eating and tracked single nutrients.",
+            "A review of 26 such studies rated their risk of bias only 'fair'."
+          ],
+          "mark": "only 'fair'"
+        },
+        {
+          "text": "So genes may motivate. They don't prescribe. A reminder to eat less salt works without a cheek swab.",
+          "cue": "💬 motivate, not prescribe",
+          "beats": [
+            "So genes may motivate.",
+            "They don't prescribe.",
+            "A reminder to eat less salt works without a cheek swab."
+          ],
+          "mark": "They don't prescribe."
+        }
+      ]
+    },
+    {
+      "title": "What actually personalises",
+      "steps": [
+        {
+          "text": "The US dietitians' academy says gene tests aren't ready for routine diet advice. Family history, blood tests and risk factors are the real tools.",
+          "cue": "🧰 the real tools",
+          "fact": {
+            "claim": "Academy of Nutrition and Dietetics (2014): nutrigenetic testing to provide dietary advice is not ready for routine practice; family history, biochemical parameters and risk factors are relevant tools for personalising diet.",
+            "src": "and2014"
+          },
+          "beats": [
+            "The US dietitians' academy says gene tests aren't ready for routine diet advice.",
+            "Family history, blood tests and risk factors are the real tools."
+          ],
+          "mark": "Family history, blood tests and risk factors"
+        },
+        {
+          "text": "Consumer DNA tests aren't closely regulated in the US, and may come with no clinician to explain the results.",
+          "cue": "⚠️ not regulated",
+          "fact": {
+            "claim": "Academy of Nutrition and Dietetics (2014): direct-to-consumer genetic testing is not closely regulated in the United States and may not be accompanied by access to health care practitioners.",
+            "src": "and2014"
+          },
+          "beats": [
+            "Consumer DNA tests aren't closely regulated in the US,",
+            "and may come with no clinician to explain the results."
+          ],
+          "mark": "aren't closely regulated"
+        },
+        {
+          "text": "Today's polygenic scores are several times more accurate in European-ancestry people. For South Asian readers, that's a weaker product.",
+          "cue": "🌏 weaker read",
+          "fact": {
+            "claim": "Martin et al. 2019 (Nature Genetics): polygenic risk scores available today are several times more accurate in individuals of European ancestry than other ancestries, a consequence of Eurocentric GWAS.",
+            "src": "martin2019"
+          },
+          "beats": [
+            "Today's polygenic scores are several times more accurate in European-ancestry people.",
+            "For South Asian readers, that's a weaker product."
+          ],
+          "mark": "several times more accurate"
+        },
+        {
+          "text": "Who it bends for: four real cases. G6PD and fava beans, HFE and iron, lactase and milk, and B12 in South Asian pregnancy.",
+          "cue": "4️⃣ four cases",
+          "beats": [
+            "Who it bends for: four real cases.",
+            "G6PD and fava beans, HFE and iron, lactase and milk, and B12 in South Asian pregnancy."
+          ],
+          "mark": "four real cases"
+        },
+        {
+          "text": "Relish doesn't sell, recommend or read DNA diet tests. Take your family history and last blood report to a doctor instead.",
+          "cue": "📋 bring this",
+          "beats": [
+            "Relish doesn't sell, recommend or read DNA diet tests.",
+            "Take your family history and last blood report to a doctor instead."
+          ],
+          "mark": "family history and last blood report"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Randomised trials are the fair test of 'match diet to genes'. Chance decides who gets gene-based advice, so the groups start out alike.",
+          "cue": "🪙 a fair test",
+          "fact": {
+            "claim": "Food4Me randomised adults to conventional advice or personalised advice based on diet, diet plus phenotype, or diet plus phenotype plus genotype (five diet-responsive variants).",
+            "src": "food4me2017"
+          },
+          "beats": [
+            "Randomised trials are the fair test of 'match diet to genes'.",
+            "Chance decides who gets gene-based advice, so the groups start out alike."
+          ],
+          "mark": "the fair test"
+        },
+        {
+          "text": "DIETFITS named its gene hypothesis before it started, so a null couldn't be explained away afterwards. That's what an honest test looks like.",
+          "cue": "📝 named first",
+          "fact": {
+            "claim": "DIETFITS pre-specified testing whether three-SNP multilocus genotype patterns or insulin secretion modified the effect of diet; neither did.",
+            "src": "dietfits2018"
+          },
+          "beats": [
+            "DIETFITS named its gene hypothesis before it started, so a null couldn't be explained away afterwards.",
+            "That's what an honest test looks like."
+          ],
+          "mark": "named its gene hypothesis before it started"
+        },
+        {
+          "text": "Ancestry isn't ethnicity, and a frequency isn't you. If 70% of South Asians carry a variant, 30% don't. No map knows your genotype.",
+          "cue": "🧬 not you",
+          "fact": {
+            "claim": "Kothapalli et al. 2016: 1000 Genomes data showed a 70% I/I FADS2 rs66698963 genotype frequency in South Asians, a population figure.",
+            "src": "kothapalli2016"
+          },
+          "beats": [
+            "Ancestry isn't ethnicity, and a frequency isn't you.",
+            "If 70% of South Asians carry a variant, 30% don't.",
+            "No map knows your genotype."
+          ],
+          "mark": "a frequency isn't you"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "DNA diet check",
+    "items": [
+      {
+        "q": "In Food4Me, what made personalised advice work?",
+        "options": [
+          "Adding genetic results",
+          "Tailoring to what people actually ate",
+          "A blood test alone"
+        ],
+        "answer": 1,
+        "why": "Diet-based personalisation worked; adding phenotype or genotype added nothing detectable.",
+        "src": "food4me2017"
+      },
+      {
+        "q": "Did DIETFITS find that genes picked the right diet?",
+        "options": [
+          "Yes, low-carb genes did better on low-carb",
+          "No: no diet-by-genotype interaction",
+          "It didn't test genes"
+        ],
+        "answer": 1,
+        "why": "The pre-specified gene pattern didn't predict who did better on which diet (P = .20).",
+        "src": "dietfits2018"
+      },
+      {
+        "q": "What do dietitians say are the real personalisation tools?",
+        "options": [
+          "Consumer DNA kits",
+          "Family history, blood tests and risk factors",
+          "Your ancestry"
+        ],
+        "answer": 1,
+        "why": "The Academy of Nutrition and Dietetics names those, and says gene tests aren't ready for routine advice.",
+        "src": "and2014"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your real-personalisation card",
+    "checklist": [
+      "Skip DNA diet kits and gene-based meal plans",
+      "Write down what you actually eat for three ordinary days",
+      "Write your family history: diabetes, heart disease, blood or iron disorders",
+      "Bring your last blood report to your next doctor visit",
+      "Know the four real gene cases: G6PD, HFE iron, lactase, pregnancy B12",
+      "Pick one change from your real diet this week, like less salt or one more dal"
+    ],
+    "prompt": "Be my calm, practical older sister who reads the science. I'm tempted by a DNA-based diet, but I'd rather personalise my eating the way the evidence supports.\nGround rules: whole foods only, no supplements, no calorie counting, no gene tests, Indian home kitchen friendly, and tell me when something needs a doctor.\nAsk about what I usually eat on ordinary days, my family's health history in general terms, and what's practical for my budget and schedule. Then suggest one or two changes that fit my real life.\nIf my family history or symptoms sound like something a doctor should check, say so.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If diabetes, early heart disease, a blood disorder like G6PD deficiency, or iron overload runs in your family, a doctor or genetic counsellor, not a consumer kit, is the right next step. Never stop or change a prescribed medicine because of a DNA report.",
+  "related": ["youre-not-the-average", "how-we-know", "one-bean-one-gene", "milk-and-the-gradient"],
+  "refs": {
+    "food4me2017": {
+      "title": "Effect of personalized nutrition on health-related behaviour change: evidence from the Food4Me European randomized controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27524815/"
+    },
+    "dietfits2018": {
+      "title": "Effect of Low-Fat vs Low-Carbohydrate Diet on 12-Month Weight Loss in Overweight Adults and the Association With Genotype Pattern or Insulin Secretion: The DIETFITS Randomized Clinical Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29466592/"
+    },
+    "nielsen2014": {
+      "title": "Disclosure of genetic information and change in dietary intake: a randomized controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25398084/"
+    },
+    "now2020": {
+      "title": "Enhanced long-term dietary change and adherence in a nutrigenomics-guided lifestyle intervention compared to a population-based (GLB/DPP) lifestyle intervention for weight management: results from the NOW randomised controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33235971/"
+    },
+    "horne2018": {
+      "title": "A Systematic Review of Genetic Testing and Lifestyle Behaviour Change: Are We Using High-Quality Genetic Interventions and Considering Behaviour Change Theory?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29635250/"
+    },
+    "and2014": {
+      "title": "Position of the Academy of Nutrition and Dietetics: nutritional genomics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24439821/"
+    },
+    "martin2019": {
+      "title": "Clinical use of current polygenic risk scores may exacerbate health disparities",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30926966/"
+    },
+    "kothapalli2016": {
+      "title": "Positive Selection on a Regulatory Insertion-Deletion Polymorphism in FADS2 Influences Apparent Endogenous Synthesis of Arachidonic Acid",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4915354/"
+    }
+  }
+}

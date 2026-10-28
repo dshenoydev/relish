@@ -1,0 +1,337 @@
+{
+  "slug": "stranded-at-the-gate",
+  "title": "Airport, 9 p.m., newsstand only",
+  "dek": "Flight delayed or cancelled, shutters coming down. Build dinner from a newsstand cooler, eat on destination time, pack better next trip.",
+  "skim": [
+    "Stranded late: newsstand cooler first, then fruit and plain nuts, never the candy wall.",
+    "Eat on destination time, drink water, and have a normal breakfast tomorrow.",
+    "Next trip, pack a gate bag of solid, no-ice snacks."
+  ],
+  "hand": {
+    "word": "सफ़र",
+    "latin": "safar",
+    "gloss": "journey"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    6,
+    7,
+    8,
+    11,
+    12
+  ],
+  "when": "Delayed flights, cancelled connections, holiday travel",
+  "personas": [
+    "P-E02",
+    "P-E13",
+    "P-D-07"
+  ],
+  "intents": [
+    "what to eat at the airport",
+    "airport food healthy",
+    "airport pe kya khaun",
+    "airport veg protein",
+    "flight delayed hungry",
+    "flight cancelled what to eat",
+    "airport at night everything closed",
+    "only newsstand open airport",
+    "healthy snack newsstand",
+    "hudson news healthy",
+    "stuck at airport overnight food",
+    "vending machine dinner",
+    "vegetarian food at airport",
+    "can i bring food through tsa",
+    "can i bring peanut butter on plane",
+    "hummus tsa",
+    "jet lag what to eat",
+    "ate junk at airport now what",
+    "airprot food"
+  ],
+  "tags": [
+    "travel",
+    "airport",
+    "eating-out",
+    "protein",
+    "jet-lag",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "r-gate",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The next ten minutes",
+      "steps": [
+        {
+          "text": "9:07 pm, gate 22. Your connection just moved to 6 am. The food court is pulling down shutters. One newsstand and a vending machine are still lit. Go.",
+          "cue": "✈️ 9:07 pm",
+          "beats": [
+            "9:07 pm, gate 22. Your connection just moved to 6 am.",
+            "The food court is pulling down shutters.",
+            "One newsstand and a vending machine are still lit. Go."
+          ],
+          "mark": "The food court is pulling down shutters."
+        },
+        {
+          "text": "Newsstand cooler first, candy wall never. Look for yogurt, milk, cheese, boiled eggs, a hummus cup. Grab a banana or apple from the counter.",
+          "cue": "🧊 cooler first",
+          "beats": [
+            "Newsstand cooler first, candy wall never.",
+            "Look for yogurt, milk, cheese, boiled eggs, a hummus cup.",
+            "Grab a banana or apple from the counter."
+          ],
+          "mark": "Newsstand cooler first"
+        },
+        {
+          "text": "Then the shelf: plain nuts, peanuts, trail mix. Packaged snack? Read the first ingredient. Nuts, fruit, cheese or milk first is a good sign.",
+          "cue": "🥜 first ingredient",
+          "fact": {
+            "claim": "CDC food service sample standards: for packaged snacks, one qualifying option is that the first ingredient is a fruit, vegetable, dairy product or protein food.",
+            "src": "cdc-snack"
+          },
+          "beats": [
+            "Then the shelf: plain nuts, peanuts, trail mix.",
+            "Packaged snack? Read the first ingredient.",
+            "Nuts, fruit, cheese or milk first is a good sign."
+          ],
+          "mark": "Read the first ingredient."
+        },
+        {
+          "text": "A restaurant still open? Decent odds. An older advocacy review found 76% of airport restaurants had at least one healthful entrée, like a falafel or hummus wrap.",
+          "cue": "🌯 one good entrée",
+          "fact": {
+            "claim": "PCRM's 2012 airport food review (reported by Moodie Davitt): an average of 76% of airport restaurants offered at least one low-fat, high-fibre, cholesterol-free entrée; examples included a falafel sandwich and hummus wrap.",
+            "src": "pcrm2012"
+          },
+          "beats": [
+            "A restaurant still open? Decent odds.",
+            "An older advocacy review found 76% of airport restaurants had at least one healthful entrée, like a falafel or hummus wrap."
+          ],
+          "mark": "A restaurant still open? Decent odds."
+        },
+        {
+          "text": "Burrito-bowl counter? Black or pinto beans or chicken, extra vegetables, salsa over sour cream. Protein, plant, water. That's dinner. Decent beats perfect tonight.",
+          "cue": "🥙 bowl it",
+          "fact": {
+            "claim": "OSF HealthCare: order black or pinto beans instead of refried; add flavour with salsa or pico de gallo; keep guacamole, cheese and sour cream on the side.",
+            "src": "osf-dining"
+          },
+          "beats": [
+            "Burrito-bowl counter?",
+            "Black or pinto beans or chicken, extra vegetables, salsa over sour cream.",
+            "Protein, plant, water. That's dinner.",
+            "Decent beats perfect tonight."
+          ],
+          "mark": "Decent beats perfect tonight."
+        }
+      ]
+    },
+    {
+      "title": "Eat on the clock you're flying to",
+      "steps": [
+        {
+          "text": "Crossing time zones? CDC travel guidance says time meals, sleep and light to your destination. So breakfast happens on their morning, not yours.",
+          "cue": "🌍 destination time",
+          "fact": {
+            "claim": "CDC Yellow Book, jet lag: time activities such as meals, sleep and light exposure based on the destination time zone.",
+            "src": "cdc-jetlag"
+          },
+          "beats": [
+            "Crossing time zones?",
+            "CDC travel guidance says time meals, sleep and light to your destination.",
+            "So breakfast happens on their morning, not yours."
+          ],
+          "mark": "breakfast happens on their morning"
+        },
+        {
+          "text": "Drink water and go easy on the airport bar. The same guidance says dehydration can worsen jet lag, and to avoid excess alcohol.",
+          "cue": "💧 water bottle",
+          "fact": {
+            "claim": "CDC Yellow Book: stay hydrated because volume depletion can worsen physical symptoms of jet lag; avoid excess alcohol.",
+            "src": "cdc-jetlag"
+          },
+          "beats": [
+            "Drink water and go easy on the airport bar.",
+            "The same guidance says dehydration can worsen jet lag, and to avoid excess alcohol."
+          ],
+          "mark": "Drink water"
+        },
+        {
+          "text": "Tomorrow, eat a normal breakfast wherever you land. No skipping it 'to balance' the vending dinner. The next decent meal is the whole plan.",
+          "cue": "🍳 normal breakfast",
+          "beats": [
+            "Tomorrow, eat a normal breakfast wherever you land.",
+            "No skipping it 'to balance' the vending dinner.",
+            "The next decent meal is the whole plan."
+          ],
+          "mark": "The next decent meal"
+        },
+        {
+          "text": "Catching yourself planning to skip meals after every bad travel day? That's worth a gentle look. Read recovery-first, it's short.",
+          "cue": "💛 ED check",
+          "beats": [
+            "Catching yourself planning to skip meals after every bad travel day?",
+            "That's worth a gentle look.",
+            "Read recovery-first, it's short."
+          ],
+          "mark": "worth a gentle look"
+        }
+      ]
+    },
+    {
+      "title": "Next trip: the gate bag",
+      "steps": [
+        {
+          "text": "Solid food can go in your carry-on. Liquids and gels over 3.4 oz can't, and officers may ask you to take food out for screening.",
+          "cue": "🛂 solids fly",
+          "fact": {
+            "claim": "TSA: solid food items can be transported in carry-on or checked bags; liquid or gel food items larger than 3.4 oz are not allowed in carry-on bags; officers may ask travellers to separate foods.",
+            "src": "tsa-food"
+          },
+          "beats": [
+            "Solid food can go in your carry-on.",
+            "Liquids and gels over 3.4 oz can't, and officers may ask you to take food out for screening."
+          ],
+          "mark": "Solid food can go in your carry-on."
+        },
+        {
+          "text": "Pack roasted chana, peanuts, khakhra, two apples or bananas. None of those are on CDC's perishable list, so no ice, no clock.",
+          "cue": "🎒 no-fridge kit",
+          "fact": {
+            "claim": "CDC lists animal proteins, milk-based products, sliced or cut fruit, some vegetables and cooked leftovers as perishable foods not to leave out more than 2 hours.",
+            "src": "cdc-foodsafety"
+          },
+          "beats": [
+            "Pack roasted chana, peanuts, khakhra, two apples or bananas.",
+            "None of those are on CDC's perishable list, so no ice, no clock."
+          ],
+          "mark": "no ice, no clock"
+        },
+        {
+          "text": "Yogurt and hummus are spreadable, so treat them like gels: buy them after security. Not sure about an item? TSA's page sends you to AskTSA.",
+          "cue": "🥣 buy after security",
+          "beats": [
+            "Yogurt and hummus are spreadable, so treat them like gels:",
+            "buy them after security.",
+            "Not sure about an item? TSA's page sends you to AskTSA."
+          ],
+          "mark": "buy them after security"
+        },
+        {
+          "text": "Your if-then card: if the flight dies, then I eat the gate bag now and buy yogurt or eggs at the first open counter.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Your if-then card:",
+            "if the flight dies, then I eat the gate bag now and buy yogurt or eggs at the first open counter."
+          ],
+          "mark": "eat the gate bag now"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Gate check",
+    "items": [
+      {
+        "q": "Newsstand at 9 pm. Where do you look first?",
+        "options": [
+          "The candy wall",
+          "The cooler: yogurt, milk, cheese, eggs",
+          "The coffee machine"
+        ],
+        "answer": 1,
+        "why": "Protein lives in the cooler; for packaged snacks, a fruit, dairy or protein food as the first ingredient is the test.",
+        "src": "cdc-snack"
+      },
+      {
+        "q": "Can a big tub of yogurt go through security in your carry-on?",
+        "options": [
+          "Yes, it's food",
+          "Not if it's over 3.4 oz; treat it like a gel",
+          "Only frozen"
+        ],
+        "answer": 1,
+        "why": "Liquid or gel foods over 3.4 oz aren't allowed in carry-on; buy creamy things after security.",
+        "src": "tsa-food"
+      },
+      {
+        "q": "You land in a new time zone at 6 am. Breakfast?",
+        "options": [
+          "Skip it to balance last night",
+          "Eat on local time",
+          "Wait until you're starving"
+        ],
+        "answer": 1,
+        "why": "CDC advises timing meals, sleep and light to the destination time zone.",
+        "src": "cdc-jetlag"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your stranded-traveller card",
+    "checklist": [
+      "Newsstand cooler first: yogurt, milk, cheese, boiled eggs",
+      "Add whole fruit and plain nuts",
+      "Read the first ingredient on any packaged snack",
+      "At a bowl counter: beans or chicken, extra vegetables, salsa",
+      "Eat breakfast on destination time, no skipping",
+      "Pack roasted chana, nuts, khakhra and whole fruit for every trip",
+      "Buy yogurt and hummus after security"
+    ],
+    "shop": [
+      "Roasted chana",
+      "Peanuts",
+      "Almonds",
+      "Khakhra",
+      "Apples",
+      "Bananas"
+    ],
+    "calendar": [
+      {
+        "title": "Pack the gate bag",
+        "time": "20:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "Chana, nuts, khakhra, two fruits, an empty water bottle, the night before you fly."
+      }
+    ],
+    "prompt": "You are my food coach for travel days that go wrong.\nGround rules: whole foods, no supplements and no protein bars, no calorie counting, Indian vegetarian friendly, and tell me when something needs a doctor.\nI fly often. Flights get delayed or cancelled and I end up with only a newsstand, a vending machine or a food court.\nWhen I tell you what's open, build me one decent plate: a protein, a fruit or vegetable, and water. Then tell me how to eat on my destination's time tomorrow, without skipping meals to make up for tonight.\nAlso help me plan a gate bag that needs no fridge and gets through security.\nAsk me three questions first, then give me a plan for my next trip."
+  },
+  "careLine": "Vomiting, bloody diarrhoea, a fever over 102°F or you can't keep fluids down after travel food: see a doctor. Lips or throat swelling after eating: use prescribed epinephrine and call emergency services.",
+  "related": [
+    "back-on-track",
+    "the-go-bag",
+    "road-warrior",
+    "find-the-protein"
+  ],
+  "refs": {
+    "cdc-snack": {
+      "title": "Sample Language: Nutrition (Food Service Guidelines Toolkit)",
+      "url": "https://www.cdc.gov/food-service-guidelines-toolkit/php/strategize-act/policies-and-contracts-policy-framework-for-nutrition.html"
+    },
+    "pcrm2012": {
+      "title": "Doctors' report ranks US airport food & beverage offers by health",
+      "url": "https://www.moodiedavittreport.com/doctors-report-ranks-us-airport-food-beverage-offers-by-health/"
+    },
+    "osf-dining": {
+      "title": "Healthy dining decisions",
+      "url": "https://www.osfhealthcare.org/saint-francis/services/weight-management/behavioral-weight-loss/education-portal/dining-out"
+    },
+    "cdc-jetlag": {
+      "title": "Jet Lag Disorder (CDC Yellow Book)",
+      "url": "https://cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html"
+    },
+    "tsa-food": {
+      "title": "What Can I Bring? Food",
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/food"
+    },
+    "cdc-foodsafety": {
+      "title": "Four Steps to Food Safety",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    }
+  }
+}

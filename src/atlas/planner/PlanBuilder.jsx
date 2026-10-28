@@ -1,28 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
-import { planner, recipes, foodTable, has } from "../data";
+import { useState } from "react";
+import { planner, foodTable, has } from "../data";
 import { Refs, Evidence, Snapshot, Chip, Fold } from "../ui";
-import { NUTRIENTS, computeTargets, buildPlan, coverage } from "./engine";
+import { NUTRIENTS, coverage } from "./engine";
+import { KitchenControls, KitchenOutputs } from "./KitchenPlan";
+import { PRESETS, usePlanState, usePlanModel, n0, KEY_TO_ID as INDEX_ID } from "./planStore";
 
 const INTENSITY = [["light", "Easy"], ["moderate", "Steady"], ["vigorous", "Hard"]];
-const PATTERNS = [["omnivore", "Everything"], ["pescatarian", "Pescatarian"], ["eggetarian", "Eggetarian"], ["vegetarian", "Vegetarian"], ["vegan", "Vegan"]];
+export const PATTERNS = [["omnivore", "Everything"], ["pescatarian", "Pescatarian"], ["eggetarian", "Eggetarian"], ["vegetarian", "Vegetarian"], ["vegan", "Vegan"]];
 const EXCLUDES = [["dairy", "No dairy"], ["gluten", "No gluten"], ["nuts", "No nuts"], ["soy", "No soy"], ["sesame", "No sesame"]];
-const GOALS = [["maintain", "Hold steady"], ["lean", "Lean out slowly"], ["gain", "Build"]];
-
-const PRESETS = [
-  { name: "The weightlifting thinker", on: { strength: { sessions: 3, minutes: 60, intensity: "moderate" }, thinker: { sessions: 5, minutes: 480, intensity: "light" } } },
-  { name: "The night-shift runner", on: { "shift-worker": { sessions: 4, minutes: 600, intensity: "light" }, endurance: { sessions: 3, minutes: 45, intensity: "moderate" } } },
-  { name: "Summer on the building site", on: { "heat-labour": { sessions: 6, minutes: 420, intensity: "moderate" } } },
-  { name: "Walks everywhere, lifts a little", on: { walker: { sessions: 7, minutes: 50, intensity: "moderate" }, strength: { sessions: 2, minutes: 40, intensity: "light" } } },
-];
-
-const DEFAULT = {
-  sex: "female", age: 32, weightKg: 62, heightCm: 162, goal: "maintain", pattern: "vegetarian", excludes: [], people: 1, seed: 1,
-  on: PRESETS[0].on,
-};
-const KEY = "relish-plan-v1";
-function load() {
-  try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && typeof v === "object" ? { ...DEFAULT, ...v } : DEFAULT; } catch { return DEFAULT; }
-}
+export const GOALS = [["maintain", "Hold steady"], ["lean", "Lean out slowly"], ["gain", "Build"]];
 
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: d }) : "—");
 
@@ -60,7 +46,7 @@ function PrototypeCard({ def, state, onToggle, onChange }) {
   );
 }
 
-function Bars({ day, targets }) {
+function Bars({ day, targets, onOpenNutrient }) {
   const cov = coverage(day, targets);
   return (
     <ul className="covbars">
@@ -70,7 +56,9 @@ function Bars({ day, targets }) {
         const cls = kind === "limit" ? (r > 1 ? "over" : "ok") : r >= 1 ? "ok" : r >= 0.7 ? "near" : "low";
         return (
           <li key={k} className={`cb cb-${cls}`}>
-            <span className="cb-l">{label}</span>
+            {onOpenNutrient && INDEX_ID[k]
+              ? <button type="button" className="cb-l cb-link" onClick={() => onOpenNutrient(INDEX_ID[k])} title={`Open ${label} in the index`}>{label}</button>
+              : <span className="cb-l">{label}</span>}
             <span className="cb-track"><span className="cb-fill" style={{ width: `${pct}%` }} /><span className="cb-mark" style={{ left: `${100 / 1.5}%` }} /></span>
             <span className="cb-v">{fmt(n0(day[k]), unit === "g" ? 0 : unit === "µg" ? 1 : 0)} {unit}<em>{kind === "limit" ? " limit" : ""} {Math.round(r * 100)}%</em></span>
           </li>
@@ -79,27 +67,30 @@ function Bars({ day, targets }) {
     </ul>
   );
 }
-const n0 = (x) => (Number.isFinite(x) ? x : 0);
-
 // Map the planner's camelCase nutrient keys to the atlas nutrient ids used in adjustments.
 const KEY_TO_ID = { vitaminD: "vitamin-d", vitaminB12: "vitamin-b12", omega3: "omega-3-dha", vitaminA: "vitamin-a", vitaminC: "vitamin-c" };
-function Gaps({ avg, t }) {
+export function gapNotes(t, k) {
+  const id = KEY_TO_ID[k] || k;
+  const adjs = [...(t.pattern?.adjustments || []), ...t.protos.filter((p) => p.sessions > 0).flatMap((p) => p.def.adjustments || [])];
+  return adjs.filter((a) => a.nutrient === id || a.key === k);
+}
+function Gaps({ avg, t, onOpenNutrient }) {
   const cov = coverage(avg, t);
   const low = NUTRIENTS.filter(([k, , , kind]) => cov[k] && (kind === "limit" ? cov[k].ratio > 1.05 : cov[k].ratio < 0.7));
   if (!low.length) return null;
-  const adjs = [...(t.pattern?.adjustments || []), ...t.protos.filter((p) => p.sessions > 0).flatMap((p) => p.def.adjustments || [])];
   return (
     <div className="gaps">
       <h4 className="col-h">Where food alone falls short, and what the evidence says</h4>
       <ul className="pb-notes">
         {low.map(([k, label, , kind]) => {
-          const id = KEY_TO_ID[k] || k;
-          const notes = adjs.filter((a) => a.nutrient === id || a.key === k);
+          const notes = gapNotes(t, k);
+          const more = onOpenNutrient && INDEX_ID[k] && <button type="button" className="xlink" onClick={() => onOpenNutrient(INDEX_ID[k])}>More on {label.replace(/^(?!Vitamin|Omega)\w/, (c) => c.toLowerCase())} →</button>;
           // Heavy sweaters lose sodium; the general-population limit is not the right yardstick for them.
           if (k === "sodium" && notes.length) {
             return (
               <li key={k}>
                 <b>Sodium: {Math.round(cov[k].ratio * 100)}% of the general daily limit.</b> That limit is set for people who do not sweat heavily. For your day: {notes.map((a, i) => <span key={i}>{a.text} <Evidence level={a.evidence} /> <Refs ids={a.refs} inline /> </span>)}
+                {more}
               </li>
             );
           }
@@ -110,6 +101,7 @@ function Gaps({ avg, t }) {
               {k === "sodium" && "The recipes are seasoned for flavour; halving the added salt brings most batches under the limit. "}
               {k === "protein" && "Turn up the add-ons (curd, eggs, dal, soy, paneer) or lean on the higher-protein dishes when you shuffle. "}
               {notes.map((a, i) => <span key={i}>{a.text} <Evidence level={a.evidence} /> <Refs ids={a.refs} inline /> </span>)}
+              {more}
             </li>
           );
         })}
@@ -125,10 +117,11 @@ function Dish({ d, days }) {
       <div className="dish-top">
         <Snapshot wiki={d.wiki} size={72} alt={d.name} />
         <div>
-          <div className="dish-slot">{d.slot === "morning" ? "Morning" : d.slot === "midday" ? "Midday" : "Evening"} · {d.cuisine}</div>
+          <div className="dish-slot">{d.slot === "morning" ? "Morning" : d.slot === "midday" ? "Midday" : d.slot === "evening" ? "Evening" : "Extra"} · {d.cuisine}</div>
           <h4 className="dish-name">{d.name}</h4>
           <div className="dish-meta">
-            <span>{d.prepMinutes} min</span>
+            <span>{d.active || d.prepMinutes} min hands-on</span>
+            {d.costPerServing != null && <span>about ${fmt(d.costPerServing, 2)} a serving</span>}
             {d.keeps?.fridgeDays && <span>keeps {d.keeps.fridgeDays} days{d.keeps.freezes ? ", freezes" : ""}</span>}
             <span>cook {d.servingsToCook} servings</span>
           </div>
@@ -150,18 +143,18 @@ function Dish({ d, days }) {
   );
 }
 
-function Batch({ b, t }) {
+function Batch({ b, t, onOpenNutrient }) {
   return (
     <section className="batch">
       <header className="batch-head">
         <div className="batch-n">Batch {b.index + 1}</div>
-        <div className="batch-when">Week {b.week} · cook on {b.cookDay} · eat for {b.days} days</div>
+        <div className="batch-when">Week {b.week} · cook on {b.cookDay} · eat for {b.days} days{b.cost > 0 && b.pricedShare > 0.6 ? ` · groceries about ${fmt(b.cost)}` : ""}</div>
       </header>
       <div className="batch-dishes">{b.dishes.map((d) => <Dish key={d.id} d={d} days={b.days} />)}</div>
       {b.addons.length > 0 && (
         <p className="batch-addons"><span>Add each day</span>{b.addons.map((a) => a.name).join(" and ")}, to close the gap the three dishes leave.</p>
       )}
-      <Fold title="What a day of this batch covers" level={2}><Bars day={b.day} targets={t} /></Fold>
+      <Fold title="What a day of this batch covers" level={2}><Bars day={b.day} targets={t} onOpenNutrient={onOpenNutrient} /></Fold>
       <Fold title="Shopping list for this batch" meta={`${b.shop.length} items`} level={2}>
         <ul className="shop">
           {b.shop.map((s) => (
@@ -173,18 +166,9 @@ function Batch({ b, t }) {
   );
 }
 
-export default function PlanBuilder() {
-  const [s, setS] = useState(load);
-  useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode */ } }, [s]);
-  const set = (patch) => setS((x) => ({ ...x, ...patch }));
-
-  const ready = planner && recipes.length > 0 && Object.keys(foodTable).length > 0;
-  const profile = useMemo(() => ({
-    sex: s.sex, age: s.age, weightKg: s.weightKg, heightCm: s.heightCm, goal: s.goal, pattern: s.pattern, excludes: s.excludes,
-    prototypes: Object.entries(s.on).map(([id, v]) => ({ id, ...v })),
-  }), [s]);
-  const t = useMemo(() => (ready ? computeTargets(planner, profile) : null), [ready, profile]);
-  const plan = useMemo(() => (ready && t ? buildPlan({ recipes, foods: foodTable, targets: t, profile, seed: s.seed, people: s.people }) : null), [ready, t, profile, s.seed, s.people]);
+export default function PlanBuilder({ onOpenNutrient }) {
+  const [s, set] = usePlanState();
+  const { ready, profile, t, people, plan, monthAvg } = usePlanModel(s);
   const [open, setOpen] = useState(0);
 
   if (!ready) return <p className="empty-note">The plan builder is being stocked.</p>;
@@ -195,12 +179,6 @@ export default function PlanBuilder() {
     else on[id] = { sessions: def.defaultSessions || 3, minutes: def.defaultMinutes || 45, intensity: "moderate" };
     set({ on });
   };
-  const monthAvg = (() => {
-    const acc = {}; let days = 0;
-    for (const b of plan.batches) { days += b.days; for (const [k, v] of Object.entries(b.day)) acc[k] = n0(acc[k]) + n0(v) * b.days; }
-    for (const k of Object.keys(acc)) acc[k] /= Math.max(1, days);
-    return acc;
-  })();
 
   return (
     <div className="pb">
@@ -227,13 +205,15 @@ export default function PlanBuilder() {
             <div className="me-row"><span className="mini-k">Goal</span><div className="seg seg-sm">{GOALS.map(([k, l]) => <button key={k} type="button" className={s.goal === k ? "is-active" : ""} onClick={() => set({ goal: k })}>{l}</button>)}</div></div>
             <div className="me-row"><span className="mini-k">Eats</span><div className="chips">{PATTERNS.map(([k, l]) => <Chip key={k} active={s.pattern === k} onClick={() => set({ pattern: k })}>{l}</Chip>)}</div></div>
             <div className="me-row"><span className="mini-k">Leave out</span><div className="chips">{EXCLUDES.map(([k, l]) => <Chip key={k} active={s.excludes.includes(k)} onClick={() => set({ excludes: s.excludes.includes(k) ? s.excludes.filter((x) => x !== k) : [...s.excludes, k] })}>{l}</Chip>)}</div></div>
-            <Knob label="Cooking for" value={s.people} min={1} max={6} unit={s.people === 1 ? "person" : "people"} onChange={(v) => set({ people: v })} />
           </div>
+          <h3 className="pb-h">3. How you cook and who you feed</h3>
+          <KitchenControls s={s} set={set} />
+          {people > 1 && <p className="prose small">Portions scale to about {people}× one adult serving for your household.</p>}
           {has(planner.baseline?.exclusions) && <p className="pb-excl"><b>Not for everyone.</b> {planner.baseline.exclusions}</p>}
         </div>
 
         <div className="pb-right">
-          <h3 className="pb-h">3. What your days need</h3>
+          <h3 className="pb-h">4. What your days need</h3>
           <dl className="targets">
             <div><dt>Protein</dt><dd>{fmt(t.protein)} g</dd><span>{t.reasons.find((r) => r.key === "protein")?.text}</span></div>
             <div><dt>Carbohydrate</dt><dd>{fmt(t.carbs)} g</dd><span>{t.reasons.find((r) => r.key === "carbs")?.text}</span></div>
@@ -269,15 +249,15 @@ export default function PlanBuilder() {
             ))}
           </Fold>
           <h3 className="pb-h">A month at a glance</h3>
-          <Bars day={monthAvg} targets={t} />
-          <p className="prose small">Average day across all eight batches, add-ons included. Green meets the target; amber is within 30%.</p>
-          <Gaps avg={monthAvg} t={t} />
+          <Bars day={monthAvg} targets={t} onOpenNutrient={onOpenNutrient} />
+          <p className="prose small">Average day across the month, add-ons included. Green meets the target; amber is within 30%. Tap a nutrient to read about it.</p>
+          <Gaps avg={monthAvg} t={t} onOpenNutrient={onOpenNutrient} />
         </div>
       </div>
 
       <div className="pb-month">
         <div className="pb-month-head">
-          <h3 className="pb-h">4. Your month: 8 cooking sessions, 24 dishes, none repeated</h3>
+          <h3 className="pb-h">5. Your month: {plan.batches.length} cooking sessions, {plan.batches.reduce((a, b) => a + b.dishes.length, 0)} dishes, none repeated</h3>
           <button type="button" className="btn-line" onClick={() => set({ seed: s.seed + 1 })}>Shuffle the menu</button>
         </div>
         {plan.shortfall && <p className="pb-excl">Your filters leave too few recipes for a full month without repeats ({plan.poolSize} fit). Loosen a filter to fill every batch.</p>}
@@ -289,7 +269,12 @@ export default function PlanBuilder() {
             </button>
           ))}
         </div>
-        {plan.batches[open] && <Batch b={plan.batches[open]} t={t} />}
+        {plan.batches[open] && <Batch b={plan.batches[open]} t={t} onOpenNutrient={onOpenNutrient} />}
+      </div>
+
+      <div className="pb-month">
+        <h3 className="pb-h">6. Your kitchen, and taking the plan with you</h3>
+        <KitchenOutputs s={s} set={set} plan={plan} t={t} profile={{ ...profile, people }} />
       </div>
     </div>
   );

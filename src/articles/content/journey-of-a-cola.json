@@ -1,0 +1,322 @@
+{
+  "slug": "journey-of-a-cola",
+  "title": "A can of cola, molecule by molecule",
+  "dek": "Free glucose and fructose, a dash of caffeine, some phosphoric acid. Here's where each goes, and what's only known from mice.",
+  "skim": [
+    "Cola's sugar arrives already split into glucose and fructose, using different gut doors.",
+    "The gut handles small fructose doses in mice; the human threshold is still open.",
+    "Daily cola went with lower hip bone density in women; that's observational."
+  ],
+  "hand": {
+    "word": "ठंडा",
+    "latin": "thanda",
+    "gloss": "a cold drink"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any movie night with a cold can",
+  "personas": ["P-F2", "P-L2"],
+  "intents": [
+    "what happens when you drink a coke",
+    "what does soda do to your body",
+    "high fructose corn syrup vs sugar",
+    "is hfcs worse than sugar",
+    "how much sugar in a can of cola",
+    "how much caffeine in a coke",
+    "does cola hurt your bones",
+    "phosphoric acid bone density",
+    "fructose and fatty liver",
+    "how is sugar absorbed",
+    "soda and insulin spike",
+    "cold drink peene se kya hota hai",
+    "coke everyday bad",
+    "soft drink science explained",
+    "glucokinase insulin explained"
+  ],
+  "tags": ["science", "journey", "sugar", "fructose", "drinks", "bones"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-treats",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "What's in the can",
+      "steps": [
+        {
+          "text": "Movie night, a cold can, that first fizz. Before it's gone, let's read it like a chemist.",
+          "cue": "🥤 the fizz",
+          "beats": [
+            "Movie night, a cold can, that first fizz.",
+            "Before it's gone, let's read it like a chemist."
+          ],
+          "mark": "read it like a chemist"
+        },
+        {
+          "text": "Per 100 g, USDA lists regular cola at 5.84 g fructose, 4.1 g glucose and zero sucrose. So the sugar arrives already split.",
+          "cue": "🧾 the inputs",
+          "fact": {
+            "claim": "USDA FoodData Central SR Legacy 174852 (beverages, carbonated, cola, regular), per 100 g: fructose 5.84 g, glucose 4.1 g, sucrose 0 g, caffeine 9 mg, phosphorus 9 mg.",
+            "src": "usdaCola"
+          },
+          "beats": [
+            "Per 100 g, USDA lists regular cola at 5.84 g fructose, 4.1 g glucose and zero sucrose.",
+            "So the sugar arrives already split."
+          ],
+          "mark": "the sugar arrives already split"
+        },
+        {
+          "text": "That pattern fits high-fructose corn syrup: FDA says HFCS 55, with 55% fructose, is used mainly in soft drinks. The fit is our inference, not a label claim.",
+          "cue": "🌽 HFCS 55",
+          "fact": {
+            "claim": "FDA: the most common forms of HFCS contain 42% or 55% fructose; HFCS 55 is used primarily in soft drinks.",
+            "src": "fdaHfcs"
+          },
+          "beats": [
+            "That pattern fits high-fructose corn syrup: FDA says HFCS 55, with 55% fructose, is used mainly in soft drinks.",
+            "The fit is our inference, not a label claim."
+          ],
+          "mark": "our inference, not a label claim"
+        },
+        {
+          "text": "Table sugar is glucose and fructose bonded together, two beads on one string. FDA knows of no evidence HFCS is less safe than sugar at similar amounts.",
+          "cue": "📿 two beads",
+          "fact": {
+            "claim": "FDA: it is not aware of any evidence of a difference in safety between foods containing HFCS 42 or 55 and foods containing similar amounts of other sweeteners with about equal glucose and fructose, such as sucrose or honey.",
+            "src": "fdaHfcs"
+          },
+          "beats": [
+            "Table sugar is glucose and fructose bonded together, two beads on one string.",
+            "FDA knows of no evidence HFCS is less safe than sugar at similar amounts."
+          ],
+          "mark": "no evidence HFCS is less safe"
+        },
+        {
+          "text": "There's caffeine too. EFSA puts a standard 355 ml can at about 40 mg, a little under its 50 mg cup of black tea.",
+          "cue": "☕ a little buzz",
+          "fact": {
+            "claim": "EFSA guideline amounts: a standard can of cola (355 ml) about 40 mg caffeine; a cup of black tea (220 ml) about 50 mg. Approximate; varies by country.",
+            "src": "efsaCaffeine"
+          },
+          "beats": [
+            "There's caffeine too.",
+            "EFSA puts a standard 355 ml can at about 40 mg, a little under its 50 mg cup of black tea."
+          ],
+          "mark": "There's caffeine too."
+        }
+      ]
+    },
+    {
+      "title": "Gut, pancreas, liver",
+      "steps": [
+        {
+          "text": "No scissors needed: free sugars go straight to the doors. SGLT1 grabs glucose, GLUT5 takes fructose, and GLUT2 lets both out into your blood.",
+          "cue": "🚪 straight in",
+          "fact": {
+            "claim": "Koepsell 2020 review: intestinal glucose uptake is via SGLT1 (high affinity), fructose via GLUT5; GLUT2 mediates exit to the blood.",
+            "src": "koepsell2020"
+          },
+          "beats": [
+            "No scissors needed: free sugars go straight to the doors.",
+            "SGLT1 grabs glucose, GLUT5 takes fructose, and GLUT2 lets both out into your blood."
+          ],
+          "mark": "No scissors needed"
+        },
+        {
+          "text": "Glucose meets the sensor. Glucokinase in pancreatic beta cells works only when glucose is abundant, so it acts as the trigger that tunes insulin. A thermostat, not a light switch.",
+          "cue": "🌡️ thermostat",
+          "fact": {
+            "claim": "UniProt P35557 (GCK): weak affinity for glucose, effective only when glucose is abundant; acts as a glucose sensor in pancreatic beta cells and modulates insulin secretion.",
+            "src": "uniprotGck"
+          },
+          "beats": [
+            "Glucose meets the sensor.",
+            "Glucokinase in pancreatic beta cells works only when glucose is abundant, so it acts as the trigger that tunes insulin.",
+            "A thermostat, not a light switch."
+          ],
+          "mark": "A thermostat, not a light switch."
+        },
+        {
+          "text": "Fructose takes the side road. In mice, the gut wall cleared about 90% of small doses; 1 g per kilo or more spilled over to the liver.",
+          "cue": "🛣️ side road",
+          "fact": {
+            "claim": "Jang et al. 2018 (isotope tracing, mice): low fructose doses were about 90% cleared by the small intestine; doses of 1 g/kg or more reached the liver and colonic microbes.",
+            "src": "jang2018"
+          },
+          "beats": [
+            "Fructose takes the side road.",
+            "In mice, the gut wall cleared about 90% of small doses; 1 g per kilo or more spilled over to the liver."
+          ],
+          "mark": "Fructose takes the side road."
+        },
+        {
+          "text": "Hypothesis: one can's sugar may sit under that spill-over line for most adults. We found no measured human threshold; tracer studies in people would settle it.",
+          "cue": "🧪 hypothesis",
+          "beats": [
+            "Hypothesis: one can's sugar may sit under that spill-over line for most adults.",
+            "We found no measured human threshold; tracer studies in people would settle it."
+          ],
+          "mark": "no measured human threshold"
+        },
+        {
+          "text": "Fructose that does reach the liver is split by KHK and aldolase B, and it feeds fat-making more readily than glucose does. That's the liver part of the worry.",
+          "cue": "🫀 the liver",
+          "fact": {
+            "claim": "Zhao et al. 2025 review: hepatic fructose is phosphorylated by KHK and split by aldolase B into trioses, and fructose drives de novo lipogenesis more than glucose; which transporter brings fructose into human liver remains controversial.",
+            "src": "zhao2025"
+          },
+          "beats": [
+            "Fructose that does reach the liver is split by KHK and aldolase B, and it feeds fat-making more readily than glucose does.",
+            "That's the liver part of the worry."
+          ],
+          "mark": "feeds fat-making more readily than glucose"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Food tables measure the input, not your body. USDA's cola sugar figures rest on 12 samples, and your brand and can may differ.",
+          "cue": "📊 the table",
+          "fact": {
+            "claim": "USDA FoodData Central 174852 lists 12 data points each for glucose, fructose and sucrose in regular cola.",
+            "src": "usdaCola"
+          },
+          "beats": [
+            "Food tables measure the input, not your body.",
+            "USDA's cola sugar figures rest on 12 samples, and your brand and can may differ."
+          ],
+          "mark": "measure the input, not your body"
+        },
+        {
+          "text": "The fructose map comes from isotope tracing and knockout mice. When KHK was knocked out only in the gut, more fructose travelled on to the liver and microbes.",
+          "cue": "🐭 knockouts",
+          "fact": {
+            "claim": "Zhao et al. 2025 review: in mice, intestine-specific KHK knockout sends more fructose to the liver and gut microbes.",
+            "src": "zhao2025"
+          },
+          "beats": [
+            "The fructose map comes from isotope tracing and knockout mice.",
+            "When KHK was knocked out only in the gut, more fructose travelled on to the liver and microbes."
+          ],
+          "mark": "isotope tracing and knockout mice"
+        },
+        {
+          "text": "The bone link is observational. In 2,538 Framingham adults, women drinking cola daily had 3.7% lower femoral-neck bone density than those having under one a month.",
+          "cue": "🦴 bones",
+          "fact": {
+            "claim": "Tucker et al. 2006 (Framingham Osteoporosis Study, 1,413 women and 1,125 men, DXA and food-frequency questionnaire): mean femoral-neck BMD was 3.7% lower in women with daily cola intake than in those having under 1 serving a month.",
+            "src": "tucker2006"
+          },
+          "beats": [
+            "The bone link is observational.",
+            "In 2,538 Framingham adults, women drinking cola daily had 3.7% lower femoral-neck bone density than those having under one a month."
+          ],
+          "mark": "The bone link is observational."
+        },
+        {
+          "text": "Who it bends for: the link showed in women, not men, and not with other sodas. Total phosphorus wasn't higher, but the calcium-to-phosphorus ratio was lower.",
+          "cue": "🔀 bends",
+          "fact": {
+            "claim": "Tucker et al. 2006: cola intake was associated with lower hip BMD in women but not men; no significant relation for non-cola carbonated drinks; total phosphorus intake was not significantly higher in daily cola drinkers, but calcium-to-phosphorus ratios were lower.",
+            "src": "tucker2006"
+          },
+          "beats": [
+            "Who it bends for: the link showed in women, not men, and not with other sodas.",
+            "Total phosphorus wasn't higher, but the calcium-to-phosphorus ratio was lower."
+          ],
+          "mark": "in women, not men"
+        },
+        {
+          "text": "So: free sugars and their doors are solid human biology, the fructose shield is mouse work, and the bone link needs confirming, as its own authors say.",
+          "cue": "🪜 the ladder",
+          "fact": {
+            "claim": "Tucker et al. 2006 conclusion: 'Additional research is needed to confirm these findings.'",
+            "src": "tucker2006"
+          },
+          "beats": [
+            "So: free sugars and their doors are solid human biology, the fructose shield is mouse work, and the bone link needs confirming, as its own authors say."
+          ],
+          "mark": "the bone link needs confirming"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Cola journey check",
+    "items": [
+      {
+        "q": "USDA's regular cola sugar is mostly…",
+        "options": ["Sucrose", "Free fructose and glucose", "Lactose"],
+        "answer": 1,
+        "why": "USDA lists 5.84 g fructose, 4.1 g glucose and 0 g sucrose per 100 g.",
+        "src": "usdaCola"
+      },
+      {
+        "q": "Which transporter carries fructose into gut cells?",
+        "options": ["SGLT1", "GLUT5", "PepT1"],
+        "answer": 1,
+        "why": "GLUT5 carries fructose; SGLT1 carries glucose with sodium.",
+        "src": "koepsell2020"
+      },
+      {
+        "q": "The cola–bone finding in Framingham was…",
+        "options": ["A randomised trial", "Observational, seen in women", "Seen with every soda"],
+        "answer": 1,
+        "why": "It was an association in women only, not other sodas, and the authors call for confirmation.",
+        "src": "tucker2006"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your cola decoder",
+    "checklist": [
+      "Read 'high-fructose corn syrup' as free glucose plus fructose, no bond",
+      "Count the caffeine too: about 40 mg a can by EFSA's estimate",
+      "File the gut 'fructose shield' as mouse science for now",
+      "On cola nights, try chaas, plain nimbu pani or water in the second glass",
+      "Kids under 2: no caffeinated drinks",
+      "Worried about your bones? Ask your doctor about a bone-density check"
+    ],
+    "shop": ["Lemons", "Plain dahi", "Jeera", "Mint", "Oranges"],
+    "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods and drinks only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nWalk me through what happens to a regular cola in the body: the sugars, the transporters, insulin, the liver and the bone question.\nFor each step, give one everyday analogy and say whether the evidence is from people, mice or an observational study.\nThen help me plan two or three drink swaps I'd actually enjoy, like chaas or nimbu pani, without counting anything.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you have diabetes or prediabetes, ask your doctor or a registered dietitian how sweet drinks fit your plan. Broke a bone in a minor fall? Ask your doctor about a bone-density test.",
+  "related": ["journey-of-an-apple", "journey-of-caffeine", "drinks-first", "after-dinner-meetha"],
+  "refs": {
+    "usdaCola": {
+      "title": "USDA FoodData Central, SR Legacy 174852: Beverages, carbonated, cola, regular",
+      "url": "https://fdc.nal.usda.gov/food-details/174852/nutrients"
+    },
+    "fdaHfcs": {
+      "title": "High Fructose Corn Syrup Questions and Answers (FDA)",
+      "url": "https://www.fda.gov/food/food-additives-petitions/high-fructose-corn-syrup-questions-and-answers"
+    },
+    "efsaCaffeine": {
+      "title": "Caffeine (EFSA topic page on the 2015 Scientific Opinion)",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
+    },
+    "koepsell2020": {
+      "title": "Glucose transporters in the small intestine in health and disease (Koepsell, Pflugers Arch 2020)",
+      "url": "https://doi.org/10.1007/s00424-020-02439-5"
+    },
+    "uniprotGck": {
+      "title": "UniProt P35557: GCK, glucokinase",
+      "url": "https://www.uniprot.org/uniprotkb/P35557"
+    },
+    "jang2018": {
+      "title": "The small intestine converts dietary fructose into glucose and organic acids (Jang et al., Cell Metab 2018)",
+      "url": "https://doi.org/10.1016/j.cmet.2017.12.016"
+    },
+    "zhao2025": {
+      "title": "Progress in understanding the regulation of glucose and fructose metabolism (Zhao et al., Annu Rev Nutr 2025)",
+      "url": "https://doi.org/10.1146/annurev-nutr-111824-012939"
+    },
+    "tucker2006": {
+      "title": "Colas, but not other carbonated beverages, are associated with low bone mineral density in older women: the Framingham Osteoporosis Study (Tucker et al., Am J Clin Nutr 2006)",
+      "url": "https://doi.org/10.1093/ajcn/84.4.936"
+    }
+  }
+}

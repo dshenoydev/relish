@@ -1,0 +1,327 @@
+{
+  "slug": "vegetarian-muscle",
+  "title": "Muscle, no meat required",
+  "dek": "Lifting on dal, paneer and curd? You can build muscle. Here's how to spread the protein and answer the uncle.",
+  "skim": [
+    "Put a protein in every meal: dal, paneer, curd, tofu, chana or eggs.",
+    "Add your extra to the family pot: curd, paneer bhurji, roasted chana.",
+    "Skip the shakes; vegans, ask your doctor about a B12 source."
+  ],
+  "hand": {
+    "word": "ताक़त",
+    "latin": "taaqat",
+    "gloss": "strength"
+  },
+  "kind": "goal",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any time of year",
+  "personas": [
+    "P-G2"
+  ],
+  "intents": [
+    "build muscle vegetarian indian",
+    "can you build muscle without meat",
+    "vegetarian protein for gym",
+    "jain diet muscle gain",
+    "high protein indian vegetarian meals",
+    "does soy lower testosterone",
+    "is dal complete protein",
+    "how much protein do i need for muscle",
+    "protein without whey",
+    "my uncle says no meat no muscle",
+    "paneer tofu chana protein"
+  ],
+  "tags": [
+    "muscle",
+    "vegetarian",
+    "protein",
+    "strength",
+    "jain"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "char-carrot",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The uncle is wrong",
+      "steps": [
+        {
+          "text": "Dinner, family table. Uncle: 'No meat, no muscle, beta.' Pass him the rajma and smile. The evidence isn't on his side.",
+          "cue": "👴 the uncle",
+          "beats": [
+            "Dinner, family table. Uncle: 'No meat, no muscle, beta.'",
+            "Pass him the rajma and smile.",
+            "The evidence isn't on his side."
+          ],
+          "mark": "The evidence isn't on his side."
+        },
+        {
+          "text": "Vegans and meat-eaters on matched protein gained the same leg muscle over twelve weeks of lifting. Their protein was topped up with soy or whey.",
+          "cue": "🏋️ same gains",
+          "fact": {
+            "claim": "Habitual vegans and omnivores matched for protein intake gained similar leg lean mass over 12 weeks of resistance training; protein was topped up with soy or whey.",
+            "src": "hevia2021"
+          },
+          "beats": [
+            "Vegans and meat-eaters on matched protein gained the same leg muscle over twelve weeks of lifting.",
+            "Their protein was topped up with soy or whey."
+          ],
+          "mark": "gained the same leg muscle"
+        },
+        {
+          "text": "The Academy of Nutrition and Dietetics says well-planned vegetarian diets are adequate at every life stage. Well-planned is the key phrase.",
+          "cue": "📋 well-planned",
+          "fact": {
+            "claim": "The Academy of Nutrition and Dietetics position is that appropriately planned vegetarian diets are healthful and nutritionally adequate for all stages of life.",
+            "src": "melina2016"
+          },
+          "beats": [
+            "The Academy of Nutrition and Dietetics says well-planned vegetarian diets are adequate at every life stage.",
+            "Well-planned is the key phrase."
+          ],
+          "mark": "Well-planned is the key phrase."
+        },
+        {
+          "text": "'Incomplete protein'? Cereals with pulses cover all the essential amino acids. Dal-chawal and rajma-roti were doing this before it was cool.",
+          "cue": "🍛 dal-chawal",
+          "fact": {
+            "claim": "ICMR-NIN notes that combining cereals with pulses provides all essential amino acids.",
+            "src": "icmrDgi"
+          },
+          "beats": [
+            "'Incomplete protein'?",
+            "Cereals with pulses cover all the essential amino acids.",
+            "Dal-chawal and rajma-roti were doing this before it was cool."
+          ],
+          "mark": "Cereals with pulses"
+        },
+        {
+          "text": "And no, soy won't wreck your testosterone. A meta-analysis of 41 studies found no change in men's testosterone or oestrogen.",
+          "cue": "🫘 soy is fine",
+          "fact": {
+            "claim": "A meta-analysis of 41 clinical studies found neither soy protein nor isoflavones changed testosterone or oestrogen levels in men.",
+            "src": "reed2021"
+          },
+          "beats": [
+            "And no, soy won't wreck your testosterone.",
+            "A meta-analysis of 41 studies found no change in men's testosterone or oestrogen."
+          ],
+          "mark": "soy won't wreck your testosterone"
+        }
+      ]
+    },
+    {
+      "title": "Protein at every meal",
+      "steps": [
+        {
+          "text": "There's a ceiling. Past a moderate daily amount, extra protein stopped adding muscle in a meta-analysis of 49 trials. Enough, not endless.",
+          "cue": "📏 enough, not endless",
+          "fact": {
+            "claim": "In a meta-analysis of 49 trials, protein intake above about 1.6 g/kg/day gave no further gain in fat-free mass during resistance training.",
+            "src": "morton2018"
+          },
+          "beats": [
+            "There's a ceiling.",
+            "Past a moderate daily amount, extra protein stopped adding muscle in a meta-analysis of 49 trials.",
+            "Enough, not endless."
+          ],
+          "mark": "Enough, not endless."
+        },
+        {
+          "text": "Breakfast: besan chilla with grated paneer, or moong dal dosa with curd. Not just chai and two Marie biscuits.",
+          "cue": "🌅 chilla, not biscuits",
+          "beats": [
+            "Breakfast: besan chilla with grated paneer, or moong dal dosa with curd.",
+            "Not just chai and two Marie biscuits."
+          ],
+          "mark": "besan chilla with grated paneer"
+        },
+        {
+          "text": "Lunch and dinner: a real bowl of dal, chana or rajma, plus curd, paneer, tofu, or eggs if you eat them.",
+          "cue": "🥣 a real bowl",
+          "beats": [
+            "Lunch and dinner: a real bowl of dal, chana or rajma,",
+            "plus curd, paneer, tofu, or eggs if you eat them."
+          ],
+          "mark": "a real bowl of dal"
+        },
+        {
+          "text": "Snacks that pull weight: roasted chana, peanuts, a glass of milk, curd with fruit, sprouts chaat on the T home.",
+          "cue": "🥜 snack smart",
+          "beats": [
+            "Snacks that pull weight:",
+            "roasted chana, peanuts, a glass of milk, curd with fruit, sprouts chaat on the T home."
+          ],
+          "mark": "roasted chana, peanuts"
+        }
+      ]
+    },
+    {
+      "title": "Around the gym and the family pot",
+      "steps": [
+        {
+          "text": "Family pot problem? Keep the family dal and add your extra: a katori of curd, a paneer bhurji side, a fistful of roasted chana.",
+          "cue": "🍲 pot + my add-on",
+          "beats": [
+            "Family pot problem?",
+            "Keep the family dal and add your extra:",
+            "a katori of curd, a paneer bhurji side, a fistful of roasted chana."
+          ],
+          "mark": "add your extra"
+        },
+        {
+          "text": "Jain kitchen, no onion, garlic or roots? Dal, paneer, curd, chana and soy chunks still work. Hing and ginger carry the flavour.",
+          "cue": "🌿 Jain-friendly",
+          "beats": [
+            "Jain kitchen, no onion, garlic or roots?",
+            "Dal, paneer, curd, chana and soy chunks still work.",
+            "Hing and ginger carry the flavour."
+          ],
+          "mark": "soy chunks still work"
+        },
+        {
+          "text": "Shakes aren't required. Relish doesn't recommend supplements; whole foods can carry you, with planning.",
+          "cue": "🚫 no tub needed",
+          "beats": [
+            "Shakes aren't required.",
+            "Relish doesn't recommend supplements; whole foods can carry you, with planning."
+          ],
+          "mark": "Shakes aren't required."
+        },
+        {
+          "text": "Vegan? The Academy notes you need a reliable vitamin B12 source. Ask your doctor what fits you.",
+          "cue": "🩺 B12 check",
+          "fact": {
+            "claim": "The Academy of Nutrition and Dietetics notes that vegans need a reliable source of vitamin B12.",
+            "src": "melina2016"
+          },
+          "beats": [
+            "Vegan?",
+            "The Academy notes you need a reliable vitamin B12 source.",
+            "Ask your doctor what fits you."
+          ],
+          "mark": "a reliable vitamin B12 source"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Quick check before leg day",
+    "items": [
+      {
+        "q": "Vegans and meat-eaters matched for protein lifted for 12 weeks. Leg muscle gains were…",
+        "options": [
+          "Bigger for meat-eaters",
+          "About the same",
+          "Bigger for vegans"
+        ],
+        "answer": 1,
+        "why": "Both groups gained similar leg lean mass. Protein was topped up with soy or whey in that trial.",
+        "src": "hevia2021"
+      },
+      {
+        "q": "What happened to men's testosterone with soy in a 41-study meta-analysis?",
+        "options": [
+          "It fell",
+          "It rose",
+          "No change"
+        ],
+        "answer": 2,
+        "why": "Neither soy protein nor isoflavones changed testosterone or oestrogen.",
+        "src": "reed2021"
+      },
+      {
+        "q": "Past a moderate daily protein intake, extra protein…",
+        "options": [
+          "Kept adding muscle",
+          "Stopped adding muscle",
+          "Caused muscle loss"
+        ],
+        "answer": 1,
+        "why": "Gains plateaued at around 1.6 g/kg/day in the meta-analysis.",
+        "src": "morton2018"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your vegetarian muscle card",
+    "checklist": [
+      "Put a protein in every meal this week: dal, paneer, curd, tofu, chana or eggs",
+      "Swap one chai-and-biscuit breakfast for besan chilla or moong dosa with curd",
+      "Batch-cook one big pot of rajma or chole on Sunday",
+      "Keep roasted chana or peanuts in your gym bag",
+      "Lift at least twice this week, and add a little weight or a rep when it feels easy",
+      "If you're vegan, ask your doctor about a B12 source",
+      "Send the uncle this page. Lovingly."
+    ],
+    "shop": [
+      "Paneer",
+      "Firm tofu",
+      "Plain curd",
+      "Moong dal",
+      "Rajma",
+      "Kabuli chana",
+      "Soy chunks",
+      "Besan",
+      "Roasted chana",
+      "Peanuts",
+      "Milk",
+      "Eggs"
+    ],
+    "calendar": [
+      {
+        "title": "Sunday dal batch",
+        "time": "11:00",
+        "minutes": 60,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "One big pot of rajma, chole or dal for the week's lunches."
+      }
+    ],
+    "prompt": "You are my food coach. Ground rules: whole foods only, no supplements or protein powders, no calorie counting, Indian vegetarian home kitchen friendly (I may need Jain options: no onion, garlic or root vegetables), and tell me when something should go to a doctor or registered dietitian. My situation: I've started strength training and want to build muscle on a vegetarian diet. Most of my meals come from a shared family pot. Help me spread protein across breakfast, lunch, dinner and snacks using dal, paneer, curd, tofu, soy chunks and pulses, with simple add-ons to the family meal. Ask me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you have kidney disease or reduced kidney function, check with your doctor before eating more protein. For a personal plan, a registered dietitian with sports experience can help.",
+  "related": [
+    "vegetarian-and-jain-gaps",
+    "marathon-monday",
+    "one-pot-three-plates"
+  ],
+  "refs": {
+    "hevia2021": {
+      "title": "High-Protein Plant-Based Diet Versus a Protein-Matched Omnivorous Diet to Support Resistance Training Adaptations: A Comparison Between Habitual Vegans and Omnivores",
+      "url": "https://doi.org/10.1007/s40279-021-01434-9"
+    },
+    "melina2016": {
+      "title": "Position of the Academy of Nutrition and Dietetics: vegetarian diets",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/"
+    },
+    "icmrDgi": {
+      "title": "Dietary Guidelines for Indians, 2024",
+      "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+    },
+    "reed2021": {
+      "title": "Neither soy nor isoflavone intake affects male reproductive hormones: an expanded and updated meta-analysis of clinical studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33383165/"
+    },
+    "morton2018": {
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608"
+    }
+  }
+}

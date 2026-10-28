@@ -1,0 +1,331 @@
+{
+  "sections": [
+    {
+      "id": "ai-recipes",
+      "title": "Should you trust a recipe an AI wrote?",
+      "skim": "Use AI recipes for ideas, not for numbers. Tested chatbots wrote mostly adequate meal plans but missed vitamin D and vegan B12, misjudged portions, and underestimated sodium.",
+      "body": "Chatbots are fluent, and fluency feels like expertise. When German researchers asked ChatGPT and Bard for 108 meal plans, most nutrients were covered, but every plan fell short on vitamin D, and the vegan plans lacked B12. Across 56 allergy diets, ChatGPT was generally accurate yet sometimes produced harmful ones; its common slips were portions and calories. Five chatbots estimating Taiwanese convenience meals came within 70 to 90% on calories and macronutrients but consistently underestimated sodium and saturated fat. Older models also invented references: 55% of GPT-3.5 citations and 18% of GPT-4 citations did not exist. The documented problem is less that AI recipes are old and more that their numbers are soft. Treat one as a draft, and check the salt, the oil and the allergens.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "AI meal plans below the vitamin D reference intake", "value": "All 108 plans from ChatGPT and Bard; vegan plans also short on B12", "refs": ["hieronimus-2024"] },
+        { "label": "Chatbot accuracy on ready-meal labels", "value": "70–90% for calories and macronutrients; sodium and saturated fat severely underestimated (5 chatbots, 8 meals)", "refs": ["hsuan-2025"] },
+        { "label": "Best open model matching a cookbook's calorie values", "value": "45% agreement; mean error 108 kcal per serving (510 Peruvian lunches)", "refs": ["carrillo-larco-2026"] },
+        { "label": "Citations that did not exist", "value": "55% from GPT-3.5, 18% from GPT-4 (636 citations, 42 topics)", "refs": ["walters-2023"] }
+      ],
+      "rules": [
+        { "rule": "Treat an AI recipe's nutrition numbers as a guess, not a label.", "why": "In tests, chatbot estimates missed sodium most, and even the best model matched a cookbook's calorie values less than half the time.", "evidence": "moderate", "refs": ["hsuan-2025", "carrillo-larco-2026"] },
+        { "rule": "State every allergy and diet in the prompt, then reread the ingredient list yourself.", "why": "ChatGPT's allergy-free diets were mostly right, but some were harmful, and vegan plans from two chatbots lacked B12.", "evidence": "moderate", "refs": ["niszczota-2023", "hieronimus-2024"] },
+        { "rule": "If an AI quotes a study, open the study before believing it.", "why": "Even GPT-4 fabricated nearly one citation in five, and a quarter of its real citations carried substantive errors.", "evidence": "moderate", "refs": ["walters-2023"] }
+      ],
+      "tryThis": "For two weeks, when an AI hands you a recipe, compare its oil and salt with one trusted recipe for the same dish. Cook the gentler version and rate taste and fullness two hours later, 1 to 5.",
+      "refs": ["hieronimus-2024", "niszczota-2023", "hsuan-2025", "carrillo-larco-2026", "walters-2023"]
+    },
+    {
+      "id": "taste-first",
+      "title": "Why chef recipes are written for taste",
+      "skim": "Cookbook recipes are built to impress on the first bite. In a UK study, TV-chef mains had more energy, fat and saturated fat, and half the fibre, of supermarket ready meals.",
+      "body": "A recipe is a promise that the dish will taste wonderful the first time, and butter, salt and sugar are the fastest way to keep it. Howard and colleagues compared 100 mains from five bestselling UK TV-chef cookbooks with 100 supermarket ready meals. Not one dish in either group met every WHO guideline. The chef recipes carried more energy, more fat (27 g against 17 g per portion) and more saturated fat, and less fibre (3.3 g against 6.5 g). They did better on sodium density, though salt added to taste was not counted. A later study of 600 dinner recipes from Norway, the UK and the US found that under 1% met all dietary guidelines. The recipe is not wrong. It is solving a different problem from yours.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Fat per portion, TV-chef recipe vs ready meal", "value": "27.1 g vs 17.2 g; fibre 3.3 g vs 6.5 g (UK, 100 of each)", "refs": ["howard-2012"] },
+        { "label": "Dinner recipes meeting every dietary guideline", "value": "Under 1% of 600 recipes from Norway, the UK and the US", "refs": ["angelsen-2023"] }
+      ],
+      "rules": [
+        { "rule": "Read a recipe's oil, butter and salt lines as the author's maximum, not your target.", "why": "Chef recipes ran higher in fat and saturated fat than ready meals, and salt 'to taste' was not even counted.", "evidence": "moderate", "refs": ["howard-2012"] },
+        { "rule": "Add a vegetable side when a recipe has none.", "why": "Chef mains averaged 3.3 g fibre per portion, and WHO asks for at least 400 g of fruit and vegetables a day.", "evidence": "moderate", "refs": ["howard-2012", "who-healthy-diet"] }
+      ],
+      "tryThis": "Cook one favourite recipe twice in two weeks: once as written, once with a third less oil and an extra vegetable. Rate taste and how satisfied you felt afterwards, 1 to 5, each time.",
+      "refs": ["howard-2012", "angelsen-2023", "who-healthy-diet"]
+    },
+    {
+      "id": "halve-oil",
+      "title": "What oil does, and whether to halve it",
+      "skim": "In a curry, oil carries flavour and fat-soluble nutrients; much of the rest is habit. ICMR-NIN suggests 20–30 g of visible fat a day for sedentary adults. In baking, fat holds the structure.",
+      "body": "Oil does three jobs in a pan. It spreads heat, it pulls flavour out of whole spices in a tadka, and it carries fat-soluble nutrients. In one small trial, carotenoids from a salad were barely absorbed with fat-free dressing and much better absorbed with full-fat. So do not cook with none. But the pool of oil on top of a dal is mostly flavour insurance. ICMR-NIN puts visible fat at about 27 to 30 g a day on a 2,000 kcal diet, and 20 g for a sedentary woman. Baking is different: fat tenderises, holds air and carries aroma, so a cake with half the butter is a different cake. Choose a recipe written for less. And do not reheat frying oil again and again.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Visible fat (cooking oil) for a 2,000 kcal day", "value": "27–30 g; sedentary women 20 g, sedentary men 30 g (ICMR-NIN 2024)", "refs": ["icmr-dgi-2024"] },
+        { "label": "Carotenoid absorption from salad with 0, 6 or 28 g oil", "value": "Negligible with 0 g; rose at 6 g and again at 28 g (7 adults)", "refs": ["brown-2004"] }
+      ],
+      "rules": [
+        { "rule": "In savoury cooking, cut the oil by a quarter to a half; keep enough for the tadka.", "why": "Spices and fat-soluble nutrients need some fat, but ICMR-NIN notes that almost all recipes use visible fat, which can be limited even if not avoided.", "evidence": "moderate", "refs": ["icmr-dgi-2024", "brown-2004"] },
+        { "rule": "In cakes and pastry, do not halve fat freehand; use a recipe built for less.", "why": "Fat shapes structure, texture, shelf life and aroma in baked goods, so large cuts change the product, not just the calories.", "evidence": "moderate", "refs": ["garvey-2020", "therdthai-2022"] },
+        { "rule": "Do not keep reheating the same frying oil.", "why": "ICMR-NIN warns that repeated heating oxidises oil into harmful polar compounds; filter once-used oil and finish it soon in ordinary cooking.", "evidence": "moderate", "refs": ["icmr-dgi-2024"] }
+      ],
+      "tryThis": "For two weeks, measure the oil you pour for dinner, then use three-quarters of it. Note whether anyone at the table notices, and rate your own enjoyment each night, 1 to 5.",
+      "refs": ["icmr-dgi-2024", "brown-2004", "garvey-2020", "therdthai-2022"]
+    },
+    {
+      "id": "halve-salt",
+      "title": "What salt does, and how much to cut",
+      "skim": "Salt seasons, and in bread it also firms dough and slows yeast. A quarter cut went unnoticed in a trial. In India most salt is added at home, so the dial is yours.",
+      "body": "In a curry, salt is seasoning, and seasoning can move. In bread it also tightens gluten, restrains yeast and lengthens shelf life, which is why bakers resist deep cuts. Taste is forgiving at the edges. When Sydney hospital staff ate bread whose salt fell 5% a week until it was a quarter lower, they were no more likely than a control group to notice a change. In a 14-week feeding study, people given lower-salt meals made up less than a fifth of the gap from the salt shaker. India is unusual: added salt was 84 to 88% of intake in a North and South India survey, so the home cook holds most of it. WHO and ICMR-NIN both set the ceiling at 5 g of salt a day.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Salt reduction in bread nobody detected", "value": "25%, in 5% weekly steps (110 adults, Sydney)", "refs": ["girgis-2003"] },
+        { "label": "Share of Indian salt intake added during cooking or at the table", "value": "87.7% South India, 83.5% North India (1,283 adults)", "refs": ["johnson-2019"] },
+        { "label": "Upper limit for adults", "value": "Under 5 g salt (2 g sodium) a day", "refs": ["who-healthy-diet", "icmr-dgi-2024"] }
+      ],
+      "rules": [
+        { "rule": "Cut salt by a quarter first; most people cannot taste the difference.", "why": "A 25% stepwise cut in bread went undetected, and liking scores did not change.", "evidence": "moderate", "refs": ["girgis-2003"] },
+        { "rule": "Cook with less and leave salt on the table.", "why": "People given low-salt meals refilled less than 20% of the gap from a shaker they could use freely.", "evidence": "moderate", "refs": ["beauchamp-1987"] },
+        { "rule": "For bread and baking, use a recipe designed for less salt.", "why": "Salt affects dough handling, loaf volume and shelf life, so bakers reduce it with adjusted methods, not by guesswork.", "evidence": "moderate", "refs": ["belz-2012"] }
+      ],
+      "tryThis": "For two weeks, make your usual dal or sabzi with three-quarters of the salt and keep salt on the table. Each night, note whether you reached for it and rate the meal 1 to 5.",
+      "refs": ["girgis-2003", "johnson-2019", "beauchamp-1987", "belz-2012", "who-healthy-diet", "icmr-dgi-2024"]
+    },
+    {
+      "id": "halve-sugar",
+      "title": "What sugar does, and when halving works",
+      "skim": "In chai, sauces and chutneys, sugar is only sweetness, so it cuts cleanly. In cakes and biscuits it also holds moisture, traps air, browns and spreads, so big cuts change the result.",
+      "body": "Sugar in a tomato chutney or a cup of chai has one job: sweetness. Halve it and the dish is simply less sweet, and the palate follows. Baking asks more of it. Sugar raises the temperature at which starch sets, slows the gluten network, feeds or restrains yeast depending on the dose, helps batter hold air for a soft crumb, browns the crust, lets biscuits spread and crack, and slows spoilage. The bigger the cut, the more the texture changes, which is why food scientists reformulate rather than simply subtract. WHO asks that free sugars stay under 10% of energy, about 50 g a day; ICMR-NIN suggests 20 to 25 g for adults.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Free sugars limit", "value": "Under 10% of energy, about 50 g (12 level teaspoons) a day", "refs": ["who-healthy-diet"] },
+        { "label": "Added sugar suggested for Indian adults", "value": "Avoid, or restrict to 20–25 g a day", "refs": ["icmr-dgi-2024"] }
+      ],
+      "rules": [
+        { "rule": "Halve sugar freely in drinks, sauces and savoury dishes.", "why": "There, sugar only sweetens, and in a trial perceived sweetness recalibrated after two to three months of eating less.", "evidence": "moderate", "refs": ["wise-2016"] },
+        { "rule": "For cakes and biscuits, choose a recipe written with less sugar rather than cutting freehand.", "why": "Sugar interacts with starch, gluten, yeast and air in dough and batter, so removing it changes volume, crumb, colour and shelf life.", "evidence": "moderate", "refs": ["sahin-2019", "garvey-2020"] }
+      ],
+      "tryThis": "Halve the sugar in your chai or coffee for two weeks. Rate how much you enjoy the first cup on days 1, 7 and 14, then taste the old version once.",
+      "refs": ["who-healthy-diet", "icmr-dgi-2024", "wise-2016", "sahin-2019", "garvey-2020"]
+    },
+    {
+      "id": "palate-adapts",
+      "title": "Your palate follows what you eat",
+      "skim": "Taste shifts. After months of less salt, people preferred less salt; after three months of less sugar, puddings tasted about 40% sweeter. The first flat-tasting weeks are the adjustment, not the verdict.",
+      "body": "The palate is not fixed. In a 1982 study, adults who ate less salt for five months found crackers saltier, and the salt level they liked best in soup and crackers fell; a control group did not change. In 2016, researchers at the Monell Center cut simple sugars for three months. By the third month, that group rated puddings about 40% sweeter than controls did, though how pleasant they found them did not change. In a Baltimore trial that taught people to cook with spices and herbs for 20 weeks, sodium intake ended nearly 1 g a day lower than in a self-directed group. Expect the first two weeks of any cut to taste flat, and give it longer before you judge.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Rated sweetness after 3 months of low-sugar eating", "value": "About 40% higher than controls; pleasantness unchanged (29 completers)", "refs": ["wise-2016"] },
+        { "label": "Sodium difference after a spices-and-herbs cooking programme", "value": "956.8 mg/day lower than self-directed control at 20 weeks (40 adults)", "refs": ["anderson-2015"] }
+      ],
+      "rules": [
+        { "rule": "Give a salt or sugar cut several weeks before deciding it tastes worse.", "why": "Preferred saltiness fell over months of lower intake, and perceived sweetness shifted only by the second and third month.", "evidence": "moderate", "refs": ["bertino-1982", "wise-2016"] },
+        { "rule": "Replace salt with acid, herbs and spices, not with nothing.", "why": "A behavioural programme built on spices and herbs held sodium intake well below a self-directed group.", "evidence": "moderate", "refs": ["anderson-2015"] }
+      ],
+      "tryThis": "Pick salt or sugar. Reduce it in one daily food for two weeks, rating that food's taste on days 1, 7 and 14. On day 15, taste the old version and write down what you notice.",
+      "refs": ["bertino-1982", "wise-2016", "anderson-2015"]
+    },
+    {
+      "id": "what-to-skip",
+      "title": "Which ingredients can you afford to skip?",
+      "skim": "Skip what adds energy, salt or fuss without adding nutrients: garnishes, finishing butter and cream, extra sugar, a second sauce. Keep the vegetables, the pulses and the protein.",
+      "body": "Ask of each ingredient what it brings. Finishing ghee, a cream swirl, fried onions on top, a second sauce: flavour and energy, little else, and these are exactly where chef recipes run heavy. On a hard week, they can go without costing a nutrient you need. Specialty items, the exact chilli or the fresh herb, carry taste and authenticity, which matter, and a frozen or pantry swap keeps much of that. Vegetables, pulses, eggs, curd, fish or meat carry protein, fibre, iron, folate and potassium, and they go last. WHO still asks for 400 g of fruit and vegetables a day however hectic life gets. If trimming food starts to feel like rules you are afraid to break, the ANAD helpline or a clinician can help.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Fruit and vegetables", "value": "At least 400 g a day for everyone over 10 years", "refs": ["who-healthy-diet"] }
+      ],
+      "rules": [
+        { "rule": "Before cutting, ask whether the ingredient brings a nutrient or only energy, salt and sugar.", "why": "Guidelines limit visible fat, salt and free sugars but ask for more vegetables, pulses and whole grains; trim the first group, protect the second.", "evidence": "moderate", "refs": ["who-healthy-diet", "icmr-dgi-2024"] }
+      ],
+      "refs": ["howard-2012", "who-healthy-diet", "icmr-dgi-2024", "anad"]
+    },
+    {
+      "id": "smart-swaps",
+      "title": "Swaps that keep the dish and lose little",
+      "skim": "Potassium-enriched salt instead of plain salt (not for people with kidney disease or on potassium-raising medicines), puréed vegetables folded into sauces, canned pulses drained and rinsed. Each has a trial or lab measurement behind it.",
+      "body": "Some swaps have been tested properly. In a trial across 600 Chinese villages, older adults with high blood pressure or a past stroke who switched to a potassium-enriched salt substitute had 14% fewer strokes and 12% fewer deaths over about five years. WHO now suggests the swap for adults who are not at risk of high blood potassium, which rules out people with kidney disease and those taking potassium supplements or potassium-sparing diuretics. If you take regular medicine for blood pressure, the heart or the kidneys, ask your doctor before switching. At Penn State, puréeing vegetables into entrées cut 202 to 357 kcal a day while vegetable intake nearly doubled, and diners rated the dishes as equally tasty. Draining canned beans removed 36% of their sodium; draining and rinsing, 41%. These swaps change quantities, not the dish.",
+      "evidence": "strong",
+      "numbers": [
+        { "label": "Stroke with potassium-enriched salt substitute", "value": "Rate ratio 0.86; deaths 0.88 (20,995 adults, 4.7 years, rural China)", "refs": ["neal-2021"] },
+        { "label": "Hidden puréed vegetables", "value": "202–357 kcal/day less; vegetables 270 g to 487 g/day; palatability similar", "refs": ["blatt-2011"] },
+        { "label": "Sodium removed from canned beans", "value": "36% by draining, 41% by draining and rinsing", "refs": ["duyff-2011"] }
+      ],
+      "rules": [
+        { "rule": "If you add salt, consider potassium-enriched salt, but not if you have kidney disease or take potassium supplements or a potassium-sparing diuretic; on other blood-pressure, heart or kidney medicines, ask your doctor first.", "why": "It lowered strokes and deaths in a large trial of older adults at high risk; WHO and Australian hypertension bodies exclude people at risk of high blood potassium.", "evidence": "strong", "refs": ["neal-2021", "who-lsss-2025", "who-healthy-diet", "xu-2026"] },
+        { "rule": "Drain and rinse canned beans and chickpeas.", "why": "It removed about 41% of the sodium across five bean types and several brands.", "evidence": "moderate", "refs": ["duyff-2011"] },
+        { "rule": "Blend cooked vegetables into sauces, soups and dal.", "why": "Puréed vegetables lowered energy intake and raised vegetable intake without making dishes less liked.", "evidence": "moderate", "refs": ["blatt-2011"] }
+      ],
+      "tryThis": "For two weeks, blend a handful of cooked vegetables into one sauce or dal a day. Ask your household to rate the dish 1 to 5 without telling them, and note your own fullness.",
+      "refs": ["neal-2021", "who-lsss-2025", "who-healthy-diet", "xu-2026", "blatt-2011", "duyff-2011"]
+    },
+    {
+      "id": "culture-vs-nutrition",
+      "title": "Taste, health, and your grandmother's recipe",
+      "skim": "Authenticity and nutrition clash less than they seem. Keep the spices, method and core ingredients; tune the salt, oil and sugar, which have always varied from one kitchen to the next.",
+      "body": "Three things pull on every dish: how it tastes, what it does for you, and what it means. The third is not trivial. Food is how families remember, and a version that tastes like nobody's home gets abandoned. The parts that carry identity, the spice blend, the technique, the pulse or grain, often carry nutrients too. What pushes a dish past guidelines is usually quantity: salt, oil, sugar, ghee. In India, most salt is added in the home kitchen, and ICMR-NIN notes that almost every recipe uses visible fat. A US course teaching African diaspora heritage cooking was followed by more vegetables and greens and lower blood pressure, though without a control group. Keep the meaning; adjust the dials.",
+      "evidence": "weak",
+      "numbers": [
+        { "label": "Heritage cooking course outcomes", "value": "More fruit, vegetables and greens; lower systolic blood pressure (586 adults, pre-post, no control)", "refs": ["reicks-2022"] }
+      ],
+      "rules": [
+        { "rule": "Keep the spices, method and main ingredients; adjust the quantities of salt, oil and sugar.", "why": "In India most salt is added while cooking, and visible fat comes from recipes; those amounts are the levers, not the dish itself.", "evidence": "moderate", "refs": ["johnson-2019", "icmr-dgi-2024"] }
+      ],
+      "tryThis": "Choose one family dish. Make it the traditional way, then with a quarter less oil and salt. Serve both to someone who grew up eating it and ask which tastes like home.",
+      "refs": ["reicks-2022", "johnson-2019", "icmr-dgi-2024"]
+    },
+    {
+      "id": "cooking-frequency",
+      "title": "Does cooking at home actually matter?",
+      "skim": "People who cook or eat home-cooked meals more often eat more vegetables and less sugar and fat. The studies are cross-sectional, so cooking may be a marker as much as a cause.",
+      "body": "Two large surveys point the same way. In US national data from 9,569 adults, households that cooked dinner six or seven times a week ate less energy, fat and sugar than households that cooked once or never, whether or not anyone was trying to lose weight. In 11,396 UK adults, eating home-cooked meals more than five times a week went with about 98 g more vegetables and 62 g more fruit a day. Neither study can show that cooking causes the difference; people who cook may differ in other ways. In the US, time spent cooking fell from the 1960s to the mid-1990s and has since levelled off.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Daily sugar, dinner cooked 6–7 vs 0–1 times a week", "value": "119 g vs 135 g; fat 81 g vs 86 g (US NHANES 2007–10)", "refs": ["wolfson-2015"] },
+        { "label": "Eating home-cooked meals >5 vs <3 times a week", "value": "+97.8 g vegetables and +62.3 g fruit a day (11,396 UK adults, cross-sectional)", "refs": ["mills-2017"] },
+        { "label": "US adults who cooked on a given day", "value": "54–57% in 2007–08; decline levelled off after the mid-1990s", "refs": ["smith-2013"] }
+      ],
+      "rules": [
+        { "rule": "Aim for more home-cooked dinners, not perfect ones.", "why": "The diet-quality gap appeared simply between households cooking dinner most nights and hardly ever, whether or not people were dieting.", "evidence": "moderate", "refs": ["wolfson-2015", "mills-2017"] }
+      ],
+      "tryThis": "Add one home-cooked dinner a week for two weeks, even eggs and toast. Rate your evening energy and next-morning hunger, 1 to 5.",
+      "refs": ["wolfson-2015", "mills-2017", "smith-2013"]
+    },
+    {
+      "id": "time-and-money",
+      "title": "How much time cooking takes, and what it saves",
+      "skim": "Americans who cook spend about an hour a day on food preparation and cleanup. Adults spending under an hour ate vegetables and fruit less often and spent more on eating out.",
+      "body": "In the 2025 American Time Use Survey, 65% of people did some food preparation or kitchen cleanup on an average day, and those who did spent about 65 minutes. Women still do more: 0.91 hours a day against 0.51 for men. In a Seattle-area survey of 1,319 adults, those who spent less than an hour a day on food preparation ate vegetables, salads and fruit less often, spent more money on food away from home and used fast food more. They were mostly working adults who ranked convenience high. Time looks like an ingredient. The useful question is where to spend it: one weekend session, two short ones, or ten minutes of assembly each night.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Food preparation and cleanup, among people who did any that day", "value": "1.09 hours/day; 65.2% of people did some (US, 2025)", "refs": ["atus-2025"] },
+        { "label": "Average for everyone, by sex", "value": "Women 0.91 h/day, men 0.51 h/day (US, 2025)", "refs": ["atus-2025"] },
+        { "label": "Under 1 hour/day of food prep", "value": "More spent away from home and more fast-food use than those spending 1 hour or more (1,319 adults)", "refs": ["monsivais-2014"] }
+      ],
+      "rules": [
+        { "rule": "If you have under an hour a day, buy time with frozen vegetables and canned pulses, not takeout.", "why": "Low prep time tracked fewer vegetables and more fast food, while frozen produce kept vitamins about as well as fresh.", "evidence": "moderate", "refs": ["monsivais-2014", "li-2017"] }
+      ],
+      "tryThis": "Time your kitchen minutes for one week, prep plus cleanup. The next week, move one task to the weekend and rate how rushed weeknight dinners felt, 1 to 5.",
+      "refs": ["atus-2025", "monsivais-2014", "li-2017"]
+    },
+    {
+      "id": "quickest-ingredients",
+      "title": "The fastest foods that still feed you",
+      "skim": "Frozen vegetables, canned pulses, eggs, curd and rotisserie chicken need almost no prep, and frozen produce held its vitamins about as well as fresh kept five days in the fridge.",
+      "body": "Frozen is not second best. In a two-year analysis of eight fruits and vegetables, fresh and frozen mostly did not differ in vitamin C, beta-carotene or folate, and where they did, frozen beat fresh stored five days in the fridge more often than the reverse. Canning's heat costs some vitamin C and B vitamins, but minerals and fibre survive and carotenoids hold up. Canned beans are ready in the time it takes to rinse them. A 50 g egg brings about 6 g of protein; 100 g of Greek yogurt about 10 g; 100 g of rotisserie chicken breast about 28 g, with roughly 310 to 330 mg of sodium. A bag of frozen spinach, a tin of chana and a tub of curd is dinner.",
+      "evidence": "strong",
+      "numbers": [
+        { "label": "Fresh vs frozen vs fresh-stored (5 days)", "value": "Mostly no significant difference in vitamin C, beta-carotene, folate; frozen won more of the differences", "refs": ["li-2017"] },
+        { "label": "Egg, whole", "value": "12.6 g protein per 100 g", "refs": ["fdc-egg"] },
+        { "label": "Greek yogurt, plain, low-fat", "value": "9.95 g protein per 100 g", "refs": ["fdc-yogurt"] },
+        { "label": "Rotisserie chicken breast, meat only", "value": "28 g protein and 313 mg sodium per 100 g", "refs": ["fdc-rotisserie"] }
+      ],
+      "rules": [
+        { "rule": "Keep frozen vegetables and canned pulses as your default, not your emergency.", "why": "Frozen produce matched fresh on key vitamins, and canned products keep minerals and fibre; exclusive advice to buy fresh ignores this.", "evidence": "strong", "refs": ["li-2017", "rickman-2007a", "rickman-2007b"] },
+        { "rule": "Choose no-salt-added tins when you can; otherwise drain and rinse.", "why": "Sodium is the main thing canning adds, and draining plus rinsing removed about 41% of it from beans.", "evidence": "moderate", "refs": ["rickman-2007b", "duyff-2011"] }
+      ],
+      "tryThis": "For two weeks, keep three quick foods stocked: frozen vegetables, a pulse tin, and eggs or curd. Count how many takeout meals they replace, and rate how you felt after those dinners.",
+      "refs": ["li-2017", "rickman-2007a", "rickman-2007b", "duyff-2011", "fdc-egg", "fdc-yogurt", "fdc-rotisserie"]
+    },
+    {
+      "id": "meal-prep-worth-it",
+      "title": "Is meal prep worth your time?",
+      "skim": "Probably, if it puts vegetables and pulses into your week. Meal planners ate more varied, guideline-closer diets. Cooked food keeps 3–4 days in the fridge, so weekly preppers should freeze half.",
+      "body": "No trial has randomised people to Sunday meal prep, so the evidence is indirect. Among 40,554 French adults, the 57% who planned meals at least occasionally were more likely to eat close to national guidelines, and ate a wider variety of foods. That is association, not proof. The fridge rules are firmer. FDA's storage chart gives cooked meat dishes, poultry dishes, soups and stews 3 to 4 days in the refrigerator and 2 to 6 months in the freezer. So a once-a-week prep has to freeze the second half, or you cook twice. Prep earns its time when it makes the home-cooked option easier than the takeout one.",
+      "evidence": "moderate",
+      "numbers": [
+        { "label": "Meal planners vs non-planners, top quartile of guideline adherence", "value": "Odds ratio 1.13; food variety 1.25 (40,554 French adults)", "refs": ["ducrot-2017"] },
+        { "label": "Cooked leftovers in the fridge", "value": "3–4 days; freezer 2–3 months (meat dishes, soups) to 4–6 months (poultry dishes)", "refs": ["fda-storage"] }
+      ],
+      "rules": [
+        { "rule": "Freeze anything you will eat after day 3.", "why": "FDA limits cooked meat, poultry dishes, soups and stews to 3 to 4 days in a refrigerator at 4 °C.", "evidence": "strong", "refs": ["fda-storage"] },
+        { "rule": "Plan the week's meals before you shop, even loosely.", "why": "Planning a few days ahead went with closer adherence to guidelines and more food variety in a large cohort.", "evidence": "moderate", "refs": ["ducrot-2017"] }
+      ],
+      "tryThis": "Prep once this week and twice next week, for example Sunday and Wednesday. Each night, note whether you ate what you prepped, and rate the food on its last day, 1 to 5.",
+      "refs": ["ducrot-2017", "fda-storage"]
+    }
+  ],
+  "dropFirst": [
+    { "rank": 1, "item": "Garnishes, finishing butter or cream, a second sauce", "keep": "The vegetables and the protein", "why": "They add flavour and energy but few nutrients, and they are where chef recipes pile on fat.", "refs": ["howard-2012"] },
+    { "rank": 2, "item": "Half the oil in savoury dishes", "keep": "Enough fat for the tadka", "why": "ICMR-NIN sets 20–30 g of visible fat a day for sedentary adults; a little fat still helps you absorb carotenoids.", "refs": ["icmr-dgi-2024", "brown-2004"] },
+    { "rank": 3, "item": "Sugar in drinks, sauces and savoury food", "keep": "Fruit, and sweets you truly enjoy", "why": "Here sugar only sweetens, and perceived sweetness recalibrates within a few months of eating less.", "refs": ["wise-2016", "who-healthy-diet"] },
+    { "rank": 4, "item": "A quarter of the salt", "keep": "Salt on the table for anyone who wants it", "why": "A 25% cut went undetected in bread, and people refilled under a fifth of a salt cut from the shaker.", "refs": ["girgis-2003", "beauchamp-1987"] },
+    { "rank": 5, "item": "Fresh produce you cannot use within a few days", "keep": "The vegetable itself, bought frozen", "why": "Frozen vegetables held vitamin C, beta-carotene and folate about as well as, and sometimes better than, fresh kept five days.", "refs": ["li-2017"] },
+    { "rank": 6, "item": "Soaking and boiling dried pulses", "keep": "The pulse, from a tin, drained and rinsed", "why": "Canned pulses keep minerals and fibre; rinsing removes about 41% of the added sodium.", "refs": ["rickman-2007b", "duyff-2011"] },
+    { "rank": 7, "item": "Cooking from scratch every night", "keep": "A double batch, half frozen", "why": "Cooked dishes keep 3–4 days chilled and months frozen, so one cook can cover two stretches of the week.", "refs": ["fda-storage"] },
+    { "rank": 8, "item": "A proper recipe on the worst nights", "keep": "A home-cooked default: eggs, curd rice, dal", "why": "Frequent home dinners tracked better diets; a simple fallback keeps the night at home instead of takeout.", "refs": ["wolfson-2015", "mills-2017"] },
+    { "rank": 9, "item": "Last to go: vegetables, pulses and a protein", "keep": "Always, even on the hardest week", "why": "They carry the fibre, protein, iron, folate and potassium; WHO asks for at least 400 g of fruit and vegetables daily.", "refs": ["who-healthy-diet"] }
+  ],
+  "cookTypes": [
+    {
+      "id": "cook-lover",
+      "name": "The one who loves to cook",
+      "portrait": "Cooks for pleasure, shops often, tries new recipes from chefs and creators. Time is not the problem; recipes written for taste are.",
+      "timePerWeek": "Whatever it takes; US adults who cook average about 65 minutes a day.",
+      "strategy": "Cook as written on weekends and occasions. On weeknights, apply the dials: three-quarters of the oil and salt, half the sugar in savoury food, one extra vegetable. Skill makes these cuts invisible. Use cookbooks and AI for ideas, not quantities.",
+      "pitfalls": "Chef recipes carried more fat and less fibre than supermarket ready meals, and every new recipe resets the salt and oil.",
+      "refs": ["howard-2012", "atus-2025", "girgis-2003"]
+    },
+    {
+      "id": "prepper-weekly",
+      "name": "The weekly prepper",
+      "portrait": "One big cook, usually Sunday, then a week of containers. Loves not having to decide on weeknights.",
+      "timePerWeek": "One long session, then minutes of reheating each day.",
+      "strategy": "Cook two or three bases, such as a dal, a grain, a tray of roasted vegetables and a protein, and mix them through the week. Refrigerate three days' worth and freeze the rest the same day. Add something fresh at eating time: curd, salad, fruit.",
+      "pitfalls": "Eating day-5 food past the 3–4-day fridge window, and a monotony that ends in takeout by Thursday.",
+      "refs": ["fda-storage", "ducrot-2017"]
+    },
+    {
+      "id": "prepper-3day",
+      "name": "The every-three-days prepper",
+      "portrait": "Two smaller cooks, such as Sunday and Wednesday. Food never outlives the fridge window.",
+      "timePerWeek": "Two shorter sessions a week.",
+      "strategy": "Each session: one pulse or protein, one vegetable dish, one grain. Change the cuisine between sessions so the week has two flavours. Keep frozen vegetables and canned pulses for the gap if the midweek cook slips.",
+      "pitfalls": "The second session is the first thing dropped in a busy week; plan a no-cook fallback for it.",
+      "refs": ["fda-storage", "li-2017", "duyff-2011"]
+    },
+    {
+      "id": "commuter",
+      "name": "The long-commute worker",
+      "portrait": "Out of the house ten hours or more; 9.3% of US workers travel an hour or more each way. Energy runs out before skill does.",
+      "timePerWeek": "Little; 15 to 20 minutes on most weeknights, plus one short weekend cook.",
+      "strategy": "Assemble rather than cook: frozen vegetables, canned pulses, eggs, curd, rotisserie chicken, a pre-cooked grain. Make one pot of dal or sauce at the weekend. Write down a default dinner for nights you arrive home wiped out, and keep its ingredients stocked.",
+      "pitfalls": "Under an hour a day of food prep tracked more fast food; rotisserie chicken and tins carry salt, so rinse and season lightly.",
+      "refs": ["acs-2024", "monsivais-2014", "fdc-rotisserie", "duyff-2011"]
+    },
+    {
+      "id": "necessity",
+      "name": "The one who cooks because they must",
+      "portrait": "Cooks for a budget, a family or a dietary need. It is a daily chore, not a hobby.",
+      "timePerWeek": "Often daily; US women average 0.91 hours a day on food preparation and cleanup.",
+      "strategy": "Build a rotation of five or six cheap, reliable meals around pulses, eggs, frozen vegetables and a grain. Pressure-cook pulses in bulk. Cook double and freeze half. Let the rotation repeat; that is a plan, not a failure.",
+      "pitfalls": "Salt and oil drift upward when cooking is rushed; in India most salt is added at home, so measure it now and then.",
+      "refs": ["smith-2013", "atus-2025", "johnson-2019", "icmr-dgi-2024"]
+    }
+  ],
+  "refs": [
+    { "id": "hieronimus-2024", "title": "Can the AI tools ChatGPT and Bard generate energy, macro- and micro-nutrient sufficient meal plans for different dietary patterns?", "publisher": "Nutrition Research", "year": 2024, "url": "https://pubmed.ncbi.nlm.nih.gov/39102765/", "type": "survey", "authors": "Hieronimus B, Hammann S, Podszun MC", "expertise": "German food scientists (Karlsruhe, Erlangen-Nürnberg, Hohenheim) analysed 108 chatbot meal plans against DRIs" },
+    { "id": "niszczota-2023", "title": "The credibility of dietary advice formulated by ChatGPT: Robo-diets for people with food allergies", "publisher": "Nutrition", "year": 2023, "url": "https://pubmed.ncbi.nlm.nih.gov/37269717/", "type": "survey", "authors": "Niszczota P, Rybicka I", "expertise": "Poznań University of Economics and Business; 56 allergen-free diets checked for safety and accuracy" },
+    { "id": "hsuan-2025", "title": "Comparison of Accuracy in the Evaluation of Nutritional Labels on Commercial Ready-to-Eat Meal Boxes Between Professional Nutritionists and Chatbots", "publisher": "Nutrients", "year": 2025, "url": "https://pubmed.ncbi.nlm.nih.gov/41097121/", "type": "survey", "authors": "Hsuan CF, Lee YJ, Hsu HC, Ouyang CM, Yeh WC, Tang WH", "expertise": "Taiwanese hospital team compared five chatbots and four dietitians with labelled values for 8 meals; small sample" },
+    { "id": "carrillo-larco-2026", "title": "Evaluating Large Language Model Accuracy in Predicting Peruvian Meal Nutrition", "publisher": "Journal of Nutrition", "year": 2026, "url": "https://pubmed.ncbi.nlm.nih.gov/42607839/", "type": "survey", "authors": "Carrillo-Larco RM, Gallo Ruelas M, Matsuzaki M, Tarazona-Meza C", "expertise": "Emory University-led team tested three open LLMs against a cookbook's values for 510 meals" },
+    { "id": "walters-2023", "title": "Fabrication and errors in the bibliographic citations generated by ChatGPT", "publisher": "Scientific Reports", "year": 2023, "url": "https://pubmed.ncbi.nlm.nih.gov/37679503/", "type": "survey", "authors": "Walters WH, Wilder EI", "expertise": "Manhattan College researchers checked all 636 citations from 84 chatbot-written literature reviews" },
+    { "id": "howard-2012", "title": "Nutritional content of supermarket ready meals and recipes by television chefs in the United Kingdom: cross sectional study", "publisher": "BMJ", "year": 2012, "url": "https://pubmed.ncbi.nlm.nih.gov/23247976/", "type": "survey", "authors": "Howard S, Adams J, White M", "expertise": "NHS and Newcastle University public-health researchers; 100 chef recipes vs 100 ready meals against WHO guidelines" },
+    { "id": "angelsen-2023", "title": "Healthiness and environmental impact of dinner recipes vary widely across developed countries", "publisher": "Nature Food", "year": 2023, "url": "https://pubmed.ncbi.nlm.nih.gov/37156979/", "type": "survey", "authors": "Angelsen A, Starke AD, Trattner C", "expertise": "University of Bergen study of 600 cookbook and online dinner recipes from three countries" },
+    { "id": "icmr-dgi-2024", "title": "Dietary Guidelines for Indians", "publisher": "ICMR-National Institute of Nutrition", "year": 2024, "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf", "type": "guideline", "authors": "ICMR-National Institute of Nutrition, Hyderabad", "expertise": "India's national dietary guidelines; see the sections on visible fats, repeated heating of oils, and salt" },
+    { "id": "who-healthy-diet", "title": "Healthy diet (fact sheet)", "publisher": "World Health Organization", "year": 2026, "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet", "type": "guideline", "authors": "World Health Organization", "expertise": "WHO global recommendations on salt, free sugars, fats and fruit and vegetables; updated January 2026" },
+    { "id": "brown-2004", "title": "Carotenoid bioavailability is higher from salads ingested with full-fat than with fat-reduced salad dressings as measured with electrochemical detection", "publisher": "American Journal of Clinical Nutrition", "year": 2004, "url": "https://pubmed.ncbi.nlm.nih.gov/15277161/", "type": "rct", "authors": "Brown MJ, Ferruzzi MG, Nguyen ML, Cooper DA, Eldridge AL, Schwartz SJ, White WS", "expertise": "Iowa State randomised crossover of 7 adults; small, but a direct measurement of absorption" },
+    { "id": "garvey-2020", "title": "Factors influencing the sensory perception of reformulated baked confectionary products", "publisher": "Critical Reviews in Food Science and Nutrition", "year": 2020, "url": "https://pubmed.ncbi.nlm.nih.gov/30668147/", "type": "review", "authors": "Garvey EC, O'Sullivan MG, Kerry JP, Kilcawley KN", "expertise": "Teagasc and University College Cork food scientists review sugar and fat roles in cakes, biscuits and muffins" },
+    { "id": "therdthai-2022", "title": "Sugar, salt and fat reduction of bakery products", "publisher": "Advances in Food and Nutrition Research", "year": 2022, "url": "https://pubmed.ncbi.nlm.nih.gov/35595396/", "type": "review", "authors": "Therdthai N", "expertise": "Kasetsart University food product development chapter on the functions of sugar, salt and fat in baking" },
+    { "id": "sahin-2019", "title": "Sugar reduction in bakery products: Current strategies and sourdough technology as a potential novel approach", "publisher": "Food Research International", "year": 2019, "url": "https://pubmed.ncbi.nlm.nih.gov/31732069/", "type": "review", "authors": "Sahin AW, Zannini E, Coffey A, Arendt EK", "expertise": "University College Cork cereal science group; details sugar's interactions with starch, gluten, yeast and air" },
+    { "id": "belz-2012", "title": "The impact of salt reduction in bread: a review", "publisher": "Critical Reviews in Food Science and Nutrition", "year": 2012, "url": "https://pubmed.ncbi.nlm.nih.gov/22452731/", "type": "review", "authors": "Belz MC, Ryan LA, Arendt EK", "expertise": "University College Cork review of salt's technological roles in bread dough and loaf quality" },
+    { "id": "girgis-2003", "title": "A one-quarter reduction in the salt content of bread can be made without detection", "publisher": "European Journal of Clinical Nutrition", "year": 2003, "url": "https://pubmed.ncbi.nlm.nih.gov/12700625/", "type": "rct", "authors": "Girgis S, Neal B, Prescott J, Prendergast J, Dumbrell S, Turner C, Woodward M", "expertise": "Single-blind randomised trial in 110 Sydney hospital staff, University of Sydney" },
+    { "id": "johnson-2019", "title": "Sources of Dietary Salt in North and South India Estimated from 24 Hour Dietary Recall", "publisher": "Nutrients", "year": 2019, "url": "https://pubmed.ncbi.nlm.nih.gov/30717304/", "type": "survey", "authors": "Johnson C, Santos JA, Sparks E, Raj TS, Mohan S, Garg V, Rogers K, Maulik PK, Prabhakaran D, Neal B, Webster J", "expertise": "George Institute and Public Health Foundation of India survey of 1,283 adults, rural, urban and slum areas" },
+    { "id": "beauchamp-1987", "title": "Failure to compensate decreased dietary sodium with increased table salt usage", "publisher": "JAMA", "year": 1987, "url": "https://pubmed.ncbi.nlm.nih.gov/3682116/", "type": "cohort", "authors": "Beauchamp GK, Bertino M, Engelman K", "expertise": "Monell Chemical Senses Center 14-week clinical research centre feeding study; single group, not randomised, only 11 students" },
+    { "id": "bertino-1982", "title": "Long-term reduction in dietary sodium alters the taste of salt", "publisher": "American Journal of Clinical Nutrition", "year": 1982, "url": "https://pubmed.ncbi.nlm.nih.gov/7148734/", "type": "cohort", "authors": "Bertino M, Beauchamp GK, Engelman K", "expertise": "Monell Chemical Senses Center 5-month study of salt taste with a control group (randomisation not reported); small, classic sensory study" },
+    { "id": "wise-2016", "title": "Reduced dietary intake of simple sugars alters perceived sweet taste intensity but not perceived pleasantness", "publisher": "American Journal of Clinical Nutrition", "year": 2016, "url": "https://pubmed.ncbi.nlm.nih.gov/26607941/", "type": "rct", "authors": "Wise PM, Nattress L, Flammer LJ, Beauchamp GK", "expertise": "Monell Center randomised 5-month study, 33 adults; two co-authors were PepsiCo R&D staff" },
+    { "id": "anderson-2015", "title": "Effects of a behavioral intervention that emphasizes spices and herbs on adherence to recommended sodium intake: results of the SPICE randomized clinical trial", "publisher": "American Journal of Clinical Nutrition", "year": 2015, "url": "https://pubmed.ncbi.nlm.nih.gov/26269371/", "type": "rct", "authors": "Anderson CA, Cobb LK, Miller ER 3rd, Woodward M, Appel LJ, et al.", "expertise": "Johns Hopkins randomised trial, 40 adults in Baltimore, 24-hour urine sodium as outcome" },
+    { "id": "neal-2021", "title": "Effect of Salt Substitution on Cardiovascular Events and Death (SSaSS)", "publisher": "New England Journal of Medicine", "year": 2021, "url": "https://pubmed.ncbi.nlm.nih.gov/34459569/", "type": "rct", "authors": "Neal B, Wu Y, Feng X, Zhang R, et al.", "expertise": "Cluster-randomised trial in 600 Chinese villages, 20,995 adults, funded by Australia's NHMRC" },
+    { "id": "who-lsss-2025", "title": "Use of lower-sodium salt substitutes: WHO guideline. A summary for policy makers", "publisher": "World Health Organization (summary hosted by The George Institute)", "year": 2025, "url": "https://www.georgeinstitute.org/sites/default/files/2025-05/lsss_guideline_summary_final.pdf", "type": "guideline", "authors": "World Health Organization", "expertise": "WHO conditional recommendation (low-certainty evidence) for potassium-enriched salt; flags hyperkalaemia risk with chronic kidney disease, potassium supplements or potassium-sparing diuretics" },
+    { "id": "xu-2026", "title": "Potassium-enriched salt for patients with hypertension: a Hypertension Australia and National Hypertension Taskforce of Australia Position Statement", "publisher": "Journal of Hypertension", "year": 2026, "url": "https://pubmed.ncbi.nlm.nih.gov/41230686/", "type": "guideline", "authors": "Xu X, Land MA, James S, Chow C, et al.", "expertise": "Position statement by Australian hypertension societies: switch 1:1 unless at risk of hyperkalaemia from kidney disease, potassium supplements, potassium-sparing diuretics or another reason; some authors are salt-substitute researchers" },
+    { "id": "blatt-2011", "title": "Hidden vegetables: an effective strategy to reduce energy intake and increase vegetable intake in adults", "publisher": "American Journal of Clinical Nutrition", "year": 2011, "url": "https://pubmed.ncbi.nlm.nih.gov/21289225/", "type": "rct", "authors": "Blatt AD, Roe LS, Rolls BJ", "expertise": "Penn State laboratory crossover trial, 41 adults, Barbara Rolls's energy-density group" },
+    { "id": "duyff-2011", "title": "Sodium Reduction in Canned Beans After Draining, Rinsing", "publisher": "Journal of Culinary Science & Technology", "year": 2011, "url": "https://doi.org/10.1080/15428052.2011.582405", "type": "survey", "authors": "Duyff RL, Mount JR, Jones JB", "expertise": "University of Tennessee food science lab analysis of 5 bean types, multiple brands (n = 90); rinsing was not significantly better than draining alone; PDF hosted by a bean canner" },
+    { "id": "reicks-2022", "title": "Impacts of A Taste of African Heritage: A Culinary Heritage Cooking Course", "publisher": "Journal of Nutrition Education and Behavior", "year": 2022, "url": "https://pubmed.ncbi.nlm.nih.gov/35151603/", "type": "cohort", "authors": "Reicks M, Gold A, Tran N, LeBlanc K", "expertise": "University of Minnesota pre-post evaluation, 586 participants in 21 states; no control group" },
+    { "id": "wolfson-2015", "title": "Is cooking at home associated with better diet quality or weight-loss intention?", "publisher": "Public Health Nutrition", "year": 2015, "url": "https://pubmed.ncbi.nlm.nih.gov/25399031/", "type": "survey", "authors": "Wolfson JA, Bleich SN", "expertise": "Johns Hopkins Bloomberg School analysis of NHANES 2007–2010, 9,569 US adults" },
+    { "id": "mills-2017", "title": "Frequency of eating home cooked meals and potential benefits for diet and health: cross-sectional analysis of a population-based cohort study", "publisher": "International Journal of Behavioral Nutrition and Physical Activity", "year": 2017, "url": "https://pubmed.ncbi.nlm.nih.gov/28818089/", "type": "cohort", "authors": "Mills S, Brown H, Wrieden W, White M, Adams J", "expertise": "Newcastle and Cambridge (CEDAR) analysis of a population-based cohort, 11,396 UK adults, with plasma vitamin C" },
+    { "id": "smith-2013", "title": "Trends in US home food preparation and consumption: analysis of national nutrition surveys and time use studies from 1965-1966 to 2007-2008", "publisher": "Nutrition Journal", "year": 2013, "url": "https://pubmed.ncbi.nlm.nih.gov/23577692/", "type": "survey", "authors": "Smith LP, Ng SW, Popkin BM", "expertise": "University of North Carolina analysis of 6 dietary surveys and 6 time-use studies over four decades" },
+    { "id": "monsivais-2014", "title": "Time spent on home food preparation and indicators of healthy eating", "publisher": "American Journal of Preventive Medicine", "year": 2014, "url": "https://pubmed.ncbi.nlm.nih.gov/25245799/", "type": "survey", "authors": "Monsivais P, Aggarwal A, Drewnowski A", "expertise": "University of Washington population survey of 1,319 Seattle-area adults" },
+    { "id": "atus-2025", "title": "American Time Use Survey, Table 1: Time spent in primary activities, 2025 annual averages", "publisher": "US Bureau of Labor Statistics", "year": 2026, "url": "https://www.bls.gov/news.release/atus.t01.htm", "type": "database", "authors": "US Bureau of Labor Statistics", "expertise": "Official US federal time-use statistics; row: food preparation and cleanup" },
+    { "id": "acs-2024", "title": "United States Commuting At A Glance: American Community Survey 1-Year Estimates", "publisher": "US Census Bureau", "year": 2025, "url": "https://www.census.gov/topics/employment/commuting/guidance/acs-1yr.html", "type": "database", "authors": "US Census Bureau", "expertise": "Official 2024 ACS commuting estimates: mean 27.2 minutes one way, 9.3% at 60 minutes or more" },
+    { "id": "li-2017", "title": "Selected nutrient analyses of fresh, fresh-stored, and frozen fruits and vegetables", "publisher": "Journal of Food Composition and Analysis", "year": 2017, "url": "https://digitalcommons.montclair.edu/nutr-foodstudies-facpubs/93/", "type": "survey", "authors": "Li L, Pegg RB, Eitenmiller RR, Chun JY, Kerrihard AL", "expertise": "University of Georgia food scientists; two-year lab analysis of 8 fruits and vegetables in triplicate" },
+    { "id": "rickman-2007a", "title": "Nutritional comparison of fresh, frozen and canned fruits and vegetables. Part 1. Vitamins C and B and phenolic compounds", "publisher": "Journal of the Science of Food and Agriculture", "year": 2007, "url": "https://doi.org/10.1002/jsfa.2825", "type": "review", "authors": "Rickman JC, Barrett DM, Bruhn CM", "expertise": "UC Davis Department of Food Science and Technology literature review" },
+    { "id": "rickman-2007b", "title": "Nutritional comparison of fresh, frozen, and canned fruits and vegetables II. Vitamin A and carotenoids, vitamin E, minerals and fiber", "publisher": "Journal of the Science of Food and Agriculture", "year": 2007, "url": "https://ucanr.edu/sites/default/files/2010-06/19188.pdf", "type": "review", "authors": "Rickman JC, Bruhn CM, Barrett DM", "expertise": "UC Davis food science review; minerals and fibre stable, sodium added by canning" },
+    { "id": "fdc-egg", "title": "Egg, whole, raw, fresh (FDC 171287)", "publisher": "USDA FoodData Central (SR Legacy)", "year": 2018, "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients", "type": "database", "authors": "USDA Agricultural Research Service", "expertise": "US national food composition database" },
+    { "id": "fdc-yogurt", "title": "Yogurt, Greek, plain, lowfat (FDC 170903)", "publisher": "USDA FoodData Central (SR Legacy)", "year": 2018, "url": "https://fdc.nal.usda.gov/food-details/170903/nutrients", "type": "database", "authors": "USDA Agricultural Research Service", "expertise": "US national food composition database" },
+    { "id": "fdc-rotisserie", "title": "Chicken, broilers or fryers, rotisserie, original seasoning, breast, meat only, cooked (FDC 171518)", "publisher": "USDA FoodData Central (SR Legacy)", "year": 2018, "url": "https://fdc.nal.usda.gov/food-details/171518/nutrients", "type": "database", "authors": "USDA Agricultural Research Service", "expertise": "US national food composition database; BBQ breast (FDC 171445) is similar at 328 mg sodium" },
+    { "id": "ducrot-2017", "title": "Meal planning is associated with food variety, diet quality and body weight status in a large sample of French adults", "publisher": "International Journal of Behavioral Nutrition and Physical Activity", "year": 2017, "url": "https://pubmed.ncbi.nlm.nih.gov/28153017/", "type": "cohort", "authors": "Ducrot P, Méjean C, Aroumougame V, Ibanez G, Allès B, Kesse-Guyot E, Hercberg S, Péneau S", "expertise": "Inserm NutriNet-Santé cross-sectional analysis, 40,554 French adults, repeated 24-h records" },
+    { "id": "fda-storage", "title": "Refrigerator & Freezer Storage Chart", "publisher": "US Food and Drug Administration", "year": 2018, "url": "https://www.fda.gov/media/74435/download", "type": "guideline", "authors": "US Food and Drug Administration", "expertise": "Federal food-safety storage limits for refrigerated (4 °C) and frozen foods" },
+    { "id": "anad", "title": "Eating Disorders Helpline", "publisher": "ANAD (National Association of Anorexia Nervosa and Associated Disorders)", "year": 2026, "url": "https://anad.org/get-support/eating-disorders-helpline/", "type": "fact-sheet", "authors": "ANAD", "expertise": "US nonprofit offering a free, peer-staffed eating-disorder helpline" }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "slug": "recomp-for-real",
+  "title": "Skinny-fat? Lift, eat dal",
+  "dek": "Normal weight, soft middle, diabetes in the family? Build muscle and trim fat together, judged by strength, not the scale.",
+  "skim": [
+    "Lift full-body two or three times a week: squat, push, pull, hinge, carry.",
+    "Eat protein at every meal: dal with rice, curd, paneer, chana, eggs.",
+    "Judge by strength and the belt notch; ask your doctor about HbA1c."
+  ],
+  "hand": {
+    "word": "बदलाव",
+    "latin": "badlaav",
+    "gloss": "change"
+  },
+  "kind": "goal",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    9,
+    10
+  ],
+  "when": "New-year and back-to-routine restarts",
+  "personas": [
+    "P-A06",
+    "P-A02"
+  ],
+  "intents": [
+    "skinny fat",
+    "skinny fat what to do",
+    "skinny fat indian",
+    "should i bulk or cut",
+    "bulk or cut skinny fat",
+    "body recomp",
+    "lose fat and gain muscle at the same time",
+    "build muscle and lose fat",
+    "thin but flabby",
+    "normal bmi but fat",
+    "thin with belly",
+    "thin outside fat inside",
+    "normal weight obesity",
+    "how much protein do i need",
+    "do i need protein powder",
+    "dubla hai par pet nikla hai",
+    "recompisition",
+    "lift and eat dal"
+  ],
+  "tags": [
+    "appearance",
+    "recomposition",
+    "thin-fat",
+    "lifting",
+    "protein",
+    "south-asian"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "char-carrot",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Skinny-fat is real, and very desi",
+      "steps": [
+        {
+          "text": "Jeans fit. The scale says normal. But stairs wind you, your arms are thin, there's a soft middle, and Papa has diabetes. Hi, skinny-fat.",
+          "cue": "👖 jeans fit, but",
+          "beats": [
+            "Jeans fit. The scale says normal.",
+            "But stairs wind you, your arms are thin, there's a soft middle, and Papa has diabetes.",
+            "Hi, skinny-fat."
+          ],
+          "mark": "Hi, skinny-fat."
+        },
+        {
+          "text": "Doctors call it normal-weight obesity: normal BMI, high body fat. It's linked to metabolic syndrome and higher mortality. The scale can't see it.",
+          "cue": "⚖️ scale can't see it",
+          "fact": {
+            "claim": "Normal weight obesity, a normal BMI with high body fat percentage, is associated with higher risk of metabolic syndrome, cardiometabolic dysfunction and higher mortality.",
+            "src": "oliveros2014"
+          },
+          "beats": [
+            "Doctors call it normal-weight obesity: normal BMI, high body fat.",
+            "It's linked to metabolic syndrome and higher mortality.",
+            "The scale can't see it."
+          ],
+          "mark": "The scale can't see it."
+        },
+        {
+          "text": "It starts early. Indian newborns in a Pune study had less muscle and smaller organs than UK babies, yet kept their body fat. Thin outside, padded inside.",
+          "cue": "👶 thin-fat baby",
+          "fact": {
+            "claim": "Rural Pune newborns were smaller than Southampton babies in all measurements, with small abdominal viscera and low muscle mass but relatively preserved body fat.",
+            "src": "yajnik2003"
+          },
+          "beats": [
+            "It starts early.",
+            "Indian newborns in a Pune study had less muscle and smaller organs than UK babies, yet kept their body fat.",
+            "Thin outside, padded inside."
+          ],
+          "mark": "Thin outside, padded inside."
+        },
+        {
+          "text": "By six, Indian boys had lower BMI than UK boys but more body fat, and both Indian boys and girls were more insulin resistant. It's a pattern, not your fault.",
+          "cue": "🧒 by age six",
+          "fact": {
+            "claim": "Rural Indian children aged about 6 had lower BMI than white UK children, yet boys had 4.5% more body fat, and both sexes were more insulin resistant.",
+            "src": "lakshmi2012"
+          },
+          "beats": [
+            "By six, Indian boys had lower BMI than UK boys but more body fat, and both Indian boys and girls were more insulin resistant.",
+            "It's a pattern, not your fault."
+          ],
+          "mark": "a pattern, not your fault"
+        }
+      ]
+    },
+    {
+      "title": "The plan: lift, eat dal, sleep",
+      "steps": [
+        {
+          "text": "Full-body lifting, two or three times a week. Training each muscle at least twice weekly beat once for growth. Squat, push, pull, hinge, carry.",
+          "cue": "🏋️ 2–3 times a week",
+          "fact": {
+            "claim": "A meta-analysis concluded that major muscle groups should be trained at least twice a week to maximise growth.",
+            "src": "schoenfeld2016"
+          },
+          "beats": [
+            "Full-body lifting, two or three times a week.",
+            "Training each muscle at least twice weekly beat once for growth.",
+            "Squat, push, pull, hinge, carry."
+          ],
+          "mark": "two or three times a week"
+        },
+        {
+          "text": "Lifting alone also trims body fat and visceral fat, no diet needed. That's recomposition: roughly the same weight, a different body underneath.",
+          "cue": "🔄 same weight, new body",
+          "fact": {
+            "claim": "In a meta-analysis of randomised trials in healthy adults, full-body resistance training without diet change reduced body fat percentage, fat mass and visceral fat.",
+            "src": "wewege2022"
+          },
+          "beats": [
+            "Lifting alone also trims body fat and visceral fat, no diet needed.",
+            "That's recomposition: roughly the same weight, a different body underneath."
+          ],
+          "mark": "Lifting alone also trims body fat"
+        },
+        {
+          "text": "Cereal-heavy thalis can fall short on protein quality. Pulses and milk fix it: dal with rice, curd on the side, paneer, chana, eggs if you eat them.",
+          "cue": "🥣 dal + rice + curd",
+          "fact": {
+            "claim": "Cereal-dominated Indian diets carry a risk of low protein quality; the authors call for greater intake of high-quality proteins such as pulses and milk.",
+            "src": "minocha2017"
+          },
+          "beats": [
+            "Cereal-heavy thalis can fall short on protein quality.",
+            "Pulses and milk fix it: dal with rice, curd on the side, paneer, chana, eggs if you eat them."
+          ],
+          "mark": "Pulses and milk fix it"
+        },
+        {
+          "text": "Protein at every meal, with a ceiling: past a moderate daily amount, extra stopped adding muscle. A good thali gets there. No powder required.",
+          "cue": "🥚 every meal",
+          "fact": {
+            "claim": "In a meta-analysis of resistance-training trials, protein intake beyond about 1.6 g/kg/day gave no further gain in lean mass.",
+            "src": "morton2018"
+          },
+          "beats": [
+            "Protein at every meal, with a ceiling: past a moderate daily amount, extra stopped adding muscle.",
+            "A good thali gets there. No powder required."
+          ],
+          "mark": "Protein at every meal"
+        },
+        {
+          "text": "Don't crash-cut. The goal is more muscle, not less food. Full meals, a snack before the gym, dinner after it.",
+          "cue": "🍛 more muscle, not less food",
+          "beats": [
+            "Don't crash-cut. The goal is more muscle, not less food.",
+            "Full meals, a snack before the gym, dinner after it."
+          ],
+          "mark": "more muscle, not less food"
+        }
+      ]
+    },
+    {
+      "title": "Score it without a scale",
+      "steps": [
+        {
+          "text": "The scale may barely move, because muscle in and fat out can cancel. Judge by the belt notch, a heavier squat, stairs without stopping.",
+          "cue": "🪢 belt notch",
+          "beats": [
+            "The scale may barely move, because muscle in and fat out can cancel.",
+            "Judge by the belt notch, a heavier squat, stairs without stopping."
+          ],
+          "mark": "Judge by the belt notch"
+        },
+        {
+          "text": "Diabetes in the family? For Asians, risk climbs below the usual BMI cut-off of 25. Ask your doctor about fasting sugar or HbA1c, whatever you weigh.",
+          "cue": "🩺 test anyway",
+          "fact": {
+            "claim": "A WHO expert consultation found a substantial proportion of Asian people at high risk of type 2 diabetes and cardiovascular disease at BMIs below 25.",
+            "src": "who2004"
+          },
+          "beats": [
+            "Diabetes in the family? For Asians, risk climbs below the usual BMI cut-off of 25.",
+            "Ask your doctor about fasting sugar or HbA1c, whatever you weigh."
+          ],
+          "mark": "fasting sugar or HbA1c"
+        },
+        {
+          "text": "Sleep is where the lifting pays off. Short sleep made young men about a quarter hungrier. Seven-ish hours keeps the plan easy.",
+          "cue": "😴 seven-ish hours",
+          "fact": {
+            "claim": "Two nights of sleep restriction in healthy young men lowered leptin, raised ghrelin and increased hunger by about a quarter.",
+            "src": "spiegel2004"
+          },
+          "beats": [
+            "Sleep is where the lifting pays off.",
+            "Short sleep made young men about a quarter hungrier.",
+            "Seven-ish hours keeps the plan easy."
+          ],
+          "mark": "Seven-ish hours"
+        },
+        {
+          "text": "If chasing a body has become skipped meals or anxious rest days, read 'Recovery comes first'. ANAD's helpline is free.",
+          "cue": "🤍 check in",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline.",
+            "src": "anad"
+          },
+          "beats": [
+            "If chasing a body has become skipped meals or anxious rest days, read 'Recovery comes first'.",
+            "ANAD's helpline is free."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Quick check",
+    "items": [
+      {
+        "q": "Can a normal BMI hide a health risk?",
+        "options": [
+          "No, normal BMI means healthy",
+          "Yes, high body fat at normal BMI carries metabolic risk",
+          "Only after 60"
+        ],
+        "answer": 1,
+        "why": "Normal-weight obesity is linked to metabolic syndrome and higher mortality.",
+        "src": "oliveros2014"
+      },
+      {
+        "q": "What lifts the protein quality of a rice or roti meal?",
+        "options": [
+          "More rice",
+          "Dal and milk or curd",
+          "A sugary drink"
+        ],
+        "answer": 1,
+        "why": "Pulses and milk improve protein quality in cereal-heavy Indian diets.",
+        "src": "minocha2017"
+      },
+      {
+        "q": "How often should you train each muscle?",
+        "options": [
+          "At least twice a week",
+          "Once a month",
+          "Twice a day"
+        ],
+        "answer": 0,
+        "why": "Twice a week beat once a week for muscle growth in a meta-analysis.",
+        "src": "schoenfeld2016"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your recomp card",
+    "checklist": [
+      "Book two or three full-body sessions this week",
+      "Log one lift each session: weight and reps",
+      "Pair every rice or roti meal with dal, chana, rajma, paneer, curd or eggs",
+      "Have protein at breakfast: besan chilla, eggs, curd or paneer bhurji",
+      "Pick one non-scale marker to track: belt notch, stairs, or a squat number",
+      "If diabetes runs in your family, book a check-up and ask about HbA1c",
+      "Aim for the same bedtime five nights this week"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Moong dal",
+      "Rajma",
+      "Kala chana",
+      "Besan",
+      "Paneer",
+      "Plain curd",
+      "Milk",
+      "Eggs",
+      "Peanuts",
+      "Frozen spinach",
+      "Seasonal fruit"
+    ],
+    "calendar": [
+      {
+        "title": "Full-body lift",
+        "time": "18:30",
+        "minutes": 45,
+        "repeat": "weekly",
+        "count": 12,
+        "note": "Copy to a second day for twice a week. Log one lift after."
+      },
+      {
+        "title": "Monthly strength check",
+        "time": "10:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "Compare your logged lifts and your belt notch. Not the scale."
+      }
+    ],
+    "prompt": "You are my training-and-food coach. Ground rules: whole foods only, no supplements, no calorie counting or calorie targets, no weight-loss promises, Indian home kitchen friendly, and tell me when something should go to a doctor. My situation: I'm a normal weight but feel 'skinny-fat': not much muscle, a soft middle, and diabetes runs in my family. I want to build muscle and trim fat at roughly the same weight. Help me plan two or three full-body sessions a week, protein from dal, curd, paneer, chana and eggs at every meal, a sleep habit, and non-scale ways to track progress, plus which check-ups to ask my doctor about. If anything I say sounds like under-eating or compulsive training, point me to a professional. Ask me three questions first, then give me a plan for this week."
+  },
+  "careLine": "With diabetes or heart disease in the family, ask your doctor about fasting sugar or HbA1c and lipids even at a normal weight. For a personal plan, a registered dietitian helps. If food or training feels compulsive, call ANAD's free helpline at 1-888-375-7767 (weekdays).",
+  "related": [
+    "belly-fat-truth",
+    "screen-at-23",
+    "vegetarian-muscle",
+    "gym-beginner-plate"
+  ],
+  "refs": {
+    "oliveros2014": {
+      "title": "The concept of normal weight obesity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24438734/"
+    },
+    "yajnik2003": {
+      "title": "Neonatal anthropometry: the thin-fat Indian baby. The Pune Maternal Nutrition Study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12586996/"
+    },
+    "lakshmi2012": {
+      "title": "Differences in body composition and metabolic status between white U.K. and Asian Indian children (EarlyBird 24 and the Pune Maternal Nutrition Study)",
+      "url": "https://doi.org/10.1111/j.2047-6310.2012.00063.x"
+    },
+    "schoenfeld2016": {
+      "title": "Effects of resistance training frequency on measures of muscle hypertrophy: a systematic review and meta-analysis",
+      "url": "https://doi.org/10.1007/s40279-016-0543-8"
+    },
+    "wewege2022": {
+      "title": "The effect of resistance training in healthy adults on body fat percentage, fat mass and visceral fat: a systematic review and meta-analysis",
+      "url": "https://doi.org/10.1007/s40279-021-01562-2"
+    },
+    "minocha2017": {
+      "title": "Dietary protein and the health-nutrition-agriculture connection in India",
+      "url": "https://doi.org/10.3945/jn.116.243980"
+    },
+    "morton2018": {
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608"
+    },
+    "who2004": {
+      "title": "Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies",
+      "url": "https://doi.org/10.1016/S0140-6736(03)15268-3"
+    },
+    "spiegel2004": {
+      "title": "Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15583226/"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

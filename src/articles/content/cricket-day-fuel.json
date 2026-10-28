@@ -1,0 +1,321 @@
+{
+  "slug": "cricket-day-fuel",
+  "title": "Six hours on the field",
+  "dek": "A match day is a long, stop-start endurance event in the sun. Fuel it like one.",
+  "skim": [
+    "Carb-based breakfast, a full water bottle, and a refill plan.",
+    "Small carbs every hour: banana, dates, chikki; enjoy the tea-break samosa.",
+    "After stumps, carbs plus protein; heat symptoms mean stop, shade, fluids."
+  ],
+  "hand": {
+    "word": "मैच",
+    "latin": "match",
+    "gloss": "match day"
+  },
+  "kind": "train",
+  "season": "summer",
+  "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "when": "Club and weekend cricket season",
+  "personas": [
+    "P-X5"
+  ],
+  "intents": [
+    "cricket diet",
+    "match day food",
+    "fast bowler diet",
+    "tea break snack",
+    "cricket heat",
+    "fielding all day tired",
+    "what to eat before a cricket match",
+    "what to eat during cricket match",
+    "weekend cricket nutrition",
+    "cricket in the heat water",
+    "cramps during cricket",
+    "club cricket food",
+    "t20 vs full day match food",
+    "cricket recovery food",
+    "dizzy fielding in sun"
+  ],
+  "tags": [
+    "fitness",
+    "cricket",
+    "endurance",
+    "carbohydrate",
+    "heat",
+    "hydration"
+  ],
+  "sensitive": false,
+  "motif": "sun",
+  "art": "a-cookout",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Before the toss",
+      "steps": [
+        {
+          "text": "Six hours, one tea break, a July sun and a fielding spot nobody wanted. Fuel it like a long run, because that's what it is.",
+          "cue": "🏏 long day",
+          "beats": [
+            "Six hours, one tea break, a July sun and a fielding spot nobody wanted.",
+            "Fuel it like a long run, because that's what it is."
+          ],
+          "mark": "Fuel it like a long run"
+        },
+        {
+          "text": "Honest note: we found almost no cricket-specific food studies. So this uses general sports-nutrition guidance, which fits long, stop-start days well.",
+          "cue": "🔍 honest note",
+          "beats": [
+            "Honest note: we found almost no cricket-specific food studies.",
+            "So this uses general sports-nutrition guidance, which fits long, stop-start days well."
+          ],
+          "mark": "general sports-nutrition guidance"
+        },
+        {
+          "text": "Breakfast built on carbs: poha with peanuts, idli-sambar, or paratha with dahi. Sports-nutrition groups agree food type, amount and timing shape performance.",
+          "cue": "🍚 carb breakfast",
+          "fact": {
+            "claim": "AND, Dietitians of Canada and ACSM joint position (Thomas 2016): performance and recovery are enhanced by well-chosen nutrition strategies, including type, amount and timing of food and fluid.",
+            "src": "thomas2016"
+          },
+          "beats": [
+            "Breakfast built on carbs: poha with peanuts, idli-sambar, or paratha with dahi.",
+            "Sports-nutrition groups agree food type, amount and timing shape performance."
+          ],
+          "mark": "Breakfast built on carbs"
+        },
+        {
+          "text": "Bring a big water bottle and refill it all day. CDC's tip: light-yellow or clear urine usually means you're drinking enough.",
+          "cue": "💧 refill",
+          "fact": {
+            "claim": "CDC 'About Heat and Your Health': carry a water bottle and refill it throughout the day; light yellow or clear urine usually means you are drinking enough.",
+            "src": "cdcHeat"
+          },
+          "beats": [
+            "Bring a big water bottle and refill it all day.",
+            "CDC's tip: light-yellow or clear urine usually means you're drinking enough."
+          ],
+          "mark": "refill it all day"
+        }
+      ]
+    },
+    {
+      "title": "Between overs and at tea",
+      "steps": [
+        {
+          "text": "For long, hard efforts past about 70 minutes, guidelines suggest roughly 30 to 60 g of carbs an hour, taken steadily. A match day qualifies.",
+          "cue": "⏱️ every hour",
+          "fact": {
+            "claim": "ISSN nutrient-timing position stand (Kerksick 2017): about 30–60 g carbohydrate per hour during extended (>60 min) high-intensity exercise, particularly beyond 70 minutes.",
+            "src": "kerksick2017"
+          },
+          "beats": [
+            "For long, hard efforts past about 70 minutes, guidelines suggest roughly 30 to 60 g of carbs an hour, taken steadily.",
+            "A match day qualifies."
+          ],
+          "mark": "taken steadily"
+        },
+        {
+          "text": "Desi carb maths: a 120 g banana is about 27 g of carbs. Two or three dates between overs add more, and they fit in a pocket.",
+          "cue": "🍌 banana maths",
+          "fact": {
+            "claim": "USDA FoodData Central (FDC 173944): raw banana has 22.84 g carbohydrate per 100 g, about 27 g per 120 g.",
+            "src": "fdcBanana"
+          },
+          "beats": [
+            "Desi carb maths: a 120 g banana is about 27 g of carbs.",
+            "Two or three dates between overs add more, and they fit in a pocket."
+          ],
+          "mark": "Desi carb maths"
+        },
+        {
+          "text": "Chikki works too: the 20 g of jaggery in a piece is about 17 g of carbs, with peanuts for company.",
+          "cue": "🥜 chikki",
+          "fact": {
+            "claim": "IFCT 2017 (I001): cane jaggery has 84.87 g carbohydrate per 100 g, about 17 g per 20 g.",
+            "src": "ifct"
+          },
+          "beats": [
+            "Chikki works too:",
+            "the 20 g of jaggery in a piece is about 17 g of carbs, with peanuts for company."
+          ],
+          "mark": "Chikki works too"
+        },
+        {
+          "text": "Tea-break samosa? Enjoy one. Add a banana and a full bottle so the last session doesn't fade. Try any new food at practice, never on match day.",
+          "cue": "🫖 tea break",
+          "beats": [
+            "Tea-break samosa? Enjoy one.",
+            "Add a banana and a full bottle so the last session doesn't fade.",
+            "Try any new food at practice, never on match day."
+          ],
+          "mark": "never on match day"
+        }
+      ]
+    },
+    {
+      "title": "After stumps",
+      "steps": [
+        {
+          "text": "Within a couple of hours, carbs plus protein: rajma-chawal, an egg roll, chana chaat with dahi. Pairing them helps refill when recovery is short.",
+          "cue": "🍛 refill",
+          "fact": {
+            "claim": "ISSN nutrient-timing position stand: when rapid glycogen restoration is needed (<4 h recovery), combining carbohydrate with protein is one recommended strategy.",
+            "src": "kerksick2017"
+          },
+          "beats": [
+            "Within a couple of hours, carbs plus protein: rajma-chawal, an egg roll, chana chaat with dahi.",
+            "Pairing them helps refill when recovery is short."
+          ],
+          "mark": "carbs plus protein"
+        },
+        {
+          "text": "Playing again tomorrow? Sleep is part of recovery. One sleepless night cut muscle protein synthesis by 18% in a small trial.",
+          "cue": "🌙 sleep",
+          "fact": {
+            "claim": "Lamon et al. 2021, randomised crossover in 13 young adults: one night of total sleep deprivation reduced muscle protein synthesis by 18%.",
+            "src": "lamon2021"
+          },
+          "beats": [
+            "Playing again tomorrow? Sleep is part of recovery.",
+            "One sleepless night cut muscle protein synthesis by 18% in a small trial."
+          ],
+          "mark": "Sleep is part of recovery."
+        },
+        {
+          "text": "Heat signs: cramps, unusually heavy sweating, dizziness, headache, weakness, nausea, short of breath. Stop, get shade and fluids, and get medical care if it doesn't settle.",
+          "cue": "🌡️ heat signs",
+          "fact": {
+            "claim": "CDC lists muscle cramping, unusually heavy sweating, shortness of breath, dizziness, headaches, weakness and nausea as symptoms of the body overheating, and advises knowing when to seek medical care.",
+            "src": "cdcHeat"
+          },
+          "beats": [
+            "Heat signs: cramps, unusually heavy sweating, dizziness, headache, weakness, nausea, short of breath.",
+            "Stop, get shade and fluids, and get medical care if it doesn't settle."
+          ],
+          "mark": "Stop, get shade and fluids"
+        },
+        {
+          "text": "Who it bends for: on blood-pressure or water pills, diabetic, or fasting through a match? Ask your doctor for your own fluid and fuel plan.",
+          "cue": "🩺 your plan",
+          "beats": [
+            "Who it bends for: on blood-pressure or water pills, diabetic, or fasting through a match?",
+            "Ask your doctor for your own fluid and fuel plan."
+          ],
+          "mark": "your own fluid and fuel plan"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Match-day check",
+    "items": [
+      {
+        "q": "Long, hard efforts past about 70 minutes. Carbs during?",
+        "options": [
+          "None until lunch",
+          "Roughly 30–60 g an hour, steadily",
+          "One big hit at tea"
+        ],
+        "answer": 1,
+        "why": "The ISSN suggests about 30–60 g carbohydrate an hour for extended hard exercise.",
+        "src": "kerksick2017"
+      },
+      {
+        "q": "Dizzy, headachy and cramping at fine leg in the heat. First move?",
+        "options": [
+          "Push through the over",
+          "Stop, shade, fluids; get care if it doesn't settle",
+          "Have a coffee"
+        ],
+        "answer": 1,
+        "why": "CDC lists these as overheating symptoms and says know when to seek medical care.",
+        "src": "cdcHeat"
+      },
+      {
+        "q": "A good post-match meal when you play again tomorrow?",
+        "options": [
+          "Just a soda",
+          "Rajma-chawal or chana chaat with dahi",
+          "Skip dinner"
+        ],
+        "answer": 1,
+        "why": "Carbohydrate with protein helps refill fast when recovery time is short.",
+        "src": "kerksick2017"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your match-day card",
+    "checklist": [
+      "Carb-based breakfast: poha, idli-sambar or paratha with dahi",
+      "Pack a big water bottle and know where to refill",
+      "Bag: bananas, dates, chikki for small carbs every hour",
+      "Test any new snack at practice, never on match day",
+      "After stumps: carbs plus protein within a couple of hours",
+      "Learn the heat signs and agree a shade-and-fluids plan with the captain"
+    ],
+    "shop": [
+      "Poha",
+      "Peanuts",
+      "Bananas",
+      "Dates",
+      "Chikki",
+      "Rajma",
+      "Rice",
+      "Dahi",
+      "Eggs",
+      "Lemons"
+    ],
+    "calendar": [
+      {
+        "title": "Pack the match-day bag",
+        "time": "20:00",
+        "minutes": 10,
+        "repeat": "weekly",
+        "count": 12,
+        "note": "Bottle, bananas, dates, chikki, cap."
+      }
+    ],
+    "prompt": "Be my practical older sister who plays club cricket. I play long weekend matches in summer heat, often fielding for hours, with one tea break.\nGround rules: whole foods only, no supplements, gels or sports-drink sales pitches, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me with a match-day breakfast, what to carry for small carbs every hour, a fluid plan, a post-match meal, and heat warning signs.\nIf I mention medicines, diabetes or fasting, tell me to check my plan with a doctor.\nAsk me three questions first, then give me a plan for this Saturday."
+  },
+  "careLine": "Heat symptoms that don't settle with shade and fluids need medical care; if someone is confused, faints or collapses, call 911. If you take blood-pressure or water pills, have diabetes, or fast during matches, ask your doctor for your own fluid and fuel plan.",
+  "related": [
+    "fuel-inside-the-long-run",
+    "marathon-monday",
+    "lifting-at-forty-five",
+    "snack-duty"
+  ],
+  "refs": {
+    "thomas2016": {
+      "title": "Position of the Academy of Nutrition and Dietetics, Dietitians of Canada, and the American College of Sports Medicine: Nutrition and Athletic Performance",
+      "url": "https://doi.org/10.1016/j.jand.2015.12.006"
+    },
+    "cdcHeat": {
+      "title": "About Heat and Your Health",
+      "url": "https://www.cdc.gov/heat-health/about/index.html"
+    },
+    "kerksick2017": {
+      "title": "International society of sports nutrition position stand: nutrient timing",
+      "url": "https://doi.org/10.1186/s12970-017-0189-4"
+    },
+    "fdcBanana": {
+      "title": "Bananas, raw (USDA FoodData Central, FDC 173944)",
+      "url": "https://fdc.nal.usda.gov/food-details/173944/nutrients"
+    },
+    "ifct": {
+      "title": "Indian Food Composition Tables 2017",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf"
+    },
+    "lamon2021": {
+      "title": "The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment",
+      "url": "https://doi.org/10.14814/phy2.14660"
+    }
+  }
+}

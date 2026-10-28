@@ -1,0 +1,322 @@
+{
+  "slug": "the-late-dinner-clock",
+  "title": "Late dinner and your body clock",
+  "dek": "The same food eaten later made people hungrier and shifted their metabolism. What that means for a 10 pm desi dinner.",
+  "skim": [
+    "Move the heavy part of dinner earlier when your day allows.",
+    "Keep the late plate light: dal, sabzi, dahi.",
+    "Test it for two weeks and rate heartburn, sleep and hunger."
+  ],
+  "hand": {
+    "word": "रात का खाना",
+    "latin": "raat ka khaana",
+    "gloss": "dinner"
+  },
+  "kind": "sleep",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Weeknights when dinner lands at 10 pm",
+  "personas": ["P-W2"],
+  "intents": [
+    "late dinner",
+    "eating late at night",
+    "is eating at 10 pm bad",
+    "body clock eating",
+    "circadian eating",
+    "10 pm dinner",
+    "late dinner weight gain",
+    "late dinner acidity",
+    "heartburn after late dinner",
+    "how long before bed should i eat",
+    "indian families eat late",
+    "work late dinner late",
+    "dinner after gym at night",
+    "raat ko der se khana"
+  ],
+  "tags": ["timing", "sleep", "dinner", "reflux", "work"],
+  "sensitive": false,
+  "motif": "stars",
+  "art": "scene-timing",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The tightest trial",
+      "steps": [
+        {
+          "text": "It's 10:15 pm and the dal is finally ready. Standup ran late, then the gym, then the T. Here's what eating this late actually changes.",
+          "cue": "🕙 10:15 pm",
+          "beats": [
+            "It's 10:15 pm and the dal is finally ready.",
+            "Standup ran late, then the gym, then the T.",
+            "Here's what eating this late actually changes."
+          ],
+          "mark": "what eating this late actually changes"
+        },
+        {
+          "text": "At a Boston hospital, 16 adults ate identical meals on two schedules, one about four hours later. Food, sleep, light and activity were all held steady.",
+          "cue": "🏥 held steady",
+          "fact": {
+            "claim": "Vujović et al. 2022: randomised crossover trial in 16 adults with overweight or obesity at Brigham and Women's Hospital comparing late versus early isocaloric eating while controlling nutrient intake, physical activity, sleep and light exposure.",
+            "src": "vujovic2022"
+          },
+          "beats": [
+            "At a Boston hospital, 16 adults ate identical meals on two schedules, one about four hours later.",
+            "Food, sleep, light and activity were all held steady."
+          ],
+          "mark": "identical meals on two schedules"
+        },
+        {
+          "text": "Same food, later: people were hungrier, and the balance of hunger and fullness hormones, ghrelin and leptin, tilted toward hunger.",
+          "cue": "📢 hungrier",
+          "fact": {
+            "claim": "Vujović et al. 2022: late eating increased hunger and the waketime and 24-h ghrelin:leptin ratio.",
+            "src": "vujovic2022"
+          },
+          "beats": [
+            "Same food, later: people were hungrier,",
+            "and the balance of hunger and fullness hormones, ghrelin and leptin, tilted toward hunger."
+          ],
+          "mark": "Same food, later: people were hungrier"
+        },
+        {
+          "text": "They also burned a little less energy while awake, and fat-tissue genes leaned toward storing fat rather than releasing it.",
+          "cue": "🧬 storage mode",
+          "fact": {
+            "claim": "Vujović et al. 2022: late eating decreased waketime energy expenditure and altered adipose tissue gene expression in a direction consistent with decreased lipolysis and increased adipogenesis.",
+            "src": "vujovic2022"
+          },
+          "beats": [
+            "They also burned a little less energy while awake,",
+            "and fat-tissue genes leaned toward storing fat rather than releasing it."
+          ],
+          "mark": "fat-tissue genes leaned toward storing"
+        },
+        {
+          "text": "In separate lab work, the same meal gave 17% higher blood sugar at 8 pm than at 8 am, partly from the body clock itself.",
+          "cue": "🌗 clock effect",
+          "fact": {
+            "claim": "Morris et al. 2015: in controlled laboratory protocols separating the circadian system from behaviour, post-meal glucose was 17% higher in the biological evening (8 pm) than the morning (8 am).",
+            "src": "morris2015"
+          },
+          "beats": [
+            "In separate lab work, the same meal gave 17% higher blood sugar at 8 pm than at 8 am,",
+            "partly from the body clock itself."
+          ],
+          "mark": "partly from the body clock itself"
+        }
+      ]
+    },
+    {
+      "title": "Why the clock matters",
+      "steps": [
+        {
+          "text": "Scientists call it circadian misalignment: eating and being awake while your inner clock is pushing for sleep. Like a kitchen taking orders after the chef went home.",
+          "cue": "👩‍🍳 chef's gone",
+          "fact": {
+            "claim": "Chaput et al. 2023 review defines circadian misalignment as wakefulness and food intake occurring when the internal circadian system is promoting sleep.",
+            "src": "chaput2023"
+          },
+          "beats": [
+            "Scientists call it circadian misalignment:",
+            "eating and being awake while your inner clock is pushing for sleep.",
+            "Like a kitchen taking orders after the chef went home."
+          ],
+          "mark": "circadian misalignment"
+        },
+        {
+          "text": "Late dinners and short nights often travel together, and sleep matters on its own. In a real-life trial, sleeping more led people to eat less.",
+          "cue": "🛏️ sleep too",
+          "fact": {
+            "claim": "Tasali et al. 2022 RCT: extending sleep by about 1.2 h per night in short sleepers with overweight reduced objectively measured energy intake over 2 weeks.",
+            "src": "tasali2022"
+          },
+          "beats": [
+            "Late dinners and short nights often travel together, and sleep matters on its own.",
+            "In a real-life trial, sleeping more led people to eat less."
+          ],
+          "mark": "sleeping more led people to eat less"
+        },
+        {
+          "text": "Genes bend the rule. In 845 Spanish adults, a late glucose test hit carriers of a common melatonin-receptor variant, MTNR1B, harder.",
+          "cue": "🧬 bends for some",
+          "fact": {
+            "claim": "Garaulet et al. 2022 randomised crossover in 845 Spanish adults: glucose tolerance was worse with a glucose load 1 h versus 4 h before bedtime, and carriers of the MTNR1B risk variant were affected more.",
+            "src": "garaulet2022"
+          },
+          "beats": [
+            "Genes bend the rule.",
+            "In 845 Spanish adults, a late glucose test hit carriers of a common melatonin-receptor variant, MTNR1B, harder."
+          ],
+          "mark": "Genes bend the rule."
+        },
+        {
+          "text": "Night shift, or a family that eats at 10? The rule still points earlier where you can. 'Night shift, fed right' and 'Night owl? Move the plate' adapt it.",
+          "cue": "🌃 shift life",
+          "beats": [
+            "Night shift, or a family that eats at 10?",
+            "The rule still points earlier where you can.",
+            "'Night shift, fed right' and 'Night owl? Move the plate' adapt it."
+          ],
+          "mark": "points earlier where you can"
+        }
+      ]
+    },
+    {
+      "title": "Desi-dinner tweaks",
+      "steps": [
+        {
+          "text": "Move the heavy part earlier: rice, rotis or fried sides at a 6 pm snack or a bigger lunch. Keep the late plate light: dal, sabzi, dahi.",
+          "cue": "🍲 split dinner",
+          "beats": [
+            "Move the heavy part earlier: rice, rotis or fried sides at a 6 pm snack or a bigger lunch.",
+            "Keep the late plate light: dal, sabzi, dahi."
+          ],
+          "mark": "Move the heavy part earlier"
+        },
+        {
+          "text": "Heartburn at night? Gastroenterologists suggest no meals in the 2 to 3 hours before bed. The evidence is low quality, but it's a cheap, safe test.",
+          "cue": "🔥 reflux",
+          "fact": {
+            "claim": "The American College of Gastroenterology guideline suggests avoiding meals within 2-3 hours of bedtime for reflux, a conditional recommendation on low-quality evidence.",
+            "src": "katz2022"
+          },
+          "beats": [
+            "Heartburn at night?",
+            "Gastroenterologists suggest no meals in the 2 to 3 hours before bed.",
+            "The evidence is low quality, but it's a cheap, safe test."
+          ],
+          "mark": "a cheap, safe test"
+        },
+        {
+          "text": "A small snack near bed isn't a late dinner. In reviewed trials, small bedtime snacks didn't look harmful; large late meals were the problem.",
+          "cue": "🥛 small is fine",
+          "fact": {
+            "claim": "Kinsey & Ormsbee 2015 review: small snacks (about 150 kcal) near bedtime did not appear harmful in the trials reviewed, whereas large late meals did.",
+            "src": "kinsey2015"
+          },
+          "beats": [
+            "A small snack near bed isn't a late dinner.",
+            "In reviewed trials, small bedtime snacks didn't look harmful; large late meals were the problem."
+          ],
+          "mark": "isn't a late dinner"
+        },
+        {
+          "text": "Try it for two weeks: finish dinner earlier on weeknights, then rate heartburn, sleep and breakfast hunger 1 to 5 each morning.",
+          "cue": "📓 two weeks",
+          "beats": [
+            "Try it for two weeks: finish dinner earlier on weeknights,",
+            "then rate heartburn, sleep and breakfast hunger 1 to 5 each morning."
+          ],
+          "mark": "Try it for two weeks"
+        },
+        {
+          "text": "Honest limits: the Boston trial was short, small and in adults with overweight. Timing matters, but less than what and how much you eat.",
+          "cue": "⚖️ keep perspective",
+          "fact": {
+            "claim": "Vujović et al. 2022 was a short inpatient crossover in 16 adults with overweight or obesity; real-world effect size is unknown.",
+            "src": "vujovic2022"
+          },
+          "beats": [
+            "Honest limits: the Boston trial was short, small and in adults with overweight.",
+            "Timing matters, but less than what and how much you eat."
+          ],
+          "mark": "Timing matters, but less"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Late-dinner check",
+    "items": [
+      {
+        "q": "In the Boston trial, what changed when the same food was eaten later?",
+        "options": [
+          "Nothing measurable",
+          "People were hungrier and burned a little less while awake",
+          "People slept much longer"
+        ],
+        "answer": 1,
+        "why": "Late eating raised hunger and the ghrelin:leptin ratio and lowered waketime energy expenditure.",
+        "src": "vujovic2022"
+      },
+      {
+        "q": "Night-time heartburn. What's the cheap first test?",
+        "options": [
+          "Lie down right after dinner",
+          "Finish meals 2 to 3 hours before bed",
+          "Skip dinner entirely"
+        ],
+        "answer": 1,
+        "why": "Gastroenterologists suggest it, on low-quality evidence; it's safe and easy to try.",
+        "src": "katz2022"
+      },
+      {
+        "q": "Does the late-eating effect hit everyone equally?",
+        "options": [
+          "Yes, exactly the same",
+          "No: carriers of an MTNR1B variant were hit harder",
+          "Only people over 70"
+        ],
+        "answer": 1,
+        "why": "In 845 adults, a common melatonin-receptor variant made the late glucose test worse.",
+        "src": "garaulet2022"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your late-dinner card",
+    "checklist": [
+      "On late nights, have a 6 pm snack with the rice or roti part",
+      "Keep the 10 pm plate light: dal, sabzi, dahi",
+      "Heartburn? Finish eating 2 to 3 hours before bed for two weeks",
+      "A small bedtime snack is fine; a big late meal is the one to move",
+      "Rate heartburn, sleep and breakfast hunger 1 to 5 each morning",
+      "Protect sleep too: late dinners and short nights travel together"
+    ],
+    "shop": ["Moong dal", "Masoor dal", "Dahi", "Seasonal sabzi", "Bananas", "Roasted chana", "Peanuts", "Poha"],
+    "calendar": [
+      {
+        "title": "6 pm snack: the heavy part",
+        "time": "18:00",
+        "minutes": 10,
+        "repeat": "weekdays",
+        "count": 10,
+        "note": "Roti, poha or rice now, so the late plate can be light."
+      }
+    ],
+    "prompt": "Be my practical older sister who reads the research. My dinners often land at 9 or 10 pm because of work, the commute or family timing.\nGround rules: whole foods only, no supplements, no calorie counting, no skipped meals, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me split dinner so the heavy part comes earlier, suggest light late plates with dal, sabzi or dahi, and set up a two-week test where I rate heartburn, sleep and breakfast hunger.\nIf I mention heartburn most weeks, trouble swallowing, vomiting or chest pain, tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Heartburn most weeks, trouble swallowing, vomiting, or weight loss you didn't intend needs a doctor; chest pain needs 911. If you work nights and sleep badly, ask your doctor about shift-work sleep problems.",
+  "related": ["night-owl-plate", "night-shift-plate", "sleep-more-eat-less", "the-walk-after"],
+  "refs": {
+    "vujovic2022": {
+      "title": "Late isocaloric eating increases hunger, decreases energy expenditure, and modifies metabolic pathways in adults with overweight and obesity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36198293/"
+    },
+    "morris2015": {
+      "title": "Endogenous circadian system and circadian misalignment impact glucose tolerance via separate mechanisms in humans",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25870289/"
+    },
+    "chaput2023": {
+      "title": "The role of insufficient sleep and circadian misalignment in obesity",
+      "url": "https://doi.org/10.1038/s41574-022-00747-7"
+    },
+    "tasali2022": {
+      "title": "Effect of sleep extension on objectively assessed energy intake among adults with overweight in real-life settings: a randomized clinical trial",
+      "url": "https://doi.org/10.1001/jamainternmed.2021.8098"
+    },
+    "garaulet2022": {
+      "title": "Interplay of dinner timing and MTNR1B type 2 diabetes risk variant on glucose tolerance and insulin secretion: a randomized crossover trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35015083/"
+    },
+    "katz2022": {
+      "title": "ACG clinical guideline for the diagnosis and management of gastroesophageal reflux disease",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34807007/"
+    },
+    "kinsey2015": {
+      "title": "The health impact of nighttime eating: old and new perspectives",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25859885/"
+    }
+  }
+}

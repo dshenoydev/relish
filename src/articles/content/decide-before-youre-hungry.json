@@ -1,0 +1,361 @@
+{
+  "slug": "decide-before-youre-hungry",
+  "title": "Decide before you're hungry",
+  "dek": "Most food choices happen at the store, the cart or the app, not the fridge. Make them there, while you're fed.",
+  "skim": [
+    "Choose lunch by 10 am and dinner at breakfast, before the hunger.",
+    "Decide at the store or in the cart, after a meal, not at the fridge.",
+    "At the plate: sabzi or dal first, eat slowly, and plan the comeback."
+  ],
+  "hand": {
+    "word": "पहले से",
+    "latin": "pehle se",
+    "gloss": "ahead of time"
+  },
+  "kind": "mind",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Before the 1 pm rumble or the 7 pm app scroll",
+  "personas": [
+    "P-W2",
+    "P-W1",
+    "P-W3"
+  ],
+  "intents": [
+    "order ahead",
+    "should i order lunch in advance",
+    "meal decision fatigue",
+    "what to eat tonight",
+    "can't decide what to eat",
+    "shopping hungry",
+    "never shop hungry",
+    "i always order junk when i'm hungry",
+    "delivery app at 8 pm again",
+    "too tired to decide dinner",
+    "eat slower",
+    "does eating slowly help",
+    "vegetables before rice",
+    "sabzi first then roti",
+    "office lunch healthy choice",
+    "hate meal planning",
+    "khana kya banau aaj"
+  ],
+  "tags": [
+    "planning",
+    "defaults",
+    "office",
+    "delivery",
+    "mindset"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-shop",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Why the store and the app win",
+      "steps": [
+        {
+          "text": "6:40 pm, Red Line, phone open to the delivery app. Hungry-you is ordering for three people. Fed-you, at 10 am, would have picked something else.",
+          "cue": "📱 6:40 pm app",
+          "beats": [
+            "6:40 pm, Red Line, phone open to the delivery app.",
+            "Hungry-you is ordering for three people.",
+            "Fed-you, at 10 am, would have picked something else."
+          ],
+          "mark": "Hungry-you is ordering for three people."
+        },
+        {
+          "text": "The rule: choose the meal before the hunger, not during it. Your future self gets a calm planner instead of a starving one.",
+          "cue": "🧭 choose early",
+          "beats": [
+            "The rule: choose the meal before the hunger, not during it.",
+            "Your future self gets a calm planner instead of a starving one."
+          ],
+          "mark": "choose the meal before the hunger"
+        },
+        {
+          "text": "In field studies at a workplace cafeteria and a university, lunches ordered well ahead were lighter than lunches ordered to eat right away.",
+          "cue": "🕙 order ahead",
+          "fact": {
+            "claim": "VanEpps, Downs & Loewenstein 2015 (J Marketing Research), three field studies: longer delays between ordering and picking up lunch were associated with fewer calories; advance orders had about 100 fewer calories (about 10%) than orders for immediate consumption.",
+            "src": "vanepps2015"
+          },
+          "beats": [
+            "In field studies at a workplace cafeteria and a university,",
+            "lunches ordered well ahead were lighter than lunches ordered to eat right away."
+          ],
+          "mark": "lunches ordered well ahead were lighter"
+        },
+        {
+          "text": "Same logic at home: decide at the store or in the cart, not at the fridge. By the time you're staring into the fridge, the choosing already happened.",
+          "cue": "🛒 the store decides",
+          "beats": [
+            "Same logic at home: decide at the store or in the cart, not at the fridge.",
+            "By the time you're staring into the fridge, the choosing already happened."
+          ],
+          "mark": "decide at the store"
+        },
+        {
+          "text": "Planning ahead goes with eating better. In 40,554 French adults, meal planners ate more varied food and met guidelines more often. Observational, but a good sign.",
+          "cue": "📝 planners eat varied",
+          "fact": {
+            "claim": "Ducrot et al. 2017, NutriNet-Santé (40,554 adults): meal planning was associated with greater food variety and better adherence to nutritional guidelines. Cross-sectional.",
+            "src": "ducrot2017"
+          },
+          "beats": [
+            "Planning ahead goes with eating better.",
+            "In 40,554 French adults, meal planners ate more varied food and met guidelines more often.",
+            "Observational, but a good sign."
+          ],
+          "mark": "meal planners ate more varied food"
+        }
+      ]
+    },
+    {
+      "title": "Set it up once",
+      "steps": [
+        {
+          "text": "Order lunch by 10 am. Canteen app, tiffin service, or a text to your flatmate: choose before the 11:30 rumble starts.",
+          "cue": "⏰ lunch by 10",
+          "beats": [
+            "Order lunch by 10 am.",
+            "Canteen app, tiffin service, or a text to your flatmate: choose before the 11:30 rumble starts."
+          ],
+          "mark": "Order lunch by 10 am."
+        },
+        {
+          "text": "Keep one repeat basket: dal, rice, atta, eggs, dahi, frozen peas, onions, tomatoes, a fruit. Reorder it weekly. 'Order groceries, skip the aisle' has the full list.",
+          "cue": "🧺 repeat basket",
+          "beats": [
+            "Keep one repeat basket: dal, rice, atta, eggs, dahi, frozen peas, onions, tomatoes, a fruit.",
+            "Reorder it weekly.",
+            "'Order groceries, skip the aisle' has the full list."
+          ],
+          "mark": "Keep one repeat basket"
+        },
+        {
+          "text": "Fill the cart after a meal, never before. Hungry-you shops for a party. Fed-you shops for a Tuesday.",
+          "cue": "🍽️ shop fed",
+          "beats": [
+            "Fill the cart after a meal, never before.",
+            "Hungry-you shops for a party.",
+            "Fed-you shops for a Tuesday."
+          ],
+          "mark": "Fill the cart after a meal"
+        },
+        {
+          "text": "Short night? Pick dinner at breakfast. Across 11 studies, people ate more after short sleep, so the evening decision is the one most worth making early.",
+          "cue": "😴 decide at breakfast",
+          "fact": {
+            "claim": "Al Khatib et al. 2017 meta-analysis (11 studies, n = 172): partial sleep deprivation increased energy intake by about 385 kcal/day with no significant change in total energy expenditure.",
+            "src": "alkhatib2017"
+          },
+          "beats": [
+            "Short night? Pick dinner at breakfast.",
+            "Across 11 studies, people ate more after short sleep, so the evening decision is the one most worth making early."
+          ],
+          "mark": "Pick dinner at breakfast."
+        },
+        {
+          "text": "Hate planning? Skip the weekly plan. Set three defaults: two no-think breakfasts and one order-out night with the order chosen today. That's the whole system.",
+          "cue": "3️⃣ three defaults",
+          "beats": [
+            "Hate planning? Skip the weekly plan.",
+            "Set three defaults: two no-think breakfasts and one order-out night with the order chosen today.",
+            "That's the whole system."
+          ],
+          "mark": "Set three defaults"
+        }
+      ]
+    },
+    {
+      "title": "At the plate",
+      "steps": [
+        {
+          "text": "Sabzi or dal first, rice and roti after. In people with type 2 diabetes, eating vegetables before carbs lowered the after-meal rise in glucose.",
+          "cue": "🥬 sabzi first",
+          "fact": {
+            "claim": "Imai et al. 2014 review of their studies in Japanese patients with type 2 diabetes: eating vegetables before carbohydrates lowered postprandial glucose and insulin and glycaemic excursions versus the reverse order (randomised crossover for the acute CGM comparison).",
+            "src": "imai2014"
+          },
+          "beats": [
+            "Sabzi or dal first, rice and roti after.",
+            "In people with type 2 diabetes, eating vegetables before carbs lowered the after-meal rise in glucose."
+          ],
+          "mark": "Sabzi or dal first"
+        },
+        {
+          "text": "The honest limit: in a 16-week pilot trial in prediabetes, carbs-last coaching didn't beat standard advice on HbA1c or glucose tolerance. A good habit, not a cure.",
+          "cue": "🔬 the limit",
+          "fact": {
+            "claim": "Shukla et al. 2023 pilot RCT (45 adults with prediabetes, 16 weeks): changes in weight, HbA1c and glucose tolerance were similar between carbohydrate-last food-order counselling and standard counselling; the food-order group increased vegetable and protein intake.",
+            "src": "shukla2023"
+          },
+          "beats": [
+            "The honest limit: in a 16-week pilot trial in prediabetes, carbs-last coaching didn't beat standard advice on HbA1c or glucose tolerance.",
+            "A good habit, not a cure."
+          ],
+          "mark": "A good habit, not a cure."
+        },
+        {
+          "text": "Slow down. Across 22 studies, eating more slowly meant eating less, and people were no hungrier afterwards, even hours later. Put the spoon down between bites.",
+          "cue": "🥄 spoon down",
+          "fact": {
+            "claim": "Robinson et al. 2014 meta-analysis of 22 studies: a slower eating rate was associated with lower energy intake than a faster rate (SMD 0.45), with no significant relation between eating rate and hunger at the end of the meal or up to 3.5 h later.",
+            "src": "robinson2014"
+          },
+          "beats": [
+            "Slow down.",
+            "Across 22 studies, eating more slowly meant eating less, and people were no hungrier afterwards, even hours later.",
+            "Put the spoon down between bites."
+          ],
+          "mark": "no hungrier afterwards"
+        },
+        {
+          "text": "Who it bends for: on insulin or diabetes tablets, ask your doctor before changing meal times or order. Pregnant, or a teen still growing? Plan meals, never skip them.",
+          "cue": "💊 ask first",
+          "beats": [
+            "Who it bends for: on insulin or diabetes tablets, ask your doctor before changing meal times or order.",
+            "Pregnant, or a teen still growing? Plan meals, never skip them."
+          ],
+          "mark": "ask your doctor before changing meal times"
+        },
+        {
+          "text": "Plan went sideways anyway? Write the comeback rule now: next meal, normal size, no making up. Relapse-prevention programmes plan for the lapse ahead of time, on purpose.",
+          "cue": "🔁 comeback rule",
+          "fact": {
+            "claim": "Larimer, Palmer & Marlatt 1999: Marlatt's relapse-prevention model includes identifying high-risk situations, managing lapses and restructuring the person's perception of the relapse process as core interventions.",
+            "src": "larimer1999"
+          },
+          "beats": [
+            "Plan went sideways anyway?",
+            "Write the comeback rule now: next meal, normal size, no making up.",
+            "Relapse-prevention programmes plan for the lapse ahead of time, on purpose."
+          ],
+          "mark": "next meal, normal size, no making up"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Decide-early check",
+    "items": [
+      {
+        "q": "When does a lunch order tend to come out lighter?",
+        "options": [
+          "When you order it at the counter, starving",
+          "When you order it well ahead, before you're hungry",
+          "It makes no difference"
+        ],
+        "answer": 1,
+        "why": "In field studies, lunches ordered well ahead had fewer calories than lunches ordered to eat right away.",
+        "src": "vanepps2015"
+      },
+      {
+        "q": "Eating more slowly makes you hungrier later. True?",
+        "options": [
+          "Yes, you'll snack more by evening",
+          "No: across 22 studies, people ate less and were no hungrier afterwards",
+          "Only at dinner"
+        ],
+        "answer": 1,
+        "why": "A meta-analysis found slower eating lowered intake with no rise in hunger up to 3.5 hours later.",
+        "src": "robinson2014"
+      },
+      {
+        "q": "Does eating sabzi before rice cure prediabetes?",
+        "options": [
+          "Yes, in a month",
+          "It lowers the after-meal spike, but a 16-week trial found no extra long-term benefit",
+          "It makes glucose worse"
+        ],
+        "answer": 1,
+        "why": "The acute effect is real; a small 16-week pilot didn't beat standard advice on HbA1c.",
+        "src": "shukla2023"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your decide-early card",
+    "checklist": [
+      "Order or pack lunch by 10 am",
+      "After a short night, pick dinner at breakfast",
+      "Save one repeat grocery basket and reorder it weekly",
+      "Fill the cart after a meal, never before",
+      "Choose your order-out night and its order ahead of time",
+      "At the plate: sabzi or dal first, spoon down between bites",
+      "Write your comeback rule: next meal, normal size, no making up"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Rice",
+      "Atta",
+      "Eggs",
+      "Dahi",
+      "Frozen peas",
+      "Frozen spinach",
+      "Onions",
+      "Tomatoes",
+      "Bananas",
+      "Roasted chana"
+    ],
+    "calendar": [
+      {
+        "title": "Lunch decided?",
+        "time": "10:00",
+        "minutes": 5,
+        "repeat": "weekdays",
+        "count": 10,
+        "note": "Order, pack or text your lunch choice now, before the hunger starts."
+      },
+      {
+        "title": "Fill the grocery cart (after dinner)",
+        "time": "20:30",
+        "minutes": 15,
+        "repeat": "weekly",
+        "count": 4,
+        "note": "Reorder the repeat basket, then add the week's extras while you're fed."
+      }
+    ],
+    "prompt": "Be my practical older sister who reads the research. I make most of my food choices when I'm already hungry: at the canteen, on the delivery app, or in front of the fridge.\nGround rules: whole foods only, no supplements, no calorie counting, no skipped meals or making up for food, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me set up decisions ahead of time: a 10 am lunch habit, a repeat grocery basket, two no-think breakfasts and one planned order-out night with the order chosen in advance.\nIf I take insulin or diabetes medicine, remind me to check meal-timing changes with my doctor.\nIf planning starts turning into strict rules, anxiety, fasting or making up for food, point me to a doctor and the ANAD helpline.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you take insulin or diabetes medicine, ask your doctor or diabetes team before changing when or in what order you eat. If planning food turns into strict rules, fear or skipped meals, read 'Recovery comes first' or call ANAD's free helpline (1-888-375-7767, weekdays).",
+  "related": [
+    "cart-not-aisle",
+    "plans-for-people-who-hate-plans",
+    "when-hunger-is-lying",
+    "back-on-track"
+  ],
+  "refs": {
+    "vanepps2015": {
+      "title": "Advance Ordering for Healthier Eating? Field Experiments on the Relationship between the Meal Order–Consumption Time Delay and Meal Content",
+      "url": "https://doi.org/10.1509/jmr.14.0234"
+    },
+    "ducrot2017": {
+      "title": "Meal planning is associated with food variety, diet quality and body weight status in a large sample of French adults",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/"
+    },
+    "alkhatib2017": {
+      "title": "The effects of partial sleep deprivation on energy balance: a systematic review and meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27804960/"
+    },
+    "imai2014": {
+      "title": "Effect of eating vegetables before carbohydrates on glucose excursions in patients with type 2 diabetes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24426184/"
+    },
+    "shukla2023": {
+      "title": "A Randomized Controlled Pilot Study of the Food Order Behavioral Intervention in Prediabetes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37892527/"
+    },
+    "robinson2014": {
+      "title": "A systematic review and meta-analysis examining the effect of eating rate on energy intake and hunger",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24847856/"
+    },
+    "larimer1999": {
+      "title": "Relapse prevention. An overview of Marlatt's cognitive-behavioral model",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10890810/"
+    }
+  }
+}

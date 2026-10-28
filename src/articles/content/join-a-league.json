@@ -1,0 +1,289 @@
+{
+  "slug": "join-a-league",
+  "title": "Join a league, make friends",
+  "dek": "New city, no weekend plans? Adult leagues, drop-ins and pickup games: how to pick one and fuel it.",
+  "skim": [
+    "Sign up solo for a league, drop-in or pickup game this month.",
+    "Pick by who you'll see; try three things and keep your favourite.",
+    "Post-game dinner with protein and carbs; alternate drinks with water."
+  ],
+  "hand": {
+    "word": "साथ",
+    "latin": "saath",
+    "gloss": "together"
+  },
+  "kind": "quest",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any season, new in town",
+  "personas": ["P-Z3"],
+  "intents": [
+    "volo",
+    "adult league",
+    "pickup basketball",
+    "kickball league",
+    "new in the city friends",
+    "social sports",
+    "how to make friends as an adult",
+    "new to boston no friends",
+    "adult sports league for beginners",
+    "join a team alone",
+    "pickleball near me beginner",
+    "fun things to do after work boston",
+    "what to eat after a game",
+    "drinks after league sleep",
+    "naye shehar mein dost kaise banaye"
+  ],
+  "tags": ["movement", "adults", "friends", "sport", "side-quests"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-cookout",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Your options",
+      "steps": [
+        {
+          "text": "New city, new job, and your weekend plans are laundry. Moving with other people is one of the easiest ways to meet ones who aren't coworkers.",
+          "cue": "🧺 laundry plans",
+          "beats": [
+            "New city, new job, and your weekend plans are laundry.",
+            "Moving with other people is one of the easiest ways to meet ones who aren't coworkers."
+          ],
+          "mark": "Moving with other people"
+        },
+        {
+          "text": "Social leagues like Volo run weekly games with playoffs, single-game drop-ins and pickup, and you can sign up solo. Kickball counts. So does trivia.",
+          "cue": "⚽ sign up solo",
+          "fact": {
+            "claim": "Volo Sports offers leagues with weekly games and playoffs, drop-ins to sub into a single game, and pickups; players can sign up solo, with friends or as a full team. Sports listed include kickball, volleyball, pickleball and trivia.",
+            "src": "volo"
+          },
+          "beats": [
+            "Social leagues like Volo run weekly games with playoffs, single-game drop-ins and pickup, and you can sign up solo.",
+            "Kickball counts. So does trivia."
+          ],
+          "mark": "you can sign up solo"
+        },
+        {
+          "text": "Want to test the waters at home first? NHS Fitness Studio has aerobic, strength, and Pilates and yoga videos.",
+          "cue": "🏠 home first",
+          "fact": {
+            "claim": "NHS Fitness Studio lists aerobic, strength and resistance, and Pilates and yoga exercise videos.",
+            "src": "nhsFitnessStudio"
+          },
+          "beats": [
+            "Want to test the waters at home first?",
+            "NHS Fitness Studio has aerobic, strength, and Pilates and yoga videos."
+          ],
+          "mark": "test the waters at home first"
+        },
+        {
+          "text": "In 80,306 British adults, racket sports and swimming were linked to a lower risk of dying during the study. Observational, so pickleball is an invitation, not a prescription.",
+          "cue": "🏓 an invitation",
+          "fact": {
+            "claim": "Oja et al. 2017 cohort of 80,306 British adults: racket sports (HR 0.53) and swimming (HR 0.72) were associated with lower all-cause mortality. Observational.",
+            "src": "oja2017"
+          },
+          "beats": [
+            "In 80,306 British adults, racket sports and swimming were linked to a lower risk of dying during the study.",
+            "Observational, so pickleball is an invitation, not a prescription."
+          ],
+          "mark": "an invitation, not a prescription"
+        }
+      ]
+    },
+    {
+      "title": "Choosing yours",
+      "steps": [
+        {
+          "text": "Pick by who you'll see, not by what it burns. The best league is the one where you'd miss the people if you skipped.",
+          "cue": "👥 the people",
+          "beats": [
+            "Pick by who you'll see, not by what it burns.",
+            "The best league is the one where you'd miss the people if you skipped."
+          ],
+          "mark": "Pick by who you'll see"
+        },
+        {
+          "text": "Try three for a month each: a league, a drop-in class, a run club. Keep the one you look forward to on a bad day.",
+          "cue": "🧪 try three",
+          "beats": [
+            "Try three for a month each: a league, a drop-in class, a run club.",
+            "Keep the one you look forward to on a bad day."
+          ],
+          "mark": "Try three for a month each"
+        },
+        {
+          "text": "Choosing it yourself matters. In a review of 66 studies, motivation that felt like your own was consistently linked to exercising more.",
+          "cue": "🫵 your choice",
+          "fact": {
+            "claim": "Teixeira et al. 2012 systematic review of 66 studies: autonomous forms of motivation were consistently positively related to exercise. Mostly correlational.",
+            "src": "teixeira2012"
+          },
+          "beats": [
+            "Choosing it yourself matters.",
+            "In a review of 66 studies, motivation that felt like your own was consistently linked to exercising more."
+          ],
+          "mark": "Choosing it yourself matters."
+        },
+        {
+          "text": "If giving back matters to you, Volo's nonprofit, the Volo Kids Foundation, runs free youth sports, and players can volunteer or coach.",
+          "cue": "🧒 give back",
+          "fact": {
+            "claim": "Volo Kids Foundation, Volo's nonprofit arm, creates free youth sports programs; players can volunteer, coach or donate.",
+            "src": "volo"
+          },
+          "beats": [
+            "If giving back matters to you, Volo's nonprofit, the Volo Kids Foundation, runs free youth sports, and players can volunteer or coach."
+          ],
+          "mark": "runs free youth sports"
+        }
+      ]
+    },
+    {
+      "title": "After the game",
+      "steps": [
+        {
+          "text": "Post-game dinner: rajma-chawal, egg bhurji with roti, a chana wrap with salad. Protein, a carb, a vegetable. That's the whole recipe.",
+          "cue": "🍛 post-game",
+          "beats": [
+            "Post-game dinner: rajma-chawal, egg bhurji with roti, a chana wrap with salad.",
+            "Protein, a carb, a vegetable. That's the whole recipe."
+          ],
+          "mark": "Protein, a carb, a vegetable."
+        },
+        {
+          "text": "Bar after kickball? Alcohol helps you fall asleep faster but disrupts the second half of the night. Alternate with water, or make yours a lime soda.",
+          "cue": "🍋 lime soda",
+          "fact": {
+            "claim": "Ebrahim et al. 2013 review: alcohol shortens sleep onset and consolidates the first half of sleep, but sleep disruption increases in the second half of the night.",
+            "src": "ebrahim2013"
+          },
+          "beats": [
+            "Bar after kickball?",
+            "Alcohol helps you fall asleep faster but disrupts the second half of the night.",
+            "Alternate with water, or make yours a lime soda."
+          ],
+          "mark": "disrupts the second half of the night"
+        },
+        {
+          "text": "Bring a water bottle to every game, and a banana for the bag. Sticky July evening on the Esplanade? Refill at halftime.",
+          "cue": "💧 bottle",
+          "beats": [
+            "Bring a water bottle to every game, and a banana for the bag.",
+            "Sticky July evening on the Esplanade? Refill at halftime."
+          ],
+          "mark": "Bring a water bottle"
+        },
+        {
+          "text": "The rule bends for some bodies. Pregnant, new to exercise after years off, or living with a heart, lung or joint condition? Ask your doctor, then pick a gentler league.",
+          "cue": "🩺 bends",
+          "beats": [
+            "The rule bends for some bodies.",
+            "Pregnant, new to exercise after years off, or living with a heart, lung or joint condition?",
+            "Ask your doctor, then pick a gentler league."
+          ],
+          "mark": "pick a gentler league"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "League check",
+    "items": [
+      {
+        "q": "No friends to make a team with. Can you still join an adult league?",
+        "options": [
+          "No, you need a full team",
+          "Yes, many let you sign up solo",
+          "Only if you're already good"
+        ],
+        "answer": 1,
+        "why": "Volo, for example, lets you sign up solo, with friends or as a team.",
+        "src": "volo"
+      },
+      {
+        "q": "Racket players died less often in a British cohort. What does that show?",
+        "options": [
+          "Pickleball is a medicine",
+          "A link worth noticing, not proof of cause",
+          "Other sports don't help"
+        ],
+        "answer": 1,
+        "why": "It was observational; swimming, aerobics and cycling also looked good.",
+        "src": "oja2017"
+      },
+      {
+        "q": "Drinks after the game. What happens to your sleep?",
+        "options": [
+          "Deeper all night",
+          "Faster to fall asleep, more broken later",
+          "No effect"
+        ],
+        "answer": 1,
+        "why": "Alcohol shortens sleep onset but disrupts the second half of the night.",
+        "src": "ebrahim2013"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your league card",
+    "checklist": [
+      "Sign up solo for one league, drop-in or pickup game this month",
+      "Pick by who you'll see, not what it burns",
+      "Try three things for a month each and keep your favourite",
+      "Pack a water bottle and a banana in your game bag",
+      "Plan a post-game dinner with protein, a carb and a vegetable",
+      "Alternate any drinks with water, or have a lime soda"
+    ],
+    "shop": [
+      "Rajma",
+      "Rice",
+      "Eggs",
+      "Whole wheat roti or atta",
+      "Canned chana",
+      "Cucumbers",
+      "Tomatoes",
+      "Onions",
+      "Bananas",
+      "Limes"
+    ],
+    "calendar": [
+      {
+        "title": "League night",
+        "time": "19:00",
+        "minutes": 90,
+        "repeat": "weekly",
+        "count": 8,
+        "note": "Treat it like a standing plan with friends."
+      }
+    ],
+    "prompt": "Be my warm, practical older sister. I'm new to a city, working full time, and I want to make friends by moving: an adult league, a drop-in class, or pickup games.\nGround rules: people and fun first, no calorie counting, no weight talk, no supplements, easy whole-food dinners from an Indian home kitchen, and tell me when something needs a doctor.\nHelp me choose three options to try for a month each, how to show up alone without feeling awkward, and two quick post-game dinners.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Ask your doctor before starting if you're pregnant, haven't exercised in years, or have a heart, lung or joint condition, and stop and get checked if you have chest pain, fainting or unusual breathlessness during a game. If after-game drinking is creeping up, SAMHSA's free helpline is 1-800-662-4357.",
+  "related": ["side-quests", "first-trail", "cookout-season", "dry-month-plate"],
+  "refs": {
+    "volo": {
+      "title": "Volo Sports",
+      "url": "https://www.volosports.com/"
+    },
+    "nhsFitnessStudio": {
+      "title": "NHS Fitness Studio",
+      "url": "https://www.nhs.uk/conditions/nhs-fitness-studio/"
+    },
+    "oja2017": {
+      "title": "Associations of specific types of sports and exercise with all-cause and cardiovascular-disease mortality: a cohort study of 80 306 British adults",
+      "url": "https://doi.org/10.1136/bjsports-2016-096822"
+    },
+    "teixeira2012": {
+      "title": "Exercise, physical activity, and self-determination theory: a systematic review",
+      "url": "https://doi.org/10.1186/1479-5868-9-78"
+    },
+    "ebrahim2013": {
+      "title": "Alcohol and sleep I: effects on normal sleep",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23347102/"
+    }
+  }
+}

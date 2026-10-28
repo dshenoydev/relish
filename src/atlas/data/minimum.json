@@ -1,0 +1,2905 @@
+{
+ "profiles": [
+  {
+   "id": "strength-man-omnivore",
+   "label": "Man, 75 kg, lifting 4×/week, eats everything",
+   "sex": "male",
+   "age": 30,
+   "weightKg": 75,
+   "heightCm": 176,
+   "pattern": "omnivore",
+   "prototypes": [
+    {
+     "id": "strength",
+     "sessions": 4,
+     "minutes": 60,
+     "intensity": "vigorous"
+    }
+   ]
+  },
+  {
+   "id": "strength-woman-vegetarian",
+   "label": "Woman, 60 kg, lifting 4×/week, vegetarian with a South Asian kitchen",
+   "sex": "female",
+   "age": 28,
+   "weightKg": 60,
+   "heightCm": 163,
+   "pattern": "vegetarian",
+   "prototypes": [
+    {
+     "id": "strength",
+     "sessions": 4,
+     "minutes": 60,
+     "intensity": "vigorous"
+    }
+   ]
+  },
+  {
+   "id": "strength-woman-vegan",
+   "label": "Woman, 58 kg, lifting 3×/week, vegan",
+   "sex": "female",
+   "age": 32,
+   "weightKg": 58,
+   "heightCm": 165,
+   "pattern": "vegan",
+   "prototypes": [
+    {
+     "id": "strength",
+     "sessions": 3,
+     "minutes": 60,
+     "intensity": "vigorous"
+    }
+   ]
+  }
+ ],
+ "templates": [
+  {
+   "id": "omni-egg-mushroom-oats",
+   "slot": "breakfast",
+   "name": "Savoury oats with eggs, mushrooms and spinach",
+   "cuisine": "Home, anywhere",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:173904",
+     "as": "rolled oats",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:171287",
+     "as": "eggs (2 to 4)",
+     "min": 100,
+     "max": 200
+    },
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed white mushrooms",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach",
+     "min": 30,
+     "max": 100
+    },
+    {
+     "food": "usda:171267",
+     "as": "2% milk, vitamin D added",
+     "min": 150,
+     "max": 350
+    },
+    {
+     "food": "usda:171413",
+     "as": "olive oil",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "usda:169097",
+     "as": "an orange",
+     "min": 100,
+     "max": 200
+    }
+   ],
+   "method": "Cook the oats in the milk with a pinch of salt. Soften mushrooms and spinach in the oil, stir them in, top with eggs fried or soft-boiled. Orange on the side.",
+   "keeps": "Oats keep months; mushrooms 5 days in paper."
+  },
+  {
+   "id": "omni-greek-yogurt-bowl",
+   "slot": "breakfast",
+   "name": "Greek yogurt bowl with oats, berries, kiwi and seeds",
+   "cuisine": "No-cook, anywhere",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:170894",
+     "as": "plain Greek yogurt",
+     "min": 150,
+     "max": 400
+    },
+    {
+     "food": "usda:173904",
+     "as": "rolled oats",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:171711",
+     "as": "blueberries (frozen is fine)",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:168153",
+     "as": "kiwifruit",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170187",
+     "as": "walnuts",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:169414",
+     "as": "ground flaxseed",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:170556",
+     "as": "pumpkin seeds",
+     "min": 5,
+     "max": 25
+    }
+   ],
+   "method": "Stir oats and flax into the yogurt the night before or in the morning. Top with fruit, walnuts and pumpkin seeds.",
+   "keeps": "Assemble jars two days ahead; add nuts at serving."
+  },
+  {
+   "id": "omni-masala-omelette-toast",
+   "slot": "breakfast",
+   "name": "Masala omelette on wholewheat toast, a glass of milk and guava",
+   "cuisine": "Indian home breakfast",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:171287",
+     "as": "eggs (2 to 4)",
+     "min": 100,
+     "max": 200
+    },
+    {
+     "food": "usda:172688",
+     "as": "wholewheat bread",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 20,
+     "max": 60
+    },
+    {
+     "food": "usda:170457",
+     "as": "tomato",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:169997",
+     "as": "coriander leaves",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:171267",
+     "as": "2% milk, vitamin D added",
+     "min": 200,
+     "max": 400
+    },
+    {
+     "food": "usda:173044",
+     "as": "guava",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:171413",
+     "as": "oil",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed mushrooms, in the omelette",
+     "min": 20,
+     "max": 80
+    }
+   ],
+   "method": "Beat eggs with chopped onion, tomato, coriander, chilli and salt. Cook in the oil, fold over toast. Milk and a sliced guava alongside.",
+   "keeps": "Chop the vegetables for three days at once."
+  },
+  {
+   "id": "omni-fortified-cereal-milk",
+   "slot": "breakfast",
+   "name": "Fortified whole-grain cereal with milk, banana and walnuts",
+   "cuisine": "No-cook, anywhere",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:173884",
+     "as": "fortified whole-grain oat cereal (Cheerios-type)",
+     "min": 30,
+     "max": 70
+    },
+    {
+     "food": "usda:171267",
+     "as": "2% milk, vitamin D added",
+     "min": 250,
+     "max": 450
+    },
+    {
+     "food": "usda:170894",
+     "as": "plain Greek yogurt",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:173944",
+     "as": "banana",
+     "min": 60,
+     "max": 130
+    },
+    {
+     "food": "usda:170187",
+     "as": "walnuts",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:167762",
+     "as": "strawberries",
+     "min": 50,
+     "max": 150
+    }
+   ],
+   "method": "Cereal and milk in a bowl, Greek yogurt on top, banana and strawberries sliced over, walnuts crumbled in.",
+   "keeps": "Everything but the fruit keeps a week or more."
+  },
+  {
+   "id": "omni-chicken-rice-bowl",
+   "slot": "lunch",
+   "name": "Chicken, brown rice and black bean bowl",
+   "cuisine": "Tex-Mex style home bowl",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:173627",
+     "as": "chicken thigh, skinless",
+     "min": 120,
+     "max": 250
+    },
+    {
+     "food": "usda:169703",
+     "as": "brown rice, dry",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:173734",
+     "as": "black beans, dry",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:170379",
+     "as": "broccoli",
+     "min": 80,
+     "max": 200
+    },
+    {
+     "food": "usda:170108",
+     "as": "red bell pepper",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:171705",
+     "as": "avocado",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:168156",
+     "as": "lime juice",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:171413",
+     "as": "olive oil",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Roast chicken with cumin and paprika. Cook rice and beans in batches. Roast broccoli and pepper on the same tray. Finish with avocado and lime.",
+   "keeps": "Cooked rice, beans and chicken keep 4 days chilled."
+  },
+  {
+   "id": "omni-sardine-chickpea-salad",
+   "slot": "lunch",
+   "name": "Sardine, chickpea and kale salad with wholewheat bread",
+   "cuisine": "Mediterranean lunchbox",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:175139",
+     "as": "canned sardines in oil, drained, with bones",
+     "min": 60,
+     "max": 120
+    },
+    {
+     "food": "usda:173756",
+     "as": "chickpeas, dry",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:168421",
+     "as": "kale",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170457",
+     "as": "tomato",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:168409",
+     "as": "cucumber",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:173420",
+     "as": "feta",
+     "min": 15,
+     "max": 40
+    },
+    {
+     "food": "usda:171413",
+     "as": "olive oil",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:172688",
+     "as": "wholewheat bread",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:171287",
+     "as": "hard-boiled egg (1 to 2)",
+     "min": 50,
+     "max": 100
+    }
+   ],
+   "method": "Massage shredded kale with oil, lemon and salt. Toss with cooked chickpeas, flaked sardines, tomato, cucumber and crumbled feta. Bread on the side. Canned light tuna can stand in two or three days a week.",
+   "keeps": "Dressed kale holds 3 days; add fish at serving."
+  },
+  {
+   "id": "omni-beef-bean-chilli",
+   "slot": "lunch",
+   "name": "Beef and kidney bean chilli with corn tortillas",
+   "cuisine": "Southwestern US",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:171796",
+     "as": "ground beef 85% lean",
+     "min": 90,
+     "max": 180
+    },
+    {
+     "food": "usda:173744",
+     "as": "red kidney beans, dry",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:170051",
+     "as": "canned tomatoes",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:170108",
+     "as": "red bell pepper",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:175036",
+     "as": "corn tortillas",
+     "min": 50,
+     "max": 130
+    },
+    {
+     "food": "usda:171705",
+     "as": "avocado",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed mushrooms, chopped fine",
+     "min": 40,
+     "max": 100
+    }
+   ],
+   "method": "Brown the beef with onion, pepper, cumin and chilli powder. Add tomatoes and cooked beans, simmer 30 minutes. Warm tortillas, top with avocado.",
+   "keeps": "Freezes well; a big pot covers five lunches."
+  },
+  {
+   "id": "omni-turkey-pasta",
+   "slot": "lunch",
+   "name": "Wholewheat pasta with turkey ragù, spinach and parmesan",
+   "cuisine": "Italian home style",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:169738",
+     "as": "wholewheat pasta, dry",
+     "min": 60,
+     "max": 130
+    },
+    {
+     "food": "usda:171505",
+     "as": "ground turkey",
+     "min": 100,
+     "max": 200
+    },
+    {
+     "food": "usda:170459",
+     "as": "tomato paste",
+     "min": 15,
+     "max": 50
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:169291",
+     "as": "zucchini",
+     "min": 60,
+     "max": 180
+    },
+    {
+     "food": "usda:171247",
+     "as": "parmesan",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:171413",
+     "as": "olive oil",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:168557",
+     "as": "UV-exposed brown mushrooms",
+     "min": 40,
+     "max": 120
+    }
+   ],
+   "method": "Brown turkey in oil with garlic, add paste, grated zucchini and a splash of pasta water. Wilt the spinach in, toss with pasta, finish with parmesan.",
+   "keeps": "Sauce keeps 4 days; cook pasta fresh or undercook."
+  },
+  {
+   "id": "omni-salmon-potato-greens",
+   "slot": "dinner",
+   "name": "Baked salmon, potatoes, green beans and kale",
+   "cuisine": "Northern European style",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:175167",
+     "as": "salmon fillet",
+     "min": 100,
+     "max": 200
+    },
+    {
+     "food": "usda:170028",
+     "as": "potatoes, skin on",
+     "min": 150,
+     "max": 350
+    },
+    {
+     "food": "usda:169961",
+     "as": "green beans",
+     "min": 80,
+     "max": 200
+    },
+    {
+     "food": "usda:168421",
+     "as": "kale",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:171284",
+     "as": "plain yogurt (dill sauce)",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:167747",
+     "as": "lemon juice",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:171413",
+     "as": "olive oil",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Roast potato wedges 30 minutes, add salmon and beans for the last 12. Wilt kale in the pan juices. Yogurt with lemon and dill for sauce.",
+   "keeps": "Cook salmon fresh; potatoes roast ahead fine."
+  },
+  {
+   "id": "omni-mackerel-curry-rice",
+   "slot": "dinner",
+   "name": "Kerala-style mackerel curry with rice and greens",
+   "cuisine": "South Indian coast",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:175119",
+     "as": "Atlantic mackerel (not king mackerel)",
+     "min": 100,
+     "max": 200
+    },
+    {
+     "food": "usda:168877",
+     "as": "white rice, enriched, dry",
+     "min": 60,
+     "max": 130
+    },
+    {
+     "food": "usda:170051",
+     "as": "tomatoes",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:170173",
+     "as": "coconut milk",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "ifct:C002",
+     "as": "amaranth leaves (or spinach)",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "ifct:E064",
+     "as": "tamarind pulp",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Fry onion, ginger, garlic and curry leaves; add tomato, tamarind, chilli and coconut milk. Slip in mackerel and simmer 10 minutes. Stir-fry the greens. Rice alongside.",
+   "keeps": "Curry base keeps 3 days; add fish on the day."
+  },
+  {
+   "id": "omni-beef-broccoli-stirfry",
+   "slot": "dinner",
+   "name": "Beef, tofu and broccoli stir-fry with brown rice",
+   "cuisine": "Chinese-American home style",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:169529",
+     "as": "lean beef, top round",
+     "min": 100,
+     "max": 200
+    },
+    {
+     "food": "usda:172475",
+     "as": "firm tofu, calcium-set",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170379",
+     "as": "broccoli",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:170390",
+     "as": "pak choi",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:168557",
+     "as": "UV-exposed brown mushrooms",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:169703",
+     "as": "brown rice, dry",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:171016",
+     "as": "sesame oil",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:174277",
+     "as": "soy sauce",
+     "min": 5,
+     "max": 15
+    }
+   ],
+   "method": "Slice beef thin, sear hot in oil, lift out. Fry tofu, mushrooms and broccoli, add pak choi, return beef, splash soy sauce, ginger and garlic. Serve on rice.",
+   "keeps": "Slice and marinate beef up to 2 days ahead."
+  },
+  {
+   "id": "omni-pork-sweet-potato",
+   "slot": "dinner",
+   "name": "Pork tenderloin, sweet potato and apple-cabbage slaw",
+   "cuisine": "US home dinner",
+   "diet": "omnivore",
+   "components": [
+    {
+     "food": "usda:168249",
+     "as": "pork tenderloin",
+     "min": 120,
+     "max": 220
+    },
+    {
+     "food": "usda:168482",
+     "as": "sweet potato",
+     "min": 150,
+     "max": 350
+    },
+    {
+     "food": "usda:169975",
+     "as": "cabbage",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170393",
+     "as": "carrot",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:171688",
+     "as": "apple",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:171284",
+     "as": "plain yogurt (slaw dressing)",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170187",
+     "as": "walnuts",
+     "min": 10,
+     "max": 25
+    },
+    {
+     "food": "usda:171413",
+     "as": "olive oil",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:168557",
+     "as": "UV-exposed brown mushrooms",
+     "min": 40,
+     "max": 120
+    }
+   ],
+   "method": "Roast the tenderloin and sweet potatoes at 200°C for about 25 minutes. Shred cabbage, carrot and apple into yogurt with vinegar and walnuts.",
+   "keeps": "Slaw holds 3 days; roasted pork slices keep 4."
+  },
+  {
+   "id": "veg-ragi-porridge",
+   "slot": "breakfast",
+   "name": "Ragi porridge with milk, almonds, flax and banana",
+   "cuisine": "Karnataka and Tamil Nadu",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "ifct:A010",
+     "as": "ragi (finger millet) flour",
+     "min": 40,
+     "max": 90
+    },
+    {
+     "food": "usda:171267",
+     "as": "milk, vitamin D fortified",
+     "min": 250,
+     "max": 450
+    },
+    {
+     "food": "usda:170567",
+     "as": "almonds",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:169414",
+     "as": "ground flaxseed",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:173944",
+     "as": "banana",
+     "min": 60,
+     "max": 130
+    },
+    {
+     "food": "usda:170894",
+     "as": "thick curd or Greek yogurt",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "ifct:H008",
+     "as": "garden cress seeds (halim), soaked",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "usda:170682",
+     "as": "rajgira (amaranth grain), popped",
+     "min": 15,
+     "max": 40
+    }
+   ],
+   "method": "Whisk ragi flour into cold milk, then cook, stirring, 6 to 8 minutes. Top with popped rajgira, sliced banana, chopped almonds, flax and soaked halim seeds. Curd alongside or stirred in once cooled a little.",
+   "keeps": "Dry ragi-flax mix keeps a month in a jar."
+  },
+  {
+   "id": "veg-moong-chilla-paneer",
+   "slot": "breakfast",
+   "name": "Moong dal chilla stuffed with paneer and spinach, curd on the side",
+   "cuisine": "North Indian",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:174256",
+     "as": "moong (mung beans or dal), soaked",
+     "min": 50,
+     "max": 110
+    },
+    {
+     "food": "ifct:L003",
+     "as": "paneer",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 20,
+     "max": 60
+    },
+    {
+     "food": "ifct:G009",
+     "as": "coriander leaves",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard or other oil",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:171267",
+     "as": "milk for chai or a glass, vitamin D fortified",
+     "min": 150,
+     "max": 400
+    }
+   ],
+   "method": "Grind soaked moong with ginger and chilli. Spread thin on a hot tawa, fill with crumbled paneer, spinach and onion, fold. Curd alongside.",
+   "keeps": "Batter keeps 2 days chilled."
+  },
+  {
+   "id": "veg-poha-sprouts-peanuts",
+   "slot": "breakfast",
+   "name": "Poha with sprouted moong, peanuts and peas, curd and guava",
+   "cuisine": "Maharashtra and Madhya Pradesh",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "ifct:A011",
+     "as": "poha (rice flakes)",
+     "min": 40,
+     "max": 80
+    },
+    {
+     "food": "usda:169957",
+     "as": "sprouted moong",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:172430",
+     "as": "peanuts",
+     "min": 15,
+     "max": 50
+    },
+    {
+     "food": "usda:170016",
+     "as": "green peas",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 20,
+     "max": 60
+    },
+    {
+     "food": "usda:167747",
+     "as": "lemon juice",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:173044",
+     "as": "guava",
+     "min": 50,
+     "max": 150
+    }
+   ],
+   "method": "Rinse poha. Fry mustard seeds, curry leaves, onion and turmeric; add peas, sprouts, peanuts, then poha. Steam 2 minutes, finish with lemon. Curd and guava alongside.",
+   "keeps": "Sprout a jar of moong every 3 days."
+  },
+  {
+   "id": "veg-methi-paratha-curd",
+   "slot": "breakfast",
+   "name": "Methi-paneer paratha with curd and amla",
+   "cuisine": "Punjab and Gujarat",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:168893",
+     "as": "whole-wheat atta",
+     "min": 60,
+     "max": 130
+    },
+    {
+     "food": "ifct:C020",
+     "as": "fenugreek (methi) leaves",
+     "min": 20,
+     "max": 60
+    },
+    {
+     "food": "ifct:L003",
+     "as": "paneer",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:170894",
+     "as": "thick curd or Greek yogurt",
+     "min": 150,
+     "max": 300
+    },
+    {
+     "food": "usda:171314",
+     "as": "ghee",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "ifct:E021",
+     "as": "amla (Indian gooseberry)",
+     "min": 20,
+     "max": 60
+    },
+    {
+     "food": "usda:170150",
+     "as": "sesame seeds",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:171267",
+     "as": "milk for chai or a glass, vitamin D fortified",
+     "min": 150,
+     "max": 400
+    },
+    {
+     "food": "usda:172430",
+     "as": "peanuts (peanut chutney)",
+     "min": 15,
+     "max": 40
+    }
+   ],
+   "method": "Knead atta with chopped methi, sesame, ajwain and salt. Roll out, fill with grated paneer, cook on a tawa with a little ghee. Peanut chutney, thick curd and an amla alongside.",
+   "keeps": "Dough keeps 2 days; parathas freeze."
+  },
+  {
+   "id": "veg-fortified-masala-oats",
+   "slot": "breakfast",
+   "name": "Masala oats with fortified oats, vegetables, peanuts and curd",
+   "cuisine": "Indian urban breakfast",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:171661",
+     "as": "plain instant oats, iron-fortified (check the label; many oats are not)",
+     "min": 40,
+     "max": 90
+    },
+    {
+     "food": "usda:170016",
+     "as": "green peas",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "ifct:F002",
+     "as": "carrot",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:170457",
+     "as": "tomato",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:172430",
+     "as": "peanuts",
+     "min": 15,
+     "max": 40
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:171267",
+     "as": "milk for chai, vitamin D fortified",
+     "min": 150,
+     "max": 400
+    },
+    {
+     "food": "ifct:E028",
+     "as": "guava",
+     "min": 50,
+     "max": 150
+    }
+   ],
+   "method": "Temper mustard seeds, curry leaves and chilli in a little oil; add carrot, peas and tomato, then the oats and water. Simmer 3 minutes, top with roasted peanuts. Curd, chai and guava alongside.",
+   "keeps": "Chop vegetables for three days; oats keep months."
+  },
+  {
+   "id": "veg-rajma-chawal",
+   "slot": "lunch",
+   "name": "Rajma chawal with kachumber and curd",
+   "cuisine": "Punjab and Jammu",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:173744",
+     "as": "rajma (red kidney beans), dry",
+     "min": 50,
+     "max": 130
+    },
+    {
+     "food": "usda:169703",
+     "as": "brown or parboiled rice, dry",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:170051",
+     "as": "tomatoes",
+     "min": 80,
+     "max": 200
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach, blanched into the raita",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Soak rajma overnight, pressure-cook until creamy. Simmer in an onion, ginger, garlic and tomato masala. Serve on rice with an onion kachumber and palak raita (blanched spinach in curd).",
+   "keeps": "Rajma keeps 4 days and freezes well."
+  },
+  {
+   "id": "veg-dal-roti-sabzi",
+   "slot": "lunch",
+   "name": "Moong dal tadka, roti, amaranth-mushroom sabzi and curd",
+   "cuisine": "Pan-Indian home thali",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:174256",
+     "as": "moong dal (split mung)",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:168893",
+     "as": "whole-wheat atta",
+     "min": 80,
+     "max": 160
+    },
+    {
+     "food": "ifct:C002",
+     "as": "amaranth leaves (chaulai)",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "ifct:F002",
+     "as": "carrot",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:171314",
+     "as": "ghee",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "usda:167747",
+     "as": "lemon juice",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed mushrooms, in the sabzi",
+     "min": 40,
+     "max": 120
+    }
+   ],
+   "method": "Pressure-cook dal with turmeric; temper with ghee, cumin and garlic. Stir-fry amaranth, mushrooms and carrot with garlic. Rotis from the atta. Lemon over the dal, curd alongside.",
+   "keeps": "Dal keeps 3 days; knead dough for two days."
+  },
+  {
+   "id": "veg-chole-bajra",
+   "slot": "lunch",
+   "name": "Chole with bajra roti, spinach raita and onion salad",
+   "cuisine": "Rajasthan and Punjab",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:173756",
+     "as": "chickpeas (kabuli chana), dry",
+     "min": 50,
+     "max": 110
+    },
+    {
+     "food": "ifct:A003",
+     "as": "bajra (pearl millet) flour",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170051",
+     "as": "tomatoes",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Soak and pressure-cook chana; simmer in onion-tomato masala with amchur and chole masala. Blanch spinach, chop, stir into curd with roasted cumin. Bajra rotis patted by hand.",
+   "keeps": "Chole improves on day two; keeps 4 days."
+  },
+  {
+   "id": "veg-soya-matar-pulao",
+   "slot": "lunch",
+   "name": "Soya and matar pulao with carrot and cucumber raita",
+   "cuisine": "North Indian home style",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:174270",
+     "as": "soybeans (or soya chunks), dry",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "ifct:A013",
+     "as": "brown rice, dry",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "ifct:D061",
+     "as": "green peas",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "ifct:F002",
+     "as": "carrot",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:168409",
+     "as": "cucumber",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:168557",
+     "as": "UV-exposed mushrooms",
+     "min": 40,
+     "max": 120
+    }
+   ],
+   "method": "Soak soybeans overnight. Fry whole spices and onion, add soybeans, rice, peas, carrot and water, pressure-cook two whistles. Grate cucumber into curd for raita.",
+   "keeps": "Pulao keeps 3 days; reheat with a splash of water."
+  },
+  {
+   "id": "veg-palak-paneer-roti",
+   "slot": "dinner",
+   "name": "Palak paneer with roti and a glass of milk",
+   "cuisine": "Punjab",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "ifct:L003",
+     "as": "paneer",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed mushrooms (palak paneer-mushroom)",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:168893",
+     "as": "whole-wheat atta",
+     "min": 60,
+     "max": 140
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:170457",
+     "as": "tomato",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:171267",
+     "as": "milk, vitamin D fortified",
+     "min": 150,
+     "max": 400
+    },
+    {
+     "food": "usda:172337",
+     "as": "oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Blanch and purée spinach. Cook onion, tomato, ginger and garam masala, add purée, sliced mushrooms and cubed paneer, simmer 5 minutes. Rotis alongside; warm milk with turmeric later.",
+   "keeps": "Palak base keeps 3 days; add paneer fresh."
+  },
+  {
+   "id": "veg-khichdi-kadhi",
+   "slot": "dinner",
+   "name": "Moong khichdi with vegetables, buttermilk kadhi and drumstick leaves",
+   "cuisine": "Gujarat and Rajasthan",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:174256",
+     "as": "whole green moong",
+     "min": 40,
+     "max": 90
+    },
+    {
+     "food": "ifct:A013",
+     "as": "brown rice, dry",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "ifct:D007",
+     "as": "bottle gourd (lauki)",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "ifct:C019",
+     "as": "drumstick (moringa) leaves",
+     "min": 20,
+     "max": 60
+    },
+    {
+     "food": "usda:170874",
+     "as": "buttermilk (chaas)",
+     "min": 150,
+     "max": 350
+    },
+    {
+     "food": "usda:174288",
+     "as": "besan (for the kadhi)",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:171314",
+     "as": "ghee",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:171267",
+     "as": "a glass of milk, vitamin D fortified",
+     "min": 150,
+     "max": 400
+    }
+   ],
+   "method": "Pressure-cook moong, rice, lauki and turmeric soft. Whisk buttermilk with besan, simmer 10 minutes, temper with ghee, cumin and curry leaves. Stir moringa leaves into the khichdi at the end.",
+   "keeps": "Khichdi keeps 2 days; kadhi 3."
+  },
+  {
+   "id": "veg-mushroom-matar-jowar",
+   "slot": "dinner",
+   "name": "Mushroom-matar masala with jowar roti and curd",
+   "cuisine": "Maharashtra and North India",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed button mushrooms",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "ifct:D061",
+     "as": "green peas",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "ifct:A005",
+     "as": "jowar (sorghum) flour",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:170457",
+     "as": "tomato",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "ifct:L003",
+     "as": "paneer",
+     "min": 30,
+     "max": 90
+    },
+    {
+     "food": "usda:172337",
+     "as": "oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:171267",
+     "as": "haldi doodh (turmeric milk), vitamin D fortified",
+     "min": 150,
+     "max": 400
+    }
+   ],
+   "method": "Cook onion-tomato masala, add sliced mushrooms and peas, then cubed paneer; simmer until thick. Pat out jowar rotis with warm water. Curd on the side.",
+   "keeps": "Masala keeps 3 days; mushrooms 5 days raw."
+  },
+  {
+   "id": "veg-sambar-ragi-mudde",
+   "slot": "dinner",
+   "name": "Drumstick sambar with ragi mudde, beans poriyal and curd",
+   "cuisine": "Karnataka",
+   "diet": "vegetarian",
+   "components": [
+    {
+     "food": "ifct:B021",
+     "as": "toor dal",
+     "min": 40,
+     "max": 90
+    },
+    {
+     "food": "ifct:A010",
+     "as": "ragi flour",
+     "min": 50,
+     "max": 110
+    },
+    {
+     "food": "ifct:D046",
+     "as": "drumsticks (moringa pods)",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "ifct:D066",
+     "as": "pumpkin",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:169961",
+     "as": "green beans",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "ifct:H007",
+     "as": "fresh coconut, grated",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:171284",
+     "as": "curd (plain yogurt)",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:171267",
+     "as": "a glass of milk, vitamin D fortified",
+     "min": 150,
+     "max": 400
+    }
+   ],
+   "method": "Cook dal soft; simmer drumstick and pumpkin in tamarind water with sambar powder, add dal. Stir ragi flour into boiling water to make mudde. Beans stir-fried with coconut. Curd to finish.",
+   "keeps": "Sambar keeps 3 days; mudde is best fresh."
+  },
+  {
+   "id": "vegan-tofu-scramble-toast",
+   "slot": "breakfast",
+   "name": "Tofu scramble with UV mushrooms and spinach on wholewheat toast",
+   "cuisine": "Anywhere",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:172475",
+     "as": "firm tofu, calcium-set",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed white mushrooms",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:170457",
+     "as": "tomato",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:172688",
+     "as": "wholewheat bread",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:171413",
+     "as": "olive oil",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "usda:172456",
+     "as": "soy milk, fortified (B12, D, calcium)",
+     "min": 200,
+     "max": 400
+    }
+   ],
+   "method": "Crumble tofu into hot oil with turmeric, black pepper and salt. Add mushrooms, then spinach and tomato. Pile on toast. A glass of fortified soy milk alongside.",
+   "keeps": "Crumbled tofu keeps 3 days chilled."
+  },
+  {
+   "id": "vegan-soy-oats-seeds",
+   "slot": "breakfast",
+   "name": "Oats cooked in fortified soy milk with hemp, chia, flax and berries",
+   "cuisine": "Anywhere",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:173904",
+     "as": "rolled oats",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:172456",
+     "as": "soy milk, fortified (B12, D, calcium)",
+     "min": 250,
+     "max": 450
+    },
+    {
+     "food": "usda:170148",
+     "as": "hemp seeds",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:170554",
+     "as": "chia seeds",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:169414",
+     "as": "ground flaxseed",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:171711",
+     "as": "blueberries",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:173944",
+     "as": "banana",
+     "min": 50,
+     "max": 120
+    }
+   ],
+   "method": "Simmer oats in soy milk 5 minutes, or soak overnight. Stir in chia and flax, top with hemp, berries and banana.",
+   "keeps": "Soak jars keep 3 days in the fridge."
+  },
+  {
+   "id": "vegan-besan-chilla",
+   "slot": "breakfast",
+   "name": "Besan chilla with tofu, onion and tomato, orange on the side",
+   "cuisine": "North India and Gujarat",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:174288",
+     "as": "besan (chickpea flour)",
+     "min": 50,
+     "max": 110
+    },
+    {
+     "food": "usda:172475",
+     "as": "firm tofu, calcium-set",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 20,
+     "max": 60
+    },
+    {
+     "food": "usda:170457",
+     "as": "tomato",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "ifct:C020",
+     "as": "methi (fenugreek) leaves",
+     "min": 15,
+     "max": 50
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard or other oil",
+     "min": 3,
+     "max": 10
+    },
+    {
+     "food": "usda:169097",
+     "as": "orange",
+     "min": 100,
+     "max": 200
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:172456",
+     "as": "soy milk for chai, fortified (B12, D, calcium)",
+     "min": 200,
+     "max": 400
+    }
+   ],
+   "method": "Whisk besan with water, turmeric, ajwain and salt. Stir in onion, tomato and methi. Pour thin on a hot tawa, scatter crumbled tofu, fold. Orange after.",
+   "keeps": "Batter keeps 2 days chilled."
+  },
+  {
+   "id": "vegan-fortified-cereal-soy",
+   "slot": "breakfast",
+   "name": "Fortified whole-grain cereal with soy milk, pumpkin seeds and kiwi",
+   "cuisine": "No-cook, anywhere",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:173884",
+     "as": "fortified whole-grain oat cereal (Cheerios-type)",
+     "min": 30,
+     "max": 70
+    },
+    {
+     "food": "usda:172456",
+     "as": "soy milk, fortified (B12, D, calcium)",
+     "min": 250,
+     "max": 450
+    },
+    {
+     "food": "usda:170556",
+     "as": "pumpkin seeds",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:170187",
+     "as": "walnuts",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:168153",
+     "as": "kiwifruit",
+     "min": 60,
+     "max": 160
+    },
+    {
+     "food": "usda:167762",
+     "as": "strawberries",
+     "min": 50,
+     "max": 150
+    }
+   ],
+   "method": "Cereal in a bowl, soy milk over, seeds and walnuts on top, kiwi and strawberries sliced in.",
+   "keeps": "Everything but the fruit keeps weeks."
+  },
+  {
+   "id": "vegan-lentil-quinoa-bowl",
+   "slot": "lunch",
+   "name": "Lentil and quinoa bowl with roast sweet potato, kale and tahini",
+   "cuisine": "Middle East meets California",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:172420",
+     "as": "green or brown lentils, dry",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:168874",
+     "as": "quinoa, dry",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:168482",
+     "as": "sweet potato",
+     "min": 80,
+     "max": 200
+    },
+    {
+     "food": "usda:168421",
+     "as": "kale",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170150",
+     "as": "sesame seeds (tahini)",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:167747",
+     "as": "lemon juice",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:170556",
+     "as": "pumpkin seeds",
+     "min": 5,
+     "max": 25
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed mushrooms, roasted",
+     "min": 40,
+     "max": 120
+    }
+   ],
+   "method": "Cook lentils and quinoa in batches. Roast sweet potato cubes. Massage kale with lemon and salt. Blend sesame or tahini with lemon and water for the dressing.",
+   "keeps": "All parts keep 4 days in separate boxes."
+  },
+  {
+   "id": "vegan-tempeh-edamame-rice",
+   "slot": "lunch",
+   "name": "Tempeh, edamame and brown rice bowl with broccoli and wakame",
+   "cuisine": "Japanese and Indonesian",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:174272",
+     "as": "tempeh",
+     "min": 80,
+     "max": 180
+    },
+    {
+     "food": "usda:168410",
+     "as": "edamame, shelled",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:169703",
+     "as": "brown rice, dry",
+     "min": 50,
+     "max": 110
+    },
+    {
+     "food": "usda:170379",
+     "as": "broccoli",
+     "min": 80,
+     "max": 200
+    },
+    {
+     "food": "usda:170393",
+     "as": "carrot",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:170496",
+     "as": "wakame seaweed, rehydrated",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:171016",
+     "as": "sesame oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:174277",
+     "as": "soy sauce",
+     "min": 5,
+     "max": 15
+    }
+   ],
+   "method": "Slice tempeh and pan-fry in sesame oil with soy sauce. Steam broccoli and edamame. Pile on rice with grated carrot and a little wakame.",
+   "keeps": "Tempeh and rice keep 4 days."
+  },
+  {
+   "id": "vegan-chana-roti",
+   "slot": "lunch",
+   "name": "Chana masala with roti, spinach and onion-lemon salad",
+   "cuisine": "North India",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:173756",
+     "as": "chickpeas, dry",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:168893",
+     "as": "whole-wheat atta",
+     "min": 60,
+     "max": 140
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170051",
+     "as": "tomatoes",
+     "min": 80,
+     "max": 200
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:167747",
+     "as": "lemon juice",
+     "min": 5,
+     "max": 20
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Pressure-cook soaked chickpeas; simmer in onion-tomato masala with chana masala, then fold in chopped spinach. Rotis from the atta. Onion rings with lemon.",
+   "keeps": "Chana keeps 4 days and freezes."
+  },
+  {
+   "id": "vegan-black-bean-burrito-bowl",
+   "slot": "lunch",
+   "name": "Black bean burrito bowl with tortillas, peppers and avocado",
+   "cuisine": "Mexican and Tex-Mex",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:173734",
+     "as": "black beans, dry",
+     "min": 50,
+     "max": 110
+    },
+    {
+     "food": "usda:175036",
+     "as": "corn tortillas",
+     "min": 50,
+     "max": 130
+    },
+    {
+     "food": "usda:170108",
+     "as": "red bell pepper",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:171705",
+     "as": "avocado",
+     "min": 30,
+     "max": 90
+    },
+    {
+     "food": "usda:170457",
+     "as": "tomato",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170556",
+     "as": "pumpkin seeds",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:168156",
+     "as": "lime juice",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:168557",
+     "as": "UV-exposed mushrooms, fajita-style",
+     "min": 40,
+     "max": 120
+    }
+   ],
+   "method": "Simmer cooked black beans with cumin and garlic. Char peppers in a dry pan. Chop tomato into salsa with lime. Warm tortillas, top with avocado and toasted pumpkin seeds.",
+   "keeps": "Beans and salsa keep 4 days."
+  },
+  {
+   "id": "vegan-tofu-broccoli-stirfry",
+   "slot": "dinner",
+   "name": "Tofu, broccoli, pak choi and mushroom stir-fry with soba",
+   "cuisine": "East Asian home style",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:172475",
+     "as": "firm tofu, calcium-set",
+     "min": 100,
+     "max": 250
+    },
+    {
+     "food": "usda:170379",
+     "as": "broccoli",
+     "min": 80,
+     "max": 200
+    },
+    {
+     "food": "usda:170390",
+     "as": "pak choi",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:168557",
+     "as": "UV-exposed brown mushrooms",
+     "min": 40,
+     "max": 120
+    },
+    {
+     "food": "usda:168906",
+     "as": "soba noodles, dry",
+     "min": 50,
+     "max": 110
+    },
+    {
+     "food": "usda:170150",
+     "as": "sesame seeds",
+     "min": 5,
+     "max": 15
+    },
+    {
+     "food": "usda:171016",
+     "as": "sesame oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:174277",
+     "as": "soy sauce",
+     "min": 5,
+     "max": 15
+    }
+   ],
+   "method": "Press and cube tofu, fry golden. Add mushrooms and broccoli, then pak choi, ginger, garlic and soy. Toss with cooked soba, scatter sesame.",
+   "keeps": "Cook tofu ahead; it keeps 4 days."
+  },
+  {
+   "id": "vegan-masoor-palak-rice",
+   "slot": "dinner",
+   "name": "Masoor dal palak with brown rice and roasted pumpkin seeds",
+   "cuisine": "Bengal and North India",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:172420",
+     "as": "masoor or brown lentils",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:168462",
+     "as": "spinach",
+     "min": 80,
+     "max": 200
+    },
+    {
+     "food": "ifct:A013",
+     "as": "brown rice, dry",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:170051",
+     "as": "tomatoes",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:170556",
+     "as": "pumpkin seeds",
+     "min": 10,
+     "max": 30
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "food": "usda:169376",
+     "as": "UV-exposed mushrooms",
+     "min": 40,
+     "max": 120
+    }
+   ],
+   "method": "Cook masoor soft with turmeric. Temper mustard oil with cumin, garlic and chilli, add tomato and chopped spinach, stir in the dal. Rice alongside, pumpkin seeds on top.",
+   "keeps": "Dal keeps 3 days; spinach softens but tastes fine."
+  },
+  {
+   "id": "vegan-soya-curry-bajra",
+   "slot": "dinner",
+   "name": "Soybean and pea curry with bajra roti and collard greens",
+   "cuisine": "Punjab and Rajasthan",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:174270",
+     "as": "soybeans (or soya chunks), dry",
+     "min": 30,
+     "max": 90
+    },
+    {
+     "food": "ifct:D061",
+     "as": "green peas",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "ifct:A003",
+     "as": "bajra (pearl millet) flour",
+     "min": 50,
+     "max": 120
+    },
+    {
+     "food": "usda:170406",
+     "as": "collards or sarson (mustard) greens",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170051",
+     "as": "tomatoes",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Soak soybeans overnight, pressure-cook. Simmer with peas in onion-tomato-ginger masala. Cook chopped greens down with garlic in mustard oil. Bajra rotis alongside.",
+   "keeps": "Curry keeps 4 days; greens 3."
+  },
+  {
+   "id": "vegan-rajma-quinoa-kale",
+   "slot": "dinner",
+   "name": "Rajma with quinoa, kale and a guava",
+   "cuisine": "Punjabi flavours, global grains",
+   "diet": "vegan",
+   "components": [
+    {
+     "food": "usda:173744",
+     "as": "rajma (red kidney beans), dry",
+     "min": 50,
+     "max": 110
+    },
+    {
+     "food": "usda:168874",
+     "as": "quinoa, dry",
+     "min": 40,
+     "max": 100
+    },
+    {
+     "food": "usda:168421",
+     "as": "kale",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:170051",
+     "as": "tomatoes",
+     "min": 60,
+     "max": 150
+    },
+    {
+     "food": "usda:170000",
+     "as": "onion",
+     "min": 30,
+     "max": 80
+    },
+    {
+     "food": "usda:173044",
+     "as": "guava",
+     "min": 50,
+     "max": 150
+    },
+    {
+     "food": "usda:172337",
+     "as": "mustard oil",
+     "min": 5,
+     "max": 12
+    },
+    {
+     "food": "usda:173468",
+     "as": "iodised salt",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "method": "Soak and pressure-cook rajma; simmer in onion-tomato masala. Cook quinoa. Wilt kale with garlic in the oil. A guava after.",
+   "keeps": "Rajma freezes; quinoa keeps 5 days."
+  }
+ ],
+ "sections": [
+  {
+   "id": "same-three-meals",
+   "title": "Can the same three meals every day be healthy?",
+   "skim": "Yes, if the three are built to cover your needs. Variety matters mostly because it raises the odds of covering them; a planned repeat can do that on purpose.",
+   "body": "Picture a lunchbox that looks the same every weekday. Nutrition science mostly measures variety as a stand-in: FAO's diversity score for women counts food groups because more groups usually means more micronutrients covered. It is a proxy for adequacy, not a nutrient itself. Three meals designed with a solver can hit the same targets deliberately, covering most of FAO's ten food groups between them. What repetition cannot do is spread risk, keep meals interesting, or feed a gut that likes many fibres. Those are the costs to manage, and a light weekly swap handles most of them. If a fixed menu starts to feel like a rule you cannot break, that is worth talking to someone about.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "FAO minimum dietary diversity for women",
+     "value": "At least 5 of 10 food groups in the past 24 h; a proxy for micronutrient adequacy",
+     "refs": [
+      "fao-mddw"
+     ]
+    },
+    {
+     "label": "Food groups across a typical template trio here",
+     "value": "Grains, pulses, nuts and seeds, dairy or soy, meat or fish or eggs, dark leafy greens, orange vegetables, other vegetables, fruit",
+     "refs": [
+      "usda-fdc",
+      "ifct-2017"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Build each meal around a protein, a whole grain, a vegetable and a fruit or seed.",
+     "why": "Spreading food groups across the three meals is what makes a short menu cover many nutrients.",
+     "evidence": "moderate",
+     "refs": [
+      "fao-mddw"
+     ]
+    },
+    {
+     "rule": "Treat the menu as a default, not a rule.",
+     "why": "A default saves decisions; a rule that brings distress when broken is a sign to step back and ask for help.",
+     "evidence": "weak",
+     "refs": [
+      "anad-helpline"
+     ]
+    }
+   ],
+   "tryThis": "Eat your three go-to meals for two weeks. Each evening rate energy, hunger at 4 pm and how much you looked forward to dinner, 1 to 5. Keep them only if the scores hold.",
+   "refs": [
+    "fao-mddw",
+    "usda-fdc",
+    "ifct-2017",
+    "anad-helpline"
+   ]
+  },
+  {
+   "id": "microbiome-and-30-plants",
+   "title": "Does the gut need thirty different plants a week?",
+   "skim": "The thirty-plants figure comes from one survey comparing 41 people with 44. Diet does reshape gut microbes within days, but no trial has shown thirty is a threshold.",
+   "body": "Gut bacteria are quick to follow the menu. When volunteers switched to an all-animal or all-plant diet, their microbial communities shifted within days. So what you eat shapes them. The thirty-plants rule traces to the American Gut Project, where people reporting more than 30 plant types a week had more diverse stool microbes than people reporting 10 or fewer. That was a self-reported, cross-sectional comparison of two small subgroups out of thousands. It cannot say that thirty causes anything, or that diversity of microbes is the right target. A reasonable reading: many fibres from many plants is cheap and harmless, so rotate them, without counting.",
+   "evidence": "weak",
+   "numbers": [
+    {
+     "label": "American Gut subgroup sizes behind the 30-plants claim",
+     "value": "41 people (>30 plants/week) vs 44 people (≤10 plants/week), self-reported",
+     "refs": [
+      "mcdonald-2018"
+     ]
+    },
+    {
+     "label": "How fast diet moved the microbiome",
+     "value": "Within days of switching to all-animal or all-plant diets",
+     "refs": [
+      "david-2014"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Count plant types loosely; aim for more fibres, not a number.",
+     "why": "The thirty threshold is a correlation from a survey, not a tested dose.",
+     "evidence": "weak",
+     "refs": [
+      "mcdonald-2018"
+     ]
+    },
+    {
+     "rule": "Spices, herbs, seeds and pulses count as plants too.",
+     "why": "A dal tempered with cumin, mustard seed and curry leaves adds several plant types for little effort.",
+     "evidence": "weak",
+     "refs": [
+      "mcdonald-2018"
+     ]
+    }
+   ],
+   "refs": [
+    "mcdonald-2018",
+    "david-2014"
+   ]
+  },
+  {
+   "id": "what-repetition-costs",
+   "title": "What does eating the same thing cost?",
+   "skim": "Two real costs: any contaminant in a daily food arrives every day, and appetite for a repeated meal fades, which matters when you are trying to eat enough to grow.",
+   "body": "Rice pulls arsenic from flooded paddies, and some large fish carry mercury. Eaten now and then, these are small. Eaten three times a day for a year, the same bowl delivers the same dose every time. Cooking rice in plenty of water and draining it removes 40 to 60% of inorganic arsenic, though enriched white rice loses much of its added iron and folate too. Choosing fish from FDA's lower-mercury list, and not making it the same fish every day, keeps the other side low. The second cost is appetite. Women served the same macaroni and cheese meal five days in a row habituated faster and ate less than women served it once a week for five weeks. For a lifter who needs to eat enough, that matters.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "Inorganic arsenic removed by excess-water cooking",
+     "value": "About 40% (long-grain white), 50% (brown), 60% (parboiled)",
+     "refs": [
+      "gray-2016"
+     ]
+    },
+    {
+     "label": "Enriched nutrients lost the same way",
+     "value": "Iron, folate, niacin and thiamin fall 50–70% in enriched white and parboiled rice",
+     "refs": [
+      "gray-2016"
+     ]
+    },
+    {
+     "label": "Long-term habituation",
+     "value": "Same meal on 5 consecutive days: faster habituation and less eaten than the same meal once a week for 5 weeks (32 women)",
+     "refs": [
+      "epstein-2011"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "If rice is daily, cook it like pasta and drain, or swap in millet, wheat or quinoa.",
+     "why": "Excess-water cooking cuts inorganic arsenic by 40–60%; rotating grains spreads what remains.",
+     "evidence": "moderate",
+     "refs": [
+      "gray-2016",
+      "fda-arsenic"
+     ]
+    },
+    {
+     "rule": "If fish is in a daily meal, keep to FDA's best choices and lean on the lowest: salmon, sardines, anchovies, Atlantic mackerel.",
+     "why": "FDA/EPA list these as best choices (canned light tuna too); king mackerel, shark, swordfish and bigeye tuna are to avoid. Their advice for pregnancy, breastfeeding and children is 2–3 best-choice servings a week.",
+     "evidence": "strong",
+     "refs": [
+      "fda-fish"
+     ]
+    },
+    {
+     "rule": "If appetite for a meal drops, change its sauce or spice before changing the meal.",
+     "why": "Sensory-specific satiety is tied to a food's particular taste; a new flavour on the same base may restore some interest.",
+     "evidence": "weak",
+     "refs": [
+      "raynor-2001",
+      "rolls-1981"
+     ]
+    }
+   ],
+   "refs": [
+    "gray-2016",
+    "fda-arsenic",
+    "fda-fish",
+    "epstein-2011",
+    "raynor-2001",
+    "rolls-1981"
+   ]
+  },
+  {
+   "id": "rotate-lightly",
+   "title": "How to rotate without starting over",
+   "skim": "Keep the skeleton of each meal and swap one vegetable, one pulse and one fruit each week. The targets hold, the risks spread, and the meals stay interesting.",
+   "body": "Think of each template as a shape: a protein, a grain, a green, a colour, a fruit or seed. Swap within the shape. Spinach this week, methi or kale next. Rajma, then chole, then moong. Guava, then orange, then kiwi. A similar-looking swap keeps the numbers close, because foods in the same group carry similar nutrients. Rotating weekly rather than daily also plays well with appetite: a meal repeated once a week did not wear out in the habituation trial the way a daily one did. Grains and fish deserve the most rotation, since they carry the contaminants. The fortified pieces, milk, soy milk and cereal, can stay constant.",
+   "evidence": "weak",
+   "numbers": [
+    {
+     "label": "Weekly vs daily repetition",
+     "value": "Once-weekly repetition over 5 weeks did not produce the long-term habituation that daily repetition did",
+     "refs": [
+      "epstein-2011"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Each week, change one vegetable, one pulse and one fruit.",
+     "why": "Three small swaps widen plant variety and nutrient spread without new recipes to learn.",
+     "evidence": "weak",
+     "refs": [
+      "fao-mddw",
+      "mcdonald-2018"
+     ]
+    },
+    {
+     "rule": "Swap like for like: green for green, pulse for pulse, citrus for guava.",
+     "why": "Foods in the same group carry similar nutrients, so the solver's targets stay close.",
+     "evidence": "moderate",
+     "refs": [
+      "usda-fdc",
+      "ifct-2017"
+     ]
+    },
+    {
+     "rule": "Rotate rice and fish most; keep fortified milk or soy milk steady.",
+     "why": "Arsenic and mercury ride on grains and fish; fortified drinks carry the B12 and vitamin D you want daily.",
+     "evidence": "moderate",
+     "refs": [
+      "fda-arsenic",
+      "fda-fish",
+      "ods-b12"
+     ]
+    }
+   ],
+   "tryThis": "Keep your three meals for two weeks, but in week two swap one vegetable, one pulse and one fruit. Rate how much you looked forward to each meal, 1 to 5, both weeks.",
+   "refs": [
+    "epstein-2011",
+    "fao-mddw",
+    "mcdonald-2018",
+    "usda-fdc",
+    "ifct-2017",
+    "fda-arsenic",
+    "fda-fish",
+    "ods-b12"
+   ]
+  },
+  {
+   "id": "protein-spread",
+   "title": "Why spread protein across all three meals?",
+   "skim": "Muscle builds more over a day when protein comes in several moderate servings than when it is piled into dinner. Two small, well-run trials show it.",
+   "body": "Most people eat a light breakfast and a big dinner. Muscle does not store protein for later, so the morning goes by with little building. In a 12-hour trial, trained men given 80 g of whey as four 20 g doses every three hours built more muscle protein than men given eight small doses or two large ones. In another, adults eating about 30 g at each of three meals made 25% more muscle protein over 24 hours than when most of it came at dinner. Both trials were small, about eight people per group, and measured synthesis, not muscle gained over months. The practical point stands: give breakfast real protein.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "4 × 20 g every 3 h vs 8 × 10 g or 2 × 40 g",
+     "value": "31–48% greater myofibrillar protein synthesis over 12 h (24 trained men)",
+     "refs": [
+      "areta-2013"
+     ]
+    },
+    {
+     "label": "Even vs skewed protein across three meals",
+     "value": "25% higher 24-h muscle protein synthesis (about 30 g per meal vs 11/16/63 g; 8 adults)",
+     "refs": [
+      "mamerow-2014"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Put at least a quarter of your day's protein in breakfast.",
+     "why": "An even split beat a dinner-heavy split for 24-hour muscle protein synthesis.",
+     "evidence": "moderate",
+     "refs": [
+      "mamerow-2014",
+      "jager-2017"
+     ]
+    },
+    {
+     "rule": "Space protein meals roughly three to four hours apart.",
+     "why": "ISSN recommends evenly spaced doses every 3–4 h; the 3-hourly pattern won in a direct comparison.",
+     "evidence": "moderate",
+     "refs": [
+      "jager-2017",
+      "areta-2013"
+     ]
+    }
+   ],
+   "refs": [
+    "areta-2013",
+    "mamerow-2014",
+    "jager-2017"
+   ]
+  },
+  {
+   "id": "protein-per-meal",
+   "title": "How much protein in each of the three meals?",
+   "skim": "With three meals and 1.6–2.0 g/kg a day, each meal needs about 0.5–0.7 g/kg: roughly 40–50 g for a 75 kg lifter, 32–40 g for 60 kg.",
+   "body": "ISSN's general per-meal figure is 0.25 g/kg, or 20 to 40 g, with 0.7 to 3 g of leucine, spaced every 3 to 4 hours, which works out to four or more servings a day. Schoenfeld and Aragon proposed 0.4 g/kg across at least four meals to reach 1.6 g/kg. With only three meals the arithmetic changes: 1.6 to 2.0 g/kg divided by three is 0.53 to 0.67 g/kg per meal. Is the extra wasted? A 2023 tracer study found 100 g of protein after exercise gave a larger and longer muscle-building response than 25 g, with little extra burned. So a bigger plate of dal and curd, or eggs and yogurt, still counts. The common '0.3–0.4 g/kg per meal, per ISSN' line mixes two sources; ISSN says 0.25.",
+   "evidence": "moderate",
+   "numbers": [
+    {
+     "label": "ISSN per-serving guide",
+     "value": "0.25 g/kg (20–40 g), 0.7–3 g leucine, every 3–4 h",
+     "refs": [
+      "jager-2017"
+     ]
+    },
+    {
+     "label": "Schoenfeld and Aragon",
+     "value": "0.4 g/kg per meal over ≥4 meals; up to 0.55 g/kg to reach 2.2 g/kg",
+     "refs": [
+      "schoenfeld-2018"
+     ]
+    },
+    {
+     "label": "Three meals at 1.6–2.0 g/kg",
+     "value": "0.53–0.67 g/kg per meal: 40–50 g at 75 kg, 32–40 g at 60 kg",
+     "refs": [
+      "jager-2017"
+     ]
+    },
+    {
+     "label": "100 g vs 25 g protein after exercise",
+     "value": "Greater and longer (>12 h) anabolic response; negligible extra oxidation",
+     "refs": [
+      "trommelen-2023"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "On three meals a day, aim for about half a gram of protein per kilo at each.",
+     "why": "Three meals must carry what four smaller ones would; large single doses are still used for muscle.",
+     "evidence": "moderate",
+     "refs": [
+      "schoenfeld-2018",
+      "trommelen-2023"
+     ]
+    },
+    {
+     "rule": "Plant meals: pair a pulse with a grain and dairy or soy.",
+     "why": "ISSN notes plant proteins are lower in leucine than dairy, egg or meat, so a larger, mixed serving helps reach its 0.7–3 g leucine range.",
+     "evidence": "moderate",
+     "refs": [
+      "jager-2017"
+     ]
+    }
+   ],
+   "refs": [
+    "jager-2017",
+    "schoenfeld-2018",
+    "trommelen-2023"
+   ]
+  },
+  {
+   "id": "hard-nutrients",
+   "title": "Which nutrients three meals struggle to reach",
+   "skim": "Vitamin D, choline, and for vegetarian women iron are the hard ones. Fortified milk or soy milk, UV-exposed mushrooms, eggs or fish, and pulses close most gaps.",
+   "body": "We ran every breakfast, lunch and dinner combination through a linear-programming check against US targets. Most omnivore trios could be solved once eggs, fatty fish or UV-treated mushrooms were in; the leftover gaps were choline and, in a few, vitamin A. Vegan trios leaned on fortified soy milk for B12 and on mushrooms for vitamin D. The lacto-vegetarian woman was hardest: iron at 1.8 times the usual target, choline without eggs, and vitamin D without fish. Only about a quarter of her combinations met every target, mostly by leaning on fortified foods, soy and mushrooms. Not every milk, oat or mushroom is fortified or UV-treated, so read the label. Few foods contain vitamin D, so sunlight or a blood test and a clinician's advice may be the honest next step.",
+   "evidence": "strong",
+   "numbers": [
+    {
+     "label": "UV-exposed white mushrooms",
+     "value": "9.2 µg (366 IU) vitamin D per ½ cup",
+     "refs": [
+      "ods-vitd"
+     ]
+    },
+    {
+     "label": "Fortified 2% milk / fortified soy, almond or oat milk",
+     "value": "2.9 µg per cup / 2.5–3.6 µg per cup",
+     "refs": [
+      "ods-vitd"
+     ]
+    },
+    {
+     "label": "Iron target for vegetarians",
+     "value": "1.8 times the usual RDA: about 32 mg/day for women 19–50",
+     "refs": [
+      "ods-iron"
+     ]
+    },
+    {
+     "label": "US women's average choline intake",
+     "value": "278 mg/day against an AI of 425 mg",
+     "refs": [
+      "ods-choline"
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Vegans: a fortified soy milk or cereal every day for B12, one whose label lists B12.",
+     "why": "Natural B12 comes only from animal foods; fortified foods substantially reduce the risk of deficiency.",
+     "evidence": "strong",
+     "refs": [
+      "ods-b12"
+     ]
+    },
+    {
+     "rule": "Put one vitamin D food in every day: fatty fish, eggs, fortified milk or UV mushrooms.",
+     "why": "Few foods contain vitamin D naturally; fortified foods and UV-treated mushrooms fill much of the gap.",
+     "evidence": "strong",
+     "refs": [
+      "ods-vitd"
+     ]
+    },
+    {
+     "rule": "Vegetarian women: pair iron-rich millets, pulses and greens with vitamin C at the same meal.",
+     "why": "Plant iron is less absorbed, which is why the target is 1.8 times higher.",
+     "evidence": "strong",
+     "refs": [
+      "ods-iron"
+     ]
+    }
+   ],
+   "refs": [
+    "ods-vitd",
+    "ods-iron",
+    "ods-choline",
+    "ods-b12",
+    "usda-fdc",
+    "ifct-2017"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "areta-2013",
+   "title": "Timing and distribution of protein ingestion during prolonged recovery from resistance exercise alters myofibrillar protein synthesis",
+   "publisher": "The Journal of Physiology",
+   "year": 2013,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23459753/",
+   "type": "rct",
+   "authors": "Areta JL, Burke LM, Ross ML, et al.",
+   "expertise": "Stable-isotope trial, RMIT University: 24 trained men assigned to three 80 g whey feeding patterns over 12 h"
+  },
+  {
+   "id": "mamerow-2014",
+   "title": "Dietary protein distribution positively influences 24-h muscle protein synthesis in healthy adults",
+   "publisher": "The Journal of Nutrition",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24477298/",
+   "type": "rct",
+   "authors": "Mamerow MM, Mettler JA, English KL, et al.",
+   "expertise": "7-day crossover feeding trial with muscle biopsies in 8 adults; two authors disclosed beef-industry speaking fees"
+  },
+  {
+   "id": "jager-2017",
+   "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+   "publisher": "Journal of the International Society of Sports Nutrition",
+   "year": 2017,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/",
+   "type": "guideline",
+   "authors": "Jäger R, Kerksick CM, Campbell BI, et al.",
+   "expertise": "ISSN expert position stand reviewing protein intake, dose and timing for exercising adults"
+  },
+  {
+   "id": "schoenfeld-2018",
+   "title": "How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution",
+   "publisher": "Journal of the International Society of Sports Nutrition",
+   "year": 2018,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29497353/",
+   "type": "review",
+   "authors": "Schoenfeld BJ, Aragon AA",
+   "expertise": "Narrative review of acute and long-term per-meal protein studies by two exercise-science researchers; Schoenfeld disclosed a Dymatize Nutrition advisory role"
+  },
+  {
+   "id": "trommelen-2023",
+   "title": "The anabolic response to protein ingestion during recovery from exercise has no upper limit in magnitude and duration in vivo in humans",
+   "publisher": "Cell Reports Medicine",
+   "year": 2023,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38118410/",
+   "type": "rct",
+   "authors": "Trommelen J, van Lieshout GAA, Nyakayiru J, et al.",
+   "expertise": "Randomised quadruple isotope tracer trial, Maastricht University, comparing 100 g and 25 g milk protein after exercise; one author employed by FrieslandCampina"
+  },
+  {
+   "id": "epstein-2011",
+   "title": "Long-term habituation to food in obese and nonobese women",
+   "publisher": "The American Journal of Clinical Nutrition",
+   "year": 2011,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21593492/",
+   "type": "rct",
+   "authors": "Epstein LH, Carr KA, Cavanaugh MD, Paluch RA, Bouton ME",
+   "expertise": "Randomised trial, University at Buffalo, in 32 women (16 obese, 16 nonobese) comparing daily vs weekly repetition of the same meal"
+  },
+  {
+   "id": "raynor-2001",
+   "title": "Dietary variety, energy regulation, and obesity",
+   "publisher": "Psychological Bulletin",
+   "year": 2001,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11393299/",
+   "type": "review",
+   "authors": "Raynor HA, Epstein LH",
+   "expertise": "Review of 39 studies on dietary variety and intake plus 19 on sensory-specific satiety"
+  },
+  {
+   "id": "rolls-1981",
+   "title": "Sensory specific satiety in man",
+   "publisher": "Physiology & Behavior",
+   "year": 1981,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7267792/",
+   "type": "mechanism",
+   "authors": "Rolls BJ, Rolls ET, Rowe EA, Sweeney K",
+   "expertise": "Original laboratory experiments defining sensory-specific satiety in humans (abstract-less record; cited only for the concept)"
+  },
+  {
+   "id": "mcdonald-2018",
+   "title": "American Gut: an Open Platform for Citizen Science Microbiome Research",
+   "publisher": "mSystems",
+   "year": 2018,
+   "url": "https://journals.asm.org/doi/full/10.1128/msystems.00031-18",
+   "type": "survey",
+   "authors": "McDonald D, Hyde E, Debelius JW, et al.; American Gut Consortium",
+   "expertise": "Cross-sectional citizen-science study of over 10,000 stool samples, UC San Diego; source of the 30-plants comparison"
+  },
+  {
+   "id": "david-2014",
+   "title": "Diet rapidly and reproducibly alters the human gut microbiome",
+   "publisher": "Nature",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24336217/",
+   "type": "mechanism",
+   "authors": "David LA, Maurice CF, Carmody RN, et al.",
+   "expertise": "Controlled 5-day diet-switch study in 10 volunteers with daily stool sequencing, Harvard University"
+  },
+  {
+   "id": "gray-2016",
+   "title": "Cooking rice in excess water reduces both arsenic and enriched vitamins in the cooked grain",
+   "publisher": "Food Additives & Contaminants: Part A",
+   "year": 2016,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26515534/",
+   "type": "mechanism",
+   "authors": "Gray PJ, Conklin SD, Todorov TI, Kasko SM",
+   "expertise": "US FDA Center for Food Safety and Applied Nutrition laboratory study of rinsing and cooking methods"
+  },
+  {
+   "id": "fda-arsenic",
+   "title": "Arsenic in Food",
+   "publisher": "US Food and Drug Administration",
+   "year": 2024,
+   "url": "https://www.fda.gov/food/environmental-contaminants-food/arsenic-food",
+   "type": "fact-sheet",
+   "authors": "US FDA",
+   "expertise": "Federal food-safety regulator's consumer and testing summary, updated March 2024"
+  },
+  {
+   "id": "fda-fish",
+   "title": "Advice about Eating Fish",
+   "publisher": "US Food and Drug Administration and US Environmental Protection Agency",
+   "year": 2021,
+   "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish",
+   "type": "guideline",
+   "authors": "US FDA, US EPA",
+   "expertise": "Joint federal mercury-based fish advice with best-choice and avoid lists, revised October 2021; serving advice written for pregnancy, breastfeeding and children"
+  },
+  {
+   "id": "fao-mddw",
+   "title": "Minimum Dietary Diversity for Women (MDD-W)",
+   "publisher": "Food and Agriculture Organization of the United Nations",
+   "year": 2021,
+   "url": "https://www.fao.org/nutrition/assessment/tools/minimum-dietary-diversity-women/en/",
+   "type": "guideline",
+   "authors": "FAO",
+   "expertise": "Validated FAO population indicator of micronutrient adequacy, launched 2015"
+  },
+  {
+   "id": "ods-vitd",
+   "title": "Vitamin D — Health Professional Fact Sheet",
+   "publisher": "NIH Office of Dietary Supplements",
+   "year": 2025,
+   "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+   "type": "fact-sheet",
+   "authors": "NIH Office of Dietary Supplements",
+   "expertise": "NIH expert fact sheet with USDA-based food values and US DRIs"
+  },
+  {
+   "id": "ods-iron",
+   "title": "Iron — Health Professional Fact Sheet",
+   "publisher": "NIH Office of Dietary Supplements",
+   "year": 2025,
+   "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+   "type": "fact-sheet",
+   "authors": "NIH Office of Dietary Supplements",
+   "expertise": "NIH expert fact sheet summarising the IOM iron DRIs, including the 1.8× vegetarian factor"
+  },
+  {
+   "id": "ods-choline",
+   "title": "Choline — Health Professional Fact Sheet",
+   "publisher": "NIH Office of Dietary Supplements",
+   "year": 2022,
+   "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
+   "type": "fact-sheet",
+   "authors": "NIH Office of Dietary Supplements",
+   "expertise": "NIH expert fact sheet with NHANES 2013–2014 intake data"
+  },
+  {
+   "id": "ods-b12",
+   "title": "Vitamin B12 — Health Professional Fact Sheet",
+   "publisher": "NIH Office of Dietary Supplements",
+   "year": 2025,
+   "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+   "type": "fact-sheet",
+   "authors": "NIH Office of Dietary Supplements",
+   "expertise": "NIH expert fact sheet on B12 sources, risk groups and fortified foods"
+  },
+  {
+   "id": "usda-fdc",
+   "title": "FoodData Central (SR Legacy, April 2018)",
+   "publisher": "US Department of Agriculture, Agricultural Research Service",
+   "year": 2018,
+   "url": "https://fdc.nal.usda.gov/",
+   "type": "database",
+   "authors": "USDA ARS",
+   "expertise": "US national reference food composition database; source of the usda: food ids"
+  },
+  {
+   "id": "ifct-2017",
+   "title": "Indian Food Composition Tables 2017",
+   "publisher": "ICMR-National Institute of Nutrition",
+   "year": 2017,
+   "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+   "type": "database",
+   "authors": "Longvah T, Ananthan R, Bhaskarachary K, Venkaiah K (ICMR-NIN)",
+   "expertise": "India's national food composition tables, laboratory analysed; source of the ifct: food ids"
+  },
+  {
+   "id": "anad-helpline",
+   "title": "Eating Disorders Helpline",
+   "publisher": "ANAD (National Association of Anorexia Nervosa and Associated Disorders)",
+   "year": 2026,
+   "url": "https://anad.org/get-support/eating-disorders-helpline/",
+   "type": "fact-sheet",
+   "authors": "ANAD",
+   "expertise": "US nonprofit offering a free eating-disorders helpline for emotional support and referrals"
+  }
+ ]
+}

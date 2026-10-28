@@ -1,0 +1,295 @@
+{
+  "slug": "delivery-math",
+  "title": "One order, cooked three ways",
+  "dek": "The same butter chicken night three ways: delivered, picked up, or cooked once and eaten twice. Price your own and pick.",
+  "skim": [
+    "Delivery adds two layers: higher app prices, then fees. Pickup drops one.",
+    "Keep one frozen backup for nights you'd otherwise tap the app.",
+    "Cook the dish once, eat it twice, and check your own receipts."
+  ],
+  "hand": {
+    "word": "हिसाब",
+    "latin": "hisaab",
+    "gloss": "the accounts"
+  },
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The night you're about to reorder your usual",
+  "personas": ["P-Y1", "P-Y2"],
+  "intents": [
+    "cheaper to cook at home",
+    "cost of cooking vs eating out",
+    "how much does takeout cost me",
+    "delivery vs pickup price",
+    "is pickup cheaper than delivery",
+    "save money on food",
+    "butter chicken at home cheaper",
+    "make my takeout order at home",
+    "recreate restaurant dish",
+    "food delivery too expensive",
+    "delivery fees",
+    "ghar ka khana sasta",
+    "takeout every night",
+    "frozen meal vs delivery",
+    "cook once eat twice"
+  ],
+  "tags": ["delivery-apps", "takeout", "money", "cooking", "batch-cooking"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-sunday-pot",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Way one: the order",
+      "steps": [
+        {
+          "text": "Your usual: butter chicken, two naan, a mango lassi. Before you tap reorder, open the receipt from last time and find three lines.",
+          "cue": "🧾 last receipt",
+          "beats": [
+            "Your usual: butter chicken, two naan, a mango lassi.",
+            "Before you tap reorder, open the receipt from last time and find three lines."
+          ],
+          "mark": "open the receipt from last time"
+        },
+        {
+          "text": "Line one, the food. Apps can charge more than the shop does. CHOICE found grocery baskets ran 7–13% higher in the apps before any fee.",
+          "cue": "🍛 layer one",
+          "fact": {
+            "claim": "CHOICE (Sept–Oct 2025): app grocery baskets cost 7–13% more than in store before delivery fees, 20–39% more after. Grocery basket test, not restaurant meals.",
+            "src": "choice2025"
+          },
+          "beats": [
+            "Line one, the food.",
+            "Apps can charge more than the shop does.",
+            "CHOICE found grocery baskets ran 7–13% higher in the apps before any fee."
+          ],
+          "mark": "Apps can charge more than the shop"
+        },
+        {
+          "text": "Lines two and three: fees and tip. All in, a LendingTree analysis put delivery at about 80% more than picking up the same meal.",
+          "cue": "🛵 layer two",
+          "fact": {
+            "claim": "A LendingTree analysis reported by Consumer Reports/KJRH (2025): delivery cost 79.5% more than pickup on average, about $9.30 more per order.",
+            "src": "lendingtree"
+          },
+          "beats": [
+            "Lines two and three: fees and tip.",
+            "All in, a LendingTree analysis put delivery at about 80% more than picking up the same meal."
+          ],
+          "mark": "about 80% more than picking up"
+        },
+        {
+          "text": "Those are averages, not your bill. Your city, app and order change it. Your own receipt is the number that counts.",
+          "cue": "🔍 your number",
+          "beats": [
+            "Those are averages, not your bill.",
+            "Your city, app and order change it.",
+            "Your own receipt is the number that counts."
+          ],
+          "mark": "Your own receipt is the number"
+        }
+      ]
+    },
+    {
+      "title": "Way two: pickup or the freezer",
+      "steps": [
+        {
+          "text": "Same restaurant, same dish, you walk in. Pickup cuts the second layer, which in that analysis was roughly $9 an order.",
+          "cue": "🚶 pickup",
+          "fact": {
+            "claim": "LendingTree via KJRH: delivery averaged about $9.30 more per order than picking up the same meal.",
+            "src": "lendingtree"
+          },
+          "beats": [
+            "Same restaurant, same dish, you walk in.",
+            "Pickup cuts the second layer, which in that analysis was roughly $9 an order."
+          ],
+          "mark": "Pickup cuts the second layer"
+        },
+        {
+          "text": "No energy to go out? The same analysis found delivery cost about 280% more than a similar frozen meal from the grocery store.",
+          "cue": "🧊 frozen backup",
+          "fact": {
+            "claim": "LendingTree via KJRH: delivery was 279.9% more expensive than a similar grocery-store frozen meal.",
+            "src": "lendingtree"
+          },
+          "beats": [
+            "No energy to go out?",
+            "The same analysis found delivery cost about 280% more than a similar frozen meal from the grocery store."
+          ],
+          "mark": "a similar frozen meal"
+        },
+        {
+          "text": "Better still, your own frozen meal. A tub of last week's dal or chole, rice in the freezer, frozen spinach. Ten minutes, reheated till steaming.",
+          "cue": "🥡 your freezer",
+          "beats": [
+            "Better still, your own frozen meal.",
+            "A tub of last week's dal or chole, rice in the freezer, frozen spinach.",
+            "Ten minutes, reheated till steaming."
+          ],
+          "mark": "your own frozen meal"
+        },
+        {
+          "text": "Who it bends for: if you can't stand at a stove right now, illness, a new baby, a shift that ate the day, the order is fine. That's what it's for.",
+          "cue": "🤍 bends",
+          "beats": [
+            "Who it bends for: if you can't stand at a stove right now, illness, a new baby, a shift that ate the day, the order is fine.",
+            "That's what it's for."
+          ],
+          "mark": "the order is fine"
+        }
+      ]
+    },
+    {
+      "title": "Way three: cook once, eat twice",
+      "steps": [
+        {
+          "text": "Cook the dish yourself on a quiet evening: chicken or paneer in a tomato, onion and cashew gravy, rice in the cooker. Make double.",
+          "cue": "🍲 make double",
+          "beats": [
+            "Cook the dish yourself on a quiet evening: chicken or paneer in a tomato, onion and cashew gravy, rice in the cooker.",
+            "Make double."
+          ],
+          "mark": "Make double."
+        },
+        {
+          "text": "Frequent home cooks spent less on food overall. In Seattle, $273 versus $330 a person a month, and their grocery bill didn't rise significantly.",
+          "cue": "💰 less overall",
+          "fact": {
+            "claim": "Tiwari et al. 2017 (437 adults, cross-sectional): the high home-cooking group spent $273 vs $330 per person per month on food; away-from-home spending $65 vs $133; no significant increase in at-home spending.",
+            "src": "tiwari2017"
+          },
+          "beats": [
+            "Frequent home cooks spent less on food overall.",
+            "In Seattle, $273 versus $330 a person a month, and their grocery bill didn't rise significantly."
+          ],
+          "mark": "spent less on food overall"
+        },
+        {
+          "text": "They ate better too. Homes cooking dinner most nights ate less sugar and fat, and fewer fast-food meals. That's a link, not proof of cause.",
+          "cue": "🥗 better plate",
+          "fact": {
+            "claim": "Wolfson & Bleich 2015 (9,569 US adults, cross-sectional): households cooking dinner 6–7 nights a week consumed less sugar and fat and about 1.6 vs 3.4 fast-food meals a week compared with 0–1-night households.",
+            "src": "wolfson2015"
+          },
+          "beats": [
+            "They ate better too.",
+            "Homes cooking dinner most nights ate less sugar and fat, and fewer fast-food meals.",
+            "That's a link, not proof of cause."
+          ],
+          "mark": "a link, not proof of cause"
+        },
+        {
+          "text": "Your test this month: price your home pot from the grocery receipt, divide by portions, and put it next to the app receipt. Then you decide.",
+          "cue": "⚖️ side by side",
+          "beats": [
+            "Your test this month: price your home pot from the grocery receipt, divide by portions, and put it next to the app receipt.",
+            "Then you decide."
+          ],
+          "mark": "put it next to the app receipt"
+        },
+        {
+          "text": "Cool the leftovers within an hour, fridge them, eat within a day, and reheat rice only once, steaming hot all the way through.",
+          "cue": "⏱️ rice rules",
+          "fact": {
+            "claim": "Food Standards Scotland: chill cooked rice ideally within 1 hour, refrigerate, don't store it longer than 24 hours, reheat until steaming hot, and never reheat rice more than once; Bacillus cereus spores survive cooking.",
+            "src": "fssRice"
+          },
+          "beats": [
+            "Cool the leftovers within an hour, fridge them, eat within a day,",
+            "and reheat rice only once, steaming hot all the way through."
+          ],
+          "mark": "reheat rice only once"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Three ways check",
+    "items": [
+      {
+        "q": "Which single change usually cuts the most off the same restaurant meal?",
+        "options": ["Ordering a smaller lassi", "Picking it up instead of delivery", "Using a promo code once"],
+        "answer": 1,
+        "why": "In the LendingTree analysis, delivery ran about 80% over pickup for the same meal.",
+        "src": "lendingtree"
+      },
+      {
+        "q": "Did frequent home cooks in Seattle spend more on groceries overall?",
+        "options": ["Yes, a lot more", "No: total food spend was lower, grocery spend didn't rise significantly", "Nobody measured it"],
+        "answer": 1,
+        "why": "The high-cooking group spent $273 vs $330 a person a month in total.",
+        "src": "tiwari2017"
+      },
+      {
+        "q": "Leftover rice from your double batch. Best plan?",
+        "options": ["Leave it in the cooker till tomorrow", "Cool within an hour, fridge, eat within a day, reheat once", "Reheat a little each day for three days"],
+        "answer": 1,
+        "why": "Rice spores survive cooking; quick cooling and one steaming-hot reheat keep it safe.",
+        "src": "fssRice"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your three-ways card",
+    "checklist": [
+      "Open your last delivery receipt and find the food, fee and tip lines",
+      "Choose pickup when the restaurant is on your way",
+      "Freeze two tubs of dal or chole and a bag of rice for app nights",
+      "Cook your usual order once this month and make double",
+      "Price your pot per portion and set it next to the app receipt",
+      "Cool leftovers within an hour; reheat rice only once",
+      "On sick or wiped-out days, order without a second thought"
+    ],
+    "shop": [
+      "Chicken thighs or paneer",
+      "Tomatoes",
+      "Onions",
+      "Ginger",
+      "Garlic",
+      "Cashews",
+      "Plain yogurt",
+      "Basmati rice",
+      "Frozen spinach",
+      "Masoor dal",
+      "Canned chana"
+    ],
+    "calendar": [
+      {
+        "title": "Cook your usual order at home, make double",
+        "time": "17:00",
+        "minutes": 60,
+        "repeat": "once",
+        "count": 1,
+        "note": "Then price it per portion against the app receipt."
+      }
+    ],
+    "prompt": "Be my practical older sister who's good with money. I order the same takeout dish often and want to compare it with picking it up or cooking it.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, no shame about ordering, and tell me when something needs a doctor.\nHelp me cook my usual order at home in a simple version that makes two meals, with a shopping list and safe leftover rules (cool rice within an hour, reheat once).\nThen help me set up a fair cost comparison using my own receipts, not made-up prices.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If money for food is tight, the National Hunger Hotline (1-866-348-6479), Project Bread in Massachusetts (1-800-645-8333) or 211 can help. Vomiting that will not stop, or signs of dehydration, means calling your doctor.",
+  "related": ["deal-or-dinner", "sunday-pot", "the-app-at-10pm", "fridge-clock"],
+  "refs": {
+    "choice2025": {
+      "title": "DoorDash, Milkrun and Uber Eats grocery delivery costs compared (CHOICE)",
+      "url": "https://www.choice.com.au/shopping/everyday-shopping/supermarkets/articles/doordash-milkrun-and-uber-eats-grocery-delivery-costs-compared"
+    },
+    "lendingtree": {
+      "title": "Restaurant food delivery apps can nearly double your meal costs, study finds (Consumer Reports via KJRH, on a LendingTree analysis)",
+      "url": "https://www.kjrh.com/money/consumer/consumer-reports/restaurant-food-delivery-apps-can-nearly-double-your-meal-costs-study-finds"
+    },
+    "tiwari2017": {
+      "title": "Cooking at Home: A Strategy to Comply With U.S. Dietary Guidelines at No Extra Cost",
+      "url": "https://doi.org/10.1016/j.amepre.2017.01.017"
+    },
+    "wolfson2015": {
+      "title": "Is cooking at home associated with better diet quality or weight-loss intention?",
+      "url": "https://www.cambridge.org/core/journals/public-health-nutrition/article/is-cooking-at-home-associated-with-better-diet-quality-or-weightloss-intention/B2C8C168FFA377DD2880A217DB6AF26F"
+    },
+    "fssRice": {
+      "title": "Rice (Food Standards Scotland)",
+      "url": "https://foodstandards.gov.scot/consumers/food-safety/at-home/rice"
+    }
+  }
+}

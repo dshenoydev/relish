@@ -138,53 +138,106 @@ const COVER = ["protein", "fiber", "iron", "calcium", "folate", "vitaminB12", "v
  * Build 8 batches (twice a week for 4 weeks) of 3 unique dishes each, with no dish repeated in the month.
  * Batch days alternate 4 and 3 (e.g. cook Sunday for Sun–Wed, Thursday for Thu–Sat).
  */
-export function buildPlan({ recipes, foods, targets, profile, seed = 1, people = 1 }) {
+/** Price per serving (USD) and the share of the recipe's grams that had a sourced price. */
+export function recipeCost(recipe, prices) {
+  let cost = 0, priced = 0, total = 0;
+  for (const ing of recipe.ingredients || []) {
+    const g = n(ing.grams);
+    total += g;
+    const p = prices?.get(ing.food);
+    if (p != null) { cost += p * g; priced += g; }
+  }
+  return { cost, coverage: total ? priced / total : 0 };
+}
+
+/**
+ * Prep cadences: how many days each cooking session covers, and how many dishes per slot it makes,
+ * keeping roughly 24 unique dishes a month (8 per slot).
+ */
+export const CADENCES = {
+  twice: { label: "Twice a week", days: [4, 3, 4, 3, 4, 3, 4, 3], perSlot: 1, cookDays: ["Sunday", "Thursday"] },
+  weekly: { label: "Once a week", days: [7, 7, 7, 7], perSlot: 2, cookDays: ["Sunday"] },
+  biweekly: { label: "Every two weeks", days: [14, 14], perSlot: 4, cookDays: ["Sunday"] },
+  monthly: { label: "Once a month", days: [28], perSlot: 8, cookDays: ["Sunday"] },
+};
+
+export function buildPlan({ recipes, foods, targets, profile, seed = 1, people = 1, options = {} }) {
+  const {
+    cadence = "twice", annotations = {}, allergies = [], flavors = [], timeCost = 0.5, prices = null, maxActive = null,
+  } = options;
   const rand = rng(seed);
   const excl = new Set(profile.excludes || []);
-  const ok = (r) => dietAllows(profile.pattern, r.diet) && !(r.contains || []).some((c) => excl.has(c));
-  const pool = recipes.filter(ok).map((r) => ({ r, nut: recipeNutrients(r, foods), jitter: rand() }));
+  const allergy = new Set(allergies);
+  const ann = (r) => annotations[r.id] || {};
+  const ok = (r) => dietAllows(profile.pattern, r.diet) && !(r.contains || []).some((c) => excl.has(c)) && !(ann(r).allergens || []).some((a) => allergy.has(a));
+  const pool = recipes.filter(ok).map((r) => {
+    const c = recipeCost(r, prices);
+    return { r, nut: recipeNutrients(r, foods), jitter: rand(), cost: c.coverage >= 0.8 ? c.cost / Math.max(0.8, c.coverage) : null, active: n(ann(r).activeMinutes) || n(r.prepMinutes) };
+  });
+  const costs = pool.map((x) => x.cost).filter((x) => x != null).sort((a, b) => a - b);
+  const medCost = costs[Math.floor(costs.length / 2)] || 1;
+  const cad = CADENCES[cadence] || CADENCES.twice;
   const bySlot = (slot) => pool.filter((x) => x.r.slot === slot);
   const used = new Set();
   const batches = [];
   const t = targets.targets;
+  const want = new Set(flavors);
   let lastCuisines = new Set();
 
-  for (let bi = 0; bi < 8; bi++) {
-    const days = bi % 2 === 0 ? 4 : 3;
+  const scoreOf = (c, acc, chosen) => {
+    let score = 0;
+    for (const k of COVER) {
+      const tk = n(t[k]);
+      if (!tk) continue;
+      const before = Math.min(1, n(acc[k]) / tk);
+      const after = Math.min(1, (n(acc[k]) + n(c.nut[k])) / tk);
+      score += (after - before) * (k === "protein" || k === "fiber" ? 1.5 : 1);
+    }
+    if (t.sodium && n(c.nut.sodium) > t.sodium / 2) score -= 0.4;
+    if (chosen.some((x) => x.r.cuisine === c.r.cuisine)) score -= 0.35;
+    if (lastCuisines.has(c.r.cuisine)) score -= 0.2;
+    // flavour preferences
+    const fl = ann(c.r).flavors || [];
+    if (want.size) score += Math.min(0.6, fl.filter((f) => want.has(f)).length * 0.3);
+    // time vs money: timeCost 0 = save time, 1 = save money
+    score -= (1 - timeCost) * Math.min(2, c.active / 60) * 0.6;
+    if (c.cost != null) score -= timeCost * (c.cost / medCost - 1) * 0.5;
+    else score -= timeCost * 0.1;
+    score += c.jitter * 0.25;
+    return score;
+  };
+
+  cad.days.forEach((days, bi) => {
     const chosen = [];
+    const bySlotChosen = { morning: [], midday: [], evening: [] };
     const acc = {};
-    for (const slot of ["morning", "midday", "evening"]) {
-      const cands = bySlot(slot).filter((x) => !used.has(x.r.id));
-      if (!cands.length) continue;
-      let best = null, bestScore = -Infinity;
-      for (const c of cands) {
-        let score = 0;
-        for (const k of COVER) {
-          const tk = n(t[k]);
-          if (!tk) continue;
-          const before = Math.min(1, n(acc[k]) / tk);
-          const after = Math.min(1, (n(acc[k]) + n(c.nut[k])) / tk);
-          score += (after - before) * (k === "protein" || k === "fiber" ? 1.5 : 1);
-        }
-        if (t.sodium && n(c.nut.sodium) > t.sodium / 2) score -= 0.4;
-        if (chosen.some((x) => x.r.cuisine === c.r.cuisine)) score -= 0.35;
-        if (lastCuisines.has(c.r.cuisine)) score -= 0.2;
-        score += c.jitter * 0.25;
-        if (score > bestScore) { bestScore = score; best = c; }
+    for (let j = 0; j < cad.perSlot; j++) {
+      for (const slot of ["morning", "midday", "evening"]) {
+        let cands = bySlot(slot).filter((x) => !used.has(x.r.id));
+        if (maxActive) { const quick = cands.filter((x) => x.active <= maxActive); if (quick.length) cands = quick; }
+        if (!cands.length) continue;
+        let best = null, bestScore = -Infinity;
+        for (const c of cands) { const s = scoreOf(c, acc, chosen); if (s > bestScore) { bestScore = s; best = c; } }
+        chosen.push(best);
+        bySlotChosen[slot].push(best);
+        used.add(best.r.id);
+        if (j === 0) for (const [k, v] of Object.entries(best.nut)) acc[k] = n(acc[k]) + n(v);
       }
-      chosen.push(best);
-      used.add(best.r.id);
-      for (const [k, v] of Object.entries(best.nut)) acc[k] = n(acc[k]) + n(v);
     }
     lastCuisines = new Set(chosen.map((c) => c.r.cuisine));
 
-    // portions: scale the day's three dishes to the energy target, within sensible bounds
-    const dayEnergy = chosen.reduce((s, c) => s + n(c.nut.energy), 0) || 1;
+    // an average day of this batch: one dish per slot, rotating through that slot's dishes
+    const avgDay = {};
+    for (const slot of Object.keys(bySlotChosen)) {
+      const list = bySlotChosen[slot];
+      if (!list.length) continue;
+      for (const c of list) for (const [k, v] of Object.entries(c.nut)) avgDay[k] = n(avgDay[k]) + n(v) / list.length;
+    }
+    const dayEnergy = n(avgDay.energy) || 1;
     let scale = Math.min(1.8, Math.max(0.6, targets.energy / dayEnergy));
     const day = {};
-    for (const c of chosen) for (const [k, v] of Object.entries(c.nut)) day[k] = n(day[k]) + n(v) * scale;
+    for (const [k, v] of Object.entries(avgDay)) day[k] = n(v) * scale;
 
-    // add-ons to close the biggest gaps (protein, B12, calcium, vitamin C, fibre), trimming portions to make room
     const addonPool = pool.filter((x) => x.r.slot === "addon");
     const addons = [];
     for (let i = 0; i < 3; i++) {
@@ -194,36 +247,41 @@ export function buildPlan({ recipes, foods, targets, profile, seed = 1, people =
       const pick = addonPool.filter((a) => !addons.includes(a)).sort((a, b) => n(b.nut[gk]) - n(a.nut[gk]))[0];
       if (!pick || n(pick.nut[gk]) <= 0) break;
       addons.push(pick);
-      for (const [k, v] of Object.entries(pick.nut)) day[k] = n(day[k]) + n(v);
       const newScale = Math.max(0.6, scale * (1 - n(pick.nut.energy) / Math.max(1, targets.energy)));
-      for (const c of chosen) for (const [k, v] of Object.entries(c.nut)) day[k] = n(day[k]) - n(v) * (scale - newScale);
+      for (const [k, v] of Object.entries(avgDay)) day[k] = n(v) * newScale;
+      for (const a of addons) for (const [k, v] of Object.entries(a.nut)) day[k] = n(day[k]) + n(v);
       scale = newScale;
     }
 
-    // shopping list for the batch
     const shop = new Map();
-    for (const c of chosen) for (const ing of c.r.ingredients || []) {
-      const g = n(ing.grams) * scale * days * people;
+    const add = (ing, g) => {
       const prev = shop.get(ing.food) || { food: ing.food, as: ing.as, grams: 0 };
       prev.grams += g;
       shop.set(ing.food, prev);
+    };
+    for (const slot of Object.keys(bySlotChosen)) {
+      const list = bySlotChosen[slot];
+      for (const c of list) for (const ing of c.r.ingredients || []) add(ing, n(ing.grams) * scale * (days / list.length) * people);
     }
-    for (const a of addons) for (const ing of a.r.ingredients || []) {
-      const g = n(ing.grams) * days * people;
-      const prev = shop.get(ing.food) || { food: ing.food, as: ing.as, grams: 0 };
-      prev.grams += g;
-      shop.set(ing.food, prev);
-    }
+    for (const a of addons) for (const ing of a.r.ingredients || []) add(ing, n(ing.grams) * days * people);
+    const batchCost = [...shop.values()].reduce((s, x) => s + (prices?.get(x.food) != null ? prices.get(x.food) * x.grams : 0), 0);
+    const pricedShare = [...shop.values()].reduce((s, x) => s + (prices?.get(x.food) != null ? x.grams : 0), 0) / Math.max(1, [...shop.values()].reduce((s, x) => s + x.grams, 0));
 
+    const week = Math.floor(cad.days.slice(0, bi).reduce((s, d) => s + d, 0) / 7) + 1;
     batches.push({
-      index: bi, week: Math.floor(bi / 2) + 1, cookDay: bi % 2 === 0 ? "Sunday" : "Thursday", days,
-      dishes: chosen.map((c) => ({ ...c.r, nut: c.nut, servingsToCook: Math.ceil(scale * days * people * 2) / 2 })),
+      index: bi, week, cookDay: cad.cookDays[bi % cad.cookDays.length], days,
+      dishes: chosen.map((c) => {
+        const per = bySlotChosen[c.r.slot]?.length || 1;
+        return { ...c.r, nut: c.nut, active: c.active, costPerServing: c.cost, servingsToCook: Math.ceil(scale * (days / per) * people * 2) / 2, eatWindow: days };
+      }),
       addons: addons.map((a) => ({ ...a.r, nut: a.nut })),
       scale, day, shop: [...shop.values()].sort((a, b) => b.grams - a.grams),
+      cost: batchCost, pricedShare,
     });
-  }
-  const shortfall = batches.length < 8 || batches.some((b) => b.dishes.length < 3);
-  return { batches, poolSize: pool.length, shortfall };
+  });
+  const expected = cad.days.length * cad.perSlot * 3;
+  const got = batches.reduce((s, b) => s + b.dishes.length, 0);
+  return { batches, poolSize: pool.length, shortfall: got < expected, cadence: cad };
 }
 
 /** Coverage ratio per nutrient for one day (1 = target met; for limits, 1 = at the limit). */

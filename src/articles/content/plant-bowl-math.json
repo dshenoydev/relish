@@ -1,0 +1,306 @@
+{
+  "slug": "plant-bowl-math",
+  "title": "Plant bowls: more fibre, less protein",
+  "dek": "Same price as chicken, more fibre, less protein. How to build a plant bowl that actually fills you.",
+  "skim": [
+    "Plant bowls win on fibre but often carry less protein.",
+    "Build around lentils or beans, not just tofu or veg.",
+    "Top up with edamame, yogurt or eggs; count protein across the day."
+  ],
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "When you're ordering the plant bowl and want it to last",
+  "personas": ["P-Y1", "P-X3"],
+  "intents": [
+    "vegetarian high protein bowl",
+    "high protein vegetarian takeout",
+    "sofritas bowl protein",
+    "is sofritas high protein",
+    "cava vegetarian bowl protein",
+    "best vegan bowl at chipotle",
+    "plant based bowl not filling",
+    "hungry an hour after a salad",
+    "vegetarian protein eating out",
+    "veg protein without eggs",
+    "how to add protein to a salad bowl",
+    "lentils vs tofu protein",
+    "falafel bowl protein",
+    "veggie bowl keeps me hungry",
+    "shakahari protein kaise badhaye",
+    "plant protein for lifting"
+  ],
+  "tags": ["plant-based", "vegetarian", "takeout", "protein", "fibre", "eating-out"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-pairing",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The catch",
+      "steps": [
+        {
+          "text": "You picked the plant bowl. Great call for fibre. But if you're hungry again by 9 pm, here's the math nobody prints on the menu board.",
+          "cue": "🥙 the plant bowl",
+          "beats": [
+            "You picked the plant bowl. Great call for fibre.",
+            "But if you're hungry again by 9 pm, here's the math nobody prints on the menu board."
+          ],
+          "mark": "the math nobody prints"
+        },
+        {
+          "text": "At Chipotle, the sofritas bowl costs the same as chicken, $9.95, but carries 21 g protein to chicken's 45 g. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "⚖️ same price",
+          "fact": {
+            "claim": "Chipotle pickup menu, 553 Boylston St, Boston, 2026-10-28: chicken and sofritas bowls both $9.95. Same build (black beans, brown rice, fajita veg, salsa): chicken 45 g protein, sofritas 21 g, summed from Chipotle's US Nutrition Facts (3-2025).",
+            "src": "chipotle-nutrition"
+          },
+          "beats": [
+            "At Chipotle, the sofritas bowl costs the same as chicken, $9.95,",
+            "but carries 21 g protein to chicken's 45 g.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "costs the same as chicken"
+        },
+        {
+          "text": "Fibre is the plant bowl's win. That sofritas build has 14 g; CAVA's lentil-and-falafel bowl, 26 g. Chicken versions sit lower.",
+          "cue": "🌾 fibre wins",
+          "fact": {
+            "claim": "Chipotle sofritas bowl (same build) 14 g fibre vs chicken 11 g; CAVA build-your-own bowl with black lentils, falafel, Super Greens and hummus 26 g fibre vs lentils + chicken 20 g (CAVA Nutrition & Allergen Guide).",
+            "src": "cava-nutrition"
+          },
+          "beats": [
+            "Fibre is the plant bowl's win.",
+            "That sofritas build has 14 g; CAVA's lentil-and-falafel bowl, 26 g.",
+            "Chicken versions sit lower."
+          ],
+          "mark": "Fibre is the plant bowl's win."
+        },
+        {
+          "text": "The plant star of the chains: black lentils. One CAVA side is 18 g protein and 15 g fibre, more protein than Chipotle's sofritas scoop.",
+          "cue": "⭐ black lentils",
+          "fact": {
+            "claim": "CAVA Nutrition & Allergen Guide: black lentils side 18 g protein and 15 g fibre. Chipotle sofritas portion (4 oz) 8 g protein per Chipotle's US Nutrition Facts.",
+            "src": "cava-nutrition"
+          },
+          "beats": [
+            "The plant star of the chains: black lentils.",
+            "One CAVA side is 18 g protein and 15 g fibre, more protein than Chipotle's sofritas scoop."
+          ],
+          "mark": "black lentils"
+        }
+      ]
+    },
+    {
+      "title": "Builds that work",
+      "steps": [
+        {
+          "text": "CAVA build-your-own: black lentils, falafel, Super Greens, hummus. 29 g protein, 26 g fibre, $12.45. Boston, checked October 2026; prices vary by store and app.",
+          "cue": "🥗 the CAVA build",
+          "fact": {
+            "claim": "CAVA build-your-own grains bowl, black lentils + falafel + Super Greens + hummus: $12.45 on the Downtown Crossing (Boston) pickup menu, 2026-10-28; components 18 + 6 + 3 + 2 g protein, 26 g fibre (CAVA Nutrition & Allergen Guide).",
+            "src": "cava-menu"
+          },
+          "beats": [
+            "CAVA build-your-own: black lentils, falafel, Super Greens, hummus.",
+            "29 g protein, 26 g fibre, $12.45.",
+            "Boston, checked October 2026; prices vary by store and app."
+          ],
+          "mark": "black lentils, falafel, Super Greens, hummus"
+        },
+        {
+          "text": "At Chipotle, beans are the quiet protein. A scoop of black beans is 8 g, same as the sofritas. Keep both in the bowl.",
+          "cue": "🫘 keep the beans",
+          "fact": {
+            "claim": "Chipotle US Nutrition Facts (3-2025): black beans (4 oz) 8 g protein; sofritas (4 oz) 8 g protein.",
+            "src": "chipotle-nutrition"
+          },
+          "beats": [
+            "At Chipotle, beans are the quiet protein.",
+            "A scoop of black beans is 8 g, same as the sofritas.",
+            "Keep both in the bowl."
+          ],
+          "mark": "beans are the quiet protein"
+        },
+        {
+          "text": "Taco Bell route: a bean burrito is about 13 g protein and 8.5 g fibre. Add a side salad or fruit and it's a meal.",
+          "cue": "🌯 bean burrito",
+          "fact": {
+            "claim": "Taco Bell Bean Burrito nutrition label (linked from tacobell.com): 12.9 g protein, 8.5 g fibre. Vegetarian (beans and cheese).",
+            "src": "tb-bean-burrito"
+          },
+          "beats": [
+            "Taco Bell route: a bean burrito is about 13 g protein and 8.5 g fibre.",
+            "Add a side salad or fruit and it's a meal."
+          ],
+          "mark": "a bean burrito"
+        },
+        {
+          "text": "Indian takeaway: dal is a plant bowl too. Our estimate: a cup of dal is about 21 g protein and 18 g fibre. Add chana and share.",
+          "cue": "🍛 dal counts",
+          "fact": {
+            "claim": "Our estimate from USDA FNDDS generic 'Dal' (FDC 2707427): about 8.6 g protein and 7.5 g fibre per 100 g, about 20.6 g protein and 18 g fibre per 1 cup (240 g). Restaurant recipes and portions differ.",
+            "src": "fdc-dal"
+          },
+          "beats": [
+            "Indian takeaway: dal is a plant bowl too.",
+            "Our estimate: a cup of dal is about 21 g protein and 18 g fibre.",
+            "Add chana and share."
+          ],
+          "mark": "dal is a plant bowl too"
+        }
+      ]
+    },
+    {
+      "title": "Top it up",
+      "steps": [
+        {
+          "text": "Short on protein? Add shelled edamame: 9 g a serving, and one bag covers three bowls.",
+          "cue": "🟢 edamame",
+          "fact": {
+            "claim": "Trader Joe's Shelled Edamame, 9 oz bag: 9 g protein per serving x 3 servings, 27 g per bag.",
+            "src": "tj-edamame"
+          },
+          "beats": [
+            "Short on protein? Add shelled edamame:",
+            "9 g a serving, and one bag covers three bowls."
+          ],
+          "mark": "Add shelled edamame"
+        },
+        {
+          "text": "Eat dairy? A Greek yogurt cup on the side adds 15 g, turning a 21 g sofritas bowl into the mid-30s. Vegan? Double the lentils or beans instead.",
+          "cue": "🥛 a yogurt cup",
+          "fact": {
+            "claim": "Trader Joe's Nonfat Plain Greek Yogurt, 5.3 oz cup: 15 g protein. Chipotle sofritas bowl (same build): 21 g protein.",
+            "src": "tj-yogurt"
+          },
+          "beats": [
+            "Eat dairy? A Greek yogurt cup on the side adds 15 g, turning a 21 g sofritas bowl into the mid-30s.",
+            "Vegan? Double the lentils or beans instead."
+          ],
+          "mark": "A Greek yogurt cup on the side"
+        },
+        {
+          "text": "Don't chase 40 g every meal. The day matters more than one bowl. 'Spread your protein, or total it?' goes deeper.",
+          "cue": "🗓️ the whole day",
+          "beats": [
+            "Don't chase 40 g every meal.",
+            "The day matters more than one bowl.",
+            "'Spread your protein, or total it?' goes deeper."
+          ],
+          "mark": "The day matters more than one bowl."
+        },
+        {
+          "text": "Who this bends for: lifting hard, pregnant, over 65, or managing kidney disease? Protein needs differ. Ask your doctor or a registered dietitian for your number.",
+          "cue": "🩺 your number",
+          "beats": [
+            "Who this bends for: lifting hard, pregnant, over 65, or managing kidney disease?",
+            "Protein needs differ.",
+            "Ask your doctor or a registered dietitian for your number."
+          ],
+          "mark": "Protein needs differ."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Plant bowl check",
+    "items": [
+      {
+        "q": "At Chipotle, the sofritas and chicken bowls cost the same. What's different?",
+        "options": [
+          "Nothing",
+          "Sofritas has less protein but more fibre",
+          "Sofritas has more protein"
+        ],
+        "answer": 1,
+        "why": "Same build, same $9.95 in our Boston check: chicken 45 g protein and 11 g fibre, sofritas 21 g and 14 g.",
+        "src": "chipotle-order"
+      },
+      {
+        "q": "Which plant pick carried the most protein per side in the chains we checked?",
+        "options": [
+          "Black lentils at CAVA",
+          "Fajita veg",
+          "Super Greens"
+        ],
+        "answer": 0,
+        "why": "CAVA's black lentils side lists 18 g protein and 15 g fibre.",
+        "src": "cava-nutrition"
+      },
+      {
+        "q": "Your plant bowl is 21 g protein. Best fix?",
+        "options": [
+          "Skip it and eat nothing",
+          "Add edamame, a yogurt cup or more lentils",
+          "Order a second bowl of rice"
+        ],
+        "answer": 1,
+        "why": "One bag of edamame is 27 g across three servings; a Greek yogurt cup is 15 g.",
+        "src": "tj-edamame"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your plant bowl card",
+    "checklist": [
+      "Build the bowl around lentils or beans, not just veg",
+      "At CAVA: black lentils plus falafel, greens and hummus",
+      "At Chipotle: keep the black beans with the sofritas",
+      "Indian night: dal (and chana) count as the plant bowl",
+      "Top up with edamame, a yogurt cup or eggs if you eat them",
+      "Look at protein across the day, not per bowl",
+      "Lifting, pregnant, over 65 or kidney disease? Ask for your number"
+    ],
+    "shop": [
+      "Shelled edamame",
+      "Greek yogurt cups",
+      "Canned black beans",
+      "Canned chickpeas",
+      "Ready lentil pouch"
+    ],
+    "prompt": "Be my practical older sister. I mostly eat plant-based or vegetarian and I order out a lot, but plant bowls leave me hungry.\nGround rules: whole foods only, no supplements, no protein powders, no calorie counting, Indian food welcome, and tell me when something needs a doctor or dietitian.\nHelp me build plant bowls at the places I order from that carry more protein: lentils, beans, chickpeas, tofu, edamame, and dairy only if I say I eat it.\nShow me a simple top-up I can keep at home for when a bowl runs short.\nRemind me that protein across the day matters more than any single bowl.\nAsk me three questions first (where I order, whether I eat dairy or eggs, whether I lift), then give me three builds for this week."
+  },
+  "careLine": "Lifting seriously, pregnant, over 65, or managing kidney disease? Protein needs differ, so ask your doctor or a registered dietitian for your number. Eating well but always tired or hungry? See your doctor.",
+  "related": [
+    "order-out-by-budget",
+    "protein-spread-or-total",
+    "find-the-protein",
+    "five-minute-protein-shelf"
+  ],
+  "refs": {
+    "chipotle-order": {
+      "title": "Chipotle burrito bowl builder (pickup, 553 Boylston St, Boston)",
+      "url": "https://www.chipotle.com/order/build/burrito-bowl"
+    },
+    "chipotle-nutrition": {
+      "title": "Chipotle US Nutrition Facts (3-2025)",
+      "url": "https://www.chipotle.com/content/dam/chipotle/menu/nutrition/US-Nutrition-Facts-Paper-Menu-3-2025.pdf"
+    },
+    "cava-nutrition": {
+      "title": "CAVA Nutrition & Allergen Guide",
+      "url": "https://assets.ctfassets.net/kugm9fp9ib18/Ki4gri5pvT2rtPcjBQPjR/c78bed9be8448e2ab700f440f6faa83e/KT6_26_AN_ANGUIDE_RETAIL_T_MKTAN11724.pdf"
+    },
+    "cava-menu": {
+      "title": "CAVA menu (Downtown Crossing pickup)",
+      "url": "https://cava.com/menu"
+    },
+    "tb-bean-burrito": {
+      "title": "Taco Bell Bean Burrito (product page and nutrition label)",
+      "url": "https://www.tacobell.com/food/burritos/bean-burrito"
+    },
+    "fdc-dal": {
+      "title": "USDA FoodData Central: Dal (FNDDS 2707427)",
+      "url": "https://fdc.nal.usda.gov/food-details/2707427/nutrients"
+    },
+    "tj-edamame": {
+      "title": "Trader Joe's Shelled Edamame (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/r-shelled-edamame-068709"
+    },
+    "tj-yogurt": {
+      "title": "Trader Joe's Nonfat Plain Greek Yogurt, 5.3 oz (product page)",
+      "url": "https://www.traderjoes.com/home/products/pdp/yogurt-greek-plain-5-3-oz-fat-free-0-062905"
+    }
+  }
+}

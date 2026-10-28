@@ -1,0 +1,264 @@
+{
+  "slug": "rice-cooker-rules",
+  "title": "Leftover rice rules",
+  "dek": "Keep-warm all day, the party pot out overnight. Rice is hot or cold, never in between. Here's the call.",
+  "skim": [
+    "Rice sat out for hours or overnight? Throw it out; reheating won't fix it.",
+    "Hot above 60 °C, or into shallow boxes and the fridge within an hour.",
+    "Eat within 24 hours, reheat once, steaming hot all the way through."
+  ],
+  "hand": {
+    "word": "बासी चावल",
+    "latin": "baasi chawal",
+    "gloss": "yesterday's rice"
+  },
+  "kind": "cook",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Whenever rice outlives dinner",
+  "personas": ["P-Y8", "P-Y4"],
+  "intents": [
+    "leftover rice safe",
+    "rice left out overnight",
+    "rice cooker keep warm",
+    "how long can rice stay on keep warm",
+    "fried rice syndrome",
+    "baasi chawal",
+    "raat ka chawal kha sakte hai",
+    "bacillus cereus",
+    "can i reheat rice twice",
+    "is day old rice safe for fried rice",
+    "how to cool rice quickly",
+    "biryani left out overnight",
+    "party rice leftovers",
+    "rice in tiffin safe",
+    "vomiting after eating rice"
+  ],
+  "tags": ["food-safety", "rice", "leftovers", "kitchen-safety"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "r-fridge",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The rice that sat out: the call",
+      "steps": [
+        {
+          "text": "The biryani pot sat on the counter all night. The cooker's been on keep-warm since lunch. You're wondering. Here's the honest call.",
+          "cue": "🍚 the call",
+          "beats": [
+            "The biryani pot sat on the counter all night.",
+            "The cooker's been on keep-warm since lunch.",
+            "You're wondering. Here's the honest call."
+          ],
+          "mark": "Here's the honest call."
+        },
+        {
+          "text": "Rice can carry Bacillus cereus, a bacterium whose spores survive cooking, like seeds that wake up in warmth. The longer rice sits warm, the bigger the risk.",
+          "cue": "🌱 spores wake",
+          "fact": {
+            "claim": "Food Standards Scotland: uncooked rice can contain Bacillus cereus spores that can survive being cooked; the longer cooked rice is left at room temperature, the greater the risk.",
+            "src": "fssRice"
+          },
+          "beats": [
+            "Rice can carry Bacillus cereus, a bacterium whose spores survive cooking, like seeds that wake up in warmth.",
+            "The longer rice sits warm, the bigger the risk."
+          ],
+          "mark": "spores survive cooking"
+        },
+        {
+          "text": "Reheating won't rescue it. Heat doesn't kill the spores or any toxin already made. That toxin causes vomiting.",
+          "cue": "🔥 heat won't fix it",
+          "fact": {
+            "claim": "HealthyWA: reheating does not kill the spores or any toxins that have already been produced; the toxin causes vomiting.",
+            "src": "healthywaRice"
+          },
+          "beats": [
+            "Reheating won't rescue it.",
+            "Heat doesn't kill the spores or any toxin already made.",
+            "That toxin causes vomiting."
+          ],
+          "mark": "Reheating won't rescue it."
+        },
+        {
+          "text": "So: rice left out overnight goes in the bin. Don't taste it to check, and don't trust a sniff. When in doubt, throw it out.",
+          "cue": "🗑️ when in doubt",
+          "beats": [
+            "So: rice left out overnight goes in the bin.",
+            "Don't taste it to check, and don't trust a sniff.",
+            "When in doubt, throw it out."
+          ],
+          "mark": "When in doubt, throw it out."
+        }
+      ]
+    },
+    {
+      "title": "Hot or cold, never in between",
+      "steps": [
+        {
+          "text": "The rule: keep cooked rice hot, above 60 °C, or cool it fast and fridge it below 5 °C. The trouble lives in the warm middle.",
+          "cue": "🌡️ hot or cold",
+          "fact": {
+            "claim": "HealthyWA: keep cooked rice hot (above 60 °C) until served, or cool it quickly and store it in a refrigerator below 5 °C; don't leave it between 5 °C and 60 °C for a long time.",
+            "src": "healthywaRice"
+          },
+          "beats": [
+            "The rule: keep cooked rice hot, above 60 °C, or cool it fast and fridge it below 5 °C.",
+            "The trouble lives in the warm middle."
+          ],
+          "mark": "The trouble lives in the warm middle."
+        },
+        {
+          "text": "Keep-warm mode? We couldn't find good data on what temperature home cookers actually hold. So treat it as for the meal, not for the whole day.",
+          "cue": "❓ keep-warm",
+          "beats": [
+            "Keep-warm mode?",
+            "We couldn't find good data on what temperature home cookers actually hold.",
+            "So treat it as for the meal, not for the whole day."
+          ],
+          "mark": "not for the whole day"
+        },
+        {
+          "text": "Cooling fast: spread rice into shallow boxes under 10 cm deep, side by side, not stacked. Or rinse it in a colander under cold running water.",
+          "cue": "📦 shallow, unstacked",
+          "fact": {
+            "claim": "HealthyWA: cool rice quickly by dividing it into clean shallow containers less than 10 cm deep, kept separate and unstacked, or in a colander under cold running water.",
+            "src": "healthywaRice"
+          },
+          "beats": [
+            "Cooling fast: spread rice into shallow boxes under 10 cm deep, side by side, not stacked.",
+            "Or rinse it in a colander under cold running water."
+          ],
+          "mark": "shallow boxes under 10 cm deep"
+        },
+        {
+          "text": "Aim to have it in the fridge within about an hour. A big party pot cools slowly, so split it into boxes as soon as people are served.",
+          "cue": "⏱️ one hour",
+          "fact": {
+            "claim": "Food Standards Scotland: chill cooked rice as quickly as possible, ideally within 1 hour, and once at room temperature put it straight into the fridge.",
+            "src": "fssRice"
+          },
+          "beats": [
+            "Aim to have it in the fridge within about an hour.",
+            "A big party pot cools slowly, so split it into boxes as soon as people are served."
+          ],
+          "mark": "within about an hour"
+        }
+      ]
+    },
+    {
+      "title": "Fridge, reheat, fried rice",
+      "steps": [
+        {
+          "text": "Fridge rice is good for 24 hours. After that, out. 'Fridge clock' has the days for dal, sabzi and the rest of the pot.",
+          "cue": "📅 24 hours",
+          "fact": {
+            "claim": "Food Standards Scotland: do not store cooked rice for longer than 24 hours before eating.",
+            "src": "fssRice"
+          },
+          "beats": [
+            "Fridge rice is good for 24 hours. After that, out.",
+            "'Fridge clock' has the days for dal, sabzi and the rest of the pot."
+          ],
+          "mark": "good for 24 hours"
+        },
+        {
+          "text": "Reheat it once, until steaming hot all the way through. Only take out what you'll eat; the rest stays cold for tomorrow's lunch.",
+          "cue": "♨️ once, steaming",
+          "fact": {
+            "claim": "Food Standards Scotland: make sure reheated rice is steaming hot all the way through; never reheat rice more than once.",
+            "src": "fssRice"
+          },
+          "beats": [
+            "Reheat it once, until steaming hot all the way through.",
+            "Only take out what you'll eat; the rest stays cold for tomorrow's lunch."
+          ],
+          "mark": "Reheat it once"
+        },
+        {
+          "text": "Good news for fried rice and lemon rice: yesterday's rice is perfect, if it was cooled fast and kept in the fridge. Fry it until it's piping hot.",
+          "cue": "🍳 fried rice ok",
+          "fact": {
+            "claim": "Food Standards Scotland: cooked rice cooled quickly and refrigerated can be eaten within 24 hours, reheated once until steaming hot.",
+            "src": "fssRice"
+          },
+          "beats": [
+            "Good news for fried rice and lemon rice:",
+            "yesterday's rice is perfect, if it was cooled fast and kept in the fridge.",
+            "Fry it until it's piping hot."
+          ],
+          "mark": "yesterday's rice is perfect"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Rice: true or false?",
+    "items": [
+      {
+        "claim": "Reheating rice really well makes overnight rice safe.",
+        "verdict": false,
+        "why": "Heat doesn't destroy the toxin that's already formed.",
+        "src": "healthywaRice"
+      },
+      {
+        "claim": "Rice spores can survive cooking.",
+        "verdict": true,
+        "why": "Bacillus cereus spores survive the pot, which is why cooling speed matters.",
+        "src": "fssRice"
+      },
+      {
+        "claim": "Shallow, unstacked boxes cool rice faster than one deep pot.",
+        "verdict": true,
+        "why": "HealthyWA advises containers under 10 cm deep, kept separate and unstacked.",
+        "src": "healthywaRice"
+      },
+      {
+        "claim": "You can reheat the same rice two or three times if it's hot each time.",
+        "verdict": false,
+        "why": "Reheat rice once only.",
+        "src": "fssRice"
+      },
+      {
+        "claim": "Fridge rice from yesterday is fine for fried rice.",
+        "verdict": true,
+        "why": "If it was cooled fast and kept cold, eat it within 24 hours, steaming hot.",
+        "src": "fssRice"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your rice card",
+    "checklist": [
+      "Rice left out for hours or overnight goes in the bin; no taste test",
+      "Keep-warm is for the meal, not the whole day",
+      "Spread leftovers into shallow boxes under 10 cm deep, unstacked",
+      "Into the fridge within about an hour",
+      "Eat within 24 hours",
+      "Reheat once, steaming hot all the way through",
+      "Party pot: split into boxes as soon as everyone is served"
+    ],
+    "shop": [
+      "Rice",
+      "Eggs",
+      "Frozen peas",
+      "Lemons",
+      "Peanuts",
+      "Curry leaves"
+    ],
+    "prompt": "Be my practical older sister who reads food-safety rules. I cook rice often, sometimes in a rice cooker on keep-warm and sometimes in big pots for guests, and I'm not sure what's safe to keep.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, follow food-safety agency advice (rice hot above 60 °C or cooled within about an hour, fridge, eat within 24 hours, reheat once), never suggest tasting to check, and tell me when something needs a doctor.\nHelp me plan how much rice to cook, how to cool and store leftovers, and two good next-day rice dishes.\nAsk me three questions first, then give me a simple rice routine for my week."
+  },
+  "careLine": "Vomiting that won't stop, blood in your stool, signs of dehydration or a high fever after eating leftovers: call your doctor today. Pregnant, over 65, feeding a baby or immunocompromised? Ask your doctor which leftovers are safe for you.",
+  "related": ["fridge-clock", "host-the-pot", "sunday-pot", "dal-smells-off"],
+  "refs": {
+    "fssRice": {
+      "title": "Rice | Food Standards Scotland",
+      "url": "https://foodstandards.gov.scot/consumers/food-safety/at-home/rice"
+    },
+    "healthywaRice": {
+      "title": "Safe cooling of cooked rice",
+      "url": "https://www.healthywa.wa.gov.au/Articles/S_T/Safe-cooling-of-cooked-rice"
+    }
+  }
+}

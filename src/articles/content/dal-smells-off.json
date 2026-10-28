@@ -1,0 +1,356 @@
+{
+  "slug": "dal-smells-off",
+  "title": "Smells off? Make the call",
+  "dek": "Dal sat out, rice spent the night in the cooker, guests in an hour. Toss or keep, then dinner.",
+  "skim": [
+    "Out over 2 hours, or smells odd? Toss it; never taste-test.",
+    "Overnight rice goes in the bin; reheating won't fix its toxin.",
+    "Cook masoor dal now, and fridge future pots warm in shallow boxes."
+  ],
+  "hand": {
+    "word": "बासी",
+    "latin": "baasi",
+    "gloss": "gone stale, yesterday's"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any day, more often in hot summer kitchens",
+  "personas": [
+    "P-K01",
+    "P-K02"
+  ],
+  "intents": [
+    "dal smells sour",
+    "dal khatta ho gaya",
+    "dal kharab ho gayi",
+    "curry smells weird",
+    "left dal on stove all day",
+    "food left out all day",
+    "how long can food sit out",
+    "is this rice still ok",
+    "rice left in cooker overnight",
+    "can i reheat rice left out",
+    "can i just boil it again",
+    "guests coming dal smells bad",
+    "chicken smells weird",
+    "khana kharab to nahi",
+    "basi chawal fried rice",
+    "when in doubt throw it out",
+    "spoilt dal"
+  ],
+  "tags": [
+    "food-safety",
+    "leftovers",
+    "rice",
+    "dal",
+    "rescue"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "r-fridge",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The next ten minutes",
+      "steps": [
+        {
+          "text": "7 pm. The dal you made at 8 am sat on the stove all day. It smells a bit sour. Friends ring the bell at 8. Breathe. This is a one-minute call.",
+          "cue": "⏰ 7 pm, dal out",
+          "beats": [
+            "7 pm. The dal you made at 8 am sat on the stove all day.",
+            "It smells a bit sour. Friends ring the bell at 8.",
+            "Breathe. This is a one-minute call."
+          ],
+          "mark": "a one-minute call"
+        },
+        {
+          "text": "Count the hours, not the sniffs. Cooked food gets 2 hours out of the fridge, 1 hour if the kitchen's above 90°F. All day is way past both.",
+          "cue": "⏲️ 2 h, or 1",
+          "fact": {
+            "claim": "CDC: never leave perishable food out for more than 2 hours, or 1 hour if exposed to temperatures above 90°F.",
+            "src": "cdc-prevent"
+          },
+          "beats": [
+            "Count the hours, not the sniffs.",
+            "Cooked food gets 2 hours out of the fridge, 1 hour if the kitchen's above 90°F.",
+            "All day is way past both."
+          ],
+          "mark": "Count the hours, not the sniffs."
+        },
+        {
+          "text": "Don't taste it to check, and don't sniff your way to yes. Smell and looks can't tell you food is safe. When in doubt, throw it out.",
+          "cue": "👃 not a test",
+          "fact": {
+            "claim": "FoodSafety.gov: never taste food to determine its safety; when in doubt, throw it out.",
+            "src": "fsgov-outage"
+          },
+          "beats": [
+            "Don't taste it to check, and don't sniff your way to yes.",
+            "Smell and looks can't tell you food is safe.",
+            "When in doubt, throw it out."
+          ],
+          "mark": "When in doubt, throw it out."
+        },
+        {
+          "text": "A sour or strange smell is a reason to toss, never a reason to keep. Odd smell, colour or texture: out it goes, even if the clock looks fine.",
+          "cue": "🗑️ odd = out",
+          "fact": {
+            "claim": "CDC: throw out any food with an unusual smell, color, or texture.",
+            "src": "cdc-emergency"
+          },
+          "beats": [
+            "A sour or strange smell is a reason to toss, never a reason to keep.",
+            "Odd smell, colour or texture: out it goes, even if the clock looks fine."
+          ],
+          "mark": "a reason to toss"
+        },
+        {
+          "text": "Now dinner. Masoor dal needs no soaking: rinse, pressure-cook or simmer with turmeric, temper with jeera and garlic. It'll be on the table before the second doorbell.",
+          "cue": "🫘 masoor, now",
+          "fact": {
+            "claim": "University of Nebraska–Lincoln Extension: lentils, split peas and black-eyed peas do not need to be soaked.",
+            "src": "unl-beans"
+          },
+          "beats": [
+            "Now dinner.",
+            "Masoor dal needs no soaking: rinse, pressure-cook or simmer with turmeric, temper with jeera and garlic.",
+            "It'll be on the table before the second doorbell."
+          ],
+          "mark": "Masoor dal needs no soaking"
+        }
+      ]
+    },
+    {
+      "title": "Why boiling it again won't fix it",
+      "steps": [
+        {
+          "text": "Bacteria multiply fast between 40°F and 140°F. A warm stove-top all afternoon is basically a spa for them.",
+          "cue": "🌡️ 40–140°F",
+          "fact": {
+            "claim": "CDC: bacteria multiply rapidly in the Danger Zone between 40°F and 140°F.",
+            "src": "cdc-prevent"
+          },
+          "beats": [
+            "Bacteria multiply fast between 40°F and 140°F.",
+            "A warm stove-top all afternoon is basically a spa for them."
+          ],
+          "mark": "Bacteria multiply fast"
+        },
+        {
+          "text": "Rice is the sneaky one. Its spores survive cooking, and rice left out lets them make a toxin that survives brief reheating, like a quick stir-fry.",
+          "cue": "🍚 spores survive",
+          "fact": {
+            "claim": "CDC MMWR: B. cereus is frequently present in uncooked rice, heat-resistant spores may survive cooking, and if cooked rice sits at room temperature a heat-stable toxin is produced that can survive brief heating such as stir frying.",
+            "src": "mmwr-rice"
+          },
+          "beats": [
+            "Rice is the sneaky one.",
+            "Its spores survive cooking, and rice left out lets them make a toxin",
+            "that survives brief reheating, like a quick stir-fry."
+          ],
+          "mark": "Rice is the sneaky one."
+        },
+        {
+          "text": "In one CDC outbreak, rice cooled on the counter overnight became fried rice for lunch. About one in five people who ate the meal got sick.",
+          "cue": "📋 21% got sick",
+          "fact": {
+            "claim": "CDC MMWR: rice cooked the night before was cooled at room temperature before refrigeration, then fried; 14 of 67 people (21%) who ate the lunch became ill, with a median onset of 2 hours.",
+            "src": "mmwr-rice"
+          },
+          "beats": [
+            "In one CDC outbreak, rice cooled on the counter overnight became fried rice for lunch.",
+            "About one in five people who ate the meal got sick."
+          ],
+          "mark": "About one in five"
+        },
+        {
+          "text": "That toxin laughs at your boil. FDA says it stays stable even after 30 minutes at 121°C. Overnight cooker rice goes in the bin, with love.",
+          "cue": "🔥 heat won't help",
+          "fact": {
+            "claim": "FDA Bad Bug Book: cereulide, the B. cereus vomiting toxin, is heat-resistant and stable after heating at 121°C for 30 minutes.",
+            "src": "fda-bbb"
+          },
+          "beats": [
+            "That toxin laughs at your boil.",
+            "FDA says it stays stable even after 30 minutes at 121°C.",
+            "Overnight cooker rice goes in the bin, with love."
+          ],
+          "mark": "Overnight cooker rice goes in the bin"
+        }
+      ]
+    },
+    {
+      "title": "Make the next pot easy",
+      "steps": [
+        {
+          "text": "Morning cook? Once it's done, split the dal into a few shallow boxes and straight into the fridge, warm. No waiting for it to cool on the stove.",
+          "cue": "📦 shallow, warm",
+          "fact": {
+            "claim": "CDC: package warm or hot food into several clean, shallow containers and then refrigerate.",
+            "src": "cdc-prevent"
+          },
+          "beats": [
+            "Morning cook?",
+            "Once it's done, split the dal into a few shallow boxes and straight into the fridge, warm.",
+            "No waiting for it to cool on the stove."
+          ],
+          "mark": "a few shallow boxes"
+        },
+        {
+          "text": "Fridge at 40°F or below. A cheap fridge thermometer ends the guessing, and dahi, paneer and tonight's dal all thank you.",
+          "cue": "🌡️ 40°F",
+          "fact": {
+            "claim": "CDC: keep your refrigerator at 40°F or below and your freezer at 0°F or below.",
+            "src": "cdc-prevent"
+          },
+          "beats": [
+            "Fridge at 40°F or below.",
+            "A cheap fridge thermometer ends the guessing, and dahi, paneer and tonight's dal all thank you."
+          ],
+          "mark": "A cheap fridge thermometer"
+        },
+        {
+          "text": "Reheating: bring the dal to steaming hot all the way through. Microwave? Check a few spots; the target is 165°F.",
+          "cue": "♨️ 165°F",
+          "fact": {
+            "claim": "CDC: when reheating, use a food thermometer to make sure that microwaved food reaches 165°F.",
+            "src": "cdc-prevent"
+          },
+          "beats": [
+            "Reheating: bring the dal to steaming hot all the way through.",
+            "Microwave? Check a few spots; the target is 165°F."
+          ],
+          "mark": "steaming hot all the way through"
+        },
+        {
+          "text": "Your if-then card: if the pot sat out, then I make masoor and jeera rice. One backup, no drama. Keep a bag of masoor in the cupboard always.",
+          "cue": "🃏 if-then",
+          "beats": [
+            "Your if-then card: if the pot sat out, then I make masoor and jeera rice.",
+            "One backup, no drama.",
+            "Keep a bag of masoor in the cupboard always."
+          ],
+          "mark": "then I make masoor and jeera rice"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Toss or keep?",
+    "items": [
+      {
+        "claim": "The dal sat out all afternoon but smells fine, so it's safe.",
+        "verdict": false,
+        "why": "Smell and looks can't tell you food is safe. Past 2 hours out, toss it.",
+        "src": "fda-outage"
+      },
+      {
+        "claim": "Overnight rice is fine if I fry it really hot.",
+        "verdict": false,
+        "why": "The B. cereus toxin survives brief heating such as stir frying.",
+        "src": "mmwr-rice"
+      },
+      {
+        "claim": "Hot dal can go into the fridge without cooling first, in shallow boxes.",
+        "verdict": true,
+        "why": "CDC says package warm or hot food into shallow containers and refrigerate.",
+        "src": "cdc-prevent"
+      },
+      {
+        "claim": "On a 95°F day, food gets 2 hours out.",
+        "verdict": false,
+        "why": "Above 90°F the limit is 1 hour.",
+        "src": "cdc-prevent"
+      },
+      {
+        "claim": "Masoor dal needs an overnight soak.",
+        "verdict": false,
+        "why": "Lentils don't need soaking.",
+        "src": "unl-beans"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your toss-or-keep card",
+    "checklist": [
+      "Out more than 2 hours (1 hour above 90°F)? Toss it",
+      "Never taste or sniff to decide; when in doubt, throw it out",
+      "Rice left out overnight goes in the bin, even for fried rice",
+      "Backup dinner: masoor dal and jeera rice, no soaking",
+      "Split cooked pots into shallow boxes and fridge them warm",
+      "Put a thermometer in the fridge: 40°F or below",
+      "Reheat leftovers until steaming, 165°F"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Moong dal",
+      "Rice",
+      "Jeera",
+      "Garlic",
+      "Frozen spinach"
+    ],
+    "calendar": [
+      {
+        "title": "Dal into the fridge",
+        "time": "09:30",
+        "minutes": 5,
+        "repeat": "weekdays",
+        "count": 10,
+        "note": "Morning cook? Shallow boxes, into the fridge now, not tonight."
+      }
+    ],
+    "prompt": "You are my food-safety coach for a South Asian home kitchen.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, follow CDC, FDA and USDA guidance, and tell me when something needs a doctor.\nI often cook dal, sabzi and rice in the morning and eat them in the evening, and my kitchen gets hot in summer.\nIf I describe food that sat out too long, tell me plainly to throw it out; never suggest tasting, sniffing or reheating to make it safe.\nGive me a morning-cook routine that gets food into the fridge fast, and three 20-minute backup dinners that need no soaking.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Vomiting that won't stop, bloody diarrhea, a fever above 102°F, diarrhea for more than 3 days or signs of dehydration after eating: see a doctor. Pregnant, over 65, under 5 or immunocompromised? Call your doctor sooner.",
+  "related": [
+    "fridge-clock",
+    "the-day-after-bad-food",
+    "back-on-track",
+    "kal-ka-khana-remix"
+  ],
+  "refs": {
+    "cdc-prevent": {
+      "title": "Preventing Food Poisoning",
+      "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+    },
+    "cdc-emergency": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html"
+    },
+    "fda-outage": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods"
+    },
+    "fsgov-outage": {
+      "title": "Food Safety During Power Outage",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage"
+    },
+    "mmwr-rice": {
+      "title": "Bacillus cereus Food Poisoning Associated with Fried Rice at Two Child Day Care Centers -- Virginia, 1993",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00025744.htm"
+    },
+    "fda-bbb": {
+      "title": "Bad Bug Book: Foodborne Pathogenic Microorganisms and Natural Toxins, 2nd ed. (FDA, 2012)",
+      "url": "https://www.fda.gov/media/83271/download"
+    },
+    "unl-beans": {
+      "title": "How to Cook Dry Beans from Scratch",
+      "url": "https://food.unl.edu/article/how-cook-dry-beans-scratch"
+    }
+  }
+}

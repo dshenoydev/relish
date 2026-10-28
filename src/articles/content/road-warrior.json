@@ -1,0 +1,310 @@
+{
+  "slug": "road-warrior",
+  "title": "Hotel breakfast, client dinner",
+  "dek": "Order well at the client steakhouse, survive the airport, and set coffee to the new time zone.",
+  "skim": [
+    "Build the hotel breakfast like home; pack chana, peanuts, apples, khakhra.",
+    "At client dinners: a grilled main, two vegetable sides, share dessert.",
+    "Last coffee about nine hours before tonight's local bedtime; skip red-eye lattes."
+  ],
+  "hand": {
+    "word": "सफ़र",
+    "latin": "safar",
+    "gloss": "journey"
+  },
+  "kind": "work",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any work trip",
+  "personas": [
+    "P-W4"
+  ],
+  "intents": [
+    "eating healthy on business travel",
+    "hotel breakfast buffet what to eat",
+    "client dinner what to order",
+    "vegetarian at a steakhouse",
+    "airport food red eye",
+    "caffeine and jet lag",
+    "when to stop coffee time zones",
+    "consultant travel food",
+    "eating late dinners on work trips",
+    "snacks to pack for a flight",
+    "sales trip eating"
+  ],
+  "tags": [
+    "work",
+    "travel",
+    "caffeine",
+    "sleep",
+    "eating-out"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-coach",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Hotel mornings, airport afternoons",
+      "steps": [
+        {
+          "text": "It's 9:15 pm in a steakhouse. The client is ordering for the table. Your body thinks it's midnight. Let's handle this like a pro.",
+          "cue": "🥩 9:15 pm",
+          "beats": [
+            "It's 9:15 pm in a steakhouse.",
+            "The client is ordering for the table. Your body thinks it's midnight.",
+            "Let's handle this like a pro."
+          ],
+          "mark": "handle this like a pro"
+        },
+        {
+          "text": "Hotel buffet? Build it like home: eggs or yogurt for protein, oats or toast, a fruit. The pastry tower is optional, not mandatory.",
+          "cue": "🍳 build it",
+          "beats": [
+            "Hotel buffet?",
+            "Build it like home: eggs or yogurt for protein, oats or toast, a fruit.",
+            "The pastry tower is optional, not mandatory."
+          ],
+          "mark": "Build it like home"
+        },
+        {
+          "text": "Breakfast gives a small memory edge in studies. Small. It won't make or break the pitch, so eat something you actually enjoy.",
+          "cue": "🥣 small edge",
+          "fact": {
+            "claim": "A review of 38 acute studies found a small but robust advantage of breakfast for memory, particularly delayed recall; other domains were equivocal.",
+            "src": "galioto2016"
+          },
+          "beats": [
+            "Breakfast gives a small memory edge in studies. Small.",
+            "It won't make or break the pitch, so eat something you actually enjoy."
+          ],
+          "mark": "a small memory edge"
+        },
+        {
+          "text": "Pack a travel kit: roasted chana, peanuts, two apples, a stack of khakhra. Airports love a sad twelve-dollar sandwich. You don't have to.",
+          "cue": "🎒 travel kit",
+          "beats": [
+            "Pack a travel kit: roasted chana, peanuts, two apples, a stack of khakhra.",
+            "Airports love a sad twelve-dollar sandwich.",
+            "You don't have to."
+          ],
+          "mark": "Pack a travel kit"
+        }
+      ]
+    },
+    {
+      "title": "Client dinner, no drama",
+      "steps": [
+        {
+          "text": "Order without making it a thing: a grilled main, two vegetable sides, bread if you want it. Nobody is watching your plate.",
+          "cue": "🍽️ no drama",
+          "beats": [
+            "Order without making it a thing:",
+            "a grilled main, two vegetable sides, bread if you want it.",
+            "Nobody is watching your plate."
+          ],
+          "mark": "two vegetable sides"
+        },
+        {
+          "text": "Vegetarian at a steakhouse? Sides are your friend: mushrooms, spinach, potatoes, a big salad. Ask the server; kitchens handle this nightly.",
+          "cue": "🥗 sides win",
+          "beats": [
+            "Vegetarian at a steakhouse?",
+            "Sides are your friend: mushrooms, spinach, potatoes, a big salad.",
+            "Ask the server; kitchens handle this nightly."
+          ],
+          "mark": "Sides are your friend"
+        },
+        {
+          "text": "Dessert is not a moral event. Share one, enjoy the conversation, close the deal. Tomorrow's breakfast is just breakfast.",
+          "cue": "🍰 share it",
+          "beats": [
+            "Dessert is not a moral event.",
+            "Share one, enjoy the conversation, close the deal.",
+            "Tomorrow's breakfast is just breakfast."
+          ],
+          "mark": "Dessert is not a moral event."
+        },
+        {
+          "text": "Eating at the 'wrong' body-clock time worsened heart-risk markers in a lab model of misaligned clocks. Small lab study, but a lighter late dinner is reasonable.",
+          "cue": "🧪 lab evidence",
+          "fact": {
+            "claim": "In a 20-person simulated night-work trial, eating at the wrong circadian time worsened cardiovascular-risk markers, and daytime eating mitigated this.",
+            "src": "chellappa2025"
+          },
+          "beats": [
+            "Eating at the 'wrong' body-clock time worsened heart-risk markers in a lab model of misaligned clocks.",
+            "Small lab study, but a lighter late dinner is reasonable."
+          ],
+          "mark": "a lighter late dinner"
+        }
+      ]
+    },
+    {
+      "title": "Your coffee clock, any time zone",
+      "steps": [
+        {
+          "text": "Set coffee by where you'll sleep tonight. A pooled analysis puts a regular coffee roughly nine hours before bed. New zone, new math.",
+          "cue": "🌍 local bedtime",
+          "fact": {
+            "claim": "A meta-analysis of 24 studies modelled that a 107 mg coffee should come at least 8.8 h before bed.",
+            "src": "gardiner2023"
+          },
+          "beats": [
+            "Set coffee by where you'll sleep tonight.",
+            "A pooled analysis puts a regular coffee roughly nine hours before bed.",
+            "New zone, new math."
+          ],
+          "mark": "roughly nine hours before bed"
+        },
+        {
+          "text": "Caffeine even six hours before bed disrupted sleep in a controlled trial. Red-eye at 11 pm? Skip the gate latte.",
+          "cue": "✈️ skip the latte",
+          "fact": {
+            "claim": "In Drake et al., caffeine taken 0, 3 or 6 h before bed each disrupted sleep compared with placebo.",
+            "src": "drake2013"
+          },
+          "beats": [
+            "Caffeine even six hours before bed disrupted sleep in a controlled trial.",
+            "Red-eye at 11 pm? Skip the gate latte."
+          ],
+          "mark": "Skip the gate latte."
+        },
+        {
+          "text": "The FDA says up to 400 mg a day isn't generally linked to harm in most adults. Jet lag doesn't raise that ceiling.",
+          "cue": "☕ the ceiling",
+          "fact": {
+            "claim": "FDA: 400 mg a day is not generally associated with negative effects for most adults, and sensitivity varies.",
+            "src": "fda-caffeine"
+          },
+          "beats": [
+            "The FDA says up to 400 mg a day isn't generally linked to harm in most adults.",
+            "Jet lag doesn't raise that ceiling."
+          ],
+          "mark": "Jet lag doesn't raise that ceiling."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Road check",
+    "items": [
+      {
+        "q": "You land in a new time zone and plan to sleep at 11 pm local. Last coffee?",
+        "options": [
+          "Around 2 pm local",
+          "Around 8 pm local",
+          "Whenever, you're jet-lagged"
+        ],
+        "answer": 0,
+        "why": "A meta-analysis suggests a regular coffee about 9 h before bed.",
+        "src": "gardiner2023"
+      },
+      {
+        "q": "Coffee six hours before bed: fine or not?",
+        "options": [
+          "Fine",
+          "Still disrupted sleep in a trial",
+          "Only a problem for teens"
+        ],
+        "answer": 1,
+        "why": "Caffeine taken 6 h before bed still disrupted sleep versus placebo.",
+        "src": "drake2013"
+      },
+      {
+        "q": "How strong is the evidence that eating at the wrong body-clock time harms heart markers?",
+        "options": [
+          "Huge field trials",
+          "A small lab trial",
+          "No evidence at all"
+        ],
+        "answer": 1,
+        "why": "It comes from a 20-person simulated night-work trial: promising, but lab evidence.",
+        "src": "chellappa2025"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your road-warrior card",
+    "checklist": [
+      "Pack a snack kit before every trip: roasted chana, peanuts, fruit, khakhra.",
+      "At the buffet, pick a protein, a grain and a fruit before anything else.",
+      "At client dinners, order a main plus two vegetable sides; share dessert if you want it.",
+      "Work out your last-coffee time from tonight's local bedtime minus 9 hours.",
+      "Skip caffeine on evening and red-eye flights.",
+      "Keep late dinners lighter when you can; make breakfast the bigger meal."
+    ],
+    "shop": [
+      "Roasted chana",
+      "Peanuts",
+      "Almonds",
+      "Apples",
+      "Bananas",
+      "Khakhra",
+      "Dates"
+    ],
+    "calendar": [
+      {
+        "title": "Last coffee (local time)",
+        "time": "14:00",
+        "minutes": 5,
+        "repeat": "daily",
+        "count": 5,
+        "note": "Tonight's local bedtime minus about 9 hours. Edit for each trip."
+      },
+      {
+        "title": "Pack the travel snack kit",
+        "time": "19:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "Chana, peanuts, fruit, khakhra, before the airport."
+      }
+    ],
+    "prompt": "You are my food coach for work travel.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI travel for work: hotel breakfasts, airport meals, late client dinners where someone else often picks the restaurant, and time-zone changes.\nHelp me order well without making it awkward, pack simple travel snacks, and time caffeine to my local bedtime (about 9 hours before sleep).\nI'm travelling soon; build around that trip.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Trouble sleeping that lasts after you're home, or stomach problems that keep coming back on trips: see your doctor.",
+  "related": [
+    "stranded-at-the-gate",
+    "find-the-protein",
+    "meeting-day-plate",
+    "night-shift-plate",
+    "vacation-mode"
+  ],
+  "refs": {
+    "galioto2016": {
+      "title": "The effects of breakfast and breakfast composition on cognition in adults",
+      "url": "https://doi.org/10.3945/an.115.010231"
+    },
+    "chellappa2025": {
+      "title": "Daytime eating during simulated night work mitigates changes in cardiovascular risk factors",
+      "url": "https://doi.org/10.1038/s41467-025-57846-y"
+    },
+    "gardiner2023": {
+      "title": "The effect of caffeine on subsequent sleep: a systematic review and meta-analysis",
+      "url": "https://doi.org/10.1016/j.smrv.2023.101764"
+    },
+    "drake2013": {
+      "title": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed",
+      "url": "https://doi.org/10.5664/jcsm.3170"
+    },
+    "fda-caffeine": {
+      "title": "Spilling the beans: how much caffeine is too much?",
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "slug": "half-in-the-box",
+  "title": "Half goes in the box",
+  "dek": "The plate could feed two and you always finish. Box half first, share, and read protein, not calories.",
+  "skim": [
+    "Ask for a box before the first bite and pack half for tomorrow.",
+    "Share a main, or order fewer dishes than there are people.",
+    "Order the lunch-size main and add a dal or vegetable side."
+  ],
+  "hand": {
+    "word": "आधा",
+    "latin": "aadha",
+    "gloss": "half"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any restaurant night, the moment the plate lands",
+  "personas": [
+    "P-E09"
+  ],
+  "intents": [
+    "restaurant portions too big",
+    "always finish my plate",
+    "clean plate habit",
+    "cant leave food on plate",
+    "is it ok to take leftovers home",
+    "ask for a to go box",
+    "box half my meal",
+    "should i share an entree",
+    "order an appetizer as a meal",
+    "finished the whole plate again",
+    "plate khatam karna padta hai",
+    "khana waste nahi karna",
+    "ate the whole bread basket",
+    "ask for nutrition info restaurant",
+    "protein in restaurant meal",
+    "portions in america are huge",
+    "how to eat less at restaurants"
+  ],
+  "tags": [
+    "eating-out",
+    "portions",
+    "leftovers",
+    "restaurants",
+    "lapse"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-desi-menu",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The plate just landed",
+      "steps": [
+        {
+          "text": "The paneer tikka masala arrives and it could feed your whole flat. You were raised to finish your plate. Here's the move.",
+          "cue": "🍛 that's two meals",
+          "beats": [
+            "The paneer tikka masala arrives and it could feed your whole flat.",
+            "You were raised to finish your plate.",
+            "Here's the move."
+          ],
+          "mark": "Here's the move."
+        },
+        {
+          "text": "Ask for a box now, before the first bite. Pack half, close the lid, then eat what's in front of you, unhurried.",
+          "cue": "📦 box first",
+          "fact": {
+            "claim": "OSF HealthCare advises putting half your meal in a take-home box as soon as the food arrives.",
+            "src": "osf"
+          },
+          "beats": [
+            "Ask for a box now, before the first bite.",
+            "Pack half, close the lid, then eat what's in front of you, unhurried."
+          ],
+          "mark": "Ask for a box now"
+        },
+        {
+          "text": "That's not wasting food. That's tomorrow's lunch with a roti and a quick salad. Nani would approve of the thrift.",
+          "cue": "🥡 tomorrow's lunch",
+          "beats": [
+            "That's not wasting food.",
+            "That's tomorrow's lunch with a roti and a quick salad.",
+            "Nani would approve of the thrift."
+          ],
+          "mark": "tomorrow's lunch"
+        },
+        {
+          "text": "Or share: split one main with a friend, and at family-style dinners order fewer dishes than there are people.",
+          "cue": "🤝 split it",
+          "fact": {
+            "claim": "OSF HealthCare suggests splitting an entrée and ordering fewer dishes than the number of people when eating family style.",
+            "src": "osf"
+          },
+          "beats": [
+            "Or share: split one main with a friend,",
+            "and at family-style dinners order fewer dishes than there are people."
+          ],
+          "mark": "split one main with a friend"
+        }
+      ]
+    },
+    {
+      "title": "Why the plate always wins",
+      "steps": [
+        {
+          "text": "Restaurant plates are huge. Of measured meals from non-chain restaurants in Boston, San Francisco and Little Rock, 92% exceeded one sitting's typical needs.",
+          "cue": "📏 92%",
+          "fact": {
+            "claim": "Urban 2016: 92% of measured non-chain restaurant meals in Boston, San Francisco and Little Rock exceeded typical energy requirements for a single eating occasion.",
+            "src": "urban2016"
+          },
+          "beats": [
+            "Restaurant plates are huge.",
+            "Of measured meals from non-chain restaurants in Boston, San Francisco and Little Rock, 92% exceeded one sitting's typical needs."
+          ],
+          "mark": "Restaurant plates are huge."
+        },
+        {
+          "text": "Bigger portions mean more eaten, and it lasts. In a lab trial, 50% bigger portions raised daily intake 16%, two days running.",
+          "cue": "📈 it adds up",
+          "fact": {
+            "claim": "Rolls, Roe & Meengs 2006: in 32 adults, 50% larger portions raised daily intake by 16%, with no difference between the two days.",
+            "src": "rolls2006"
+          },
+          "beats": [
+            "Bigger portions mean more eaten, and it lasts.",
+            "In a lab trial, 50% bigger portions raised daily intake 16%, two days running."
+          ],
+          "mark": "Bigger portions mean more eaten"
+        },
+        {
+          "text": "So finishing the plate is the setting talking, not weak willpower. Change the setting, not your character.",
+          "cue": "🪑 the setting",
+          "beats": [
+            "So finishing the plate is the setting talking, not weak willpower.",
+            "Change the setting, not your character."
+          ],
+          "mark": "Change the setting, not your character."
+        },
+        {
+          "text": "Slowing down helps a little: across 22 studies, slower eating meant eating less, without feeling hungrier afterwards.",
+          "cue": "🐢 fork down",
+          "fact": {
+            "claim": "Robinson 2014 meta-analysis of 22 studies: slower eating lowered energy intake, and eating rate did not affect later hunger.",
+            "src": "robinson2014"
+          },
+          "beats": [
+            "Slowing down helps a little:",
+            "across 22 studies, slower eating meant eating less, without feeling hungrier afterwards."
+          ],
+          "mark": "Slowing down helps a little"
+        }
+      ]
+    },
+    {
+      "title": "Next time, before you order",
+      "steps": [
+        {
+          "text": "Chains with 20+ locations must give you written protein, fibre and sodium figures if you ask. Read protein and fibre; skip the rest.",
+          "cue": "📄 ask for the sheet",
+          "fact": {
+            "claim": "FDA: chains with 20 or more locations must provide, on request, written nutrition information including sodium, fiber and protein for standard menu items.",
+            "src": "fdaMenu"
+          },
+          "beats": [
+            "Chains with 20+ locations must give you written protein, fibre and sodium figures if you ask.",
+            "Read protein and fibre; skip the rest."
+          ],
+          "mark": "Read protein and fibre"
+        },
+        {
+          "text": "Order the lunch-size main, or a starter as your meal, and add a dal or vegetable side. Protein plus a plant, done.",
+          "cue": "🥗 protein + plant",
+          "beats": [
+            "Order the lunch-size main, or a starter as your meal, and add a dal or vegetable side.",
+            "Protein plus a plant, done."
+          ],
+          "mark": "Order the lunch-size main"
+        },
+        {
+          "text": "Chips or naan basket? Take one handful or one piece, then set the basket aside.",
+          "cue": "🧺 one handful",
+          "fact": {
+            "claim": "OSF HealthCare advises taking one handful of tortilla chips and setting the basket aside.",
+            "src": "osf"
+          },
+          "beats": [
+            "Chips or naan basket?",
+            "Take one handful or one piece, then set the basket aside."
+          ],
+          "mark": "set the basket aside"
+        },
+        {
+          "text": "ED check: if finishing every plate comes with feeling out of control, or skipping meals to make up, read recovery-first or call ANAD, 1-888-375-7767.",
+          "cue": "🤍 recovery-first",
+          "fact": {
+            "claim": "ANAD runs a free eating-disorders helpline at 1-888-375-7767, Monday to Friday.",
+            "src": "anad"
+          },
+          "beats": [
+            "ED check: if finishing every plate comes with feeling out of control, or skipping meals to make up,",
+            "read recovery-first or call ANAD, 1-888-375-7767."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Box it or finish it?",
+    "items": [
+      {
+        "q": "When is the best time to box half your meal?",
+        "options": [
+          "As soon as it arrives",
+          "When you feel full",
+          "Never, it's wasteful"
+        ],
+        "answer": 0,
+        "why": "Boxing half as soon as food arrives removes the temptation to keep eating.",
+        "src": "osf"
+      },
+      {
+        "q": "What can you ask a big chain restaurant for?",
+        "options": [
+          "A written sheet with protein and fibre",
+          "A smaller plate only",
+          "Nothing, it's secret"
+        ],
+        "answer": 0,
+        "why": "Chains with 20+ locations must give written nutrition info, including protein and fibre, on request.",
+        "src": "fdaMenu"
+      },
+      {
+        "q": "In a lab trial, did people eat less the day after big portions?",
+        "options": [
+          "Yes, it balanced out",
+          "No, intake stayed higher both days"
+        ],
+        "answer": 1,
+        "why": "Bigger portions raised intake on both days, with no difference between them.",
+        "src": "rolls2006"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your half-box card",
+    "checklist": [
+      "Ask for a box when you order, and pack half before the first bite",
+      "Turn the boxed half into tomorrow's lunch",
+      "Split a main or order fewer dishes than people",
+      "Order the lunch-size main or a starter, plus a dal or vegetable side",
+      "At chains, ask for the nutrition sheet and read protein and fibre",
+      "One handful from the bread or chips basket, then move it",
+      "Put your fork down between a few bites"
+    ],
+    "prompt": "Be my practical older sister for eating out. I always finish huge restaurant plates.\nGround rules: whole foods focus, no supplements, no calorie counting, no skipping meals to make up for anything, Indian food friendly, and tell me when something needs a doctor.\nHelp me order at the places I go (Indian, Mexican, Italian, Chinese) so the plate has a protein and a vegetable, and help me get comfortable boxing half.\nGive me two lunch ideas that turn boxed leftovers into a fresh meal.\nIf I describe feeling out of control around food, point me to a doctor and the ANAD helpline.\nAsk me three questions first, then give me a plan for my next three meals out."
+  },
+  "careLine": "If finishing plates comes with secret eating, feeling out of control, or skipping meals to make up for it, call ANAD's free helpline (1-888-375-7767, weekdays) or talk to your doctor. Food allergy reaction at a restaurant (throat tight, lips swelling, trouble breathing): use your auto-injector if you have one and call 911.",
+  "related": [
+    "full-enough",
+    "desi-menu-decoder",
+    "after-the-buffet",
+    "back-on-track"
+  ],
+  "refs": {
+    "osf": {
+      "title": "Healthy dining decisions (OSF HealthCare)",
+      "url": "https://www.osfhealthcare.org/saint-francis/services/weight-management/behavioral-weight-loss/education-portal/dining-out"
+    },
+    "urban2016": {
+      "title": "Energy contents of frequently ordered restaurant meals and comparison with human energy requirements and US Department of Agriculture database information",
+      "url": "https://doi.org/10.1016/j.jand.2015.11.009"
+    },
+    "rolls2006": {
+      "title": "Larger portion sizes lead to a sustained increase in energy intake over 2 days",
+      "url": "https://pure.psu.edu/en/publications/larger-portion-sizes-lead-to-a-sustained-increase-in-energy-intak/"
+    },
+    "robinson2014": {
+      "title": "A systematic review and meta-analysis examining the effect of eating rate on energy intake and hunger",
+      "url": "https://doi.org/10.3945/ajcn.113.081745"
+    },
+    "fdaMenu": {
+      "title": "Menu Labeling Requirements (FDA)",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/menu-labeling-requirements"
+    },
+    "anad": {
+      "title": "Eating Disorders Helpline (ANAD)",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    }
+  }
+}

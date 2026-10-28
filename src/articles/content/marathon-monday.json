@@ -1,0 +1,359 @@
+{
+  "slug": "marathon-monday",
+  "title": "Fuel the long run",
+  "dek": "Training through a Boston winter for an April marathon: desi fuel for long runs, the under-fuelling red flags, and a spectator's bag.",
+  "skim": [
+    "Treat fuel as training: test pre-run food, carry carbs on long runs.",
+    "After long runs, eat carbs plus protein; vegetarians, keep iron foods regular.",
+    "Mileage up, plate the same? Watch for missed periods and other warning signs."
+  ],
+  "hand": {
+    "word": "दौड़",
+    "latin": "daud",
+    "gloss": "the run"
+  },
+  "kind": "season",
+  "season": "spring",
+  "months": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "when": "Jan–Apr, training for Marathon Monday",
+  "personas": [
+    "P-G3",
+    "P-L8",
+    "P-G2"
+  ],
+  "intents": [
+    "boston marathon training nutrition",
+    "what to eat before a long run",
+    "indian food before running",
+    "vegetarian marathon runner protein",
+    "carbs during long run",
+    "recovery meal after long run",
+    "missed period from running",
+    "am i eating enough for marathon training",
+    "reds low energy availability signs",
+    "iron for vegetarian runners",
+    "winter running in boston food",
+    "what to pack to watch the boston marathon"
+  ],
+  "tags": [
+    "running",
+    "endurance",
+    "carbohydrate",
+    "reds",
+    "vegetarian",
+    "boston"
+  ],
+  "sensitive": false,
+  "motif": "sun",
+  "art": "a-marathon",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Fuel the miles, not the mirror",
+      "steps": [
+        {
+          "text": "It's 6 am, 19°F, and you're lacing up for 16 miles along the Charles. Respect. Now let's make sure the fuel matches the ambition.",
+          "cue": "🏃 6 am, 19°F",
+          "beats": [
+            "It's 6 am, 19°F, and you're lacing up for 16 miles along the Charles.",
+            "Respect.",
+            "Now let's make sure the fuel matches the ambition."
+          ],
+          "mark": "the fuel matches the ambition"
+        },
+        {
+          "text": "Race day is Monday 19 April 2027, Patriots' Day. That's about 12 weeks of long runs through slush, so fuelling is part of the training plan.",
+          "cue": "📅 Apr 19",
+          "fact": {
+            "claim": "The Boston Athletic Association lists the Boston Marathon on 19 April 2027 and says participants race on Patriots' Day.",
+            "src": "baa2027"
+          },
+          "beats": [
+            "Race day is Monday 19 April 2027, Patriots' Day.",
+            "That's about 12 weeks of long runs through slush, so fuelling is part of the training plan."
+          ],
+          "mark": "fuelling is part of the training plan"
+        },
+        {
+          "text": "The big sports-nutrition groups agree: the right food, amount and timing improve both performance and recovery. Food is training, not a reward.",
+          "cue": "🍚 food = training",
+          "fact": {
+            "claim": "The AND, Dietitians of Canada and ACSM position is that performance and recovery are enhanced by well-chosen nutrition strategies, including type, amount and timing of food and fluid.",
+            "src": "thomas2016"
+          },
+          "beats": [
+            "The big sports-nutrition groups agree: the right food, amount and timing improve both performance and recovery.",
+            "Food is training, not a reward."
+          ],
+          "mark": "Food is training, not a reward."
+        },
+        {
+          "text": "Before a long run, pick what sits well: idli with a little chutney, poha, a banana with toast, curd rice. Test it on training days, never first on race day.",
+          "cue": "🍌 idli or poha",
+          "beats": [
+            "Before a long run, pick what sits well:",
+            "idli with a little chutney, poha, a banana with toast, curd rice.",
+            "Test it on training days, never first on race day."
+          ],
+          "mark": "never first on race day"
+        },
+        {
+          "text": "On the run, carbs on the go help, and the amount scales up with how long you're out. Gels, dates, a banana. Practise your gut like your legs.",
+          "cue": "🔋 carbs mid-run",
+          "fact": {
+            "claim": "A sports-nutrition review reproduces guidance of about 30–60 up to 90 g of carbohydrate per hour during endurance exercise, depending on the length of activity.",
+            "src": "bytomski2018"
+          },
+          "beats": [
+            "On the run, carbs on the go help, and the amount scales up with how long you're out.",
+            "Gels, dates, a banana.",
+            "Practise your gut like your legs."
+          ],
+          "mark": "Practise your gut like your legs."
+        }
+      ]
+    },
+    {
+      "title": "Rebuild, vegetarian style",
+      "steps": [
+        {
+          "text": "After the long run, carbs plus protein. Rajma-chawal, dal-rice with curd, paneer paratha, a big glass of milk. Sit down and actually eat it.",
+          "cue": "🍛 rajma-chawal",
+          "fact": {
+            "claim": "The review lists post-exercise carbohydrate together with about 20–30 g of protein in the recovery window.",
+            "src": "bytomski2018"
+          },
+          "beats": [
+            "After the long run, carbs plus protein.",
+            "Rajma-chawal, dal-rice with curd, paneer paratha, a big glass of milk.",
+            "Sit down and actually eat it."
+          ],
+          "mark": "carbs plus protein"
+        },
+        {
+          "text": "Protein beyond about 1.6 g per kg a day added no extra muscle in a 49-trial meta-analysis. Spread dal, curd, paneer, tofu and eggs across meals.",
+          "cue": "💪 1.6 is plenty",
+          "fact": {
+            "claim": "In a meta-analysis of 49 RCTs, protein intake beyond about 1.6 g/kg/day gave no further gains in fat-free mass.",
+            "src": "morton2018"
+          },
+          "beats": [
+            "Protein beyond about 1.6 g per kg a day added no extra muscle in a 49-trial meta-analysis.",
+            "Spread dal, curd, paneer, tofu and eggs across meals."
+          ],
+          "mark": "Spread dal, curd, paneer, tofu and eggs"
+        },
+        {
+          "text": "Vegetarian runners: your iron need is about 1.8 times higher because plant iron absorbs less. Chana, rajma, palak and ragi earn a regular spot.",
+          "cue": "🫘 iron, planned",
+          "fact": {
+            "claim": "Vegetarians need about 1.8 times more iron because nonheme iron is less bioavailable.",
+            "src": "odsIron"
+          },
+          "beats": [
+            "Vegetarian runners: your iron need is about 1.8 times higher because plant iron absorbs less.",
+            "Chana, rajma, palak and ragi earn a regular spot."
+          ],
+          "mark": "iron need is about 1.8 times higher"
+        }
+      ]
+    },
+    {
+      "title": "Under-fuelling, spotted early",
+      "steps": [
+        {
+          "text": "Mileage went up, plate didn't? That gap has a name: low energy availability. It often happens by accident, not by diet.",
+          "cue": "📉 the gap",
+          "fact": {
+            "claim": "Low energy availability can be unintentional, for example failing to consciously increase intake when exercise rises.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "Mileage went up, plate didn't?",
+            "That gap has a name: low energy availability.",
+            "It often happens by accident, not by diet."
+          ],
+          "mark": "low energy availability"
+        },
+        {
+          "text": "The best-documented effects hit periods and bones, in women and men. A missed period is a warning light, not a sign you're 'fit'.",
+          "cue": "🚨 periods + bones",
+          "fact": {
+            "claim": "The most well-documented consequences of problematic low energy availability are impairments of reproductive function and bone health in female and male athletes.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "The best-documented effects hit periods and bones, in women and men.",
+            "A missed period is a warning light, not a sign you're 'fit'."
+          ],
+          "mark": "A missed period is a warning light"
+        },
+        {
+          "text": "Men get signals too: low libido and fewer morning erections are emerging signs. Low mood and poor sleep can tag along for anyone.",
+          "cue": "🔎 his signs too",
+          "fact": {
+            "claim": "Low libido and decreased morning erections are emerging indicators of REDs in males; mood disturbances and reduced sleep quality are psychological indicators.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "Men get signals too: low libido and fewer morning erections are emerging signs.",
+            "Low mood and poor sleep can tag along for anyone."
+          ],
+          "mark": "Men get signals too"
+        },
+        {
+          "text": "Carbs matter on their own: in young women, three days of low energy and low carbs sent the iron-blocking hormone hepcidin up 264%, versus 69% with more carbs.",
+          "cue": "🍞 carbs protect",
+          "fact": {
+            "claim": "A 3-day intervention in young females found a 264% hepcidin increase with a low-energy, low-carbohydrate diet versus 69% with a low-energy, higher-carbohydrate diet.",
+            "src": "reds2023"
+          },
+          "beats": [
+            "Carbs matter on their own:",
+            "in young women, three days of low energy and low carbs sent the iron-blocking hormone hepcidin up 264%, versus 69% with more carbs."
+          ],
+          "mark": "Carbs matter on their own"
+        },
+        {
+          "text": "Cheering on Heartbreak Hill instead? Pack water, a refill plan, and real snacks: roasted chana, fruit, a paneer wrap. Shouting is cardio.",
+          "cue": "📣 spectator bag",
+          "fact": {
+            "claim": "CDC advises carrying a water bottle and refilling it through the day, and limiting drinks high in sugar, caffeine and alcohol in heat.",
+            "src": "cdcHeat"
+          },
+          "beats": [
+            "Cheering on Heartbreak Hill instead?",
+            "Pack water, a refill plan, and real snacks: roasted chana, fruit, a paneer wrap.",
+            "Shouting is cardio."
+          ],
+          "mark": "Pack water, a refill plan"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Runner's myth or fact?",
+    "items": [
+      {
+        "claim": "Losing your period during heavy training means you're getting fitter.",
+        "verdict": false,
+        "why": "Reproductive problems are among the best-documented effects of under-fuelling. It's a reason to see a doctor.",
+        "src": "reds2023"
+      },
+      {
+        "claim": "Men can't get low energy availability.",
+        "verdict": false,
+        "why": "REDs affects female and male athletes; low libido and fewer morning erections are emerging signs in men.",
+        "src": "reds2023"
+      },
+      {
+        "claim": "Cutting carbs while training is harmless if you eat enough overall.",
+        "verdict": "kind of",
+        "why": "Low carbohydrate availability appears to add its own harm to bone, immune and iron markers, sometimes even without low energy.",
+        "src": "reds2023"
+      },
+      {
+        "claim": "Vegetarian runners need to watch iron more closely.",
+        "verdict": true,
+        "why": "Plant iron absorbs less well, so vegetarians need about 1.8 times more.",
+        "src": "odsIron"
+      },
+      {
+        "claim": "More protein always means more muscle.",
+        "verdict": false,
+        "why": "Gains plateaued at about 1.6 g/kg/day across 49 trials.",
+        "src": "morton2018"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your long-run card",
+    "checklist": [
+      "Pick two pre-run breakfasts that sit well (idli, poha, banana toast) and test them on training days.",
+      "Practise carbs during every long run: dates, banana or gels.",
+      "Eat a carb-plus-protein meal within a couple of hours of each long run.",
+      "Put an iron-rich vegetarian food on the plate daily: chana, rajma, palak or ragi.",
+      "When mileage goes up, add a snack or a bigger dinner the same week.",
+      "If your period changes or stops, or you get a bone injury, book a sports-medicine visit.",
+      "Ask your doctor or a sports dietitian before race season for a personal plan."
+    ],
+    "shop": [
+      "Idli rice or idli batter",
+      "Poha",
+      "Bananas",
+      "Dates",
+      "Rajma",
+      "Masoor dal",
+      "Curd",
+      "Paneer",
+      "Milk",
+      "Tofu",
+      "Eggs",
+      "Ragi flour",
+      "Whole chana",
+      "Frozen spinach"
+    ],
+    "calendar": [
+      {
+        "title": "Long-run fuel check",
+        "time": "19:00",
+        "minutes": 10,
+        "repeat": "weekly",
+        "count": 12,
+        "note": "Tomorrow's pre-run breakfast, mid-run carbs and recovery meal: all ready?"
+      },
+      {
+        "title": "Marathon Monday",
+        "time": "08:00",
+        "minutes": 15,
+        "repeat": "once",
+        "count": 1,
+        "note": "Breakfast you've already tested. Nothing new on race day."
+      }
+    ],
+    "prompt": "You are my food coach while I train through a Boston winter for an April marathon.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly (I am mostly vegetarian), and tell me when something needs a doctor.\nHelp me plan pre-run breakfasts, carbohydrate during long runs, and recovery meals from home food.\nMake sure my food rises with my mileage, and include iron-friendly pairings.\nDo not help me lose weight during this training block.\nIf I mention missed or irregular periods, bone pain, stress fractures, low libido, constant tiredness or low mood, tell me to see a sports-medicine doctor or a sports dietitian.\nAsk me three questions first, then give me a plan for this training week."
+  },
+  "careLine": "Missed or irregular periods, a stress fracture or bone pain, dizziness, low libido, or feeling flat and exhausted despite rest: see a sports-medicine doctor, and ask about a registered dietitian who specialises in sports. If you are deliberately restricting food to make weight, the ANAD helpline (1-888-375-7767) can help.",
+  "related": [
+    "vegetarian-muscle",
+    "the-long-grey",
+    "teen-fuel",
+    "recovery-first"
+  ],
+  "refs": {
+    "baa2027": {
+      "title": "Boston Marathon - Boston Athletic Association",
+      "url": "https://www.baa.org/races/boston-marathon"
+    },
+    "thomas2016": {
+      "title": "Position of the Academy of Nutrition and Dietetics, Dietitians of Canada, and the American College of Sports Medicine: Nutrition and Athletic Performance",
+      "url": "https://doi.org/10.1016/j.jand.2015.12.006"
+    },
+    "bytomski2018": {
+      "title": "Fueling for Performance",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5753973/"
+    },
+    "morton2018": {
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/"
+    },
+    "odsIron": {
+      "title": "Iron — Health Professional Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+    },
+    "reds2023": {
+      "title": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/"
+    },
+    "cdcHeat": {
+      "title": "About Heat and Your Health",
+      "url": "https://www.cdc.gov/heat-health/about/index.html"
+    }
+  }
+}

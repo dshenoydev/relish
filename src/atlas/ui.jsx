@@ -1,4 +1,6 @@
 import { has, resolveRefs, imageFor, tierOf, TIERS, allRefs } from "./data";
+import Art from "./garden/Illustration";
+import { plateArt } from "./garden/art";
 
 /** A collapsible section that renders NOTHING when it has no content. This is the guard against empty dropdowns. */
 export function Fold({ title, meta, children, open = false, level = 1, when = true }) {
@@ -24,7 +26,7 @@ export function Refs({ ids, local, inline = false }) {
     return (
       <span className="refs-inline">
         {refs.map((r, i) => (
-          <a key={r.id + i} href={r.url} target="_blank" rel="noreferrer" title={`${TIERS[tierOf(r)]}: ${r.title}${r.authors ? " · " + r.authors : ""}${r.publisher ? " · " + r.publisher : ""}${r.year ? " · " + r.year : ""}`}>
+          <a key={r.id + i} href={r.url} target="_blank" rel="noreferrer" title={`${TIERS[tierOf(r)]}: ${r.title}${r.authors ? " Â· " + r.authors : ""}${r.publisher ? " Â· " + r.publisher : ""}${r.year ? " Â· " + r.year : ""}`}>
             [{i + 1}]
           </a>
         ))}
@@ -37,7 +39,7 @@ export function Refs({ ids, local, inline = false }) {
           <span className={`cred cred-${tierOf(r)}`}>{TIERS[tierOf(r)]}</span>
           <a href={r.url} target="_blank" rel="noreferrer">{r.title}</a>
           {(r.authors || r.expertise) && <span className="ref-who">{[r.authors, r.expertise].filter(Boolean).join(". ")}</span>}
-          <span className="ref-meta">{[r.publisher, r.year].filter(Boolean).join(" · ")}</span>
+          <span className="ref-meta">{[r.publisher, r.year].filter(Boolean).join(" Â· ")}</span>
         </li>
       ))}
     </ol>
@@ -114,7 +116,9 @@ export function Chip({ children, onClick, active, tone }) {
   );
 }
 
-export function Plate({ n, id, kicker, title, dek, children }) {
+// `art` names an illustration in garden/art.js; by default a plate shows "plate-<id>" once that file is ready.
+export function Plate({ n, id, kicker, title, dek, art, children }) {
+  const artName = art === undefined ? plateArt(id) : art;
   return (
     <section className="plate" id={id}>
       <header className="plate-head">
@@ -122,6 +126,7 @@ export function Plate({ n, id, kicker, title, dek, children }) {
         <div className="plate-kicker">{kicker}</div>
         <h2 className="plate-title">{title}</h2>
         {dek && <p className="plate-dek">{dek}</p>}
+        {artName && <Art name={artName} className="plate-art" />}
       </header>
       {children}
     </section>

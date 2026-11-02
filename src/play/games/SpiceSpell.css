@@ -1,0 +1,26 @@
+/* Spice Spell. Grounded: letterpress type on a recipe card; Approachable: candy letter tiles on a spice-jar label. */
+:root, [data-world="real"] {
+  --ss-card: #f4f1e9; --ss-ink: #1f2420; --ss-tile: #ece8dd; --ss-slot: #f4f1e9; --ss-slot-line: #8d8a80; --ss-font: "Newsreader", Georgia, serif;
+  --ss-solved: #cfe0cf;
+}
+[data-world="cozy"] {
+  --ss-card: #fff3dd; --ss-ink: #3b2a24; --ss-tile: #ffd36b; --ss-slot: #fffaf0; --ss-slot-line: #e3a33b; --ss-font: "Fredoka", "Nunito", sans-serif;
+  --ss-solved: #c8eab3;
+}
+.pk-g-spice-spell .ss-card { background: var(--ss-card); color: var(--ss-ink); box-shadow: none; }
+.pk-g-spice-spell .ss-card h3 { color: color-mix(in srgb, var(--ss-ink) 60%, transparent); }
+.pk-g-spice-spell .ss-clue { margin: 0; font: 400 19px/1.45 var(--pk-read); }
+.pk-g-spice-spell .ss-clue2 { margin: 8px 0 0; font: 400 15.5px/1.45 var(--pk-ui); }
+.pk-g-spice-spell .ss-more { margin-top: 10px; min-height: 40px; padding: 6px 14px; font-size: 14px; color: var(--ss-ink); box-shadow: inset 0 0 0 1.5px var(--ss-slot-line); }
+.pk-g-spice-spell .ss-word { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 18px 0 14px; }
+.pk-g-spice-spell .ss-slot { width: 40px; height: 50px; padding: 0; border: 0; border-bottom: 3px solid var(--ss-slot-line); border-radius: 6px 6px 2px 2px;
+  background: var(--ss-slot); color: var(--ss-ink); font: 700 26px/1 var(--ss-font); cursor: pointer; }
+.pk-g-spice-spell .ss-slot:disabled { cursor: default; }
+.pk-g-spice-spell .ss-word.is-solved .ss-slot { background: var(--ss-solved); }
+.pk-g-spice-spell .ss-tiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pk-g-spice-spell .ss-tile { --tile: var(--ss-tile); width: 48px; height: 52px; font: 700 24px/1 var(--ss-font); }
+.pk-g-spice-spell .ss-actions { margin-top: 14px; justify-content: center; }
+.pk-g-spice-spell .ss-actions .pk-btn { min-height: 44px; padding: 8px 16px; font-size: 15px; }
+.pk-g-spice-spell .ss-shelf { margin-top: 12px; }
+.pk-g-spice-spell .ss-note { margin: 8px 0 0; font-size: 13.5px; color: var(--pk-dim); }
+@media (max-width: 420px) { .pk-g-spice-spell .ss-slot { width: 32px; height: 44px; font-size: 22px; } .pk-g-spice-spell .ss-tile { width: 44px; height: 48px; } }

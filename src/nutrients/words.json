@@ -1,0 +1,33 @@
+{
+  "//": "Hand-written words for the bite-sized nutrient articles (scripts/nutrients/build-nutrients.mjs merges this into src/nutrients/data). 'lede' and 'does' are the page lede and layer 1 ('What it does for you'). 'real' (Grounded) overrides the default only to SHORTEN the atlas text (src/atlas/data/nutrients-*.json, `oneLiner` and `why`); 'cozy' (Approachable) is Diya's warm voice for the same facts and numbers. Never add a fact here that is not in the atlas entry. Nutrients without a row use the atlas text in both worlds.",
+  "iron": {
+    "lede": { "cozy": "The metal that carries your breath: precious enough that your body hoards it, risky enough that it keeps it locked away." },
+    "does": { "cozy": "Two-thirds of your iron lives in hemoglobin, ferrying oxygen around your body. The rest keeps your energy enzymes running, helps copy DNA and arms your immune cells." }
+  },
+  "calcium": {
+    "lede": { "cozy": "The stone inside you: it builds bones and teeth, and a tiny bit of it is the signal that makes every muscle move." },
+    "does": { "cozy": "Almost all of your calcium is built into your skeleton, as a mineral called hydroxyapatite. The little bit left over is a messenger: it tells muscles to squeeze, nerves to fire, blood to clot and glands to send out hormones." }
+  },
+  "vitamin-d": {
+    "lede": { "cozy": "Really a hormone your skin makes from sunlight, so it only becomes something you need to eat once you spend your days indoors." },
+    "does": { "cozy": "When UVB sunlight lands on your skin, a cholesterol cousin (7-dehydrocholesterol) turns into vitamin D3. Your liver and kidneys then finish it into calcitriol, the signal that tells your gut to soak up calcium and phosphate." }
+  },
+  "vitamin-b12": {
+    "lede": { "cozy": "A vitamin with a cobalt heart, made only by bacteria and archaea; animals just pass it along to you." },
+    "does": {
+      "real": "B12 serves two enzymes: one frees folate for DNA synthesis, the other clears breakdown products of odd-chain fats and some amino acids. Without it, red cells grow large and few, and nerves lose function, sometimes for good.",
+      "cozy": "B12 is the helper for two enzymes: one frees folate so your cells can build DNA, the other clears out the leftovers of breaking down some fats and amino acids. Run short and your red cells grow big and few, and your nerves stop working properly, sometimes for good."
+    }
+  },
+  "fiber": {
+    "lede": { "cozy": "The part of plants you can't digest, and your gut bacteria's main meal." },
+    "does": { "cozy": "Fibre slides through your small intestine untouched. In your colon, your gut bacteria ferment it into short-chain fatty acids, which feed the lining of your gut and calm inflammation." }
+  },
+  "folate": {
+    "lede": { "cozy": "The one-carbon courier that builds your DNA. Ultraviolet light destroys it, and a growing baby needs it most." },
+    "does": {
+      "real": "Folate carries the single carbon units cells use to build DNA, and with vitamin B12 turns homocysteine into methionine. Rapidly dividing cells feel a shortfall first: red-cell precursors, giving megaloblastic anaemia, and the embryo's closing neural tube.",
+      "cozy": "Folate hands out the single carbon units your cells use to build DNA, and teams up with B12 to turn homocysteine into methionine. Fast-dividing cells notice a shortfall first: the ones that become red blood cells (that's megaloblastic anaemia) and a baby's neural tube as it closes."
+    }
+  }
+}

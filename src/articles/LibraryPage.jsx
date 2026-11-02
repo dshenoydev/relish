@@ -1,132 +1,109 @@
-// /articles: the library. A plain head, the "What brings you here?" finder, then browse: search, month and kind
-// filters, and every shelf as a fold (preview first, open if curious). Reads only catalog.json, never article bodies.
-// Layout rules: docs/ui-mobile.md.
-import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { useReducedMotion, FORCE_MOTION } from "../story/motion";
-import "../story/story.css";
-import "./articles.css";
-import IntentFinder, { ArticleCard, HelpCard } from "./IntentFinder";
-import { Motif } from "./ArticleScene";
-import ArNav from "./ArNav";
-import { PageHead, Fold, MoreList } from "../ui/Fold.jsx";
-import { CATALOG, search, recommend, rightNow, nowMonth, MONTHS } from "./recommend";
-import { KIND_ICON } from "./meta";
+// /articles: the library (v2). Head, one search box, a tab row of five topic groups, three cards per tab and "Show more".
+// Narrow scope (docs/v2-plan.md): each tab leads with a hand-picked core set; the rest of the tab sits behind "Show more"
+// and everything is reachable by search. Reads catalog-lite.json only; the finder (recommend.js) loads when the reader
+// searches. A search shows one best article + up to three more, with the safety help card first when it applies.
+import { useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import TopBar from "../ui/TopBar.jsx";
+import SiteFooter from "../ui/SiteFooter.jsx";
+import { PageHead, MoreList } from "../ui/Fold.jsx";
+import { W, w } from "../ui/world.jsx";
+import Icon from "../ui/Icon.jsx";
+import FinderBox, { FinderResults, useFinderModule, useDebounced } from "./FinderBox.jsx";
+import { ArticleCard } from "./ArticleCard.jsx";
+import LITE from "./catalog-lite.json";
+import "./library.css";
 
-const SEASON_OF = (m) => (m === 12 || m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "fall");
-const MOTIF_OF = { winter: "snow", spring: "petals", summer: "sun", fall: "leaves" };
-const SEASONS = [["winter", "Winter", "moon"], ["spring", "Spring", "leaf"], ["summer", "Summer", "spark"], ["fall", "Fall", "leaf"]];
-const KIND_ORDER = ["rescue", "train", "cook", "sleep", "quest", "mind", "science", "season", "festival", "vacation", "stretch", "work", "life", "goal", "home", "start"];
-const KIND_PLURAL = { rescue: "When it goes off the rails", train: "Train", cook: "Kitchen life", sleep: "Sleep", quest: "Side quests", mind: "Mindset", science: "How it works", season: "Seasons", festival: "Festivals & fasts", vacation: "Getaways", stretch: "Hard stretches", work: "Work", life: "Life stages", goal: "Goals & conditions", home: "Home & culture", start: "Start here" };
-const preview = (items) => items.slice(0, 3).map((a) => a.title).join(" · ");
+// five groups mapped from article kinds; `core` leads each tab (none of them marked sensitive)
+export const GROUPS = [
+  { id: "start", label: { real: "Start here", cozy: "Start here" }, kinds: ["start", "goal"],
+    core: ["get-lean-without-losing-it", "gym-beginner-plate", "prediabetes-first-steps", "first-time-cook", "read-the-back", "after-the-diet"] },
+  { id: "kitchen", label: { real: "Kitchen", cozy: "Kitchen" }, kinds: ["cook", "home", "festival", "season", "vacation", "stretch"],
+    core: ["sunday-pot", "budget-desi-week", "pressure-cooker-rules", "one-pot-three-plates", "winter-dark-at-4", "festival-season"] },
+  { id: "body", label: { real: "How it works", cozy: "Body stuff" }, kinds: ["science", "train", "sleep"],
+    core: ["how-we-know", "journey-of-an-apple", "protein-spread-or-total", "sleep-is-training", "gym-myths-checked", "rda-label-decoded"] },
+  { id: "life", label: { real: "Work & life", cozy: "Real life" }, kinds: ["work", "life", "mind", "quest"],
+    core: ["meeting-day-plate", "night-shift-plate", "decide-before-youre-hungry", "feeding-a-parent", "rules-that-bend", "strong-at-65"] },
+  { id: "rescue", label: { real: "Back on track", cozy: "Oops days" }, kinds: ["rescue"],
+    core: ["back-on-track", "one-slip-not-the-day", "nothing-in-the-fridge", "the-11pm-reset-plan", "after-the-buffet", "forgot-to-defrost"] },
+];
+// read by scripts/seo/prerender.mjs (extractConst) for the static library page; keep them plain literals
+export const KIND_ORDER = ["rescue", "train", "cook", "sleep", "quest", "mind", "science", "season", "festival", "vacation", "stretch", "work", "life", "goal", "home", "start"];
+export const KIND_PLURAL = { rescue: "When it goes off the rails", train: "Train", cook: "Kitchen life", sleep: "Sleep", quest: "Side quests", mind: "Mindset", science: "How it works", season: "Seasons", festival: "Festivals & fasts", vacation: "Getaways", stretch: "Hard stretches", work: "Work", life: "Life stages", goal: "Goals & conditions", home: "Home & culture", start: "Start here" };
+const BY = Object.fromEntries(LITE.map((a) => [a.slug, a]));
+const groupOfKind = (k) => GROUPS.find((g) => g.kinds.includes(k))?.id;
+function itemsOf(g) {
+  const core = g.core.map((s) => BY[s]).filter(Boolean);
+  const seen = new Set(core.map((a) => a.slug));
+  return [...core, ...LITE.filter((a) => g.kinds.includes(a.kind) && !seen.has(a.slug))];
+}
 const card = (a) => <ArticleCard key={a.slug} a={a} />;
 
-function Shelf({ id, icon, title, items, open = false, initial = 6 }) {
-  if (!items.length) return null;
-  return (
-    <Fold id={id} icon={icon} title={title} meta={String(items.length)} preview={preview(items)} defaultOpen={open} className="ar-fold">
-      <MoreList items={items} initial={initial} render={card} className="ar-grid" />
-    </Fold>
-  );
-}
-
 export default function LibraryPage() {
-  const reduced = useReducedMotion();
   const [params, setParams] = useSearchParams();
-  const [q, setQ] = useState(params.get("q") || "");
-  const [kind, setKind] = useState(params.get("kind") || "");
-  const [month, setMonth] = useState(Number(params.get("m")) || 0);
-  const here = nowMonth();
-  const season = SEASON_OF(here);
+  const q = params.get("q") || "";
+  const tab = GROUPS.some((g) => g.id === params.get("tab")) ? params.get("tab") : groupOfKind(params.get("kind")) || "start";
+  const setQ = (v) => setParams((p) => { const n = new URLSearchParams(p); if (v) n.set("q", v); else n.delete("q"); n.delete("kind"); return n; }, { replace: true });
+  const setTab = (id) => setParams(() => (id === "start" ? {} : { tab: id }), { replace: true });
+  const shown = useDebounced(q, 200);
+  const m = useFinderModule(!!q.trim());
+  const group = GROUPS.find((g) => g.id === tab);
+  const items = useMemo(() => itemsOf(group), [group]);
 
   useEffect(() => {
     const prev = document.title;
     document.title = "Library · Relish";
     return () => { document.title = prev; };
   }, []);
-  useEffect(() => {
-    const p = {};
-    if (q) p.q = q;
-    if (kind) p.kind = kind;
-    if (month) p.m = String(month);
-    setParams(p, { replace: true });
-  }, [q, kind, month, setParams]);
 
-  const list = useMemo(() => {
-    let l = q.trim() ? search(q) : CATALOG;
-    if (kind) l = l.filter((a) => a.kind === kind);
-    if (month) l = l.filter((a) => a.months.includes(month));
-    return l;
-  }, [q, kind, month]);
-  const filtered = !!(q.trim() || kind || month);
-  // the same help cards as the finder: crisis, eating-disorder, medical red flags, no money for food
-  const safety = useMemo(() => (q.trim() ? recommend(q).safety : null), [q]);
-  const kinds = KIND_ORDER.filter((k) => CATALOG.some((a) => a.kind === k));
+  // more matches beyond the best + three, for readers who want them
+  const extra = useMemo(() => {
+    if (!m || !shown.trim()) return [];
+    const r = m.recommend(shown);
+    if (r.safety === "crisis" || r.safety === "medical") return [];
+    const top = new Set([r.best?.slug, ...r.more.slice(0, 3).map((a) => a.slug)]);
+    return m.search(shown).filter((a) => !top.has(a.slug));
+  }, [m, shown]);
 
   return (
-    <div className={`story ar ar-lib ar-season-${season}${FORCE_MOTION ? " force-motion" : ""}`}>
-      <a className="st-skip" href="#ar-lib-main">Skip to the articles</a>
-      <ArNav here="/articles" />
+    <div className="rl-page lib">
+      <TopBar here="/articles" />
+      <PageHead className="lib-head" kicker={{ real: "Library", cozy: "The reading nook" }}
+        title={{ real: "Short reads, every fact sourced", cozy: "Little reads that actually help" }}
+        lede={{ real: `${LITE.length} three-minute articles on food, training, sleep and everyday life.`, cozy: `${LITE.length} three-minute reads for real days, each with its sources at the end.` }} />
 
-      <div className="ar-lib-head">
-        <Motif motif={MOTIF_OF[season]} reduced={reduced} count={10} />
-        <PageHead icon="book" kicker="Library" title="The Relish year"
-          lede={`${CATALOG.length} three-minute reads for life in Boston. Every fact sourced.`} />
-      </div>
+      <main className="rl-wrap lib-main">
+        <FinderBox value={q} onChange={setQ} results={false} remember={false} className="lib-search" />
 
-      <IntentFinder compact title="What brings you here?" idleList={false} />
-
-      <main id="ar-lib-main" className="ar-lib-main">
-        <section className="ar-browse" aria-labelledby="ar-browse-t">
-          <h2 id="ar-browse-t" className="ar-h2">Browse</h2>
-          <label className="ar-search">
-            <span className="sr-only">Search articles</span>
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: diwali, night shift, toddler…" />
-          </label>
-          <div className="ar-row" role="group" aria-label="Pick a month">
-            {MONTHS.map((name, i) => {
-              const m = i + 1;
-              return (
-                <button key={m} type="button" className={`rl-chip ar-mchip${m === here ? " is-here" : ""}${m === month ? " is-on" : ""}`}
-                  aria-pressed={m === month} onClick={() => setMonth(m === month ? 0 : m)}>
-                  {name}{m === here && <small> · now</small>}
-                </button>
-              );
-            })}
-          </div>
-          <div className="ar-row" role="group" aria-label="Filter by kind">
-            <button type="button" className={`rl-chip${!kind ? " is-on" : ""}`} aria-pressed={!kind} onClick={() => setKind("")}>All</button>
-            {kinds.map((k) => (
-              <button key={k} type="button" className={`rl-chip${kind === k ? " is-on" : ""}`} aria-pressed={kind === k} onClick={() => setKind(kind === k ? "" : k)}>{KIND_PLURAL[k]}</button>
-            ))}
-          </div>
-          {filtered && (
-            <p className="ar-count" role="status">{list.length} article{list.length === 1 ? "" : "s"}{month ? ` for ${MONTHS[month - 1]}` : ""} · <button type="button" className="ar-clear" onClick={() => { setQ(""); setKind(""); setMonth(0); }}>clear</button></p>
-          )}
-        </section>
-
-        {filtered && safety && <HelpCard kind={safety} />}
-        {filtered ? (
-          <MoreList items={safety === "crisis" || safety === "medical" ? [] : list} initial={12} render={card} className="ar-grid" />
+        {q.trim() ? (
+          <section className="lib-results" aria-label="Search results">
+            <FinderResults q={shown} m={m}>
+              {extra.length > 0 && (
+                <details className="rl-more-rest">
+                  <summary className="rl-more-btn"><W real="More matches" cozy="Even more matches" /> ({extra.length}) <Icon name="chevron" size={16} /></summary>
+                  <div className="fd-grid">{extra.map(card)}</div>
+                </details>
+              )}
+              <p className="fd-none"><button type="button" className="lib-clear" onClick={() => setQ("")}><W real="Clear the search" cozy="Clear it" /></button></p>
+            </FinderResults>
+          </section>
         ) : (
-          <div className="ar-shelves">
-            <Shelf id="now" icon="clock" title={`Right now · ${MONTHS[here - 1]}`} items={rightNow(here, 4)} open initial={4} />
-            <h2 className="ar-h2">By season</h2>
-            {SEASONS.map(([s, name, icon]) => <Shelf key={s} id={s} icon={icon} title={name} items={CATALOG.filter((a) => a.season === s)} />)}
-            <h2 className="ar-h2">By topic</h2>
-            {kinds.map((k) => {
-              // the off-the-rails shelf opens on its hub
-              const items = CATALOG.filter((a) => a.kind === k).sort((x, y) => (y.slug === "back-on-track") - (x.slug === "back-on-track"));
-              return <Shelf key={k} id={`k-${k}`} icon={KIND_ICON[k] || "leaf"} title={KIND_PLURAL[k]} items={items} />;
-            })}
-          </div>
+          <section className="lib-browse" aria-label="Browse by topic">
+            <div className="rl-tabs lib-tabs" role="tablist" aria-label="Topics" data-group="tabs">
+              {GROUPS.map((g) => (
+                <button key={g.id} type="button" role="tab" id={`lib-t-${g.id}`} aria-selected={g.id === tab} aria-controls="lib-panel" onClick={() => setTab(g.id)}>
+                  {w(g.label)}
+                </button>
+              ))}
+            </div>
+            <div id="lib-panel" role="tabpanel" aria-labelledby={`lib-t-${tab}`}>
+              <MoreList key={tab} items={items} initial={3} render={card} className="lib-grid"
+                label={<W real="Show more" cozy="Show me more" />} />
+            </div>
+          </section>
         )}
       </main>
-
-      <footer className="st-foot">
-        <p>Relish explains food; it doesn't diagnose or treat. Every article links its sources.</p>
-        <p><Link to="/story">The short version</Link> · <Link to="/atlas">The full atlas</Link> · <Link to="/glossary">Words, decoded</Link></p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

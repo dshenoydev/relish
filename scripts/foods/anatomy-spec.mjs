@@ -1,0 +1,177 @@
+// Food anatomy: which USDA FoodData Central (SR Legacy) entry stands for which part of a food.
+// Hand-authored. scripts/foods/build-anatomy.mjs reads this, fetches the numbers and writes src/foods/data/<id>.json.
+//
+// Every part has a `data` kind:
+//   "measured"  - an FDC entry describes exactly this part (e.g. "Egg, yolk, raw, fresh").
+//   "proxy"     - the closest FDC entry is a product made mostly from this part; `proxyNote` says so in both worlds
+//                 (e.g. white flour standing in for wheat endosperm). The page shows the note next to the numbers.
+//   "none"      - FDC has no entry for this part. The page says "not measured separately". Never estimate.
+// `whole` is an FDC entry for the whole edible food, shown as a reference row (it is not a part).
+// Words: `name`, `say` are { real, cozy } pairs. Approachable words may be warmer, never less true, and carry no
+// numbers of their own (numbers come only from the data rows).
+
+export const NUTRIENTS = {
+  // key: [FDC nutrient id, unit, real label, cozy label]
+  energy: [1008, "kcal", "Energy", "Energy"],
+  protein: [1003, "g", "Protein", "Protein"],
+  fat: [1004, "g", "Fat", "Fat"],
+  carbs: [1005, "g", "Carbohydrate", "Carbs"],
+  fiber: [1079, "g", "Fibre", "Fibre"],
+  calcium: [1087, "mg", "Calcium", "Calcium"],
+  iron: [1089, "mg", "Iron", "Iron"],
+  magnesium: [1090, "mg", "Magnesium", "Magnesium"],
+  potassium: [1092, "mg", "Potassium", "Potassium"],
+  zinc: [1095, "mg", "Zinc", "Zinc"],
+  selenium: [1103, "µg", "Selenium", "Selenium"],
+  vitaminA: [1106, "µg RAE", "Vitamin A (RAE)", "Vitamin A"],
+  vitaminE: [1109, "mg", "Vitamin E (alpha-tocopherol)", "Vitamin E"],
+  vitaminD: [1114, "µg", "Vitamin D (D2 + D3)", "Vitamin D"],
+  vitaminC: [1162, "mg", "Vitamin C", "Vitamin C"],
+  thiamin: [1165, "mg", "Thiamin (B1)", "Thiamin (B1)"],
+  riboflavin: [1166, "mg", "Riboflavin (B2)", "Riboflavin (B2)"],
+  niacin: [1167, "mg", "Niacin (B3)", "Niacin (B3)"],
+  vitaminB6: [1175, "mg", "Vitamin B6", "Vitamin B6"],
+  folate: [1177, "µg", "Folate, total", "Folate"],
+  vitaminB12: [1178, "µg", "Vitamin B12", "Vitamin B12"],
+  choline: [1180, "mg", "Choline, total", "Choline"],
+  vitaminK: [1185, "µg", "Vitamin K (phylloquinone)", "Vitamin K"],
+  lutein: [1123, "µg", "Lutein + zeaxanthin", "Lutein + zeaxanthin"],
+};
+
+const none = (real, cozy) => ({ data: "none", noneNote: { real, cozy: cozy || real } });
+
+export const FOODS = [
+  {
+    id: "egg",
+    name: { real: "Hen's egg", cozy: "Egg" },
+    kicker: { real: "Food anatomy", cozy: "Inside an egg" },
+    lede: { real: "A hen's egg cut in half, and what USDA measured in the white and the yolk.", cozy: "Crack it open: the white and the yolk carry very different things." },
+    view: { real: "Hen's egg, halved. Shown hard-boiled so the parts hold their shape; the numbers are for raw egg.", cozy: "A boiled egg cut in half (the numbers are for raw egg)." },
+    show: ["protein", "fat", "choline", "vitaminD", "vitaminB12", "riboflavin", "lutein", "selenium"],
+    whole: 171287,
+    wholeLabel: { real: "Whole egg, raw", cozy: "Whole egg" },
+    parts: [
+      { id: "shell", name: { real: "Shell", cozy: "Shell" }, say: { real: "Mineral shell and its membranes. Not eaten.", cozy: "The crunchy outside. We don't eat it." },
+        ...none("USDA FoodData Central has no entry for eggshell.", "USDA didn't measure the shell.") },
+      { id: "white", name: { real: "White (albumen)", cozy: "White" }, say: { real: "Mostly water and protein.", cozy: "The clear part that turns white when cooked." },
+        data: "measured", fdc: 172183 },
+      { id: "yolk", name: { real: "Yolk", cozy: "Yolk" }, say: { real: "Holds the egg's fat and fat-soluble vitamins.", cozy: "The golden middle, where the fat and the fat-loving vitamins live." },
+        data: "measured", fdc: 172184 },
+    ],
+  },
+  {
+    id: "wheat",
+    name: { real: "Wheat kernel", cozy: "Wheat grain" },
+    kicker: { real: "Food anatomy", cozy: "Inside a grain" },
+    lede: { real: "A wheat kernel cut lengthwise: bran, germ and endosperm, and what milling keeps.", cozy: "One tiny kernel, three very different parts. White flour keeps only one." },
+    view: { real: "Wheat kernel, cut lengthwise along the crease (enlarged).", cozy: "A wheat kernel, sliced and blown up big." },
+    show: ["fiber", "protein", "iron", "magnesium", "zinc", "thiamin", "vitaminE", "folate"],
+    whole: 168890,
+    wholeLabel: { real: "Whole kernel (hard red winter wheat)", cozy: "The whole grain" },
+    parts: [
+      { id: "bran", name: { real: "Bran", cozy: "Bran" }, say: { real: "The outer layers of the kernel, removed when white flour is milled.", cozy: "The brown jacket. Milling white flour takes it off." },
+        data: "measured", fdc: 169722 },
+      { id: "germ", name: { real: "Germ", cozy: "Germ" }, say: { real: "The embryo, which would grow into a new plant.", cozy: "The baby plant, tucked in at one end." },
+        data: "measured", fdc: 168892 },
+      { id: "endosperm", name: { real: "Endosperm", cozy: "Endosperm" }, say: { real: "The starchy store that makes up most of the kernel.", cozy: "The big starchy middle, the seed's packed lunch." },
+        data: "proxy", fdc: 169761, label: { real: "Endosperm (proxy: white flour)", cozy: "Endosperm (white flour stand-in)" },
+        proxyNote: { real: "Proxy: USDA has no entry for endosperm alone. White all-purpose flour (unenriched) is milled mainly from the endosperm, so it stands in here.",
+          cozy: "Stand-in: USDA didn't measure the endosperm by itself, so we use plain white flour (not enriched), which is mostly endosperm." } },
+    ],
+  },
+  {
+    id: "apple",
+    name: { real: "Apple", cozy: "Apple" },
+    kicker: { real: "Food anatomy", cozy: "Inside an apple" },
+    lede: { real: "An apple cut top to bottom, and what changes when you peel it.", cozy: "Peel or no peel? Here's what USDA found." },
+    view: { real: "Apple, halved through the core.", cozy: "An apple cut down the middle." },
+    show: ["fiber", "vitaminC", "vitaminK", "vitaminA", "potassium", "carbs"],
+    whole: 171688,
+    wholeLabel: { real: "Whole apple, with skin", cozy: "Apple with skin" },
+    parts: [
+      { id: "skin", name: { real: "Skin", cozy: "Skin" }, say: { real: "The thin coloured outer layer.", cozy: "The shiny red coat." },
+        ...none("USDA has no entry for apple skin alone. Compare 'with skin' and 'without skin' below to see what peeling removes.",
+          "USDA didn't measure skin by itself, but you can compare the apple with and without it below.") },
+      { id: "flesh", name: { real: "Flesh", cozy: "Flesh" }, say: { real: "The crisp edible tissue.", cozy: "The crunchy, juicy part." },
+        data: "measured", fdc: 171689, label: { real: "Flesh (apple without skin)", cozy: "Apple without skin" } },
+      { id: "core", name: { real: "Core", cozy: "Core" }, say: { real: "The tougher centre that holds the seeds. Usually not eaten.", cozy: "The tough middle most people leave behind." },
+        ...none("USDA has no entry for apple core.", "USDA didn't measure the core.") },
+      { id: "seeds", name: { real: "Seeds", cozy: "Seeds" }, say: { real: "Usually discarded.", cozy: "The little brown pips." },
+        ...none("USDA has no entry for apple seeds.", "USDA didn't measure the seeds.") },
+    ],
+  },
+  {
+    id: "orange",
+    name: { real: "Sweet orange", cozy: "Orange" },
+    kicker: { real: "Food anatomy", cozy: "Inside an orange" },
+    lede: { real: "An orange cut across the middle: peel, pith and segments.", cozy: "The peel turns out to be more than wrapping." },
+    view: { real: "Orange, cut across the equator.", cozy: "An orange cut across its tummy." },
+    show: ["vitaminC", "fiber", "calcium", "potassium", "folate", "vitaminA"],
+    whole: 169919,
+    wholeLabel: { real: "Whole orange, with peel", cozy: "Orange with peel" },
+    parts: [
+      { id: "peel", name: { real: "Peel (zest)", cozy: "Peel" }, say: { real: "The coloured outer rind, rich in aromatic oils.", cozy: "The bright, fragrant skin you zest." },
+        data: "measured", fdc: 169103 },
+      { id: "pith", name: { real: "Pith (albedo)", cozy: "Pith" }, say: { real: "The white spongy layer under the zest.", cozy: "The white fluffy layer under the peel." },
+        ...none("USDA has no entry for the pith on its own.", "USDA didn't measure the pith by itself.") },
+      { id: "segments", name: { real: "Segments (pulp)", cozy: "Segments" }, say: { real: "Juice sacs inside thin membranes: the part usually eaten.", cozy: "The juicy wedges you actually eat." },
+        data: "measured", fdc: 169097, label: { real: "Orange, peeled (all commercial varieties)", cozy: "Peeled orange" } },
+      { id: "seeds", name: { real: "Seeds", cozy: "Seeds" }, say: { real: "Present in some varieties.", cozy: "Pips, in some oranges." },
+        ...none("USDA has no entry for orange seeds.", "USDA didn't measure the seeds.") },
+    ],
+  },
+  {
+    id: "potato",
+    name: { real: "Potato", cozy: "Potato" },
+    kicker: { real: "Food anatomy", cozy: "Inside a potato" },
+    lede: { real: "A potato cut in half, and how the skin compares with the flesh (both baked).", cozy: "Skin on or skin off? The skin packs more per bite." },
+    view: { real: "Potato, halved lengthwise.", cozy: "A potato cut in half." },
+    show: ["fiber", "potassium", "iron", "vitaminC", "vitaminB6", "magnesium"],
+    whole: 170093,
+    wholeLabel: { real: "Baked potato, flesh and skin", cozy: "Baked potato, skin on" },
+    parts: [
+      { id: "skin", name: { real: "Skin", cozy: "Skin" }, say: { real: "The thin outer layer. USDA measured it on its own after baking.", cozy: "The papery jacket. USDA measured it by itself, baked." },
+        data: "measured", fdc: 170034, label: { real: "Skin, baked", cozy: "Baked skin" } },
+      { id: "flesh", name: { real: "Flesh", cozy: "Flesh" }, say: { real: "The starchy interior, the bulk of the tuber.", cozy: "The fluffy, starchy inside." },
+        data: "measured", fdc: 170033, label: { real: "Flesh, baked", cozy: "Baked flesh" } },
+    ],
+  },
+  {
+    id: "rice",
+    name: { real: "Rice grain in the husk", cozy: "Rice grain" },
+    kicker: { real: "Food anatomy", cozy: "Inside a rice grain" },
+    lede: { real: "A rice grain in its husk, cut lengthwise: what brown rice keeps and white rice loses.", cozy: "Brown rice and white rice are the same grain, polished differently." },
+    view: { real: "Rice grain inside its husk, cut lengthwise (enlarged).", cozy: "A rice grain in its jacket, sliced and blown up big." },
+    show: ["fiber", "fat", "magnesium", "thiamin", "niacin", "vitaminB6", "iron", "vitaminE"],
+    whole: 169703,
+    wholeLabel: { real: "Brown rice, long-grain, raw (husk removed)", cozy: "Brown rice" },
+    parts: [
+      { id: "husk", name: { real: "Husk (hull)", cozy: "Husk" }, say: { real: "The inedible outer case, removed first in milling.", cozy: "The papery case we can't eat." },
+        ...none("USDA has no entry for rice husk; it is not eaten.", "USDA didn't measure the husk (we don't eat it).") },
+      { id: "bran", name: { real: "Bran", cozy: "Bran" }, say: { real: "The brown layers polished off to make white rice.", cozy: "The brown coat that polishing rubs off." },
+        data: "measured", fdc: 169713 },
+      { id: "germ", name: { real: "Germ", cozy: "Germ" }, say: { real: "The embryo at the base of the grain.", cozy: "The baby plant at one end." },
+        ...none("USDA has no separate entry for rice germ.", "USDA didn't measure rice germ by itself.") },
+      { id: "endosperm", name: { real: "Endosperm", cozy: "Endosperm" }, say: { real: "The starchy core that white rice is made of.", cozy: "The white starchy middle: that's white rice." },
+        data: "proxy", fdc: 169756, label: { real: "Endosperm (proxy: white rice)", cozy: "Endosperm (white rice stand-in)" },
+        proxyNote: { real: "Proxy: USDA has no entry for endosperm alone. White long-grain rice (raw, unenriched) is the milled endosperm, so it stands in here.",
+          cozy: "Stand-in: USDA didn't measure the endosperm by itself, so we use plain white rice (not enriched), which is what's left after milling." } },
+    ],
+  },
+  {
+    id: "avocado",
+    name: { real: "Avocado", cozy: "Avocado" },
+    kicker: { real: "Food anatomy", cozy: "Inside an avocado" },
+    lede: { real: "An avocado cut in half: skin, flesh and seed. USDA measured the flesh.", cozy: "Mostly creamy flesh around one big seed." },
+    view: { real: "Avocado, halved with the seed in place.", cozy: "An avocado cut in half, seed and all." },
+    show: ["fat", "fiber", "potassium", "folate", "vitaminK", "vitaminE"],
+    parts: [
+      { id: "skin", name: { real: "Skin", cozy: "Skin" }, say: { real: "The tough outer rind. Not eaten.", cozy: "The bumpy shell we peel off." },
+        ...none("USDA has no entry for avocado skin.", "USDA didn't measure the skin.") },
+      { id: "flesh", name: { real: "Flesh", cozy: "Flesh" }, say: { real: "The edible part: soft, green-yellow and oily.", cozy: "The creamy green part." },
+        data: "measured", fdc: 171705, label: { real: "Avocado, raw (all commercial varieties)", cozy: "Avocado flesh" } },
+      { id: "seed", name: { real: "Seed (pit)", cozy: "Seed" }, say: { real: "The single large seed. Not eaten.", cozy: "The big round pit." },
+        ...none("USDA has no entry for avocado seed.", "USDA didn't measure the seed.") },
+    ],
+  },
+];

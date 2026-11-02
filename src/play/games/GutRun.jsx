@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../../story/motion";
+import { useWorld } from "../../ui/world.jsx";
 import { burst, pop } from "../kit/fx";
 import { sfx } from "../kit/sfx";
 import { BY_SLUG } from "../../articles/meta";
@@ -37,6 +38,8 @@ const ZONES = [
 const END = ZONES[ZONES.length - 1].end;
 const S_MAX = 720;
 const BLEND = 240;
+// canvas type per world (docs/v2-plan.md "Two worlds"): Grounded = Manrope, Approachable = Fredoka
+const faceOf = (v, px) => (v.world === "real" ? `700 ${px}px Manrope, system-ui, sans-serif` : `700 ${px}px Fredoka, Nunito, system-ui, sans-serif`);
 const ANCHOR = 0.38; // the bite's height on screen, as a share of the canvas
 const N = STOPS.length;
 
@@ -391,7 +394,7 @@ function render(g, v) {
     if (v.found.has(p.id)) {
       g.strokeStyle = "rgba(233,200,77,0.55)"; g.lineWidth = 2.5;
       g.beginPath(); g.arc(x, sy, 13, 0, Math.PI * 2); g.stroke();
-      g.fillStyle = "rgba(233,200,77,0.8)"; g.font = "800 13px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillStyle = "rgba(233,200,77,0.8)"; g.font = faceOf(v, 13); g.textAlign = "center"; g.textBaseline = "middle";
       g.fillText("✓", x, sy + 1);
       continue;
     }
@@ -415,7 +418,7 @@ function render(g, v) {
     g.beginPath(); g.arc(x, sy, 16, 0, Math.PI * 2); g.fill();
     g.strokeStyle = `rgba(255,248,220,${0.5 + 0.3 * Math.sin(t * 4 + p.n)})`; g.lineWidth = 2;
     g.beginPath(); g.arc(x, sy, 23 * pulse, t * 1.5, t * 1.5 + 4.2); g.stroke();
-    g.fillStyle = "#5a2a10"; g.font = "800 15px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#5a2a10"; g.font = faceOf(v, 15); g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText("?", x, sy + 1);
   }
 
@@ -549,6 +552,9 @@ export default function GutRun({ onFinish }) {
   const reduced = useReducedMotion();
   const reducedRef = useRef(reduced);
   reducedRef.current = reduced;
+  const [world] = useWorld();
+  const worldRef = useRef(world);
+  worldRef.current = world;
   const sectionRef = useRef(null);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
@@ -613,7 +619,7 @@ export default function GutRun({ onFinish }) {
     if (!c || !s.W) return;
     const g = c.getContext("2d");
     g.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
-    render(g, { ...s, img: imgRef.current, reduced: reducedRef.current });
+    render(g, { ...s, img: imgRef.current, reduced: reducedRef.current, world: worldRef.current });
   };
 
   // pause whenever an overlay is up
@@ -756,7 +762,7 @@ export default function GutRun({ onFinish }) {
     if (progRef.current) progRef.current.style.transform = `scaleY(${s.py / END})`;
     paint();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced, step, found, missed, sizeTick, imgTick]);
+  }, [reduced, step, found, missed, sizeTick, imgTick, world]);
 
   const here = reduced ? STOP_POS[step] : null;
   const openHere = () => {

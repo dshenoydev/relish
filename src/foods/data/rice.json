@@ -1,0 +1,215 @@
+{
+ "id": "rice",
+ "name": {
+  "real": "Rice grain in the husk",
+  "cozy": "Rice grain"
+ },
+ "kicker": {
+  "real": "Food anatomy",
+  "cozy": "Inside a rice grain"
+ },
+ "lede": {
+  "real": "A rice grain in its husk, cut lengthwise: what brown rice keeps and white rice loses.",
+  "cozy": "Brown rice and white rice are the same grain, polished differently."
+ },
+ "view": {
+  "real": "Rice grain inside its husk, cut lengthwise (enlarged).",
+  "cozy": "A rice grain in its jacket, sliced and blown up big."
+ },
+ "nutrients": {
+  "fiber": {
+   "unit": "g",
+   "label": {
+    "real": "Fibre",
+    "cozy": "Fibre"
+   }
+  },
+  "fat": {
+   "unit": "g",
+   "label": {
+    "real": "Fat",
+    "cozy": "Fat"
+   }
+  },
+  "magnesium": {
+   "unit": "mg",
+   "label": {
+    "real": "Magnesium",
+    "cozy": "Magnesium"
+   }
+  },
+  "thiamin": {
+   "unit": "mg",
+   "label": {
+    "real": "Thiamin (B1)",
+    "cozy": "Thiamin (B1)"
+   }
+  },
+  "niacin": {
+   "unit": "mg",
+   "label": {
+    "real": "Niacin (B3)",
+    "cozy": "Niacin (B3)"
+   }
+  },
+  "vitaminB6": {
+   "unit": "mg",
+   "label": {
+    "real": "Vitamin B6",
+    "cozy": "Vitamin B6"
+   }
+  },
+  "iron": {
+   "unit": "mg",
+   "label": {
+    "real": "Iron",
+    "cozy": "Iron"
+   }
+  },
+  "vitaminE": {
+   "unit": "mg",
+   "label": {
+    "real": "Vitamin E (alpha-tocopherol)",
+    "cozy": "Vitamin E"
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "husk",
+   "name": {
+    "real": "Husk (hull)",
+    "cozy": "Husk"
+   },
+   "say": {
+    "real": "The inedible outer case, removed first in milling.",
+    "cozy": "The papery case we can't eat."
+   },
+   "data": "none",
+   "noneNote": {
+    "real": "USDA has no entry for rice husk; it is not eaten.",
+    "cozy": "USDA didn't measure the husk (we don't eat it)."
+   }
+  },
+  {
+   "id": "bran",
+   "name": {
+    "real": "Bran",
+    "cozy": "Bran"
+   },
+   "say": {
+    "real": "The brown layers polished off to make white rice.",
+    "cozy": "The brown coat that polishing rubs off."
+   },
+   "data": "measured",
+   "label": null,
+   "proxyNote": null,
+   "fdc": 169713,
+   "description": "Rice bran, crude",
+   "url": "https://fdc.nal.usda.gov/food-details/169713/nutrients",
+   "per100g": {
+    "fiber": 21,
+    "fat": 20.85,
+    "magnesium": 781,
+    "thiamin": 2.753,
+    "niacin": 33.995,
+    "vitaminB6": 4.07,
+    "iron": 18.54,
+    "vitaminE": 4.92
+   }
+  },
+  {
+   "id": "germ",
+   "name": {
+    "real": "Germ",
+    "cozy": "Germ"
+   },
+   "say": {
+    "real": "The embryo at the base of the grain.",
+    "cozy": "The baby plant at one end."
+   },
+   "data": "none",
+   "noneNote": {
+    "real": "USDA has no separate entry for rice germ.",
+    "cozy": "USDA didn't measure rice germ by itself."
+   }
+  },
+  {
+   "id": "endosperm",
+   "name": {
+    "real": "Endosperm",
+    "cozy": "Endosperm"
+   },
+   "say": {
+    "real": "The starchy core that white rice is made of.",
+    "cozy": "The white starchy middle: that's white rice."
+   },
+   "data": "proxy",
+   "label": {
+    "real": "Endosperm (proxy: white rice)",
+    "cozy": "Endosperm (white rice stand-in)"
+   },
+   "proxyNote": {
+    "real": "Proxy: USDA has no entry for endosperm alone. White long-grain rice (raw, unenriched) is the milled endosperm, so it stands in here.",
+    "cozy": "Stand-in: USDA didn't measure the endosperm by itself, so we use plain white rice (not enriched), which is what's left after milling."
+   },
+   "fdc": 169756,
+   "description": "Rice, white, long-grain, regular, raw, unenriched",
+   "url": "https://fdc.nal.usda.gov/food-details/169756/nutrients",
+   "per100g": {
+    "fiber": 1.3,
+    "fat": 0.66,
+    "magnesium": 25,
+    "thiamin": 0.07,
+    "niacin": 1.6,
+    "vitaminB6": 0.164,
+    "iron": 0.8,
+    "vitaminE": 0.11
+   }
+  }
+ ],
+ "whole": {
+  "label": {
+   "real": "Brown rice, long-grain, raw (husk removed)",
+   "cozy": "Brown rice"
+  },
+  "fdc": 169703,
+  "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+  "url": "https://fdc.nal.usda.gov/food-details/169703/nutrients",
+  "per100g": {
+   "fiber": 3.6,
+   "fat": 3.2,
+   "magnesium": 116,
+   "thiamin": 0.541,
+   "niacin": 6.494,
+   "vitaminB6": 0.477,
+   "iron": 1.29,
+   "vitaminE": 0.6
+  }
+ },
+ "images": {
+  "real": "/foods/rice-real.webp",
+  "cozy": "/foods/rice-cozy.webp",
+  "w": 1200,
+  "h": 900,
+  "anchors": {
+   "husk": [
+    0.4542,
+    0.3384
+   ],
+   "bran": [
+    0.3828,
+    0.6025
+   ],
+   "germ": [
+    0.792,
+    0.3929
+   ],
+   "endosperm": [
+    0.5014,
+    0.4778
+   ]
+  }
+ },
+ "sourceNote": "USDA FoodData Central, SR Legacy (April 2018). Values per 100 g of the part as described in each entry."
+}

@@ -1,31 +1,36 @@
-// An article card (thumb, kind chip with icon, title, one-line dek, minutes). Kept apart from the finder so article and
-// audience pages can show cards without loading the finder's catalog and lexicon. Styles live in finder.css.
+// An article card: one link (one entity), a visual per world, kind, title, one-line dek, minutes.
+// Grounded: the article's openly licensed photograph (art-real, credited on the article page), else a flat panel with
+// the kind's line icon. Approachable: the article's illustration (a still; videos show their poster). Kept apart from the finder so article and audience pages can show
+// cards without loading the finder's catalog and lexicon. Styles: finder.css (tokens only).
 import { Link } from "react-router-dom";
-import ArticleArt from "./ArticleArt";
-import { artReady } from "./art";
+import { artReady, artPoster, artEntry, artReal } from "./art";
 import { KIND_LABEL, KIND_ICON } from "./meta";
 import Icon from "../ui/Icon.jsx";
+import { W, WorldIcon } from "../ui/world.jsx";
 import "./finder.css";
 
-const GLYPH = { winter: "❄️", spring: "🌸", summer: "☀️", fall: "🍁", any: "🍲" };
-
 export function ArticleThumb({ a, big = false }) {
+  const kindIcon = KIND_ICON[a.kind] || "leaf";
+  const art = artReady(a.art) && artEntry(a.art)?.kind !== "clip" ? artPoster(a.art) : null;
+  const photo = artReal(a.slug);
+  const plain = photo
+    ? <img className="ar-thumb-photo" src={photo.src} alt="" width={photo.w} height={photo.h} loading="lazy" decoding="async" />
+    : <span className="ar-thumb-plain"><Icon name={kindIcon} size={big ? 40 : 30} /></span>;
   return (
-    <span className={`rl-thumb rl-s-${a.season}${big ? " is-big" : ""}`} aria-hidden="true">
-      {artReady(a.art) ? <ArticleArt name={a.art} /> : <span className="rl-thumb-g">{GLYPH[a.season] || "🍲"}</span>}
+    <span className={`ar-thumb${big ? " is-big" : ""}`} aria-hidden="true">
+      <W real={plain} cozy={art ? <img src={art} alt="" loading="lazy" decoding="async" /> : <span className="ar-thumb-plain"><WorldIcon name={kindIcon} size={big ? 38 : 28} /></span>} />
     </span>
   );
 }
 
 export function ArticleCard({ a, big = false, onPick }) {
   return (
-    <Link to={`/articles/${a.slug}`} className={`rl-card${big ? " is-big" : ""}`} onClick={onPick}>
+    <Link to={`/articles/${a.slug}`} className={`ar-card${big ? " is-big" : ""}`} data-entity="card" onClick={onPick}>
       <ArticleThumb a={a} big={big} />
-      <span className="rl-card-b">
-        <span className="rl-card-k"><Icon name={KIND_ICON[a.kind] || "leaf"} size={13} strokeWidth={2.2} /> {KIND_LABEL[a.kind] || a.kind}</span>
-        <span className="rl-card-t">{a.title}</span>
-        {a.dek && <span className="rl-card-d">{a.dek}</span>}
-        <span className="rl-card-m"><Icon name="clock" size={13} strokeWidth={2.2} /> {a.minutes || 3} min</span>
+      <span className="ar-card-b">
+        <span className="ar-card-k">{KIND_LABEL[a.kind] || a.kind}<span aria-hidden="true"> · </span>{a.minutes || 3} min</span>
+        <span className="ar-card-t">{a.title}</span>
+        {a.dek && <span className="ar-card-d">{a.dek}</span>}
       </span>
     </Link>
   );

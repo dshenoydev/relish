@@ -12,9 +12,9 @@ TURNSTILE_SECRET=                         # Cloudflare -> Turnstile -> widget se
 
 # ---- Stage 3: double opt-in + newsletter sending (optional until Resend is set up) ----
 RESEND_API_KEY=re_xxx                     # Resend -> API keys -> sending-only, restricted to news.<domain>
-EMAIL_FROM=Relish <letters@news.example.com>
-EMAIL_REPLY_TO=hello@example.com          # a human mailbox; no agent ever reads it
-SITE_URL=https://relish.example.com       # used to build confirm/unsubscribe links
+EMAIL_FROM=Relish <letters@news.relish.org.uk>
+EMAIL_REPLY_TO=hello@relish.org.uk        # a human mailbox; no agent ever reads it
+SITE_URL=https://relish.org.uk            # used to build confirm/unsubscribe links, allowed API origins, canonicals
 DAILY_SALT=change-me                      # salts the stored IP hash
 CONSENT_TEXT_VERSION=v1-2026-09
 POSTAL_ADDRESS=Relish Media LLC, <street>, <city>, MA <zip>   # CAN-SPAM footer
@@ -26,6 +26,17 @@ GROQ_MODEL=openai/gpt-oss-120b        # optional override; must be a model your 
 # ---- Instacart shopping-list pages (functions/api/instacart.js, optional) ----
 INSTACART_API_KEY=keys.xxx                # Instacart Developer Dashboard -> API Keys
 INSTACART_ENV=development                 # "production" -> connect.instacart.com; otherwise connect.dev.instacart.tools
+
+# ---- Relish accounts (src/account, docs/accounts.md) ----
+# BUILD-TIME, PUBLIC web config, read by Vite (import.meta.env), not by Functions. Put them in Cloudflare Pages ->
+# Settings -> Variables as plain text (Preview AND Production), or locally in .env.local (gitignored) for `vite`.
+# They identify Diya's Firebase project; they are not secrets (firebase/firestore.rules guards the data).
+# Leave VITE_ACCOUNTS empty and the site ships without accounts ("coming soon"), loading no Firebase code.
+VITE_ACCOUNTS=
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_APP_ID=
 
 # ---- Newsletter send script guards (scripts/newsletter/send.mjs) ----
 DRY_RUN=true                              # default; flip to false only for a real send

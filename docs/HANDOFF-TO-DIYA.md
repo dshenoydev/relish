@@ -83,7 +83,11 @@ all under Diya's name from the start. `research/ONE-PAGER.md` Part D is now writ
 owner/operator columns.
 
 ## 8. After the handoff (Amit)
-- ☐ Update `content/index.json` `site` and `SITE_URL` to the real domain.
+- ☑ Update `content/index.json` `site` and `SITE_URL` to the real domain (relish.org.uk, 2026-11-02).
+- ☐ Move the `relish.org.uk` zone and the `relish-nutrient-atlas` Pages project from Amit's Cloudflare account to
+  Diya's (both are on Amit's as of 2026-11-02; Cloudflare supports moving a zone between accounts without downtime).
+- ☐ Firebase project (already under Diya's Google account): publish `firebase/firestore.rules`, enable Google + email
+  link sign-in, add authorized domains, put the web config in Pages env vars (`docs/accounts.md`).
 - ☐ Set the Pages env vars from the vault (F-01 stage 1), test the signup form, confirm a row
   appears in Diya's Subscribers database.
 - ☐ Build the campaigns Worker (F-03) in Diya's Cloudflare account so that sending never needs a

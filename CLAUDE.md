@@ -111,6 +111,15 @@ When educator mode is on for the current person:
   `scripts/seo/prerender.mjs` (static HTML per route as `<route>.html`, JSON-LD, sitemap, robots, llms.txt, llms-full.txt,
   .md twins); check `node scripts/seo/check-prerender.mjs`. Never add a `/* /index.html 200` catch-all to `_redirects`
   (it shadows the pre-rendered files; Pages does SPA fallback itself when there is no top-level 404.html).
+  **v2 (branch `v2/clean`, contract `docs/v2-plan.md`)**: two worlds, Grounded (`real`) ↔ Approachable (`cozy`), as
+  CSS scopes on `data-world` (nearest wins): both versions of every entity live in the DOM (`<W>`, `WorldImage`,
+  `WorldIcon` from `src/ui/world.jsx`), page CSS reads `--rl-*` tokens only and never uses `[data-world=x] .thing`
+  (the UV lens `src/ui/Lens.jsx` clones the page into the other world). ≤6 entities per first viewport at 390 and
+  1280 (`phone-shots.mjs --world real|cozy` prints `entities`). Versions deploy to branch aliases
+  (`SITE_VERSION=v2 npm run deploy:atlas` → https://v2.relish-nutrient-atlas.pages.dev, noindex; switcher only with
+  VITE_VERSION_SWITCH=1). Production domain: https://relish.org.uk (prerender default). Extra checks:
+  `scripts/foods/check-anatomy.mjs`, `scripts/body/check-rates.mjs`, `scripts/play/check-play.mjs`,
+  `scripts/ui/check-worlds.mjs`, `npm run test:rules` (Firestore emulator; Java is installed).
   Gemini image generation is blocked on the org Google account in Chrome "Browser 1"; use `/u/1/`, and its
   "Create image" tool, and expect failures when the machine's CPU is saturated. Article pages must not import the
   atlas data: use `story/scrollyCore`, `story/bitsLite`, `story/exportCore` (not `scrolly`/`bits`/`exports`);

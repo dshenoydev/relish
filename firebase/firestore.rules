@@ -1,0 +1,58 @@
+rules_version = '2';
+// Relish accounts (docs/accounts.md). Each signed-in person can read and write only their own documents.
+// Everything else is denied, including listing other users. Deploy with:
+//   npx firebase-tools deploy --only firestore:rules --project <diya's project id>
+//
+// Data model
+//   users/{uid}                      profile: { world, createdAt, updatedAt, ageOk, consentAt, consentVersion }
+//   users/{uid}/state/{key}          one doc per feature: articles | plate | games | you | sim | settings
+//                                    { data: map, updatedAt: timestamp, v: int }
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // email-link and Google sign-ins both give a verified email; anonymous auth is not used
+    function verified() { return request.auth.token.email_verified == true; }
+    function now() { return request.time; }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && verified()
+        && request.resource.data.keys().hasOnly(['world', 'createdAt', 'updatedAt', 'ageOk', 'consentAt', 'consentVersion'])
+        && request.resource.data.ageOk == true                       // the 13+ gate (COPPA): no account without it
+        && request.resource.data.consentAt == now()                  // consent to store health-related progress
+        && request.resource.data.consentVersion is string
+        && request.resource.data.consentVersion.size() <= 40
+        && request.resource.data.createdAt == now()
+        && request.resource.data.updatedAt == now()
+        && (!('world' in request.resource.data) || request.resource.data.world in ['real', 'cozy']);
+      allow update: if isOwner(uid) && verified()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['world', 'updatedAt', 'consentAt', 'consentVersion'])
+        && request.resource.data.updatedAt == now()
+        // re-consent stamps the server time and a short version string, never a back-dated value
+        && (!('consentAt' in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.consentAt == now())
+        && request.resource.data.consentVersion is string
+        && request.resource.data.consentVersion.size() <= 40
+        && (!('world' in request.resource.data) || request.resource.data.world in ['real', 'cozy']);
+
+      match /state/{key} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && verified()
+          && key in ['articles', 'plate', 'games', 'you', 'sim', 'settings']
+          && exists(/databases/$(database)/documents/users/$(uid))   // profile (and its consent) must exist first
+          && request.resource.data.keys().hasOnly(['data', 'updatedAt', 'v'])
+          && request.resource.data.data is map
+          && request.resource.data.data.size() <= 16                 // a handful of entries per feature (src/account/sync.js)
+          && request.resource.data.updatedAt == now()
+          && request.resource.data.v is int;
+        // Firestore caps a document at 1 MiB; the client keeps each state doc small (no photos, no free-text diaries).
+      }
+    }
+
+    // nothing else is readable or writable from the browser
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

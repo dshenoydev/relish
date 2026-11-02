@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { annotations, kitchenData, householdData, triageData, foodTable, has } from "../data";
 import { Refs, Chip, Fold } from "../ui";
 import { CADENCES } from "./engine";
+import { householdMultiplier, ayurFlavors } from "./plannerData";
 
 export const COOK_TYPES = [
   { id: "cook-lover", label: "I love to cook", cadence: "twice", timeCost: 0.8, maxActive: null },
@@ -14,22 +15,11 @@ export const COOK_TYPES = [
 ];
 const FLAVORS = ["spicy", "savory", "tangy", "sweet", "herby", "smoky", "umami", "mild", "creamy", "crunchy"];
 const ALLERGENS = [["milk", "Milk"], ["egg", "Egg"], ["fish", "Fish"], ["shellfish", "Shellfish"], ["tree-nuts", "Tree nuts"], ["peanuts", "Peanuts"], ["wheat", "Wheat"], ["gluten", "Gluten"], ["soy", "Soy"], ["sesame", "Sesame"], ["mustard", "Mustard"]];
-// Ayurvedic lean is offered only as a flavour preference; doshas are not a validated scientific construct.
-const AYUR = { "": null, vata: ["savory", "creamy", "sweet", "mild"], pitta: ["mild", "herby", "creamy"], kapha: ["spicy", "tangy", "herby"] };
 const RAILS = [["never", "Rarely"], ["monthly", "About once a month"], ["biweekly", "Every other week"], ["weekly", "Most weeks"]];
 const DAYS = ["", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-/** Household portion multiplier: each member's energy need relative to the planner's person. */
-export function householdMultiplier(members, userEnergy, userSex) {
-  const bands = householdData?.energyByAge || [];
-  const find = (age, sex) => bands.find((b) => age >= b.ageFrom && age <= (b.ageTo ?? 200) && (b.sex === "any" || b.sex === sex)) || bands.find((b) => age >= b.ageFrom && age <= (b.ageTo ?? 200));
-  let total = 1;
-  for (const m of members || []) {
-    const b = find(Number(m.age) || 30, m.sex || userSex);
-    total += b?.kcal ? b.kcal / Math.max(1, userEnergy) : 1;
-  }
-  return Math.round(total * 10) / 10;
-}
+// householdMultiplier and ayurFlavors live in plannerData.js (light, shared with /plate); re-exported for old imports.
+export { householdMultiplier, ayurFlavors };
 
 export function KitchenControls({ s, set }) {
   const addMember = () => set({ members: [...(s.members || []), { age: 10, sex: "female" }] });
@@ -80,8 +70,6 @@ export function KitchenControls({ s, set }) {
     </div>
   );
 }
-
-export function ayurFlavors(dosha) { return AYUR[dosha || ""] || []; }
 
 /* ---------------- outputs ---------------- */
 const maps = (q, loc) => `https://www.google.com/maps/search/${encodeURIComponent(`${q}${loc ? ` near ${loc}` : " near me"}`)}`;

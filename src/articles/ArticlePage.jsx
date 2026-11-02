@@ -1,121 +1,66 @@
-// One mini-article at /articles/:slug. The body is plain JSON (src/articles/content/<slug>.json, schema in
-// docs/articles-plan.md), lazy-loaded; this file only lays it out with the story's scroll engine.
-// Order: hero → sections (sticky scene + steps sliding in) → checkpoint → when to call a pro → take it with you →
-// "agents can't" → Diya → related → every source. "Just the text" renders the same content linearly.
-import { Suspense, useEffect, useMemo, useState } from "react";
-import { GAMES, gameFor } from "./games";
+// One mini-article at /articles/:slug, v2 "calm reader" (docs/v2-plan.md). The body is plain JSON
+// (src/articles/content/<slug>.json, schema in docs/articles-plan.md) plus its voice overlays
+// (src/articles/voices/<slug>.json), both lazy-loaded.
+// Order: title, one-line dek, the 10-second version, then every section as a closed fold with a one-line preview
+// (a section holding a safety line starts open). Inside a section: the trimmed text for the reader's world and a
+// "Full version" button for the original. Then: when to call a pro (always visible), check yourself, take it with
+// you, what agents can't do, Diya, read next, every source.
+// Two worlds: both worlds' words are rendered and CSS picks one (<W>), so the UV lens works. Grounded reads Quick
+// (Easy read on sensitive topics), Approachable reads Playful where the locks allow it, else Didi (voices.js
+// worldVoice). A voice the reader picks in the "Aa" menu overrides both worlds.
+// Nothing is lost by trimming: a step whose original carries a safety line, a helpline, a doctor referral, the
+// lapse-not-relapse script, or a number the trimmed text dropped is always shown in its original words.
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { MotionConfig, motion, useScroll } from "framer-motion";
-import { useReducedMotion, FORCE_MOTION } from "../story/motion";
-import "../story/story.css";
-import "./articles.css";
-import HandTitle from "../story/HandTitle";
-import { HandSprinkle } from "../story/scrollyCore";
-import ReadScrolly from "./ReadScrolly";
-import { VOICES, DEFAULT_VOICE, useVoice, voiceOk, applyVoice } from "./voices";
-import { SourcePill } from "../story/bitsLite";
-import VoxelCameo from "./VoxelCameo";
-import Quiz from "../story/checkpoints/Quiz";
-import Swipe from "../story/checkpoints/Swipe";
-import ArticleScene, { Motif } from "./ArticleScene";
-import ArticleArt from "./ArticleArt";
+import { GAMES, gameFor } from "./games";
+import { DEFAULT_VOICE, useVoice, voiceOk, applyVoice, worldVoice } from "./voices";
+import SectionText, { Src } from "./ReadScrolly";
+import ReaderMenu from "./ReaderMenu";
+import Checkpoint from "./Checkpoint";
 import Takeaway from "./Takeaway";
 import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
 import { ArticleCard } from "./ArticleCard";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
-import { artReady, ARTICLE_CLIP } from "./art";
+import { artEntry, artSrc, artReal } from "./art";
 import { beatsOf } from "./beats";
 import { Fold } from "../ui/Fold.jsx";
-import Icon from "../ui/Icon.jsx";
 import TopBar from "../ui/TopBar.jsx";
-import { GlossaryScope, Glossed } from "../glossary/glossify";
+import SiteFooter from "../ui/SiteFooter.jsx";
+import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
+import { glossify } from "../glossary/glossify";
+import "./reader.css";
 
 // a section holding a safety, referral or lapse-not-relapse line never starts folded (docs/ui-mobile.md rule 3)
 const SAFETY_RE = /\b(988|helpline|crisis|ANAD|NEDA|Tele-MANAS|eating disorder|ED check|relapse|lapse|see your doctor|call your doctor)\b/i;
-const sectionOpen = (s, i) => i === 0 || (s.steps || []).some((st) => SAFETY_RE.test(st.text || ""));
+const sectionOpen = (s) => (s.steps || []).some((st) => SAFETY_RE.test(st.text || ""));
+// a step whose original words must survive trimming word for word
+const STEP_SAFE_RE = /\b(988|911|14416|helpline|crisis|ANAD|NEDA|Tele-MANAS|eating disorders?|purg\w*|emergency|poison|doctor|GP|clinician|lapse|slip is not)\b/i;
+const NUM_RE = /\d+(?:[.,]\d+)*/g;
+const keepsNumbers = (orig, short) => (String(orig).match(NUM_RE) || []).every((n) => String(short).includes(n));
+const mustKeep = (orig, short) => STEP_SAFE_RE.test(orig) || !keepsNumbers(orig, short);
 
 const BODIES = import.meta.glob("./content/*.json", { import: "default" });
 const VOICE_BODIES = import.meta.glob("./voices/*.json", { import: "default" });
-const TEXT_KEY = "relish-text-mode";
-const readText = () => { try { return new URLSearchParams(window.location.search).get("text") === "1" || localStorage.getItem(TEXT_KEY) === "1"; } catch { return false; } };
-const glyphOf = (cue = "") => (String(cue).match(/^\p{Extended_Pictographic}️?/u) || [""])[0];
-const CAMEOS = ["mango", "lemon", "dal", "carrot"];
+const LEN_KEY = "relish-length";
+const readFull = () => { try { return new URLSearchParams(window.location.search).get("text") === "1" || localStorage.getItem(LEN_KEY) === "full"; } catch { return false; } };
 
+/** The article and its voice overlays, loaded together so the words never flash from one voice to another. */
 function useArticle(slug) {
-  const [state, setState] = useState({ slug, a: null, missing: false });
+  const [state, setState] = useState({ slug, a: null, ov: null, missing: false });
   useEffect(() => {
     const load = BODIES[`./content/${slug}.json`];
-    if (!load) { setState({ slug, a: null, missing: true }); return; }
+    if (!load) { setState({ slug, a: null, ov: null, missing: true }); return undefined; }
+    const loadV = VOICE_BODIES[`./voices/${slug}.json`];
     let live = true;
-    load().then((a) => { if (live) setState({ slug, a, missing: false }); }).catch(() => live && setState({ slug, a: null, missing: true }));
+    Promise.all([load(), loadV ? loadV().catch(() => null) : null])
+      .then(([a, f]) => { if (live) setState({ slug, a, ov: f?.voices || {}, missing: false }); })
+      .catch(() => live && setState({ slug, a: null, ov: null, missing: true }));
     return () => { live = false; };
   }, [slug]);
-  return state.slug === slug ? state : { slug, a: null, missing: false };
+  return state.slug === slug ? state : { slug, a: null, ov: null, missing: false };
 }
 
-/** The voice overlay for this article (null for the default voice or while it loads). */
-function useVoiceOverlay(slug, voice) {
-  const [state, setState] = useState({ key: "", ov: null });
-  const key = `${slug}:${voice}`;
-  useEffect(() => {
-    const load = VOICE_BODIES[`./voices/${slug}.json`];
-    if (voice === DEFAULT_VOICE || !load) { setState({ key, ov: null }); return; }
-    let live = true;
-    load().then((f) => live && setState({ key, ov: f?.voices?.[voice] || null })).catch(() => live && setState({ key, ov: null }));
-    return () => { live = false; };
-  }, [slug, voice, key]);
-  return state.key === key ? state.ov : null;
-}
-const hasVoices = (slug) => !!VOICE_BODIES[`./voices/${slug}.json`];
-
-function VoicePicker({ voice, setVoice, sensitive, tags, available }) {
-  const [open, setOpen] = useState(false);
-  const cur = VOICES.find((v) => v.id === voice) || VOICES[0];
-  if (!available) return null;
-  return (
-    <span className="ar-voice">
-      <button type="button" className="rl-key ar-textbtn" aria-haspopup="true" aria-expanded={open} aria-label={`Voice: ${cur.name}. Change voice`} onClick={() => setOpen(!open)}><Icon name="chat" size={16} /> <span>{cur.name}</span></button>
-      {open && (
-        <span className="ar-voice-menu" role="radiogroup" aria-label="Read this article in a different voice">
-          {VOICES.map((v) => (
-            <button key={v.id} type="button" role="radio" aria-checked={v.id === voice} disabled={!voiceOk(v.id, sensitive, tags)} className="ar-voice-opt"
-              onClick={() => { setVoice(v.id); setOpen(false); }}>
-              <b>{v.name}</b>
-              <span>{voiceOk(v.id, sensitive, tags) ? v.blurb : "Not offered on this topic: it deserves a careful tone."}</span>
-            </button>
-          ))}
-        </span>
-      )}
-    </span>
-  );
-}
-
-function AskVoice({ voice, setVoice, dismiss }) {
-  return (
-    <aside className="ar-ask" aria-label="Pick how you like to read">
-      <p><b>How do you like your advice?</b> Same facts, your way.</p>
-      <div className="ar-ask-row">
-        {VOICES.map((v) => <button key={v.id} type="button" className={v.id === voice ? "is-on" : ""} title={v.blurb} onClick={() => setVoice(v.id)}>{v.name}</button>)}
-        <button type="button" onClick={dismiss}>Not now</button>
-      </div>
-      <small>Saved on this device only.</small>
-    </aside>
-  );
-}
-
-/** A mini-game between sections (pacing break + retrieval practice); lazy so articles without one pay nothing. */
-function Game({ game, slug }) {
-  const G = GAMES[game.type];
-  if (!G) return null;
-  return <Suspense fallback={null}><div className="gm-wrap"><G id={`${game.type}-${slug}`} {...game} /></div></Suspense>;
-}
-
-function Progress() {
-  const { scrollYProgress } = useScroll();
-  return <motion.div className="ar-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />;
-}
-
-/** Resolve "refId" strings to { title, url } so the story components can show source pills. */
+/** Resolve "refId" strings to { title, url } so steps and checkpoint items can link their source. */
 function resolve(a) {
   const R = a.refs || {};
   const src = (id) => (typeof id === "string" ? R[id] : id) || null;
@@ -126,157 +71,157 @@ function resolve(a) {
   };
 }
 
-function TextMode({ a }) {
-  const cp = a.checkpoint;
+/** One world's trimmed words per section: { title, preview, texts } where texts is null when it equals the original. */
+function worldWords(a, ov, voice) {
+  const v = voice === DEFAULT_VOICE ? a : applyVoice(a, ov?.[voice]);
+  return {
+    dek: v.dek || a.dek,
+    sections: a.sections.map((s, i) => {
+      const vs = v.sections[i] || s;
+      const texts = s.steps.map((st, j) => {
+        const t = vs.steps?.[j]?.text;
+        return !t || mustKeep(st.text, t) ? st.text : t;
+      });
+      const same = texts.every((t, j) => t === s.steps[j].text);
+      const first = texts[0] === s.steps[0]?.text ? s.steps[0] : vs.steps?.[0];
+      return { title: vs.title || s.title, preview: beatsOf(first || {})[0] || "", texts: same ? null : texts };
+    }),
+  };
+}
+
+function Game({ game, slug }) {
+  const G = GAMES[game.type];
+  if (!G) return null;
   return (
-    <article className="ar-text">
-      {a.sections.map((s, i) => (
-        <section key={i}>
-          {s.title && <h2>{s.title}</h2>}
-          {s.steps.map((st, j) => <p key={j}><Glossed text={st.text} k={`t${i}.${j}`} /> {st.fact?.src?.url && <a href={st.fact.src.url} target="_blank" rel="noopener noreferrer">[source]</a>}</p>)}
-        </section>
-      ))}
-      {cp && (
-        <section>
-          <h2>{cp.title || "Check yourself"}</h2>
-          <ol>
-            {cp.items.map((it, i) => (
-              <li key={i}>
-                <p><b>{it.q || it.claim}</b></p>
-                <p>Answer: {cp.type === "quiz" ? it.options[it.answer] : String(it.verdict === "kind of" ? "Kind of" : it.verdict ? "True" : "False")}. {it.why} {it.src?.url && <a href={it.src.url} target="_blank" rel="noopener noreferrer">[source]</a>}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-    </article>
+    <Fold title={game.title || "Try it"} preview="A short, ungraded game built on the food tables." icon={<WorldIcon name="play" size={20} />} className="ar2-game" level={3}>
+      <Suspense fallback={<p className="ar2-fine">Loading…</p>}><div className="ar2-gm"><G id={`${game.type}-${slug}`} {...game} /></div></Suspense>
+    </Fold>
   );
 }
 
 export default function ArticlePage() {
   const { slug } = useParams();
-  const { a: raw, missing } = useArticle(slug);
-  const { voice: wanted, setVoice, asked, dismiss } = useVoice();
-  const voice = raw && !voiceOk(wanted, !!raw.sensitive, raw.tags || []) ? DEFAULT_VOICE : wanted;
-  const ov = useVoiceOverlay(slug, voice);
-  const a = useMemo(() => (raw ? resolve(applyVoice(raw, ov)) : null), [raw, ov]);
-  const voiced = hasVoices(slug);
-  const reduced = useReducedMotion();
-  const [text, setText] = useState(readText);
+  const { a: raw, ov, missing } = useArticle(slug);
+  const { explicit, setVoice } = useVoice();
+  const [fullAll, setFullAllState] = useState(readFull);
+  const [fullSec, setFullSec] = useState({});
   const meta = BY_SLUG[slug];
+
+  const a = useMemo(() => (raw ? resolve(raw) : null), [raw]);
+  const has = (id) => !!ov?.[id];
+  const sensitive = !!a?.sensitive, tags = a?.tags || [];
+  const pickedOk = explicit && voiceOk(explicit, sensitive, tags) && (explicit === DEFAULT_VOICE || has(explicit)) ? explicit : null;
+  const realV = a ? pickedOk || worldVoice("real", a, has) : DEFAULT_VOICE;
+  const cozyV = a ? pickedOk || worldVoice("cozy", a, has) : DEFAULT_VOICE;
+  const words = useMemo(() => (a ? { real: worldWords(a, ov, realV), cozy: worldWords(a, ov, cozyV) } : null), [a, ov, realV, cozyV]);
+
+  // glossary: first occurrence per page, counted separately for each set of words (Grounded, Approachable, original)
+  const gl = useRef(null);
+  const glKey = `${slug}:${realV}:${cozyV}`;
+  if (!gl.current || gl.current.key !== glKey) gl.current = { key: glKey, real: new Map(), cozy: new Map(), full: new Map() };
+  const gloss = (variant, text, key) => glossify(text, { seen: gl.current[variant], key });
 
   useEffect(() => {
     const prev = document.title;
     document.title = `${(a || meta)?.title || "Article"} · Relish`;
-    window.scrollTo(0, 0);
     return () => { document.title = prev; };
-  }, [slug, a, meta]);
-  const toggleText = () => { const v = !text; setText(v); try { localStorage.setItem(TEXT_KEY, v ? "1" : "0"); } catch { /* private mode */ } };
+  }, [a, meta]);
+  useEffect(() => { if (!location.hash) window.scrollTo(0, 0); setFullSec({}); }, [slug]);
+  const setFullAll = (v) => { setFullAllState(v); setFullSec({}); try { localStorage.setItem(LEN_KEY, v ? "full" : "short"); } catch { /* private mode */ } };
 
   const shell = (children) => (
-    <MotionConfig reducedMotion={FORCE_MOTION && !text ? "never" : text ? "always" : "user"}>
-      <div className={`story ar ar-season-${(a || meta)?.season || "any"}${FORCE_MOTION ? " force-motion" : ""}${text ? " is-text" : ""}`}>
-        <a className="st-skip" href="#ar-main">Skip to the article</a>
-        <TopBar here="/articles" className="ar-nav ar-abar" extra={a && (
-          <>
-            <VoicePicker voice={voice} setVoice={setVoice} sensitive={!!a.sensitive} tags={a.tags || []} available={voiced} />
-            <button type="button" className="rl-key ar-textbtn" aria-pressed={text} aria-label={text ? "Show the full experience" : "Show just the text"} onClick={toggleText}><Icon name={text ? "spark" : "text"} size={16} /> <span>{text ? "Full" : "Text"}</span></button>
-          </>
-        )} />
-        {!text && <Progress />}
-        {children}
-      </div>
-    </MotionConfig>
+    <div className="rl-page ar2">
+      <a className="ar2-skip" href="#ar-main">Skip to the article</a>
+      <TopBar here="/articles" extra={a && (
+        <ReaderMenu explicit={pickedOk} setVoice={setVoice} sensitive={sensitive} tags={tags} has={has} full={fullAll} setFull={setFullAll} />
+      )} />
+      {children}
+      <SiteFooter />
+    </div>
   );
 
   if (missing) return shell(
-    <main id="ar-main" className="ar-missing">
-      <h1 className="st-hand-title">Hmm, that one's not here.</h1>
-      <p><Link to="/articles">See every article</Link>, or tell the finder what you're dealing with.</p>
+    <main id="ar-main" className="ar2-main ar2-missing">
+      <h1 className="ar2-title"><W real="Article not found" cozy="Hmm, that one's not here." /></h1>
+      <p><Link to="/articles">See every article</Link>.</p>
     </main>,
   );
-  if (!a) return shell(<main id="ar-main" className="ar-loading"><p>Plating it up…</p></main>);
+  if (!a || !words) return shell(<main id="ar-main" className="ar2-main ar2-loading" aria-busy="true"><p><W real="Loading…" cozy="Plating it up…" /></p></main>);
 
-  const kicker = KIND_LABEL[a.kind] || a.kind;
-  const Cp = a.checkpoint?.type === "swipe" ? Swipe : a.checkpoint?.type === "quiz" ? Quiz : null;
   const related = (a.related || []).map((s) => BY_SLUG[s]).filter(Boolean);
   const refs = Object.entries(a.refs || {});
-  const cameo = CAMEOS[a.slug.length % CAMEOS.length];
   const game = gameFor(a);
   const skim = (a.skim || a.takeaway?.checklist || []).slice(0, 3);
+  const art = artEntry(a.art)?.ready && artEntry(a.art).kind === "img" ? { src: artSrc(a.art), alt: artEntry(a.art).alt || "" } : null;
+  // Grounded twin: an openly licensed photo, credited (author, licence) with a link to its Commons page
+  const ph = artReal(slug);
+  const photo = ph && { src: ph.src, alt: ph.alt, w: ph.w, h: ph.h,
+    credit: ph.page ? <a href={ph.page} target="_blank" rel="noopener noreferrer">{ph.credit}</a> : ph.credit };
+  const n = a.sections.length;
+  const cpCount = a.checkpoint?.items?.length || 0;
 
   return shell(
-    <GlossaryScope resetKey={`${a.slug}:${voice}:${text ? "t" : "s"}`}>
-      <header className="ar-hero">
-        <Motif motif={a.motif} reduced={reduced || text} count={26} />
-        <div className="ar-hero-inner">
-          <span className="st-kicker ar-kicker"><Icon name={KIND_ICON[a.kind] || "leaf"} size={15} strokeWidth={2.2} /> {kicker}</span>
-          <HandTitle as="h1" text={a.title} className="ar-title" />
-          <HandSprinkle hand={a.hand} />
-          <motion.p className="ar-dek" initial={reduced || text ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, type: "spring", stiffness: 160, damping: 20 }}>{a.dek}</motion.p>
-          <p className="ar-meta"><Icon name="clock" size={14} strokeWidth={2.2} /> {a.minutes || 3} min{refs.length > 0 && <> · <a href="#sources" onClick={() => { const d = document.getElementById("sources"); if (d) d.open = true; }}><Icon name="source" size={14} strokeWidth={2.2} /> {refs.length} sources</a></>}</p>
-        </div>
-        {!text && (artReady(ARTICLE_CLIP[a.slug]) || artReady(a.art)) && (
-          <motion.div className="ar-hero-art" initial={reduced ? false : { opacity: 0, scale: 0.9, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 0.25, type: "spring", stiffness: 110, damping: 16 }}>
-            <ArticleArt name={artReady(ARTICLE_CLIP[a.slug]) ? ARTICLE_CLIP[a.slug] : a.art} eager />
-          </motion.div>
-        )}
-        {!text && <VoxelCameo kind={cameo} from="right" className="ar-hero-cameo"size={84} />}
+    <main id="ar-main" className="ar2-main">
+      <header className="ar2-head">
+        <p className="ar2-kicker"><WorldIcon name={KIND_ICON[a.kind] || "leaf"} size={15} /> {KIND_LABEL[a.kind] || a.kind}</p>
+        <h1 className="ar2-title">{a.title}</h1>
+        <p className="ar2-dek"><W real={words.real.dek} cozy={words.cozy.dek} /></p>
+        <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}</p>
       </header>
 
-      <main id="ar-main">
-        {skim.length > 0 && (
-          <aside className="ar-skim" aria-labelledby="ar-skim-t">
-            <h2 id="ar-skim-t">The 10-second version</h2>
-            <ul>{skim.map((x, i) => <li key={i}><Glossed text={x} k={`skim${i}`} /></li>)}</ul>
-            <a href="#ar-take">Skip to your card ↓</a>
+      {skim.length > 0 && (
+        <section className="ar2-skim" aria-labelledby="ar2-skim-t">
+          <h2 id="ar2-skim-t">The 10-second version</h2>
+          <ul>{skim.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        </section>
+      )}
+
+      <div className="ar2-secs">
+        {a.sections.map((s, i) => {
+          const full = fullSec[i] ?? fullAll;
+          return (
+            <Fold key={`${slug}-${i}-${fullAll ? "f" : "s"}`} id={`part-${i + 1}`} className="ar2-sec"
+              title={{ real: words.real.sections[i].title || `Part ${i + 1}`, cozy: words.cozy.sections[i].title || `Part ${i + 1}` }}
+              preview={{ real: words.real.sections[i].preview, cozy: words.cozy.sections[i].preview }}
+              meta={`${i + 1}/${n}`} defaultOpen={sectionOpen(s) || fullAll}>
+              {i === 0 && (art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig" />}
+              <SectionText steps={s.steps} real={words.real.sections[i].texts} cozy={words.cozy.sections[i].texts} k={`s${i}`}
+                full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} />
+              {game && (game.after ?? 0) === i && <Game game={game} slug={a.slug} />}
+            </Fold>
+          );
+        })}
+      </div>
+
+      <div className="ar2-end">
+        {a.careLine && (
+          <aside className="ar2-care" aria-label="When to call in a pro">
+            <p><b><W real="When to see a professional." cozy="When to call in a pro." /></b> {a.careLine}</p>
           </aside>
         )}
-        {voiced && !asked && !a.sensitive && <AskVoice voice={voice} setVoice={setVoice} dismiss={dismiss} />}
-        {text ? <TextMode a={a} /> : (
-          <div className="ar-secs">
-            {a.sections.map((s, i) => (
-              <Fold key={`${voice}-${i}`} id={`part-${i + 1}`} className="ar-sec ar-secfold" title={s.title || `Part ${i + 1}`}
-                meta={`${i + 1}/${a.sections.length}`} preview={beatsOf(s.steps?.[0] || {})[0] || ""} defaultOpen={sectionOpen(s, i)}>
-                <ReadScrolly steps={s.steps} side={i % 2 ? "right" : "left"} Scene={ArticleScene} sceneProps={{ article: a }} icons={s.steps.map((st) => glyphOf(st.cue))} glossKey={`s${i}`} />
-                {game && (game.after ?? 0) === i && <Game game={game} slug={a.slug} />}
-              </Fold>
-            ))}
-          </div>
+        {cpCount > 0 && (
+          <Fold id="check" icon={<WorldIcon name="check" size={20} />} title={a.checkpoint.title || "Check yourself"}
+            preview={{ real: `${cpCount} questions, with answers and sources.`, cozy: `${cpCount} quick ones. Answers and sources inside.` }}>
+            <Checkpoint cp={a.checkpoint} />
+          </Fold>
         )}
-
-        <div className="ar-end">
-          {!text && Cp && <Cp cp={{ kicker: "Checkpoint", ...a.checkpoint }} id={`ar-cp-${a.slug}`} ui={{}} />}
-          {a.careLine && (
-            <aside className="ar-care" aria-label="When to call in a pro">
-              <span aria-hidden="true">🩺</span>
-              <p><b>When to call in a pro.</b> {a.careLine}</p>
-            </aside>
-          )}
-          <div id="ar-take"><Takeaway a={a} /></div>
-          <AgentsCant folded />
-          <DiyaBlock sensitive={!!a.sensitive} />
-
-          {related.length > 0 && (
-            <section className="ar-related" aria-labelledby="ar-rel-t">
-              <h2 id="ar-rel-t" className="ar-block-title">Read these next</h2>
-              <div className="ar-related-grid">{related.map((r) => <ArticleCard key={r.slug} a={r} />)}</div>
-            </section>
-          )}
-
-          {refs.length > 0 && (
-            <Fold id="sources" icon="source" title={`Sources (${refs.length})`} preview="Every study and guideline this article cites." className="ar-sources">
-              <ol>{refs.map(([id, r]) => <li key={id}><SourcePill src={r} /></li>)}</ol>
-            </Fold>
-          )}
-        </div>
-      </main>
-
-      <footer className="st-foot">
-        <p>Relish explains food; it doesn't diagnose or treat. If something here doesn't fit your body or your medicines, your doctor wins.</p>
-        <p className="st-foot-small">Illustrations made with Google Gemini and Flow from our own briefs; they decorate and claim nothing.</p>
-        <p><Link to="/articles">All articles</Link> · <Link to="/story">The short version</Link> · <Link to="/atlas">The full atlas</Link></p>
-      </footer>
-    </GlossaryScope>,
+        <Fold id="ar-take" icon={<WorldIcon name="list" size={20} />} title="Take it with you" preview={a.takeaway?.title || "Checklist, shopping list and reminders."}>
+          <Takeaway a={a} />
+        </Fold>
+        <AgentsCant />
+        <DiyaBlock sensitive={sensitive} />
+        {related.length > 0 && (
+          <Fold id="next" icon={<WorldIcon name="book" size={20} />} title="Read these next" preview={related.map((r) => r.title).join(" · ")}>
+            <div className="ar2-related">{related.map((r) => <ArticleCard key={r.slug} a={r} />)}</div>
+          </Fold>
+        )}
+        {refs.length > 0 && (
+          <Fold id="sources" icon={<WorldIcon name="source" size={20} />} title={`Sources (${refs.length})`} preview="Every study and guideline this article cites.">
+            <ol className="ar2-sources">{refs.map(([id, r]) => <li key={id}><Src src={r} /></li>)}</ol>
+          </Fold>
+        )}
+        <p className="ar2-fine ar2-disclaim">Relish explains food; it doesn't diagnose or treat. If something here doesn't fit your body or your medicines, your doctor wins. Illustrations were made with Google Gemini from our own briefs; they decorate and claim nothing.</p>
+      </div>
+    </main>,
   );
 }

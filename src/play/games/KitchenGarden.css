@@ -1,0 +1,50 @@
+/* Kitchen Garden. Grounded: a plan view of four raised beds, soil photo-tones, a plain season ruler; Approachable:
+   chunky toy beds, smiley sprouts, a candy season strip. Tokens only. */
+:root, [data-world="real"] {
+  --kg-ground: #8c8a77; --kg-soil: radial-gradient(circle, rgba(0, 0, 0, .14) 0 1px, transparent 1.6px) 0 0 / 7px 8px, linear-gradient(160deg, #6b5a46, #554636);
+  --kg-frame: #a59479; --kg-bed-r: 4px; --kg-sprout: #6e8a4e; --kg-ready: #c9d6b5; --kg-wait: rgba(255, 255, 255, .18);
+  --kg-cool: #6f8a9c; --kg-warm: #b07a50; --kg-now: #ecefe8; --kg-now-ink: #18201b;
+}
+[data-world="cozy"] {
+  --kg-ground: #9fd06a; --kg-soil: radial-gradient(circle, rgba(255, 255, 255, .14) 0 2px, transparent 2.6px) 0 0 / 12px 12px, linear-gradient(160deg, #a8743f, #7a4a26);
+  --kg-frame: #e3a33b; --kg-bed-r: 18px; --kg-sprout: #5fae4a; --kg-ready: #fff3c4; --kg-wait: rgba(255, 255, 255, .3);
+  --kg-cool: #5b9bd5; --kg-warm: #e86a3a; --kg-now: #e9c84d; --kg-now-ink: #3b2a24;
+}
+.pk-g-kitchen-garden .kg-next { min-height: 44px; padding: 8px 16px; font-size: 15px; }
+.pk-g-kitchen-garden .kg-auto { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font: 600 14px var(--pk-ui); cursor: pointer; }
+.pk-g-kitchen-garden .kg-auto input { width: 20px; height: 20px; accent-color: var(--g-lemon); }
+.pk-g-kitchen-garden .kg-year { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 0 12px; padding: 0; }
+.pk-g-kitchen-garden .kg-year li { display: grid; gap: 1px; padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, var(--pk-fg) 7%, transparent);
+  font: 600 12.5px/1.2 var(--pk-ui); color: var(--pk-dim); }
+.pk-g-kitchen-garden .kg-year li small { font-weight: 400; font-size: 11px; }
+.pk-g-kitchen-garden .kg-year li.is-now { background: var(--kg-now); color: var(--kg-now-ink); }
+.pk-g-kitchen-garden .kg-year li.is-past { opacity: .55; }
+.pk-g-kitchen-garden .kg-plot { display: grid; gap: 14px; }
+@media (min-width: 780px) { .pk-g-kitchen-garden .kg-plot { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
+.pk-g-kitchen-garden .kg-beds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; border-radius: var(--pk-r); background: var(--kg-ground); }
+.pk-g-kitchen-garden.is-winter .kg-beds { filter: saturate(.4) brightness(1.08); }
+.pk-g-kitchen-garden .kg-bed { position: relative; display: grid; place-items: center; min-height: 140px; padding: 8px; border: 0; cursor: pointer;
+  border-radius: var(--kg-bed-r); background: var(--kg-soil); box-shadow: inset 0 0 0 5px var(--kg-frame), 0 calc(4px * var(--pk-gloss)) 0 rgba(0, 0, 0, .25);
+  color: #fff; touch-action: manipulation; }
+.pk-g-kitchen-garden .kg-bed:focus-visible { outline: 3px solid var(--g-lemon); outline-offset: 3px; }
+.pk-g-kitchen-garden .kg-bed.is-ready { box-shadow: inset 0 0 0 5px var(--kg-frame), 0 0 0 3px var(--kg-ready); }
+.pk-g-kitchen-garden .kg-bed.is-wait::after { content: ""; position: absolute; inset: 5px; border-radius: inherit; background: var(--kg-wait); pointer-events: none; }
+.pk-g-kitchen-garden .kg-crop { position: relative; z-index: 1; display: grid; justify-items: center; gap: 2px; text-align: center; }
+.pk-g-kitchen-garden .kg-sprout { position: relative; display: grid; place-items: end center; width: 40px; height: 34px; }
+.pk-g-kitchen-garden .kg-sprout::before, .pk-g-kitchen-garden .kg-sprout::after { content: ""; position: absolute; bottom: 8px; width: 16px; height: 10px; border-radius: 0 100% 0 100%; background: var(--kg-sprout); }
+.pk-g-kitchen-garden .kg-sprout::before { right: 50%; transform: scaleX(-1); }
+.pk-g-kitchen-garden .kg-sprout::after { left: 50%; }
+.pk-g-kitchen-garden .is-g0 .kg-sprout { transform: scale(.6); }
+.pk-g-kitchen-garden .kg-sprout-face { position: relative; z-index: 1; font: 700 12px var(--pk-ui); color: #2e4a1c; }
+.pk-g-kitchen-garden .kg-crop-name { font: 700 14px var(--pk-display); text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.pk-g-kitchen-garden .kg-crop-state { font: 600 11.5px var(--pk-ui); padding: 1px 8px; border-radius: 999px; background: rgba(0, 0, 0, .4); }
+.pk-g-kitchen-garden .kg-empty { font: 600 13px var(--pk-ui); opacity: .8; }
+.pk-g-kitchen-garden .kg-side { display: grid; gap: 10px; }
+.pk-g-kitchen-garden .kg-side > .pk-btn { justify-self: start; }
+.pk-g-kitchen-garden .kg-seeds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pk-g-kitchen-garden .kg-seed { --tile: #ece9e0; display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 6px; justify-items: start;
+  padding: 4px 8px; font-size: 13px; text-align: left; }
+.pk-g-kitchen-garden .kg-seed .pk-sprite { grid-row: 1 / 3; align-self: center; }
+.pk-g-kitchen-garden .kg-seed small { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.pk-g-kitchen-garden .kg-seed.is-cool small { color: var(--kg-cool); }
+.pk-g-kitchen-garden .kg-seed.is-warm small { color: var(--kg-warm); }

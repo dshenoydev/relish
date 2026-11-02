@@ -1,16 +1,32 @@
 /* Activity Finder (src/you/ActivityFinder.jsx). The arcade's night-market look (src/play/play.css): ink ground,
    string-light glows, glossy cards. Everything is scoped under .af and carries its own tokens, so it renders the
-   same wherever the host page puts it. Each kind has a hue in --h. */
-.af {
+   same wherever the host page puts it. Each kind has a hue in --h.
+   v2, two worlds (docs/v2-plan.md): like the arcade stage, the finder is a dark "screen" in both worlds; the tokens
+   below re-skin it per world (Grounded: flat, muted, editorial type; Approachable: the original warm glow). */
+:root, [data-world="real"] {
+  --af-bg: #18201b; --af-bg-2: #212a24; --af-bg-3: #2a342d; --af-fg: #ecefe8; --af-dim: rgba(236, 239, 232, 0.72);
+  --af-line: rgba(236, 239, 232, 0.16); --af-mango: #c4a26a; --af-lemon: #d6c48a; --af-ink: #16211b;
+  --af-sans: var(--rl-sans, "Manrope", system-ui, sans-serif); --af-read: var(--rl-sans, "Manrope", system-ui, sans-serif);
+  --af-display: var(--rl-serif, Georgia, serif); --af-mono: ui-monospace, Consolas, monospace;
+  --af-radius: var(--rl-radius, 12px);
+  --af-glow: var(--af-bg);
+  --af-shadow: none;
+}
+[data-world="cozy"] {
   --af-bg: #16140f; --af-bg-2: #221e16; --af-bg-3: #2c271d; --af-fg: #fbf7ee; --af-dim: rgba(251, 247, 238, 0.72);
   --af-line: rgba(251, 247, 238, 0.16); --af-mango: #e3a33b; --af-lemon: #e9c84d; --af-ink: #1a1a17;
-  --af-sans: var(--sans, "Manrope", system-ui, sans-serif); --af-read: var(--read, Georgia, serif);
-  --af-display: var(--display, var(--af-sans)); --af-mono: var(--mono, ui-monospace, monospace);
-  position: relative; color: var(--af-fg); font-family: var(--af-sans); border-radius: 28px;
+  --af-sans: var(--rl-sans, "Nunito", system-ui, sans-serif); --af-read: var(--rl-sans, "Nunito", system-ui, sans-serif);
+  --af-display: var(--rl-serif, "Fredoka", sans-serif); --af-mono: var(--rl-serif, ui-monospace, monospace);
+  --af-radius: 28px;
+  --af-glow: radial-gradient(900px 420px at 10% -10%, rgba(227, 163, 59, 0.2), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, rgba(201, 69, 46, 0.16), transparent 60%), #16140f;
+  --af-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.af {
+  position: relative; color: var(--af-fg); font-family: var(--af-sans); border-radius: var(--af-radius);
   padding: clamp(18px, 4vw, 40px) clamp(16px, 4vw, 40px);
-  background: radial-gradient(900px 420px at 10% -10%, rgba(227, 163, 59, 0.2), transparent 60%),
-    radial-gradient(700px 400px at 100% 0%, rgba(201, 69, 46, 0.16), transparent 60%), var(--af-bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.35);
+  background: var(--af-glow);
+  box-shadow: var(--af-shadow);
 }
 .af :where(h2, h3, h4, p, ul, ol, figure, fieldset) { margin: 0; }
 .af :where(button, input, select) { font: inherit; color: inherit; }

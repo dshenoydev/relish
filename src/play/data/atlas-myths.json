@@ -1,0 +1,1824 @@
+{
+ "_from": "src/atlas/data/myths.json",
+ "categories": [
+  {
+   "id": "ancient",
+   "label": "Old and folk wisdom"
+  },
+  {
+   "id": "household",
+   "label": "Kitchen and household"
+  },
+  {
+   "id": "diet-culture",
+   "label": "Twentieth-century diet culture"
+  },
+  {
+   "id": "wellness-feed",
+   "label": "From the wellness feed"
+  },
+  {
+   "id": "supplement-adjacent",
+   "label": "Pills and powders thinking"
+  },
+  {
+   "id": "south-asian",
+   "label": "South Asian kitchens"
+  },
+  {
+   "id": "kids",
+   "label": "Children"
+  },
+  {
+   "id": "body",
+   "label": "Your body and metabolism"
+  }
+ ],
+ "myths": [
+  {
+   "id": "spinach-iron-decimal",
+   "claim": "Spinach is fabulously rich in iron, and a misplaced decimal point made everyone believe it.",
+   "category": "ancient",
+   "origin": "The decimal-point story traces to a 1981 BMJ article. A 2010 search of the original sources found no decimal error, and showed Popeye's creator chose spinach for its vitamin A.",
+   "era": "1930s comic strips, retold since 1981",
+   "verdict": "partly-true",
+   "truth": "Both halves wobble. A cup of cooked spinach carries about 6 mg of iron, a respectable amount. But it is non-heme iron, absorbed less well than iron from meat, and the famous decimal-point tale is itself a myth about a myth.",
+   "kernel": "Spinach does contain iron. Eat it with lemon, amla or tomato: vitamin C strongly improves non-heme iron absorption.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "sutton-2010",
+    "rekdal-2014",
+    "lpi-iron"
+   ]
+  },
+  {
+   "id": "carrots-night-vision",
+   "claim": "Eating carrots lets you see in the dark.",
+   "category": "ancient",
+   "origin": "A Smithsonian history, drawing on UK wartime archives, reports that Britain credited carrots for its pilots' night victories, a story that helped keep airborne radar secret.",
+   "era": "Britain, 1940s",
+   "verdict": "partly-true",
+   "truth": "Carrots supply beta-carotene, which the body turns into vitamin A. Night blindness is the earliest sign of vitamin A deficiency, so carrots restore night vision in people who lack it. They do not give well-fed people better-than-normal sight in the dark.",
+   "kernel": "Vitamin A deficiency still causes night blindness in millions of children and pregnant women worldwide.",
+   "harm": "none",
+   "evidence": "strong",
+   "refs": [
+    "smithsonian-carrots",
+    "lpi-vita"
+   ]
+  },
+  {
+   "id": "apple-a-day",
+   "claim": "An apple a day keeps the doctor away.",
+   "category": "ancient",
+   "era": "Folk proverb",
+   "verdict": "mostly-false",
+   "truth": "A US study of 8,399 adults found daily apple eaters were no less likely to visit a doctor once education, smoking and health were taken into account. They were marginally more likely to avoid prescription medicines.",
+   "kernel": "Apple eaters in the study were better educated and smoked less, which may explain much of the gap.",
+   "harm": "none",
+   "evidence": "weak",
+   "refs": [
+    "davis-2015"
+   ]
+  },
+  {
+   "id": "chicken-soup-cold",
+   "claim": "Chicken soup cures a cold.",
+   "category": "ancient",
+   "era": "Folk remedy across many cultures",
+   "verdict": "mostly-false",
+   "truth": "It does not cure a cold. In a lab dish, a home-made chicken soup slowed the movement of white blood cells involved in inflammation, a hint that it might ease symptoms. This study did not test the soup as a treatment in people.",
+   "kernel": "In the lab, the vegetables and the chicken each showed the effect on their own, so there may be something to it.",
+   "harm": "none",
+   "evidence": "weak",
+   "refs": [
+    "rennard-2000"
+   ]
+  },
+  {
+   "id": "food-combining",
+   "claim": "Never eat protein and starch together; the combination rots in your stomach and makes you gain weight.",
+   "category": "ancient",
+   "era": "Early 1900s diet books; also in some Ayurvedic teaching",
+   "verdict": "busted",
+   "truth": "In a six-week hospital trial, 54 people ate the same calories either as a 'food combining' diet or as ordinary balanced meals. Weight loss, fat loss and blood markers came out the same.",
+   "kernel": "Some people genuinely feel better eating certain foods apart. That is worth noticing for yourself.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "golay-2000",
+    "riordan-food-combining"
+   ]
+  },
+  {
+   "id": "chew-32-times",
+   "claim": "Chew every mouthful until it turns to liquid, and you will eat less and stay healthy.",
+   "category": "ancient",
+   "origin": "Horace Fletcher, 'The Great Masticator', preached prolonged chewing from 1895 to 1919.",
+   "era": "Early 1900s",
+   "verdict": "partly-true",
+   "truth": "A meta-analysis of chewing studies found that chewing longer modestly lowers self-reported hunger and, in some studies, how much people eat. Liquefying every bite is not needed, and the effect on long-term health is untested.",
+   "kernel": "Slowing down and chewing well can help you notice fullness.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "christen-1997",
+    "miquel-kergoat-2015"
+   ]
+  },
+  {
+   "id": "water-with-meals",
+   "claim": "Drinking water with meals dilutes your digestive juices and ruins digestion.",
+   "category": "ancient",
+   "era": "Folk and Ayurvedic teaching",
+   "verdict": "mostly-false",
+   "truth": "We found no trial showing that water with food harms digestion. In one small study, ice-cold water before a meal slowed stomach contractions and people ate less; body-temperature and hot water did not.",
+   "kernel": "If a big glass of water at meals leaves you uncomfortably full, sipping is fine. Listen to your own stomach.",
+   "harm": "none",
+   "evidence": "weak",
+   "refs": [
+    "fujihira-2020"
+   ]
+  },
+  {
+   "id": "msg-headache",
+   "claim": "MSG in Chinese food gives you headaches and palpitations.",
+   "category": "household",
+   "origin": "A 1968 letter to the New England Journal of Medicine coined 'Chinese-restaurant syndrome'.",
+   "era": "1968 onward",
+   "verdict": "mostly-false",
+   "truth": "In blinded studies where MSG was eaten with food, headaches were almost never more common than with placebo. Studies that found effects used strong MSG solutions on an empty stomach, which people could taste. The FDA considers MSG safe; food protein already supplies far more glutamate than added MSG does.",
+   "kernel": "A few people may get brief, mild symptoms after 3 g or more of MSG without food, far above a normal serving.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "obayashi-2016",
+    "fda-msg",
+    "kwok-1968"
+   ]
+  },
+  {
+   "id": "eight-glasses",
+   "claim": "Everyone must drink eight glasses of water a day.",
+   "category": "household",
+   "era": "Late 20th century",
+   "verdict": "mostly-false",
+   "truth": "A 2002 review found no scientific basis for the '8 x 8' rule in healthy adults in temperate climates; food and other drinks, including tea and coffee, count. A 2022 study of 5,604 people in 23 countries showed water needs vary widely with body size, activity, heat, humidity and pregnancy.",
+   "kernel": "Heat, hard work, exercise and some illnesses really do call for more fluid.",
+   "harm": "none",
+   "who": "People with kidney stones or those told by a doctor to drink more or less.",
+   "evidence": "strong",
+   "refs": [
+    "valtin-2002",
+    "yamada-2022"
+   ]
+  },
+  {
+   "id": "coffee-dehydrates",
+   "claim": "Tea and coffee dehydrate you, so they do not count as fluid.",
+   "category": "household",
+   "era": "Common advice since the 20th century",
+   "verdict": "busted",
+   "truth": "In a controlled trial, 50 habitual coffee drinkers had four cups a day or the same volume of water for three days. Every hydration measure, including total body water, came out the same.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "killer-2014",
+    "valtin-2002"
+   ]
+  },
+  {
+   "id": "microwave-kills-nutrients",
+   "claim": "Microwaving destroys the nutrients in food.",
+   "category": "household",
+   "era": "1970s onward",
+   "verdict": "mostly-false",
+   "truth": "All cooking, microwaving included, destroys some vitamin C. Microwaving is usually quick and uses little water, so it tends to keep more nutrients than boiling. In Brassica vegetables such as broccoli, microwaving kept colour and glucosinolates well.",
+   "kernel": "Boiling vegetables in lots of water does leach vitamins into the water.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "harvard-microwave",
+    "pellegrini-2010"
+   ]
+  },
+  {
+   "id": "frozen-worse-than-fresh",
+   "claim": "Frozen vegetables are nutritionally inferior to fresh.",
+   "category": "household",
+   "era": "Modern supermarket era",
+   "verdict": "mostly-false",
+   "truth": "A University of California comparison of eight fruits and vegetables found frozen produce had vitamin levels comparable to, and sometimes higher than, fresh produce stored in the fridge. Beta-carotene dropped in a few frozen items.",
+   "kernel": "Beta-carotene fell in some frozen vegetables, so fresh has an edge for a few nutrients.",
+   "harm": "displaces-food",
+   "evidence": "moderate",
+   "refs": [
+    "bouzari-2015"
+   ]
+  },
+  {
+   "id": "raw-always-better",
+   "claim": "Raw vegetables are always more nutritious than cooked ones.",
+   "category": "household",
+   "era": "Raw-food movement, late 20th century",
+   "verdict": "partly-true",
+   "truth": "It depends on the nutrient. Heating tomatoes lost some vitamin C but more than doubled the available lycopene within 15 minutes, and raised total antioxidant activity.",
+   "kernel": "Vitamin C is heat-sensitive, so some raw fruit and salad each day is sensible.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "dewanto-2002",
+    "pellegrini-2010"
+   ]
+  },
+  {
+   "id": "eggs-cholesterol",
+   "claim": "Eggs raise your cholesterol and cause heart attacks.",
+   "category": "household",
+   "era": "1960s to 2010s",
+   "verdict": "partly-true",
+   "truth": "Pooled data from 1.7 million people found up to one egg a day was not linked to heart disease, and was linked to slightly lower risk in Asian cohorts. The American Heart Association notes dietary cholesterol can raise LDL somewhat, so the overall eating pattern matters more than any single food.",
+   "kernel": "Eating a lot of dietary cholesterol, beyond typical intakes, can raise LDL cholesterol.",
+   "harm": "none",
+   "who": "People with high LDL cholesterol may want to discuss egg intake with their doctor.",
+   "evidence": "moderate",
+   "refs": [
+    "drouin-chartier-2020",
+    "carson-2020"
+   ]
+  },
+  {
+   "id": "milk-mucus",
+   "claim": "Milk makes more mucus, so avoid it when you have a cold.",
+   "category": "household",
+   "era": "Folk belief, many cultures",
+   "verdict": "mostly-false",
+   "truth": "Researchers infected 60 volunteers with a cold virus and weighed their tissues. Milk intake did not change nasal secretions or congestion. People who believed milk makes mucus reported more symptoms, but did not produce more.",
+   "harm": "displaces-food",
+   "evidence": "moderate",
+   "refs": [
+    "pinnock-1990"
+   ]
+  },
+  {
+   "id": "milk-prevents-fractures",
+   "claim": "Drinking lots of milk prevents broken bones in old age.",
+   "category": "household",
+   "era": "20th-century dairy campaigns",
+   "verdict": "mostly-false",
+   "truth": "A meta-analysis of cohort studies covering about 195,000 women found no link between milk intake and hip fracture, and too little data in men to be sure.",
+   "kernel": "Milk is a convenient source of calcium and protein, useful if your diet is otherwise low in both.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "bischoff-ferrari-2011"
+   ]
+  },
+  {
+   "id": "fat-makes-you-fat",
+   "claim": "Eating fat makes you fat; low-fat is the way to lose weight.",
+   "category": "diet-culture",
+   "era": "1980s to 1990s low-fat era",
+   "verdict": "mostly-false",
+   "truth": "A meta-analysis of 53 trials with 68,128 people found low-fat diets did no better for long-term weight loss than other diets of similar intensity. In a 12-month trial of 609 adults, healthy low-fat and healthy low-carbohydrate diets gave similar results.",
+   "kernel": "Fat is energy-dense, so large amounts of fried or processed food add up quickly.",
+   "harm": "displaces-food",
+   "evidence": "strong",
+   "refs": [
+    "tobias-2015",
+    "gardner-2018",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "carbs-make-you-fat",
+   "claim": "Carbohydrates are fattening; cut carbs or go keto to lose weight.",
+   "category": "diet-culture",
+   "era": "1970s, revived in the 2000s and 2010s",
+   "verdict": "mostly-false",
+   "truth": "The year-long DIETFITS trial found no meaningful difference between healthy low-carb and healthy low-fat diets. In a tightly controlled NIH ward study, people ate less on a plant-based, high-carbohydrate diet than on a ketogenic one, contrary to what the carbohydrate-insulin idea predicts.",
+   "kernel": "Some people find low-carb eating easier to stick with. Choosing what you can sustain is the real lever.",
+   "harm": "displaces-food",
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support.",
+   "evidence": "strong",
+   "refs": [
+    "gardner-2018",
+    "hall-2021",
+    "anad-helpline"
+   ]
+  },
+  {
+   "id": "breakfast-most-important",
+   "claim": "Breakfast is the most important meal; skipping it makes you gain weight.",
+   "category": "diet-culture",
+   "era": "20th century",
+   "verdict": "partly-true",
+   "truth": "In a meta-analysis of randomised trials in adults, people told to eat breakfast did not weigh less; they ate slightly more across the day. For children, breakfast improves attention and memory on the same morning, especially in undernourished children.",
+   "kernel": "If breakfast keeps you steady until lunch, it is a good habit for you. If you are not hungry, that is fine too.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "sievert-2019",
+    "adolphus-2016",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "small-frequent-meals",
+   "claim": "Six small meals a day stoke your metabolism.",
+   "category": "diet-culture",
+   "era": "1990s to 2000s",
+   "verdict": "busted",
+   "truth": "In an eight-week trial of 16 adults eating equal food, three meals and six meals gave the same weight loss, appetite and gut hormones. A meta-analysis found an apparent benefit of frequent meals rested on a single study.",
+   "kernel": "Meal rhythm is a matter of what suits you; the trials show no metabolic penalty either way.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "cameron-2010",
+    "schoenfeld-2015",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "no-carbs-after-6",
+   "claim": "Carbs eaten after 6 pm turn straight to fat.",
+   "category": "diet-culture",
+   "era": "1990s onward",
+   "verdict": "mostly-false",
+   "truth": "The clock does not change what a carbohydrate is. When 30 adults ate the same food loaded into breakfast or dinner for four weeks, weight loss and energy use were the same; the big-breakfast pattern made people less hungry.",
+   "kernel": "Meal timing is not irrelevant: eating later in the day nudges hunger up a little, as the next myth shows.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "ruddick-collins-2022",
+    "vujovic-2022",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "eating-late-fattening",
+   "claim": "Eating late at night makes you gain weight.",
+   "category": "diet-culture",
+   "era": "Long-standing advice",
+   "verdict": "partly-true",
+   "truth": "In a tightly controlled crossover trial, the same meals eaten later in the day increased hunger and lowered waking energy use. Among 420 people in a Spanish weight-loss programme, those who ate their main meal after 3 pm lost less weight, despite similar intake.",
+   "kernel": "Your body handles food a little differently late in its daily clock. The effects are modest.",
+   "harm": "none",
+   "who": "Night-shift workers cannot always choose; eat what keeps you well. If food rules feel rigid or frightening, the ANAD helpline can help.",
+   "evidence": "moderate",
+   "refs": [
+    "vujovic-2022",
+    "garaulet-2013",
+    "anad-helpline"
+   ]
+  },
+  {
+   "id": "negative-calorie-celery",
+   "claim": "Celery has negative calories: you burn more chewing it than it contains.",
+   "category": "diet-culture",
+   "era": "Late 20th-century diet lists",
+   "verdict": "busted",
+   "truth": "Researchers fed celery to bearded dragons and measured every calorie lost to digestion and waste. The lizards still kept about a quarter of the energy. Humans have not been tested this way, and the study found no support for negative-calorie foods.",
+   "kernel": "Watery, fibre-rich vegetables are filling for very little energy.",
+   "harm": "none",
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support.",
+   "evidence": "weak",
+   "refs": [
+    "buddemeyer-2019",
+    "anad-helpline"
+   ]
+  },
+  {
+   "id": "gluten-free-healthier",
+   "claim": "Going gluten-free is healthier for everyone.",
+   "category": "diet-culture",
+   "era": "2010s",
+   "verdict": "mostly-false",
+   "truth": "In over 100,000 US adults without coeliac disease followed for 26 years, gluten intake was not linked to heart disease. Avoiding gluten can mean eating fewer whole grains, which were linked to lower risk.",
+   "kernel": "For people with coeliac disease, strict gluten avoidance is essential.",
+   "harm": "displaces-food",
+   "who": "People with coeliac disease, or those with symptoms, who should be tested before cutting gluten.",
+   "evidence": "moderate",
+   "refs": [
+    "lebwohl-2017"
+   ]
+  },
+  {
+   "id": "nuts-fattening",
+   "claim": "Nuts are fattening, so avoid them if you are watching your weight.",
+   "category": "diet-culture",
+   "era": "Low-fat era",
+   "verdict": "busted",
+   "truth": "A meta-analysis of 55 trials found adding nuts to the diet did not change body weight, BMI or waist size, whether or not people were told to swap them for other foods.",
+   "kernel": "Nuts are energy-dense; a handful satisfies, a whole bag is a lot.",
+   "harm": "displaces-food",
+   "evidence": "strong",
+   "refs": [
+    "guarneiri-2021",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "diet-soda-weight",
+   "claim": "Switching to diet soda and sweeteners helps you lose weight.",
+   "category": "diet-culture",
+   "era": "1980s onward",
+   "verdict": "mostly-false",
+   "truth": "WHO's 2023 guideline advises against non-sugar sweeteners for weight control: its review found no long-term benefit for body fat in adults or children, and possible links to type 2 diabetes and heart disease with long-term use. The recommendation is conditional.",
+   "kernel": "Swapping one sugary drink for water, or fruit, genuinely reduces free sugars.",
+   "harm": "none",
+   "who": "People with diabetes should follow their clinician's advice. If food rules feel rigid or frightening, the ANAD helpline can help.",
+   "evidence": "moderate",
+   "refs": [
+    "who-nss-2023",
+    "anad-helpline"
+   ]
+  },
+  {
+   "id": "lemon-water-morning",
+   "claim": "Warm lemon water first thing alkalises your body and kick-starts your metabolism.",
+   "category": "wellness-feed",
+   "era": "2010s wellness trend",
+   "verdict": "mostly-false",
+   "truth": "No study shows lemon water alkalises the body or speeds metabolism. Lemon juice taken with bread did lower the blood sugar rise in one small trial. Acidic foods are a risk factor for tooth erosion, so frequent sipping has a cost.",
+   "kernel": "It is a pleasant way to drink water, and lemon with a starchy meal may soften the sugar rise.",
+   "harm": "none",
+   "who": "People with enamel erosion or reflux; rinse with plain water afterwards.",
+   "evidence": "weak",
+   "refs": [
+    "freitas-2022",
+    "marschner-2024",
+    "fenton-2016"
+   ]
+  },
+  {
+   "id": "seed-oils-toxic",
+   "claim": "Seed oils like sunflower and soybean oil are toxic and cause heart disease.",
+   "category": "wellness-feed",
+   "era": "Social media, 2020s",
+   "verdict": "mostly-false",
+   "truth": "Pooled cohorts of 310,602 people linked higher linoleic acid, the main fat in seed oils, with 15 percent lower heart disease risk. Blood-level studies in 68,659 people agreed. The American Heart Association found replacing saturated fat with these oils lowered heart disease in trials.",
+   "kernel": "Oil reheated again and again for frying does form harmful compounds. ICMR-NIN advises against re-frying in used oil.",
+   "harm": "displaces-food",
+   "evidence": "strong",
+   "refs": [
+    "farvid-2014",
+    "marklund-2019",
+    "sacks-2017",
+    "icmr-dgi-2024"
+   ]
+  },
+  {
+   "id": "bulletproof-coffee",
+   "claim": "Butter coffee for breakfast fuels your brain and burns fat.",
+   "category": "wellness-feed",
+   "era": "2010s",
+   "verdict": "unsettled",
+   "truth": "We found no trials of butter coffee for brain function or fat loss. It replaces a meal with a large dose of saturated fat and little protein or fibre, and saturated fat raises LDL cholesterol.",
+   "kernel": "Fat does slow digestion, so some people feel full for longer.",
+   "harm": "displaces-food",
+   "evidence": "none",
+   "refs": [
+    "sacks-2017"
+   ]
+  },
+  {
+   "id": "oatzempic",
+   "claim": "Blended oats, water and lime, 'oatzempic', work like Ozempic.",
+   "category": "wellness-feed",
+   "era": "TikTok and Instagram, 2025",
+   "verdict": "busted",
+   "truth": "No study has tested the drink. In one trial, 4 g of oat beta-glucan at breakfast made people feel fuller but did not reduce how much they ate next or raise GLP-1, the hormone Ozempic mimics. At 3 g a day or more, beta-glucan lowers LDL cholesterol modestly.",
+   "kernel": "A bowl of oats is a filling breakfast. You do not have to blend it or skip meals.",
+   "harm": "displaces-food",
+   "evidence": "moderate",
+   "refs": [
+    "ball-2026",
+    "zaremba-2018",
+    "whitehead-2014",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "aspartame-cancer",
+   "claim": "Aspartame causes cancer.",
+   "category": "wellness-feed",
+   "era": "1980s, revived in 2023",
+   "verdict": "unsettled",
+   "truth": "In 2023 the WHO's cancer agency classed aspartame as 'possibly carcinogenic', based on limited evidence. At the same time WHO and FAO experts kept the safe intake at 40 mg per kg of body weight a day, roughly 9 to 14 cans of diet soda for a 70 kg adult.",
+   "kernel": "The science is unsettled, and plain water is a fine default.",
+   "harm": "none",
+   "who": "People with phenylketonuria must avoid aspartame.",
+   "evidence": "weak",
+   "refs": [
+    "who-aspartame-2023"
+   ]
+  },
+  {
+   "id": "coconut-oil-heart",
+   "claim": "Coconut oil is a heart-healthy oil.",
+   "category": "south-asian",
+   "era": "2010s trend; traditional in Kerala and coastal cooking",
+   "verdict": "mostly-false",
+   "truth": "A meta-analysis of 16 trials found coconut oil raised LDL cholesterol by about 10 mg/dL compared with non-tropical vegetable oils. It also raised HDL, and did not change weight or blood sugar.",
+   "harm": "none",
+   "who": "People with high LDL cholesterol.",
+   "evidence": "strong",
+   "refs": [
+    "neelakantan-2020"
+   ]
+  },
+  {
+   "id": "ghee-poison",
+   "claim": "Ghee is poison for the heart; avoid it completely.",
+   "category": "south-asian",
+   "era": "Late 20th century",
+   "verdict": "mostly-false",
+   "truth": "Ghee is mostly saturated fat, and ICMR-NIN advises limiting ghee and butter, not banning them. Its menus include small amounts of oil or ghee. The problem is quantity and what ghee replaces.",
+   "kernel": "Heavy daily ghee does raise saturated fat intake, which raises LDL cholesterol.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "icmr-dgi-2024",
+    "hooper-2020"
+   ]
+  },
+  {
+   "id": "haldi-doodh-cold",
+   "claim": "Haldi doodh at night cures a cold.",
+   "category": "south-asian",
+   "era": "Household remedy",
+   "verdict": "unsettled",
+   "truth": "No trial has tested turmeric milk for colds, and the curcumin in a spoon of turmeric is poorly absorbed, so a cure is unlikely.",
+   "kernel": "Many families find a warm drink before bed soothing when someone is unwell, and that comfort is real.",
+   "harm": "none",
+   "evidence": "none",
+   "refs": [
+    "nccih-turmeric",
+    "nelson-2017"
+   ]
+  },
+  {
+   "id": "jeera-water-fat",
+   "claim": "Jeera water on an empty stomach melts belly fat.",
+   "category": "south-asian",
+   "era": "Social media, 2020s",
+   "verdict": "unsettled",
+   "truth": "Jeera water itself has not been studied. One Iranian trial gave 88 women 3 g of cumin powder in yogurt daily alongside weight-loss counselling, and they lost more weight than with yogurt alone. That is far from a glass of cumin water, and no drink targets belly fat.",
+   "kernel": "Cumin adds flavour to low-oil cooking.",
+   "harm": "none",
+   "evidence": "weak",
+   "refs": [
+    "zare-2014",
+    "vispute-2011",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "rice-fattening",
+   "claim": "Rice is fattening; give it up to be healthy.",
+   "category": "south-asian",
+   "era": "Low-carb era, late 20th century",
+   "verdict": "partly-true",
+   "truth": "The evidence we found is about diabetes, not weight. In Chinese and Japanese cohorts eating three to four servings a day, the highest white rice intake was linked to about 55 percent higher type 2 diabetes risk than the lowest. Quantity and type matter.",
+   "kernel": "Pairing rice with dal, vegetables and curd, or swapping some for whole grains, changes the picture.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "hu-2012",
+    "icmr-dgi-2024",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "vegetarian-protein",
+   "claim": "Vegetarians cannot get enough complete protein without meat or supplements.",
+   "category": "south-asian",
+   "era": "1970s onward",
+   "verdict": "busted",
+   "truth": "The Academy of Nutrition and Dietetics says well-planned vegetarian diets are adequate at every life stage. Legumes, nuts and seeds supply full protein adequacy, and amino-acid worries have been overstated. ICMR-NIN notes cereals with pulses cover all essential amino acids.",
+   "kernel": "Pulses and grains complement each other, as in dal-rice or rajma-roti. Vegans need a reliable vitamin B12 source.",
+   "harm": "none",
+   "evidence": "strong",
+   "refs": [
+    "melina-2016",
+    "mariotti-2019",
+    "icmr-dgi-2024"
+   ]
+  },
+  {
+   "id": "spicy-food-ulcers",
+   "claim": "Spicy food and chillies cause stomach ulcers.",
+   "category": "south-asian",
+   "era": "Widespread belief",
+   "verdict": "busted",
+   "truth": "Most ulcers are caused by Helicobacter pylori infection or regular use of painkillers such as ibuprofen. NIH says diet does not play an important role in causing or treating ulcers. Capsaicin may even protect the stomach lining.",
+   "kernel": "Spicy food can worsen heartburn or discomfort in some people.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "niddk-ulcer-diet",
+    "satyanarayana-2006"
+   ]
+  },
+  {
+   "id": "diabetes-no-fruit",
+   "claim": "People with diabetes must stop eating fruit, especially mangoes and bananas.",
+   "category": "south-asian",
+   "era": "Common advice",
+   "verdict": "mostly-false",
+   "truth": "In three large US cohorts of 187,382 adults, whole fruit was linked to slightly lower diabetes risk, most clearly for blueberries, grapes and apples, and bananas too, while fruit juice was linked to higher risk. Whole fruit and juice behave differently.",
+   "kernel": "Juice and very large portions of sweet fruit raise blood sugar quickly.",
+   "harm": "displaces-food",
+   "who": "People with diabetes should agree portions with their care team.",
+   "evidence": "moderate",
+   "refs": [
+    "muraki-2013"
+   ]
+  },
+  {
+   "id": "milk-fish-vitiligo",
+   "claim": "Eating fish with milk causes white patches on the skin.",
+   "category": "south-asian",
+   "era": "Classical viruddha ahara teaching",
+   "verdict": "mostly-false",
+   "truth": "Classical viruddha ahara teaching lists milk with fish as an incompatible pairing, but we found no study testing whether it causes skin changes. Vitiligo is an autoimmune condition in which the immune system attacks pigment cells; family history and genes play a part.",
+   "harm": "none",
+   "evidence": "weak",
+   "refs": [
+    "niams-vitiligo",
+    "sabnis-2012"
+   ]
+  },
+  {
+   "id": "copper-pot-water",
+   "claim": "Water stored overnight in a copper pot is healthier.",
+   "category": "south-asian",
+   "era": "Traditional practice",
+   "verdict": "partly-true",
+   "truth": "In a lab study, E. coli, Salmonella Typhi and cholera bacteria added to water became undetectable after a night in copper pots, and copper leached stayed within WHO limits. The study did not test any health benefit for water that is already safe.",
+   "kernel": "Where water safety is uncertain, copper storage has a real antibacterial effect.",
+   "harm": "none",
+   "evidence": "weak",
+   "refs": [
+    "sudha-2009"
+   ]
+  },
+  {
+   "id": "soaked-almonds",
+   "claim": "Soaked or 'activated' almonds are more nutritious and easier to digest.",
+   "category": "south-asian",
+   "era": "Household habit; 'activated nuts' trend 2010s",
+   "verdict": "mostly-false",
+   "truth": "In a randomised trial of 76 people, soaking almonds did not lower phytate, did not improve digestive comfort, and soaked whole almonds caused slightly more flatulence.",
+   "kernel": "If you like the softer texture, soaking whole almonds does no harm.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "taylor-2018"
+   ]
+  },
+  {
+   "id": "shatapawali",
+   "claim": "Walk a hundred steps after a meal.",
+   "category": "south-asian",
+   "era": "Traditional Indian custom",
+   "verdict": "mostly-true",
+   "truth": "In people with type 2 diabetes, a 10-minute walk after each meal lowered after-meal blood sugar more than one daily walk, especially after dinner. A meta-analysis found light walking breaks lower glucose after meals.",
+   "kernel": "A short stroll after eating is one of the best-supported food customs we know.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "reynolds-2016",
+    "buffey-2022",
+    "wiki-shatapawali"
+   ]
+  },
+  {
+   "id": "dates-labour",
+   "claim": "Eating dates late in pregnancy makes labour easier.",
+   "category": "south-asian",
+   "era": "Middle Eastern and South Asian tradition",
+   "verdict": "partly-true",
+   "truth": "Meta-analyses of small trials found dates in late pregnancy linked to shorter labour and less need for induction. The studies were at high risk of bias, and safety was rarely recorded.",
+   "kernel": "Dates are a good food in pregnancy in normal amounts.",
+   "harm": "none",
+   "who": "Women with gestational diabetes should check with their care team.",
+   "evidence": "weak",
+   "refs": [
+    "salajegheh-2024",
+    "sagi-dain-2021"
+   ]
+  },
+  {
+   "id": "metabolism-crashes-30",
+   "claim": "Your metabolism crashes after 30, which is why people gain weight in middle age.",
+   "category": "body",
+   "era": "Common belief",
+   "verdict": "busted",
+   "truth": "Doubly labelled water measurements in people aged 8 days to 95 years showed energy use, adjusted for body size, stays stable from about 20 to 60, even in pregnancy, and declines only after 60.",
+   "kernel": "Energy use tracks lean body mass, so losing muscle does lower it.",
+   "harm": "none",
+   "evidence": "strong",
+   "refs": [
+    "pontzer-2021",
+    "anad-helpline"
+   ],
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support."
+  },
+  {
+   "id": "starvation-mode",
+   "claim": "Eat too little and your body goes into starvation mode and stops losing weight.",
+   "category": "body",
+   "era": "1990s onward",
+   "verdict": "partly-true",
+   "truth": "Metabolism does slow beyond what weight loss alone predicts. Six years after a televised weight-loss contest, 14 participants burned about 500 kcal a day less than expected. It slows loss but does not stop it altogether.",
+   "kernel": "Very rapid, extreme dieting provokes the strongest slowing. Gentle, sustainable change is kinder.",
+   "harm": "none",
+   "who": "If food rules feel rigid or frightening, the ANAD helpline offers free support.",
+   "evidence": "moderate",
+   "refs": [
+    "fothergill-2016",
+    "anad-helpline"
+   ]
+  },
+  {
+   "id": "spot-reduction",
+   "claim": "Crunches and ab exercises burn belly fat.",
+   "category": "body",
+   "era": "Fitness culture",
+   "verdict": "busted",
+   "truth": "In a six-week trial, adults doing abdominal exercises gained muscular endurance but lost no belly fat compared with controls. Exercising a muscle does not burn the fat that sits over it.",
+   "kernel": "Strong core muscles are useful for posture and daily movement.",
+   "harm": "none",
+   "who": "If thoughts about body shape feel consuming, the ANAD helpline offers free support.",
+   "evidence": "weak",
+   "refs": [
+    "vispute-2011",
+    "anad-helpline"
+   ]
+  },
+  {
+   "id": "soy-feminises",
+   "claim": "Soy lowers testosterone and feminises men.",
+   "category": "body",
+   "era": "2000s onward",
+   "verdict": "busted",
+   "truth": "A meta-analysis of 41 clinical studies found neither soy protein nor isoflavones changed testosterone or oestrogen levels in men, whatever the dose or duration.",
+   "kernel": "Soy isoflavones are plant compounds that resemble oestrogen in shape, which is where the worry began.",
+   "harm": "displaces-food",
+   "evidence": "strong",
+   "refs": [
+    "reed-2021"
+   ]
+  },
+  {
+   "id": "sugar-rush",
+   "claim": "Sugar gives you an energy and mood lift.",
+   "category": "body",
+   "era": "Common belief",
+   "verdict": "busted",
+   "truth": "A meta-analysis of 31 studies found carbohydrate gave no mood improvement at any time point. Within the first hour, people felt more tired and less alert than with placebo.",
+   "kernel": "Sweet food is a pleasure, and pleasure counts. It is just not an energy tonic.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "mantantzis-2019"
+   ]
+  },
+  {
+   "id": "comfort-food-mood",
+   "claim": "Comfort food lifts a bad mood.",
+   "category": "body",
+   "era": "Common belief",
+   "verdict": "mostly-false",
+   "truth": "In four lab experiments, people's moods improved after their chosen comfort food, but just as much after another food or no food at all. Time did the comforting.",
+   "kernel": "Eating something you love with people you love has its own value.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "wagner-2014"
+   ]
+  },
+  {
+   "id": "fibre-only-constipation",
+   "claim": "Fibre only matters if you are constipated.",
+   "category": "body",
+   "era": "Common belief",
+   "verdict": "busted",
+   "truth": "A Lancet series of meta-analyses covering 185 cohorts and 58 trials found people eating the most fibre had 15 to 30 percent lower death rates, heart disease, stroke, type 2 diabetes and bowel cancer than those eating the least.",
+   "kernel": "The benefits came from fibre in everyday foods: whole grains, pulses, vegetables and fruit.",
+   "harm": "none",
+   "evidence": "strong",
+   "refs": [
+    "reynolds-2019"
+   ]
+  },
+  {
+   "id": "protein-30g-limit",
+   "claim": "Your body can only use 30 g of protein at a time; the rest is wasted.",
+   "category": "supplement-adjacent",
+   "era": "Gym culture, 2000s onward",
+   "verdict": "busted",
+   "truth": "In a tracer study, 100 g of protein after exercise produced a larger and longer-lasting muscle-building response than 25 g. The body digests and uses large protein meals; it just takes longer.",
+   "kernel": "Spreading protein across meals is a reasonable habit for many people.",
+   "harm": "none",
+   "evidence": "moderate",
+   "refs": [
+    "trommelen-2023"
+   ]
+  },
+  {
+   "id": "vitamin-c-colds",
+   "claim": "Plenty of vitamin C stops you catching colds.",
+   "category": "supplement-adjacent",
+   "era": "1970s onward",
+   "verdict": "mostly-false",
+   "truth": "In a Cochrane review of 29 trials, regular vitamin C did not prevent colds in the general population, but shortened them by about 8 percent in adults and 14 percent in children. It halved colds in people under extreme physical stress, like marathon runners.",
+   "kernel": "Everyday fruit and vegetables keep vitamin C intake steady without pills.",
+   "harm": "none",
+   "evidence": "strong",
+   "refs": [
+    "hemila-2013"
+   ]
+  },
+  {
+   "id": "bone-broth-collagen",
+   "claim": "Bone broth is a rich source of collagen for skin and joints.",
+   "category": "supplement-adjacent",
+   "era": "2010s",
+   "verdict": "mostly-false",
+   "truth": "Lab analysis of bone broths found far lower and highly variable collagen building blocks than the amounts used in collagen research. Whether eaten collagen reaches skin or joints is itself not settled.",
+   "kernel": "Broth is warming and hydrating, and a good base for vegetables and lentils.",
+   "harm": "none",
+   "evidence": "weak",
+   "refs": [
+    "alcock-2019"
+   ]
+  },
+  {
+   "id": "sugar-hyper-kids",
+   "claim": "Sugar makes children hyperactive.",
+   "category": "kids",
+   "era": "1970s onward",
+   "verdict": "busted",
+   "truth": "A meta-analysis of double-blind studies found sugar did not affect children's behaviour or thinking. The authors suggest parents' strong belief comes from expectation and association.",
+   "kernel": "A small effect in some children could not be ruled out, but the pooled evidence found none.",
+   "harm": "none",
+   "evidence": "strong",
+   "refs": [
+    "wolraich-1995"
+   ]
+  },
+  {
+   "id": "honey-cough-kids",
+   "claim": "Honey soothes a child's cough.",
+   "category": "kids",
+   "era": "Folk remedy",
+   "verdict": "mostly-true",
+   "truth": "A Cochrane review of six trials in children over one year found honey probably relieves cough better than no treatment or placebo, about as well as a common cough medicine, for up to three days.",
+   "kernel": "It is one of the few folk remedies with trial support.",
+   "harm": "none",
+   "who": "Never for babies under 12 months.",
+   "evidence": "moderate",
+   "refs": [
+    "oduwole-2018"
+   ]
+  },
+  {
+   "id": "juice-equals-fruit",
+   "claim": "A glass of fruit juice is as good as eating the fruit.",
+   "category": "kids",
+   "era": "20th-century paediatric advice",
+   "verdict": "mostly-false",
+   "truth": "Juice lacks fibre and its sugars count as free sugars. In children, each daily serving of 100 percent juice was linked to a small BMI gain; in adults, juice was linked to higher diabetes risk while whole fruit was not. Paediatricians advise limiting juice.",
+   "kernel": "Juice does carry vitamin C; whole fruit brings that plus fibre.",
+   "harm": "displaces-food",
+   "evidence": "strong",
+   "refs": [
+    "heyman-2017",
+    "nguyen-2024",
+    "muraki-2013",
+    "who-sugars-2015"
+   ]
+  },
+  {
+   "id": "picky-eaters-dislike",
+   "claim": "If a child refuses a vegetable, they just do not like it.",
+   "category": "kids",
+   "era": "Common parenting belief",
+   "verdict": "mostly-false",
+   "truth": "In a London school trial, children offered a taste of red pepper daily for eight sessions came to like it and eat more of it than controls. Offering stickers as a reward gave an in-between result.",
+   "harm": "displaces-food",
+   "evidence": "moderate",
+   "refs": [
+    "wardle-2003"
+   ]
+  },
+  {
+   "id": "honey-healthier-sugar",
+   "claim": "Honey is healthy, unlike sugar.",
+   "category": "household",
+   "era": "Long-standing belief",
+   "verdict": "mostly-false",
+   "truth": "WHO counts the sugars in honey, syrups and fruit juice as free sugars, the same as table sugar, and advises keeping all free sugars below 10 percent of energy, ideally below 5 percent.",
+   "kernel": "Honey is a pleasant food. Count it as sugar, and the amount is what matters.",
+   "harm": "none",
+   "evidence": "strong",
+   "refs": [
+    "who-sugars-2015"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "sutton-2010",
+   "title": "Spinach, iron and Popeye: ironic lessons from biochemistry and history on the importance of healthy eating, healthy scepticism and adequate citation",
+   "publisher": "Internet Journal of Criminology",
+   "year": 2010,
+   "url": "https://www5.in.tum.de/~huckle/Sutton_Spinach_Iron_and_Popeye_March_2010.pdf",
+   "type": "review",
+   "authors": "Sutton M",
+   "expertise": "Reader in Criminology, Nottingham Trent University; primary-source study of the 1930s literature and original Popeye strips"
+  },
+  {
+   "id": "rekdal-2014",
+   "title": "Academic urban legends",
+   "publisher": "Social Studies of Science",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25272616/",
+   "type": "review",
+   "authors": "Rekdal OB",
+   "expertise": "Peer-reviewed social-studies-of-science paper on citation errors, using the spinach-iron story as its case"
+  },
+  {
+   "id": "lpi-iron",
+   "title": "Iron",
+   "publisher": "Linus Pauling Institute Micronutrient Information Center",
+   "year": 2016,
+   "url": "https://lpi.oregonstate.edu/mic/minerals/iron",
+   "type": "review",
+   "authors": "Linus Pauling Institute, Oregon State University",
+   "expertise": "Linus Pauling Institute Micronutrient Information Center, expert-reviewed 2016"
+  },
+  {
+   "id": "lpi-vita",
+   "title": "Vitamin A",
+   "publisher": "Linus Pauling Institute Micronutrient Information Center",
+   "year": 2024,
+   "url": "https://lpi.oregonstate.edu/mic/vitamins/vitamin-A",
+   "type": "review",
+   "authors": "Linus Pauling Institute, Oregon State University",
+   "expertise": "Linus Pauling Institute Micronutrient Information Center, expert-reviewed 2024"
+  },
+  {
+   "id": "smithsonian-carrots",
+   "title": "Carrots can't help you see in the dark. Here's how a World War II propaganda campaign popularized the myth",
+   "publisher": "Smithsonian Magazine",
+   "year": 2025,
+   "url": "https://www.smithsonianmag.com/history/carrots-cant-help-you-see-in-the-dark-heres-how-world-war-ii-propaganda-campaign-popularized-the-myth-28812484/",
+   "type": "news",
+   "authors": "Smith KA; updated by Solly M",
+   "expertise": "Smithsonian history feature drawing on Imperial War Museum and UK National Archives files; pointer for the origin story"
+  },
+  {
+   "id": "davis-2015",
+   "title": "Association between apple consumption and physician visits: appealing the conventional wisdom that an apple a day keeps the doctor away",
+   "publisher": "JAMA Internal Medicine",
+   "year": 2015,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25822137/",
+   "type": "survey",
+   "authors": "Davis MA, Bynum JP, Sirovich BE",
+   "expertise": "Cross-sectional analysis of 8,399 US adults in NHANES; Dartmouth Institute for Health Policy"
+  },
+  {
+   "id": "rennard-2000",
+   "title": "Chicken soup inhibits neutrophil chemotaxis in vitro",
+   "publisher": "Chest",
+   "year": 2000,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11035691/",
+   "type": "mechanism",
+   "authors": "Rennard BO, Ertl RF, Gossman GL, Robbins RA, Rennard SI",
+   "expertise": "Laboratory cell study, University of Nebraska Medical Center pulmonary medicine; not a clinical trial"
+  },
+  {
+   "id": "golay-2000",
+   "title": "Similar weight loss with low-energy food combining or balanced diets",
+   "publisher": "International Journal of Obesity",
+   "year": 2000,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10805507/",
+   "type": "rct",
+   "authors": "Golay A, Allaz AF, Ybarra J, et al.",
+   "expertise": "Six-week in-hospital randomised trial, 54 adults, Geneva University Hospital"
+  },
+  {
+   "id": "riordan-food-combining",
+   "title": "The truth about Ayurvedic food combining",
+   "publisher": "Banyan Botanicals",
+   "year": 2018,
+   "url": "https://www.banyanbotanicals.com/blogs/wellness/the-truth-about-ayurvedic-food-combining",
+   "type": "news",
+   "authors": "Riordan KL",
+   "expertise": "Ayurveda and mental-health counsellor writing for a herbal company (updated 2026); shows current popular teaching, not evidence"
+  },
+  {
+   "id": "christen-1997",
+   "title": "Horace Fletcher (1849-1919): \"The Great Masticator\"",
+   "publisher": "Journal of the History of Dentistry",
+   "year": 1997,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9693596/",
+   "type": "review",
+   "authors": "Christen AG, Christen JA",
+   "expertise": "Historical article, Indiana University School of Dentistry"
+  },
+  {
+   "id": "miquel-kergoat-2015",
+   "title": "Effects of chewing on appetite, food intake and gut hormones: a systematic review and meta-analysis",
+   "publisher": "Physiology and Behavior",
+   "year": 2015,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26188140/",
+   "type": "meta-analysis",
+   "authors": "Miquel-Kergoat S, Azais-Braesco V, Burton-Freeman B, Hetherington MM",
+   "expertise": "Systematic review of 17 trials with meta-analysis of 13; first author employed by Wrigley (Mars Inc.), a chewing-gum maker"
+  },
+  {
+   "id": "fujihira-2020",
+   "title": "The effects of water temperature on gastric motility and energy intake in healthy young men",
+   "publisher": "European Journal of Nutrition",
+   "year": 2020,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30617417/",
+   "type": "rct",
+   "authors": "Fujihira K, Hamada Y, Yanaoka T, Yamamoto R, Suzuki K, Miyashita M",
+   "expertise": "Randomised three-arm crossover, 11 young men, ultrasound gastric motility; Waseda University"
+  },
+  {
+   "id": "obayashi-2016",
+   "title": "Does monosodium glutamate really cause headache? A systematic review of human studies",
+   "publisher": "Journal of Headache and Pain",
+   "year": 2016,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27189588/",
+   "type": "review",
+   "authors": "Obayashi Y, Nagamura Y",
+   "expertise": "Systematic review of human MSG challenge studies; first author from the International Glutamate Technical Committee, an industry body, so read alongside the FDA summary"
+  },
+  {
+   "id": "fda-msg",
+   "title": "Questions and Answers on Monosodium glutamate (MSG)",
+   "publisher": "US Food and Drug Administration",
+   "year": 2024,
+   "url": "https://www.fda.gov/food/food-additives-petitions/questions-and-answers-monosodium-glutamate-msg",
+   "type": "fact-sheet",
+   "authors": "US FDA",
+   "expertise": "Federal food regulator's summary, including the FASEB expert report on MSG symptoms"
+  },
+  {
+   "id": "kwok-1968",
+   "title": "Chinese-restaurant syndrome",
+   "publisher": "New England Journal of Medicine",
+   "year": 1968,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25276867/",
+   "type": "case-report",
+   "authors": "Kwok RH",
+   "expertise": "The original 1968 letter describing the symptoms; an anecdote, not a study"
+  },
+  {
+   "id": "valtin-2002",
+   "title": "\"Drink at least eight glasses of water a day.\" Really? Is there scientific evidence for \"8 x 8\"?",
+   "publisher": "American Journal of Physiology: Regulatory, Integrative and Comparative Physiology",
+   "year": 2002,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12376390/",
+   "type": "review",
+   "authors": "Valtin H",
+   "expertise": "Invited review by a kidney physiologist, Dartmouth Medical School"
+  },
+  {
+   "id": "yamada-2022",
+   "title": "Variation in human water turnover associated with environmental and lifestyle factors",
+   "publisher": "Science",
+   "year": 2022,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36423296/",
+   "type": "cohort",
+   "authors": "Yamada Y, Zhang X, Henderson MET, et al., Speakman JR",
+   "expertise": "Isotope-tracer measurements in 5,604 people from 23 countries; IAEA doubly labelled water consortium"
+  },
+  {
+   "id": "killer-2014",
+   "title": "No evidence of dehydration with moderate daily coffee intake: a counterbalanced cross-over study in a free-living population",
+   "publisher": "PLoS One",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24416202/",
+   "type": "rct",
+   "authors": "Killer SC, Blannin AK, Jeukendrup AE",
+   "expertise": "Counterbalanced crossover trial, 50 men, total body water by deuterium; University of Birmingham. One author was employed by PepsiCo at publication"
+  },
+  {
+   "id": "harvard-microwave",
+   "title": "Microwave cooking and nutrition",
+   "publisher": "Harvard Health Publishing",
+   "year": 2021,
+   "url": "https://www.health.harvard.edu/healthy-aging-and-longevity/microwave-cooking-and-nutrition",
+   "type": "news",
+   "authors": "Harvard Health Publishing",
+   "expertise": "Consumer health article from Harvard Medical School's publishing arm"
+  },
+  {
+   "id": "pellegrini-2010",
+   "title": "Effect of different cooking methods on color, phytochemical concentration, and antioxidant capacity of raw and frozen brassica vegetables",
+   "publisher": "Journal of Agricultural and Food Chemistry",
+   "year": 2010,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20218674/",
+   "type": "mechanism",
+   "authors": "Pellegrini N, Chiavaro E, Gardana C, et al.",
+   "expertise": "Food-chemistry comparison of boiling, microwaving and steaming; University of Parma"
+  },
+  {
+   "id": "bouzari-2015",
+   "title": "Vitamin retention in eight fruits and vegetables: a comparison of refrigerated and frozen storage",
+   "publisher": "Journal of Agricultural and Food Chemistry",
+   "year": 2015,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25526594/",
+   "type": "mechanism",
+   "authors": "Bouzari A, Holstege D, Barrett DM",
+   "expertise": "Food-science laboratory comparison, University of California, Davis"
+  },
+  {
+   "id": "dewanto-2002",
+   "title": "Thermal processing enhances the nutritional value of tomatoes by increasing total antioxidant activity",
+   "publisher": "Journal of Agricultural and Food Chemistry",
+   "year": 2002,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11982434/",
+   "type": "mechanism",
+   "authors": "Dewanto V, Wu X, Adom KK, Liu RH",
+   "expertise": "Food-science laboratory study, Cornell University"
+  },
+  {
+   "id": "icmr-dgi-2024",
+   "title": "Dietary Guidelines for Indians, 2024",
+   "publisher": "ICMR-National Institute of Nutrition",
+   "year": 2024,
+   "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf",
+   "type": "guideline",
+   "authors": "ICMR-NIN",
+   "expertise": "National dietary guidelines from India's apex nutrition institute"
+  },
+  {
+   "id": "drouin-chartier-2020",
+   "title": "Egg consumption and risk of cardiovascular disease: three large prospective US cohort studies, systematic review, and updated meta-analysis",
+   "publisher": "BMJ",
+   "year": 2020,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32132002/",
+   "type": "meta-analysis",
+   "authors": "Drouin-Chartier JP, Chen S, Li Y, et al.",
+   "expertise": "Three US cohorts plus meta-analysis of 1.7 million participants; Harvard T.H. Chan School of Public Health"
+  },
+  {
+   "id": "carson-2020",
+   "title": "Dietary cholesterol and cardiovascular risk: a science advisory from the American Heart Association",
+   "publisher": "Circulation",
+   "year": 2020,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31838890/",
+   "type": "guideline",
+   "authors": "Carson JAS, Lichtenstein AH, Anderson CAM, et al.",
+   "expertise": "American Heart Association expert science advisory"
+  },
+  {
+   "id": "pinnock-1990",
+   "title": "Relationship between milk intake and mucus production in adult volunteers challenged with rhinovirus-2",
+   "publisher": "American Review of Respiratory Disease",
+   "year": 1990,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/2154152/",
+   "type": "cohort",
+   "authors": "Pinnock CB, Graham NM, Mylvaganam A, Douglas RM",
+   "expertise": "Viral-challenge study with weighed nasal secretions, 60 volunteers; University of Adelaide"
+  },
+  {
+   "id": "bischoff-ferrari-2011",
+   "title": "Milk intake and risk of hip fracture in men and women: a meta-analysis of prospective cohort studies",
+   "publisher": "Journal of Bone and Mineral Research",
+   "year": 2011,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20949604/",
+   "type": "meta-analysis",
+   "authors": "Bischoff-Ferrari HA, Dawson-Hughes B, Baron JA, et al.",
+   "expertise": "Meta-analysis of cohort studies, 195,102 women and 75,149 men; University of Zurich"
+  },
+  {
+   "id": "tobias-2015",
+   "title": "Effect of low-fat diet interventions versus other diet interventions on long-term weight change in adults: a systematic review and meta-analysis",
+   "publisher": "Lancet Diabetes and Endocrinology",
+   "year": 2015,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26527511/",
+   "type": "meta-analysis",
+   "authors": "Tobias DK, Chen M, Manson JE, Ludwig DS, Willett W, Hu FB",
+   "expertise": "Meta-analysis of 53 randomised trials, 68,128 adults; Brigham and Women's Hospital and Harvard"
+  },
+  {
+   "id": "gardner-2018",
+   "title": "Effect of low-fat vs low-carbohydrate diet on 12-month weight loss in overweight adults: the DIETFITS randomized clinical trial",
+   "publisher": "JAMA",
+   "year": 2018,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29466592/",
+   "type": "rct",
+   "authors": "Gardner CD, Trepanowski JF, Del Gobbo LC, et al.",
+   "expertise": "12-month randomised trial, 609 adults; Stanford Prevention Research Center"
+  },
+  {
+   "id": "hall-2021",
+   "title": "Effect of a plant-based, low-fat diet versus an animal-based, ketogenic diet on ad libitum energy intake",
+   "publisher": "Nature Medicine",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33479499/",
+   "type": "rct",
+   "authors": "Hall KD, Guo J, Courville AB, et al.",
+   "expertise": "Inpatient randomised crossover trial, 20 adults, NIH Clinical Center (NIDDK)"
+  },
+  {
+   "id": "anad-helpline",
+   "title": "Eating Disorders Helpline",
+   "publisher": "ANAD (National Association of Anorexia Nervosa and Associated Disorders)",
+   "year": 2026,
+   "url": "https://anad.org/get-support/eating-disorders-helpline/",
+   "type": "fact-sheet",
+   "authors": "ANAD",
+   "expertise": "US nonprofit offering a free eating-disorders helpline for emotional support and referrals"
+  },
+  {
+   "id": "sievert-2019",
+   "title": "Effect of breakfast on weight and energy intake: systematic review and meta-analysis of randomised controlled trials",
+   "publisher": "BMJ",
+   "year": 2019,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30700403/",
+   "type": "meta-analysis",
+   "authors": "Sievert K, Hussain SM, Page MJ, et al., Cicuttini FM",
+   "expertise": "Systematic review and meta-analysis of 13 RCTs; Monash University"
+  },
+  {
+   "id": "adolphus-2016",
+   "title": "The effects of breakfast and breakfast composition on cognition in children and adolescents: a systematic review",
+   "publisher": "Advances in Nutrition",
+   "year": 2016,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27184287/",
+   "type": "review",
+   "authors": "Adolphus K, Lawton CL, Champ CL, Dye L",
+   "expertise": "Systematic review of 45 intervention studies; Human Appetite Research Unit, University of Leeds. Funded by a grant from Kellogg's"
+  },
+  {
+   "id": "cameron-2010",
+   "title": "Increased meal frequency does not promote greater weight loss in subjects who were prescribed an 8-week equi-energetic energy-restricted diet",
+   "publisher": "British Journal of Nutrition",
+   "year": 2010,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19943985/",
+   "type": "rct",
+   "authors": "Cameron JD, Cyr MJ, Doucet E",
+   "expertise": "8-week randomised trial of 3 meals vs 3 meals plus 3 snacks at equal calories; University of Ottawa"
+  },
+  {
+   "id": "schoenfeld-2015",
+   "title": "Effects of meal frequency on weight loss and body composition: a meta-analysis",
+   "publisher": "Nutrition Reviews",
+   "year": 2015,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26024494/",
+   "type": "meta-analysis",
+   "authors": "Schoenfeld BJ, Aragon AA, Krieger JW",
+   "expertise": "Meta-analysis with regression of 15 experimental meal-frequency studies"
+  },
+  {
+   "id": "ruddick-collins-2022",
+   "title": "Timing of daily calorie loading affects appetite and hunger responses without changes in energy metabolism in healthy subjects with obesity (the Big Breakfast Study)",
+   "publisher": "Cell Metabolism",
+   "year": 2022,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36087576/",
+   "type": "rct",
+   "authors": "Ruddick-Collins LC, Morgan PJ, Fyfe CL, et al.",
+   "expertise": "Randomised crossover trial, 30 adults, energy expenditure by doubly labelled water; Rowett Institute, University of Aberdeen"
+  },
+  {
+   "id": "vujovic-2022",
+   "title": "Late isocaloric eating increases hunger, decreases energy expenditure, and modifies metabolic pathways in adults with overweight and obesity",
+   "publisher": "Cell Metabolism",
+   "year": 2022,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36198293/",
+   "type": "rct",
+   "authors": "Vujović N, Piron MJ, Qian J, et al., Scheer FAJL",
+   "expertise": "Randomised crossover inpatient trial controlling food, sleep, light and activity; Brigham and Women's Hospital / Harvard Medical School"
+  },
+  {
+   "id": "garaulet-2013",
+   "title": "Timing of food intake predicts weight loss effectiveness",
+   "publisher": "International Journal of Obesity",
+   "year": 2013,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23357955/",
+   "type": "cohort",
+   "authors": "Garaulet M, Gómez-Abellán P, Alburquerque-Béjar JJ, et al.",
+   "expertise": "Prospective study of 420 adults in a 20-week weight-loss programme; University of Murcia"
+  },
+  {
+   "id": "buddemeyer-2019",
+   "title": "Negative calorie foods: an empirical examination of what is fact or fiction",
+   "publisher": "bioRxiv (preprint)",
+   "year": 2019,
+   "url": "https://www.biorxiv.org/content/10.1101/586958v1",
+   "type": "mechanism",
+   "authors": "Buddemeyer KM, Alexander AE, Secor SM",
+   "expertise": "Physiology preprint measuring digestion costs in bearded dragons, University of Alabama; not peer reviewed and not in humans"
+  },
+  {
+   "id": "lebwohl-2017",
+   "title": "Long term gluten consumption in adults without celiac disease and risk of coronary heart disease: prospective cohort study",
+   "publisher": "BMJ",
+   "year": 2017,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28465308/",
+   "type": "cohort",
+   "authors": "Lebwohl B, Cao Y, Zong G, et al.",
+   "expertise": "26-year follow-up of 110,017 US health professionals; Columbia University Celiac Disease Center and Harvard"
+  },
+  {
+   "id": "guarneiri-2021",
+   "title": "Intake of nuts or nut products does not lead to weight gain, independent of dietary substitution instructions: a systematic review and meta-analysis of randomized trials",
+   "publisher": "Advances in Nutrition",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32945861/",
+   "type": "meta-analysis",
+   "authors": "Guarneiri LL, Cooper JA",
+   "expertise": "Meta-analysis of 55 randomised trials; University of Georgia Department of Foods and Nutrition"
+  },
+  {
+   "id": "who-nss-2023",
+   "title": "WHO advises not to use non-sugar sweeteners for weight control in newly released guideline",
+   "publisher": "World Health Organization",
+   "year": 2023,
+   "url": "https://www.who.int/news/item/15-05-2023-who-advises-not-to-use-non-sugar-sweeteners-for-weight-control-in-newly-released-guideline",
+   "type": "guideline",
+   "authors": "WHO",
+   "expertise": "WHO guideline announcement based on a commissioned systematic review"
+  },
+  {
+   "id": "freitas-2022",
+   "title": "Glycemic response, satiety, gastric secretions and emptying after bread consumption with water, tea or lemon juice: a randomized crossover intervention using MRI",
+   "publisher": "European Journal of Nutrition",
+   "year": 2022,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35013789/",
+   "type": "rct",
+   "authors": "Freitas D, Boué F, Benallaoua M, et al.",
+   "expertise": "Randomised crossover MRI study, 10 adults; INRAE / Université Paris-Saclay"
+  },
+  {
+   "id": "marschner-2024",
+   "title": "Anamnestic risk factors for erosive tooth wear: systematic review, mapping, and meta-analysis",
+   "publisher": "Journal of Dentistry",
+   "year": 2024,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38552999/",
+   "type": "meta-analysis",
+   "authors": "Marschner F, Kanzow P, Wiegand A",
+   "expertise": "Systematic review of 71 studies; University Medical Center Göttingen preventive dentistry"
+  },
+  {
+   "id": "fenton-2016",
+   "title": "Systematic review of the association between dietary acid load, alkaline water and cancer",
+   "publisher": "BMJ Open",
+   "year": 2016,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27297008/",
+   "type": "review",
+   "authors": "Fenton TR, Huang T",
+   "expertise": "Systematic review of 8,278 citations; University of Calgary and Alberta Health Services dietitians"
+  },
+  {
+   "id": "farvid-2014",
+   "title": "Dietary linoleic acid and risk of coronary heart disease: a systematic review and meta-analysis of prospective cohort studies",
+   "publisher": "Circulation",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25161045/",
+   "type": "meta-analysis",
+   "authors": "Farvid MS, Ding M, Pan A, et al.",
+   "expertise": "Meta-analysis of 13 cohorts, 310,602 people; Harvard School of Public Health"
+  },
+  {
+   "id": "marklund-2019",
+   "title": "Biomarkers of dietary omega-6 fatty acids and incident cardiovascular disease and mortality",
+   "publisher": "Circulation",
+   "year": 2019,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30971107/",
+   "type": "meta-analysis",
+   "authors": "Marklund M, Wu JHY, Imamura F, et al.",
+   "expertise": "Pooled individual-level analysis of 30 cohorts, 68,659 people, blood and tissue biomarkers; led from Uppsala University"
+  },
+  {
+   "id": "sacks-2017",
+   "title": "Dietary fats and cardiovascular disease: a presidential advisory from the American Heart Association",
+   "publisher": "Circulation",
+   "year": 2017,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28620111/",
+   "type": "guideline",
+   "authors": "Sacks FM, Lichtenstein AH, Wu JHY, et al.",
+   "expertise": "American Heart Association presidential advisory reviewing trials and cohorts"
+  },
+  {
+   "id": "hooper-2020",
+   "title": "Reduction in saturated fat intake for cardiovascular disease",
+   "publisher": "Cochrane Database of Systematic Reviews",
+   "year": 2020,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32428300/",
+   "type": "meta-analysis",
+   "authors": "Hooper L, Martin N, Jimoh OF, et al.",
+   "expertise": "Cochrane systematic review of 15 RCTs, about 59,000 participants; University of East Anglia"
+  },
+  {
+   "id": "ball-2026",
+   "title": "What is 'oatzempic'? Does it actually work for weight loss?",
+   "publisher": "The Conversation",
+   "year": 2026,
+   "url": "https://theconversation.com/what-is-oatzempic-does-it-actually-work-for-weight-loss-269603",
+   "type": "news",
+   "authors": "Ball L, Burch E",
+   "expertise": "Professor of Community Health (University of Queensland) and an Accredited Practising Dietitian (Southern Cross University)"
+  },
+  {
+   "id": "zaremba-2018",
+   "title": "Effects of oat beta-glucan consumption at breakfast on ad libitum eating, appetite, glycemia, insulinemia and GLP-1 concentrations in healthy subjects",
+   "publisher": "Appetite",
+   "year": 2018,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29920323/",
+   "type": "rct",
+   "authors": "Zaremba SMM, Gow IF, Drummond S, McCluskey JT, Steinert RE",
+   "expertise": "Randomised double-blind crossover trial, 33 adults; Queen Margaret University dietetics, Edinburgh. One author employed by DSM Nutritional Products"
+  },
+  {
+   "id": "whitehead-2014",
+   "title": "Cholesterol-lowering effects of oat β-glucan: a meta-analysis of randomized controlled trials",
+   "publisher": "American Journal of Clinical Nutrition",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25411276/",
+   "type": "meta-analysis",
+   "authors": "Whitehead A, Beck EJ, Tosh S, Wolever TM",
+   "expertise": "Meta-analysis of 28 RCTs; Lancaster University statistics unit with oat-fibre researchers (some industry data)"
+  },
+  {
+   "id": "who-aspartame-2023",
+   "title": "Aspartame hazard and risk assessment results released",
+   "publisher": "World Health Organization",
+   "year": 2023,
+   "url": "https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released",
+   "type": "guideline",
+   "authors": "WHO, IARC and FAO/WHO JECFA",
+   "expertise": "Joint release of the IARC hazard classification and the JECFA risk assessment"
+  },
+  {
+   "id": "neelakantan-2020",
+   "title": "The effect of coconut oil consumption on cardiovascular risk factors: a systematic review and meta-analysis of clinical trials",
+   "publisher": "Circulation",
+   "year": 2020,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31928080/",
+   "type": "meta-analysis",
+   "authors": "Neelakantan N, Seah JYH, van Dam RM",
+   "expertise": "Meta-analysis of 16 trials; Saw Swee Hock School of Public Health, National University of Singapore"
+  },
+  {
+   "id": "nccih-turmeric",
+   "title": "Turmeric",
+   "publisher": "NIH National Center for Complementary and Integrative Health",
+   "year": 2025,
+   "url": "https://www.nccih.nih.gov/health/turmeric",
+   "type": "fact-sheet",
+   "authors": "NCCIH",
+   "expertise": "US National Institutes of Health consumer fact sheet, updated April 2025"
+  },
+  {
+   "id": "nelson-2017",
+   "title": "The essential medicinal chemistry of curcumin",
+   "publisher": "Journal of Medicinal Chemistry",
+   "year": 2017,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28074653/",
+   "type": "review",
+   "authors": "Nelson KM, Dahlin JL, Bisson J, Graham J, Pauli GF, Walters MA",
+   "expertise": "Medicinal chemistry review; University of Minnesota and University of Illinois at Chicago"
+  },
+  {
+   "id": "zare-2014",
+   "title": "Effect of cumin powder on body composition and lipid profile in overweight and obese women",
+   "publisher": "Complementary Therapies in Clinical Practice",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25456022/",
+   "type": "rct",
+   "authors": "Zare R, Heshmati F, Fallahzadeh H, Nadjarzadeh A",
+   "expertise": "3-month randomised trial, 88 women; Shahid Sadoughi University of Medical Sciences"
+  },
+  {
+   "id": "vispute-2011",
+   "title": "The effect of abdominal exercise on abdominal fat",
+   "publisher": "Journal of Strength and Conditioning Research",
+   "year": 2011,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21804427/",
+   "type": "rct",
+   "authors": "Vispute SS, Smith JD, LeCheminant JD, Hurley KS",
+   "expertise": "Small randomised trial (24 adults, 6 weeks), exercise science"
+  },
+  {
+   "id": "hu-2012",
+   "title": "White rice consumption and risk of type 2 diabetes: meta-analysis and systematic review",
+   "publisher": "BMJ",
+   "year": 2012,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22422870/",
+   "type": "meta-analysis",
+   "authors": "Hu EA, Pan A, Malik V, Sun Q",
+   "expertise": "Meta-analysis of 7 cohorts, 352,384 people; Harvard School of Public Health"
+  },
+  {
+   "id": "melina-2016",
+   "title": "Position of the Academy of Nutrition and Dietetics: vegetarian diets",
+   "publisher": "Journal of the Academy of Nutrition and Dietetics",
+   "year": 2016,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27886704/",
+   "type": "guideline",
+   "authors": "Melina V, Craig W, Levin S",
+   "expertise": "Official position paper of the world's largest organisation of registered dietitians"
+  },
+  {
+   "id": "mariotti-2019",
+   "title": "Dietary protein and amino acids in vegetarian diets: a review",
+   "publisher": "Nutrients",
+   "year": 2019,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31690027/",
+   "type": "review",
+   "authors": "Mariotti F, Gardner CD",
+   "expertise": "Review by protein-metabolism researchers at AgroParisTech/INRA and Stanford"
+  },
+  {
+   "id": "niddk-ulcer-diet",
+   "title": "Eating, diet, and nutrition for peptic ulcers (stomach or duodenal ulcers)",
+   "publisher": "NIH National Institute of Diabetes and Digestive and Kidney Diseases",
+   "year": 2022,
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/eating-diet-nutrition",
+   "type": "fact-sheet",
+   "authors": "NIDDK",
+   "expertise": "US National Institutes of Health patient information, reviewed September 2022"
+  },
+  {
+   "id": "satyanarayana-2006",
+   "title": "Capsaicin and gastric ulcers",
+   "publisher": "Critical Reviews in Food Science and Nutrition",
+   "year": 2006,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16621751/",
+   "type": "review",
+   "authors": "Satyanarayana MN",
+   "expertise": "Review by a scientist at CFTRI, Mysore, India's central food technology institute"
+  },
+  {
+   "id": "muraki-2013",
+   "title": "Fruit consumption and risk of type 2 diabetes: results from three prospective longitudinal cohort studies",
+   "publisher": "BMJ",
+   "year": 2013,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23990623/",
+   "type": "cohort",
+   "authors": "Muraki I, Imamura F, Manson JE, et al.",
+   "expertise": "Three US cohorts, 187,382 adults followed for up to 24 years; Harvard School of Public Health"
+  },
+  {
+   "id": "niams-vitiligo",
+   "title": "Vitiligo: symptoms, risk factors and causes",
+   "publisher": "NIH National Institute of Arthritis and Musculoskeletal and Skin Diseases",
+   "year": 2022,
+   "url": "https://www.niams.nih.gov/health-topics/vitiligo",
+   "type": "fact-sheet",
+   "authors": "NIAMS",
+   "expertise": "US National Institutes of Health patient information on vitiligo"
+  },
+  {
+   "id": "sabnis-2012",
+   "title": "Viruddha ahara: a critical view",
+   "publisher": "AYU (An International Quarterly Journal of Research in Ayurveda)",
+   "year": 2012,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23723637/",
+   "type": "review",
+   "authors": "Sabnis M",
+   "expertise": "Narrative review in an Ayurveda journal of classical incompatible-food rules"
+  },
+  {
+   "id": "sudha-2009",
+   "title": "Killing of enteric bacteria in drinking water by a copper device for use in the home: laboratory evidence",
+   "publisher": "Transactions of the Royal Society of Tropical Medicine and Hygiene",
+   "year": 2009,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19230946/",
+   "type": "mechanism",
+   "authors": "Sudha VB, Singh KO, Prasad SR, Venkatasubramanian P",
+   "expertise": "Laboratory study; Foundation for Revitalisation of Local Health Traditions, Bengaluru"
+  },
+  {
+   "id": "taylor-2018",
+   "title": "The effects of 'activating' almonds on consumer acceptance and gastrointestinal tolerance",
+   "publisher": "European Journal of Nutrition",
+   "year": 2018,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28956139/",
+   "type": "rct",
+   "authors": "Taylor H, Webster K, Gray AR, et al.",
+   "expertise": "8-week randomised crossover trial, 76 adults; Department of Human Nutrition, University of Otago"
+  },
+  {
+   "id": "reynolds-2016",
+   "title": "Advice to walk after meals is more effective for lowering postprandial glycaemia in type 2 diabetes mellitus than advice that does not specify timing: a randomised crossover study",
+   "publisher": "Diabetologia",
+   "year": 2016,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27747394/",
+   "type": "rct",
+   "authors": "Reynolds AN, Mann JI, Williams S, Venn BJ",
+   "expertise": "Randomised crossover, 41 adults with type 2 diabetes, continuous glucose monitoring; University of Otago"
+  },
+  {
+   "id": "buffey-2022",
+   "title": "The acute effects of interrupting prolonged sitting time in adults with standing and light-intensity walking on biomarkers of cardiometabolic health in adults: a systematic review and meta-analysis",
+   "publisher": "Sports Medicine",
+   "year": 2022,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35147898/",
+   "type": "meta-analysis",
+   "authors": "Buffey AJ, Herring MP, Langley CK, Donnelly AE, Carson BP",
+   "expertise": "Systematic review and meta-analysis of 7 randomised crossover trials; University of Limerick"
+  },
+  {
+   "id": "wiki-shatapawali",
+   "title": "Shatapawali",
+   "publisher": "Wikipedia",
+   "year": 2025,
+   "url": "https://en.wikipedia.org/wiki/Shatapawali",
+   "type": "encyclopedia",
+   "authors": "Wikipedia contributors",
+   "expertise": "Encyclopedia entry for the term; pointer only"
+  },
+  {
+   "id": "salajegheh-2024",
+   "title": "Is oral consumption of dates (Phoenix dactylifera L. fruit) in the peripartum period effective and safe integrative care to facilitate childbirth and improve perinatal outcomes: a comprehensive revised systematic review and dose-response meta-analysis",
+   "publisher": "BMC Pregnancy and Childbirth",
+   "year": 2024,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38166785/",
+   "type": "meta-analysis",
+   "authors": "Salajegheh Z, Nasiri M, Imanipour M, et al.",
+   "expertise": "GRADE-rated review of 48 studies; Kerman University of Medical Sciences"
+  },
+  {
+   "id": "sagi-dain-2021",
+   "title": "The effect of late pregnancy date fruit consumption on delivery progress: a meta-analysis",
+   "publisher": "Explore (NY)",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32563673/",
+   "type": "meta-analysis",
+   "authors": "Sagi-Dain L, Sagi S",
+   "expertise": "Meta-analysis of 4 studies; obstetrics and gynaecology, Carmel Medical Center and Technion"
+  },
+  {
+   "id": "pontzer-2021",
+   "title": "Daily energy expenditure through the human life course",
+   "publisher": "Science",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34385400/",
+   "type": "cohort",
+   "authors": "Pontzer H, Yamada Y, Sagayama H, et al.",
+   "expertise": "Doubly labelled water database of people aged 8 days to 95 years; Duke University with the IAEA consortium"
+  },
+  {
+   "id": "fothergill-2016",
+   "title": "Persistent metabolic adaptation 6 years after \"The Biggest Loser\" competition",
+   "publisher": "Obesity (Silver Spring)",
+   "year": 2016,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27136388/",
+   "type": "cohort",
+   "authors": "Fothergill E, Guo J, Howard L, et al., Hall KD",
+   "expertise": "Follow-up of 14 contestants with calorimetry and DXA; NIH National Institute of Diabetes and Digestive and Kidney Diseases"
+  },
+  {
+   "id": "reed-2021",
+   "title": "Neither soy nor isoflavone intake affects male reproductive hormones: an expanded and updated meta-analysis of clinical studies",
+   "publisher": "Reproductive Toxicology",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33383165/",
+   "type": "meta-analysis",
+   "authors": "Reed KE, Camargo J, Hamilton-Reeves J, Kurzer M, Messina M",
+   "expertise": "Meta-analysis of 41 clinical studies; University of Essex, University of Kansas Medical Center and University of Minnesota"
+  },
+  {
+   "id": "mantantzis-2019",
+   "title": "Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood",
+   "publisher": "Neuroscience and Biobehavioral Reviews",
+   "year": 2019,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30951762/",
+   "type": "meta-analysis",
+   "authors": "Mantantzis K, Schlaghecken F, Sünram-Lea SI, Maylor EA",
+   "expertise": "Meta-analysis of 176 effect sizes from 31 studies, 1,259 participants; University of Warwick"
+  },
+  {
+   "id": "wagner-2014",
+   "title": "The myth of comfort food",
+   "publisher": "Health Psychology",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25133833/",
+   "type": "rct",
+   "authors": "Wagner HS, Ahlstrom B, Redden JP, Vickers Z, Mann T",
+   "expertise": "Four within-subject lab experiments, University of Minnesota health psychology (Traci Mann) and food science"
+  },
+  {
+   "id": "reynolds-2019",
+   "title": "Carbohydrate quality and human health: a series of systematic reviews and meta-analyses",
+   "publisher": "The Lancet",
+   "year": 2019,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30638909/",
+   "type": "meta-analysis",
+   "authors": "Reynolds A, Mann J, Cummings J, et al.",
+   "expertise": "Series of systematic reviews and meta-analyses of 185 cohorts and 58 trials, GRADE-rated; University of Otago"
+  },
+  {
+   "id": "trommelen-2023",
+   "title": "The anabolic response to protein ingestion during recovery from exercise has no upper limit in magnitude and duration in vivo in humans",
+   "publisher": "Cell Reports Medicine",
+   "year": 2023,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38118410/",
+   "type": "rct",
+   "authors": "Trommelen J, van Lieshout GAA, Nyakayiru J, et al., van Loon LJC",
+   "expertise": "Quadruple isotope tracer study of 25 g vs 100 g protein; Maastricht University. One author employed by a dairy company"
+  },
+  {
+   "id": "hemila-2013",
+   "title": "Vitamin C for preventing and treating the common cold",
+   "publisher": "Cochrane Database of Systematic Reviews",
+   "year": 2013,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23440782/",
+   "type": "meta-analysis",
+   "authors": "Hemilä H, Chalker E",
+   "expertise": "Cochrane systematic review of placebo-controlled trials, 11,306 participants; University of Helsinki"
+  },
+  {
+   "id": "alcock-2019",
+   "title": "Bone broth unlikely to provide reliable concentrations of collagen precursors compared with supplemental sources of collagen used in collagen research",
+   "publisher": "International Journal of Sport Nutrition and Exercise Metabolism",
+   "year": 2019,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29893587/",
+   "type": "mechanism",
+   "authors": "Alcock RD, Shaw GC, Burke LM",
+   "expertise": "Amino-acid analysis of commercial and home-made broths; Australian Catholic University and Australian Institute of Sport"
+  },
+  {
+   "id": "wolraich-1995",
+   "title": "The effect of sugar on behavior or cognition in children: a meta-analysis",
+   "publisher": "JAMA",
+   "year": 1995,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7474248/",
+   "type": "meta-analysis",
+   "authors": "Wolraich ML, Wilson DB, White JW",
+   "expertise": "Meta-analysis of 16 reports (23 double-blind, placebo-controlled within-subject studies), Vanderbilt University paediatrics"
+  },
+  {
+   "id": "oduwole-2018",
+   "title": "Honey for acute cough in children",
+   "publisher": "Cochrane Database of Systematic Reviews",
+   "year": 2018,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29633783/",
+   "type": "meta-analysis",
+   "authors": "Oduwole O, Udoh EE, Oyo-Ita A, Meremikwu MM",
+   "expertise": "Cochrane systematic review of 6 RCTs, 899 children aged 12 months to 18 years"
+  },
+  {
+   "id": "heyman-2017",
+   "title": "Fruit juice in infants, children, and adolescents: current recommendations",
+   "publisher": "Pediatrics",
+   "year": 2017,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28562300/",
+   "type": "guideline",
+   "authors": "Heyman MB, Abrams SA; AAP Section on Gastroenterology, Hepatology, and Nutrition; Committee on Nutrition",
+   "expertise": "American Academy of Pediatrics policy statement"
+  },
+  {
+   "id": "nguyen-2024",
+   "title": "Consumption of 100% fruit juice and body weight in children and adults: a systematic review and meta-analysis",
+   "publisher": "JAMA Pediatrics",
+   "year": 2024,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38227336/",
+   "type": "meta-analysis",
+   "authors": "Nguyen M, Jarvis SE, Chiavaroli L, et al.",
+   "expertise": "Meta-analysis of 42 studies; Department of Nutritional Sciences, University of Toronto"
+  },
+  {
+   "id": "who-sugars-2015",
+   "title": "WHO calls on countries to reduce sugars intake among adults and children",
+   "publisher": "World Health Organization",
+   "year": 2015,
+   "url": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+   "type": "guideline",
+   "authors": "WHO",
+   "expertise": "WHO announcement of its sugars intake guideline, with the free-sugars definition"
+  },
+  {
+   "id": "wardle-2003",
+   "title": "Modifying children's food preferences: the effects of exposure and reward on acceptance of an unfamiliar vegetable",
+   "publisher": "European Journal of Clinical Nutrition",
+   "year": 2003,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12571670/",
+   "type": "rct",
+   "authors": "Wardle J, Herrera ML, Cooke L, Gibson EL",
+   "expertise": "Randomised trial in three London primary schools; Cancer Research UK Health Behaviour Unit, University College London"
+  }
+ ]
+}

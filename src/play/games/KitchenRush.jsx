@@ -279,7 +279,7 @@ export default function KitchenRush({ onFinish, relaxed = false }) {
     const used = new Set(S.scoops.map((s) => s.slot));
     const slot = SLOTS.findIndex((_, k) => !used.has(k));
     const zone = zoneRef.current?.getBoundingClientRect();
-    const binEl = binRefs.current[i]?.querySelector(".pk-sprite") || binRefs.current[i];
+    const binEl = [...(binRefs.current[i]?.querySelectorAll(".pk-sprite") || [])].find((el) => el.getClientRects().length) || binRefs.current[i];
     const b = binEl?.getBoundingClientRect();
     let dx = 0;
     let dy = 0;

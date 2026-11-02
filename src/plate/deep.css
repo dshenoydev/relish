@@ -1,0 +1,43 @@
+/* The atlas plan builder inside /plate, following the world tokens (src/ui/ui.css) so it switches with Grounded /
+   Approachable and inside the UV lens. Tokens only.
+   atlas.css maps --rl-* FROM the atlas variables on .atlas, so the world values are captured on the outer
+   .pl-deep first (private --pd-*), then the inner .atlas reads those; mapping both ways on one element is a cycle. */
+.pl-deep {
+  --pd-paper: var(--rl-paper); --pd-card: var(--rl-card); --pd-ink: var(--rl-ink); --pd-muted: var(--rl-muted);
+  --pd-line: var(--rl-line); --pd-accent: var(--rl-accent); --pd-accent-ink: var(--rl-accent-ink); --pd-warm: var(--rl-warm);
+  --pd-near: var(--rl-near); --pd-good: var(--rl-good); --pd-serif: var(--rl-serif); --pd-sans: var(--rl-sans);
+  --pd-radius-sm: var(--rl-radius-sm); --pd-bw: var(--rl-bw); --pd-shadow: var(--rl-card-shadow); --pd-head-weight: var(--rl-head-weight);
+}
+.pl-deep > .atlas {
+  --paper: var(--pd-paper);
+  --paper-2: color-mix(in srgb, var(--pd-line) 55%, var(--pd-card));
+  --paper-3: var(--pd-card);
+  --ink: var(--pd-ink);
+  --ink-2: color-mix(in srgb, var(--pd-ink) 82%, var(--pd-muted));
+  --ink-3: var(--pd-muted);
+  --rule: var(--pd-line);
+  --rule-2: color-mix(in srgb, var(--pd-ink) 22%, transparent);
+  --oxblood: var(--pd-warm);
+  --teal: var(--pd-accent);
+  --ochre: var(--pd-near);
+  --olive: var(--pd-good);
+  --display: var(--pd-serif);
+  --read: var(--pd-sans);
+  --sans: var(--pd-sans);
+  --rl-accent: var(--pd-accent);
+  background: none;
+  min-height: 0;
+  font-size: 16px;
+  color: var(--pd-ink);
+}
+.pl-deep > .atlas .pb-h { font-weight: var(--pd-head-weight); font-size: 22px; }
+.pl-deep > .atlas :is(.proto, .me, .batch, .dish, .targets div, .calb) {
+  border-radius: var(--pd-radius-sm); border-width: var(--pd-bw); box-shadow: var(--pd-shadow);
+}
+.pl-deep > .atlas .dish { background: var(--pd-card); }
+/* root-level site CSS (creator.css) also styles .chip; restate the look here so load order can't change it */
+.pl-deep > .atlas .chip { border: var(--pd-bw) solid var(--rule-2); border-radius: 999px; background: var(--pd-card); padding: 4px 11px; min-height: 32px; }
+.pl-deep > .atlas .chip.is-active { background: var(--pd-accent); border-color: var(--pd-accent); color: var(--pd-accent-ink); }
+.pl-deep > .atlas .seg { border: var(--pd-bw) solid var(--rule-2); }
+.pl-deep > .atlas .seg button.is-active { background: var(--pd-accent); color: var(--pd-accent-ink); }
+.pl-deep > .atlas input[type="range"] { accent-color: var(--pd-accent); }

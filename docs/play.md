@@ -9,7 +9,7 @@ Small games that teach food facts people use at dinner. Three jobs, in order: be
 - Call `onFinish({ score?, shiny?, learned? })` exactly once when a run ends. `shiny` = the registry's `challenge` was
   met. `learned` = 2–4 short sentences, each built from numbers the player actually saw (template strings over data, never
   hand-typed numbers).
-- `relaxed` (Order Up!, Guard the Night): no clock. Clocks are allowed inside a run; nothing persists across days.
+- `relaxed` (registry `relaxable: true`: Order Up!, Guard the Night, Knead the Dough): no clock / no beat. Clocks are allowed inside a run; nothing persists across days.
 - Root element: `<section className="pk-game pk-g-<id>" aria-label="...">`. The frame supplies title, intro, sound
   toggle, finish screen, sticker and confetti. Don't duplicate those.
 
@@ -32,12 +32,58 @@ Small games that teach food facts people use at dinner. Three jobs, in order: be
   in Guard the Night the threats are *timing* (coffee late, screens late, a big meal late), not foods.
 - Ungraded: no leaderboard, no accounts, no daily streak. A local "your best" score is fine.
 
-## Look and feel
+## Two worlds (docs/v2-plan.md, 2026-11-02)
+- The page (hub, intro, finish, sticker book) reads only the site's `--rl-*` tokens and uses `<W real cozy>` for words and
+  pictures. The game **stage** (`.pk-stage`) is a dark "screen" in both worlds; its look comes from the `--pk-*` tokens in
+  `play.css` (`:root, [data-world="real"]` and `[data-world="cozy"]` blocks). Inside `.story.pk` the story tokens the games
+  were written against (`--display`, `--hand`, `--read`, `--mono`, `--g-mango`, `--g-lemon`…) point at the world.
+- **Grounded (`real`)**: flat, muted, editorial type (Newsreader/Manrope, mono numbers), `--pk-gloss: 0`, `--pk-depth: .3`
+  (3D tilts flatten), photos where the atlas has them, `--pk-canvas-filter` mutes canvases and dioramas.
+  **Approachable (`cozy`)**: the original glossy candy look, Fredoka/Nunito/Caveat, full gloss and depth.
+- A game that needs its own world difference adds a token to both blocks at the top of its CSS (e.g. `--tm-brass`, steel in
+  Grounded, brass in Approachable) and reads it; never `[data-world=…] .thing`. Canvas code reads `useWorld()` (GutRun's
+  type, GardenPlot's sky). Confetti only in the Approachable world.
+- Food pictures: `kit/FoodSprite.jsx` renders both: a real photo (`kit/photos.js`, from the atlas images) or a flat muted
+  token in Grounded; the voxel sprite or glossy emoji token in Approachable.
+- Hub: head + genre tab row (`data-group`) + 3 cabinets + "Show more" = at most 6 entities at 390 and 1280 px. Each cabinet
+  is one link (`data-entity`). The sticker book is the "Stickers" tab on the hub and a closed fold under each game.
+
+## Data and checks
+- Games never import `src/atlas/data/*.json` directly (vite puts all of it in the 636 KB-gzip `atlas-data` chunk). Use the
+  extracts in `src/play/data/` (`atlas-images.json`, `atlas-kitchen.json`, `atlas-myths.json`), copied unchanged by
+  `node scripts/play/build-play-data.mjs`. Facts that were not in the repo live in `src/play/data/sources.json` with URL,
+  date read and the source's own words; a game shows only those quotes.
+- Every game ends with a closed **"Where this comes from"** panel (`kit/Sources.jsx`) listing each source behind the facts
+  on screen, and photo credits.
+- `node scripts/play/check-play.mjs`: extracts current, registry entries complete (file, tab, photo, articles), quote keys
+  exist, no lens-breaking CSS, no hand-typed nutrient numbers, no banned words.
+
+## Round 2 games (2026-11-02)
+| Game | Genre | Facts on screen → source |
+|---|---|---|
+| Knead the Dough | Rhythm | gluten from glutenin + gliadin with water and kneading; resting makes dough less elastic (IFST); atta per 100 g (IFCT 2017); dal-paratha tip (article kal-ka-khana-remix). Beat and spring-back are labelled illustrations. |
+| Pantry Tetris | Packing puzzle | keeping times from `kitchen.json` (`pantry[].keeps`, `storage[].numbers`: USDA FSIS, FoodSafety.gov, UK FSA, Ohio State Extension, McCormick). Items go only where the data gives a time. |
+| Spice Spell | Word game | clue = `kitchen.json pantry[].why` (answer blanked); card = `keeps`. |
+| Myth Busters | Detective | `myths.json` claim, origin, era, evidence, verdict, truth, kernel, refs (everyday myths only; no dangerous / medical / pregnancy rows). |
+| Thali Deck | Deck builder | Healthy Eating Plate proportions and lines (Harvard T.H. Chan; `sources.json hsph-plate`); per-100 g numbers from the deck. |
+| Kitchen Garden | Seasons / management | cool- vs warm-season crops and when to sow (Penn State Extension; `sources.json psu-cool-warm`); per-100 g harvest numbers from the deck. Weeks are pacing. |
+
+## Image gaps (for the imagery pass)
+- Grounded food photos exist for 12 of 44 deck foods (`kit/photos.js`). Missing (flat muted token today): moong dal, chana
+  dal, rajma, soya beans, tofu, paneer, chicken breast, cod fillet, Greek yogurt, milk, cheddar, peanuts, til, walnuts, white
+  rice, atta, spinach, drumstick leaves, amaranth, methi, kale, broccoli, cauliflower, green peas, okra, amla, orange, banana,
+  apple, dates, potato, coconut. (The atlas images for chicken, cod, spinach, soybean, sesame and walnut show the live
+  animal, plant or a botanical drawing, so they were not used.)
+- Game-specific Grounded art still drawn in CSS: the dough ball (Knead), shelf/fridge/freezer plan (Pantry), steel thali
+  (Thali Deck), raised beds (Kitchen Garden), the Guard the Night bedroom and the Long Way Down tube (muted by filter only).
+- Cabinet photo for Guard the Night is tea leaves (`Camellia sinensis`); a coffee-cup or bedside photo would fit better.
+
+## Look and feel (Approachable world; the Grounded world tones these down through the tokens above)
 - Poppy and physical: springs (framer-motion), squash-and-stretch on landing, particle bursts on success, floating
   "+9 g protein" pops, a little screen-shake on a combo (not under reduced motion), CSS 3D (perspective, `rotateX` boards,
   `translateZ` layers) for depth. Board tiles look like glossy candy or voxel blocks, not flat buttons.
-- Palette: the story tokens (`--g-mango`, `--g-tomato`, `--g-pea`, `--g-lemon`, `--teal`, `--indigo`, `--paper-3`, `--ink`).
-  The arcade background is dark ink; the game board can be its own lit surface.
+- Palette: the story tokens (`--g-mango`, `--g-tomato`, `--g-pea`, `--g-lemon`, `--teal`, `--indigo`, `--paper-3`, `--ink`),
+  re-pointed per world inside the arcade. The page follows the world; the stage is the dark lit surface.
 - Works at 360 px wide with touch (pointer events, tap targets ≥ 44 px), and with keyboard (arrow keys / Enter / Space).
 - 60 fps: animate transform and opacity; one requestAnimationFrame loop at most; no layout thrash in loops.
 - No new npm dependencies.

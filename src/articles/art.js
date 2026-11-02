@@ -2,6 +2,7 @@
 // the story's manifest (public/story/). Same contract as src/story/art.js: nothing renders until `ready: true`.
 // Images: Google Gemini (white ground keyed to alpha WebP); videos: Google Flow (Veo), 960 px mp4 + poster.
 import { STORY_ART } from "../story/art";
+import REAL from "./art-real-lite.json";
 
 export const ARTICLE_ART = {
   "a-winter-window":   { kind: "img", aspect: "737 / 572",   ready: true, alt: "", style: "watercolour: dal and chai on a brownstone windowsill, snow at dusk" },
@@ -76,6 +77,13 @@ export function artSrc(key) {
   return a ? `${BASE}${a.dir}/${key}.${a.kind === "video" ? "mp4" : "webp"}` : "";
 }
 export const artPoster = (key) => artSrc(key).replace(/\.mp4$/, ".webp");
+
+/** Grounded twin: an openly licensed photograph per article slug (scripts/images/fetch-article-photos.mjs writes
+ *  art-real.json with full licence data and this lite runtime slice). null when the article has none on purpose. */
+export function artReal(slug) {
+  const r = REAL[slug];
+  return r ? { src: `${BASE}articles/real/${slug}.webp`, alt: r.alt, w: r.w, h: r.h, credit: r.credit, page: r.page } : null;
+}
 
 /** A clip per season (and two festivals) for the library's year ribbon and for articles with that motif. */
 export const SEASON_CLIP = { winter: "v-winter", spring: "v-spring", summer: "v-summer", fall: "v-fall", diwali: "v-diwali", ramadan: "v-ramadan" };

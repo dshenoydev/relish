@@ -1,33 +1,47 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Homepage from './homepage';
 import ArticleApp from './article';
 import ProfileApp from './creator';
 import GoalApp from './goal';
 import WelcomePage from './welcome';
-import RouteTransition from './ui/RouteTransition';
+import VersionSwitch from './ui/VersionSwitch';
+import WorldAsk from './ui/WorldAsk';
+import Lens from './ui/Lens';
+import { bootAccounts } from './account/boot';
 
 import leanConfig from './config/lean';
 import strengthConfig from './config/strength';
 import longevityConfig from './config/longevity';
 
+const Home = lazy(() => import('./home/Home'));
+const DiyaPage = lazy(() => import('./home/DiyaPage'));
 const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
-const StoryPage = lazy(() => import('./story/StoryPage'));
 const LibraryPage = lazy(() => import('./articles/LibraryPage'));
 const ArticlePage = lazy(() => import('./articles/ArticlePage'));
 const AudiencePage = lazy(() => import('./articles/AudiencePage'));
 const PlayPage = lazy(() => import('./play/PlayPage'));
 const YouPage = lazy(() => import('./you/YouPage'));
 const GlossaryPage = lazy(() => import('./glossary/GlossaryPage'));
-const plating = <div style={{ padding: 48, fontFamily: "Georgia, serif" }}>Plating it up…</div>;
+const NutrientsIndex = lazy(() => import('./nutrients/NutrientsIndex'));
+const NutrientPage = lazy(() => import('./nutrients/NutrientPage'));
+const PlatePage = lazy(() => import('./plate/PlatePage'));
+const FoodsIndex = lazy(() => import('./foods/FoodsIndex'));
+const FoodPage = lazy(() => import('./foods/FoodPage'));
+const AccountPage = lazy(() => import('./account/AccountPage'));
+const PrivacyPage = lazy(() => import('./account/PrivacyPage'));
+const BodyPage = lazy(() => import('./body/BodyPage'));
+// resumes account sync on any page for a device that is already signed in; compiles to nothing with VITE_ACCOUNTS off
+bootAccounts();
+const loading =<div className="rl-page" style={{ padding: 48 }} aria-busy="true" />;
+const L = (el) => <Suspense fallback={loading}>{el}</Suspense>;
 
 export default function App() {
   return (
     <>
-    <RouteTransition />
     <Routes>
-      <Route path="/" element={<Homepage />} />
-      {/* the atlas preview redirects / to /story, so the homepage is also reachable here */}
+      <Route path="/" element={L(<Home />)} />
+      {/* the v1 homepage (main's) stays reachable */}
       <Route path="/home" element={<Homepage />} />
       <Route path="/article" element={<ArticleApp />} />
       <Route path="/creator" element={<ProfileApp />} />
@@ -35,17 +49,30 @@ export default function App() {
       <Route path="/strength" element={<GoalApp config={strengthConfig} />} />
       <Route path="/longevity" element={<GoalApp config={longevityConfig} />} />
       <Route path="/welcome" element={<WelcomePage />} />
-      <Route path="/atlas" element={<Suspense fallback={<div style={{ padding: 48, fontFamily: "Georgia, serif" }}>Unfolding the atlas…</div>}><AtlasPage /></Suspense>} />
-      <Route path="/articles" element={<Suspense fallback={plating}><LibraryPage /></Suspense>} />
-      <Route path="/articles/:slug" element={<Suspense fallback={plating}><ArticlePage /></Suspense>} />
-      <Route path="/for" element={<Suspense fallback={plating}><AudiencePage /></Suspense>} />
-      <Route path="/play" element={<Suspense fallback={plating}><PlayPage /></Suspense>} />
-      <Route path="/play/:id" element={<Suspense fallback={plating}><PlayPage /></Suspense>} />
-      <Route path="/you" element={<Suspense fallback={plating}><YouPage /></Suspense>} />
-      <Route path="/glossary" element={<Suspense fallback={plating}><GlossaryPage /></Suspense>} />
-      <Route path="/for/:id" element={<Suspense fallback={plating}><AudiencePage /></Suspense>} />
-      <Route path="/story" element={<Suspense fallback={<div style={{ padding: 48, fontFamily: "Georgia, serif" }}>Keeping it short…</div>}><StoryPage /></Suspense>} />
+      <Route path="/diya" element={L(<DiyaPage />)} />
+      <Route path="/nutrients" element={L(<NutrientsIndex />)} />
+      <Route path="/nutrients/:id" element={L(<NutrientPage />)} />
+      <Route path="/plate" element={L(<PlatePage />)} />
+      <Route path="/foods" element={L(<FoodsIndex />)} />
+      <Route path="/foods/:id" element={L(<FoodPage />)} />
+      <Route path="/atlas" element={L(<AtlasPage />)} />
+      <Route path="/articles" element={L(<LibraryPage />)} />
+      <Route path="/articles/:slug" element={L(<ArticlePage />)} />
+      <Route path="/for" element={L(<AudiencePage />)} />
+      <Route path="/for/:id" element={L(<AudiencePage />)} />
+      <Route path="/play" element={L(<PlayPage />)} />
+      <Route path="/play/:id" element={L(<PlayPage />)} />
+      <Route path="/you" element={L(<YouPage />)} />
+      <Route path="/glossary" element={L(<GlossaryPage />)} />
+      <Route path="/account" element={L(<AccountPage />)} />
+      <Route path="/privacy" element={L(<PrivacyPage />)} />
+      <Route path="/body" element={L(<BodyPage />)} />
+      {/* v2 retires the scroll story as a landing page (docs/v2-plan.md); v1 keeps it */}
+      <Route path="/story" element={<Navigate to="/" replace />} />
     </Routes>
+    <VersionSwitch />
+    <WorldAsk />
+    <Lens />
     </>
   );
 }

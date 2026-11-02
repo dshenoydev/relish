@@ -21,26 +21,42 @@ export const voiceOk = (id, sensitive, tags = []) =>
 
 const KEY = "relish-voice";
 const ASKED = "relish-voice-asked";
+/** "Match the look": no explicit voice, so each world reads its own default (worldVoice below). */
+export const AUTO = "auto";
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
+const drop = (k) => { try { localStorage.removeItem(k); } catch { /* private mode */ } };
+const valid = (v) => (VOICES.some((x) => x.id === v) ? v : null);
 
-/** The reader's chosen voice (?voice= in the URL wins, then localStorage), plus whether we've asked them yet. */
+/** The reader's explicit voice (?voice= in the URL wins, then localStorage), or null when they never picked one.
+ *  `voice` stays the old contract (explicit or Didi) for pages that only show one voice. v2 never asks: the site asks
+ *  the world question once (WorldAsk.jsx) and the world picks the voice; `asked`/`dismiss` are kept for old callers. */
 export function useVoice() {
-  const [voice, setVoiceState] = useState(() => {
+  const [explicit, setExplicit] = useState(() => {
     let v = null;
     try { v = new URLSearchParams(window.location.search).get("voice"); } catch { /* no window */ }
-    v = v || read(KEY) || DEFAULT_VOICE;
-    return VOICES.some((x) => x.id === v) ? v : DEFAULT_VOICE;
+    return valid(v) || valid(read(KEY));
   });
-  const [asked, setAsked] = useState(() => read(ASKED) === "1" || !!read(KEY));
   useEffect(() => {
-    const on = (e) => { if (e.key === KEY && e.newValue) setVoiceState(e.newValue); };
+    const on = (e) => { if (e.key === KEY) setExplicit(valid(e.newValue)); };
     window.addEventListener("storage", on);
     return () => window.removeEventListener("storage", on);
   }, []);
-  const setVoice = (v) => { setVoiceState(v); write(KEY, v); write(ASKED, "1"); setAsked(true); };
-  const dismiss = () => { write(ASKED, "1"); setAsked(true); };
-  return { voice, setVoice, asked, dismiss };
+  const setVoice = (v) => {
+    if (v === AUTO || !valid(v)) { setExplicit(null); drop(KEY); return; }
+    setExplicit(v); write(KEY, v); write(ASKED, "1");
+  };
+  const dismiss = () => write(ASKED, "1");
+  return { voice: explicit || DEFAULT_VOICE, explicit, setVoice, asked: true, dismiss };
+}
+
+/** The voice each world reads by default (docs/v2-plan.md "Two worlds"): Grounded → Quick (plain; Easy read on
+ *  sensitive topics), Approachable → Playful where the locks allow it, else Didi. `has(id)` says whether this article
+ *  has that overlay. Didi (the original) is always available and is the "Full version". */
+export function worldVoice(world, a, has) {
+  const ok = (id) => voiceOk(id, !!a?.sensitive, a?.tags || []) && (id === DEFAULT_VOICE || has(id));
+  const order = world === "real" ? ["quick", "easy"] : ["playful"];
+  return order.find(ok) || DEFAULT_VOICE;
 }
 
 /** Swap in a voice's words, step by step; anything the overlay leaves out stays in the default voice. */

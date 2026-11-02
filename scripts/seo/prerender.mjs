@@ -6,6 +6,9 @@
 //                          (Article + BreadcrumbList) and a readable static copy of the article inside #root
 //   articles/<slug>.md     a markdown twin of each article (llms.txt convention)
 //   articles.html, for.html, for/<id>.html, story.html, atlas.html, play.html, you.html
+//   nutrients.html, nutrients/<id>.html + .md (only articles released by --today / RELEASE_TODAY / today, per
+//                          src/content/release.json), plate.html, foods.html, diya.html, glossary.html
+//   index.html             the home head (title, description, static body; no canonical: it is also the SPA fallback)
 //   sitemap.xml, robots.txt, llms.txt, llms-full.txt
 // Each HTML file is the built index.html (same script/link tags, so the SPA still boots); createRoot replaces the
 // static copy on boot (no hydration). Nothing here invents content: every word comes from the JSON/JS sources.
@@ -15,7 +18,7 @@
 // The app links to /articles/<slug> without a slash, so `<slug>.html` gives crawlers a direct 200 at the canonical
 // URL instead of a redirect hop. See the _redirects note in scripts/atlas/deploy-atlas.mjs.
 //
-//   node scripts/seo/prerender.mjs [--dist <dir>] [--site <url>]     (SITE_URL env also works)
+//   node scripts/seo/prerender.mjs [--dist <dir>] [--site <url>] [--today YYYY-MM-DD]     (SITE_URL env also works)
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,7 +27,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
 const DIST = path.resolve(ROOT, arg("--dist") || "dist");
-const SITE = (arg("--site") || process.env.SITE_URL || "https://feat-nutrient-atlas.relish-nutrient-atlas.pages.dev").replace(/\/+$/, "");
+// production is relish.org.uk; preview deploys pass their own alias (scripts/atlas/deploy-atlas.mjs) and are noindex
+const SITE = (arg("--site") || process.env.SITE_URL || "https://relish.org.uk").replace(/\/+$/, "");
 const SITE_NAME = "Relish";
 const SITE_DESC = "Evidence-first whole-foods nutrition, South Asian-first. Every claim cited. No supplements, no ads.";
 const DEFAULT_IMAGE = "/story/title-fruit.webp";
@@ -69,6 +73,9 @@ const extractText = (file, re) => { const m = re.exec(rd(file)); return m ? m[1]
 const TEMPLATE_PATH = path.join(DIST, "index.html");
 if (!fs.existsSync(TEMPLATE_PATH)) { console.error(`prerender: ${TEMPLATE_PATH} not found; run vite build first`); process.exit(1); }
 const TEMPLATE = fs.readFileSync(TEMPLATE_PATH, "utf8")
+  // a previous run's home head/body in index.html (see "home" below), so re-running on the same build is safe
+  .replace(/\s*<!--seo:head-->[\s\S]*?<!--\/seo:head-->/, "")
+  .replace(/<div id="root"><!--seo:body-->[\s\S]*?<!--\/seo:body--><\/div>/, '<div id="root"></div>')
   // drop the site-wide defaults; each page writes its own
   .replace(/\s*<meta\s+name="description"[^>]*>/gi, "")
   .replace(/\s*<meta\s+property="og:[^"]*"[^>]*>/gi, "")
@@ -80,17 +87,18 @@ if (!/<div id="root"><\/div>/.test(TEMPLATE)) { console.error("prerender: index.
 // Minimal readable styling for the static copy, scoped so it cannot leak into the app (React replaces #root).
 const STATIC_CSS = `<style>.seo-static{max-width:42rem;margin:0 auto;padding:2rem 1rem 4rem;font:17px/1.6 Georgia,serif;color:#2a2018}.seo-static a{color:#7a2e1a}.seo-static h1{font-size:2rem;line-height:1.2}.seo-static nav,.seo-static footer,.seo-static .meta{font-size:.85em;color:#6b5a4a}</style>`;
 
-function page({ route, title, description, image, type = "website", ld = [], body, extraHead = "" }) {
+function page({ route, title, description, image, type = "website", ld = [], body, extraHead = "", canonical = true }) {
   const url = abs(route);
-  const img = image ? abs(image) : abs(DEFAULT_IMAGE);
+  const img = image ? (/^https?:/.test(image) ? image : abs(image)) : abs(DEFAULT_IMAGE);
   const head = [
+    "<!--seo:head-->",
     `<meta name="description" content="${esc(description)}" />`,
-    `<link rel="canonical" href="${esc(url)}" />`,
+    canonical ? `<link rel="canonical" href="${esc(url)}" />` : "",
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:type" content="${type}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
-    `<meta property="og:url" content="${esc(url)}" />`,
+    canonical ? `<meta property="og:url" content="${esc(url)}" />` : "",
     `<meta property="og:image" content="${esc(img)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
@@ -99,6 +107,7 @@ function page({ route, title, description, image, type = "website", ld = [], bod
     extraHead,
     ...ld.map((o) => `<script type="application/ld+json">${jsonLd(o)}</script>`),
     STATIC_CSS,
+    "<!--/seo:head-->",
   ].filter(Boolean).map((l) => `    ${l}`).join("\n");
   return TEMPLATE
     .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${esc(title)}</title>`)
@@ -399,9 +408,169 @@ const GAMES = extractConst("src/play/registry.js", "GAMES", { lazy: () => null }
     ld: [{ "@context": "https://schema.org", "@type": "WebPage", name: "Future You", description, url: abs(route), publisher: ORG }, crumbs(trail)] }));
 }
 
+// ---------- v2 pages: home, nutrients, plate, foods, diya, glossary ----------
+// The head (title + lede) of a v2 page, read from its <PageHead ...> in the JSX: plain strings or { real: "…" } pairs.
+// While a page is still the v2 stub, the fallback is used, so a half-built page never ships "This page is being built".
+function headOf(file, fallback) {
+  if (!fs.existsSync(path.join(ROOT, file))) return fallback;
+  const src = rd(file);
+  if (/STUB \(v2 foundation\)/.test(src)) return fallback;
+  const tag = (/<PageHead\b([\s\S]*?)\/?>/.exec(src) || [])[1] || "";
+  const prop = (name) => {
+    const m = new RegExp(`\\b${name}=(?:"([^"]*)"|\\{\\s*\\{[^}]*?real:\\s*"([^"]*)"|\\{\\s*"([^"]*)"\\s*\\})`).exec(tag);
+    return m ? (m[1] ?? m[2] ?? m[3]) : "";
+  };
+  const title = prop("title"), lede = prop("lede");
+  return { title: title || fallback.title, lede: lede || fallback.lede };
+}
+const TODAY = arg("--today") || process.env.RELEASE_TODAY || new Date().toISOString().slice(0, 10);
+const simplePage = (route, crumb, h, extraBody = [], { image, ld = [], type = "WebPage" } = {}) => {
+  const trail = route === "/" ? [[SITE_NAME, "/"]] : [[SITE_NAME, "/"], [crumb, route]];
+  const body = [`<main class="seo-static">`, navHtml(trail), `  <h1>${esc(h.title)}</h1>`, h.lede ? `  <p>${esc(h.lede)}</p>` : "", ...extraBody, footHtml(), `</main>`].filter(Boolean).join("\n");
+  writePage(route, page({ route, title: route === "/" ? `${SITE_NAME}: ${h.title}` : `${h.title} · ${SITE_NAME}`, description: mdText(h.lede || SITE_DESC), image, body,
+    ld: [{ "@context": "https://schema.org", "@type": type, name: h.title, description: mdText(h.lede || SITE_DESC), url: abs(route), publisher: ORG }, crumbs(trail), ...ld] }));
+};
+
+// nutrients: the bite-sized atlas (src/nutrients/data, generated by scripts/nutrients/build-nutrients.mjs)
+const NUT_DIR = path.join(ROOT, "src/nutrients/data");
+const nutIndex = fs.existsSync(path.join(NUT_DIR, "index.json")) ? readJSON("src/nutrients/data/index.json") : { groups: [], nutrients: [] };
+const nutOut = nutIndex.nutrients.filter((n) => n.release && n.release <= TODAY);
+const nutData = new Map(nutOut.map((n) => [n.id, readJSON(`src/nutrients/data/${n.id}.json`)]));
+const nutMd = new Map();
+for (const n of nutData.values()) {
+  const route = `/nutrients/${n.id}`;
+  const trail = [[SITE_NAME, "/"], ["Nutrients", "/nutrients"], [n.name, route]];
+  const S = n.refs;
+  const sup = (ids) => (ids?.length ? ` <sup>${ids.map((i) => `<a href="#src-${i}">[${i}]</a>`).join("")}</sup>` : "");
+  const supMd = (ids) => (ids?.length ? ` [${ids.join(", ")}]` : "");
+  // sections as [heading, [{ text, refs }], isList]: rendered both as HTML and as the markdown twin
+  const d = n.deep;
+  const sections = [
+    ["What it does for you", [{ text: n.does.real }], false],
+    ["Where to get it", n.foods.slice(0, 5).map((f) => ({ text: `${f.food}: ${f.amount}${f.sa ? " (South Asian)" : ""}`, refs: f.refs })), true],
+    n.need ? ["How much", [...n.need.rows.map((r) => ({ text: `${r.label}: ${r.text}` })), ...(n.need.turnover ? [{ text: `Turnover: ${n.need.turnover}` }] : [])].map((x, i, a) => (i === a.length - 1 ? { ...x, refs: n.need.refs } : x)), true] : null,
+    n.risk ? ["Signs you're short, and who's at risk", [
+      ...(n.risk.signs ? [{ text: `${n.risk.name ? n.risk.name + ". " : ""}${n.risk.signs}`, refs: n.risk.refs }] : []),
+      ...(n.risk.india ? [{ text: `In India. ${n.risk.india}`, refs: n.risk.refs }] : []),
+      ...n.risk.conditional.map((c) => ({ text: `${c.state}${c.evidence ? ` (${c.evidence} evidence)` : ""}: ${c.effect}`, refs: c.refs })),
+    ], false] : null,
+    ["Deep dive: the full atlas entry", [
+      ...(d.why ? [{ text: d.why }] : []),
+      ...d.reactions.map((r) => ({ text: `${r.name}${r.role ? `: ${r.role}` : ""}${r.enzyme ? `. ${r.enzyme}` : ""}${r.where ? `. ${r.where}` : ""}`, refs: r.refs })),
+      ...(n.foods.length > 5 ? n.foods.slice(5).map((f) => ({ text: `${f.food}: ${f.amount}`, refs: f.refs })) : []),
+      ...(d.deficiency?.global ? [{ text: `Worldwide. ${d.deficiency.global}`, refs: d.deficiency.refs }] : []),
+      ...(d.deficiency?.india && d.deficiency.india !== n.risk?.india ? [{ text: `India. ${d.deficiency.india}`, refs: d.deficiency.refs }] : []),
+      ...(d.excess ? [{ text: `Too much. ${d.excess.text}`, refs: d.excess.refs }] : []),
+      ...(d.evolution ? [{ text: `Why we cannot simply make it. ${d.evolution.text}`, refs: d.evolution.refs }] : []),
+      ...(d.concentrators?.text ? [{ text: `The creatures that carry it. ${d.concentrators.text}`, refs: d.concentrators.refs }] : []),
+      ...d.ancestry.map((a) => ({ text: `${a.population}: ${a.claim}${a.practical ? ` ${a.practical}` : ""}`, refs: a.refs })),
+      ...d.deeper.map((x) => ({ text: `${x.title}. ${x.body}`, refs: x.refs })),
+    ], false],
+  ].filter((s) => s && s[1].some((x) => x.text));
+  const description = mdText(`${n.lede.real} ${n.does.real}`).slice(0, 300);
+  const body = [
+    `<main class="seo-static">`, navHtml(trail), `  <article>`,
+    `  <header>\n    <p class="meta">${esc(n.classLabel)} · ${esc(n.statusLabel)}</p>\n    <h1>${esc(n.name)}</h1>\n    <p>${esc(n.lede.real)}</p>\n  </header>`,
+    ...sections.map(([h, items, list]) => `  <section>\n    <h2>${esc(h)}</h2>\n${list
+      ? `    <ul>\n${items.map((x) => `      <li>${esc(x.text)}${sup(x.refs)}</li>`).join("\n")}\n    </ul>`
+      : items.map((x) => `    <p>${esc(x.text)}${sup(x.refs)}</p>`).join("\n")}\n  </section>`),
+    S.length ? `  <section>\n    <h2>Sources</h2>\n    <ol>\n${S.map((r) => `      <li id="src-${r.n}"><a href="${esc(safeUrl(r.url))}" rel="noopener">${esc(r.title)}</a>${r.publisher ? ` (${esc(r.publisher)}${r.year ? `, ${esc(r.year)}` : ""})` : ""}</li>`).join("\n")}\n    </ol>\n  </section>` : "",
+    `  <p><a href="/nutrients">All nutrients</a> · <a href="/plate">The plate</a> · <a href="/atlas#n=${esc(n.id)}">In the full atlas</a></p>`,
+    `  </article>`, footHtml(`<a href="${route}.md">Markdown version</a> · `), `</main>`,
+  ].filter(Boolean).join("\n");
+  writePage(route, page({
+    route, title: `${n.name}: what it does, where to get it, how much · ${SITE_NAME}`, description, type: "article", body,
+    image: n.image?.real?.kind === "photo" ? n.image.real.src : undefined,
+    ld: [{ "@context": "https://schema.org", "@type": "Article", headline: n.name, description, url: abs(route), mainEntityOfPage: abs(route), inLanguage: "en",
+      about: { "@type": "Thing", name: n.name }, datePublished: n.release, author: ORG, publisher: ORG, isAccessibleForFree: true,
+      citation: S.filter((r) => safeUrl(r.url)).map((r) => ({ "@type": "CreativeWork", name: r.title, url: r.url })) }, crumbs(trail)],
+    extraHead: `<link rel="alternate" type="text/markdown" href="${esc(abs(route))}.md" />`,
+  }), n.release);
+  const md = [
+    `# ${mdText(n.name)}`, "", `> ${mdText(n.lede.real)}`, "", `URL: ${abs(route)}  `, `Kind: ${n.classLabel} · ${n.statusLabel}  `, `Published: ${n.release}`, "",
+    ...sections.flatMap(([h, items, list]) => [`## ${h}`, "", ...items.flatMap((x) => (list ? [`- ${mdText(x.text)}${supMd(x.refs)}`] : [`${mdText(x.text)}${supMd(x.refs)}`, ""])), ...(list ? [""] : [])]),
+    ...(S.length ? ["## Sources", "", ...S.map((r) => `${r.n}. ${safeUrl(r.url) ? `[${mdLinkText(r.title)}](${r.url})` : mdText(r.title)}`), ""] : []),
+  ].join("\n");
+  writeFile(`nutrients/${n.id}.md`, md);
+  written.md.push(`nutrients/${n.id}`);
+  nutMd.set(n.id, md);
+}
+{
+  const route = "/nutrients";
+  const h = headOf("src/nutrients/NutrientsIndex.jsx", { title: "One nutrient at a time", lede: "Short, sourced articles: what each nutrient does, where to get it and how much you need." });
+  const gl = nutIndex.groups.map((g) => ({ ...g, items: nutOut.filter((n) => n.group === g.id) })).filter((g) => g.items.length);
+  simplePage(route, "Nutrients", h, [
+    ...gl.map((g) => `  <section>\n    <h2>${esc(g.label)}</h2>\n    <ul>\n${g.items.map((n) => `      <li><a href="/nutrients/${esc(n.id)}">${esc(n.name)}</a>: ${esc(n.line.real)}</li>`).join("\n")}\n    </ul>\n  </section>`),
+    `  <p><a href="/atlas">The full atlas</a> · <a href="/plate">The plate</a></p>`,
+  ], { type: "CollectionPage" });
+}
+
+// the other v2 pages: head + a short static body (their own agents own the JSX; text is read from it once built)
+const GLOSS = readJSON("src/content/glossary.json").entries || [];
+{
+  const h = headOf("src/plate/PlatePage.jsx", { title: "The plate", lede: "Build a day of whole-food meals and watch the nutrient bar fill: the interactive plate from the Relish atlas." });
+  simplePage("/plate", "The plate", h, [`  <p><a href="/nutrients">Nutrients, one at a time</a> · <a href="/atlas">The full atlas</a></p>`]);
+}
+{
+  const h = headOf("src/foods/FoodsIndex.jsx", { title: "Foods, inside and out", lede: "Everyday foods, part by part, and where in each one the nutrients sit." });
+  // when the foods agent ships a data index (src/foods/data/index.json: [{ id, name }] or { foods: [...] }), list it
+  // one file per food (src/foods/data/<id>.json, written by scripts/foods/build-anatomy.mjs); words are { real, cozy }
+  const real = (v) => (v && typeof v === "object" ? v.real ?? v.cozy : v);
+  const FD = path.join(ROOT, "src/foods/data");
+  const foods = fs.existsSync(FD) ? fs.readdirSync(FD).filter((f) => f.endsWith(".json") && f !== "index.json")
+    .map((f) => readJSON(`src/foods/data/${f}`)).filter((x) => x?.id && x.name).map((x) => ({ ...x, name: real(x.name), lede: real(x.lede) })) : [];
+  for (const x of foods) {
+    simplePage(`/foods/${x.id}`, x.name, { title: x.name, lede: x.lede || "" }, [
+      `  <p>${esc(real(x.view) || "")}</p>`,
+      `  <p>Numbers are USDA FoodData Central values per 100 g of each part. <a href="/foods">All foods</a> · <a href="/nutrients">Nutrients</a></p>`,
+    ]);
+  }
+  simplePage("/foods", "Foods", h, [
+    foods.length ? `  <ul>\n${foods.map((x) => `    <li><a href="/foods/${esc(x.id)}">${esc(x.name || x.title)}</a></li>`).join("\n")}\n  </ul>` : "",
+    `  <p><a href="/nutrients">Nutrients, one at a time</a> · <a href="/plate">The plate</a></p>`,
+  ], { type: "CollectionPage" });
+}
+{
+  const h = headOf("src/body/BodyPage.jsx", { title: "Digestion simulator", lede: "Follow a fruit from the first bite: where it goes, how its energy is extracted, stored and lost, with every rate sourced." });
+  simplePage("/body", "Digestion simulator", { title: h.title || "Digestion simulator", lede: h.lede }, [
+    `  <p>Sources for every rate are listed on the page. <a href="/foods/apple">Inside an apple</a> · <a href="/nutrients">Nutrients</a></p>`,
+  ]);
+}
+{
+  const h = headOf("src/home/DiyaPage.jsx", { title: "Diya", lede: "Meet Diya Shenoy, who runs Relish, and how coaching with her works." });
+  simplePage("/diya", "Diya", h, [`  <p><a href="/articles">Read the articles</a> · <a href="/nutrients">Nutrients</a></p>`], { type: "AboutPage" });
+}
+{
+  const h = headOf("src/glossary/GlossaryPage.jsx", { title: "Words, decoded", lede: "" });
+  const lede = h.lede && !/\$\{/.test(h.lede) ? h.lede : `${GLOSS.length} words you'll meet on Relish: what each one means, and what it quietly implies.`;
+  simplePage("/glossary", "Glossary", { title: h.title, lede }, [
+    `  <dl>\n${GLOSS.map((e) => `    <dt id="g-${esc(e.id)}"><strong>${esc(e.term)}</strong></dt>\n    <dd>${esc(e.short)}${e.connotation ? ` ${esc(e.connotation)}` : ""}${(e.links || []).length ? ` (${e.links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join(", ")})` : ""}</dd>`).join("\n")}\n  </dl>`,
+  ], { type: "DefinedTermSet" });
+}
+
+// home: "/" is index.html itself. Cloudflare Pages also serves index.html as the SPA fallback for any route without a
+// file, so it gets the home title, description and a static body but NO canonical/og:url (a fallback route must not
+// claim to be "/"). The markers let a re-run strip it again (see TEMPLATE above).
+{
+  const h = headOf("src/home/Home.jsx", { title: "Eat with evidence", lede: SITE_DESC });
+  const trail = [[SITE_NAME, "/"]];
+  const description = mdText(h.lede || SITE_DESC);
+  const body = [
+    `<!--seo:body--><main class="seo-static">`, `  <h1>${esc(SITE_NAME)}: ${esc(h.title)}</h1>`, `  <p>${esc(description)}</p>`,
+    `  <ul>`, `    <li><a href="/articles">Read: the mini-articles</a></li>`, `    <li><a href="/nutrients">Nutrients, one at a time</a></li>`,
+    `    <li><a href="/plate">The plate</a></li>`, `    <li><a href="/diya">Diya</a></li>`, `  </ul>`,
+    footHtml(), `</main><!--/seo:body-->`,
+  ].join("\n");
+  const html = page({ route: "/", title: `${SITE_NAME}: ${h.title}`, description, body, canonical: false,
+    ld: [{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: abs("/"), description, publisher: ORG }, crumbs(trail)] })
+    .replace(`<div id="root">\n<!--seo:body-->`, `<div id="root"><!--seo:body-->`).replace(`<!--/seo:body-->\n</div>`, `<!--/seo:body--></div>`);
+  writeFile("index.html", html);
+}
+
 // ---------- sitemap ----------
 {
-  const urls = [{ loc: abs("/") }, ...written.urls];
+  // /story is a client redirect to / in v2, so it is not listed (its static page stays for old links)
+  const urls = [{ loc: abs("/") }, ...written.urls.filter((u) => u.loc !== abs("/story"))];
   const body = urls.map((u) => `  <url><loc>${xml(u.loc)}</loc>${u.lastmod ? `<lastmod>${xml(u.lastmod)}</lastmod>` : ""}</url>`).join("\n");
   writeFile("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
 }
@@ -435,13 +604,20 @@ const GAMES = extractConst("src/play/registry.js", "GAMES", { lazy: () => null }
     "",
     "## Start here",
     "",
-    `- [The Short Version](${abs("/story")}): ${mdText(CHAPTERS[0]?.steps?.map((s) => s.text).join(" "))}`,
+    `- [Home](${abs("/")}): ${SITE_DESC}`,
     `- [All articles](${abs("/articles")}): every article, grouped by kind`,
+    `- [Nutrients](${abs("/nutrients")}): one short, sourced article per nutrient (what it does, where to get it, how much, who is at risk); new ones every week`,
+    `- [The plate](${abs("/plate")}): the interactive plate: build a day of meals and watch the nutrient bar fill`,
+    `- [Diya](${abs("/diya")}): who runs Relish, and coaching`,
     `- [Who it's for](${abs("/for")}): landing pages by reader (${AUD.map((x) => x.name).join(", ")})`,
     "",
+    ...(nutData.size ? ["## Nutrients", "", ...[...nutData.values()].map((n) => `- [${mdLinkText(n.name)}](${abs(`/nutrients/${n.id}`)}.md): ${mdText(n.lede.real)}`), ""] : []),
     ...groups.flatMap((g) => [`## Articles: ${g.label}`, "", ...g.items.map((a) => `- [${mdLinkText(a.title)}](${abs(`/articles/${a.slug}`)}.md): ${mdText(a.dek)}`), ""]),
     "## Optional",
     "",
+    `- [Glossary](${abs("/glossary")}): ${GLOSS.length} words you'll meet on Relish, defined`,
+    `- [Foods](${abs("/foods")}): everyday foods, part by part`,
+    `- [The Short Version](${abs("/story")}): ${mdText(CHAPTERS[0]?.steps?.map((s) => s.text).join(" "))}`,
     `- [An Atlas of Nutrients](${abs("/atlas")}): plates on every essential nutrient, where it is found and what it does`,
     ...AUD.map((x) => `- [${mdLinkText(x.name)}](${abs(`/for/${x.id}`)}): ${mdText(x.title)}`),
     `- [The Relish Arcade](${abs("/play")}): small games built on real food tables and sourced articles`,
@@ -456,9 +632,11 @@ const GAMES = extractConst("src/play/registry.js", "GAMES", { lazy: () => null }
     `> ${SITE_DESC} ${articles.length} articles. Source: ${abs("/llms.txt")}`,
     "",
     ...articles.map((a) => `${mdTwins.get(a.slug).replace(/^# /, "# ")}\n\n---\n`),
+    ...[...nutMd.values()].map((md) => `${md}\n\n---\n`),
   ];
   writeFile("llms-full.txt", full.join("\n"));
 }
 
 console.log(`prerender: ${written.html.length} HTML pages (${articles.length} articles), ${written.md.length} markdown twins, sitemap ${written.urls.length + 1} URLs, robots.txt, llms.txt, llms-full.txt -> ${path.relative(ROOT, DIST) || DIST}`);
+console.log(`prerender: ${nutData.size}/${nutIndex.nutrients.length} nutrient articles released as of ${TODAY} (src/content/release.json); home head written into index.html`);
 console.log(`prerender: site ${SITE}; git dates for ${articles.filter((a) => DATES.has(a.file)).length}/${articles.length} articles`);

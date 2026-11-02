@@ -4,11 +4,12 @@ import { Refs, Evidence, Snapshot, Chip, Fold } from "../ui";
 import { NUTRIENTS, coverage } from "./engine";
 import { KitchenControls, KitchenOutputs } from "./KitchenPlan";
 import { PRESETS, usePlanState, usePlanModel, n0, KEY_TO_ID as INDEX_ID } from "./planStore";
+import { PATTERNS, GOALS, gapNotes } from "./plannerData";
 
 const INTENSITY = [["light", "Easy"], ["moderate", "Steady"], ["vigorous", "Hard"]];
-export const PATTERNS = [["omnivore", "Everything"], ["pescatarian", "Pescatarian"], ["eggetarian", "Eggetarian"], ["vegetarian", "Vegetarian"], ["vegan", "Vegan"]];
 const EXCLUDES = [["dairy", "No dairy"], ["gluten", "No gluten"], ["nuts", "No nuts"], ["soy", "No soy"], ["sesame", "No sesame"]];
-export const GOALS = [["maintain", "Hold steady"], ["lean", "Lean out slowly"], ["gain", "Build"]];
+// PATTERNS, GOALS and gapNotes live in plannerData.js (light, shared with /plate); re-exported for old imports.
+export { PATTERNS, GOALS, gapNotes };
 
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: d }) : "—");
 
@@ -66,13 +67,6 @@ function Bars({ day, targets, onOpenNutrient }) {
       })}
     </ul>
   );
-}
-// Map the planner's camelCase nutrient keys to the atlas nutrient ids used in adjustments.
-const KEY_TO_ID = { vitaminD: "vitamin-d", vitaminB12: "vitamin-b12", omega3: "omega-3-dha", vitaminA: "vitamin-a", vitaminC: "vitamin-c" };
-export function gapNotes(t, k) {
-  const id = KEY_TO_ID[k] || k;
-  const adjs = [...(t.pattern?.adjustments || []), ...t.protos.filter((p) => p.sessions > 0).flatMap((p) => p.def.adjustments || [])];
-  return adjs.filter((a) => a.nutrient === id || a.key === k);
 }
 function Gaps({ avg, t, onOpenNutrient }) {
   const cov = coverage(avg, t);

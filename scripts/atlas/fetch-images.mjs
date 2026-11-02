@@ -36,7 +36,8 @@ let i = 0;
 async function worker() {
   while (i < list.length) {
     const t = list[i++];
-    if (prev[t]?.thumb) { out[t] = prev[t]; continue; }
+    // keep resolved entries (with their licence fields) and entries scripts/images/fetch-licences.mjs dropped as non-free
+    if (prev[t]?.thumb || prev[t]?.dropped) { out[t] = prev[t]; continue; }
     await new Promise((r) => setTimeout(r, 700)); // stay under Wikipedia's REST rate limit
     try {
       const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, "_"))}`, { headers: { "user-agent": UA } });
@@ -58,7 +59,8 @@ await Promise.all(Array.from({ length: 2 }, worker));
 
 // verify the rewritten 400px thumbnails actually exist; fall back to the API's own URL if not
 for (const [t, v] of Object.entries(out)) {
-  const r = await fetch(v.thumb, { method: "HEAD", headers: { "user-agent": UA } }).catch(() => null);
+  if (!v.thumb) continue;
+  const r =await fetch(v.thumb, { method: "HEAD", headers: { "user-agent": UA } }).catch(() => null);
   if (!r || !r.ok) {
     const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, "_"))}`, { headers: { "user-agent": UA } });
     const j = res.ok ? await res.json() : {};
@@ -69,4 +71,5 @@ for (const [t, v] of Object.entries(out)) {
 
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
 console.log(`${Object.keys(out).length}/${titles.size} titles resolved to images`);
+console.log("Next: node scripts/images/fetch-licences.mjs (adds licence + author, drops non-free images)");
 if (missing.length) console.log("No image for:\n  " + missing.join("\n  "));

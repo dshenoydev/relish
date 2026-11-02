@@ -1,71 +1,57 @@
-// The article reading engine ("big read", docs/articles-reading.md). Each step is a tall slot whose text block sticks
-// while its beats (sentences) appear one scroll at a time; the scene (art + cue sticker) sits beside the text on
-// desktop and tucks into the bottom corner on phones, so the words stay big and the pictures stay in the background.
-// Reduced motion and "just the text" show every beat at once. Screen readers always get the whole step.
-import { useRef, useState } from "react";
-import { useScroll, useMotionValueEvent } from "framer-motion";
-import { useReducedMotion } from "../story/motion";
-import { useActiveStep } from "../story/scrollyCore";
-import { SourcePill } from "../story/bitsLite";
-import { SceneCtx } from "../story/sceneCtx";
-import { beatsOf, markParts } from "./beats";
-import { useGlossify, capFor } from "../glossary/glossify";
+// One article section, v2 (docs/v2-plan.md): plain paragraphs, no scroll-driven beats, highlighter or sticky art.
+// Default is the trimmed text for each world (Grounded: Quick, Approachable: Playful/Didi; see voices.js worldVoice);
+// "Full version" swaps in the original Didi text. Both worlds' words are in the DOM and CSS picks one (<W>), so the UV
+// lens shows the other world's words. Every step keeps its source link in both views, and steps that carry a safety
+// line, helpline or a number the trimmed text dropped always show the original words (ArticlePage decides that).
+// File name kept from v1 (the "big read" engine) so history stays in one place.
+import { W } from "../ui/world.jsx";
+import Icon from "../ui/Icon.jsx";
 
-function Beats({ beats, mark, shown, gk = "" }) {
-  const gloss = useGlossify();
-  const budget = { left: capFor(beats.join(" ")) }; // glossary underlines: ~1 per 25 words across the whole step
-  let marked = false;
-  return beats.map((b, k) => {
-    const parts = !marked ? markParts(b, mark) : null;
-    if (parts) marked = true;
-    const state = k < shown - 1 ? "is-past" : k === shown - 1 ? "is-now" : "is-next";
-    return (
-      <span key={k} className={`rd-beat ${state}`}>
-        {parts ? <>{gloss(parts[0], `${gk}.${k}a`, budget)}<mark className="rd-mark">{parts[1]}</mark>{gloss(parts[2], `${gk}.${k}c`, budget)}</> : gloss(b, `${gk}.${k}`, budget)}
-        {k < beats.length - 1 ? " " : ""}
-      </span>
-    );
-  });
-}
-
-function Step({ step, i, setRef, isActive, icon, still, glossKey = "" }) {
-  const beats = beatsOf(step);
-  const slot = useRef(null);
-  const [shown, setShown] = useState(still ? beats.length : 1);
-  const { scrollYProgress } = useScroll({ target: slot, offset: ["start 70%", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (still) return;
-    const n = Math.min(beats.length, 1 + Math.floor(p * 1.25 * beats.length));
-    setShown((s) => Math.max(s, n));
-  });
-  const all = still || shown >= beats.length;
+export function Src({ src }) {
+  if (!src?.url) return null;
   return (
-    <div className="rd-slot" ref={(el) => { slot.current = el; setRef(i)(el); }} data-step={i} style={{ "--beats": beats.length }}>
-      <article className={`rd-step${isActive ? " is-active" : ""}${all ? " is-done" : ""}`}>
-        {icon && <span className="rd-icon" aria-hidden="true">{icon}</span>}
-        <p className="rd-text"><Beats beats={beats} mark={step.mark} shown={still ? beats.length : shown} gk={`${glossKey}.${i}`} /></p>
-        {step.fact?.src?.url && <div className={`rd-src${all ? " is-on" : ""}`}><SourcePill src={step.fact.src} /></div>}
-      </article>
-    </div>
+    <a className="ar2-src" href={src.url} target="_blank" rel="noopener noreferrer" title={src.title}
+      aria-label={`Source: ${src.title || src.url} (opens in a new tab)`}>
+      <Icon name="source" size={13} /> <span className="ar2-src-t">{src.title || "Source"}</span>
+    </a>
   );
 }
 
-export default function ReadScrolly({ steps = [], side = "left", Scene, sceneProps = {}, icons = [], still = false, glossKey = "" }) {
-  const reduced = useReducedMotion();
-  const [active, setRef] = useActiveStep(steps.length);
-  const cue = steps[active]?.cue || "";
-  return (
-    <div className={`rd-scrolly rd-side-${side}`}>
-      <div className="rd-scene" aria-hidden="true">
-        <SceneCtx.Provider value={{ active, count: steps.length }}>
-          {Scene && <Scene cue={cue} active={active} count={steps.length} steps={steps} reduced={!!reduced} {...sceneProps} />}
-        </SceneCtx.Provider>
-      </div>
-      <div className="rd-steps">
-        {steps.map((s, i) => (
-          <Step key={i} step={s} i={i} setRef={setRef} isActive={i === active} icon={icons[i] || null} still={still || !!reduced} glossKey={glossKey} />
-        ))}
-      </div>
+/** `steps`: the original steps (text + resolved fact.src). `real`/`cozy`: the trimmed text per step for each world
+ *  (null = that world shows the original). `gloss(variant, text, key)` underlines glossary words per variant. */
+export default function SectionText({ steps = [], real, cozy, full, onFull, gloss, k = "" }) {
+  const para = (text, j, variant) => gloss(variant, text, `${variant}:${k}.${j}`);
+  const short = (
+    <div className="ar2-text">
+      {steps.map((st, j) => {
+        const r = real ? real[j] : st.text, c = cozy ? cozy[j] : st.text;
+        return (
+          <p key={j}>
+            {r === c ? para(r, j, real ? "real" : "full") : <W real={para(r, j, "real")} cozy={para(c, j, "cozy")} />}
+            {st.fact?.src?.url && <> <Src src={st.fact.src} /></>}
+          </p>
+        );
+      })}
     </div>
+  );
+  const long = (
+    <div className="ar2-text is-full">
+      {steps.map((st, j) => (
+        <p key={j}>{para(st.text, j, "full")}{st.fact?.src?.url && <> <Src src={st.fact.src} /></>}</p>
+      ))}
+    </div>
+  );
+  // the toggle exists only in a world whose default text differs from the original
+  const btn = (
+    <button type="button" className="ar2-full-btn" aria-pressed={!!full} onClick={() => onFull(!full)}>
+      <Icon name={full ? "list" : "text"} size={15} />
+      {full ? <W real="Short version" cozy="Back to the short one" /> : <W real="Full version" cozy="Read Didi's full version" />}
+    </button>
+  );
+  return (
+    <>
+      {full ? long : short}
+      {(real || cozy) && <W real={real ? btn : null} cozy={cozy ? btn : null} />}
+    </>
   );
 }

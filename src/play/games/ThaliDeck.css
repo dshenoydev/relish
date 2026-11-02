@@ -1,0 +1,54 @@
+/* Thali Deck. Grounded: a steel thali seen from above, index cards with tabular numbers; Approachable: a brass thali
+   and glossy trading cards. Tokens only. */
+:root, [data-world="real"] {
+  --td-plate: radial-gradient(circle at 50% 50%, #e4e6e7 0 58%, #c9cdd0 60%, #eef0f1 63%, #b7bcc0 70%, #9aa0a5 72%);
+  --td-q: rgba(255, 255, 255, .35); --td-q-line: rgba(60, 66, 72, .28); --td-card: #f3f1ea; --td-ink: #1f2420; --td-card-r: 6px;
+  --td-card-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); --td-veg: #7d8f5a; --td-grain: #b39a6a; --td-protein: #a8573c; --td-dairy: #6f7d8c; --td-potato: #8d8a80;
+}
+[data-world="cozy"] {
+  --td-plate: radial-gradient(circle at 40% 35%, #fff4c9 0 20%, #f2cf6e 50%, #d9a441 62%, #fbe39a 66%, #b9832a 72%);
+  --td-q: rgba(255, 255, 255, .28); --td-q-line: rgba(124, 83, 20, .35); --td-card: #fffaf0; --td-ink: #3b2a24; --td-card-r: 16px;
+  --td-card-shadow: 0 5px 0 rgba(0, 0, 0, .25), inset 0 3px 0 #fff; --td-veg: #86a24c; --td-grain: #e3a33b; --td-protein: #c9452e; --td-dairy: #5b7bd5; --td-potato: #b27d2b;
+}
+.pk-g-thali-deck .td-table { display: grid; gap: 14px; }
+@media (min-width: 780px) { .pk-g-thali-deck .td-table { grid-template-columns: minmax(0, 1fr) 320px; align-items: center; } }
+.pk-g-thali-deck .td-plate { position: relative; width: min(100%, 360px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: var(--td-plate);
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; padding: 13%; gap: 4px; }
+.pk-g-thali-deck .td-plate.is-good { box-shadow: 0 0 0 4px var(--td-veg); }
+.pk-g-thali-deck .td-q { display: grid; place-items: center; align-content: center; gap: 2px; min-width: 0; padding: 4px; border: 1.5px dashed var(--td-q-line);
+  background: var(--td-q); color: var(--td-ink); cursor: pointer; font: 600 12px/1.15 var(--pk-ui); touch-action: manipulation; }
+.pk-g-thali-deck .td-q0 { border-radius: 100% 0 0 0; }
+.pk-g-thali-deck .td-q1 { border-radius: 0 100% 0 0; }
+.pk-g-thali-deck .td-q2 { border-radius: 0 0 0 100%; }
+.pk-g-thali-deck .td-q3 { border-radius: 0 0 100% 0; }
+.pk-g-thali-deck .td-q.has { border-style: solid; background: rgba(255, 255, 255, .55); }
+.pk-g-thali-deck .td-q:disabled { cursor: default; }
+.pk-g-thali-deck .td-q:focus-visible { outline: 3px solid var(--g-lemon); outline-offset: -3px; }
+.pk-g-thali-deck .td-qname { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+.pk-g-thali-deck .td-qhint { opacity: .65; }
+.pk-g-thali-deck .td-side { display: grid; gap: 10px; justify-items: stretch; }
+.pk-g-thali-deck .td-side > .pk-btn { justify-self: start; }
+.pk-g-thali-deck .td-sum { margin: 8px 0 0; font-size: 13.5px; color: var(--pk-dim); }
+.pk-g-thali-deck .td-sum b { font-family: var(--pk-mono); color: var(--pk-fg); }
+.pk-g-thali-deck .td-notes ul { margin: 0 0 10px; padding-left: 18px; font-size: 14.5px; line-height: 1.45; }
+.pk-g-thali-deck .td-notes p { margin: 0 0 10px; font-size: 14.5px; }
+.pk-g-thali-deck .td-hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+@media (max-width: 420px) { .pk-g-thali-deck .td-hand { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pk-g-thali-deck .td-card { --k: var(--td-veg); position: relative; display: grid; justify-items: center; gap: 4px; padding: 10px 8px; border: 0; cursor: pointer;
+  border-radius: var(--td-card-r); background: var(--td-card); color: var(--td-ink); box-shadow: var(--td-card-shadow), inset 0 4px 0 var(--k); text-align: center;
+  font: 400 13px/1.3 var(--pk-ui); touch-action: manipulation; transition: transform .12s; }
+.pk-g-thali-deck .td-card.is-grain { --k: var(--td-grain); }
+.pk-g-thali-deck .td-card.is-protein { --k: var(--td-protein); }
+.pk-g-thali-deck .td-card.is-dairy { --k: var(--td-dairy); }
+.pk-g-thali-deck .td-card.is-potato { --k: var(--td-potato); }
+.pk-g-thali-deck .td-card:hover:not(:disabled) { transform: translateY(calc(-3px * var(--pk-gloss))); }
+.pk-g-thali-deck .td-card.is-sel { outline: 3px solid var(--g-lemon); outline-offset: 2px; }
+.pk-g-thali-deck .td-card.is-placed { opacity: .5; }
+.pk-g-thali-deck .td-card:disabled { cursor: default; }
+.pk-g-thali-deck .td-kind { font: 700 10.5px var(--pk-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--k); }
+.pk-g-thali-deck .td-name { font: 700 15px/1.2 var(--pk-display); }
+.pk-g-thali-deck .td-nums { display: grid; font: 600 12.5px var(--pk-mono); font-variant-numeric: tabular-nums; }
+.pk-g-thali-deck .td-per { font-size: 11px; opacity: .65; }
+.pk-g-thali-deck .td-note { font-size: 11.5px; font-style: italic; opacity: .8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pk-g-thali-deck .td-cta { margin-top: 2px; font: 700 13px var(--pk-ui); color: var(--k); }
+.pk-g-thali-deck .td-hand > .pk-btn { align-self: center; }

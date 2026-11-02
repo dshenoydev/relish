@@ -4,24 +4,28 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/articles/build-catalog.mjs",
+    "prebuild": "node scripts/articles/build-catalog.mjs && node scripts/nutrients/build-nutrients.mjs",
     "build": "vite build && node scripts/seo/prerender.mjs",
     "check:seo": "node scripts/seo/check-prerender.mjs",
     "check:articles": "node scripts/articles/check-articles.mjs",
+    "test:rules": "node scripts/accounts/test-rules.mjs",
     "preview": "vite preview",
     "newsletter": "node scripts/newsletter/send.mjs",
     "deploy:atlas": "node scripts/atlas/deploy-atlas.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",
+    "firebase": "13.1.0",
     "framer-motion": "^11.11.17",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.23.1",
+    "three": "0.180.0",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
     "@vitejs/plugin-react": "^4.3.1",
     "i18n-iso-countries": "^7.14.0",
     "javascript-lp-solver": "^1.0.3",

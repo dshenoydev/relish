@@ -1,3 +1,4 @@
+/* Two worlds (play.css): Grounded mutes the garden through --pk-canvas-filter and uses a paler sky (GardenPlot.jsx SKY_REAL). */
 /* Plot Twist: an isometric kitchen garden in CSS 3D. The ground plane is rotateX(55deg) rotateZ(45deg) with no perspective
    (orthographic), so the JS can project tile centres exactly and draw upright crops, the scarecrow and the basket flat
    over it in painter's order. Soil blocks and the grass slab get real side faces. */
@@ -26,7 +27,7 @@ section.pk-g-garden-plot { --soil: #8b5a32; --soil-hi: #a8743f; --soil-lo: #5b3a
 }
 
 /* ---------- the scene ---------- */
-.pk-g-garden-plot .gp-scene { position: relative; overflow: hidden; border-radius: 26px; outline: none; cursor: pointer; touch-action: manipulation;
+.pk-g-garden-plot .gp-scene { position: relative; overflow: hidden; border-radius: 26px; outline: none; cursor: pointer; touch-action: manipulation; filter: var(--pk-canvas-filter);
   background:
     radial-gradient(70% 22% at 18% calc(var(--gp-top) + 30px), rgba(77, 109, 34, .55), transparent 70%),
     radial-gradient(60% 18% at 86% calc(var(--gp-top) + 24px), rgba(77, 109, 34, .45), transparent 70%),

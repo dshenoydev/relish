@@ -1,45 +1,88 @@
-// The one site-wide top bar: a kraft-paper strip taped to the page, with the logo and chunky pixel keys (pixel icon +
-// Pixelify label) in a single row that scrolls sideways inside itself on phones (never wraps). `here` is the current
+// The one site-wide top bar (v2, docs/v2-plan.md): logo, the four core sections and a "More" menu on wide screens;
+// logo + "Menu" on phones. The whole bar is one entity for the 6-entity rule (data-group). `here` is the current
 // section's path; `extra` is a page-specific control (e.g. the article voice picker) at the right end;
 // `tone="dark"` for dark pages (arcade).   <TopBar here="/articles" />    <TopBar here="/play" tone="dark" extra={…} />
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import PixelIcon from "./PixelIcon.jsx";
+import { Link, useLocation } from "react-router-dom";
+import Icon from "./Icon.jsx";
+import { WorldIcon, WorldToggle } from "./world.jsx";
+import { LensButton } from "./Lens.jsx";
 import { RelishLogo } from "../logo";
 import "./ui.css";
 
+// [path, icon, label] — the promoted core path
 export const SITE_LINKS = [
-  ["/story", "sprout", "Start here"],
-  ["/articles", "book", "Library"],
-  ["/atlas", "map", "Atlas"],
-  ["/for", "people", "Your corner"],
-  ["/play", "joystick", "Arcade"],
-  ["/you", "runner", "Future you"],
-  ["/glossary", "bubble", "Words"],
+  ["/articles", "book", "Read"],
+  ["/nutrients", "leaf", "Nutrients"],
+  ["/plate", "bowl", "Plate"],
+  ["/diya", "user", "Work with Diya"],
+];
+// kept, not promoted
+export const MORE_LINKS = [
+  ["/foods", "leaf", "Food anatomy"],
+  ["/body", "heart", "Digestion simulator"],
+  ["/atlas", "map", "Full atlas (original)"],
+  ["/glossary", "info", "Glossary"],
+  ["/for", "people", "Pages by audience"],
+  ["/play", "play", "Arcade"],
+  ["/you", "run", "Future you"],
+  ["/account", "user", "Account"],
 ];
 
-export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS, className = "" }) {
-  const row = useRef(null);
-  // keep the current section's key in view on narrow screens
+const isHere = (here, to) => here === to || (here && here.startsWith(to + "/"));
+
+function Menu({ label, icon, links, here, sections }) {
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  // close on navigation and on outside click / Escape
+  useEffect(() => { if (ref.current) ref.current.open = false; }, [pathname]);
   useEffect(() => {
-    const el = row.current?.querySelector('[aria-current="page"]');
-    if (el && row.current.scrollWidth > row.current.clientWidth) row.current.scrollLeft = el.offsetLeft - 56;
-  }, [here]);
+    const off = (e) => { if (ref.current?.open && !ref.current.contains(e.target)) ref.current.open = false; };
+    const esc = (e) => { if (e.key === "Escape" && ref.current?.open) { ref.current.open = false; ref.current.querySelector("summary")?.focus(); } };
+    document.addEventListener("pointerdown", off);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", off); document.removeEventListener("keydown", esc); };
+  }, []);
   return (
-    <nav className={`rl-top rl-top-${tone} ${className}`} aria-label="Relish">
+    <details className="rl-menu" ref={ref}>
+      <summary className="rl-key"><Icon name={icon} size={18} /><span>{label}</span></summary>
+      <div className="rl-menu-pop">
+        {sections.map(([title, list], i) => (
+          <div key={title || i}>
+            {i > 0 && <div className="rl-menu-sep" />}
+            {title && <div className="rl-menu-label">{title}</div>}
+            {list.map(([to, ic, l]) => (
+              <Link key={to} to={to} aria-current={isHere(here, to) ? "page" : undefined}><WorldIcon name={ic} size={18} />{l}</Link>
+            ))}
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS, className = "" }) {
+  return (
+    <nav className={`rl-top rl-top-${tone} ${className}`} aria-label="Relish" data-group="nav">
       <div className="rl-top-dock">
-        <Link to="/" className="rl-top-home" aria-label="Relish home"><RelishLogo variant="pom" size={0.5} /></Link>
-        <div className="rl-top-row" ref={row}>
+        <Link to="/" className="rl-top-home" aria-label="Relish home"><RelishLogo variant="pom" size={0.5} color="var(--rl-accent)" /></Link>
+        <div className="rl-top-row">
           {links.map(([to, icon, label]) => {
-            const on = here === to || (here && here.startsWith(to + "/"));
+            const on = isHere(here, to);
             return (
               <Link key={to} to={to} className={"rl-key" + (on ? " is-here" : "")} aria-current={on ? "page" : undefined}>
-                <PixelIcon name={icon} size={20} /><span>{label}</span>
+                <span>{label}</span>
               </Link>
             );
           })}
+          <Menu label="More" icon="menu" here={here} sections={[["", MORE_LINKS]]} />
         </div>
         {extra && <div className="rl-top-extra">{extra}</div>}
+        <WorldToggle />
+        <LensButton />
+        <div className="rl-top-phone">
+          <Menu label="Menu" icon="menu" here={here} sections={[["", links], ["More", MORE_LINKS]]} />
+        </div>
       </div>
     </nav>
   );

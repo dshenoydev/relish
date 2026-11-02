@@ -1,0 +1,55 @@
+/* Knead the Dough. Grounded: a floured marble slab and a matte, photo-like dough ball; Approachable: a glossy dough
+   friend on a peach board. World differences are tokens only (docs/v2-plan.md). */
+:root, [data-world="real"] {
+  --kd-board: radial-gradient(120% 90% at 30% 20%, #e9e7e2, #cfcbc3 70%, #bdb8ae);
+  --kd-dough: radial-gradient(circle at 38% 30%, #f3e6cc 0 18%, #e2cfaa 45%, #c9b086 80%, #b39a70);
+  --kd-flour: radial-gradient(circle, rgba(255, 255, 255, .7) 0 1px, transparent 1.5px) 0 0 / 9px 11px;
+  --kd-shadow: 0 10px 18px rgba(40, 30, 20, .28);
+  --kd-strand: rgba(120, 92, 52, .55);
+  --kd-ring: rgba(236, 239, 232, .55);
+  --kd-ring-on: #d6c48a;
+}
+[data-world="cozy"] {
+  --kd-board: radial-gradient(120% 90% at 30% 20%, #ffe3cf, #ffc9a8 70%, #f6b38f);
+  --kd-dough: radial-gradient(circle at 34% 26%, #fffaf0 0 16%, #fbe7c2 40%, #f1cf91 78%, #dfb06a);
+  --kd-flour: radial-gradient(circle, rgba(255, 255, 255, .0) 0 1px, transparent 1.5px) 0 0 / 9px 11px;
+  --kd-shadow: 0 14px 0 -4px #d99a6c, 0 22px 26px rgba(0, 0, 0, .3);
+  --kd-strand: rgba(201, 69, 46, .55);
+  --kd-ring: rgba(255, 247, 238, .5);
+  --kd-ring-on: #e9c84d;
+}
+.pk-g-knead-the-dough .kd-board { display: grid; gap: 14px; }
+@media (min-width: 760px) { .pk-g-knead-the-dough .kd-board { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
+.pk-g-knead-the-dough .kd-col { position: relative; display: grid; justify-items: center; align-content: center; min-height: 340px; padding: 20px;
+  border-radius: var(--pk-r); background: var(--kd-board); overflow: hidden; }
+.pk-g-knead-the-dough .kd-ring { position: absolute; left: 50%; top: calc(50% - 44px); width: 230px; height: 230px; translate: -50% -50%; border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--kd-ring); pointer-events: none; animation: kd-ring .75s ease-out; }
+.pk-g-knead-the-dough .kd-ring.is-odd { animation-name: kd-ring2; }
+@keyframes kd-ring { 0% { box-shadow: 0 0 0 6px var(--kd-ring-on); scale: .92; } 100% { box-shadow: 0 0 0 2px var(--kd-ring); scale: 1.04; } }
+@keyframes kd-ring2 { 0% { box-shadow: 0 0 0 6px var(--kd-ring-on); scale: .92; } 100% { box-shadow: 0 0 0 2px var(--kd-ring); scale: 1.04; } }
+.pk-g-knead-the-dough.is-reduced .kd-ring { animation: none; box-shadow: 0 0 0 5px var(--kd-ring-on); }
+.pk-g-knead-the-dough.is-reduced .kd-ring.is-odd { box-shadow: 0 0 0 3px var(--kd-ring); }
+
+.pk-g-knead-the-dough .kd-dough { --size: 1; position: relative; width: 170px; height: 130px; padding: 0; border: 0; background: none; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-radius: 50%; }
+.pk-g-knead-the-dough .kd-dough:focus-visible { outline: 3px solid var(--kd-ring-on); outline-offset: 6px; }
+.pk-g-knead-the-dough .kd-dough:disabled { cursor: default; }
+.pk-g-knead-the-dough .kd-mass { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50% 50% 46% 46%;
+  background: var(--kd-flour), var(--kd-dough); box-shadow: var(--kd-shadow); transform: scale(var(--size)); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+  animation: kd-squash .26s ease-out; }
+.pk-g-knead-the-dough .kd-dough.is-roll .kd-mass, .pk-g-knead-the-dough .kd-dough.is-done .kd-mass { border-radius: 50%; height: 60%; top: 20%; }
+.pk-g-knead-the-dough .kd-dough.is-elastic .kd-mass { transition-timing-function: cubic-bezier(.2, 2.2, .4, .8); }
+@keyframes kd-squash { 0% { scale: 1.12 .84; } 60% { scale: .96 1.05; } 100% { scale: 1 1; } }
+.pk-g-knead-the-dough.is-reduced .kd-mass { animation: none; transition: none; }
+.pk-g-knead-the-dough .kd-face { display: grid; grid-template-columns: 10px 10px; gap: 4px 30px; justify-items: center; }
+.pk-g-knead-the-dough .kd-face i { width: 10px; height: 12px; border-radius: 50%; background: #3b2a24; }
+.pk-g-knead-the-dough .kd-face b { grid-column: 1 / -1; width: 16px; height: 8px; border-radius: 0 0 10px 10px; background: #c9452e; }
+.pk-g-knead-the-dough .kd-gluten { position: absolute; inset: 10% 8%; width: 84%; height: 80%; pointer-events: none; }
+.pk-g-knead-the-dough .kd-gluten line { stroke: var(--kd-strand); stroke-width: 1.2; stroke-linecap: round; }
+.pk-g-knead-the-dough .kd-cap { margin: 64px 0 0; font: 700 18px var(--pk-display); color: #2a2620; }
+.pk-g-knead-the-dough .kd-cap .pk-kbd { color: #5d574d; }
+.pk-g-knead-the-dough .kd-side { display: grid; gap: 12px; }
+.pk-g-knead-the-dough .kd-bar { height: 10px; border-radius: 6px; background: rgba(0, 0, 0, .3); overflow: hidden; }
+.pk-g-knead-the-dough .kd-bar i { display: block; height: 100%; background: var(--g-lemon); transform-origin: 0 50%; transition: transform .2s; }
+.pk-g-knead-the-dough .kd-small { margin: 6px 0 0; font-size: 12.5px; color: var(--pk-dim); }
+.pk-g-knead-the-dough h3 small { text-transform: none; letter-spacing: 0; font-weight: 400; }

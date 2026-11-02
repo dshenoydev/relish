@@ -1,0 +1,66 @@
+/* Library (/articles) and audience pages (/for, /for/:id), v2. Tokens only; page tokens per world below. */
+:root, [data-world="real"] {
+  --lib-grid-min: 17rem;
+  --lib-tile-bg: var(--rl-card);
+}
+[data-world="cozy"] {
+  --lib-grid-min: 17rem;
+  --lib-tile-bg: var(--rl-card);
+}
+
+.lib-main { display: flex; flex-direction: column; gap: 22px; padding-bottom: 8px; }
+.lib-main > *, .lib-browse > *, .aud-main > * { min-width: 0; }
+.lib-search { max-width: 44rem; }
+.lib-browse { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+.lib-browse > .lib-tabs { align-self: flex-start; }
+.lib-head { max-width: 72rem; }
+.lib-tabs { max-width: 100%; }
+.lib-grid, .aud-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--lib-grid-min)), 1fr)); }
+.lib-grid > .rl-more-rest { grid-column: 1 / -1; }
+.lib-grid > .rl-more-rest[open] { display: grid; grid-template-columns: inherit; gap: inherit; }
+.lib-grid > .rl-more-rest > .rl-more-btn { grid-column: 1 / -1; justify-self: start; margin: 4px 0 0; }
+.lib-results .rl-more-rest > .rl-more-btn { margin: 0; }
+.lib-results .rl-more-rest[open] > .fd-grid { margin-top: 4px; }
+.lib-clear { min-height: 44px; padding: 0; border: 0; background: none; color: var(--rl-accent); font: 700 15px/1 var(--rl-sans); text-decoration: underline; cursor: pointer; }
+@media (max-width: 640px) { .lib-main { gap: 18px; } }
+/* wide screens: three tall editorial cards fill the first screen; "Show more" sits just below it */
+@media (min-width: 900px) { .lib-grid .ar-thumb { aspect-ratio: 4 / 3; } }
+
+/* ---- audience pages ---- */
+.aud-main { display: grid; gap: 10px; }
+.aud-tile { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; text-decoration: none; color: var(--rl-ink);
+  background: var(--lib-tile-bg); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); box-shadow: var(--rl-card-shadow);
+  transition: border-color .15s, box-shadow .15s, transform .15s; }
+.aud-tile:hover { border-color: color-mix(in srgb, var(--rl-accent) 40%, transparent); box-shadow: var(--rl-shadow); transform: var(--rl-hover-lift); }
+.aud-tile:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.aud-tile-v { display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border-radius: var(--rl-radius-sm); background: var(--rl-accent-soft); color: var(--rl-accent); }
+.aud-tile-v img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.aud-tile b { display: block; font: 600 19px/1.25 var(--rl-serif); letter-spacing: var(--rl-track); }
+.aud-tile span.aud-tile-k { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.4; color: var(--rl-muted); }
+.aud-voice { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 12px 0 0; font-size: 14.5px; color: var(--rl-muted); }
+.aud-asks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.aud-asks a { display: grid; gap: 2px; padding: 12px 14px; border-radius: var(--rl-radius-sm); text-decoration: none; color: var(--rl-ink);
+  border: var(--rl-bw) solid var(--rl-line); background: var(--rl-paper); }
+.aud-asks a:hover { border-color: var(--rl-accent); }
+.aud-asks span { font: 600 17px/1.35 var(--rl-serif); }
+.aud-asks small { font: 700 13px/1.3 var(--rl-sans); color: var(--rl-accent); }
+.aud-jargon { display: grid; gap: 10px; margin: 0; }
+.aud-jargon > div { padding: 12px 14px; border-radius: var(--rl-radius-sm); background: var(--rl-paper); border: var(--rl-bw) solid var(--rl-line); }
+.aud-jargon dt { font: var(--rl-kicker); letter-spacing: var(--rl-kicker-track); text-transform: var(--rl-kicker-case); color: var(--rl-accent); }
+.aud-jargon dd { margin: 6px 0 0; font-size: 16px; line-height: 1.5; }
+.aud-jargon dd a, .aud-tools a { color: var(--rl-accent); font-weight: 700; }
+.aud-kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 12px 24px; }
+.aud-kit h3 { margin: 0 0 6px; font: var(--rl-kicker); letter-spacing: var(--rl-kicker-track); text-transform: var(--rl-kicker-case); color: var(--rl-muted); }
+.aud-kit ul { margin: 0; padding-left: 1.1em; line-height: 1.6; }
+.aud-tools { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.aud-tools a { display: inline-flex; align-items: center; min-height: 40px; }
+.aud-fold-grid { margin-top: 2px; }
+.aud-dek { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--rl-muted); max-width: 36rem; }
+.aud-sub { margin: 18px 0 4px; font: var(--rl-kicker); letter-spacing: var(--rl-kicker-track); text-transform: var(--rl-kicker-case); color: var(--rl-muted); }
+.aud-missing { padding: 24px 0 40px; }
+.aud-missing a { color: var(--rl-accent); }
+
+@media (prefers-reduced-motion: reduce) { .aud-tile { transition: none; } }
+
+/* styles.css (v1) pads every <section>; v2 pages set their own spacing */
+.lib section, .aud section { padding-top: 0; padding-bottom: 0; }

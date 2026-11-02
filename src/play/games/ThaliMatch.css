@@ -1,5 +1,12 @@
+/* Two worlds (play.css): Grounded = a stainless-steel thali, flat tiles, editorial type; Approachable = glossy brass. */
+:root, [data-world="real"] { --tm-brass-hi: #eef0f1; --tm-brass: #bfc4c9; --tm-brass-mid: #a2a8ae; --tm-brass-lo: #6a7076; --tm-rim: #3f4449;
+  --tm-well-a: #dfe1e2; --tm-well-b: #c3c7cb; --tm-well-glow: rgba(255, 255, 255, .35); --tm-well-ring: rgba(80, 86, 92, .1);
+  --tm-combo-size: 18px; --tm-combo-shadow: none; }
+[data-world="cozy"] { --tm-brass-hi: #fbe39a; --tm-brass: #d9a441; --tm-brass-mid: #b9832a; --tm-brass-lo: #7c5314; --tm-rim: #5c3d0e;
+  --tm-well-a: #e9bd5c; --tm-well-b: #c8902f; --tm-well-glow: rgba(255, 240, 190, .5); --tm-well-ring: rgba(124, 83, 20, .16);
+  --tm-combo-size: 30px; --tm-combo-shadow: 0 0 18px rgba(233, 200, 77, .7), 0 2px 0 #7c5314; }
 /* Thali Crush: a glossy brass thali tilted back in 3D, candy food tiles, glass-tube meters with sloshing liquid. */
-.pk-g-thali-match { --brass-hi: #fbe39a; --brass: #d9a441; --brass-mid: #b9832a; --brass-lo: #7c5314;
+.pk-g-thali-match { --brass-hi: var(--tm-brass-hi); --brass: var(--tm-brass); --brass-mid: var(--tm-brass-mid); --brass-lo: var(--tm-brass-lo);
   position: relative; overflow-x: clip; color: var(--pk-fg, #fbf7ee); font-family: var(--sans); }
 
 /* HUD */
@@ -11,8 +18,8 @@
 .pk-g-thali-match .tm-pill b { font: 800 22px / 1.1 var(--mono); }
 .pk-g-thali-match .tm-moves b { color: var(--g-lemon, #e9c84d); }
 .pk-g-thali-match .tm-moves.is-low b { color: var(--g-tomato, #c9452e); animation: tm-beat .8s ease-in-out infinite; }
-.pk-g-thali-match .tm-combo { font: 700 30px / 1 var(--hand); color: var(--g-lemon, #e9c84d); padding: 4px 12px;
-  text-shadow: 0 0 18px rgba(233, 200, 77, .7), 0 2px 0 #7c5314; }
+.pk-g-thali-match .tm-combo { font: 700 var(--tm-combo-size) / 1 var(--hand); color: var(--g-lemon, #e9c84d); padding: 4px 12px;
+  text-shadow: var(--tm-combo-shadow); }
 @keyframes tm-beat { 50% { transform: scale(1.12); } }
 
 /* layout: meters above the board on phones, beside it on wide screens */
@@ -26,17 +33,17 @@
 /* the thali */
 .pk-g-thali-match .tm-shake { width: 100%; display: grid; justify-items: center; }
 .pk-g-thali-match .tm-stage3d { perspective: 1000px; perspective-origin: 50% 0%; padding: 6px 0 10px; }
-.pk-g-thali-match .tm-plate { position: relative; padding: 14px; border-radius: 34px; transform: rotateX(21deg); transform-origin: 50% 60%;
+.pk-g-thali-match .tm-plate { position: relative; padding: 14px; border-radius: 34px; transform: rotateX(calc(21deg * var(--pk-depth))); transform-origin: 50% 60%;
   background:
     radial-gradient(120% 70% at 30% 0%, rgba(255, 255, 255, .55), transparent 45%),
     conic-gradient(from 210deg, var(--brass), var(--brass-hi), var(--brass-mid), var(--brass), var(--brass-hi), var(--brass-mid), var(--brass));
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -6px 0 var(--brass-lo), 0 2px 0 var(--brass-lo), 0 10px 0 #5c3d0e,
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -6px 0 var(--brass-lo), 0 2px 0 var(--brass-lo), 0 10px 0 var(--tm-rim),
     0 34px 50px rgba(0, 0, 0, .55), 0 0 60px rgba(227, 163, 59, .18); }
 .pk-g-thali-match .tm-well { position: relative; overflow: hidden; border-radius: 22px; touch-action: none; outline: none; cursor: pointer;
   background:
-    radial-gradient(circle at 50% 45%, rgba(255, 240, 190, .5), transparent 62%),
-    repeating-radial-gradient(circle at 50% 50%, rgba(124, 83, 20, .0) 0 14px, rgba(124, 83, 20, .16) 15px 16px),
-    linear-gradient(160deg, #e9bd5c, #c8902f);
+    radial-gradient(circle at 50% 45%, var(--tm-well-glow), transparent 62%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 14px, var(--tm-well-ring) 15px 16px),
+    linear-gradient(160deg, var(--tm-well-a), var(--tm-well-b));
   box-shadow: inset 0 6px 14px rgba(92, 61, 14, .55), inset 0 -2px 0 rgba(255, 255, 255, .4); }
 .pk-g-thali-match .tm-well:focus-visible { box-shadow: inset 0 6px 14px rgba(92, 61, 14, .55), 0 0 0 4px var(--g-mango, #e3a33b), 0 0 26px rgba(227, 163, 59, .7); }
 .pk-g-thali-match .tm-well.is-over { cursor: default; filter: saturate(.85); }
@@ -50,7 +57,7 @@
 .pk-g-thali-match .tm-cap .pk-token { box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .2), inset 0 3px 0 rgba(255, 255, 255, .7),
   inset 0 0 0 2px color-mix(in srgb, var(--tc) 55%, transparent); }
 .pk-g-thali-match .tm-cap::after { content: ""; position: absolute; inset: 8% 14% 52% 14%; border-radius: 50% 50% 40% 40%; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0)); mix-blend-mode: screen; }
+  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0)); mix-blend-mode: screen; opacity: var(--pk-gloss); }
 @media (hover: hover) { .pk-g-thali-match .tm-well:not(.is-over) .tm-tile:hover .tm-cap { translate: 0 -4px; filter: drop-shadow(0 9px 0 rgba(92, 61, 14, .4)) drop-shadow(0 14px 10px rgba(0, 0, 0, .3)) brightness(1.06); } }
 .pk-g-thali-match .tm-cap.is-sel { translate: 0 -5px; animation: tm-glow 1s ease-in-out infinite; }
 @keyframes tm-glow {
@@ -92,12 +99,12 @@
 .pk-g-thali-match .tm-wave::after { content: ""; position: absolute; inset: 2px 0 0; opacity: .55;
   background: inherit; background-position: 13px 0; animation: tm-wave 2.3s linear infinite reverse; }
 @keyframes tm-wave { to { transform: translateX(-50%); } }
-.pk-g-thali-match .tm-bubbles { position: absolute; inset: 0; opacity: .45;
+.pk-g-thali-match .tm-bubbles { position: absolute; inset: 0; opacity: calc(.45 * var(--pk-gloss));
   background: radial-gradient(circle, rgba(255, 255, 255, .9) 0 1.5px, transparent 2px) 0 0 / 14px 22px,
     radial-gradient(circle, rgba(255, 255, 255, .7) 0 1px, transparent 1.5px) 7px 11px / 14px 22px;
   animation: tm-rise 3s linear infinite; }
 @keyframes tm-rise { to { background-position: 0 -44px, 7px -33px; } }
-.pk-g-thali-match .tm-glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+.pk-g-thali-match .tm-glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: calc(.25 + .75 * var(--pk-gloss));
   background: linear-gradient(90deg, transparent 14%, rgba(255, 255, 255, .45) 20%, rgba(255, 255, 255, .08) 30%, transparent 40%, transparent 78%, rgba(255, 255, 255, .18) 86%, transparent 92%); }
 .pk-g-thali-match .tm-check { position: absolute; left: 50%; top: 8px; translate: -50% 0; font: 800 18px var(--sans); color: #fff;
   text-shadow: 0 1px 0 rgba(0, 0, 0, .4); animation: tm-beat 1.2s ease-in-out infinite; }
@@ -116,7 +123,7 @@
 .pk-g-thali-match .tm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 
 @media (max-width: 420px) {
-  .pk-g-thali-match .tm-plate { padding: 10px; border-radius: 26px; transform: rotateX(18deg); }
+  .pk-g-thali-match .tm-plate { padding: 10px; border-radius: 26px; transform: rotateX(calc(18deg * var(--pk-depth))); }
   .pk-g-thali-match .tm-well { border-radius: 16px; }
   .pk-g-thali-match .tm-pill { min-width: 0; padding: 5px 10px; }
   .pk-g-thali-match .tm-pill b { font-size: 18px; }

@@ -1,0 +1,63 @@
+/* /account and /privacy. Tokens only (src/ui/ui.css); page tokens are defined in both world blocks below.
+   Never write [data-world=…] .thing rules here: the UV lens nests one world inside the other. */
+:root, [data-world="real"] {
+  --ac-card-pad: 20px;
+  --ac-check-size: 20px;
+  --ac-danger: #a3392a;
+  --ac-msg-bg: var(--rl-accent-soft);
+  --ac-err-bg: #f8e6e1;
+  --ac-draft-bg: #fff4d6;
+  --ac-draft-line: #d9b44a;
+}
+[data-world="cozy"] {
+  --ac-card-pad: 22px;
+  --ac-check-size: 24px;
+  --ac-danger: #c2412e;
+  --ac-msg-bg: #fff0c9;
+  --ac-err-bg: #ffe0d8;
+  --ac-draft-bg: #fff0c9;
+  --ac-draft-line: #f2a93b;
+}
+
+.ac-main { padding-bottom: 48px; }
+.ac-card { margin: 18px 0; padding: var(--ac-card-pad); background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line);
+  border-radius: var(--rl-radius); box-shadow: var(--rl-card-shadow); }
+.ac-card > p { margin: 0 0 14px; }
+.ac-h { margin: 0 0 8px; font: var(--rl-head-weight) 22px/1.25 var(--rl-serif); letter-spacing: var(--rl-track); }
+
+.ac-gate { display: grid; gap: 12px; margin-bottom: 18px; }
+.ac-check { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 1.45; cursor: pointer; }
+.ac-check label { cursor: pointer; }
+.ac-check input { flex: none; width: var(--ac-check-size); height: var(--ac-check-size); margin: 2px 0 0; accent-color: var(--rl-accent); cursor: pointer; }
+.ac-link { color: var(--rl-accent); font-weight: 700; text-underline-offset: 3px; }
+
+.ac-actions { display: grid; gap: 10px; margin: 14px 0; }
+.ac-wide { width: 100%; }
+.ac-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ac-row > .ac-input { flex: 1 1 14rem; }
+.ac-input { min-height: 44px; padding: 0 14px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm);
+  background: var(--rl-paper); color: var(--rl-ink); font: 400 16px/1 var(--rl-sans); }
+.ac-input:focus-visible { outline: none; border-color: var(--rl-accent); box-shadow: var(--rl-focus); }
+.ac-page .rl-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.ac-g { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+
+.ac-hint, .ac-quiet { margin: 8px 0 0; color: var(--rl-muted); font-size: 15px; line-height: 1.5; }
+.ac-status { min-height: 1.5em; margin: 10px 0 14px; color: var(--rl-muted); font-size: 15px; }
+.ac-msg { margin: 14px 0; padding: 12px 14px; border-radius: var(--rl-radius-sm); background: var(--ac-msg-bg); font-size: 15.5px; }
+.ac-msg.is-err { background: var(--ac-err-bg); }
+
+.ac-saved ul { margin: 0 0 12px; padding-left: 1.2em; }
+.ac-saved li { margin: 4px 0; }
+.ac-saved + .ac-check { margin-top: 14px; }
+.ac-danger { color: var(--ac-danger); border-color: var(--ac-danger); }
+.ac-danger-solid { background: var(--ac-danger); border-color: var(--ac-danger); }
+.ac-danger-solid:hover { background: color-mix(in srgb, var(--ac-danger) 85%, #000); }
+.ac-confirm p { margin: 0 0 12px; }
+
+/* privacy draft */
+.ac-draft { margin: 18px 0; padding: 12px 14px; border: var(--rl-bw) dashed var(--ac-draft-line); border-radius: var(--rl-radius-sm);
+  background: var(--ac-draft-bg); font-weight: 700; font-size: 15px; }
+.ac-prose { max-width: 68ch; }
+.ac-prose h2 { margin: 30px 0 8px; font: var(--rl-head-weight) 22px/1.25 var(--rl-serif); letter-spacing: var(--rl-track); }
+.ac-prose p, .ac-prose li { line-height: 1.6; }
+.ac-prose ul { padding-left: 1.2em; }

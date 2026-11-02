@@ -1,3 +1,4 @@
+/* Two worlds (play.css): the Grounded world mutes the dusk diorama through --pk-canvas-filter; type follows the world. */
 /* Guard the Night: a bedroom-at-dusk diorama in CSS 3D. The floor is one tilted plane (preserve-3d); the wall, the
    headboard, the sleeper, the defences and the threats stand up off it with rotateX(-90deg) or rotateX(-tilt). Nothing
    in the 3D chain gets opacity/filter/overflow (they flatten it). --night runs 0 (6 pm) to 1 (11 pm), set from JS. */
@@ -26,7 +27,7 @@
 /* the diorama */
 .pk-g-sleep-defense .sd-stage { position: relative; }
 .pk-g-sleep-defense .sd-scene { position: relative; width: 100%; max-width: 500px; margin: 0 auto; aspect-ratio: 10 / 13; overflow: hidden;
-  border-radius: 26px; perspective: 1000px; perspective-origin: 50% -8%; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  border-radius: 26px; perspective: 1000px; perspective-origin: 50% -8%; touch-action: manipulation; filter: var(--pk-canvas-filter); user-select: none; -webkit-user-select: none;
   background: radial-gradient(110% 70% at 50% 18%, #2c335e, #141428 72%);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
 .pk-g-sleep-defense .sd-scene::before { content: ""; position: absolute; inset: 0; pointer-events: none;

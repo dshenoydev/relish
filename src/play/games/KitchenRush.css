@@ -1,6 +1,9 @@
+/* Two worlds (play.css): Grounded = grey subway-tile wall and a pale oak counter; Approachable = teal tiles and warm wood. */
+:root, [data-world="real"] { --krw-wall: #59605c; --krw-wall-2: #454b48; --krw-wood: #b39a7a; --krw-wood-2: #8e7759; }
+[data-world="cozy"] { --krw-wall: #2f6b6b; --krw-wall-2: #234f50; --krw-wood: #b9773d; --krw-wood-2: #8a5226; }
 /* Order Up! (kitchen-rush). A lit kitchen pass: tiled back wall with a ticket rail, a heat-lamped steel shelf with the
    plate, and a wooden counter of candy-glossy bins tilted toward the player in CSS 3D. */
-.pk-g-kitchen-rush { --kr-steel: #c9ccd1; --kr-steel-2: #8d939b; --kr-wood: #b9773d; --kr-wood-2: #8a5226; --kr-paper: #fffaf0;
+.pk-g-kitchen-rush { --kr-steel: #c9ccd1; --kr-steel-2: #8d939b; --kr-wood: var(--krw-wood); --kr-wood-2: var(--krw-wood-2); --kr-paper: #fffaf0;
   color: var(--pk-fg, #fbf7ee); display: grid; gap: 12px; }
 .pk-g-kitchen-rush kbd { font: 700 0.85em var(--mono); background: rgba(251, 247, 238, 0.14); border: 1px solid rgba(251, 247, 238, 0.3);
   border-bottom-width: 2px; border-radius: 6px; padding: 0 5px; }
@@ -10,7 +13,7 @@
     linear-gradient(rgba(22, 20, 15, 0) 0 46%, rgba(22, 20, 15, 0.35) 100%),
     linear-gradient(90deg, rgba(0, 0, 0, 0.07) 1px, transparent 1px) 0 0 / 46px 23px,
     linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px) 0 0 / 46px 23px,
-    linear-gradient(180deg, #2f6b6b, #234f50);
+    linear-gradient(180deg, var(--krw-wall), var(--krw-wall-2));
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
 
 /* HUD */
@@ -79,7 +82,7 @@
 /* the pass */
 .pk-g-kitchen-rush .kr-pass { position: relative; padding: 4px 14px 10px; display: grid; justify-items: center; }
 .pk-g-kitchen-rush .kr-lamp { position: absolute; left: 50%; top: -30px; width: min(520px, 90%); height: 260px; transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 196, 102, 0.55), rgba(255, 150, 60, 0.12) 50%, transparent 70%); animation: kr-hum 3s ease-in-out infinite; }
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 196, 102, 0.55), rgba(255, 150, 60, 0.12) 50%, transparent 70%); animation: kr-hum 3s ease-in-out infinite; opacity: calc(.3 + .7 * var(--pk-gloss)); }
 .pk-g-kitchen-rush .kr-plate-zone { position: relative; width: min(340px, 92%); aspect-ratio: 340 / 190; margin-top: 4px; }
 .pk-g-kitchen-rush .kr-plate { position: absolute; inset: 0; }
 .pk-g-kitchen-rush .kr-dish { position: absolute; inset: 14% 2% 4%; border-radius: 50%;
@@ -129,7 +132,7 @@
   background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(0, 0, 0, 0.25) 38px 40px, transparent 40px 90px, rgba(255, 255, 255, 0.15) 90px 91px); }
 .pk-g-kitchen-rush .kr-counter-note { position: relative; margin: 0 0 8px; font: 700 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 245, 225, 0.85); }
 .pk-g-kitchen-rush .kr-counter-top { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 8px;
-  transform: rotateX(18deg); transform-origin: 50% 0; transform-style: preserve-3d; }
+  transform: rotateX(calc(18deg * var(--pk-depth))); transform-origin: 50% 0; transform-style: preserve-3d; }
 .pk-g-kitchen-rush .kr-bin { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 0; min-height: 112px;
   padding: 18px 4px 8px; cursor: pointer; border: 0; border-radius: 16px; color: var(--ink, #1a1a17); touch-action: manipulation;
   background:

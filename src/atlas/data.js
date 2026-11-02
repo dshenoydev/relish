@@ -139,19 +139,8 @@ export const questions = questionFiles.flatMap((f) => f.questions || []);
 export const rotation = questionFiles.map((f) => f.rotation).find((r) => r && Array.isArray(r.weeks)) || null;
 export const cases = caseFiles.flatMap((f) => f.cases || []);
 // ---------- part 3: plan builder ----------
-export const planner = pick("planner")[0] || null;
-/** Relish is whole-food only: creator treats built on protein powder are shown, labelled, but not planned. */
-const POWDER = /whey|protein powder|casein|isolate|pea protein/i;
-export const usesPowder = (s) => (s.ingredients || []).some((i) => POWDER.test(`${i.as || ""} ${(pick("foods")[0]?.foods || {})[i.food]?.name || ""}`));
-export const recipes = [
-  ...pick("recipes-").flatMap((f) => f.recipes || []),
-  // creator treats from short-form video: stored per batch, converted to per serving
-  ...((files["./data/shorts.json"] || {}).shorts || []).filter((x) => x.id && Array.isArray(x.ingredients) && !usesPowder(x)).map((x) => ({
-    ...x, isShort: true, slot: x.slot || "addon", name: x.title, prepMinutes: x.prepMinutes || 25,
-    ingredients: x.ingredients.map((g) => ({ ...g, grams: (Number(g.grams) || 0) / Math.max(1, Number(x.servings) || 1) })),
-  })),
-];
-export const foodTable = (pick("foods")[0] || {}).foods || {};
+// planner, recipes, foods and prices come from planner/plannerData.js (its own chunk, shared with /plate)
+export { planner, usesPowder, recipes, foodTable } from "./planner/plannerData.js";
 const plannerRefs = refIndex([...pick("planner"), ...pick("recipes-")].flatMap((f) => f.refs || []));
 for (const [k, v] of plannerRefs) part2Refs.set(k, v);
 
@@ -183,14 +172,7 @@ export const appetiteData = files["./data/hunger.json"] || null;
 for (const f of [kitchenData, groceriesData, householdData, triageData, shortsData, mythsData, appetiteData]) {
   for (const r of f?.refs || []) if (r && r.id && r.url) part2Refs.set(r.id, r);
 }
-/** USD price per gram, merged from cost.json and groceries.json (first sourced price wins). */
-export const pricePerGram = (() => {
-  const m = new Map();
-  for (const f of [files["./data/cost.json"], files["./data/groceries.json"]]) {
-    for (const p of f?.prices || []) if (p.currency === "USD" && p.pricePer100g > 0 && !m.has(p.food)) m.set(p.food, p.pricePer100g / 100);
-  }
-  return m;
-})();
+export { pricePerGram } from "./planner/plannerData.js";
 
 export function pathwayName(id) { return pathwayById.get(id)?.name || id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }
 export function cellName(id) { return cellById.get(id)?.name || id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()); }

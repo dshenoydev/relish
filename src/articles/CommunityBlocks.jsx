@@ -1,66 +1,50 @@
 // The two reusable blocks at the end of every article. Text lives in src/content/community.json: edit it once and
-// every article updates. The family-results line is hidden on sensitive articles.
-import { motion } from "framer-motion";
+// every article updates. Each block's optional `real` object holds the Grounded-world words (same facts, plainer);
+// anything it leaves out falls back to the main (Approachable) text. The family-results line is hidden on sensitive
+// articles. v2: no springs or tilts; tokens only (src/articles/reader.css).
 import { Link } from "react-router-dom";
-import { useReducedMotion } from "../story/motion";
 import COMMUNITY from "../content/community.json";
 import { Fold } from "../ui/Fold.jsx";
-
-const pop = (reduced, i = 0) => (reduced ? {} : {
-  initial: { opacity: 0, y: 24, rotate: i % 2 ? 1.5 : -1.5 }, whileInView: { opacity: 1, y: 0, rotate: 0 },
-  viewport: { once: true, amount: 0.5 }, transition: { type: "spring", stiffness: 220, damping: 18, delay: i * 0.07 },
-});
+import { W, WorldIcon } from "../ui/world.jsx";
 
 const Href = ({ href, className, children }) => (/^\//.test(href || "") && !/#/.test(href)
   ? <Link to={href} className={className}>{children}</Link>
   : <a href={href || "/#community"} className={className}>{children}</a>);
+// a { real, cozy } pair from a block and its `real` overrides
+const pair = (o, k) => ({ real: o.real?.[k] ?? o[k], cozy: o[k] });
 
-export function AgentsCant({ folded = false }) {
+export function AgentsCant() {
   const c = COMMUNITY.agentsCant;
-  const reduced = useReducedMotion();
   if (!c?.enabled) return null;
-  // compact: a fold with the title as its heading and the intro as the preview
-  if (folded) return (
-    <Fold icon="people" title={c.title} preview={c.intro} className="ar-agents-fold">
-      <ul className="ar-agents-list">
-        {(c.items || []).map((x, i) => <li key={i}><span aria-hidden="true">✗</span> {x}</li>)}
-      </ul>
-      {c.outro && <p className="ar-agents-outro">{c.outro}</p>}
-    </Fold>
-  );
   return (
-    <section className="ar-block ar-agents" aria-labelledby="ar-agents-t">
-      <span className="st-cp-kicker">{c.kicker}</span>
-      <h3 id="ar-agents-t" className="ar-block-title">{c.title}</h3>
-      {c.intro && <p className="ar-block-intro">{c.intro}</p>}
-      <ul className="ar-agents-list">
-        {(c.items || []).map((x, i) => <motion.li key={i} {...pop(reduced, i)}><span aria-hidden="true">✗</span> {x}</motion.li>)}
+    <Fold icon={<WorldIcon name="people" size={20} />} title={pair(c, "title")} preview={pair(c, "intro")} className="ar2-agents">
+      <ul className="ar2-agents-list">
+        {(c.items || []).map((x, i) => <li key={i}>{x}</li>)}
       </ul>
-      {c.outro && <p className="ar-agents-outro">{c.outro}</p>}
-    </section>
+      {c.outro && <p className="ar2-agents-outro"><W {...pair(c, "outro")} /></p>}
+    </Fold>
   );
 }
 
 export function DiyaBlock({ sensitive = false }) {
   const d = COMMUNITY.diya;
-  const reduced = useReducedMotion();
   if (!d?.enabled) return null;
   return (
-    <motion.section className="ar-block ar-diya" aria-labelledby="ar-diya-t" {...pop(reduced)}>
-      <div className="ar-diya-face" aria-hidden="true">{d.photo ? <img src={d.photo} alt="" /> : <span>{(d.name || "D")[0]}</span>}</div>
-      <div className="ar-diya-body">
-        <span className="st-cp-kicker">{d.kicker}</span>
-        <h3 id="ar-diya-t" className="ar-block-title">{d.name}</h3>
-        {d.role && <p className="ar-diya-role">{d.role}</p>}
-        <p className="ar-block-intro">{d.bio}{!sensitive && d.results?.text ? ` ${d.results.text}` : ""}</p>
-        {!sensitive && d.results?.note && <p className="ar-diya-note">{d.results.note}</p>}
-        {d.invite && <p className="ar-diya-invite">{d.invite}</p>}
-        <div className="ar-diya-cta">
-          {d.cta?.label && <Href href={d.cta.href} className="st-btn st-btn-ink st-btn-big">{d.cta.label} →</Href>}
-          {d.secondary?.label && <Href href={d.secondary.href} className="ar-diya-2">{d.secondary.label}</Href>}
+    <section className="ar2-diya" aria-labelledby="ar2-diya-t">
+      <div className="ar2-diya-face" aria-hidden="true">{d.photo ? <img src={d.photo} alt="" /> : <span>{(d.name || "D")[0]}</span>}</div>
+      <div className="ar2-diya-body">
+        <p className="ar2-kicker"><W {...pair(d, "kicker")} /></p>
+        <h2 id="ar2-diya-t" className="ar2-h">{d.name}</h2>
+        {d.role && <p className="ar2-diya-role">{d.role}</p>}
+        <p>{d.bio}{!sensitive && d.results?.text ? ` ${d.results.text}` : ""}</p>
+        {!sensitive && d.results?.note && <p className="ar2-fine">{d.results.note}</p>}
+        {d.invite && <p className="ar2-diya-invite"><W {...pair(d, "invite")} /></p>}
+        <div className="ar2-diya-cta" data-group="diya-cta">
+          {d.cta?.label && <Href href={d.cta.href} className="rl-btn">{d.cta.label}</Href>}
+          {d.secondary?.label && <Href href={d.secondary.href} className="ar2-link">{d.secondary.label}</Href>}
         </div>
-        {d.fineprint && <p className="ar-diya-fine">{d.fineprint}</p>}
+        {d.fineprint && <p className="ar2-fine">{d.fineprint}</p>}
       </div>
-    </motion.section>
+    </section>
   );
 }

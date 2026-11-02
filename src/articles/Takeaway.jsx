@@ -1,22 +1,44 @@
-// "Take it with you": the article's checklist, shopping list, calendar reminders and AI-coach prompt, each with
-// export buttons that work right now (runExport from the story's export core).
+// "Take it with you", v2: the article's checklist, shopping list, reminders and AI-coach prompt as tabs (one panel at a
+// time), each with export buttons that work right now (runExport from the story's export core). Calm: the two most
+// useful buttons show, the rest sit under "More ways". No springs, confetti or garden.
 import { useState } from "react";
-import { CheckpointCard, ExportRow } from "../story/bitsLite";
-import { EXPORT_TARGETS } from "../story/exportCore";
-import { plant } from "../story/gardenStore";
+import { EXPORT_TARGETS, canShare, runExport } from "../story/exportCore";
 import { checklistPayload, shopPayload, calendarPayload, promptPayload, repeatLabel } from "./articleExports";
+import Icon from "../ui/Icon.jsx";
+import { W } from "../ui/world.jsx";
 
-const LIST_TARGETS = ["notion", "share", "notes", "reminders", "print", "md", "copy"];
-const SHOP = ["share", "notes", "reminders", "keep", "anylist", "alexa", "amazon", "instacart", "copy"];
+const LIST_TARGETS = ["share", "copy", "notion", "notes", "reminders", "print", "md"];
+const SHOP = ["share", "copy", "notes", "reminders", "keep", "anylist", "alexa", "amazon", "instacart"];
 const CAL = ["ics", "gcal"];
 const COACH = ["chatgpt", "claude", "gemini", "copy"];
+const ICON = { share: "share", copy: "copy", print: "print", md: "download", ics: "calendar", gcal: "calendar", chatgpt: "external", claude: "external", gemini: "external" };
 
-function Tabs({ tabs, active, onPick }) {
+export function ExportButtons({ ids, getPayload, labels = {}, first = 2 }) {
+  const [note, setNote] = useState("");
+  const share = canShare();
+  const shown = ids.filter((id) => EXPORT_TARGETS[id] && !(EXPORT_TARGETS[id].needsShare && !share));
+  const btn = (id) => {
+    const t = EXPORT_TARGETS[id];
+    return (
+      <button key={id} type="button" className="ar2-ex" onClick={async () => setNote(await runExport(id, getPayload(id)))}
+        title={t.caution ? "No official import: this copies the list and opens the site" : undefined}>
+        {ICON[id] && <Icon name={ICON[id]} size={15} />}{labels[id] || t.label}
+      </button>
+    );
+  };
+  const rest = shown.slice(first);
   return (
-    <div className="ar-tabs" role="tablist" aria-label="What to take with you">
-      {tabs.map(([id, label]) => (
-        <button key={id} type="button" role="tab" aria-selected={active === id} className={`ar-tab${active === id ? " is-on" : ""}`} onClick={() => onPick(id)}>{label}</button>
-      ))}
+    <div className="ar2-exports">
+      <div className="ar2-ex-row">
+        {shown.slice(0, first).map(btn)}
+        {rest.length > 0 && (
+          <details className="ar2-ex-more">
+            <summary className="ar2-ex">More ways ({rest.length}) <Icon name="chevron" size={14} /></summary>
+            <div className="ar2-ex-row">{rest.map(btn)}</div>
+          </details>
+        )}
+      </div>
+      <p className="ar2-ex-note" role="status" aria-live="polite">{note}</p>
     </div>
   );
 }
@@ -24,58 +46,58 @@ function Tabs({ tabs, active, onPick }) {
 export default function Takeaway({ a }) {
   const tk = a.takeaway || {};
   const tabs = [
-    ["list", "✅ Checklist"],
-    tk.shop?.length ? ["shop", "🛒 Shopping list"] : null,
-    tk.calendar?.length ? ["cal", "📅 Reminders"] : null,
-    tk.prompt ? ["coach", "🤖 AI coach"] : null,
+    tk.checklist?.length ? ["list", "Checklist", "check"] : null,
+    tk.shop?.length ? ["shop", "Shopping list", "cart"] : null,
+    tk.calendar?.length ? ["cal", "Reminders", "calendar"] : null,
+    tk.prompt ? ["coach", "AI coach", "chat"] : null,
   ].filter(Boolean);
-  const [tab, setTab] = useState(tabs[0][0]);
+  const [tab, setTab] = useState(tabs[0]?.[0]);
   const [checked, setChecked] = useState({});
-  const done = () => plant(`ar-${a.slug}`, "fruit");
+  if (!tabs.length) return null;
 
   return (
-    <CheckpointCard kicker="Take it with you" title={tk.title || "Your card"} className="ar-take">
-      <Tabs tabs={tabs} active={tab} onPick={setTab} />
+    <div className="ar2-take">
+      {tabs.length > 1 && (
+        <div className="rl-tabs ar2-tabs" role="tablist" aria-label="What to take with you" data-group="take-tabs">
+          {tabs.map(([id, label, ic]) => (
+            <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}><Icon name={ic} size={15} /> {label}</button>
+          ))}
+        </div>
+      )}
       {tab === "list" && (
         <div role="tabpanel">
-          <ul className="ar-check">
-            {(tk.checklist || []).map((x, i) => (
-              <li key={i}>
-                <label><input type="checkbox" checked={!!checked[i]} onChange={() => setChecked((c) => ({ ...c, [i]: !c[i] }))} /> <span>{x}</span></label>
-              </li>
+          <ul className="ar2-check">
+            {tk.checklist.map((x, i) => (
+              <li key={i}><label><input type="checkbox" checked={!!checked[i]} onChange={() => setChecked((c) => ({ ...c, [i]: !c[i] }))} /> <span>{x}</span></label></li>
             ))}
           </ul>
-          <ExportRow ids={LIST_TARGETS} getPayload={() => checklistPayload(a)} onDone={done} labels={{ notion: "Copy for Notion", share: "Share…" }} />
+          <ExportButtons ids={LIST_TARGETS} getPayload={() => checklistPayload(a)} labels={{ share: "Share…", copy: "Copy the list" }} />
         </div>
       )}
       {tab === "shop" && (
         <div role="tabpanel">
-          <ul className="ar-shop">
-            {tk.shop.map((x) => (
-              <li key={x}><span>{x}</span> <a className="ar-shop-az" href={EXPORT_TARGETS.amazon.search(x)} target="_blank" rel="noopener noreferrer">search Amazon ↗</a></li>
-            ))}
-          </ul>
-          <ExportRow ids={SHOP} getPayload={() => shopPayload(a)} onDone={done} />
-          <p className="st-cp-note">Alexa and Amazon don't let other sites add to your list or cart, so those buttons copy the list and open the site. Instacart opens a ready-made list when Relish has its Instacart key; until then it copies and opens.</p>
+          <ul className="ar2-rows">{tk.shop.map((x) => <li key={x}>{x}</li>)}</ul>
+          <ExportButtons ids={SHOP} getPayload={() => shopPayload(a)} labels={{ copy: "Copy the list" }} />
+          <p className="ar2-fine">Alexa and Amazon don't let other sites add to your list or cart, so those buttons copy the list and open the site. Instacart opens a ready-made list when Relish has its Instacart key; until then it copies and opens.</p>
         </div>
       )}
       {tab === "cal" && (
         <div role="tabpanel">
-          <ul className="ar-cal">
+          <ul className="ar2-rows">
             {tk.calendar.map((ev, i) => (
-              <li key={i}><b>{ev.time}</b> {ev.title} <span className="ar-cal-r">{repeatLabel(ev)}{ev.repeat !== "once" && ev.count ? ` × ${ev.count}` : ""}</span>{ev.note && <small>{ev.note}</small>}</li>
+              <li key={i}><b>{ev.time}</b> {ev.title} <span className="ar2-muted">· {repeatLabel(ev)}{ev.repeat !== "once" && ev.count ? ` × ${ev.count}` : ""}</span>{ev.note && <small>{ev.note}</small>}</li>
             ))}
           </ul>
-          <ExportRow ids={CAL} getPayload={() => calendarPayload(a)} onDone={done} labels={{ ics: "Add to calendar (.ics)", gcal: "Google Calendar" }} />
+          <ExportButtons ids={CAL} getPayload={() => calendarPayload(a)} labels={{ ics: "Add to calendar (.ics)", gcal: "Google Calendar" }} />
         </div>
       )}
       {tab === "coach" && (
         <div role="tabpanel">
-          <p className="st-cp-intro">Your AI coach, already briefed. It opens with this typed in; read it, then press Enter.</p>
-          <pre className="ar-prompt">{promptPayload(a).text}</pre>
-          <ExportRow ids={COACH} getPayload={() => promptPayload(a)} onDone={done} />
+          <p className="ar2-fine"><W real="The prompt below opens in the assistant you pick. Read it before you press Enter." cozy="Your AI coach, already briefed. It opens with this typed in; read it, then press Enter." /></p>
+          <pre className="ar2-prompt">{promptPayload(a).text}</pre>
+          <ExportButtons ids={COACH} getPayload={() => promptPayload(a)} first={3} />
         </div>
       )}
-    </CheckpointCard>
+    </div>
   );
 }

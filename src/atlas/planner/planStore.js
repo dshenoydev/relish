@@ -1,9 +1,9 @@
 // One plan state shared by the quick start at the top of the atlas and the full builder in plate VI,
 // so a change in either shows up in both. Persisted to localStorage (per-viewer convenience only).
 import { useMemo, useSyncExternalStore } from "react";
-import { planner, recipes, foodTable, annotations, pricePerGram } from "../data";
+// Light imports only (plannerData, engine): /plate uses this store without loading the atlas model.
+import { planner, recipes, foodTable, annotations, pricePerGram, ayurFlavors, householdMultiplier } from "./plannerData";
 import { computeTargets, buildPlan } from "./engine";
-import { ayurFlavors, householdMultiplier } from "./KitchenPlan";
 
 export const PRESETS = [
   { name: "The weightlifting thinker", on: { strength: { sessions: 3, minutes: 60, intensity: "moderate" }, thinker: { sessions: 5, minutes: 480, intensity: "light" } } },

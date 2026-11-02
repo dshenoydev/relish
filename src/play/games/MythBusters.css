@@ -1,0 +1,33 @@
+/* Myth Busters. Grounded: a typed case file on manila paper, stamp in ink; Approachable: a sticker-covered detective
+   notebook with candy buttons. Tokens only. */
+:root, [data-world="real"] {
+  --mb-paper: #ece6d6; --mb-ink: #22251f; --mb-line: rgba(34, 37, 31, .18); --mb-font: "Newsreader", Georgia, serif; --mb-type: "JetBrains Mono", Consolas, monospace;
+  --mb-stamp: #8a3b2a; --mb-stamp-ok: #2f5240; --mb-tilt: -2deg; --mb-call: #dcd5c2; --mb-clue: #e2dccb;
+}
+[data-world="cozy"] {
+  --mb-paper: #fff6e0; --mb-ink: #3b2a24; --mb-line: rgba(227, 163, 59, .45); --mb-font: "Fredoka", "Nunito", sans-serif; --mb-type: "Nunito", sans-serif;
+  --mb-stamp: #c9452e; --mb-stamp-ok: #5fae4a; --mb-tilt: -6deg; --mb-call: #ffd36b; --mb-clue: #ffe6c2;
+}
+.pk-g-myth-busters .mb-file { display: grid; gap: 12px; padding: clamp(14px, 3vw, 24px); border-radius: var(--pk-r); outline: none;
+  background: repeating-linear-gradient(180deg, transparent 0 31px, var(--mb-line) 31px 32px), var(--mb-paper); color: var(--mb-ink); }
+.pk-g-myth-busters .mb-file:focus-visible { box-shadow: 0 0 0 3px var(--g-lemon); }
+.pk-g-myth-busters .mb-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font: 600 13px var(--mb-type); letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
+.pk-g-myth-busters .mb-label { margin: 0; font: 600 13px var(--pk-ui); opacity: .7; }
+.pk-g-myth-busters .mb-claim { margin: 0; font: 600 clamp(20px, 3.4vw, 26px)/1.3 var(--mb-font); }
+.pk-g-myth-busters .mb-clues { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.pk-g-myth-busters .mb-clue { min-height: 48px; }
+.pk-g-myth-busters .mb-clue.is-open { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--mb-clue); font: 400 14.5px/1.45 var(--pk-ui); }
+.pk-g-myth-busters .mb-clue.is-open b { font: 700 11.5px var(--pk-ui); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.pk-g-myth-busters .mb-clue-btn { --tile: var(--mb-clue); width: 100%; justify-content: start; font-size: 14px; color: var(--mb-ink); }
+.pk-g-myth-busters .mb-calls { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .pk-g-myth-busters .mb-calls { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pk-g-myth-busters .mb-call { --tile: var(--mb-call); min-height: 52px; font: 700 16px var(--pk-ui); color: var(--mb-ink); }
+.pk-g-myth-busters .mb-verdict { display: grid; gap: 8px; justify-items: start; }
+.pk-g-myth-busters .mb-stamp { margin: 0; padding: 4px 14px; border: 3px double var(--mb-stamp); border-radius: 6px; color: var(--mb-stamp);
+  font: 700 22px var(--mb-type); letter-spacing: .08em; text-transform: uppercase; transform: rotate(var(--mb-tilt)); }
+.pk-g-myth-busters .mb-stamp[data-v="holds"], .pk-g-myth-busters .mb-stamp[data-v="partly"] { color: var(--mb-stamp-ok); border-color: var(--mb-stamp-ok); }
+.pk-g-myth-busters .mb-you { margin: 0; font: 600 15.5px var(--pk-ui); }
+.pk-g-myth-busters .mb-truth, .pk-g-myth-busters .mb-kernel { margin: 0; font: 400 16.5px/1.5 var(--pk-read); }
+.pk-g-myth-busters .mb-refs { margin: 0; padding-left: 18px; font: 400 14px/1.45 var(--pk-ui); }
+.pk-g-myth-busters .mb-refs a { color: var(--mb-ink); }
+.pk-g-myth-busters .mb-refs small { opacity: .7; }

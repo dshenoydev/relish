@@ -11,6 +11,7 @@ import { FOOD, value, fmt, UNITS, NUTRIENT_LABEL, NUTRIENT_COLOR, DECK_SOURCE } 
 import FoodSprite from "../kit/FoodSprite";
 import { burst, burstAt, pop } from "../kit/fx";
 import { sfx } from "../kit/sfx";
+import { useWorld } from "../../ui/world.jsx";
 import "./GardenPlot.css";
 
 const NUTS = ["protein", "fiber", "iron", "calcium", "vitaminC", "potassium"];
@@ -106,18 +107,23 @@ function harvestOf(plot) {
 const SKY = [
   [0, "#f2a07b", "#ffe1b3"], [0.5, "#5fb0e6", "#d6f0ff"], [1, "#3d2f63", "#f0895a"], [1.25, "#0f1530", "#2f2858"],
 ];
+// Grounded world (docs/v2-plan.md "Two worlds"): a paler, photographic sky. Pure decoration.
+const SKY_REAL = [
+  [0, "#d9b9a2", "#efe2d2"], [0.5, "#9fb8c9", "#e3ecf0"], [1, "#6d6577", "#c9a48e"], [1.25, "#2a2e3a", "#4a4a58"],
+];
 const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
 const mix = (a, b, t) => `rgb(${hex(a).map((x, k) => Math.round(x + (hex(b)[k] - x) * t)).join(",")})`;
-function skyAt(t) {
-  for (let k = 1; k < SKY.length; k++) {
-    if (t <= SKY[k][0]) {
-      const [t0, a0, b0] = SKY[k - 1];
-      const [t1, a1, b1] = SKY[k];
+function skyAt(t, world) {
+  const SKY_ = world === "real" ? SKY_REAL : SKY;
+  for (let k = 1; k < SKY_.length; k++) {
+    if (t <= SKY_[k][0]) {
+      const [t0, a0, b0] = SKY_[k - 1];
+      const [t1, a1, b1] = SKY_[k];
       const u = (t - t0) / (t1 - t0);
       return [mix(a0, a1, u), mix(b0, b1, u)];
     }
   }
-  return [SKY[SKY.length - 1][1], SKY[SKY.length - 1][2]];
+  return [SKY_[SKY_.length - 1][1], SKY_[SKY_.length - 1][2]];
 }
 
 const DIRS = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
@@ -125,6 +131,7 @@ const RAIN_DROPS = Array.from({ length: 34 }, (_, k) => ({ k, x: (k * 37) % 100,
 
 export default function GardenPlot({ onFinish }) {
   const reduced = useReducedMotion();
+  const [world] = useWorld();
   const tray = useMemo(pickTray, []);
   const targets = useMemo(() => targetsFor(tray), [tray]);
   const trayGroups = useMemo(() => GROUP_ORDER.filter((g) => tray.some((id) => FOOD[id].group === g)), [tray]);
@@ -426,7 +433,7 @@ export default function GardenPlot({ onFinish }) {
 
   // Sky, sun, moon.
   const t = over === "dusk" ? 1.18 : hour / DAY;
-  const [skyTop, skyBot] = skyAt(Math.min(1.25, t));
+  const [skyTop, skyBot] = skyAt(Math.min(1.25, t), world);
   const sunT = Math.min(1, hour / DAY);
   const sunX = 6 + sunT * 88;
   const sunY = 0.86 - Math.sin(Math.PI * sunT) * 0.72;

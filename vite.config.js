@@ -11,6 +11,8 @@ export default defineConfig({
         manualChunks(id) {
           const p = id.replace(/\\/g, '/');
           if (p.endsWith('/src/lib/clip.js') || p.endsWith('/src/story/exportCore.js')) return 'export-core';
+          // the plan builder's own data (recipes, foods, prices): /plate loads this without the whole atlas
+          if (p.endsWith('/src/atlas/planner/plannerData.js') || /\/src\/atlas\/data\/(planner|recipes-[^/]*|foods|annotations|household|shorts|cost|groceries)\.json$/.test(p)) return 'planner-data';
           if (p.includes('/src/atlas/data/') || p.endsWith('/src/atlas/data.js')) return 'atlas-data';
         },
       },

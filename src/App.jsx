@@ -6,6 +6,7 @@ import ProfileApp from './creator';
 import GoalApp from './goal';
 import WelcomePage from './welcome';
 import RouteTransition from './ui/RouteTransition';
+import VersionSwitch from './ui/VersionSwitch';
 
 import leanConfig from './config/lean';
 import strengthConfig from './config/strength';
@@ -25,6 +26,7 @@ export default function App() {
   return (
     <>
     <RouteTransition />
+    <VersionSwitch />
     <Routes>
       <Route path="/" element={<Homepage />} />
       {/* the atlas preview redirects / to /story, so the homepage is also reachable here */}

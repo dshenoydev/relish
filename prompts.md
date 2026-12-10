@@ -338,3 +338,6 @@ Status legend: `idea` → `researched` → `specified` → `building` → `shipp
 ## 2026-12-06 (Sun, ~1:25 pm ET), relayed by master-session-maker-ae
 Amit: "[Diya's personal address] is her email; if you incl steps with time estimates for her that's also fine"
 Done by the master: it sent Diya the setup steps with per-step time estimates (Gmail 1a24cb841546086d, from ashenoycompany, to Diya's personal address, full guide attached). Amit's own copy: 1a24cb6bd29fb589. The push is still held for his "go" in this chat plus 2 GB free on D:.
+
+## 2026-12-09, Relish session (under Amit's 2026-12-10 "defaults proceed" rule, relayed by master-session-maker-ae)
+Done: v2 batch committed locally on `v2/clean` in 7 pieces (music, BRAIN.md, owner mail log, email copies and Diya's feedback file gitignored; the GitHub repo is public). Diya's redesign built on `feat/og-cutesy` (`20269c5`, worktree `../relish-og`): her original homepage order in the cutesy look, the "Why are you coming to Relish today?" popup routing by answer, a simple Nutrient Atlas sheet on /nutrients, middle-ground font (two options), redrawn logo (the committed PNG is truncated at 192 KB, on `main` too), calmer plate-builder motion. Held: the push (public repo, needs Amit's explicit yes); build + preview deploy until the resource guard reads OK.

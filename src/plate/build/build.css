@@ -363,3 +363,21 @@
   .bp-map-dot, .bp-hep-bar i, .bp-split-bar i { transition: none; }
   .bp-ring circle, .bp-bar i { transition: none; }
 }
+
+/* ---- feat/og-cutesy: calmer motion (Diya, 2026-12-03: "the animation is kind of confusing") ----
+   Before: foods flew in from off-plate with a spin and a ring burst, combinable foods twinkled and glowed
+   forever, a merge spun and burst, and the big mic pulsed without end - five things moving at once.
+   Now: one short drop-in per food, a still outline marks foods that can combine, a merge is a small pop,
+   and the mic pulses twice to say "tap me" and then rests. */
+.bp-item.is-new { animation: bp-calm-in .35s ease-out var(--d) both; }
+.bp-item.is-new::after, .bp-item.is-pop::after { content: none; animation: none; }
+@keyframes bp-calm-in { from { opacity: 0; transform: translate(-50%, calc(-50% - 10px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.bp-item.can-combine::before { content: ""; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--cc);
+  text-shadow: none; opacity: .9; animation: none; }
+.bp-item.is-pair .bp-icon { animation: none; box-shadow: 0 0 0 4px var(--pc); }
+.bp-item.is-pop { animation: bp-calm-pop .3s ease-out both; }
+@keyframes bp-calm-pop { from { transform: translate(-50%, -50%) scale(.85); } to { transform: translate(-50%, -50%) scale(1); } }
+.bp-bigmic { animation-iteration-count: 2; }
+.bp-bigmic-icon::after { animation-iteration-count: 2; }
+.bp-map-dot { animation-duration: .3s; }
+.bp-hep-s { animation-duration: .35s; }

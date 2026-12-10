@@ -61,15 +61,18 @@
   --rl-radius: 20px;
   --rl-radius-sm: 14px;
   --rl-bw: 2px;
-  --rl-serif: "Fredoka", "Nunito", system-ui, sans-serif;
-  --rl-sans: "Nunito", system-ui, sans-serif;
+  /* feat/og-cutesy (Diya, 2026-12-03): a middle ground between Grounded and cutesy type. Option A (default):
+     Fraunces with its "soft" axis up (a serif with rounded terminals) over Nunito Sans; option B: Bricolage
+     Grotesque headings. The handwritten face stays only for small captions. Was Fredoka / Nunito / Caveat. */
+  --rl-serif: "Fraunces", "Newsreader", Georgia, serif;
+  --rl-sans: "Nunito Sans", "Nunito", system-ui, sans-serif;
   --rl-hand: "Caveat", "Kalam", cursive;
-  --rl-head-weight: 600;
-  --rl-track: 0;
-  --rl-kicker: 700 22px/1 var(--rl-hand);
-  --rl-kicker-case: none;
-  --rl-kicker-track: 0;
-  --rl-caption: 600 19px/1.2 var(--rl-hand);
+  --rl-head-weight: 560;
+  --rl-track: -.005em;
+  --rl-kicker: 600 13px/1.1 var(--rl-sans);
+  --rl-kicker-case: uppercase;
+  --rl-kicker-track: .1em;
+  --rl-caption: 600 18px/1.2 var(--rl-hand);
   --rl-shadow: 0 4px 0 #f0dcc6;
   --rl-card-shadow: 0 4px 0 #f0dcc6;
   --rl-hover-lift: translateY(-2px) rotate(-.4deg);
@@ -83,6 +86,10 @@
   --rl-d-real: none;
   --rl-d-cozy: contents;
 }
+/* Fraunces' soft, slightly rounded cut; option B swaps the heading face (?font=b) */
+[data-world="cozy"] { font-variation-settings: "SOFT" 100, "WONK" 0; }
+html[data-font="b"][data-world="cozy"], html[data-font="b"] [data-world="cozy"] {
+  --rl-serif: "Bricolage Grotesque", "Nunito Sans", system-ui, sans-serif; --rl-head-weight: 650; --rl-track: -.015em; }
 /* the nearest world sets the type too, so a cloned page in the lens renders in its own fonts */
 [data-world] { font-family: var(--rl-sans); color: var(--rl-ink); }
 .rl-w-real { display: var(--rl-d-real); }

@@ -1,0 +1,35 @@
+/* the simple Nutrient Atlas sheet (AtlasLite.jsx) */
+.al-open { display: flex; gap: 14px; align-items: center; width: 100%; min-height: 64px; margin: 0 0 18px; padding: 12px 16px; text-align: left; cursor: pointer;
+  background: var(--rl-accent-soft); color: var(--rl-ink); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); box-shadow: var(--rl-card-shadow); font: inherit; }
+.al-open:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.al-open b { display: block; font: 700 17px/1.2 var(--rl-sans); }
+.al-open small { display: block; margin-top: 3px; color: var(--rl-muted); font-size: 14px; }
+.al-open-dots { display: grid; grid-template-columns: repeat(2, 14px); gap: 4px; flex: none; }
+.al-open-dots i { width: 14px; height: 14px; border-radius: 50%; background: #f2a93b; }
+.al-open-dots i:nth-child(2) { background: #7aa6c2; } .al-open-dots i:nth-child(3) { background: #d2553a; } .al-open-dots i:nth-child(4) { background: #5fae4a; }
+.al { width: min(960px, calc(100vw - 16px)); max-height: calc(100vh - 32px); padding: 0; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius);
+  background: var(--rl-paper); color: var(--rl-ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .25); }
+.al::backdrop { background: rgba(40, 28, 20, .45); }
+.al-in { padding: 18px 18px 22px; }
+.al-head { position: sticky; top: -18px; z-index: 1; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between;
+  margin: -18px -18px 8px; padding: 18px 18px 10px; background: var(--rl-paper); border-bottom: var(--rl-bw) dashed var(--rl-line); }
+.al-kicker { margin: 0 0 6px; font: var(--rl-kicker); text-transform: var(--rl-kicker-case); letter-spacing: var(--rl-kicker-track); color: var(--rl-accent); }
+.al-title { margin: 0; font: var(--rl-head-weight) clamp(24px, 4vw, 34px)/1.1 var(--rl-serif); }
+.al-lede { margin: 6px 0 0; color: var(--rl-muted); font-size: 15px; }
+.al-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--rl-card); color: var(--rl-ink); font-size: 18px; cursor: pointer; }
+.al-group { margin-top: 16px; }
+.al-gt { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font: 700 18px/1.2 var(--rl-sans); }
+.al-gt small { color: var(--rl-muted); font-weight: 600; }
+.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.al-tile { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; align-items: center; min-height: 56px; padding: 8px 10px;
+  text-decoration: none; color: var(--rl-ink); background: var(--rl-card); border: var(--rl-bw) solid color-mix(in srgb, var(--al-c) 45%, var(--rl-line));
+  border-radius: var(--rl-radius-sm); }
+.al-tile:hover { background: color-mix(in srgb, var(--al-c) 12%, var(--rl-card)); }
+.al-tile:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.al-glyph { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--al-c); color: #fff;
+  font: 800 13px/1 var(--rl-sans); }
+.al-name { font: 700 14.5px/1.2 var(--rl-sans); }
+.al-foods { color: var(--rl-muted); font-size: 12.5px; line-height: 1.3; }
+.al-foot { margin: 20px 0 0; font-weight: 600; }
+.al-foot a { color: var(--rl-accent); }
+@media (max-width: 420px) { .al-grid { grid-template-columns: 1fr 1fr; } .al-in { padding: 14px 12px 18px; } .al-head { margin: -14px -12px 8px; padding: 14px 12px 10px; } }

@@ -7,7 +7,6 @@ import ProfileApp from './creator';
 import GoalApp from './goal';
 import WelcomePage from './welcome';
 import VersionSwitch from './ui/VersionSwitch';
-import WorldAsk from './ui/WorldAsk';
 import Lens from './ui/Lens';
 import { bootAccounts } from './account/boot';
 
@@ -16,6 +15,8 @@ import strengthConfig from './config/strength';
 import longevityConfig from './config/longevity';
 
 const Home = lazy(() => import('./home/Home'));
+// feat/og-cutesy: Diya's original page order in the cutesy look is the home page; the v2 landing stays at /v2-home
+const OgHome = lazy(() => import('./home/OgHome'));
 const DiyaPage = lazy(() => import('./home/DiyaPage'));
 const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
 const LibraryPage = lazy(() => import('./articles/LibraryPage'));
@@ -50,7 +51,8 @@ export default function App() {
   return (
     <>
     <Routes>
-      <Route path="/" element={L(<Home />)} />
+      <Route path="/" element={L(<OgHome />)} />
+      <Route path="/v2-home" element={L(<Home />)} />
       {/* the v1 homepage (main's) stays reachable */}
       <Route path="/home" element={<Homepage />} />
       <Route path="/article" element={<ArticleApp />} />
@@ -84,7 +86,7 @@ export default function App() {
     </Routes>
     <MusicRoute />
     <VersionSwitch />
-    <WorldAsk />
+    {/* feat/og-cutesy: no "which look?" question; the cutesy look is the default and the toggle stays in the top bar */}
     <Lens />
     </>
   );

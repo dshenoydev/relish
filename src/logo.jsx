@@ -12,7 +12,10 @@
 //   Amber #B27D2B
 //   Cream #F4EDDD
 
-import relishLogoTight from './assets/relish-logo-tight.png';
+// The committed PNG (relish-logo-tight.png) is truncated at 192 KB: only its top half ever rendered, which is the
+// "logo is half cut off" Diya saw (2026-12-03). Until she sends the original file, the mark is a vector redraw of
+// that surviving half (relish-mark.svg); swap the import back once the full PNG is in src/assets.
+import relishLogoTight from './assets/relish-mark.svg';
 
 const POM_COLORS = {
   forest: "#1F3D2E",
@@ -33,7 +36,8 @@ function MarkImg({ s = 1 }) {
       src={relishLogoTight}
       alt=""
       aria-hidden="true"
-      style={{ height: px, width: "auto", display: "block" }}
+      width={px} height={px}
+      style={{ height: px, width: px, display: "block" }}
     />
   );
 }

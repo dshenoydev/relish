@@ -1,4 +1,4 @@
-﻿// /nutrients: the bite-sized atlas, one short article per nutrient (docs/v2-plan.md).
+// /nutrients: the bite-sized atlas, one short article per nutrient (docs/v2-plan.md).
 // First viewport stays at six entities: top bar, one tab row (a data-group), three cards and "Show more".
 // Only released articles are listed (src/content/release.json); preview builds also list scheduled ones, labelled.
 import { useEffect, useMemo, useState } from "react";
@@ -9,7 +9,9 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, today } from "./lib.js";
+import AtlasLite from "./AtlasLite.jsx";
 import "./nutrients.css";
+import "./atlas-lite.css";
 
 const glyph = (n) => n.symbol || n.name.replace(/^(Vitamin |Omega-3 )/, "").replace(/[^A-Za-z0-9]/g, "").slice(0, 3);
 
@@ -53,6 +55,7 @@ export default function NutrientsIndex() {
         lede={{ real: "Short, sourced articles: what each nutrient does, where to get it and how much you need.",
           cozy: "Little articles, one nutrient each: what it does for you, where to find it, and how much you need." }} />
       <main className="rl-narrow np-index">
+        <AtlasLite />
         {groups.length > 1 && (
           <div className="rl-tabs np-tabs" role="tablist" aria-label="Kinds of nutrient" data-group="tabs">
             {groups.map((g) => (

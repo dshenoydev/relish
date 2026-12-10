@@ -11,6 +11,7 @@ import { FORCE_MOTION, useReducedMotion } from "../story/motion";
 import "../story/story.css";
 import "./play.css";
 import TopBar from "../ui/TopBar.jsx";
+import MusicSwitch from "../ui/MusicSwitch.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, useWorld } from "../ui/world.jsx";
 import { GAMES, GAME, TABS } from "./registry";
@@ -46,11 +47,13 @@ function Shell({ title, children }) {
     <MotionConfig reducedMotion={FORCE_MOTION ? "never" : "user"}>
       <div className={`story pk rl-page${FORCE_MOTION ? " force-motion" : ""}`}>
         <a className="st-skip" href="#pk-main">Skip to the game</a>
-        <TopBar here="/play" extra={
+        <TopBar here="/play" extra={<>
           <button type="button" className="rl-key pk-sound" aria-pressed={on} aria-label={on ? "Sound on. Turn off" : "Sound off. Turn on"} onClick={() => setSound(!on)}>
             <i className="pk-sound-ic" aria-hidden="true">{on ? "🔊" : "🔈"}</i><span>{on ? "Sound on" : "Sound off"}</span>
           </button>
-        } />
+          {/* each game's theme follows the route (src/content/music.json); this is the same switch as in the menus */}
+          <MusicSwitch variant="key" />
+        </>} />
         <FxLayer />
         {children}
         <SiteFooter />

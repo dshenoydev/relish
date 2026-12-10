@@ -119,6 +119,16 @@ export const GAMES = [
     articles: ["farmers-market-season", "grandma-was-right"], minutes: 4,
     load: lazy(() => import("./games/KitchenGarden")),
   },
+  // round 3 (2026-11-03): a discovery sim. Facts: sources.json (FoodSafety.gov, NCHFP, Iowa State, BakeInfo, UC Davis
+  // slides) + the plate builder's USDA table + the atlas planner's reference intakes (data/atlas-rda.json).
+  {
+    id: "from-scratch", tab: "worlds", photo: "Dahi (curd)", title: "From Scratch", genre: "Discovery sim", mascot: "char-carrot", color: "#7a5a2e",
+    blurb: "Grow it, raise it or catch it, then cook, ferment, freeze and blend it into new foods. Fill mystery orders by knowing what each food carries.",
+    how: "Sow beds and keep them watered; collect eggs, milk and fish; take staples from the market. In the kitchen, put foods in a tool and take them off when they look ready. Time races while you wait and slows when something is about to change.",
+    challenge: "Fill 3 mystery orders and find 2 kitchen secrets.",
+    articles: ["kitchen-lab", "first-time-cook", "farmers-market-season"], minutes: 10,
+    load: lazy(() => import("./games/FromScratch")),
+  },
 ];
 
 /** genre tabs on the hub (one tab row = one entity) */

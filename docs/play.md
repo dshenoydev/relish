@@ -19,7 +19,12 @@ Small games that teach food facts people use at dinner. Three jobs, in order: be
   Nutrients: protein, fiber, iron, calcium, vitaminC, potassium. Dry dals and grains are weighed uncooked.
 - `FoodSprite.jsx`: `<FoodSprite id size label decorative />`, a voxel sprite when ready, else a glossy emoji token.
 - `fx.jsx`: `burst(x, y, opts)`, `burstAt(el)`, `confetti()`, `pop(x, y, text, color)`. `FxLayer` is already mounted.
-- `sfx.js`: `sfx.pop(pitch) / tap() / good() / bad() / whoosh() / win()`. Silent unless the player turned sound on.
+- `sfx.js`: `sfx.pop(pitch) / tap() / good() / bad() / whoosh() / win()`, plus kitchen and garden sounds `sizzle(len) /
+  bubble(pitch) / chop() / ding() / splash() / pour(len) / plant() / grow() / discovery()`. All synthesised. Silent unless
+  the player turned sound on.
+- Music: each game has its own theme, picked by route (`/play/<id>` in `src/content/music.json`, `docs/music.md`). The
+  frame shows a music key next to the sound toggle. Games do nothing for it. A new game needs a theme and a route
+  (`check-music.mjs` fails without one).
 - `../../story/motion`: `useReducedMotion()`. Under reduced motion: no shaking, no particles, instant swaps; the game
   must still be fully playable.
 - Mascots (voxel, transparent webp): `/story/char-dal.webp`, `char-mango`, `char-lemon`, `char-carrot`.
@@ -67,6 +72,34 @@ Small games that teach food facts people use at dinner. Three jobs, in order: be
 | Myth Busters | Detective | `myths.json` claim, origin, era, evidence, verdict, truth, kernel, refs (everyday myths only; no dangerous / medical / pregnancy rows). |
 | Thali Deck | Deck builder | Healthy Eating Plate proportions and lines (Harvard T.H. Chan; `sources.json hsph-plate`); per-100 g numbers from the deck. |
 | Kitchen Garden | Seasons / management | cool- vs warm-season crops and when to sow (Penn State Extension; `sources.json psu-cool-warm`); per-100 g harvest numbers from the deck. Weeks are pacing. |
+
+## Round 3: From Scratch (2026-11-03)
+Amit asked for an alchemy-style game where whole foods are the elements: tools and heat, secrets (doneness by time, salt at
+the right moment, the topping), healthy ice creams, growing food from soil, recreating where food comes from, time that
+speeds up for long processes, macros and micros, and mystery meals that need the right nutrients in proportion. It is an
+original combine-and-cook sim, not a copy of any existing game's elements or layout.
+- Files: `games/FromScratch.jsx` + `.css`, engine `games/scratchEngine.js` (pure; recipes, outcomes, time warp, order
+  scoring). Test: `node scripts/play/test-from-scratch.mjs` (doneness, salt timing, yogurt chain, growth, warp, every order
+  solvable). Don't name a module `fromScratch.js` next to `FromScratch.jsx`: on Windows `import("./games/FromScratch")`
+  resolves to the `.js` file first.
+- **Nutrients** come from the plate builder's USDA SR Legacy table (`src/plate/build/foods.json`, read-only here), one
+  portion = 100 g of the record. Raw items whose USDA record is the cooked form (potato, salmon, chicken…) have no numbers
+  until cooked. No energy (kcal) is shown anywhere.
+- **Facts** are quotes in `data/sources.json`, and the engine reads numbers out of them: FoodSafety.gov's minimum
+  temperatures (`fsgov-temps`), NCHFP yogurt (`nchfp-yogurt`) and sauerkraut (`nchfp-kraut`), fermentation slides hosted by
+  UC Davis (`ferment-slides`), BakeInfo on yeast (`bakeinfo-yeast`), Iowa State's days to maturity (`isu-harvest`), IFST
+  gluten. Order targets use the NIH ODS reference intakes from the atlas planner (`data/atlas-rda.json`, copied by
+  `build-play-data.mjs`). Everything else is a game rule and says "in this game": the thermometer curve, pan/pot times,
+  hens laying daily, soil drying after three weeks, compost doubling a harvest.
+- **Medium-rare:** the only meats in the table are a beef mince patty, salmon and chicken. The burger shows "pink in the
+  middle (what many call medium-rare)" below FoodSafety.gov's 160 °F for ground meat and goes back to the pan; that is the
+  lesson. A whole-cut steak (145 °F + 3-minute rest) would need a USDA steak record first.
+- **Alcohol** appears only as the step between sugar + yeast and vinegar: it is labelled "not kept" and is never a food.
+- **Time:** busy tools set the pace (game minutes per real second); otherwise the clock races toward the next thing that
+  changes and slows as it arrives. Real-life times sit beside the game clock where a source gives them.
+- **Mystery orders:** six people. Targets are game grams (protein, fibre) or shares of a day's reference intake; Sam's
+  week is 7 × the reference with half the portions vegetables and fruit (Healthy Eating Plate). Dry grains and pulses must
+  be cooked first. Hints name the best source of the short nutrient among foods the game can make.
 
 ## Image gaps (for the imagery pass)
 - Grounded food photos exist for 12 of 44 deck foods (`kit/photos.js`). Missing (flat muted token today): moong dal, chana

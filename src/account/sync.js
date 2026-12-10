@@ -51,6 +51,10 @@ export const SPECS = [
     out: (raw) => (bodyOk() ? raw : without(raw, PLATE_BODY)),
     in: (c, l) => keepLocal(c, l, PLATE_BODY),
   },
+  { key: "relish-plates-v1", doc: "plate", field: "built", what: { real: "Plates you built and saved (recipes, not a food log)", cozy: "Your saved plates" } },
+  { key: "relish-rotation-v1", doc: "plate", field: "rotation", what: { real: "Your 4-week meal plan (a plan, not a food log)", cozy: "Your month of meals" } },
+  { key: "relish-plate-mode", doc: "settings", field: "plateMode", what: null },
+  { key: "relish-plate-energy", doc: "settings", field: "plateEnergy", what: null },
   { key: "relish-play-v1", doc: "games", field: "stickers", what: { real: "Arcade stickers and best scores", cozy: "Your sticker book" } },
   { key: "relish-story-v1", doc: "games", field: "garden", what: { real: "Your garden and basket", cozy: "Your garden and basket" } },
   {

@@ -36,6 +36,15 @@ export default function PrivacyPage() {
             plate body numbers" on <Link to="/account">your account page</Link>. You can untick it at any time; the next save
             removes them from your account.</p>
 
+          <h2>Active mode</h2>
+          <p>Signed out, <Link to="/active">active mode</Link> lives only in this browser. Signed in, it is kept on Relish's
+            own server (a Cloudflare D1 database), not in Firebase, so your calendar and your own AI agents can see it: your
+            answers about your days, the missions you ticked or skipped, and a snapshot of your plate plan (meal names, dates
+            and the shopping list) for your calendar link and agents. Agent keys are stored only as a scrambled fingerprint
+            (a hash), never the key itself, and you can revoke any of them. Crews show only made-up names. The community jar
+            is an anonymous weekly count with nothing that points back to you. "Download my data" includes all of it, and
+            deleting your account deletes it.</p>
+
           <h2>Why</h2>
           <p>Only so you can pick up where you left off on another device. We do not use it for advertising, profiling or
             anything else.</p>
@@ -51,6 +60,11 @@ export default function PrivacyPage() {
             <li>Relish has no ads and no ad trackers.</li>
             <li>We do not put your email or progress in web addresses.</li>
           </ul>
+
+          <h2>Store links</h2>
+          <p>Some store links on shopping lists are affiliate links: if you buy through them, Relish may earn a commission.
+            Each one is labelled right next to the links. No personal data is sent to stores, except the food names and amounts
+            in a list you choose to send to Instacart.</p>
 
           <h2>Health-related information and your consent</h2>
           <p>Nutrition progress (for example, a plate plan) may count as consumer health data under some laws, such as

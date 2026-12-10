@@ -1,0 +1,11 @@
+# Cloudflare Pages config for the relish-nutrient-atlas project (docs/active-mode-plan.md).
+# Generated from the dashboard settings with `wrangler pages download config` on 2026-11-10 (there were no bindings),
+# then the D1 database for active mode added. Secrets (GROQ_API_KEY, INSTACART_API_KEY…) stay in the dashboard.
+name = "relish-nutrient-atlas"
+compatibility_date = "2026-10-21"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "relish-active"
+database_id = "e16f2e48-a4ba-4095-b920-e0e1e26bd3bb"

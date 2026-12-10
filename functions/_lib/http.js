@@ -14,7 +14,29 @@ export async function sha256(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Read a JSON body of at most `max` bytes. Returns { body } or { error: Response }. */
+export async function readJson(request, max = 64 * 1024) {
+  if (Number(request.headers.get("content-length") || 0) > max) return { error: json(413, { error: "too_large" }) };
+  let text;
+  try { text = await request.text(); } catch { return { error: json(400, { error: "bad_json" }) }; }
+  if (new TextEncoder().encode(text).length > max) return { error: json(413, { error: "too_large" }) };
+  try { return { body: text ? JSON.parse(text) : {} }; } catch { return { error: json(400, { error: "bad_json" }) }; }
+}
+
+/** Same rule as chat.js: the site itself, its previews, localhost, or SITE_URL's host. */
+export function originOk(request, env) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  let host;
+  try { host = new URL(origin).hostname; } catch { return false; }
+  if (host === "localhost" || host === "127.0.0.1") return true;
+  if (host === "relish-nutrient-atlas.pages.dev" || host.endsWith(".relish-nutrient-atlas.pages.dev")) return true;
+  if (host === new URL(request.url).hostname) return true;
+  if (env.SITE_URL) { try { if (host === new URL(env.SITE_URL).hostname) return true; } catch { /* bad SITE_URL */ } }
+  return false;
+}
+
+export const EMAIL_RE =/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Verify a Cloudflare Turnstile token. Returns true when Turnstile is not configured (stage 1). */
 export async function verifyTurnstile(env, token, ip) {

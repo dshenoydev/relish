@@ -32,6 +32,7 @@ const ERR = {
   "auth/network-request-failed": { real: "No connection. Your progress is still saved on this device.", cozy: "No internet right now. Everything is still safe on this device." },
   "auth/too-many-requests": { real: "Too many tries. Wait a few minutes and try again.", cozy: "Too many tries. Take a breather and try again in a few minutes." },
   "auth/unauthorized-domain": { real: "Sign-in isn't enabled for this web address yet.", cozy: "Sign-in isn't switched on for this address yet." },
+  "active/delete": { real: "Couldn't reach Relish's server to delete your active mode data, so nothing was deleted. Please try again.", cozy: "Couldn't reach Relish's server to clear your active mode stuff, so nothing was deleted yet. Try again?" },
   "permission-denied": { real: "The account couldn't be saved. Please try again.", cozy: "That didn't save. Please try again." },
 };
 const errText = (e) => {
@@ -39,6 +40,20 @@ const errText = (e) => {
   if (code in ERR) return ERR[code];
   return { real: "Something went wrong. Please try again.", cozy: "Something went wrong. Mind trying again?" };
 };
+
+// Active mode keeps its data on Relish's own server (Cloudflare D1 via /api/active/*), not in Firestore. 503 = that
+// server isn't set up yet; a non-JSON answer = the endpoint isn't deployed. Both mean "nothing stored there".
+async function activeMe(user, method) {
+  let token;
+  try { token = await user.getIdToken(); } catch { return { skip: true }; }
+  let res;
+  try { res = await fetch("/api/active/me", { method, headers: { Authorization: `Bearer ${token}` } }); }
+  catch { return { offline: true }; }
+  if ([404, 405, 503].includes(res.status)) return { skip: true };
+  let data = null;
+  try { data = await res.json(); } catch { return { skip: true }; }
+  return res.ok ? { data } : { error: res.status };
+}
 
 export default function Accounts() {
   const words = useWords();
@@ -157,6 +172,8 @@ export default function Accounts() {
   const download = () => run(async () => {
     await api.sync.syncNow();
     const data = await api.fbm.exportAll(user);
+    const act = await activeMe(user, "GET");
+    if (act.data) data.activeMode = act.data;
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url; a.download = "relish-my-data.json";
@@ -178,6 +195,9 @@ export default function Accounts() {
         return;
       }
     }
+    // active mode's server data first (missions, crews, agent keys, calendar link); skipped when that server isn't set up
+    const act = await activeMe(user, "DELETE");
+    if (act.offline || act.error) throw Object.assign(new Error("active_delete_failed"), { code: "active/delete" });
     api.sync.stop();
     await fbm.deleteData(user.uid);
     try { await fbm.deleteAuthUser(user); }
@@ -353,6 +373,10 @@ function Saved({ list }) {
       ) : (
         <p className="ac-quiet"><W real="Nothing yet. Read an article or build a plate and it saves here." cozy="Nothing yet! Read something or build a plate and it lands here." /></p>
       )}
+      <p className="ac-quiet">
+        <W real="Active mode (your answers, mission log, crews, agent keys and the plan snapshot your calendar and agents read) is kept on Relish's own server, not here; it is included in the download and deleted with your account."
+          cozy="Active mode (your answers, missions, crews, agent keys and the plan your calendar and agents see) lives on Relish's own server instead. It's in your download and goes when you delete your account." />
+      </p>
       <p className="ac-quiet">
         <W real="Stays on this device only: Future You height, weight and calendar busy times (by design), the atlas experiment tracker, and your plate weight and height unless you tick the box below."
           cozy="Never leaves this device: your Future You height, weight and calendar (that's on purpose), the atlas experiment tracker, and your plate weight and height unless you tick the box below." />

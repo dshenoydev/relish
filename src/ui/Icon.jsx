@@ -18,6 +18,7 @@ const P = {
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4",
   list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
   moon: "M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10Z",
+  music: "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
   run: "M13 4a1.5 1.5 0 1 0 0 .01M7 21l3-6 3 2v5m-5-10 3-3 3 3 3 1m-9-1-3 3",
   brain: "M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1Zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1",
   globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
@@ -35,6 +36,8 @@ const P = {
   share: "M12 15V4m-4 4 4-4 4 4M6 11H5v9h14v-9h-1",
   external: "M14 4h6v6m0-6-9 9M18 14v6H4V6h6",
   cart: "M3 4h2l2 11h11l2-8H6.5M9 20h.01M17 20h.01",
+  mic: "M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V6Zm-4 6a7 7 0 0 0 14 0M12 19v3",
+  bolt: "M13 3 5 14h6l-1 7 8-11h-6l1-7Z",
 };
 
 export default function Icon({ name, size = 18, label, className = "", strokeWidth = 1.8, style }) {

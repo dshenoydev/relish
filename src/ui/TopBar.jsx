@@ -7,6 +7,8 @@ import { Link, useLocation } from "react-router-dom";
 import Icon from "./Icon.jsx";
 import { WorldIcon, WorldToggle } from "./world.jsx";
 import { LensButton } from "./Lens.jsx";
+import MusicSwitch from "./MusicSwitch.jsx";
+import ActiveSwitch from "./ActiveSwitch.jsx";
 import { RelishLogo } from "../logo";
 import "./ui.css";
 
@@ -19,6 +21,7 @@ export const SITE_LINKS = [
 ];
 // kept, not promoted
 export const MORE_LINKS = [
+  ["/plate/build", "bowl", "Build your plate"],
   ["/foods", "leaf", "Food anatomy"],
   ["/body", "heart", "Digestion simulator"],
   ["/atlas", "map", "Full atlas (original)"],
@@ -26,6 +29,7 @@ export const MORE_LINKS = [
   ["/for", "people", "Pages by audience"],
   ["/play", "play", "Arcade"],
   ["/you", "run", "Future you"],
+  ["/active", "spark", "Active mode"],
   ["/account", "user", "Account"],
 ];
 
@@ -56,6 +60,9 @@ function Menu({ label, icon, links, here, sections }) {
             ))}
           </div>
         ))}
+        <div className="rl-menu-sep" />
+        <ActiveSwitch />
+        <MusicSwitch variant="menu" />
       </div>
     </details>
   );

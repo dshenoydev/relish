@@ -97,8 +97,12 @@ When educator mode is on for the current person:
   streaks). Card-only pages import `meta.js`/`ArticleCard.jsx`, never `recommend.js`/`IntentFinder.jsx` (the finder
   bundle is ~245 KB gzip). Round-4 research lexicons are bare phrase lists; merge-lexicon infers articles. Debug a query
   with `node scripts/articles/why.mjs "get lean"`; `test-recommend.mjs` must pass (golden + safety + lexicon reach).
+  **Music** (`docs/music.md`): `src/ui/music.js` + `src/content/music.json` (route → theme, `byWorld`), off by default, synth
+  fallback; add Suno tracks only with `node scripts/music/add-track.mjs`; check `node scripts/music/check-music.mjs`.
+  From Scratch: engine `scratchEngine.js`, voice `scratchVoice.js`, 3D `scratch3d/` (one shared WebGL context), UI
+  `scratch-ui/`; tests `test-from-scratch.mjs`, `test-scratch-voice.mjs`.
   **Arcade** `/play` (`src/play/`, rules `docs/play.md`): 8 games in `registry.js`, a shared kit (`kit/`: food deck, sprites,
-  fx, sfx, sticker book), prize `/play/prize`. Food sprites render when listed in `kit/sprites.json` (files in
+  fx, sfx, sticker book), prize `/play/prize`. **From Scratch** (`games/FromScratch.jsx`, engine `games/scratchEngine.js`, `node scripts/play/test-from-scratch.mjs`): grow/cook/ferment sim; facts as quotes in `data/sources.json`, nutrients from the plate builder's USDA table, order targets from `data/atlas-rda.json`. Food sprites render when listed in `kit/sprites.json` (files in
   `public/play/sprites/`, cut from a white-background sheet with the scratchpad `slice.py` approach); until then glossy emoji
   tokens (Noto Color Emoji). **Future You** `/you` (`src/you/`): character sheet of abilities, never a body; rates only
   from `rates.json`; `node scripts/you/test-plan.mjs`. **Activity finder** `functions/api/activities.js` (+ `_lib/activities.js`,
@@ -119,7 +123,14 @@ When educator mode is on for the current person:
   (`SITE_VERSION=v2 npm run deploy:atlas` → https://v2.relish-nutrient-atlas.pages.dev, noindex; switcher only with
   VITE_VERSION_SWITCH=1). Production domain: https://relish.org.uk (prerender default). Extra checks:
   `scripts/foods/check-anatomy.mjs`, `scripts/body/check-rates.mjs`, `scripts/play/check-play.mjs`,
-  `scripts/ui/check-worlds.mjs`, `npm run test:rules` (Firestore emulator; Java is installed).
+  `scripts/ui/check-worlds.mjs`, `npm run test:rules` (Firestore emulator; Java is installed),
+  `node scripts/plate/test-builder.mjs`. **Build your plate** `/plate/build` (`docs/plate-builder.md`): foods only from
+  `scripts/plate/builder-spec.mjs` (SR Legacy fdc ids) → `build-builder-foods.mjs` → `src/plate/build/foods.json`; energy
+  is for one plate only (no day totals, targets or food log; switchable off). Round 2: `interpret()` (speech/typing with
+  corrections), Healthy Eating Plate + macro Venn views, Plan 4 weeks (`plan.js` owned API; change meals only via
+  `applyChange`), Insights/suggest.js, world pantry (FNDDS + IFCT, lazy) and recipe import; tests `test-plan-model`,
+  `test-suggest`, `test-dish`. Round 3: `combos.js` (dishes from plate foods and back; `buildDish` lives there), speech
+  restarts until stopped; `test-combos`; `npm run test:builder` runs all five. Never write regex/backslash code through a Git Bash heredoc or `node -e`: write a patch file.
   Gemini image generation is blocked on the org Google account in Chrome "Browser 1"; use `/u/1/`, and its
   "Create image" tool, and expect failures when the machine's CPU is saturated. Article pages must not import the
   atlas data: use `story/scrollyCore`, `story/bitsLite`, `story/exportCore` (not `scrolly`/`bits`/`exports`);
@@ -127,6 +138,12 @@ When educator mode is on for the current person:
   Gemini images: in a fresh chat per image, click Gemini's own "Download full size image" from JS (the canvas route
   taints once Gemini serves the CDN URL; the clipboard was locked this session); the download lands as a .tmp in
   Downloads. Flow clips: right-click a tile → Download.
+- **Active mode + agent API** (`docs/active-mode-plan.md`): `/active` (`src/active/`), missions `src/active/missions.json`,
+  shared contract `src/active/core/schema.js` (browser, Functions and MCP all validate with it). Server state lives in
+  D1 `relish-active` (binding `DB` in `wrangler.toml`; schema `db/active.sql`, apply with `scripts/active/migrate.mjs`),
+  NOT Firestore. MCP at `functions/api/mcp.js`; no tool may do what the page can't. Shopping export `src/shop/` +
+  `src/content/retailers.json`: affiliate tags only via env vars, disclosure beside tagged links, never tags in
+  calendar/agent/print/email output or for the high-school band. `npm run test:active`, `node scripts/shop/test-shop.mjs`.
 - **Plan builder** (atlas plate IV): `src/atlas/planner/`. Recipes in `src/atlas/data/recipes-*.json`
   reference ingredients as `usda:<fdc_id>` or `ifct:<code>`; run `node scripts/atlas/build-foods.mjs`
   after editing recipes (needs the SR Legacy CSV + `@ifct2017/compositions`; set FOOD_DATA_DIR), then

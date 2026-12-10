@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { setMusicRoute } from './ui/music';
 import Homepage from './homepage';
 import ArticleApp from './article';
 import ProfileApp from './creator';
@@ -26,15 +27,24 @@ const GlossaryPage = lazy(() => import('./glossary/GlossaryPage'));
 const NutrientsIndex = lazy(() => import('./nutrients/NutrientsIndex'));
 const NutrientPage = lazy(() => import('./nutrients/NutrientPage'));
 const PlatePage = lazy(() => import('./plate/PlatePage'));
+const BuildPage = lazy(() => import('./plate/build/BuildPage'));
 const FoodsIndex = lazy(() => import('./foods/FoodsIndex'));
 const FoodPage = lazy(() => import('./foods/FoodPage'));
 const AccountPage = lazy(() => import('./account/AccountPage'));
 const PrivacyPage = lazy(() => import('./account/PrivacyPage'));
 const BodyPage = lazy(() => import('./body/BodyPage'));
+const ActivePage = lazy(() => import('./active/ActivePage'));
 // resumes account sync on any page for a device that is already signed in; compiles to nothing with VITE_ACCOUNTS off
 bootAccounts();
 const loading =<div className="rl-page" style={{ padding: 48 }} aria-busy="true" />;
 const L = (el) => <Suspense fallback={loading}>{el}</Suspense>;
+
+// site music follows the route (src/content/music.json, docs/music.md); silent unless the viewer turned it on
+function MusicRoute() {
+  const { pathname } = useLocation();
+  useEffect(() => { setMusicRoute(pathname); }, [pathname]);
+  return null;
+}
 
 export default function App() {
   return (
@@ -53,6 +63,7 @@ export default function App() {
       <Route path="/nutrients" element={L(<NutrientsIndex />)} />
       <Route path="/nutrients/:id" element={L(<NutrientPage />)} />
       <Route path="/plate" element={L(<PlatePage />)} />
+      <Route path="/plate/build" element={L(<BuildPage />)} />
       <Route path="/foods" element={L(<FoodsIndex />)} />
       <Route path="/foods/:id" element={L(<FoodPage />)} />
       <Route path="/atlas" element={L(<AtlasPage />)} />
@@ -67,9 +78,11 @@ export default function App() {
       <Route path="/account" element={L(<AccountPage />)} />
       <Route path="/privacy" element={L(<PrivacyPage />)} />
       <Route path="/body" element={L(<BodyPage />)} />
+      <Route path="/active" element={L(<ActivePage />)} />
       {/* v2 retires the scroll story as a landing page (docs/v2-plan.md); v1 keeps it */}
       <Route path="/story" element={<Navigate to="/" replace />} />
     </Routes>
+    <MusicRoute />
     <VersionSwitch />
     <WorldAsk />
     <Lens />

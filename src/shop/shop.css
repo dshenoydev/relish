@@ -1,0 +1,32 @@
+/* Shopping-list export (src/shop/ShopExport.jsx). Reads --rl-* tokens only (with fallbacks for the atlas page), so both
+   worlds style it; no [data-world] selectors here. Disclosure text is normal size and contrast (FTC: hard to miss). */
+.shx { display: grid; gap: 10px; margin: 14px 0 4px; font-family: var(--rl-sans, inherit); color: var(--rl-ink, inherit); }
+.shx-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.shx-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: var(--rl-bw, 1px) solid var(--rl-line, currentColor); background: var(--rl-card, transparent); color: var(--rl-ink, inherit);
+  font: inherit; font-size: .95rem; cursor: pointer; }
+.shx-btn:hover { background: var(--rl-accent-soft, rgba(0, 0, 0, .05)); }
+.shx-btn:focus-visible, .shx-shop summary:focus-visible, .shx-links a:focus-visible, .shx-more:focus-visible, .shx-pick select:focus-visible {
+  outline: 2px solid var(--rl-accent, currentColor); outline-offset: 2px; }
+.shx-btn.is-main { background: var(--rl-accent, #2f6b4f); border-color: var(--rl-accent, #2f6b4f); color: var(--rl-accent-ink, #fff); }
+.shx-btn.is-main:hover { background: color-mix(in srgb, var(--rl-accent, #2f6b4f) 88%, #000); }
+.shx-ic { display: grid; gap: 6px; justify-items: start; }
+.shx-disc { margin: 0; font-size: .95rem; line-height: 1.45; color: var(--rl-ink, inherit); }
+.shx-shop { border: var(--rl-bw, 1px) solid var(--rl-line, rgba(0, 0, 0, .15)); border-radius: var(--rl-radius-sm, 10px); background: var(--rl-card, transparent); }
+.shx-shop > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; cursor: pointer; list-style: none; font-weight: 600; }
+.shx-shop > summary::-webkit-details-marker { display: none; }
+.shx-shop[open] > summary svg:last-child { transform: rotate(180deg); }
+.shx-shop > :not(summary) { margin-left: 14px; margin-right: 14px; }
+.shx-shop > :last-child { margin-bottom: 12px; }
+.shx-pick { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 10px; }
+.shx-pick label { display: grid; gap: 4px; font-size: .85rem; color: var(--rl-muted, inherit); }
+.shx-pick select { min-height: 40px; min-width: 10rem; padding: 0 10px; border-radius: var(--rl-radius-sm, 8px);
+  border: var(--rl-bw, 1px) solid var(--rl-line, currentColor); background: var(--rl-paper, var(--rl-card, transparent)); color: var(--rl-ink, inherit); font: inherit; }
+.shx-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; margin-bottom: 0; padding: 0; list-style: none; }
+.shx-links a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border-radius: 999px;
+  background: var(--rl-accent-soft, rgba(0, 0, 0, .05)); color: var(--rl-ink, inherit); text-decoration: none; font-size: .9rem; }
+.shx-links a:hover { text-decoration: underline; }
+.shx-more { margin-top: 8px; min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--rl-accent, inherit); font: inherit; text-decoration: underline; cursor: pointer; }
+.shx-note, .shx-msg { margin: 8px 0 0; font-size: .85rem; line-height: 1.4; color: var(--rl-muted, inherit); }
+.shx-msg { margin: 0; }
+@media (max-width: 420px) { .shx-btn { padding: 0 12px; } .shx-pick select { min-width: 0; width: 100%; } .shx-pick label { flex: 1 1 100%; } }

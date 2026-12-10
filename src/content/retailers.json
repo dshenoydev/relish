@@ -1,0 +1,153 @@
+{
+  "_readme": [
+    "Stores the shopping-list export (src/shop/ShopExport.jsx) can link to. Source: research/14-active/affiliate.md (all checked 2026-11-10).",
+    "Only stores whose search URL loaded real results on 2026-11-10 are listed. Amazon Fresh, Amazon UK, Amazon India and BigBasket are left out until their search URLs are checked from the right country (see _excluded).",
+    "searchUrl: {q} is replaced by the URL-encoded food name. Links go straight to the store: no redirect through relish.org.uk, no shorteners.",
+    "affiliate: { param, env } means the store has a verified parameter-style tag. To switch a tag on, the person who owns the affiliate account (Diya) sets the env var named in 'env' (e.g. VITE_AMAZON_TAG=relish-20) in Cloudflare Pages -> Settings -> Variables (Preview and Production) and rebuilds/redeploys. Vite reads VITE_* at build time, so a rebuild is needed.",
+    "With no tag set, the link is a plain store search link and NO disclosure is shown for it. With a tag set, the link gets rel=\"sponsored noopener\", target=\"_blank\", and the 'disclosure' sentence is shown directly above the store links.",
+    "affiliate: null means plain links only (no program, or its link format is UNRESOLVED). Impact programs (Walmart, Target, Instacart plain links) need a per-account deep-link prefix; add them only after the account exists and the terms are read.",
+    "Instacart's full-list button (listApi) is tracked by Instacart itself once the developer account is linked to Impact; never add utm_* parameters. Set VITE_INSTACART_AFFILIATE=1 only after Impact approval so its disclosure shows.",
+    "minAge: readers under this age never see the store (Instacart's developer guidelines: not targeted to under-18s). Readers in the active-mode high-school band are treated as under 18: no tagged links anywhere, no Instacart.",
+    "Tags are never used in .txt, .csv, print, share text, calendar (.ics), email or agent (MCP) output; src/shop/links.js enforces this.",
+    "status must be 'verified' for a store to appear in the UI; scripts/shop/test-shop.mjs checks it."
+  ],
+  "_excluded": {
+    "amazon-fresh": "UNRESOLVED: &i=amazonfresh listed no products signed out (US, 2026-11-10).",
+    "amazon-uk": "UNRESOLVED: search URL not checked (503 from a US browser). Program and disclosure verified; env would be VITE_AMAZON_UK_TAG.",
+    "amazon-in": "UNRESOLVED: search URL not checked (503 from a US browser). Program and disclosure verified; env would be VITE_AMAZON_IN_TAG.",
+    "bigbasket": "UNRESOLVED: search page empty from a US browser; no first-party affiliate program."
+  },
+  "retailers": [
+    {
+      "id": "amazon-us",
+      "name": "Amazon",
+      "regions": ["US"],
+      "searchUrl": "https://www.amazon.com/s?k={q}",
+      "affiliate": { "param": "tag", "env": "VITE_AMAZON_TAG" },
+      "disclosure": "As an Amazon Associate I earn from qualifying purchases.",
+      "rel": "sponsored noopener",
+      "minAge": 0,
+      "network": "Amazon Associates",
+      "status": "verified",
+      "notes": "Search pages are 'Product lists': link only from a page with the plan. Web pages and opted-in email only; never PDF, print, .ics or client-side software. No cloaking or shorteners. One tag, no per-user sub-tags."
+    },
+    {
+      "id": "instacart",
+      "name": "Instacart",
+      "regions": ["US"],
+      "searchUrl": "https://www.instacart.com/store/s?k={q}",
+      "affiliate": null,
+      "listApi": { "endpoint": "/api/instacart", "affiliateFlag": "VITE_INSTACART_AFFILIATE" },
+      "disclosure": "Paid link: Relish may earn a commission if you order through Instacart.",
+      "rel": "noopener noreferrer",
+      "minAge": 18,
+      "network": "Impact (via Instacart Developer Platform)",
+      "status": "verified",
+      "notes": "Per-item search links are plain. The full list goes through /api/instacart; Instacart appends affiliate tracking itself once Impact is linked. Disclosure for the list button only when VITE_INSTACART_AFFILIATE=1. Hidden for under-18s."
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "regions": ["US"],
+      "searchUrl": "https://www.walmart.com/search?q={q}",
+      "affiliate": null,
+      "disclosure": "Paid link: Relish may earn a commission if you buy through these links.",
+      "rel": "noopener noreferrer",
+      "minAge": 0,
+      "network": "Impact",
+      "status": "verified",
+      "notes": "Plain link. Affiliate deep-link format UNRESOLVED. When tagged later: ad disclosure next to the links; no tagged links in email or texts without Walmart's written permission."
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "regions": ["US"],
+      "searchUrl": "https://www.target.com/s?searchTerm={q}",
+      "affiliate": null,
+      "disclosure": "Paid link: Relish may earn a commission if you buy through these links.",
+      "rel": "noopener noreferrer",
+      "minAge": 0,
+      "network": "Impact (Target Partners)",
+      "status": "verified",
+      "notes": "Plain link. Program terms UNRESOLVED (pages are JS-only)."
+    },
+    {
+      "id": "kroger",
+      "name": "Kroger",
+      "regions": ["US"],
+      "searchUrl": "https://www.kroger.com/search?query={q}",
+      "affiliate": null,
+      "disclosure": "",
+      "rel": "noopener noreferrer",
+      "minAge": 0,
+      "network": null,
+      "status": "verified",
+      "notes": "Plain link. Affiliate program UNRESOLVED."
+    },
+    {
+      "id": "weee",
+      "name": "Weee!",
+      "regions": ["US"],
+      "searchUrl": "https://www.weee.com/en/search?keyword={q}",
+      "affiliate": null,
+      "disclosure": "",
+      "rel": "noopener noreferrer",
+      "minAge": 0,
+      "network": null,
+      "status": "verified",
+      "notes": "Asian and South Asian grocery. Plain link until affiliate terms are known (affiliate@sayweee.com)."
+    },
+    {
+      "id": "ishopindian",
+      "name": "iShopIndian",
+      "regions": ["US"],
+      "searchUrl": "https://www.ishopindian.com/?target=search&mode=search&substring={q}",
+      "affiliate": null,
+      "disclosure": "",
+      "rel": "noopener noreferrer",
+      "minAge": 0,
+      "network": null,
+      "status": "verified",
+      "notes": "No affiliate program found. Plain link."
+    },
+    {
+      "id": "ocado",
+      "name": "Ocado",
+      "regions": ["UK"],
+      "searchUrl": "https://www.ocado.com/search?q={q}",
+      "affiliate": null,
+      "disclosure": "",
+      "rel": "noopener noreferrer",
+      "minAge": 0,
+      "network": null,
+      "status": "verified",
+      "notes": "Plain link (?entry= does NOT work). Affiliate program UNRESOLVED."
+    },
+    {
+      "id": "tesco",
+      "name": "Tesco",
+      "regions": ["UK"],
+      "searchUrl": "https://www.tesco.com/shop/en-GB/search?query={q}",
+      "affiliate": null,
+      "disclosure": "",
+      "rel": "noopener noreferrer",
+      "minAge": 0,
+      "network": null,
+      "status": "verified",
+      "notes": "Plain link. Affiliate program UNRESOLVED."
+    },
+    {
+      "id": "sainsburys",
+      "name": "Sainsbury's",
+      "regions": ["UK"],
+      "searchUrl": "https://www.sainsburys.co.uk/groceries/search?searchTerm={q}",
+      "affiliate": null,
+      "disclosure": "",
+      "rel": "noopener noreferrer",
+      "minAge": 0,
+      "network": null,
+      "status": "verified",
+      "notes": "Plain link. Grocery affiliate program listed as closed."
+    }
+  ]
+}

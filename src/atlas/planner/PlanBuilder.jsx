@@ -5,6 +5,7 @@ import { NUTRIENTS, coverage } from "./engine";
 import { KitchenControls, KitchenOutputs } from "./KitchenPlan";
 import { PRESETS, usePlanState, usePlanModel, n0, KEY_TO_ID as INDEX_ID } from "./planStore";
 import { PATTERNS, GOALS, gapNotes } from "./plannerData";
+import ShopExport from "../../shop/ShopExport.jsx";
 
 const INTENSITY = [["light", "Easy"], ["moderate", "Steady"], ["vigorous", "Hard"]];
 const EXCLUDES = [["dairy", "No dairy"], ["gluten", "No gluten"], ["nuts", "No nuts"], ["soy", "No soy"], ["sesame", "No sesame"]];
@@ -155,6 +156,10 @@ function Batch({ b, t, onOpenNutrient }) {
             <li key={s.food}><span>{s.as || foodTable[s.food]?.name}</span><b>{s.grams >= 1000 ? `${fmt(s.grams / 1000, 1)} kg` : `${fmt(s.grams)} g`}</b></li>
           ))}
         </ul>
+        <ShopExport title={`Relish shopping list: week ${b.week}, ${b.cookDay}`}
+          items={b.shop.map((s) => ({ name: s.as || foodTable[s.food]?.name || "", qty: Math.round(s.grams), unit: "g",
+            label: s.grams >= 1000 ? `${fmt(s.grams / 1000, 1)} kg` : `${fmt(s.grams)} g`,
+            query: String(s.as || foodTable[s.food]?.name || "").split(",")[0] }))} />
       </Fold>
     </section>
   );

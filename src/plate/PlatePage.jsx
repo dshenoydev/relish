@@ -178,6 +178,11 @@ export default function PlatePage() {
         {ready && t && plan ? (
           <>
             <PlateChart items={items} />
+            <Link to="/plate/build" className="rl-card pl-build">
+              <h3><W real="Build your plate" cozy="Build your own plate!" /> →</h3>
+              <p><W real="Type or say a meal in cups and spoons; drag it on and see what it holds. Save it, share it, get the shopping list."
+                cozy="Say what you're eating, drag it on, watch it add up, then share it with friends." /></p>
+            </Link>
             <div className="pl-folds">
               <Fold id="adjust" icon="user" title={{ real: "Adjust for you", cozy: "Make it yours" }}
                 preview={{ real: `Built for a guess: ${who}. Change anything and it rebuilds.`, cozy: `My guess: ${who}. Fix anything!` }}>

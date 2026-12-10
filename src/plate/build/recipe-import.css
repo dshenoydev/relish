@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap");
+/* RecipeImport (docs/plate-builder.md "Recipes and dishes"). Tokens only: world differences live in the two
+   [data-world] blocks, never in `[data-world=x] .thing` rules. */
+:root, [data-world="real"] {
+  --ri-back: rgba(22, 33, 27, .38);
+  --ri-flag-bg: #f4efe3; --ri-flag-ink: #6b5418;
+  --ri-off: .55;
+  --ri-warn: #a2462c;
+  --ri-pop: cubic-bezier(.2, .9, .3, 1);
+}
+[data-world="cozy"] {
+  --ri-back: rgba(59, 42, 36, .32);
+  --ri-flag-bg: #fff1c9; --ri-flag-ink: #7a4a10;
+  --ri-off: .6;
+  --ri-warn: #d2553a;
+  --ri-pop: cubic-bezier(.2, 1.5, .4, 1);
+}
+.ri-back { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; padding: 16px; background: var(--ri-back); }
+.ri { width: min(100%, 44rem); max-height: calc(100vh - 32px); overflow: auto; padding: 18px; background: var(--rl-card); color: var(--rl-ink);
+  border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); box-shadow: var(--rl-shadow); animation: ri-in .3s var(--ri-pop) both; }
+@keyframes ri-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.ri-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ri-title { margin: 0; font: var(--rl-head-weight) 22px/1.2 var(--rl-serif); }
+.ri-x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--rl-muted); font: 400 26px/1 var(--rl-sans); cursor: pointer; }
+.ri-x:hover { background: var(--rl-accent-soft); }
+.ri-tabs { display: flex; gap: 4px; margin: 12px 0; padding: 4px; border: var(--rl-bw) solid var(--rl-line); border-radius: 999px; width: max-content; max-width: 100%; }
+.ri-tabs button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--rl-muted); font: 700 14px/1 var(--rl-sans); cursor: pointer; }
+.ri-tabs button[aria-selected="true"] { background: var(--rl-accent); color: var(--rl-accent-ink); }
+.ri-body { display: grid; gap: 10px; }
+.ri-label, .ri-note { margin: 0; font: var(--rl-caption); color: var(--rl-muted); }
+.ri-text { width: 100%; min-height: 12rem; padding: 12px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-paper);
+  color: var(--rl-ink); font: 500 15px/1.5 var(--rl-sans); resize: vertical; }
+.ri-text:focus, .ri-input:focus, .ri-num:focus, .ri-unit:focus { outline: none; border-color: var(--rl-accent); box-shadow: var(--rl-focus); }
+.ri-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ri-input { flex: 1; min-width: 10rem; min-height: 42px; padding: 0 12px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm);
+  background: var(--rl-paper); color: var(--rl-ink); font: 500 15px/1.2 var(--rl-sans); }
+.ri-num { width: 4.5rem; min-height: 36px; padding: 0 6px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-paper);
+  color: var(--rl-ink); font: 600 14px/1 var(--rl-sans); text-align: center; }
+.ri-unit { min-height: 36px; max-width: 10rem; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-paper); color: var(--rl-ink); font: 600 14px/1 var(--rl-sans); }
+.ri-file { position: relative; overflow: hidden; }
+.ri-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ri-hits { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ri-hit { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 48px; padding: 6px 10px; border: var(--rl-bw) solid var(--rl-line);
+  border-radius: var(--rl-radius-sm); background: var(--rl-paper); color: var(--rl-ink); text-align: left; cursor: pointer; font: 600 15px/1.2 var(--rl-sans); }
+.ri-hit:hover { border-color: var(--rl-accent); }
+.ri-hit-t { display: grid; gap: 2px; }
+.ri-hit-t small { font: 400 12.5px/1.2 var(--rl-sans); color: var(--rl-muted); }
+.ri-emoji-s { font-size: 18px !important; }
+.ri-emoji { font-size: 26px; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.ri-est { display: grid; gap: 8px; padding-top: 6px; border-top: 1px dashed var(--rl-line); }
+.ri-flag { margin: 0; padding: 10px 12px; border-radius: var(--rl-radius-sm); background: var(--ri-flag-bg); color: var(--ri-flag-ink); font: 600 14px/1.4 var(--rl-sans); }
+.ri-meta { align-items: flex-end; }
+.ri-mini { display: inline-flex; gap: 8px; align-items: center; font: 600 14px/1.2 var(--rl-sans); color: var(--rl-muted); }
+.ri-mini .ri-input { min-width: 12rem; }
+.ri-lines { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ri-line { display: grid; gap: 4px; padding: 10px 12px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-paper);
+  animation: ri-in .3s var(--ri-pop) both; }
+.ri-line.is-off { opacity: var(--ri-off); }
+.ri-raw { font: 400 13px/1.35 var(--rl-sans); color: var(--rl-muted); }
+.ri-match { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font: 500 14.5px/1.3 var(--rl-sans); }
+.ri-amt { display: inline-flex; gap: 6px; align-items: center; }
+.ri-amt small { color: var(--rl-muted); }
+.ri-cite { font: 600 12px/1.2 var(--rl-sans); color: var(--rl-accent); }
+.ri-warn { color: var(--ri-warn); font-weight: 700; }
+.ri-why { flex-basis: 100%; font: 400 12.5px/1.35 var(--rl-sans); color: var(--rl-muted); }
+.ri-acts { display: inline-flex; gap: 10px; margin-left: auto; font-size: 13px; }
+.ri-small { min-height: 36px; padding: 0 12px; font-size: 13px; }
+.ri-sum { margin: 0; font: 600 14.5px/1.4 var(--rl-sans); color: var(--rl-ink); }
+.ri-step { width: 32px; height: 32px; border: var(--rl-bw) solid var(--rl-line); border-radius: 50%; background: var(--rl-card); color: var(--rl-ink); font: 700 16px/1 var(--rl-sans); cursor: pointer; }
+.ri-link { margin-left: auto; }
+.ri-msg { margin: 10px 0 0; font: 600 14px/1.4 var(--rl-sans); color: var(--ri-warn); }
+@media (prefers-reduced-motion: reduce) { .ri, .ri-line { animation: none; } }

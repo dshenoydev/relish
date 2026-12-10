@@ -1,5 +1,16 @@
 # STATE — where Relish is right now
 
+## PAUSED 2026-12-10 (Amit: all compute to the thesis benchmark + Drug Repurposing Explorer until after the Thu 10 Dec Gyori meeting)
+Pick up here, in order:
+1. Run the resource guard. At OK: in `D:\Users\ashenoy00000\PycharmProjects\relish-og` (branch `feat/og-cutesy`,
+   commit `20269c5`) run `SITE_VERSION=og npm run deploy:atlas` → https://og.relish-nutrient-atlas.pages.dev.
+2. Check it at 390 px: the redrawn logo SVG (never looked at yet), home scroll, the Why popup, the atlas sheet on
+   /nutrients, the calmer plate motion, and `?font=b`.
+3. Reply ON THE THREAD of the queued mail `outbox/2026-12-09-relish-og-redesign-built-preview-held.md` (once the
+   master has sent it; get its thread id from `outbox/QUEUE.md`) with the link, and change items from "partly" to "done".
+4. Then the /lean lapse-script line (A4 default), and push `v2/clean` ONLY if Amit said yes to Q2.
+Nothing is running: the guard watcher was stopped. Last delivered mail: 1a24cb6bd29fb589 (6 Dec); the 9 Dec status mail is queued.
+
 Short and current; overwrite, don't append. History lives in `prompts.md` (`node scripts/tail-prompts.mjs`).
 Updated 2026-12-09.
 

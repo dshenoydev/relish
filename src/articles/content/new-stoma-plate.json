@@ -1,0 +1,295 @@
+{
+  "slug": "new-stoma-plate",
+  "title": "New stoma, first meals",
+  "dek": "Home with a colostomy or ileostomy? Low fibre while you heal, chew well, drink plenty, and add foods back one by one.",
+  "skim": [
+    "Follow your stoma nurse's low-fibre plan while you heal; get the list in writing.",
+    "Chew well, eat regularly, drink plenty, and add new foods one at a time.",
+    "Output stops for 12 hours, or cramps with vomiting: get urgent help."
+  ],
+  "hand": {
+    "word": "चबाओ",
+    "latin": "chabao",
+    "gloss": "chew"
+  },
+  "kind": "life",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The first weeks home",
+  "personas": ["P-B31"],
+  "intents": [
+    "colostomy food",
+    "ileostomy diet",
+    "ostomy diet",
+    "new stoma what can i eat",
+    "stoma blockage foods",
+    "foods to avoid with ileostomy",
+    "ostomy dehydration",
+    "after bowel surgery stoma food",
+    "can i eat corn with ileostomy",
+    "stoma output too high food",
+    "eating with a bag",
+    "ostomy indian food",
+    "first weeks with a stoma",
+    "how much water with an ileostomy",
+    "stoma bag gas foods",
+    "low fibre diet after stoma surgery"
+  ],
+  "tags": ["ostomy", "stoma", "gut", "surgery", "refer-out"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-rasam",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The first few weeks",
+      "steps": [
+        {
+          "text": "You're home with a bag, a pamphlet and a fridge full of food people dropped off. Every bite feels like a test. It gets calmer. Start here.",
+          "cue": "🏠 home again",
+          "beats": [
+            "You're home with a bag, a pamphlet and a fridge full of food people dropped off.",
+            "Every bite feels like a test.",
+            "It gets calmer. Start here."
+          ],
+          "mark": "It gets calmer."
+        },
+        {
+          "text": "While the bowel heals, you'll usually eat low fibre. The NHS says about 6 weeks after an ileostomy. Your stoma nurse sets your own timeline.",
+          "cue": "🩹 healing first",
+          "fact": {
+            "claim": "NHS: it's important to eat a low fibre diet for about 6 weeks after an ileostomy operation while your bowel heals.",
+            "src": "nhsIleo"
+          },
+          "beats": [
+            "While the bowel heals, you'll usually eat low fibre.",
+            "The NHS says about 6 weeks after an ileostomy.",
+            "Your stoma nurse sets your own timeline."
+          ],
+          "mark": "Your stoma nurse sets your own timeline."
+        },
+        {
+          "text": "Ask your stoma nurse which of your everyday foods count as low fibre, and get the list in writing. Curd rice? Idli? Ask, then stick it on the fridge.",
+          "cue": "📝 get the list",
+          "beats": [
+            "Ask your stoma nurse which of your everyday foods count as low fibre, and get the list in writing.",
+            "Curd rice? Idli? Ask, then stick it on the fridge."
+          ],
+          "mark": "get the list in writing"
+        },
+        {
+          "text": "Then add foods back one at a time, so you can tell what causes trouble. The NHS says most people go on to eat their usual foods.",
+          "cue": "1️⃣ one at a time",
+          "fact": {
+            "claim": "NHS: you may then gradually introduce new foods to check if they cause any problems; after this, most people can eat their usual foods and should aim for a healthy, balanced diet.",
+            "src": "nhsIleo"
+          },
+          "beats": [
+            "Then add foods back one at a time, so you can tell what causes trouble.",
+            "The NHS says most people go on to eat their usual foods."
+          ],
+          "mark": "add foods back one at a time"
+        }
+      ]
+    },
+    {
+      "title": "Chew, sip, repeat",
+      "steps": [
+        {
+          "text": "Chew everything well and eat regularly, without long gaps. The NHS says that helps stop a stoma getting blocked. Slow is the whole trick.",
+          "cue": "😋 chew, chew",
+          "fact": {
+            "claim": "NHS: eating regularly without long breaks between meals and chewing your food well will stop your stoma getting blocked.",
+            "src": "nhsColo"
+          },
+          "beats": [
+            "Chew everything well and eat regularly, without long gaps.",
+            "The NHS says that helps stop a stoma getting blocked.",
+            "Slow is the whole trick."
+          ],
+          "mark": "Chew everything well"
+        },
+        {
+          "text": "Drink plenty to avoid dehydration. It matters most with an ileostomy: the US ostomy association says ileostomies carry the most risk of blockage and dehydration.",
+          "cue": "💧 keep sipping",
+          "fact": {
+            "claim": "UOAA: those who have had ileostomy surgery are most at risk of blockages and dehydration; a good practice for all is to hydrate properly and chew food thoroughly.",
+            "src": "uoaa"
+          },
+          "beats": [
+            "Drink plenty to avoid dehydration.",
+            "It matters most with an ileostomy:",
+            "the US ostomy association says ileostomies carry the most risk of blockage and dehydration."
+          ],
+          "mark": "Drink plenty to avoid dehydration."
+        },
+        {
+          "text": "Tired, dry mouth, or much more output than usual? Those can be signs of dehydration. The NHS says speak to your stoma nurse.",
+          "cue": "🚩 dry and tired",
+          "fact": {
+            "claim": "NHS: if you notice signs of dehydration such as fatigue, dry mouth or lots of poo coming out of your stoma, speak to your stoma nurse or another healthcare professional.",
+            "src": "nhsRisks"
+          },
+          "beats": [
+            "Tired, dry mouth, or much more output than usual?",
+            "Those can be signs of dehydration.",
+            "The NHS says speak to your stoma nurse."
+          ],
+          "mark": "signs of dehydration"
+        },
+        {
+          "text": "Every gut answers differently. The ostomy association says sensitivity to foods varies greatly, so you find your list by trial. Your cousin's banned list isn't yours.",
+          "cue": "🔬 your own list",
+          "fact": {
+            "claim": "UOAA: individual sensitivity to certain foods varies greatly; you must determine, by trial, what is best for you.",
+            "src": "uoaa"
+          },
+          "beats": [
+            "Every gut answers differently.",
+            "The ostomy association says sensitivity to foods varies greatly, so you find your list by trial.",
+            "Your cousin's banned list isn't yours."
+          ],
+          "mark": "you find your list by trial"
+        },
+        {
+          "text": "Some foods bring more gas or smell. The NHS says you may want to avoid those, so note which ones do it for you, and when.",
+          "cue": "💨 note it",
+          "fact": {
+            "claim": "NHS: some foods can cause farting or bad smells from the stoma, so you may want to avoid those.",
+            "src": "nhsColo"
+          },
+          "beats": [
+            "Some foods bring more gas or smell.",
+            "The NHS says you may want to avoid those, so note which ones do it for you, and when."
+          ],
+          "mark": "note which ones do it for you"
+        }
+      ]
+    },
+    {
+      "title": "When to call",
+      "steps": [
+        {
+          "text": "Output slowing down or stopping, with cramps, nausea or swelling around the stoma? That can be a blockage. Call your stoma nurse.",
+          "cue": "📞 call the nurse",
+          "fact": {
+            "claim": "NHS: if the poo coming out of your stoma slows down or stops, you may have a bowel blockage; cramps, nausea and swelling around the stoma also need attention; speak to your stoma nurse.",
+            "src": "nhsRisks"
+          },
+          "beats": [
+            "Output slowing down or stopping, with cramps, nausea or swelling around the stoma?",
+            "That can be a blockage. Call your stoma nurse."
+          ]
+        },
+        {
+          "text": "Severe cramps with vomiting, or no output for more than 12 hours, need urgent help. In the US, that often means the ER or 911.",
+          "cue": "🚨 urgent",
+          "fact": {
+            "claim": "NHS: get urgent advice for severe cramps, nausea and vomiting, or if your stoma is not active for more than 12 hours, as these could be signs of an infection or a serious bowel obstruction.",
+            "src": "nhsRisks"
+          },
+          "beats": [
+            "Severe cramps with vomiting, or no output for more than 12 hours, need urgent help.",
+            "In the US, that often means the ER or 911."
+          ]
+        },
+        {
+          "text": "The ostomy association has a printable blockage card for hospital visits, in English and Spanish. Keep one in your wallet and one in your bag.",
+          "cue": "🪪 the card",
+          "fact": {
+            "claim": "UOAA offers a downloadable emergency blockage card for guidance and use during hospital visits, with Spanish versions of the card and other resources.",
+            "src": "uoaa"
+          },
+          "beats": [
+            "The ostomy association has a printable blockage card for hospital visits, in English and Spanish.",
+            "Keep one in your wallet and one in your bag."
+          ],
+          "mark": "a printable blockage card"
+        },
+        {
+          "text": "Lost your appetite, or scared to eat at all? Tell your stoma nurse or ask for a dietitian. Worry about eating is exactly what they're there for.",
+          "cue": "🤝 say it out loud",
+          "beats": [
+            "Lost your appetite, or scared to eat at all?",
+            "Tell your stoma nurse or ask for a dietitian.",
+            "Worry about eating is exactly what they're there for."
+          ],
+          "mark": "Tell your stoma nurse"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "First-weeks check",
+    "items": [
+      {
+        "claim": "Everyone with a stoma should avoid the same list of foods.",
+        "verdict": false,
+        "why": "Sensitivity varies greatly; you find your own list by trial, with your nurse.",
+        "src": "uoaa"
+      },
+      {
+        "claim": "Chewing well and eating regularly help prevent a blockage.",
+        "verdict": true,
+        "why": "The NHS says both help stop a stoma getting blocked.",
+        "src": "nhsColo"
+      },
+      {
+        "claim": "An ileostomy carries the most risk of dehydration.",
+        "verdict": true,
+        "why": "Ileostomies carry the most risk of blockage and dehydration, so keep sipping.",
+        "src": "uoaa"
+      },
+      {
+        "claim": "No output for 12 hours with vomiting can wait until your next appointment.",
+        "verdict": false,
+        "why": "Those can be signs of a serious obstruction. Get urgent help.",
+        "src": "nhsRisks"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your first-weeks card",
+    "checklist": [
+      "Ask your stoma nurse for your low-fibre list and how long to follow it",
+      "Eat small meals regularly, with no long gaps",
+      "Chew each bite well, slower than feels normal",
+      "Keep a water bottle in sight and sip through the day",
+      "Add one new food at a time and note how it goes",
+      "Print the UOAA blockage card and keep it with you",
+      "Save your stoma nurse's number in your phone"
+    ],
+    "calendar": [
+      {
+        "title": "Water check",
+        "time": "11:00",
+        "minutes": 2,
+        "repeat": "daily",
+        "count": 14,
+        "note": "Drink plenty to avoid dehydration, especially with an ileostomy."
+      }
+    ],
+    "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and never override my stoma nurse or surgical team, who set my diet and fluids. Tell me when something should go to my stoma nurse, doctor or the ER. My situation: I recently came home with a new colostomy or ileostomy and I'm nervous about eating. Help me plan simple, regular Indian home meals that fit the low-fibre list my nurse gives me, a way to add foods back one at a time and note how they go, and reminders to drink. Ask me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Your stoma nurse and surgical team set your diet; this page is general. Output that slows or stops with cramps, nausea or swelling: call your stoma nurse today. Severe cramps with vomiting, or no output for more than 12 hours: go to the ER or call 911.",
+  "related": ["gut-trouble", "when-you-cant-eat-much", "after-treatment-plate"],
+  "refs": {
+    "nhsIleo": {
+      "title": "Recovering and lifestyle changes after an ileostomy (NHS)",
+      "url": "https://www.nhs.uk/conditions/ileostomy/living-with/"
+    },
+    "nhsColo": {
+      "title": "Recovery and lifestyle changes after a colostomy (NHS)",
+      "url": "https://www.nhs.uk/tests-and-treatments/colostomy/recovery-and-lifestyle-changes-after-a-colostomy/"
+    },
+    "nhsRisks": {
+      "title": "Complications of an ileostomy (NHS)",
+      "url": "https://www.nhs.uk/conditions/ileostomy/risks/"
+    },
+    "uoaa": {
+      "title": "Ostomy Diet & Nutrition Information (United Ostomy Associations of America)",
+      "url": "https://www.ostomy.org/diet-nutrition/"
+    }
+  }
+}

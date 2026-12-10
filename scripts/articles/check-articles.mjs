@@ -27,11 +27,12 @@ const PERSONAS = new Set([...readme.matchAll(/\| (P-[WLGHF]\d+) \|/g)].map((m) =
 // round 2 (research/13-gap-sweep): P-A aesthetics, P-U practical, P-S situations, P-Q language
 // round 3 (research/14-off-the-rails): P-K kitchen fails, P-E eating out, P-D derailed days, P-C coping
 // round 4 (research/17-audiences): P-X fitness, P-Y cooking, P-Z side quests and sleep
-for (const sweep of ["research/13-gap-sweep", "research/14-off-the-rails", "research/17-audiences"]) {
+// round 6 (research/19-everyone): P-I identity and faith, P-B bodies and ability, P-T ages, P-R resources, P-V vague wishes
+for (const sweep of ["research/13-gap-sweep", "research/14-off-the-rails", "research/17-audiences", "research/19-everyone"]) {
   const SWEEP = path.join(ROOT, sweep);
   if (fs.existsSync(SWEEP)) for (const d of fs.readdirSync(SWEEP)) {
     const f = path.join(SWEEP, d, "README.md");
-    if (fs.existsSync(f)) for (const m of fs.readFileSync(f, "utf8").matchAll(/^\| (P-[AUSQKEDCXYZ]-?\d+) \|/gm)) PERSONAS.add(m[1]);
+    if (fs.existsSync(f)) for (const m of fs.readFileSync(f, "utf8").matchAll(/^\| (P-[AUSQKEDCXYZIBTRV]-?\d+) \|/gm)) PERSONAS.add(m[1]);
   }
 }
 // Query-language personas are served by the finder itself (two-word, Hinglish, misspelled and symptom-led searches),
@@ -183,7 +184,9 @@ for (const f of files) {
   }
   if (a.skim !== undefined && (!Array.isArray(a.skim) || a.skim.length !== 3 || a.skim.some((x) => words(x) > 16))) err(s, "skim must be 3 lines of 16 words or fewer");
   const blob = JSON.stringify(a);
-  for (const re of BANNED) if (re.test(blob)) err(s, `banned phrase ${re}`);
+  // our own words only: a debunking source may be titled "Detoxes and Cleanses" or "Superfoods or Superhype?"
+  const ownWords = JSON.stringify({ ...a, refs: undefined });
+  for (const re of BANNED) if (re.test(ownWords)) err(s, `banned phrase ${re}`);
   for (const re of CELEBS) if (re.test(blob)) err(s, `celebrity name ${re}`);
   for (const re of DNC) if (re.test(blob)) err(s, `do-not-cite ${re}`);
   if (/supplement/i.test(blob.replace(/no supplements?|not? (a )?supplements?|without supplements|supplements? (aren't|are not|isn't)/gi, ""))) console.log(`warn ${s}: mentions "supplement"; check it is not a recommendation`);

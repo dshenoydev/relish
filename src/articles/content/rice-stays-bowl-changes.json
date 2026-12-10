@@ -1,0 +1,320 @@
+{
+  "slug": "rice-stays-bowl-changes",
+  "title": "Rice stays. The bowl changes.",
+  "dek": "Told to cut the rice? Keep it. Change what sits around it, and get a sugar test even if you're thin.",
+  "skim": [
+    "Keep the rice; your country's own food guide builds meals around it.",
+    "Grow the bowl around it: vegetable dishes, plus fish, tofu, egg or beans.",
+    "Asian heritage? Ask about a diabetes test from a BMI of 23, even if thin."
+  ],
+  "kind": "goal",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any meal where rice is the meal",
+  "personas": ["P-I21", "P-I26", "P-I28", "P-I29", "P-I30", "P-I31", "P-I32", "P-I53", "P-I22"],
+  "intents": [
+    "is white rice bad asian",
+    "doctor told me to stop eating rice",
+    "can i eat rice with diabetes",
+    "how much rice is ok",
+    "asian diet diabetes",
+    "i'm thin but have diabetes",
+    "skinny asian diabetes",
+    "chinese food healthy",
+    "chinese medicine hot cold foods",
+    "heaty food cooling foods",
+    "korean food diabetes",
+    "bap every meal",
+    "bawal ang kanin",
+    "hmong food healthy",
+    "sticky rice healthy",
+    "brown rice or white rice",
+    "do i have to give up rice",
+    "dal bhat every day"
+  ],
+  "tags": ["heritage", "rice", "east-asian", "southeast-asian", "diabetes", "screening", "family"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-meals",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The rice stays",
+      "steps": [
+        {
+          "text": "Your doctor said \"cut the rice.\" Your mother laughed. In your house, rice isn't a side dish; it's the meal. Good news: you can keep it.",
+          "cue": "🍚 rice is the meal",
+          "beats": [
+            "Your doctor said \"cut the rice.\"",
+            "Your mother laughed.",
+            "In your house, rice isn't a side dish; it's the meal.",
+            "Good news: you can keep it."
+          ],
+          "mark": "you can keep it"
+        },
+        {
+          "text": "Researchers working with Chinese immigrants with diabetes in Los Angeles note that rice is seen as the key source of energy, and \"cut the rice\" advice often gets ignored.",
+          "cue": "🗣️ advice that fails",
+          "fact": {
+            "claim": "Leung et al. 2014, BMJ Open (qualitative, 29 Chinese immigrants with type 2 diabetes in Los Angeles): Chinese perceive rice as the most crucial source of energy; patients advised to reduce rice considered the advice infeasible and nearly impossible to implement, and often neglected it.",
+            "src": "leung"
+          },
+          "beats": [
+            "Researchers working with Chinese immigrants with diabetes in Los Angeles note that rice is seen as the key source of energy,",
+            "and \"cut the rice\" advice often gets ignored."
+          ],
+          "mark": "\"cut the rice\" advice often gets ignored"
+        },
+        {
+          "text": "China's own dietary guidelines don't ban rice. They ask for plenty of vegetables, fruit, dairy, whole grains and soybeans, and less salt, sugar and oil.",
+          "cue": "🇨🇳 China's guide",
+          "fact": {
+            "claim": "FAO summary of China's dietary guidelines: have plenty of vegetables, fruits, dairy, whole grains, and soybeans; eat moderate amounts of fish, poultry, eggs and lean meats; limit foods high in salt, sugar and cooking oil.",
+            "src": "fao-china"
+          },
+          "beats": [
+            "China's own dietary guidelines don't ban rice.",
+            "They ask for plenty of vegetables, fruit, dairy, whole grains and soybeans, and less salt, sugar and oil."
+          ],
+          "mark": "don't ban rice"
+        },
+        {
+          "text": "Japan's food guide builds each meal from a staple, a main dish and side dishes, and says make the most of your own food culture. Rice is the staple.",
+          "cue": "🍱 staple, main, sides",
+          "fact": {
+            "claim": "FAO summary of Japan's guidelines: eat well-balanced meals with staple food, as well as main and side dishes; take advantage of your dietary culture and local food products; avoid too much salt and fat.",
+            "src": "fao-japan"
+          },
+          "beats": [
+            "Japan's food guide builds each meal from a staple, a main dish and side dishes,",
+            "and says make the most of your own food culture.",
+            "Rice is the staple."
+          ],
+          "mark": "a staple, a main dish"
+        },
+        {
+          "text": "Rice kitchens differ hugely: jook, kanin and ulam, bap and banchan, cơm tấm, Hmong rice and greens, Lao sticky rice, nasi lemak, dal bhat. One move fits all.",
+          "cue": "🌏 many rice kitchens",
+          "beats": [
+            "Rice kitchens differ hugely: jook, kanin and ulam, bap and banchan, cơm tấm, Hmong rice and greens, Lao sticky rice, nasi lemak, dal bhat.",
+            "One move fits all."
+          ],
+          "mark": "Rice kitchens differ hugely"
+        }
+      ]
+    },
+    {
+      "title": "Change the bowl around it",
+      "steps": [
+        {
+          "text": "The move: rice keeps its place, and the bowl around it grows. Two vegetable dishes, then fish, tofu, egg or beans beside the rice.",
+          "cue": "🥢 grow the bowl",
+          "beats": [
+            "The move: rice keeps its place, and the bowl around it grows.",
+            "Two vegetable dishes, then fish, tofu, egg or beans beside the rice."
+          ],
+          "mark": "the bowl around it grows"
+        },
+        {
+          "text": "In a study of 20 Chinese American couples, diet rules clashed with food beliefs. The authors said advice should respect ideas of balance and food rituals. So: balance, not banning.",
+          "cue": "☯️ balance",
+          "fact": {
+            "claim": "Chesla et al. 2009, Diabetes Care (interpretive interview study, 20 foreign-born Chinese American couples): dietary prescriptions challenged food beliefs and practices; framing disease recommendations to include cultural concerns for balance and significant food rituals is warranted.",
+            "src": "chesla"
+          },
+          "beats": [
+            "In a study of 20 Chinese American couples, diet rules clashed with food beliefs.",
+            "The authors said advice should respect ideas of balance and food rituals.",
+            "So: balance, not banning."
+          ],
+          "mark": "balance, not banning"
+        },
+        {
+          "text": "Heaty and cooling, hot and cold: no need to argue with your grandmother. A bowl of rice, greens, soup and fish fits her idea of balance and ours.",
+          "cue": "🍵 her balance, ours",
+          "beats": [
+            "Heaty and cooling, hot and cold: no need to argue with your grandmother.",
+            "A bowl of rice, greens, soup and fish fits her idea of balance and ours."
+          ],
+          "mark": "no need to argue with your grandmother"
+        },
+        {
+          "text": "Hmong families in California told researchers they value fresh greens and freshly caught fish, and worried about eating more fatty pork since moving. That instinct is right.",
+          "cue": "🥬 fresh and green",
+          "fact": {
+            "claim": "Kim, Harrison and Kagawa-Singer 2007, Prev Chronic Dis (focus groups, 44 Hmong adults and 40 youths in California): rice is the core starch; fresh food (recently slaughtered meat, recently caught fish, recently picked produce) was seen as essential to health; adults worried families eat too much meat since moving to the US, especially fatty pork; small apartments limit gardens.",
+            "src": "kim-hmong"
+          },
+          "beats": [
+            "Hmong families in California told researchers they value fresh greens and freshly caught fish,",
+            "and worried about eating more fatty pork since moving.",
+            "That instinct is right."
+          ],
+          "mark": "That instinct is right."
+        },
+        {
+          "text": "Brown or white? China's guide asks for whole grains, so mixing some brown rice, barley or millet into the pot is a fair step. It's never the price of admission.",
+          "cue": "🌾 mix, if you like",
+          "fact": {
+            "claim": "FAO summary of China's dietary guidelines: have plenty of vegetables, fruits, dairy, whole grains, and soybeans.",
+            "src": "fao-china"
+          },
+          "beats": [
+            "Brown or white?",
+            "China's guide asks for whole grains, so mixing some brown rice, barley or millet into the pot is a fair step.",
+            "It's never the price of admission."
+          ],
+          "mark": "never the price of admission"
+        }
+      ]
+    },
+    {
+      "title": "Thin? Still get checked",
+      "steps": [
+        {
+          "text": "Slim and still told to get tested? Yes. Screening Asian Americans only from a BMI of 25 would miss 36% of those with newly diagnosed type 2 diabetes.",
+          "cue": "🩸 thin still counts",
+          "fact": {
+            "claim": "Hsu et al. 2015, Diabetes Care: limiting screening at BMI ≥25 kg/m2 would miss 36% of Asian Americans with newly diagnosed type 2 diabetes.",
+            "src": "hsu"
+          },
+          "beats": [
+            "Slim and still told to get tested?",
+            "Yes.",
+            "Screening Asian Americans only from a BMI of 25 would miss 36% of those with newly diagnosed type 2 diabetes."
+          ],
+          "mark": "would miss 36%"
+        },
+        {
+          "text": "So the authors advise that testing for diabetes be considered for all Asian American adults with a BMI of 23 or more. Ask for it by name.",
+          "cue": "🗒️ ask at 23",
+          "fact": {
+            "claim": "Hsu et al. 2015: testing for diabetes should be considered for all Asian American adults who present with a BMI of ≥23 kg/m2.",
+            "src": "hsu"
+          },
+          "beats": [
+            "So the authors advise that testing for diabetes be considered for all Asian American adults with a BMI of 23 or more.",
+            "Ask for it by name."
+          ],
+          "mark": "Ask for it by name."
+        },
+        {
+          "text": "In a small survey of 81 Bhutanese-Nepali Americans, more rice plus less walking after resettlement went with diabetes; neither alone did. The walk counts as much as the bowl.",
+          "cue": "🚶 the walk counts",
+          "fact": {
+            "claim": "Kadariya et al. 2023, Cureus (online survey, 81 Nepali-speaking Bhutanese Americans, Greater Harrisburg): diabetes prevalence 2.29 times the US general population; increased rice consumption or decreased physical activity alone did not significantly raise risk, but the combination did (OR 5.94, 95% CI 1.27–27.56).",
+            "src": "kadariya"
+          },
+          "beats": [
+            "In a small survey of 81 Bhutanese-Nepali Americans, more rice plus less walking after resettlement went with diabetes;",
+            "neither alone did.",
+            "The walk counts as much as the bowl."
+          ],
+          "mark": "The walk counts as much"
+        },
+        {
+          "text": "This week, change one bowl: dinner. Keep the rice, add a vegetable dish, put fish, tofu, egg or beans beside it, and walk after.",
+          "cue": "🗓️ one bowl",
+          "beats": [
+            "This week, change one bowl: dinner.",
+            "Keep the rice, add a vegetable dish, put fish, tofu, egg or beans beside it, and walk after."
+          ],
+          "mark": "change one bowl"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Rice myth or rice fact? Swipe",
+    "items": [
+      {
+        "claim": "To eat well you have to give up rice.",
+        "verdict": false,
+        "why": "Japan's guide builds each meal around a staple like rice, with main and side dishes; China's asks for more vegetables and whole grains, not zero rice.",
+        "src": "fao-japan"
+      },
+      {
+        "claim": "If you're thin, you don't need a diabetes test.",
+        "verdict": false,
+        "why": "Screening Asian Americans only from BMI 25 would miss 36% of new type 2 diabetes; the authors suggest considering testing from 23.",
+        "src": "hsu"
+      },
+      {
+        "claim": "Advice that respects ideas of balance and food rituals is more likely to fit Chinese American families.",
+        "verdict": true,
+        "why": "Researchers who interviewed 20 Chinese American couples recommend framing advice around balance and significant food rituals.",
+        "src": "chesla"
+      },
+      {
+        "claim": "In one small Nepali-American survey, rice alone explained the diabetes.",
+        "verdict": false,
+        "why": "Neither more rice nor less activity alone was significant; the two together were. It's a small, self-selected survey, so it's a hint.",
+        "src": "kadariya"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your rice bowl card",
+    "checklist": [
+      "Keep rice at meals; change what surrounds it",
+      "Add two vegetable dishes to dinner: stir-fried greens, soup, pickled or raw vegetables",
+      "Put fish, tofu, egg or beans beside the rice every meal",
+      "Mix some brown rice, barley or millet into the pot if you like it",
+      "Walk for a while after your biggest meal",
+      "Asian heritage and a BMI of 23 or more? Ask your doctor for a diabetes test",
+      "Talk about balance at home, not banned foods"
+    ],
+    "shop": [
+      "Rice",
+      "Brown rice",
+      "Bok choy",
+      "Napa cabbage",
+      "Water spinach (kangkong)",
+      "Mushrooms",
+      "Firm tofu",
+      "Eggs",
+      "Mackerel or other fish",
+      "Edamame",
+      "Mung beans",
+      "Ginger",
+      "Scallions"
+    ],
+    "calendar": [
+      { "title": "Walk after dinner", "time": "19:30", "minutes": 15, "repeat": "daily", "count": 14, "note": "In one small survey, more rice plus less walking went together with diabetes; the walk counts." }
+    ],
+    "prompt": "You are my food coach, and you respect rice-centred kitchens: rice stays at every meal.\nGround rules: whole foods only, no supplements, no calorie counting, keep my family's dishes, and tell me when something needs a doctor.\nMy family cooks [Chinese / Filipino / Korean / Vietnamese / Hmong / Lao / Nepali / other] food, and I'd like our meals to support steady blood sugar.\nHelp me change the bowl around the rice: more vegetable dishes and fish, tofu, egg or beans, in dishes my family already makes.\nFrame changes as balance, not banning, so my parents will go along with it.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you have Asian heritage and a BMI of 23 or more, or diabetes in the family, ask your doctor about a diabetes test even if you feel fine. Living with diabetes? Ask for a dietitian, in your language, about rice amounts, and never stop or change a medicine on your own.",
+  "related": ["screen-at-23", "broth-pickle-salt", "grandmas-food-isnt-the-problem", "dal-bhat-new-home"],
+  "refs": {
+    "leung": {
+      "title": "Health literacy issues in the care of Chinese American immigrants with diabetes: a qualitative study (Leung et al., BMJ Open 2014)",
+      "url": "https://europepmc.org/articles/PMC4244415"
+    },
+    "fao-china": {
+      "title": "Food-based dietary guidelines: China (FAO)",
+      "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/china/en/"
+    },
+    "fao-japan": {
+      "title": "Food-based dietary guidelines: Japan (FAO)",
+      "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/japan/en/"
+    },
+    "chesla": {
+      "title": "Cultural and family challenges to managing type 2 diabetes in immigrant Chinese Americans (Chesla et al., Diabetes Care 2009)",
+      "url": "https://doi.org/10.2337/dc09-0278"
+    },
+    "kim-hmong": {
+      "title": "Perceptions of Diet and Physical Activity Among California Hmong Adults and Youths (Kim et al., Prev Chronic Dis 2007)",
+      "url": "https://www.cdc.gov/pcd/issues/2007/oct/07_0074.htm"
+    },
+    "hsu": {
+      "title": "BMI cut points to identify at-risk Asian Americans for type 2 diabetes screening (Hsu et al., Diabetes Care 2015)",
+      "url": "https://diabetesjournals.org/care/article/38/1/150/37769/"
+    },
+    "kadariya": {
+      "title": "Prevalence of Diabetes in Nepali-Speaking Bhutanese Americans Living in the Greater Harrisburg Area (Kadariya et al., Cureus 2023)",
+      "url": "https://doi.org/10.7759/cureus.39698"
+    }
+  }
+}

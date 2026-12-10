@@ -1,0 +1,307 @@
+{
+  "slug": "chemo-week-kitchen",
+  "title": "Chemo week, still fed",
+  "dek": "No appetite, metal taste, sore mouth, smells that turn you? Small, soft, often, and someone else at the stove.",
+  "skim": [
+    "Eat small meals every few hours, protein bites first, and drink meals when solids won't go.",
+    "Sore mouth: soft, wet food. Metal taste: plastic spoon. Smells: someone else cooks.",
+    "Fever of 100.5 °F (38 °C) or higher: call your care team right away."
+  ],
+  "hand": {
+    "word": "हिम्मत",
+    "latin": "himmat",
+    "gloss": "courage"
+  },
+  "kind": "rescue",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any treatment week",
+  "personas": ["P-B28"],
+  "intents": [
+    "chemo food",
+    "what to eat during chemo",
+    "chemo no appetite",
+    "food tastes like metal chemo",
+    "mouth sores what to eat",
+    "radiation can't swallow",
+    "nausea during chemo food",
+    "chemo smells make me sick",
+    "cooking for someone on chemo",
+    "cancer treatment eating tips",
+    "my mom has cancer and won't eat",
+    "soft food chemo",
+    "what to eat after chemo session",
+    "chemo week meals",
+    "chemotherapy indian food",
+    "fever on chemo"
+  ],
+  "tags": ["cancer", "chemo", "appetite", "nausea", "refer-out"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-low-spoon",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Today: get something in",
+      "steps": [
+        {
+          "text": "Day three after the infusion. Nothing sounds good, the kitchen smells loud, and everyone keeps asking what you want. Here's the short version.",
+          "cue": "🛋️ day three",
+          "beats": [
+            "Day three after the infusion.",
+            "Nothing sounds good, the kitchen smells loud, and everyone keeps asking what you want.",
+            "Here's the short version."
+          ],
+          "mark": "Here's the short version."
+        },
+        {
+          "text": "Eat small and often. The US National Cancer Institute suggests small meals every 2 to 3 hours, about 5 or 6 a day. Set a phone alarm.",
+          "cue": "⏰ every few hours",
+          "fact": {
+            "claim": "NCI: eat small meals every 2 to 3 hours, about 5 or 6 meals per day; if you forget it's time to eat, set an alarm to remind yourself.",
+            "src": "nciAppetite"
+          },
+          "beats": [
+            "Eat small and often.",
+            "The US National Cancer Institute suggests small meals every 2 to 3 hours, about 5 or 6 a day.",
+            "Set a phone alarm."
+          ],
+          "mark": "Eat small and often."
+        },
+        {
+          "text": "Eat the protein bit first, while appetite is best: a spoon of dal, egg bhurji, paneer, curd. Sip drinks between bites, not big glasses during.",
+          "cue": "🥚 protein first",
+          "fact": {
+            "claim": "NCI: eat protein-rich foods first at each meal, when appetite is strongest; during meals, sip only small amounts of fluids so you can eat more food.",
+            "src": "nciAppetite"
+          },
+          "beats": [
+            "Eat the protein bit first, while appetite is best:",
+            "a spoon of dal, egg bhurji, paneer, curd.",
+            "Sip drinks between bites, not big glasses during."
+          ],
+          "mark": "Eat the protein bit first"
+        },
+        {
+          "text": "If solids feel impossible, drink your meal. NCI lists milkshakes, smoothies and soups. A banana lassi, a thin moong dal soup, warm haldi milk.",
+          "cue": "🥤 drink it",
+          "fact": {
+            "claim": "NCI: drink milkshakes, smoothies, juices, or soups if you do not feel like eating solid foods.",
+            "src": "nciAppetite"
+          },
+          "beats": [
+            "If solids feel impossible, drink your meal.",
+            "NCI lists milkshakes, smoothies and soups.",
+            "A banana lassi, a thin moong dal soup, warm haldi milk."
+          ],
+          "mark": "drink your meal"
+        }
+      ]
+    },
+    {
+      "title": "When mouth and nose rebel",
+      "steps": [
+        {
+          "text": "Sore mouth? Go soft and wet: curd rice, khichdi, idli soaked in sambar, mashed dal-chawal. NCI says soften dry food with gravy or sauce.",
+          "cue": "🍚 soft and wet",
+          "fact": {
+            "claim": "NCI: choose foods that are soft, wet, and easy to swallow; soften dry foods with gravy, sauce, or other liquids; use a blender to make food easier to swallow.",
+            "src": "nciMouth"
+          },
+          "beats": [
+            "Sore mouth? Go soft and wet:",
+            "curd rice, khichdi, idli soaked in sambar, mashed dal-chawal.",
+            "NCI says soften dry food with gravy or sauce."
+          ],
+          "mark": "Go soft and wet"
+        },
+        {
+          "text": "With mouth sores, NCI says avoid crunchy, salty, spicy and sugary foods. So no papad or chilli pickle this week. Keep water close and sip often.",
+          "cue": "💧 sip often",
+          "fact": {
+            "claim": "NCI: avoid foods that are crunchy, salty, spicy, or sugary, and alcoholic drinks; keep water handy and sip it often to keep your mouth wet.",
+            "src": "nciMouth"
+          },
+          "beats": [
+            "With mouth sores, NCI says avoid crunchy, salty, spicy and sugary foods.",
+            "So no papad or chilli pickle this week.",
+            "Keep water close and sip often."
+          ],
+          "mark": "avoid crunchy, salty, spicy and sugary"
+        },
+        {
+          "text": "Food tastes like coins? Switch to a plastic spoon and non-metal dishes. If things taste salty or bitter, NCI suggests a little sweetness.",
+          "cue": "🥄 plastic spoon",
+          "fact": {
+            "claim": "NCI: if foods taste metallic, switch to plastic utensils and non-metal cooking dishes; if foods taste salty, bitter, or acidic, try sweetening them.",
+            "src": "nciMouth"
+          },
+          "beats": [
+            "Food tastes like coins?",
+            "Switch to a plastic spoon and non-metal dishes.",
+            "If things taste salty or bitter, NCI suggests a little sweetness."
+          ],
+          "mark": "Switch to a plastic spoon"
+        },
+        {
+          "text": "If the tadka smell turns your stomach, leave the kitchen. NCI suggests asking others to cook and avoiding strong smells like coffee, fish, onions and garlic.",
+          "cue": "🚪 out of the kitchen",
+          "fact": {
+            "claim": "NCI: if the smell of food bothers you, ask others to make your food; foods with strong odors you may want to avoid include coffee, fish, onions, and garlic.",
+            "src": "nciNausea"
+          },
+          "beats": [
+            "If the tadka smell turns your stomach, leave the kitchen.",
+            "NCI suggests asking others to cook and avoiding strong smells like coffee, fish, onions and garlic."
+          ],
+          "mark": "asking others to cook"
+        },
+        {
+          "text": "Nauseous? Try bland, starchy food: toast, plain rice, crackers. Cold food like curd can sit better. Rest sitting up for 30 minutes after eating.",
+          "cue": "🍞 bland is fine",
+          "fact": {
+            "claim": "NCI: try bland, starchy foods such as toast, rice, plain pasta, crackers and pretzels; try cold foods such as yogurt; after eating, rest seated upright or with your head raised for 30 minutes.",
+            "src": "nciNausea"
+          },
+          "beats": [
+            "Nauseous? Try bland, starchy food: toast, plain rice, crackers.",
+            "Cold food like curd can sit better.",
+            "Rest sitting up for 30 minutes after eating."
+          ],
+          "mark": "Try bland, starchy food"
+        }
+      ]
+    },
+    {
+      "title": "The fever rule and the team",
+      "steps": [
+        {
+          "text": "Fever of 100.5 °F (38 °C) or higher during treatment: call your care team right away. NCI says infections during treatment can be life-threatening.",
+          "cue": "🌡️ call now",
+          "fact": {
+            "claim": "NCI: a fever of 100.5 °F (38 °C) or higher is a sign of infection; call your health care team if you have signs of an infection; infections during cancer treatment can be life threatening and require urgent medical attention.",
+            "src": "nciInfection"
+          },
+          "beats": [
+            "Fever of 100.5 °F (38 °C) or higher during treatment: call your care team right away.",
+            "NCI says infections during treatment can be life-threatening."
+          ]
+        },
+        {
+          "text": "Ask your doctor or nurse before taking anything for the fever. NCI notes some fever medicines can hide a more serious problem.",
+          "cue": "💊 ask first",
+          "fact": {
+            "claim": "NCI: check with your doctor or nurse before taking aspirin, acetaminophen, or ibuprofen for a fever, since these can mask a more serious problem.",
+            "src": "nciInfection"
+          },
+          "beats": [
+            "Ask your doctor or nurse before taking anything for the fever.",
+            "NCI notes some fever medicines can hide a more serious problem."
+          ]
+        },
+        {
+          "text": "Losing weight without trying? NCI says speak to your doctor or dietitian right away. Ask for an oncology dietitian: your care team sets your numbers.",
+          "cue": "🩺 ask for a dietitian",
+          "fact": {
+            "claim": "NCI: talk with your doctor or registered dietitian about appetite loss, and speak with them right away if you start to lose weight.",
+            "src": "nciAppetite"
+          },
+          "beats": [
+            "Losing weight without trying? NCI says speak to your doctor or dietitian right away.",
+            "Ask for an oncology dietitian: your care team sets your numbers."
+          ],
+          "mark": "Ask for an oncology dietitian"
+        },
+        {
+          "text": "Counts low? Food safety gets stricter for a while. Read our low-immunity page, and ask your team which foods to skip and for how long.",
+          "cue": "🛡️ counts low",
+          "beats": [
+            "Counts low? Food safety gets stricter for a while.",
+            "Read our low-immunity page, and ask your team which foods to skip and for how long."
+          ],
+          "mark": "Food safety gets stricter"
+        },
+        {
+          "text": "Helpers, you don't need a recipe, you need a shelf: curd, eggs, bread, rice, poha, and freezer portions of khichdi labelled by day.",
+          "cue": "🧊 the helper shelf",
+          "beats": [
+            "Helpers, you don't need a recipe, you need a shelf:",
+            "curd, eggs, bread, rice, poha, and freezer portions of khichdi labelled by day."
+          ],
+          "mark": "you need a shelf"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Chemo-week check",
+    "items": [
+      {
+        "q": "Food tastes like metal. NCI's first tip?",
+        "options": ["Plastic utensils and non-metal dishes", "Add more chilli", "Stop eating until it passes"],
+        "answer": 0,
+        "why": "Switching to plastic utensils and non-metal dishes can take the coin taste down.",
+        "src": "nciMouth"
+      },
+      {
+        "q": "During treatment, a fever at or above what means call your care team?",
+        "options": ["99 °F", "100.5 °F (38 °C)", "Only if it lasts two days"],
+        "answer": 1,
+        "why": "100.5 °F (38 °C) or higher is a sign of infection, and infections during treatment can be life-threatening.",
+        "src": "nciInfection"
+      },
+      {
+        "q": "When appetite is low, NCI suggests…",
+        "options": ["Small meals every 2 to 3 hours", "One big meal at night", "Waiting until you're hungry"],
+        "answer": 0,
+        "why": "About 5 or 6 small meals a day, with an alarm if you forget.",
+        "src": "nciAppetite"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your chemo-week card",
+    "checklist": [
+      "Save your care team's after-hours number, with the rule: 100.5 °F (38 °C) or higher, call",
+      "Set phone alarms for small meals every 2 to 3 hours",
+      "Keep a plastic spoon in your bag for metal-taste days",
+      "Freeze single portions of khichdi, dal and curd rice before treatment week",
+      "Ask one person to cook when smells bother you, and eat in another room",
+      "Keep water by your bed and sip often",
+      "Ask your team for an oncology dietitian if eating is hard or weight is dropping"
+    ],
+    "shop": ["Curd", "Eggs", "Moong dal", "Rice", "Poha", "Bread", "Paneer", "Milk", "Bananas", "Frozen peas"],
+    "calendar": [
+      {
+        "title": "Small meal or drink",
+        "time": "10:00",
+        "minutes": 10,
+        "repeat": "daily",
+        "count": 7,
+        "note": "NCI suggests small meals every 2 to 3 hours when appetite is low. Add more alarms through the day."
+      }
+    ],
+    "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and never give me protein, calorie or fluid targets, because my care team sets my numbers. Tell me when something should go to my doctor or care team. My situation: I'm in chemotherapy or radiation (or cooking for someone who is), with little appetite, a metallic taste, a sore mouth and nausea from cooking smells. Help me plan soft, small, frequent Indian home meals and a freezer shelf a helper can heat up, and remind me that a fever means calling my care team. Ask me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Fever of 100.5 °F (38 °C) or higher, chills or other signs of infection during treatment: call your care team right away, day or night; if you can't reach them or feel very unwell, call 911. Your oncology team sets your numbers; this page is general.",
+  "related": ["low-immunity-kitchen", "when-you-cant-eat-much", "after-treatment-plate", "feeding-a-parent"],
+  "refs": {
+    "nciAppetite": {
+      "title": "Weight Changes, Malnutrition, and Cancer (National Cancer Institute)",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/appetite-loss"
+    },
+    "nciMouth": {
+      "title": "Mouth and Throat Problems and Cancer Treatment (National Cancer Institute)",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat"
+    },
+    "nciNausea": {
+      "title": "Nausea and Vomiting and Cancer Treatment (National Cancer Institute)",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nausea-vomiting"
+    },
+    "nciInfection": {
+      "title": "Infection and Neutropenia during Cancer Treatment (National Cancer Institute)",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection"
+    }
+  }
+}

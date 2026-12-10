@@ -1,0 +1,301 @@
+{
+  "slug": "after-treatment-plate",
+  "title": "After cancer, eating forward",
+  "dek": "Finished treatment and a little scared of food? The survivor pattern in plain words, and how to spot cancer-diet scams.",
+  "skim": [
+    "Check with your cancer team first; ask for a dietitian if eating is still hard.",
+    "Fill most of the plate with plants: dal, sabzi, chana, whole grains.",
+    "Limit red and processed meat, sugary drinks and alcohol. Question any cure claim."
+  ],
+  "hand": {
+    "word": "आगे",
+    "latin": "aage",
+    "gloss": "forward"
+  },
+  "kind": "life",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "After treatment ends",
+  "personas": ["P-B30"],
+  "intents": [
+    "what to eat after cancer",
+    "cancer survivor diet",
+    "food to stop cancer coming back",
+    "breast cancer survivor food",
+    "after chemo how to eat healthy",
+    "does sugar feed cancer",
+    "remission diet",
+    "eating after cancer treatment",
+    "survivor nutrition",
+    "cancer diet myths",
+    "colon cancer survivor food",
+    "prostate cancer diet after treatment",
+    "scared of food after cancer",
+    "life after cancer eating",
+    "finished treatment now what do i eat",
+    "cancer ke baad khana",
+    "alkaline diet cancer"
+  ],
+  "tags": ["cancer", "survivorship", "myths", "refer-out"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-meals",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The question nobody answers",
+      "steps": [
+        {
+          "text": "Treatment's done. The visits thin out, and one question gets loud: what do I eat so it doesn't come back? Fair question. Here's the honest answer.",
+          "cue": "🔔 treatment's done",
+          "beats": [
+            "Treatment's done.",
+            "The visits thin out, and one question gets loud: what do I eat so it doesn't come back?",
+            "Fair question. Here's the honest answer."
+          ],
+          "mark": "Here's the honest answer."
+        },
+        {
+          "text": "The American Cancer Society wrote a guideline for survivors in 2022, built on systematic reviews, pooled cohort studies and large trials. It covers diet, activity, body weight and alcohol.",
+          "cue": "📚 the guideline",
+          "fact": {
+            "claim": "Rock et al. 2022 (CA Cancer J Clin): the American Cancer Society nutrition and physical activity guideline for cancer survivors gives recommendations on body weight, physical activity, diet and alcohol, based on systematic reviews, meta-analyses, pooled analyses of cohort studies and large randomized trials published since 2012.",
+            "src": "acs2022"
+          },
+          "beats": [
+            "The American Cancer Society wrote a guideline for survivors in 2022,",
+            "built on systematic reviews, pooled cohort studies and large trials.",
+            "It covers diet, activity, body weight and alcohol."
+          ],
+          "mark": "a guideline for survivors"
+        },
+        {
+          "text": "The honest part: much of the evidence is observational, so the word is 'may'. Diet and activity may affect the chance of cancer returning. No food is a guarantee.",
+          "cue": "🤔 may, not will",
+          "fact": {
+            "claim": "Rock et al. 2022: evidence from laboratory and observational studies suggests that factors such as diet, physical activity, and obesity may affect risk for recurrence and overall survival after a cancer diagnosis.",
+            "src": "acs2022"
+          },
+          "beats": [
+            "The honest part: much of the evidence is observational, so the word is 'may'.",
+            "Diet and activity may affect the chance of cancer returning.",
+            "No food is a guarantee."
+          ],
+          "mark": "No food is a guarantee."
+        },
+        {
+          "text": "Before you change much, check with your cancer care team. Taste, swallowing and dry mouth can shift after treatment, and your plan should fit the body you have now.",
+          "cue": "🩺 check first",
+          "fact": {
+            "claim": "ACS, Eating Well After Treatment: before you make changes to how you're eating, check with your cancer care team; some people develop changes such as trouble swallowing or dry mouth, and tastes may have changed during treatment.",
+            "src": "acsAfter"
+          },
+          "beats": [
+            "Before you change much, check with your cancer care team.",
+            "Taste, swallowing and dry mouth can shift after treatment,",
+            "and your plan should fit the body you have now."
+          ],
+          "mark": "check with your cancer care team"
+        }
+      ]
+    },
+    {
+      "title": "The survivor plate, desi style",
+      "steps": [
+        {
+          "text": "The pattern is mostly plants: vegetables, fruits, whole grains and beans. In a desi kitchen that's dal, sabzi, chana, rajma, and whole-wheat roti or brown rice.",
+          "cue": "🥬 mostly plants",
+          "fact": {
+            "claim": "ACS survivor guideline page: eat a variety of plant-based foods: vegetables, fruits, whole grains, and beans.",
+            "src": "acsGuide"
+          },
+          "beats": [
+            "The pattern is mostly plants: vegetables, fruits, whole grains and beans.",
+            "In a desi kitchen that's dal, sabzi, chana, rajma, and whole-wheat roti or brown rice."
+          ],
+          "mark": "mostly plants"
+        },
+        {
+          "text": "Then limit red and processed meat, sugary drinks, highly processed sweets and refined grains. Mutton curry becomes a sometimes dish; the cola and the deli meat can go.",
+          "cue": "🥩 sometimes dish",
+          "fact": {
+            "claim": "ACS survivor guideline page: limit red and processed meats (such as beef, pork, bacon and deli meats), sugar-sweetened beverages, highly processed foods (such as cakes, cookies and candy), and refined grains (such as white flour and white rice).",
+            "src": "acsGuide"
+          },
+          "beats": [
+            "Then limit red and processed meat, sugary drinks, highly processed sweets and refined grains.",
+            "Mutton curry becomes a sometimes dish; the cola and the deli meat can go."
+          ],
+          "mark": "Mutton curry becomes a sometimes dish"
+        },
+        {
+          "text": "Plant proteins like beans, lentils and peas lead, with chicken, fish and low-fat curd alongside. Rajma one night, fish curry the next.",
+          "cue": "🫘 rajma night",
+          "fact": {
+            "claim": "ACS, Eating Well After Treatment: a healthy diet includes plant-based protein sources like beans, lentils and peas; chicken, turkey, fish and seafood; whole grains; and low-fat dairy like milk and yogurt.",
+            "src": "acsAfter"
+          },
+          "beats": [
+            "Plant proteins like beans, lentils and peas lead,",
+            "with chicken, fish and low-fat curd alongside.",
+            "Rajma one night, fish curry the next."
+          ],
+          "mark": "Plant proteins like beans, lentils and peas"
+        },
+        {
+          "text": "Alcohol: the ACS says avoiding it is best for cancer prevention, survivors included. If you do drink, ask your team what's safe for you.",
+          "cue": "🍷 best avoided",
+          "fact": {
+            "claim": "ACS survivor guideline page: for cancer prevention, including for cancer survivors, avoiding alcohol is best, as research has clearly linked alcohol use to increased cancer risk.",
+            "src": "acsGuide"
+          },
+          "beats": [
+            "Alcohol: the ACS says avoiding it is best for cancer prevention, survivors included.",
+            "If you do drink, ask your team what's safe for you."
+          ],
+          "mark": "avoiding it is best"
+        },
+        {
+          "text": "Move as you can, adding strength work on two or more days a week once your doctor says it's okay. Start slowly and build.",
+          "cue": "🚶 start slow",
+          "fact": {
+            "claim": "ACS survivor guideline page: exercise is safe for most people with cancer, but talk with your treatment team before starting; add muscle-strengthening activities 2 or more days a week; start slowly and gradually increase.",
+            "src": "acsGuide"
+          },
+          "beats": [
+            "Move as you can, adding strength work on two or more days a week once your doctor says it's okay.",
+            "Start slowly and build."
+          ],
+          "mark": "Start slowly and build."
+        }
+      ]
+    },
+    {
+      "title": "Spotting a cancer-diet scam",
+      "steps": [
+        {
+          "text": "After cancer, the feed fills up: cures, cleanses, alkaline water, miracle powders. Fear sells. Here are four questions to ask any claim.",
+          "cue": "📱 the feed",
+          "beats": [
+            "After cancer, the feed fills up: cures, cleanses, alkaline water, miracle powders.",
+            "Fear sells.",
+            "Here are four questions to ask any claim."
+          ],
+          "mark": "four questions to ask any claim"
+        },
+        {
+          "text": "One: does it promise a cure, or say doctors are hiding it? Real guidance says 'may' and 'limit', the way the ACS guideline does.",
+          "cue": "1️⃣ promises a cure?",
+          "fact": {
+            "claim": "Rock et al. 2022: diet, physical activity and obesity may affect risk for recurrence and overall survival; the guideline is evidence-based and cancer-specific.",
+            "src": "acs2022"
+          },
+          "beats": [
+            "One: does it promise a cure, or say doctors are hiding it?",
+            "Real guidance says 'may' and 'limit', the way the ACS guideline does."
+          ],
+          "mark": "does it promise a cure"
+        },
+        {
+          "text": "Two: is someone selling the powder, the tea or the course? Three: does it tell you to drop foods your team wants you eating?",
+          "cue": "2️⃣ 3️⃣ who's selling",
+          "beats": [
+            "Two: is someone selling the powder, the tea or the course?",
+            "Three: does it tell you to drop foods your team wants you eating?"
+          ],
+          "mark": "is someone selling"
+        },
+        {
+          "text": "Four: would your oncologist sign off on it? Take the screenshot to your next visit. A good team would rather hear it than have you guess.",
+          "cue": "4️⃣ ask the team",
+          "beats": [
+            "Four: would your oncologist sign off on it?",
+            "Take the screenshot to your next visit.",
+            "A good team would rather hear it than have you guess."
+          ],
+          "mark": "Take the screenshot to your next visit."
+        },
+        {
+          "text": "Stuck, scared, or eating less and less? Ask for a registered dietitian. The ACS says your team should refer you if you're at risk of poor nutrition.",
+          "cue": "🤝 ask for help",
+          "fact": {
+            "claim": "ACS survivor guideline page: if your treatment team sees that you're at risk for poor nutrition, they should refer you to a Registered Dietitian Nutritionist (RDN) or Registered Dietitian (RD) for personalized guidance.",
+            "src": "acsGuide"
+          },
+          "beats": [
+            "Stuck, scared, or eating less and less? Ask for a registered dietitian.",
+            "The ACS says your team should refer you if you're at risk of poor nutrition."
+          ],
+          "mark": "Ask for a registered dietitian."
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Eating-forward check",
+    "items": [
+      {
+        "q": "The ACS survivor pattern leans most on…",
+        "options": ["Plants: vegetables, fruits, whole grains, beans", "Cutting out all carbs", "Special powders"],
+        "answer": 0,
+        "why": "A variety of plant foods, with red and processed meat, sugary drinks and refined grains limited.",
+        "src": "acsGuide"
+      },
+      {
+        "q": "What does the evidence say about diet and cancer coming back?",
+        "options": ["Diet may affect the risk; nothing is guaranteed", "One food prevents it", "Diet makes no difference at all"],
+        "answer": 0,
+        "why": "Mostly laboratory and observational evidence suggests diet and activity may affect recurrence.",
+        "src": "acs2022"
+      },
+      {
+        "q": "Before changing how you eat after treatment, the ACS suggests…",
+        "options": ["Checking with your cancer care team", "Starting a cleanse", "Waiting a year"],
+        "answer": 0,
+        "why": "Taste, swallowing and dry mouth can change after treatment, so the plan should fit you now.",
+        "src": "acsAfter"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your eating-forward card",
+    "checklist": [
+      "Ask your cancer care team: is there anything I should or shouldn't eat now?",
+      "Ask for a registered dietitian if eating still feels hard",
+      "Make dal, sabzi or a bean dish part of most meals",
+      "Swap one sugary drink a day for water or chaas",
+      "Keep red and processed meat to occasional dishes",
+      "Take a short walk most days, and ask your team about adding strength work",
+      "Screenshot any cure claim and bring it to your next visit"
+    ],
+    "shop": ["Masoor dal", "Rajma", "Kabuli chana", "Brown rice", "Whole-wheat atta", "Spinach", "Carrots", "Bananas", "Apples", "Low-fat curd", "Fish"],
+    "calendar": [
+      {
+        "title": "Short walk after lunch",
+        "time": "13:00",
+        "minutes": 15,
+        "repeat": "weekdays",
+        "count": 20,
+        "note": "The ACS says exercise is safe for most survivors; check with your team before starting."
+      }
+    ],
+    "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, no cure claims, and tell me when something should go to my cancer care team or doctor. My situation: I've finished cancer treatment and want to eat in a way that supports my health, but I'm a bit scared of food and confused by what I read online. Help me build a week of plant-forward Indian home meals (dal, sabzi, beans, whole grains) with less red and processed meat and fewer sugary drinks, and give me questions to ask my team. Ask me three questions first, then give me a plan for this week."
+  },
+  "careLine": "New or worrying symptoms, or losing weight without trying: call your cancer care team. Your team sets your numbers; this page is general. If fear of food has you cutting out more and more, tell your doctor; ANAD's free helpline is 1-888-375-7767 (weekdays).",
+  "related": ["the-diet-that-fixes-everything", "chemo-week-kitchen", "forward-checker", "how-we-know"],
+  "refs": {
+    "acs2022": {
+      "title": "American Cancer Society nutrition and physical activity guideline for cancer survivors (Rock et al., CA Cancer J Clin 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35294043/"
+    },
+    "acsGuide": {
+      "title": "American Cancer Society Guideline for Diet and Physical Activity for Cancer Survivors",
+      "url": "https://www.cancer.org/cancer/supportive-care/nutrition-activity-with-cancer/acs-nutrition-and-physical-activity-guideline-for-survivors.html"
+    },
+    "acsAfter": {
+      "title": "Eating Well After Treatment (American Cancer Society)",
+      "url": "https://www.cancer.org/cancer/supportive-care/nutrition-activity-with-cancer/eating-well-after-treatment-ends.html"
+    }
+  }
+}

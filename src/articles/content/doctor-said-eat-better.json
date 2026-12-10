@@ -1,0 +1,287 @@
+{
+  "slug": "doctor-said-eat-better",
+  "title": "Doctor said \"eat better\"? Ask this",
+  "dek": "Turn a vague 'eat better' into three questions, one page that fits your number, and the counselling you can ask for.",
+  "skim": [
+    "Ask back: which number, what target, and can I see a dietitian?",
+    "Match your result to one Relish page and start there this week.",
+    "Ask for diet counselling; Medicare covers dietitian visits for diabetes or kidney disease."
+  ],
+  "hand": {
+    "word": "सवाल",
+    "latin": "savaal",
+    "gloss": "question"
+  },
+  "kind": "start",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Right after a check-up that ended with 'eat better'",
+  "personas": ["P-V6", "P-V7", "P-V27", "P-V1"],
+  "intents": [
+    "doctor told me to eat better",
+    "doctor said eat healthier",
+    "my doctor said i need to change my diet",
+    "doctor said watch what i eat",
+    "my blood work came back bad",
+    "my labs came back high",
+    "my numbers are bad",
+    "what do my blood test results mean",
+    "annual physical results bad",
+    "can i see a dietitian",
+    "does insurance cover a dietitian",
+    "dietitian referral",
+    "doctor gave me no advice",
+    "does medicare cover a dietitian",
+    "doctor ne kaha healthy khao",
+    "el doctor me dijo que comiera mejor"
+  ],
+  "tags": ["start", "doctor", "dietitian", "labs", "care-team"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-coach",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Ask three questions back",
+      "steps": [
+        {
+          "text": "The appointment ends. 'Eat better,' says the doctor, already typing. You nod. In the car you think: better how? Fair question. Ask it.",
+          "cue": "🩺 the car park",
+          "beats": [
+            "The appointment ends.",
+            "'Eat better,' says the doctor, already typing.",
+            "You nod. In the car you think: better how?",
+            "Fair question. Ask it."
+          ],
+          "mark": "better how?"
+        },
+        {
+          "text": "Question one: which number made you say that? Blood sugar, cholesterol, blood pressure, liver, iron? Get its name, and ask for a copy of the results.",
+          "cue": "🔢 which number",
+          "beats": [
+            "Question one: which number made you say that?",
+            "Blood sugar, cholesterol, blood pressure, liver, iron?",
+            "Get its name, and ask for a copy of the results."
+          ],
+          "mark": "which number made you say that?"
+        },
+        {
+          "text": "Question two: where should that number be heading, and when do we recheck? A target and a date turn advice into a plan.",
+          "cue": "🎯 target + date",
+          "beats": [
+            "Question two: where should that number be heading, and when do we recheck?",
+            "A target and a date turn advice into a plan."
+          ],
+          "mark": "A target and a date"
+        },
+        {
+          "text": "Question three: can you refer me to a registered dietitian or a diet counselling programme? That's a real service, and you're allowed to ask.",
+          "cue": "🙋 refer me",
+          "beats": [
+            "Question three: can you refer me to a registered dietitian or a diet counselling programme?",
+            "That's a real service, and you're allowed to ask."
+          ],
+          "mark": "can you refer me"
+        },
+        {
+          "text": "Type the three questions into your phone before the next visit. Visits are short; a list gets you answers in the minutes you have.",
+          "cue": "📱 notes app",
+          "beats": [
+            "Type the three questions into your phone before the next visit.",
+            "Visits are short; a list gets you answers in the minutes you have."
+          ],
+          "mark": "a list gets you answers"
+        }
+      ]
+    },
+    {
+      "title": "Match the number to a page",
+      "steps": [
+        {
+          "text": "Got a name for the number? Good. Each one has a Relish page that starts from your own kitchen. Pick one; ignore the rest for now.",
+          "cue": "📖 one page",
+          "beats": [
+            "Got a name for the number? Good.",
+            "Each one has a Relish page that starts from your own kitchen.",
+            "Pick one; ignore the rest for now."
+          ],
+          "mark": "Pick one; ignore the rest for now."
+        },
+        {
+          "text": "Blood sugar or HbA1c up? Read 'Prediabetes: the first 90 days'. Cholesterol or blood pressure high? Read 'Your heart, desi kitchen'.",
+          "cue": "🩸 sugar, heart",
+          "beats": [
+            "Blood sugar or HbA1c up? Read 'Prediabetes: the first 90 days'.",
+            "Cholesterol or blood pressure high? Read 'Your heart, desi kitchen'."
+          ],
+          "mark": "Read 'Your heart, desi kitchen'"
+        },
+        {
+          "text": "Liver enzymes up, or 'fatty liver' on a scan? Read 'Your liver on 5 and 10'. Iron or ferritin low? Read 'Low iron: food, tablet, both'.",
+          "cue": "🫀 liver, iron",
+          "beats": [
+            "Liver enzymes up, or 'fatty liver' on a scan? Read 'Your liver on 5 and 10'.",
+            "Iron or ferritin low? Read 'Low iron: food, tablet, both'."
+          ],
+          "mark": "Iron or ferritin low?"
+        },
+        {
+          "text": "Thyroid result off? Read 'My thyroid is broken'. Uric acid high, or gout? Read 'Gout, reflux, liver: weight helps'.",
+          "cue": "🧪 thyroid, gout",
+          "beats": [
+            "Thyroid result off? Read 'My thyroid is broken'.",
+            "Uric acid high, or gout? Read 'Gout, reflux, liver: weight helps'."
+          ],
+          "mark": "Thyroid result off?"
+        },
+        {
+          "text": "No number at all, just 'eat better'? Start with the basics WHO lists: plenty of vegetables, fruit, whole grains and pulses, and less salt.",
+          "cue": "🥗 the basics",
+          "fact": {
+            "claim": "WHO's healthy diet fact sheet (26 Jan 2026): at least 400 g of fruit and vegetables a day for everyone over 10, carbohydrates mainly from whole grains, vegetables, fruits and pulses, and under 5 g of salt a day for adults.",
+            "src": "who"
+          },
+          "beats": [
+            "No number at all, just 'eat better'?",
+            "Start with the basics WHO lists: plenty of vegetables, fruit, whole grains and pulses, and less salt."
+          ],
+          "mark": "the basics WHO lists"
+        }
+      ]
+    },
+    {
+      "title": "The help you can ask for",
+      "steps": [
+        {
+          "text": "Here's what a quick 'eat better' skips: the US prevention task force recommends diet counselling for adults with heart risk factors like high blood pressure or cholesterol.",
+          "cue": "📋 grade B",
+          "fact": {
+            "claim": "USPSTF (2020, grade B) recommends offering or referring adults with cardiovascular risk factors (high blood pressure, abnormal cholesterol, or mixed risk factors) to behavioural counselling on healthy diet and physical activity.",
+            "src": "uspstf"
+          },
+          "beats": [
+            "Here's what a quick 'eat better' skips:",
+            "the US prevention task force recommends diet counselling for adults with heart risk factors like high blood pressure or cholesterol."
+          ],
+          "mark": "recommends diet counselling"
+        },
+        {
+          "text": "Not one chat, either. In the studies behind it, people got a median of 12 contacts, about 6 hours over a year. Small doses, repeated.",
+          "cue": "🔁 12 contacts",
+          "fact": {
+            "claim": "USPSTF: the counselling studied involved a median of 12 contacts and about 6 hours of contact over 12 months.",
+            "src": "uspstf"
+          },
+          "beats": [
+            "Not one chat, either.",
+            "In the studies behind it, people got a median of 12 contacts, about 6 hours over a year.",
+            "Small doses, repeated."
+          ],
+          "mark": "Small doses, repeated."
+        },
+        {
+          "text": "Usually it's a nurse, dietitian, health coach or trained counsellor, not the doctor. Ask the clinic who does it there.",
+          "cue": "🧑‍⚕️ who runs it",
+          "fact": {
+            "claim": "USPSTF: these interventions are mostly delivered by nurses, registered dietitians, nutritionists, exercise specialists, physical therapists, trained behavioural counsellors and lifestyle coaches.",
+            "src": "uspstf"
+          },
+          "beats": [
+            "Usually it's a nurse, dietitian, health coach or trained counsellor, not the doctor.",
+            "Ask the clinic who does it there."
+          ],
+          "mark": "Ask the clinic who does it there."
+        },
+        {
+          "text": "On Medicare with diabetes or kidney disease? A dietitian's nutrition therapy is covered at no cost with a doctor's referral: 3 hours the first year, 2 a year after.",
+          "cue": "🧾 Medicare",
+          "fact": {
+            "claim": "Medicare Part B covers medical nutrition therapy for people with diabetes, kidney disease, or a kidney transplant in the last 36 months, with a doctor's referral: 3 hours in the first calendar year and up to 2 hours of follow-up each year after; you pay nothing if you qualify.",
+            "src": "medicare"
+          },
+          "beats": [
+            "On Medicare with diabetes or kidney disease?",
+            "A dietitian's nutrition therapy is covered at no cost with a doctor's referral:",
+            "3 hours the first year, 2 a year after."
+          ],
+          "mark": "covered at no cost"
+        },
+        {
+          "text": "Other insurance? Call the number on your card and ask, 'Do you cover medical nutrition therapy or diet counselling?' Then pick one change from your page.",
+          "cue": "📞 ask the plan",
+          "beats": [
+            "Other insurance? Call the number on your card and ask,",
+            "'Do you cover medical nutrition therapy or diet counselling?'",
+            "Then pick one change from your page."
+          ],
+          "mark": "Do you cover medical nutrition therapy"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Ready for the next visit?",
+    "items": [
+      {
+        "q": "The doctor says 'eat better'. What's the most useful first question back?",
+        "options": ["Which diet is best?", "Which number made you say that?", "Should I skip dinner?"],
+        "answer": 1,
+        "why": "The number tells you which change matters most and which page to read first."
+      },
+      {
+        "q": "In the studies behind the USPSTF advice, diet counselling looked like…",
+        "options": ["One quick chat", "About 12 contacts over a year", "A printed diet sheet"],
+        "answer": 1,
+        "why": "A median of 12 contacts, about 6 hours over 12 months.",
+        "src": "uspstf"
+      },
+      {
+        "q": "Medicare covers a dietitian's medical nutrition therapy at no cost for…",
+        "options": ["Anyone who asks", "Diabetes, kidney disease or a recent kidney transplant, with a referral", "Only people over 80"],
+        "answer": 1,
+        "why": "Those three groups qualify, and a doctor must refer you.",
+        "src": "medicare"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your 'eat better' card",
+    "checklist": [
+      "Ask: which number made you say that?",
+      "Ask: where should it be heading, and when do we recheck?",
+      "Ask: can you refer me to a dietitian or diet counselling?",
+      "Get a copy of your results",
+      "Read the one Relish page that matches your number",
+      "Call your insurer about medical nutrition therapy",
+      "Pick one change for this week"
+    ],
+    "calendar": [
+      {
+        "title": "Call insurer: dietitian cover?",
+        "time": "10:00",
+        "minutes": 15,
+        "repeat": "once",
+        "count": 1,
+        "note": "Ask if they cover medical nutrition therapy or diet counselling"
+      }
+    ],
+    "prompt": "Be my calm older sister who explains medical results in plain words.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me plainly when something needs my doctor rather than a food change.\nMy doctor told me to 'eat better' after a check-up and didn't say much more.\nHelp me write three short questions to ask at my next visit: which result worried them, what it should move toward and when we recheck, and whether I can be referred to a registered dietitian or diet counselling.\nThen explain what each common result (blood sugar, cholesterol, blood pressure, liver, iron, thyroid) usually means for food, without giving me numbers to diagnose myself.\nAsk me three questions first, then give me one change to try this week."
+  },
+  "careLine": "Relish isn't your care team. If a result was flagged urgent, or you have new symptoms, call your doctor today, and never stop or change a medicine on your own because of something you read.",
+  "related": ["prediabetes-first-steps", "heart-in-a-desi-kitchen", "eat-better-start-here", "screen-at-23"],
+  "refs": {
+    "who": {
+      "title": "Healthy diet (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    },
+    "uspstf": {
+      "title": "Behavioral Counseling Interventions: Healthy Diet and Physical Activity for Cardiovascular Disease Prevention in Adults With Cardiovascular Risk Factors",
+      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/healthy-diet-and-physical-activity-counseling-adults-with-high-risk-of-cvd"
+    },
+    "medicare": {
+      "title": "Medical nutrition therapy services",
+      "url": "https://www.medicare.gov/coverage/medical-nutrition-therapy-services"
+    }
+  }
+}

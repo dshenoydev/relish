@@ -1,0 +1,304 @@
+{
+  "slug": "ask-in-your-language",
+  "title": "Ask for care in your language",
+  "dek": "Limited English is ordinary, and same-language care is linked to better diabetes control. How to ask, and how to translate for parents.",
+  "skim": [
+    "Ask for a trained interpreter when you book, and again at check-in.",
+    "Don't make your kid the interpreter; trained interpreters make fewer serious errors.",
+    "Bring your real menu, get the plan in writing, and repeat it back."
+  ],
+  "kind": "start",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Before any appointment, especially about food or diabetes",
+  "personas": ["P-I17", "P-I72", "P-I73", "P-I49", "P-I19"],
+  "intents": [
+    "doctor doesn't speak spanish",
+    "need an interpreter",
+    "interpreter at the doctor",
+    "how to ask for an interpreter",
+    "health information in spanish",
+    "informacion de salud en espanol",
+    "necesito interprete",
+    "necesito un interprete en el doctor",
+    "nutrition advice in chinese",
+    "diabetes info in vietnamese",
+    "tagalog health info",
+    "arabic nutrition advice",
+    "health advice in russian",
+    "translate for my parents doctor",
+    "i translate for my mom at appointments",
+    "my parents don't speak english",
+    "how to explain diet to my parents",
+    "health advice in my language"
+  ],
+  "tags": ["language", "access", "appointments", "family", "start"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-coach",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "You're far from the only one",
+      "steps": [
+        {
+          "text": "Your mom nods at the doctor and catches half of it. Or you do. Asking for your language isn't being difficult. It's asking for the care to work.",
+          "cue": "🗣️ half of it",
+          "beats": [
+            "Your mom nods at the doctor and catches half of it. Or you do.",
+            "Asking for your language isn't being difficult.",
+            "It's asking for the care to work."
+          ],
+          "mark": "asking for the care to work"
+        },
+        {
+          "text": "About 67.8 million people in the US speak a language other than English at home. Among Spanish speakers, 39% say they speak English less than very well.",
+          "cue": "🌐 67.8 million",
+          "fact": {
+            "claim": "US Census Bureau (2019 ACS data, published 2022): 67.8 million people spoke a language other than English at home; Spanish was 62% of them; 39% of Spanish speakers reported speaking English less than very well.",
+            "src": "census2022"
+          },
+          "beats": [
+            "About 67.8 million people in the US speak a language other than English at home.",
+            "Among Spanish speakers, 39% say they speak English less than very well."
+          ],
+          "mark": "a language other than English at home"
+        },
+        {
+          "text": "It's 52% of Chinese speakers, 57% of Vietnamese, 35% of Arabic and 30% of Tagalog speakers. Limited English is ordinary, not a failing.",
+          "cue": "📊 ordinary",
+          "fact": {
+            "claim": "US Census Bureau 2022: speakers reporting English less than very well were 52% for Chinese, 57% for Vietnamese, 35% for Arabic and 30% for Tagalog.",
+            "src": "census2022"
+          },
+          "beats": [
+            "It's 52% of Chinese speakers, 57% of Vietnamese, 35% of Arabic and 30% of Tagalog speakers.",
+            "Limited English is ordinary, not a failing."
+          ],
+          "mark": "ordinary, not a failing"
+        },
+        {
+          "text": "It shows up in health. In a California study, poor diabetes control was 27.8% with doctors who didn't share the patient's language, and 16.1% with Spanish-speaking doctors.",
+          "cue": "🩸 it matters",
+          "fact": {
+            "claim": "DISTANCE (Northern California, cross-sectional): among limited-English Latino patients, poor glycemic control (A1c >9%) was 27.8% with language-discordant vs 16.1% with language-concordant physicians (p=0.02); adjusted OR 1.98.",
+            "src": "fernandez2011"
+          },
+          "beats": [
+            "It shows up in health.",
+            "In a California study, poor diabetes control was 27.8% with doctors who didn't share the patient's language,",
+            "and 16.1% with Spanish-speaking doctors."
+          ],
+          "mark": "It shows up in health."
+        },
+        {
+          "text": "In a Massachusetts diabetes registry, 31% of patients with limited English had no recorded interpreter or same-language visit. All-same-language care went with the fewest diabetes ER visits.",
+          "cue": "🏥 the gap",
+          "fact": {
+            "claim": "Hacker et al. 2012, Cambridge Health Alliance (Massachusetts) registry of 1,425 limited-English patients: 31% had no documented interpreter use and no language-concordant visits; those with all primary care visits with language-concordant providers were least likely to have diabetes-related ED visits in the next 6 months.",
+            "src": "hacker2012"
+          },
+          "beats": [
+            "In a Massachusetts diabetes registry, 31% of patients with limited English had no recorded interpreter or same-language visit.",
+            "All-same-language care went with the fewest diabetes ER visits."
+          ],
+          "mark": "no recorded interpreter"
+        }
+      ]
+    },
+    {
+      "title": "How to ask",
+      "steps": [
+        {
+          "text": "When you book, say: \"I need a Spanish (or Cantonese, or Russian) interpreter for my visit.\" Say it again at check-in, and write it on the form.",
+          "cue": "📞 when you book",
+          "beats": [
+            "When you book, say: \"I need a Spanish (or Cantonese, or Russian) interpreter for my visit.\"",
+            "Say it again at check-in, and write it on the form."
+          ],
+          "mark": "I need a Spanish"
+        },
+        {
+          "text": "Ask for a trained interpreter, not your kid. In children's ER visits, 12% of professional interpreters' errors could matter medically, versus 22% for untrained helpers like family.",
+          "cue": "🎧 trained, not kids",
+          "fact": {
+            "claim": "Flores et al. 2012, Ann Emerg Med, 57 Spanish-speaking pediatric ED encounters: the proportion of interpreter errors with potential clinical consequences was 12% with professional interpreters, 22% with ad hoc interpreters (such as family members) and 20% with no interpreter.",
+            "src": "flores2012"
+          },
+          "beats": [
+            "Ask for a trained interpreter, not your kid.",
+            "In children's ER visits, 12% of professional interpreters' errors could matter medically, versus 22% for untrained helpers like family."
+          ],
+          "mark": "a trained interpreter, not your kid"
+        },
+        {
+          "text": "Training counted too. Professional interpreters with 100 or more hours of training made far fewer risky errors than less-trained ones: 2% versus 12%.",
+          "cue": "📚 training counts",
+          "fact": {
+            "claim": "Flores et al. 2012: professional interpreters with at least 100 hours of training had a significantly lower proportion of errors with potential clinical consequences (2%) than those with less training (12%).",
+            "src": "flores2012"
+          },
+          "beats": [
+            "Training counted too.",
+            "Professional interpreters with 100 or more hours of training made far fewer risky errors than less-trained ones: 2% versus 12%."
+          ],
+          "mark": "Training counted too."
+        },
+        {
+          "text": "Bring your real menu: a photo of tonight's dinner and the names of your dishes. Then ask, \"What can I keep, and what goes beside it?\"",
+          "cue": "📸 your real menu",
+          "beats": [
+            "Bring your real menu: a photo of tonight's dinner and the names of your dishes.",
+            "Then ask, \"What can I keep, and what goes beside it?\""
+          ],
+          "mark": "Bring your real menu"
+        },
+        {
+          "text": "Before you leave, ask for the plan in writing, in your language. Then say it back in your own words, so everyone knows it landed.",
+          "cue": "📝 say it back",
+          "beats": [
+            "Before you leave, ask for the plan in writing, in your language.",
+            "Then say it back in your own words, so everyone knows it landed."
+          ],
+          "mark": "say it back in your own words"
+        }
+      ]
+    },
+    {
+      "title": "If you translate for your parents",
+      "steps": [
+        {
+          "text": "Translating for Mami, Baba or Ammi at appointments? That's a hard job. You can still ask for a trained interpreter, so you get to be the family, not the dictionary.",
+          "cue": "🤲 the family, not the dictionary",
+          "beats": [
+            "Translating for Mami, Baba or Ammi at appointments? That's a hard job.",
+            "You can still ask for a trained interpreter,",
+            "so you get to be the family, not the dictionary."
+          ],
+          "mark": "the family, not the dictionary"
+        },
+        {
+          "text": "For reading at home, MedlinePlus from the National Library of Medicine has health information in dozens of languages, from Spanish and Vietnamese to Somali, Hmong and Tigrinya.",
+          "cue": "📖 MedlinePlus",
+          "fact": {
+            "claim": "MedlinePlus Health Information in Multiple Languages (National Library of Medicine, NIH): browse health information arranged by language, about 52 language entries including Spanish, Vietnamese, Somali, Hmong and Tigrinya.",
+            "src": "medline-lang"
+          },
+          "beats": [
+            "For reading at home, MedlinePlus from the National Library of Medicine has health information in dozens of languages,",
+            "from Spanish and Vietnamese to Somali, Hmong and Tigrinya."
+          ],
+          "mark": "health information in dozens of languages"
+        },
+        {
+          "text": "Translate the advice, not only the words. If a handout says \"oatmeal\", ask whether avena, congee, kasha or poha does the same job at home.",
+          "cue": "🥣 the advice, not the words",
+          "beats": [
+            "Translate the advice, not only the words.",
+            "If a handout says \"oatmeal\", ask whether avena, congee, kasha or poha does the same job at home."
+          ],
+          "mark": "Translate the advice, not only the words."
+        },
+        {
+          "text": "In crisis, call 988 and press 2 for Spanish, or text AYUDA to 988. Interpreters in more than 240 languages are on voice calls, 24/7.",
+          "cue": "☎️ 988",
+          "fact": {
+            "claim": "988 Lifeline FAQ: when calling 988, press 2 to connect to a Spanish-speaking crisis counselor; when texting 988 in Spanish, type \"Ayuda\"; interpretation in more than 240 additional languages through Language Line Solutions, by voice call, 24/7.",
+            "src": "lifeline988"
+          },
+          "beats": [
+            "In crisis, call 988 and press 2 for Spanish, or text AYUDA to 988.",
+            "Interpreters in more than 240 languages are on voice calls, 24/7."
+          ]
+        },
+        {
+          "text": "Food running short? The USDA National Hunger Hotline is 1-866-3-HUNGRY or 1-877-8-HAMBRE; a person helps find food near you.",
+          "cue": "🥫 food help",
+          "fact": {
+            "claim": "Nutrition.gov: call the USDA National Hunger Hotline at 1-866-3-HUNGRY or 1-877-8-HAMBRE to speak with a representative who will find food resources near you.",
+            "src": "nutritiongov"
+          },
+          "beats": [
+            "Food running short?",
+            "The USDA National Hunger Hotline is 1-866-3-HUNGRY or 1-877-8-HAMBRE; a person helps find food near you."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Language access: swipe",
+    "items": [
+      {
+        "claim": "Limited English is rare in the US.",
+        "verdict": false,
+        "why": "About 67.8 million people speak another language at home; 39% of Spanish speakers report English less than very well.",
+        "src": "census2022"
+      },
+      {
+        "claim": "Your teenager is as good as a trained interpreter.",
+        "verdict": false,
+        "why": "Untrained helpers like family made a higher share of risky errors (22%) than professionals (12%).",
+        "src": "flores2012"
+      },
+      {
+        "claim": "Same-language care is linked to better diabetes control.",
+        "verdict": true,
+        "why": "In one California study, poor control was 27.8% with language-discordant doctors vs 16.1% with Spanish-speaking ones. It was observational.",
+        "src": "fernandez2011"
+      },
+      {
+        "claim": "988 can help in languages other than English.",
+        "verdict": true,
+        "why": "Press 2 for Spanish, text Ayuda, or use interpreters in 240+ languages by voice call.",
+        "src": "lifeline988"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your language-access card",
+    "checklist": [
+      "Ask for a trained interpreter when you book, and again at check-in",
+      "Write your preferred language on every intake form",
+      "Keep kids out of the interpreter's chair when you can",
+      "Bring photos and names of the dishes you really cook",
+      "Ask \"What can I keep, and what goes beside it?\"",
+      "Get the plan in writing in your language, then say it back",
+      "Save MedlinePlus in your language for reading at home"
+    ],
+    "prompt": "Help me prepare for a doctor's visit about food and health in my own language.\nGround rules: whole foods only, no supplements, no calorie counting, respect the dishes my family cooks, and tell me when something needs a doctor.\nWrite me three short sentences, in English and in my language, to ask for a trained interpreter when I book and at check-in.\nHelp me list our usual dishes so I can show the clinician what we really eat, and the questions to ask: what can I keep, and what goes beside it.\nIf I am translating for a parent, give me a way to ask for a professional interpreter kindly.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If you can't understand your care plan, ask the clinic for a trained interpreter before you agree to anything, and never stop or change a medicine on your own. In crisis, call 988 (press 2 for Spanish); in an emergency, call 911 and say the language you need.",
+  "related": ["doctor-said-eat-better", "tortilla-stays", "grandmas-food-isnt-the-problem", "first-months-resettled"],
+  "refs": {
+    "census2022": {
+      "title": "Nearly 68 Million People Spoke a Language Other Than English at Home in 2019 (US Census Bureau, 2022)",
+      "url": "https://www.census.gov/library/stories/2022/12/languages-we-speak-in-united-states.html"
+    },
+    "fernandez2011": {
+      "title": "Language barriers, physician-patient language concordance, and glycemic control among insured Latinos with diabetes: the Diabetes Study of Northern California (DISTANCE)",
+      "url": "https://doi.org/10.1007/s11606-010-1507-6"
+    },
+    "hacker2012": {
+      "title": "Exploring the impact of language services on utilization and clinical outcomes for diabetics",
+      "url": "https://doi.org/10.1371/journal.pone.0038507"
+    },
+    "flores2012": {
+      "title": "Errors of medical interpretation and their potential clinical consequences: a comparison of professional versus ad hoc versus no interpreters",
+      "url": "https://doi.org/10.1016/j.annemergmed.2012.01.025"
+    },
+    "medline-lang": {
+      "title": "Health Information in Multiple Languages (MedlinePlus)",
+      "url": "https://medlineplus.gov/languages/languages.html"
+    },
+    "lifeline988": {
+      "title": "Is the 988 Lifeline available in other languages for non-English speakers? (988 Lifeline FAQ)",
+      "url": "https://988lifeline.org/faq/calling-the-988-lifeline/faq-is-the-988-lifeline-available-in-other-languages-for-non-english-speakers/"
+    },
+    "nutritiongov": {
+      "title": "Food Security and Access (Nutrition.gov, USDA)",
+      "url": "https://nutrition.gov/topics/food-security-and-access"
+    }
+  }
+}

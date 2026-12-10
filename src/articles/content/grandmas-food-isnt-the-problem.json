@@ -1,0 +1,303 @@
+{
+  "slug": "grandmas-food-isnt-the-problem",
+  "title": "Grandma's food isn't the problem",
+  "dek": "Told to give up rice, tortillas or family cooking? Keep your cuisine's grammar, change the overlay. Here's what to say.",
+  "skim": [
+    "Advice that drops your staples gets ignored; that's the advice failing, not you.",
+    "Keep your cuisine's grammar: staple, beans, vegetables, sauce. Change the overlay: fried, sugary, packet salt.",
+    "Ask your doctor 'what can I keep?', and give family a yes, not a no."
+  ],
+  "kind": "mind",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The drive home after an appointment that made your food sound like the problem",
+  "personas": ["P-I70", "P-I71", "P-I22", "P-I18", "P-I21", "P-I13", "P-H11"],
+  "intents": [
+    "my mom says my culture food is unhealthy",
+    "my abuela's cooking is unhealthy",
+    "how to eat healthy without giving up my culture",
+    "doctor said my food is bad",
+    "is my culture's food unhealthy",
+    "ethnic food unhealthy",
+    "do i have to give up my food",
+    "my mom won't stop feeding me",
+    "eat eat my child",
+    "nonna keeps feeding me",
+    "lola keeps feeding me",
+    "abuela me sirve mucho",
+    "family gets offended if i don't eat",
+    "doctor told me to stop eating rice",
+    "my doctor said stop eating tortillas",
+    "comida de mi abuela",
+    "mediterranean diet but i'm not european",
+    "chinese medicine hot cold foods",
+    "eat like my ancestors"
+  ],
+  "tags": ["heritage", "family", "doctor", "culture", "mind"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-sunday-pot",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The appointment that stung",
+      "steps": [
+        {
+          "text": "The doctor said 'cut the rice' or 'stop the tortillas'. You nodded. Then you went home and ate your grandmother's food anyway. Same, honestly.",
+          "cue": "🚗 the drive home",
+          "beats": [
+            "The doctor said 'cut the rice' or 'stop the tortillas'. You nodded.",
+            "Then you went home and ate your grandmother's food anyway.",
+            "Same, honestly."
+          ],
+          "mark": "ate your grandmother's food anyway"
+        },
+        {
+          "text": "You're not alone. Chinese immigrants with diabetes in one study called 'cut down on rice' nearly impossible, and often just set the advice aside.",
+          "cue": "🍚 'cut the rice'",
+          "fact": {
+            "claim": "Leung et al. 2014 (BMJ Open, qualitative, 29 Chinese immigrants aged 45+): participants considered advice to reduce rice infeasible and nearly impossible to implement, and often chose to neglect this diet-related information.",
+            "src": "leung2014"
+          },
+          "beats": [
+            "You're not alone.",
+            "Chinese immigrants with diabetes in one study called 'cut down on rice' nearly impossible,",
+            "and often just set the advice aside."
+          ],
+          "mark": "nearly impossible"
+        },
+        {
+          "text": "Their translated handouts suggested pizza and baked beans. Not exactly a Chinese home kitchen. Advice that doesn't fit your plate isn't advice you can use.",
+          "cue": "🍕 wrong handout",
+          "fact": {
+            "claim": "Leung et al. 2014: translated materials were directly translated with limited concern about cultural context; most suggested foods, such as pizza and baked beans, were not common to the Chinese diet.",
+            "src": "leung2014"
+          },
+          "beats": [
+            "Their translated handouts suggested pizza and baked beans.",
+            "Not exactly a Chinese home kitchen.",
+            "Advice that doesn't fit your plate isn't advice you can use."
+          ],
+          "mark": "doesn't fit your plate"
+        },
+        {
+          "text": "Even a dietitians' trade magazine says it: clients may not follow recommendations if they sense bias. Feeling judged is a real barrier, not you being difficult.",
+          "cue": "🫥 feeling judged",
+          "fact": {
+            "claim": "Today's Dietitian 2023: clients may not comply with recommendations if they perceive any bias, insecurity or prejudicial statements from dietitians.",
+            "src": "todays2023"
+          },
+          "beats": [
+            "Even a dietitians' trade magazine says it: clients may not follow recommendations if they sense bias.",
+            "Feeling judged is a real barrier, not you being difficult."
+          ],
+          "mark": "if they sense bias"
+        }
+      ]
+    },
+    {
+      "title": "Keep the grammar, change the overlay",
+      "steps": [
+        {
+          "text": "Every cuisine has a grammar: how a meal gets built. Staple, beans or dal, vegetables, a sauce that ties it together. That's the part grandma got right.",
+          "cue": "📖 the grammar",
+          "beats": [
+            "Every cuisine has a grammar: how a meal gets built.",
+            "Staple, beans or dal, vegetables, a sauce that ties it together.",
+            "That's the part grandma got right."
+          ],
+          "mark": "Every cuisine has a grammar"
+        },
+        {
+          "text": "Researchers agree. Latin American, Asian and African heritage diets differ in flavour but share an emphasis on healthy plant foods, consistent with high diet quality.",
+          "cue": "🌎 heritage diets",
+          "fact": {
+            "claim": "LeBlanc et al. 2024 (Adv Nutr perspective): traditional Latin American, Asian and African heritage diets differ in foods and flavours but share an emphasis on healthful plant foods, consistent with high diet quality; more research on outcomes is needed.",
+            "src": "leblanc2024"
+          },
+          "beats": [
+            "Researchers agree.",
+            "Latin American, Asian and African heritage diets differ in flavour",
+            "but share an emphasis on healthy plant foods, consistent with high diet quality."
+          ],
+          "mark": "share an emphasis on healthy plant foods"
+        },
+        {
+          "text": "The overlay is the newer layer: the deep fryer every night, sweet drinks, salt from packets and cubes. Change that, and keep the grammar.",
+          "cue": "🧂 the overlay",
+          "beats": [
+            "The overlay is the newer layer: the deep fryer every night, sweet drinks, salt from packets and cubes.",
+            "Change that, and keep the grammar."
+          ],
+          "mark": "Change that, and keep the grammar."
+        },
+        {
+          "text": "Second-generation? Often the overlay isn't grandma's at all. In a big US Latino study, fewer years in the US went with less of the burgers, fries and soda pattern.",
+          "cue": "🍟 the drive-thru",
+          "fact": {
+            "claim": "HCHS/SOL 2021 (J Nutr, about 14,100 adults): living fewer years in the US was associated with lower scores on the burgers, fries and soft drinks pattern among Cuban, Mexican and Puerto Rican participants.",
+            "src": "hchs2021"
+          },
+          "beats": [
+            "Second-generation? Often the overlay isn't grandma's at all.",
+            "In a big US Latino study, fewer years in the US went with less of the burgers, fries and soda pattern."
+          ],
+          "mark": "the overlay isn't grandma's at all"
+        },
+        {
+          "text": "The diabetes plate method works with your food: half non-starchy vegetables, a quarter protein, a quarter carbs. Sample plates include two corn tortillas, or rice.",
+          "cue": "🍽️ your plate",
+          "fact": {
+            "claim": "Today's Dietitian 2023: fill one-half the plate with nonstarchy vegetables, one-quarter with a lean protein, the other quarter with carbohydrate foods; sample plates include a Mexican American plate with two corn tortillas and a Chinese American plate with 1/2 cup rice.",
+            "src": "todays2023"
+          },
+          "beats": [
+            "The diabetes plate method works with your food:",
+            "half non-starchy vegetables, a quarter protein, a quarter carbs.",
+            "Sample plates include two corn tortillas, or rice."
+          ],
+          "mark": "works with your food"
+        }
+      ]
+    },
+    {
+      "title": "Scripts for the doctor and the family",
+      "steps": [
+        {
+          "text": "At the doctor, try: 'What can I keep? Show me where rice fits on my plate.' Bring a photo of a real weeknight dinner, not the one you think they want.",
+          "cue": "🗣️ 'what can I keep?'",
+          "beats": [
+            "At the doctor, try: 'What can I keep? Show me where rice fits on my plate.'",
+            "Bring a photo of a real weeknight dinner, not the one you think they want."
+          ],
+          "mark": "'What can I keep?"
+        },
+        {
+          "text": "Hot and cold foods, balance, yin and yang? Say so. In one study of Chinese American couples, advice landed better when it respected balance and food customs.",
+          "cue": "☯️ balance counts",
+          "fact": {
+            "claim": "Chesla et al. 2009 (Diabetes Care, 20 immigrant Chinese American couples): dietary advice conflicted with long-held food beliefs and family roles; recommendations are more likely to be accepted when they respect cultural ideas of balance and traditional food customs.",
+            "src": "chesla2009"
+          },
+          "beats": [
+            "Hot and cold foods, balance, yin and yang? Say so.",
+            "In one study of Chinese American couples, advice landed better when it respected balance and food customs."
+          ],
+          "mark": "respected balance and food customs"
+        },
+        {
+          "text": "Ask for help in your language, and for a dietitian who knows your cuisine. A review found bilingual, bicultural resources made changing diet less stressful.",
+          "cue": "🌐 your language",
+          "fact": {
+            "claim": "Li-Geng et al. 2020 (Health Equity, mixed-methods systematic review of 16 studies of East Asian Americans with type 2 diabetes): access to bilingual and bicultural resources reduced the stress of dietary change.",
+            "src": "ligeng2020"
+          },
+          "beats": [
+            "Ask for help in your language, and for a dietitian who knows your cuisine.",
+            "A review found bilingual, bicultural resources made changing diet less stressful."
+          ],
+          "mark": "bilingual, bicultural resources"
+        },
+        {
+          "text": "Abuela, nonna, bubbe or lola piling your plate? Give her a yes: 'More of your greens and beans, please, and a little less rice.' Love lands either way.",
+          "cue": "💛 'eat, eat'",
+          "beats": [
+            "Abuela, nonna, bubbe or lola piling your plate?",
+            "Give her a yes: 'More of your greens and beans, please, and a little less rice.'",
+            "Love lands either way."
+          ],
+          "mark": "Give her a yes"
+        },
+        {
+          "text": "Better still, cook with her. Write down the dish, then ask which step could take less oil or salt. She may already know.",
+          "cue": "📝 cook with her",
+          "beats": [
+            "Better still, cook with her.",
+            "Write down the dish, then ask which step could take less oil or salt.",
+            "She may already know."
+          ],
+          "mark": "cook with her"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Grammar check",
+    "items": [
+      {
+        "q": "What happened when Chinese immigrants were told to 'cut the rice'?",
+        "options": ["They cut it right away", "Many found it nearly impossible and set the advice aside", "They switched to pizza"],
+        "answer": 1,
+        "why": "Participants called the advice infeasible and often neglected it; their handouts even suggested pizza and baked beans.",
+        "src": "leung2014"
+      },
+      {
+        "q": "What do Latin American, Asian and African heritage diets share?",
+        "options": ["Lots of fried food", "An emphasis on healthy plant foods", "Nothing at all"],
+        "answer": 1,
+        "why": "A 2024 perspective found they share an emphasis on healthful plant foods, consistent with high diet quality.",
+        "src": "leblanc2024"
+      },
+      {
+        "q": "Does the plate method make you drop tortillas or rice?",
+        "options": ["Yes, always", "No: a quarter of the plate is carbs, and sample plates include them", "Only on weekends"],
+        "answer": 1,
+        "why": "Half vegetables, a quarter protein, a quarter carbs; sample plates include two corn tortillas or rice.",
+        "src": "todays2023"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your heritage-first card",
+    "checklist": [
+      "Name your cuisine's grammar: staple, beans, vegetables, sauce",
+      "Pick one overlay to change this week: frying, sweet drinks, or packet salt",
+      "Ask your doctor 'What can I keep?' and bring a photo of a real dinner",
+      "Ask for an interpreter or a dietitian who knows your cuisine",
+      "Fill half the plate with vegetables from your own kitchen",
+      "Give family a yes: more greens and beans, a little less starch",
+      "Cook one family dish with the person who taught it, and write it down"
+    ],
+    "shop": [
+      "Dried beans or dal",
+      "Corn tortillas",
+      "Rice",
+      "Leafy greens",
+      "Cabbage",
+      "Tomatoes and onions",
+      "Fresh herbs",
+      "Plain yogurt",
+      "Eggs"
+    ],
+    "prompt": "Be my warm older sister who reads the science and respects where I come from. My doctor's advice seemed to say my family's food is the problem.\nGround rules: whole foods only, no supplements, no calorie counting, never tell me to drop my culture's staples, keep my family's dishes, and tell me when something needs a doctor.\nHelp me name the 'grammar' of my cuisine (the staple, the beans, the vegetables, the sauce), find the one 'overlay' worth changing first (frying, sweet drinks, packet salt), and write two short scripts: one for my doctor ('what can I keep?') and one for the relative who keeps filling my plate.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If your doctor's advice doesn't fit your food, ask for a registered dietitian who knows your cuisine, and for an interpreter if you need one. Diabetes, blood pressure or kidney disease: the care team sets the numbers, and never stop or change a medicine on your own.",
+  "related": ["two-kitchens-one-table", "ask-in-your-language", "rice-stays-bowl-changes", "grandma-was-right"],
+  "refs": {
+    "leung2014": {
+      "title": "Health literacy issues in the care of Chinese American immigrants with diabetes: a qualitative study (BMJ Open 2014)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4244415/"
+    },
+    "todays2023": {
+      "title": "The Diabetes Plate Method for Cultural Diets (Today's Dietitian, 2023)",
+      "url": "https://www.todaysdietitian.com/the-diabetes-plate-method-for-cultural-diets/"
+    },
+    "leblanc2024": {
+      "title": "Perspective: Beyond the Mediterranean Diet: Exploring Latin American, Asian, and African Heritage Diets as Cultural Models of Healthy Eating (Adv Nutr 2024)",
+      "url": "https://doi.org/10.1016/j.advnut.2024.100221"
+    },
+    "hchs2021": {
+      "title": "Dietary Patterns and Years Living in the United States by Hispanic/Latino Heritage in the HCHS/SOL (J Nutr 2021)",
+      "url": "https://doi.org/10.1093/jn/nxab165"
+    },
+    "chesla2009": {
+      "title": "Cultural and family challenges to managing type 2 diabetes in immigrant Chinese Americans (Diabetes Care 2009)",
+      "url": "https://doi.org/10.2337/dc09-0278"
+    },
+    "ligeng2020": {
+      "title": "Cultural Influences on Dietary Self-Management of Type 2 Diabetes in East Asian Americans: A Mixed-Methods Systematic Review (Health Equity 2020)",
+      "url": "https://doi.org/10.1089/heq.2019.0087"
+    }
+  }
+}

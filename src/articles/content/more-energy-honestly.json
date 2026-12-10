@@ -1,0 +1,344 @@
+{
+  "slug": "more-energy-honestly",
+  "title": "More energy, the boring truth",
+  "dek": "No energy food, no magic drink. Sleep, caffeine timing, real meals, an iron check, in that order, and when it's a GP.",
+  "skim": [
+    "Fix sleep first, then move your last chai to early afternoon.",
+    "Eat real meals; pair dal, chana or palak with lemon or tomato.",
+    "Tired for weeks for no clear reason: book a GP visit and ask about iron."
+  ],
+  "hand": {
+    "word": "ताक़त",
+    "latin": "taaqat",
+    "gloss": "strength"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any slump, especially the dark months of November and February",
+  "personas": ["P-V3", "P-V40", "P-V2"],
+  "intents": [
+    "i want more energy",
+    "how to have more energy",
+    "i have no energy",
+    "low energy all day",
+    "always tired",
+    "tired all the time",
+    "why am i always tired",
+    "foods for energy",
+    "what to eat for energy",
+    "energy crash after lunch",
+    "brain fog",
+    "running on empty",
+    "tired after eating",
+    "is it low iron",
+    "thakan rehti hai",
+    "energy nahi hai",
+    "siempre cansada",
+    "laging pagod",
+    "vitamins for energy"
+  ],
+  "tags": ["science", "energy", "tiredness", "iron", "caffeine", "sleep"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-chai",
+  "minutes": 4,
+  "sections": [
+    {
+      "title": "The list, in order",
+      "steps": [
+        {
+          "text": "It's 3 pm, the screen is swimming, and you're eyeing a third coffee. You want an energy food. Here's the boring, honest order instead.",
+          "cue": "☕ 3 pm slump",
+          "beats": [
+            "It's 3 pm, the screen is swimming, and you're eyeing a third coffee.",
+            "You want an energy food.",
+            "Here's the boring, honest order instead."
+          ],
+          "mark": "the boring, honest order"
+        },
+        {
+          "text": "First, sleep. The NHS self-help list for tiredness starts there: the same bedtime and wake time, and screens off for the hour before bed.",
+          "cue": "🌙 sleep first",
+          "fact": {
+            "claim": "NHS, Tiredness and fatigue: self-help includes going to bed and waking at the same times, and avoiding smartphones and screens in the hour before sleep.",
+            "src": "nhsTired"
+          },
+          "beats": [
+            "First, sleep.",
+            "The NHS self-help list for tiredness starts there:",
+            "the same bedtime and wake time, and screens off for the hour before bed."
+          ],
+          "mark": "First, sleep."
+        },
+        {
+          "text": "Second, caffeine timing. In a small study, caffeine six hours before bed still cut sleep by more than an hour. Last cup by early afternoon.",
+          "cue": "⏰ caffeine clock",
+          "fact": {
+            "claim": "Drake et al. 2013: 12 healthy adults took 400 mg caffeine 0, 3 or 6 hours before bedtime; even at 6 hours, caffeine reduced objectively measured sleep by more than 1 hour.",
+            "src": "drake2013"
+          },
+          "beats": [
+            "Second, caffeine timing.",
+            "In a small study, caffeine six hours before bed still cut sleep by more than an hour.",
+            "Last cup by early afternoon."
+          ],
+          "mark": "Last cup by early afternoon."
+        },
+        {
+          "text": "Third, real meals: half vegetables and fruit, a quarter whole grains, a quarter protein. Lunch shouldn't be biscuits and a prayer.",
+          "cue": "🍽️ real meals",
+          "fact": {
+            "claim": "Harvard's Healthy Eating Plate: vegetables and fruits half the plate, whole grains a quarter, protein a quarter.",
+            "src": "harvardPlate"
+          },
+          "beats": [
+            "Third, real meals:",
+            "half vegetables and fruit, a quarter whole grains, a quarter protein.",
+            "Lunch shouldn't be biscuits and a prayer."
+          ],
+          "mark": "real meals"
+        },
+        {
+          "text": "Fourth, move a little and go easy on alcohol. Regular exercise and not drinking too much are both on the NHS list for tiredness.",
+          "cue": "🚶 move a bit",
+          "fact": {
+            "claim": "NHS, Tiredness and fatigue: self-help includes eating a healthy diet, exercising regularly and not drinking too much alcohol.",
+            "src": "nhsTired"
+          },
+          "beats": [
+            "Fourth, move a little and go easy on alcohol.",
+            "Regular exercise and not drinking too much are both on the NHS list for tiredness."
+          ],
+          "mark": "move a little"
+        }
+      ]
+    },
+    {
+      "title": "When it's iron, or something else",
+      "steps": [
+        {
+          "text": "Low iron is common and fixable. Signs: tiredness, breathlessness, a pounding heartbeat, paler skin. Heavy periods and pregnancy are very common causes.",
+          "cue": "🩸 low iron",
+          "fact": {
+            "claim": "NHS, Iron deficiency anaemia: symptoms include tiredness and lack of energy, shortness of breath, heart palpitations and paler skin; heavy periods and pregnancy are very common causes.",
+            "src": "nhsIda"
+          },
+          "beats": [
+            "Low iron is common and fixable.",
+            "Signs: tiredness, breathlessness, a pounding heartbeat, paler skin.",
+            "Heavy periods and pregnancy are very common causes."
+          ],
+          "mark": "common and fixable"
+        },
+        {
+          "text": "Food helps. In a 12-week trial in iron-deficient women, a high-iron diet eased fatigue about as much as tablets did, though iron stores rose less.",
+          "cue": "🫘 food helps",
+          "fact": {
+            "claim": "Patterson et al. 2001: randomised trial in 44 iron-deficient women (12 weeks): both the high-iron diet and the supplement groups improved similarly in vitality, mental health and fatigue; serum ferritin rose less in the diet group.",
+            "src": "pattersonFatigue"
+          },
+          "beats": [
+            "Food helps.",
+            "In a 12-week trial in iron-deficient women, a high-iron diet eased fatigue about as much as tablets did,",
+            "though iron stores rose less."
+          ],
+          "mark": "Food helps."
+        },
+        {
+          "text": "Pair plant iron with vitamin C: dal with lemon, chana with tomato, palak with amla. Have chai between meals, not with them.",
+          "cue": "🍋 pair it",
+          "fact": {
+            "claim": "Linus Pauling Institute: vitamin C strongly enhances absorption of nonheme (plant) iron; polyphenols in coffee, black tea and herbal tea can markedly inhibit it.",
+            "src": "lpiIron"
+          },
+          "beats": [
+            "Pair plant iron with vitamin C:",
+            "dal with lemon, chana with tomato, palak with amla.",
+            "Have chai between meals, not with them."
+          ],
+          "mark": "Pair plant iron with vitamin C"
+        },
+        {
+          "text": "Guessing isn't testing. A blood test tells you if it's iron. Take iron tablets only if a clinician advises them.",
+          "cue": "🧪 test, don't guess",
+          "beats": [
+            "Guessing isn't testing.",
+            "A blood test tells you if it's iron.",
+            "Take iron tablets only if a clinician advises them."
+          ],
+          "mark": "A blood test tells you"
+        },
+        {
+          "text": "See a GP if you've been tired for a few weeks without knowing why, if it affects daily life, or with weight loss or mood changes. A regular visit, not an emergency.",
+          "cue": "🩺 GP, not urgent",
+          "fact": {
+            "claim": "NHS: see a GP (non-urgent advice) if you've been feeling tired for a few weeks and you're not sure why, your tiredness affects daily life, or you have other symptoms such as weight loss or mood changes.",
+            "src": "nhsTired"
+          },
+          "beats": [
+            "See a GP if you've been tired for a few weeks without knowing why,",
+            "if it affects daily life, or with weight loss or mood changes.",
+            "A regular visit, not an emergency."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "The caffeine finding is one small trial: 12 adults, pills at set times, sleep measured at home. Strong enough for \"late caffeine hurts sleep\", too small for an exact cut-off.",
+          "cue": "🔬 small trial",
+          "fact": {
+            "claim": "Drake et al. 2013: 12 healthy adults, 400 mg caffeine or placebo at 0, 3 or 6 hours before habitual bedtime, sleep measured at home by diary and a portable sleep monitor.",
+            "src": "drake2013"
+          },
+          "beats": [
+            "The caffeine finding is one small trial: 12 adults, pills at set times, sleep measured at home.",
+            "Strong enough for \"late caffeine hurts sleep\", too small for an exact cut-off."
+          ],
+          "mark": "too small for an exact cut-off"
+        },
+        {
+          "text": "The iron finding is a randomised trial: like a coin toss before a match, chance picked diet or tablets. But it was small, and only in women.",
+          "cue": "🪙 the toss",
+          "fact": {
+            "claim": "Patterson et al. 2001: 44 iron-deficient women aged 18 to 50 were randomly assigned to iron supplements or a high-iron diet.",
+            "src": "pattersonFatigue"
+          },
+          "beats": [
+            "The iron finding is a randomised trial:",
+            "like a coin toss before a match, chance picked diet or tablets.",
+            "But it was small, and only in women."
+          ],
+          "mark": "small, and only in women"
+        },
+        {
+          "text": "The NHS lists are guidance, not a test of you. They tell you what's common. Only a GP visit can tell you what's causing yours.",
+          "cue": "📋 common vs yours",
+          "beats": [
+            "The NHS lists are guidance, not a test of you.",
+            "They tell you what's common.",
+            "Only a GP visit can tell you what's causing yours."
+          ],
+          "mark": "what's common"
+        },
+        {
+          "text": "So when a drink or a bar promises energy, ask three things: compared with what, in whom, and measured how?",
+          "cue": "❓ three questions",
+          "beats": [
+            "So when a drink or a bar promises energy, ask three things:",
+            "compared with what, in whom, and measured how?"
+          ],
+          "mark": "compared with what, in whom"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Energy fact or energy hype?",
+    "items": [
+      {
+        "claim": "A coffee at 4 pm can't touch your sleep at 10.",
+        "verdict": false,
+        "why": "In a small trial, caffeine six hours before bed still cut sleep by more than an hour.",
+        "src": "drake2013"
+      },
+      {
+        "claim": "Food can help with low iron.",
+        "verdict": true,
+        "why": "A high-iron diet eased fatigue about as much as tablets in iron-deficient women, though stores rose less.",
+        "src": "pattersonFatigue"
+      },
+      {
+        "claim": "Chai with your dal helps you absorb its iron.",
+        "verdict": false,
+        "why": "Tea polyphenols can markedly inhibit plant-iron absorption; vitamin C helps it.",
+        "src": "lpiIron"
+      },
+      {
+        "claim": "Weeks of unexplained tiredness means a trip to the emergency room.",
+        "verdict": false,
+        "why": "The NHS calls it a reason for a regular, non-urgent GP visit.",
+        "src": "nhsTired"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your boring-energy card",
+    "checklist": [
+      "Keep the same bedtime and wake time, and screens off the hour before bed",
+      "Last chai or coffee by early afternoon",
+      "Lunch with a plant, a whole grain and a protein, not biscuits",
+      "Pair dal, chana or palak with lemon, tomato or amla",
+      "Have chai between meals, not with them",
+      "A short walk most days; go easy on alcohol",
+      "Tired for a few weeks with no clear reason: book a GP visit and ask about iron"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Canned chana",
+      "Frozen palak",
+      "Lemons",
+      "Tomatoes",
+      "Amla",
+      "Eggs",
+      "Brown rice",
+      "Bananas"
+    ],
+    "calendar": [
+      {
+        "title": "Last caffeine of the day",
+        "time": "14:00",
+        "minutes": 5,
+        "repeat": "weekdays",
+        "count": 10,
+        "note": "Caffeine six hours before bed still cut sleep in a small study."
+      },
+      {
+        "title": "Screens off",
+        "time": "22:00",
+        "minutes": 60,
+        "repeat": "daily",
+        "count": 14,
+        "note": "An hour of no screens before bed is on the NHS tiredness list."
+      }
+    ],
+    "prompt": "Be my honest older sister who reads the research. I'm tired a lot and I want more energy.\nGround rules: whole foods only, no supplements, no energy drinks, no calorie counting, Indian home kitchen friendly, and tell me clearly when this needs a doctor instead of a food change.\nWork through it in order: my sleep, my caffeine timing, whether my meals have a plant, a whole grain and a protein, movement and alcohol, and whether low iron is worth asking my doctor about.\nIf I've been tired for weeks without a reason, or have weight loss, mood changes or choking in my sleep, tell me to see a GP first.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Tired for a few weeks without knowing why, or with breathlessness, a pounding heart, heavy periods, weight loss or mood changes: book a GP visit and ask about a blood test. Take iron tablets only if a clinician advises it. In crisis, call or text 988 (US) or Tele-MANAS 14416 (India).",
+  "related": [
+    "chai-and-coffee-math",
+    "iron-food-or-tablet",
+    "after-a-bad-night",
+    "feel-better-food-first"
+  ],
+  "refs": {
+    "nhsTired": {
+      "title": "Tiredness and fatigue (NHS)",
+      "url": "https://www.nhs.uk/conditions/tiredness-and-fatigue/"
+    },
+    "drake2013": {
+      "title": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/"
+    },
+    "harvardPlate": {
+      "title": "Healthy Eating Plate (Harvard T.H. Chan School of Public Health)",
+      "url": "https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/"
+    },
+    "nhsIda": {
+      "title": "Iron deficiency anaemia (NHS)",
+      "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+    },
+    "pattersonFatigue": {
+      "title": "Dietary and supplement treatment of iron deficiency results in improvements in general health and fatigue in Australian women of childbearing age",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11506061/"
+    },
+    "lpiIron": {
+      "title": "Iron (Linus Pauling Institute Micronutrient Information Center)",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/iron"
+    }
+  }
+}

@@ -351,3 +351,129 @@ lives (age 20: ~28 more years, MoSPI table).
 | AI | food-industry-timeline | Mills, tins, packets: food's factory years | science any | none | scene-shop | P-F2 P-G16 P-U03 |
 | AI | life-expectancy-over-time | Did our grandparents really live longer? | science any | none | scene-coach | P-F2 P-H11 P-F5 P-L12 |
 | AI | who-lives-longest | Where do people really live longest? | science any | none | scene-pairing | P-G16 P-F2 P-Z3 P-H12 |
+
+## Round 6 catalog (something for everyone, 2026-11-15): 115 articles
+From `research/19-everyone/` (king brief `KING-BRIEF.md`; queens: v vague first wishes, b bodies and ability,
+i identity culture and faith, r circumstances and resources, t ages genders and relationships). Each queen README has
+a "Persona enumeration" (coverage of every persona, served / thin / missing), "Proposed new articles" (promise +
+verified sources), "Search lexicon" and "Safety notes", plus `raw/` notes. Personas P-V*, P-B*, P-I*, P-R*, P-T*.
+Written in the big-read format from the start, with the same rules as rounds 2–4. Writers pick the art key from
+`src/articles/art.js` and set motif "none" unless one fits.
+
+| Writer | Slug | Title | Kind / months | Motif | Art | Personas |
+|---|---|---|---|---|---|---|
+| BA | healthier-for-your-life | Healthier, for your actual life | start any | none | pick | P-V1 P-V4 P-V33 P-V34 P-V37 |
+| BA | eat-better-start-here | Eat better? These five matter | start any | none | pick | P-V1 P-V4 P-V5 P-V31 P-V37 |
+| BA | first-week-eating-better | Your first week, one swap | start any (push Jan, Sep) | none | pick | P-V4 P-V18 P-V5 |
+| BA | feel-better-food-first | Feeling off? What food can do | start any | none | pick | P-V2 P-V22 P-V38 P-V33 |
+| BA | more-energy-honestly | More energy, the boring truth | science any (push Feb, Nov) | none | pick | P-V3 P-V40 |
+| BB | doctor-said-eat-better | Doctor said "eat better"? Ask this | start any | none | pick | P-V6 P-V7 |
+| BB | no-best-diet | There's no best diet. Good. | science any (push Jan) | none | pick | P-V9 P-V13 |
+| BB | is-this-food-bad | Is this food bad? Ask better | science any | none | pick | P-V10 |
+| BB | scary-food-headline | Scary food headline? Read this first | science any | none | pick | P-V11 |
+| BB | seen-it-on-social | Saw it on TikTok? Check first | mind any | none | pick | P-V12 P-V13 |
+| BC | less-junk-no-war | Less junk, no war | rescue any | none | pick | P-V8 P-V31 |
+| BC | plate-in-any-kitchen | One plate, any kitchen | cook any | none | pick | P-V14 P-V29 P-V35 |
+| BC | easy-default-meals | Breakfast, lunch, dinner: on repeat | cook any | none | pick | P-V15 P-V26 |
+| BC | vegetables-for-skeptics | Vegetables, for the unconvinced | cook any (push Jun–Sep) | none | pick | P-V16 |
+| BC | change-the-house-gently | Changing how the house eats | home any | none | pick | P-V17 |
+| BD | cook-from-your-chair | Cooking from your chair | cook any | none | pick | P-B1 P-B2 |
+| BD | one-hand-kitchen | One hand, full dinner | cook any | none | pick | P-B3 P-B4 P-B19 P-B21 P-B22 |
+| BD | cook-by-feel-and-sound | Cook by feel and sound | cook any | none | pick | P-B5 P-B6 |
+| BD | same-food-every-day | Same food daily? That's allowed | mind any | none | pick | P-B8 P-B10 |
+| BD | is-it-arfid | Picky, or is it ARFID? | mind (sensitive) any | none | pick | P-B9 P-B10 P-B8 |
+| BD | easy-read-plate | Easy food, your way | start any | none | pick | P-B12 P-B13 |
+| BE | pacing-plate | Eating on an empty battery | home any | none | pick | P-B14 P-B15 P-B16 P-B18 |
+| BE | pots-salt-and-water | POTS: when salt advice flips | science any | none | pick | P-B17 |
+| BE | the-diet-that-fixes-everything | The diet that fixes everything? | science any | none | pick | P-B20 P-B14 P-B16 P-B18 P-B19 P-B30 |
+| BE | parkinsons-plate-and-pills | Parkinson's: plate and pills | life any | none | pick | P-B21 |
+| BE | when-swallowing-is-hard | When swallowing gets hard | life any | none | pick | P-B23 P-B22 P-B24 |
+| BE | dementia-at-the-table | Dinner with someone who forgets | life any | none | pick | P-B24 P-B25 |
+| BF | kidneys-and-the-desi-plate | Kidneys, namak and your dal | goal any | none | pick | P-B26 P-B27 |
+| BF | chemo-week-kitchen | Chemo week, still fed | rescue any | none | pick | P-B28 |
+| BF | low-immunity-kitchen | Low immunity, safer plate | home any | none | pick | P-B29 P-B32 |
+| BF | after-treatment-plate | After cancer, eating forward | life any | none | pick | P-B30 |
+| BF | new-stoma-plate | New stoma, first meals | life any | none | pick | P-B31 |
+| BF | eat-well-skip-weight-talk | Eat well, skip the weight talk | goal any | none | pick | P-B35 P-B36 |
+| BG | when-you-cant-eat-much | Small appetite, real meals | life any | none | pick | P-B37 P-B38 |
+| BG | lithium-and-your-plate | On lithium? Mind salt and water | life any | none | pick | P-B40 |
+| BG | steady-plate-on-meds | Meds, mood and a steady plate | mind any | none | pick | P-B41 P-B42 P-B39 |
+| BH | soul-food-roots | Soul food is heritage food | home any | none | pick | P-I1 P-I3 P-I4 P-I11 |
+| BH | pressure-not-a-race-gene | Blood pressure isn't a race gene | science any | none | pick | P-I2 P-I4 |
+| BH | caribbean-pot | Rice and peas, done right | home any | none | pick | P-I5 P-I6 P-I20 P-I10 |
+| BH | jollof-and-greens | Jollof night, West African plate | home any | none | pick | P-I7 P-I9 |
+| BH | tortilla-stays | Keep the tortillas, build the plate | goal any | none | pick | P-I13 P-I15 P-I19 |
+| BH | rice-beans-plantain | Rice, beans, plantain: a plate | home any | none | pick | P-I14 P-I16 P-I20 P-I18 |
+| BH | ask-in-your-language | Ask for care in your language | start any | none | pick | P-I17 P-I72 P-I73 P-I49 |
+| BI | rice-stays-bowl-changes | Rice stays. The bowl changes. | goal any | none | pick | P-I21 P-I26 P-I28 P-I29 P-I30 P-I31 P-I32 P-I53 |
+| BI | broth-pickle-salt | Broth, pickles, kimchi: the salt | home any | none | pick | P-I23 P-I29 P-I30 P-I48 P-I49 |
+| BI | pinggang-pinoy-party | Pinggang Pinoy at the party | home any | none | pick | P-I28 |
+| BI | the-mezze-table | The Middle Eastern table, honestly | home any | none | pick | P-I33 P-I34 P-I35 P-I36 P-I37 |
+| BI | three-sisters-table | Corn, beans, squash, and you | home any | none | pick | P-I39 P-I40 P-I41 P-I42 P-I43 |
+| BI | kalo-fish-and-the-feast | Kalo, fish, and the feast | home any | none | pick | P-I44 P-I45 |
+| BI | soup-beans-and-cornbread | Soup beans and cornbread count | home any | none | pick | P-I46 P-I47 P-I4 |
+| BJ | two-kitchens-one-table | Two cuisines, one dinner table | home any | none | pick | P-I50 P-I74 |
+| BJ | dal-bhat-new-home | Dal bhat in a new country | start any | none | pick | P-I53 P-I55 |
+| BJ | grow-what-grandma-grew | Grow what your grandmother grew | season 4,5,6,7,8,9 | none | pick | P-I32 P-I40 P-I46 P-I47 |
+| BJ | grandmas-food-isnt-the-problem | Grandma's food isn't the problem | mind any | none | pick | P-I70 P-I71 P-I22 P-I18 |
+| BJ | lactose-not-a-verdict | Lactose: a cup, not a verdict | science any | none | pick | P-I12 P-I7 P-I21 |
+| BJ | lent-and-the-long-fast | Lent, from Fridays to fifty days | festival 2,3,4,11,12 | none | pick | P-I56 P-I57 P-I8 P-I38 P-I54 |
+| BJ | fasting-with-medicines | Fasting for faith, on medicines | festival any | none | pick | P-I59 P-I64 P-I65 P-I8 |
+| BK | kosher-kitchen-good-plates | Kosher kitchen, good plates | home any | none | pick | P-I58 |
+| BK | passover-week-plate | Passover week, still plenty | festival 3,4 | none | pick | P-I60 |
+| BK | langar-plate | Langar plate, a full meal | home any | none | pick | P-I61 |
+| BK | faith-vegetarian | Vegetarian by faith, done well | home any | none | pick | P-I62 P-I63 P-I27 P-I10 P-I11 P-I69 P-I64 |
+| BL | food-help-and-your-papers | Food help and your papers | start any | none | pick | P-R14 P-R16 P-R15 |
+| BL | first-pantry-box | Your first pantry box | home any | none | pick | P-R10 P-R21 P-R39 |
+| BL | snap-what-it-buys | SNAP: what it actually buys | home any | none | pick | P-R11 P-R12 P-R6 |
+| BL | wic-to-dinner | WIC foods, real family dinners | home any | none | pick | P-R13 P-R23 |
+| BL | no-kitchen-no-problem | A motel room, still dinner | rescue any | none | pick | P-R4 P-R5 P-R6 |
+| BL | shelter-days-fed | Eating well from a shelter | life any | none | pick | P-R1 P-R2 P-R7 |
+| BM | when-the-car-is-home | When the car is home | rescue any | none | pick | P-R3 P-R34 |
+| BM | forty-minutes-to-groceries | Forty minutes to the groceries | home any | none | pick | P-R8 |
+| BM | dollar-store-dinner | Dinner from the dollar store | rescue any | none | pick | P-R9 P-R10 |
+| BM | first-months-resettled | First months in a new country | start any | none | pick | P-R15 P-R16 |
+| BM | eating-on-the-inside | Eating well on the inside | life any | none | pick | P-R18 P-R19 |
+| BM | first-month-out | Your first month out | start any | none | pick | P-R20 P-R21 |
+| BN | chow-hall-to-field | Chow hall, field, then home | train any | none | pick | P-R22 |
+| BN | pcs-move-pantry | New base, empty pantry | home any | none | pick | P-R23 |
+| BN | veterans-food-help | Veterans: food help you earned | life any | none | pick | P-R24 P-R7 |
+| BN | lunch-at-100-degrees | Lunch when it's 100 outside | work 5,6,7,8,9 | none | pick | P-R25 P-R26 P-R28 |
+| BN | outdoor-shift-in-the-cold | Outdoor shifts, freezing cold | work 11,12,1,2,3 | none | pick | P-R27 P-R43 |
+| BN | flood-week-food | Water got in. What's safe? | rescue 6,7,8,9,10,11 | none | pick | P-R44 P-R45 |
+| BO | storm-shelf | Three days, no power, fed | season 5,6,10,11 | none | pick | P-R46 P-R44 P-R8 |
+| BO | twelve-hour-shift | Fed through a twelve | work any | none | pick | P-R32 P-R34 P-R33 |
+| BO | the-cab-kitchen | The truck cab kitchen | work any | none | pick | P-R30 |
+| BO | fed-between-pings | Fed between the pings | work any | none | pick | P-R31 P-R34 P-R37 |
+| BO | after-the-dinner-rush | Fed after the dinner rush | work any | none | pick | P-R28 P-R29 |
+| BO | twenty-minute-lunch | Lunch in twenty minutes flat | work any | none | pick | P-R35 P-R36 |
+| BP | two-jobs-one-bag | Two jobs, one lunch bag | work any | none | pick | P-R37 |
+| BP | athlete-fridge-empty | Athlete, fridge empty | train 1,2,3,4,5,8,9,10,11,12 | none | pick | P-R38 P-R39 |
+| BP | laptop-and-passport | Laptop, passport, real meals | vacation any | none | pick | P-R41 |
+| BP | hate-cooking-assemble-instead | Hate cooking? Assemble instead | cook any | none | pick | P-R48 P-R47 |
+| BP | someone-else-cooks | Someone else cooks? Steer it | cook any | none | pick | P-R49 P-R50 P-R22 |
+| BQ | hungry-tween | Your tween is always hungry. Good. | life 8, 9, 1 | none | pick | P-T1 P-T2 |
+| BQ | kid-weight-worry | Worried about your kid's weight? | life any | none | pick | P-T3 P-T4 |
+| BQ | teen-wants-to-diet | When your teen wants to diet | life 1, 5, 9 | none | pick | P-T5 P-T10 |
+| BQ | before-you-diet-at-15 | Thinking of dieting? Read this first | life 1, 5, 9 | none | pick | P-T6 P-T13 |
+| BQ | teen-goes-vegetarian | Your teen went vegetarian. Nice. | home any | none | pick | P-T10 P-T7 |
+| BQ | pregnant-and-young | Pregnant and still in school | life any | none | pick | P-T12 |
+| BQ | eat-for-your-decade | What your age changes at dinner | science any | none | pick | P-T14 P-T16 P-T17 P-T18 P-T19 P-T20 |
+| BR | twenties-plate | Your twenties, fed on autopilot | start 1, 6, 9 | none | pick | P-T14 P-T15 P-T16 |
+| BR | sandwich-years-dinner | Kids, parents, job, and dinner | home any | none | pick | P-T17 P-T51 |
+| BR | fifties-tune-up | Fifty-something: what's worth changing | start 1, 9 | none | pick | P-T18 P-T25 |
+| BR | small-appetite-80 | Eighty, and not very hungry | life any | none | pick | P-T20 P-T36 |
+| BR | when-ninety-barely-eats | When Nani barely eats now | life any | none | pick | P-T21 P-T52 |
+| BR | food-tastes-flat | Food tastes flat lately? | cook any | none | pick | P-T22 P-T20 |
+| BR | perimenopause-plainly | Perimenopause, without the hype | life any | none | pick | P-T27 |
+| BS | on-hrt-plate | On hormones? Food that fits | life any | none | pick | P-T29 P-T30 P-T31 P-T37 |
+| BS | trans-teen-table | Feeding a trans or queer teen | home 6, any | none | pick | P-T32 P-T13 |
+| BS | gym-and-the-grid | Gym, apps, and eating enough | mind 5, 6, 7 | none | pick | P-T33 |
+| BS | food-help-no-judgment | Food help that won't judge you | home any | none | pick | P-T35 P-T34 P-T36 |
+| BS | he-wont-eat-sabzi | Your partner won't eat vegetables | home any | none | pick | P-T24 P-T39 |
+| BS | cooking-for-two-again | Cooking for two, again | home 8, 9 | none | pick | P-T42 P-T39 |
+| BS | new-dad-plate | New dad, also running on empty | rescue any | none | pick | P-T40 |
+| BT | grandparent-again | Raising grandkids, feeding them too | home 8, 9, any | none | pick | P-T45 |
+| BT | two-houses-one-plate | Two houses, one kid's plate | home any | none | pick | P-T46 P-T47 |
+| BT | roommate-fridge | Roommates, one fridge, no fights | home 8, 9, 1 | none | pick | P-T49 |
+| BT | back-in-my-room | Living at home again, eating well | home 5, 6, 9 | none | pick | P-T50 P-T51 P-T15 |

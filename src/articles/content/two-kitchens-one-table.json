@@ -1,0 +1,269 @@
+{
+  "slug": "two-kitchens-one-table",
+  "title": "Two cuisines, one dinner table",
+  "dek": "Two family kitchens, one weeknight. Rotate nights, build a third cuisine from what both share, and let the kids belong to both.",
+  "skim": [
+    "Food tension in mixed households is normal; how you handle it builds the family's identity.",
+    "Rotate nights, then build a 'third cuisine' on the beans and vegetables both kitchens share.",
+    "Let kids cook both, and check both families' health history."
+  ],
+  "kind": "home",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any weeknight when 'what's for dinner' means 'whose dinner'",
+  "personas": ["P-I50", "P-I74", "P-H9"],
+  "intents": [
+    "i'm half korean half mexican what do we cook",
+    "mixed race family food",
+    "two cultures one kitchen",
+    "my partner's food vs mine",
+    "interracial couple cooking",
+    "whose food do we cook",
+    "fusion family dinner",
+    "kids eat both cultures food",
+    "cooking my husband's food",
+    "learning my wife's family recipes",
+    "biracial kid food identity",
+    "two cuisines one table",
+    "blended culture meals",
+    "we fight about what to cook",
+    "half black half asian food",
+    "raising kids with two food cultures",
+    "kids made fun of my lunch"
+  ],
+  "tags": ["heritage", "family", "mixed-heritage", "weeknight", "kids"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-sunday-pot",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Whose food tonight?",
+      "steps": [
+        {
+          "text": "You grew up on rajma chawal. Your partner grew up on kimchi jjigae, or arroz con pollo, or Sunday roast. The kids want pasta. Whose dinner is it?",
+          "cue": "🍲 whose dinner",
+          "beats": [
+            "You grew up on rajma chawal.",
+            "Your partner grew up on kimchi jjigae, or arroz con pollo, or Sunday roast.",
+            "The kids want pasta. Whose dinner is it?"
+          ],
+          "mark": "Whose dinner is it?"
+        },
+        {
+          "text": "If it gets tense, you're normal. A study of Polish-Irish couples found food quietly carries a household's tensions. Some get resolved; some just keep simmering.",
+          "cue": "🫕 it simmers",
+          "fact": {
+            "claim": "Rogan, Piacentini & Hopkinson 2018 (Eur J Marketing, qualitative, Polish-Irish intercultural couples): food consumption represents implicit tensions in the household's relational culture; such tensions are sometimes resolved, but sometimes not, leading to enduring tensions.",
+            "src": "rogan2018"
+          },
+          "beats": [
+            "If it gets tense, you're normal.",
+            "A study of Polish-Irish couples found food quietly carries a household's tensions.",
+            "Some get resolved; some just keep simmering."
+          ],
+          "mark": "If it gets tense, you're normal."
+        },
+        {
+          "text": "The same study's big point: how a couple handles those tensions helps build their shared family identity. Dinner is where your family's culture gets made.",
+          "cue": "🏠 a new family",
+          "fact": {
+            "claim": "Rogan et al. 2018: the ways tensions are addressed are fundamental to the formation of a relational family identity; couples weave in elements of each other's cultures.",
+            "src": "rogan2018"
+          },
+          "beats": [
+            "The same study's big point: how a couple handles those tensions helps build their shared family identity.",
+            "Dinner is where your family's culture gets made."
+          ],
+          "mark": "your family's culture gets made"
+        },
+        {
+          "text": "Before you cook for the other side, ask the house rules: halal, kosher, no beef, no pork, vegetarian days, allergies. Asking is respect, not weakness.",
+          "cue": "🙋 ask first",
+          "beats": [
+            "Before you cook for the other side, ask the house rules:",
+            "halal, kosher, no beef, no pork, vegetarian days, allergies.",
+            "Asking is respect, not weakness."
+          ],
+          "mark": "ask the house rules"
+        }
+      ]
+    },
+    {
+      "title": "Three ways to run the table",
+      "steps": [
+        {
+          "text": "One: rotate. Monday is his mother's food, Tuesday is yours, Friday the kids pick. Nobody's kitchen gets erased, and the fights get a calendar.",
+          "cue": "📅 rotate nights",
+          "beats": [
+            "One: rotate.",
+            "Monday is his mother's food, Tuesday is yours, Friday the kids pick.",
+            "Nobody's kitchen gets erased, and the fights get a calendar."
+          ],
+          "mark": "One: rotate."
+        },
+        {
+          "text": "Two: find the shared core. Latin American, Asian and African heritage diets all lean on healthy plant foods, so beans, greens and grains are usually the common language.",
+          "cue": "🫘 the shared core",
+          "fact": {
+            "claim": "LeBlanc et al. 2024 (Adv Nutr perspective): Latin American, Asian and African heritage diets differ in specific foods and flavours but share an emphasis on healthful plant foods.",
+            "src": "leblanc2024"
+          },
+          "beats": [
+            "Two: find the shared core.",
+            "Latin American, Asian and African heritage diets all lean on healthy plant foods,",
+            "so beans, greens and grains are usually the common language."
+          ],
+          "mark": "Two: find the shared core."
+        },
+        {
+          "text": "Three: build a third cuisine. Rajma in a tortilla. Leftover sabzi in a bibimbap bowl. Jollof with a side of dal. Your kids will call it 'our food'.",
+          "cue": "🌯 the third cuisine",
+          "beats": [
+            "Three: build a third cuisine.",
+            "Rajma in a tortilla. Leftover sabzi in a bibimbap bowl. Jollof with a side of dal.",
+            "Your kids will call it 'our food'."
+          ],
+          "mark": "Three: build a third cuisine."
+        },
+        {
+          "text": "Whatever the night, one plate shape works for both: half vegetables, a quarter protein, a quarter of the staple, be it rice, roti or tortillas.",
+          "cue": "🍽️ one plate shape",
+          "fact": {
+            "claim": "Today's Dietitian 2023, the diabetes plate method for cultural diets: fill one-half the plate with nonstarchy vegetables, one-quarter with a lean protein food and the other quarter with carbohydrate foods, using the foods people know and love.",
+            "src": "todays2023"
+          },
+          "beats": [
+            "Whatever the night, one plate shape works for both:",
+            "half vegetables, a quarter protein, a quarter of the staple, be it rice, roti or tortillas."
+          ],
+          "mark": "one plate shape works for both"
+        }
+      ]
+    },
+    {
+      "title": "Kids who belong to both",
+      "steps": [
+        {
+          "text": "Let each grandparent teach the kids one dish. Write it down, film it, cook it again next month. That's how a cuisine survives a move.",
+          "cue": "👵 one dish each",
+          "beats": [
+            "Let each grandparent teach the kids one dish.",
+            "Write it down, film it, cook it again next month.",
+            "That's how a cuisine survives a move."
+          ],
+          "mark": "one dish"
+        },
+        {
+          "text": "Someone at school said their lunch smells? Home food isn't the problem. Those heritage cuisines are held up as models of healthy eating. Pack it proudly.",
+          "cue": "🍱 pack it proudly",
+          "fact": {
+            "claim": "LeBlanc et al. 2024: the authors present Latin American, Asian and African heritage diets as cultural models of healthy eating.",
+            "src": "leblanc2024"
+          },
+          "beats": [
+            "Someone at school said their lunch smells?",
+            "Home food isn't the problem. Those heritage cuisines are held up as models of healthy eating.",
+            "Pack it proudly."
+          ],
+          "mark": "Home food isn't the problem."
+        },
+        {
+          "text": "Health history comes from both sides. If one side is Asian American, guidance says consider a diabetes test from a BMI of 23, not 25.",
+          "cue": "🩸 both sides' history",
+          "fact": {
+            "claim": "Hsu et al. 2015 (Diabetes Care): testing for diabetes should be considered for all Asian American adults who present with a BMI of 23 or more; limiting screening to BMI 25 or more would miss 36% of Asian Americans with newly diagnosed type 2 diabetes.",
+            "src": "hsu2015"
+          },
+          "beats": [
+            "Health history comes from both sides.",
+            "If one side is Asian American, guidance says consider a diabetes test from a BMI of 23, not 25."
+          ],
+          "mark": "Health history comes from both sides."
+        },
+        {
+          "text": "And when the in-laws' food is new to you, learn it like a language: one dish at a time, from someone who loves it.",
+          "cue": "📖 learn it slowly",
+          "beats": [
+            "And when the in-laws' food is new to you, learn it like a language:",
+            "one dish at a time, from someone who loves it."
+          ],
+          "mark": "learn it like a language"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Two-kitchen check",
+    "items": [
+      {
+        "q": "Food fights in a mixed-heritage home mean…",
+        "options": ["The relationship is failing", "You're normal; how you handle them shapes your family identity", "One cuisine has to win"],
+        "answer": 1,
+        "why": "In Polish-Irish couples, food carried tensions, and how they were handled helped form a shared family identity.",
+        "src": "rogan2018"
+      },
+      {
+        "q": "What do Latin American, Asian and African heritage diets share?",
+        "options": ["An emphasis on healthy plant foods", "Deep frying", "Nothing"],
+        "answer": 0,
+        "why": "They differ in flavours but share an emphasis on healthful plant foods.",
+        "src": "leblanc2024"
+      },
+      {
+        "q": "One side of the family is Asian American. When does guidance suggest considering a diabetes test?",
+        "options": ["Only at BMI 30", "From a BMI of 23", "Never"],
+        "answer": 1,
+        "why": "Testing should be considered from BMI 23; a cut-off of 25 would miss 36% of new cases.",
+        "src": "hsu2015"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your two-kitchen card",
+    "checklist": [
+      "Agree a rotation: whose food on which night, plus a kids' pick",
+      "Ask the house rules (faith, allergies, vegetarian days) before cooking for the other side",
+      "Find the shared core: beans, greens and grains both kitchens use",
+      "Invent one 'third cuisine' dish this week",
+      "Use one plate shape: half vegetables, a quarter protein, a quarter staple",
+      "Have each grandparent teach the kids one dish, and write it down",
+      "Check both sides' health history with your doctor"
+    ],
+    "shop": [
+      "Kidney beans",
+      "Black beans",
+      "Corn tortillas",
+      "Rice",
+      "Atta or whole-wheat flour",
+      "Cabbage",
+      "Spinach",
+      "Kimchi",
+      "Eggs",
+      "Onions and tomatoes",
+      "Fresh coriander"
+    ],
+    "prompt": "Be my warm, practical older sister. Our household has two food cultures, and dinner has become a negotiation.\nGround rules: whole foods only, no supplements, no calorie counting, respect both families' dishes and any faith or allergy rules, and tell me when something needs a doctor.\nHelp me set up a weekly rotation, find the ingredients both cuisines share, and invent two 'third cuisine' dinners that mix them, each with half the plate vegetables.\nAlso suggest a kind way to involve the kids and both sets of grandparents.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Cooking for someone with an allergy, coeliac disease or a faith rule: ask them first, and when in doubt, leave it out. If diabetes or blood pressure runs on either side, ask your doctor what to screen for and when.",
+  "related": ["in-laws-kitchen", "grandmas-food-isnt-the-problem", "back-to-school-lunches", "many-kitchens"],
+  "refs": {
+    "rogan2018": {
+      "title": "Intercultural household food tensions: a relational dialectics analysis (Eur J Marketing 2018)",
+      "url": "https://eprints.lancs.ac.uk/id/eprint/125436/"
+    },
+    "leblanc2024": {
+      "title": "Perspective: Beyond the Mediterranean Diet: Exploring Latin American, Asian, and African Heritage Diets as Cultural Models of Healthy Eating (Adv Nutr 2024)",
+      "url": "https://doi.org/10.1016/j.advnut.2024.100221"
+    },
+    "todays2023": {
+      "title": "The Diabetes Plate Method for Cultural Diets (Today's Dietitian, 2023)",
+      "url": "https://www.todaysdietitian.com/the-diabetes-plate-method-for-cultural-diets/"
+    },
+    "hsu2015": {
+      "title": "BMI Cut Points to Identify At-Risk Asian Americans for Type 2 Diabetes Screening (Diabetes Care 2015)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4392932/"
+    }
+  }
+}

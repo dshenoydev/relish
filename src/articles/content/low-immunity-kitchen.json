@@ -1,0 +1,292 @@
+{
+  "slug": "low-immunity-kitchen",
+  "title": "Low immunity, safer plate",
+  "dek": "Low counts, a transplant, or medicines that lower immunity? Which foods carry more risk, the desi swaps, and when to call.",
+  "skim": [
+    "Cook the sprouts, cook eggs firm, and choose dairy made from pasteurised milk.",
+    "Reheat deli meat and leftovers till steaming; boil dal and gravies; wash hands well.",
+    "Your team's list comes first. A fever means call them right away."
+  ],
+  "hand": {
+    "word": "सावधानी",
+    "latin": "saavdhaani",
+    "gloss": "care, caution"
+  },
+  "kind": "home",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "While your immunity is low",
+  "personas": ["P-B29", "P-B32"],
+  "intents": [
+    "neutropenic diet",
+    "low white blood cells food",
+    "transplant food safety",
+    "foods to avoid after transplant",
+    "kidney transplant diet",
+    "immunocompromised food safety",
+    "can i eat sushi on chemo",
+    "raw sprouts immunocompromised",
+    "is paneer safe on chemo",
+    "deli meat transplant",
+    "steroids food safety",
+    "biologics food safety",
+    "low immunity what not to eat",
+    "food poisoning risk weak immune system",
+    "street food after transplant",
+    "can i eat chaat on chemo"
+  ],
+  "tags": ["food-safety", "immunocompromised", "transplant", "cancer", "refer-out"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "r-fridge",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Why the rules tighten",
+      "steps": [
+        {
+          "text": "Your team said your counts are low, or you're on transplant medicines or another drug that lowers immunity. Suddenly the chaat stall looks different. For now, it should.",
+          "cue": "🛡️ counts low",
+          "beats": [
+            "Your team said your counts are low, or you're on transplant medicines or another drug that lowers immunity.",
+            "Suddenly the chaat stall looks different.",
+            "For now, it should."
+          ],
+          "mark": "the chaat stall looks different"
+        },
+        {
+          "text": "The FDA says cancer and medicines for transplants or autoimmune diseases weaken the immune system. Food poisoning then tends to be longer and more serious.",
+          "cue": "🦠 higher stakes",
+          "fact": {
+            "claim": "FDA: diseases such as cancer and diabetes can weaken the immune system, and medications for HIV/AIDS, organ transplants and autoimmune diseases weaken it; people with weakened immune systems are more likely to have a lengthier illness, undergo hospitalization, or even die from foodborne disease.",
+            "src": "fda"
+          },
+          "beats": [
+            "The FDA says cancer and medicines for transplants or autoimmune diseases weaken the immune system.",
+            "Food poisoning then tends to be longer and more serious."
+          ],
+          "mark": "longer and more serious"
+        },
+        {
+          "text": "This page is the general list. The FDA itself says to ask your provider about any other foods to avoid. Your team's list wins.",
+          "cue": "📋 team list wins",
+          "fact": {
+            "claim": "FDA: in addition to this booklet, talk with your health care provider about any foods or other products to avoid because of any special health needs you may have.",
+            "src": "fda"
+          },
+          "beats": [
+            "This page is the general list.",
+            "The FDA itself says to ask your provider about any other foods to avoid.",
+            "Your team's list wins."
+          ],
+          "mark": "Your team's list wins."
+        }
+      ]
+    },
+    {
+      "title": "The higher-risk list, desi edition",
+      "steps": [
+        {
+          "text": "Raw sprouts are on the FDA's higher-risk list: alfalfa, bean or any other sprout. So the moong in your chaat gets cooked first. Cooked sprouts are lower risk.",
+          "cue": "🌱 cook the moong",
+          "fact": {
+            "claim": "FDA: raw sprouts (alfalfa, bean, or any other sprout) are higher risk; cooked sprouts are lower risk.",
+            "src": "fda"
+          },
+          "beats": [
+            "Raw sprouts are on the FDA's higher-risk list: alfalfa, bean or any other sprout.",
+            "So the moong in your chaat gets cooked first.",
+            "Cooked sprouts are lower risk."
+          ],
+          "mark": "gets cooked first"
+        },
+        {
+          "text": "Raw milk, and soft cheese made from it, is higher risk. Choose pasteurised milk, and paneer or cheese clearly made from pasteurised milk.",
+          "cue": "🥛 pasteurised only",
+          "fact": {
+            "claim": "FDA: unpasteurized (raw) milk and soft cheeses made from raw milk (such as feta, brie, camembert, blue-veined, queso fresco) are higher risk; pasteurized milk, hard and processed cheeses, and soft cheeses clearly labeled 'made from pasteurized milk' are lower risk.",
+            "src": "fda"
+          },
+          "beats": [
+            "Raw milk, and soft cheese made from it, is higher risk.",
+            "Choose pasteurised milk, and paneer or cheese clearly made from pasteurised milk."
+          ],
+          "mark": "Choose pasteurised milk"
+        },
+        {
+          "text": "Runny eggs sit out for now. The FDA says skip soft-boiled or over-easy eggs and cook until yolk and white are firm. Well-done bhurji it is.",
+          "cue": "🍳 firm yolk",
+          "fact": {
+            "claim": "FDA: soft-boiled or 'over-easy' eggs are higher risk because the yolks are not fully cooked; cook eggs until the yolk and white are firm.",
+            "src": "fda"
+          },
+          "beats": [
+            "Runny eggs sit out for now.",
+            "The FDA says skip soft-boiled or over-easy eggs and cook until yolk and white are firm.",
+            "Well-done bhurji it is."
+          ],
+          "mark": "cook until yolk and white are firm"
+        },
+        {
+          "text": "Cold deli meat and hot dogs: reheat until steaming hot, because the FDA says Listeria grows even in the fridge. Raw or undercooked fish, like sushi, waits too.",
+          "cue": "🔥 steaming hot",
+          "fact": {
+            "claim": "FDA: reheat hot dogs, deli meats and luncheon meats until steaming hot because Listeria monocytogenes grows at refrigerated temperatures; raw or undercooked fish such as sashimi or sushi is higher risk.",
+            "src": "fda"
+          },
+          "beats": [
+            "Cold deli meat and hot dogs: reheat until steaming hot,",
+            "because the FDA says Listeria grows even in the fridge.",
+            "Raw or undercooked fish, like sushi, waits too."
+          ],
+          "mark": "reheat until steaming hot"
+        },
+        {
+          "text": "Eating out? The FDA says ask whether a dish has raw eggs, sprouts, meat or seafood, and if in doubt, choose something else. Street food: ask your team.",
+          "cue": "🍽️ ask first",
+          "fact": {
+            "claim": "FDA: when eating out, ask whether the food contains uncooked ingredients such as eggs, sprouts, meat, poultry, or seafood; if in doubt, make another selection.",
+            "src": "fda"
+          },
+          "beats": [
+            "Eating out? The FDA says ask whether a dish has raw eggs, sprouts, meat or seafood,",
+            "and if in doubt, choose something else.",
+            "Street food: ask your team."
+          ],
+          "mark": "if in doubt, choose something else"
+        }
+      ]
+    },
+    {
+      "title": "Kitchen habits that do the work",
+      "steps": [
+        {
+          "text": "Wash your hands with soap and warm water for at least 20 seconds before and after handling food. Everyone who cooks for you, too.",
+          "cue": "🧼 20 seconds",
+          "fact": {
+            "claim": "FDA: wash hands in warm soapy water for at least 20 seconds before and after handling food; for people with weakened immune systems, and anyone fixing food for them, careful handling is vital.",
+            "src": "fda"
+          },
+          "beats": [
+            "Wash your hands with soap and warm water for at least 20 seconds before and after handling food.",
+            "Everyone who cooks for you, too."
+          ],
+          "mark": "Everyone who cooks for you, too."
+        },
+        {
+          "text": "Keep raw meat, fish and eggs away from anything eaten raw. Bottom shelf of the fridge, a separate board, hot soapy water between jobs.",
+          "cue": "🔪 separate board",
+          "fact": {
+            "claim": "FDA: separate raw meat, poultry, seafood and eggs from other foods; place them on the lowest refrigerator shelf; wash cutting boards and utensils with hot soapy water between raw meat and food that will not be cooked.",
+            "src": "fda"
+          },
+          "beats": [
+            "Keep raw meat, fish and eggs away from anything eaten raw.",
+            "Bottom shelf of the fridge, a separate board, hot soapy water between jobs."
+          ],
+          "mark": "away from anything eaten raw"
+        },
+        {
+          "text": "Reheat leftovers to 165 °F, and bring dal, sambar and gravies back to a boil. A food thermometer settles the argument.",
+          "cue": "🌡️ 165 °F",
+          "fact": {
+            "claim": "FDA: bring sauces, soups, and gravy to a boil when reheating; heat other leftovers to 165 °F.",
+            "src": "fda"
+          },
+          "beats": [
+            "Reheat leftovers to 165 °F, and bring dal, sambar and gravies back to a boil.",
+            "A food thermometer settles the argument."
+          ],
+          "mark": "back to a boil"
+        },
+        {
+          "text": "Into the fridge within 2 hours of cooking, or 1 hour if it's above 90 °F. After that: hot food hot, cold food cold.",
+          "cue": "⏱️ 2 hours",
+          "fact": {
+            "claim": "FDA: refrigerate or freeze perishables within 2 hours of cooking or purchasing, or within 1 hour if the temperature is above 90 °F.",
+            "src": "fda"
+          },
+          "beats": [
+            "Into the fridge within 2 hours of cooking, or 1 hour if it's above 90 °F.",
+            "After that: hot food hot, cold food cold."
+          ],
+          "mark": "hot food hot, cold food cold"
+        },
+        {
+          "text": "Fever of 100.5 °F (38 °C) or higher, or any sign of infection: call your care team right away. NCI says infections during treatment can be life-threatening.",
+          "cue": "📞 call now",
+          "fact": {
+            "claim": "NCI: a fever of 100.5 °F (38 °C) or higher is a sign of infection; call your health care team; infections during cancer treatment can be life threatening and require urgent medical attention.",
+            "src": "nciInfection"
+          },
+          "beats": [
+            "Fever of 100.5 °F (38 °C) or higher, or any sign of infection: call your care team right away.",
+            "NCI says infections during treatment can be life-threatening."
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Safer-plate check",
+    "items": [
+      {
+        "claim": "Raw moong sprouts in chaat are fine if they're fresh.",
+        "verdict": false,
+        "why": "Raw sprouts of any kind are on the FDA's higher-risk list. Cook them first.",
+        "src": "fda"
+      },
+      {
+        "claim": "Deli meat is safe straight from the fridge because it's cold.",
+        "verdict": false,
+        "why": "Listeria grows at fridge temperatures. Reheat until steaming hot.",
+        "src": "fda"
+      },
+      {
+        "claim": "Hard and processed cheeses are on the FDA's lower-risk list.",
+        "verdict": true,
+        "why": "So are soft cheeses clearly labelled as made from pasteurised milk.",
+        "src": "fda"
+      },
+      {
+        "claim": "A fever during chemo can wait until the morning.",
+        "verdict": false,
+        "why": "100.5 °F (38 °C) or higher means call your care team right away.",
+        "src": "nciInfection"
+      },
+      {
+        "claim": "Your own team may add foods to this list.",
+        "verdict": true,
+        "why": "The FDA says to ask your provider about any other foods to avoid.",
+        "src": "fda"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your safer-plate card",
+    "checklist": [
+      "Ask your team: which foods should I avoid, and for how long?",
+      "Cook sprouts before they go into chaat or salad",
+      "Buy only pasteurised milk, curd and paneer",
+      "Cook eggs until the yolk and white are firm",
+      "Reheat deli meat and leftovers until steaming hot; boil dal and gravies",
+      "Wash hands for 20 seconds before cooking and before eating",
+      "Save your care team's number with the rule: 100.5 °F (38 °C) or higher, call"
+    ],
+    "shop": ["Pasteurised milk", "Pasteurised paneer", "Hard cheese", "Eggs", "Moong sprouts (to cook)", "Bananas", "Oranges", "Canned chickpeas", "Frozen spinach"],
+    "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, use only FDA, CDC, NHS or NCI food-safety guidance, and remind me that my care team's list comes first. Tell me when something should go to my doctor or care team. My situation: my immune system is weakened (chemotherapy with low counts, a transplant, or medicines that lower immunity). Help me make our Indian home meals safer: chaat without raw sprouts, fully cooked eggs, pasteurised dairy, and reheating rules for dal and leftovers. Ask me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Fever of 100.5 °F (38 °C) or higher, chills, or vomiting and diarrhoea: call your care team right away, day or night; if you feel very unwell, call 911. Your transplant or oncology team's food list comes before this one.",
+  "related": ["chemo-week-kitchen", "fridge-clock", "dal-smells-off", "after-treatment-plate"],
+  "refs": {
+    "fda": {
+      "title": "Food Safety for Older Adults and People with Cancer, Diabetes, HIV/AIDS, Organ Transplants, and Autoimmune Diseases (FDA booklet, July 2020)",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/food-safety-older-adults"
+    },
+    "nciInfection": {
+      "title": "Infection and Neutropenia during Cancer Treatment (National Cancer Institute)",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection"
+    }
+  }
+}

@@ -29,8 +29,11 @@ for (const [canon, vs] of Object.entries(LEXICON.variants || {})) for (const v o
 const baseNorm = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
   .replace(/[’']/g, "").replace(/[^\p{L}\p{N}\s-]/gu, " ").replace(/-/g, " ").replace(/(\p{L})\1{2,}/gu, "$1$1").replace(/\s+/g, " ").trim();
 
+// words the suffix rules would merge with a different word ("liver" and "live" both became "liv")
+const STEM_KEEP = { liver: "liver", livers: "liver", queer: "queer" }; // "queer" became Spanish "que"
 /** Light stemmer: "toning/toned/tone" and "leaner/lean" meet; short words untouched. */
 export function stem(w) {
+  if (STEM_KEEP[w]) return STEM_KEEP[w];
   if (w.length <= 3 || /\d/.test(w)) return w;
   let s = w;
   for (const [suf, rep] of [["iness", "y"], ["ness", ""], ["ies", "y"], ["ying", "y"], ["ing", ""], ["edly", ""], ["ed", ""], ["ers", ""], ["er", ""], ["est", ""], ["ly", ""], ["es", ""], ["s", ""]]) {
@@ -49,6 +52,20 @@ export function phon(w) {
 const tok = (w) => stem(VARIANT.get(w) || w);
 const words = (s) => baseNorm(s).split(" ").filter(Boolean);
 const stemLine = (s) => words(s).map(tok).join(" ");
+
+// Soft words (research/19-everyone/v-vague, rule R2): a plain wish ("i want to eat healthier", "fix my diet",
+// "quiero comer más sano") is all soft words. They are compared after stemming, never typo-repaired and never key
+// words, so "helthier" can't become an anchor ("healthi") and "más" can't become "mass". A query with no key word left
+// lands on the starter hub (R1) instead of "(none)".
+const VAGUE = new Set(("fix fixing improve change start begin basic basics beginner beginners simple easy lifestyle wellness habit habits right " +
+  "clean whole balanced balance nutrition nutritious sucks suck terrible awful gross crap garbage trash bad lost tip tips advice idea person " +
+  "myself again better best mas healthiest wholesome sehat sehatmand acha accha sano saludable comer quiero masustansya kumain gusto kong ko ng " +
+  "maging tryna finna fr lowkey wanna gonna where when which like together stuff thing things everything something anything ever even know " +
+  "dont idk lol bro sis yall kuch sab khana khaye khao banna shuru kare karu karna chahiye mujhe ana ayez akol akl sehi but also still as ive").split(" "));
+const GENERIC_T = new Set([...GENERIC].map(tok));
+const VAGUE_T = new Set([...VAGUE].map(tok));
+const isSoft = (w) => GENERIC_T.has(w) || VAGUE_T.has(w);
+const SOFT_LIST = [...GENERIC_T, ...VAGUE_T].filter((w) => w.length >= 4);
 
 function osa(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -93,23 +110,40 @@ const SAFE = {
   medical: (S.medical || []).map(stemLine),
   food: (S.food || []).map(stemLine),
   edRe: (S.edPatterns || []).map((p) => new RegExp(p, "i")),
+  // combinations no single phrase can hold ("nani" ... "losing weight"): see merge-lexicon EXTRA_PATTERNS
+  medRe: (S.medicalPatterns || []).map((p) => new RegExp(p, "i")),
 };
 const WEIGHT_SLUGS = new Set(["lose-fat-keep-your-mind", "glp1-companion", "fatty-liver", "wedding-season", "get-lean-without-losing-it", "belly-fat-truth", "glow-up-without-the-crash", "look-good-side-effect", "recomp-for-real", "photo-day-calm"]);
 const ED_FRIENDLY = new Set(["is-this-binge-eating", "the-voice-after-dessert"]);
+// Minor guard (research/19-everyone/t-ages): a child or teen plus a weight wish never gets adult fat-loss articles.
+// "i'm 15 and want to lose weight", "is my child too fat", "mera beta mota hai" go to the teen and parent pages.
+// ages only when said as an age ("i'm 15", "at 13", "14 years old"), never "my a1c is 7" or "lose 15 kg"
+const MINOR_AGE = /\b(i ?m|i am|at|age|aged|turning)\s*(1[0-7])\b(?! ?(kg|kilos?|lbs?|pounds|percent|days|weeks|months))|\b(1[0-7]|[6-9]) ?(yo|y o|years? old|yrs? old|yr old)\b/;
+const MINOR_WHO = /\b(my (son|daughter|kid|kids|child|children|teen|teenager|boy|girl|grandson|granddaughter|stepson|stepdaughter)|teen|teens|teenager|tween|middle school|high school|beta|beti|bachcha|bacha|bachche|bachi)\b/;
+const MINOR_WEIGHT = /\b(lose weight|losing weight|weight loss|diet|dieting|too fat|fat|chubby|overweight|obese|mota|moti|motapa|belly|calories|lose fat|slim down)\b/;
+const PARENT_WHO = /\bmy (son|daughter|kid|kids|child|children|teen|teenager|boy|girl|grandson|granddaughter|stepson|stepdaughter)\b|\b(beta|beti|bachcha|bacha|bachche|bachi)\b/;
+export function minorGuard(raw) {
+  if (!MINOR_WEIGHT.test(raw) || !(MINOR_AGE.test(raw) || MINOR_WHO.test(raw))) return null;
+  return PARENT_WHO.test(raw) ? "parent" : "teen";
+}
+const MINOR_LEAD = { parent: ["kid-weight-worry", "before-you-diet-at-15", "teen-fuel"], teen: ["before-you-diet-at-15", "teen-fuel", "kid-weight-worry"] };
 function safetyCheck(raw, line) {
   const has = (list) => list.some((p) => p && (p.includes(" ") ? line.includes(` ${p} `) : line.includes(` ${p} `)));
   if (has(SAFE.crisis)) return "crisis";
   // "binge" alone is an ED word, but "binge watch(ing)" is television
   if ((has(SAFE.ed) && !/\bbinge ?watch/.test(raw)) || SAFE.edRe.some((r) => r.test(raw))) return "ed";
-  if (has(SAFE.medical)) return "medical";
+  if (has(SAFE.medical) || SAFE.medRe.some((r) => r.test(raw))) return "medical";
   // no money for food: a help card with the articles still underneath
   if (has(SAFE.food)) return "food";
   return null;
 }
 
 // ---------- index (built once) ----------
+// R5: `vague-*` topics only fire in the second pass, when nothing specific matched (see score()).
 const TOPICS = Object.entries(LEXICON.topics || {}).map(([topic, t]) => ({
   topic,
+  vague: topic.startsWith("vague-"),
+  lead: t.articles[0], // the topic's intended answer, even before it ships
   phrases: t.phrases.map(stemLine).filter((p) => p.length > 1),
   words: new Set(t.words.flatMap(words).map(tok)),
   articles: t.articles.filter((s) => BY_SLUG[s]),
@@ -119,12 +153,15 @@ const TCOUNT = new Map();
 for (const t of TOPICS) for (const k of new Set([...t.phrases, ...t.words])) TCOUNT.set(k, (TCOUNT.get(k) || 0) + 1);
 const rarity = (k) => 1 / (1 + Math.log2(TCOUNT.get(k) || 1));
 
+// R7: vague-query starters (tagged `starter`, or the answer a vague-* topic lists first, or a hub page)
+const STARTERS = new Set(Object.entries(LEXICON.topics || {}).filter(([k]) => k.startsWith("vague-")).map(([, t]) => t.articles[0]));
 const FIELD = { slug: 4, intent: 4, title: 3, tag: 2, body: 0.5 };
 const prep = CATALOG.map((a) => {
   const set = (arr) => new Set(arr.flatMap(words).filter((w) => !STOP.has(w)).map(tok));
   return {
     a,
     intents: a.intents.map(stemLine),
+    starter: (a.tags || []).includes("starter") || STARTERS.has(a.slug),
     f: {
       slug: new Set(a.slug.split("-").filter((w) => w.length > 2).map(tok)),
       intent: set(a.intents),
@@ -162,16 +199,44 @@ function repair(w) {
   }
   return best ? [best, 0.7] : [w, 1];
 }
+// a word we don't know that is one typo from a soft word ("helthy", "healthey") is that soft word, not a random anchor
+function softRepair(w) {
+  if (w.length < 4) return null;
+  const max = w.length >= 8 ? 2 : 1;
+  for (const v of SOFT_LIST) if (v[0] === w[0] && Math.abs(v.length - w.length) <= max && osa(w, v, max) <= max) return v;
+  return null;
+}
+// Words a specific topic lists on their own ("butter", "stuffed", "mass"). Their stems can collide with a soft word
+// ("butter" -> "but", "stuffed" -> "stuff"), so they are soft only when listed as soft word-for-word.
+const TOPIC_RAW = new Set();
+for (const [name, t] of Object.entries(LEXICON.topics || {})) {
+  if (name.startsWith("vague-")) continue;
+  for (const p of [...t.words, ...t.phrases]) { const w = words(p); if (w.length === 1) TOPIC_RAW.add(w[0]); }
+}
+const softWord = (r, t) => VAGUE.has(r) || GENERIC.has(r) || (!TOPIC_RAW.has(r) && isSoft(t));
+// -> [word, confidence, soft]
+function fix(w) {
+  const t = tok(w);
+  if (softWord(w, t)) return [t, 1, true];
+  // R2b: no repair (phonetic included) for words of 3 letters or fewer
+  if (t.length < 4) return [t, 1, false];
+  if (!VOCAB.has(t) && !TOPIC_RAW.has(w)) { const s = softRepair(t); if (s) return [s, 0.7, true]; }
+  return [...repair(t), false];
+}
 
 function readQuery(q) {
   const raw = words(q);
-  const fixed = raw.map((w) => repair(tok(w)));
+  // a one-word search that a specific topic lists ("beginner", "habit", "basics") means that topic, not a vague wish
+  const fixed = raw.length === 1 && TOPIC_RAW.has(raw[0]) && !GENERIC.has(raw[0]) ? [[tok(raw[0]), 1, false]] : raw.map(fix);
   const line = ` ${fixed.map(([w]) => w).join(" ")} `;
   const key = [];
-  fixed.forEach(([w, conf], i) => { if (!STOP.has(raw[i]) && !STOP.has(w) && !GENERIC.has(w) && !GENERIC.has(raw[i])) key.push([w, conf]); });
+  fixed.forEach(([w, conf, soft], i) => { if (!soft && !STOP.has(raw[i]) && !STOP.has(w) && !GENERIC.has(w) && !GENERIC.has(raw[i])) key.push([w, conf]); });
   const syn = [];
   for (const w of raw) for (const x of [...words(SYN[w] || ""), ...AGE(w)]) { const t = tok(x); if (!key.some(([k]) => k === t)) syn.push([t, 0.5]); }
-  return { raw: baseNorm(q), line, key, syn };
+  // R6: the line without its soft words, for one-token phrases of 3 letters or fewer ("mass" stems to "mas", which
+  // Spanish "más" would otherwise hit)
+  const hardLine = ` ${fixed.map(([w, , soft]) => (soft ? "_" : w)).join(" ")} `;
+  return { raw: baseNorm(q), line, hardLine, key, syn };
 }
 
 export const nowMonth = () => new Date().getMonth() + 1;
@@ -184,21 +249,35 @@ export function rightNow(month = nowMonth(), n = 6) {
     .slice(0, n);
 }
 
-function score(query, month) {
-  const { raw, line, key, syn } = readQuery(query);
+// allowVague=false is the finder's first pass: vague-* topics and `starter`-tagged articles' own intents are off (R5, R7)
+function score(query, month, allowVague = true) {
+  const { raw, line, hardLine, key, syn } = readQuery(query);
+  const lineFor = (p) => (p.length <= 3 && !p.includes(" ") ? hardLine : line);
   const safety = safetyCheck(raw, ` ${stemLine(query)} `) || safetyCheck(raw, line);
   const scores = new Map(CATALOG.map((a) => [a.slug, { s: 0, anchor: false }]));
   const bump = (slug, s, anchor) => { const x = scores.get(slug); if (!x) return; x.s += s; if (anchor) x.anchor = true; };
   const fired = [];
+  const leads = new Set(); // first-listed article of every topic that fired
   const topicHits = new Map(); // slug -> [contribution per topic]
   // lexicon topics: phrases (on the full line, stopwords included) and distinctive single words
   // the query's meaningful words in order, so "thyroid and weight gain" still contains "thyroid weight gain"
   const keyLine = ` ${key.map(([w]) => w).join(" ")} `;
+  // In the first pass a vague phrase (or a starter's intent) may still count when it holds every key word of the
+  // query ("i feel off", "my diet is trash"): nothing specific is left over for another article to answer.
+  const covers = (p) => { const ws = new Set(p.split(" ")); return key.every(([k]) => ws.has(k)); };
   for (const t of TOPICS) {
+    if (t.vague && !allowVague) {
+      let ts = 0;
+      for (const p of t.phrases) if (lineFor(p).includes(` ${p} `) && covers(p)) ts = Math.max(ts, (14 + 3 * p.split(" ").length) * rarity(p));
+      if (!ts) continue;
+      fired.push(t.topic); leads.add(t.lead);
+      t.articles.forEach((slug, i) => { const l = topicHits.get(slug) || []; l.push(ts * Math.max(0.3, 1 - 0.3 * i)); topicHits.set(slug, l); });
+      continue;
+    }
     let ts = 0;
     for (const p of t.phrases) {
       const n = p.split(" ").length;
-      if (line.includes(` ${p} `)) ts = Math.max(ts, (14 + 3 * n) * rarity(p));
+      if (lineFor(p).includes(` ${p} `)) ts = Math.max(ts, (14 + 3 * n) * rarity(p));
       else {
         const pw = p.split(" ").filter((w) => !STOP.has(w) && !GENERIC.has(w));
         if (pw.length > 1 && keyLine.includes(` ${pw.join(" ")} `)) ts = Math.max(ts, (12 + 3 * pw.length) * rarity(p));
@@ -207,7 +286,7 @@ function score(query, month) {
     }
     for (const [w, conf] of key) if (t.words.has(w)) ts = Math.max(ts, (key.length <= 2 ? 9 : 6) * conf * rarity(w));
     if (!ts) continue;
-    fired.push(t.topic);
+    fired.push(t.topic); leads.add(t.lead);
     // the first article listed is the topic's answer; the rest are runners-up
     t.articles.forEach((slug, i) => { const l = topicHits.get(slug) || []; l.push(ts * Math.max(0.3, 1 - 0.3 * i)); topicHits.set(slug, l); });
   }
@@ -222,7 +301,8 @@ function score(query, month) {
         if (p.f[field].has(w)) { s += wt * iw; if (field !== "body" && conf >= 0.7 && wt >= 2) anchor = true; if (field !== "body") break; }
       }
     }
-    for (const phrase of p.intents) if (phrase.length > 6 && line.includes(` ${phrase} `)) { s += 12; anchor = true; }
+    // R3: remember an article hit by one of its own intent phrases; R7: a starter's intents wait for the vague pass
+    for (const phrase of p.intents) if (phrase.length > 6 && line.includes(` ${phrase} `) && (allowVague || !p.starter || covers(phrase))) { s += 12; anchor = true; scores.get(p.a.slug).intent = true; }
     bump(p.a.slug, s * 0.6, anchor && s >= 4);
   }
   let list = [...scores].map(([slug, x]) => ({ a: BY_SLUG[slug], ...x })).filter((x) => x.s > 0);
@@ -235,33 +315,78 @@ function score(query, month) {
     // articles written for exactly this moment may still lead, with recovery-first right behind
     for (const x of list) if (ED_FRIENDLY.has(x.a.slug) && x.anchor) x.s += 100;
   }
-  return { list: list.sort((x, y) => y.s - x.s), safety, fired };
+  const minor = minorGuard(raw);
+  if (minor) {
+    list = list.filter((x) => !WEIGHT_SLUGS.has(x.a.slug));
+    const lead = MINOR_LEAD[minor].filter((s) => BY_SLUG[s]);
+    lead.forEach((slug, i) => {
+      let x = list.find((y) => y.a.slug === slug);
+      if (!x) { x = { a: BY_SLUG[slug], s: 0, anchor: true }; list.push(x); }
+      x.s += 90 - 10 * i; x.anchor = true;
+    });
+    fired.push(`minor-guard:${minor}`);
+  }
+  return { list: list.sort((x, y) => y.s - x.s), safety, fired, leads, minor, soft: key.length === 0 };
 }
 
+// R1: the starter hub, for a query with no specific word left and nothing matched ("i want to feel better", "help").
+// Until the round-6 starters ship, the existing general pieces stand in (missing slugs are skipped).
+const HUB = ["healthier-for-your-life", "eat-better-start-here", "feel-better-food-first", "first-week-eating-better", "back-on-track", "new-year-not-new-you", "read-the-back"];
+// R3: when no lexicon topic fired and the top article wasn't hit by one of its own intents, "best" needs a higher bar,
+// so one common word on a title ("fix", "work", "gas", "40") doesn't win on its own.
+const floorFor = (fired, top) => (!fired.length && !(top && top.intent) ? 9 : 4);
+
 /**
- * { best, more, matched, safety, topics }
+ * { best, more, matched, safety, topics, vague? }
+ *   minor: null | "teen" | "parent" (the minor guard fired)
+ *   vague: true means a plain wish with nothing specific: `best` is the starter hub, not a "perfect for you" match
  *   safety: null | "crisis" | "ed" | "medical" | "food"  (the finder shows a help card above everything)
  *   matched: false means no anchored match; `more` then holds the closest few (or what's good this month)
  */
 export function recommend(query, { month = nowMonth(), n = 4 } = {}) {
   const q = String(query || "").trim();
   if (!q) return { best: null, more: rightNow(month, n - 1), matched: false, safety: null, topics: [] };
-  const { list, safety, fired } = score(q, month);
+  // R5: specific first; vague topics and starter intents only if nothing specific anchored
+  let res = score(q, month, false);
+  let floor;
+  {
+    const a1 = res.list.filter((x) => x.anchor);
+    if (!a1.length || a1[0].s < floorFor(res.fired, a1[0])) {
+      const res2 = score(q, month, true);
+      const a2 = res2.list.find((x) => x.anchor);
+      // a query with a specific word ("... as a vegetarian") keeps its weak specific match over a vague starter
+      if (!res2.soft && a1[0] && a1[0].s >= 4 && a2 && (a2.a.slug === HUB[0] || STARTERS.has(a2.a.slug) || (a2.a.tags || []).includes("starter"))) floor = 4;
+      else res = res2;
+    }
+  }
+  const { list, safety, fired, leads, minor, soft } = res;
   const anchored = list.filter((x) => x.anchor);
-  if (!anchored.length || anchored[0].s < 4) {
+  if (floor == null) floor = floorFor(fired, anchored[0]);
+  // a soft query whose top article is only a runner-up of the topic it hit (the topic's own answer isn't written yet)
+  // also gets the hub, with that topic's picks right under it
+  const weak = !anchored.length || anchored[0].s < floor;
+  if (soft && safety !== "crisis" && safety !== "ed" && !minor && (weak || !(leads.has(anchored[0].a.slug) || anchored[0].intent))) {
+    const pick = HUB.map((s) => BY_SLUG[s]).filter(Boolean);
+    if (pick.length) {
+      const more = [];
+      for (const a of [...(weak ? [] : anchored.map((x) => x.a)), ...pick.slice(1)]) if (a !== pick[0] && !more.includes(a) && more.length < n - 1) more.push(a);
+      return { best: pick[0], more, matched: true, vague: true, safety, minor: minor || null, topics: fired };
+    }
+  }
+  if (!anchored.length || anchored[0].s < floor) {
     const near = list.slice(0, n - 1).map((x) => x.a);
-    return { best: null, more: near.length ? near : rightNow(month, n - 1), matched: false, near: near.length > 0, safety, topics: fired };
+    return { best: null, more: near.length ? near : rightNow(month, n - 1), matched: false, near: near.length > 0, safety, minor: minor || null, topics: fired };
   }
   const best = anchored[0].a;
   const seen = new Set([best.slug]);
   const more = [];
-  const banned = safety === "ed" || safety === "crisis";
+  const banned = safety === "ed" || safety === "crisis" || !!minor;
   const add = (a) => { if (a && !seen.has(a.slug) && more.length < n - 1 && !(banned && WEIGHT_SLUGS.has(a.slug))) { more.push(a); seen.add(a.slug); } };
   const top = anchored[0].s;
   for (const x of list) if (x.a !== best && x.s >= top * 0.55) add(x.a);
   for (const r of best.related) add(BY_SLUG[r]);
   for (const x of list) if (x.a !== best && x.s >= top * 0.25) add(x.a);
-  return { best, more, matched: true, safety, topics: fired };
+  return { best, more, matched: true, safety, minor: minor || null, topics: fired };
 }
 
 /** Library search: every article with a meaningful score, best first. */

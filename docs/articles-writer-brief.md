@@ -131,3 +131,41 @@ a 10-line summary: slugs written, new sources you fetched, anything you cut beca
   wording (NHS/American Burn Association from the queen).
 - Kinds: `science`, `train`, `quest`, `sleep`, `cook`, `mind` (from your row). `related`: 2–4 slugs, mixing a
   round-4 sibling with an older article. Intents: 12–20 from the queen's lexicon in the reader's own words.
+
+## Round 6 (something for everyone, 2026-11-15): extra rules
+Amit: "There should be something for everyone at Relish… we should write each of those articles with the same
+principles and design as the others." Everything in rounds 2–4 still applies (big-read beats, mark, skim; rule, then
+who it bends for; recovery rule; corrections to carry).
+- **Your rows** are in the "Round 6 catalog" at the end of `docs/articles-plan.md` (writers BA–BT). Research:
+  `research/19-everyone/<queen>/README.md` (the persona rows your article serves, the "Proposed new articles" row with
+  its promise and sources, "Search lexicon", "Safety notes") and its `raw/` notes. Queens: v-vague (BA–BC), b-bodies
+  (BD–BG), i-identity (BH–BK), r-resources (BL–BP), t-ages (BQ–BT). Reuse rule as before: re-open any source you cite
+  for a number; UNRESOLVED stays out.
+- **Every article ships with its voices file** (`src/articles/voices/<slug>.json`: quick, easy, playful, deep; rules
+  in `docs/articles-reading.md` "Voices"). Sensitive articles get only the voices `voices.js` allows; money and
+  benefits topics get no Playful. Write all your content files first, run the checker, then the voices.
+- **Heritage and identity (BH–BK):** heritage food is the starting point, never the problem ("keep the grammar,
+  change the overlay"). Say how varied the group is; cite that country's or community's own dietary guidance where
+  the queen found it; never a race-based diet or "your people have bad genes" (blood pressure differences are about
+  environment and access, not a race gene). Faith pieces ask, don't prescribe, and name who is exempt by the faith's
+  own rules (ill, pregnant, elderly, children). Real dish names, spelled the way the community spells them.
+- **Bodies and conditions (BD–BG, and older readers in BR):** the care team sets the numbers. Never give a
+  therapeutic diet as instructions (kidney, dysphagia textures, neutropenic, stoma, POTS salt, lithium). Explain
+  what the reader can ask and what usually helps, and say plainly when the usual advice flips (lithium: don't cut salt
+  suddenly; 80+: avoid restrictions, little and often). Cooking-access pieces are practical (tools, layouts, safety)
+  and assume competence. `easy-read-plate` is written in Easy-read Didi from the start (short sentences, concrete foods).
+- **Children and teens (BQ, BS trans-teen-table):** `sensitive: true`; no weight numbers, no body goals; the parent
+  decides what/when/where and the child decides whether/how much; no weight talk at home; ED check step + ANAD.
+  Queer and trans readers: affirming first; only help lines the queen marked verified (Trevor, Trans Lifeline with its
+  hours); never SAGE's closed hotline, never 988 "press 3" (ended 2025).
+- **Benefits, papers and justice (BL–BN):** official sources only (USDA FNS, USCIS, state agencies); never legal
+  advice; never say a benefit is "safe" or "risky" for someone's status; link free accredited legal help; put "Last
+  checked: <date you fetched it>" in the step that carries a rule that can change. Re-fetch any immigration or SNAP
+  rule claim today and cite the official page; if it can't be confirmed from an official page, cut it.
+- **Vague starters (BA–BC):** these are the landing pages for "i want to feel better / eat healthier / where do i
+  start". Rank what matters most honestly (the queen's what-matters-most notes), give a first week, and route to the
+  specific articles by situation (`related` + in-text "if this is you, read…" steps). Never promise a feeling.
+- **Help lines:** use only numbers a round-6 queen README lists as verified, or ones already in
+  `src/content/safety.json`. Don't edit `safety.json` (Amit and Diya decide what's added).
+- **Personas:** list every round-6 persona ID the article genuinely serves (P-V*, P-B*, P-I*, P-R*, P-T*), plus
+  older IDs where they fit, so every new persona lands somewhere.

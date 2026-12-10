@@ -1,0 +1,324 @@
+{
+  "slug": "pacing-plate",
+  "title": "Eating on an empty battery",
+  "dek": "ME/CFS, long COVID, EDS fatigue: cook in chunks, keep food and water within reach, eat little and often, skip the cure diets.",
+  "skim": [
+    "Cook in small chunks with rest between; freeze single portions on steadier days.",
+    "Keep water and a snack within reach; when queasy, eat a little, often.",
+    "Skip cure diets and pills; losing weight without trying means asking for a dietitian."
+  ],
+  "hand": {
+    "word": "धीरे",
+    "latin": "dheere",
+    "gloss": "slowly"
+  },
+  "kind": "home",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any day the battery is low",
+  "personas": ["P-B14", "P-B15", "P-B16", "P-B18", "P-B43"],
+  "intents": [
+    "me cfs diet",
+    "chronic fatigue what to eat",
+    "long covid fatigue food",
+    "long covid taste changed",
+    "food tastes weird after covid",
+    "too tired to cook every day",
+    "pacing and cooking",
+    "spoonie meal prep",
+    "bed bound meals",
+    "severe me food",
+    "eds fatigue diet",
+    "hypermobility food",
+    "post viral fatigue eating",
+    "nausea with chronic fatigue",
+    "energy crash after cooking",
+    "crash after cooking dinner",
+    "covid ke baad thakan khana",
+    "what to eat with chronic fatigue syndrome"
+  ],
+  "tags": ["fatigue", "disability", "chronic-illness", "long-covid", "me-cfs", "pacing"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-low-spoon",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Spend it like money",
+      "steps": [
+        {
+          "text": "It's a good day, finally. You could cook a whole feast, then lose the next two days to the crash. Let's not. Dinner comes out of the same battery as everything else.",
+          "cue": "🔋 good day",
+          "beats": [
+            "It's a good day, finally.",
+            "You could cook a whole feast, then lose the next two days to the crash.",
+            "Let's not. Dinner comes out of the same battery as everything else."
+          ],
+          "mark": "the same battery as everything else"
+        },
+        {
+          "text": "The UK guideline for ME/CFS counts every kind of effort, thinking and feelings included. It says to use the energy you have without going over your limit, which shifts.",
+          "cue": "⚖️ your limit",
+          "fact": {
+            "claim": "NICE NG206 1.11.2: energy management includes all types of activity (cognitive, physical, emotional and social), helps people use the energy they have while reducing the risk of post-exertional malaise by exceeding their limits, and recognises that each person has a different and fluctuating energy limit. It is not curative.",
+            "src": "niceMecfs"
+          },
+          "beats": [
+            "The UK guideline for ME/CFS counts every kind of effort, thinking and feelings included.",
+            "It says to use the energy you have without going over your limit, which shifts."
+          ],
+          "mark": "without going over your limit"
+        },
+        {
+          "text": "So break dinner into small chunks, with rest in between. Rinse the dal at noon, cook it at four, sit before you eat. Rest before you need it.",
+          "cue": "🧩 small chunks",
+          "fact": {
+            "claim": "NICE NG206 1.11.4: plan periods of rest and activity, incorporate pre-emptive rest, and break activities into small chunks.",
+            "src": "niceMecfs"
+          },
+          "beats": [
+            "So break dinner into small chunks, with rest in between.",
+            "Rinse the dal at noon, cook it at four, sit before you eat.",
+            "Rest before you need it."
+          ],
+          "mark": "break dinner into small chunks"
+        },
+        {
+          "text": "On a steadier day, cook once and freeze single portions. Dietitians writing on long COVID say plan easy meals ahead, and pick ready-made options when you're too tired.",
+          "cue": "🧊 freeze singles",
+          "fact": {
+            "claim": "British Dietetic Association, Long Covid and diet: plan, if possible, for easy, quick snacks, meals and nourishing drinks; if you are struggling with tiredness, choose ready-made options.",
+            "src": "bdaLongCovid"
+          },
+          "beats": [
+            "On a steadier day, cook once and freeze single portions.",
+            "Dietitians writing on long COVID say plan easy meals ahead,",
+            "and pick ready-made options when you're too tired."
+          ],
+          "mark": "freeze single portions"
+        }
+      ]
+    },
+    {
+      "title": "Little, often, within reach",
+      "steps": [
+        {
+          "text": "Queasy? Eat a little, often. The ME/CFS guideline warns that not eating or drinking can make nausea worse. Think dry toast, a few crackers, curd rice, half a banana.",
+          "cue": "🍌 a little, often",
+          "fact": {
+            "claim": "NICE NG206 1.12.21: encourage people with nausea to keep up fluid intake and try to eat regularly, taking small amounts often; not eating or drinking may increase nausea.",
+            "src": "niceMecfs"
+          },
+          "beats": [
+            "Queasy? Eat a little, often.",
+            "The ME/CFS guideline warns that not eating or drinking can make nausea worse.",
+            "Think dry toast, a few crackers, curd rice, half a banana."
+          ],
+          "mark": "Eat a little, often."
+        },
+        {
+          "text": "Keep a bottle of water and a snack within arm's reach of the bed or sofa. Enough fluid and a balanced diet are the guideline's first food points.",
+          "cue": "🥤 arm's reach",
+          "fact": {
+            "claim": "NICE NG206 1.12.19: emphasise the importance of adequate fluid intake and a well-balanced diet according to the NHS Eatwell Guide.",
+            "src": "niceMecfs"
+          },
+          "beats": [
+            "Keep a bottle of water and a snack within arm's reach of the bed or sofa.",
+            "Enough fluid and a balanced diet are the guideline's first food points."
+          ],
+          "mark": "within arm's reach"
+        },
+        {
+          "text": "Regular meals help too. With EDS, the NHS says regular meals keep energy steady. Long COVID dietitians agree: three meals a day, plus snacks if you need them.",
+          "cue": "🕰️ regular meals",
+          "fact": {
+            "claim": "NHS EDS: eat a healthy diet with regular meals to keep your energy levels stable and help prevent vitamin deficiencies. (The BDA long COVID sheet, cited elsewhere here, says eat regularly: three meals a day plus snacks, if needed.)",
+            "src": "nhsEds"
+          },
+          "beats": [
+            "Regular meals help too.",
+            "With EDS, the NHS says regular meals keep energy steady.",
+            "Long COVID dietitians agree: three meals a day, plus snacks if you need them."
+          ],
+          "mark": "regular meals keep energy steady"
+        },
+        {
+          "text": "Food tastes of nothing since COVID? Go bold: jeera, ginger, a squeeze of lemon. Dietitians say strong or sharp flavours may help, and so may cold food.",
+          "cue": "🍋 go bold",
+          "fact": {
+            "claim": "BDA, Long Covid and diet, taste changes: strong flavours such as spices, or sharp and bitter tastes like citrus, may help; you might prefer food served cold or at room temperature.",
+            "src": "bdaLongCovid"
+          },
+          "beats": [
+            "Food tastes of nothing since COVID?",
+            "Go bold: jeera, ginger, a squeeze of lemon.",
+            "Dietitians say strong or sharp flavours may help, and so may cold food."
+          ],
+          "mark": "Go bold"
+        },
+        {
+          "text": "Mostly in bed? Then someone else shops and cooks, and that's the plan, not a failure. NICE asks care teams to help with buying, preparing and eating food.",
+          "cue": "🛏️ someone else cooks",
+          "fact": {
+            "claim": "NICE NG206 1.12.20: work with the person and their family or carers to minimise problems from nausea, appetite changes, swallowing difficulties, sore throat or difficulties with buying, preparing and eating food.",
+            "src": "niceMecfs"
+          },
+          "beats": [
+            "Mostly in bed?",
+            "Then someone else shops and cooks, and that's the plan, not a failure.",
+            "NICE asks care teams to help with buying, preparing and eating food."
+          ],
+          "mark": "that's the plan, not a failure"
+        }
+      ]
+    },
+    {
+      "title": "No cure diet, real help",
+      "steps": [
+        {
+          "text": "Someone will sell you a cure in a jar. The ME/CFS guideline says there isn't enough evidence for vitamin or mineral pills as a cure, or for symptoms.",
+          "cue": "🫙 cure in a jar",
+          "fact": {
+            "claim": "NICE NG206 1.12.24: there is not enough evidence to support routinely taking vitamin and mineral supplements as a cure for ME/CFS or for managing symptoms.",
+            "src": "niceMecfs"
+          },
+          "beats": [
+            "Someone will sell you a cure in a jar.",
+            "The ME/CFS guideline says there isn't enough evidence for vitamin or mineral pills as a cure, or for symptoms."
+          ],
+          "mark": "a cure in a jar"
+        },
+        {
+          "text": "Skip the strict diet too. Long COVID dietitians say restrictive diets make it hard to get what you need, and low-histamine diets lack the evidence.",
+          "cue": "🚫 no strict diets",
+          "fact": {
+            "claim": "BDA: avoid restrictive diets as they can make it difficult to meet your nutritional needs; there isn't enough evidence that a low-histamine diet helps, and it is restrictive, time-consuming and complex.",
+            "src": "bdaLongCovid"
+          },
+          "beats": [
+            "Skip the strict diet too.",
+            "Long COVID dietitians say restrictive diets make it hard to get what you need,",
+            "and low-histamine diets lack the evidence."
+          ],
+          "mark": "Skip the strict diet too."
+        },
+        {
+          "text": "Housebound or in bed most days? NICE flags a higher risk of low vitamin D. Ask your doctor whether you need a test or a prescription.",
+          "cue": "☀️ ask about D",
+          "fact": {
+            "claim": "NICE NG206 1.12.23: people with ME/CFS may be at risk of vitamin D deficiency, especially those who are housebound or bedbound.",
+            "src": "niceMecfs"
+          },
+          "beats": [
+            "Housebound or in bed most days?",
+            "NICE flags a higher risk of low vitamin D.",
+            "Ask your doctor whether you need a test or a prescription."
+          ],
+          "mark": "a higher risk of low vitamin D"
+        },
+        {
+          "text": "Losing weight without trying, or barely eating? Ask your doctor for a dietitian. The guideline says so, so it isn't making a fuss.",
+          "cue": "🩺 ask for a dietitian",
+          "fact": {
+            "claim": "NICE NG206 1.12.22: refer people with ME/CFS for a dietetic assessment if they are losing weight and at risk of malnutrition.",
+            "src": "niceMecfs"
+          },
+          "beats": [
+            "Losing weight without trying, or barely eating?",
+            "Ask your doctor for a dietitian.",
+            "The guideline says so, so it isn't making a fuss."
+          ],
+          "mark": "Ask your doctor for a dietitian."
+        },
+        {
+          "text": "If the cooking itself is the wall, read the low-spoon kitchen next. If an online diet promises to fix it all, read the diet that fixes everything.",
+          "cue": "👉 read next",
+          "beats": [
+            "If the cooking itself is the wall, read the low-spoon kitchen next.",
+            "If an online diet promises to fix it all, read the diet that fixes everything."
+          ],
+          "mark": "read the low-spoon kitchen next"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Battery myth check",
+    "items": [
+      {
+        "claim": "Skipping food when you feel sick helps the nausea pass.",
+        "verdict": false,
+        "why": "NICE says not eating or drinking may increase nausea; small amounts often is the advice.",
+        "src": "niceMecfs"
+      },
+      {
+        "claim": "Breaking a task into small chunks with rest is real pacing advice.",
+        "verdict": true,
+        "why": "The ME/CFS guideline suggests small chunks and resting before you need to.",
+        "src": "niceMecfs"
+      },
+      {
+        "claim": "A low-histamine diet is proven to help long COVID.",
+        "verdict": false,
+        "why": "The BDA says there isn't enough evidence, and the diet is restrictive and complex.",
+        "src": "bdaLongCovid"
+      },
+      {
+        "claim": "Ready-made meals on a tired day are fine.",
+        "verdict": true,
+        "why": "Dietitians writing on long COVID suggest choosing ready-made options when tiredness makes cooking hard.",
+        "src": "bdaLongCovid"
+      },
+      {
+        "claim": "Vitamin pills can cure ME/CFS.",
+        "verdict": false,
+        "why": "NICE says there isn't enough evidence for vitamins or minerals as a cure or to manage symptoms.",
+        "src": "niceMecfs"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your battery card",
+    "checklist": [
+      "Split one dinner into three small jobs with rest between them",
+      "On a steadier day, cook once and freeze single portions",
+      "Keep water and a snack within reach of the bed or sofa",
+      "Queasy: crackers, dry toast or curd rice, a little at a time",
+      "Use bold flavours (jeera, ginger, lemon) if food tastes flat",
+      "Let ready-made meals and other people's cooking count",
+      "Losing weight without trying: ask your doctor for a dietitian"
+    ],
+    "shop": [
+      "Crackers",
+      "Whole-wheat bread",
+      "Bananas",
+      "Curd",
+      "Rice",
+      "Moong dal",
+      "Frozen mixed vegetables",
+      "Eggs",
+      "Lemons",
+      "Fresh ginger",
+      "Milk"
+    ],
+    "prompt": "Be my food coach for low-energy days. I live with an energy-limiting condition (like ME/CFS, long COVID or EDS fatigue) and cooking can cost me a whole day.\nGround rules: whole foods only, no supplements, no calorie counting, no cure diets or restrictive plans, Indian home kitchen friendly, and tell me when something needs my doctor.\nHelp me split meals into small jobs with rest between, plan single portions to freeze on steadier days, and keep easy snacks and drinks within reach.\nInclude ideas for nausea days (a little, often) and for days when food tastes flat.\nTreat ready-made meals and help from other people as normal.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "If fatigue is new or getting worse, see your doctor; long COVID and ME/CFS care can include help with diet. Losing weight without trying, or unable to keep fluids down: see your doctor soon and ask for a dietitian.",
+  "related": ["low-spoon-kitchen", "the-diet-that-fixes-everything", "pots-salt-and-water", "when-you-cant-eat-much"],
+  "refs": {
+    "niceMecfs": {
+      "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management (NICE NG206), Recommendations",
+      "url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations"
+    },
+    "bdaLongCovid": {
+      "title": "Long Covid and diet (British Dietetic Association)",
+      "url": "https://www.bda.uk.com/resource/long-covid-and-diet.html"
+    },
+    "nhsEds": {
+      "title": "Ehlers-Danlos syndromes (EDS) (NHS)",
+      "url": "https://www.nhs.uk/conditions/ehlers-danlos-syndromes/"
+    }
+  }
+}

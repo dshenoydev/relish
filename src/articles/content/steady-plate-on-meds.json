@@ -1,0 +1,352 @@
+{
+  "slug": "steady-plate-on-meds",
+  "title": "Meds, mood and a steady plate",
+  "dek": "Medicines, or the illness itself, can move your appetite. It isn't your fault. Here's a steady plate, and checks to ask for.",
+  "skim": [
+    "Appetite changes on mental-health medicines are common; never stop or change a medicine alone.",
+    "Eat regular, balanced meals; fruit and vegetables between meals; fibre and water for constipation.",
+    "Ask for a yearly physical check-up: blood pressure and blood tests."
+  ],
+  "hand": {
+    "word": "थाली",
+    "latin": "thali",
+    "gloss": "plate"
+  },
+  "kind": "mind",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time, especially in the first months on a new medicine",
+  "personas": [
+    "P-B41",
+    "P-B42",
+    "P-B39",
+    "P-B38",
+    "P-V22"
+  ],
+  "intents": [
+    "olanzapine hungry",
+    "antipsychotic weight gain",
+    "schizophrenia diet",
+    "schizophrenia healthy eating",
+    "seroquel munchies",
+    "clozapine constipation food",
+    "risperidone appetite",
+    "ssri weight gain",
+    "sertraline no appetite",
+    "antidepressants made me hungry",
+    "psych meds hunger",
+    "mental illness physical health",
+    "annual health check mental illness",
+    "meds made me gain weight what do i eat",
+    "lexapro appetite change",
+    "psychosis meds food",
+    "bipolar meds hungry all the time",
+    "depression tablets bhook"
+  ],
+  "tags": [
+    "medicines",
+    "mental-health",
+    "appetite",
+    "constipation",
+    "prescriber"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-timing",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "It isn't your fault",
+      "steps": [
+        {
+          "text": "New tablets, and now you're starving at 11 pm. Or you can't face breakfast at all. Neither one is a character flaw.",
+          "cue": "🌙 11 pm hunger",
+          "beats": [
+            "New tablets, and now you're starving at 11 pm.",
+            "Or you can't face breakfast at all.",
+            "Neither one is a character flaw."
+          ],
+          "mark": "Neither one is a character flaw."
+        },
+        {
+          "text": "Antidepressants commonly cause weight gain or loss of appetite. That's on the NHS list of side effects. It's the medicine, not a willpower problem.",
+          "cue": "💊 listed side effect",
+          "fact": {
+            "claim": "NHS lists weight gain and loss of appetite among common antidepressant side effects.",
+            "src": "nhsSsri"
+          },
+          "beats": [
+            "Antidepressants commonly cause weight gain or loss of appetite.",
+            "That's on the NHS list of side effects.",
+            "It's the medicine, not a willpower problem."
+          ],
+          "mark": "the medicine, not a willpower problem"
+        },
+        {
+          "text": "The illness moves appetite too. Depression usually lowers it, sometimes raises it, and can bring constipation and low energy along.",
+          "cue": "🌧️ the illness too",
+          "fact": {
+            "claim": "NHS: depression symptoms include changes in appetite or weight (usually decreased, but sometimes increased), constipation and lack of energy.",
+            "src": "nhsDepression"
+          },
+          "beats": [
+            "The illness moves appetite too.",
+            "Depression usually lowers it, sometimes raises it,",
+            "and can bring constipation and low energy along."
+          ],
+          "mark": "The illness moves appetite too."
+        },
+        {
+          "text": "Never stop or change a medicine on your own. Many side effects ease after a couple of weeks; if they don't, tell your doctor.",
+          "cue": "🛑 rule one",
+          "fact": {
+            "claim": "NHS: many antidepressant side effects may ease after a couple of weeks; do not stop taking an antidepressant suddenly or without talking to your doctor first.",
+            "src": "nhsSsri"
+          },
+          "beats": [
+            "Never stop or change a medicine on your own.",
+            "Many side effects ease after a couple of weeks; if they don't, tell your doctor."
+          ],
+          "mark": "Never stop or change a medicine"
+        }
+      ]
+    },
+    {
+      "title": "A steady plate",
+      "steps": [
+        {
+          "text": "Rhythm first. Meals at roughly the same times each day mean hunger meets a plan, not an open fridge at midnight.",
+          "cue": "🕰️ same times",
+          "beats": [
+            "Rhythm first.",
+            "Meals at roughly the same times each day mean hunger meets a plan, not an open fridge at midnight."
+          ],
+          "mark": "Rhythm first."
+        },
+        {
+          "text": "Olanzapine commonly turns appetite up. The NHS suggests a balanced diet without bigger portions: dal, sabzi, roti or rice, curd. Same thali, not a larger one.",
+          "cue": "🍛 same thali",
+          "fact": {
+            "claim": "NHS lists putting on weight or an increase in appetite as a common side effect of olanzapine, and advises trying to eat a healthy, balanced diet without increasing your portion sizes.",
+            "src": "nhsOlanzapine"
+          },
+          "beats": [
+            "Olanzapine commonly turns appetite up.",
+            "The NHS suggests a balanced diet without bigger portions: dal, sabzi, roti or rice, curd.",
+            "Same thali, not a larger one."
+          ],
+          "mark": "Same thali, not a larger one."
+        },
+        {
+          "text": "Hungry between meals? Reach for fruit and vegetables first: cucumber, carrots, guava, an apple. Keep them washed and at eye level.",
+          "cue": "🥕 fruit first",
+          "fact": {
+            "claim": "NHS (olanzapine): if you feel hungry between meals, eat fruit and vegetables.",
+            "src": "nhsOlanzapine"
+          },
+          "beats": [
+            "Hungry between meals?",
+            "Reach for fruit and vegetables first: cucumber, carrots, guava, an apple.",
+            "Keep them washed and at eye level."
+          ],
+          "mark": "fruit and vegetables first"
+        },
+        {
+          "text": "Constipated? More fibre from fruit, vegetables and wholegrain cereals, plus several glasses of water or other non-alcoholic drinks a day.",
+          "cue": "🌾 fibre and water",
+          "fact": {
+            "claim": "NHS (olanzapine, constipation): eat more high-fibre foods such as fresh fruit, vegetables and cereals, and drink several glasses of water or another non-alcoholic liquid every day.",
+            "src": "nhsOlanzapine"
+          },
+          "beats": [
+            "Constipated?",
+            "More fibre from fruit, vegetables and wholegrain cereals,",
+            "plus several glasses of water or other non-alcoholic drinks a day."
+          ],
+          "mark": "More fibre"
+        },
+        {
+          "text": "Appetite gone instead? Little and often beats one big meal you can't finish. Our small-appetite page has the details.",
+          "cue": "➡️ small appetite",
+          "beats": [
+            "Appetite gone instead?",
+            "Little and often beats one big meal you can't finish.",
+            "Our small-appetite page has the details."
+          ],
+          "mark": "Little and often"
+        }
+      ]
+    },
+    {
+      "title": "Your body deserves checks too",
+      "steps": [
+        {
+          "text": "A major commission on mental illness and physical health named the risks: diet, inactivity, smoking, heavy drinking and poor sleep. That's about care gaps, not character.",
+          "cue": "🔬 the big picture",
+          "fact": {
+            "claim": "The Lancet Psychiatry Commission (Firth et al. 2019, as summarised by Healio) found risk factors including smoking, excessive drinking, sleep disturbance, physical inactivity and dietary risks among people with mental illness, contributing to a life-expectancy gap.",
+            "src": "healio"
+          },
+          "beats": [
+            "A major commission on mental illness and physical health named the risks: diet, inactivity, smoking, heavy drinking and poor sleep.",
+            "That's about care gaps, not character."
+          ],
+          "mark": "about care gaps, not character"
+        },
+        {
+          "text": "It recommended lifestyle help from the very start of an illness, built on the same ideas as diabetes prevention programmes. You can ask for that help.",
+          "cue": "🙋 ask for it",
+          "fact": {
+            "claim": "Healio's summary of the commission: lifestyle interventions should focus on prevention, adopt the core principles of the Diabetes Prevention Program, and be available from the point the illness first presents.",
+            "src": "healio"
+          },
+          "beats": [
+            "It recommended lifestyle help from the very start of an illness,",
+            "built on the same ideas as diabetes prevention programmes.",
+            "You can ask for that help."
+          ],
+          "mark": "You can ask for that help."
+        },
+        {
+          "text": "With schizophrenia, see your GP at least once a year for blood pressure, blood tests and a weight check. You can ask not to be told the number.",
+          "cue": "🩺 yearly check",
+          "fact": {
+            "claim": "NHS: people with schizophrenia should have a check-up with a GP at least once a year, including recording weight, checking blood pressure and any appropriate blood tests, to monitor heart disease and diabetes risk.",
+            "src": "nhsSchizophrenia"
+          },
+          "beats": [
+            "With schizophrenia, see your GP at least once a year for blood pressure, blood tests and a weight check.",
+            "You can ask not to be told the number."
+          ],
+          "mark": "at least once a year"
+        },
+        {
+          "text": "Quitting smoking? Tell your GP or psychiatrist first. On antipsychotics, stopping or restarting smoking can mean your dose needs adjusting.",
+          "cue": "🚭 tell them first",
+          "fact": {
+            "claim": "NHS: people taking antipsychotic medicines should speak to their GP or psychiatrist before stopping or restarting smoking, because their doses may need adjusting.",
+            "src": "nhsSchizophrenia"
+          },
+          "beats": [
+            "Quitting smoking? Tell your GP or psychiatrist first.",
+            "On antipsychotics, stopping or restarting smoking can mean your dose needs adjusting."
+          ],
+          "mark": "Tell your GP or psychiatrist first."
+        },
+        {
+          "text": "Before each appointment, jot down what changed: appetite, sleep, energy, bowels. Prescribers can only fix what they hear about.",
+          "cue": "📝 bring notes",
+          "beats": [
+            "Before each appointment, jot down what changed: appetite, sleep, energy, bowels.",
+            "Prescribers can only fix what they hear about."
+          ],
+          "mark": "jot down what changed"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Steady-plate quiz",
+    "items": [
+      {
+        "q": "Your antidepressant has changed your appetite. Best first move?",
+        "options": [
+          "Stop it quietly",
+          "Talk to your doctor and keep taking it meanwhile",
+          "Skip a dose on hungry days"
+        ],
+        "answer": 1,
+        "why": "The NHS says don't stop an antidepressant suddenly or without talking to your doctor; many side effects ease after a couple of weeks.",
+        "src": "nhsSsri"
+      },
+      {
+        "q": "Hungry between meals on olanzapine. What does the NHS suggest reaching for?",
+        "options": [
+          "Fruit and vegetables",
+          "Nothing, wait it out",
+          "A second full dinner"
+        ],
+        "answer": 0,
+        "why": "The NHS suggests fruit and vegetables if you feel hungry between meals.",
+        "src": "nhsOlanzapine"
+      },
+      {
+        "q": "Planning to quit smoking while on an antipsychotic. What first?",
+        "options": [
+          "Nothing, just quit",
+          "Double your medicine",
+          "Tell your GP or psychiatrist"
+        ],
+        "answer": 2,
+        "why": "Stopping or restarting smoking can mean your dose needs adjusting, so talk to them first.",
+        "src": "nhsSchizophrenia"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your steady-plate card",
+    "checklist": [
+      "Keep taking your medicine as prescribed; raise side effects with your prescriber",
+      "Eat meals at roughly the same times each day",
+      "Build a balanced thali: dal, sabzi, roti or rice, curd, at your usual size",
+      "Keep washed fruit and vegetables at eye level for between-meal hunger",
+      "For constipation, add fibre and drink water through the day",
+      "Book your yearly physical check-up",
+      "Talk to your GP or psychiatrist before quitting or restarting smoking",
+      "Jot down appetite, sleep and energy changes before appointments"
+    ],
+    "shop": [
+      "Toor dal",
+      "Chana",
+      "Seasonal vegetables",
+      "Cucumbers",
+      "Carrots",
+      "Guavas",
+      "Apples",
+      "Oats",
+      "Whole wheat atta",
+      "Plain curd"
+    ],
+    "calendar": [
+      {
+        "title": "Book my yearly physical check-up",
+        "time": "10:00",
+        "minutes": 10,
+        "repeat": "once",
+        "count": 1,
+        "note": "Blood pressure and blood tests; bring notes on appetite, sleep and energy."
+      }
+    ],
+    "prompt": "You are a kind, practical food coach. I take a medicine for my mental health, and it (or the illness) has changed my appetite.\nGround rules: whole foods, no supplements, no calorie counting, no weight targets, never comment on my body, and never blame me.\nNever tell me to stop, skip or change my medicine; send medicine questions to my prescriber or pharmacist.\nI cook in an Indian home kitchen. Help me set regular meal times, build a balanced thali at my usual portion size, plan fruit and vegetables for between-meal hunger, and add fibre and water for constipation.\nHelp me write questions for my yearly physical check-up.\nTell me when something needs a doctor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Never stop or change a medicine on your own: talk to your prescriber or pharmacist about side effects. If you're thinking about not being here, call or text 988 (US, free, 24/7) or call Tele-MANAS 14416 (India, free, 24x7); if you're in danger right now, call 911. If eating has started to feel frightening or out of control, ANAD's free helpline (US) is 1-888-375-7767.",
+  "related": [
+    "new-pill-new-appetite",
+    "when-you-cant-eat-much",
+    "lithium-and-your-plate",
+    "food-and-mood-careful"
+  ],
+  "refs": {
+    "nhsSsri": {
+      "title": "Side effects - Antidepressants (NHS)",
+      "url": "https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/medicines-and-psychiatry/ssri-antidepressants/side-effects/"
+    },
+    "nhsOlanzapine": {
+      "title": "Side effects of olanzapine (NHS)",
+      "url": "https://www.nhs.uk/medicines/olanzapine/side-effects-of-olanzapine/"
+    },
+    "nhsDepression": {
+      "title": "Symptoms - Depression in adults (NHS)",
+      "url": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/symptoms/"
+    },
+    "nhsSchizophrenia": {
+      "title": "Living with - Schizophrenia (NHS)",
+      "url": "https://www.nhs.uk/mental-health/conditions/schizophrenia/living-with/"
+    },
+    "healio": {
+      "title": "Commission offers ways to improve physical health of people with mental illness (Healio, 2019)",
+      "url": "https://www.healio.com/news/psychiatry/20190723/commission-offers-ways-to-improve-physical-health-of-people-with-mental-illness"
+    }
+  }
+}

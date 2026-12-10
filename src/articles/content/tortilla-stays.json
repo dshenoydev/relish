@@ -1,0 +1,333 @@
+{
+  "slug": "tortilla-stays",
+  "title": "Keep the tortillas, build the plate",
+  "dek": "Mexico's own guide puts tortillas and beans on the daily plate. With azúcar in the family, change what surrounds them.",
+  "skim": [
+    "Tortillas and beans are official advice in Mexico's and Guatemala's own guides.",
+    "Build around them: half vegetables, a quarter protein, tortillas in the carb quarter.",
+    "Water instead of refrescos; ask your doctor how many tortillas fit your plan."
+  ],
+  "kind": "goal",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time someone says \"stop the tortillas\"",
+  "personas": ["P-I13", "P-I15", "P-I19", "P-I17", "P-I18"],
+  "intents": [
+    "my doctor said stop eating tortillas",
+    "mi doctor dice que no coma tortillas",
+    "are tortillas bad",
+    "tortillas diabetes",
+    "corn or flour tortillas healthier",
+    "mexican food healthy",
+    "is mexican food healthy",
+    "comida saludable mexicana",
+    "como comer saludable",
+    "tengo azucar",
+    "tengo diabetes que puedo comer",
+    "comida latina diabetes",
+    "are beans healthy",
+    "frijoles saludables",
+    "aguas frescas sugar",
+    "pozole healthy",
+    "pupusas healthy",
+    "plato del bien comer",
+    "comida de mi abuela"
+  ],
+  "tags": ["heritage", "latino", "diabetes", "guidelines", "plate"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-farmers-market",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The tortilla isn't the enemy",
+      "steps": [
+        {
+          "text": "Your doctor said stop the tortillas. Your abuela said absolutely not. Here's the rule: the tortillas can stay. What changes is what fills the plate around them.",
+          "cue": "🌮 abuela wins",
+          "beats": [
+            "Your doctor said stop the tortillas. Your abuela said absolutely not.",
+            "Here's the rule: the tortillas can stay.",
+            "What changes is what fills the plate around them."
+          ],
+          "mark": "the tortillas can stay"
+        },
+        {
+          "text": "Mexico's own 2015 guide says eat whole grains like tortilla daily, legumes like beans daily, and combine the two. Tortillas and frijoles are the official advice.",
+          "cue": "🇲🇽 Plato del Bien Comer",
+          "fact": {
+            "claim": "FAO, Mexico's 2015 guidelines: eat whole grains like tortilla, oatmeal, amaranth, rice, bread and pasta, and legumes like beans, lentils and green beans, daily; the food guide encourages combining cereals with legumes.",
+            "src": "fao-mexico"
+          },
+          "beats": [
+            "Mexico's own 2015 guide says eat whole grains like tortilla daily, legumes like beans daily, and combine the two.",
+            "Tortillas and frijoles are the official advice."
+          ],
+          "mark": "Tortillas and frijoles are the official advice."
+        },
+        {
+          "text": "Guatemala's guide, drawn as a family clay pot, says eat beans and tortillas every day, about two tablespoons of beans per tortilla.",
+          "cue": "🏺 la olla familiar",
+          "fact": {
+            "claim": "FAO, Guatemala's dietary guidelines: the food guide is a clay pot called the family pot; message: eat beans and tortillas every day, and two tablespoons of beans per tortilla provides more nutrients; prepare foods with little salt.",
+            "src": "fao-guatemala"
+          },
+          "beats": [
+            "Guatemala's guide, drawn as a family clay pot,",
+            "says eat beans and tortillas every day, about two tablespoons of beans per tortilla."
+          ],
+          "mark": "beans and tortillas every day"
+        },
+        {
+          "text": "In a US study of 15,633 Latino adults, Mexican-heritage adults had the best diet-quality score, 71 out of 100. Central American and Dominican adults also did well.",
+          "cue": "📊 heritage scores",
+          "fact": {
+            "claim": "HCHS/SOL, 15,633 adults, Healthy Eating Index 2010 (scored out of 100): mean 63.8; Mexican heritage 71, the highest, and Puerto Rican 56; Mexican, Dominican and Central American groups had better overall diet quality.",
+            "src": "hchs2019"
+          },
+          "beats": [
+            "In a US study of 15,633 Latino adults, Mexican-heritage adults had the best diet-quality score, 71 out of 100.",
+            "Central American and Dominican adults also did well."
+          ],
+          "mark": "the best diet-quality score"
+        },
+        {
+          "text": "Fewer years in the US went with fewer burgers, fries and soft drinks in Mexican, Cuban and Puerto Rican adults. The heritage plate is an asset. Keep it.",
+          "cue": "🏠 the asset",
+          "fact": {
+            "claim": "HCHS/SOL dietary patterns, 14,099 adults: fewer years lived in the US was associated with lower Burgers, Fries & Soft Drinks pattern scores in Cuban, Mexican and Puerto Rican groups.",
+            "src": "hchs2021"
+          },
+          "beats": [
+            "Fewer years in the US went with fewer burgers, fries and soft drinks in Mexican, Cuban and Puerto Rican adults.",
+            "The heritage plate is an asset. Keep it."
+          ],
+          "mark": "The heritage plate is an asset."
+        }
+      ]
+    },
+    {
+      "title": "Build the plate around them",
+      "steps": [
+        {
+          "text": "The diabetes plate: half non-starchy vegetables, a quarter protein, a quarter carbs. One dietitian's sample: two corn tortilla tacos with grilled fish, salsa, avocado and broccoli.",
+          "cue": "🍽️ the plate",
+          "fact": {
+            "claim": "Today's Dietitian 2023, The Diabetes Plate Method for Cultural Diets: fill one-half the plate with nonstarchy vegetables, then a quarter protein and a quarter carbohydrate; Mexican American sample: two tacos with two corn tortillas, grilled or baked red snapper, salsa, avocado and steamed broccoli.",
+            "src": "td-plate"
+          },
+          "beats": [
+            "The diabetes plate: half non-starchy vegetables, a quarter protein, a quarter carbs.",
+            "One dietitian's sample: two corn tortilla tacos with grilled fish, salsa, avocado and broccoli."
+          ],
+          "mark": "half non-starchy vegetables"
+        },
+        {
+          "text": "Swap in your kitchen: Salvadoran pupusas with a mound of curtido, Guatemalan black beans, Oaxacan tlayudas, Sonoran flour tortillas, pozole piled with cabbage and radish.",
+          "cue": "🫓 your region",
+          "beats": [
+            "Swap in your kitchen:",
+            "Salvadoran pupusas with a mound of curtido, Guatemalan black beans, Oaxacan tlayudas, Sonoran flour tortillas,",
+            "pozole piled with cabbage and radish."
+          ],
+          "mark": "Swap in your kitchen"
+        },
+        {
+          "text": "Beans pull double duty. The same dietitian notes they're protein and also carbs, so with diabetes, count frijoles in the carb quarter beside the tortillas.",
+          "cue": "🫘 double duty",
+          "fact": {
+            "claim": "Today's Dietitian 2023: beans and legumes are protein sources that are also high in carbohydrates, so they count toward the carbohydrate portion of the plate.",
+            "src": "td-plate"
+          },
+          "beats": [
+            "Beans pull double duty.",
+            "The same dietitian notes they're protein and also carbs,",
+            "so with diabetes, count frijoles in the carb quarter beside the tortillas."
+          ],
+          "mark": "Beans pull double duty."
+        },
+        {
+          "text": "Mexico's guide says drink plain water instead of soft drinks, juices and sweetened aguas frescas. Make agua de jamaica or pepino with little or no sugar.",
+          "cue": "💧 agua, not refresco",
+          "fact": {
+            "claim": "FAO, Mexico: drink plenty of plain water instead of sweetened drinks such as soft drinks, juices and aguas frescas.",
+            "src": "fao-mexico"
+          },
+          "beats": [
+            "Mexico's guide says drink plain water instead of soft drinks, juices and sweetened aguas frescas.",
+            "Make agua de jamaica or pepino with little or no sugar."
+          ],
+          "mark": "plain water instead of soft drinks"
+        },
+        {
+          "text": "It also says include vegetables and fresh fruit in each meal. Nopales, calabacitas, chayote, salsa, a salad, and fruit after.",
+          "cue": "🌵 nopales",
+          "fact": {
+            "claim": "FAO, Mexico: include vegetables and fresh fruits in each meal.",
+            "src": "fao-mexico"
+          },
+          "beats": [
+            "It also says include vegetables and fresh fruit in each meal.",
+            "Nopales, calabacitas, chayote, salsa, a salad, and fruit after."
+          ],
+          "mark": "vegetables and fresh fruit in each meal"
+        }
+      ]
+    },
+    {
+      "title": "What to ask instead",
+      "steps": [
+        {
+          "text": "Instead of hearing \"stop tortillas\", ask your doctor: \"How many tortillas fit my plan, and what goes beside them?\" That question gets an answer you can live with.",
+          "cue": "🗣️ the better ask",
+          "beats": [
+            "Instead of hearing \"stop tortillas\", ask your doctor:",
+            "\"How many tortillas fit my plan, and what goes beside them?\"",
+            "That question gets an answer you can live with."
+          ],
+          "mark": "How many tortillas fit my plan"
+        },
+        {
+          "text": "Dietitians are told this too: a trade article warns clients may not follow advice if they sense bias. Asking for advice that fits your food is fair.",
+          "cue": "🤝 fair ask",
+          "fact": {
+            "claim": "Today's Dietitian 2023: clients may not comply with recommendations if they perceive any bias, insecurity or prejudicial statements from dietitians.",
+            "src": "td-plate"
+          },
+          "beats": [
+            "Dietitians are told this too: a trade article warns clients may not follow advice if they sense bias.",
+            "Asking for advice that fits your food is fair."
+          ],
+          "mark": "advice that fits your food is fair"
+        },
+        {
+          "text": "The weak spot in that US study wasn't tortillas. Fewer than 2% of adults hit the top sodium score. Watch consomé cubes, chips, deli meat and restaurant plates.",
+          "cue": "🧂 the real gap",
+          "fact": {
+            "claim": "HCHS/SOL 2019: the lowest-adherence components across all heritage groups were sodium (fewer than 2% of adults met the maximum score) and fatty acids (7.4%).",
+            "src": "hchs2019"
+          },
+          "beats": [
+            "The weak spot in that US study wasn't tortillas.",
+            "Fewer than 2% of adults hit the top sodium score.",
+            "Watch consomé cubes, chips, deli meat and restaurant plates."
+          ],
+          "mark": "wasn't tortillas"
+        },
+        {
+          "text": "In a California study, Latino patients with limited English had poor diabetes control less often when their doctor spoke Spanish. Asking for care in Spanish is part of the plan.",
+          "cue": "🇪🇸 en español",
+          "fact": {
+            "claim": "DISTANCE study (Northern California): among limited-English Latino patients, poor glycemic control (A1c >9%) was 27.8% with language-discordant vs 16.1% with Spanish-speaking (language-concordant) physicians.",
+            "src": "fernandez2011"
+          },
+          "beats": [
+            "In a California study, Latino patients with limited English had poor diabetes control less often when their doctor spoke Spanish.",
+            "Asking for care in Spanish is part of the plan."
+          ],
+          "mark": "Asking for care in Spanish"
+        },
+        {
+          "text": "Mexico's guide says take your time and share meals with family. Sunday comida with everyone is part of the plan, not a break from it.",
+          "cue": "👨‍👩‍👧 la comida",
+          "fact": {
+            "claim": "FAO, Mexico: take your time to eat and enjoy your meals by sharing them with family and friends whenever possible.",
+            "src": "fao-mexico"
+          },
+          "beats": [
+            "Mexico's guide says take your time and share meals with family.",
+            "Sunday comida with everyone is part of the plan, not a break from it."
+          ],
+          "mark": "part of the plan"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Tortilla truths",
+    "items": [
+      {
+        "claim": "Mexico's own food guide says to stop eating tortillas.",
+        "verdict": false,
+        "why": "It lists tortilla among whole grains to eat daily, with beans, and says combine the two.",
+        "src": "fao-mexico"
+      },
+      {
+        "claim": "On a diabetes plate, beans count in the carb quarter.",
+        "verdict": true,
+        "why": "Beans are protein but also high in carbohydrate, so they count toward the carb portion.",
+        "src": "td-plate"
+      },
+      {
+        "claim": "Aguas frescas are just water.",
+        "verdict": "kind of",
+        "why": "Mexico's guide lists sweetened aguas frescas with soft drinks; plain water, or aguas with little sugar, is the everyday drink.",
+        "src": "fao-mexico"
+      },
+      {
+        "claim": "In the big US study, Mexican-heritage adults had the lowest diet quality.",
+        "verdict": false,
+        "why": "They had the highest score, 71; the weakest spot for everyone was sodium.",
+        "src": "hchs2019"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your tortilla plate card",
+    "checklist": [
+      "Keep corn tortillas and frijoles; ask your doctor how many fit your plan",
+      "Fill half the plate with nopales, calabacitas, salad, salsa or curtido",
+      "Count beans and tortillas together in the carb quarter if you have diabetes",
+      "Add fish, chicken, eggs or more beans for the protein quarter",
+      "Make plain water or low-sugar agua de jamaica the everyday drink",
+      "Use fewer consomé cubes and less deli meat",
+      "Ask for an interpreter or a Spanish-speaking clinician if you want one"
+    ],
+    "shop": [
+      "Corn tortillas",
+      "Dried black or pinto beans",
+      "Nopales",
+      "Calabacitas",
+      "Chayote",
+      "Cabbage",
+      "Tomatoes",
+      "Onions",
+      "Jalapeños",
+      "Avocados",
+      "Fresh fish",
+      "Eggs",
+      "Dried hibiscus flowers",
+      "Seasonal fruit"
+    ],
+    "prompt": "You are my food coach, and you respect Mexican and Central American food as heritage food.\nGround rules: whole foods only, no supplements, no calorie counting, keep tortillas and beans, and tell me when something needs a doctor.\nUse Mexico's own guide (tortillas and beans daily, vegetables and fruit each meal, water instead of sweet drinks) and the diabetes plate method.\nDiabetes runs in my family. Show me plates from the dishes we cook with tortillas in the carb quarter and half the plate vegetables.\nGive me the questions to ask my doctor instead of being told to stop tortillas. Answer in Spanish if I write in Spanish.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Have diabetes or prediabetes? Ask your doctor or a registered dietitian, in Spanish if you prefer, how many tortillas fit your plan, and never stop or change a medicine on your own. Very high or very low blood sugar with confusion or fainting needs emergency care: call 911.",
+  "related": ["rice-beans-plantain", "ask-in-your-language", "plate-in-any-kitchen", "prediabetes-first-steps"],
+  "refs": {
+    "fao-mexico": {
+      "title": "Food-based dietary guidelines: Mexico (FAO)",
+      "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/mexico/en/"
+    },
+    "fao-guatemala": {
+      "title": "Food-based dietary guidelines: Guatemala (FAO)",
+      "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/guatemala/en/"
+    },
+    "hchs2019": {
+      "title": "How Well Do U.S. Hispanics Adhere to the Dietary Guidelines for Americans? Results from the Hispanic Community Health Study/Study of Latinos",
+      "url": "https://doi.org/10.1089/heq.2018.0105"
+    },
+    "hchs2021": {
+      "title": "Dietary Patterns and Years Living in the United States by Hispanic/Latino Heritage in the Hispanic Community Health Study/Study of Latinos (HCHS/SOL)",
+      "url": "https://doi.org/10.1093/jn/nxab165"
+    },
+    "td-plate": {
+      "title": "The Diabetes Plate Method for Cultural Diets (Today's Dietitian, 2023)",
+      "url": "https://www.todaysdietitian.com/the-diabetes-plate-method-for-cultural-diets/"
+    },
+    "fernandez2011": {
+      "title": "Language barriers, physician-patient language concordance, and glycemic control among insured Latinos with diabetes: the Diabetes Study of Northern California (DISTANCE)",
+      "url": "https://doi.org/10.1007/s11606-010-1507-6"
+    }
+  }
+}

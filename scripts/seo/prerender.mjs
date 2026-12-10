@@ -509,7 +509,14 @@ for (const n of nutData.values()) {
 const GLOSS = readJSON("src/content/glossary.json").entries || [];
 {
   const h = headOf("src/plate/PlatePage.jsx", { title: "The plate", lede: "Build a day of whole-food meals and watch the nutrient bar fill: the interactive plate from the Relish atlas." });
-  simplePage("/plate", "The plate", h, [`  <p><a href="/nutrients">Nutrients, one at a time</a> · <a href="/atlas">The full atlas</a></p>`]);
+  simplePage("/plate", "The plate", h, [`  <p><a href="/plate/build">Build your plate</a> · <a href="/nutrients">Nutrients, one at a time</a> · <a href="/atlas">The full atlas</a></p>`]);
+}
+{
+  const B = readJSON("src/plate/build/foods.json");
+  simplePage("/plate/build", "Build your plate", { title: "Build your plate", lede: "Type or say what's on your plate in cups, spoons and pieces, drag the foods on, and get an estimate of its energy and nutrients, a recipe and a shopping list. Every number comes from USDA FoodData Central." }, [
+    `  <p>${B.foods.length} foods, each with nutrients per 100 g and the cup, spoon and piece weights USDA measured (${esc(B.source.name)}). An estimate for one plate: no daily totals, targets or food log.</p>`,
+    `  <p><a href="/plate">The plate</a> · <a href="/nutrients">Nutrients</a></p>`,
+  ]);
 }
 {
   const h = headOf("src/foods/FoodsIndex.jsx", { title: "Foods, inside and out", lede: "Everyday foods, part by part, and where in each one the nutrients sit." });
@@ -534,6 +541,13 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
   const h = headOf("src/body/BodyPage.jsx", { title: "Digestion simulator", lede: "Follow a fruit from the first bite: where it goes, how its energy is extracted, stored and lost, with every rate sourced." });
   simplePage("/body", "Digestion simulator", { title: h.title || "Digestion simulator", lede: h.lede }, [
     `  <p>Sources for every rate are listed on the page. <a href="/foods/apple">Inside an apple</a> · <a href="/nutrients">Nutrients</a></p>`,
+  ]);
+}
+{
+  const h = headOf("src/active/ActivePage.jsx", { title: "Little missions for real days", lede: "Small missions to move, cook and rest, picked for your days. You decide what's enough." });
+  simplePage("/active", "Active mode", h, [
+    `  <p>Tell Relish about your days (school or work, kitchen, time, budget, the moving you enjoy) and get a batch of small missions, each linked to the article that explains why. No ranks, nothing that resets if you miss a day, nothing about your body: you pick a weekly "enough", and when you reach it you are done.</p>`,
+    `  <p><a href="/articles">All articles</a> · <a href="/plate/build">Build your plate</a></p>`,
   ]);
 }
 {
@@ -608,6 +622,7 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
     `- [All articles](${abs("/articles")}): every article, grouped by kind`,
     `- [Nutrients](${abs("/nutrients")}): one short, sourced article per nutrient (what it does, where to get it, how much, who is at risk); new ones every week`,
     `- [The plate](${abs("/plate")}): the interactive plate: build a day of meals and watch the nutrient bar fill`,
+    `- [Build your plate](${abs("/plate/build")}): type or say a meal in cups and spoons; USDA-sourced estimate, recipe and shopping list`,
     `- [Diya](${abs("/diya")}): who runs Relish, and coaching`,
     `- [Who it's for](${abs("/for")}): landing pages by reader (${AUD.map((x) => x.name).join(", ")})`,
     "",
@@ -622,6 +637,7 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
     ...AUD.map((x) => `- [${mdLinkText(x.name)}](${abs(`/for/${x.id}`)}): ${mdText(x.title)}`),
     `- [The Relish Arcade](${abs("/play")}): small games built on real food tables and sourced articles`,
     `- [Future You](${abs("/you")}): a character sheet of abilities and habits, never a body`,
+    `- [Active mode](${abs("/active")}): small missions to move, cook and rest, matched to your days; a weekly "enough", no ranks, nothing that resets`,
     `- [Full text of every article](${abs("/llms-full.txt")}): all articles concatenated`,
     "",
   ];

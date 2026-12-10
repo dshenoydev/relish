@@ -1,0 +1,277 @@
+{
+  "slug": "is-this-food-bad",
+  "title": "Is this food bad? Ask better",
+  "dek": "Rice, eggs, coffee, red meat, fruit, salt: swap 'is it bad?' for three questions. Compared with what, how much, how often?",
+  "skim": [
+    "Ask: compared with what, how much, and how often?",
+    "Keep rice but make some whole; eat whole fruit; keep processed meats occasional.",
+    "Pregnant, high LDL or a diagnosis? Ask your doctor how the answer changes."
+  ],
+  "hand": {
+    "word": "कितना",
+    "latin": "kitna",
+    "gloss": "how much"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Whenever one food is on trial at the dinner table",
+  "personas": ["P-V10", "P-V1", "P-F2", "P-H12"],
+  "intents": [
+    "is rice bad for you",
+    "are eggs bad for cholesterol",
+    "eggs and cholesterol",
+    "is milk bad for you",
+    "is red meat bad for you",
+    "is fruit too much sugar",
+    "is coffee bad for you",
+    "is coffee healthy",
+    "is salt bad",
+    "are carbs bad",
+    "is fruit juice healthy",
+    "is bacon bad",
+    "is this food bad",
+    "is it healthy",
+    "kya chawal kharab hai",
+    "kya anda healthy hai",
+    "es malo el arroz"
+  ],
+  "tags": ["science", "myths", "evidence", "single-foods"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-gaps",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Three better questions",
+      "steps": [
+        {
+          "text": "'Is rice bad?' 'Are eggs bad?' Every family has one food on trial. The verdict usually hangs on three things the question leaves out.",
+          "cue": "⚖️ food on trial",
+          "beats": [
+            "'Is rice bad?' 'Are eggs bad?'",
+            "Every family has one food on trial.",
+            "The verdict usually hangs on three things the question leaves out."
+          ],
+          "mark": "three things the question leaves out"
+        },
+        {
+          "text": "One: compared with what? White rice instead of nothing is a different question from white rice instead of brown rice or millets.",
+          "cue": "🆚 compared with",
+          "beats": [
+            "One: compared with what?",
+            "White rice instead of nothing is a different question from white rice instead of brown rice or millets."
+          ],
+          "mark": "compared with what?"
+        },
+        {
+          "text": "Two: how much? Three: how often? A spoon of achaar with lunch is not a jar a week. Dose is most of the story.",
+          "cue": "🥄 a spoon, not a jar",
+          "beats": [
+            "Two: how much? Three: how often?",
+            "A spoon of achaar with lunch is not a jar a week.",
+            "Dose is most of the story."
+          ],
+          "mark": "how much? Three: how often?"
+        },
+        {
+          "text": "Bonus question: who's asking? Pregnancy, a heart or kidney diagnosis, or some medicines can flip an answer that's fine for most people.",
+          "cue": "🙋 who's asking",
+          "beats": [
+            "Bonus question: who's asking?",
+            "Pregnancy, a heart or kidney diagnosis, or some medicines can flip an answer that's fine for most people."
+          ],
+          "mark": "who's asking?"
+        }
+      ]
+    },
+    {
+      "title": "Six foods, worked",
+      "steps": [
+        {
+          "text": "Rice? WHO wants most carbs from whole grains, vegetables, fruit and pulses, and names brown rice and millet. So: keep rice, make some whole, add dal.",
+          "cue": "🍚 rice",
+          "fact": {
+            "claim": "WHO's healthy diet fact sheet: carbohydrates should come primarily from whole grains, vegetables, fruits and pulses; whole grains include unprocessed maize, millet, oats, wheat and brown rice.",
+            "src": "who"
+          },
+          "beats": [
+            "Rice? WHO wants most carbs from whole grains, vegetables, fruit and pulses, and names brown rice and millet.",
+            "So: keep rice, make some whole, add dal."
+          ],
+          "mark": "keep rice, make some whole, add dal"
+        },
+        {
+          "text": "Eggs? Big studies of people mostly don't tie dietary cholesterol to heart disease, says the American Heart Association. Your overall pattern matters more.",
+          "cue": "🥚 eggs",
+          "fact": {
+            "claim": "AHA science advisory (Carson et al. 2020): observational studies generally do not show a significant association between dietary cholesterol and cardiovascular risk; guidance should focus on healthy dietary patterns such as Mediterranean-style and DASH.",
+            "src": "carson"
+          },
+          "beats": [
+            "Eggs? Big studies of people mostly don't tie dietary cholesterol to heart disease, says the American Heart Association.",
+            "Your overall pattern matters more."
+          ],
+          "mark": "Your overall pattern matters more."
+        },
+        {
+          "text": "Coffee? Across 201 meta-analyses, coffee was linked to benefit more often than harm, most at 3 to 4 cups a day. The exception: pregnancy.",
+          "cue": "☕ coffee",
+          "fact": {
+            "claim": "Poole et al. 2017 BMJ umbrella review (201 meta-analyses of observational research, 17 of interventional): coffee was more often associated with benefit than harm, with the largest relative risk reductions at 3 to 4 cups a day; harmful associations remained in pregnancy.",
+            "src": "poole"
+          },
+          "beats": [
+            "Coffee? Across 201 meta-analyses, coffee was linked to benefit more often than harm, most at 3 to 4 cups a day.",
+            "The exception: pregnancy."
+          ],
+          "mark": "The exception: pregnancy."
+        },
+        {
+          "text": "Red meat? Processed meat, like ham and sausages, has the strongest cancer evidence. WHO says meat can still fit a healthy diet, with limits on both.",
+          "cue": "🥓 red meat",
+          "fact": {
+            "claim": "WHO Q&A: processed meat is classified Group 1 (carcinogenic to humans) and red meat Group 2A (probably carcinogenic); meat can be part of a healthy diet, and many national guidelines advise limiting processed and red meat.",
+            "src": "whoMeat"
+          },
+          "beats": [
+            "Red meat? Processed meat, like ham and sausages, has the strongest cancer evidence.",
+            "WHO says meat can still fit a healthy diet, with limits on both."
+          ],
+          "mark": "with limits on both"
+        },
+        {
+          "text": "Fruit? Whole fruit counts toward WHO's 400 g of fruit and vegetables a day; juice counts as free sugar. Salt? Under 5 g a day for adults.",
+          "cue": "🍊 fruit, 🧂 salt",
+          "fact": {
+            "claim": "WHO: everyone over 10 should aim for at least 400 g of fruit and vegetables a day; free sugars include sugars naturally present in honey, syrups and fruit juices; adults should eat less than 5 g of salt a day.",
+            "src": "who"
+          },
+          "beats": [
+            "Fruit? Whole fruit counts toward WHO's 400 g of fruit and vegetables a day; juice counts as free sugar.",
+            "Salt? Under 5 g a day for adults."
+          ],
+          "mark": "juice counts as free sugar"
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Most 'is it bad' answers come from cohort studies: watch what people eat, see what happens. Good at finding links, weak at proving cause.",
+          "cue": "👥 cohorts",
+          "beats": [
+            "Most 'is it bad' answers come from cohort studies: watch what people eat, see what happens.",
+            "Good at finding links, weak at proving cause."
+          ],
+          "mark": "weak at proving cause"
+        },
+        {
+          "text": "That's why the coffee review itself asks for trials: 201 of its meta-analyses were observational, and only 17 tested coffee directly.",
+          "cue": "🧪 17 trials",
+          "fact": {
+            "claim": "Poole et al. 2017: 201 meta-analyses of observational research and 17 of interventional research; the authors say robust randomised controlled trials are needed to know whether the associations are causal.",
+            "src": "poole"
+          },
+          "beats": [
+            "That's why the coffee review itself asks for trials:",
+            "201 of its meta-analyses were observational, and only 17 tested coffee directly."
+          ],
+          "mark": "asks for trials"
+        },
+        {
+          "text": "Cancer labels measure certainty, not size. IARC says processed meat sharing a group with tobacco does NOT mean it's equally dangerous.",
+          "cue": "🏷️ certainty ≠ size",
+          "fact": {
+            "claim": "IARC Q&A (Vol. 114): processed meat is in the same group as tobacco smoking and asbestos, but this does NOT mean they are equally dangerous; the classifications describe the strength of the evidence, not the level of risk.",
+            "src": "iarc"
+          },
+          "beats": [
+            "Cancer labels measure certainty, not size.",
+            "IARC says processed meat sharing a group with tobacco does NOT mean it's equally dangerous."
+          ],
+          "mark": "measure certainty, not size"
+        },
+        {
+          "text": "Where it bends: in trials, eating more cholesterol than usual tended to raise LDL. LDL already high? Ask your doctor how eggs fit your plan.",
+          "cue": "↪️ it bends",
+          "fact": {
+            "claim": "AHA science advisory (Carson et al. 2020): in intervention trials, most meta-analyses link cholesterol intakes above current average levels to higher total or LDL cholesterol.",
+            "src": "carson"
+          },
+          "beats": [
+            "Where it bends: in trials, eating more cholesterol than usual tended to raise LDL.",
+            "LDL already high? Ask your doctor how eggs fit your plan."
+          ],
+          "mark": "Ask your doctor how eggs fit"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Guilty or not?",
+    "items": [
+      {
+        "q": "Across 201 meta-analyses, coffee was mostly…",
+        "options": ["Linked to harm", "Linked to benefit more often than harm", "Never studied"],
+        "answer": 1,
+        "why": "Benefit showed up more often than harm; pregnancy is the exception.",
+        "src": "poole"
+      },
+      {
+        "q": "Processed meat is in IARC's Group 1, like tobacco. That means…",
+        "options": ["It's as dangerous as smoking", "The evidence it can cause cancer is strong; the group says nothing about how big the risk is", "It's banned"],
+        "answer": 1,
+        "why": "The groups describe how sure the evidence is, not the size of the risk.",
+        "src": "iarc"
+      },
+      {
+        "q": "Which of these counts as free sugar for WHO?",
+        "options": ["Fruit juice", "A whole orange", "Plain dal"],
+        "answer": 0,
+        "why": "WHO counts sugars in fruit juice as free sugars; whole fruit counts toward your fruit and vegetables.",
+        "src": "who"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your three-question card",
+    "checklist": [
+      "Before 'is it bad?', ask: compared with what?",
+      "Then ask: how much, and how often?",
+      "Make some of your rice whole: brown rice or millets, with dal",
+      "Eat whole fruit; keep juice small",
+      "Keep ham, sausages and other processed meats occasional",
+      "Pregnant? Ask your doctor or midwife about coffee",
+      "LDL high? Ask your doctor how eggs fit"
+    ],
+    "shop": ["Brown rice", "Ragi or bajra flour", "Eggs", "Masoor dal", "Oranges", "Bananas", "Frozen mixed vegetables"],
+    "prompt": "Be my calm older sister who reads nutrition research properly.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs my doctor.\nI'll name one food my family argues about.\nFor that food, answer three questions: compared with what, how much, and how often. Say what kind of studies the answer comes from (trials or observational), and who the answer changes for (pregnancy, a diagnosis, medicines).\nNever invent a study or a number; say 'I'm not sure' when the evidence is thin.\nAsk me three questions first, then give me one practical swap for this week."
+  },
+  "careLine": "Pregnant, managing high LDL, kidney disease or diabetes, or on medicines that interact with food? Ask your doctor or a registered dietitian how a food fits your plan, and never stop or change a medicine on your own.",
+  "related": ["chai-and-coffee-math", "heart-in-a-desi-kitchen", "scary-food-headline", "how-we-know"],
+  "refs": {
+    "who": {
+      "title": "Healthy diet (fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    },
+    "carson": {
+      "title": "Dietary Cholesterol and Cardiovascular Risk: A Science Advisory From the American Heart Association",
+      "url": "https://doi.org/10.1161/CIR.0000000000000743"
+    },
+    "poole": {
+      "title": "Coffee consumption and health: umbrella review of meta-analyses of multiple health outcomes",
+      "url": "https://doi.org/10.1136/bmj.j5024"
+    },
+    "whoMeat": {
+      "title": "Cancer: Carcinogenicity of the consumption of red meat and processed meat",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/cancer-carcinogenicity-of-the-consumption-of-red-meat-and-processed-meat"
+    },
+    "iarc": {
+      "title": "Q&A on the carcinogenicity of the consumption of red meat and processed meat",
+      "url": "https://www.iarc.who.int/wp-content/uploads/2018/07/Monographs-QA_Vol114.pdf"
+    }
+  }
+}

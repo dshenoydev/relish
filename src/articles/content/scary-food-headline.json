@@ -1,0 +1,297 @@
+{
+  "slug": "scary-food-headline",
+  "title": "Scary food headline? Read this first",
+  "dek": "A four-line check before you panic: people or mice, linked or caused, how big, who said it. Then three headlines, worked.",
+  "skim": [
+    "Check: people or mice, linked or caused, how big, who said it.",
+    "Aspartame, processed meat, microplastics: real questions, smaller than the headlines.",
+    "Keep the boring basics; vegetables, fruit and moving more still stand."
+  ],
+  "hand": {
+    "word": "रुको",
+    "latin": "ruko",
+    "gloss": "wait a moment"
+  },
+  "kind": "science",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "The morning a food scare hits the news",
+  "personas": ["P-V11", "P-V10", "P-F2", "P-H12"],
+  "intents": [
+    "does red meat cause cancer",
+    "processed meat cancer",
+    "aspartame cancer",
+    "is aspartame safe",
+    "diet coke cancer",
+    "are artificial sweeteners safe",
+    "microplastics in food",
+    "microplastics in water",
+    "i saw a news story about food",
+    "new study says",
+    "a study said",
+    "scary food news",
+    "is it true that",
+    "how to read health news",
+    "relative risk vs absolute risk",
+    "news mein aaya"
+  ],
+  "tags": ["science", "misinformation", "evidence", "news"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-myths",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "The four-line check",
+      "steps": [
+        {
+          "text": "'Common sweetener linked to cancer.' Your stomach drops, and the diet soda in the fridge suddenly looks shifty. Before you clear the shelf, run four checks.",
+          "cue": "📰 7 am headline",
+          "beats": [
+            "'Common sweetener linked to cancer.'",
+            "Your stomach drops, and the diet soda in the fridge suddenly looks shifty.",
+            "Before you clear the shelf, run four checks."
+          ],
+          "mark": "run four checks"
+        },
+        {
+          "text": "One: people or mice? Two: linked or caused? A study that watched people can find a link. Only a fair test can show cause.",
+          "cue": "🐭 or 🧍",
+          "beats": [
+            "One: people or mice?",
+            "Two: linked or caused?",
+            "A study that watched people can find a link. Only a fair test can show cause."
+          ],
+          "mark": "people or mice?"
+        },
+        {
+          "text": "Three: how big? 'Raises risk' can mean a lot or a sliver. Ask: out of how many people, and compared with what?",
+          "cue": "📏 how big",
+          "beats": [
+            "Three: how big?",
+            "'Raises risk' can mean a lot or a sliver.",
+            "Ask: out of how many people, and compared with what?"
+          ],
+          "mark": "out of how many people"
+        },
+        {
+          "text": "Four: who said it? Often the hype starts before the news. Of 462 UK university press releases, a third claimed cause from studies that only showed links.",
+          "cue": "📣 the press release",
+          "fact": {
+            "claim": "Sumner et al. 2014 BMJ: of 462 press releases from 20 UK universities, 40% contained exaggerated advice, 33% exaggerated causal claims from correlational research, and 36% inferred human effects from animal research.",
+            "src": "sumner"
+          },
+          "beats": [
+            "Four: who said it?",
+            "Often the hype starts before the news.",
+            "Of 462 UK university press releases, a third claimed cause from studies that only showed links."
+          ],
+          "mark": "the hype starts before the news"
+        },
+        {
+          "text": "When the press release overstated cause, 81% of news stories did too. When it didn't, 18% did. So read the original, or tap the source pill.",
+          "cue": "🔗 the original",
+          "fact": {
+            "claim": "Sumner et al. 2014: when press releases contained exaggerated causal claims, 81% of news stories did too, versus 18% when the press release did not.",
+            "src": "sumner"
+          },
+          "beats": [
+            "When the press release overstated cause, 81% of news stories did too.",
+            "When it didn't, 18% did.",
+            "So read the original, or tap the source pill."
+          ],
+          "mark": "read the original"
+        }
+      ]
+    },
+    {
+      "title": "Three headlines, worked",
+      "steps": [
+        {
+          "text": "Aspartame: in 2023, WHO's cancer agency called it 'possibly carcinogenic' on limited evidence. WHO's food-safety experts kept the safe daily limit the same.",
+          "cue": "🥤 aspartame",
+          "fact": {
+            "claim": "WHO, 14 July 2023: IARC classified aspartame as Group 2B (possibly carcinogenic to humans) on limited evidence; JECFA reaffirmed the acceptable daily intake of 0–40 mg/kg body weight.",
+            "src": "whoAspartame"
+          },
+          "beats": [
+            "Aspartame: in 2023, WHO's cancer agency called it 'possibly carcinogenic' on limited evidence.",
+            "WHO's food-safety experts kept the safe daily limit the same."
+          ],
+          "mark": "kept the safe daily limit the same"
+        },
+        {
+          "text": "How far away is that limit? WHO's sum: a 70 kg adult would need more than 9 to 14 cans of diet soda a day, with no other aspartame.",
+          "cue": "🧮 9–14 cans",
+          "fact": {
+            "claim": "WHO: with 200 or 300 mg of aspartame per can, a 70 kg adult would need to drink more than 9–14 cans a day to exceed the acceptable daily intake, assuming no other intake.",
+            "src": "whoAspartame"
+          },
+          "beats": [
+            "How far away is that limit?",
+            "WHO's sum: a 70 kg adult would need more than 9 to 14 cans of diet soda a day, with no other aspartame."
+          ],
+          "mark": "more than 9 to 14 cans"
+        },
+        {
+          "text": "Processed meat: same cancer group as tobacco, which sounds terrifying. IARC says the group is about the strength of the evidence, NOT equal danger.",
+          "cue": "🌭 processed meat",
+          "fact": {
+            "claim": "IARC Q&A (Vol. 114): processed meat is Group 1 like tobacco smoking and asbestos, but this does NOT mean they are equally dangerous; the classifications describe the strength of the evidence, not the level of risk.",
+            "src": "iarc"
+          },
+          "beats": [
+            "Processed meat: same cancer group as tobacco, which sounds terrifying.",
+            "IARC says the group is about the strength of the evidence, NOT equal danger."
+          ],
+          "mark": "NOT equal danger"
+        },
+        {
+          "text": "The scale: about 34,000 cancer deaths a year worldwide are put down to diets high in processed meat, against about 1 million from smoking. Real, and much smaller.",
+          "cue": "📊 the scale",
+          "fact": {
+            "claim": "IARC Q&A: the Global Burden of Disease Project estimates about 34 000 cancer deaths per year worldwide are attributable to diets high in processed meat, compared with about 1 million per year from tobacco smoking.",
+            "src": "iarc"
+          },
+          "beats": [
+            "The scale: about 34,000 cancer deaths a year worldwide are put down to diets high in processed meat,",
+            "against about 1 million from smoking.",
+            "Real, and much smaller."
+          ],
+          "mark": "Real, and much smaller."
+        },
+        {
+          "text": "Microplastics: on limited data, WHO says those in drinking water don't appear to pose a health risk at current levels. It wants much more research.",
+          "cue": "💧 microplastics",
+          "fact": {
+            "claim": "WHO, 22 Aug 2019: based on limited information, microplastics in drinking water don't appear to pose a health risk at current levels; WHO calls for more research.",
+            "src": "whoMicro"
+          },
+          "beats": [
+            "Microplastics: on limited data, WHO says those in drinking water don't appear to pose a health risk at current levels.",
+            "It wants much more research."
+          ],
+          "mark": "It wants much more research."
+        }
+      ]
+    },
+    {
+      "title": "How we know",
+      "steps": [
+        {
+          "text": "Why these four checks? Each one matches a slip researchers have measured in press releases: mouse to human, link to cause, and advice the study didn't earn.",
+          "cue": "🔍 measured slips",
+          "fact": {
+            "claim": "Sumner et al. 2014 measured three kinds of exaggeration in press releases and news: advice to change behaviour, causal claims from correlational research, and inference to humans from animal research.",
+            "src": "sumner"
+          },
+          "beats": [
+            "Why these four checks?",
+            "Each one matches a slip researchers have measured in press releases:",
+            "mouse to human, link to cause, and advice the study didn't earn."
+          ],
+          "mark": "a slip researchers have measured"
+        },
+        {
+          "text": "The cost of whiplash: people who saw conflicting food news were more confused, and more likely to think scientists keep changing their minds.",
+          "cue": "🌀 whiplash",
+          "fact": {
+            "claim": "Nagler 2014: exposure to media reports of conflicting nutrition information (wine, fish, coffee) was associated with confusion and the belief that nutrition scientists keep changing their minds.",
+            "src": "nagler"
+          },
+          "beats": [
+            "The cost of whiplash:",
+            "people who saw conflicting food news were more confused, and more likely to think scientists keep changing their minds."
+          ],
+          "mark": "more confused"
+        },
+        {
+          "text": "Worse, that doubt can spill onto advice nobody disputes, like eating fruit and vegetables and moving more. That advice still stands.",
+          "cue": "🥦 still stands",
+          "fact": {
+            "claim": "Nagler 2014: such beliefs may lead people to doubt well-established recommendations, such as eating fruit and vegetables and exercising, which are not the subject of conflicting messages.",
+            "src": "nagler"
+          },
+          "beats": [
+            "Worse, that doubt can spill onto advice nobody disputes, like eating fruit and vegetables and moving more.",
+            "That advice still stands."
+          ],
+          "mark": "That advice still stands."
+        },
+        {
+          "text": "Our limits: we haven't checked every scary headline, and new studies land weekly. When one does, run the four checks before you change your plate.",
+          "cue": "🗓️ new ones weekly",
+          "beats": [
+            "Our limits: we haven't checked every scary headline, and new studies land weekly.",
+            "When one does, run the four checks before you change your plate."
+          ],
+          "mark": "run the four checks"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Panic or pause?",
+    "items": [
+      {
+        "q": "Processed meat is in the same cancer group as tobacco. That means…",
+        "options": ["It's as dangerous as smoking", "The evidence is strong, but the risk is much smaller", "It's safe"],
+        "answer": 1,
+        "why": "The groups describe how strong the evidence is; about 34,000 deaths a year versus about 1 million for smoking.",
+        "src": "iarc"
+      },
+      {
+        "q": "Where does a lot of health-news hype start?",
+        "options": ["Only in tabloids", "Often in the university press release", "In the study itself, always"],
+        "answer": 1,
+        "why": "When press releases exaggerated cause, 81% of news stories did too.",
+        "src": "sumner"
+      },
+      {
+        "q": "WHO's take on microplastics in drinking water?",
+        "options": ["Proven dangerous", "No apparent risk at current levels on limited data; more research needed", "Fully studied and safe"],
+        "answer": 1,
+        "why": "WHO says the data are limited and calls for more research.",
+        "src": "whoMicro"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your four-line check",
+    "checklist": [
+      "People or mice? Check before you worry",
+      "Linked or caused? Look for a fair test",
+      "How big? Ask 'out of how many?'",
+      "Who said it? Find the original study or agency page",
+      "Don't clear the fridge over one headline",
+      "Keep the basics: vegetables, fruit, pulses, moving more",
+      "Still anxious about a risk? Ask your doctor"
+    ],
+    "prompt": "Be my level-headed older sister who reads past the headline.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when a worry belongs with my doctor.\nI'll paste a scary food headline or news story.\nRun four checks: was it people or animals, did it show a link or a cause, how big is the risk in absolute terms, and who wrote or paid for the press release.\nLink me to the original study or an agency page (WHO, NIH, FDA) that I can open myself; if you can't find one, say so and never invent a source.\nEnd with one line: change something, wait for more, or ignore it.\nAsk me to paste the headline first."
+  },
+  "careLine": "A headline can't tell you your own risk. If you're worried because of your family history, a diagnosis or a symptom, talk to your doctor, and never stop or change a medicine because of a news story.",
+  "related": ["how-we-know", "who-paid-for-that-study", "forward-checker", "is-this-food-bad"],
+  "refs": {
+    "sumner": {
+      "title": "The association between exaggeration in health related science news and academic press releases: retrospective observational study",
+      "url": "https://doi.org/10.1136/bmj.g7015"
+    },
+    "whoAspartame": {
+      "title": "Aspartame hazard and risk assessment results released",
+      "url": "https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released"
+    },
+    "iarc": {
+      "title": "Q&A on the carcinogenicity of the consumption of red meat and processed meat",
+      "url": "https://www.iarc.who.int/wp-content/uploads/2018/07/Monographs-QA_Vol114.pdf"
+    },
+    "whoMicro": {
+      "title": "WHO calls for more research into microplastics and a crackdown on plastic pollution",
+      "url": "https://www.who.int/news/item/22-08-2019-who-calls-for-more-research-into-microplastics-and-a-crackdown-on-plastic-pollution"
+    },
+    "nagler": {
+      "title": "Adverse outcomes associated with media exposure to contradictory nutrition messages",
+      "url": "https://doi.org/10.1080/10810730.2013.798384"
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "slug": "feel-better-food-first",
+  "title": "Feeling off? What food can do",
+  "dek": "Sort \"off\" into energy, gut, sleep or mood. What food can change this week, what it can't, and when it's a doctor.",
+  "skim": [
+    "Name the feeling first: energy, gut, sleep or mood.",
+    "Try one food move for that feeling for a week, not a day.",
+    "Tired for weeks without a reason, or low for weeks: see a doctor."
+  ],
+  "hand": {
+    "word": "ठीक",
+    "latin": "theek",
+    "gloss": "alright"
+  },
+  "kind": "start",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time you feel off and wonder if food is the lever",
+  "personas": ["P-V2", "P-V22", "P-V38", "P-V33", "P-V23"],
+  "intents": [
+    "i want to feel better",
+    "how to feel better",
+    "i feel off",
+    "i feel gross all the time",
+    "i feel blah",
+    "i feel heavy",
+    "i feel sluggish",
+    "feel sluggish after eating",
+    "food makes me feel bad",
+    "i feel bad after i eat",
+    "i want to feel like myself again",
+    "feel good in my body",
+    "nourish myself",
+    "self care",
+    "wellness",
+    "i dont feel right",
+    "acha feel karna hai",
+    "quiero sentirme mejor",
+    "can food help my mood",
+    "constipated and tired"
+  ],
+  "tags": ["start", "feel-better", "energy", "gut", "sleep", "mood"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-low-spoon",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Sort the feeling first",
+      "steps": [
+        {
+          "text": "You're not ill. You're just off: heavy after lunch, flat by four, a bit low. You're hoping food is the fix. Sometimes it is.",
+          "cue": "🌫️ just off",
+          "beats": [
+            "You're not ill. You're just off:",
+            "heavy after lunch, flat by four, a bit low.",
+            "You're hoping food is the fix. Sometimes it is."
+          ],
+          "mark": "Sometimes it is."
+        },
+        {
+          "text": "Feeling tired has many causes. The NHS lists poor diet and little exercise, stress and low mood, plus conditions like anaemia, diabetes, sleep apnoea and thyroid problems.",
+          "cue": "🗂️ many causes",
+          "fact": {
+            "claim": "NHS, Tiredness and fatigue: causes include an unhealthy lifestyle (unhealthy diet, little exercise), stress, depression and life challenges, and conditions such as sleep apnoea, iron deficiency anaemia, diabetes and an overactive thyroid.",
+            "src": "nhsTired"
+          },
+          "beats": [
+            "Feeling tired has many causes.",
+            "The NHS lists poor diet and little exercise, stress and low mood,",
+            "plus conditions like anaemia, diabetes, sleep apnoea and thyroid problems."
+          ],
+          "mark": "Feeling tired has many causes."
+        },
+        {
+          "text": "So name yours: is it energy, gut, sleep or mood? Each has a different first move, and a different point where it's a doctor's job.",
+          "cue": "🏷️ name it",
+          "beats": [
+            "So name yours: is it energy, gut, sleep or mood?",
+            "Each has a different first move, and a different point where it's a doctor's job."
+          ],
+          "mark": "energy, gut, sleep or mood"
+        },
+        {
+          "text": "See a GP if you've been tired for a few weeks and don't know why, if it affects daily life, or if it comes with weight loss or mood changes.",
+          "cue": "🩺 GP, not urgent",
+          "fact": {
+            "claim": "NHS: see a GP (non-urgent) if you've been feeling tired for a few weeks and you're not sure why, your tiredness affects your daily life, or you feel tired and have other symptoms such as weight loss or mood changes.",
+            "src": "nhsTired"
+          },
+          "beats": [
+            "See a GP if you've been tired for a few weeks and don't know why,",
+            "if it affects daily life, or if it comes with weight loss or mood changes."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What food can do this week",
+      "steps": [
+        {
+          "text": "Energy: eat proper meals, and keep iron foods like dal, chana, palak and dried apricots in rotation. Heavy periods are a very common cause of low iron.",
+          "cue": "🔋 energy",
+          "fact": {
+            "claim": "NHS, Iron deficiency anaemia: heavy periods and pregnancy are very common causes; iron-rich foods include dark-green leafy vegetables, pulses, meat, dried fruit such as apricots, and fortified cereals.",
+            "src": "nhsIda"
+          },
+          "beats": [
+            "Energy: eat proper meals, and keep iron foods like dal, chana, palak and dried apricots in rotation.",
+            "Heavy periods are a very common cause of low iron."
+          ],
+          "mark": "keep iron foods"
+        },
+        {
+          "text": "Gut slow? Add fibre gradually: oats, a spoon of linseed, apples or grapes. Drink plenty, and walk daily. The NHS suggests all of these.",
+          "cue": "🌾 gut",
+          "fact": {
+            "claim": "NHS, Constipation: gradually increase fibre, add wheat bran, oats or linseed, include sorbitol-containing fruit such as apples, apricots and grapes, drink plenty of fluids, and a daily walk or run can help.",
+            "src": "nhsConstipation"
+          },
+          "beats": [
+            "Gut slow? Add fibre gradually: oats, a spoon of linseed, apples or grapes.",
+            "Drink plenty, and walk daily.",
+            "The NHS suggests all of these."
+          ],
+          "mark": "Add fibre gradually"
+        },
+        {
+          "text": "Heavy after big meals? Try a plate that's half sabzi and salad, and a short walk after. \"The morning after the feast\" has the rest.",
+          "cue": "🍛 heavy",
+          "beats": [
+            "Heavy after big meals?",
+            "Try a plate that's half sabzi and salad, and a short walk after.",
+            "\"The morning after the feast\" has the rest."
+          ],
+          "mark": "half sabzi and salad"
+        },
+        {
+          "text": "Sleep: in one small study, caffeine six hours before bed still cut sleep by more than an hour. Have your last chai by early afternoon.",
+          "cue": "☕ last chai",
+          "fact": {
+            "claim": "Drake et al. 2013: 12 healthy adults took 400 mg caffeine 0, 3 or 6 hours before bedtime; even at 6 hours, caffeine reduced objectively measured sleep by more than 1 hour.",
+            "src": "drake2013"
+          },
+          "beats": [
+            "Sleep: in one small study, caffeine six hours before bed still cut sleep by more than an hour.",
+            "Have your last chai by early afternoon."
+          ],
+          "mark": "last chai by early afternoon"
+        },
+        {
+          "text": "Mood: food is one piece, never the whole cure. \"Can food treat depression? Carefully\" says plainly what the trials show and what they don't.",
+          "cue": "🌤️ mood",
+          "beats": [
+            "Mood: food is one piece, never the whole cure.",
+            "\"Can food treat depression? Carefully\" says plainly what the trials show and what they don't."
+          ],
+          "mark": "one piece, never the whole cure"
+        }
+      ]
+    },
+    {
+      "title": "What food can't do",
+      "steps": [
+        {
+          "text": "If someone says you gasp, snort or choke in your sleep, tell a GP. No dinner fixes that, and it's a known cause of tiredness.",
+          "cue": "😴 snoring",
+          "fact": {
+            "claim": "NHS lists sleep apnoea among causes of tiredness and advises seeing a GP if you've been told you make gasping, snorting or choking noises when asleep.",
+            "src": "nhsTired"
+          },
+          "beats": [
+            "If someone says you gasp, snort or choke in your sleep, tell a GP.",
+            "No dinner fixes that, and it's a known cause of tiredness."
+          ],
+          "mark": "No dinner fixes that"
+        },
+        {
+          "text": "Never stop or change a medicine on your own to feel lighter or brighter. If you think a medicine is the cause, ask your doctor.",
+          "cue": "💊 ask first",
+          "beats": [
+            "Never stop or change a medicine on your own to feel lighter or brighter.",
+            "If you think a medicine is the cause, ask your doctor."
+          ]
+        },
+        {
+          "text": "Low for weeks, or thinking about not being here? Call or text 988 (US) or call Tele-MANAS 14416 (India). Free, any hour.",
+          "cue": "🤍 talk to someone",
+          "fact": {
+            "claim": "988 is the US Suicide & Crisis Lifeline: free, confidential, 24/7, by call or text.",
+            "src": "lifeline988"
+          },
+          "beats": [
+            "Low for weeks, or thinking about not being here?",
+            "Call or text 988 (US) or call Tele-MANAS 14416 (India). Free, any hour."
+          ]
+        },
+        {
+          "text": "Otherwise, pick one move from above and give it a week, not a day. Notice how you feel in words, not numbers.",
+          "cue": "📝 one week",
+          "beats": [
+            "Otherwise, pick one move from above and give it a week, not a day.",
+            "Notice how you feel in words, not numbers."
+          ],
+          "mark": "give it a week, not a day"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Food fix or doctor?",
+    "items": [
+      {
+        "q": "You've been tired for a month, sleep fine, and don't know why. Next step?",
+        "options": [
+          "An energy drink",
+          "A regular GP appointment",
+          "Cut out carbs"
+        ],
+        "answer": 1,
+        "why": "The NHS says a few weeks of unexplained tiredness is a reason to see a GP; it's non-urgent.",
+        "src": "nhsTired"
+      },
+      {
+        "q": "Your gut is slow. Which first move does the NHS suggest?",
+        "options": [
+          "A juice-only day",
+          "Fibre added gradually, plenty to drink, a daily walk",
+          "Skipping breakfast"
+        ],
+        "answer": 1,
+        "why": "Gradual fibre (oats, linseed, apples), fluids and a daily walk are the NHS self-help steps.",
+        "src": "nhsConstipation"
+      },
+      {
+        "q": "Coffee at 4 pm, bed at 10. Does it matter?",
+        "options": [
+          "No, it wears off in an hour",
+          "Yes: caffeine six hours before bed cut sleep by over an hour in one study",
+          "Only with sugar in it"
+        ],
+        "answer": 1,
+        "why": "In a small study, caffeine six hours before bed still reduced sleep by more than an hour.",
+        "src": "drake2013"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your feel-better card",
+    "checklist": [
+      "Name the feeling: energy, gut, sleep or mood",
+      "Energy: proper meals, with dal, chana or palak in rotation",
+      "Gut: add oats or linseed slowly, drink plenty, walk daily",
+      "Sleep: last chai or coffee by early afternoon",
+      "Give one move a week before you judge it",
+      "Tired for a few weeks without a reason: book a regular GP visit",
+      "Save 988 (US) and Tele-MANAS 14416 (India) for the low days"
+    ],
+    "shop": [
+      "Masoor dal",
+      "Canned chana",
+      "Frozen palak",
+      "Dried apricots",
+      "Rolled oats",
+      "Linseed",
+      "Apples",
+      "Grapes"
+    ],
+    "calendar": [
+      {
+        "title": "Last chai of the day",
+        "time": "14:00",
+        "minutes": 5,
+        "repeat": "daily",
+        "count": 7,
+        "note": "Caffeine late in the day can still cut your sleep at night."
+      }
+    ],
+    "prompt": "Be my calm older sister who reads the research. I feel off lately (tired, heavy, slow gut or a bit low) and I'm hoping food can help.\nGround rules: whole foods only, no supplements, no calorie counting, no fasting or 'reset' days, Indian home kitchen friendly, and tell me clearly when something needs a doctor instead of a food change.\nHelp me sort what I'm feeling into energy, gut, sleep or mood, and pick ONE food move to try for a week.\nIf what I describe sounds like it needs a GP (weeks of unexplained tiredness, weight loss, mood changes, choking in sleep, blood in stool), say so first.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "See a GP if you've been tired for a few weeks without knowing why, if it affects daily life, or with weight loss, mood changes, blood in your poo or choking noises in your sleep. Never stop a medicine on your own. In crisis, call or text 988 (US) or Tele-MANAS 14416 (India).",
+  "related": [
+    "more-energy-honestly",
+    "food-and-mood-careful",
+    "gut-trouble",
+    "the-day-after-the-feast"
+  ],
+  "refs": {
+    "nhsTired": {
+      "title": "Tiredness and fatigue (NHS)",
+      "url": "https://www.nhs.uk/conditions/tiredness-and-fatigue/"
+    },
+    "nhsIda": {
+      "title": "Iron deficiency anaemia (NHS)",
+      "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+    },
+    "nhsConstipation": {
+      "title": "Constipation (NHS)",
+      "url": "https://www.nhs.uk/conditions/constipation/"
+    },
+    "drake2013": {
+      "title": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/"
+    },
+    "lifeline988": {
+      "title": "988 Suicide & Crisis Lifeline",
+      "url": "https://988lifeline.org/"
+    }
+  }
+}

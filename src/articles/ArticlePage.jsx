@@ -19,6 +19,7 @@ import ReaderMenu from "./ReaderMenu";
 import Checkpoint from "./Checkpoint";
 import Takeaway from "./Takeaway";
 import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
+import ArticleNudge from "../active/ArticleNudge.jsx";
 import { ArticleCard } from "./ArticleCard";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
 import { artEntry, artSrc, artReal } from "./art";
@@ -208,6 +209,7 @@ export default function ArticlePage() {
         <Fold id="ar-take" icon={<WorldIcon name="list" size={20} />} title="Take it with you" preview={a.takeaway?.title || "Checklist, shopping list and reminders."}>
           <Takeaway a={a} />
         </Fold>
+        <ArticleNudge slug={slug} />
         <AgentsCant />
         <DiyaBlock sensitive={sensitive} />
         {related.length > 0 && (

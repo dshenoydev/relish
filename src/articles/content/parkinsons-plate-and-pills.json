@@ -1,0 +1,313 @@
+{
+  "slug": "parkinsons-plate-and-pills",
+  "title": "Parkinson's: plate and pills",
+  "dek": "Keep the protein, ask before moving it, a plain biscuit for pill nausea, fibre and water for the gut, tools for tremor.",
+  "skim": [
+    "Keep eating protein daily; ask your team before changing when you eat it.",
+    "Pills make you queasy? A small snack like a plain biscuit, plus water.",
+    "Fibre and fluids for constipation; weighted or swivel cutlery for tremor."
+  ],
+  "hand": {
+    "word": "दवा",
+    "latin": "dawa",
+    "gloss": "medicine"
+  },
+  "kind": "life",
+  "season": "any",
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "when": "Any time, for the person with Parkinson's or whoever cooks",
+  "personas": ["P-B21", "P-B24"],
+  "intents": [
+    "parkinsons food",
+    "parkinsons diet",
+    "parkinsons protein levodopa",
+    "does protein stop my levodopa",
+    "sinemet and protein",
+    "parkinsons constipation food",
+    "my dad has parkinsons what should he eat",
+    "parkinsons nausea after pills",
+    "parkinsons tremor eating",
+    "parkinson ka khana",
+    "levodopa with food",
+    "parkinsons pills wearing off after meal",
+    "carbidopa diet",
+    "cooking for husband with parkinsons",
+    "shaky hands spill food",
+    "weighted spoon",
+    "parkinsons iron tablets levodopa"
+  ],
+  "tags": ["parkinsons", "medicines", "caregiving", "older-adults", "disability"],
+  "sensitive": false,
+  "motif": "none",
+  "art": "scene-meals",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Keep the protein",
+      "steps": [
+        {
+          "text": "Papa read online that protein blocks his Parkinson's pills. Now he's pushing the dal away at lunch. Pause that plan. Here's what the experts actually say.",
+          "cue": "🍲 dal pushed away",
+          "beats": [
+            "Papa read online that protein blocks his Parkinson's pills.",
+            "Now he's pushing the dal away at lunch.",
+            "Pause that plan. Here's what the experts actually say."
+          ],
+          "mark": "Pause that plan."
+        },
+        {
+          "text": "Protein from food can affect how levodopa works in some people. But Parkinson's UK says most people with Parkinson's don't need to change how much protein they eat.",
+          "cue": "💊 some, not most",
+          "fact": {
+            "claim": "Parkinson's UK, medication and diet: protein from food can affect how levodopa works in some people; most people with Parkinson's do not need to change how much protein they eat.",
+            "src": "pukMeds"
+          },
+          "beats": [
+            "Protein from food can affect how levodopa works in some people.",
+            "But Parkinson's UK says most people with Parkinson's don't need to change how much protein they eat."
+          ],
+          "mark": "don't need to change how much protein"
+        },
+        {
+          "text": "It's more likely after years on levodopa, with wearing-off or on-off spells. Pills seem to fade after a big protein meal? Note the time and tell the team.",
+          "cue": "🕰️ note the time",
+          "fact": {
+            "claim": "Parkinson's UK: people who have taken levodopa for a long time and have motor fluctuations, such as wearing-off or on/off periods, are more likely to notice effects of protein.",
+            "src": "pukMeds"
+          },
+          "beats": [
+            "It's more likely after years on levodopa, with wearing-off or on-off spells.",
+            "Pills seem to fade after a big protein meal?",
+            "Note the time and tell the team."
+          ],
+          "mark": "Note the time and tell the team."
+        },
+        {
+          "text": "Don't cut the total protein. A specialist may suggest moving most of it to the evening, but only under their guidance. Ask before you change the timing.",
+          "cue": "🌙 ask first",
+          "fact": {
+            "claim": "Parkinson's UK: speak to your specialist, Parkinson's nurse or dietitian; a protein redistribution diet, with most protein eaten in the evening, may be suggested, but only under professional guidance. Do not reduce the total amount of protein you eat.",
+            "src": "pukMeds"
+          },
+          "beats": [
+            "Don't cut the total protein.",
+            "A specialist may suggest moving most of it to the evening, but only under their guidance.",
+            "Ask before you change the timing."
+          ],
+          "mark": "Don't cut the total protein."
+        },
+        {
+          "text": "No special diet is needed. Eat protein every day and vary it: dal, chana, eggs, fish, paneer, tofu, nuts. Same family dinner, nothing pushed away.",
+          "cue": "🥚 every day",
+          "fact": {
+            "claim": "Parkinson's UK, eating a balanced diet: there is no specific diet recommended for people with Parkinson's; include protein foods every day and vary them, from meat, fish and eggs to legumes, nuts and tofu.",
+            "src": "pukDiet"
+          },
+          "beats": [
+            "No special diet is needed.",
+            "Eat protein every day and vary it: dal, chana, eggs, fish, paneer, tofu, nuts.",
+            "Same family dinner, nothing pushed away."
+          ],
+          "mark": "Eat protein every day and vary it"
+        }
+      ]
+    },
+    {
+      "title": "Pills, nausea and the gut",
+      "steps": [
+        {
+          "text": "Queasy after the pills? It can be worse on an empty stomach. Parkinson's UK suggests taking them with a small snack, like a plain biscuit, and plenty of water.",
+          "cue": "🍪 plain biscuit",
+          "fact": {
+            "claim": "Parkinson's UK: some people feel sick after Parkinson's medicines, which may be worse on an empty stomach; try taking medication with a meal or a small snack, such as a plain biscuit, and drink plenty of water. If that doesn't help, see your GP or specialist.",
+            "src": "pukMeds"
+          },
+          "beats": [
+            "Queasy after the pills?",
+            "It can be worse on an empty stomach.",
+            "Parkinson's UK suggests taking them with a small snack, like a plain biscuit, and plenty of water."
+          ],
+          "mark": "a small snack, like a plain biscuit"
+        },
+        {
+          "text": "Always follow your specialist on when and how to take your medicine. Never stop or change a medicine on your own, even if a meal plan says so.",
+          "cue": "📋 the specialist's clock",
+          "fact": {
+            "claim": "Parkinson's UK: always follow advice from your specialist about when and how to take your medication.",
+            "src": "pukMeds"
+          },
+          "beats": [
+            "Always follow your specialist on when and how to take your medicine.",
+            "Never stop or change a medicine on your own, even if a meal plan says so."
+          ]
+        },
+        {
+          "text": "Constipation is common with Parkinson's. Fibre helps: whole grains, dal, fruit, sabzi. So do fluids; Parkinson's UK suggests about 6 to 8 glasses a day.",
+          "cue": "🥛 6 to 8 glasses",
+          "fact": {
+            "claim": "Parkinson's UK: constipation is common in Parkinson's; fibre supports digestion; aim for around 6 to 8 glasses of fluid a day, mainly water, to help prevent constipation.",
+            "src": "pukDiet"
+          },
+          "beats": [
+            "Constipation is common with Parkinson's.",
+            "Fibre helps: whole grains, dal, fruit, sabzi.",
+            "So do fluids; Parkinson's UK suggests about 6 to 8 glasses a day."
+          ],
+          "mark": "Fibre helps"
+        },
+        {
+          "text": "Iron tablets can make levodopa work less well, so they're usually taken 2 to 3 hours apart. Antacids shouldn't go down with the pills either. Ask the pharmacist.",
+          "cue": "⏳ space them out",
+          "fact": {
+            "claim": "Parkinson's UK: iron supplements, including multivitamins with iron, can reduce how well levodopa is absorbed; take iron at a different time, usually at least 2 to 3 hours apart. Antacids should not be taken at the same time as Parkinson's medicines.",
+            "src": "pukMeds"
+          },
+          "beats": [
+            "Iron tablets can make levodopa work less well, so they're usually taken 2 to 3 hours apart.",
+            "Antacids shouldn't go down with the pills either.",
+            "Ask the pharmacist."
+          ],
+          "mark": "Ask the pharmacist."
+        }
+      ]
+    },
+    {
+      "title": "Tremor at the table",
+      "steps": [
+        {
+          "text": "Shaky hands at dinner? Weighted utensils, about half a pound, can steady a tremor. Swivel spoons stay level, so the dal reaches your mouth, not your kurta.",
+          "cue": "🥄 weighted spoon",
+          "fact": {
+            "claim": "Michael J. Fox Foundation: weighted utensils weigh approximately one-half pound; swivel utensils use a swiveling mechanism that keeps the utensil level during tremors.",
+            "src": "mjff"
+          },
+          "beats": [
+            "Shaky hands at dinner?",
+            "Weighted utensils, about half a pound, can steady a tremor.",
+            "Swivel spoons stay level, so the dal reaches your mouth, not your kurta."
+          ],
+          "mark": "Swivel spoons stay level"
+        },
+        {
+          "text": "A plate guard gives you a wall to scoop against. A non-slip mat stops the thali wandering. Built-up handles are easier to grip. An occupational therapist can match tools to hands.",
+          "cue": "🍽️ plate guard",
+          "fact": {
+            "claim": "Michael J. Fox Foundation: plate guards support scooping; Dycem non-slip mats stabilise objects; built-up handle utensils are easier to grasp; it is highly recommended to see an occupational therapist who can assess abilities and match devices.",
+            "src": "mjff"
+          },
+          "beats": [
+            "A plate guard gives you a wall to scoop against.",
+            "A non-slip mat stops the thali wandering. Built-up handles are easier to grip.",
+            "An occupational therapist can match tools to hands."
+          ],
+          "mark": "a wall to scoop against"
+        },
+        {
+          "text": "Coughing or choking when eating needs an urgent doctor's visit. Swallowing problems are more likely with nervous-system conditions; a speech and language therapist can assess them.",
+          "cue": "🩺 coughing at meals",
+          "fact": {
+            "claim": "NHS dysphagia: risk is higher with neurological conditions; get an urgent GP appointment if you have difficulty swallowing or cough or choke when eating or drinking; a speech and language therapist may help.",
+            "src": "nhsDysphagia"
+          },
+          "beats": [
+            "Coughing or choking when eating needs an urgent doctor's visit.",
+            "Swallowing problems are more likely with nervous-system conditions;",
+            "a speech and language therapist can assess them."
+          ]
+        },
+        {
+          "text": "Cooking for a partner with Parkinson's? Keep the family food, keep the protein, and stick a list of questions for the Parkinson's nurse on the fridge.",
+          "cue": "📝 fridge list",
+          "beats": [
+            "Cooking for a partner with Parkinson's?",
+            "Keep the family food, keep the protein,",
+            "and stick a list of questions for the Parkinson's nurse on the fridge."
+          ],
+          "mark": "keep the protein"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "swipe",
+    "title": "Parkinson's plate check",
+    "items": [
+      {
+        "claim": "Everyone on levodopa should cut down on protein.",
+        "verdict": false,
+        "why": "Parkinson's UK says most people don't need to change how much protein they eat, and not to cut the total.",
+        "src": "pukMeds"
+      },
+      {
+        "claim": "Moving most protein to the evening is something to try on your own.",
+        "verdict": false,
+        "why": "Parkinson's UK says a protein redistribution diet is only for use under professional guidance.",
+        "src": "pukMeds"
+      },
+      {
+        "claim": "A plain biscuit with the pills can ease nausea.",
+        "verdict": true,
+        "why": "Parkinson's UK suggests a small snack such as a plain biscuit, and plenty of water.",
+        "src": "pukMeds"
+      },
+      {
+        "claim": "Iron tablets and levodopa go down best together.",
+        "verdict": false,
+        "why": "Iron can reduce how well levodopa is absorbed; take them at different times, usually 2 to 3 hours apart.",
+        "src": "pukMeds"
+      },
+      {
+        "claim": "Swivel spoons can help with tremor.",
+        "verdict": true,
+        "why": "The Michael J. Fox Foundation says swivel utensils stay level during tremors.",
+        "src": "mjff"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your Parkinson's plate card",
+    "checklist": [
+      "Keep protein at every day's meals: dal, eggs, paneer, fish, chana",
+      "If pills seem to fade after a protein meal, write down the time and tell the team",
+      "Ask the specialist or Parkinson's nurse before changing when you eat protein",
+      "Take pills with a plain biscuit if they make you queasy",
+      "Add fibre and keep a water glass in reach for constipation",
+      "Ask the pharmacist about iron tablets and antacids with levodopa",
+      "Ask for an occupational therapist about weighted or swivel cutlery"
+    ],
+    "shop": [
+      "Moong dal",
+      "Masoor dal",
+      "Canned chana",
+      "Eggs",
+      "Paneer",
+      "Tofu",
+      "Plain biscuits",
+      "Whole-wheat atta",
+      "Oats",
+      "Bananas",
+      "Frozen mixed vegetables"
+    ],
+    "prompt": "Be my food coach. I have Parkinson's (or I cook for someone who does) and I want everyday meals that fit around the medicines.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, never cut protein, never move protein or pill timing without my specialist's advice, and tell me when something needs my doctor or Parkinson's nurse.\nHelp me plan meals with protein every day, enough fibre and fluids for constipation, and easy snacks for taking pills when they make me queasy.\nSuggest dishes that are easier to eat with a tremor.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Your specialist, Parkinson's nurse or dietitian sets any change to protein timing; never stop or change a medicine on your own. Coughing or choking when eating needs an urgent doctor's visit; choking that stops breathing is 911.",
+  "related": ["one-hand-kitchen", "when-swallowing-is-hard", "feeding-a-parent", "strong-at-65"],
+  "refs": {
+    "pukDiet": {
+      "title": "Eating a balanced diet (Parkinson's UK)",
+      "url": "https://www.parkinsons.org.uk/support/managing-parkinsons/diet-and-food/food-groups"
+    },
+    "pukMeds": {
+      "title": "Parkinson's medication and your diet (Parkinson's UK)",
+      "url": "https://parkinsons.org.uk/node/1013461"
+    },
+    "mjff": {
+      "title": "In the Kitchen: Assistive Devices for People with Parkinson's (Michael J. Fox Foundation)",
+      "url": "https://www.michaeljfox.org/news/kitchen-assistive-devices-people-parkinsons"
+    },
+    "nhsDysphagia": {
+      "title": "Dysphagia (swallowing problems) (NHS)",
+      "url": "https://www.nhs.uk/conditions/swallowing-problems-dysphagia/"
+    }
+  }
+}

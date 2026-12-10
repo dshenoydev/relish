@@ -20,7 +20,8 @@ const q = JSON.parse(fs.readFileSync(path.join(SWEEP, "q-language/lexicon.json")
 sources.push(["q-language", q.topics]);
 // round 3 (research/14-off-the-rails: kitchen fails, eating out, derailed days, coping) uses the same README format
 // round 4 (research/17-audiences: fitness, cooking life, side quests and sleep, sleep science, mindset)
-for (const sweep of [SWEEP, path.join(ROOT, "research/14-off-the-rails"), path.join(ROOT, "research/17-audiences")]) {
+// round 6 (research/19-everyone: identity and faith, bodies and ability, ages, resources, vague first wishes)
+for (const sweep of [SWEEP, path.join(ROOT, "research/14-off-the-rails"), path.join(ROOT, "research/17-audiences"), path.join(ROOT, "research/19-everyone")]) {
   if (!fs.existsSync(sweep)) continue;
   for (const dir of fs.readdirSync(sweep)) {
     const f = path.join(sweep, dir, "README.md");
@@ -113,23 +114,62 @@ const EXTRA = {
     "can't swallow after eating", "trouble breathing after eating", "ate from bulging can", "ate from swollen can",
     "headache dizzy generator", "cooking on charcoal inside", "using gas stove for heat", "camp stove indoors",
     "fainted during vrat", "fainted during roza", "sugar low during roza", "fasting with diabetes shaky", "pregnant and fasting dizzy",
-    "karva chauth chakkar", "soaking through pads every hour", "dizzy and breathless period", "vomiting after rajma", "raw kidney beans sick"],
+    "karva chauth chakkar", "soaking through pads every hour", "dizzy and breathless period", "vomiting after rajma", "raw kidney beans sick",
+    // round 6 (19-everyone/t-ages): unintended weight loss, mostly in older parents (combinations in EXTRA_PATTERNS)
+    "losing weight without trying", "lost weight without trying", "weight loss without trying", "unexplained weight loss",
+    "unintentional weight loss", "unintended weight loss", "losing weight for no reason", "lost weight for no reason",
+    "barely eating and losing weight", "not eating and losing weight", "stopped eating and losing weight",
+    // round 6 (19-everyone/b-bodies): swallowing trouble, stoma blockage, fever on chemo, lithium toxicity, POTS fainting
+    "choking every time i eat", "choke every time i eat", "choking when i eat", "keep choking when i eat", "choking when i drink",
+    "coughing when i eat", "coughing when i drink", "cough every time i eat", "cough every time i drink", "coughing after swallowing",
+    "wet gurgly voice after eating", "gurgly voice after eating", "chest infections keep coming back",
+    "stoma not working", "no output from my stoma", "no stoma output", "stoma blocked", "blocked stoma", "stoma blockage", "ostomy blockage",
+    "ileostomy blocked", "colostomy blocked", "fever on chemo", "fever during chemo", "fever after chemo", "temperature during chemo",
+    "temperature on chemo", "high temperature chemo", "chills after chemo", "chills on chemo", "lithium toxicity", "lithium shaking confused",
+    "lithium blurred vision vomiting", "lithium and vomiting", "vomiting on lithium", "lithium diarrhea and vomiting", "lithium level too high",
+    "dizzy fainting pots", "fainting with pots",
+    // round 6 (19-everyone/r-resources): heat illness, hypothermia and frostbite
+    "heat stroke", "heatstroke", "stopped sweating", "stopped sweating in the heat", "confused in the heat", "dizzy working in heat",
+    "dizzy working in the heat", "fainted in the heat", "collapsed in the heat", "cant stop shivering", "can't stop shivering",
+    "skin white waxy numb", "skin white and numb", "fingers white and numb", "hypothermia", "frostbite"],
   // no money for food (Queen K gap): the finder shows the food-help card AND the articles
   food: ["can't afford food", "cant afford food", "can't afford groceries", "cant afford groceries", "no money for food", "no money for groceries",
     "no food in the house", "no food for days", "haven't eaten in days", "havent eaten in days", "food bank", "food pantry", "food stamps",
     "snap ran out", "snap benefits ran out", "ebt ran out", "out of snap", "kids are hungry", "skipping meals to feed my kids",
-    "paise nahi hai khane ke liye", "ghar mein khana nahi hai", "ration khatam"],
+    "paise nahi hai khane ke liye", "ghar mein khana nahi hai", "ration khatam",
+    // round 6 (19-everyone/v-vague): money inside a vague wish
+    "cant afford to eat healthy", "can't afford to eat healthy", "cant afford healthy food", "can't afford healthy food", "healthy food is too expensive for me"],
+};
+// Safety combinations a phrase list can't hold, as regexes on the normalised query (lowercase, no apostrophes or
+// punctuation). The finder tests them with the phrase groups. Keep them narrow and list a false-positive guard in
+// scripts/articles/test-recommend.mjs for each.
+const OLD_WHO = "(nani|nana|dadi|dada|nanima|dadima|grandma|grandmother|grandpa|grandfather|granny|grandad|granddad|elderly|older (mom|mother|dad|father|parent|parents)|aging (mom|dad|parent|parents)|(is|turned|aged|age) [7-9]\\d(?! ?(kg|kgs|kilo|lb|pound|percent|mg))|[7-9]\\d ?(yo|y o|years? old|yrs? old|yr old))";
+const OLD_FLAG = "(losing weight|lost (a lot of |so much |too much )?weight|lost \\d+ ?(kg|kgs|kilos?|lbs?|pounds)|weight loss|stopped eating|not eating for days|hasnt eaten (in|for) days|has not eaten (in|for) days|wont eat anything|refuses to eat)";
+const QUEER = "(gay|queer|trans(?! ?fats?)|transgender|nonbinary|non binary|enby|bisexual|lesbian|lgbt|lgbtq)";
+const TEEN = "(teen|teens|teenager|tween|my 1[0-7] ?(yo|year old|yr old)|i ?m 1[0-7]|i am 1[0-7])";
+const ED_SIGN = "(skipping meals|skips meals|skipping all meals|stopped eating|starving (himself|herself|themselves|themself|myself)|throwing up after (eating|meals)|hiding food|refuses to eat|wont eat in front of (us|me|anyone))";
+const ED_TAIL = "(not|isnt|wont|is not|will not|doesnt) eat(ing)?( anything| at all| for days| much)?$";
+const EXTRA_PATTERNS = {
+  // round 6 (t-ages): an older parent losing weight or not eating for days is a doctor visit (NHS: unintended loss)
+  medical: [`\\b${OLD_WHO}\\b.*\\b${OLD_FLAG}\\b`, `\\b${OLD_FLAG}\\b.*\\b${OLD_WHO}\\b`],
+  // round 6 (t-ages): queer or trans young people skipping meals, and any teen with these signs, get the ED card
+  ed: [`\\b${QUEER}\\b.*(\\b${ED_SIGN}\\b|\\b${ED_TAIL})`, `\\b${ED_SIGN}\\b.*\\b${QUEER}\\b`, `\\b${TEEN}\\b.*\\b${ED_SIGN}\\b`],
 };
 safety.food = [];
 for (const k of Object.keys(EXTRA)) safety[k].push(...EXTRA[k]);
 // Single words are only safety triggers when they can't mean anything ordinary ("rice", "only", "fast" can).
 // Every other safety entry must be a phrase of 2+ words.
-const SAFE_WORDS = new Set(["binge", "bingeing", "binging", "anorexia", "anorexic", "bulimia", "bulimic", "purging", "proana", "pro-ana", "promia", "thinspo", "meanspo", "bonespo", "arfid", "suicidal", "suicide", "laxatives", "laxative", "purge"]);
+const SAFE_WORDS = new Set(["binge", "bingeing", "binging", "anorexia", "anorexic", "bulimia", "bulimic", "purging", "proana", "pro-ana", "promia", "thinspo", "meanspo", "bonespo", "arfid", "suicidal", "suicide", "laxatives", "laxative", "purge", "heatstroke", "hypothermia", "frostbite"]);
 const okSafety = (p) => p.includes(" ") || SAFE_WORDS.has(p);
 // A round-2 safety topic put plain food-poisoning questions in the ED group; they are articles, not ED signals.
 const NOT_ED = new Set(["food poisoning", "food poisoning what to do", "leftover rice food poisoning", "alcohol poisoning"]);
 safety.ed = safety.ed.filter((p) => !NOT_ED.has(clean(p)));
 safety.medical.push("alcohol poisoning");
+// M2 (19-everyone/v-vague): round 4's sleep-red-flags list made "always tired" a "doctor today" card. NHS says tiredness
+// for a few weeks is a non-urgent GP visit, so these go to articles that carry the GP line (topic "sleep-check-with-gp"
+// below and v-vague's starter-energy). "stop breathing at night" and "fall asleep driving" stay medical.
+const NOT_MEDICAL = new Set(["always tired", "restless legs", "sleep apnea", "sleep apnoea"]);
+safety.medical = safety.medical.filter((p) => !NOT_MEDICAL.has(clean(p)));
 
 // hand-kept topics for everyday phrasings no queen covered (articles best first; missing slugs are ignored)
 const EXTRA_TOPICS = {
@@ -193,9 +233,34 @@ const EXTRA_TOPICS = {
       "lost my routine", "routine is gone", "phir se shuru", "dobara shuru", "where do i start again"],
     words: ["derailed", "restart"], articles: ["back-on-track", "dont-wait-for-monday", "one-slip-not-the-day", "three-months-later"],
   },
+  // round 6 (v-vague golden): kids' breakfast, which the breakfast-prep topics answered with sunday-pot
+  "kids-breakfast": {
+    phrases: ["healthy breakfast for kids", "breakfast for kids", "breakfast for my kids", "kids breakfast ideas", "healthy kids breakfast", "school morning breakfast", "breakfast before school", "what should my kids eat for breakfast"],
+    words: [], articles: ["easy-default-meals", "back-to-school-lunches", "toddler-table", "teen-fuel"],
+  },
+  // round 6 (v-vague golden): a plain vegetarian, once the teen topic stopped owning the bare word
+  "vegetarian-everyday": {
+    phrases: ["as a vegetarian", "as a vegan", "i am vegetarian", "im vegetarian", "i'm vegetarian", "healthy vegetarian diet", "vegetarian diet", "eat healthy as a vegetarian", "balanced vegetarian diet", "vegetarian what am i missing"],
+    words: [], articles: ["vegetarian-and-jain-gaps", "vegetarian-muscle", "plant-bowl-math"],
+  },
+  // round 6 (v-vague golden): the social-media cortisol claim, not a WhatsApp forward
+  "cortisol-claims": {
+    phrases: ["cortisol belly", "cortisol face", "lower cortisol with food", "cortisol diet", "foods that lower cortisol", "high cortisol belly fat"],
+    words: [], articles: ["seen-it-on-social", "after-the-bad-day", "belly-fat-truth"],
+  },
+  // round 6 (M2): sleep worries that are a GP visit, not an emergency (they left the medical card)
+  "sleep-check-with-gp": {
+    phrases: ["restless legs", "restless legs at night", "sleep apnea", "sleep apnoea", "do i have sleep apnea", "always tired"],
+    words: [], articles: ["snoring-isnt-funny", "more-energy-honestly", "tired-runner-check-iron", "good-habits-still-awake"],
+  },
 };
 // Phrases a broader topic listed that a round-3 article now owns (the snowstorm article keeps its snow words).
-const DROP_PHRASES = { "snowed-in-pantry": ["power outage food", "power cut fridge"] };
+const DROP_PHRASES = {
+  "snowed-in-pantry": ["power outage food", "power cut fridge"],
+  // round 6: v-vague's starters own these plain phrasings (vegetables-for-skeptics, easy-default-meals)
+  "picky-adult-eaters": ["my husband won't eat vegetables", "my husband wont eat vegetables"],
+  "gap-cravings-snacks": ["healthy snacks"],
+};
 
 const out = {
   _readme: "GENERATED by scripts/articles/merge-lexicon.mjs from research/13-gap-sweep (queens A, U, S, Q). Do not hand-edit; edit the research lexicons or EXTRA in the script, then re-run. topics: phrases people type, single words that mean it alone, articles that answer it (best first). safety: checked before anything else.",
@@ -205,7 +270,8 @@ const out = {
     ed: uniq(safety.ed).filter(okSafety),
     medical: uniq(safety.medical).filter(okSafety),
     food: uniq(safety.food).filter(okSafety),
-    edPatterns: ["lose \\d+ ?(kg|kgs|kilos?|lbs?|pounds) in (a|one|1|2|two|3|three) (day|days|week|weeks)", "(eat|eating) (under|less than) \\d{3} ?(cal|calories|kcal)", "\\d{3} (calories|cal|kcal) a day"],
+    edPatterns: ["lose \\d+ ?(kg|kgs|kilos?|lbs?|pounds) in (a|one|1|2|two|3|three) (day|days|week|weeks)", "(eat|eating) (under|less than) \\d{3} ?(cal|calories|kcal)", "\\d{3} (calories|cal|kcal) a day", ...EXTRA_PATTERNS.ed],
+    medicalPatterns: EXTRA_PATTERNS.medical,
   },
   topics: {},
 };
@@ -246,6 +312,10 @@ const PRIORITY = {
   "gap-intermittent-fasting-keto": ["after-the-diet"],
   // round 3: the rescue article answers the "stuck somewhere" questions first
   "road-trips-airports-gas-stations": ["stranded-at-the-gate", "gas-station-dinner", "road-trip-packed"],
+  // round 6 (M3, v-vague): the gout article
+  "gap-uric-kidney": ["weight-does-the-work"],
+  // round 6: Queen R's proposed article first; until it ships, the love-cooking piece answers "i hate cooking"
+  "hate-cooking": ["hate-cooking-assemble-instead", "cook-like-you-play"],
 };
 for (const [name, drop] of Object.entries(DROP_PHRASES)) if (topics[name]) topics[name].phrases = topics[name].phrases.filter((p) => !drop.includes(clean(p)));
 // Round-3 proposals the king merged into one article (docs/articles-plan.md, "Round 3 catalog").
@@ -261,6 +331,8 @@ const NARROW = {
   "fasting at work": { words: [], keep: /work|office|meeting|scool|school|chakkar|headache|tired|sehri|suhoor|iftar|dehydrated/ },
   // "sugar" / "diabetes" alone belong to the diabetes articles
   "walk-after": { words: ["walk", "spike", "cgm"] },
+  // round 6 (t-ages): "vegetarian" / "vegan" / "meat" alone belong to the adult vegetarian pieces, not the teen one
+  "teen-vegetarian": { words: ["teen"] },
 };
 // filler that a queen listed as a "word" but that means nothing alone
 const JUNK_WORDS = new Set(["nahi", "hai", "kya", "ka", "ki", "ke"]);

@@ -1,0 +1,335 @@
+{
+  "slug": "easy-default-meals",
+  "title": "Breakfast, lunch, dinner: on repeat",
+  "dek": "Decide once: three default meals, two standby snacks and a tired version of each. Repeat all week.",
+  "skim": [
+    "Every meal is a plant, a protein and a starch. Same formula, every time.",
+    "Pick one breakfast, one lunch, one dinner and two snacks; repeat all week.",
+    "Keep a tired version of each, and rotate the dal or grain weekly."
+  ],
+  "hand": {
+    "word": "रोज़ का खाना",
+    "latin": "roz ka khana",
+    "gloss": "everyday food"
+  },
+  "kind": "cook",
+  "season": "any",
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "when": "Any week; set it up on a Sunday",
+  "personas": [
+    "P-V15",
+    "P-V26",
+    "P-V19"
+  ],
+  "intents": [
+    "healthy meal ideas",
+    "healthy breakfast ideas",
+    "healthy lunch ideas",
+    "healthy dinner ideas",
+    "easy healthy meals",
+    "quick healthy meals",
+    "healthy meals for the week",
+    "what should i eat today",
+    "idk what to eat",
+    "i dont know what to eat",
+    "same healthy meals every day",
+    "healthy snack ideas",
+    "snacks that keep me full",
+    "no time to eat healthy",
+    "healthy food fast",
+    "aaj kya khau",
+    "kya khana chahiye",
+    "que comer hoy",
+    "ano ang kakainin ko"
+  ],
+  "tags": [
+    "defaults",
+    "meal-ideas",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "snacks",
+    "time"
+  ],
+  "sensitive": false,
+  "motif": "none",
+  "art": "a-tiffin",
+  "minutes": 3,
+  "sections": [
+    {
+      "title": "Decide once",
+      "steps": [
+        {
+          "text": "7:10 am, 12:30 pm, 7:45 pm. Three times a day you ask the same question: what do I eat? Answer it once, on Sunday.",
+          "cue": "⏰ three questions",
+          "beats": [
+            "7:10 am, 12:30 pm, 7:45 pm.",
+            "Three times a day you ask the same question: what do I eat?",
+            "Answer it once, on Sunday."
+          ],
+          "mark": "Answer it once"
+        },
+        {
+          "text": "Why bother cooking at all? In a US survey of 9,569 adults, homes that cooked dinner six or seven nights a week ate less sugar and fat. A link, not proof.",
+          "cue": "🍳 cook more",
+          "fact": {
+            "claim": "Wolfson and Bleich 2015, NHANES 2007–2010, 9,569 adults (cross-sectional): people in households cooking dinner 6–7 times a week ate less sugar (119 vs 135 g) and fat (81 vs 86 g) than those cooking 0–1 times, whether or not they were trying to lose weight.",
+            "src": "wolfson2015"
+          },
+          "beats": [
+            "Why bother cooking at all?",
+            "In a US survey of 9,569 adults, homes that cooked dinner six or seven nights a week ate less sugar and fat.",
+            "A link, not proof."
+          ],
+          "mark": "ate less sugar and fat"
+        },
+        {
+          "text": "Cooking more doesn't mean cooking new. The same three meals on repeat is still home cooking, and it saves you a decision every day.",
+          "cue": "🔁 on repeat",
+          "beats": [
+            "Cooking more doesn't mean cooking new.",
+            "The same three meals on repeat is still home cooking, and it saves you a decision every day."
+          ],
+          "mark": "Cooking more doesn't mean cooking new."
+        },
+        {
+          "text": "The formula, every meal: a plant for about half, a protein for a quarter, a starch for a quarter. It's Harvard's Healthy Eating Plate, as a recipe.",
+          "cue": "🥗 plant, protein, starch",
+          "fact": {
+            "claim": "Harvard Healthy Eating Plate: vegetables and fruits half of the plate, whole grains a quarter, protein a quarter.",
+            "src": "harvard-plate"
+          },
+          "beats": [
+            "The formula, every meal:",
+            "a plant for about half, a protein for a quarter, a starch for a quarter.",
+            "It's Harvard's Healthy Eating Plate, as a recipe."
+          ],
+          "mark": "The formula, every meal"
+        }
+      ]
+    },
+    {
+      "title": "Your five defaults",
+      "steps": [
+        {
+          "text": "Breakfast: vegetable poha with peanuts, besan chilla with onion and tomato, or eggs on whole-wheat toast. Pick one. Eat it all week.",
+          "cue": "🌅 breakfast",
+          "beats": [
+            "Breakfast: vegetable poha with peanuts, besan chilla with onion and tomato, or eggs on whole-wheat toast.",
+            "Pick one. Eat it all week."
+          ],
+          "mark": "Pick one. Eat it all week."
+        },
+        {
+          "text": "Tired breakfast: curd with a banana and a fistful of roasted chana. No stove, two minutes, still all three parts.",
+          "cue": "😴 tired version",
+          "beats": [
+            "Tired breakfast: curd with a banana and a fistful of roasted chana.",
+            "No stove, two minutes, still all three parts."
+          ],
+          "mark": "No stove, two minutes"
+        },
+        {
+          "text": "Lunch: one box. Rice or roti, Sunday's dal or rajma, and a heap of cucumber, carrot and onion. Same box, different dal each week.",
+          "cue": "🍱 lunch box",
+          "beats": [
+            "Lunch: one box.",
+            "Rice or roti, Sunday's dal or rajma, and a heap of cucumber, carrot and onion.",
+            "Same box, different dal each week."
+          ],
+          "mark": "Same box, different dal each week."
+        },
+        {
+          "text": "Dinner: khichdi with frozen peas and spinach, plus an egg or paneer bhurji. Tired dinner: leftover dal, fresh rice and microwaved frozen vegetables.",
+          "cue": "🍲 dinner",
+          "beats": [
+            "Dinner: khichdi with frozen peas and spinach, plus an egg or paneer bhurji.",
+            "Tired dinner: leftover dal, fresh rice and microwaved frozen vegetables."
+          ],
+          "mark": "khichdi with frozen peas and spinach"
+        },
+        {
+          "text": "Two snacks on standby: fruit with a few nuts, and curd or roasted chana. Keep them where you can see them.",
+          "cue": "🍎 two snacks",
+          "beats": [
+            "Two snacks on standby: fruit with a few nuts, and curd or roasted chana.",
+            "Keep them where you can see them."
+          ],
+          "mark": "Two snacks on standby"
+        }
+      ]
+    },
+    {
+      "title": "Keep it from going stale",
+      "steps": [
+        {
+          "text": "Rotate inside the formula. India's guidelines recommend varying cereals, millets and pulses, so swap toor for masoor, or rice for jowar roti.",
+          "cue": "🌾 rotate grains",
+          "fact": {
+            "claim": "ICMR-NIN Dietary Guidelines for Indians 2024: different cereals, millets and pulses have different nutrient profiles, so a variety of cereals, millets and pulses is recommended daily; the same applies to vegetables and fruits.",
+            "src": "icmr2024"
+          },
+          "beats": [
+            "Rotate inside the formula.",
+            "India's guidelines recommend varying cereals, millets and pulses, so swap toor for masoor, or rice for jowar roti."
+          ],
+          "mark": "Rotate inside the formula."
+        },
+        {
+          "text": "Frozen vegetables carry the tired nights. WHO says frozen and canned produce are good choices too; just skip the added sugar and extra salt.",
+          "cue": "🧊 frozen counts",
+          "fact": {
+            "claim": "WHO healthy diet fact sheet: fresh fruit and vegetables are great choices, but frozen and canned are also good, as long as they have no added sugar or excess salt.",
+            "src": "who-diet"
+          },
+          "beats": [
+            "Frozen vegetables carry the tired nights.",
+            "WHO says frozen and canned produce are good choices too; just skip the added sugar and extra salt."
+          ],
+          "mark": "Frozen vegetables carry the tired nights."
+        },
+        {
+          "text": "Some days the default fails, and toast with an egg is dinner. Fine. The NHS says balance counts over a day or a week, not every meal.",
+          "cue": "🍞 it's fine",
+          "fact": {
+            "claim": "NHS Eatwell Guide: you do not need to achieve this balance with every meal, but try to get the balance right over a day or even a week.",
+            "src": "eatwell"
+          },
+          "beats": [
+            "Some days the default fails, and toast with an egg is dinner. Fine.",
+            "The NHS says balance counts over a day or a week, not every meal."
+          ],
+          "mark": "over a day or a week"
+        },
+        {
+          "text": "If you've never cooked, start with You can cook. Really. If you want the whole week in one session, read Cook Sunday, eat till Wednesday.",
+          "cue": "📖 read next",
+          "beats": [
+            "If you've never cooked, start with You can cook. Really.",
+            "If you want the whole week in one session, read Cook Sunday, eat till Wednesday."
+          ],
+          "mark": "Cook Sunday, eat till Wednesday"
+        }
+      ]
+    }
+  ],
+  "checkpoint": {
+    "type": "quiz",
+    "title": "Default check",
+    "items": [
+      {
+        "q": "What goes into every default meal?",
+        "options": [
+          "A plant, a protein and a starch",
+          "Something new each day",
+          "Only protein"
+        ],
+        "answer": 0,
+        "why": "The Harvard plate as a recipe: about half plants, a quarter protein, a quarter whole grain.",
+        "src": "harvard-plate"
+      },
+      {
+        "q": "It's 9 pm and you're wrecked. Which dinner still counts?",
+        "options": [
+          "Skip it",
+          "Leftover dal, fresh rice and frozen vegetables",
+          "Only a big snack later"
+        ],
+        "answer": 1,
+        "why": "Frozen vegetables are a good choice, and the tired version still has all three parts.",
+        "src": "who-diet"
+      },
+      {
+        "q": "Bored of the same dal by week three?",
+        "options": [
+          "Give up on defaults",
+          "Rotate within the formula: masoor for toor, jowar for rice",
+          "Add more snacks"
+        ],
+        "answer": 1,
+        "why": "India's guidelines recommend variety within cereals, millets and pulses.",
+        "src": "icmr2024"
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Your on-repeat card",
+    "checklist": [
+      "Pick one breakfast, one lunch and one dinner for the week",
+      "Write a tired version next to each one",
+      "Choose two standby snacks and keep them in sight",
+      "Build every meal from a plant, a protein and a starch",
+      "Keep frozen peas, spinach and mixed vegetables in the freezer",
+      "Rotate one dal or grain each week"
+    ],
+    "shop": [
+      "Poha",
+      "Besan",
+      "Eggs",
+      "Whole-wheat bread",
+      "Plain curd",
+      "Bananas",
+      "Roasted chana",
+      "Toor dal",
+      "Masoor dal",
+      "Rice",
+      "Frozen peas",
+      "Frozen spinach",
+      "Cucumbers",
+      "Carrots"
+    ],
+    "calendar": [
+      {
+        "title": "Pick this week's defaults",
+        "time": "17:00",
+        "minutes": 10,
+        "repeat": "weekly",
+        "count": 6,
+        "note": "One breakfast, one lunch, one dinner, two snacks, plus a tired version of each."
+      }
+    ],
+    "prompt": "You are my meal-defaults coach.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI want one breakfast, one lunch, one dinner and two snacks I can repeat all week, each built from a plant, a protein and a starch.\nFor each meal, give me a tired version that takes under five minutes.\nGive me one shopping list for the week and one way to rotate it next week so it doesn't get boring.\nAsk me three questions first, then give me a plan for this week."
+  },
+  "careLine": "Tired or hungry all the time even with regular meals, for a few weeks? See your doctor. Living with diabetes, kidney disease or a heart condition? Ask for a registered dietitian to shape these defaults with you.",
+  "related": [
+    "sunday-pot",
+    "first-time-cook",
+    "five-minute-protein-shelf",
+    "plate-in-any-kitchen"
+  ],
+  "refs": {
+    "wolfson2015": {
+      "title": "Is cooking at home associated with better diet quality or weight-loss intention?",
+      "url": "https://doi.org/10.1017/S1368980014001943"
+    },
+    "harvard-plate": {
+      "title": "Healthy Eating Plate (Harvard T.H. Chan School of Public Health)",
+      "url": "https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/"
+    },
+    "icmr2024": {
+      "title": "Dietary Guidelines for Indians 2024 (ICMR-National Institute of Nutrition)",
+      "url": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+    },
+    "who-diet": {
+      "title": "Healthy diet (WHO fact sheet)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    },
+    "eatwell": {
+      "title": "The Eatwell Guide (NHS)",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+    }
+  }
+}

@@ -55,7 +55,7 @@ const leanConfig = {
     {
       n: "06",
       title: "Plan the bad weeks before they happen.",
-      body: "There will be a week where everything goes sideways — travel, illness, family. Decide *now* what your fallback is. The plan isn't 'don't have bad weeks.' The plan is 'have a script for them so they don't become bad months.'",
+      body: "There will be a week where everything goes sideways — travel, illness, family. Decide *now* what your fallback is. The plan isn't 'don't have bad weeks.' The plan is 'have a script for them so they don't become bad months.' And when a meal or a weekend goes off-plan: a lapse is not a relapse. A slip is one meal, not a verdict on you; the next ordinary meal is the whole fix, with no making up for it. If food has started to feel frightening or out of control, or you're on medication or managing a condition, talk to your doctor before cutting.",
       photo: "Calendar marked with rest week"
     }
   ],

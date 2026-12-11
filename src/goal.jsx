@@ -3,6 +3,9 @@ import { RelishLogo, RelishStamp } from './logo';
 import { useSubscribeForm } from './lib/useSubscribeForm';
 
 const GoalConfigContext = React.createContext(null);
+// Coaching shows only for a real, named person (hard rule: never fabricate a credential). The three placeholder
+// experts in src/config/*.js are fictional, so none sets verified: true. Set it when Diya names a real coach.
+const realCoach = (C) => C.coaching?.verified === true;
 
 function applyGoalTheme(a) {
   const r = document.documentElement;
@@ -44,7 +47,7 @@ function GoalHero() {
           <p className="lede goal-dek">{C.dek}</p>
           <div className="goal-hero-ctas">
             <a href="#guide" className="btn goal-btn-primary btn-arrow">Start the guide</a>
-            <a href="#coaching" className="btn btn-ghost btn-arrow">Work with an expert</a>
+            {realCoach(C) && <a href="#coaching" className="btn btn-ghost btn-arrow">Work with an expert</a>}
           </div>
           <div className="goal-hero-meta">
             <span><b>{C.steps.length}</b> steps · ~25-min read</span>
@@ -282,6 +285,7 @@ function GoalResources() {
 }
 
 function GoalFooter() {
+  const C = React.useContext(GoalConfigContext);
   return (
     <footer className="footer">
       <div className="shell">
@@ -308,7 +312,7 @@ function GoalFooter() {
             <ul>
               <li><a href="#signup">Get the starter pack</a></li>
               <li><a href="#guide">The guide</a></li>
-              <li><a href="#coaching">Coaching options</a></li>
+              {realCoach(C) && <li><a href="#coaching">Coaching options</a></li>}
               <li><a href="#reading">Related reading</a></li>
             </ul>
           </div>
@@ -349,7 +353,7 @@ export default function GoalApp({ config }) {
           <GoalHero />
           <GoalSignup />
           <GoalGuide />
-          <GoalCoaching />
+          {realCoach(config) && <GoalCoaching />}
           <GoalArticles />
           <GoalResources />
         </main>

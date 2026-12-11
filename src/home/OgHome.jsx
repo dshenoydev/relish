@@ -14,6 +14,8 @@ import FinderBox from "../articles/FinderBox.jsx";
 import { DietsSection, MythsSection } from "../home-part1";
 import { useSubscribeForm } from "../lib/useSubscribeForm";
 import WhyPopup from "./WhyPopup.jsx";
+import IntroWorld from "./IntroWorld.jsx";
+import "./intro-world.css";
 import "./og-home.css";
 
 // her three "why are you here" paths (the "playful" set she had switched on)
@@ -184,6 +186,7 @@ export default function OgHome() {
       </main>
       <SiteFooter />
       <WhyPopup onAsk={ask} />
+      <IntroWorld />
     </div>
   );
 }

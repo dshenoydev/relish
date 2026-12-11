@@ -1,0 +1,59 @@
+/* First-visit intro (IntroWorld.jsx). CSS 3D: one perspective stage, scenes rotate in on Y like pages of a pop-up book. */
+.rli {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center;
+  background: radial-gradient(120% 90% at 50% 30%, var(--rl-bg-2, #fff3e3), var(--rl-bg, #fbe9d4));
+  color: var(--rl-ink, #2a2118);
+  font-family: var(--rl-sans, system-ui, sans-serif);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.rli.is-leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
+html.rl-intro-open { overflow: hidden; }
+
+.rli-stage { position: relative; width: min(92vw, 520px); height: min(78vh, 560px); perspective: 1100px; }
+.rli-stage > section {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 10px; padding: 16px;
+  opacity: 0; transform: rotateY(-70deg) translateZ(-120px); transform-origin: 0% 50%;
+  transition: opacity .55s ease, transform .75s cubic-bezier(.2,.8,.2,1);
+  backface-visibility: hidden;
+}
+.rli-stage > section.is-on { opacity: 1; transform: none; }
+.rli-stage > section.is-past { opacity: 0; transform: rotateY(70deg) translateZ(-120px); transform-origin: 100% 50%; }
+
+.rli-door .rli-fruit { width: min(60vw, 260px); height: auto; animation: rli-pop .9s cubic-bezier(.2,1.4,.4,1) both; }
+.rli-kicker, .rli-tag { margin: 0; font: var(--rl-kicker, 600 13px/1.2 sans-serif); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.rli-title { margin: 0; font-family: var(--rl-serif, Georgia, serif); font-weight: var(--rl-head-weight, 560); font-size: clamp(32px, 8vw, 52px); line-height: 1.05; }
+
+.rli-card figure { margin: 0; position: relative; width: min(80vw, 400px); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 18px 40px rgba(60, 30, 10, .18); background: #fff; }
+.rli-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.rli-card figcaption { position: absolute; right: 10px; bottom: 8px; font-size: 11px; padding: 2px 8px; border-radius: 99px;
+  background: rgba(255,255,255,.85); color: #5a4a3a; }
+.rli-card h3, .rli-proof-h { margin: 0; max-width: 24ch; font-family: var(--rl-serif, Georgia, serif); font-weight: var(--rl-head-weight, 560);
+  font-size: clamp(20px, 5vw, 28px); line-height: 1.2; }
+.rli-before figure { filter: saturate(.55) contrast(.95); }
+.rli-before .rli-tag { color: #7a6a5a; }
+.rli-after .rli-tag { color: var(--rl-accent, #d2553a); opacity: 1; }
+
+.rli-proof ul { list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 10px; width: min(86vw, 420px); }
+.rli-proof li { padding: 12px 16px; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(60, 30, 10, .12);
+  font-weight: 600; text-align: left; opacity: 0; transform: translateY(14px) scale(.96); }
+.rli-proof.is-on li { animation: rli-up .5s cubic-bezier(.2,1.3,.4,1) both; animation-delay: calc(.25s + var(--n) * .35s); }
+.rli-go { margin-top: 6px; border: 0; border-radius: 99px; padding: 12px 22px; font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--rl-accent, #d2553a); color: #fff; }
+
+.rli-skip { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; border: 0; border-radius: 99px; padding: 8px 14px;
+  font: inherit; font-size: 14px; background: rgba(255,255,255,.8); color: inherit; cursor: pointer; }
+.rli-dots { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 8px; }
+.rli-dots i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .2; transition: opacity .3s; }
+.rli-dots i.is-on { opacity: .7; }
+.rli button:focus-visible { outline: 3px solid var(--rl-accent, #d2553a); outline-offset: 2px; }
+
+@keyframes rli-pop { from { opacity: 0; transform: scale(.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes rli-up { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rli, .rli-stage > section, .rli-proof li { transition: none; animation: none; transform: none; }
+  .rli-proof li { opacity: 1; }
+}

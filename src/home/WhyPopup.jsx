@@ -25,11 +25,17 @@ export default function WhyPopup({ onAsk }) {
   useEffect(() => {
     try { if (localStorage.getItem(KEY) || /[?&]why=0\b/.test(location.search)) return; } catch { return; }
     let done = false;
-    const show = () => { if (!done) { done = true; setOpen(true); } };
+    let later;
+    // Never on top of the first-visit intro (IntroWorld): wait until it has closed.
+    const show = () => {
+      if (done) return;
+      if (document.documentElement.classList.contains("rl-intro-open")) { clearTimeout(later); later = setTimeout(show, 4000); return; }
+      done = true; setOpen(true);
+    };
     const onScroll = () => { if (window.scrollY > window.innerHeight * 0.8) show(); };
     const t = setTimeout(show, 8000);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { clearTimeout(t); window.removeEventListener("scroll", onScroll); };
+    return () => { clearTimeout(t); clearTimeout(later); window.removeEventListener("scroll", onScroll); };
   }, []);
   useEffect(() => {
     if (!open) return;

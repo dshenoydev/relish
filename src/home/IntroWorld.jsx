@@ -1,7 +1,7 @@
 // First-visit intro (Amit, 2026-12-10: "a cool animation for when the site first loads, which takes people into a
 // new 'world' and builds credibility ... before and after relish ... 3D transitions and pop ups that get people
 // excited to relish their food and improve their relationship with food").
-// Rules it keeps: no invented people, quotes or results (the before/after is about a MEAL and how it feels, drawn
+// Rules it keeps: no invented people, quotes or results (the before/after is about a PLATE and how it feels, drawn
 // and labelled "Illustration", never bodies or weight); only true claims about Relish; skippable at every moment
 // (button, Esc, tap the last card); once per device (localStorage relish.intro); never shown when the reader asks
 // for reduced motion. ?intro=1 forces it, ?intro=0 suppresses it. CSS 3D only: no WebGL, no new assets.
@@ -65,20 +65,20 @@ export default function IntroWorld() {
 
         <section className={"rli-card rli-before" + (at === "before" ? " is-on" : at === "door" ? "" : " is-past")} aria-hidden={at !== "before"}>
           <figure>
-            <img src="/story/scene-hunger.webp" alt="Drawing of a rushed meal" />
+            <img src="/story/scene-hunger.webp" alt="Drawing of a thali with rice, roti and sabzi, and five empty bowl outlines" />
             <figcaption>Illustration</figcaption>
           </figure>
           <p className="rli-tag">Before</p>
-          <h3>Eating fast, counting, second-guessing every bite</h3>
+          <h3>A plate with gaps, and guesswork about what’s missing</h3>
         </section>
 
         <section className={"rli-card rli-after" + (at === "after" ? " is-on" : at === "proof" ? " is-past" : "")} aria-hidden={at !== "after"}>
           <figure>
-            <img src="/story/scene-meals.webp" alt="Drawing of an unhurried shared meal" />
+            <img src="/story/scene-meals.webp" alt="Paper-cut drawing of idli, dal with rice, and roti with vegetables under a rising sun" />
             <figcaption>Illustration</figcaption>
           </figure>
           <p className="rli-tag">After</p>
-          <h3>A plate you actually taste, and know why it works</h3>
+          <h3>Meals you enjoy, and know why they work</h3>
         </section>
 
         <section className={"rli-proof" + (at === "proof" ? " is-on" : "")} aria-hidden={at !== "proof"}>

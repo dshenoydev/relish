@@ -3,11 +3,14 @@
 ## PARKED 2026-12-11 (woke after the focus night; machine still WARN, so no build)
 Pick up here, in order:
 1. Run the resource guard. At OK: in `D:\Users\ashenoy00000\PycharmProjects\relish-og` (branch `feat/og-cutesy`,
-   commit `339ca6b`) run `SITE_VERSION=og npm run deploy:atlas` -> https://og.relish-nutrient-atlas.pages.dev.
+   commit `85a7329`) run `SITE_VERSION=og npm run deploy:atlas` -> https://og.relish-nutrient-atlas.pages.dev.
 2. Check it at 390 px: the redrawn logo SVG (never looked at yet), home scroll, the Why popup, the atlas sheet on
-   /nutrients, the calmer plate motion, `?font=b`, and /lean (coaching hidden, lapse line in step 06).
+   /nutrients, the calmer plate motion, `?font=b`, /lean (coaching hidden, lapse line in step 06), and the first-visit
+   intro (`?intro=1`; `src/home/IntroWorld.jsx`).
 3. Reply ON Gmail thread 1a2628a0e431f996 (sent 2026-12-11 to ashenoycompany) with the link; items "partly" -> "done".
-4. Push `v2/clean` ONLY if Amit said yes to Q2 on that thread.
+4. Repo private: our gh (xX-its-amit-Xx, `%LOCALAPPDATA%\gh\bin\gh.exe`; the `~/.local/bin/gh` is a Linux binary) has
+   WRITE not ADMIN, so the owner of dshenoydev must click it; clicks sent 2026-12-11 (1a2630cbccad3b97). Check
+   `gh repo view dshenoydev/relish --json visibility`. Push `v2/clean` only after it reads PRIVATE and Amit says yes to Q2.
 Done 2026-12-11 on og: coaching by the three fictional experts (src/config/*.js) hidden via `coaching.verified`;
 /lean step 06 carries the lapse-not-relapse + doctor line. Nothing running.
 

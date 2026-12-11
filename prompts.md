@@ -341,3 +341,32 @@ Done by the master: it sent Diya the setup steps with per-step time estimates (G
 
 ## 2026-12-09, Relish session (under Amit's 2026-12-10 "defaults proceed" rule, relayed by master-session-maker-ae)
 Done: v2 batch committed locally on `v2/clean` in 7 pieces (music, BRAIN.md, owner mail log, email copies and Diya's feedback file gitignored; the GitHub repo is public). Diya's redesign built on `feat/og-cutesy` (`20269c5`, worktree `../relish-og`): her original homepage order in the cutesy look, the "Why are you coming to Relish today?" popup routing by answer, a simple Nutrient Atlas sheet on /nutrients, middle-ground font (two options), redrawn logo (the committed PNG is truncated at 192 KB, on `main` too), calmer plate-builder motion. Held: the push (public repo, needs Amit's explicit yes); build + preview deploy until the resource guard reads OK.
+
+## 2026-12-10, about 9:40 pm ET (decision block returned to the master session, plus one new line; relayed verbatim)
+> This is for project Relish:
+> Q1: Publish the og preview as soon as the guard reads OK?
+> A1: Yes, doing it automatically (default). Say "no" to hold.
+> Q2: Push v2/clean to GitHub? The repository dshenoydev/relish is public, so this makes the code public.
+> A2: Waiting for your yes. When you say yes, I push it with the music files left out (default).
+> Q3: Make og-cutesy the new direction for v2?
+> A3: Yes, once Diya approves the preview (default). Say "no" to keep it as a side branch.
+> Q4: Keep the fictional-expert coaching hidden on the plan pages?
+> A4: Yes, hidden until a real, named coach exists (default, done).
+>
+> Make relish private btw
+
+### Master's reading (mine, NOT his words)
+- Q1, Q3, Q4: defaults stand, unchanged.
+- NEW: "Make relish private" = set the GitHub repository dshenoydev/relish to private. This is his explicit instruction, so do it - but look first: (a) is anything served FROM that repo (GitHub Pages, a Cloudflare/Vercel build hooked to it, raw file links in the newsletter)? Private can break those; if so, tell him what would break and wait. (b) The repo is under dshenoydev, not his account: if your gh sign-in lacks the right, do not sign in as anyone or ask for a credential - send him the two clicks (Settings > General > Danger Zone > Change visibility) and say whose account must do it.
+- Q2: he did NOT write "yes", so no push yet. Once the repo is private the reason for asking changes (a push no longer makes code public), so re-ask Q2 in one line after the visibility change; music files stay out either way.
+- Confirm on the thread what was done.
+
+## 2026-12-10, about 9:50 pm ET (to the master session, relayed verbatim)
+> Also add a cool animation for when the site first loads, which takes people into a new "world" and builds credibility for the site; maybe a slideshow of people before and after relish and reall cool 3D transitions and pop ups that get people excited to relish their food and improve their relationship with food
+
+### Master's reading (mine, NOT his words)
+- A first-load intro for the site: an entrance that feels like stepping into a world, with 3D transitions and pop-ups, whose job is excitement AND credibility. Build it on the direction Q3 settles (og-cutesy once Diya approves), as a preview first, not on the live site.
+- "Before and after relish" slideshow - the same line as his Q4 (fictional coach hidden until a real one exists): no invented people, quotes or results shown as real. Until real people have agreed in writing to be shown, use drawn or clearly illustrative characters and say so, and leave slots real stories can fill. Bring him this as a choice with your default.
+- Make the before/after about the RELATIONSHIP with food (rushed vs savoured, guilt vs enjoyment, a moment at the table), not bodies or weight: no body-comparison imagery, no weight-loss claims.
+- Craft: skippable, shown once per visitor, a few seconds, honours reduced-motion, does not block the page or hurt load time on a phone; pop-ups few and dismissible. No new paid assets or accounts without his yes.
+- Send him the preview link with the decision block.

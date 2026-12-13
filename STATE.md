@@ -1,5 +1,17 @@
 # STATE — where Relish is right now
 
+## 2026-12-13 (evening): first-visit guided flow live on og preview
+- **Flow:** `relish-og/src/start/` (StartFlow.jsx, Voxel.jsx, flow.json, want.js); `/start` page + first-visit overlay
+  on `/` (switch `FIRST_VISIT` in OgHome.jsx). Check: `node scripts/start/check-flow.mjs`. og commits 5da92d3, 88eee9e,
+  deployed to https://og.relish-nutrient-atlas.pages.dev (?start=1 &len=1|2 &skin=calm|play &story=1).
+- **Research:** `research/21-landing/` (psychology, aha facts, paths, novelty, alt framing). Dashboard sections
+  "First-visit flow" + "Why each feature" (devdash/curated/landing.md, features.md); republished. Main commit 718d3db.
+- **Gates:** real weight-loss story (consent; details only in gitignored PRIVATE-PROMPTS.md); measurement endpoint
+  waits for the privacy notice. Fun Q to Amit: food-first arm C (email 1a270de3f51a6cc0, awaiting-amit).
+- **Nutrition-cert tab:** contract `docs/cert-atlas-plan.md`; content arrives in `inbox/nutrition-cert/` (gitignored)
+  from the nutrition-cert-atlas swarm; build the tab when it lands.
+- **Next ideas:** "just show me the one thing" skip, teach-back card at end, if-then plan line, guess per excerpt.
+
 ## 2026-12-13 (later): first-customer audit done (prompts.md, Amit 13 Dec)
 - **Private pages** (claude.ai artifacts; slugs and rebuild steps in `devdash/PUBLISH.md`):
   - dev dashboard: https://claude.ai/artifact/DAcg1ixZGtKijaNh4aRWAo

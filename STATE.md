@@ -1,5 +1,11 @@
 # STATE — where Relish is right now
 
+## 2026-12-13 (night): installable app (PWA) + daily marks on og preview
+- og 2437f20: `public/manifest.webmanifest`, `public/sw.js`, icons via `node scripts/icons/build-icons.mjs [--daily]`,
+  `src/icons/` (catalogue.js = 365 foods, daily.js = mark + tab favicon, IconsPage.jsx = /icons). Logo ring arc fixed.
+- Platform facts: devdash/curated/pwa.md (no web app can change its installed icon daily; native + widgets later,
+  store accounts = Amit's yes). Email 1a270e7e3398d33e (fyi).
+
 ## 2026-12-13 (evening): first-visit guided flow live on og preview
 - **Flow:** `relish-og/src/start/` (StartFlow.jsx, Voxel.jsx, flow.json, want.js); `/start` page + first-visit overlay
   on `/` (switch `FIRST_VISIT` in OgHome.jsx). Check: `node scripts/start/check-flow.mjs`. og commits 5da92d3, 88eee9e,

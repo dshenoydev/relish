@@ -2,6 +2,33 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-13 (night): installable app and daily marks
+These changes are deployed to the og preview.
+- **Relish is installable as a web app** (the app you add from the browser, a PWA: progressive web app). This adds:
+  - `public/manifest.webmanifest`, the file that tells the phone the app's name, colours and icons;
+  - the icons, built by `scripts/icons/build-icons.mjs`;
+  - `public/sw.js`, a service worker (a small script the browser runs in the background). It loads the network
+    copy of each page first, opens offline, and never caches `/api/`.
+  - Why: Amit asked to install Relish from the phone with its icon.
+  - To reverse: delete the manifest `<link>` in `index.html` and the registration in `src/main.jsx`, and bump
+    `VERSION` in `sw.js`.
+- **The home-screen icon is the fixed brand mark; the daily mark lives in the browser tab and on `/icons`.**
+  - Why: the platform docs say no phone lets a website change its installed icon daily. Chrome on Android re-checks
+    at most once a day and shows an alert with "OK or uninstall"; iPhone never refreshes. See the "Installable app"
+    section.
+  - To reverse: there is no safe way, short of a native app.
+- **365-food catalogue** (`src/icons/catalogue.js`), one unique food per day. The mark keeps the logo's shape and
+  only its colours and a small turn change.
+  - It is a food-of-the-day calendar, not a claim about seasons or health.
+  - Pale foods are darkened so they stay visible.
+- **Logo fix** (`src/assets/relish-mark.svg`):
+  - The plate ring's arc flag was wrong, so the logo drew a 30-degree sliver instead of the ring.
+  - Why: it was a bug in the 2026-12-09 redraw.
+  - To reverse: change the arc's sweep flag back to 1. Diya's original file is still wanted.
+- **New menu link** "Today's mark (install the app)" under More.
+- **Native app with widgets: planned, not started.** It needs store accounts, which are Amit's yes (and should be
+  Diya's accounts).
+
 ### 2026-12-13 (evening): the first-visit flow
 These are deployed to the og preview (noindex), unlike the entries below.
 - **The new flow replaces the old intro and the "why" popup on `/`** (og 5da92d3).

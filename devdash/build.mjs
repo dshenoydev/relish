@@ -1,154 +1,169 @@
 #!/usr/bin/env node
-// Builds the private Relish dev dashboard: devdash/site/index.html, one self-contained file.
+// Builds the private Relish dev dashboard: devdash/site/index.html (+ site/img/, site/briefs/).
 //   node devdash/build.mjs
-// Inputs: devdash/data/latest.json (collect.mjs), the newest devdash/data/redteam-*.md, devdash/curated.json
-// (hand-written audit verdicts, personas, competitors, gaps), devdash/data/glossary-check.txt if present.
+// Design (2026-12-13 redesign): a glanceable landing (the road to the first client, who we're waiting on, four numbers,
+// what's new, the sections as tiles), then one page per section whose cards open as drop-downs. Search covers every
+// card. Client code: devdash/app.js + app.css (inlined). The pre-redesign page: node devdash/build-legacy.mjs.
+// Inputs: data/latest.json (collect.mjs), newest data/redteam-*.md, curated.json, curated/*.md, curated/waiting.json,
+// inbox/food-worlds/ (gitignored), img/*.png (screenshots of the og preview).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const rd = (p) => fs.readFileSync(path.join(here, p), "utf8");
-// Deliveries from the relish-food-worlds swarm (gitignored inbox): every .md file is shown as written, in name order;
-// JSON files are listed with their item counts. Shown only on this private dashboard.
-const FW = path.join(here, "..", "inbox", "food-worlds");
-function foodWorlds() {
-  if (!fs.existsSync(FW)) return "Not delivered yet.";
-  const files = fs.readdirSync(FW).filter((f) => /\.(md|json)$/.test(f)).sort();
-  if (!files.length) return "Not delivered yet.";
-  return files.map((f) => {
-    const t = fs.readFileSync(path.join(FW, f), "utf8");
-    if (f.endsWith(".md")) return "### " + f + "\n" + t;
-    let n = "?"; try { const j = JSON.parse(t); n = Array.isArray(j) ? j.length : Object.keys(j).length; } catch {}
-    return "### " + f + "\nData file: " + n + " items (rendered views to come).";
-  }).join("\n\n");
-}
+const has = (p) => fs.existsSync(path.join(here, p));
 const S = JSON.parse(rd("data/latest.json"));
 const C = JSON.parse(rd("curated.json"));
-for (const k of ["people", "gaps", "competitors", "meta", "diya", "how", "changelog", "landing", "features", "pwa", "signups", "coaching"]) C[k] = fs.existsSync(path.join(here, `curated/${k}.md`)) ? rd(`curated/${k}.md`) : "(not written yet)";
+const cur = (k) => (has(`curated/${k}.md`) ? rd(`curated/${k}.md`) : "");
 const rtFiles = fs.readdirSync(path.join(here, "data")).filter((f) => /^redteam-\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort();
 const RT = rtFiles.length ? rd(`data/${rtFiles.at(-1)}`) : "No red-team run yet.";
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const FW = path.join(here, "..", "inbox", "food-worlds");
+function foodWorlds() {
+  const files = fs.existsSync(FW) ? fs.readdirSync(FW).filter((f) => /\.(md|json)$/.test(f)).sort() : [];
+  if (!files.length) return "The relish-food-worlds research team delivers here: personas weighted by real data, the kitchen building, the savings and pricing study, coaching puzzles.\n\n### Not delivered yet\nNothing has arrived in `inbox/food-worlds/` so far. This section fills itself on the next build after it does.";
+  return files.map((f) => {
+    const t = fs.readFileSync(path.join(FW, f), "utf8");
+    if (f.endsWith(".md")) return "### " + f.replace(/\.md$/, "") + "\n" + t.replace(/^#{1,3} /gm, "#### ");
+    let n = "?"; try { const j = JSON.parse(t); n = Array.isArray(j) ? j.length : Object.keys(j).length; } catch {}
+    return "### " + f + "\nData file with " + n + " items.";
+  }).join("\n\n");
+}
 
-// Tiny Markdown: headings, tables, lists, bold, code, paragraphs. Enough for the red-team and research notes.
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const inline = (t) => esc(t)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${a}</a>`)
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+const plain = (t) => String(t).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`#>|]/g, "").replace(/\s+/g, " ").trim();
 function md(src) {
-  const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
-  const out = []; const L = src.replace(/\r/g, "").split("\n"); let i = 0;
+  const out = []; const L = String(src).replace(/\r/g, "").split("\n"); let i = 0;
   while (i < L.length) {
     const l = L[i];
-    if (/^#{1,4} /.test(l)) { const n = l.match(/^#+/)[0].length; out.push(`<h${n + 2}>${inline(l.replace(/^#+ /, ""))}</h${n + 2}>`); i++; continue; }
-    if (/^\|/.test(l)) { const rows = []; while (i < L.length && /^\|/.test(L[i])) { if (!/^\|[-| :]+\|$/.test(L[i])) rows.push(L[i].slice(1, -1).split("|").map((c) => c.trim())); i++; }
-      out.push(`<div class="tw"><table class="stack"><thead><tr>${rows[0].map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`); continue; }
-    if (/^\s*[-*] /.test(l)) { const it = []; while (i < L.length && /^\s*[-*] /.test(L[i])) { it.push(L[i].replace(/^\s*[-*] /, "")); i++; } out.push(`<ul>${it.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`); continue; }
+    if (/^#{1,6} /.test(l)) { const n = Math.min(6, l.match(/^#+/)[0].length + 1); out.push(`<h${n}>${inline(l.replace(/^#+ /, ""))}</h${n}>`); i++; continue; }
+    if (/^\|/.test(l)) {
+      const rows = []; while (i < L.length && /^\|/.test(L[i])) { if (!/^\|[-| :]+\|\s*$/.test(L[i])) rows.push(L[i].trim().slice(1, -1).split("|").map((c) => c.trim())); i++; }
+      const h = rows[0];
+      out.push(`<div class="tw"><table><thead><tr>${h.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.map((c, k) => `<td data-l="${esc(plain(h[k] || ""))}">${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
+    if (/^\s*([-*]|\d+\.) /.test(l)) {
+      const ord = /^\s*\d+\. /.test(l); const it = [];
+      while (i < L.length && /^\s*([-*]|\d+\.) /.test(L[i])) { const ind = L[i].match(/^\s*/)[0].length; it.push({ ind, t: L[i].replace(/^\s*([-*]|\d+\.) /, "") }); i++; }
+      const base = it[0].ind; const tag = ord ? "ol" : "ul"; let h = `<${tag}>`; let inSub = false; let first = true;
+      for (const x of it) {
+        if (x.ind > base) { h += (inSub ? "" : "<ul>") + `<li>${inline(x.t)}</li>`; inSub = true; }
+        else { if (inSub) { h += "</ul>"; inSub = false; } h += (first ? "" : "</li>") + `<li>${inline(x.t)}`; first = false; }
+      }
+      if (inSub) h += "</ul>";
+      out.push(h + `</li></${tag}>`); continue;
+    }
+    if (/^> /.test(l)) { const q = []; while (i < L.length && /^> /.test(L[i])) { q.push(L[i].slice(2)); i++; } out.push(`<blockquote>${inline(q.join(" "))}</blockquote>`); continue; }
     if (!l.trim()) { i++; continue; }
-    const p = []; while (i < L.length && L[i].trim() && !/^(#|\||\s*[-*] )/.test(L[i])) { p.push(L[i]); i++; } out.push(`<p>${inline(p.join(" "))}</p>`);
+    const p = []; while (i < L.length && L[i].trim() && !/^(#|\||\s*([-*]|\d+\.) |> )/.test(L[i])) { p.push(L[i]); i++; }
+    out.push(`<p>${inline(p.join(" "))}</p>`);
   }
   return out.join("\n");
 }
+const firstSentence = (t, n = 170) => { const s = plain(String(t).replace(/^\s*([-*]|\d+\.)\s+/gm, "")).replace(/^Status:\s*/i, "").replace(/\.{2,}/g, ".").replace(/\.\s*\./g, "."); const m = s.match(/^(.{20,}?[.!?])(\s|$)/); const r = m ? m[1] : s; return r.length > n ? r.slice(0, n - 1).replace(/\s\S*$/, "") + "…" : r; };
+const slug = (t) => plain(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "card";
 
-const pill = (s) => `<span class="pill ${s}">${{ ok: "Ready", warn: "Needs work", bad: "Blocker", info: "FYI" }[s] || s}</span>`;
-const checks = [
-  ...(S.checks || []).map((c) => ({ name: c.name, pass: c.pass, note: c.tail })),
-  { name: "articles", pass: S.articleCheck.pass, note: S.articleCheck.errors.join("; ") },
-  ...(C.extraChecks || []),
-];
+// Split a Markdown section into an intro and cards. Cards = "### " blocks; failing that "## " blocks; failing that the
+// rows of its first table (title = the bold text in the row, else the first non-number cell).
+function toCards(src) {
+  const text = String(src).replace(/\r/g, "");
+  for (const lvl of ["### ", "## "]) {
+    const parts = text.split(new RegExp(`^${lvl}`, "m"));
+    if (parts.length > 1) {
+      const used = new Set();
+      return { intro: md(parts[0]), introText: plain(parts[0]), cards: parts.slice(1).map((p) => {
+        const nl = p.indexOf("\n"); const title = (nl < 0 ? p : p.slice(0, nl)).trim(); const body = nl < 0 ? "" : p.slice(nl + 1);
+        let id = slug(title); while (used.has(id)) id += "-2"; used.add(id);
+        return { id, title: plain(title).replace(/:$/, ""), glance: firstSentence(body), html: md(body), text: plain(title + " " + body) };
+      }) };
+    }
+  }
+  const tm = text.match(/^\|.*\|\s*$(\n^\|.*\|\s*$)+/m);
+  if (tm) {
+    const rows = tm[0].split("\n").filter((r) => !/^\|[-| :]+\|\s*$/.test(r)).map((r) => r.trim().slice(1, -1).split("|").map((c) => c.trim()));
+    const h = rows[0]; const intro = text.slice(0, tm.index); const after = text.slice(tm.index + tm[0].length);
+    const used = new Set();
+    const cards = rows.slice(1).map((r) => {
+      const bold = r.map((c) => (c.match(/\*\*(.+?)\*\*/) || [])[1]).find(Boolean);
+      const title = plain(bold || r.find((c) => !/^\d+$/.test(c)) || r[0]).replace(/[:.]$/, "");
+      let id = slug(title); while (used.has(id)) id += "-2"; used.add(id);
+      const rest = plain(r.slice(0, -1).join(". ").replace(bold ? `**${bold}**` : "\u0000", "")).replace(/^\d+[.\s]*/, "").replace(/^[.:\s]+/, "").replace(/^./, (c) => c.toUpperCase());
+      const html = `<dl class="kv">${r.map((c, k) => (/^#?$/.test(h[k] || "") && /^\d+$/.test(c)) ? "" : `<dt>${inline(h[k] || "")}</dt><dd>${inline(c)}</dd>`).join("")}</dl>`;
+      return { id, title, glance: firstSentence(rest), html, text: plain(r.join(" ")) };
+    });
+    if (after.trim()) cards.push({ id: "notes", title: "Notes", glance: firstSentence(after), html: md(after), text: plain(after) });
+    return { intro: md(intro), introText: plain(intro), cards };
+  }
+  return { intro: "", introText: "", cards: [{ id: "all", title: "Everything here", glance: firstSentence(text), html: md(text), text: plain(text) }] };
+}
+
+// ---- sections, in reading order (the spine). band = which group of tiles on the landing page.
+const readyCards = C.readiness.map((r) => ({ id: slug(r.item), title: plain(r.item), status: r.status, glance: firstSentence(r.note), html: `<p>${inline(r.note)}</p>`, text: plain(r.item + " " + r.note) }));
+const checks = [...(S.checks || []).map((c) => ({ name: c.name, pass: c.pass, note: c.tail })), { name: "articles", pass: S.articleCheck.pass, note: S.articleCheck.errors.join("; ") }, ...(C.extraChecks || [])];
 const policyHits = S.policy.reduce((t, p) => t + p.hits.length, 0);
+readyCards.unshift({ id: "checks", title: "Automated checks and policy scans", glance: `${checks.filter((c) => c.pass).length} of ${checks.length} checks pass; ${policyHits} policy hits outside the articles.`, html: `<div data-chart="checks"></div><div data-chart="policy"></div><details class="inner"><summary>Planned articles not written yet (${S.articleCheck.notWritten.length})</summary><p>${S.articleCheck.notWritten.map((x) => `<code>${esc(x)}</code>`).join(" ")}</p></details>`, text: "checks policy scans " + checks.map((c) => c.name).join(" ") });
+readyCards.unshift({ id: "library", title: "The library in one chart", glance: `${S.articles.total} articles from ${S.articles.distinctSources.toLocaleString("en")} distinct sources; tap a bar for its count.`, html: `<div data-chart="kinds"></div>`, text: "articles library kinds sources" });
 
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+const SECTIONS = [
+  { id: "signups", band: "now", title: "Client sign-ups", img: "diya.png", glance: "The priority. One missing piece blocks bookings: Diya's booking link.", src: cur("signups") },
+  { id: "ready", band: "now", title: "Is it ready?", img: "articles.png", glance: firstSentence(C.verdict), custom: { intro: `<p class="verdict">${inline(C.verdict)}</p>`, introText: plain(C.verdict), cards: readyCards } },
+  { id: "changelog", band: "now", title: "What changed", glance: "Every default taken without asking, newest first, with how to reverse it.", src: cur("changelog") },
+  { id: "landing", band: "product", title: "First-visit flow", img: "start.png", glance: "\"Why are you here?\" in one or two minutes, to one useful thing. Two skins, an experiment, the psychology.", src: cur("landing") },
+  { id: "features", band: "product", title: "Why each feature exists", img: "home.png", glance: "Every feature: the psychology behind it, the rule it follows, and the source.", src: cur("features") },
+  { id: "pwa", band: "product", title: "Installable app", img: "icons.png", glance: "Relish installs from the phone browser, with a mark for every day of the year. What platforms allow, with sources.", src: "Built 2026-12-13 on the og preview: manifest, install icons, offline service worker, today's mark in the tab, and `/icons`. Try https://og.relish-nutrient-atlas.pages.dev/icons\n\n" + cur("pwa") },
+  { id: "kitchen", band: "product", title: "Diya's food calendar", img: "kitchen.png", glance: "Her meals by week; each photo opens a recipe that scales to your table. Samples until she posts.", src: "Live on the og preview: https://og.relish-nutrient-atlas.pages.dev/kitchen\n\n### What it does\n- Weekly photo strips, and an all-photos grid.\n- Each photo opens its recipe: scale by people (1-12) and portion (lighter, usual, hearty). Ingredients rescale in grams.\n- Per serving: protein, fibre, iron, calcium, from the USDA and Indian (IFCT 2017) food tables via the plan builder. No day totals, no targets.\n- Diya's taste and fusion swaps under each recipe.\n\n### Where the data lives\n`src/content/kitchen.json`: one entry per meal (date, slot, photo, caption, recipe id, swaps). Entries with `placeholder: true` are labelled samples; delete them when she starts posting.\n\n### Phase 2 (needs her accounts and Amit's yes)\n- One-tap photo from her phone that adds an entry.\n- An admin page to edit captions, recipes and swaps.\n- Photo storage under her account." },
+  { id: "worlds", band: "people", title: "Food worlds", glance: "Personas weighted by real data, the kitchen building, savings and pricing, coaching puzzles.", src: foodWorlds() },
+  { id: "coaching", band: "people", title: "Coaching prep", glance: "What each client brings into the room, culture and family, and a 3-minute brief before each session.", src: cur("coaching") },
+  { id: "people", band: "people", title: "Who it fails, who it serves", glance: firstSentence(cur("people")), src: cur("people") },
+  { id: "gaps", band: "people", title: "Biggest gaps", glance: "Ranked by how many first-client personas each one touches.", src: cur("gaps") },
+  { id: "competitors", band: "people", title: "Competitors", glance: "32 services checked on their own pages, and what each lacks for our first client.", src: cur("competitors") },
+  { id: "diya", band: "people", title: "For Diya", glance: firstSentence(cur("diya")), src: cur("diya") },
+  { id: "redteam", band: "work", title: "Red team", glance: "The newest daily attack on the site, and what it found.", src: RT },
+  { id: "meta", band: "work", title: "Meta ideas", glance: firstSentence(cur("meta")), src: cur("meta") },
+  { id: "how", band: "work", title: "How this updates", glance: "What rebuilds this page and from which files.", src: cur("how") },
+].map((s) => { const p = s.custom || toCards(s.src); delete s.src; delete s.custom; return { ...s, ...p }; });
+
+// ---- landing data
+const funnel = (() => {
+  const m = cur("signups").replace(/\r/g, "").match(/^\| Step .*\n\|[-| :]+\|\n((?:\|.*\|\n?)+)/m);
+  if (!m) return [];
+  return m[1].trim().split("\n").map((r) => r.trim().slice(1, -1).split("|").map((c) => c.trim())).map(([step, where, state]) => ({
+    step: plain(step).replace(/^\d+\.\s*/, ""), where: plain(where), state: plain(state),
+    s: /missing/i.test(state) ? "bad" : /^built/i.test(plain(state)) && !/not resolve|not live/i.test(state) ? "ok" : "warn",
+  }));
+})();
+const waiting = has("curated/waiting.json") ? JSON.parse(rd("curated/waiting.json")) : [];
+const news = cur("changelog").replace(/\r/g, "").split(/^### /m).slice(1, 4).map((p) => { const title = p.slice(0, p.indexOf("\n")).trim(); return { title: plain(title), card: slug(title) }; });
+const DATA = {
+  generated: S.generated, head: S.head, branch: S.branch,
+  stats: { articles: S.articles.total, sources: S.articles.distinctSources, refs: S.articles.refEntries, checksPass: checks.filter((c) => c.pass).length, checksAll: checks.length, policy: policyHits, glossary: S.glossary, games: S.games },
+  kinds: S.articles.kinds, checks, policy: S.policy.map((p) => ({ what: p.what, n: p.hits.length, where: p.hits.slice(0, 8) })),
+  funnel, waiting, news,
+  bands: { now: "Right now", product: "The product", people: "The people it's for", work: "How we work" },
+  sections: SECTIONS,
+};
+
+// ---- write
+const site = path.join(here, "site");
+fs.mkdirSync(path.join(site, "img"), { recursive: true });
+for (const f of fs.existsSync(path.join(here, "img")) ? fs.readdirSync(path.join(here, "img")) : []) fs.copyFileSync(path.join(here, "img", f), path.join(site, "img", f));
+const css = rd("app.css"); const js = rd("app.js");
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>Relish dev dashboard</title>
-<meta name="claude:search" content="A private developer dashboard for a nutrition library website: a deployment-readiness checklist, automated check results, policy scans, competitor analysis, coaching ideas and a daily red-team log. Tables and plain sections on a warm background; like an engineering status page or audit report.">
-<style>
-:root{color-scheme:light dark;--bg:#fbf6ee;--card:#fff;--ink:#231b14;--mute:#6b5a49;--line:#e8d9c6;--coral:#c4462c;--amber:#a76d12;--ok:#3f6b22;--warn:#9a6a00;--bad:#b3261e;--chip:#f3e7d6}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#18130f;--card:#221b15;--ink:#f6ecdf;--mute:#c4b29e;--line:#3d3127;--chip:#2e251d;--ok:#8fc56a;--warn:#e2b450;--bad:#ff8a7a;--amber:#e8a92a}}
-:root[data-theme="dark"]{--bg:#18130f;--card:#221b15;--ink:#f6ecdf;--mute:#c4b29e;--line:#3d3127;--chip:#2e251d;--ok:#8fc56a;--warn:#e2b450;--bad:#ff8a7a;--amber:#e8a92a}
-*{box-sizing:border-box;min-width:0} pre,.scroll{overflow-x:auto} code{overflow-wrap:anywhere} html{scroll-padding-top:60px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}} body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:0 auto;padding:18px 16px 80px} h1{font:600 30px/1.15 Georgia,serif;margin:6px 0} h2{font:600 22px/1.2 Georgia,serif;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
-h3,h4,h5,h6{margin:18px 0 6px} .mute{color:var(--mute)} code{font-size:13px;background:var(--chip);padding:1px 5px;border-radius:5px}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 16px;z-index:5}
-nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:5px 10px;border-radius:99px;white-space:nowrap} nav a:hover{background:var(--chip);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.big{font:600 34px/1 Georgia,serif} .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid currentColor}
-.pill.ok{color:var(--ok)} .pill.warn{color:var(--warn)} .pill.bad{color:var(--bad)} .pill.info{color:var(--mute)}
-.tw{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:14.5px} th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)} th{color:var(--mute);font-weight:600}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0} summary{cursor:pointer;font-weight:600}
-.verdict{font:600 20px/1.3 Georgia,serif;padding:14px 16px;border-radius:14px;border:2px solid var(--warn);background:var(--card)}
-.bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden} .bar i{display:block;height:100%;background:var(--amber)}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<nav><a href="#signups">Sign-ups (priority)</a><a href="#verdict">Verdict</a><a href="#ready">Ready to deploy?</a><a href="#checks">Checks</a><a href="#landing">First-visit flow</a><a href="#features">Why each feature</a><a href="#pwa">Installable app</a><a href="#worlds">Food worlds</a><a href="#coaching">Coaching prep</a><a href="#people">Who fails / thrives</a><a href="#gaps">Gaps</a><a href="#competitors">Competitors</a><a href="#meta">Meta ideas</a><a href="#redteam">Red-team</a><a href="#diya">For Diya</a><a href="#changelog">Changelog</a><a href="#how">How this updates</a></nav>
-<main>
-<p class="mute">Private · noindex · snapshot ${esc(S.generated.slice(0, 16).replace("T", " "))} UTC · build ${esc(S.branch)} @ ${esc(S.head)}</p>
-<h1>Relish dev dashboard</h1>
-<p>${esc(C.lede)}</p>
-
-<h2 id="signups">Client sign-ups: the priority</h2>
-${md(C.signups)}
-
-<h2 id="verdict">Verdict</h2>
-<div class="verdict">${esc(C.verdict)}</div>
-<div class="grid" style="margin-top:12px">
-<div class="card"><div class="big">${S.articles.total}</div>articles · ${S.articles.refEntries} reference entries · ${S.articles.distinctSources} distinct sources</div>
-<div class="card"><div class="big">${checks.filter((c) => c.pass).length}/${checks.length}</div>checks passing</div>
-<div class="card"><div class="big">${policyHits}</div>policy hits outside articles (fake proof, fictional experts, badges, wording)</div>
-<div class="card"><div class="big">${S.articleCheck.notWritten.length}</div>planned articles not written yet · ${S.articleCheck.personasUncovered} research personas with no article</div>
-</div>
-
-<h2 id="ready">Ready to deploy? The checklist</h2>
-<div class="tw"><table class="stack"><thead><tr><th>Item</th><th>Status</th><th>Evidence / what to do</th></tr></thead><tbody>
-${C.readiness.map((r) => `<tr><td>${esc(r.item)}</td><td>${pill(r.status)}</td><td>${esc(r.note)}</td></tr>`).join("")}
-</tbody></table></div>
-
-<h2 id="checks">Automated checks and policy scans</h2>
-<div class="tw"><table class="stack"><thead><tr><th>Check</th><th>Result</th><th>Note</th></tr></thead><tbody>
-${checks.map((c) => `<tr><td>${esc(c.name)}</td><td>${pill(c.pass ? "ok" : "bad")}</td><td>${esc(c.note || "")}</td></tr>`).join("")}
-</tbody></table></div>
-<h3>Policy scan (outside article bodies)</h3>
-<div class="tw"><table class="stack"><thead><tr><th>Scan</th><th>Hits</th><th>Where</th></tr></thead><tbody>
-${S.policy.map((p) => `<tr><td>${esc(p.what)}</td><td>${p.hits.length ? pill("warn") + " " + p.hits.length : pill("ok")}</td><td><code>${esc(p.hits.slice(0, 8).join("  "))}${p.hits.length > 8 ? " …" : ""}</code></td></tr>`).join("")}
-</tbody></table></div>
-<details><summary>Planned articles not written yet (${S.articleCheck.notWritten.length})</summary><p><code>${esc(S.articleCheck.notWritten.join("  "))}</code></p></details>
-
-<h2 id="landing">First-visit flow: what, why, and the experiment</h2>
-${md(C.landing)}
-
-<h2 id="features">Why each feature exists: the psychology and the rules</h2>
-${md(C.features)}
-
-<h2 id="pwa">Installable app, daily icons, widgets: what is possible</h2>
-<p><b>Built 2026-12-13 (og):</b> manifest, install icons, offline service worker, today's mark in the browser tab, and <code>/icons</code> (today's mark, install button, the 365-day catalogue). Try: https://og.relish-nutrient-atlas.pages.dev/icons</p>
-${md(C.pwa)}
-
-<h2 id="coaching">Coaching prep: mentees, culture, the brief before each session</h2>
-${md(C.coaching)}
-
-<h2 id="worlds">Food worlds: personas, the kitchen building, savings, coaching puzzles</h2>
-${md(foodWorlds())}
-
-<h2 id="people">Who would fail, who would thrive</h2>
-${md(C.people)}
-
-<h2 id="gaps">The biggest gaps, ranked</h2>
-${md(C.gaps)}
-
-<h2 id="competitors">Competitors</h2>
-${md(C.competitors)}
-
-<h2 id="meta">Meta, double-meta, triple-meta</h2>
-${md(C.meta)}
-
-<h2 id="redteam">Latest red-team run</h2>
-${md(RT)}
-
-<h2 id="diya">For Diya, before her first clients</h2>
-${md(C.diya)}
-
-<h2 id="changelog">Changelog: defaults taken without asking</h2>
-${md(C.changelog)}
-
-<h2 id="how">How this dashboard updates</h2>
-${md(C.how)}
-<p class="mute">Built by devdash/build.mjs from devdash/data/latest.json, ${esc(rtFiles.at(-1) || "no red-team file")} and devdash/curated.json.</p>
-</main></body></html>`;
-fs.mkdirSync(path.join(here, "site"), { recursive: true });
-fs.writeFileSync(path.join(here, "site/index.html"), html);
-console.log(`wrote devdash/site/index.html (${Math.round(html.length / 1024)} KB)`);
+<meta name="theme-color" content="#17263b">
+<style>${css}</style></head><body>
+<header class="top"><a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11" stroke="currentColor" stroke-width="2"/></svg><span>Relish <small>dev dashboard</small></span></a>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Search every card" autocomplete="off" aria-label="Search every card"></label>
+<button id="theme" class="ghost" aria-label="Switch between light and dark">◐</button></header>
+<div id="results" hidden></div>
+<main id="app" tabindex="-1"></main>
+<footer class="foot">Private, not indexed. Snapshot ${esc(S.generated.slice(0, 16).replace("T", " "))} UTC from ${esc(S.branch)} at ${esc(S.head.split(" ")[0])}. Built by devdash/build.mjs.</footer>
+<script>const DATA=${JSON.stringify(DATA).replace(/</g, "\\u003c")};</script>
+<script>${js}</script></body></html>`;
+fs.writeFileSync(path.join(site, "index.html"), html);
+console.log(`wrote devdash/site/index.html (${Math.round(html.length / 1024)} KB): ${SECTIONS.length} sections, ${SECTIONS.reduce((t, s) => t + s.cards.length, 0)} cards, funnel ${funnel.length}, waiting ${waiting.length}`);

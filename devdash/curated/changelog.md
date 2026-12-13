@@ -2,6 +2,25 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-13 (evening): the dashboard redesigned
+- **Why:** Amit called the old page "horrendous": one long wall of text.
+- **The new landing page answers "where are we?" at a glance:**
+  - the road to the first client, five steps with the missing one marked;
+  - who we are waiting on, and what each item unlocks;
+  - four numbers, each opening its chart;
+  - the three newest changes;
+  - every section as a tile, with a real screenshot of the site.
+- **Each section is its own page.** Its cards are closed drop-downs: a title and one line, opened to see more.
+  Previous and next buttons move along the sections in order. This follows our research on dashboards: an ordered
+  path plus an overview, with detail opened on demand.
+- **Search covers all 124 cards.** Press "/" to jump to it.
+- **The charts respond to taps:** articles by kind, the checks, the policy scans.
+- **Other details:** phone-first, a light and a dark theme, and visible keyboard focus. Checked at 390 px and
+  1280 px wide.
+- **The code:** `devdash/build.mjs` (data), `devdash/app.js` and `devdash/app.css` (page), and
+  `curated/waiting.json` (the "Waiting on" list).
+- **To reverse:** run `node devdash/build-legacy.mjs`, which writes the old page to `site/legacy.html`.
+
 ### 2026-12-13 (later): coaching prep, the session brief, Diya's food calendar
 - **Research, three agents, in `research/22-mentee-culture/raw/`.** The cultural layer per population: remarks,
   stigmas and family dynamics such as relatives' weight comments. Also 26 coaching blocks and the three hard-client

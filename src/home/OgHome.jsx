@@ -38,9 +38,9 @@ const PLANS = [
   { to: "/longevity", name: "The Long Game", title: "Optimum Health", chip: "Longevity", tone: "green", img: "/atlas/garden/plate-living.webp",
     desc: "Eat now for the body you want at 70. Fiber, polyphenols, sleep, the quiet boring things that work.",
     bullets: ["The 30-plants-a-week rule, explained", "Inflammation, the version that's real", "What to actually test for, by decade"] },
-  { to: "/lean", name: "Just Lean Out", title: "Lean Out & Feel Light", chip: "Composition", tone: "red", img: "/atlas/garden/plate-appetite.webp",
+  { to: "/articles/lose-fat-keep-your-mind", name: "Just Lean Out", title: "Lean Out & Feel Light", chip: "Composition", tone: "red", img: "/atlas/garden/plate-appetite.webp",
     desc: "Fat loss without starving, crashing, or hating breakfast. Built for steady, repeatable progress.",
-    bullets: ["Sustainable deficit playbook", "Protein floors, not ceilings", "Habits that survive a bad week"],
+    bullets: ["Fat loss without counting", "Protein floors, not ceilings", "Habits that survive a bad week"],
     // fat-loss content carries the lapse-is-not-relapse line and a referral (CLAUDE.md "Health safety")
     care: "A slip is one meal, not a verdict: the next meal is a normal one. If food or weight starts to feel out of control, talk to your doctor." },
   { to: "/strength", name: "Just Strength Training", title: "Build Strength From the Inside", chip: "Performance", tone: "gold", img: "/articles/a-lift.webp",

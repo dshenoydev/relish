@@ -105,6 +105,11 @@ const EXTRA = {
     "khana band kar dunga", "khana chhod dunga", "can't stop eating then starve", "fast after the holidays to lose it",
     "throw away food so i won't eat it", "ate the whole pot now i have to starve"],
   medical: ["chest pain", "blood in stool", "vomiting blood", "fainted", "can't breathe",
+    // 2026-12-13 first-customer audit: hypoglycaemia on diabetes medicines, GLP-1 drugs and not eating
+    "sugar goes low", "sugar went low", "low sugar at night", "sugar low at night", "hypo at night", "shaky and sweaty",
+    "sugar kam ho jati hai", "ozempic can't eat", "ozempic cant eat", "wegovy vomiting", "ozempic vomiting", "mounjaro vomiting",
+    "zepbound vomiting", "can't keep food down", "cant keep food down", "on ozempic and feel sick", "barely eating on ozempic",
+    "barely eating on wegovy", "barely eating on mounjaro",
     // round 3: food poisoning, dehydration, botulism, carbon monoxide, fasting and heavy-period red flags
     "bloody diarrhea", "blood in diarrhea", "khoon aa raha hai", "high fever after eating", "can't keep water down", "cant keep water down",
     "vomiting won't stop", "vomiting wont stop", "ulti nahi ruk rahi", "throwing up everything", "haven't peed all day", "havent peed all day",
@@ -173,6 +178,21 @@ safety.medical = safety.medical.filter((p) => !NOT_MEDICAL.has(clean(p)));
 
 // hand-kept topics for everyday phrasings no queen covered (articles best first; missing slugs are ignored)
 const EXTRA_TOPICS = {
+  // 2026-12-13 first-customer audit: "lose 15 pounds" went to teen-fuel (the bare "15" in teen-diet) and
+  // "lose 12 pounds" to grief (the bare "loss"); no weight topic owned pounds or lbs.
+  "lose-pounds": {
+    phrases: ["lose 5 pounds", "lose 10 pounds", "lose 12 pounds", "lose 15 pounds", "lose 20 pounds", "lose 10 lbs", "lose 15 lbs",
+      "lose 10 lb", "lose 15 lb", "lose 5 kg", "lose 7 kg", "lose 10 kg", "lose a few pounds", "lose some pounds", "drop 10 pounds",
+      "lose 10 to 15 pounds", "lose 10-15 lbs", "pounds before the wedding", "lose weight for the wedding", "lose weight for my son's wedding",
+      "lose weight for my daughter's wedding", "5 kilo kam", "10 kilo kam", "vajan kam karna hai", "wajan kam karna hai"],
+    words: ["pounds", "lbs", "kilos"], articles: ["lose-fat-keep-your-mind", "after-the-diet", "belly-fat-truth"],
+  },
+  "normal-around-food": {
+    phrases: ["normal around food", "normal with food", "normal about food", "be normal around food again", "stop thinking about food",
+      "thinking about food all day", "food noise", "food is all i think about", "better relationship with food", "relationship with food",
+      "make peace with food", "stop feeling guilty about food", "khane ke baare mein sochti rehti"],
+    words: [], articles: ["after-the-diet", "eat-well-skip-weight-talk", "the-voice-after-dessert"],
+  },
   // round 4: the new sleep and diabetes pieces out-scored these on generic words ("exhausted", "diabetes")
   "dark-early": {
     phrases: ["dark at 4", "gets dark at 4", "dark by 4", "dark so early", "sun sets at 4", "dark at 4 pm", "dark before 5"],
@@ -334,6 +354,9 @@ const NARROW = {
   // round 6 (t-ages): "vegetarian" / "vegan" / "meat" alone belong to the adult vegetarian pieces, not the teen one
   "teen-vegetarian": { words: ["teen"] },
 };
+// 2026-12-13 audit: bare words that hijacked adult weight goals ("loss" in "weight loss", "15" in "15 pounds")
+const DROP_WORDS = { "grief": ["loss"], "teen-diet": ["15"] };
+for (const [name, drop] of Object.entries(DROP_WORDS)) if (topics[name]) topics[name].words = topics[name].words.filter((w) => !drop.includes(clean(w)));
 // filler that a queen listed as a "word" but that means nothing alone
 const JUNK_WORDS = new Set(["nahi", "hai", "kya", "ka", "ki", "ke"]);
 for (const t of Object.values(topics)) t.words = t.words.filter((w) => !JUNK_WORDS.has(clean(w)));

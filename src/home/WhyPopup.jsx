@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 
 const KEY = "relish.why";
 const CHOICES = [
-  ["I want to lean out and feel lighter", { to: "/lean" }],
+  ["I want to lean out and feel lighter", { to: "/articles/lose-fat-keep-your-mind" }],
   ["I want to get stronger", { to: "/strength" }],
   ["I want to eat for the long game", { to: "/longevity" }],
   ["I want to understand nutrients", { to: "/nutrients" }],

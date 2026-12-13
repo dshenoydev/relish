@@ -1,5 +1,29 @@
 # STATE — where Relish is right now
 
+## 2026-12-13 (later): first-customer audit done (prompts.md, Amit 13 Dec)
+- **Private pages** (claude.ai artifacts; slugs and rebuild steps in `devdash/PUBLISH.md`):
+  - dev dashboard: https://claude.ai/artifact/DAcg1ixZGtKijaNh4aRWAo
+  - Diya's briefing: https://claude.ai/artifact/5fzfbBtPxKLJSzr32NL9Z5
+  - fake-client prep pack: https://claude.ai/artifact/KGAXX9o5yeds27moM72biU
+- **Code:**
+  - `devdash/`: collect.mjs (snapshot), build.mjs (dashboard), `curated*` (hand-written audit), `redteam/PROCEDURE.md`
+    (daily run; proposed to master 2026-12-13 in harness-proposals.md, not yet scheduled);
+  - `tools/consult/`: make-prep-pack.mjs + knowledge.json (24 sources) + intake-schema.json (no live form);
+  - `research/20-first-customer/raw/`: 17 files.
+  - Commits: 225b9eb on `v2/clean`; og fixes 1ecdf5a on `feat/og-cutesy` (finder: pounds and "normal around food";
+    medical card for low sugar and GLP-1 nausea; lean tile goes to `lose-fat-keep-your-mind`). The og preview is
+    NOT redeployed with these fixes: the guard was WARN, so no builds.
+- **Launch blockers:**
+  - no consult form and no privacy/consent notice for health data (GATE: Amit decides where the data lives);
+  - fictional experts on /article, /creator, /home;
+  - "lost 20 to 50 lbs" in community.json;
+  - /lean still has the calorie calculator;
+  - relish.org.uk down.
+- **Mail:** 1a26edeb463f1bb9 to ashenoy000 (awaiting-amit, Q1-Q7). Gates: auto-send to Diya, real client data,
+  forwarding to Diya, legal review, push.
+- **Glossary link check:** reran in the background 2026-12-13; result in the scratchpad (`glossary-og.txt`).
+  The first run failed after 817 s (bot walls).
+
 ## PARKED 2026-12-13 (og preview live and checked; presentation kit live)
 - **og preview:** https://og.relish-nutrient-atlas.pages.dev (worktree `..\relish-og`, branch `feat/og-cutesy`, head `607bbb4`).
   Checked at 390 px 2026-12-13: home, `?intro=1`, `?font=b`, /nutrients, /lean, /plate/build all OK, overflow 0. Not

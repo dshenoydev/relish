@@ -402,3 +402,10 @@ We can also do a competitor analysis as well while you're at it for other tools 
 7. CONSULTATION INTELLIGENCE REPORT (infrastructure): when someone fills the consultation form, generate a prep pack - who they are, goals, what to say (exact quotes), sourced statistics, nutrition guides, swipe-file recommendations - as a private page. GATES (Amit's explicit yes, each): (a) any automatic email to Diya or anyone but Amit; (b) storing real clients' health information - needs a privacy/consent notice on the form and a decision on where data lives (Diya's Firebase is still pending). Until then: build it end to end on a FAKE test client and send the sample pack to Amit only.
 8. Email Amit (ashenoy000@gmail.com: family project) with reading time, dev-dashboard link, both chat links, and a decision block covering the gates. Do not forward anything to Diya without his yes.
 Load: guard WARN (disk-only): max 3 agents at once; Blender only at OK.
+
+- 2026-12-13 OUTCOME (relish session): first-customer audit delivered.
+  - Private pages: dev dashboard https://claude.ai/artifact/DAcg1ixZGtKijaNh4aRWAo, Diya's briefing
+    https://claude.ai/artifact/5fzfbBtPxKLJSzr32NL9Z5, fake-client prep pack https://claude.ai/artifact/KGAXX9o5yeds27moM72biU.
+  - Finder and safety fixes on og: commit 1ecdf5a.
+  - Red-team procedure at devdash/redteam/PROCEDURE.md (scheduling proposed to the master).
+  - Email 1a26edeb463f1bb9 to Amit, with decisions Q1-Q7. Nothing has gone to Diya.

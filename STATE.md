@@ -1,5 +1,9 @@
 # STATE — where Relish is right now
 
+## 2026-12-13 (evening): dashboard redesigned
+- `node devdash/build.mjs` -> site/ (app.js + app.css inlined; screenshots in devdash/img/). Old page: build-legacy.mjs.
+- Publish: `bash devdash/deploy-protected.sh` (Access) + publish_files to the artifact. Before/after: site/compare.html.
+
 ## 2026-12-13 (later): coaching prep + food calendar
 - `node tools/consult/make-session-brief.mjs <client.json>` (synthetic-only gate; fixtures in tools/consult/fixtures/sessions).
   Data: research/22-mentee-culture/raw/blocks.json + tools/consult/culture.json. Dashboard section "Coaching prep".

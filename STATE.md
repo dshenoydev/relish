@@ -1,18 +1,18 @@
 # STATE — where Relish is right now
 
-## PARKED 2026-12-11 (woke after the focus night; machine still WARN, so no build)
-Pick up here, in order:
-1. Run the resource guard. At OK: in `D:\Users\ashenoy00000\PycharmProjects\relish-og` (branch `feat/og-cutesy`,
-   commit `85a7329`) run `SITE_VERSION=og npm run deploy:atlas` -> https://og.relish-nutrient-atlas.pages.dev.
-2. Check it at 390 px: the redrawn logo SVG (never looked at yet), home scroll, the Why popup, the atlas sheet on
-   /nutrients, the calmer plate motion, `?font=b`, /lean (coaching hidden, lapse line in step 06), and the first-visit
-   intro (`?intro=1`; `src/home/IntroWorld.jsx`).
-3. Reply ON Gmail thread 1a2628a0e431f996 (sent 2026-12-11 to ashenoycompany) with the link; items "partly" -> "done".
-4. Repo private: our gh (xX-its-amit-Xx, `%LOCALAPPDATA%\gh\bin\gh.exe`; the `~/.local/bin/gh` is a Linux binary) has
-   WRITE not ADMIN, so the owner of dshenoydev must click it; clicks sent 2026-12-11 (1a2630cbccad3b97). Check
-   `gh repo view dshenoydev/relish --json visibility`. Push `v2/clean` only after it reads PRIVATE and Amit says yes to Q2.
-Done 2026-12-11 on og: coaching by the three fictional experts (src/config/*.js) hidden via `coaching.verified`;
-/lean step 06 carries the lapse-not-relapse + doctor line. Nothing running.
+## PARKED 2026-12-13 (og preview live and checked; presentation kit live)
+- **og preview:** https://og.relish-nutrient-atlas.pages.dev (worktree `..\relish-og`, branch `feat/og-cutesy`, head `607bbb4`).
+  Checked at 390 px 2026-12-13: home, `?intro=1`, `?font=b`, /nutrients, /lean, /plate/build all OK, overflow 0. Not
+  verifiable from stills: the Why popup timing and the plate motion. Deploy: `bash kit/deploy-og.sh` (run from the
+  worktree; npm/npx are not on PATH, node is `D:\Users\ashenoy00000\node.exe`). `atlas-lite.json` lives in
+  `src/nutrients/` (build-nutrients empties `data/`) and is rebuilt in prebuild.
+- **Presentation kit:** `kit/` (README `kit/DECK-README.md`; deploy `bash kit/deploy.sh`, branch alias `kit` of
+  relish-nutrient-atlas, noindex) -> https://kit.relish-nutrient-atlas.pages.dev (/, /deck, /present, /pitch).
+  Primary audience: a registered dietitian. Blender 3D hero NOT made yet: guard WARN (C: disk) on 2026-12-13.
+- **Mail:** thread 1a2628a0e431f996: preview 1a26eb082ec87a0b (no bounce), kit 1a26eb6777e0d02f. Decisions pending
+  Amit: forward to Diya, push once private, goal-page restyle, Blender at OK.
+- **Repo private:** still PUBLIC 2026-12-13; our gh has WRITE not ADMIN; owner of dshenoydev must click
+  (clicks sent 2026-12-11, 1a2630cbccad3b97). Push `v2/clean` only after PRIVATE + Amit's yes. Nothing running.
 
 - **Branches (all local; nothing pushed):**
   - `v2/clean`: the v2 batch is now committed in 7 pieces (`23f0e8e`..`7e8b68f`): active mode + agent API, shop,

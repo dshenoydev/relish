@@ -9,9 +9,23 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const rd = (p) => fs.readFileSync(path.join(here, p), "utf8");
+// Deliveries from the relish-food-worlds swarm (gitignored inbox): every .md file is shown as written, in name order;
+// JSON files are listed with their item counts. Shown only on this private dashboard.
+const FW = path.join(here, "..", "inbox", "food-worlds");
+function foodWorlds() {
+  if (!fs.existsSync(FW)) return "Not delivered yet.";
+  const files = fs.readdirSync(FW).filter((f) => /\.(md|json)$/.test(f)).sort();
+  if (!files.length) return "Not delivered yet.";
+  return files.map((f) => {
+    const t = fs.readFileSync(path.join(FW, f), "utf8");
+    if (f.endsWith(".md")) return "### " + f + "\n" + t;
+    let n = "?"; try { const j = JSON.parse(t); n = Array.isArray(j) ? j.length : Object.keys(j).length; } catch {}
+    return "### " + f + "\nData file: " + n + " items (rendered views to come).";
+  }).join("\n\n");
+}
 const S = JSON.parse(rd("data/latest.json"));
 const C = JSON.parse(rd("curated.json"));
-for (const k of ["people", "gaps", "competitors", "meta", "diya", "how", "changelog", "landing", "features", "pwa"]) C[k] = fs.existsSync(path.join(here, `curated/${k}.md`)) ? rd(`curated/${k}.md`) : "(not written yet)";
+for (const k of ["people", "gaps", "competitors", "meta", "diya", "how", "changelog", "landing", "features", "pwa", "signups"]) C[k] = fs.existsSync(path.join(here, `curated/${k}.md`)) ? rd(`curated/${k}.md`) : "(not written yet)";
 const rtFiles = fs.readdirSync(path.join(here, "data")).filter((f) => /^redteam-\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort();
 const RT = rtFiles.length ? rd(`data/${rtFiles.at(-1)}`) : "No red-team run yet.";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -61,11 +75,14 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 .verdict{font:600 20px/1.3 Georgia,serif;padding:14px 16px;border-radius:14px;border:2px solid var(--warn);background:var(--card)}
 .bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden} .bar i{display:block;height:100%;background:var(--amber)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<nav><a href="#verdict">Verdict</a><a href="#ready">Ready to deploy?</a><a href="#checks">Checks</a><a href="#landing">First-visit flow</a><a href="#features">Why each feature</a><a href="#pwa">Installable app</a><a href="#people">Who fails / thrives</a><a href="#gaps">Gaps</a><a href="#competitors">Competitors</a><a href="#meta">Meta ideas</a><a href="#redteam">Red-team</a><a href="#diya">For Diya</a><a href="#changelog">Changelog</a><a href="#how">How this updates</a></nav>
+<nav><a href="#signups">Sign-ups (priority)</a><a href="#verdict">Verdict</a><a href="#ready">Ready to deploy?</a><a href="#checks">Checks</a><a href="#landing">First-visit flow</a><a href="#features">Why each feature</a><a href="#pwa">Installable app</a><a href="#worlds">Food worlds</a><a href="#people">Who fails / thrives</a><a href="#gaps">Gaps</a><a href="#competitors">Competitors</a><a href="#meta">Meta ideas</a><a href="#redteam">Red-team</a><a href="#diya">For Diya</a><a href="#changelog">Changelog</a><a href="#how">How this updates</a></nav>
 <main>
 <p class="mute">Private · noindex · snapshot ${esc(S.generated.slice(0, 16).replace("T", " "))} UTC · build ${esc(S.branch)} @ ${esc(S.head)}</p>
 <h1>Relish dev dashboard</h1>
 <p>${esc(C.lede)}</p>
+
+<h2 id="signups">Client sign-ups: the priority</h2>
+${md(C.signups)}
 
 <h2 id="verdict">Verdict</h2>
 <div class="verdict">${esc(C.verdict)}</div>
@@ -100,6 +117,9 @@ ${md(C.features)}
 <h2 id="pwa">Installable app, daily icons, widgets: what is possible</h2>
 <p><b>Built 2026-12-13 (og):</b> manifest, install icons, offline service worker, today's mark in the browser tab, and <code>/icons</code> (today's mark, install button, the 365-day catalogue). Try: https://og.relish-nutrient-atlas.pages.dev/icons</p>
 ${md(C.pwa)}
+
+<h2 id="worlds">Food worlds: personas, the kitchen building, savings, coaching puzzles</h2>
+${md(foodWorlds())}
 
 <h2 id="people">Who would fail, who would thrive</h2>
 ${md(C.people)}

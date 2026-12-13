@@ -2,6 +2,23 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-13 (late): sign-ups first; dashboard access prepared
+- **New top section, "Client sign-ups: the priority".** It sets out the funnel, and the one change that opens
+  bookings: Diya's own booking link in `community.json`.
+- **Prepared the private hosting for the dashboard, without turning it on.**
+  - Created the Pages project `relish-devdash`. It holds only a placeholder page with no data.
+  - `devdash/deploy-protected.sh` refuses to publish unless an anonymous visit is sent to the Cloudflare Access
+    sign-in. After each deploy it checks that the deployment's own address is protected too.
+  - Why it stops there: turning on Access is a change to account security that involves typing two people's email
+    addresses, so Amit does it (steps in the email). This session's Cloudflare login has no Access permission
+    anyway.
+  - To reverse: delete the project in Cloudflare.
+- **The built dashboard HTML is no longer tracked in git** (`devdash/site/` is now gitignored).
+  - Why: it will carry inbox deliveries, and the repo is public.
+  - To reverse: remove the `.gitignore` line and `git add` the file.
+- **New sections waiting for content:** "Food worlds" (filled from `inbox/food-worlds/` when the swarm delivers) and
+  Diya's posts (route 1, pasted links shown through official embeds, is designed).
+
 ### 2026-12-13 (night): installable app and daily marks
 These changes are deployed to the og preview.
 - **Relish is installable as a web app** (the app you add from the browser, a PWA: progressive web app). This adds:

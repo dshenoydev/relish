@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relish Dashboard</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/relish-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; padding: 36px 0 18px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 60px); }
+  .views { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 0; }
+  .views button { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; }
+  .views button[aria-pressed="true"] { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .view { display: none; } .view.on { display: block; }
+  .four { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0 30px; }
+  .four section, .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 14px; }
+  .four h2 { font-size: 22px; }
+  .four p { margin: 0 0 .6em; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mute); font-weight: 600; font-size: 13px; }
+  .tablewrap { overflow-x: auto; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 14px 0 30px; }
+  .card h3 { font-size: 19px; margin-bottom: 6px; }
+  .card p { margin: 0 0 8px; font-size: 15px; }
+  .card code { font-size: 12.5px; color: var(--mute); word-break: break-all; }
+  details.card summary { cursor: pointer; font-family: var(--serif); font-size: 19px; list-style: none; }
+  details.card summary::after { content: " +"; color: var(--amber); }
+  details.card[open] summary::after { content: " –"; }
+  .shots { display: flex; gap: 14px; justify-content: center; }
+  .shots .phone:nth-child(2) { transform: translateY(26px) rotate(3deg); }
+  .shots .phone:nth-child(1) { transform: rotate(-3deg); }
+  .kitlinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 34px; }
+  .kitlinks a { display: block; padding: 16px; border-radius: 18px; background: var(--bg2); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .kitlinks a b { font-family: var(--serif); font-size: 20px; display: block; }
+  .kitlinks a span { color: var(--mute); font-size: 14px; }
+  footer { padding: 28px 0 40px; color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .four { grid-template-columns: 1fr; } .shots .phone { width: 44vw; } }
+</style>
+</head>
+<body>
+<nav class="kitnav"><img src="img/relish-mark.svg" alt=""><b>Relish</b>
+  <a href="./" aria-current="page">Dashboard</a><a href="deck.html">Story deck</a><a href="present.html">One-slider</a><a href="pitch.html">Pitch</a>
+  <span class="upd">Updated 13 Dec 2026</span></nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Project dashboard</p>
+      <h1>Relish: nutrition advice you can check</h1>
+      <p class="mute">A whole-foods nutrition library and set of food tools, owned and run by Diya Shenoy, built with her brother Amit. Every claim <span class="term" data-t="cite">cites its source</span>, nothing is for sale, and nothing scores your body.</p>
+      <p class="mute" style="margin:6px 0 0">Read this page as:</p>
+      <div class="views" role="group" aria-label="Audience view">
+        <button type="button" data-v="gen" aria-pressed="true">Anyone</button>
+        <button type="button" data-v="sci" aria-pressed="false">A nutrition scientist</button>
+        <button type="button" data-v="eng" aria-pressed="false">An engineer</button>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="phone"><img src="img/shot-home.png" alt="Relish home page on a phone"></div>
+      <div class="phone"><img src="img/shot-atlas.png" alt="The Nutrient Atlas sheet on a phone"></div>
+    </div>
+  </div>
+
+  <!-- GENERALIST VIEW -->
+  <div class="view on" data-v="gen">
+    <div class="four">
+      <section class="rv"><p class="kicker">Why this exists</p><h2>Food advice online is loud and mostly unchecked</h2>
+        <p>People trying to eat better meet influencers, supplement sellers and apps that count every calorie. Much of it has no evidence behind it, and some of it pushes vulnerable people towards <span class="term" data-t="ed">disordered eating</span>.</p></section>
+      <section class="rv"><p class="kicker">The big question</p><h2>What should I actually eat, and why, in a way I can live with?</h2>
+        <p>Relish answers it like an older sister who reads the studies: South Asian food first, plain words, sources you can open.</p></section>
+      <section class="rv"><p class="kicker">The hidden curriculum</p><h2>What an insider knows</h2>
+        <p>Most "nutrition facts" online trace back to nothing. AI tools invent references that look real. Counting and streaks backfire for many people. And one bad meal is a <span class="term" data-t="lapse">lapse, not a relapse</span>. Relish is built around all four.</p></section>
+      <section class="rv"><p class="kicker">Where the data is</p><h2>Public food databases and read studies</h2>
+        <p>Food numbers come from the US government's <span class="term" data-t="usda">FoodData Central</span> and India's <span class="term" data-t="ifct">food tables</span>; claims come from studies that were fetched and checked. Full table below.</p></section>
+    </div>
+  </div>
+
+  <!-- SCIENTIST VIEW -->
+  <div class="view" data-v="sci">
+    <div class="four">
+      <section class="rv"><p class="kicker">Why this exists</p><h2>Evidence-graded advice for a population the literature under-serves</h2>
+        <p>Relish starts from South Asian diets, vegetarian protein and Indian food composition rather than adding them as footnotes. It pairs <span class="term" data-t="usda">USDA</span> and <span class="term" data-t="ifct">IFCT 2017</span> composition data with sourced articles, each reference tiered (authoritative body, review, primary study).</p></section>
+      <section class="rv"><p class="kicker">The big question</p><h2>Can consumer nutrition content stay accurate at scale?</h2>
+        <p>302 articles carry 1,794 reference entries (1,054 distinct sources). Checks refuse missing sources and a do-not-cite list of retracted work. The open problem is claim-level verification: a resolving link is not proof that the paper says what the sentence says.</p></section>
+      <section class="rv"><p class="kicker">The hidden curriculum</p><h2>Where the evidence is weaker than it sounds</h2>
+        <p>Composition tables vary by cultivar and lab; single-trial bioactive effects (anthocyanins, polyphenols) rarely survive as supplement claims; and behaviour-change advice is safer framed as relationship with food than weight. Do-not-cite: Tian et al. 2018 (retracted 2024), Storhaug et al. 2017 (retracted 2025), any Wansink paper.</p></section>
+      <section class="rv"><p class="kicker">Where the data is</p><h2>See the table</h2><p>Composition: <span class="term" data-t="srl">SR Legacy</span> by FDC id, FNDDS for mixed dishes, IFCT 2017 by food code. Nutrient values are never typed by hand; scripts build them.</p></section>
+    </div>
+  </div>
+
+  <!-- ENGINEER VIEW -->
+  <div class="view" data-v="eng">
+    <div class="four">
+      <section class="rv"><p class="kicker">Why this exists</p><h2>A content site that has to be right, fast and cheap</h2>
+        <p>Vite + React single-page app, <span class="term" data-t="prerender">pre-rendered</span> to 349 static pages, served as a <span class="term" data-t="ssr">static site</span> on Cloudflare Pages with a few serverless functions (newsletter sign-up, chat, activity finder). No ads, no tracking scripts.</p></section>
+      <section class="rv"><p class="kicker">The big question</p><h2>How do you make the rules enforce themselves?</h2>
+        <p>Health rules (no calorie counters, banned words, care lines) live in checker scripts that fail the build, not in a style guide. 15 checks run as one command before anything ships.</p></section>
+      <section class="rv"><p class="kicker">The hidden curriculum</p><h2>Things that bit us</h2>
+        <p>A <code>/* /index.html 200</code> catch-all would hide every pre-rendered page. A shell heredoc turned <code>\b</code> into a backspace byte. A build step that empties a data folder deleted a new file placed in it. Each is now a written rule.</p></section>
+      <section class="rv"><p class="kicker">Where the data is</p><h2>JSON in the repo, built by scripts</h2><p>Articles are one JSON file each; foods are generated from USDA CSVs by <code>build-builder-foods.mjs</code>; the finder's phrase list is generated from the research folder. See the component cards below.</p></section>
+    </div>
+  </div>
+
+  <h2 class="rv">The presentation kit</h2>
+  <div class="kitlinks">
+    <a href="deck.html"><b>Story deck</b><span>Who, why, how and what, slide by slide, about 10 minutes</span></a>
+    <a href="present.html"><b>One-slider</b><span>One scrolling slide for a 2-minute talk</span></a>
+    <a href="pitch.html"><b>Instant pitch</b><span>6 slides, 60 seconds, from a phone</span></a>
+    <a href="https://og.relish-nutrient-atlas.pages.dev"><b>The live preview</b><span>Diya's redesign, hidden from search engines</span></a>
+  </div>
+
+  <h2 class="rv">By the numbers</h2>
+  <p class="mute">Counted from the repository on 13 Dec 2026.</p>
+  <div class="bars" style="margin:12px 0 34px">
+    <div class="bar" style="--w:100%"><span>Reference entries</span><i></i><b>1,794</b></div>
+    <div class="bar" style="--w:58.8%"><span>Distinct sources</span><i></i><b>1,054</b></div>
+    <div class="bar" style="--w:19.5%"><span>Pre-rendered pages</span><i></i><b>349</b></div>
+    <div class="bar" style="--w:16.8%"><span>Articles</span><i></i><b>302</b></div>
+    <div class="bar" style="--w:9.9%"><span>Glossary terms</span><i></i><b>177</b></div>
+    <div class="bar" style="--w:8.4%"><span>Foods in the plate builder</span><i></i><b>151</b></div>
+    <div class="bar" style="--w:4.3%"><span>Nutrient articles</span><i></i><b>78</b></div>
+    <div class="bar" style="--w:0.9%"><span>Arcade games</span><i></i><b>15</b></div>
+  </div>
+
+  <h2 class="rv">Where the data is</h2>
+  <div class="tablewrap rv"><table>
+    <thead><tr><th>Source</th><th>What it holds</th><th>Terms</th><th>Used?</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>: <span class="term" data-t="srl">SR Legacy</span>, FNDDS</td><td>Lab-measured nutrients per 100 g; mixed-dish recipes</td><td>Public domain, CC0 1.0; credit requested (stated on the FDC home page)</td><td>Yes: plate builder, atlas</td></tr>
+      <tr><td><span class="term" data-t="ifct">IFCT 2017</span> (National Institute of Nutrition, ICMR), via the <code>@ifct2017/compositions</code> package</td><td>Composition of Indian foods</td><td>Not confirmed: the package page refused an automated read on 13 Dec 2026</td><td>Yes: world pantry</td></tr>
+      <tr><td><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (Overpass, Nominatim)</td><td>Places for the activity finder</td><td>ODbL; credit "OpenStreetMap contributors"</td><td>Yes: activity finder</td></tr>
+      <tr><td>Published studies and official pages</td><td>The claims in every article</td><td>Linked, not copied; read before citing</td><td>Yes: 1,054 distinct sources</td></tr>
+      <tr><td>Wikimedia Commons</td><td>Some atlas photographs</td><td>Per-file licence, credited</td><td>Yes: atlas</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mute" style="font-size:14px">Searched for this page: none. This table lists what the build actually uses; no fresh search for other datasets was run on 13 Dec 2026.</p>
+
+  <h2 class="rv">Every part, and where it sits</h2>
+  <div class="cards">
+    <details class="card"><summary>Articles (302)</summary><p>One JSON file each in <code>src/articles/content/</code>, read by a scroll-driven reader. Five voices (sister, quick, easy read, playful, deep dive) change words, never facts.</p><p class="mute">Feeds: the library, the <span class="term" data-t="finder">finder</span>, the newsletter.</p></details>
+    <details class="card"><summary>Nutrient Atlas (78)</summary><p>One article per nutrient: what it does, foods richest in it, deficiency and excess, sources tiered by strength. <span class="term" data-t="gating">Released on a schedule</span>.</p><p class="mute">New: a one-page simple atlas on /nutrients (Diya's ask).</p></details>
+    <details class="card"><summary>Build your plate</summary><p>Type or say a meal, drag foods onto a Healthy-Eating-Plate shape, see one plate's numbers from <span class="term" data-t="srl">SR Legacy</span>. No daily totals, no food log, by design.</p></details>
+    <details class="card"><summary>The finder</summary><p>"I'm coming to Relish because..." matches your words to articles; crisis and eating-disorder phrases raise help cards first. Runs in your browser.</p></details>
+    <details class="card"><summary>Plans: Long Game, Lean Out, Strength</summary><p>Three six-step guides. Lean Out carries the <span class="term" data-t="lapse">lapse-not-relapse</span> line. Coaching from fictional experts is hidden until a real, named <span class="term" data-t="rd">RD</span> exists.</p></details>
+    <details class="card"><summary>Arcade (15 games)</summary><p>Food games with no scores against other people and no streaks; From Scratch is a grow-cook-ferment sandbox with real USDA nutrients.</p></details>
+    <details class="card"><summary>Two worlds</summary><p><span class="term" data-t="worlds">Grounded and Approachable</span> versions of every page, switched by one toggle; the redesign makes Approachable the default.</p></details>
+    <details class="card"><summary>Glossary (177 terms)</summary><p>Underlined words in articles open a plain-language definition; the full list lives at /glossary.</p></details>
+    <details class="card"><summary>Checks (15)</summary><p>Scripts for article schema and sources, banned words, links, the finder's test cases, pre-rendering, the plate builder and more; all must pass before a release.</p></details>
+    <details class="card"><summary>Research tree</summary><p>20 research domains (product, nutrition science, coaching, equity, platform, <span class="term" data-t="persona">personas</span> and more) that every feature and article draws on.</p></details>
+  </div>
+</main>
+<footer class="wrap">Relish is owned by Diya Shenoy. This kit holds only what the public preview already shows. Composition data: USDA FoodData Central (CC0); IFCT 2017 (NIN, ICMR); places © OpenStreetMap contributors (ODbL).</footer>
+<script src="terms.js"></script><script src="kit.js"></script>
+<script>
+document.querySelectorAll(".views button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".views button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.dataset.v === b.dataset.v));
+  document.querySelectorAll(".view.on .rv").forEach((el) => el.classList.add("in"));
+  try { localStorage.setItem("relish.kit.view", b.dataset.v); } catch {}
+}));
+try { const v = localStorage.getItem("relish.kit.view"); if (v) document.querySelector(`.views button[data-v="${v}"]`)?.click(); } catch {}
+</script>
+</body>
+</html>

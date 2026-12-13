@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relish Pitch</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/relish-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  html, body { height: 100%; }
+  .deck { height: calc(100dvh - 47px); overflow-y: auto; scroll-snap-type: y mandatory; }
+  .s { min-height: calc(100dvh - 47px); scroll-snap-align: start; display: grid; place-items: center; padding: 28px 18px; position: relative; overflow: hidden; }
+  .s > div { width: min(980px, 100%); }
+  .s h2 { font-size: clamp(38px, 8vw, 84px); }
+  .s .sub { font-size: clamp(18px, 2.6vw, 26px); color: var(--mute); max-width: 32ch; }
+  .n { position: absolute; right: 18px; bottom: 14px; font-size: 13px; color: var(--mute); }
+  .glow { position: absolute; inset: auto -20% -40% -20%; height: 70%; background: radial-gradient(closest-side, rgba(224,104,74,.28), transparent); pointer-events: none; }
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; }
+  .trio { display: flex; gap: 12px; justify-content: center; }
+  .trio .phone { width: min(200px, 28vw); }
+  .trio .phone:nth-child(2) { transform: translateY(-18px); }
+  .big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .big3 div { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+  .big3 b { display: block; font-family: var(--serif); font-size: clamp(36px, 6vw, 64px); color: var(--amber); line-height: 1; }
+  .float { animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(2deg); } }
+  .chars { position: absolute; width: 120px; opacity: .9; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .big3 { grid-template-columns: 1fr; } .chars { width: 80px; } }
+  @media (prefers-reduced-motion: reduce) { .float { animation: none; } .deck { scroll-snap-type: none; } }
+</style>
+</head>
+<body>
+<nav class="kitnav"><img src="img/relish-mark.svg" alt=""><b>Relish</b>
+  <a href="./">Dashboard</a><a href="deck.html">Story deck</a><a href="present.html">One-slider</a><a href="pitch.html" aria-current="page">Pitch</a>
+  <span class="upd">Updated 13 Dec 2026</span></nav>
+<main class="deck">
+  <section class="s" id="p1"><div class="glow"></div><div style="text-align:center">
+    <img src="img/title-fruit.webp" alt="&quot;Eat like you mean it&quot; spelled in fruit and vegetables" class="float" style="width:min(520px,86vw)">
+    <h2 style="margin-top:10px">Relish</h2><p class="sub" style="margin:0 auto">Nutrition advice from an older sister who reads the studies.</p></div><span class="n">1 / 6</span></section>
+
+  <section class="s" id="p2"><div>
+    <p class="kicker">The problem</p>
+    <h2>"Where did that food fact come from?"</h2>
+    <p class="sub">Too often, nobody can say. And the loudest advice sells a supplement, counts your calories, or shames a plate of rice.</p>
+  </div><img class="chars float" src="img/char-dal.webp" alt="" style="right:6%;top:12%"><span class="n">2 / 6</span></section>
+
+  <section class="s" id="p3"><div class="split">
+    <div><p class="kicker">The thing</p><h2>A library you can check, and tools that never score you</h2>
+      <p class="sub">Articles with their sources, a one-page Nutrient Atlas, and a plate builder that runs on lab-measured food data.</p></div>
+    <div class="trio"><div class="phone"><img src="img/shot-home.png" alt="Home page"></div><div class="phone"><img src="img/shot-atlas.png" alt="Nutrient Atlas"></div><div class="phone"><img src="img/shot-plate.png" alt="Plate builder"></div></div>
+  </div><span class="n">3 / 6</span></section>
+
+  <section class="s" id="p4"><div>
+    <p class="kicker">Already built</p><h2>Not a mock-up</h2>
+    <div class="big3"><div><b>302</b>articles</div><div><b>1,054</b>distinct sources behind them</div><div><b>151</b>foods with USDA lab numbers</div></div>
+  </div><span class="n">4 / 6</span></section>
+
+  <section class="s" id="p5"><div>
+    <p class="kicker">Why now</p><h2>People now ask chatbots what to eat</h2>
+    <p class="sub">Every Relish page is pre-built as plain HTML and summarised for AI readers (llms.txt), so a chatbot that reads it can quote checked answers instead of guesses.</p>
+  </div><img class="chars float" src="img/char-mango.webp" alt="" style="left:5%;bottom:10%"><span class="n">5 / 6</span></section>
+
+  <section class="s" id="p6"><div class="glow"></div><div>
+    <p class="kicker">The ask</p><h2>A registered dietitian to review and co-sign</h2>
+    <p class="sub">Relish keeps its coaching hidden until a real, named professional stands behind it. That is the one missing piece.</p>
+    <p style="margin-top:20px"><a class="btn" href="https://og.relish-nutrient-atlas.pages.dev">See the preview</a> <a class="btn ghost" href="./">The dashboard</a></p>
+  </div><span class="n">6 / 6</span></section>
+</main>
+<script>
+// arrow keys / space move one slide
+const d = document.querySelector(".deck"), S = [...document.querySelectorAll(".s")];
+addEventListener("keydown", (e) => {
+  const i = S.findIndex((s) => s.getBoundingClientRect().top > -10);
+  if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); S[Math.min(S.length - 1, i + 1)]?.scrollIntoView(); }
+  if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); S[Math.max(0, i - 1)]?.scrollIntoView(); }
+});
+</script>
+</body>
+</html>

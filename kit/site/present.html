@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relish One-Slider</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/relish-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  .band { min-height: 92vh; display: grid; align-items: center; padding: 48px 0; position: relative; }
+  .band h2 { font-size: clamp(34px, 6.4vw, 72px); }
+  .lede { font-size: clamp(18px, 2.4vw, 24px); color: var(--mute); max-width: 34ch; }
+  .aha { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+  .aha figure { margin: 0; background: #fff8ee; border-radius: 26px; padding: 14px; text-align: center; }
+  .aha figcaption { color: #6e5c4a; font-size: 13px; margin-top: 6px; }
+  .before figure { filter: saturate(.5); }
+  .arrow { font-size: 40px; color: var(--amber); text-align: center; }
+  .screens { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .screens figure { margin: 0; text-align: center; }
+  .screens figcaption { margin-top: 10px; font-size: 14px; color: var(--mute); }
+  .contrib { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .contrib div { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+  .contrib b { font-family: var(--serif); font-size: 21px; display: block; margin-bottom: 4px; }
+  .sticker { position: absolute; width: 110px; animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-12px) rotate(-3deg); } }
+  @media (max-width: 760px) { .aha, .contrib { grid-template-columns: 1fr; } .sticker { width: 70px; } }
+  @media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }
+</style>
+</head>
+<body>
+<nav class="kitnav"><img src="img/relish-mark.svg" alt=""><b>Relish</b>
+  <a href="./">Dashboard</a><a href="deck.html">Story deck</a><a href="present.html" aria-current="page">One-slider</a><a href="pitch.html">Pitch</a>
+  <span class="upd">Updated 13 Dec 2026</span></nav>
+<main class="wrap">
+  <section class="band"><div>
+    <p class="kicker">Relish, in two minutes</p>
+    <h2 class="rv">Same thali. One question:<br>what's missing?</h2>
+    <div class="aha rv" style="margin-top:18px">
+      <div class="before"><figure><img src="img/scene-hunger.webp" alt="A thali with rice, roti and sabzi, and five empty bowl outlines"><figcaption>Illustration: a plate with gaps</figcaption></figure></div>
+      <div><figure><img src="img/scene-meals.webp" alt="Idli, dal with rice, and roti with vegetables under a rising sun"><figcaption>Illustration: meals that fill them</figcaption></figure></div>
+    </div>
+    <p class="lede rv" style="margin-top:16px">Not fewer calories. Not a powder. Dal, curd, greens: the bowls that were already in the kitchen.</p>
+  </div><img class="sticker" src="img/char-lemon.webp" alt="" style="right:2%;top:8%"></section>
+
+  <section class="band"><div>
+    <p class="kicker">The problem</p>
+    <h2 class="rv">Nutrition advice rarely shows its work</h2>
+    <p class="lede rv">Food facts travel without sources. Apps count and rank. AI tools write confident answers with references that don't exist. People who are already anxious about food get the worst of it.</p>
+  </div></section>
+
+  <section class="band"><div>
+    <p class="kicker">What we built</p>
+    <h2 class="rv">A library you can check, and tools that never score you</h2>
+    <div class="screens rv" style="margin-top:20px">
+      <figure><div class="phone"><img src="img/shot-intro.png" alt="Welcome screen"></div><figcaption>A welcome you can skip</figcaption></figure>
+      <figure><div class="phone"><img src="img/shot-atlas.png" alt="Nutrient Atlas"></div><figcaption>Every nutrient on one page</figcaption></figure>
+      <figure><div class="phone"><img src="img/shot-plate.png" alt="Plate builder"></div><figcaption>Build a plate by voice</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="band"><div style="width:100%">
+    <p class="kicker">The data</p>
+    <h2 class="rv">Built, counted, checkable</h2>
+    <div class="bars" style="margin-top:20px">
+      <div class="bar" style="--w:100%"><span>Reference entries</span><i></i><b>1,794</b></div>
+      <div class="bar" style="--w:58.8%"><span>Distinct sources</span><i></i><b>1,054</b></div>
+      <div class="bar" style="--w:16.8%"><span>Articles</span><i></i><b>302</b></div>
+      <div class="bar" style="--w:8.4%"><span>Foods, USDA lab data</span><i></i><b>151</b></div>
+      <div class="bar" style="--w:4.3%"><span>Nutrients explained</span><i></i><b>78</b></div>
+    </div>
+    <p class="mute" style="font-size:14px;margin-top:10px">Counted from the repository, 13 Dec 2026.</p>
+  </div></section>
+
+  <section class="band"><div>
+    <p class="kicker">What's different</p>
+    <div class="contrib rv">
+      <div><b>Sources you can open</b>Every article lists what it rests on; checks refuse missing ones and retracted papers.</div>
+      <div><b>South Asian first</b>Ragi, drumstick leaves and rajma lead the nutrient food lists, not footnotes.</div>
+      <div><b>Nothing scores you</b>No calorie counter, streak, weight graph or before/after photo, on purpose.</div>
+      <div><b>Readable by chatbots</b>Every page is pre-built so AI tools can quote checked answers.</div>
+    </div>
+  </div></section>
+
+  <section class="band" style="min-height:70vh"><div>
+    <p class="kicker">The ask</p>
+    <h2 class="rv">A registered dietitian to review and co-sign</h2>
+    <p class="lede rv">The coaching stays hidden until a real, named professional stands behind it.</p>
+    <p class="rv" style="margin-top:18px"><a class="btn" href="https://og.relish-nutrient-atlas.pages.dev">Open the preview</a></p>
+  </div><img class="sticker" src="img/char-carrot.webp" alt="" style="right:4%;bottom:10%"></section>
+</main>
+<script src="terms.js"></script><script src="kit.js"></script>
+</body>
+</html>

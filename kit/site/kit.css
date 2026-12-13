@@ -1,0 +1,55 @@
+/* Relish presentation kit: shared look for the dashboard, /deck, /present and /pitch. Warm dark stage, cream type,
+   the site's own coral / amber / olive. Phone first. */
+:root {
+  --bg: #1c1612; --bg2: #271e18; --card: #2f251e; --line: #4a3a2e;
+  --ink: #fbf1e4; --mute: #cdb9a4; --coral: #e0684a; --amber: #e8a92a; --olive: #9a9445; --pink: #ea9a84;
+  --serif: "Fraunces", Georgia, serif; --sans: "Nunito Sans", system-ui, sans-serif;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { --bg:#fbf1e4; --bg2:#f4e4cf; --card:#fffaf2; --line:#e2cdb4; --ink:#2a2118; --mute:#6e5c4a; color-scheme: light; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]).auto { --bg:#fbf1e4; --bg2:#f4e4cf; --card:#fffaf2; --line:#e2cdb4; --ink:#2a2118; --mute:#6e5c4a; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--amber); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 560; font-variation-settings: "SOFT" 100; line-height: 1.1; margin: 0 0 .4em; }
+img { max-width: 100%; height: auto; }
+.wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+.kicker { font: 700 12px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--coral); margin: 0 0 10px; }
+.mute { color: var(--mute); }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+.btn { display: inline-block; padding: 11px 18px; border-radius: 99px; background: var(--coral); color: #fff; text-decoration: none; font-weight: 700; }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+
+/* top nav shared by all four */
+.kitnav { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; align-items: center; padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.kitnav img { width: 26px; height: 26px; }
+.kitnav b { font-family: var(--serif); margin-right: 8px; }
+.kitnav a { color: var(--mute); text-decoration: none; padding: 6px 10px; border-radius: 99px; white-space: nowrap; font-size: 14px; }
+.kitnav a[aria-current] { background: var(--card); color: var(--ink); }
+.kitnav .upd { margin-left: auto; font-size: 12px; color: var(--mute); white-space: nowrap; }
+
+/* phone frame for real screenshots */
+.phone { width: min(260px, 70vw); border-radius: 30px; padding: 8px; background: #0c0907; box-shadow: 0 30px 60px rgba(0,0,0,.45);
+  overflow: hidden; aspect-ratio: 390 / 760; }
+.phone img { display: block; width: 100%; border-radius: 22px; object-fit: cover; object-position: top; height: 100%; }
+
+/* reveal on scroll */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+/* stat bars that grow */
+.bars { display: grid; gap: 12px; }
+.bar { display: grid; grid-template-columns: minmax(110px, 30%) 1fr auto; gap: 10px; align-items: center; font-size: 15px; }
+.bar i { display: block; height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--coral), var(--amber)); width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+.bar.in i { width: var(--w); }
+.bar b { font-variant-numeric: tabular-nums; }
+
+/* term pop-overs (dashboard + deck) */
+.term { border-bottom: 1px dashed var(--amber); cursor: help; position: relative; }
+.term:focus { outline: 2px solid var(--amber); outline-offset: 2px; }
+.tip { position: fixed; z-index: 50; max-width: min(340px, 90vw); padding: 12px 14px; border-radius: 14px; background: var(--card);
+  border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0,0,0,.4); font-size: 15px; line-height: 1.45; }
+.tip b { font-family: var(--serif); display: block; margin-bottom: 4px; }

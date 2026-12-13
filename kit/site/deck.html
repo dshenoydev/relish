@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relish Story Deck</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/relish-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  .slide { min-height: 88vh; display: grid; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); position: relative; }
+  .slide h2 { font-size: clamp(30px, 5vw, 56px); max-width: 22ch; }
+  .slide .say { font-size: clamp(17px, 2.2vw, 22px); color: var(--mute); max-width: 38ch; }
+  .num { position: absolute; top: 14px; right: 0; font-size: 13px; color: var(--mute); text-decoration: none; }
+  .sec { min-height: 50vh; }
+  .sec h2 { color: var(--amber); }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .vs div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; font-size: 16px; }
+  .vs b { display: block; font-family: var(--serif); font-size: 19px; margin-bottom: 4px; }
+  .vs .no b { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--coral); }
+  .row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+  .cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+  .cast div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; font-size: 15px; }
+  .cast b { font-family: var(--serif); font-size: 18px; display: block; }
+  .toc { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 10; }
+  .toc a { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: block; }
+  .toc a.on { background: var(--amber); }
+  @media (max-width: 760px) { .vs, .row { grid-template-columns: 1fr; } .toc { display: none; } }
+</style>
+</head>
+<body>
+<nav class="kitnav"><img src="img/relish-mark.svg" alt=""><b>Relish</b>
+  <a href="./">Dashboard</a><a href="deck.html" aria-current="page">Story deck</a><a href="present.html">One-slider</a><a href="pitch.html">Pitch</a>
+  <span class="upd">Updated 13 Dec 2026</span></nav>
+<nav class="toc" aria-hidden="true"></nav>
+<main class="wrap">
+
+<section class="slide" id="s1"><a class="num" href="#s1">1</a><div class="row">
+  <div><p class="kicker">Relish · story deck</p><h2>Nutrition advice you can check, from a sister who reads the studies</h2>
+  <p class="say">What we built, why this way and not another, and what is still missing.</p></div>
+  <img src="img/title-fruit.webp" alt="&quot;Eat like you mean it&quot; spelled in fruit and vegetables"></div></section>
+
+<section class="slide" id="s2"><a class="num" href="#s2">2</a><div>
+  <p class="kicker">The throughline</p><h2>Trust is the product. Everything else is a way of earning it.</h2>
+  <p class="say">Sources you can open, numbers from labs, and tools that never score your body.</p></div></section>
+
+<section class="slide sec" id="s3"><a class="num" href="#s3">3</a><div><p class="kicker">Part 1</p><h2>Who</h2></div></section>
+
+<section class="slide" id="s4"><a class="num" href="#s4">4</a><div>
+  <p class="kicker">Who · the people</p><h2>One owner, one operator</h2>
+  <div class="cast">
+    <div><b>Diya Shenoy, owner</b>Relish is hers: the voice, the wording, every account. She sets direction; her 3 Dec design notes shaped the redesign.</div>
+    <div><b>Amit Shenoy, operator</b>Her brother. Builds and runs the site, the checks and the deploys.</div>
+    <div><b>Mentors and thanks</b>Not stated in the project record. Add before presenting.</div>
+  </div></div></section>
+
+<section class="slide" id="s5"><a class="num" href="#s5">5</a><div>
+  <p class="kicker">Who · the readers</p><h2>People exploring a change in how they eat, often vulnerable</h2>
+  <p class="say">Hostel students, new parents, night-shift workers, people who have tried and regained. Each reader type is written down as a <span class="term" data-t="persona">persona</span> and every article has to answer one.</p></div></section>
+
+<section class="slide" id="s6"><a class="num" href="#s6">6</a><div>
+  <p class="kicker">Who · the alternatives</p><h2>Where people go now</h2>
+  <div class="cast">
+    <div><b>Calorie-counting apps</b>Precise, but they score the body and can feed <span class="term" data-t="ed">disordered eating</span>.</div>
+    <div><b>Influencers</b>Relatable, often unsourced, sometimes selling a supplement.</div>
+    <div><b>AI chatbots</b>Fast, confident, and prone to inventing references.</div>
+    <div><b>Government guidance</b>Sourced and careful, but written for everyone at once.</div>
+  </div></div></section>
+
+<section class="slide sec" id="s7"><a class="num" href="#s7">7</a><div><p class="kicker">Part 2</p><h2>Why</h2></div></section>
+
+<section class="slide" id="s8"><a class="num" href="#s8">8</a><div>
+  <p class="kicker">Why · the question</p><h2>What should I actually eat, and why, in a way I can live with?</h2>
+  <p class="say">Three parts: what (food, not supplements), why (sources), and live with (no shame, no scores).</p></div></section>
+
+<section class="slide" id="s9"><a class="num" href="#s9">9</a><div class="row">
+  <div><p class="kicker">Why · the aha</p><h2>The fix is usually a missing bowl, not a smaller plate</h2>
+  <p class="say">Rice and roti alone leave bowls empty: the dal, curd and greens. Relish starts by filling them, not by shrinking the plate.</p></div>
+  <figure style="margin:0;background:#fff8ee;border-radius:24px;padding:12px"><img src="img/scene-hunger.webp" alt="A thali with five empty bowl outlines"><figcaption style="color:#6e5c4a;font-size:13px;text-align:center">Illustration</figcaption></figure></div></section>
+
+<section class="slide" id="s10"><a class="num" href="#s10">10</a><div>
+  <p class="kicker">Why · against the alternatives</p><h2>Why a library, not an app</h2>
+  <div class="vs">
+    <div><b>Library + tools</b>Answers a question, shows the source, lets you leave. Nothing to log, nothing to keep up.</div>
+    <div class="no"><b>Tracking app</b>Daily logging builds the habit of scoring yourself, the habit Relish exists to loosen.</div>
+  </div></div></section>
+
+<section class="slide" id="s11"><a class="num" href="#s11">11</a><div>
+  <p class="kicker">Why · reasons not to</p><h2>What could go wrong</h2>
+  <p class="say">Health content can hurt people. One wrong claim looks exactly like a right one. And a site without a credentialed professional can't give personal advice, so Relish doesn't pretend to.</p></div></section>
+
+<section class="slide sec" id="s12"><a class="num" href="#s12">12</a><div><p class="kicker">Part 3</p><h2>How</h2></div></section>
+
+<section class="slide" id="s13"><a class="num" href="#s13">13</a><div>
+  <p class="kicker">How · evidence</p><h2>Research first, prose second</h2>
+  <p class="say">20 research domains feed everything. Every claim is <span class="term" data-t="cite">cited</span>; sources are fetched and read, never written from memory; retracted papers are on a do-not-cite list the checks enforce.</p></div></section>
+
+<section class="slide" id="s14"><a class="num" href="#s14">14</a><div>
+  <p class="kicker">How · food data</p><h2>Numbers from labs, never typed by hand</h2>
+  <div class="vs">
+    <div><b><span class="term" data-t="usda">USDA FoodData Central</span></b>Public domain, lab-measured, by food id. Scripts turn it into the plate builder's 151 foods.</div>
+    <div><b><span class="term" data-t="ifct">IFCT 2017</span></b>Indian foods USDA never measured, for the world pantry.</div>
+  </div></div></section>
+
+<section class="slide" id="s15"><a class="num" href="#s15">15</a><div>
+  <p class="kicker">How · safety</p><h2>The rules live in code</h2>
+  <p class="say">No calorie counters, streaks, weight graphs or before/after photos. No "clean", "cheat", "detox" or "guilt-free". Fat-loss pages carry the <span class="term" data-t="lapse">lapse-not-relapse</span> line. Crisis words in the finder bring up help first. 15 checks fail the build if a rule breaks.</p></div></section>
+
+<section class="slide" id="s16"><a class="num" href="#s16">16</a><div>
+  <p class="kicker">How · the stack</p><h2>Cheap, fast, readable by machines</h2>
+  <p class="say">A React app <span class="term" data-t="prerender">pre-rendered</span> into 349 static pages on Cloudflare Pages, with plain-text twins for AI chatbots. Two looks of every page (<span class="term" data-t="worlds">two worlds</span>). Articles <span class="term" data-t="gating">release on a schedule</span>.</p></div></section>
+
+<section class="slide" id="s17"><a class="num" href="#s17">17</a><div>
+  <p class="kicker">How · against the alternatives</p><h2>Why static pages, not a server</h2>
+  <div class="vs">
+    <div><b><span class="term" data-t="ssr">Static site</span></b>Costs almost nothing, can't go down under load, and every page is readable without JavaScript.</div>
+    <div class="no"><b>A server per visit</b>More moving parts and a running bill, for content that changes once a day.</div>
+  </div></div></section>
+
+<section class="slide sec" id="s18"><a class="num" href="#s18">18</a><div><p class="kicker">Part 4</p><h2>What</h2></div></section>
+
+<section class="slide" id="s19"><a class="num" href="#s19">19</a><div class="row">
+  <div><p class="kicker">What · the library</p><h2>302 articles, 1,054 sources, five voices</h2>
+  <p class="say">One scroll-driven reader; the same facts in a sister's voice, quick, easy read, playful or deep dive. 177 glossary terms open in place.</p></div>
+  <div class="phone" style="justify-self:center"><img src="img/shot-home.png" alt="Home page"></div></div></section>
+
+<section class="slide" id="s20"><a class="num" href="#s20">20</a><div class="row">
+  <div><p class="kicker">What · the atlas</p><h2>Every nutrient on one page</h2>
+  <p class="say">78 nutrients, grouped by family, each with the foods its own article lists first. Tap one to read it.</p></div>
+  <div class="phone" style="justify-self:center"><img src="img/shot-atlas.png" alt="Nutrient Atlas sheet"></div></div></section>
+
+<section class="slide" id="s21"><a class="num" href="#s21">21</a><div class="row">
+  <div><p class="kicker">What · the plate</p><h2>Say a meal; see one plate</h2>
+  <p class="say">Type or speak "1 cup rice, 2 tbsp dal"; foods land on a Healthy Eating Plate. One plate's numbers only: no day totals, no log.</p></div>
+  <div class="phone" style="justify-self:center"><img src="img/shot-plate.png" alt="Plate builder"></div></div></section>
+
+<section class="slide" id="s22"><a class="num" href="#s22">22</a><div>
+  <p class="kicker">What · the redesign</p><h2>Diya's original order, in the cozy look</h2>
+  <p class="say">Her homepage flow back (plans, myths, diets, "why are you here?"), the illustrated style kept, a one-page atlas, calmer plate motion and a skippable welcome. Fictional experts and invented testimonials removed.</p></div></section>
+
+<section class="slide" id="s23"><a class="num" href="#s23">23</a><div>
+  <p class="kicker">What · still missing</p><h2>Open, honestly</h2>
+  <p class="say">A named <span class="term" data-t="rd">registered dietitian</span>. Sources on the original diet and myth cards. The redesign still needs Diya's review before it replaces the current site.</p></div></section>
+
+<section class="slide" id="s24"><a class="num" href="#s24">24</a><div>
+  <p class="kicker">The ask</p><h2>A registered dietitian to review and co-sign</h2>
+  <p class="say">That turns a careful library into one that can coach.</p>
+  <p style="margin-top:16px"><a class="btn" href="https://og.relish-nutrient-atlas.pages.dev">Open the preview</a> <a class="btn ghost" href="./">Dashboard</a></p></div></section>
+
+<section class="slide sec" id="b1"><a class="num" href="#b1">B1</a><div>
+  <p class="kicker">Backup · numbers</p><h2>Where each number comes from</h2>
+  <p class="say">All counted from the repository on 13 Dec 2026: articles = files in <code>src/articles/content</code>; references = each article's <code>refs</code>; foods = <code>src/plate/build/foods.json</code>; nutrients = <code>src/nutrients/data/index.json</code>; pages = the pre-render log.</p></div></section>
+</main>
+<script src="terms.js"></script><script src="kit.js"></script>
+<script>
+const toc = document.querySelector(".toc"), S = [...document.querySelectorAll(".slide")];
+S.forEach((s) => { const a = document.createElement("a"); a.href = "#" + s.id; toc.appendChild(a); });
+const dots = [...toc.children];
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) dots.forEach((d, k) => d.classList.toggle("on", S[k] === e.target)); }), { threshold: 0.5 });
+S.forEach((s) => io.observe(s));
+addEventListener("keydown", (e) => {
+  const i = S.findIndex((s) => s.getBoundingClientRect().bottom > 80);
+  if (["ArrowRight", "PageDown"].includes(e.key)) S[Math.min(S.length - 1, i + 1)]?.scrollIntoView({ behavior: "smooth" });
+  if (["ArrowLeft", "PageUp"].includes(e.key)) S[Math.max(0, i - 1)]?.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>

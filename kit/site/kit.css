@@ -53,3 +53,22 @@ img { max-width: 100%; height: auto; }
 .tip { position: fixed; z-index: 50; max-width: min(340px, 90vw); padding: 12px 14px; border-radius: 14px; background: var(--card);
   border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0,0,0,.4); font-size: 15px; line-height: 1.45; }
 .tip b { font-family: var(--serif); display: block; margin-bottom: 4px; }
+
+/* clickable numbers, provenance in pop-overs, likely-questions drawer (decks answer questions on the slide) */
+.stat { border-bottom: 2px dotted var(--amber); cursor: pointer; font-variant-numeric: tabular-nums; }
+.stat:focus-visible, .term:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.tip { max-width: min(380px, 92vw); max-height: 70vh; overflow: auto; }
+.tip .how { margin: 8px 0 0; color: var(--mute); font-size: 14px; }
+.tip .prov { margin: 8px 0 0; font-size: 13px; line-height: 1.5; }
+.tip .prov span { display: block; font-weight: 700; color: var(--coral); font-size: 12px; }
+.tip .prov code { display: inline-block; margin: 2px 4px 0 0; padding: 1px 6px; border-radius: 6px; background: var(--bg2); font-size: 12px; word-break: break-all; }
+.lq { position: absolute; right: 0; bottom: 14px; z-index: 5; font-size: 15px; }
+.lq summary { list-style: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line); color: var(--mute); font-weight: 700; margin-left: auto; }
+.lq summary::-webkit-details-marker { display: none; }
+.lq[open] summary { background: var(--amber); color: #2a2118; border-color: var(--amber); }
+.lq > div { position: absolute; right: 0; bottom: 38px; width: min(360px, 86vw); padding: 12px 14px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+.lq > div b { font-family: var(--serif); display: block; margin-bottom: 6px; }
+.lq p { margin: 0 0 8px; }
+.lq i { display: block; font-style: normal; font-weight: 700; }

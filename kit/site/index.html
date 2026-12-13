@@ -85,7 +85,7 @@
       <section class="rv"><p class="kicker">Why this exists</p><h2>Evidence-graded advice for a population the literature under-serves</h2>
         <p>Relish starts from South Asian diets, vegetarian protein and Indian food composition rather than adding them as footnotes. It pairs <span class="term" data-t="usda">USDA</span> and <span class="term" data-t="ifct">IFCT 2017</span> composition data with sourced articles, each reference tiered (authoritative body, review, primary study).</p></section>
       <section class="rv"><p class="kicker">The big question</p><h2>Can consumer nutrition content stay accurate at scale?</h2>
-        <p>302 articles carry 1,794 reference entries (1,054 distinct sources). Checks refuse missing sources and a do-not-cite list of retracted work. The open problem is claim-level verification: a resolving link is not proof that the paper says what the sentence says.</p></section>
+        <p><span class="stat" data-n="articles"></span> articles carry <span class="stat" data-n="refs"></span> reference entries (<span class="stat" data-n="sources"></span> distinct sources). Checks refuse missing sources and a do-not-cite list of retracted work. The open problem is claim-level verification: a resolving link is not proof that the paper says what the sentence says.</p></section>
       <section class="rv"><p class="kicker">The hidden curriculum</p><h2>Where the evidence is weaker than it sounds</h2>
         <p>Composition tables vary by cultivar and lab; single-trial bioactive effects (anthocyanins, polyphenols) rarely survive as supplement claims; and behaviour-change advice is safer framed as relationship with food than weight. Do-not-cite: Tian et al. 2018 (retracted 2024), Storhaug et al. 2017 (retracted 2025), any Wansink paper.</p></section>
       <section class="rv"><p class="kicker">Where the data is</p><h2>See the table</h2><p>Composition: <span class="term" data-t="srl">SR Legacy</span> by FDC id, FNDDS for mixed dishes, IFCT 2017 by food code. Nutrient values are never typed by hand; scripts build them.</p></section>
@@ -96,9 +96,9 @@
   <div class="view" data-v="eng">
     <div class="four">
       <section class="rv"><p class="kicker">Why this exists</p><h2>A content site that has to be right, fast and cheap</h2>
-        <p>Vite + React single-page app, <span class="term" data-t="prerender">pre-rendered</span> to 349 static pages, served as a <span class="term" data-t="ssr">static site</span> on Cloudflare Pages with a few serverless functions (newsletter sign-up, chat, activity finder). No ads, no tracking scripts.</p></section>
+        <p>Vite + React single-page app, <span class="term" data-t="prerender">pre-rendered</span> to <span class="stat" data-n="pages"></span> static pages, served as a <span class="term" data-t="ssr">static site</span> on Cloudflare Pages with a few serverless functions (newsletter sign-up, chat, activity finder). No ads, no tracking scripts.</p></section>
       <section class="rv"><p class="kicker">The big question</p><h2>How do you make the rules enforce themselves?</h2>
-        <p>Health rules (no calorie counters, banned words, care lines) live in checker scripts that fail the build, not in a style guide. 15 checks run as one command before anything ships.</p></section>
+        <p>Health rules (no calorie counters, banned words, care lines) live in checker scripts that fail the build, not in a style guide. <span class="stat" data-n="checks"></span> checks run as one command before anything ships.</p></section>
       <section class="rv"><p class="kicker">The hidden curriculum</p><h2>Things that bit us</h2>
         <p>A <code>/* /index.html 200</code> catch-all would hide every pre-rendered page. A shell heredoc turned <code>\b</code> into a backspace byte. A build step that empties a data folder deleted a new file placed in it. Each is now a written rule.</p></section>
       <section class="rv"><p class="kicker">Where the data is</p><h2>JSON in the repo, built by scripts</h2><p>Articles are one JSON file each; foods are generated from USDA CSVs by <code>build-builder-foods.mjs</code>; the finder's phrase list is generated from the research folder. See the component cards below.</p></section>
@@ -114,16 +114,16 @@
   </div>
 
   <h2 class="rv">By the numbers</h2>
-  <p class="mute">Counted from the repository on 13 Dec 2026.</p>
+  <p class="mute">Counted from the repository on 13 Dec 2026. Tap a number to see how.</p>
   <div class="bars" style="margin:12px 0 34px">
-    <div class="bar" style="--w:100%"><span>Reference entries</span><i></i><b>1,794</b></div>
-    <div class="bar" style="--w:58.8%"><span>Distinct sources</span><i></i><b>1,054</b></div>
-    <div class="bar" style="--w:19.5%"><span>Pre-rendered pages</span><i></i><b>349</b></div>
-    <div class="bar" style="--w:16.8%"><span>Articles</span><i></i><b>302</b></div>
-    <div class="bar" style="--w:9.9%"><span>Glossary terms</span><i></i><b>177</b></div>
-    <div class="bar" style="--w:8.4%"><span>Foods in the plate builder</span><i></i><b>151</b></div>
-    <div class="bar" style="--w:4.3%"><span>Nutrient articles</span><i></i><b>78</b></div>
-    <div class="bar" style="--w:0.9%"><span>Arcade games</span><i></i><b>15</b></div>
+    <div class="bar" style="--w:100%"><span>Reference entries</span><i></i><b><span class="stat" data-n="refs"></span></b></div>
+    <div class="bar" style="--w:58.4%"><span>Distinct sources</span><i></i><b><span class="stat" data-n="sources"></span></b></div>
+    <div class="bar" style="--w:19.5%"><span>Pre-rendered pages</span><i></i><b><span class="stat" data-n="pages"></span></b></div>
+    <div class="bar" style="--w:16.8%"><span>Articles</span><i></i><b><span class="stat" data-n="articles"></span></b></div>
+    <div class="bar" style="--w:9.9%"><span>Glossary terms</span><i></i><b><span class="stat" data-n="glossary"></span></b></div>
+    <div class="bar" style="--w:8.4%"><span>Foods in the plate builder</span><i></i><b><span class="stat" data-n="foods"></span></b></div>
+    <div class="bar" style="--w:4.3%"><span>Nutrient articles</span><i></i><b><span class="stat" data-n="nutrients"></span></b></div>
+    <div class="bar" style="--w:0.9%"><span>Arcade games</span><i></i><b><span class="stat" data-n="games"></span></b></div>
   </div>
 
   <h2 class="rv">Where the data is</h2>
@@ -150,11 +150,11 @@
     <details class="card"><summary>Two worlds</summary><p><span class="term" data-t="worlds">Grounded and Approachable</span> versions of every page, switched by one toggle; the redesign makes Approachable the default.</p></details>
     <details class="card"><summary>Glossary (177 terms)</summary><p>Underlined words in articles open a plain-language definition; the full list lives at /glossary.</p></details>
     <details class="card"><summary>Checks (15)</summary><p>Scripts for article schema and sources, banned words, links, the finder's test cases, pre-rendering, the plate builder and more; all must pass before a release.</p></details>
-    <details class="card"><summary>Research tree</summary><p>20 research domains (product, nutrition science, coaching, equity, platform, <span class="term" data-t="persona">personas</span> and more) that every feature and article draws on.</p></details>
+    <details class="card"><summary>Research tree</summary><p><span class="stat" data-n="domains"></span> research domains (product, nutrition science, coaching, equity, platform, <span class="term" data-t="persona">personas</span> and more) that every feature and article draws on.</p></details>
   </div>
 </main>
 <footer class="wrap">Relish is owned by Diya Shenoy. This kit holds only what the public preview already shows. Composition data: USDA FoodData Central (CC0); IFCT 2017 (NIN, ICMR); places © OpenStreetMap contributors (ODbL).</footer>
-<script src="terms.js"></script><script src="kit.js"></script>
+<script src="numbers.js"></script><script src="terms.js"></script><script src="questions.js"></script><script src="kit.js"></script>
 <script>
 document.querySelectorAll(".views button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".views button").forEach((x) => x.setAttribute("aria-pressed", x === b));

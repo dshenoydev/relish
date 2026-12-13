@@ -29,7 +29,7 @@
   @media (max-width: 760px) { .vs, .row { grid-template-columns: 1fr; } .toc { display: none; } }
 </style>
 </head>
-<body>
+<body data-page="deck">
 <nav class="kitnav"><img src="img/relish-mark.svg" alt=""><b>Relish</b>
   <a href="./">Dashboard</a><a href="deck.html" aria-current="page">Story deck</a><a href="present.html">One-slider</a><a href="pitch.html">Pitch</a>
   <span class="upd">Updated 13 Dec 2026</span></nav>
@@ -94,22 +94,22 @@
 
 <section class="slide" id="s13"><a class="num" href="#s13">13</a><div>
   <p class="kicker">How · evidence</p><h2>Research first, prose second</h2>
-  <p class="say">20 research domains feed everything. Every claim is <span class="term" data-t="cite">cited</span>; sources are fetched and read, never written from memory; retracted papers are on a do-not-cite list the checks enforce.</p></div></section>
+  <p class="say"><span class="stat" data-n="domains"></span> research domains feed everything. Every claim is <span class="term" data-t="cite">cited</span>; sources are fetched and read, never written from memory; retracted papers are on a do-not-cite list the checks enforce.</p></div></section>
 
 <section class="slide" id="s14"><a class="num" href="#s14">14</a><div>
   <p class="kicker">How · food data</p><h2>Numbers from labs, never typed by hand</h2>
   <div class="vs">
-    <div><b><span class="term" data-t="usda">USDA FoodData Central</span></b>Public domain, lab-measured, by food id. Scripts turn it into the plate builder's 151 foods.</div>
+    <div><b><span class="term" data-t="usda">USDA FoodData Central</span></b>Public domain, lab-measured, by food id. Scripts turn it into the plate builder's <span class="stat" data-n="foods"></span> foods.</div>
     <div><b><span class="term" data-t="ifct">IFCT 2017</span></b>Indian foods USDA never measured, for the world pantry.</div>
   </div></div></section>
 
 <section class="slide" id="s15"><a class="num" href="#s15">15</a><div>
   <p class="kicker">How · safety</p><h2>The rules live in code</h2>
-  <p class="say">No calorie counters, streaks, weight graphs or before/after photos. No "clean", "cheat", "detox" or "guilt-free". Fat-loss pages carry the <span class="term" data-t="lapse">lapse-not-relapse</span> line. Crisis words in the finder bring up help first. 15 checks fail the build if a rule breaks.</p></div></section>
+  <p class="say">No calorie counters, streaks, weight graphs or before/after photos. No "clean", "cheat", "detox" or "guilt-free". Fat-loss pages carry the <span class="term" data-t="lapse">lapse-not-relapse</span> line. Crisis words in the finder bring up help first. <span class="stat" data-n="checks"></span> checks fail the build if a rule breaks.</p></div></section>
 
 <section class="slide" id="s16"><a class="num" href="#s16">16</a><div>
   <p class="kicker">How · the stack</p><h2>Cheap, fast, readable by machines</h2>
-  <p class="say">A React app <span class="term" data-t="prerender">pre-rendered</span> into 349 static pages on Cloudflare Pages, with plain-text twins for AI chatbots. Two looks of every page (<span class="term" data-t="worlds">two worlds</span>). Articles <span class="term" data-t="gating">release on a schedule</span>.</p></div></section>
+  <p class="say">A React app <span class="term" data-t="prerender">pre-rendered</span> into <span class="stat" data-n="pages"></span> static pages on Cloudflare Pages, with plain-text twins for AI chatbots. Two looks of every page (<span class="term" data-t="worlds">two worlds</span>). Articles <span class="term" data-t="gating">release on a schedule</span>.</p></div></section>
 
 <section class="slide" id="s17"><a class="num" href="#s17">17</a><div>
   <p class="kicker">How · against the alternatives</p><h2>Why static pages, not a server</h2>
@@ -121,13 +121,13 @@
 <section class="slide sec" id="s18"><a class="num" href="#s18">18</a><div><p class="kicker">Part 4</p><h2>What</h2></div></section>
 
 <section class="slide" id="s19"><a class="num" href="#s19">19</a><div class="row">
-  <div><p class="kicker">What · the library</p><h2>302 articles, 1,054 sources, five voices</h2>
-  <p class="say">One scroll-driven reader; the same facts in a sister's voice, quick, easy read, playful or deep dive. 177 glossary terms open in place.</p></div>
+  <div><p class="kicker">What · the library</p><h2><span class="stat" data-n="articles"></span> articles, <span class="stat" data-n="sources"></span> sources, five voices</h2>
+  <p class="say">One scroll-driven reader; the same facts in a sister's voice, quick, easy read, playful or deep dive. <span class="stat" data-n="glossary"></span> glossary terms open in place.</p></div>
   <div class="phone" style="justify-self:center"><img src="img/shot-home.png" alt="Home page"></div></div></section>
 
 <section class="slide" id="s20"><a class="num" href="#s20">20</a><div class="row">
   <div><p class="kicker">What · the atlas</p><h2>Every nutrient on one page</h2>
-  <p class="say">78 nutrients, grouped by family, each with the foods its own article lists first. Tap one to read it.</p></div>
+  <p class="say"><span class="stat" data-n="nutrients"></span> nutrients, grouped by family, each with the foods its own article lists first. Tap one to read it.</p></div>
   <div class="phone" style="justify-self:center"><img src="img/shot-atlas.png" alt="Nutrient Atlas sheet"></div></div></section>
 
 <section class="slide" id="s21"><a class="num" href="#s21">21</a><div class="row">
@@ -150,9 +150,9 @@
 
 <section class="slide sec" id="b1"><a class="num" href="#b1">B1</a><div>
   <p class="kicker">Backup · numbers</p><h2>Where each number comes from</h2>
-  <p class="say">All counted from the repository on 13 Dec 2026: articles = files in <code>src/articles/content</code>; references = each article's <code>refs</code>; foods = <code>src/plate/build/foods.json</code>; nutrients = <code>src/nutrients/data/index.json</code>; pages = the pre-render log.</p></div></section>
+  <p class="say">Every number in this deck is generated by <code>kit/count-numbers.mjs</code> from the repository and is clickable where it appears: tap it for the count rule, the date and the files. Reference entries: <span class="stat" data-n="refs"></span>. Each slide's small ? opens the questions people usually ask about it.</p></div></section>
 </main>
-<script src="terms.js"></script><script src="kit.js"></script>
+<script src="numbers.js"></script><script src="terms.js"></script><script src="questions.js"></script><script src="kit.js"></script>
 <script>
 const toc = document.querySelector(".toc"), S = [...document.querySelectorAll(".slide")];
 S.forEach((s) => { const a = document.createElement("a"); a.href = "#" + s.id; toc.appendChild(a); });

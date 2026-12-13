@@ -67,6 +67,9 @@
 - **Presentation kit:** `kit/` (README `kit/DECK-README.md`; deploy `bash kit/deploy.sh`, branch alias `kit` of
   relish-nutrient-atlas, noindex) -> https://kit.relish-nutrient-atlas.pages.dev (/, /deck, /present, /pitch).
   Primary audience: a registered dietitian. Blender 3D hero NOT made yet: guard WARN (C: disk) on 2026-12-13.
+  Click-through retrofit (13 Dec night): numbers from `node kit/count-numbers.mjs` -> `site/numbers.js`; terms +
+  provenance in `site/terms.js`; ? drawers in `site/questions.js`; run `node kit/check-kit.mjs` before deploy.
+  Browser look at 390/1280 still owed (guard WARN).
 - **Mail:** thread 1a2628a0e431f996: preview 1a26eb082ec87a0b (no bounce), kit 1a26eb6777e0d02f. Decisions pending
   Amit: forward to Diya, push once private, goal-page restyle, Blender at OK.
 - **Repo private:** still PUBLIC 2026-12-13; our gh has WRITE not ADMIN; owner of dshenoydev must click

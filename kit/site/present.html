@@ -29,7 +29,7 @@
   @media (prefers-reduced-motion: reduce) { .sticker { animation: none; } }
 </style>
 </head>
-<body>
+<body data-page="present">
 <nav class="kitnav"><img src="img/relish-mark.svg" alt=""><b>Relish</b>
   <a href="./">Dashboard</a><a href="deck.html">Story deck</a><a href="present.html" aria-current="page">One-slider</a><a href="pitch.html">Pitch</a>
   <span class="upd">Updated 13 Dec 2026</span></nav>
@@ -60,17 +60,17 @@
     </div>
   </div></section>
 
-  <section class="band"><div style="width:100%">
+  <section class="band" id="data"><div style="width:100%">
     <p class="kicker">The data</p>
     <h2 class="rv">Built, counted, checkable</h2>
     <div class="bars" style="margin-top:20px">
-      <div class="bar" style="--w:100%"><span>Reference entries</span><i></i><b>1,794</b></div>
-      <div class="bar" style="--w:58.8%"><span>Distinct sources</span><i></i><b>1,054</b></div>
-      <div class="bar" style="--w:16.8%"><span>Articles</span><i></i><b>302</b></div>
-      <div class="bar" style="--w:8.4%"><span>Foods, USDA lab data</span><i></i><b>151</b></div>
-      <div class="bar" style="--w:4.3%"><span>Nutrients explained</span><i></i><b>78</b></div>
+      <div class="bar" style="--w:100%"><span>Reference entries</span><i></i><b><span class="stat" data-n="refs"></span></b></div>
+      <div class="bar" style="--w:58.4%"><span>Distinct sources</span><i></i><b><span class="stat" data-n="sources"></span></b></div>
+      <div class="bar" style="--w:16.8%"><span>Articles</span><i></i><b><span class="stat" data-n="articles"></span></b></div>
+      <div class="bar" style="--w:8.4%"><span>Foods, USDA lab data</span><i></i><b><span class="stat" data-n="foods"></span></b></div>
+      <div class="bar" style="--w:4.3%"><span>Nutrients explained</span><i></i><b><span class="stat" data-n="nutrients"></span></b></div>
     </div>
-    <p class="mute" style="font-size:14px;margin-top:10px">Counted from the repository, 13 Dec 2026.</p>
+    <p class="mute" style="font-size:14px;margin-top:10px">Counted from the repository, 13 Dec 2026. Tap a number to see how.</p>
   </div></section>
 
   <section class="band"><div>
@@ -90,6 +90,6 @@
     <p class="rv" style="margin-top:18px"><a class="btn" href="https://og.relish-nutrient-atlas.pages.dev">Open the preview</a></p>
   </div><img class="sticker" src="img/char-carrot.webp" alt="" style="right:4%;bottom:10%"></section>
 </main>
-<script src="terms.js"></script><script src="kit.js"></script>
+<script src="numbers.js"></script><script src="terms.js"></script><script src="questions.js"></script><script src="kit.js"></script>
 </body>
 </html>

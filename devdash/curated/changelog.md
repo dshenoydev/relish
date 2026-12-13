@@ -2,6 +2,18 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-13 (late night): the dashboard moves onto the shared Dashboard Kit
+- **Why:** Amit wants one UI standard across every dashboard; the shared kit v1 now exists.
+- **What:** the page now takes its colours, typefaces, radius and touch size from the kit's tokens (copied into
+  `devdash/vendor/kit-tokens.css`). The layout and the road / waiting-on / search components stay, because the kit
+  cannot yet hold links, lists or tables inside a card; that gap went to the kit's owner.
+- **Checklist:** run in full, with 12 screenshots (phone and desktop, light and dark). Line by line, with every FAIL
+  and its reason: `devdash/KIT-CHECKLIST.md`.
+- **Fixed on the way:** status pills too faint in light mode (3.98:1, now 5.6:1); dark-mode badges invisible; every
+  Competitors summary repeated its title; two blank cards. Distinct sources now use one written rule on every
+  dashboard: 1,048 (was 1,054 here).
+- **Reverse:** revert the commit; `build.mjs` then inlines `app.css` alone, with its old palette.
+
 ### 2026-12-13 (night): decks answer questions on the slide
 - **Why:** new house rule (13 Dec): on /deck, /present and /pitch every term and every number opens in place, with
   how it was measured and where it came from; a number with no click-through is a draft.

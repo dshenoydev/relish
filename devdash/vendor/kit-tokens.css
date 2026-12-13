@@ -1,0 +1,69 @@
+/* Dashboard Kit: design tokens. One source of truth for colour, type, space, motion.
+   Light is the default; dark follows the system unless data-theme is set on <html>.
+   Depth is the one idea: every layer a reader opens goes one step deeper along the
+   --d0..--d3 ramp (shallows, current, trench, abyss). Colour here encodes depth, nothing else. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  /* surfaces */
+  --paper: #f1f3ef;        /* page */
+  --sheet: #fbfcfa;        /* raised reading surface */
+  --wash:  #e6eae4;        /* quiet fills, table header, code */
+  --rule:  #d3d9d2;        /* hairlines */
+  --rule-strong: #aeb7ae;
+  /* text */
+  --ink:   #0f1b2d;
+  --slate: #55606e;        /* secondary text; 5.9:1 on paper */
+  --faint: #7a8491;        /* tertiary, never for essential text */
+  /* depth ramp: glance -> depth -> mechanism -> molecule */
+  --d0: #0b7073;
+  --d1: #2d5fb0;
+  --d2: #5a3e9e;
+  --d3: #8d2c6b;
+  /* signals */
+  --ok:    #2b7a4b;
+  --warn:  #a85a12;
+  --alarm: #b3382c;
+  /* evidence strength gauge: full text, abstract, digest, snippet */
+  --ev-full: #2b7a4b; --ev-abs: #4c8a3a; --ev-dig: #a8730f; --ev-snip: #b3382c;
+
+  /* type */
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans:  "Schibsted Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  /* modular scale 1.200, base 18px reading size */
+  --t-xs: .84rem; --t-sm: .88rem; --t-base: 1.125rem; --t-md: 1.3rem;
+  --t-lg: 1.62rem; --t-xl: 2.1rem; --t-2xl: clamp(2.2rem, 5.2vw, 3.4rem);
+  --lh-serif: 1.62; --lh-sans: 1.45;
+  --measure: 38rem;        /* ~66 characters of serif at base size */
+
+  /* space: 4px grid */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4.5rem;
+  --gutter: 16px;          /* phone side gutter, fixed by the dashboard spec */
+  --radius: 6px;           /* one small radius; layers and chips only, never on whole sections */
+  --tap: 44px;             /* minimum touch target */
+
+  /* motion: only answers a person's action */
+  --ease: cubic-bezier(.2,.7,.2,1); --dur: 180ms;
+  --shadow-pop: 0 10px 30px -8px rgb(15 27 45 / .28), 0 0 0 1px var(--rule);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#0d1521; --sheet:#121c2b; --wash:#1a2536; --rule:#27344a; --rule-strong:#3a4a63;
+    --ink:#e8eef5; --slate:#a2afbf; --faint:#7f8da0;
+    --d0:#4fc3c4; --d1:#7aa5ee; --d2:#a98be8; --d3:#e27cb7;
+    --ok:#6fcf93; --warn:#e5a14f; --alarm:#ef7b6e;
+    --ev-full:#6fcf93; --ev-abs:#8fcf6f; --ev-dig:#e5b04f; --ev-snip:#ef7b6e;
+    --shadow-pop: 0 14px 34px -8px rgb(0 0 0 / .6), 0 0 0 1px var(--rule);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#0d1521; --sheet:#121c2b; --wash:#1a2536; --rule:#27344a; --rule-strong:#3a4a63;
+  --ink:#e8eef5; --slate:#a2afbf; --faint:#7f8da0;
+  --d0:#4fc3c4; --d1:#7aa5ee; --d2:#a98be8; --d3:#e27cb7;
+  --ok:#6fcf93; --warn:#e5a14f; --alarm:#ef7b6e;
+  --ev-full:#6fcf93; --ev-abs:#8fcf6f; --ev-dig:#e5b04f; --ev-snip:#ef7b6e;
+  --shadow-pop: 0 14px 34px -8px rgb(0 0 0 / .6), 0 0 0 1px var(--rule);
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur: 0ms; } }

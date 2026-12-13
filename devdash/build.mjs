@@ -85,14 +85,15 @@ function toCards(src) {
   }
   const tm = text.match(/^\|.*\|\s*$(\n^\|.*\|\s*$)+/m);
   if (tm) {
-    const rows = tm[0].split("\n").filter((r) => !/^\|[-| :]+\|\s*$/.test(r)).map((r) => r.trim().slice(1, -1).split("|").map((c) => c.trim()));
+    const rows = tm[0].split("\n").filter((r) => r.trim() && !/^\|[-| :]+\|\s*$/.test(r)).map((r) => r.trim().slice(1, -1).split("|").map((c) => c.trim()));
     const h = rows[0]; const intro = text.slice(0, tm.index); const after = text.slice(tm.index + tm[0].length);
     const used = new Set();
     const cards = rows.slice(1).map((r) => {
       const bold = r.map((c) => (c.match(/\*\*(.+?)\*\*/) || [])[1]).find(Boolean);
-      const title = plain(bold || r.find((c) => !/^\d+$/.test(c)) || r[0]).replace(/[:.]$/, "");
+      const ti = bold ? -1 : r.findIndex((c) => !/^\d+$/.test(c));
+      const title = plain(bold || r[ti] || r[0]).replace(/[:.]$/, "");
       let id = slug(title); while (used.has(id)) id += "-2"; used.add(id);
-      const rest = plain(r.slice(0, -1).join(". ").replace(bold ? `**${bold}**` : "\u0000", "")).replace(/^\d+[.\s]*/, "").replace(/^[.:\s]+/, "").replace(/^./, (c) => c.toUpperCase());
+      const rest = plain(r.slice(0, -1).filter((_, k) => k !== ti).join(". ").replace(bold ? `**${bold}**` : "\u0000", "")).replace(/^\d+[.\s]*/, "").replace(/^[.:\s]+/, "").replace(/^./, (c) => c.toUpperCase());
       const html = `<dl class="kv">${r.map((c, k) => (/^#?$/.test(h[k] || "") && /^\d+$/.test(c)) ? "" : `<dt>${inline(h[k] || "")}</dt><dd>${inline(c)}</dd>`).join("")}</dl>`;
       return { id, title, glance: firstSentence(rest), html, text: plain(r.join(" ")) };
     });
@@ -152,10 +153,12 @@ const DATA = {
 const site = path.join(here, "site");
 fs.mkdirSync(path.join(site, "img"), { recursive: true });
 for (const f of fs.existsSync(path.join(here, "img")) ? fs.readdirSync(path.join(here, "img")) : []) fs.copyFileSync(path.join(here, "img", f), path.join(site, "img", f));
-const css = rd("app.css"); const js = rd("app.js");
+// Design values come from the shared Dashboard Kit (C:\\Temp\\dashboard-kit\\dist\\tokens.css, vendored here so a
+// cleaned C:\\Temp cannot break the build). app.css maps its own names onto those tokens.
+const css = rd("vendor/kit-tokens.css") + "\n" + rd("app.css"); const js = rd("app.js");
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>Relish dev dashboard</title>
-<meta name="theme-color" content="#17263b">
+<meta name="theme-color" content="#0f1b2d">
 <style>${css}</style></head><body>
 <header class="top"><a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11" stroke="currentColor" stroke-width="2"/></svg><span>Relish <small>dev dashboard</small></span></a>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Search every card" autocomplete="off" aria-label="Search every card"></label>

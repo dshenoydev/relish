@@ -1,21 +1,24 @@
-/* Relish dev dashboard. Palette: indigo ink on a cool paper, turmeric for "in progress", leaf for done, chili for
-   blocked. One family (the platform's humanist sans), tabular figures for numbers. Phone first. */
+/* Relish dev dashboard, on the shared Dashboard Kit tokens (vendor/kit-tokens.css, inlined before this file).
+   The names below are this page's own, mapped onto the kit's values so every dashboard shares one look:
+   status colours = the kit's signals (warn = in progress, ok = done, alarm = blocked); one 6 px radius; serif for
+   reading, sans for interface; 44 px touch targets. Phone first. */
 :root{
-  --paper:#f2f4ef; --card:#ffffff; --sunk:#e8ece5; --ink:#17263b; --ink2:#3c4b5e; --mute:#647284; --line:#d5dbd2;
-  --indigo:#17263b; --on-indigo:#eef2f7; --turmeric:#c8930c; --turmeric-bg:#fbf0d2; --leaf:#2d7448; --leaf-bg:#dcefe2;
-  --chili:#b3372b; --chili-bg:#f8dfdb; --focus:#2f6fd6;
-  --r-lg:20px; --r-md:14px; --r-sm:9px;
-  --font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
-  color-scheme:light;
+  --card:var(--sheet); --sunk:var(--wash); --ink2:var(--slate); --mute:var(--slate); --line:var(--rule);
+  --indigo:#0f1b2d; --on-indigo:#eef2f7;
+  --turmeric:var(--warn); --leaf:var(--ok); --chili:var(--alarm); --focus:var(--d1);
+  --turmeric-bg:color-mix(in srgb,var(--warn) 16%,var(--sheet)); --leaf-bg:color-mix(in srgb,var(--ok) 16%,var(--sheet));
+  --chili-bg:color-mix(in srgb,var(--alarm) 14%,var(--sheet));
+  --r-lg:var(--radius); --r-md:var(--radius); --r-sm:var(--radius);
+  --font:var(--sans);
 }
-:root[data-theme="dark"]{
-  --paper:#0e1622; --card:#16212f; --sunk:#1c2939; --ink:#e7edf4; --ink2:#c2ccd8; --mute:#93a1b2; --line:#283649;
-  --on-indigo:#e7edf4; --turmeric:#e7b437; --turmeric-bg:#3a2f12; --leaf:#6cc28d; --leaf-bg:#16352a; --chili:#ff8e80; --chili-bg:#3d1d1a;
-  color-scheme:dark;
-}
+:root[data-theme="dark"]{ --indigo:#121c2b; --on-indigo:#e8eef5; }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font);font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--t-base)/var(--lh-sans) var(--font)}
+.num,.bar,.stops,table td,.pill{font-variant-numeric:tabular-nums}
+.card .body p,.card .body li,.intro p,.road .detail{font-family:var(--serif);line-height:var(--lh-serif)}
+h1,h2{font-family:var(--serif);font-weight:600}
+.card .body{max-width:var(--measure)}
 a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
@@ -195,3 +198,12 @@ th{color:var(--mute);font-weight:600;font-size:.82rem}
 .sq button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.35rem;padding:.3rem .6rem;border-radius:99px;font-size:.82rem;background:var(--leaf-bg);color:var(--leaf);font-weight:650}
 .sq button.fail{background:var(--chili-bg);color:var(--chili)}
 .empty{color:var(--mute);padding:1rem 0}
+
+/* kit floor: 44 px touch targets, focus ring in the kit's depth blue */
+.ghost,.tools button,.sq button,.pager a,.news a,.stop button,#theme{min-height:var(--tap)}
+.ghost,#theme{min-width:var(--tap)}
+.card>summary{min-height:var(--tap)}
+/* pill text: signal mixed 75/25 with ink, so it clears 4.5:1 on its tint in both themes (light warn was 3.98) */
+.pill.ok{color:color-mix(in srgb,var(--ok) 75%,var(--ink))} .pill.warn{color:color-mix(in srgb,var(--warn) 75%,var(--ink))} .pill.bad{color:color-mix(in srgb,var(--alarm) 75%,var(--ink))}
+/* waiting-on badges: ink on paper, so they stay visible in dark mode (the dark top-bar navy matched the cards) */
+.who h3 .av{background:var(--ink);color:var(--paper)}

@@ -10,7 +10,7 @@
 
   // theme
   const root = document.documentElement;
-  const saved = localStorage.getItem("devdash-theme");
+  const saved = new URLSearchParams(location.search).get("theme") || localStorage.getItem("devdash-theme");
   if (saved) root.dataset.theme = saved; else if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
   $("#theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("devdash-theme", root.dataset.theme); };
 

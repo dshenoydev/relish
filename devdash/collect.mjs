@@ -28,7 +28,10 @@ const refs = A.flatMap((a) => (Array.isArray(a.refs) ? a.refs : Object.values(a.
 snap.articles = {
   total: A.length, kinds: count("kind"), sensitive: A.filter((a) => a.sensitive).length,
   withCareLine: A.filter((a) => a.careLine).length, refEntries: refs.length,
-  distinctSources: new Set(refs.map((r) => (typeof r === "string" ? r : r.url || r.doi || r.title))).size,
+  // Same rule as kit/count-numbers.mjs: lower-case, drop http(s)://, www. and a trailing slash, so one written rule
+  // gives one number on every dashboard.
+  distinctSources: new Set(refs.map((r) => String(typeof r === "string" ? r : r.url || r.doi || r.title || "").trim().toLowerCase()
+    .replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "")).filter(Boolean)).size,
   noRefs: A.filter((a) => !(Array.isArray(a.refs) ? a.refs.length : Object.keys(a.refs || {}).length)).map((a) => a.slug),
 };
 try { const idx = j("src/nutrients/data/index.json"); snap.nutrients = { total: (idx.nutrients || []).length }; } catch { snap.nutrients = null; }

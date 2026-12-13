@@ -70,6 +70,8 @@
   Click-through retrofit (13 Dec night): numbers from `node kit/count-numbers.mjs` -> `site/numbers.js`; terms +
   provenance in `site/terms.js`; ? drawers in `site/questions.js`; run `node kit/check-kit.mjs` before deploy.
   Browser look at 390/1280 still owed (guard WARN).
+- **Dev dashboard on the Dashboard Kit (13 Dec late):** tokens vendored at `devdash/vendor/kit-tokens.css`; checklist
+  `devdash/KIT-CHECKLIST.md` (re-run each wrap; re-shoot owed after last fixes). Collector source rule = kit rule.
 - **Mail:** thread 1a2628a0e431f996: preview 1a26eb082ec87a0b (no bounce), kit 1a26eb6777e0d02f. Decisions pending
   Amit: forward to Diya, push once private, goal-page restyle, Blender at OK.
 - **Repo private:** still PUBLIC 2026-12-13; our gh has WRITE not ADMIN; owner of dshenoydev must click

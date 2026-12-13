@@ -1,5 +1,12 @@
 # STATE — where Relish is right now
 
+## 2026-12-13 (late): sign-ups priority; dashboard Access prepared, not on
+- Access: Pages project `relish-devdash` (placeholder only). Publish ONLY via `bash devdash/deploy-protected.sh`
+  (refuses unless Access redirect). Waiting on Amit to switch Access on (email 1a270f0b06839a4d, awaiting-amit).
+  Never print the two allowed addresses anywhere.
+- Sign-ups: blocker = Diya's booking link -> `community.json` diya.cta.href (devdash section "Client sign-ups").
+- food-worlds swarm delivers to `inbox/food-worlds/` (gitignored); build.mjs renders it. `devdash/site/` untracked now.
+
 ## 2026-12-13 (night): installable app (PWA) + daily marks on og preview
 - og 2437f20: `public/manifest.webmanifest`, `public/sw.js`, icons via `node scripts/icons/build-icons.mjs [--daily]`,
   `src/icons/` (catalogue.js = 365 foods, daily.js = mark + tab favicon, IconsPage.jsx = /icons). Logo ring arc fixed.

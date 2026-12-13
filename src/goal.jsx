@@ -302,7 +302,7 @@ function GoalFooter() {
           <div className="footer-col">
             <div className="mono footer-h">Other goal tracks</div>
             <ul>
-              <li><a href="/lean">Lean Out & Feel Light</a></li>
+              <li><a href="/articles/lose-fat-keep-your-mind">Lean Out & Feel Light</a></li>
               <li><a href="/strength">Build Strength From the Inside</a></li>
               <li><a href="/longevity">Optimum Health · the long game</a></li>
             </ul>

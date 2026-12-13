@@ -1,16 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { setMusicRoute } from './ui/music';
-import Homepage from './homepage';
-import ArticleApp from './article';
-import ProfileApp from './creator';
 import GoalApp from './goal';
 import WelcomePage from './welcome';
 import VersionSwitch from './ui/VersionSwitch';
 import Lens from './ui/Lens';
 import { bootAccounts } from './account/boot';
 
-import leanConfig from './config/lean';
 import strengthConfig from './config/strength';
 import longevityConfig from './config/longevity';
 
@@ -53,11 +49,13 @@ export default function App() {
     <Routes>
       <Route path="/" element={L(<OgHome />)} />
       <Route path="/v2-home" element={L(<Home />)} />
-      {/* the v1 homepage (main's) stays reachable */}
-      <Route path="/home" element={<Homepage />} />
-      <Route path="/article" element={<ArticleApp />} />
-      <Route path="/creator" element={<ProfileApp />} />
-      <Route path="/lean" element={<GoalApp config={leanConfig} />} />
+      {/* 2026-12-13 audit: these four showed fictional credentialed experts (/home, /article, /creator) or a calorie
+          counter (/lean). Retired by redirect; the components stay in src/ (homepage.jsx, article.jsx, creator.jsx,
+          config/lean.js). To restore, put the old <Route> lines back (git show 1ecdf5a:src/App.jsx). */}
+      <Route path="/home" element={<Navigate to="/" replace />} />
+      <Route path="/article" element={<Navigate to="/articles" replace />} />
+      <Route path="/creator" element={<Navigate to="/diya" replace />} />
+      <Route path="/lean" element={<Navigate to="/articles/lose-fat-keep-your-mind" replace />} />
       <Route path="/strength" element={<GoalApp config={strengthConfig} />} />
       <Route path="/longevity" element={<GoalApp config={longevityConfig} />} />
       <Route path="/welcome" element={<WelcomePage />} />

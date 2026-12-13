@@ -11,7 +11,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const rd = (p) => fs.readFileSync(path.join(here, p), "utf8");
 const S = JSON.parse(rd("data/latest.json"));
 const C = JSON.parse(rd("curated.json"));
-for (const k of ["people", "gaps", "competitors", "meta", "diya", "how"]) C[k] = fs.existsSync(path.join(here, `curated/${k}.md`)) ? rd(`curated/${k}.md`) : "(not written yet)";
+for (const k of ["people", "gaps", "competitors", "meta", "diya", "how", "changelog"]) C[k] = fs.existsSync(path.join(here, `curated/${k}.md`)) ? rd(`curated/${k}.md`) : "(not written yet)";
 const rtFiles = fs.readdirSync(path.join(here, "data")).filter((f) => /^redteam-\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort();
 const RT = rtFiles.length ? rd(`data/${rtFiles.at(-1)}`) : "No red-team run yet.";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -61,7 +61,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 .verdict{font:600 20px/1.3 Georgia,serif;padding:14px 16px;border-radius:14px;border:2px solid var(--warn);background:var(--card)}
 .bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden} .bar i{display:block;height:100%;background:var(--amber)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<nav><a href="#verdict">Verdict</a><a href="#ready">Ready to deploy?</a><a href="#checks">Checks</a><a href="#people">Who fails / thrives</a><a href="#gaps">Gaps</a><a href="#competitors">Competitors</a><a href="#meta">Meta ideas</a><a href="#redteam">Red-team</a><a href="#diya">For Diya</a><a href="#how">How this updates</a></nav>
+<nav><a href="#verdict">Verdict</a><a href="#ready">Ready to deploy?</a><a href="#checks">Checks</a><a href="#people">Who fails / thrives</a><a href="#gaps">Gaps</a><a href="#competitors">Competitors</a><a href="#meta">Meta ideas</a><a href="#redteam">Red-team</a><a href="#diya">For Diya</a><a href="#changelog">Changelog</a><a href="#how">How this updates</a></nav>
 <main>
 <p class="mute">Private · noindex · snapshot ${esc(S.generated.slice(0, 16).replace("T", " "))} UTC · build ${esc(S.branch)} @ ${esc(S.head)}</p>
 <h1>Relish dev dashboard</h1>
@@ -108,6 +108,9 @@ ${md(RT)}
 
 <h2 id="diya">For Diya, before her first clients</h2>
 ${md(C.diya)}
+
+<h2 id="changelog">Changelog: defaults taken without asking</h2>
+${md(C.changelog)}
 
 <h2 id="how">How this dashboard updates</h2>
 ${md(C.how)}

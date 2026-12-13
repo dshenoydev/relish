@@ -15,10 +15,10 @@
     NOT redeployed with these fixes: the guard was WARN, so no builds.
 - **Launch blockers:**
   - no consult form and no privacy/consent notice for health data (GATE: Amit decides where the data lives);
-  - fictional experts on /article, /creator, /home;
-  - "lost 20 to 50 lbs" in community.json;
-  - /lean still has the calorie calculator;
   - relish.org.uk down.
+  - Done on og a6b058a (dashboard changelog): /home, /article, /creator and /lean redirect; the results line is held as
+    `_heldResults`. Q5 and Q6 were done as defaults per the master's 13 Dec rule (internals go to the changelog, not
+    to Amit).
 - **Mail:** 1a26edeb463f1bb9 to ashenoy000 (awaiting-amit, Q1-Q7). Gates: auto-send to Diya, real client data,
   forwarding to Diya, legal review, push.
 - **Glossary link check:** reran in the background 2026-12-13; result in the scratchpad (`glossary-og.txt`).

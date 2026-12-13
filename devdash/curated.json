@@ -1,6 +1,6 @@
 {
  "lede": "One page to see whether Relish is ready for its first paying clients (Indian women, mostly 40-60, wanting to lose 10-15 lb and feel better about food), what would break, and who it would fail. It rebuilds from the code itself and a red-team attacks it once a day.",
- "verdict": "Not ready for paying clients yet, but close. The library is ready to show people: 302 articles with sources, 8 of 9 automated checks passing (the ninth was stale data, now fixed), and the finder handles Hinglish questions. Today's audit found that the first customer's own words ('lose 15 pounds') went to a teen article. That is now fixed on the preview branch, along with two safety gaps. Four things still block a first client: (1) there is no consultation form, and a booking link plus a privacy and consent notice have to come before any client data is collected; (2) fictional experts and unverified badges still appear on three old routes; (3) the 'lost 20 to 50 lbs' line in the Diya block is an outcome claim; (4) relish.org.uk does not resolve. Each is a small job, and none needs new research.",
+ "verdict": "Not ready for paying clients yet, but close. The library is ready to show people: 302 articles with sources, 8 of 9 automated checks passing (the ninth was stale data, now fixed), and the finder handles Hinglish questions. Today's audit found that the first customer's own words ('lose 15 pounds') went to a teen article. That is now fixed on the preview branch, along with two safety gaps. The fictional experts, /lean and the outcome claim are now retired or held too (see the changelog). Two things still block a first client: (1) there is no consultation form, and a booking link plus a privacy and consent notice have to come before any client data is collected; (2) relish.org.uk does not resolve. All fixes are local until the og preview is redeployed. Each is a small job, and none needs new research.",
  "readiness": [
   {
    "item": "Library content: 302 articles, every one with sources, banned-word check clean",
@@ -14,8 +14,8 @@
   },
   {
    "item": "Home tile 'Just Lean Out' opened /lean, which asks for calorie tracking and weekly weigh-ins",
-   "status": "warn",
-   "note": "FIXED on og: the tile and the 'why are you here' popup now open the no-counting article lose-fat-keep-your-mind. /lean itself still contains the calorie calculator (src/config/lean.js) and must be rewritten or retired before launch."
+   "status": "ok",
+   "note": "FIXED on og: the tile, the popup and the goal-page footer point to lose-fat-keep-your-mind; /lean itself now redirects there (a6b058a)."
   },
   {
    "item": "Medical safety card for low blood sugar and GLP-1 'can't eat'",
@@ -49,8 +49,8 @@
   },
   {
    "item": "Fictional experts on old routes (/article, /creator, /home)",
-   "status": "bad",
-   "note": "Marcus Okonkwo, Anjali Mehra, Lin Wei and Mira Solanki are still in src/article.jsx, src/creator.jsx and home-part2.jsx. The goal pages already hide them (og commit 339ca6b). Fix: remove the routes or the names before launch."
+   "status": "ok",
+   "note": "RETIRED on og (a6b058a): /home, /article and /creator now redirect. The files remain in src/ but are not routed. See the changelog."
   },
   {
    "item": "Unverified badges 'Updated this week' and 'Cited throughout' on /lean, /strength, /longevity",
@@ -59,8 +59,8 @@
   },
   {
    "item": "Outcome claim 'Her family members each lost 20 to 50 lbs'",
-   "status": "warn",
-   "note": "src/content/community.json. True if Diya confirms it, but it reads as a typical result (US FTC endorsement guides, 16 CFR 255.2). Default: soften it to 'she helped her own family eat better and get fitter', and keep the numbers off client-facing pages."
+   "status": "ok",
+   "note": "HELD on og (a6b058a): moved to _heldResults in community.json with the reason; Diya can restore it with a typical-results line."
   },
   {
    "item": "Production domain relish.org.uk",

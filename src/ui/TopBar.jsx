@@ -30,6 +30,7 @@ export const MORE_LINKS = [
   ["/play", "play", "Arcade"],
   ["/you", "run", "Future you"],
   ["/active", "spark", "Active mode"],
+  ["/kitchen", "bowl", "Diya's food calendar"],
   ["/icons", "spark", "Today's mark (install the app)"],
   ["/account", "user", "Account"],
 ];

@@ -1,0 +1,38 @@
+/* /kitchen - Diya's food calendar. Reads --rl-* tokens only (works in both worlds). */
+.kt-main { padding-bottom: 3rem; }
+.kt-banner, .kt-sample { background: color-mix(in srgb, var(--rl-accent, #c9a227) 14%, transparent); border-radius: 10px; padding: .55rem .8rem; font-size: .92rem; }
+.kt-views { display: flex; gap: .4rem; margin: 1rem 0; }
+.kt-views button, .kt-portion button { border: 1px solid var(--rl-line, #ccc); background: none; border-radius: 999px; padding: .35rem .9rem; cursor: pointer; font: inherit; color: inherit; }
+.kt-views button.on, .kt-portion button.on { background: var(--rl-ink, #222); color: var(--rl-paper, #fff); border-color: transparent; }
+.kt-week h2 { font-size: 1.05rem; margin: 1.4rem 0 .5rem; }
+.kt-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; }
+.kt-day { display: flex; flex-direction: column; gap: .3rem; min-height: 5.5rem; border-radius: 10px; padding: .3rem; background: color-mix(in srgb, var(--rl-ink, #222) 4%, transparent); }
+.kt-day.empty { opacity: .55; }
+.kt-dname { font-size: .78rem; font-weight: 600; } .kt-dname small { font-weight: 400; opacity: .7; }
+.kt-thumb { border: 0; padding: 0; background: none; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.kt-thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+.kt-thumb span { font-size: .7rem; opacity: .75; }
+.kt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
+.kt-tile { border: 0; padding: 0; background: none; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.kt-tile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; display: block; }
+.kt-tile span { font-size: .85rem; display: block; margin-top: .25rem; }
+.kt-note { margin-top: 2rem; font-size: .88rem; opacity: .75; }
+.kt-sheet { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
+.kt-card { position: relative; background: var(--rl-paper, #fffaf0); color: var(--rl-ink, #222); width: min(640px, 100%); max-height: 92vh; overflow: auto; border-radius: 18px 18px 0 0; padding: 0 1.1rem 2rem; }
+@media (min-width: 700px) { .kt-sheet { align-items: center; } .kt-card { border-radius: 18px; } }
+.kt-x { position: sticky; top: .5rem; float: right; margin-top: .5rem; border: 0; background: var(--rl-paper, #fff); border-radius: 50%; width: 2.2rem; height: 2.2rem; font-size: 1.4rem; cursor: pointer; z-index: 1; color: inherit; }
+.kt-hero { width: calc(100% + 2.2rem); margin: 0 -1.1rem .8rem; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.kt-when { font-size: .85rem; opacity: .7; margin: .3rem 0 0; }
+.kt-card h2 { margin: .2rem 0; } .kt-card h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
+.kt-cap { font-style: italic; margin: .2rem 0 .8rem; }
+.kt-scale { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; }
+.kt-scale label { display: flex; align-items: center; gap: .5rem; }
+.kt-step { display: inline-flex; align-items: center; gap: .5rem; }
+.kt-step button { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--rl-line, #ccc); background: none; cursor: pointer; font-size: 1.1rem; color: inherit; }
+.kt-portion { display: flex; gap: .3rem; }
+.kt-ing, .kt-swaps { padding-left: 1.1rem; } .kt-ing li, .kt-swaps li, .kt-steps li { margin: .2rem 0; }
+.kt-nut { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin: 0; }
+.kt-nut div { background: color-mix(in srgb, var(--rl-ink, #222) 5%, transparent); border-radius: 10px; padding: .45rem; text-align: center; }
+.kt-nut dt { font-size: .75rem; opacity: .75; } .kt-nut dd { margin: 0; font-weight: 600; }
+.kt-src, .kt-meta { font-size: .8rem; opacity: .7; }
+@media (max-width: 480px) { .kt-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } .kt-nut { grid-template-columns: repeat(2, 1fr); } }

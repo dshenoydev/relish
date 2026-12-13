@@ -1,5 +1,10 @@
 # STATE — where Relish is right now
 
+## 2026-12-13 (later): coaching prep + food calendar
+- `node tools/consult/make-session-brief.mjs <client.json>` (synthetic-only gate; fixtures in tools/consult/fixtures/sessions).
+  Data: research/22-mentee-culture/raw/blocks.json + tools/consult/culture.json. Dashboard section "Coaching prep".
+- og 4e5be01: `/kitchen` (src/kitchen/, entries in src/content/kitchen.json; placeholder:true = sample). Phase 2 upload/admin gated.
+
 ## 2026-12-13 (late): sign-ups priority; dashboard Access prepared, not on
 - Access: Pages project `relish-devdash` (placeholder only). Publish ONLY via `bash devdash/deploy-protected.sh`
   (refuses unless Access redirect). Waiting on Amit to switch Access on (email 1a270f0b06839a4d, awaiting-amit).

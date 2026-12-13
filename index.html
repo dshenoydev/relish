@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Manrope:wght@300..800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400..700&family=Kalam:wght@400;700&family=Fredoka:wght@400..700&family=Nunito:wght@400..800&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet" />
     <!-- the reader's world (src/ui/world.jsx) before first paint, so neither look flashes -->
     <!-- feat/og-cutesy: the cutesy (cozy) look is the default; the middle-ground font has two options for Diya (?font=a|b, remembered) -->
-    <script>(function(){var d=document.documentElement,w,f;try{w=localStorage.getItem("relish.world");var q=location.search.match(/[?&]font=([ab])/);if(q)localStorage.setItem("relish.font",q[1]);f=localStorage.getItem("relish.font")}catch(e){}d.dataset.world=(w==="cozy"||w==="real")?w:"cozy";d.dataset.font=f==="b"?"b":"a"})()</script>
+    <script>(function(){var d=document.documentElement,w,f;try{w=localStorage.getItem("relish.world");var q=location.search.match(/[?&]font=([ab])\b/);if(q)localStorage.setItem("relish.font",q[1]);f=localStorage.getItem("relish.font")}catch(e){}d.dataset.world=(w==="cozy"||w==="real")?w:"cozy";d.dataset.font=f==="b"?"b":"a"})()</script>
   </head>
   <body>
     <div id="root"></div>

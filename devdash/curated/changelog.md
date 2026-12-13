@@ -2,6 +2,27 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-13 (evening): the first-visit flow
+These are deployed to the og preview (noindex), unlike the entries below.
+- **The new flow replaces the old intro and the "why" popup on `/`** (og 5da92d3).
+  - What: `src/start/`, plus a `/start` page.
+  - Why: the old intro animation and the "why are you here" popup asked the same question twice.
+  - To reverse: in `src/home/OgHome.jsx`, set `FIRST_VISIT = "intro"`.
+- **Default look is Playful.**
+  - Why: the og site is the cozy, cutesy world. Visitors can switch to Calm.
+  - To reverse: change `defaultSkin` in `src/start/flow.json`.
+- **Length is chosen at random (1 or 2 minutes) and stored on the device only.**
+  - Why: Amit asked for an experiment, not a guess. Nothing is sent anywhere until there is a privacy notice.
+  - To reverse: force a length with `?len=`.
+- **No age question.**
+  - Why: it would add a step, and the research's own rule is at most two questions before value.
+  - The under-18 case is handled by an "I'm under 18" chip on the weight path, which leads to teen fuel, never
+    weight loss.
+- **The real-story slot is a placeholder, visible only with `?story=1`.** This is a gate: it needs consent.
+- **Private health details moved out of the public repo.** `prompts.md` now has a redacted line; the full text is in
+  the gitignored `PRIVATE-PROMPTS.md`.
+- **Two new dashboard sections:** "First-visit flow" and "Why each feature" (28 cards).
+
 ### 2026-12-13
 - **Finder: weight goals in pounds and kilos** (commit 1ecdf5a).
   - New lexicon topic `lose-pounds` ("lose 15 pounds", "lose 10 kg", "lose weight for my son's wedding", "vajan kam

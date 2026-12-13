@@ -409,3 +409,50 @@ Load: guard WARN (disk-only): max 3 agents at once; Blender only at OK.
   - Finder and safety fixes on og: commit 1ecdf5a.
   - Red-team procedure at devdash/redteam/PROCEDURE.md (scheduling proposed to the master).
   - Email 1a26edeb463f1bb9 to Amit, with decisions Q1-Q7. Nothing has gone to Diya.
+
+## 2026-12-13 ~16:40 UTC - Amit, to the master session (verbatim, one passage redacted)
+"I think Relish also needs a loading/landing page when people arrive on Relish for the first time. They can click on things, and it guides them through the website. It should be very appealing and interesting, with 3D objects floating around. It should ask them why they're here. It should have common reasons. It should not be overwhelming at all.
+
+You need to use all the psychology things to make it as comfortable for people as possible when they're using this app, so that they click things and it guides them throughout. They see excerpts of articles. They have their aha nutrition moment, depending on what kind of person they are.
+
+Are they here to improve their relationship with food? If so, why are they unhappy? They've been eating a lot of junk food, or they're unhappy that they don't know how to cook, or they're unhappy that they just have habits that they're not sure where to start. There are so many different ways.
+
+I think we should enumerate exhaustively all the different use cases people will have. I believe we've already done this to some degree, but that landing page can then guide them through.
+
+Remember, there will be a professional version of this where they'll feel like, "Oh, I'm getting the most credible information possible." [REDACTED in the public repo: a real family member's weight-loss story. Verbatim kept in the gitignored PRIVATE-PROMPTS.md. GATE: placeholder only until Amit confirms consent.] That are all science-backed this landing page, again, it should be really graphically appealing and aesthetic, but still feel professional. At least for the professional version. For the cutesy version, you can have a little voxel icon sort of guide you through the whole page. And remember, by the end of the click-through, again, psychology here is important. Maybe there are probably optimized versions: should it be 1 minute, should it be 2 minutes? Should the duration of the thing vary depending on what kind of problem the person has and how old they are? Maybe older people have less patience, and the appeal to the person should be sold immediately.
+
+Open with the fire:
+- Showing how much you really can love food
+- Showing the dichotomy of when your relationship with food is bad versus when it's good, and how to improve that
+- Educate yourself
+- Unlearn all of the terrible things that you've been taught about food, and all the misconceptions you may have had because of the jokes or the running jokes we have, or whatever
+- Even go meta here
+
+I may even be framing things wrong. Reject the premise. You could come up with your own things based off of everything. Should be grounded in research, of course, and the design for all parts of the website should always be grounded in research.
+
+In the Relish developer site, we should be able to see each feature. Sorry, the dev dashboard: we should be able to see exactly why each feature was implemented. What are these psychological sciences behind why we implemented it this way, to enable people not to feel overwhelmed for whatever reason, or to help increase retention to get through the site, right? To help people"
+
+**Master's reading (mine, NOT his words):**
+- Build a first-visit guided landing flow: opens "with the fire" (how much you can love food; bad vs good relationship with food), asks "why are you here?" with a short list of common reasons, branches per persona to an "aha" moment with a real article excerpt, never overwhelming. Two skins: professional (credible, calm) and playful (a small voxel guide character). 3D floating objects (Blender at guard OK).
+- Enumerate the use cases exhaustively (extend the existing persona list) and map each to its path.
+- Length is an experiment, not a guess: design 1-minute and 2-minute variants and a per-persona/age rule; ground it in onboarding research (progressive disclosure, choice overload, commitment and small wins, self-determination theory) and plan an A/B test.
+- "Reject the premise": also write one alternative framing of the landing page that you think is better than his, with reasons.
+- Dev dashboard: one card per feature: what it is, why it was built, the psychological finding behind it (cited, read at source), what it is meant to change (overwhelm, retention), and how we will measure it.
+- GATE (his yes needed, and theirs): the weight-loss story is a real person's health information. Until Amit confirms that she and the dietitian consent to it being shown and in what form, build the story slot with a clearly labelled placeholder (composite/illustrative), keep the real details out of the repo, the site and every report, and never name either person. Health claims stay evidence-backed and non-diagnostic.
+
+## 2026-12-13 ~16:55 UTC - Amit (verbatim + master reading): C:\Temp\claude-mailbox\relay\amit-1213-nutrition-cert.md
+
+## 2026-12-13 ~16:55 UTC - Amit, to the master session: "Get Nutrition Certified" tab
+Verbatim + master's reading: `C:\Temp\claude-mailbox\relay\amit-1213-nutrition-cert.md`. In short: a tab that is a
+nutrition-education atlas (unmet need, every certification route with its own subpage, the curriculum clickable to the
+molecule incl. the apple vs nugget vs fries digestion journey, quizzes/flashcards/games, the field's culture, voices,
+credibility, past mistakes, books in 3D). Split: a devin-account swarm `nutrition-cert-atlas` researches and writes
+content into `inbox/nutrition-cert/` (gitignored until reviewed); this session owns design, learning mechanics and
+integration. Limits: official embeds only; no unverified "verified by"; patient videos only consented + licensed;
+accounts later (Amit's yes); copy naming/inviting people to join Diya is hers to approve; publishing is Amit's yes.
+Share physiology cards with med-school-atlas rather than duplicate. Plan/contract: `docs/cert-atlas-plan.md`.
+
+## 2026-12-13 ~17:25 UTC - Amit (verbatim)
+"Also, if it wasn't clear from the nutrition certification thing for Relish, somebody should just be able to go to that subtab or whatever. There should literally be a checklist that pops up with all the things that they need to do, and they should just be able to do it right there within 30 minutes to an hour. Or, if it is a multi-day thing, then it should maybe save their local data."
+
+**Master's reading (mine, NOT his words):** the tab opens on an interactive checklist per certification route: every step, tickable, each step doable or startable right on the page (eligibility check, choosing a route, the paperwork walkthrough with links to the official forms, a study plan, the quizzes). Be honest about time: say per route what fits in one 30-60 minute sitting and what takes weeks or years (degrees, supervised practice, exam dates), and show a realistic timeline. Progress saves in the browser's own local storage (no account, nothing sent to a server), with an export/import file so it survives a device change. That needs no data-storage approval; server-side accounts still do.

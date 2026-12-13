@@ -1,0 +1,474 @@
+{
+  "_readme": "First-visit guided landing flow (research/21-landing). Level 1 = reasons, level 2 = 'what's the hard part?'. Every article slug exists in relish-og/src/articles/content/ and every excerpt is copied verbatim from the JSON path in excerptPath (checked by script, 2026-12-13). 'referral' is the article's own careLine, copied verbatim; 'safety' names a card in src/content/safety.json only when the leaf itself is about that risk. 'adultOnly' leaves are never shown to under-18s. 'lapseNextStep' records where the lapse-is-not-relapse idea is carried for fat-loss leaves. Extra fields beyond the requested schema: quiet, referral, lapse, adultOnly, variants, rows, followUps, quietLinks.",
+  "version": "2026-12-13",
+  "quietLinks": [
+    { "id": "something-else", "label": "Something else? Type it in your own words", "to": "finder", "note": "Opens the existing finder (src/articles/recommend.js); its safety phrases raise the crisis / ed / medical / food cards before any article." },
+    { "id": "curious", "label": "Just curious. Teach me how you know what's true", "to": "/articles/how-we-know", "excerpt": "Ask what kind of study it was before asking what it found.", "excerptPath": "how-we-know.json skim[0]", "next": { "label": "Got a WhatsApp forward to check?", "to": "/articles/forward-checker" } },
+    { "id": "skip", "label": "Skip, just let me look around", "to": "close" }
+  ],
+  "followUps": {
+    "weightCheck": {
+      "appliesTo": "weight",
+      "question": "Anything we should know first? (optional, tap any)",
+      "options": [
+        { "id": "meds", "label": "I take insulin or diabetes pills", "effect": "Show this line above the aha, verbatim from diabetes-family-kitchen.json careLine: \"Anyone on insulin or a sulfonylurea should talk to their care team before changing carbs, because lows are a real risk. Shakiness, sweating or confusion means follow the hypo plan the doctor gave; medicine changes, remission programmes and falls all go to the clinician.\"" },
+        { "id": "ed-history", "label": "I've had an eating disorder", "effect": "Show safety card 'ed' and go to /articles/recovery-first instead of any weight leaf." },
+        { "id": "pregnant", "label": "I'm pregnant or breastfeeding", "effect": "No weight leaf. Go to life / l-baby." },
+        { "id": "none", "label": "None of these", "effect": "Continue." }
+      ]
+    },
+    "ageGate": {
+      "question": "Asked once, before level 1, only as 'Which fits you?': under 18 / 18-59 / 60+ / skip",
+      "under18": "Hide the whole 'weight' reason and the 'w-*' leaves. Under-18s see teen variants (teen-fuel, back-to-school-lunches) and the ed card stays available through the finder.",
+      "60plus": "Use the 'older' wording in each leaf's variants; l-older is promoted to the first slot of 'life'."
+    }
+  },
+  "reasons": [
+    {
+      "id": "weight",
+      "label": "I'd like to lose some weight, without the misery",
+      "emoji": "🌱",
+      "adultOnly": true,
+      "hard": [
+        {
+          "id": "w-start",
+          "label": "I don't know where to start",
+          "aha": "You change the shape of dinner, not a number: half sabzi, a quarter protein, a quarter rice or roti.",
+          "article": "lose-fat-keep-your-mind",
+          "excerpt": "Build the plate: half sabzi, a quarter protein, a quarter rice or roti.",
+          "excerptPath": "lose-fat-keep-your-mind.json skim[1]",
+          "next": { "label": "Build tonight's plate", "to": "/plate/build" },
+          "safety": null,
+          "referral": "If you binge with a sense of losing control, make up for food with vomiting, laxatives or exercise, or are aiming below a healthy weight range, talk to your doctor or call the ANAD helpline (1-888-375-7767, free, weekdays). For a personal plan, see a registered dietitian.",
+          "lapse": "in article (sections[2], 'One meal is one meal, not a verdict on you.')",
+          "minutes": 1,
+          "variants": { "older": "Same leaf; the weightCheck meds chip matters most here (insulin, sulfonylurea).", "teen": "Hidden." }
+        },
+        {
+          "id": "w-diets",
+          "label": "I've tried every diet and it all came back",
+          "aha": "Regain is how diets usually end, so the fix is structure, not more willpower.",
+          "article": "after-the-diet",
+          "excerpt": "So if the weight came back, that's the diet's failure rate, not your character.",
+          "excerptPath": "after-the-diet.json sections[0].steps[2].beats[1]",
+          "next": { "label": "The no-count plate, and what to say after a big meal", "to": "/articles/lose-fat-keep-your-mind" },
+          "safety": null,
+          "referral": "Bingeing, vomiting after eating, fear of food or exercising to make up for meals: see a doctor soon and read our recovery-first page, or call the ANAD eating-disorders helpline (1-888-375-7767, free, weekdays). In danger right now: call 911.",
+          "lapse": "after-the-diet has no lapse section; the next step (lose-fat-keep-your-mind) carries it",
+          "minutes": 1,
+          "variants": { "teen": "Hidden." }
+        },
+        {
+          "id": "w-snacks",
+          "label": "Snacks and sweets keep winning",
+          "aha": "Packets are built to be easy to overeat; adding a real option beats banning the packet.",
+          "article": "less-junk-no-war",
+          "excerpt": "Packets are built to be easy to overeat; that's design, not weakness.",
+          "excerptPath": "less-junk-no-war.json skim[1]",
+          "next": { "label": "Ate half the box? The next meal is the whole plan", "to": "/articles/one-slip-not-the-day" },
+          "safety": null,
+          "referral": "If you often eat a lot and feel you can't stop, hide it, or skip meals to make up, call ANAD's free helpline at 1-888-375-7767 or talk to your doctor. Thoughts of hurting yourself: call or text 988.",
+          "lapse": "less-junk-no-war has no lapse section; the next step (one-slip-not-the-day) carries it",
+          "minutes": 1,
+          "variants": { "evenings": "If the hard part is late at night, after-dinner-meetha (skim[1]: 'Plan one sweet ending, on a plate, sitting down; then close the kitchen.')", "teen": "Hidden." }
+        },
+        {
+          "id": "w-event",
+          "label": "A wedding or a big family event is coming",
+          "aha": "A crash diet before the event makes the hunger louder; the tailor is the shortcut.",
+          "article": "wedding-season",
+          "excerpt": "If an outfit needs to fit, that's the tailor's job, not your stomach's.",
+          "excerptPath": "wedding-season.json sections[0].steps[4].beats[0]",
+          "next": { "label": "Ready replies for the aunties", "to": "/articles/aunty-comments" },
+          "safety": null,
+          "referral": "If you're cutting meals, purging or over-exercising to shrink for an event, or the season sends you into a binge-restrict cycle, call ANAD's free helpline at 1-888-375-7767 (Mon–Fri, 9am–9pm CT). Flying to South Asia for the wedding? See a travel clinic a few weeks before you go.",
+          "lapse": "in article (sections[1].steps[4]: 'A lapse is not a relapse.')",
+          "minutes": 1,
+          "variants": { "older": "Mother of the bride or groom: same article; gap noted (no midlife frame, meta-gaps M-16).", "teen": "Hidden." }
+        },
+        {
+          "id": "w-glp1",
+          "label": "I'm on a weight-loss injection (like Ozempic or Mounjaro)",
+          "aha": "On a GLP-1 the hunger is turned down on purpose, so protein comes first and needs a plan.",
+          "article": "glp1-companion",
+          "excerpt": "Eat protein first, in small meals, and sip fluids all day.",
+          "excerptPath": "glp1-companion.json skim[0]",
+          "next": { "label": "The no-count plate, for during and after the injection", "to": "/articles/lose-fat-keep-your-mind" },
+          "safety": null,
+          "referral": "Persistent vomiting, not keeping fluids down, severe belly pain or fainting: call your prescriber today. Dose, timing and stopping are their decisions; if you have had an eating disorder, tell them, and the ANAD helpline (1-888-375-7767) is free.",
+          "lapse": "glp1-companion has none (grep 'laps': 0); the next step (lose-fat-keep-your-mind) carries it. Secondary link: when-hunger-is-lying ('The hunger is turned down on purpose, so protein needs a plan, not a pang.')",
+          "minutes": 2,
+          "variants": { "teen": "Hidden." }
+        },
+        {
+          "id": "w-noweight",
+          "quiet": true,
+          "label": "Honestly, I'd rather skip the weight talk",
+          "aha": "Blood pressure, sugar and energy can all improve with no weight goal at all.",
+          "article": "eat-well-skip-weight-talk",
+          "excerpt": "No weight goal here: eat dal, sabzi, curd and fruit for blood pressure and energy.",
+          "excerptPath": "eat-well-skip-weight-talk.json skim[0]",
+          "next": { "label": "Build a plate, no numbers", "to": "/plate/build" },
+          "safety": null,
+          "referral": "See your doctor about the symptom you came for, and ask for the checks a smaller patient would get. If eating has become rules, fear or making up for meals, read recovery-first or call ANAD's free helpline, 1-888-375-7767 (weekdays). Chest pain or trouble breathing: call 911.",
+          "lapse": "not a fat-loss leaf",
+          "minutes": 1
+        }
+      ]
+    },
+    {
+      "id": "food-feelings",
+      "label": "My relationship with food feels off",
+      "emoji": "💛",
+      "hard": [
+        {
+          "id": "f-stress",
+          "label": "I eat when I'm stressed, sad or lonely",
+          "aha": "Stress hunger arrives hours after the bad moment, so you plan for the evening, not the crisis.",
+          "article": "after-the-bad-day",
+          "excerpt": "Your 8 pm chips craving is biology being dramatic, not a character flaw.",
+          "excerptPath": "after-the-bad-day.json sections[0].steps[3].beats[1]",
+          "next": { "label": "Three comfort dinners to keep on repeat", "to": "/articles/comfort-on-rotation" },
+          "safety": null,
+          "referral": "If stress eating or not eating has gone on for weeks, or bad days have turned into bad weeks, see your doctor, a counsellor or your Employee Assistance Program. If you're thinking about not being here, call or text 988 (US, free, 24/7) or call Tele-MANAS 14416 (India, free, 24x7); if you're in danger right now, call 911.",
+          "minutes": 1,
+          "variants": { "older": "Tone gap: the article is office-framed ('passive-aggressive email'); no home or empty-nest version exists (audit FC-18, gap 5)." }
+        },
+        {
+          "id": "f-guilt",
+          "label": "I feel guilty after I eat",
+          "aha": "Guilt names what you did; shame says you are bad. One plain sentence turns the voice down.",
+          "article": "the-voice-after-dessert",
+          "excerpt": "Shame says 'I am bad.' Guilt says 'I did a thing.'",
+          "excerptPath": "the-voice-after-dessert.json sections[0].steps[1].beats[1]",
+          "next": { "label": "One slip isn't the day", "to": "/articles/one-slip-not-the-day" },
+          "safety": null,
+          "referral": "If the harsh voice shows up after most meals, or comes with secret eating, feeling out of control, fasting or purging, call ANAD's free helpline (1-888-375-7767, weekdays) or talk to your doctor. If you're thinking about not being here, call or text 988 (US) or call Tele-MANAS 14416 (India).",
+          "minutes": 1
+        },
+        {
+          "id": "f-noise",
+          "label": "I think about food all day",
+          "aha": "Banning a food makes it louder; bringing it back on a schedule quiets it.",
+          "article": "after-the-diet",
+          "excerpt": "Forbidden food is louder food.",
+          "excerptPath": "after-the-diet.json sections[1].steps[1].beats[1]",
+          "next": { "label": "When hunger isn't the truth", "to": "/articles/when-hunger-is-lying" },
+          "safety": null,
+          "referral": "Bingeing, vomiting after eating, fear of food or exercising to make up for meals: see a doctor soon and read our recovery-first page, or call the ANAD eating-disorders helpline (1-888-375-7767, free, weekdays). In danger right now: call 911.",
+          "minutes": 1,
+          "variants": { "note": "This is the home of 'I just want to be normal around food again' (the WhyPopup choice that matches nothing in the finder, audit UC-17). No dedicated food-noise article exists (meta-gaps M-27)." }
+        },
+        {
+          "id": "f-binge",
+          "label": "Once I start, I can't stop",
+          "aha": "Help doesn't need a diagnosis first, and the treatment is talking and practice, not a diet.",
+          "article": "is-this-binge-eating",
+          "excerpt": "You don't need every box ticked to deserve help.",
+          "excerptPath": "is-this-binge-eating.json sections[1].steps[3].beats[1]",
+          "next": { "label": "Recovery comes first", "to": "/articles/recovery-first" },
+          "safety": "ed",
+          "referral": "Please reach out now: ANAD's free eating-disorders helpline is 1-888-375-7767 (US, weekdays 9 am–9 pm Central); Tele-MANAS is 14416 (India, free, 24x7); or talk to your doctor. If you're thinking about not being here, call or text 988 (US) or call 14416 (India). If you're in danger right now, call 911 or 112.",
+          "minutes": 2,
+          "variants": { "teen": "Same leaf; the ed card shows first. No weight language anywhere on this path." }
+        },
+        {
+          "id": "f-comments",
+          "label": "People comment on my body or my plate",
+          "aha": "Decide your two replies before the party; then the comment doesn't get to decide your next meal.",
+          "article": "aunty-comments",
+          "excerpt": "Pick one light reply and one firm reply before the party.",
+          "excerptPath": "aunty-comments.json skim[0]",
+          "next": { "label": "Saying no to seconds, kindly", "to": "/articles/no-aunty-im-full" },
+          "safety": null,
+          "referral": "If comments push you into skipping meals, bingeing or purging, call ANAD's free helpline at 1-888-375-7767. Feeling hopeless or unsafe? Call or text 988 (US, 24/7) or call Tele-MANAS 14416 (India, free, 24x7).",
+          "minutes": 1,
+          "variants": { "older": "Gap: when the commenter is her own daughter or mother-in-law there is no article ('daughter': 0 files; meta-gaps M-17)." }
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "A health number or a diagnosis is worrying me",
+      "emoji": "🩺",
+      "hard": [
+        {
+          "id": "h-sugar",
+          "label": "Blood sugar: prediabetes or diabetes",
+          "aha": "You keep the rice and change the order: sabzi and dal first, rice or roti last.",
+          "article": "prediabetes-first-steps",
+          "excerpt": "Eat sabzi and dal first, rice or roti last: same thali, new order.",
+          "excerptPath": "prediabetes-first-steps.json skim[0]",
+          "next": { "label": "Cooking one pot for a family with diabetes", "to": "/articles/diabetes-family-kitchen" },
+          "safety": null,
+          "referral": "If your A1c is 6.5% or higher, you have new thirst or weight loss without trying, or you are pregnant, see your clinician soon. Your doctor reads your labs and decides on medicine; Relish doesn't.",
+          "minutes": 2,
+          "variants": { "meds": "If the weightCheck 'meds' chip or a follow-up says insulin or a sulfonylurea, show the diabetes-family-kitchen careLine above the aha (see followUps.weightCheck).", "otherKitchens": "Latino: tortilla-stays; East Asian rice: rice-stays-bowl-changes; Nepali: dal-bhat-new-home.", "metformin": "metformin-or-the-walk" }
+        },
+        {
+          "id": "h-heart",
+          "label": "Blood pressure or cholesterol",
+          "aha": "Salt mostly arrives in the extras on the table; keep one, not all four.",
+          "article": "heart-in-a-desi-kitchen",
+          "excerpt": "Keep one salty extra on the table, and taste before you salt.",
+          "excerptPath": "heart-in-a-desi-kitchen.json skim[0]",
+          "next": { "label": "Build a desi DASH plate", "to": "/plate/build" },
+          "safety": null,
+          "referral": "Chest pain, breathlessness when you exert yourself, or a very high reading: get urgent care or call 911. Starting or changing statins or blood pressure medicines is your doctor's decision; if you take metformin, ask about B12 testing.",
+          "minutes": 1,
+          "variants": { "otherKitchens": "Black American: soul-food-roots, pressure-not-a-race-gene." }
+        },
+        {
+          "id": "h-hormones",
+          "label": "Thyroid or PCOS, and nothing seems to work",
+          "aha": "The thyroid explains only a few pounds, mostly water; after treatment the rest works as for anyone.",
+          "article": "thyroid-myths",
+          "excerpt": "The American Thyroid Association says about 5 to 10 pounds of weight gain may be related to the thyroid.",
+          "excerptPath": "thyroid-myths.json sections[0].steps[1].beats[0]",
+          "next": { "label": "PCOS without panic", "to": "/articles/pcos-without-panic" },
+          "safety": null,
+          "referral": "Dose questions, symptoms despite treatment, and pregnancy go to your doctor or endocrinologist; the ATA says the dose usually needs to rise in pregnancy, so call as soon as you know. Your pharmacist can help with timing around other medicines.",
+          "minutes": 1,
+          "variants": { "teen": "Excerpt mentions weight; for under-18 use pcos-without-panic skim[0] ('No single diet wins for PCOS; dal, roti, sabzi and curd qualify.')." }
+        },
+        {
+          "id": "h-tired",
+          "label": "I'm tired all the time, or my iron is low",
+          "aha": "Chai with a meal blocks iron; moving it between meals and adding lemon helps the iron you already eat.",
+          "article": "iron-food-or-tablet",
+          "excerpt": "So: chai between meals, lemon on the chana.",
+          "excerptPath": "iron-food-or-tablet.json sections[1].steps[1].beats[2]",
+          "next": { "label": "More energy, the boring honest order", "to": "/articles/more-energy-honestly" },
+          "safety": null,
+          "referral": "Low iron needs a cause found, not just a diet change: see your doctor. Go sooner if you're pregnant, have very heavy periods, black or bloody stools, or breathlessness and a racing heart. Iron tablets only on a clinician's advice, kept out of children's reach.",
+          "minutes": 1
+        },
+        {
+          "id": "h-doctor",
+          "label": "My doctor just said 'eat better' (liver, kidneys, something else)",
+          "aha": "Ask which number; each number has one page to start from.",
+          "article": "doctor-said-eat-better",
+          "excerpt": "Question one: which number made you say that?",
+          "excerptPath": "doctor-said-eat-better.json sections[0].steps[1].beats[0]",
+          "next": { "label": "Explore the nutrients behind your number", "to": "/nutrients" },
+          "safety": null,
+          "referral": "Relish isn't your care team. If a result was flagged urgent, or you have new symptoms, call your doctor today, and never stop or change a medicine on your own because of something you read.",
+          "minutes": 1,
+          "variants": { "note": "The article itself routes fatty liver, uric acid, iron, thyroid, sugar and heart (sections[1])." }
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "label": "I'm feeding other people (family, kids, a parent)",
+      "emoji": "🍲",
+      "hard": [
+        {
+          "id": "fam-diabetes",
+          "label": "Someone at home has diabetes",
+          "aha": "No separate sad dinner: the pot stays the same and the plate changes.",
+          "article": "diabetes-family-kitchen",
+          "excerpt": "Change the plate, not the pot: more sabzi and dal, a smaller mound of rice.",
+          "excerptPath": "diabetes-family-kitchen.json sections[0].steps[1].beats[1]",
+          "next": { "label": "One pot, three plates", "to": "/articles/one-pot-three-plates" },
+          "safety": null,
+          "referral": "Anyone on insulin or a sulfonylurea should talk to their care team before changing carbs, because lows are a real risk. Shakiness, sweating or confusion means follow the hypo plan the doctor gave; medicine changes, remission programmes and falls all go to the clinician.",
+          "minutes": 1
+        },
+        {
+          "id": "fam-kids",
+          "label": "My kids are picky or always want snacks",
+          "aha": "You decide what, when and where; they decide how much. Pressure is what backfires.",
+          "article": "toddler-table",
+          "excerpt": "you decide what, when and where food is served; your child decides how much, and whether.",
+          "excerptPath": "toddler-table.json sections[1].steps[0].beats[1]",
+          "next": { "label": "School lunches that come back empty", "to": "/articles/back-to-school-lunches" },
+          "safety": null,
+          "referral": "See your paediatrician if growth worries you, if your child gags or chokes on textures, accepts very few foods, or seems pale and tired. Introducing allergy foods and any iron drops are the paediatrician's call. If your child is choking and can't breathe or cry, call 911.",
+          "minutes": 1,
+          "variants": { "kidWeight": "If the parent says the worry is the child's weight: no weight path. Show the one-pot-three-plates careLine line 'Worried about a child's growth or eating? See your paediatrician.' and go to change-the-house-gently ('No body talk at the table'). The finder's minor-guard lead slugs kid-weight-worry and before-you-diet-at-15 do not exist (audit LP-07).", "teens": "teen-fuel" }
+        },
+        {
+          "id": "fam-house",
+          "label": "I want the whole house to eat better, without a fight",
+          "aha": "Add a dish before you take one away, and change one shared dish a week.",
+          "article": "change-the-house-gently",
+          "excerpt": "Add a dish before you take one away; change one shared dish a week.",
+          "excerptPath": "change-the-house-gently.json skim[1]",
+          "next": { "label": "Build a family plate", "to": "/plate/build" },
+          "safety": null,
+          "referral": "If someone at home has diabetes, high blood pressure or kidney disease, ask their doctor for a dietitian referral before changing their salt, sugar or portions. If anyone seems scared of food, skips meals or eats in secret, call ANAD's free helpline at 1-888-375-7767 or talk to a doctor.",
+          "minutes": 1,
+          "variants": { "notMyKitchen": "GAP: when a mother-in-law or husband runs the kitchen there is no fitting article (in-laws-kitchen is written for a non-South-Asian partner; meta-gaps D-03). Route to the finder for now." }
+        },
+        {
+          "id": "fam-parent",
+          "label": "I'm caring for an ageing parent",
+          "aha": "Cook the base once and pull a soft, low-salt portion out for them; the caregiver needs a plan too.",
+          "article": "feeding-a-parent",
+          "excerpt": "Cook one base, then pull a soft, low-salt portion for your parent.",
+          "excerptPath": "feeding-a-parent.json skim[0]",
+          "next": { "label": "Strong at 65: protein without a big plate", "to": "/articles/strong-at-65" },
+          "safety": null,
+          "referral": "Take swallowing trouble, coughing at meals, sudden appetite loss or new confusion to your parent's doctor promptly; kidney disease needs a dietitian's plan, and medicine-and-food questions go to the pharmacist. If you're running on empty, tell your own doctor and call the Eldercare Locator (1-800-677-1116) for local help.",
+          "minutes": 1,
+          "variants": { "dementia": "dementia-at-the-table" }
+        },
+        {
+          "id": "fam-everyone",
+          "label": "Everyone at the table wants something different",
+          "aha": "One dal, plated three ways: you are not a short-order cook.",
+          "article": "one-pot-three-plates",
+          "excerpt": "You are not a short-order cook.",
+          "excerptPath": "one-pot-three-plates.json sections[0].steps[0].beats[2]",
+          "next": { "label": "Work out the plates with Diya", "to": "/diya" },
+          "safety": null,
+          "referral": "Any change to diabetes medicine or insulin, kidney disease (protein and potassium limits), chewing or swallowing trouble, or sudden appetite loss goes to the doctor or a registered dietitian. Worried about a child's growth or eating? See your paediatrician.",
+          "minutes": 1
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "label": "My body or my life is changing",
+      "emoji": "🌗",
+      "hard": [
+        {
+          "id": "l-midlife",
+          "label": "Midlife and menopause",
+          "aha": "Falling estrogen changes calcium, so curd, ragi and lifting matter more now than before.",
+          "article": "menopause-bones",
+          "excerpt": "After menopause, falling estrogen means you absorb less calcium and lose more of it.",
+          "excerptPath": "menopause-bones.json sections[0].steps[3].beats[0]",
+          "next": { "label": "Lift heavy, skip the comments", "to": "/articles/women-who-lift" },
+          "safety": null,
+          "referral": "Ask your doctor about a bone density (DXA) scan, vitamin D testing and whether HRT suits you; calcium or vitamin D pills are their call, not ours. Any bleeding after menopause, even once, needs a doctor's visit soon.",
+          "minutes": 1,
+          "variants": { "note": "GAP: no article on midlife body composition, belly, sleep or hot flushes ('hot flash': 0 files; perimenopause: 1). Weight-focused midlife users go to weight / w-start." }
+        },
+        {
+          "id": "l-baby",
+          "label": "I'm pregnant, or there's a new baby at home",
+          "aha": "Pregnancy needs a little more food from the second trimester, not a second plate; your OB leads.",
+          "article": "expecting",
+          "excerpt": "Eat a little more from the second trimester; small, plain meals help nausea.",
+          "excerptPath": "expecting.json skim[1]",
+          "next": { "label": "After the birth: the fourth trimester", "to": "/articles/fourth-trimester" },
+          "safety": null,
+          "referral": "Your OB or midwife leads. Call them the same day for bleeding, vomiting that stops fluids staying down, feeling faint, or a gestational-diabetes result you have questions about. Folic acid, iron and any tablets are their prescription, never ours.",
+          "minutes": 2,
+          "variants": { "postpartum": "Use fourth-trimester; excerpt 'Keep one-handed food and a water basket by the feeding chair.' (fourth-trimester.json skim[0]); referral = its careLine (Postpartum Support International 1-800-944-4773; National Maternal Mental Health Hotline 1-833-852-6262).", "teen": "pregnant-teen lexicon topic exists; route via finder." }
+        },
+        {
+          "id": "l-older",
+          "label": "I'm getting older and want to stay strong",
+          "aha": "Older bodies need more protein, spread through the day because the appetite is smaller.",
+          "article": "strong-at-65",
+          "excerpt": "Spread protein through the day: curd at breakfast, dal at lunch, egg or paneer at tea.",
+          "excerptPath": "strong-at-65.json skim[0]",
+          "next": { "label": "The 65-and-strong page", "to": "/for/elders" },
+          "safety": null,
+          "referral": "See your doctor for eating less without meaning to, losing weight without trying, falls, or coughing or choking while eating (ask about a swallowing assessment). Kidney disease changes protein advice, so ask before eating more, and take every medicine-and-food question to your pharmacist.",
+          "minutes": 1
+        },
+        {
+          "id": "l-loss",
+          "label": "I've lost someone",
+          "aha": "In grief, small, soft, regular food is the whole goal; a few spoons count.",
+          "article": "when-grief-takes-appetite",
+          "excerpt": "Aim for small, soft, regular food; a few spoons count.",
+          "excerptPath": "when-grief-takes-appetite.json skim[0]",
+          "next": { "label": "When the table empties: three no-thought plates", "to": "/articles/eating-alone-after" },
+          "safety": null,
+          "referral": "If grief has you barely eating for days, losing weight without trying, or it feels heavier months later instead of lighter, see your doctor; a grief counsellor can help too. If you're thinking about not being here, call or text 988 (US, free, 24/7) or call Tele-MANAS 14416 (India, free, 24x7); in an emergency call your local emergency number.",
+          "minutes": 2,
+          "variants": { "comfortEating": "GAP: grief-driven overeating has no article (meta-gaps M-05); route to eating-alone-after for now." }
+        },
+        {
+          "id": "l-move",
+          "label": "New country, new city or a new home",
+          "aha": "Keep the dal and the atta; the drift is in the drinks and the packets, not the home food.",
+          "article": "new-country-plate",
+          "excerpt": "Keep dal with rice or roti, and water or chaas as your drink.",
+          "excerptPath": "new-country-plate.json skim[0]",
+          "next": { "label": "New city, new kitchen", "to": "/articles/new-city-new-kitchen" },
+          "safety": null,
+          "referral": "Skipping meals because money is short? Your campus food pantry or 211 can help today; ask the international student office about food benefits and your visa. Unusual tiredness, tingling, or low mood that won't lift means a visit to campus health.",
+          "minutes": 1,
+          "variants": { "older": "Tone gap: student-framed (campus pantry). The visiting grandparent from India has no article (audit FC-30, meta-gaps M-24)." }
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "label": "I want to eat well day to day (cooking, time, money, fasts)",
+      "emoji": "🥘",
+      "hard": [
+        {
+          "id": "d-cook",
+          "label": "I don't really know how to cook",
+          "aha": "Ten dishes in order, easiest first; time is the limit, not talent.",
+          "article": "first-time-cook",
+          "excerpt": "Learn ten dishes in order, starting with eggs, rice and dal.",
+          "excerptPath": "first-time-cook.json skim[0]",
+          "next": { "label": "Practise in the kitchen games", "to": "/play" },
+          "safety": null,
+          "referral": "If you're living on takeout because you're too low to cook, or you've stopped eating much since a breakup or loss, see your doctor; and if you're thinking about not being here, call or text 988 (US) or call Tele-MANAS 14416 (India).",
+          "minutes": 1
+        },
+        {
+          "id": "d-busy",
+          "label": "No time; I end up ordering in",
+          "aha": "Decide once: every meal is a plant, a protein and a starch, repeated all week.",
+          "article": "easy-default-meals",
+          "excerpt": "Every meal is a plant, a protein and a starch. Same formula, every time.",
+          "excerptPath": "easy-default-meals.json skim[0]",
+          "next": { "label": "Build your default plate", "to": "/plate/build" },
+          "safety": null,
+          "referral": "Tired or hungry all the time even with regular meals, for a few weeks? See your doctor. Living with diabetes, kidney disease or a heart condition? Ask for a registered dietitian to shape these defaults with you.",
+          "minutes": 1,
+          "variants": { "shifts": "night-shift-plate", "older": "Tone: fine; plain wording." }
+        },
+        {
+          "id": "d-money",
+          "label": "Money for food is tight",
+          "aha": "Frozen sabzi and dried dal are not second best; they are the cheapest good food in the store.",
+          "article": "budget-desi-week",
+          "excerpt": "Frozen sabzi is not second best.",
+          "excerptPath": "budget-desi-week.json sections[1].steps[2].beats[0]",
+          "next": { "label": "Five days till payday", "to": "/articles/last-week-of-the-month" },
+          "safety": "food",
+          "referral": "Hungry right now? In Massachusetts call Project Bread's FoodSource Hotline, 1-800-645-8333 (free, 180 languages), or dial 211 to reach your local 211 for food programs and other help. Pregnant or have a child under 5? Ask your clinic or the hotline about WIC.",
+          "minutes": 2,
+          "variants": { "diabetes": "last-week-of-the-month careLine covers month-end lows on diabetes medicine." }
+        },
+        {
+          "id": "d-fasts",
+          "label": "Fasts and festivals",
+          "aha": "Keep your fast; add protein to every vrat meal and plan medicines with your doctor first.",
+          "article": "fasting-season",
+          "excerpt": "Add protein: dahi, paneer, peanuts, rajgira or kuttu with every vrat meal.",
+          "excerptPath": "fasting-season.json skim[1]",
+          "next": { "label": "Pujo to Diwali: enjoy every bite", "to": "/articles/festival-season" },
+          "safety": null,
+          "referral": "On insulin or diabetes pills, pregnant, with kidney disease or a history of fainting: plan any fast with your doctor first. If a fast has started to feel like weight control, call the ANAD helpline at 1-888-375-7767.",
+          "minutes": 1,
+          "variants": { "ramadan": "ramadan-nights", "lent": "lent-and-the-long-fast", "medicines": "fasting-with-medicines" }
+        },
+        {
+          "id": "d-strong",
+          "label": "I want to get stronger",
+          "aha": "Lifting needs a full dinner, not a smaller one.",
+          "article": "women-who-lift",
+          "excerpt": "Lifting needs a full dinner, not a smaller one.",
+          "excerptPath": "women-who-lift.json sections[2].steps[2].beats[1]",
+          "next": { "label": "Pick a mission to move today", "to": "/active" },
+          "safety": null,
+          "referral": "Periods irregular or stopped, dizziness, or a stress fracture? See a doctor, ideally sports medicine. Pregnant or postpartum, ask your OB before starting. If food or training feels compulsive, call ANAD's free helpline at 1-888-375-7767.",
+          "minutes": 1,
+          "variants": { "men": "/for/lifters or /for/dads", "older": "/for/elders and strong-at-65 ('Chair stands count.')", "teen": "teen-fuel", "endurance": "/for/endurance" }
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,14 @@ import WhyPopup from "./WhyPopup.jsx";
 import IntroWorld from "./IntroWorld.jsx";
 import "./intro-world.css";
 import "./og-home.css";
+import { lazy, Suspense } from "react";
+import { wantStart } from "../start/want.js";
+const StartFlow = lazy(() => import("../start/StartFlow.jsx"));
+
+// First visit (Amit, 2026-12-13): the guided flow in src/start/ replaces the 2026-12-10 intro (IntroWorld) and the
+// "Why are you coming" popup (WhyPopup), which asked the same question a second time. To go back to those two, set
+// FIRST_VISIT = "intro". Changelog: devdash/curated/changelog.md, 2026-12-13 "first-visit flow".
+const FIRST_VISIT = "start";
 
 // her three "why are you here" paths (the "playful" set she had switched on)
 const PATHS = [
@@ -97,6 +105,7 @@ export default function OgHome() {
     return () => { document.title = prev; };
   }, []);
   const ask = (text) => { setWhy(text); setTimeout(() => jump("finder"), 30); };
+  const [start, setStart] = useState(() => FIRST_VISIT === "start" && wantStart());
 
   return (
     <div className="rl-page ogc">
@@ -185,8 +194,9 @@ export default function OgHome() {
         <Newsletter />
       </main>
       <SiteFooter />
-      <WhyPopup onAsk={ask} />
-      <IntroWorld />
+      {FIRST_VISIT === "intro" && <WhyPopup onAsk={ask} />}
+      {FIRST_VISIT === "intro" && <IntroWorld />}
+      {start && <Suspense fallback={null}><StartFlow mode="overlay" onClose={() => setStart(false)} /></Suspense>}
     </div>
   );
 }

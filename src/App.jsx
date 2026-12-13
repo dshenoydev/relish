@@ -14,6 +14,7 @@ const Home = lazy(() => import('./home/Home'));
 // feat/og-cutesy: Diya's original page order in the cutesy look is the home page; the v2 landing stays at /v2-home
 const OgHome = lazy(() => import('./home/OgHome'));
 const DiyaPage = lazy(() => import('./home/DiyaPage'));
+const StartFlow = lazy(() => import('./start/StartFlow'));
 const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
 const LibraryPage = lazy(() => import('./articles/LibraryPage'));
 const ArticlePage = lazy(() => import('./articles/ArticlePage'));
@@ -60,6 +61,7 @@ export default function App() {
       <Route path="/longevity" element={<GoalApp config={longevityConfig} />} />
       <Route path="/welcome" element={<WelcomePage />} />
       <Route path="/diya" element={L(<DiyaPage />)} />
+      <Route path="/start" element={L(<StartFlow mode="page" />)} />
       <Route path="/nutrients" element={L(<NutrientsIndex />)} />
       <Route path="/nutrients/:id" element={L(<NutrientPage />)} />
       <Route path="/plate" element={L(<PlatePage />)} />

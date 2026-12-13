@@ -2,6 +2,22 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-13 (later): coaching prep, the session brief, Diya's food calendar
+- **Research, three agents, in `research/22-mentee-culture/raw/`.** The cultural layer per population: remarks,
+  stigmas and family dynamics such as relatives' weight comments. Also 26 coaching blocks and the three hard-client
+  puzzles. Read at abstract level.
+- **New "Coaching prep" section.** `tools/consult/make-session-brief.mjs` makes a 3-minute brief before each session.
+  It runs on synthetic clients only (the gate is in the script). Three sample briefs are linked from the section.
+  - To reverse: delete the script; nothing depends on it.
+- **`/kitchen` on the og preview: Diya's food calendar.**
+  - Weekly photo strips; each photo opens its recipe.
+  - The recipe scales by people and portion size. Protein, fibre, iron and calcium per serving come from the
+    USDA/IFCT nutrient table; there are no day totals and no targets.
+  - Diya's taste and fusion swaps.
+  - Nine labelled sample entries, using existing Relish art.
+  - Phase 2, needing her accounts and Amit's yes: one-tap photo upload and an admin page to edit entries.
+  - To reverse: remove the route and the menu link.
+
 ### 2026-12-13 (late): sign-ups first; dashboard access prepared
 - **New top section, "Client sign-ups: the priority".** It sets out the funnel, and the one change that opens
   bookings: Diya's own booking link in `community.json`.

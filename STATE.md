@@ -72,6 +72,8 @@
   Browser look at 390/1280 still owed (guard WARN).
 - **Dev dashboard on the Dashboard Kit (13 Dec late):** tokens vendored at `devdash/vendor/kit-tokens.css`; checklist
   `devdash/KIT-CHECKLIST.md` (re-run each wrap; re-shoot owed after last fixes). Collector source rule = kit rule.
+  OWED next wrap: move `kit/site` (dashboard + deck/present/pitch) onto the kit's tokens.css + slides.css, then
+  run the same checklist; re-shoot devdash at guard OK.
 - **Mail:** thread 1a2628a0e431f996: preview 1a26eb082ec87a0b (no bounce), kit 1a26eb6777e0d02f. Decisions pending
   Amit: forward to Diya, push once private, goal-page restyle, Blender at OK.
 - **Repo private:** still PUBLIC 2026-12-13; our gh has WRITE not ADMIN; owner of dshenoydev must click

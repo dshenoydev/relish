@@ -1,4 +1,4 @@
-// Builds src/nutrients/data/atlas-lite.json: for the simple Nutrient Atlas on /nutrients (AtlasLite.jsx), the three
+// Builds src/nutrients/atlas-lite.json (outside data/, which build-nutrients.mjs empties; runs in prebuild after it): for the simple Nutrient Atlas on /nutrients (AtlasLite.jsx), the three
 // foods listed first in each nutrient's own article (its `foods`, already sourced there). Re-run after editing articles:
 //   node scripts/nutrients/build-atlas-lite.mjs
 import fs from "node:fs";
@@ -10,7 +10,7 @@ for (const n of index.nutrients) {
   const f = path.join(dir, n.id + ".json");
   if (!fs.existsSync(f)) continue;
   const a = JSON.parse(fs.readFileSync(f, "utf8"));
-  out[n.id] = (a.foods || []).slice(0, 3).map((x) => x.food.replace(/\s*\(.*?\)\s*/g, " ").replace(/,.*$/, "").trim());
+  out[n.id] = (a.foods || []).slice(0, 3).map((x) => x.food.replace(/\s*\(.*?\)\s*/g, " ").replace(/;.*$/, "").trim());
 }
-fs.writeFileSync(path.join(dir, "atlas-lite.json"), JSON.stringify(out, null, 0) + "\n");
+fs.writeFileSync(path.resolve("src/nutrients/atlas-lite.json"), JSON.stringify(out, null, 0) + "\n");
 console.log("atlas-lite:", Object.keys(out).length, "nutrients");

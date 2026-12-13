@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import index from "./data/index.json";
-import TOP from "./data/atlas-lite.json";
+import TOP from "./atlas-lite.json";
 import { PREVIEW, isOut, today } from "./lib.js";
 
 const KEY = "relish.atlas-lite";

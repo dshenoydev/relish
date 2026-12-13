@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/articles/build-catalog.mjs && node scripts/nutrients/build-nutrients.mjs",
+    "prebuild": "node scripts/articles/build-catalog.mjs && node scripts/nutrients/build-nutrients.mjs && node scripts/nutrients/build-atlas-lite.mjs",
     "build": "vite build && node scripts/seo/prerender.mjs",
     "check:seo": "node scripts/seo/check-prerender.mjs",
     "check:all": "node scripts/check-all.mjs",

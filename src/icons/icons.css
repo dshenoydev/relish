@@ -1,0 +1,24 @@
+.ic { background: var(--rl-page-bg); color: var(--rl-ink); min-height: 100vh; }
+.ic-mark { display: inline-block; flex: none; }
+.ic-mark svg { width: 100%; height: 100%; display: block; }
+.ic-hero { display: flex; gap: 24px; align-items: center; padding: 32px 0 20px; }
+.ic-kicker { margin: 0 0 6px; font: var(--rl-kicker, 700 13px/1.2 system-ui); text-transform: uppercase; letter-spacing: .08em; color: var(--rl-accent); }
+.ic-h1 { margin: 0; font-family: var(--rl-serif); font-size: clamp(30px, 6vw, 48px); line-height: 1.05; }
+.ic-h2 { margin: 28px 0 10px; font-family: var(--rl-serif); font-size: 26px; }
+.ic-lede { margin: 8px 0 0; color: var(--rl-muted); font-size: 17px; line-height: 1.5; }
+.ic-note { color: var(--rl-muted); font-size: 14px; line-height: 1.5; }
+.ic-btn { min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--rl-accent); color: var(--rl-accent-ink); font: 700 16px/1 var(--rl-sans); cursor: pointer; margin-top: 10px; }
+.ic-btn.is-quiet { background: transparent; color: var(--rl-ink); border: 1px solid var(--rl-line); }
+.ic-install { padding: 4px 18px 12px; border-radius: var(--rl-radius, 16px); background: var(--rl-card); border: 1px solid var(--rl-line); }
+.ic-months { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ic-month { min-height: 40px; min-width: 52px; border-radius: 999px; border: 1px solid var(--rl-line); background: var(--rl-card); color: var(--rl-ink); font: 600 14px/1 var(--rl-sans); cursor: pointer; }
+.ic-month.is-on { background: var(--rl-accent); color: var(--rl-accent-ink); border-color: var(--rl-accent); }
+.ic-grid { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ic-cell { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; border: 1.5px solid transparent; background: var(--rl-card); color: var(--rl-ink); text-align: left; font: 500 13px/1.3 var(--rl-sans); cursor: pointer; }
+.ic-cell.is-on { border-color: var(--rl-accent); }
+.ic-cell.is-today span::after { content: " · today"; color: var(--rl-accent); font-weight: 700; }
+.ic-btn:focus-visible, .ic-month:focus-visible, .ic-cell:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .ic-hero { flex-direction: column; align-items: flex-start; }
+  .ic-grid { grid-template-columns: 1fr 1fr; }
+}

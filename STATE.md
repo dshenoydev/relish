@@ -7,7 +7,7 @@
 
 ## 2026-12-13 (late): sign-ups priority; dashboard Access prepared, not on
 - Access: Pages project `relish-devdash` (placeholder only). Publish ONLY via `bash devdash/deploy-protected.sh`
-  (refuses unless Access redirect). Waiting on Amit to switch Access on (email 1a270f0b06839a4d, awaiting-amit).
+  (refuses unless Access redirect). Access ON (verified 2026-12-13 ~20:20 UTC: 302 to cloudflareaccess, OTP login); dashboard deployed at https://relish-devdash.pages.dev. Unverified: both addresses in policy. Booking link: Amit asks Diya.
   Never print the two allowed addresses anywhere.
 - Sign-ups: blocker = Diya's booking link -> `community.json` diya.cta.href (devdash section "Client sign-ups").
 - food-worlds swarm delivers to `inbox/food-worlds/` (gitignored); build.mjs renders it. `devdash/site/` untracked now.

@@ -1,0 +1,618 @@
+{
+ "$comment": "What the prep pack may say. Every fact names a source id in `sources`; sources were read at source (PubMed abstract) by the research workers on 2026-12-13 and the ones marked `checked` were re-fetched by the orchestrator. Research behind it: research/20-first-customer/raw/. Edit here, never in the generator.",
+ "scope": "You are a health coach, not a dietitian. In Massachusetts the licensed dietitian/nutritionist title is protected (M.G.L. c.112 §§201-210). Avoid the words dietitian, nutritionist, licensed, medical nutrition therapy, diagnose, treat, cure, prescribe, guaranteed. Never advise changing a medicine. Self-harm thoughts: 988 (call or text); emergencies 911.",
+ "textSignals": {
+  "keto": "past crash diet",
+  "skipping": "skips meals",
+  "skip dinner": "skips meals",
+  "got it all back": "weight regained before",
+  "mother-in-law": "parents or in-laws",
+  "mil ": "parents or in-laws",
+  "wedding": "weddings and parties",
+  "knee": "joint pain or arthritis",
+  "binge": "an eating disorder, now or in the past",
+  "vomit": "an eating disorder, now or in the past",
+  "ozempic": "GLP-1 (Ozempic, Wegovy, Mounjaro, Zepbound)",
+  "mounjaro": "GLP-1 (Ozempic, Wegovy, Mounjaro, Zepbound)",
+  "wegovy": "GLP-1 (Ozempic, Wegovy, Mounjaro, Zepbound)"
+ },
+ "sources": {
+  "saheli": {
+   "t": "Kandula NR et al. Culturally adapted lifestyle intervention for South Asian adults (SAHELI RCT). JAMA Cardiol 2024. PMID 39259546",
+   "url": "https://doi.org/10.1001/jamacardio.2024.2526",
+   "read": "abstract (checked)"
+  },
+  "purcell": {
+   "t": "Purcell K et al. Effect of rate of weight loss on long-term weight management, RCT. Lancet Diabetes Endocrinol 2014. PMID 25459211",
+   "url": "https://doi.org/10.1016/S2213-8587(14)70200-1",
+   "read": "abstract (checked)"
+  },
+  "scoff": {
+   "t": "Solmi F et al. Validation of the SCOFF questionnaire in a multiethnic general population sample. Int J Eat Disord 2015. PMID 25504212",
+   "url": "https://doi.org/10.1002/eat.22373",
+   "read": "abstract (checked)"
+  },
+  "ripple": {
+   "t": "Gorin AA et al. Ripple effect of a weight management program on untreated spouses, RCT. Obesity 2018. PMID 29388385",
+   "url": "https://doi.org/10.1002/oby.22098",
+   "read": "abstract (checked)"
+  },
+  "regain": {
+   "t": "Hartmann-Boyce J et al. Programme characteristics and weight change after programme end, meta-analysis. BMJ 2021. PMID 34404631",
+   "url": "https://doi.org/10.1136/bmj.n1840",
+   "read": "abstract (checked)"
+  },
+  "unick": {
+   "t": "Unick JL et al. Early weight loss thresholds for identifying nonresponders. Obesity 2014. PMID 24771618",
+   "url": "https://doi.org/10.1002/oby.20777",
+   "read": "abstract (research worker)"
+  },
+  "roleind": {
+   "t": "Swift JK et al. Effects of role induction in psychotherapy, meta-analysis. Psychotherapy 2023. PMID 36913268",
+   "url": "https://doi.org/10.1037/pst0000475",
+   "read": "abstract (research worker)"
+  },
+  "bw": {
+   "t": "Byrne SM et al. Psychological predictors of weight regain in obesity. Behav Res Ther 2004. PMID 15381442",
+   "url": "https://doi.org/10.1016/j.brat.2003.09.004",
+   "read": "abstract (research worker)"
+  },
+  "stigma": {
+   "t": "Verhaak AMS et al. Weight stigma, internalized bias and clinical attrition. Int J Obes 2022. PMID 35173281",
+   "url": "https://doi.org/10.1038/s41366-022-01087-2",
+   "read": "abstract (research worker)"
+  },
+  "goals": {
+   "t": "Lent MR et al. Initial weight loss goals: have they changed and do they matter? Obes Sci Pract 2016. PMID 27840688",
+   "url": "https://doi.org/10.1002/osp4.45",
+   "read": "abstract (research worker)"
+  },
+  "sleep": {
+   "t": "Nedeltcheva AV et al. Insufficient sleep undermines dietary efforts to reduce adiposity. Ann Intern Med 2010. PMID 20921542",
+   "url": "https://doi.org/10.7326/0003-4819-153-7-201010050-00006",
+   "read": "abstract (research worker)"
+  },
+  "meno": {
+   "t": "Greendale GA et al. Changes in body composition and weight during the menopause transition (SWAN). JCI Insight 2019. PMID 30843880",
+   "url": "https://doi.org/10.1172/jci.insight.124865",
+   "read": "abstract (research worker)"
+  },
+  "glp1nutr": {
+   "t": "Mozaffarian D et al. Nutritional priorities to support GLP-1 therapy for obesity: joint advisory. Obesity 2025. PMID 40445127",
+   "url": "https://doi.org/10.1002/oby.24336",
+   "read": "abstract (research worker)"
+  },
+  "drugs": {
+   "t": "Domecq JP et al. Drugs commonly associated with weight change, meta-analysis. J Clin Endocrinol Metab 2015. PMID 25590213",
+   "url": "https://doi.org/10.1210/jc.2014-3421",
+   "read": "abstract (research worker)"
+  },
+  "midlifeed": {
+   "t": "Mangweth-Matzek B, Hoek HW. Eating disorders in men and women of middle and older age. Curr Opin Psychiatry 2017. PMID 28825955",
+   "url": "https://doi.org/10.1097/YCO.0000000000000356",
+   "read": "abstract (research worker)"
+  },
+  "caleya": {
+   "t": "Caleyachetty R et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England. Lancet Diabetes Endocrinol 2021;9:419-26. PMID 33989535",
+   "url": "https://doi.org/10.1016/S2213-8587(21)00088-7",
+   "read": "abstract (checked)"
+  },
+  "araneta": {
+   "t": "Araneta MR et al. Optimum BMI cut points to screen Asian Americans for type 2 diabetes. Diabetes Care 2015;38:814-20. PMID 25665815",
+   "url": "https://doi.org/10.2337/dc14-2071",
+   "read": "abstract (checked)"
+  },
+  "indiab": {
+   "t": "Anjana RM et al. Dietary profiles and metabolic risk factors in India, ICMR-INDIAB-21. Nat Med 2025;31:3813-24. PMID 41028544",
+   "url": "https://doi.org/10.1038/s41591-025-03949-4",
+   "read": "abstract (checked); full text read by research worker"
+  },
+  "kerala": {
+   "t": "Mathews E et al. Lifestyle modification for prediabetes remission in women with isolated impaired fasting glucose, Kerala RCT. Diabetes Res Clin Pract 2026;232:113106. PMID 41539443",
+   "url": "https://doi.org/10.1016/j.diabres.2026.113106",
+   "read": "abstract (checked)"
+  },
+  "dpp": {
+   "t": "Diabetes Prevention Program Research Group. Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin. N Engl J Med 2002;346:393-403. PMID 11832527",
+   "url": "https://doi.org/10.1056/NEJMoa012512",
+   "read": "abstract (checked)"
+  },
+  "kalra": {
+   "t": "Kalra S et al. Fasts, feasts and festivals in diabetes-1: glycemic management during Hindu fasts (review). Indian J Endocrinol Metab 2015. PMID 25729681",
+   "url": "https://doi.org/10.4103/2230-8210.149314",
+   "read": "abstract (checked); full text read by research worker"
+  },
+  "thyroid8": {
+   "t": "Unnikrishnan AG et al. Prevalence of hypothyroidism in adults: an epidemiological study in eight cities of India. Indian J Endocrinol Metab 2013;17:647-52. PMID 23961480",
+   "url": "https://doi.org/10.4103/2230-8210.113755",
+   "read": "abstract (checked)"
+  },
+  "menoage": {
+   "t": "Kriplani A, Banerjee K. An overview of age of onset of menopause in northern India. Maturitas 2005;52:199-204. PMID 16257611",
+   "url": "https://doi.org/10.1016/j.maturitas.2005.02.001",
+   "read": "abstract (checked)"
+  },
+  "b12met": {
+   "t": "Roy RP et al. Metformin and vitamin B12 deficiency in Indian type 2 diabetes. Indian J Endocrinol Metab 2016;20:631-7. PMID 27730072",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27730072/",
+   "read": "abstract (research worker)"
+  }
+ },
+ "rules": [
+  {
+   "label": "Every first session",
+   "always": true,
+   "say": [
+    "Here's how this works: we pick one or two small changes, you try them, and we look at what happened together. Some weeks will be bumpy; that's part of it.",
+    "In your own words, what would make the next three months worth it?",
+    "Missing a week is normal. Just send me one line and we'll pick up from there."
+   ],
+   "ask": [
+    "What have you tried before, and what happened after?",
+    "Which medicines do you take, including anything new this year?",
+    "Who eats what you cook, and who decides what's cooked?",
+    "Do you ever eat a very large amount and feel you can't stop? Do you ever try to make up for eating?",
+    "Which two or three things shall we check at week 8: one habit, one feeling, and weight only if you want?"
+   ],
+   "facts": [
+    {
+     "t": "Explaining at the start how the work goes (role induction) reduced dropout in psychotherapy (odds ratio 1.64).",
+     "src": [
+      "roleind"
+     ]
+    },
+    {
+     "t": "People who felt judged for their weight were more likely to drop out of a medical weight programme.",
+     "src": [
+      "stigma"
+     ]
+    },
+    {
+     "t": "Weight lost fast or slowly was regained at the same rate: 76% vs 76% by about 3 years (intention to treat).",
+     "src": [
+      "purcell"
+     ]
+    },
+    {
+     "t": "After a programme ends people regain slowly but stay ahead of where they started for at least five years; tapering contact gradually was linked to slower regain.",
+     "src": [
+      "regain"
+     ]
+    }
+   ],
+   "articles": [
+    "back on track",
+    "lapse",
+    "fell off the wagon"
+   ]
+  },
+  {
+   "label": "Weight goal",
+   "when": [
+    "yes, about 5-10 lb",
+    "yes, about 10-15 lb",
+    "yes, more than 15 lb",
+    "a little"
+   ],
+   "say": [
+    "There will be weeks the scale doesn't move. That's your body adjusting, not you failing.",
+    "One gulab jamun is one gulab jamun. The next bite is a new choice."
+   ],
+   "ask": [
+    "Would you like to weigh in at all? Privately at home is fine, or not at all."
+   ],
+   "facts": [
+    {
+     "t": "A big goal did not predict dropout or smaller losses in two trials, so there is no need to argue her number down; just never promise one.",
+     "src": [
+      "goals"
+     ]
+    },
+    {
+     "t": "Losing under about 3% by month 2 strongly predicted missing a 10% loss at a year; review the plan early rather than late.",
+     "src": [
+      "unick"
+     ]
+    },
+    {
+     "t": "Seeing days as all good or all bad was a predictor of weight regain.",
+     "src": [
+      "bw"
+     ]
+    },
+    {
+     "t": "In the US Diabetes Prevention Program, aiming for a 7% loss plus 150 minutes of activity a week cut new diabetes by 58%. For a 70 kg woman, 7% is about 11 lb: her 10-15 lb goal is the medically meaningful size.",
+     "src": [
+      "dpp"
+     ]
+    }
+   ],
+   "articles": [
+    "lose weight",
+    "weight loss",
+    "belly"
+   ]
+  },
+  {
+   "label": "Past crash diet / regain",
+   "when": [
+    "past crash diet",
+    "weight regained before",
+    "skips meals"
+   ],
+   "say": [
+    "The diet stopped working, you didn't. Let's build something you'd still be doing next Diwali."
+   ],
+   "ask": [
+    "When you skip a meal, what happens later that day?"
+   ],
+   "facts": [
+    {
+     "t": "Each kilogram lost was linked to slightly faster regain after a programme ends, so the plan for afterwards matters as much as the loss.",
+     "src": [
+      "regain"
+     ]
+    }
+   ],
+   "articles": [
+    "after the diet",
+    "yo yo",
+    "skipping meals"
+   ]
+  },
+  {
+   "label": "Family kitchen",
+   "when": [
+    "parents or in-laws",
+    "someone else cooks for me",
+    "I cook for others with different needs",
+    "partner",
+    "when others press food on me"
+   ],
+   "say": [
+    "Who eats what you cook? Let's make changes the whole pot can take.",
+    "We won't touch her cooking. We'll add a bowl, not take one away."
+   ],
+   "ask": [
+    "Is there one family dish you'd be happy to change a little, like more dal or measuring the oil into the tadka?"
+   ],
+   "facts": [
+    {
+     "t": "When one spouse joined a weight programme, the untreated spouse lost weight too (about 2 kg at 6 months), and couples' weight changes moved together.",
+     "src": [
+      "ripple"
+     ]
+    }
+   ],
+   "articles": [
+    "in-laws",
+    "mithai",
+    "someone else cooks",
+    "family"
+   ]
+  },
+  {
+   "label": "South Asian context",
+   "when": [
+    "gujarati",
+    "punjabi",
+    "south indian",
+    "bengali",
+    "marathi",
+    "pakistani",
+    "bangladeshi",
+    "sri lankan",
+    "nepali"
+   ],
+   "say": [
+    "Show me what you actually ate yesterday. We'll start from your kitchen.",
+    "We're not taking rice or roti away. We're making room on the plate: a bigger dal, paneer or curd portion, a little less grain."
+   ],
+   "ask": [
+    "Which meals would you never give up? Let's keep those."
+   ],
+   "facts": [
+    {
+     "t": "A culturally adapted 16-week group programme for US South Asians (SAHELI, 549 adults, four languages) improved diet and activity but did not change weight versus leaflets (-0.07 kg at 12 months). Culture fit is necessary, not enough: add regular contact, simple tracking and a slip plan.",
+     "src": [
+      "saheli"
+     ]
+    },
+    {
+     "t": "In 1.47 million people in England, a South Asian BMI of 23.9 carried the same diabetes risk as a white BMI of 30. Use her waist (80 cm / 31.5 in is the Asian line for women) as well as the scale.",
+     "src": [
+      "caleya"
+     ]
+    },
+    {
+     "t": "In India's national diet survey (18,090 adults), swapping white rice for the same amount of whole-wheat or millet flour was not linked to lower diabetes risk; moving part of the plate from grain to dal, dairy, egg or fish was.",
+     "src": [
+      "indiab"
+     ]
+    }
+   ],
+   "articles": [
+    "dal",
+    "roti",
+    "thali",
+    "gujarati"
+   ]
+  },
+  {
+   "label": "Menopause",
+   "when": [
+    "menopause symptoms",
+    "50-59",
+    "40-49"
+   ],
+   "say": [
+    "Your body is changing the rules a little in these years. We'll work with it: protein at each meal, some strength work, and sleep."
+   ],
+   "ask": [
+    "How is your sleep? Hot flashes at night?"
+   ],
+   "facts": [
+    {
+     "t": "In the SWAN cohort, fat mass rose and lean mass fell across the menopause transition, so muscle-keeping (protein and strength work) matters.",
+     "src": [
+      "meno"
+     ]
+    },
+    {
+     "t": "Short sleep during a diet shifted the loss from fat towards lean mass and increased hunger.",
+     "src": [
+      "sleep"
+     ]
+    },
+    {
+     "t": "In a northern Indian clinic sample (201 women), the median age at natural menopause was 48, about 3 years earlier than in the West: plan for it in the 40s.",
+     "src": [
+      "menoage"
+     ]
+    }
+   ],
+   "refer": [
+    "Menopause symptoms wrecking her sleep: suggest she talks to her doctor."
+   ],
+   "articles": [
+    "menopause",
+    "strong at 65",
+    "deep sleep"
+   ]
+  },
+  {
+   "label": "Blood sugar",
+   "when": [
+    "prediabetes",
+    "type 2 diabetes",
+    "metformin",
+    "insulin",
+    "other diabetes tablets"
+   ],
+   "say": [
+    "We're not cutting rice out. We're changing what sits next to it."
+   ],
+   "ask": [
+    "When was your last HbA1c (three-month sugar) test, and what did your doctor say?",
+    "When did you last have an HbA1c (3-month sugar) test, and what was the number?"
+   ],
+   "refer": [
+    "On insulin or diabetes tablets and about to eat less: she must tell her doctor first (risk of low sugar).",
+    "A diet for diagnosed diabetes is a registered dietitian's job; refer for that part.",
+    "On metformin with tingling or numbness in feet or hands: ask her doctor for a B12 check."
+   ],
+   "facts": [
+    {
+     "t": "Insulin and some diabetes tablets are among the drugs commonly linked to weight gain.",
+     "src": [
+      "drugs"
+     ]
+    },
+    {
+     "t": "A 12-month programme for Indian women with high fasting sugar (Kerala, 1,092 women) returned 45.9% to normal versus 6.3% with a booklet, with 3.7 kg weight loss. One open-label trial: promising, needs replication.",
+     "src": [
+      "kerala"
+     ]
+    },
+    {
+     "t": "Screening Asian Americans only at BMI 25 misses about a third of those who already have diabetes; BMI 23 catches about 85%.",
+     "src": [
+      "araneta"
+     ]
+    }
+   ],
+   "articles": [
+    "prediabetes",
+    "diabetes",
+    "metformin",
+    "rice"
+   ]
+  },
+  {
+   "label": "Thyroid / PCOS",
+   "when": [
+    "thyroid",
+    "PCOS",
+    "thyroid tablets"
+   ],
+   "refer": [
+    "Tiredness, weight gain and feeling cold, or new facial hair or irregular periods: doctor check first."
+   ],
+   "say": [
+    "Thyroid tablets work best taken the same way every day; ask your doctor about timing with food or tea."
+   ],
+   "facts": [
+    {
+     "t": "In an eight-city Indian study (5,360 adults), 15.9% of women had an underactive thyroid, and 3.5% of all adults had it without knowing. Exhausted and nothing moves despite real change: ask her doctor for a thyroid test.",
+     "src": [
+      "thyroid8"
+     ]
+    }
+   ],
+   "articles": [
+    "thyroid",
+    "pcos"
+   ]
+  },
+  {
+   "label": "Medicines that shift weight",
+   "when": [
+    "steroids",
+    "GLP-1 (Ozempic, Wegovy, Mounjaro, Zepbound)"
+   ],
+   "refer": [
+    "On a GLP-1 and vomiting or barely eating: doctor this week. Never advise on dose.",
+    "Weight changed after a new medicine: ask her doctor."
+   ],
+   "say": [
+    "On the injection, protein and some strength work help you keep muscle while you lose."
+   ],
+   "facts": [
+    {
+     "t": "Steroids and several other common drugs are linked to weight gain.",
+     "src": [
+      "drugs"
+     ]
+    },
+    {
+     "t": "A joint advisory on GLP-1 therapy prioritises protein, nutrient-dense meals and resistance exercise to protect muscle.",
+     "src": [
+      "glp1nutr"
+     ]
+    }
+   ],
+   "articles": [
+    "glp1",
+    "new pill",
+    "appetite"
+   ]
+  },
+  {
+   "label": "Guilt / control around food",
+   "when": [
+    "I feel guilty after eating",
+    "I feel out of control sometimes",
+    "I eat when I'm not hungry",
+    "I skip meals and then overeat",
+    "an eating disorder, now or in the past",
+    "when stressed or sad"
+   ],
+   "say": [
+    "Let's not grade the day. What went well, even a little?",
+    "Your body isn't the problem we're solving. We're making your days easier."
+   ],
+   "ask": [
+    "When you feel out of control with food, what's usually happening just before?"
+   ],
+   "refer": [
+    "Binges with loss of control, vomiting, laxatives, diet pills, or fasting to undo food, or a past eating disorder: pause weight-loss coaching and suggest an eating-disorder assessment."
+   ],
+   "facts": [
+    {
+     "t": "The common SCOFF eating-disorder screener caught only about 54% of cases in a London community sample, so a 'no' on it is not reassurance; ask directly.",
+     "src": [
+      "scoff"
+     ]
+    },
+    {
+     "t": "Eating disorders do occur in midlife and older women, often as binge eating.",
+     "src": [
+      "midlifeed"
+     ]
+    }
+   ],
+   "articles": [
+    "guilt",
+    "binge",
+    "after the bad day",
+    "stop dieting"
+   ]
+  },
+  {
+   "label": "Festivals and fasting",
+   "when": [
+    "navratri",
+    "ekadashi",
+    "karva chauth",
+    "weekly vrat",
+    "ramadan",
+    "jain fasts",
+    "festivals",
+    "weddings and parties"
+   ],
+   "say": [
+    "Let's plan the festival into the week, not around it."
+   ],
+   "ask": [
+    "Which fasts and festivals are coming in the next three months?"
+   ],
+   "refer": [
+    "Fasting while on insulin or diabetes tablets: doctor first."
+   ],
+   "facts": [
+    {
+     "t": "An Indian endocrinology review on Hindu fasts: people on diabetes tablets or insulin should plan the fast day with their doctor (dose changes), because low sugar and dehydration are the main risks.",
+     "src": [
+      "kalra"
+     ]
+    }
+   ],
+   "articles": [
+    "navratri",
+    "ekadashi",
+    "diwali",
+    "fasting",
+    "wedding"
+   ]
+  },
+  {
+   "label": "Tea-time and evenings",
+   "when": [
+    "tea time snacks",
+    "evenings",
+    "when tired"
+   ],
+   "say": [
+    "Chai stays. Let's look at what comes with it."
+   ],
+   "ask": [
+    "What's on the plate with your evening chai, most days?"
+   ],
+   "facts": [
+    {
+     "t": "Short sleep increased snacking in a controlled study.",
+     "src": [
+      "sleep"
+     ]
+    }
+   ],
+   "articles": [
+    "chai",
+    "evening",
+    "farsan",
+    "snack"
+   ]
+  },
+  {
+   "label": "Joints and movement",
+   "when": [
+    "joint pain or arthritis",
+    "mostly sitting",
+    "some walking"
+   ],
+   "say": [
+    "Moving in ways that are kind to your knees counts. Sitting exercises count."
+   ],
+   "ask": [
+    "What movement do you enjoy, or used to?"
+   ],
+   "facts": [],
+   "articles": [
+    "walking",
+    "knee",
+    "strength",
+    "chair"
+   ]
+  }
+ ]
+}

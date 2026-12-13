@@ -1,0 +1,103 @@
+{
+ "lede": "One page to see whether Relish is ready for its first paying clients (Indian women, mostly 40-60, wanting to lose 10-15 lb and feel better about food), what would break, and who it would fail. It rebuilds from the code itself and a red-team attacks it once a day.",
+ "verdict": "Not ready for paying clients yet, but close. The library is ready to show people: 302 articles with sources, 8 of 9 automated checks passing (the ninth was stale data, now fixed), and the finder handles Hinglish questions. Today's audit found that the first customer's own words ('lose 15 pounds') went to a teen article. That is now fixed on the preview branch, along with two safety gaps. Four things still block a first client: (1) there is no consultation form, and a booking link plus a privacy and consent notice have to come before any client data is collected; (2) fictional experts and unverified badges still appear on three old routes; (3) the 'lost 20 to 50 lbs' line in the Diya block is an outcome claim; (4) relish.org.uk does not resolve. Each is a small job, and none needs new research.",
+ "readiness": [
+  {
+   "item": "Library content: 302 articles, every one with sources, banned-word check clean",
+   "status": "ok",
+   "note": "check-articles: 0 errors (two fixed today in og commit 2f743d9), 46 warnings, all about the word 'supplement' in a no-supplements context."
+  },
+  {
+   "item": "Finder: the first customer's own words reach the right article",
+   "status": "ok",
+   "note": "FIXED today on og (uncommitted, local): 'lose 15 pounds' went to the teen article and 'lose 12 pounds' to the grief article; 'I want to be normal around food again' matched nothing. New lexicon topics lose-pounds and normal-around-food; the bare words 'loss' and '15' were dropped from the grief and teen topics. All now land on lose-fat-keep-your-mind or after-the-diet. Golden tests: see the checks table."
+  },
+  {
+   "item": "Home tile 'Just Lean Out' opened /lean, which asks for calorie tracking and weekly weigh-ins",
+   "status": "warn",
+   "note": "FIXED on og: the tile and the 'why are you here' popup now open the no-counting article lose-fat-keep-your-mind. /lean itself still contains the calorie calculator (src/config/lean.js) and must be rewritten or retired before launch."
+  },
+  {
+   "item": "Medical safety card for low blood sugar and GLP-1 'can't eat'",
+   "status": "ok",
+   "note": "FIXED on og: 'my sugar goes low at night' and 'on ozempic and feel sick' now raise the medical card first."
+  },
+  {
+   "item": "Automated checks (shop, planner, finder, music, arcade, worlds, story copy, Future You, From Scratch, active, builder)",
+   "status": "ok",
+   "note": "All pass. The arcade check failed only because its generated data was stale (line endings); regenerated today."
+  },
+  {
+   "item": "Glossary and source links (network check)",
+   "status": "warn",
+   "note": "Failed on the first run (it took 817 s and many sites block bots). It is running again; the result will appear here. A failing link check is usually a wall, not a dead link."
+  },
+  {
+   "item": "A way for a client to book a consultation",
+   "status": "bad",
+   "note": "No form exists. The Diya block's button points to the homepage email sign-up (community.json diya.cta.href). A draft intake schema is in tools/consult/intake-schema.json; a sample prep pack for a fake client is built."
+  },
+  {
+   "item": "Privacy and consent notice for health information",
+   "status": "bad",
+   "note": "/privacy exists but does not cover collecting health details for coaching. It must say what is collected, where it is kept, who sees it, and how to delete it, before the first real intake. GATE: needs Amit's decision on where client data lives."
+  },
+  {
+   "item": "Coaching scope statement and disclaimer (not medical advice; when we refer)",
+   "status": "warn",
+   "note": "A draft for Massachusetts is in research/20-first-customer/raw/scope-of-practice-and-referral.md and is marked 'needs legal review'. Coaching copy must never say licensed, dietitian or MNT."
+  },
+  {
+   "item": "Fictional experts on old routes (/article, /creator, /home)",
+   "status": "bad",
+   "note": "Marcus Okonkwo, Anjali Mehra, Lin Wei and Mira Solanki are still in src/article.jsx, src/creator.jsx and home-part2.jsx. The goal pages already hide them (og commit 339ca6b). Fix: remove the routes or the names before launch."
+  },
+  {
+   "item": "Unverified badges 'Updated this week' and 'Cited throughout' on /lean, /strength, /longevity",
+   "status": "warn",
+   "note": "src/goal.jsx:55-57. Replace with the real last-updated date from git, or remove."
+  },
+  {
+   "item": "Outcome claim 'Her family members each lost 20 to 50 lbs'",
+   "status": "warn",
+   "note": "src/content/community.json. True if Diya confirms it, but it reads as a typical result (US FTC endorsement guides, 16 CFR 255.2). Default: soften it to 'she helped her own family eat better and get fitter', and keep the numbers off client-facing pages."
+  },
+  {
+   "item": "Production domain relish.org.uk",
+   "status": "bad",
+   "note": "Did not resolve as of 2026-12-03. The previews work."
+  },
+  {
+   "item": "Logo file",
+   "status": "warn",
+   "note": "relish-logo-tight.png is truncated on every branch; Diya's original file is needed. The redrawn SVG mark on og works meanwhile."
+  },
+  {
+   "item": "Articles for the first customer: midlife, cooking for others",
+   "status": "warn",
+   "note": "Planned but not written: perimenopause-plainly, someone-else-cooks, fifties-tune-up, on-hrt-plate, eat-for-your-decade, food-tastes-flat, cooking-for-two-again. These matter most for women aged 45-60."
+  },
+  {
+   "item": "Safety cards for crisis, eating disorders, medical and food money",
+   "status": "ok",
+   "note": "In the red-team, the anorexia and binge queries raised the eating-disorder card first. Gap: GLP-1 'can't eat / vomiting' raises nothing (finding 2.1)."
+  },
+  {
+   "item": "Code pushed and backed up",
+   "status": "warn",
+   "note": "v2/clean and feat/og-cutesy are local only. The push is held for Amit's yes because the GitHub repo is public."
+  }
+ ],
+ "extraChecks": [
+  {
+   "name": "active (missions + agent API)",
+   "pass": true,
+   "note": "check-all --fast, 2026-12-13"
+  },
+  {
+   "name": "builder (plate builder, 5 suites)",
+   "pass": true,
+   "note": "check-all --fast, 2026-12-13"
+  }
+ ]
+}

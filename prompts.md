@@ -370,3 +370,35 @@ Done: v2 batch committed locally on `v2/clean` in 7 pieces (music, BRAIN.md, own
 - Make the before/after about the RELATIONSHIP with food (rushed vs savoured, guilt vs enjoyment, a moment at the table), not bodies or weight: no body-comparison imagery, no weight-loss claims.
 - Craft: skippable, shown once per visitor, a few seconds, honours reduced-motion, does not block the page or hurt load time on a phone; pop-ups few and dismissible. No new paid assets or accounts without his yes.
 - Send him the preview link with the decision block.
+
+## 2026-12-13 - Amit, to the master session - DEV DASHBOARD, FULL AUDIT, FIRST CUSTOMER, DIYA'S BRIEFING KIT
+**His words, verbatim:**
+"It's also, I'd like a full report and audit of Relish. I think Relish has its own dashboard, but it doesn't have a dev dashboard. I think we can make a dev dashboard for Relish, doing a full audit of it and then getting the first customer to get onboarded.
+
+The typical first customers would probably be Indian aunties who are trying to lose maybe 10 to 15 lbs. and want help having a better relationship with their food. That's just because of the network that Dia already has, but then likely we'll branch out to other women and then eventually all people.
+
+To get those people coached, research about trying to improve nutrition in Indian women might also be really interesting, and also just failure modes for coaching in general, just to have top of mind to share with Dia in a digestible way.
+
+Again, the single one slider with the scroll, the 3D animations, fancy animations, fly-ins, and all that stuff, I think would. Blender icons are really useful, with the goal being using optimal slide design to help educate Dia on all the concepts she needs to understand before meeting with the clients: intelligence, coaching intelligence, and nutrition intelligence.
+
+Just having that dev dashboard, because then you can audit the entire site to see, based off the articles, based off of the tools, the mini games, everything:
+- Is it ready for deployment?
+- What are the failure modes right now for people?
+- What types of people would be failing most often?
+- Which types of people would be thriving here?
+- Are there meta concepts or things that we haven't even considered, like different types of foods or just different problems people have with food that we haven't yet accounted for?
+
+I think this step dashboard audit can then try to anticipate every possible persona exhaustively and every possible exhaustive use case, and see how well we meet all of them with Relish.
+
+We can also do a competitor analysis as well while you're at it for other tools that actually try to do this, and then name all the gaps we fill, gaps that aren't filled by anyone. Then go meta, double meta, triple meta here and think about other things that people haven't even thought about at all that we could try to address with Relish. And that dashboard should regularly update to try to attack Relish to improve it with new ideas, maybe at least once a day, and should stay up to date based off of the latest version of Relish that we publish. I think it'd be also interesting to build up infrastructure for an automated intelligence report for Dia. If somebody fills out the form to set up a consultation and they set up some initial information, the report will automatically send Dia all this information, including a dashboard or a well-prepared thing (so that Dia knows not only exact quotes to say, but source statistics, nutrition guides, or swipe files for things to recommend to this person, etc.)."
+
+**Master's reading (mine, NOT his words) - defaults; act on them:**
+1. DEV DASHBOARD (private, behind a gate, noindex; Diya is a private person - nothing about her goes anywhere public or into a web search): a full audit of every page, article, tool and mini game on the latest build (og preview + v2 + main): deployment readiness checklist (build, checks:all, links, accessibility, phone width, privacy/consent, medical-claims and disclosure, sources on every claim, the known issues in STATE.md), with a status per item.
+2. PERSONAS AND USE CASES, exhaustive: start with the first customer (Indian women, roughly 40-65, wanting to lose 10-15 lb and a better relationship with food - vegetarian/non-veg, Gujarati/Punjabi/South Indian diets, festivals and fasting, joint-family cooking, diabetes/PCOS/thyroid/menopause, tea and snacks, portion culture, being fed by others), then other women, then everyone. For each: will they fail or thrive on Relish today, where, why; coverage matrix persona x feature. Meta gaps: foods, food problems and situations not yet covered (emotional eating, shift work, GLP-1 users, eating disorders red flags, budget, religious fasting, travel, caregivers...).
+3. RESEARCH REPORTS (digestible for Diya): (a) improving nutrition in South Asian / Indian women (diet patterns, metabolic risk at lower BMI, culturally adapted interventions and what worked - primary studies); (b) failure modes of coaching (health/nutrition coaching, behaviour change: dropout, shame, all-or-nothing, mismatch, scope-of-practice limits - when to refer to a doctor or registered dietitian). Research swarm, forced-novelty passes, citations read at source.
+4. COMPETITOR ANALYSIS: apps and services (Noom, WW, MyFitnessPal, Healthify(Me), Fitterfly, Lose It, Zoe, culturally specific coaches...), gaps we fill, gaps nobody fills; then meta / double meta / triple meta ideas.
+5. DIYA'S BRIEFING ONE-SLIDER: single scrolling page, fly-ins, 3D (Blender icons at guard OK), teaching the concepts she needs before clients: "intelligence" about the client, coaching intelligence, nutrition intelligence (presentation-maker.md s9 principles).
+6. DAILY RED-TEAM: a scheduled daily run that attacks the latest published Relish build with new ideas and updates the dev dashboard. Default: build the runner, register it via the master (append to C:\Temp\claude-mailbox\harness-proposals.md or ask in replies.md), claim it in registry-claims.md.
+7. CONSULTATION INTELLIGENCE REPORT (infrastructure): when someone fills the consultation form, generate a prep pack - who they are, goals, what to say (exact quotes), sourced statistics, nutrition guides, swipe-file recommendations - as a private page. GATES (Amit's explicit yes, each): (a) any automatic email to Diya or anyone but Amit; (b) storing real clients' health information - needs a privacy/consent notice on the form and a decision on where data lives (Diya's Firebase is still pending). Until then: build it end to end on a FAKE test client and send the sample pack to Amit only.
+8. Email Amit (ashenoy000@gmail.com: family project) with reading time, dev-dashboard link, both chat links, and a decision block covering the gates. Do not forward anything to Diya without his yes.
+Load: guard WARN (disk-only): max 3 agents at once; Blender only at OK.

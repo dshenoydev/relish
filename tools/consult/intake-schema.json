@@ -1,0 +1,23 @@
+{
+  "$comment": "Fields a consultation request form would collect. DRAFT: the form is not built or live. Storing real answers needs (1) a privacy and consent notice on the form and (2) a decision on where data lives; both are Amit's and Diya's call. Every field except name and contact is optional.",
+  "fields": [
+    { "id": "first_name", "label": "What should Diya call you?", "type": "text", "required": true },
+    { "id": "contact", "label": "Best way to reach you (email or WhatsApp)", "type": "text", "required": true },
+    { "id": "age_band", "label": "Age", "type": "choice", "options": ["under 30", "30-39", "40-49", "50-59", "60-69", "70+"] },
+    { "id": "language", "label": "Language you are most comfortable in", "type": "choice", "options": ["English", "Hindi", "Gujarati", "Punjabi", "Tamil", "Telugu", "Kannada", "Malayalam", "Bengali", "Marathi", "Urdu", "other"] },
+    { "id": "region_food", "label": "The food you grew up on", "type": "multi", "options": ["Gujarati", "Punjabi", "South Indian", "Bengali", "Marathi", "Rajasthani", "Kashmiri", "Goan", "Hyderabadi", "Pakistani", "Bangladeshi", "Sri Lankan", "Nepali", "other"] },
+    { "id": "diet", "label": "How you eat", "type": "choice", "options": ["vegetarian", "eggetarian", "non-vegetarian", "Jain", "vegan", "other"] },
+    { "id": "household", "label": "Who you cook and eat with", "type": "multi", "options": ["alone", "partner", "children at home", "parents or in-laws", "someone else cooks for me", "I cook for others with different needs"] },
+    { "id": "goals_words", "label": "In your own words: what would you like to be different?", "type": "longtext" },
+    { "id": "weight_goal", "label": "Is weight part of your goal? (optional)", "type": "choice", "options": ["no", "a little", "yes, about 5-10 lb", "yes, about 10-15 lb", "yes, more than 15 lb", "prefer not to say"] },
+    { "id": "conditions", "label": "Has a doctor told you about any of these? (optional)", "type": "multi", "options": ["prediabetes", "type 2 diabetes", "high blood pressure", "high cholesterol", "thyroid", "PCOS", "fatty liver", "anaemia or low iron", "low vitamin D or B12", "joint pain or arthritis", "menopause symptoms", "heart condition", "kidney condition", "an eating disorder, now or in the past"] },
+    { "id": "medicines", "label": "Medicines that affect eating (optional)", "type": "multi", "options": ["metformin", "insulin", "other diabetes tablets", "GLP-1 (Ozempic, Wegovy, Mounjaro, Zepbound)", "thyroid tablets", "steroids", "blood thinners", "none", "prefer not to say"] },
+    { "id": "fasting", "label": "Do you fast for religious reasons?", "type": "multi", "options": ["no", "Navratri", "Ekadashi", "Karva Chauth", "weekly vrat", "Ramadan", "Jain fasts", "other"] },
+    { "id": "past_attempts", "label": "What have you tried before? What happened?", "type": "longtext" },
+    { "id": "hard_moments", "label": "When is food hardest for you?", "type": "multi", "options": ["evenings", "tea time snacks", "weddings and parties", "festivals", "when stressed or sad", "when tired", "eating out", "when others press food on me", "weekends", "travel"] },
+    { "id": "relationship", "label": "Which is closest to how food feels right now?", "type": "choice", "options": ["mostly fine", "I think about it a lot", "I feel guilty after eating", "I feel out of control sometimes", "I eat when I'm not hungry", "I skip meals and then overeat"] },
+    { "id": "movement", "label": "How you move now", "type": "choice", "options": ["mostly sitting", "some walking", "walk most days", "exercise 2-3 times a week", "exercise most days"] },
+    { "id": "anything_else", "label": "Anything else Diya should know?", "type": "longtext" },
+    { "id": "consent", "label": "I agree that Diya may keep these answers to prepare for our call, and delete them if I ask.", "type": "checkbox", "required": true }
+  ]
+}

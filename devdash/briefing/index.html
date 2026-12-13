@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Before you meet her</title>
+<meta name="claude:search" content="A scrolling one-page briefing for a nutrition coach before her first clients: three parts on client intelligence, coaching intelligence and nutrition intelligence, with a spinning 3D plate, a risk-line chart, guess-first reveals, flip cards of coaching pitfalls and a first-session checklist. Warm turmeric and plum colours; like an illustrated field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1c1022);--ink:light-dark(#2b1830,#fbeee0);--mute:light-dark(#6d5560,#cdb8c4);--tur:#f2b705;--plum:light-dark(#3b1f4a,#e9c8f5);--chil:#e23d28;--leaf:#3f8f4a;--card:light-dark(#ffffff,#2a1a31);--line:light-dark(#efdcc0,#4a3352)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,7vw,64px)} h2{font-size:clamp(30px,5vw,46px)} h3{font-size:22px;line-height:1.2}
+section{padding:72px 18px;max-width:1100px;margin:0 auto}
+.band{max-width:none;padding-inline:0} .band>.in{max-width:1100px;margin:0 auto;padding:72px 18px}
+.mute{color:var(--mute)} a{color:inherit} sup a{color:var(--chil);text-decoration:none;font-weight:700}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:4px;overflow-x:auto;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;color:var(--mute)} nav a:hover{background:var(--line);color:var(--ink)}
+/* hero */
+.hero{min-height:88vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:auto}}
+.lede{font-size:20px;max-width:34em}
+.stage{perspective:900px;display:grid;place-items:center;min-height:340px}
+.thali{width:min(78vw,360px);aspect-ratio:1;border-radius:50%;position:relative;transform-style:preserve-3d;animation:spin 18s linear infinite;
+ background:radial-gradient(circle at 50% 50%,#d9d4cc 0 58%,#b9b2a6 59% 62%,#e8e3da 63% 100%);box-shadow:0 30px 60px -20px #0006}
+@keyframes spin{from{transform:rotateX(58deg) rotateZ(0)}to{transform:rotateX(58deg) rotateZ(360deg)}}
+.katori{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;transform:translateZ(26px);box-shadow:inset 0 -8px 0 #0002,0 10px 14px -6px #0005;display:grid;place-items:center;font:700 12px "Nunito Sans";color:#fff;text-shadow:0 1px 2px #0008}
+.k1{left:12%;top:14%;background:#e0a21b}.k2{right:12%;top:14%;background:#7a9a3a}.k3{left:35%;bottom:8%;background:#f4efe3;color:#6d5560;text-shadow:none}
+.roti{position:absolute;right:16%;bottom:22%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e7c48b,#c99a55);transform:translateZ(14px)}
+.rice{position:absolute;left:16%;bottom:28%;width:24%;aspect-ratio:1.3;border-radius:50%;background:#fbf8f1;transform:translateZ(18px);box-shadow:0 6px 10px -4px #0004}
+@media (prefers-reduced-motion:reduce){.thali{animation:none;transform:rotateX(58deg)}}
+/* three intelligences */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} @media(max-width:760px){.tri{grid-template-columns:1fr}}
+.cube{perspective:700px}.cube a{display:block;text-decoration:none;padding:22px;border-radius:22px;background:var(--card);border:2px solid var(--line);transform:rotateY(-8deg) rotateX(4deg);transition:transform .4s}
+.cube a:hover,.cube a:focus{transform:none}
+.ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px;transform:rotate(-6deg);box-shadow:6px 6px 0 #0002}
+.c1 .ico{background:var(--tur)}.c2 .ico{background:var(--chil)}.c3 .ico{background:var(--leaf)}
+/* fly-in */
+.fly{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .7s,transform .7s} .fly.in{opacity:1;transform:none}
+.fly.l{transform:translateX(-60px)} .fly.r{transform:translateX(60px)} .fly.l.in,.fly.r.in{transform:none}
+@media (prefers-reduced-motion:reduce){.fly{opacity:1;transform:none;transition:none}}
+.tur{background:var(--tur);color:#2b1830} .tur .mute{color:#5a3f2f} .plum{background:#3b1f4a;color:#fbeee0} .plum .mute{color:#d9c3e2} .plum sup a{color:#ffb4a8}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px}
+.big{font:800 52px/1 Fraunces,serif;color:var(--chil)}
+/* risk-line chart */
+.bars{display:grid;gap:8px} .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:15px}
+.bar i{display:block;height:18px;border-radius:9px;background:var(--line)} .bar.sa i{background:var(--chil)}
+.bar b{text-align:end}
+input[type=range]{width:100%;accent-color:var(--chil);height:44px}
+.out{font-weight:700;min-height:3.2em}
+/* guess */
+details{background:var(--card);color:var(--ink);border:2px dashed var(--chil);border-radius:18px;padding:14px 18px;margin:16px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--chil);outline-offset:2px}
+button.pick{background:var(--chil);border-color:var(--chil);color:#fff}
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.flip{perspective:900px;min-height:210px;border:0;padding:0;background:none;text-align:start;border-radius:18px;font-weight:400}
+.flip .in2{position:relative;width:100%;height:100%;min-height:210px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in2{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.front{background:var(--card);border:2px solid var(--line);color:var(--ink)} .back{background:var(--chil);color:#fff;transform:rotateY(180deg)}
+.n{font:800 30px Fraunces,serif;color:var(--chil)} .hint{margin-top:auto;font-size:13px;color:var(--mute)} .back .hint{color:#ffe3dc}
+@media (prefers-reduced-motion:reduce){.flip .in2{transition:none}}
+/* plate shift */
+.plate{width:min(80vw,300px);aspect-ratio:1;border-radius:50%;margin:10px auto;border:10px solid #d9d4cc;transition:background .3s}
+.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:14px} .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+/* lists */
+.flags li{margin:8px 0} .check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--leaf);margin-top:2px}
+ol.src{font-size:14px} ol.src li{margin:6px 0;overflow-wrap:anywhere}
+footer{padding:40px 18px;text-align:center;font-size:14px}
+</style></head>
+<body>
+<nav class="scroll" aria-label="Sections"><a href="#top">Start</a><a href="#client">Client</a><a href="#coaching">Coaching</a><a href="#nutrition">Nutrition</a><a href="#refer">Refer</a><a href="#first">First session</a><a href="#sources">Sources</a></nav>
+
+<section id="top" class="hero">
+ <div class="fly l">
+  <p class="mute">For Diya · a 10-minute read before your first clients · updated 13 Dec 2026</p>
+  <h1>Before you meet her</h1>
+  <p class="lede">Your first clients are Indian women, mostly 40 to 60, who want to lose 10-15 lb and feel better about food. Three kinds of knowing will carry you: <b>who she is</b>, <b>how coaching goes wrong</b>, and <b>what on her plate actually matters</b>.</p>
+  <p class="mute">Every number links to the study it came from. Nothing here is medical advice; the red flags section says when to send her to a doctor.</p>
+ </div>
+ <div class="stage fly r" aria-hidden="true"><div class="thali"><div class="katori k1">dal</div><div class="katori k2">sabzi</div><div class="katori k3">dahi</div><div class="roti"></div><div class="rice"></div></div></div>
+</section>
+
+<section>
+ <div class="tri">
+  <div class="cube c1 fly"><a href="#client"><div class="ico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2b1830" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><h3>Client intelligence</h3><p class="mute">Her body plays by slightly different rules than the charts.</p></a></div>
+  <div class="cube c2 fly"><a href="#coaching"><div class="ico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 5h16v10H9l-5 4z"/></svg></div><h3>Coaching intelligence</h3><p class="mute">Ten ways coaching fails, and what to say instead.</p></a></div>
+  <div class="cube c3 fly"><a href="#nutrition"><div class="ico" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg></div><h3>Nutrition intelligence</h3><p class="mute">Portion and protein beat which grain.</p></a></div>
+ </div>
+</section>
+
+<div class="band tur" id="client"><div class="in">
+ <h2 class="fly">Her "normal" may not be normal for her body</h2>
+ <div class="grid2">
+  <div class="fly l">
+   <p>In 1.47 million people in England, the diabetes risk that a white adult reaches at a BMI of 30 arrived much earlier for other groups. For South Asians, the line sat at <b>23.9</b>.<sup><a href="#s1">1</a></sup> BMI is weight in kilograms divided by height in metres, squared.</p>
+   <div class="bars card" id="bars" aria-label="BMI with the same diabetes risk as a white BMI of 30"></div>
+   <p class="mute" style="font-size:14px">Same diabetes risk, different BMI. Why: at the same weight, South Asian bodies tend to carry more fat around the organs and less muscle, and the pancreas makes less insulin to compensate, so blood sugar rises sooner.</p>
+  </div>
+  <div class="fly r card">
+   <h3>Try it: where does her BMI sit?</h3>
+   <label for="bmi">Her BMI: <b id="bmiv">25</b></label>
+   <input id="bmi" type="range" min="18" max="35" step="0.5" value="25">
+   <p class="out" id="bmio" aria-live="polite"></p>
+   <p class="mute" style="font-size:14px">Screening Asian Americans only from BMI 25 misses about a third of those who already have diabetes; from BMI 23 it catches about 85%.<sup><a href="#s2">2</a></sup> A waist of 80 cm (31.5 in) or more is the usual Asian line for women. That is why you look at her waist, not just the scale.</p>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:28px">
+  <div class="card fly"><div class="big">58%</div><p>fewer new cases of diabetes when people at risk aimed for a <b>7% weight loss</b> plus 150 minutes of activity a week (US Diabetes Prevention Program).<sup><a href="#s3">3</a></sup> For a 70 kg woman, 7% is about 11 lb. <b>Her 10-15 lb goal is the medically meaningful size.</b></p></div>
+  <div class="card fly"><div class="big">48</div><p>median age at natural menopause in a northern Indian clinic sample, about 3 years earlier than in the West.<sup><a href="#s4">4</a></sup> And <b>15.9%</b> of women in an eight-city Indian study had an underactive thyroid, some without knowing it.<sup><a href="#s5">5</a></sup> If she is doing everything right and nothing moves, that is a doctor question, not a willpower question.</p></div>
+ </div>
+</div></div>
+
+<section id="coaching">
+ <h2 class="fly">Ten ways coaching goes wrong</h2>
+ <p class="fly mute">Tap a card to see what to say instead. These come from the coaching research digest (58 sources); the most surprising ones are linked.</p>
+ <details class="fly"><summary>Guess first: do people who lose weight fast regain it faster than people who lose it slowly?</summary>
+  <div class="opts" role="group" aria-label="Your guess"><button data-g="a">Yes, fast loss comes back faster</button><button data-g="b">No difference</button></div>
+  <p class="out" id="g1" aria-live="polite"></p>
+ </details>
+ <div class="flips" id="flips"></div>
+</section>
+
+<div class="band plum" id="nutrition"><div class="in">
+ <h2 class="fly">Portion and protein beat which grain</h2>
+ <details class="fly" style="color:var(--ink)"><summary>Guess first: in India's national diet survey, which went with less diabetes?</summary>
+  <div class="opts" role="group" aria-label="Your guess"><button data-g2="a">Swapping white rice for whole-wheat or millet</button><button data-g2="b">Moving some grain to dal, curd, paneer, egg or fish</button></div>
+  <p class="out" id="g2" aria-live="polite"></p>
+ </details>
+ <div class="grid2">
+  <div class="fly l">
+   <div class="plate" id="plate" role="img" aria-label="A plate divided between grain, protein and vegetables"></div>
+   <div class="legend"><span style="--c:#f2d28a">grain (rice, roti)</span><span style="--c:#e0a21b">protein (dal, dahi, paneer)</span><span style="--c:#6f9a3a">vegetables</span></div>
+   <label for="shift" style="display:block;margin-top:12px">Move grain to protein: <b id="shv">0</b>%</label>
+   <input id="shift" type="range" min="0" max="20" step="1" value="0">
+   <p class="mute" style="font-size:14px">An illustration, not a prescription.</p>
+  </div>
+  <div class="fly r">
+   <p>India's national survey of 18,090 adults found that Indian diets are high in low-quality carbohydrate and low in protein. Replacing white rice with whole-wheat or millet flour, without eating less of it, was <b>not</b> linked to lower diabetes risk. Moving part of the grain to plant, dairy, egg or fish protein was.<sup><a href="#s6">6</a></sup></p>
+   <p><b>What to say:</b> "We're not taking rice or roti away. We're making room on the plate: a bigger dal, paneer or curd portion, a little less grain."</p>
+   <p><b>What works when it lasts:</b> a 12-month programme for 1,092 Indian women with high fasting sugar returned <b>45.9%</b> to normal, against 6.3% with a booklet.<sup><a href="#s7">7</a></sup> In contrast, a 16-week US programme made for South Asians changed weight by just −0.07 kg against a leaflet.<sup><a href="#s8">8</a></sup> Long and kitchen-wide beats short and polished.</p>
+  </div>
+ </div>
+</div></div>
+
+<section id="refer">
+ <h2 class="fly">When to stop coaching and refer</h2>
+ <div class="grid2">
+  <ul class="flags card fly l">
+   <li><b>Her doctor, this week:</b> on insulin or diabetes tablets and about to eat less or fast<sup><a href="#s9">9</a></sup>; on a weight-loss injection and vomiting or barely eating; tired, cold and gaining weight; any chest pain, fainting or unexplained weight <i>loss</i>.</li>
+   <li><b>A registered dietitian:</b> a diagnosed condition that needs a diet, pregnancy, or weight-loss surgery.</li>
+  </ul>
+  <ul class="flags card fly r">
+   <li><b>Eating-disorder assessment:</b> binges with loss of control, making herself sick, laxatives, or fasting to "undo" food. Pause weight-loss coaching. The usual 5-question screener caught only about half of cases in one study,<sup><a href="#s10">10</a></sup> so ask directly too.</li>
+   <li><b>Right now:</b> any thought of self-harm: call or text <b>988</b>. Emergencies: <b>911</b>.</li>
+  </ul>
+ </div>
+</section>
+
+<div class="band tur" id="first"><div class="in">
+ <h2 class="fly">First session checklist</h2>
+ <p class="mute fly">Ticks are saved in this browser only.</p>
+ <div class="check card fly" id="check"></div>
+</div></div>
+
+<section id="sources">
+ <h2>Sources</h2>
+ <p class="mute">Abstracts were checked at source on PubMed on 13 Dec 2026. Fuller notes: Relish research folder <code>research/20-first-customer/raw/</code>.</p>
+ <ol class="src" id="src"></ol>
+</section>
+<footer class="mute">Made for Diya by the Relish research team. Private page.</footer>
+
+<script>
+{
+const S=[
+["Caleyachetty R et al. Ethnicity-specific BMI cutoffs for obesity based on type 2 diabetes risk in England. Lancet Diabetes Endocrinol 2021.","https://doi.org/10.1016/S2213-8587(21)00088-7"],
+["Araneta MR et al. Optimum BMI cut points to screen Asian Americans for type 2 diabetes. Diabetes Care 2015.","https://doi.org/10.2337/dc14-2071"],
+["Diabetes Prevention Program Research Group. Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin. N Engl J Med 2002.","https://doi.org/10.1056/NEJMoa012512"],
+["Kriplani A, Banerjee K. An overview of age of onset of menopause in northern India. Maturitas 2005.","https://doi.org/10.1016/j.maturitas.2005.02.001"],
+["Unnikrishnan AG et al. Prevalence of hypothyroidism in adults: eight cities of India. Indian J Endocrinol Metab 2013.","https://doi.org/10.4103/2230-8210.113755"],
+["Anjana RM et al. Dietary profiles and associated metabolic risk factors in India (ICMR-INDIAB-21). Nat Med 2025.","https://doi.org/10.1038/s41591-025-03949-4"],
+["Mathews E et al. Lifestyle modification in prediabetes remission among women with isolated impaired fasting glucose, Kerala RCT. Diabetes Res Clin Pract 2026.","https://doi.org/10.1016/j.diabres.2026.113106"],
+["Kandula NR et al. SAHELI randomized clinical trial. JAMA Cardiol 2024.","https://doi.org/10.1001/jamacardio.2024.2526"],
+["Kalra S et al. Fasts, feasts and festivals in diabetes-1: glycemic management during Hindu fasts. Indian J Endocrinol Metab 2015.","https://doi.org/10.4103/2230-8210.149314"],
+["Solmi F et al. Validation of the SCOFF questionnaire in a multiethnic general population sample. Int J Eat Disord 2015.","https://doi.org/10.1002/eat.22373"],
+["Purcell K et al. The effect of rate of weight loss on long-term weight management: a randomised controlled trial. Lancet Diabetes Endocrinol 2014.","https://doi.org/10.1016/S2213-8587(14)70200-1"],
+["Gorin AA et al. Ripple effect of a weight management program on untreated spouses: a randomized trial. Obesity 2018.","https://doi.org/10.1002/oby.22098"],
+["Hartmann-Boyce J et al. Programme characteristics and weight change after the end of behavioural weight management programmes: meta-analysis. BMJ 2021.","https://doi.org/10.1136/bmj.n1840"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("src").innerHTML=S.map((s,i)=>`<li id="s${i+1}">${esc(s[0])} <a href="${esc(s[1])}">${esc(s[1])}</a></li>`).join("");
+
+const B=[["White",30],["Black",28.1],["Chinese",26.9],["Arab",26.6],["South Asian",23.9]];
+document.getElementById("bars").innerHTML=B.map(([g,v])=>`<div class="bar${g==="South Asian"?" sa":""}"><span>${g}</span><i style="width:${((v-18)/14*100).toFixed(0)}%"></i><b>${v}</b></div>`).join("");
+const bmi=document.getElementById("bmi"),bv=document.getElementById("bmiv"),bo=document.getElementById("bmio");
+const rb=()=>{const v=+bmi.value;bv.textContent=v;bo.textContent=v>=23.9?"At or above the South Asian risk line (23.9): her diabetes risk matches a white adult with obesity. Ask when her last HbA1c (3-month sugar) test was.":v>=23?"Above the Asian screening line (23): worth a sugar test if she hasn't had one this year.":"Below the Asian lines. Still look at her waist: a normal BMI can hide high body fat.";};
+bmi.addEventListener("input",rb);rb();
+
+const F=[
+["She disappears quietly","People rarely quit out loud; they just reply less.","“Missing a week is normal. Just send me one line and we'll pick up from there.” Message the same day she misses."],
+["One sweet ruins the whole day","Strict rules turn a small slip into “no point stopping now”.","“One gulab jamun is one gulab jamun. The next bite is a new choice.” No forbidden-food list."],
+["On track / off track","Grading days as all good or all bad was a strong predictor of regain.","“Let's not grade the day. What went well, even a little?” Rate weeks: most / some / not this week."],
+["Shame","People who feel judged for their weight stop coming back.","“Your body isn't the problem we're solving.” Weighing optional and private; never comment on her shape."],
+["Your goal replaces hers","She asked for a better relationship with food, not only pounds.","“In your words, what would make the next three months worth it?” Her words at the top of every note."],
+["You do the work for her","Writing every meal leaves her stuck when coaching ends.","Offer two or three options and let her choose. By week 6 she drafts her own week."],
+["The family isn't in the plan","She cooks for a household. Good news: when one person changes, untreated spouses lost weight too.<sup><a href=\"#s12\">12</a></sup>","“Who eats what you cook? Let's change what the whole pot can take.” More dal, oil measured into the tadka."],
+["A Western plan","Grilled chicken and salad fails on day one. But culture alone isn't enough either.<sup><a href=\"#s8\">8</a></sup>","“Show me what you actually ate yesterday. We'll start from your kitchen.” Then add regular contact and a slip plan."],
+["Plateau panic","Loss slows as the body adapts. After programmes end, regain is slow, and people stay ahead of their start for years.<sup><a href=\"#s13\">13</a></sup>","Say in week 1: “There will be weeks the scale doesn't move.” Check sleep, protein and strength before cutting food."],
+["Missing what isn't yours","Medicines, menopause, thyroid, weight-loss injections and binge eating all change the picture.","“Some of this belongs with your doctor. I'll help with the day-to-day.” Never advise changing a medicine."]];
+document.getElementById("flips").innerHTML=F.map((f,i)=>`<button class="flip fly" aria-pressed="false" aria-label="Pitfall ${i+1}: ${esc(f[0])}. Tap to see what to say."><div class="in2"><div class="face front"><span class="n">${i+1}</span><b>${esc(f[0])}</b><span>${f[1]}</span><span class="hint">Tap for what to say</span></div><div class="face back"><b>Instead</b><span>${esc(f[2])}</span><span class="hint">Tap to flip back</span></div></div></button>`).join("");
+document.getElementById("flips").addEventListener("click",e=>{if(e.target.closest("a"))return;const b=e.target.closest(".flip");if(!b)return;b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"));});
+
+const g1=document.getElementById("g1");
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("pick",x===b));
+ g1.innerHTML=(b.dataset.g==="b"?"Right! ":"The surprise: ")+"in a randomised trial, 76.3% of the fast-loss group and 76.3% of the slow-loss group had regained by 3 years.<sup><a href=\"#s11\">11</a></sup> Speed isn't the trap. The plan afterwards is: so plan a taper (weekly, then fortnightly, then monthly) from the start.";}));
+const g2=document.getElementById("g2");
+document.querySelectorAll("[data-g2]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-g2]").forEach(x=>x.classList.toggle("pick",x===b));
+ g2.innerHTML=(b.dataset.g2==="b"?"Right! ":"The surprise: ")+"swapping the grain without eating less of it was not linked to lower diabetes risk. Moving part of the grain to dal, dairy, egg or fish protein was.<sup><a href=\"#s6\">6</a></sup>";}));
+
+const plate=document.getElementById("plate"),sh=document.getElementById("shift"),shv=document.getElementById("shv");
+const rp=()=>{const s=+sh.value,g=50-s,p=20+s;shv.textContent=s;plate.style.background=`conic-gradient(#f2d28a 0 ${g}%,#e0a21b ${g}% ${g+p}%,#6f9a3a ${g+p}% 100%)`;};
+sh.addEventListener("input",rp);rp();
+
+const C=["Explain how coaching works, and that some weeks will be bumpy","Read the intake disclaimer together (draft, awaiting legal review)","Her goals in her own words: weight, feelings about food, anything else","Past attempts: what worked; how many times weight came off and back on","Medicines: insulin, diabetes tablets, steroids, antidepressants, weight-loss injections","Health: last check-up, menopause stage, sleep, diagnosed conditions","Eating-disorder questions, asked directly","Home: who cooks, who eats, fasting days, festivals coming up, budget","Two or three things to measure at weeks 0, 8 and 16 (a habit, a feeling, weight only if she wants)","One to three small first changes, picked by her","Next session date, and how she reaches you between sessions"];
+let saved={};try{saved=JSON.parse(localStorage.getItem("diya-first-check")||"{}")}catch(e){}
+const ck=document.getElementById("check");
+ck.innerHTML=C.map((c,i)=>`<label><input type="checkbox" id="c${i}" ${saved[i]?"checked":""}><span>${esc(c)}</span></label>`).join("");
+ck.addEventListener("change",e=>{const m=e.target.id.match(/^c(\d+)$/);if(!m)return;saved[m[1]]=e.target.checked;try{localStorage.setItem("diya-first-check",JSON.stringify(saved))}catch(err){}});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}}),{threshold:.12});
+document.querySelectorAll(".fly").forEach(el=>io.observe(el));
+}
+</script>
+</body></html>

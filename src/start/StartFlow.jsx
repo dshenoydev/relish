@@ -84,7 +84,9 @@ export default function StartFlow({ mode = "overlay", onClose }) {
   const R = useMemo(() => flow.reasons.find((r) => r.id === reason) || null, [reason]);
   // steps a reason does not have (no safety check, no guess-first question) are skipped
   const steps = STEPS[len].filter((s) => (s !== "guess" || !R || R.guess) && (s !== "check" || (R && R.check)));
-  const i = Math.max(0, steps.indexOf(at));
+  // the dots never change count mid-way: the optional safety check is not a dot, and a skipped guess counts as done
+  const dots = STEPS[len].filter((s) => s !== "check");
+  const i = Math.max(0, dots.indexOf(at === "check" ? "why" : at));
   const H = useMemo(() => (R ? R.hard.find((h) => h.id === hard) : null) || null, [R, hard]);
   const showStory = q("story") === "1" && flow.story;
 
@@ -95,7 +97,8 @@ export default function StartFlow({ mode = "overlay", onClose }) {
     setLeaving(true);
     setTimeout(() => onClose?.(), 450);
   };
-  const go = (step) => { setTrail((t) => [...t, at]); setAt(step); };
+  // the trail keeps the whole state of each screen, so Back also undoes a redirect (e.g. "I'm under 18")
+  const go = (step) => { setTrail((t) => [...t, { at, reason, hard, care }]); setAt(step); };
   // "next" is worked out from the reason just picked, so it is passed the reason when that changes in the same tap
   const next = (rid = reason) => {
     const r = flow.reasons.find((x) => x.id === rid);
@@ -105,7 +108,10 @@ export default function StartFlow({ mode = "overlay", onClose }) {
   };
   const back = () => {
     if (other) { setOther(false); return; }
-    setTrail((t) => { if (!t.length) return t; setAt(t[t.length - 1]); return t.slice(0, -1); });
+    if (!trail.length) return;
+    const p = trail[trail.length - 1];
+    setTrail(trail.slice(0, -1));
+    setAt(p.at); setReason(p.reason); setHard(p.hard); setCare(p.care); setGuess(null);
   };
   const leap = (rid, hid) => { setReason(rid); setHard(hid); setGuess(null); go("aha"); };
   const shorter = () => {
@@ -182,7 +188,7 @@ export default function StartFlow({ mode = "overlay", onClose }) {
           {flow.reasons.filter((r) => !r.hidden).map((r) => (
             <button key={r.id} type="button" className={"st-opt" + (reason === r.id ? " is-on" : "")}
               onClick={() => { setReason(r.id); setHard(null); setGuess(null); setCare(null); next(r.id); }}>
-              <span className="st-opt-i" aria-hidden="true">{r.emoji}</span><span>{r.label}</span>
+              <span className="st-opt-i" aria-hidden="true">{r.emoji}</span><span>{r.label}{r.adultOnly && <small className="st-age"> 18+</small>}</span>
             </button>
           ))}
           <button type="button" className="st-opt is-quiet" onClick={() => setOther(true)}>Something else? Type it in your own words</button>
@@ -234,7 +240,7 @@ export default function StartFlow({ mode = "overlay", onClose }) {
         </div>
         {guess != null && (
           <div className="st-reveal" aria-live="polite">
-            <p><b>{guess === g.answer ? "Yes." : "Most people guess that."}</b> {g.why}</p>
+            <p><b>{guess === g.answer ? "Yes." : "Not quite, and that's the surprising part."}</b> {g.why}</p>
             {g.source && <p className="st-src">Source: <a href={g.source.url} target="_blank" rel="noopener noreferrer">{g.source.label}</a></p>}
             <button type="button" className="st-btn" onClick={() => next()}>So what helps?</button>
           </div>
@@ -310,7 +316,8 @@ export default function StartFlow({ mode = "overlay", onClose }) {
         {body}
       </div>
       <div className="st-foot">
-        <div className="st-dots" aria-hidden="true">{steps.map((s, n) => <i key={s} className={n <= i ? "is-on" : ""} />)}</div>
+        <div className="st-dots" aria-hidden="true">{dots.map((s, n) => <i key={s} className={n <= i ? "is-on" : ""} />)}</div>
+        {at === "why" && <p className="st-note">Your answers stay on this device. Nothing is sent anywhere.</p>}
         {len === 2 && at !== "end" && <button type="button" className="st-link st-short" onClick={shorter}>Short on time? 1-minute version</button>}
       </div>
     </Wrap>

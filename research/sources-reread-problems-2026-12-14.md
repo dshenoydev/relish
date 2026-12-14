@@ -1,0 +1,752 @@
+# Claims the full paper does not plainly support
+
+- **CONTRADICTS** `after-a-bad-night` <https://doi.org/10.1038/ncomms3259>
+  - claim: Craving dense food after no sleep is a willpower problem.
+  - paper: (myth line) The paper's whole argument is the opposite: it reports 'an explanatory brain mechanism' in which higher-order cortical evaluation regions are less active and the amygdala more active after sleep loss, biasing choice toward weight-gain-promoting foods. The myth framing is what the article is debunking, so this is a correct use of the source, not a citation error.
+- **CONTRADICTS** `after-a-bad-night` <https://doi.org/10.1111/jsr.70335>
+  - claim: Everyone gets hungrier after a bad night.
+  - paper: (myth line) Sleep restriction did not change self-rated hunger or food preferences in this study (Results; Discussion).
+- **CONTRADICTS** `after-the-buffet` <https://doi.org/10.1093/ajcn/nqz155>
+  - claim: Eating more with family means you lack willpower.
+  - paper: (myth line) Abstract frames social facilitation as a robust, general effect moderated by familiarity of co-eaters and proposes it is an evolved adaptation; willpower is not discussed in the abstract. Family meals are not separated from friends in the abstract.
+- **CONTRADICTS** `after-the-diet` <https://pubmed.ncbi.nlm.nih.gov/17469900/>
+  - claim: If the weight came back, you just didn't try hard enough.
+  - paper: (myth line) Abstract frames regain as the typical outcome of calorie-restricting diets (1/3 to 2/3 regain more than lost; little support that diets lead to lasting weight loss); effort is not discussed in the abstract, body not read.
+- **CONTRADICTS** `after-the-diet` <https://pubmed.ncbi.nlm.nih.gov/33786858/>
+  - claim: Intuitive eating is proven to fix everything.
+  - paper: (myth line) Abstract: evidence is 89% cross-sectional/correlational; authors call for prospective and experimental designs to establish temporal order. Nothing about 'fixing' anything.
+- **CONTRADICTS** `ask-ai-better` <https://pubmed.ncbi.nlm.nih.gov/37269717/>
+  - claim: Telling the bot about allergies guarantees a safe plan.
+  - paper: (myth line) Abstract: even with allergens specified, ChatGPT had the potential to produce harmful diets. (Abstract only.)
+- **CONTRADICTS** `ask-ai-better` <https://pubmed.ncbi.nlm.nih.gov/37679503/>
+  - claim: If a chatbot gives a citation, the study exists.
+  - paper: (myth line) Table 3: 55% (GPT-3.5) and 18% (GPT-4) of cited works do not exist; among real ones 43% / 24% carry substantive citation errors.
+- **CONTRADICTS** `ask-ai-better` <https://pubmed.ncbi.nlm.nih.gov/41097121/>
+  - claim: Chatbot salt estimates are reliable.
+  - paper: (myth line) The paper rebuts it: sodium was the least repeatable estimate (intra-assay CV 21.7-69.2%, Gemini worst), and the Discussion says sodium should be verified by dietitians or measured directly. Note the Table 4 mean sodium ratios (83-105% of label) were close to the label on average, so the case against reliability rests on inconsistency, not on a uniform underestimate.
+- **CONTRADICTS** `ask-in-your-language` <https://doi.org/10.1016/j.annemergmed.2012.01.025>
+  - claim: Your teenager is as good as a trained interpreter.
+  - paper: (myth line) Abstract: ad hoc interpreters had 22% errors of potential consequence vs 12% professional. Teenagers specifically are not separated in the abstract.
+- **CONTRADICTS** `aunty-comments` <https://pubmed.ncbi.nlm.nih.gov/37290142/>
+  - claim: Aunty comments are just a 'me' problem.
+  - paper: (myth line) Paper frames these pressures as shared sociocultural and intergenerational ones arising from intersecting racialised and gendered identities, reported across focus groups.
+- **CONTRADICTS** `aunty-comments` <https://pubmed.ncbi.nlm.nih.gov/37917151/>
+  - claim: Skin-lightening creams are harmless.
+  - paper: (myth line) 60% of users reported adverse effects; introduction cites well-documented adverse effects of skin-lightening products.
+- **CONTRADICTS** `aunty-comments` <https://pubmed.ncbi.nlm.nih.gov/24439141/>
+  - claim: Telling someone to lose weight before their wedding helps them.
+  - paper: (myth line) Abstract: those told to lose weight gained more weight post-wedding.
+- **CONTRADICTS** `belly-fat-truth` <https://pubmed.ncbi.nlm.nih.gov/23222084/>
+  - claim: Training one body part burns fat from that part.
+  - paper: (myth line) Abstract conclusion: training reduced fat mass, 'but this reduction was not achieved in the trained body segment'.
+- **CONTRADICTS** `belly-fat-truth` <https://pubmed.ncbi.nlm.nih.gov/31105044/>
+  - claim: Overeating packaged snacks is just weak willpower.
+  - paper: (myth line) Paper attributes excess intake to the diet (e.g. faster eating rate, ~85% higher non-beverage energy density), same people overate on UPF vs unprocessed; not a willpower trait. Paper notes it was not designed to identify the cause.
+- **CONTRADICTS** `belly-fat-truth` <https://doi.org/10.1016/S0140-6736(03)15268-3>
+  - claim: A normal BMI means low risk for South Asians.
+  - paper: (myth line) Abstract: substantial high risk at BMI below 25 in Asian populations, so a 'normal' BMI does not mean low risk. Note the consultation covers Asian populations broadly, not South Asians specifically.
+- **CONTRADICTS** `belly-fat-truth` <https://pubmed.ncbi.nlm.nih.gov/21804427/>
+  - claim: Crunches burn belly fat.
+  - paper: (myth line) Abstract: 6 weeks of abdominal training alone 'was not sufficient to reduce abdominal subcutaneous fat'.
+- **CONTRADICTS** `broth-pickle-salt` <https://doi.org/10.1177/1043659618785226>
+  - claim: Kimchi is the one food to cut.
+  - paper: (myth line) Kimchi is only the 3rd source (12.14%), behind noodles/dumplings (15.14%) and Korean-style soups (12.75%); paper stresses a bicultural mix incl. breads/snacks, not a single food.
+- **CONTRADICTS** `cravings-arent-a-vitamin-message` <https://doi.org/10.1007/s13668-020-00326-0>
+  - claim: Craving chocolate means your body is low on magnesium.
+  - paper: Myth line that the article rebuts; the paper does refute it in general: nutrient-deficiency explanations 'appear to account for a small fraction of food cravings at most' (Introduction). Magnesium is not mentioned anywhere in the paper, so the specific magnesium point rests on other sources.
+- **CONTRADICTS** `dal-chawal-full-set` <https://doi.org/10.1093/ajcn/nqy178>
+  - claim: Dal protein is digested as well as egg protein.
+  - paper: (myth line) Results: whole boiled egg true ileal IAA digestibility 89.4% +/- 4.5% (egg white 86.3%, meat 92.0%). The companion Kashyap 2019 legume paper (PMC6766447, read) gives chickpea 74.6%, yellow pea 71.6%, whole mung 63.2%, dehulled mung 70.9%, so dal is digested less well than egg; the claim is false as stated and fine only if the article presents it as a myth.
+- **CONTRADICTS** `drinks-first` <https://doi.org/10.1017/S0007114518003677>
+  - claim: People naturally eat less to make room for drinks.
+  - paper: (myth line) Abstract and Discussion: adults 'do not compensate appropriately for alcohol energy by eating less'; all 22 studies reported no compensatory reduction.
+- **CONTRADICTS** `dry-month-plate` <https://pubmed.ncbi.nlm.nih.gov/23347102/>
+  - claim: A nightcap helps you sleep better.
+  - paper: (myth line) Abstract: alcohol does shorten sleep onset and consolidate the first half, but increases disruption in the second half and reduces total-night REM at moderate/high doses; 'better sleep' is not supported.
+- **CONTRADICTS** `eat-better-start-here` <https://doi.org/10.1016/j.cmet.2019.05.008>
+  - claim: Ultra-processed meals only matter if they have more sugar or salt.
+  - paper: Myth line the article debunks; the paper refutes it as intended: intake rose ~500 kcal/d despite presented meals matched for sugar, sodium, fibre and macronutrients. (Note: eaten sodium was higher on UPF, 5.8 vs 4.6 g/d; sugar and fibre intake did not differ.)
+- **CONTRADICTS** `eat-better-start-here` <https://doi.org/10.1016/S0140-6736(19)30041-8>
+  - claim: The biggest diet problem worldwide is one bad food.
+  - paper: (myth line) Results/Discussion: leading risks are several, and mostly too LITTLE of healthy foods (whole grains, fruit, nuts and seeds, vegetables, omega-3) plus high sodium; each of six risks accounts for >2% of global deaths.
+- **CONTRADICTS** `eat-well-skip-weight-talk` <https://doi.org/10.1056/NEJM199704173361601>
+  - claim: In the DASH trial, blood pressure fell because people lost weight.
+  - paper: (myth line) The design holds body weight and sodium constant, so weight loss cannot be the explanation; the article is using the trial correctly to debunk the myth.
+- **CONTRADICTS** `eat-well-skip-weight-talk` <https://pubmed.ncbi.nlm.nih.gov/31393568/>
+  - claim: Weight-neutral approaches have been shown to work far worse than diets.
+  - paper: (myth line) Abstract: weight-neutral approaches were no worse on any outcome and better on bulimia scores.
+- **CONTRADICTS** `faith-vegetarian` <https://doi.org/10.1001/jamainternmed.2013.6473>
+  - claim: The Adventist study proves the diet alone made people live longer.
+  - paper: Discussion/limitations: prospective observational cohort; 'Observed mortality benefits may be affected by factors related to the conscious lifestyle choice of a vegetarian diet other than dietary components. Potential for uncontrolled confounding remains.' Vegetarians were also more educated, smoked and drank less, exercised more. (Presumably phrased in the article as a myth to refute.)
+- **CONTRADICTS** `feeding-a-parent` <https://pubmed.ncbi.nlm.nih.gov/23867520/>
+  - claim: Older parents need less protein.
+  - paper: (myth line) Abstract: 'older adults need more dietary protein than do younger adults'.
+- **CONTRADICTS** `feeding-a-parent` <https://pubmed.ncbi.nlm.nih.gov/32805453/>
+  - claim: Malnutrition is rare in older Indians.
+  - paper: (myth line) Abstract: 18.29% malnourished and 48.17% at risk, 'about half of the elderly population were at risk of malnutrition' (note the authors call malnutrition prevalence 'not considerably higher', but nearly 1 in 5 is not rare).
+- **CONTRADICTS** `festival-season` <https://pubmed.ncbi.nlm.nih.gov/12003461/>
+  - claim: Planning a strict diet for after Diwali keeps you on track now.
+  - paper: (myth line) Abstract: planning a diet made restrained eaters eat more, not less.
+- **CONTRADICTS** `festival-season` <https://pubmed.ncbi.nlm.nih.gov/24275670/>
+  - claim: Feeling guilty about sweets helps you eat less.
+  - paper: (myth line) Abstract: 'did not find any evidence for adaptive or motivational properties of guilt'; guilt group was less successful at maintaining weight over 18 months.
+- **CONTRADICTS** `first-year-retired` <https://pubmed.ncbi.nlm.nih.gov/23867520/>
+  - claim: Older adults need less protein because they're less active.
+  - paper: (myth line) Abstract: older adults need more protein than younger adults (anabolic resistance, splanchnic extraction, disease), and >=1.2 g/kg/d if active.
+- **CONTRADICTS** `first-year-retired` <https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/changes-in-fruit-vegetable-and-fish-consumption-after-statutory-retirement-a-prospective-cohort-study/45C87848253CDE37210080C7B0CE1F33>
+  - claim: Retirement automatically makes you eat better because you have more time.
+  - paper: (myth line) The paper rebuts it: retirement had 'mixed effects' (women ate vegetables less often after retiring).
+- **CONTRADICTS** `flu-season-kitchen` <https://pubmed.ncbi.nlm.nih.gov/23440782/>
+  - claim: Plenty of vitamin C stops you catching colds.
+  - paper: (myth line) Authors' conclusions: 'failure of vitamin C supplementation to reduce the incidence of colds in the general population'; even 3 g/day found no difference. Only exception is people under brief heavy physical stress.
+- **CONTRADICTS** `full-enough` <https://doi.org/10.1016/j.eatbeh.2015.03.001>
+  - claim: Hara hachi bu has been proven in trials.
+  - paper: (myth line) The cited study is cross-sectional (dietary records + questionnaire), not a trial.
+- **CONTRADICTS** `gain-weight-the-right-way` <https://doi.org/10.1136/bjsports-2017-097608>
+  - claim: You need a mass gainer to build muscle.
+  - paper: (myth line) Resistance training alone raised FFM 1.1 kg on average; protein supplements added only 0.30 kg; the authors say training is 'a far more potent stimulus' than added protein. Mass gainers (carbohydrate-protein products) were not studied as such; trials with co-ingested hypertrophic agents were excluded.
+- **CONTRADICTS** `glow-up-without-the-crash` <https://doi.org/10.1371/journal.pone.0032988>
+  - claim: Fruit and veg will change everyone's skin tone in six weeks.
+  - paper: (myth line) Sample was 34 of 35 Caucasian students aged 18-25; effect is a modest correlated colour shift, not shown for everyone or other skin types.
+- **CONTRADICTS** `glow-up-without-the-crash` <https://pubmed.ncbi.nlm.nih.gov/36318532/>
+  - claim: Most top food videos on TikTok are weight-inclusive.
+  - paper: (myth line) Majority of posts weight-normative; <3% weight-inclusive.
+- **CONTRADICTS** `glow-up-without-the-crash` <https://doi.org/10.1016/j.bodyim.2015.06.003>
+  - claim: Fitspiration posts are motivating, so they make you feel better about your body.
+  - paper: (myth line) Abstract: 130 female undergraduates randomly assigned to Instagram fitspiration vs travel images on iPad; fitspiration increased negative mood and body dissatisfaction and decreased state appearance self-esteem; effects mediated by state appearance comparison.
+- **CONTRADICTS** `good-habits-still-awake` <https://doi.org/10.1038/s41588-018-0333-3>
+  - claim: Insomnia comes from one faulty gene.
+  - paper: (myth line) 202 loci and 956 implicated genes, each of tiny effect, with the whole set explaining only 2.6 % of variance - the opposite of a single-gene cause. Correct use of the source as a myth-buster.
+- **CONTRADICTS** `good-habits-still-awake` <https://doi.org/10.1007/s10865-015-9617-6>
+  - claim: If you eat well and exercise, you'll sleep well.
+  - paper: (myth line) Exercise effects on sleep are small to moderate and vary with moderators; diet was not studied.
+- **CONTRADICTS** `grandma-was-right` <https://pubmed.ncbi.nlm.nih.gov/28956139/>
+  - claim: Soaked almonds are far more nutritious.
+  - paper: (myth line) Abstract: soaking did not lower phytate (whole soaked was higher) and did not improve tolerance or acceptance; the trial gives no support for 'far more nutritious'.
+- **CONTRADICTS** `grandma-was-right` <https://pubmed.ncbi.nlm.nih.gov/30385422/>
+  - claim: Karela juice can replace diabetes medicine.
+  - paper: (myth line) Abstract concludes M. charantia 'adjunct preparations' improved glycaemic control on low to very low quality evidence; nothing supports replacing medication (and preparations were formulations, not specifically juice).
+- **CONTRADICTS** `gut-trouble` <https://doi.org/10.1136/gutjnl-2021-325214>
+  - claim: The reintroduction step is well studied.
+  - paper: (myth line) Paper: only one trial examined FODMAP reintroduction; most did not study reintroduction/personalisation; such trials 'are needed'.
+- **CONTRADICTS** `gut-trouble` <https://doi.org/10.14309/ajg.0000000000001036>
+  - claim: Low-FODMAP is a forever diet.
+  - paper: (myth line) Abstract recommends a LIMITED trial of low-FODMAP, not a permanent diet.
+- **CONTRADICTS** `gut-trouble` <https://doi.org/10.14309/ajg.0000000000001036>
+  - claim: Bloated? Just cut onion and garlic yourself and skip the doctor.
+  - paper: (myth line) Abstract recommends a positive diagnostic strategy with celiac serology and calprotectin testing, i.e. clinician assessment.
+- **CONTRADICTS** `gym-beginner-plate` <https://pubmed.ncbi.nlm.nih.gov/35103950/>
+  - claim: Among 1,017 fitness center users, orthorexia scores were highest in those using the gym for less than a year.
+  - paper: Methods: on ORTO-R 'a lower score is indicative of a higher pathology'. Results: <1 year users had the HIGHEST ORTO-R scores, i.e. the LEAST orthorexic tendency; Conclusions state <1 year users 'had the lowest tendencies to ON behavior while the highest tendency was noted in those who are training for the past 1-3 years'. The claim reads the raw score as if higher = more orthorexia; the meaning is reversed. (The paper's own Discussion muddles this by calling newcomers 'vulnerable'.) n=1017 correct.
+- **CONTRADICTS** `gym-myths-checked` <https://doi.org/10.1016/j.reprotox.2020.12.019>
+  - claim: Soy lowers testosterone in men.
+  - paper: Myth line the article debunks; the paper refutes it as intended (no effect on TT or FT).
+- **CONTRADICTS** `gym-myths-checked` <https://doi.org/10.1186/1550-2783-10-53>
+  - claim: Miss the 30-minute window and you lose your gains.
+  - paper: (myth line) Conclusion: evidence does not support that immediate (<=1 h) protein pre/post-workout enhances adaptations; any window would be >1 h.
+- **CONTRADICTS** `gym-myths-checked` <https://doi.org/10.3945/ajcn.117.159855>
+  - claim: Throw away the yolks for better gains.
+  - paper: (myth line) Abstract: whole eggs gave greater acute myofibrillar protein synthesis than protein-matched egg whites; the paper does not support discarding yolks. Abstract-level only.
+- **CONTRADICTS** `his-plate-too` <https://pubmed.ncbi.nlm.nih.gov/30475967/>
+  - claim: A diet study proves walnuts make babies.
+  - paper: (myth line) Trial measured semen parameters only, not conception or pregnancy; limitations section: 'focuses on healthy and apparently fertile men ... results cannot be extrapolated to the general population'; nuts were a mix, not walnuts alone.
+- **CONTRADICTS** `lactose-not-a-verdict` <https://pubmed.ncbi.nlm.nih.gov/19889824/>
+  - claim: Your ancestry tells you whether you can drink milk.
+  - paper: (myth line) Abstract: 86.8% CC (non-persistence) genotype and 78.9% abnormal breath test in southern Indians, yet only 47.4% had symptoms after the lactose load - genotype/malabsorption does not equal symptoms. Note the authors' own conclusion attributes the south-north difference in malabsorption to genetic differences (population level).
+- **CONTRADICTS** `longevity-without-hype` <https://doi.org/10.1093/ije/dyw186>
+  - claim: A gene test makes nutrition advice work better.
+  - paper: (myth line) Contrast 3 (L2 vs L3, adding genotype): no evidence of added benefit; discussion: adding genotypic data did not enhance the effectiveness of the intervention.
+- **CONTRADICTS** `longevity-without-hype` <https://pubmed.ncbi.nlm.nih.gov/30040822/>
+  - claim: Every glucose spike is damaging, so everyone needs a monitor.
+  - paper: (myth line) Paper shows CGM variability patterns in 57 people but no health outcomes; harm from variability is cited from other work as possible, and authors say CGM glucotypes need validation "by long-term studies". Note authors are enthusiastic about CGM for wider screening, but do not show every spike is damaging.
+- **CONTRADICTS** `look-good-side-effect` <https://doi.org/10.1136/bjsports-2017-097608>
+  - claim: You need protein powder to build muscle.
+  - paper: (myth line) Training alone produced FFM gains (1.1 kg) and 1RM gains (27 kg); supplementation added a modest 0.30 kg FFM and 2.49 kg 1RM; total intake, not powder per se, mattered in the break-point analysis.
+- **CONTRADICTS** `look-good-side-effect` <https://doi.org/10.1136/bmj.c6614>
+  - claim: One bad night won't show on your face.
+  - paper: (myth line) Faces after a short night plus 31 h awake were rated less healthy, more tired, less attractive. Caveat: the condition was 5 h sleep then 31 h of wakefulness, harsher than an ordinary 'bad night'; attractiveness difference small (2 mm).
+- **CONTRADICTS** `look-good-side-effect` <https://doi.org/10.1016/j.bodyim.2015.06.003>
+  - claim: Fitspo is harmless motivation.
+  - paper: (myth line) Authors conclude fitspiration 'can have negative unintended consequences for body image'.
+- **CONTRADICTS** `lose-fat-keep-your-mind` <https://doi.org/10.1136/bjsports-2017-097608>
+  - claim: More protein always means more muscle.
+  - paper: (myth line) FFM gains plateaued around 1.62 g/kg/day in the segmental regression.
+- **CONTRADICTS** `lose-fat-keep-your-mind` <https://pubmed.ncbi.nlm.nih.gov/10890810/>
+  - claim: I had a pastry at breakfast, so today's a write-off.
+  - paper: (myth line) Example of AVE thinking; paper's cognitive restructuring teaches clients to view lapses 'not as failures ... but as mistakes or errors in learning' and 'key learning opportunities'. Food example not in paper.
+- **CONTRADICTS** `lose-fat-keep-your-mind` <https://pubmed.ncbi.nlm.nih.gov/10349584/>
+  - claim: No forbidden foods is a recipe for chaos.
+  - paper: (myth line) Abstract: flexible control (not rigid all-or-nothing rules) goes with fewer binges and better weight control; the paper does not support rigid forbidden-food rules. It does not test 'no forbidden foods' directly.
+- **CONTRADICTS** `magnesium-honestly` <https://doi.org/10.1186/s12906-021-03297-z>
+  - claim: Magnesium is proven to fix insomnia.
+  - paper: (myth line) Conclusion: literature quality 'substandard for physicians to make well-informed recommendations'; minimal evidence of low to very low certainty.
+- **CONTRADICTS** `marathon-monday` <https://pubmed.ncbi.nlm.nih.gov/28698222/>
+  - claim: More protein always means more muscle.
+  - paper: (myth line) Results/Fig 5: biphasic regression breakpoint 1.62 g/kg/day (95% CI 1.03-2.20), beyond which no further FFM gain; benefit also smaller with age (older adults MD 0.06 kg, ns).
+- **CONTRADICTS** `marathon-monday` <https://pubmed.ncbi.nlm.nih.gov/37752011/>
+  - claim: Losing your period during heavy training means you're getting fitter.
+  - paper: (myth line) Table 2 lists secondary amenorrhoea (functional hypothalamic amenorrhoea) and reduced oestrogen as REDs outcomes; text notes short-term 'positive' results (performance, approval) make it harder to recognise long-term harm.
+- **CONTRADICTS** `marathon-monday` <https://pubmed.ncbi.nlm.nih.gov/37752011/>
+  - claim: Men can't get low energy availability.
+  - paper: (myth line) Abstract: more data on LEA in males; 'REDs in males' section reports bone, hormonal, performance effects and libido/erection indicators.
+- **CONTRADICTS** `marathon-monday` <https://pubmed.ncbi.nlm.nih.gov/37752011/>
+  - claim: Cutting carbs while training is harmless if you eat enough overall.
+  - paper: (myth line) Low carbohydrate availability section: six studies since 2019 show an energy-independent and/or magnifying impact of LCA on bone, immunity and iron biomarkers, sometimes in the absence of LEA.
+- **CONTRADICTS** `meeting-day-plate` <https://doi.org/10.3945/an.113.004960>
+  - claim: A low-GI lunch sharpens your afternoon thinking.
+  - paper: (myth line) The review found no consistent advantage for low-GI meals; results were inconsistent across studies and domains.
+- **CONTRADICTS** `meeting-day-plate` <https://doi.org/10.5664/jcsm.3170>
+  - claim: Coffee six hours before bed is fine.
+  - paper: (myth line) Discussion: 'Even at 6 hours, caffeine reduced sleep by more than 1 hour' (objective measure). Dose was 400 mg (high), so the debunk holds for a large dose.
+- **CONTRADICTS** `meeting-day-plate` <https://doi.org/10.1016/j.csm.2004.12.002>
+  - claim: The afternoon dip is all your lunch's fault.
+  - paper: (myth line) Abstract: the dip occurs even with no lunch.
+- **CONTRADICTS** `never-big-enough` <https://doi.org/10.1136/bjsports-2017-097608>
+  - claim: More protein always means more muscle.
+  - paper: (myth line) Plateau at ~1.6 g/kg/day.
+- **CONTRADICTS** `never-big-enough` <https://pubmed.ncbi.nlm.nih.gov/35402151/>
+  - claim: Teen protein shakes are a harmless first step.
+  - paper: (myth line) Paper's highlights: protein powder consumption was associated with future use of steroids; observational association, not proof of causation.
+- **CONTRADICTS** `never-big-enough` <https://pubmed.ncbi.nlm.nih.gov/40367828/>
+  - claim: Scrolling muscle content is harmless if your total screen time is low.
+  - paper: (myth line) Abstract: associations held independent of total social media time. Cross-sectional, so it shows association, not that the content causes harm.
+- **CONTRADICTS** `new-year-not-new-you` <https://doi.org/10.1002/ejsp.674>
+  - claim: It takes 21 days to form a habit.
+  - paper: Abstract: time to 95% of asymptote ranged 18-254 days, 'highlighting that it can take a very long time'. (Presumably phrased in the article as a myth to refute.)
+- **CONTRADICTS** `new-year-not-new-you` <https://doi.org/10.1002/ejsp.674>
+  - claim: Skip one day and you have to start the habit over.
+  - paper: Abstract: missing one opportunity did not materially affect the process. (Presumably a myth statement.)
+- **CONTRADICTS** `new-year-not-new-you` <https://doi.org/10.1016/j.jada.2006.01.003>
+  - claim: Dieting as a teen protects against weight gain later.
+  - paper: (myth line) Abstract: Project EAT, N=2,516 adolescents, 1999 -> 2004; unhealthful weight-control behaviours -> ~1 BMI unit more gain, ~3x overweight risk (OR 2.7 girls / 3.2 boys), binge eating with loss of control (OR 6.4 / 5.9); conclusion 'Dieting and unhealthful weight-control behaviors predict outcomes related to obesity and eating disorders 5 years later'. Dieting-specific effect sizes are not in the abstract (full text unread).
+- **CONTRADICTS** `period-week-plate` <https://doi.org/10.1017/jns.2025.10038>
+  - claim: Everyone gets stronger cravings before their period.
+  - paper: (myth line) Results: PFS total and sub-scores 'did not differ significantly between phases (p > 0.05)' in the whole sample (Table 2, repeated-measures p 0.49 / 0.85); differences tracked PMS status and BMI, not cycle phase.
+- **CONTRADICTS** `plan-died-monday` <https://doi.org/10.1080/08870446.2014.997730>
+  - claim: Three backup plans beat one.
+  - paper: (myth line) The article marks this false. The paper tested only two plans (A+B) vs one vs none; a second plan made results worse. Three plans were not tested.
+- **CONTRADICTS** `plan-died-monday` <https://doi.org/10.1177/0146167210390523>
+  - claim: 'If I'm stressed, then I won't snack' is a strong plan.
+  - paper: (myth line) Abstract: negating implementation intentions 'are ineffective' and can produce ironic rebound.
+- **CONTRADICTS** `plan-died-monday` <https://doi.org/10.1177/1745691616652873>
+  - claim: Willpower drains like a fuel tank by evening.
+  - paper: (myth line) The resource-depletion ('limited fuel') effect was ~zero in this preregistered multi-lab test. Note: the paper tests a lab dual-task paradigm, not time-of-day; 'by evening' is not tested.
+- **CONTRADICTS** `pots-salt-and-water` <https://pubmed.ncbi.nlm.nih.gov/33926653/>
+  - claim: High salt made POTS heart rates completely normal in the trial.
+  - paper: (myth line) Results: on HS diet upright HR (117 vs 85 bpm) and delta-HR (46 vs 19 bpm) stayed higher in POTS than controls; salt reduced but did not normalise them.
+- **CONTRADICTS** `pressure-pill-or-plate` <https://pubmed.ncbi.nlm.nih.gov/11136953/>
+  - claim: DASH-Sodium proved the diet prevents heart attacks.
+  - paper: (myth line) Outcome was blood pressure only over 30-day periods; Conclusions: 'Long-term health benefits will depend on the ability of people to make long-lasting dietary changes'. No heart-attack outcomes.
+- **CONTRADICTS** `pressure-pill-or-plate` <https://pubmed.ncbi.nlm.nih.gov/33933205/>
+  - claim: A 5-point drop is too small to bother with.
+  - paper: (myth line) A 5 mmHg SBP reduction gave ~10% relative reduction in major cardiovascular events (HR 0.89-0.91).
+- **CONTRADICTS** `pressure-pill-or-plate` <https://pubmed.ncbi.nlm.nih.gov/34459569/>
+  - claim: Potassium salt substitutes are fine for everyone.
+  - paper: (myth line) Methods: people (or household members) with serious kidney disease, potassium-sparing diuretics or potassium supplements were excluded; Discussion notes no renal/potassium screening, so the safety result does not extend to those groups.
+- **CONTRADICTS** `protein-spread-or-total` <https://doi.org/10.1016/j.xcrm.2023.101324>
+  - claim: Your body can only use 30 g of protein at a time.
+  - paper: (myth line) Discussion: data 'do not provide any evidence for an upper limit' and refute oxidation as a sink for excess amino acids; 100 g was used for muscle and whole-body protein synthesis over a longer period.
+- **CONTRADICTS** `protein-spread-or-total` <https://pubmed.ncbi.nlm.nih.gov/25352437/>
+  - claim: Even protein meals beat a skewed day in every study.
+  - paper: (myth line) This trial found no effect of even vs skewed protein distribution on net balance or MPS, so 'even meals beat a skewed day in every study' is false for at least this study.
+- **CONTRADICTS** `protein-spread-or-total` <https://pubmed.ncbi.nlm.nih.gov/32429355/>
+  - claim: Spreading protein is pointless for everyone.
+  - paper: (myth line) Conclusion: for adults with marginal/inadequate intake (<0.80 g/kg/d), balancing protein across breakfast and lunch may be a practical way to raise total intake - so not pointless for everyone.
+- **CONTRADICTS** `quit-smoking-kitchen` <https://pubmed.ncbi.nlm.nih.gov/23483176/>
+  - claim: If you gain weight after quitting, the health benefit is cancelled.
+  - paper: (myth line) Conclusion: weight gain after cessation 'did not modify this association', supporting 'a net cardiovascular benefit of smoking cessation despite subsequent weight gain'.
+- **CONTRADICTS** `rest-day-is-training` <https://pubmed.ncbi.nlm.nih.gov/32496431/>
+  - claim: Exercise addiction is rare enough to ignore.
+  - paper: (myth line) Prevalence 5.0-8.1% across subgroups (6.2% average) - not negligible.
+- **CONTRADICTS** `rest-day-is-training` <https://pubmed.ncbi.nlm.nih.gov/35103950/>
+  - claim: Among 1,017 fitness center users, orthorexia scores were highest in those using the gym for less than a year.
+  - paper: Same as above: highest ORTO-R score = lowest orthorexia tendency (lower score = higher pathology); highest tendency was in 1-3 year users per the paper's Conclusions.
+- **CONTRADICTS** `rest-day-is-training` <https://pubmed.ncbi.nlm.nih.gov/37752011/>
+  - claim: Eating less on rest days is harmless if you're training hard.
+  - paper: (myth line) Paper does not discuss rest days specifically; it describes unintentional LEA (failing to raise intake with training) and short-term LEA over days to weeks as producing REDs signs.
+- **CONTRADICTS** `rest-day-is-training` <https://doi.org/10.1007/s40279-016-0543-8>
+  - claim: Training the same muscle every day is proven best for growth.
+  - paper: (myth line) Abstract: studies compared 1-3 days/week only; whether 3x beats 2x 'remains to be determined'; nothing on daily training.
+- **CONTRADICTS** `rice-stays-bowl-changes` <https://doi.org/10.7759/cureus.39698>
+  - claim: In one small Nepali-American survey, rice alone explained the diabetes.
+  - paper: (myth line) The paper found rice increase alone was NOT significantly associated with diabetes; only the rice + less activity combination was.
+- **CONTRADICTS** `rice-stays-bowl-changes` <https://diabetesjournals.org/care/article/38/1/150/37769/>
+  - claim: If you're thin, you don't need a diabetes test.
+  - paper: (myth line) The paper rebuts it: Asian Americans get type 2 diabetes at lower BMI, and the paper recommends testing from BMI 23.
+- **CONTRADICTS** `same-food-every-day` <https://pubmed.ncbi.nlm.nih.gov/40362765/>
+  - claim: There's lots of research on how autistic adults eat.
+  - paper: (myth line) Introduction: publications relating to adults 'are scarce or practically non-existent'; abstract: information on adults remains scarce.
+- **CONTRADICTS** `skin-and-food` <https://doi.org/10.1371/journal.pone.0032988>
+  - claim: Some foods can make your skin fairer.
+  - paper: (myth line) The study found lightness (L*) fell slightly as fruit/veg intake rose, i.e. slightly darker/more golden, not fairer.
+- **CONTRADICTS** `skin-and-food` <https://doi.org/10.3390/nu10081049>
+  - claim: Dairy causes acne.
+  - paper: (myth line) All 14 studies observational; authors report association only and urge caution due to heterogeneity and bias; causation not established.
+- **CONTRADICTS** `skin-and-food` <https://pubmed.ncbi.nlm.nih.gov/37917151/>
+  - claim: Skin-lightening creams are harmless.
+  - paper: (myth line) 60% of users reported adverse effects.
+- **CONTRADICTS** `skin-and-food` <https://doi.org/10.1016/j.amjmed.2025.04.034>
+  - claim: Collagen powder is proven to fight wrinkles.
+  - paper: (myth line) Abstract: no effect in non-industry-funded or high-quality trials; authors conclude no clinical evidence.
+- **CONTRADICTS** `soup-beans-and-cornbread` <https://europepmc.org/articles/PMC5269515>
+  - claim: Diabetes in the belt is only about personal willpower.
+  - paper: (myth line) The study attributes diabetes prevalence differences to community-level factors (obesity, inactivity, recreation facilities, natural amenities, economic hardship), not individual willpower; ecological design, so it does not test individual behaviour.
+- **CONTRADICTS** `soup-beans-and-cornbread` <https://pubmed.ncbi.nlm.nih.gov/26260732/>
+  - claim: Soup beans and greens are part of the risky "Southern" pattern.
+  - paper: (myth line) Table 1 (PMC page, column positions): beans load on Convenience (0.36) and Plant-based (0.38), not Southern; green leafy vegetables load NEGATIVELY on Southern (-0.22) and positively on Plant-based (0.49) and Alcohol and Salad (0.48). Soup loads on Convenience/Plant-based. So beans and greens are not part of the Southern pattern.
+- **CONTRADICTS** `surprises-from-the-lab` <https://pubmed.ncbi.nlm.nih.gov/27474142/>
+  - claim: Willpower runs out by evening, so plan around an empty tank.
+  - paper: (myth line) The replication found an ego-depletion effect indistinguishable from zero in a sequential-task paradigm; it does not test time of day, so it undercuts the 'limited resource' premise rather than an 'evening' claim specifically.
+- **CONTRADICTS** `surprises-from-the-lab` <https://pubmed.ncbi.nlm.nih.gov/30700403/>
+  - claim: Adding breakfast helps weight loss.
+  - paper: (myth line) Meta-analysis found a small weight difference favouring breakfast skippers (0.44 kg) and higher intake with breakfast; authors conclude caution recommending breakfast for weight loss.
+- **CONTRADICTS** `surprises-from-the-lab` <https://pubmed.ncbi.nlm.nih.gov/30827911/>
+  - claim: A Sunday lie-in undoes a week of short nights.
+  - paper: (myth line) Weekend recovery (~1.1 h extra sleep) did not prevent reduced insulin sensitivity, later eating or weight gain once short sleep resumed.
+- **CONTRADICTS** `surprises-from-the-lab` <https://pubmed.ncbi.nlm.nih.gov/35247352/>
+  - claim: You need 10,000 steps a day to get any benefit.
+  - paper: (myth line) Discussion: mortality benefits, particularly for older adults, seen below 10,000 steps/day; Q2 (median 5,801 steps) already had HR 0.60 vs Q1; 10,000 target described as originating from a Japanese marketing campaign.
+- **CONTRADICTS** `the-11pm-reset-plan` <https://doi.org/10.1016/j.eatbeh.2017.02.002>
+  - claim: Calorie apps are proven to cause eating disorders.
+  - paper: (myth line) Abstract reports associations only, called preliminary.
+- **CONTRADICTS** `the-amylase-mirage` <https://doi.org/10.1159/000549221>
+  - claim: A 2026 pilot from the Philippines' Expanded National Nutrition Survey (digital PCR, 6-18 copies) found higher rice intake associated with higher AMY1 copy number (p = 0.035).
+  - paper: The abstract says 'Higher rice intake was significantly associated with increased AMY1 CNV (p = 0.035)', but the paper's own Table 1 shows the OPPOSITE direction: low-CNV (6-9) / high-CNV (>10) counts by rice tertile = T1 4/6, T2 5/6, T3 8/1, i.e. the highest-rice tertile is mostly LOW copy number. Chi-square p=0.035 is for the distribution, not a direction. Also n=30 only (claim omits), dichotomised at a data-driven cut. Recommend: report as 'an association (p=0.035, n=30) whose direction the paper's abstract and Table 1 disagree on', or drop. Epub date is Nov 2025.
+- **CONTRADICTS** `the-amylase-mirage` <https://pubmed.ncbi.nlm.nih.gov/26098870/>
+  - claim: Fewer amylase copies make you gain weight.
+  - paper: (myth line) Usher found no association between amylase copy number (AMY1, AMY2A, AMY2B) and obesity/BMI in ~3,500 people with >99% power; the paper refutes the claim.
+- **CONTRADICTS** `the-amylase-mirage` <https://pubmed.ncbi.nlm.nih.gov/30272210/>
+  - claim: The extra copies arrived with farming.
+  - paper: (myth line) Paper finds AMY1 copy number was already high in pre-agricultural Mesolithic hunter-gatherers (mean 7.2, same as today); the expansion predates farming.
+- **CONTRADICTS** `the-day-after-the-feast` <https://doi.org/10.1017/S0007114519000205>
+  - claim: After a big feast, your appetite drops the next day to balance it out.
+  - paper: (myth line) As above: no compensatory change in appetite, gut hormones or ad libitum intake the next day.
+- **CONTRADICTS** `the-first-ordinary-morning` <https://pubmed.ncbi.nlm.nih.gov/10727591/>
+  - claim: Everyone gains a huge amount over the holidays.
+  - paper: (myth line) Discussion: 'large weight gains over the winter holiday season were not the norm'; 55% within 1 kg; fewer than 10% gained >=2.27 kg.
+- **CONTRADICTS** `the-first-ordinary-morning` <https://pubmed.ncbi.nlm.nih.gov/24662697/>
+  - claim: Averages describe what happened to you.
+  - paper: (myth line) Abstract: individual range was large, so the 0.5 kg average does not describe any one person.
+- **CONTRADICTS** `the-mthfr-industry` <https://pubmed.ncbi.nlm.nih.gov/11470726/>
+  - claim: Low B12 in Pune adults was mostly explained by the MTHFR gene.
+  - paper: (myth line) Only 2.5% were MTHFR 677TT homozygous; the authors say the deficiency was 'only partly explained by the vegetarian diet' and do not attribute it to MTHFR.
+- **CONTRADICTS** `the-mthfr-industry` <https://pubmed.ncbi.nlm.nih.gov/23288205/>
+  - claim: You should get an MTHFR test as part of a routine check.
+  - paper: (myth line) Abstract: MTHFR testing 'should not be ordered as a part of a routine evaluation for thrombophilia'.
+- **CONTRADICTS** `the-voice-after-dessert` <https://doi.org/10.1016/j.appet.2023.107009>
+  - claim: Being kind to yourself guarantees there won't be another slip.
+  - paper: Myth line the article rebuts; the paper refutes it as intended: self-compassion did not predict a lower likelihood of a same-day lapse.
+- **CONTRADICTS** `tortilla-stays` <https://doi.org/10.1089/heq.2018.0105>
+  - claim: In the big US study, Mexican-heritage adults had the lowest diet quality.
+  - paper: (myth line) Quiz item marked false in the article. Table 2: Mexicans had the highest HEI (71.14); Puerto Ricans the lowest (56.45).
+- **CONTRADICTS** `unsolved-nutrition` <https://doi.org/10.1001/jamainternmed.2021.8098>
+  - claim: Sleeping an extra hour is proven to keep cutting how much you eat for a year.
+  - paper: Trial lasted 2 weeks; Limitations: 'The study did not provide information on how long healthy sleep habits could be maintained over longer periods.' The 12-kg/3-year figure is a model projection 'if the effects were sustained', not an observation. (Presumably phrased in the article as a myth to refute.)
+- **CONTRADICTS** `unsolved-nutrition` <https://doi.org/10.1016/j.cell.2019.12.025>
+  - claim: Mouse microbiome-transfer studies prove microbes cause human disease.
+  - paper: Myth line the article debunks; the paper refutes it as intended (abstract argues HMA transfer results overstate causality).
+- **CONTRADICTS** `unsolved-nutrition` <https://doi.org/10.3389/fnut.2019.00017>
+  - claim: Dahi before bed is proven to build muscle like casein drinks.
+  - paper: (myth line) The review covers casein/whey supplements only; no dahi or yogurt study; long-term muscle benefit shown only in young men with a casein supplement.
+- **CONTRADICTS** `unsolved-nutrition` <https://pubmed.ncbi.nlm.nih.gov/15947721/>
+  - claim: Everyone gains muscle at about the same rate on the same plan.
+  - paper: (myth line) Abstract: 'wide ranges of response ... some subjects showing little to no gain, and others showing profound changes'.
+- **CONTRADICTS** `vacation-mode` <https://pubmed.ncbi.nlm.nih.gov/12003461/>
+  - claim: Diet hard before the trip so you can relax there.
+  - paper: (myth line) Abstract: anticipated dieting triggered overeating in restrained eaters.
+- **CONTRADICTS** `wedding-season` <https://pubmed.ncbi.nlm.nih.gov/10890810/>
+  - claim: One huge reception dinner ruins everything.
+  - paper: (myth line) Paper: a lapse is distinct from relapse and 'the progression from lapse to relapse is not inevitable'.
+- **CONTRADICTS** `wedding-season` <https://pubmed.ncbi.nlm.nih.gov/12003461/>
+  - claim: Promising yourself a diet after the wedding helps you eat less now.
+  - paper: (myth line) Abstract: anticipated dieting increased intake in restrained eaters.
+- **CONTRADICTS** `wedding-season` <https://pubmed.ncbi.nlm.nih.gov/8655907/>
+  - claim: A crash diet before the wedding is harmless if it's short.
+  - paper: (myth line) Abstract warns restriction has unanticipated negative sequelae that 'may outweigh the benefits'; recommends balanced eating without specific restrictions. Paper does not address duration of a diet (abstract only).
+- **CONTRADICTS** `weight-does-the-work` <https://pubmed.ncbi.nlm.nih.gov/15014182/>
+  - claim: With gout, you have to give up dal and spinach.
+  - paper: (myth line) Abstract: purine-rich vegetable intake not associated with increased gout risk; conclusion says moderate intake of purine-rich vegetables is not associated with risk. That dal (lentils/beans) and spinach fall in the paper's purine-rich vegetable category is stated only in the body, which was not read.
+- **CONTRADICTS** `weight-does-the-work` <https://pubmed.ncbi.nlm.nih.gov/32391934/>
+  - claim: Food can replace allopurinol for frequent gout flares.
+  - paper: (myth line) Guideline strongly recommends drug ULT for frequent flares; dietary measures (limit purines, alcohol, weight loss) are only conditional, and cherries/dairy evidence too weak for recommendations.
+- **CONTRADICTS** `weight-does-the-work` <https://pubmed.ncbi.nlm.nih.gov/16682569/>
+  - claim: A strict reflux food-ban list is well proven.
+  - paper: (myth line) Abstract: physiological LES-pressure effects of chocolate, fat, alcohol exist but 'no published evidence of the efficacy of dietary measures'.
+- **CONTRADICTS** `women-who-lift` <https://doi.org/10.1007/s40279-021-01562-2>
+  - claim: Lifting only builds muscle; it does nothing for body fat unless you diet.
+  - paper: Myth line the article rebuts; the paper refutes it as intended: RT without diet change reduced body fat %, fat mass and visceral fat.
+- **CONTRADICTS** `women-who-lift` <https://pubmed.ncbi.nlm.nih.gov/37752011/>
+  - claim: Eating less makes your training better.
+  - paper: (myth line) Paper: LEA may bring short-term 'positive' results but problematic LEA leads to negative performance outcomes (REDs Performance Conceptual Model; males section notes negative performance outcomes and decreased lean mass accrual).
+- **CONTRADICTS** `women-who-lift` <https://pubmed.ncbi.nlm.nih.gov/32218059/>
+  - claim: Women gain muscle at a much lower relative rate than men on the same programme.
+  - paper: (myth line) Abstract: no significant sex difference in hypertrophy (ES 0.07, P=0.31).
+- **CONTRADICTS** `youre-not-the-average` <https://pubmed.ncbi.nlm.nih.gov/25823596/>
+  - claim: A change did nothing for me in two weeks, so I'm a non-responder.
+  - paper: (myth line) The paper argues an individual's apparent non-response cannot be read from their own change score, because within-subject random variation and regression to the mean can produce it; it does not discuss a two-week window specifically.
+- **CONTRADICTS** `youre-not-the-average` <https://pubmed.ncbi.nlm.nih.gov/39755436/>
+  - claim: One glucose-monitor reading tells me how my body handles that food.
+  - paper: (myth line) Low within-person reliability (ICC 0.17-0.28; wide Bland-Altman limits ~ +/-30 mg/dL); authors: two measurements are too few even under metabolic-ward conditions.
+- **NOT IN PAPER** `evolution-timescale` <https://jamanetwork.com/journals/jama/article-abstract/319273>
+  - claim: Wilder 1956 (JAMA, history of US flour enrichment): the practice of making white flour by roller milling was introduced about 1870.
+  - paper: UNVERIFIED: paper not readable (no abstract exists; publisher bot wall). Bibliographic details (author, year, journal, title) confirmed via PubMed/Crossref only; the 1870 date and wording not checked.
+- **NOT IN PAPER** `festival-season` <https://pubmed.ncbi.nlm.nih.gov/15885242/>
+  - claim: After a feast, skip breakfast to make up for it.
+  - paper: (myth line) The study did not test skipping breakfast or any deliberate compensation; it only shows spontaneous intake did not drop after overfeeding.
+- **NOT IN PAPER** `food-industry-timeline` <https://jamanetwork.com/journals/jama/article-abstract/319273>
+  - claim: Wilder 1956 (JAMA): white flour by roller milling was introduced about 1870; the more refined flour contained much less of the grain's coatings and thus less vitamins and minerals.
+  - paper: UNVERIFIED: as above; text not seen.
+- **NOT IN PAPER** `grandma-was-right` <https://pubmed.ncbi.nlm.nih.gov/19230946/>
+  - claim: Copper-pot water is healthier.
+  - paper: (myth line) No health outcome tested; the paper shows only culture-based killing of added bacteria in the lab (authors do suggest household purification potential).
+- **NOT IN PAPER** `how-eating-changed` <https://jamanetwork.com/journals/jama/article-abstract/319273>
+  - claim: Wilder 1956 (JAMA): white flour by roller milling was introduced about 1870; the more refined white flour contained much less of the coatings of the wheat grain and thus less vitamins and minerals.
+  - paper: UNVERIFIED: as above; text not seen.
+- **NOT IN PAPER** `kitchen-lab` <https://doi.org/10.3390/metabo14110585>
+  - claim: Cooled rice is proven to have more resistant starch.
+  - paper: (myth line) This study tested chickpea pasta, not rice. Caution for the article: the Discussion cites other studies reporting that cooling (10-24 h) and reheating rice DID raise RS vs fresh rice (refs 13, 44, 50; second sources not read), so 'myth' framing should be 'not shown by this study', not 'false'.
+- **NOT IN PAPER** `lose-fat-keep-your-mind` <https://doi.org/10.1016/j.eatbeh.2017.02.002>
+  - claim: You have to track every bite for a plan to work.
+  - paper: (myth line) The study does not test whether plans work with or without tracking; it only reports tracker use associated with ED symptoms.
+- **NOT IN PAPER** `pressure-pill-or-plate` <https://pubmed.ncbi.nlm.nih.gov/11136953/>
+  - claim: Low-salt DASH can lower blood pressure about as much as a pill.
+  - paper: Abstract makes no comparison with drug therapy; full text (where a discussion comparison may exist) not read because NEJM returned 403.
+- **NOT IN PAPER** `the-car-is-the-kitchen` <https://doi.org/10.1542/peds.2010-1440>
+  - claim: Family dinner only counts if it's cooked and early.
+  - paper: (myth line) The meta-analysis defines exposure only by number of shared family meals per week; it does not test whether meals were home-cooked or their timing, so it neither supports nor refutes the myth directly.
+- **NOT IN PAPER** `the-day-after-the-feast` <https://doi.org/10.1037/a0013644>
+  - claim: Skipping breakfast is a smart way to make up for last night.
+  - paper: (myth line) The paper never studies breakfast or skipping a single meal. The interview item mentions 'skipping at least two meals in a row', but footnote 1 says interviewers were trained to code a fasting episode only when the participant ate nothing for about 24 h or longer. So it supports a caution about compensatory fasting after overeating, not a finding about one skipped breakfast; the article should keep the cited claim at that strength.
+- **NOT IN PAPER** `wedding-season` <https://pubmed.ncbi.nlm.nih.gov/18028513/>
+  - claim: A normal stomach has passed on over 90% of a light test meal within four hours.
+  - paper: UNVERIFIED: not in the abstract (abstract says only: low-fat egg-white meal, imaging at 0, 1, 2 and 4 h). The normal-value cut-off (4-h retention >10% = delayed) is in the body, which could not be opened; claim not checked against text.
+- **PARTLY** `after-a-bad-night` <https://doi.org/10.1038/ejcn.2016.201>
+  - claim: Short sleep tends to make people eat more the next day.
+  - paper: Abstract: EI increased 'following PSD' (+385 kcal/day pooled); timing in the included trials (same day vs next day) is not stated in the abstract, so 'the next day' is not checked.
+- **PARTLY** `ask-ai-better` <https://pubmed.ncbi.nlm.nih.gov/41097121/>
+  - claim: Five chatbots estimated calories and macronutrients of convenience meals at 70–90% accuracy but consistently underestimated sodium and saturated fat.
+  - paper: The claim repeats the abstract's wording (accuracy 70-90%; sodium and saturated fat 'severely underestimated'), but the paper's own Table 4 does not show that. Estimate as % of label: sodium 83.4-104.6% across the five bots (Claude 104.6%, Gemini 100.1%), saturated fat 35.1-105.1% (ChatGPT 103.7%, Gemini 105.1%, only Copilot far under at 35.1%). Fat was overestimated up to 200.6% (Gemini) and carbohydrate ranged 39.3-136.3%, so '70-90% accuracy' doesn't describe the table either. What the body does support is that sodium estimates were UNSTABLE (repeat-query coefficient of variation 21.7-69.2%, Table 2). Small study: 8 Taiwanese ready-to-eat meals, labels taken as the reference. Suggested rewording: 'calorie and macronutrient estimates were often off by a fifth or more, and sodium estimates varied widely from one asking to the next.'
+- **PARTLY** `aunty-comments` <https://doi.org/10.1016/j.bodyim.2015.07.001>
+  - claim: Women with negative body image who focused on body functionality through writing gained appearance satisfaction and body appreciation compared with a control programme.
+  - paper: Results: appearance satisfaction Group effect p=.038 (primary, alpha .05) supported. Body appreciation Group effect p=.013, which the authors call 'only marginally significant' against their pre-set alpha of .01 for secondary outcomes. Sample: 81 women aged 18-30, three 15-min writing assignments vs active 'creativity' control.
+- **PARTLY** `bones-drug-or-dairy` <https://pubmed.ncbi.nlm.nih.gov/28975661/>
+  - claim: LIFTMOR authors report the training was efficacious with no serious adverse events under highly supervised conditions in otherwise healthy postmenopausal women with low to very low bone mass.
+  - paper: Abstract wording is 'HiRIT was efficacious and induced no adverse events under highly supervised conditions for our sample of otherwise healthy postmenopausal women with low to very low bone mass', while also reporting one minor adverse event. 'No serious adverse events' is our reconciliation, not the authors' phrase.
+- **PARTLY** `broth-pickle-salt` <https://doi.org/10.1017/s136898002200218x>
+  - claim: Kwong et al. 2023, Public Health Nutrition (systematic review, WHO European Region): 52 of 53 countries reported salt intake above the WHO recommended maximum; Eastern European and Central Asian countries had the highest average intakes, Western and Northern Europe the lowest; underestimation is very likely.
+  - paper: Results: 'it was estimated that fifty-two out of fifty-three countries ... have a daily mean adult salt intake above the WHO recommended level of 5 g/d'; intakes 5.39-18.51 g men, 4.27-16.14 g women; Discussion: East-West gradient, Eastern Europe and Central Asia highest, Western and Northern Europe lowest; abstract: 'underestimations are very likely'. The one wording difference: only 50 of the 53 countries had their own data; Kyrgyzstan, Monaco and San Marino were imputed from Kazakhstan, France and Italy, so 'estimated' rather than 'reported' for 52/53. The paper goes further than the claim: it says it is 'highly possible that none of the fifty-three Member States' actually meets 5 g/d.
+- **PARTLY** `bulk-without-the-junk` <https://doi.org/10.1136/bjsports-2023-106807>
+  - claim: Currier et al. 2023 network meta-analysis (119 hypertrophy studies, n=3364): all resistance-training prescriptions were superior to non-exercise control for hypertrophy.
+  - paper: Abstract says 'All RTxs were superior to CTRL', but Results (Fig 3B text) report that for hypertrophy the 95% credible interval crossed zero for HS2 (0.10, -0.57 to 0.80), HS3 (0.34, -0.02 to 0.71) and HM1 (0.40, -0.35 to 1.17). Safer: 'every prescription's estimate favoured training over no exercise; most were clearly better'.
+- **PARTLY** `commit-to-the-comeback` <https://pubmed.ncbi.nlm.nih.gov/10890810/>
+  - claim: Larimer, Palmer & Marlatt 1999: the relapse-prevention model treats the abstinence violation effect as an immediate cause of relapse; managing lapses and reframing how the person sees the relapse process are core interventions.
+  - paper: Paper lists the AVE among 'immediate determinants' that 'can contribute to relapse' and says it 'may influence whether a lapse leads to relapse'; 'immediate cause' is stronger than the paper. Managing lapses and restructuring perceptions of the relapse process are listed among specific interventions (SUPPORTS for that half).
+- **PARTLY** `cravings-arent-a-vitamin-message` <https://doi.org/10.1007/s13668-020-00326-0>
+  - claim: Banning a food outright is the best way to stop craving it.
+  - paper: Myth line. The paper rebuts it for SHORT-TERM bans (1-14 day selective deprivation raises cravings), but also reports that eating craved foods less often over several weeks may decouple learned associations and reduce craving (caloric restriction section, Apolzan et al.). So it does not simply refute bans; the rebuttal should be limited to short-term bans.
+- **PARTLY** `crunch-week-three-night-pot` <https://doi.org/10.1007/s11524-012-9678-6>
+  - claim: In 24,861 full-time urban workers, an extra 60 minutes of daily commuting was associated with about 6% less time on health-related activities, with sleep losing the most.
+  - paper: Abstract/Results: cross-section of 24,861 full-time workers in urban counties (ATUS 2003-2010); +60 min commuting above average associated with a 6% decrease in aggregate health-related activities. Sleep gives the largest share of commuting MINUTES (28-35%), but in percentage terms sleep falls least: a +1 h rise (to 120 min) gives -23% physical activity, -17% food preparation, -8% family eating, only -3% sleep. 'Sleep losing the most' is true only in absolute minutes; say so.
+- **PARTLY** `cuts-burns-first-aid` <https://doi.org/10.1016/j.jemermed.2012.11.092>
+  - claim: Smith et al. 2013 (NEISS, 1990–2008): about 434,259 knife-related injuries treated in US EDs a year; fingers/thumbs 66%; cooking/kitchen knives 36% of cases where knife type was known.
+  - paper: Abstract: 434,259 (95% CI 427,198-441,322) injuries/yr; fingers/thumbs 66% (5,447,467/8,249,410); cooking/kitchen knives 36% (900,812/2,481,994 with known type). Numbers match, but the paper has a single author (Smith GA), so 'Smith et al.' is inaccurate.
+- **PARTLY** `dahi-before-bed` <https://doi.org/10.3389/fnut.2019.00017>
+  - claim: Snijders et al. 2019 review (Maastricht group): applied over prolonged resistance training, pre-sleep protein had a beneficial effect on gains in muscle mass and strength.
+  - paper: Matches the abstract's conclusion. Body 'Long Term Effect' section: one 12-week study in healthy young men (27.5 g casein/hydrolysate vs non-protein placebo) was positive; a later 12-week study in healthy older men (20 g whey + leucine after exercise and pre-sleep) found NO benefit on mass or strength. Benefit is shown in young men, not established in older adults.
+- **PARTLY** `dahi-before-bed` <https://doi.org/10.3389/fnut.2019.00017>
+  - claim: Snijders et al. 2019: protein consumed before sleep does not appear to reduce appetite at breakfast the following day and does not change resting energy expenditure.
+  - paper: Abstract says exactly this. Body nuance: one cited study found ANY caloric pre-sleep drink (protein or carbohydrate) raised next-morning resting energy expenditure vs a non-caloric placebo in young men; protein vs carbohydrate did not differ. In overweight/obese women a pre-sleep drink increased next-morning satiety and slightly raised insulin/HOMA-IR.
+- **PARTLY** `decide-before-youre-hungry` <https://doi.org/10.1509/jmr.14.0234>
+  - claim: VanEpps, Downs & Loewenstein 2015 (J Marketing Research), three field studies: longer delays between ordering and picking up lunch were associated with fewer calories; advance orders had about 100 fewer calories (about 10%) than orders for immediate consumption.
+  - paper: Study 1 (secondary data) found longer delays associated with fewer calories; Study 2 (randomised delay) only a marginally significant ~5% reduction; the ~100 calorie (~10%) reduction is from Study 3 only (university, advance vs immediate). Published 2016 (JMR 53(3)), not 2015 (online-first 2015).
+- **PARTLY** `drinks-first` <https://doi.org/10.1017/S0007114518003677>
+  - claim: Kwok 2019 meta-analysis of 22 studies (701 adults, mostly 18–37): alcoholic drinks increased food energy intake compared with non-alcoholic drinks.
+  - paper: 22 studies / 701 participants is the systematic review; the pooled increase in food energy intake (+343 kJ, 95% CI 161-525, about 82 kcal) comes from a meta-analysis of 12 studies / 417 participants, with substantial heterogeneity. Per study, most showed no significant change (e.g. 8 of 12 vs no-energy comparators unchanged, 3 increased). Paper says generalisability is limited to 18-37 (not 'mostly'). Suggest: 'A review of 22 studies (701 adults aged 18-37); pooling 12 of them, alcoholic drinks increased food intake by about 340 kJ'.
+- **PARTLY** `drinks-first` <https://doi.org/10.1017/S0007114518003677>
+  - claim: Kwok 2019: food intake did not decrease after alcohol; there was no compensation for the energy in alcoholic drinks.
+  - paper: Abstract/Discussion: 'Studies consistently demonstrated no compensation ... dietary energy intake not decreasing'. But Results report one study (ref 11) in which food energy intake fell significantly with a high-dose alcoholic drink; the review's overall conclusion is still no appropriate compensation.
+- **PARTLY** `drinks-first` <https://doi.org/10.1017/S0007114518003677>
+  - claim: Alcohol makes people eat more food.
+  - paper: On average yes (pooled +343 kJ food energy, acute lab studies in adults 18-37), but individual studies mostly found no significant change and heterogeneity was high; 'makes people eat more' overstates a modest, variable acute effect.
+- **PARTLY** `drinks-first` <https://doi.org/10.1016/j.physbeh.2006.09.028>
+  - claim: Caton 2007: in 11 men, wine as an aperitif or with lunch increased lunch intake, mainly through the starter.
+  - paper: Abstract: 11 men; lunch EI higher with wine (aperitif 6436, co-ingestion 6254 vs control 5125 kJ, p<0.01); 'in particular, intake of the starter was enhanced'. 'Mainly through the starter' is a slight stretch: abstract does not quantify the starter share of the excess.
+- **PARTLY** `drinks-first` <https://doi.org/10.1016/j.physbeh.2006.09.028>
+  - claim: Most of the extra eating happens at the starters.
+  - paper: Abstract says only that starter intake was enhanced and wine stimulated intake early in the meal; it does not say MOST of the extra intake was at the starter, and it is one lab study of 11 men with a garlic-bread starter.
+- **PARTLY** `faith-vegetarian` <https://doi.org/10.1038/s41387-018-0022-4>
+  - claim: Chiu et al. 2018: participants were non-smoking, non-alcohol-drinking Buddhists followed in an observational cohort; Orlich et al. 2013 is also a prospective observational cohort.
+  - paper: First half fully supported: Methods exclude everyone who had ever used cigarettes (n 691) or alcohol (n 606); participants are Tzu Chi Buddhist volunteers in Taiwan; design is a prospective cohort (Cox regression), not a trial. Second half concerns Orlich et al. 2013 (Adventist Health Study-2), which this paper only cites - second source not read here.
+- **PARTLY** `faith-vegetarian` <https://pubmed.ncbi.nlm.nih.gov/27886704/>
+  - claim: Academy of Nutrition and Dietetics (2016 position): vegans need reliable sources of vitamin B-12, such as fortified foods.
+  - paper: Abstract: 'Vegans need reliable sources of vitamin B-12, such as fortified foods or supplements.' Our sentence drops 'or supplements' (consistent with Relish's no-supplements stance, but the source names both).
+- **PARTLY** `festival-season` <https://pubmed.ncbi.nlm.nih.gov/10890810/>
+  - claim: All-or-nothing thinking turns a lapse into a relapse; the next choice is a fresh, ordinary one.
+  - paper: The phrase 'all-or-nothing thinking' and the 'fresh, ordinary choice' do not appear. The paper's AVE is about attributing a lapse to personal failure or stable global causes (e.g. 'I have no willpower'), which 'may' lead to relapse; the progression 'is not inevitable'. Reasonable paraphrase, but not the paper's words; alcohol context.
+- **PARTLY** `first-year-retired` <https://doi.org/10.1093/nutrit/nuv024>
+  - claim: Eating alone every day can narrow what you eat.
+  - paper: The review studies LIVING alone (household composition), not eating meals alone; it reports lower diversity of food intake in people living alone, observational and with mixed results. Wording 'can' is appropriately hedged, but the exposure differs.
+- **PARTLY** `food-and-mood-careful` <https://pubmed.ncbi.nlm.nih.gov/29215971/>
+  - claim: HELFIMED (RCT, 152 adults with depression): Mediterranean-style food hampers and cooking workshops plus fish oil supplements produced a greater reduction in depression at 3 months, sustained at 6 months; the fish oil co-intervention confounds attribution to food.
+  - paper: Abstract/Methods: 152 adults with SELF-REPORTED depression (only 38% had a diagnosis; 36% on antidepressants); fortnightly hampers + cooking workshops 3 months + fish oil 6 months vs social groups; greater depression reduction at 3 months (t=-2.24, P=0.03), sustained at 6 months; only 95 completed 3-month and 85 the 6-month assessment (higher dropout in control). Differs: "adults with depression" overstates (self-report); the fish-oil confound is Relish's reading - authors tried to separate it with erythrocyte omega-3 and also credit the social component.
+- **PARTLY** `forward-checker` <https://pubmed.ncbi.nlm.nih.gov/25456022/>
+  - claim: Jeera water has not been studied; one Iranian trial gave 88 women 3 g of cumin powder in yogurt daily alongside weight-loss counselling.
+  - paper: Abstract supports the trial description: RCT, 88 overweight/obese women (Shahid Sadoughi University, Iran), 3 g/d cumin powder with yogurt at two meals for 3 months vs yogurt alone, both groups got weight-loss nutrition counselling. 'Jeera water has not been studied' is an absence claim about the literature that this paper cannot confirm (not in paper).
+- **PARTLY** `glow-up-without-the-crash` <https://doi.org/10.1016/j.bodyim.2015.07.001>
+  - claim: Women with negative body image who focused on body functionality through writing gained appearance satisfaction and body appreciation compared with a control programme.
+  - paper: As above: appearance satisfaction significant; body appreciation p=.013, marginal against the authors' own .01 threshold.
+- **PARTLY** `glow-up-without-the-crash` <https://doi.org/10.1371/journal.pone.0032988>
+  - claim: Increased fruit and vegetable intake produced perceptibly healthier skin colour in Caucasian participants within six weeks; the study was Unilever-funded.
+  - paper: Conclusion: 'perceptibly beneficial effects on Caucasian skin appearance within six weeks' (observational within-subject correlation, n=35, 34 Caucasian). Funding: Economic and Social Research Council AND Unilever R&D USA, so co-funded, not solely Unilever-funded. 'Produced' is causal wording for a correlational design.
+- **PARTLY** `grandmas-food-isnt-the-problem` <https://doi.org/10.2337/dc09-0278>
+  - claim: Chesla et al. 2009 (Diabetes Care, 20 immigrant Chinese American couples): dietary advice conflicted with long-held food beliefs and family roles; recommendations are more likely to be accepted when they respect cultural ideas of balance and traditional food customs.
+  - paper: Design/Results match (20 foreign-born couples, n=40; dietary prescriptions challenged food beliefs; management challenged family roles). But 'more likely to be accepted' was not measured: this is a qualitative interview study and the authors only say framing recommendations to include balance and food rituals 'is warranted'. Suggest 'the authors recommend framing advice around ...'.
+- **PARTLY** `gut-trouble` <https://doi.org/10.1136/gutjnl-2021-325214>
+  - claim: Low-FODMAP has decent trial evidence for IBS.
+  - paper: 13 RCTs and ranked first, but GRADE quality of evidence was LOW for low FODMAP (no RCT at low risk of bias across all domains, imprecision, possible publication bias; Egger P=0.043). 'Decent' overstates unless the low certainty is stated.
+- **PARTLY** `gym-beginner-plate` <https://doi.org/10.1016/j.bodyim.2015.07.001>
+  - claim: Women with negative body image who did writing exercises focused on body functionality gained appearance satisfaction and body appreciation compared with a control programme.
+  - paper: As above: appearance satisfaction significant; body appreciation marginal (p=.013 vs alpha .01).
+- **PARTLY** `gym-beginner-plate` <https://pubmed.ncbi.nlm.nih.gov/26874647/>
+  - claim: Motivations related to weight loss, hypertrophy, health and aesthetics were associated with higher risk of abandoning the gym.
+  - paper: Abstract says these motivations 'are related to risk of abandonment' but does not give the direction (higher vs lower) for each; 'higher' cannot be confirmed without the regression table (not read).
+- **PARTLY** `his-plate-too` <https://academic.oup.com/humupd/article/23/4/371/3065317>
+  - claim: A systematic review of 35 mostly observational studies stresses that associations cannot establish causation and calls for large cohorts and well-designed RCTs.
+  - paper: Results: 35 articles included. Wider implications and Conclusions: 'observational studies may prove associations but not demonstrate causation ... need to be confirmed with large prospective cohort studies and especially with well-designed randomized controlled clinical trials'. The difference: the review included ONLY observational studies (it is subtitled 'a systematic review of observational studies': cross-sectional, case-control, prospective and retrospective), so 'mostly observational' should read 'observational'.
+- **PARTLY** `his-plate-too` <https://pubmed.ncbi.nlm.nih.gov/27113031/>
+  - claim: Quitting smoking is one of the clearest things he can do.
+  - paper: Abstract shows an association in observational data; no quitting/cessation analysis is reported in the abstract. The advice is a reasonable inference, not a finding of this paper.
+- **PARTLY** `how-we-know` <https://doi.org/10.1001/jamainternmed.2016.5394>
+  - claim: Kearns, Schmidt & Glantz 2016: the Sugar Research Foundation set the objective of, contributed articles to and received drafts of a 1965 NEJM review; its funding and role were not disclosed.
+  - paper: Funding/role/drafts supported (abstract: 'The SRF set the review's objective, contributed articles for inclusion, and received drafts. The SRF's funding and role was not disclosed.'). But the date is wrong: the SRF approved and funded the project (Project 226) in July 1965; the two-part review by McGandy, Hegsted and Stare was published in NEJM in 1967. Also the paper says 'It is not clear whether the SRF commented on or edited drafts' and 'There is no direct evidence that the sugar industry wrote or changed the NEJM review manuscript'. Fix: 'a 1967 NEJM review (commissioned in 1965)'.
+- **PARTLY** `iron-food-or-tablet` <https://pubmed.ncbi.nlm.nih.gov/20200263/>
+  - claim: Hurrell and Egli 2010: phytate, polyphenols and calcium inhibit iron absorption; ascorbic acid and muscle tissue enhance it, though effects are more modest across a varied multi-meal diet.
+  - paper: Abstract lists phytate, polyphenols, calcium, ascorbic acid and muscle tissue as factors that 'influence' absorption in single-meal studies, with more modest effects in multimeal studies with a varied diet. The direction (which inhibit, which enhance) is not stated in the abstract; it is standard and very likely in the body, which was not read.
+- **PARTLY** `ironman-by-30` <https://pubmed.ncbi.nlm.nih.gov/32496431/>
+  - claim: Trott et al. 2020 meta-analysis: exercise addiction prevalence among general exercisers without indicated eating disorders was 8.1%, associated with higher anxiety.
+  - paper: 13 studies (n=3635) included overall, but the 8.1% for general exercisers is pooled from only 2 studies (n=1485), 95% CI 1.5-34.2%; higher anxiety was a correlate in EA vs non-EA groups across studies, not specifically in general exercisers.
+- **PARTLY** `journey-of-a-cola` <https://doi.org/10.1146/annurev-nutr-111824-012939>
+  - claim: Zhao et al. 2025 review: hepatic fructose is phosphorylated by KHK and split by aldolase B into trioses, and fructose drives de novo lipogenesis more than glucose; which transporter brings fructose into human liver remains controversial.
+  - paper: Supported: KHK-C converts fructose to F1P; ALDOB -> DHAP + glyceraldehyde (Fig 3/4 legends); 'Fructose also promotes de novo lipogenesis more robustly than glucose'; 'the predominant physiological hepatic fructose transporters remain controversial'. Differs: the review does not say 'human' liver; the controversy it describes rests on mouse KO and cell-line (HepG2) studies of GLUT2/5/8.
+- **PARTLY** `journey-of-an-apple` <https://doi.org/10.3390/nu9060533>
+  - claim: Koutsos et al. 2017 (in vitro faecal culture): apple fibre includes cellulose, hemicellulose and pectin; pectin was fermented by faecal bacteria to acetate, propionate and butyrate.
+  - paper: Introduction: 'Dietary fiber constituents in apples include insoluble fiber, mainly cellulose and hemicellulose and soluble fiber, mainly pectin' (supports part 1). The pectin -> acetate/propionate/butyrate statement is background citing earlier in vitro studies (refs 6, 7; second sources not read), not this study's result. This study fermented WHOLE digested apples, not isolated pectin: all three apples raised acetate and propionate; only Renetta Canada raised butyrate (Results/Discussion). Reword to attribute pectin fermentation to the cited prior work, or state the apple-level finding.
+- **PARTLY** `journey-of-dal-chawal` <https://doi.org/10.6133/apjcn.2015.24.4.13>
+  - claim: Sonia et al. 2015: resistant starch was 0.64 g/100 g in freshly cooked white rice and 1.65 g/100 g in rice cooled 24 h at 4 °C then reheated; in a randomised crossover of 15 healthy adults, glycaemic response was lower (125 vs 152 mmol·min/L, p = 0.047).
+  - paper: Table 2: RS 0.64 (fresh), 1.30 (10 h room temp), 1.65 g/100 g (24 h 4 C, reheated) - matches. Table 5: IAUC 125+/-50.1 vs 152+/-48.3 mmol.min/L, p=0.047 - matches. But 15 were enrolled and the glucose/IAUC analysis is n=14 (one subject excluded after vigorous exercise before a session; Table 5 footnote). Single-blind; single meal of 125 g rice; subjects' mean BMI 22.2.
+- **PARTLY** `kitchen-lab` <https://doi.org/10.1039/d4em00579a>
+  - claim: Kumar et al. 2025: 16 herbs and spices shallow-fried individually in rapeseed oil released over 100 volatile organic compounds; frying spices in a curry was linked to monoterpene emissions; heated oil alone produced aldehydes.
+  - paper: Abstract: '16 herbs and spices were individually shallow-fried in rapeseed oil. Over 100 VOCs were identified by offline gas chromatography-mass spectrometry'; 'a clear relationship between the cooking events and the chemical classes of VOC was observed, e.g. heating the oil (aldehydes), frying spices (monoterpenes) and adding vegetables (alcohols)'; curry total emissions were methanol 62 %, monoterpenes 13 %, ethanol 10 %. Only differences: the aldehydes figure comes from frying flatbread (puri) in seven oils rather than from oil heated with nothing in it, and the repository copy is dated 2024 (ISSN record: Environmental Science: Processes and Impacts, 2024/2025 issue) - check which year the article cites.
+- **PARTLY** `less-junk-no-war` <https://doi.org/10.1016/j.cmet.2019.05.008>
+  - claim: Hall et al. 2019: the diets were matched for presented calories, energy density, macronutrients, sugar, sodium and fibre; the study had 20 participants.
+  - paper: Paper states matching including energy density, but Table 1 shows presented energy density matched only when beverages are counted (1.024 vs 1.028 kcal/g); non-beverage energy density was 1.957 vs 1.057 kcal/g, and fibre in UPF arm came partly from added soluble fibre in drinks. n=20 correct.
+- **PARTLY** `life-expectancy-over-time` <https://doi.org/10.1111/j.1728-4457.2007.00171.x>
+  - claim: Gurven and Kaplan 2007: the average modal age of adult death for hunter-gatherers is 72, with a range of 68-78 years.
+  - paper: Paper: 'The sample of premodern populations shows an average modal adult life span of about 72 years, with a range of 68-78 years (Table 4)'. The sample is premodern populations (incl. Tsimane and Yanomamo forager-horticulturalists, acculturated groups, and Sweden 1751-59 also 72), not hunter-gatherers alone.
+- **PARTLY** `lifting-at-forty-five` <https://doi.org/10.1136/bjsports-2023-106807>
+  - claim: Currier et al. 2023 Bayesian network meta-analysis (strength: 178 studies, n=5,097; hypertrophy: 119 studies): all resistance-training prescriptions beat no-exercise control for strength and hypertrophy.
+  - paper: Numbers match. But Results: for strength, LS1 (0.75, -0.16 to 1.68) and HS1 (0.79, -0.88 to 2.45) credible intervals crossed zero; for hypertrophy HS2, HS3 and HM1 crossed zero. The abstract's 'all superior' overstates its own results for these sparse nodes.
+- **PARTLY** `lifting-at-forty-five` <https://doi.org/10.1371/journal.pone.0088384>
+  - claim: Parr et al. 2014 (8 men): about 12 standard drinks after exercise reduced myofibrillar protein synthesis by 24% even with 25 g protein.
+  - paper: Results: myofibrillar FSR 24% lower with ALC-PRO vs PRO (P<0.05); alcohol 1.5 g/kg = 12+/-2 standard drinks; 8 active men. Differences: protein was 25 g whey given TWICE (0 h and 4 h; 50 g total), and the exercise was concurrent (resistance + continuous + interval cycling), not lifting alone.
+- **PARTLY** `longevity-without-hype` <https://pubmed.ncbi.nlm.nih.gov/35147898/>
+  - claim: A short walk after meals helps glucose.
+  - paper: Paper tested repeated short light walking breaks during a prolonged-sitting lab day (2 min every 20 min or 5 min every 30 min) after test meals/drinks, not a single walk after a meal; acute lab data only, authors call for free-living studies. Direction fits, but the 'one walk after meals' framing is an extrapolation.
+- **PARTLY** `look-good-side-effect` <https://doi.org/10.1016/j.bodyim.2015.07.001>
+  - claim: In an RCT of 81 women with negative body image, writing about body functionality increased appearance satisfaction and body appreciation and reduced self-objectification compared with an active control.
+  - paper: n=81 and active control correct. Body appreciation marginal (p=.013 vs alpha .01). Self-objectification: lower on the SOQ (n=62 analysed, p=.009) but no effect on the OBC Body Surveillance subscale (p=.50).
+- **PARTLY** `lose-fat-keep-your-mind` <https://pubmed.ncbi.nlm.nih.gov/1206453/>
+  - claim: Restrained eaters who first drank a milkshake ate more ice cream afterwards than those who did not.
+  - paper: Abstract: high-restraint normal-weight subjects' intake 'would vary directly with preload size' (confirmed); low-restraint ate in inverse proportion. The abstract does not name milkshake or ice cream; the comparison is across preload sizes, including no preload. Direction supported; food details not checkable from what was read.
+- **PARTLY** `magnesium-honestly` <https://doi.org/10.1186/s12906-021-03297-z>
+  - claim: Mah and Pitre 2021 systematic review and meta-analysis: 3 RCTs, 151 older adults; oral magnesium reduced sleep onset latency by 17.36 minutes versus placebo.
+  - paper: 3 RCTs / 151 older adults is the whole review, but the 17.36 min SOL pooled estimate (95% CI -27.27 to -7.44) comes from only 2 studies with 55 participants (Table 2). The sentence implies all 151 contributed.
+- **PARTLY** `magnesium-honestly` <https://doi.org/10.1186/s12906-021-03297-z>
+  - claim: Mah and Pitre 2021 included only trials in older adults.
+  - paper: Inclusion: populations where >50% of participants were >=55 years ('older adults' defined as >=55). One trial (Nielsen 2010) enrolled adults >51 years. True in the review's own definition, but not 'older' in the usual >=65 sense.
+- **PARTLY** `meeting-day-plate` <https://doi.org/10.1016/j.csm.2004.12.002>
+  - claim: The post-lunch dip occurs even without lunch and without time cues; it is circadian, and a large lunch worsens it.
+  - paper: Abstract: dip 'can occur even when the individual has had no lunch and is unaware of the time of day'; roots in biology, 'may be linked to' the 12-hour circadian harmonic; 'certainly exacerbated by a HIGH-CARBOHYDRATE lunch' - the paper says high-carbohydrate, not large. Also hedged: applies to 'some performance variables, and some individuals'.
+- **PARTLY** `meeting-day-plate` <https://doi.org/10.1016/s0031-9384(96)00519-7>
+  - claim: A crossover study found more fatigue about 3 h after a high-fat, low-carb meal, while a review says high-carb lunches worsen the dip; composition evidence is mixed.
+  - paper: Abstract: paired studies in 18 volunteers; fatigue significantly greater 3 h after high-fat-low-CHO vs low-fat-high-CHO meal. But these were MORNING meals, not lunches, in an article about the post-lunch dip; the 'review says high-carb lunches worsen the dip' half cites a second source not read here.
+- **PARTLY** `more-energy-honestly` <https://pubmed.ncbi.nlm.nih.gov/11506061/>
+  - claim: Food can help with low iron.
+  - paper: Abstract: high-iron diet improved fatigue and mental health similarly to supplements, but raised ferritin less than supplements. Supports food helping symptoms; iron-status improvement by diet is smaller (magnitude not in abstract).
+- **PARTLY** `new-year-not-new-you` <https://doi.org/10.1002/ejsp.674>
+  - claim: Automaticity of a repeated daily eating or activity behaviour took a median of 66 days to plateau, ranging from 18 to 254 days.
+  - paper: Abstract gives the 18-254 day range (time to 95% of asymptote) but not the median 66 days; the median is in the body, which could not be read (wall). Also 'plateau' = reaching 95% of the modelled asymptote, among participants whose data fitted the model. Unverified part: median 66.
+- **PARTLY** `new-year-not-new-you` <https://pubmed.ncbi.nlm.nih.gov/10890810/>
+  - claim: All-or-nothing thinking turns a lapse into a relapse; treating the slip as a single event and returning to the plan prevents that.
+  - paper: Lapse management (halting the lapse, limiting extent of use) and reframing lapses are interventions in the paper; that this 'prevents' relapse is not shown in the paper, which says only the AVE 'may influence' progression. 'All-or-nothing thinking' wording not in paper.
+- **PARTLY** `new-year-not-new-you` <https://doi.org/10.1016/j.eatbeh.2017.02.002>
+  - claim: Calorie-tracker and fitness-tracker use was associated with higher eating concern and dietary restraint in college students (cross-sectional).
+  - paper: Abstract: eating concern and dietary restraint were reported for CALORIE trackers; FITNESS tracking was 'uniquely associated with ED symptomatology' after adjusting for gender and bingeing/purging - not specifically eating concern/restraint.
+- **PARTLY** `new-year-not-new-you` <https://pubmed.ncbi.nlm.nih.gov/12003461/>
+  - claim: Planning a strict diet for Monday can make you eat more this weekend.
+  - paper: Abstract supports the direction for restrained eaters only, in a lab taste test immediately after assignment; 'this weekend' is an extrapolation and the effect did not occur in unrestrained eaters.
+- **PARTLY** `night-shift-plate` <https://doi.org/10.5664/jcsm.3170>
+  - claim: Caffeine taken 0, 3 or 6 h before bed each disrupted sleep compared with placebo.
+  - paper: Direction right, but the study used a single high dose (400 mg, roughly 4 cups of brewed coffee) in 12 normal sleepers with habitual night-time bedtimes; the claim drops the dose, which overgeneralises to any caffeine. Night-shift workers were not studied.
+- **PARTLY** `no-best-diet` <https://doi.org/10.1001/jama.2018.0245>
+  - claim: DIETFITS enrolled adults aged 18 to 50 with overweight or obesity for 12 months; PREDIMED enrolled adults aged 55 to 80 at high cardiovascular risk.
+  - paper: DIETFITS half supported (ages 18-50, BMI 28-40, 12 months). The PREDIMED half is not in this paper (PREDIMED is not described in DIETFITS); needs its own source.
+- **PARTLY** `office-party-december` <https://doi.org/10.5664/jcsm.3170>
+  - claim: Caffeine taken 0, 3 or 6 hours before bed each disrupted sleep compared with placebo.
+  - paper: As above: true for 400 mg; the claim omits the dose.
+- **PARTLY** `one-missed-day` <https://doi.org/10.1002/ejsp.674>
+  - claim: Lally et al. 2010: time to 95% of peak automaticity ranged from 18 to 254 days; the model fitted 39 of the 62 participants it was applied to.
+  - paper: Range 18-254 days supported. Second half misstates the counts: the abstract says the curve was fitted to all 82 analysed, 'The model fitted for 62 individuals, of whom 39 showed a good fit'. Correct: 'the model could be fitted for 62 of 82 participants, and fitted well for 39'.
+- **PARTLY** `one-pot-three-plates` <https://pubmed.ncbi.nlm.nih.gov/23867520/>
+  - claim: PROT-AGE recommends at least 1.0–1.2 g/kg/day of protein for people over 65, with severe kidney disease as the exception.
+  - paper: Abstract: 'average daily intake at least in the range of 1.0 to 1.2 g/kg/d' for >65 matches. The exception is specifically severe kidney disease (eGFR <30) NOT on dialysis; the claim drops 'not on dialysis', and the abstract attaches the exception to the higher disease-level rule.
+- **PARTLY** `one-pot-three-plates` <https://pubmed.ncbi.nlm.nih.gov/10336797/>
+  - claim: In 71 preschoolers, more restricted access to snacks predicted eating more of them when freely offered, especially in girls.
+  - paper: Abstract: 71 children aged 3-5 (36 boys, 35 girls). 'For girls only', child and maternal reports of restriction predicted snack intake (higher restriction -> higher intake). The claim's 'especially in girls' overstates the boys' result: the abstract reports the association in girls only.
+- **PARTLY** `one-slip-not-the-day` <https://doi.org/10.1016/j.appet.2010.10.012>
+  - claim: 'If X, then I eat Y' beats 'I won't eat Z'.
+  - paper: Abstract compares studies that aimed to increase healthy eating with studies that aimed to reduce unhealthy eating (between-study comparison, not head-to-head plans), says only 'somewhat more effective', and warns that some healthy-eating effects may be inflated by weak control conditions.
+- **PARTLY** `pair-it-with-a-treat` <https://pubmed.ncbi.nlm.nih.gov/25843979/>
+  - claim: Milkman, Minson & Volpp 2014: participants with gym-only access to tempting audiobooks initially visited the gym 51% more often than controls (29% for encouragement only); effects declined over time.
+  - paper: 51% (full) and 29% (intermediate) increases over control are correct, but the intermediate arm was not 'encouragement only': it also received four tempting audiobooks loaded onto their own iPods, with encouragement to listen only at the gym; and the 29% effect was not significant (p=0.092).
+- **PARTLY** `pair-it-with-a-treat` <https://pubmed.ncbi.nlm.nih.gov/25843979/>
+  - claim: Milkman, Minson & Volpp 2014: the strongest arm restricted the tempting audiobooks to the gym (gym-only access), compared with encouragement alone.
+  - paper: Full treatment = gym-only access to tempting audiobooks (correct); comparator 'encouragement alone' is the intermediate arm, which also received the audiobooks on personal iPods. The plain control got neither.
+- **PARTLY** `period-week-plate` <https://doi.org/10.1017/jns.2025.10038>
+  - claim: In 150 women surveyed online, those with PMS scored higher on hedonic hunger in the luteal phase than those without PMS.
+  - paper: 150 women (mean age 22), web-based questionnaire: true for the luteal phase, but Table 5 shows PMS women (n=104) scored higher than non-PMS (n=46) in ALL three phases (PFS total 3.2 vs 2.7, 3.2 vs 2.7, 3.2 vs 2.6), so it is not a luteal-specific effect. Also the abstract's luteal figures (3.5 vs 2.9) do not match Table 5 (3.2 vs 2.6): an internal inconsistency in the paper; direction holds.
+- **PARTLY** `photo-day-calm` <https://doi.org/10.1371/journal.pone.0032988>
+  - claim: Increased fruit and vegetable intake produced perceptibly healthier skin colour in Caucasian participants within six weeks; the study was Unilever-funded.
+  - paper: Same as glow-up-without-the-crash: co-funded by ESRC and Unilever, not Unilever alone; correlational design.
+- **PARTLY** `photo-day-calm` <https://pubmed.ncbi.nlm.nih.gov/18644754/>
+  - claim: Over 50% of brides and bridesmaids planned to lose weight before the wedding, with 'for the wedding photos' the most cited reason.
+  - paper: Abstract: 347 brides + 122 bridesmaids at two Adelaide bridal expos; over 50% planned to lose weight. But 'for the wedding photos' was the most cited reason for why LOOKING GOOD on the day mattered, not stated as the reason for planning weight loss.
+- **PARTLY** `plan-died-monday` <https://doi.org/10.1016/j.appet.2010.10.012>
+  - claim: Plans that add a food tend to work better than plans that forbid one.
+  - paper: Same caveat as the 'If X, then I eat Y' line: between-study comparison by goal type, 'somewhat' more effective, possibly inflated by weak controls; abstract only.
+- **PARTLY** `protein-spread-or-total` <https://pubmed.ncbi.nlm.nih.gov/23446906/>
+  - claim: Leidy et al. 2013, crossover in 20 young women who usually skipped breakfast: a 35 g protein breakfast increased daily fullness more than a 13 g breakfast and reduced evening high-fat snacking; daily energy intake did not differ.
+  - paper: Numbers and direction match (HP 30% vs NP 10% increase in total fullness AUC, P<0.03; high-fat snack fat 17.4 g after HP vs 23.8 g after NP, P<0.05; daily intake not different). Population differs: participants were overweight/obese late-adolescent girls aged 15-20 (mean 19), not 'young women' in general; breakfasts were matched at 350 kcal.
+- **PARTLY** `rda-label-decoded` <https://doi.org/10.1017/S1368980022000672>
+  - claim: Mialon et al. 2022: 95% of the 20 members of the 2020 US Dietary Guidelines Advisory Committee had conflicts of interest with food and/or pharmaceutical industry actors, not publicly disclosed.
+  - paper: Results: 19 of the 20 DGAC members (95 %) had at least one tie to a food or pharmaceutical industry actor; 720 instances of COI (Table 1: research funding 39.9 %, board membership 21.5 %, speaker/honoraria 15.6 %), 129 distinct industry actors. What differs from the claim: the ties themselves were found in PUBLIC primary sources (the members' own papers, CVs and institutional bios). What was not public is the committee's own conflict reporting - members filed US Office of Government Ethics Form 450 self-disclosures that were meant to be posted on DietaryGuidelines.gov and could not be found online at the time of data collection. Suggest rewording to '...and the committee's own conflict-of-interest reports were never published'.
+- **PARTLY** `rest-day-is-training` <https://pubmed.ncbi.nlm.nih.gov/32496431/>
+  - claim: In a meta-analysis of 13 studies, exercise addiction prevalence among general exercisers without indicated eating disorders was 8.1%, and it was associated with higher anxiety.
+  - paper: Same: '13 studies' is the whole review; the 8.1% general-exerciser estimate rests on 2 studies with CI 1.5-34.2%. Anxiety association is from the narrative correlates synthesis.
+- **PARTLY** `rice-stays-bowl-changes` <https://doi.org/10.2337/dc09-0278>
+  - claim: Advice that respects ideas of balance and food rituals is more likely to fit Chinese American families.
+  - paper: Reasonable reading of the conclusion, but fit/acceptance was not tested; paper is qualitative (20 couples, San Francisco Bay Area foreign-born) and recommends rather than demonstrates.
+- **PARTLY** `rice-stays-bowl-changes` <https://europepmc.org/articles/PMC4244415>
+  - claim: Leung et al. 2014, BMJ Open (qualitative, 29 Chinese immigrants with type 2 diabetes in Los Angeles): Chinese perceive rice as the most crucial source of energy; patients advised to reduce rice considered the advice infeasible and nearly impossible to implement, and often neglected it.
+  - paper: Design matches (qualitative, 29 Chinese immigrants aged >=45 with T2D >=1 y, Los Angeles focus groups/interviews). BUT the rice sentences ('Chinese perceive rice as the most crucial source of energy'; advice to reduce rice 'infeasible and nearly impossible to implement'; 'often choose to neglect') are in the INTRODUCTION, citing ref 9 (Chesla & Chun 2005, Qual Health Res 15:240-55), not findings from these 29 participants. The article should attribute it to Chesla & Chun as cited by Leung et al. (second source not read).
+- **PARTLY** `road-warrior` <https://doi.org/10.1038/s41467-025-57846-y>
+  - claim: In a 20-person simulated night-work trial, eating at the wrong circadian time worsened cardiovascular-risk markers, and daytime eating mitigated this.
+  - paper: Supported for autonomic measures and PAI-1 (above). Not for blood pressure, which is where the direction differs: in the nighttime-eating group systolic and diastolic pressure did NOT change significantly after simulated night work, while in the daytime-eating group they FELL by 6-8 %. So the blood-pressure result is a benefit of daytime eating rather than a harm of night eating, and blood pressure was an exploratory, not primary, outcome (primary outcomes: pNN50 and PAI-1).
+- **PARTLY** `road-warrior` <https://doi.org/10.5664/jcsm.3170>
+  - claim: In Drake et al., caffeine taken 0, 3 or 6 h before bed each disrupted sleep compared with placebo.
+  - paper: As above: true for 400 mg; the claim omits the dose.
+- **PARTLY** `run-a-fair-test` <https://pubmed.ncbi.nlm.nih.gov/30124759/>
+  - claim: Shaffer et al. 2018 systematic review: 54 N-of-1 trial publications (1,193 participants) in health psychology; only 36% reported adequate information to calculate heterogeneity of treatment effect.
+  - paper: Abstract: 54 publications, 1,193 participants, '36%' reported adequate information to calculate HTE. But the Results body text says 'Less than half of these trials (40%) reported adequate information to calculate the HTE' (item 12b, Suppl Table 2). The paper is internally inconsistent (36% abstract vs 40% body); the claim matches the abstract only. Suggest 'fewer than half (36-40%)'.
+- **PARTLY** `shaadi-season-still-training` <https://doi.org/10.1371/journal.pone.0088384>
+  - claim: Parr et al. 2014, randomised crossover in 8 active men: alcohol at 1.5 g/kg (about 12 standard drinks) after exercise reduced myofibrillar protein synthesis by 24% versus protein alone, even when co-ingested with 25 g protein.
+  - paper: Design: randomized counter-balanced crossover, 8 physically active males; 24% reduction ALC-PRO vs PRO confirmed. Only difference: protein was 2 x 25 g whey (0 and 4 h post-exercise), not a single 25 g dose.
+- **PARTLY** `side-quests` <https://doi.org/10.1186/1479-5868-9-78>
+  - claim: Teixeira et al. 2012 systematic review of 66 empirical studies: intrinsic motivation was more predictive of long-term exercise adherence than other motives. Mostly correlational evidence.
+  - paper: Paper says a TREND for intrinsic motivation (a regulation type) to be more predictive of long-term adherence than identified regulation; 'than other motives' slightly blurs regulations vs motives/goal contents, and other motive types gave mixed evidence.
+- **PARTLY** `skin-and-food` <https://pubmed.ncbi.nlm.nih.gov/37917151/>
+  - claim: In a survey of 175 South Asian Americans, 31% had used skin-lightening products; parental pressure was associated with use (OR 8.51), and 60% of users reported adverse effects such as acne, sensitivity and dryness.
+  - paper: Numbers correct (31%, OR 8.51, 60%, acne/sensitivity/dryness), but the sample was 175 South Asian American women or nonbinary people recruited via Facebook groups, not South Asian Americans in general; the claim drops the gender restriction.
+- **PARTLY** `sleep-more-eat-less` <https://doi.org/10.1001/jamainternmed.2021.8098>
+  - claim: Tasali et al. 2022 RCT: 80 adults aged 21-40 with overweight and habitual sleep under 6.5 h were randomised to one individualised sleep hygiene counselling session intended to extend time in bed to 8.5 h, or to habitual sleep.
+  - paper: Ages 21-40, BMI 25.0-29.9, <6.5 h, 8.5 h bedtime target all supported. 'One session' understates it: Methods say a structured counselling interview on day 15 plus a follow-up visit on day 22 where actigraphy was reviewed and 'further sleep counseling was provided as needed'.
+- **PARTLY** `sleep-more-eat-less` <https://doi.org/10.1016/j.cub.2019.01.069>
+  - claim: Depner et al. 2019: with ad libitum weekend recovery sleep, during the following insufficient sleep after-dinner energy intake rose and insulin sensitivity fell versus baseline; weekend recovery sleep did not prevent metabolic dysregulation. 36 adults in the restriction groups.
+  - paper: Findings correct, but the restriction groups held 28 people (SR n=14 + WR n=14); 36 is the total including 8 controls with 9 h sleep (Methods, study days 4-13).
+- **PARTLY** `snoring-isnt-funny` <https://doi.org/10.1378/chest.15-0903>
+  - claim: Chung et al. 2016: the STOP-Bang BMI item uses a threshold of BMI over 35 kg/m2.
+  - paper: Abstract mentions BMI>35 kg/m2 only as an added criterion for midrange scores; the item definitions (table in body) were not read because the full text sits behind an Elsevier-hosted wall. Item threshold not confirmed from what was read.
+- **PARTLY** `snowed-in-pantry` <https://pubmed.ncbi.nlm.nih.gov/23867520/>
+  - claim: PROT-AGE recommends at least 1.0–1.2 g/kg/day of protein for people over 65, more if active or ill; severe kidney disease is the exception.
+  - paper: Abstract: 1.0-1.2 g/kg/d baseline, >=1.2 if exercising/active, 1.2-1.5 if acute/chronic disease: matches. Exception is severe kidney disease (eGFR <30) NOT on dialysis; claim drops 'not on dialysis'.
+- **PARTLY** `stronger-not-just-bigger` <https://doi.org/10.1136/bjsports-2023-106807>
+  - claim: Currier et al. 2023 Bayesian network meta-analysis (178 strength studies, n=5097): every resistance-training prescription was superior to non-exercise control for strength and hypertrophy.
+  - paper: Same as above: 2 strength prescriptions (LS1, HS1) and 3 hypertrophy prescriptions (HS2, HS3, HM1) had 95% credible intervals crossing zero vs control; all point estimates favoured training.
+- **PARTLY** `stronger-not-just-bigger` <https://doi.org/10.3390/sports7070154>
+  - claim: Iraki et al. 2019 narrative review: lifters should consume sufficient carbohydrate (at least 3-5 g/kg/day) to support the energy demands of resistance exercise.
+  - paper: Number and rationale match (Abstract; Carbohydrate section 'it might be reasonable to consume ... >=3-5 g/kg/day'), but the population is off-season bodybuilders, not lifters in general, and the paper hedges ('might be reasonable', 'if possible').
+- **PARTLY** `surprises-from-the-lab` <https://pubmed.ncbi.nlm.nih.gov/30700403/>
+  - claim: Sievert et al. 2019 meta-analysis of 13 RCTs: adding breakfast did not help weight loss; breakfast eaters had slightly higher daily energy intake. Trials were short and at high or unclear risk of bias.
+  - paper: 13 RCTs (7 weight, 10 energy intake); weight MD 0.44 kg (95% CI 0.07-0.82) favouring skippers; breakfast arms ate more: MD 259.79 kcal/day (78.87-440.71, I2=80%); all trials high or unclear risk of bias in >=1 domain, short follow-up (mean 7 wk weight, 2 wk intake). Differs only in tone: ~260 kcal/day is not 'slightly' higher; suggest 'about 260 kcal/day more' or drop 'slightly'.
+- **PARTLY** `surprises-from-the-lab` <https://pubmed.ncbi.nlm.nih.gov/35247352/>
+  - claim: Paluch et al. 2022 pooled participant-level data from 15 prospective cohorts; the findings are associations between step counts and all-cause mortality.
+  - paper: Methods: each study's investigators processed their own participant-level data to a standardised protocol and ran Cox models; the study-level hazard ratios were then meta-analysed (inverse-variance random effects). So harmonised participant-level analyses, not a single pooled participant-level dataset. Association framing is correct.
+- **PARTLY** `surprises-from-the-lab` <https://pubmed.ncbi.nlm.nih.gov/38118410/>
+  - claim: Trommelen et al. 2023 (quadruple isotope tracer study after exercise): ingesting 100 g protein produced a greater and more prolonged (>12 h) anabolic response than 25 g; amino acid oxidation was negligible.
+  - paper: Summary: 100 g vs 25 g protein gave a greater and more prolonged (>12 h) anabolic response with a quadruple isotope tracer approach - supported. On oxidation: results say amino acid oxidation DID increase after 25 and 100 g, but 'the concurrent increase in amino acid oxidation rates was negligible when compared to the whole-body protein synthetic response'. So 'negligible' is relative to synthesis, not absent; the claim's wording slightly overstates.
+- **PARTLY** `team-food` <https://doi.org/10.1016/j.amepre.2013.10.002>
+  - claim: At 24 months red items fell from 24% to 20% of sales and green items rose from 41% to 46%; outcomes were sales, in a pre–post design.
+  - paper: Design: 'Longitudinal pre-post cohort follow-up study', no control site; outcomes are sales. The 24%->20% red figure is from the ABSTRACT; the Results text says red fell from 24% to 21% at 12 months and 'remained 21% at 24-month follow-up' for all customers (green 41%->46% matches). The paper is internally inconsistent; the body figure is 21% (the -20% figure in Table 1 is a relative change in the employee cohort, 20%->16%). Safer wording: 'about 24% to 21%'.
+- **PARTLY** `the-car-is-the-kitchen` <https://doi.org/10.1007/s11524-012-9678-6>
+  - claim: A long commute steals cooking time.
+  - paper: Direction supported (food preparation time is 17% lower at 120 vs 62 min commuting; 4.1% of a 60-min commute comes from food prep), but the design is cross-sectional time-use data, so it shows an association, not that the commute causes the loss.
+- **PARTLY** `the-car-is-the-kitchen` <https://doi.org/10.1016/j.socscimed.2012.03.026>
+  - claim: In 3,709 parents, higher work-life stress in either parent was associated with less frequent family meals and more frequent fast food.
+  - paper: 3,709 is the whole survey sample; the work-life-stress analysis covers only employed parents (Table 3: fathers n=877, mothers n=1,266). Higher stress -> fewer family meals (fathers 5.7 vs 4.1/wk; mothers 5.5 vs 4.0, p<0.001) and more PARENTS' OWN fast-food intake (fathers 1.2 vs 1.8/wk; mothers 1.1 vs 1.5). Fast food served at FAMILY meals did NOT differ by stress (p=0.78). Cross-sectional, adjusted for sociodemographics. Suggest: 'In about 2,100 working parents ... their own fast-food intake'.
+- **PARTLY** `the-car-is-the-kitchen` <https://doi.org/10.1016/j.socscimed.2012.03.026>
+  - claim: Work-life stress makes family meals harder.
+  - paper: Direction matches (higher stress, fewer family meals, Tables 3 and 5, also after accounting for the co-parent's stress), but the design is cross-sectional, so the paper shows an association, not that stress causes fewer meals.
+- **PARTLY** `the-car-is-the-kitchen` <https://doi.org/10.1542/peds.2010-1440>
+  - claim: Across 17 studies (182,836 children), sharing family meals 3+ times a week was linked with healthier eating and 35% lower odds of disordered eating.
+  - paper: 17 studies, 182,836 participants aged 2.8-17.3 y confirmed (Results, Table 1). The 35% figure is the pooled OR 0.65 (95% CI 0.58-0.73) from only 3 studies comparing 5+ vs <=1 family meals/week (Results, disordered eating); the '3+ meals' framing comes from the abstract's conclusion. All association, mostly cross-sectional; 'children' spans toddlers to adolescents and the disordered-eating studies were adolescents.
+- **PARTLY** `the-day-after-the-feast` <https://doi.org/10.1093/ajcn/nqz155>
+  - claim: Eating more at a family wedding is normal.
+  - paper: Abstract supports that eating more with familiar co-eaters is a typical, robust effect; it does not mention family or weddings/feasts specifically (full text not read).
+- **PARTLY** `the-flush-is-a-signal` <https://pubmed.ncbi.nlm.nih.gov/37795758/>
+  - claim: The 2023 meta-analysis pooled 23 publications on four ALDH2/ADH1B variants in additive and allelic models; its rs671 estimate (OR 0.60) contrasts with the Korean case-control estimate for heterozygous men.
+  - paper: Methods/abstract: four variants (rs671, rs674, rs1229984, rs1042026) across 23 publications in additive and allelic models - supported. The Korean case-control comparison is a second source not read here; this paper does not discuss it.
+- **PARTLY** `the-late-dinner-clock` <https://pubmed.ncbi.nlm.nih.gov/25859885/>
+  - claim: Kinsey & Ormsbee 2015 review: small snacks (about 150 kcal) near bedtime did not appear harmful in the trials reviewed, whereas large late meals did.
+  - paper: Review states nighttime consumption of small (~150 kcal) single nutrients or mixed meals 'does not appear to be harmful' (Table 1 trials). But the evidence that large late meals are harmful comes mainly from shift workers, night eating syndrome patients and epidemiological data, not from the reviewed trials; the claim's 'in the trials reviewed ... whereas large late meals did' blurs this.
+- **PARTLY** `the-long-grey` <https://doi.org/10.1016/j.csm.2004.12.002>
+  - claim: The post-lunch dip occurs even without lunch and is mainly circadian; a large lunch makes it worse.
+  - paper: Abstract: occurs without lunch; circadian link stated as 'may be linked'; exacerbated by a high-carbohydrate (not 'large') lunch.
+- **PARTLY** `the-voice-after-dessert` <https://doi.org/10.1111/bjhp.12499>
+  - claim: Self-compassion helps you stay on track after a slip.
+  - paper: Evidence is for momentary intentions and self-efficacy to continue (self-report, within-person, observational), not observed adherence or weight; authors' own summary: 'facilitates weight-loss goal perseverance at the within-person level, but did not predict weight loss'. 'Helps' implies causation the EMA design cannot show.
+- **PARTLY** `vacation-mode` <https://pubmed.ncbi.nlm.nih.gov/24477298/>
+  - claim: Adults eating about 30 g protein at each of three meals made 25% more muscle protein over 24 hours than with a dinner-heavy split.
+  - paper: The 25% is the 24-h mixed muscle protein fractional SYNTHESIS rate (a tracer marker), not net muscle protein made or gained; breakdown was not measured. Also only 8 adults, same total protein (~90 g/d).
+- **PARTLY** `vacation-mode` <https://pubmed.ncbi.nlm.nih.gov/24477298/>
+  - claim: Protein at breakfast is worth the omelette queue.
+  - paper: Inference from the paper: the even pattern put ~30 g at breakfast vs ~11 g in SKEW and raised 24-h synthesis, but breakfast protein was not tested in isolation and the outcome is a synthesis marker in 8 adults, not muscle mass.
+- **PARTLY** `vegetarian-muscle` <https://pubmed.ncbi.nlm.nih.gov/27886704/>
+  - claim: The Academy of Nutrition and Dietetics notes that vegans need a reliable source of vitamin B12.
+  - paper: Abstract says 'reliable sources of vitamin B-12, such as fortified foods or supplements'; claim supported, but the source's examples include supplements.
+- **PARTLY** `wedding-season` <https://pubmed.ncbi.nlm.nih.gov/10890810/>
+  - claim: All-or-nothing thinking turns a lapse into a relapse; the next choice is a fresh, ordinary one.
+  - paper: As festival-season: 'all-or-nothing thinking' and 'fresh, ordinary choice' are not the paper's words; the paper describes failure attributions that may turn a lapse into relapse.
+- **PARTLY** `wedding-season` <https://pubmed.ncbi.nlm.nih.gov/15583226/>
+  - claim: Late nights make you hungrier the next day.
+  - paper: Abstract: the effect is after 2 consecutive days of sleep restriction (vs extension), daytime ratings under controlled intake; a single late night was not tested, so 'late nights -> hungrier next day' is a generalisation.
+- **PARTLY** `when-hunger-is-lying` <https://pubmed.ncbi.nlm.nih.gov/33913377/>
+  - claim: Hill et al. 2022 meta-analysis (54 studies, N = 119,820): stress had a small effect on overall intake (g = 0.114), increased unhealthy food (g = 0.116) and decreased healthy food (g = -0.111), with large unexplained heterogeneity between people.
+  - paper: Numbers match (Results). But the heterogeneity the paper reports is BETWEEN STUDIES (Q(53)=822.5, I2=93.6%), not measured between people; only one moderator (restraint, on stress-unhealthy eating) was significant and the rest was unexplained. Suggest 'large unexplained differences between studies'.
+- **PARTLY** `who-lives-longest` <https://pubmed.ncbi.nlm.nih.gov/15489066/>
+  - claim: Poulain et al. 2004 (Exp Gerontol): validated centenarians in Sardinia show high prevalence and a low female/male ratio; using an extreme longevity index for people born 1880-1900, a 'Blue Zone' was identified in mountainous central-eastern Sardinia, with a male-to-female centenarian ratio of 1.35 versus 2.43 in the rest of the island (i.e. relatively more men).
+  - paper: Everything matches except the ratio label. The abstract does say 'male to female ratio ... 1.35 compared to 2.43', but Table 2 shows these are FEMALE-to-male ratios: Extended Blue Zone 269 male / 362 female centenarians = 1.346; non-Blue Zone 146 male / 355 female = 2.432 (Restricted Blue Zone 47 M / 44 F = 0.936). So 1.35 means 1.35 women per man. The parenthetical 'relatively more men' is right; the label 'male-to-female' (copied from the paper's own abstract slip) should read 'female-to-male' or 'women per man'.
+- **PARTLY** `who-paid-for-that-study` <https://doi.org/10.1001/jamainternmed.2016.5394>
+  - claim: Kearns, Schmidt & Glantz 2016 (internal documents): the Sugar Research Foundation sponsored a 1965 NEJM review that singled out fat and cholesterol and downplayed sucrose; SRF set its objective, contributed articles and received drafts; its funding and role were not disclosed.
+  - paper: Same as above: content supported, but the review was sponsored from 1965 and published in NEJM in 1967 (McGandy, Hegsted, Stare, 2 parts). The abstract's wording 'first CHD research project in 1965, a literature review published in NEJM' is the likely source of the conflation.
+- **PARTLY** `who-paid-for-that-study` <https://doi.org/10.1371/journal.pmed.0040005>
+  - claim: Lesser et al. 2007 (206 articles, 1999-2003): among interventional studies, 0% with all-industry funding vs 37% with no industry funding had unfavourable conclusions; OR 7.61 (95% CI 1.27-45.73), a wide interval.
+  - paper: 206 articles 1999-2003 and interventional 0% vs 37% (p=0.009, Table 3, n=35) are correct. But the OR 7.61 (1.27-45.73) is not an interventional-only figure: it is the covariate-adjusted OR across all article types with all- vs no-industry funding, favorable vs unfavorable with neutral articles excluded (Table 4; the OR including neutral was 6.18, 1.20-31.92). The sentence places it as if it described the interventional subset.
+- **PARTLY** `women-who-lift` <https://pubmed.ncbi.nlm.nih.gov/34800250/>
+  - claim: Comments and stigma hold women back more than biology does.
+  - paper: Discussion: social barriers (gender-based/social stigma, lack of support) were the most prominent REPORTED barriers, more than time-effort barriers. But the paper is a synthesis of women's own accounts and makes no comparison with biological/physiological limits; 'more than biology' goes beyond it. If this is a myth-style line the article debunks, treat as (myth line).
+- **PARTLY** `youre-not-the-average` <https://pubmed.ncbi.nlm.nih.gov/38714898/>
+  - claim: Bermingham et al. 2024 (347 US adults, 18 weeks): a personalised app programme lowered triglycerides slightly more than standard advice (-0.13 mmol/L); LDL did not differ, nor did glucose, insulin or blood pressure. Many authors are ZOE founders, staff or consultants.
+  - paper: Correct: 347 US adults, 18 weeks, TG between-group difference -0.13 mmol/L (P=0.016), LDL-C (co-primary) no difference, and glucose, insulin, blood pressure not different. Omitted: PDP also produced significantly greater reductions in weight (-2.46 kg), waist (-2.35 cm) and HbA1c (-0.05%), and better diet quality. 86% of participants were female.
+- **PARTLY** `youre-not-the-average` <https://pubmed.ncbi.nlm.nih.gov/38714898/>
+  - claim: Personalised diet apps clearly beat standard advice.
+  - paper: (myth line) Paper found PDP better than standard advice on TG, weight, waist, HbA1c and diet quality, but not on LDL-C (co-primary) or glucose/insulin/BP; effects modest and trial run by ZOE-affiliated authors. 'Clearly beat' is not supported, but the paper does report some advantages, so the myth is not flatly contradicted.

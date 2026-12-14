@@ -103,3 +103,12 @@
   credentialed coaches; both fixed on og); diet and myth cards on her original homepage carry no sources; an undone mission can return after a
   409 merge; the Diya end block says "lost 20 to 50 lbs"; Suno takes chosen by length, not by listening.
 - **Open handoff items:** `docs/HANDOFF-TO-DIYA.md`.
+- **Full-paper re-read (2026-12-14, Amit's rule via master).** Ledger `research/sources-read.json` (one row per distinct
+  cited URL: read method FULL/ABSTRACT/PART/NOT READ/NOT RECORDED, open copy, claim verdicts). Scripts `scripts/sources/`:
+  read-ledger.py -> oa-check.py (OpenAlex, cache C:\Temp\relish\oa-cache) -> make-waves.py -> agents per
+  research/sources-reread-brief.md -> merge-reread.py. Before: 0/1048 recorded. After: scholarly 488 = 311 FULL, 174
+  ABSTRACT (wall/closed, reason recorded), 1 PART, 2 NOT READ; 560 web pages still NOT RECORDED. 1,254 claims: 1004
+  supports, 110 partly, 129 contradicts (126 are myth lines), 11 not in paper. Problems list:
+  research/sources-reread-problems-2026-12-14.md. OWED: copy-fix pass (3 real errors: amylase, orthorexia x2; plus
+  chatbot-accuracy line, B12 "or supplements", Morton 1.6 g/kg softness, the PARTLY list), then article checks.
+  Two journals.lww.com copies held unmerged (u27, u30 held-lww/) - delete is Amit's call.

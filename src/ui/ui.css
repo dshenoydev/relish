@@ -124,7 +124,7 @@ html[data-font="b"][data-world="cozy"], html[data-font="b"] [data-world="cozy"] 
 .rl-menu > summary { list-style: none; }
 .rl-menu > summary::-webkit-details-marker { display: none; }
 .rl-menu[open] > summary { color: var(--rl-ink); background: color-mix(in srgb, var(--rl-ink) 6%, transparent); }
-.rl-menu-pop { position: absolute; right: 0; top: calc(100% + 8px); min-width: 15rem; padding: 6px; margin: 0;
+.rl-menu-pop { max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); overflow-y: auto; overscroll-behavior: contain; position: absolute; right: 0; top: calc(100% + 8px); min-width: 15rem; padding: 6px; margin: 0;
   background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); box-shadow: 0 12px 32px rgba(22, 33, 27, .12);
   animation: rl-fade .15s ease-out; }
 .rl-menu-pop a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: var(--rl-radius-sm);

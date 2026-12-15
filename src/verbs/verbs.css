@@ -1,0 +1,33 @@
+/* cooking verbs on an article; looks are tokens per world */
+:root, [data-world="real"] { --vb-mark: #f3ecc4; --vb-btn-h: 44px; --vb-r: 8px; --vb-dir: row; }
+[data-world="cozy"] { --vb-mark: #ffe9a8; --vb-btn-h: 72px; --vb-r: 18px; --vb-dir: column; }
+.vb { margin: 0 0 22px; padding: 0; font-family: var(--rl-sans); }
+.vb-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.vb-btn { display: grid; place-items: center; min-height: var(--vb-btn-h); padding: 6px 4px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--vb-r); background: var(--rl-card); color: var(--rl-ink); font: 700 14px/1.15 var(--rl-sans); cursor: pointer; }
+.vb-in { display: flex; flex-direction: var(--vb-dir); align-items: center; gap: 5px; }
+.vb-btn[aria-pressed="true"] { border-color: var(--rl-accent); box-shadow: inset 0 0 0 1px var(--rl-accent); }
+.vb-btn:focus-visible, .vb-here:focus-visible, .vb-do:focus-visible, .vb-plain:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.vb-art { overflow: visible; } .vb-art g { transform-box: fill-box; transform-origin: 50% 80%; } .vb-grains { opacity: 0; }
+@keyframes vb-tip { 25%, 75% { transform: translate(-5px, -3px) rotate(62deg); } 50% { transform: translate(-5px, 1px) rotate(62deg); } }
+@keyframes vb-fall { 30% { opacity: 1; transform: translateY(-4px); } 90% { opacity: 1; transform: translateY(14px); } }
+@keyframes vb-hop { 30% { transform: translateY(-9px) rotate(-10deg); } 60% { transform: none; } 78% { transform: translateY(-3px); } }
+@keyframes vb-stir { 25% { transform: translateX(-9px) rotate(-16deg); } 75% { transform: translateX(6px) rotate(12deg); } }
+@keyframes vb-stack { 0% { transform: translateY(-14px) scaleY(1.08); } 50% { transform: scaleY(.9); } }
+.is-doing .vb-tip { animation: vb-tip .9s ease-in-out; } .is-doing .vb-grains { animation: vb-fall .9s ease-in; } .is-doing .vb-hop { animation: vb-hop .8s ease-out; } .is-doing .vb-stir { animation: vb-stir .45s ease-in-out 2; } .is-doing .vb-stack { animation: vb-stack .5s ease-out; }
+.vb-panel { margin-top: 10px; padding: 14px 16px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); font-size: 15.5px; line-height: 1.5; }
+.vb-how { margin: 0 0 10px; font-weight: 600; }
+.vb-lesson { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding-top: 10px; border-top: 1px solid var(--rl-line); } .vb-lesson p { margin: 0; } .vb-lesson details { display: block; margin-top: 4px; color: var(--rl-muted); } .vb-lesson summary { min-height: 32px; cursor: pointer; font-weight: 700; } .vb a { color: var(--rl-accent); }
+.vb-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; } .vb-two > div { padding: 10px 12px; border-radius: var(--rl-radius-sm); background: var(--rl-accent-soft); } .vb ul { margin: 6px 0 0; padding-left: 1.1em; }
+.vb select { max-width: 100%; min-height: 44px; font: 600 15px/1.2 var(--rl-sans); border: 1px solid var(--rl-line); border-radius: 8px; background: var(--rl-card); color: var(--rl-ink); }
+.vb-note { display: grid; gap: 6px; font-weight: 600; } .vb textarea, .vb-edit textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--rl-line); border-radius: 8px; background: var(--rl-card); color: var(--rl-ink); font: 400 16px/1.4 var(--rl-sans); }
+.vb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 10px 0; }
+.vb-do { min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--vb-r); background: var(--rl-accent); color: var(--rl-accent-ink); font: 700 15px/1 var(--rl-sans); cursor: pointer; } .vb-plain { min-height: 44px; border: 0; background: none; color: var(--rl-muted); font: 600 15px/1 var(--rl-sans); cursor: pointer; }
+.vb-jar { margin-top: 10px; font-size: 15px; line-height: 1.45; } .vb-jar summary { min-height: 40px; display: inline-flex; align-items: center; font-weight: 700; color: var(--rl-accent); cursor: pointer; } .vb-jar > div { margin: 8px 0; } .vb-jar p { margin: 4px 0; } .vb-fine { color: var(--rl-muted); font-size: 13.5px; }
+.vb-pick { cursor: pointer; border-radius: 8px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--rl-accent) 35%, transparent); padding: 4px 8px !important; }
+.vb-here { min-height: 36px; padding: 0 12px; border: 1px solid var(--rl-accent); border-radius: 999px; background: none; color: var(--rl-accent); font: 700 13.5px/1 var(--rl-sans); cursor: pointer; white-space: nowrap; }
+.ar2-text p { position: relative; } .vb-salted mark { background: linear-gradient(transparent 8%, var(--vb-mark) 8% 92%, transparent 92%); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; }
+@keyframes vb-grain { from { opacity: 1; transform: translateY(-34px); } 70% { opacity: 1; } to { opacity: 0; transform: translateY(26px) rotate(160deg); } }
+.vb-puff { position: absolute; inset: 0; pointer-events: none; } .vb-puff i { position: absolute; left: calc(4% + var(--i) * 6.6%); top: 10px; width: 5px; height: 5px; background: #fff; border: 1px solid #8a7a6c; opacity: 0; animation: vb-grain .7s ease-in calc(var(--i) * 31ms) both; }
+.vb-edit { margin: 8px 0 14px; font-family: var(--rl-sans); font-weight: 600; } .vb-mynote { margin: 6px 0 14px !important; padding: 8px 12px; border-left: 4px solid var(--rl-accent); background: var(--rl-accent-soft); font-family: var(--rl-sans); font-size: 15.5px !important; }
+@media (max-width: 520px) { .vb-two { grid-template-columns: 1fr; } .vb-btn { font-size: 13px; } .vb-btn .rl-icon { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vb-art g, .vb-puff i { animation: none !important; } }

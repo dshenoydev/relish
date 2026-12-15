@@ -6,6 +6,7 @@
 // File name kept from v1 (the "big read" engine) so history stays in one place.
 import { W } from "../ui/world.jsx";
 import Icon from "../ui/Icon.jsx";
+import Para from "../verbs/Para.jsx";
 
 export function Src({ src }) {
   if (!src?.url) return null;
@@ -19,17 +20,17 @@ export function Src({ src }) {
 
 /** `steps`: the original steps (text + resolved fact.src). `real`/`cozy`: the trimmed text per step for each world
  *  (null = that world shows the original). `gloss(variant, text, key)` underlines glossary words per variant. */
-export default function SectionText({ steps = [], real, cozy, full, onFull, gloss, k = "" }) {
+export default function SectionText({ steps = [], real, cozy, full, onFull, gloss, k = "", slug, mode }) {
   const para = (text, j, variant) => gloss(variant, text, `${variant}:${k}.${j}`);
   const short = (
     <div className="ar2-text">
       {steps.map((st, j) => {
         const r = real ? real[j] : st.text, c = cozy ? cozy[j] : st.text;
         return (
-          <p key={j}>
+          <Para key={j} slug={slug} k={`${k}.${j}`} text={st.text} mode={mode}>
             {r === c ? para(r, j, real ? "real" : "full") : <W real={para(r, j, "real")} cozy={para(c, j, "cozy")} />}
             {st.fact?.src?.url && <> <Src src={st.fact.src} /></>}
-          </p>
+          </Para>
         );
       })}
     </div>
@@ -37,7 +38,7 @@ export default function SectionText({ steps = [], real, cozy, full, onFull, glos
   const long = (
     <div className="ar2-text is-full">
       {steps.map((st, j) => (
-        <p key={j}>{para(st.text, j, "full")}{st.fact?.src?.url && <> <Src src={st.fact.src} /></>}</p>
+        <Para key={j} slug={slug} k={`${k}.${j}`} text={st.text} mode={mode}>{para(st.text, j, "full")}{st.fact?.src?.url && <> <Src src={st.fact.src} /></>}</Para>
       ))}
     </div>
   );

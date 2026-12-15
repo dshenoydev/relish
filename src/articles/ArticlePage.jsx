@@ -18,6 +18,7 @@ import SectionText, { Src } from "./ReadScrolly";
 import ReaderMenu from "./ReaderMenu";
 import Checkpoint from "./Checkpoint";
 import Takeaway from "./Takeaway";
+import KitchenBar from "../verbs/KitchenBar.jsx";
 import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
 import ArticleNudge from "../active/ArticleNudge.jsx";
 import { ArticleCard } from "./ArticleCard";
@@ -106,6 +107,7 @@ export default function ArticlePage() {
   const { explicit, setVoice } = useVoice();
   const [fullAll, setFullAllState] = useState(readFull);
   const [fullSec, setFullSec] = useState({});
+  const [verb, setVerb] = useState(null);     // the cooking verb in hand (src/verbs/): salt, season, mix, batch
   const meta = BY_SLUG[slug];
 
   const a = useMemo(() => (raw ? resolve(raw) : null), [raw]);
@@ -127,7 +129,7 @@ export default function ArticlePage() {
     document.title = `${(a || meta)?.title || "Article"} · Relish`;
     return () => { document.title = prev; };
   }, [a, meta]);
-  useEffect(() => { if (!location.hash) window.scrollTo(0, 0); setFullSec({}); }, [slug]);
+  useEffect(() => { if (!location.hash) window.scrollTo(0, 0); setFullSec({}); setVerb(null); }, [slug]);
   const setFullAll = (v) => { setFullAllState(v); setFullSec({}); try { localStorage.setItem(LEN_KEY, v ? "full" : "short"); } catch { /* private mode */ } };
 
   const shell = (children) => (
@@ -177,6 +179,8 @@ export default function ArticlePage() {
         </section>
       )}
 
+      <KitchenBar key={slug} slug={slug} related={related} skim={skim} mode={verb} setMode={setVerb} />
+
       <div className="ar2-secs">
         {a.sections.map((s, i) => {
           const full = fullSec[i] ?? fullAll;
@@ -187,12 +191,15 @@ export default function ArticlePage() {
               meta={`${i + 1}/${n}`} defaultOpen={sectionOpen(s) || fullAll}>
               {i === 0 && (art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig" />}
               <SectionText steps={s.steps} real={words.real.sections[i].texts} cozy={words.cozy.sections[i].texts} k={`s${i}`}
-                full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} />
+                full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} slug={slug} mode={verb} />
               {game && (game.after ?? 0) === i && <Game game={game} slug={a.slug} />}
             </Fold>
           );
         })}
       </div>
+
+      {/* a natural end, before anything is offered (research/23-design: endings built into the content are the ones people welcome) */}
+      <p className="ar2-fin"><b><W real="That is the whole article." cozy="That's the whole plate." /></b> <W real="You can stop here. Everything below is optional." cozy="You can get up from the table now. The rest is seconds, if you want them." /></p>
 
       <div className="ar2-end">
         {a.careLine && (

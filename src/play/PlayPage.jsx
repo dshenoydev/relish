@@ -168,9 +168,12 @@ function Hub() {
   );
 }
 
+const COACH_NO = "relish.play.coach-no";   // "No thanks" on the coach card is remembered and never asked again
 function Finish({ g, result, onAgain }) {
   const reduced = useReducedMotion();
   const d = COMMUNITY.diya;
+  const [ask, setAsk] = useState(() => { try { return !localStorage.getItem(COACH_NO); } catch { return true; } });
+  const no = () => { try { localStorage.setItem(COACH_NO, "1"); } catch { /* private mode */ } setAsk(false); };
   const arts = g.articles.filter((s) => BY_SLUG[s]);
   return (
     <motion.section className="pk-finish" role="status" aria-labelledby="pk-fin-t"
@@ -195,16 +198,17 @@ function Finish({ g, result, onAgain }) {
           <ul>{arts.map((s) => <li key={s}><Link to={`/articles/${s}`}>{BY_SLUG[s].title}</Link></li>)}</ul>
         </div>
       )}
-      {d?.enabled && (
+      {d?.enabled && ask && (
         <aside className="pk-fin-coach">
           <p><b>Games teach the facts. A person helps them stick.</b> {d.name} turns this into your own week: your kitchen, your schedule, your bad Tuesdays.</p>
-          <a className="rl-btn" href={d.cta.href}>{d.cta.label}</a>
+          <div className="pk-fin-row"><a className="rl-btn" href={d.cta.href}>{d.cta.label}</a><button type="button" className="rl-btn" onClick={no}>No thanks</button></div>
           <small>{d.fineprint}</small>
         </aside>
       )}
+      <p className="pk-fin-hint"><W real="That is a full round. This is a good place to stop." cozy="That's a full round. Good place to stop, if you like." /></p>
       <div className="pk-fin-row">
+        <Link className="rl-btn" to="/play">I'm done</Link>
         <button type="button" className="rl-btn" onClick={onAgain}>Play again</button>
-        <Link className="rl-btn is-ghost" to="/play">Back to the arcade</Link>
       </div>
     </motion.section>
   );

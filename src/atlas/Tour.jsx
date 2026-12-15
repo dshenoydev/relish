@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const STEP_MS = 5200;
+const AUTO = false;   // steps wait for a tap (research/23-design: moving on without being asked is autoplay). true = old behaviour
 
 // What each plate actually offers, independent of why someone came. Reused across every persona.
 const WHAT = {
@@ -113,7 +114,7 @@ export default function Tour({ meta, onJump }) {
   const atEnd = persona && i === stops.length - 1;
 
   useEffect(() => {
-    if (!open || !persona || paused || reduceMotion) return;
+    if (!AUTO || !open || !persona || paused || reduceMotion) return;
     const t = setTimeout(() => setI((x) => (x + 1 < stops.length ? x + 1 : x)), STEP_MS);
     return () => clearTimeout(t);
   }, [open, persona, i, paused, reduceMotion, stops.length]);
@@ -173,7 +174,7 @@ export default function Tour({ meta, onJump }) {
                     <button key={k} type="button" role="tab" aria-selected={k === i} className="tour-bar" onClick={() => setI(k)}>
                       <span
                         className={`tour-bar-fill${k < i ? " is-done" : k === i ? " is-live" : ""}`}
-                        style={k === i && !reduceMotion ? { animationDuration: `${STEP_MS}ms`, animationPlayState: paused ? "paused" : "running" } : k === i ? { width: "40%" } : undefined}
+                        style={k === i && AUTO && !reduceMotion ? { animationDuration: `${STEP_MS}ms`, animationPlayState: paused ? "paused" : "running" } : k === i ? { animation: "none", width: "100%" } : undefined}
                       />
                     </button>
                   ))}
@@ -188,9 +189,9 @@ export default function Tour({ meta, onJump }) {
                     <div className="tour-card-actions">
                       <button type="button" className="btn-line" onClick={() => jump(stops[i][0])}>Open this section</button>
                       {atEnd ? (
-                        <button type="button" className="link small" onClick={() => setI(0)}>Watch it again</button>
+                        <button type="button" className="link small" onClick={() => setI(0)}>Start again</button>
                       ) : (
-                        <button type="button" className="link small" onClick={() => setI((x) => x + 1)}>Skip ahead</button>
+                        <button type="button" className="link small" onClick={() => setI((x) => x + 1)}>Next</button>
                       )}
                     </div>
                   </article>

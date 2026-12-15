@@ -18,6 +18,7 @@ import SectionText, { Src } from "./ReadScrolly";
 import ReaderMenu from "./ReaderMenu";
 import Checkpoint from "./Checkpoint";
 import Takeaway from "./Takeaway";
+import BookView, { BOOK_SLUGS, LAYOUTS } from "./BookView.jsx";
 import KitchenBar from "../verbs/KitchenBar.jsx";
 import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
 import ArticleNudge from "../active/ArticleNudge.jsx";
@@ -107,6 +108,7 @@ export default function ArticlePage() {
   const { explicit, setVoice } = useVoice();
   const [fullAll, setFullAllState] = useState(readFull);
   const [fullSec, setFullSec] = useState({});
+  const [layout, setLayout] = useState(() => { const v = new URLSearchParams(window.location.search).get("layout"); return LAYOUTS.some((l) => l[0] === v) ? v : "scroll"; });
   const [verb, setVerb] = useState(null);     // the cooking verb in hand (src/verbs/): salt, season, mix, batch
   const meta = BY_SLUG[slug];
 
@@ -181,7 +183,11 @@ export default function ArticlePage() {
 
       <KitchenBar key={slug} slug={slug} related={related} skim={skim} mode={verb} setMode={setVerb} />
 
-      <div className="ar2-secs">
+      {BOOK_SLUGS.includes(slug) && (
+        <div className="bk-pick" role="group" aria-label="How to read this article"><span><W real="Trial: read it as" cozy="Trying something: read it as" /></span>
+          {LAYOUTS.map(([id, r, c]) => <button key={id} type="button" aria-pressed={layout === id} onClick={() => setLayout(id)}><W real={r} cozy={c} /></button>)}</div>
+      )}
+      {BOOK_SLUGS.includes(slug) && layout !== "scroll" ? <BookView a={a} words={words} art={art} photo={photo} layout={layout} gloss={gloss} slug={slug} mode={verb} /> : <div className="ar2-secs">
         {a.sections.map((s, i) => {
           const full = fullSec[i] ?? fullAll;
           return (
@@ -196,7 +202,7 @@ export default function ArticlePage() {
             </Fold>
           );
         })}
-      </div>
+      </div>}
 
       {/* a natural end, before anything is offered (research/23-design: endings built into the content are the ones people welcome) */}
       <p className="ar2-fin"><b><W real="That is the whole article." cozy="That's the whole plate." /></b> <W real="You can stop here. Everything below is optional." cozy="You can get up from the table now. The rest is seconds, if you want them." /></p>

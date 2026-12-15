@@ -112,3 +112,5 @@
   research/sources-reread-problems-2026-12-14.md. OWED: copy-fix pass (3 real errors: amylase, orthorexia x2; plus
   chatbot-accuracy line, B12 "or supplements", Morton 1.6 g/kg softness, the PARTLY list), then article checks.
   Two journals.lww.com copies held unmerged (u27, u30 held-lww/) - delete is Amit's call.
+  Downloaded paper texts offloaded 2026-12-15 to O:\rclone-offload\relish\reread-2026-12-14\ (1154 files, 117.6 MB);
+  reload: `robocopy O:\rclone-offload\relish\reread-2026-12-14 C:\Temp\relish\reread /E`.

@@ -2,6 +2,17 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-15: three sentences that said the opposite of their paper, corrected
+- **Why:** the full-paper re-read (14 Dec) found three sentences whose own paper says the reverse.
+- **What:** `the-amylase-mirage`: the Philippine pilot was said to tie more rice to more amylase-gene copies. It is
+  now "unsettled": only 30 people, published Nov 2025 (not 2026), and its abstract and its own Table 1 point opposite
+  ways. `gym-beginner-plate` and `rest-day-is-training`: on the orthorexia questionnaire (ORTO-R) a LOWER score means
+  more of the problem. We had read it upside down: first-year gym users showed the least, and people in their
+  second or third year the most. All voices changed with them.
+- **On the way:** two checker errors that were already there are fixed (a 24-word summary in
+  `grow-what-grandma-grew`, an 8-word highlight in `pinggang-pinoy-party`). The checker now reports 0 errors.
+- **Reverse:** revert the commit.
+
 ### 2026-12-13 (late night): the dashboard moves onto the shared Dashboard Kit
 - **Why:** Amit wants one UI standard across every dashboard; the shared kit v1 now exists.
 - **What:** the page now takes its colours, typefaces, radius and touch size from the kit's tokens (copied into

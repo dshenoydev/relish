@@ -5,6 +5,7 @@ import GoalApp from './goal';
 import WelcomePage from './welcome';
 import VersionSwitch from './ui/VersionSwitch';
 import Lens from './ui/Lens';
+import Ready, { Loading } from './ui/Ready';
 import { bootAccounts } from './account/boot';
 
 import strengthConfig from './config/strength';
@@ -32,12 +33,13 @@ const FoodsIndex = lazy(() => import('./foods/FoodsIndex'));
 const FoodPage = lazy(() => import('./foods/FoodPage'));
 const AccountPage = lazy(() => import('./account/AccountPage'));
 const PrivacyPage = lazy(() => import('./account/PrivacyPage'));
+// test feature on the preview (Amit, 2026-12-15): a messaging-style demo of working with Diya
+const ChatDemo = lazy(() => import('./chat/ChatDemo'));
 const BodyPage = lazy(() => import('./body/BodyPage'));
 const ActivePage = lazy(() => import('./active/ActivePage'));
 // resumes account sync on any page for a device that is already signed in; compiles to nothing with VITE_ACCOUNTS off
 bootAccounts();
-const loading =<div className="rl-page" style={{ padding: 48 }} aria-busy="true" />;
-const L = (el) => <Suspense fallback={loading}>{el}</Suspense>;
+const L = (el) => <Suspense fallback={<Loading />}><Ready>{el}</Ready></Suspense>;
 
 // site music follows the route (src/content/music.json, docs/music.md); silent unless the viewer turned it on
 function MusicRoute() {
@@ -59,10 +61,11 @@ export default function App() {
       <Route path="/article" element={<Navigate to="/articles" replace />} />
       <Route path="/creator" element={<Navigate to="/diya" replace />} />
       <Route path="/lean" element={<Navigate to="/articles/lose-fat-keep-your-mind" replace />} />
-      <Route path="/strength" element={<GoalApp config={strengthConfig} />} />
-      <Route path="/longevity" element={<GoalApp config={longevityConfig} />} />
-      <Route path="/welcome" element={<WelcomePage />} />
+      <Route path="/strength" element={<Ready><GoalApp config={strengthConfig} /></Ready>} />
+      <Route path="/longevity" element={<Ready><GoalApp config={longevityConfig} /></Ready>} />
+      <Route path="/welcome" element={<Ready><WelcomePage /></Ready>} />
       <Route path="/diya" element={L(<DiyaPage />)} />
+      <Route path="/demo/chat" element={L(<ChatDemo />)} />
       <Route path="/start" element={L(<StartFlow mode="page" />)} />
       <Route path="/icons" element={L(<IconsPage />)} />
       <Route path="/kitchen" element={L(<KitchenPage />)} />

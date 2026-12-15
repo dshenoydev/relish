@@ -58,7 +58,11 @@
   border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); box-shadow: var(--rl-card-shadow); }
 .fd-field:focus-within { border-color: var(--rl-accent); box-shadow: var(--rl-focus); }
 .fd-field input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: transparent; color: var(--rl-ink); font: 400 17px/1.3 var(--rl-sans); }
-.fd-field input::placeholder { color: var(--rl-muted); opacity: .85; }
+.fd-field { position: relative; }
+.fd-type { position: absolute; left: 46px; right: 12px; overflow: hidden; white-space: nowrap; pointer-events: none; color: var(--rl-muted); font: 400 17px/1.3 var(--rl-sans); }
+.fd-type i { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: var(--rl-accent); animation: fd-blink 1s steps(2, jump-none) infinite; }
+@keyframes fd-blink { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fd-type i { display: none; } }
 .fd-label { display: block; margin: 0 0 8px; font: var(--rl-kicker); letter-spacing: var(--rl-kicker-track); text-transform: var(--rl-kicker-case); color: var(--rl-muted); }
 .fd-res { display: grid; gap: 14px; margin-top: 16px; }
 .fd-res:empty { display: none; }

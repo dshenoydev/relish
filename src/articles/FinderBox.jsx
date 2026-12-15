@@ -7,9 +7,10 @@
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
-import { W, useWords } from "../ui/world.jsx";
+import { W, useWorld } from "../ui/world.jsx";
 import HelpCard from "./HelpCard.jsx";
 import { ArticleCard } from "./ArticleCard.jsx";
+import Typewriter from "./Typewriter.jsx";
 import "./finder.css";
 
 let mod = null, pending = null;
@@ -80,16 +81,17 @@ export default function FinderBox({ value, onChange, results = true, initial = "
   const shown = useDebounced(q, 200);
   useEffect(() => { if (remember && !controlled) save(shown.trim()); }, [shown, remember, controlled]);
   useEffect(() => { if (initial && !controlled) setOwn(initial); }, [initial, controlled]);
-  const words = useWords();
+  const [world] = useWorld();
+  const [focus, setFocus] = useState(false);
   const id = useId();
   return (
     <div className={"fd " + className}>
       <label className="fd-label" htmlFor={id}><W real="I'm coming to Relish because…" cozy="I'm coming to Relish because…" /></label>
       <div className="fd-field">
         <Icon name="search" size={20} />
-        <input id={id} type="search" value={q} onChange={(e) => set(e.target.value)} onFocus={() => setWant(true)} autoFocus={autoFocus}
-          placeholder={words({ real: "e.g. I was told I have prediabetes", cozy: "it's dark at 4 pm and I'm living on chai" })}
+        <input id={id} type="search" value={q} onChange={(e) => set(e.target.value)} onFocus={() => { setWant(true); setFocus(true); }} onBlur={() => setFocus(false)} autoFocus={autoFocus}
           autoComplete="off" enterKeyHint="search" aria-describedby={id + "-n"} />
+        {!q && !focus && <Typewriter world={world} />}
       </div>
       <p id={id + "-n"} className="fd-note"><W real="Nothing you type leaves your browser." cozy="Nothing you type leaves your browser, promise." /></p>
       {results && (

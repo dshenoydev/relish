@@ -10,6 +10,7 @@ import { W, w } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, today } from "./lib.js";
 import AtlasLite from "./AtlasLite.jsx";
+import TabIntro from "../alive/TabIntro.jsx";
 import "./nutrients.css";
 import "./atlas-lite.css";
 
@@ -45,6 +46,12 @@ export default function NutrientsIndex() {
   const nextDay = next[0]?.release;
   const nextUp = next.filter((n) => n.release === nextDay);
 
+  // the chosen tab stays in view on a phone, and links to /nutrients#minerals work from this page too
+  useEffect(() => { const el = document.querySelector(".np-tabs [aria-selected=true]"), p = el?.parentElement; if (p) p.scrollLeft = el.offsetLeft - p.offsetLeft - 24; }, [tab]);
+  useEffect(() => {
+    const on = () => { const h = location.hash.slice(1); if (index.groups.some((g) => g.id === h)) setTab(h); };
+    addEventListener("hashchange", on); return () => removeEventListener("hashchange", on);
+  }, []);
   const pick = (id) => { setTab(id); try { history.replaceState(null, "", `#${id}`); } catch {} };
 
   return (
@@ -65,6 +72,7 @@ export default function NutrientsIndex() {
             ))}
           </div>
         )}
+        <TabIntro key={tab} id={`nutrients-${tab}`} />
         <div id="np-list" role="tabpanel" className="np-cards">
           <MoreList items={shown} initial={3} label={<W real="Show more" cozy="Show me more" />}
             render={(n) => <NutrientCard key={n.id} n={n} />} />

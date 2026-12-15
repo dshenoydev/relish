@@ -28,9 +28,28 @@
     <!-- the reader's world (src/ui/world.jsx) before first paint, so neither look flashes -->
     <!-- feat/og-cutesy: the cutesy (cozy) look is the default; the middle-ground font has two options for Diya (?font=a|b, remembered) -->
     <script>(function(){var d=document.documentElement,w,f;try{w=localStorage.getItem("relish.world");var q=location.search.match(/[?&]font=([ab])\b/);if(q)localStorage.setItem("relish.font",q[1]);f=localStorage.getItem("relish.font")}catch(e){}d.dataset.world=(w==="cozy"||w==="real")?w:"cozy";d.dataset.font=f==="b"?"b":"a"})()</script>
+    <style>
+      @property --rl-hole { syntax: "<length>"; inherits: false; initial-value: 0px; }
+      #rl-boot { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #fff6ea; -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--rl-hole), #000 calc(var(--rl-hole) + 1px)); mask: radial-gradient(circle at 50% 50%, transparent var(--rl-hole), #000 calc(var(--rl-hole) + 1px)); }
+      [data-world="real"] #rl-boot { background: #fbfaf7; }
+      #rl-boot svg { width: min(38vmin, 210px); overflow: visible; transition: transform .5s cubic-bezier(.5, 0, .7, .4), opacity .3s .1s; }
+      #rl-boot .r { stroke-dasharray: 1; animation: rlb-r .7s ease-out both; }
+      #rl-boot .s { transform-origin: 455px 592px; animation: rlb-s 4s linear .9s infinite; }
+      #rl-boot .w { transform-origin: 455px 592px; animation: rlb-w .42s cubic-bezier(.3, 1.6, .5, 1) both; }
+      #rl-boot .l { transform-origin: 850px 392px; animation: rlb-w .4s cubic-bezier(.3, 1.8, .5, 1) .5s both; }
+      #rl-boot.out { --rl-hole: 160vmax; transition: --rl-hole .58s cubic-bezier(.6, 0, .4, 1); pointer-events: none; } #rl-boot.out svg { transform: scale(2.6); opacity: 0; }
+      @keyframes rlb-r { from { stroke-dashoffset: 1; } } @keyframes rlb-w { from { transform: scale(0); } } @keyframes rlb-s { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #rl-boot * { animation: none !important; } #rl-boot.out { opacity: 0; transition: opacity .2s; --rl-hole: 0px; } #rl-boot.out svg { transform: none; } }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Branded loading screen: only while the page's own code loads (src/ui/Ready.jsx calls __rlReady), with no added
+         delay; it opens from the middle onto the page. Added by script, so readers without JavaScript never see it. -->
+    <script>(function(){if(/[?&]boot=0/.test(location.search))return;var b=document.createElement("div");b.id="rl-boot";b.setAttribute("aria-hidden","true");
+var C=["#76702f","#ea9a84","#e3a01c","#76702f","#ea9a84","#e3a01c","#76702f","#ea9a84"],P=["M393.9 519.2 L241.0 430.7 A268 268 0 0 1 333.3 353.2 Z","M463.3 497.4 L417.7 326.6 A268 268 0 0 1 537.8 337.1 Z","M527.8 530.9 L616.3 378.0 A268 268 0 0 1 693.8 470.3 Z","M549.6 600.3 L720.4 554.7 A268 268 0 0 1 709.9 674.8 Z","M516.1 664.8 L669.0 753.3 A268 268 0 0 1 576.7 830.8 Z","M446.7 686.6 L492.3 857.4 A268 268 0 0 1 372.2 846.9 Z","M382.2 653.1 L293.7 806.0 A268 268 0 0 1 216.2 713.7 Z","M360.4 583.7 L189.6 629.3 A268 268 0 0 1 200.1 509.2 Z"];
+b.innerHTML='<svg viewBox="50 20 1000 1000"><path class="r" pathLength="1" d="M656.4 269.7 A380 380 0 1 0 790.5 413.6" fill="none" stroke="#857a35" stroke-width="38" stroke-linecap="round"/><g class="s">'+P.map(function(d,i){return '<path class="w" style="animation-delay:'+i*70+'ms" d="'+d+'" fill="'+C[i]+'" stroke="'+C[i]+'" stroke-width="44" stroke-linejoin="round"/>'}).join("")+'</g><path class="l" d="M838 392 Q667.5 248.8 726 34 Q845.0 193.3 838 392 Z" fill="#76702f"/><path class="l" d="M870 392 Q914.3 287.1 1028 280 Q968.1 362.9 870 392 Z" fill="#76702f"/><circle class="l" cx="955" cy="555" r="44" fill="#e3a01c"/></svg>';
+document.body.appendChild(b);var d=0;window.__rlReady=function(){if(d)return;d=1;b.className="out";setTimeout(function(){b.remove()},620)};setTimeout(window.__rlReady,9000)})()</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -13,18 +13,22 @@ import Icon from "../ui/Icon.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
 import { DietsSection, MythsSection } from "../home-part1";
 import { useSubscribeForm } from "../lib/useSubscribeForm";
+import LiveThumb from "./LiveThumb.jsx";
 import WhyPopup from "./WhyPopup.jsx";
 import IntroWorld from "./IntroWorld.jsx";
 import "./intro-world.css";
 import "./og-home.css";
 import { lazy, Suspense } from "react";
 import { wantStart } from "../start/want.js";
+import { wantTour } from "../tour/want.js";
+const Tour = lazy(() => import("../tour/Tour.jsx"));
 const StartFlow = lazy(() => import("../start/StartFlow.jsx"));
 
 // First visit (Amit, 2026-12-13): the guided flow in src/start/ replaces the 2026-12-10 intro (IntroWorld) and the
 // "Why are you coming" popup (WhyPopup), which asked the same question a second time. To go back to those two, set
 // FIRST_VISIT = "intro". Changelog: devdash/curated/changelog.md, 2026-12-13 "first-visit flow".
-const FIRST_VISIT = "start";
+// 2026-12-15: "tour" is the guided tour (src/tour/); its last card offers the question flow ("start").
+const FIRST_VISIT = "tour";
 
 // her three "why are you here" paths (the "playful" set she had switched on)
 const PATHS = [
@@ -105,7 +109,8 @@ export default function OgHome() {
     return () => { document.title = prev; };
   }, []);
   const ask = (text) => { setWhy(text); setTimeout(() => jump("finder"), 30); };
-  const [start, setStart] = useState(() => FIRST_VISIT === "start" && wantStart());
+  const [tour, setTour] = useState(() => FIRST_VISIT === "tour" && wantTour());
+  const [start, setStart] = useState(() => (FIRST_VISIT === "start" && wantStart()) || (FIRST_VISIT === "tour" && /[?&]start=1/.test(location.search)));
 
   return (
     <div className="rl-page ogc">
@@ -137,10 +142,10 @@ export default function OgHome() {
         </section>
 
         <section className="rl-wrap" aria-label="Start here">
-          <div className="ogc-start">
-            {START.map(([to, img, t, d]) => (
+          <div className="ogc-start" id="start-here">
+            {START.map(([to, , t, d]) => (
               <Link key={to} to={to} className="ogc-start-card">
-                <img src={img} alt="" loading="lazy" />
+                <LiveThumb to={to} />
                 <span><b>{t} <Icon name="arrow" size={14} /></b><small>{d}</small></span>
               </Link>
             ))}
@@ -179,9 +184,12 @@ export default function OgHome() {
             <p className="ogc-kicker">The person behind it</p>
             <h2 id="ogc-diya-t" className="ogc-h2">Like advice from your older sister. The one who reads.</h2>
             <p className="ogc-lede">Relish is Diya Shenoy's. Every article is checked against its sources before it goes up, and you can work with her one-to-one, starting with a free consultation.</p>
-            <Link to="/diya" className="ogc-btn">Work with Diya <Icon name="arrow" size={14} /></Link>
+            <p className="ogc-diya-act"><Link to="/diya" className="ogc-btn">Work with Diya <Icon name="arrow" size={14} /></Link>
+              <Link to="/demo/chat" className="ogc-demo">See a sample chat (demo)</Link></p>
           </div>
         </section>
+
+        <p className="rl-wrap ogc-again"><button type="button" onClick={() => { window.scrollTo(0, 0); setTour(true); }}><Icon name="play" size={16} /> Take the tour again</button></p>
 
         <section className="rl-wrap ogc-how" aria-label="How Relish works">
           <ul>
@@ -196,6 +204,7 @@ export default function OgHome() {
       <SiteFooter />
       {FIRST_VISIT === "intro" && <WhyPopup onAsk={ask} />}
       {FIRST_VISIT === "intro" && <IntroWorld />}
+      {tour && <Suspense fallback={null}><Tour onClose={() => setTour(false)} onQuestions={() => { setTour(false); setStart(true); }} /></Suspense>}
       {start && <Suspense fallback={null}><StartFlow mode="overlay" onClose={() => setStart(false)} /></Suspense>}
     </div>
   );

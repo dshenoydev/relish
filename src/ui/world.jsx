@@ -13,8 +13,10 @@
 // useWorld() is for the toggle and for things CSS can't reach (canvas games, chart libraries); useWords() for
 // attribute strings (alt, title, aria-label), which do not flip inside the lens.
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import Icon, { ICON_NAMES } from "./Icon.jsx";
 import PixelIcon, { PIXEL_NAMES } from "./PixelIcon.jsx";
+import { FORCE_MOTION } from "../story/motion";
 
 export const WORLDS = ["real", "cozy"];
 export const WORLD_LABEL = { real: "Grounded", cozy: "Approachable" };
@@ -27,14 +29,46 @@ const read = () => {
 const subs = new Set();
 export const other = (w) => (w === "real" ? "cozy" : "real");
 
-export function setWorld(w) {
+// Switching looks (Amit, 2026-12-15): the new look opens as a circle from the button that was pressed, with a ring of
+// food thrown out along its edge, about 0.8 s. It uses the browser's View Transitions (a snapshot of the old page under
+// the live new one), so colours, type and shapes all change behind the moving edge. Without that support, or with
+// reduced motion, it is a quick fade. Styles: ui.css "look switch".
+const THROW = ["\u{1F96D}", "\u{1F345}", "\u{1F96C}", "\u{1F336}\uFE0F", "\u{1F35B}", "\u{1F34B}", "\u{1F955}", "\u{1FAD3}", "\u{1F95A}", "\u{1FAD8}", "\u{1F34A}", "\u{1F35A}"];
+let tap = null;
+if (typeof window !== "undefined") addEventListener("pointerdown", (e) => { tap = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { capture: true, passive: true });
+let busy = false;
+export function setWorld(w, ev) {
   if (!WORLDS.includes(w)) return;
   const root = document.documentElement;
-  root.classList.add("rl-world-anim");
-  root.dataset.world = w;
-  setTimeout(() => root.classList.remove("rl-world-anim"), 450);
+  const flip = () => { root.dataset.world = w; subs.forEach((f) => f(w)); };
   try { localStorage.setItem(KEY, w); } catch {}
-  subs.forEach((f) => f(w));
+  if (root.dataset.world === w) return;
+  const calm = !FORCE_MOTION && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm || busy || !document.startViewTransition) {
+    root.classList.add("rl-world-anim");
+    flip();
+    setTimeout(() => root.classList.remove("rl-world-anim"), 450);
+    return;
+  }
+  busy = true;
+  const b = ev?.currentTarget?.getBoundingClientRect?.();
+  const p = tap && Date.now() - tap.t < 900 ? tap : b ? { x: b.left + b.width / 2, y: b.top + b.height / 2 } : { x: innerWidth / 2, y: 40 };
+  const r = Math.hypot(Math.max(p.x, innerWidth - p.x), Math.max(p.y, innerHeight - p.y));
+  root.style.setProperty("--vt-x", p.x + "px"); root.style.setProperty("--vt-y", p.y + "px"); root.style.setProperty("--vt-r", r + "px");
+  root.classList.add("rl-vt");
+  let ring = null;
+  const vt = document.startViewTransition(() => {
+    flushSync(flip);
+    ring = document.createElement("div");
+    ring.className = "rl-vt-ring is-" + w; ring.setAttribute("aria-hidden", "true");
+    const N = w === "cozy" ? 18 : 0;
+    for (let i = 0; i < N; i++) {
+      const s = document.createElement("span"); s.textContent = THROW[i % THROW.length];
+      s.style.setProperty("--a", `${(i / N) * 360 + (i % 3) * 5}deg`); s.style.setProperty("--w", `${(i % 4) * 22}ms`); ring.appendChild(s);
+    }
+    document.body.appendChild(ring);
+  });
+  vt.finished.finally(() => { ring?.remove(); root.classList.remove("rl-vt"); busy = false; });
 }
 
 export function useWorld() {
@@ -90,7 +124,7 @@ export function WorldImage({ real, cozy, caption, className = "", loading = "laz
 export function WorldToggle() {
   const [wd, set] = useWorld();
   return (
-    <button type="button" className="rl-key rl-world" onClick={() => set(other(wd))} aria-pressed={wd === "cozy"}
+    <button type="button" className="rl-key rl-world" onClick={(e) => set(other(wd), e)} aria-pressed={wd === "cozy"}
       title={wd === "real" ? "Switch to the approachable look: illustrated, warmer, friendlier words" : "Switch to the grounded look: photographic, precise, editorial"}>
       <span className="rl-world-track" aria-hidden="true"><span className="rl-world-knob" /></span>
       <span>{WORLD_LABEL[wd]}</span>

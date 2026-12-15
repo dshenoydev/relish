@@ -1,4 +1,4 @@
-﻿// "/" — the v2 landing (docs/v2-plan.md "Scope"): a head, one search box ("I'm coming to Relish because…") and the four
+// "/" — the v2 landing (docs/v2-plan.md "Scope"): a head, one search box ("I'm coming to Relish because…") and the four
 // core sections as single-link cards. First viewport: nav + search + 4 cards = 6 entities at 390 and 1280 wide.
 // Below the fold, a short "how Relish works" row (text only) and the footer. Both worlds: words as {real, cozy} pairs,
 // visuals as an openly licensed photo with its credit (Grounded) or an illustration (Approachable). The finder's catalog loads only on focus.
@@ -8,8 +8,8 @@ import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
+import LiveThumb from "./LiveThumb.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
-import HOME_REAL from "./home-real.json";
 import "./home.css";
 
 // [path, line icon, cozy illustration, title pair, one-line pair]
@@ -37,19 +37,12 @@ const HOW = [
     { real: "Advice starts from the food already in your kitchen.", cozy: "We start from what's already in your kitchen." }],
 ];
 
-// Grounded photos per card (scripts/images/fetch-article-photos.mjs --set home; licence data in home-real.json)
-const PHOTO_KEY = { "/articles": "read", "/nutrients": "nutrients", "/plate": "plate", "/diya": "diya" };
 
 function EntryCard({ to, icon, img, title, line }) {
-  const ph = HOME_REAL[PHOTO_KEY[to]];
-  const real = ph
-    ? <span className="home-vis-photo"><img src={ph.src} alt="" width={ph.w} height={ph.h} loading="lazy" decoding="async" /><span className="home-vis-credit">{ph.credit}</span></span>
-    : <span className="home-vis-real"><Icon name={icon} size={40} strokeWidth={1.4} /></span>;
   return (
     <Link to={to} className="home-card" data-entity="card">
       <span className="home-vis" aria-hidden="true">
-        <W real={real}
-          cozy={<img src={img} alt="" loading="lazy" decoding="async" />} />
+        <LiveThumb to={to} />
       </span>
       <span className="home-card-b">
         <span className="home-card-t">{w(title)} <Icon name="arrow" size={16} /></span>

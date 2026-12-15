@@ -1,4 +1,4 @@
-﻿// /nutrients/:id: one nutrient as a short, layered article (docs/v2-plan.md "Bite-sized articles").
+// /nutrients/:id: one nutrient as a short, layered article (docs/v2-plan.md "Bite-sized articles").
 //   1 What it does for you   one or two sentences + one image
 //   2 Where to get it        everyday foods, South Asian first, with a to-scale bar where the basis matches
 //   3 How much               the reference intakes, with a to-scale bar of each row's first figure
@@ -14,6 +14,7 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w, WorldImage } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, loadNutrient } from "./lib.js";
+import TabIntro from "../alive/TabIntro.jsx";
 import "./nutrients.css";
 
 const META = new Map(index.nutrients.map((n) => [n.id, n]));
@@ -260,6 +261,7 @@ export default function NutrientPage() {
       <main className="rl-narrow np-article" aria-busy={!n}>
         {n ? (
           <>
+            <TabIntro key={n.id} n={n} />
             <Layers n={n} />
             <div className="np-folds">
               <Deep n={n} />

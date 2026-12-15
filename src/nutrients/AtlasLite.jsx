@@ -18,7 +18,7 @@ export default function AtlasLite() {
   const [open, setOpen] = useState(false);
   const dlg = useRef(null);
   useEffect(() => {
-    try { if (!localStorage.getItem(KEY)) { setOpen(true); localStorage.setItem(KEY, "seen"); } } catch {}
+    // 2026-12-15: the tab intro is the first-visit moment now, so this opens from its button only.
   }, []);
   useEffect(() => {
     const d = dlg.current;

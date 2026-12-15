@@ -303,3 +303,25 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
   .rl-fold[open] > .rl-fold-body, .rl-menu-pop { animation: none; }
   :root.rl-world-anim, :root.rl-world-anim * { transition: none !important; }
 }
+
+/* ---- look switch (src/ui/world.jsx setWorld) ---- */
+html.rl-vt::view-transition-group(root) { animation: none; }
+html.rl-vt::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html.rl-vt::view-transition-new(root) { mix-blend-mode: normal; animation: rl-vt-open .78s cubic-bezier(.45, .05, .3, 1) both; }
+@keyframes rl-vt-open { from { clip-path: circle(0 at var(--vt-x) var(--vt-y)); } to { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); } }
+.rl-vt-ring { position: fixed; inset: 0; z-index: 3000; pointer-events: none; overflow: hidden; view-transition-name: rl-ring; }
+html.rl-vt::view-transition-new(rl-ring) { animation: none; }
+html.rl-vt::view-transition-group(rl-ring) { animation: none; z-index: 2; }
+.rl-vt-ring::before { content: ""; position: absolute; left: var(--vt-x); top: var(--vt-y); width: calc(var(--vt-r) * 2); height: calc(var(--vt-r) * 2); margin: calc(var(--vt-r) * -1); border-radius: 50%; box-sizing: border-box;
+  border: 10px solid #f2a93b; animation: rl-vt-ring .78s cubic-bezier(.45, .05, .3, 1) both; }
+.rl-vt-ring.is-real::before { border: 2px solid #1f3d2e; }
+@keyframes rl-vt-ring { from { transform: scale(0); } 85% { opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.rl-vt-ring span { position: absolute; left: var(--vt-x); top: var(--vt-y); margin: -22px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 38px; line-height: 1; animation: rl-vt-throw .78s cubic-bezier(.45, .05, .3, 1) both; }
+@keyframes rl-vt-throw { from { transform: rotate(var(--a)) translateX(0) rotate(0) scale(.3); } to { transform: rotate(var(--a)) translateX(calc(var(--vt-r) * 1.02)) rotate(420deg) scale(1.25); } }
+
+/* ---- between pages: the mark, only if the next page's code takes a moment ---- */
+.rl-loading { display: grid; place-items: center; min-height: 70vh; }
+.rl-loading-m { width: 74px; height: 74px; border-radius: 50%; opacity: 0; animation: rl-fade .2s .18s forwards, rl-mark 1.4s linear infinite;
+  background: conic-gradient(#76702f 0 12%, transparent 12% 16.6%, #ea9a84 16.6% 28%, transparent 28% 33.3%, #e3a01c 33.3% 45%, transparent 45% 50%, #76702f 50% 62%, transparent 62% 66.6%, #ea9a84 66.6% 78%, transparent 78% 83.3%, #e3a01c 83.3% 95%, transparent 95%); }
+@keyframes rl-mark { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .rl-loading-m { animation: rl-fade .2s .18s forwards; } }

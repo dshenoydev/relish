@@ -7,6 +7,7 @@
 - **Applied:** article ending (`.ar2-fin`), cooking verbs (`src/verbs/`, facts `src/content/kitchen-verbs.json`), book trial
   (`src/articles/BookView.jsx`, one slug), "Keep things still" (`src/ui/still.js` + index.html), remembered "no" on offers.
   Checks: `scripts/verbs-check.mjs`, `book-check.mjs`, `still-check.mjs` (arg: base url).
+- **Emails:** 1a27a83966c8bb04, 1a27aadb4cdcb8cc on thread 1a2628a0e431f996 (awaiting-amit: intros on every tab? Diya name/photo?).
 - **Open:** Diya's OK for name/photo in the sample chat; whether to measure anything (privacy choice); deck not updated for this
   milestone; not ported to v2/clean; push HELD. Not tested on a real iPhone.
 

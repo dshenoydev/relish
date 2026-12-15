@@ -3,6 +3,7 @@
 //   <TabIntro id="/plate" />      by route; TopBar renders this for every page (RouteIntro)
 //   <TabIntro id="nutrients-minerals" />   sub-tabs; <TabIntro id="nutrient" n={data} /> one nutrient
 // ?intros=0 keeps them folded (screenshots), ?intros=1 plays them again. Sources are listed under each intro.
+import { isStill, setStill } from "../ui/still.js";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
@@ -66,6 +67,7 @@ export default function TabIntro({ id, n }) {
       <div className="al-strip-bar">
         <button type="button" onClick={() => { setOpen(true); setRun((x) => x + 1); }}><Icon name="play" size={16} /> <W real="Replay the intro" cozy="Play it again" /></button>
         {open && <button type="button" onClick={() => setOpen(false)}><W real="Hide" cozy="Tuck it away" /></button>}
+        {open && !isStill() && <button type="button" onClick={() => setStill(true)}>Keep things still</button>}
         {open && src && (
           <details className="al-strip-src"><summary>Where this comes from</summary>
             <ul>{src.map(([x, u]) => <li key={x}>{u ? <a href={u} {...(u.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{x}</a> : x}</li>)}</ul>

@@ -9,7 +9,7 @@ Check: `node scripts/articles/check-articles.mjs` validates beats, marks, skim l
   readability rose with size up to the largest tested). No card behind the text; the art is a small sticky
   scene beside the text on desktop and tucked into the bottom corner on phones.
 - **Beats.** Each step appears one beat (usually one sentence) per scroll; the beats already shown stay. The reader
-  sets the pace (Mayer's segmenting principle holds only when learner-paced), so nothing advances on a timer.
+  sets the pace (reading speeds differ and a timer can outrun a reader; Rey 2019 found automatic pacing also helps recall, so do not claim that only reader pacing works), so nothing advances on a timer.
 - **The mark.** One short phrase per step gets a highlighter swipe when its beat appears. Read only the marks and you
   have the article: that is the skim layer (NN/g: readers take in ~20–28% of words; bold keywords draw the eye).
 - **The 10-second version** sits under the hero: `skim` (3 lines) or the first three checklist items, plus a jump to

@@ -16,7 +16,7 @@ ANSWER
 **Why it matters to us.** We have just put a moving intro on every tab, at the start. Those that show the page's point (vitamins drawn to scale, the plate filling) are the lesson itself. Those that show three pretty objects are closer to the golfer. No study has tested page intros like ours, so this is a live question for us, not a verdict.
 
 ### The rules we now build by
-Eight rules, each with the evidence behind it and how far to trust it.
+Nine rules, each with the evidence behind it and how far to trust it.
 
 | Rule | Why | How strong |
 |---|---|---|
@@ -27,6 +27,7 @@ Eight rules, each with the evidence behind it and how far to trust it.
 | Put the face on the food, not beside it | Faces and colour on the thing being taught helped memory by 0.39 and understanding by 0.33; a bystander mascot distracts (Brom 2018, whole paper) | Strong |
 | Bring it back as a question | Testing yourself helped by 0.74 and spacing it out by 0.85; highlighting by 0.36 for memory and not reliably for understanding | Strong |
 | Move things only to show change | Animation beside written text helped by 0.11, which could be chance (Berney 2016, whole paper) | Moderate |
+| Motion can be switched off, in plain sight | Moving pictures gave symptoms on 71.9% of ratings from people with vestibular migraine (migraine with dizziness), against 13.7% from healthy people (17 and 19 people, abstract read). The inner ear says "still" while the eyes say "moving", and the brain reads the clash as sickness, as it does in a car | Moderate that motion harms some; nobody has tested the switch |
 | The reader turns the page | Reading speeds differ, and a timer can outrun a reader | Moderate |
 
 ### What changed on the site because of it
@@ -34,6 +35,7 @@ Eight rules, each with the evidence behind it and how far to trust it.
 - **After a game**, "I'm done" and "Play again" have equal weight. The coaching offer has a "No thanks" that is remembered.
 - **The mission card** under articles has "Not for me", also remembered, and no longer says "Today's".
 - **The nutrient atlas tour** waits for a tap. It used to move on every 5.2 seconds.
+- **"Keep things still"** sits in the menu and under every tab intro. It stops all movement and is remembered.
 - **Four cooking tools** sit on every article (next card).
 - **One article can be read like a book** (the card after).
 
@@ -106,6 +108,8 @@ Each joins real sources in the research notes; none has been tested.
 | **Mend the worst moment.** Fix the lowest point of each article before polishing the end | Weak support for "a good ending rescues the rest" | Ask readers to tap the sentence that lost them | Tedious: 302 articles |
 | **Cowering vitamins teach better than bars,** because the fear carries the fact | Faces that mean something, plus area and volume charts | Intro with faces against the same without | New to us this week |
 | **Less salt on the page makes the salted line taste stronger.** Cap highlights at three per article | Taste adaptation, plus over-highlighting | Cap against no cap; recall after a week | A joke that might be true |
+| **One line in the mother tongue.** Simple English, plus the single key line in Hindi, Tamil or Bengali, written and spoken | A line-by-line Bengali and English form raised understanding of the key point from 34.8% to 60.0% (91 people, randomised). Yet most of 19 Hindi-speaking mothers interviewed found printed Hindi harder than simple English | Key line spoken, written, or absent; recall after a week | Needs fluent readers to write it, not a model |
+| **Doors, then three.** Let people choose a section, then show three articles before "all" | Choosing between sections overloads people less than choosing between items | Three first against the full list | Easy; just not tried |
 
 
 ### Where this came from

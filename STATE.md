@@ -1,5 +1,15 @@
 # STATE — where Relish is right now
 
+## 2026-12-15: tour build + design that teaches (both live on og preview; og head 30bc318)
+- **Alive build:** `src/tour/`, `src/alive/`, `src/chat/` (/demo/chat), `src/home/LiveThumb.jsx`; flags `?tour= ?intros= ?boot= ?start=`.
+  Checks: `scripts/alive/check-alive.mjs`, `audit-all.mjs`, `record.mjs` (needs `vite preview --port 4173`).
+- **Design research:** `research/23-design/raw/` (w1-w3, n1-n3). Dashboard section "Design that teaches" (devdash/curated/design.md).
+- **Applied:** article ending (`.ar2-fin`), cooking verbs (`src/verbs/`, facts `src/content/kitchen-verbs.json`), book trial
+  (`src/articles/BookView.jsx`, one slug), "Keep things still" (`src/ui/still.js` + index.html), remembered "no" on offers.
+  Checks: `scripts/verbs-check.mjs`, `book-check.mjs`, `still-check.mjs` (arg: base url).
+- **Open:** Diya's OK for name/photo in the sample chat; whether to measure anything (privacy choice); deck not updated for this
+  milestone; not ported to v2/clean; push HELD. Not tested on a real iPhone.
+
 ## 2026-12-13 (evening): dashboard redesigned
 - `node devdash/build.mjs` -> site/ (app.js + app.css inlined; screenshots in devdash/img/). Old page: build-legacy.mjs.
 - Publish: `bash devdash/deploy-protected.sh` (Access) + publish_files to the artifact. Before/after: site/compare.html.

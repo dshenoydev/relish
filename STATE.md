@@ -109,7 +109,7 @@
   research/sources-reread-brief.md -> merge-reread.py. Before: 0/1048 recorded. After: scholarly 488 = 311 FULL, 174
   ABSTRACT (wall/closed, reason recorded), 1 PART, 2 NOT READ; 560 web pages still NOT RECORDED. 1,254 claims: 1004
   supports, 110 partly, 129 contradicts (126 are myth lines), 11 not in paper. Problems list:
-  research/sources-reread-problems-2026-12-14.md. OWED: copy-fix pass (3 real errors: amylase, orthorexia x2; plus
+  research/sources-reread-problems-2026-12-14.md. DONE 2026-12-15 (9f6b4ed): 3 real errors (amylase, orthorexia x2). OWED:
   chatbot-accuracy line, B12 "or supplements", Morton 1.6 g/kg softness, the PARTLY list), then article checks.
   Two journals.lww.com copies held unmerged (u27, u30 held-lww/) - delete is Amit's call.
   Downloaded paper texts offloaded 2026-12-15 to O:\rclone-offload\relish\reread-2026-12-14\ (1154 files, 117.6 MB);

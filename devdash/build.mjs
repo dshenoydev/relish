@@ -114,6 +114,7 @@ const SECTIONS = [
   { id: "signups", band: "now", title: "Client sign-ups", img: "diya.png", glance: "The priority. One missing piece blocks bookings: Diya's booking link.", src: cur("signups") },
   { id: "ready", band: "now", title: "Is it ready?", img: "articles.png", glance: firstSentence(C.verdict), custom: { intro: `<p class="verdict">${inline(C.verdict)}</p>`, introText: plain(C.verdict), cards: readyCards } },
   { id: "changelog", band: "now", title: "What changed", glance: "Every default taken without asking, newest first, with how to reverse it.", src: cur("changelog") },
+  { id: "alive", band: "now", title: "The site comes alive", img: "alive.png", glance: "First-visit tour, tab intros, look switch, sample chat: watch the two recordings.", src: cur("alive") },
   { id: "landing", band: "product", title: "First-visit flow", img: "start.png", glance: "\"Why are you here?\" in one or two minutes, to one useful thing. Two skins, an experiment, the psychology.", src: cur("landing") },
   { id: "features", band: "product", title: "Why each feature exists", img: "home.png", glance: "Every feature: the psychology behind it, the rule it follows, and the source.", src: cur("features") },
   { id: "pwa", band: "product", title: "Installable app", img: "icons.png", glance: "Relish installs from the phone browser, with a mark for every day of the year. What platforms allow, with sources.", src: "Built 2026-12-13 on the og preview: manifest, install icons, offline service worker, today's mark in the tab, and `/icons`. Try https://og.relish-nutrient-atlas.pages.dev/icons\n\n" + cur("pwa") },
@@ -130,6 +131,9 @@ const SECTIONS = [
 ].map((s) => { const p = s.custom || toCards(s.src); delete s.src; delete s.custom; return { ...s, ...p }; });
 
 // ---- landing data
+// recordings: markdown has no video, so one marker in a curated file becomes the two players
+const VID = ["390", "1280"].map((w) => `<p><b>${w === "390" ? "Phone" : "Desktop"} (84 seconds, no sound)</b></p><video controls muted playsinline preload="metadata" style="max-width:100%;${w === "390" ? "width:300px;" : ""}border-radius:12px" src="img/relish-alive-${w}.mp4"></video>`).join("");
+for (const s of SECTIONS) for (const c of s.cards) if (c.html.includes("VIDEOS")) { c.html = c.html.replace(/<p>VIDEOS<\/p>|VIDEOS/, VID); c.glance = "Two recordings of the live preview, phone and desktop."; c.text = c.text.replace("VIDEOS", "recordings"); }
 const funnel = (() => {
   const m = cur("signups").replace(/\r/g, "").match(/^\| Step .*\n\|[-| :]+\|\n((?:\|.*\|\n?)+)/m);
   if (!m) return [];

@@ -2,6 +2,13 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-15: tour, intros and moving cards (og commit b8fc6c0, deployed to the preview)
+- **Why:** Amit asked for a first-visit tour with 3D objects, a typing search box, a better look switch, a loading mark, moving cards, tab intros and a sample chat. Details: "The site comes alive".
+- **The tour replaces the question flow as the first thing a visitor sees;** its last card offers the questions. Reverse: `FIRST_VISIT = "start"` in `src/home/OgHome.jsx`.
+- **The Nutrient Atlas pop-up no longer opens by itself,** because it covered the new intro. Its button is unchanged. Reverse: restore the effect in `src/nutrients/AtlasLite.jsx`.
+- **The sample chat says "Your Relish coach",** not Diya, until they agree to their name and photo being used.
+- **Reverse everything:** revert the commit.
+
 ### 2026-12-15: three sentences that said the opposite of their paper, corrected
 - **Why:** the full-paper re-read (14 Dec) found three sentences whose own paper says the reverse.
 - **What:** `the-amylase-mirage`: the Philippine pilot was said to tie more rice to more amylase-gene copies. It is

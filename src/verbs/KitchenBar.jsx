@@ -26,8 +26,8 @@ function Lesson({ id }) {
   const x = list[k % list.length];
   return (
     <div className="vb-lesson"><VerbArt id={id} size={30} />
-      <p><b><W real="In the kitchen: " cozy="In a real kitchen: " /></b><W real={x.real} cozy={x.cozy} /> <a href={x.src.url} target="_blank" rel="noopener noreferrer">{x.src.title}</a>
-        {x.why && <details><summary>Why it works</summary>{x.why}</details>}</p></div>
+      <div><b><W real="In the kitchen: " cozy="In a real kitchen: " /></b><W real={x.real} cozy={x.cozy} /> <a href={x.src.url} target="_blank" rel="noopener noreferrer">{x.src.title}</a>
+        {x.why && <details><summary>Why it works</summary>{x.why}</details>}</div></div>
   );
 }
 

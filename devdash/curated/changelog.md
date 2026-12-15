@@ -2,6 +2,15 @@ These are changes made on defaults, without asking, because they concern interna
 on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
 commit named.
 
+### 2026-12-15: design that teaches (og commits f7fe985, a4d8e29 and the lessons commit, deployed to the preview)
+- **Why:** Amit asked for the best-funded sites' methods, used kindly. Evidence: "Design that teaches".
+- **Articles end out loud,** before any offer. Reverse: remove `.ar2-fin` in `src/articles/ArticlePage.jsx`.
+- **Games, the mission card and the coaching offer** now take "no" for an answer and remember it. Reverse: revert f7fe985.
+- **The atlas tour waits for a tap.** Reverse: `AUTO = true` in `src/atlas/Tour.jsx`.
+- **Salt, season, mix and batch** on every article; notes stay on the reader's device. Reverse: remove `KitchenBar` from `ArticlePage.jsx`.
+- **Book trial on one article only.** Reverse: empty `BOOK_SLUGS` in `src/articles/BookView.jsx`.
+- **Kept, although the evidence is mixed:** the intro on every tab, because Amit asked for it and nobody has tested page intros.
+
 ### 2026-12-15: tour, intros and moving cards (og commit b8fc6c0, deployed to the preview)
 - **Why:** Amit asked for a first-visit tour with 3D objects, a typing search box, a better look switch, a loading mark, moving cards, tab intros and a sample chat. Details: "The site comes alive".
 - **The tour replaces the question flow as the first thing a visitor sees;** its last card offers the questions. Reverse: `FIRST_VISIT = "start"` in `src/home/OgHome.jsx`.

@@ -115,6 +115,7 @@ const SECTIONS = [
   { id: "ready", band: "now", title: "Is it ready?", img: "articles.png", glance: firstSentence(C.verdict), custom: { intro: `<p class="verdict">${inline(C.verdict)}</p>`, introText: plain(C.verdict), cards: readyCards } },
   { id: "changelog", band: "now", title: "What changed", glance: "Every default taken without asking, newest first, with how to reverse it.", src: cur("changelog") },
   { id: "alive", band: "now", title: "The site comes alive", img: "alive.png", glance: "First-visit tour, tab intros, look switch, sample chat: watch the two recordings.", src: cur("alive") },
+  { id: "design", band: "product", title: "Design that teaches", img: "design.png", glance: "How the best-funded sites hold attention, what is fair to borrow, and the rules we now build by. Starts with a question to guess.", src: cur("design") },
   { id: "landing", band: "product", title: "First-visit flow", img: "start.png", glance: "\"Why are you here?\" in one or two minutes, to one useful thing. Two skins, an experiment, the psychology.", src: cur("landing") },
   { id: "features", band: "product", title: "Why each feature exists", img: "home.png", glance: "Every feature: the psychology behind it, the rule it follows, and the source.", src: cur("features") },
   { id: "pwa", band: "product", title: "Installable app", img: "icons.png", glance: "Relish installs from the phone browser, with a mark for every day of the year. What platforms allow, with sources.", src: "Built 2026-12-13 on the og preview: manifest, install icons, offline service worker, today's mark in the tab, and `/icons`. Try https://og.relish-nutrient-atlas.pages.dev/icons\n\n" + cur("pwa") },
@@ -134,6 +135,22 @@ const SECTIONS = [
 // recordings: markdown has no video, so one marker in a curated file becomes the two players
 const VID = ["390", "1280"].map((w) => `<p><b>${w === "390" ? "Phone" : "Desktop"} (84 seconds, no sound)</b></p><video controls muted playsinline preload="metadata" style="max-width:100%;${w === "390" ? "width:300px;" : ""}border-radius:12px" src="img/relish-alive-${w}.mp4"></video>`).join("");
 for (const s of SECTIONS) for (const c of s.cards) if (c.html.includes("VIDEOS")) { c.html = c.html.replace(/<p>VIDEOS<\/p>|VIDEOS/, VID); c.glance = "Two recordings of the live preview, phone and desktop."; c.text = c.text.replace("VIDEOS", "recordings"); }
+// teardown gallery: one folded entry per site, from the research file; pictures only of sites whose rules allow a visit
+const TEAR = (() => {
+  const f = path.join(here, "../research/23-design/raw/w3-sites.json"); const j = JSON.parse(fs.readFileSync(f, "utf8")); const L = Array.isArray(j) ? j : j.sites;
+  const KIND = { "PUBLISHED-BY-COMPANY": "the company says", "PEER-REVIEWED": "study", "INDEPENDENT TEARDOWN": "outside reviewer", INFERRED: "our reading" };
+  const tag = (t) => esc(String(t)).replace(/\[(PUBLISHED-BY-COMPANY|PEER-REVIEWED|INDEPENDENT TEARDOWN|INFERRED)\]/g, (_, k) => `<small class="tk">${KIND[k]}:</small>`);
+  const rows = [["Built to impress", "impress"], ["Built not to overwhelm", "calm"], ["What brings people back", "returns"], ["Criticised for", "criticised"], ["Relish can borrow", "borrow"], ["Relish must not", "never"]];
+  return `<p>${L.length} sites. Each line says who is speaking. Only three are pictured, because the others bar automated visits or we could not read their terms.</p>` + L.map((s) => {
+    const im = `td-${s.id}.png`, has = fs.existsSync(path.join(here, "img", im));
+    return `<details class="tear"><summary><b>${esc(s.name)}</b>${has ? " <small>with a picture</small>" : ""}</summary>${has ? `<img src="img/${im}" alt="${esc(s.name)} front page on a phone, 2026-12-15" loading="lazy">` : `<p><small>Not pictured. Its rule: ${esc(s.robots)}</small></p>`}` +
+      rows.map(([h, k]) => (s[k] ? `<p><b>${h}.</b> ${tag(s[k])}</p>` : "")).join("") + `<ul>${s.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>(read: ${esc(x.read)})</small></li>`).join("")}</ul></details>`;
+  }).join("");
+})();
+for (const s of SECTIONS) for (const c of s.cards) {
+  if (c.html.includes("GALLERY")) { c.html = c.html.replace("<p>GALLERY</p>", TEAR); c.glance = "Sixteen sites: what impresses, what calms, what we borrow, what we refuse."; c.text = c.text.replace("GALLERY", plain(TEAR.replace(/<[^>]+>/g, " "))); }
+  if (c.html.includes("<p>ANSWER</p>")) { const [q, a] = c.html.split("<p>ANSWER</p>"); c.html = `${q}<details class="tear"><summary><b>Open the answer</b></summary>${a}</details>`; c.text = c.text.replace("ANSWER", ""); }
+}
 const funnel = (() => {
   const m = cur("signups").replace(/\r/g, "").match(/^\| Step .*\n\|[-| :]+\|\n((?:\|.*\|\n?)+)/m);
   if (!m) return [];

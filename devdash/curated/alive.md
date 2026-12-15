@@ -4,6 +4,8 @@ Built 2026-12-15 on the og preview (og commit b8fc6c0). Try it fresh: https://og
 VIDEOS
 
 ### What moves, and what each part is for
+Seven moving parts, and what each does for people who prefer no motion.
+
 | Part | What it does | When it stays still |
 |---|---|---|
 | Loading mark | The Relish ring draws itself while the page's code loads, then opens onto the page. No added wait | Readers without JavaScript never see it |

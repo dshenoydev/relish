@@ -475,3 +475,82 @@ Ultimately, most of this should just be automated to the point where Dia can jus
 - Mentee personas: for each population, the likely struggles plus the cultural layer - common remarks, stigmas and family dynamics (his example: weight comments from older relatives in Indian communities) and how they damage the relationship with food - from published research and community health literature, respectfully, never as caricature; include what the research says helps.
 - Pre-meeting brief for the dietitian: a one-page brief per client (headspace, what to address over time, likely blocks, suggested analogies). Build the generator and test it on SYNTHETIC clients; using it with real clients means storing their health information, which stays gated on Amit's yes (and theirs).
 - Food calendar (secondary feature): the dietitian's meal photos by day and week, each linked to a recipe that scales to the viewer's needs with fusion/taste swaps; one-tap photo -> automatic log to the feed; an admin side to edit. Build with placeholder photos; the admin login and photo storage are set up when the site is ready for her (her photos are hers to post).
+
+## 2026-12-13 ~20:25 UTC - Amit (verbatim)
+"The dev dashboard is horrendous. The UI needs to be way nicer and much easier to browse. Remember, all the dashboards should have the same level of rigor, quality, and easiness to browse.
+
+This is how we're interacting with information. This literally determines how fun it is for us to digest the information and how easy it is for us to connect ideas. They should all be well thought out and well designed for all.
+
+Again, effort is critical here for design. Drop-down ability and click ability are important so that you're not overwhelmed by walls of text, but you can choose to go deeper if you wish, with images, with interactive charts, etc. The same goes for the Relish Dev dashboard.
+
+Overhaul, that design"
+
+## 2026-12-15 ~16:05 UTC - Amit, to the master session (verbatim)
+"For relish this section: 
+Whole foods, explained with evidence.
+Short reads, a nutrient guide and a plate builder; every claim cited, no supplements, no ads.
+
+I'm coming to Relish because…
+Search bar underneath should automatically type something and undo, type something, and undo. To show different things that people might search up I think I also asked you to do the landing page so that when people land on the page for the first time, there's a series of pop-ups or things that guide them through the site. Make sure we do actually execute on that. It should feel extremely professional, with 3D Blender things and flying in and out, and get people really excited. I think we discussed this. I just want to make sure that you are working on it."
+
+**Master's reading (mine, NOT his words).**
+1. **Search bar under "I'm coming to Relish because…"**: an animated placeholder that types a real example query, pauses, deletes it, types the next (a typewriter loop), drawn from the real use cases/personas so it shows what people actually search for. Stops the moment the visitor focuses or types; honours reduced-motion (static rotating text instead); screen readers get a plain label, not the animation.
+2. **Yes, he asked before** (this file: the first-visit guided landing flow, and the first-load intro with 3D transitions and pop-ups). STATE.md shows a Why popup and `?intro=1` on the og preview, but the guided multi-step tour and the Blender 3D hero were NOT done because the guard read WARN. **The guard reads OK now (15 Dec, C: 44 GB free): execute it.** A first-visit sequence of a few guided pop-ups/steps through the site, professional and exciting, Blender 3D assets flying in and out, one Blender render at a time. Skippable, shown once, fast on a phone, does not block the page.
+3. Deliver: deploy to the og preview, check at 390 and 1280 px with screenshots and a short screen recording (the motion is the point; stills cannot show it), email him on thread 1a2628a0e431f996 with the link. The weight-loss story slot stays a labelled placeholder until he confirms consent.
+
+## 2026-12-15 ~16:10 UTC - Amit, to the master session (verbatim)
+"Also, if people click the "Make it cutesy for me" option, the transition should feel cooler. I think there should also be a cool loading screen to relish."
+
+**Master's reading (mine, NOT his words).** Same build as the entry above. (1) The "Make it cutesy for me" switch gets a real transition between the two looks - e.g. a sweep or morph where colours, fonts and shapes change in a choreographed wave across the page rather than a hard swap; under ~1 s, reduced-motion = a quick fade. (2) A branded loading screen for Relish: the logo mark animating (a Blender-rendered loop or SVG/Lottie), shown only while the app actually loads - never an artificial delay - and handing off smoothly into the first-visit tour. Include both in the screen recording.
+
+## 2026-12-15 ~16:15 UTC - Amit, to the master session (verbatim)
+"One additional test feature could be a WhatsApp chat demo because people are so used to WhatsApp, especially the Indian community. It could show people messaging Dia in a demo, and then Dia messaging back with advice or scheduling a call to catch up, with dollars saved on junk food and extra ingredients that they don't need, and better nutrient coverage, with a quick graph. And then hold how those nutrients translate to real-life feelings like strength, alertness, energy, etc."
+
+**Master's reading (mine, NOT his words).** A test feature (experiment, behind a flag or on the preview first):
+1. An animated chat demo in a familiar messaging style: a client messages Diya; Diya replies with advice or offers to schedule a catch-up call; then a small card in the thread shows dollars saved (junk food and unneeded extra ingredients), nutrient coverage before vs after, and a quick graph.
+2. Then the link from nutrients to how you feel (strength, alertness, energy...): each link cited to evidence and worded as carefully as the evidence allows (e.g. iron deficiency and fatigue is well supported; "more nutrients = more energy" in general is not). Same "every claim cited" rule as the rest of the site.
+3. Guardrails: (a) **familiar look, not WhatsApp's brand** - a generic green-bubble chat style, no WhatsApp logo or name presented as if it were their product or an official integration (trademark); "messaging-app style demo" in copy. (b) **Clearly labelled as a demo** with an illustrative client, not a real conversation or testimonial (you already removed fictional experts; same rule). (c) **Diya is a real person**: her name and photo in the demo need her OK - ask Amit to confirm with her; until then use her name only if she is already the site's named dietitian and say so in the email. (d) Dollar figures from the price book (Star Market / Trader Joe's / Whole Foods / Instacart), dated, labelled illustrative.
+
+## 2026-12-15 ~16:25 UTC - Amit, to the master session (verbatim)
+"May also need to check if it's rendering on phone or desktop to make sure all UI elements are appearing correctly. For both phone and desktop, we don't want to overwhelm the user with too much text or images, so I think it'd be good to maybe drop down text for articles strategically. - The landing page: the thumbnails should be animated so the plate can show the different ingredients coming, flying in like it actually does.
+- The nutrients can show all the different nutrients flying in and showing how you can add and subtract things to get different strength categories.
+- The reading can show the user gaining knowledge or flipping through a book or something, with some interesting facts.
+- Working with Dia can show their transition to improve their relationship with food or something like this.
+
+
+It could be nice, and then you'd have both professional and cutesy versions of this. You can use as many Gemini Flow tools as you need, but the site should really feel alive."
+
+**Master's reading (mine, NOT his words).**
+1. **Render check, every element, both sizes**: real browser at 390 px and 1280 px (guard OK), every page; report any element missing, overlapping, cut off or overflowing, with screenshots. Fix before saying done.
+2. **Less on screen**: articles show a short lead and fold the rest into drop-downs chosen strategically (the key point visible, the depth one tap away); fewer images per screen on phone.
+3. **Animated landing thumbnails**, one per section, each a short loop: Plate - ingredients flying onto the plate as the real plate builder does; Nutrients - nutrients flying in, adding and subtracting foods to move between strength categories; Reading - the reader gaining knowledge / a book flipping, with a rotating interesting fact (cited); Working with Diya - a client's relationship with food improving over time.
+4. **Two versions of each**, professional and cutesy, matching the site switch.
+5. **Gemini/Google Flow allowed "as many as you need"** for the video/animation assets - within Google's terms (his standing condition): his own signed-in profile only, no account switching past a usage limit (a limit is a stop), outputs used as site media only, never to train a model. Do NOT generate Diya's or any real person's likeness; the client in the Diya loop is illustrative. Keep loops light (short, compressed, lazy-loaded, poster frame, reduced-motion = still) so the phone stays fast.
+6. "Alive" is the bar: motion that shows how the feature works, not decoration.
+
+## 2026-12-15 ~16:30 UTC - Amit, to the master session (verbatim)
+"I also think each tab should have its own intro animation that people can replay if they want. For example, for the vitamin page, if I click on it, it renders one nutrient at a time, and then short articles. All the different vitamins fly in in the accurate scalar proportion of how much we need them. A few of them could jump up and down or be cowering because most people don't get enough of them, and how simple foods being added to your diet can change that. Each subtab within each tab could have its own intro animation as well, just to remind people in an engaging way about it. Again, everything from those videos and things should be sourced from the articles that we aggregated or other data."
+
+**Master's reading (mine, NOT his words).**
+1. **Every tab and every sub-tab gets a short intro animation**, played on first visit, with a visible "replay" button; skippable, a few seconds, reduced-motion = a still summary.
+2. **Vitamins example, built from data**: nutrients appear one at a time, each sized in true proportion to the daily requirement (RDA/AI from the dietary reference intakes, same units - note µg vs mg spans ~1000x, so use an honest scale and say which, e.g. area proportional, or a log scale labelled as such); the shortfall nutrients (ones most people under-consume, per national intake survey data such as NHANES / Dietary Guidelines "nutrients of public health concern") visibly jump or cower; then simple foods drop in and close the gap, with the amounts from the food composition data the site already uses. Then the short articles.
+3. **Every number and claim in an animation is sourced** from our aggregated articles or the datasets, with the citation reachable from the replay panel (same "every claim cited" rule; the animation is a claim too). A data file drives each animation, so it updates when the data does.
+
+## 2026-12-15 ~16:40 UTC - Amit, to the master session (verbatim)
+"I think for the admin version of Relish or the dev dashboard, you can also pull or embed sites with some of the best UIs ever, with some of the best psychology researchers and things like this, like Facebook or Meta's landing page. Probably other people who really rely on people staying on the site.
+
+I think we can learn from the way that they've designed their pages, because some pages are designed to impress, and other pages are designed not to overwhelm. That's the type of design that we want to adopt for our page.
+
+See if you can turn, with exhaustive psychology research as well as inferred psychology research anecdotally, as well as page retention rates, and looking at some of the best well-funded sites out there that are paid to keep people on the platform. Instead of using malicious or predatory tactics, we can use benevolent tactics that don't overwhelm people and give them the space to disconnect if they need to, but also, since we're doing this for a good purpose, keep them on the page in an effort to teach.
+
+Sites like Khan Academy have probably mastered this well, but they may be even doing some things wrong because they designed their sites pre-AI. Now, with AI, you can have these cool, very customized sites. You could have certain elements appearing one at a time. You could make it so that you scroll to the right instead of down to make things feel different, make it feel more like a book.
+
+I think it would be cool if the whole site could sort of have cute little, at least in the cutie mode, interactive little icons. You can salt parts of an article, or you can season things, or you can mix things, or batch things, just like you would in real life. It sort of teaches people in a virtual way how to do certain things. And embeds that relish sort of in it."
+
+**Master's reading (mine, NOT his words).**
+1. **A design-research section in the dev dashboard** (private): a gallery of the best-designed, engagement-funded sites (Meta/Facebook, Instagram, TikTok, Duolingo, Netflix, Spotify, Apple, Khan Academy, Headspace, Notion...) - each as our own screenshots (live pages generally refuse to be framed; screenshots are for internal study only, never republished) with an annotated teardown: designed to impress vs designed not to overwhelm, and which tactic does what.
+2. **Exhaustive research, labelled by strength**: peer-reviewed psychology (cognitive load - Sweller; the "seductive details" effect, where decorative extras HURT learning - Harp & Mayer 1998, a direct check on "flashy"; progressive disclosure; self-determination theory; habit formation; spaced retrieval and mastery learning), the dark-patterns literature as the list of what NOT to do (e.g. Mathur et al. 2019; Gray et al. 2018), humane-design principles (stopping cues, time-well-spent), public retention/engagement benchmarks (cite the source; paywalled industry reports are walls), and anecdotal/inferred design lore tagged INFERRED. Full text where legally open.
+3. **Benevolent engagement rules for Relish** distilled from it: keep people learning without predatory tactics - visible stopping points ("you've learned 3 things today, good place to stop"), no infinite feed, no fake scarcity or streak guilt, easy exit.
+4. **Khan Academy and AI-era design**: what it gets right, what is dated; AI-era ideas to TEST, not assume: elements revealed one at a time, personalisation, a horizontal "book" scroll. Note the evidence (usability studies generally find horizontal scrolling is missed or disliked on the web), so run it as an experiment on one section (e.g. an article read as a book) with a measured comparison, not a sitewide switch.
+5. **Cutesy mode: interactive cooking verbs as UI** - salt a passage (highlight), season (annotate), mix (combine two cards), batch (save a set) - small playful icons that teach the real kitchen action as you use them. Cutesy mode only; professional mode keeps plain controls. Each verb's micro-lesson cited.
+6. This is research plus design; run it as a research swarm with forced-novelty cycles; deliver the teardown gallery and the rules on the dev dashboard, then apply the rules to the build already in progress.

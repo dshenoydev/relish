@@ -1,19 +1,19 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { setMusicRoute } from './ui/music';
-import GoalApp from './goal';
 import WelcomePage from './welcome';
 import VersionSwitch from './ui/VersionSwitch';
 import Lens from './ui/Lens';
+import SafetyNet from './ui/SafetyNet';
 import Ready, { Loading } from './ui/Ready';
 import { bootAccounts } from './account/boot';
 
-import strengthConfig from './config/strength';
-import longevityConfig from './config/longevity';
 
 const Home = lazy(() => import('./home/Home'));
 // feat/og-cutesy: Diya's original page order in the cutesy look is the home page; the v2 landing stays at /v2-home
 const OgHome = lazy(() => import('./home/OgHome'));
+const ConsultPage = lazy(() => import('./home/ConsultPage'));
+const TrackPage = lazy(() => import('./home/TrackPage'));
 const DiyaPage = lazy(() => import('./home/DiyaPage'));
 const StartFlow = lazy(() => import('./start/StartFlow'));
 const IconsPage = lazy(() => import('./icons/IconsPage'));
@@ -49,8 +49,10 @@ function MusicRoute() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
+    <SafetyNet at={pathname}>
     <Routes>
       <Route path="/" element={L(<OgHome />)} />
       <Route path="/v2-home" element={L(<Home />)} />
@@ -60,10 +62,11 @@ export default function App() {
       <Route path="/home" element={<Navigate to="/" replace />} />
       <Route path="/article" element={<Navigate to="/articles" replace />} />
       <Route path="/creator" element={<Navigate to="/diya" replace />} />
-      <Route path="/lean" element={<Navigate to="/articles/lose-fat-keep-your-mind" replace />} />
-      <Route path="/strength" element={<Ready><GoalApp config={strengthConfig} /></Ready>} />
-      <Route path="/longevity" element={<Ready><GoalApp config={longevityConfig} /></Ready>} />
+      <Route path="/lean" element={L(<TrackPage id="lean" />)} />
+      <Route path="/strength" element={L(<TrackPage id="strength" />)} />
+      <Route path="/longevity" element={L(<TrackPage id="longevity" />)} />
       <Route path="/welcome" element={<Ready><WelcomePage /></Ready>} />
+      <Route path="/consult" element={L(<ConsultPage />)} />
       <Route path="/diya" element={L(<DiyaPage />)} />
       <Route path="/demo/chat" element={L(<ChatDemo />)} />
       <Route path="/start" element={L(<StartFlow mode="page" />)} />
@@ -91,6 +94,7 @@ export default function App() {
       {/* v2 retires the scroll story as a landing page (docs/v2-plan.md); v1 keeps it */}
       <Route path="/story" element={<Navigate to="/" replace />} />
     </Routes>
+    </SafetyNet>
     <MusicRoute />
     <VersionSwitch />
     {/* feat/og-cutesy: no "which look?" question; the cutesy look is the default and the toggle stays in the top bar */}

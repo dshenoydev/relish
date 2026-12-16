@@ -13,7 +13,7 @@
 //
 // Ownership: the rotation UI (Rotation.jsx) owns this file. Insights (Insights.jsx, suggest.js) only READ plans through
 // these exports and write changes through applyChange(); do not reach into slots/days by hand elsewhere.
-import { uid } from "./lib.js";
+import { uid, cleanPlate } from "./lib.js";
 
 export const MEALS = ["breakfast", "lunch", "dinner"];
 export const EXTRAS = ["snack", "drink", "dessert"];
@@ -132,8 +132,11 @@ export const monthItems = (plan) => batches(plan).flatMap((b) => batchItems(plan
 export const batchPlates = (plan, b) => { const d = dayById(plan, b.dayId); return d ? mealsOf(d).filter((m) => d.meals[m].items.length).length * b.days : 0; };
 export const batchLabel = (b) => (b.from === b.to ? WEEKDAYS[b.from % 7] : `${WEEKDAYS[b.from % 7]}–${WEEKDAYS[b.to % 7]}`) + (Math.floor(b.from / 7) === Math.floor(b.to / 7) ? `, week ${Math.floor(b.from / 7) + 1}` : `, weeks ${Math.floor(b.from / 7) + 1}–${Math.floor(b.to / 7) + 1}`);
 
+function cleanPlan(p) {
+  return { ...p, days: p.days.map((d) => ({ ...d, meals: Object.fromEntries(Object.entries(d.meals).map(([m, v]) => [m, cleanPlate(v) || v])) })) };
+}
 export function loadPlan() {
-  try { const p = JSON.parse(localStorage.getItem(STORE_KEY)); if (p && p.v === 1 && Array.isArray(p.days) && Array.isArray(p.slots)) return p; } catch { /* private mode */ }
+  try { const p = JSON.parse(localStorage.getItem(STORE_KEY)); if (p && p.v === 1 && Array.isArray(p.days) && p.days.length && p.days.every((d) => d?.id && d.meals) && Array.isArray(p.slots) && p.slots.length) return cleanPlan(p); } catch { /* private mode */ }
   return emptyPlan();
 }
 export function savePlan(p) { try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch { /* full or blocked */ } }

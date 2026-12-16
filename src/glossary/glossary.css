@@ -8,11 +8,11 @@
   --gl-ink: var(--rl-ink, #16211b);
   --gl-muted: var(--rl-muted, #56625b);
   --gl-line: var(--rl-line, #e4e2db);
-  --gl-deco: dotted;
-  --gl-deco-w: 0.08em;
+  --gl-deco: solid;
+  --gl-deco-w: 1px;
   --gl-radius: var(--rl-radius, 12px);
   --gl-shadow: 0 12px 32px rgba(22, 33, 27, 0.14);
-  --gl-term-font: 600 18px/1.25 var(--rl-serif, Georgia, serif);
+  --gl-term-font: 400 20.5px/1.25 var(--rl-serif, Georgia, serif);
   --gl-chip-case: uppercase;
 }
 [data-world="cozy"] {
@@ -21,11 +21,11 @@
   --gl-ink: var(--rl-ink, #3b2a24);
   --gl-muted: var(--rl-muted, #7a645a);
   --gl-line: var(--rl-line, #f0dcc6);
-  --gl-deco: wavy;
-  --gl-deco-w: 0.07em;
+  --gl-deco: solid;
+  --gl-deco-w: 1px;
   --gl-radius: var(--rl-radius, 20px);
   --gl-shadow: 0 5px 0 #f0dcc6, 0 14px 34px rgba(59, 42, 36, 0.14);
-  --gl-term-font: 600 20px/1.2 var(--rl-serif, "Fredoka", sans-serif);
+  --gl-term-font: 400 22.8px/1.2 var(--rl-serif, "Fredoka", sans-serif);
   --gl-chip-case: none;
 }
 
@@ -35,7 +35,7 @@
   letter-spacing: inherit; line-height: inherit; text-align: inherit; cursor: help;
   text-decoration: underline var(--gl-deco); text-decoration-thickness: var(--gl-deco-w); text-underline-offset: 0.24em;
   text-decoration-skip-ink: auto;
-  text-decoration-color: color-mix(in srgb, var(--gl-accent) 70%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--gl-ink) 45%, transparent);
   -webkit-tap-highlight-color: transparent; border-radius: 3px;
 }
 .gl-term:hover, .gl-term[aria-expanded="true"] { text-decoration-style: solid; text-decoration-color: var(--gl-accent);
@@ -103,7 +103,7 @@
 .gl-tabs { margin: 0 0 4px; }
 .gl-tabs button { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .gl-tabs button:focus-visible { outline: none; box-shadow: var(--rl-focus); }
-.gl-tab-n { font: 600 12px/1 var(--rl-sans); opacity: .7; font-variant-numeric: tabular-nums; }
+.gl-tab-n { font: 600 12px/1 var(--rl-sans); font-variant-numeric: tabular-nums; }
 .gl-count { margin: 10px 0 10px; font: var(--rl-caption); color: var(--rl-muted); }
 .gl-list, .gl-list > .rl-more-rest[open] { display: grid; gap: 10px; }
 .gl-list .rl-fold + .rl-fold { margin-top: 0; }

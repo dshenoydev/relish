@@ -57,11 +57,10 @@ export default function GlossaryPage() {
   useEffect(() => {
     if (!hash) return undefined;
     setQ(""); setKind("all");
+    document.querySelector(".gl-list > .rl-more-btn")?.click();
     const t = setTimeout(() => {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (!el) return;
-      const rest = el.closest(".rl-more-rest");
-      if (rest) rest.open = true;
       el.open = true;
       el.scrollIntoView({ block: "start" });
     }, 60);

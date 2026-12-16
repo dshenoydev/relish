@@ -1,6 +1,6 @@
 // "This week I: …" share card: a small PNG drawn on a canvas (mission titles + the Relish mark; nothing about bodies,
 // no numbers). Shared with navigator.share when the browser can share files, else downloaded.
-import logoSrc from "../assets/relish-logo-tight.png";
+import logoSrc from "../assets/relish-mark.svg";
 
 const tok = (name, fallback) => {
   try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback; } catch { return fallback; }

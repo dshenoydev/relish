@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { RelishLogo } from './logo';
 
@@ -231,6 +232,9 @@ export function DietsSection() {
 const MYTHS = [
   {
     quote: "Fat makes you fat.",
+    img: "portfolio-vs-statin", credit: "Photo: Ivar Leidus, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+    read: "/articles/no-best-diet",
     verdict: "Busted",
     color: "terracotta",
     truth: "Calories make you fat. Fat is satiating, hormonal, and essential — the 90s were wrong.",
@@ -239,6 +243,8 @@ const MYTHS = [
   },
   {
     quote: "You need to eat every 2 hours.",
+    img: "the-late-dinner-clock", credit: "Photo: Christoph Braun, CC0",
+    page: "https://commons.wikimedia.org/wiki/File:Pendulum_clock_by_Jacob_Kock,_antique_furniture_photography,_IMG_0931_edit.jpg",
     verdict: "Busted",
     color: "terracotta",
     truth: "Frequent eating doesn't 'stoke metabolism.' Your meal rhythm should fit your life, not a magazine.",
@@ -247,6 +253,9 @@ const MYTHS = [
   },
   {
     quote: "Carbs are the enemy.",
+    img: "bulk-without-the-junk", credit: "Photo: Shreya151994, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Rajma_Chawal_by_Rama_Bhave.jpg",
+    read: "/articles/rice-stays-bowl-changes",
     verdict: "Mostly False",
     color: "amber",
     truth: "Refined carbs and your body's response to them — different conversation. Lentils are not the villain.",
@@ -255,6 +264,9 @@ const MYTHS = [
   },
   {
     quote: "Breakfast is the most important meal.",
+    img: "after-a-bad-night", credit: "Photo: Shixart1985, CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Breakfast_spread_with_coffee,_pastry,_and_juice_on_a_table_in_a_cozy_morning_setting.jpg",
+    read: "/articles/dont-wait-for-monday",
     verdict: "It's Complicated",
     color: "amber",
     truth: "Important if you train early or have blood sugar issues. Optional if you're not hungry. Not sacred.",
@@ -263,6 +275,9 @@ const MYTHS = [
   },
   {
     quote: "Detox teas clean your liver.",
+    img: "one-slip-not-the-day", credit: "Photo: AntanO, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Cup_of_black_tea.JPG",
+    read: "/articles/fatty-liver",
     verdict: "Busted",
     color: "terracotta",
     truth: "Your liver does that. For free. While you sleep. The tea makes you poop.",
@@ -271,6 +286,9 @@ const MYTHS = [
   },
   {
     quote: "Eggs raise your cholesterol.",
+    img: "gym-myths-checked", credit: "Photo: Krzysztof Golik, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_03.jpg",
+    read: "/articles/gym-myths-checked",
     verdict: "Mostly True",
     color: "amber",
     truth: "For roughly 1 in 3 people, yes — measurably. For everyone else, eggs are largely fine. Test, don't guess.",
@@ -282,9 +300,10 @@ const MYTHS = [
 function MythCard({ m }) {
   return (
     <article className={"myth-card myth-" + m.color}>
-      <div className="myth-photo ph" style={{ background: m.swatch }}>
-        <span>{m.photo}</span>
-      </div>
+      <figure className="myth-pic">
+        <img src={`/articles/real/${m.img}.webp`} alt="" loading="lazy" />
+        <figcaption><a href={m.page} target="_blank" rel="noopener noreferrer">{m.credit}</a></figcaption>
+      </figure>
       <div className="myth-body">
         <div className="myth-top">
           <div className="mono">MYTH</div>
@@ -294,6 +313,7 @@ function MythCard({ m }) {
         <div className="myth-rule"></div>
         <div className="mono" style={{ opacity: 0.7, marginBottom: 8 }}>THE TRUTH</div>
         <p className="myth-truth">{m.truth}</p>
+        {m.read && <Link className="myth-read" to={m.read}>Read the evidence</Link>}
       </div>
     </article>
   );

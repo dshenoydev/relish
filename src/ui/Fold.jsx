@@ -4,7 +4,7 @@
 // Fold is a native <details>, so it works before JavaScript, with the keyboard, and in pre-rendered HTML.
 // `icon` is an Icon name, or any node (e.g. a plate numeral) to put in the icon badge.
 // Colours come from --rl-* custom properties so each page's palette can restyle it (defaults suit the cream pages).
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 import PixelIcon, { PIXEL_NAMES } from "./PixelIcon.jsx";
 import { WorldIcon, w } from "./world.jsx";
@@ -59,14 +59,16 @@ export function Fold({ id, icon, title, preview, meta, defaultOpen = false, chil
 
 // "Show more" for a long list: renders the first `initial` children, then a button.
 export function MoreList({ items, initial = 6, render, label = "Show all", className = "" }) {
+  // A button, not <details>: browsers wrap a details' contents in one box, so in a card grid every extra card
+  // stretched to the height of all of them (found 2026-12-16; cards were up to 34,000 px tall).
+  const [open, setOpen] = useState(false);
   return (
     <div className={"rl-more " + className}>
       {items.slice(0, initial).map(render)}
       {items.length > initial && (
-        <details className="rl-more-rest">
-          <summary className="rl-more-btn">{label} ({items.length - initial} more) <Icon name="chevron" size={16} /></summary>
-          {items.slice(initial).map(render)}
-        </details>
+        open ? items.slice(initial).map(render) : (
+          <button type="button" className="rl-more-btn" aria-expanded="false" onClick={() => setOpen(true)}>{label} ({items.length - initial} more) <Icon name="chevron" size={16} /></button>
+        )
       )}
     </div>
   );

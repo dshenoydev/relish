@@ -1,6 +1,6 @@
 /* Sample chat. Tokens per world; a generic green-bubble conversation, no company's branding. */
 :root, [data-world="real"] { --cd-bar: #1f3d2e; --cd-log: #efece4; --cd-me: #d9ecd0; --cd-co: #ffffff; --cd-b: #b98b6c; --cd-a: #3f7d4e; --cd-r: 10px; }
-[data-world="cozy"] { --cd-bar: #4f9a5a; --cd-log: radial-gradient(circle at 12px 12px, #f6dcc0 0 3px, transparent 3.5px) 0 0 / 44px 44px, #fdebd6; --cd-me: #d3f2c2; --cd-co: #fffdf8; --cd-b: #e0967a; --cd-a: #4f9a5a; --cd-r: 20px; }
+[data-world="cozy"] { --cd-bar: #2f6f3c; --cd-log: radial-gradient(circle at 12px 12px, #f6dcc0 0 3px, transparent 3.5px) 0 0 / 44px 44px, #fdebd6; --cd-me: #d3f2c2; --cd-co: #fffdf8; --cd-b: #e0967a; --cd-a: #4f9a5a; --cd-r: 20px; }
 .cd-wrap { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 26rem); justify-content: center; gap: 36px; max-width: 64rem; margin: 18px auto 48px; padding: 0 16px; box-sizing: border-box; align-items: start; font-family: var(--rl-sans); color: var(--rl-ink); }
 .cd-wrap *, .cd-wrap { box-sizing: border-box; }
 .cd-phone { padding: 0; display: grid; grid-template-rows: auto 1fr auto; height: min(680px, 82vh); border-radius: 28px; overflow: hidden; border: 8px solid #2a2320; background: var(--rl-card); box-shadow: 0 22px 50px rgb(30 22 16 / .25); }
@@ -17,7 +17,7 @@
 .cd-money { display: grid; grid-template-columns: 74px 1fr 36px; gap: 8px; align-items: center; font-size: 14px; padding: 3px 0; }
 .cd-track { display: block; height: 14px; border-radius: 4px; background: rgb(60 45 30 / .09); overflow: hidden; } .cd-track i { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--w)); animation: cd-grow .9s .25s cubic-bezier(.2, .8, .3, 1) backwards; }
 @keyframes cd-grow { from { transform: scaleX(0); } } .cd-track .is-b { background: var(--cd-b); } .cd-track .is-a { background: var(--cd-a); }
-.cd-big { margin: 8px 0 0 !important; font: 700 19px/1.2 var(--rl-serif); }
+.cd-big { margin: 8px 0 0 !important; font: 400 21.7px/1.2 var(--rl-serif); }
 .cd-cov { display: grid; grid-template-columns: 78px 1fr 92px; gap: 8px; align-items: center; font-size: 13px; padding: 3px 0; } .cd-cov b { font-size: 12.5px; text-align: right; white-space: nowrap; } .cd-pair { display: grid; gap: 2px; } .cd-cov .cd-track { height: 7px; border-radius: 2px; }
 .cd-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin-bottom: 4px !important; } .cd-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; background: var(--cd-b); } .cd-key .is-a::before { background: var(--cd-a); }
 .cd-feel { display: grid; gap: 8px; margin-top: 8px; font-size: 14px; } .cd-feel b { display: flex; align-items: center; gap: 6px; } .cd-feel a, .cd-sums a { color: var(--rl-accent); }

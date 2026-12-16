@@ -44,7 +44,7 @@
   box-shadow: var(--rl-card-shadow); font: 600 16.5px/1.3 var(--rl-sans); transition: transform .15s; }
 .ogc-path:hover { transform: var(--rl-hover-lift); }
 .ogc-path > span:nth-child(2) { flex: 1; }
-.ogc-path-n { font: 600 14px/1 var(--rl-serif); color: var(--rl-accent); }
+.ogc-path-n { font: 400 16px/1 var(--rl-serif); color: var(--rl-accent); }
 .ogc-jumps { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; padding-bottom: 6px; }
 .ogc-jumps button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: var(--rl-bw) dashed var(--rl-line); background: transparent;
   color: var(--rl-ink); font: 600 14px/1 var(--rl-sans); cursor: pointer; }
@@ -72,7 +72,6 @@
 .ogc .diet-card-3 .ph { background-image: url(/articles/a-cookout.webp); }
 .ogc .diet-card-4 .ph { background-image: url(/articles/r-buffet.webp); }
 .ogc .myth-card { border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); box-shadow: var(--rl-card-shadow); background: var(--rl-card); }
-.ogc .myth-photo { background-image: url(/story/scene-myths.webp) !important; border-radius: var(--rl-radius-sm) var(--rl-radius-sm) 0 0; }
 .ogc .myth-btn { border-radius: 999px; }
 .ogc .mono { font-family: var(--rl-sans); letter-spacing: .08em; font-weight: 700; }
 
@@ -144,3 +143,20 @@
 .lt { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3.4; border-radius: var(--rl-radius-sm); overflow: hidden; }
 .ogc-diya-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0; } .ogc-demo { color: var(--rl-accent); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
 .ogc-again { text-align: center; } .ogc-again button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 0; background: none; color: var(--rl-accent); font: 700 15px/1 var(--rl-sans); cursor: pointer; }
+
+/* Myths: her original section is cream text on a dark green band. The cutesy remap had made the band transparent but left
+   the text cream, so it was white on white. Dark text on the light cards now (2026-12-16). */
+.ogc .myths-section { color: var(--rl-ink); }
+.ogc .myths-section .h-section { color: var(--rl-ink); }
+.ogc .myths-section .eyebrow { color: var(--rl-accent) !important; }
+.ogc .myth-btn { color: var(--rl-ink); border: var(--rl-bw) solid var(--rl-line); background: var(--rl-card); }
+.ogc .myth-top .mono, .ogc .myth-body .mono { color: var(--rl-muted) !important; }
+.ogc .myth-quote { color: var(--rl-ink); } .ogc .myth-truth { color: var(--rl-ink); } .ogc .myth-rule { background: var(--rl-line); }
+.ogc .verdict-amber { background: #f7d48e; color: #4a3000; } .ogc .verdict-forest { background: #2f6b3f; color: #fff; }
+.ogc .diet-num { opacity: 1; color: color-mix(in srgb, var(--rl-ink) 62%, transparent) !important; }
+.ogc .pc-pro { color: #2c6330 !important; } .ogc .pc-con { color: var(--rl-accent) !important; }
+.ogc .myth-read { color: var(--rl-accent); }
+.ogc .diet-meta .eyebrow { color: color-mix(in srgb, currentColor 55%, var(--rl-ink)) !important; }
+.ogc .pc-glyph { background: #2c6330; color: #fff; }
+.ogc .shell { max-width: 72rem; padding: 0 20px; }
+.ogc .myth-spacer-l, .ogc .myth-spacer-r { flex-basis: max(0px, calc((100vw - 72rem) / 2)); }

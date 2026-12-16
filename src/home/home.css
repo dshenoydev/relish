@@ -38,7 +38,7 @@
   background-size: 24px 24px; background-position: center; }
 .home-vis-real .rl-icon { padding: 14px; box-sizing: content-box; border-radius: 50%; background: var(--rl-card); border: 1px solid var(--rl-line); }
 .home-card-b { display: grid; gap: 6px; padding: 14px 16px 18px; }
-.home-card-t { display: flex; align-items: center; gap: 6px; font: 600 20px/1.25 var(--rl-serif); letter-spacing: var(--rl-track); }
+.home-card-t { display: flex; align-items: center; gap: 6px; font: 400 22.8px/1.25 var(--rl-serif); letter-spacing: var(--rl-track); }
 .home-card-t .rl-icon { color: var(--rl-accent); flex: none; }
 .home-card-d { font-size: 15px; line-height: 1.45; color: var(--rl-muted); }
 
@@ -47,7 +47,7 @@
 .home-how-row { list-style: none; margin: 0; padding: 20px 0 0; border-top: var(--rl-top-border); display: grid; gap: 22px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-how-row li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; }
 .home-how-i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--rl-radius-sm); background: var(--rl-accent-soft); color: var(--rl-accent); }
-.home-how-row b { display: block; font: 600 17px/1.3 var(--rl-serif); }
+.home-how-row b { display: block; font: 400 19.4px/1.3 var(--rl-serif); }
 .home-how-d { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--rl-muted); }
 
 @media (max-width: 960px) { .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -71,9 +71,9 @@
 .diya-vis { display: grid; place-items: center; min-height: 220px; background: var(--home-vis-bg); }
 .diya-vis img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
 .diya-mono { display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: var(--home-mono-bg); color: var(--home-mono-ink);
-  font: 600 52px/1 var(--rl-serif); }
+  font: 400 59.3px/1 var(--rl-serif); }
 .diya-body { padding: 22px 24px; display: grid; gap: 12px; align-content: center; }
-.diya-name { margin: 0; font: 600 24px/1.2 var(--rl-serif); }
+.diya-name { margin: 0; font: 400 27.4px/1.2 var(--rl-serif); }
 .diya-role { margin: -6px 0 0; font: var(--rl-kicker); letter-spacing: var(--rl-kicker-track); text-transform: var(--rl-kicker-case); color: var(--rl-accent); }
 .diya-bio { margin: 0; font-size: 17px; line-height: 1.6; }
 .diya-soon { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 999px;
@@ -94,3 +94,19 @@
 .home section, .diya section { padding-top: 0; padding-bottom: 0; }
 
 .home-vis .lt { display: block; position: relative; width: 100%; height: 100%; } .home-vis { aspect-ratio: 4 / 3.2; }
+
+/* ---- /consult and the three tracks ---- */
+.consult-main { display: grid; gap: 18px; }
+.consult-box { padding: 22px 24px; background: var(--rl-accent-soft); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); font-size: 17px; line-height: 1.55; }
+.consult-box p { margin: 0 0 10px; } .consult-box p:last-child { margin: 0; }
+.consult-state { display: flex; align-items: center; gap: 10px; font: 400 28px/1.15 var(--rl-serif); }
+.consult-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.consult-list li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-size: 16.5px; line-height: 1.5; } .consult-list .rl-icon { color: var(--rl-accent); margin-top: 2px; }
+.consult-list b { display: block; }
+.track-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 34px 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.track-steps li { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 12px; }
+.track-say { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; } .track-say .rl-h2 { margin: 0; font-size: 26px; }
+.track-n { font: 400 44px/.9 var(--rl-serif); color: var(--rl-accent); }
+.track-care { display: flex; gap: 10px; max-width: 44rem; margin: 18px 0 0; padding: 14px 16px; background: var(--rl-accent-soft); border-radius: var(--rl-radius-sm); font-size: 16px; line-height: 1.5; }
+.track-next { display: flex; flex-wrap: wrap; gap: 12px; margin: 44px 0 0; }
+.consult-meet { display: inline-flex; align-items: center; min-height: 44px; color: var(--rl-accent); font-weight: 700; text-underline-offset: 4px; }

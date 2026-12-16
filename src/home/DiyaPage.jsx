@@ -1,7 +1,8 @@
-﻿// "/diya" — Work with Diya. Every word about Diya comes from src/content/community.json (the same block that closes every
-// article): no invented credentials, prices or testimonials. Booking: when diya.cta.href is a real external link it
-// becomes the button; until then the page says "Booking opens soon". ≤ 6 entities on the first screen.
+// "/diya" — Work with Diya. Every word about Diya comes from src/content/community.json (the same block that closes every
+// article): no invented credentials, prices or testimonials. The button goes to /consult,
+// which holds the booking link once there is one. ≤ 6 entities on the first screen.
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
@@ -12,7 +13,6 @@ import "./home.css";
 
 const D = COMMUNITY.diya;
 const AG = COMMUNITY.agentsCant;
-const BOOKING = /^https?:\/\//.test(D.cta?.href || "") ? D.cta.href : null;
 
 export default function DiyaPage() {
   useEffect(() => {
@@ -36,11 +36,7 @@ export default function DiyaPage() {
             <p className="diya-name">{D.name}</p>
             <p className="diya-role">{D.role}</p>
             <p className="diya-bio">{D.bio}</p>
-            {BOOKING ? (
-              <a className="rl-btn" href={BOOKING} rel="noopener">{D.cta.label}</a>
-            ) : (
-              <p className="diya-soon"><Icon name="calendar" size={18} /><span>{D.cta.label}: <W real="booking opens soon" cozy="booking opens soon, promise" /></span></p>
-            )}
+            <Link className="rl-btn" to="/consult">{D.cta.label}</Link>
           </div>
         </section>
 

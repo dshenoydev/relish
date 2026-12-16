@@ -47,10 +47,10 @@ const START = [
 
 // her three plans, in her words first ("the long game, just lean out, just strength training by itself")
 const PLANS = [
-  { to: "/longevity", name: "The Long Game", title: "Optimum Health", chip: "Longevity", tone: "green", img: "/atlas/garden/plate-living.webp",
+  { to: "/longevity", name: "The Long Game", title: "Optimum Health", chip: "Longevity", tone: "green", img: "/articles/v-spring.webp",
     desc: "Eat now for the body you want at 70. Fiber, polyphenols, sleep, the quiet boring things that work.",
     bullets: ["The 30-plants-a-week rule, explained", "Inflammation, the version that's real", "What to actually test for, by decade"] },
-  { to: "/articles/lose-fat-keep-your-mind", name: "Just Lean Out", title: "Lean Out & Feel Light", chip: "Composition", tone: "red", img: "/atlas/garden/plate-appetite.webp",
+  { to: "/lean", name: "Just Lean Out", title: "Lean Out & Feel Light", chip: "Composition", tone: "red", img: "/articles/a-skin.webp",
     desc: "Fat loss without starving, crashing, or hating breakfast. Built for steady, repeatable progress.",
     bullets: ["Fat loss without counting", "Protein floors, not ceilings", "Habits that survive a bad week"],
     // fat-loss content carries the lapse-is-not-relapse line and a referral (CLAUDE.md "Health safety")

@@ -7,8 +7,8 @@
 .kt-week h2 { font-size: 1.05rem; margin: 1.4rem 0 .5rem; }
 .kt-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; }
 .kt-day { display: flex; flex-direction: column; gap: .3rem; min-height: 5.5rem; border-radius: 10px; padding: .3rem; background: color-mix(in srgb, var(--rl-ink, #222) 4%, transparent); }
-.kt-day.empty { opacity: .55; }
-.kt-dname { font-size: .78rem; font-weight: 600; } .kt-dname small { font-weight: 400; opacity: .7; }
+.kt-day.empty { background: transparent; border-style: dashed; }
+.kt-dname { font-size: .78rem; font-weight: 600; } .kt-dname small { font-weight: 400; }
 .kt-thumb { border: 0; padding: 0; background: none; cursor: pointer; text-align: left; color: inherit; font: inherit; }
 .kt-thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
 .kt-thumb span { font-size: .7rem; opacity: .75; }

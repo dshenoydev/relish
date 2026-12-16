@@ -849,3 +849,11 @@
 @media (max-width: 560px) {
   .footer-top { grid-template-columns: 1fr; }
 }
+
+/* myth cards: one real photograph each, credited, and a way to the sourced article (2026-12-16) */
+.myth-pic { position: relative; margin: 0; height: 200px; overflow: hidden; background: #efe6d3; }
+.myth-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.myth-pic figcaption { position: absolute; right: 0; bottom: 0; padding: 3px 8px; background: rgba(20,24,20,.78); border-top-left-radius: 8px; font: 500 11px/1.4 var(--sans); }
+.myth-pic figcaption a { color: #fff; text-decoration: none; } .myth-pic figcaption a:hover { text-decoration: underline; }
+.myth-read { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: inherit; font: 700 15px/1.3 var(--sans); text-underline-offset: 4px; }
+.myth-body .mono { opacity: 1 !important; }

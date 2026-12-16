@@ -3,8 +3,8 @@
 :root, [data-world="real"] {
   --ar-thumb-bg: var(--rl-accent-soft);
   --ar-thumb-ink: var(--rl-accent);
-  --ar-title-size: 19px;
-  --ar-title-weight: 600;
+  --ar-title-size: 23px;
+  --ar-title-weight: 400;
   --ar-help-bg: #fbf1ec;
   --ar-help-line: #b5452b;
   --ar-help-ink: #7a2e1a;
@@ -14,13 +14,13 @@
 [data-world="cozy"] {
   --ar-thumb-bg: #fff1e2;
   --ar-thumb-ink: var(--rl-accent);
-  --ar-title-size: 20px;
-  --ar-title-weight: 600;
+  --ar-title-size: 24px;
+  --ar-title-weight: 400;
   --ar-help-bg: #fff0ea;
   --ar-help-line: #d2553a;
   --ar-help-ink: #8a2f1c;
   --ar-field-bg: #fffdf8;
-  --ar-kicker-size: 19px;
+  --ar-kicker-size: 12.5px;
 }
 
 /* ---- card: image on top, words below; one link ---- */
@@ -39,7 +39,7 @@
 .ar-thumb-plain > .rl-icon { padding: 14px; box-sizing: content-box; border-radius: 50%; background: var(--rl-card); border: 1px solid var(--rl-line); }
 .ar-card-b { display: grid; gap: 6px; padding: 14px 16px 16px; min-width: 0; }
 .ar-card-k { font: var(--rl-kicker); font-size: var(--ar-kicker-size); letter-spacing: var(--rl-kicker-track); text-transform: var(--rl-kicker-case); color: var(--rl-accent); }
-.ar-card-t { font: var(--ar-title-weight) var(--ar-title-size)/1.25 var(--rl-serif); letter-spacing: var(--rl-track); color: var(--rl-ink); text-wrap: balance; }
+.ar-card-t { font: var(--ar-title-weight) var(--ar-title-size)/1.14 var(--rl-serif); letter-spacing: var(--rl-track); color: var(--rl-ink); text-wrap: balance; }
 .ar-card-d { font-size: 15px; line-height: 1.45; color: var(--rl-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ar-card.is-big { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
 .ar-card.is-big .ar-thumb { aspect-ratio: auto; height: 100%; min-height: 180px; }
@@ -75,7 +75,7 @@
 /* ---- help cards (crisis / eating disorder / medical red flag / food money), shown above any result ---- */
 .rl-help { box-sizing: border-box; padding: 16px 18px; border-radius: var(--rl-radius); border: 2px solid var(--ar-help-line); background: var(--ar-help-bg);
   color: var(--rl-ink); font-family: var(--rl-sans); }
-.rl-help-t { margin: 0 0 6px; font: 600 21px/1.25 var(--rl-serif); color: var(--ar-help-ink); }
+.rl-help-t { margin: 0 0 6px; font: 400 23.9px/1.25 var(--rl-serif); color: var(--ar-help-ink); }
 .rl-help-b { margin: 0 0 10px; font-size: 17px; line-height: 1.5; }
 .rl-help ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font: 700 15px/1.4 var(--rl-sans); }
 .rl-help a { color: var(--ar-help-ink); }

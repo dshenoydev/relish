@@ -18,7 +18,7 @@
   --bp-burst: color-mix(in srgb, var(--rl-accent) 30%, transparent);
   --bp-carbs: #c9b48a; --bp-protein: #8a5a4a; --bp-fat: #4f7a63; --bp-fiber: #9bb8a6;
   --bp-ring-w: 9;
-  --bp-num: 600 54px/1 var(--rl-serif);
+  --bp-num: 400 61.6px/1 var(--rl-serif);
   --bp-mic: var(--rl-accent);
   --bp-input-r: 10px;
   --bp-hep-produce: #6b9a3f; --bp-hep-grains: #9a6a3f; --bp-hep-protein: #d9822b; --bp-hep-mixed: #a9a59a;
@@ -26,7 +26,7 @@
   --bp-z-font: 700 3.3px/1 var(--rl-sans); --bp-side-bg: rgba(255, 255, 255, .85);
   --bp-hep-guide-o: .28; --bp-hatch: rgba(255, 255, 255, .75);
   --bp-venn-o: .16; --bp-venn-line: 1px;
-  --bp-live-bg: var(--rl-accent-soft); --bp-live-ink: var(--rl-ink); --bp-live-font: 500 17px/1.35 var(--rl-serif);
+  --bp-live-bg: var(--rl-accent-soft); --bp-live-ink: var(--rl-ink); --bp-live-font: 400 19.4px/1.35 var(--rl-serif);
   --bp-combo-0: #b8862b; --bp-combo-1: #4f7fa8; --bp-combo-2: #a05a86; --bp-combo-3: #4f8f6a; --bp-spark-o: .85;
 }
 [data-world="cozy"] {
@@ -46,8 +46,8 @@
   --bp-burst: #ffd98a;
   --bp-carbs: #ffd98a; --bp-protein: #ff8f78; --bp-fat: #8fd16f; --bp-fiber: #a7d8f0;
   --bp-ring-w: 12;
-  --bp-num: 600 58px/1 var(--rl-serif);
-  --bp-mic: #d2553a;
+  --bp-num: 400 66.1px/1 var(--rl-serif);
+  --bp-mic: #b23f26;
   --bp-input-r: 999px;
   --bp-hep-produce: #8cc85c; --bp-hep-grains: #c9915a; --bp-hep-protein: #ffa040; --bp-hep-mixed: #d9c9bd;
   --bp-z-veg: #8cc85c; --bp-z-fruit: #e8546a; --bp-z-grains: #c9915a; --bp-z-protein: #ffa040; --bp-z-o: .32; --bp-z-line: #fff;
@@ -101,7 +101,7 @@
 /* ---- the plate ---- */
 .bp-stage { margin-top: 6px; }
 .bp-name { display: block; width: 100%; margin: 0 0 10px; padding: 4px 2px; border: 0; border-bottom: var(--rl-bw) dashed transparent; background: none;
-  color: var(--rl-ink); font: var(--rl-head-weight) 20px/1.2 var(--rl-serif); }
+  color: var(--rl-ink); font: var(--rl-head-weight) 23.2px/1.2 var(--rl-serif); }
 .bp-name:hover, .bp-name:focus { border-bottom-color: var(--rl-line); outline: none; }
 .bp-name::placeholder { color: var(--rl-muted); opacity: .8; }
 .bp-plate { position: relative; width: min(100%, 520px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; touch-action: none; }
@@ -155,7 +155,7 @@
 .bp-kcal-n { font: var(--bp-num); color: var(--rl-ink); font-variant-numeric: tabular-nums; letter-spacing: var(--rl-track); }
 .bp-kcal-u { font: 700 18px/1 var(--rl-sans); color: var(--rl-muted); }
 .bp-kcal-kj { flex-basis: 100%; font: 500 13px/1.3 var(--rl-sans); color: var(--rl-muted); }
-.bp-kcal-off { font: var(--rl-head-weight) 24px/1.2 var(--rl-serif); color: var(--rl-ink); }
+.bp-kcal-off { font: var(--rl-head-weight) 27.8px/1.2 var(--rl-serif); color: var(--rl-ink); }
 .bp-ring { width: 96px; height: 96px; flex: none; }
 .bp-ring circle { stroke-width: var(--bp-ring-w); transition: stroke-dasharray .6s var(--bp-pop), stroke-dashoffset .6s var(--bp-pop); }
 .bp-ring-track { stroke: var(--rl-line); }
@@ -343,7 +343,7 @@
 .bp-bigmic-icon svg { width: 26px; height: 26px; }
 .bp-bigmic-icon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; animation: bp-wave 1.6s ease-out infinite; }
 .bp-bigmic-t { display: grid; gap: 3px; font: 700 17px/1.2 var(--rl-sans); }
-.bp-bigmic-t small { font: 500 13px/1.3 var(--rl-sans); opacity: .9; }
+.bp-bigmic-t small { font: 500 13px/1.3 var(--rl-sans); }
 .bp-bigmic.is-on { animation: none; background: var(--rl-ink); }
 .bp-bigmic.is-on .bp-bigmic-icon::after { animation-duration: .9s; }
 @keyframes bp-invite {
@@ -362,4 +362,45 @@
   .bp-item, .bp-item.is-merging { transition: none; }
   .bp-map-dot, .bp-hep-bar i, .bp-split-bar i { transition: none; }
   .bp-ring circle, .bp-bar i { transition: none; }
+}
+
+/* ---- feat/og-cutesy: calmer motion (Diya, 2026-12-03: "the animation is kind of confusing") ----
+   Before: foods flew in from off-plate with a spin and a ring burst, combinable foods twinkled and glowed
+   forever, a merge spun and burst, and the big mic pulsed without end - five things moving at once.
+   Now: one short drop-in per food, a still outline marks foods that can combine, a merge is a small pop,
+   and the mic pulses twice to say "tap me" and then rests. */
+.bp-item.is-new { animation: bp-calm-in .35s ease-out var(--d) both; }
+.bp-item.is-new::after, .bp-item.is-pop::after { content: none; animation: none; }
+@keyframes bp-calm-in { from { opacity: 0; transform: translate(-50%, calc(-50% - 10px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.bp-item.can-combine::before { content: ""; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--cc);
+  text-shadow: none; opacity: .9; animation: none; }
+.bp-item.is-pair .bp-icon { animation: none; box-shadow: 0 0 0 4px var(--pc); }
+.bp-item.is-pop { animation: bp-calm-pop .3s ease-out both; }
+@keyframes bp-calm-pop { from { transform: translate(-50%, -50%) scale(.85); } to { transform: translate(-50%, -50%) scale(1); } }
+.bp-bigmic { animation-iteration-count: 2; }
+.bp-bigmic-icon::after { animation-iteration-count: 2; }
+.bp-map-dot { animation-duration: .3s; }
+.bp-hep-s { animation-duration: .35s; }
+
+/* on this plate: a row per food with less / more / delete (Amit, 2026-12-16) */
+.bp-list { margin: 18px 0 0; }
+.bp-list-h { margin: 0 0 8px; font: 400 25px/1.15 var(--rl-serif); color: var(--rl-ink); }
+.bp-list ul { list-style: none; margin: 0; padding: 0; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); overflow: hidden; }
+.bp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: center; gap: 4px 8px; padding: 6px 6px 6px 10px; }
+.bp-row + .bp-row { border-top: 1px solid var(--rl-line); }
+.bp-row.is-sel { background: var(--rl-accent-soft); }
+.bp-row.is-wait { grid-template-columns: minmax(0, 1fr) 44px; min-height: 52px; color: var(--rl-muted); }
+button.bp-row-t { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.bp-row-t b { display: block; font: 700 15.5px/1.25 var(--rl-sans); overflow-wrap: anywhere; }
+.bp-row-t small { display: block; margin-top: 2px; color: var(--rl-muted); font: 500 13.5px/1.3 var(--rl-sans); }
+.bp-row-q { display: inline-flex; align-items: center; border: var(--rl-bw) solid var(--rl-line); border-radius: 999px; background: var(--rl-paper); }
+.bp-row-q button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--rl-accent); font: 500 24px/1 var(--rl-sans); cursor: pointer; }
+.bp-row-q button:disabled { color: var(--rl-muted); opacity: .4; cursor: default; }
+.bp-row-q output { min-width: 5.2em; text-align: center; font: 700 14.5px/1.2 var(--rl-sans); color: var(--rl-ink); }
+.bp-row-x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--rl-muted); cursor: pointer; }
+.bp-row-x:hover { color: var(--rl-accent); background: var(--rl-accent-soft); }
+.bp-row button:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+@media (max-width: 480px) {
+  .bp-row { grid-template-columns: minmax(0, 1fr) 44px; }
+  .bp-row-q { grid-column: 1; grid-row: 2; justify-self: start; margin-left: 44px; } .bp-row-x { grid-column: 2; grid-row: 1; }
 }

@@ -10,7 +10,7 @@ const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { ma
 export function Nutrition({ plate, t, showEnergy }) {
   if (!plate.items.length) return <p className="bp-note">Nothing on the plate yet.</p>;
   const rows = Object.entries(NUTRIENTS).filter(([k]) => showEnergy || k !== "energy");
-  const byFood = [...plate.items].map((it) => ({ it, f: food(it.k), g: gramsOf(food(it.k), it.q, it.unit), e: itemEnergy(it) })).sort((a, b) => b.e - a.e);
+  const byFood = plate.items.filter((it) => food(it.k)).map((it) => ({ it, f: food(it.k), g: gramsOf(food(it.k), it.q, it.unit), e: itemEnergy(it) })).sort((a, b) => b.e - a.e);
   const max = Math.max(...byFood.map((x) => x.e), 1);
   return (
     <div className="bp-nut">

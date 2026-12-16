@@ -12,7 +12,7 @@
 //   Amber #B27D2B
 //   Cream #F4EDDD
 
-import relishLogoTight from './assets/relish-logo-tight.png';
+import relishLogoTight from './assets/relish-mark.svg';
 
 const POM_COLORS = {
   forest: "#1F3D2E",

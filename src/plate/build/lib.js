@@ -51,6 +51,7 @@ const PORTION_WORDS = /^(pieces?|slices?|small|medium|large|extra large|whole|fr
 
 /** The units a food can be measured in: always g and oz; cup/tbsp/tsp when USDA weighed a volume; its own pieces. */
 export function unitsFor(f) {
+  if (!f) return [{ id: "g", label: "g", g: 1 }];   // not loaded yet
   const u = [];
   for (const [label, g] of f.p) u.push({ id: "p:" + label, label, g });
   if (f.ml) for (const v of ["cup", "tbsp", "tsp"]) u.push({ id: v, label: v, g: f.ml * DATA.ml[v] });
@@ -713,8 +714,16 @@ export const uid = () => Math.random().toString(36).slice(2, 9);
 
 // ---------- saved plates (localStorage; synced to the account when signed in, src/account/sync.js) ----------
 export const STORE_KEY = "relish-plates-v1";
+/** A saved plate made safe to draw. World foods and dishes ("fndds:…", "dish:…") load later, so keep their keys; drop only
+ *  what could never be a food. Before 2026-12-16 one saved world food blanked the page on every later visit. */
+export function cleanPlate(p) {
+  if (!p || typeof p !== "object") return null;
+  const items = (Array.isArray(p.items) ? p.items : []).filter((i) => i && typeof i.k === "string" && (food(i.k) || FOREIGN.test(i.k)))
+    .map((i) => ({ ...i, id: i.id || uid(), q: Number.isFinite(+i.q) && +i.q > 0 ? +i.q : 1, unit: i.unit || "g", x: clamp01(+i.x), y: clamp01(+i.y) }));
+  return { ...p, id: p.id || uid(), name: typeof p.name === "string" ? p.name : "", serves: Math.min(12, Math.max(1, +p.serves || 1)), items };
+}
 export function loadStore() {
-  try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && Array.isArray(s.saved)) return s; } catch { /* private mode */ }
+  try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && Array.isArray(s.saved)) return { ...s, draft: cleanPlate(s.draft), saved: s.saved.map(cleanPlate).filter(Boolean) }; } catch { /* private mode */ }
   return { draft: null, saved: [] };
 }
 export function saveStore(s) {

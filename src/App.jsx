@@ -1,21 +1,16 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { setMusicRoute } from './ui/music';
-import Homepage from './homepage';
-import ArticleApp from './article';
-import ProfileApp from './creator';
-import GoalApp from './goal';
 import WelcomePage from './welcome';
 import VersionSwitch from './ui/VersionSwitch';
 import WorldAsk from './ui/WorldAsk';
 import Lens from './ui/Lens';
+import SafetyNet from './ui/SafetyNet';
 import { bootAccounts } from './account/boot';
 
-import leanConfig from './config/lean';
-import strengthConfig from './config/strength';
-import longevityConfig from './config/longevity';
-
 const Home = lazy(() => import('./home/Home'));
+const ConsultPage = lazy(() => import('./home/ConsultPage'));
+const TrackPage = lazy(() => import('./home/TrackPage'));
 const DiyaPage = lazy(() => import('./home/DiyaPage'));
 const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
 const LibraryPage = lazy(() => import('./articles/LibraryPage'));
@@ -47,18 +42,22 @@ function MusicRoute() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
+    <SafetyNet at={pathname}>
     <Routes>
       <Route path="/" element={L(<Home />)} />
-      {/* the v1 homepage (main's) stays reachable */}
-      <Route path="/home" element={<Homepage />} />
-      <Route path="/article" element={<ArticleApp />} />
-      <Route path="/creator" element={<ProfileApp />} />
-      <Route path="/lean" element={<GoalApp config={leanConfig} />} />
-      <Route path="/strength" element={<GoalApp config={strengthConfig} />} />
-      <Route path="/longevity" element={<GoalApp config={longevityConfig} />} />
+      {/* The v1 home, article and creator pages showed fictional experts and invented reader quotes, and /lean a calorie
+          counter. Retired here as on og (2026-12-16); the components stay in src/. */}
+      <Route path="/home" element={<Navigate to="/" replace />} />
+      <Route path="/article" element={<Navigate to="/articles" replace />} />
+      <Route path="/creator" element={<Navigate to="/diya" replace />} />
+      <Route path="/lean" element={L(<TrackPage id="lean" />)} />
+      <Route path="/strength" element={L(<TrackPage id="strength" />)} />
+      <Route path="/longevity" element={L(<TrackPage id="longevity" />)} />
       <Route path="/welcome" element={<WelcomePage />} />
+      <Route path="/consult" element={L(<ConsultPage />)} />
       <Route path="/diya" element={L(<DiyaPage />)} />
       <Route path="/nutrients" element={L(<NutrientsIndex />)} />
       <Route path="/nutrients/:id" element={L(<NutrientPage />)} />
@@ -82,6 +81,7 @@ export default function App() {
       {/* v2 retires the scroll story as a landing page (docs/v2-plan.md); v1 keeps it */}
       <Route path="/story" element={<Navigate to="/" replace />} />
     </Routes>
+    </SafetyNet>
     <MusicRoute />
     <VersionSwitch />
     <WorldAsk />

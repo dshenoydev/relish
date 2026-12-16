@@ -20,10 +20,10 @@
   --rl-radius: 12px;
   --rl-radius-sm: 8px;
   --rl-bw: 1px;                                   /* border width */
-  --rl-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --rl-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
   --rl-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --rl-hand: var(--rl-sans);
-  --rl-head-weight: 600;
+  --rl-head-weight: 400;
   --rl-track: -.01em;
   --rl-kicker: 600 13px/1.1 var(--rl-sans);
   --rl-kicker-case: uppercase;
@@ -52,24 +52,27 @@
   --rl-ink: #3b2a24;
   --rl-muted: #7a645a;
   --rl-line: #f0dcc6;
-  --rl-accent: #d2553a;
+  --rl-accent: #b23f26;
   --rl-accent-ink: #ffffff;
   --rl-accent-soft: #ffe6d6;
   --rl-warm: #f2a93b;
   --rl-good: #5fae4a; --rl-near: #f2a93b; --rl-low: #e86a5a;
-  --rl-chart-1: #d2553a; --rl-chart-2: #f2a93b; --rl-chart-3: #5fae4a; --rl-chart-grid: #f6e6d4;
+  --rl-chart-1: #b23f26; --rl-chart-2: #f2a93b; --rl-chart-3: #5fae4a; --rl-chart-grid: #f6e6d4;
   --rl-radius: 20px;
   --rl-radius-sm: 14px;
   --rl-bw: 2px;
-  --rl-serif: "Fredoka", "Nunito", system-ui, sans-serif;
-  --rl-sans: "Nunito", system-ui, sans-serif;
+  /* feat/og-cutesy (Diya, 2026-12-03): a middle ground between Grounded and cutesy type. Option A (default):
+     Fraunces with its "soft" axis up (a serif with rounded terminals) over Nunito Sans; option B: Bricolage
+     Grotesque headings. The handwritten face stays only for small captions. Was Fredoka / Nunito / Caveat. */
+  --rl-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --rl-sans: "Nunito Sans", "Nunito", system-ui, sans-serif;
   --rl-hand: "Caveat", "Kalam", cursive;
-  --rl-head-weight: 600;
-  --rl-track: 0;
-  --rl-kicker: 700 22px/1 var(--rl-hand);
-  --rl-kicker-case: none;
-  --rl-kicker-track: 0;
-  --rl-caption: 600 19px/1.2 var(--rl-hand);
+  --rl-head-weight: 400;
+  --rl-track: -.005em;
+  --rl-kicker: 600 13px/1.1 var(--rl-sans);
+  --rl-kicker-case: uppercase;
+  --rl-kicker-track: .1em;
+  --rl-caption: 600 18px/1.2 var(--rl-hand);
   --rl-shadow: 0 4px 0 #f0dcc6;
   --rl-card-shadow: 0 4px 0 #f0dcc6;
   --rl-hover-lift: translateY(-2px) rotate(-.4deg);
@@ -78,13 +81,14 @@
   --rl-here-ink: #ffffff;
   --rl-top-border: 2px dashed var(--rl-line);
   --rl-img-frame: 0 0 0 3px #fff, 0 7px 0 3px #f0dcc6;
-  --rl-btn-depth: 0 3px 0 #9c3a24;
+  --rl-btn-depth: 0 3px 0 #7f2a17;
   --rl-focus: 0 0 0 3px color-mix(in srgb, var(--rl-accent) 45%, transparent);
   --rl-d-real: none;
   --rl-d-cozy: contents;
 }
 /* the nearest world sets the type too, so a cloned page in the lens renders in its own fonts */
-[data-world] { font-family: var(--rl-sans); color: var(--rl-ink); }
+/* Instrument Serif comes in one weight: never let the browser fake a bold of it */
+[data-world] { font-synthesis-weight: none; font-family: var(--rl-sans); color: var(--rl-ink); }
 .rl-w-real { display: var(--rl-d-real); }
 .rl-w-cozy { display: var(--rl-d-cozy); }
 
@@ -100,7 +104,7 @@
   font-family: var(--rl-sans); }
 .rl-top-dock { display: flex; align-items: center; gap: 8px; max-width: 72rem; margin: 0 auto; padding: 8px 20px; min-height: 60px; }
 .rl-top-home { display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; text-decoration: none; color: var(--rl-ink); }
-.rl-top-home .relish-word { font-family: var(--rl-serif); }
+.rl-top-home .relish-word { font-family: var(--rl-serif); font-size: 27px !important; }
 .rl-top-home:focus-visible, .rl-key:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-top-row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; }
 .rl-key { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--rl-key-radius);
@@ -155,7 +159,7 @@ a.rl-music-menu { text-decoration: none; box-sizing: border-box; }
   font: var(--rl-kicker); letter-spacing: var(--rl-kicker-track); text-transform: var(--rl-kicker-case); color: var(--rl-accent); }
 .rl-head-badge { display: grid; place-items: center; }
 .rl-head-stickers { display: none; }
-.rl-head-title { margin: 0; font: var(--rl-head-weight) clamp(32px, 6vw, 48px)/1.1 var(--rl-serif); letter-spacing: var(--rl-track); color: var(--rl-ink); text-wrap: balance; }
+.rl-head-title { margin: 0; font: var(--rl-head-weight) clamp(40px, 7.4vw, 62px)/1.02 var(--rl-serif); letter-spacing: var(--rl-track); color: var(--rl-ink); text-wrap: balance; }
 .rl-head-lede { margin: 12px 0 0; font: 400 18px/1.5 var(--rl-sans); color: var(--rl-muted); max-width: 36rem; }
 @media (max-width: 640px) { .rl-head { padding: 28px 16px 12px; } .rl-head-lede { font-size: 17px; } }
 
@@ -171,7 +175,7 @@ a.rl-music-menu { text-decoration: none; box-sizing: border-box; }
 .rl-fold-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; color: var(--rl-accent);
   background: var(--rl-accent-soft); border-radius: var(--rl-radius-sm); }
 .rl-fold-text { flex: 1; min-width: 0; }
-.rl-fold-title { margin: 0; font: 600 17.5px/1.3 var(--rl-serif); }
+.rl-fold-title { margin: 0; font: 400 19.9px/1.3 var(--rl-serif); }
 .rl-fold-preview { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.4; color: var(--rl-muted);
   overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
 .rl-fold[open] .rl-fold-preview { display: none; }
@@ -203,13 +207,13 @@ a.rl-music-menu { text-decoration: none; box-sizing: border-box; }
 .rl-wrap { max-width: 72rem; margin: 0 auto; padding: 0 20px; }
 .rl-narrow { max-width: 44rem; margin: 0 auto; padding: 0 20px; }
 @media (max-width: 640px) { .rl-wrap, .rl-narrow { padding: 0 16px; } }
-.rl-h2 { margin: 40px 0 14px; font: var(--rl-head-weight) clamp(24px, 4vw, 30px)/1.2 var(--rl-serif); letter-spacing: var(--rl-track); }
+.rl-h2 { margin: 40px 0 14px; font: var(--rl-head-weight) clamp(29px, 4.8vw, 38px)/1.1 var(--rl-serif); letter-spacing: var(--rl-track); }
 .rl-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 .rl-card { display: block; padding: 18px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius);
   color: inherit; text-decoration: none; box-shadow: var(--rl-card-shadow); transition: border-color .15s, box-shadow .15s, transform .15s; }
 a.rl-card:hover { border-color: color-mix(in srgb, var(--rl-accent) 40%, transparent); box-shadow: var(--rl-shadow); transform: var(--rl-hover-lift); }
 a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
-.rl-card h3 { margin: 0 0 4px; font: 600 19px/1.25 var(--rl-serif); }
+.rl-card h3 { margin: 0 0 4px; font: 400 21.7px/1.25 var(--rl-serif); }
 .rl-card p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--rl-muted); }
 .rl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
   border: var(--rl-bw) solid var(--rl-accent); background: var(--rl-accent); color: var(--rl-accent-ink); font: 700 15px/1 var(--rl-sans);
@@ -228,7 +232,7 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-figure { margin: 18px 0; }
 .rl-figure img { display: block; width: 100%; height: auto; border-radius: var(--rl-radius); background: var(--rl-accent-soft); box-shadow: var(--rl-img-frame); }
 .rl-figure figcaption { margin-top: 8px; font: var(--rl-caption); color: var(--rl-muted); }
-.rl-credit { opacity: .8; font-family: var(--rl-sans); font-size: 12px; font-weight: 400; }
+.rl-credit { font-family: var(--rl-sans); font-size: 12px; font-weight: 400; }
 
 /* ---- Footer ---- */
 .rl-foot { margin-top: 64px; border-top: var(--rl-top-border); color: var(--rl-muted); font: 400 14.5px/1.5 var(--rl-sans); }
@@ -271,7 +275,7 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-ask-q { margin: 0 0 12px; font: 600 20px/1.25 Newsreader, Georgia, serif; }
 .rl-ask-btns { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
 .rl-ask-btn { min-height: 56px; padding: 10px 14px; border: var(--rl-bw) solid var(--rl-accent); border-radius: var(--rl-radius);
-  background: var(--rl-page-bg); color: var(--rl-ink); font: 700 16px/1.25 var(--rl-serif); cursor: pointer; box-shadow: var(--rl-btn-depth); }
+  background: var(--rl-page-bg); color: var(--rl-ink); font: 400 18.2px/1.25 var(--rl-serif); cursor: pointer; box-shadow: var(--rl-btn-depth); }
 .rl-ask-btn:hover { background: var(--rl-accent-soft); }
 .rl-ask-btn:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-ask-note { margin: 10px 0 0; font-size: 13.5px; color: #56625b; }

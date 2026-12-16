@@ -317,12 +317,47 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   );
 }
 
+/** One tap changes a food by a sensible step: a quarter cup, half a piece, a spoon, 10 g. */
+const stepFor = (unit) => (unit === "g" || unit === "ml" ? 10 : unit === "oz" ? 0.5 : unit === "cup" ? 0.25 : unit === "tbsp" || unit === "tsp" ? 1 : 0.5);
+function OnPlate({ items, showEnergy, selected, onSelect, onQty, onRemove }) {
+  if (!items.length) return null;
+  return (
+    <section className="bp-list" aria-label="On this plate">
+      <h2 className="bp-list-h"><W real="On this plate" cozy="On your plate" /></h2>
+      <ul>
+        {items.map((it) => {
+          const f = food(it.k);
+          if (!f) return (
+            <li key={it.id} className="bp-row is-wait"><span className="bp-row-t">Looking up this food…</span>
+              <button type="button" className="bp-row-x" onClick={() => onRemove(it.id)} aria-label="Delete this food"><Icon name="close" size={18} /></button></li>
+          );
+          const st = stepFor(it.unit), low = it.q <= st;
+          return (
+            <li key={it.id} className={"bp-row" + (selected === it.id ? " is-sel" : "")}>
+              <button type="button" className="bp-row-t" onClick={() => onSelect(it.id)} aria-label={`${f.name}: choose another unit`}>
+                <FoodIcon k={it.k} size={34} />
+                <span><b>{f.name}</b><small>{fmt(gramsOf(f, it.q, it.unit))} g{showEnergy ? ` · ${fmt(itemEnergy(it))} kcal` : ""}</small></span>
+              </button>
+              <span className="bp-row-q" role="group" aria-label={`Portion of ${f.name}`}>
+                <button type="button" onClick={() => onQty(it.id, +(it.q - st).toFixed(3))} disabled={low} aria-label={`Less ${f.name}`}>−</button>
+                <output aria-live="polite">{describe(f, it)}</output>
+                <button type="button" onClick={() => onQty(it.id, +(it.q + st).toFixed(3))} aria-label={`More ${f.name}`}>+</button>
+              </span>
+              <button type="button" className="bp-row-x" onClick={() => onRemove(it.id)} aria-label={`Delete ${f.name}`}><Icon name="close" size={18} /></button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function Editor({ it, onChange, onRemove, onClose, onSplit, splitting }) {
   const f = food(it.k);
   if (!f) return null;
   const units = unitsFor(f);
   const g = gramsOf(f, it.q, it.unit);
-  const step = it.unit === "g" ? 10 : it.unit === "oz" ? 0.5 : 0.25;
+  const step = stepFor(it.unit);
   return (
     <div className="bp-edit" role="group" aria-label={`Amount of ${f.name}`}>
       <FoodIcon k={it.k} size={40} />
@@ -670,6 +705,8 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
         <Plate plate={plate} plateRef={plateRef} selected={selected} onSelect={onSelect} onStartDrag={onStartDrag} fresh={fresh}
           name={plate.name} setName={compact ? null : (name) => setPlate((p) => ({ ...p, name }))} over={ghost?.over && !ghost?.makes}
           combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} />
+        <OnPlate items={plate.items} showEnergy={showEnergy} selected={selected} onSelect={onSelect} onRemove={removeItem}
+          onQty={(id, q) => setItems((items) => items.map((i) => (i.id === id ? { ...i, q } : i)))} />
         {note && <p className="bp-undo" role="status">{note}</p>}
         {sel && <Editor it={sel} onClose={() => setSelected(null)} onRemove={() => removeItem(sel.id)} onSplit={() => doSplit(sel.id)} splitting={splitting === sel.id}
           onChange={(patch) => setItems((items) => items.map((i) => (i.id === sel.id ? { ...i, ...patch } : i)))} />}

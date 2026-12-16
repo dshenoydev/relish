@@ -9,7 +9,7 @@ import { W, WorldIcon } from "../ui/world.jsx";
 
 const Href = ({ href, className, children }) => (/^\//.test(href || "") && !/#/.test(href)
   ? <Link to={href} className={className}>{children}</Link>
-  : <a href={href || "/#community"} className={className}>{children}</a>);
+  : <a href={href || "/diya"} className={className}>{children}</a>);
 // a { real, cozy } pair from a block and its `real` overrides
 const pair = (o, k) => ({ real: o.real?.[k] ?? o[k], cozy: o[k] });
 

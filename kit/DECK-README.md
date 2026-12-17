@@ -1,6 +1,6 @@
 # Relish presentation kit: README for a talk in ten minutes
 
-Last updated: 13 Dec 2026 (evening: click-through retrofit). Live at https://kit.relish-nutrient-atlas.pages.dev (noindex). Source: `kit/site/`. Deploy: `bash kit/deploy.sh`.
+Last updated: 17 Dec 2026 (article, source and food counts). Live at https://kit.relish-nutrient-atlas.pages.dev (noindex). Source: `kit/site/`. Deploy: `bash kit/deploy.sh`.
 
 **Primary audience:** a registered dietitian (RD) who might review and co-sign Relish. The kit is built for that
 reader: what the site is, how careful it already is, and the one thing it lacks. Weighting: about half on who and
@@ -29,9 +29,9 @@ gets the dashboard's Engineer view; a general reader gets the one-slider.
 **15-minute version:** all slides, plus a live demo of the preview's plate builder after s21.
 
 ## Three numbers to remember
-- **302** articles, resting on **1,048** distinct sources by URL (1,794 reference entries). Was 1,054 under an
+- **302** articles, resting on **1,388** distinct sources by URL (2,206 reference entries). Was 1,054 under an
   earlier, unrecorded counting rule; the rule is now written in `kit/count-numbers.mjs`.
-- **151** foods in the plate builder, every number from USDA lab data.
+- **11,751** foods in the plate builder, every number from national food tables or added up from them.
 - **0** calorie counters, streaks or weight graphs, on purpose.
 
 ## Click-through (rule from 13 Dec 2026: decks answer questions on the slide)

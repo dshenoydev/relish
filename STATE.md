@@ -22,6 +22,7 @@ Older detail, word for word: `docs/state-archive-2026-12.md`.
 - Sources get superseded: search for a newer review by the same group (training twice a week, 2016 against 2019).
 
 ## Open
+- Dashboard, deck and both previews redeployed 2026-12-17 with all 302 article tops; v2 72c2f84, og f592c9b.
 - **Owed:** women's line for sources that only state "not stated" in the abstract would need full papers;
   an independent second reading of the new tops; a real iPhone test.
 - **Held for Amit's yes:** any git push (the GitHub repo is PUBLIC); launch and domain (relish.org.uk does not resolve);

@@ -20,7 +20,7 @@ for (const f of arts) {
     if (u) urls.add(u);
   }
 }
-const foods = rd("src/plate/build/foods.json").foods.length;
+const foods = rd("scripts/plate/pantry-coverage.json").total;
 const nutrients = rd("src/nutrients/data/index.json").nutrients.length;
 const gl = rd("src/content/glossary.json");
 const glossary = Array.isArray(gl.entries) ? gl.entries.length : Object.keys(gl.entries || {}).length;
@@ -43,7 +43,7 @@ const N = {
   articles: [arts.length, "Articles in the library", how("Number of JSON files in src/articles/content (one file per article)."), ["src/articles/content/", "kit/count-numbers.mjs"]],
   refs: [refEntries, "Reference entries", how("Every entry in every article's refs block; the same paper cited by two articles counts twice."), ["src/articles/content/*.json (refs)", "kit/count-numbers.mjs"]],
   sources: [urls.size, "Distinct sources", how("Reference entries de-duplicated by URL (lower-cased, without http(s)://www. or a trailing slash). Two URLs for one paper (a DOI and a PubMed link) still count as two, so this slightly over-counts."), ["src/articles/content/*.json (refs)", "kit/count-numbers.mjs"]],
-  foods: [foods, "Foods in the plate builder", how("Length of foods[] in the generated food table; every nutrient value comes from USDA FoodData Central SR Legacy by fdc id, never typed by hand."), ["src/plate/build/foods.json", "scripts/plate/builder-spec.mjs", "scripts/plate/build-builder-foods.mjs"]],
+  foods: [foods, "Foods in the plate builder", how("Every food the plate builder can add, from USDA survey foods (FNDDS), USDA SR Legacy, the Indian Food Composition Tables, and 111 dishes summed from weighed ingredients. Survey-food and dish values are calculated from ingredients, not each measured in a lab. None is typed by hand."), ["scripts/plate/pantry-coverage.json", "scripts/plate/build-more-foods.mjs", "src/plate/build/more-foods.json"]],
   nutrients: [nutrients, "Nutrients explained", how("Length of nutrients[] in the Nutrient Atlas index."), ["src/nutrients/data/index.json", "scripts/nutrients/build-nutrients.mjs"]],
   glossary: [glossary, "Glossary terms", how("Entries in the site glossary; each opens in place wherever the term appears."), ["src/content/glossary.json", "scripts/glossary/check-glossary.mjs"]],
   domains: [domains, "Research domains", how("Numbered folders under research/ (one per domain, each with its own README and raw notes)."), ["research/", "research/README.md"]],

@@ -36,6 +36,7 @@ PubMed's indexers tag each study "Male", "Female" or both. Where there were no t
 |---|---|---|
 | Both tags means women and men were studied | Ask for a fair share of women | More studies would count as mostly men. The tags cannot show the split |
 | "Doesn't say" is kept apart | Count it as both sexes | ${n("not stated")} more would look balanced with no evidence for it |
+| The indexers' tags are right | Check each by hand | At least one looks wrong: a hospital cafeteria trial is tagged "Male", though its abstract counts sales, not men |
 | A PubMed record is needed | Read every page by hand | Some of the ${n("no pubmed record")} others are studies too |
 
 Method: \`scripts/research/sex-split.py\`. Result: \`research/sex-split.json\`.
@@ -57,7 +58,7 @@ export function foodsMd() {
   return `Amit asked (16 Dec) for a much wider range of foods. This is what the plate builder holds and where it is thin.
 
 ### The count
-**${d.total.toLocaleString("en")} foods**, each with measured nutrients.
+**${d.total.toLocaleString("en")} foods**. Numbers come from national food tables or are added up from weighed ingredients. Survey foods and dishes are calculated, not each measured in a lab.
 
 | Where the numbers come from | Foods |
 |---|---|

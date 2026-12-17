@@ -1,6 +1,34 @@
 # STATE: where Relish is right now (2026-12-17)
 Older detail, word for word: `docs/state-archive-2026-12.md`.
 
+## HANDOFF 2026-12-17 ~05:30 UTC (account at its weekly limit). Nothing is running; preview servers stopped.
+The four asks (words: newest entries in `prompts.md`, ~04:40 and ~05:00 UTC):
+1. **First visit: DONE, live on both.** `src/first/`, checks `scripts/start/check-first.mjs`, `scripts/ui/regress/first.mjs`.
+2. **"Get certified" tab: DONE, live on both** (v2 dda2a74, og 08390c2). `src/certified/`, 8 routes US/UK/India, 262 quotes.
+   Checks: `node scripts/certified/check-certified.mjs --cache C:/Temp/relish/cert/txt` and
+   `node scripts/ui/regress/certified.mjs BASE WIDTH WORLD OUTDIR` (passed on both live sites). Later: more countries.
+3. **3D plate: HALF DONE, never run.** In v2 only: `src/plate/build/plate3d/` = `look.js` (food -> shape and size, pure),
+   `foods.js` (three.js meshes), `scene.js` (`createPlate`: canvas, camera, shadows, drop-in, grow, turn, pick). Nothing
+   imports them, so the live flat plate is unaffected. NEXT STEP, in `src/plate/build/Workbench.jsx` (same in both trees):
+   - `Plate`: lazy-import `scene.js`, put a canvas under the existing food buttons, call `api.sync(items)` on each change;
+     `place(spots, project)` sets each button's position and size. Keep every food a real `<button>` and keep `OnPlate`
+     (portion and delete by touch and keyboard). Small icon + amount as the label. Project the `bp-side` labels too.
+   - `onStartDrag`: use `api.toPlate(x, y)` for inside/position when 3D is on, `api.hold` while dragging; the flat maths otherwise.
+   - Controls: turn left, turn right, "Flat view"/"3D view" (remembered). Flat when WebGL fails, context is lost, or the
+     device is weak; `?plate3d=1` forces 3D for tests. Reduced motion and "Keep things still": `still: true`.
+   - `.bp-plate.is-3d`: aspect-ratio about 1/.86, hide the flat rim/zones/well, `touch-action: pan-y`, fade labels in.
+   - Remove the leftover unused exports (`BufferAttribute`, `CylinderGeometry`). The turn sign was just corrected: check that
+     foods turn WITH the plate. Then write `scripts/plate/test-plate3d.mjs` (every food has a look; more grams is never
+     smaller), a browser regress, `npm run test:builder`, copy to og, screenshots at 390 and 1280, deploy, changelog.
+4. **78 nutrient deep cards: NOT STARTED.** The beta-carotene pilot HAS landed in `C:/Temp/relish-nutrient-cards/deliver`
+   (`SCHEMA.md`, `COVERAGE.md`, `beta-carotene.json`, `structures/`; its second reader had not checked it yet).
+   Brief: `C:/Temp/relish-nutrient-cards/BRIEF.md`. The master asked: do not park until all 78 are live or the missing list is handed over.
+- **Owed:** an email to Amit (thread 1a2628a0e431f996) that the first visit and the certified tab are live; not sent.
+  Dev dashboard, deck and ROOM.md not rebuilt since. Rows for `source-channels.md` (healthcareers.nhs.uk bars anthropic-ai;
+  ncahp.abdm.gov.in 403; nbhwc.org bot check; idaindia, hcpc-uk, bda, AfN, theana.org, cdrnet.org read fine).
+- **Asked Amit, unanswered:** keep or delete the held journals.lww.com copies in `C:/Temp/relish/reread/u27/held-lww`, `u30/held-lww`.
+- **Deploy gotcha:** run the deploy scripts WITHOUT `MSYS_NO_PATHCONV=1` (with it, wrangler is not found); browser tests need it.
+
 ## Amit's fix list of 16 Dec (words: `prompts.md`, newest entry): all built
 - **Live:** v2 https://v2.relish-nutrient-atlas.pages.dev (branch `v2/clean`, this folder) and og
   https://og.relish-nutrient-atlas.pages.dev (branch `feat/og-cutesy`, worktree `..\relish-og`).

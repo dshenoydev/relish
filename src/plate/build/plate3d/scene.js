@@ -1,0 +1,132 @@
+// The 3D plate: one WebGL canvas under the real buttons (Workbench.jsx keeps every food a <button>, so touch, keyboard
+// and screen readers work exactly as on the flat plate). It draws only while something moves. `place` is called after
+// each frame so the buttons and labels sit on the foods they belong to.
+import {
+  ACESFilmicToneMapping, CanvasTexture, CylinderGeometry, DirectionalLight, DoubleSide, Group, HemisphereLight, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFSoftShadowMap,
+  PerspectiveCamera, Plane, PlaneGeometry, PMREMGenerator, Raycaster, RingGeometry, Scene, ShadowMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+} from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { makeKit, buildFood, freeFood } from "./foods.js";
+import { lookOf, sizeOf, crowd, groundY, PROFILE } from "./look.js";
+
+const TILT = 50, MAX_TURN = 60;
+const SKIN = {
+  real: { rim: "#fdfcf8", line: "#c9c4b6", well: "#ffffff", china: "#fbfaf5", zone: .3, under: "#efece3" },
+  cozy: { rim: "#d2553a", line: "#ffffff", well: "#fffaf2", china: "#fff3e2", zone: .34, under: "#b23f26" },
+};
+const ZONE = { real: { grains: "#9a6a3f", protein: "#d9822b", fruit: "#b03a48", veg: "#6b9a3f" }, cozy: { grains: "#c9915a", protein: "#ffa040", fruit: "#e8546a", veg: "#8cc85c" } };
+const outCubic = (t) => 1 - Math.pow(1 - t, 3);
+const bounce = (t) => { if (t < .62) return (t / .62) ** 2; const u = (t - .62) / .38; return 1 - .09 * Math.sin(Math.PI * Math.min(1, u * 1.35)) * (1 - u); };
+
+export function createPlate(canvas, { zones, world, still, place, onLost, force }) {
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: !force });
+  renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; renderer.setClearColor(0, 0);
+  const scene = new Scene(), cam = new PerspectiveCamera(26, 1, .5, 30);
+  const pm = new PMREMGenerator(renderer), room = new RoomEnvironment(); const env = pm.fromScene(room, .04); scene.environment = env.texture; scene.environmentIntensity = .55; room.dispose?.(); pm.dispose();
+  scene.add(new HemisphereLight("#ffffff", "#e9d9c2", .7));
+  const sun = new DirectionalLight("#fff4e2", 2.3); sun.position.set(-1.6, 3.4, 1.1); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .012;
+  Object.assign(sun.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: .5, far: 7 }); scene.add(sun);
+  const floor = new Mesh(new PlaneGeometry(8, 8).rotateX(-Math.PI / 2), new ShadowMaterial({ opacity: .2 })); floor.receiveShadow = true; scene.add(floor);
+
+  // the plate turns; foods standing beside it on the table do not
+  const turntable = new Group(), table = new Group(); scene.add(turntable, table);
+  const tcv = document.createElement("canvas"); tcv.width = tcv.height = 1024; const tex = new CanvasTexture(tcv); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 8;
+  const topG = new LatheGeometry(PROFILE.map(([r, y]) => new Vector2(Math.max(r, .0001), y)), 96);
+  { const p = topG.attributes.position, uv = topG.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, .5 + p.getX(i) / 2, .5 - p.getZ(i) / 2); }
+  const topM = new MeshStandardMaterial({ map: tex, roughness: .24, side: DoubleSide }), underM = new MeshStandardMaterial({ roughness: .35, side: DoubleSide });
+  const top = new Mesh(topG, topM), under = new Mesh(new LatheGeometry([[.985, .135], [1, .13], [1, .118], [.9, .09], [.74, .02], [.6, .0], [.0001, .0]].map(([r, y]) => new Vector2(r, y)), 96), underM);
+  top.receiveShadow = true; under.castShadow = true; turntable.add(top, under);
+  const mark = new Mesh(new RingGeometry(.94, 1.06, 48).rotateX(-Math.PI / 2), new MeshBasicMaterial({ transparent: true, opacity: .9, depthWrite: false })); mark.visible = false; scene.add(mark);
+
+  let kit = makeKit(), skin = SKIN.real, name = "real", turn = 0, turnTo = 0, lean = [0, 0], leanTo = [0, 0], raf = 0, until = 0, last = 0, dead = false, W = 1, H = 1, quiet = still, selected = null, held = null, seen = true;
+  const foods = new Map();   // id -> { group, body, r, h, scale, x, y, tx, ty, key, born, gone, grow }
+  const ray = new Raycaster(), v = new Vector3(), v2 = new Vector3(), ndc = new Vector2(), plane = new Plane(new Vector3(0, 1, 0), 0);
+
+  function paint() {
+    const c = tcv.getContext("2d"), S = 1024, R = S / 2; c.clearRect(0, 0, S, S); c.fillStyle = skin.rim; c.fillRect(0, 0, S, S);
+    c.beginPath(); c.arc(R, R, R * .84, 0, 7); c.fillStyle = skin.well; c.fill();
+    for (const [k, z] of Object.entries(zones)) {
+      const a0 = MathUtils.degToRad(z.a0 - 90), a1 = MathUtils.degToRad(z.a1 - 90), mid = (z.a0 + z.a1) / 2;
+      c.beginPath(); c.moveTo(R, R); c.arc(R, R, R * .82, a0, a1); c.closePath(); c.globalAlpha = skin.zone; c.fillStyle = ZONE[name][k]; c.fill(); c.globalAlpha = 1; c.lineWidth = 8; c.strokeStyle = skin.well; c.stroke();
+      c.save(); c.translate(R, R); c.rotate(MathUtils.degToRad(mid > 90 && mid < 270 ? mid - 180 : mid)); c.fillStyle = ZONE[name][k]; c.filter = "brightness(.72)"; c.font = `800 38px ${getComputedStyle(canvas).fontFamily || "sans-serif"}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(z.label, 0, (mid > 90 && mid < 270 ? 1 : -1) * R * .745); c.restore();
+    }
+    c.lineWidth = name === "cozy" ? 5 : 3; c.strokeStyle = skin.line; c.beginPath(); c.arc(R, R, R * .945, 0, 7); if (name === "cozy") c.setLineDash([16, 14]); c.stroke(); c.setLineDash([]); tex.needsUpdate = true;
+  }
+  function aim() {   // the closest camera that keeps the whole table square in view
+    const el = MathUtils.degToRad(TILT + lean[1]), az = MathUtils.degToRad(lean[0]), dir = v2.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).clone();
+    cam.aspect = W / H; cam.updateProjectionMatrix();
+    if (!aim.d || aim.k !== cam.aspect) {
+      aim.k = cam.aspect; let lo = 2, hi = 14;
+      const pts = [[-1.04, 0, .95], [1.04, 0, .95], [0, 0, 1.03], [-1, .42, -.95], [1, .42, -.95], [-1.04, .13, 0], [1.04, .13, 0]], el0 = MathUtils.degToRad(TILT);
+      for (let i = 0; i < 18; i++) { const d = (lo + hi) / 2; cam.position.set(0, Math.sin(el0) * d, Math.cos(el0) * d + .02); cam.lookAt(0, .06, .02); cam.updateMatrixWorld(); const ok = pts.every((p) => { v.set(...p).project(cam); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1; }); if (ok) hi = d; else lo = d; }
+      aim.d = hi;
+    }
+    cam.position.copy(dir).multiplyScalar(aim.d); cam.position.z += .02; cam.lookAt(0, .06, .02); cam.updateMatrixWorld();
+  }
+  const toWorld = (x, y, out) => { const X = (x - .5) * 2, Z = (y - .5) * 2, r = Math.hypot(X, Z); if (r >= 1) return out.set(X, 0, Z); const a = -MathUtils.degToRad(turn), c = Math.cos(a), s = Math.sin(a); return out.set(X * c - Z * s, groundY(r), X * s + Z * c); };
+  const px = (p) => { p.project(cam); return [(p.x + 1) * W / 2, (1 - p.y) * H / 2]; };
+
+  function frame(t) {
+    raf = 0; if (dead) return;
+    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; let busy = t < until;
+    const ease = quiet ? 1 : 1 - Math.exp(-dt * 9);
+    turn += (turnTo - turn) * ease; lean = lean.map((x, i) => x + (leanTo[i] - x) * ease); if (Math.abs(turnTo - turn) > .05 || lean.some((x, i) => Math.abs(x - leanTo[i]) > .03)) busy = true; else turn = turnTo;
+    turntable.rotation.y = MathUtils.degToRad(turn); aim();
+    const spots = new Map(); mark.visible = false;
+    for (const [id, f] of foods) {
+      f.x += (f.tx - f.x) * ease; f.y += (f.ty - f.y) * ease; if (Math.abs(f.tx - f.x) + Math.abs(f.ty - f.y) > .001) busy = true;
+      f.scale += (f.to - f.scale) * (quiet ? 1 : 1 - Math.exp(-dt * 12)); if (Math.abs(f.to - f.scale) > .002) busy = true; else f.scale = f.to;
+      let lift = 0, k = 1;
+      if (!quiet && f.born) { const p = (t - f.born) / 620; if (p < 0) { f.group.visible = false; busy = true; continue; } if (p < 1) { lift = (1 - bounce(p)) * 1.5; k = p > .62 ? 1 - .07 * Math.sin((p - .62) / .38 * Math.PI) : 1; busy = true; } else f.born = 0; }
+      if (f.gone) { const p = quiet ? 1 : (t - f.gone) / 240; if (p >= 1) { f.group.removeFromParent(); freeFood(f.body); foods.delete(id); continue; } k = 1 - outCubic(p); lift = p * .25; busy = true; }
+      if (held === id) lift = Math.max(lift, .16);
+      f.group.visible = true; toWorld(f.x, f.y, f.group.position); const ground = f.group.position.y; f.group.position.y += lift; f.group.rotation.y = Math.hypot(f.x - .5, f.y - .5) < .5 ? MathUtils.degToRad(turn) : 0;
+      f.group.scale.set(f.scale, f.scale * k, f.scale); if (f.gone) f.group.scale.setScalar(Math.max(.001, f.scale * k));
+      const R = f.r * f.scale, hgt = f.h * f.scale, g = f.group.position;
+      if (selected === id && !f.gone) { mark.visible = true; mark.position.set(g.x, ground + .006, g.z); mark.scale.setScalar(Math.max(.12, R * 1.12)); }
+      if (!f.gone) { const [cx, cy] = px(v.set(g.x, g.y + hgt * .4, g.z)), [ex] = px(v.set(g.x + R, g.y + hgt * .4, g.z)), [, ty] = px(v.set(g.x, g.y + hgt, g.z - R * .4)), [, by] = px(v.set(g.x, g.y, g.z + R)); spots.set(id, { x: cx, y: (ty + by) / 2, w: Math.abs(ex - cx) * 2, h: by - ty, z: Math.round(cy) }); }
+    }
+    renderer.render(scene, cam); place(spots, (x, y) => px(toWorld(x, y, v)));
+    if (busy && seen && !document.hidden) kick();
+  }
+  const kick = (ms = 0) => { if (ms) until = Math.max(until, performance.now() + ms); if (!raf && !dead) { raf = requestAnimationFrame(frame); } };
+  function fit() { const b = canvas.parentElement.getBoundingClientRect(); if (!b.width) return; W = b.width; H = b.height; renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W, H, false); kick(); }
+  const ro = new ResizeObserver(fit); ro.observe(canvas.parentElement);
+  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }, { rootMargin: "80px" }); io.observe(canvas);
+  const vis = () => { if (!document.hidden) kick(); }; document.addEventListener("visibilitychange", vis);
+  const lost = (e) => { e.preventDefault(); onLost?.(); }; canvas.addEventListener("webglcontextlost", lost);
+
+  const api = {
+    skin(w) { name = w === "cozy" ? "cozy" : "real"; skin = SKIN[name]; underM.color.set(skin.under); mark.material.color.set(name === "cozy" ? "#b23f26" : "#1f3d2e"); paint(); for (const f of foods.values()) f.key = ""; kick(); },
+    /** items: [{ id, food, grams, x, y, delay }] */
+    sync(items, opt = {}) {
+      const t = performance.now(), live = new Set(items.map((i) => i.id)), k = crowd(items.map((i) => sizeOf(lookOf(i.food), i.grams).r)), firstFill = !api.filled; api.filled = true; selected = opt.selected ?? null;
+      for (const [id, f] of foods) if (!live.has(id) && !f.gone) f.gone = t;
+      for (const it of items) {
+        let f = foods.get(it.id); const key = `${it.food.k}|${Math.round(it.grams * 10)}|${name}`;
+        if (f?.gone) { f.group.removeFromParent(); freeFood(f.body); foods.delete(it.id); f = null; }
+        if (!f || f.key !== key) {
+          const b = buildFood(kit, lookOf(it.food), it.grams, it.id, skin.china), was = f ? f.r * f.scale : 0;
+          if (!f) { f = { group: new Group(), x: it.x, y: it.y, born: t + (it.delay || 0) + (firstFill ? 120 * foods.size : 0), scale: k }; foods.set(it.id, f); table.add(f.group); } else { f.group.remove(f.body); freeFood(f.body); f.scale = was ? Math.min(1.5, Math.max(.4, was / b.r)) : k; }
+          Object.assign(f, { key, body: b.group, r: b.r, h: b.h }); f.group.add(b.group);
+        }
+        f.to = k * (opt.merging?.includes(it.id) ? .25 : opt.target === it.id ? 1.12 : 1); f.tx = it.x; f.ty = it.y;
+      }
+      kick(60);
+    },
+    /** Screen point to plate coordinates; null above the horizon. */
+    toPlate(cx, cy) {
+      const b = canvas.getBoundingClientRect(); ndc.set(((cx - b.left) / b.width) * 2 - 1, 1 - ((cy - b.top) / b.height) * 2); ray.setFromCamera(ndc, cam); plane.constant = -.035; if (!ray.ray.intersectPlane(plane, v)) return null;
+      const r = Math.hypot(v.x, v.z), a = r < 1 ? MathUtils.degToRad(turn) : 0, X = v.x * Math.cos(a) - v.z * Math.sin(a), Z = v.x * Math.sin(a) + v.z * Math.cos(a); return { x: X / 2 + .5, y: Z / 2 + .5 };
+    },
+    hold(id, pos) { held = id; const f = foods.get(id); if (f && pos) { f.tx = pos.x; f.ty = pos.y; } kick(80); },
+    turnBy(d) { turnTo = MathUtils.clamp(turnTo + d, -MAX_TURN, MAX_TURN); kick(); return turnTo; },
+    lean(x, y) { if (quiet) return; leanTo = [x * 5, y * 4]; kick(); },
+    still(s) { quiet = s; kick(); },
+    stats: () => ({ foods: foods.size, turn: Math.round(turn), tris: renderer.info.render.triangles, calls: renderer.info.render.calls }),
+    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark].forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
+  };
+  fit(); api.skin(world); return api;
+}
+export { CylinderGeometry };

@@ -9,9 +9,28 @@
   ],
   "kind": "goal",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time someone says \"stop the tortillas\"",
-  "personas": ["P-I13", "P-I15", "P-I19", "P-I17", "P-I18"],
+  "personas": [
+    "P-I13",
+    "P-I15",
+    "P-I19",
+    "P-I17",
+    "P-I18"
+  ],
   "intents": [
     "my doctor said stop eating tortillas",
     "mi doctor dice que no coma tortillas",
@@ -33,7 +52,13 @@
     "plato del bien comer",
     "comida de mi abuela"
   ],
-  "tags": ["heritage", "latino", "diabetes", "guidelines", "plate"],
+  "tags": [
+    "heritage",
+    "latino",
+    "diabetes",
+    "guidelines",
+    "plate"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-farmers-market",
@@ -303,7 +328,12 @@
     "prompt": "You are my food coach, and you respect Mexican and Central American food as heritage food.\nGround rules: whole foods only, no supplements, no calorie counting, keep tortillas and beans, and tell me when something needs a doctor.\nUse Mexico's own guide (tortillas and beans daily, vegetables and fruit each meal, water instead of sweet drinks) and the diabetes plate method.\nDiabetes runs in my family. Show me plates from the dishes we cook with tortillas in the carb quarter and half the plate vegetables.\nGive me the questions to ask my doctor instead of being told to stop tortillas. Answer in Spanish if I write in Spanish.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Have diabetes or prediabetes? Ask your doctor or a registered dietitian, in Spanish if you prefer, how many tortillas fit your plan, and never stop or change a medicine on your own. Very high or very low blood sugar with confusion or fainting needs emergency care: call 911.",
-  "related": ["rice-beans-plantain", "ask-in-your-language", "plate-in-any-kitchen", "prediabetes-first-steps"],
+  "related": [
+    "rice-beans-plantain",
+    "ask-in-your-language",
+    "plate-in-any-kitchen",
+    "prediabetes-first-steps"
+  ],
   "refs": {
     "fao-mexico": {
       "title": "Food-based dietary guidelines: Mexico (FAO)",
@@ -328,6 +358,41 @@
     "fernandez2011": {
       "title": "Language barriers, physician-patient language concordance, and glycemic control among insured Latinos with diabetes: the Diabetes Study of Northern California (DISTANCE)",
       "url": "https://doi.org/10.1007/s11606-010-1507-6"
+    },
+    "thompson2012": {
+      "title": "Bean and rice meals reduce postprandial glycemic response in adults with type 2 diabetes: a cross-over study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22494488/"
+    },
+    "you2021": {
+      "title": "Risk of type 2 diabetes mellitus after gestational diabetes mellitus: A systematic review & meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34782531/"
+    }
+  },
+  "arc": {
+    "point": "Keep the tortillas. Put beans beside them, vegetables on half the plate, and water in the glass.",
+    "proof": {
+      "text": "Among 15,633 Latino adults in the US, those with Mexican heritage scored highest for diet quality, 71 out of 100, against 64 overall. Salt was the weak spot: under 2% got full marks.",
+      "src": [
+        "hchs2019"
+      ]
+    },
+    "why": {
+      "text": "Beans break down slowly, so they soften the sugar rise from the starch beside them. In a small trial, adults with type 2 diabetes had lower blood sugar after rice with beans than after rice alone. That was rice, not tortillas, but the idea is the same.",
+      "src": [
+        "thompson2012"
+      ]
+    },
+    "plan": [
+      "Tonight, fill half the plate with nopales, calabacitas, salad or curtido first.",
+      "Swap one refresco a day for plain water this week.",
+      "Ask your doctor: how many tortillas fit my plan, and what goes beside them?"
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Had diabetes in a pregnancy? Across 39 studies of about 2.8 million women, those who had were roughly nine times as likely to be diagnosed with type 2 diabetes later. It's a reason to check, not to panic. Ask your doctor when your next sugar test is due.",
+      "src": [
+        "you2021"
+      ]
     }
   }
 }

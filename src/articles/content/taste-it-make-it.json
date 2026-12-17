@@ -14,9 +14,24 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The day the catering was actually great",
-  "personas": ["P-Y7"],
+  "personas": [
+    "P-Y7"
+  ],
   "intents": [
     "free food at work every day is that ok",
     "free food at work",
@@ -34,7 +49,14 @@
     "weekend cooking project",
     "free food is my lunch"
   ],
-  "tags": ["work", "free-food", "cooking", "curiosity", "weekend", "money"],
+  "tags": [
+    "work",
+    "free-food",
+    "cooking",
+    "curiosity",
+    "weekend",
+    "money"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-office-party",
@@ -200,21 +222,33 @@
     "items": [
       {
         "q": "Free catered lunch, and money's tight this month. The move?",
-        "options": ["Have a small plate to be good", "Eat it, and take the extra if it's offered", "Skip it and eat later"],
+        "options": [
+          "Have a small plate to be good",
+          "Eat it, and take the extra if it's offered",
+          "Skip it and eat later"
+        ],
         "answer": 1,
         "why": "Free food is food. 13.7% of US households were food insecure in 2024; this piece is about adding, never skipping.",
         "src": "ersFoodSecurity"
       },
       {
         "q": "What helps a new dish stick?",
-        "options": ["Cutting something else out", "Adding it at a set time, like a Saturday slot", "Waiting until you feel like it"],
+        "options": [
+          "Cutting something else out",
+          "Adding it at a set time, like a Saturday slot",
+          "Waiting until you feel like it"
+        ],
         "answer": 1,
         "why": "Habit advice: add a new behaviour at a consistent time and place, rather than giving one up.",
         "src": "gardner2012"
       },
       {
         "q": "Liking food and cooking skill: what did the UK survey find?",
-        "options": ["Only liking mattered", "Both predicted eating more pulses", "Neither mattered"],
+        "options": [
+          "Only liking mattered",
+          "Both predicted eating more pulses",
+          "Neither mattered"
+        ],
         "answer": 1,
         "why": "Enjoyment and perceived cooking ability each predicted eating more legumes and pulses.",
         "src": "appleton2024"
@@ -245,7 +279,12 @@
     "prompt": "Be my curious, encouraging older sister who loves to cook. I tasted a dish at a work lunch or event and want to make my own version this weekend.\nGround rules: whole foods, no supplements, no calorie counting, no talk of resisting free food (if it's my lunch, I eat it), Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me work out what the dish probably is from my description, then write a simpler home version with about five main ingredients, a shopping list, and enough for two dinners.\nTell me one thing to tweak next time to get closer to what I tasted.\nAsk me three questions first, then give me a recipe and plan for Saturday."
   },
   "careLine": "If free food is how you're getting through the month, the National Hunger Hotline (1-866-348-6479), Project Bread in Massachusetts (1-800-645-8333) or 211 can connect you to more. If you have a food allergy and react to catered food, use your prescribed treatment and call 911 for trouble breathing.",
-  "related": ["free-food-at-work", "deal-or-dinner", "cook-with-people", "first-time-cook"],
+  "related": [
+    "free-food-at-work",
+    "deal-or-dinner",
+    "cook-with-people",
+    "first-time-cook"
+  ],
   "refs": {
     "ersFoodSecurity": {
       "title": "Food Security in the U.S.: Key Statistics & Graphics (USDA ERS)",
@@ -262,6 +301,30 @@
     "lallyBps": {
       "title": "How to form a habit (BPS Research Digest, on Lally et al. 2010)",
       "url": "https://bps.org.uk/research-digest/how-form-habit"
+    },
+    "bernardo2018": {
+      "title": "Positive impact of a cooking skills intervention among Brazilian university students: Six months follow-up of a randomized controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30118784/"
     }
+  },
+  "arc": {
+    "point": "Eat the free lunch. Find out the name of the dish you loved, and cook a simple version on Saturday.",
+    "proof": {
+      "text": "In a trial at a Brazilian university, students who took a six-week cooking course felt more able to cook and use vegetables, even six months later. How often they cooked at home didn't change.",
+      "src": [
+        "bernardo2018"
+      ]
+    },
+    "why": {
+      "text": "Liking a dish isn't always enough. In a UK survey of 633 adults, feeling able to cook beans and lentils went with eating more of them, just as enjoying them did. One dish you've made yourself builds that feeling.",
+      "src": [
+        "appleton2024"
+      ]
+    },
+    "plan": [
+      "At the next work lunch, pick one dish and snap its label or ask its name.",
+      "Saturday, read two recipes and cook a five-ingredient version, enough for two dinners.",
+      "Put one 'dish from work' Saturday on the calendar each month."
+    ]
   }
 }

@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time advice 'didn't work for you'",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "doesn't work for me",
     "non-responder",
@@ -34,7 +50,13 @@
     "is general health advice right for me",
     "sabka body alag hota hai"
   ],
-  "tags": ["science", "personalisation", "evidence", "glucose", "exercise"],
+  "tags": [
+    "science",
+    "personalisation",
+    "evidence",
+    "glucose",
+    "exercise"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -298,7 +320,12 @@
     "prompt": "Be my honest, science-reading older sister.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI tried a piece of standard advice (like walking after dinner, more dal, earlier dinner or more sleep) and it 'didn't work for me'.\nHelp me work out whether I'm genuinely outside the people it was tested on (age, pregnancy, medicines, a diagnosis, shift work) or whether my test was too short or too noisy.\nIf it's noise, suggest how to test it fairly; if I'm a special case, tell me what to ask my doctor.\nAsk me three questions first, then give me your read."
   },
   "careLine": "If you have a diagnosis, are pregnant, or take medicines like insulin, GLP-1 drugs or blood thinners, ask your doctor how general advice applies to you. Never stop or change a medicine on your own.",
-  "related": ["run-a-fair-test", "how-we-know", "your-dna-is-not-a-meal-plan", "longevity-without-hype"],
+  "related": [
+    "run-a-fair-test",
+    "how-we-know",
+    "your-dna-is-not-a-meal-plan",
+    "longevity-without-hype"
+  ],
   "refs": {
     "senn2004": {
       "title": "Individual response to treatment: is it a valid assumption?",
@@ -335,6 +362,37 @@
     "shi2019": {
       "title": "A Rare Mutation of β1-Adrenergic Receptor Affects Sleep/Wake Behaviors",
       "url": "https://doi.org/10.1016/j.neuron.2019.07.026"
+    },
+    "bermingham2022": {
+      "title": "Menopause is associated with postprandial metabolism, metabolic health and lifestyle: The ZOE PREDICT study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36270905/"
+    }
+  },
+  "arc": {
+    "point": "Start with the general rule and assume it fits you. One odd reading isn't proof that your body is different.",
+    "proof": {
+      "text": "Thirty adults without diabetes ate the same meals twice, about a week apart, wearing glucose monitors. Their own readings matched only weakly. Repeating one meal varied about as much as eating a different one.",
+      "src": [
+        "hengist2025"
+      ]
+    },
+    "why": {
+      "text": "Your body wobbles from day to day, with sleep, stress and movement. So one test mixes the food's effect with that day's noise. An extreme reading usually drifts back towards normal next time, even if nothing about you has changed.",
+      "src": [
+        "atkinson2015"
+      ]
+    },
+    "plan": [
+      "Pick one change, like a walk after dinner, and give it four weeks.",
+      "Before you ban a food, test it on three separate days.",
+      "List what sets you apart, like pregnancy or medicines, and ask your doctor."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "Life stage can be a real difference. In a UK study, women past menopause had higher blood sugar after meals than women before it. Matched for age, the gap was small but still there. A company selling diet plans paid for it. Around menopause, ask your doctor about a sugar check.",
+      "src": [
+        "bermingham2022"
+      ]
     }
   }
 }

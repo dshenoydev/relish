@@ -14,9 +14,28 @@
   },
   "kind": "mind",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Late at night, mid-scroll",
-  "personas": ["P-V12", "P-V13", "P-V39", "P-H12", "P-F2"],
+  "personas": [
+    "P-V12",
+    "P-V13",
+    "P-V39",
+    "P-H12",
+    "P-F2"
+  ],
   "intents": [
     "tiktok says",
     "i saw on tiktok",
@@ -38,7 +57,13 @@
     "vi en tiktok",
     "nakita ko sa tiktok"
   ],
-  "tags": ["misinformation", "social-media", "myths", "mind", "sources"],
+  "tags": [
+    "misinformation",
+    "social-media",
+    "myths",
+    "mind",
+    "sources"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -248,7 +273,12 @@
     "prompt": "Be my sharp, kind older sister who fact-checks food posts.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI'll describe a social media post about food or health, without naming the creator.\nSort it onto one shelf: true and small, unproven, unsafe, or selling something, and explain why in plain words.\nPoint me to an agency or study page (WHO, NIH, FDA, a peer-reviewed paper) I can open myself; if you can't find one, say so and never invent a source.\nIf the post pushes fasting for days, cutting whole food groups or stopping a medicine, tell me to talk to my doctor first.\nAsk me to describe the post first."
   },
   "careLine": "If a post pushes you to stop a medicine, fast for days or cut out whole food groups, talk to your doctor first. If food or your body feels scary, call the ANAD helpline (1-888-375-7767); in danger right now, call 911.",
-  "related": ["forward-checker", "ask-ai-better", "scary-food-headline", "recovery-first"],
+  "related": [
+    "forward-checker",
+    "ask-ai-better",
+    "scary-food-headline",
+    "recovery-first"
+  ],
   "refs": {
     "kff": {
       "title": "KFF Tracking Poll on Health Information and Trust: Health Information and Advice on Social Media",
@@ -265,6 +295,41 @@
     "who": {
       "title": "Healthy diet (fact sheet)",
       "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+    },
+    "zeng2025": {
+      "title": "#WhatIEatinaDay: The Quality, Accuracy, and Engagement of Nutrition Content on TikTok",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40077651/"
+    },
+    "seekis2025": {
+      "title": "To detox or not to detox? The impact of different approaches to social media detox strategies on body image and wellbeing",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39798384/"
+    }
+  },
+  "arc": {
+    "point": "Before you copy a food video, look for what it's selling. If your feed makes you feel worse, mute those accounts.",
+    "proof": {
+      "text": "Researchers scored nutrition posts on TikTok. Only 36% were completely accurate. Among posts where it applied, 82% weren't open about advertising.",
+      "src": [
+        "zeng2025"
+      ]
+    },
+    "why": {
+      "text": "A feed shows you what gets watched, not what got checked. In the same study, accurate posts didn't get reliably more likes or shares than wrong ones. So a big number under a video tells you it's popular, nothing more.",
+      "src": [
+        "zeng2025"
+      ]
+    },
+    "plan": [
+      "Next food video, check for a code, a product or a link in bio.",
+      "Search the claim with 'NIH' or 'WHO' before you spend anything.",
+      "Tonight, mute three accounts that make you feel worse about food or your body."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "The muting step was tested in women. In a one-week trial of 175 women aged 17 to 35, clearing looks-focused posts from Instagram and TikTok left them happier with their appearance. A full break or a 30-minute daily cap helped too. It only ran for a week.",
+      "src": [
+        "seekis2025"
+      ]
     }
   }
 }

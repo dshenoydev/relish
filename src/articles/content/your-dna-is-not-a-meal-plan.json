@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When a DNA diet kit shows up in your feed",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "dna diet test worth it",
     "diet based on my genes",
@@ -34,7 +50,13 @@
     "dna kit meal plan",
     "personalised diet without dna test"
   ],
-  "tags": ["genes", "testing", "personalisation", "trials", "evidence"],
+  "tags": [
+    "genes",
+    "testing",
+    "personalisation",
+    "trials",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -308,7 +330,12 @@
     "prompt": "Be my calm, practical older sister who reads the science. I'm tempted by a DNA-based diet, but I'd rather personalise my eating the way the evidence supports.\nGround rules: whole foods only, no supplements, no calorie counting, no gene tests, Indian home kitchen friendly, and tell me when something needs a doctor.\nAsk about what I usually eat on ordinary days, my family's health history in general terms, and what's practical for my budget and schedule. Then suggest one or two changes that fit my real life.\nIf my family history or symptoms sound like something a doctor should check, say so.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If diabetes, early heart disease, a blood disorder like G6PD deficiency, or iron overload runs in your family, a doctor or genetic counsellor, not a consumer kit, is the right next step. Never stop or change a prescribed medicine because of a DNA report.",
-  "related": ["youre-not-the-average", "how-we-know", "one-bean-one-gene", "milk-and-the-gradient"],
+  "related": [
+    "youre-not-the-average",
+    "how-we-know",
+    "one-bean-one-gene",
+    "milk-and-the-gradient"
+  ],
   "refs": {
     "food4me2017": {
       "title": "Effect of personalized nutrition on health-related behaviour change: evidence from the Food4Me European randomized controlled trial",
@@ -342,5 +369,26 @@
       "title": "Positive Selection on a Regulatory Insertion-Deletion Polymorphism in FADS2 Influences Apparent Endogenous Synthesis of Arachidonic Acid",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4915354/"
     }
+  },
+  "arc": {
+    "point": "Skip the DNA diet kit. Write down what you really eat, and take your family history and blood report to your doctor.",
+    "proof": {
+      "text": "In a trial across seven European countries, 1,269 adults finished six months. Advice based on what they actually ate beat standard advice. Adding blood tests, or blood tests plus genes, made it no better.",
+      "src": [
+        "food4me2017"
+      ]
+    },
+    "why": {
+      "text": "Diabetes and heart disease involve many genes and your daily life, so one gene tells you little. In a year-long trial of 609 adults, a gene pattern didn't predict who did better on low-fat or low-carb food.",
+      "src": [
+        "and2014",
+        "dietfits2018"
+      ]
+    },
+    "plan": [
+      "Write down everything you eat on three ordinary days this week.",
+      "Ask two relatives about diabetes, heart disease and blood disorders in the family.",
+      "Pick one change from your own list, like less salt at dinner."
+    ]
   }
 }

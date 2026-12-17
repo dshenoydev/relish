@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When someone says you're genetically built for rice",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "amylase gene rice",
     "am i genetically built for carbs",
@@ -33,7 +49,13 @@
     "can a gene make you gain weight from carbs",
     "amylase test worth it"
   ],
-  "tags": ["genes", "carbs", "rice", "replication", "evidence"],
+  "tags": [
+    "genes",
+    "carbs",
+    "rice",
+    "replication",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -302,7 +324,12 @@
     "prompt": "Be my calm, practical older sister who reads the science. I keep seeing claims that my genes decide how I handle rice and carbs, and I want a plate plan that doesn't depend on a DNA test.\nGround rules: whole foods only, no supplements, no calorie counting, no gene tests, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me build simple meals that pair rice, roti or idli with a protein and a vegetable, using what's cheap and quick.\nIf I mention diabetes, coeliac disease or a doctor's diet plan, work within it and tell me to check with my doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you have diabetes, prediabetes or coeliac disease, your carb plan comes from your doctor or a registered dietitian, not a gene test. See a doctor for unexplained thirst, weight change or ongoing gut symptoms.",
-  "related": ["your-dna-is-not-a-meal-plan", "dal-chawal-full-set", "how-we-know", "the-walk-after"],
+  "related": [
+    "your-dna-is-not-a-meal-plan",
+    "dal-chawal-full-set",
+    "how-we-know",
+    "the-walk-after"
+  ],
   "refs": {
     "perry2007": {
       "title": "Diet and the evolution of human amylase gene copy number variation",
@@ -324,5 +351,27 @@
       "title": "Body Mass Index and Inter-Individual Variation in Salivary Amylase Gene Copy Number Assessed Using an In-House Validated Method: A Pilot Study from the National Nutrition Survey of a High Rice-Consuming Nation",
       "url": "https://doi.org/10.1159/000549221"
     }
+  },
+  "arc": {
+    "point": "Skip any test that says you're built for rice. Eat the starch you enjoy, and put dal or chana beside it.",
+    "proof": {
+      "text": "A 2014 study linked fewer copies of a starch-digesting gene to obesity. In 2015, a team counted copies more carefully in about 3,500 people and found no link with body size.",
+      "src": [
+        "falchi2014",
+        "usher2015"
+      ]
+    },
+    "why": {
+      "text": "Amylase is the enzyme in spit that starts cutting starch into sugar. People carry different numbers of copies of its gene, and more copies mean more amylase. But copies are tricky to count, and better counting made the obesity link disappear.",
+      "src": [
+        "perry2007",
+        "usher2015"
+      ]
+    },
+    "plan": [
+      "Tonight, eat your rice or roti with a ladle of dal and a sabzi.",
+      "See a carb-gene test advertised this week? Close the tab.",
+      "Next gene headline, ask one question: did a bigger, careful study find it again?"
+    ]
   }
 }

@@ -9,9 +9,24 @@
   ],
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time; easiest June to September, when markets are full",
-  "personas": ["P-V16"],
+  "personas": [
+    "P-V16"
+  ],
   "intents": [
     "i hate vegetables",
     "i dont like vegetables",
@@ -32,7 +47,13 @@
     "does dal count as a vegetable",
     "do potatoes count as vegetables"
   ],
-  "tags": ["vegetables", "cooking", "flavour", "frozen", "basics"],
+  "tags": [
+    "vegetables",
+    "cooking",
+    "flavour",
+    "frozen",
+    "basics"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-skin",
@@ -284,7 +305,12 @@
     "prompt": "You are my cooking coach for someone who doesn't like vegetables.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI'll tell you which vegetables I can tolerate and which I hate. Start from the ones I tolerate.\nShow me ways to cook them that bring out flavour (roasting, charring, tadka, hiding them in dal or sauce) and suggest one new vegetable a week cooked a way I'd likely enjoy.\nKeep it cheap and use frozen vegetables where it helps.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If eating more vegetables brings pain, ongoing bloating, or a change in your bowel habits that lasts more than a few weeks, see your doctor. Kidney disease or a low-fibre diet from your care team? Ask them before adding more vegetables, because your limits may be different.",
-  "related": ["he-wont-eat-sabzi", "save-the-sabzi", "toddler-table", "plate-in-any-kitchen"],
+  "related": [
+    "he-wont-eat-sabzi",
+    "save-the-sabzi",
+    "toddler-table",
+    "plate-in-any-kitchen"
+  ],
   "refs": {
     "mmwr2022": {
       "title": "Adults Meeting Fruit and Vegetable Intake Recommendations — United States, 2019 (MMWR)",
@@ -297,6 +323,28 @@
     "nhs-5aday": {
       "title": "5 A Day: what counts? (NHS)",
       "url": "https://www.nhs.uk/live-well/eat-well/5-a-day/5-a-day-what-counts/"
+    },
+    "manero2017": {
+      "title": "Influence of seasoning on vegetable selection, liking and intent to purchase",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28472642/"
     }
+  },
+  "arc": {
+    "point": "Stop eating vegetables plain. Roast or char two you already tolerate, season them well, then add one new one a week.",
+    "proof": {
+      "text": "At a university café, customers could pick a free vegetable side, seasoned or plain steamed. Out of 478 picks, 335 were the seasoned one. People who rarely ate vegetables at lunch leaned even more towards seasoned.",
+      "src": [
+        "manero2017"
+      ]
+    },
+    "why": {
+      "text": "A hot, dry oven drives off water and browns the edges, which makes new nutty, sweet flavours. Boiling can't do that, because water never gets hot enough. Fat carries the smell of garlic and jeera, and lemon's sourness lifts a flat taste.",
+      "src": []
+    },
+    "plan": [
+      "Tonight, finish one vegetable with a spoon of jeera-garlic tadka or a squeeze of lemon.",
+      "This weekend, roast one tray of cauliflower or carrots until the edges turn brown.",
+      "Keep frozen spinach ready, and stir a handful into your next dal."
+    ]
   }
 }

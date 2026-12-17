@@ -9,9 +9,29 @@
   ],
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Family dinners, weekend breakfasts, tea with guests",
-  "personas": ["P-I33", "P-I34", "P-I35", "P-I36", "P-I37", "P-I9"],
+  "personas": [
+    "P-I33",
+    "P-I34",
+    "P-I35",
+    "P-I36",
+    "P-I37",
+    "P-I9"
+  ],
   "intents": [
     "middle eastern diet",
     "is arab food healthy",
@@ -33,7 +53,15 @@
     "mediterranean but arab",
     "am i white in the census"
   ],
-  "tags": ["heritage", "middle-eastern", "north-african", "persian", "turkish", "legumes", "diabetes"],
+  "tags": [
+    "heritage",
+    "middle-eastern",
+    "north-african",
+    "persian",
+    "turkish",
+    "legumes",
+    "diabetes"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -132,15 +160,15 @@
           "mark": "not the region's own table"
         },
         {
-          "text": "So the risk isn't the lentils. It sits in the overlay: stacks of white bread, sweets with every tea, soda. Iran's guide flags sugar, sweets and soft drinks too.",
+          "text": "Our reading: the risk isn't the lentils. It's the overlay: stacks of white bread, sweets with every tea, soda. Iran's guide flags sugar, sweets and soft drinks too.",
           "cue": "🍞 the overlay",
           "fact": {
             "claim": "FAO summary of Iran's dietary guidelines: reduce your consumption of sugar, sweet foods and beverages, and soft drinks; reduce salt and high-salt foods.",
             "src": "fao-iran"
           },
           "beats": [
-            "So the risk isn't the lentils.",
-            "It sits in the overlay: stacks of white bread, sweets with every tea, soda.",
+            "Our reading: the risk isn't the lentils.",
+            "It's the overlay: stacks of white bread, sweets with every tea, soda.",
             "Iran's guide flags sugar, sweets and soft drinks too."
           ],
           "mark": "the risk isn't the lentils"
@@ -276,7 +304,12 @@
     "prompt": "You are my food coach, and you respect Middle Eastern and North African food as heritage food: my table is the model, not the problem.\nGround rules: whole foods only, no supplements, no calorie counting, keep my family's dishes, and tell me when something needs a doctor.\nMy family cooks [Lebanese / Syrian / Iraqi / Yemeni / Egyptian / Moroccan / Persian / Turkish / other] food.\nHelp me keep legumes, herbs and vegetables at the centre, and gently shift the bread volume, daily sweets with tea, and sugary drinks.\nIf I fast for Ramadan or take diabetes medicines, tell me to talk to my doctor first.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Diabetes or heart disease in the family? Ask your doctor for a glucose and blood-pressure check, even if you feel fine. If you take diabetes medicines and plan to fast, see your doctor before the fast, and never stop or change a medicine on your own.",
-  "related": ["ramadan-nights", "grandmas-food-isnt-the-problem", "plate-in-any-kitchen", "who-lives-longest"],
+  "related": [
+    "ramadan-nights",
+    "grandmas-food-isnt-the-problem",
+    "plate-in-any-kitchen",
+    "who-lives-longest"
+  ],
   "refs": {
     "fao-iran": {
       "title": "Food-based dietary guidelines: Iran (FAO)",
@@ -301,6 +334,41 @@
     "crs": {
       "title": "Revisions to Statistical Policy Directive No. 15: Standards for Maintaining, Collecting, and Presenting Federal Data on Race and Ethnicity (Congressional Research Service IN12304)",
       "url": "https://www.everycrsreport.com/reports/IN12304.html"
+    },
+    "zafar2017": {
+      "title": "Chickpeas suppress postprandial blood glucose concentration, and appetite and reduce energy intake at the next meal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28303049/"
+    },
+    "alrifai2021": {
+      "title": "Prevalence of Gestational Diabetes Mellitus in the Middle East and North Africa, 2000-2019: A Systematic Review, Meta-Analysis, and Meta-Regression",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34512543/"
+    }
+  },
+  "arc": {
+    "point": "Keep the lentils, ful and herbs at the centre, let bread be the scoop, and ask for a glucose test if diabetes runs in your family.",
+    "proof": {
+      "text": "In a random sample of 542 Arab-American adults in Dearborn, Michigan, about 16% of women and 20% of men had diabetes. Around half of them hadn't known.",
+      "src": [
+        "jaber"
+      ]
+    },
+    "why": {
+      "text": "Beans keep their starch packed inside tough cell walls, so sugar comes out slowly. Soft white bread breaks down fast. In a small study in women, chickpeas left blood sugar about a third lower than white bread with the same amount of starch and sugar.",
+      "src": [
+        "zafar2017"
+      ]
+    },
+    "plan": [
+      "Put one legume dish out every day this week: lentil soup, ful or mujaddara.",
+      "Tear one piece of bread for scooping, then switch to a fork.",
+      "Diabetes in the family? Book a glucose test this month, even if you feel fine."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Diabetes can first show up in pregnancy. Pooling 102 reports from 16 Middle Eastern and North African countries, about 13 in 100 pregnant women tested had it. If you're pregnant or planning, ask your doctor when you'll be tested, and mention any family history.",
+      "src": [
+        "alrifai2021"
+      ]
     }
   }
 }

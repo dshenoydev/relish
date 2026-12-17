@@ -14,9 +14,27 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The morning a food scare hits the news",
-  "personas": ["P-V11", "P-V10", "P-F2", "P-H12"],
+  "personas": [
+    "P-V11",
+    "P-V10",
+    "P-F2",
+    "P-H12"
+  ],
   "intents": [
     "does red meat cause cancer",
     "processed meat cancer",
@@ -35,7 +53,12 @@
     "relative risk vs absolute risk",
     "news mein aaya"
   ],
-  "tags": ["science", "misinformation", "evidence", "news"],
+  "tags": [
+    "science",
+    "misinformation",
+    "evidence",
+    "news"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -236,21 +259,33 @@
     "items": [
       {
         "q": "Processed meat is in the same cancer group as tobacco. That means…",
-        "options": ["It's as dangerous as smoking", "The evidence is strong, but the risk is much smaller", "It's safe"],
+        "options": [
+          "It's as dangerous as smoking",
+          "The evidence is strong, but the risk is much smaller",
+          "It's safe"
+        ],
         "answer": 1,
         "why": "The groups describe how strong the evidence is; about 34,000 deaths a year versus about 1 million for smoking.",
         "src": "iarc"
       },
       {
         "q": "Where does a lot of health-news hype start?",
-        "options": ["Only in tabloids", "Often in the university press release", "In the study itself, always"],
+        "options": [
+          "Only in tabloids",
+          "Often in the university press release",
+          "In the study itself, always"
+        ],
         "answer": 1,
         "why": "When press releases exaggerated cause, 81% of news stories did too.",
         "src": "sumner"
       },
       {
         "q": "WHO's take on microplastics in drinking water?",
-        "options": ["Proven dangerous", "No apparent risk at current levels on limited data; more research needed", "Fully studied and safe"],
+        "options": [
+          "Proven dangerous",
+          "No apparent risk at current levels on limited data; more research needed",
+          "Fully studied and safe"
+        ],
         "answer": 1,
         "why": "WHO says the data are limited and calls for more research.",
         "src": "whoMicro"
@@ -271,7 +306,12 @@
     "prompt": "Be my level-headed older sister who reads past the headline.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when a worry belongs with my doctor.\nI'll paste a scary food headline or news story.\nRun four checks: was it people or animals, did it show a link or a cause, how big is the risk in absolute terms, and who wrote or paid for the press release.\nLink me to the original study or an agency page (WHO, NIH, FDA) that I can open myself; if you can't find one, say so and never invent a source.\nEnd with one line: change something, wait for more, or ignore it.\nAsk me to paste the headline first."
   },
   "careLine": "A headline can't tell you your own risk. If you're worried because of your family history, a diagnosis or a symptom, talk to your doctor, and never stop or change a medicine because of a news story.",
-  "related": ["how-we-know", "who-paid-for-that-study", "forward-checker", "is-this-food-bad"],
+  "related": [
+    "how-we-know",
+    "who-paid-for-that-study",
+    "forward-checker",
+    "is-this-food-bad"
+  ],
   "refs": {
     "sumner": {
       "title": "The association between exaggeration in health related science news and academic press releases: retrospective observational study",
@@ -293,5 +333,23 @@
       "title": "Adverse outcomes associated with media exposure to contradictory nutrition messages",
       "url": "https://doi.org/10.1080/10810730.2013.798384"
     }
+  },
+  "arc": {
+    "point": "Before you bin anything, ask four things: people or mice, linked or caused, how big, and who said it.",
+    "proof": {
+      "text": "Researchers checked 462 university press releases. When a release claimed cause without the evidence, 81% of the news stories did too. When it didn't, only 18% of stories did.",
+      "src": [
+        "sumner"
+      ]
+    },
+    "why": {
+      "text": "People who drink a lot of diet soda may also differ in sleep, money, health or smoking. Just watching them can't untangle that. A trial splits people by chance, so those differences even out and the food is what's left.",
+      "src": []
+    },
+    "plan": [
+      "Next scary headline, find one word in the story: 'mice', 'linked' or 'trial'.",
+      "Look for the size: how many people out of 100, compared with whom?",
+      "Leave the fridge alone tonight, and cook the dal and sabzi you'd planned."
+    ]
   }
 }

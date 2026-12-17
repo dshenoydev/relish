@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When a wellness reel says you can't methylate",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "should i get an mthfr test",
     "mthfr gene mutation diet",
@@ -33,7 +49,14 @@
     "homocysteine b12 or folate",
     "b12 kami vegetarian"
   ],
-  "tags": ["genes", "folate", "b12", "testing", "pregnancy", "evidence"],
+  "tags": [
+    "genes",
+    "folate",
+    "b12",
+    "testing",
+    "pregnancy",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -307,7 +330,12 @@
     "prompt": "Be my calm, practical older sister who reads the science. I've seen claims about the MTHFR gene and special folate, and I want simple food advice instead of a gene test.\nGround rules: whole foods only, no supplements unless my doctor prescribes them, no calorie counting, no gene tests, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me plan meals with folate from dal and greens and a daily B12 source that fits whether I'm vegetarian or not.\nIf I'm pregnant or planning, tell me to ask my OB about folic acid and B12. If I mention tiredness, tingling or numbness, tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Tingling or numbness, unusual tiredness, a sore tongue or memory trouble can mean low B12: ask your doctor for a blood test. If you're pregnant or planning, ask your OB about folic acid and B12, and never stop or change a prescribed medicine on your own.",
-  "related": ["your-dna-is-not-a-meal-plan", "vegetarian-and-jain-gaps", "why-we-skip-powders", "metformin-or-the-walk"],
+  "related": [
+    "your-dna-is-not-a-meal-plan",
+    "vegetarian-and-jain-gaps",
+    "why-we-skip-powders",
+    "metformin-or-the-walk"
+  ],
   "refs": {
     "acmg2013": {
       "title": "ACMG Practice Guideline: lack of evidence for MTHFR polymorphism testing",
@@ -332,6 +360,40 @@
     "yajnik2008": {
       "title": "Vitamin B12 and folate concentrations during pregnancy and insulin resistance in the offspring: the Pune Maternal Nutrition Study",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2100429/"
+    },
+    "viswanathan2023": {
+      "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: Updated Evidence Report and Systematic Review for the US Preventive Services Task Force",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37526714/"
+    }
+  },
+  "arc": {
+    "point": "Skip the paid MTHFR gene test. If you eat little or no meat, plan a B12 food every day and ask your doctor about checking B12.",
+    "proof": {
+      "text": "US genetics experts reviewed the evidence and said this test has minimal use in clot check-ups. Meanwhile, among 204 adults in Pune, India, 47% were low in vitamin B12, and folate shortage was rare.",
+      "src": [
+        "acmg2013",
+        "refsum2001"
+      ]
+    },
+    "why": {
+      "text": "MTHFR is an enzyme that helps your body use folate. A common gene change slows it a bit, but pooled studies didn't find it caused more vein clots. Low B12 gums up the same chain of reactions, and B12 comes from animal or fortified foods.",
+      "src": [
+        "acmg2013",
+        "refsum2001"
+      ]
+    },
+    "plan": [
+      "Put milk, curd, eggs or fish into one meal every day this week.",
+      "Cook dal with greens twice this week for folate.",
+      "Vegetarian with little dairy, or tingling hands or feet? Ask your doctor for a B12 blood test."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "In a study of 700 pregnant women near Pune, two in three were low in B12. Only one was low in folate. Folic acid around pregnancy is still advised to help protect the baby's spine and brain. If you're pregnant or trying, ask your doctor about both.",
+      "src": [
+        "yajnik2008",
+        "viswanathan2023"
+      ]
     }
   }
 }

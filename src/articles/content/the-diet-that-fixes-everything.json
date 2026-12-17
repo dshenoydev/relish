@@ -14,9 +14,30 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time a cure diet lands in your feed",
-  "personas": ["P-B20", "P-B14", "P-B16", "P-B18", "P-B19", "P-B30", "P-V12"],
+  "personas": [
+    "P-B20",
+    "P-B14",
+    "P-B16",
+    "P-B18",
+    "P-B19",
+    "P-B30",
+    "P-V12"
+  ],
   "intents": [
     "best diet for ms",
     "swank diet ms",
@@ -37,7 +58,15 @@
     "diet that reverses disease",
     "kya diet se bimari theek hogi"
   ],
-  "tags": ["science", "myths", "chronic-illness", "ms", "me-cfs", "long-covid", "cancer"],
+  "tags": [
+    "science",
+    "myths",
+    "chronic-illness",
+    "ms",
+    "me-cfs",
+    "long-covid",
+    "cancer"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -306,7 +335,12 @@
     "prompt": "Be my honest older sister who reads the research. I live with a long-term condition (like MS, ME/CFS, long COVID, arthritis, or life after cancer) and I keep seeing diets that promise to fix it.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, never suggest I stop or change a treatment, and tell me when something needs my doctor or dietitian.\nWhen I paste a claim, check it against four questions: what's the evidence, can I still enjoy food with others, is it nutritionally balanced, and is it practical for my time and money.\nSay plainly how sure the evidence is, and what kind of study it is.\nAsk me three questions first, then help me check the claim I'm looking at this week."
   },
   "careLine": "Talk to your doctor or dietitian before a big diet change, especially with more than one condition, and never stop or change a treatment on your own. Losing weight without trying on a new diet: see your doctor.",
-  "related": ["forward-checker", "how-we-know", "pacing-plate", "seen-it-on-social"],
+  "related": [
+    "forward-checker",
+    "how-we-know",
+    "pacing-plate",
+    "seen-it-on-social"
+  ],
   "refs": {
     "msDiets": {
       "title": "Special diets and MS (MS Society UK)",
@@ -323,6 +357,34 @@
     "rock2022": {
       "title": "American Cancer Society nutrition and physical activity guideline for cancer survivors",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35294043/"
+    },
+    "parks2020": {
+      "title": "Dietary interventions for multiple sclerosis-related outcomes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32428983/"
+    },
+    "wahls2021": {
+      "title": "Impact of the Swank and Wahls elimination dietary interventions on fatigue and quality of life in relapsing-remitting multiple sclerosis: The WAVES randomized parallel-arm clinical trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34377527/"
     }
+  },
+  "arc": {
+    "point": "Ask any cure diet for its evidence before you change your plate. Food goes beside your treatment, never instead of it.",
+    "proof": {
+      "text": "A big review looked at 30 trials of diets and supplements for multiple sclerosis (MS). It found too little evidence to say whether diets change the illness. Every trial had at least one weak spot.",
+      "src": [
+        "parks2020"
+      ]
+    },
+    "why": {
+      "text": "A recovery story can't show what did the work, because many illnesses rise and fall on their own. In one trial, 87 people with MS tried one of two very different diets. Tiredness eased on both, and no group kept eating as usual.",
+      "src": [
+        "wahls2021"
+      ]
+    },
+    "plan": [
+      "Next time a cure diet pops up, ask what the evidence is beyond one story.",
+      "Count what it bans. Dairy, grains and dal all gone? That's a warning sign.",
+      "Before any big change, show the plan to your doctor, and keep your treatment going."
+    ]
   }
 }

@@ -602,3 +602,7 @@ Amit, minutes later (verbatim): "That should be an additional tab in Reliah"
 ## 2026-12-17 ~05:00 UTC - Amit, to the master session: deep cards for every vitamin and nutrient
 His exact words: C:\Temp\relish-nutrient-cards\PROMPTS.md. Master's reading and card contract: BRIEF.md beside it.
 **Your part:** a new session, `relish-nutrient-cards` (developer account), writes the content for all 78 nutrients and delivers to C:\Temp\relish-nutrient-cards\deliver\, beta-carotene first. You build the page: 3D viewer with several views and an atom view (three.js is already in the site), name and journey visible, everything else in drop-downs, similar compounds linked. Build it on beta-carotene, then add each batch as it lands, v2 and og. Only claims marked FULL or opened database records go live. Done = all 78 live. This comes after the questionnaire and the certification tab.
+
+## 2026-12-17 ~09:00 UTC - Amit, via the master: hand-over to a new account
+Asked: finish the 3D plate; build the deep nutrient pages from C:\Temp\relish-nutrient-cards\deliver and add each batch as it lands until all 78 are live; finish the remaining certification routes; confirm v2 and og both carry the questionnaire and certification tab; git push stays held; email on thread 1a2628a0e431f996.
+**Outcome:** 3D plate live on both; deep card page live with beta-carotene (the only card delivered so far); Australia and Ireland routes added, Canada held (regulators bar AI reading); questionnaire and certified tab confirmed on both. See STATE.md top section.

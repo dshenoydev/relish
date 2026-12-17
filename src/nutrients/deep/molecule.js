@@ -26,10 +26,13 @@ function bondByDistance(atoms) {
 // `contacts` are the oxygen and nitrogen atoms within 3.2 Å of the nutrient, measured here from the coordinates.
 export function parsePdb(text, ligandCode) {
   const atoms = [];
+  // a ligand modelled only as a minor conformer (altLoc B...) is drawn with that conformer, not the one it replaces
+  const alts = text.split(/\r?\n/).filter((l) => /^(ATOM|HETATM)/.test(l) && l.slice(17, 20).trim() === ligandCode).map((l) => l[16]);
+  const want = alts.length && !alts.some((a) => a === " " || a === "A") ? alts[0] : "A";
   for (const l of text.split(/\r?\n/)) {
     if (l.startsWith("ENDMDL")) break;
     if (!l.startsWith("ATOM") && !l.startsWith("HETATM")) continue;
-    if (l[16] !== " " && l[16] !== "A") continue;
+    if (l[16] !== " " && l[16] !== want) continue;
     const name = l.slice(12, 16).trim(), comp = l.slice(17, 20).trim(), el = l.slice(76, 78).trim() || name.replace(/[^A-Za-z]/g, "").slice(0, 1);
     atoms.push({ x: +l.slice(30, 38), y: +l.slice(38, 46), z: +l.slice(46, 54), el, name, comp, seq: l.slice(22, 26).trim(), ligand: comp === ligandCode, water: comp === "HOH" });
   }

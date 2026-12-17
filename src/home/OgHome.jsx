@@ -22,13 +22,15 @@ import { lazy, Suspense } from "react";
 import { wantStart } from "../start/want.js";
 import { wantTour } from "../tour/want.js";
 const Tour = lazy(() => import("../tour/Tour.jsx"));
-const StartFlow = lazy(() => import("../start/StartFlow.jsx"));
+const First = lazy(() => import("../first/First.jsx"));
 
 // First visit (Amit, 2026-12-13): the guided flow in src/start/ replaces the 2026-12-10 intro (IntroWorld) and the
 // "Why are you coming" popup (WhyPopup), which asked the same question a second time. To go back to those two, set
 // FIRST_VISIT = "intro". Changelog: devdash/curated/changelog.md, 2026-12-13 "first-visit flow".
 // 2026-12-15: "tour" is the guided tour (src/tour/); its last card offers the question flow ("start").
-const FIRST_VISIT = "tour";
+// 2026-12-17: "first" is the short version (src/first/: 3 questions at most, one answer). The tour now plays only when
+// asked for (menu, "Show me around", or ?tour=1). Older values: "tour", "intro".
+const FIRST_VISIT = "first";
 
 // her three "why are you here" paths (the "playful" set she had switched on)
 const PATHS = [
@@ -109,8 +111,8 @@ export default function OgHome() {
     return () => { document.title = prev; };
   }, []);
   const ask = (text) => { setWhy(text); setTimeout(() => jump("finder"), 30); };
-  const [tour, setTour] = useState(() => FIRST_VISIT === "tour" && wantTour());
-  const [start, setStart] = useState(() => (FIRST_VISIT === "start" && wantStart()) || (FIRST_VISIT === "tour" && /[?&]start=1/.test(location.search)));
+  const [tour, setTour] = useState(() => (FIRST_VISIT === "tour" ? wantTour() : /[?&]tour=1/.test(location.search)));
+  const [start, setStart] = useState(() => FIRST_VISIT !== "intro" && wantStart() && !/[?&]tour=1/.test(location.search));
 
   return (
     <div className="rl-page ogc">
@@ -205,7 +207,7 @@ export default function OgHome() {
       {FIRST_VISIT === "intro" && <WhyPopup onAsk={ask} />}
       {FIRST_VISIT === "intro" && <IntroWorld />}
       {tour && <Suspense fallback={null}><Tour onClose={() => setTour(false)} onQuestions={() => { setTour(false); setStart(true); }} /></Suspense>}
-      {start && <Suspense fallback={null}><StartFlow mode="overlay" onClose={() => setStart(false)} /></Suspense>}
+      {start && <Suspense fallback={null}><First mode="overlay" onClose={() => setStart(false)} /></Suspense>}
     </div>
   );
 }

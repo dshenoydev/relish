@@ -56,6 +56,7 @@ function Menu({ label, icon, links, here, sections }) {
       <summary className="rl-key"><Icon name={icon} size={18} /><span>{label}</span></summary>
       <div className="rl-menu-pop">
         <button type="button" className="rl-menu-still" aria-pressed={isStill()} onClick={() => setStill(!isStill())}><W real={isStill() ? "Motion is off: turn it on" : "Keep things still"} cozy={isStill() ? "Everything's resting: wake it up" : "Keep things still"} /></button>
+        <a href="/?tour=1"><WorldIcon name="map" size={18} />Show me around</a>
         {sections.map(([title, list], i) => (
           <div key={title || i}>
             {i > 0 && <div className="rl-menu-sep" />}

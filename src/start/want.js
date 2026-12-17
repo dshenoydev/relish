@@ -15,6 +15,7 @@ export function wantStart() {
   if (typeof window === "undefined") return false;
   const f = q("start");
   if (f === "1") return true;
-  if (f === "0") return false;
-  return !load().seen;
+  if (f === "0" || q("ask") === "0" || q("versions") === "0") return false;
+  const s = load();
+  return !s.seen && !s.tour;
 }

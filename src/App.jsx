@@ -15,7 +15,7 @@ const OgHome = lazy(() => import('./home/OgHome'));
 const ConsultPage = lazy(() => import('./home/ConsultPage'));
 const TrackPage = lazy(() => import('./home/TrackPage'));
 const DiyaPage = lazy(() => import('./home/DiyaPage'));
-const StartFlow = lazy(() => import('./start/StartFlow'));
+const First = lazy(() => import('./first/First'));
 const IconsPage = lazy(() => import('./icons/IconsPage'));
 const KitchenPage = lazy(() => import('./kitchen/KitchenPage'));
 const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
@@ -69,7 +69,7 @@ export default function App() {
       <Route path="/consult" element={L(<ConsultPage />)} />
       <Route path="/diya" element={L(<DiyaPage />)} />
       <Route path="/demo/chat" element={L(<ChatDemo />)} />
-      <Route path="/start" element={L(<StartFlow mode="page" />)} />
+      <Route path="/start" element={L(<First mode="page" />)} />
       <Route path="/icons" element={L(<IconsPage />)} />
       <Route path="/kitchen" element={L(<KitchenPage />)} />
       <Route path="/nutrients" element={L(<NutrientsIndex />)} />

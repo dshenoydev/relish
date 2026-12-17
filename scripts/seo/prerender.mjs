@@ -167,7 +167,7 @@ const DATES = gitDates();
 
 function imageFor(key) {
   if (!key) return null;
-  for (const dir of ["articles", "story"]) if (fs.existsSync(path.join(ROOT, "public", dir, `${key}.webp`))) return `/${dir}/${key}.webp`;
+  for (const dir of ["articles/scene", "articles", "story"]) if (fs.existsSync(path.join(ROOT, "public", dir, `${key}.webp`))) return `/${dir}/${key}.webp`;
   return null;
 }
 
@@ -189,7 +189,7 @@ for (const a of articles) {
   const num = Object.fromEntries(srcs.map((s) => [s.key, s.n]));
   const dates = DATES.get(a.file);
   const description = mdText(a.dek || (a.skim || []).join(" "));
-  const image = imageFor(a.art) || DEFAULT_IMAGE;
+  const image = imageFor(a.slug) || DEFAULT_IMAGE;
   const kindLabel = KIND_LABEL[a.kind] || a.kind || "";
   const skim = (a.skim || a.takeaway?.checklist || []).slice(0, 3);
   const related = (a.related || []).map((s) => BY_SLUG.get(s)).filter(Boolean);
@@ -321,7 +321,7 @@ for (const x of AUD) {
     x.tools?.length ? `  <section>\n    <h2>Tools</h2>\n    <ul>\n${x.tools.map((t) => li(link(t.href, t.label))).join("\n")}\n    </ul>\n  </section>` : "",
     footHtml(), `</main>`,
   ].filter(Boolean).join("\n");
-  writePage(route, page({ route, title: `${x.name} · ${SITE_NAME}`, description, image: imageFor(x.art), body,
+  writePage(route, page({ route, title: `${x.name} · ${SITE_NAME}`, description, image: imageFor(`for-${x.id}`), body,
     ld: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: x.title, description, url: abs(route), publisher: ORG }, crumbs(trail)] }));
 }
 

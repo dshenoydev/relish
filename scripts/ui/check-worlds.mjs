@@ -29,14 +29,17 @@ const real = readJ(P("src/articles/art-real.json"), {});
 const queries = readJ(P("scripts/images/article-photo-queries.json"), {});
 const artSrc = fs.readFileSync(P("src/articles/art.js"), "utf8");
 const storySrc = fs.existsSync(P("src/story/art.js")) ? fs.readFileSync(P("src/story/art.js"), "utf8") : "";
+const scenes = readJ(P("src/articles/scenes.json"), {}), retired = new Set(readJ(P("src/articles/art-retired.json"), []));
+const hasScene = (slug) => !!scenes[slug] && pub(`/articles/scene/${slug}.webp`);
 const hasArt = (k) => !!k && (new RegExp(`"${k}"\\s*:\\s*\\{[^}]*ready:\\s*true`).test(artSrc) || new RegExp(`["']?${k}["']?\\s*:\\s*\\{[^}]*ready:\\s*true`).test(storySrc));
 {
   const gaps = [];
   for (const a of catalog) {
     const r = real[a.slug];
-    if (!r) gaps.push(`${a.slug}: no photo twin${queries[a.slug]?.none ? ` (on purpose: ${queries[a.slug].none})` : ""}`);
+    if (hasScene(a.slug) && (!r || retired.has(a.slug))) { /* the still life serves both worlds */ }
+    else if (!r) gaps.push(`${a.slug}: no photo twin${queries[a.slug]?.none ? ` (on purpose: ${queries[a.slug].none})` : ""}`);
     else if (!pub(r.src)) gaps.push(`${a.slug}: photo file missing ${r.src}`);
-    if (!hasArt(a.art)) gaps.push(`${a.slug}: no illustration (art "${a.art}")`);
+    if (!hasScene(a.slug)) gaps.push(`${a.slug}: no still life (add a line to scripts/articles/art3d/scenes.txt)`);
   }
   add("articles (photo + illustration)", catalog.length, gaps);
 }

@@ -14,7 +14,7 @@ import "./home.css";
 
 // [path, line icon, cozy illustration, title pair, one-line pair]
 const ENTRIES = [
-  ["/articles", "book", "/articles/a-tiffin.webp",
+  ["/articles", "book", "/articles/scene/page-read.webp",
     { real: "Read", cozy: "Read something short" },
     { real: "Three-minute articles on food, training, sleep and everyday life, each with its sources.", cozy: "Little reads for real days, with the sources at the bottom. Always." }],
   ["/nutrients", "leaf", "/atlas/garden/plate-cells.webp",
@@ -23,7 +23,7 @@ const ENTRIES = [
   ["/plate", "bowl", "/atlas/garden/plate-plan.webp",
     { real: "Plate", cozy: "Play with a plate" },
     { real: "Build a plate and see which nutrients it covers.", cozy: "Pick your foods and watch the nutrient bar fill up." }],
-  ["/diya", "user", "/story/scene-coach.webp",
+  ["/diya", "user", "/articles/scene/page-diya.webp",
     { real: "Work with Diya", cozy: "Work with Diya" },
     { real: "Coaching with Diya Shenoy, Relish's in-house expert.", cozy: "Your older sister in your corner, starting with a free consultation." }],
 ];

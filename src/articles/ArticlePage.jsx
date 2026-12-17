@@ -22,7 +22,7 @@ import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
 import ArticleNudge from "../active/ArticleNudge.jsx";
 import { ArticleCard } from "./ArticleCard";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
-import { artEntry, artSrc, artReal } from "./art";
+import { artScene, artReal } from "./art";
 import { beatsOf } from "./beats";
 import { Fold } from "../ui/Fold.jsx";
 import TopBar from "../ui/TopBar.jsx";
@@ -153,7 +153,7 @@ export default function ArticlePage() {
   const refs = Object.entries(a.refs || {});
   const game = gameFor(a);
   const skim = (a.skim || a.takeaway?.checklist || []).slice(0, 3);
-  const art = artEntry(a.art)?.ready && artEntry(a.art).kind === "img" ? { src: artSrc(a.art), alt: artEntry(a.art).alt || "" } : null;
+  const art = artScene(slug);
   // Grounded twin: an openly licensed photo, credited (author, licence) with a link to its Commons page
   const ph = artReal(slug);
   const photo = ph && { src: ph.src, alt: ph.alt, w: ph.w, h: ph.h,
@@ -169,6 +169,7 @@ export default function ArticlePage() {
         <p className="ar2-dek"><W real={words.real.dek} cozy={words.cozy.dek} /></p>
         <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}</p>
       </header>
+      {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 
       {skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">
@@ -185,7 +186,6 @@ export default function ArticlePage() {
               title={{ real: words.real.sections[i].title || `Part ${i + 1}`, cozy: words.cozy.sections[i].title || `Part ${i + 1}` }}
               preview={{ real: words.real.sections[i].preview, cozy: words.cozy.sections[i].preview }}
               meta={`${i + 1}/${n}`} defaultOpen={sectionOpen(s) || fullAll}>
-              {i === 0 && (art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig" />}
               <SectionText steps={s.steps} real={words.real.sections[i].texts} cozy={words.cozy.sections[i].texts} k={`s${i}`}
                 full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} />
               {game && (game.after ?? 0) === i && <Game game={game} slug={a.slug} />}

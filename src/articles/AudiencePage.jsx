@@ -10,7 +10,7 @@ import { PageHead, Fold, MoreList } from "../ui/Fold.jsx";
 import { W, WorldIcon } from "../ui/world.jsx";
 import { ArticleCard } from "./ArticleCard.jsx";
 import { BY_SLUG } from "./meta";
-import { artReady, artPoster } from "./art";
+import { artScene } from "./art";
 import { VOICES, useVoice } from "./voices";
 import DATA from "../content/audiences.json";
 import "./finder.css";
@@ -39,7 +39,8 @@ function Shell({ title, children }) {
 
 function TileVisual({ p }) {
   const icon = <WorldIcon name={ICON[p.id] || "people"} size={26} />;
-  const art = artReady(p.art) ? <img src={artPoster(p.art)} alt="" loading="lazy" decoding="async" /> : icon;
+  const s = artScene(`for-${p.id}`);
+  const art = s ? <img src={s.src} alt="" width={s.w} height={s.h} loading="lazy" decoding="async" /> : icon;
   return <span className="aud-tile-v" aria-hidden="true"><W real={<WorldIcon name={ICON[p.id] || "people"} size={26} />} cozy={art} /></span>;
 }
 

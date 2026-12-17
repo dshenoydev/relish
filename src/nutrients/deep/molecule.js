@@ -48,10 +48,13 @@ export function parseMmcif(text, ligandCode) {
   }
   if (!cols) throw new Error("no atom table");
   const ix = (n) => cols.indexOf(n), g = ix("group_PDB"), an = ix("label_atom_id"), rn = ix("label_comp_id"), ch = ix("label_asym_id"), sq = ix("label_seq_id"), el = ix("type_symbol"), X = ix("Cartn_x"), Y = ix("Cartn_y"), Z = ix("Cartn_z"), mo = ix("pdbx_PDB_model_num"), alt = ix("label_alt_id"), ent = ix("label_entity_id");
+  // as in parsePdb: a ligand modelled only as a minor conformer is drawn with that one
+  const alts = lines.slice(start).filter((l) => l.startsWith("HETATM")).map((l) => l.trim().split(/\s+/)).filter((t) => t[rn] === ligandCode).map((t) => t[alt]);
+  const want = alts.length && !alts.some((a) => a === "." || a === "A") ? alts[0] : "A";
   const chains = new Map(), lig = [], seen = new Set(); let firstLig = null;
   for (let i = start; i < lines.length; i++) {
     const l = lines[i]; if (!l || l[0] === "#" || l.startsWith("loop_") || l[0] === "_") break;
-    const t = l.trim().split(/\s+/); if (mo >= 0 && t[mo] !== "1") continue; if (alt >= 0 && t[alt] !== "." && t[alt] !== "A") continue;
+    const t = l.trim().split(/\s+/); if (mo >= 0 && t[mo] !== "1") continue; if (alt >= 0 && t[alt] !== "." && t[alt] !== (t[rn] === ligandCode ? want : "A")) continue;
     if (t[g] === "ATOM" && t[an] === "CA") { const c = t[ch]; (chains.get(c) || chains.set(c, []).get(c)).push([+t[X], +t[Y], +t[Z], +t[sq]]); }
     else if (t[g] === "HETATM" && t[rn] !== "HOH") {
       const hit = ligandCode ? t[rn] === ligandCode : true; if (!hit) continue;

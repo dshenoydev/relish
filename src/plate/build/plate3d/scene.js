@@ -39,6 +39,16 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
   top.receiveShadow = true; under.castShadow = true; turntable.add(top, under);
   const mark = new Mesh(new RingGeometry(.94, 1.06, 48).rotateX(-Math.PI / 2), new MeshBasicMaterial({ transparent: true, opacity: .9, depthWrite: false })); mark.visible = false; scene.add(mark);
 
+  // one raised wedge per section: it lifts and slides outward when that part of the plate is opened
+  const wedges = new Map();
+  for (const [k, z] of Object.entries(zones)) {
+    const len = MathUtils.degToRad(z.a1 - z.a0);
+    const m = new Mesh(new CylinderGeometry(.82, .8, .07, 48, 1, false, Math.PI - MathUtils.degToRad(z.a1), len), new MeshStandardMaterial({ roughness: .34 }));
+    m.castShadow = true; m.receiveShadow = true; m.visible = false; turntable.add(m);
+    wedges.set(k, { m, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), a0: z.a0, a1: z.a1, amt: 0, vel: 0, wait: 0 });
+  }
+  let opened = null, hovered = null, introduced = false;
+
   let kit = makeKit(), skin = SKIN.real, name = "real", turn = 0, turnTo = 0, lean = [0, 0], leanTo = [0, 0], raf = 0, until = 0, last = 0, dead = false, W = 1, H = 1, quiet = still, selected = null, held = null, seen = true;
   const foods = new Map();   // id -> { group, body, r, h, scale, x, y, tx, ty, key, born, gone, grow }
   const ray = new Raycaster(), v = new Vector3(), v2 = new Vector3(), ndc = new Vector2(), plane = new Plane(new Vector3(0, 1, 0), 0);
@@ -73,6 +83,14 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     const ease = quiet ? 1 : 1 - Math.exp(-dt * 9);
     turn += (turnTo - turn) * ease; lean = lean.map((x, i) => x + (leanTo[i] - x) * ease); if (Math.abs(turnTo - turn) > .05 || lean.some((x, i) => Math.abs(x - leanTo[i]) > .03)) busy = true; else turn = turnTo;
     turntable.rotation.y = MathUtils.degToRad(turn); aim();
+    for (const [k, wd] of wedges) {
+      const to = opened === k ? 1 : hovered === k ? .22 : 0;
+      if (quiet) { wd.amt = to; wd.vel = 0; wd.wait = 0; }
+      else if (wd.wait > t) busy = true;
+      else { wd.vel += ((to - wd.amt) * 170 - wd.vel * 17) * dt; wd.amt += wd.vel * dt; if (Math.abs(to - wd.amt) > .004 || Math.abs(wd.vel) > .02) busy = true; else { wd.amt = to; wd.vel = 0; } }
+      wd.m.visible = wd.amt > .012 || wd.amt < -.012;
+      wd.m.position.set(Math.sin(wd.mid) * .15 * wd.amt, -.005 + .15 * wd.amt, -Math.cos(wd.mid) * .15 * wd.amt);
+    }
     const spots = new Map(); mark.visible = false;
     for (const [id, f] of foods) {
       f.x += (f.tx - f.x) * ease; f.y += (f.ty - f.y) * ease; if (Math.abs(f.tx - f.x) + Math.abs(f.ty - f.y) > .001) busy = true;
@@ -81,7 +99,12 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       if (!quiet && f.born) { const p = (t - f.born) / 620; if (p < 0) { f.group.visible = false; busy = true; continue; } if (p < 1) { lift = (1 - bounce(p)) * 1.5; k = p > .62 ? 1 - .07 * Math.sin((p - .62) / .38 * Math.PI) : 1; busy = true; } else f.born = 0; }
       if (f.gone) { const p = quiet ? 1 : (t - f.gone) / 240; if (p >= 1) { f.group.removeFromParent(); freeFood(f.body); foods.delete(id); continue; } k = 1 - outCubic(p); lift = p * .25; busy = true; }
       if (held === id) lift = Math.max(lift, .16);
-      f.group.visible = true; toWorld(f.x, f.y, f.group.position); const ground = f.group.position.y; f.group.position.y += lift; f.group.rotation.y = Math.hypot(f.x - .5, f.y - .5) < .5 ? MathUtils.degToRad(turn) : 0;
+      f.group.visible = true; toWorld(f.x, f.y, f.group.position); const ground = f.group.position.y; f.group.position.y += lift;
+      const wd = wedges.get(f.zone), side = !wd && opened === f.zone;
+      if (wd && wd.amt > .012) {
+        const deg = (MathUtils.radToDeg(Math.atan2(f.x - .5, .5 - f.y)) + 360) % 360, inside = Math.hypot(f.x - .5, f.y - .5) < .5 && deg >= wd.a0 && deg < wd.a1;
+        if (inside) { const dx = Math.sin(wd.mid) * .15 * wd.amt, dz = -Math.cos(wd.mid) * .15 * wd.amt, a = -MathUtils.degToRad(turn), c = Math.cos(a), s = Math.sin(a); f.group.position.x += dx * c - dz * s; f.group.position.z += dx * s + dz * c; f.group.position.y += .17 * wd.amt; }
+      } else if (side) f.group.position.y += .14; f.group.rotation.y = Math.hypot(f.x - .5, f.y - .5) < .5 ? MathUtils.degToRad(turn) : 0;
       f.group.scale.set(f.scale, f.scale * k, f.scale); if (f.gone) f.group.scale.setScalar(Math.max(.001, f.scale * k));
       const R = f.r * f.scale, hgt = f.h * f.scale, g = f.group.position;
       if (selected === id && !f.gone) { mark.visible = true; mark.position.set(g.x, ground + .006, g.z); mark.scale.setScalar(Math.max(.12, R * 1.12)); }
@@ -98,7 +121,8 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
   const lost = (e) => { e.preventDefault(); onLost?.(); }; canvas.addEventListener("webglcontextlost", lost);
 
   const api = {
-    skin(w) { name = w === "cozy" ? "cozy" : "real"; skin = SKIN[name]; underM.color.set(skin.under); mark.material.color.set(name === "cozy" ? "#b23f26" : "#1f3d2e"); paint(); for (const f of foods.values()) f.key = ""; kick(); },
+    skin(w) { name = w === "cozy" ? "cozy" : "real"; skin = SKIN[name]; underM.color.set(skin.under); mark.material.color.set(name === "cozy" ? "#b23f26" : "#1f3d2e"); paint(); for (const [k, wd] of wedges) wd.m.material.color.set(ZONE[name][k]);
+      if (!introduced && !quiet) { introduced = true; let i = 0; const t0 = performance.now(); for (const wd of wedges.values()) { wd.amt = .9; wd.wait = t0 + 250 + 130 * i++; } } for (const f of foods.values()) f.key = ""; kick(); },
     /** items: [{ id, food, grams, x, y, delay }] */
     sync(items, opt = {}) {
       const t = performance.now(), live = new Set(items.map((i) => i.id)), k = crowd(items.map((i) => sizeOf(lookOf(i.food), i.grams).r)), firstFill = !api.filled; api.filled = true; selected = opt.selected ?? null;
@@ -111,6 +135,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
           if (!f) { f = { group: new Group(), x: it.x, y: it.y, born: t + (it.delay || 0) + (firstFill ? 120 * foods.size : 0), scale: k }; foods.set(it.id, f); table.add(f.group); } else { f.group.remove(f.body); freeFood(f.body); f.scale = was ? Math.min(1.5, Math.max(.4, was / b.r)) : k; }
           Object.assign(f, { key, body: b.group, r: b.r, h: b.h }); f.group.add(b.group);
         }
+        f.zone = it.zone;
         f.to = k * (opt.merging?.includes(it.id) ? .25 : opt.target === it.id ? 1.12 : 1); f.tx = it.x; f.ty = it.y;
       }
       kick(60);
@@ -121,11 +146,13 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       const r = Math.hypot(v.x, v.z), a = r < 1 ? MathUtils.degToRad(turn) : 0, X = v.x * Math.cos(a) - v.z * Math.sin(a), Z = v.x * Math.sin(a) + v.z * Math.cos(a); return { x: X / 2 + .5, y: Z / 2 + .5 };
     },
     hold(id, pos) { held = id; const f = foods.get(id); if (f && pos) { f.tx = pos.x; f.ty = pos.y; } kick(80); },
+    open(k) { opened = k; for (const wd of wedges.values()) wd.wait = 0; kick(80); },
+    hover(k) { if (quiet || k === hovered) return; hovered = k; kick(); },
     turnBy(d) { turnTo = MathUtils.clamp(turnTo + d, -MAX_TURN, MAX_TURN); kick(); return turnTo; },
     lean(x, y) { if (quiet) return; leanTo = [x * 5, y * 4]; kick(); },
     still(s) { quiet = s; kick(); },
     stats: () => ({ foods: foods.size, turn: Math.round(turn), tris: renderer.info.render.triangles, calls: renderer.info.render.calls }),
-    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark].forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
+    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark, ...[...wedges.values()].map((w) => w.m)].forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
   };
   fit(); api.skin(world); return api;
 }

@@ -421,3 +421,57 @@ button.bp-row-t { display: flex; align-items: center; gap: 10px; min-height: 48p
 .bp-3d-btn { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: var(--rl-bw, 1px) solid var(--rl-line); background: var(--rl-card, #fff); color: var(--rl-ink); font: inherit; font-size: 14px; cursor: pointer; }
 .bp-3d-btn:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 @media (prefers-reduced-motion: reduce) { .bp-3d-btn { transition: none; } }
+
+/* ---- opening a part of the plate ---- */
+.bp-plate { cursor: pointer; scroll-margin-top: 72px; }
+.bp-zone path { transition: transform .35s cubic-bezier(.2,1.4,.4,1), filter .2s; }
+.bp-zone.is-open path { transform: translate(var(--ox), var(--oy)); filter: brightness(1.12) drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.bp-explore { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 10px 0 2px; }
+.bp-explore > span { width: 100%; text-align: center; font: 500 13px/1.3 var(--rl-sans); color: var(--rl-muted); }
+.bp-explore .bp-3d-btn[aria-expanded="true"] { background: var(--rl-accent); color: var(--rl-card); border-color: var(--rl-accent); }
+.bp-cat { padding: 0; margin: 0; max-width: none; position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; height: 56vh; height: 56dvh; display: flex; flex-direction: column; background: var(--rl-card); color: var(--rl-ink); border-top: var(--rl-bw) solid var(--rl-line); border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.18); font: 400 15px/1.45 var(--rl-sans); animation: bp-cat-up .32s cubic-bezier(.2,1,.3,1); }
+@keyframes bp-cat-up { from { transform: translateY(60%); opacity: 0; } }
+@keyframes bp-cat-pop { from { transform: translateY(14px) scale(.9); opacity: 0; } }
+@media (min-width: 900px) { .bp-cat { left: auto; top: 72px; bottom: 16px; right: 16px; width: 390px; height: auto; border: var(--rl-bw) solid var(--rl-line); border-radius: 18px; animation-name: bp-cat-in; } }
+@keyframes bp-cat-in { from { transform: translateX(40px); opacity: 0; } }
+.bp-cat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px 16px 4px; }
+.bp-cat-head h2 { margin: 0; font-size: 21px; outline: none; }
+.bp-cat-head p { margin: 0; font-size: 13px; color: var(--rl-muted); }
+.bp-cat-x { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
+.bp-cat-groups { display: flex; gap: 6px; overflow-x: auto; padding: 4px 16px; flex: none; scrollbar-width: none; }
+.bp-cat-groups button { flex: none; min-height: 32px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--rl-line); background: none; color: inherit; font: 500 13px var(--rl-sans); cursor: pointer; }
+.bp-cat-groups button[aria-pressed="true"] { background: var(--rl-accent-soft); border-color: var(--rl-accent); }
+.bp-cat-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--rl-line); flex: none; }
+.bp-cat-tabs button { min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--rl-muted); font: 600 13px var(--rl-sans); cursor: pointer; }
+.bp-cat-tabs button[aria-selected="true"] { color: var(--rl-ink); border-bottom-color: var(--rl-accent); }
+.bp-cat-body { overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 24px; min-height: 0; flex: 1; overflow-wrap: anywhere; }
+.bp-cat-foods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.bp-cat-foods li { animation: bp-cat-pop .34s cubic-bezier(.2,1.5,.4,1) both; animation-delay: calc(var(--i) * 28ms); }
+.bp-cat-foods button { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border: 1px solid var(--rl-line); border-radius: var(--rl-radius-sm); background: none; color: inherit; font: 500 12px/1.25 var(--rl-sans); cursor: pointer; transition: transform .15s; }
+.bp-cat-foods button:hover { transform: translateY(-3px); }
+.bp-cat-foods button:active { transform: scale(.94); }
+.bp-cat-foods button.is-on { background: var(--rl-accent-soft); border-color: var(--rl-accent); }
+.bp-cat-foods i { position: absolute; top: 3px; right: 7px; font-style: normal; font-weight: 700; color: var(--rl-accent); }
+.bp-cat-lead { margin: 0 0 10px; font-weight: 600; font-size: 17px; }
+.bp-lv { display: inline-block; font: 600 11px/1.6 var(--rl-sans); padding: 0 8px; border-radius: 99px; border: 1px solid var(--rl-line); color: var(--rl-muted); vertical-align: middle; white-space: nowrap; }
+.bp-lv-trials { border-color: var(--rl-accent); color: var(--rl-ink); }
+.bp-lv-none, .bp-lv-custom { border-style: dashed; }
+.bp-steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 6px; }
+.bp-steps li { flex: 1; min-width: 0; text-align: center; font-size: 12px; padding: 8px 4px; border: 1px solid var(--rl-line); border-radius: var(--rl-radius-sm); }
+.bp-steps li b { display: block; font-size: 17px; }
+.bp-steps li.is-here { background: var(--rl-accent-soft); border-color: var(--rl-accent); }
+.bp-claim { border-top: 1px solid var(--rl-line); padding: 8px 0; }
+.bp-claim p { margin: 0 0 4px; }
+.bp-claim summary, .bp-cat-more > summary { cursor: pointer; min-height: 32px; display: list-item; }
+.bp-claim summary { font-size: 12px; color: var(--rl-muted); }
+.bp-claim figure { margin: 6px 0; }
+.bp-claim blockquote { margin: 0 0 4px; padding-left: 10px; border-left: 3px solid var(--rl-line); font-size: 13px; }
+.bp-claim figcaption { font-size: 12px; }
+.bp-cat-more { border-top: 1px solid var(--rl-line); padding: 8px 0; }
+.bp-cat-more > summary { font-weight: 600; }
+.bp-cat-more ul { padding-left: 18px; }
+.bp-cat-searched { font-size: 12px; color: var(--rl-muted); }
+.bp-cat-nut { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--rl-muted); margin: 14px 0 0; }
+.bp-cat-nut a { padding: 4px 10px; border: 1px solid var(--rl-line); border-radius: 99px; color: var(--rl-ink); }
+.bp-cat a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .bp-cat, .bp-cat-foods li, .bp-zone path { animation: none; transition: none; } }

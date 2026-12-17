@@ -22,6 +22,22 @@ function bondByDistance(atoms) {
   return bonds;
 }
 
+// The .pdb files on a card are cut-outs of a binding site (side chains, waters, the nutrient): every atom is drawn.
+// `contacts` are the oxygen and nitrogen atoms within 3.2 Å of the nutrient, measured here from the coordinates.
+export function parsePdb(text, ligandCode) {
+  const atoms = [];
+  for (const l of text.split(/\r?\n/)) {
+    if (l.startsWith("ENDMDL")) break;
+    if (!l.startsWith("ATOM") && !l.startsWith("HETATM")) continue;
+    if (l[16] !== " " && l[16] !== "A") continue;
+    const name = l.slice(12, 16).trim(), comp = l.slice(17, 20).trim(), el = l.slice(76, 78).trim() || name.replace(/[^A-Za-z]/g, "").slice(0, 1);
+    atoms.push({ x: +l.slice(30, 38), y: +l.slice(38, 46), z: +l.slice(46, 54), el, name, comp, seq: l.slice(22, 26).trim(), ligand: comp === ligandCode, water: comp === "HOH" });
+  }
+  const contacts = [];
+  atoms.forEach((a, i) => { if (!a.ligand) return; atoms.forEach((b, j) => { if (b.ligand || (b.el !== "O" && b.el !== "N")) return; if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) <= 3.2) contacts.push([i, j]); }); });
+  return { atoms, bonds: bondByDistance(atoms), trace: [], contacts };
+}
+
 export function parseMmcif(text, ligandCode) {
   const lines = text.split(/\r?\n/); let cols = null, start = -1;
   for (let i = 0; i < lines.length; i++) {
@@ -50,5 +66,5 @@ export async function loadFile(url, format, ligandCode) {
   let buf = new Uint8Array(await res.arrayBuffer());
   if (buf[0] === 0x1f && buf[1] === 0x8b) { const s = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip")); buf = new Uint8Array(await new Response(s).arrayBuffer()); }
   const text = new TextDecoder().decode(buf);
-  return format === "sdf" ? parseSdf(text) : parseMmcif(text, ligandCode);
+  return format === "sdf" ? parseSdf(text) : format === "pdb" ? parsePdb(text, ligandCode) : parseMmcif(text, ligandCode);
 }

@@ -18,6 +18,8 @@ function walkRefs(o, fn, pathS = "") {
 }
 for (const id of ids) {
   const card = JSON.parse(fs.readFileSync(path.join(FROM, id + ".json"), "utf8"));
+  // no independent second read recorded = not ready (the writer drops the file in deliver/ before the checker has run)
+  if (!card.check?.by) { bad++; console.log(`REFUSED ${id}: no independent check yet`); continue; }
   const src = new Map(card.sources.map((s) => [s.id, s])); const errs = [];
   walkRefs({ ...card, held: undefined, sources: undefined, check: undefined }, (refs, p) => {
     for (const r of refs) { const [sid, k] = String(r).split(":"); const s = src.get(sid);

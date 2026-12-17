@@ -13,23 +13,28 @@ export default function Viewer({ view, label }) {
     let dead = false, cleanup = () => {};
     setState("loading"); setPick(null);
     (async () => {
-      const [T, { OrbitControls }, mol] = await Promise.all([import("three"), import("three/examples/jsm/controls/OrbitControls.js"), loadFile(view.file, view.format === "sdf" ? "sdf" : "cif", view.ligandCode)]);
+      const [T, { OrbitControls }, mol] = await Promise.all([import("three"), import("three/examples/jsm/controls/OrbitControls.js"), loadFile(view.file, view.format === "sdf" ? "sdf" : view.format === "pdb" ? "pdb" : "cif", view.ligandCode)]);
       if (dead || !canvas.current) return;
       let renderer;
       try { renderer = new T.WebGLRenderer({ canvas: canvas.current, antialias: true, alpha: true, preserveDrawingBuffer: true }); } catch { setState("nogl"); return; }
       const scene = new T.Scene(), cam = new T.PerspectiveCamera(35, 1, .1, 2000), root = new T.Group(); scene.add(root);
       scene.add(new T.HemisphereLight("#ffffff", "#ccbbaa", 1.7)); const sun = new T.DirectionalLight("#ffffff", 2.2); sun.position.set(3, 5, 4); scene.add(sun);
-      const style = view.style, sticky = style === "stick" || style === "protein-bound", fill = style === "space-filling";
+      const style = view.style, site = view.format === "pdb", sticky = site || style === "stick" || style === "protein-bound", fill = style === "space-filling";
       const c = new T.Vector3(); mol.atoms.forEach((a) => c.add(new T.Vector3(a.x, a.y, a.z))); c.divideScalar(Math.max(1, mol.atoms.length));
       const P = (a) => new T.Vector3(a.x, a.y, a.z).sub(c);
       const sph = new T.SphereGeometry(1, fill ? 28 : 14, fill ? 20 : 10), mats = new Map(), mat = (el) => mats.get(el) || mats.set(el, new T.MeshStandardMaterial({ color: colorOf(el), roughness: .45, metalness: .05 })).get(el);
       const meshes = [];
-      mol.atoms.forEach((a, i) => { const r = fill ? radiusOf(a.el) : a.el === "H" ? .25 : sticky ? .17 : (a.ligand ? .42 : .4) * (radiusOf(a.el) / 1.7) + .1; const m = new T.Mesh(sph, mat(a.el)); m.position.copy(P(a)); m.scale.setScalar(r); m.userData.i = i; root.add(m); meshes.push(m); });
+      mol.atoms.forEach((a, i) => { const r = fill ? radiusOf(a.el) : site && a.ligand && a.name.toUpperCase() === a.comp.toUpperCase() ? radiusOf(a.el) * .5 : site && a.water ? .3 : a.el === "H" ? .25 : sticky ? .17 : (a.ligand ? .42 : .4) * (radiusOf(a.el) / 1.7) + .1; const m = new T.Mesh(sph, mat(a.el)); m.position.copy(P(a)); m.scale.setScalar(r); m.userData.i = i; root.add(m); meshes.push(m); });
       if (!fill) {
         const cyl = new T.CylinderGeometry(1, 1, 1, 8, 1), bm = new T.MeshStandardMaterial({ color: "#9a9a9a", roughness: .5 }), up = new T.Vector3(0, 1, 0);
         for (const [i, j, o] of mol.bonds) { const p = P(mol.atoms[i]), q = P(mol.atoms[j]), d = q.clone().sub(p), len = d.length(), n = Math.min(o || 1, 3) > 1 && o <= 2 ? 2 : 1;
           for (let k = 0; k < n; k++) { const m = new T.Mesh(cyl, bm); const off = n === 2 ? (k ? .11 : -.11) : 0; const side = new T.Vector3().crossVectors(d, new T.Vector3(.3, .5, .8)).normalize().multiplyScalar(off);
             m.position.copy(p).addScaledVector(d, .5).add(side); m.scale.set(sticky ? .1 : .075, len, sticky ? .1 : .075); m.quaternion.setFromUnitVectors(up, d.clone().normalize()); root.add(m); } }
+      }
+      if (mol.contacts?.length) {
+        const dot = new T.SphereGeometry(.07, 6, 4), dm = new T.MeshBasicMaterial({ color: "#d9480f" });
+        for (const [i, j] of mol.contacts) { const p = P(mol.atoms[i]), q = P(mol.atoms[j]), n = Math.floor(p.distanceTo(q) / .28);
+          for (let k = 1; k < n; k++) { const m = new T.Mesh(dot, dm); m.position.lerpVectors(p, q, k / n); root.add(m); } }
       }
       let radius = 0; mol.atoms.forEach((a) => { radius = Math.max(radius, P(a).length() + 2); });
       if (mol.trace.length) {
@@ -45,7 +50,7 @@ export default function Viewer({ view, label }) {
       const kick = () => { if (!raf && !dead) raf = requestAnimationFrame(draw); };
       ctl.addEventListener("change", kick); const ro = new ResizeObserver(fit); ro.observe(box.current);
       const ray = new T.Raycaster(), ndc = new T.Vector2();
-      const click = (e) => { const b = canvas.current.getBoundingClientRect(); ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObjects(meshes)[0]; if (h) { const a = mol.atoms[h.object.userData.i]; setPick(`${a.el}${a.name ? " (" + a.name + ")" : ""} · atom ${h.object.userData.i + 1} of ${mol.atoms.length}`); } else setPick(null); };
+      const click = (e) => { const b = canvas.current.getBoundingClientRect(); ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObjects(meshes)[0]; if (h) { const a = mol.atoms[h.object.userData.i]; setPick(`${a.el}${a.name ? " (" + a.name + (a.seq ? ", " + a.comp + " " + a.seq : "") + ")" : ""} · atom ${h.object.userData.i + 1} of ${mol.atoms.length}`); } else setPick(null); };
       let down = null; const pd = (e) => { down = [e.clientX, e.clientY]; }, pu = (e) => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) click(e); down = null; };
       canvas.current.addEventListener("pointerdown", pd); canvas.current.addEventListener("pointerup", pu);
       window.__dcSpin = kick; setState("ready"); fit();
@@ -62,7 +67,7 @@ export default function Viewer({ view, label }) {
       {state.startsWith("error") && <p className="dc-vmsg">Could not load this structure ({state.slice(6)}).</p>}
       {state === "ready" && <div className="dc-vbar">
         {!reduce && <button type="button" className="dc-chip" aria-pressed={spin} onClick={() => { setSpin(!spin); setTimeout(() => window.__dcSpin?.(), 30); }}>{spin ? "Stop turning" : "Turn it"}</button>}
-        <span className="dc-pick" aria-live="polite">{pick || "Drag to turn, pinch or scroll to zoom, tap an atom to name it"}</span>
+        <span className="dc-pick" aria-live="polite">{pick || (view.format === "pdb" ? "Drag to turn, tap an atom to name it. Dotted lines: oxygen or nitrogen within 3.2 Å, measured from these coordinates" : "Drag to turn, pinch or scroll to zoom, tap an atom to name it")}</span>
       </div>}
     </figure>
   );

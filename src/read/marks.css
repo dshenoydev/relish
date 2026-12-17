@@ -1,0 +1,13 @@
+a[data-read]::after { content: ""; display: inline-block; flex: none; box-sizing: border-box; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%; vertical-align: -3px; }
+a[data-read="part"]::after { background: conic-gradient(var(--rl-accent, #2f6b3c) var(--read), color-mix(in srgb, currentColor 18%, transparent) 0); -webkit-mask: radial-gradient(circle, transparent 5px, #000 5.5px); mask: radial-gradient(circle, transparent 5px, #000 5.5px); }
+a[data-read="done"]::after { content: "\2713"; background: var(--rl-accent, #2f6b3c); color: var(--rl-bg, #fff); font: 700 12px/18px system-ui; text-align: center; }
+/* cards: the mark sits in the top corner */
+a.ar-card[data-read] { position: relative; }
+a.ar-card[data-read]::after { position: absolute; top: 8px; right: 8px; margin: 0; box-shadow: 0 0 0 3px var(--rl-bg, #fff); }
+a.ar-card[data-read="part"]::after { background-color: var(--rl-bg, #fff); box-shadow: none; -webkit-mask: none; mask: none; border: 2px solid var(--rl-bg, #fff); }
+.rd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0; }
+.rd button { font: inherit; cursor: pointer; border-radius: 999px; border: 1px solid currentColor; background: none; color: inherit; padding: 8px 16px; min-height: 44px; }
+.rd button[aria-pressed="true"] { background: var(--rl-accent, #2f6b3c); border-color: var(--rl-accent, #2f6b3c); color: var(--rl-bg, #fff); }
+.rd .rd-clear { border: 0; padding: 0; text-decoration: underline; font-size: 13px; opacity: .8; }
+.rd small { flex-basis: 100%; opacity: .75; font-size: 13px; }
+.rd-count { font-size: 14px; opacity: .8; margin: 4px 0 10px; }

@@ -3,6 +3,8 @@
 // Images: Google Gemini (white ground keyed to alpha WebP); videos: Google Flow (Veo), 960 px mp4 + poster.
 import { STORY_ART } from "../story/art";
 import REAL from "./art-real-lite.json";
+import SCENES from "./scenes.json";        // slug → alt text; written by scripts/articles/art3d/compose.py
+import RETIRED from "./art-retired.json";  // photos that did not fit their title (people, dark, off-topic): delete a slug to bring its photo back
 
 export const ARTICLE_ART = {
   "a-winter-window":   { kind: "img", aspect: "737 / 572",   ready: true, alt: "", style: "watercolour: dal and chai on a brownstone windowsill, snow at dusk" },
@@ -78,10 +80,16 @@ export function artSrc(key) {
 }
 export const artPoster = (key) => artSrc(key).replace(/\.mp4$/, ".webp");
 
+/** The article's own still life: a few clay objects chosen from its title (scripts/articles/art3d/scenes.txt). Also
+ *  "track-<id>", "for-<audience>" and "page-*" for pages that are not articles. */
+export function artScene(slug) {
+  return SCENES[slug] ? { src: `${BASE}articles/scene/${slug}.webp`, alt: SCENES[slug], w: 1024, h: 720 } : null;
+}
+
 /** Grounded twin: an openly licensed photograph per article slug (scripts/images/fetch-article-photos.mjs writes
  *  art-real.json with full licence data and this lite runtime slice). null when the article has none on purpose. */
 export function artReal(slug) {
-  const r = REAL[slug];
+  const r = RETIRED.includes(slug) ? null : REAL[slug];
   return r ? { src: `${BASE}articles/real/${slug}.webp`, alt: r.alt, w: r.w, h: r.h, credit: r.credit, page: r.page } : null;
 }
 

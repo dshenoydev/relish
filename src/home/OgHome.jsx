@@ -42,7 +42,7 @@ const START = [
   ["/articles", "/articles/a-tiffin.webp", "Read something short", "Little reads for real days, sources at the bottom. Always."],
   ["/nutrients", "/atlas/garden/plate-cells.webp", "Meet the nutrients", "What each one does for you, and the atlas of all of them."],
   ["/plate/build", "/atlas/garden/plate-plan.webp", "Build your own plate", "Pick your foods and watch the nutrients fill in."],
-  ["/diya", "/story/scene-coach.webp", "Work with Diya", "Your older sister in your corner."],
+  ["/diya", "/articles/scene/page-diya.webp", "Work with Diya", "Your older sister in your corner."],
 ];
 
 // her three plans, in her words first ("the long game, just lean out, just strength training by itself")
@@ -179,7 +179,7 @@ export default function OgHome() {
 
         {/* 05 · who's behind it (her real self, in place of the placeholder experts) */}
         <section id="diya" className="rl-wrap ogc-diya" aria-labelledby="ogc-diya-t">
-          <img src="/story/scene-coach.webp" alt="" loading="lazy" />
+          <img src="/articles/scene/page-diya.webp" alt="" loading="lazy" />
           <div>
             <p className="ogc-kicker">The person behind it</p>
             <h2 id="ogc-diya-t" className="ogc-h2">Like advice from your older sister. The one who reads.</h2>

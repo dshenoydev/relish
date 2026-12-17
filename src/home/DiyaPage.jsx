@@ -30,7 +30,7 @@ export default function DiyaPage() {
         <section className="diya-card" aria-label={D.name}>
           <div className="diya-vis">
             <W real={D.photo ? <img src={D.photo} alt={D.name} /> : <span className="diya-mono" aria-hidden="true">{initial}</span>}
-              cozy={<img src="/story/scene-coach.webp" alt="" loading="eager" decoding="async" />} />
+              cozy={<img src="/articles/scene/page-diya.webp" alt="" loading="eager" decoding="async" />} />
           </div>
           <div className="diya-body">
             <p className="diya-name">{D.name}</p>

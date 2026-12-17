@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When the report says uric acid, reflux or fatty liver",
-  "personas": ["P-G8", "P-G6"],
+  "personas": [
+    "P-G8",
+    "P-G6"
+  ],
   "intents": [
     "gout diet indian",
     "can i eat dal with gout",
@@ -35,7 +51,14 @@
     "does losing weight help reflux",
     "gas aur acidity raat ko"
   ],
-  "tags": ["gout", "reflux", "fatty-liver", "weight", "drugs-vs-diet", "evidence"],
+  "tags": [
+    "gout",
+    "reflux",
+    "fatty-liver",
+    "weight",
+    "drugs-vs-diet",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -328,7 +351,16 @@
       "Pick one slow, kind habit for weight, never a crash plan",
       "Know the red flags: food sticking, frequent vomiting, losing weight without trying"
     ],
-    "shop": ["Masoor dal", "Rajma", "Spinach", "Dahi", "Milk", "Seasonal fruit", "Oats", "Cucumbers"],
+    "shop": [
+      "Masoor dal",
+      "Rajma",
+      "Spinach",
+      "Dahi",
+      "Milk",
+      "Seasonal fruit",
+      "Oats",
+      "Cucumbers"
+    ],
     "calendar": [
       {
         "title": "Kitchen closes",
@@ -342,7 +374,12 @@
     "prompt": "Be my calm, practical older sister who reads the research. I'm dealing with one or more of gout, acid reflux or fatty liver, and I want to know what food can do alongside any medicine.\nGround rules: whole foods only, no supplements, no calorie counting, no crash diets or skipped meals, Indian home kitchen friendly, and never suggest stopping or changing a medicine; that is my doctor's decision.\nTell me which food changes have real evidence and which are myths, especially about dal, spinach and spicy food.\nHelp me move dinner earlier and build slow, kind eating habits for a week.\nTell me which symptoms mean I should see a doctor soon or get urgent help.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "A hot, swollen joint with fever or feeling very unwell needs an urgent appointment; it can be a joint infection. Reflux with food sticking, frequent vomiting or weight loss without trying needs a doctor, not a food list. Never stop allopurinol, a PPI or any medicine on your own. If weight goals turn into skipping meals or purging, call ANAD (1-888-375-7767).",
-  "related": ["fatty-liver", "pressure-pill-or-plate", "metformin-or-the-walk", "gut-trouble"],
+  "related": [
+    "fatty-liver",
+    "pressure-pill-or-plate",
+    "metformin-or-the-walk",
+    "gut-trouble"
+  ],
   "refs": {
     "chemblGout": {
       "title": "ChEMBL mechanism record: allopurinol (CHEMBL1467)",
@@ -395,6 +432,47 @@
     "anad": {
       "title": "Eating Disorders Helpline (ANAD)",
       "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    },
+    "hak2010": {
+      "title": "Menopause, postmenopausal hormone use and risk of incident gout",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19592386/"
+    },
+    "evans2019": {
+      "title": "Gender-specific risk factors for gout: a systematic review of cohort studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31234907/"
+    },
+    "jacobson2006": {
+      "title": "Body-mass index and symptoms of gastroesophageal reflux in women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16738270/"
+    }
+  },
+  "arc": {
+    "point": "Keep your prescribed medicine, keep your dal, and try an earlier dinner. If weight is part of your plan, go slowly.",
+    "proof": {
+      "text": "In 47,150 men followed for 12 years, more meat and seafood went with more gout, and purine-rich vegetables showed no link. For reflux, trials found late dinners meant more acid while lying down.",
+      "src": [
+        "choi2004",
+        "nessjensen2016"
+      ]
+    },
+    "why": {
+      "text": "Gout is uric acid forming sharp crystals in a joint, and meat and seafood add to it. Reflux is stomach acid rising past a loose valve. Lying down on a full stomach, or extra weight on the belly, pushes it up.",
+      "src": []
+    },
+    "plan": [
+      "Finish dinner three hours before bed for two weeks.",
+      "Raise the head of your bed on blocks, not extra pillows.",
+      "This week, go lighter on meat and seafood; keep dal and dahi."
+    ],
+    "women": {
+      "status": "men-only",
+      "text": "The gout food study was all men. In 92,535 women, gout was more common after menopause, and a review found most risks similar, with seafood perhaps mattering more for women. In 10,545 women, weight gain went with more reflux. New, hot toe pain after menopause? Ask your doctor about gout.",
+      "src": [
+        "choi2004",
+        "hak2010",
+        "evans2019",
+        "jacobson2006"
+      ]
     }
   }
 }

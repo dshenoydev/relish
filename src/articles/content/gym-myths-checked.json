@@ -14,9 +14,25 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When the locker-room advice gets loud",
-  "personas": ["P-X7", "P-X3"],
+  "personas": [
+    "P-X7",
+    "P-X3"
+  ],
   "intents": [
     "gym myths",
     "bro science",
@@ -35,7 +51,13 @@
     "more protein more muscle",
     "do i need a protein shake after gym"
   ],
-  "tags": ["myths", "protein", "eggs", "soy", "lifting"],
+  "tags": [
+    "myths",
+    "protein",
+    "eggs",
+    "soy",
+    "lifting"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-lift",
@@ -269,11 +291,27 @@
       "Bulk slowly, with real meals",
       "Before buying a tub, look for the trial"
     ],
-    "shop": ["Eggs", "Firm tofu", "Soya chunks", "Paneer", "Dahi", "Masoor dal", "Rice", "Atta", "Peanuts", "Milk"],
+    "shop": [
+      "Eggs",
+      "Firm tofu",
+      "Soya chunks",
+      "Paneer",
+      "Dahi",
+      "Masoor dal",
+      "Rice",
+      "Atta",
+      "Peanuts",
+      "Milk"
+    ],
     "prompt": "Be my practical older sister who reads the research. I keep hearing gym advice about egg yolks, soy, the 30-minute window, the 30 g limit and dirty bulking, and I want to know what to actually eat.\nGround rules: whole foods only, no supplements, powders or boosters, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me build a week of meals with whole eggs or tofu, protein spread across the day, and a slow, real-food approach if I want to gain size.\nIf I mention steroids, boosters, never feeling big enough, or cutting food to look a certain way, point me to a doctor and the ANAD helpline.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If no amount of muscle ever feels like enough, or you're thinking about steroids or boosters, talk to your doctor; ANAD's free eating-disorders helpline (1-888-375-7767) is open to everyone, including people worried about muscle. If you've been told to watch cholesterol, ask your doctor how eggs fit.",
-  "related": ["bulk-without-the-junk", "never-big-enough", "dal-chawal-full-set", "protein-spread-or-total"],
+  "related": [
+    "bulk-without-the-junk",
+    "never-big-enough",
+    "dal-chawal-full-set",
+    "protein-spread-or-total"
+  ],
   "refs": {
     "vanVliet2017": {
       "title": "Consumption of whole eggs promotes greater stimulation of postexercise muscle protein synthesis than consumption of isonitrogenous amounts of egg whites in young men",
@@ -314,6 +352,40 @@
     "labotz2016": {
       "title": "Use of Performance-Enhancing Substances (AAP clinical report)",
       "url": "https://doi.org/10.1542/peds.2016-1300"
+    },
+    "viscardi2025": {
+      "title": "Effect of Soy Isoflavones on Measures of Estrogenicity: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39433088/"
+    }
+  },
+  "arc": {
+    "point": "Eat the whole egg, keep the tofu, and forget the 30-minute window. Get enough protein over the day and push your sets hard.",
+    "proof": {
+      "text": "Pooling 23 muscle-growth trials, total protein mattered most and timing made no clear difference. Pooling 21 others, light and heavy weights built similar muscle when sets were pushed until no more reps were possible.",
+      "src": [
+        "schoenfeld2013",
+        "schoenfeld2017"
+      ]
+    },
+    "why": {
+      "text": "Hard effort switches on muscle building, and the switch stays on for hours, so there's no door slamming at 30 minutes. In 10 men, whole eggs moved that switch, called mTOR, into place better than whites alone.",
+      "src": [
+        "abouSawan2018"
+      ]
+    },
+    "plan": [
+      "At breakfast tomorrow, eat the eggs with the yolks in.",
+      "Put tofu or soya chunks in one dinner this week.",
+      "After training, eat a normal meal whenever you get home."
+    ],
+    "women": {
+      "status": "men-only",
+      "text": "The egg trial was 10 men, and we didn't find it repeated in women. The soy review was men too. But in 40 trials of 3,285 women past menopause, soy's plant compounds showed no estrogen-like effect on the four things measured. So keep the tofu, and eat the yolk if you like it.",
+      "src": [
+        "vanVliet2017",
+        "reed2021",
+        "viscardi2025"
+      ]
     }
   }
 }

@@ -9,9 +9,28 @@
   ],
   "kind": "start",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Before any appointment, especially about food or diabetes",
-  "personas": ["P-I17", "P-I72", "P-I73", "P-I49", "P-I19"],
+  "personas": [
+    "P-I17",
+    "P-I72",
+    "P-I73",
+    "P-I49",
+    "P-I19"
+  ],
   "intents": [
     "doctor doesn't speak spanish",
     "need an interpreter",
@@ -32,7 +51,13 @@
     "how to explain diet to my parents",
     "health advice in my language"
   ],
-  "tags": ["language", "access", "appointments", "family", "start"],
+  "tags": [
+    "language",
+    "access",
+    "appointments",
+    "family",
+    "start"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -270,7 +295,12 @@
     "prompt": "Help me prepare for a doctor's visit about food and health in my own language.\nGround rules: whole foods only, no supplements, no calorie counting, respect the dishes my family cooks, and tell me when something needs a doctor.\nWrite me three short sentences, in English and in my language, to ask for a trained interpreter when I book and at check-in.\nHelp me list our usual dishes so I can show the clinician what we really eat, and the questions to ask: what can I keep, and what goes beside it.\nIf I am translating for a parent, give me a way to ask for a professional interpreter kindly.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you can't understand your care plan, ask the clinic for a trained interpreter before you agree to anything, and never stop or change a medicine on your own. In crisis, call 988 (press 2 for Spanish); in an emergency, call 911 and say the language you need.",
-  "related": ["doctor-said-eat-better", "tortilla-stays", "grandmas-food-isnt-the-problem", "first-months-resettled"],
+  "related": [
+    "doctor-said-eat-better",
+    "tortilla-stays",
+    "grandmas-food-isnt-the-problem",
+    "first-months-resettled"
+  ],
   "refs": {
     "census2022": {
       "title": "Nearly 68 Million People Spoke a Language Other Than English at Home in 2019 (US Census Bureau, 2022)",
@@ -299,6 +329,35 @@
     "nutritiongov": {
       "title": "Food Security and Access (Nutrition.gov, USDA)",
       "url": "https://nutrition.gov/topics/food-security-and-access"
+    },
+    "melson2025": {
+      "title": "Language Proficiency and Maternal and Neonatal Adverse Outcomes: A Retrospective Cohort Study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40916763/"
+    }
+  },
+  "arc": {
+    "point": "Ask for a trained interpreter when you book, and again at check-in. It's part of good care, not a favour.",
+    "proof": {
+      "text": "In 57 recorded children's emergency visits, 12% of professional interpreters' errors could have mattered medically, against 22% for untrained helpers such as family. With 100 or more hours of training, it was 2%.",
+      "src": [
+        "flores2012"
+      ]
+    },
+    "why": {
+      "text": "Medical talk is full of words with no everyday twin, and a worried relative may soften or skip some. Each gap can change a dose or a date. Training teaches people to pass on everything, both ways.",
+      "src": []
+    },
+    "plan": [
+      "When you next book, say which language you need an interpreter for.",
+      "Take photos and names of the dishes you cook to the visit.",
+      "Before leaving, ask for the plan in writing and say it back."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Pregnancy is a time to insist on it. At one US hospital, 900 women with limited English had more serious problems around birth than 10,427 women fluent in English, even with interpreters available. The study can't say why. Ask for an interpreter at every antenatal visit, and for the birth itself.",
+      "src": [
+        "melson2025"
+      ]
     }
   }
 }

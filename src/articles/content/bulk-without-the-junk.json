@@ -14,9 +14,25 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When you want size and the internet says eat everything",
-  "personas": ["P-X7", "P-X3"],
+  "personas": [
+    "P-X7",
+    "P-X3"
+  ],
   "intents": [
     "how to bulk",
     "lean bulk indian diet",
@@ -35,7 +51,13 @@
     "size badhana hai",
     "small appetite gain muscle"
   ],
-  "tags": ["bulking", "muscle", "lifting", "protein", "appetite"],
+  "tags": [
+    "bulking",
+    "muscle",
+    "lifting",
+    "protein",
+    "appetite"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-lift",
@@ -240,21 +262,33 @@
     "items": [
       {
         "q": "What size of surplus does the lifters' review recommend?",
-        "options": ["As much as you can eat", "A modest surplus, slow gain", "No surplus at all"],
+        "options": [
+          "As much as you can eat",
+          "A modest surplus, slow gain",
+          "No surplus at all"
+        ],
         "answer": 1,
         "why": "A modest surplus with slow weekly gain adds muscle without unnecessary fat; advanced lifters go even slower.",
         "src": "iraki2019"
       },
       {
         "q": "Past about 1.6 g of protein per kg a day, what happens to lean-mass gains?",
-        "options": ["They keep climbing", "They level off", "They double"],
+        "options": [
+          "They keep climbing",
+          "They level off",
+          "They double"
+        ],
         "answer": 1,
         "why": "In 49 trials, intakes above about 1.6 g/kg/day gave no further fat-free mass.",
         "src": "morton2018"
       },
       {
         "q": "A teammate offers you a 'legal' mass booster. The concern?",
-        "options": ["None, it's legal", "High contamination rates and links to later steroid use", "It's too expensive"],
+        "options": [
+          "None, it's legal",
+          "High contamination rates and links to later steroid use",
+          "It's too expensive"
+        ],
         "answer": 1,
         "why": "The AAP flags contamination and a correlation with future steroid use for legal performance products in youth.",
         "src": "labotz2016"
@@ -272,11 +306,30 @@
       "Track lifts and how clothes fit, not the scale",
       "No mass gainers or boosters"
     ],
-    "shop": ["Atta", "Rice", "Ghee", "Peanuts", "Jaggery", "Bananas", "Milk", "Dahi", "Paneer", "Eggs", "Oats", "Dates", "Almonds"],
+    "shop": [
+      "Atta",
+      "Rice",
+      "Ghee",
+      "Peanuts",
+      "Jaggery",
+      "Bananas",
+      "Milk",
+      "Dahi",
+      "Paneer",
+      "Eggs",
+      "Oats",
+      "Dates",
+      "Almonds"
+    ],
     "prompt": "Be my practical older sister who reads the research. I lift and want to gain muscle size without living on junk food or shakes.\nGround rules: whole foods only, no supplements, mass gainers, powders or boosters, no calorie counting, no scale tracking, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me add a little to the meals I already eat (extra roti, rice, ghee, peanuts, milk), plan two real snacks a day, and keep protein at every meal from dal, paneer, dahi, eggs and chana.\nIf I mention never feeling big enough, steroids, eating until it hurts, or panic around missed meals, point me to a doctor and the ANAD helpline.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If appetite stays low for weeks, you lose weight without trying, or eating feels out of control, see your doctor. If no size ever feels like enough, or you're tempted by steroids or boosters, call ANAD's free helpline (1-888-375-7767) or talk to your doctor.",
-  "related": ["gym-myths-checked", "never-big-enough", "gain-weight-the-right-way", "back-on-track"],
+  "related": [
+    "gym-myths-checked",
+    "never-big-enough",
+    "gain-weight-the-right-way",
+    "back-on-track"
+  ],
   "refs": {
     "currier2023": {
       "title": "Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis",
@@ -305,6 +358,42 @@
     "anad": {
       "title": "Eating Disorders Helpline (ANAD)",
       "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    },
+    "roberts2020": {
+      "title": "Sex Differences in Resistance Training: A Systematic Review and Meta-Analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32218059/"
+    },
+    "dambacher2025": {
+      "title": "Risk of Low Energy Availability, Disordered Eating, and Menstrual Dysfunction in Female Collegiate Runners",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38116873/"
+    }
+  },
+  "arc": {
+    "point": "Lift first, then add a little more of the food you already eat. Muscle needs the work, not a mountain of food.",
+    "proof": {
+      "text": "Across 49 trials with 1,863 people, extra protein helped lifters add muscle until they reached about 1.6 grams per kilo of body weight a day. Beyond that, no further gain showed up, though the cut-off is an estimate.",
+      "src": [
+        "morton2018"
+      ]
+    },
+    "why": {
+      "text": "Lifting strains muscle fibres, and that's the signal to build. Protein brings the amino acids, which are the bricks, and a bit of extra food brings the energy. Eat far more than the building needs and the rest is stored as fat.",
+      "src": [
+        "iraki2019"
+      ]
+    },
+    "plan": [
+      "Lift two or three days this week, and write down one lift to improve.",
+      "Have one extra roti or katori of rice at two meals a day.",
+      "Have two snacks a day, like peanut chikki, or a banana with milk."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "This works for women too. When men and women followed the same lifting plan, 10 studies found no clear difference in muscle growth, and women gained relatively more upper-body strength. If your periods change or stop while you train hard, see a doctor: you may be eating too little for it.",
+      "src": [
+        "roberts2020",
+        "dambacher2025"
+      ]
     }
   }
 }

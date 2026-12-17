@@ -14,9 +14,25 @@
   },
   "kind": "sleep",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The morning after someone recorded your snoring",
-  "personas": ["P-Z8", "P-G8"],
+  "personas": [
+    "P-Z8",
+    "P-G8"
+  ],
   "intents": [
     "snoring",
     "loud snoring",
@@ -36,7 +52,12 @@
     "kharrate band kaise kare",
     "dad snores and stops breathing"
   ],
-  "tags": ["sleep", "apnoea", "red-flags", "snoring"],
+  "tags": [
+    "sleep",
+    "apnoea",
+    "red-flags",
+    "snoring"
+  ],
   "sensitive": false,
   "motif": "stars",
   "art": "a-night-shift",
@@ -238,21 +259,33 @@
     "items": [
       {
         "q": "Who can get sleep apnoea?",
-        "options": ["Only older, heavy men", "Anyone, including children and young adults", "Only people who snore every night"],
+        "options": [
+          "Only older, heavy men",
+          "Anyone, including children and young adults",
+          "Only people who snore every night"
+        ],
         "answer": 1,
         "why": "The NHS says children and young adults can get it too, and lists many risks besides weight.",
         "src": "nhsApnoea"
       },
       {
         "q": "What does a STOP-Bang score of 3 or more do?",
-        "options": ["Diagnoses apnoea", "Flags most moderate-to-severe cases for testing", "Rules apnoea out"],
+        "options": [
+          "Diagnoses apnoea",
+          "Flags most moderate-to-severe cases for testing",
+          "Rules apnoea out"
+        ],
         "answer": 1,
         "why": "It caught 93% of moderate-to-severe cases in the research. It's a screen; diagnosis needs overnight testing.",
         "src": "chung2016"
       },
       {
         "q": "Your apnoea is diagnosed and you're very sleepy in the day. Driving?",
-        "options": ["Fine with extra chai", "Not until the sleepiness is under control", "Only short trips"],
+        "options": [
+          "Fine with extra chai",
+          "Not until the sleepiness is under control",
+          "Only short trips"
+        ],
         "answer": 1,
         "why": "The NHS says you must not drive until symptoms like feeling very tired are under control.",
         "src": "nhsApnoea"
@@ -272,7 +305,11 @@
     "prompt": "Be my practical older sister who reads the research. I (or someone at home) snore loudly and wake up tired, and I want to know whether it could be sleep apnoea.\nGround rules: no supplements, no gadgets or mouth tape from ads, whole foods if food comes up, no calorie counting, no weight-loss talk, and tell me clearly when to see a doctor.\nHelp me list the symptoms to tell my GP, explain the STOP-Bang questions in plain words, and plan how to record a night or bring a witness.\nIf I mention stopping breathing, choking or falling asleep while driving, tell me to see a doctor soon and not to drive drowsy.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If someone has seen you stop breathing, gasp or choke in your sleep, or you snore loudly and feel very tired in the day, see your GP and ask about a sleep study. If you ever nod off while driving, stop driving and get seen soon.",
-  "related": ["good-habits-still-awake", "cbt-i-explained", "after-a-bad-night"],
+  "related": [
+    "good-habits-still-awake",
+    "cbt-i-explained",
+    "after-a-bad-night"
+  ],
   "refs": {
     "nhsApnoea": {
       "title": "Sleep apnoea (NHS)",
@@ -285,6 +322,46 @@
     "ebrahim2013": {
       "title": "Alcohol and sleep I: effects on normal sleep",
       "url": "https://doi.org/10.1111/acer.12006"
+    },
+    "orbea2020": {
+      "title": "Predictive ability and reliability of the STOP-BANG questionnaire in screening for obstructive sleep apnea in midlife women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32252960/"
+    },
+    "basoglu2018": {
+      "title": "Gender differences in clinical and polysomnographic features of obstructive sleep apnea: a clinical study of 2827 patients",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28197893/"
+    },
+    "dunietz2026": {
+      "title": "OSA in Women: Associations With Reproductive Aging and Screening Challenges",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40885537/"
+    }
+  },
+  "arc": {
+    "point": "Loud snoring plus tired days is a reason to see your doctor, whatever you weigh. Take a witness or a phone recording.",
+    "proof": {
+      "text": "Doctors use eight yes-or-no questions called STOP-Bang. In the research, a score of 3 or more caught 93% of people with moderate to severe sleep apnoea. It only flags the problem; an overnight test confirms it.",
+      "src": [
+        "chung2016",
+        "nhsApnoea"
+      ]
+    },
+    "why": {
+      "text": "In the common kind of sleep apnoea, throat muscles relax and the airway narrows or closes. Breathing stops, oxygen dips, and your brain half wakes you to breathe again. You may not remember any of it. You just feel tired.",
+      "src": []
+    },
+    "plan": [
+      "Tonight, ask someone to listen, or record your sleep on your phone.",
+      "For seven days, note tiredness, poor focus, low mood and morning headaches.",
+      "Book a GP visit this week, and never drive drowsy."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "One STOP-Bang point is for being male, so women score lower. In midlife women, 3 or more caught only 77%. Women with apnoea more often report tiredness, insomnia, low mood and morning headaches, and risk rises after menopause. If that's you, ask about a sleep test even without loud snoring.",
+      "src": [
+        "orbea2020",
+        "basoglu2018",
+        "dunietz2026"
+      ]
     }
   }
 }

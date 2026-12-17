@@ -14,9 +14,25 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Planning a training week's plates",
-  "personas": ["P-X2", "P-X6"],
+  "personas": [
+    "P-X2",
+    "P-X6"
+  ],
   "intents": [
     "how many carbs for running",
     "carbs on rest day",
@@ -35,7 +51,13 @@
     "under fuelling symptoms",
     "always tired training"
   ],
-  "tags": ["running", "endurance", "carbohydrate", "reds", "training"],
+  "tags": [
+    "running",
+    "endurance",
+    "carbohydrate",
+    "reds",
+    "training"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-marathon",
@@ -233,21 +255,33 @@
     "items": [
       {
         "q": "What does 'fuel for the work required' mean?",
-        "options": ["Same carbs every day", "Match carbs to the next session", "Cut carbs to train harder"],
+        "options": [
+          "Same carbs every day",
+          "Match carbs to the next session",
+          "Cut carbs to train harder"
+        ],
         "answer": 1,
         "why": "The framework adjusts carbohydrate to what the upcoming session demands.",
         "src": "impey2018"
       },
       {
         "q": "Training low-carb on purpose improved performance in how many of 11 studies?",
-        "options": ["All of them", "About a third", "None"],
+        "options": [
+          "All of them",
+          "About a third",
+          "None"
+        ],
         "answer": 1,
         "why": "Cell signals rose in most studies, but performance improved in only 37%.",
         "src": "impey2018"
       },
       {
         "q": "Your period stopped after a mileage jump. What is it?",
-        "options": ["A sign you're getting fitter", "A REDs warning light: see a doctor", "Nothing to worry about"],
+        "options": [
+          "A sign you're getting fitter",
+          "A REDs warning light: see a doctor",
+          "Nothing to worry about"
+        ],
         "answer": 1,
         "why": "Impaired reproductive function is one of the best-documented consequences of low energy availability.",
         "src": "reds2023"
@@ -265,11 +299,28 @@
       "Missed period, bone pain or flat for weeks: book a sports-medicine visit",
       "Save ANAD's helpline: 1-888-375-7767"
     ],
-    "shop": ["Rice", "Poha", "Atta", "Moong dal", "Masoor dal", "Dahi", "Eggs", "Bananas", "Dates", "Milk", "Oats"],
+    "shop": [
+      "Rice",
+      "Poha",
+      "Atta",
+      "Moong dal",
+      "Masoor dal",
+      "Dahi",
+      "Eggs",
+      "Bananas",
+      "Dates",
+      "Milk",
+      "Oats"
+    ],
     "prompt": "Be my practical older sister who reads sports-nutrition research. I train for running or a college sport, and I want my food to match each session.\nGround rules: whole foods only, no supplements, gels or powders, no calorie counting, no weight-loss plans, Indian home kitchen or dining-hall friendly, and tell me when something needs a doctor.\nHelp me label each day of my training week as easy, hard, long or rest, and give me a simple plate for each, with more carbohydrate on hard and long days and protein every day.\nIf I mention missed or irregular periods, stress fractures, low libido, low mood or fear of eating, tell me to see a sports-medicine doctor or a sports dietitian.\nAsk me three questions first, then give me a plan for this training week."
   },
   "careLine": "Missed or irregular periods, a stress fracture or bone pain, low libido, or feeling flat and exhausted for weeks: see a sports-medicine doctor and ask for a board-certified sports dietitian (CSSD). If you are restricting food or training to burn it off, call ANAD's free helpline, 1-888-375-7767.",
-  "related": ["fuel-inside-the-long-run", "marathon-monday", "tired-runner-check-iron", "back-on-track"],
+  "related": [
+    "fuel-inside-the-long-run",
+    "marathon-monday",
+    "tired-runner-check-iron",
+    "back-on-track"
+  ],
   "refs": {
     "impey2018": {
       "title": "Fuel for the Work Required: A Theoretical Framework for Carbohydrate Periodization and the Glycogen Threshold Hypothesis",
@@ -294,6 +345,48 @@
     "anad": {
       "title": "Eating Disorders Helpline (ANAD)",
       "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    },
+    "jeppesen2024": {
+      "title": "Low energy availability increases immune cell formation of reactive oxygen species and impairs exercise performance in female endurance athletes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38936255/"
+    },
+    "williamson2023": {
+      "title": "Protein Requirements Are Increased in Endurance-Trained Athletes but Similar between Females and Males during Postexercise Recovery",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37710376/"
+    },
+    "tarnopolsky2001": {
+      "title": "Gender differences in carbohydrate loading are related to energy intake",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11408434/"
+    }
+  },
+  "arc": {
+    "point": "Look at tomorrow's session before you plan tonight's plate: add a carb for hard days, eat your usual plate for easy ones.",
+    "proof": {
+      "text": "Training low on carbs on purpose improved performance in only about a third of 11 studies. In 12 trained women, two weeks of eating too little made cycling tests worse, and three days of eating more didn't fully fix it.",
+      "src": [
+        "impey2018",
+        "jeppesen2024"
+      ]
+    },
+    "why": {
+      "text": "Muscles store carbohydrate as glycogen, packed sugar they can burn fast. Long, hard training uses up the most. Rice, roti or poha refills the store. Skip the refill and the next hard session starts with a half-empty tank.",
+      "src": [
+        "kerksick2017"
+      ]
+    },
+    "plan": [
+      "The night before your hardest session, add an extra katori of rice.",
+      "Pack a banana for any session longer than an hour.",
+      "On rest days, keep dal, eggs or dahi at every meal."
+    ],
+    "women": {
+      "status": "men-only",
+      "text": "The rest-day protein study was men only. In a trial of both, women and men needed about the same protein for their size after a 20 km run. And women stored extra glycogen only when they ate more food overall, not just more carbs. So eat more, not just differently. Missed periods? See a doctor.",
+      "src": [
+        "moore2024",
+        "williamson2023",
+        "tarnopolsky2001"
+      ]
     }
   }
 }

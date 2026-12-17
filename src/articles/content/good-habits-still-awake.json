@@ -14,9 +14,25 @@
   },
   "kind": "sleep",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When the habits are good and the nights still aren't",
-  "personas": ["P-Z6", "P-Z7"],
+  "personas": [
+    "P-Z6",
+    "P-Z7"
+  ],
   "intents": [
     "eat well exercise still can't sleep",
     "i do everything right and still can't sleep",
@@ -37,7 +53,12 @@
     "can't sleep anxiety",
     "sab kuch sahi kar raha hoon phir bhi neend nahi"
   ],
-  "tags": ["sleep", "insomnia", "red-flags", "caregiving"],
+  "tags": [
+    "sleep",
+    "insomnia",
+    "red-flags",
+    "caregiving"
+  ],
   "sensitive": false,
   "motif": "stars",
   "art": "a-winter-window",
@@ -288,7 +309,12 @@
     "prompt": "Be my calm, practical older sister who reads the research. I eat reasonably well and exercise, and I still sleep badly. I want to work out what might be going on before I see a doctor.\nGround rules: no supplements, no sleeping pills unless a doctor prescribes them, whole foods, no calorie counting, Indian home kitchen friendly if food comes up, and tell me clearly when something needs a doctor.\nHelp me make a short list for my appointment: possible sleep breakers (stress, low mood, pain, medicines, shift work, caregiving, a new baby), apnoea and restless-legs signs to mention, and a question about CBT-I.\nAsk me three questions first, then give me the list and a plan for the next week."
   },
   "careLine": "See a doctor if poor sleep has lasted months, habit changes haven't helped, or it's hard to cope with daily life; if someone has seen you stop breathing or gasp in your sleep; if leg urges keep you awake; or if low mood, anxiety, pain, a new medicine, pregnancy or menopause came with the bad nights. Never drive when sleepy. In crisis, call or text 988 (US) or Tele-MANAS 14416 (India).",
-  "related": ["cbt-i-explained", "snoring-isnt-funny", "move-today-sleep-tonight", "after-a-bad-night"],
+  "related": [
+    "cbt-i-explained",
+    "snoring-isnt-funny",
+    "move-today-sleep-tonight",
+    "after-a-bad-night"
+  ],
   "refs": {
     "kredlow2015": {
       "title": "The effects of physical activity on sleep: a meta-analytic review",
@@ -325,6 +351,37 @@
     "qaseem2016": {
       "title": "Management of Chronic Insomnia Disorder in Adults: A Clinical Practice Guideline From the American College of Physicians",
       "url": "https://doi.org/10.7326/M15-2175"
+    },
+    "bauters2020": {
+      "title": "Sex-specific sleep apnea screening questionnaires: closing the performance gap in women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31918123/"
+    }
+  },
+  "arc": {
+    "point": "If you've done everything right and still can't sleep after months, stop adding rules and book a doctor. Ask about CBT-I.",
+    "proof": {
+      "text": "Across 66 studies, exercise helped sleep, but only by a small to moderate amount. For insomnia that lasts, US physicians' guidelines put CBT-I, a short talking therapy for sleep, first, before any pills.",
+      "src": [
+        "kredlow2015",
+        "qaseem2016"
+      ]
+    },
+    "why": {
+      "text": "After weeks of lying awake, your brain can learn that bed means being alert. CBT-I teaches it the opposite, by changing your sleep hours and what you do when you can't drift off. Food and exercise don't undo that lesson.",
+      "src": []
+    },
+    "plan": [
+      "This week, write down snoring, leg urges, low mood, pain and new medicines.",
+      "Awake for months? Book the doctor this week and take that list.",
+      "Ask two questions there: could it be apnoea, and can I get CBT-I?"
+    ],
+    "women": {
+      "status": "tested",
+      "text": "STOP-Bang, a quick apnoea quiz, misses more women at its usual cut-off; a lower cut-off of 2 worked better for them. So if you snore or wake exhausted, say so even with a low score. New mothers also lost about an hour a night early on. Ask for help with nights.",
+      "src": [
+        "bauters2020",
+        "richter2019"
+      ]
     }
   }
 }

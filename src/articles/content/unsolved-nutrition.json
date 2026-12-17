@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time a headline sounds too sure",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "what science doesn't know",
     "unsolved nutrition",
@@ -34,7 +50,14 @@
     "can i trust gut microbiome studies",
     "do some people need less sleep"
   ],
-  "tags": ["science", "unsolved", "sleep", "muscle", "microbiome", "evidence"],
+  "tags": [
+    "science",
+    "unsolved",
+    "sleep",
+    "muscle",
+    "microbiome",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-gaps",
@@ -342,7 +365,12 @@
     "prompt": "Be my curious, careful older sister who reads the science.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, say clearly when something is unknown, and tell me when I should see a doctor.\nI keep seeing confident health headlines about sleep, muscle, the gut microbiome and personalised diets.\nHelp me sort each claim into: well established, promising but early, or genuinely unknown, and name the kind of study that would settle the unknown ones.\nThen tell me which solid basics I should act on this week regardless.\nAsk me three questions first, then give me a short sorted list."
   },
   "careLine": "Before acting on a headline about an open question (sleep trouble, muscle loss with age, gut symptoms), talk to your doctor or a registered dietitian. Ongoing insomnia or loud snoring deserves a doctor's visit or a sleep clinic.",
-  "related": ["how-we-know", "dahi-before-bed", "deep-sleep-after-40", "longevity-without-hype"],
+  "related": [
+    "how-we-know",
+    "dahi-before-bed",
+    "deep-sleep-after-40",
+    "longevity-without-hype"
+  ],
   "refs": {
     "hanlon2016": {
       "title": "Sleep Restriction Enhances the Daily Rhythm of Circulating Levels of Endocannabinoid 2-Arachidonoylglycerol",
@@ -391,6 +419,37 @@
     "taheri2004": {
       "title": "Short sleep duration is associated with reduced leptin, elevated ghrelin, and increased body mass index",
       "url": "https://doi.org/10.1371/journal.pmed.0010062"
+    },
+    "zuraikat2024": {
+      "title": "Chronic Insufficient Sleep in Women Impairs Insulin Sensitivity Independent of Adiposity Changes: Results of a Randomized Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37955852/"
+    }
+  },
+  "arc": {
+    "point": "Act on the basics that are settled, and treat confident headlines about the open questions as early guesses.",
+    "proof": {
+      "text": "585 adults did the same 12 weeks of arm training. Muscle size changed anywhere from 2% down to 59% up. Same plan, very different results, and the reasons are still being worked out.",
+      "src": [
+        "hubal2005"
+      ]
+    },
+    "why": {
+      "text": "Small, short trials show what happened on average to a few people over a few weeks. They can't show what lasts for years, or what will happen to you. That gap is where headlines run ahead of the science.",
+      "src": []
+    },
+    "plan": [
+      "This week, protect the basics: sleep, dal or eggs, sabzi, a daily walk.",
+      "Next bold headline, check two things: how many people, and for how long.",
+      "Before paying for a personalised food plan, ask what it was compared with."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "The arm-training study had more women than men, 342 of 585. Men gained slightly more size; women gained more strength for their starting point. Other puzzles here rest on men: the five-short-nights study was 24 men. A milder six-week version in 38 women also found insulin worked less well.",
+      "src": [
+        "hubal2005",
+        "saner2021",
+        "zuraikat2024"
+      ]
     }
   }
 }

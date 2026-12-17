@@ -9,6 +9,7 @@ commit named.
 - **Vocabulary:** 105 more defined words (282 now), and definitions on nutrient pages. Underlines appear up to once per 16 words, up from 25. Reverse: the cap in `src/glossary/glossify.jsx`.
 - **Articles open with the point, the proof, why, and a plan.** The older text sits below, unchanged. Reverse: delete `arc` from an article and the old three-line summary returns.
 - **For women:** an article that uses a men-only study says so and gives a takeaway for women. See "Who was studied".
+- **Overstated claims corrected:** the full-paper re-read (14 Dec) flagged 121 claims as only partly supported. Where the article itself went too far, the sentence changed in every reading voice; elsewhere the source note was made exact. The 1.6 g per kg protein "ceiling" now says it is a loose estimate. The v2 preview also gets the three reversed claims that had been fixed on the other preview only. Reverse: revert the commit "correct claims the full-paper re-read found overstated".
 - **Housekeeping:** the code libraries (`node_modules`) moved from D: to `C:\Temp\relish\node_modules` because D: was almost full. Reverse: delete the link and run `npm ci`.
 
 ### 2026-12-15: design that teaches (og commits f7fe985 to 30bc318, deployed to the preview)

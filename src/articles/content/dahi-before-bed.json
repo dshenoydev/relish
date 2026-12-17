@@ -14,9 +14,24 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "After an evening session, 10 pm and peckish",
-  "personas": ["P-X3"],
+  "personas": [
+    "P-X3"
+  ],
   "intents": [
     "protein before bed",
     "casein at night",
@@ -33,7 +48,13 @@
     "what to eat after gym at night",
     "raat ko dahi kha sakte hai"
   ],
-  "tags": ["protein", "lifting", "sleep", "vegetarian", "evidence"],
+  "tags": [
+    "protein",
+    "lifting",
+    "sleep",
+    "vegetarian",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "stars",
   "art": "a-rasam",
@@ -234,7 +255,11 @@
     "items": [
       {
         "q": "What did the main bedtime-protein studies give people?",
-        "options": ["A bowl of dahi", "A casein drink", "Paneer tikka"],
+        "options": [
+          "A bowl of dahi",
+          "A casein drink",
+          "Paneer tikka"
+        ],
         "answer": 1,
         "why": "The overnight muscle studies used measured casein drinks in young men.",
         "src": "res2012"
@@ -252,7 +277,11 @@
       },
       {
         "q": "Does a bedtime protein snack ruin breakfast appetite?",
-        "options": ["Yes, always", "It didn't appear to in the studies", "Only for women"],
+        "options": [
+          "Yes, always",
+          "It didn't appear to in the studies",
+          "Only for women"
+        ],
         "answer": 1,
         "why": "The review found protein before sleep did not appear to reduce appetite at breakfast.",
         "src": "snijders2019"
@@ -269,11 +298,25 @@
       "Skip the casein tub unless your clinician suggests one",
       "Treat 'dahi builds muscle overnight' as untested, not proven"
     ],
-    "shop": ["Dahi", "Paneer", "Milk", "Eggs", "Chana", "Masoor dal", "Moong dal", "Peanuts"],
+    "shop": [
+      "Dahi",
+      "Paneer",
+      "Milk",
+      "Eggs",
+      "Chana",
+      "Masoor dal",
+      "Moong dal",
+      "Peanuts"
+    ],
     "prompt": "Be my practical older sister who reads the research. I lift in the evening and I'm usually hungry before bed.\nGround rules: whole foods only, no supplements or protein powders, no calorie counting, Indian vegetarian home kitchen friendly, and tell me when something needs a doctor.\nHelp me get enough protein across the day from dal, dahi, paneer, milk, eggs and chana, and suggest small bedtime options that won't upset my stomach.\nBe honest about what the studies on bedtime protein did and didn't test.\nIf I mention heartburn most nights or waking up to eat, tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you have heartburn most nights, trouble swallowing, or keep waking up to eat, see a doctor. If evening eating feels out of control, call ANAD's free helpline (1-888-375-7767, weekdays).",
-  "related": ["protein-spread-or-total", "unsolved-nutrition", "why-we-skip-powders", "find-the-protein"],
+  "related": [
+    "protein-spread-or-total",
+    "unsolved-nutrition",
+    "why-we-skip-powders",
+    "find-the-protein"
+  ],
   "refs": {
     "res2012": {
       "title": "Protein ingestion before sleep improves postexercise overnight recovery",
@@ -294,6 +337,36 @@
     "katz2022": {
       "title": "ACG clinical guideline for the diagnosis and management of gastroesophageal reflux disease",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34807007/"
+    }
+  },
+  "arc": {
+    "point": "Get protein at your meals first. A bowl of dahi before bed is a fine snack if you're hungry, not a muscle trick.",
+    "proof": {
+      "text": "16 young men lifted weights, then had a drink with or without casein, a milk protein, before sleep. With it, overnight muscle building ran about 22% higher, right at the edge of chance. It was a lab drink, not dahi.",
+      "src": [
+        "res2012"
+      ]
+    },
+    "why": {
+      "text": "Your gut breaks casein into amino acids, and blood carries them to your muscles all night. Muscle uses them to rebuild. If you lifted that evening it uses more: in 24 men, overnight building was about a third higher after lifting.",
+      "src": [
+        "res2012",
+        "trommelen2016"
+      ]
+    },
+    "plan": [
+      "Put a protein at breakfast, lunch and dinner every day this week.",
+      "Hungry at bedtime? Have a small bowl of dahi or a glass of milk.",
+      "Night heartburn? Finish eating two to three hours before bed."
+    ],
+    "women": {
+      "status": "men-only",
+      "text": "Both muscle studies were men, 40 in all. We didn't find overnight muscle building tested in women. In 10 active women, cottage cheese before bed changed neither morning hunger nor resting energy use. So have dahi if you're hungry, skip it if you're not, and look after your daytime protein.",
+      "src": [
+        "res2012",
+        "trommelen2016",
+        "leyh2018"
+      ]
     }
   }
 }

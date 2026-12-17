@@ -14,9 +14,25 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The moment it happens, and before it does",
-  "personas": ["P-Y8", "P-L6"],
+  "personas": [
+    "P-Y8",
+    "P-L6"
+  ],
   "intents": [
     "burned my hand cooking",
     "jal gaya",
@@ -37,7 +53,14 @@
     "kitchen ventilation",
     "tadka smoke cough"
   ],
-  "tags": ["kitchen-safety", "first-aid", "burns", "knives", "kids", "ventilation"],
+  "tags": [
+    "kitchen-safety",
+    "first-aid",
+    "burns",
+    "knives",
+    "kids",
+    "ventilation"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "r-rescue-pot",
@@ -190,7 +213,7 @@
           },
           "beats": [
             "Over 136,000 US children were treated in emergency rooms for burns in 2011.",
-                        "Mark a no-kid zone round the stove."
+            "Mark a no-kid zone round the stove."
           ],
           "mark": "a no-kid zone round the stove"
         },
@@ -289,7 +312,12 @@
     "prompt": "Be my calm, practical older sister. I cook at home in an Indian kitchen, sometimes with small kids around, and I want to know first aid for burns and cuts and how to make the kitchen safer.\nGround rules: whole foods, no supplements, no calorie counting, follow NHS-style first aid (cool running water for 20 minutes for burns, no ghee, butter or toothpaste), and tell me clearly when something needs 911, an ER or urgent care.\nCover knife habits (claw grip, damp towel under the board), a no-kid zone, hot chai and dal around children, and kitchen ventilation for a gas stove.\nAsk me three questions first about my kitchen and household, then give me a one-page first-aid and safety card."
   },
   "careLine": "Call 911 or go to an ER for a large, deep, facial, genital, chemical or electrical burn, or a cut that won't stop bleeding, spurts, is numb, deep, on the palm or face, or has glass in it; don't drive yourself. For a child's burn or if you're unsure, call your paediatrician or go to urgent care today.",
-  "related": ["pressure-cooker-rules", "stand-by-your-pan", "toddler-table", "first-time-cook"],
+  "related": [
+    "pressure-cooker-rules",
+    "stand-by-your-pan",
+    "toddler-table",
+    "first-time-cook"
+  ],
   "refs": {
     "nhsBurns": {
       "title": "Burns and scalds (NHS)",
@@ -310,6 +338,30 @@
     "epaNo2": {
       "title": "Nitrogen Dioxide's Impact on Indoor Air Quality (US EPA)",
       "url": "https://www.epa.gov/indoor-air-quality-iaq/nitrogen-dioxides-impact-indoor-air-quality"
+    },
+    "griffin2020": {
+      "title": "Cool Running Water First Aid Decreases Skin Grafting Requirements in Pediatric Burns: A Cohort Study of Two Thousand Four Hundred Ninety-five Children",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31474480/"
     }
+  },
+  "arc": {
+    "point": "Burn: 20 minutes under cool running water, straight away, no ghee. Cut: press, raise, then rinse.",
+    "proof": {
+      "text": "Among 2,495 children with burns, those who got 20 minutes of cool running water within three hours had about 40% lower odds of needing a skin graft. Nearly three in ten didn't get that.",
+      "src": [
+        "griffin2020"
+      ]
+    },
+    "why": {
+      "text": "After you pull away, heat trapped in the skin can keep cooking the layers below. Running water carries that heat off. Ghee just sits on top. In the study, children who got the full 20 minutes had fewer of the deepest burns.",
+      "src": [
+        "griffin2020"
+      ]
+    },
+    "plan": [
+      "Burn: start the tap, set a timer for 20 minutes, then lay cling film loosely.",
+      "Cut: press with a clean cloth, raise your hand, rinse once the bleeding stops.",
+      "Today, turn pot handles in and mark a no-kid zone round the stove."
+    ]
   }
 }

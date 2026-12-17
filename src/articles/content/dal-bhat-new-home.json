@@ -14,9 +14,28 @@
   },
   "kind": "start",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The first years after moving, when the day stopped including the walk",
-  "personas": ["P-I53", "P-I55", "P-I32", "P-I26", "P-H10"],
+  "personas": [
+    "P-I53",
+    "P-I55",
+    "P-I32",
+    "P-I26",
+    "P-H10"
+  ],
   "intents": [
     "nepali food healthy",
     "dal bhat every day",
@@ -36,7 +55,13 @@
     "i'm thin but have diabetes",
     "how much bhat is ok"
   ],
-  "tags": ["heritage", "nepali", "resettlement", "diabetes", "walking"],
+  "tags": [
+    "heritage",
+    "nepali",
+    "resettlement",
+    "diabetes",
+    "walking"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-new-country",
@@ -220,21 +245,33 @@
     "items": [
       {
         "q": "In the Harrisburg survey, what went with higher diabetes risk?",
-        "options": ["Eating dal", "More rice together with less activity", "Drinking tea"],
+        "options": [
+          "Eating dal",
+          "More rice together with less activity",
+          "Drinking tea"
+        ],
         "answer": 1,
         "why": "Neither alone was significant; the combination of more rice and less activity was (OR 5.94).",
         "src": "kadariya2023"
       },
       {
         "q": "Dal with bhat gives you…",
-        "options": ["Only starch", "All the essential amino acids together", "Nothing useful"],
+        "options": [
+          "Only starch",
+          "All the essential amino acids together",
+          "Nothing useful"
+        ],
         "answer": 1,
         "why": "India's dietary guidelines say cereals eaten with pulses together provide all the essential amino acids.",
         "src": "icmrDgi"
       },
       {
         "q": "From what BMI should Asian Americans consider a diabetes test?",
-        "options": ["23", "30", "Only if overweight"],
+        "options": [
+          "23",
+          "30",
+          "Only if overweight"
+        ],
         "answer": 0,
         "why": "A BMI of 23 or more; a cut-off of 25 would miss 36% of new cases.",
         "src": "hsu2015"
@@ -266,12 +303,24 @@
       "Gundruk"
     ],
     "calendar": [
-      { "title": "Family walk after dinner", "time": "19:30", "minutes": 20, "repeat": "daily", "count": 30, "note": "Put back the walking the old day had built in." }
+      {
+        "title": "Family walk after dinner",
+        "time": "19:30",
+        "minutes": 20,
+        "repeat": "daily",
+        "count": 30,
+        "note": "Put back the walking the old day had built in."
+      }
     ],
     "prompt": "Be my warm, practical older sister who reads the science. My family is Nepali (or Bhutanese-Nepali), and since we moved we eat dal bhat as always but walk much less.\nGround rules: keep dal bhat tarkari; whole foods only, no supplements, no calorie counting; Nepali and South Asian home kitchen friendly; tell me when something needs a doctor.\nHelp me tilt our plate toward more tarkari and dal, plan daily walking that fits a work week, and list the questions to ask a doctor about diabetes screening, with an interpreter.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Ask your doctor about a diabetes test even if you're slim, and for a Nepali interpreter at every visit. Very thirsty, passing urine often, or losing weight without trying: see a doctor soon.",
-  "related": ["screen-at-23", "rice-stays-bowl-changes", "ask-in-your-language", "first-months-resettled"],
+  "related": [
+    "screen-at-23",
+    "rice-stays-bowl-changes",
+    "ask-in-your-language",
+    "first-months-resettled"
+  ],
   "refs": {
     "icmrDgi": {
       "title": "Dietary Guidelines for Indians 2024",
@@ -292,6 +341,35 @@
     "hsu2015": {
       "title": "BMI Cut Points to Identify At-Risk Asian Americans for Type 2 Diabetes Screening (Diabetes Care 2015)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4392932/"
+    },
+    "vounzoulaki2020": {
+      "title": "Progression to type 2 diabetes in women with a known history of gestational diabetes: systematic review and meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32404325/"
+    }
+  },
+  "arc": {
+    "point": "Keep dal bhat. Add back the walk the hills used to give you, and ask for a diabetes test early, even if you're slim.",
+    "proof": {
+      "text": "In an online survey of 81 Nepali-speaking Bhutanese adults in Pennsylvania, diabetes was 2.29 times as common as in the US overall. Eating more rice while moving less went with higher odds. Small survey, so a warning light.",
+      "src": [
+        "kadariya2023"
+      ]
+    },
+    "why": {
+      "text": "Rice breaks down into sugar in your blood, and working muscles soak that sugar up. Same plate, fewer hills, and more of it stays in the blood for longer. A walk after dinner puts those muscles back to work.",
+      "src": []
+    },
+    "plan": [
+      "Tonight: half the thali tarkari or saag, thick dal, one steady scoop of bhat.",
+      "Walk 20 minutes after dinner with family, at least three evenings this week.",
+      "Call the clinic this week: ask for a diabetes test and a Nepali interpreter."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Did you have high sugar in pregnancy? Across 20 studies, women who'd had gestational diabetes were nearly ten times as likely to get type 2 diabetes later as women who hadn't. Tell your new doctor, even if it was years ago or in another country, and ask how often to test.",
+      "src": [
+        "vounzoulaki2020"
+      ]
     }
   }
 }

@@ -14,9 +14,27 @@
   },
   "kind": "start",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Right after a check-up that ended with 'eat better'",
-  "personas": ["P-V6", "P-V7", "P-V27", "P-V1"],
+  "personas": [
+    "P-V6",
+    "P-V7",
+    "P-V27",
+    "P-V1"
+  ],
   "intents": [
     "doctor told me to eat better",
     "doctor said eat healthier",
@@ -35,7 +53,13 @@
     "doctor ne kaha healthy khao",
     "el doctor me dijo que comiera mejor"
   ],
-  "tags": ["start", "doctor", "dietitian", "labs", "care-team"],
+  "tags": [
+    "start",
+    "doctor",
+    "dietitian",
+    "labs",
+    "care-team"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -225,20 +249,32 @@
     "items": [
       {
         "q": "The doctor says 'eat better'. What's the most useful first question back?",
-        "options": ["Which diet is best?", "Which number made you say that?", "Should I skip dinner?"],
+        "options": [
+          "Which diet is best?",
+          "Which number made you say that?",
+          "Should I skip dinner?"
+        ],
         "answer": 1,
         "why": "The number tells you which change matters most and which page to read first."
       },
       {
         "q": "In the studies behind the USPSTF advice, diet counselling looked like…",
-        "options": ["One quick chat", "About 12 contacts over a year", "A printed diet sheet"],
+        "options": [
+          "One quick chat",
+          "About 12 contacts over a year",
+          "A printed diet sheet"
+        ],
         "answer": 1,
         "why": "A median of 12 contacts, about 6 hours over 12 months.",
         "src": "uspstf"
       },
       {
         "q": "Medicare covers a dietitian's medical nutrition therapy at no cost for…",
-        "options": ["Anyone who asks", "Diabetes, kidney disease or a recent kidney transplant, with a referral", "Only people over 80"],
+        "options": [
+          "Anyone who asks",
+          "Diabetes, kidney disease or a recent kidney transplant, with a referral",
+          "Only people over 80"
+        ],
         "answer": 1,
         "why": "Those three groups qualify, and a doctor must refer you.",
         "src": "medicare"
@@ -269,7 +305,12 @@
     "prompt": "Be my calm older sister who explains medical results in plain words.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me plainly when something needs my doctor rather than a food change.\nMy doctor told me to 'eat better' after a check-up and didn't say much more.\nHelp me write three short questions to ask at my next visit: which result worried them, what it should move toward and when we recheck, and whether I can be referred to a registered dietitian or diet counselling.\nThen explain what each common result (blood sugar, cholesterol, blood pressure, liver, iron, thyroid) usually means for food, without giving me numbers to diagnose myself.\nAsk me three questions first, then give me one change to try this week."
   },
   "careLine": "Relish isn't your care team. If a result was flagged urgent, or you have new symptoms, call your doctor today, and never stop or change a medicine on your own because of something you read.",
-  "related": ["prediabetes-first-steps", "heart-in-a-desi-kitchen", "eat-better-start-here", "screen-at-23"],
+  "related": [
+    "prediabetes-first-steps",
+    "heart-in-a-desi-kitchen",
+    "eat-better-start-here",
+    "screen-at-23"
+  ],
   "refs": {
     "who": {
       "title": "Healthy diet (fact sheet)",
@@ -282,6 +323,39 @@
     "medicare": {
       "title": "Medical nutrition therapy services",
       "url": "https://www.medicare.gov/coverage/medical-nutrition-therapy-services"
+    },
+    "oconnor2020": {
+      "title": "Behavioral Counseling to Promote a Healthy Diet and Physical Activity for Cardiovascular Disease Prevention in Adults With Cardiovascular Risk Factors: Updated Evidence Report and Systematic Review for the US Preventive Services Task Force",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33231669/"
+    },
+    "okoth2020": {
+      "title": "Association between the reproductive health of young women and cardiovascular disease in later life: umbrella review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33028606/"
+    }
+  },
+  "arc": {
+    "point": "When the doctor says 'eat better', ask back: which number, what target by when, and who can teach me how?",
+    "proof": {
+      "text": "Researchers pooled 94 trials of diet and activity coaching for people with high blood pressure or cholesterol, typically 12 sessions over a year. In the nine that counted them, coached people had about a fifth fewer heart and artery events.",
+      "src": [
+        "oconnor2020"
+      ]
+    },
+    "why": {
+      "text": "'Eat better' gives you nothing to do on Tuesday. A named number points to a food: salt for blood pressure, starch and sweet drinks for sugar, type of fat for cholesterol. A recheck date shows whether the change worked.",
+      "src": []
+    },
+    "plan": [
+      "Today, type the three questions into your phone for the next visit.",
+      "This week, ask the clinic for a copy of your results.",
+      "Call your insurer and ask: do you cover medical nutrition therapy or diet counselling?"
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "Tell the doctor about your pregnancies, even decades later. In a big review, pre-eclampsia, a premature birth or a stillbirth was linked to about twice the risk of heart and artery disease. Diabetes in pregnancy was linked to more risk too. Ask: does that change which numbers we check?",
+      "src": [
+        "okoth2020"
+      ]
     }
   }
 }

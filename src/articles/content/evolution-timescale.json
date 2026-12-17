@@ -9,9 +9,26 @@
   ],
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time a reel says we're 'built for' a diet",
-  "personas": ["P-F2", "P-G16", "P-H12"],
+  "personas": [
+    "P-F2",
+    "P-G16",
+    "P-H12"
+  ],
   "intents": [
     "how long does evolution take",
     "are humans evolved to eat meat",
@@ -30,7 +47,12 @@
     "are humans designed to eat grains",
     "insaan kitne saal purana hai"
   ],
-  "tags": ["science", "evolution", "history", "genes"],
+  "tags": [
+    "science",
+    "evolution",
+    "history",
+    "genes"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-gaps",
@@ -251,21 +273,33 @@
     "items": [
       {
         "q": "About how old are the oldest known Homo sapiens fossils?",
-        "options": ["About 3,000 years", "About 315,000 years", "About 65 million years"],
+        "options": [
+          "About 3,000 years",
+          "About 315,000 years",
+          "About 65 million years"
+        ],
         "answer": 1,
         "why": "The Jebel Irhoud fossils in Morocco are dated to about 315,000 years ago, give or take 34,000.",
         "src": "hublin2017"
       },
       {
         "q": "Can a food gene change in just thousands of years?",
-        "options": ["No, evolution only works over millions", "Yes: adult milk digestion spread within about 7,000 years in some herders", "Only in Europe"],
+        "options": [
+          "No, evolution only works over millions",
+          "Yes: adult milk digestion spread within about 7,000 years in some herders",
+          "Only in Europe"
+        ],
         "answer": 1,
         "why": "Lactase persistence in East African herders fits a selective sweep over the past ~7,000 years.",
         "src": "tishkoff2007"
       },
       {
         "q": "What does ancient DNA say about amylase gene copies?",
-        "options": ["They appeared with farming", "Extra copies are far older; they rose in West Eurasians over the last 12,000 years", "Only rice eaters have them"],
+        "options": [
+          "They appeared with farming",
+          "Extra copies are far older; they rose in West Eurasians over the last 12,000 years",
+          "Only rice eaters have them"
+        ],
         "answer": 1,
         "why": "The first duplication predates the out-of-Africa expansion; duplicated versions rose over the past 12,000 years in West Eurasians.",
         "src": "bolognini2024"
@@ -285,7 +319,12 @@
     "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nExplain the human evolution timeline from early primates to Homo sapiens, then farming and industrial food, with one everyday analogy per idea.\nUse lactase persistence and amylase gene copies as examples of fast food-related evolution, and say what is known versus hypothesis.\nTell me how fossils, DNA clocks and ancient DNA are dated, and where the error bars are.\nThen help me spot 'built for' diet claims in my feed and turn them into questions.\nAsk me three questions first, then give me a short reading plan for this week."
   },
   "careLine": "New or severe stomach trouble after milk, wheat or beans, or symptoms with blood, fever or night pain, deserve a doctor's visit before you blame your genes.",
-  "related": ["the-amylase-mirage", "milk-and-the-gradient", "keep-your-dahi", "built-to-move"],
+  "related": [
+    "the-amylase-mirage",
+    "milk-and-the-gradient",
+    "keep-your-dahi",
+    "built-to-move"
+  ],
   "refs": {
     "steiper2012": {
       "title": "Evidence for a convergent slowdown in primate molecular rates and its implications for the timing of early primate evolution (Steiper and Seiffert, PNAS 2012)",
@@ -323,5 +362,25 @@
       "title": "Recurrent evolution and selection shape structural diversity at the amylase locus (Bolognini et al., Nature 2024)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485256/"
     }
+  },
+  "arc": {
+    "point": "When someone says we're 'built for' a diet, ask which timescale and which people. Then eat for the body you have now.",
+    "proof": {
+      "text": "Researchers read DNA from 533 ancient people. Over the last 12,000 years, gene versions with extra copies of a starch-digesting enzyme spread quickly in West Eurasia. So some food genes kept changing after farming began.",
+      "src": [
+        "bolognini2024"
+      ]
+    },
+    "why": {
+      "text": "If a gene helps you use local food, you may raise more children, and they carry it too. That's how adult milk digestion seems to have spread among some East African herders over about 7,000 years. Some peoples, not all.",
+      "src": [
+        "tishkoff2007"
+      ]
+    },
+    "plan": [
+      "This week, when a reel says 'ancestral', ask: was it tested in living people?",
+      "Eat dal with rice or roti and a pile of vegetables most days.",
+      "Walk ten minutes after your biggest meal today."
+    ]
   }
 }

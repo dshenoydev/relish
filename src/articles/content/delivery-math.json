@@ -14,9 +14,25 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The night you're about to reorder your usual",
-  "personas": ["P-Y1", "P-Y2"],
+  "personas": [
+    "P-Y1",
+    "P-Y2"
+  ],
   "intents": [
     "cheaper to cook at home",
     "cost of cooking vs eating out",
@@ -34,7 +50,13 @@
     "frozen meal vs delivery",
     "cook once eat twice"
   ],
-  "tags": ["delivery-apps", "takeout", "money", "cooking", "batch-cooking"],
+  "tags": [
+    "delivery-apps",
+    "takeout",
+    "money",
+    "cooking",
+    "batch-cooking"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-sunday-pot",
@@ -211,21 +233,33 @@
     "items": [
       {
         "q": "Which single change usually cuts the most off the same restaurant meal?",
-        "options": ["Ordering a smaller lassi", "Picking it up instead of delivery", "Using a promo code once"],
+        "options": [
+          "Ordering a smaller lassi",
+          "Picking it up instead of delivery",
+          "Using a promo code once"
+        ],
         "answer": 1,
         "why": "In the LendingTree analysis, delivery ran about 80% over pickup for the same meal.",
         "src": "lendingtree"
       },
       {
         "q": "Did frequent home cooks in Seattle spend more on groceries overall?",
-        "options": ["Yes, a lot more", "No: total food spend was lower, grocery spend didn't rise significantly", "Nobody measured it"],
+        "options": [
+          "Yes, a lot more",
+          "No: total food spend was lower, grocery spend didn't rise significantly",
+          "Nobody measured it"
+        ],
         "answer": 1,
         "why": "The high-cooking group spent $273 vs $330 a person a month in total.",
         "src": "tiwari2017"
       },
       {
         "q": "Leftover rice from your double batch. Best plan?",
-        "options": ["Leave it in the cooker till tomorrow", "Cool within an hour, fridge, eat within a day, reheat once", "Reheat a little each day for three days"],
+        "options": [
+          "Leave it in the cooker till tomorrow",
+          "Cool within an hour, fridge, eat within a day, reheat once",
+          "Reheat a little each day for three days"
+        ],
         "answer": 1,
         "why": "Rice spores survive cooking; quick cooling and one steaming-hot reheat keep it safe.",
         "src": "fssRice"
@@ -269,7 +303,12 @@
     "prompt": "Be my practical older sister who's good with money. I order the same takeout dish often and want to compare it with picking it up or cooking it.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, no shame about ordering, and tell me when something needs a doctor.\nHelp me cook my usual order at home in a simple version that makes two meals, with a shopping list and safe leftover rules (cool rice within an hour, reheat once).\nThen help me set up a fair cost comparison using my own receipts, not made-up prices.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If money for food is tight, the National Hunger Hotline (1-866-348-6479), Project Bread in Massachusetts (1-800-645-8333) or 211 can help. Vomiting that will not stop, or signs of dehydration, means calling your doctor.",
-  "related": ["deal-or-dinner", "sunday-pot", "the-app-at-10pm", "fridge-clock"],
+  "related": [
+    "deal-or-dinner",
+    "sunday-pot",
+    "the-app-at-10pm",
+    "fridge-clock"
+  ],
   "refs": {
     "choice2025": {
       "title": "DoorDash, Milkrun and Uber Eats grocery delivery costs compared (CHOICE)",
@@ -291,5 +330,23 @@
       "title": "Rice (Food Standards Scotland)",
       "url": "https://foodstandards.gov.scot/consumers/food-safety/at-home/rice"
     }
+  },
+  "arc": {
+    "point": "Price your usual order three ways: delivered, picked up and cooked. Then cook it once this month, make double, and compare your own receipts.",
+    "proof": {
+      "text": "In 437 Seattle-area adults, those who cooked dinner often spent $273 a month each on food. Those who rarely cooked spent $330. Groceries didn't cost the cooks significantly more. It's a link, and your city will differ.",
+      "src": [
+        "tiwari2017"
+      ]
+    },
+    "why": {
+      "text": "A delivery order pays for the food, the kitchen, the app and the driver. Pickup drops the driver. Cooking double spreads one shop and one hour at the stove over two dinners, so each plate carries less of both.",
+      "src": []
+    },
+    "plan": [
+      "Tonight, open your last receipt and find the food, fee and tip lines.",
+      "This week, freeze two tubs of dal or chole for app nights.",
+      "Cook your usual once, make double, cool it within an hour, finish it tomorrow."
+    ]
   }
 }

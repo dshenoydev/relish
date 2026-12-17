@@ -3,7 +3,7 @@
   "title": "It takes longer than a month",
   "dek": "Cooked for four weeks and it still feels like work? You didn't fail. You're in the middle. Here's the real habit clock.",
   "skim": [
-    "Habits took about 66 days on average in the study, often longer.",
+    "Habits took about two months for a typical person, often longer.",
     "One missed night doesn't undo it; keep the same night and place.",
     "Count dishes you can cook, never days in a row."
   ],
@@ -14,9 +14,24 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Week four, when it still feels like effort",
-  "personas": ["P-Y6"],
+  "personas": [
+    "P-Y6"
+  ],
   "intents": [
     "i've been cooking for a month and still hate it",
     "still hate cooking",
@@ -34,7 +49,13 @@
     "missed a week of cooking",
     "cooking motivation"
   ],
-  "tags": ["habits", "cooking", "routine", "motivation", "lapse"],
+  "tags": [
+    "habits",
+    "cooking",
+    "routine",
+    "motivation",
+    "lapse"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-new-year",
@@ -57,7 +78,7 @@
           "text": "In the best-known habit study, a daily action took about 66 days on average to feel automatic. The range ran from 18 days to a predicted 254.",
           "cue": "⏳ ~66 days",
           "fact": {
-            "claim": "Lally et al. 2010 via BPS Research Digest: 96 people chose a daily health behaviour, 82 finished the 84 days; automaticity plateaued after about 66 days on average, range 18 to a predicted 254 days. (The 66 is a median among those whose data fitted well.)",
+            "claim": "Lally et al. 2010 via BPS Research Digest: 96 people chose a daily health behaviour, 82 finished the 84 days; automaticity plateaued after about 66 days on average, range 18 to a predicted 254 days. (The 66 is a median among those whose data fitted well. A 2024 review of 20 studies, PMID 39685110, reports medians of 59-66 days, means of 106-154 and a range of 4-335.)",
             "src": "lallyBps"
           },
           "beats": [
@@ -209,21 +230,33 @@
     "items": [
       {
         "q": "Four weeks in, cooking still takes effort. What does that mean?",
-        "options": ["You're not a cooking person", "You're about in the middle", "You should start over"],
+        "options": [
+          "You're not a cooking person",
+          "You're about in the middle",
+          "You should start over"
+        ],
         "answer": 1,
         "why": "In the habit study the average was about 66 days, and about half weren't there by day 84.",
         "src": "lallyBps"
       },
       {
         "q": "You missed Tuesday's dinner. Best move?",
-        "options": ["Cook twice tomorrow to make up", "Same night next week, as usual", "Restart the count from zero"],
+        "options": [
+          "Cook twice tomorrow to make up",
+          "Same night next week, as usual",
+          "Restart the count from zero"
+        ],
         "answer": 1,
         "why": "A single miss had little effect on later gains; lots of misses are what lower the ceiling.",
         "src": "lallyBps"
       },
       {
         "q": "Where does '21 days to a habit' come from?",
-        "options": ["A big habit trial", "Anecdotes about plastic-surgery patients", "Brain scans"],
+        "options": [
+          "A big habit trial",
+          "Anecdotes about plastic-surgery patients",
+          "Brain scans"
+        ],
         "answer": 1,
         "why": "Habit researchers trace it to anecdote, not habit science, and suggest expecting around ten weeks.",
         "src": "gardner2012"
@@ -254,7 +287,12 @@
     "prompt": "Be my patient older sister. I've been cooking dinner for about a month and it still feels like work, so I'm tempted to quit.\nGround rules: whole foods, no supplements, no calorie counting, no streaks or day counts, Indian home kitchen friendly, and tell me when something needs a doctor.\nRemind me that habits often take about two months or longer, and that a missed night is fine.\nHelp me pick one stable weekly cue, a three-dinner rotation that's as easy as possible, and a plan for what to do after a missed night.\nAsk me three questions first, then give me a plan for the next two weeks."
   },
   "careLine": "If cooking feels impossible because everything feels flat, heavy or pointless most days for weeks, that's worth telling your doctor. In crisis, call or text 988 (US) or Tele-MANAS 14416 (India).",
-  "related": ["one-missed-day", "first-time-cook", "cook-like-you-play", "comfort-on-rotation"],
+  "related": [
+    "one-missed-day",
+    "first-time-cook",
+    "cook-like-you-play",
+    "comfort-on-rotation"
+  ],
   "refs": {
     "lallyBps": {
       "title": "How to form a habit (BPS Research Digest, on Lally et al. 2010)",
@@ -267,6 +305,30 @@
     "appleton2024": {
       "title": "The importance of enjoyment, sensory properties and perceived cooking abilities in legume and pulse consumption: a questionnaire study",
       "url": "https://doi.org/10.1017/s1368980024001058"
+    },
+    "singh2024": {
+      "title": "Time to Form a Habit: A Systematic Review and Meta-Analysis of Health Behaviour Habit Formation and Its Determinants",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39685110/"
     }
+  },
+  "arc": {
+    "point": "Give a new cooking habit at least two months, often longer, before you judge it. Same night, same place, same few dishes.",
+    "proof": {
+      "text": "In a review of 20 studies, four timed how long habits took. The middle person needed 59 to 66 days, averages ran 106 to 154, and individuals ranged from 4 to 335. Most studies had a high risk of bias.",
+      "src": [
+        "singh2024"
+      ]
+    },
+    "why": {
+      "text": "Do the same thing in the same place and your brain starts linking the place to the action. After enough repeats, the place does the reminding and you decide less. How often you repeat it, when, and whether you chose it all mattered.",
+      "src": [
+        "singh2024"
+      ]
+    },
+    "plan": [
+      "Pick one cue you meet every week, like Tuesday when your bag goes down.",
+      "Cook from the same three dinners on that night for the next two months.",
+      "Missed it? Cook on the same night next week, with nothing to make up."
+    ]
   }
 }

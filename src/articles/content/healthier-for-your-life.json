@@ -14,9 +14,30 @@
   },
   "kind": "start",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any day you want to be healthier and don't know where to start",
-  "personas": ["P-V1", "P-V4", "P-V33", "P-V34", "P-V37", "P-V36", "P-V35"],
+  "personas": [
+    "P-V1",
+    "P-V4",
+    "P-V33",
+    "P-V34",
+    "P-V37",
+    "P-V36",
+    "P-V35"
+  ],
   "intents": [
     "i want to eat healthier",
     "i want to be healthy",
@@ -39,7 +60,13 @@
     "gusto kong kumain ng masustansya",
     "time to get healthy"
   ],
-  "tags": ["start", "hub", "healthy-eating", "beginner", "guidelines"],
+  "tags": [
+    "start",
+    "hub",
+    "healthy-eating",
+    "beginner",
+    "guidelines"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -190,15 +217,15 @@
           "mark": "Proportions, not counting."
         },
         {
-          "text": "Then give it weeks, not days. In one habit study, a new daily routine took 66 days on average to feel automatic, and one missed day barely mattered.",
+          "text": "Then give it weeks, not days. In one habit study, a new daily routine typically took about 66 days to feel automatic, and one missed day barely mattered.",
           "cue": "📆 weeks, not days",
           "fact": {
-            "claim": "Lally et al. 2010, as reported by BPS Research Digest (96 recruited, 82 completed): automaticity took 18 to a predicted 254 days, 66 on average; a single missed day had little effect.",
+            "claim": "Lally et al. 2010, as reported by BPS Research Digest (96 recruited, 82 completed): automaticity took 18 to a predicted 254 days, 66 as the median; a single missed day had little effect.",
             "src": "lallyBps"
           },
           "beats": [
             "Then give it weeks, not days.",
-            "In one habit study, a new daily routine took 66 days on average to feel automatic,",
+            "In one habit study, a new daily routine typically took about 66 days to feel automatic,",
             "and one missed day barely mattered."
           ],
           "mark": "give it weeks, not days"
@@ -285,6 +312,34 @@
     "lallyBps": {
       "title": "How to form a habit (BPS Research Digest, on Lally et al. 2010)",
       "url": "https://bps.org.uk/research-digest/how-form-habit"
+    },
+    "clark2019": {
+      "title": "Confusion and nutritional backlash from news media exposure to contradictory information about carbohydrates and dietary fats",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31587681/"
+    },
+    "singh2024": {
+      "title": "Time to Form a Habit: A Systematic Review and Meta-Analysis of Health Behaviour Habit Formation and Its Determinants",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39685110/"
     }
+  },
+  "arc": {
+    "point": "Skip the big list of rules. Name the one thing in your way, and work on only that first.",
+    "proof": {
+      "text": "In an online experiment with 901 US adults, reading news stories that disagreed about carbs and fat left people more confused, and more fed up with nutrition advice, than reading no stories at all.",
+      "src": [
+        "clark2019"
+      ]
+    },
+    "why": {
+      "text": "Ten rules at once all fight for the same attention. One small action, repeated at the same point in your day, needs less thinking each time. Across 20 studies, habits people chose for themselves, and morning ones, were generally stronger.",
+      "src": [
+        "singh2024"
+      ]
+    },
+    "plan": [
+      "Today, finish this sentence: the thing in my way is time, money, family, health or energy.",
+      "Open the one article for that door, and leave the rest for later.",
+      "Tie one small change to something you do every morning, and give it two months."
+    ]
   }
 }

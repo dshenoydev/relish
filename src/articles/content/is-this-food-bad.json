@@ -14,9 +14,27 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Whenever one food is on trial at the dinner table",
-  "personas": ["P-V10", "P-V1", "P-F2", "P-H12"],
+  "personas": [
+    "P-V10",
+    "P-V1",
+    "P-F2",
+    "P-H12"
+  ],
   "intents": [
     "is rice bad for you",
     "are eggs bad for cholesterol",
@@ -36,7 +54,12 @@
     "kya anda healthy hai",
     "es malo el arroz"
   ],
-  "tags": ["science", "myths", "evidence", "single-foods"],
+  "tags": [
+    "science",
+    "myths",
+    "evidence",
+    "single-foods"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-gaps",
@@ -215,21 +238,33 @@
     "items": [
       {
         "q": "Across 201 meta-analyses, coffee was mostly…",
-        "options": ["Linked to harm", "Linked to benefit more often than harm", "Never studied"],
+        "options": [
+          "Linked to harm",
+          "Linked to benefit more often than harm",
+          "Never studied"
+        ],
         "answer": 1,
         "why": "Benefit showed up more often than harm; pregnancy is the exception.",
         "src": "poole"
       },
       {
         "q": "Processed meat is in IARC's Group 1, like tobacco. That means…",
-        "options": ["It's as dangerous as smoking", "The evidence it can cause cancer is strong; the group says nothing about how big the risk is", "It's banned"],
+        "options": [
+          "It's as dangerous as smoking",
+          "The evidence it can cause cancer is strong; the group says nothing about how big the risk is",
+          "It's banned"
+        ],
         "answer": 1,
         "why": "The groups describe how sure the evidence is, not the size of the risk.",
         "src": "iarc"
       },
       {
         "q": "Which of these counts as free sugar for WHO?",
-        "options": ["Fruit juice", "A whole orange", "Plain dal"],
+        "options": [
+          "Fruit juice",
+          "A whole orange",
+          "Plain dal"
+        ],
         "answer": 0,
         "why": "WHO counts sugars in fruit juice as free sugars; whole fruit counts toward your fruit and vegetables.",
         "src": "who"
@@ -247,11 +282,24 @@
       "Pregnant? Ask your doctor or midwife about coffee",
       "LDL high? Ask your doctor how eggs fit"
     ],
-    "shop": ["Brown rice", "Ragi or bajra flour", "Eggs", "Masoor dal", "Oranges", "Bananas", "Frozen mixed vegetables"],
+    "shop": [
+      "Brown rice",
+      "Ragi or bajra flour",
+      "Eggs",
+      "Masoor dal",
+      "Oranges",
+      "Bananas",
+      "Frozen mixed vegetables"
+    ],
     "prompt": "Be my calm older sister who reads nutrition research properly.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs my doctor.\nI'll name one food my family argues about.\nFor that food, answer three questions: compared with what, how much, and how often. Say what kind of studies the answer comes from (trials or observational), and who the answer changes for (pregnancy, a diagnosis, medicines).\nNever invent a study or a number; say 'I'm not sure' when the evidence is thin.\nAsk me three questions first, then give me one practical swap for this week."
   },
   "careLine": "Pregnant, managing high LDL, kidney disease or diabetes, or on medicines that interact with food? Ask your doctor or a registered dietitian how a food fits your plan, and never stop or change a medicine on your own.",
-  "related": ["chai-and-coffee-math", "heart-in-a-desi-kitchen", "scary-food-headline", "how-we-know"],
+  "related": [
+    "chai-and-coffee-math",
+    "heart-in-a-desi-kitchen",
+    "scary-food-headline",
+    "how-we-know"
+  ],
   "refs": {
     "who": {
       "title": "Healthy diet (fact sheet)",
@@ -272,6 +320,35 @@
     "iarc": {
       "title": "Q&A on the carcinogenicity of the consumption of red meat and processed meat",
       "url": "https://www.iarc.who.int/wp-content/uploads/2018/07/Monographs-QA_Vol114.pdf"
+    },
+    "muraki2013": {
+      "title": "Fruit consumption and risk of type 2 diabetes: results from three prospective longitudinal cohort studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23990623/"
+    }
+  },
+  "arc": {
+    "point": "Stop asking if a food is bad. Ask three things: instead of what, how much, and how often?",
+    "proof": {
+      "text": "Same fruit, two answers. Among 187,382 US health workers, three more servings of whole fruit a week was linked to a 2% lower risk of type 2 diabetes. The same extra amount of juice was linked to 8% higher.",
+      "src": [
+        "muraki2013"
+      ]
+    },
+    "why": {
+      "text": "Juicing takes out most of the fibre and all of the chewing, so the sugar goes down fast and is absorbed fast. Most foods are like that. What they do depends on their form, the amount, and what else is on the plate.",
+      "src": []
+    },
+    "plan": [
+      "Next time someone says a food is bad, ask: instead of what?",
+      "Eat one whole fruit a day, and keep juice for now and then.",
+      "Make one rice meal this week brown rice or millet, with dal."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "For women, some answers flip. Across many pooled studies, coffee looked more helpful than harmful for most people. But drinking a lot in pregnancy was linked to low birth weight and pregnancy loss, and coffee was linked to broken bones in women, not men. Pregnant, or bones a worry? Ask your doctor.",
+      "src": [
+        "poole"
+      ]
     }
   }
 }

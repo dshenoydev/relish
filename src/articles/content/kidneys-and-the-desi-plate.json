@@ -14,9 +14,25 @@
   },
   "kind": "goal",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time of year",
-  "personas": ["P-B26", "P-B27"],
+  "personas": [
+    "P-B26",
+    "P-B27"
+  ],
   "intents": [
     "kidney disease diet",
     "kidney disease indian food",
@@ -36,7 +52,14 @@
     "low salt indian cooking for kidneys",
     "salt substitute kidney disease"
   ],
-  "tags": ["kidney", "ckd", "dialysis", "salt", "south-asian", "refer-out"],
+  "tags": [
+    "kidney",
+    "ckd",
+    "dialysis",
+    "salt",
+    "south-asian",
+    "refer-out"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -274,7 +297,16 @@
       "Ask before using any salt substitute or kidney cleanse product",
       "Once your team gives you limits, write them on the fridge in your own words"
     ],
-    "shop": ["Jeera", "Hing", "Fresh ginger", "Garlic", "Curry leaves", "Fresh coriander", "Lemons", "Black pepper"],
+    "shop": [
+      "Jeera",
+      "Hing",
+      "Fresh ginger",
+      "Garlic",
+      "Curry leaves",
+      "Fresh coriander",
+      "Lemons",
+      "Black pepper"
+    ],
     "calendar": [
       {
         "title": "Write questions for the kidney dietitian",
@@ -288,7 +320,11 @@
     "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and never give me potassium, phosphorus, protein or fluid amounts, because my kidney team sets those. Tell me when something should go to my doctor or kidney team. My situation: someone in our house has chronic kidney disease and was told to watch salt. We cook dal, sabzi and roti most days and keep pickles, papad and namkeen around. Help me cut hidden salt, build flavour with spices, and write a list of questions for our kidney dietitian. Ask me three questions first, then give me a plan for this week."
   },
   "careLine": "Your kidney team sets your numbers; this page is general. Ask your doctor for a kidney (renal) dietitian, and never change a medicine or your dialysis plan on your own. Sudden swelling, breathlessness or feeling very unwell: call your kidney team today; chest pain or severe trouble breathing: call 911.",
-  "related": ["heart-in-a-desi-kitchen", "diabetes-family-kitchen", "prediabetes-first-steps"],
+  "related": [
+    "heart-in-a-desi-kitchen",
+    "diabetes-family-kitchen",
+    "prediabetes-first-steps"
+  ],
   "refs": {
     "niddk": {
       "title": "Healthy Eating for Adults with Chronic Kidney Disease (NIDDK, last reviewed January 2025)",
@@ -301,6 +337,46 @@
     "kcukEnjoy": {
       "title": "Enjoy South Asian food when you're living with CKD (Kidney Care UK)",
       "url": "https://kidneycareuk.org/get-support/healthy-diet-support/enjoy-south-asian-food-with-ckd/"
+    },
+    "mcmahon2013": {
+      "title": "A randomized trial of dietary sodium restriction in CKD",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24204003/"
+    },
+    "barris2023": {
+      "title": "Salt Sensitivity of Blood Pressure in Women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35997024/"
+    },
+    "alkhalaf2022": {
+      "title": "Chronic kidney disease and adverse pregnancy outcomes: a systematic review and meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34736915/"
+    }
+  },
+  "arc": {
+    "point": "Start with salt: less achaar, papad and farsan. Leave potassium, phosphorus, protein and fluid to your kidney team. Don't cut those alone.",
+    "proof": {
+      "text": "In a trial, 20 adults with kidney disease and high blood pressure tried low salt and high salt. On low salt, blood pressure fell by 10 over 4 points, and less protein leaked into their urine.",
+      "src": [
+        "mcmahon2013"
+      ]
+    },
+    "why": {
+      "text": "Salt makes your body hold water. More water in the blood pushes harder on the kidneys' tiny filters, and tired kidneys can't clear the extra salt well. Less salt, less water, less push.",
+      "src": [
+        "mcmahon2013"
+      ]
+    },
+    "plan": [
+      "Tonight, make dal with jeera, hing and ginger, and taste it before any salt goes in.",
+      "This week, keep one salty extra on the table, not three.",
+      "Write down one normal day of meals and take it to your next kidney visit."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "A review says women's blood pressure tends to react to salt more than men's, and more still after menopause. Thinking about a baby? Kidney disease before pregnancy is linked to more pre-eclampsia and early birth, so talk to your kidney team before you start trying.",
+      "src": [
+        "barris2023",
+        "alkhalaf2022"
+      ]
     }
   }
 }

@@ -9,9 +9,26 @@
   ],
   "kind": "start",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time immigration fear meets the food budget",
-  "personas": ["P-R14", "P-R16", "P-R15"],
+  "personas": [
+    "P-R14",
+    "P-R16",
+    "P-R15"
+  ],
   "intents": [
     "will snap hurt my green card",
     "is it safe to get food stamps if im not a citizen",
@@ -31,7 +48,14 @@
     "free immigration lawyer near me",
     "accredited representative immigration"
   ],
-  "tags": ["food-help", "immigration", "snap", "wic", "money", "food-insecurity"],
+  "tags": [
+    "food-help",
+    "immigration",
+    "snap",
+    "wic",
+    "money",
+    "food-insecurity"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-new-country",
@@ -43,34 +67,62 @@
         {
           "text": "It's midnight and you're reading about green cards instead of sleeping. The WIC appointment is Tuesday, and you're scared to go.",
           "cue": "🌙 midnight worry",
-          "beats": ["It's midnight and you're reading about green cards instead of sleeping.", "The WIC appointment is Tuesday, and you're scared to go."],
+          "beats": [
+            "It's midnight and you're reading about green cards instead of sleeping.",
+            "The WIC appointment is Tuesday, and you're scared to go."
+          ],
           "mark": "you're scared to go"
         },
         {
           "text": "We can't tell you what's safe for your family, and nobody online can. A lawyer or DOJ-accredited representative who sees your papers can explain your options.",
           "cue": "⚖️ not legal advice",
-          "fact": { "claim": "USCIS: attorneys and DOJ EOIR-accredited representatives working for recognized organizations may represent you, advise you and explain the immigration options you may have.", "src": "uscis-legal" },
-          "beats": ["We can't tell you what's safe for your family, and nobody online can.", "A lawyer or DOJ-accredited representative who sees your papers can explain your options."]
+          "fact": {
+            "claim": "USCIS: attorneys and DOJ EOIR-accredited representatives working for recognized organizations may represent you, advise you and explain the immigration options you may have.",
+            "src": "uscis-legal"
+          },
+          "beats": [
+            "We can't tell you what's safe for your family, and nobody online can.",
+            "A lawyer or DOJ-accredited representative who sees your papers can explain your options."
+          ]
         },
         {
           "text": "The rule: from 18 September 2026, officers may weigh means-tested benefits, including SNAP and WIC, applied for or received from that date. Last checked: 2026-11-15.",
           "cue": "📜 the 2026 rule",
-          "fact": { "claim": "DHS final rule (Federal Register, 20 July 2026), effective 18 September 2026, rescinds the 2022 rule and declines to exclude any means-tested public benefit, including SNAP, WIC and school lunch; the USCIS Policy Manual says officers consider applications for, approvals of and receipt of any means-tested public benefits on or after 18 September 2026.", "src": "uscis-pm7" },
-          "beats": ["The rule: from 18 September 2026,", "officers may weigh means-tested benefits, including SNAP and WIC, applied for or received from that date.", "Last checked: 2026-11-15."],
+          "fact": {
+            "claim": "DHS final rule (Federal Register, 20 July 2026), effective 18 September 2026, rescinds the 2022 rule and declines to exclude any means-tested public benefit, including SNAP, WIC and school lunch; the USCIS Policy Manual says officers consider applications for, approvals of and receipt of any means-tested public benefits on or after 18 September 2026.",
+            "src": "uscis-pm7"
+          },
+          "beats": [
+            "The rule: from 18 September 2026,",
+            "officers may weigh means-tested benefits, including SNAP and WIC, applied for or received from that date.",
+            "Last checked: 2026-11-15."
+          ],
           "mark": "officers may weigh means-tested benefits"
         },
         {
           "text": "Benefits received before 18 September 2026 are judged by the old 2022 rule, which counted only cash assistance for income and long-term institutional care.",
           "cue": "🗓️ before the date",
-          "fact": { "claim": "Federal Register 20 July 2026: receipt of means-tested public benefits before 18 September 2026 will be considered consistently with the 2022 Final Rule; USCIS: for benefits received before that date, officers only consider public cash assistance for income maintenance and long-term institutionalization at government expense.", "src": "fr2026" },
-          "beats": ["Benefits received before 18 September 2026 are judged by the old 2022 rule,", "which counted only cash assistance for income and long-term institutional care."],
+          "fact": {
+            "claim": "Federal Register 20 July 2026: receipt of means-tested public benefits before 18 September 2026 will be considered consistently with the 2022 Final Rule; USCIS: for benefits received before that date, officers only consider public cash assistance for income maintenance and long-term institutionalization at government expense.",
+            "src": "fr2026"
+          },
+          "beats": [
+            "Benefits received before 18 September 2026 are judged by the old 2022 rule,",
+            "which counted only cash assistance for income and long-term institutional care."
+          ],
           "mark": "judged by the old 2022 rule"
         },
         {
           "text": "One more line from DHS: benefits open to everyone regardless of income aren't counted, because they aren't means-tested.",
           "cue": "🔎 not means-tested",
-          "fact": { "claim": "Federal Register 20 July 2026: public benefits whose eligibility is not based on income or assets and are available to every individual regardless of income would not be considered because they are not means-tested.", "src": "fr2026" },
-          "beats": ["One more line from DHS:", "benefits open to everyone regardless of income aren't counted, because they aren't means-tested."],
+          "fact": {
+            "claim": "Federal Register 20 July 2026: public benefits whose eligibility is not based on income or assets and are available to every individual regardless of income would not be considered because they are not means-tested.",
+            "src": "fr2026"
+          },
+          "beats": [
+            "One more line from DHS:",
+            "benefits open to everyone regardless of income aren't counted, because they aren't means-tested."
+          ],
           "mark": "open to everyone regardless of income"
         }
       ]
@@ -81,29 +133,54 @@
         {
           "text": "Some groups are exempt by law, and the rule didn't change that: refugees and asylees, TPS applicants, special immigrant juveniles, and some survivors of trafficking, crime or abuse.",
           "cue": "🛡️ exempt by law",
-          "fact": { "claim": "Federal Register 2026: the rule changes which benefits are considered, not which people are exempt. USCIS guidance (18 Aug 2026) lists categories not subject to public charge, including asylees and refugees, applicants for Temporary Protected Status, special immigrant juveniles, T and U nonimmigrants (trafficking and crime victims) and VAWA self-petitioners.", "src": "uscis-alert" },
-          "beats": ["Some groups are exempt by law, and the rule didn't change that:", "refugees and asylees, TPS applicants, special immigrant juveniles, and some survivors of trafficking, crime or abuse."],
+          "fact": {
+            "claim": "Federal Register 2026: the rule changes which benefits are considered, not which people are exempt. USCIS guidance (18 Aug 2026) lists categories not subject to public charge, including asylees and refugees, applicants for Temporary Protected Status, special immigrant juveniles, T and U nonimmigrants (trafficking and crime victims) and VAWA self-petitioners.",
+            "src": "uscis-alert"
+          },
+          "beats": [
+            "Some groups are exempt by law, and the rule didn't change that:",
+            "refugees and asylees, TPS applicants, special immigrant juveniles, and some survivors of trafficking, crime or abuse."
+          ],
           "mark": "exempt by law"
         },
         {
           "text": "Your family's benefits: DHS will generally not consider them, unless that person is also applying, or they got the benefit because your own income was too low.",
           "cue": "👨‍👩‍👧 the family",
-          "fact": { "claim": "Federal Register 2026: DHS will generally not consider benefits received by the applicant's family members unless that family member is also applying and subject to public charge; if family members the applicant must support received means-tested benefits because the applicant's income fell below the threshold, DHS would consider that as part of the applicant's financial status.", "src": "fr2026" },
-          "beats": ["Your family's benefits: DHS will generally not consider them,", "unless that person is also applying, or they got the benefit because your own income was too low."],
+          "fact": {
+            "claim": "Federal Register 2026: DHS will generally not consider benefits received by the applicant's family members unless that family member is also applying and subject to public charge; if family members the applicant must support received means-tested benefits because the applicant's income fell below the threshold, DHS would consider that as part of the applicant's financial status.",
+            "src": "fr2026"
+          },
+          "beats": [
+            "Your family's benefits: DHS will generally not consider them,",
+            "unless that person is also applying, or they got the benefit because your own income was too low."
+          ],
           "mark": "will generally not consider them"
         },
         {
           "text": "No benefit decides a case alone. USCIS says receiving benefits is one piece of the whole picture, never enough by itself for a public charge finding.",
           "cue": "🧩 one piece",
-          "fact": { "claim": "USCIS Policy Manual (Vol. 8, Part G, Ch. 7): current or past receipt of means-tested public benefits alone is not a sufficient basis to find someone likely to become a public charge; it is one piece of information in the totality of the circumstances.", "src": "uscis-pm7" },
-          "beats": ["No benefit decides a case alone.", "USCIS says receiving benefits is one piece of the whole picture, never enough by itself for a public charge finding."],
+          "fact": {
+            "claim": "USCIS Policy Manual (Vol. 8, Part G, Ch. 7): current or past receipt of means-tested public benefits alone is not a sufficient basis to find someone likely to become a public charge; it is one piece of information in the totality of the circumstances.",
+            "src": "uscis-pm7"
+          },
+          "beats": [
+            "No benefit decides a case alone.",
+            "USCIS says receiving benefits is one piece of the whole picture, never enough by itself for a public charge finding."
+          ],
           "mark": "one piece of the whole picture"
         },
         {
           "text": "Fear costs food too: after the 2019 rule change, an estimated 1.3 million essential workers and household members likely went without SNAP. Decide with advice, not fear.",
           "cue": "🫂 not alone",
-          "fact": { "claim": "Health Affairs 2021 (modelling from Census data): the 2019 public charge rule change likely caused 1.3 million essential workers and household members to forgo SNAP on the eve of the pandemic.", "src": "healthaff2021" },
-          "beats": ["Fear costs food too:", "after the 2019 rule change, an estimated 1.3 million essential workers and household members likely went without SNAP.", "Decide with advice, not fear."],
+          "fact": {
+            "claim": "Health Affairs 2021 (modelling from Census data): the 2019 public charge rule change likely caused 1.3 million essential workers and household members to forgo SNAP on the eve of the pandemic.",
+            "src": "healthaff2021"
+          },
+          "beats": [
+            "Fear costs food too:",
+            "after the 2019 rule change, an estimated 1.3 million essential workers and household members likely went without SNAP.",
+            "Decide with advice, not fear."
+          ],
           "mark": "Decide with advice, not fear."
         }
       ]
@@ -114,28 +191,51 @@
         {
           "text": "Find free or low-cost help: the Justice Department lists accredited representatives and the recognized nonprofits they work for, state by state.",
           "cue": "🗺️ the DOJ list",
-          "fact": { "claim": "DOJ EOIR publishes Recognition & Accreditation roster reports: recognized organizations, accredited representatives, and both listed by state. Accredited representatives must work for a recognized organization (USCIS).", "src": "eoir-roster" },
-          "beats": ["Find free or low-cost help:", "the Justice Department lists accredited representatives and the recognized nonprofits they work for, state by state."],
+          "fact": {
+            "claim": "DOJ EOIR publishes Recognition & Accreditation roster reports: recognized organizations, accredited representatives, and both listed by state. Accredited representatives must work for a recognized organization (USCIS).",
+            "src": "eoir-roster"
+          },
+          "beats": [
+            "Find free or low-cost help:",
+            "the Justice Department lists accredited representatives and the recognized nonprofits they work for, state by state."
+          ],
           "mark": "lists accredited representatives"
         },
         {
           "text": "Skip the notario. In the US a notary public is not a lawyer and can't represent you. Ask to see a licence or accreditation.",
           "cue": "🚫 notario",
-          "fact": { "claim": "USCIS: in the United States, notary publics are not attorneys and cannot represent you in immigration matters; before hiring an attorney, ask to see their current licensing document.", "src": "uscis-legal" },
-          "beats": ["Skip the notario.", "In the US a notary public is not a lawyer and can't represent you.", "Ask to see a licence or accreditation."],
+          "fact": {
+            "claim": "USCIS: in the United States, notary publics are not attorneys and cannot represent you in immigration matters; before hiring an attorney, ask to see their current licensing document.",
+            "src": "uscis-legal"
+          },
+          "beats": [
+            "Skip the notario.",
+            "In the US a notary public is not a lawyer and can't represent you.",
+            "Ask to see a licence or accreditation."
+          ],
           "mark": "Skip the notario."
         },
         {
           "text": "Questions to bring: Am I in an exempt group? Does public charge apply to my case at all? What about my kids' WIC, or the food bank?",
           "cue": "📝 three questions",
-          "beats": ["Questions to bring:", "Am I in an exempt group? Does public charge apply to my case at all?", "What about my kids' WIC, or the food bank?"],
+          "beats": [
+            "Questions to bring:",
+            "Am I in an exempt group? Does public charge apply to my case at all?",
+            "What about my kids' WIC, or the food bank?"
+          ],
           "mark": "Am I in an exempt group?"
         },
         {
           "text": "Food this week: the National Hunger Hotline, 1-866-348-6479, weekdays 8 am to 8 pm ET. In Massachusetts, Project Bread: 1-800-645-8333. Or dial 211.",
           "cue": "📞 food lines",
-          "fact": { "claim": "USDA: the National Hunger Hotline, 1-866-3-HUNGRY (1-866-348-6479), operates Monday–Friday 8 a.m.–8 p.m. ET and finds meal sites, food banks and other services near you.", "src": "fns-hotline" },
-          "beats": ["Food this week: the National Hunger Hotline, 1-866-348-6479, weekdays 8 am to 8 pm ET.", "In Massachusetts, Project Bread: 1-800-645-8333. Or dial 211."]
+          "fact": {
+            "claim": "USDA: the National Hunger Hotline, 1-866-3-HUNGRY (1-866-348-6479), operates Monday–Friday 8 a.m.–8 p.m. ET and finds meal sites, food banks and other services near you.",
+            "src": "fns-hotline"
+          },
+          "beats": [
+            "Food this week: the National Hunger Hotline, 1-866-348-6479, weekdays 8 am to 8 pm ET.",
+            "In Massachusetts, Project Bread: 1-800-645-8333. Or dial 211."
+          ]
         }
       ]
     }
@@ -146,21 +246,33 @@
     "items": [
       {
         "q": "Under the 2026 rule, which benefits can officers weigh?",
-        "options": ["Every benefit you ever got", "Means-tested benefits from 18 September 2026 on", "Only school lunch"],
+        "options": [
+          "Every benefit you ever got",
+          "Means-tested benefits from 18 September 2026 on",
+          "Only school lunch"
+        ],
         "answer": 1,
         "why": "The rule took effect 18 September 2026; earlier benefits are judged by the 2022 rule.",
         "src": "fr2026"
       },
       {
         "q": "Who can give you legal advice about your case?",
-        "options": ["A notario público", "A lawyer or DOJ-accredited representative", "A friend who went through it"],
+        "options": [
+          "A notario público",
+          "A lawyer or DOJ-accredited representative",
+          "A friend who went through it"
+        ],
         "answer": 1,
         "why": "USCIS: notary publics in the US are not attorneys and cannot represent you.",
         "src": "uscis-legal"
       },
       {
         "q": "Are refugees and asylees subject to the public charge test when they adjust status?",
-        "options": ["Yes, like everyone", "No, Congress exempted them", "Only if they used SNAP"],
+        "options": [
+          "Yes, like everyone",
+          "No, Congress exempted them",
+          "Only if they used SNAP"
+        ],
         "answer": 1,
         "why": "DHS says Congress specifically exempted refugees and asylees, and the 2026 rule didn't change who is exempt.",
         "src": "fr2026"
@@ -181,14 +293,69 @@
     "prompt": "You are my food coach for a tight week. I will not share immigration details, and you must not give legal or immigration advice.\nGround rules: whole foods only, no supplements, no calorie counting, cheap staples first (dal, rice, beans, eggs, oats, frozen vegetables), food from our own culture where possible, and tell me when something needs a doctor.\nIf I ask whether a benefit affects immigration, tell me to ask a lawyer or a DOJ-accredited representative and stop there.\nIf I say we have no food right now, give me the National Hunger Hotline and 211 first.\nPlan a week of dinners and simple breakfasts for a family from one or two shared pots.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Immigration questions belong with a lawyer or a DOJ-accredited representative (the DOJ roster lists them by state), never a notario. This page is not legal advice. Need food now? National Hunger Hotline 1-866-348-6479, Project Bread 1-800-645-8333 in Massachusetts, or dial 211.",
-  "related": ["first-months-resettled", "new-country-plate", "first-pantry-box", "wic-to-dinner"],
+  "related": [
+    "first-months-resettled",
+    "new-country-plate",
+    "first-pantry-box",
+    "wic-to-dinner"
+  ],
   "refs": {
-    "fr2026": { "title": "Public Charge Ground of Inadmissibility (final rule), Federal Register 91(137), 20 July 2026", "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-20/html/2026-14539.htm" },
-    "uscis-pm7": { "title": "USCIS Policy Manual, Volume 8, Part G, Chapter 7: Consideration of Means-Tested Public Benefits", "url": "https://www.uscis.gov/policy-manual/volume-8-part-g-chapter-7" },
-    "uscis-alert": { "title": "USCIS Issues Guidance on Making Public Charge Inadmissibility Determination (18 Aug 2026)", "url": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-on-making-public-charge-inadmissibility-determination" },
-    "uscis-legal": { "title": "Legal Services | USCIS", "url": "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/find-legal-services" },
-    "eoir-roster": { "title": "Recognition & Accreditation (R&A) Roster Reports | EOIR", "url": "https://www.justice.gov/eoir/recognition-accreditation-roster-reports" },
-    "healthaff2021": { "title": "Immigrant Essential Workers Likely Avoided Medicaid And SNAP Because Of A Change To The Public Charge Rule", "url": "https://doi.org/10.1377/hlthaff.2021.00059" },
-    "fns-hotline": { "title": "National Hunger Hotline (USDA)", "url": "https://www.fns.usda.gov/national-hunger-hotline" }
+    "fr2026": {
+      "title": "Public Charge Ground of Inadmissibility (final rule), Federal Register 91(137), 20 July 2026",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-20/html/2026-14539.htm"
+    },
+    "uscis-pm7": {
+      "title": "USCIS Policy Manual, Volume 8, Part G, Chapter 7: Consideration of Means-Tested Public Benefits",
+      "url": "https://www.uscis.gov/policy-manual/volume-8-part-g-chapter-7"
+    },
+    "uscis-alert": {
+      "title": "USCIS Issues Guidance on Making Public Charge Inadmissibility Determination (18 Aug 2026)",
+      "url": "https://www.uscis.gov/newsroom/alerts/uscis-issues-guidance-on-making-public-charge-inadmissibility-determination"
+    },
+    "uscis-legal": {
+      "title": "Legal Services | USCIS",
+      "url": "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/find-legal-services"
+    },
+    "eoir-roster": {
+      "title": "Recognition & Accreditation (R&A) Roster Reports | EOIR",
+      "url": "https://www.justice.gov/eoir/recognition-accreditation-roster-reports"
+    },
+    "healthaff2021": {
+      "title": "Immigrant Essential Workers Likely Avoided Medicaid And SNAP Because Of A Change To The Public Charge Rule",
+      "url": "https://doi.org/10.1377/hlthaff.2021.00059"
+    },
+    "fns-hotline": {
+      "title": "National Hunger Hotline (USDA)",
+      "url": "https://www.fns.usda.gov/national-hunger-hotline"
+    },
+    "choi2023": {
+      "title": "Consequences of the 2019 Public Charge Rule Announcement and Publication on Prenatal WIC Participation Among Immigrant Families: Evidence of Spillover Effects",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37530903/"
+    }
+  },
+  "arc": {
+    "point": "Before you stop or start any food benefit, talk to an immigration lawyer or accredited representative who can see your papers.",
+    "proof": {
+      "text": "After the 2019 rule change, researchers estimated from Census data that 1.3 million essential workers and people in their households likely went without SNAP. That rule was later revoked.",
+      "src": [
+        "healthaff2021"
+      ]
+    },
+    "why": {
+      "text": "When a rule is confusing, staying away from help can feel safest. But who is exempt, and which benefits count, depends on your own case. Nobody can tell you that from a headline or a forward, only from your papers.",
+      "src": []
+    },
+    "plan": [
+      "This week, find a recognised nonprofit near you on the Justice Department's list.",
+      "Write down your questions, and gather your papers and benefit letters.",
+      "Need food now? Call the National Hunger Hotline on a weekday: 1-866-348-6479."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "US birth records from 2015 to 2019 show pregnant immigrants' odds of using WIC were 19% lower, compared with US-born women, after the 2019 rule was published. The researchers think fear may be why. Pregnant? Get advice on your own case before you skip a WIC appointment.",
+      "src": [
+        "choi2023"
+      ]
+    }
   }
 }

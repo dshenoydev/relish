@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time you want to know what a drink really does",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "how does the liver break down alcohol",
     "alcohol metabolism step by step",
@@ -35,7 +51,14 @@
     "alcohol and sleep second half of night",
     "how does a breathalyzer work"
   ],
-  "tags": ["science", "journey", "alcohol", "liver", "sleep", "genetics"],
+  "tags": [
+    "science",
+    "journey",
+    "alcohol",
+    "liver",
+    "sleep",
+    "genetics"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-treats",
@@ -256,21 +279,33 @@
     "items": [
       {
         "q": "What does ADH turn ethanol into?",
-        "options": ["Acetate", "Acetaldehyde", "Glucose"],
+        "options": [
+          "Acetate",
+          "Acetaldehyde",
+          "Glucose"
+        ],
         "answer": 1,
         "why": "ADH makes acetaldehyde; ALDH2 then turns it into acetate.",
         "src": "cederbaum2012"
       },
       {
         "q": "Roughly how long does the liver need for one 14 g US drink?",
-        "options": ["15 minutes", "About two hours", "Exactly one hour, always"],
+        "options": [
+          "15 minutes",
+          "About two hours",
+          "Exactly one hour, always"
+        ],
         "answer": 1,
         "why": "The liver averages about 7 g an hour, so about two hours per 14 g drink.",
         "src": "cederbaum2012"
       },
       {
         "q": "A drink before bed…",
-        "options": ["Improves the whole night", "Speeds sleep onset, then fragments the second half", "Has no effect"],
+        "options": [
+          "Improves the whole night",
+          "Speeds sleep onset, then fragments the second half",
+          "Has no effect"
+        ],
         "answer": 1,
         "why": "Sleep studies show faster onset, a consolidated first half and a disrupted second half.",
         "src": "ebrahim2013"
@@ -291,7 +326,12 @@
     "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, never encourage me to start or keep drinking, and tell me when something needs a doctor.\nExplain how the body handles alcohol step by step (ADH, acetaldehyde, ALDH2, CYP2E1, the liver's redox shift, sleep), with one everyday analogy per idea and whether each fact comes from people or lab studies.\nIf I want to cut back, help me plan non-alcoholic drinks and evenings I'd enjoy, and treat a slip as a lapse, not a failure.\nIf I mention daily heavy drinking, shakes, medicines or pregnancy, tell me to talk to a doctor before changing anything, and give me the SAMHSA helpline.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you drink heavily every day, talk to a doctor before you stop: withdrawal can become life-threatening. Seizures, severe confusion, hallucinations or an irregular heartbeat mean call 911. For free, confidential, 24/7 referrals, call SAMHSA at 1-800-662-4357.",
-  "related": ["the-flush-is-a-signal", "dry-month-plate", "fatty-liver", "after-a-bad-night"],
+  "related": [
+    "the-flush-is-a-signal",
+    "dry-month-plate",
+    "fatty-liver",
+    "after-a-bad-night"
+  ],
   "refs": {
     "cdcModerate": {
       "title": "About Moderate Alcohol Use (CDC)",
@@ -320,6 +360,43 @@
     "samhsa": {
       "title": "SAMHSA's National Helpline",
       "url": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+    },
+    "frezza1990": {
+      "title": "High blood alcohol levels in women. The role of decreased gastric alcohol dehydrogenase activity and first-pass metabolism",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2248624/"
+    },
+    "choi2018": {
+      "title": "Light Alcohol Drinking and Risk of Cancer: A Meta-Analysis of Cohort Studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28546524/"
+    }
+  },
+  "arc": {
+    "point": "If you don't drink, there's no reason to start. If you do, go slowly, because only time clears alcohol from your blood.",
+    "proof": {
+      "text": "One review gathered the sleep studies of healthy people given alcohol. At every dose they fell asleep faster, then their sleep broke up in the second half of the night. It isn't a sleep aid.",
+      "src": [
+        "ebrahim2013"
+      ]
+    },
+    "why": {
+      "text": "Your liver turns alcohol into acetaldehyde, which is toxic, then into acetate, which is much milder. It works at a steady pace, so extra drinks wait in your blood. If you flush red, a slow second step may be the reason.",
+      "src": [
+        "cederbaum2012",
+        "brooks2009"
+      ]
+    },
+    "plan": [
+      "Can't sleep? Try a warm drink with no caffeine or alcohol an hour before bed.",
+      "Ask your pharmacist this week whether any medicine you take clashes with alcohol.",
+      "Drink heavily every day? See a doctor before stopping, or call SAMHSA free: 1-800-662-4357."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "The same drink can hit a woman harder. In a study of 23 women and 20 men, women's stomachs broke down less alcohol, so more reached the blood. Across pooled studies, even light drinking was linked to slightly more breast cancer. Pregnant, or might be? None at all.",
+      "src": [
+        "frezza1990",
+        "choi2018"
+      ]
     }
   }
 }

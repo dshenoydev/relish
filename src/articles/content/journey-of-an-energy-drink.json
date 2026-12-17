@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time a can looks like the answer",
-  "personas": ["P-F2", "P-L2"],
+  "personas": [
+    "P-F2",
+    "P-L2"
+  ],
   "intents": [
     "what's in an energy drink",
     "how much caffeine in an energy drink",
@@ -35,7 +51,14 @@
     "energy drink peeke neend nahi aati",
     "pre workout drink caffeine"
   ],
-  "tags": ["science", "journey", "caffeine", "energy-drinks", "teens", "labels"],
+  "tags": [
+    "science",
+    "journey",
+    "caffeine",
+    "energy-drinks",
+    "teens",
+    "labels"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-treats",
@@ -261,21 +284,33 @@
     "items": [
       {
         "q": "What do pediatricians say about energy drinks for teens?",
-        "options": ["Fine after sport", "No place in their diet", "One a day is okay"],
+        "options": [
+          "Fine after sport",
+          "No place in their diet",
+          "One a day is okay"
+        ],
         "answer": 1,
         "why": "The AAP report says the caffeine and stimulants in energy drinks have no place in children's and teens' diets.",
         "src": "aap2011"
       },
       {
         "q": "EFSA's single-dose caffeine line for healthy adults is…",
-        "options": ["50 mg", "200 mg", "1,200 mg"],
+        "options": [
+          "50 mg",
+          "200 mg",
+          "1,200 mg"
+        ],
         "answer": 1,
         "why": "Single doses up to 200 mg raise no safety concerns for healthy adults; 1,200 mg taken fast is FDA's toxicity warning.",
         "src": "efsaCaffeine"
       },
       {
         "q": "Does 'one can' tell you the caffeine dose?",
-        "options": ["Yes, they're all the same", "No: FDA lists 41 to 246 mg per 12 oz", "Only for sugar-free cans"],
+        "options": [
+          "Yes, they're all the same",
+          "No: FDA lists 41 to 246 mg per 12 oz",
+          "Only for sugar-free cans"
+        ],
         "answer": 1,
         "why": "Energy drinks vary widely, so read the milligrams on the can.",
         "src": "fdaCaffeine"
@@ -296,7 +331,11 @@
     "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods and drinks only, no supplements, no pre-workout products, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nExplain what is in a typical energy drink and what each ingredient does in the body, with the caffeine journey (absorption, the adenosine receptor, liver clearance, sleep) in plain words and one analogy per idea.\nSay clearly which facts come from agency risk assessments, which from studies in people, and which are unknown because the label hides amounts.\nThen help me plan two or three ways to handle afternoon slumps or study nights without energy drinks.\nIf I'm under 18, pregnant or have heart symptoms, tell me to talk to a doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Chest pain, a racing or irregular heartbeat, fainting, seizures or confusion after an energy drink: call 911. A child or teen who feels unwell after one should see a doctor today.",
-  "related": ["journey-of-caffeine", "chai-and-coffee-math", "finals-season"],
+  "related": [
+    "journey-of-caffeine",
+    "chai-and-coffee-math",
+    "finals-season"
+  ],
   "refs": {
     "aap2011": {
       "title": "Sports drinks and energy drinks for children and adolescents: are they appropriate? (AAP clinical report, Pediatrics 2011)",
@@ -325,6 +364,55 @@
     "efsa2009press": {
       "title": "EFSA backs energy drink ingredients (NutraIngredients, 12 February 2009)",
       "url": "https://www.nutraingredients.com/Article/2009/02/12/EFSA-backs-energy-drink-ingredients/"
+    },
+    "fletcher2017": {
+      "title": "Randomized Controlled Trial of High-Volume Energy Drink Versus Caffeine Consumption on ECG and Hemodynamic Parameters",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28446495/"
+    },
+    "lazarus2011": {
+      "title": "Arousal effect of caffeine depends on adenosine A2A receptors in the shell of the nucleus accumbens",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21734299/"
+    },
+    "knutti1981": {
+      "title": "Effect of pregnancy on the pharmacokinetics of caffeine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7341280/"
+    },
+    "ding2023": {
+      "title": "Intake of Energy Drinks Before and During Pregnancy and Adverse Pregnancy Outcomes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37983030/"
+    },
+    "patwardhan1980": {
+      "title": "Impaired elimination of caffeine by oral contraceptive steroids",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7359014/"
+    }
+  },
+  "arc": {
+    "point": "Read the caffeine number before you open the can. Under 18, pregnant or breastfeeding? Skip it.",
+    "proof": {
+      "text": "In a trial, 18 healthy young adults drank about a litre of energy drink, or a plain drink with the same caffeine. Both raised blood pressure at first. Six hours later, it was higher after the energy drink.",
+      "src": [
+        "fletcher2017"
+      ]
+    },
+    "why": {
+      "text": "Adenosine builds up in your brain and makes you sleepy. Caffeine blocks the spots where it lands, so you feel awake without being rested. Your liver needs about three to four hours to clear half, so an afternoon can may still be working at bedtime.",
+      "src": [
+        "lazarus2011",
+        "knutti1981"
+      ]
+    },
+    "plan": [
+      "Today, find the caffeine number on your usual can and write it down.",
+      "Add it to your chai and coffee before you decide on another.",
+      "When the 4 pm slump comes, try water, a snack and a ten-minute walk first."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "Among 4,736 women, having energy drinks before pregnancy was linked to a higher risk of high blood pressure during it. No link showed for pregnancy loss or early birth. The pill also slows caffeine: half took about 11 hours to clear, against 6 without it. Trying for a baby? Ask your doctor.",
+      "src": [
+        "ding2023",
+        "patwardhan1980"
+      ]
     }
   }
 }

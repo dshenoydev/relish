@@ -14,9 +14,26 @@
   },
   "kind": "life",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any meal, for carers and for people living with early dementia",
-  "personas": ["P-B24", "P-B25", "P-L12"],
+  "personas": [
+    "P-B24",
+    "P-B25",
+    "P-L12"
+  ],
   "intents": [
     "my mom has dementia not eating",
     "dementia not eating",
@@ -35,7 +52,12 @@
     "dementia messy eating",
     "bhoolne ki bimari khana"
   ],
-  "tags": ["dementia", "caregiving", "older-adults", "family"],
+  "tags": [
+    "dementia",
+    "caregiving",
+    "older-adults",
+    "family"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-thanksgiving",
@@ -287,7 +309,12 @@
     "prompt": "Be my calm, practical older sister. I'm caring for someone with dementia (or I have early dementia myself) and mealtimes are getting hard.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, respect the person's culture, faith and food rules, and tell me when something needs the doctor.\nHelp me set up a calm table, plan familiar dishes from their past, and find small kitchen jobs they can still do.\nRemind me that coughing or choking at meals means calling the doctor, and that I can ask for help for myself too.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Worried about eating, weight or drinking: speak to the GP, who may refer to a dietitian. Coughing or choking at meals needs an urgent doctor's visit. For carers, the Alzheimer's Association 24/7 Helpline is 800-272-3900 (free).",
-  "related": ["feeding-a-parent", "when-swallowing-is-hard", "when-you-cant-eat-much", "strong-at-65"],
+  "related": [
+    "feeding-a-parent",
+    "when-swallowing-is-hard",
+    "when-you-cant-eat-much",
+    "strong-at-65"
+  ],
   "refs": {
     "alzSociety": {
       "title": "Supporting someone with dementia to eat and drink (Alzheimer's Society)",
@@ -304,6 +331,46 @@
     "alzHelpline": {
       "title": "24/7 Helpline (Alzheimer's Association)",
       "url": "https://www.alz.org/help-support/resources/helpline"
+    },
+    "whear2014": {
+      "title": "Effectiveness of mealtime interventions on behavior symptoms of people with dementia living in care homes: a systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24405641/"
+    },
+    "dunne2004": {
+      "title": "Visual contrast enhances food and liquid intake in advanced Alzheimer's disease",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15297089/"
+    },
+    "duangjina2025": {
+      "title": "Sex and gender differences in caregiver burden among family caregivers of persons with dementia: A systematic review and meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40784129/"
+    }
+  },
+  "arc": {
+    "point": "Make the table calm, sit down and eat with them, and don't rush. Mess is fine. Get help for yourself too.",
+    "proof": {
+      "text": "A review found 11 studies of calmer mealtimes in care homes: music, a changed dining room, group chat. All leaned towards less agitation, but only six clearly so, and the studies were weak. None of this was tested in family homes.",
+      "src": [
+        "whear2014"
+      ]
+    },
+    "why": {
+      "text": "Advanced Alzheimer's can make it harder to see contrast, so white rice on a white plate fades away. A busy table and a loud TV also give the brain more to sort. Less to sort leaves more attention for eating.",
+      "src": [
+        "dunne2004"
+      ]
+    },
+    "plan": [
+      "Tonight, TV off, plain table, and soft music if they like it.",
+      "This week, try a plain bright plate that stands out from the food.",
+      "Today, save the Alzheimer's Association helpline in your phone: 800-272-3900, any hour."
+    ],
+    "women": {
+      "status": "men-only",
+      "text": "The bright-plate trial was nine men with advanced Alzheimer's; most ate more. We didn't find it tested in women on their own, but a plate is a gentle thing to try. And if you're the one caring: across 39 studies, women reported a heavier load than men. Ask for help early.",
+      "src": [
+        "dunne2004",
+        "duangjina2025"
+      ]
     }
   }
 }

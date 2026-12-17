@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any night the cooker whistles",
-  "personas": ["P-F2", "P-H2"],
+  "personas": [
+    "P-F2",
+    "P-H2"
+  ],
   "intents": [
     "is dal chawal a complete protein",
     "how is dal digested",
@@ -35,7 +51,14 @@
     "pepsin trypsin explained",
     "how we know protein quality"
   ],
-  "tags": ["science", "journey", "protein", "dal", "rice", "vegetarian"],
+  "tags": [
+    "science",
+    "journey",
+    "protein",
+    "dal",
+    "rice",
+    "vegetarian"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-meals",
@@ -250,21 +273,33 @@
     "items": [
       {
         "q": "Which amino acid do cereals usually run short on?",
-        "options": ["Lysine", "Leucine", "None, they're complete"],
+        "options": [
+          "Lysine",
+          "Leucine",
+          "None, they're complete"
+        ],
         "answer": 0,
         "why": "In the pig study, lysine was first-limiting for the cereals; pairing with a pulse lifted the score.",
         "src": "han2021"
       },
       {
         "q": "Why are many protein-quality numbers measured in pigs?",
-        "options": ["Pigs eat dal", "Measuring at the end of the human small intestine is hard", "FAO bans human studies"],
+        "options": [
+          "Pigs eat dal",
+          "Measuring at the end of the human small intestine is hard",
+          "FAO bans human studies"
+        ],
         "answer": 1,
         "why": "Ileal digestibility is hard to measure in people directly, so the growing pig is the usual model; FAO still prefers human data.",
         "src": "han2021"
       },
       {
         "q": "Last night's rice sat on the counter till morning. Reheat it?",
-        "options": ["Yes, until steaming", "No: bin it; the toxin survives quick reheating", "Only for fried rice"],
+        "options": [
+          "Yes, until steaming",
+          "No: bin it; the toxin survives quick reheating",
+          "Only for fried rice"
+        ],
         "answer": 1,
         "why": "Rice held at room temperature can make a heat-stable toxin that brief reheating doesn't destroy.",
         "src": "mmwrRice"
@@ -281,11 +316,25 @@
       "Treat any online 'protein score' for desi dal-chawal with caution",
       "If you eat them, add dahi, paneer or eggs on the side"
     ],
-    "shop": ["Toor dal", "Masoor dal", "Moong dal", "Rice", "Limes", "Jeera", "Haldi", "Plain dahi"],
+    "shop": [
+      "Toor dal",
+      "Masoor dal",
+      "Moong dal",
+      "Rice",
+      "Limes",
+      "Jeera",
+      "Haldi",
+      "Plain dahi"
+    ],
     "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods only, no supplements or protein powders, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor or dietitian.\nExplain how a bowl of dal-chawal is digested: the starch enzymes, the protein enzymes, the gut transporters, and what DIAAS and limiting amino acids mean, with one everyday analogy per idea.\nTell me which facts come from people, pigs or enzyme databases, and say plainly where no measured number exists.\nThen help me plan a week of vegetarian dinners that pair a cereal with a pulse, using what's in an Indian pantry.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Vegetarian, pregnant, older, or recovering from illness and unsure you're getting enough protein? Ask a registered dietitian. Vomiting soon after a rice meal, or signs of dehydration, deserve a call to your doctor.",
-  "related": ["dal-chawal-full-set", "dal-smells-off", "find-the-protein", "journey-of-an-apple"],
+  "related": [
+    "dal-chawal-full-set",
+    "dal-smells-off",
+    "find-the-protein",
+    "journey-of-an-apple"
+  ],
   "refs": {
     "uniprotAmy1a": {
       "title": "UniProt P0DUB6: AMY1A, salivary alpha-amylase",
@@ -322,6 +371,46 @@
     "han2021": {
       "title": "The complementarity of amino acids in cooked pulse/cereal blends and effects on DIAAS (Han et al., Plants 2021)",
       "url": "https://doi.org/10.3390/plants10101999"
+    },
+    "moravek2018": {
+      "title": "Carbohydrate Replacement of Rice or Potato with Lentils Reduces the Postprandial Glycemic Response in Healthy Adults in an Acute, Randomized, Crossover Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29659967/"
+    },
+    "bandyopadhyay2020": {
+      "title": "Metabolic Availability of Lysine in Milk and a Vegetarian Cereal-Legume Meal Determined by the Indicator Amino Acid Oxidation Method in Indian Men",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32840572/"
+    },
+    "matsumoto2023": {
+      "title": "Evaluation of protein requirements using the indicator amino acid oxidation method: a scoping review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37573015/"
+    }
+  },
+  "arc": {
+    "point": "Keep dal and rice together, and tip the bowl toward dal. Each one covers something the other is short of.",
+    "proof": {
+      "text": "In a trial of 24 healthy adults, swapping half the rice for lentils lowered the rise in blood sugar by about 20%, compared with the same amount of carbohydrate from rice alone.",
+      "src": [
+        "moravek2018"
+      ]
+    },
+    "why": {
+      "text": "Proteins are chains of small pieces called amino acids. Cereals run short of one, lysine, and pulses bring more of it. When seven Indian men ate a cereal and pulse meal, their bodies could use about 87% of its lysine.",
+      "src": [
+        "bandyopadhyay2020"
+      ]
+    },
+    "plan": [
+      "At your next dal-chawal, serve two katoris of dal to one of rice.",
+      "Put leftover rice in the fridge within an hour, in a shallow box.",
+      "Pair a pulse with a grain once a day: rajma-chawal, idli-sambar or chole-roti."
+    ],
+    "women": {
+      "status": "men-only",
+      "text": "That lysine study was seven men, and we didn't find it tested in women. One review put average protein needs higher in pregnancy than for other young adults. If you're pregnant, add a second katori of dal, or dahi, paneer or eggs, and ask your doctor what's enough for you.",
+      "src": [
+        "bandyopadhyay2020",
+        "matsumoto2023"
+      ]
     }
   }
 }

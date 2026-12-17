@@ -682,3 +682,12 @@ His full message is in that file. Summary of the asks, in his order:
    attribution. Never reproduce real exam content.
 6. **The learning design** (personas first, then "is this fun?", then the checklist) is a good instinct and is
    supported by evidence on motivation and completion; research it properly and cite what you apply.
+
+## 2026-12-17 built: pop-ups at the word on every page, and read ticks (session relish, zed)
+- 10:15 UTC ask: live on v2 and og. A science word on any page opens its card at the word; cards nest; Esc and tap-away close.
+  285 new cards. Scanner (`node scripts/glossary/find-unmarked.mjs`): first pass 219 terms in 27,660 places unmarked; now 0 on its
+  vocabulary (378 words present); unreachable cards 0; dead ends 0. The vocabulary is ours, assembled by hand: a word outside it is not counted.
+  About a third of the new cards carry a drawing. The new definitions are plain general-science wording and carry no per-card source.
+- 10:25 UTC ask: live on v2 and og. Tick or ring on every article link; kept in this browser only; checklists use the same mark.
+  Progress-monitoring study (PubMed 26479070) read as abstract only and the open copy timed out, so it is not cited on the site.
+- 31 of 78 deep nutrient cards live (phenylalanine refused: no independent check yet).

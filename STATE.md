@@ -1,6 +1,14 @@
 # STATE: where Relish is right now (2026-12-17)
 Older detail, word for word: `docs/state-archive-2026-12.md`.
 
+## UPDATE 2026-12-17 evening: word pop-ups, read ticks, 31 cards (read first)
+- Pop-ups: `src/glossary/{Term,PageTerms,figures}.jsx`; new cards in `scripts/glossary/science/*.txt` -> `node scripts/glossary/build-science.mjs`;
+  `node scripts/glossary/find-unmarked.mjs` must say 0 / 0 / 0 (run after `vite build` + prerender). Live test `scripts/ui/regress/terms.mjs`.
+- Read ticks: `src/read/`; tests `scripts/ui/regress/read.mjs`, `read-cert.mjs`.
+- Trap: after a deploy, `git checkout -- src/articles` also reverts real edits to article pages. Commit first, or restore only `src/articles/catalog*.json`.
+- Set `WRANGLER_LOG_PATH` to C: before deploys (D: nearly full). Cloudflare gave one "Unknown internal error"; a retry worked.
+- Next: cards 32-78 as they land; certification routes (NZ, Gulf, Singapore, EU; Canada held); dev dashboard, deck, ROOM.md.
+
 ## UPDATE 2026-12-17 later: WHERE THE REPO LIVES NOW (read first)
 - **D: was under 2 GB, so the resource guard barred writing to it.** Newer commits are in the clones `C:\Temp\relish\work-v2`
   (v2/clean) and `C:\Temp\relish\work-og` (feat/og-cutesy), NOT in the D: folders. When D: has room: in each D: repo,

@@ -6,7 +6,7 @@
 //   5 Deep dive              the original atlas entry, in full (folded)
 // Every sentence is atlas text (src/atlas/data/nutrients-*.json) or its shortened / Approachable twin from
 // src/nutrients/words.json; [n] numbers point at the Sources fold. Data: src/nutrients/data/<id>.json (generated).
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold, MoreList } from "../ui/Fold.jsx";
@@ -18,6 +18,14 @@ import TabIntro from "../alive/TabIntro.jsx";
 import { GlossaryScope, Glossed } from "../glossary/glossify";
 import "./nutrients.css";
 
+// deep cards (src/nutrients/deep, imported by scripts/nutrients/import-deep.mjs): loaded only on the page that has one
+const DEEP = import.meta.glob("./deep/*.json");
+const DeepCard = lazy(() => import("./deep/DeepCard.jsx"));
+function Deep3({ id }) {
+  const [card, setCard] = useState(null);
+  useEffect(() => { let on = true; setCard(null); const f = DEEP[`./deep/${id}.json`]; if (f) f().then((m) => { if (on) setCard(m.default); }); return () => { on = false; }; }, [id]);
+  return card ? <Suspense fallback={null}><DeepCard card={card} /></Suspense> : null;
+}
 const META = new Map(index.nutrients.map((n) => [n.id, n]));
 // link only to foods that have an anatomy page (src/foods/data/<id>.json); atlas species ids that differ are mapped
 const ANATOMY = new Set(Object.keys(import.meta.glob("../foods/data/*.json")).map((p) => p.split("/").pop().replace(".json", "")));
@@ -264,6 +272,7 @@ export default function NutrientPage() {
           <GlossaryScope resetKey={id}>
             <TabIntro key={n.id} n={n} />
             <Layers n={n} />
+            <Deep3 id={id} />
             <div className="np-folds">
               <Deep n={n} />
               <Sources refs={n.refs} />

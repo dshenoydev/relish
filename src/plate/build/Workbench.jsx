@@ -265,7 +265,54 @@ function PlateZones({ items = [] }) {
   );
 }
 
-function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine }) {
+const PREF3D = "relish.plate3d";
+const weakDevice = () => (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 1;
+const forced3d = () => typeof location !== "undefined" && /[?&]plate3d=1/.test(location.search);
+function webglOk() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } }
+
+function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef }) {
+  const world = useWorld();
+  const reduceMotion = useReducedMotion();
+  const canvasRef = useRef(null);
+  const [want3d, setWant3d] = useState(() => { try { const v = localStorage.getItem(PREF3D); if (forced3d()) return true; if (v) return v === "3d"; } catch { /* private mode */ } return !weakDevice(); });
+  const [broken, setBroken] = useState(() => !forced3d() && typeof document !== "undefined" && !webglOk());
+  const [ready, setReady] = useState(false);
+  const on3d = want3d && !broken;
+  const setMode = (m) => { setWant3d(m); try { localStorage.setItem(PREF3D, m ? "3d" : "flat"); } catch { /* fine */ } };
+  const itemsRef = useRef(plate.items); itemsRef.current = plate.items;
+  useEffect(() => {
+    if (!on3d || !canvasRef.current) return undefined;
+    let api = null, dead = false;
+    import("./plate3d/scene.js").then(({ createPlate }) => {
+      if (dead || !canvasRef.current) return;
+      try {
+        api = createPlate(canvasRef.current, {
+          zones: PLATE_ZONES, world, still: reduceMotion, force: forced3d(),
+          onLost: () => { setBroken(true); setReady(false); if (apiRef) apiRef.current = null; },
+          place(spots, project) {
+            const root = plateRef.current; if (!root) return;
+            for (const [id, sp] of spots) {
+              const el = root.querySelector(`.bp-item[data-id="${id}"]`); if (!el) continue;
+              el.style.setProperty("--sx", sp.x.toFixed(1) + "px"); el.style.setProperty("--sy", sp.y.toFixed(1) + "px");
+              el.style.setProperty("--sw", Math.max(44, sp.w).toFixed(0) + "px"); el.style.setProperty("--sh", Math.max(44, sp.h).toFixed(0) + "px"); el.style.zIndex = String(2 + sp.z);
+            }
+            for (const [k, sd] of Object.entries(PLATE_SIDES)) {
+              const el = root.querySelector(".bp-side-" + k); if (!el) continue;
+              const [x, y] = project(sd.spots[0][0], sd.spots[0][1]); el.style.setProperty("--sx", x.toFixed(1) + "px"); el.style.setProperty("--sy", y.toFixed(1) + "px");
+            }
+          },
+        });
+      } catch { setBroken(true); return; }
+      if (apiRef) apiRef.current = api; setReady(true);
+      api.sync(itemsRef.current.map(toThree), { selected });
+    }).catch(() => setBroken(true));
+    return () => { dead = true; setReady(false); if (apiRef) apiRef.current = null; api?.dispose(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [on3d]);
+  const toThree = (it) => ({ id: it.id, food: food(it.k), grams: gramsOf(food(it.k), it.q, it.unit), x: it.x, y: it.y, delay: fresh[it.id]?.delay || 0 });
+  useEffect(() => { if (ready && apiRef?.current) apiRef.current.sync(plate.items.filter((i) => food(i.k)).map(toThree), { selected, merging: merge?.ids, target: pairing?.target }); }, [ready, plate.items, selected, merge, pairing?.target]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ready) apiRef.current?.skin(world); }, [ready, world, apiRef]);
+  useEffect(() => { if (ready) apiRef.current?.still(reduceMotion); }, [ready, reduceMotion, apiRef]);
   // each food's dish colour (the first dish it belongs to); while one is held, its partners glow in their dish's colour
   const colorOf = {};
   for (const m of combos) for (const id of m.ids) if (colorOf[id] == null) colorOf[id] = m.color;
@@ -275,7 +322,9 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
     <div className="bp-stage" data-group="plate">
       {setName && <input className="bp-name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} aria-label="Plate name"
         placeholder="Name this plate" />}
-      <div className={"bp-plate" + (over ? " is-over" : "")} ref={plateRef}>
+      <div className={"bp-plate" + (over ? " is-over" : "") + (on3d ? " is-3d" : "") + (on3d && ready ? " is-3d-ready" : "")} ref={plateRef}
+        onPointerMove={on3d && ready && !reduceMotion ? (e) => { const b = e.currentTarget.getBoundingClientRect(); apiRef.current?.lean((e.clientX - b.left) / b.width - .5, (e.clientY - b.top) / b.height - .5); } : undefined}>
+        {on3d && <canvas ref={canvasRef} className="bp-3d" aria-hidden="true" />}
         <div className="bp-plate-rim" aria-hidden="true" />
         <PlateZones items={plate.items} />
         <div className="bp-plate-well" aria-hidden="true" />
@@ -299,11 +348,18 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
               aria-label={`${f.name}, ${describe(f, it)}.${cc != null ? " Can be combined into a dish." : ""} Tap to change, drag off the plate to remove.`}
               onPointerDown={(e) => onStartDrag(e, { kind: "move", id: it.id })}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(it.id); } if (e.key === "Delete" || e.key === "Backspace") onSelect(it.id, "remove"); }}>
-              <FoodIcon k={it.k} size={sizeFor(g)} />
-              <span className="bp-item-tag">{describe(f, it)}</span>
+              {on3d ? null : <FoodIcon k={it.k} size={sizeFor(g)} />}
+              <span className="bp-item-tag">{on3d && <FoodIcon k={it.k} size={16} />}{describe(f, it)}</span>
             </button>
           );
         })}
+      </div>
+      <div className="bp-3d-bar" role="group" aria-label="Plate view">
+        {on3d && ready && <>
+          <button type="button" className="bp-3d-btn" onClick={() => apiRef.current?.turnBy(-30)} aria-label="Turn the plate left"><span aria-hidden="true">↺</span> Turn</button>
+          <button type="button" className="bp-3d-btn" onClick={() => apiRef.current?.turnBy(30)} aria-label="Turn the plate right">Turn <span aria-hidden="true">↻</span></button>
+        </>}
+        {!broken && <button type="button" className="bp-3d-btn" aria-pressed={on3d} onClick={() => setMode(!want3d)}>{on3d ? "Flat view" : "3D view"}</button>}
       </div>
       {combos.length > 0 && (
         <ul className="bp-combos" aria-label="Dishes these foods make">
@@ -492,6 +548,7 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
   const [undo, setUndo] = useState(null);
   const [ghost, setGhost] = useState(null);
   const plateRef = useRef(null);
+  const apiRef = useRef(null);
   const inputRef = useRef(null);
   const drag = useRef(null);
   const now = useRef(plate);
@@ -638,6 +695,9 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
       return m ? { id, m } : null;
     };
     const inPlate = (ev) => {
+      const t3 = apiRef.current?.toPlate(ev.clientX, ev.clientY);
+      if (t3) return Math.hypot(t3.x - .5, t3.y - .5) < .5;
+      if (apiRef.current) return false;
       const box = plateRef.current?.getBoundingClientRect();
       return box ? Math.hypot(ev.clientX - (box.left + box.width / 2), ev.clientY - (box.top + box.height / 2)) < box.width / 2 : false;
     };
@@ -680,7 +740,8 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
       if (!d) return;
       const box = plateRef.current?.getBoundingClientRect();
       const inside = inPlate(ev);
-      const pos = box ? { x: Math.min(0.9, Math.max(0.1, (ev.clientX - box.left) / box.width)), y: Math.min(0.9, Math.max(0.1, (ev.clientY - box.top) / box.height)) } : null;
+      const t3 = apiRef.current?.toPlate(ev.clientX, ev.clientY);
+      const pos = t3 ? { x: Math.min(0.9, Math.max(0.1, t3.x)), y: Math.min(0.9, Math.max(0.1, t3.y)) } : box ? { x: Math.min(0.9, Math.max(0.1, (ev.clientX - box.left) / box.width)), y: Math.min(0.9, Math.max(0.1, (ev.clientY - box.top) / box.height)) } : null;
       if (d.what.kind === "new") {
         if (!d.moved) { addFood(d.what.k, d.rect); d.what.after?.(); return; }
         if (inside) { addFood(d.what.k, { left: ev.clientX - 1, top: ev.clientY - 1, width: 2, height: 2 }, pos); d.what.after?.(); }
@@ -714,7 +775,7 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
           plateNow={now} replaceItems={replaceItems} addDish={addDish} onSplitAsk={doSplit} />
         <Plate plate={plate} plateRef={plateRef} selected={selected} onSelect={onSelect} onStartDrag={onStartDrag} fresh={fresh}
           name={plate.name} setName={compact ? null : (name) => setPlate((p) => ({ ...p, name }))} over={ghost?.over && !ghost?.makes}
-          combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} />
+          combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} apiRef={apiRef} />
         <OnPlate items={plate.items} showEnergy={showEnergy} selected={selected} onSelect={onSelect} onRemove={removeItem}
           onQty={(id, q) => setItems((items) => items.map((i) => (i.id === id ? { ...i, q } : i)))} />
         {note && <p className="bp-undo" role="status">{note}</p>}

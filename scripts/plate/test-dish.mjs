@@ -11,10 +11,10 @@ const B = path.join(ROOT, "src/plate/build");
 // lib/world/dish import JSON the Vite way; copy them into a temp folder Node can run.
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "relish-dish-"));
 fs.writeFileSync(path.join(tmp, "foods.json"), fs.readFileSync(path.join(B, "foods.json")));
-fs.writeFileSync(path.join(tmp, "world-foods.json"), fs.readFileSync(path.join(B, "world-foods.json")));
+for (const f of ["world-foods.json", "more-foods.json"]) fs.writeFileSync(path.join(tmp, f), fs.readFileSync(path.join(B, f)));
 const viaFs = (name) => `JSON.parse((await import("node:fs")).readFileSync(new URL("./${name}", import.meta.url), "utf8"))`;
 fs.writeFileSync(path.join(tmp, "lib.js"), fs.readFileSync(path.join(B, "lib.js"), "utf8").replace(/import DATA from "\.\/foods\.json";/, `const DATA = ${viaFs("foods.json")};`));
-fs.writeFileSync(path.join(tmp, "world.js"), fs.readFileSync(path.join(B, "world.js"), "utf8").replace(`import("./world-foods.json")`, `Promise.resolve({ default: ${viaFs("world-foods.json")} })`));
+fs.writeFileSync(path.join(tmp, "world.js"), fs.readFileSync(path.join(B, "world.js"), "utf8").replace(`import("./world-foods.json")`, `Promise.resolve({ default: ${viaFs("world-foods.json")} })`).replace(`import("./more-foods.json")`, `Promise.resolve({ default: ${viaFs("more-foods.json")} })`));
 fs.writeFileSync(path.join(tmp, "dish.js"), fs.readFileSync(path.join(B, "dish.js"), "utf8"));
 fs.writeFileSync(path.join(tmp, "combos.js"), fs.readFileSync(path.join(B, "combos.js"), "utf8"));
 // a tiny localStorage for remember()/ensurePlateFoods()
@@ -28,6 +28,23 @@ const F = await import(pathToFileURL(path.join(ROOT, "functions/_lib/dish.js")).
 
 let fail = 0, n = 0;
 const ok = (cond, msg) => { n++; if (!cond) { fail++; console.log("FAIL", msg); } };
+
+// the pantry browser: shelves, diet filter, search, and our own dishes splitting into registered ingredients
+{
+  const sa = await Wd.browsePantry({ shelf: "southasia", limit: 30 });
+  ok(sa.list.length === 30 && sa.total > 300, "South Asian shelf");
+  const v = await Wd.browsePantry({ shelf: "american", diet: "v", limit: 200 });
+  ok(v.total > 0 && v.list.every((x) => x.d === "v"), "vegan filter holds only vegan marks");
+  ok((await Wd.browsePantry({ shelf: "american", diet: "l" })).total >= v.total, "vegetarian includes vegan");
+  for (const [q, want] of [["jollof", "rel:jollof-rice"], ["banh mi", "rel:banh-mi"], ["tater tots", "fndds:71505000"], ["shawarma", "rel:shawarma-chicken"], ["pulled pork", "sr:173344"]]) {
+    const r = await Wd.browsePantry({ q }); ok(r.list[0]?.f.k === want, `${q} -> ${r.list[0]?.f.k} (${r.list[0]?.f.name})`);
+  }
+  const hit = (await Wd.searchWorldOnly("momo chicken", 1))[0];
+  ok(hit?.dish?.ingredients.every((x) => L.food(x.k)), "a dish registers its ingredients");
+  const sum = hit.dish.ingredients.reduce((a, x) => a + (L.food(x.k).n.energy * x.grams) / 100, 0), whole = (hit.n.energy * hit.p[0][1]) / 100;
+  ok(Math.abs(sum - whole) / whole < 0.02, `split energy ${sum} = dish energy ${whole}`);
+  ok((await Wd.ensureFoods(["sr:173344", "rel:seitan"])).length >= 0 && L.food("sr:173344") && L.food("rel:seitan"), "saved plates reload sr: and rel: foods");
+}
 const near = (a, b, tol = 0.01) => Math.abs(a - b) <= Math.abs(b) * tol + 0.05;
 
 // --- world search

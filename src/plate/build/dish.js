@@ -196,7 +196,7 @@ export async function decodeDish(code) {
   try {
     const [name, serves, est, list] = unb64(code).split("^");
     const ing = (list || "").split(",").filter(Boolean).slice(0, 40).map((s) => { const [k, q, unit] = s.split("*"); return [k, Math.min(+q || 0, 10000), unit]; })
-      .filter(([k, q]) => k && q > 0 && /^([a-z0-9-]+|fndds:\d+|ifct:[A-Z]\d+)$/.test(k));
+      .filter(([k, q]) => k && q > 0 && /^([a-z0-9-]+|fndds:\d+|sr:\d+|rel:[a-z0-9-]+|ifct:[A-Z]\d+)$/.test(k));
     if (!ing.length) return null;
     return await rebuild({ name: name || "Shared recipe", serves: Math.min(24, Math.max(1, +serves || 1)), est: est === "1", ing });
   } catch { return null; }
@@ -205,7 +205,7 @@ export async function decodeDish(code) {
 /** Before showing a saved or shared plate: load world foods and rebuild remembered dishes it uses. */
 export async function ensurePlateFoods(keys) {
   const list = [...new Set(keys)].filter((k) => k && !food(k));
-  await ensureFoods(list.filter((k) => /^(fndds|ifct):/.test(k)));
+  await ensureFoods(list.filter((k) => /^(fndds|ifct|sr|rel):/.test(k)));
   const dishes = list.filter((k) => k.startsWith("dish:"));
   if (!dishes.length) return;
   let all = {};

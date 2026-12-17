@@ -1,0 +1,25 @@
+.pn { margin: 10px 0 4px; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; background: var(--rl-card); border: 1px solid var(--rl-line); border-radius: var(--rl-radius-sm); color: var(--rl-ink); font: 400 15px/1.45 var(--rl-sans); min-width: 0; }
+.pn-top { display: flex; justify-content: space-between; align-items: center; }
+.pn-h { margin: 0; font: 400 26px/1.1 var(--rl-serif); }
+.pn-close { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; }
+.pn-q { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 14px; font: 400 16px/1 var(--rl-sans); color: var(--rl-ink); background: transparent; border: 1px solid var(--rl-line); border-radius: var(--rl-radius-sm); }
+.pn-diet, .pn-shelves { display: flex; gap: 8px; min-width: 0; }
+.pn-diet { flex-wrap: wrap; }
+.pn-shelves { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.pn-diet button, .pn-shelves button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--rl-line); border-radius: 999px; background: none; color: var(--rl-ink); font: 600 14px/1 var(--rl-sans); cursor: pointer; }
+.pn-diet button[aria-pressed="true"], .pn-shelves button[aria-pressed="true"] { background: var(--rl-ink); color: var(--rl-card); border-color: var(--rl-ink); }
+.pn-count { margin: 0; color: var(--rl-muted); font-size: 14px; }
+.pn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px 12px; max-height: 420px; overflow-y: auto; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.pn-food { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 6px; border: 0; border-radius: var(--rl-radius-sm); background: none; color: inherit; text-align: left; font: 500 15px/1.25 var(--rl-sans); cursor: pointer; }
+.pn-food:hover, .pn-food:focus-visible { background: var(--rl-accent-soft); }
+.pn-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pn-name small { display: block; margin-top: 2px; font: 400 12.5px/1.25 var(--rl-sans); color: var(--rl-muted); }
+.pn-add { font: 400 24px/1 var(--rl-sans); color: var(--rl-accent); padding: 0 6px; }
+.pn :is(button, input, summary):focus-visible { outline: 2px solid var(--rl-accent); outline-offset: 2px; }
+.pn-about summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.pn-about p { margin: 0 0 10px; max-width: 68ch; }
+.pn-scroll { overflow-x: auto; margin-bottom: 10px; }
+.pn-about table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+.pn-about th, .pn-about td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--rl-line); }
+.pn-about th:first-child { text-align: left; font-weight: 500; }
+@media (min-width: 700px) { .pn-shelves { flex-wrap: wrap; overflow: visible; } }

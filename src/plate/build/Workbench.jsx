@@ -14,6 +14,7 @@ import { combosOn, combine, splitDish } from "./combos.js";
 
 // the world pantry (USDA FNDDS + IFCT 2017) and recipe import load only when needed
 const RecipeImport = lazy(() => import("./RecipeImport.jsx"));
+const Pantry = lazy(() => import("./Pantry.jsx"));
 const world = () => import("./world.js");
 const dishes = () => import("./dish.js");
 
@@ -41,6 +42,7 @@ export function FoodIcon({ k, size = 44 }) {
 function Composer({ onStartDrag, onAddFood, inputRef, plateNow, replaceItems, addDish, onSplitAsk, micApi, onListening }) {
   const [more, setMore] = useState([]);           // world-pantry matches when the core list is thin
   const [importing, setImporting] = useState(false);
+  const [browsing, setBrowsing] = useState(false);
   const [look] = useWorld();
   const lastRun = useRef(null);                   // the last interpret() call, re-run when misses turn up elsewhere
   const [text, setText] = useState("");
@@ -159,6 +161,14 @@ function Composer({ onStartDrag, onAddFood, inputRef, plateNow, replaceItems, ad
       <button type="button" className="bp-paste" onClick={() => setImporting(true)}>
         <Icon name="text" size={16} /> <W real="Paste or upload a recipe" cozy="Got a recipe? Paste it in" />
       </button>
+      <button type="button" className="bp-paste" aria-expanded={browsing} onClick={() => setBrowsing((v) => !v)}>
+        <Icon name="search" size={16} /> <W real="Browse by cuisine or diet" cozy="Peek in the pantry" />
+      </button>
+      {browsing && (
+        <Suspense fallback={<p className="bp-note" aria-busy="true">Opening the pantry…</p>}>
+          <Pantry onPick={onAddFood} onClose={() => setBrowsing(false)} Icon={Icon} FoodIcon={FoodIcon} />
+        </Suspense>
+      )}
       {importing && (
         <Suspense fallback={<p className="bp-note" aria-busy="true">Opening…</p>}>
           <RecipeImport onClose={() => setImporting(false)}

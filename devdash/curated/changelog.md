@@ -2,6 +2,15 @@ These are changes made on defaults, without asking, because they concern interna
 local commits on `v2/clean` and `feat/og-cutesy`, deployed to the two previews, and none is pushed. To undo one, revert the
 commit named.
 
+### 2026-12-17 (later): the full-paper fix list, audited after the article rewrite
+- **What:** all 126 non-myth rows in `research/sources-reread-problems-2026-12-14.md` compared with the current text.
+  98 were reworded, and each new wording was read against the recorded finding. 28 kept their wording: myths the
+  article debunks, hedged takeaways, or details the abstract cannot confirm.
+- **Fixed:** `magnesium-honestly` implied 151 people stood behind the 17-minute result (it was 55); two sentences with
+  broken punctuation (`who-paid-for-that-study`, `youre-not-the-average`).
+- **Still open:** Wilder 1956 (three articles) could not be opened; the claim says so, but the reader's sentence does not.
+- **Reverse:** revert the commit in each tree.
+
 ### 2026-12-16 and 17: Amit's list of fixes for the preview
 - **Broken things:** the plate page loads again; "Meet Diya" and the consultation buttons open the right page; article cards no longer stretch; the white-on-white text on the home page is readable; headings and logo are back to the thin, tall originals. The old v2 home and track pages are retired. Reverse: revert 2589996.
 - **Plate builder:** delete and portion controls on every food, and 11,751 foods with cuisine and diet filters. See "Foods in the plate builder". Reverse: revert 9863a89.

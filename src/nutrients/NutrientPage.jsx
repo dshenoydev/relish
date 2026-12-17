@@ -14,6 +14,7 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w, WorldImage } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, loadNutrient } from "./lib.js";
+import { GlossaryScope, Glossed } from "../glossary/glossify";
 import "./nutrients.css";
 
 const META = new Map(index.nutrients.map((n) => [n.id, n]));
@@ -123,8 +124,8 @@ function Layers({ n }) {
       {n.risk && (
         <section className="np-sec" aria-label="Signs you're short, and who's at risk">
           <H2 k="risk" />
-          {n.risk.signs && <p>{n.risk.name && <b>{n.risk.name}. </b>}{n.risk.signs} <Sup ids={n.risk.refs} refs={refs} /></p>}
-          {n.risk.india && <p><b><W real="In India." cozy="Back home in India:" /></b> {n.risk.india} <Sup ids={n.risk.refs} refs={refs} /></p>}
+          {n.risk.signs && <p>{n.risk.name && <b>{n.risk.name}. </b>}<Glossed text={n.risk.signs} k={n.risk.signs} /> <Sup ids={n.risk.refs} refs={refs} /></p>}
+          {n.risk.india && <p><b><W real="In India." cozy="Back home in India:" /></b> <Glossed text={n.risk.india} k={n.risk.india} /> <Sup ids={n.risk.refs} refs={refs} /></p>}
           {cond.length > 0 && (
             <>
               <h3 className="np-h3"><W real="Who needs more" cozy="Who needs a bit extra" /></h3>
@@ -132,7 +133,7 @@ function Layers({ n }) {
                 render={(c, i) => (
                   <div key={i} className="np-cond-row">
                     <p className="np-cond-state">{c.state} <Evidence level={c.evidence} /></p>
-                    <p className="np-cond-effect">{c.effect} <Sup ids={c.refs} refs={refs} /></p>
+                    <p className="np-cond-effect"><Glossed text={c.effect} k={c.effect} /> <Sup ids={c.refs} refs={refs} /></p>
                   </div>
                 )} />
             </>
@@ -145,12 +146,12 @@ function Layers({ n }) {
 
 function Deep({ n }) {
   const d = n.deep, refs = n.refs;
-  const P = ({ text, ids }) => (text ? <p>{text} <Sup ids={ids} refs={refs} /></p> : null);
+  const P = ({ text, ids }) => (text ? <p><Glossed text={text} k={text} /> <Sup ids={ids} refs={refs} /></p> : null);
   return (
     <Fold id="deep" icon="book" title={{ real: "Deep dive: the full atlas entry", cozy: "The nerdy deep dive" }}
       preview={{ real: "The original atlas text, every reaction, food and source.", cozy: "Everything the atlas knows, word for word." }}>
       <div className="np-deep">
-        {d.why && <><h3 className="np-h3">Why it matters</h3><p>{d.why}</p></>}
+        {d.why && <><h3 className="np-h3">Why it matters</h3><p><Glossed text={d.why} k={d.why} /></p></>}
         {d.reactions.length > 0 && (
           <><h3 className="np-h3">What it does, reaction by reaction</h3>
             <ul className="np-list">{d.reactions.map((r, i) => (
@@ -173,9 +174,9 @@ function Deep({ n }) {
         )}
         {d.deficiency && (
           <><h3 className="np-h3">{d.deficiency.name ? `When it runs short: ${d.deficiency.name}` : "When it runs short"}</h3>
-            {d.deficiency.signs && <p>{d.deficiency.signs}</p>}
-            {d.deficiency.global && <p><b>Worldwide.</b> {d.deficiency.global}</p>}
-            {d.deficiency.india && <p><b>India.</b> {d.deficiency.india}</p>}
+            {d.deficiency.signs && <p><Glossed text={d.deficiency.signs} k={d.deficiency.signs} /></p>}
+            {d.deficiency.global && <p><b>Worldwide.</b> <Glossed text={d.deficiency.global} k={d.deficiency.global} /></p>}
+            {d.deficiency.india && <p><b>India.</b> <Glossed text={d.deficiency.india} k={d.deficiency.india} /></p>}
             <p className="np-src-line">Sources <Sup ids={d.deficiency.refs} refs={refs} /></p></>
         )}
         {d.excess && <><h3 className="np-h3">Too much</h3><P text={d.excess.text} ids={d.excess.refs} /></>}
@@ -189,7 +190,7 @@ function Deep({ n }) {
           <><h3 className="np-h3">Ancestry and inheritance</h3>
             {d.ancestry.map((a, i) => (
               <div key={i}><p><b>{a.population}</b>{a.verdict && <span className="np-ev">{a.verdict === "supported" ? "Supported" : a.verdict === "mixed" ? "Mixed" : "Not supported"}</span>}</p>
-                <P text={a.claim} ids={a.refs} />{a.practical && <p>{a.practical}</p>}</div>
+                <P text={a.claim} ids={a.refs} />{a.practical && <p><Glossed text={a.practical} k={a.practical} /></p>}</div>
             ))}</>
         )}
         {d.deeper.map((x, i) => (<div key={i}><h3 className="np-h3">{x.title}</h3><P text={x.body} ids={x.refs} /></div>))}
@@ -259,7 +260,7 @@ export default function NutrientPage() {
       </PageHead>
       <main className="rl-narrow np-article" aria-busy={!n}>
         {n ? (
-          <>
+          <GlossaryScope resetKey={id}>
             <Layers n={n} />
             <div className="np-folds">
               <Deep n={n} />
@@ -270,7 +271,7 @@ export default function NutrientPage() {
               <Link to="/plate"><W real="The plate" cozy="Build your plate" /></Link>
               <a href={`/atlas#n=${n.id}`}><W real="In the full atlas" cozy="See it in the big atlas" /></a>
             </nav>
-          </>
+          </GlossaryScope>
         ) : <div className="np-skeleton" />}
       </main>
       <SiteFooter />

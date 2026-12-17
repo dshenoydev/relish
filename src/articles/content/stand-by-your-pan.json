@@ -14,9 +14,25 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Every time the oil goes on",
-  "personas": ["P-Y8", "P-H2"],
+  "personas": [
+    "P-Y8",
+    "P-H2"
+  ],
   "intents": [
     "grease fire",
     "oil caught fire",
@@ -34,7 +50,12 @@
     "fell asleep while cooking",
     "diwali cooking fire safety"
   ],
-  "tags": ["kitchen-safety", "fire", "frying", "festival"],
+  "tags": [
+    "kitchen-safety",
+    "fire",
+    "frying",
+    "festival"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "r-rescue-pot",
@@ -292,7 +313,12 @@
     "prompt": "Be my calm, practical older sister. I cook Indian food at home, with tadka and some deep frying, and I want to be safer at the stove without being scared of it.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, and tell me clearly when something needs 911 or urgent care.\nCover what to do if oil catches fire (lid on, flame off, never water), when I can and can't step away from the stove, clothing like dupattas and sleeves, and a simple last-out check.\nAsk me three questions first about my kitchen and stove, then give me a one-page safety card to stick on the fridge."
   },
   "careLine": "If anyone is burned, cool the burn under cool running water for 20 minutes; call 911 or go to urgent care for a large, deep or facial burn, or a burn on a child. If the fire spreads past the pan, or smoke makes anyone cough hard or struggle to breathe, get out and call 911.",
-  "related": ["cuts-burns-first-aid", "host-the-pot", "pressure-cooker-rules", "festival-season"],
+  "related": [
+    "cuts-burns-first-aid",
+    "host-the-pot",
+    "pressure-cooker-rules",
+    "festival-season"
+  ],
   "refs": {
     "cpsc2025": {
       "title": "Put Safety on the Menu: CPSC Offers Safe Cooking Tips for a Joyful Holiday Season",
@@ -305,6 +331,28 @@
     "usfa": {
       "title": "Cooking Fire Safety (U.S. Fire Administration)",
       "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/"
+    },
+    "schubert1990": {
+      "title": "Burns from hot oil and grease: a public health hazard",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2286612/"
     }
+  },
+  "arc": {
+    "point": "Never leave hot oil. If it catches fire, slide a lid on and turn the flame off. Never use water.",
+    "proof": {
+      "text": "At one burn centre, 85 people were hospitalised over ten years with hot oil or grease burns. Most, 78%, were burned at home. The commonest story was a child pulling the pan's handle or cord.",
+      "src": [
+        "schubert1990"
+      ]
+    },
+    "why": {
+      "text": "Water is heavier than oil, so it sinks, hits the scorching bottom and bursts into steam. That throws burning oil into the air. A lid works the other way: it shuts out the oxygen the fire needs.",
+      "src": []
+    },
+    "plan": [
+      "Before you heat any oil, put a lid that fits within arm's reach.",
+      "Turn every pan handle inward, and keep children out while you fry.",
+      "Phone or doorbell? Flame off first, then go."
+    ]
   }
 }

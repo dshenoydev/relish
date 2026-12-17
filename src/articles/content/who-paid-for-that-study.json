@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Whenever a forward says 'a new study proves'",
-  "personas": ["P-F2"],
+  "personas": [
+    "P-F2"
+  ],
   "intents": [
     "who funded the study",
     "industry funded research",
@@ -34,7 +49,12 @@
     "how to read the funding section of a paper",
     "kya ye study sach hai"
   ],
-  "tags": ["science", "funding", "evidence", "media-literacy"],
+  "tags": [
+    "science",
+    "funding",
+    "evidence",
+    "media-literacy"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -280,7 +300,12 @@
     "prompt": "Be my sharp, fair-minded older sister who reads research for a living.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, don't call a study fake just because of who funded it, and tell me when a question needs a doctor.\nI'll paste a health claim or a study link from a forward.\nWalk me through: who funded it, what the authors declared, whether the trial was registered and the main outcome matches, whether the question itself favours the funder, and whether independent groups found the same.\nGive me a one-line verdict: solid, worth checking, or weak, and why.\nAsk me three questions first, then check the claim with me step by step."
   },
   "careLine": "A study's funding is never a reason to stop or change a prescribed medicine on your own. Take the study to your doctor or pharmacist and decide together.",
-  "related": ["how-we-know", "forward-checker", "ask-ai-better", "rda-label-decoded"],
+  "related": [
+    "how-we-know",
+    "forward-checker",
+    "ask-ai-better",
+    "rda-label-decoded"
+  ],
   "refs": {
     "kearns2016": {
       "title": "Sugar Industry and Coronary Heart Disease Research: A Historical Analysis of Internal Industry Documents",
@@ -321,6 +346,38 @@
     "serodio2020": {
       "title": "Evaluating Coca-Cola's attempts to influence public health 'in their own words': analysis of Coca-Cola emails with public health academics leading the Global Energy Balance Network",
       "url": "https://doi.org/10.1017/S1368980020002098"
+    },
+    "jin2020": {
+      "title": "Women's Participation in Cardiovascular Clinical Trials From 2010 to 2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32065763/"
+    }
+  },
+  "arc": {
+    "point": "Before you forward a study, find who paid for it. Treat hidden money as a red flag and open money as a reason to check.",
+    "proof": {
+      "text": "Researchers checked 206 articles on soft drinks, juice and milk. Among studies that tested a drink on people, none paid for fully by industry reached an unfavourable conclusion. With no industry money, 37% did.",
+      "src": [
+        "lesser2007"
+      ]
+    },
+    "why": {
+      "text": "Money doesn't have to fake a result. It can pick the question. Papers from projects funded by Coca-Cola and Mars looked at exercise far more often than at highly processed food. It can also decide which results get published.",
+      "src": [
+        "fabbri2018",
+        "kearns2017"
+      ]
+    },
+    "plan": [
+      "Next time a study lands in the family chat, scroll to \"Conflict of interest\" first.",
+      "Look up its trial number on ClinicalTrials.gov, and compare the main goal.",
+      "Before you change a habit, look for one independent group that found the same."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Check who was studied, too. Across 740 heart trials finished between 2010 and 2017, only 38% of the people were women. So when a headline says \"adults\", look for how many were women. If there were few, ask your doctor whether the result fits you.",
+      "src": [
+        "jin2020"
+      ]
     }
   }
 }

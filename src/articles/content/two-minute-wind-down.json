@@ -14,9 +14,25 @@
   },
   "kind": "sleep",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Tonight, at whatever hour bedtime turns out to be",
-  "personas": ["P-Z6", "P-Z2"],
+  "personas": [
+    "P-Z6",
+    "P-Z2"
+  ],
   "intents": [
     "bedtime routine",
     "night routine",
@@ -36,7 +52,13 @@
     "raat ko neend nahi aati",
     "what not to eat before bed"
   ],
-  "tags": ["sleep", "routine", "wind-down", "caffeine", "alcohol"],
+  "tags": [
+    "sleep",
+    "routine",
+    "wind-down",
+    "caffeine",
+    "alcohol"
+  ],
   "sensitive": false,
   "motif": "stars",
   "art": "a-night-shift",
@@ -180,7 +202,7 @@
       "title": "What to skip late",
       "steps": [
         {
-          "text": "Chai and coffee: stop at least six hours before bed. In a lab study, caffeine six hours out still cut sleep by more than an hour.",
+          "text": "Chai and coffee: stop at least six hours before bed. In a small study, caffeine six hours out still cut sleep by more than an hour.",
           "cue": "☕ 6 h cut-off",
           "fact": {
             "claim": "Drake et al. 2013 (12 healthy sleepers): 400 mg caffeine taken 6 hours before bed still reduced objectively measured total sleep by more than 1 hour; the NHS also advises no tea or coffee within 6 hours of bed.",
@@ -188,7 +210,7 @@
           },
           "beats": [
             "Chai and coffee: stop at least six hours before bed.",
-            "In a lab study, caffeine six hours out still cut sleep by more than an hour."
+            "In a small study, caffeine six hours out still cut sleep by more than an hour."
           ],
           "mark": "stop at least six hours before bed"
         },
@@ -251,21 +273,33 @@
     "items": [
       {
         "q": "Which bedtime writing helped people fall asleep faster in the lab?",
-        "options": ["A list of what I did today", "Tomorrow's to-do list", "No writing at all"],
+        "options": [
+          "A list of what I did today",
+          "Tomorrow's to-do list",
+          "No writing at all"
+        ],
         "answer": 1,
         "why": "To-do writers fell asleep faster than people listing completed tasks, and more specific lists did better.",
         "src": "scullin2018"
       },
       {
         "q": "What does a nightcap do to sleep?",
-        "options": ["Deeper sleep all night", "Faster to sleep, rougher second half", "Nothing at all"],
+        "options": [
+          "Deeper sleep all night",
+          "Faster to sleep, rougher second half",
+          "Nothing at all"
+        ],
         "answer": 1,
         "why": "Alcohol shortens time to sleep but disrupts the second half of the night and delays REM.",
         "src": "ebrahim2013"
       },
       {
         "q": "How long before bed does the CDC suggest switching devices off?",
-        "options": ["At least 30 minutes", "Five minutes", "It doesn't matter"],
+        "options": [
+          "At least 30 minutes",
+          "Five minutes",
+          "It doesn't matter"
+        ],
         "answer": 0,
         "why": "The CDC suggests turning electronic devices off at least 30 minutes before bedtime.",
         "src": "cdcSleep"
@@ -304,7 +338,12 @@
     "prompt": "Be my calm, practical older sister. I want a bedtime wind-down I'll actually do: a two-minute version for tired nights and a 20 to 40 minute version for nights with time.\nGround rules: no supplements unless a clinician prescribes them, no sleeping pills, whole foods, no calorie counting, Indian home kitchen friendly, and tell me when my sleep problem needs a doctor.\nInclude a five-minute to-do list, calming music or a paper book, a caffeine cut-off, and what to skip late (alcohol, big meals, hard workouts).\nIf I mention snoring, gasping, leg urges, low mood or months of bad sleep, tell me to see a doctor.\nAsk me three questions first, then give me both routines for this week."
   },
   "careLine": "If you've slept badly for months, routines haven't helped, or it's hard to cope with daily life, see a doctor and ask about CBT-I. Loud snoring, gasping or stopping breathing in sleep needs a check for sleep apnoea. Don't drive when you feel sleepy.",
-  "related": ["cbt-i-explained", "a-bedroom-you-like", "chai-and-coffee-math", "finals-season"],
+  "related": [
+    "cbt-i-explained",
+    "a-bedroom-you-like",
+    "chai-and-coffee-math",
+    "finals-season"
+  ],
   "refs": {
     "cdcSleep": {
       "title": "About Sleep (CDC)",
@@ -329,6 +368,43 @@
     "ebrahim2013": {
       "title": "Alcohol and sleep I: effects on normal sleep",
       "url": "https://doi.org/10.1111/acer.12006"
+    },
+    "liu2016": {
+      "title": "Effects of music listening on stress, anxiety, and sleep quality for sleep-disturbed pregnant women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26361642/"
+    },
+    "proserpio2020": {
+      "title": "Insomnia and menopause: a narrative review on mechanisms and treatments",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32880197/"
+    }
+  },
+  "arc": {
+    "point": "Do the same two-minute routine every night. When you have five more, write tomorrow's to-do list, as specific as you can.",
+    "proof": {
+      "text": "In a sleep lab, 57 young adults wrote for five minutes before bed. Those who listed tomorrow's tasks fell asleep faster than those who listed things they'd finished. Very specific lists went with faster sleep.",
+      "src": [
+        "scullin2018"
+      ]
+    },
+    "why": {
+      "text": "Unfinished tasks keep nagging, and paper may hold them so your mind doesn't have to; that's the researchers' idea, not proven. Late drinks work against you. Alcohol brings sleep sooner, then breaks up the second half of the night.",
+      "src": [
+        "scullin2018",
+        "ebrahim2013"
+      ]
+    },
+    "plan": [
+      "Tonight: brush, floss, phone across the room, lights out.",
+      "Put a notebook by the bed and list tomorrow's jobs for five minutes.",
+      "Keep the same alarm time all week, even after a late night."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Pregnant and sleeping badly? In a trial of 121 pregnant women, two weeks of listening to music they chose at home improved their sleep. Around menopause, hot flashes and night sweats can wake you, and no routine fixes that alone. Ask your doctor; good treatments exist.",
+      "src": [
+        "liu2016",
+        "proserpio2020"
+      ]
     }
   }
 }

@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time you want to know what works for you",
-  "personas": ["P-G16", "P-F2"],
+  "personas": [
+    "P-G16",
+    "P-F2"
+  ],
   "intents": [
     "n of 1",
     "experiment on myself",
@@ -33,7 +49,13 @@
     "does late chai ruin my sleep",
     "apne upar test kaise kare"
   ],
-  "tags": ["science", "n-of-1", "self-test", "glucose", "sleep"],
+  "tags": [
+    "science",
+    "n-of-1",
+    "self-test",
+    "glucose",
+    "sleep"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -221,14 +243,22 @@
       },
       {
         "q": "Your glucose monitor spiked after poha once. Ban poha?",
-        "options": ["Yes, the data spoke", "Repeat it several times first", "Buy a second monitor and trust whichever is lower"],
+        "options": [
+          "Yes, the data spoke",
+          "Repeat it several times first",
+          "Buy a second monitor and trust whichever is lower"
+        ],
         "answer": 1,
         "why": "The same meal a week apart gave weakly matching readings on the same device.",
         "src": "hengist2025"
       },
       {
         "q": "Which shouldn't you self-test?",
-        "options": ["Chai timing", "Stopping a prescribed medicine", "Protein at breakfast"],
+        "options": [
+          "Chai timing",
+          "Stopping a prescribed medicine",
+          "Protein at breakfast"
+        ],
         "answer": 1,
         "why": "Never stop or change a medicine on your own; that needs your doctor."
       }
@@ -258,7 +288,12 @@
     "prompt": "Be my careful older sister who knows how scientists run N-of-1 trials.\nGround rules: whole foods only, no supplements, no calorie counting, no skipped meals, no cutting whole food groups, Indian home kitchen friendly, and tell me when something needs a doctor.\nI want to test one everyday change on myself (for example chai timing, an earlier dinner, or protein at breakfast).\nHelp me write the question, define 'it worked' in advance, choose one simple 1–5 outcome, and lay out at least two rounds of each in a coin-flip order over a few weeks.\nAt the end, help me read the log honestly, including when the answer is 'no clear difference'.\nAsk me three questions first, then give me a four-week test plan."
   },
   "careLine": "If you're tracking a symptom (bloating, palpitations, sleeplessness, low mood), share your log with a doctor rather than self-treating, and never stop or change a medicine on your own. If testing food turns into skipping meals or cutting foods out, call ANAD's free helpline (1-888-375-7767) or see your doctor.",
-  "related": ["youre-not-the-average", "how-we-know", "chai-and-coffee-math", "the-late-dinner-clock"],
+  "related": [
+    "youre-not-the-average",
+    "how-we-know",
+    "chai-and-coffee-math",
+    "the-late-dinner-clock"
+  ],
   "refs": {
     "davidson2014": {
       "title": "Personalizing Behavioral Interventions Through Single-Patient (N-of-1) Trials",
@@ -279,6 +314,37 @@
     "atkinson2015": {
       "title": "True and false interindividual differences in the physiological response to an intervention",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25823596/"
+    },
+    "tucker2025": {
+      "title": "The Effect of the Menstrual Cycle on Energy Intake: A Systematic Review and Meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39008822/"
+    }
+  },
+  "arc": {
+    "point": "Change one thing, switch back and forth at least twice, and score it the same way every day. Don't trust one good night.",
+    "proof": {
+      "text": "Researchers gave 30 adults without diabetes the same meals about a week apart. Each person's glucose response matched only weakly from one time to the next. One reading of your poha tells you very little.",
+      "src": [
+        "hengist2025"
+      ]
+    },
+    "why": {
+      "text": "Your body wobbles from day to day, even when nothing has changed. A single before-and-after mixes that wobble with the real effect. Going back and forth lets the wobble cancel out, so what's left is more likely to be real.",
+      "src": [
+        "atkinson2015"
+      ]
+    },
+    "plan": [
+      "Today, write one question and what 'it worked' means, like sleep up one point.",
+      "Flip a coin for the order: chai after 3 for a week, or none.",
+      "Score sleep 1 to 5 each morning, and do at least two rounds of each."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Your cycle can fake a result. Across 15 sets of data from 330 women, they ate more in the two weeks before a period than in the two weeks after it started. Testing hunger? Mark your period on the log, and run each round across a whole cycle.",
+      "src": [
+        "tucker2025"
+      ]
     }
   }
 }

@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time someone at dinner says 'everyone knows…'",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "myths busted",
     "surprising nutrition facts",
@@ -34,7 +50,14 @@
     "does eating late make you hungrier",
     "nutrition facts that surprised scientists"
   ],
-  "tags": ["science", "myths", "habits", "sleep", "steps", "protein"],
+  "tags": [
+    "science",
+    "myths",
+    "habits",
+    "sleep",
+    "steps",
+    "protein"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-myths",
@@ -292,7 +315,12 @@
     "prompt": "Be my myth-busting older sister who checks the actual studies.\nGround rules: whole foods only, no supplements, no calorie counting, no weight targets, Indian home kitchen friendly, and tell me when something needs a doctor.\nI'll list some 'everyone knows' health beliefs from my family and friends (breakfast, willpower, steps, fasted cardio, protein limits, weekend sleep).\nFor each, tell me what well-run studies found, how sure we are (trial, pooled trials or observational), and one practical takeaway for an Indian home kitchen.\nAsk me three questions first, then go through my list."
   },
   "careLine": "If you have diabetes, heart disease, or take medicines that affect blood sugar or blood pressure, ask your doctor before changing meal timing, exercising fasted or starting a new activity plan. Poor sleep that lasts despite good habits deserves a doctor's visit.",
-  "related": ["how-we-know", "youre-not-the-average", "protein-spread-or-total", "the-late-dinner-clock"],
+  "related": [
+    "how-we-know",
+    "youre-not-the-average",
+    "protein-spread-or-total",
+    "the-late-dinner-clock"
+  ],
   "refs": {
     "sievert2019": {
       "title": "Effect of breakfast on weight and energy intake: systematic review and meta-analysis of randomised controlled trials",
@@ -337,6 +365,33 @@
     "vohs2021": {
       "title": "A Multisite Preregistered Paradigmatic Test of the Ego-Depletion Effect",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34520296/"
+    }
+  },
+  "arc": {
+    "point": "Protect your weeknight sleep, and set up habits that don't need willpower. A Sunday lie-in won't repay the week.",
+    "proof": {
+      "text": "In a lab study of 36 young adults, some got a weekend of catch-up sleep between short nights. Once the short nights came back, their bodies handled sugar worse and they ate more after dinner again.",
+      "src": [
+        "depner2019"
+      ]
+    },
+    "why": {
+      "text": "Sleeping in pushed their body clocks later, so the next short nights landed at a worse time. Short sleep also leaves insulin, the hormone that moves sugar out of your blood, working less well. One weekend didn't store up any protection.",
+      "src": [
+        "depner2019"
+      ]
+    },
+    "plan": [
+      "Pick a weeknight bedtime and set an alarm for thirty minutes before it.",
+      "Put fruit or roasted chana at the front of the shelf, so evenings need no willpower.",
+      "Add one ten-minute walk to a day that has none."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Women and men differed at the weekend. Women got less sleep than men on those catch-up nights, though their eating did settle back to normal and the men's didn't. The groups were small. Either way, the safer bet is the same: guard Monday to Friday.",
+      "src": [
+        "depner2019"
+      ]
     }
   }
 }

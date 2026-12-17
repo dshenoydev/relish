@@ -14,9 +14,24 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When easy runs stop feeling easy",
-  "personas": ["P-X2"],
+  "personas": [
+    "P-X2"
+  ],
   "intents": [
     "always tired runner",
     "tired all the time running",
@@ -34,7 +49,13 @@
     "ferritin test for athletes",
     "iron rich indian food"
   ],
-  "tags": ["iron", "running", "endurance", "women", "vegetarian"],
+  "tags": [
+    "iron",
+    "running",
+    "endurance",
+    "women",
+    "vegetarian"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-marathon",
@@ -228,21 +249,33 @@
     "items": [
       {
         "q": "Why do runners often run low on iron?",
-        "options": ["They eat too much dal", "Periods, training losses and a hepcidin rise", "Running burns iron as fuel"],
+        "options": [
+          "They eat too much dal",
+          "Periods, training losses and a hepcidin rise",
+          "Running burns iron as fuel"
+        ],
         "answer": 1,
         "why": "Menstrual and exercise losses drain iron, and exercise raises hepcidin, which reduces absorption.",
         "src": "sim2019"
       },
       {
         "q": "When is the best time for your chai?",
-        "options": ["With your iron-rich lunch", "Between meals", "It makes no difference with milk"],
+        "options": [
+          "With your iron-rich lunch",
+          "Between meals",
+          "It makes no difference with milk"
+        ],
         "answer": 1,
         "why": "Black tea cut plant iron absorption by 79-94% with a meal, and milk barely changed that.",
         "src": "hurrell1999"
       },
       {
         "q": "Should a tired runner start iron tablets on their own?",
-        "options": ["Yes, more iron is always better", "No: get tested, and take them only if prescribed", "Only in winter"],
+        "options": [
+          "Yes, more iron is always better",
+          "No: get tested, and take them only if prescribed",
+          "Only in winter"
+        ],
         "answer": 1,
         "why": "Iron supplements carry side effects and a risk of iron toxicity; they belong on a clinician's advice.",
         "src": "alaunyte2015"
@@ -260,11 +293,27 @@
       "No iron tablets unless your clinician prescribes them",
       "Missed periods or bone pain: see a sports-medicine doctor"
     ],
-    "shop": ["Kala chana", "Rajma", "Masoor dal", "Ragi flour", "Frozen spinach", "Lemons", "Tomatoes", "Guava", "Amla", "Eggs"],
+    "shop": [
+      "Kala chana",
+      "Rajma",
+      "Masoor dal",
+      "Ragi flour",
+      "Frozen spinach",
+      "Lemons",
+      "Tomatoes",
+      "Guava",
+      "Amla",
+      "Eggs"
+    ],
     "prompt": "Be my practical older sister who reads the research. I'm a runner and I've felt unusually tired, and I want to eat for good iron while I wait for a blood test.\nGround rules: whole foods only, no supplements or iron tablets unless my doctor prescribes them, no calorie counting, mostly vegetarian Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me put one iron-rich food on my plate each day with a vitamin C partner, move my tea and coffee away from meals, and make sure I eat enough on hard training days.\nIf I mention missed periods, stress fractures, heavy bleeding, breathlessness at rest or chest pain, tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Unusual tiredness, breathlessness on easy runs, heavy periods or a racing heart: see your doctor and ask for a blood test that includes ferritin. Take iron tablets only if a clinician prescribes them. Missed periods or a stress fracture: see a sports-medicine doctor.",
-  "related": ["fuel-for-the-work", "vegetarian-and-jain-gaps", "hair-fall-and-food", "marathon-monday"],
+  "related": [
+    "fuel-for-the-work",
+    "vegetarian-and-jain-gaps",
+    "hair-fall-and-food",
+    "marathon-monday"
+  ],
   "refs": {
     "sim2019": {
       "title": "Iron considerations for the athlete: a narrative review",
@@ -289,6 +338,44 @@
     "reds2023": {
       "title": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/"
+    },
+    "alfaro2022": {
+      "title": "Menstrual cycle affects iron homeostasis and hepcidin following interval running exercise in endurance-trained women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36129579/"
+    },
+    "mckay2026": {
+      "title": "Optimizing Iron-Deficiency Screening for Female Athletes: Do We Need to Consider the Menstrual Cycle?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42468924/"
+    }
+  },
+  "arc": {
+    "point": "Easy runs suddenly hard? Ask your doctor for a blood test with ferritin before you change your training or take any iron.",
+    "proof": {
+      "text": "A review of athletes found low iron in about 15 to 35% of women's groups and 5 to 11% of men's. Periods and hard endurance training both drain it.",
+      "src": [
+        "sim2019",
+        "alaunyte2015"
+      ]
+    },
+    "why": {
+      "text": "Iron sits in red blood cells and carries oxygen to your legs, so too little makes easy feel hard. Hard exercise also raises hepcidin, a hormone that lets less iron through the gut wall. Black tea with a meal blocks more of it.",
+      "src": [
+        "sim2019",
+        "hurrell1999"
+      ]
+    },
+    "plan": [
+      "This week, book a blood test and ask for ferritin by name.",
+      "Have kala chana, rajma or masoor daily, with lemon or tomato.",
+      "Move chai to between meals, starting with lunch tomorrow."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "When you test can matter. In 21 trained women runners, iron stores read a little lower in the first days of the cycle. A smaller study of rugby players saw no clear change in stores. So tell your doctor where you are in your cycle, and mention heavy periods.",
+      "src": [
+        "alfaro2022",
+        "mckay2026"
+      ]
     }
   }
 }

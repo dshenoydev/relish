@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The morning after your face went red at the party",
-  "personas": ["P-F2"],
+  "personas": [
+    "P-F2"
+  ],
   "intents": [
     "why does my face turn red when i drink",
     "asian flush",
@@ -34,7 +49,13 @@
     "does drinking less help your heart",
     "daaru peene se chehra laal"
   ],
-  "tags": ["genes", "alcohol", "cancer-risk", "heart", "evidence"],
+  "tags": [
+    "genes",
+    "alcohol",
+    "cancer-risk",
+    "heart",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-treats",
@@ -125,17 +146,17 @@
           "mark": "How much they drank changed the link."
         },
         {
-          "text": "Two copies? The odds were far lower, likely because those men can barely drink at all. The risk lives in the variant plus alcohol.",
+          "text": "Two copies? Men's odds were far lower, likely because they barely drink. Women's were about six times higher, a rough estimate. A red face counts for both.",
           "cue": "🧬 two copies",
           "fact": {
-            "claim": "Same Korean study: men with the AA genotype had an OR of 0.08 (95% CI 0.00-0.35) versus GG.",
+            "claim": "Same Korean study: men with the AA genotype had an OR of 0.08 (95% CI 0.00-0.35) versus GG; women with AA had an OR of 6.18 (95% CI 1.40-19.62). That men with two copies barely drink is our reading.",
             "src": "kor2021"
           },
           "beats": [
-            "Two copies? The odds were far lower, likely because those men can barely drink at all.",
-            "The risk lives in the variant plus alcohol."
+            "Two copies?",
+            "Men's odds were far lower, likely because they barely drink. Women's were about six times higher, a rough estimate. A red face counts for both."
           ],
-          "mark": "the variant plus alcohol"
+          "mark": "A red face counts for both."
         },
         {
           "text": "Honest wobble: a 2023 meta-analysis found this variant pointing the other way, and its genetic test of alcohol itself found no causal link. Method shifts the numbers.",
@@ -313,7 +334,12 @@
     "prompt": "Be my calm, practical older sister who reads the science. My face goes red when I drink, and I want to understand what that means and drink less without being the boring one at parties.\nGround rules: whole foods only, no supplements, no calorie counting, no gene tests, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me with alcohol-free drinks I'd actually enjoy, a pre-party meal plan, and a few easy lines to say when someone offers a drink.\nIf I describe heavy daily drinking, shaking or sweating when I stop, or trouble cutting down, tell me to see a doctor or call a helpline.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Tell your doctor if you flush when you drink. If you drink heavily every day, talk to a doctor before you stop: withdrawal can become life-threatening, and seizures, severe confusion or hallucinations mean call 911. For free, confidential, 24/7 referrals, call SAMHSA at 1-800-662-4357.",
-  "related": ["journey-of-alcohol", "dry-month-plate", "office-party-december", "your-dna-is-not-a-meal-plan"],
+  "related": [
+    "journey-of-alcohol",
+    "dry-month-plate",
+    "office-party-december",
+    "your-dna-is-not-a-meal-plan"
+  ],
   "refs": {
     "ald2021": {
       "title": "Origin and Spread of the ALDH2 Glu504Lys Allele",
@@ -338,6 +364,40 @@
     "samhsa": {
       "title": "SAMHSA's National Helpline",
       "url": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+    },
+    "bagnardi2013": {
+      "title": "Light alcohol drinking and cancer: a meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22910838/"
+    }
+  },
+  "arc": {
+    "point": "If one drink turns your face red, drink less or skip it, and tell your doctor. It can be a warning, not a party trick.",
+    "proof": {
+      "text": "A Korean study compared 783 people with food-pipe cancer to 8,732 without it. One copy of the gene change behind many flushes went with nearly three times the odds, in men and women.",
+      "src": [
+        "kor2021"
+      ]
+    },
+    "why": {
+      "text": "Your liver turns alcohol into acetaldehyde, a toxic chemical, and an enzyme called ALDH2 clears it. A gene change common in East Asia slows that enzyme, so the toxic part builds up and the face flushes. That build-up may explain the cancer link.",
+      "src": [
+        "ald2021",
+        "kor2021",
+        "brooks2009"
+      ]
+    },
+    "plan": [
+      "Before the next party, pick an alcohol-free drink you actually like.",
+      "At your next check-up, say: my face goes red when I drink.",
+      "Drink heavily every day? Talk to a doctor before you stop; stopping suddenly can be dangerous."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "In the Korean study, women with one copy had about three times the odds, and women with two copies about six times, though that second figure is a rough estimate. Separately, even light drinking was linked to slightly more breast cancer. So a red face matters just as much for you.",
+      "src": [
+        "kor2021",
+        "bagnardi2013"
+      ]
     }
   }
 }

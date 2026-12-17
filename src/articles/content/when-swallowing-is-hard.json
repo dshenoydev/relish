@@ -14,9 +14,26 @@
   },
   "kind": "life",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time swallowing changes, after a stroke or with age or illness",
-  "personas": ["P-B23", "P-B22", "P-B24"],
+  "personas": [
+    "P-B23",
+    "P-B22",
+    "P-B24"
+  ],
   "intents": [
     "trouble swallowing",
     "dysphagia diet",
@@ -35,7 +52,13 @@
     "nigalne mein dikkat",
     "food comes back through my nose"
   ],
-  "tags": ["swallowing", "stroke", "older-adults", "caregiving", "disability"],
+  "tags": [
+    "swallowing",
+    "stroke",
+    "older-adults",
+    "caregiving",
+    "disability"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-rasam",
@@ -294,7 +317,12 @@
     "prompt": "Be my food coach. Someone in my family has swallowing problems, and a speech and language therapist has given (or will give) a texture level for food and drinks.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, never suggest a texture level or how to thicken drinks, and always say 'check this with the therapist' for any dish.\nHelp me list our usual home dishes, so I can ask the therapist which ones fit, and how to keep the flavour (spices, lemon, tadka) within their advice.\nRemind me of the warning signs that mean calling the doctor.\nAsk me three questions first, then help me prepare for the next therapist visit."
   },
   "careLine": "Only a speech and language therapist sets food and drink textures. Coughing or choking at meals, or chest infections that keep coming back: see a doctor soon. Choking that stops someone breathing or speaking: call 911.",
-  "related": ["feeding-a-parent", "dementia-at-the-table", "parkinsons-plate-and-pills", "one-hand-kitchen"],
+  "related": [
+    "feeding-a-parent",
+    "dementia-at-the-table",
+    "parkinsons-plate-and-pills",
+    "one-hand-kitchen"
+  ],
   "refs": {
     "nhsDysphagia": {
       "title": "Dysphagia (swallowing problems) (NHS)",
@@ -311,6 +339,39 @@
     "cichero2017": {
       "title": "Development of International Terminology and Definitions for Texture-Modified Foods and Thickened Fluids Used in Dysphagia Management: The IDDSI Framework",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27913916/"
+    },
+    "li2025": {
+      "title": "Effectiveness of the \"CEME\" oral health intervention program for preventing stroke-associated pneumonia in patients with post-stroke dysphagia: a randomized controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41345604/"
+    },
+    "berglund2017": {
+      "title": "Sex differences in the presentation of stroke",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28364868/"
+    }
+  },
+  "arc": {
+    "point": "Coughing or choking at meals? See a doctor soon and ask for a swallowing assessment. Never guess the food texture yourself.",
+    "proof": {
+      "text": "In a trial of 84 people with swallowing trouble after a stroke, half got extra mouth cleaning, mouth exercises, massage and safe-swallowing lessons. About 10% caught pneumonia, against 32% with usual mouth care.",
+      "src": [
+        "li2025"
+      ]
+    },
+    "why": {
+      "text": "Food and air share one doorway in your throat. Normally a flap covers the windpipe as you swallow. When that timing slips, bits of food, drink or spit can slide into the lungs, carrying mouth germs with them. That can start pneumonia.",
+      "src": []
+    },
+    "plan": [
+      "Call the doctor this week, and describe the coughing at meals.",
+      "Ask the therapist to write down the food and drink level, then keep it on the fridge.",
+      "Clean teeth or dentures after every meal, starting today."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Swallowing trouble often follows a stroke, and a review says women's strokes more often show up in less typical ways, such as confusion or being hard to wake. That can delay care. If Amma suddenly seems confused or drowsy, call 911 straight away.",
+      "src": [
+        "berglund2017"
+      ]
     }
   }
 }

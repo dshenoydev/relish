@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When someone says vegetarians adapted to need no fish",
-  "personas": ["P-F2"],
+  "personas": [
+    "P-F2"
+  ],
   "intents": [
     "do indians convert omega 3 better",
     "vegetarian omega 3 gene",
@@ -33,7 +48,14 @@
     "fish oil or flax",
     "south asian genes fat metabolism"
   ],
-  "tags": ["genes", "fats", "omega-3", "vegetarian", "pregnancy", "evidence"],
+  "tags": [
+    "genes",
+    "fats",
+    "omega-3",
+    "vegetarian",
+    "pregnancy",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-gaps",
@@ -308,7 +330,12 @@
     "prompt": "Be my calm, practical older sister who reads the science. I've heard that South Asian vegetarians have genes that make plant omega-3 enough, and I want to know how to cover omega-3 fats with food.\nGround rules: whole foods only, no supplements unless my doctor suggests them, no calorie counting, no gene tests, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me add plant omega-3 foods like alsi, walnuts, halim seeds and mustard oil to normal meals, and tell me where fish or eggs could fit if I eat them.\nIf I'm pregnant or planning a pregnancy, tell me to ask my OB about DHA.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you're pregnant, planning a pregnancy or breastfeeding, ask your OB or a registered dietitian about DHA from fish or an algal source. Anyone with a heart condition or on blood thinners should check with their doctor before changing fats or adding any product.",
-  "related": ["vegetarian-and-jain-gaps", "why-we-skip-powders", "your-dna-is-not-a-meal-plan", "the-mthfr-industry"],
+  "related": [
+    "vegetarian-and-jain-gaps",
+    "why-we-skip-powders",
+    "your-dna-is-not-a-meal-plan",
+    "the-mthfr-industry"
+  ],
   "refs": {
     "kothapalli2016": {
       "title": "Positive Selection on a Regulatory Insertion-Deletion Polymorphism in FADS2 Influences Apparent Endogenous Synthesis of Arachidonic Acid",
@@ -337,6 +364,39 @@
     "and2014": {
       "title": "Position of the Academy of Nutrition and Dietetics: nutritional genomics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24439821/"
+    },
+    "burdge2002": {
+      "title": "Conversion of alpha-linolenic acid to eicosapentaenoic, docosapentaenoic and docosahexaenoic acids in young women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12323090/"
+    }
+  },
+  "arc": {
+    "point": "Skip the \"fat gene\" test. Eat plant omega-3 foods like alsi and walnuts most weeks, whatever your genes say.",
+    "proof": {
+      "text": "In 234 mostly vegetarian people in India, 68% had two copies of a small gene insertion, against 18% of 311 people in the US. Carriers had 8% more of one omega-6 fat in their blood.",
+      "src": [
+        "kothapalli2016"
+      ]
+    },
+    "why": {
+      "text": "Your body stretches short plant fats into longer ones. This insertion seems to speed up the omega-6 line. DHA, the omega-3 your brain uses, sits on another line, and very little plant omega-3 makes it that far. Eating ready-made DHA raises blood levels more reliably.",
+      "src": [
+        "kothapalli2016",
+        "brenna2009"
+      ]
+    },
+    "plan": [
+      "Add ground alsi or a few walnuts to breakfast three times this week.",
+      "Cook one sabzi this week in mustard oil, if you like the taste.",
+      "If you already eat fish or eggs, keep them in this week's meals."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "A small tracer study in young women estimated that about 9% of plant omega-3 became DHA, possibly more than in men. In pregnancy, a baby's brain gathers DHA mostly in the last three months. Pregnant or planning? Ask your OB what source of DHA suits you.",
+      "src": [
+        "burdge2002",
+        "lauritzen2016"
+      ]
     }
   }
 }

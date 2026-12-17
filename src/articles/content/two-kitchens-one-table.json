@@ -9,9 +9,26 @@
   ],
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any weeknight when 'what's for dinner' means 'whose dinner'",
-  "personas": ["P-I50", "P-I74", "P-H9"],
+  "personas": [
+    "P-I50",
+    "P-I74",
+    "P-H9"
+  ],
   "intents": [
     "i'm half korean half mexican what do we cook",
     "mixed race family food",
@@ -31,7 +48,13 @@
     "raising kids with two food cultures",
     "kids made fun of my lunch"
   ],
-  "tags": ["heritage", "family", "mixed-heritage", "weeknight", "kids"],
+  "tags": [
+    "heritage",
+    "family",
+    "mixed-heritage",
+    "weeknight",
+    "kids"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-sunday-pot",
@@ -199,21 +222,33 @@
     "items": [
       {
         "q": "Food fights in a mixed-heritage home mean…",
-        "options": ["The relationship is failing", "You're normal; how you handle them shapes your family identity", "One cuisine has to win"],
+        "options": [
+          "The relationship is failing",
+          "You're normal; how you handle them shapes your family identity",
+          "One cuisine has to win"
+        ],
         "answer": 1,
         "why": "In Polish-Irish couples, food carried tensions, and how they were handled helped form a shared family identity.",
         "src": "rogan2018"
       },
       {
         "q": "What do Latin American, Asian and African heritage diets share?",
-        "options": ["An emphasis on healthy plant foods", "Deep frying", "Nothing"],
+        "options": [
+          "An emphasis on healthy plant foods",
+          "Deep frying",
+          "Nothing"
+        ],
         "answer": 0,
         "why": "They differ in flavours but share an emphasis on healthful plant foods.",
         "src": "leblanc2024"
       },
       {
         "q": "One side of the family is Asian American. When does guidance suggest considering a diabetes test?",
-        "options": ["Only at BMI 30", "From a BMI of 23", "Never"],
+        "options": [
+          "Only at BMI 30",
+          "From a BMI of 23",
+          "Never"
+        ],
         "answer": 1,
         "why": "Testing should be considered from BMI 23; a cut-off of 25 would miss 36% of new cases.",
         "src": "hsu2015"
@@ -247,7 +282,12 @@
     "prompt": "Be my warm, practical older sister. Our household has two food cultures, and dinner has become a negotiation.\nGround rules: whole foods only, no supplements, no calorie counting, respect both families' dishes and any faith or allergy rules, and tell me when something needs a doctor.\nHelp me set up a weekly rotation, find the ingredients both cuisines share, and invent two 'third cuisine' dinners that mix them, each with half the plate vegetables.\nAlso suggest a kind way to involve the kids and both sets of grandparents.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Cooking for someone with an allergy, coeliac disease or a faith rule: ask them first, and when in doubt, leave it out. If diabetes or blood pressure runs on either side, ask your doctor what to screen for and when.",
-  "related": ["in-laws-kitchen", "grandmas-food-isnt-the-problem", "back-to-school-lunches", "many-kitchens"],
+  "related": [
+    "in-laws-kitchen",
+    "grandmas-food-isnt-the-problem",
+    "back-to-school-lunches",
+    "many-kitchens"
+  ],
   "refs": {
     "rogan2018": {
       "title": "Intercultural household food tensions: a relational dialectics analysis (Eur J Marketing 2018)",
@@ -264,6 +304,30 @@
     "hsu2015": {
       "title": "BMI Cut Points to Identify At-Risk Asian Americans for Type 2 Diabetes Screening (Diabetes Care 2015)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4392932/"
+    },
+    "thompson2012": {
+      "title": "Bean and rice meals reduce postprandial glycemic response in adults with type 2 diabetes: a cross-over study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22494488/"
     }
+  },
+  "arc": {
+    "point": "Give each kitchen its own nights, then invent dishes from what both share. Beans, greens and grains are usually the common ground.",
+    "proof": {
+      "text": "Shared basics hold up well. In a small trial, 17 adults with type 2 diabetes ate rice alone or rice with beans. With beans, their blood sugar stayed lower from an hour and a half after eating.",
+      "src": [
+        "thompson2012"
+      ]
+    },
+    "why": {
+      "text": "A 2024 paper compared Latin American, Asian and African heritage diets. The flavours differ, but all lean on healthy plant foods. So rajma, black beans and lentils can swap places in each other's dishes, and nobody's food has to be the odd one out.",
+      "src": [
+        "leblanc2024"
+      ]
+    },
+    "plan": [
+      "This Sunday, write whose food is on which night, plus one kids' pick.",
+      "Ask both families their rules first: faith, allergies, no beef, no pork.",
+      "Make one mix this week, like rajma in tortillas or sabzi over rice noodles."
+    ]
   }
 }

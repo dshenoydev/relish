@@ -48,7 +48,7 @@ await send("Page.enable");
 await send("Emulation.setDeviceMetricsOverride", { width, height: vh, deviceScaleFactor: 1, mobile: width < 700 });
 if (width < 700) await send("Emulation.setUserAgentOverride", { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" });
 // the reader's world, and no first-visit question in the way
-await send("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("relish.world",${JSON.stringify(world)})}catch(e){}` });
+await send("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("relish.world",${JSON.stringify(world)});localStorage.getItem("relish.start")||localStorage.setItem("relish.start",JSON.stringify({seen:"test"}))}catch(e){}` });
 
 const AUDIT = `(() => {
   const W = innerWidth, out = { scrollW: document.documentElement.scrollWidth, docH: document.documentElement.scrollHeight, h1: [...document.querySelectorAll('h1')].map(h => h.textContent.trim().slice(0, 60)), overflow: [], overlaps: [] };

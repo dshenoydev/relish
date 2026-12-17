@@ -2,7 +2,7 @@
 // core sections as single-link cards. First viewport: nav + search + 4 cards = 6 entities at 390 and 1280 wide.
 // Below the fold, a short "how Relish works" row (text only) and the footer. Both worlds: words as {real, cozy} pairs,
 // visuals as an openly licensed photo with its credit (Grounded) or an illustration (Approachable). The finder's catalog loads only on focus.
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
@@ -10,7 +10,9 @@ import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
 import HOME_REAL from "./home-real.json";
+import { wantStart } from "../start/want.js";
 import "./home.css";
+const First = lazy(() => import("../first/First.jsx"));   // first visit only
 
 // [path, line icon, cozy illustration, title pair, one-line pair]
 const ENTRIES = [
@@ -60,6 +62,7 @@ function EntryCard({ to, icon, img, title, line }) {
 }
 
 export default function Home() {
+  const [start, setStart] = useState(wantStart);
   useEffect(() => {
     const prev = document.title;
     document.title = "Relish · whole foods, honestly";
@@ -95,6 +98,7 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
+      {start && <Suspense fallback={null}><First onClose={() => setStart(false)} /></Suspense>}
     </div>
   );
 }

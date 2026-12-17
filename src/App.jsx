@@ -9,6 +9,7 @@ import SafetyNet from './ui/SafetyNet';
 import { bootAccounts } from './account/boot';
 
 const Home = lazy(() => import('./home/Home'));
+const First = lazy(() => import('./first/First'));
 const ConsultPage = lazy(() => import('./home/ConsultPage'));
 const TrackPage = lazy(() => import('./home/TrackPage'));
 const DiyaPage = lazy(() => import('./home/DiyaPage'));
@@ -56,6 +57,7 @@ export default function App() {
       <Route path="/lean" element={L(<TrackPage id="lean" />)} />
       <Route path="/strength" element={L(<TrackPage id="strength" />)} />
       <Route path="/longevity" element={L(<TrackPage id="longevity" />)} />
+      <Route path="/start" element={L(<First mode="page" />)} />
       <Route path="/welcome" element={<WelcomePage />} />
       <Route path="/consult" element={L(<ConsultPage />)} />
       <Route path="/diya" element={L(<DiyaPage />)} />

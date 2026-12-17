@@ -2,6 +2,15 @@ These are changes made on defaults, without asking, because they concern interna
 local commits on `v2/clean` and `feat/og-cutesy`, deployed to the two previews, and none is pushed. To undo one, revert the
 commit named.
 
+### 2026-12-17: a first visit of two or three questions
+- **What:** a new visitor sees one question per screen, three answers, and one answer already chosen for people who are not sure. Two taps on Continue reach a useful answer. The same version runs on both previews. Code: `src/first/`.
+- **Measured on a phone, shortest way to an answer:** before, 12 screens, 11 taps and about 610 words, with up to 13 buttons and links on one screen. After, 3 screens, 2 taps and about 130 words, with 7 at first.
+- **Why each choice:** one question per page follows the UK government's design manual (our teardown `research/23-design/w3-teardowns.md`, section 16). Three answers first, the rest behind a named "More" link: long lists tire people most when they do not yet know what they want (Chernev 2015, read as an abstract), though the average effect across studies is close to zero (Scheibehenne 2010), so nothing is removed. "Skip" is always in the corner, because hiding the "no" makes people say yes without meaning it (Nouwens 2020).
+- **Never chosen for the visitor:** anything about health, weight, pregnancy or an eating disorder. Those screens have no suggestion, and the safety question shows all its answers at once.
+- **Objects:** one or two of our own 3D renders fly in, take about a second and never cover a button. They stay still for "reduced motion" and "Keep things still" (now on v2 too).
+- **The old tour** still exists, at "Show me around" in the og menu. The separate pop-up asking which look you prefer now waits for the second visit.
+- **Reverse:** og, set `FIRST_VISIT = "tour"` in `src/home/OgHome.jsx`. v2, remove the `First` line in `src/home/Home.jsx`.
+
 ### 2026-12-17 (later): the full-paper fix list, audited after the article rewrite
 - **What:** all 126 non-myth rows in `research/sources-reread-problems-2026-12-14.md` compared with the current text.
   98 were reworded, and each new wording was read against the recorded finding. 28 kept their wording: myths the

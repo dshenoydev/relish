@@ -2,6 +2,7 @@
 // logo + "Menu" on phones. The whole bar is one entity for the 6-entity rule (data-group). `here` is the current
 // section's path; `extra` is a page-specific control (e.g. the article voice picker) at the right end;
 // `tone="dark"` for dark pages (arcade).   <TopBar here="/articles" />    <TopBar here="/play" tone="dark" extra={…} />
+import { isStill, setStill } from "./still.js";
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Icon from "./Icon.jsx";
@@ -51,6 +52,7 @@ function Menu({ label, icon, links, here, sections }) {
     <details className="rl-menu" ref={ref}>
       <summary className="rl-key"><Icon name={icon} size={18} /><span>{label}</span></summary>
       <div className="rl-menu-pop">
+        <button type="button" className="rl-menu-still" aria-pressed={isStill()} onClick={() => setStill(!isStill())}>{isStill() ? "Motion is off: turn it on" : "Keep things still"}</button>
         {sections.map(([title, list], i) => (
           <div key={title || i}>
             {i > 0 && <div className="rl-menu-sep" />}

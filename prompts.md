@@ -586,3 +586,19 @@ No red squiggle under vocab words → looks like an error, make it a clean under
 12. Vocabulary words: a clean thin underline instead of the red squiggle, and many more words with definitions.
 
 Not covered by this message: a custom domain or launch, git push (still held), sending anything to Diya, or using Diya's name or photo anywhere new.
+
+## 2026-12-17 ~04:40 UTC - Amit, to the master session (verbatim)
+"The plate itself could be more 3D. The intro questionnaire for people accessing the site for the first time is still too overwhelming; remember we want to use the UI UX research we did there too; having 3D things fly in; fewer choices, having a choice pre-selected, or revealing other choices on scroll or whatever approach is best? Also what happened to the "getting nutrition certified" guide I asked for?"
+
+**Master's reading (mine, NOT his words).**
+1. **First-visit questionnaire.** Use our own research (research/23-design) and say which finding drives each choice. Starting design: one question per screen, at most 3 questions before the site opens, 2-3 options visible with a sensible one pre-selected, the rest behind "more options" (a visible control, not only scroll, since hidden options get missed), "Skip" always in view, everything changeable later. Pre-select only preferences such as look or topic; never pre-select anything about health, body, diet or data consent. Ask anything else later, where it is needed. Record before and after: screens, choices, words, taps to reach the site.
+2. **3D objects fly in**, one or two per question, matching it (a bowl, a lemon, a spoon), about a second, never blocking a tap; still version for reduced motion and "Keep things still". Keep it light on a phone.
+3. **The plate in real 3D**: depth, rim, shadows, foods with height sitting on it, gentle tilt or turn, pieces dropping in when added and growing when the portion grows. Delete and portion controls must keep working by touch and keyboard. Flat fallback for weak devices.
+4. **"Get Nutrition Certified" was never built.** The research landed 14 Dec in inbox/nutrition-cert (1,574 cards, checklists per route); docs/cert-atlas-plan.md gives this session the tab. Build it now, opening on the tickable checklist per route he asked for (words: entries of 2026-12-13). Start with the US, UK and India routes, then the rest. Publish only claims read at source; hold what is tagged SUMMARY or NOT READ, the OpenStax-derived numbers and anything flagged for expert review. Re-check fees, dates and eligibility on the official page and show the date checked. No copy naming Diya or inviting people to join Diya until Diya agrees.
+
+Amit, minutes later (verbatim): "That should be an additional tab in Reliah"
+**Master's reading:** "Get Nutrition Certified" is its own tab in the main navigation of Relish, on phone and desktop, on both v2 and og; not a separate site and not buried under another tab.
+
+## 2026-12-17 ~05:00 UTC - Amit, to the master session: deep cards for every vitamin and nutrient
+His exact words: C:\Temp\relish-nutrient-cards\PROMPTS.md. Master's reading and card contract: BRIEF.md beside it.
+**Your part:** a new session, `relish-nutrient-cards` (developer account), writes the content for all 78 nutrients and delivers to C:\Temp\relish-nutrient-cards\deliver\, beta-carotene first. You build the page: 3D viewer with several views and an atom view (three.js is already in the site), name and journey visible, everything else in drop-downs, similar compounds linked. Build it on beta-carotene, then add each batch as it lands, v2 and og. Only claims marked FULL or opened database records go live. Done = all 78 live. This comes after the questionnaire and the certification tab.

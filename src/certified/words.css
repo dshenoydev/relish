@@ -1,0 +1,11 @@
+.wd-term { display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-thickness: .09em; text-underline-offset: .2em; cursor: help; }
+.wd-term:hover, .wd-term:focus-visible { background: color-mix(in srgb, currentColor 12%, transparent); }
+.wd-card { position: fixed; box-sizing: border-box; width: min(19rem, calc(100vw - 16px)); overflow: auto; margin: 0; padding: 10px 14px 14px; border: 1px solid var(--rl-line, #ddd); border-radius: 14px; background: var(--rl-card, #fff); color: var(--rl-ink, #1c1a17); box-shadow: 0 10px 30px rgb(0 0 0 / .28); font: 400 15px/1.5 var(--rl-sans, system-ui); text-align: left; text-shadow: none; outline: none; animation: wd-in .16s ease-out; }
+.wd-head { display: flex; align-items: center; gap: 10px; }
+.wd-head strong { flex: 1; font-size: 17px; }
+.wd-card p { margin: 6px 0 0; }
+.wd-btn { min-width: 44px; min-height: 44px; padding: 0 10px; border: var(--rl-bw, 1px) solid var(--rl-line, #ddd); border-radius: 12px; background: none; color: inherit; font: 600 14px var(--rl-sans, system-ui); cursor: pointer; }
+.wd-src { margin-bottom: 0; font-size: 13px; color: var(--rl-muted, #666); }
+.wd-src a { color: var(--rl-accent, #2f6b3f); }
+@keyframes wd-in { from { opacity: 0; transform: scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .wd-card { animation: none; } }

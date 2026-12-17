@@ -1,4 +1,6 @@
-// The world pantry (docs/plate-builder.md "World foods"): ~5,800 more foods from USDA FNDDS 2021–2023 (dishes as eaten:
+// The world pantry (docs/plate-builder.md "World foods"). more-foods.json (scripts/plate/build-more-foods.mjs) adds USDA SR
+// Legacy ("sr:"), dishes summed from weighed ingredients ("rel:"), everyday names, diet marks and cuisine shelves.
+// world-foods.json: ~5,800 foods from USDA FNDDS 2021–2023 (dishes as eaten:
 // biryani, dal, idli, pho, pad thai, sushi, tamales…, with USDA portion weights) and IFCT 2017 (Indian foods with local
 // names). world-foods.json is ~1.4 MB, so it is a separate chunk loaded only when a search misses the core list or a
 // saved/shared plate uses a world food. Matches are registered with lib.registerFoods, so every total works unchanged.
@@ -17,10 +19,10 @@ const expand = (data) => (row) => {
   return {
     k, name, e, g, hep, n, ml: ml || null, mlFrom: mlFrom || null, p: p || [],
     aka: aka ? aka.split("|") : [],
-    cite: isF
+    cite: k.startsWith("sr:") ? { label: `USDA SR Legacy ${code}`, url: `https://fdc.nal.usda.gov/food-details/${fdc}/nutrients` } : k.startsWith("rel:") ? { label: "Relish estimate: a usual recipe, each ingredient's numbers from USDA or IFCT", url: null } : isF
       ? { label: `USDA FNDDS ${code}`, url: `https://fdc.nal.usda.gov/food-details/${fdc}/nutrients` }
       : { label: `IFCT 2017 ${code}`, url: data.sources.ifct.url },
-    source: isF ? data.sources.fndds.name : data.sources.ifct.name,
+    source: k.startsWith("sr:") ? data.sources.sr.name : k.startsWith("rel:") ? "Relish estimate from weighed ingredients" : isF ? data.sources.fndds.name : data.sources.ifct.name,
   };
 };
 
@@ -28,17 +30,42 @@ const expand = (data) => (row) => {
 export async function loadWorld() {
   if (cache) return cache;
   if (!loading) {
-    loading = import("./world-foods.json").then((m) => {
-      const data = m.default || m;
-      const foods = data.foods.map(expand(data));
+    loading = Promise.all([import("./world-foods.json"), import("./more-foods.json")]).then(([m, x]) => {
+      const data = m.default || m, extra = x.default || x;
+      const foods = [...data.foods.map(expand(data)), ...extra.foods.map(expand(extra))];
+      const byKey = new Map(foods.map((f) => [f.k, f]));
+      for (const [k, names] of Object.entries(extra.alias)) byKey.get(k)?.aka.push(...names.split("|"));
+      // our own dishes carry their ingredients, so they can be split on the plate like any other dish
+      for (const [k, ing] of Object.entries(extra.ing)) byKey.get(k).dish = { serves: 1, estimated: false, partial: [], combo: null, ingredients: ing.map(([ik, g]) => ({ k: ik, q: g, unit: "g", grams: g })) };
+      const diet = new Map();
+      for (const d of ["l", "v"]) for (const k of extra.diet[d].split(" ")) diet.set(k, d);
       const rows = foods.map((f) => ({ f, names: [norm(f.name), ...f.aka.map(norm)] }));
-      cache = { foods, rows, byKey: new Map(foods.map((f) => [f.k, f])), sources: data.sources };
+      cache = { foods, rows, byKey, diet, shelves: new Map(extra.shelves.map((s) => [s.id, s.foods])), sources: { ...data.sources, ...extra.sources } };
       return cache;
-    });
+    }).catch((e) => { loading = null; throw e; });
   }
   return loading;
 }
 export const worldLoaded = () => !!cache;
+/** Register foods, and the ingredients of our own dishes with them. */
+function register(list) {
+  const parts = list.flatMap((f) => (f.dish ? f.dish.ingredients.map((x) => x.k) : [])).filter((k) => !food(k)).map((k) => cache.byKey.get(k)).filter(Boolean);
+  registerFoods([...parts, ...list]);
+}
+
+/** One page of the pantry: { list: [{ f, d }], total }. With q the shelf is ignored. diet "l" also includes vegan foods. */
+export async function browsePantry({ shelf = "", diet = "", q = "", limit = 24 } = {}) {
+  const w = await loadWorld();
+  let all;
+  if (q.trim().length > 1) {
+    const core = searchCore(q, 60).filter((f) => !f.k.includes(":"));
+    all = [...core, ...scoreRows(w.rows, q, 600).map((h) => h.f)];
+  } else all = (w.shelves.get(shelf) || []).map((k) => w.byKey.get(k) || food(k)).filter(Boolean);
+  all = all.filter((f) => !diet || w.diet.get(f.k) === "v" || (diet === "l" && w.diet.get(f.k) === "l"));
+  const page = all.slice(0, limit);
+  register(page.filter((f) => f.k.includes(":")));
+  return { list: page.map((f) => ({ f, d: w.diet.get(f.k) || "" })), total: all.length };
+}
 
 // ---------- search (same scoring idea as lib.search: exact > starts with > every word > contains)
 const norm = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9% ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -59,7 +86,8 @@ function scoreRows(rows, text, limit) {
       else if (q.length > 3 && ns.includes(qj)) best = Math.max(best, 40);
     }
     // prefer foods with household measures (they can be measured in cups/pieces) and shorter names
-    if (best) scored.push([best + (f.ml || f.p.length ? 2 : 0), f]);
+    // and our own dishes over a table's near-miss; the older SR table gives way to the survey table on a tie
+    if (best) scored.push([best + (f.ml || f.p.length ? 2 : 0) + (f.k.startsWith("rel:") ? 3 : f.k.startsWith("sr:") ? -3 : 0), f]);
   }
   return scored.sort((a, b) => b[0] - a[0]).slice(0, limit).map(([s, f]) => ({ f, score: s }));
 }
@@ -68,7 +96,7 @@ function scoreRows(rows, text, limit) {
 export async function searchWorldOnly(text, limit = 6) {
   const w = await loadWorld();
   const hits = scoreRows(w.rows, text, limit).map((h) => h.f);
-  registerFoods(hits);
+  register(hits);
   return hits;
 }
 
@@ -90,10 +118,10 @@ export async function bestWorld(text) {
 
 /** Make sure these food keys exist in the registry (world foods load on demand; dish:… keys come from dish.js). */
 export async function ensureFoods(keys) {
-  const need = [...new Set(keys)].filter((k) => k && !food(k) && /^(fndds|ifct):/.test(k));
+  const need = [...new Set(keys)].filter((k) => k && !food(k) && /^(fndds|ifct|sr|rel):/.test(k));
   if (!need.length) return [];
   const w = await loadWorld();
   const found = need.map((k) => w.byKey.get(k)).filter(Boolean);
-  registerFoods(found);
+  register(found);
   return found;
 }

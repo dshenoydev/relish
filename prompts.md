@@ -554,3 +554,35 @@ I think it would be cool if the whole site could sort of have cute little, at le
 4. **Khan Academy and AI-era design**: what it gets right, what is dated; AI-era ideas to TEST, not assume: elements revealed one at a time, personalisation, a horizontal "book" scroll. Note the evidence (usability studies generally find horizontal scrolling is missed or disliked on the web), so run it as an experiment on one section (e.g. an article read as a book) with a measured comparison, not a sitewide switch.
 5. **Cutesy mode: interactive cooking verbs as UI** - salt a passage (highlight), season (annotate), mix (combine two cards), batch (save a set) - small playful icons that teach the real kitchen action as you use them. Cutesy mode only; professional mode keeps plain controls. Each verb's micro-lesson cited.
 6. This is research plus design; run it as a research swarm with forced-novelty cycles; deliver the teardown gallery and the rules on the dev dashboard, then apply the rules to the build already in progress.
+
+## 2026-12-16 ~22:50 UTC - Amit, to the master session (verbatim)
+"Make the point, support the point, why, and then give the plan, to make articles more instructive than informative? Also so many studies are about boys and men; we need more female studies, and for when boys and men are cited, there should still be a takeaway for women; when clicking on the meet diya button it shoulf actually route to meeting diya page "Sign up for the consultation" should route to the right page. Build your own plate page is broken; fix; articles also arent rendering properly, the 4th article has a really long square to click incorrectly; also some articles have strange illustrations, like  "Thr Long Game" and "Just Lean Out"; make all illustrations properly match the title and have positive energy; objects generally make better subjects instead of people. Also on thr landing page, "Things you've been told, rechecked" thr font is white on white so it doesnt look good, also the first font is good "The noise stopped here." Thinner elongated elegant fonts are better, the Relish logo needs to be fixed to be like the original as well
+
+Build your plate: delete button for foods, and be able to increase portion sizes without re-adding a food.
+Widen range of foods for BuildMyPlate: American foods and vegan/veg options, exotic foods; should be exhaustive and capture all niches
+https://v2.relish-nutrient-atlas.pages.dev/plate/build page is not showing up.
+No red squiggle under vocab words → looks like an error, make it a clean underline instead, and more words can have that description"
+
+**Master's reading (mine, NOT his words).** Site he is looking at: v2.relish-nutrient-atlas.pages.dev (the v2/clean line). Fix it there; carry shared fixes to og.
+
+*A. Broken, do first and redeploy v2 as soon as these work*
+1. `/plate/build` does not show up. The server returns 200 with a normal shell (checked 22:50 UTC), so the failure is probably in the browser: reproduce it with the console open, on phone and desktop, fresh profile and returning visitor.
+2. "Meet Diya" goes to the meet-Diya page; "Sign up for the consultation" goes to the consultation sign-up page. Then check every button and link on the site with a script.
+3. Articles not rendering properly; the 4th article card has an over-long square clickable area. Check every card and every article at both widths.
+4. Landing section "Things you've been told, rechecked": white text on white. Fix, and run a contrast check over every page (WCAG AA, 4.5:1 for body text).
+
+*B. Plate builder*
+5. A delete button per food, and portion up/down on a food already on the plate, with totals updating. Works by touch and keyboard.
+6. A far wider food list: everyday American, vegan and vegetarian, and foods from many world cuisines and niches. "Exhaustive" = import from USDA FoodData Central (check its terms) with search, aliases and filters, not hand-typed. Nutrient values come from the source record, with its id; missing values show as missing, not zero. Publish a coverage table by cuisine and diet so gaps are visible. relish-food-worlds' package is staged at C:\Temp\food-worlds\deliver\ (README first).
+
+*C. Articles*
+7. New structure for every article: the point, the support, why (mechanism), then the plan (what to do this week). Instructive, not just informative. Rewrite one, check it reads well, then do the rest.
+8. Women: add more studies in women and girls. Search for them properly, including menstrual cycle, pregnancy, perimenopause and menopause where relevant. Where a cited study is only or mostly in men, say so (n, sex split) and give a takeaway for women that is labelled as what the evidence does or does not support. Never present a male-only result as shown in women; "not tested in women" plus a sensible cautious step is a valid takeaway. Put a count of sex split across all cited studies on the dev dashboard.
+
+*D. Look*
+9. Illustrations: redo "The Long Game" and "Just Lean Out", then audit all against two tests: matches the title, positive energy. Prefer objects over people.
+10. Type: he likes the font of "The noise stopped here." Use it (or a thinner, taller, elegant companion) for headings throughout; keep body text readable.
+11. Logo: restore it to match the original. Find the original in git history or assets and compare side by side.
+12. Vocabulary words: a clean thin underline instead of the red squiggle, and many more words with definitions.
+
+Not covered by this message: a custom domain or launch, git push (still held), sending anything to Diya, or using Diya's name or photo anywhere new.

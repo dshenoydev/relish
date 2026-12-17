@@ -20,12 +20,12 @@ export function Nutrition({ plate, t, showEnergy }) {
           {rows.map(([k, n]) => (
             <tr key={k}>
               <th scope="row">{n.label}</th>
-              <td>{fmt(t[k], t[k] < 10 ? 1 : 0)} {n.unit}{!t.known[k] && <span className="bp-unk" title="USDA did not measure this for at least one food on the plate"> *</span>}</td>
+              <td>{fmt(t[k], t[k] < 10 ? 1 : 0)} {n.unit}{!t.known[k] && <span className="bp-unk" title="No published number for at least one food on the plate"> *</span>}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      {rows.some(([k]) => !t.known[k]) && <p className="bp-note">* USDA did not measure this nutrient for at least one food here, so the real amount is higher.</p>}
+      {rows.some(([k]) => !t.known[k]) && <p className="bp-note">* The food table has no number for this nutrient in at least one food here, so the real amount may be higher.</p>}
       {showEnergy && (
         <>
           <h3 className="bp-h3">Where the energy comes from</h3>

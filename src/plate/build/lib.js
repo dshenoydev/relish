@@ -689,7 +689,7 @@ const unb64 = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace
 // dishes travel inside the link as their ingredient list (dish.js registers its encoder when it loads)
 let dishEncoder = null;
 export const setDishEncoder = (fn) => { dishEncoder = fn; };
-const FOREIGN = /^(fndds:\d+|ifct:[A-Z]\d+|dish:[a-z0-9]+)$/;
+const FOREIGN = /^(fndds:\d+|sr:\d+|rel:[a-z0-9-]+|ifct:[A-Z]\d+|dish:[a-z0-9]+)$/;
 export function encodePlate(p) {
   const items = p.items.map((it) => [it.k, +(+it.q).toFixed(3), it.unit, Math.round((it.x ?? 0.5) * 100), Math.round((it.y ?? 0.5) * 100)].join("~")).join("!");
   const dishes = [...new Set(p.items.map((it) => it.k).filter((k) => k.startsWith("dish:")))]

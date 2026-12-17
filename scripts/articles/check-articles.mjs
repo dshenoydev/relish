@@ -154,6 +154,7 @@ for (const f of files) {
     });
   });
   if (facts < 3) err(s, `only ${facts} sourced facts (want 3+)`);
+  for (const k of ["proof", "why", "women"]) for (const id of a.arc?.[k]?.src || []) useSrc(`arc.${k}`, id);
   const cp = a.checkpoint || {};
   if (!["quiz", "swipe"].includes(cp.type)) err(s, "checkpoint.type must be quiz or swipe");
   (cp.items || []).forEach((it, i) => {

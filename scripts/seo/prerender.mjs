@@ -171,6 +171,13 @@ function imageFor(key) {
   return null;
 }
 
+// the instructive top (src/articles/Arc.jsx) for readers without JavaScript and for chatbots
+const ARC = [["proof", "The proof"], ["why", "Why it happens"], ["women", "For women"]];
+const WHO = { "men-only": "Main study: men only. ", "mostly-men": "Main studies: mostly men. ", tested: "Women were tested too. ", "women-only": "Tested in women. ", unclear: "Who was tested isn't clear. " };
+const arcHtml = (r, sup) => !r ? "" : [`  <section>\n    <p><strong>${esc(r.point)}</strong></p>`, ...ARC.filter(([k]) => r[k]).map(([k, h]) => `    <h2>${h}</h2>\n    <p>${esc(WHO[r[k].status] || "")}${esc(r[k].text)}${(r[k].src || []).map(sup).join("")}</p>`),
+  `    <h2>Your plan this week</h2>\n    <ol>${r.plan.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>\n  </section>`].join("\n");
+const arcMd = (r, sup) => [`**${mdText(r.point)}**`, "", ...ARC.filter(([k]) => r[k]).flatMap(([k, h]) => [`## ${h}`, "", `${WHO[r[k].status] || ""}${mdText(r[k].text)}${(r[k].src || []).map(sup).join("")}`, ""]), "## Your plan this week", "", ...r.plan.map((x, i) => `${i + 1}. ${mdText(x)}`)];
+
 // Sources of an article, numbered in order of first use (step facts), then any refs not used in a step.
 function sourcesOf(a) {
   const refs = a.refs || {};
@@ -217,7 +224,8 @@ for (const a of articles) {
     a.dek ? `    <p>${esc(a.dek)}</p>` : "",
     a.when ? `    <p class="meta">When: ${esc(a.when)}</p>` : "",
     `  </header>`,
-    skim.length ? `  <section>\n    <h2>The 10-second version</h2>\n    <ul>\n${skim.map((x) => `      <li>${esc(x)}</li>`).join("\n")}\n    </ul>\n  </section>` : "",
+    arcHtml(a.arc, sup),
+    !a.arc && skim.length ? `  <section>\n    <h2>The 10-second version</h2>\n    <ul>\n${skim.map((x) => `      <li>${esc(x)}</li>`).join("\n")}\n    </ul>\n  </section>` : "",
     ...(a.sections || []).map((s) => [
       `  <section>`,
       `    <h2>${esc(s.title)}</h2>`,
@@ -253,9 +261,7 @@ for (const a of articles) {
     `URL: ${abs(route)}  `,
     `Kind: ${kindLabel}${a.when ? `  \nWhen: ${mdText(a.when)}` : ""}${dates ? `  \nUpdated: ${dates.modified.slice(0, 10)}` : ""}`,
     "",
-    "## The 10-second version",
-    "",
-    ...skim.map((x) => `- ${mdText(x)}`),
+    ...(a.arc ? arcMd(a.arc, supMd) : ["## The 10-second version", "", ...skim.map((x) => `- ${mdText(x)}`)]),
     "",
     ...(a.sections || []).flatMap((s) => [`## ${mdText(s.title)}`, "", ...(s.steps || []).flatMap((st) => [`${mdText(st.text)}${supMd(st.fact?.src)}`, ""])]),
     ...(a.takeaway?.checklist?.length ? [`## ${mdText(a.takeaway.title || "Your card")}`, "", ...a.takeaway.checklist.map((x) => `- ${mdText(x)}`), ""] : []),

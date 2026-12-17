@@ -30,6 +30,7 @@ import { Fold } from "../ui/Fold.jsx";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
+import Arc from "./Arc.jsx";
 import { glossify } from "../glossary/glossify";
 import "./reader.css";
 
@@ -175,7 +176,7 @@ export default function ArticlePage() {
       </header>
       {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 
-      {skim.length > 0 && (
+      {a.arc ? <><Arc arc={a.arc} refs={a.refs || {}} gloss={gloss} /><p className="ar2-more"><W real="The detail, with every source" cozy="Want the whole story? Open any part" /></p></> : skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">
           <h2 id="ar2-skim-t">The 10-second version</h2>
           <ul>{skim.map((x, i) => <li key={i}>{x}</li>)}</ul>

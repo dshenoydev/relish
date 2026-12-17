@@ -9,9 +9,29 @@
   ],
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Soup nights, noodle lunches, the pickle jar",
-  "personas": ["P-I23", "P-I29", "P-I30", "P-I48", "P-I49", "P-I24"],
+  "personas": [
+    "P-I23",
+    "P-I29",
+    "P-I30",
+    "P-I48",
+    "P-I49",
+    "P-I24"
+  ],
   "intents": [
     "kimchi good for you",
     "is kimchi too salty",
@@ -33,7 +53,15 @@
     "kasha buckwheat healthy",
     "too much salt in my soup"
   ],
-  "tags": ["heritage", "salt", "soup", "fermented", "east-asian", "eastern-european", "blood-pressure"],
+  "tags": [
+    "heritage",
+    "salt",
+    "soup",
+    "fermented",
+    "east-asian",
+    "eastern-european",
+    "blood-pressure"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-rasam",
@@ -272,7 +300,12 @@
     "prompt": "You are my cooking coach, and you respect soups, broths and ferments as heritage food.\nGround rules: whole foods only, no supplements, no calorie counting, keep my family's dishes, and tell me when something needs a doctor.\nMy kitchen is [Korean / Vietnamese / Thai / Lao / Japanese / Polish / Ukrainian / Russian / other], and soups, noodles, pickles or kimchi are part of most days.\nHelp me turn down the salt without losing flavour: less broth, smaller pickle sides, seasoning at the end, and more vegetables in the bowl.\nIf I mention kidney disease or blood-pressure medicines, remind me to ask my doctor before adding lots of potassium foods.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Have high blood pressure, heart failure or kidney disease? Ask your doctor or a dietitian for your salt target. With kidney disease or some blood-pressure medicines, potassium can be risky, so ask before adding lots of it, and never stop or change a medicine on your own.",
-  "related": ["pressure-not-a-race-gene", "rice-stays-bowl-changes", "pressure-pill-or-plate", "plate-in-any-kitchen"],
+  "related": [
+    "pressure-not-a-race-gene",
+    "rice-stays-bowl-changes",
+    "pressure-pill-or-plate",
+    "plate-in-any-kitchen"
+  ],
   "refs": {
     "ko": {
       "title": "Food Sources of Sodium in Korean Americans With Type 2 Diabetes: Implications for Cardiovascular Disease (Ko et al., J Transcult Nurs 2019)",
@@ -297,6 +330,35 @@
     "fao-japan": {
       "title": "Food-based dietary guidelines: Japan (FAO)",
       "url": "https://www.fao.org/nutrition/education/food-dietary-guidelines/regions/countries/japan/en/"
+    },
+    "filippini2021": {
+      "title": "Blood Pressure Effects of Sodium Reduction: Dose-Response Meta-Analysis of Experimental Studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33586450/"
+    },
+    "aburto2013": {
+      "title": "Effect of increased potassium intake on cardiovascular risk factors and disease: systematic review and meta-analyses",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23558164/"
     }
+  },
+  "arc": {
+    "point": "Keep the soup and the kimchi. Leave some broth, shrink the pickle pile, and fill the bowl with vegetables.",
+    "proof": {
+      "text": "Across 85 trials, the less sodium people ate, the lower their blood pressure went. In 232 Korean Americans with type 2 diabetes, noodles, soups and kimchi were among the main sodium sources.",
+      "src": [
+        "filippini2021",
+        "ko"
+      ]
+    },
+    "why": {
+      "text": "Salt makes your body hold water, and more fluid in the blood pushes harder on the vessel walls. Potassium from vegetables helps the kidneys let sodium go. In trials, more potassium lowered pressure in people who already had it high.",
+      "src": [
+        "aburto2013"
+      ]
+    },
+    "plan": [
+      "Next noodle night, eat the noodles and vegetables, and leave half the broth.",
+      "Use half the seasoning packet, then add two handfuls of greens.",
+      "Serve kimchi or pickle as two or three pieces beside the rice, not a bowlful."
+    ]
   }
 }

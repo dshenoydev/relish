@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "After a fracture, or a DXA report that says osteoporosis",
-  "personas": ["P-G16"],
+  "personas": [
+    "P-G16"
+  ],
   "intents": [
     "osteoporosis diet or medicine",
     "do i need alendronate",
@@ -33,7 +48,14 @@
     "is dairy good for bones",
     "mum broke her hip calcium"
   ],
-  "tags": ["bones", "osteoporosis", "calcium", "strength", "drugs-vs-diet", "evidence"],
+  "tags": [
+    "bones",
+    "osteoporosis",
+    "calcium",
+    "strength",
+    "drugs-vs-diet",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -242,21 +264,33 @@
     "items": [
       {
         "q": "In women who already had a spine fracture, what did alendronate do?",
-        "options": ["Nothing measurable", "Cut new spine fractures roughly in half", "Only raised bone density"],
+        "options": [
+          "Nothing measurable",
+          "Cut new spine fractures roughly in half",
+          "Only raised bone density"
+        ],
         "answer": 1,
         "why": "New vertebral fractures fell from 15.0% to 8.0% over three years.",
         "src": "fit1996"
       },
       {
         "q": "How many trials tested food calcium against fractures in the BMJ review?",
-        "options": ["Dozens", "Two small ones", "None at all"],
+        "options": [
+          "Dozens",
+          "Two small ones",
+          "None at all"
+        ],
         "answer": 1,
         "why": "Only two eligible trials with 262 people; most cohort studies found no link.",
         "src": "bolland2015"
       },
       {
         "q": "What did supervised heavy lifting change in LIFTMOR?",
-        "options": ["Spine bone density went up", "Fractures halved", "Nothing, and injuries rose"],
+        "options": [
+          "Spine bone density went up",
+          "Fractures halved",
+          "Nothing, and injuries rose"
+        ],
         "answer": 0,
         "why": "Spine density rose 2.9% versus a 1.2% fall; fractures weren't measured.",
         "src": "liftmor2018"
@@ -273,7 +307,16 @@
       "Find a coach or physio before lifting heavy; never start alone",
       "Make the house fall-proof: lights on stairs, grips in the bathroom, boots for ice"
     ],
-    "shop": ["Dahi", "Paneer", "Milk", "Ragi flour", "Chaulai (amaranth) leaves", "Eggs", "Chana", "Tofu"],
+    "shop": [
+      "Dahi",
+      "Paneer",
+      "Milk",
+      "Ragi flour",
+      "Chaulai (amaranth) leaves",
+      "Eggs",
+      "Chana",
+      "Tofu"
+    ],
     "calendar": [
       {
         "title": "Strength session (supervised)",
@@ -287,7 +330,12 @@
     "prompt": "Be my calm, practical older sister who reads the research. I (or my parent) have low bone density or broke a bone in a small fall, and I want to know what food, exercise and medicine each do.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, never suggest stopping or changing a medicine, and any heavy lifting only with a qualified coach or physio.\nExplain in plain words what the alendronate, calcium and LIFTMOR studies found and what each could not show.\nHelp me write questions for the doctor and plan a week of meals with dahi, ragi, paneer and greens.\nTell me which symptoms or situations need a doctor soon.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "After any break from a small fall, ask your doctor about a bone density (DXA) scan and whether bone medicine is right for you. Never stop alendronate or any medicine on your own, and start heavy lifting only with a physio or qualified coach.",
-  "related": ["menopause-bones", "lifting-at-forty-five", "iron-food-or-tablet", "how-we-know"],
+  "related": [
+    "menopause-bones",
+    "lifting-at-forty-five",
+    "iron-food-or-tablet",
+    "how-we-know"
+  ],
   "refs": {
     "fit1996": {
       "title": "Randomised trial of effect of alendronate on risk of fracture in women with existing vertebral fractures",
@@ -304,6 +352,35 @@
     "liftmor2018": {
       "title": "High-Intensity Resistance and Impact Training Improves Bone Mineral Density and Physical Function in Postmenopausal Women With Osteopenia and Osteoporosis: The LIFTMOR Randomized Controlled Trial",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28975661/"
+    }
+  },
+  "arc": {
+    "point": "After a break from a small fall, ask your doctor about bone medicine. Food and lifting are partners, not swaps.",
+    "proof": {
+      "text": "In a trial of 2,027 women who already had a spine fracture, 8% on alendronate got a new one in three years, against 15% on placebo. Calcium from food has only two small fracture trials.",
+      "src": [
+        "fit1996",
+        "bolland2015"
+      ]
+    },
+    "why": {
+      "text": "One crew of cells dissolves old bone while another lays down new. Alendronate slows the dissolving crew, so more bone stays. Heavy lifting strains bone slightly, and bone cells answer by building. Calcium is the brick, not the builder.",
+      "src": [
+        "liftmor2018"
+      ]
+    },
+    "plan": [
+      "Broken something in a small fall? Ask your doctor this week about a bone density scan.",
+      "Find a physio or coach before lifting heavy; the trial used two supervised half-hours weekly.",
+      "Keep a bowl of dahi or ragi most days, beside any medicine, never instead of it."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "Both trials were in women past menopause with low bone density: 2,027 in the medicine trial, 101 in the lifting one. Lifting raised spine density, but that trial didn't measure broken bones. Younger than that? These results weren't measured at your age, so ask your doctor what fits.",
+      "src": [
+        "fit1996",
+        "liftmor2018"
+      ]
     }
   }
 }

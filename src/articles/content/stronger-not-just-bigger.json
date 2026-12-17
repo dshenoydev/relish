@@ -14,9 +14,26 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When the lifts stall and the reels get loud",
-  "personas": ["P-X3", "P-X4", "P-X7"],
+  "personas": [
+    "P-X3",
+    "P-X4",
+    "P-X7"
+  ],
   "intents": [
     "how to get stronger fast",
     "get stronger",
@@ -36,7 +53,13 @@
     "sleep and gains",
     "vegetarian strength training food"
   ],
-  "tags": ["strength", "lifting", "protein", "sleep", "training"],
+  "tags": [
+    "strength",
+    "lifting",
+    "protein",
+    "sleep",
+    "training"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-lift",
@@ -251,21 +274,33 @@
     "items": [
       {
         "q": "What built maximum strength best in the big network meta-analysis?",
-        "options": ["Light weights, high reps", "Heavy loads, several sets", "More protein, same training"],
+        "options": [
+          "Light weights, high reps",
+          "Heavy loads, several sets",
+          "More protein, same training"
+        ],
         "answer": 1,
         "why": "Loads above 80% of a one-rep max maximised strength; heavy, multi-set, thrice-weekly training ranked top.",
         "src": "currier2023"
       },
       {
         "q": "Past about 1.6 g of protein per kg a day, what happened to lean-mass gains?",
-        "options": ["They kept climbing", "They levelled off", "They reversed"],
+        "options": [
+          "They kept climbing",
+          "They levelled off",
+          "They reversed"
+        ],
         "answer": 1,
         "why": "In 49 trials, intakes above about 1.6 g/kg/day added no further fat-free mass.",
         "src": "morton2018"
       },
       {
         "q": "One sleepless night did what to muscle protein building?",
-        "options": ["Nothing", "Cut it by about 18%", "Doubled it"],
+        "options": [
+          "Nothing",
+          "Cut it by about 18%",
+          "Doubled it"
+        ],
         "answer": 1,
         "why": "In 13 young adults, one night of total sleep loss cut muscle protein synthesis by 18%.",
         "src": "lamon2021"
@@ -283,7 +318,19 @@
       "Protect sleep the night before and after a heavy day",
       "Put rest days in the plan"
     ],
-    "shop": ["Eggs", "Paneer", "Dahi", "Masoor dal", "Chana", "Milk", "Peanuts", "Poha", "Rice", "Atta", "Tofu"],
+    "shop": [
+      "Eggs",
+      "Paneer",
+      "Dahi",
+      "Masoor dal",
+      "Chana",
+      "Milk",
+      "Peanuts",
+      "Poha",
+      "Rice",
+      "Atta",
+      "Tofu"
+    ],
     "calendar": [
       {
         "title": "Heavy day",
@@ -297,7 +344,12 @@
     "prompt": "Be my practical older sister who reads the research. I want to get stronger, not just bigger, and my main lifts have stalled.\nGround rules: whole foods only, no supplements or powders, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor or physio.\nHelp me set up two or three lifting days a week with heavy main lifts and enough weekly sets, then plan four protein stops a day from dal, dahi, paneer, eggs, chana and milk, with rice or roti on lifting days.\nIf I mention sharp pain, swelling, numbness, or wanting to cut food to make a weight class, tell me to see a professional.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Sharp or worsening pain, swelling, numbness, or chest pain or dizziness while lifting: stop and see a doctor or physiotherapist. For a personal food plan around a heavy training block, ask for a board-certified sports dietitian (CSSD).",
-  "related": ["lifting-at-forty-five", "rest-day-is-training", "vegetarian-muscle", "protein-spread-or-total"],
+  "related": [
+    "lifting-at-forty-five",
+    "rest-day-is-training",
+    "vegetarian-muscle",
+    "protein-spread-or-total"
+  ],
   "refs": {
     "currier2023": {
       "title": "Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis",
@@ -330,6 +382,46 @@
     "labotz2016": {
       "title": "Use of Performance-Enhancing Substances (AAP clinical report)",
       "url": "https://doi.org/10.1542/peds.2016-1300"
+    },
+    "mamerow2014": {
+      "title": "Dietary protein distribution positively influences 24-h muscle protein synthesis in healthy adults",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24477298/"
+    },
+    "deleon2024": {
+      "title": "Daily Dietary Protein Distribution Does Not Influence Changes in Body Composition During Weight Loss in Women of Reproductive Years with Overweight or Obesity: A Randomized Controlled Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38365118/"
+    },
+    "hagstrom2020": {
+      "title": "The Effect of Resistance Training in Women on Dynamic Strength and Muscular Hypertrophy: A Systematic Review with Meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31820374/"
+    }
+  },
+  "arc": {
+    "point": "Lift heavy, do several sets, and train each muscle twice a week. Food and sleep support that work; they don't replace it.",
+    "proof": {
+      "text": "Pooling 178 trials and 5,097 adults, 45% of them women, lifting beat not lifting for strength. The plan that ranked highest was heavy weights, several sets, three times a week.",
+      "src": [
+        "currier2023"
+      ]
+    },
+    "why": {
+      "text": "A heavy lift makes your nerves switch on more muscle fibres at once, and practice sharpens that signal. The strain also tells fibres to add protein, which takes food and rest. That's why the bar comes first.",
+      "src": []
+    },
+    "plan": [
+      "Book two or three lifting days this week, covering each muscle twice.",
+      "On your main lifts, add one set before you add a new exercise.",
+      "Have protein at four stops a day: dal, dahi, paneer, eggs or chana."
+    ],
+    "women": {
+      "status": "men-only",
+      "text": "The four-protein-stops study was 24 men. In eight men and women, even protein across meals built more muscle protein than a dinner-heavy day; in 43 women losing weight, it made no difference. Lifting itself is well tested in women: 24 studies found large strength gains. Put the lifting first.",
+      "src": [
+        "areta2013",
+        "mamerow2014",
+        "deleon2024",
+        "hagstrom2020"
+      ]
     }
   }
 }

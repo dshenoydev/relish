@@ -14,9 +14,24 @@
   },
   "kind": "life",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "After treatment ends",
-  "personas": ["P-B30"],
+  "personas": [
+    "P-B30"
+  ],
   "intents": [
     "what to eat after cancer",
     "cancer survivor diet",
@@ -36,7 +51,12 @@
     "cancer ke baad khana",
     "alkaline diet cancer"
   ],
-  "tags": ["cancer", "survivorship", "myths", "refer-out"],
+  "tags": [
+    "cancer",
+    "survivorship",
+    "myths",
+    "refer-out"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-meals",
@@ -237,21 +257,33 @@
     "items": [
       {
         "q": "The ACS survivor pattern leans most on…",
-        "options": ["Plants: vegetables, fruits, whole grains, beans", "Cutting out all carbs", "Special powders"],
+        "options": [
+          "Plants: vegetables, fruits, whole grains, beans",
+          "Cutting out all carbs",
+          "Special powders"
+        ],
         "answer": 0,
         "why": "A variety of plant foods, with red and processed meat, sugary drinks and refined grains limited.",
         "src": "acsGuide"
       },
       {
         "q": "What does the evidence say about diet and cancer coming back?",
-        "options": ["Diet may affect the risk; nothing is guaranteed", "One food prevents it", "Diet makes no difference at all"],
+        "options": [
+          "Diet may affect the risk; nothing is guaranteed",
+          "One food prevents it",
+          "Diet makes no difference at all"
+        ],
         "answer": 0,
         "why": "Mostly laboratory and observational evidence suggests diet and activity may affect recurrence.",
         "src": "acs2022"
       },
       {
         "q": "Before changing how you eat after treatment, the ACS suggests…",
-        "options": ["Checking with your cancer care team", "Starting a cleanse", "Waiting a year"],
+        "options": [
+          "Checking with your cancer care team",
+          "Starting a cleanse",
+          "Waiting a year"
+        ],
         "answer": 0,
         "why": "Taste, swallowing and dry mouth can change after treatment, so the plan should fit you now.",
         "src": "acsAfter"
@@ -269,7 +301,19 @@
       "Take a short walk most days, and ask your team about adding strength work",
       "Screenshot any cure claim and bring it to your next visit"
     ],
-    "shop": ["Masoor dal", "Rajma", "Kabuli chana", "Brown rice", "Whole-wheat atta", "Spinach", "Carrots", "Bananas", "Apples", "Low-fat curd", "Fish"],
+    "shop": [
+      "Masoor dal",
+      "Rajma",
+      "Kabuli chana",
+      "Brown rice",
+      "Whole-wheat atta",
+      "Spinach",
+      "Carrots",
+      "Bananas",
+      "Apples",
+      "Low-fat curd",
+      "Fish"
+    ],
     "calendar": [
       {
         "title": "Short walk after lunch",
@@ -283,7 +327,12 @@
     "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, no cure claims, and tell me when something should go to my cancer care team or doctor. My situation: I've finished cancer treatment and want to eat in a way that supports my health, but I'm a bit scared of food and confused by what I read online. Help me build a week of plant-forward Indian home meals (dal, sabzi, beans, whole grains) with less red and processed meat and fewer sugary drinks, and give me questions to ask my team. Ask me three questions first, then give me a plan for this week."
   },
   "careLine": "New or worrying symptoms, or losing weight without trying: call your cancer care team. Your team sets your numbers; this page is general. If fear of food has you cutting out more and more, tell your doctor; ANAD's free helpline is 1-888-375-7767 (weekdays).",
-  "related": ["the-diet-that-fixes-everything", "chemo-week-kitchen", "forward-checker", "how-we-know"],
+  "related": [
+    "the-diet-that-fixes-everything",
+    "chemo-week-kitchen",
+    "forward-checker",
+    "how-we-know"
+  ],
   "refs": {
     "acs2022": {
       "title": "American Cancer Society nutrition and physical activity guideline for cancer survivors (Rock et al., CA Cancer J Clin 2022)",
@@ -296,6 +345,46 @@
     "acsAfter": {
       "title": "Eating Well After Treatment (American Cancer Society)",
       "url": "https://www.cancer.org/cancer/supportive-care/nutrition-activity-with-cancer/eating-well-after-treatment-ends.html"
+    },
+    "jochems2018": {
+      "title": "Impact of dietary patterns and the main food groups on mortality and recurrence in cancer survivors: a systematic review of current epidemiological literature",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29459359/"
+    },
+    "wintersstone2011": {
+      "title": "Strength training stops bone loss and builds muscle in postmenopausal breast cancer survivors: a randomized, controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21424279/"
+    },
+    "cho2026": {
+      "title": "Diet and Breast Cancer Survivorship: A Scoping Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41918182/"
+    }
+  },
+  "arc": {
+    "point": "Check with your cancer team first, then fill most of the plate with plants. Question anyone who promises a cure.",
+    "proof": {
+      "text": "A review of 38 studies found little evidence, for most cancers, that particular foods change whether cancer returns. For breast cancer, limited evidence favoured lower-fat, good-quality eating after diagnosis.",
+      "src": [
+        "jochems2018"
+      ]
+    },
+    "why": {
+      "text": "How food might affect a cancer coming back isn't settled, and much of the evidence comes from watching people, not trials. What is plainer: plants bring fibre, which feeds your gut and helps your heart, and both still matter after treatment.",
+      "src": [
+        "acs2022"
+      ]
+    },
+    "plan": [
+      "At your next visit, ask what you should or shouldn't eat now.",
+      "This week, make dal, sabzi or beans part of most meals.",
+      "Screenshot any cure claim and show your team before you buy."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "After breast cancer, bones need care too. In a trial of 106 women past menopause, a year of strength work with jumps kept spine bone steady, while a stretching group lost some. Two trials of lower-fat eating disagreed on whether cancer returned less. Ask your team if strength training is safe for you now.",
+      "src": [
+        "wintersstone2011",
+        "cho2026"
+      ]
     }
   }
 }

@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Before you believe, or forward, any health claim",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "how do you know this is true",
     "is this study reliable",
@@ -34,7 +50,13 @@
     "how to read a study",
     "what does hypothesis mean on relish"
   ],
-  "tags": ["science", "evidence", "methods", "science-hub", "trust"],
+  "tags": [
+    "science",
+    "evidence",
+    "methods",
+    "science-hub",
+    "trust"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -237,21 +259,33 @@
     "items": [
       {
         "q": "A study of 1,000 people finds short sleepers have different hunger hormones. This shows…",
-        "options": ["Short sleep causes the change", "A link worth testing in a trial", "Nothing useful"],
+        "options": [
+          "Short sleep causes the change",
+          "A link worth testing in a trial",
+          "Nothing useful"
+        ],
         "answer": 1,
         "why": "A cohort finds associations; a randomised trial is needed to show cause.",
         "src": "taheri2004"
       },
       {
         "q": "A result is 'statistically significant'. That means…",
-        "options": ["The effect is big", "It's unlikely to be pure chance", "It applies to everyone"],
+        "options": [
+          "The effect is big",
+          "It's unlikely to be pure chance",
+          "It applies to everyone"
+        ],
         "answer": 1,
         "why": "Significance is about chance, not size. A famous effect retested in 23 labs was close to zero.",
         "src": "hagger2016"
       },
       {
         "q": "What does 'UNRESOLVED' mean on Relish?",
-        "options": ["We couldn't verify it, so we don't claim it", "It's been proven false", "It's a secret source"],
+        "options": [
+          "We couldn't verify it, so we don't claim it",
+          "It's been proven false",
+          "It's a secret source"
+        ],
         "answer": 0,
         "why": "It marks a claim we looked for and couldn't verify. A gap beats a made-up source."
       }
@@ -271,7 +305,12 @@
     "prompt": "Be my clear-headed older sister who explains research like I'm smart but not a scientist.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, say plainly when something is unknown, and tell me when I should see a doctor.\nI'll paste a health claim.\nTell me: what kind of study is behind it (randomised trial, cohort, gene study, lab or animal, or a single person), how big the effect was, who funded it, whether others replicated it, and whether I might be a special case (age, pregnancy, medicines, a diagnosis, shift work).\nEnd with one line: act on it, wait for more, or ignore it.\nAsk me three questions first, then walk me through the claim."
   },
   "careLine": "Evidence explains; it doesn't diagnose. For your own symptoms, medicines or a condition, see your doctor or a registered dietitian, and never stop or change a medicine on your own.",
-  "related": ["who-paid-for-that-study", "youre-not-the-average", "unsolved-nutrition", "forward-checker"],
+  "related": [
+    "who-paid-for-that-study",
+    "youre-not-the-average",
+    "unsolved-nutrition",
+    "forward-checker"
+  ],
   "refs": {
     "tasali2022": {
       "title": "Effect of Sleep Extension on Objectively Assessed Energy Intake Among Adults With Overweight in Real-life Settings: A Randomized Clinical Trial",
@@ -316,6 +355,36 @@
     "vohs2021": {
       "title": "A Multisite Preregistered Paradigmatic Test of the Ego-Depletion Effect",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34520296/"
+    },
+    "niazi2026": {
+      "title": "Exercise physiology trails the field in sex and gender equity: a call for faster progress, higher standards, and stronger science",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41570313/"
+    }
+  },
+  "arc": {
+    "point": "Before you believe a health claim, ask three things: what kind of study, how big was the effect, and who was in it?",
+    "proof": {
+      "text": "A famous idea said willpower runs out like a battery. When 23 labs retested it with 2,141 people, the effect was almost zero. In another review, 36 of 38 mouse studies 'worked', which the reviewers called implausible.",
+      "src": [
+        "hagger2016",
+        "walter2020"
+      ]
+    },
+    "why": {
+      "text": "Small studies bounce around by luck, and the exciting results get published and shared. Tossing a coin to decide who gets the change makes the groups alike at the start. Testing many people, in many places, washes out the luck.",
+      "src": []
+    },
+    "plan": [
+      "Next forward you get, ask first: was it people, or mice?",
+      "Then ask how big the difference was, not just 'significant'.",
+      "Before changing a habit, check for one repeat by a different team."
+    ],
+    "women": {
+      "status": "mostly-men",
+      "text": "Who gets studied is uneven. In 629 exercise studies from 2018 to 2020, 46% had only men and 8% had only women. So when a claim says 'people', look for how many were women. If it was none, treat it as a good guess for you, not a promise.",
+      "src": [
+        "niazi2026"
+      ]
     }
   }
 }

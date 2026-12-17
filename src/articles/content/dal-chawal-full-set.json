@@ -14,9 +14,25 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When someone at the gym calls dal 'incomplete'",
-  "personas": ["P-X3", "P-H2"],
+  "personas": [
+    "P-X3",
+    "P-H2"
+  ],
   "intents": [
     "dal chawal complete protein",
     "is dal a complete protein",
@@ -35,7 +51,13 @@
     "plant protein vs egg protein",
     "shakahari protein"
   ],
-  "tags": ["protein", "vegetarian", "amino-acids", "dal", "lifting"],
+  "tags": [
+    "protein",
+    "vegetarian",
+    "amino-acids",
+    "dal",
+    "lifting"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -282,11 +304,28 @@
       "Add dahi, paneer or an egg for a denser meal",
       "Tell your gym friend dal has leucine; digestion is the real gap"
     ],
-    "shop": ["Masoor dal", "Yellow moong dal", "Toor dal", "Rajma", "Chana", "Rice", "Atta", "Idli rice", "Urad dal", "Dahi", "Paneer"],
+    "shop": [
+      "Masoor dal",
+      "Yellow moong dal",
+      "Toor dal",
+      "Rajma",
+      "Chana",
+      "Rice",
+      "Atta",
+      "Idli rice",
+      "Urad dal",
+      "Dahi",
+      "Paneer"
+    ],
     "prompt": "Be my practical older sister who reads nutrition research. I'm vegetarian, I lift, and I want my dal-based meals to do a good job for muscle.\nGround rules: whole foods only, no supplements or protein powders, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor or dietitian.\nHelp me pair pulses with grains across the day (dal-chawal, rajma-chawal, idli-sambar, chole-roti), pick split dals that digest better, and add dahi, paneer or eggs where a meal is light on protein.\nDo not invent nutrient numbers; say 'check USDA or IFCT' instead.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you have kidney disease, are pregnant, or are a teen athlete, ask your doctor or a registered dietitian before changing how much protein you eat. Bloating or pain with every pulse is worth a doctor visit too.",
-  "related": ["vegetarian-muscle", "journey-of-dal-chawal", "gym-myths-checked", "protein-spread-or-total"],
+  "related": [
+    "vegetarian-muscle",
+    "journey-of-dal-chawal",
+    "gym-myths-checked",
+    "protein-spread-or-total"
+  ],
   "refs": {
     "fao2013": {
       "title": "Dietary protein quality evaluation in human nutrition (FAO Food and Nutrition Paper 92)",
@@ -324,5 +363,25 @@
       "title": "Ileal digestibility of intrinsically labeled hen's egg and meat protein determined with the dual stable isotope tracer method in Indian adults",
       "url": "https://doi.org/10.1093/ajcn/nqy178"
     }
+  },
+  "arc": {
+    "point": "Eat your dal with rice or roti and stop worrying about 'incomplete'. Need more protein? Make the katori bigger.",
+    "proof": {
+      "text": "In a lab model of digestion, lentil protein scored 0.48 for quality and rice protein 0.81. Mixed together, they scored 0.98. That's purified protein in a lab, not people eating dinner.",
+      "src": [
+        "boeck2024"
+      ]
+    },
+    "why": {
+      "text": "Protein is built from amino acids, like words from letters. Dal has plenty of one called lysine but runs short of the sulphur ones. Rice is the other way round. Together, each brings the letters the other is missing.",
+      "src": [
+        "boeck2024"
+      ]
+    },
+    "plan": [
+      "Pair a pulse with a grain once a day: dal-chawal, rajma-chawal or idli-sambar.",
+      "Cook split, skinned moong this week; it digests more easily than whole.",
+      "Training hard? Have a bigger katori, or put dahi, paneer or an egg beside it."
+    ]
   }
 }

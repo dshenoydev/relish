@@ -14,9 +14,24 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any weeknight you'd rather be gaming",
-  "personas": ["P-Y2"],
+  "personas": [
+    "P-Y2"
+  ],
   "intents": [
     "fastest dinner i can cook after work",
     "fastest dinner",
@@ -35,7 +50,13 @@
     "speedrun dinner",
     "cooking motivation"
   ],
-  "tags": ["cooking", "habits", "games", "speed", "motivation"],
+  "tags": [
+    "cooking",
+    "habits",
+    "games",
+    "speed",
+    "motivation"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-sunday-pot",
@@ -196,21 +217,33 @@
     "items": [
       {
         "q": "What's temptation bundling, kitchen edition?",
-        "options": ["Rewarding yourself with dessert", "A show you only allow while cooking", "Cooking while hungry"],
+        "options": [
+          "Rewarding yourself with dessert",
+          "A show you only allow while cooking",
+          "Cooking while hungry"
+        ],
         "answer": 1,
         "why": "Pairing something you crave with something you should do. Tested on gym visits, borrowed here.",
         "src": "milkman2014"
       },
       {
         "q": "Did the gym-only audiobook effect last forever?",
-        "options": ["Yes, it grew", "No, it faded over the weeks", "It never worked"],
+        "options": [
+          "Yes, it grew",
+          "No, it faded over the weeks",
+          "It never worked"
+        ],
         "answer": 1,
         "why": "The effect declined over time, especially after Thanksgiving. Refresh your kitchen show.",
         "src": "milkman2014"
       },
       {
         "q": "Week four and cooking still feels like effort. Game over?",
-        "options": ["Yes, quit", "No, automatic took about 66 days on average", "Only if you missed a night"],
+        "options": [
+          "Yes, quit",
+          "No, automatic took about 66 days on average",
+          "Only if you missed a night"
+        ],
         "answer": 1,
         "why": "Habit formation took about two months on average in the study, often longer.",
         "src": "lallyBps"
@@ -254,7 +287,12 @@
     "prompt": "Be my older sister who games and cooks. I like timers, efficiency and levelling up, and I want to turn weeknight cooking into a game.\nGround rules: whole foods, no supplements, no calorie counting, no streaks or leaderboards, Indian home kitchen friendly, safety before speed (never leave hot oil), and tell me when something needs a doctor.\nBuild me a four-week skill tree (rice, dal, sabzi, roti), a mise en place checklist, and a parallel-cooking order for a 30-minute dal-chawal.\nSuggest a simple personal-best log I can keep.\nAsk me three questions first, then give me week one."
   },
   "careLine": "For a burn, hold it under cool running water for 20 minutes and see a doctor or urgent care for large or deep burns, or burns on the face, hands or genitals. If a pan catches fire: lid on, flame off, never water; if it spreads, get out and call 911.",
-  "related": ["habits-take-two-months", "first-time-cook", "stand-by-your-pan", "pair-it-with-a-treat"],
+  "related": [
+    "habits-take-two-months",
+    "first-time-cook",
+    "stand-by-your-pan",
+    "pair-it-with-a-treat"
+  ],
   "refs": {
     "milkman2014": {
       "title": "Holding the Hunger Games Hostage at the Gym: An Evaluation of Temptation Bundling",
@@ -268,5 +306,25 @@
       "title": "How to form a habit (BPS Research Digest, on Lally et al. 2010)",
       "url": "https://bps.org.uk/research-digest/how-form-habit"
     }
+  },
+  "arc": {
+    "point": "Set up the board before the flame goes on, and save one show you love for kitchen time only.",
+    "proof": {
+      "text": "In a field trial, people whose page-turner audiobooks were locked to the gym went 51% more often at first. The boost faded over time. That was exercise; using it for cooking is our idea.",
+      "src": [
+        "milkman2014"
+      ]
+    },
+    "why": {
+      "text": "Cooking pays you at the end. A show you love pays you from the first onion, so starting feels easier. Chopping first helps because hot oil doesn't wait: spices can burn in seconds while you hunt for the ginger.",
+      "src": [
+        "milkman2014"
+      ]
+    },
+    "plan": [
+      "Tonight, chop and measure everything before you light the flame.",
+      "Pick one podcast that only plays while you cook.",
+      "Unlock one dish this week: rice, dal, sabzi or roti."
+    ]
   }
 }

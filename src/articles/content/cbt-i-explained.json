@@ -14,9 +14,24 @@
   },
   "kind": "sleep",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any night you're awake at 3 am, again",
-  "personas": ["P-Z6"],
+  "personas": [
+    "P-Z6"
+  ],
   "intents": [
     "can't sleep",
     "cant sleep at night",
@@ -35,7 +50,12 @@
     "how to fix my sleep schedule",
     "can't fall asleep for months"
   ],
-  "tags": ["sleep", "insomnia", "cbt-i", "habits"],
+  "tags": [
+    "sleep",
+    "insomnia",
+    "cbt-i",
+    "habits"
+  ],
   "sensitive": false,
   "motif": "stars",
   "art": "a-night-shift",
@@ -239,21 +259,33 @@
     "items": [
       {
         "q": "What do US physicians recommend first for chronic insomnia?",
-        "options": ["A sleeping pill", "CBT-I", "Magnesium gummies"],
+        "options": [
+          "A sleeping pill",
+          "CBT-I",
+          "Magnesium gummies"
+        ],
         "answer": 1,
         "why": "The ACP guideline makes CBT-I the initial treatment; medicine is a shared decision only if CBT-I alone fails.",
         "src": "qaseem2016"
       },
       {
         "q": "Is sleep hygiene on its own a treatment for insomnia?",
-        "options": ["Yes, it's the main one", "No, sleep doctors advise against it as the only therapy", "Only in winter"],
+        "options": [
+          "Yes, it's the main one",
+          "No, sleep doctors advise against it as the only therapy",
+          "Only in winter"
+        ],
         "answer": 1,
         "why": "The AASM suggests not using sleep hygiene as a single therapy. It's a baseline, not the fix.",
         "src": "edinger2021"
       },
       {
         "q": "You slept badly. What does the NHS suggest for today?",
-        "options": ["Sleep in till noon", "A long afternoon nap", "Keep your usual schedule"],
+        "options": [
+          "Sleep in till noon",
+          "A long afternoon nap",
+          "Keep your usual schedule"
+        ],
         "answer": 2,
         "why": "No sleeping in, no daytime naps: keep to your usual schedule.",
         "src": "nhsInsomnia"
@@ -284,7 +316,12 @@
     "prompt": "Be my calm, practical older sister who reads the research. I've had trouble sleeping for a while and I want to understand CBT-I.\nGround rules: no supplements, no sleeping pills unless a doctor prescribes them, whole-food Indian home kitchen friendly if food comes up, no calorie counting, and tell me when something needs a doctor.\nExplain the parts of CBT-I in plain words, which parts I can start on my own, and which (like sleep restriction) need a clinician.\nIf I mention loud snoring, stopping breathing, leg urges at night, low mood, pain or a new medicine, tell me to see a doctor.\nAsk me three questions first, then give me a plan for the next two weeks."
   },
   "careLine": "See your doctor if poor sleep has lasted months, habit changes haven't helped, or it's hard to cope with daily life, and ask about CBT-I. Loud snoring, gasping or stopping breathing in sleep needs a check for sleep apnoea. Don't drive when you feel sleepy.",
-  "related": ["good-habits-still-awake", "two-minute-wind-down", "after-a-bad-night", "move-today-sleep-tonight"],
+  "related": [
+    "good-habits-still-awake",
+    "two-minute-wind-down",
+    "after-a-bad-night",
+    "move-today-sleep-tonight"
+  ],
   "refs": {
     "qaseem2016": {
       "title": "Management of Chronic Insomnia Disorder in Adults: A Clinical Practice Guideline From the American College of Physicians",
@@ -305,6 +342,36 @@
     "cdcSleep": {
       "title": "About Sleep (CDC)",
       "url": "https://www.cdc.gov/sleep/about/index.html"
+    },
+    "arentson2026": {
+      "title": "Cognitive behavioral therapy for menopausal insomnia in perimenopausal and postmenopausal women with insomnia and nocturnal hot flashes: a randomized-controlled pilot trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42084929/"
+    }
+  },
+  "arc": {
+    "point": "If bad sleep has lasted months, ask your doctor about CBT-I first. Tonight, choose one wake-up time and keep it.",
+    "proof": {
+      "text": "The American College of Physicians reviewed randomised trials and put CBT-I first for adults with long-term insomnia, before medicine. US sleep doctors also give it their stronger grade of recommendation.",
+      "src": [
+        "qaseem2016",
+        "edinger2021"
+      ]
+    },
+    "why": {
+      "text": "Lying awake night after night teaches your brain that bed means worry. Keeping bed for sleep rebuilds the old link. Getting up at one fixed time lets sleepiness build for the same stretch each day, so it's ready by night.",
+      "src": []
+    },
+    "plan": [
+      "Set one wake-up time tonight and keep it all seven days.",
+      "Go to bed only when you're sleepy, and scroll somewhere else.",
+      "Awake most nights for months? Ask your doctor about CBT-I this week."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Hot flushes waking you? In a small trial of 43 women around or after menopause, CBT-I adapted for hot flushes eased insomnia more than menopause classes did, and flushes got in the way of daily life less. Tell your doctor about the flushes when you ask for it.",
+      "src": [
+        "arentson2026"
+      ]
     }
   }
 }

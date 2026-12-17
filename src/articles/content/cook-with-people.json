@@ -14,9 +14,24 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any evening the kitchen feels too quiet",
-  "personas": ["P-Y5"],
+  "personas": [
+    "P-Y5"
+  ],
   "intents": [
     "learn my mom's recipes",
     "maa ki recipe",
@@ -34,7 +49,14 @@
     "make cooking fun",
     "eating alone every night"
   ],
-  "tags": ["cooking", "social", "family", "homesick", "living-alone", "habits"],
+  "tags": [
+    "cooking",
+    "social",
+    "family",
+    "homesick",
+    "living-alone",
+    "habits"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-move-in",
@@ -182,14 +204,22 @@
     "items": [
       {
         "q": "What did a review of cooking programmes find about mood and social life?",
-        "options": ["Proven big benefits", "Promising gains, from weak studies", "No effect at all"],
+        "options": [
+          "Proven big benefits",
+          "Promising gains, from weak studies",
+          "No effect at all"
+        ],
         "answer": 1,
         "why": "Eleven studies showed gains in socialising, self-esteem and mood, but quality was weak.",
         "src": "farmer2018"
       },
       {
         "q": "What makes a weekly call-and-cook most likely to stick?",
-        "options": ["Calling whenever you remember", "The same day and time, inside an existing routine", "A daily streak counter"],
+        "options": [
+          "Calling whenever you remember",
+          "The same day and time, inside an existing routine",
+          "A daily streak counter"
+        ],
         "answer": 1,
         "why": "A consistent cue within an existing routine is what builds a habit; an occasional miss is fine.",
         "src": "gardner2012"
@@ -233,7 +263,12 @@
     "prompt": "Be my warm older sister. I live away from family, I miss home food, and I want to learn family recipes by cooking with my mom (or a friend) over video calls.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, safe setup (phone away from flame and water), and tell me when something needs a doctor.\nHelp me plan a weekly call-and-cook: which dish to learn first, what to set up before the call, and questions to ask so 'andaaz se' turns into measures I can repeat.\nGive me a simple family recipe card template.\nAsk me three questions first, then give me a plan for this week's call."
   },
   "careLine": "If loneliness or homesickness has turned into low mood most days, poor sleep or not eating, tell your doctor or campus counselling. In crisis, call or text 988 (US) or Tele-MANAS 14416 (India).",
-  "related": ["new-city-new-kitchen", "first-time-cook", "taste-it-make-it", "habits-take-two-months"],
+  "related": [
+    "new-city-new-kitchen",
+    "first-time-cook",
+    "taste-it-make-it",
+    "habits-take-two-months"
+  ],
   "refs": {
     "farmer2018": {
       "title": "Psychosocial Benefits of Cooking Interventions: A Systematic Review",
@@ -251,5 +286,25 @@
       "title": "Holding the Hunger Games Hostage at the Gym: An Evaluation of Temptation Bundling",
       "url": "https://doi.org/10.1287/mnsc.2013.1784"
     }
+  },
+  "arc": {
+    "point": "Call someone you love and cook one dish together, every week. Learn it with them while you can see their hands.",
+    "proof": {
+      "text": "A review of 11 studies linked cooking programmes to better mood, self-esteem and social life. The studies were weak, so call it promising. Doing it by phone is our stretch.",
+      "src": [
+        "farmer2018"
+      ]
+    },
+    "why": {
+      "text": "A call gives you a person and a job at the same time. Watching hands also shows you what recipes skip: the colour, the sound, how thick is thick. Exactly how cooking lifts mood isn't known; the review asks for better studies.",
+      "src": [
+        "farmer2018"
+      ]
+    },
+    "plan": [
+      "This Sunday, call home and cook one family dish together, start to finish.",
+      "When they say 'andaaz se', measure it with a spoon and write it down.",
+      "Before you hang up, set the same day and time for next week."
+    ]
   }
 }

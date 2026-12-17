@@ -9,9 +9,27 @@
   ],
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Sunday rice and peas, weekday provisions",
-  "personas": ["P-I5", "P-I6", "P-I20", "P-I10"],
+  "personas": [
+    "P-I5",
+    "P-I6",
+    "P-I20",
+    "P-I10"
+  ],
   "intents": [
     "is jamaican food healthy",
     "rice and peas healthy",
@@ -34,7 +52,14 @@
     "rasta ital food",
     "garifuna food"
   ],
-  "tags": ["heritage", "caribbean", "guidelines", "salt", "diabetes", "family"],
+  "tags": [
+    "heritage",
+    "caribbean",
+    "guidelines",
+    "salt",
+    "diabetes",
+    "family"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-meals",
@@ -255,21 +280,33 @@
     "items": [
       {
         "q": "Jamaica's own food guide says to put which in your daily meals?",
-        "options": ["Peas, beans and nuts", "Nothing starchy", "Only fish"],
+        "options": [
+          "Peas, beans and nuts",
+          "Nothing starchy",
+          "Only fish"
+        ],
         "answer": 0,
         "why": "One of its messages is to include peas, beans and nuts in your daily meals.",
         "src": "fao-jamaica"
       },
       {
         "q": "Where does the guide say to cut back?",
-        "options": ["Provisions", "Salty and processed foods, fats, sugary drinks", "Vegetables"],
+        "options": [
+          "Provisions",
+          "Salty and processed foods, fats, sugary drinks",
+          "Vegetables"
+        ],
         "answer": 1,
         "why": "It says reduce salty and processed foods, fats and oils, and sugary foods and drinks.",
         "src": "fao-jamaica"
       },
       {
         "q": "In the Schenectady survey, how did diabetes in Indo-Guyanese adults compare with white adults?",
-        "options": ["About the same", "About twice as common", "Much rarer"],
+        "options": [
+          "About the same",
+          "About twice as common",
+          "Much rarer"
+        ],
         "answer": 1,
         "why": "Age-standardized prevalence was 28.7% vs 14.5%, a ratio of about 2, often at lower BMI.",
         "src": "hosler2013"
@@ -307,7 +344,12 @@
     "prompt": "You are my cooking coach, and you respect Caribbean food as heritage food.\nGround rules: whole foods only, no supplements, no calorie counting, keep my family's dishes (rice and peas, provisions, callaloo, roti and curry), and tell me when something needs a doctor.\nUse Jamaica's own food guide: peas and beans daily, lots of vegetables and fruit, less salty and processed food, less fat, fewer sugary drinks.\nShow me how to season with less all-purpose seasoning and fewer cubes but the same flavour.\nIf diabetes runs in my family, tell me what to ask my doctor about screening.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Diabetes in the family, especially an Indo-Caribbean family? Ask your doctor about a blood sugar test even if your BMI is normal. Pregnant and eating ital or vegan? Ask your clinician how you're covering iodine and B12.",
-  "related": ["rice-beans-plantain", "screen-at-23", "soul-food-roots", "faith-vegetarian"],
+  "related": [
+    "rice-beans-plantain",
+    "screen-at-23",
+    "soul-food-roots",
+    "faith-vegetarian"
+  ],
   "refs": {
     "fao-jamaica": {
       "title": "Food-based dietary guidelines: Jamaica (FAO)",
@@ -328,6 +370,37 @@
     "nhs-iodine": {
       "title": "Vitamins and minerals: Iodine (NHS)",
       "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iodine/"
+    },
+    "taylor2026": {
+      "title": "What Endocrinologists Should Know About Iodine: Population Deficiency, Individual Excess and Misinformation in the United Kingdom",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42144726/"
+    }
+  },
+  "arc": {
+    "point": "Keep the rice and peas. Turn down the seasoning salt and sweet drinks, and ask early about a sugar test if you're Indo-Caribbean.",
+    "proof": {
+      "text": "In a survey in Schenectady, New York, about 29% of Indo-Guyanese adults said they had diabetes, against about 15% of white adults, after allowing for age.",
+      "src": [
+        "hosler2013"
+      ]
+    },
+    "why": {
+      "text": "Peas carry fibre, which slows how fast the plate turns to sugar in your blood. Sweet drinks have none, so their sugar lands fast. Why diabetes is more common in Indo-Caribbean families isn't settled, and this survey couldn't say.",
+      "src": [
+        "hosler2013"
+      ]
+    },
+    "plan": [
+      "Sunday: half the plate callaloo, cabbage or pumpkin, a quarter rice and peas.",
+      "This week, use half your usual seasoning or stock cube, and soak saltfish well.",
+      "Make water the everyday drink, and brew the next sorrel less sweet."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Cooking ital or vegan, with no iodised salt, fish or dairy? Iodine needs go up in pregnancy and breastfeeding, and a UK review says vegans and people who avoid dairy are at particular risk of running low. Pregnant or planning to be? Ask your midwife or doctor how you're covering it.",
+      "src": [
+        "taylor2026"
+      ]
     }
   }
 }

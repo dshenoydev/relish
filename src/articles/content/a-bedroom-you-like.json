@@ -14,9 +14,25 @@
   },
   "kind": "sleep",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The first week in a new room, or any week the old one stopped working",
-  "personas": ["P-Z2", "P-Z3"],
+  "personas": [
+    "P-Z2",
+    "P-Z3"
+  ],
   "intents": [
     "bedroom setup for sleep",
     "best bedroom for sleep",
@@ -35,7 +51,12 @@
     "street noise can't sleep",
     "hostel room neend"
   ],
-  "tags": ["sleep", "bedroom", "dorm", "habits"],
+  "tags": [
+    "sleep",
+    "bedroom",
+    "dorm",
+    "habits"
+  ],
   "sensitive": false,
   "motif": "stars",
   "art": "a-winter-window",
@@ -208,21 +229,33 @@
     "items": [
       {
         "q": "Which bedroom does the CDC describe?",
-        "options": ["Warm and bright", "Quiet, relaxing and cool", "Whatever has the best Wi-Fi"],
+        "options": [
+          "Warm and bright",
+          "Quiet, relaxing and cool",
+          "Whatever has the best Wi-Fi"
+        ],
         "answer": 1,
         "why": "The CDC says quiet, relaxing and at a cool temperature.",
         "src": "cdcSleep"
       },
       {
         "q": "Why keep work and scrolling off the bed?",
-        "options": ["It's rude to the bed", "Stimulus control: the bed becomes a cue for sleep", "It isn't in any guideline"],
+        "options": [
+          "It's rude to the bed",
+          "Stimulus control: the bed becomes a cue for sleep",
+          "It isn't in any guideline"
+        ],
         "answer": 1,
         "why": "Stimulus control is one of the behavioural therapies in sleep doctors' insomnia guideline and a part of CBT-I.",
         "src": "edinger2021"
       },
       {
         "q": "Are noise, heat and a bad bed real insomnia causes or fussiness?",
-        "options": ["Fussiness", "Real causes on the NHS list", "Only for light sleepers"],
+        "options": [
+          "Fussiness",
+          "Real causes on the NHS list",
+          "Only for light sleepers"
+        ],
         "answer": 1,
         "why": "The NHS lists noise, a too-hot or too-cold room and uncomfortable beds among the most common causes.",
         "src": "nhsInsomnia"
@@ -243,7 +276,12 @@
     "prompt": "Be my practical older sister. I want to set up my bedroom for better sleep on a student or first-job budget. It may be a small or shared room.\nGround rules: no supplements, no sleeping pills, no expensive gadgets, label anything that is just a tip rather than evidence, and tell me when my sleep problem needs a doctor.\nCover temperature, light, noise, the bed, where my phone and laptop live, and a polite one-line script for a roommate.\nIf I mention months of bad sleep, loud snoring, gasping or low mood, tell me to see a doctor.\nAsk me three questions first, then give me a plan I can do this weekend."
   },
   "careLine": "If you've fixed the room and still sleep badly for months, or it's hard to cope with daily life, see a doctor and ask about CBT-I. Loud snoring or stopping breathing in sleep needs a check for sleep apnoea.",
-  "related": ["two-minute-wind-down", "cbt-i-explained", "winter-dark-at-4", "finals-season"],
+  "related": [
+    "two-minute-wind-down",
+    "cbt-i-explained",
+    "winter-dark-at-4",
+    "finals-season"
+  ],
   "refs": {
     "cdcSleep": {
       "title": "About Sleep (CDC)",
@@ -256,6 +294,35 @@
     "edinger2021": {
       "title": "Behavioral and psychological treatments for chronic insomnia disorder in adults: an American Academy of Sleep Medicine clinical practice guideline",
       "url": "https://doi.org/10.5664/jcsm.8986"
+    },
+    "arentson2026": {
+      "title": "Cognitive behavioral therapy for menopausal insomnia in perimenopausal and postmenopausal women with insomnia and nocturnal hot flashes: a randomized-controlled pilot trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42084929/"
+    }
+  },
+  "arc": {
+    "point": "Make the room do the work: cool, dark, quiet, phone across the room, and the bed kept for sleep.",
+    "proof": {
+      "text": "Sleep doctors reviewed the research on long-lasting insomnia. They recommend CBT-I, a talking-and-habits therapy, and suggest one part of it can work alone: stimulus control, which makes the bed a cue for sleep.",
+      "src": [
+        "edinger2021"
+      ]
+    },
+    "why": {
+      "text": "Your brain links places with what happens there. Work, scroll and worry in bed, and bed starts to mean awake. Cool and dark also suit your body at night, when your core temperature drops and melatonin, the night signal, rises.",
+      "src": []
+    },
+    "plan": [
+      "Tonight, put the charger across the room.",
+      "This week, hang a dark sheet over the curtains and crack a window.",
+      "Awake for ages? Get up, sit in dim light, and return when sleepy."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Night sweats can undo a good bedroom. In a small trial of 43 women around menopause with insomnia and night-time hot flushes, CBT-I adapted for menopause improved sleep more than classes about menopause did. Keep a fan and a light layer close, and ask your doctor about CBT-I.",
+      "src": [
+        "arentson2026"
+      ]
     }
   }
 }

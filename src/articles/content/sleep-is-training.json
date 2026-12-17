@@ -14,9 +14,25 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The night before leg day, or any short-sleep week",
-  "personas": ["P-X3", "P-X4"],
+  "personas": [
+    "P-X3",
+    "P-X4"
+  ],
   "intents": [
     "sleep and muscle",
     "does sleep build muscle",
@@ -35,7 +51,13 @@
     "not growing despite training",
     "recovery tips lifting"
   ],
-  "tags": ["sleep", "lifting", "recovery", "muscle", "caffeine"],
+  "tags": [
+    "sleep",
+    "lifting",
+    "recovery",
+    "muscle",
+    "caffeine"
+  ],
   "sensitive": false,
   "motif": "stars",
   "art": "a-lift",
@@ -315,7 +337,12 @@
     "prompt": "Be my practical older sister who reads the research. I lift weights and my sleep is often short or broken.\nGround rules: whole foods only, no supplements or powders, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me treat sleep as part of training: a realistic bedtime routine, where to put caffeine and pre-workout, how to train on a short-sleep week, and protein at each meal from dal, dahi, paneer, eggs and chana.\nIf I mention loud snoring, gasping, or months of bad sleep, tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you sleep badly most nights for weeks, snore loudly or gasp in your sleep, or feel drowsy driving, see a doctor: insomnia and sleep apnoea are common and treatable.",
-  "related": ["protein-spread-or-total", "cbt-i-explained", "recomp-for-real", "after-a-bad-night"],
+  "related": [
+    "protein-spread-or-total",
+    "cbt-i-explained",
+    "recomp-for-real",
+    "after-a-bad-night"
+  ],
   "refs": {
     "lamon2021": {
       "title": "The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment",
@@ -352,6 +379,39 @@
     "clark2017": {
       "title": "Coffee, caffeine, and sleep: a systematic review of epidemiological studies and randomized controlled trials",
       "url": "https://doi.org/10.1016/j.smrv.2016.01.006"
+    },
+    "knowles2022": {
+      "title": "Sustained Sleep Restriction Reduces Resistance Exercise Quality and Quantity in Females",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36136596/"
+    }
+  },
+  "arc": {
+    "point": "Count sleep as part of your training. On a short week, keep your sessions, move caffeine earlier, and pay the sleep back.",
+    "proof": {
+      "text": "Thirteen young adults, seven men and six women, stayed up all night. The next afternoon their muscles built new protein 18% more slowly than after a normal night.",
+      "src": [
+        "lamon2021"
+      ]
+    },
+    "why": {
+      "text": "Lifting and protein tell muscle to build. After the sleepless night, cortisol, a stress hormone, rose about a fifth and testosterone, a building hormone, fell about a quarter. Signs of muscle breakdown didn't change, so the loss was on the building side.",
+      "src": [
+        "lamon2021"
+      ]
+    },
+    "plan": [
+      "This week, keep two or three sessions even if sleep is short.",
+      "On training days, keep chai, coffee and pre-workout to the morning.",
+      "Pick two nights and go to bed an hour earlier than usual."
+    ],
+    "women": {
+      "status": "mostly-men",
+      "text": "Two key studies here, on training through short nights (24 people) and on catch-up sleep (11), were all men. In ten women who lift, nine nights of five hours in bed barely changed how much they lifted, but the bar moved slower and it felt harder. On tired weeks, go by effort.",
+      "src": [
+        "saner2021",
+        "mah2011",
+        "knowles2022"
+      ]
     }
   }
 }

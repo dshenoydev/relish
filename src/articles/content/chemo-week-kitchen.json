@@ -14,9 +14,24 @@
   },
   "kind": "rescue",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any treatment week",
-  "personas": ["P-B28"],
+  "personas": [
+    "P-B28"
+  ],
   "intents": [
     "chemo food",
     "what to eat during chemo",
@@ -35,7 +50,13 @@
     "chemotherapy indian food",
     "fever on chemo"
   ],
-  "tags": ["cancer", "chemo", "appetite", "nausea", "refer-out"],
+  "tags": [
+    "cancer",
+    "chemo",
+    "appetite",
+    "nausea",
+    "refer-out"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-low-spoon",
@@ -239,21 +260,33 @@
     "items": [
       {
         "q": "Food tastes like metal. NCI's first tip?",
-        "options": ["Plastic utensils and non-metal dishes", "Add more chilli", "Stop eating until it passes"],
+        "options": [
+          "Plastic utensils and non-metal dishes",
+          "Add more chilli",
+          "Stop eating until it passes"
+        ],
         "answer": 0,
         "why": "Switching to plastic utensils and non-metal dishes can take the coin taste down.",
         "src": "nciMouth"
       },
       {
         "q": "During treatment, a fever at or above what means call your care team?",
-        "options": ["99 °F", "100.5 °F (38 °C)", "Only if it lasts two days"],
+        "options": [
+          "99 °F",
+          "100.5 °F (38 °C)",
+          "Only if it lasts two days"
+        ],
         "answer": 1,
         "why": "100.5 °F (38 °C) or higher is a sign of infection, and infections during treatment can be life-threatening.",
         "src": "nciInfection"
       },
       {
         "q": "When appetite is low, NCI suggests…",
-        "options": ["Small meals every 2 to 3 hours", "One big meal at night", "Waiting until you're hungry"],
+        "options": [
+          "Small meals every 2 to 3 hours",
+          "One big meal at night",
+          "Waiting until you're hungry"
+        ],
         "answer": 0,
         "why": "About 5 or 6 small meals a day, with an alarm if you forget.",
         "src": "nciAppetite"
@@ -271,7 +304,18 @@
       "Keep water by your bed and sip often",
       "Ask your team for an oncology dietitian if eating is hard or weight is dropping"
     ],
-    "shop": ["Curd", "Eggs", "Moong dal", "Rice", "Poha", "Bread", "Paneer", "Milk", "Bananas", "Frozen peas"],
+    "shop": [
+      "Curd",
+      "Eggs",
+      "Moong dal",
+      "Rice",
+      "Poha",
+      "Bread",
+      "Paneer",
+      "Milk",
+      "Bananas",
+      "Frozen peas"
+    ],
     "calendar": [
       {
         "title": "Small meal or drink",
@@ -285,7 +329,12 @@
     "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and never give me protein, calorie or fluid targets, because my care team sets my numbers. Tell me when something should go to my doctor or care team. My situation: I'm in chemotherapy or radiation (or cooking for someone who is), with little appetite, a metallic taste, a sore mouth and nausea from cooking smells. Help me plan soft, small, frequent Indian home meals and a freezer shelf a helper can heat up, and remind me that a fever means calling my care team. Ask me three questions first, then give me a plan for this week."
   },
   "careLine": "Fever of 100.5 °F (38 °C) or higher, chills or other signs of infection during treatment: call your care team right away, day or night; if you can't reach them or feel very unwell, call 911. Your oncology team sets your numbers; this page is general.",
-  "related": ["low-immunity-kitchen", "when-you-cant-eat-much", "after-treatment-plate", "feeding-a-parent"],
+  "related": [
+    "low-immunity-kitchen",
+    "when-you-cant-eat-much",
+    "after-treatment-plate",
+    "feeding-a-parent"
+  ],
   "refs": {
     "nciAppetite": {
       "title": "Weight Changes, Malnutrition, and Cancer (National Cancer Institute)",
@@ -302,6 +351,30 @@
     "nciInfection": {
       "title": "Infection and Neutropenia during Cancer Treatment (National Cancer Institute)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection"
+    },
+    "amezaga2018": {
+      "title": "Assessing taste and smell alterations in cancer patients undergoing chemotherapy according to treatment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29855774/"
     }
+  },
+  "arc": {
+    "point": "Eat small, soft and often, and let someone else cook. A fever of 100.5°F (38°C) or higher means call your team now.",
+    "proof": {
+      "text": "Of 151 people having chemotherapy, 76% said their taste had changed and 45% said smells had. A dry mouth, which about 64% had, went along with bad taste and lost taste.",
+      "src": [
+        "amezaga2018"
+      ]
+    },
+    "why": {
+      "text": "Chemo hits fast-growing cells, and that includes the lining of your mouth and gut. A dry mouth also carries less flavour to your tongue. So it's the treatment, not your cooking. Soft, wet food asks less of a sore, dry mouth.",
+      "src": [
+        "amezaga2018"
+      ]
+    },
+    "plan": [
+      "Set an alarm every two to three hours for a small meal, protein bites first.",
+      "Ask one person to cook this week, and sit away from the kitchen smells.",
+      "Save your care team's day and night numbers in your phone today."
+    ]
   }
 }

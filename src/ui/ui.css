@@ -140,11 +140,13 @@ a.rl-music-menu { text-decoration: none; box-sizing: border-box; }
 .rl-menu-sep { height: 1px; margin: 6px 8px; background: var(--rl-line); }
 .rl-menu-label { padding: 8px 12px 4px; font: 700 12px/1 var(--rl-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--rl-muted); }
 .rl-top-phone { display: none; }
+/* five tabs need about 980px, or 1200px beside a page's own control; below that they move into Menu */
+.rl-top.has-extra .rl-top-row .rl-key { padding: 0 9px; }
+@media (max-width: 1200px) { .rl-top.has-extra .rl-top-row { display: none; } .rl-top.has-extra .rl-top-phone { display: block; } .rl-top.has-extra .rl-top-home { margin-right: auto; } }
+@media (max-width: 980px) { .rl-top-row { display: none; } .rl-top-phone { display: block; } .rl-top-home { margin-right: auto; } }
 .rl-top-dark { --rl-paper: #14130f; --rl-ink: #f3efe6; --rl-muted: #b9b3a6; --rl-line: #2c2a24; --rl-accent: #9fd3ae; --rl-accent-soft: #1f2b23; --rl-card: #1b1a16; }
 @media (max-width: 760px) {
   .rl-top-dock { padding: 6px 12px; min-height: 56px; }
-  .rl-top-row { display: none; }
-  .rl-top-phone { display: block; }
   .rl-top-extra { margin-left: auto; }
   .rl-top-extra .rl-key { padding: 0 10px; }
   .rl-top-extra .rl-key > span, .rl-world > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

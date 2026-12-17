@@ -20,6 +20,7 @@ const AudiencePage = lazy(() => import('./articles/AudiencePage'));
 const PlayPage = lazy(() => import('./play/PlayPage'));
 const YouPage = lazy(() => import('./you/YouPage'));
 const GlossaryPage = lazy(() => import('./glossary/GlossaryPage'));
+const CertifiedPage = lazy(() => import('./certified/CertifiedPage'));
 const NutrientsIndex = lazy(() => import('./nutrients/NutrientsIndex'));
 const NutrientPage = lazy(() => import('./nutrients/NutrientPage'));
 const PlatePage = lazy(() => import('./plate/PlatePage'));
@@ -75,6 +76,8 @@ export default function App() {
       <Route path="/play" element={L(<PlayPage />)} />
       <Route path="/play/:id" element={L(<PlayPage />)} />
       <Route path="/you" element={L(<YouPage />)} />
+      <Route path="/certified" element={L(<CertifiedPage />)} />
+      <Route path="/certified/:route" element={L(<CertifiedPage />)} />
       <Route path="/glossary" element={L(<GlossaryPage />)} />
       <Route path="/account" element={L(<AccountPage />)} />
       <Route path="/privacy" element={L(<PrivacyPage />)} />

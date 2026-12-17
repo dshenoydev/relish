@@ -18,6 +18,7 @@ export const SITE_LINKS = [
   ["/articles", "book", "Read"],
   ["/nutrients", "leaf", "Nutrients"],
   ["/plate", "bowl", "Plate"],
+  ["/certified", "list", "Get certified"],
   ["/diya", "user", "Work with Diya"],
 ];
 // kept, not promoted
@@ -72,7 +73,7 @@ function Menu({ label, icon, links, here, sections }) {
 
 export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS, className = "" }) {
   return (
-    <nav className={`rl-top rl-top-${tone} ${className}`} aria-label="Relish" data-group="nav">
+    <nav className={`rl-top rl-top-${tone}${extra ? " has-extra" : ""} ${className}`} aria-label="Relish" data-group="nav">
       <div className="rl-top-dock">
         <Link to="/" className="rl-top-home" aria-label="Relish home"><RelishLogo variant="pom" size={0.5} color="var(--rl-accent)" /></Link>
         <div className="rl-top-row">

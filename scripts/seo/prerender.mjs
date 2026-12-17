@@ -560,6 +560,19 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
   const h = headOf("src/home/DiyaPage.jsx", { title: "Diya", lede: "Meet Diya Shenoy, who runs Relish, and how coaching with her works." });
   simplePage("/diya", "Diya", h, [`  <p><a href="/articles">Read the articles</a> · <a href="/nutrients">Nutrients</a></p>`], { type: "AboutPage" });
 }
+// get certified: every route's checklist in plain HTML, with its sources (src/certified/routes.js)
+{
+  const { ROUTES: CERT, SOURCES: CS, COUNTRIES: CC, CHECKED } = await import("../../src/certified/routes.js");
+  const src = (k) => `<a href="${esc(CS[k][2])}">${esc(CS[k][0])}: ${esc(CS[k][1])}</a>`;
+  simplePage("/certified", "Get certified", headOf("src/certified/CertifiedPage.jsx", { title: "Get certified in nutrition", lede: "Pick a route. Tick off one step at a time." }),
+    CC.map(([c, l]) => `  <h2>${esc(l)}</h2>\n  <ul>\n${CERT.filter((r) => r.country === c).map((r) => `    <li><a href="/certified/${r.id}">${esc(r.name)}</a>: ${esc(r.for)} ${esc(r.time)}</li>`).join("\n")}\n  </ul>`));
+  for (const r of CERT) simplePage(`/certified/${r.id}`, r.name, { title: `${r.name}, ${CC.find(([c]) => c === r.country)[1]}: the checklist`, lede: r.for }, [
+    `  <p>You can: ${esc(r.can)}</p>\n  <p>You can't: ${esc(r.cannot)}</p>\n  <p>Time: ${esc(r.time)}</p>`,
+    `  <ol>\n${r.steps.map((s) => `    <li><strong>${esc(s.t)}</strong>. ${esc(s.do)} Why: ${esc(s.why)}${s.q.length ? ` Sources: ${[...new Set(s.q.map((x) => x[0]))].map(src).join("; ")}.` : ""}</li>`).join("\n")}\n  </ol>`,
+    `  <h2>What it costs</h2>\n  <ul>\n${r.costs.map(([w, m, k]) => `    <li>${esc(w)}: ${esc(m)}${k ? ` (${src(k)})` : ""}</li>`).join("\n")}\n  </ul>`,
+    `  <h2>What we couldn't check</h2>\n  <ul>\n${r.gaps.map((g) => `    <li>${esc(g)}</li>`).join("\n")}\n  </ul>\n  <p>Official pages read on ${CHECKED}. The official body has the final word. <a href="/certified">All routes</a></p>`,
+  ]);
+}
 {
   const h = headOf("src/glossary/GlossaryPage.jsx", { title: "Words, decoded", lede: "" });
   const lede = h.lede && !/\$\{/.test(h.lede) ? h.lede : `${GLOSS.length} words you'll meet on Relish: what each one means, and what it quietly implies.`;
@@ -578,7 +591,7 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
   const body = [
     `<!--seo:body--><main class="seo-static">`, `  <h1>${esc(SITE_NAME)}: ${esc(h.title)}</h1>`, `  <p>${esc(description)}</p>`,
     `  <ul>`, `    <li><a href="/articles">Read: the mini-articles</a></li>`, `    <li><a href="/nutrients">Nutrients, one at a time</a></li>`,
-    `    <li><a href="/plate">The plate</a></li>`, `    <li><a href="/diya">Diya</a></li>`, `  </ul>`,
+    `    <li><a href="/plate">The plate</a></li>`, `    <li><a href="/certified">Get certified in nutrition</a></li>`, `    <li><a href="/diya">Diya</a></li>`, `  </ul>`,
     footHtml(), `</main><!--/seo:body-->`,
   ].join("\n");
   const html = page({ route: "/", title: `${SITE_NAME}: ${h.title}`, description, body, canonical: false,
@@ -629,6 +642,7 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
     `- [Nutrients](${abs("/nutrients")}): one short, sourced article per nutrient (what it does, where to get it, how much, who is at risk); new ones every week`,
     `- [The plate](${abs("/plate")}): the interactive plate: build a day of meals and watch the nutrient bar fill`,
     `- [Build your plate](${abs("/plate/build")}): type or say a meal in cups and spoons; USDA-sourced estimate, recipe and shopping list`,
+    `- [Get certified](${abs("/certified")}): checklists for becoming a dietitian or nutritionist in the United States, the United Kingdom and India, each step sourced to the official page`,
     `- [Diya](${abs("/diya")}): who runs Relish, and coaching`,
     `- [Who it's for](${abs("/for")}): landing pages by reader (${AUD.map((x) => x.name).join(", ")})`,
     "",

@@ -2,6 +2,16 @@ These are changes made on defaults, without asking, because they concern interna
 local commits on `v2/clean` and `feat/og-cutesy`, deployed to the two previews, and none is pushed. To undo one, revert the
 commit named.
 
+### 2026-12-17: "Get certified" is a tab in the main menu
+- **What:** `/certified` opens on a tickable checklist. Eight routes: four for the United States, three for the United Kingdom, one for India; 72 steps. The next step is open and marked "Start here". Notes and ticks stay in the reader's browser and can be saved to a file. Code: `src/certified/`.
+- **What is published:** only claims read on the official page on 17 December. 262 quotes are compared word for word with the saved pages, and every number in a step must appear in one of its quotes or be marked as ours (`scripts/certified/check-certified.mjs`).
+- **Held back, and said so on the page:** tuition, pay, coaching prices, US supervised-practice hours (the accreditor blocks automated reading), health coach board certification (bot check), India's national register (its pages refused us), the NHS careers site (it bars AI reading). The 38 older draft checklists from 14 December gave the structure only, because most of their claims came from summaries.
+- **Where official pages disagree, the step shows both:** the Association for Nutrition's first payment, and the Indian Dietetic Association on distance learning and on the number of nutrition subjects.
+- **A judgement to know about:** the US Commission on Dietetic Registration's robots file bars one named AI crawler (GPTBot), not us, and we found no AI clause on the pages read. An earlier note in our source list called the site barred. To take it out, remove the `cdr-` sources and the two US dietitian routes.
+- **Menu:** five tabs need more room, so the menu now folds into "Menu" below 980 pixels (1,200 on pages with their own control) instead of 760.
+- **No copy names or invites people to Diya**, until Diya agrees.
+- **Reverse:** remove the `/certified` line in `src/ui/TopBar.jsx` to hide the tab.
+
 ### 2026-12-17: a first visit of two or three questions
 - **What:** a new visitor sees one question per screen, three answers, and one answer already chosen for people who are not sure. Two taps on Continue reach a useful answer. The same version runs on both previews. Code: `src/first/`.
 - **Measured on a phone, shortest way to an answer:** before, 12 screens, 11 taps and about 610 words, with up to 13 buttons and links on one screen. After, 3 screens, 2 taps and about 130 words, with 7 at first.

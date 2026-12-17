@@ -26,6 +26,10 @@ function Cite({ refs }) {
 }
 const Claim = ({ c, as: As = "p" }) => (c?.text ? <As>{c.text}<Cite refs={c.refs} /></As> : null);
 
+// a text field may be plain or carry its own citations ({ text, refs }): card writers do both
+const plain = (v) => (v && typeof v === "object" ? v.text : v);
+const T = ({ v }) => (v && typeof v === "object" ? <>{v.text}<Cite refs={v.refs} /></> : v ?? null);
+
 const STAGES = ["food", "mouth", "stomach", "small-intestine", "enterocyte", "lymph", "blood", "liver", "tissue", "cell", "exit"];
 const STAGE_LABEL = { food: "Food", mouth: "Mouth", stomach: "Stomach", "small-intestine": "Small intestine", enterocyte: "Gut lining cell", lymph: "Lymph", blood: "Blood", liver: "Liver", tissue: "Tissues", cell: "Inside cells", exit: "Out of the body" };
 const EVL = { strong: "Strong evidence", moderate: "Moderate evidence", weak: "Weak evidence" };
@@ -75,7 +79,7 @@ export default function DeepCard({ card }) {
           </Fold>
           <Fold title="Structure: the atoms that matter" level={3}>
             <div className="dc-table"><table><thead><tr><th>Atoms</th><th>Element</th><th>Charge</th><th>What it does</th></tr></thead><tbody>
-              {card.structure.atoms.map((a, i) => <tr key={i}><td>{a.atoms}</td><td>{a.element}</td><td>{a.charge}</td><td>{a.role}<Cite refs={a.refs} /></td></tr>)}</tbody></table></div>
+              {card.structure.atoms.map((a, i) => <tr key={i}><td><T v={a.atoms} /></td><td><T v={a.element} /></td><td><T v={a.charge} /></td><td><T v={a.role} /><Cite refs={a.refs} /></td></tr>)}</tbody></table></div>
             {card.structure.notes?.map((c, i) => <Claim key={i} c={c} />)}
           </Fold>
           <Fold title="The journey in detail" level={3}>
@@ -89,7 +93,7 @@ export default function DeepCard({ card }) {
                 {b.affinity?.length > 0 && <ul className="dc-list">{b.affinity.map((a, k) => <li key={k}><b>{a.measure} {a.value} {a.units}</b> · {a.species}. <span className="dc-meta">{a.conditions}</span><Cite refs={a.refs} /></li>)}</ul>}
                 {b.structures?.length > 0 && <p className="dc-meta">Structures: {b.structures.map((s) => `${s.pdb} (${s.method}${s.resolution ? ", " + s.resolution : ""})${s.note ? " " + s.note : ""}`).join("; ")}</p>}
               </div>))}
-            {card.binders.notBinders?.length > 0 && <><h4 className="dc-h4">Shown NOT to bind</h4>{card.binders.notBinders.map((b, i) => <p key={i}><b>{b.protein}.</b> {b.text}<Cite refs={b.refs} /></p>)}</>}
+            {card.binders.notBinders?.length > 0 && <><h4 className="dc-h4">Shown NOT to bind</h4>{card.binders.notBinders.map((b, i) => <p key={i}>{b.protein && <b>{plain(b.protein)}. </b>}{b.text}<Cite refs={b.refs} /></p>)}</>}
           </Fold>
           <Fold title="Pathways" meta={`${card.pathways.length}`} level={3}>
             {card.pathways.map((p, i) => (
@@ -99,21 +103,21 @@ export default function DeepCard({ card }) {
               </div>))}
           </Fold>
           <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>
-            <ul className="dc-list">{card.relatives.map((r, i) => <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`} target="_blank" rel="noreferrer">PubChem</a></>}<br />{r.differs} <i>{r.changes}</i><Cite refs={r.refs} /></li>)}</ul>
+            <ul className="dc-list">{card.relatives.map((r, i) => <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`} target="_blank" rel="noreferrer">PubChem</a></>}<br /><T v={r.differs} /> <i><T v={r.changes} /></i><Cite refs={r.refs} /></li>)}</ul>
           </Fold>
           <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
             {un.items.map((u, i) => (
-              <div key={i} className="dc-item"><h4 className="dc-h4">{u.title} {EVL[u.evidence] && <small className="dc-ev">{EVL[u.evidence]}</small>}</h4>
-                <p>{u.observation}<Cite refs={u.refs} /></p><p className="dc-meta">Who was studied: {u.who}</p>
-                {u.hypotheses?.map((h, k) => <p key={k}><b>Idea:</b> {h.idea} <small>({h.proposedBy})</small><Cite refs={h.refs} /></p>)}
-                {u.wouldSettle && <p><b>What would settle it:</b> {u.wouldSettle}</p>}
+              <div key={i} className="dc-item"><h4 className="dc-h4">{u.title} {EVL[plain(u.evidence)] && <small className="dc-ev">{EVL[plain(u.evidence)]}</small>}</h4>
+                <p><T v={u.observation} /><Cite refs={u.refs} /></p><p className="dc-meta">Who was studied: <T v={u.who} /></p>
+                {u.hypotheses?.map((h, k) => <p key={k}><b>Idea:</b> <T v={h.idea} /> <small>({plain(h.proposedBy)})</small><Cite refs={h.refs} /></p>)}
+                {u.wouldSettle && <p><b>What would settle it:</b> <T v={u.wouldSettle} /></p>}
               </div>))}
             {un.aiHypotheses?.length > 0 && <aside className="dc-ai"><h4 className="dc-h4">AI hypotheses <small>made by a model, not established facts</small></h4>
-              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b>{a.idea}</b></p><p><i>How it was put together:</i> {a.synthesis} <small>(joins {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")})</small></p><p><i>A test:</i> {a.test}</p><p><i>Why it may not have been tried:</i> {a.whyNotTried}</p></div>)}</aside>}
+              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b><T v={a.idea} /></b></p><p><i>How it was put together:</i> <T v={a.synthesis} /> <small>(joins {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")})</small></p><p><i>A test:</i> <T v={a.test} /></p><p><i>Why it may not have been tried:</i> <T v={a.whyNotTried} /></p></div>)}</aside>}
             <p className="dc-meta">Where we looked: {un.searched.join(" ")}</p>
           </Fold>
           <Fold title="Chemistry" level={3}>
-            <dl className="dc-dl">{Object.entries(ch).map(([k, v]) => k === "cooking" ? null : k === "stability" ? Object.entries(v).map(([kk, vv]) => <div key={kk}><dt>stability: {kk}</dt><dd>{vv.text}<Cite refs={vv.refs} /></dd></div>) : <div key={k}><dt>{k}</dt><dd>{v.text}<Cite refs={v.refs} /></dd></div>)}</dl>
+            <dl className="dc-dl">{Object.entries(ch).map(([k, v]) => k === "cooking" ? null : k === "stability" ? Object.entries(v).map(([kk, vv]) => <div key={kk}><dt>stability: {kk}</dt><dd><T v={vv} /></dd></div>) : <div key={k}><dt>{k}</dt><dd>{Array.isArray(v) ? v.map((x, i) => <div key={i}><T v={x} /></div>) : <T v={v} />}</dd></div>)}</dl>
             {ch.cooking?.map((c, i) => <Claim key={i} c={c} />)}
           </Fold>
           <Fold title="Words used here" meta={`${card.glossary.length}`} level={3}>

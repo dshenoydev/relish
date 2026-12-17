@@ -14,9 +14,26 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any slump, especially the dark months of November and February",
-  "personas": ["P-V3", "P-V40", "P-V2"],
+  "personas": [
+    "P-V3",
+    "P-V40",
+    "P-V2"
+  ],
   "intents": [
     "i want more energy",
     "how to have more energy",
@@ -38,7 +55,14 @@
     "laging pagod",
     "vitamins for energy"
   ],
-  "tags": ["science", "energy", "tiredness", "iron", "caffeine", "sleep"],
+  "tags": [
+    "science",
+    "energy",
+    "tiredness",
+    "iron",
+    "caffeine",
+    "sleep"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-chai",
@@ -339,6 +363,38 @@
     "lpiIron": {
       "title": "Iron (Linus Pauling Institute Micronutrient Information Center)",
       "url": "https://lpi.oregonstate.edu/mic/minerals/iron"
+    },
+    "tang2024": {
+      "title": "Iron deficiency anemia among women: An issue of health equity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38042684/"
+    }
+  },
+  "arc": {
+    "point": "Fix sleep first, then move your last chai earlier, then eat a real lunch. Still tired after a few weeks? Ask your doctor about iron.",
+    "proof": {
+      "text": "In a 12-week trial of 44 iron-deficient women, a high-iron diet eased tiredness about as much as iron tablets did. The tablets raised stored iron more. These women were already known to be low in iron.",
+      "src": [
+        "pattersonFatigue"
+      ]
+    },
+    "why": {
+      "text": "Iron sits inside haemoglobin, the part of red blood cells that carries oxygen. Run low enough and your muscles get less. Late caffeine is a different problem: it blocks your brain's sleepy signal. In one trial it still disrupted sleep when taken six hours before bed.",
+      "src": [
+        "drake2013"
+      ]
+    },
+    "plan": [
+      "Tonight, put the phone away an hour before bed, and keep the same wake time all week.",
+      "Bed at 11? Have your last chai or coffee by 2 or 3 pm.",
+      "Tomorrow's lunch: dal or chana with lemon, a sabzi, and roti or rice. Chai an hour later."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "The iron trial was in women aged 18 to 50. Periods and pregnancy both use up iron, so running low is more likely in those years. Tell your doctor if your periods are heavy. Ask for a blood test before any tablets, because tiredness alone can't tell you it's iron.",
+      "src": [
+        "pattersonFatigue",
+        "tang2024"
+      ]
     }
   }
 }

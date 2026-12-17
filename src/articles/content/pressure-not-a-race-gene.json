@@ -9,9 +9,26 @@
   ],
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time someone says \"it's genetic\"",
-  "personas": ["P-I2", "P-I4", "P-I1"],
+  "personas": [
+    "P-I2",
+    "P-I4",
+    "P-I1"
+  ],
   "intents": [
     "is high blood pressure genetic in black people",
     "black people salt sensitive",
@@ -31,7 +48,14 @@
     "can diet lower blood pressure",
     "salt sensitivity race"
   ],
-  "tags": ["blood-pressure", "heritage", "salt", "potassium", "genes", "science"],
+  "tags": [
+    "blood-pressure",
+    "heritage",
+    "salt",
+    "potassium",
+    "genes",
+    "science"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -237,21 +261,33 @@
     "items": [
       {
         "q": "In the big cohort, what was the biggest single factor behind the Black-white gap in new high blood pressure?",
-        "options": ["A race gene", "A Southern eating pattern", "Coffee"],
+        "options": [
+          "A race gene",
+          "A Southern eating pattern",
+          "Coffee"
+        ],
         "answer": 1,
         "why": "The Southern dietary pattern was the largest statistical mediator, alongside salt-to-potassium balance and education.",
         "src": "howard2018"
       },
       {
         "q": "When potassium intake was high, were Black adults more salt-sensitive than white adults?",
-        "options": ["Yes, always", "No, the difference didn't appear", "Nobody has looked"],
+        "options": [
+          "Yes, always",
+          "No, the difference didn't appear",
+          "Nobody has looked"
+        ],
         "answer": 1,
         "why": "The 2021 review found racial differences in salt sensitivity showed up at lower potassium intakes, not high ones.",
         "src": "kurtz2021"
       },
       {
         "q": "You take an ACE inhibitor. Before piling on potassium foods, you…",
-        "options": ["Ask your doctor", "Stop the pill", "Just go for it"],
+        "options": [
+          "Ask your doctor",
+          "Stop the pill",
+          "Just go for it"
+        ],
         "answer": 0,
         "why": "ACE inhibitors and potassium-sparing water pills can raise potassium, so your doctor decides.",
         "src": "medline-k"
@@ -296,7 +332,12 @@
     "prompt": "Be my calm, practical coach who reads the research. High blood pressure runs in my family and I was told it's genetic.\nGround rules: whole foods only, no supplements, no calorie counting, keep my family's dishes, and never suggest stopping or changing a medicine; that is my doctor's decision.\nExplain in plain words what studies say about salt, potassium and the Black-white blood pressure gap, and what they can't prove.\nHelp me add potassium-rich foods and cut packaged salt in a week of meals my family already cooks.\nRemind me which conditions or pills mean I should ask my doctor before adding potassium, and which readings or symptoms need urgent care.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "A very high reading with chest pain, breathlessness, a severe headache, weakness or vision changes needs emergency care: call 911. Never stop or change a blood pressure medicine on your own, and ask your doctor before adding lots of potassium if you have kidney disease or take potassium-raising drugs.",
-  "related": ["pressure-pill-or-plate", "soul-food-roots", "broth-pickle-salt", "heart-in-a-desi-kitchen"],
+  "related": [
+    "pressure-pill-or-plate",
+    "soul-food-roots",
+    "broth-pickle-salt",
+    "heart-in-a-desi-kitchen"
+  ],
   "refs": {
     "howard2018": {
       "title": "Association of Clinical and Social Factors With Excess Hypertension Risk in Black Compared With White US Adults",
@@ -317,6 +358,38 @@
     "tufts": {
       "title": "Soul Food (Tufts Health & Nutrition Letter)",
       "url": "https://www.nutritionletter.tufts.edu/general-nutrition/soul-food/"
+    },
+    "wright2003": {
+      "title": "Determinants of salt sensitivity in black and white normotensive and hypertensive women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14610097/"
+    }
+  },
+  "arc": {
+    "point": "Family history is a starting line. Put beans, greens or fruit on the table daily, go easy on packet salt, and check your pressure.",
+    "proof": {
+      "text": "A study followed 6,897 adults for about nine years. High blood pressure developed in 46% of Black and 33% of white adults, and the biggest factor linked to that gap was a Southern eating pattern.",
+      "src": [
+        "howard2018"
+      ]
+    },
+    "why": {
+      "text": "Potassium helps your kidneys send extra sodium out in urine, and it helps blood vessels relax. In one review, when people ate plenty of potassium, Black adults no longer looked more sensitive to salt than white adults.",
+      "src": [
+        "kurtz2021"
+      ]
+    },
+    "plan": [
+      "Cook one pot of beans or greens this week, and eat from it on three days.",
+      "Use half the bouillon or seasoning salt, and add garlic, onion, vinegar and hot pepper.",
+      "Check your pressure once. Kidney disease or pressure pills? Ask before adding potassium foods."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Over half were women. The eating pattern explained less of the gap for them, 29% against 52% in men; income and body size counted too. In a salt trial of 199 women, Black and white women were salt-sensitive about equally often, but pressure rose more in Black women who already had high blood pressure.",
+      "src": [
+        "howard2018",
+        "wright2003"
+      ]
     }
   }
 }

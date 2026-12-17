@@ -14,9 +14,28 @@
   },
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any day the battery is low",
-  "personas": ["P-B14", "P-B15", "P-B16", "P-B18", "P-B43"],
+  "personas": [
+    "P-B14",
+    "P-B15",
+    "P-B16",
+    "P-B18",
+    "P-B43"
+  ],
   "intents": [
     "me cfs diet",
     "chronic fatigue what to eat",
@@ -37,7 +56,14 @@
     "covid ke baad thakan khana",
     "what to eat with chronic fatigue syndrome"
   ],
-  "tags": ["fatigue", "disability", "chronic-illness", "long-covid", "me-cfs", "pacing"],
+  "tags": [
+    "fatigue",
+    "disability",
+    "chronic-illness",
+    "long-covid",
+    "me-cfs",
+    "pacing"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-low-spoon",
@@ -306,7 +332,12 @@
     "prompt": "Be my food coach for low-energy days. I live with an energy-limiting condition (like ME/CFS, long COVID or EDS fatigue) and cooking can cost me a whole day.\nGround rules: whole foods only, no supplements, no calorie counting, no cure diets or restrictive plans, Indian home kitchen friendly, and tell me when something needs my doctor.\nHelp me split meals into small jobs with rest between, plan single portions to freeze on steadier days, and keep easy snacks and drinks within reach.\nInclude ideas for nausea days (a little, often) and for days when food tastes flat.\nTreat ready-made meals and help from other people as normal.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If fatigue is new or getting worse, see your doctor; long COVID and ME/CFS care can include help with diet. Losing weight without trying, or unable to keep fluids down: see your doctor soon and ask for a dietitian.",
-  "related": ["low-spoon-kitchen", "the-diet-that-fixes-everything", "pots-salt-and-water", "when-you-cant-eat-much"],
+  "related": [
+    "low-spoon-kitchen",
+    "the-diet-that-fixes-everything",
+    "pots-salt-and-water",
+    "when-you-cant-eat-much"
+  ],
   "refs": {
     "niceMecfs": {
       "title": "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management (NICE NG206), Recommendations",
@@ -319,6 +350,41 @@
     "nhsEds": {
       "title": "Ehlers-Danlos syndromes (EDS) (NHS)",
       "url": "https://www.nhs.uk/conditions/ehlers-danlos-syndromes/"
+    },
+    "casson2023": {
+      "title": "The effectiveness of activity pacing interventions for people with chronic fatigue syndrome: a systematic review and meta-analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36345726/"
+    },
+    "thomas2022": {
+      "title": "The underlying sex differences in neuroendocrine adaptations relevant to Myalgic Encephalomyelitis Chronic Fatigue Syndrome",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35421511/"
+    }
+  },
+  "arc": {
+    "point": "Cook in small pieces with rest between, and stop before you're empty. Keep water and a snack where you already are.",
+    "proof": {
+      "text": "Across 14 trials, pacing programmes eased fatigue in chronic fatigue syndrome more than usual care. But some also pushed people to slowly do more, so this isn't proof for resting within your limits alone.",
+      "src": [
+        "casson2023"
+      ]
+    },
+    "why": {
+      "text": "In this illness, doing too much can bring a crash afterwards, when symptoms get worse and stay worse for a while. Nobody has fully worked out why. Small jobs with rest between, done sitting down, spend less at one go.",
+      "src": [
+        "casson2023"
+      ]
+    },
+    "plan": [
+      "Split one dinner: rinse dal at noon, cook it at four, rest before you eat.",
+      "On your next steadier day, freeze two single portions, then stop.",
+      "Tonight, put water and crackers within reach of your bed or sofa."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "About three women have ME/CFS for every man. A review also ties it to hormone shifts: the menstrual cycle, pregnancy, after birth and the years around menopause. Note your cycle beside your energy for two months. If some days are reliably worse, save the freezer portions for those.",
+      "src": [
+        "thomas2022"
+      ]
     }
   }
 }

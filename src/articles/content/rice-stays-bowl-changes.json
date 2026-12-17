@@ -9,9 +9,32 @@
   ],
   "kind": "goal",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any meal where rice is the meal",
-  "personas": ["P-I21", "P-I26", "P-I28", "P-I29", "P-I30", "P-I31", "P-I32", "P-I53", "P-I22"],
+  "personas": [
+    "P-I21",
+    "P-I26",
+    "P-I28",
+    "P-I29",
+    "P-I30",
+    "P-I31",
+    "P-I32",
+    "P-I53",
+    "P-I22"
+  ],
   "intents": [
     "is white rice bad asian",
     "doctor told me to stop eating rice",
@@ -32,7 +55,15 @@
     "do i have to give up rice",
     "dal bhat every day"
   ],
-  "tags": ["heritage", "rice", "east-asian", "southeast-asian", "diabetes", "screening", "family"],
+  "tags": [
+    "heritage",
+    "rice",
+    "east-asian",
+    "southeast-asian",
+    "diabetes",
+    "screening",
+    "family"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-meals",
@@ -281,12 +312,24 @@
       "Scallions"
     ],
     "calendar": [
-      { "title": "Walk after dinner", "time": "19:30", "minutes": 15, "repeat": "daily", "count": 14, "note": "In one small survey, more rice plus less walking went together with diabetes; the walk counts." }
+      {
+        "title": "Walk after dinner",
+        "time": "19:30",
+        "minutes": 15,
+        "repeat": "daily",
+        "count": 14,
+        "note": "In one small survey, more rice plus less walking went together with diabetes; the walk counts."
+      }
     ],
     "prompt": "You are my food coach, and you respect rice-centred kitchens: rice stays at every meal.\nGround rules: whole foods only, no supplements, no calorie counting, keep my family's dishes, and tell me when something needs a doctor.\nMy family cooks [Chinese / Filipino / Korean / Vietnamese / Hmong / Lao / Nepali / other] food, and I'd like our meals to support steady blood sugar.\nHelp me change the bowl around the rice: more vegetable dishes and fish, tofu, egg or beans, in dishes my family already makes.\nFrame changes as balance, not banning, so my parents will go along with it.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you have Asian heritage and a BMI of 23 or more, or diabetes in the family, ask your doctor about a diabetes test even if you feel fine. Living with diabetes? Ask for a dietitian, in your language, about rice amounts, and never stop or change a medicine on your own.",
-  "related": ["screen-at-23", "broth-pickle-salt", "grandmas-food-isnt-the-problem", "dal-bhat-new-home"],
+  "related": [
+    "screen-at-23",
+    "broth-pickle-salt",
+    "grandmas-food-isnt-the-problem",
+    "dal-bhat-new-home"
+  ],
   "refs": {
     "leung": {
       "title": "Health literacy issues in the care of Chinese American immigrants with diabetes: a qualitative study (Leung et al., BMJ Open 2014)",
@@ -315,6 +358,37 @@
     "kadariya": {
       "title": "Prevalence of Diabetes in Nepali-Speaking Bhutanese Americans Living in the Greater Harrisburg Area (Kadariya et al., Cureus 2023)",
       "url": "https://doi.org/10.7759/cureus.39698"
+    },
+    "pu2015": {
+      "title": "Racial/Ethnic Differences in Gestational Diabetes Prevalence and Contribution of Common Risk Factors",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26201385/"
+    }
+  },
+  "arc": {
+    "point": "Keep the rice. Add two vegetable dishes, plus fish, tofu, egg or beans, and ask your doctor about a diabetes test.",
+    "proof": {
+      "text": "Researchers found that testing Asian Americans only from a BMI of 25 would miss 36% of those with newly diagnosed type 2 diabetes. They advise considering a test from a BMI of 23.",
+      "src": [
+        "hsu"
+      ]
+    },
+    "why": {
+      "text": "Rice turns into sugar in your gut. Vegetables, fish, tofu and beans beside it bring fibre and protein, which slow the meal down, and they leave less room for a second heap. Diabetes can also show up in slimmer Asian bodies, so looks won't tell you.",
+      "src": [
+        "hsu"
+      ]
+    },
+    "plan": [
+      "At dinner this week, keep the rice and add one more vegetable dish.",
+      "Put fish, tofu, egg or beans beside it, and take a walk afterwards.",
+      "Asian heritage? Ask your doctor this week whether you're due a diabetes test."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Pregnancy can show it early. Among 24,195 pregnant women in a Northern California health system, pregnancy diabetes was most common in Asian Indian women, about 1 in 5. If you had it, even years ago, tell your doctor and ask how often to be tested.",
+      "src": [
+        "pu2015"
+      ]
     }
   }
 }

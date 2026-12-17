@@ -14,9 +14,21 @@
   },
   "kind": "festival",
   "season": "any",
-  "months": [2, 3, 4, 11, 12],
+  "months": [
+    2,
+    3,
+    4,
+    11,
+    12
+  ],
   "when": "Lent in spring; the Nativity fast in November and December",
-  "personas": ["P-I56", "P-I57", "P-I8", "P-I38", "P-I54"],
+  "personas": [
+    "P-I56",
+    "P-I57",
+    "P-I8",
+    "P-I38",
+    "P-I54"
+  ],
   "intents": [
     "lent fasting",
     "lent no meat protein",
@@ -39,7 +51,13 @@
     "goan lent food",
     "shiro protein"
   ],
-  "tags": ["faith", "fasting", "lent", "plant-protein", "heritage"],
+  "tags": [
+    "faith",
+    "fasting",
+    "lent",
+    "plant-protein",
+    "heritage"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-meals",
@@ -250,21 +268,33 @@
     "items": [
       {
         "q": "Who do the US Catholic bishops excuse from Lenten fasting?",
-        "options": ["Nobody", "The ill, including diabetes, and pregnant or nursing women", "Only people over 80"],
+        "options": [
+          "Nobody",
+          "The ill, including diabetes, and pregnant or nursing women",
+          "Only people over 80"
+        ],
         "answer": 1,
         "why": "The USCCB excuses the physically or mentally ill, including chronic illnesses such as diabetes, and pregnant or nursing women.",
         "src": "usccb"
       },
       {
         "q": "What dipped for fasters in the Greek Orthodox study?",
-        "options": ["Their share of protein", "Their vegetable intake", "Nothing changed"],
+        "options": [
+          "Their share of protein",
+          "Their vegetable intake",
+          "Nothing changed"
+        ],
         "answer": 0,
         "why": "Protein fell from 13.8% to 10.0% of energy, so plan pulses and seafood into fasting meals.",
         "src": "sarri2003"
       },
       {
         "q": "A long vegan fast needs a plan for which vitamin?",
-        "options": ["Vitamin C", "B12", "None"],
+        "options": [
+          "Vitamin C",
+          "B12",
+          "None"
+        ],
         "answer": 1,
         "why": "The Academy says vegans need reliable B12 sources, such as fortified foods; ask your clinician.",
         "src": "academy2016"
@@ -297,12 +327,24 @@
       "Brown rice"
     ],
     "calendar": [
-      { "title": "Stock the Lent pantry", "time": "10:00", "minutes": 30, "repeat": "once", "count": 1, "note": "Lentils, beans, tofu, peanuts and frozen seafood before the fast starts." }
+      {
+        "title": "Stock the Lent pantry",
+        "time": "10:00",
+        "minutes": 30,
+        "repeat": "once",
+        "count": 1,
+        "note": "Lentils, beans, tofu, peanuts and frozen seafood before the fast starts."
+      }
     ],
     "prompt": "Be my calm, practical older sister who reads the science. I'm keeping Lent (or an Orthodox, Ethiopian or Coptic fast) and I want my meals to stay nourishing.\nGround rules: respect my church's rules and don't tell me how to fast; whole foods only, no supplements, no calorie counting, no weight-loss talk; tell me when something needs a doctor.\nHelp me plan fasting-day meals with enough protein from beans, lentils, shiro, tofu and nuts, plus seafood only on days my church allows it, and remind me what to ask my clinician about B12 or my medicines.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "On insulin or diabetes pills, pregnant or nursing, or living with a chronic illness: talk to your clinician before the fast and your priest about an exemption, and never stop or change a medicine on your own. If fasting has become about weight, ANAD's helpline is 1-888-375-7767.",
-  "related": ["fasting-with-medicines", "faith-vegetarian", "fasting-season", "ramadan-nights"],
+  "related": [
+    "fasting-with-medicines",
+    "faith-vegetarian",
+    "fasting-season",
+    "ramadan-nights"
+  ],
   "refs": {
     "usccb": {
       "title": "Lenten Fasting & Abstinence (USCCB, 2021)",
@@ -319,6 +361,40 @@
     "academy2016": {
       "title": "Position of the Academy of Nutrition and Dietetics: Vegetarian Diets (J Acad Nutr Diet 2016)",
       "url": "https://doi.org/10.1016/j.jand.2016.09.025"
+    },
+    "desalegn2018": {
+      "title": "Ethiopian Orthodox Fasting and Lactating Mothers: Longitudinal Study on Dietary Pattern and Nutritional Status in Rural Tigray, Ethiopia",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30126089/"
+    },
+    "sarri2005": {
+      "title": "Is religious fasting related to iron status in Greek Orthodox Christians?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16115353/"
+    }
+  },
+  "arc": {
+    "point": "Keep your church's fast, and put beans, lentils, shiro or tofu in every fasting meal so the protein doesn't leave with the meat.",
+    "proof": {
+      "text": "In a study of healthy Ethiopian Orthodox adults, fat-free mass, which includes muscle, went down over both a 14-day and a 44-day fast. Some of that could be water.",
+      "src": [
+        "michael2023"
+      ]
+    },
+    "why": {
+      "text": "Your body breaks down and rebuilds muscle every day, and protein from food is the building material. When meat, eggs and dairy go and nothing replaces them, the rebuilding falls behind. Pulses bring the material back.",
+      "src": []
+    },
+    "plan": [
+      "Before the next fast, stock three pulses: masoor, chana and rajma or shiro.",
+      "Every fasting meal, take at least a katori of one of them.",
+      "Ask your clinician how you're covered for B12 if you skip animal foods for weeks."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Pregnant or breastfeeding? Ask your priest about the exemption. In rural Tigray, Ethiopia, about half of fasting mothers who were breastfeeding were underweight, and meals were fewer and less varied in Lent. Iron looked fine in 18 Greek women after a 40-day fast, but that's a small group.",
+      "src": [
+        "desalegn2018",
+        "sarri2005"
+      ]
     }
   }
 }

@@ -14,9 +14,25 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Your first weeks with a cooker, and every cook after",
-  "personas": ["P-Y8", "P-H2"],
+  "personas": [
+    "P-Y8",
+    "P-H2"
+  ],
   "intents": [
     "is my pressure cooker going to explode",
     "pressure cooker safety",
@@ -34,7 +50,11 @@
     "first time using pressure cooker",
     "cooker whistle not coming"
   ],
-  "tags": ["kitchen-safety", "pressure-cooker", "burns"],
+  "tags": [
+    "kitchen-safety",
+    "pressure-cooker",
+    "burns"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-meals",
@@ -261,7 +281,12 @@
     "prompt": "Be my calm, practical older sister. I'm new to using a pressure cooker (stovetop Indian cooker or an electric multicooker) and the whistle makes me nervous.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, follow my cooker's manual over general advice, and tell me clearly when something needs 911 or urgent care.\nTeach me the safety basics: never forcing the lid, checking the vent and gasket, the fill line, turning my face away, and steam-burn first aid (cool running water for 20 minutes, no ghee or creams).\nThen help me cook my first dal and rice safely.\nAsk me three questions first about my cooker, then give me a step-by-step first cook."
   },
   "careLine": "Call 911 or go to an ER for any eye injury, or a large, deep or facial burn from a cooker. For a smaller steam burn, use cool running water for 20 minutes and go to urgent care if you are unsure what to do.",
-  "related": ["cuts-burns-first-aid", "stand-by-your-pan", "first-time-cook", "fridge-clock"],
+  "related": [
+    "cuts-burns-first-aid",
+    "stand-by-your-pan",
+    "first-time-cook",
+    "fridge-clock"
+  ],
   "refs": {
     "shields2023": {
       "title": "Using the NEISS database to understand pressure cooker related injuries in the USA",
@@ -278,6 +303,33 @@
     "nhsBurns": {
       "title": "Burns and scalds (NHS)",
       "url": "https://www.nhs.uk/conditions/burns-and-scalds/"
+    }
+  },
+  "arc": {
+    "point": "Never force the lid. Wait until the pressure is fully down, then open it with your face turned away.",
+    "proof": {
+      "text": "One Turkish burn centre treated 32 people hurt by pressure cookers: 26 explosions came from how the cooker was used, five from the product. Among 40 South Indian patients with eye injuries, 37.5% needed surgery.",
+      "src": [
+        "meric2024",
+        "vuyyuru2026"
+      ]
+    },
+    "why": {
+      "text": "A sealed lid traps steam, so the water inside gets hotter than it can in an open pot. Force the lid, and that steam bursts out at once and throws boiling dal with it. A blocked vent lets the pressure keep climbing.",
+      "src": []
+    },
+    "plan": [
+      "Before your next cook, look through the vent and check the rubber ring sits flat.",
+      "Tonight, find the fill line in your manual, especially for dal and rice.",
+      "Steam burn? Cool running water for 20 minutes, then loose cling film, no ghee."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Mostly women got hurt in these studies: 29 of the 32 burn patients and 65% of the eye patients. The likely reason is who does the cooking, not women's bodies. So teach these rules to everyone at home who touches the cooker.",
+      "src": [
+        "meric2024",
+        "vuyyuru2026"
+      ]
     }
   }
 }

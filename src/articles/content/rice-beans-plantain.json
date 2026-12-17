@@ -9,9 +9,27 @@
   ],
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Weeknight arroz, Sunday at abuela's",
-  "personas": ["P-I14", "P-I16", "P-I20", "P-I18"],
+  "personas": [
+    "P-I14",
+    "P-I16",
+    "P-I20",
+    "P-I18"
+  ],
   "intents": [
     "puerto rican food healthy",
     "dominican food healthy",
@@ -34,7 +52,14 @@
     "afro latino food",
     "el arroz engorda"
   ],
-  "tags": ["heritage", "latino", "caribbean", "plate", "salt", "family"],
+  "tags": [
+    "heritage",
+    "latino",
+    "caribbean",
+    "plate",
+    "salt",
+    "family"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-meals",
@@ -242,21 +267,33 @@
     "items": [
       {
         "q": "Did the rice-beans-meat pattern mean the same thing in every heritage group?",
-        "options": ["Yes, always healthy", "Yes, always unhealthy", "No, it differed by group"],
+        "options": [
+          "Yes, always healthy",
+          "Yes, always unhealthy",
+          "No, it differed by group"
+        ],
         "answer": 2,
         "why": "It went with better diet quality in Mexican-heritage adults but worse in Cuban and Central American adults.",
         "src": "hchs2021"
       },
       {
         "q": "Where does Jamaica's guide put plantain?",
-        "options": ["With staples like rice and tubers", "With sweets", "With vegetables"],
+        "options": [
+          "With staples like rice and tubers",
+          "With sweets",
+          "With vegetables"
+        ],
         "answer": 0,
         "why": "The staples group is corn, tubers, rice and plantain.",
         "src": "fao-jamaica"
       },
       {
         "q": "What was the weakest spot for Latino adults in the big US study?",
-        "options": ["Beans", "Sodium", "Fruit"],
+        "options": [
+          "Beans",
+          "Sodium",
+          "Fruit"
+        ],
         "answer": 1,
         "why": "Fewer than 2% hit the top sodium score; greens and beans were a strength.",
         "src": "hchs2019"
@@ -294,7 +331,12 @@
     "prompt": "You are my cooking coach, and you respect Puerto Rican, Dominican, Cuban, South American and Garifuna food as heritage food.\nGround rules: whole foods only, no supplements, no calorie counting, keep rice, beans and plantain, and tell me when something needs a doctor.\nShow me how to build plates from our dishes with vegetables filling half and rice and beans in their place.\nHelp me cut back on sazón and adobo packets using sofrito, citrus and herbs, and give me boiled and baked plantain ideas.\nAnswer in Spanish if I write in Spanish.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Have high blood pressure, diabetes or kidney disease? Ask your doctor or a registered dietitian, in Spanish if you prefer, how rice, beans and plantain fit your care plan, and never stop or change a medicine on your own.",
-  "related": ["tortilla-stays", "caribbean-pot", "broth-pickle-salt", "ask-in-your-language"],
+  "related": [
+    "tortilla-stays",
+    "caribbean-pot",
+    "broth-pickle-salt",
+    "ask-in-your-language"
+  ],
   "refs": {
     "hchs2021": {
       "title": "Dietary Patterns and Years Living in the United States by Hispanic/Latino Heritage in the Hispanic Community Health Study/Study of Latinos (HCHS/SOL)",
@@ -328,5 +370,23 @@
       "title": "African Heritage Diet (Oldways)",
       "url": "https://oldwayspt.org/traditional-diets/african-heritage-diet"
     }
+  },
+  "arc": {
+    "point": "Keep the rice and beans. Add vegetables beside them, boil or bake plantain more often, and use half the sazón packet.",
+    "proof": {
+      "text": "In a study of 14,099 Latino adults in the US, a rice, beans and red meat pattern went with better diets in Mexican-heritage adults, but worse ones in Cuban and Central American adults.",
+      "src": [
+        "hchs2021"
+      ]
+    },
+    "why": {
+      "text": "Rice is short on one protein building block, lysine, and beans have plenty, so each covers the other's gap. Beans also add fibre, which slows the meal down. Fried plantain soaks up oil; boiled plantain doesn't. That's why the sides and the cooking matter.",
+      "src": []
+    },
+    "plan": [
+      "Blend one batch of sofrito this week and freeze it in cubes.",
+      "Use half the sazón or adobo packet, and finish with lime.",
+      "Boil, bake or mash plantain on two nights, and keep tostones for a special plate."
+    ]
   }
 }

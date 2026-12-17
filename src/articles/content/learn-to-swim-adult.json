@@ -14,9 +14,16 @@
   },
   "kind": "quest",
   "season": "summer",
-  "months": [5, 6, 7, 8],
+  "months": [
+    5,
+    6,
+    7,
+    8
+  ],
   "when": "Before Cape and lake season",
-  "personas": ["P-Z5"],
+  "personas": [
+    "P-Z5"
+  ],
   "intents": [
     "can't swim",
     "learn to swim adult",
@@ -33,7 +40,13 @@
     "mujhe tairna nahi aata",
     "swimming at 30"
   ],
-  "tags": ["movement", "swimming", "safety", "adults", "side-quests"],
+  "tags": [
+    "movement",
+    "swimming",
+    "safety",
+    "adults",
+    "side-quests"
+  ],
   "sensitive": false,
   "motif": "sun",
   "art": "a-vacation",
@@ -53,15 +66,15 @@
           "mark": "It isn't."
         },
         {
-          "text": "Swimming is a safety skill first. The CDC says formal swimming lessons can reduce the risk of drowning.",
+          "text": "Swimming is a safety skill first. The CDC says formal swimming lessons can reduce the risk of drowning. The study we read was in children.",
           "cue": "🛟 safety skill",
           "fact": {
-            "claim": "CDC: formal swimming lessons can reduce the risk of drowning.",
+            "claim": "CDC: formal swimming lessons can reduce the risk of drowning. The study we read (Brenner 2009, PMID 19255386) covers ages 1 to 19 and was clear only at ages 1 to 4.",
             "src": "cdcDrowning"
           },
           "beats": [
             "Swimming is a safety skill first.",
-            "The CDC says formal swimming lessons can reduce the risk of drowning."
+            "The CDC says formal swimming lessons can reduce the risk of drowning. The study we read was in children."
           ],
           "mark": "a safety skill first"
         },
@@ -272,7 +285,11 @@
     "prompt": "Be my warm, practical older sister. I'm an adult who never learned to swim and I feel a bit embarrassed about starting now.\nGround rules: safety first, no body or weight talk, no calorie counting, no supplements, simple whole-food breakfasts from an Indian home kitchen, and tell me when I should see a doctor.\nHelp me find adult beginner lessons near me, explain what a first lesson usually looks like, give me small comfort-first goals for the first month, and suggest breakfasts for early swims.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Talk to your doctor before lessons if you have seizures, a heart or lung condition, or ear problems, and tell your instructor. If fear of water brings panic rather than nerves, a therapist can help alongside lessons. In an emergency in or near water, call 911.",
-  "related": ["vacation-mode", "ironman-by-30", "side-quests"],
+  "related": [
+    "vacation-mode",
+    "ironman-by-30",
+    "side-quests"
+  ],
   "refs": {
     "cdcDrowning": {
       "title": "Preventing Drowning (CDC)",
@@ -285,6 +302,40 @@
     "usatSprint": {
       "title": "Training for a Sprint Triathlon: Swimming Tips to Get You Race-Ready (USA Triathlon)",
       "url": "https://www.usatriathlon.org/articles/training-tips/training-for-a-sprint-triathlon-swimming-tips-to-get-you-race-ready"
+    },
+    "juhl2010": {
+      "title": "Is swimming during pregnancy a safe exercise?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20110815/"
+    },
+    "wong2018": {
+      "title": "The effects of swimming training on arterial function, muscular strength, and cardiorespiratory capacity in postmenopausal women with stage 2 hypertension",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30562322/"
+    }
+  },
+  "arc": {
+    "point": "Book adult beginner lessons this month. Learn to float and breathe first, because swimming is a safety skill before it's a sport.",
+    "proof": {
+      "text": "Among 80,306 British adults, those who swam had a 28% lower risk of dying during the study. That's a link, not proof; swimmers may be healthier to start with.",
+      "src": [
+        "oja2017"
+      ]
+    },
+    "why": {
+      "text": "Your body floats better when your lungs are full and your muscles are loose. Panic does the opposite: you lift your head, tense up and your legs sink. Slow breathing out into the water teaches your body it can stay up.",
+      "src": []
+    },
+    "plan": [
+      "Call a YMCA, the Red Cross or your local pool this week and ask for adult beginner lessons.",
+      "First three lessons, aim only for blowing bubbles and floating with help.",
+      "Never swim alone; pick a spot with a lifeguard every time."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Pregnant? In 74,486 pregnancies, swimming wasn't linked to harm, though it's worth asking your midwife first. After menopause it can help too: in a trial, women of about 74 with high blood pressure swam three or four days a week for 20 weeks, and their blood pressure fell.",
+      "src": [
+        "juhl2010",
+        "wong2018"
+      ]
     }
   }
 }

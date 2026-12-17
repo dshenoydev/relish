@@ -9,9 +9,25 @@
   ],
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Weeknight ulam, birthdays, fiestas, Noche Buena",
-  "personas": ["P-I28", "P-I71"],
+  "personas": [
+    "P-I28",
+    "P-I71"
+  ],
   "intents": [
     "filipino food healthy",
     "is filipino food unhealthy",
@@ -30,7 +46,14 @@
     "silog breakfast healthy",
     "filipino party food diabetes"
   ],
-  "tags": ["heritage", "filipino", "party", "blood-pressure", "family", "rice"],
+  "tags": [
+    "heritage",
+    "filipino",
+    "party",
+    "blood-pressure",
+    "family",
+    "rice"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-office-party",
@@ -260,7 +283,12 @@
     "prompt": "You are my food coach, and you respect Filipino food as heritage food, not a problem.\nGround rules: whole foods only, no supplements, no calorie counting, keep my family's dishes, and tell me when something needs a doctor.\nUse the Philippines' Pinggang Pinoy plate as the base: more vegetables and fruit, with fish, eggs, chicken or beans beside the rice.\nHelp me plan weeknight ulam my family already loves, and a calm plan for parties with lechon, lumpia and pancit.\nGive me lower-salt ways to use patis, bagoong and toyo.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Get your blood pressure checked, and ask about a diabetes test if your BMI is 23 or more or diabetes runs in the family. If you're already on medicine for \"high blood\" or sugar, keep taking it and never stop or change a medicine on your own.",
-  "related": ["rice-stays-bowl-changes", "broth-pickle-salt", "screen-at-23", "no-aunty-im-full"],
+  "related": [
+    "rice-stays-bowl-changes",
+    "broth-pickle-salt",
+    "screen-at-23",
+    "no-aunty-im-full"
+  ],
   "refs": {
     "fao-ph": {
       "title": "Food-based dietary guidelines: Philippines (FAO)",
@@ -277,6 +305,38 @@
     "hsu": {
       "title": "BMI cut points to identify at-risk Asian Americans for type 2 diabetes screening (Hsu et al., Diabetes Care 2015)",
       "url": "https://diabetesjournals.org/care/article/38/1/150/37769/"
+    },
+    "pu2015": {
+      "title": "Racial/Ethnic Differences in Gestational Diabetes Prevalence and Contribution of Common Risk Factors",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26201385/"
+    }
+  },
+  "arc": {
+    "point": "Fill your plate with vegetables and fish first, then rice, with lechon as the guest. And get your blood pressure checked this month.",
+    "proof": {
+      "text": "In a national US survey, 29.4% of Filipino adults had high blood pressure, against 15.4% of Chinese adults. Once lifestyle and social factors were counted, the gaps in heart disease and heart attacks disappeared.",
+      "src": [
+        "perera"
+      ]
+    },
+    "why": {
+      "text": "Salt makes your body hold on to water, so there's more fluid in your blood vessels, pushing on the walls. Patis, bagoong and toyo are salty, and a pour adds far more than a dip. High pressure usually has no feeling, so you need the cuff.",
+      "src": [
+        "who"
+      ]
+    },
+    "plan": [
+      "This week, put one vegetable ulam on the table every night, like sinigang or pinakbet.",
+      "At the next party: vegetables and fish first, and dip in patis, don't pour.",
+      "Get one blood pressure reading, at a pharmacy or clinic, before the month ends."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "The survey's summary doesn't split women from men. Pregnancy matters here too. In California records of 24,195 pregnant women, higher weight, by the lower Asian cut-offs, was the biggest risk factor for pregnancy diabetes among Filipino women. Pregnant now, or had it before? Ask your doctor about a sugar test.",
+      "src": [
+        "perera",
+        "pu2015"
+      ]
     }
   }
 }

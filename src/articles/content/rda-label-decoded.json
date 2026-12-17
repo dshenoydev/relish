@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time an app or a label gives you a percentage",
-  "personas": ["P-F2"],
+  "personas": [
+    "P-F2"
+  ],
   "intents": [
     "what is rda",
     "ear vs rda",
@@ -34,7 +49,13 @@
     "rda vs daily value",
     "nutrition label meaning india"
   ],
-  "tags": ["science", "labels", "reference-values", "protein", "india"],
+  "tags": [
+    "science",
+    "labels",
+    "reference-values",
+    "protein",
+    "india"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-shop",
@@ -258,21 +279,33 @@
     "items": [
       {
         "q": "A cereal box says one serving has 25% DV of iron. That's…",
-        "options": ["Low", "High", "Impossible to tell"],
+        "options": [
+          "Low",
+          "High",
+          "Impossible to tell"
+        ],
         "answer": 1,
         "why": "20% DV or more per serving is high; 5% or less is low.",
         "src": "fda"
       },
       {
         "q": "Which number does ICMR-NIN say to plan meals with?",
-        "options": ["The EAR", "The RDA", "The upper limit"],
+        "options": [
+          "The EAR",
+          "The RDA",
+          "The upper limit"
+        ],
         "answer": 0,
         "why": "Planning to the RDA pushes most people past their needs; NIN recommends the EAR for planning.",
         "src": "nin2020"
       },
       {
         "q": "The RDA is set to cover…",
-        "options": ["Half of healthy people", "Nearly all healthy people, 97 to 98%", "Everyone, including people who are ill"],
+        "options": [
+          "Half of healthy people",
+          "Nearly all healthy people, 97 to 98%",
+          "Everyone, including people who are ill"
+        ],
         "answer": 1,
         "why": "The EAR covers half; the RDA nearly all healthy people. Neither is set for illness.",
         "src": "ods"
@@ -290,11 +323,23 @@
       "Treat energy tables as context, never as a target",
       "Ask your doctor about your needs if you're pregnant, ill or on long-term medicines"
     ],
-    "shop": ["Masoor dal", "Chana", "Dahi", "Eggs", "Paneer", "Rajma"],
+    "shop": [
+      "Masoor dal",
+      "Chana",
+      "Dahi",
+      "Eggs",
+      "Paneer",
+      "Rajma"
+    ],
     "prompt": "Be my practical older sister who actually understands nutrition labels.\nGround rules: whole foods only, no supplements, no calorie counting or calorie targets, Indian home kitchen friendly, and tell me when something needs a doctor or a registered dietitian.\nExplain EAR, RDA, AI, UL and %DV in plain words, using ICMR-NIN 2020 for India and FDA labels for the US.\nThen help me read two labels I'll describe and plan one ordinary day of meals that covers protein and iron with dal, sabzi, dahi and grains.\nDon't give me personal targets; describe general ranges and when I'd need a professional.\nAsk me three questions first, then walk me through it."
   },
   "careLine": "If you're pregnant, breastfeeding, older, managing a kidney, liver or gut condition, or on long-term medicines, your needs may differ from these tables: ask your doctor or a registered dietitian. A label number alone is not a reason to start a supplement on your own.",
-  "related": ["who-paid-for-that-study", "how-we-know", "find-the-protein", "iron-food-or-tablet"],
+  "related": [
+    "who-paid-for-that-study",
+    "how-we-know",
+    "find-the-protein",
+    "iron-food-or-tablet"
+  ],
   "refs": {
     "ods": {
       "title": "Nutrient Recommendations and Databases (NIH Office of Dietary Supplements)",
@@ -319,6 +364,38 @@
     "kraak2023": {
       "title": "Perspective: Examining Conflicts of Interest for Professional Service within the 2020 Dietary Guidelines Advisory Committee",
       "url": "https://doi.org/10.1016/j.advnut.2023.03.009"
+    },
+    "ekroos2024": {
+      "title": "Menstrual blood loss is an independent determinant of hemoglobin and ferritin levels in premenopausal blood donors",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38856303/"
+    }
+  },
+  "arc": {
+    "point": "Use the label to compare two packs: 5% or less is low, 20% or more is high. It isn't a score for your day.",
+    "proof": {
+      "text": "By definition, the RDA is set high enough to cover 97 to 98% of healthy people, and the EAR covers half. So landing under the RDA on one day doesn't show you're short.",
+      "src": [
+        "ods"
+      ]
+    },
+    "why": {
+      "text": "People's needs differ, even when they're healthy. Scientists measure what the body loses, or what keeps it working well, and find the middle. That's the EAR. The RDA sits higher, as a safety margin. Your body also stores some nutrients, like iron, so a pattern matters more than a day.",
+      "src": [
+        "nin2020",
+        "ods"
+      ]
+    },
+    "plan": [
+      "On your next shop, compare the sodium %DV on two packs of the same food.",
+      "This week, skip your app's daily percent and look for patterns instead.",
+      "Eating mostly rice or roti? Add dal, dahi, eggs or paneer once a day."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Periods change the iron sum. In 473 blood donors who still had periods, how much they bled was one of the main things tied to their iron stores, and heavy bleeding was linked to anaemia. A label can't see that. Heavy periods, pregnant or breastfeeding? Ask your doctor what you need.",
+      "src": [
+        "ekroos2024"
+      ]
     }
   }
 }

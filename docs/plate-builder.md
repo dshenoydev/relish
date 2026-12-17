@@ -180,3 +180,12 @@ milk + Rolled oats · Combine") works by tap/keyboard. The amount editor has "Sp
   before it; words nobody could place before "<amount> <food>" are skipped; and when the words stop changing for 1.1 s
   the open phrase is committed (Composer `stall`), so foods land as you speak. Tests: "speech robustness" block in
   `test-builder.mjs`.
+
+## Round 4 (2026-12-16): delete, portions, and a pantry of 11,751 foods
+- Every food on the plate has a delete button and portion controls; no need to add a food twice.
+- `Pantry.jsx` + `pantry.css`: search with cuisine and diet filters. Data `more-foods.json`, built by
+  `node scripts/plate/build-more-foods.mjs` from USDA SR Legacy plus 111 dishes summed from weighed ingredients
+  (`dishes-spec.mjs`); cuisines in `cuisines.mjs`. Loaded only when needed.
+- Vegan and vegetarian marks are given only where the ingredients can be checked; no mark means "not checked".
+- Coverage: `scripts/plate/pantry-coverage.json`, shown on the dev dashboard. Checks: `test-pantry.mjs`, `test-dish.mjs`,
+  `scripts/ui/regress/pantry.mjs`.

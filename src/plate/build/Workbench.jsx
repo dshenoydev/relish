@@ -11,6 +11,7 @@ import {
 import { canListen, useSpeech, useTween, useReducedMotion } from "./hooks.js";
 import { HepView, MacroMap } from "./Views.jsx";
 import { combosOn, combine, splitDish } from "./combos.js";
+import Category, { GROUP_KEYS, groupName } from "./Category.jsx";
 
 // the world pantry (USDA FNDDS + IFCT 2017) and recipe import load only when needed
 const RecipeImport = lazy(() => import("./RecipeImport.jsx"));
@@ -235,7 +236,7 @@ const MicGlyph = () => (
 // ---------------------------------------------------------------- the plate
 // the Healthy Eating Plate's sections, drawn before anything is added (lib.js PLATE_ZONES / PLATE_SIDES)
 const SIDE_GLYPH = { oil: "🫒", drink: "💧", dairy: "🥛", extra: "🍯" };
-function PlateZones({ items = [] }) {
+function PlateZones({ items = [], open }) {
   const used = new Set(items.map((it) => zoneOf(food(it.k))));
   const arc = (a0, a1, r) => {
     const p = (a) => [50 + r * Math.sin((a * Math.PI) / 180), 50 - r * Math.cos((a * Math.PI) / 180)];
@@ -248,7 +249,7 @@ function PlateZones({ items = [] }) {
         {Object.entries(PLATE_ZONES).map(([k, z]) => {
           const mid = ((z.a0 + z.a1) / 2) * Math.PI / 180;
           return (
-            <g key={k} className={"bp-zone bp-zone-" + k}>
+            <g key={k} className={"bp-zone bp-zone-" + k + (open === k ? " is-open" : "")} style={{ "--ox": (Math.sin(mid) * 4).toFixed(2) + "px", "--oy": (-Math.cos(mid) * 4).toFixed(2) + "px" }}>
               <path d={arc(z.a0, z.a1, 44)} />
               <text x={50 + 39 * Math.sin(mid)} y={50 - 39 * Math.cos(mid)} textAnchor="middle" dominantBaseline="middle"
                 transform={`rotate(${((z.a0 + z.a1) / 2 > 90 && (z.a0 + z.a1) / 2 < 270 ? (z.a0 + z.a1) / 2 - 180 : (z.a0 + z.a1) / 2)} ${50 + 39 * Math.sin(mid)} ${50 - 39 * Math.cos(mid)})`}>{z.label}</text>
@@ -270,7 +271,8 @@ const weakDevice = () => (navigator.hardwareConcurrency || 4) <= 2 || (navigator
 const forced3d = () => typeof location !== "undefined" && /[?&]plate3d=1/.test(location.search);
 function webglOk() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } }
 
-function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef }) {
+function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef, onAdd }) {
+  const [cat, setCat] = useState(null);             // the opened part of the plate
   const world = useWorld();
   const reduceMotion = useReducedMotion();
   const canvasRef = useRef(null);
@@ -304,15 +306,33 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         });
       } catch { setBroken(true); return; }
       if (apiRef) apiRef.current = api; setReady(true);
-      api.sync(itemsRef.current.map(toThree), { selected });
+      api.sync(itemsRef.current.filter((i) => food(i.k)).map(toThree), { selected });
     }).catch(() => setBroken(true));
     return () => { dead = true; setReady(false); if (apiRef) apiRef.current = null; api?.dispose(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on3d]);
-  const toThree = (it) => ({ id: it.id, food: food(it.k), grams: gramsOf(food(it.k), it.q, it.unit), x: it.x, y: it.y, delay: fresh[it.id]?.delay || 0 });
+  const toThree = (it) => ({ zone: zoneOf(food(it.k)), id: it.id, food: food(it.k), grams: gramsOf(food(it.k), it.q, it.unit), x: it.x, y: it.y, delay: fresh[it.id]?.delay || 0 });
   useEffect(() => { if (ready && apiRef?.current) apiRef.current.sync(plate.items.filter((i) => food(i.k)).map(toThree), { selected, merging: merge?.ids, target: pairing?.target }); }, [ready, plate.items, selected, merge, pairing?.target]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (ready) apiRef.current?.skin(world); }, [ready, world, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.still(reduceMotion); }, [ready, reduceMotion, apiRef]);
+  useEffect(() => { if (ready) apiRef.current?.open(cat); }, [ready, cat, apiRef]);
+  // which part of the plate is under a screen point: a section of the circle, or one of the things standing beside it
+  const zoneAt = (cx, cy) => {
+    const root = plateRef.current; if (!root) return null;
+    for (const k of Object.keys(PLATE_SIDES)) { const b = root.querySelector(".bp-side-" + k)?.getBoundingClientRect(); if (b && cx >= b.left - 6 && cx <= b.right + 6 && cy >= b.top - 6 && cy <= b.bottom + 6) return GROUP_KEYS.includes(k) ? k : null; }
+    let p = on3d && ready ? apiRef.current?.toPlate(cx, cy) : null;
+    if (!p) { const b = root.getBoundingClientRect(); p = { x: (cx - b.left) / b.width, y: (cy - b.top) / b.height }; }
+    const dx = p.x - 0.5, dy = p.y - 0.5;
+    if (Math.hypot(dx, dy) > 0.46) return null;
+    const a = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+    return Object.keys(PLATE_ZONES).find((k) => a >= PLATE_ZONES[k].a0 && a < PLATE_ZONES[k].a1) || null;
+  };
+  const openCat = (k) => {
+    setCat(k);
+    if (k && !cat) plateRef.current?.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  const closeCat = useCallback(() => setCat(null), []);
+  const onPlateKeys = useMemo(() => new Set(plate.items.map((i) => i.k)), [plate.items]);
   // each food's dish colour (the first dish it belongs to); while one is held, its partners glow in their dish's colour
   const colorOf = {};
   for (const m of combos) for (const id of m.ids) if (colorOf[id] == null) colorOf[id] = m.color;
@@ -323,10 +343,12 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
       {setName && <input className="bp-name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} aria-label="Plate name"
         placeholder="Name this plate" />}
       <div className={"bp-plate" + (over ? " is-over" : "") + (on3d ? " is-3d" : "") + (on3d && ready ? " is-3d-ready" : "")} ref={plateRef}
-        onPointerMove={on3d && ready && !reduceMotion ? (e) => { const b = e.currentTarget.getBoundingClientRect(); apiRef.current?.lean((e.clientX - b.left) / b.width - .5, (e.clientY - b.top) / b.height - .5); } : undefined}>
+        onClick={(e) => { if (e.target.closest(".bp-item")) return; const k = zoneAt(e.clientX, e.clientY); if (k) openCat(k); }}
+        onPointerLeave={() => apiRef?.current?.hover(null)}
+        onPointerMove={on3d && ready && !reduceMotion ? (e) => { const b = e.currentTarget.getBoundingClientRect(); apiRef.current?.lean((e.clientX - b.left) / b.width - .5, (e.clientY - b.top) / b.height - .5); if (e.pointerType === "mouse") apiRef.current?.hover(e.target.closest(".bp-item") ? null : zoneAt(e.clientX, e.clientY)); } : undefined}>
         {on3d && <canvas ref={canvasRef} className="bp-3d" aria-hidden="true" />}
         <div className="bp-plate-rim" aria-hidden="true" />
-        <PlateZones items={plate.items} />
+        <PlateZones items={plate.items} open={cat} />
         <div className="bp-plate-well" aria-hidden="true" />
         {!plate.items.length && (
           <p className="bp-empty"><W real="Drag foods here, or type and press Enter" cozy="Drop yummy things here!" /></p>
@@ -361,6 +383,11 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         </>}
         {!broken && <button type="button" className="bp-3d-btn" aria-pressed={on3d} onClick={() => setMode(!want3d)}>{on3d ? "Flat view" : "3D view"}</button>}
       </div>
+      <div className="bp-explore" role="group" aria-label="Open a part of the plate">
+        <span><W real="Tap a part of the plate, or:" cozy="Poke the plate, or pick:" /></span>
+        {GROUP_KEYS.map((k) => <button key={k} type="button" className={"bp-3d-btn bp-x-" + k} aria-haspopup="dialog" aria-expanded={cat === k} onClick={() => openCat(cat === k ? null : k)}>{groupName(k)}</button>)}
+      </div>
+      {cat && <Category zone={cat} onPick={setCat} onClose={closeCat} onAdd={onAdd} onPlate={onPlateKeys} FoodIcon={FoodIcon} />}
       {combos.length > 0 && (
         <ul className="bp-combos" aria-label="Dishes these foods make">
           {combos.slice(0, 3).map((m) => (
@@ -775,7 +802,7 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
           plateNow={now} replaceItems={replaceItems} addDish={addDish} onSplitAsk={doSplit} />
         <Plate plate={plate} plateRef={plateRef} selected={selected} onSelect={onSelect} onStartDrag={onStartDrag} fresh={fresh}
           name={plate.name} setName={compact ? null : (name) => setPlate((p) => ({ ...p, name }))} over={ghost?.over && !ghost?.makes}
-          combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} apiRef={apiRef} />
+          combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} apiRef={apiRef} onAdd={(k, el) => addFood(k, el)} />
         <OnPlate items={plate.items} showEnergy={showEnergy} selected={selected} onSelect={onSelect} onRemove={removeItem}
           onQty={(id, q) => setItems((items) => items.map((i) => (i.id === id ? { ...i, q } : i)))} />
         {note && <p className="bp-undo" role="status">{note}</p>}

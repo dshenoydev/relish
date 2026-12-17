@@ -606,3 +606,39 @@ His exact words: C:\Temp\relish-nutrient-cards\PROMPTS.md. Master's reading and 
 ## 2026-12-17 ~09:00 UTC - Amit, via the master: hand-over to a new account
 Asked: finish the 3D plate; build the deep nutrient pages from C:\Temp\relish-nutrient-cards\deliver and add each batch as it lands until all 78 are live; finish the remaining certification routes; confirm v2 and og both carry the questionnaire and certification tab; git push stays held; email on thread 1a2628a0e431f996.
 **Outcome:** 3D plate live on both; deep card page live with beta-carotene (the only card delivered so far); Australia and Ireland routes added, Canada held (regulators bar AI reading); questionnaire and certified tab confirmed on both. See STATE.md top section.
+
+## 2026-12-17 ~08:15 UTC - Amit, to the master session (verbatim)
+"Relish my plate feature. I should also be able to click on a part of the plate, and it should expand outward. Also, the plate itself should just feel more 3D and just better animated. You can use Blender if you need to.
+
+If I click it, then out should pop all the different vegetables, for example, or all the different fruits, and all the different whatever. I can scroll and see things, right? The same goes for any of the categories there, and research on the order to eat that food type should be explained, right?
+
+I think generally it's been explained that you should not start with the carb, so you avoid a glucose spike. The fruit should be the last one, if I understood it correctly. You're supposed to eat, I think, protein first, then veggie, then carb, and then fruit.
+
+You can sort of explain what the best time of day is generally to eat those other foods. I imagine milk is best had in the morning. I imagine vegetables tend to not be eaten in the morning. I imagine not that they shouldn't be, but that they just generally aren't. How to include them in the morning, right? All these little tips for each food group.
+
+I think you can go meta, double meta, triple meta here, find the hidden curriculum for each food group, but know what to include. Again, same science: you don't want to overwhelm the user, but you want to gradually present information to them as they are more curious and want to click through more things."
+
+### Master's reading (mine, NOT his words)
+1. **Clicking a plate segment expands it outward** into a scrollable list of every food in that category
+   (all vegetables, all fruits, and so on), for every category on the plate. This is the main interaction.
+2. **The plate is genuinely 3D and well animated** - this supersedes "half done" in STATE.md. Blender is allowed
+   for assets (guard OK, one render at a time). Keep the flat fallback for weak devices and reduced motion.
+3. **Eating ORDER is explained from the research**, per category. He believes protein, then vegetables, then
+   carbohydrate, then fruit, to blunt the glucose rise, and asks us to check it. **Check it, do not echo it.**
+   The published work on food order (vegetables/protein before carbohydrate lowering post-meal glucose) is real
+   but the evidence is mostly small crossover trials, often in people with diabetes or prediabetes; fruit last
+   is the part he is least sure of and the evidence is thinnest. Say what each claim rests on, how many people,
+   who they were, and what is NOT established. One metric's zero rule applies: where there is no good evidence,
+   write that, not silence.
+4. **Best time of day per food group**, with the same honesty. His guesses (milk in the morning, vegetables
+   rarely at breakfast) are hypotheses to test against evidence and against what people actually eat; separate
+   "there is a physiological reason" from "this is just custom". Include practical ways to get vegetables into
+   breakfast.
+5. **The hidden curriculum per food group**: what someone who knows food well knows and nobody writes down.
+   Go deep, then decide what to show.
+6. **Progressive disclosure, as everywhere on Relish**: a glanceable top layer, more on each click, no wall of
+   text. Cards follow the card-anatomy rule and the dashboard spec: every term clickable, no dead ends, sources
+   on every claim.
+7. Links to the nutrient deep cards being built in parallel (`C:\Temp\relish-nutrient-cards`).
+
+**Outcome (2026-12-17, live on v2 and og):** tap-to-open categories with every food, order, time of day and know-how; 34 quotes from 17 full texts checked. Fruit last is NOT supported by what we read. No study found on milk in the morning. Blender not used (procedural animation). Ten deep cards live.

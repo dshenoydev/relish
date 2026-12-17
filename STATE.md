@@ -5,13 +5,18 @@ Older detail, word for word: `docs/state-archive-2026-12.md`.
 - **3D plate: DONE on both.** `Plate` in `src/plate/build/Workbench.jsx` lazy-loads `plate3d/scene.js` under the real food buttons;
   turn left/right and Flat/3D view (remembered in `relish.plate3d`); flat when WebGL fails, context lost, weak device, or `?plate3d=0` via the toggle;
   `?plate3d=1` forces 3D. Checks: `node scripts/plate/test-plate3d.mjs`, `node scripts/ui/regress/plate3d.mjs BASE W WORLD out.png`.
-- **Deep nutrient cards: pipeline DONE, 1 of 78 live (beta-carotene).** Import: `node scripts/nutrients/import-deep.mjs [id...]` (from
-  `C:/Temp/relish-nutrient-cards/deliver`; refuses any card citing a non-live source; drops `held`) -> `src/nutrients/deep/<id>.json` +
-  `public/nutrients/structures/<id>/`. Page: `src/nutrients/deep/DeepCard.jsx` (+`Viewer.jsx`, `molecule.js`, `deep.css`), hooked in
-  `NutrientPage.jsx` (`Deep3`). Check: `node scripts/ui/regress/deepcard.mjs BASE W WORLD out.png [id]`. **To add a batch:** run the importer,
-  copy `src/nutrients/deep`, `public/nutrients/structures`, then `bash kit/deploy-v2.sh` and `bash kit/deploy-og.sh` (og has its own
-  NutrientPage with TabIntro; the same Deep3 patch is applied there). Test preview: `bash kit/deploy-p3d.sh [tree]` -> https://p3d.relish-nutrient-atlas.pages.dev.
-  Watch `public/` size on D: (about 2 GB free).
+- **Plate categories (Amit's ask, 2026-12-17): LIVE on both.** Tap a section (or a button under the plate) -> the 3D wedge lifts out and a
+  drawer (`src/plate/build/Category.jsx`) shows every food, eating order, time of day, know-how, links to deep cards. Content
+  `scripts/plate/groups.src.json`; `node scripts/plate/build-groups.mjs --cache C:/Temp/relish/order` compares every quote with the saved
+  full text and writes `groups.json` (only FULL reads). Check: `node scripts/ui/regress/plate-cat.mjs BASE W WORLD outprefix`. Blender not used.
+  Abstract-only, so left out: the 2026 vegetables-first meta-analysis (PMID 42748597), two time-of-day meta-analyses, tea-and-iron timing,
+  avocado-and-carotenoid trial.
+- **Deep nutrient cards: 10 of 78 live** (beta-carotene, calcium, phosphorus, magnesium, sodium, potassium, chloride, iron, sulfur, zinc).
+  Import: `node scripts/nutrients/import-deep.mjs [id...]` (from `C:/Temp/relish-nutrient-cards/deliver`; refuses a card with no independent
+  check or citing a non-live source). Viewer reads SDF, mmCIF and PDB site cut-outs (`molecule.js`, `test-molecule.mjs`).
+  Page: `src/nutrients/deep/DeepCard.jsx`. Check: `node scripts/ui/regress/deepcard.mjs BASE W WORLD out.png [id]`.
+  **To add a batch:** run the importer, copy `src/nutrients/deep` and `public/nutrients/structures` to og, then from THIS folder
+  `bash kit/deploy-v2.sh` and `bash kit/deploy-og.sh`. Preview: `bash kit/deploy-p3d.sh [tree]`.
 - **Certified: 10 routes** (added Australia, Ireland: `src/certified/routes-world.js`). Canada HELD: collegeofdietitians.org and pdep.ca name
   ClaudeBot/anthropic-ai in robots and carry ai-train=no. Check: `node scripts/certified/check-certified.mjs --cache C:/Temp/relish/cert/txt`.
   Still not built: New Zealand, Gulf, Singapore, EU, US state licensure detail (sources in `inbox/nutrition-cert/u1-routes-*`).

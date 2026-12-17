@@ -1,6 +1,15 @@
 These are changes made on defaults, without asking, because they concern internals or are easy to undo. All are
-on the og preview branch (`feat/og-cutesy`) as local commits, and none is deployed yet. To undo one, revert the
+local commits on `v2/clean` and `feat/og-cutesy`, deployed to the two previews, and none is pushed. To undo one, revert the
 commit named.
+
+### 2026-12-16 and 17: Amit's list of fixes for the preview
+- **Broken things:** the plate page loads again; "Meet Diya" and the consultation buttons open the right page; article cards no longer stretch; the white-on-white text on the home page is readable; headings and logo are back to the thin, tall originals. The old v2 home and track pages are retired. Reverse: revert 2589996.
+- **Plate builder:** delete and portion controls on every food, and 11,751 foods with cuisine and diet filters. See "Foods in the plate builder". Reverse: revert 9863a89.
+- **Pictures:** one 3D still life per article, objects only. 62 older photos are retired, not deleted. Reverse one: remove its line from `src/articles/art-retired.json`. Reverse all: revert 45c8e13.
+- **Vocabulary:** 105 more defined words (282 now), and definitions on nutrient pages. Underlines appear up to once per 16 words, up from 25. Reverse: the cap in `src/glossary/glossify.jsx`.
+- **Articles open with the point, the proof, why, and a plan.** The older text sits below, unchanged. Reverse: delete `arc` from an article and the old three-line summary returns.
+- **For women:** an article that uses a men-only study says so and gives a takeaway for women. See "Who was studied".
+- **Housekeeping:** the code libraries (`node_modules`) moved from D: to `C:\Temp\relish\node_modules` because D: was almost full. Reverse: delete the link and run `npm ci`.
 
 ### 2026-12-15: design that teaches (og commits f7fe985 to 30bc318, deployed to the preview)
 - **Why:** Amit asked for the best-funded sites' methods, used kindly. Evidence: "Design that teaches".

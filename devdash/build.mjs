@@ -6,6 +6,7 @@
 // card. Client code: devdash/app.js + app.css (inlined). The pre-redesign page: node devdash/build-legacy.mjs.
 // Inputs: data/latest.json (collect.mjs), newest data/redteam-*.md, curated.json, curated/*.md, curated/waiting.json,
 // inbox/food-worlds/ (gitignored), img/*.png (screenshots of the og preview).
+import { womenMd, foodsMd } from "./evidence-sections.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -114,6 +115,8 @@ const SECTIONS = [
   { id: "signups", band: "now", title: "Client sign-ups", img: "diya.png", glance: "The priority. One missing piece blocks bookings: Diya's booking link.", src: cur("signups") },
   { id: "ready", band: "now", title: "Is it ready?", img: "articles.png", glance: firstSentence(C.verdict), custom: { intro: `<p class="verdict">${inline(C.verdict)}</p>`, introText: plain(C.verdict), cards: readyCards } },
   { id: "changelog", band: "now", title: "What changed", glance: "Every default taken without asking, newest first, with how to reverse it.", src: cur("changelog") },
+  { id: "women", band: "now", title: "Who was studied", glance: "How many of our sources tested women, men or both, and what each article says to women.", src: womenMd() },
+  { id: "foods", band: "product", title: "Foods in the plate builder", img: "plate.png", glance: "11,751 foods by cuisine and diet, and the gaps we know about.", src: foodsMd() },
   { id: "alive", band: "now", title: "The site comes alive", img: "alive.png", glance: "First-visit tour, tab intros, look switch, sample chat: watch the two recordings.", src: cur("alive") },
   { id: "design", band: "product", title: "Design that teaches", img: "design.png", glance: "How the best-funded sites hold attention, what is fair to borrow, and the rules we now build by. Starts with a question to guess.", src: cur("design") },
   { id: "landing", band: "product", title: "First-visit flow", img: "start.png", glance: "\"Why are you here?\" in one or two minutes, to one useful thing. Two skins, an experiment, the psychology.", src: cur("landing") },

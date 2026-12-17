@@ -1,0 +1,131 @@
+// The deep card on /nutrients/:id: what the molecule is, a 3D viewer, its name and journey up front; everything else in
+// drop-downs (docs: C:/Temp/relish-nutrient-cards/deliver/SCHEMA.md). Every claim carries numbered citations that open the
+// exact quoted passage; only sources read in full (or database records) are ever in the data (scripts/nutrients/import-deep.mjs).
+import { lazy, Suspense, useState, createContext, useContext } from "react";
+import { Link } from "react-router-dom";
+import { Fold } from "../../ui/Fold.jsx";
+import "./deep.css";
+const Viewer = lazy(() => import("./Viewer.jsx"));
+const Ctx = createContext({ n: () => 0, src: () => null });
+
+function Cite({ refs }) {
+  const { n, src, open, setOpen } = useContext(Ctx);
+  if (!refs?.length) return null;
+  const by = new Map();   // one number per source; its popover lists every passage this claim rests on
+  for (const r of refs) { const [sid, k] = r.split(":"); if (!src(sid)) continue; (by.get(sid) || by.set(sid, []).get(sid)).push(k); }
+  const key = refs.join();
+  return (
+    <span className="dc-cites">
+      {[...by.keys()].map((sid) => { const o = open === key + "@" + sid; return <button key={sid} type="button" className="dc-cite" aria-expanded={o} aria-label={`Source ${n(sid)}`} onClick={() => setOpen(o ? null : key + "@" + sid)}>{n(sid)}</button>; })}
+      {[...by.entries()].map(([sid, ks]) => { const s = src(sid); if (open !== key + "@" + sid) return null;
+        return <span key={"p" + sid} className="dc-pop" role="note"><b>{s.authors ? s.authors.split(",")[0] : ""} {s.year}</b> · {s.title}
+          {[...new Set(ks)].filter((k) => k != null && s.passages?.[+k]).map((k) => <span key={k} className="dc-q"><q>{s.passages[+k].quote}</q> <small>({s.passages[+k].loc.replace("|", ", ")})</small></span>)}
+          <small className="dc-q">read: {s.read === "DATABASE" ? "database record" : "full text"} · <a href={s.url} target="_blank" rel="noreferrer">open source</a> · <a href="#dc-sources">source list</a></small></span>; })}
+    </span>
+  );
+}
+const Claim = ({ c, as: As = "p" }) => (c?.text ? <As>{c.text}<Cite refs={c.refs} /></As> : null);
+
+const STAGES = ["food", "mouth", "stomach", "small-intestine", "enterocyte", "lymph", "blood", "liver", "tissue", "cell", "exit"];
+const STAGE_LABEL = { food: "Food", mouth: "Mouth", stomach: "Stomach", "small-intestine": "Small intestine", enterocyte: "Gut lining cell", lymph: "Lymph", blood: "Blood", liver: "Liver", tissue: "Tissues", cell: "Inside cells", exit: "Out of the body" };
+const EVL = { strong: "Strong evidence", moderate: "Moderate evidence", weak: "Weak evidence" };
+
+function Journey({ j }) {
+  const used = STAGES.filter((s) => j.steps.some((x) => x.stage === s)); const [sel, setSel] = useState(used[0]);
+  return (
+    <>
+      <ol className="dc-strip" aria-label="Where it goes">{used.map((s) => <li key={s}><button type="button" aria-pressed={sel === s} onClick={() => setSel(s)}>{STAGE_LABEL[s] || s}</button></li>)}</ol>
+      {j.steps.filter((x) => x.stage === sel).map((x, i) => (
+        <div key={i} className="dc-step">
+          <p>{x.what}<Cite refs={x.refs} /></p>
+          <p className="dc-meta">{[x.where && `where: ${x.where}`, x.mover && x.mover !== "none" && `carried by: ${x.mover}`, x.time && `time: ${x.time}`, x.fraction && `how much: ${x.fraction}`, x.species && `measured in: ${x.species}`].filter(Boolean).join(" · ")}</p>
+        </div>
+      ))}
+    </>
+  );
+}
+
+export default function DeepCard({ card }) {
+  const [open, setOpen] = useState(null), views = card.structure.views, [vi, setVi] = useState(Math.max(0, views.findIndex((v) => v.id === card.structure.defaultView)));
+  const view = views[vi], order = new Map(card.sources.map((s, i) => [s.id, i + 1])), byId = new Map(card.sources.map((s) => [s.id, s]));
+  const ctx = { n: (id) => order.get(id), src: (id) => byId.get(id), open, setOpen };
+  const nm = card.name, ch = card.chemistry, un = card.unexplained;
+  return (
+    <Ctx.Provider value={ctx}>
+      <section className="dc" aria-label={`${card.name.short ? "The molecule" : ""}`}>
+        <h2 className="dc-h">Under the hood</h2>
+        <Claim c={card.answer} as="p" />
+        <div className="dc-views" role="tablist" aria-label="Views of the structure">
+          {views.map((v, i) => <button key={v.id} role="tab" aria-selected={i === vi} className="dc-chip" onClick={() => setVi(i)}>{v.label}</button>)}
+        </div>
+        <Suspense fallback={<div className="dc-viewer"><p className="dc-vmsg">Loading…</p></div>}><Viewer key={view.id} view={view} label={`${view.label}: ${view.caption.text.slice(0, 120)}`} /></Suspense>
+        <p className="dc-cap">{view.caption.text}<Cite refs={view.caption.refs} /></p>
+        <p className="dc-meta">{view.sourceDb} {view.sourceId} · {view.origin.replace(/-/g, " ")}{view.resolution ? ` · ${view.resolution}` : ""}{view.organism ? ` · ${view.organism}` : ""} · <a href={view.url} target="_blank" rel="noreferrer">record</a> · {view.licence.split(";")[0].slice(0, 90)}</p>
+        <h3 className="dc-h3">The name</h3><p>{nm.short}</p>
+        <h3 className="dc-h3">Its journey</h3>
+        <Claim c={card.journey.summary} />
+        <Journey j={card.journey} />
+        {card.journey.correction?.text && <p className="dc-note"><b>Common belief, corrected.</b> {card.journey.correction.text}<Cite refs={card.journey.correction.refs} /></p>}
+        <div className="dc-folds">
+          <Fold title="The name, part by part" level={3}>
+            <ul className="dc-list">{nm.parts.map((p, i) => <li key={i}><b>{p.part}</b>: {p.meaning}<Cite refs={p.refs} /></li>)}</ul>
+            <Claim c={nm.namedBy} /><Claim c={nm.whyThisName} />
+            {nm.conflicts?.map((c, i) => <Claim key={i} c={c} />)}
+            {nm.gaps?.length > 0 && <p className="dc-meta">Gaps: {nm.gaps.map((g) => g.text || g).join(" · ")}</p>}
+          </Fold>
+          <Fold title="Structure: the atoms that matter" level={3}>
+            <div className="dc-table"><table><thead><tr><th>Atoms</th><th>Element</th><th>Charge</th><th>What it does</th></tr></thead><tbody>
+              {card.structure.atoms.map((a, i) => <tr key={i}><td>{a.atoms}</td><td>{a.element}</td><td>{a.charge}</td><td>{a.role}<Cite refs={a.refs} /></td></tr>)}</tbody></table></div>
+            {card.structure.notes?.map((c, i) => <Claim key={i} c={c} />)}
+          </Fold>
+          <Fold title="The journey in detail" level={3}>
+            {STAGES.filter((s) => card.journey.steps.some((x) => x.stage === s)).map((s) => <div key={s}><h4 className="dc-h4">{STAGE_LABEL[s]}</h4>{card.journey.steps.filter((x) => x.stage === s).map((x, i) => <p key={i}>{x.what}<Cite refs={x.refs} /> <span className="dc-meta">{[x.mover !== "none" && x.mover, x.time, x.fraction, x.species].filter(Boolean).join(" · ")}</span></p>)}</div>)}
+          </Fold>
+          <Fold title="Proteins that grip it" meta={`${card.binders.items.length}`} level={3}>
+            <Claim c={card.binders.note} />
+            {card.binders.items.map((b, i) => (
+              <div key={i} className="dc-item"><h4 className="dc-h4">{b.protein} <small>{b.gene} · {b.role}</small></h4>
+                <Claim c={b.contacts} />
+                {b.affinity?.length > 0 && <ul className="dc-list">{b.affinity.map((a, k) => <li key={k}><b>{a.measure} {a.value} {a.units}</b> · {a.species}. <span className="dc-meta">{a.conditions}</span><Cite refs={a.refs} /></li>)}</ul>}
+                {b.structures?.length > 0 && <p className="dc-meta">Structures: {b.structures.map((s) => `${s.pdb} (${s.method}${s.resolution ? ", " + s.resolution : ""})${s.note ? " " + s.note : ""}`).join("; ")}</p>}
+              </div>))}
+            {card.binders.notBinders?.length > 0 && <><h4 className="dc-h4">Shown NOT to bind</h4>{card.binders.notBinders.map((b, i) => <p key={i}><b>{b.protein}.</b> {b.text}<Cite refs={b.refs} /></p>)}</>}
+          </Fold>
+          <Fold title="Pathways" meta={`${card.pathways.length}`} level={3}>
+            {card.pathways.map((p, i) => (
+              <div key={i} className="dc-item"><h4 className="dc-h4">{p.name}</h4>{p.reactome && <p className="dc-meta"><a href={`https://reactome.org/content/detail/${p.reactome}`} target="_blank" rel="noreferrer">Reactome {p.reactome}</a></p>}
+                <Claim c={p.summary} />
+                <ol className="dc-list">{p.steps.map((s) => <li key={s.n}><b>{s.reaction}</b> · {[s.enzyme, s.cofactor && "cofactor " + s.cofactor, s.compartment, s.tissue].filter(Boolean).join(" · ")}<Cite refs={s.refs} />{s.ifFails?.text && <><br /><small><b>If it fails:</b> {s.ifFails.text}<Cite refs={s.ifFails.refs} /></small></>}</li>)}</ol>
+              </div>))}
+          </Fold>
+          <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>
+            <ul className="dc-list">{card.relatives.map((r, i) => <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`} target="_blank" rel="noreferrer">PubChem</a></>}<br />{r.differs} <i>{r.changes}</i><Cite refs={r.refs} /></li>)}</ul>
+          </Fold>
+          <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
+            {un.items.map((u, i) => (
+              <div key={i} className="dc-item"><h4 className="dc-h4">{u.title} {EVL[u.evidence] && <small className="dc-ev">{EVL[u.evidence]}</small>}</h4>
+                <p>{u.observation}<Cite refs={u.refs} /></p><p className="dc-meta">Who was studied: {u.who}</p>
+                {u.hypotheses?.map((h, k) => <p key={k}><b>Idea:</b> {h.idea} <small>({h.proposedBy})</small><Cite refs={h.refs} /></p>)}
+                {u.wouldSettle && <p><b>What would settle it:</b> {u.wouldSettle}</p>}
+              </div>))}
+            {un.aiHypotheses?.length > 0 && <aside className="dc-ai"><h4 className="dc-h4">AI hypotheses <small>made by a model, not established facts</small></h4>
+              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b>{a.idea}</b></p><p><i>How it was put together:</i> {a.synthesis} <small>(joins {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")})</small></p><p><i>A test:</i> {a.test}</p><p><i>Why it may not have been tried:</i> {a.whyNotTried}</p></div>)}</aside>}
+            <p className="dc-meta">Where we looked: {un.searched.join(" ")}</p>
+          </Fold>
+          <Fold title="Chemistry" level={3}>
+            <dl className="dc-dl">{Object.entries(ch).map(([k, v]) => k === "cooking" ? null : k === "stability" ? Object.entries(v).map(([kk, vv]) => <div key={kk}><dt>stability: {kk}</dt><dd>{vv.text}<Cite refs={vv.refs} /></dd></div>) : <div key={k}><dt>{k}</dt><dd>{v.text}<Cite refs={v.refs} /></dd></div>)}</dl>
+            {ch.cooking?.map((c, i) => <Claim key={i} c={c} />)}
+          </Fold>
+          <Fold title="Words used here" meta={`${card.glossary.length}`} level={3}>
+            <dl className="dc-dl">{card.glossary.map((g, i) => <div key={i}><dt>{g.term}</dt><dd>{g.plain}</dd></div>)}</dl>
+          </Fold>
+          <Fold id="dc-sources" title="Sources for this card" meta={`${card.sources.length}`} level={3}>
+            <p className="dc-meta">Every source was read in full or is a database record we opened. Numbers in the text open the exact passage.</p>
+            <ol className="dc-src">{card.sources.map((s) => <li key={s.id} id={`dc-src-${s.id}`}>{s.authors}{s.authors ? " " : ""}({s.year}). <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>. <i>{s.venue}</i> <small>· {s.read === "DATABASE" ? "database record" : "full text"} · {s.licence}</small></li>)}</ol>
+            <p className="dc-meta">Checked by {card.check?.by || "—"} on {card.check?.date || "—"}. Card updated {card.updated}. <Link to="/nutrients">All nutrients</Link></p>
+          </Fold>
+        </div>
+      </section>
+    </Ctx.Provider>
+  );
+}

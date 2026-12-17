@@ -129,4 +129,4 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
   };
   fit(); api.skin(world); return api;
 }
-export { CylinderGeometry };
+

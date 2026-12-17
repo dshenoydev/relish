@@ -14,9 +14,24 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any night you want to know why",
-  "personas": ["P-Y3"],
+  "personas": [
+    "P-Y3"
+  ],
   "intents": [
     "why do you bloom spices in oil",
     "why bloom spices",
@@ -35,7 +50,14 @@
     "kitchen ventilation tadka smoke",
     "gas stove fumes"
   ],
-  "tags": ["cooking", "science", "food-chemistry", "spices", "rice", "ventilation"],
+  "tags": [
+    "cooking",
+    "science",
+    "food-chemistry",
+    "spices",
+    "rice",
+    "ventilation"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -149,7 +171,7 @@
           "text": "Tadka is the loud experiment. Shallow-frying 16 spices in oil released over 100 aroma compounds into the air. Hot oil uncorks the perfume bottle.",
           "cue": "🌶️ the bloom",
           "fact": {
-            "claim": "Kumar et al. 2025: 16 herbs and spices shallow-fried individually in rapeseed oil released over 100 volatile organic compounds; frying spices in a curry was linked to monoterpene emissions; heated oil alone produced aldehydes.",
+            "claim": "Kumar et al. 2025: 16 herbs and spices shallow-fried individually in rapeseed oil released over 100 volatile organic compounds; frying spices in a curry was linked to monoterpene emissions; frying flatbread in oil released aldehydes.",
             "src": "kumar2025"
           },
           "beats": [
@@ -253,10 +275,10 @@
         "src": "kumar2025"
       },
       {
-        "claim": "Cooled rice is proven to have more resistant starch.",
-        "verdict": "kind of",
-        "why": "It was shown for chickpea pasta in 12 adults; we couldn't verify a matching rice study.",
-        "src": "bojarczuk2024"
+        "claim": "Cooling cooked rice raises its resistant starch.",
+        "verdict": true,
+        "why": "One lab test found more in rice chilled 24 hours and reheated. The amount is small.",
+        "src": "sonia2015"
       }
     ]
   },
@@ -286,7 +308,12 @@
     "prompt": "Be my older sister who studied chemistry and loves to cook. I want to understand why cooking works and run small experiments in my Indian home kitchen.\nGround rules: whole foods, no supplements, no calorie counting, no health claims beyond what good sources say, safe rice handling (cool within an hour, reheat once), good ventilation, and tell me when something needs a doctor.\nDesign four weekly experiments (onion browning, rice water ratio, tadka timing, and a house dal), each changing one variable, with what to observe and a simple notebook template.\nExplain the chemistry in plain words with one everyday analogy each.\nAsk me three questions first, then give me week one."
   },
   "careLine": "If cooking smoke or fumes set off wheezing or asthma at home, tell your doctor and ventilate every time. If a pan catches fire: lid on, flame off, never water; if it spreads, get out and call 911.",
-  "related": ["cook-like-you-play", "fridge-clock", "rice-cooker-rules", "first-time-cook"],
+  "related": [
+    "cook-like-you-play",
+    "fridge-clock",
+    "rice-cooker-rules",
+    "first-time-cook"
+  ],
   "refs": {
     "deOliveira2016": {
       "title": "Food Protein-polysaccharide Conjugates Obtained via the Maillard Reaction: A Review",
@@ -315,6 +342,10 @@
     "epaNo2": {
       "title": "Nitrogen Dioxide's Impact on Indoor Air Quality (US EPA)",
       "url": "https://www.epa.gov/indoor-air-quality-iaq/nitrogen-dioxides-impact-indoor-air-quality"
+    },
+    "sonia2015": {
+      "title": "Effect of cooling of cooked white rice on resistant starch content and glycemic response (Sonia et al., Asia Pac J Clin Nutr 2015)",
+      "url": "https://doi.org/10.6133/apjcn.2015.24.4.13"
     }
   }
 }

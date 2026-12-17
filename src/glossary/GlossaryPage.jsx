@@ -1,6 +1,7 @@
 // /glossary — every word Relish underlines, with what it means and what it implies (src/content/glossary.json).
 // v2 (docs/v2-plan.md): at most 6 entities in the first viewport: the top bar, one search box, one kind filter (a tab
 // row, data-group), the first terms and "Show all". Page copy has both worlds' words; the entries are as written.
+import Figure from "./figures.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
@@ -19,7 +20,9 @@ function Entry({ e }) {
     <Fold id={`g-${e.id}`} className="gl-entry" icon={KIND[e.kind]?.icon} title={e.term} preview={e.short} level={2}>
       {e.say && <p className="gl-entry-say">Say it: “{e.say}”</p>}
       <p className="gl-pop-short">{e.short}</p>
-      <p className="gl-pop-imp"><b>What it implies:</b> {e.connotation}</p>
+      {e.figure && <Figure name={e.figure} />}
+      {e.how && <p className="gl-pop-short">{e.how}</p>}
+      {e.connotation && <p className="gl-pop-imp"><b>What it implies:</b> {e.connotation}</p>}
       {e.aliases.length > 0 && <p className="gl-entry-alias">Also written: {e.aliases.join(", ")}</p>}
       {e.image && (
         <figure className="gl-pop-fig">

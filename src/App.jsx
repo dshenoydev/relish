@@ -6,6 +6,7 @@ import VersionSwitch from './ui/VersionSwitch';
 import WorldAsk from './ui/WorldAsk';
 import Lens from './ui/Lens';
 import SafetyNet from './ui/SafetyNet';
+import PageTerms from './glossary/PageTerms';
 import { bootAccounts } from './account/boot';
 
 const Home = lazy(() => import('./home/Home'));
@@ -50,6 +51,7 @@ export default function App() {
   return (
     <>
     <SafetyNet at={pathname}>
+    <PageTerms />
     <Routes>
       <Route path="/" element={L(<Home />)} />
       {/* The v1 home, article and creator pages showed fictional experts and invented reader quotes, and /lean a calorie

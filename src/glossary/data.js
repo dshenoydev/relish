@@ -1,8 +1,9 @@
 // Glossary data + the one precompiled matcher used by glossify (src/content/glossary.json; checked by
 // scripts/glossary/check-glossary.mjs). Plain JS, no JSX, so Term.jsx and glossify.jsx can both import it.
 import data from "../content/glossary.json";
+import science from "./science.json"; // built by scripts/glossary/build-science.mjs
 
-export const ENTRIES = data.entries;
+export const ENTRIES = [...data.entries.map((e) => (science.extra[e.id] ? { ...e, aliases: [...(e.aliases || []), ...science.extra[e.id]] } : e)), ...science.entries];
 export const BY_ID = new Map(ENTRIES.map((e) => [e.id, e]));
 
 export const KINDS = [

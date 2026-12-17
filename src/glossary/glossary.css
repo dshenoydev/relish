@@ -46,7 +46,7 @@
 
 /* the card */
 .gl-pop {
-  position: fixed; z-index: 1000; width: min(340px, calc(100vw - 16px)); max-height: min(70vh, 520px); overflow: auto;
+  position: fixed; box-sizing: border-box; z-index: 1000; width: min(320px, calc(100vw - 16px)); overflow: auto;
   padding: 12px 14px 12px; border: var(--rl-bw, 1px) solid var(--gl-line); border-radius: var(--gl-radius);
   background: var(--gl-bg); color: var(--gl-ink); box-shadow: var(--gl-shadow);
   font: 400 15px/1.45 var(--rl-sans, system-ui, sans-serif); text-align: left; letter-spacing: normal;
@@ -55,12 +55,6 @@
 .gl-pop.is-dark { --gl-bg: #1e2823; --gl-ink: #f3ede2; --gl-muted: #b8c2bb; --gl-line: rgba(243, 237, 226, 0.18);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5); }
 .gl-pop.is-dark { --gl-accent: #f0a37a; }
-.gl-pop.is-sheet {
-  left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 75vh; border-radius: 18px 18px 0 0;
-  padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); border-bottom: 0;
-}
-.gl-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(15, 20, 18, 0.28); }
-
 .gl-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .gl-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
   font: 700 11px/1.3 var(--rl-sans, system-ui, sans-serif); letter-spacing: .08em; text-transform: var(--gl-chip-case);
@@ -86,10 +80,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .gl-pop { animation: gl-in .14s ease-out; }
-  .gl-pop.is-sheet { animation: gl-up .2s ease-out; }
 }
 @keyframes gl-in { from { opacity: 0; transform: translateY(4px); } }
-@keyframes gl-up { from { transform: translateY(100%); } }
 
 /* /glossary page: head, one search box, one kind filter (tab row), the first terms, "Show all" */
 .gl-page { padding-bottom: 48px; }
@@ -114,3 +106,33 @@
 .gl-entry .gl-pop-links a { color: var(--gl-accent); }
 .gl-empty { padding: 24px 0; color: var(--rl-muted, #5d6b62); }
 .gl-back { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; min-height: 44px; color: var(--gl-accent); font-weight: 600; }
+
+/* words painted by PageTerms (no element of their own) */
+::highlight(gl-auto) { text-decoration: underline dotted; text-underline-offset: 0.24em; }
+
+/* drawings in cards */
+.gf { margin: 0 0 10px; }
+.gf svg { display: block; width: 100%; height: auto; }
+.gf figcaption { font-size: 12px; line-height: 1.35; color: var(--gl-muted); }
+.gf text { font: 700 10px var(--rl-sans, system-ui); fill: #fff; }
+.gf-a { fill: var(--gl-accent); } .gf-b { fill: color-mix(in srgb, var(--gl-ink) 55%, var(--gl-bg)); } .gf-e { fill: #d99a1b; }
+.gf-line { fill: none; stroke: var(--gl-muted); stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .gf-hop { animation: gf-hop 2.6s ease-in-out infinite; } .gf-drift { animation: gf-drift 3.4s ease-in-out infinite; }
+  .gf-down { animation: gf-down 2.4s ease-in infinite; } .gf-pass { animation: gf-pass 3s linear infinite; }
+  .gf-fit { animation: gf-fit 3s ease-in-out infinite; } .gf-buzz { animation: gf-buzz .9s ease-in-out infinite alternate; }
+  .gf-spread { animation: gf-spread 3.6s ease-in-out infinite alternate; } .gf-swap { animation: gf-swap 3s ease-in-out infinite; }
+  .gf-turn { animation: gf-turn 14s linear infinite; transform-origin: 120px 45px; }
+  .gf-up { animation: gf-up 3s ease-in-out infinite alternate; } .gf-dn { animation: gf-dn 3s ease-in-out infinite alternate; }
+}
+@keyframes gf-hop { 0%, 15% { transform: none; } 55%, 80% { transform: translateX(71px); } }
+@keyframes gf-drift { 0%, 10% { transform: translateX(-48px); } 60%, 100% { transform: translateX(30px); } }
+@keyframes gf-down { 0% { transform: none; opacity: 1; } 80% { transform: translateY(46px); opacity: 1; } 100% { transform: translateY(52px); opacity: 0; } }
+@keyframes gf-pass { 0% { transform: translateX(-20px); } 100% { transform: translateX(70px); } }
+@keyframes gf-fit { 0% { transform: translateX(-60px); } 35%, 60% { transform: translateX(8px); } 100% { transform: translate(-50px, -26px); } }
+@keyframes gf-buzz { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes gf-spread { 0%, 10% { transform: none; } 90%, 100% { transform: translate(var(--dx), var(--dy)); } }
+@keyframes gf-swap { 0%, 20% { transform: none; } 60%, 100% { transform: translateX(62px); } }
+@keyframes gf-turn { to { transform: rotate(360deg); } }
+@keyframes gf-up { from { transform: none; } to { transform: translateY(-24px); } }
+@keyframes gf-dn { from { transform: none; } to { transform: translateY(24px); } }

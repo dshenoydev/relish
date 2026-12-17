@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When a doctor says 'G6PD' and 'no fava beans' in one breath",
-  "personas": ["P-F2"],
+  "personas": [
+    "P-F2"
+  ],
   "intents": [
     "g6pd deficiency what to avoid",
     "g6pd deficiency food list",
@@ -33,7 +48,14 @@
     "baby jaundice g6pd",
     "g6pd kami kya na khaye"
   ],
-  "tags": ["genes", "g6pd", "safety", "beans", "newborn", "evidence"],
+  "tags": [
+    "genes",
+    "g6pd",
+    "safety",
+    "beans",
+    "newborn",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-gaps",
@@ -313,7 +335,11 @@
     "prompt": "Be my calm, practical older sister who reads the science. Someone in my family has been diagnosed with G6PD deficiency and I want to cook safely without panicking.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, never guess about medicines, and tell me when something needs a doctor.\nHelp me plan normal family meals that leave out fava (broad) beans, and a short list of questions to ask our doctor about foods and medicines to avoid.\nIf I describe dark urine, yellow eyes, pale skin or belly pain after a trigger, tell me to get medical care right away.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Dark urine, yellow eyes or skin, pallor, belly pain or a racing heart after fava beans, a new medicine or an infection needs medical care the same day; in an emergency call 911 (US) or 112 (India). Your doctor or pharmacist can give you the full list of medicines to avoid.",
-  "related": ["your-dna-is-not-a-meal-plan", "milk-and-the-gradient", "expecting"],
+  "related": [
+    "your-dna-is-not-a-meal-plan",
+    "milk-and-the-gradient",
+    "expecting"
+  ],
   "refs": {
     "luzzatto2020": {
       "title": "Glucose-6-phosphate dehydrogenase deficiency (Blood, 2020)",
@@ -334,6 +360,44 @@
     "beretta2023": {
       "title": "Favism: Clinical Features at Different Ages",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9864644/"
+    },
+    "arese1981": {
+      "title": "Effect of divicine and isouramil on red cell metabolism in normal and G6PD-deficient (Mediterranean variant) subjects. Possible role in the genesis of favism",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7291203/"
+    },
+    "peters2009": {
+      "title": "Glucose-6-phosphate dehydrogenase deficiency and malaria: cytochemical detection of heterozygous G6PD deficiency in women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19546473/"
+    }
+  },
+  "arc": {
+    "point": "Diagnosed with G6PD deficiency? No fava beans, and tell every doctor and pharmacist before a new medicine. Not diagnosed? Ask for a test, don't guess.",
+    "proof": {
+      "text": "About 500 million people carry a common G6PD gene change, and most never notice. But fava beans, some medicines or, less often, an infection can make red blood cells break down suddenly, sometimes very severely.",
+      "src": [
+        "luzzatto2020"
+      ]
+    },
+    "why": {
+      "text": "Fava beans contain chemicals that use up glutathione, the red cell's rust protection. G6PD is the enzyme that helps the cell remake it. Without enough, the protection runs out and cells burst. Their leftover pigment can turn eyes yellow and urine dark.",
+      "src": [
+        "arese1981",
+        "luzzatto2020",
+        "beretta2023"
+      ]
+    },
+    "plan": [
+      "Today, save 'G6PD deficiency: no fava beans' in your phone's medical ID.",
+      "At your next visit, ask the pharmacist for the list of medicines to avoid.",
+      "Dark urine or yellow eyes after fava or a new medicine? Get care the same day."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "The gene sits on the X chromosome, and women have two. So a woman who carries one changed copy has a mix of normal and low-enzyme cells, and the cheap spot test isn't reliable for her. Ask which test you had. Pregnant or breastfeeding? Ask your doctor about fava too.",
+      "src": [
+        "peters2009",
+        "beretta2023"
+      ]
     }
   }
 }

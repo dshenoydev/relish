@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time a prescription meets a family opinion",
-  "personas": ["P-G6"],
+  "personas": [
+    "P-G6"
+  ],
   "intents": [
     "metformin or lifestyle",
     "do i need metformin for prediabetes",
@@ -35,7 +50,13 @@
     "diabetes remission diet",
     "how does metformin work"
   ],
-  "tags": ["prediabetes", "diabetes", "metformin", "drugs-vs-diet", "evidence"],
+  "tags": [
+    "prediabetes",
+    "diabetes",
+    "metformin",
+    "drugs-vs-diet",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -241,21 +262,33 @@
     "items": [
       {
         "q": "In India's own prevention trial, how did lifestyle compare with metformin?",
-        "options": ["Lifestyle lost badly", "They tied, about 28% each", "Only the combination worked"],
+        "options": [
+          "Lifestyle lost badly",
+          "They tied, about 28% each",
+          "Only the combination worked"
+        ],
         "answer": 1,
         "why": "IDPP found lifestyle and metformin cut new diabetes by similar amounts, with no extra gain from combining them.",
         "src": "idpp2006"
       },
       {
         "q": "What happened after 15 years of follow-up?",
-        "options": ["The gaps between groups narrowed", "Lifestyle's lead doubled", "Metformin stopped working"],
+        "options": [
+          "The gaps between groups narrowed",
+          "Lifestyle's lead doubled",
+          "Metformin stopped working"
+        ],
         "answer": 0,
         "why": "Cumulative diabetes reached 55%, 56% and 62%, so the habit has to last for the benefit to last.",
         "src": "dppos2015"
       },
       {
         "q": "You've been on metformin for years. What's worth asking your doctor?",
-        "options": ["Whether to quit it on my own", "About a vitamin B12 check", "Whether walking cancels it"],
+        "options": [
+          "Whether to quit it on my own",
+          "About a vitamin B12 check",
+          "Whether walking cancels it"
+        ],
         "answer": 1,
         "why": "Long-term metformin use was linked to low B12; the DPP researchers suggest considering routine testing.",
         "src": "aroda2016"
@@ -272,7 +305,16 @@
       "On insulin or a sulfonylurea? Plan any diet change with your doctor first",
       "Bring both questions to your next visit: 'Do I need the pill?' and 'What should my walking look like?'"
     ],
-    "shop": ["Masoor dal", "Chana", "Eggs", "Dahi", "Frozen spinach", "Oats", "Peanuts", "Seasonal fruit"],
+    "shop": [
+      "Masoor dal",
+      "Chana",
+      "Eggs",
+      "Dahi",
+      "Frozen spinach",
+      "Oats",
+      "Peanuts",
+      "Seasonal fruit"
+    ],
     "calendar": [
       {
         "title": "After-dinner walk",
@@ -294,7 +336,12 @@
     "prompt": "Be my calm, practical older sister who reads the research. I've been told I have prediabetes, and I'm weighing metformin against lifestyle changes.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and never suggest stopping or changing a medicine; that is my doctor's decision.\nExplain in plain words what the DPP and the Indian IDPP trials found, then help me build a walking and eating routine I could keep for years, not weeks.\nGive me a short list of questions to ask my doctor, including about B12 if I'm on metformin.\nTell me which symptoms mean I should see a doctor soon.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If your A1c is in the diabetes range, you have new thirst or weight loss without trying, or you're pregnant, see your clinician soon. Never stop or change metformin on your own; if you take insulin or a sulfonylurea, eating less can drop your sugar too low, so plan diet changes with your doctor.",
-  "related": ["prediabetes-first-steps", "glp1-companion", "portfolio-vs-statin", "how-we-know"],
+  "related": [
+    "prediabetes-first-steps",
+    "glp1-companion",
+    "portfolio-vs-statin",
+    "how-we-know"
+  ],
   "refs": {
     "dpp2002": {
       "title": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin",
@@ -327,6 +374,40 @@
     "anad": {
       "title": "Eating Disorders Helpline (ANAD)",
       "url": "https://anad.org/get-support/eating-disorders-helpline/"
+    },
+    "tandon2022": {
+      "title": "Effects of a Lifestyle Intervention to Prevent Deterioration in Glycemic Status Among South Asian Women With Recent Gestational Diabetes: A Randomized Clinical Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35234881/"
+    }
+  },
+  "arc": {
+    "point": "Build a walk you can keep for years, and keep taking any medicine exactly as prescribed. It's rarely one or the other.",
+    "proof": {
+      "text": "In a US trial of 3,234 people at high risk, a lifestyle programme cut new diabetes by 58% and metformin by 31%. In an Indian trial of 531, the cuts were about 28% and 26%.",
+      "src": [
+        "dpp2002",
+        "idpp2006"
+      ]
+    },
+    "why": {
+      "text": "Working muscle pulls sugar out of your blood, and regular movement helps it answer insulin better. How metformin works still isn't fully understood; the liver and the gut both seem involved. Two routes, same blood sugar.",
+      "src": [
+        "foretz2023"
+      ]
+    },
+    "plan": [
+      "Walk 20 to 25 minutes a day this week, after whichever meal is easiest.",
+      "On metformin for years? Ask about a B12 check at your next visit.",
+      "On insulin or a sulfonylurea? Call your doctor before you change how you eat."
+    ],
+    "women": {
+      "status": "mostly-men",
+      "text": "The Indian trial was mostly men: 421 of 531. The US one was 68% women, and it worked. But among 1,601 South Asian women with recent pregnancy diabetes, a year-long programme, disrupted by the pandemic, didn't slow rising sugar. Had diabetes in pregnancy? Walk, and ask for regular sugar checks too.",
+      "src": [
+        "idpp2006",
+        "dpp2002",
+        "tandon2022"
+      ]
     }
   }
 }

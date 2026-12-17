@@ -14,9 +14,27 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time, and every January",
-  "personas": ["P-V9", "P-V13", "P-V1", "P-F2"],
+  "personas": [
+    "P-V9",
+    "P-V13",
+    "P-V1",
+    "P-F2"
+  ],
   "intents": [
     "what is the best diet",
     "best diet for me",
@@ -35,7 +53,12 @@
     "sabse accha diet",
     "cual es la mejor dieta"
   ],
-  "tags": ["science", "diets", "evidence", "start"],
+  "tags": [
+    "science",
+    "diets",
+    "evidence",
+    "start"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-meals",
@@ -232,21 +255,33 @@
     "items": [
       {
         "q": "In the year-long trial of healthy low-fat versus healthy low-carb, which won?",
-        "options": ["Low-carb, easily", "Low-fat, easily", "Neither was clearly ahead"],
+        "options": [
+          "Low-carb, easily",
+          "Low-fat, easily",
+          "Neither was clearly ahead"
+        ],
         "answer": 2,
         "why": "The difference between the groups was not statistically significant.",
         "src": "dietfits"
       },
       {
         "q": "Did a gene test predict who would do better on which diet?",
-        "options": ["Yes", "No", "Only for women"],
+        "options": [
+          "Yes",
+          "No",
+          "Only for women"
+        ],
         "answer": 1,
         "why": "Neither the gene pattern nor insulin response predicted the better diet.",
         "src": "dietfits"
       },
       {
         "q": "What happened to the famous Mediterranean diet trial's 2013 paper?",
-        "options": ["It was withdrawn and re-analysed; the benefit held", "It was proven fake", "Nothing"],
+        "options": [
+          "It was withdrawn and re-analysed; the benefit held",
+          "It was proven fake",
+          "Nothing"
+        ],
         "answer": 0,
         "why": "The team found protocol slips, withdrew it, and republished revised estimates in 2018.",
         "src": "predimed"
@@ -264,11 +299,25 @@
       "Skip any 'diet for your body type' quiz",
       "Have a diagnosis? Ask your care team which rules change for you"
     ],
-    "shop": ["Whole wheat atta", "Ragi or jowar flour", "Masoor dal", "Chickpeas", "Frozen spinach", "Bananas", "Peanuts", "Olive or mustard oil"],
+    "shop": [
+      "Whole wheat atta",
+      "Ragi or jowar flour",
+      "Masoor dal",
+      "Chickpeas",
+      "Frozen spinach",
+      "Bananas",
+      "Peanuts",
+      "Olive or mustard oil"
+    ],
     "prompt": "Be my sensible older sister who has read the diet trials.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs my doctor.\nI keep hearing about different named diets and I don't know which one to follow.\nHelp me build my own version of a healthy pattern (vegetables and fruit, whole grains, pulses and nuts, less salt and sugar) from the dishes I already like.\nTell me which named diets I should not try on my own if I have a medical condition, take medicines, or am pregnant.\nAsk me three questions first, then give me one week of simple meals."
   },
   "careLine": "Diabetes, kidney disease, pregnancy, an eating disorder now or in the past, or medicines like blood thinners or insulin: talk to your doctor or a registered dietitian before switching diets, and never stop or change a medicine on your own.",
-  "related": ["after-the-diet", "your-dna-is-not-a-meal-plan", "eat-better-start-here", "how-we-know"],
+  "related": [
+    "after-the-diet",
+    "your-dna-is-not-a-meal-plan",
+    "eat-better-start-here",
+    "how-we-know"
+  ],
   "refs": {
     "dietfits": {
       "title": "Effect of Low-Fat vs Low-Carbohydrate Diet on 12-Month Weight Loss in Overweight Adults and the Association With Genotype Pattern or Insulin Secretion: The DIETFITS Randomized Clinical Trial",
@@ -281,5 +330,26 @@
     "who": {
       "title": "Healthy diet (fact sheet)",
       "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
-    }  }
+    }
+  },
+  "arc": {
+    "point": "Stop hunting for the best diet. Pick the good pattern you can picture eating next March, and start with vegetables and dal.",
+    "proof": {
+      "text": "In a year-long trial, 609 adults were assigned to a healthy low-fat or a healthy low-carb diet. Neither came out clearly ahead on weight, and neither a gene pattern nor an insulin test showed who'd do better on which.",
+      "src": [
+        "dietfits"
+      ]
+    },
+    "why": {
+      "text": "Both groups were taught food quality, and told to go only as low as they could keep up. So the two plates had more in common than their names suggest. That's our reading of the tie; the trial didn't test why.",
+      "src": [
+        "dietfits"
+      ]
+    },
+    "plan": [
+      "Write down five dinners you already like. Circle the ones with a vegetable and a protein.",
+      "Make one circled dinner three times this week.",
+      "Have diabetes, kidney disease or a pregnancy? Ask your care team before changing anything."
+    ]
+  }
 }

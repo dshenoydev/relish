@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time; heat makes it harder, so push in summer",
-  "personas": ["P-B17"],
+  "personas": [
+    "P-B17"
+  ],
   "intents": [
     "pots salt",
     "pots diet",
@@ -36,7 +51,13 @@
     "heart races when i stand up food",
     "chakkar aata hai khade hone par"
   ],
-  "tags": ["science", "pots", "salt", "fluids", "chronic-illness"],
+  "tags": [
+    "science",
+    "pots",
+    "salt",
+    "fluids",
+    "chronic-illness"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-cookout",
@@ -307,7 +328,12 @@
     "prompt": "Be my food coach. I have POTS (postural tachycardia syndrome), and my specialist has set (or will set) my fluid and salt plan.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, never suggest a salt or fluid amount yourself, and tell me when something needs my doctor.\nHelp me build smaller meals with fewer refined carbs, plan drinks across the day, and cope with hot days and family events.\nIf my specialist has said yes to more salt, help me get it from everyday foods within their plan.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Your POTS specialist sets your fluid and salt; with heart, kidney or blood pressure problems, never add salt without their say-so. Fainting with injury, chest pain or trouble breathing: call 911.",
-  "related": ["water-without-the-math", "too-much-namak", "pacing-plate", "heart-in-a-desi-kitchen"],
+  "related": [
+    "water-without-the-math",
+    "too-much-namak",
+    "pacing-plate",
+    "heart-in-a-desi-kitchen"
+  ],
   "refs": {
     "whoSalt": {
       "title": "Salt reduction (WHO fact sheet)",
@@ -324,6 +350,44 @@
     "nhsPots": {
       "title": "Postural tachycardia syndrome (PoTS) (NHS)",
       "url": "https://www.nhs.uk/conditions/postural-tachycardia-syndrome/"
+    },
+    "fu2010": {
+      "title": "Menstrual cycle affects renal-adrenal and hemodynamic responses during prolonged standing in the postural orthostatic tachycardia syndrome",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20479333/"
+    },
+    "stickford2015": {
+      "title": "Menstrual cycle phase does not affect sympathetic neural activity in women with postural orthostatic tachycardia syndrome",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25656420/"
+    }
+  },
+  "arc": {
+    "point": "If you have POTS, let your specialist set your salt and fluid, and get that plan in writing.",
+    "proof": {
+      "text": "In a small trial, 14 people with POTS ate a very low-salt diet for six days and a high-salt one for six. On high salt, their blood volume rose and their standing heart rate fell, though not to normal.",
+      "src": [
+        "garland2021"
+      ]
+    },
+    "why": {
+      "text": "When you stand, blood drops towards your legs. Many people with POTS run low on blood volume, so the heart races to keep up. Salt helps the body hold water, which fills the pipes. In other people, too much salt raises blood pressure.",
+      "src": [
+        "garland2021",
+        "whoSalt"
+      ]
+    },
+    "plan": [
+      "Message your specialist this week: how much fluid, how much salt, in what form?",
+      "Keep a water bottle where you sit, in your bag and by the bed.",
+      "Split one big rice plate into two smaller meals, with more sabzi and dal."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Most people with POTS are women, and periods may matter. When ten women with POTS stood for two hours, more came close to fainting early in their cycle than in the second half. Another study of ten, on a tilt table, found no difference. Note your dizzy days and show your specialist.",
+      "src": [
+        "dysautonomia",
+        "fu2010",
+        "stickford2015"
+      ]
     }
   }
 }

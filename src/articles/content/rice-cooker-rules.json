@@ -14,9 +14,25 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Whenever rice outlives dinner",
-  "personas": ["P-Y8", "P-Y4"],
+  "personas": [
+    "P-Y8",
+    "P-Y4"
+  ],
   "intents": [
     "leftover rice safe",
     "rice left out overnight",
@@ -34,7 +50,12 @@
     "rice in tiffin safe",
     "vomiting after eating rice"
   ],
-  "tags": ["food-safety", "rice", "leftovers", "kitchen-safety"],
+  "tags": [
+    "food-safety",
+    "rice",
+    "leftovers",
+    "kitchen-safety"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "r-fridge",
@@ -250,7 +271,12 @@
     "prompt": "Be my practical older sister who reads food-safety rules. I cook rice often, sometimes in a rice cooker on keep-warm and sometimes in big pots for guests, and I'm not sure what's safe to keep.\nGround rules: whole foods, no supplements, no calorie counting, Indian home kitchen friendly, follow food-safety agency advice (rice hot above 60 °C or cooled within about an hour, fridge, eat within 24 hours, reheat once), never suggest tasting to check, and tell me when something needs a doctor.\nHelp me plan how much rice to cook, how to cool and store leftovers, and two good next-day rice dishes.\nAsk me three questions first, then give me a simple rice routine for my week."
   },
   "careLine": "Vomiting that won't stop, blood in your stool, signs of dehydration or a high fever after eating leftovers: call your doctor today. Pregnant, over 65, feeding a baby or immunocompromised? Ask your doctor which leftovers are safe for you.",
-  "related": ["fridge-clock", "host-the-pot", "sunday-pot", "dal-smells-off"],
+  "related": [
+    "fridge-clock",
+    "host-the-pot",
+    "sunday-pot",
+    "dal-smells-off"
+  ],
   "refs": {
     "fssRice": {
       "title": "Rice | Food Standards Scotland",
@@ -260,5 +286,26 @@
       "title": "Safe cooling of cooked rice",
       "url": "https://www.healthywa.wa.gov.au/Articles/S_T/Safe-cooling-of-cooked-rice"
     }
+  },
+  "arc": {
+    "point": "Keep rice hot, or get it cold fast. If it sat out for hours, throw it away. Reheating won't save it.",
+    "proof": {
+      "text": "Food Standards Scotland says the spores of Bacillus cereus, a food-poisoning germ, can survive cooking. Its advice: chill rice within an hour if you can, eat it within 24 hours, and reheat it only once.",
+      "src": [
+        "fssRice"
+      ]
+    },
+    "why": {
+      "text": "The spores wake up in warm rice, grow, and can make a toxin that causes vomiting. Reheating doesn't destroy the spores or toxin that's already there. A deep pot stays warm in the middle for hours; a shallow box cools fast.",
+      "src": [
+        "healthywaRice",
+        "fssRice"
+      ]
+    },
+    "plan": [
+      "Tonight, spread leftover rice in shallow boxes and fridge it within an hour.",
+      "Write the time on the box, and eat it within 24 hours.",
+      "Take out only what you'll eat, and reheat it once, until steaming all through."
+    ]
   }
 }

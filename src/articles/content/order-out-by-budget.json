@@ -9,9 +9,25 @@
   ],
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any night you're ordering instead of cooking",
-  "personas": ["P-Y1", "P-C9"],
+  "personas": [
+    "P-Y1",
+    "P-C9"
+  ],
   "intents": [
     "what to order with 10 dollars",
     "cheapest healthy takeout",
@@ -32,7 +48,14 @@
     "order kya karu",
     "healthy order for under 5 dollars"
   ],
-  "tags": ["takeout", "eating-out", "budget", "protein", "delivery-apps", "defaults"],
+  "tags": [
+    "takeout",
+    "eating-out",
+    "budget",
+    "protein",
+    "delivery-apps",
+    "defaults"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-desi-menu",
@@ -328,6 +351,30 @@
     "vanepps2016": {
       "title": "Advance Ordering for Healthier Eating? Field Experiments on the Relationship Between the Meal Order-Consumption Time Delay and Meal Content",
       "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/AdvOrderFieldExp.pdf"
+    },
+    "read1998": {
+      "title": "Predicting Hunger: The Effects of Appetite and Delay on Choice",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9831521/"
     }
+  },
+  "arc": {
+    "point": "Pick your number before you open the app, and pick early. Then protein first, a plant second, the rest third.",
+    "proof": {
+      "text": "In one study, people chose a snack for next week, fruit or junk food. Those asked when hungry picked junk more often than those asked after lunch. When the day came, many switched towards junk.",
+      "src": [
+        "read1998"
+      ]
+    },
+    "why": {
+      "text": "Hunger makes right now feel louder than later, so whatever looks quickest wins. A saved order takes that choice away. Defaults help too: when one restaurant chain made healthy sides standard on its kids' menu, more healthy sides and fewer fries were ordered.",
+      "src": [
+        "anzman2015"
+      ]
+    },
+    "plan": [
+      "Today after lunch, save one order each for $5, $10 and $15, vegetable included.",
+      "Next takeaway night, choose by 4 pm, not at 9.",
+      "Went over your number? Eat breakfast as usual and go back to it next time."
+    ]
   }
 }

@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time chai with milk starts a family argument",
-  "personas": ["P-F2"],
+  "personas": [
+    "P-F2"
+  ],
   "intents": [
     "are indians lactose intolerant",
     "why can't i digest milk",
@@ -35,7 +50,14 @@
     "dahi vs milk lactose",
     "ragi calcium"
   ],
-  "tags": ["genes", "dairy", "lactose", "calcium", "evolution", "evidence"],
+  "tags": [
+    "genes",
+    "dairy",
+    "lactose",
+    "calcium",
+    "evolution",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -335,7 +357,12 @@
     "prompt": "Be my calm, practical older sister who reads the science. I think milk might not agree with me, and I want to sort it out without cutting out dairy for no reason.\nGround rules: whole foods only, no supplements, no calorie counting, no gene tests, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me plan a simple, gentle way to see how much milk I handle with meals, which curd, cheese or lactose-free swaps make sense, and how to cover calcium from foods like ragi, til and greens.\nIf my symptoms sound like more than lactose (pain at night, blood, weight loss, symptoms without dairy), tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you have pain that wakes you, blood in your stool, unexplained weight loss, or symptoms even without dairy, see your doctor; those point to something other than lactose. A doctor or registered dietitian can also help if you've cut out dairy and are worried about calcium.",
-  "related": ["keep-your-dahi", "bones-drug-or-dairy", "your-dna-is-not-a-meal-plan", "youre-not-the-average"],
+  "related": [
+    "keep-your-dahi",
+    "bones-drug-or-dairy",
+    "your-dna-is-not-a-meal-plan",
+    "youre-not-the-average"
+  ],
   "refs": {
     "gallego2012": {
       "title": "Herders of Indian and European cattle share their predominant allele for lactase persistence",
@@ -360,6 +387,42 @@
     "ifct2017": {
       "title": "Indian Food Composition Tables 2017 (ICMR-National Institute of Nutrition)",
       "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf"
+    },
+    "villar1988": {
+      "title": "Improved lactose digestion during pregnancy: a case of physiologic adaptation?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3357657/"
+    },
+    "paige2003": {
+      "title": "Lactose digestion in pregnant African-Americans",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14641951/"
+    }
+  },
+  "arc": {
+    "point": "Skip the gene test. Have a small glass of milk with a meal, and let your own gut tell you.",
+    "proof": {
+      "text": "In a study of 153 healthy Indian adults, a breath test showed trouble digesting milk sugar in 78.9% of southerners and 57.1% of northerners. Only 47.4% and 15.6% felt symptoms.",
+      "src": [
+        "babu2010"
+      ]
+    },
+    "why": {
+      "text": "Lactase is the enzyme that splits milk sugar. One changed DNA letter near its gene keeps it switched on after childhood. Across India that letter gets rarer from northwest to southeast, but neighbours can differ a lot.",
+      "src": [
+        "gallego2012"
+      ]
+    },
+    "plan": [
+      "This week, try half a glass of milk with dinner and notice the next few hours.",
+      "If it bothers you, switch to dahi or lactose-free milk for a week.",
+      "Not a milk person? Have ragi or leafy greens most days for calcium."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Pregnancy can change your answer, or not. Of 114 women tested early in pregnancy, 54% had trouble digesting milk sugar, and 44% of those digested it by term. A study of African American women found no real change. So if milk felt wrong before, it's fine to retest gently.",
+      "src": [
+        "villar1988",
+        "paige2003"
+      ]
     }
   }
 }

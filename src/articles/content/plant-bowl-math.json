@@ -9,9 +9,25 @@
   ],
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "When you're ordering the plant bowl and want it to last",
-  "personas": ["P-Y1", "P-X3"],
+  "personas": [
+    "P-Y1",
+    "P-X3"
+  ],
   "intents": [
     "vegetarian high protein bowl",
     "high protein vegetarian takeout",
@@ -30,7 +46,14 @@
     "shakahari protein kaise badhaye",
     "plant protein for lifting"
   ],
-  "tags": ["plant-based", "vegetarian", "takeout", "protein", "fibre", "eating-out"],
+  "tags": [
+    "plant-based",
+    "vegetarian",
+    "takeout",
+    "protein",
+    "fibre",
+    "eating-out"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -301,6 +324,31 @@
     "tj-yogurt": {
       "title": "Trader Joe's Nonfat Plain Greek Yogurt, 5.3 oz (product page)",
       "url": "https://www.traderjoes.com/home/products/pdp/yogurt-greek-plain-5-3-oz-fat-free-0-062905"
+    },
+    "li2014": {
+      "title": "Dietary pulses, satiety and food intake: a systematic review and meta-analysis of acute feeding trials",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24820437/"
     }
+  },
+  "arc": {
+    "point": "Build your plant bowl around lentils or beans, not just veg or tofu, then add one more protein on the side.",
+    "proof": {
+      "text": "On Chipotle's own nutrition sheet, the same bowl has 45 g of protein with chicken and 21 g with sofritas, its tofu. Fibre flips the other way: 11 g with chicken, 14 g with sofritas.",
+      "src": [
+        "chipotle-nutrition",
+        "cava-nutrition"
+      ]
+    },
+    "why": {
+      "text": "Lentils and beans bring protein and fibre together, and fibre holds water and adds bulk in your stomach. In nine small trials, pulses left people feeling fuller than other food with the same energy, though they didn't eat less at the next meal.",
+      "src": [
+        "li2014"
+      ]
+    },
+    "plan": [
+      "At your next takeaway, choose lentils or beans first, then the veg.",
+      "Keep the black beans in, and add a yogurt cup or a serving of edamame.",
+      "One night this week, make dal the main bowl: about a cup, with chana beside it."
+    ]
   }
 }

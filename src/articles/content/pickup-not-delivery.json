@@ -9,9 +9,25 @@
   ],
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Before you tap 'place order' on a delivery app",
-  "personas": ["P-Y1", "P-C9"],
+  "personas": [
+    "P-Y1",
+    "P-C9"
+  ],
   "intents": [
     "is uber one actually saving me money",
     "is dashpass worth it",
@@ -30,7 +46,13 @@
     "spending too much on food delivery",
     "delivery charges bahut zyada"
   ],
-  "tags": ["takeout", "delivery-apps", "budget", "eating-out", "pickup"],
+  "tags": [
+    "takeout",
+    "delivery-apps",
+    "budget",
+    "eating-out",
+    "pickup"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-desi-menu",
@@ -301,5 +323,28 @@
       "title": "Leftovers and Food Safety (USDA FSIS)",
       "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
     }
+  },
+  "arc": {
+    "point": "Same bowl, smaller bill: order ahead for pickup. When you do get delivery, search for the dish instead of scrolling.",
+    "proof": {
+      "text": "On DoorDash in Massachusetts, the service fee is 15% on most orders, before the delivery fee. In a study of 202 Sydney takeaways on Uber Eats, about 8 in 10 menu items were treat foods.",
+      "src": [
+        "doordash-fees",
+        "wang2021"
+      ]
+    },
+    "why": {
+      "text": "The app stacks charges: a service fee, a delivery fee, sometimes a small-order fee, and menu prices can be higher too. The screen also nudges you. In that study, treat foods were likelier to be tagged popular, shown with a photo or sold in a bundle.",
+      "src": [
+        "doordash-fees",
+        "doordash-menu",
+        "wang2021"
+      ]
+    },
+    "plan": [
+      "Pick one place on your way home and order ahead from it this week.",
+      "Before you open an app, decide the dish, then search for it by name.",
+      "Getting delivery? Order two meals and fridge the second within two hours."
+    ]
   }
 }

@@ -14,9 +14,25 @@
   },
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "While your immunity is low",
-  "personas": ["P-B29", "P-B32"],
+  "personas": [
+    "P-B29",
+    "P-B32"
+  ],
   "intents": [
     "neutropenic diet",
     "low white blood cells food",
@@ -35,7 +51,13 @@
     "street food after transplant",
     "can i eat chaat on chemo"
   ],
-  "tags": ["food-safety", "immunocompromised", "transplant", "cancer", "refer-out"],
+  "tags": [
+    "food-safety",
+    "immunocompromised",
+    "transplant",
+    "cancer",
+    "refer-out"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "r-fridge",
@@ -274,11 +296,26 @@
       "Wash hands for 20 seconds before cooking and before eating",
       "Save your care team's number with the rule: 100.5 °F (38 °C) or higher, call"
     ],
-    "shop": ["Pasteurised milk", "Pasteurised paneer", "Hard cheese", "Eggs", "Moong sprouts (to cook)", "Bananas", "Oranges", "Canned chickpeas", "Frozen spinach"],
+    "shop": [
+      "Pasteurised milk",
+      "Pasteurised paneer",
+      "Hard cheese",
+      "Eggs",
+      "Moong sprouts (to cook)",
+      "Bananas",
+      "Oranges",
+      "Canned chickpeas",
+      "Frozen spinach"
+    ],
     "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, use only FDA, CDC, NHS or NCI food-safety guidance, and remind me that my care team's list comes first. Tell me when something should go to my doctor or care team. My situation: my immune system is weakened (chemotherapy with low counts, a transplant, or medicines that lower immunity). Help me make our Indian home meals safer: chaat without raw sprouts, fully cooked eggs, pasteurised dairy, and reheating rules for dal and leftovers. Ask me three questions first, then give me a plan for this week."
   },
   "careLine": "Fever of 100.5 °F (38 °C) or higher, chills, or vomiting and diarrhoea: call your care team right away, day or night; if you feel very unwell, call 911. Your transplant or oncology team's food list comes before this one.",
-  "related": ["chemo-week-kitchen", "fridge-clock", "dal-smells-off", "after-treatment-plate"],
+  "related": [
+    "chemo-week-kitchen",
+    "fridge-clock",
+    "dal-smells-off",
+    "after-treatment-plate"
+  ],
   "refs": {
     "fda": {
       "title": "Food Safety for Older Adults and People with Cancer, Diabetes, HIV/AIDS, Organ Transplants, and Autoimmune Diseases (FDA booklet, July 2020)",
@@ -287,6 +324,41 @@
     "nciInfection": {
       "title": "Infection and Neutropenia during Cancer Treatment (National Cancer Institute)",
       "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection"
+    },
+    "bayer2014": {
+      "title": "An outbreak of Salmonella Newport associated with mung bean sprouts in Germany and the Netherlands, October to November 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24434173/"
+    },
+    "madjunkov2017": {
+      "title": "Listeriosis during pregnancy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28536811/"
+    }
+  },
+  "arc": {
+    "point": "Cook it through, keep it cold, wash your hands, and follow your care team's food list before anyone else's.",
+    "proof": {
+      "text": "In 2011, 106 people in Germany fell ill in one Salmonella outbreak. When researchers compared what sick people had eaten, only sprouts stood out, and the germ matched one found on mung bean sprouts.",
+      "src": [
+        "bayer2014"
+      ]
+    },
+    "why": {
+      "text": "Sprouts grow warm and wet, which is just how germs like it, and rinsing can't reach them all. Heat can. When your defence cells are low, even a few germs can get ahead before your body fights back.",
+      "src": [
+        "bayer2014"
+      ]
+    },
+    "plan": [
+      "Tonight, steam or boil the moong sprouts before they go in the chaat.",
+      "Use only pasteurised milk, dahi and paneer, and cook eggs until firm.",
+      "Ask your team this week which foods to avoid, and for how long."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "Pregnancy lowers your guard against one germ in particular. A review puts the risk of listeriosis at about 18 times the general risk, with soft cheeses and deli meats among the foods that carry it. It can feel like mild flu but harm the baby. Call about any fever.",
+      "src": [
+        "madjunkov2017"
+      ]
     }
   }
 }

@@ -1,6 +1,19 @@
 # STATE: where Relish is right now (2026-12-17)
 Older detail, word for word: `docs/state-archive-2026-12.md`.
 
+## UPDATE 2026-12-17 later: WHERE THE REPO LIVES NOW (read first)
+- **D: was under 2 GB, so the resource guard barred writing to it.** Newer commits are in the clones `C:\Temp\relish\work-v2`
+  (v2/clean) and `C:\Temp\relish\work-og` (feat/og-cutesy), NOT in the D: folders. When D: has room: in each D: repo,
+  `git pull --ff-only C:/Temp/relish/work-v2` (or work-og). Deploy from C: with `bash C:/Temp/relish/deploy-c-v2.sh` / `deploy-c-og.sh`.
+- **Deep cards: 26 of 78 live** (2 refused, no independent check: leucine, omega-3-epa). New checks: `node scripts/nutrients/test-cards.mjs`,
+  `node scripts/ui/regress/cards-live.mjs BASE W id...`.
+- **Get Certified expansion LIVE:** `/certified` = four tracks, `/certified/track/:id` = people, fun, taste, quiz, videos, exam, plan,
+  checklists (`src/certified/{LandingPage,TrackPage}.jsx`, `tracks.js`); two non-degree routes (dietary manager, technician), 12 in all.
+  Term cards open at the word and nest (`Words.jsx`, `terms.js`). Checks: `node scripts/certified/check-tracks.mjs --cache C:/Temp/relish/cert/txt`,
+  `node scripts/ui/regress/certified-tracks.mjs BASE W WORLD outprefix`.
+- **Open, in order:** (1) site-wide term pop-ups at the word and nestable + unmarked-term detector + teaching cards (prompts.md 10:15);
+  (2) read marks on articles (prompts.md 10:25); student profiling stays DECLINED (10:05).
+
 ## UPDATE 2026-12-17 (new account took over; v2 and og both live, nothing running, git push held)
 - **3D plate: DONE on both.** `Plate` in `src/plate/build/Workbench.jsx` lazy-loads `plate3d/scene.js` under the real food buttons;
   turn left/right and Flat/3D view (remembered in `relish.plate3d`); flat when WebGL fails, context lost, weak device, or `?plate3d=0` via the toggle;

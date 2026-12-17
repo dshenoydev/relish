@@ -642,3 +642,43 @@ I think you can go meta, double meta, triple meta here, find the hidden curricul
 7. Links to the nutrient deep cards being built in parallel (`C:\Temp\relish-nutrient-cards`).
 
 **Outcome (2026-12-17, live on v2 and og):** tap-to-open categories with every food, order, time of day and know-how; 34 quotes from 17 full texts checked. Fruit last is NOT supported by what we read. No study found on milk in the morning. Blender not used (procedural animation). Ten deep cards live.
+
+
+## 2026-12-17 ~09:55 UTC - Amit, on the Get Certified pages (verbatim, saved to C:\Temp\relish-certified-1217.txt)
+His full message is in that file. Summary of the asks, in his order:
+- More terms underlined/clickable: what each certificate is and requires.
+- Profiles of leading figures in nutrition and dietetics, including registered practitioners of each type, a
+  book author, a nutrition psychologist, a PhD researcher and an influencer; the most-cited papers and what
+  each did well; how long people say each certification takes.
+- Research the UI/UX and the psychology of getting learners to finish something and feel ready; bake it in.
+- Where possible, embed a linked site in the page instead of sending the reader away.
+- Include the certifications that do NOT need a master's or doctorate, named correctly.
+- A landing page for Get Certified: a three- or four-way split, each track with its own background, animated,
+  hover to preview, click to enter that track's checklist. Personas first, then the checklist.
+- Answer "will this be fun?": the kind of content, the instructors, example videos, mini crash courses, a
+  practice quiz, and what a real exam question looks like.
+- Anecdotes about the exams from social platforms, forums and news, cited and embedded at source.
+- Everything self-contained: any term a reader might pause on is clickable, including terms inside definitions.
+- Generated images are fine where used as illustration.
+
+### Master's reading (mine, NOT his words)
+1. **People: published professional facts only.** Use what a person has published about their own professional
+   work - their official bio page, their papers, their books, their own public posts - and link to it. Do NOT
+   assemble profiles by pulling personal data from social accounts, and do not reuse anyone's photo unless its
+   licence allows it; prefer a link to their own page over a hosted copy. Only public professionals in their
+   professional capacity; no private individuals. If a fact is not stated in a source that could carry it,
+   write "not stated".
+2. **Anecdotes**: quote briefly with attribution and embed via the platform's own embed where one exists, or
+   link. Never republish someone's post wholesale, and never name or identify an ordinary member of the public
+   beyond the handle their own public post already shows.
+3. **Embedding other sites**: many sites refuse to be framed and it can breach their terms. Use an official
+   embed where the site provides one; otherwise show our own summary card with the key facts and a link out,
+   and say why. Never present someone's site as if it were part of Relish.
+4. **Certification facts come from the certifying body's own pages** (requirements, eligibility, cost, exam
+   format), cited with the date read. This is the part a reader could act on and be harmed by if it is wrong:
+   no requirement is stated from memory. Where a credential has a protected title or a legal scope of
+   practice, say so plainly.
+5. **Exam questions**: write our own practice questions, or use a body's officially published samples with
+   attribution. Never reproduce real exam content.
+6. **The learning design** (personas first, then "is this fun?", then the checklist) is a good instinct and is
+   supported by evidence on motivation and completion; research it properly and cite what you apply.

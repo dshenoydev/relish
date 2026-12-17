@@ -38,6 +38,15 @@ for (const [name, text] of docs) {
   if (here) badDocs++;
 }
 console.log(`unmarked: ${miss.size} terms, ${total - marked} places, on ${badDocs} of ${docs.length} pages and files (${present.size} vocabulary terms appear; ${marked} places already open a card)`);
+// unreachable: a card whose words appear on no page or other card. dead end: a card with nothing to go on to.
+const allForms = entries.flatMap((e) => [e.term, ...(e.aliases || [])].map((f) => [f.toLowerCase(), e.id]));
+const owner = new Map(allForms), any = new RegExp(`(?<![\\p{L}\\p{N}_-])(${[...owner.keys()].sort((a, b) => b.length - a.length).map(esc).join("|")})(?![\\p{L}\\p{N}_-])`, "giu");
+const seen = new Set();
+for (const [name, text] of docs) for (const m of text.matchAll(any)) { const id = owner.get(m[1].toLowerCase()); if (name !== "card:" + id) seen.add(id); }
+const lost = entries.filter((e) => !seen.has(e.id));
+const dead = entries.filter((e) => !e.figure && !e.image && !(e.links || []).length && ![...[e.short, e.how || "", e.connotation || ""].join(" ").matchAll(any)].some((m) => owner.get(m[1].toLowerCase()) !== e.id));
+console.log(`cards: ${entries.length}; unreachable ${lost.length}; with no drawing, picture, link or further term ${dead.length}`);
+if (arg("--list")) console.log("unreachable: " + lost.map((e) => e.id).join(" ") + "\ndead ends: " + dead.map((e) => e.id).join(" "));
 if (arg("--list")) console.log([...miss].sort((a, b) => b[1].n - a[1].n).map(([t, x]) => `${t} [${[...x.forms].join(", ")}] ${x.n}`).join("\n"));
 if (arg("--candidates")) {
   const SCI = /(?:ase|ose|itis|emia|aemia|lysis|genesis|cyte|oxid|phyll|lipid|amine|idine|osis|trophic|philic|phobic|peptid|saccharid)s?$/i, c = new Map();

@@ -11,6 +11,7 @@ import { W, w } from "../ui/world.jsx";
 import Icon from "../ui/Icon.jsx";
 import FinderBox, { FinderResults, useFinderModule, useDebounced } from "./FinderBox.jsx";
 import { ArticleCard } from "./ArticleCard.jsx";
+import ReadCount from "../read/ReadCount.jsx";
 import LITE from "./catalog-lite.json";
 import "./library.css";
 
@@ -97,6 +98,7 @@ export default function LibraryPage() {
               ))}
             </div>
             <div id="lib-panel" role="tabpanel" aria-labelledby={`lib-t-${tab}`}>
+              <ReadCount items={items} label={w(GROUPS.find((g) => g.id === tab).label)} />
               <MoreList key={tab} items={items} initial={3} render={card} className="lib-grid"
                 label={<W real="Show more" cozy="Show me more" />} />
             </div>

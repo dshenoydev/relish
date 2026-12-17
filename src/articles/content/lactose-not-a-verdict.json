@@ -9,9 +9,28 @@
   ],
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Whenever someone says you can't have dairy because of where your family is from",
-  "personas": ["P-I12", "P-I7", "P-I21", "P-I9", "P-I28"],
+  "personas": [
+    "P-I12",
+    "P-I7",
+    "P-I21",
+    "P-I9",
+    "P-I28"
+  ],
   "intents": [
     "lactose intolerant black",
     "are all asians lactose intolerant",
@@ -32,7 +51,14 @@
     "black people and milk",
     "lactose intolerance or milk allergy"
   ],
-  "tags": ["genes", "dairy", "lactose", "calcium", "heritage", "evidence"],
+  "tags": [
+    "genes",
+    "dairy",
+    "lactose",
+    "calcium",
+    "heritage",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -279,11 +305,36 @@
     "type": "swipe",
     "title": "Lactose: true or false?",
     "items": [
-      { "claim": "If you malabsorb lactose, you're lactose intolerant.", "verdict": false, "why": "NIDDK: not all people with lactose malabsorption have lactose intolerance; intolerance means symptoms.", "src": "niddk-def" },
-      { "claim": "Many people with lactose trouble can have about a cup of milk with food.", "verdict": true, "why": "NIDDK: many can have 12 grams of lactose, about one cup of milk, with few or no symptoms.", "src": "niddk-eat" },
-      { "claim": "Your ancestry tells you whether you can drink milk.", "verdict": false, "why": "Group frequencies describe communities. In one study many malabsorbers had no symptoms at all.", "src": "babu2010" },
-      { "claim": "Lactose intolerance and milk allergy are the same.", "verdict": false, "why": "An allergy is an immune reaction; lactose intolerance is a digestive problem.", "src": "niddk-def" },
-      { "claim": "Yogurt and hard cheese are often easier than milk.", "verdict": true, "why": "NIDDK says yogurt and hard cheeses like cheddar or Swiss have less lactose.", "src": "niddk-eat" }
+      {
+        "claim": "If you malabsorb lactose, you're lactose intolerant.",
+        "verdict": false,
+        "why": "NIDDK: not all people with lactose malabsorption have lactose intolerance; intolerance means symptoms.",
+        "src": "niddk-def"
+      },
+      {
+        "claim": "Many people with lactose trouble can have about a cup of milk with food.",
+        "verdict": true,
+        "why": "NIDDK: many can have 12 grams of lactose, about one cup of milk, with few or no symptoms.",
+        "src": "niddk-eat"
+      },
+      {
+        "claim": "Your ancestry tells you whether you can drink milk.",
+        "verdict": false,
+        "why": "Group frequencies describe communities. In one study many malabsorbers had no symptoms at all.",
+        "src": "babu2010"
+      },
+      {
+        "claim": "Lactose intolerance and milk allergy are the same.",
+        "verdict": false,
+        "why": "An allergy is an immune reaction; lactose intolerance is a digestive problem.",
+        "src": "niddk-def"
+      },
+      {
+        "claim": "Yogurt and hard cheese are often easier than milk.",
+        "verdict": true,
+        "why": "NIDDK says yogurt and hard cheeses like cheddar or Swiss have less lactose.",
+        "src": "niddk-eat"
+      }
     ]
   },
   "takeaway": {
@@ -312,7 +363,12 @@
     "prompt": "Be my calm, practical older sister who reads the science. I was told I'm lactose intolerant because of my background, and I've been avoiding dairy.\nGround rules: whole foods only, no supplements, no calorie counting, no gene tests, no diet rules based on race or ethnicity, keep my family's dishes, and tell me when something needs a doctor.\nHelp me plan a gentle way to see how much milk I handle with meals, which yogurt, hard cheese or lactose-free swaps fit my cooking, and how to cover calcium from greens, beans and tofu.\nIf my symptoms sound like more than lactose (pain at night, blood, weight loss, symptoms without dairy), tell me to see a doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Pain that wakes you, blood in your stool, unexplained weight loss, or symptoms even without dairy: see your doctor, because those point beyond lactose. A doctor can arrange a breath test, and a registered dietitian can help if you've cut dairy and worry about calcium.",
-  "related": ["milk-and-the-gradient", "keep-your-dahi", "your-dna-is-not-a-meal-plan", "pressure-not-a-race-gene"],
+  "related": [
+    "milk-and-the-gradient",
+    "keep-your-dahi",
+    "your-dna-is-not-a-meal-plan",
+    "pressure-not-a-race-gene"
+  ],
   "refs": {
     "niddk-def": {
       "title": "Definition & Facts for Lactose Intolerance (NIDDK)",
@@ -333,6 +389,40 @@
     "babu2010": {
       "title": "Frequency of lactose malabsorption among healthy southern and northern Indian populations by genetic analysis and lactose hydrogen breath and tolerance tests",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19889824/"
+    },
+    "shaukat2010": {
+      "title": "Systematic review: effective management strategies for lactose intolerance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20404262/"
+    },
+    "paige2003": {
+      "title": "Lactose digestion in pregnant African-Americans",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14641951/"
+    }
+  },
+  "arc": {
+    "point": "Let your own gut decide, not your ancestry. Try a small cup of milk with a meal before you give up dairy.",
+    "proof": {
+      "text": "In 76 healthy volunteers from southern India, a breath test showed 78.9% didn't fully digest milk sugar. Only 47.4% felt any symptoms. A review of trials found most such adults handle about a cup of milk.",
+      "src": [
+        "babu2010",
+        "shaukat2010"
+      ]
+    },
+    "why": {
+      "text": "Lactase, the enzyme that splits milk sugar, fades after babyhood in most people. Unsplit sugar moves on to the large gut, where bacteria ferment it into gas. A small amount, arriving slowly with food, makes less gas.",
+      "src": []
+    },
+    "plan": [
+      "This week, have half a cup of milk with a meal and write down how you feel.",
+      "No trouble? Try a full cup with food next week.",
+      "Still rough? Switch to yogurt, hard cheese or lactose-free milk, and ask about a breath test."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "In a study of pregnant and non-pregnant African American women, about one in five had symptoms after a cup of milk, whether or not they digested the sugar. So a label told them little about how they'd feel. Pregnancy didn't change how well they handled it.",
+      "src": [
+        "paige2003"
+      ]
     }
   }
 }

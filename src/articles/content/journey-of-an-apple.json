@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any day you want the nitty-gritty",
-  "personas": ["P-F2", "P-G16"],
+  "personas": [
+    "P-F2",
+    "P-G16"
+  ],
   "intents": [
     "what happens when you eat an apple",
     "apple digestion step by step",
@@ -35,7 +51,14 @@
     "seb khane se body mein kya hota hai",
     "how do we know how digestion works"
   ],
-  "tags": ["science", "journey", "digestion", "fructose", "fibre", "microbiome"],
+  "tags": [
+    "science",
+    "journey",
+    "digestion",
+    "fructose",
+    "fibre",
+    "microbiome"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-pairing",
@@ -244,21 +267,33 @@
     "items": [
       {
         "q": "Which enzyme lets the mouse gut wall clear fructose?",
-        "options": ["Ketohexokinase (KHK)", "Salivary amylase", "Pepsin"],
+        "options": [
+          "Ketohexokinase (KHK)",
+          "Salivary amylase",
+          "Pepsin"
+        ],
         "answer": 0,
         "why": "Clearance required ketohexokinase; at 1 g/kg or more, fructose spilled over to the liver and colon.",
         "src": "jang2018"
       },
       {
         "q": "How much of the apple-juice polyphenols reached the ileostomy bags?",
-        "options": ["Nearly all of it", "0 to 33%", "None"],
+        "options": [
+          "Nearly all of it",
+          "0 to 33%",
+          "None"
+        ],
         "answer": 1,
         "why": "Most were absorbed or changed in the small intestine; 0–33% got through.",
         "src": "kahle2005"
       },
       {
         "q": "A toddler gets loose stools after lots of apple juice. Best move?",
-        "options": ["A home breath test", "Ask the paediatrician", "More juice to adjust"],
+        "options": [
+          "A home breath test",
+          "Ask the paediatrician",
+          "More juice to adjust"
+        ],
         "answer": 1,
         "why": "The breath test has no proven use under age one; a paediatrician can guide you.",
         "src": "jones2013"
@@ -278,7 +313,12 @@
     "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nI want to understand how one piece of whole fruit is digested, from mouth to colon, at the level of enzymes, transporters and gut microbes.\nFor each step, name the molecule or gene once, give me one everyday analogy, and tell me whether the evidence comes from people, mice or a lab dish.\nFlag anything that is a hypothesis, and say what experiment would test it.\nAsk me three questions first about what I already know, then teach it to me in five short steps."
   },
   "careLine": "Ongoing belly pain, diarrhoea, blood in your stool or weight loss you didn't intend needs a doctor, not a food experiment. A toddler with loose stools after juice, or any sign of dehydration, means a call to your paediatrician.",
-  "related": ["journey-of-ultra-processed-food", "journey-of-a-cola", "journey-of-dal-chawal", "drinks-first"],
+  "related": [
+    "journey-of-ultra-processed-food",
+    "journey-of-a-cola",
+    "journey-of-dal-chawal",
+    "drinks-first"
+  ],
   "refs": {
     "usdaApple": {
       "title": "USDA FoodData Central, SR Legacy 171688: Apples, raw, with skin",
@@ -319,6 +359,37 @@
     "wang2015": {
       "title": "Regional gastrointestinal transit and pH studied in 215 healthy volunteers using the wireless motility capsule (Wang et al., Aliment Pharmacol Ther 2015)",
       "url": "https://doi.org/10.1111/apt.13329"
+    },
+    "floodobbagy2009": {
+      "title": "The effect of fruit in different forms on energy intake and satiety at a meal",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19110020/"
+    }
+  },
+  "arc": {
+    "point": "Eat the apple whole, skin and all. Juice comes from the same fruit, but your body meets it differently.",
+    "proof": {
+      "text": "In a trial, 58 adults had apple, apple sauce, apple juice or nothing before lunch. The whole apple left them fullest, and they ate 15% less in all than with nothing. Putting fibre back into the juice didn't help.",
+      "src": [
+        "floodobbagy2009"
+      ]
+    },
+    "why": {
+      "text": "A whole apple has to be chewed, and its sugar is still packed inside plant cells. Your small gut takes in the sugars. Fibre travels on to the colon, where microbes ferment it into small acids that feed the gut lining.",
+      "src": [
+        "cummings1987"
+      ]
+    },
+    "plan": [
+      "Pack one whole apple for work or class on three days this week.",
+      "Eat it before lunch, or with a handful of nuts mid-afternoon.",
+      "When you want juice, pour a small glass and have it with a meal."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Food tends to move more slowly through women. In 215 healthy people who swallowed a tiny sensor, the full trip took about four hours longer in women than in men. So don't compare your bathroom timing with his. A lasting change from your own normal is the thing to tell a doctor.",
+      "src": [
+        "wang2015"
+      ]
     }
   }
 }

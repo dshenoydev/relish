@@ -9,9 +9,31 @@
   ],
   "kind": "festival",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Weeks before any full fast, if you take medicines",
-  "personas": ["P-I59", "P-I64", "P-I65", "P-I8", "P-I56", "P-I57", "P-G7", "P-H6"],
+  "personas": [
+    "P-I59",
+    "P-I64",
+    "P-I65",
+    "P-I8",
+    "P-I56",
+    "P-I57",
+    "P-G7",
+    "P-H6"
+  ],
   "intents": [
     "yom kippur fast",
     "yom kippur diabetes",
@@ -32,7 +54,13 @@
     "lent with diabetes",
     "fasting on blood pressure pills"
   ],
-  "tags": ["faith", "fasting", "diabetes", "medicines", "safety"],
+  "tags": [
+    "faith",
+    "fasting",
+    "diabetes",
+    "medicines",
+    "safety"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-timing",
@@ -252,21 +280,33 @@
     "items": [
       {
         "q": "You're on insulin and want to keep Yom Kippur. First step?",
-        "options": ["Skip your evening dose and see", "See your clinician weeks ahead for a written plan", "Just drink more water the night before"],
+        "options": [
+          "Skip your evening dose and see",
+          "See your clinician weeks ahead for a written plan",
+          "Just drink more water the night before"
+        ],
         "answer": 1,
         "why": "A medical review advises everyone with diabetes who plans to fast to see a physician first; some on insulin should not fast.",
         "src": "katz2009"
       },
       {
         "q": "Which medicines carry the biggest low-sugar risk on a fast?",
-        "options": ["Insulin and sulfonylureas", "All medicines equally", "None of them"],
+        "options": [
+          "Insulin and sulfonylureas",
+          "All medicines equally",
+          "None of them"
+        ],
         "answer": 0,
         "why": "NIDDK names hypoglycemia as the number one risk, linked to insulin, sulfonylureas and short-acting meglitinides.",
         "src": "niddk-fasting"
       },
       {
         "q": "Mid-fast you feel shaky and confused. What now?",
-        "options": ["Push through until sundown", "Treat the low with fast sugar and recheck in 15 minutes", "Lie down and wait"],
+        "options": [
+          "Push through until sundown",
+          "Treat the low with fast sugar and recheck in 15 minutes",
+          "Lie down and wait"
+        ],
         "answer": 1,
         "why": "NIDDK: take 15 to 20 grams of glucose or carbohydrate, wait 15 minutes and recheck. Your tradition already makes room for this.",
         "src": "niddk-hypo"
@@ -286,12 +326,24 @@
       "Book a follow-up after the fast to review how it went"
     ],
     "calendar": [
-      { "title": "Book the pre-fast visit", "time": "09:00", "minutes": 15, "repeat": "once", "count": 1, "note": "Call your clinician several weeks before the fast for a written plan." }
+      {
+        "title": "Book the pre-fast visit",
+        "time": "09:00",
+        "minutes": 15,
+        "repeat": "once",
+        "count": 1,
+        "note": "Call your clinician several weeks before the fast for a written plan."
+      }
     ],
     "prompt": "Be my calm, practical older sister who reads the science. I'm planning to keep a religious fast and I take medicine for diabetes or another condition.\nGround rules: I will never stop or change a medicine on my own; whole foods only, no supplements, no calorie counting; respect my faith's rules and don't tell me how to keep my fast; tell me when something needs a doctor.\nHelp me prepare questions for my clinician (which doses might change, how often to test, when I must break the fast), plan a gentle pre-fast and break-fast meal, and explain the warning signs of low and high sugar in plain words.\nAsk me three questions first, then give me a checklist for the week before the fast."
   },
   "careLine": "On insulin, sulfonylureas or any diabetes medicine, pregnant, or with heart or kidney disease: plan any fast with your clinician weeks ahead, and never stop or change a medicine on your own. During a fast, if you feel shaky, dizzy or confused, break it and treat the low; if someone can't treat themselves, call 911.",
-  "related": ["ramadan-nights", "fasting-season", "lent-and-the-long-fast", "fasting-through-the-workday"],
+  "related": [
+    "ramadan-nights",
+    "fasting-season",
+    "lent-and-the-long-fast",
+    "fasting-through-the-workday"
+  ],
   "refs": {
     "katz2009": {
       "title": "Diabetic patients in the Yom Kippur fast: who can fast and how to treat the fasting patients (Harefuah 2009)",
@@ -316,6 +368,39 @@
     "usccb": {
       "title": "Lenten Fasting & Abstinence (USCCB, 2021)",
       "url": "https://www.usccb.org/resources/Fasting-Lent-Info.pdf"
+    },
+    "salti2004": {
+      "title": "A population-based study of diabetes and its characteristics during the fasting month of Ramadan in 13 countries: results of the epidemiology of diabetes and Ramadan 1422/2001 (EPIDIAR) study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15451892/"
+    },
+    "kumar2022": {
+      "title": "Ramadan Fasting and Maternal and Fetal Outcomes in Pregnant Women with Diabetes Mellitus: Literature Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35813638/"
+    }
+  },
+  "arc": {
+    "point": "Never stop or change a medicine on your own for a fast. See your clinician weeks ahead and leave with a written plan.",
+    "proof": {
+      "text": "In a survey of 12,243 people with diabetes in 13 countries, serious low-sugar episodes were more common during Ramadan than in other months. They were also more common in people who changed their medicine dose.",
+      "src": [
+        "salti2004"
+      ]
+    },
+    "why": {
+      "text": "Insulin moves sugar out of your blood. Pills called sulfonylureas make your body release more insulin. Both keep working when no food is coming, so sugar can fall too low. Cut the dose too far and it can climb too high instead.",
+      "src": []
+    },
+    "plan": [
+      "This week, book a visit for several weeks before the fast.",
+      "Ask for it in writing: which doses change, when to test, when to stop.",
+      "On the day, carry juice, and tell family what a low looks like."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Pregnant with diabetes? A 2022 review found only five small studies of Ramadan fasting. Lows while fasting were more frequent, and because so little is known, current medical advice is not to fast. Many traditions excuse you. Talk to your OB and your faith leader before you decide.",
+      "src": [
+        "kumar2022"
+      ]
     }
   }
 }

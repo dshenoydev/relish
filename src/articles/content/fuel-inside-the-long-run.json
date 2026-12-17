@@ -14,9 +14,17 @@
   },
   "kind": "train",
   "season": "any",
-  "months": [3, 4, 9, 10],
+  "months": [
+    3,
+    4,
+    9,
+    10
+  ],
   "when": "Long-run weekends before a spring or fall race",
-  "personas": ["P-X2", "P-X5"],
+  "personas": [
+    "P-X2",
+    "P-X5"
+  ],
   "intents": [
     "what to eat during a long run",
     "what to eat during run",
@@ -35,7 +43,13 @@
     "fielding all day snack",
     "carbs per hour ultra"
   ],
-  "tags": ["running", "endurance", "carbohydrate", "long-run", "training"],
+  "tags": [
+    "running",
+    "endurance",
+    "carbohydrate",
+    "long-run",
+    "training"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-marathon",
@@ -241,21 +255,33 @@
     "items": [
       {
         "q": "A 2.5-hour long run. Roughly how much carbohydrate per hour?",
-        "options": ["None", "Up to about 60 g", "About 150 g"],
+        "options": [
+          "None",
+          "Up to about 60 g",
+          "About 150 g"
+        ],
         "answer": 1,
         "why": "For 2-3 hours, up to about 60 g an hour is what one sugar source can supply.",
         "src": "jeukendrup2014"
       },
       {
         "q": "About how much carbohydrate is in 40 g of deglet noor dates?",
-        "options": ["About 5 g", "About 30 g", "About 60 g"],
+        "options": [
+          "About 5 g",
+          "About 30 g",
+          "About 60 g"
+        ],
         "answer": 1,
         "why": "Dates are about 75 g carbohydrate per 100 g, so 40 g gives about 30 g.",
         "src": "fdcDates"
       },
       {
         "q": "Does the hourly carb advice depend on your body weight?",
-        "options": ["Yes, always", "No, but it comes down at slow, easy pace", "Only for men"],
+        "options": [
+          "Yes, always",
+          "No, but it comes down at slow, easy pace",
+          "Only for men"
+        ],
         "answer": 1,
         "why": "The guidance is independent of body weight and may be adjusted downward at low intensity.",
         "src": "jeukendrup2014"
@@ -273,7 +299,18 @@
       "Carry water and refill it",
       "After: curd rice, chana chaat or poha with milk"
     ],
-    "shop": ["Dates", "Bananas", "Jaggery", "Rice", "Dahi", "Kala chana", "Poha", "Peanuts", "Milk", "Lemons"],
+    "shop": [
+      "Dates",
+      "Bananas",
+      "Jaggery",
+      "Rice",
+      "Dahi",
+      "Kala chana",
+      "Poha",
+      "Peanuts",
+      "Milk",
+      "Lemons"
+    ],
     "calendar": [
       {
         "title": "Long run: pack the fuel",
@@ -287,7 +324,11 @@
     "prompt": "Be my practical older sister who reads sports-nutrition research. I'm training for a half or full marathon (or a long day of sport) and want to fuel with real food instead of gels.\nGround rules: whole foods only, no supplements, gels or powders, no calorie counting, no weight-loss talk, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me plan carbohydrate per hour for my long runs using dates, bananas, jaggery and similar foods, a way to test them in training, and a recovery meal for after.\nIf I mention dizziness, confusion, vomiting, missed periods or stress fractures, tell me to get medical help.\nAsk me three questions first, then give me a plan for my next three long runs."
   },
   "careLine": "Dizziness, confusion, vomiting or collapse during a run is an emergency: stop, cool down and call 911. Repeated gut trouble on long runs, missed periods or bone pain: see a sports-medicine doctor and ask about a sports dietitian (CSSD).",
-  "related": ["fuel-for-the-work", "marathon-monday", "cricket-day-fuel"],
+  "related": [
+    "fuel-for-the-work",
+    "marathon-monday",
+    "cricket-day-fuel"
+  ],
   "refs": {
     "jeukendrup2014": {
       "title": "A step towards personalized sports nutrition: carbohydrate intake during exercise",
@@ -312,6 +353,37 @@
     "cdcHeat": {
       "title": "About Heat and Your Health (CDC)",
       "url": "https://www.cdc.gov/heat-health/about/index.html"
+    },
+    "wallis2007": {
+      "title": "Dose-response effects of ingested carbohydrate on exercise metabolism in women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17218895/"
+    }
+  },
+  "arc": {
+    "point": "Running for two hours or more? Eat up to 60 grams of carbohydrate an hour, in small bites, and practise it in training.",
+    "proof": {
+      "text": "Eight trained women cycled for two hours on different amounts of sugary drink. Their bodies burned the most of it at 60 grams an hour. Drinking 90 grams an hour gave them no more.",
+      "src": [
+        "wallis2007"
+      ]
+    },
+    "why": {
+      "text": "Muscles hold a limited store of sugar, and food tops it up as you go. But your body can only use one kind of sugar at up to about 60 grams an hour. Past that, the extra can pile up in your gut.",
+      "src": [
+        "jeukendrup2014"
+      ]
+    },
+    "plan": [
+      "On your next long run, pack about ten small dates or two bananas an hour.",
+      "After the first hour, take a small bite every 10 to 15 minutes.",
+      "Afterwards, note how your stomach felt, then have curd rice or chana chaat."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "For once, the key test was in women, though only eight of them, all well trained, and on a drink rather than dates. So treat 60 grams as a ceiling to work up to, not a target for day one. If your periods stop while you're training, see a doctor; that's not fitness.",
+      "src": [
+        "wallis2007"
+      ]
     }
   }
 }

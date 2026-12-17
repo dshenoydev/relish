@@ -9,9 +9,26 @@
   ],
   "kind": "home",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Jollof Sunday, soup-and-swallow weeknights",
-  "personas": ["P-I7", "P-I9", "P-I74"],
+  "personas": [
+    "P-I7",
+    "P-I9",
+    "P-I74"
+  ],
   "intents": [
     "healthy nigerian food",
     "is jollof rice healthy",
@@ -31,7 +48,14 @@
     "efo riro healthy",
     "moi moi protein"
   ],
-  "tags": ["heritage", "west-african", "guidelines", "salt", "family", "kids"],
+  "tags": [
+    "heritage",
+    "west-african",
+    "guidelines",
+    "salt",
+    "family",
+    "kids"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-new-country",
@@ -232,21 +256,33 @@
     "items": [
       {
         "q": "Which does Nigeria's own guide name as something to limit?",
-        "options": ["Fruit in season", "Bouillon cubes", "Vegetables"],
+        "options": [
+          "Fruit in season",
+          "Bouillon cubes",
+          "Vegetables"
+        ],
         "answer": 1,
         "why": "It says limit salt, bouillon cubes and sugar, and eat fruit in season freely.",
         "src": "fao-nigeria"
       },
       {
         "q": "What shape is Ghana's food guide?",
-        "options": ["A pyramid", "A mashing bowl", "A spinning top"],
+        "options": [
+          "A pyramid",
+          "A mashing bowl",
+          "A spinning top"
+        ],
         "answer": 1,
         "why": "Ghana's 2022 guide is a mashing bowl showing the proportions of food groups.",
         "src": "fao-ghana"
       },
       {
         "q": "Where do fufu, eba and banku sit on Nigeria's pyramid?",
-        "options": ["At the base, with grains and tubers", "At the top, with sweets", "Off the pyramid"],
+        "options": [
+          "At the base, with grains and tubers",
+          "At the top, with sweets",
+          "Off the pyramid"
+        ],
         "answer": 0,
         "why": "Grains and tubers are the base, eaten with vegetables and fruit at every meal.",
         "src": "fao-nigeria"
@@ -283,7 +319,12 @@
     "prompt": "You are my cooking coach, and you respect West African food as heritage food.\nGround rules: whole foods only, no supplements, no calorie counting, keep my family's dishes (jollof, egusi, efo riro, moi moi, swallow), and tell me when something needs a doctor.\nUse Nigeria's and Ghana's own food guides: vegetables and fruit every meal, legumes every day, limit salt, bouillon cubes and sugar, drink water.\nHelp me cut bouillon cubes without losing flavour, and make the soup bigger than the swallow.\nGive me two bridge meals my kids will eat that still taste like home.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "High blood pressure, diabetes or kidney disease in the family? Ask your doctor about checks and how your dishes fit your care plan, and never stop or change a medicine on your own. Fasting for Ramadan on diabetes medicines? Talk to your doctor before the month starts.",
-  "related": ["plate-in-any-kitchen", "pressure-not-a-race-gene", "new-country-plate", "ramadan-nights"],
+  "related": [
+    "plate-in-any-kitchen",
+    "pressure-not-a-race-gene",
+    "new-country-plate",
+    "ramadan-nights"
+  ],
   "refs": {
     "fao-nigeria": {
       "title": "Food-based dietary guidelines: Nigeria (FAO)",
@@ -300,6 +341,46 @@
     "leblanc2024": {
       "title": "Perspective: Beyond the Mediterranean Diet—Exploring Latin American, Asian, and African Heritage Diets as Cultural Models of Healthy Eating",
       "url": "https://doi.org/10.1016/j.advnut.2024.100221"
+    },
+    "adeyemo2002": {
+      "title": "The feasibility of implementing a dietary sodium reduction intervention among free-living normotensive individuals in south west Nigeria",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12019929/"
+    },
+    "abizari2017": {
+      "title": "More than two-thirds of dietary iodine in children in northern Ghana is obtained from bouillon cubes containing iodized salt",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27903312/"
+    },
+    "odili2020": {
+      "title": "Urinary sodium excretion and its association with blood pressure in Nigeria: A nationwide population survey",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33035391/"
+    }
+  },
+  "arc": {
+    "point": "Keep the jollof, the soups and the swallow. Cut the salt first: one bouillon cube where you used two.",
+    "proof": {
+      "text": "When 82 adults in southwest Nigeria were coached to cut salt for two weeks, the top blood pressure number fell about 5 points in men and 7 in women. It was a small before-and-after pilot.",
+      "src": [
+        "adeyemo2002"
+      ]
+    },
+    "why": {
+      "text": "A bouillon cube is mostly salt. Salt makes your body hold on to water, and that extra fluid pushes harder on your artery walls. Onion, pepper, ginger and scent leaf bring flavour without doing that.",
+      "src": [
+        "abizari2017"
+      ]
+    },
+    "plan": [
+      "Next pot, use one cube where you used two, and don't add extra salt.",
+      "Fill the soup bowl bigger than the swallow, thick with greens.",
+      "Put beans on the table three times this week: moi moi, red-red or ewa agoyin."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "The 33 women in that pilot dropped at least as much as the 49 men. In a national survey, Nigerian women had less salt in their urine than men, but about half of all adults were over the advised limit. If you season the pot, you can help everyone who eats from it.",
+      "src": [
+        "adeyemo2002",
+        "odili2020"
+      ]
     }
   }
 }

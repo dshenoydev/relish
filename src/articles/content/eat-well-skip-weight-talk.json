@@ -14,9 +14,25 @@
   },
   "kind": "goal",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time of year",
-  "personas": ["P-B35", "P-B36"],
+  "personas": [
+    "P-B35",
+    "P-B36"
+  ],
   "intents": [
     "i'm fat and want to eat healthy without dieting",
     "eat healthy without losing weight",
@@ -35,7 +51,13 @@
     "mota hoon par healthy hona hai",
     "avoiding the doctor because of my weight"
   ],
-  "tags": ["weight-neutral", "larger-bodies", "stigma", "no-numbers", "eating-disorders"],
+  "tags": [
+    "weight-neutral",
+    "larger-bodies",
+    "stigma",
+    "no-numbers",
+    "eating-disorders"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-coach",
@@ -234,7 +256,17 @@
       "Add fruit after lunch and keep one salty extra on the table",
       "Pick movement you enjoy (walking, dancing, swimming) twice this week"
     ],
-    "shop": ["Masoor dal", "Kabuli chana", "Spinach", "Frozen mixed vegetables", "Curd", "Bananas", "Oranges", "Unsalted peanuts", "Rolled oats"],
+    "shop": [
+      "Masoor dal",
+      "Kabuli chana",
+      "Spinach",
+      "Frozen mixed vegetables",
+      "Curd",
+      "Bananas",
+      "Oranges",
+      "Unsalted peanuts",
+      "Rolled oats"
+    ],
     "calendar": [
       {
         "title": "Move for fun",
@@ -248,7 +280,12 @@
     "prompt": "You are my food coach. Ground rules: whole foods only, no supplements, no calorie counting, no weight goals and no weight talk at all, Indian home kitchen friendly, and tell me when something should go to my doctor. My situation: I live in a larger body and want to eat for blood pressure, blood sugar, joints and energy without dieting. Help me plan Indian home meals and movement I'd enjoy, and help me prepare questions for my doctor that keep the focus on my symptoms. If anything I say sounds like disordered eating, tell me gently and point me to help. Ask me three questions first, then give me a plan for this week."
   },
   "careLine": "See your doctor about the symptom you came for, and ask for the checks a smaller patient would get. If eating has become rules, fear or making up for meals, read recovery-first or call ANAD's free helpline, 1-888-375-7767 (weekdays). Chest pain or trouble breathing: call 911.",
-  "related": ["after-the-diet", "recovery-first", "heart-in-a-desi-kitchen", "doctor-said-eat-better"],
+  "related": [
+    "after-the-diet",
+    "recovery-first",
+    "heart-in-a-desi-kitchen",
+    "doctor-said-eat-better"
+  ],
   "refs": {
     "rubino2020": {
       "title": "Joint international consensus statement for ending stigma of obesity (Rubino et al., Nat Med 2020)",
@@ -265,6 +302,40 @@
     "barry2014": {
       "title": "Fitness vs. fatness on all-cause mortality: a meta-analysis (Barry et al., Prog Cardiovasc Dis 2014)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24438729/"
+    },
+    "mensinger2016": {
+      "title": "A weight-neutral versus weight-loss approach for health promotion in women with high BMI: A randomized-controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27289009/"
+    },
+    "mensinger2018": {
+      "title": "Mechanisms underlying weight status and healthcare avoidance in women: A study of weight stigma, body-related shame and guilt, and healthcare stress",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29574257/"
+    }
+  },
+  "arc": {
+    "point": "Eat and move for how you feel and for your blood pressure, not the scale. At the doctor, keep coming back to your symptom.",
+    "proof": {
+      "text": "In a trial of 459 adults, eating lots of fruit, vegetables and low-fat dairy for eight weeks lowered blood pressure more than a typical US diet. Everyone's weight was kept steady on purpose.",
+      "src": [
+        "dash1997"
+      ]
+    },
+    "why": {
+      "text": "Fruit, vegetables and dal bring potassium. It helps your kidneys let go of salt and helps blood vessels relax, so pressure can drop even when weight doesn't change.",
+      "src": []
+    },
+    "plan": [
+      "Eat dal and two sabzis at one meal a day this week.",
+      "Walk, dance or swim twice this week, whichever you enjoy most.",
+      "Before your next visit, write the one symptom you want help with at the top."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "Eighty women did six months of either a weight-loss or a no-weight-goal programme. Two years after starting, the women overall had better cholesterol, activity and self-esteem. In a survey of 313 women, weight stigma was linked, through shame and stress, to avoiding care. You deserve that visit. Book it.",
+      "src": [
+        "mensinger2016",
+        "mensinger2018"
+      ]
     }
   }
 }

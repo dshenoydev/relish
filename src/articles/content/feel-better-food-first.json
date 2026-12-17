@@ -14,9 +14,28 @@
   },
   "kind": "start",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any time you feel off and wonder if food is the lever",
-  "personas": ["P-V2", "P-V22", "P-V38", "P-V33", "P-V23"],
+  "personas": [
+    "P-V2",
+    "P-V22",
+    "P-V38",
+    "P-V33",
+    "P-V23"
+  ],
   "intents": [
     "i want to feel better",
     "how to feel better",
@@ -39,7 +58,14 @@
     "can food help my mood",
     "constipated and tired"
   ],
-  "tags": ["start", "feel-better", "energy", "gut", "sleep", "mood"],
+  "tags": [
+    "start",
+    "feel-better",
+    "energy",
+    "gut",
+    "sleep",
+    "mood"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-low-spoon",
@@ -306,6 +332,40 @@
     "lifeline988": {
       "title": "988 Suicide & Crisis Lifeline",
       "url": "https://988lifeline.org/"
+    },
+    "verdon2003": {
+      "title": "Iron supplementation for unexplained fatigue in non-anaemic women: double blind randomised placebo controlled trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12763985/"
+    },
+    "patwardhan1980": {
+      "title": "Impaired elimination of caffeine by oral contraceptive steroids",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7359014/"
+    }
+  },
+  "arc": {
+    "point": "Name the feeling first: energy, gut, sleep or mood. Try one food move for a week. Tired for weeks? See a doctor.",
+    "proof": {
+      "text": "In a trial at home, 400 mg of caffeine, about two to three large coffees, disturbed sleep even when taken six hours before bed. So for sleep, the first move is an earlier last cup.",
+      "src": [
+        "drake2013"
+      ]
+    },
+    "why": {
+      "text": "Each feeling has its own machinery. Caffeine blocks adenosine, the brain's sleepiness signal. Fibre holds water, so things move along. Iron helps blood carry oxygen, so running low can leave you tired. One fix can't cover all of them.",
+      "src": []
+    },
+    "plan": [
+      "Today, write down which one it is: energy, gut, sleep or mood.",
+      "Sleep: have your last chai by early afternoon for seven days.",
+      "Tired for a few weeks with no reason? Book the doctor this week."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "Heavy periods? Ask for a ferritin test, which shows your iron stores. In a trial of 144 tired women who weren't anaemic, iron treatment eased tiredness only in those whose stores were lowish, so test before treating. On the pill, caffeine also lingers: about 11 hours to clear half, against 6.",
+      "src": [
+        "verdon2003",
+        "patwardhan1980"
+      ]
     }
   }
 }

@@ -14,9 +14,24 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The week a report says 'low ferritin'",
-  "personas": ["P-F2"],
+  "personas": [
+    "P-F2"
+  ],
   "intents": [
     "low ferritin what to eat",
     "iron deficiency food or tablets",
@@ -34,7 +49,13 @@
     "ferritin 9",
     "iron rich indian food"
   ],
-  "tags": ["iron", "anaemia", "vegetarian", "drugs-vs-diet", "evidence"],
+  "tags": [
+    "iron",
+    "anaemia",
+    "vegetarian",
+    "drugs-vs-diet",
+    "evidence"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-gaps",
@@ -267,21 +288,33 @@
     "items": [
       {
         "q": "In the head-to-head trial, what did the high-iron diet do over 12 weeks?",
-        "options": ["Matched the tablets", "Raised ferritin a little, then kept climbing", "Lowered ferritin"],
+        "options": [
+          "Matched the tablets",
+          "Raised ferritin a little, then kept climbing",
+          "Lowered ferritin"
+        ],
         "answer": 1,
         "why": "Ferritin went from 9 to 11 on diet (25 on tablets), and the diet group reached 15 six months later.",
         "src": "patterson2001"
       },
       {
         "q": "What's the smarter chai habit for iron?",
-        "options": ["Chai with every meal", "Chai between meals", "Chai only with spinach"],
+        "options": [
+          "Chai with every meal",
+          "Chai between meals",
+          "Chai only with spinach"
+        ],
         "answer": 1,
         "why": "Tea polyphenols inhibit iron absorption; vitamin C helps it.",
         "src": "hurrell2010"
       },
       {
         "q": "Your tiredness lifted on a new diet. Is your iron fixed?",
-        "options": ["Yes, feeling better proves it", "Not necessarily; retest", "Only if you also drink juice"],
+        "options": [
+          "Yes, feeling better proves it",
+          "Not necessarily; retest",
+          "Only if you also drink juice"
+        ],
         "answer": 1,
         "why": "Fatigue improved similarly in both groups even though ferritin rose much more on tablets.",
         "src": "pattersonFatigue"
@@ -299,7 +332,18 @@
       "Book a repeat blood test; feeling better isn't the same as being refilled",
       "Keep any iron tablets locked away from children"
     ],
-    "shop": ["Kala chana", "Rajma", "Masoor dal", "Spinach", "Eggs", "Lemons", "Guavas", "Amla", "Tomatoes", "Chicken or fish (if you eat it)"],
+    "shop": [
+      "Kala chana",
+      "Rajma",
+      "Masoor dal",
+      "Spinach",
+      "Eggs",
+      "Lemons",
+      "Guavas",
+      "Amla",
+      "Tomatoes",
+      "Chicken or fish (if you eat it)"
+    ],
     "calendar": [
       {
         "title": "Chai break between meals",
@@ -321,7 +365,12 @@
     "prompt": "Be my calm, practical older sister who reads the research. A blood test says my iron is low, and I want to know what food can do and when tablets are needed.\nGround rules: whole foods only, no supplements unless a clinician prescribes them, no calorie counting, Indian home kitchen friendly (I may be vegetarian), and never tell me to start, stop or change a medicine on my own.\nExplain in plain words what the diet-versus-tablet trial found and why food iron is slow.\nHelp me plan a week of iron-friendly meals with a vitamin C food at each, and move my chai between meals.\nGive me questions to ask my doctor about the cause, and tell me which symptoms need a doctor soon.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Low iron needs a cause found, not just a diet change: see your doctor. Go sooner if you're pregnant, have very heavy periods, black or bloody stools, or breathlessness and a racing heart. Iron tablets only on a clinician's advice, kept out of children's reach.",
-  "related": ["tired-runner-check-iron", "food-and-mood-careful", "bones-drug-or-dairy", "how-we-know"],
+  "related": [
+    "tired-runner-check-iron",
+    "food-and-mood-careful",
+    "bones-drug-or-dairy",
+    "how-we-know"
+  ],
   "refs": {
     "patterson2001": {
       "title": "Dietary treatment of iron deficiency in women of childbearing age",
@@ -342,6 +391,47 @@
     "nhsIda": {
       "title": "Iron deficiency anaemia (NHS)",
       "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+    },
+    "ganz2013": {
+      "title": "Systemic iron homeostasis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24137020/"
+    },
+    "trost2006": {
+      "title": "The diagnosis and treatment of iron deficiency and its potential relationship to hair loss",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16635664/"
+    },
+    "garcia2003": {
+      "title": "Ascorbic acid from lime juice does not improve the iron status of iron-deficient women in rural Mexico",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12885707/"
+    }
+  },
+  "arc": {
+    "point": "Find out why your iron is low first. If your doctor prescribes tablets, food works beside them, not instead of them.",
+    "proof": {
+      "text": "In a 12-week trial of 44 iron-deficient women, stored iron rose from 9 to 25 with tablets, and from 9 to 11 on a high-iron diet. Six months later, the diet group had reached 15.",
+      "src": [
+        "patterson2001"
+      ]
+    },
+    "why": {
+      "text": "Your gut only lets in part of the iron you eat. A hormone called hepcidin controls the gate from gut cells into blood. When your stores run low, it drops and the gate opens wider, but food still brings small amounts at a time.",
+      "src": [
+        "ganz2013",
+        "hurrell2010"
+      ]
+    },
+    "plan": [
+      "This week, ask your doctor what is causing it, and when to repeat the blood test.",
+      "Eat dal, rajma, chana or greens once a day, with lemon or guava.",
+      "Have chai between meals, about an hour away from your iron foods."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "Before menopause, periods and pregnancy are the most common causes of iron-deficiency anaemia, so tell your doctor how heavy your periods are. And don't lean on lemon alone. In 36 iron-deficient women in Mexico, limeade with two meals a day for eight months didn't raise their iron.",
+      "src": [
+        "trost2006",
+        "garcia2003"
+      ]
     }
   }
 }

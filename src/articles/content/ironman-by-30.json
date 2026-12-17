@@ -14,9 +14,25 @@
   },
   "kind": "quest",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Whenever the big goal shows up",
-  "personas": ["P-Z4", "P-X2"],
+  "personas": [
+    "P-Z4",
+    "P-X2"
+  ],
   "intents": [
     "couch to 5k",
     "c25k",
@@ -35,7 +51,13 @@
     "first triathlon what to eat",
     "ironman ke liye kitni training"
   ],
-  "tags": ["movement", "endurance", "running", "triathlon", "side-quests"],
+  "tags": [
+    "movement",
+    "endurance",
+    "running",
+    "triathlon",
+    "side-quests"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-marathon",
@@ -322,7 +344,12 @@
     "prompt": "Be my honest, practical older sister who reads. I have a big endurance goal (a triathlon or an Ironman someday) and I'm starting from not much running or swimming.\nGround rules: whole foods only, no supplements, no calorie counting, no weight talk, Indian home kitchen friendly, at least one rest day a week, eat enough on rest days, and tell me when to see a doctor or sports dietitian.\nHelp me map a realistic ladder of rungs over the next few years, what this season's single rung should be, how many hours a week it really takes, and simple fuelling for long sessions.\nIf I mention skipping meals, training through injury, or feeling guilty about rest, slow me down and point me to a doctor.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Get a check-up before high-volume training if you have a heart condition, a family history of sudden cardiac death, or chest pain, fainting or palpitations when you train. Constant fatigue, injuries that keep coming, or periods that stop are reasons to see a sports medicine doctor; if training or eating feels compulsive, call ANAD's free helpline (1-888-375-7767, weekdays).",
-  "related": ["marathon-monday", "rest-day-is-training", "learn-to-swim-adult", "fuel-for-the-work"],
+  "related": [
+    "marathon-monday",
+    "rest-day-is-training",
+    "learn-to-swim-adult",
+    "fuel-for-the-work"
+  ],
   "refs": {
     "nhsC25k": {
       "title": "Get running with Couch to 5K (NHS Better Health)",
@@ -371,6 +398,42 @@
     "teixeira2012": {
       "title": "Exercise, physical activity, and self-determination theory: a systematic review",
       "url": "https://doi.org/10.1186/1479-5868-9-78"
+    },
+    "ackerman2019": {
+      "title": "Low energy availability surrogates correlate with health and performance consequences of Relative Energy Deficiency in Sport",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29860237/"
+    },
+    "loucks2003": {
+      "title": "Luteinizing hormone pulsatility is disrupted at a threshold of energy availability in regularly menstruating women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12519869/"
+    }
+  },
+  "arc": {
+    "point": "Climb one rung at a time, over years. Rest one full day every week, and eat enough for the work you do.",
+    "proof": {
+      "text": "Among 1,000 female athletes aged 15 to 30, those who seemed to be eating too little for their training more often reported poorer endurance, less gain from training and low mood. It was a one-time questionnaire, so it shows a link.",
+      "src": [
+        "ackerman2019"
+      ]
+    },
+    "why": {
+      "text": "Training spends fuel. When food doesn't cover it, your body saves by turning down jobs that can wait, like making hormones and building bone. So hard weeks on too little food can leave you slower and more easily hurt.",
+      "src": [
+        "mountjoy2023",
+        "ackerman2019"
+      ]
+    },
+    "plan": [
+      "This week, do three easy run-walks with a rest day between each one.",
+      "Book one adult swim lesson, so the water isn't a surprise in two years.",
+      "Eat a full meal after every session, and eat properly on your rest day too."
+    ],
+    "women": {
+      "status": "women-only",
+      "text": "When 29 women with regular periods exercised and ate far too little for five days, the brain signal that drives the cycle slowed down. So periods that stop or go missing aren't a sign of fitness. Eat more, train less, and see a doctor.",
+      "src": [
+        "loucks2003"
+      ]
     }
   }
 }

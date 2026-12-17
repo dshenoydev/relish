@@ -14,9 +14,24 @@
   },
   "kind": "cook",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any night the app says you saved",
-  "personas": ["P-Y1"],
+  "personas": [
+    "P-Y1"
+  ],
   "intents": [
     "is uber one actually saving me money",
     "is dashpass worth it",
@@ -37,7 +52,14 @@
     "swiggy zomato habit",
     "how much does takeout cost me"
   ],
-  "tags": ["delivery-apps", "deals", "takeout", "money", "cooking", "habits"],
+  "tags": [
+    "delivery-apps",
+    "deals",
+    "takeout",
+    "money",
+    "cooking",
+    "habits"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-desi-menu",
@@ -245,21 +267,33 @@
     "items": [
       {
         "q": "Free delivery all month. What is the membership mostly designed to change?",
-        "options": ["The price of each meal", "How often you order", "The size of your order"],
+        "options": [
+          "The price of each meal",
+          "How often you order",
+          "The size of your order"
+        ],
         "answer": 1,
         "why": "DoorDash itself said its pilot members ordered 50% more often. The real product is your frequency.",
         "src": "dashpass"
       },
       {
         "q": "Which is the bigger deal for your diet?",
-        "options": ["One burger on Friday", "Ordering most nights of the week", "Neither matters"],
+        "options": [
+          "One burger on Friday",
+          "Ordering most nights of the week",
+          "Neither matters"
+        ],
         "answer": 1,
         "why": "The evidence is about how often you eat fast food, not single meals.",
         "src": "barnes2016"
       },
       {
         "q": "Is the double-value rule a proven finding?",
-        "options": ["Yes, from a big trial", "No, it's our rule of thumb", "Yes, the FTC set it"],
+        "options": [
+          "Yes, from a big trial",
+          "No, it's our rule of thumb",
+          "Yes, the FTC set it"
+        ],
         "answer": 1,
         "why": "No study tests it. The price gaps (delivery about 80% over pickup) make it a sensible gut check.",
         "src": "lendingtree"
@@ -280,7 +314,12 @@
     "prompt": "Be my practical, no-shame older sister. I order food from delivery apps a lot, partly because a membership makes delivery feel free.\nGround rules: whole foods, no supplements, no calorie counting, no guilt about any single meal, Indian home kitchen friendly, and tell me when something needs a doctor.\nHelp me use a simple gut check: would I order this at full price, and does this deal make me order more often? Treat that as a rule of thumb, not science.\nHelp me spot which nights I order out of habit versus real need, and give me two easy home dinners for those habit nights.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If money for food is tight, the National Hunger Hotline (1-866-348-6479), Project Bread in Massachusetts (1-800-645-8333) or 211 can help. If ordering in has become the only way you get through low or anxious days for weeks, tell your doctor.",
-  "related": ["the-app-at-10pm", "delivery-math", "budget-desi-week", "taste-it-make-it"],
+  "related": [
+    "the-app-at-10pm",
+    "delivery-math",
+    "budget-desi-week",
+    "taste-it-make-it"
+  ],
   "refs": {
     "ers2026": {
       "title": "USDA ERS Food Price Outlook: Summary Findings",
@@ -322,5 +361,23 @@
       "title": "Cooking at Home: A Strategy to Comply With U.S. Dietary Guidelines at No Extra Cost",
       "url": "https://doi.org/10.1016/j.amepre.2017.01.017"
     }
+  },
+  "arc": {
+    "point": "Before you tap, ask two things: would I pay full price for this, and will this deal make me order more often?",
+    "proof": {
+      "text": "In 437 Seattle-area adults, people who ate out often spent about $364 a month each on food. Those who rarely did spent $261. It's a link, and the study didn't look at deals.",
+      "src": [
+        "tiwari2017"
+      ]
+    },
+    "why": {
+      "text": "A deal lowers the price of one meal, but your bill is price times how often. Free delivery takes away a small reason to pause, so one night can quietly become three. That part is our reasoning, not a tested result.",
+      "src": []
+    },
+    "plan": [
+      "Tonight, open the app and count last month's orders: how many nights, not how much food.",
+      "Keep one 15-minute dinner in the house this week, like eggs and toast or dal-rice.",
+      "Did a membership turn one order a week into more? Pause it for a month."
+    ]
   }
 }

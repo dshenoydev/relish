@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any morning you wonder where the cup went",
-  "personas": ["P-F2", "P-W2"],
+  "personas": [
+    "P-F2",
+    "P-W2"
+  ],
   "intents": [
     "how long does caffeine stay in your body",
     "caffeine half life",
@@ -35,7 +51,13 @@
     "caffiene in body how long",
     "filter coffee and sleep"
   ],
-  "tags": ["science", "journey", "caffeine", "coffee", "sleep"],
+  "tags": [
+    "science",
+    "journey",
+    "caffeine",
+    "coffee",
+    "sleep"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-chai",
@@ -259,21 +281,33 @@
     "items": [
       {
         "q": "Which receptor does caffeine block to keep you awake?",
-        "options": ["Adenosine A2A", "The insulin receptor", "A taste receptor"],
+        "options": [
+          "Adenosine A2A",
+          "The insulin receptor",
+          "A taste receptor"
+        ],
         "answer": 0,
         "why": "Removing A2A from the nucleus accumbens shell erased caffeine's wake-up effect in rodents.",
         "src": "lazarus2011"
       },
       {
         "q": "About how long is caffeine's half-life by week 38 of pregnancy?",
-        "options": ["About 1 hour", "About 5 hours", "About 18 hours"],
+        "options": [
+          "About 1 hour",
+          "About 5 hours",
+          "About 18 hours"
+        ],
         "answer": 2,
         "why": "Clearance slows to about a third late in pregnancy, so half-life climbs to about 18 hours.",
         "src": "james2021"
       },
       {
         "q": "400 mg of caffeine six hours before bed:",
-        "options": ["No effect on sleep", "Still disturbed sleep", "Deepened sleep"],
+        "options": [
+          "No effect on sleep",
+          "Still disturbed sleep",
+          "Deepened sleep"
+        ],
         "answer": 1,
         "why": "In the crossover trial, doses at 0, 3 and 6 hours before bed all disturbed sleep versus placebo.",
         "src": "drake2013"
@@ -301,7 +335,11 @@
     "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods and drinks only, no supplements or caffeine pills, no calorie counting, Indian home kitchen friendly (chai, filter coffee), and tell me when something needs a doctor or pharmacist.\nExplain how caffeine is absorbed, how it acts on adenosine receptors, and how the liver clears it, with one everyday analogy per idea and whether each fact comes from people or mice.\nThen help me pick a caffeine cut-off time that fits my sleep, without asking for my weight or any body numbers.\nIf I mention pregnancy, heart symptoms or regular medicines, tell me to check with my provider or pharmacist.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "Chest pain, fainting, or a racing or irregular heartbeat after caffeine means see a doctor; for chest pain, call 911. Pregnant, or on regular medicines? Ask your provider or pharmacist about caffeine.",
-  "related": ["chai-and-coffee-math", "journey-of-an-energy-drink", "journey-of-a-cola"],
+  "related": [
+    "chai-and-coffee-math",
+    "journey-of-an-energy-drink",
+    "journey-of-a-cola"
+  ],
   "refs": {
     "malviya2023": {
       "title": "Caffeine – essentials for anaesthesiologists: a narrative review (Malviya et al., J Anaesthesiol Clin Pharmacol 2023)",
@@ -322,6 +360,43 @@
     "drake2013": {
       "title": "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed (Drake et al., J Clin Sleep Med 2013)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/"
+    },
+    "patwardhan1980": {
+      "title": "Impaired elimination of caffeine by oral contraceptive steroids",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7359014/"
+    },
+    "knutti1981": {
+      "title": "Effect of pregnancy on the pharmacokinetics of caffeine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7341280/"
+    }
+  },
+  "arc": {
+    "point": "Have your last strong cup at least six hours before bed. Caffeine arrives within the hour and leaves slowly.",
+    "proof": {
+      "text": "In a trial, people slept at home after 400 mg of caffeine, a few strong coffees. It disturbed their sleep at bedtime, three hours before, and even six hours before, compared with a dummy pill.",
+      "src": [
+        "drake2013"
+      ]
+    },
+    "why": {
+      "text": "Adenosine builds up in your brain while you're awake and makes you sleepy. Caffeine sits in the spots where it lands, so the message doesn't arrive. That was shown in mice and rats. Your liver then clears the caffeine over hours.",
+      "src": [
+        "lazarus2011",
+        "grz2022"
+      ]
+    },
+    "plan": [
+      "Bed at 11? Finish your last strong coffee or chai by 5 pm, or earlier.",
+      "For three nights, stop at lunch and notice whether you fall asleep faster.",
+      "On regular medicines? Ask your pharmacist this week whether caffeine affects them."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "The pill and pregnancy slow the clock. Clearing half a dose took about 11 hours for nine women on the pill, against 6 for nine who weren't. In another study it took about 8 hours in pregnancy, against 3.4 otherwise. On the pill? Stop earlier. Pregnant? Ask your doctor for your limit.",
+      "src": [
+        "patwardhan1980",
+        "knutti1981"
+      ]
     }
   }
 }

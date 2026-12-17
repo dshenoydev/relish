@@ -14,9 +14,25 @@
   },
   "kind": "science",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "Any movie night with a cold can",
-  "personas": ["P-F2", "P-L2"],
+  "personas": [
+    "P-F2",
+    "P-L2"
+  ],
   "intents": [
     "what happens when you drink a coke",
     "what does soda do to your body",
@@ -34,7 +50,14 @@
     "soft drink science explained",
     "glucokinase insulin explained"
   ],
-  "tags": ["science", "journey", "sugar", "fructose", "drinks", "bones"],
+  "tags": [
+    "science",
+    "journey",
+    "sugar",
+    "fructose",
+    "drinks",
+    "bones"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "scene-treats",
@@ -249,21 +272,33 @@
     "items": [
       {
         "q": "USDA's regular cola sugar is mostly…",
-        "options": ["Sucrose", "Free fructose and glucose", "Lactose"],
+        "options": [
+          "Sucrose",
+          "Free fructose and glucose",
+          "Lactose"
+        ],
         "answer": 1,
         "why": "USDA lists 5.84 g fructose, 4.1 g glucose and 0 g sucrose per 100 g.",
         "src": "usdaCola"
       },
       {
         "q": "Which transporter carries fructose into gut cells?",
-        "options": ["SGLT1", "GLUT5", "PepT1"],
+        "options": [
+          "SGLT1",
+          "GLUT5",
+          "PepT1"
+        ],
         "answer": 1,
         "why": "GLUT5 carries fructose; SGLT1 carries glucose with sodium.",
         "src": "koepsell2020"
       },
       {
         "q": "The cola–bone finding in Framingham was…",
-        "options": ["A randomised trial", "Observational, seen in women", "Seen with every soda"],
+        "options": [
+          "A randomised trial",
+          "Observational, seen in women",
+          "Seen with every soda"
+        ],
         "answer": 1,
         "why": "It was an association in women only, not other sodas, and the authors call for confirmation.",
         "src": "tucker2006"
@@ -280,11 +315,22 @@
       "Kids under 2: no caffeinated drinks",
       "Worried about your bones? Ask your doctor about a bone-density check"
     ],
-    "shop": ["Lemons", "Plain dahi", "Jeera", "Mint", "Oranges"],
+    "shop": [
+      "Lemons",
+      "Plain dahi",
+      "Jeera",
+      "Mint",
+      "Oranges"
+    ],
     "prompt": "Be my patient science tutor, the older sister who reads.\nGround rules: whole foods and drinks only, no supplements, no calorie counting, Indian home kitchen friendly, and tell me when something needs a doctor.\nWalk me through what happens to a regular cola in the body: the sugars, the transporters, insulin, the liver and the bone question.\nFor each step, give one everyday analogy and say whether the evidence is from people, mice or an observational study.\nThen help me plan two or three drink swaps I'd actually enjoy, like chaas or nimbu pani, without counting anything.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If you have diabetes or prediabetes, ask your doctor or a registered dietitian how sweet drinks fit your plan. Broke a bone in a minor fall? Ask your doctor about a bone-density test.",
-  "related": ["journey-of-an-apple", "journey-of-caffeine", "drinks-first", "after-dinner-meetha"],
+  "related": [
+    "journey-of-an-apple",
+    "journey-of-caffeine",
+    "drinks-first",
+    "after-dinner-meetha"
+  ],
   "refs": {
     "usdaCola": {
       "title": "USDA FoodData Central, SR Legacy 174852: Beverages, carbonated, cola, regular",
@@ -317,6 +363,38 @@
     "tucker2006": {
       "title": "Colas, but not other carbonated beverages, are associated with low bone mineral density in older women: the Framingham Osteoporosis Study (Tucker et al., Am J Clin Nutr 2006)",
       "url": "https://doi.org/10.1093/ajcn/84.4.936"
+    },
+    "schulze2004": {
+      "title": "Sugar-sweetened beverages, weight gain, and incidence of type 2 diabetes in young and middle-aged women",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15328324/"
+    }
+  },
+  "arc": {
+    "point": "Enjoy a cola now and then, not as your daily drink. It's quick sugar with some caffeine on the side.",
+    "proof": {
+      "text": "Researchers followed 91,249 US women for eight years. Those having at least one sugary soft drink a day had an 83% higher risk of type 2 diabetes than those having under one a month. It's a link, not proof.",
+      "src": [
+        "schulze2004"
+      ]
+    },
+    "why": {
+      "text": "Cola's sugar is already dissolved, so there's nothing to chew or break apart. Glucose goes through one door in your gut wall and fructose through another. Your blood sugar climbs quickly, and your pancreas sends out insulin to bring it down.",
+      "src": [
+        "koepsell2020"
+      ]
+    },
+    "plan": [
+      "For one week, notice which day and time you usually reach for a cola.",
+      "Have chaas, plain nimbu pani or water at that time on most days.",
+      "When you do have one, have it with a meal and enjoy it."
+    ],
+    "women": {
+      "status": "tested",
+      "text": "That diabetes study was all women. There's a bone question too: among 1,413 women, daily cola went with 3.7% lower density at the narrow part of the hip. In 1,125 men, it didn't. It's a link that needs confirming. Past menopause and drinking it daily? Ask your doctor about a bone test.",
+      "src": [
+        "schulze2004",
+        "tucker2006"
+      ]
     }
   }
 }

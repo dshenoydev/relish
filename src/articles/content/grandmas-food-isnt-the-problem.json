@@ -9,9 +9,30 @@
   ],
   "kind": "mind",
   "season": "any",
-  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
   "when": "The drive home after an appointment that made your food sound like the problem",
-  "personas": ["P-I70", "P-I71", "P-I22", "P-I18", "P-I21", "P-I13", "P-H11"],
+  "personas": [
+    "P-I70",
+    "P-I71",
+    "P-I22",
+    "P-I18",
+    "P-I21",
+    "P-I13",
+    "P-H11"
+  ],
   "intents": [
     "my mom says my culture food is unhealthy",
     "my abuela's cooking is unhealthy",
@@ -33,7 +54,13 @@
     "chinese medicine hot cold foods",
     "eat like my ancestors"
   ],
-  "tags": ["heritage", "family", "doctor", "culture", "mind"],
+  "tags": [
+    "heritage",
+    "family",
+    "doctor",
+    "culture",
+    "mind"
+  ],
   "sensitive": false,
   "motif": "none",
   "art": "a-sunday-pot",
@@ -227,21 +254,33 @@
     "items": [
       {
         "q": "What happened when Chinese immigrants were told to 'cut the rice'?",
-        "options": ["They cut it right away", "Many found it nearly impossible and set the advice aside", "They switched to pizza"],
+        "options": [
+          "They cut it right away",
+          "Many found it nearly impossible and set the advice aside",
+          "They switched to pizza"
+        ],
         "answer": 1,
         "why": "Participants called the advice infeasible and often neglected it; their handouts even suggested pizza and baked beans.",
         "src": "leung2014"
       },
       {
         "q": "What do Latin American, Asian and African heritage diets share?",
-        "options": ["Lots of fried food", "An emphasis on healthy plant foods", "Nothing at all"],
+        "options": [
+          "Lots of fried food",
+          "An emphasis on healthy plant foods",
+          "Nothing at all"
+        ],
         "answer": 1,
         "why": "A 2024 perspective found they share an emphasis on healthful plant foods, consistent with high diet quality.",
         "src": "leblanc2024"
       },
       {
         "q": "Does the plate method make you drop tortillas or rice?",
-        "options": ["Yes, always", "No: a quarter of the plate is carbs, and sample plates include them", "Only on weekends"],
+        "options": [
+          "Yes, always",
+          "No: a quarter of the plate is carbs, and sample plates include them",
+          "Only on weekends"
+        ],
         "answer": 1,
         "why": "Half vegetables, a quarter protein, a quarter carbs; sample plates include two corn tortillas or rice.",
         "src": "todays2023"
@@ -273,7 +312,12 @@
     "prompt": "Be my warm older sister who reads the science and respects where I come from. My doctor's advice seemed to say my family's food is the problem.\nGround rules: whole foods only, no supplements, no calorie counting, never tell me to drop my culture's staples, keep my family's dishes, and tell me when something needs a doctor.\nHelp me name the 'grammar' of my cuisine (the staple, the beans, the vegetables, the sauce), find the one 'overlay' worth changing first (frying, sweet drinks, packet salt), and write two short scripts: one for my doctor ('what can I keep?') and one for the relative who keeps filling my plate.\nAsk me three questions first, then give me a plan for this week."
   },
   "careLine": "If your doctor's advice doesn't fit your food, ask for a registered dietitian who knows your cuisine, and for an interpreter if you need one. Diabetes, blood pressure or kidney disease: the care team sets the numbers, and never stop or change a medicine on your own.",
-  "related": ["two-kitchens-one-table", "ask-in-your-language", "rice-stays-bowl-changes", "grandma-was-right"],
+  "related": [
+    "two-kitchens-one-table",
+    "ask-in-your-language",
+    "rice-stays-bowl-changes",
+    "grandma-was-right"
+  ],
   "refs": {
     "leung2014": {
       "title": "Health literacy issues in the care of Chinese American immigrants with diabetes: a qualitative study (BMJ Open 2014)",
@@ -298,6 +342,31 @@
     "ligeng2020": {
       "title": "Cultural Influences on Dietary Self-Management of Type 2 Diabetes in East Asian Americans: A Mixed-Methods Systematic Review (Health Equity 2020)",
       "url": "https://doi.org/10.1089/heq.2019.0087"
+    },
+    "kandula2024": {
+      "title": "Culturally Adapted Lifestyle Intervention for South Asian Adults With Cardiovascular Risk Factors: The SAHELI Randomized Clinical Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39259546/"
     }
+  },
+  "arc": {
+    "point": "Keep your family's staple, beans, vegetables and sauces. Change the newer layer: nightly frying, sweet drinks and packet salt.",
+    "proof": {
+      "text": "Among 14,099 Hispanic and Latino adults, a burgers, fries and soft drinks pattern went with poorer diets. Cuban, Mexican and Puerto Rican adults who'd spent fewer years in the US ate less that way.",
+      "src": [
+        "hchs2021"
+      ]
+    },
+    "why": {
+      "text": "Food is shared, so advice that breaks the family meal is hard to keep. Chinese American couples living with diabetes described that clash. Fit isn't magic, though: in a trial, a programme built for South Asians improved diets, but not blood pressure or sugar.",
+      "src": [
+        "chesla2009",
+        "kandula2024"
+      ]
+    },
+    "plan": [
+      "This week, change one thing: a fried side, a sweet drink or a stock cube.",
+      "At your next appointment, ask 'What can I keep?' and show a dinner photo.",
+      "On Sunday, cook one family dish with whoever taught it, and write it down."
+    ]
   }
 }

@@ -189,7 +189,7 @@ export default function CertifiedPage() {
             </Fold>
           </div>
         </section>
-        <p className="ct-more">Only the United States, the United Kingdom and India are here so far.</p>
+        <p className="ct-more">Five countries are here: the United States, the United Kingdom, India, Australia and Ireland. Canada is held back: the bodies that run it ask AI tools not to read their sites, so we did not.</p>
       </main>
     </div>
   );

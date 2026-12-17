@@ -44,4 +44,11 @@ export const SOURCES = {
   "in-sub": ["Indian Dietetic Association", "RD exam instructions and submissions", "https://idaindia.com/rd-exam-submissions/"],
   "in-exam": ["Indian Dietetic Association", "RD exam", "https://idaindia.com/registration/rd-exam/"],
   "in-hosp": ["Indian Dietetic Association", "Hospitals for RD training", "https://idaindia.com/registration/hospitals-for-rd-training/"],
+  "au-become": ["Dietitians Australia", "Becoming a dietitian and your professional standards", "https://dietitiansaustralia.org.au/becoming-a-dietitian-in-australia/"],
+  "au-apd": ["Dietitians Australia", "Accredited Practising Dietitian (APD) policy, 2025 (PDF)", "https://dietitiansaustralia.org.au/sites/default/files/2026-04/APD%20Policy%202025.pdf"],
+  "ie-apply": ["CORU", "Before you start the process", "https://coru.ie/health-and-social-care-professionals/registration/how-do-i-apply-for-registration/before-you-start-the-process-read/"],
+  "ie-dietq": ["CORU", "Dietitians: approved qualifications", "https://coru.ie/health-and-social-care-professionals/education/approved-qualifications/dietitians/"],
+  "ie-lang": ["CORU", "Language requirements", "https://coru.ie/health-and-social-care-professionals/registration/registration-requirements/language/"],
+  "ie-fit": ["CORU", "Fit and proper", "https://coru.ie/health-and-social-care-professionals/registration/registration-requirements/fit-and-proper/"],
+  "ie-fast": ["CORU", "Fast track pathway", "https://coru.ie/health-and-social-care-professionals/registration/fast-track-pathway/"],
 };

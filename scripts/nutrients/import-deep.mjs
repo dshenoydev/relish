@@ -27,6 +27,12 @@ for (const id of ids) {
       else if (k != null && !s.passages?.[+k]) errs.push(`${p}: ${r} has no such passage`); }
   });
   if (errs.length) { bad++; console.log(`REFUSED ${id}: ${errs.length} problems`, errs.slice(0, 5)); continue; }
+  // a structure file with many atoms all at one point draws as a single dot (seen: the database "ideal" file for
+  // beta-carotene): that view is left out. A single ion at the origin is fine.
+  const flat = (f) => { if (!f.endsWith(".sdf") || !fs.existsSync(path.join(FROM, f))) return false; const L = fs.readFileSync(path.join(FROM, f), "utf8").split(/\r?\n/), n = +L[3].slice(0, 3);
+    return n > 1 && L.slice(4, 4 + n).every((l) => +l.slice(0, 10) === 0 && +l.slice(10, 20) === 0 && +l.slice(20, 30) === 0); };
+  const dropped = card.structure.views.filter((v) => flat(v.file));
+  if (dropped.length) { card.structure.views = card.structure.views.filter((v) => !dropped.includes(v)); console.log(`  ${id}: left out ${dropped.length} view(s) with no 3D coordinates`); }
   const files = new Set(card.structure.views.map((v) => v.file));
   for (const f of files) { if (!fs.existsSync(path.join(FROM, f))) { bad++; console.log(`REFUSED ${id}: missing ${f}`); files.clear(); break; } }
   if (!files.size) continue;

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import Motion from './ui/Motion.jsx';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { setMusicRoute } from './ui/music';
 import WelcomePage from './welcome';
@@ -53,6 +54,7 @@ export default function App() {
     <>
     <SafetyNet at={pathname}>
     <PageTerms />
+    <Motion />
     <ReadMarks />
     <Routes>
       <Route path="/" element={L(<Home />)} />

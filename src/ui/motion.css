@@ -1,0 +1,14 @@
+/* Loops for thumbnails that are on screen. Transform only, so a phone can do many at once. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-live] img { animation: m-drift 9s ease-in-out infinite alternate; }
+  [data-live][data-mv="1"] img { animation-name: m-tilt; animation-duration: 8s; }
+  [data-live][data-mv="2"] img { animation-name: m-pan; animation-duration: 11s; }
+  [data-live][data-mv="3"] img { animation-name: m-breathe; animation-duration: 7s; }
+  [data-live] .rl-icon, .np-glyph[data-live] { animation: m-bob 4.5s ease-in-out infinite; }
+  .element-tile[data-live] { animation: m-bob 6s ease-in-out infinite; }
+}
+@keyframes m-drift { from { transform: scale(1.02); } to { transform: scale(1.13) translate(2.5%, -2%); } }
+@keyframes m-tilt { from { transform: perspective(600px) rotateY(-7deg) scale(1.08); } to { transform: perspective(600px) rotateY(7deg) scale(1.08); } }
+@keyframes m-pan { from { transform: scale(1.12) translateX(-4%); } to { transform: scale(1.12) translateX(4%); } }
+@keyframes m-breathe { 50% { transform: scale(1.09) rotate(1.2deg); } }
+@keyframes m-bob { 50% { translate: 0 -4px; } }

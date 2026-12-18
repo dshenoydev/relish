@@ -1,7 +1,7 @@
-﻿// "/" — the v2 landing (docs/v2-plan.md "Scope"): a head, one search box ("I'm coming to Relish because…") and the four
-// core sections as single-link cards. First viewport: nav + search + 4 cards = 6 entities at 390 and 1280 wide.
+// "/" — the v2 landing (docs/v2-plan.md "Scope"): a head, one search box ("I'm coming to Relish because…") and the four
+// core sections as single-link cards, each with its own pages peeking out (Peek.jsx). First viewport: nav + search + 4 cards = 6 entities at 390 and 1280 wide.
 // Below the fold, a short "how Relish works" row (text only) and the footer. Both worlds: words as {real, cozy} pairs,
-// visuals as an openly licensed photo with its credit (Grounded) or an illustration (Approachable). The finder's catalog loads only on focus.
+// The finder's catalog loads only on focus.
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
@@ -9,24 +9,20 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
-import HOME_REAL from "./home-real.json";
+import Peek from "./Peek.jsx";
 import { wantStart } from "../start/want.js";
 import "./home.css";
 const First = lazy(() => import("../first/First.jsx"));   // first visit only
 
-// [path, line icon, cozy illustration, title pair, one-line pair]
+// [path, title pair, one-line pair]
 const ENTRIES = [
-  ["/articles", "book", "/articles/scene/page-read.webp",
-    { real: "Read", cozy: "Read something short" },
+  ["/articles", { real: "Read", cozy: "Read something short" },
     { real: "Three-minute articles on food, training, sleep and everyday life, each with its sources.", cozy: "Little reads for real days, with the sources at the bottom. Always." }],
-  ["/nutrients", "leaf", "/atlas/garden/plate-cells.webp",
-    { real: "Nutrients", cozy: "Meet the nutrients" },
+  ["/nutrients", { real: "Nutrients", cozy: "Meet the nutrients" },
     { real: "One short article per nutrient, starting with what it does for you.", cozy: "What each one does for you, basics first, deep dives if you want them." }],
-  ["/plate", "bowl", "/atlas/garden/plate-plan.webp",
-    { real: "Plate", cozy: "Play with a plate" },
+  ["/plate", { real: "Plate", cozy: "Play with a plate" },
     { real: "Build a plate and see which nutrients it covers.", cozy: "Pick your foods and watch the nutrient bar fill up." }],
-  ["/diya", "user", "/articles/scene/page-diya.webp",
-    { real: "Work with Diya", cozy: "Work with Diya" },
+  ["/diya", { real: "Work with Diya", cozy: "Work with Diya" },
     { real: "Coaching with Diya Shenoy, Relish's in-house expert.", cozy: "Your older sister in your corner, starting with a free consultation." }],
 ];
 
@@ -39,25 +35,15 @@ const HOW = [
     { real: "Advice starts from the food already in your kitchen.", cozy: "We start from what's already in your kitchen." }],
 ];
 
-// Grounded photos per card (scripts/images/fetch-article-photos.mjs --set home; licence data in home-real.json)
-const PHOTO_KEY = { "/articles": "read", "/nutrients": "nutrients", "/plate": "plate", "/diya": "diya" };
-
-function EntryCard({ to, icon, img, title, line }) {
-  const ph = HOME_REAL[PHOTO_KEY[to]];
-  const real = ph
-    ? <span className="home-vis-photo"><img src={ph.src} alt="" width={ph.w} height={ph.h} loading="lazy" decoding="async" /><span className="home-vis-credit">{ph.credit}</span></span>
-    : <span className="home-vis-real"><Icon name={icon} size={40} strokeWidth={1.4} /></span>;
+function EntryCard({ to, title, line, order }) {
   return (
-    <Link to={to} className="home-card" data-entity="card">
-      <span className="home-vis" aria-hidden="true">
-        <W real={real}
-          cozy={<img src={img} alt="" loading="lazy" decoding="async" />} />
-      </span>
-      <span className="home-card-b">
+    <div className="pk-card" data-entity="card" style={{ "--d": `${order * -1.7}s`, "--ry": `${(1.5 - order) * 2.5}deg` }}>
+      <Peek section={to} order={order} />
+      <Link to={to} className="pk-body">
         <span className="home-card-t">{w(title)} <Icon name="arrow" size={16} /></span>
         <span className="home-card-d">{w(line)}</span>
-      </span>
-    </Link>
+      </Link>
+    </div>
   );
 }
 
@@ -81,7 +67,7 @@ export default function Home() {
 
         <section className="rl-wrap" aria-label="Start here">
           <div className="home-grid">
-            {ENTRIES.map(([to, icon, img, title, line]) => <EntryCard key={to} to={to} icon={icon} img={img} title={title} line={line} />)}
+            {ENTRIES.map(([to, title, line], i) => <EntryCard key={to} order={i} to={to} title={title} line={line} />)}
           </div>
         </section>
 

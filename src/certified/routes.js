@@ -7,8 +7,8 @@
 import us from "./routes-us.js";
 import ukIn from "./routes-uk-in.js";
 import world from "./routes-world.js";
-export { SOURCES, CHECKED } from "./sources.js";
+export { SOURCES, CHECKED, readOn } from "./sources.js";
 
-export const COUNTRIES = [["us", "United States"], ["uk", "United Kingdom"], ["in", "India"], ["au", "Australia"], ["ie", "Ireland"]];
+export const COUNTRIES = [["us", "United States"], ["uk", "United Kingdom"], ["in", "India"], ["au", "Australia"], ["ie", "Ireland"], ["sg", "Singapore"], ["ae", "Dubai"]];
 export const ROUTES = [...us, ...ukIn, ...world];
 export const routeById = (id) => ROUTES.find((r) => r.id === id);

@@ -7,7 +7,7 @@ import Icon from "../ui/Icon.jsx";
 import { Fold } from "../ui/Fold.jsx";
 import groups from "../plate/build/groups.json";
 import { trackById, PEOPLE, VIDEOS, QUIZ, METHOD, PAPERS } from "./tracks.js";
-import { ROUTES, SOURCES, COUNTRIES, CHECKED } from "./routes.js";
+import { ROUTES, SOURCES, COUNTRIES, CHECKED, readOn } from "./routes.js";
 import Scene from "./Scene.jsx";
 import { WordsProvider, Words } from "./Words.jsx";
 import "./certified.css";
@@ -23,7 +23,7 @@ function Proof({ q }) {
     <details className="ct-src">
       <summary>Where this comes from</summary>
       <ul>{q.map(([k, words], i) => <li key={i}><q>{words}</q> <Out href={SOURCES[k][2]}>{SOURCES[k][0]}: {SOURCES[k][1]}</Out></li>)}</ul>
-      <p>Read on {nice(CHECKED)}.</p>
+      <p>Read on {nice(readOn(q[0][0]))}.</p>
     </details>
   );
 }

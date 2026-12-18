@@ -1,6 +1,13 @@
 // Every official page the checklists quote: key -> [who runs it, what the page is, link]. Read in full on CHECKED.
 export const CHECKED = "2026-12-17";
+// a source read on a later day carries its own date as a fourth entry
+export const readOn = (k) => SOURCES[k]?.[3] || CHECKED;
 export const SOURCES = {
+  "sg-reg": ["Singapore Nutrition and Dietetics Association", "Benefits and criteria of accreditation", "https://snda.org.sg/membership/benefits-and-criterias", "2026-12-18"],
+  "sg-prof": ["Singapore Nutrition and Dietetics Association", "Proficiency standards", "https://snda.org.sg/accreditations/proficiency", "2026-12-18"],
+  "sg-docs": ["Singapore Nutrition and Dietetics Association", "Application checklist", "https://snda.org.sg/membership/application-checklist", "2026-12-18"],
+  "sg-fees": ["Singapore Nutrition and Dietetics Association", "Fees and payment", "https://snda.org.sg/membership/fees-and-payment", "2026-12-18"],
+  "ae-pqr": ["Dubai Health Authority", "Unified Healthcare Professional Qualification Requirements, 2022 (PDF)", "https://www.dha.gov.ae/uploads/072022/Unified%20Healthcare%20Professional%20Qualification202273235.pdf", "2026-12-18"],
   "cdr-elig": ["Commission on Dietetic Registration", "RD exam: eligibility", "https://www.cdrnet.org/RDNeligibility"],
   "cdr-grad": ["Commission on Dietetic Registration", "2024 graduate degree requirement", "https://www.cdrnet.org/GraduateDegree"],
   "cdr-exam": ["Commission on Dietetic Registration", "RD exam overview", "https://www.cdrnet.org/RDExamOverview"],

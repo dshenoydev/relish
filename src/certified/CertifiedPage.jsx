@@ -7,7 +7,7 @@ import TopBar from "../ui/TopBar.jsx";
 import Icon from "../ui/Icon.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
 import { W } from "../ui/world.jsx";
-import { ROUTES, COUNTRIES, SOURCES, CHECKED, routeById } from "./routes.js";
+import { ROUTES, COUNTRIES, SOURCES, CHECKED, readOn, routeById } from "./routes.js";
 import { load, save, merge, clean, routeState } from "./store.js";
 import "./certified.css";
 
@@ -81,7 +81,7 @@ function Step({ step, n, st, set, isNext, open, onOpen }) {
             <details className="ct-src">
               <summary>Where this comes from</summary>
               <ul>{step.q.map(([k, q], i) => <li key={i}><q>{q}</q> <SourceLink k={k} /></li>)}</ul>
-              <p>Read on {nice(CHECKED)}.</p>
+              <p>Read on {nice(readOn(step.q[0][0]))}.</p>
             </details>
           ) : <p className="ct-ours">This step is our own advice, not an official rule.</p>}
         </div>
@@ -178,7 +178,7 @@ export default function CertifiedPage() {
               <dl className="ct-costs">
                 {r.costs.map(([what, much, k]) => <div key={what}><dt>{what}</dt><dd>{much}{k && <> <SourceLink k={k}>Source</SourceLink></>}</dd></div>)}
               </dl>
-              <p>Read on {nice(CHECKED)}. Fees change, so check before you pay.</p>
+              <p>Read on {nice(r.checked || CHECKED)}. Fees change, so check before you pay.</p>
             </Fold>
             <Fold icon="info" title="What we couldn't check" preview="Gaps, and where official pages disagree" level={3}>
               <ul>{r.gaps.map((g) => <li key={g}>{g}</li>)}</ul>

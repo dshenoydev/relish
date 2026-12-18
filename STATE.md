@@ -1,6 +1,14 @@
 # STATE: where Relish is right now (2026-12-17)
 Older detail, word for word: `docs/state-archive-2026-12.md`.
 
+## UPDATE 2026-12-18 ~10:00 UTC: 3D landing and moving thumbnails LIVE on v2 and og (read first)
+- Home: four 3D stacks of real pages (`src/home/Peek.jsx`, `peek.css`; data `node scripts/home/build-peek.mjs` -> `peek.json`,
+  re-run when the picked articles or cards change). v2 `Home.jsx`, og `OgHome.jsx`.
+- Thumbnails move while on screen: `src/ui/Motion.jsx` + `motion.css` (add new thumbnail classes to THUMBS).
+- Reduced motion holds still. This box's headless Chrome reports "reduce" by default: emulate `no-preference` to test motion.
+- Not verified: frame rate on a real phone; thumbnails outside Read and Nutrients; arcade and plate tiles are not covered.
+- The importer now drops a structure view with no 3D coordinates (beta-carotene "ideal").
+
 ## UPDATE 2026-12-18: DEPLOYED to v2 and og (read first)
 - **43 of 78 deep cards live.** Vitamins A, D, E are written but refused (no independent check); 32 not yet delivered.
 - **Certified: Singapore and Dubai routes live.** Checked live: both routes render, 8 new cards 0 failed.

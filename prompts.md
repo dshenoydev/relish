@@ -697,3 +697,5 @@ Amit's words, verbatim, sent with https://v2.relish-nutrient-atlas.pages.dev/ :
 
 > Landing page should pop out each of the 4 things and show example articles or pages peaking
 > out in rotation passively; 3D, and most thumbnails should have animations
+
+Built and deployed to v2 and og the same day: "the 4 things" taken as the four home cards (Read, Nutrients, Plate, Work with Diya).

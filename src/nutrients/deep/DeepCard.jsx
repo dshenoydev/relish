@@ -28,6 +28,8 @@ const Claim = ({ c, as: As = "p" }) => (c?.text ? <As>{c.text}<Cite refs={c.refs
 
 // a text field may be plain or carry its own citations ({ text, refs }): card writers do both
 const plain = (v) => (v && typeof v === "object" ? v.text : v);
+// a placeholder for something the sources did not say is left out of a one-line list
+const stated = (v) => !!v && v !== "not stated" && !v.honestGap;
 const T = ({ v }) => (v && typeof v === "object" ? <>{v.text}<Cite refs={v.refs} /></> : v ?? null);
 
 const STAGES = ["food", "mouth", "stomach", "small-intestine", "enterocyte", "lymph", "blood", "liver", "tissue", "cell", "exit"];
@@ -99,7 +101,7 @@ export default function DeepCard({ card }) {
             {card.pathways.map((p, i) => (
               <div key={i} className="dc-item"><h4 className="dc-h4">{p.name}</h4>{p.reactome && <p className="dc-meta"><a href={`https://reactome.org/content/detail/${p.reactome}`} target="_blank" rel="noreferrer">Reactome {p.reactome}</a></p>}
                 <Claim c={p.summary} />
-                <ol className="dc-list">{p.steps.map((s) => <li key={s.n}><b>{s.reaction}</b> · {[s.enzyme, s.cofactor && "cofactor " + s.cofactor, s.compartment, s.tissue].filter(Boolean).join(" · ")}<Cite refs={s.refs} />{s.ifFails?.text && <><br /><small><b>If it fails:</b> {s.ifFails.text}<Cite refs={s.ifFails.refs} /></small></>}</li>)}</ol>
+                <ol className="dc-list">{p.steps.map((s) => <li key={s.n}><b>{s.reaction}</b> · {[["", s.enzyme], ["cofactor ", s.cofactor], ["", s.compartment], ["", s.tissue]].filter(([, v]) => stated(v)).map(([label, v], k) => <span key={k}>{k > 0 && " · "}{label}<T v={v} /></span>)}<Cite refs={s.refs} />{s.ifFails?.text && <><br /><small><b>If it fails:</b> {s.ifFails.text}<Cite refs={s.ifFails.refs} /></small></>}</li>)}</ol>
               </div>))}
           </Fold>
           <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>

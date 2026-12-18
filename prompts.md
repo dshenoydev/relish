@@ -691,3 +691,9 @@ His full message is in that file. Summary of the asks, in his order:
 - 10:25 UTC ask: live on v2 and og. Tick or ring on every article link; kept in this browser only; checklists use the same mark.
   Progress-monitoring study (PubMed 26479070) read as abstract only and the open copy timed out, so it is not cited on the site.
 - 31 of 78 deep nutrient cards live (phenylalanine refused: no independent check yet).
+
+## 2026-12-18 ~09:35 UTC: landing page in 3D with pages peeking out (relayed by master-session-maker)
+Amit's words, verbatim, sent with https://v2.relish-nutrient-atlas.pages.dev/ :
+
+> Landing page should pop out each of the 4 things and show example articles or pages peaking
+> out in rotation passively; 3D, and most thumbnails should have animations

@@ -1,6 +1,13 @@
 # STATE: where Relish is right now (2026-12-17)
 Older detail, word for word: `docs/state-archive-2026-12.md`.
 
+## UPDATE 2026-12-18: committed, NOT yet deployed (read first)
+- **43 of 78 deep cards** committed in work-v2 and work-og (vitamins A, D, E refused: no independent check yet). Pathway steps fixed.
+- **Certified: added Singapore and Dubai** dietitian routes (quotes checked word for word; sources carry their own read date).
+- **To ship:** build+deploy v2 then og, then cards-live on a few new cards (omega-3-dha, glycine) and open /certified/sg-dietitian
+  and /certified/ae-dietitian. Held because the guard reads WARN (disk only, D: under 1 GB) and the master said nothing heavy until OK.
+- New Zealand: the board's site answered 503 twice on 2026-12-18, so no route yet. EU: not started. Canada: held.
+
 ## UPDATE 2026-12-17 evening: word pop-ups, read ticks, 31 cards (read first)
 - Pop-ups: `src/glossary/{Term,PageTerms,figures}.jsx`; new cards in `scripts/glossary/science/*.txt` -> `node scripts/glossary/build-science.mjs`;
   `node scripts/glossary/find-unmarked.mjs` must say 0 / 0 / 0 (run after `vite build` + prerender). Live test `scripts/ui/regress/terms.mjs`.

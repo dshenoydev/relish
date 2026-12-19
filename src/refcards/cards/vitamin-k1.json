@@ -1,0 +1,1730 @@
+{
+  "schema": 1,
+  "id": "vitamin-k1",
+  "term": "Vitamin K1 (phylloquinone)",
+  "updated": "2026-12-19",
+  "attach": {
+    "nutrient": "vitamin-k1"
+  },
+  "base": {
+    "text": "[[Borrowed from the machinery of photosynthesis|k1-photo]], it lets your [[clotting proteins|k1-clot]] [[grip calcium|k1-gla]].",
+    "from": "src/nutrients/data/vitamin-k1.json#lede.real"
+  },
+  "carousel": [
+    {
+      "id": "k1-itself",
+      "slot": "itself",
+      "title": "A leaf molecule with a long tail",
+      "line": {
+        "t": "Vitamin K1 has a flat two-ring head on a long oily tail. Plants make it; [[green leaves|k1-photo]] carry most of what we eat.",
+        "src": [
+          "s3:9",
+          "s3:8",
+          "s1:1"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/vitamin-k1/PQN-ideal.sdf",
+        "format": "sdf",
+        "label": "Phylloquinone: the ring head and the long phytyl tail",
+        "credit": "wwPDB Chemical Component Dictionary, PQN",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/PQN"
+      },
+      "layer": "k1-structure"
+    },
+    {
+      "id": "k1-main",
+      "slot": "main-job",
+      "title": "The switch for clotting factors",
+      "line": {
+        "t": "Liver cells make [[clotting factors|k1-clot]] that need vitamin K to turn some glutamate pieces into [[Gla, which grips calcium|k1-gla]].",
+        "src": [
+          "s2:0",
+          "s2:14"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "vitamin-k-cycle",
+        "figureSpec": "A closed loop drawn on a cell-membrane band (the endoplasmic reticulum). Three labelled states of vitamin K in a ring: reduced vitamin K (hydroquinone), vitamin K epoxide, and a quinone between epoxide and hydroquinone. Top arrow: reduced K + O2 + CO2 turns a protein's Glu into Gla (carboxylase). Return arrows: epoxide to quinone to hydroquinone, labelled VKORC1, with cysteine thiols supplying electrons. A red bar marks where warfarin blocks VKORC1. Shows facts: s2:cycle1, s2:cycle2, s2:superbase, s2:tworx, s2:warftarget, s2:uncouple."
+      },
+      "layer": "k1-clot"
+    },
+    {
+      "id": "k1-other",
+      "slot": "other-jobs",
+      "title": "Bone and artery proteins too",
+      "line": {
+        "t": "The same step switches on [[matrix Gla protein and osteocalcin|k1-artery]], proteins in artery walls and bone.",
+        "src": [
+          "s1:48",
+          "s1:49"
+        ]
+      },
+      "media": null,
+      "layer": "k1-artery"
+    },
+    {
+      "id": "k1-zeit",
+      "slot": "zeitgeist",
+      "title": "The greens and blood-thinner question",
+      "line": {
+        "t": "People on [[warfarin|k1-warfarin]] hear 'watch your greens'. The NIH fact sheet's wording is to keep intake consistent, because sudden swings change the drug's effect.",
+        "src": [
+          "s1:13"
+        ]
+      },
+      "media": null,
+      "layer": "k1-warfarin"
+    },
+    {
+      "id": "k1-short-s",
+      "slot": "short",
+      "title": "Who ends up short",
+      "line": {
+        "t": "Real deficiency is rare in healthy adults. Newborns and people who cannot absorb fat well are the usual exceptions.",
+        "src": [
+          "s1:14",
+          "s1:45"
+        ]
+      },
+      "media": null,
+      "layer": "k1-short"
+    },
+    {
+      "id": "k1-kitchen",
+      "slot": "kitchen",
+      "title": "Greens plus a little oil",
+      "line": {
+        "t": "Leaf vitamin K is bound inside chloroplasts, so far less is absorbed from spinach than from a tablet. Some [[fat in the meal|k1-fat]] helps.",
+        "src": [
+          "s1:5",
+          "s1:6",
+          "s1:7"
+        ]
+      },
+      "media": {
+        "type": "image",
+        "src": "/refcards/vitamin-k1/spinach.jpg",
+        "alt": "Spinach plants in flower, dark green leaves on upright stems.",
+        "w": 330,
+        "h": 430,
+        "credit": "Rasbak, Wikimedia Commons",
+        "licence": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_Spinazie_bloeiend.jpg"
+      },
+      "layer": "k1-fat"
+    },
+    {
+      "id": "k1-foods-s",
+      "slot": "foods",
+      "title": "What carries it",
+      "line": {
+        "t": "Leafy greens carry the most K1, oils some, and animal foods little. Natto, a fermented soy food, is very high in menaquinone.",
+        "src": [
+          "s1:32",
+          "s1:34",
+          "s1:33"
+        ]
+      },
+      "media": null,
+      "layer": "k1-foods"
+    },
+    {
+      "id": "k1-word-s",
+      "slot": "word",
+      "title": "K is for Koagulation",
+      "line": {
+        "t": "The K comes from the word 'Koagulation': the vitamin was found in the 1930s as a factor needed for blood coagulation.",
+        "src": [
+          "s3:0"
+        ]
+      },
+      "media": null,
+      "layer": "k1-word"
+    }
+  ],
+  "layers": {
+    "k1-photo": {
+      "id": "k1-photo",
+      "kind": "explain",
+      "title": "Why a leaf makes it",
+      "body": [
+        {
+          "t": "In plants, vitamin K1 is a working part of photosynthesis. Inside each [[photosystem I|k1-photo-evidence]], one of the leaf's light-catching machines, two K1 molecules pass electrons along one at a time.",
+          "src": [
+            "s3:3",
+            "s3:16"
+          ]
+        },
+        {
+          "t": "Because that is where the vitamin is needed, the highest levels are in leaves, including green vegetables. That is why [[leafy greens|k1-foods]] are our main dietary source of K1.",
+          "src": [
+            "s3:2",
+            "s1:1"
+          ]
+        },
+        {
+          "t": "The plant does not use it the way we do. No Gla proteins and no vitamin K-dependent carboxylase genes were found in plant genomes, so the same molecule does a different job in a leaf and in a liver.",
+          "src": [
+            "s3:5"
+          ]
+        },
+        {
+          "t": "A few photosynthetic species skip K1 altogether and use menaquinone-4 in photosystem I instead.",
+          "src": [
+            "s3:10"
+          ]
+        },
+        {
+          "t": "Photosystem I is a cluster of proteins and pigments in the leaf's chloroplast membrane. Light knocks an electron loose and a chain of molecules, K1 among them, hands it on.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "Our card gives only the parts of photosynthesis that the review states plainly; it is a short summary of a long topic.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-photo-evidence": {
+      "id": "k1-photo-evidence",
+      "kind": "evidence",
+      "title": "How we know K1 works inside the leaf",
+      "body": [
+        {
+          "t": "These are experiments described in one 2026 review that we read in full. We did not open the original papers, so each entry says what the review reports and nothing more.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Guergova-Kuras et al. (2001), as described in Kruk J, Nowicka B, Szymańska R, Gabruk M (2026)",
+          "year": 2001,
+          "system": "Mutants of Chlamydomonas, a single-celled green alga, with amino acids next to each of the two K1 molecules in photosystem I substituted. Numbers beyond the rate ratio are not in our copy.",
+          "did": "Changed the protein around each K1 molecule and watched how electrons moved down each of the two sides (branches A and B).",
+          "found": "Both sides carry electrons, but the transfer rate through branch B is over ten times slower than through branch A.",
+          "caveats": [
+            {
+              "t": "We know this only through a review; the original paper, its group sizes and its controls were not opened.",
+              "ours": true
+            },
+            {
+              "t": "The review says it was not known beforehand whether both branches were really active; this experiment is what settled it.",
+              "src": [
+                "s3:17"
+              ]
+            }
+          ],
+          "src": [
+            "s3:4"
+          ]
+        },
+        {
+          "who": "Gawroński et al. (2013), as described in Kruk J, Nowicka B, Szymańska R, Gabruk M (2026)",
+          "year": 2013,
+          "system": "The Arabidopsis ics1 mutant (a small mustard-family plant lacking one of two genes needed early in K1 manufacture). Further numbers are not in our copy.",
+          "did": "Measured K1 and several photosynthetic properties in the mutant against normal plants.",
+          "found": "The mutant had 58% of normal K1 relative to chlorophyll and was affected in several photosynthetic measurements.",
+          "caveats": [
+            {
+              "t": "The same enzyme step also feeds salicylic acid, so the mutant may differ for reasons beyond K1.",
+              "src": [
+                "s3:7"
+              ]
+            }
+          ],
+          "src": [
+            "s3:6"
+          ]
+        },
+        {
+          "who": "Furt et al. (2010), as described in Kruk J, Nowicka B, Szymańska R, Gabruk M (2026)",
+          "year": 2010,
+          "system": "The Arabidopsis protein LTO1, produced in yeast and tested in vitro (outside a living plant).",
+          "did": "Offered the protein different quinones (K1, menaquinone-4, plastoquinone-9, ubiquinone-10) and, in a separate test, K1 epoxide and warfarin.",
+          "found": "LTO1 reduced K1 and MK-4 but not plastoquinone-9 or ubiquinone-10. Unlike the human enzyme it showed no activity with K1 epoxide and was resistant to warfarin.",
+          "caveats": [
+            {
+              "t": "The review points out that how K1 is re-oxidised after LTO1 reduces it is an open question.",
+              "src": [
+                "s3:13"
+              ]
+            },
+            {
+              "t": "Made in yeast and tested in a dish; what it does inside a living leaf is inferred.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s3:11",
+            "s3:12"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "k1-structure": {
+      "id": "k1-structure",
+      "kind": "explain",
+      "title": "What the molecule is",
+      "body": [
+        {
+          "t": "Vitamin K is a family built on one head, a two-ring unit called a [[naphthoquinone|k1-cycle]]. K1 (phylloquinone) carries a tail of four isoprene units, mostly single-bonded; the [[menaquinones (K2)|k1-forms]] carry tails of different lengths with more double bonds.",
+          "src": [
+            "s3:9",
+            "s3:8",
+            "s1:53"
+          ]
+        },
+        {
+          "t": "The reference structure in the wwPDB database gives phylloquinone as C31H46O2, about 451 daltons. A dalton is the unit atoms are weighed in; a water molecule is 18.",
+          "src": [
+            "s6:0"
+          ]
+        },
+        {
+          "t": "A molecule that oily is absorbed like dietary fat: bile and pancreatic enzymes pack it into tiny fat droplets called mixed micelles, and it then rides in fat carriers (chylomicrons, then lipoproteins) to the liver.",
+          "src": [
+            "s1:50",
+            "s1:51"
+          ]
+        },
+        {
+          "t": "Very little is held in reserve: the body keeps only about 30% to 40% of an oral dose and loses the rest through urine and bile, which is why the [[recycling loop|k1-cycle]] matters.",
+          "src": [
+            "s1:4",
+            "s1:54"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "The 3D model on the slide is the wwPDB's idealised geometry, not a measured structure of the molecule at work.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-clot": {
+      "id": "k1-clot",
+      "kind": "pathway",
+      "title": "How vitamin K switches on clotting",
+      "body": [
+        {
+          "t": "Clotting is a chain of cuts: proteins slice each other in turn until a fibrin clot seals the wound. The liver makes the vitamin K-dependent players, factors II (prothrombin), VII, IX and X, and releases them into blood.",
+          "src": [
+            "s2:13",
+            "s4:6",
+            "s1:52"
+          ]
+        },
+        {
+          "t": "Some of the vitamin K-dependent proteins are brakes, not accelerators: protein C, protein S and protein Z suppress the cascade once the clot has formed. So vitamin K-dependent proteins work on both sides of the balance.",
+          "src": [
+            "s2:41",
+            "s4:6"
+          ]
+        },
+        {
+          "t": "The steps below are the journey of one new clotting protein. For where each claim comes from, open [[the experiments|k1-clot-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "A new clotting protein is built in the liver. It carries a stretch of about 45 amino acids, the Gla domain, in which several glutamate (Glu) pieces are still plain.",
+          "where": "liver cell",
+          "src": [
+            "s4:5"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Inside the endoplasmic reticulum, the cell's protein-folding compartment, a membrane enzyme (the carboxylase) grabs the protein and, using reduced vitamin K, [[turns Glu into Gla|k1-gla]].",
+          "where": "endoplasmic reticulum",
+          "src": [
+            "s2:1",
+            "s2:2"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "The finished protein travels on to the Golgi, the cell's packing station, and is secreted into blood.",
+          "where": "Golgi, then blood",
+          "src": [
+            "s4:7"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Gla pieces let the protein take a calcium-dependent shape and stick to fatty membrane surfaces (phospholipids), which is where the clotting chain runs.",
+          "where": "blood, on a membrane",
+          "src": [
+            "s4:4",
+            "s2:9"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "Without enough working vitamin K the protein is still made, but under-carboxylated, so clotting is reduced.",
+          "where": "blood",
+          "src": [
+            "s5:0"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "Newborn and drug effects on this chain are on the [[short|k1-short]] and [[warfarin|k1-warfarin]] layers; the chain itself is the same in every case.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-clot-evidence": {
+      "id": "k1-clot-evidence",
+      "kind": "evidence",
+      "title": "How we know vitamin K and clotting are linked",
+      "body": [
+        {
+          "t": "Three kinds of evidence: the old animal observation, a rare human gene disease, and mice missing one gene. Each is described by a review we read in full.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Original authors not named in the review text we read; reported in Berkner KL, Runge KW (2022)",
+          "year": null,
+          "system": "Chicks fed a diet with no fat (a 'lipid-free diet'). Group sizes and dates are not given in our copy.",
+          "did": "Fed chicks a lipid-free diet and watched what happened to their blood.",
+          "found": "The chicks bled. This haemorrhagic response is how vitamin K was first tied to clotting.",
+          "caveats": [
+            {
+              "t": "Our copy of this classic result is one sentence with no numbers, group sizes or dates; the original papers were not opened.",
+              "ours": true
+            },
+            {
+              "t": "Another review we read dates the discovery to the 1930s and gives the name's origin on the [[word layer|k1-word]].",
+              "src": [
+                "s3:0"
+              ]
+            }
+          ],
+          "src": [
+            "s2:12"
+          ]
+        },
+        {
+          "who": "Napolitano M, Mariani G, Lapecorella M (review); first case reported in 1966, authors not named in our copy",
+          "year": 1966,
+          "system": "An infant girl with bleeding from the first days of life, then later cases collected in the review.",
+          "did": "Measured clotting factors in plasma and looked for liver disease or poor absorption.",
+          "found": "Factors II, VII, IX and X were low or undetectable with no liver disease or malabsorption. Later cases traced the cause to a fault in the carboxylase gene (type 1) or the VKORC1 recycling enzyme (type 2).",
+          "caveats": [
+            {
+              "t": "Very rare: fewer than 30 families worldwide, so the picture rests on single case reports and small series.",
+              "src": [
+                "s4:0",
+                "s4:9"
+              ]
+            },
+            {
+              "t": "How severe the bleeding is depends on dietary vitamin K and gut bacteria as well as on the gene fault.",
+              "src": [
+                "s4:8"
+              ]
+            }
+          ],
+          "src": [
+            "s4:1",
+            "s4:2",
+            "s4:3",
+            "s4:11"
+          ]
+        },
+        {
+          "who": "Mouse knockout studies, as described in Berkner KL, Runge KW (2022); originals not named in our copy",
+          "year": null,
+          "system": "Mice bred to lack either the carboxylase gene or the VKORC1 gene.",
+          "did": "Followed the mice after birth.",
+          "found": "Mice lacking either gene die around birth from haemorrhaging.",
+          "caveats": [
+            {
+              "t": "A whole-body knockout shows the genes are essential in mice, not how much dietary vitamin K a person needs.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s2:18"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "k1-gla": {
+      "id": "k1-gla",
+      "kind": "pathway",
+      "title": "Turning Glu into Gla",
+      "body": [
+        {
+          "t": "The carboxylase is an enzyme stuck in the membrane of the endoplasmic reticulum. Vitamin K is oily and sits in the same membrane, so the two can meet. One carboxylase serves every vitamin K-dependent protein.",
+          "src": [
+            "s2:7",
+            "s2:19"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "The enzyme combines oxygen with reduced vitamin K to make a 'superbase', a molecule so hungry for a hydrogen that it can pull one off a glutamate (Glu).",
+          "where": "ER membrane",
+          "src": [
+            "s2:4"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "That leaves Glu with a negatively charged carbon (a carbanion). It attacks carbon dioxide (CO2) and becomes Gla, glutamate carrying one extra carboxyl (-COO⁻) group.",
+          "where": "ER membrane",
+          "src": [
+            "s2:4",
+            "s2:0"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "The vitamin ends up as vitamin K epoxide and must be recycled: that is [[the vitamin K cycle|k1-cycle]].",
+          "where": "ER membrane",
+          "src": [
+            "s2:2"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "A safety catch: the enzyme will not make the superbase unless a Glu is present, which stops it attacking other molecules by mistake.",
+          "where": "ER membrane",
+          "src": [
+            "s2:5",
+            "s2:6"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "Clotting proteins have 9 to 13 Gla pieces in a row. Together they hold several calcium ions in an organised network, and the domain can dock in a cell membrane. [[Why Gla grips calcium|k1-calcium]].",
+          "where": "protein surface",
+          "src": [
+            "s2:10",
+            "s2:8",
+            "s2:9"
+          ]
+        },
+        {
+          "n": 6,
+          "t": "To finish a whole row the enzyme stays attached to its protein while it converts many Glu in a row, [[like DNA polymerase staying on DNA|k1-gla-evidence]].",
+          "where": "ER membrane",
+          "src": [
+            "s2:38",
+            "s2:29"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "Most of the finer control of this enzyme is still being mapped; the steps above are the core mechanism the review states.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-calcium": {
+      "id": "k1-calcium",
+      "kind": "explain",
+      "title": "Why Gla grips calcium",
+      "body": [
+        {
+          "t": "Gla proteins adopt a calcium-dependent shape that lets them bind fatty membrane surfaces, and the Gla pieces form an organised network of contacts with several calcium ions.",
+          "src": [
+            "s4:4",
+            "s2:8"
+          ]
+        },
+        {
+          "t": "Our reading of the chemistry, which the sources do not spell out: a calcium ion carries two positive charges, and each Gla piece carries two negative carboxyl groups side by side, so a row of them makes a pocket where opposite charges can hold the ion. Plain glutamate has only one such group, a much weaker grip.",
+          "ours": true
+        },
+        {
+          "t": "Osteocalcin, a bone protein, has only three Gla pieces; there each one holds a single calcium in bone mineral (hydroxyapatite), a different arrangement from the clotting factors.",
+          "src": [
+            "s2:17"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "The charge story is textbook chemistry applied to this case; none of our sources measured it for each protein, so treat it as a model, not a result.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-gla-evidence": {
+      "id": "k1-gla-evidence",
+      "kind": "evidence",
+      "title": "How we know the enzyme holds on",
+      "body": [
+        {
+          "t": "The experiments here come from the lab that proposed the idea, as summarised in their own 2022 review. We have not seen an independent copy of them.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Berkner KL, Runge KW (their challenge assay, as described in their 2022 review)",
+          "year": 2022,
+          "system": "A factor IX-carboxylase complex mixed with a distinguishable vitamin K-dependent protein present in large excess. Preparation details are not in our copy.",
+          "did": "Asked whether the factor IX in the complex was carboxylated before or alongside the 'challenge' protein. If the enzyme let go between steps, the two would compete.",
+          "found": "Factor IX in the complex was unaffected by the challenge protein and became fully carboxylated; the challenge protein was carboxylated only after it. So the enzyme holds on until the job is done.",
+          "caveats": [
+            {
+              "t": "Release of the finished protein is only 5–6 fold slower than catalysis, so the normal enzyme may sometimes let go of partly carboxylated protein.",
+              "src": [
+                "s2:30",
+                "s2:31"
+              ]
+            },
+            {
+              "t": "An older estimate of 3000-fold came from small peptides, which the review argues are poor stand-ins for whole proteins.",
+              "src": [
+                "s2:32"
+              ]
+            },
+            {
+              "t": "This is the review authors' own work as they summarise it; we found no independent repeat in the sources we read.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s2:28",
+            "s2:29"
+          ]
+        },
+        {
+          "who": "Berkner KL, Runge KW (as described in their 2022 review)",
+          "year": 2022,
+          "system": "A carboxylase carrying the Val255Met change, from a patient with 'PXE-like' disease (skin calcification with mild bleeding). One patient's mutation.",
+          "did": "Ran the same challenge assay on the mutant enzyme.",
+          "found": "Unlike normal enzyme, the mutant carboxylated the protein in the complex at the same time as the challenge protein. That gave partially carboxylated protein with much reduced activity, which the review says explains the clotting and calcification problems in the patient.",
+          "caveats": [
+            {
+              "t": "Another study, using an antibody that detects Gla, concluded this mutant has normal carboxylation; the review says that antibody could miss partial carboxylation.",
+              "src": [
+                "s2:36"
+              ]
+            },
+            {
+              "t": "One mutation from one patient family; the review itself calls this the first demonstration that a mutation can impair processivity.",
+              "src": [
+                "s2:35"
+              ]
+            }
+          ],
+          "src": [
+            "s2:33",
+            "s2:34",
+            "s2:37",
+            "s2:52",
+            "s2:53"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "k1-cycle": {
+      "id": "k1-cycle",
+      "kind": "pathway",
+      "title": "The recycling loop",
+      "body": [
+        {
+          "t": "Vitamin K is scarce, and every Glu-to-Gla step uses it up. So the cell recycles the same molecules again and again, in a loop called the vitamin K cycle. [[How we know how it works|k1-cycle-evidence]].",
+          "src": [
+            "s2:3",
+            "s1:54"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Each Glu-to-Gla step turns reduced vitamin K (the hydroquinone) into vitamin K epoxide.",
+          "where": "ER membrane",
+          "src": [
+            "s2:2"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "An enzyme called VKORC1 gives electrons back to the epoxide in two steps, with a quinone in between, regenerating the hydroquinone.",
+          "where": "ER membrane",
+          "src": [
+            "s2:22"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "The electrons come from a relay of cysteine thiols (sulfur-hydrogen groups). Each use turns thiols into disulfide bonds (sulfur-sulfur), so the enzyme itself must be reset by another protein.",
+          "where": "ER membrane",
+          "src": [
+            "s2:20",
+            "s2:21"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Two close relatives exist, VKORC1 and VKORC1L1. VKORC1 is the main one that matters for clotting after birth.",
+          "where": "ER membrane",
+          "src": [
+            "s2:19",
+            "s2:23"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "[[Warfarin, a blood thinner, blocks this step|k1-warfarin]], so the supply of reduced vitamin K dries up.",
+          "where": "ER membrane",
+          "src": [
+            "s2:11",
+            "s2:26"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "Why a cell needs two reductases in the loop is still being argued; see the review's open questions on the warfarin and rescue layers.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-cycle-evidence": {
+      "id": "k1-cycle-evidence",
+      "kind": "evidence",
+      "title": "How we know the loop and its drug target",
+      "body": [
+        {
+          "t": "One experiment is described second-hand through a review; the other is a primary paper we read in full.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Dominant-negative VKORC1 mutant studies, as described in Berkner KL, Runge KW (2022); originals not named in our copy",
+          "year": null,
+          "system": "Cells producing an inactive VKORC1 mutant together with normal VKORC1. Details are not in our copy.",
+          "did": "Mixed inactive and normal VKORC1 and measured epoxide reduction and carboxylation.",
+          "found": "The inactive mutant was 'dominant negative' with normal VKORC1: epoxide reduction and carboxylation both fell. That fits VKORC1 working as a pair.",
+          "caveats": [
+            {
+              "t": "The idea that the pair hands the quinone intermediate from one partner to the other is a hypothesis the review words as 'may'.",
+              "src": [
+                "s2:24"
+              ]
+            }
+          ],
+          "src": [
+            "s2:25"
+          ]
+        },
+        {
+          "who": "Müller E, Keller A, Fregin A, Müller CR, Rost S",
+          "year": 2014,
+          "system": "Human kidney-derived cells (HEK 293) making human clotting factor IX together with one of 12 VKORC1 variants found in warfarin-resistant rats and mice; each variant transfected at least four times.",
+          "did": "Treated cells with 0, 0.01, 0.03, 0.1 or 0.3 micromolar warfarin and measured how active the secreted factor IX was in factor-depleted plasma.",
+          "found": "Without warfarin, all variants gave about the same or higher factor IX activity than normal VKORC1, and most were insensitive to all four warfarin doses. Three (Arg12Trp, Arg61Leu, Glu67Lys) were only slightly more active at the top two doses.",
+          "caveats": [
+            {
+              "t": "The assay measures VKORC1 only indirectly, through how active the clotting factor made is.",
+              "src": [
+                "s5:8"
+              ]
+            },
+            {
+              "t": "Human VKORC1 was used in human cells to isolate each change, so wild-animal genetic background is left out.",
+              "src": [
+                "s5:11"
+              ]
+            },
+            {
+              "t": "Each of the weaker variants alone may give only minor resistance; strong resistance may need a combination.",
+              "src": [
+                "s5:7"
+              ]
+            }
+          ],
+          "src": [
+            "s5:1",
+            "s5:2",
+            "s5:3",
+            "s5:4",
+            "s5:5",
+            "s5:6"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "k1-warfarin": {
+      "id": "k1-warfarin",
+      "kind": "pathway",
+      "title": "Warfarin and the steady plate",
+      "body": [
+        {
+          "t": "Warfarin is a blood-thinning medicine. It works by blocking VKORC1, so vitamin K cannot be fully recycled and clotting factors come out under-carboxylated.",
+          "src": [
+            "s2:11",
+            "s5:0"
+          ]
+        },
+        {
+          "t": "More exactly, warfarin 'uncouples' the two steps of the recycling: it blocks the quinone-to-hydroquinone step far more strongly than the epoxide step, and it dampens but does not abolish VKORC1. How it does this is not known.",
+          "src": [
+            "s2:26",
+            "s2:27",
+            "s2:48"
+          ]
+        },
+        {
+          "t": "Because the drug and the vitamin pull on the same loop, the NIH fact sheet says people taking warfarin need a consistent vitamin K intake: sudden changes can raise or lower the drug's effect. The advice is steadiness, not zero.",
+          "src": [
+            "s1:13"
+          ]
+        },
+        {
+          "t": "[[Resistance in rats and mice|k1-cycle-evidence]] and [[how a big dose of vitamin K rescues an overdose|k1-rescue]] are the two ways this story gets harder.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "This card describes what the sources say, not what anyone should do. Anyone taking warfarin follows their own clinician's instructions.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-rescue": {
+      "id": "k1-rescue",
+      "kind": "puzzle",
+      "title": "Puzzle: how does vitamin K rescue a warfarin overdose?",
+      "body": [
+        {
+          "t": "In some patients, bleeding during warfarin treatment is reversed by vitamin K. The quinone form given in large amounts would not need VKORC1 recycling if some other quinone reductase could supply the reduced vitamin K.",
+          "src": [
+            "s2:42",
+            "s2:43"
+          ]
+        },
+        {
+          "t": "Two candidates have been ruled out or look ruled out: one enzyme (VKORC1L1) by studies in mice, and the older suspect NQO1, which appears to be excluded by knockout mice. A warfarin-resistant quinone reductase activity has been shown in liver, but its identity is not settled.",
+          "src": [
+            "s2:44",
+            "s2:47",
+            "s2:51"
+          ]
+        },
+        {
+          "t": "Even the basics are argued. Some studies say warfarin binding to VKORC1 can be reversed by vitamin K; others conclude the inhibition is noncompetitive and irreversible. A direct test of which reductase does the rescue would settle it.",
+          "src": [
+            "s2:45",
+            "s2:46"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Not found by reading the sources in this card: a published identification of the quinone reductase that supplies the rescue."
+      ]
+    },
+    "k1-artery": {
+      "id": "k1-artery",
+      "kind": "pathway",
+      "title": "Bone and artery proteins",
+      "body": [
+        {
+          "t": "Vitamin K also switches on proteins outside the clotting system. Matrix Gla protein (MGP) is found in artery walls, bone and cartilage; osteocalcin is a bone protein.",
+          "src": [
+            "s1:48",
+            "s1:49"
+          ]
+        },
+        {
+          "t": "MGP holds back calcification, calcium crystals forming where they should not. Mice without it die shortly after birth from massive artery calcification, and in people MGP mutations cause Keutel syndrome, with abnormal cartilage calcification.",
+          "src": [
+            "s2:15",
+            "s2:39"
+          ]
+        },
+        {
+          "t": "[[What the trials say|k1-artery-evidence]] is more mixed than the mechanism suggests, and some of it is an [[open question|k1-bone-puzzle]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "A clean mechanism in mice does not by itself show that ordinary eating changes bone or artery outcomes in people; the next layer is where that question is tested.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-artery-evidence": {
+      "id": "k1-artery-evidence",
+      "kind": "evidence",
+      "title": "What the bone and artery evidence shows",
+      "body": [
+        {
+          "t": "Animal results come through a review; the human trials come through the NIH fact sheet, which names the original papers in its reference list. We did not open the originals.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Mouse studies, as described in Berkner KL, Runge KW (2022); originals not named in our copy",
+          "year": null,
+          "system": "Mice lacking the MGP gene, and rodents given warfarin.",
+          "did": "Followed mice without MGP, and looked at the arteries of rodents on warfarin.",
+          "found": "Mice without MGP die shortly after birth with massive arterial calcification. Warfarin causes rapid arterial and aortic valve calcification in rodents, with less carboxylated MGP.",
+          "caveats": [
+            {
+              "t": "In people, warfarin therapy is associated with vascular and valve calcification, an association rather than a controlled trial.",
+              "src": [
+                "s2:40"
+              ]
+            },
+            {
+              "t": "Animal doses and total gene loss are far from normal human eating.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s2:15",
+            "s2:16"
+          ]
+        },
+        {
+          "who": "Cockayne S, Adamson J, Lanham-New S, Shearer MJ, Gilbody S, Torgerson DJ (as listed in the NIH fact sheet)",
+          "year": 2006,
+          "system": "A systematic review of 13 trials, mostly in Japan and in postmenopausal women, lasting 6 to 36 months.",
+          "did": "Pooled the trials of vitamin K supplements for bone density and fractures.",
+          "found": "12 of 13 trials reported better bone density with phylloquinone or MK-4. In the seven with fracture data, all used MK-4 at 15 or 45 mg a day, and fractures were reduced.",
+          "caveats": [
+            {
+              "t": "Those MK-4 doses are far above the amounts in the foods listed in the fact sheet table, so this says little about eating greens.",
+              "ours": true
+            },
+            {
+              "t": "Most trials were in Japan, in postmenopausal women.",
+              "src": [
+                "s1:19"
+              ]
+            }
+          ],
+          "src": [
+            "s1:16",
+            "s1:17",
+            "s1:18"
+          ]
+        },
+        {
+          "who": "Binkley N, Harke J, Krueger D, Engelke J, Vallarta-Ast N, Gemar D, et al. (as listed in the NIH fact sheet)",
+          "year": 2009,
+          "system": "381 postmenopausal women given 1 mg phylloquinone, 45 mg MK-4 or placebo daily for 12 months, all with calcium and vitamin D.",
+          "did": "Measured undercarboxylated osteocalcin and bone density of the spine and thigh bone.",
+          "found": "Both vitamin K groups had lower undercarboxylated osteocalcin than placebo, yet bone density did not differ among the groups.",
+          "caveats": [
+            {
+              "t": "Everyone also got calcium and vitamin D, which the fact sheet notes could partly explain why studies disagree.",
+              "src": [
+                "s1:23"
+              ]
+            }
+          ],
+          "src": [
+            "s1:20",
+            "s1:21",
+            "s1:22"
+          ]
+        },
+        {
+          "who": "Shea MK, O'Donnell CJ, Hoffmann U, Dallal GE, Dawson-Hughes B, Ordovas JM, et al. (as listed in the NIH fact sheet)",
+          "year": 2009,
+          "system": "388 healthy men and postmenopausal women aged 60 to 80, randomised to 500 mcg phylloquinone daily (with multivitamin, calcium and vitamin D) or the same without it, for 3 years.",
+          "did": "Measured coronary artery calcification.",
+          "found": "No significant difference overall. Among the 295 who followed the protocol, the vitamin K group had significantly less progression.",
+          "caveats": [
+            {
+              "t": "The benefit appeared only in the group who adhered to the protocol, a subgroup analysis; the authors made no clinical recommendations and called for larger studies.",
+              "src": [
+                "s1:27",
+                "s1:28"
+              ]
+            }
+          ],
+          "src": [
+            "s1:25",
+            "s1:26",
+            "s1:27"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "k1-bone-puzzle": {
+      "id": "k1-bone-puzzle",
+      "kind": "puzzle",
+      "title": "Puzzle: does vitamin K protect bones and arteries?",
+      "body": [
+        {
+          "t": "What is known: osteocalcin and MGP need vitamin K to work, and high blood levels of under-carboxylated osteocalcin are associated with lower bone density. But supplements that lower under-carboxylated osteocalcin have not always raised bone density.",
+          "src": [
+            "s1:65",
+            "s1:22",
+            "s1:21"
+          ]
+        },
+        {
+          "t": "In a Dutch observational study of 564 postmenopausal women, menaquinone intake, but not phylloquinone intake, was linked to less coronary calcification. Observation cannot separate vitamin K from everything else those women ate.",
+          "src": [
+            "s1:24"
+          ]
+        },
+        {
+          "t": "The NIH fact sheet summarises both fields as unsettled: it is unclear whether any form of vitamin K supplement reduces osteoporosis risk, and trials on artery calcification are inconclusive. The US FDA has not authorised a health claim.",
+          "src": [
+            "s1:30",
+            "s1:29",
+            "s1:64"
+          ]
+        },
+        {
+          "t": "What would settle it: large, long trials that give a nutritional amount of K1 or K2 without extra calcium and vitamin D in only one arm, in the groups most at risk (older adults, kidney patients).",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Not found by reading the sources in this card: a trial of K1 from food (not a supplement) on bone or artery outcomes."
+      ]
+    },
+    "k1-short": {
+      "id": "k1-short",
+      "kind": "short",
+      "title": "Who ends up short, and why",
+      "body": [
+        {
+          "t": "Real deficiency is very rare in healthy adults. It is usually limited to people with malabsorption disorders or drugs that interfere with vitamin K. For people eating a varied diet, intake low enough to change standard clotting tests is almost impossible.",
+          "src": [
+            "s1:14",
+            "s1:15"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [
+        {
+          "who": "Newborn babies",
+          "why": "Little vitamin K crosses the placenta, newborns have low clotting factors, and breast milk is low in it.",
+          "what": "Vitamin K deficiency bleeding (VKDB) can occur: bleeding at the umbilicus, gut, skin or nose. The late form at 2 to 12 weeks affects babies who are exclusively breastfed, and can show up as sudden bleeding in the brain. The American Academy of Pediatrics recommends a single injection of vitamin K1 at birth.",
+          "src": [
+            "s1:8",
+            "s1:45",
+            "s1:47",
+            "s1:9",
+            "s1:10",
+            "s1:46"
+          ]
+        },
+        {
+          "who": "People who cannot absorb fat well",
+          "why": "K1 is fat-soluble: it needs bile and pancreatic enzymes to be absorbed with fats.",
+          "what": "Cystic fibrosis, celiac disease, ulcerative colitis, short bowel syndrome and bariatric surgery can lower vitamin K status, though signs of deficiency may not appear.",
+          "src": [
+            "s1:50",
+            "s1:11",
+            "s1:58"
+          ]
+        },
+        {
+          "who": "People after long antibiotic courses",
+          "why": "Gut bacteria make [[menaquinones|k1-forms]]; antibiotics can kill them.",
+          "what": "Status can fall, though the NIH sheet says it matters mainly when antibiotics last beyond several weeks and intake is poor.",
+          "src": [
+            "s1:3",
+            "s1:12",
+            "s1:59"
+          ]
+        },
+        {
+          "who": "People born with a faulty carboxylase or VKORC1 gene",
+          "why": "The recycling loop or the carboxylation step itself does not work well.",
+          "what": "Hereditary combined deficiency of the vitamin K-dependent clotting factors (VKCFD): bleeding from mild to life-threatening, and bone and skeletal changes in some. Fewer than 30 families are known.",
+          "src": [
+            "s4:11",
+            "s4:10",
+            "s4:0",
+            "s4:12"
+          ]
+        }
+      ],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Prevalence of subclinical low vitamin K status in adults: not found by reading the sources in this card; the NIH sheet only says deficiency is very rare."
+      ]
+    },
+    "k1-fat": {
+      "id": "k1-fat",
+      "kind": "kitchen",
+      "title": "Greens plus a little oil",
+      "body": [
+        {
+          "t": "Leaf K1 is tightly bound to chloroplasts, the green compartments in leaves, so less is absorbed from greens than from oils or supplements. The NIH fact sheet gives 4% to 17% as much from spinach as from a tablet.",
+          "src": [
+            "s1:5",
+            "s1:6"
+          ]
+        },
+        {
+          "t": "Eating vegetables with some fat improves absorption, though the amount is still lower than from oils. This follows from K1 being fat-soluble: it rides in the fat droplets your gut builds from a meal.",
+          "src": [
+            "s1:7",
+            "s1:50"
+          ]
+        },
+        {
+          "t": "[[What one absorption study found|k1-absorb-evidence]]. The numbers behind the 4% to 17% figure are not in our copy of the fact sheet.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "k1-absorb-evidence": {
+      "id": "k1-absorb-evidence",
+      "kind": "evidence",
+      "title": "What we could check on absorption",
+      "body": [
+        {
+          "t": "Our evidence here is thin and we say so: one study, seen only through the NIH fact sheet.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Schurgers LJ, Teunissen KJ, Hamulyak K, Knapen MH, Vik H, Vermeer C (as listed in the NIH fact sheet)",
+          "year": 2007,
+          "system": "Healthy adults, details not in our copy; a comparison of synthetic vitamin K1 and a natto-derived menaquinone-7 supplement.",
+          "did": "Compared how well the two supplement forms were absorbed and how long they lasted.",
+          "found": "Both were well absorbed, but MK-7 has a longer half-life, meaning it stays in the blood longer.",
+          "caveats": [
+            {
+              "t": "This compared two supplements with each other, not greens with a tablet.",
+              "ours": true
+            },
+            {
+              "t": "The fact sheet notes data on the absorption of different forms are limited.",
+              "src": [
+                "s1:62"
+              ]
+            }
+          ],
+          "src": [
+            "s1:62"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The experiment behind '4% to 17% as much from spinach as from a tablet': not found by reading the sources in this card (the fact sheet cites a reference book we did not open)."
+      ]
+    },
+    "k1-foods": {
+      "id": "k1-foods",
+      "kind": "foods",
+      "title": "Where it is found, to scale",
+      "body": [
+        {
+          "t": "Leafy greens, some fruits and vegetable oils carry K1. The most common sources in the US diet are spinach, broccoli, iceberg lettuce and soybean and canola oil.",
+          "src": [
+            "s1:1",
+            "s1:32",
+            "s1:66"
+          ]
+        },
+        {
+          "t": "Meat, dairy and eggs carry little K1 but modest amounts of [[menaquinones|k1-forms]]; natto, fermented soybeans, has high amounts.",
+          "src": [
+            "s1:34",
+            "s1:33"
+          ]
+        },
+        {
+          "t": "The bars below mix forms: natto is MK-7, the egg, milk and salmon values are MK-4, and the rest are K1.",
+          "src": [
+            "s1:35",
+            "s1:42"
+          ]
+        },
+        {
+          "t": "What counts as enough is a [[reference intake|k1-adequate]], not a target to chase.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": {
+        "type": "bars",
+        "unit": "micrograms per serving",
+        "rows": [
+          {
+            "label": "Natto, 3 oz (as MK-7)",
+            "value": 850,
+            "text": "850 mcg"
+          },
+          {
+            "label": "Collards, frozen, boiled, ½ cup",
+            "value": 530,
+            "text": "530 mcg"
+          },
+          {
+            "label": "Spinach, raw, 1 cup",
+            "value": 145,
+            "text": "145 mcg"
+          },
+          {
+            "label": "Kale, raw, 1 cup",
+            "value": 113,
+            "text": "113 mcg"
+          },
+          {
+            "label": "Broccoli, chopped, boiled, ½ cup",
+            "value": 110,
+            "text": "110 mcg"
+          },
+          {
+            "label": "Soybean oil, 1 tbsp",
+            "value": 25,
+            "text": "25 mcg"
+          },
+          {
+            "label": "Olive oil, 1 tbsp",
+            "value": 8,
+            "text": "8 mcg"
+          },
+          {
+            "label": "Egg, hard boiled, 1 large (as MK-4)",
+            "value": 4,
+            "text": "4 mcg"
+          },
+          {
+            "label": "Milk, 2%, 1 cup (as MK-4)",
+            "value": 1,
+            "text": "1 mcg"
+          },
+          {
+            "label": "Salmon, sockeye, cooked, 3 oz (as MK-4)",
+            "value": 0.3,
+            "text": "0.3 mcg"
+          }
+        ],
+        "note": "Values are the NIH fact sheet's table, micrograms per serving. Forms differ: natto is MK-7, rows marked MK-4 are menaquinone-4, the rest are phylloquinone.",
+        "src": [
+          "s1:35",
+          "s1:36",
+          "s1:37",
+          "s1:38",
+          "s1:39",
+          "s1:40",
+          "s1:41",
+          "s1:42",
+          "s1:43",
+          "s1:44"
+        ]
+      },
+      "gaps": [
+        "Indian leafy greens (ponnaganni, drumstick leaves, fenugreek leaves): the Relish nutrient page quotes Indian Food Composition Tables values; not found by our reads, since we did not open a full-text IFCT vitamin K table for this card."
+      ]
+    },
+    "k1-adequate": {
+      "id": "k1-adequate",
+      "kind": "explain",
+      "title": "What 'adequate intake' means",
+      "body": [
+        {
+          "t": "For vitamin K the US reference is an Adequate Intake (AI), not a Recommended Dietary Allowance. There was too little evidence to set an average requirement, so the AI is based on what healthy groups actually eat.",
+          "src": [
+            "s1:60"
+          ]
+        },
+        {
+          "t": "The NIH fact sheet says most US diets contain an adequate amount, and that no upper limit is set because its potential for toxicity is low. The caution it gives is about the warfarin interaction.",
+          "src": [
+            "s1:61",
+            "s1:31",
+            "s1:13"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "An AI is an educated estimate, so a person below it is not automatically short; deficiency itself is judged by clotting tests, not by intake.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": []
+    },
+    "k1-forms": {
+      "id": "k1-forms",
+      "kind": "explain",
+      "title": "K1, K2 and the gut",
+      "body": [
+        {
+          "t": "K1 (phylloquinone) is the main dietary form, from green leafy vegetables. K2 is a series of menaquinones, MK-4 to MK-13, mostly made by bacteria and found in fermented and animal foods.",
+          "src": [
+            "s1:1",
+            "s1:53",
+            "s1:3"
+          ]
+        },
+        {
+          "t": "Your own tissues can turn K1 into MK-4 with no bacteria involved.",
+          "src": [
+            "s1:2"
+          ]
+        },
+        {
+          "t": "Gut bacteria also make long-chain menaquinones. Experts believe these meet some of the body's need, but [[how much they supply|k1-gut]] is unclear.",
+          "src": [
+            "s1:3",
+            "s1:55"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "k1-gut": {
+      "id": "k1-gut",
+      "kind": "puzzle",
+      "title": "Puzzle: how much does the gut supply?",
+      "body": [
+        {
+          "t": "What is known: bacteria in the large bowel make long-chain menaquinones, and experts believe they satisfy at least some of the body's need. How much the body obtains this way is unclear.",
+          "src": [
+            "s1:3",
+            "s1:55"
+          ]
+        },
+        {
+          "t": "A clue: people with plasma phylloquinone slightly below the normal range show no sign of deficiency, possibly because a blood K1 test does not count menaquinones from food and the large bowel. No normal range for menaquinones is available.",
+          "src": [
+            "s1:56",
+            "s1:57"
+          ]
+        },
+        {
+          "t": "What would settle it: a way to measure menaquinone absorption from the large bowel and a normal range for blood menaquinones.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Not found by reading the sources in this card: a measurement of how much menaquinone is absorbed from the colon in humans."
+      ]
+    },
+    "k1-word": {
+      "id": "k1-word",
+      "kind": "word",
+      "title": "K is for Koagulation",
+      "body": [
+        {
+          "t": "Vitamin K was discovered in the 1930s as a factor needed for blood coagulation, and is named from the word 'Koagulation'. By the end of that decade it had been purified, its structure worked out and the molecule made by chemical synthesis.",
+          "src": [
+            "s3:0",
+            "s3:1"
+          ]
+        },
+        {
+          "t": "The letter reflects the first job found, clotting in animals and people, though the same molecule does a different job in plants.",
+          "src": [
+            "s3:14",
+            "s3:16"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    }
+  },
+  "sources": {
+    "s1": {
+      "title": "Vitamin K: Fact Sheet for Health Professionals",
+      "authors": "NIH Office of Dietary Supplements",
+      "year": 2026,
+      "venue": "NIH Office of Dietary Supplements (fact sheet, updated October 22, 2026)",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+      "licence": "US government work (public domain)",
+      "read": "FULL",
+      "file": "ods-vitamink-hp",
+      "quotes": [
+        "Vitamin K functions as a coenzyme for vitamin K-dependent carboxylase, an enzyme that is required for the synthesis of proteins that are involved in hemostasis (blood clotting), bone metabolism, and other diverse physiological functions",
+        "Phylloquinone is present primarily in green leafy vegetables and is the main dietary form of vitamin K",
+        "MK-4 is unique in that it is produced by the body from phylloquinone via a conversion process that does not involve bacterial action",
+        "Almost all menaquinones, especially the long-chain menaquinones, are also produced by bacteria in the human gut",
+        "Based on phylloquinone measurements, the body retains only about 30% to 40% of an oral physiological dose, while about 20% is excreted in the urine and 40% to 50% is excreted in the feces via bile",
+        "Phylloquinone in plant foods is tightly bound to chloroplasts, so it is less bioavailable than that from oils or dietary supplements",
+        "the body absorbs only 4% to 17% as much phylloquinone from spinach as from a tablet",
+        "Consuming vegetables at the same time as some fat improves phylloquinone absorption from the vegetables, but the amount absorbed is still lower than that from oils.",
+        "Vitamin K transport across the placenta is poor, increasing the risk of vitamin K deficiency in newborn babies",
+        "Late VKDB occurs at age 2 to 12 weeks. It can occur in infants who are exclusively breastfed (due to the low vitamin K content of breast milk) and in infants with malabsorption problems",
+        "VKDB, especially late VKDB, can also manifest as sudden intracranial bleeding, which has a high mortality rate",
+        "People with malabsorption syndromes and other gastrointestinal disorders, such as cystic fibrosis, celiac disease, ulcerative colitis, and short bowel syndrome, might not absorb vitamin K properly",
+        "Antibiotics can destroy vitamin K-producing bacteria in the gut, potentially decreasing vitamin K status.",
+        "People who are taking warfarin and similar anticoagulants need to maintain a consistent intake of vitamin K from food and supplements because sudden changes in vitamin K intakes can increase or decrease the anticoagulant effect",
+        "Clinically significant vitamin K deficiency in adults is very rare and is usually limited to people with malabsorption disorders or those taking drugs that interfere with vitamin K metabolism",
+        "In healthy people consuming a varied diet, achieving a vitamin K intake low enough to alter standard clinical measures of blood coagulation is almost impossible",
+        "Thirteen trials were included in the systematic review, and 12 showed that supplementation with either phytonadione or MK-4 improved bone mineral density.",
+        "All of these trials used MK-4 at either 15 mg/day (one trial) or 45 mg/day (six trials).",
+        "MK-4 supplementation significantly reduced the rates of hip fractures, vertebral fractures, and all nonvertebral fractures.",
+        "Most of the trials were conducted in Japan and involved postmenopausal women; trial duration ranged from 6 to 36 months.",
+        "In one of these studies, 381 postmenopausal women received either 1 mg phylloquinone, 45 mg MK-4, or placebo daily for 12 months",
+        "However, there were no significant differences in bone mineral density of the lumbar spine or proximal femur among any of the treatment groups.",
+        "At the end of the study, participants who received either phylloquinone or MK-4 had significantly lower levels of undercarboxylated osteocalcin compared to those who received placebo.",
+        "The administration of vitamin D and/or calcium along with vitamin K could partly explain why some studies have found that vitamin K supplementation improves bone health while others have not.",
+        "In an observational study conducted in the Netherlands in 564 postmenopausal women, dietary menaquinone (but not phylloquinone) intake was inversely associated with coronary calcification",
+        "One randomized, double-blind clinical trial examined the effect of phylloquinone supplementation in 388 healthy men and postmenopausal women age 60 to 80 years",
+        "There was no significant difference in coronary artery calcification between the treatment and control groups.",
+        "However, among the 295 participants who adhered to the supplementation protocol, those in the treatment group had significantly less coronary artery calcification progression than those in the control group.",
+        "Based on these findings, the authors did not make any clinical recommendations, and they called for larger studies in other populations.",
+        "However, the results of clinical trials have been inconclusive, and more data are necessary to clarify the role of vitamin K in preventing vascular calcification.",
+        "Although vitamin K is involved in the carboxylation of osteocalcin, it is unclear whether supplementation with any form of vitamin K reduces the risk of osteoporosis.",
+        "Vitamin K does not have a Tolerable Upper Intake Level because it has a low potential for toxicity.",
+        "The most common sources of vitamin K in the U.S. diet are spinach; broccoli; iceberg lettuce; and fats and oils, particularly soybean and canola oil",
+        "Natto (a traditional Japanese food made from fermented soybeans) has high amounts of menaquinones",
+        "Meat, dairy foods, and eggs contain low levels of phylloquinone but modest amounts of menaquinones",
+        "Natto, 3 ounces (as MK-7) 850 708",
+        "Collards, frozen, boiled, ½ cup 530 442",
+        "Spinach, raw, 1 cup 145 121",
+        "Kale, raw, 1 cup 113 94",
+        "Broccoli, chopped, boiled, ½ cup 110 92",
+        "Soybean oil, 1 tablespoon 25 21",
+        "Olive oil, 1 tablespoon 8 7",
+        "Egg, hard boiled, 1 large (as MK-4) 4 3",
+        "Milk, 2%, 1 cup (as MK-4) 1 1",
+        "Salmon, sockeye, cooked, 3 ounces (as MK-4) 0.3 0",
+        "Vitamin K deficiency can occur during the first few weeks of infancy due to low placental transfer of phylloquinone, low clotting factor levels, and low vitamin K content of breast milk",
+        "the American Academy of Pediatrics recommends administering a single intramuscular dose of 0.5 to 1 milligram (mg) vitamin K1 at birth",
+        "VKDB is associated with bleeding in the umbilicus, gastrointestinal tract, skin, nose, or other sites",
+        "Matrix Gla protein (MGP), a vitamin K-dependent protein that is present in vascular smooth muscle, bone, and cartilage",
+        "Osteocalcin is another vitamin K-dependent protein that is present in bone and may be involved in bone mineralization or turnover",
+        "Like dietary lipids and other fat-soluble vitamins, ingested vitamin K is incorporated into mixed micelles via the action of bile and pancreatic enzymes, and it is absorbed by enterocytes of the small intestine",
+        "From there, vitamin K is incorporated into chylomicrons, secreted into the lymphatic capillaries, transported to the liver, and repackaged into very low-density lipoproteins",
+        "Prothrombin (clotting factor II) is a vitamin K-dependent protein in plasma that is directly involved in blood clotting.",
+        "Menaquinones have unsaturated isoprenyl side chains and are designated as MK-4 through MK-13, based on the length of their side chain",
+        "Vitamin K is rapidly metabolized and excreted, so only low levels of vitamin K are present in the blood and tissues.",
+        "Although the amount of vitamin K that the body obtains in this manner is unclear, experts believe that these menaquinones satisfy at least some of the body's requirement for vitamin K",
+        "People with plasma phylloquinone concentrations slightly below the normal range have no clinical indications of vitamin K deficiency, possibly because plasma phylloquinone concentrations do not measure the contribution of menaquinones from the diet and the large bowel",
+        "No data on normal ranges of menaquinones are available",
+        "Vitamin K status can also be low in patients who have undergone bariatric surgery, although clinical signs may not be present",
+        "Vitamin K supplements are usually not needed unless antibiotic use is prolonged (beyond several weeks) and accompanied by poor vitamin K intake",
+        "The FNB determined that there were insufficient data for an EAR, so they established AIs for all ages that are based on vitamin K intakes in healthy population groups",
+        "Most U.S. diets contain an adequate amount of vitamin K",
+        "One study found that both phytonadione and MK-7 supplements are well absorbed, but MK-7 has a longer half-life",
+        "Vitamin K, the generic name for a family of compounds with a common chemical structure of 2-methyl-1,4-naphthoquinone, is a fat-soluble vitamin",
+        "The U.S. Food and Drug Administration has not authorized a health claim for vitamin K in the United States.",
+        "Some research indicates that high serum levels of undercarboxylated osteocalcin are associated with lower bone mineral density",
+        "Food sources of phylloquinone include vegetables, especially green leafy vegetables; vegetable oils; and some fruits."
+      ]
+    },
+    "s2": {
+      "title": "Vitamin K-Dependent Protein Activation: Normal Gamma-Glutamyl Carboxylation and Disruption in Disease",
+      "authors": "Berkner KL, Runge KW",
+      "year": 2022,
+      "venue": "Int J Mol Sci",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9146348/",
+      "doi": "10.3390/ijms23105759",
+      "pmid": "35628569",
+      "pmcid": "PMC9146348",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC9146348",
+      "quotes": [
+        "Dietary vitamin K is used in virtually all tissues to activate vitamin K-dependent (VKD) proteins through the conversion of specific glutamyl (Glu) residues to carboxylated Glu (Gla)",
+        "VKD proteins are carboxylated in the endoplasmic reticulum during their secretion",
+        "The carboxylase generates Gla residues by using the oxygenation of reduced vitamin K, i.e., vitamin K hydroquinone, which becomes converted to vitamin K epoxide during the reaction",
+        "The vitamin K epoxide product is then recycled by a vitamin K oxidoreductase (VKOR) to regenerate the vitamin K hydroquinone, and this interconversion of reduced and oxidized vitamin K is referred to as the vitamin K cycle",
+        "The carboxylase catalyzes a reaction between oxygen and reduced vitamin K to generate a vitamin K superbase that abstracts a hydrogen from Glu, generating a Glu carbanion that then reacts with CO2 to form Gla",
+        "Specifically, vitamin K epoxidation does not occur unless Glu residues are present",
+        "This mechanism is important in preventing the vitamin K superbase from being formed and nonspecifically reacting with other molecules when Glu residues are not present.",
+        "The carboxylase is an integral membrane protein, which allows interaction with the hydrophobic vitamin K cofactor that is also membrane-embedded",
+        "VKD proteins contain multiple Gla residues, which form a highly organized network of contacts with several calcium ions",
+        "These studies show that the Gla domain inserts into the plasma membrane to facilitate protein-protein interactions important for the proteolytic reactions in the coagulation cascade.",
+        "hemostatic proteins, which have a large number of Gla residues (i.e., 9–13)",
+        "VKORC1 is the target of anticoagulants like warfarin (Coumadin), which is used to prevent blood clotting in patients",
+        "Vitamin K was originally implicated as important to hemostasis by the hemorrhagic response of chicks fed a lipid free diet.",
+        "This pathway involves a series of proteolytic cleavage reactions, which ultimately results in the formation of a fibrin clot that seals the site of injury to stem blood loss.",
+        "Liver is the major site of synthesis of the hemostatic VKD proteins, which are secreted into blood and respond to injury through the coagulation cascade",
+        "who die shortly after birth due to massive arterial calcification and vascular rupture",
+        "Warfarin, which is a vitamin K antagonist, causes rapid arterial and aortic valve calcification in rodents that is associated with decreased MGP carboxylation",
+        "Osteocalcin, which only has three Gla residues, has been shown to have a very different structural organization in which each Gla residue only coordinates a single calcium in hydroxyapatite",
+        "VKORC1 and the carboxylase are essential for life, as mice lacking either gene die around birth from hemorrhaging",
+        "A single carboxylase modifies all VKD proteins, while two paralogs (VKORC1 and VKORC1L1) reduce vitamin K epoxide, and all three proteins are ubiquitously expressed",
+        "The reduced vitamin K cofactor used by the carboxylase is generated by VKORC1 using Cysteine thiols",
+        "VKORC1 becomes inactivated during vitamin K reduction, because the thiols are oxidized to disulfide bonds, and thiol regeneration is required for subsequent VKORC1 activity.",
+        "VKORC1 recycles vitamin K epoxide to the reduced form in two reactions, i.e., reduction of vitamin K epoxide to a quinone intermediate that is then reduced to vitamin K hydroquinone",
+        "while VKORC1 is the main paralog important to hemostasis after birth",
+        "The VKORC1 dimer may facilitate the efficiency of full vitamin K epoxide reduction by sequestering the vitamin K quinone intermediate and effectively concentrating this form for reduction to vitamin K hydroquinone",
+        "This hypothesis is supported by studies with an inactive VKORC1 mutant that showed that the mutant is dominant negative in heterodimers with wild type VKORC1, decreasing vitamin K epoxide reduction and carboxylation",
+        "Warfarin uncouples normal VKORC1 reduction, which disrupts full vitamin K epoxide reduction by inhibiting quinone reduction much more strongly than epoxide reduction",
+        "Importantly, warfarin therapy dampens but does not abolish VKORC1 activity",
+        "Carboxylase processivity was studied using a novel challenge assay that mimicked in vivo conditions.",
+        "Experiments to test these alternatives showed that carboxylation of factor IX in the complex was unaffected by the presence of the challenge factor IX (Figure 5B) and became fully carboxylated, and that the challenge factor IX was carboxylated after factor IX in the complex",
+        "we found that release is only 5–6 fold slower",
+        "Full carboxylation of the Gla domain requires that the release of carboxylated VKD proteins is slower than the time to modify all Glas in the Gla domain",
+        "The 3000-fold value was obtained using small peptides derived from VKD proteins, i.e., peptides containing the EBD or a few Glu residues",
+        "Combined heterozygosity of the carboxylase mutations Val255Met and Ser300Phe causes PXE-like",
+        "This defect resulted in partially carboxylated VKD protein with substantially reduced activity.",
+        "The studies are the first to show that carboxylase mutations can impair processivity",
+        "The study concluded that the Val255Met mutant has wild type levels of carboxylation, using a conformation specific antibody that recognizes Gla but did not reveal partial carboxylation",
+        "Val255Met was shown to be responsible for the survival of the patient, as Ser300Phe activity was extremely poor.",
+        "A classic example of a processive enzyme is DNA polymerase, which remains associated with the DNA template during the multiple catalytic cycles of nucleotide addition in DNA replication.",
+        "In humans, MGP mutations cause Keutel syndrome that is characterized by abnormal cartilage calcification",
+        "Warfarin therapy is associated with both vascular and cardiac valvular calcification",
+        "Some of the VKD clotting factors are procoagulant, while others have anticoagulant roles that suppress the coagulation cascade once the clot has formed",
+        "The response of patients to warfarin is variable, and some show bleeding complications during warfarin therapy that are rescued by vitamin K.",
+        "Large amounts of vitamin K quinone are administered, which obviates the need for VKORC1 recycling because the high levels of vitamin K quinone can support VKD protein carboxylation through a quinone reductase.",
+        "VKORC1L1 has been ruled out as the antidotal reductase by studies in mice",
+        "However, other studies have concluded that warfarin inhibition is noncompetitive and irreversible",
+        "Future studies that resolve the important question of how patients overdosed with warfarin are rescued by vitamin K will therefore be of significant interest.",
+        "Warfarin resistant quinone reductase activity has been demonstrated in liver",
+        "How warfarin uncouples VKORC1 full reduction of vitamin K epoxide is unknown",
+        "Vitamin K refers to a family of forms that comprise a single phylloquinone and multiple menaquinones.",
+        "Nutritional deficiency of vitamin K impacts VKD protein carboxylation",
+        "A long-standing hypothesis has been that the warfarin resistant quinone reductase is NQO1",
+        "VKD protein in a carboxylase complex was carboxylated before the challenge protein with wild type carboxylase (similar to Figure 5C) but at the same time with the V255M mutant.",
+        "the results explain defective clotting and aberrant calcification in the patient"
+      ]
+    },
+    "s3": {
+      "title": "Vitamin K in photosynthetic organisms",
+      "authors": "Kruk J, Nowicka B, Szymańska R, Gabruk M",
+      "year": 2026,
+      "venue": "Planta",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452876/",
+      "doi": "10.1007/s00425-026-05122-8",
+      "pmid": "42570116",
+      "pmcid": "PMC13452876",
+      "licence": "CC BY-NC-ND 4.0",
+      "read": "FULL",
+      "file": "PMC13452876",
+      "quotes": [
+        "Vitamin K (VK) was discovered in the 1930 s as a factor required for blood coagulation (Almquist and Stokstad 1935; Dam 1935) and named vitamin K from the word ‘Koagulation’",
+        "By the end of the decade, purification, structure determination and chemical synthesis was completed",
+        "Phylloquinone is best known for its role as a component of photosystem I (PSI) in the photosynthetic electron transport chain. Accordingly, the highest levels of this vitamin are found in leaves, including green vegetables",
+        "It has been known that within each PSI complex, there are two VK1 molecules, operating as one-electron carriers between oxidized and semiquinone forms.",
+        "Based on studies of Chlamydomonas mutants, where selected amino acids close to both VK1 molecules were substituted (Guergova-Kuras et al. 2001), it was concluded that both branches are active in electron transfer; however, the transfer rate through branch-B is over ten times slower than in branch-A",
+        "In contrast to mammals, neither Gla-proteins nor vitamin K-dependent carboxylase genes were identified in plant genomes",
+        "The ics1 mutant of one of two ics genes in Arabidopsis, showed 58% of VK1 levels of the wild-type (WT) in relation to chlorophyll, and was affected in several photosynthetic parameters",
+        "Isochorismate is a branching point for the synthesis of salicylic acid, therefore ICS activity might have other physiological effects beyond those dependent on VK1.",
+        "Phylloquinone (VK1) has a monounsaturated, phytyl side-chain of four isoprenyl residues",
+        "All forms of vitamin K share a common 2-methyl-1,4-naphthoquinone nucleus, but differ in the length and degree of saturation of the aliphatic side-chain",
+        "In plants and cyanobacteria, the organisms performing oxygenic photosynthesis, VK1 occurs ubiquitously as a component of PSI with a few exceptions where it is replaced by MK-4",
+        "When the Arabidopsis LTO1 was cloned to yeasts, it specifically reduced VK1 and MK-4 in vitro but not plastoquinone-9 or ubiquinone-10",
+        "In contrast to the mammalian VKOR, the Arabidopsis enzyme showed no activity with VK1 epoxide and was resistant to warfarin",
+        "Thylakoid targeting of LTO1 implies the presence of a free VK1 pool in the membrane and raises the question how VK1 is reoxidized after reduction by LTO1.",
+        "In humans, VK1 or VK2 is mainly engaged in blood clotting",
+        "it has been recently shown that all the organisms share common, phylogenetically related enzymes with VK as a cofactor, engaged in the formation of disulfide bridges in various proteins",
+        "while in plants VK1 is mainly known from its function in the photosynthetic electron transport",
+        "However, it was not known if both branches are in fact active in the electron transport."
+      ]
+    },
+    "s4": {
+      "title": "Hereditary combined deficiency of the vitamin K-dependent clotting factors",
+      "authors": "Napolitano M, Mariani G, Lapecorella M",
+      "year": 2010,
+      "venue": "Orphanet J Rare Dis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2913942/",
+      "doi": "10.1186/1750-1172-5-21",
+      "pmid": "20630065",
+      "pmcid": "PMC2913942",
+      "licence": "CC BY 2.0",
+      "read": "FULL",
+      "file": "PMC2913942",
+      "quotes": [
+        "VKCFD is a very rare autosomal recessive disorder, with a low incidence (< 30 kindreds worldwide).",
+        "The first case of VKCFD was described in 1966 in an infant girl who presented bleeding from the first days of life",
+        "The proband had low or undetectable plasma levels of coagulation factors II, VII, IX and X in the absence of any hepatic disease or malabsorption.",
+        "VKCFD type 2 derives from functional deficiency of VKORC",
+        "Gla residues enable these proteins to adapt to calcium-dependent conformation allowing their binding to phospholipids",
+        "Carboxylation, necessary for their normal activity in the coagulation system, involves Glu residues located in a homologous 'Gla domain' which spans approximately 45 amino acids.",
+        "As with all other coagulation factors, FII, FVII, FIX, FX and the three anticoagulant proteins (PC, PS and PZ) are normally synthesized in the liver.",
+        "Carboxylated proteins are then transported to the Golgi for secretion and the propeptide sequence is then removed",
+        "The severity of the bleeding pattern is therefore influenced by both dietary intake of vitamin K and functional status of the gut microflora",
+        "The scientific literature in this area is composed of single case reports and small clinical series",
+        "Developmental and skeletal abnormalities resembling those seen in warfarin embryopathy are striking non-haemostatic features, consisting in stippling of the long bones epiphyses and shortness of finger distal phalanges",
+        "VKCFD is an autosomal recessive disorder caused by mutations in the genes of either gamma-glutamyl carboxylase or vitamin K2,3-epoxide reductase complex",
+        "The spectrum of bleeding symptoms ranges from mild to severe"
+      ]
+    },
+    "s5": {
+      "title": "Confirmation of warfarin resistance of naturally occurring VKORC1 variants by coexpression with coagulation factor IX and in silico protein modelling",
+      "authors": "Müller E, Keller A, Fregin A, Müller CR, Rost S",
+      "year": 2014,
+      "venue": "BMC Genet",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3927768/",
+      "doi": "10.1186/1471-2156-15-17",
+      "pmid": "24491178",
+      "pmcid": "PMC3927768",
+      "licence": "CC BY 2.0",
+      "read": "FULL",
+      "file": "PMC3927768",
+      "quotes": [
+        "Inhibition of VKOR leads to the secretion of under-carboxylated VKD clotting factors and therefore to reduced blood coagulation",
+        "In the present study, we coexpressed wild-type factor IX with 12 different VKORC1 variants which were previously detected in warfarin resistant rats and mice.",
+        "transfected cells were treated with different concentrations of warfarin (0, 0.01, 0.03, 0.1 or 0.3 μM final conc.)",
+        "FIX activities of concentrated supernatants were determined after adding aliquots of 10 μl to factor-depleted standard plasma",
+        "For each variant, transfections and hence, FIX measurements were performed at least four times and mean values were calculated.",
+        "In the absence of warfarin, all variants showed approximately the same or even higher basal FIX activities compared to the wild-type and most variants appeared to be insensitive to all four warfarin concentrations tested.",
+        "Three variants (Arg12Trp, Arg61Leu and Glu67Lys) showed specific activities only slightly higher than the wild-type in the presence of the two highest warfarin concentrations",
+        "Probably, each of these variants alone shows only minor warfarin resistance and only a combination of some of these variants causes distinct resistance.",
+        "the cell-based FIX/VKORC1 coexpression assay measures VKOR activity indirectly via the activity of carboxylated FIX",
+        "This seems to reflect the physiological conditions of the vitamin K metabolism and its warfarin sensitivity more accurately than the conventional assay which measures VKOR activity directly in the presence of the non-physiological strong reductant DTT",
+        "Some of these amino acid positions have not only been shown to be involved in warfarin resistance in rodents but are also found mutated in humans with elevated oral anticoagulant dosage requirements or complete resistance against coumarin-type anticoagulants",
+        "for our in vitro studies we chose a homologous system (human VKORC1 cDNA in the human-derived cell line HEK 293)",
+        "In silico, a single substitution is sufficient to convert the three-TMD topology model into the four-TMD model and vice versa."
+      ]
+    },
+    "s6": {
+      "title": "wwPDB Chemical Component Dictionary record PQN (phylloquinone)",
+      "authors": "wwPDB / RCSB PDB",
+      "year": 2020,
+      "venue": "RCSB PDB chemical component record",
+      "url": "https://www.rcsb.org/ligand/PQN",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "rcsb-ccd-PQN",
+      "quotes": [
+        "\"formula\":\"C31 H46 O2\",\"formula_weight\":450.696,\"id\":\"PQN\",\"name\":\"PHYLLOQUINONE\""
+      ]
+    }
+  },
+  "check": {
+    "by": "independent checker agent (relish-cardwave)",
+    "date": "2026-12-19",
+    "found": 11,
+    "fixed": 11
+  }
+}

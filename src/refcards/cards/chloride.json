@@ -1,0 +1,1433 @@
+{
+  "schema": 1,
+  "id": "chloride",
+  "term": "Chloride",
+  "updated": "2026-12-19",
+  "attach": {
+    "nutrient": "chloride"
+  },
+  "base": {
+    "text": "The [[other half of salt|salt-half]], and the [[acid in your stomach|stomach-acid]].",
+    "from": "src/nutrients/data/chloride.json#lede.real"
+  },
+  "carousel": [
+    {
+      "id": "itself",
+      "slot": "itself",
+      "title": "The ion itself",
+      "line": {
+        "t": "Chloride is a chlorine atom with a single negative charge. It is the second half of sodium chloride, table [[salt|salt-half]].",
+        "src": [
+          "ccd:0",
+          "lpi:0"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/chloride/CL-ideal.sdf",
+        "format": "sdf",
+        "label": "Chloride ion (one atom, charge minus one)",
+        "credit": "wwPDB Chemical Component Dictionary, CL",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/CL"
+      },
+      "layer": "salt-half"
+    },
+    {
+      "id": "main-job",
+      "slot": "main-job",
+      "title": "The main ion outside cells",
+      "line": {
+        "t": "Sodium and chloride are the main ions in blood and the fluid between cells; potassium takes that role inside them.",
+        "src": [
+          "lpi:2",
+          "lpi:3"
+        ]
+      },
+      "media": {
+        "type": "bars",
+        "unit": "millimoles of chloride per litre",
+        "rows": [
+          {
+            "label": "Normal sweat, healthy children",
+            "value": 30,
+            "text": "30 mM"
+          },
+          {
+            "label": "Sweat, children with cystic fibrosis",
+            "value": 60,
+            "text": "60 mM"
+          },
+          {
+            "label": "Blood (reference range 98 to 106)",
+            "value": 98,
+            "text": "98 to 106 mM"
+          },
+          {
+            "label": "Stomach fluid",
+            "value": 150,
+            "text": "150 mM"
+          }
+        ],
+        "note": "Four different fluids from one review, not one scale of 'amount eaten'. The blood bar shows the low end of its range.",
+        "src": [
+          "chl:8",
+          "chl:5"
+        ]
+      },
+      "layer": "outside"
+    },
+    {
+      "id": "other-jobs",
+      "slot": "other-jobs",
+      "title": "Acid, brakes and carbon dioxide",
+      "line": {
+        "t": "Chloride is the negative half of [[stomach acid|stomach-acid]], the ion that works the brain's [[GABA brakes|nerves]], and the partner in a swap in [[red blood cells|rbc]].",
+        "src": [
+          "chl:4",
+          "chl:6",
+          "bd3:3"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "chloride-three-jobs",
+        "figureSpec": "Three panels side by side, one chloride ion (a green circle labelled Cl-) in each. Panel 1, a stomach lining cell: a hydrogen pump pushes H+ into the stomach and a channel lets Cl- follow, giving HCl. Panel 2, a nerve cell: GABA binds a receptor and Cl- flows in, with a label saying calms the nerve. Panel 3, a red blood cell: a band 3 swap protein trades HCO3- for Cl-. Uses only facts quoted in the stomach-acid, nerves and rbc layers."
+      },
+      "layer": "stomach-acid"
+    },
+    {
+      "id": "zeitgeist",
+      "slot": "zeitgeist",
+      "title": "Sodium or chloride?",
+      "line": {
+        "t": "Salt warnings say sodium. One review argues the chloride half matters: sodium citrate had little effect on blood pressure compared with sodium chloride.",
+        "src": [
+          "kur:2"
+        ]
+      },
+      "media": null,
+      "layer": "sodium-or-chloride"
+    },
+    {
+      "id": "short",
+      "slot": "short",
+      "title": "Who ends up short",
+      "line": {
+        "t": "Shortage from food is rare. The clearest case was infants fed formula with almost no chloride in the late 1970s; heavy salt loss can also do it.",
+        "src": [
+          "def:12",
+          "lpi:6"
+        ]
+      },
+      "media": null,
+      "layer": "short"
+    },
+    {
+      "id": "kitchen",
+      "slot": "kitchen",
+      "title": "It comes with the salt",
+      "line": {
+        "t": "Most dietary chloride arrives as salt, and in the US about three-quarters of salt intake is added before food reaches your kitchen.",
+        "src": [
+          "lpi:7",
+          "lpi:8"
+        ]
+      },
+      "media": {
+        "type": "image",
+        "src": "/refcards/chloride/halite.jpg",
+        "alt": "A pale, glassy, cube-shaped crystal of halite, the mineral form of table salt, on a blue cloth.",
+        "w": 360,
+        "h": 309,
+        "credit": "US Government (per the Commons file name 'USGOV'), Wikimedia Commons",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Halite(Salt)USGOV.jpg"
+      },
+      "layer": "kitchen"
+    }
+  ],
+  "layers": {
+    "salt-half": {
+      "id": "salt-half",
+      "kind": "explain",
+      "title": "Chloride is the other half of salt",
+      "body": [
+        {
+          "t": "Table salt is sodium chloride. Chloride is the [[ion|ion]] with a single negative charge; sodium is its positive partner.",
+          "src": [
+            "lpi:0",
+            "ccd:0"
+          ]
+        },
+        {
+          "t": "On the chemists' scale one chloride weighs 35.45 and one sodium 22.99, so in salt the chloride is a little over 60% of the weight (our arithmetic: 35.45 divided by 58.44).",
+          "src": [
+            "ccd:0",
+            "ccdna:0"
+          ]
+        },
+        {
+          "t": "On average the body holds about 82 g of chloride, 70% of it in the fluid outside cells and the rest in collagen, the tough protein of connective tissue. [[Why outside?|outside]]",
+          "src": [
+            "lpi:1"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "ion": {
+      "id": "ion",
+      "kind": "explain",
+      "title": "What an ion is",
+      "body": [
+        {
+          "t": "An ion is an atom (or a small group of atoms) that has gained or lost electrons, so it carries an electric charge. A negative ion is called an anion, a positive one a cation. Chloride is an anion: its charge is minus one.",
+          "src": [
+            "ccd:0"
+          ]
+        },
+        {
+          "t": "Why it matters: salt crystals hold their ions tightly, but in water the ions drift apart and can carry current and sit on either side of a membrane. The same idea explains why a battery needs a liquid or paste, and why your nerves can fire.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "outside": {
+      "id": "outside",
+      "kind": "explain",
+      "title": "Why chloride sits mostly outside cells",
+      "body": [
+        {
+          "t": "Sodium and chloride are the main ions of the extracellular compartment: blood plasma, the fluid between cells, and fluids like the one around the brain. Potassium is the main positive ion inside cells.",
+          "src": [
+            "lpi:2",
+            "lpi:3"
+          ]
+        },
+        {
+          "t": "One review calls chloride the most abundant ion in humans after sodium, and about 70% of the negative ions in the fluid outside cells.",
+          "src": [
+            "chl:0",
+            "chl:1"
+          ]
+        },
+        {
+          "t": "More sodium outside means water is pulled out of cells to match it, so the fluid outside grows. That is how salt and [[blood volume|sodium-or-chloride]] are linked.",
+          "src": [
+            "lpi:4"
+          ]
+        },
+        {
+          "t": "The kidney also uses chloride as a signal: [[a chloride-sensing enzyme|sensor]]. And when blood chloride runs low the word is [[hypochloremia|hypo]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The same review gives 70% of anions in one place and 66% (at 155 mM) in another; we use only the 70% sentence and not the 155 mM, which does not fit the 98 to 106 mM reference range it also gives. Not resolved from the text."
+      ]
+    },
+    "hypo": {
+      "id": "hypo",
+      "kind": "explain",
+      "title": "Hypochloremia: a low chloride reading in the blood",
+      "body": [
+        {
+          "t": "Hypo- means low, chlor- means chloride and -aemia means in the blood. Doctors call the blood reading low when it falls below a reference range of about 97 to 106 mmol per litre; it tends to go with blood that is too alkaline.",
+          "src": [
+            "chl:2",
+            "def:3"
+          ]
+        },
+        {
+          "t": "Where it comes from: loss of chloride goes with loss of sodium in prolonged diarrhoea, vomiting or heavy sweating. See [[how too little chloride makes blood alkaline|alkalosis]].",
+          "src": [
+            "chl:3"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "stomach-acid": {
+      "id": "stomach-acid",
+      "kind": "pathway",
+      "title": "How chloride becomes stomach acid",
+      "body": [
+        {
+          "t": "Acid-making cells in the stomach lining, called parietal cells, push hydrogen ions into the stomach with a pump that swaps one hydrogen for one potassium and runs on ATP, the cell's energy coin.",
+          "src": [
+            "gas:0"
+          ]
+        },
+        {
+          "t": "Chloride has to come too. The acid they make is [[hydrochloric acid|hcl]], and the review says chloride is specifically needed to form it.",
+          "src": [
+            "chl:4"
+          ]
+        },
+        {
+          "t": "The chloride is taken from blood and sent out through a channel on the stomach side. [[How we know this|stomach-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Chloride enters the parietal cell from the blood side, swapped for bicarbonate.",
+          "where": "basolateral membrane",
+          "src": [
+            "gas:1"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Chloride leaves through a channel on the side facing the stomach.",
+          "where": "apical membrane",
+          "src": [
+            "gas:1"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "The H+/K+ pump trades a hydrogen ion out for a potassium ion in, paid for by ATP.",
+          "where": "apical membrane",
+          "src": [
+            "gas:0"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Potassium is recycled back out, so the pump has more to swap.",
+          "where": "apical membrane",
+          "src": [
+            "gas:1"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "In the stomach the hydrogen and chloride meet as hydrochloric acid, which switches on digestive enzymes.",
+          "where": "stomach lumen",
+          "src": [
+            "chl:4"
+          ]
+        },
+        {
+          "n": 6,
+          "t": "The result is a fluid with about 150 mM chloride, against 98 to 106 mM in blood.",
+          "where": "stomach lumen",
+          "src": [
+            "chl:5"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Human acid output on a low-chloride diet: not searched in this card, so nothing is claimed."
+      ]
+    },
+    "hcl": {
+      "id": "hcl",
+      "kind": "explain",
+      "title": "Hydrochloric acid",
+      "body": [
+        {
+          "t": "Hydrogen chloride gas dissolves in water and splits into a hydrogen ion (H+) and a chloride ion. The hydrogen ions are what make a liquid acid; the chloride just goes along. The chloride in salt and the chloride in stomach acid are the same ion.",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "Digestion: the Linus Pauling Institute says the acid in gastric juice aids the digestion and absorption of many nutrients.",
+          "src": [
+            "lpi:5"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "stomach-evidence": {
+      "id": "stomach-evidence",
+      "kind": "evidence",
+      "title": "How we know chloride channels matter to the stomach",
+      "body": [],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "As described by Yuan D, Ma Z, Tuo B, Li T, Liu X",
+          "year": 2020,
+          "system": "Mice with the gene for a chloride channel, CLC-2, deleted, compared with normal mice (the original study is described in this 2020 review; its authors are not named in the text we read)",
+          "did": "The researchers looked at the stomach lining under an electron microscope and asked where CLC-2 sits and what happens when it is missing.",
+          "found": "CLC-2 sits in the same place as the acid pump in parietal cells. Without it the glands were dilated and shorter, parietal cells were lost, the pump protein was reduced and the tubulovesicles (the acid pump's storage bubbles) did not unfold into canals.",
+          "caveats": [
+            {
+              "t": "The review itself says only that CLC-2 influences gastric acid secretion 'to a certain extent'.",
+              "src": [
+                "gas:2"
+              ]
+            },
+            {
+              "t": "The review gives no numbers, no author list and no acid measurements for this mouse study, so we cannot say how large the effect was. Mice are not people.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "gas:3"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "A second stomach experiment: not found by us; we did not search for one."
+      ]
+    },
+    "nerves": {
+      "id": "nerves",
+      "kind": "pathway",
+      "title": "How chloride acts as a brake in the brain",
+      "body": [
+        {
+          "t": "The main brake signal in the adult brain is [[GABA|gaba]]. It opens a channel that lets chloride through, and whether that brakes or excites a nerve cell depends on how much chloride is already inside.",
+          "src": [
+            "chl:6",
+            "kcc:0"
+          ]
+        },
+        {
+          "t": "[[How we know|nerves-evidence]]. These are links seen in diseased tissue, not proof of cause.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "GABA, a messenger molecule, binds a receptor that is itself a chloride channel.",
+          "where": "synapse",
+          "src": [
+            "chl:6"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "The channel opens and chloride flows in, which makes the inside of the cell more negative and a nerve impulse less likely.",
+          "where": "nerve cell",
+          "src": [
+            "kcc:1"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "That only works if the cell keeps its own chloride low. In a mature neuron the transporter KCC2 pushes chloride out.",
+          "where": "nerve cell",
+          "src": [
+            "kcc:2"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "In a developing neuron the transporter NKCC1 brings chloride in, so GABA can excite instead of calm.",
+          "where": "nerve cell",
+          "src": [
+            "kcc:3"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "gaba": {
+      "id": "gaba",
+      "kind": "explain",
+      "title": "GABA and ligand-gated channels",
+      "body": [
+        {
+          "t": "GABA is a small messenger molecule that nerve cells release. The review calls GABA signals the main inhibitory ones in the adult brain.",
+          "src": [
+            "chl:7"
+          ]
+        },
+        {
+          "t": "'Ligand-gated' means a gate that opens when a particular molecule (the ligand) sits in its pocket. Here the ligand is GABA and what flows through is chloride.",
+          "src": [
+            "chl:6"
+          ]
+        },
+        {
+          "t": "The same trick, a channel opened by a messenger, is how the acetylcholine receptor lets sodium into a muscle fibre.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "nerves-evidence": {
+      "id": "nerves-evidence",
+      "kind": "evidence",
+      "title": "How we know chloride handling shapes nerve activity",
+      "body": [],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "As described by Lam P, Newland J, Faull RLM, Kwakowsky A",
+          "year": 2023,
+          "system": "Brain tissue from people with drug-resistant temporal lobe epilepsy (TLE), as described by this 2023 review of earlier studies",
+          "did": "Measured how much KCC2 and NKCC1 were present and what the reversal potential for GABA (EGABA, the voltage at which GABA's chloride flow stops) was.",
+          "found": "Low KCC2 went with high NKCC1 and a more depolarised EGABA, meaning GABA was less able to brake.",
+          "caveats": [
+            {
+              "t": "The review itself says there is a disparity in epilepsy research and that clarity is needed about the roles of KCC2 and NKCC1.",
+              "src": [
+                "kcc:4"
+              ]
+            },
+            {
+              "t": "Tissue from sick brains shows a link; it does not show that the shift caused the seizures.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "kcc:5"
+          ]
+        },
+        {
+          "who": "As described by Lam P, Newland J, Faull RLM, Kwakowsky A",
+          "year": 2023,
+          "system": "Two mouse models of Huntington's disease (HD), as described by this review",
+          "did": "Compared KCC2 and NKCC1 levels in the hippocampus, a memory region.",
+          "found": "KCC2 was reduced and NKCC1 raised, which together gave excitatory GABA in the HD mice's hippocampi.",
+          "caveats": [
+            {
+              "t": "The review notes that no study had looked at this shift in the human HD hippocampus.",
+              "src": [
+                "kcc:6"
+              ]
+            },
+            {
+              "t": "This is about how the cell moves chloride, not about how much chloride a person eats; the review does not link the two.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "kcc:7"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Whether dietary chloride changes nerve chloride: not found by our searches of the full texts above; none of them tests it."
+      ]
+    },
+    "rbc": {
+      "id": "rbc",
+      "kind": "pathway",
+      "title": "Chloride in red blood cells",
+      "body": [
+        {
+          "t": "Each red blood cell has about a million copies of a protein called band 3. It swaps bicarbonate for chloride across the cell's skin, one for one, and the authors link this to carrying carbon dioxide.",
+          "src": [
+            "bd3:0",
+            "bd3:1"
+          ]
+        },
+        {
+          "t": "[[How the swap works|rbc-evidence]] has been drawn from frozen snapshots of the protein.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Band 3 sits in the red cell membrane in pairs.",
+          "where": "red cell membrane",
+          "src": [
+            "bd3:2"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "It exchanges one bicarbonate for one chloride, so no net charge crosses.",
+          "where": "red cell membrane",
+          "src": [
+            "bd3:1"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "This anion exchange is how band 3 helps carbon dioxide move in blood.",
+          "where": "red cell membrane",
+          "src": [
+            "bd3:3"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The step-by-step chemistry of carbon dioxide carriage (the 'chloride shift'): not found in the open full texts we read, so not described."
+      ]
+    },
+    "cryoem": {
+      "id": "cryoem",
+      "kind": "explain",
+      "title": "Cryo-EM: photographing a protein frozen in place",
+      "body": [
+        {
+          "t": "Cryo-EM means cryogenic electron microscopy. Purified protein is flash-frozen in a thin film of ice and imaged with electrons; thousands of pictures of single molecules are averaged by a computer into a 3D map. It gives a still frame, so movement has to be inferred from several frames.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "rbc-evidence": {
+      "id": "rbc-evidence",
+      "kind": "evidence",
+      "title": "How we know what band 3 looks like",
+      "body": [],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Su CC, Zhang Z, Lyu M, Cui M, Yu EW",
+          "year": 2024,
+          "system": "Human band 3 taken from red cell 'ghost' membranes (cells emptied of their contents) and placed in nanodiscs, tiny rafts of fat that mimic a membrane",
+          "did": "Froze the protein and imaged it by [[cryo-EM|cryoem]], with and without chloride or bicarbonate bound.",
+          "found": "Five structures of the membrane part of the dimer, alone or with chloride or bicarbonate bound, in outward-facing and inward-facing forms, including symmetric and asymmetric pairs.",
+          "caveats": [
+            {
+              "t": "The authors call their transport picture a proposal that favours an elevator-type motion.",
+              "src": [
+                "bd3:4"
+              ]
+            },
+            {
+              "t": "Structures are still frames of purified protein in an artificial membrane; they do not show carbon dioxide being carried in a live person.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "bd3:2",
+            "bd3:5"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "sensor": {
+      "id": "sensor",
+      "kind": "pathway",
+      "title": "Chloride as a signal inside kidney cells",
+      "body": [
+        {
+          "t": "In the kidney's distal nephron (the late part of the filtering tubes), chloride inside the cell acts as an off switch for a kinase pathway, WNK-SPAK, that turns up a sodium-chloride transporter called NCC.",
+          "src": [
+            "wnk:0"
+          ]
+        },
+        {
+          "t": "So the cell does not just hold chloride; it reads it. [[How we know|wnk-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Blood potassium rises or falls.",
+          "where": "blood",
+          "src": [
+            "wnk:1"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "The cell's own chloride changes, because its membrane voltage changes.",
+          "where": "distal tubule cell",
+          "src": [
+            "wnk:2"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Chloride switches the WNK kinases down; WNK4 is switched down at lower chloride than WNK1 or WNK3.",
+          "where": "distal tubule cell",
+          "src": [
+            "wnk:3"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "WNK-SPAK signalling then sets how active NCC is.",
+          "where": "distal tubule cell",
+          "src": [
+            "wnk:0",
+            "wnk:1"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "wnk-evidence": {
+      "id": "wnk-evidence",
+      "kind": "evidence",
+      "title": "How we know the kidney reads chloride",
+      "body": [],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Terker AS, Zhang C, Erspamer KJ, Gamba G, Yang CL, Ellison DH",
+          "year": 2016,
+          "system": "Kinase assays on WNK1, WNK3 and WNK4, plus mammalian cells and mice on modest potassium diets",
+          "did": "Measured how much chloride is needed to switch each kinase down, then mutated a known chloride-binding motif and watched what WNK4 did to SPAK and NCC.",
+          "found": "Chloride inhibited WNK4 within the range of chloride found in kidney distal cells, and at lower concentrations than WNK1 or WNK3. Mutating the binding motif flipped WNK4's effect on SPAK from inhibitory to stimulatory.",
+          "caveats": [
+            {
+              "t": "The cultured cells used to express NCC are not the kidney cells in question, though they express NCC robustly.",
+              "src": [
+                "wnk:4"
+              ]
+            },
+            {
+              "t": "The paper is about potassium and NCC; it does not test how the chloride you eat changes this signal.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "wnk:3",
+            "wnk:5",
+            "wnk:6"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cf": {
+      "id": "cf",
+      "kind": "pathway",
+      "title": "Why a missing chloride channel makes sweat salty",
+      "body": [
+        {
+          "t": "Sweat starts out as salty as blood plasma. On its way up the sweat duct the body takes sodium and chloride back, so the sweat that reaches the skin is weaker. The chloride goes back in through a channel called CFTR.",
+          "src": [
+            "cf:0",
+            "cf:1",
+            "cf:2"
+          ]
+        },
+        {
+          "t": "In cystic fibrosis CFTR does not work, so less chloride is rescued and sweat stays salty. [[How we know|cf-evidence]].",
+          "src": [
+            "cf:3",
+            "cf:7"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Sweat is made in the coil of the gland, as salty as blood plasma.",
+          "where": "sweat gland coil",
+          "src": [
+            "cf:0"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "In the duct, sodium and chloride are taken back but water is not, because the duct wall is poorly permeable to water.",
+          "where": "sweat duct",
+          "src": [
+            "cf:4"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Chloride goes back into the duct cells through CFTR, pulled in by an electrical gradient that favours chloride absorption.",
+          "where": "sweat duct",
+          "src": [
+            "cf:5"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "The sweat that reaches the skin is weaker than plasma, which saves salt.",
+          "where": "skin surface",
+          "src": [
+            "cf:1"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cf-evidence": {
+      "id": "cf-evidence",
+      "kind": "evidence",
+      "title": "How we know: the sweat chloride test",
+      "body": [],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "As described by Hanssens LS, Duchateau J, Casimir GJ",
+          "year": 1959,
+          "system": "People with cystic fibrosis (CF), in the standardised sweat test as described by this 2021 review (the 1959 date is the one the review gives for the test)",
+          "did": "Sweat was stimulated with the drug pilocarpine, driven into the skin by a weak current, then collected and its chloride measured.",
+          "found": "The test is still the gold standard for diagnosing CF and showing its chloride defect.",
+          "caveats": [
+            {
+              "t": "The review's own title asks whether CFTR is 'just a chloride channel'; it argues that the protein does other things too.",
+              "src": [
+                "cf:6"
+              ]
+            },
+            {
+              "t": "The review does not give numbers for the original 1959 test, so we cannot say what size group was studied.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "cf:7"
+          ]
+        },
+        {
+          "who": "As described by Raut SK, Singh K, Sanghvi S, Loyo-Celis V, Varghese L, Singh ER, Gururaja Rao S, Singh H",
+          "year": 2024,
+          "system": "Sweat from children with CF compared with children without, as summarised in this 2024 review",
+          "did": "Compared sweat chloride in the two groups.",
+          "found": "Sweat chloride was about 60 mM in CF against about 30 mM in healthy children.",
+          "caveats": [
+            {
+              "t": "The review gives one reference for this and no sample size, so the spread between people is not shown.",
+              "ours": true
+            },
+            {
+              "t": "Elsewhere the review lists sweat as one of several fluids where chloride is lost; the test is one marker, not the whole disease.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "chl:8"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "alkalosis": {
+      "id": "alkalosis",
+      "kind": "pathway",
+      "title": "Why too little chloride makes blood too alkaline",
+      "body": [
+        {
+          "t": "Metabolic alkalosis is blood that is too alkaline because it has too much bicarbonate (a base) or has lost acid.",
+          "src": [
+            "def:0"
+          ]
+        },
+        {
+          "t": "Stomach acid is made from chloride, and the lists of ways to lose chloride include vomiting. Together that means vomiting drains both acid and chloride.",
+          "src": [
+            "chl:4",
+            "lpi:6"
+          ]
+        },
+        {
+          "t": "The kidney then cannot get rid of the extra bicarbonate, because of one swap protein. [[How we know|outbreak]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "In the kidney a protein called pendrin swaps chloride in for bicarbonate out.",
+          "where": "kidney collecting duct",
+          "src": [
+            "def:1"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "For pendrin to push bicarbonate out, chloride must be coming in.",
+          "where": "kidney collecting duct",
+          "src": [
+            "def:2"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "When chloride is short, less arrives, pendrin pushes out less bicarbonate, and the alkalosis is kept going.",
+          "where": "kidney collecting duct",
+          "src": [
+            "def:3"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "outbreak": {
+      "id": "outbreak",
+      "kind": "evidence",
+      "title": "How we know: the 1979 infant formula cases",
+      "body": [],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "As described by Signorelli GC, Bianchetti MG, Jermini LMM, Agostoni C, Milani GP, Simonetti GD, Lava SAG",
+          "year": 1979,
+          "system": "About 150 infants in the United States and Puerto Rico, as described in this 2020 systematic review",
+          "did": "Doctors found infants with failure to thrive and alkaline blood, then tested the formulas they had been fed and watched what happened when they switched to a formula with normal chloride.",
+          "found": "The formulas held only 2 to 4 mmol per litre of chloride against the 11 recommended. Symptoms and blood tests went back to normal within 7 days of changing to a normal-chloride formula.",
+          "caveats": [
+            {
+              "t": "The review says the long-term reports do not give clear evidence of lasting thinking problems after the American cases.",
+              "src": [
+                "def:4"
+              ]
+            },
+            {
+              "t": "Recovery after a swap shows the formula was the cause in practice, but these were case reports and not a trial with a comparison group.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "def:5",
+            "def:6",
+            "def:7"
+          ]
+        },
+        {
+          "who": "As described by Signorelli GC, Bianchetti MG, Jermini LMM, Agostoni C, Milani GP, Simonetti GD, Lava SAG",
+          "year": 1981,
+          "system": "29 further infants in Spain on a cow-milk formula, as described in the same review",
+          "did": "Same approach: blood chemistry, then the formula's chloride content.",
+          "found": "A similar pattern of alkaline blood and low potassium and chloride. The review estimates about 50,000 infants in all had been exposed to the defective formulas.",
+          "caveats": [
+            {
+              "t": "The review says the possibility of lasting effects after the Spanish cases was never investigated.",
+              "src": [
+                "def:8"
+              ]
+            },
+            {
+              "t": "The 50,000 is an estimate quoted from an earlier source, not a count of sick infants.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "def:9",
+            "def:10"
+          ]
+        },
+        {
+          "who": "As described by Signorelli GC, Bianchetti MG, Jermini LMM, Agostoni C, Milani GP, Simonetti GD, Lava SAG",
+          "year": 1982,
+          "system": "Nine non-breastfed infants with the condition after 1982, as described in the same review",
+          "did": "Doctors took a history of what each child drank, then switched them to commercial formula.",
+          "found": "Three were on hypoallergenic formulas, three on almond milk, two on rice milk and one on a homemade blend; symptoms and tests normalised when they changed to a commercial formula.",
+          "caveats": [
+            {
+              "t": "The review says the chloride content of the milk was measured in only one of these cases.",
+              "src": [
+                "def:11"
+              ]
+            },
+            {
+              "t": "Small numbers; the review calls dietary chloride deficiency likely rare.",
+              "src": [
+                "def:12"
+              ]
+            }
+          ],
+          "src": [
+            "def:13"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "short": {
+      "id": "short",
+      "kind": "short",
+      "title": "Who ends up short of chloride",
+      "body": [],
+      "steps": [],
+      "experiments": [],
+      "examples": [
+        {
+          "who": "Babies on a formula made without added salt",
+          "why": "Their only food had almost no chloride, and chloride-poor food starves the kidney's bicarbonate swap.",
+          "what": "Failure to thrive, constipation, poor feeding and muscle weakness; they recovered within a week on normal formula. See [[the 1979 cases|outbreak]].",
+          "src": [
+            "def:7"
+          ]
+        },
+        {
+          "who": "People who lose salt: prolonged vomiting or diarrhoea, long heavy sweating",
+          "why": "Chloride leaves with sodium in these fluids.",
+          "what": "Blood chloride falls and the blood tends to turn alkaline. See [[hypochloremia|hypo]].",
+          "src": [
+            "lpi:6"
+          ]
+        },
+        {
+          "who": "People with cystic fibrosis",
+          "why": "A faulty CFTR channel means chloride is not taken back from sweat in the duct.",
+          "what": "Sweat chloride rises to about 60 mM against about 30 mM. See [[the sweat duct|cf]].",
+          "src": [
+            "chl:8"
+          ]
+        },
+        {
+          "who": "Tube-fed people in Japan",
+          "why": "The new liquid feed held 10 mmol per litre of chloride or less.",
+          "what": "After about two months, 30 of 59 had low blood chloride; they got better after salt was added or the old feed returned.",
+          "src": [
+            "def:14",
+            "def:15"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "Dietary shortage is likely rare, says the review that collects these cases.",
+          "src": [
+            "def:12"
+          ]
+        },
+        {
+          "t": "In five breastfed infants the cause was not worked out, and the mothers' diets were not studied.",
+          "src": [
+            "def:16"
+          ]
+        },
+        {
+          "t": "An odd afterthought from these cases: [[a taste for salt|salt-taste]].",
+          "src": [
+            "def:17"
+          ]
+        }
+      ],
+      "media": null,
+      "gaps": [
+        "No adult dietary-chloride survey for India: not found by our searches (PMC search of 'chloride' with 'dietary deficiency', and the reviews above); the site's own entry also leaves India blank."
+      ]
+    },
+    "salt-taste": {
+      "id": "salt-taste",
+      "kind": "puzzle",
+      "title": "A taste for salt, years later",
+      "body": [
+        {
+          "t": "One review of the infant-formula cases notes that 169 young adolescents who had been fed a low-chloride diet as babies showed a preference for salty foods.",
+          "src": [
+            "def:17"
+          ]
+        },
+        {
+          "t": "Known: the observation, from one report cited in a review. Not known: how large the effect was, how it was measured, or whether it lasted. We did not find the original paper, only this one sentence in the review.",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "What would settle it: a study that follows children with a documented early shortage and measures salt preference blind, against matched controls.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The original 169-adolescent report: not found by us; only the review's one sentence was read."
+      ]
+    },
+    "kitchen": {
+      "id": "kitchen",
+      "kind": "kitchen",
+      "title": "Where dietary chloride comes from",
+      "body": [
+        {
+          "t": "Most of the sodium and chloride in the diet comes from salt. In the US an estimated 75% of salt intake is added in food factories, not at the table or in cooking.",
+          "src": [
+            "lpi:7",
+            "lpi:8"
+          ]
+        },
+        {
+          "t": "Labels list sodium, not chloride. The Linus Pauling Institute says to multiply sodium by 2.5 to get the salt.",
+          "src": [
+            "lpi:9"
+          ]
+        },
+        {
+          "t": "Take the salt out of a product and you take the chloride out too. That is [[what happened to infant formula|outbreak]]: in 1977 makers removed added salt from formula.",
+          "src": [
+            "def:18"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Chloride in individual foods (USDA tables): not found by us in a full-text source in this card; not claimed. The NIH Office of Dietary Supplements has no chloride fact sheet that we opened."
+      ]
+    },
+    "sodium-or-chloride": {
+      "id": "sodium-or-chloride",
+      "kind": "puzzle",
+      "title": "Is it the sodium or the chloride?",
+      "body": [
+        {
+          "t": "Salt advice talks about sodium. But most dietary sodium arrives as sodium chloride, and one review argues the chloride half is what raises blood pressure.",
+          "src": [
+            "kur:0",
+            "kur:1"
+          ]
+        },
+        {
+          "t": "The clue: sodium with a different partner, citrate, appears to have little effect on blood pressure compared with sodium chloride.",
+          "src": [
+            "kur:2"
+          ]
+        },
+        {
+          "t": "Caution: that is one review's position and it says the medical value of cutting non-chloride sodium salts has not been established; other bodies still set limits on all sodium.",
+          "src": [
+            "kur:3"
+          ]
+        },
+        {
+          "t": "What would settle it: a trial that gives the same sodium dose as chloride in one group and citrate in another, and measures blood pressure. We did not search for such a trial beyond this review.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Trials comparing sodium chloride with non-chloride sodium: not searched beyond the one review; the site's other pages follow the US limits on sodium."
+      ]
+    }
+  },
+  "sources": {
+    "ccd": {
+      "title": "wwPDB Chemical Component Dictionary entry CL (chloride ion)",
+      "authors": "wwPDB / RCSB PDB",
+      "year": 2026,
+      "venue": "RCSB PDB chemical component record",
+      "url": "https://www.rcsb.org/ligand/CL",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "rcsb-ccd-CL",
+      "quotes": [
+        "id CL | name CHLORIDE ION | formula Cl | type non-polymer | formula weight 35.453 | formal charge -1"
+      ]
+    },
+    "ccdna": {
+      "title": "wwPDB Chemical Component Dictionary entry NA (sodium ion)",
+      "authors": "wwPDB / RCSB PDB",
+      "year": 2026,
+      "venue": "RCSB PDB chemical component record",
+      "url": "https://www.rcsb.org/ligand/NA",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "rcsb-ccd-NA",
+      "quotes": [
+        "formula weight 22.99"
+      ]
+    },
+    "lpi": {
+      "title": "Sodium (Chloride)",
+      "authors": "Linus Pauling Institute Micronutrient Information Center",
+      "year": 2026,
+      "venue": "Oregon State University",
+      "url": "https://lpi.oregonstate.edu/mic/minerals/sodium",
+      "licence": "page terms; quoted briefly",
+      "read": "FULL",
+      "file": "lpi-sodium",
+      "quotes": [
+        "Salt (sodium chloride) is essential for life.",
+        "Total body chloride averages 2,310 mmol (~82 g), of which 70% is distributed in the extracellular fluid and the remaining is found in the collagen of connective tissue",
+        "Sodium (Na+) and chloride (Cl-) are the principal ions in the extracellular compartment, which includes blood plasma, interstitial fluid (fluid between cells), and transcellular fluid (e.g., cerebrospinal fluid, joint fluid)",
+        "Potassium (K+) is the principal positively charged ion (cation) inside of cells, while sodium is the principal cation in extracellular fluid.",
+        "Excessive intakes of sodium chloride lead to an increase in extracellular fluid volume as water is pulled from cells to maintain normal sodium concentrations outside of cells.",
+        "Chloride, in the form of hydrochloric acid (HCl), is also an important component of gastric juice, which aids the digestion and absorption of many nutrients",
+        "Conditions that increase the loss of sodium and chloride include severe or prolonged vomiting or diarrhea, excessive and persistent sweating",
+        "Most of the sodium and chloride in the diet comes from salt",
+        "It has been estimated that 75% of the salt intake in the US is derived from salt added during food processing or manufacturing, rather than from salt added at the table or during cooking",
+        "The salt content of foods can be calculated by multiplying the sodium content by 2.5."
+      ]
+    },
+    "chl": {
+      "title": "Chloride ions in health and disease",
+      "authors": "Raut SK, Singh K, Sanghvi S, Loyo-Celis V, Varghese L, Singh ER, Gururaja Rao S, Singh H",
+      "year": 2024,
+      "venue": "Biosci Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11065649/",
+      "doi": "10.1042/bsr20240029",
+      "pmid": "38573803",
+      "pmcid": "PMC11065649",
+      "licence": "CC BY",
+      "read": "FULL",
+      "file": "PMC11065649",
+      "quotes": [
+        "Chloride (Cl−) is the most abundant ion in humans after sodium",
+        "accounts for 70% of the total anions in extracellular fluid",
+        "termed hypochloremia (typically below the reference range of 97−106 mmol/L)",
+        "A loss of Cl− is accompanied by a loss of sodium (Na) ions, observed in patients with prolonged diarrhea, vomiting, or excessive sweating",
+        "Cl− is specifically necessary for the formation of hydrochloric acid (HCl) in the stomach, which activates several gastric enzymes involved in the digestion",
+        "The concentration of Cl− in the stomach is 150 mM, whereas in the blood it is 98–106 mM",
+        "GABA and glycine receptors are ligand-gated Cl− channels that respond to GABA and glycine neurotransmitters, respectively.",
+        "GABAergic signals are the primary inhibitory transmitters in the adult brain",
+        "In CFTR patients, there is a notable increase in Cl− levels of sweat to 60 mM as opposed to normal levels of 30 mM"
+      ]
+    },
+    "gas": {
+      "title": "Physiological Significance of Ion Transporters and Channels in the Stomach and Pathophysiological Relevance in Gastric Cancer",
+      "authors": "Yuan D, Ma Z, Tuo B, Li T, Liu X",
+      "year": 2020,
+      "venue": "Evid Based Complement Alternat Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7040404/",
+      "doi": "10.1155/2020/2869138",
+      "pmid": "32104192",
+      "pmcid": "PMC7040404",
+      "licence": "CC BY",
+      "read": "FULL",
+      "file": "PMC7040404",
+      "quotes": [
+        "Parietal cells actively pump out H+ against a strong concentration gradient by the ATP-driven exchange of one H+ for one K+ via the enzyme H+/K+-ATPase",
+        "In the normal stomach, acid secretion by parietal cells requires a functional H+/K+-ATPase, apical Cl− secretion, and K+ recycling, as well as basolateral HCO3− and Cl− exchange",
+        "Thus, CLC-2 influences gastric acid secretion to a certain extent.",
+        "The researchers reported that CLC-2 colocalizes with H+/K+-ATPase in gastric parietal cells. Deletion of CLC-2 resulted in a series of morphological changes in the gastric mucosa, as observed by electron microscopy: gastric gland dilation, reduced height of the gastric gland region, parietal cell loss, reduced parietal cell H+/K+-ATPase expression, and tubulovesicles without expanded canaliculi"
+      ]
+    },
+    "kcc": {
+      "title": "Cation-Chloride Cotransporters KCC2 and NKCC1 as Therapeutic Targets in Neurological and Neuropsychiatric Disorders",
+      "authors": "Lam P, Newland J, Faull RLM, Kwakowsky A",
+      "year": 2023,
+      "venue": "Molecules",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9920462/",
+      "doi": "10.3390/molecules28031344",
+      "pmid": "36771011",
+      "pmcid": "PMC9920462",
+      "licence": "CC BY",
+      "read": "FULL",
+      "file": "PMC9920462",
+      "quotes": [
+        "The relative expression of KCC2 and NKCC1, depending on the maturity of the neuron, is important as it determines GABA signaling polarity.",
+        "The influx of Cl− hyperpolarizes the cell to reduce the likelihood of an action potential, thus, inhibiting neuronal activity.",
+        "Meanwhile, KCC2 is encoded by the SLC12A5 gene and, while lowly expressed in the immature neuron, becomes the predominant Cl− exporter in mature neurons where it cotransports K+ and Cl− in a 1:1 ratio",
+        "High expression of NKCC1 in immature neurons creates a less negative reversal potential for GABA (EGABA) by promoting Cl− accumulation and, thus, excitatory GABAA activity",
+        "The apparent disparity in epilepsy research regarding the contribution of KCC2 and NKCC1 to neuronal excitability also suggests clarity is needed",
+        "The seemingly low KCC2 expression in the brains of drug-resistant TLE patients was accompanied by increased NKCC1 expression, and most importantly, a more depolarized EGABA",
+        "However, there are no studies that have examined the shift in KCC2 and NKCC1 expression in the human HD hippocampus.",
+        "The reduced expression of KCC2 in R6/2 and YAC128 HD mice was accompanied by an increase in NKCC1, which together resulted in excitatory GABA in the hippocampi of HD mice."
+      ]
+    },
+    "wnk": {
+      "title": "Unique chloride-sensing properties of WNK4 permit the distal nephron to modulate potassium homeostasis",
+      "authors": "Terker AS, Zhang C, Erspamer KJ, Gamba G, Yang CL, Ellison DH",
+      "year": 2016,
+      "venue": "Kidney Int",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4814375/",
+      "doi": "10.1038/ki.2015.289",
+      "pmid": "26422504",
+      "pmcid": "PMC4814375",
+      "licence": "PMC author manuscript; text-mining for academic research permitted",
+      "read": "FULL",
+      "file": "PMC4814375",
+      "quotes": [
+        "Recent data suggest plasma potassium affects the distal nephron directly by influencing intracellular chloride, an inhibitor of the With no lysine kinase (WNK)-Ste20p-related proline-and alanine-rich kinase (SPAK) pathway.",
+        "Dietary potassium deficiency activates thiazide-sensitive sodium chloride cotransport along the distal nephron.",
+        "We proposed previously that this response is mediated by changes in [Cl-]i, in response to altered membrane potential",
+        "Kinase assay studies showed that chloride inhibits WNK4 kinase activity at lower concentrations than it inhibits activity of WNK1 or WNK3.",
+        "Although these cells are not DCT cells, they can express NCC robustly, and phosphorylate it in a SPAK and WNK-dependent manner.",
+        "Also, chloride inhibited WNK4 within the range of distal cell chloride.",
+        "Mutation of a previously identified WNK chloride-binding motif converted WNK4 effects on SPAK from inhibitory to stimulatory in mammalian cells."
+      ]
+    },
+    "bd3": {
+      "title": "Cryo-EM structures of the human band 3 transporter indicate a transport mechanism involving the coupled movement of chloride and bicarbonate ions",
+      "authors": "Su CC, Zhang Z, Lyu M, Cui M, Yu EW",
+      "year": 2024,
+      "venue": "PLoS Biol",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338459/",
+      "doi": "10.1371/journal.pbio.3002719",
+      "pmid": "39167625",
+      "pmcid": "PMC11338459",
+      "licence": "CC BY",
+      "read": "FULL",
+      "file": "PMC11338459",
+      "quotes": [
+        "Band 3 is a major membrane protein of the red blood cell (RBC), with each red cell containing approximately 1 million copies of this membrane protein",
+        "In human, the gene SLC4A1 encodes the band 3 protein which is responsible for catalyzing the electroneutral process of bicarbonate and chloride exchange across the plasma membrane with a stoichiometry of 1:1 bicarbonate-to-chloride molar ratio",
+        "Here, we present 5 different cryo-EM structures of the transmembrane domain of dimeric band 3, either alone or bound with chloride or bicarbonate.",
+        "Band 3 appears to have 2 main functional roles; it facilitates carbon dioxide transport via anion exchange between bicarbonate and chloride",
+        "we propose a model of ion transport that is in favor of the elevator-type mechanism",
+        "Interestingly, we observed that human band 3 can form both symmetric and asymmetric dimers with a different combination of outward-facing (OF) and inward-facing (IF) states."
+      ]
+    },
+    "cf": {
+      "title": "CFTR Protein: Not Just a Chloride Channel?",
+      "authors": "Hanssens LS, Duchateau J, Casimir GJ",
+      "year": 2021,
+      "venue": "Cells",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8616376/",
+      "doi": "10.3390/cells10112844",
+      "pmid": "34831067",
+      "pmcid": "PMC8616376",
+      "licence": "CC BY",
+      "read": "FULL",
+      "file": "PMC8616376",
+      "quotes": [
+        "In the sweat glands, the primary sweat, which is mainly secreted by the secretory coil of the eccrine glands, is isotonic with blood plasma.",
+        "This mechanism prevents salt loss from the body, which, if not controlled, could lead to circulatory collapse [12,15] and results in a hypotonic final sweat at the skin surface [14].",
+        "The transcellular reabsorption of Na+ and Cl− from the lumen mainly depends on the amiloride-sensitive Epithelial Sodium Channel (ENaC) and CFTR in the apical membrane of epithelial cells, respectively.",
+        "CF is a recessive disease resulting from mutations in a single gene that encodes a protein called Cystic Fibrosis Transmembrane Conductance Regulator (CFTR).",
+        "Due to the low water permeability of the epithelial cells lining the proximal part of the absorptive duct, only Na+ and Cl− but not concurrent water are absorbed.",
+        "This generates a transepithelial electrical gradient favoring Cl− absorption into the cell via CFTR and then Cl− diffuses out of",
+        "This review shows that the CFTR protein is not just a chloride channel.",
+        "Based on the observation that the sweat of CF patients is salty, which was first made by Paul di Sant’Agnese in 1953 [10], Gibson and Cooke developed in 1959 [11] the standardized sweat test by pilocarpine iontophoresis, which still remains the gold standard for diagnosing CF and demonstrating the associated Cl− defect."
+      ]
+    },
+    "def": {
+      "title": "Dietary Chloride Deficiency Syndrome: Pathophysiology, History, and Systematic Literature Review",
+      "authors": "Signorelli GC, Bianchetti MG, Jermini LMM, Agostoni C, Milani GP, Simonetti GD, Lava SAG",
+      "year": 2020,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7696598/",
+      "doi": "10.3390/nu12113436",
+      "pmid": "33182508",
+      "pmcid": "PMC7696598",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC7696598",
+      "quotes": [
+        "It occurs when there is an accumulation of base or a net loss of acid from the extracellular fluid, and is recognized by an increase in blood bicarbonate (HCO3−) and pH.",
+        "The chloride–bicarbonate (Cl−/HCO3−) exchanger pendrin, which is located on the tubular membrane of B type intercalated cells (also termed ß-intercalated cells) in the kidney cortical collecting duct and the connecting tubule (as shown in Figure 1), is sodium-independent and secretes bicarbonate into the lumen in exchange for the reabsorption of chloride",
+        "In order for pendrin to secrete bicarbonate, chloride must be reabsorbed. Thus, sufficient distal tubule chloride delivery is critical for bicarbonate secretion.",
+        "However, chloride depletion decreases distal chloride delivery, and this reduces pendrin-mediated bicarbonate secretion (and chloride reabsorption), thereby “maintaining” metabolic alkalosis",
+        "these reports do not provide clear-cut evidence of long-term cognitive deficits after the American outbreak of dietary chloride deficiency",
+        "A total of approximately 150 similar cases from the United States and Puerto Rico were subsequently reported",
+        "were only 2–4 mmol/L, substantially below the 11 mmol/L recommended by the authorities",
+        "failure to thrive, constipation, food refusal, muscular weakness, and the altered laboratory values remitted within ≤7 days on formula milk with a normal chloride content",
+        "The possible existence of cognitive deficits after the Spanish outbreak was never investigated.",
+        "In August 1981, a 4-month-old boy with the aforementioned clinical and biochemical features was presented to Dr. Juan Rodríguez-Soriano (5 March 1933–13 October 2010) in Bilbao, Spain.",
+        "It has subsequently been estimated that a total of approximately 50,000 infants had been exposed to these defective formulas",
+        "The chloride concentration in milk, assessed exclusively in one of the mentioned cases [27], was found to be very low.",
+        "Dietary chloride deficiency, which is likely rare [2,3], more frequently affects infants than older children and adults because the salt balance is positive in this age group.",
+        "Meticulous history-taking revealed that the children were on unconventional formulas: hypoallergenic formulas (N = 3), almond milk (N = 3), rice milk (N = 2), and homemade blended formula (N = 1).",
+        "Fifty-nine Japanese patients with severe motor and intellectual disability (15 children ≤20 years of age, and 44 adults) were on tube feeding [30].",
+        "the chloride level of the nutritional product was found to be ≤10 mmol/L",
+        "The dietary habits of the mothers were not addressed in these studies.",
+        "Interestingly, a preference for salty foods was noted among 169 young adolescents who had been exposed to a chloride-deficient diet during infancy [40].",
+        "In 1977, the baby food industry decided to remove added salt from formula milk [1,7]."
+      ]
+    },
+    "kur": {
+      "title": "Mechanism-based strategies to prevent salt sensitivity and salt-induced hypertension",
+      "authors": "Kurtz TW, Pravenec M, DiCarlo SE",
+      "year": 2022,
+      "venue": "Clin Sci",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9069470/",
+      "doi": "10.1042/cs20210566",
+      "pmid": "35452099",
+      "pmcid": "PMC9069470",
+      "licence": "CC BY-NC-ND 4.0",
+      "read": "FULL",
+      "file": "PMC9069470",
+      "quotes": [
+        "Most of the sodium in the diet is in the form of sodium chloride (salt, NaCl) [10,11].",
+        "Here we primarily use the term salt (NaCl) because the chloride salt of sodium is largely, if not solely responsible for the influence of dietary sodium on blood pressure.",
+        "For example, compared with sodium chloride, increased intake of sodium citrate appears to have relatively little or no effect on blood pressure [13].",
+        "However, some regulatory agencies are interested in reducing the intake of all forms of sodium [6] even though the medical value of reducing consumption of non-chloride sodium salts has not been established."
+      ]
+    }
+  },
+  "check": {
+    "by": "independent checker agent (relish-cardwave)",
+    "date": "2026-12-19",
+    "found": 7,
+    "fixed": 7
+  }
+}

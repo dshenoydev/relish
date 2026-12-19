@@ -15,7 +15,23 @@ import { W, w, WorldImage } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, loadNutrient } from "./lib.js";
 import { GlossaryScope, Glossed } from "../glossary/glossify";
+import Icon from "../ui/Icon.jsx";
+import { cardForNutrient, loadCard } from "../refcards/index.js";
 import "./nutrients.css";
+
+// reference card (docs/card-depth-schema.md): tap the name and its carousel and tap-to-deepen layers open under the head
+const RefCard = lazy(() => import("../refcards/RefCard.jsx"));
+function RefPanel({ id }) {
+  const [card, setCard] = useState(null);
+  useEffect(() => { let on = true; loadCard(id).then((c) => { if (on) setCard(c); }); return () => { on = false; }; }, [id]);
+  if (!card) return null;
+  return (
+    <section className="rc-panel" id="rc-panel" aria-label={`${card.term}, card by card`}>
+      <Suspense fallback={null}><RefCard card={card} /></Suspense>
+      <p className="rc-panel-foot"><Link to={`/deep/${id}`}>Open the whole card, every layer</Link></p>
+    </section>
+  );
+}
 
 // deep cards (src/nutrients/deep, imported by scripts/nutrients/import-deep.mjs): loaded only on the page that has one
 const DEEP = import.meta.glob("./deep/*.json");
@@ -229,10 +245,10 @@ function Sources({ refs }) {
 export default function NutrientPage() {
   const { id } = useParams();
   const meta = META.get(id);
-  const [n, setN] = useState(null);
+  const [n, setN] = useState(null), [ref, setRef] = useState(false);
   useEffect(() => {
     let on = true;
-    setN(null);
+    setN(null); setRef(false);
     if (meta) loadNutrient(id).then((d) => { if (on) setN(d); });
     return () => { on = false; };
   }, [id]);
@@ -248,6 +264,7 @@ export default function NutrientPage() {
     );
   }
   const out = isOut(id);
+  const rcId = cardForNutrient(id);
   if (!out && !PREVIEW) {
     return (
       <div className="rl-page np-page">
@@ -263,9 +280,11 @@ export default function NutrientPage() {
   return (
     <div className="rl-page np-page">
       <TopBar here="/nutrients" />
-      <PageHead icon="leaf" kicker={n ? `${n.classLabel} · ${n.statusLabel}` : meta.classLabel} title={meta.name} lede={meta.line}>
+      <PageHead icon="leaf" kicker={n ? `${n.classLabel} · ${n.statusLabel}` : meta.classLabel} lede={meta.line}
+        title={rcId ? <button type="button" className="rc-name" aria-expanded={ref} aria-controls={ref ? "rc-panel" : undefined} title="Tap the name to explore it card by card" onClick={() => setRef(!ref)}>{meta.name}<Icon name="chevron" size={20} /><span className="gl-vh"> : explore it card by card</span></button> : meta.name}>
         {!out && <p className="np-sched">Scheduled · {fmtDate(meta.release)}</p>}
       </PageHead>
+      {rcId && ref && <RefPanel id={rcId} />}
       <main className="rl-narrow np-article" aria-busy={!n}>
         {n ? (
           <GlossaryScope resetKey={id}>

@@ -1,0 +1,1427 @@
+{
+  "schema": 1,
+  "id": "cobalt",
+  "term": "Cobalt",
+  "updated": "2026-12-19",
+  "attach": {
+    "nutrient": "cobalt"
+  },
+  "base": {
+    "text": "[[Humans need cobalt only|cb-no-free]] as [[the metal heart of vitamin B12|cb-structure]], which [[only microbes can build|cb-microbes]].",
+    "from": "src/nutrients/data/cobalt.json#lede.real"
+  },
+  "carousel": [
+    {
+      "id": "cb-itself",
+      "slot": "itself",
+      "title": "A metal in the middle of a ring",
+      "line": {
+        "t": "Vitamin B12 is a flat ring with one [[cobalt|cb-structure]] atom held at its centre by four nitrogen atoms.",
+        "src": [
+          "s2:1"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/cobalt/CNC-ideal.sdf",
+        "format": "sdf",
+        "label": "Cyanocobalamin: the cobalt (centre) inside its corrin ring",
+        "credit": "wwPDB Chemical Component Dictionary, CNC",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/CNC"
+      },
+      "layer": "cb-structure"
+    },
+    {
+      "id": "cb-bound",
+      "slot": "bound",
+      "title": "Four, five or six grips",
+      "line": {
+        "t": "Cobalt can hold four to six bonds and change its [[charge state|cb-bonds]] as it works; four are always to the ring.",
+        "src": [
+          "s3:1",
+          "s3:0"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "cobalt-bond-states",
+        "figureSpec": "Side-on diagram of the cobalt atom in the flat corrin ring, drawn three times in a row: cob(III) with six bonds (four ring nitrogens in the plane, one lower DMB nitrogen below, one upper R group above), cob(II) with five (upper group missing), cob(I) with four (only the ring nitrogens). Label each with its bond count and the bracketed number. Facts: Froese 2019 (s3 quotes for states and bond counts), Randaccio 2010 (Co(II) has no upper ligand; Co(I) four-coordinate)."
+      },
+      "layer": "cb-bonds"
+    },
+    {
+      "id": "cb-main",
+      "slot": "main-job",
+      "title": "Cobalt is where the chemistry happens",
+      "line": {
+        "t": "Humans use B12 for only two enzymes. In both, the [[cobalt|cb-jobs]] atom is what makes or breaks a bond to carbon.",
+        "src": [
+          "s3:4",
+          "s1:7"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "cobalt-two-enzymes",
+        "figureSpec": "Two panels. Left, methionine synthase in the cytosol: cob(I)alamin takes a methyl group from 5-methyl-folate and hands it to homocysteine, making methionine. Right, methylmalonyl-CoA mutase in the mitochondrion: the cobalt-carbon bond to adenosine splits evenly to make a radical, which lets methylmalonyl-CoA become succinyl-CoA. Mark the cobalt-carbon bond in each in a highlight colour. Facts: Froese 2019 and Randaccio 2010 quotes."
+      },
+      "layer": "cb-jobs"
+    },
+    {
+      "id": "cb-other",
+      "slot": "other-jobs",
+      "title": "Only microbes put the cobalt in",
+      "line": {
+        "t": "Some bacteria and archaea build the ring and slot cobalt in; no eukaryote [[is known to|cb-microbes]] do so.",
+        "src": [
+          "s2:2",
+          "s2:3"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "cobalt-early-late",
+        "figureSpec": "Two parallel tracks from a pre-ring molecule (precorrin-2) to the finished corrin ring. Aerobic track: oxygen and CobG contract the ring first, cobalt goes in late. Anaerobic track: cobalt goes in early, then the ring contracts. Mark the cobalt-insertion step on each in a highlight colour. Facts: Calvillo 2022 (s2 quotes for late and early insertion)."
+      },
+      "layer": "cb-microbes"
+    },
+    {
+      "id": "cb-zeit",
+      "slot": "zeitgeist",
+      "title": "Cobalt in the news is not the vitamin",
+      "line": {
+        "t": "Cobalt turns up in stories of beer foam and worn hip implants, where it was the [[poison|cb-toxic]], not the vitamin.",
+        "src": [
+          "s5:0",
+          "s5:1"
+        ]
+      },
+      "media": null,
+      "layer": "cb-toxic"
+    },
+    {
+      "id": "cb-short-slide",
+      "slot": "short",
+      "title": "Who ends up short",
+      "line": {
+        "t": "Sheep and cattle go short when their diet lacks cobalt, because their gut microbes need it to [[make B12|cb-ruminant]]. For people the shortage is of B12.",
+        "src": [
+          "s4:9",
+          "s4:3"
+        ]
+      },
+      "media": {
+        "type": "image",
+        "src": "/refcards/cobalt/sheep-pasture.jpg",
+        "alt": "Sheep grazing on rough pasture beside a wall.",
+        "w": 640,
+        "h": 427,
+        "credit": "Tony Atkin, Wikimedia Commons (geograph.org.uk)",
+        "licence": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Sheep_Grazing_on_Marginal_Pasture_-_geograph.org.uk_-_151712.jpg"
+      },
+      "layer": "cb-short"
+    }
+  ],
+  "layers": {
+    "cb-structure": {
+      "id": "cb-structure",
+      "kind": "explain",
+      "title": "Cobalt inside the corrin ring",
+      "body": [
+        {
+          "t": "Vitamin B12 is a family of molecules that share one shape: a ring made of four small carbon-and-nitrogen rings, with a cobalt atom in the middle held by four nitrogen atoms.",
+          "src": [
+            "s2:1"
+          ]
+        },
+        {
+          "t": "The ring has a name, [[the corrin ring|cb-corrin]]. The cobalt can sit in [[three charge states|cb-bonds]], and the cobalt is where B12 does its work ([[what it does|cb-jobs]]).",
+          "src": [
+            "s3:1"
+          ]
+        },
+        {
+          "t": "The record for cyanocobalamin, the lab form of B12, gives its formula as C63 H89 Co N14 O14 P, with a formula weight of 1356.373. One cobalt atom among 63 carbons.",
+          "src": [
+            "s11:0",
+            "s11:1"
+          ]
+        },
+        {
+          "t": "How the shape was found out: [[the experiments|cb-structure-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-corrin": {
+      "id": "cb-corrin",
+      "kind": "explain",
+      "title": "The corrin ring, compared with haem",
+      "body": [
+        {
+          "t": "The corrin ring is four pyrrole units (small five-sided rings with one nitrogen). In haem, the ring that holds iron in haemoglobin, the four are joined by four single-carbon links. In corrin, two of the pyrroles are joined directly, so one link is missing.",
+          "src": [
+            "s2:0"
+          ]
+        },
+        {
+          "t": "A ring that holds a metal in its middle like a hand holding a ball is what the word [[chelatase|cb-chelatase]] refers to: an enzyme that fits the metal in.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-bonds": {
+      "id": "cb-bonds",
+      "kind": "explain",
+      "title": "Charge states and bonds",
+      "body": [
+        {
+          "t": "The cobalt always has four bonds to the nitrogen atoms of the flat ring. Below the ring it may bind a side group called dimethylbenzimidazole (DMB). Above the ring it may bind an upper group, called R.",
+          "src": [
+            "s3:0",
+            "s3:3",
+            "s1:1"
+          ]
+        },
+        {
+          "t": "Chemists label the cobalt by its charge: cob(III) is the most oxidised, which means it has given up the most electrons, cob(II) is in the middle, and cob(I) is the most reduced, with the most electrons. Cob(III) often has six bonds, cob(II) five and cob(I) four.",
+          "src": [
+            "s3:1",
+            "s3:2"
+          ]
+        },
+        {
+          "t": "In cob(II) there is no upper group, and cob(I) is presumed to have none either and to be four-coordinate.",
+          "src": [
+            "s1:2"
+          ]
+        },
+        {
+          "t": "Why it matters: each charge state is a different tool. What each one does is in [[what cobalt does at work|cb-jobs]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-structure-evidence": {
+      "id": "cb-structure-evidence",
+      "kind": "evidence",
+      "title": "How the shape was worked out",
+      "body": [
+        {
+          "t": "Both experiments below reach us through a review. Where a review did not give the numbers, the entry says so.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "experiments": [
+        {
+          "who": "Hodgkin D (cited as ref. 2 in Randaccio et al. 2010; original not opened)",
+          "year": 1955,
+          "system": "Crystals of vitamin B12, as described by Randaccio et al.",
+          "did": "The structure was worked out by X-ray crystallography: shining X-rays through a crystal and working back from the pattern to where the atoms sit.",
+          "found": "The X-ray structure of vitamin B12 was elucidated, in 1955.",
+          "caveats": [
+            {
+              "t": "We have only the review's one-line account. The crystal, the number of reflections and the resolution are not in our copy.",
+              "ours": true
+            },
+            {
+              "t": "The review reports the Nobel Prize in Chemistry for this work in 1964; that is a date, not a measure of the result.",
+              "src": [
+                "s1:0"
+              ]
+            }
+          ],
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "who": "Structures of B12 enzymes (as described by Randaccio et al. 2010; originals not opened)",
+          "year": null,
+          "system": "Crystals of B12-binding proteins, as described by the review",
+          "did": "Enzyme structures were solved with B12 in place, showing what the cobalt is bound to inside the protein.",
+          "found": "In one structure the cobalt is coordinated by a histidine residue of the protein, which displaces the lower DMB group.",
+          "caveats": [
+            {
+              "t": "This is one binding mode of several the review lists; it does not show that every B12 enzyme holds cobalt this way.",
+              "ours": true
+            },
+            {
+              "t": "A crystal is a frozen, packed snapshot; the review says the pentacoordinated cobalt in one transport-protein structure was probably in a different charge state after X-ray exposure.",
+              "src": [
+                "s1:12"
+              ]
+            }
+          ],
+          "src": [
+            "s1:3"
+          ]
+        }
+      ],
+      "steps": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-jobs": {
+      "id": "cb-jobs",
+      "kind": "pathway",
+      "title": "What cobalt does at work",
+      "body": [
+        {
+          "t": "Humans use B12 for two enzymes only: methionine synthase in the cytosol (the cell's watery fluid) and methylmalonyl-CoA mutase in the mitochondria (the cell's power plants).",
+          "src": [
+            "s3:4"
+          ]
+        },
+        {
+          "t": "In both, the cobalt makes and breaks a bond to carbon. That is what the cobalt is for: the enzyme can hold a carbon fragment on cobalt and set it free on cue. The two enzymes break that bond in [[two different ways|cb-split]].",
+          "src": [
+            "s1:7"
+          ]
+        },
+        {
+          "t": "How we know, and what is still unexplained: [[the experiments|cb-jobs-evidence]] and [[a puzzle about speed|cb-puzzle-speed]]. The two enzymes in more detail: [[methionine synthase|cb-methyl]] and [[the mutase|cb-mutase]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "B12 reaches the cytosol, and its central cobalt is reduced to Co2+ so the group on top of it can be swapped.",
+          "where": "cytosol",
+          "src": [
+            "s10:0"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Delivered to methionine synthase, B12 is bound and reduced to cob(I)alamin, its most reduced and reactive form.",
+          "where": "cytosol",
+          "src": [
+            "s3:5",
+            "s3:6"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Cob(I) takes a methyl group from 5-methyl-folate and hands it to homocysteine, making methionine.",
+          "where": "cytosol",
+          "src": [
+            "s3:6"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "In the mitochondrial mutase, B12 carries an adenosine group. The cobalt-carbon bond splits evenly, giving two radicals (atoms or groups with one unpaired electron).",
+          "where": "mitochondrion",
+          "src": [
+            "s1:5",
+            "s1:6"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "The adenosine radical pulls a hydrogen from the substrate; later the product radical takes a hydrogen back and the bond to cobalt re-forms.",
+          "where": "mitochondrion",
+          "src": [
+            "s1:16",
+            "s1:13"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "The mechanism is described as accepted, but the review also says how the enzyme speeds the bond split is still unclear.",
+          "src": [
+            "s1:9"
+          ]
+        }
+      ],
+      "media": null,
+      "gaps": [],
+      "experiments": []
+    },
+    "cb-split": {
+      "id": "cb-split",
+      "kind": "explain",
+      "title": "Two ways to break a bond",
+      "body": [
+        {
+          "t": "A bond is a shared pair of electrons. Break it evenly (homolytic) and each side keeps one electron, giving two radicals. Break it unevenly (heterolytic) and one side keeps both electrons, leaving a charge on each.",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "The adenosine-carrying form of B12 breaks the cobalt-carbon bond evenly. In the methyl-carrying form, the methyl is passed on as CH3+ to a partner with spare electrons.",
+          "src": [
+            "s1:5",
+            "s1:4"
+          ]
+        },
+        {
+          "t": "The review lists three possible fates of the cobalt-carbon bond: even, or either of two uneven ways.",
+          "src": [
+            "s1:11"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-methyl": {
+      "id": "cb-methyl",
+      "kind": "explain",
+      "title": "Methionine synthase: a methyl on cobalt",
+      "body": [
+        {
+          "t": "A methyl group is one carbon with three hydrogens. Methionine synthase moves it from 5-methyl-folate to homocysteine. Cob(I)alamin is the reduced cobalt state that is ready to take the methyl.",
+          "src": [
+            "s3:6"
+          ]
+        },
+        {
+          "t": "In this reaction the methyl leaves cobalt as a CH3+ carbocation, handed to a suitable partner with spare electrons.",
+          "src": [
+            "s1:4"
+          ]
+        },
+        {
+          "t": "The review adds that some such enzymes use an extra helper, a Zn2+ ion or an iron-sulfur cluster, for methyl transfer.",
+          "src": [
+            "s1:14"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-mutase": {
+      "id": "cb-mutase",
+      "kind": "explain",
+      "title": "Methylmalonyl-CoA mutase: moving a group along a carbon chain",
+      "body": [
+        {
+          "t": "The mutase takes methylmalonyl-CoA and moves a group from one carbon to the next, forming succinyl-CoA, which can enter the Krebs cycle (the cell's central fuel-burning loop).",
+          "src": [
+            "s4:0"
+          ]
+        },
+        {
+          "t": "Ruminants appear more sensitive to B12 shortage because they depend heavily on making their own glucose; a breakdown at this step may be the primary problem in B12 deficiency.",
+          "src": [
+            "s4:1",
+            "s4:2"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-jobs-evidence": {
+      "id": "cb-jobs-evidence",
+      "kind": "evidence",
+      "title": "How we know what cobalt does",
+      "body": [
+        {
+          "t": "These come through a review of the chemistry; the originals were not opened. Open questions are in [[the speed puzzle|cb-puzzle-speed]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "experiments": [
+        {
+          "who": "Structure of methylmalonyl-CoA mutase with substrate (as described by Randaccio et al. 2010; original not opened)",
+          "year": null,
+          "system": "Crystals of the mutase with a methylmalonyl-CoA/succinyl-CoA mixture, as described by the review",
+          "did": "The crystal structure was solved with a mix of substrate and product in the active site.",
+          "found": "Electron density showed a 5'-deoxyadenosine not bonded to cobalt, with its carbon atom near the substrate, which fits the cobalt-carbon bond having broken.",
+          "caveats": [
+            {
+              "t": "Partial occupancy means only some of the molecules show this, so the picture is an average of two states.",
+              "src": [
+                "s1:8"
+              ]
+            },
+            {
+              "t": "A crystal shows where atoms sit, not how fast the bond broke or why.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s1:8"
+          ]
+        },
+        {
+          "who": "Mechanism studies of the adenosine-carrying form (as described by Randaccio et al. 2010; originals not opened)",
+          "year": null,
+          "system": "Review of kinetic and structural studies; no single system named in our copy",
+          "did": "The review states the accepted mechanism: binding of substrate triggers the cobalt-carbon bond to split evenly, giving a cob(II)alamin and an adenosine radical.",
+          "found": "It is generally accepted that the even split of the cobalt-carbon bond is the initial step.",
+          "caveats": [
+            {
+              "t": "'Generally accepted' is the review's wording; the review also says how the enzyme speeds the split is unknown.",
+              "src": [
+                "s1:9"
+              ]
+            },
+            {
+              "t": "We did not read the underlying papers, so we cannot say how directly the radical was observed.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s1:15"
+          ]
+        }
+      ],
+      "steps": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-puzzle-speed": {
+      "id": "cb-puzzle-speed",
+      "kind": "puzzle",
+      "title": "How do enzymes break the bond so fast?",
+      "body": [
+        {
+          "t": "Inside the enzyme the cobalt-carbon bond of adenosyl-B12 breaks far faster than in the free coenzyme: the review gives the speed-up as '1012 times' (a million million; the superscript is lost in our copy) and says how the enzyme does it is still unclear.",
+          "src": [
+            "s1:9"
+          ]
+        },
+        {
+          "t": "A second open question: how a hydrogen atom travels up to 10 angstroms (one billionth of a metre) from substrate to the radical in some enzymes.",
+          "src": [
+            "s1:10"
+          ]
+        },
+        {
+          "t": "What would settle it: a way to watch the bond break in the working enzyme, step by step, which is a measurement we do not have in our reading.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "gaps": [
+        "Not found by reading the one review (Randaccio et al. 2010): a measured answer to the 1012-fold question. Newer work may exist that we did not search for."
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null
+    },
+    "cb-microbes": {
+      "id": "cb-microbes",
+      "kind": "pathway",
+      "title": "How microbes build B12 and put the cobalt in",
+      "body": [
+        {
+          "t": "Only some bacteria and archaea can make B12. Humans cannot, and the review found no genetic evidence that any eukaryote (an organism whose cells have a nucleus, including animals and plants) can.",
+          "src": [
+            "s2:2",
+            "s2:3"
+          ]
+        },
+        {
+          "t": "The pathway has two versions that differ in when the cobalt goes in. How we know: [[the experiments|cb-microbes-evidence]]. The enzyme that does it is a [[cobalt chelatase|cb-chelatase]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "The ring starts from a ring precursor, uroporphyrinogen III, which is methylated to precorrin-2, the last intermediate shared with other pathways (siroheme, P450).",
+          "where": "microbe",
+          "src": [
+            "s2:4"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "In the aerobic route (with oxygen), contracting the ring needs oxygen and the enzyme CobG.",
+          "where": "microbe",
+          "src": [
+            "s2:5"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "In the aerobic route, cobalt goes in late, once the ring has been fully contracted.",
+          "where": "microbe",
+          "src": [
+            "s2:6"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "In the anaerobic route (without oxygen), cobalt goes in early, before the ring contracts.",
+          "where": "microbe",
+          "src": [
+            "s2:7"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "The review covers the industrial microbes, mainly Pseudomonas denitrificans and Propionibacterium freudenreichii; other microbes may differ.",
+          "src": [
+            "s2:11"
+          ]
+        }
+      ],
+      "examples": [],
+      "media": null,
+      "gaps": [],
+      "experiments": []
+    },
+    "cb-chelatase": {
+      "id": "cb-chelatase",
+      "kind": "explain",
+      "title": "Chelatases: the enzymes that insert the metal",
+      "body": [
+        {
+          "t": "A chelatase is an enzyme that sets a metal ion into the middle of a ring-shaped molecule.",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "The review sorts them into two classes. Class I, described as ATP-dependent, includes the aerobic cobalamin cobalt chelatases CobN, S and T. Class II, described as ATP-independent (not needing the cell's energy currency), includes the anaerobic cobalamin cobalt chelatases CbiK and CbiX and the iron-inserting ferrochelatases.",
+          "src": [
+            "s7:0",
+            "s7:1",
+            "s7:4"
+          ]
+        },
+        {
+          "t": "So the same family that puts iron into haem includes the enzymes that put cobalt into B12. A human ferrochelatase has a [[puzzling cobalt on its surface|cb-puzzle-surface]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-puzzle-surface": {
+      "id": "cb-puzzle-surface",
+      "kind": "puzzle",
+      "title": "Cobalt on the surface of a human enzyme",
+      "body": [
+        {
+          "t": "Some crystal structures of human and yeast ferrochelatase show a bound cobalt atom at the surface.",
+          "src": [
+            "s7:2"
+          ]
+        },
+        {
+          "t": "The review says it is not clear what role such a site plays, or why cobalt or magnesium should act in a regulatory role for the enzyme.",
+          "src": [
+            "s7:3"
+          ]
+        },
+        {
+          "t": "What would settle it: a test that shows whether the site binds cobalt in living cells, not only in a crystal. A crystal grown in a metal-containing buffer can pick up metal that the cell never sees.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "gaps": [
+        "Not found by this card's search: any human cobalt job outside B12. The search read the ten texts and one database record used for this card; it is an absence of reading, not proof of absence."
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null
+    },
+    "cb-microbes-evidence": {
+      "id": "cb-microbes-evidence",
+      "kind": "evidence",
+      "title": "How we know where B12 comes from",
+      "body": [
+        {
+          "t": "Both entries are described by a 2022 review; the originals were not opened.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "experiments": [
+        {
+          "who": "Folkers; Smith (as described by Calvillo et al. 2022; originals not opened)",
+          "year": 1948,
+          "system": "Animal liver extracts, then milk, beef and bacterial cultures, as described by the review",
+          "did": "Two groups, working separately, isolated a cobalt compound from animal livers. A year later the same compound was isolated from milk, beef and bacterial cultures.",
+          "found": "The compound could cure pernicious anaemia on its own. It was a red crystalline cobalt compound, called vitamin B12.",
+          "caveats": [
+            {
+              "t": "The review gives no numbers or patient details; 'cured' is its wording.",
+              "ours": true
+            },
+            {
+              "t": "Finding it in bacterial cultures shows it can come from microbes. The review's claim that only microbes make it rests on gene searches.",
+              "src": [
+                "s2:3"
+              ]
+            }
+          ],
+          "src": [
+            "s2:9",
+            "s2:10",
+            "s2:12"
+          ]
+        },
+        {
+          "who": "Work establishing two biosynthesis routes (as described by Calvillo et al. 2022; originals not opened)",
+          "year": null,
+          "system": "Pseudomonas denitrificans and other microbes, as described",
+          "did": "The review says later microbes had a similar but genetically different pathway: no monooxygenase and a different cobalt chelatase.",
+          "found": "Two pathways were established: aerobic or late cobalt insertion, and anaerobic or early cobalt insertion.",
+          "caveats": [
+            {
+              "t": "The review does not say how many species were checked.",
+              "ours": true
+            },
+            {
+              "t": "It notes the complete aerobic pathway was described only in the 1990s, so the details are comparatively recent.",
+              "src": [
+                "s2:13"
+              ]
+            }
+          ],
+          "src": [
+            "s2:8",
+            "s2:14"
+          ]
+        }
+      ],
+      "steps": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-no-free": {
+      "id": "cb-no-free",
+      "kind": "puzzle",
+      "title": "Does the body need cobalt as a metal at all?",
+      "body": [
+        {
+          "t": "For humans the need is stated as cobalt in its active form, which is vitamin B12. The vitamin's own name comes from the metal: compounds with B12 activity are called cobalamins because B12 contains cobalt.",
+          "src": [
+            "s4:3",
+            "s8:0"
+          ]
+        },
+        {
+          "t": "Ruminants differ: their gut microbes need cobalt as a raw material to make B12 themselves ([[how that works|cb-ruminant]]).",
+          "src": [
+            "s4:4",
+            "s4:9"
+          ]
+        },
+        {
+          "t": "A loose cobalt atom with a job in human cells has not come up in our reading. There is one oddity, [[cobalt on a human enzyme's surface|cb-puzzle-surface]], whose role is unclear.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "gaps": [
+        "Not found by a PMC open-access search ('cobalt dietary intake humans essential trace element cobalamin only') and by reading the ten texts and one database record used for this card: a human enzyme that uses cobalt other than as B12. That is the limit of these searches."
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null
+    },
+    "cb-ruminant": {
+      "id": "cb-ruminant",
+      "kind": "pathway",
+      "title": "How a sheep turns cobalt into B12",
+      "body": [
+        {
+          "t": "Adult cattle and sheep make their B12 in the rumen (the first stomach), by microbes. The microbes can make it as long as the rumen fluid has enough cobalt.",
+          "src": [
+            "s4:4",
+            "s4:5"
+          ]
+        },
+        {
+          "t": "The microbes also make look-alikes. How we know: [[the experiments|cb-ruminant-evidence]]. What the look-alikes are: [[a puzzle|cb-analogues]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "The animal eats cobalt in its feed. The diet's cobalt is the limiting factor.",
+          "where": "gut",
+          "src": [
+            "s4:9"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Rumen microbes use the cobalt to build B12 and B12 look-alikes.",
+          "where": "rumen",
+          "src": [
+            "s4:6"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Little of the cobalt ends up in the animal: in sheep and cattle given labelled cobalt, 84 to 98% appeared in faeces within five to fourteen days.",
+          "where": "gut",
+          "src": [
+            "s4:10"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Young lambs and calves, whose rumen is not yet working, do not make B12 this way for the first six to eight weeks.",
+          "where": "rumen",
+          "src": [
+            "s4:13"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "Everything here is about ruminants. It tells us how an animal that uses cobalt behaves, not what humans need.",
+          "ours": true
+        }
+      ],
+      "examples": [],
+      "media": null,
+      "gaps": [],
+      "experiments": []
+    },
+    "cb-ruminant-evidence": {
+      "id": "cb-ruminant-evidence",
+      "kind": "evidence",
+      "title": "How we know cobalt is the limiting piece",
+      "body": [
+        {
+          "t": "These come through a 2020 review of ruminants; the originals were not opened.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "experiments": [
+        {
+          "who": "Work on cobalt and B12 in sheep and cattle (as described by Gonzalez-Montana et al. 2020; originals not opened)",
+          "year": 1948,
+          "system": "Sheep and cattle, as described by the review",
+          "did": "Researchers found that cobalt is an essential component of B12 for sheep and cattle.",
+          "found": "Lack of cobalt caused coastal disease in sheep and wasting disease or enzootic marasmus in cattle.",
+          "caveats": [
+            {
+              "t": "The review gives no numbers or study design for this finding.",
+              "ours": true
+            },
+            {
+              "t": "These are animal diseases; they do not transfer to people.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s4:8"
+          ]
+        },
+        {
+          "who": "Radioactive cobalt dosing of sheep and cattle (cited as ref. 19 in Gonzalez-Montana et al. 2020; original not opened)",
+          "year": null,
+          "system": "Sheep and cattle given labelled (radioactive) cobalt by mouth or into the rumen",
+          "did": "The labelled cobalt was followed to see where it went.",
+          "found": "Between 84% and 98% appeared in the faeces five to fourteen days later.",
+          "caveats": [
+            {
+              "t": "The number of animals, dose and feed are not in our copy.",
+              "ours": true
+            },
+            {
+              "t": "It tells us what share of the cobalt was not kept, not what share was used to make B12.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s4:10"
+          ]
+        },
+        {
+          "who": "Smith and Marston (cited as ref. 50 in Gonzalez-Montana et al. 2020; original not opened)",
+          "year": 1970,
+          "system": "Sheep rumen wall",
+          "did": "They looked for absorption of B12 from the rumen of sheep.",
+          "found": "They could not detect absorption from the rumen, but saw B12 build up in the rumen wall.",
+          "caveats": [
+            {
+              "t": "A negative from one measure in one study; the review does not say what the method could not detect.",
+              "ours": true
+            },
+            {
+              "t": "The review reports other studies with very variable absorption in the small intestine, from 1% to 35%.",
+              "src": [
+                "s4:14"
+              ]
+            }
+          ],
+          "src": [
+            "s4:11"
+          ]
+        }
+      ],
+      "steps": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-analogues": {
+      "id": "cb-analogues",
+      "kind": "puzzle",
+      "title": "Why make look-alike B12s?",
+      "body": [
+        {
+          "t": "Rumen bacteria use dietary cobalt to make B12 look-alikes: molecules chemically related to cyanocobalamin but without its biological activity.",
+          "src": [
+            "s4:6"
+          ]
+        },
+        {
+          "t": "The review says their biological significance is not well known: some may be inert, others may have coenzyme activity, be toxic or even block the action of B12.",
+          "src": [
+            "s4:7"
+          ]
+        },
+        {
+          "t": "What would settle it: testing each analogue in the animal's two B12 enzymes, which is a measurement we did not find in our reading.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "gaps": [
+        "Not found by reading one review: a measured effect of rumen analogues on an animal's B12 enzymes."
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null
+    },
+    "cb-short": {
+      "id": "cb-short",
+      "kind": "short",
+      "title": "Who ends up short, and why",
+      "body": [
+        {
+          "t": "In people the shortage that matters is B12, not cobalt. Here are three cases. The first two show the shortage getting in at a different step.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "examples": [
+        {
+          "who": "Sheep and cattle on low-cobalt diets",
+          "why": "Their rumen microbes need cobalt as a raw material to build B12, and diet cobalt is the limiting factor.",
+          "what": "Signs range from poor appetite, slow growth and weight loss to fatty liver, anaemia, weaker immunity and reproduction, and even death.",
+          "src": [
+            "s4:9",
+            "s4:12"
+          ]
+        },
+        {
+          "who": "People who cannot absorb B12 (for example, without intrinsic factor in pernicious anaemia)",
+          "why": "In the duodenum (the first part of the small intestine), freed B12 combines with a carrier protein made by the stomach, intrinsic factor. Without that carrier, absorption fails.",
+          "what": "They may be short of B12 even with plenty in the diet; the source says people with pernicious anaemia cannot absorb either food-bound or free B12.",
+          "src": [
+            "s8:1",
+            "s8:2"
+          ]
+        },
+        {
+          "who": "People on vegetarian diets",
+          "why": "Plants cannot make B12, and humans need cobalt in its active form, which is B12.",
+          "what": "In one systematic review of blood levels, deficiency ranged from 0% to 86.5% among adults and elderly vegetarians, and was up to 45% in infants.",
+          "src": [
+            "s4:3",
+            "s9:0"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "The wide range (0% to 86.5%) shows that study design and who was recruited matter; it is not a rate for any one person.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": [
+        "Not found by the searches run for this card: a case of human cobalt deficiency apart from B12. It is not shown that none exists."
+      ],
+      "steps": [],
+      "experiments": []
+    },
+    "cb-toxic": {
+      "id": "cb-toxic",
+      "kind": "pathway",
+      "title": "When cobalt is the poison",
+      "body": [
+        {
+          "t": "Cobalt turned up in two famous cases of harm. In the 1960s, cobalt was added to beer for foam and drinkers developed fatal heart failure. More recently, cobalt released by worn metal-on-metal [[hip implants|cb-implant]] has caused similar heart disease.",
+          "src": [
+            "s5:0",
+            "s5:1"
+          ]
+        },
+        {
+          "t": "This is cobalt released as a metal, from an additive or an implant, not B12. How we know: [[the case reports|cb-toxic-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Cobalt gets into the blood from a source: beer additive, or wear and corrosion of a chrome-cobalt joint.",
+          "where": "body",
+          "src": [
+            "s5:0",
+            "s6:0"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Heart tissue shows scarring, cell death, immune cells and swollen mitochondria (the cell's power plants).",
+          "where": "heart",
+          "src": [
+            "s5:3"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "At the cell level, mitochondrial dysfunction is a consistent finding, along with oxidative stress, disturbed calcium handling and cell death.",
+          "where": "heart cells",
+          "src": [
+            "s5:4",
+            "s5:2"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Cobalt may alter calcium handling by competing with calcium channels or by altering calcium inside the cell.",
+          "where": "heart cells",
+          "src": [
+            "s5:5"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "Nobody has shown the mechanism step by step: the review says no case series had dose-response analysis, so it is impossible to relate cobalt levels to disease stage.",
+          "src": [
+            "s5:7"
+          ]
+        }
+      ],
+      "examples": [],
+      "media": null,
+      "gaps": [],
+      "experiments": []
+    },
+    "cb-implant": {
+      "id": "cb-implant",
+      "kind": "explain",
+      "title": "Metal-on-metal hips",
+      "body": [
+        {
+          "t": "Some hip joints have a ball and socket both made of metal, often with a chrome-cobalt surface. Such joints can wear or corrode, which releases metal into the surrounding tissue (metallosis) and raises the cobalt in the blood.",
+          "src": [
+            "s6:0",
+            "s6:4"
+          ]
+        },
+        {
+          "t": "The reference line: people without unusual exposure have a mean blood cobalt of 0.3 micrograms per litre, and 95% are under 0.6.",
+          "src": [
+            "s6:6"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "cb-toxic-evidence": {
+      "id": "cb-toxic-evidence",
+      "kind": "evidence",
+      "title": "How we know cobalt can harm",
+      "body": [
+        {
+          "t": "Both are reviews of case reports, so they are weak on cause. Beer drinkers are described through the 2026 review.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "experiments": [
+        {
+          "who": "Gessner BD, Steck T, Woelber E, Tower SS",
+          "year": 2019,
+          "system": "25 published cases of illness after chrome-cobalt hip implants with a blood cobalt above 7 micrograms per litre",
+          "did": "A systematic review: they scored the symptoms of each case with a rubric, and compared the score with blood cobalt.",
+          "found": "Symptoms were diverse and involved the hip (84%), cardiovascular system (60%), hearing and balance (52%) and thyroid (48%). The mean blood cobalt was 324 micrograms per litre, and four patients had levels under 20.",
+          "caveats": [
+            {
+              "t": "The scoring rubric was not designed for clinical management but to see if blood cobalt matched severity.",
+              "src": [
+                "s6:3"
+              ]
+            },
+            {
+              "t": "The review included only cases with a reported level above 7 micrograms per litre, so it cannot say how common the illness is among people with an implant.",
+              "src": [
+                "s6:4"
+              ]
+            }
+          ],
+          "src": [
+            "s6:1",
+            "s6:2",
+            "s6:7"
+          ]
+        },
+        {
+          "who": "Hullon D, Ahad A, Dabiry SM, Mahindra L",
+          "year": 2026,
+          "system": "18 reports (17 case reports and 1 case series) of adults with hip or knee replacement and cobalt-linked heart disease",
+          "did": "A systematic review of heart disease linked to cobalt, with the mechanisms described in the reports.",
+          "found": "The mechanisms listed were mitochondrial dysfunction, oxidative stress, impaired calcium handling and cell death. Biopsies showed fibrosis, cell death and swollen mitochondria, as first seen in beer drinkers.",
+          "caveats": [
+            {
+              "t": "No reviewed case had a dose-response analysis or standardised tissue analysis, so levels cannot be linked to stages.",
+              "src": [
+                "s5:7"
+              ]
+            },
+            {
+              "t": "The evidence base was primarily descriptive.",
+              "src": [
+                "s5:6"
+              ]
+            }
+          ],
+          "src": [
+            "s5:2",
+            "s5:3",
+            "s5:6"
+          ]
+        }
+      ],
+      "steps": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    }
+  },
+  "sources": {
+    "s1": {
+      "title": "Vitamin B12: Unique Metalorganic Compounds and the Most Complex Vitamins",
+      "authors": "Randaccio L, Geremia S, Demitri N, Wuerges J",
+      "year": 2010,
+      "venue": "Molecules",
+      "doi": "10.3390/molecules15053228",
+      "pmid": "20657474",
+      "pmcid": "PMC6257451",
+      "licence": "CC BY 3.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6257451/",
+      "file": "PMC6257451",
+      "quotes": [
+        "In 1955, the elucidation of the X-ray structure of vitamin B12 was finally accomplished by Dorothy Hodgkin [2], to whom the Nobel Prize for Chemistry was awarded in 1964.",
+        "Cobalamins with the Co in the oxidation state +3, are generally octahedral, with the axial X ligand coordinated on the β side (upper side) of the corrin ligand in the base-on form (Figure 1c, left side).",
+        "In the Co(II) oxidation state, the cobalamin has no β axial ligand and it is generally known as cob(II)alamin or B12r, whereas in the Co(I) state it is presumably tetracoordinate in a base-off form and without the β axial ligand (cob(I)alamin or B12s).",
+        "Cobalt is coordinated by a histidine residue of the Cob sub-domain on the corrin α face and the displaced nucleotide is embedded into the latter sub-domain.",
+        "The heterolytic cleavage in MeCbl occurs by the transfer of the CH3+ carbocation to a suitable nucleophile, but homolysis of MeCbl has been also studied [6,7].",
+        "All the AdoCbl enzymatic mechanism requires the reversible homolytic cleavage of the Co-Ado bond.",
+        "After binding of the substrate, the reaction starts with the Co-C bond homolysis and formation of the Ado• (RCH2• in Figure 13) and cob(II)alamin radicals.",
+        "In fact, they catalyze enzymatic reactions which involve the making and breaking of the Co-C bond of these cofactors.",
+        "Finally, the structure of MMCM with a methylmalonylCoA/succinylCoA mixture (50%) in the (α,β)8 TIM barrel showed electron density for partial occupancy of a 5′-deoxyadenosine not coordinated to cobalt and with its 5′-carbon atom near the substrate.",
+        "The way by which AdoCbl enzymes catalyze the Co-C bond homolysis 1012 times faster than the free coenzymes is still unclear.",
+        "Second, how does the H transfer from substrate to the RCH2• radical and from RCH3 to the product radical occur (Figure 13) for some enzymes in which the H must travel long distances (up to 10 Å).",
+        "In principle, in alkylcobalamin (RCbl) the Co-C fission can take place by a homolytic (1) or by one of the two heterolytic mechanisms (2 and 3): 1)RCo(III)alamin → cob(II)alamin + R−2)RCo(III)alamin → cob(III)alamin + R−3)RCo(III)alamin → cob(I)alamin + R+.",
+        "However, the axial CN group was not detected, since it was probably photolyzed during X-ray data collection and the pentacoordinated cobalt probably has oxidation state +2.",
+        "The product radical then abstracts an H atom from 5′-deoxyadenosine to form the product, which is released, and the formed RCH2• radical restores the Co-Ado bond.",
+        "The enzymatic mechanisms for the methyl transfer require the formally heterolytic cleavage and formation of the Co-Me bond often in presence of an additional cofactor, either a Zn2+ ion in MetH [20] or a [Fe4S4] cluster in acetogenic bacteria [18].",
+        "It is generally accepted that the homolysis of the Co-C bond in AdoCbl is the initial step in the AdoCbl enzymatic mechanism (reaction 1).",
+        "The RCH2• radical abstracts an H atom from the substrate to produce a substrate radical and 5′-deoxyadenosine (RCH3)."
+      ]
+    },
+    "s2": {
+      "title": "Bioprocess Strategies for Vitamin B12 Production by Microbial Fermentation and Its Market Applications",
+      "authors": "Calvillo A, Pellicer T, Carnicer M, Planas A",
+      "year": 2022,
+      "venue": "Bioengineering (Basel)",
+      "doi": "10.3390/bioengineering9080365",
+      "pmid": "36004890",
+      "pmcid": "PMC9405231",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9405231/",
+      "file": "PMC9405231",
+      "quotes": [
+        "As shown in Figure 1, the corrin ring is formed by four pyrrole units (C4H5N), joined on opposite sides by a C-CH3 methylene link, a C-H link on one side and two pyrrole units directly joined, missing the methine bridge between the A and D subunits present in other known porphyrins, such as hemoglobin.",
+        "Vitamin B12 is the generic name used to designate a family of compounds (cobalamins or Cbl) that share the same common structure: a tetrapyrrolic corrinic ring with a central cobalt atom coordinated to four nitrogen atoms.",
+        "This biosynthetic pathway is only present in some bacteria and archaea, although the phyla capable of synthetizing vitamin B12 are not necessarily interrelated, so mammals, and therefore humans, are unable to synthetize it.",
+        "no genetic evidence of any eukaryotic organism being capable of producing any isoform of Cbl [1,23].",
+        "More specifically, the enzyme methylates at C-2 of the uroporphyrinogen III forming precorrin I and, after a phototrophic tautomerization, the same enzyme is able to methylate at C-7, obtaining precorrin-2, which is the last common intermediate for coenzyme siroheme, P450 and vitamin B12 [31,32].",
+        "On one hand, the ring contraction in the aerobic pathway requires a molecule of oxygen plus a monooxygenase (CobG) to form precorrin-3B, a hydroxylated γ-lactone intermediate that undergoes a masked pinacol rearrangement during the ring contraction, extruding the methylated C20 position.",
+        "In the aerobic pathway, there is a “late” insertion of the cobalt atom once the ring has been fully contracted.",
+        "On the other hand, the ring contraction takes place at a later stage in the anaerobic pathway when the cobalt has already been inserted in the molecule.",
+        "Taking this into account, two different pathways for Cbl biosynthesis were established: (i) an aerobic or late cobalt insertion pathway, performed by P. denitrificans [27] and, as it was later discovered, by other microorganisms, such as Ensifer casida and Sinorhizobium meliloti; and (ii) an anaerobic or early cobalt insertion pathway, performed mainly by P.",
+        "This occurred in 1948, when two research groups from pharmaceutical companies (Folkers at Merck, Sharp & Dohme, and Smith at Glaxo) isolated, almost at the same time, a cobalt compound from animal livers that was able to cure pernicious anemia on its own [3,4].",
+        "A year later, the same compound could also be isolated from other sources, such as milk, beef and several bacterial cultures.",
+        "In this review, we initially provide a historical overview of vitamin B12 research and the main biosynthetic characteristics of the two microorganism families typically used for its industrial production: several strains of Propionibacterium freudenreichii and strains related to Pseudomonas denitrificans.",
+        "This red crystalline octahedral cobalt compound was called vitamin B12.",
+        "Although some intermediates were found and isolated earlier [24], it was not until the 1990s that the complete biosynthetic pathway was described in Pseudomonas denitrificans [25].",
+        "Key differences included the lack of a monooxygenase and a different cobaltochelatase."
+      ]
+    },
+    "s3": {
+      "title": "Vitamin B12, folate, and the methionine remethylation cycle: biochemistry, pathways, and regulation",
+      "authors": "Froese DS, Fowler B, Baumgartner MR",
+      "year": 2019,
+      "venue": "J Inherit Metab Dis",
+      "doi": "10.1002/jimd.12009",
+      "pmid": "30693532",
+      "pmcid": "PMC13870592",
+      "licence": "CC BY-NC 4.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870592/",
+      "file": "PMC13870592",
+      "quotes": [
+        "Of these, four cobalt bonds are always occupied by the nitrogen atoms of the planar corrin ring surrounding the cobalt.",
+        "The focal point of Cbl is the central cobalt atom, which can form between four and six bonds, and can exist in the reduction states cob(III) (most oxidized), cob(II), or cob(I)alamin (most reduced).",
+        "There is a correlation between the cobalt oxidation state and its preferred number of coordinated elements, whereby cob(III)alamin often forms six bonds, cob(II)alamin forms five bonds, and cob(I)alamin forms four bonds.",
+        "Cobalt may additionally bind a lower axial ligand, the dimethylbenzimidazole (DMB) moiety which attaches back to the corrin ring.",
+        "Vitamin B12 (cobalamin, Cbl) is not produced in humans but is required for the function of two enzymes, cytosolic methionine synthase (MS, EC 2.1.1.13) and mitochondrial methylmalonyl‐CoA mutase (MUT, EC 5.4.99.2).",
+        "Once Cbl has been successfully delivered to MS, it is bound and reduced in such a way that cob(I)alamin is formed.",
+        "This is the most reduced and reactive Cbl form, which is primed to bind the methyl group from the substrate 5‐methyltetrahydrofolate and transfer it to homocysteine, forming methionine and tetrahydrofolate (THF) as products."
+      ]
+    },
+    "s4": {
+      "title": "Relationship between Vitamin B12 and Cobalt Metabolism in Domestic Ruminant: An Update",
+      "authors": "Gonzalez-Montana JR, Escalera-Valente F, Alonso AJ, Lomillos JM, Robles R, Alonso ME",
+      "year": 2020,
+      "venue": "Animals (Basel)",
+      "doi": "10.3390/ani10101855",
+      "pmid": "33053716",
+      "pmcid": "PMC7601760",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7601760/",
+      "file": "PMC7601760",
+      "quotes": [
+        "Under the action of methylmalonyl-CoA mutase, a vitamin B12-dependent enzyme, the CO- succinyl-CoA (SCoA) group is transferred from one carbon to another in the molecule, forming succinyl-CoA, which can enter the Krebs cycle (Figure 3) [28].",
+        "Ruminants appear to be more sensitive to vitamin B12 deficiency than nonruminants, in large part because they are highly dependent on gluconeogenesis to meet their tissue glucose needs.",
+        "A decompensation in propionate metabolism at the point where methylmalonyl coenzyme A (CoA) is converted to succinyl-CoA may be a primary problem arising from vitamin B12 deficiency [19].",
+        "While vegetables cannot synthesize this vitamin, humans and most monogastric animals (exclusive animals with cecotrophy or coprophagia) require cobalt in its active form (vitamin B12).",
+        "However, in adult ruminants, vitamin B12 is produced during the microbial fermentation of food in the stomachs and, mainly, in the rumen [18].",
+        "The ruminal flora—that is, the microorganisms, bacteria and yeasts present in the rumen—can synthesize vitamin B12, provided that the cobalt concentration in the ruminal fluid is higher than 0.5 mg/mL, while if this level is not reached, the ruminal synthesis of vitamin B12 remains inhibited, reducing its contribution to blood and other tissue [6,9,19,20].",
+        "In addition, these bacteria, present in the rumen, use dietary cobalt to produce vitamin B12 analogs, molecules chemically related to cyanocobalamin but devoid of biological activity [17,21].",
+        "The biological significance of these cobalamin analogs is not well-known, and although some may be inert, it is suspected that others may have coenzyme activity, be toxic or even inhibit the action of vitamin B12 [10].",
+        "A few years later, in 1948, it was found that cobalt was an essential component of vitamin B12 for sheep and cattle, and its lack caused conditions such as coastal disease (in sheep), wasting disease or enzootic marasmus in cattle [6].",
+        "Therefore, the cobalt content in the diet is the limiting factor, and a deficiency of dietary cobalt easily induces B12 deficiency in cattle and sheep [33].",
+        "Thus, after the oral or intraruminal administration of labeled radioactive cobalt to sheep and cattle, between 84% and 98% appears in the feces between five and 14 days later [19].",
+        "Additionally, Smith and Marston, in 1970, were unable to detect the absorption of vitamin B12 from the rumen of sheep, but they also observed an accumulation of vitamin B12 in its wall [50].",
+        "Signs of cobalt deficiency range from hyporexia, reduced growth and weight loss to liver steatosis, anemia, impaired immune function, impaired reproductive function and even death.",
+        "In young ruminants (preruminant lambs and calves) up to the ages of six to eight weeks, the rumen is not fully developed and not functional for the synthesis of this vitamin [18].",
+        "reported several experiments where approximately 5% of the vitamin B12 produced in the rumen of sheep was absorbed in the small intestine, while this efficiency decreased from 1% to 3% when a dietary supplement of cobalamin was added and with the values of intestinal disappearance in sheep apparently very variable (from 1% to 35%)."
+      ]
+    },
+    "s5": {
+      "title": "Cobalt-Induced Cardiomyopathy: Mitochondrial Dysfunction, Oxidative Stress, and Reversible Cardiac Toxicity: A Systematic Review",
+      "authors": "Hullon D, Ahad A, Dabiry SM, Mahindra L",
+      "year": 2026,
+      "venue": "Cardiovasc Toxicol",
+      "doi": "10.1007/s12012-026-10099-7",
+      "pmid": "41622383",
+      "pmcid": "PMC12862011",
+      "licence": "CC BY-NC-ND 4.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12862011/",
+      "file": "PMC12862011",
+      "quotes": [
+        "The first documentation of toxicity occurred in the 1960 s when cobalt was added to beer to improve foam stability and beer drinkers developed outbreaks of fatal non-ischaemic heart failure, known as beer-drinker’s cardiomyopathy [1, 2].",
+        "More recently in clinical practice, cobalt-induced cardiomyopathy (CIC) has resurfaced as a complication of cobalt release from metal-on-metal (MoM) hip arthroplasties [4, 5].",
+        "Pathophysiological mechanisms included mitochondrial dysfunction, oxidative stress, impaired calcium handling, and apoptotic injury.",
+        "Endomyocardial biopsies show interstitial fibrosis, myocyte necrosis, lymphocyte infiltration, and swollen mitochondria, changes first seen in beer-drinkers’ cardiomyopathy and reproduced in MoM recipients [8, 11, 32].",
+        "At the cellular level, mitochondrial dysfunction is a consistent finding.",
+        "Cobalt alters calcium handling and excitation-contraction coupling by either competing with calcium channels for occupation or altering intracellular calcium handling.",
+        "The final evidence base was primarily descriptive, comprising 17 case reports and 1 case series, which involved adult patients ranging from young to elderly who had undergone hip or knee arthroplasty.",
+        "None of the cases reviewed included standardized analysis of myocardial tissue, longitudinal biomarker tracking, or validation through dose-response analysis, making it impossible to directly relate specific cobalt levels to specific pathological stages of disease (Fig.",
+        "Systemic exposure to cobalt is associated with a multi-organ systemic toxicity including neurological, endocrine, and cardiac manifestations, attributable to mitochondrial dysfunction, oxidative stress, calcium dysregulation, and progressive myocardial fibrosis [6, 7]."
+      ]
+    },
+    "s6": {
+      "title": "A Systematic Review of Systemic Cobaltism After Wear or Corrosion of Chrome-Cobalt Hip Implants",
+      "authors": "Gessner BD, Steck T, Woelber E, Tower SS",
+      "year": 2019,
+      "venue": "J Patient Saf",
+      "doi": "10.1097/PTS.0000000000000220",
+      "pmid": "26076080",
+      "pmcid": "PMC6553976",
+      "licence": "CC BY-NC-ND 4.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6553976/",
+      "file": "PMC6553976",
+      "quotes": [
+        "Rather, metal-on-metal hips can wear or corrode, resulting in periprosthetic metallosis and hypercobaltemia (blood cobalt level, B[Co], >1 μg/L).",
+        "Symptoms were diverse and involved the hip (84%), cardiovascular system (60%), audiovestibular system (52%), peripheral motor-sensory system (48%), thyroid (48%), psychological functioning (32%), visual system (32%), and the hematological, oncological, or immune system (20%).",
+        "The mean B[Co] was 324 μg/L and 4 patients had levels less than 20 μg/L.",
+        "This rubric was not designed for clinical management purposes but rather for the epidemiological purpose of determining if blood cobalt concentrations correlated with clinical severity.",
+        "Inclusion criteria included human studies with reported systemic illness, a surgical history of hip arthroplasty with at least one chrome-cobalt component at the bearing surface, and a reported blood or serum cobalt level greater than 7 μg/L.",
+        "Systemic arthroprosthetic cobaltism is an increasingly recognized complication of wear or corrosion of chrome-cobalt hip implants, may involve a large number of organ systems, and may occur with relatively low B[Co].",
+        "Subjects without abnormal cobalt exposure have a mean B[Co] of 0.3 μg/L, and 95% have a value of less than 0.6 μg/L.7,8 The biologic exposure threshold for B[Co] is 1 μg/L, and an end-of-work-week value of 1 or greater indicates potentially unsafe vocational exposure.",
+        "All 25 cases were scored using a cobaltism scoring rubric developed by the authors (Table 1)."
+      ]
+    },
+    "s7": {
+      "title": "Ferrochelatase: Mapping the Intersection of Iron and Porphyrin Metabolism in the Mitochondria",
+      "authors": "Obi CD, Bhuiyan T, Dailey HA, Medlock AE",
+      "year": 2022,
+      "venue": "Front Cell Dev Biol",
+      "doi": "10.3389/fcell.2022.894591",
+      "pmid": "35646904",
+      "pmcid": "PMC9133952",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9133952/",
+      "file": "PMC9133952",
+      "quotes": [
+        "Class I includes Mg chelatases for both chlorophyll and bacteriochlorophyll (BchlD, H, I), aerobic cobalamin biosynthetic cobalt chelatases (CobN, S, T), and a recently characterized nickel chelatase for cofactor F430 (Zheng et al., 2016; Moore et al., 2017).",
+        "Members of Class II are the sirohydrochlorin ferrochelatase (SirB), the anaerobic cobalamin biosynthetic cobalt chelatases (CbiK and CbiX), and protoporphyrin IX and coproporphyrin III ferrochelatases.",
+        "Interestingly, some structures of the human and yeast ferrochelatases show a bound cobalt atom at the surface (Wu et al., 2001; Karlberg et al., 2002).",
+        "Overall, given the complexity and high level of regulation of the iron supply pathway in metazoa and metal homeostasis in general, it is not clear what physiological role such a site might play and why cobalt or magnesium should function in a regulatory role for ferrochelatase.",
+        "Class I chelatases, which are composed of ATP-dependent heteromeric complexes, and the Class II chelatases, which are composed of ATP-independent monomeric or homodimeric proteins."
+      ]
+    },
+    "s8": {
+      "title": "Vitamin B12: Fact Sheet for Health Professionals",
+      "authors": "NIH Office of Dietary Supplements",
+      "year": "n.d.",
+      "venue": "ods.od.nih.gov",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "licence": "US government work",
+      "read": "FULL",
+      "file": "ods-vitaminb12-hp",
+      "quotes": [
+        "Because vitamin B12 contains the mineral cobalt, compounds with vitamin B12 activity are collectively called cobalamins [ 1 ].",
+        "In the duodenum, digestive enzymes free the vitamin B12 from haptocorrin, and this freed vitamin B12 combines with intrinsic factor, a transport and delivery binding protein secreted by the stomach’s parietal cells.",
+        "Because people who have difficulty absorbing vitamin B12 from food absorb free vitamin B12 normally, their vitamin B12 deficiency tends to be less severe than that of individuals with pernicious anemia, who cannot absorb either food-bound or free vitamin B12."
+      ]
+    },
+    "s9": {
+      "title": "Vitamin B12 among Vegetarians: Status, Assessment and Supplementation",
+      "authors": "Rizzo G, Lagana AS, Rapisarda AM, La Ferrera GM, Buscema M, Rossetti P, Nigro A, Muscia V, Valenti G, Sapia F, Sarpietro G, Zigarelli M, Vitale SG",
+      "year": 2016,
+      "venue": "Nutrients",
+      "doi": "10.3390/nu8120767",
+      "pmid": "27916823",
+      "pmcid": "PMC5188422",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5188422/",
+      "file": "PMC5188422",
+      "quotes": [
+        "In a systematic review of literature based on the blood concentration of Cbl among vegetarians, a deficiency was present ranging from 0% to 86.5% among adults and elderly, up to 45% in infants, from 0% to 33.3% in children and adolescents, and from 17% to 39% among pregnant women [111]."
+      ]
+    },
+    "s10": {
+      "title": "Clinical Pathobiochemistry of Vitamin B12 Deficiency: Improving Our Understanding by Exploring Novel Mechanisms with a Focus on Diabetic Neuropathy",
+      "authors": "Schleicher E, Didangelos T, Kotzakioulafi E, Cegan A, Peter A, Kantartzis K",
+      "year": 2023,
+      "venue": "Nutrients",
+      "doi": "10.3390/nu15112597",
+      "pmid": "37299560",
+      "pmcid": "PMC10255445",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10255445/",
+      "file": "PMC10255445",
+      "quotes": [
+        "central cobalt is reduced to Co2+ to facilitate the exchange of the axial ligand, e.g., hydroxy- or methyl-B12, for the appropriate ligands needed [27]."
+      ]
+    },
+    "s11": {
+      "title": "RCSB PDB Chemical Component Dictionary record CNC (cyanocobalamin)",
+      "authors": "wwPDB",
+      "year": "n.d.",
+      "venue": "RCSB PDB",
+      "url": "https://www.rcsb.org/ligand/CNC",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "rcsb-ccd-CNC",
+      "quotes": [
+        "formula: C63 H89 Co N14 O14 P.",
+        "formula_weight: 1356.373."
+      ]
+    }
+  },
+  "check": {
+    "by": "independent checker agent (relish-cardwave)",
+    "date": "2026-12-19",
+    "found": 11,
+    "fixed": 11
+  }
+}

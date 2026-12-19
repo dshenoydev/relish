@@ -27,6 +27,8 @@ const PlayPage = lazy(() => import('./play/PlayPage'));
 const YouPage = lazy(() => import('./you/YouPage'));
 const GlossaryPage = lazy(() => import('./glossary/GlossaryPage'));
 const LadderPage = lazy(() => import('./deepterms/LadderPage.jsx'));
+const RefPage = lazy(() => import('./refcards/RefPage.jsx'));
+const RefRoute = lazy(() => import('./refcards/RefRoute.jsx'));
 const CertifiedPage = lazy(() => import('./certified/CertifiedPage'));
 const CertLanding = lazy(() => import('./certified/LandingPage'));
 const CertTrack = lazy(() => import('./certified/TrackPage'));
@@ -96,6 +98,9 @@ export default function App() {
       <Route path="/certified/:route" element={L(<CertifiedPage />)} />
       <Route path="/glossary" element={L(<GlossaryPage />)} />
       <Route path="/deep/niacin" element={L(<LadderPage id="niacin" />)} />
+      <Route path="/deep/iron" element={L(<RefPage id="iron" />)} />
+      <Route path="/deep/vitamin-b12" element={L(<RefPage id="vitamin-b12" />)} />
+      <Route path="/deep/:id" element={L(<RefRoute />)} />
       <Route path="/account" element={L(<AccountPage />)} />
       <Route path="/privacy" element={L(<PrivacyPage />)} />
       <Route path="/body" element={L(<BodyPage />)} />

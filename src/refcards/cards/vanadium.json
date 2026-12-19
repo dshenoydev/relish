@@ -1,0 +1,1361 @@
+{
+ "schema": 1,
+ "id": "vanadium",
+ "term": "Vanadium",
+ "updated": "2026-12-19",
+ "attach": {
+  "nutrient": "vanadium"
+ },
+ "base": {
+  "text": "[[Mimics insulin|insulin-mimic]] in [[lab animals|ev-diabetes]] at large doses; [[no human function|no-function]], no requirement, [[a firm upper limit|toxicity]].",
+  "from": "src/nutrients/data/vanadium.json#lede.real"
+ },
+ "carousel": [
+  {
+   "id": "v-itself",
+   "slot": "itself",
+   "title": "A twin of phosphate",
+   "line": {
+    "t": "Vanadate is a vanadium atom ringed by four oxygens, almost the same size as [[phosphate|phosphate-twin]], the tag cells use to pass messages.",
+    "src": [
+     "s13:0",
+     "s1:4"
+    ]
+   },
+   "media": {
+    "type": "viewer",
+    "file": "/refcards/vanadium/VO4-ideal.sdf",
+    "format": "sdf",
+    "label": "Vanadate, vanadium with four oxygens",
+    "credit": "wwPDB Chemical Component Dictionary, VO4",
+    "licence": "CC0",
+    "url": "https://www.rcsb.org/ligand/VO4"
+   },
+   "layer": "phosphate-twin"
+  },
+  {
+   "id": "v-bound",
+   "slot": "bound",
+   "title": "Wedged where phosphate should go",
+   "line": {
+    "t": "In a human enzyme, vanadate sits in the phosphate pocket, with the cysteine's sulphur at 2.78 angstroms from the vanadium.",
+    "src": [
+     "s10:0",
+     "s9:0"
+    ]
+   },
+   "media": {
+    "type": "figure",
+    "name": "vanadate-in-ptp",
+    "figureSpec": "See layer ptp-active-site figureSpec."
+   },
+   "layer": "ptp-active-site"
+  },
+  {
+   "id": "v-main",
+   "slot": "main-job",
+   "title": "Its main job in people: none found",
+   "line": {
+    "t": "Reviews say no vanadium-carrying enzyme is known in people, essentiality is unproven, and no [[deficiency|no-function]] has been described.",
+    "src": [
+     "s2:0",
+     "s7:3",
+     "s7:4"
+    ]
+   },
+   "media": null,
+   "layer": "no-function"
+  },
+  {
+   "id": "v-other",
+   "slot": "other-jobs",
+   "title": "Where nature does use it",
+   "line": {
+    "t": "Some bacteria and seaweeds use vanadium in [[enzymes|enzymes]]; sea squirts hoard it in their blood cells.",
+    "src": [
+     "s1:2",
+     "s1:18",
+     "s1:19",
+     "s1:6"
+    ]
+   },
+   "media": {
+    "type": "figure",
+    "name": "vanadium-enzymes",
+    "figureSpec": "See layer enzymes figureSpec."
+   },
+   "layer": "enzymes"
+  },
+  {
+   "id": "v-zeit",
+   "slot": "zeitgeist",
+   "title": "The sugar-lowering story",
+   "line": {
+    "t": "At large doses, vanadium lowered blood sugar in animals and in some small, short human trials. Reviews say the effect was low and varied, and that it could not be recommended for diabetes.",
+    "src": [
+     "s6:0",
+     "s5:1",
+     "s3:3",
+     "s3:5"
+    ]
+   },
+   "media": null,
+   "layer": "insulin-mimic"
+  },
+  {
+   "id": "v-short",
+   "slot": "short",
+   "title": "Who ends up short?",
+   "line": {
+    "t": "In rats and goats, yes. In people, no deficiency has been described.",
+    "src": [
+     "s7:4",
+     "s7:6"
+    ]
+   },
+   "media": null,
+   "layer": "short"
+  }
+ ],
+ "layers": {
+  "insulin-mimic": {
+   "id": "insulin-mimic",
+   "kind": "pathway",
+   "title": "How vanadium can fake an insulin signal",
+   "body": [
+    {
+     "t": "When you eat, insulin tells cells to take in sugar. Vanadium, in a form called vanadate, can keep that message switched on by jamming the enzyme that would switch it off. That is the proposed trick.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "The off-switch enzyme is a [[tyrosine phosphatase|switch]]; vanadate fits it because it is [[phosphate's near-twin|phosphate-twin]].",
+     "src": [
+      "s1:20",
+      "s1:24"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Insulin docks on the receptor at the cell surface, and the receptor's inner half sticks phosphate groups onto its own tyrosines, the amino acids that carry them.",
+     "where": "cell membrane",
+     "src": [
+      "s1:23"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "That phosphorylated receptor starts a relay of signals that ends with the glucose transporter GLUT4 being switched on.",
+     "where": "cytosol to membrane",
+     "src": [
+      "s1:23"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "An enzyme called PTP1B strips the phosphates off the receptor again, ending the signal. In type 2 diabetes the receptor responds poorly to insulin, and this stripping makes the signal weaker still.",
+     "where": "cytosol",
+     "src": [
+      "s1:22"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Vanadate blocks PTP1B, so the receptor keeps its phosphates and the path stays open. This is the mechanism the review gives for vanadium's sugar-lowering effect; [[the active site|ptp-active-site]] shows how it grips.",
+     "where": "PTP1B active site",
+     "src": [
+      "s1:24",
+      "s3:1"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "Calling this 'insulin-mimicking' is generous: the review of vanadium in diabetes says most studies showed only lower blood sugar and lower blood fats, not a proven copy of insulin's action.",
+     "src": [
+      "s6:0"
+     ]
+    },
+    {
+     "t": "The proof it works this way is partly test-tube enzyme work and partly animal work; see [[how we know it blocks the enzyme|ev-ptp]], [[what happened in people|ev-diabetes]] and [[why it never became a drug|why-no-drug]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "phosphate-twin": {
+   "id": "phosphate-twin",
+   "kind": "explain",
+   "title": "Why vanadate can pass for phosphate",
+   "body": [
+    {
+     "t": "Phosphate is a phosphorus atom ringed by four oxygens; it is the tag that [[kinases and phosphatases|switch]] put on and take off proteins.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "Vanadate is a vanadium atom ringed by four oxygens (formula O4 V). The two are close in size: about 6.2 against 5.8 angstroms across (an angstrom is one ten-billionth of a metre).",
+     "src": [
+      "s1:4",
+      "s13:1"
+     ]
+    },
+    {
+     "t": "Near enough in size that an enzyme built to hold phosphate will often hold vanadate instead. At body pH, vanadate carries one negative charge, whereas phosphate is an even mix of one and two, so the two are not perfect twins.",
+     "src": [
+      "s1:21"
+     ]
+    },
+    {
+     "t": "Here is the catch. Phosphorus can bind five partners only for a fleeting moment in a reaction. Vanadium can happily stay five- or six-coordinate, so once vanadate is in an enzyme's phosphate pocket the reaction stalls: the enzyme is usually switched off.",
+     "src": [
+      "s1:28",
+      "s1:5"
+     ]
+    },
+    {
+     "t": "A molecule shaped like a reaction's brief middle stage is called a transition-state analogue. [[See it in a real enzyme|ptp-active-site]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The twin is imperfect, which is what makes it interesting: another phosphate look-alike, molybdate, also blocks the same enzyme, but much more weakly (see [[the numbers|ev-ptp]]).",
+     "src": [
+      "s4:2"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "switch": {
+   "id": "switch",
+   "kind": "explain",
+   "title": "Kinases and phosphatases: the on and off buttons",
+   "body": [
+    {
+     "t": "Cells use phosphate groups as little tags on proteins. A kinase attaches a tag; a phosphatase removes it. The two work against each other, like the on and off of a light switch.",
+     "src": [
+      "s3:10"
+     ]
+    },
+    {
+     "t": "A tyrosine phosphatase is one that takes the tag off the amino acid tyrosine. People have 107 genes in this enzyme family. Each has a cysteine, an amino acid with a sulphur atom, in its active site that does the work.",
+     "src": [
+      "s3:11",
+      "s3:2"
+     ]
+    },
+    {
+     "t": "Because vanadate resembles phosphate, it can block phosphatases and switch kinases on.",
+     "src": [
+      "s1:20"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "'Can be activated' is a statement about test tubes and cells in dishes; the review does not say what happens in a person eating ordinary food.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "ptp-active-site": {
+   "id": "ptp-active-site",
+   "kind": "explain",
+   "title": "Inside the enzyme: how vanadate sits in the pocket",
+   "body": [
+    {
+     "t": "Every tyrosine phosphatase has a cysteine whose sulphur acts as the attacker (a nucleophile) in the reaction. Vanadate takes the place of that phosphate. It is held in a pocket by hydrogen bonds from the enzyme's backbone, and the cysteine sulphur sits right next to the vanadium.",
+     "src": [
+      "s3:2",
+      "s3:0"
+     ]
+    },
+    {
+     "t": "In a published crystal structure of a human tyrosine phosphatase (PDB 3QCD, resolved to 1.8 angstroms), we measured the cysteine sulphur at 2.78 angstroms from the vanadium. Backbone nitrogen atoms of the enzyme and an arginine sit within about 3 angstroms of the vanadate's oxygens.",
+     "src": [
+      "s9:0",
+      "s9:1",
+      "s10:0",
+      "s10:2",
+      "s10:1"
+     ]
+    },
+    {
+     "t": "One review calls vanadate a transition state inhibitor that forms a covalent link with that cysteine; because that active site is almost the same across the whole family, another review reasons that vanadate can block all of them, a 'pan-inhibitor'.",
+     "src": [
+      "s4:3",
+      "s3:8"
+     ]
+    },
+    {
+     "t": "That non-selectivity is one reason reviews give for why [[a drug never followed|why-no-drug]]. The numbers behind the tight grip are in [[the evidence|ev-ptp]].",
+     "src": [
+      "s2:3"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The crystal is of receptor PTP gamma, not PTP1B, which is the enzyme in the insulin story. The pocket is similar across the family, which is the point, but it is a neighbour, not the same protein.",
+     "src": [
+      "s3:8"
+     ]
+    },
+    {
+     "t": "The distances are ours, measured on the deposited file, not numbers printed in a paper.",
+     "ours": true
+    }
+   ],
+   "media": {
+    "type": "figure",
+    "name": "vanadate-in-ptp",
+    "figureSpec": "Cut-away of a phosphatase pocket: vanadate (V with four O) in the centre; dotted lines labelled with the measured distances Cys sulphur-V 2.78 A, Ser N-O 2.62 A, Arg N-O 2.84 A, Gln NE2-O 2.85 A (from PDB 3QCD site contacts, quotes s10:0-s10:3). Caption: distances measured from the deposited coordinates."
+   },
+   "gaps": []
+  },
+  "ev-ptp": {
+   "id": "ev-ptp",
+   "kind": "evidence",
+   "title": "How we know vanadate jams the enzyme",
+   "body": [],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Singh KB, Maret W",
+     "year": 2017,
+     "system": "Purified human PTP1B enzyme in a test tube, with a series of phosphate look-alike ions added at rising concentrations.",
+     "did": "They measured how much of each phosphate look-alike slowed recombinant human PTP1B. They also quote earlier values from other papers: phosphate about 17 millimolar, vanadate about 0.38 micromolar.",
+     "found": "Vanadate was the strongest: 1.5 micromolar in their assay, against 9 for heptamolybdate and 200 for molybdate. Earlier values from other assays put it tens of thousands of times stronger than phosphate; it is a transition state inhibitor forming a covalent intermediate with the cysteine.",
+     "caveats": [
+      {
+       "t": "The authors warn that enzymes are normally purified and assayed in buffers with chelating and reducing agents, which hides metal inhibition. They also say zinc is a common contaminant that itself blocks PTPs, so numbers across papers are hard to compare.",
+       "src": [
+        "s4:4",
+        "s4:5"
+       ]
+      },
+      {
+       "t": "A purified enzyme in a tube is not a cell. This shows vanadate can block PTP1B, not that it does so at the very low levels in a body.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s4:0",
+      "s4:1",
+      "s4:2",
+      "s4:3"
+     ]
+    },
+    {
+     "who": "RCSB PDB entry 3QCD (depositors not stated in the record we read)",
+     "year": 2011,
+     "system": "A crystal of the first domain of human receptor protein tyrosine phosphatase gamma, with vanadate bound, X-rayed to 1.8 angstroms.",
+     "did": "A crystal of the protein with vanadate bound was X-rayed; the pattern of scattered X-rays is turned into a map of where each atom sits.",
+     "found": "Vanadate sits in the active site with the cysteine sulphur 2.78 angstroms from the vanadium, and several backbone and side-chain nitrogens within about 3 angstroms of its oxygens.",
+     "caveats": [
+      {
+       "t": "A crystal is a frozen, packed snapshot; it shows a possible pose, not the moving enzyme in a cell. The enzyme is a close relative of PTP1B, not PTP1B.",
+       "ours": true
+      },
+      {
+       "t": "The distances were measured by our own script from the deposited file, not read from the paper.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s9:0",
+      "s9:1",
+      "s10:0",
+      "s10:3"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "Another review notes that bigger vanadium drug-like molecules are all likely to act through vanadate, a common breakdown product, so many results blur together.",
+     "src": [
+      "s3:7"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "ev-diabetes": {
+   "id": "ev-diabetes",
+   "kind": "evidence",
+   "title": "Animals and people: what happened at large doses",
+   "body": [
+    {
+     "t": "Much of the sugar-lowering work used diabetic animals whose pancreatic insulin cells were destroyed with a chemical called streptozotocin. One review points out that this model does not always remove all insulin, so a vanadium effect can depend on how much natural insulin was left.",
+     "src": [
+      "s6:1",
+      "s1:30"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Shechter and Karlish",
+     "year": 1980,
+     "system": "As described by Scior et al. (2016): a report of insulin-like activity of vanadate.",
+     "did": "Scior et al. call this the seminal work that showed vanadate acting like insulin.",
+     "found": "We only know the review's one-line description; we have not read the original.",
+     "caveats": [
+      {
+       "t": "We have not read the 1980 paper; the review calls it seminal but gives no numbers in the text we read.",
+       "src": [
+        "s2:1"
+       ]
+      }
+     ],
+     "src": [
+      "s2:1"
+     ]
+    },
+    {
+     "who": "Cohen and colleagues",
+     "year": 1995,
+     "system": "As described by Amaral et al. (2023): diabetic volunteers given vanadyl sulfate by mouth for 2 to 4 weeks.",
+     "did": "The review describes it as the first clinical trial of a simple inorganic vanadium salt in diabetes.",
+     "found": "Plasma glucose and daily insulin needs improved; in the type 2 volunteers insulin sensitivity rose and HbA1c, a long-run sugar marker, fell. Some people had nausea and mild diarrhoea.",
+     "caveats": [
+      {
+       "t": "The review says studies like these had small samples and short treatment times, so it cannot be recommended on that basis.",
+       "src": [
+        "s5:3"
+       ]
+      },
+      {
+       "t": "Another review adds that across such trials the effect was low and varied a lot between people, and the main side effect reported was mild stomach upset.",
+       "src": [
+        "s3:3"
+       ]
+      }
+     ],
+     "src": [
+      "s5:0",
+      "s5:1",
+      "s5:7",
+      "s5:2"
+     ]
+    },
+    {
+     "who": "Goldfine and co-workers",
+     "year": 1995,
+     "system": "As described by Amaral et al. (2023): people with either type of diabetes, sodium metavanadate by mouth for 2 weeks.",
+     "did": "A different vanadium salt, same question.",
+     "found": "Cholesterol fell in both groups and insulin sensitivity improved in the type 2 group; some people had mild stomach symptoms, as in the Cohen study.",
+     "caveats": [
+      {
+       "t": "Two weeks cannot show long-term effects; a review notes the human trials so far are short term only.",
+       "src": [
+        "s3:6"
+       ]
+      }
+     ],
+     "src": [
+      "s5:4",
+      "s5:6",
+      "s5:5"
+     ]
+    },
+    {
+     "who": "Akesis Pharmaceuticals, Inc. (company study, as described by Irving and Stoker)",
+     "year": 2017,
+     "system": "Seven people with type 2 diabetes given a vanadium complex called BEOV once a day for 28 days. Irving and Stoker (2017) describe it; the trial's own year is not stated, so 2017 is the review's year.",
+     "did": "A phase IIa trial: a small early test of whether a drug seems to work.",
+     "found": "Reported lower glucose and no major adverse effects.",
+     "caveats": [
+      {
+       "t": "Seven people, 28 days, no placebo group mentioned in what we read. A systematic review in 2008 still said vanadium could not be recommended for diabetes because the effect varied and side effects were consistently reported.",
+       "src": [
+        "s3:5"
+       ]
+      }
+     ],
+     "src": [
+      "s3:4"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "Nothing here shows anyone needs vanadium; the supplement amounts used in these trials were far above what food gives (see [[how much we eat|intake]]).",
+     "src": [
+      "s5:1",
+      "s1:8"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "Original papers not read: Shechter and Karlish 1980, Cohen 1995, Goldfine 1995 (described only through reviews; not found by a search for open full text, since we did not search for them individually)."
+   ]
+  },
+  "why-no-drug": {
+   "id": "why-no-drug",
+   "kind": "puzzle",
+   "title": "Why such a neat trick never became a medicine",
+   "body": [
+    {
+     "t": "If vanadate blocks the enzyme that mutes insulin, why isn't there a pill? The review's answer: the enzyme's active site is almost the same in its whole family of phosphatases, so a strong blocker hits them all, not just the one wanted.",
+     "src": [
+      "s2:3"
+     ]
+    },
+    {
+     "t": "A second hint came from mice: knocking out a close relative of PTP1B, called TCPTP, gave mice a very short life expectancy. Large drug companies, the review says, withdrew from PTP1B work, leaving hundreds of patents.",
+     "src": [
+      "s2:2",
+      "s2:4"
+     ]
+    },
+    {
+     "t": "What would settle it: a vanadium-free or vanadium-carrying molecule that blocks only PTP1B, with long-term safety trials. Nothing in the text we read shows one.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The review's reasoning is an interpretation of why companies left; it does not quote a company saying so.",
+     "src": [
+      "s2:4"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "no-function": {
+   "id": "no-function",
+   "kind": "puzzle",
+   "title": "Finding: no human function has been found",
+   "body": [
+    {
+     "t": "This is a finding, not a gap in our research. Reviews say vanadium has no known vanadium-carrying enzyme in humans, that essentiality for humans is unproven, and that no deficiency symptoms in people have been described.",
+     "src": [
+      "s2:0",
+      "s7:3",
+      "s7:4"
+     ]
+    },
+    {
+     "t": "Reviews do not agree on how to read this silence. One thinks it likely vanadium plays a regulatory role in human cells; another says final proof needs a specific function to be confirmed, as was done for algae and fungi.",
+     "src": [
+      "s3:9",
+      "s7:5"
+     ]
+    },
+    {
+     "t": "The site's own page says 'no RDA or AI exists' for the same reason: with no function and no deficiency, nobody can set a daily need.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "[[Why it is hard to test|why-hard]]. [[What does show a need, in other animals|ev-animals]]. [[What clearly does use it in nature|enzymes]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "'Not found' is not 'does not exist'. The reviews we read say it is unproven; they do not say it has been ruled out.",
+     "src": [
+      "s7:3"
+     ]
+    },
+    {
+     "t": "Our measure here is reading seven open full-text reviews and one review of sports minerals; it cannot see a trial that was never done.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "A human trial deliberately depleting vanadium, or a human vanadium-dependent protein: not found by reading seven open reviews and PMC search 'vanadium essential trace element biological role review'."
+   ]
+  },
+  "why-hard": {
+   "id": "why-hard",
+   "kind": "explain",
+   "title": "Why you cannot easily prove a need",
+   "body": [
+    {
+     "t": "To show a mineral is essential you feed animals a diet with almost none, and watch what goes wrong. Vanadium is everywhere: it is the 21st most abundant element in the Earth's crust and the second most abundant transition metal in sea water.",
+     "src": [
+      "s1:0"
+     ]
+    },
+    {
+     "t": "The review states it plainly: this omnipresence hampers checks on whether it is essential. A person's whole body holds about a milligram. Even its discovery is muddled: [[found twice?|discovery]]",
+     "src": [
+      "s1:1",
+      "s1:25"
+     ]
+    },
+    {
+     "t": "The general principle: to prove a need, you must make a world where the thing is truly absent. Where it is in every drop of water, that is very hard.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "It is a reason the question is hard, not evidence either way.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "ev-animals": {
+   "id": "ev-animals",
+   "kind": "evidence",
+   "title": "Rats, chicks and goats on low-vanadium diets",
+   "body": [],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Schwarz and Milne; Hopkins and Mohr; Strasia",
+     "year": 1971,
+     "system": "As described by Ścibior et al. (2020): rats and chicks fed diets low in vanadium.",
+     "did": "Three groups reported that vanadium appeared necessary for rats and chicks.",
+     "found": "The review counts them as the start of the case for animal need. We have not seen the numbers.",
+     "caveats": [
+      {
+       "t": "Described through a review only; we did not read the original papers, so we cannot say how low the diet was or how many animals were used.",
+       "src": [
+        "s7:0"
+       ]
+      }
+     ],
+     "src": [
+      "s7:0"
+     ]
+    },
+    {
+     "who": "Anke and co-authors",
+     "year": 1989,
+     "system": "As described by Ścibior et al. (2020): goats on vanadium-poor feed.",
+     "did": "Reported that vanadium is essential for goats.",
+     "found": "The review says the most substantive evidence for vanadium's essentiality was found in rats and goats.",
+     "caveats": [
+      {
+       "t": "The review itself says essentiality in humans is unproven and no deficiency symptoms have been described in people.",
+       "src": [
+        "s7:3",
+        "s7:4"
+       ]
+      },
+      {
+       "t": "The site's own page names the goat signs (more miscarriages, less milk); we did not find them in the open reviews we read, so we do not repeat them here.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s7:1",
+      "s7:2"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "The goat signs on the site's page (miscarriages, milk yield): not found by a text search for 'abort' and 'milk' in the open review PMC7152879; the primary papers were not read."
+   ]
+  },
+  "enzymes": {
+   "id": "enzymes",
+   "kind": "pathway",
+   "title": "Where nature clearly uses vanadium: bacteria and seaweed",
+   "body": [
+    {
+     "t": "Two kinds of enzyme are known to use vanadium: vanadium nitrogenases, which bacteria use to turn nitrogen gas into usable nitrogen, and vanadate-dependent haloperoxidases, which seaweeds and fungi use to attach halogens such as bromine to molecules. A review says these remain the only identified natural vanadium-based enzymes. Sea squirts take a different route: they [[hoard it|sea-squirts]].",
+     "src": [
+      "s1:2",
+      "s1:18",
+      "s1:19",
+      "s7:5"
+     ]
+    },
+    {
+     "t": "In nitrogenase, vanadium is part of an iron-sulphur cluster with a histidine and a carboxylate-rich molecule called homocitrate as its partners. In a haloperoxidase, vanadate is held by a histidine in the active site.",
+     "src": [
+      "s1:18",
+      "s1:19"
+     ]
+    },
+    {
+     "t": "No such enzyme has been found in humans. This is why the human question stays open. [[A real haloperoxidase|ev-haloperox]].",
+     "src": [
+      "s2:0"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The reviews describe 'only identified' enzymes; a search that cannot reach unidentified ones says nothing about them.",
+     "src": [
+      "s1:2"
+     ]
+    }
+   ],
+   "media": {
+    "type": "figure",
+    "name": "vanadium-enzymes",
+    "figureSpec": "Two-panel sketch: (left) the vanadium-iron-sulphur M-cluster of nitrogenase (Fe7VS9) with V coordinated by three sulphides, one histidine nitrogen and two homocitrate oxygens, per quote s1:18; (right) vanadate in a haloperoxidase pocket held by a histidine nitrogen, per s1:19 and distance 2.11 A from s11:0."
+   },
+   "gaps": []
+  },
+  "ev-haloperox": {
+   "id": "ev-haloperox",
+   "kind": "evidence",
+   "title": "The brown-alga enzyme with vanadate in its heart",
+   "body": [],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "RCSB PDB entry 1QI9 (depositors not stated in the record we read)",
+     "year": 2000,
+     "system": "A vanadium-dependent bromoperoxidase from the brown seaweed Ascophyllum nodosum, solved by X-ray crystallography at about 2 angstroms.",
+     "did": "The enzyme was crystallised and X-rayed; the electron-density map placed the vanadate in the active site.",
+     "found": "A histidine nitrogen sits 2.11 angstroms from the vanadium, so it is a real bond to the metal, and an arginine, a lysine, a serine and others hold the oxygens.",
+     "caveats": [
+      {
+       "t": "A crystal shows the resting enzyme. It does not show the moving steps of the halogenating reaction.",
+       "ours": true
+      },
+      {
+       "t": "The contact distances are measured by our script from the deposited file.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s12:0",
+      "s12:1",
+      "s11:0",
+      "s11:1",
+      "s11:2"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "sea-squirts": {
+   "id": "sea-squirts",
+   "kind": "puzzle",
+   "title": "Sea squirts and the fly agaric: why hoard it?",
+   "body": [
+    {
+     "t": "Sea squirts (ascidians) keep vanadium in special blood cells at up to 0.3 molar, a very high concentration. The fly agaric toadstool also holds far more vanadium than other plants, as a small compound called amavadin.",
+     "src": [
+      "s1:6",
+      "s1:7"
+     ]
+    },
+    {
+     "t": "Why they do this is a classic open puzzle: nobody in the open reviews we read states a function. We do not guess.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "What would settle it: knocking out the vanadium-carrying proteins in a sea squirt and watching what fails.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "In the toadstool, the review text prints the factor as '102'; we think this is ten squared but do not repeat the number.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "A stated function for the sea squirt's vanadium: not found by reading PMC7120733 and PMC7152879."
+   ]
+  },
+  "absorption": {
+   "id": "absorption",
+   "kind": "explain",
+   "title": "What happens to vanadium you swallow",
+   "body": [
+    {
+     "t": "Most swallowed vanadium never gets into the body at all. Here is the route of what does.",
+     "src": [
+      "s1:9"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "In the stomach, vanadate is partly reduced, which means given extra electrons, turning it into vanadyl.",
+     "where": "stomach",
+     "src": [
+      "s1:12"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "In the slightly alkaline gut, vanadyl falls out of solution as an insoluble hydroxide, so most never crosses the gut wall. Reviews put faeces at 94 to 98 per cent, or up to 99.",
+     "where": "intestine",
+     "src": [
+      "s1:12",
+      "s7:8",
+      "s1:9"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "What does get in rides on transferrin, the blood's iron carrier. [[Same pocket as iron|transferrin]].",
+     "where": "blood",
+     "src": [
+      "s1:11"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Some goes to bone, where it replaces phosphorus in the mineral, then leaves over weeks.",
+     "where": "bone",
+     "src": [
+      "s1:13"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "These steps are from reviews of human and animal studies, mixed together; they describe typical routes, not a measured journey in one person.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "transferrin": {
+   "id": "transferrin",
+   "kind": "explain",
+   "title": "Vanadium rides in iron's seat",
+   "body": [
+    {
+     "t": "Transferrin is the blood protein that carries iron. Its iron pocket has two tyrosines, an aspartate and a histidine, plus a carbonate ion. Vanadyl (VO2+) binds the same pocket as iron (Fe3+).",
+     "src": [
+      "s1:10"
+     ]
+    },
+    {
+     "t": "So transferrin is the main transporter for vanadium in blood, too.",
+     "src": [
+      "s1:11"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "This is a binding mode proposed in a review; whether it matters at ordinary intakes is not tested in the text we read.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "toxicity": {
+   "id": "toxicity",
+   "kind": "explain",
+   "title": "Where vanadium turns harmful",
+   "body": [
+    {
+     "t": "A review says the main source of potentially toxic exposure is high loads of vanadium oxide in the breathing air of vanadium-processing factories; inhaled oxides cause irritation of the nose and airways and sometimes bronchitis or asthma.",
+     "src": [
+      "s1:26",
+      "s1:14"
+     ]
+    },
+    {
+     "t": "In animals, about a tenfold excess of vanadium compounds caused paralysis, convulsions and eventually death.",
+     "src": [
+      "s1:16"
+     ]
+    },
+    {
+     "t": "Superoxide, a very reactive form of oxygen, can knock iron out of the storage protein ferritin and upset the body's iron balance. Related: [[the sports use|sports]] and [[the intake estimates|intake]].",
+     "src": [
+      "s1:17"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "These are animal and factory findings. They do not give a safe level for people eating food.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "The 1.8 mg a day upper limit on the site's page: not found by this search of open full texts (the National Academies page returned 403, so it was not opened). Left out of the card."
+   ]
+  },
+  "intake": {
+   "id": "intake",
+   "kind": "puzzle",
+   "title": "How much do we eat? Estimates vary by a factor of hundreds",
+   "body": [
+    {
+     "t": "One review says food contains on average 30 micrograms per kilogram, and daily intake from food and drink is 10 micrograms to 2 milligrams, only a tiny proportion of it absorbed.",
+     "src": [
+      "s1:8"
+     ]
+    },
+    {
+     "t": "Another puts the typical daily intake near 15 to 20 micrograms, or 10 to 60 micrograms for people in the United States.",
+     "src": [
+      "s7:7"
+     ]
+    },
+    {
+     "t": "What happens to the little that is eaten: [[the route|absorption]]. A microgram is a millionth of a gram. The spread (10 micrograms to 2 milligrams is a 200-fold range) is wide; the reviews we read do not say why.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The site's figure of 6 to 18 micrograms a day comes from a source we could not open, so it is not repeated here.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "The 6-18 microgram figure on the site's page: not found by this search of open full texts."
+   ]
+  },
+  "sports": {
+   "id": "sports",
+   "kind": "explain",
+   "title": "Vanadyl and the gym",
+   "body": [
+    {
+     "t": "People who lift weights have taken vanadyl sulfate, marketed as an aid to build muscle on the idea that it boosts insulin.",
+     "src": [
+      "s8:0",
+      "s1:27"
+     ]
+    },
+    {
+     "t": "A review of sports minerals reports that studies found no benefit for body composition, strength or endurance, and the limited data do not support a muscle-building effect in healthy young people.",
+     "src": [
+      "s8:2",
+      "s8:1"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "These are people taking doses far above food levels; the reviews do not tell us about the long-term safety of those doses.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "A controlled trial of vanadyl sulfate in athletes: not found by a PMC search on 'vanadyl sulfate resistance training body composition placebo'; only a 2005 review of supplements was read."
+   ]
+  },
+  "short": {
+   "id": "short",
+   "kind": "short",
+   "title": "Who ends up short? Nobody known",
+   "body": [],
+   "steps": [],
+   "experiments": [],
+   "examples": [
+    {
+     "who": "Rats, chicks, guinea pigs, birds and goats fed vanadium-poor diets",
+     "why": "Fed diets low in vanadium (diet details not read).",
+     "what": "Reviews list deficiency signs in these animals. The most substantive evidence is in rats and goats. We did not find the details in the open texts we read.",
+     "src": [
+      "s7:6",
+      "s7:2"
+     ]
+    },
+    {
+     "who": "People",
+     "why": "Vanadium is everywhere in the environment, so a diet with none is hard to build.",
+     "what": "No deficiency symptoms have been described in humans. That is why no recommended intake exists.",
+     "src": [
+      "s7:4",
+      "s1:1"
+     ]
+    }
+   ],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "discovery": {
+   "id": "discovery",
+   "kind": "puzzle",
+   "title": "Discovered twice? 1801 or 1830",
+   "body": [
+    {
+     "t": "One review credits Spanish mineralogist Manuel del Rio with first discovering vanadium in 1801, in the mineral vanadinite. Another review says the element was discovered in 1830 by a Swedish chemist, Nils Gabriel Sefström.",
+     "src": [
+      "s1:15",
+      "s3:12"
+     ]
+    },
+    {
+     "t": "Both can be true if they mean different things: first finding a new metal in a mineral, and then recognising it as a new element. The reviews we read do not say which.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The two reviews also disagree on abundance (21st versus 18th most abundant in the crust), which shows how loosely such numbers travel between papers.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  }
+ },
+ "sources": {
+  "s1": {
+   "title": "Vanadium. Its Role for Humans",
+   "authors": "Rehder D",
+   "year": 2013,
+   "venue": "Met Ions Life Sci",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7120733/",
+   "doi": "10.1007/978-94-007-7500-8_5",
+   "pmid": "24470091",
+   "pmcid": "PMC7120733",
+   "licence": "PMC Open Access Subset (re-use with acknowledgement)",
+   "read": "FULL",
+   "file": "PMC7120733",
+   "quotes": [
+    "Vanadium is the 21st most abundant element in the Earth’s crust and the 2nd-to-most abundant transition metal in sea water.",
+    "The omnipresence of vanadium hampers checks directed towards its essentiality.",
+    "To date, vanadate-dependent haloperoxidases and vanadium nitrogenases have remained the only identified naturally occurring vanadium-based enzymes.",
+    "Whether or not vanadium is an essential element for evolutionary younger organisms, including vertebrates, remains to be verified.",
+    "The geometrical diameters are 6.2 Å for vanadate and 5.8 Å for phosphate, the volumes of the circumscribing spheres amount to 125 Å3 for vanadate and 102 Å3 for phosphate.",
+    "Hence, once incorporated in lieu of phosphate into the active site of a phosphate-dependent enzyme, this enzyme is commonly deactivated with respect to its original function.",
+    "In ascidians, vanadium concentrations in specialized blood cells, where the predominant form of vanadium is [VIII(H2O)5HSO4]2+, can go up to 0.3 M.",
+    "The concentration of vanadium in the fly agaric exceeds that in other plants by a factor of 102.",
+    "Vanadium contents in food average 30 μg kg–1, the daily intake via food and beverages is 10 μg to 2 mg, only a minute proportion of which becomes resorbed.",
+    "The main ‘natural’ source for the body’s vanadium supply thus is dietary uptake, a comparatively ineffective process because up to 99% of the dietary vanadium is usually excreted with the feces.",
+    "The VO2+ ion binds into the same protein pocket as Fe3+, and hence to two tyrosinates, an aspartate, and the Nε of a histidine, plus a synergistic carbonate (Figure 3a).",
+    "The main transporter for both anionic vanadate(V), cationic VO2+, and neutral or charged {LVIVO} is transferrin [10].",
+    "However, vanadate(V) is partially reduced in the stomach and precipitated in the form of VO(OH)2 in the slightly alkaline medium of the intestines.",
+    "The residence time of vanadium in bones, where it replaces phosphorus in hydroxyapatite, Ca5(PO4)3OH, is ca. 1 month [13], corresponding to a half-life of 4–5 days.",
+    "Inhaled vanadium oxides cause rhinitis, irritations of the respiratory tract and – commonly transient – pulmonary malfunctions such as bronchitis, pneumonia, and asthma.",
+    "Vanadium’s first discovery by the Spanish mineralogist Manuel del Rio y Fernández in1801 goes back to this mineral.",
+    "Acute poisoning in animals fed an about tenfold excess of vanadium compounds causes paralysis, convulsion, and eventually death [5,15].",
+    "Superoxide in turn can cause the release of iron from the iron storage protein ferritin [17] and thus contributes to the disruption of iron homeostasis.",
+    "In vanadium nitrogenase from nitrogen fixing bacteria such as Azotobacter, vanadium – an integral constituent of the Fe7VS9 M-cluster – is coordinated to three sulfides, a histidine-N, and two oxygen functions of homocitrate.",
+    "The oxidovanadium(V) core is present in vanadate-dependent haloperoxidases from, inter alia, marine algae, with vanadate H2VO4− coordinatively linked to an active center histidine-N.",
+    "The similarity between vanadate and phosphate accounts for the interplay between vanadate and phosphate-dependent enzymes: phosphatases can be inhibited, kinases activated.",
+    "At pH ≈ 7 and physiological ionic strength, vanadate is almost exclusively present in the form of dihydrogenvanadate, H2VO4−, while phosphate exists in approximately equal amounts of mono- and dihydrogenphosphate, HPO42 − and H2PO4−.",
+    "In the case of missing insulin supply (type 1 diabetes), or insufficient receptivity of the insulin receptor for insulin (type 2 diabetes), IRβ is dephosphorylated through the action of a protein tyrosine phosphatase (PTPase, PTP-1B), annulling signalling for glucose intake by GLUT4 and thus provoking hyperglycemia.",
+    "In such a way, phosphorylation of the tyrosine residues of IRβ is promoted and the cytosolic signal cascade initiated, ending up in the activation of the glucose transporter (GLUT4).",
+    "Consequently, inhibition of PTP-1B by vanadate [53] prevents dephosphorylation of IRβ and thus restores the signalling path.",
+    "The average body load of a human individual amounts to 1 mg.",
+    "The main source for potentially toxic effects caused by vanadium is exposure to high loads of vanadium oxides in the breathing air of vanadium processing industrial enterprises.",
+    "Oral intake of vanadium is somewhat increased for sportsmen and bodybuilders resorting to preparations containing VOSO4.",
+    "On the other hand, phosphorus can attain the coordination number 5 in transitional states only, while the d-block element vanadium easily extends its coordination number by forming stable penta- and hexa-coordinate complexes.",
+    "Volcanic areas with basaltic layers are particularly rich in vanadium, as are hard coal (up to 0.34%) and some oil shales and crude oil.",
+    "a naturally occurring glucosamine derivative that destroys the β cells in the Langerhans islets."
+   ]
+  },
+  "s2": {
+   "title": "Why Antidiabetic Vanadium Complexes are Not in the Pipeline of “Big Pharma” Drug Research? A Critical Review",
+   "authors": "Scior T, Guevara-Garcia JA, Do QT, Bernard P, Laufer S",
+   "year": 2016,
+   "venue": "Curr Med Chem",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5068500/",
+   "doi": "10.2174/0929867323666160321121138",
+   "pmid": "26997154",
+   "pmcid": "PMC5068500",
+   "licence": "CC BY-NC 4.0",
+   "read": "FULL",
+   "file": "PMC5068500",
+   "quotes": [
+    "Its presence in the human body seems not to be essential - at least until now - and vanadium bearing coenzymes or enzymes have not been identified.",
+    "In 1980, Shechter and Karlish published their seminal work about the insulin-like activity (insulin-mimetics) of vanadate [59].",
+    "knocking out T-cell protein tyrosine phosphatase (TCPTP) in mice led to very short life expectation of such mice.",
+    "the primary amino acid sequences of PTP1B and other phosphatases are highly conserved, especially in their active sites and binding regions [155] all of which hamper the development of (more) target-selective or specific drugs against PTP1B",
+    "The big pharmaceutical companies, however, suddenly withdrew their PTP1B research activities leaving behind hundreds of patents of PTP1B inhibitors."
+   ]
+  },
+  "s3": {
+   "title": "Vanadium Compounds as PTP Inhibitors",
+   "authors": "Irving E, Stoker AW",
+   "year": 2017,
+   "venue": "Molecules",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6150004/",
+   "doi": "10.3390/molecules22122269",
+   "pmid": "29257048",
+   "pmcid": "PMC6150004",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC6150004",
+   "quotes": [
+    "By mimicking phosphate, orthovanadate fits into the PTP active site with trigonal pyramid geometry, stabilised by a complex network of hydrogen bonds [15,18].",
+    "In this way, vanadate acts as a broad specificity, reversible and competitive PTP inhibitor [18].",
+    "PTPs are characterised by their active site cysteine residues, which act as critical nucleophiles during catalysis [5,6].",
+    "However, these trials concluded that whilst vanadium could be tolerated, with the main adverse effect reported as minor GI distress, efficacy in diabetic patients was low and variability between patients was high [32,48].",
+    "Akesis Pharmaceuticals, Inc. (La Jolla, CA, USA) subsequently completed a phase IIa using seven type 2 diabetic patients dosed once a day with 20 mg BEOV for 28 days. They reported reduced glucose levels with no major adverse effects [49].",
+    "Despite these apparently positive results, a systematic review published in 2008 stated that based on data from current clinical trials, the use of vanadium to treat diabetes could not be recommended since efficacy was too variable and side effects were consistently reported [48].",
+    "Additionally, the human vanadium trials that have been reported thus far are short term only.",
+    "In relation to studies with the larger complexes generated with oxidovanadium, such as BMOV, it is very important to note that they are all likely to inhibit PTPs through orthovanadate, a common degradation product.",
+    "Given that PTPs share a conserved consensus sequence at the catalytic site, including the critical cysteine residue, it is reasonable to assume that vanadium compounds can inhibit all members of the PTP superfamily [14].",
+    "Within many organisms vanadium is considered to be an essential micronutrient, and although this has yet to be definitively applied to humans, it is likely that vanadium plays a regulatory role in human cell function [17].",
+    "Phosphotyrosine signaling is regulated by the opposing actions of protein tyrosine kinases (PTKs) and protein tyrosine phosphatases (PTPs).",
+    "The PTP superfamily is made up of 107 human genes.",
+    "It was discovered in 1830 by a Swedish chemist named Nils Gabriel Sefström and is the 18th most abundant element in the Earth’s crust, found in soil, water, air and living organisms [16]."
+   ]
+  },
+  "s4": {
+   "title": "The interactions of metal cations and oxyanions with protein tyrosine phosphatase 1B",
+   "authors": "Singh KB, Maret W",
+   "year": 2017,
+   "venue": "Biometals",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5514212/",
+   "doi": "10.1007/s10534-017-0019-9",
+   "pmid": "28540523",
+   "pmcid": "PMC5514212",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC5514212",
+   "quotes": [
+    "Phosphate is a competitive inhibitor of PTP1B with a K i value of 17 mM (Zhang and Zhang 1998).",
+    "Among them, vanadate seems to be the strongest inhibitor of PTP1B with a K i value of 0.38 µM (Huyer et al. 1997).",
+    "Under identical assay conditions, the apparent K i (IC50) values are 1.5 µM (vanadate), 9 µM (heptamolybdate), 200 µM (molybdate)",
+    "Vanadate is a transition state inhibitor forming a covalent intermediate with the active site cysteine of the enzyme",
+    "Metal inhibition is generally not recognized as these enzymes are purified, supplied, and assayed with buffers containing chelating and reducing agents.",
+    "Zinc concentrations need to be considered and controlled when testing other anions or cations because zinc is a common contaminant of many reagents at concentrations causing strong inhibition of PTPs."
+   ]
+  },
+  "s5": {
+   "title": "Vanadium Compounds with Antidiabetic Potential",
+   "authors": "Amaral LMPF, Moniz T, Silva AMN, Rangel M",
+   "year": 2023,
+   "venue": "Int J Mol Sci",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10650557/",
+   "doi": "10.3390/ijms242115675",
+   "pmid": "37958659",
+   "pmcid": "PMC10650557",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC10650557",
+   "quotes": [
+    "Of the most systematic experiments, the study developed by Cohen and colleagues in 1995 was the [100] first clinical trial using simple inorganic vanadium compounds to treat diabetic individuals, in this case, vanadyl sulfate.",
+    "The drug was orally administered (50–125 mg/day), for 2 to 4 weeks. Results have shown improved plasma glucose levels and daily insulin requirements.",
+    "The main side effects were gastrointestinal intolerance, mainly nausea and mild diarrhea, in some of the patients.",
+    "In general, these studies presented a small sample size and short treatment durations, and, therefore, vanadium cannot be easily recommended as antidiabetic therapy based on these studies.",
+    "in which a different inorganic vanadium compound, sodium metavanadate was orally given to insulin-dependent diabetes mellitus (IDDM) patients and non-insulin-dependent diabetes mellitus (NIDDM) in a dosage of 125 mg/day for 2 weeks.",
+    "However, some patients experienced mild gastrointestinal symptoms as those described in the study performed by Cohen.",
+    "It was found that the vanadium administration conducted a decrease in cholesterol levels in both groups as well as an improvement in insulin sensitivity in NIDDM patients [105].",
+    "In T2D subjects, it was verified an increase in insulin sensitivity, and a reduction in plasma glucose levels and glycosylated hemoglobin (HbA1c)."
+   ]
+  },
+  "s6": {
+   "title": "Vanadium in Biological Action: Chemical, Pharmacological Aspects, and Metabolic Implications in Diabetes Mellitus",
+   "authors": "Treviño S, Díaz A, Sánchez-Lara E, Sanchez-Gaytan BL, Perez-Aguilar JM, González-Vergara E",
+   "year": 2019,
+   "venue": "Biol Trace Elem Res",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6373340/",
+   "doi": "10.1007/s12011-018-1540-6",
+   "pmid": "30350272",
+   "pmcid": "PMC6373340",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC6373340",
+   "quotes": [
+    "However, the majority of the studies have only shown hypoglycemic or hypolipemic effects.",
+    "Moreover, diabetic models are mainly (STZ) induced, which are not always able to attain complete insulin depletion, making the vanadium therapeutic efficacy dependent on the severity of hyperglycemia and residual insulin in the pancreas."
+   ]
+  },
+  "s7": {
+   "title": "Vanadium: Risks and possible benefits in the light of a comprehensive overview of its pharmacotoxicological mechanisms and multi-applications with a summary of further research trends",
+   "authors": "Ścibior A, Pietrzyk Ł, Plewa Z, Skiba A",
+   "year": 2020,
+   "venue": "J Trace Elem Med Biol",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7152879/",
+   "doi": "10.1016/j.jtemb.2020.126508",
+   "pmid": "32305626",
+   "pmcid": "PMC7152879",
+   "licence": "PMC open copy (publisher's COVID-19 resource centre terms)",
+   "read": "FULL",
+   "file": "PMC7152879",
+   "quotes": [
+    "About 22 years later, in 1971, Schwarz and Milne, Hopkins and Mohr, and Strasia reported that V is necessary for rats and chicks (Fig. 6).",
+    "In turn, in 1989, Anke and co-authors also reported that V is essential for goats (Fig. 6).",
+    "The most substantive evidence for V essentiality was found in rats and goats [after 35].",
+    "In contrast, the essentiality of this metal for humans is unproven (Fig. 5)",
+    "Nevertheless, no symptoms of V deficiency in humans have been described yet.",
+    "The final proof for the essentiality of V for humans requires confirmation of the specific function of this element, as in the case of algae or fungi.",
+    "To date, symptoms of V deficiency have been described, inter alia, in birds, chickens, rats, guinea pigs, and goats [35,38,46].",
+    "As illustrated, V consumption, which depends on the diet, is estimated to be around 15−20 μg/day (typical daily dose consumed by humans) or 10−60 μg/day (daily dose ingested by the U.S. population) [8,87].",
+    "and excreted with feces (∼94−98 %) [33,39]."
+   ]
+  },
+  "s8": {
+   "title": "Dietary Supplements and Sports Performance: Minerals",
+   "authors": "Williams MH",
+   "year": 2005,
+   "venue": "J Int Soc Sports Nutr",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2129162/",
+   "doi": "10.1186/1550-2783-2-1-43",
+   "pmid": "18500950",
+   "pmcid": "PMC2129162",
+   "licence": "CC BY",
+   "read": "FULL",
+   "file": "PMC2129162",
+   "quotes": [
+    "Vanadium has also been advertised for its anabolic potential, purportedly by enhancement of insulin activity.",
+    "Moreover, the limited data available do not support an anabolic effect of vanadium in young healthy individuals [38].",
+    "Chromium, boron and vanadium have been studied as potential anabolics by potentiating the effects of insulin or testosterone, but studies have reported no beneficial effects of supplementation on body composition or muscular strength and endurance."
+   ]
+  },
+  "s9": {
+   "title": "RCSB PDB entry 3QCD: human receptor protein tyrosine phosphatase gamma with vanadate",
+   "authors": "wwPDB",
+   "year": 2011,
+   "venue": "RCSB PDB",
+   "url": "https://www.rcsb.org/structure/3QCD",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "DB-pdb-3QCD",
+   "quotes": [
+    "[entry|title] Human receptor protein tyrosine phosphatase gamma, domain 1, in complex with vanadate, trigonal crystal form",
+    "[entry|resolution] 1.8 Å"
+   ]
+  },
+  "s10": {
+   "title": "Contacts of vanadate (VO4) in PDB 3QCD, measured from the deposited coordinates",
+   "authors": "wwPDB coordinates; distances measured by our tool",
+   "year": 2011,
+   "venue": "RCSB PDB",
+   "url": "https://www.rcsb.org/structure/3QCD",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "DB-site-3QCD-VO4",
+   "quotes": [
+    "CYS A1060 atom SG - VO4 V: 2.78 A",
+    "ARG A1066 atom N - VO4 O4: 2.84 A",
+    "SER A1061 atom N - VO4 O2: 2.62 A",
+    "GLN A1104 atom NE2 - VO4 O1: 2.85 A"
+   ]
+  },
+  "s11": {
+   "title": "Contacts of vanadate (VO4) in PDB 1QI9, measured from the deposited coordinates",
+   "authors": "wwPDB coordinates; distances measured by our tool",
+   "year": 2000,
+   "venue": "RCSB PDB",
+   "url": "https://www.rcsb.org/structure/1QI9",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "DB-site-1QI9-VO4",
+   "quotes": [
+    "HIS A486 atom NE2 - VO4 V: 2.11 A",
+    "ARG A349 atom NH1 - VO4 O1: 2.93 A",
+    "LYS A341 atom NZ - VO4 O2: 2.87 A"
+   ]
+  },
+  "s12": {
+   "title": "RCSB PDB entry 1QI9: vanadium-dependent haloperoxidase from Ascophyllum nodosum",
+   "authors": "wwPDB",
+   "year": 2000,
+   "venue": "RCSB PDB",
+   "url": "https://www.rcsb.org/structure/1QI9",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "DB-pdb-1QI9",
+   "quotes": [
+    "[entry|title] X-RAY SIRAS STRUCTURE DETERMINATION OF A VANADIUM-DEPENDENT HALOPEROXIDASE FROM ASCOPHYLLUM NODOSUM AT 2.0 A RESOLUTION",
+    "[entry|resolution] 2.05 Å"
+   ]
+  },
+  "s13": {
+   "title": "RCSB PDB chemical component VO4 (vanadate ion)",
+   "authors": "wwPDB",
+   "year": "n.d.",
+   "venue": "RCSB PDB",
+   "url": "https://www.rcsb.org/ligand/VO4",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "DB-ccd-VO4",
+   "quotes": [
+    "[chemcomp|name] VANADATE ION",
+    "[chemcomp|formula] O4 V"
+   ]
+  }
+ },
+ "check": {
+  "by": "independent checker agent (relish-cardwave)",
+  "date": "2026-12-19",
+  "found": 24,
+  "fixed": 24
+ }
+}

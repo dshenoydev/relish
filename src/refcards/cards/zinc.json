@@ -1,0 +1,1667 @@
+{
+ "schema": 1,
+ "id": "zinc",
+ "term": "Zinc",
+ "updated": "2026-12-19",
+ "attach": {
+  "glossary": [
+   "zinc"
+  ],
+  "nutrient": "zinc"
+ },
+ "base": {
+  "text": "A mineral for [[immunity|zn-immune]], [[wound healing|zn-wound]], [[taste|zn-taste]], and [[making DNA and proteins|zn-jobs]].",
+  "from": "src/content/glossary.json#zinc.short"
+ },
+ "carousel": [
+  {
+   "id": "zn-s-itself",
+   "slot": "itself",
+   "title": "A bare ion, charge +2",
+   "line": {
+    "t": "In the body zinc is an ion with a charge of +2. The wwPDB's ideal model is one atom with no bonds, and zinc appears in 28,455 Protein Data Bank entries.",
+    "src": [
+     "s_n:0",
+     "s_n:1"
+    ]
+   },
+   "media": {
+    "type": "viewer",
+    "file": "/refcards/zinc/ZN-ideal.sdf",
+    "format": "sdf",
+    "label": "Zn2+, a single atom with a +2 charge",
+    "credit": "wwPDB Chemical Component Dictionary, ZN",
+    "licence": "CC0",
+    "url": "https://www.rcsb.org/ligand/ZN"
+   },
+   "layer": "zn-ion"
+  },
+  {
+   "id": "zn-s-bound",
+   "slot": "bound",
+   "title": "A clasp that reads DNA",
+   "line": {
+    "t": "A zinc finger is about 30 amino acids held folded by one zinc ion, with a helix that reads about three letters of DNA.",
+    "src": [
+     "s_z:0",
+     "s_d:2"
+    ]
+   },
+   "media": null,
+   "layer": "zn-fingers"
+  },
+  {
+   "id": "zn-s-other",
+   "slot": "other-jobs",
+   "title": "A tool in an enzyme",
+   "line": {
+    "t": "In carbonic anhydrase, a zinc ion turns a held water molecule into a hydroxide that attacks carbon dioxide.",
+    "src": [
+     "s_c:4",
+     "s_c:0"
+    ]
+   },
+   "media": null,
+   "layer": "zn-catalytic"
+  },
+  {
+   "id": "zn-s-zeit",
+   "slot": "zeitgeist",
+   "title": "Lozenges and colds",
+   "line": {
+    "t": "A 2024 Cochrane review found zinc may shorten a cold by about 2 days once you have one, and makes little difference to catching one.",
+    "src": [
+     "s_o:7"
+    ]
+   },
+   "media": null,
+   "layer": "zn-cold"
+  },
+  {
+   "id": "zn-s-short",
+   "slot": "short",
+   "title": "Who ends up short",
+   "line": {
+    "t": "Some people are short because their gut cannot take zinc up, some because their food binds it, some because they need more.",
+    "src": [
+     "s_a:3",
+     "s_o:24",
+     "s_o:37"
+    ]
+   },
+   "media": null,
+   "layer": "zn-short"
+  },
+  {
+   "id": "zn-s-kitchen",
+   "slot": "kitchen",
+   "title": "Soak the beans",
+   "line": {
+    "t": "Beans and grains carry zinc and phytate, which binds it; the fact sheet notes soaking in water for hours before cooking can reduce this.",
+    "src": [
+     "s_o:24",
+     "s_o:26"
+    ]
+   },
+   "media": null,
+   "layer": "zn-kitchen"
+  },
+  {
+   "id": "zn-s-foods",
+   "slot": "foods",
+   "title": "What carries it",
+   "line": {
+    "t": "Oysters carry far more zinc per serving than any other food; most fruit and vegetables carry very little.",
+    "src": [
+     "s_o:44",
+     "s_o:45"
+    ]
+   },
+   "media": {
+    "type": "bars",
+    "unit": "mg per serving",
+    "rows": [
+     {
+      "label": "Oysters, Eastern, farmed, raw, 3 oz",
+      "value": 32,
+      "text": "32 mg"
+     },
+     {
+      "label": "Oysters, Pacific, cooked, 3 oz",
+      "value": 28.2,
+      "text": "28.2 mg"
+     },
+     {
+      "label": "Beef, bottom sirloin, roasted, 3 oz",
+      "value": 3.8,
+      "text": "3.8 mg"
+     },
+     {
+      "label": "Blue crab, cooked, 3 oz",
+      "value": 3.2,
+      "text": "3.2 mg"
+     },
+     {
+      "label": "Oats, unenriched, cooked, 1 cup",
+      "value": 2.3,
+      "text": "2.3 mg"
+     },
+     {
+      "label": "Pumpkin seeds, roasted, 1 oz",
+      "value": 2.2,
+      "text": "2.2 mg"
+     },
+     {
+      "label": "Cheddar, 1.5 oz",
+      "value": 1.5,
+      "text": "1.5 mg"
+     },
+     {
+      "label": "Lentils, boiled, 1/2 cup",
+      "value": 1.3,
+      "text": "1.3 mg"
+     },
+     {
+      "label": "Brown rice, cooked, 1/2 cup",
+      "value": 0.7,
+      "text": "0.7 mg"
+     },
+     {
+      "label": "Egg, 1 large",
+      "value": 0.6,
+      "text": "0.6 mg"
+     },
+     {
+      "label": "Broccoli, cooked, 1/2 cup",
+      "value": 0.4,
+      "text": "0.4 mg"
+     }
+    ],
+    "note": "Servings differ (oz = ounce). The fact sheet's table; plant rows are less absorbed because of phytate.",
+    "src": [
+     "s_o:46",
+     "s_o:47",
+     "s_o:48",
+     "s_o:49"
+    ]
+   },
+   "layer": "zn-foods"
+  }
+ ],
+ "layers": {
+  "zn-ion": {
+   "id": "zn-ion",
+   "kind": "explain",
+   "title": "Zinc as an ion",
+   "body": [
+    {
+     "t": "Zinc in the body is an ion: a zinc atom that has lost two electrons, so it carries a charge of +2 (written Zn2+). The wwPDB's reference model of it is one atom with no bonds.",
+     "src": [
+      "s_n:0"
+     ]
+    },
+    {
+     "t": "A +2 charge is a strong pull on electron-rich spots in other molecules. That pull is what lets one small zinc ion be held by a protein and, in turn, hold the protein in shape. Iron and copper ions work on the same principle: metal ions make useful anchors.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "In the Protein Data Bank, the public archive of solved molecular structures, zinc appears in 28,455 entries, which gives a sense of how often proteins carry it.",
+     "src": [
+      "s_n:1"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "That count is of archive entries, not of distinct proteins, and entries with zinc include some where it was added for the crystal's sake.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-cyshis": {
+   "id": "zn-cyshis",
+   "kind": "explain",
+   "title": "Cysteine and histidine: the grips",
+   "body": [
+    {
+     "t": "A C2H2 zinc finger gets its name from its grips: two cysteines (C) and two histidines (H), amino acids whose side chains offer the electron-rich atoms a zinc ion likes to hold.",
+     "src": [
+      "s_d:0",
+      "s_d:1"
+     ]
+    },
+    {
+     "t": "Together they hold the zinc ion in a tetrahedron, a four-cornered cage, and the ion in turn keeps the small protein loop folded into a fixed shape.",
+     "src": [
+      "s_z:0"
+     ]
+    },
+    {
+     "t": "Why it matters: a protein chain on its own would flop. One zinc ion clamped between four side chains is a cheap staple that fixes the fold without building a bigger protein.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "Zinc fingers are one family. Other zinc-binding shapes use different grips, for example the RING and LIM domains named in the immune review.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-lewis": {
+   "id": "zn-lewis",
+   "kind": "explain",
+   "title": "Why a zinc ion makes water reactive",
+   "body": [
+    {
+     "t": "In carbonic anhydrase the zinc ion acts as a Lewis acid: it takes electrons from the water molecule it holds, which lowers the water's pKa (the pH at which it gives up a proton) from 10 to 7.",
+     "src": [
+      "s_c:0"
+     ]
+    },
+    {
+     "t": "In plain terms: an ordinary water molecule rarely sheds a proton at body pH. Held by a +2 ion, it does so easily, leaving a hydroxide (OH-) that is a far better attacker of other molecules. The enzyme has built a reactive group out of water at normal body acidity.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "This is the mechanism in one enzyme. Other zinc enzymes use the same electron-pulling but attack different substrates.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-bioavail": {
+   "id": "zn-bioavail",
+   "kind": "explain",
+   "title": "Bioavailability: what gets in, not what is on the plate",
+   "body": [
+    {
+     "t": "As zinc intake rises, the amount absorbed also rises, but the fraction absorbed drops.",
+     "src": [
+      "s_o:0"
+     ]
+    },
+    {
+     "t": "The amount absorbed from food ranges from 5% to more than 50%, depending on how much plant food, and so phytate, is in the diet.",
+     "src": [
+      "s_o:1"
+     ]
+    },
+    {
+     "t": "So a food label's milligrams are a ceiling, not the amount that reaches the blood. Bioavailability is the share that crosses the gut wall, and it is set by what the zinc is eaten with.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "zn-jobs": {
+   "id": "zn-jobs",
+   "kind": "pathway",
+   "title": "Zinc's three kinds of work",
+   "body": [
+    {
+     "t": "Zinc is involved in many parts of cell metabolism: it is needed for the catalytic activity of hundreds of enzymes, and plays a part in immune function, protein and DNA synthesis, wound healing, and cell signalling and division.",
+     "src": [
+      "s_o:2",
+      "s_o:3"
+     ]
+    },
+    {
+     "t": "About 10% of human proteins bind some zinc for catalytic or structural reasons. Structural: a [[clasp|zn-fingers]]. Catalytic: a [[tool|zn-catalytic]] inside an enzyme. A third kind is a [[signal|zn-immune]] in immune cells.",
+     "src": [
+      "s_i:0"
+     ]
+    },
+    {
+     "t": "How we know each: [[the zinc-finger experiments|zn-fingers-evidence]], [[the enzyme experiments|zn-ca-evidence]] and [[the immune experiments|zn-immune-evidence]]. The charge behind all three is explained at [[zinc as an ion|zn-ion]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Zinc is absorbed in the small intestine through transporter proteins in the gut wall.",
+     "where": "gut",
+     "src": [
+      "s_a:0",
+      "s_a:1"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Inside and outside cells, zinc is usually bound to protein, not floating free.",
+     "where": "blood and cells",
+     "src": [
+      "s_i:1"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Bound zinc either holds a protein in shape or sits in an enzyme's active site, and is not released under normal circumstances.",
+     "where": "everywhere",
+     "src": [
+      "s_i:0",
+      "s_i:2"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Some zinc is let go on cue as a signal, through importer and exporter proteins.",
+     "where": "immune cells",
+     "src": [
+      "s_i:3",
+      "s_i:4"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The figure of about 10% of proteins (nearly 3000) comes from computer searches for zinc-binding motifs, so it counts proteins that can potentially bind zinc.",
+     "src": [
+      "s_i:5",
+      "s_i:20"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "The site's older figure 'over 3,000 human proteins hold zinc': not found by the open full texts read here; the immune review gives about 10% and nearly 3000 as a bioinformatic estimate."
+   ]
+  },
+  "zn-fingers": {
+   "id": "zn-fingers",
+   "kind": "pathway",
+   "title": "How a zinc finger reads DNA",
+   "body": [
+    {
+     "t": "Each zinc finger is about 30 amino acids long and folds into two sheets and one helix (a ββα motif) around a zinc ion held in a tetrahedron.",
+     "src": [
+      "s_z:0"
+     ]
+    },
+    {
+     "t": "The grips are two [[cysteines and two histidines|zn-cyshis]]. The ion fixes the fold.",
+     "src": [
+      "s_d:1"
+     ]
+    },
+    {
+     "t": "Fingers can be strung in a row, so a protein with several reads a longer stretch of DNA. How we know: [[the experiments|zn-fingers-evidence]]. What the zinc ion is: [[zinc as an ion|zn-ion]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Two cysteines and two histidines in a ~30-amino-acid stretch bind one zinc ion.",
+     "where": "nucleus",
+     "src": [
+      "s_d:0",
+      "s_d:1"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "The ion holds the stretch folded as two sheets and a helix.",
+     "where": "nucleus",
+     "src": [
+      "s_z:0"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Residues at four positions on the helix (-1, +2, +3 and +6) mediate which DNA letters the finger recognises.",
+     "where": "nucleus",
+     "src": [
+      "s_z:1"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Each finger typically recognises about three letters of DNA, and neighbouring fingers in an array read a longer sequence.",
+     "where": "nucleus",
+     "src": [
+      "s_d:2"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "Predicting which DNA a given zinc-finger protein will bind is still hard, and the specificity of the vast majority of natural ones is unknown.",
+     "src": [
+      "s_z:2",
+      "s_z:3"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-fingers-evidence": {
+   "id": "zn-fingers-evidence",
+   "kind": "evidence",
+   "title": "How we know zinc fingers grip DNA",
+   "body": [],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Zif268 protein-DNA crystal structure, as described by the 2014 Nucleic Acids Research paper on zinc-finger recognition",
+     "system": "A zinc-finger protein crystallised together with its DNA, solved by X-ray crystallography",
+     "did": "The structure was solved of the protein bound to DNA; the paper treats it as the model for how every finger reads DNA.",
+     "found": "Each finger can recognise a 4-letter stretch of DNA that overlaps the neighbouring finger's stretch by one letter.",
+     "caveats": [
+      {
+       "t": "We read the paper's description of the structure, not the structure paper itself.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s_z:4"
+     ]
+    },
+    {
+     "who": "Two-finger modules study, as printed in the 2014 paper",
+     "system": "678 two-finger modules from natural and artificial sources, tested in bacterial hybrid systems",
+     "did": "The authors selected two-finger modules with a bacterial two-hybrid system, then read their DNA preferences with a bacterial one-hybrid system.",
+     "found": "The 678 measured modules were used to train a random forest model that predicts DNA preference from the recognition-helix sequence.",
+     "caveats": [
+      {
+       "t": "The authors write that accurate prediction of binding specificity remains challenging.",
+       "src": [
+        "s_z:3"
+       ]
+      }
+     ],
+     "src": [
+      "s_z:5",
+      "s_z:6",
+      "s_z:7"
+     ],
+     "year": 2014
+    },
+    {
+     "who": "Zinc Finger Database (ZiFDB) authors, 2009",
+     "system": "A database of single fingers and engineered finger arrays",
+     "did": "The database compiles fingers selected from libraries, rationally designed, or taken from natural proteins.",
+     "found": "Fingers have been identified that recognise all 16 'GNN' DNA triplets and most CNN, ANN and some TNN triplets.",
+     "caveats": [
+      {
+       "t": "Many entries are engineered fingers, so a match in the database shows a finger can bind that triplet, not that a natural protein uses it in a cell.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s_d:3",
+      "s_d:4"
+     ],
+     "year": 2009
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "The original 1990s crystal-structure and zinc-requirement papers: not found as open full text by the PMC search 'zinc finger transcription factor DNA recognition'; not cited."
+   ]
+  },
+  "zn-catalytic": {
+   "id": "zn-catalytic",
+   "kind": "pathway",
+   "title": "Zinc as a tool inside an enzyme",
+   "body": [
+    {
+     "t": "Carbonic anhydrase, the first enzyme recognised to contain zinc, interconverts carbon dioxide and bicarbonate, which matters for carrying CO2 in blood and for keeping cell acidity steady.",
+     "src": [
+      "s_c:1",
+      "s_c:2"
+     ]
+    },
+    {
+     "t": "Its zinc ion sits on three histidines and holds a water molecule. As a [[Lewis acid|zn-lewis]], it lets the water become a hydroxide that attacks CO2.",
+     "src": [
+      "s_c:3",
+      "s_c:0"
+     ]
+    },
+    {
+     "t": "How we know: [[swapping the metal and solving the structures|zn-ca-evidence]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Three histidines hold the zinc ion; a fourth site holds water.",
+     "where": "active site",
+     "src": [
+      "s_c:3"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "CO2 enters the active site and the zinc-bound hydroxide attacks it.",
+     "where": "active site",
+     "src": [
+      "s_c:4"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "The bicarbonate formed is displaced by an incoming water molecule.",
+     "where": "active site",
+     "src": [
+      "s_c:5"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "A chain of water molecules and a histidine pass a proton away, resetting the enzyme.",
+     "where": "active site",
+     "src": [
+      "s_c:6"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "This is one zinc enzyme. The fact sheet says hundreds are known, with different jobs.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-ca-evidence": {
+   "id": "zn-ca-evidence",
+   "kind": "evidence",
+   "title": "How we know the zinc matters in carbonic anhydrase",
+   "body": [],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Elucidating the role of metal ions in carbonic anhydrase catalysis (Nature Communications, 2020)",
+     "system": "Human carbonic anhydrase II with zinc, or with cobalt, nickel or copper swapped in",
+     "did": "The authors compared the structures at the stages of the reaction for zinc and for the substituted metals.",
+     "found": "The activity with zinc, cobalt, nickel and copper is about 100%, ~50%, ~2% and 0%, and the coordination geometry differs: tetrahedral for zinc, octahedral for nickel, trigonal bipyramidal for copper.",
+     "caveats": [
+      {
+       "t": "These are purified enzyme crystals handled in the lab, not enzyme in a living cell.",
+       "ours": true
+      },
+      {
+       "t": "The authors note the activity percentages come from earlier work they cite.",
+       "src": [
+        "s_c:7"
+       ]
+      }
+     ],
+     "src": [
+      "s_c:7",
+      "s_c:8"
+     ],
+     "year": 2020
+    },
+    {
+     "who": "Same paper",
+     "system": "Zinc enzyme crystals under 20 atmospheres of CO2",
+     "did": "CO2 was bound in the crystals under pressure to see where it sits.",
+     "found": "In the zinc enzyme the CO2 sits 2.9 angstroms from the zinc-bound water, in a position for attack; in the copper enzyme the bound CO2 is 3.9 angstroms from the spare water, too far to react.",
+     "caveats": [
+      {
+       "t": "High CO2 pressure was needed to see the CO2; the body's pressure is far lower.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s_c:9",
+      "s_c:10",
+      "s_c:11"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "zn-immune": {
+   "id": "zn-immune",
+   "kind": "pathway",
+   "title": "Why immune cells need zinc",
+   "body": [
+    {
+     "t": "After zinc deficiency was described in the 1960s it soon became clear that zinc is essential for the immune system. Zinc ions help regulate signalling pathways in innate and adaptive immune cells.",
+     "src": [
+      "s_i:6",
+      "s_i:3"
+     ]
+    },
+    {
+     "t": "In severe deficiency, people show low lymphocyte counts, a lower ratio of helper to cytotoxic T cells and weaker natural killer cell activity.",
+     "src": [
+      "s_i:7"
+     ]
+    },
+    {
+     "t": "How we know: [[the immune experiments|zn-immune-evidence]]. A test case is an [[inherited gut-uptake fault|zn-ae]], and [[zinc lozenges for colds|zn-cold]] are a popular claim.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Zinc is taken up and bound to protein; importers and exporters move it into and out of cells.",
+     "where": "blood",
+     "src": [
+      "s_i:4"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "T cell development in the thymus needs zinc: the thymic factor thymulin is disturbed when zinc is short.",
+     "where": "thymus",
+     "src": [
+      "s_i:8",
+      "s_i:9"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Natural killer cells need zinc for the receptor clustering that forms their kill synapse.",
+     "where": "natural killer cells",
+     "src": [
+      "s_i:10"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Neutrophils in deficiency show impaired engulfing, oxidative burst, chemotaxis and net formation.",
+     "where": "neutrophils",
+     "src": [
+      "s_i:11"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "A hypothesis that, when zinc is limited, the body favours myeloid cells over lymphoid cells has not yet been proven in humans.",
+     "src": [
+      "s_i:12"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-immune-evidence": {
+   "id": "zn-immune-evidence",
+   "kind": "evidence",
+   "title": "How we know immune cells need zinc",
+   "body": [],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Hojyo et al., as described by the review 'Zinc as a Gatekeeper of Immune Function'",
+     "system": "Mice in which the zinc importer ZIP10 was removed only from antigen-presenting cells, including B cells",
+     "did": "The ZIP10 gene was removed in cells that use the invariant-chain promoter, leaving T cells untouched.",
+     "found": "B cell receptor signalling was severely disturbed, specific antibody (IgM and IgG) production fell strongly, and germinal-centre B cell formation was reduced.",
+     "caveats": [
+      {
+       "t": "Mice, one transporter and one cell type; the review's summary, not the original paper.",
+       "ours": true
+      },
+      {
+       "t": "Earlier work had suggested zinc acted on B cells only indirectly, through T cells, which this design was built to rule out.",
+       "src": [
+        "s_i:13",
+        "s_i:14"
+       ]
+      }
+     ],
+     "src": [
+      "s_i:14",
+      "s_i:15",
+      "s_i:16",
+      "s_i:17",
+      "s_i:18"
+     ]
+    },
+    {
+     "who": "Thymulin studies, as described by the same review",
+     "system": "Humans and mice with mild zinc deficiency",
+     "did": "Thymulin activity, a factor for T cell development, was measured with and without zinc supplementation.",
+     "found": "Thymulin activity is severely disturbed in zinc deficiency, and zinc supplementation restored it in the thymus and in blood and tissue.",
+     "caveats": [
+      {
+       "t": "The review calls reversal of the defects 'probable', not shown for every effect.",
+       "src": [
+        "s_i:19"
+       ]
+      }
+     ],
+     "src": [
+      "s_i:9",
+      "s_i:19"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Original 1960s deficiency descriptions and the thymulin papers: not opened; cited only as summarised by the open review."
+   ]
+  },
+  "zn-cold": {
+   "id": "zn-cold",
+   "kind": "evidence",
+   "title": "Do zinc lozenges shorten a cold?",
+   "body": [
+    {
+     "t": "The fact sheet says trials give mixed results: supplemental zinc in lozenge or syrup form seems to shorten colds, but not make them less severe, when started soon after symptoms begin.",
+     "src": [
+      "s_o:4",
+      "s_o:5"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "2024 Cochrane Review, as summarised by the NIH fact sheet",
+     "system": "34 trials, 8,526 participants, mostly with zinc lozenges",
+     "did": "The reviewers pooled trials of zinc given to people who already had a cold or to prevent one.",
+     "found": "Zinc may shorten symptoms by about 2 days in people who already have a cold, and makes little or no difference to preventing colds.",
+     "caveats": [
+      {
+       "t": "The reviewers say it is unclear whether zinc changes how severe the symptoms are.",
+       "src": [
+        "s_o:6"
+       ]
+      }
+     ],
+     "src": [
+      "s_o:7",
+      "s_o:8"
+     ],
+     "year": 2024
+    },
+    {
+     "who": "2021 systematic review, as summarised by the NIH fact sheet",
+     "system": "28 clinical trials, 5,446 participants",
+     "did": "The reviewers pooled trials of zinc products against placebo, in people with a viral respiratory infection or given rhinovirus on purpose.",
+     "found": "Symptoms resolved about 2 days earlier on average with zinc, but average daily severity did not differ, and zinc did not change the risk of catching a cold after rhinovirus exposure.",
+     "caveats": [
+      {
+       "t": "The products were tested in the mouth and throat, not as zinc from food, so it says nothing about meals.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s_o:9",
+      "s_o:10",
+      "s_o:11",
+      "s_o:12",
+      "s_o:13"
+     ],
+     "year": 2021
+    },
+    {
+     "who": "Two trials described by the same fact sheet",
+     "system": "50 adults in one trial; 273 and 281 adults in the others",
+     "did": "Adults with colds took zinc lozenges or placebo.",
+     "found": "In the 50-adult trial colds were 3 days shorter, and symptoms milder. In the 273-adult trial zinc gluconate lozenges cut illness by 1 day with no effect on severity. In the 281-adult trial neither zinc gluconate nor zinc acetate changed duration or severity.",
+     "caveats": [
+      {
+       "t": "The fact sheet calls the results inconsistent.",
+       "src": [
+        "s_o:14"
+       ]
+      }
+     ],
+     "src": [
+      "s_o:15",
+      "s_o:16",
+      "s_o:17",
+      "s_o:18",
+      "s_o:19"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "We describe what was measured, not what to take. Food zinc has not been tested this way.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-wound": {
+   "id": "zn-wound",
+   "kind": "puzzle",
+   "title": "Wound healing: said, but not shown here",
+   "body": [
+    {
+     "t": "The NIH fact sheet lists wound healing among zinc's roles, and says zinc deficiency in older adults can delay wound healing.",
+     "src": [
+      "s_o:3",
+      "s_o:20"
+     ]
+    },
+    {
+     "t": "What is known: wound repair needs cells to divide and make protein, and zinc is part of both ([[the three kinds of work|zn-jobs]]). What is missing: a full open paper we read that tests healing speed directly.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "What would settle it: compare healing times in people with measured low zinc, given zinc or a placebo, in a blinded trial.",
+     "ours": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Direct trials of zinc and wound healing: not found by the PMC searches run for this card; no wound-healing paper was read in full."
+   ]
+  },
+  "zn-taste": {
+   "id": "zn-taste",
+   "kind": "puzzle",
+   "title": "Taste: a link with no mechanism yet",
+   "body": [
+    {
+     "t": "The NIH fact sheet says zinc is involved in the sense of taste, and that deficiency can interfere with taste and smell.",
+     "src": [
+      "s_o:21",
+      "s_o:22"
+     ]
+    },
+    {
+     "t": "What is missing is how: which taste cells or proteins need zinc. What would settle it: measure taste thresholds before and after raising zinc in people with confirmed deficiency, against a placebo.",
+     "ours": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Mechanism of zinc in taste: not found by the PMC search 'zinc taste smell' (6 top hits, none about zinc), so no full text was read."
+   ]
+  },
+  "zn-phytate": {
+   "id": "zn-phytate",
+   "kind": "pathway",
+   "title": "How plants hold zinc back",
+   "body": [
+    {
+     "t": "Beans, nuts and whole grains contain zinc, but it is harder to absorb than from animal foods because they contain phytates, the plant's storage form of phosphorus.",
+     "src": [
+      "s_o:23",
+      "s_o:24"
+     ]
+    },
+    {
+     "t": "Phytic acid is a strong chelator (a molecule that grips metals) and binds zinc, iron, calcium and others, forming insoluble complexes that cannot be absorbed in the gut.",
+     "src": [
+      "s_p:0",
+      "s_p:1"
+     ]
+    },
+    {
+     "t": "How we know: [[the human trials|zn-phytate-evidence]]. The idea of what 'absorbed' means is at [[bioavailability|zn-bioavail]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Phytic acid is stored in cereals, legumes, oilseeds and nuts as the plant's phosphorus reserve.",
+     "where": "plant",
+     "src": [
+      "s_p:2",
+      "s_p:3"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "In the gut, its phosphate groups grip zinc and other metals.",
+     "where": "gut",
+     "src": [
+      "s_p:0"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "The insoluble complex cannot be absorbed and passes through.",
+     "where": "gut",
+     "src": [
+      "s_p:1"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Phytase enzymes break phytic acid down, releasing the minerals it held.",
+     "where": "gut or kitchen",
+     "src": [
+      "s_p:4",
+      "s_p:5"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "Mixed meals of animal and plant foods give lower zinc absorption than animal-only ones.",
+     "src": [
+      "s_o:25"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-phytate-evidence": {
+   "id": "zn-phytate-evidence",
+   "kind": "evidence",
+   "title": "How we know phytate lowers zinc absorption",
+   "body": [],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Narrative review of human interventions (Nutrients, 2024)",
+     "system": "42 human studies, 1990 to 2024, from 3,055 articles screened",
+     "did": "The authors searched PubMed for human trials of phytase, phytic-acid-rich foods or dephytinised foods, with no animal or cell studies.",
+     "found": "13 of 17 (77%) studies of phytate-rich feeding showed worse iron and zinc availability; 9 of 11 phytase studies and 11 of 14 dephytinisation studies showed better.",
+     "caveats": [
+      {
+       "t": "Two of 11 phytase studies found no effect.",
+       "src": [
+        "s_p:6"
+       ]
+      },
+      {
+       "t": "The authors call for longer studies in larger populations.",
+       "src": [
+        "s_p:7"
+       ]
+      }
+     ],
+     "src": [
+      "s_p:14",
+      "s_p:13",
+      "s_p:8",
+      "s_p:9",
+      "s_p:10",
+      "s_p:11"
+     ],
+     "year": 2024
+    },
+    {
+     "who": "Brnić et al. 2014, as described by that review",
+     "system": "A cereal meal eaten with active phytase",
+     "did": "Zinc absorption was compared when active phytase was eaten with the meal and when the meal had been fully dephytinised first.",
+     "found": "Eating the enzyme with the meal raised zinc absorption to the same extent as dephytinising it beforehand.",
+     "caveats": [
+      {
+       "t": "One study in the review; we did not read the original.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s_p:12"
+     ],
+     "year": 2014
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "zn-kitchen": {
+   "id": "zn-kitchen",
+   "kind": "kitchen",
+   "title": "Soaking, fermenting and the phytate problem",
+   "body": [
+    {
+     "t": "The fact sheet notes that soaking beans, grains and seeds in water for several hours before cooking is a technique that can reduce zinc binding by phytates.",
+     "src": [
+      "s_o:26"
+     ]
+    },
+    {
+     "t": "It adds that organic acids in fermented foods might increase zinc absorption.",
+     "src": [
+      "s_o:27"
+     ]
+    },
+    {
+     "t": "Why it should work: [[phytate grips zinc|zn-phytate]] and enzymes can break it. [[The trials|zn-phytate-evidence]] on removing phytate point the same way.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The trials we read tested enzymes and dephytinised foods, not home soaking, so how much soaking helps is not shown here.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "Direct trials of home soaking on zinc absorption: not found by the PMC search 'zinc phytate absorption' (6 hits, none on household soaking)."
+   ]
+  },
+  "zn-ae": {
+   "id": "zn-ae",
+   "kind": "pathway",
+   "title": "When the gut's zinc door is broken",
+   "body": [
+    {
+     "t": "Acrodermatitis enteropathica (AE) is a rare inherited disease with sore skin, diarrhoea and hair loss, caused by a defect in zinc absorption.",
+     "src": [
+      "s_a:2",
+      "s_a:3"
+     ]
+    },
+    {
+     "t": "It comes from changes in the SLC39A4 gene, which makes the ZIP4 zinc transporter, found in the first parts of the small intestine where zinc is absorbed.",
+     "src": [
+      "s_a:1",
+      "s_a:0"
+     ]
+    },
+    {
+     "t": "How we know: [[the case and the gene story|zn-ae-evidence]]. The immune review calls it the most severe form of deficiency.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Two copies of a faulty SLC39A4 gene (recessive inheritance) give a faulty ZIP4 transporter.",
+     "where": "gut wall",
+     "src": [
+      "s_a:2",
+      "s_a:1"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "ZIP4 is made in the duodenum and jejunum, so zinc uptake fails there.",
+     "where": "small intestine",
+     "src": [
+      "s_a:0"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Zinc is low in blood and the triad of skin lesions, diarrhoea and hair loss follows.",
+     "where": "whole body",
+     "src": [
+      "s_a:2",
+      "s_a:4"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The mutations are mostly private (different in each family), and the functional role of one residue, Arg95, needs to be determined.",
+     "src": [
+      "s_a:5",
+      "s_a:6"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-ae-evidence": {
+   "id": "zn-ae-evidence",
+   "kind": "evidence",
+   "title": "How we know ZIP4 is the door",
+   "body": [],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Case report of an 8-month-old boy in Korea, 2010",
+     "system": "One child with skin lesions on the groin and knees, with sequencing of SLC39A4",
+     "did": "Plasma zinc was measured, zinc was given by mouth, then stopped, and the gene was sequenced.",
+     "found": "Plasma zinc was 18.8 micrograms per decilitre (normal 66 to 110); skin improved with zinc and relapsed within a month of stopping; two SLC39A4 mutations were found, one from each parent.",
+     "caveats": [
+      {
+       "t": "It is one child, and no genotype-phenotype correlations have been reported in SLC39A4-related AE.",
+       "src": [
+        "s_a:7"
+       ]
+      }
+     ],
+     "src": [
+      "s_a:17",
+      "s_a:4",
+      "s_a:8",
+      "s_a:9",
+      "s_a:10",
+      "s_a:11"
+     ],
+     "year": 2010
+    },
+    {
+     "who": "Gene discovery, as recounted in the same paper",
+     "system": "Families with AE: homozygosity mapping then gene identification",
+     "did": "The AE gene was placed at 8q24.3 in 2001 and identified as SLC39A4 in 2002.",
+     "found": "The gene encodes the ZIP4 zinc transporter, expressed in the duodenum and jejunum, with its protein dynamically regulated by zinc.",
+     "caveats": [
+      {
+       "t": "This is a paragraph of history in a case report, not the discovery papers.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s_a:12",
+      "s_a:13",
+      "s_a:0",
+      "s_a:14"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "zn-copper": {
+   "id": "zn-copper",
+   "kind": "puzzle",
+   "title": "Too much zinc crowds out copper",
+   "body": [
+    {
+     "t": "Large doses taken for weeks can inhibit copper absorption, reduce immune function and lower HDL cholesterol, mostly from supplements or misuse of zinc-containing denture creams.",
+     "src": [
+      "s_o:28",
+      "s_o:29"
+     ]
+    },
+    {
+     "t": "Chronic, excessive use of denture creams that contain zinc has led to zinc toxicity, which can cause copper deficiency and neurologic disease.",
+     "src": [
+      "s_o:30",
+      "s_o:31"
+     ]
+    },
+    {
+     "t": "Even in the inherited disease above, the case report says copper must be monitored, because zinc supplementation usually reduces copper absorption.",
+     "src": [
+      "s_a:15"
+     ]
+    },
+    {
+     "t": "What is not shown in our sources is how: the fact sheet does not say whether zinc blocks the same gut transporters or switches on a copper-trapping protein. What would settle it: copper uptake measured in gut cells with and without zinc added.",
+     "ours": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Molecular mechanism of zinc-copper competition: not found by the PMC search 'zinc copper absorption metallothionein' (top hits were animal and cancer papers); no mechanism paper was read in full."
+   ]
+  },
+  "zn-short": {
+   "id": "zn-short",
+   "kind": "short",
+   "title": "Who ends up short of zinc, and why",
+   "body": [],
+   "steps": [],
+   "experiments": [],
+   "examples": [
+    {
+     "who": "People born with a faulty zinc door",
+     "why": "A change in the SLC39A4 gene breaks the ZIP4 transporter in the gut ([[how|zn-ae]]).",
+     "what": "Skin sores, diarrhoea and hair loss; it affects roughly 1 in 500,000 children.",
+     "src": [
+      "s_a:2",
+      "s_a:16"
+     ]
+    },
+    {
+     "who": "People who eat mostly legumes and whole grains",
+     "why": "These carry [[phytates|zn-phytate]] that bind zinc in the gut.",
+     "what": "Vegetarian and vegan diets typically have lower zinc bioavailability, intakes and serum zinc.",
+     "src": [
+      "s_o:32",
+      "s_o:33"
+     ]
+    },
+    {
+     "who": "People with bowel disease",
+     "why": "Poor intake, poorer absorption, or more zinc lost in urine because of inflammation.",
+     "what": "Zinc inadequacy is common in inflammatory bowel disease; about half of people newly diagnosed with coeliac disease are at high risk.",
+     "src": [
+      "s_o:34",
+      "s_o:35",
+      "s_o:36"
+     ]
+    },
+    {
+     "who": "Pregnant and breastfeeding women, and infants after 6 months",
+     "why": "Fetal growth raises needs; breast milk zinc falls by about 75% by the ninth month.",
+     "what": "Pregnancy raises the recommended intake; breast milk alone no longer covers an infant's need after 6 months.",
+     "src": [
+      "s_o:37",
+      "s_o:38",
+      "s_o:39"
+     ]
+    },
+    {
+     "who": "People with alcohol use disorder",
+     "why": "Ethanol decreases gut absorption and raises zinc lost in urine, and diet is often limited.",
+     "what": "Low zinc status has been seen in 30% to 50%.",
+     "src": [
+      "s_o:40",
+      "s_o:41",
+      "s_o:42"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "About 17% of the world's population is estimated likely to be zinc deficient, based on food supplies, phytate and stunting rates.",
+     "src": [
+      "s_o:43"
+     ]
+    },
+    {
+     "t": "The other side of the coin: [[too much zinc crowds out copper|zn-copper]].",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "No advice here: whether you are short is a question for a clinician with a blood test.",
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "zn-foods": {
+   "id": "zn-foods",
+   "kind": "foods",
+   "title": "What carries it",
+   "body": [
+    {
+     "t": "Oysters contain more zinc per serving than any other food, but beef supplies about 20% of zinc from food in the United States because it is commonly eaten.",
+     "src": [
+      "s_o:44"
+     ]
+    },
+    {
+     "t": "Beans, nuts and whole grains carry zinc, but it is less available. Fruits and vegetables contain very little.",
+     "src": [
+      "s_o:23",
+      "s_o:45"
+     ]
+    },
+    {
+     "t": "Why the plant zinc is harder to get: [[phytate|zn-phytate]]. What helps in the kitchen: [[soaking and fermenting|zn-kitchen]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": {
+    "type": "image",
+    "src": "/refcards/zinc/oyster-bed.jpg",
+    "alt": "A natural oyster bed exposed on a marsh shore at low tide, Brunswick, Georgia.",
+    "w": 640,
+    "h": 427,
+    "credit": "Jud McCranie, Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Oyster_bed,_Brunswick,_GA,_US.jpg"
+   },
+   "gaps": []
+  }
+ },
+ "sources": {
+  "s_o": {
+   "file": "ods-zinc-hp",
+   "title": "Zinc - Health Professional Fact Sheet",
+   "authors": "NIH Office of Dietary Supplements",
+   "year": 2026,
+   "venue": "NIH Office of Dietary Supplements",
+   "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+   "licence": "US government work, public domain",
+   "read": "FULL",
+   "quotes": [
+    "In general, as zinc intakes rise, the amount of zinc absorbed also increases, but its fractional absorption drops [ 2 , 3 ].",
+    "The amount of zinc absorbed from food ranges from 5% to more than 50%, depending on the amount of plant-based foods (and thus of phytate) in the diet [ 3 ].",
+    "Zinc is involved in many aspects of cellular metabolism.",
+    "It is required for the catalytic activity of hundreds of enzymes, and it plays a role in enhancing immune function, protein and DNA synthesis, wound healing, and cell signaling and division [ 1-4 ].",
+    "The common cold The clinical trials that have evaluated the use of zinc supplements in people with the common cold have reported mixed results.",
+    "Overall, however, supplemental zinc in lozenge or syrup form appears to reduce the duration, but not the severity, of signs and symptoms of the common cold when taken shortly after a person develops a cold [ 57-61 ].",
+    "The authors also concluded that it is unclear whether zinc affects the severity of cold symptoms.",
+    "More recently, the authors of a 2024 Cochrane Review concluded that zinc may reduce symptom duration by about 2 days in people who already have a cold, but zinc appears to make little to no difference in preventing colds [ 61 ].",
+    "These conclusions were based on the results of 34 trials in a total of 8,526 participants, and most of the trials administered zinc in the form of lozenges.",
+    "A 2021 systematic review and meta-analysis found that zinc appears to reduce the duration of the common cold but has mixed effects on the severity of signs and symptoms [ 57 ].",
+    "It included 28 clinical trials (including the three described above) with a total of 5,446 participants (mostly adults younger than 65 years) who had a community-acquired viral respiratory tract infection or were inoculated with a rhinovirus.",
+    "In participants who used products that contained zinc, symptoms resolved an average of 2 days earlier than in those who took placebo.",
+    "However, average daily symptom severity did not differ between those who were and were not treated with zinc.",
+    "In addition, zinc did not affect the risk of developing a cold after rhinovirus inoculation.",
+    "The results from clinical trials that have examined the effects of supplemental zinc on the common cold have been inconsistent.",
+    "In one clinical trial, 50 adults took a zinc acetate lozenge (13.3 mg zinc) or placebo every 2 to 3 wakeful hours within 24 hours of developing the common cold for as long as they had cold symptoms.",
+    "Compared with placebo, the zinc lozenges reduced the duration of colds by 3 days and the severity of cold symptoms (cough, nasal discharge, and muscle aches) [ 62 ].",
+    "In another clinical trial, 273 adults with experimentally induced colds were randomly assigned to take lozenges that contained zinc gluconate (13.3 mg zinc) or zinc acetate (5.0 mg or 11.5 mg zinc) every 2 to 3 hours while awake, for a total of six lozenges per day, or placebo, for up to 14 days [ 63 ].",
+    "Illnesses lasted 1 day less with the zinc gluconate lozenges than with the placebo, but the lozenges had no effect on symptom severity.",
+    "In a second trial described in the same report, neither zinc gluconate nor zinc acetate lozenges affected the duration or severity of cold symptoms compared with placebo in 281 adults with colds [ 63 ].",
+    "Zinc deficiency in older adults can cause delays in wound healing and changes in cognitive and psychological function [ 29 ].",
+    "Zinc also supports healthy growth and development during pregnancy, infancy, childhood, and adolescence and is involved in the sense of taste [ 2 , 3 , 5 ].",
+    "In addition, zinc deficiency can interfere with the senses of taste and smell [ 5 ].",
+    "Beans, nuts, and whole grains contain zinc, but the bioavailability of zinc from these foods is lower than that from animal foods because these foods contain phytates.",
+    "Phytates, the storage form of phosphorus in plants, bind some minerals such as zinc in the intestine and form an insoluble complex that inhibits zinc absorption [ 1-3 , 8 ].",
+    "The absorption of zinc from mixed meals or diets containing a combination of animal-based and plant-based foods is lower than from diets or meals containing animal-based foods only [ 10 ].",
+    "People who follow vegetarian or vegan diets might benefit from using certain food preparation techniques that reduce the binding of zinc by phytates and increase its bioavailability, such as soaking beans, grains, and seeds in water for several hours before cooking them [ 37 ].",
+    "In addition, organic acids in fermented foods might increase zinc absorption [ 37 ].",
+    "Doses of 50 mg of zinc or more over a period of weeks can inhibit copper absorption, reduce immune function, and lower high-density lipoprotein cholesterol levels; however, it is unlikely that a person would obtain this much zinc from food alone.",
+    "If used for weeks, doses of 50 mg zinc or more—typically from supplements or excessive use of denture adhesive creams that contain zinc—can interfere with copper absorption (which can cause low copper status), reduce immune function, and lower HDL cholesterol levels [ 1-3 , 101 ].",
+    "However, chronic, excessive use can lead to zinc toxicity, which can cause copper deficiency and neurologic diseases.",
+    "Such toxicity has been reported in individuals who use at least one tube that contains a total of 70 g or more denture cream each week for several years [ 21-23 ].",
+    "People who follow vegetarian or vegan diets The bioavailability of zinc from vegetarian diets is often lower than from nonvegetarian diets because people who follow vegetarian diets typically eat large amounts of legumes and whole grains, which contain phytates that bind zinc and inhibit its absorption [ 2 ].",
+    "As a result, people who follow vegetarian diets and vegan diets usually have lower dietary intakes of zinc and lower serum zinc levels than those who include animal products in their diet [ 36 ].",
+    "People with gastrointestinal disorders or who have had bariatric surgery Zinc inadequacy is common in people with inflammatory bowel disease (IBD, which includes ulcerative colitis and Crohn’s disease) and those who have had bariatric surgery that involved a resection of the gastrointestinal tract.",
+    "This is due to poor dietary intake, decreased zinc absorption, or increased urinary excretion as a result of inflammation [ 31 , 32 ].",
+    "Approximately 50% of people with newly diagnosed celiac disease have a high risk of zinc inadequacy or deficiency; potential contributors to this risk might include zinc malabsorption and mucosal inflammation [ 33 , 34 ].",
+    "Women who are pregnant or lactating During pregnancy, the amount of zinc needed increases to accommodate fetal growth, and the FNB therefore recommends that pregnant women consume 3 mg/day more zinc than nonpregnant women in the same age group [ 1 , 3 ].",
+    "Older infants who are exclusively breastfed Zinc concentrations in breast milk peak during the first month after birth and then decline by approximately 75% by the ninth month [ 3 ].",
+    "Because of this sharp drop, human breast milk alone is not sufficient to meet the infant’s zinc requirement after age 6 months [ 3 , 47 ].",
+    "People with alcohol use disorder Low zinc status has been observed in 30% to 50% of people with alcohol use disorder [ 1 , 50 ].",
+    "Ethanol consumption decreases intestinal absorption of zinc and increases urinary zinc excretion [ 1 , 50 , 51 , 52 ].",
+    "In addition, the variety and amount of food consumed by many people with alcohol use disorder is limited, leading to inadequate zinc intake [ 53 , 54 ].",
+    "According to an estimate based on analyses of zinc and phytate available in national food supplies and the prevalence of stunting, approximately 17% of the world’s population is likely to have zinc deficiency [ 28 ].",
+    "Oysters contain more zinc per serving than any other food, but beef contributes 20% of zinc intakes from food in the United States because it is commonly consumed [ 7 ].",
+    "Fruits and vegetables contain very little zinc.",
+    "Oysters, Eastern, farmed, raw, 3 ounces 32 291 Oysters, Pacific, cooked, 3 ounces 28.2 256 Beef, bottom sirloin, roasted, 3 ounces 3.8 35 Blue crab, cooked, 3 ounces 3.2 29",
+    "Cereals, oats, regular and quick, unenriched, cooked with water, 1 cup 2.3 21 Pumpkin seeds, roasted, 1 ounce 2.2 20",
+    "Cheese, cheddar, 1.5 ounces 1.5 14 Shrimp, cooked, 3 ounces 1.4 13 Lentils, boiled, ½ cup 1.3 12",
+    "Rice, brown, long grain, cooked, ½ cup 0.7 6 Egg, 1 large 0.6 5 Kidney beans, canned, ½ cup 0.6 5 Bread, whole wheat, 1 slice 0.6 5 Fish, salmon, cooked, 3 ounces 0.5 5 Broccoli, chopped, cooked, ½ cup 0.4 4"
+   ]
+  },
+  "s_i": {
+   "file": "PMC5748737",
+   "title": "Zinc as a Gatekeeper of Immune Function",
+   "year": 2017,
+   "venue": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5748737/",
+   "doi": "10.3390/nu9121286",
+   "pmid": "29186856",
+   "pmcid": "PMC5748737",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "quotes": [
+    "About 10% of total human proteins bind some zinc throughout the lifetime of the protein, as it is essential for catalytic or structural functions.",
+    "Types of Zinc Signals|p1] As indicated earlier, intracellular as well as extracellular zinc is usually bound to protein.",
+    "In these cases, zinc is not released under normal circumstances.",
+    "Zinc ions are involved in regulating intracellular signaling pathways in innate and adaptive immune cells.",
+    "Zinc homeostasis is largely controlled via the expression and action of zinc “importers” (ZIP 1–14), zinc “exporters” (ZnT 1–10), and zinc-binding proteins.",
+    "The physiological importance of zinc was moreover supported by in silico studies which showed that about 10% of the overall human proteome can potentially bind zinc.",
+    "This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC [Abstract|p1] After the discovery of zinc deficiency in the 1960s, it soon became clear that zinc is essential for the function of the immune system.",
+    "Patients present clinical symptoms such as lymphopenia, decreased ratios of T helper (Th) cells to cytotoxic T cells, decreased natural killer (NK) cell activity, and increased monocyte cytotoxicity.",
+    "Zinc Alters Hematopoiesis by Altering Intracellular Sig|p5] Maturation and differentiation of T cells in the thymus is affected greatly by zinc availability.",
+    "It has long been shown that the activity of thymulin, an essential factor for T cell development, is severely disturbed during zinc deficiency.",
+    "To form the so-called NK cell synapse, KIR multimerization is essential, and was shown to be zinc-dependent [87,89].",
+    "Recently, zinc deficiency has been shown to negatively influence critical neutrophil functions such as phagocytosis, oxidative burst, degranulation, cytokine production, chemotaxis, and neutrophil extracellular trap (NET) formation [83,84].",
+    "A prioritizing of cells from the myeloid lineage (monocytes and granulocytes), at the cost of lymphoid cells (especially the T cell compartment), if zinc supply is limited, has been hypothesized in humans as well, however this remains to be proven.",
+    "As T cell numbers and activation are strongly compromised during zinc deficiency, zinc was first suggested to play an indirect role.",
+    "To circumscribe effects due to alteration of T cell numbers and functions, Hojyo et al., in an elegant study, blocked the zinc signal in B cells, while not affecting the T cell compartment [211].",
+    "The group identified ZIP10 as being responsible for zinc signals in antigen-presenting cells, including B cells.",
+    "To specifically knock out ZIP10 in antigen-presenting cells (APC), the ZIP10 gene was conditionally ablated by being put under the control of the invariant chain promotor.",
+    "Interestingly, BCR-induced signaling was severely disturbed in cells from ZIP10 knockout mice and production of specific immunoglobulin (Ig)M and IgG was strongly decreased, which suggest that zinc indeed plays an important role in BCR-induced signaling.",
+    "Formation of GC B cells was also reduced in cells from ZIP10 knockout mice.",
+    "As zinc supplementation was able to restore thymulin activity in the thymus as well as in blood and tissue in humans and mice suffering from mild zinc deficiency, the reversibility of defects arising from zinc deficiency is probable and therapeutic zinc application should therefore be beneficial [163,164,165].",
+    "Today, nearly 3000 proteins with zinc-binding motifs have been identified by bioinformatic approaches"
+   ]
+  },
+  "s_c": {
+   "file": "PMC7486293",
+   "title": "Elucidating the role of metal ions in carbonic anhydrase catalysis",
+   "year": 2020,
+   "venue": "Nature Communications",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7486293/",
+   "doi": "10.1038/s41467-020-18425-5",
+   "pmid": "32917908",
+   "pmcid": "PMC7486293",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "quotes": [
+    "The catalytic zinc ion in CA II serves as a Lewis acid; its primary role is to lower the pKa of the Zn-bound water from 10 to 7, allowing the formation of a zinc-bound hydroxide ion at physiological pH26.",
+    "[Introduction|p2] Among the various types of metalloenzymes, carbonic anhydrase (CA), the first enzyme recognized to contain zinc, is ubiquitous across all kingdoms of life and one of the most catalytically efficient enzymes ever known12–16.",
+    "The enzyme catalyzes the reversible hydration of carbon dioxide (CO2) and thereby plays a critical role in respiration, particularly in the CO2 transport by way of blood-dissolved bicarbonate (HCO3−), and in intracellular pH homeostasis by maintaining CO2/HCO3− equilibrium.",
+    "The active site zinc ion is tetrahedrally coordinated to the protein by the imidazole groups of three histidine residues, with the remaining tetrahedral site occupied by a solvent molecule (water or hydroxide ion, depending upon pH).",
+    "First, CO2 binds to the active site, leading to a nucleophilic attack by the zinc-bound hydroxyl ion onto CO2.",
+    "HCO3− thus formed is subsequently displaced by the water molecule inflowing through EC.",
+    "Finally, proton transfer occurs via the network (WZn → W1 → W2 → His64) provided by the protein scaffold.",
+    "[Introduction|p5] To study the role of metal ions in CA II, we selected four divalent transition-metal ions (Zn2+, Co2+, Ni2+, and Cu2+) that induce drastic changes in CA II activity (100%, ~50%, ~2%, and 0%, respectively)31,32.",
+    "Through a comparative study on the intermediate states of the zinc-bound native CA II and non-native metal-substituted CA IIs, we demonstrate that the characteristic metal ion coordination geometries (tetrahedral for Zn2+, tetrahedral to octahedral conversion for Co2+, octahedral for Ni2+, and trigonal bipyramidal for Cu2+) directly modulate the catalytic efficacy.",
+    "The apo- and Zn-CA II structures cryocooled at 20 atm CO2 pressure are shown in Fig.",
+    "The CO2 molecule is located 2.9 Å away from the Zn-bound water (WZn), in a configuration conducive for the nucleophilic attack (Fig.",
+    "Even if the CO2 molecule adopts proper orientation as in Zn-CA II, the bound CO2 position remains far too distant (3.9 Å) from the spare Cu2+-bound water molecule for any effective interaction."
+   ]
+  },
+  "s_z": {
+   "file": "PMC4005693",
+   "title": "An improved predictive recognition model for Cys2-His2 zinc finger proteins",
+   "year": 2014,
+   "venue": "Nucleic Acids Research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4005693/",
+   "doi": "10.1093/nar/gku132",
+   "pmid": "24523353",
+   "pmcid": "PMC4005693",
+   "licence": "CC BY-NC 3.0",
+   "read": "FULL",
+   "quotes": [
+    "Each zinc finger unit spans ∼30 amino acids and folds into a ββα-motif around a tetrahedrally coordinated zinc ion (42,43).",
+    "DNA-binding specificity is typically mediated by residues at positions −1, +2, +3 and +6 of the recognition helix, where the numbering scheme refers to the position of each residue relative to the start of the α-helix.",
+    "Although there are a number of ZFPs with characterized DNA-binding preferences, the specificity of the vast majority of ZFPs is unknown and cannot be directly inferred by homology due to the diversity of recognition residues present within individual fingers.",
+    "[INTRODUCTION|p4] Although some principles that govern the recognition properties of zinc fingers have been established, the accurate prediction of their DNA-binding specificity remains challenging.",
+    "The canonical DNA-recognition model for an individual finger is based on the ZFP-DNA co-crystal structure of Zif268 (29,30) and other naturally occurring and engineered ZFPs (31–35), wherein each finger potentially recognizes a 4-bp subsite that overlaps the recognition site of the neighboring N- and C-terminal fingers by 1 bp (Figure 1A).",
+    "Toward this goal, we have used the DNA-binding specificities of 678 two-finger modules from both natural and artificial sources to construct a random forest-based predictive model for ZFP recognition.",
+    "In Stage 1, the B2H system is used to select two-finger modules from an OPEN-based library, where the finger pools used correspond to the finger 2 (F2) and finger 3 (F3) subsites in each target site (44,45).",
+    "The DNA-binding specificity of active clones recovered from the B2H selection was determined using the B1H system using a 6-bp randomized library adjacent to the constant GCG F1 binding site."
+   ]
+  },
+  "s_d": {
+   "file": "PMC2686427",
+   "title": "Zinc Finger Database (ZiFDB): a repository for information on C2H2 zinc fingers and engineered zinc-finger arrays",
+   "year": 2009,
+   "venue": "Nucleic Acids Research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2686427/",
+   "doi": "10.1093/nar/gkn606",
+   "pmid": "18812396",
+   "pmcid": "PMC2686427",
+   "licence": "CC BY-NC 2.0 UK",
+   "read": "FULL",
+   "quotes": [
+    "[INTRODUCTION|p1] The C2H2 zinc-finger motif is approximately 30 amino acids in length and conforms to the pattern (F/Y)-X-C-X2–5-C-X3-(F/Y)-X5-ψ-X2-H-X3–5-H, where X is an amino acid and ψ is a hydrophobic residue (1).",
+    "The amino acids fold into a ββα structure, which is stabilized by a zinc ion coordinated by the two conserved cysteine and histidine residues.",
+    "Each zinc finger typically binds a 3-nt target sequence, and it is possible to engineer zinc-finger arrays (ZFAs) that recognize extended DNA sequences by linking together individual zinc fingers.",
+    "Approaches to create such a finger archive have included parallel selection from random libraries (3–7), rational design (8,9) and characterization of naturally occurring zinc-finger proteins (10).",
+    "Zinc fingers have thus far been identified that recognize all 16 GNN triplets as well as most CNN, ANN and some TNN triplets."
+   ]
+  },
+  "s_p": {
+   "file": "PMC11643945",
+   "title": "Dietary Phytic Acid, Dephytinization, and Phytase Supplementation Alter Trace Element Bioavailability - A Narrative Review of Human Interventions",
+   "year": 2024,
+   "venue": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11643945/",
+   "doi": "10.3390/nu16234069",
+   "pmid": "39683463",
+   "pmcid": "PMC11643945",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "quotes": [
+    "Introduction|p2] Phytic acid is a potent chelating agent, capable of binding to essential micronutrients such as zinc, iron, calcium, manganese, and magnesium [3].",
+    "This results in the formation of insoluble plant salt complexes that significantly reduce the bioavailability of bound minerals, inhibiting their absorption in the gastrointestinal tract [4] and thus leading to potential deficiencies, particularly in populations whose diets are based on foods high in phytic acid [5].",
+    "Introduction|p1] Inositol hexaphosphate (IP6), commonly known as phytic acid, is a natural compound predominantly present in cereals, legumes, oilseeds, and nuts, with the richest foods from each category being maize germ, kidney beans, soybean oil, and peanuts, respectively [1].",
+    "Its main function is to serve as one of the main forms of phosphorus storage in plant tissues [2].",
+    "They catalyze the sequential release of phosphate from phytic acid (IP6), resulting in lower inositol phosphate esters (IP5 to IP1) and free inorganic phosphate (PI) [5].",
+    "By breaking down phytic acid, phytase not only makes phosphorus available for bone growth but also releases calcium, magnesium, protein, and lipids, thus enhancing nutrient availability from plant-based diets [6].",
+    "Notably, studies by Bach Kristensen et al., 2005 and Herter-Aeberli et al., 2020, reported no effect of phytase supplementation [13,21], while the remaining nine studies strongly support the hypothesis of micronutrient bioavailability enhancement during phytase supplementation [14,15,16,17,18,19,20,22,23].",
+    "Studies of longer periods and within larger populations are needed.",
+    "After the title and full-text review, 40 articles were eligible.",
+    "Another 2 were identified after cross-checking reference lists from included papers, resulting in 42 included articles.",
+    "Most studies exploring the efficacy of exogenous phytase (9 of 11, 82%) or the efficacy of food dephytinization (11 of 14, 79%) demonstrated augmented iron and zinc bioavailability.",
+    "Most phytic acid-rich food-feeding studies (13 of 17, 77%) showed compromised iron and zinc bioavailability.",
+    "(2014) found that consuming the active phytase enzyme together with a cereal meal increased zinc absorption to the same extent as when the meal was completely dephytinized before consumption [17].",
+    "3055 articles were identified.",
+    "An extensive PubMed search (1 January 1990 to 8 February 2024) was conducted"
+   ]
+  },
+  "s_a": {
+   "file": "PMC2995241",
+   "title": "Congenital Zinc Deficiency from Mutations of the SLC39A4 Gene as the Genetic Background of Acrodermatitis Enteropathica",
+   "year": 2010,
+   "venue": "Journal of Korean Medical Science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2995241/",
+   "doi": "10.3346/jkms.2010.25.12.1818",
+   "pmid": "21165302",
+   "pmcid": "PMC2995241",
+   "licence": "CC BY-NC 3.0",
+   "read": "FULL",
+   "quotes": [
+    "This gene is expressed in parts of the intestine, including the duodenum and jejunum, which are essential sites of zinc absorption.",
+    "Recently, AE has been found to be caused by a mutation of the SLC39A4 gene, which encodes the ZIP4 zinc transporter and is located on chromosome 8q24.3 (3-5).",
+    "[INTRODUCTION|p1] Acrodermatitis enteropathica (AE) is a rare autosomal recessive disease, which causes the classic clinical triad of acral dermatitis, diarrhea and alopecia (1).",
+    "AE results from a defect in zinc absorption (1, 2), and clinical presentations can be resolved by oral zinc replacement.",
+    "His plasma zinc level was 18.8 µg/dL (normal 66-110 µg/dL).",
+    "Since most SLC39A4 mutations are private and occur in different types and over the entire gene, direct sequencing of all coding exons and flanking intronic sequences is the molecular diagnostic approach of choice in AE.",
+    "The precise functional implication of the Arg95 residue, however, needs to be determined (11).",
+    "Partly due to the limited number of mutations reported thus far, no genotype-phenotype correlations have been reported in SLC39A4-related AE (10).",
+    "During zinc replacement, the skin lesions improved.",
+    "However, his skin lesions relapsed and became aggravated within one month after cessation of the zinc.",
+    "To confirm the diagnosis of AE from congenital zinc deficiency, direct sequencing analysis of SLC39A4 was performed and revealed that he was compound heterozygous for a known missense mutation (Arg95Cys) and a novel splicing mutation in the donor site of intron 7 (c.1287+2T>C).",
+    "Family study revealed that his father and mother were heterozygous carriers of each mutation.",
+    "In 2001, Wang et al. found the location of the AE gene on chromosome 8q24.3 by homozygosity mapping (3).",
+    "In 2002, the defected gene was identified as SLC39A4 (for solute carrier family 39, member 4), which was known to encode the zinc/iron-regulated transporter-like protein (ZIP4) zinc transporter that included zinc-uptake proteins (4, 5).",
+    "The protein product of SLC39A4 is dynamically regulated by zinc (4).",
+    "In addition, the copper level must be monitored, because zinc supplementation usually reduces copper absorption (12).",
+    "[DISCUSSION|p1] Acrodermatitis enteropathica (AE) is an inherited, rare autosomal recessive disease, with an estimated incidence of 1 per 500,000 children without predilection for race or sex (6).",
+    "An 8-month-old Korean boy presented with eczematous changes on the inguinal area and knees and was diagnosed with AE."
+   ]
+  },
+  "s_n": {
+   "file": "rcsb-ccd-ZN",
+   "title": "wwPDB Chemical Component ZN (zinc ion), ideal coordinates and entry list",
+   "year": 2026,
+   "venue": "RCSB Protein Data Bank",
+   "url": "https://www.rcsb.org/ligand/ZN",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "quotes": [
+    "one atom, element ZN, formal charge +2",
+    "total entries with ZN: 28455"
+   ]
+  }
+ },
+ "check": {
+  "by": "independent checker agent (relish-cardwave)",
+  "date": "2026-12-19",
+  "found": 8,
+  "fixed": 8
+ },
+ "leftOut": [
+  {
+   "claim": "Over 3,000 human proteins hold zinc (site's current wording)",
+   "why": "not found as a stated count in the open full texts read; the immune review gives ~10% / nearly 3000 as a bioinformatic estimate"
+  },
+  {
+   "claim": "Zinc-binding proteome expanded as oceans became oxygen-rich (Dupont et al., PNAS 2006)",
+   "why": "PNAS full text barred; abstract only"
+  },
+  {
+   "claim": "Oysters held zinc up to 2.4% of dry tissue in a polluted estuary (Wang et al., 2011)",
+   "why": "abstract only"
+  },
+  {
+   "claim": "India: CNNS low serum zinc 17.4% / 15.8% / 31.1%; ICMR-NIN RDAs and IFCT food values",
+   "why": "IZiNCG blog, ICMR PDFs and IFCT not opened in full"
+  },
+  {
+   "claim": "Zinc finger discovery / Zif268 original structure papers",
+   "why": "not found as open full text by the PMC search 'zinc finger transcription factor DNA recognition'"
+  },
+  {
+   "claim": "Mechanism of zinc in taste; direct wound-healing trials; zinc-copper competition mechanism",
+   "why": "not found by PMC searches 'zinc taste smell', 'zinc copper absorption metallothionein'; no full text read"
+  },
+  {
+   "claim": "Authors lists for the cited PMC papers",
+   "why": "the saved texts carry no author field; experiment 'who' names the study or the review that describes it"
+  }
+ ],
+ "wallsMet": [
+  "upload.wikimedia.org: first two image fetches returned an error page (rate limit); the Special:FilePath route then worked, no workaround of a login or paywall",
+  "ncbi eutils: one HTTP 429 on a search; retried after a pause"
+ ],
+ "injection": [],
+ "entry": [
+  "zn-jobs",
+  "zn-immune"
+ ]
+}

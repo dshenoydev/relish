@@ -23,6 +23,7 @@ const AudiencePage = lazy(() => import('./articles/AudiencePage'));
 const PlayPage = lazy(() => import('./play/PlayPage'));
 const YouPage = lazy(() => import('./you/YouPage'));
 const GlossaryPage = lazy(() => import('./glossary/GlossaryPage'));
+const LadderPage = lazy(() => import('./deepterms/LadderPage.jsx'));
 const CertifiedPage = lazy(() => import('./certified/CertifiedPage'));
 const CertLanding = lazy(() => import('./certified/LandingPage'));
 const CertTrack = lazy(() => import('./certified/TrackPage'));
@@ -88,6 +89,7 @@ export default function App() {
       <Route path="/certified/track/:track" element={L(<CertTrack />)} />
       <Route path="/certified/:route" element={L(<CertifiedPage />)} />
       <Route path="/glossary" element={L(<GlossaryPage />)} />
+      <Route path="/deep/niacin" element={L(<LadderPage id="niacin" />)} />
       <Route path="/account" element={L(<AccountPage />)} />
       <Route path="/privacy" element={L(<PrivacyPage />)} />
       <Route path="/body" element={L(<BodyPage />)} />

@@ -80,6 +80,9 @@ export function TermHost() {
   return createPortal(s.map((x, i) => <Card key={x.uid + i} {...x} depth={i} top={i === s.length - 1} />), document.body);
 }
 
+// terms with a layered page of their own (src/deepterms)
+const DEEP = { "s-niacin": "niacin", "nad-carrier": "nad", "electron-transport-chain": "chain", "s-electron": "nad", "s-coenzyme": "niacin", "s-mitochondria": "chain", "s-pellagra": "pellagra" };
+
 // text inside a card: every known word in it is a term again, except the card's own
 const deeper = (text, self) => glossify(text, { seen: new Map([[self, "-"]]), key: "card", budget: { left: 99 } });
 
@@ -129,6 +132,7 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
           <figcaption>{e.imagePage ? <a href={e.imagePage} target="_blank" rel="noopener noreferrer">{e.imageCredit}</a> : e.imageCredit}</figcaption>
         </figure>
       )}
+      {DEEP[e.id] && <p><Link className="gl-pop-deep" to={`/deep/niacin#${DEEP[e.id]}`} onClick={closeAll}>Go deeper <Icon name="arrow" size={14} /></Link></p>}
       {(internal.length > 0 || external.length > 0) && (
         <ul className="gl-pop-links">
           {internal.slice(0, 3).map((l) => <li key={l.href}><Link to={l.href} onClick={closeAll}><Icon name={l.href.startsWith("/atlas") ? "map" : "book"} size={14} /> {l.label}</Link></li>)}

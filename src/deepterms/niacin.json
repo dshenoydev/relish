@@ -1,0 +1,79 @@
+{
+ "id": "niacin",
+ "title": "Niacin, all the way down",
+ "lede": "One vitamin, followed from your plate to the machinery that lets a cell use oxygen. Each step goes further in than the one before. Stop wherever you like.",
+ "read": "2026-12-19",
+ "sections": [
+  {
+   "id": "niacin", "title": "Niacin", "layer": "Start here",
+   "line": "Niacin is vitamin B3. Your body turns it into NAD, a small helper molecule that hundreds of your enzymes cannot work without.",
+   "qs": [
+    { "q": "What does my body turn it into?", "a": ["Every tissue converts absorbed niacin into NAD, short for nicotinamide adenine dinucleotide. More than 400 enzymes need NAD, more than need any other helper made from a vitamin."], "src": ["ods"] },
+    { "q": "Is niacin the only way to make it?", "a": ["No. Your body can also build it from tryptophan, an amino acid in protein, mainly in the liver. About 60 mg of tryptophan counts as 1 mg of niacin."], "src": ["ods"] },
+    { "q": "What is a coenzyme?", "a": ["An enzyme is a protein that speeds up one reaction. A coenzyme is a smaller partner it needs for that reaction: it holds or carries the piece being moved, then leaves to be reset and used again."], "src": [] }
+   ]
+  },
+  {
+   "id": "nad", "title": "NAD and NADH: the carrier", "layer": "One level in",
+   "line": "NAD+ is the empty truck and NADH is the loaded one. The load is a pair of electrons, taken from the food you are breaking down.",
+   "qs": [
+    { "q": "What is an electron, and why carry it?", "a": ["Electrons are the negatively charged particles on the outside of atoms. Pulling energy out of food mostly means moving electrons from food molecules toward oxygen, which holds on to them far more strongly. Taking electrons is called oxidation; receiving them is reduction. NAD and its cousin NADP are needed for most of these hand-overs in your cells."], "src": ["ods"] },
+    { "q": "What are electron carriers used for?", "a": ["They let one reaction take electrons in one place and another reaction use them somewhere else. The main ones: NADH delivers them to the chain in your mitochondria. FADH2, made from vitamin B2, feeds the same chain through a second door. NADPH, a close relative of NADH with one extra phosphate group, is the form used for building."], "src": ["nad-rev", "ods"] },
+    { "q": "Do NADH and FADH2 also carry for photosynthesis?", "a": ["This is a common guess, and the record says otherwise. Plants and algae load their light-driven electrons onto NADPH, not NADH or FADH2. An enzyme called ferredoxin-NADP+ reductase does the loading, and the NADPH then helps fix carbon dioxide into sugar."], "src": ["photo"] }
+   ]
+  },
+  {
+   "id": "chain", "title": "The electron transport chain", "layer": "Two levels in", "anim": "chain",
+   "line": "In the inner membrane of your mitochondria, electrons pass along a row of proteins to oxygen. Each hand-over runs downhill, and the energy released pushes protons across the membrane.",
+   "qs": [
+    { "q": "How many stations are there?", "a": ["Four protein complexes, numbered I to IV, plus two small shuttles between them: ubiquinone (also called coenzyme Q10) and cytochrome c. The enzyme that then uses the protons to make ATP, ATP synthase, is often counted as complex V."], "src": ["etc", "nad-rev"] },
+    { "q": "Is each station a bit less efficient than the last?", "a": ["They are not rival versions ranked by efficiency. They are consecutive steps of one path. What does differ is the door you come in by: NADH enters at complex I, which pumps protons. Succinate, through FADH2, enters at complex II, which pumps none. So the second door gives less energy per pair of electrons."], "src": ["etc", "nad-rev"] },
+    { "q": "How do protons become ATP?", "a": ["Pumping piles protons up on one side of the membrane. They push to get back, like water behind a dam, and the only easy route is through ATP synthase, which uses the flow to join ADP and phosphate into ATP, the molecule that pays for muscle contraction, nerve signals and building work."], "src": ["etc"] },
+    { "q": "Do the complexes stick together?", "a": ["Often, yes, in clusters called supercomplexes. What the clusters are for is still argued about; see the puzzle below."], "src": ["sc-func"] }
+   ]
+  },
+  {
+   "id": "evolution", "title": "Where the chain came from, and who lacks it", "layer": "Deepest",
+   "line": "The chain is very old and widely shared, but not universal. Some living things do without parts of it, and at least one complex cell has no mitochondria at all.",
+   "qs": [
+    { "q": "What did complex I evolve from?", "a": ["Its relatives are found in microbes. One study of structures concludes that complex I shares an ancestor with a membrane-bound hydrogenase, an enzyme that handles hydrogen gas, and was assembled from an ion-swapping part and a part that moves electrons."], "src": ["evo"] },
+    { "q": "Is there an organism with no complex I?", "a": ["Yes, baker's yeast (Saccharomyces cerevisiae). It still respires, but it lacks complex I."], "src": ["yeast"] },
+    { "q": "Is there one with no mitochondria at all?", "a": ["Yes. Monocercomonoides exilis, a single-celled organism related to gut-dwelling flagellates, has a nucleus like ours, yet genome studies find no mitochondrion. It builds its iron-sulfur clusters, a job mitochondria normally do, with a system borrowed from bacteria."], "src": ["mono"] }
+   ]
+  }
+ ],
+ "word": {
+  "id": "pellagra", "term": "Pellagra", "line": "The disease of severe niacin lack. The name describes what people saw: trouble that seizes the skin.",
+  "parts": [ { "part": "pell-", "means": "skin (Latin pellis)" }, { "part": "-agra", "means": "seizure, attack, catching (Ancient Greek agra)" } ],
+  "note": "English took the word from Italian. A doctor in Spain, Pedro Casal, had described the disease from 1735 under another name, mal de la rosa, for its red rash.",
+  "rule": "Rule to keep: a word ending in -agra names an attack that grips one part, and the front of the word names the part.",
+  "same": [ { "word": "podagra", "means": "gout in the foot (Greek for 'foot trap')" }, { "word": "chiragra", "means": "gout in the hand (cheir, hand, plus agra)" } ],
+  "guess": { "q": "Decode one you have not met: the Greek for knee is gony. What would 'gonagra' be?", "a": "An attack that grips the knee: an old word for gout in the knee. (We built this one from the rule; we did not look it up in a dictionary.)" },
+  "src": ["w-pellagra", "w-chiragra", "w-podagra", "pel-hist"]
+ },
+ "puzzles": [
+  { "state": "Solved", "q": "Early last century, thousands in the American South had pellagra, and many experts were sure it was an infection. How would you test that?", "a": "Joseph Goldberger injected animals with material from fatal cases and got nothing, then changed people's diets: diet could bring the disease on and take it away. Dogs fed cornbread got 'black tongue', which gave a model to test foods on, and the protective factor turned out to be nicotinic acid, a form of niacin.", "src": ["pel-hist", "pp-1942"] },
+  { "state": "Partly solved", "q": "Peoples of the Americas lived on maize for a very long time with no known pellagra. The same maize, elsewhere, came with it. Why?", "a": "They ground maize with lime water, and alkali frees more of the nicotinic acid in corn. But the same historian thinks a varied diet was probably the bigger reason, and points to a change in cornmeal milling after 1900 for the American epidemic. So the neat kitchen-chemistry story is only part of it.", "src": ["pel-hist"] },
+  { "state": "Solved", "q": "Big doses of nicotinic acid turn the face hot and red within minutes. Nicotinamide, almost the same molecule, does not. What could be going on?", "a": "Nicotinic acid fits a receptor on the cell surface, GPR109A, found on immune cells in the skin. Those cells then release prostaglandins, which act on the small blood vessels. The receptor was identified in 2003. The body's own signal for it turned out to be a ketone made during fasting.", "src": ["flush", "hca"] },
+  { "state": "Open, with rival hypotheses", "q": "Why do the chain's complexes gather into supercomplexes?", "a": "One idea: passing electrons is faster when the partners are docked together. Against it: in the solved structures the two ubiquinone sites are far apart and open to the membrane, and in fruit flies changing the amount of supercomplex did not change respiration. Another idea: the clusters mainly keep the proteins stable. Not settled. Which experiment would you run?", "src": ["sc-struct", "sc-func"] },
+  { "state": "Open", "q": "NAD levels fall with age in worms, rodents and some human tissue. Is that a cause of ageing or a result of it?", "a": "Nobody can say yet from the sources read here. The fall is reported; whether raising NAD changes how people age is a separate, unproven claim.", "src": ["nad-rev"] }
+ ],
+ "sources": {
+  "ods": { "title": "NIH Office of Dietary Supplements, Niacin fact sheet for health professionals", "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/", "read": "full page", "file": "ods", "quotes": ["More than 400 enzymes require NAD to catalyze reactions in the body", "which the body can convert to niacin", "NAD and NADP are required in most metabolic redox processes"] },
+  "etc": { "title": "Mitochondrial electron transport chain, ROS generation and uncoupling (review, 2019)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6559295/", "read": "full text", "file": "PMC6559295", "quotes": ["includes complexes I-IV, as well as the electron transporters ubiquinone and cytochrome c", "Electron transport in CII is not accompanied by the translocation of protons"] },
+  "nad-rev": { "title": "Emerging therapeutic roles for NAD(+) metabolism in mitochondrial and age-related disorders (review, 2016)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4963347/", "read": "full text", "file": "PMC4963347", "quotes": ["via complexes I, III and IV", "levels also decline during aging in multiple models including worms, rodents and human tissue"] },
+  "photo": { "title": "Electron transport reactions of cyanobacterial photosynthesis (review, 2026)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13331136/", "read": "full text", "file": "PMC13331136", "quotes": ["ferredoxin-NADP+ reductase, which catalyzes the reduction of NADP+ to NADPH"] },
+  "sc-func": { "title": "Functional significance of mitochondrial respiratory chain supercomplexes (review, 2023)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10626428/", "read": "full text", "file": "PMC10626428", "quotes": ["The physiological functions of SCs remain controversial"] },
+  "sc-struct": { "title": "Structural rather than catalytic role for mitochondrial respiratory chain supercomplexes (2023)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10569793/", "read": "full text", "file": "PMC10569793", "quotes": ["respiratory supercomplex formation in the fruit fly does not impact respiratory function", "the CoQ binding sites in CI and CIII 2 are far apart"] },
+  "evo": { "title": "Evolution of complex I-like respiratory complexes (2021)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8165549/", "read": "full text", "file": "PMC8165549", "quotes": ["respiratory complex I shares a common ancestor with the membrane-bound hydrogenase"] },
+  "yeast": { "title": "Viability of Saccharomyces cerevisiae mutants with individual electron transport chain deletions (2015)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4696996/", "read": "full text", "file": "PMC4696996", "quotes": ["S. cerevisiae lacks complex I"] },
+  "mono": { "title": "High quality genome assembly of the amitochondriate eukaryote Monocercomonoides exilis (2021)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8767320/", "read": "full text", "file": "PMC8767320", "quotes": ["confirm the amitochondrial status of M. exilis", "substituted by the SUF pathway acquired by horizontal gene transfer"] },
+  "pel-hist": { "title": "Politics and pellagra: the epidemic of pellagra in the U.S. in the early twentieth century (1992)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2589605/", "read": "full text", "file": "PMC2589605", "quotes": ["first description of the disease by Don Pedro Casal", "mal de la rosa", "ground their corn into meal using lime water", "it is more likely that a varied diet was the most important factor", "degermination"] },
+  "pp-1942": { "title": "The Anti-Pellagra Factor (1942)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5169037/", "read": "full text", "file": "PMC5169037", "quotes": ["pellagra-preventive factor is"] },
+  "flush": { "title": "The mechanism and mitigation of niacin-induced flushing (2009)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2779993/", "read": "full text", "file": "PMC2779993", "quotes": ["in dermal Langerhans cells"] },
+  "hca": { "title": "Biological roles and therapeutic potential of hydroxy-carboxylic acid receptors (2011)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3356039/", "read": "full text", "file": "PMC3356039", "quotes": ["In 2003, GPR109A was identified as the receptor", "3-hydroxybutyrate was described as the endogenous agonist"] },
+  "w-pellagra": { "title": "Wiktionary: pellagra (CC BY-SA)", "url": "https://en.wiktionary.org/wiki/pellagra", "read": "full page", "file": "w-pellagra", "quotes": ["From Italian pellagra", "seizure, attack, catching"] },
+  "w-chiragra": { "title": "Wiktionary: chiragra (CC BY-SA)", "url": "https://en.wiktionary.org/wiki/chiragra", "read": "full page", "file": "w-chiragra", "quotes": ["Gout in the"] },
+  "w-podagra": { "title": "Wiktionary: podagra (CC BY-SA)", "url": "https://en.wiktionary.org/wiki/podagra", "read": "full page", "file": "w-podagra", "quotes": ["foot trap"] }
+ }
+}

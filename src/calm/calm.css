@@ -1,0 +1,30 @@
+.calm-btn { position: fixed; right: .6rem; bottom: .6rem; z-index: 1500; border: 1px solid #333; background: #fff; color: #111; border-radius: 99px; padding: .45rem .85rem; font-size: .85rem; cursor: pointer; box-shadow: 0 2px 10px #0003; }
+.calm-panel { position: fixed; right: .6rem; bottom: 3.4rem; z-index: 1501; width: min(21rem, calc(100vw - 1.2rem)); max-height: 75vh; overflow: auto; background: #fff; color: #111; border: 1px solid #333; border-radius: 16px; padding: .8rem; box-shadow: 0 8px 30px #0004; font-size: .9rem; line-height: 1.45; }
+.calm-panel fieldset { border: 0; padding: 0; margin: 0 0 .5rem; }
+.calm-panel legend { font-weight: 700; margin-bottom: .3rem; }
+.calm-panel label { display: flex; gap: .55rem; padding: .35rem 0; align-items: flex-start; cursor: pointer; }
+.calm-panel input { width: 1.15rem; height: 1.15rem; flex: none; }
+.calm-panel a { color: #00318b; }
+.calm-step { position: fixed; left: 50%; bottom: 3.6rem; transform: translateX(-50%); z-index: 1490; display: flex; gap: .8rem; align-items: center; background: #fff; color: #111; border: 1px solid #333; border-radius: 99px; padding: .35rem .6rem; white-space: nowrap; }
+.calm-step button { border: 1px solid #333; background: #fff; color: #111; border-radius: 99px; padding: .4rem 1rem; cursor: pointer; }
+.calm-step button:disabled { opacity: .4; }
+[data-calm-off] { display: none !important; }
+html[data-calm="3"] body { padding-bottom: 7rem; }
+
+/* plainer: no moving pictures or decoration, one column, more room */
+html[data-calm="2"] video, html[data-calm="3"] video,
+html[data-calm="2"] .pk-card > :not(.pk-body), html[data-calm="3"] .pk-card > :not(.pk-body) { display: none !important; }
+html[data-calm="2"] main img, html[data-calm="3"] main img { filter: saturate(.55); }
+html[data-calm="2"] .home-grid, html[data-calm="3"] .home-grid { grid-template-columns: minmax(0, 34rem) !important; justify-content: center; }
+html[data-calm="2"] main :is(p, li, dd), html[data-calm="3"] main :is(p, li, dd) { line-height: 1.85 !important; }
+
+/* high contrast: black on white everywhere except drawings and pictures */
+html[data-contrast="high"] body :not(svg, svg *, img, canvas, video) { color: #000 !important; background-color: #fff !important; background-image: none !important; border-color: #000 !important; text-shadow: none !important; }
+html[data-contrast="high"] body a { color: #00318b !important; text-decoration: underline !important; }
+html[data-contrast="high"] :focus-visible { outline: 3px solid #00318b !important; }
+html[data-contrast="high"] button[aria-pressed="true"], html[data-contrast="high"] [aria-current] { outline: 2px solid #000; }
+
+html[data-calm="2"] .rl-ask, html[data-calm="3"] .rl-ask { display: none; }
+/* the look toggle is drawn with backgrounds, so keep it visible in high contrast */
+html[data-contrast="high"] body .rl-world, html[data-contrast="high"] body .rl-world * { outline: 1px solid #000; }
+html[data-contrast="high"] body .rl-world * { background-color: #000 !important; }

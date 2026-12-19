@@ -8,6 +8,7 @@ import WorldAsk from './ui/WorldAsk';
 import Lens from './ui/Lens';
 import SafetyNet from './ui/SafetyNet';
 import PageTerms from './glossary/PageTerms';
+import Calm from './calm/Calm.jsx';
 import ReadMarks from './read/ReadMarks';
 import { bootAccounts } from './account/boot';
 
@@ -57,6 +58,7 @@ export default function App() {
     <SafetyNet at={pathname}>
     <PageTerms />
     <Motion />
+    <Calm />
     <ReadMarks />
     <Routes>
       <Route path="/" element={L(<Home />)} />

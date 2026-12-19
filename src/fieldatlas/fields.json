@@ -6,7 +6,818 @@
    "name": "Molecular biology",
    "lede": "The molecules of food and the body: which proteins exist, where they sit, what shape they take, and what nutrients do to them.",
    "coverage": "Three resources so far, chosen as the worked example. A claim of being exhaustive needs two unlike searches and a capture-recapture estimate; not run yet, so this field is not claimed complete.",
-   "snapshot": [],
+   "snap": {
+    "readNote": "All sources are ABSTRACT only (PubMed MCP or NCBI efetch); several abstracts were read only in their first ~1,100-1,500 characters (noted where results were not displayed). No full text was read.",
+    "known": [
+     {
+      "name": "Leucine -> Sestrin2 -> mTORC1",
+      "layman": "Cells carry a leucine detector: when this amino acid is plentiful, it unlocks the switch that tells the cell to build protein and grow.",
+      "mechanism": "Leucine binds the protein Sestrin2 (dissociation constant about 20 micromolar, the same concentration that half-maximally activates mTORC1). Binding breaks the Sestrin2-GATOR2 contact, which lets the Rag GTPases activate the mTORC1 kinase.",
+      "source": {
+       "title": "Sestrin2 is a leucine sensor for the mTORC1 pathway.",
+       "journal": "Science",
+       "year": "2016",
+       "url": "https://doi.org/10.1126/science.aab2674",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Arginine -> CASTOR1 -> mTORC1",
+      "layman": "A second detector does the same job for arginine: no arginine, growth switch stays off.",
+      "mechanism": "Arginine binds CASTOR1 (about 30 micromolar) and disrupts the CASTOR1-GATOR2 complex; arginine-binding capacity is required for arginine to activate mTORC1 in cells. A 2026 paper reports CASTOR2 responds to higher arginine levels than CASTOR1.",
+      "source": {
+       "title": "The CASTOR Proteins Are Arginine Sensors for the mTORC1 Pathway.",
+       "journal": "Cell",
+       "year": "2016",
+       "url": "https://doi.org/10.1016/j.cell.2016.02.035",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Hepcidin blocks iron export through ferroportin",
+      "layman": "Your body keeps blood iron steady with one hormone that closes the iron exit door in gut, liver and recycling cells.",
+      "mechanism": "Ferroportin (SLC40A1) exports iron from enterocytes, macrophages and hepatocytes; hepcidin binds it and blocks export, lowering plasma iron. Hepcidin falls in iron deficiency or bleeding and rises with infection or inflammation, limiting iron for microbes.",
+      "source": {
+       "title": "Hepcidin-Ferroportin Interaction Controls Systemic Iron Homeostasis.",
+       "journal": "Int J Mol Sci",
+       "year": "2021",
+       "url": "https://doi.org/10.3390/ijms22126493",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Iron levels -> IRP/IRE control of ferritin and transferrin receptor",
+      "layman": "Inside each cell, iron-poor conditions trigger a protein that stops iron storage and boosts iron import, with no new gene activation needed.",
+      "mechanism": "Under iron starvation iron regulatory proteins IRP1/IRP2 bind iron-responsive elements in mRNA untranslated regions: they block ferritin mRNA translation and stabilise transferrin-receptor mRNA. With iron present IRP1 assembles an iron-sulfur cluster (cannot bind RNA) and IRP2 is degraded by the proteasome.",
+      "source": {
+       "title": "Iron metabolism and the IRE/IRP regulatory system: an update.",
+       "journal": "Ann N Y Acad Sci",
+       "year": "2004",
+       "url": "https://doi.org/10.1196/annals.1306.001",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Vitamin D -> VDR/RXR -> gene regulation",
+      "layman": "The active form of vitamin D is a hormone that switches particular genes on or off.",
+      "mechanism": "1,25(OH)2D3 binds the vitamin D receptor, which pairs with retinoid X receptor (VDR/RXR heterodimer), binds specific DNA sequences and recruits co-regulators; genome-wide work shows action at sites many kilobases from the transcription start.",
+      "source": {
+       "title": "Vitamin D: Metabolism, Molecular Mechanism of Action, and Pleiotropic Effects.",
+       "journal": "Physiol Rev",
+       "year": "2016",
+       "url": "https://doi.org/10.1152/physrev.00014.2015",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Low glucose -> fructose-1,6-bisphosphate -> aldolase -> AMPK",
+      "layman": "Cells sense sugar shortage by a sugar-breakdown intermediate running low, not only by ATP running low.",
+      "mechanism": "As glucose and fructose-1,6-bisphosphate (FBP) fall, aldolase unoccupied by FBP promotes a lysosomal complex (v-ATPase, ragulator, axin, LKB1, AMPK) that activates AMPK, independent of AMP/ADP. In cell-free assays FBP disrupts axin/LKB1 association with v-ATPase and ragulator.",
+      "source": {
+       "title": "Fructose-1,6-bisphosphate and aldolase mediate glucose sensing by AMPK.",
+       "journal": "Nature",
+       "year": "2017",
+       "url": "https://doi.org/10.1038/nature23275",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Cholesterol -> Scap/Insig -> SREBP",
+      "layman": "Cells make cholesterol only when they sense they are short of it, through a membrane protein that works like a thermostat.",
+      "mechanism": "Cholesterol binds loop L1 of Scap in the endoplasmic reticulum, triggering Scap binding to Insig, which retains Scap so it cannot carry SREBP to the Golgi for activation. Cryo-EM shows L1/L7 form a luminal platform that rotates when Insig binds.",
+      "source": {
+       "title": "Scap structures highlight key role for rotation of intertwined luminal loops in cholesterol sensing.",
+       "journal": "Cell",
+       "year": "2021",
+       "url": "https://doi.org/10.1016/j.cell.2021.05.019",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Lactase persistence: enhancer variants keep LCT on in adults",
+      "layman": "Some adults digest milk sugar because a DNA change near the lactase gene stopped it switching off after childhood; several such changes arose independently.",
+      "mechanism": "Variants in an enhancer region near LCT (T-13910 in Europeans, G-13907 in East Africa, a T/G-13915 plus T/C-3712 compound allele in Arabia) raise lactase persistence; in vitro the Arab compound allele acts via HNF1-alpha binding. Selection coefficient about 0.04.",
+      "source": {
+       "title": "Independent introduction of two lactase-persistence alleles into human populations reflects different history of adaptation to milk culture.",
+       "journal": "Am J Hum Genet",
+       "year": "2008",
+       "url": "https://doi.org/10.1016/j.ajhg.2007.09.012",
+       "readMethod": "ABSTRACT"
+      }
+     }
+    ],
+    "unknown": [
+     {
+      "area": "Which gut microbes convert which food molecules, and why people differ (metabotypes)",
+      "why": "Reviews of ellagitannin-to-urolithin conversion say the producing bacteria and precise pathways still need elucidating and that production varies greatly between people.",
+      "sources": [
+       {
+        "title": "Crosstalk between dietary pomegranate and gut microbiota: evidence of health benefits.",
+        "journal": "Crit Rev Food Sci Nutr",
+        "year": "2024",
+        "url": "https://doi.org/10.1080/10408398.2023.2219763",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Urolithin production varies greatly among individuals; producing bacteria and pathways need to be elucidated."
+       },
+       {
+        "title": "Polyphenol-Derived Microbiota Metabolites and Cardiovascular Health: A Concise Review of Human Studies.",
+        "journal": "Antioxidants (Basel)",
+        "year": "2024",
+        "url": "https://doi.org/10.3390/antiox13121552",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Polyphenol mechanisms remain poorly understood owing to high inter-individual variability in bioavailability and metabolism."
+       }
+      ]
+     },
+     {
+      "area": "What explains person-to-person differences in response to the same meal",
+      "why": "Even large deep-phenotyping studies attribute only a minority of variance (see o2).",
+      "sources": [
+       {
+        "title": "Human postprandial responses to food and potential for precision nutrition.",
+        "journal": "Nat Med",
+        "year": "2020",
+        "url": "https://doi.org/10.1038/s41591-020-0934-0",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Microbiome explained 7.1% and meal macronutrients 3.6% of postprandial triglyceride variance; genetic variants 9.5% (glucose), 0.8% (triglyceride)."
+       }
+      ]
+     },
+     {
+      "area": "Food structure and processing (the \"matrix\") as a cause separate from nutrient content",
+      "why": "The processing-based NOVA classification is described as lacking evidence for a causal mechanism; machine-learning glycemic models overlook food processing.",
+      "sources": [
+       {
+        "title": "Ultra-Processing or Oral Processing? A Role for Energy Density and Eating Rate in Moderating Energy Intake from Processed Foods.",
+        "journal": "Curr Dev Nutr",
+        "year": "2020",
+        "url": "https://doi.org/10.1093/cdn/nzaa019",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "A drawback of NOVA is the lack of evidence supporting a causal mechanism for overconsumption."
+       },
+       {
+        "title": "Advances, challenges, and future directions in precision nutrition by machine learning-based prediction of glycemic responses to foods: a narrative review.",
+        "journal": "Am J Clin Nutr",
+        "year": "2026",
+        "url": "https://doi.org/10.1016/j.ajcnut.2026.101322",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Some key food features such as food processing were overlooked in existing glycemic prediction models."
+       }
+      ]
+     },
+     {
+      "area": "How several nutrient sensors are integrated over time and tissues",
+      "why": "Sensors (Sestrin2, CASTOR1/2) feed one machine (GATOR2, Rags, mTORC1); how dynamic, multi-nutrient input is resolved is described as unclear.",
+      "sources": [
+       {
+        "title": "CASTOR1 and CASTOR2 respond to different arginine levels to regulate mTORC1 activity.",
+        "journal": "Mol Cell",
+        "year": "2026",
+        "url": "https://doi.org/10.1016/j.molcel.2025.12.016",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Mechanisms driving the mTORC1 dynamic response to fluctuating amino acid levels remain unclear."
+       },
+       {
+        "title": "Structure of the nutrient-sensing hub GATOR2.",
+        "journal": "Nature",
+        "year": "2022",
+        "url": "https://doi.org/10.1038/s41586-022-04939-z",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "GATOR2 stoichiometry, biochemical function and structure were unknown before the 2022 cryo-EM structure."
+       }
+      ]
+     },
+     {
+      "area": "Whole-diet and long-term effects on hard outcomes (synergy of many molecules at low doses)",
+      "why": "Cochrane review says clinical-trial evidence for Mediterranean-style diets is more limited than observational evidence.",
+      "sources": [
+       {
+        "title": "Mediterranean-style diet for the primary and secondary prevention of cardiovascular disease.",
+        "journal": "Cochrane Database Syst Rev",
+        "year": "2019",
+        "url": "https://doi.org/10.1002/14651858.CD009825.pub3",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Observational studies confirm benefit; clinical trial evidence is more limited."
+       }
+      ]
+     }
+    ],
+    "unexplained": [
+     {
+      "bin": "no idea",
+      "title": "Which molecules make a Mediterranean diet protective?",
+      "observation": "In a 7,447-person Spanish trial, Mediterranean diets supplemented with olive oil or nuts were tested against a low-fat advice control for cardiovascular events; the diets contain thousands of compounds and no single causal molecule or pathway is established in the sources read.",
+      "candidates": [
+       "None leading. Candidates in general discussion (ours, not tested head-to-head in the sources read): polyphenols, unsaturated fats, fibre, microbiome effects."
+      ],
+      "evidence": [
+       {
+        "title": "Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts.",
+        "journal": "N Engl J Med",
+        "year": "2018",
+        "url": "https://doi.org/10.1056/NEJMoa1800389",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "PREDIMED: randomised multicentre trial, 7,447 participants, primary prevention; republished after protocol deviations were identified."
+       },
+       {
+        "title": "Mediterranean-style diet for the primary and secondary prevention of cardiovascular disease.",
+        "journal": "Cochrane Database Syst Rev",
+        "year": "2019",
+        "url": "https://doi.org/10.1002/14651858.CD009825.pub3",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Cochrane review: observational studies show benefit; clinical trial evidence more limited (rest of abstract not read). Ours: neither source isolates a component."
+       }
+      ],
+      "test": "Ours: controlled-feeding trial (about 100 people, 8-12 weeks, fractional-factorial arms: whole pattern, minus olive oil, minus nuts, polyphenol-matched placebo) with surrogate readouts (LDL particles, inflammation markers, metabolomics, stool microbiome). If one component matters, the arm lacking it loses the benefit; if whole-pattern synergy, every removal arm loses a little."
+     },
+     {
+      "bin": "no idea",
+      "title": "Why does the same meal give very different blood responses in different people?",
+      "observation": "In 1,002 twins and unrelated adults, identical meals produced population coefficients of variation of 103% (triglyceride), 68% (glucose) and 59% (insulin); microbiome, meal macronutrients and genetics together account for only a minority of the variance.",
+      "candidates": [
+       "Unmeasured person-specific physiology; measurement noise; behaviour around the meal; missing food features. None quantified in the sources read."
+      ],
+      "evidence": [
+       {
+        "title": "Human postprandial responses to food and potential for precision nutrition.",
+        "journal": "Nat Med",
+        "year": "2020",
+        "url": "https://doi.org/10.1038/s41591-020-0934-0",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Variance partition: microbiome 7.1%, macronutrients 3.6% for lipemia; macronutrients 15.4% and microbiome 6.0% for glycemia; genetics 9.5% for glucose; ML models reach r=0.77 (glucose), r=0.47 (triglyceride)."
+       },
+       {
+        "title": "Personalized Nutrition by Prediction of Glycemic Responses.",
+        "journal": "Cell",
+        "year": "2015",
+        "url": "https://doi.org/10.1016/j.cell.2015.11.001",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "800-person cohort, 46,898 meals: high variability to identical meals; algorithm predicts responses; a blinded randomised trial lowered postprandial responses."
+       },
+       {
+        "title": "Advances, challenges, and future directions in precision nutrition by machine learning-based prediction of glycemic responses to foods: a narrative review.",
+        "journal": "Am J Clin Nutr",
+        "year": "2026",
+        "url": "https://doi.org/10.1016/j.ajcnut.2026.101322",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Review of 26 ML studies: food processing among overlooked food features, so unexplained variance may partly be missing food features, not only missing person features."
+       }
+      ],
+      "test": "Ours: repeat the same standardised meal six or more times in each of about 50 people (continuous glucose monitor, plus blood draws). Within-person repeatability is the ceiling on what any predictor could explain: high repeatability means the unexplained part is real, person-specific biology; low means noise."
+     },
+     {
+      "bin": "no idea",
+      "title": "Why does dietary restriction shorten lifespan in many mouse genotypes?",
+      "observation": "Across 41 recombinant inbred mouse strains, 40% dietary restriction shortened lifespan in more strains than it lengthened, and strain lifespans under restriction did not correlate with free-feeding lifespans. A 2025-26 intermittent-fasting study in Collaborative Cross strains again found sex- and genotype-dependent responses.",
+      "candidates": [
+       "No mechanism in the abstracts read; the papers use the variation as a tool to find genes."
+      ],
+      "evidence": [
+       {
+        "title": "Genetic variation in the murine lifespan response to dietary restriction: from life extension to life shortening.",
+        "journal": "Aging Cell",
+        "year": "2010",
+        "url": "https://doi.org/10.1111/j.1474-9726.2009.00533.x",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "41 strains: mean lifespan varied 6- to 10-fold under restriction; restriction shortened life in more strains than it lengthened; neither food intake nor female fertility predicted the response."
+       },
+       {
+        "title": "Genetic regulation of fasting-induced longevity effects.",
+        "journal": "Genetics",
+        "year": "2026",
+        "url": "https://doi.org/10.1093/genetics/iyag045",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Intermittent fasting in 10 Collaborative Cross strains: response shaped by sex and genetic background; hundreds of traits measured including lifespan."
+       }
+      ],
+      "test": "Ours: map loci in a diverse panel (Collaborative Cross / Diversity Outbred) with matched intake, then swap the candidate allele between a harmed and a benefited strain (gene editing) and re-measure lifespan or a faster healthspan proxy; the allele that flips the sign is the mechanism lead."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "Why do ultra-processed diets make people eat about 500 kcal/day more?",
+      "observation": "In an inpatient crossover (20 adults, 2 weeks per diet) with meals matched for presented calories, energy density, sugar, sodium, fibre and macronutrients, intake was 508 +/- 106 kcal/day higher on the ultra-processed diet; participants gained 0.9 kg versus losing 0.9 kg.",
+      "candidates": [
+       "Energy intake rate (energy density x eating rate): 48 vs 31 kcal/min reported; food texture slowing or speeding eating; unmeasured additives or other properties."
+      ],
+      "evidence": [
+       {
+        "title": "Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient Randomized Controlled Trial of Ad Libitum Food Intake.",
+        "journal": "Cell Metab",
+        "year": "2019",
+        "url": "https://doi.org/10.1016/j.cmet.2019.05.008",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Randomised inpatient crossover; effect on intake and weight; macronutrients matched as presented."
+       },
+       {
+        "title": "Ultra-Processing or Oral Processing? A Role for Energy Density and Eating Rate in Moderating Energy Intake from Processed Foods.",
+        "journal": "Curr Dev Nutr",
+        "year": "2020",
+        "url": "https://doi.org/10.1093/cdn/nzaa019",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Pooled 327 foods from 5 studies: energy intake rate rises from unprocessed to ultra-processed; proposes energy density x eating rate as the mechanism."
+       },
+       {
+        "title": "Texture-based differences in eating rate influence energy intake for minimally processed and ultra-processed meals.",
+        "journal": "Am J Clin Nutr",
+        "year": "2022",
+        "url": "https://doi.org/10.1093/ajcn/nqac068",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Crossover of 50 people crossing texture with processing: hard-texture meals reduced intake 21% (weight) / 26% (energy), and soft ultra-processed meals gave highest intakes (abstract partly read). Texture matters; whether processing adds beyond texture was not read."
+       }
+      ],
+      "test": "Ours: inpatient crossover with four diets crossing processing level with matched eating rate and energy density. If the 500 kcal gap vanishes when intake rate is matched, the rate hypothesis wins; if it remains, search for non-rate causes."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "Why do antioxidant supplements speed up some cancers in mice?",
+      "observation": "N-acetylcysteine and vitamin E increased tumour progression and reduced survival in KRAS/BRAF-driven mouse lung cancer, and long-term supplementation promoted metastasis.",
+      "candidates": [
+       "H1: lowering reactive oxygen species and DNA damage removes p53 activation (ROS-p53 axis); H2: antioxidants lower free heme, stabilising BACH1, which raises hexokinase 2 and glycolysis and drives metastasis."
+      ],
+      "evidence": [
+       {
+        "title": "Antioxidants accelerate lung cancer progression in mice.",
+        "journal": "Sci Transl Med",
+        "year": "2014",
+        "url": "https://doi.org/10.1126/scitranslmed.3007653",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Antioxidants reduce ROS, DNA damage and p53 expression; p53 inactivation increases growth similarly and abolishes the antioxidant effect."
+       },
+       {
+        "title": "BACH1 Stabilization by Antioxidants Stimulates Lung Cancer Metastasis.",
+        "journal": "Cell",
+        "year": "2019",
+        "url": "https://doi.org/10.1016/j.cell.2019.06.005",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Antioxidants lower free heme and stabilise BACH1, which activates Hk2 and Gapdh and glycolysis-dependent metastasis; BACH1 targeting prevented it."
+       },
+       {
+        "title": "Effects of antioxidants on cancer progression.",
+        "journal": "EMBO Mol Med",
+        "year": "2025",
+        "url": "https://doi.org/10.1038/s44321-025-00269-5",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Review: effects context-dependent; antioxidants may slow some tumours (MYC-driven lymphoma) while accelerating others (KRAS lung, BRAF melanoma). One mechanism does not cover all."
+       }
+      ],
+      "test": "Ours: in KRAS lung mice test NAC/vitamin E in wild-type, p53-null and BACH1-knockout backgrounds in one experiment; each hypothesis predicts a different pattern of lost effect. Human relevance needs cohort data on supplement use by tumour genotype (not found in the sources read)."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "Why do polyphenol-rich foods help some people but not others?",
+      "observation": "Ellagitannins and isoflavones act largely through gut-microbial products (urolithins, equol); production varies greatly between individuals, forming metabotypes.",
+      "candidates": [
+       "Person-specific gut bacteria (e.g. Gordonibacter, Ellagibacter) decide whether the active metabolite is made; non-producers benefit less (untested as a cause in humans in the sources read)."
+      ],
+      "evidence": [
+       {
+        "title": "Ellagic acid and intestinal microflora metabolite urolithin A: A review on its sources, metabolic distribution, health benefits, and biotransformation.",
+        "journal": "Crit Rev Food Sci Nutr",
+        "year": "2023",
+        "url": "https://doi.org/10.1080/10408398.2022.2036693",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Review: Gordonibacter and Ellagibacter convert ellagic acid to urolithins; individuals differ in production capacity."
+       },
+       {
+        "title": "Polyphenol-Derived Microbiota Metabolites and Cardiovascular Health: A Concise Review of Human Studies.",
+        "journal": "Antioxidants (Basel)",
+        "year": "2024",
+        "url": "https://doi.org/10.3390/antiox13121552",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Human studies link metabotypes with better cardiovascular risk factors; interventional studies show the polyphenol-microbiota relationship is complex and not fully elucidated."
+       },
+       {
+        "title": "Crosstalk between dietary pomegranate and gut microbiota: evidence of health benefits.",
+        "journal": "Crit Rev Food Sci Nutr",
+        "year": "2024",
+        "url": "https://doi.org/10.1080/10408398.2023.2219763",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Review: pomegranate also changes microbiota composition, so diet-shapes-microbes and microbes-shape-response are entangled; urolithin-producing bacteria and pathways need elucidation."
+       }
+      ],
+      "test": "Ours: stratify volunteers by urolithin metabotype (urine test), then run a crossover feeding with ellagitannin-rich food vs matched placebo, with vascular and inflammatory readouts; add gnotobiotic mice colonised with producer vs non-producer communities to separate cause from correlation."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Vitamin D: low levels predict death in genetic studies, but supplements failed in a large trial",
+      "observation": "Mendelian randomisation and cohorts link low vitamin D status to higher mortality, yet a 25,871-person randomised trial of vitamin D3 2,000 IU/day did not show lower cancer or cardiovascular events as reported in its abstract.",
+      "candidates": [
+       "H1: benefit only in severe deficiency (L-shaped curve) and trials enrol mostly replete people; H2: low vitamin D is a marker of ill health, not a cause; H3: wrong dose, form or duration. They predict different outcomes in a trial of deficient people."
+      ],
+      "evidence": [
+       {
+        "title": "Vitamin D Deficiency Increases Mortality Risk in the UK Biobank : A Nonlinear Mendelian Randomization Study.",
+        "journal": "Ann Intern Med",
+        "year": "2022",
+        "url": "https://doi.org/10.7326/M21-3324",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Nonlinear Mendelian randomisation, 307,601 people: L-shaped link with mortality; risk falls steeply with rising 25(OH)D until about 50 nmol/L."
+       },
+       {
+        "title": "Estimating dose-response relationships for vitamin D with coronary heart disease, stroke, and all-cause mortality: observational and Mendelian randomisation analyses.",
+        "journal": "Lancet Diabetes Endocrinol",
+        "year": "2024",
+        "url": "https://doi.org/10.1016/S2213-8587(23)00287-5",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Observational and Mendelian randomisation dose-response work (33 cohorts and 4 genetic cohorts); notes earlier trials reported nulls and may not generalise to low-status people (abstract partly read)."
+       },
+       {
+        "title": "Vitamin D: Metabolism, Molecular Mechanism of Action, and Pleiotropic Effects.",
+        "journal": "Physiol Rev",
+        "year": "2016",
+        "url": "https://doi.org/10.1152/physrev.00014.2015",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Mechanism: VDR/RXR regulates genes, so a causal route is plausible (not proof)."
+       },
+       {
+        "title": "Vitamin D Supplements and Prevention of Cancer and Cardiovascular Disease.",
+        "journal": "N Engl J Med",
+        "year": "2019",
+        "url": "https://doi.org/10.1056/NEJMoa1809944",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "VITAL: 2,000 IU/day vitamin D3 vs placebo in 25,871 people; abstract states results for cancer and cardiovascular events (results text not displayed in the part read; the Background says data from trials were limited)."
+       }
+      ],
+      "test": "Ours: randomised trial restricted to people with 25(OH)D below about 30 nmol/L (ethically sensitive: use high-dose vs standard-dose rather than placebo) with cardiometabolic events or biomarkers; H1 predicts benefit, H2 predicts none."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Is time-restricted eating a clock effect or just eating less?",
+      "observation": "Trial results diverge: a 12-month trial adding an 8-hour eating window to calorie restriction found weight loss of -8.0 kg vs -6.3 kg for calorie restriction alone, a difference reported as not significant; small trials in metabolic syndrome report improved cardiometabolic measures.",
+      "candidates": [
+       "H1: benefit comes only from eating fewer calories; H2: aligning intake with the circadian clock improves metabolism independent of calories; H3: early-day windows matter, late ones do not."
+      ],
+      "evidence": [
+       {
+        "title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss.",
+        "journal": "N Engl J Med",
+        "year": "2022",
+        "url": "https://doi.org/10.1056/NEJMoa2114833",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "139 patients, 12 months: -8.0 kg (time restriction plus calorie restriction) vs -6.3 kg (calorie restriction alone); difference not significant."
+       },
+       {
+        "title": "Effects of Time-Restricted Eating on Weight Loss and Other Metabolic Parameters in Women and Men With Overweight and Obesity: The TREAT Randomized Clinical Trial.",
+        "journal": "JAMA Intern Med",
+        "year": "2020",
+        "url": "https://doi.org/10.1001/jamainternmed.2020.4153",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "12-week trial of 16:8 eating vs consistent meal timing (mobile-app design); results lines not displayed in the part read."
+       },
+       {
+        "title": "Effectiveness of Early Time-Restricted Eating for Weight Loss, Fat Loss, and Cardiometabolic Health in Adults With Obesity: A Randomized Clinical Trial.",
+        "journal": "JAMA Intern Med",
+        "year": "2022",
+        "url": "https://doi.org/10.1001/jamainternmed.2022.3050",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "14-week trial of early 8-hour window (07:00-15:00) vs 12+ hour window, both with weight-loss counselling; outcome lines not displayed in the part read."
+       },
+       {
+        "title": "Effect of Time-Restricted Eating on Weight Loss in Adults With Type 2 Diabetes: A Randomized Clinical Trial.",
+        "journal": "JAMA Netw Open",
+        "year": "2023",
+        "url": "https://doi.org/10.1001/jamanetworkopen.2023.39337",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "6-month trial in type 2 diabetes: 8-hour window vs calorie restriction vs control; results not displayed in the part read."
+       },
+       {
+        "title": "Ten-Hour Time-Restricted Eating Reduces Weight, Blood Pressure, and Atherogenic Lipids in Patients with Metabolic Syndrome.",
+        "journal": "Cell Metab",
+        "year": "2020",
+        "url": "https://doi.org/10.1016/j.cmet.2019.11.004",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Single-arm, 19 people with metabolic syndrome, 10-hour window for 12 weeks: improved cardiometabolic health."
+       },
+       {
+        "title": "Chrono-nutrition: From molecular and neuronal mechanisms to human epidemiology and timed feeding patterns.",
+        "journal": "J Neurochem",
+        "year": "2021",
+        "url": "https://doi.org/10.1111/jnc.15246",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Review: molecular basis of metabolic clocks and evidence that earlier eating aligns with circadian optima."
+       }
+      ],
+      "test": "Ours: metabolic-ward isocaloric feeding with identical meals shifted early vs late so only timing varies; read dim-light melatonin onset and peripheral clock-gene expression in biopsies plus glucose and lipids. H1 predicts no difference; H2/H3 predict early-window benefit."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Is fermentable fibre protective or carcinogenic?",
+      "observation": "Fibre feeds bacteria that make short-chain fatty acids and improved diabetes control in a human study, yet purified inulin caused cholestasis and liver cancer in dysbiotic mice.",
+      "candidates": [
+       "H1: harm needs a dysbiotic microbiota and bile-acid disturbance (secondary bile acids implicated); H2: the purified-inulin defined-diet design does not translate to humans; H3: dose and fibre type matter."
+      ],
+      "evidence": [
+       {
+        "title": "Dysregulated Microbial Fermentation of Soluble Fiber Induces Cholestatic Liver Cancer.",
+        "journal": "Cell",
+        "year": "2018",
+        "url": "https://doi.org/10.1016/j.cell.2018.09.004",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "Inulin induced microbiota-dependent hepatocellular carcinoma in dysbiotic mice; blocking fermentation, depleting fermenting bacteria or cholestyramine prevented it."
+       },
+       {
+        "title": "Vancomycin prevents fermentable fiber-induced liver cancer in mice with dysbiotic gut microbiota.",
+        "journal": "Gut Microbes",
+        "year": "2020",
+        "url": "https://doi.org/10.1080/19490976.2020.1743492",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "Vancomycin prevented liver cancer in inulin-fed TLR5-knockout mice; protection correlated with loss of secondary bile acids."
+       },
+       {
+        "title": "Gut bacteria selectively promoted by dietary fibers alleviate type 2 diabetes.",
+        "journal": "Science",
+        "year": "2018",
+        "url": "https://doi.org/10.1126/science.aao5774",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Randomised study in people with type 2 diabetes: fibre promoted a select group of SCFA producers; more producers meant better HbA1c improvement."
+       }
+      ],
+      "test": "Ours: humanised-microbiota mice from healthy vs dysbiotic donors fed inulin vs cellulose in a standard diet; read bile-acid profile, cholestasis markers and liver histology. In people, re-analyse fibre trials with stool bile-acid profile and community type as stratifiers."
+     }
+    ],
+    "zeitgeist": {
+     "summary": "The nutrition reviews read name intake measurement, missing data features, representation and translation to scale as limits; none addresses lab automation. Lab-automation reviews exist but are not about nutrition.",
+     "bottlenecks": [
+      {
+       "name": "Measuring what people eat",
+       "claim": "Dietary intake measurement is called \"notoriously challenging\" with random and systematic error; food records, frequency questionnaires and 24-hour recalls all have limits.",
+       "sources": [
+        {
+         "title": "Overview of dietary assessment methods for measuring intakes of foods, beverages, and dietary supplements in research studies.",
+         "journal": "Curr Opin Biotechnol",
+         "year": "2021",
+         "url": "https://doi.org/10.1016/j.copbio.2021.02.007",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Moving precision nutrition from proof of concept to broad use",
+       "claim": "Nature Medicine 2025 review: deep phenotyping, digital tools and AI enabled proof-of-concept work, but considerable challenges remain before implementation on a broader scale.",
+       "sources": [
+        {
+         "title": "Precision nutrition for cardiometabolic diseases.",
+         "journal": "Nat Med",
+         "year": "2025",
+         "url": "https://doi.org/10.1038/s41591-025-03669-9",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Missing food features and generalisability in prediction",
+       "claim": "A 2026 review of 26 machine-learning studies of glycemic prediction found models mostly built for healthy, prediabetic or diabetic people, with food processing among overlooked features.",
+       "sources": [
+        {
+         "title": "Advances, challenges, and future directions in precision nutrition by machine learning-based prediction of glycemic responses to foods: a narrative review.",
+         "journal": "Am J Clin Nutr",
+         "year": "2026",
+         "url": "https://doi.org/10.1016/j.ajcnut.2026.101322",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Representation",
+       "claim": "Scoping review of 198 AI precision-nutrition papers (about 75% since 2020): future work should integrate minority and cultural perspectives.",
+       "sources": [
+        {
+         "title": "A Scoping Review of Artificial Intelligence for Precision Nutrition.",
+         "journal": "Adv Nutr",
+         "year": "2025",
+         "url": "https://doi.org/10.1016/j.advnut.2025.100398",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Trial integrity and strength of evidence",
+       "claim": "The PREDIMED paper was republished after protocol deviations were identified; Cochrane states clinical trial evidence for Mediterranean-style diets is more limited than observational evidence.",
+       "sources": [
+        {
+         "title": "Primary Prevention of Cardiovascular Disease with a Mediterranean Diet Supplemented with Extra-Virgin Olive Oil or Nuts.",
+         "journal": "N Engl J Med",
+         "year": "2018",
+         "url": "https://doi.org/10.1056/NEJMoa1800389",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Mediterranean-style diet for the primary and secondary prevention of cardiovascular disease.",
+         "journal": "Cochrane Database Syst Rev",
+         "year": "2019",
+         "url": "https://doi.org/10.1002/14651858.CD009825.pub3",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Cohort scale where wearables exist",
+       "claim": "Deep-phenotyping studies reached 800-1,002 people and 46,898 meals, so scale is feasible with continuous glucose monitors; what limits attribution is the unexplained variance (ours).",
+       "sources": [
+        {
+         "title": "Personalized Nutrition by Prediction of Glycemic Responses.",
+         "journal": "Cell",
+         "year": "2015",
+         "url": "https://doi.org/10.1016/j.cell.2015.11.001",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Human postprandial responses to food and potential for precision nutrition.",
+         "journal": "Nat Med",
+         "year": "2020",
+         "url": "https://doi.org/10.1038/s41591-020-0934-0",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      }
+     ],
+     "guess": "{\"guess\":\"Experiments are slow; the field is waiting for lab robots.\",\"verdict\":\"Partly supported, partly not.\",\"supported\":[\"Slowness is real but of a different kind (ours): human feeding trials are small and short (ultra-processed trial: 20 people, 2-week arms; lifespan studies of 41 strains take years). That is time per human or animal, not bench handling.\",\"Automation is maturing for bench science: the self-driving-lab reviews (not nutrition-specific) say automation spans nearly the whole scientific method in chemistry, materials and biology.\"],\"notSupported\":[\"None of the nutrition reviews read (Nat Med 2025, Am J Clin Nutr 2026, Adv Nutr 2025, dietary-assessment review) names lab robots or bench throughput as a bottleneck; they name intake measurement, missing food features, representation and translation.\",\"Ours: robots would help molecular sensor work (binding assays, cell signalling like Sestrin2, CASTOR, Scap) but cannot replace human feeding studies or fix intake measurement.\"],\"caveat\":\"Based on abstracts only, 8 sources; \\\"not stated in these abstracts\\\" is not \\\"nobody says it\\\".\"}"
+    },
+    "papers": {
+     "query": "(nutrient*[Title/Abstract] OR micronutrient*[Title/Abstract]) AND (molecular mechanism*[Title/Abstract])",
+     "db": "pubmed",
+     "run": "2026-12-19",
+     "counts": {
+      "2000": 17,
+      "2001": 23,
+      "2002": 37,
+      "2003": 30,
+      "2004": 29,
+      "2005": 40,
+      "2006": 62,
+      "2007": 85,
+      "2008": 59,
+      "2009": 90,
+      "2010": 101,
+      "2011": 118,
+      "2012": 129,
+      "2013": 162,
+      "2014": 182,
+      "2015": 187,
+      "2016": 213,
+      "2017": 244,
+      "2018": 218,
+      "2019": 270,
+      "2020": 323,
+      "2021": 419,
+      "2022": 427,
+      "2023": 383,
+      "2024": 465,
+      "2025": 650,
+      "2026": 677
+     },
+     "caveats": [
+      "2026 is a partial year (run 2026-12-19); recent-year counts can still rise as records are indexed.",
+      "The query counts only papers using the phrase \"molecular mechanism(s)\" with nutrient/micronutrient in title or abstract; it misses papers on, e.g., leucine sensing that never use those words, so the trend partly tracks phrase popularity and PubMed growth. Not normalised by total PubMed output (not done).",
+      "Ours: the 2023 dip (383 vs 427 in 2022) is unexplained and not investigated."
+     ]
+    },
+    "groups": [
+     {
+      "institution": "Whitehead Institute for Biomedical Research / Massachusetts Institute of Technology",
+      "city": "Cambridge, MA, USA",
+      "lat": 42.3626,
+      "lon": -71.0892,
+      "topic": "Amino acid sensors for mTORC1 (leucine, arginine)"
+     },
+     {
+      "institution": "David Geffen School of Medicine, University of California, Los Angeles",
+      "city": "Los Angeles, CA, USA",
+      "lat": 34.0689,
+      "lon": -118.4452,
+      "topic": "Hepcidin-ferroportin control of iron"
+     },
+     {
+      "institution": "QIMR Berghofer Medical Research Institute",
+      "city": "Brisbane, Australia",
+      "lat": -27.4496,
+      "lon": 153.0262,
+      "topic": "Iron metabolism and homeostasis"
+     },
+     {
+      "institution": "San Raffaele Scientific Institute",
+      "city": "Milan, Italy",
+      "lat": 45.5043,
+      "lon": 9.2656,
+      "topic": "Iron metabolism and iron disorders"
+     },
+     {
+      "institution": "Rutgers New Jersey Medical School",
+      "city": "Newark, NJ, USA",
+      "lat": 40.7421,
+      "lon": -74.1905,
+      "topic": "Vitamin D receptor mechanism of action"
+     },
+     {
+      "institution": "Weizmann Institute of Science",
+      "city": "Rehovot, Israel",
+      "lat": 31.9078,
+      "lon": 34.81,
+      "topic": "Personalised nutrition, glycemic response prediction"
+     },
+     {
+      "institution": "King's College London",
+      "city": "London, UK",
+      "lat": 51.5115,
+      "lon": -0.116,
+      "topic": "Postprandial responses in twins (PREDICT)"
+     },
+     {
+      "institution": "University of Trento",
+      "city": "Trento, Italy",
+      "lat": 46.0679,
+      "lon": 11.1211,
+      "topic": "Microbiome connections with host metabolism and diet"
+     },
+     {
+      "institution": "University of Dundee",
+      "city": "Dundee, UK",
+      "lat": 56.458,
+      "lon": -2.982,
+      "topic": "AMPK glucose sensing via aldolase"
+     },
+     {
+      "institution": "Xiamen University",
+      "city": "Xiamen, China",
+      "lat": 24.438,
+      "lon": 118.093,
+      "topic": "AMPK glucose sensing via aldolase"
+     },
+     {
+      "institution": "National Institute of Diabetes and Digestive and Kidney Diseases, NIH",
+      "city": "Bethesda, MD, USA",
+      "lat": 39,
+      "lon": -77.1033,
+      "topic": "Controlled inpatient feeding trials, ultra-processed food"
+     },
+     {
+      "institution": "University of Navarra",
+      "city": "Pamplona, Spain",
+      "lat": 42.8,
+      "lon": -1.637,
+      "topic": "Mediterranean diet and cardiovascular prevention (PREDIMED)"
+     },
+     {
+      "institution": "The Jackson Laboratory",
+      "city": "Bar Harbor, ME, USA",
+      "lat": 44.392,
+      "lon": -68.21,
+      "topic": "Genetic regulation of fasting/longevity responses"
+     },
+     {
+      "institution": "University of Gothenburg, Sahlgrenska Cancer Center",
+      "city": "Gothenburg, Sweden",
+      "lat": 57.6845,
+      "lon": 11.9547,
+      "topic": "Antioxidants and cancer progression"
+     },
+     {
+      "institution": "Karolinska Institutet",
+      "city": "Stockholm, Sweden",
+      "lat": 59.2367,
+      "lon": 17.9833,
+      "topic": "Antioxidants and cancer progression (review)"
+     }
+    ],
+    "coverage": "The capture-recapture estimate is not usable: it assumes both searches sample one defined population independently, but the queries define different populations (title/abstract phrase, any full-text mention, indexing terms) and are dependent (first comparison is a subset). Defensible statement: at least 465 papers in 2024 match the PubMed definition and about 3,300 papers mention nutrient plus molecular mechanism anywhere in indexed text; the number of papers truly about nutrient molecular mechanisms is not estimated."
+   },
    "resources": [
     {
      "id": "hpa",

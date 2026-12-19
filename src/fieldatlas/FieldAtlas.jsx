@@ -5,9 +5,12 @@
 import { useEffect, useRef, useState } from "react";
 import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
+import Snapshot from "./Snapshot.jsx";
 import DATA from "./fields.json";
 import "./fieldatlas.css";
 
+const short = (n) => n.replace(/\s*\(.*$/, "").replace(/,.*$/, "").replace(/^The /, "");
+const label = (k) => ({ lastRelease: "Latest release", versionOrDate: "Version history", cadence: "How often", fundingStated: "Funding (as stated)", source: "Source" }[k] || k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()));
 const ROTATE_MS = 9000;
 const calmOn = () => typeof document !== "undefined" && Number(document.documentElement.dataset.calm || 0) >= 1;
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35,7 +38,7 @@ function Card({ r, active }) {
       </Fold>
       <Fold title="Is it still alive?" preview={r.maintenance.summary} level={4}>
         <dl className="fa-dl">
-          {Object.entries(r.maintenance.rows).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          {Object.entries(r.maintenance.rows).map(([k, v]) => <div key={k}><dt>{label(k)}</dt><dd>{v}</dd></div>)}
         </dl>
         <Src r={r} ids={r.maintenance.src} />
       </Fold>
@@ -78,7 +81,7 @@ function FieldBody({ f }) {
           onFocus={() => { hold.current = true; }} onBlur={() => { hold.current = false; }} onMouseEnter={() => { hold.current = true; }} onMouseLeave={() => { hold.current = false; }}>
           <div className="fa-controls">
             <div className="fa-tabs" role="tablist" aria-label="Resources in this field">
-              {f.resources.map((r, k) => <button key={r.id} role="tab" aria-selected={k === i} onClick={() => setI(k)}>{r.name}</button>)}
+              {f.resources.map((r, k) => <button key={r.id} role="tab" aria-selected={k === i} onClick={() => setI(k)}>{short(r.name)}</button>)}
             </div>
             <span className="fa-ctl">
               <button onClick={() => go(-1)} aria-label="Previous resource">‹</button>
@@ -91,12 +94,8 @@ function FieldBody({ f }) {
           </div>
         </div>
       )}
-      {(f.snapshot || []).map((s) => (
-        <Fold key={s.title} title={s.title} preview={s.preview} level={3}>
-          {s.body.map((p, k) => <p key={k}>{p}</p>)}
-        </Fold>
-      ))}
-      <p className="fa-cover"><b>How complete is this?</b> {f.coverage}</p>
+      {f.snap && <Snapshot s={f.snap} />}
+      {!f.snap && <p className="fa-cover"><b>How complete is this?</b> {f.coverage}</p>}
     </section>
   );
 }

@@ -806,3 +806,8 @@ Then it zooms out into a plate, like the healthy eating plate. It zooms out agai
 Also, on the phone version of the page, the search bar to say, "It's dark at 4 pm, and I'm living off of chai," I think. First of all, I think those statements could be more humanized and could be a little bit funnier, maybe late-night humor blended with a little bit of Indian auntie humor. It should also auto-type and untype on the phone."
 "Also, the flow is: I think it says after they read their first article, at the end of it, it should then say "Take me to Relish" only the first time they click the article, right? Because I think at the end of the question-answer flow, it takes them to that page, and then they can click. They go to the article, they see the thing, and then yeah."
 "Right now, what happens is they go through the flow, and then they click the article. Then they get to the bottom of the page, and then they just don't know what to do. I think that needs to be fixed."
+
+## 2026-12-19: next home must hold every core feature of the feature-branch home (relayed by master-session-maker-0a)
+His words: "Just confirming the "next" home page contains all of the core features in this feature branch home page; https://feat-nutrient-atlas.relish-nutrient-atlas.pages.dev/ Maybe one version that's a one:one upgrade + addnl esthetics and sources and UI/UX psychology boosted, as well as upgrading the next home page to incorporate all of these elements"
+
+Done: parity table `docs/home-parity.md`; version A `/home-diya` (feature-branch design plus additions); `/home-next` gaps closed; calm button no longer covers Ask Relish. Live `/` unchanged until Amit and Diya pick.

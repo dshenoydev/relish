@@ -28,3 +28,9 @@ html[data-calm="2"] .rl-ask, html[data-calm="3"] .rl-ask { display: none; }
 /* the look toggle is drawn with backgrounds, so keep it visible in high contrast */
 html[data-contrast="high"] body .rl-world, html[data-contrast="high"] body .rl-world * { outline: 1px solid #000; }
 html[data-contrast="high"] body .rl-world * { background-color: #000 !important; }
+
+/* "Ask Relish" owns the corner on pages that have it: sit above it, never on it. */
+body:has(.ar-launch) .calm-btn { bottom: 4.6rem; }
+body:has(.ar-launch) .calm-panel { bottom: 7.4rem; max-height: 65vh; }
+/* the preview-only version switch sits above the garden button */
+body:has(.st-garden) .rl-ver { bottom: 82px; }

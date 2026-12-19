@@ -72,7 +72,7 @@ function WhereBar({ chapters, cur, ui, reduced }) {
   );
 }
 
-export default function StoryPage({ nest = null }) {
+export default function StoryPage({ nest = null, top = null }) {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -90,7 +90,7 @@ export default function StoryPage({ nest = null }) {
     <MotionConfig reducedMotion={FORCE_MOTION ? "never" : "user"}>
       <div className={`story st-page${FORCE_MOTION ? " force-motion" : ""}`}>
         <a className="st-skip" href="#ch-main">Skip to the story</a>
-        <TopBar here="/story" />
+        {top || <TopBar here="/story" />}
         <div className="st-where-strip">
           <WhereBar chapters={rest} cur={cur} ui={ui} reduced={reduced} />
         </div>

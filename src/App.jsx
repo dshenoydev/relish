@@ -14,6 +14,7 @@ import { bootAccounts } from './account/boot';
 
 const Home = lazy(() => import('./home/Home'));
 const HomeNext = lazy(() => import('./home/HomeNext.jsx'));
+const HomeDiya = lazy(() => import('./home/HomeDiya.jsx'));
 const First = lazy(() => import('./first/First'));
 const ConsultPage = lazy(() => import('./home/ConsultPage'));
 const TrackPage = lazy(() => import('./home/TrackPage'));
@@ -63,6 +64,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={L(<Home />)} />
       <Route path="/home-next" element={L(<HomeNext />)} />
+      <Route path="/home-diya" element={L(<HomeDiya />)} />
       {/* The v1 home, article and creator pages showed fictional experts and invented reader quotes, and /lean a calorie
           counter. Retired here as on og (2026-12-16); the components stay in src/. */}
       <Route path="/home" element={<Navigate to="/" replace />} />

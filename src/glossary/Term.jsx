@@ -125,7 +125,7 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
       <p className="gl-pop-short">{deeper(e.short, e.id)}</p>
       {e.figure && <Figure name={e.figure} />}
       {e.how && <p className="gl-pop-short">{deeper(e.how, e.id)}</p>}
-      {e.connotation && <p className="gl-pop-imp"><b>What it implies:</b> {deeper(e.connotation, e.id)}</p>}
+      {e.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {deeper(e.connotation, e.id)}</p>}
       {e.image && (
         <figure className="gl-pop-fig">
           <img src={e.image} alt="" loading="lazy" decoding="async" width="96" height="72" />

@@ -12,6 +12,7 @@ import ReadMarks from './read/ReadMarks';
 import { bootAccounts } from './account/boot';
 
 const Home = lazy(() => import('./home/Home'));
+const HomeNext = lazy(() => import('./home/HomeNext.jsx'));
 const First = lazy(() => import('./first/First'));
 const ConsultPage = lazy(() => import('./home/ConsultPage'));
 const TrackPage = lazy(() => import('./home/TrackPage'));
@@ -59,6 +60,7 @@ export default function App() {
     <ReadMarks />
     <Routes>
       <Route path="/" element={L(<Home />)} />
+      <Route path="/home-next" element={L(<HomeNext />)} />
       {/* The v1 home, article and creator pages showed fictional experts and invented reader quotes, and /lean a calorie
           counter. Retired here as on og (2026-12-16); the components stay in src/. */}
       <Route path="/home" element={<Navigate to="/" replace />} />

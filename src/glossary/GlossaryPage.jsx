@@ -22,7 +22,7 @@ function Entry({ e }) {
       <p className="gl-pop-short">{e.short}</p>
       {e.figure && <Figure name={e.figure} />}
       {e.how && <p className="gl-pop-short">{e.how}</p>}
-      {e.connotation && <p className="gl-pop-imp"><b>What it implies:</b> {e.connotation}</p>}
+      {e.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {e.connotation}</p>}
       {e.aliases.length > 0 && <p className="gl-entry-alias">Also written: {e.aliases.join(", ")}</p>}
       {e.image && (
         <figure className="gl-pop-fig">

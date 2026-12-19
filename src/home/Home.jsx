@@ -10,6 +10,7 @@ import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
 import Peek from "./Peek.jsx";
+import Intro from "../intro/Intro.jsx";
 import { wantStart } from "../start/want.js";
 import "./home.css";
 const First = lazy(() => import("../first/First.jsx"));   // first visit only
@@ -84,6 +85,7 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
+      <Intro />
       {start && <Suspense fallback={null}><First onClose={() => setStart(false)} /></Suspense>}
     </div>
   );

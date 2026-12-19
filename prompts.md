@@ -766,3 +766,8 @@ For nutrition, for the nutrients page, for example, I'm imagining all the nutrie
 Packing a lot of information into a 3- to 5-second little intro opening animation could just be interesting. Also, the first time somebody opens up that page, they could get a little bit of a tour about what's around as well.
 
 (Note, not his words: the master's numbered readings 1-26 of these five messages are in the relay message; the plan and defaults taken are in STATE.md when written.)
+
+## 2026-12-19 ~16:40 UTC — Amit's words, relayed by master-session-maker (verbatim, voice-dictated)
+"Relish request: I made for every subtab to open up with a little intro video. I also think when people open Relish for the first time, there could be a cool loading animation, and then "Eat Like You Mean It" sort of flashes, spelled with the fruits that we already have. Then it's an animation, so the nutrients all swirl into new, the same ingredients used to spell "Eat Like You Mean It." Respell into something else or whatever, and you pull in all the different meta concepts that we've worked on. I don't know if, Rella, you're still working on it, and then there's this page equivalent that seems to be missing in v2: https://feat-nutrient-atlas.relish-nutrient-atlas.pages.dev/
+
+I think that particular landing page has been improved, but I think if we could keep those core concepts in the landing page, pretty much, that is the base vision Dia had for the landing page. We can just nest the things that we added for the current homepage, which is https://v2.relish-nutrient-atlas.pages.dev/ into there"

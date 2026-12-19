@@ -72,7 +72,7 @@ function WhereBar({ chapters, cur, ui, reduced }) {
   );
 }
 
-export default function StoryPage() {
+export default function StoryPage({ nest = null }) {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -107,6 +107,7 @@ export default function StoryPage() {
             </ol>
           </Fold>
         </div>
+        {nest}
         {cover?.steps?.length > 0 && (
           <section className="st-chapter st-ch-cover" aria-label={cover.title}>
             <Scrolly steps={cover.steps} side="right" Scene={SCENES.cover} sceneProps={{ chapter: cover }} icons={ICONS.cover} />

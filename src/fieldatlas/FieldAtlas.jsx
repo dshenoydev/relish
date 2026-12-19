@@ -94,7 +94,9 @@ function FieldBody({ f }) {
           </div>
         </div>
       )}
-      {f.snap && <Snapshot s={f.snap} />}
+      {f.snap && (new URLSearchParams(window.location.search).has("draft")
+        ? <Snapshot s={f.snap} />
+        : <p className="fa-held">A snapshot of what this field knows and does not know is written, and waits until its papers are read in full.</p>)}
       {!f.snap && <p className="fa-cover"><b>How complete is this?</b> {f.coverage}</p>}
     </section>
   );

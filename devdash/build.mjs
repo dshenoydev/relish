@@ -128,6 +128,7 @@ const SECTIONS = [
   { id: "people", band: "people", title: "Who it fails, who it serves", glance: firstSentence(cur("people")), src: cur("people") },
   { id: "gaps", band: "people", title: "Biggest gaps", glance: "Ranked by how many first-client personas each one touches.", src: cur("gaps") },
   { id: "competitors", band: "people", title: "Competitors", glance: "32 services checked on their own pages, and what each lacks for our first client.", src: cur("competitors") },
+  { id: "learn", band: "people", title: "Competitors: people to learn from", glance: "Three levels (sites, coaches, resources), each entry with what it does really well, our critique and what to borrow. Internal.", src: cur("learn-from") },
   { id: "diya", band: "people", title: "For Diya", glance: firstSentence(cur("diya")), src: cur("diya") },
   { id: "redteam", band: "work", title: "Red team", glance: "The newest daily attack on the site, and what it found.", src: RT },
   { id: "meta", band: "work", title: "Meta ideas", glance: firstSentence(cur("meta")), src: cur("meta") },

@@ -28,6 +28,7 @@ import { beatsOf } from "./beats";
 import { Fold } from "../ui/Fold.jsx";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
+import NextStep from "./NextStep.jsx";
 import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
 import { glossify } from "../glossary/glossify";
@@ -197,6 +198,7 @@ export default function ArticlePage() {
       </div>
 
       <div className="ar2-end">
+        <NextStep key={slug} slug={slug} related={related} />
         {a.careLine && (
           <aside className="ar2-care" aria-label="When to call in a pro">
             <p><b><W real="When to see a professional." cozy="When to call in a pro." /></b> {a.careLine}</p>

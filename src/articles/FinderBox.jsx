@@ -7,10 +7,34 @@
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
-import { W, useWords } from "../ui/world.jsx";
+import { W } from "../ui/world.jsx";
 import HelpCard from "./HelpCard.jsx";
 import { ArticleCard } from "./ArticleCard.jsx";
 import "./finder.css";
+import SEARCH from "../content/searchLines.json";
+
+const LINES = SEARCH.lines.map((l) => l.t);
+const quiet = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// The placeholder types itself, waits, rubs itself out and types the next. It holds one line while `stop` is true, with
+// reduced motion or "keep things still" on (both answer the same media query). The input's name stays its <label>.
+function useTyped(stop) {
+  const [s, setS] = useState(LINES[0]);
+  useEffect(() => {
+    if (stop || quiet()) { setS(LINES[0]); return undefined; }
+    let i = 0, n = LINES[0].length, dir = -1, t = 0;
+    const step = () => {
+      n += dir; setS(LINES[i].slice(0, n));
+      let wait = dir > 0 ? 55 : 22;
+      if (dir > 0 && n >= LINES[i].length) { dir = -1; wait = 2200; }
+      else if (dir < 0 && n <= 0) { dir = 1; i = (i + 1) % LINES.length; wait = 350; }
+      t = setTimeout(step, wait);
+    };
+    t = setTimeout(step, 2200);
+    return () => clearTimeout(t);
+  }, [stop]);
+  return s;
+}
 
 let mod = null, pending = null;
 export function loadFinder() {
@@ -80,15 +104,16 @@ export default function FinderBox({ value, onChange, results = true, initial = "
   const shown = useDebounced(q, 200);
   useEffect(() => { if (remember && !controlled) save(shown.trim()); }, [shown, remember, controlled]);
   useEffect(() => { if (initial && !controlled) setOwn(initial); }, [initial, controlled]);
-  const words = useWords();
   const id = useId();
+  const [focused, setFocused] = useState(false);
+  const typed = useTyped(focused || !!q);
   return (
     <div className={"fd " + className}>
       <label className="fd-label" htmlFor={id}><W real="I'm coming to Relish because…" cozy="I'm coming to Relish because…" /></label>
       <div className="fd-field">
         <Icon name="search" size={20} />
-        <input id={id} type="search" value={q} onChange={(e) => set(e.target.value)} onFocus={() => setWant(true)} autoFocus={autoFocus}
-          placeholder={words({ real: "e.g. I was told I have prediabetes", cozy: "it's dark at 4 pm and I'm living on chai" })}
+        <input id={id} type="search" value={q} onChange={(e) => set(e.target.value)} onFocus={() => { setWant(true); setFocused(true); }} onBlur={() => setFocused(false)} autoFocus={autoFocus}
+          placeholder={typed}
           autoComplete="off" enterKeyHint="search" aria-describedby={id + "-n"} />
       </div>
       <p id={id + "-n"} className="fd-note"><W real="Nothing you type leaves your browser." cozy="Nothing you type leaves your browser, promise." /></p>

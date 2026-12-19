@@ -800,3 +800,9 @@ Then it zooms out into a plate, like the healthy eating plate. It zooms out agai
 1. Not eating to live, not living to eat: relishing it.
 2. Look forward to it. Look back on it fondly.
 3. More than eating to live. Relish it.
+
+## 2026-12-19 ~19:00-19:30 UTC — Amit's words, relayed by master-session-maker (verbatim)
+"Also asked for a bunch of other pages, like the Atlas and the animations, or almost app-style opening things for each subtab. Have you been working on that?
+Also, on the phone version of the page, the search bar to say, "It's dark at 4 pm, and I'm living off of chai," I think. First of all, I think those statements could be more humanized and could be a little bit funnier, maybe late-night humor blended with a little bit of Indian auntie humor. It should also auto-type and untype on the phone."
+"Also, the flow is: I think it says after they read their first article, at the end of it, it should then say "Take me to Relish" only the first time they click the article, right? Because I think at the end of the question-answer flow, it takes them to that page, and then they can click. They go to the article, they see the thing, and then yeah."
+"Right now, what happens is they go through the flow, and then they click the article. Then they get to the bottom of the page, and then they just don't know what to do. I think that needs to be fixed."

@@ -1,0 +1,1596 @@
+{
+ "schema": 1,
+ "id": "creatine",
+ "term": "Creatine",
+ "updated": "2026-12-19",
+ "attach": {
+  "glossary": [
+   "creatine"
+  ],
+  "nutrient": "creatine"
+ },
+ "base": {
+  "text": "A compound in muscle that [[helps make quick energy|cr-buffer]]; found in [[meat and fish|cr-foods]] and [[made by you|cr-synth]].",
+  "from": "src/content/glossary.json#creatine.short"
+ },
+ "carousel": [
+  {
+   "id": "cr-itself",
+   "slot": "itself",
+   "title": "A small molecule from three amino acids",
+   "line": {
+    "t": "Creatine is tiny: four carbons, nine hydrogens, three nitrogens, two oxygens. Your body builds it from [[three amino acids|cr-synth]].",
+    "src": [
+     "s9:0",
+     "s3:15"
+    ]
+   },
+   "media": {
+    "type": "viewer",
+    "file": "/refcards/creatine/CRN-ideal.sdf",
+    "format": "sdf",
+    "label": "Creatine, three nitrogens in a row",
+    "credit": "wwPDB Chemical Component Dictionary, CRN",
+    "licence": "CC0",
+    "url": "https://www.rcsb.org/ligand/CRN"
+   },
+   "layer": "cr-synth"
+  },
+  {
+   "id": "cr-main-job",
+   "slot": "main-job",
+   "title": "A battery for the first seconds",
+   "line": {
+    "t": "Muscle keeps a store of [[phosphocreatine|cr-buffer]] about three to four times the size of its ATP, and hands the phosphate back in a flash.",
+    "src": [
+     "s3:2",
+     "s2:2"
+    ]
+   },
+   "media": {
+    "type": "image",
+    "src": "/refcards/creatine/starting-blocks.jpg",
+    "alt": "Rows of sprint starting blocks with foot plates on a blue running track, each with a small speaker.",
+    "w": 960,
+    "h": 668,
+    "credit": "Andrew Hecker, Wikimedia Commons",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:PressureSensitiveStartingBlocks.jpg"
+   },
+   "layer": "cr-buffer"
+  },
+  {
+   "id": "cr-other-jobs",
+   "slot": "other-jobs",
+   "title": "Ear and brain run on it too",
+   "line": {
+    "t": "Cells with sudden, local energy needs use the same system. Mice without creatine kinase lose hearing and balance.",
+    "src": [
+     "s1:9",
+     "s1:10"
+    ]
+   },
+   "media": null,
+   "layer": "cr-other"
+  },
+  {
+   "id": "cr-zeitgeist",
+   "slot": "zeitgeist",
+   "title": "What people talk about",
+   "line": {
+    "t": "Powders for muscle and memory get the talk. In trials, the memory gain shows up mainly in older adults, and the studies [[disagree|cr-hype]].",
+    "src": [
+     "s5:0",
+     "s5:1",
+     "s5:4"
+    ]
+   },
+   "media": null,
+   "layer": "cr-hype"
+  },
+  {
+   "id": "cr-short",
+   "slot": "short",
+   "title": "Who gets less of it",
+   "line": {
+    "t": "Food gives roughly half the day's creatine, from animal foods only, so people eating none lean on the body's own factory. Some babies and rare gene changes matter too.",
+    "src": [
+     "s7:2",
+     "s1:7"
+    ]
+   },
+   "media": null,
+   "layer": "cr-short"
+  },
+  {
+   "id": "cr-kitchen",
+   "slot": "kitchen",
+   "title": "Steak versus pure creatine in water",
+   "line": {
+    "t": "In one experiment, a steak raised blood creatine slowly and for longer; creatine dissolved in water raised it fast and short. The totals over time were similar, though the two doses differed.",
+    "src": [
+     "s4:2",
+     "s4:3",
+     "s4:4"
+    ]
+   },
+   "media": null,
+   "layer": "cr-kitchen"
+  },
+  {
+   "id": "cr-foods",
+   "slot": "foods",
+   "title": "Only animal foods carry it",
+   "line": {
+    "t": "Meat and fish carry creatine; the plants measured carry none. Published amounts per serving differ so much between labs that we show no bars.",
+    "src": [
+     "s1:12",
+     "s3:7",
+     "s3:8"
+    ]
+   },
+   "media": null,
+   "layer": "cr-foods"
+  },
+  {
+   "id": "cr-word",
+   "slot": "word",
+   "title": "Named for meat",
+   "line": {
+    "t": "Greek kreas means meat. A French chemist first found it in cattle muscle in 1832.",
+    "src": [
+     "s3:0",
+     "s8:14"
+    ]
+   },
+   "media": null,
+   "layer": "cr-word"
+  }
+ ],
+ "layers": {
+  "cr-buffer": {
+   "id": "cr-buffer",
+   "kind": "pathway",
+   "title": "How creatine gives quick energy",
+   "body": [
+    {
+     "t": "Muscle runs on [[ATP|cr-atp]], but it cannot afford to keep much of it. Instead it stores energy as phosphocreatine, which [[creatine kinase|cr-ck]] can turn back into ATP in a flash.",
+     "src": [
+      "s1:2",
+      "s1:16"
+     ]
+    },
+    {
+     "t": "The same pair of molecules also carries energy across the cell: [[the phosphocreatine shuttle|cr-shuttle]]. [[How we know|cr-ev-ck]] it matters comes from muscles missing the enzyme.",
+     "src": [
+      "s2:6"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "A muscle fibre fires. Myosin and the calcium pumps split ATP into ADP and a loose phosphate, and the ATP runs down fast.",
+     "where": "muscle fibre",
+     "src": [
+      "s2:2"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Creatine kinase takes a phosphate from phosphocreatine and hands it to ADP, making ATP again. Creatine is left over.",
+     "where": "cytosol",
+     "src": [
+      "s1:17",
+      "s2:7"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Between bursts, mitochondria make fresh ATP and the mitochondrial form of the enzyme loads that phosphate back onto creatine.",
+     "where": "mitochondrion",
+     "src": [
+      "s1:11",
+      "s2:6"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "At rest about two-thirds of the creatine is in the phosphate-loaded form and one-third is free.",
+     "where": "whole cell",
+     "src": [
+      "s1:4"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "This card follows reviews of the mechanism. How fast each step runs in a living person at different effort levels is not shown here.",
+     "src": [],
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "Exact seconds of effort that phosphocreatine covers in a human: not found by the PMC searches run for this card, so no number is given."
+   ]
+  },
+  "cr-atp": {
+   "id": "cr-atp",
+   "kind": "explain",
+   "title": "ATP, the cell's small change",
+   "body": [
+    {
+     "t": "ATP (adenosine triphosphate) is the molecule cells spend. It is described as the primary source of chemical energy, and splitting it releases a lot of energy.",
+     "src": [
+      "s2:11"
+     ]
+    },
+    {
+     "t": "Think of ATP as a spring-loaded part: it carries three phosphate groups in a row, all negatively charged, which repel each other, and that crowding is part of why splitting off the last one releases energy. That energy powers a muscle protein or a pump. What is left is ADP, with two phosphates.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "Pooling lots of ATP is a bad plan. Raising ATP stocks and then splitting it would pile up ADP and phosphate and release acid, which would slow the very motors that need it.",
+     "src": [
+      "s1:2"
+     ]
+    },
+    {
+     "t": "The same idea shows up in a pond: a dam stores a lot of water without making the river deeper everywhere. Phosphocreatine is the dam.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-ck": {
+   "id": "cr-ck",
+   "kind": "explain",
+   "title": "Creatine kinase: the enzyme that swaps the phosphate",
+   "body": [
+    {
+     "t": "A kinase is an enzyme that moves a phosphate group from one molecule to another. Creatine kinase moves it between creatine and ADP, and it works in both directions.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "Written out: phosphocreatine plus ADP gives ATP plus creatine. The system holds ATP steady, at the cost of phosphocreatine, so the ATP-to-ADP ratio stays very high.",
+     "src": [
+      "s1:3"
+     ]
+    },
+    {
+     "t": "Different forms sit in different places: muscle and brain types in the fluid of the cell, and two types in the mitochondria.",
+     "src": [
+      "s2:12"
+     ]
+    },
+    {
+     "t": "The mitochondrial form sits between the mitochondrion's two membranes, next to the channel that exports fresh ATP.",
+     "src": [
+      "s1:11"
+     ]
+    },
+    {
+     "t": "This family is old. Phosphocreatine and its kinase appeared at the dawn of eukaryotic cells, about a billion years ago. Phosphagens are stable energy stores that do not disturb ordinary metabolism.",
+     "src": [
+      "s1:0",
+      "s1:1"
+     ]
+    },
+    {
+     "t": "Why keep phosphocreatine and not just more ATP? Because phosphocreatine is chemically quiet until the kinase meets it, so it can sit at high concentration without wasting energy. A tool kept in its box is safer than one left running.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-shuttle": {
+   "id": "cr-shuttle",
+   "kind": "pathway",
+   "title": "The phosphocreatine shuttle",
+   "body": [
+    {
+     "t": "ATP is made in the mitochondria, but used far away at the muscle's motor proteins and pumps. The shuttle sends energy as phosphocreatine rather than ATP.",
+     "src": [
+      "s2:6",
+      "s2:7"
+     ]
+    },
+    {
+     "t": "Creatine and phosphocreatine are smaller and carry a small negative charge or none, compared with the adenine molecules. In one set of measurements they travelled much further. [[The measurements|cr-ev-shuttle]] and their limits are below.",
+     "src": [
+      "s2:8",
+      "s2:5"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "In a mitochondrion, ATP made by oxidative phosphorylation is passed to creatine by the mitochondrial creatine kinase, giving phosphocreatine and ADP.",
+     "where": "mitochondrion",
+     "src": [
+      "s2:6"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Phosphocreatine drifts into the cytoplasm.",
+     "where": "cytoplasm",
+     "src": [
+      "s2:7"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Creatine kinase sitting beside the ATP-using machines makes ATP from it on the spot, and creatine heads back.",
+     "where": "next to the motor proteins and pumps",
+     "src": [
+      "s2:7",
+      "s1:12"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The authors note that low ATP and ADP movement is still enough in small cells, or where mitochondria are near the ATP users.",
+     "src": [
+      "s2:9"
+     ]
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "cr-ev-ck": {
+   "id": "cr-ev-ck",
+   "kind": "evidence",
+   "title": "How we know creatine kinase matters",
+   "body": [
+    {
+     "t": "Three kinds of evidence: block the enzyme, remove its gene, and add the whole system to a cell that lacks it. When all three agree, the causal story is much stronger than any one alone. The same trio (block, delete, add) is how biologists test almost any part of a machine.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Cain and Davies, as described by Guimarães-Ferreira L",
+     "year": 1962,
+     "system": "Muscle, with the enzyme blocked (as described by a 2014 review; we did not read the 1962 paper)",
+     "did": "They inhibited creatine kinase, the enzyme that turns phosphocreatine back into creatine and ATP.",
+     "found": "ATP levels fell quickly until muscle contractions could no longer occur.",
+     "caveats": [
+      {
+       "t": "We read only the review's one-sentence account. The species, blocker and numbers are not in it, so we cannot say how strong the effect was.",
+       "src": [],
+       "ours": true
+      }
+     ],
+     "src": [
+      "s2:0"
+     ]
+    },
+    {
+     "who": "van Deursen et al. (complete loss 1993; graded loss 1994), as described by Wallimann T, Tokarska-Schlattner M, Schlattner U",
+     "year": 1993,
+     "system": "Mice engineered to lack muscle creatine kinase, or to have less of it (as described by a 2011 review)",
+     "did": "Muscle was tested for short bursts of force, in mice with no creatine kinase and in mice with a graded reduction.",
+     "found": "Mice completely missing muscle creatine kinase lacked burst activity. With graded loss, burst activity fell in step with the enzyme level.",
+     "caveats": [
+      {
+       "t": "The same review warns that engineered animals can adjust to a missing gene, which can blur what the gene does.",
+       "src": [
+        "s1:13"
+       ]
+      }
+     ],
+     "src": [
+      "s1:5",
+      "s1:6"
+     ]
+    },
+    {
+     "who": "Canonaco et al., as described by Wallimann T, Tokarska-Schlattner M, Schlattner U",
+     "year": 2002,
+     "system": "Yeast given the genes to make creatine and creatine kinase (as described by a 2011 review)",
+     "did": "Yeast cells, which do not normally have the system, were stressed with low pH and starvation.",
+     "found": "The cells with the system kept their ATP level steady through the stress.",
+     "caveats": [
+      {
+       "t": "Yeast cells are not muscle. This shows the buffering idea works in a cell that never had it, not that people are short of it.",
+       "src": [],
+       "ours": true
+      }
+     ],
+     "src": [
+      "s1:8"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-ev-shuttle": {
+   "id": "cr-ev-shuttle",
+   "kind": "evidence",
+   "title": "How we know the shuttle is needed",
+   "body": [
+    {
+     "t": "The big idea: a crowded cell is not a well-stirred bag. Molecules can be stuck, bound or slow, so cells set up local supply lines. The same principle appears in cities, where bridges and roads matter more than total goods in the country.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Gudbjarnason et al., as described by Guimarães-Ferreira L",
+     "year": 1970,
+     "system": "Skeletal muscle with its blood supply cut (ischaemia), as described by a 2014 review",
+     "did": "They watched ATP and phosphocreatine while muscle was starved of blood.",
+     "found": "Contraction stopped when phosphocreatine ran out, although ATP had dropped only by about 20%.",
+     "caveats": [
+      {
+       "t": "The authors only suggested the reason, that ATP may not spread evenly or move fast inside muscle cells.",
+       "src": [
+        "s2:4"
+       ]
+      }
+     ],
+     "src": [
+      "s2:3"
+     ]
+    },
+    {
+     "who": "Magnetic resonance diffusion measurements, as described by Guimarães-Ferreira L",
+     "system": "Muscle, measured by nuclear magnetic resonance (as described by a 2014 review)",
+     "did": "They measured how far each molecule moves on average in the cell.",
+     "found": "Phosphocreatine and creatine moved 57 and 37 micrometres, while ADP moved 1.8 and ATP 22 micrometres.",
+     "caveats": [
+      {
+       "t": "The review adds that this low ATP and ADP movement is still enough in small cells or where mitochondria are close to the ATP users.",
+       "src": [
+        "s2:9"
+       ]
+      }
+     ],
+     "src": [
+      "s2:5"
+     ]
+    },
+    {
+     "who": "Kay et al. and Saks et al., as described by Wallimann T, Tokarska-Schlattner M, Schlattner U",
+     "year": 2000,
+     "system": "Mitochondria and skinned muscle fibres, with and without creatine, including mice lacking the mitochondrial enzyme (as described by a 2011 review)",
+     "did": "They measured how much ADP the mitochondria needed to run their oxygen-using engine, with and without creatine.",
+     "found": "With creatine, only micromolar ADP was needed to fully stimulate respiration; without it, millimolar amounts were needed. The effect disappeared in the knockout mice.",
+     "caveats": [
+      {
+       "t": "Skinned fibres are cut-open muscle held in a dish; the review does not say how far this matches a muscle at work in a person.",
+       "src": [],
+       "ours": true
+      }
+     ],
+     "src": [
+      "s1:14",
+      "s1:15"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-synth": {
+   "id": "cr-synth",
+   "kind": "pathway",
+   "title": "How your body builds creatine",
+   "body": [
+    {
+     "t": "Creatine is made from arginine, glycine and methionine, with the kidney, liver and pancreas sharing the work. It happens in two steps.",
+     "src": [
+      "s3:15"
+     ]
+    },
+    {
+     "t": "Reports differ on the size of the home supply: one review gives about 1 g a day, another 1.7 g a day. The daily need is put at about 2 g, with roughly half coming from food.",
+     "src": [
+      "s7:1",
+      "s3:6",
+      "s7:0",
+      "s7:2"
+     ]
+    },
+    {
+     "t": "The first enzyme is the main control point. Dietary intake is named as a major factor in how much creatine the body makes, and in rat kidney the enzyme's activity is greatly reduced by a diet containing creatine.",
+     "src": [
+      "s3:16",
+      "s3:18",
+      "s3:17"
+     ]
+    },
+    {
+     "t": "A fault in either enzyme shows up as a [[rare inherited disorder|cr-ev-def]]; the moving of creatine into cells has its own [[doorway|cr-transporter]].",
+     "src": [
+      "s8:5"
+     ]
+    },
+    {
+     "t": "A fridge-size summary of what happens to creatine in the end: a small, steady fraction slowly turns into [[creatinine|cr-creatinine]] and leaves in urine, so the factory and the diet must keep topping up.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "The enzyme AGAT hands an amidino group from arginine to glycine, making guanidinoacetate and ornithine. The kidney is the main site.",
+     "where": "kidney",
+     "src": [
+      "s8:0",
+      "s3:3",
+      "s3:4"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "The enzyme GAMT adds a methyl group, taken from S-adenosylmethionine, to guanidinoacetate, giving creatine.",
+     "where": "liver (and pancreas)",
+     "src": [
+      "s8:1",
+      "s8:2",
+      "s3:5"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Creatine goes into the blood and is taken up by muscle and other cells through a specific transporter.",
+     "where": "blood and target cells",
+     "src": [
+      "s1:12"
+     ]
+    }
+   ],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The two reviews give different home-production figures; this card does not pick one.",
+     "src": [],
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "cr-transporter": {
+   "id": "cr-transporter",
+   "kind": "explain",
+   "title": "The creatine doorway: SLC6A8",
+   "body": [
+    {
+     "t": "Gut cells and body cells take creatine up through a transporter protein, creatine transporter 1. It is coupled to sodium and chloride ions.",
+     "src": [
+      "s3:10"
+     ]
+    },
+    {
+     "t": "Think of it as a turnstile powered by a salt gradient: sodium wants to flow in, and creatine comes along for the ride. Many nutrients get in this way, including some amino acids.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "Changes in its gene, SLC6A8, cause serious brain and muscle problems, because creatine cannot get into those cells.",
+     "src": [
+      "s3:9"
+     ]
+    },
+    {
+     "t": "Here, a door that does not work is a bigger problem than a missing key. See [[the screening study|cr-ev-def]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-creatinine": {
+   "id": "cr-creatinine",
+   "kind": "explain",
+   "title": "Creatinine: where the creatine goes",
+   "body": [
+    {
+     "t": "Creatine turns, by itself, into creatinine. A ring closes by losing one molecule of water, and the step cannot be reversed. About 1.7% of the body's creatine goes each day.",
+     "src": [
+      "s3:13",
+      "s3:11"
+     ]
+    },
+    {
+     "t": "Because most creatine sits in muscle, urine creatinine tracks muscle mass in healthy people, and it is used as a marker of kidney function.",
+     "src": [
+      "s3:12",
+      "s8:9"
+     ]
+    },
+    {
+     "t": "The same ring-closing happens in a glass of creatine in water, faster when the water is more acidic or warmer. During digestion in stomach acid, though, the review reports under 1% of creatine monohydrate closes up.",
+     "src": [
+      "s4:5",
+      "s4:9",
+      "s4:6"
+     ]
+    },
+    {
+     "t": "Generalising: a lot of biochemistry leaves a waste signature. Doctors read it because its size reflects how much of the parent molecule the body holds.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-ev-def": {
+   "id": "cr-ev-def",
+   "kind": "evidence",
+   "title": "How we know: people who cannot make or move creatine",
+   "body": [
+    {
+     "t": "Signs in the GAMT patients were intellectual disability and speech delay in all of them.",
+     "src": [
+      "s8:7"
+     ]
+    },
+    {
+     "t": "Supplementation is described as more efficient in the synthesis faults (AGAT, GAMT) than in the transporter fault, because the transporter is also needed to get creatine into brain cells.",
+     "src": [
+      "s8:10"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Cheillan D, Joncquel-Chevalier Curt M, Briand G, Salomons GS, Mention-Mulliez K, Dobbelaere D, Cuisset JM, Lion-François L, Portes VD, Chabli A, Valayannopoulos V, Benoist JF, Pinard JM, Simard G, Douay O, Deiva K, Afenjar A, Héron D, Rivier F, Chabrol B, Prieur F, Cartault F, Pitelet G, Goldenberg A, Bekri S, Gerard M, Delorme R, Tardieu M, Porchet N, Vianey-Saban C, Vamecq J",
+     "year": 2012,
+     "system": "6,353 patients in six French university hospitals, all with neurological disease of unknown cause",
+     "did": "They looked back at urine tests for guanidinoacetate and creatine, then confirmed the diagnosis with genes, enzyme activity, a brain scan and a meat-free-diet retest.",
+     "found": "16 patients had a creatine disorder: 6 with the GAMT enzyme fault and 10 with a transporter fault. Brain creatine was undetectable in every GAMT patient scanned. The estimated rate was 0.25%.",
+     "caveats": [
+      {
+       "t": "The patients were chosen because of unexplained neurological disease, so 0.25% is not a rate for the general public. The data were collected backward in time.",
+       "src": [
+        "s8:12"
+       ]
+      },
+      {
+       "t": "The study counts people with brain symptoms; it cannot tell us about anyone's muscle or about healthy people eating little creatine.",
+       "src": [],
+       "ours": true
+      }
+     ],
+     "src": [
+      "s8:5",
+      "s8:6",
+      "s8:8"
+     ]
+    },
+    {
+     "who": "Mice lacking GAMT, as described by Guimarães-Ferreira L",
+     "system": "Mice that cannot make creatine, hearts challenged by cut-off blood flow (as described by a 2014 review)",
+     "did": "The hearts' ability to raise output and recover were tested.",
+     "found": "These mice showed reduced ability to raise output and were more easily injured, with deficiency of creatine and phosphocreatine.",
+     "caveats": [
+      {
+       "t": "These are mice, and the review gives no numbers.",
+       "src": [],
+       "ours": true
+      }
+     ],
+     "src": [
+      "s2:10"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Long-term outcomes of treatment in creatine disorders: not found by the PMC searches run for this card; the paper behind the site's wording (PMID 21390529) was not found as open full text."
+   ]
+  },
+  "cr-other": {
+   "id": "cr-other",
+   "kind": "explain",
+   "title": "Beyond muscle: ear, brain and more",
+   "body": [
+    {
+     "t": "Creatine kinase is found at high levels where cells have high energy needs: muscle, kidney, brain, the retina, sperm and the hearing cells of the inner ear.",
+     "src": [
+      "s1:18"
+     ]
+    },
+    {
+     "t": "Ear hair cells cannot rely on ATP drifting through. The review says the shuttle is essential for sensitive hearing and balance. Mice missing the kinase had hearing loss and a strong balance problem.",
+     "src": [
+      "s1:10",
+      "s1:9"
+     ]
+    },
+    {
+     "t": "The brain's own energy demand is high, and [[the brain|cr-brain]] has an odd supply situation. See [[how we know the enzyme matters|cr-ev-ck]].",
+     "src": [
+      "s5:9"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Hearing effects of creatine in people: not found by the PMC searches run for this card; the ear findings above are from mice."
+   ]
+  },
+  "cr-brain": {
+   "id": "cr-brain",
+   "kind": "explain",
+   "title": "The brain's own creatine",
+   "body": [
+    {
+     "t": "The brain also carries creatine kinase, and extra creatine intake raises its phosphocreatine-to-ATP ratio, so the same energy exchange is at work there as in muscle.",
+     "src": [
+      "s1:18",
+      "s5:6"
+     ]
+    },
+    {
+     "t": "The blood-brain barrier is practically impermeable to creatine. The brain must make most of its own.",
+     "src": [
+      "s8:3",
+      "s8:4"
+     ]
+    },
+    {
+     "t": "In the immature brain, supply from the blood is favoured over the brain's own synthesis.",
+     "src": [
+      "s8:15"
+     ]
+    },
+    {
+     "t": "That leaves an odd gap. See [[the puzzle|cr-puzzle-brain]], and the [[memory trials|cr-ev-memory]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-puzzle-brain": {
+   "id": "cr-puzzle-brain",
+   "kind": "puzzle",
+   "title": "Puzzle: a barrier, yet brain creatine rises",
+   "body": [
+    {
+     "t": "One paper says the blood-brain barrier is practically impermeable to creatine, so the brain makes most of its own.",
+     "src": [
+      "s8:3",
+      "s8:4"
+     ]
+    },
+    {
+     "t": "A critical review says a steady intake raises brain creatine content, by 5 to 15% in the studies it counts.",
+     "src": [
+      "s4:10"
+     ]
+    },
+    {
+     "t": "Why would something that barely crosses the barrier raise brain levels? Our reading is a guess: a small trickle can add up over days, and brain cells might make less of their own when more arrives.",
+     "src": [],
+     "ours": true
+    },
+    {
+     "t": "What would settle it: measure brain creatine by scan over weeks in the same people, with and without extra intake, and check whether the brain's own synthesis falls.",
+     "src": [],
+     "ours": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "How blood creatine enters the adult brain: not found by the PMC searches run for this card; no brain-uptake paper was read in full. The 5 to 15% figure is cited in a review, not read from the primary trials."
+   ]
+  },
+  "cr-hype": {
+   "id": "cr-hype",
+   "kind": "explain",
+   "title": "Creatine in the news: strength and memory",
+   "body": [
+    {
+     "t": "Studies in older adults have mostly paired creatine with resistance training: exercise against weights or bands. More than 600 older adults in the studies showed divergent results.",
+     "src": [
+      "s6:0",
+      "s6:8"
+     ]
+    },
+    {
+     "t": "Creatine on its own, without training, was mixed: 5 studies found a benefit and 5 found none.",
+     "src": [
+      "s6:1"
+     ]
+    },
+    {
+     "t": "For memory in healthy people, one pooled analysis found a small gain. The result leans on older adults. See [[the memory analysis|cr-ev-memory]] and [[the older-adult trials|cr-ev-older]].",
+     "src": [
+      "s5:0",
+      "s5:1"
+     ]
+    },
+    {
+     "t": "The honest summary is: promising in some groups, uneven in others, and nothing here says anyone should take it.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-ev-memory": {
+   "id": "cr-ev-memory",
+   "kind": "evidence",
+   "title": "How we know: the memory trials",
+   "body": [
+    {
+     "t": "A meta-analysis is a study of studies: it pools results to see the overall pattern. Its weakness is that it can only be as clean as the studies in it.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Prokopidis K, Giannos P, Triantafyllidis KK, Kechagias KS, Forbes SC, Candow DG",
+     "year": 2023,
+     "system": "Eight randomised trials, 225 healthy people in total, combined in a meta-analysis (pooled analysis)",
+     "did": "They compared memory scores in people given creatine against those given a placebo, then split results by age.",
+     "found": "Overall memory was better with creatine (standardised difference 0.29, with a 95% confidence range of 0.04 to 0.53). In older adults of 66 to 76 years the difference was 0.88; in 11 to 31-year-olds, 0.03.",
+     "caveats": [
+      {
+       "t": "The result varied a lot between studies: the heterogeneity measure I2 was 66% overall and 83% in older adults.",
+       "src": [
+        "s5:0",
+        "s5:1"
+       ]
+      },
+      {
+       "t": "Of the ten studies in the systematic review, eight were in young adults and two in older adults, so the big older-adult effect rests on very few trials.",
+       "src": [
+        "s5:11",
+        "s5:12"
+       ]
+      },
+      {
+       "t": "The review excluded people with special diets such as vegetarians, so it says nothing on them.",
+       "src": [
+        "s5:10"
+       ]
+      }
+     ],
+     "src": [
+      "s5:0",
+      "s5:1",
+      "s5:2"
+     ]
+    },
+    {
+     "who": "Rat experiment, as described by Prokopidis K et al.",
+     "system": "Rats given creatine injections into a memory region (as described by the 2023 analysis)",
+     "did": "Creatine was injected into the hippocampus, the memory region.",
+     "found": "Spatial memory formation improved.",
+     "caveats": [
+      {
+       "t": "An injection into the brain bypasses the blood-brain barrier, so it cannot tell us what eating or swallowing creatine does.",
+       "src": [],
+       "ours": true
+      }
+     ],
+     "src": [
+      "s5:8"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "A published letter that questioned double-counting in this analysis: not found by the PMC searches run for this card; not read."
+   ]
+  },
+  "cr-ev-older": {
+   "id": "cr-ev-older",
+   "kind": "evidence",
+   "title": "How we know: older adults and muscle",
+   "body": [
+    {
+     "t": "Sarcopenia means age-related loss of muscle strength, mass, quality and function.",
+     "src": [
+      "s6:6"
+     ]
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "A two-year trial in postmenopausal women with osteopenia, as described by Candow DG, Forbes SC, Kirk B, Duque G",
+     "year": 2021,
+     "system": "Postmenopausal women with low bone density (as described by a 2021 review)",
+     "did": "Creatine for two years without resistance training, then bone, muscle and falls were measured.",
+     "found": "It did not change bone density, lean mass, strength, falls or fractures.",
+     "caveats": [
+      {
+       "t": "The women were not sarcopenic, and the trial was not large enough to see effects on falls or fractures.",
+       "src": [
+        "s6:3"
+       ]
+      }
+     ],
+     "src": [
+      "s6:2"
+     ]
+    },
+    {
+     "who": "Two meta-analyses, as described by Candow DG, Forbes SC, Kirk B, Duque G",
+     "year": 2021,
+     "system": "Older adults doing resistance training, with creatine or placebo (as described by a 2021 review)",
+     "did": "Sit-to-stand performance was compared between creatine plus training and training alone.",
+     "found": "Creatine plus training gave greater improvement in sit-to-stand performance.",
+     "caveats": [
+      {
+       "t": "The authors say it is unknown whether creatine plus training does better than creatine alone, and research in sarcopenia is very limited.",
+       "src": [
+        "s6:7",
+        "s6:5"
+       ]
+      }
+     ],
+     "src": [
+      "s6:4"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "The 2021 meta-analysis cited on the Relish nutrient page (PMID 34199420): not read in full; this card uses a narrative review instead."
+   ]
+  },
+  "cr-short": {
+   "id": "cr-short",
+   "kind": "short",
+   "title": "Who gets less creatine, and why",
+   "body": [
+    {
+     "t": "The body turns over roughly 2 g of creatine a day. About half comes from food, and food creatine comes from animal foods only. The rest is made at home by [[the two-step factory|cr-synth]].",
+     "src": [
+      "s7:0",
+      "s7:2"
+     ]
+    },
+    {
+     "t": "So 'short' can mean three different things: not eating it, not making it, or not being able to move it into cells. They need different explanations.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [
+    {
+     "who": "People who eat few or no animal foods",
+     "why": "Dietary creatine is found only in animal foods, so none arrives from plates, and the home factory has to cover all of it.",
+     "what": "In a US survey of 8,407 people on special diets, average intake was 0.82 g a day and 69.5% fell under the author's 1 g line. The survey measured intake, not muscle or blood levels. [[Details and doubts|cr-ev-diet]].",
+     "src": [
+      "s7:2",
+      "s7:3",
+      "s7:6"
+     ]
+    },
+    {
+     "who": "Babies fed soy-based formula",
+     "why": "Soy-based baby milk is devoid of creatine, where human milk and most other formulas contain some.",
+     "what": "They get no creatine from the milk and rely on their own synthesis. The review says this deserves more study; it does not report an outcome.",
+     "src": [
+      "s1:7"
+     ]
+    },
+    {
+     "who": "People born with a faulty creatine enzyme or doorway",
+     "why": "A change in the GAMT enzyme or the SLC6A8 transporter means creatine cannot be made or cannot get into cells.",
+     "what": "In a French hospital screen, brain creatine was undetectable in the GAMT patients scanned, and all had intellectual disability and speech delay. [[The study|cr-ev-def]].",
+     "src": [
+      "s8:5",
+      "s8:7",
+      "s8:8"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "This layer describes who runs low on intake, not who needs more. It gives no advice, and none of the sources read here show what a healthy person eating little creatine should do.",
+     "src": [],
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": []
+  },
+  "cr-ev-diet": {
+   "id": "cr-ev-diet",
+   "kind": "evidence",
+   "title": "How we know: what people eat",
+   "body": [
+    {
+     "t": "Treat this as a map of intake, not of health: it shows what people ate, and the paper itself says it cannot show cause.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Ostojic SM",
+     "year": 2026,
+     "system": "8,407 US participants (57.8% female, average age 45) who reported following one special diet, from survey data covering 2003 to 2023",
+     "did": "Creatine intake was estimated from one day's recall of food, without supplements, and counted as inadequate when under 1 g a day.",
+     "found": "Mean intake was 0.82 g a day and 69.5% were classed as inadequate; the rate was higher than the 65.2% for people on no special diet, quoted from another study.",
+     "caveats": [
+      {
+       "t": "The author lists limits: one day's recall may not show habits, the diets were self-reported, and the 1 g line is somewhat arbitrary.",
+       "src": [
+        "s7:4",
+        "s7:5"
+       ]
+      },
+      {
+       "t": "No biochemical markers were assessed, so nobody's blood or muscle creatine was measured.",
+       "src": [
+        "s7:6"
+       ]
+      },
+      {
+       "t": "The author declares he co-founded a company that makes creatine-enriched foods.",
+       "src": [
+        "s7:7"
+       ]
+      }
+     ],
+     "src": [
+      "s7:3",
+      "s7:8"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Whether lower dietary intake lowers muscle or brain creatine in people: not found by the PMC searches run for this card; no study measuring tissue levels was read in full."
+   ]
+  },
+  "cr-kitchen": {
+   "id": "cr-kitchen",
+   "kind": "kitchen",
+   "title": "Steak versus pure creatine in water",
+   "body": [
+    {
+     "t": "In one experiment summarised by a review, creatine dissolved in water raised blood creatine sooner and higher than a lightly cooked steak. The steak gave a longer, steadier rise, and the totals over time were alike. [[See the experiment|cr-ev-bio]].",
+     "src": [
+      "s4:4",
+      "s4:2",
+      "s4:3"
+     ]
+    },
+    {
+     "t": "Creatine is not stable for long in water, because it slowly closes into [[creatinine|cr-creatinine]]. During digestion in stomach acid, the review reports under 1% of creatine monohydrate closes up this way.",
+     "src": [
+      "s4:5",
+      "s4:6"
+     ]
+    },
+    {
+     "t": "What the kitchen lesson is: the form that reaches the blood fast is not always the one that raises the total. Both arrive as the same molecule.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [
+    {
+     "t": "The review does not say how the steak was cooked beyond 'lightly cooked', and we found no experiment on how roasting, frying or boiling changes the creatine in meat.",
+     "src": [],
+     "ours": true
+    }
+   ],
+   "media": null,
+   "gaps": [
+    "How cooking changes the creatine content of meat or fish: not found by the PMC searches run for this card; no cooking-loss paper was read in full."
+   ]
+  },
+  "cr-ev-bio": {
+   "id": "cr-ev-bio",
+   "kind": "evidence",
+   "title": "How we know: steak against solution",
+   "body": [
+    {
+     "t": "The 'area under the curve' is how much creatine was in the blood, added up over time. It is a fairer comparison than the peak when one source is quick and the other slow.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [
+    {
+     "who": "Harris et al., as described by Kreider RB, Jäger R, Purpura M",
+     "system": "Volunteers given creatine as a drink or as lightly cooked steak; blood creatine measured over time (as described by a 2022 review; we did not read the original)",
+     "did": "One group drank creatine monohydrate in water (2.5 g, about 2.2 g of creatine); another ate about 408 g of lightly cooked steak that held 5.4 g of creatine.",
+     "found": "The drink gave a faster, higher peak (287 against 182 micromoles per litre) while the steak gave a more sustained rise. The area under the curve was similar: 507 against 518 micromole-hours per litre.",
+     "caveats": [
+      {
+       "t": "Blood levels are a stand-in. The review gives no group size here, and the experiment does not show how much reached the muscle.",
+       "src": [],
+       "ours": true
+      },
+      {
+       "t": "A 408 g steak is a very large meal; the point is the comparison, not a normal portion.",
+       "src": [],
+       "ours": true
+      },
+      {
+       "t": "The two doses were not equal: about 2.2 g of creatine in the drink and 5.4 g in the steak, so the comparison is of shape over time, not of the same amount. The review does not say who the volunteers were. (ours)",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s4:2",
+      "s4:3",
+      "s4:4",
+      "s4:11"
+     ]
+    }
+   ],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  },
+  "cr-foods": {
+   "id": "cr-foods",
+   "kind": "foods",
+   "title": "What carries it",
+   "body": [
+    {
+     "t": "Creatine reaches us from meat and fish. Plants such as corn, potatoes, soybeans, wheat flour and white rice had none in the analysis a review reports.",
+     "src": [
+      "s1:12",
+      "s3:7"
+     ]
+    },
+    {
+     "t": "Published numbers for the same food can differ ten- to fifty-fold between papers, so this card shows no bars. [[Why numbers drift|cr-puzzle-values]].",
+     "src": [
+      "s3:8"
+     ]
+    },
+    {
+     "t": "The creatine in meat is simply that animal's own muscle store, which is why it is found there. For what happens at the table, see [[the kitchen angle|cr-kitchen]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Creatine per serving of named foods from a primary food-composition table: not found by the PMC searches run for this card; the table in the review is not in the saved text."
+   ]
+  },
+  "cr-puzzle-values": {
+   "id": "cr-puzzle-values",
+   "kind": "puzzle",
+   "title": "Puzzle: why food numbers disagree",
+   "body": [
+    {
+     "t": "A review notes that reported values for creatine and its cousins in animal foods can differ by 10 to 50 fold across the literature.",
+     "src": [
+      "s3:8"
+     ]
+    },
+    {
+     "t": "What is known: the value depends on what you measure (raw or cooked, which cut, how much water), the animal and the method. Nothing in the saved text says which of these explains most of the spread.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "What would settle it: measure creatine in the same cuts, raw and cooked, with two or more methods in the same lab, and see which factor moves the number most.",
+     "src": [],
+     "ours": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": [
+    "Which factor explains the spread in food creatine values: not found by the PMC searches run for this card."
+   ]
+  },
+  "cr-word": {
+   "id": "cr-word",
+   "kind": "word",
+   "title": "Where the word comes from",
+   "body": [
+    {
+     "t": "It comes from Greek kreas, meaning meat, because the French chemist Michel Eugène Chevreul found it in cattle muscle in 1832.",
+     "src": [
+      "s3:0",
+      "s8:14",
+      "s8:13"
+     ]
+    },
+    {
+     "t": "Many molecules are named for the first place we found them, not for their main job. Here the main job is energy storage, but the name points to the butcher's shop.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "steps": [],
+   "experiments": [],
+   "examples": [],
+   "caveats": [],
+   "media": null,
+   "gaps": []
+  }
+ },
+ "sources": {
+  "s1": {
+   "title": "The creatine kinase system and pleiotropic effects of creatine",
+   "authors": "Wallimann T, Tokarska-Schlattner M, Schlattner U",
+   "year": 2011,
+   "venue": "Amino Acids",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3080659/",
+   "licence": "CC BY-NC 4.0",
+   "read": "FULL",
+   "file": "PMC3080659",
+   "quotes": [
+    "The so-called phosphagens evolved as high-energy compounds that are “metabolically inert” and as such do not interfere with primary metabolism.",
+    "One of them, PCr, together with its corresponding kinase, CK, first appeared at the dawn of eukaryotic evolution some one billion years ago",
+    "Elevation of the intracellular ATP concentration [ATP], as an immediate energy reserve, followed by its hydrolysis, would lead to a massive accumulation of ADP plus Pi and also liberate H+, acidifying the cytosol.",
+    "The CK system stabilizes cellular [ATP] at approximately 3–6 mM, depending on the cell type, at the expense of [PCr], and thus maintains the intracellular ATP/ADP ratio at a very high level",
+    "In a resting cell, this results, at equilibrium, in a distribution of the total Cr pool into approximately two-thirds [PCr] and one-third [Cr] and in a very high ATP/ADP ratio (≥100:1).",
+    "transgenic mice that are completely deficient in muscle CK lack burst activity",
+    "In transgenic mice with graded reduction of CK, muscle burst activity is reduced proportionally to the lowered levels of CK expression",
+    "Except for soy-based baby milk, which is devoid of Cr, most of the baby formulas and follow-up baby nutrition preparations were found to contain Cr and Crn in a similar concentration range",
+    "yeast cells into which the genes for the enzymes for Cr biosynthesis (AGAT and GAMT) plus CK were introduced, proved to be resistant to metabolic stressors, such as low pH and starvation, by stabilizing the ATP levels during the transient stress period to pre-stress levels",
+    "CK knockout mice presented with hearing loss and a strong vestibular phenotype",
+    "The polarized hair bundle cells cannot rely on ATP diffusion and it was shown that the CK/PCr shuttle is essential for high-sensitivity hearing and vestibular function",
+    "MtCK is specifically located in the intermembrane space of mitochondria with preferential access to ATP generated by OP via adenine nucleotide translocator (ANT) of the mitochondrial inner membrane.",
+    "Cr derived either from endogenous synthesis in the body or taken up from alimentary sources, e.g. meat and fish, is transported into muscle and other target cells with high and fluctuating energy requirements by a specific creatine transporter (CRT)",
+    "Gene ablation may lead to complex adaptations in the organism to compensate for the loss of function related to the knocked out gene.",
+    "mitochondrial respiration in the presence of Cr needs only micromolar concentrations of ADP to be fully stimulated, whereas in the absence of Cr comparably high concentration of ADP in the millimolar range are needed for a similar respiratory rate",
+    "This important phenomenon, termed “creatine-stimulated respiration” is entirely dependent on the presence of mtCK, for mitochondrial respiration can no longer be stimulated by Cr in intact chemically skinned muscle fibres or mitochondria isolated from cardiac or skeletal muscle of smtCK knockout mice",
+    "alternatively capture immediately available cellular energy, storing up to 10 times the amount in the ATP pool",
+    "Resynthesis of ATP by the CK reaction, for example upon activation of muscle contraction, also removes ADP and H+ as products of ATP hydrolysis",
+    "is particularly important and is expressed at high levels in cells with high energy requirements such as skeletal, cardiac and smooth muscle, kidney, brain and neuronal cells, retina photoreceptor cells, spermatozoa and sensory hair cells of the inner ear"
+   ],
+   "doi": "10.1007/s00726-011-0877-3",
+   "pmid": "21448658",
+   "pmcid": "PMC3080659"
+  },
+  "s2": {
+   "title": "Role of the phosphocreatine system on energetic homeostasis in skeletal and cardiac muscles",
+   "authors": "Guimarães-Ferreira L",
+   "year": 2014,
+   "venue": "Einstein (Sao Paulo)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4898252/",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC4898252",
+   "quotes": [
+    "In 1962, Cain and Davies inhibited the enzyme responsible for transforming PCr into Cr - creatine kinase (CK), and noted that the levels of ATP were rapidly reduced to the point that muscle contractions could no longer occur.",
+    "Phosphocreatine (PCr) was discovered in 1927 in muscle tissue.",
+    "Since the PCr/CK system has a high level of ATP generation, it is particularly important in situations of high metabolic demand, such as high-intensity physical exercise, when the rate of ATP use exceeds its capacity for generation by other metabolic pathways.",
+    "In 1970, Gudbjarnason et al. noted that in skeletal muscle submitted to ischemia, contractile activity was interrupted when PCr was depleted, despite the levels of ATP being reduced by only about 20%.",
+    "The authors suggested that intracellular ATP may not be homogeneously distributed in muscle cells or be capable of rapid and efficient diffusion.",
+    "Experiments with magnetic nuclear resonance demonstrated that the mean distance of diffusion (indicator of the capacity of molecule diffusion) of PCr and Cr (57 and 37μm) is much higher than that of ADP and ATP (1.8 and 22μm, respectively).",
+    "high-energy phosphate is transferred from the ATP formed by means of oxidative phosphorylation in the mitochondria (production site) to Cr, via action of the CKmit, thus generating PCr and ADP.",
+    "PCr diffuses into the cytoplasm, where under the action of cytosolic isoforms of CK, it generates ATP and Cr.",
+    "Cr and PCr are smaller molecules, with a small negative charge or none at all when compared to adenine nucleotides.",
+    "Wallimann et al. reported that this potential, despite being low, is still sufficient to maintain the metabolic capacity in small cells or when the distance between the mitochondria and the cytosolic ATPases is not high",
+    "transgenic mice that do not express guanidinoacetate-N-methyltransferase (GAMT), an enzyme necessary for synthesis of Cr, showed a reduced inotropic reserve and increased susceptibility of lesion by ischemia/reperfusion due to deficiency of Cr and PCr.",
+    "Adenosine triphosphate (ATP) is the primary source of chemical energy, and its hydrolysis is highly exergonic.",
+    "Four different isoforms of CK were located with distinct subcellular locations: cytosolic isoforms CK-M and CK-B (from muscle and brain, due to the tissue in which they were first identified) and two mitochondrial isoforms"
+   ],
+   "doi": "10.1590/S1679-45082014RB2741",
+   "pmid": "24728259",
+   "pmcid": "PMC4898252"
+  },
+  "s3": {
+   "title": "Important roles of dietary taurine, creatine, carnosine, anserine and 4-hydroxyproline in human nutrition and health",
+   "authors": "Wu G",
+   "year": 2020,
+   "venue": "Amino Acids",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7088015/",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC7088015",
+   "quotes": [
+    "was discovered by the French chemist Michel E. Chevreul in 1832 as a component of skeletal muscle in cattle.",
+    "A 70-kg adult has about 120 g of total creatine (creatine phosphate plus free creatine), with about 95% of it being in skeletal muscle",
+    "In human skeletal muscle, the concentration of creatine phosphate is about three to four times that of ATP",
+    "The pathway of creatine synthesis is initiated by arginine:glycine amidinotransferase, which transfers the guanidino group from arginine to glycine to form guanidinoacetate and ornithine.",
+    "Thus, the kidneys are the major site of guanidinoacetate formation in the body.",
+    "The guanidinoacetate released by the kidneys is methylated by guanidinoacetate N-methyltransferase, which is located predominantly in the liver, pancreas, and, to a much lesser extent, in the kidneys to produce creatine",
+    "A 70-kg healthy adult synthesizes 1.7 g creatine per day from 2.3 g arginine, 1.0 g glycine, and 2.0 g methionine",
+    "taurine, carnosine, anserine, and creatine are absent from all plants",
+    "However, their reported values are highly inconsistent in the literature and may differ by 10–50 fold",
+    "CreaT1 is essential for normal brain and muscular function as mutations in the gene (SLC6A8) result in X-linked mental retardation, severe speech and language delay, epilepsy, autistic behavior, and muscular abnormalities (e.g., hypotonia)",
+    "In the small intestine of mammals including humans, the apical membrane of its enterocytes absorb dietary (luminal) creatine via Na+/Cl−-coupled (i.e., sodium- and chloride-dependent) creatine transporter-1 (CreaT1)",
+    "The irreversible loss of creatine as creatinine is 1.7% of the whole-body creatine",
+    "The amount of urinary creatinine is proportional to (and, therefore, an indicator of) skeletal muscle mass in healthy subjects.",
+    "creatine is reversibly converted by creatine kinase into creatine phosphate and is irreversibly cyclized into creatinine through spontaneous loss of one molecule of water",
+    "Total creatine is about 45% more abundant in white (fast-twitch fibers, type II) muscle than in red (slow-twitch fibers, type I) muscle",
+    "Creatine is a metabolite of three amino acids (arginine, glycine and methionine) via the cooperation of multiple organs, primarily including the liver, pancreas and kidneys",
+    "Creatine synthesis is regulated primarily through: (1) changes in expression of renal arginine: glycine amidinotransferase in both rats and humans; and (2) the availability of substrates.",
+    "feeding a diet containing creatine",
+    "Dietary intake of creatine and circulating levels of growth hormone are major factors affecting de novo synthesis of creatine"
+   ],
+   "doi": "10.1007/s00726-020-02823-6",
+   "pmid": "32072297",
+   "pmcid": "PMC7088015"
+  },
+  "s4": {
+   "title": "Bioavailability, Efficacy, Safety, and Regulatory Status of Creatine and Related Compounds: A Critical Review",
+   "authors": "Kreider RB, Jäger R, Purpura M",
+   "year": 2022,
+   "venue": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8912867/",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC8912867",
+   "quotes": [
+    "About 95% of creatine is stored in the muscle, with the remaining amount found in other tissues like the heart, brain, and testes",
+    "Creatine synthesis provides about half of the daily need for creatine",
+    "However, ingesting 5.4 g of creatine in lightly cooked meat promoted a more sustained increase in plasma creatine.",
+    "Nevertheless, both strategies resulted in similar increases in area under the curve (AUC) values",
+    "promoted a more rapid and greater increase in peak plasma creatine (287 ± 115 µmol/L or 42 µg/mL) than ingesting 408 g of lightly cooked steak containing 5.4 g (182 ± 52 µmol/L or 27 µg/mL).",
+    "However, creatine is not as stable in solution due to intramolecular cyclization that converts creatine to creatinine",
+    "Since stomach acid is generally less than 2.5, less than 1% of CrM is degraded to creatinine during digestion and 99% of creatine is taken up by tissue or excreted in urine after ingestion",
+    "About two-thirds of creatine is bound with Pi and stored as PCr with the remaining one-third stored as free creatine (Cr).",
+    "increases muscle creatine retention typically by 20–40% depending on initial creatine content in the muscle",
+    "Generally, creatine degrades to creatinine in solution at a faster rate as pH decreases and temperature increases",
+    "and brain creatine content by 5–15%",
+    "507 ± 205 and 518 ± 153"
+   ],
+   "doi": "10.3390/nu14051035",
+   "pmid": "35268011",
+   "pmcid": "PMC8912867"
+  },
+  "s5": {
+   "title": "Effects of creatine supplementation on memory in healthy individuals: a systematic review and meta-analysis of randomized controlled trials",
+   "authors": "Prokopidis K, Giannos P, Triantafyllidis KK, Kechagias KS, Forbes SC, Candow DG",
+   "year": 2023,
+   "venue": "Nutr Rev",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9999677/",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC9999677",
+   "quotes": [
+    "Overall, creatine supplementation improved measures of memory compared with placebo (standard mean difference [SMD] = 0.29, 95%CI, 0.04–0.53; I2 = 66%; P = 0.02).",
+    "Subgroup analyses revealed a significant improvement in memory in older adults (66–76 years) (SMD = 0.88; 95%CI, 0.22–1.55; I2 = 83%; P = 0.009) compared with their younger counterparts (11–31 years) (SMD = 0.03; 95%CI, −0.14 to 0.20; I2 = 0%; P = 0.72).",
+    "Overall, 8 studies with a total of 225 participants (74 males and 151 females; 122 in creatine group, 118 in placebo group) were included in the meta-analysis",
+    "Eight were conducted in young adults",
+    "In healthy humans, there are mixed results",
+    "creatine-deficient syndromes that deplete brain creatine stores are characterized by mental and developmental disorders such as learning delays and seizures",
+    "Creatine supplementation increases brain creatine content and the ratio of phosphocreatine to ATP.",
+    "In hippocampal neuron cultures, creatine stimulates mitochondrial activity",
+    "In rats, intrahippocampal injections of creatine in the CA1 subfield enhances spatial memory formation.",
+    "The brain requires a high amount of energy for cellular processes, such as neurotransmitter exocytosis and synaptic functioning.",
+    "Studies were excluded if they were not RCTs; if a full text was not available; if participants with self-reported comorbidities were included; or if participants with any specific dietary restrictions (eg, vegetarians) were included.",
+    "Eight were conducted in young adults",
+    "2 in older adults"
+   ],
+   "doi": "10.1093/nutrit/nuac064",
+   "pmid": "35984306",
+   "pmcid": "PMC9999677"
+  },
+  "s6": {
+   "title": "Current Evidence and Possible Future Applications of Creatine Supplementation for Older Adults",
+   "authors": "Candow DG, Forbes SC, Kirk B, Duque G",
+   "year": 2021,
+   "venue": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7996960/",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC7996960",
+   "quotes": [
+    "Studies published to date involving >600 older adults (>48 years of age) show divergent results, possibly because of methodological differences across studies",
+    "Independent of RT, research is mixed regarding the effectiveness of CR on aging muscle, with 5 studies showing greater effects from CR vs. PLA and 5 studies showing similar effects between the two interventions",
+    "Of note, 2 years of CR (3 g/day) without RT did not influence bone density/micro architecture, bone turnover markers, lean mass and muscle strength/function, or falls and fractures in postmenopausal women with osteopenia",
+    "However, these participants were not sarcopenic or osteosarcopenic and the RCT was not powered to detect the effects of creatine on falls and fractures",
+    "two meta-analyses of older adults demonstrated that CR in conjunction with RT resulted in greater improvements in sit-to-stand performance when compared to RT (plus PLA) alone",
+    "However, research is very limited regarding the efficacy of CR in older adults with sarcopenia or osteoporosis",
+    "Sarcopenia refers to age-related reductions in muscle strength (dynapenia), muscle mass (quantity), relative strength (strength per unit of muscle mass), muscle quality (architecture and composition), and/or physical performance",
+    "It is unknown whether the combination of CR and RT provides greater fitness benefits compared to CR alone.",
+    "primarily when combined with resistance training (RT)"
+   ],
+   "doi": "10.3390/nu13030745",
+   "pmid": "33652673",
+   "pmcid": "PMC7996960"
+  },
+  "s7": {
+   "title": "High Prevalence of Low Creatine Intake among Individuals Following Common Special Diets",
+   "authors": "Ostojic SM",
+   "year": 2026,
+   "venue": "Ann Nutr Metab",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12707910/",
+   "licence": "CC BY-NC 4.0",
+   "read": "FULL",
+   "file": "PMC12707910",
+   "quotes": [
+    "The daily creatine requirement is approximately 2 g, obtained from both dietary intake and endogenous synthesis.",
+    "The body synthesizes about 1 g/day through enzymatic reactions in the kidney and liver",
+    "Approximately half of the daily creatine requirement is met through exogenous intake, with dietary creatine derived exclusively from animal-based foods",
+    "Among 8,407 participants (57.8% female; mean age = 45.0 ± 21.5 years) reporting adherence to a single special diet, mean creatine intake was 0.82 ± 0.82 g/day, with 69.5% classified as having inadequate intake.",
+    "Its cross-sectional design prevents causal inference, and creatine intake was based on a single 24-h recall, which may not reflect habitual intake.",
+    "While we adopted a threshold of <1 g/day to define low creatine intake based on previous literature, this cutoff remains somewhat arbitrary",
+    "Additionally, no biochemical markers were assessed.",
+    "S.M.O. is the co-founder of KRE-ALL, a company that develops food products enriched with creatine.",
+    "the prevalence of creatine inadequacy among individuals adhering to various types of special diets was higher than among those not following any special diet (65.2%)"
+   ],
+   "doi": "10.1159/000549528",
+   "pmid": "41248084",
+   "pmcid": "PMC12707910"
+  },
+  "s8": {
+   "title": "Screening for primary creatine deficiencies in French patients with unexplained neurological symptoms",
+   "authors": "Cheillan D, Joncquel-Chevalier Curt M, Briand G, Salomons GS, Mention-Mulliez K, Dobbelaere D, Cuisset JM, Lion-François L, Portes VD, Chabli A, Valayannopoulos V, Benoist JF, Pinard JM, Simard G, Douay O, Deiva K, Afenjar A, Héron D, Rivier F, Chabrol B, Prieur F, Cartault F, Pitelet G, Goldenberg A, Bekri S, Gerard M, Delorme R, Tardieu M, Porchet N, Vianey-Saban C, Vamecq J",
+   "year": 2012,
+   "venue": "Orphanet J Rare Dis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3552865/",
+   "licence": "CC BY 2.0",
+   "read": "FULL",
+   "file": "PMC3552865",
+   "quotes": [
+    "The first step of creatine biosynthesis occurs essentially but not exclusively in the kidney and involves the transfer of an amidino group from arginine to glycine by the enzyme L-arginine/glycine amidinotransferase (AGAT) (EC 2.1.4.1) to form GAA and L-ornithine.",
+    "Subsequently, N-guanidinoacetatemethyltransferase (GAMT) (EC 2.1.1.2) catalyzes the transfer of a methyl group from S-adenosyl methionine (SAM) on GAA.",
+    "This second step occurs notably in the liver and leads to the formation of creatine and S-adenosylhomocysteine (SAH)",
+    "Little or no creatine is taken up by the brain from the systemic bloodstream because the blood brain barrier is practically impermeable to creatine.",
+    "The brain must therefore secure most of its requirements in creatine by endogenous synthesis",
+    "Among the 6,353 patients screened, 16 patients were diagnosed to have PCD: 6 with GAMT deficiency (4 male and 2 female patients) and 10 with SLC6A8 deficiency (9 male and 1 female patients).",
+    "The global prevalence of PCD in the screened population was 0.25%",
+    "The predominant clinical signs at diagnosis were intellectual disability (100%) and speech delay (100%)",
+    "Cerebral 1H-MRS was performed in 5 patients and showed that creatine was undetectable in the brain in all the cases.",
+    "Urinary excretion of creatinine is a function of body muscle mass and in practice is a useful marker of kidney function.",
+    "explain why creatine supplementation is more efficient in two other creatine disorders, AGAT and GAMT deficiencies",
+    "For all patients with an abnormal result, a second sample was analyzed after a 24-hour diet devoid of meat and fish",
+    "We retrospectively collected the metabolic results of urinary screening for PCD (GAA and creatine:creatinine ratios) from 6,353 patients with neurological disease of unknown origin",
+    "Creatine is a physiological compound that was first isolated by the French chemist Eugène Chevreul in the 1830s",
+    "Its name (the Greek ‘kreas’ means meat) originates from its abundance in muscle in which its energetic role has previously been documented",
+    "In the immature brain, the extracerebral supply is favored"
+   ],
+   "doi": "10.1186/1750-1172-7-96",
+   "pmid": "23234264",
+   "pmcid": "PMC3552865"
+  },
+  "s9": {
+   "title": "RCSB PDB chemical component record CRN (creatine)",
+   "authors": "wwPDB Chemical Component Dictionary",
+   "year": 2026,
+   "venue": "RCSB Protein Data Bank",
+   "url": "https://www.rcsb.org/ligand/CRN",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "rcsb-ccd-CRN",
+   "quotes": [
+    "Name: N-[(E)-AMINO(IMINO)METHYL]-N-METHYLGLYCINE. Formula: C4 H9 N3 O2. Formula weight: 131.133."
+   ]
+  }
+ },
+ "check": {
+  "by": "independent checker agent (relish-cardwave)",
+  "date": "2026-12-19",
+  "found": 11,
+  "fixed": 11
+ },
+ "entry": [
+  "cr-buffer",
+  "cr-synth"
+ ],
+ "leftOut": [
+  {
+   "claim": "Creatine has no US Dietary Reference Intake (site wording: 'No DRI')",
+   "why": "not found by the PMC reads run for this card; none of the sources states DRI status"
+  },
+  {
+   "claim": "Human intake was probably much higher in the Paleolithic; Inuit diets deliver more (site's evolution note, ref PMID 26874700)",
+   "why": "that Amino Acids 2016 review was not found as open full text by the PMC search 'The role of dietary creatine'; not read"
+  },
+  {
+   "claim": "Oral creatine improves neurological status in AGAT or GAMT deficiency; SLC6A8 defects do not respond (site's wording, ref PMID 21390529)",
+   "why": "that paper was not found by the PMC search; only partly supported by s8's statement that supplementation is more efficient in AGAT and GAMT deficiencies"
+  },
+  {
+   "claim": "Vegans and vegetarians have somewhat lower plasma and muscle creatine (site's wording)",
+   "why": "tissue-level data not found in the full texts read; the NHANES paper measured intake only"
+  },
+  {
+   "claim": "Older adults on resistance training gain lean mass and strength with creatine (site ref PMID 34199420, Nutrients 2021 meta-analysis)",
+   "why": "that meta-analysis was not read in full; a narrative review of older adults was used instead and its own caveats are shown"
+  },
+  {
+   "claim": "A letter argued double counting inflated the 2023 memory meta-analysis (site's deep note)",
+   "why": "letter not found by the PMC search; not read"
+  },
+  {
+   "claim": "Creatine content per 100 g of named foods",
+   "why": "values differ 10 to 50 fold between papers per the review read; the table itself is not in the saved text"
+  },
+  {
+   "claim": "Kidney safety of long-term creatine intake",
+   "why": "not found in the passages read; out of scope for a card with no advice"
+  }
+ ],
+ "wallsMet": [
+  "commons.wikimedia.org search API: two 'cirrussearch-too-busy' errors and an empty response while the machine was busy; waited and retried, no workaround of a login or paywall"
+ ],
+ "injection": []
+}

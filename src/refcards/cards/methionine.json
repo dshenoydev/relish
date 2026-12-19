@@ -1,0 +1,2109 @@
+{
+  "schema": 1,
+  "id": "methionine",
+  "term": "Methionine",
+  "updated": "2026-12-19",
+  "attach": {
+    "nutrient": "methionine"
+  },
+  "base": {
+    "text": "The [[first amino acid|start]] of almost every protein, and the [[source of the cell's methyl groups|sam]].",
+    "from": "src/nutrients/data/methionine.json#lede.real"
+  },
+  "carousel": [
+    {
+      "id": "itself",
+      "slot": "itself",
+      "title": "A sulfur atom on a short tail",
+      "line": {
+        "t": "Methionine is an amino acid whose tail holds a [[sulfur|structure]] atom wearing a methyl group, written C5H11NO2S.",
+        "src": [
+          "wiki:1",
+          "ccd:0"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/methionine/MET-ideal.sdf",
+        "format": "sdf",
+        "label": "L-methionine: the sulfur sits in the tail, capped by a methyl group",
+        "credit": "wwPDB Chemical Component Dictionary, MET",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/MET"
+      },
+      "layer": "structure"
+    },
+    {
+      "id": "bound",
+      "slot": "bound",
+      "title": "Joined to adenosine, the sulfur turns positive",
+      "line": {
+        "t": "An enzyme joins methionine to adenosine from ATP, making [[SAM|sam]]. Its sulfur now carries a positive charge.",
+        "src": [
+          "mat1a:0",
+          "cheS:1"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/methionine/SAM-ideal.sdf",
+        "format": "sdf",
+        "label": "S-adenosylmethionine (SAM): methionine fused to adenosine",
+        "credit": "wwPDB Chemical Component Dictionary, SAM",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/SAM"
+      },
+      "layer": "sam"
+    },
+    {
+      "id": "main-job",
+      "slot": "main-job",
+      "title": "The first letter of a protein",
+      "line": {
+        "t": "New protein chains [[start with methionine|start]]: AUG is the signal the ribosome looks for. Under balanced diets, 80 to 90% of the methionine eaten goes into protein.",
+        "src": [
+          "wiki:8",
+          "ing:3"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "methionine-start",
+        "figureSpec": "A ribosome (small and large halves drawn as two rounded shapes) sitting on a strand of messenger RNA. On the strand, highlight the three letters A-U-G. Beside it, a transfer RNA drawn as a small clover shape carrying a circle labelled 'Met' and showing its anticodon U-A-C pairing under A-U-G. Label: 'AUG = start signal = methionine'. Facts shown: AUG codes for methionine and is the start codon in eukaryotes (quote wiki.startcod); the initiator tRNA pairs its anticodon with AUG (quote sch.pair). Soft, flat style; one accent colour for the Met circle."
+      },
+      "layer": "start"
+    },
+    {
+      "id": "other-jobs",
+      "slot": "other-jobs",
+      "title": "A methyl supply, and a sulfur crossroads",
+      "line": {
+        "t": "SAM hands its methyl to DNA, RNA, proteins and creatine. What is left, [[homocysteine|homocysteine]], is remade into methionine or turned into cysteine.",
+        "src": [
+          "fro:1",
+          "fro:5"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "methionine-cycle",
+        "figureSpec": "A loop diagram. Methionine -> (MAT, uses ATP) -> SAM -> (methyltransferases, a small CH3 leaves to 'DNA, RNA, proteins, creatine') -> AdoHcy -> (AHCY) -> homocysteine. From homocysteine two exits: back to methionine via methionine synthase (labels: B12, 5-methyl-folate) and BHMT (betaine), and onward to cystathionine via CBS (label: vitamin B6, serine) then cysteine. Quotes shown: fro.mat, fro.mt, fro.ahcy, fro.hcy, ing.ts. Arrow colours: methyl loop in one colour, cysteine exit in another."
+      },
+      "layer": "cycle"
+    },
+    {
+      "id": "zeitgeist",
+      "slot": "zeitgeist",
+      "title": "Eating less of it: the talk and the evidence",
+      "line": {
+        "t": "People talk about cutting methionine to live longer. [[The evidence|restriction]] is in flies and mice; for people we found one 7-day pilot that measured blood markers, not lifespan.",
+        "src": [
+          "kos:0",
+          "bb:2",
+          "ols:0"
+        ]
+      },
+      "media": {
+        "type": "image",
+        "src": "/refcards/methionine/fly.jpg",
+        "alt": "A male fruit fly, Drosophila melanogaster, seen from the side with red eyes and striped abdomen, about 2.5 mm long. Flies are where methionine restriction has been tested most finely.",
+        "w": 546,
+        "h": 424,
+        "credit": "Andre Karwath (Aka), Wikimedia Commons",
+        "licence": "CC BY-SA 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:Drosophila_melanogaster_-_side_(aka).jpg"
+      },
+      "layer": "restriction"
+    },
+    {
+      "id": "short",
+      "slot": "short",
+      "title": "Who ends up short",
+      "line": {
+        "t": "Pulse proteins run short of methionine; cereals and milk carry more. Meals that [[pair them|short]] cover for each other.",
+        "src": [
+          "bou:1",
+          "bou:0",
+          "ifct:7"
+        ]
+      },
+      "media": null,
+      "layer": "short"
+    },
+    {
+      "id": "foods",
+      "slot": "foods",
+      "title": "Per 100 g of protein, not per plate",
+      "line": {
+        "t": "Fish and milk protein carry two to three grams of methionine per 100 g; wheat about 1.75; dals and beans about 0.7 to 1.1.",
+        "src": [
+          "ifct:8",
+          "ifct:7",
+          "ifct:1",
+          "ifct:6"
+        ]
+      },
+      "media": {
+        "type": "bars",
+        "unit": "grams of methionine per 100 g of protein",
+        "rows": [
+          {
+            "label": "Sardine (Sardinella longiceps)",
+            "value": 3.15,
+            "text": "3.15 g"
+          },
+          {
+            "label": "Milk, whole, cow",
+            "value": 2.28,
+            "text": "2.28 g"
+          },
+          {
+            "label": "Wheat, whole",
+            "value": 1.75,
+            "text": "1.75 g"
+          },
+          {
+            "label": "Bengal gram dal",
+            "value": 1.12,
+            "text": "1.12 g"
+          },
+          {
+            "label": "Rajmah, brown",
+            "value": 0.97,
+            "text": "0.97 g"
+          },
+          {
+            "label": "Moth bean",
+            "value": 0.97,
+            "text": "0.97 g"
+          },
+          {
+            "label": "Red gram dal (toor)",
+            "value": 0.87,
+            "text": "0.87 g"
+          },
+          {
+            "label": "Peas, dry",
+            "value": 0.68,
+            "text": "0.68 g"
+          }
+        ],
+        "note": "Values are means from Table 8 of the Indian Food Composition Tables 2017 (g methionine per 100 g protein), not per serving. Rice is missing because its row could not be read cleanly.",
+        "src": [
+          "ifct:8",
+          "ifct:7",
+          "ifct:1",
+          "ifct:2",
+          "ifct:5",
+          "ifct:3",
+          "ifct:6",
+          "ifct:4"
+        ]
+      },
+      "layer": "foods"
+    },
+    {
+      "id": "word",
+      "slot": "word",
+      "title": "Named from a long chemical name",
+      "line": {
+        "t": "Isolated in 1921 and named in 1925, as a short form of [[2-amino-4-(methylthio)butanoic acid|word]].",
+        "src": [
+          "wiki:9"
+        ]
+      },
+      "media": null,
+      "layer": "word"
+    }
+  ],
+  "layers": {
+    "structure": {
+      "id": "structure",
+      "kind": "explain",
+      "title": "What methionine looks like",
+      "body": [
+        {
+          "t": "Every amino acid has the same backbone: an amine group (NH3+) and a carboxyl group (COO-) on one carbon. Only the side chain differs. Methionine's is a short carbon tail with a sulfur in it, and a methyl group (CH3) on the sulfur: an S-methyl [[thioether|thioether]].",
+          "src": [
+            "wiki:1"
+          ]
+        },
+        {
+          "t": "Its formula is C5H11NO2S and it carries no net charge. The tail is non-polar, which means oily: it does not mix well with water.",
+          "src": [
+            "ccd:0",
+            "cheM:0",
+            "wiki:1"
+          ]
+        },
+        {
+          "t": "Only two of the amino acids that build proteins contain sulfur: methionine and cysteine. Cysteine's sulfur takes part in the chemistry of many proteins; methionine's mostly does not, and acts as a flexible oily side chain that can touch flat aromatic rings, a contact found in about a third of known protein structures.",
+          "src": [
+            "wiki:3",
+            "wiki:2",
+            "wiki:4"
+          ]
+        },
+        {
+          "t": "Our bodies cannot do without eating it: [[why methionine is called essential|essential]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Whether methionine counts as an antioxidant in cells is a separate question; this layer only describes the molecule."
+      ]
+    },
+    "thioether": {
+      "id": "thioether",
+      "kind": "explain",
+      "title": "What a thioether is",
+      "body": [
+        {
+          "t": "In an ether, one oxygen sits between two carbons (C-O-C). A thioether is the same shape with sulfur in the middle (C-S-C). In methionine the two carbons are the end of the tail and a methyl group.",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "Sulfur is bigger than oxygen and holds its outer electrons more loosely, so it can share a spare pair with a third group and take a positive charge. That is what happens next: [[methionine joined to adenosine|sam]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "essential": {
+      "id": "essential",
+      "kind": "explain",
+      "title": "Why methionine is 'essential'",
+      "body": [
+        {
+          "t": "Of the twenty amino acids in human proteins, eight are 'indispensable': the body has to receive them in food. Methionine is one of the eight.",
+          "src": [
+            "ing:0",
+            "wiki:0"
+          ]
+        },
+        {
+          "t": "It is also the only one of them that carries sulfur into the body from food. One review calls it the 'sole' essential amino acid that provides sulfur.",
+          "src": [
+            "ing:2"
+          ]
+        },
+        {
+          "t": "Cysteine, the other sulfur amino acid, can cover part of the combined need, saving at least half the methionine requirement. And the body makes cysteine from methionine: see [[the sulfur crossroads|cycle]].",
+          "src": [
+            "ing:1",
+            "ing:4"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The WHO/FAO/UNU 2007 requirement figures: not opened in this card, so none are quoted."
+      ]
+    },
+    "sam": {
+      "id": "sam",
+      "kind": "pathway",
+      "title": "How methionine becomes the cell's methyl donor",
+      "body": [
+        {
+          "t": "Methionine cannot hand on its own methyl group. First an enzyme, methionine adenosyltransferase (MAT), joins it to the adenosine part of ATP, making S-adenosylmethionine (SAM, also written AdoMet).",
+          "src": [
+            "fro:2",
+            "mat1a:0"
+          ]
+        },
+        {
+          "t": "SAM is the cell's main methyl donor. Its sulfur is now [[positively charged|methyl]], which makes the methyl group easy to pass on. An estimated 1% of human genes code for methyltransferases, the enzymes that do the passing.",
+          "src": [
+            "cheS:1",
+            "fro:0",
+            "fro:3"
+          ]
+        },
+        {
+          "t": "The methyl lands on DNA, RNA, proteins, creatine and adrenaline (epinephrine), among others. Methyl marks on DNA and histone proteins help decide which genes are read: [[methyl marks|dna-methyl]].",
+          "src": [
+            "fro:1",
+            "zei:0"
+          ]
+        },
+        {
+          "t": "Once SAM has given its methyl away it becomes S-adenosylhomocysteine (AdoHcy), which an enzyme splits into [[homocysteine|homocysteine]] and adenosine. Evidence: [[the experiments|sam-evidence]].",
+          "src": [
+            "fro:4"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "MAT joins methionine to ATP's adenosine, giving SAM plus phosphate and diphosphate. The liver form is MAT1A.",
+          "where": "liver (MAT1A form)",
+          "src": [
+            "mat1a:1",
+            "mat1a:4"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "SAM carries a sulfur with three attached groups and a plus charge (a sulfonium).",
+          "where": "inside the cell",
+          "src": [
+            "cheS:0",
+            "cheS:1"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "A methyltransferase holds a target next to SAM and the methyl group moves across. DNA, RNA, proteins and small molecules are all targets.",
+          "where": "inside the cell",
+          "src": [
+            "fro:1"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "What remains, AdoHcy, is split by AHCY into homocysteine and adenosine.",
+          "where": "inside the cell",
+          "src": [
+            "fro:4"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The electron-by-electron mechanism of the methyl transfer: not found in our read sources. 'A positive sulfur makes the methyl carbon an easy target' is general chemistry, explained on the methyl-group layer, not a claim taken from one paper."
+      ]
+    },
+    "methyl": {
+      "id": "methyl",
+      "kind": "explain",
+      "title": "What a methyl group is, and why SAM's sulfur is positive",
+      "body": [
+        {
+          "t": "A methyl group is one carbon atom carrying three hydrogens (CH3). It is the smallest unit of carbon a cell can stick onto something else, and adding one can change how a molecule folds, sticks or is read.",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "In methionine the sulfur is neutral and holds two carbons. In SAM it holds three groups and has a formal charge of +1: the class of molecule called a sulfonium.",
+          "src": [
+            "cheS:0",
+            "cheS:1"
+          ]
+        },
+        {
+          "t": "A positive charge on sulfur tugs electrons towards it, so the methyl carbon beside it is left a little short of electrons. An electron-rich atom on a target can take that methyl, and the sulfur walks away with its own pair. The same trick, a charge that makes a group easy to leave, powers ATP's phosphate hand-offs.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "dna-methyl": {
+      "id": "dna-methyl",
+      "kind": "explain",
+      "title": "Methyl marks on DNA and histones",
+      "body": [
+        {
+          "t": "DNA and histone methyltransferases depend on methyl groups from food, from choline and betaine, from folate or from methionine, all funnelled into SAM. They add methyl to a cytosine in DNA or a lysine in a histone, the proteins DNA is wrapped around.",
+          "src": [
+            "zei:0"
+          ]
+        },
+        {
+          "t": "'Epigenetic' means a mark that changes how a gene is read without changing its letters; DNA and histone methylation are two of them.",
+          "src": [
+            "zei:1"
+          ]
+        },
+        {
+          "t": "In one gene studied in mice, methyl on its cytosines acts to suppress the gene's expression.",
+          "src": [
+            "zei:4"
+          ]
+        },
+        {
+          "t": "How we know: [[mouse and rat feeding experiments|sam-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "How much of a person's DNA methylation depends on methionine intake rather than on other methyl donors: not found in our read sources."
+      ]
+    },
+    "sam-evidence": {
+      "id": "sam-evidence",
+      "kind": "evidence",
+      "title": "How we know about SAM and methyl marks",
+      "body": [
+        {
+          "t": "Three kinds of evidence: feeding studies in animals, atomic structures of the enzyme, and people born with a faulty enzyme. Each experiment says which source we read and where the account is second-hand.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Zeisel S (review) describing rat work cited there as refs 29 to 32",
+          "year": null,
+          "system": "Rats fed a diet very low in choline and methionine, as described by Zeisel 2017.",
+          "did": "Liver DNA was examined for methyl on cytosines, and gene activity was compared.",
+          "found": "Cytosine methylation in liver DNA fell, in step with changes in many liver genes, and spontaneous liver cancers developed on this diet.",
+          "caveats": [
+            {
+              "t": "Two methyl donors, choline and methionine, were low together, so the effect cannot be pinned on methionine alone.",
+              "ours": true
+            },
+            {
+              "t": "The review says the cancers were 'linked' to the diet; it gives no numbers or controls for this early work.",
+              "src": [
+                "zei:2"
+              ]
+            }
+          ],
+          "src": [
+            "zei:2"
+          ]
+        },
+        {
+          "who": "Zeisel S (review) describing work on Avy/A mice, cited there as refs 16, 18, 33 and 34",
+          "year": null,
+          "system": "Pregnant mice whose pups can carry a yellow or a brown coat depending on how much the Avy gene is methylated, as described by Zeisel 2017.",
+          "did": "Mothers were fed a diet high in choline, methionine, betaine, vitamin B12 and folic acid.",
+          "found": "More pups were born brown rather than yellow. The coat colour was predicted by how methylated the Avy gene was: more methyl, gene silenced.",
+          "caveats": [
+            {
+              "t": "Five nutrients were raised together, so methionine's own share is not separated.",
+              "ours": true
+            },
+            {
+              "t": "The marks formed in a critical period before birth; restoring a control diet later did not reverse them.",
+              "src": [
+                "zei:5"
+              ]
+            }
+          ],
+          "src": [
+            "zei:3",
+            "zei:4"
+          ]
+        },
+        {
+          "who": "Zeisel S (review) describing Axin(Fu) mouse work, cited there as ref. 16",
+          "year": null,
+          "system": "Pregnant mice whose pups show kinked tails depending on methylation of the Axin(Fu) gene, as described by Zeisel 2017.",
+          "did": "Mothers were fed diets high in choline, methionine, betaine and vitamin B12.",
+          "found": "Cytosines in Axin(Fu) were hypermethylated, the gene was silenced and the pups had tails with fewer kinks.",
+          "caveats": [
+            {
+              "t": "The review gives no group sizes, so we cannot say how many animals this rests on.",
+              "ours": true
+            },
+            {
+              "t": "Again several methyl donors were raised at once.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "zei:6"
+          ]
+        },
+        {
+          "who": "RCSB PDB entries 2OBV and 5A1I (database records)",
+          "year": 2007,
+          "system": "X-ray crystal structures of human methionine adenosyltransferases: MAT1A with its product SAM (2.05 angstrom, entry 2OBV) and MAT2A with SAM, adenosine, methionine and an ATP-like molecule together (1.09 angstrom, entry 5A1I).",
+          "did": "Atomic positions were measured by X-ray diffraction, with substrates and products captured in the enzyme.",
+          "found": "The records show the enzyme with methionine, adenosine and SAM bound at the same time: the site where the reaction happens, drawn atom by atom. UniProt describes MAT1A as a tetramer made of two pairs.",
+          "caveats": [
+            {
+              "t": "The 2OBV record is marked 'To be Published': no paper is attached to it.",
+              "src": [
+                "p2obv:2"
+              ]
+            },
+            {
+              "t": "The 5A1I record names a 2016 paper on catalytic steps; we read the database record, not the paper.",
+              "src": [
+                "p5a1i:2"
+              ]
+            }
+          ],
+          "src": [
+            "p2obv:0",
+            "p2obv:1",
+            "p5a1i:0",
+            "p5a1i:1",
+            "mat1a:2"
+          ]
+        },
+        {
+          "who": "People with inherited MAT1A deficiency (UniProt disease note)",
+          "year": null,
+          "system": "Patients with a faulty liver MAT enzyme, as summarised in the UniProt record.",
+          "did": "Not an experiment: a natural experiment, where the first step is partly broken.",
+          "found": "Methionine builds up in the blood (isolated hypermethioninaemia), yet most patients have no clinical abnormalities.",
+          "caveats": [
+            {
+              "t": "Some neurological symptoms may appear in rare cases with severe loss of activity.",
+              "src": [
+                "mat1a:5"
+              ]
+            },
+            {
+              "t": "The note gives no counts. Other MAT forms probably carry on in other tissues, but that is our reading, not stated here.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "mat1a:3",
+            "mat1a:5"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The original rat and mouse feeding papers (Zeisel's cited refs 16, 18, 29 to 34): not opened; their findings are quoted only as Zeisel 2017 describes them."
+      ]
+    },
+    "start": {
+      "id": "start",
+      "kind": "pathway",
+      "title": "How methionine starts a protein",
+      "body": [
+        {
+          "t": "A protein is built from a copy of a gene, called messenger RNA. The cell's protein machine, the [[ribosome|codon]], looks along the copy for the three-letter signal AUG. AUG is the code for methionine, so the first amino acid placed is methionine.",
+          "src": [
+            "wiki:8",
+            "sch:0"
+          ]
+        },
+        {
+          "t": "Not every AUG will do. In eukaryotes the ribosome scans from the front end of the message until it finds the first AUG in a correct surrounding.",
+          "src": [
+            "sch:0"
+          ]
+        },
+        {
+          "t": "A special methionine carrier, the initiator tRNA, is brought to the small half of the ribosome by a protein called eIF2. When its three-letter anticodon pairs with AUG, scanning stops and the big half joins.",
+          "src": [
+            "sch:1",
+            "sch:3",
+            "sch:2"
+          ]
+        },
+        {
+          "t": "How we know: [[the experiments|start-evidence]]. Why methionine and not another amino acid: [[an open puzzle|why-met]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "The small ribosomal subunit takes on the carrier complex eIF2, GTP and the methionine-loaded initiator tRNA, plus helper initiation factors.",
+          "where": "cytosol",
+          "src": [
+            "sch:1"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "It binds the front end of the message and scans along it.",
+          "where": "cytosol",
+          "src": [
+            "sch:0"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "At the first AUG in a good context, the initiator tRNA's anticodon pairs with the three letters of AUG.",
+          "where": "cytosol",
+          "src": [
+            "sch:5"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Scanning stops, factors let go and the large subunit joins; the ribosome is ready to add the second amino acid.",
+          "where": "cytosol",
+          "src": [
+            "sch:2"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "Methionine is therefore the first amino acid in the new chain.",
+          "where": "cytosol",
+          "src": [
+            "wiki:8"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Whether the first methionine is later clipped off the finished protein: not found by a search of our read texts for 'N-terminal methionine' or 'excision'. 'Almost every protein' is therefore a statement about how chains begin, not about what the finished protein carries.",
+        "Bacteria start with a formylated methionine: named by Wikipedia in one sentence; not opened further."
+      ]
+    },
+    "codon": {
+      "id": "codon",
+      "kind": "explain",
+      "title": "Codon, tRNA and ribosome",
+      "body": [
+        {
+          "t": "A codon is a three-letter word in the genetic message. A tRNA is a small RNA adaptor that carries one amino acid and reads one codon through its matching three-letter anticodon. The ribosome is the machine that runs along the message and links the amino acids in order.",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "Methionine is one of only two amino acids with a single codon in the standard genetic code (AUG; tryptophan, with UGG, is the other).",
+          "src": [
+            "wiki:7"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "start-evidence": {
+      "id": "start-evidence",
+      "kind": "evidence",
+      "title": "How we know methionine starts the chain",
+      "body": [
+        {
+          "t": "Both experiments below reach us through a 2019 review of start-codon recognition. Where the review only describes the original work, the entry says so.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Schmitt E, Coureux PD, Monestier A, Dubiez E, Mechulam Y (review) describing yeast genetics, cited there as refs 52 to 57",
+          "year": null,
+          "system": "Yeast mutants, as described by Schmitt et al. 2019.",
+          "did": "Mutants were identified that could start translation at a codon that is not AUG.",
+          "found": "The experiments showed eIF2, the factor that carries the methionine initiator tRNA, has a crucial role in choosing the start codon. Later work showed that correct pairing of AUG with the methionine tRNA's anticodon makes eIF2 let go.",
+          "caveats": [
+            {
+              "t": "The review gives no strain names or numbers for these mutants.",
+              "ours": true
+            },
+            {
+              "t": "It describes the initiation factors as part of a common core shared by eukaryotes and archaea, so the same plan is not proven for every organism.",
+              "src": [
+                "sch:3"
+              ]
+            }
+          ],
+          "src": [
+            "sch:4",
+            "sch:5"
+          ]
+        },
+        {
+          "who": "Schmitt E, Coureux PD, Monestier A, Dubiez E, Mechulam Y (review) describing a 2012 structure, cited there as ref. 69",
+          "year": 2012,
+          "system": "Crystal structure of the archaeal factor aIF2 bound to GDPNP (a GTP stand-in) and the methionine initiator tRNA, as described by Schmitt et al. 2019.",
+          "did": "X-ray diffraction at about 5 angstrom resolution; follow-up by small-angle X-ray scattering and by measuring how tightly the tRNA binds aIF2 variants.",
+          "found": "The initiator tRNA is bound mainly by one domain of the alpha subunit and two of the gamma subunit; the beta subunit hardly contributes. The binding modes held up in the follow-up measurements.",
+          "caveats": [
+            {
+              "t": "It is an archaeal factor, not the human one; the review treats them as related, not identical.",
+              "src": [
+                "sch:6"
+              ]
+            },
+            {
+              "t": "At about 5 angstrom the structure shows shapes, not individual atoms.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "sch:6",
+            "sch:7",
+            "sch:8"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Wikipedia mentions experiments where norleucine replaces methionine in proteins with little effect; the original papers were not opened. See the puzzle layer on why methionine starts proteins."
+      ]
+    },
+    "why-met": {
+      "id": "why-met",
+      "kind": "puzzle",
+      "title": "Why did life choose methionine as the start?",
+      "body": [
+        {
+          "t": "Methionine's sulfur rarely does chemistry inside proteins; its role is mostly structural, and the effect of swapping it is small. Wikipedia reports that proteins in which methionine is replaced by norleucine, a plain hydrocarbon tail with no sulfur, show little effect.",
+          "src": [
+            "wiki:4",
+            "wiki:5"
+          ]
+        },
+        {
+          "t": "One conjecture reported there is that norleucine may have been in early versions of the genetic code, and that methionine took over because it is also the parent of SAM, the methyl donor.",
+          "src": [
+            "wiki:6"
+          ]
+        },
+        {
+          "t": "What would settle it: cells forced to start every protein with norleucine, checking for a growth cost. That is our idea of a test, not an experiment we found.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [
+        {
+          "t": "Both statements come from a general encyclopaedia page; we did not open the original papers behind them.",
+          "ours": true
+        }
+      ],
+      "media": null,
+      "gaps": [
+        "Original experiments on norleucine in place of methionine: not opened (not found by a search of the read texts for 'norleucine' beyond Wikipedia)."
+      ]
+    },
+    "cycle": {
+      "id": "cycle",
+      "kind": "pathway",
+      "title": "The sulfur crossroads: remake methionine, or make cysteine",
+      "body": [
+        {
+          "t": "After SAM gives its methyl away, the molecule left is homocysteine. It stands at a fork: put a methyl back and remake methionine, or send the sulfur onward to make cysteine.",
+          "src": [
+            "fro:5"
+          ]
+        },
+        {
+          "t": "Road one, remethylation: methionine synthase takes a methyl from a folate (5-methyltetrahydrofolate) and gives it to homocysteine, using vitamin B12 as the carrier. Liver and kidney can also use betaine.",
+          "src": [
+            "fro:9",
+            "fro:12",
+            "mtr:0"
+          ]
+        },
+        {
+          "t": "Road two, transsulfuration: the enzyme CBS joins homocysteine to serine, making cystathionine. With vitamin B6 as helper, a second enzyme turns that into cysteine and hydrogen sulfide.",
+          "src": [
+            "hcu:1",
+            "ing:4"
+          ]
+        },
+        {
+          "t": "SAM steers the traffic: when it is plentiful it slows its own making and a folate enzyme, and switches on CBS, so extra homocysteine leaves the loop. [[How does a cell sense methionine?|regulation]]",
+          "src": [
+            "fro:6"
+          ]
+        },
+        {
+          "t": "A second job for the sulfur: [[the rust guard|oxidation]]. Experiments for this layer: [[how we know the crossroads|cycle-evidence]]. The molecule at the fork: [[homocysteine|homocysteine]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "MAT makes SAM from methionine and ATP.",
+          "where": "cytosol",
+          "src": [
+            "fro:2"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "A methyltransferase uses SAM; AdoHcy remains.",
+          "where": "cytosol",
+          "src": [
+            "fro:3"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "AHCY splits AdoHcy into homocysteine and adenosine.",
+          "where": "cytosol",
+          "src": [
+            "fro:4"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Methionine synthase remakes methionine from homocysteine, borrowing a methyl from 5-methyltetrahydrofolate.",
+          "where": "cytosol",
+          "src": [
+            "mtr:1",
+            "mtr:0"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "Or CBS, helped by vitamin B6, joins homocysteine to serine as the first step to cysteine.",
+          "where": "mostly liver",
+          "src": [
+            "hcu:1"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Where in the body each road dominates, and in what proportions in a healthy adult: not found in our read sources beyond 'betaine route is strongest in liver and kidney'."
+      ]
+    },
+    "homocysteine": {
+      "id": "homocysteine",
+      "kind": "explain",
+      "title": "Homocysteine: the molecule at the fork",
+      "body": [
+        {
+          "t": "Homocysteine is made in the loop when SAM's methyl is spent and AdoHcy is split. It is a passing station: it must be remethylated or sent down the cysteine road.",
+          "src": [
+            "fro:5"
+          ]
+        },
+        {
+          "t": "When the CBS gate is broken, methionine and homocysteine both rise in blood and urine and cysteine falls. When the remethylation road is broken, homocysteine rises but methionine stays low. The two patterns tell doctors which gate is shut.",
+          "src": [
+            "hcu:2",
+            "hcu:3"
+          ]
+        },
+        {
+          "t": "In people with the rare inherited CBS defect, high homocysteine damages blood-vessel linings and raises clot risk. That is a statement about a rare disease, about 1 in 300,000 worldwide in one estimate, not about everyday levels.",
+          "src": [
+            "hcu:4",
+            "hcu:5"
+          ]
+        },
+        {
+          "t": "More on what builds up when a gate is shut: [[when methionine builds up|too-much]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "What ordinary, mildly raised homocysteine does in healthy people: not found in our read sources; the passage above is about the rare inherited disease only."
+      ]
+    },
+    "too-much": {
+      "id": "too-much",
+      "kind": "explain",
+      "title": "When methionine builds up",
+      "body": [
+        {
+          "t": "Shutting one exit makes a different molecule pile up. Without CBS, methionine and homocysteine accumulate. With the first step (MAT1A) weakened, methionine alone rises.",
+          "src": [
+            "hcu:2",
+            "mat1a:3"
+          ]
+        },
+        {
+          "t": "The second case is usually mild: most people with MAT1A deficiency show no clinical abnormalities, though some neurological signs occur in rare severe cases.",
+          "src": [
+            "mat1a:5"
+          ]
+        },
+        {
+          "t": "Reading the map this way, by what piles up behind a closed gate, is how the cycle was worked out; the same logic traces a traffic jam to its blocked junction.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The nutrition page says very high intakes open a minor transamination route with toxic end products: not found in any of our full-text sources (searched for 'transaminat'), so it is not repeated here."
+      ]
+    },
+    "cycle-evidence": {
+      "id": "cycle-evidence",
+      "kind": "evidence",
+      "title": "How we know the crossroads",
+      "body": [
+        {
+          "t": "Most of this map was drawn from people and animals with one gate shut. The four entries below are accounts in reviews and database records; none is our own reading of an original paper.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Froese DS, Fowler B, Baumgartner MR (review of inherited defects)",
+          "year": 2019,
+          "system": "People with the inherited cblG defect, a faulty methionine synthase gene (MTR), as summarised by the review and by UniProt.",
+          "did": "Not an experiment: a natural experiment where road one is shut.",
+          "found": "Homocysteine builds up (hyperhomocysteinaemia, homocystinuria). UniProt adds low methionine (hypomethioninaemia), delayed psychomotor development and megaloblastic anaemia.",
+          "caveats": [
+            {
+              "t": "Rare inherited cases; the sources give no counts.",
+              "ours": true
+            },
+            {
+              "t": "It lists B12-related blocks as another way to lose road one, so the pattern is not unique to MTR.",
+              "src": [
+                "fro:11"
+              ]
+            }
+          ],
+          "src": [
+            "fro:10",
+            "fro:11",
+            "mtr:2"
+          ]
+        },
+        {
+          "who": "Althubity AA (review)",
+          "year": 2026,
+          "system": "People with classical homocystinuria, a missing or faulty CBS enzyme, as reviewed in 2026.",
+          "did": "Not an experiment: a natural experiment where road two is shut.",
+          "found": "Blood and urine methionine and homocysteine are high and cysteine is low. Remethylation defects instead give high homocysteine with low methionine.",
+          "caveats": [
+            {
+              "t": "In patients on methionine-restricted diets, levels can normalise, so the pattern depends on treatment status.",
+              "src": [
+                "hcu:6"
+              ]
+            },
+            {
+              "t": "It is a review of clinical reports, with no new data.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "hcu:2",
+            "hcu:3"
+          ]
+        },
+        {
+          "who": "Ingenbleek Y (review recounting a field survey in Western Africa, cited as ref. 22)",
+          "year": 2017,
+          "system": "105 adult vegetarians in an area of iodine-poor goitre, grouped by goitre stage.",
+          "did": "Blood amino acids were compared across the stages.",
+          "found": "Plasma methionine stayed in the normal range, at the cost of a gradual rise in homocysteine, while the seven other essential amino acids fell stepwise.",
+          "caveats": [
+            {
+              "t": "The review's author also says 'We have collected data' of this kind; the interpretation is that author's own.",
+              "src": [
+                "ing:9"
+              ]
+            },
+            {
+              "t": "No sample sizes below the 105, and no raw data, are given in the review.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "ing:6",
+            "ing:7"
+          ]
+        },
+        {
+          "who": "Ingenbleek Y (review recounting mouse work, cited as ref. 34)",
+          "year": 2017,
+          "system": "Mice fed a methionine-restricted diet.",
+          "did": "Liver enzyme activity was measured after 3 days of methionine shortage.",
+          "found": "CBS activity (the cysteine road) fell by half while BHMT (a remethylation route) nearly doubled: the liver steers homocysteine back to methionine when methionine is scarce.",
+          "caveats": [
+            {
+              "t": "The review gives no numbers of animals or the diet used.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "ing:8"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The original MTR/cblG and CBS papers: not opened; claims rest on one review, one 2026 review and a database record."
+      ]
+    },
+    "regulation": {
+      "id": "regulation",
+      "kind": "puzzle",
+      "title": "How does a cell know how much methionine it has?",
+      "body": [
+        {
+          "t": "Known: SAM acts like a thermostat. At high SAM it blocks MAT2A (making more SAM) and MTHFR, a folate enzyme, and switches on CBS, so extra homocysteine is released from the cycle.",
+          "src": [
+            "fro:6"
+          ]
+        },
+        {
+          "t": "A newer candidate: SAMTOR, a protein that binds SAM tightly (dissociation constant about 7 micromolar) and, when SAM runs low, alters a complex tied to mTORC1, a master switch for cell growth.",
+          "src": [
+            "fro:7"
+          ]
+        },
+        {
+          "t": "It has been suggested that SAMTOR is mTORC1's sensor for methionine starvation, because methionine and SAM supplies are linked.",
+          "src": [
+            "fro:8"
+          ]
+        },
+        {
+          "t": "What would settle it: removing SAMTOR from cells or animals and checking whether growth still tracks methionine. We did not find that experiment in our read texts.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Whether SAMTOR is the main methionine sensor in people: not found in our read sources; the review says 'suggested'."
+      ]
+    },
+    "oxidation": {
+      "id": "oxidation",
+      "kind": "pathway",
+      "title": "Methionine as a rust guard",
+      "body": [
+        {
+          "t": "Cysteine and methionine are the amino acids most easily oxidised by reactive oxygen species, the unstable oxygen-bearing molecules cells make. Methionines on a protein's surface are oxidised more easily, because of their sulfur atom.",
+          "src": [
+            "msr:0",
+            "msr:4"
+          ]
+        },
+        {
+          "t": "Oxidation adds an oxygen atom to the sulfur and gives methionine sulfoxide. Enzymes called methionine sulfoxide reductases (Msr) turn it back, and a helper protein, thioredoxin, recharges them.",
+          "src": [
+            "msr:1",
+            "msr:3"
+          ]
+        },
+        {
+          "t": "Because repair is cyclic, a surface methionine can take a hit and be restored, acting like a sacrificial shield for the protein around it. One review calls it a built-in antioxidant system.",
+          "src": [
+            "msr:5"
+          ]
+        },
+        {
+          "t": "How we know: [[the experiments|oxidation-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "A reactive oxygen molecule meets a surface methionine.",
+          "where": "any cell",
+          "src": [
+            "msr:4"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "An oxygen atom attaches to the sulfur: methionine sulfoxide.",
+          "where": "any cell",
+          "src": [
+            "msr:1"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Msr enzymes reduce it back to methionine; mammals have four of them.",
+          "where": "any cell",
+          "src": [
+            "msr:3",
+            "msr:2"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Thioredoxin and thioredoxin reductase supply the electrons to recharge Msr.",
+          "where": "any cell",
+          "src": [
+            "msr:3"
+          ]
+        }
+      ],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "oxidation-evidence": {
+      "id": "oxidation-evidence",
+      "kind": "evidence",
+      "title": "How we know methionine guards against oxidation",
+      "body": [
+        {
+          "t": "Evidence comes from removing or adding the repair enzyme MsrA in yeast, mice and flies, as described in a 2018 review and a 2023 fly paper.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Lourenco Dos Santos S, Petropoulos I, Friguet B (review of yeast studies cited as refs 91 to 93)",
+          "year": 2018,
+          "system": "Yeast lacking MsrA, and yeast with extra MsrA, as described by the review.",
+          "did": "Cells were exposed to hydrogen peroxide.",
+          "found": "Lacking MsrA altered growth and gave more damaged ('carbonylated') protein. Extra MsrA lowered methionine sulfoxide and raised resistance to toxic peroxide.",
+          "caveats": [
+            {
+              "t": "The review calls these studies suggestive of an antioxidant role rather than proof for every cell type.",
+              "src": [
+                "msr:10"
+              ]
+            },
+            {
+              "t": "Our copy gives no counts or doses.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "msr:6",
+            "msr:7"
+          ]
+        },
+        {
+          "who": "Lourenco Dos Santos S, Petropoulos I, Friguet B (review of mouse studies cited as refs 9, 99, 100)",
+          "year": 2018,
+          "system": "Mice lacking the MsrA gene, versus normal and half-normal littermates, as described by the review.",
+          "did": "Mice were injected with paraquat, a chemical that makes oxidative damage; tissues were checked for damaged protein.",
+          "found": "Mice lacking MsrA survived less well after paraquat and had more damaged protein in liver, kidney and heart.",
+          "caveats": [
+            {
+              "t": "The review gives no numbers of animals or doses.",
+              "ours": true
+            },
+            {
+              "t": "It frames this as one line of support for an antioxidant role; the full picture also covers other Msr enzymes.",
+              "src": [
+                "msr:10"
+              ]
+            }
+          ],
+          "src": [
+            "msr:8",
+            "msr:9"
+          ]
+        },
+        {
+          "who": "Kosakamoto H, Obata F, Kuraishi J, Aikawa H, Okada R, Johnstone JN, Onuma T, Piper MDW, Miura M",
+          "year": 2023,
+          "system": "Fruit flies (Drosophila) on a defined diet with methionine cut to 10%.",
+          "did": "MsrA was knocked out, then lifespan under restricted methionine was compared.",
+          "found": "Restricting methionine raised the gene activity of MsrA; without MsrA the lifespan extension from early-adult restriction was weaker.",
+          "caveats": [
+            {
+              "t": "It attenuated, not abolished, the extension.",
+              "src": [
+                "kos:3"
+              ]
+            },
+            {
+              "t": "Flies, not mammals.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "kos:2",
+            "kos:3",
+            "kos:11"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "Whether dietary methionine intake changes protective capacity in people: not found by a search of our read sources."
+      ]
+    },
+    "restriction": {
+      "id": "restriction",
+      "kind": "puzzle",
+      "title": "Does eating less methionine lengthen life?",
+      "body": [
+        {
+          "t": "In rodents, limiting methionine has been reported to extend lifespan without cutting how much food they eat, even when begun in mid-life, according to the mouse paper's introduction. In flies it works too, under conditions.",
+          "src": [
+            "bb:5",
+            "kos:10",
+            "kos:0"
+          ]
+        },
+        {
+          "t": "In people we found one 7-day trial in 20 women. It measured blood markers, not lifespan: methionine and related molecules fell, and a blood protein called FGF21 rose.",
+          "src": [
+            "ols:0",
+            "ols:3"
+          ]
+        },
+        {
+          "t": "Why would it work? In mice, growth-hormone signalling had to be intact. In flies, the full lifespan gain needed MsrA, the [[rust-guard enzyme|oxidation]].",
+          "src": [
+            "bb:4",
+            "kos:3"
+          ]
+        },
+        {
+          "t": "Nothing here is advice to change what anyone eats; the human evidence found is a week of blood tests. Experiments: [[how we know|restriction-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "A human trial with lifespan or disease outcomes for methionine restriction: not found by two PubMed Central searches ('methionine restriction humans randomized trial' and 'methionine restriction diet human feasibility adults'), which returned the 7-day pilot and animal or cancer-cell work."
+      ]
+    },
+    "restriction-evidence": {
+      "id": "restriction-evidence",
+      "kind": "evidence",
+      "title": "How we know about restriction",
+      "body": [
+        {
+          "t": "Three experiments, from the strongest long-term evidence (mice) to a one-week human pilot.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Brown-Borg HM, Rakoczy SG, Wonderlich JA, Rojanathammanee L, Kopchick JJ, Armstrong V, Raasakka D",
+          "year": 2014,
+          "system": "Mice from three genetic lines (dwarf, growth-hormone-resistant and growth-hormone-overexpressing) with matching normal siblings, about 35 to 60 per group, fed 0.16%, 0.43% or 1.3% methionine from 8 weeks old.",
+          "did": "Lifespan was recorded for the whole of life.",
+          "found": "In the Ames line, normal siblings on 0.16% had a median lifespan of 787 days against 581 days on 0.43% and 556 days on 1.3%. Mice without growth-hormone signalling did not respond to methionine level.",
+          "caveats": [
+            {
+              "t": "These are one lab's mouse strains; the authors write that studies like this 'may be important in the translation to humans', not that it has been shown.",
+              "src": [
+                "bb:4"
+              ]
+            },
+            {
+              "t": "0.16% is a severe restriction; the authors chose 0.43% as nearer to what could be done in human diets.",
+              "src": [
+                "bb:0"
+              ]
+            }
+          ],
+          "src": [
+            "bb:0",
+            "bb:1",
+            "bb:6",
+            "bb:7",
+            "bb:8",
+            "bb:3"
+          ]
+        },
+        {
+          "who": "Kosakamoto H, Obata F, Kuraishi J, Aikawa H, Okada R, Johnstone JN, Onuma T, Piper MDW, Miura M",
+          "year": 2023,
+          "system": "Female and male fruit flies (several genetic lines) on a defined diet.",
+          "did": "Methionine was cut to 10% for the whole life, only the first four weeks, or only later; lifespans were compared.",
+          "found": "Female median lifespan rose by up to 34.5%. Only restriction in the first four weeks of adult life robustly extended lifespan. Young guts changed 820 genes in a day; old guts only 49.",
+          "caveats": [
+            {
+              "t": "The gain in males was marginal, and egg-less females did not benefit, suggesting reproduction is needed.",
+              "src": [
+                "kos:12",
+                "kos:6",
+                "kos:7"
+              ]
+            },
+            {
+              "t": "A fly diet is not a human diet: this tests the timing idea, not a recommendation.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "kos:0",
+            "kos:1",
+            "kos:4",
+            "kos:8",
+            "kos:9"
+          ]
+        },
+        {
+          "who": "Olsen T, Ovrebo B, Haj-Yasein N, Lee S, Svendsen K, Hjorth M, Bastani NE, Norheim F, Drevon CA, Refsum H, Vinknes KJ",
+          "year": 2020,
+          "system": "20 women, randomised and double-blind into low, medium or high methionine-and-cysteine diets.",
+          "did": "Diets differed only by methionine and cysteine; blood and urine were taken on days 0, 1, 3 and 7.",
+          "found": "In the low group, plasma methionine and cystathionine and urinary cysteine fell and FGF21 rose compared with the high group.",
+          "caveats": [
+            {
+              "t": "Seven days and 20 people is a pilot: the authors say the results will aid the design of future large-scale interventions.",
+              "src": [
+                "ols:4"
+              ]
+            },
+            {
+              "t": "It measured blood markers and gene activity, not how long anyone lived.",
+              "ours": true
+            },
+            {
+              "t": "The 20 women all had overweight or obesity, so the result may not carry over to other people.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "ols:0",
+            "ols:1",
+            "ols:2",
+            "ols:3",
+            "ols:5"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "short": {
+      "id": "short",
+      "kind": "short",
+      "title": "Who ends up short of methionine, and why",
+      "body": [],
+      "steps": [],
+      "experiments": [],
+      "examples": [
+        {
+          "who": "People whose protein comes mostly from pulses, with little grain or milk",
+          "why": "Pulse proteins are generally low in methionine and cysteine; cereals and milk carry more.",
+          "what": "Pulses are the ones short of the sulfur amino acids. In a pig feeding study, cereal-and-pulse blends scored higher than the cereals alone.",
+          "src": [
+            "bou:1",
+            "bou:0",
+            "han:4"
+          ]
+        },
+        {
+          "who": "People whose overall protein is low (one review's field survey)",
+          "why": "One review says a chronic shortage of methionine intake has been observed in vegans; its own survey of adult vegetarians found blood methionine held steady while the other seven essential amino acids fell.",
+          "what": "Of eight essential amino acids, seven fell with the stage of the survey; methionine stayed in the normal range.",
+          "src": [
+            "ing:7",
+            "ing:5"
+          ]
+        },
+        {
+          "who": "People born with a broken methionine synthase (the cblG defect)",
+          "why": "The enzyme that remakes methionine from homocysteine does not work.",
+          "what": "Methionine is low, homocysteine high, with delayed development and megaloblastic anaemia in the UniProt record.",
+          "src": [
+            "mtr:2",
+            "fro:10"
+          ]
+        }
+      ],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "How common methionine shortfall is in any group of people eating vegan, vegetarian or low-protein diets: the review mentions 'chronic shortage in Met intake observed in vegans' but only as a one-line citation; its source was not opened."
+      ]
+    },
+    "kitchen": {
+      "id": "kitchen",
+      "kind": "kitchen",
+      "title": "Dal with roti or rice: why pairing helps",
+      "body": [
+        {
+          "t": "Cereal proteins are generally rich in methionine and cysteine but limited in lysine. Pulse proteins are the mirror image: rich in lysine, short of methionine and cysteine. Each fills the other's gap.",
+          "src": [
+            "bou:0",
+            "bou:1"
+          ]
+        },
+        {
+          "t": "In India's food tables, per 100 g of protein, whole wheat shows 1.75 g of methionine; the dals and beans we could read range from 0.68 g (dry peas) to 1.12 g (Bengal gram dal).",
+          "src": [
+            "ifct:1",
+            "ifct:4",
+            "ifct:2"
+          ]
+        },
+        {
+          "t": "A pig feeding study found the same direction: blends of pulse and cereal scored higher than the cereals alone. How we know: [[the evidence|cereal-pulse-evidence]].",
+          "src": [
+            "han:4"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The rice row of IFCT Table 8: its numbers did not extract cleanly from the PDF text, so rice is not quoted. The site's nutrient page lists rice 2.60 g per 100 g protein; we could not confirm it."
+      ]
+    },
+    "cereal-pulse-evidence": {
+      "id": "cereal-pulse-evidence",
+      "kind": "evidence",
+      "title": "How we know cereals and pulses complement each other",
+      "body": [
+        {
+          "t": "Two sources: a controlled pig feeding study and the printed Indian food tables.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [
+        {
+          "who": "Han F, Moughan PJ, Li J, Stroebinger N, Pang S",
+          "year": 2021,
+          "system": "Seven growing pigs with a surgical sample point at the end of the small intestine, fed cooked mung bean, adzuki bean, millet, adlay, two cereal-pulse blends and a protein-free diet over six 7-day periods.",
+          "did": "Measured how much of each amino acid was digested, then scored protein quality (DIAAS) for a child aged 6 months to 3 years.",
+          "found": "DIAAS was 76 for mung beans, 66 for adzuki beans, 19 for millet, 13 for adlay, 56 for mung-bean-plus-millet and 43 for adzuki-plus-adlay. For adzuki beans the limiting amino acids were the sulfur ones; for the cereals it was lysine.",
+          "caveats": [
+            {
+              "t": "The authors say these blends are still not 'good' protein sources, though better than the cereals alone.",
+              "src": [
+                "han:5"
+              ]
+            },
+            {
+              "t": "Pigs are used because human gut sampling is hard; the authors argue the two digest similarly.",
+              "src": [
+                "han:6"
+              ]
+            },
+            {
+              "t": "Millet and adlay are not the cereals of most Indian meals, and in this study lysine, not methionine, limited the cereals.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "han:0",
+            "han:2",
+            "han:1",
+            "han:3"
+          ]
+        },
+        {
+          "who": "ICMR-National Institute of Nutrition, Indian Food Composition Tables 2017, Table 8",
+          "year": 2017,
+          "system": "Amino acid profiles of foods analysed across regions of India, in g per 100 g protein.",
+          "did": "Printed table read for methionine in cereals, pulses, milk and fish.",
+          "found": "Whole wheat 1.75, Bengal gram dal 1.12, rajmah 0.97, moth bean 0.97, red gram dal 0.87, dry peas 0.68; whole cow's milk 2.28; sardine 3.15. Lysine runs the other way: 1.83 in whole wheat against 6.06 in Bengal gram dal.",
+          "caveats": [
+            {
+              "t": "Each row gives a mean with its spread across regions, for example wheat 1.75 with a spread of 0.21.",
+              "src": [
+                "ifct:1"
+              ]
+            },
+            {
+              "t": "The numbers were read from PDF text; the sardine row has no repeated column header, so its columns were matched from the table's main header.",
+              "src": [
+                "ifct:9"
+              ]
+            }
+          ],
+          "src": [
+            "ifct:0",
+            "ifct:1",
+            "ifct:2",
+            "ifct:5",
+            "ifct:3",
+            "ifct:6",
+            "ifct:4",
+            "ifct:7",
+            "ifct:8"
+          ]
+        }
+      ],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    },
+    "foods": {
+      "id": "foods",
+      "kind": "foods",
+      "title": "Methionine per 100 g of protein, not per plate",
+      "body": [
+        {
+          "t": "The bars show grams of methionine for every 100 g of protein in the food, as printed in India's food composition tables. This isolates quality of protein from how much you eat.",
+          "src": [
+            "ifct:0"
+          ]
+        },
+        {
+          "t": "Milk and fish protein carry about two to three grams of methionine per 100 g; cereals such as wheat nearer 1.75; the pulses 0.7 to 1.1. [[Why cereal and dal pair well|kitchen]].",
+          "src": [
+            "ifct:7",
+            "ifct:8",
+            "ifct:1",
+            "ifct:6"
+          ]
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": [
+        "The site's nutrient page lists sardine 3.00, rice 2.60, cow's milk 2.51 and wheat flour (atta) 1.77; the rows we could read give sardine 3.15, whole cow's milk 2.28 and whole wheat 1.75, so they do not agree. Please re-check the nutrient page against the printed tables."
+      ]
+    },
+    "word": {
+      "id": "word",
+      "kind": "word",
+      "title": "Where the name comes from",
+      "body": [
+        {
+          "t": "Methionine was first isolated in 1921 and named in 1925, as a short form of its chemical description, 2-amino-4-(methylthio)butanoic acid.",
+          "src": [
+            "wiki:9"
+          ]
+        },
+        {
+          "t": "Read the long name backwards: 'butanoic acid' is a four-carbon chain ending in a carboxyl group; '2-amino' puts an amine on the second carbon; '4-(methylthio)' hangs a methyl-sulfur group on the fourth. That is exactly the [[structure|structure]] on the first slide.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [],
+      "experiments": [],
+      "examples": [],
+      "caveats": [],
+      "media": null,
+      "gaps": []
+    }
+  },
+  "sources": {
+    "wiki": {
+      "title": "Methionine",
+      "authors": "Wikipedia contributors",
+      "year": 2026,
+      "venue": "Wikipedia, revision 1388665719 (2026-11-29)",
+      "url": "https://en.wikipedia.org/wiki/Methionine",
+      "licence": "CC BY-SA 4.0",
+      "read": "FULL",
+      "file": "WIKI-Methionine",
+      "quotes": [
+        "Methionine (symbol Met or M) () is an essential amino acid in humans.",
+        "It contains a carboxyl group (which is in the deprotonated −COO− form under biological pH conditions), an amino group (which is in the protonated −NH+3 form under biological pH conditions) located in α-position with respect to the carboxyl group, and an S-methyl thioether side chain, classifying it as a nonpolar, aliphatic amino acid.",
+        "Excluding the few exceptions where methionine may act as a redox sensor (e.g., methionine sulfoxide), methionine residues do not have a catalytic role. This is in contrast to cysteine residues, where the thiol group has a catalytic role in many proteins.",
+        "Cysteine and methionine are the two sulfur-containing proteinogenic amino acids.",
+        "The thioether within methionine does however have a minor structural role due to the stability effect of S/π interactions between the side chain sulfur atom and aromatic amino acids in one-third of all known protein structures.",
+        "This lack of a strong role is reflected in experiments where little effect is seen in proteins where methionine is replaced by norleucine, a straight hydrocarbon sidechain amino acid which lacks the thioether.",
+        "It has been conjectured that norleucine was present in early versions of the genetic code, but methionine intruded into the final version of the genetic code due to its role in the cofactor S-adenosylmethionine (rSAM).",
+        "Methionine is one of only two amino acids encoded by a single codon (AUG) in the standard genetic code (tryptophan, encoded by UGG, is the other).",
+        "In nuclear genes of eukaryotes and in Archaea, methionine is coded for by the start codon, meaning it indicates the start of the coding region and is the first amino acid produced in a nascent polypeptide during mRNA translation.",
+        "Methionine was first isolated in 1921 by John Howard Mueller. It is encoded by the codon AUG. It was named by Satoru Odake in 1925, as an abbreviation of its structural description 2-amino-4-(methylthio)butanoic acid."
+      ]
+    },
+    "cheS": {
+      "title": "ChEBI 15414: S-adenosyl-L-methionine (database record)",
+      "authors": "ChEBI (EMBL-EBI)",
+      "year": 2026,
+      "venue": "ChEBI database",
+      "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15414",
+      "licence": "CC BY 4.0",
+      "read": "DATABASE",
+      "file": "DB-chebi-15414",
+      "quotes": [
+        "A sulfonium compound that is the",
+        "{\"formula\": \"C15H23N6O5S\", \"charge\": 1"
+      ]
+    },
+    "cheM": {
+      "title": "ChEBI 16643: L-methionine (database record)",
+      "authors": "ChEBI (EMBL-EBI)",
+      "year": 2026,
+      "venue": "ChEBI database",
+      "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:16643",
+      "licence": "CC BY 4.0",
+      "read": "DATABASE",
+      "file": "DB-chebi-16643",
+      "quotes": [
+        "{\"formula\": \"C5H11NO2S\", \"charge\": 0"
+      ]
+    },
+    "ccd": {
+      "title": "RCSB PDB chemical component MET (methionine)",
+      "authors": "wwPDB Chemical Component Dictionary",
+      "year": 2026,
+      "venue": "RCSB PDB",
+      "url": "https://www.rcsb.org/ligand/MET",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "DB-ccd-MET",
+      "quotes": [
+        "[chem_comp|formula] C5 H11 N O2 S",
+        "[chem_comp|type] L-peptide linking"
+      ]
+    },
+    "mat1a": {
+      "title": "UniProtKB Q00266: S-adenosylmethionine synthase isoform type-1 (MAT1A), Homo sapiens",
+      "authors": "UniProt Consortium",
+      "year": 2026,
+      "venue": "UniProtKB",
+      "url": "https://www.uniprot.org/uniprotkb/Q00266/entry",
+      "licence": "CC BY 4.0",
+      "read": "DATABASE",
+      "file": "DB-uniprot-Q00266",
+      "quotes": [
+        "Catalyzes the formation of S-adenosylmethionine from methionine and ATP.",
+        "L-methionine + ATP + H2O = S-adenosyl-L-methionine + phosphate + diphosphate",
+        "Homotetramer (MAT-I); dimer of dimers",
+        "Methionine adenosyltransferase deficiency: An inborn error of metabolism resulting in isolated hypermethioninemia.",
+        "[TISSUE SPECIFICITY] Expressed in liver",
+        "Most patients have no clinical abnormalities, although some neurologic symptoms may be present in rare cases with severe loss of methionine adenosyltransferase activity."
+      ]
+    },
+    "mtr": {
+      "title": "UniProtKB Q99707: Methionine synthase (MTR), Homo sapiens",
+      "authors": "UniProt Consortium",
+      "year": 2026,
+      "venue": "UniProtKB",
+      "url": "https://www.uniprot.org/uniprotkb/Q99707/entry",
+      "licence": "CC BY 4.0",
+      "read": "DATABASE",
+      "file": "DB-uniprot-Q99707",
+      "quotes": [
+        "Catalyzes the transfer of a methyl group from methylcob(III)alamin (MeCbl) to homocysteine, yielding enzyme-bound cob(I)alamin and methionine in the cytosol",
+        "(6S)-5-methyl-5,6,7,8-tetrahydrofolate + L-homocysteine = (6S)-5,6,7,8-tetrahydrofolate + L-methionine",
+        "Homocystinuria-megaloblastic anemia, cblG type: An autosomal recessive inborn error of metabolism resulting from defects in the cobalamin-dependent pathway that converts homocysteine to methionine. It causes delayed psychomotor development, megaloblastic anemia, homocystinuria, and hypomethioninemia."
+      ]
+    },
+    "p2obv": {
+      "title": "RCSB PDB 2OBV: human S-adenosylmethionine synthetase 1 with its product",
+      "authors": "RCSB PDB",
+      "year": 2007,
+      "venue": "RCSB PDB entry",
+      "url": "https://www.rcsb.org/structure/2OBV",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "DB-pdb-2OBV",
+      "quotes": [
+        "Crystal structure of the human S-adenosylmethionine synthetase 1 in complex with the product",
+        "[entry|resolution] 2.05",
+        "To be Published"
+      ]
+    },
+    "p5a1i": {
+      "title": "RCSB PDB 5A1I: human MAT2A with SAM, adenosine, methionine and an ATP analogue",
+      "authors": "RCSB PDB",
+      "year": 2016,
+      "venue": "RCSB PDB entry",
+      "url": "https://www.rcsb.org/structure/5A1I",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "DB-5A1I-MET",
+      "quotes": [
+        "The structure of Human MAT2A in complex with SAM, Adenosine, Methionine and PPNP.",
+        "[entry|resolution] 1.09",
+        "Crystallography Captures Catalytic Steps in Human Methionine Adenosyltransferase Enzymes."
+      ]
+    },
+    "ifct": {
+      "title": "Indian Food Composition Tables 2017, Table 8: Amino Acid Profile (g per 100 g protein)",
+      "authors": "ICMR-National Institute of Nutrition (IFCT 2017)",
+      "year": 2017,
+      "venue": "ICMR-NIN",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "licence": "Published table; quoted rows only",
+      "read": "DATABASE",
+      "file": "IFCT2017-table8",
+      "quotes": [
+        "All values are expressed in g per 100g protein",
+        "A020 Wheat, whole (Triticum aestivum) 6 2.23±0.25 3.48±0.28 6.61±0.66 1.83±0.04 1.75±0.21",
+        "B001 Bengal gram, dal (Cicer arietinum) 6 2.39±0.34 4.25±0.26 6.91±0.65 6.06±0.52 1.12±0.31",
+        "B016 Moth bean (Vigna aconitifolia) 6 2.80±0.29 4.17±0.57 7.85±0.73 6.63±0.60 0.97±0.20",
+        "B017 Peas, dry (Pisum sativum) 6 2.34±0.09 3.87±0.46 7.02±0.38 7.12±0.51 0.68±0.19",
+        "B019 Rajmah, brown (Phaseolus vulgaris) 6 2.71±0.22 4.27±0.50 7.93±0.43 6.67±0.18 0.97±0.26",
+        "B021 Red gram, dal (Cajanus cajan) 6 3.16±0.27 3.42±0.43 6.73±0.56 6.16±0.28 0.87±0.22",
+        "L002 Milk, whole, Cow 6 2.04±0.45 4.79±0.19 9.76±0.14 5.79±0.93 2.28±0.21",
+        "P071 Sardine (Sardinella longiceps) 1 3.60 4.78 7.83 5.44 3.15",
+        "Food code Histidine Isoleucine Luecine Lysine Methionine"
+      ]
+    },
+    "fro": {
+      "title": "Vitamin B12, folate, and the methionine remethylation cycle: biochemistry, pathways, and regulation",
+      "authors": "Froese DS, Fowler B, Baumgartner MR",
+      "year": 2019,
+      "venue": "J Inherit Metab Dis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870592/",
+      "doi": "10.1002/jimd.12009",
+      "pmcid": "PMC13870592",
+      "licence": "CC BY-NC 4.0",
+      "read": "FULL",
+      "file": "PMC13870592",
+      "quotes": [
+        "Methionine synthase catalyzes the methyl‐Cbl dependent (re)methylation of homocysteine to methionine within the methionine cycle; a reaction required to produce this essential amino acid and generate S‐adenosylmethionine, the most important cellular methyl‐donor.",
+        "The methyl group of AdoMet can be donated to form a wide range of vitally important methylated compounds, for example, creatine, epinephrine, and sarcosine, as well as methylated DNA, RNA, and proteins.",
+        "The next step in the methionine cycle is the formation of AdoMet from methionine and adenosine triphosphate by methionine adenosyltransferase (MAT).",
+        "An estimated 1% of human genes encode MTs.62 These enzymes are involved in numerous cellular pathways and are responsible for methylation of metabolites, DNA, RNA, and proteins,63 including histones.64 Following transfer of the methyl‐group, S‐adenosylhomocysteine (AdoHcy) is formed.",
+        "To this end, AdoHcy is processed to homocysteine and adenosine by S‐adenosylhomocysteine hydrolase (AHCY).",
+        "Successful formation of homocysteine by AHCY completes the methionine cycle, creating a homocysteine molecule that can be remethylated by MS, or combined with serine to form cystathionine by cystathionine beta‐synthase as the first step in the transsulfuration pathway.",
+        "Increased concentrations of AdoMet result in allosteric inhibition of MTHFR104 and MAT2A105, 106 as well as concomitant activation of cystathionine β‐synthase,107 ensuring no new AdoMet is produced while excess homocysteine is released from the cycle.",
+        "This new sensor, SAMTOR, has a relatively low dissociation constant for AdoMet of ~7 μM and interacts with the Gap Activity TOward Rags 1 (GATOR1)‐complex associated with mammalian Target Of Rapamycin Complex 1 (mTORC1), the major regulator of cell growth and metabolism based on environmental cues,111 when intracellular AdoMet is depleted.",
+        "Since methionine and AdoMet production are closely related, SAMTOR has also been suggested to serve as the mTORC1 linked sensor of methionine starvation.",
+        "This is the most reduced and reactive Cbl form, which is primed to bind the methyl group from the substrate 5‐methyltetrahydrofolate and transfer it to homocysteine, forming methionine and tetrahydrofolate (THF) as products.",
+        "Loss of MS function, owing to mutation of the encoding gene MTR, is defined as the cblG defect.",
+        "This defect, or blocks in the synthesis of the cofactor MeCbl, results in accumulation of homocysteine (hyperhomocysteinemia, homocystinuria).",
+        "Alternatively, homocysteine may be remethylated by betaine homocysteine methyltransferase, an enzyme that is most strongly expressed in the liver and kidney66, 67 and may play a substantial role in production of methionine in those tissues."
+      ]
+    },
+    "ing": {
+      "title": "Lean Body Mass Harbors Sensing Mechanisms that Allow Safeguarding of Methionine Homeostasis",
+      "authors": "Ingenbleek Y",
+      "year": 2017,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622795/",
+      "doi": "10.3390/nu9091035",
+      "pmid": "28930162",
+      "pmcid": "PMC5622795",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC5622795",
+      "quotes": [
+        "Twenty canonical AAs have been identified in human proteins, of which eight are indispensable amino acids (IAAs), implying their obligatory supply in customary diets.",
+        "Cys can furnish part of the total SAA needs of mammals [2], thereby ensuring a sparing effect of at least half the dietary Met requirements [3].",
+        "Met has a molecular mass (MM) of 149.22 g/mol and is the sole IAA that provides S in dietary products that are currently consumed by humans.",
+        "Under well-balanced dietary regimens, the proportion of ingested Met incorporated into the biosynthesis of body proteins represents 80–90% of intake.",
+        "CBS, which governs the first step of the TS pathway, may condense Hcy to serine, forming cystathionine which in turn is converted by cystathionine-γ-lyase (CGL, EC 4.4.1.1.) to Cys and hydrogen sulfide (H2S) [15] with pyridoxal-5′-phosphate (PLP, vitamin B6) working as a co-factor for both CBS and CGL enzyme activities (Figure 1).",
+        "The dietary gap is documented by chronic shortage in Met intake observed in vegans [6], leading to the concept of unachieved replenishment of lean body mass (LBM) tissues [7].",
+        "Using World Health Organization criteria, 105 adult vegetarian subjects were recruited and stratified into stages I, II, and III of goitrous hyperplasia.",
+        "Results of the nutritional survey were the first to demonstrate that Met plasma values remained stable within the normal range at the expense of a gradual Hcy elevation, in contrast with the stepwise downregulation of the seven other IAAs [22].",
+        "These compensatory attempts are efficient and operate early as shown by mouse experiments indicating that liver CBS activity is downregulated by half whereas that of BHMT is nearly doubled after only 3 days of Met shortage [34].",
+        "We have collected data showing that, in contrast to the seven other IAAs, Met benefits from unique homeostatic mechanisms with survival value under conditions of chronic protein deprivation or excessive N body losses [4]."
+      ]
+    },
+    "sch": {
+      "title": "Start Codon Recognition in Eukaryotic and Archaeal Translation Initiation: A Common Structural Core",
+      "authors": "Schmitt E, Coureux PD, Monestier A, Dubiez E, Mechulam Y",
+      "year": 2019,
+      "venue": "Int J Mol Sci",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6412873/",
+      "doi": "10.3390/ijms20040939",
+      "pmid": "30795538",
+      "pmcid": "PMC6412873",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC6412873",
+      "quotes": [
+        "The most widespread mechanism for the discovery of the start codon is the scanning of the mRNA by a pre-initiation complex until the first AUG codon in a correct context is found.",
+        "The mechanism involves a pre-initiation complex (PIC) made up of the small ribosomal subunit bound to the ternary complex eIF2-GTP-Met-tRNAiMet (TC), the two small initiation factors eIF1 and eIF1A, as well as two proteins that have a more regulatory function in the process.",
+        "The AUG recognition stops the scanning, provokes a factor release and the assembly of an elongation-proficient 80S complex through large subunit joining, with the help of eIF5B and eIF1A (Figure 1).",
+        "The factor is specific to the initiator tRNA, strongly recognizes the esterified methionine group and prefers an A1-U72 base pair, as found in all eukaryotic or archaeal initiator tRNAs [46,47,48,49,50,51].",
+        "Early on, the crucial role of eIF2 in the start codon selection was brought to light from the identification of yeast mutants able to initiate translation on a non-AUG codon [52,53,54,55,56,57].",
+        "Further studies showed that correct pairing between the start codon and the Met-tRNAiMet anticodon induced the release from the ribosome of e/aIF2 in a GDP bound state.",
+        "In 2012, a 5 Å crystal structure of the TC (aIF2:GDPNP:Met-tRNA) was solved [69].",
+        "This structure showed that the initiator tRNA was essentially bound to aIF2 via the domain 3 of α and the domains I and II of γ, while the aIF2β subunit did not strongly contribute to the tRNA binding.",
+        "The initiator tRNA binding mode by aIF2 observed in the crystal structure was further supported by SAXS experiments and by a Kd value determination using aIF2 variants [48,49,69,71]."
+      ]
+    },
+    "msr": {
+      "title": "The Oxidized Protein Repair Enzymes Methionine Sulfoxide Reductases and Their Roles in Protecting against Oxidative Stress, in Ageing and in Regulating Protein Function",
+      "authors": "Lourenco Dos Santos S, Petropoulos I, Friguet B",
+      "year": 2018,
+      "venue": "Antioxidants (Basel)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6316033/",
+      "doi": "10.3390/antiox7120191",
+      "pmid": "30545068",
+      "pmcid": "PMC6316033",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC6316033",
+      "quotes": [
+        "Cysteine and methionine residues are the amino acids most sensitive to oxidation by reactive oxygen species.",
+        "Methionine oxidation, by the addition of an extra oxygen atom, leads to the generation of methionine sulfoxide.",
+        "Msrs in mammals constitute a group of four ubiquitous enzymes that catalyze the reduction of free and protein-derived methionine sulfoxides (MetO) to methionine (Met).",
+        "Methionine sulfoxide, on its turn, is reduced back to methionine by the methionine sulfoxide reductases enzymes that are then recycled by the thioredoxin/thioredoxin reductase system.",
+        "Surface-exposed methionine residues in proteins are more easily oxidized by ROS, such as H2O2, chloramines or HOCl, due to the presence of sulfur atoms.",
+        "Beside restoration of protein structure and function through the selective reduction of MetO within the polypeptide chain, protection against oxidative stress has been shown to also result from the cyclic reduction of protein surface exposed MetO by Msr enzymes, acting as a protein built-in antioxidant system [163].",
+        "Growth alteration and significant protein carbonyl accumulation were also observed in MsrA null yeast mutants when submitted to H2O2 treatment [91,92].",
+        "In agreement, overexpression of MsrA in this eukaryotic species reduced the levels of free and protein-bound MetO leading to increased resistance to toxic concentrations of H2O2 [93].",
+        "In mammals, paraquat injection decreased the survival of MsrA−/− mice comparing to MsrA+/+ or MsrA+/− mice [9].",
+        "MsrA null mutant mice present also higher level of protein carbonyls in the liver, kidney [99] and heart, correlated with mitochondria morphological changes in this last tissue [100].",
+        "Together, these studies suggest that methionine amino acid residues along with the Msr system constitute a potent antioxidant ROS scavenging system, preserving macromolecules in their reduced state and thus contributing to protein homeostasis and function while protecting different cell types and organisms from different kinds of oxidative stresses."
+      ]
+    },
+    "zei": {
+      "title": "Choline, Other Methyl-Donors and Epigenetics",
+      "authors": "Zeisel S",
+      "year": 2017,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5452175/",
+      "doi": "10.3390/nu9050445",
+      "pmid": "28468239",
+      "pmcid": "PMC5452175",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC5452175",
+      "quotes": [
+        "DNA and histone methylases are directly influenced by the availability of methyl-groups derived from diet (from choline/betaine, methyl-folate or methionine) because these are the precursors that are converted to the universal methyl-donor S-adenosylmethionine [24,25,26,27,28], needed for the methylation of cytosine in DNA or lysine in histones (epigenetic marks).",
+        "Some of the epigenetic mechanisms that modify gene expression without modifying the genetic code depend on the methylation of DNA or of histones;",
+        "That diet could modify DNA cytosine methylation was appreciated more than 40 years ago when it was observed that feeding rats a diet very low in choline and methionine resulted in the decreased methylation of cytosines in DNA of liver [29] which was correlated with changes in the expression of a variety of hepatic genes [30] and was linked to the spontaneous development of liver cancers on this diet [29,31,32].",
+        "Feeding pregnant Avy/A mice a diet high in choline, methionine, betaine, vitamin B12 and folic acid resulted in more offspring born that were brown and thin rather than possessing the normal yellow and fat phenotype for the Avy/A mouse.",
+        "These phenotypes were predicted by the methylation status of Avy (methylation of cytosines in the Avy gene acts to suppress gene expression) [18,33,34].",
+        "There was a critical period in early life during which the epigenetic marks were formed (in this case, the period before birth), and after this time, restoration of a control diet did not reverse them.",
+        "When pregnant Axin(Fu) mice were fed diets high in choline, methionine, betaine and vitamin B12, cytosines in the gene Axin(Fu) were hypermethylated, gene expression was suppressed and offspring had tails with fewer kinks [16]."
+      ]
+    },
+    "bb": {
+      "title": "Growth hormone signaling is necessary for lifespan extension by dietary methionine",
+      "authors": "Brown-Borg HM, Rakoczy SG, Wonderlich JA, Rojanathammanee L, Kopchick JJ, Armstrong V, Raasakka D",
+      "year": 2014,
+      "venue": "Aging Cell",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4244257/",
+      "doi": "10.1111/acel.12269",
+      "pmid": "25234161",
+      "pmcid": "PMC4244257",
+      "licence": "CC BY 3.0",
+      "read": "FULL",
+      "file": "PMC4244257",
+      "quotes": [
+        "Beginning at 8 weeks of age, three levels of methionine were provided to mice to represent a severe restriction (0.16%), approximately 50% reduction (0.43%) compared with standard rodent diets and more achievable in human diets, and an enriched level (1.3%) that remained below toxicity levels.",
+        "At the time of publication, 1/37 dwarf (1417 days) and 0/50 wild-type mice were alive in the 0.16% group, 0/35 dwarf and 0/46 wild-type mice were in the 0.43% group, and 1/39 dwarf (1359 days) and 0/47 wild-type mice were left in the 1.3% MET group.",
+        "All wild-type and GH transgenic mice lived longer when fed 0.16% methionine but not when fed higher levels.",
+        "In contrast, animals without growth hormone signaling due to hormone deficiency or resistance did not respond to altered levels of methionine in terms of lifespan, body weight, or food consumption.",
+        "Taken together, our results suggest that the presence of growth hormone is necessary to sense dietary methionine changes, thus strongly linking growth and lifespan to amino acid availability.",
+        "Limiting specific nutrients such as methionine in the diet also extends lifespan without reductions in food consumption, even when introduced midlife (Orentreich et al., 1993; Miller et al., 2005; Sun et al., 2009).",
+        "Median lifespan for Ames mice subjected to 0.16% MET was 859 days for dwarf (95% CI 686–974 days) and was 787 days for wild-type mice (95% CI 726–877 days; Fig.1A).",
+        "Wild-type mice exhibited median lifespans of 581 days of age (95% CI 512–647 days).",
+        "556 days (95% CI 505–649 days) for wild-type mice.",
+        "Median lifespan for dwarf mice consuming the 0.43% MET diet was 920 days (95% CI 799–1089 days)."
+      ]
+    },
+    "kos": {
+      "title": "Early-adult methionine restriction reduces methionine sulfoxide and extends lifespan in Drosophila",
+      "authors": "Kosakamoto H, Obata F, Kuraishi J, Aikawa H, Okada R, Johnstone JN, Onuma T, Piper MDW, Miura M",
+      "year": 2023,
+      "venue": "Nat Commun",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698029/",
+      "doi": "10.1038/s41467-023-43550-2",
+      "pmid": "38052797",
+      "pmcid": "PMC10698029",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC10698029",
+      "quotes": [
+        "Here, by using an exome-matched holidic medium, we show that decreasing Met levels to 10% extends Drosophila lifespan with or without decreasing total amino acid levels.",
+        "MetR during the first four weeks of adult life only robustly extends lifespan.",
+        "MetR in young flies induces the expression of many longevity-related genes, including Methionine sulfoxide reductase A (MsrA), which reduces oxidatively-damaged Met.",
+        "Loss of MsrA attenuates lifespan extension by early-adulthood MetR.",
+        "Under MetR, we observed an increase in the median lifespan of wild-type Canton-S females of up to 34.5%",
+        "In most cases, male flies do not exhibit large lifespan responses to dietary restriction.",
+        "We did not observe any lifespan extension in response to early or late MetR in wiso31 males",
+        "The mutant had a relatively longer lifespan than fertile females in the control diet, and MetR in the first four weeks did not increase female lifespan further, suggesting that reproduction is indispensable for lifespan extension during early MetR",
+        "We found 820 DEGs upon 24-hour feeding of the Met- diet in the young female gut.",
+        "In clear contrast, we found only 49 DEGs in the guts of aged females fed the same Met- diet, indicating a 94% reduction in the number of DEGs during ageing",
+        "Specific restriction of dietary Met has been reported to extend lifespan in rodents14,15.",
+        "Lifespan extension is mediated by sustained induction of the MetR-specific response gene Methionine sulfoxide reductase A (MsrA).",
+        "Given MetR-longevity is marginal in males, the MetSO levels may not be the limiting factor for male lifespan."
+      ]
+    },
+    "ols": {
+      "title": "Effects of dietary methionine and cysteine restriction on plasma biomarkers, serum fibroblast growth factor 21, and adipose tissue gene expression in women with overweight or obesity: a double-blind randomized controlled pilot study",
+      "authors": "Olsen T, Ovrebo B, Haj-Yasein N, Lee S, Svendsen K, Hjorth M, Bastani NE, Norheim F, Drevon CA, Refsum H, Vinknes KJ",
+      "year": 2020,
+      "venue": "J Transl Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065370/",
+      "doi": "10.1186/s12967-020-02288-x",
+      "pmid": "32160926",
+      "pmcid": "PMC7065370",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC7065370",
+      "quotes": [
+        "Of the 195 participants that were assessed for eligibility, 20 were randomly assigned, and 19 completed all study visits",
+        "We conducted a 7-day, double-blind, randomized controlled pilot intervention study",
+        "The diets differed only by methionine and cysteine content.",
+        "Plasma methionine and cystathionine and urinary total cysteine decreased, whereas FGF21 increased in the Met/Cys-low vs. Met/Cys-high group.",
+        "These results will aid in the design and implementation of future large-scale dietary interventions with methionine and cysteine restriction.",
+        "Our data suggest that dietary methionine and cysteine restriction may have beneficial effects on circulating biomarkers, including FGF21, and influence subcutaneous adipose tissue gene expression."
+      ]
+    },
+    "han": {
+      "title": "The Complementarity of Amino Acids in Cooked Pulse/Cereal Blends and Effects on DIAAS",
+      "authors": "Han F, Moughan PJ, Li J, Stroebinger N, Pang S",
+      "year": 2021,
+      "venue": "Plants (Basel)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8541063/",
+      "doi": "10.3390/plants10101999",
+      "pmid": "34685808",
+      "pmcid": "PMC8541063",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC8541063",
+      "quotes": [
+        "Seven growing pigs fitted with a T-cannula at the terminal ileum were allotted to a 7 × 6 incomplete Latin square with seven semi-synthetic diets (cooked mung bean, adzuki bean, millet, adlay, mung bean + millet, adzuki bean + adlay, and an N-free diet) and six 7-day periods.",
+        "For the child (6 months to 3 years), the most limiting AA in cooked mung bean was threonine, in cooked adzuki bean it was the sulfur AA (methionine + cysteine), and in the other cooked materials it was lysine or reactive lysine.",
+        "The DIAAS value was 76 for mung beans, 66 for adzuki beans, 19 for millet, 13 for adlay, 56 for MBM, and 43 for ABA.",
+        "The mixture of mung bean + millet (MBM) consisted of 32% mung bean and 68% millet, and the mixture of adzuki bean + adlay (ABA) consisted of 40% adzuki bean and 60% adlay.",
+        "In summary, the blending of cereals and pulses increases the overall protein quality, as determined by DIAAS and compared to the cereals given alone.",
+        "Although, for all age groups, the DIAAS values for the cereal and pulse blends (mung bean + millet, and adzuki bean + adlay) were considerably higher than those of the individual cereals, the MBM and ABA are not deemed to be “good” protein sources.",
+        "It is difficult to determine ileal amino acid digestibility in humans directly, and for this reason, the growing pig is often used to obtain such values, as a preferred animal model."
+      ]
+    },
+    "bou": {
+      "title": "Health Benefits of Cereal Grain- and Pulse-Derived Proteins",
+      "authors": "Bouchard J, Malalgoda M, Storsley J, Malunga L, Netticadan T, Thandapilly SJ",
+      "year": 2022,
+      "venue": "Molecules",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9229611/",
+      "doi": "10.3390/molecules27123746",
+      "pmid": "35744874",
+      "pmcid": "PMC9229611",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC9229611",
+      "quotes": [
+        "Most cereals are typically rich in glutamine, proline, leucine, methionine and cysteine while limited in essential amino acids lysine, tryptophan, threonine and valine [77].",
+        "Pulse proteins are complementary to cereal grain proteins, as they generally are rich in lysine, leucine, aspartic acid, glutamic acid and arginine but are deficient in methionine and cysteine [71]."
+      ]
+    },
+    "hcu": {
+      "title": "Homocystinuria: Advances in metabolic and molecular therapies targeting homocysteine pathways (Review)",
+      "authors": "Althubity AA",
+      "year": 2026,
+      "venue": "Mol Med Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612801/",
+      "doi": "10.3892/mmr.2025.13745",
+      "pmid": "41235668",
+      "pmcid": "PMC12612801",
+      "licence": "CC BY-NC-ND 4.0",
+      "read": "FULL",
+      "file": "PMC12612801",
+      "quotes": [
+        "Homocystinuria (HCU) is a rare genetic metabolic disorder that results from the deficiency of the enzyme cystathionine β-synthase (CBS), which is a key player in the metabolism of the amino acid methionine.",
+        "The transsulfuration pathway starts with the CBS enzyme, which catalyzes the conversion of homocysteine and serine into cystathionine, using pyridoxal 5′-phosphate (PLP), the active form of pyridoxine, as a cofactor.",
+        "Absolute deficiency or malfunction of CBS disrupts this pathway, leading to elevated blood and urine levels of homocysteine and methionine, and reduced cysteine levels (18).",
+        "Plasma tHcy levels combined with elevated methionine levels can distinguish CBS deficiency from other homocysteine-related disorders, such as remethylation defects, which usually present with high tHcy levels but low methionine levels.",
+        "Hyperhomocysteinemia damages the vascular endothelium, causing oxidative stress, inflammation and endothelial dysfunction, which leads to platelet activation and coagulation cascade dysregulation, markedly increasing the risk of arterial and venous thrombosis.",
+        "The global prevalence is estimated to be 1 in 300,000, although rates vary regionally with genetic mutation patterns and consanguinity.",
+        "In patients on methionine-restricted diets, the normalization of plasma methionine and tHcy levels indicates effective metabolic control.",
+        "In this reaction, homocysteine is remethylated to methionine, which is necessary for protein synthesis, through catalysis by MS, which requires B12 as a cofactor and employs 5-methyltetrahydrofolate produced by MTHFR as the methyl group donor (21)."
+      ]
+    }
+  },
+  "check": {
+    "by": "independent checker agent (relish-cardwave)",
+    "date": "2026-12-19",
+    "found": 11,
+    "fixed": 11
+  },
+  "leftOut": [
+    {
+      "claim": "Very high methionine intakes open a minor transamination route with toxic end products (nutrient page, refs 5 and 7)",
+      "why": "not found by a search of our full-text sources for 'transaminat'; refs 5 and 7 not opened"
+    },
+    {
+      "claim": "WHO/FAO/UNU 2007 and ICMR-NIN requirement figures for methionine (10 mg/kg/day etc.)",
+      "why": "TRS 935 and the ICMR note not opened in full; no requirement numbers used"
+    },
+    {
+      "claim": "Site food values sardine 3.00, rice 2.60, cow's milk 2.51, atta 1.77 g per 100 g protein",
+      "why": "IFCT rows read: sardine 3.15, whole cow's milk 2.28, whole wheat 1.75; rice and atta rows did not extract from the PDF; nutrient page should be re-checked"
+    },
+    {
+      "claim": "Orentreich 1993 original rat methionine-restriction paper and the other classic restriction studies",
+      "why": "only mentioned as cited in Brown-Borg 2014; originals not opened"
+    },
+    {
+      "claim": "Whether the first methionine is clipped off finished proteins; bacterial formylmethionine start",
+      "why": "not found by search of read texts; Wikipedia gives one sentence only"
+    },
+    {
+      "claim": "Original norleucine-for-methionine experiments and the SAM-origin conjecture",
+      "why": "Wikipedia summary only; originals not opened"
+    },
+    {
+      "claim": "Mechanism of methyl transfer step by step; how much methionine intake sets DNA methylation in people; SAMTOR as main sensor in people; mild raised homocysteine in healthy people",
+      "why": "not found in the read sources"
+    },
+    {
+      "claim": "Human lifespan or disease outcomes for methionine restriction",
+      "why": "not found by two PubMed Central searches (methionine restriction humans randomized trial; methionine restriction diet human feasibility adults)"
+    },
+    {
+      "claim": "PubChem record for methionine",
+      "why": "PubChem PUG is disallowed by its robots file; used ChEBI, wwPDB and UniProt instead"
+    }
+  ],
+  "wallsMet": [
+    "commons.wikimedia.org search API: 'too busy' error once (transient, not a wall); fetched the file by exact title instead",
+    "pubchem.ncbi.nlm.nih.gov PUG REST: disallowed by robots file, not used"
+  ],
+  "injection": []
+}

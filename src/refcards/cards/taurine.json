@@ -1,0 +1,1566 @@
+{
+ "schema": 1,
+ "id": "taurine",
+ "term": "Taurine",
+ "updated": "2026-12-19",
+ "attach": {
+  "nutrient": "taurine"
+ },
+ "base": {
+  "text": "[[Not a protein builder|notprotein]], yet [[among the most abundant amino acids|abundant]] in [[retina, heart and muscle|tissues]].",
+  "from": "src/nutrients/data/taurine.json#lede.real"
+ },
+ "carousel": [
+  {
+   "id": "tau-itself",
+   "slot": "itself",
+   "title": "An amino acid with a sulfur end",
+   "line": {
+    "t": "Taurine is tiny: two carbons, one nitrogen, three oxygens and a sulfur. It looks like an amino acid but is [[never built into protein|notprotein]].",
+    "src": [
+     "chebi:0",
+     "wk:0"
+    ]
+   },
+   "media": {
+    "type": "viewer",
+    "file": "/refcards/taurine/TAU-ideal.sdf",
+    "format": "sdf",
+    "label": "Taurine: amine at one end, sulfonate at the other",
+    "credit": "wwPDB Chemical Component Dictionary, TAU",
+    "licence": "CC0",
+    "url": "https://www.rcsb.org/ligand/TAU"
+   },
+   "layer": "zwitterion"
+  },
+  {
+   "id": "tau-bile",
+   "slot": "main-job",
+   "title": "A handle for bile",
+   "line": {
+    "t": "In the liver, taurine or glycine is fitted onto more than 95% of bile acids; the paired bile salts then help [[absorb dietary fat|bile]].",
+    "src": [
+     "baat:0",
+     "wu:10"
+    ]
+   },
+   "media": {
+    "type": "figure",
+    "name": "taurine-bile",
+    "figureSpec": "A bile acid drawn as a flat steroid ring with a short tail; a taurine unit (amine, two carbons, sulfonate) clicks onto the tail; label 'bile salt' and arrow into a gut tube. Facts shown: BAAT attaches taurine or glycine; more than 95% of bile acids are such amides; about 95% recycled (bile and enterohepatic quotes in the bile layer)."
+   },
+   "layer": "bile"
+  },
+  {
+   "id": "tau-other",
+   "slot": "other-jobs",
+   "title": "Water, calcium and a bleach shield",
+   "line": {
+    "t": "Cells hold taurine at 5 to 60 mM, where it [[helps manage volume and calcium|osmo]]; white cells' bleach, hypochlorous acid, is [[neutralised by it|hocl]]; and a nerve-cell channel [[answers to it|glycine]].",
+    "src": [
+     "wu:1",
+     "wk:3",
+     "mk:0",
+     "glr:0"
+    ]
+   },
+   "media": null,
+   "layer": "osmo"
+  },
+  {
+   "id": "tau-zeit",
+   "slot": "zeitgeist",
+   "title": "Energy drinks and the ageing buzz",
+   "line": {
+    "t": "A can may carry 750 to 1000 mg; mouse studies fuel longevity talk, yet two large human cohorts found [[no link|hype]] to dementia or diabetes.",
+    "src": [
+     "san:0",
+     "t2d:2",
+     "dem:0"
+    ]
+   },
+   "media": null,
+   "layer": "hype"
+  },
+  {
+   "id": "tau-short",
+   "slot": "short",
+   "title": "Who ends up short",
+   "line": {
+    "t": "Cats are the classic case; infants, people eating no animal foods and families with a broken taurine carrier are others. [[Cats first|cats]].",
+    "src": [
+     "lw:1",
+     "wu:16",
+     "wu:18",
+     "ull:4"
+    ]
+   },
+   "media": null,
+   "layer": "short"
+  },
+  {
+   "id": "tau-foods",
+   "slot": "foods",
+   "title": "From the sea and the animal",
+   "line": {
+    "t": "Fish, shellfish and meat carry it; the plants tested have none. A cohort's daily average is 126 to 226 mg.",
+    "src": [
+     "wu:19",
+     "t2d:3"
+    ]
+   },
+   "media": {
+    "type": "bars",
+    "unit": "mg taurine",
+    "rows": [
+     {
+      "label": "Energy drink, one 240 mL can (stated range)",
+      "value": 750,
+      "text": "750 to 1000 mg"
+     },
+     {
+      "label": "Average daily intake, Chinese cohort",
+      "value": 226.2,
+      "text": "226.2 mg"
+     },
+     {
+      "label": "Average daily intake, Swedish cohort",
+      "value": 126.5,
+      "text": "126.5 mg"
+     },
+     {
+      "label": "Dried beef, 30 g",
+      "value": 80.4,
+      "text": "80.4 mg"
+     }
+    ],
+    "note": "A serving beside two diets' daily averages: estimates from food questionnaires, not a food table.",
+    "src": [
+     "san:0",
+     "t2d:4",
+     "t2d:5",
+     "wu:21"
+    ]
+   },
+   "layer": "foods"
+  },
+  {
+   "id": "tau-word",
+   "slot": "word",
+   "title": "Named after the ox",
+   "line": {
+    "t": "From Latin taurus, bull: it was first isolated from ox bile in 1827.",
+    "src": [
+     "wk:7"
+    ]
+   },
+   "media": {
+    "type": "image",
+    "src": "/refcards/taurine/cow.jpg",
+    "alt": "A black and white dairy cow standing in a field.",
+    "w": 640,
+    "h": 427,
+    "credit": "Keith Weller, USDA (Wikimedia Commons)",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Cow_female_black_white.jpg"
+   },
+   "layer": "word"
+  }
+ ],
+ "layers": {
+  "notprotein": {
+   "id": "notprotein",
+   "kind": "explain",
+   "title": "What 'not a protein builder' means",
+   "body": [
+    {
+     "t": "Proteins are long chains made from twenty standard amino acids. An amino acid is a small molecule with an amine end and an acid end. 'Proteinogenic' just means 'used to build proteins'.",
+     "plain": true,
+     "src": []
+    },
+    {
+     "t": "Taurine is called a non-proteinogenic amino sulfonic acid: it looks like an amino acid, but its acid end is a sulfonic acid, with sulfur, not the usual carboxylic acid. It is [[a zwitterion|zwitterion]].",
+     "src": [
+      "wk:0"
+     ]
+    },
+    {
+     "t": "So it travels and works as a free molecule, not as part of a chain. In blood it is carried as a free amino acid until tissues take it up.",
+     "src": [
+      "wu:0"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "None of the papers we read states why the protein-building machinery skips taurine. The sulfonic-acid end is the visible difference, not a tested explanation.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "Why protein synthesis excludes taurine: not found by reading our saved texts; none of them addresses it."
+   ],
+   "media": null
+  },
+  "zwitterion": {
+   "id": "zwitterion",
+   "kind": "explain",
+   "title": "Charged at both ends",
+   "body": [
+    {
+     "t": "Taurine's amine end carries a positive charge and its sulfonate end a negative one, written H3N+CH2CH2SO3-. A molecule with both charges at once is a zwitterion. X-ray crystallography verified this form.",
+     "src": [
+      "wk:1"
+     ]
+    },
+    {
+     "t": "The sulfonic acid gives up its hydrogen very easily, so it stays charged at every pH found in the intestine. A carboxylic acid is far less eager.",
+     "src": [
+      "wk:2"
+     ]
+    },
+    {
+     "t": "Its formula is C2H7NO3S: two carbons, one nitrogen, three oxygens, one sulfur.",
+     "src": [
+      "chebi:0"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "'Carboxylic acid is far less eager' is our general-chemistry comparison; the source states only that the sulfonic acid's pKa is low.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "abundant": {
+   "id": "abundant",
+   "kind": "evidence",
+   "title": "How we know it is so abundant",
+   "body": [
+    {
+     "t": "Wu's review gathers tissue measurements: cells hold taurine at millimolar levels (5 to 60 mM), and skeletal muscle holds about 70% of the body's store.",
+     "src": [
+      "wu:1",
+      "wu:4"
+     ]
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Wu G (a review that gathers earlier measurements)",
+     "year": 2020,
+     "system": "Human tissue measurements, as described by Wu's 2020 review; the original papers were not opened",
+     "did": "The review lists how much taurine is found in each tissue and in the whole body.",
+     "found": "A 70-kg person has about 70 g of taurine. Skeletal muscle, heart, retina and placenta hold 15-20, 28-40, 20-35 and 20-35 mM, and muscle stores about 70% of the total.",
+     "caveats": [
+      {
+       "t": "These are ranges pulled from several earlier studies by a review, not one new experiment; the review does not list the individual studies' sample sizes.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "wu:2",
+      "wu:3",
+      "wu:4"
+     ]
+    }
+   ],
+   "gaps": [
+    "A tissue-by-tissue taurine measurement taken directly from primary papers: not found by our searches; we read the review that summarises them."
+   ],
+   "media": null
+  },
+  "tissues": {
+   "id": "tissues",
+   "kind": "pathway",
+   "title": "How taurine gets into the retina, heart and muscle",
+   "steps": [
+    {
+     "n": 1,
+     "t": "Taurine from food crosses the gut wall. A low-affinity carrier called [[PAT1|gut-uptake]] handles the big doses of a meal; a high-affinity one, [[TauT|tauT-structure]], catches the small amounts between meals.",
+     "where": "small intestine",
+     "src": [
+      "and:0"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Absorbed taurine is not broken down by the gut lining, so it enters the portal vein and the blood as a free molecule.",
+     "where": "gut wall to blood",
+     "src": [
+      "wu:5"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Cells pull it in with a carrier, TauT, that needs sodium and chloride ions. Its structure shows two sodium sites and one chloride site beside the taurine pocket.",
+     "where": "cell membrane",
+     "src": [
+      "du:0"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Inside, taurine is kept at levels from 5 to 60 mM, depending on the cell. When the carrier gene is broken, [[retinas degenerate|tauT-people]].",
+     "where": "inside the cell",
+     "src": [
+      "wu:1",
+      "ull:4"
+     ]
+    }
+   ],
+   "body": [
+    {
+     "t": "The next layers open the experiments behind each step.",
+     "plain": true,
+     "src": []
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Step 3 says TauT needs the ions; the structure paper shows where they sit, and the uptake experiments are summarised in the next layers. We did not read an energy account of the move.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "gut-uptake": {
+   "id": "gut-uptake",
+   "kind": "evidence",
+   "title": "Two carriers in the gut: how it was shown",
+   "body": [
+    {
+     "t": "PAT1 is a low-affinity, high-capacity carrier that does not need sodium or chloride; TauT needs both and is high-affinity but low-capacity. The authors suggest PAT1 does bulk uptake during a meal and TauT catches the rest between meals.",
+     "src": [
+      "and:1",
+      "and:3"
+     ]
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Anderson CM, Howard A, Walters JR, Ganapathy V, Thwaites DT",
+     "year": 2009,
+     "system": "Frog (Xenopus) eggs given the gene for one carrier at a time, human intestinal Caco-2 cell layers, and human duodenal and ileal biopsy samples",
+     "did": "They tested each carrier alone in frog eggs, then measured Caco-2 uptake while changing ions and taurine level, then looked for carrier messenger RNA in biopsies.",
+     "found": "PAT1 and TauT each moved taurine with opposite habits. In Caco-2 layers TauT dominated at low taurine, PAT1 at dietary levels. Both were detected in both gut regions.",
+     "caveats": [
+      {
+       "t": "Caco-2 is a cancer-derived cell line, and the biopsy work measured messenger RNA, the carrier's blueprint, not the carrier protein itself.",
+       "ours": true
+      },
+      {
+       "t": "PAT1 has a relatively low affinity for taurine, so it only dominates when gut taurine is high; the authors tie this to concentrations typical of a diet rather than measuring them in the gut.",
+       "src": [
+        "and:2",
+        "and:0"
+       ]
+      }
+     ],
+     "src": [
+      "and:3",
+      "and:4"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "tauT-structure": {
+   "id": "tauT-structure",
+   "kind": "evidence",
+   "title": "The carrier's pocket, atom by atom",
+   "body": [
+    {
+     "t": "A 2025 team froze the human taurine carrier (TauT) with taurine inside and took pictures with an electron microscope. The pocket is lined by four of the protein's twelve membrane helices, and taurine's sulfonate oxygens bind nearby residues and a sodium ion.",
+     "src": [
+      "du:1"
+     ]
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Du B, Cheng L, Xie J, Chen L, Yan K",
+     "year": 2025,
+     "system": "Human TauT protein made in mammalian cells, purified in detergent with an engineered tag, imaged by cryo-electron microscopy; point mutants tested for transport in HEK293 cells and for binding by microscale thermophoresis",
+     "did": "They solved TauT's shape with taurine, with taurine-like molecules, and with inhibitors, then swapped single amino acids around the pocket to see which mattered.",
+     "found": "One oxygen of taurine's sulfonate touches a sodium ion and residues Gly57 and Phe58; other oxygens bond Gly62, Tyr138 and Ser402. Alanine swaps at Phe58, Phe300 and Glu406 weakened binding, and at Tyr138 and Ser402 binding was undetectable.",
+     "caveats": [
+      {
+       "t": "The binding assay was run with three independent biological replicates, which is a small number; the paper shows them as mean with standard error.",
+       "src": [
+        "du:2"
+       ]
+      },
+      {
+       "t": "The protein was built with part of a different transporter swapped in so it could be imaged ('epitope transfer'); the authors show it still transports but it is not the untouched protein.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "du:3",
+      "du:4"
+     ]
+    },
+    {
+     "who": "Du B, Cheng L, Xie J, Chen L, Yan K",
+     "year": 2025,
+     "system": "Same TauT, with single-point mutants at the ion-binding residues, taurine uptake measured",
+     "did": "They changed the amino acids that hold the sodium ions and measured whether taurine still got in.",
+     "found": "Changing Asn63, Ser301 or Asn333, which hold the Na1 sodium ion, destroyed transport completely; the paper says changes at the Na2-site residues Asp401 and Ser402 weakened it.",
+     "caveats": [
+      {
+       "t": "The Na2-site result is given in the paper only by a supplementary figure that we did not open; we rely on the main-text statement.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "du:5"
+     ]
+    }
+   ],
+   "gaps": [
+    "A structure of a taurine-bound carrier from a person with SLC6A6 disease: not found by a search of PDB entries linked from UniProt P31641 (45 listed); we did not open each one."
+   ],
+   "media": null
+  },
+  "tauT-people": {
+   "id": "tauT-people",
+   "kind": "evidence",
+   "title": "When the carrier gene is broken, in people",
+   "body": [
+    {
+     "t": "The human gene for the taurine carrier is SLC6A6. Its UniProt entry lists a recessive disease with low plasma taurine, childhood-onset retinal degeneration and heart muscle disease.",
+     "src": [
+      "tt:0"
+     ]
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Ullah M, Rehman AU, Shetty M, Allen MD, Ullah E, Signorini SG, des Roziers CB, Grijalva RM, Rashid A, Munir A, Porretta AP, Valente EM, Agather AR, Dimopoulos I, Hufnagel RB, Malandain E, Coursimault J, Ansar M, Antonarakis SE, Superti-Furga A, Jan S, Brooks BP, Calzetti G, Guan B, Quinodoz M, Henry LK, Rivolta C",
+     "year": 2025,
+     "system": "7 affected and 10 unaffected people in 4 unrelated families with early-onset retinal disease; their DNA read, and the carrier variants tested in cells",
+     "did": "They read the families' genes, checked which variants travelled with the disease, then put each variant into cells and measured radioactive taurine uptake and how much carrier reached the cell surface.",
+     "found": "All affected people carried two broken copies of SLC6A6. One variant, Thr249Ile, lost all transport; another, Ala294Thr, put 94% less carrier on the surface, and patients' own cells moved 99% less taurine.",
+     "caveats": [
+      {
+       "t": "Seven affected people in four families is a very small group, and the families come from four different countries.",
+       "ours": true
+      },
+      {
+       "t": "The authors suggest oral taurine may be a viable investigational therapy; it was not tested in this study.",
+       "src": [
+        "ull:0"
+       ]
+      }
+     ],
+     "src": [
+      "ull:1",
+      "ull:2",
+      "ull:3"
+     ]
+    }
+   ],
+   "gaps": [
+    "Whether taurine treatment helps these patients: not found by reading this paper, which proposes it as investigational only."
+   ],
+   "media": null
+  },
+  "synth": {
+   "id": "synth",
+   "kind": "pathway",
+   "title": "How the body makes a little taurine",
+   "steps": [
+    {
+     "n": 1,
+     "t": "Cysteine, a sulfur amino acid that the body gets from methionine, is the starting material.",
+     "where": "liver",
+     "src": [
+      "wu:6"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "An iron-using enzyme, cysteine dioxygenase (CDO1), adds molecular oxygen to cysteine to make cysteine sulfinic acid. This is the rate-limiting step.",
+     "where": "liver cell",
+     "src": [
+      "cdo:0"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "A vitamin-B6-dependent enzyme, CSAD, snips off the acid group (as carbon dioxide) to make hypotaurine.",
+     "where": "liver cell",
+     "src": [
+      "csad:0",
+      "csad:1"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Hypotaurine is oxidised to taurine by the enzyme FMO1.",
+     "where": "liver cell",
+     "src": [
+      "rea:0"
+     ]
+    }
+   ],
+   "body": [
+    {
+     "t": "In humans this chain runs at a very low rate. Our liver's CSAD activity is about a thousand times lower than a rat's, so a healthy adult may make only about 50 to 125 mg a day, and [[how little we make|ev-synth]] is part of why infants and people eating no animal foods are watched. Cats are low for a different reason: their own two liver enzymes are weak.",
+     "src": [
+      "wu:7",
+      "wu:9",
+      "lw:0"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "'Vitamin B6' is our label for pyridoxal 5'-phosphate, the cofactor named in the database record.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "ev-synth": {
+   "id": "ev-synth",
+   "kind": "evidence",
+   "title": "Evidence for the slow human route",
+   "body": [
+    {
+     "t": "Two kinds of evidence: a cell experiment that shows which enzymes the route needs, and measurements that compare human liver with rat liver.",
+     "plain": true,
+     "src": []
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Jurkowska H, Stipanuk MH, Hirschberger LL, Roman HB",
+     "year": 2015,
+     "system": "Primary hepatocytes (liver cells) from mice, with and without the cysteine dioxygenase gene, grown in dishes for 24 and 48 hours",
+     "did": "They cultured liver cells from normal and Cdo1-knockout mice, and added propargylglycine, a drug that blocks some sulfur-metabolism enzymes.",
+     "found": "Knockout cells had less hypotaurine and taurine. The drug at 2 mM cut intracellular taurine from 10.25 to 2.53 nmol per mg protein at 24 hours, suggesting it blocks the decarboxylase step.",
+     "caveats": [
+      {
+       "t": "Mouse cells in a dish, not humans; and propargylglycine also blocks another enzyme, cystathionine gamma-lyase, so the authors only suggest the decarboxylase step.",
+       "src": [
+        "jur:0"
+       ]
+      }
+     ],
+     "src": [
+      "jur:1",
+      "jur:2"
+     ]
+    },
+    {
+     "who": "Measurements by Sturman and Hayes (1980) and Jacobsen and Smith (1968), as described by Wu G",
+     "year": 2020,
+     "system": "Human and rat liver enzyme activity, and human taurine balance, as summarised in Wu's 2020 review; the original papers were not opened",
+     "did": "The review reports comparisons of the liver enzyme CSAD between rat and young and adult men, and an estimate of human daily synthesis.",
+     "found": "Human liver CSAD activity is about three orders of magnitude (about a thousandfold) lower than in rats; a healthy adult may make 50-125 mg of taurine a day.",
+     "caveats": [
+      {
+       "t": "A review's summary of 1968 and 1980 work; the sample sizes and methods were not checked by us.",
+       "ours": true
+      },
+      {
+       "t": "The review says the range depends on protein intake, nutritional status and liver enzyme activity.",
+       "src": [
+        "wu:8"
+       ]
+      }
+     ],
+     "src": [
+      "wu:9",
+      "wu:7"
+     ]
+    }
+   ],
+   "gaps": [
+    "The 1968 and 1980 measurements themselves: not found by our open-text search; we cite the review that describes them."
+   ],
+   "media": null
+  },
+  "bile": {
+   "id": "bile",
+   "kind": "pathway",
+   "title": "Taurine as a handle on bile acids",
+   "steps": [
+    {
+     "n": 1,
+     "t": "In liver cells, bile acids are joined to taurine or glycine to make bile salts.",
+     "where": "liver cell",
+     "src": [
+      "wu:10"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "The enzyme BAAT bonds either taurine or glycine onto a bile acid, forming an amide. More than 95% of bile acids carry one of these two.",
+     "where": "liver cell",
+     "src": [
+      "baat:0"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "These bile salts go into the gut and help absorb fats. They cannot cross the early gut wall, because that part lacks their carriers.",
+     "where": "small intestine",
+     "src": [
+      "wu:11"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "About 95% are taken back at the last part of the small intestine and returned to the liver: the enterohepatic circulation. A small fraction is cut apart by gut microbes' enzymes, releasing taurine.",
+     "where": "end of small intestine",
+     "src": [
+      "wu:12",
+      "wu:24"
+     ]
+    }
+   ],
+   "body": [
+    {
+     "t": "Because so much is recycled, running short takes time: the review says it generally takes a prolonged period, such as months, to induce a taurine deficiency. What [[running short|short]] looks like is in the next layer, and the animal work is [[here|cats]].",
+     "src": [
+      "wu:13"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Where bile acids come from (cholesterol) is not stated in the sources we saved, so the steps start at the taurine joining.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "An experiment measuring bile-salt changes in taurine-short people: not found by our open-text searches."
+   ],
+   "media": null
+  },
+  "osmo": {
+   "id": "osmo",
+   "kind": "explain",
+   "title": "Taurine and the water inside cells",
+   "body": [
+    {
+     "t": "Water moves across a cell's skin toward whichever side has more dissolved particles; this is osmosis. A cell that stores a lot of one small molecule can hold its water and its volume steady.",
+     "plain": true,
+     "src": []
+    },
+    {
+     "t": "A 2012 review of laboratory research discussed taurine as an osmolyte, a molecule that regulates cell volume, and its movement of calcium.",
+     "src": [
+      "wk:3"
+     ]
+    },
+    {
+     "t": "Wu's list of taurine's roles includes calcium signalling, fluid balance in cells and photoreceptor activity in the retina.",
+     "src": [
+      "wu:14"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The sources we read name these roles; none gives a human experiment that isolates the water-holding role.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "A human experiment isolating taurine's osmolyte role: not found by our open-text searches."
+   ],
+   "media": null
+  },
+  "hocl": {
+   "id": "hocl",
+   "kind": "explain",
+   "title": "A shield against the body's own bleach",
+   "body": [
+    {
+     "t": "White blood cells called neutrophils make hypochlorous acid (the chemical in household bleach) to kill microbes. Taurine reacts with it to make taurine chloramine, which is more stable and less toxic.",
+     "src": [
+      "mk:0",
+      "mk:3"
+     ]
+    },
+    {
+     "t": "The authors call this the best established antioxidant action of taurine; the mechanism behind other antioxidant claims remains unclear.",
+     "src": [
+      "mk:2",
+      "mk:1"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "This review summarises mostly laboratory work on cells and animals; we did not read the primary experiments.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "glycine": {
+   "id": "glycine",
+   "kind": "explain",
+   "title": "A brain brake that also answers to taurine",
+   "body": [
+    {
+     "t": "A zebrafish glycine receptor, a chloride channel on nerve cells, is opened by glycine and also by taurine. Its job is to turn down neuron excitability.",
+     "src": [
+      "glr:0",
+      "glr:1"
+     ]
+    },
+    {
+     "t": "Wu's review lists taurine among the inhibitory neurotransmitters of the central nervous system.",
+     "src": [
+      "wu:15"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The record is for a zebrafish protein; we did not open the human receptor's record.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "Human glycine receptor response to taurine: not found by our searches (we read the zebrafish record only)."
+   ],
+   "media": null
+  },
+  "hype": {
+   "id": "hype",
+   "kind": "puzzle",
+   "title": "Energy drinks and the ageing buzz: what is known",
+   "body": [
+    {
+     "t": "Energy drinks carry roughly 750 to 1000 mg of taurine in a 240 mL can. They also carry caffeine, which has been tied to feeling more energetic, so the taurine part is hard to separate.",
+     "src": [
+      "san:0",
+      "san:8"
+     ]
+    },
+    {
+     "t": "A review found no documented positive or negative health effects at the amounts used in energy drinks.",
+     "src": [
+      "wk:4"
+     ]
+    },
+    {
+     "t": "The longevity story comes from [[mouse, worm and monkey work|ev-aging]]. In people, so far, [[large studies find no link|ev-cohorts]] to dementia or diabetes, and [[trials of capsules|ev-trials]] are short.",
+     "src": [
+      "dem:0",
+      "t2d:2",
+      "san:3",
+      "bp:1"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "What would settle it: a long randomised trial in people, with taurine alone, and measures of ageing, not just blood markers. We found none in the full texts we read.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "A human randomised trial of taurine for lifespan or ageing: not found by our open-text searches."
+   ],
+   "media": null
+  },
+  "ev-aging": {
+   "id": "ev-aging",
+   "kind": "evidence",
+   "title": "The ageing experiments in animals",
+   "body": [
+    {
+     "t": "Blood taurine falls as animals age. The idea is that topping it up might delay age-related problems.",
+     "src": [
+      "san:1"
+     ]
+    }
+   ],
+   "experiments": [
+    {
+     "who": "A study in Science, as described by Santulli G, Kansakar U, Varzideh F, Mone P, Jankauskas SS, Lombardi A (review)",
+     "year": 2023,
+     "system": "Mice (and, in the same description, worms and middle-aged rhesus monkeys) given taurine; described in a 2023 open review; the Science paper itself was not opened",
+     "did": "Mice were fed 15 to 30 mg of taurine a day, depending on age, and compared with controls.",
+     "found": "Lifespan rose by about 10%, with better muscle endurance and strength. Taurine-fed worms lived longer; monkeys had lower body weight, less liver damage and denser bones.",
+     "caveats": [
+      {
+       "t": "The review itself says mouse doses equal 3 to 6 g for an 80-kg person, a scaling rather than a human test.",
+       "src": [
+        "san:2"
+       ]
+      },
+      {
+       "t": "We read the review's description only, so sample sizes and controls are not checked by us.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "san:3",
+      "san:4"
+     ]
+    },
+    {
+     "who": "Work on Slc6a6 knockout mice, as described by Santulli et al. (review)",
+     "year": 2023,
+     "system": "Mice lacking the taurine carrier gene Slc6a6, and aged normal mice given taurine for 10 months; described in the same review",
+     "did": "Researchers looked at ageing markers in mice that cannot take up taurine, and counted senescent (worn-out, non-dividing) cells in taurine-fed old mice.",
+     "found": "Knockout mice had a drastically shorter lifespan and high senescence markers in bone and liver. Taurine-fed aged mice had about half as many senescent cells in brain, gut and muscle.",
+     "caveats": [
+      {
+       "t": "Fewer senescent cells is a marker; the review does not claim it proves healthier ageing in people.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "san:5",
+      "san:6"
+     ]
+    }
+   ],
+   "gaps": [
+    "The primary 2023 Science paper in open full text: not found by the open-text channels we used, so we describe it only through an open review."
+   ],
+   "media": null
+  },
+  "ev-cohorts": {
+   "id": "ev-cohorts",
+   "kind": "evidence",
+   "title": "Do people who eat more taurine get less dementia or diabetes?",
+   "body": [
+    {
+     "t": "A cohort study follows many people for years, records what they eat, and counts who later gets a disease. It can show a link; it cannot show cause.",
+     "plain": true,
+     "src": []
+    },
+    {
+     "t": "One oddity: [[blood levels barely follow food|puzzle-plasma]].",
+     "plain": true,
+     "src": []
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Zhang N, Borne Y, Hagberg E, Palmqvist S, Glans I, Ottosson F, Samuelsson J, Nagga K, Hansson O, Duarte JMN, Sonestedt E",
+     "year": 2025,
+     "system": "27,786 people in the Malmo Diet and Cancer Study, followed for a median of 25 years; plasma taurine measured in 3,693 of them",
+     "did": "Taurine intake was estimated from a diet history; dementia cases came from the national patient register and were checked by memory-clinic physicians.",
+     "found": "3,224 people developed dementia. For follow-up to 2014 (validated diagnoses) the highest fifth of taurine intake had a hazard ratio of 0.97 (95% CI 0.83-1.12) for all-cause dementia versus the lowest fifth: no difference.",
+     "caveats": [
+      {
+       "t": "Diet was self-reported, and taurine intake was calculated from food tables rather than measured.",
+       "src": [
+        "dem:1"
+       ]
+      },
+      {
+       "t": "Plasma taurine was only weakly correlated with intake, so intake may not reflect the body's taurine.",
+       "src": [
+        "dem:2"
+       ]
+      }
+     ],
+     "src": [
+      "dem:3",
+      "dem:4"
+     ]
+    },
+    {
+     "who": "Zhang S, Borne Y, Xu X, Gu Y, Wu H, Zhang Q, Liu L, Ottosson F, Duarte JM, Ma L, Niu K, Sonestedt E",
+     "year": 2026,
+     "system": "23,456 adults in a Chinese cohort (median follow-up 4.2 years) and 24,241 in the Swedish Malmo cohort (24.6 years)",
+     "did": "Habitual taurine intake and, in a Swedish subsample, plasma taurine were compared with who later developed type 2 diabetes.",
+     "found": "Comparing the extreme quarters of intake, hazard ratios were 0.96 (0.73-1.25) in China and 1.08 (0.96-1.21) in Sweden; pooled 1.06 (0.95-1.18): no association.",
+     "caveats": [
+      {
+       "t": "Diet was recorded once at baseline; the authors note habits tend to stay stable but cannot track changes.",
+       "src": [
+        "t2d:0"
+       ]
+      },
+      {
+       "t": "The Chinese follow-up was only about four years, much shorter than the Swedish one.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "t2d:1",
+      "t2d:2"
+     ]
+    }
+   ],
+   "gaps": [
+    "A cohort showing a protective link of dietary taurine: not found among the full texts we read; two null results do not exclude a small effect or a real one in sub-groups."
+   ],
+   "media": null
+  },
+  "ev-trials": {
+   "id": "ev-trials",
+   "kind": "evidence",
+   "title": "Capsule trials and blood pressure",
+   "body": [
+    {
+     "t": "Randomised trials give some people taurine and others a look-alike without it, which separates cause from coincidence far better than cohorts do. A 2024 meta-analysis pooled 25 of them.",
+     "src": [
+      "bp:0"
+     ]
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Tzang CC, Chi LY, Lin LH, Lin TY, Chang KV, Wu WT, Ozcakar L",
+     "year": 2024,
+     "system": "A meta-analysis of 25 randomised trials, 1,024 participants, taurine at 0.5 to 6 g a day for 5 to 365 days",
+     "did": "They pooled blood pressure, fasting blood sugar and blood fat results across trials.",
+     "found": "Taurine groups had on average 3.999 mmHg lower systolic blood pressure (95% CI -7.293 to -0.706) and 1.509 mmHg lower diastolic.",
+     "caveats": [
+      {
+       "t": "Most trials lasted no more than two months, with only a few up to a year; the authors call for longer studies.",
+       "src": [
+        "bp:1"
+       ]
+      },
+      {
+       "t": "Trials differed in who was enrolled (many were people with heart failure on other medicines), so the authors report heterogeneity; for systolic pressure it was large (I-squared 84.9).",
+       "src": [
+        "bp:2",
+        "bp:6",
+        "bp:7",
+        "bp:5"
+       ]
+      }
+     ],
+     "src": [
+      "bp:3",
+      "bp:4",
+      "bp:5"
+     ]
+    }
+   ],
+   "gaps": [
+    "A trial longer than a year in healthy people: not found among the trials this meta-analysis lists in our read."
+   ],
+   "media": null
+  },
+  "short": {
+   "id": "short",
+   "kind": "short",
+   "title": "Who ends up short of taurine, and why",
+   "body": [
+    {
+     "t": "Humans make little taurine ([[how the body makes it|synth]]) and rely partly on food; the cat is the clearest case ([[the cat evidence|cats]]), but the five groups below have different reasons.",
+     "src": [
+      "wu:22"
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "who": "Cats",
+     "why": "Cats make little taurine from cysteine because two liver enzymes, CDO and CSAD, are low in activity, so they need it from animal food.",
+     "what": "Cats short on taurine develop a weak, stretched heart (dilated cardiomyopathy), central retinal degeneration with blindness, deafness and poor reproduction.",
+     "src": [
+      "lw:0",
+      "lw:1"
+     ]
+    },
+    {
+     "who": "Infants and children",
+     "why": "They do not make enough even when they get enough raw materials; human milk carries taurine.",
+     "what": "Low supply is linked, in the review's account, to retinal degeneration in children that supplements corrected.",
+     "src": [
+      "wu:16",
+      "wu:23",
+      "wu:17"
+     ]
+    },
+    {
+     "who": "People who eat no animal foods",
+     "why": "Taurine is absent from the plants tested.",
+     "what": "Wu calls them at increased risk; we found no reported case of disease from a low-taurine diet in our sources.",
+     "src": [
+      "wu:18"
+     ]
+    },
+    {
+     "who": "People with a broken taurine-carrier gene",
+     "why": "Two faulty copies of SLC6A6 stop cells taking up taurine.",
+     "what": "Early-onset retinal degeneration in the families studied, with low plasma taurine.",
+     "src": [
+      "ull:4"
+     ]
+    },
+    {
+     "who": "A few dog breeds",
+     "why": "A small share of Newfoundlands seem to make less taurine, possibly from gene mutations; golden retrievers on protein-restricted diets are also more prone to deficiency.",
+     "what": "Taurine deficiency in 1.3 to 2.5% of Newfoundlands fed balanced diets.",
+     "src": [
+      "lw:2"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Cat and child facts here come from reviews; the original feeding studies were not opened (see the cats layer).",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "A human case of dietary taurine deficiency in an adult on a plant-only diet: not found by our open-text searches."
+   ],
+   "media": null
+  },
+  "cats": {
+   "id": "cats",
+   "kind": "evidence",
+   "title": "The cat evidence, and where sources differ",
+   "body": [
+    {
+     "t": "Cats are the textbook case. Their milk has the highest taurine of the domestic mammals compared, and every cat food must carry it.",
+     "src": [
+      "lw:3",
+      "lw:5"
+     ]
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Cat studies as described by Li P, Wu G (review)",
+     "year": 2023,
+     "system": "Cats and kittens fed diets with or without taurine, as summarised in a 2023 open review; the original feeding papers were not opened",
+     "did": "The review reports what happens when cats lack taurine, and what a mother cat's low taurine does to her young.",
+     "found": "Deficiency causes dilated cardiomyopathy and eye damage; mothers on 0.05% taurine or less had early embryonic losses and foetal defects.",
+     "caveats": [
+      {
+       "t": "Sources disagree on what reverses: Wu says retinal damage in cats and children can be corrected by taurine; Wikipedia says that, unlike the heart condition, central retinal degeneration is not reversible.",
+       "src": [
+        "wk:5"
+       ]
+      },
+      {
+       "t": "Both are secondary accounts; we did not open the original studies. See [[the disagreement|puzzle-reverse]].",
+       "ours": true
+      }
+     ],
+     "src": [
+      "lw:4",
+      "lw:1",
+      "wu:17"
+     ]
+    }
+   ],
+   "gaps": [
+    "The original feeding studies in cats and the 1987 heart-failure paper: not found by the open-text channels used; not opened."
+   ],
+   "media": null
+  },
+  "foods": {
+   "id": "foods",
+   "kind": "foods",
+   "title": "Where taurine comes from in food",
+   "body": [
+    {
+     "t": "Taurine is in animal foods and absent from the plants tested, such as maize, potatoes, soy, wheat flour and white rice.",
+     "src": [
+      "wu:19",
+      "wu:25"
+     ]
+    },
+    {
+     "t": "In two large cohorts the main sources were fish and shellfish, then red meat, then poultry. The review names seaweed and shellfish as the richest.",
+     "src": [
+      "t2d:3",
+      "san:7"
+     ]
+    },
+    {
+     "t": "Heat partly destroys it in baking and boiling, which matters for pet food.",
+     "src": [
+      "wk:6"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Published food values vary widely: Wu notes reported amounts may differ 10 to 50 times between papers.",
+     "src": [
+      "wu:20"
+     ]
+    }
+   ],
+   "gaps": [
+    "A per-food table of human taurine content from primary sources: not found among open texts we read; the bars show intakes, not a food table."
+   ],
+   "media": null
+  },
+  "word": {
+   "id": "word",
+   "kind": "word",
+   "title": "A name from the ox",
+   "body": [
+    {
+     "t": "Taurine is named after the Latin taurus, bull or ox, because it was first isolated from ox bile in 1827 by Friedrich Tiedemann and Leopold Gmelin.",
+     "src": [
+      "wk:7"
+     ]
+    },
+    {
+     "t": "Its chemical name taurine was first used in 1838 by H. Demarcay.",
+     "src": [
+      "wk:8"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Wu's review spells the first isolators 'Tiedermann and Gmelin' and calls them Austrian; Wikipedia says German; we kept the spelling used by Wikipedia and left out the nationality.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "puzzle-plasma": {
+   "id": "puzzle-plasma",
+   "kind": "puzzle",
+   "title": "Why does blood taurine barely follow what people eat?",
+   "body": [
+    {
+     "t": "In the Malmo cohort, plasma taurine was only weakly correlated with reported intake. The authors suggest the body's own regulation and other metabolic factors may matter more than diet alone.",
+     "src": [
+      "dem:5"
+     ]
+    },
+    {
+     "t": "Within one analysis, serum taurine was even slightly negatively associated with dietary taurine intake.",
+     "src": [
+      "dem:6"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Known: food tables are crude and blood was a single sample. Not known: whether tissue stores, kidney handling or our own synthesis dominate. A controlled feeding study with repeated blood and urine samples would settle part of it.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "A direct measurement of how tissue taurine tracks diet in humans: not found by our open-text searches."
+   ],
+   "media": null
+  },
+  "puzzle-reverse": {
+   "id": "puzzle-reverse",
+   "kind": "puzzle",
+   "title": "Can taurine undo the eye damage? Our sources disagree",
+   "body": [
+    {
+     "t": "Wu's review says retinal degeneration in cats and children can be corrected with taurine.",
+     "src": [
+      "wu:17"
+     ]
+    },
+    {
+     "t": "Wikipedia says that, unlike the heart condition, central retinal degeneration in cats is not reversible.",
+     "src": [
+      "wk:5"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Possible reason, ours: it may depend on how early the taurine is given and how much retina is already lost. Settling it needs the original feeding and treatment papers, which we did not open.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "The original cat and child treatment papers: not found by the open-text channels used; not opened."
+   ],
+   "media": null
+  }
+ },
+ "sources": {
+  "wu": {
+   "title": "Important roles of dietary taurine, creatine, carnosine, anserine and 4-hydroxyproline in human nutrition and health",
+   "authors": "Wu G",
+   "year": 2020,
+   "venue": "Amino Acids",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7088015/",
+   "doi": "10.1007/s00726-020-02823-6",
+   "pmid": "32072297",
+   "pmcid": "PMC7088015",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC7088015",
+   "quotes": [
+    "Taurine is transported in blood as a free amino acid for uptake by extra-intestinal tissues",
+    "Concentrations of taurine in mammalian and avian cells range from 5 to 60 mM, depending on species and cell type",
+    "A 70-kg person has ~ 70 g taurine",
+    "Human skeletal muscle, heart, retina, and placenta contain 15–20, 28–40, 20–35, and 20–35 mM taurine",
+    "skeletal muscle is the major site (about 70%) of taurine storage in the 70-kg adult",
+    "Absorbed taurine is not degraded by the intestinal mucosa and, therefore, enters the portal circulation",
+    "Taurine is synthesized from cysteine, a product of methionine catabolism, in the liver of many mammals",
+    "a healthy adult may synthesize 50–125 mg taurine per day",
+    "Depending on the dietary intake of protein, nutritional status, and hepatic enzyme activity",
+    "because the activity of hepatic cysteinesulfinate decarboxylase (a key enzyme in taurine synthesis) is about three orders of magnitude lower in the young and adult men than that in rats",
+    "to conjugate bile acids to form bile salts in the liver that facilitate intestinal absorption of dietary lipids",
+    "The bile salts are not absorbed by the proximal small intestine (duodenum, jejunum and proximal ileum) due to the lack of their apical transporters",
+    "About 95% of the liver-derived bile salts and bile acids are absorbed primarily by the distal ileum into the portal circulation",
+    "Thus, it generally takes a prolonged period of time (e.g., months) to induce a taurine deficiency in humans and animals.",
+    "a regulator of modulation of Ca2+ signaling, fluid homeostasis in cells, and retinal photoreceptor activity",
+    "an inhibitory neurotransmitter in the central nervous system (CNS)",
+    "Infants and children do not sufficiently synthesize taurine despite adequate provision of its precursors in diets",
+    "retinal degeneration in cats (Hayes et al. 1975) and children (Geggel et al. 1985) that can be corrected with taurine supplementation",
+    "individuals who consume only plant-source foods but no animal products are at increased risk for taurine deficiency",
+    "taurine, carnosine, anserine, and creatine are absent from all plants",
+    "However, their reported values are highly inconsistent in the literature and may differ by 10–50 fold",
+    "30 g of dried beef can provide 80.4 mg taurine",
+    "In humans, the rate of taurine synthesis from methionine and cysteine is exceedingly low in comparison with rats",
+    "Taurine is abundant in the milk of mammals (e.g., 0.4 mM in human, 0.8 mM in mouse, and 2.8 mM in cats)",
+    "a small fraction of them are hydrolyzed (and thus deconjugated) by microbial bile salt hydrolases to form bile acids and taurine",
+    "absent from all plants [e.g., corn grains, peanuts, pistachio nuts, potatoes, soybeans, sweet potatoes, wheat flour, and white rice"
+   ]
+  },
+  "lw": {
+   "title": "Amino acid nutrition and metabolism in domestic cats and dogs",
+   "authors": "Li P, Wu G",
+   "year": 2023,
+   "venue": "J Anim Sci Biotechnol",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9942351/",
+   "doi": "10.1186/s40104-022-00827-8",
+   "pmid": "36803865",
+   "pmcid": "PMC9942351",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC9942351",
+   "quotes": [
+    "young and adult cats have a limited ability to synthesize taurine from cysteine due to low activities of cysteine dioxygenase and cysteinesulfinic acid decarboxylase",
+    "taurine deficiency results in dilated cardiomyopathy, heart failure, central retinal degeneration, blindness, deafness, and poor reproduction",
+    "a small proportion (1.3%–2.5%) of the Newfoundland dogs fed commercially available balanced diets exhibit a deficiency of taurine possibly due to gene mutations",
+    "Thus, all foods for cats must include sufficient taurine.",
+    "A deficiency of maternal dietary taurine (≤ 0.05%) causes early embryonic resorptions and fetal defects in cats",
+    "concentrations of both taurine and arginine in feline milk are the greatest among domestic mammals"
+   ]
+  },
+  "san": {
+   "title": "Functional Role of Taurine in Aging and Cardiovascular Health: An Updated Overview",
+   "authors": "Santulli G, Kansakar U, Varzideh F, Mone P, Jankauskas SS, Lombardi A",
+   "year": 2023,
+   "venue": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10574552/",
+   "doi": "10.3390/nu15194236",
+   "pmid": "37836520",
+   "pmcid": "PMC10574552",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC10574552",
+   "quotes": [
+    "The presence of taurine in many energy drinks and sports supplements (~750–1000 mg in a can of 240 mL) is most likely due to its purported role in enhancing athletic performance",
+    "Levels of taurine have been shown to decline as we age, and offsetting this loss with a taurine supplement might delay the development of age-related health problems",
+    "These doses would be equivalent to 3 to 6 g of taurine for an 80-kg body weight",
+    "when mice received taurine supplements, their lifespans increased by approximately 10% compared to the control group",
+    "The monkeys had lower body weights, reduced signs of liver damage, and denser bones",
+    "Deletion of Slc6a6 (sodium- and chloride-dependent taurine transporter) resulted in a drastic shortening of the lifespan of mice",
+    "led to a reduction of senescent cells by a factor of two in the brain, gut and muscle",
+    "Foods that contain the highest levels of taurine come from the sea and include seaweed and shellfish",
+    "However, these energy drinks also contain caffeine, which has been previously linked to perceived energy boosts"
+   ]
+  },
+  "du": {
+   "title": "Molecular basis of human taurine transporter uptake and inhibition",
+   "authors": "Du B, Cheng L, Xie J, Chen L, Yan K",
+   "year": 2025,
+   "venue": "Nat Commun",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12339982/",
+   "doi": "10.1038/s41467-025-62857-w",
+   "pmid": "40789850",
+   "pmcid": "PMC12339982",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "FULL",
+   "file": "PMC12339982",
+   "quotes": [
+    "Two sodium ion binding sites (Na1 and Na2 sites) and one chloride ion binding site are discernible",
+    "The central binding cavity of taurine is sculpted by TM1, TM3, TM6, and TM8.",
+    "Assays were conducted with three independent biological replicates (n = 3).",
+    "one oxygen atom of the sulfo group of taurine interacts with Na+ at the Na1 site and this same oxygen atom also forms interactions with the residues Gly57 and Phe58 in TM1",
+    "alanine substitutions of Phe58, Phe300, and Glu406 reduced the taurine binding to varying extents, while Tyr138 and Ser402 alanine mutants exhibited undetectable binding of taurine",
+    "the substitution of Asn63, Ser301, and Asn333 with either alanine or aspartate, which fails to coordinate sodium ions at the Na1 site, results in a complete loss of function"
+   ]
+  },
+  "ull": {
+   "title": "Early-Onset Retinopathy in Patients With Variants in SLC6A6 Leading to Impaired Taurine Transport",
+   "authors": "Ullah M, Rehman AU, Shetty M, Allen MD, Ullah E, Signorini SG, des Roziers CB, Grijalva RM, Rashid A, Munir A, Porretta AP, Valente EM, Agather AR, Dimopoulos I, Hufnagel RB, Malandain E, Coursimault J, Ansar M, Antonarakis SE, Superti-Furga A, Jan S, Brooks BP, Calzetti G, Guan B, Quinodoz M, Henry LK, Rivolta C",
+   "year": 2025,
+   "venue": "JAMA Ophthalmol",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12679424/",
+   "doi": "10.1001/jamaophthalmol.2025.4875",
+   "pmid": "41343195",
+   "pmcid": "PMC12679424",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC12679424",
+   "quotes": [
+    "suggesting oral taurine supplementation may be a viable investigational therapy for patients with SLC6A6-related disease",
+    "In this cohort study, 7 affected and 10 unaffected individuals from 4 unrelated families",
+    "the p.(Thr249Ile) variant displayed a complete loss of function compared with wildtype TauT",
+    "indicating that most of the p.(Ala294Thr) variant misfolds and fails to traffic to the plasma membrane",
+    "Impaired TauT function was associated with disrupted taurine transport and early-onset retinal degeneration"
+   ]
+  },
+  "and": {
+   "title": "Taurine uptake across the human intestinal brush-border membrane is via two transporters: H+-coupled PAT1 (SLC36A1) and Na+- and Cl--dependent TauT (SLC6A6)",
+   "authors": "Anderson CM, Howard A, Walters JR, Ganapathy V, Thwaites DT",
+   "year": 2009,
+   "venue": "J Physiol",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2669967/",
+   "doi": "10.1113/jphysiol.2008.164228",
+   "pmid": "19074966",
+   "pmcid": "PMC2669967",
+   "licence": "not stated in the saved copy (open on PMC)",
+   "read": "FULL",
+   "file": "PMC2669967",
+   "quotes": [
+    "Under physiological conditions, Cl−-dependent TauT-mediated uptake predominates at low taurine concentrations, whereas at higher concentrations typical of diet, Cl−-independent PAT1-mediated uptake is the major absorptive mechanism.",
+    "PAT1 may be responsible for bulk taurine uptake during a meal whereas TauT may be important for taurine supply to the intestinal epithelium and for taurine capture between meals.",
+    "PAT1 has a relatively low affinity for taurine",
+    "PAT1 (SLC36A1) is a H+-coupled, pH-dependent, Na+- and Cl−-independent, low-affinity, high-capacity transporter for taurine and β-alanine",
+    "Real-time PCR analysis of human duodenal and ileal biopsy samples demonstrates that PAT1, TauT and ATB0,+ mRNA are expressed in each tissue but to varying degrees."
+   ]
+  },
+  "jur": {
+   "title": "Propargylglycine inhibits hypotaurine/taurine synthesis and elevates cystathionine and homocysteine concentrations in primary mouse hepatocytes",
+   "authors": "Jurkowska H, Stipanuk MH, Hirschberger LL, Roman HB",
+   "year": 2015,
+   "venue": "Amino Acids",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4429143/",
+   "doi": "10.1007/s00726-015-1948-7",
+   "pmid": "25772816",
+   "pmcid": "PMC4429143",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC4429143",
+   "quotes": [
+    "suggesting that it strongly inhibits cysteinesulfinate decarboxylase",
+    "hepatocytes isolated from cysteine dioxygenase knockout mice (Cdo1−/−) had lower levels of hypotaurine and taurine than Cdo1 +/+ hepatocytes",
+    "from 10.25 ± 5.00 observed in control, to 2.53 ± 0.68 nmol/mg protein (24 h of culture)"
+   ]
+  },
+  "dem": {
+   "title": "Taurine Intake, Plasma Taurine Concentration, and Dementia Risk: Findings From the Malmo Diet and Cancer Study",
+   "authors": "Zhang N, Borne Y, Hagberg E, Palmqvist S, Glans I, Ottosson F, Samuelsson J, Nagga K, Hansson O, Duarte JMN, Sonestedt E",
+   "year": 2025,
+   "venue": "J Neurochem",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12623682/",
+   "doi": "10.1111/jnc.70298",
+   "pmid": "41250277",
+   "pmcid": "PMC12623682",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "FULL",
+   "file": "PMC12623682",
+   "quotes": [
+    "No significant associations were found between dietary taurine intake or plasma taurine concentrations and the risk of all-cause dementia, AD, or VaD.",
+    "dietary intake data were self‐reported, making them susceptible to recall bias and misreporting",
+    "we observed only weak correlations between plasma taurine concentrations and dietary intake",
+    "Over a median 25‐year follow‐up, 3224 participants developed dementia.",
+    "HR for follow‐up till 2014: 0.97; 95% CI, 0.83–1.12",
+    "we observed only weak correlations between plasma taurine concentrations and dietary intake, suggesting that endogenous regulation and other metabolic factors may play a more prominent role in determining circulating taurine concentrations than diet alone",
+    "Serum taurine level was negatively associated with dietary taurine intake (r: −0.033, p = 0.044)"
+   ]
+  },
+  "t2d": {
+   "title": "Habitual Taurine Intake and Plasma Taurine Concentration Are Not Associated With Risk of Incident Type 2 Diabetes",
+   "authors": "Zhang S, Borne Y, Xu X, Gu Y, Wu H, Zhang Q, Liu L, Ottosson F, Duarte JM, Ma L, Niu K, Sonestedt E",
+   "year": 2026,
+   "venue": "J Nutr",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13814766/",
+   "doi": "10.1016/j.tjnut.2026.101818",
+   "pmid": "42697512",
+   "pmcid": "PMC13814766",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC13814766",
+   "quotes": [
+    "First, exposure data were collected once at baseline",
+    "The corresponding pooled multivariable HR (95% CI) was 1.06 (0.95, 1.18).",
+    "Neither habitual taurine intake nor plasma taurine concentration was associated with risk of incident T2D in population-based settings.",
+    "the primary dietary sources of taurine were fish and shellfish, followed in descending order by unprocessed red meat and then poultry",
+    "The estimated mean habitual taurine intake was 226.2 ± 155.1 mg/d",
+    "the estimated taurine intake in the MDC cohort (126.5 ± 49.1 mg/d)"
+   ]
+  },
+  "bp": {
+   "title": "Taurine reduces the risk for metabolic syndrome: a systematic review and meta-analysis of randomized controlled trials",
+   "authors": "Tzang CC, Chi LY, Lin LH, Lin TY, Chang KV, Wu WT, Ozcakar L",
+   "year": 2024,
+   "venue": "Nutr Diabetes",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11099170/",
+   "doi": "10.1038/s41387-024-00289-z",
+   "pmid": "38755142",
+   "pmcid": "PMC11099170",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC11099170",
+   "quotes": [
+    "Our analysis included 1024 participants from 25 RCTs.",
+    "the majority of included studies on taurine’s effects typically have short durations, lasting no more than two months",
+    "The observed heterogeneity has the potential to attenuate the true effect of taurine",
+    "SBP (weighted mean difference [WMD] = −3.999 mmHg, 95% confidence interval [CI] = −7.293 to −0.706, p = 0.017)",
+    "The daily dosage of taurine in the studies ranged from 0.5 g/day to 6 g/day, with follow-up periods varying between 5 and 365 days",
+    "Taurine supplementation significantly reduced SBP compared to the control group (WMD = −3.999 mmHg, 95% CI = −7.293 to −0.706, p = 0.017, I2 = 84.949)",
+    "individuals with diabetes and obesity, although at high risk for metabolic diseases, may not necessarily be diagnosed with specific disorders",
+    "a large number of the included studies focus on patients with heart failure"
+   ]
+  },
+  "mk": {
+   "title": "Taurine and inflammatory diseases",
+   "authors": "Marcinkiewicz J, Kontny E",
+   "year": 2014,
+   "venue": "Amino Acids",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3894431/",
+   "doi": "10.1007/s00726-012-1361-4",
+   "pmid": "22810731",
+   "pmcid": "PMC3894431",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC3894431",
+   "quotes": [
+    "its reaction with HOCl results in generation of taurine chloramine (TauCl), a more stable and less toxic anti-inflammatory mediator",
+    "but the mechanism underlying its antioxidant activity remains unclear",
+    "The best established antioxidant action of taurine is neutralization of hypochlorous acid (HOCl)",
+    "generated by the neutrophil myeloperoxidase (MPO)–halide system"
+   ]
+  },
+  "wk": {
+   "title": "Taurine (Wikipedia article, revision 1387247349)",
+   "authors": "Wikipedia contributors",
+   "year": 2026,
+   "venue": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Taurine",
+   "doi": "",
+   "pmid": "",
+   "pmcid": "",
+   "licence": "CC BY-SA 4.0",
+   "read": "FULL",
+   "file": "WIKI-Taurine",
+   "quotes": [
+    "is a non-proteinogenic amino sulfonic acid widely distributed in mammalian tissues and organs",
+    "Taurine exists as a zwitterion H3N+CH2CH2SO−3, as verified by X-ray crystallography.",
+    "The sulfonic acid has a low pKa ensuring that it is fully ionized to the sulfonate at the pHs found in the intestinal tract.",
+    "A 2012 review of laboratory research discussed taurine as an osmolyte regulating cell volume and calcium transport",
+    "A 2008 review found no documented reports of negative or positive health effects associated with the amount of taurine used in energy drinks",
+    "Unlike central retinal degeneration, the heart condition is reversible with supplementation.",
+    "Taurine is partially destroyed by heat in processes such as baking and boiling.",
+    "It is named after Latin taurus, meaning bull or ox, as it was first isolated from ox bile in 1827 by German scientists Friedrich Tiedemann and Leopold Gmelin.",
+    "Another German scientist Von H. Demarcay first used its common chemical name Taurine in 1838"
+   ]
+  },
+  "chebi": {
+   "title": "Taurine (ChEBI CHEBI:15891)",
+   "authors": "ChEBI curators (EMBL-EBI)",
+   "year": 2026,
+   "venue": "ChEBI database",
+   "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15891",
+   "licence": "CC BY 4.0",
+   "read": "DATABASE",
+   "file": "DB-chebi-15891",
+   "quotes": [
+    "\"formula\": \"C2H7NO3S\""
+   ]
+  },
+  "baat": {
+   "title": "UniProtKB Q14032 (BAAT, bile acid-CoA:amino acid N-acyltransferase, human)",
+   "authors": "UniProt Consortium",
+   "year": 2026,
+   "venue": "UniProtKB",
+   "url": "https://www.uniprot.org/uniprotkb/Q14032/entry",
+   "licence": "CC BY 4.0",
+   "read": "DATABASE",
+   "file": "DB-uniprot-Q14032",
+   "quotes": [
+    "More than 95% of the BAs are N-acyl amidates with glycine and taurine"
+   ]
+  },
+  "csad": {
+   "title": "UniProtKB Q9Y600 (CSAD, cysteine sulfinic acid decarboxylase, human)",
+   "authors": "UniProt Consortium",
+   "year": 2026,
+   "venue": "UniProtKB",
+   "url": "https://www.uniprot.org/uniprotkb/Q9Y600/entry",
+   "licence": "CC BY 4.0",
+   "read": "DATABASE",
+   "file": "DB-uniprot-Q9Y600",
+   "quotes": [
+    "3-sulfino-L-alanine + H(+) = hypotaurine + CO2",
+    "[COFACTOR] pyridoxal 5'-phosphate CHEBI:597326"
+   ]
+  },
+  "cdo": {
+   "title": "UniProtKB Q16878 (CDO1, cysteine dioxygenase type 1, human)",
+   "authors": "UniProt Consortium",
+   "year": 2026,
+   "venue": "UniProtKB",
+   "url": "https://www.uniprot.org/uniprotkb/Q16878/entry",
+   "licence": "CC BY 4.0",
+   "read": "DATABASE",
+   "file": "DB-uniprot-Q16878",
+   "quotes": [
+    "Rate-limiting enzyme of the cysteine catabolic process to taurine, which catalyzes the oxidation of cysteine to cysteine sulfinic acid with addition of molecular dioxygen"
+   ]
+  },
+  "glr": {
+   "title": "UniProtKB O93430 (glycine receptor subunit alphaZ1, zebrafish)",
+   "authors": "UniProt Consortium",
+   "year": 2026,
+   "venue": "UniProtKB",
+   "url": "https://www.uniprot.org/uniprotkb/O93430/entry",
+   "licence": "CC BY 4.0",
+   "read": "DATABASE",
+   "file": "DB-uniprot-O93430",
+   "quotes": [
+    "Activated by glycine and taurine.",
+    "Plays an important role in the down-regulation of neuronal excitability."
+   ]
+  },
+  "rea": {
+   "title": "Reactome R-HSA-1614635: Sulfur amino acid metabolism (contained events)",
+   "authors": "Reactome",
+   "year": 2026,
+   "venue": "Reactome ContentService",
+   "url": "https://reactome.org/content/detail/R-HSA-1614635",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "DB-reactome-R-HSA-1614635",
+   "quotes": [
+    "FMO1:FAD oxidizes HTAU to TAU"
+   ]
+  },
+  "tt": {
+   "title": "UniProtKB P31641 (SLC6A6, sodium- and chloride-dependent taurine transporter, human)",
+   "authors": "UniProt Consortium",
+   "year": 2026,
+   "venue": "UniProtKB",
+   "url": "https://www.uniprot.org/uniprotkb/P31641/entry",
+   "licence": "CC BY 4.0",
+   "read": "DATABASE",
+   "file": "DB-uniprot-P31641",
+   "quotes": [
+    "Hypotaurinemic retinal degeneration and cardiomyopathy: An autosomal recessive disorder characterized by low plasma taurine, childhood-onset progressive retinal degeneration, and cardiomyopathy."
+   ]
+  }
+ },
+ "check": {
+  "by": "independent checker agent (relish-cardwave)",
+  "date": "2026-12-19",
+  "found": 22,
+  "fixed": 22
+ }
+}

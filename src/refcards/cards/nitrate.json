@@ -1,0 +1,985 @@
+{
+  "schema": 1,
+  "id": "nitrate",
+  "term": "Dietary nitrate",
+  "updated": "2026-12-19",
+  "attach": {
+    "nutrient": "nitrate"
+  },
+  "base": {
+    "text": "[[Leafy greens and beets|nt-foods]], turned into [[nitric oxide|nt-no]] by [[bacteria on your tongue|nt-oral]].",
+    "from": "src/nutrients/data/nitrate.json#lede.real"
+  },
+  "carousel": [
+    {
+      "id": "nt-itself",
+      "slot": "itself",
+      "title": "One nitrogen, three oxygens",
+      "line": {
+        "t": "Nitrate is a small [[charged particle|nt-structure]]: one nitrogen with three oxygens and a single negative charge.",
+        "src": [
+          "s1:0",
+          "s1:1"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/nitrate/NO3-ideal.sdf",
+        "format": "sdf",
+        "label": "The nitrate ion",
+        "credit": "wwPDB Chemical Component Dictionary, NO3",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/NO3"
+      },
+      "layer": "nt-structure"
+    },
+    {
+      "id": "nt-main",
+      "slot": "main-job",
+      "title": "A loop through your own mouth",
+      "line": {
+        "t": "Nitrate goes from blood into spit, where mouth bacteria turn it into nitrite, a step toward [[nitric oxide|nt-no]].",
+        "src": [
+          "s2:0"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "nitrate-enterosalivary-loop",
+        "figureSpec": "Draw a loop: leaf/beet on a plate -> gut -> blood -> salivary gland (nitrate about 10x more concentrated in spit than plasma, s4:1) -> tongue bacteria (nitrate -> nitrite, s2:0) -> swallow -> stomach/blood (nitrite -> nitric oxide where low-oxygen or acidic, s2:2) -> vessel widens (s2:12). Label each arrow with the quoted fact."
+      },
+      "layer": "nt-oral"
+    },
+    {
+      "id": "nt-zeit",
+      "slot": "zeitgeist",
+      "title": "Beetroot juice for runners",
+      "line": {
+        "t": "Beetroot juice is the famous nitrate drink. In one small run trial, the beetroot group was about 41 seconds faster over 5 km, but the [[result fell short|nt-sport]] of the usual cut-off.",
+        "src": [
+          "s9:1"
+        ]
+      },
+      "media": null,
+      "layer": "nt-sport"
+    },
+    {
+      "id": "nt-short-slide",
+      "slot": "short",
+      "title": "Whose mouth does less of it",
+      "line": {
+        "t": "A week of antiseptic mouthwash nearly stopped the mouth's nitrate-to-nitrite step in one study.",
+        "src": [
+          "s2:17",
+          "s2:5"
+        ]
+      },
+      "media": null,
+      "layer": "nt-short"
+    },
+    {
+      "id": "nt-kitchen-slide",
+      "slot": "kitchen",
+      "title": "Boil the greens, lose some nitrate",
+      "line": {
+        "t": "Soaking and boiling cut nitrate in leafy greens; Swiss chard lost about a third boiled and nearly half soaked and boiled. [[See the test|nt-kitchen]].",
+        "src": [
+          "s6:1",
+          "s6:6"
+        ]
+      },
+      "media": null,
+      "layer": "nt-kitchen"
+    },
+    {
+      "id": "nt-foods-slide",
+      "slot": "foods",
+      "title": "Where it comes from",
+      "line": {
+        "t": "About 80% of dietary nitrate comes from vegetables; rocket, radish, spinach and chard top one survey. [[More|nt-foods]].",
+        "src": [
+          "s4:0",
+          "s4:10"
+        ]
+      },
+      "media": null,
+      "layer": "nt-foods"
+    }
+  ],
+  "layers": {
+    "nt-structure": {
+      "id": "nt-structure",
+      "kind": "explain",
+      "title": "What nitrate is",
+      "body": [
+        {
+          "t": "Nitrate is written NO3-: one nitrogen atom with three oxygen atoms around it, and one extra electron that gives the whole group a single negative charge. A group of atoms with a charge is called an ion.",
+          "src": [
+            "s1:0",
+            "s1:1"
+          ]
+        },
+        {
+          "t": "A group of atoms with a charge is called an ion. Blood carries nitrate round the body, and the salivary glands pull it out of the blood by [[active transport|nt-saliva]], meaning cells spend energy to move it.",
+          "src": [
+            "s2:1"
+          ]
+        }
+      ],
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/nitrate/NO3-ideal.sdf",
+        "format": "sdf",
+        "label": "The nitrate ion: nitrogen in the centre, three oxygens around it",
+        "credit": "wwPDB Chemical Component Dictionary, NO3",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/NO3"
+      }
+    },
+    "nt-foods": {
+      "id": "nt-foods",
+      "kind": "foods",
+      "title": "Where nitrate in food comes from",
+      "body": [
+        {
+          "t": "About 80% of the nitrate people eat is supplied by vegetables. It also turns up in processed and cured meats, where it can be added on purpose.",
+          "src": [
+            "s4:0",
+            "s4:9"
+          ]
+        },
+        {
+          "t": "One survey found the highest levels in rocket, radish, spinach, chard, lettuce, zucchini and red chicory. The nitrate content of soil varies by place and season, so a food's own amount is not one fixed number.",
+          "src": [
+            "s4:10",
+            "s4:8"
+          ]
+        },
+        {
+          "t": "In one market test the highest single sample was Swiss chard at 4723 mg per kilogram. That is one sample, not an average.",
+          "src": [
+            "s6:2"
+          ]
+        },
+        {
+          "t": "Whether nitrate here is helpful or harmful depends on where it goes next: the [[mouth loop|nt-oral]] makes nitric oxide, while other routes can make nitrosamines (see [[the other side|nt-risk]]). See also [[what cooking does|nt-kitchen]].",
+          "plain": true
+        }
+      ],
+      "gaps": [
+        "Per-food nitrate tables with weights per serving: not found by the PMC full-text searches run (a ranked list only was found), so the card gives no per-serving bars."
+      ]
+    },
+    "nt-no": {
+      "id": "nt-no",
+      "kind": "explain",
+      "title": "Nitric oxide: a gas that tells vessels to relax",
+      "body": [
+        {
+          "t": "Nitric oxide (NO) is a small gas the body makes as a signal. In blood vessels it acts as a vasodilator, meaning it widens them. In people, the blood-pressure lowering effect of nitrate tracks levels of a signalling molecule called cyclic guanosine monophosphate.",
+          "src": [
+            "s2:12",
+            "s2:11"
+          ]
+        },
+        {
+          "t": "The body has a main route to nitric oxide that starts from the amino acid arginine. Nitrate and nitrite give a second, backup route, which works best where oxygen is low or conditions are acidic. See [[the route in detail|nt-oral]] and [[what it does to blood pressure|nt-bp]].",
+          "src": [
+            "s2:2"
+          ]
+        }
+      ]
+    },
+    "nt-oral": {
+      "id": "nt-oral",
+      "kind": "pathway",
+      "title": "From a spinach leaf to a widened vessel",
+      "steps": [
+        {
+          "n": 1,
+          "t": "Nitrate in food is absorbed from the small intestine into the blood.",
+          "where": "gut",
+          "src": [
+            "s4:6"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "The [[salivary glands|nt-saliva]] pull nitrate out of the blood into spit; spit ends up about ten times richer in nitrate than blood plasma.",
+          "where": "salivary glands",
+          "src": [
+            "s2:1",
+            "s4:1"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "[[Bacteria in the mouth|nt-bacteria]] turn nitrate into nitrite, which has one oxygen fewer.",
+          "where": "mouth",
+          "src": [
+            "s2:0",
+            "s4:2"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Nitrite from the mouth feeds nitrite in the blood: when the mouth bacteria were blocked, blood nitrite fell by about a quarter.",
+          "where": "stomach and blood",
+          "src": [
+            "s2:0",
+            "s2:4"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "Nitrite is turned into [[nitric oxide|nt-nitrite-no]] where oxygen is low or conditions acidic, and the nitric oxide relaxes the vessel wall.",
+          "where": "blood and vessel wall",
+          "src": [
+            "s2:2",
+            "s2:12"
+          ]
+        }
+      ],
+      "body": [
+        {
+          "t": "How do we know the mouth matters? [[One crossover study|nt-ev-mouth]] blocked the bacteria with an antiseptic mouthwash and watched what happened to nitrite and blood pressure.",
+          "src": [
+            "s2:5"
+          ]
+        }
+      ]
+    },
+    "nt-saliva": {
+      "id": "nt-saliva",
+      "kind": "explain",
+      "title": "Why your spit holds nitrate",
+      "body": [
+        {
+          "t": "Salivary glands take nitrate out of the blood by active transport, which means a protein pump in the gland's cells moves it against its natural flow and spends energy doing so. Saliva ends up about 10 times richer in nitrate than plasma.",
+          "src": [
+            "s2:1",
+            "s4:1"
+          ]
+        },
+        {
+          "t": "So nitrate you swallow is recycled: it goes gut, blood, spit, mouth, and back into the gut as nitrite. This round trip is called the enterosalivary circulation in the sources. The same loop also recycles nitrate the body makes itself from its own nitric oxide.",
+          "src": [
+            "s2:0",
+            "s2:10"
+          ]
+        }
+      ]
+    },
+    "nt-bacteria": {
+      "id": "nt-bacteria",
+      "kind": "explain",
+      "title": "Which bacteria do the work",
+      "body": [
+        {
+          "t": "In saliva, the reaction is done by commensal bacteria, meaning residents of the mouth that normally cause no harm.",
+          "src": [
+            "s4:2"
+          ]
+        },
+        {
+          "t": "In one 10-day study, adding nitrate to the diet shifted the mouth's mix: Rothia rose 127% and Neisseria 351%, while Prevotella fell 60% and Veillonella 65%. People with more Rothia and Neisseria and less Prevotella and Veillonella made more nitrite in blood.",
+          "src": [
+            "s3:1",
+            "s3:3"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "Only 18 people took part, and the link between particular bacteria and blood nitrite is a correlation; it does not show that these species cause the blood result.",
+          "src": [
+            "s3:5"
+          ]
+        }
+      ]
+    },
+    "nt-nitrite-no": {
+      "id": "nt-nitrite-no",
+      "kind": "puzzle",
+      "title": "How nitrite becomes nitric oxide: not settled",
+      "body": [
+        {
+          "t": "What is known: nitrite can be recycled back to nitric oxide, a route favoured by low oxygen or acid. In the stomach, acid turns nitrite into nitrous acid and then into nitric oxide and related gases.",
+          "src": [
+            "s2:2",
+            "s5:4"
+          ]
+        },
+        {
+          "t": "Candidates in the blood: haemoglobin that has let go of its oxygen, acting as a nitrite reductase, and, in blood vessels, an enzyme called xanthine oxidoreductase.",
+          "src": [
+            "s2:8"
+          ]
+        },
+        {
+          "t": "What is not known: the paper says it is still unclear exactly how nitric-oxide-like activity is obtained from nitrite, and where. What would settle it: a trial in which one candidate route is blocked in people.",
+          "src": [
+            "s2:9"
+          ]
+        }
+      ],
+      "gaps": [
+        "A single confirmed human route for nitrite to nitric oxide: not found by the full texts read (Kapil 2013 says it is still unclear)."
+      ]
+    },
+    "nt-ev-mouth": {
+      "id": "nt-ev-mouth",
+      "kind": "evidence",
+      "title": "How we know the mouth matters",
+      "experiments": [
+        {
+          "who": "Kapil V, Haydar SM, Pearl V, Lundberg JO, Weitzberg E, Ahluwalia A",
+          "year": 2013,
+          "system": "19 healthy non-smoking adults, each measured before and after one week of twice-daily antiseptic mouthwash (chlorhexidine)",
+          "did": "Volunteers first had saliva, blood and blood pressure measured, then used an antiseptic mouthwash for a week, then were measured again.",
+          "found": "Salivary nitrite fell about 90% and plasma nitrite about 25%. Systolic blood pressure rose by roughly 2.4 to 3.5 mm Hg whether measured at the clinic, at home or over 24 hours.",
+          "caveats": [
+            {
+              "t": "The mouthwash was not randomised and had no placebo, because of its distinctive taste; the authors say a placebo-controlled study would be of value.",
+              "src": [
+                "s2:7",
+                "s2:18"
+              ]
+            },
+            {
+              "t": "The rise in blood pressure is small and was seen in healthy young adults; this study did not test people with high blood pressure.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s2:3",
+            "s2:4",
+            "s2:5",
+            "s2:6"
+          ]
+        },
+        {
+          "who": "Vanhatalo A, Blackwell JR, L'Heureux JE, Williams DW, Smith A, van der Giezen M, Winyard PG, Kelly J, Jones AM",
+          "year": 2018,
+          "system": "18 healthy adults, young (18 to 22) and old (70 to 79), 10 days of nitrate supplement versus placebo",
+          "did": "Mouth bacteria were sequenced, and plasma nitrite and blood pressure measured, after nitrate and after placebo.",
+          "found": "Nitrate shifted the mouth's bacterial mix, raised plasma nitrite, and lowered blood pressure in the older group but not the young group.",
+          "caveats": [
+            {
+              "t": "The authors link the young group's lack of drop to their already low blood pressure (about 112/63), where there is little room to fall.",
+              "src": [
+                "s3:4"
+              ]
+            }
+          ],
+          "src": [
+            "s3:2",
+            "s3:5",
+            "s3:0"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "Both studies are in healthy people and measure blood pressure over days, not heart attacks or strokes over years.",
+          "plain": true
+        }
+      ]
+    },
+    "nt-bp": {
+      "id": "nt-bp",
+      "kind": "pathway",
+      "title": "Does nitrate lower blood pressure?",
+      "steps": [
+        {
+          "n": 1,
+          "t": "Nitrate in beetroot juice reaches blood plasma about an hour after drinking; nitrite peaks about an hour later.",
+          "where": "blood",
+          "src": [
+            "s8:0"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Nitrite is converted to nitric oxide, which widens vessels and can lower the pressure in them.",
+          "where": "vessel wall",
+          "src": [
+            "s2:12"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Reported drops range widely, from 5 to 22 mm Hg in systolic pressure across studies, but they depend on the starting pressure; see [[the trials|nt-ev-beet]].",
+          "where": "whole body",
+          "src": [
+            "s8:4",
+            "s3:4"
+          ]
+        }
+      ],
+      "body": [
+        {
+          "t": "The size of the effect is the live question. One trial in people with low starting pressure found no effect, and the authors suggest that may be why; the next layer has two experiments.",
+          "src": [
+            "s8:2"
+          ]
+        }
+      ]
+    },
+    "nt-ev-beet": {
+      "id": "nt-ev-beet",
+      "kind": "evidence",
+      "title": "Trials of beetroot juice and blood pressure",
+      "experiments": [
+        {
+          "who": "Coles LT, Clifton PM",
+          "year": 2012,
+          "system": "30 free-living adults (15 women, 15 men), double-blind crossover, 500 g beetroot-and-apple juice versus placebo juice",
+          "did": "Blood pressure was recorded over 24 hours after each juice, two weeks apart.",
+          "found": "Overall only a trend (P = 0.064) towards lower systolic pressure at 6 hours. In the men alone, after adjusting for baseline, systolic pressure was 4 to 5 mm Hg lower.",
+          "caveats": [
+            {
+              "t": "The significant result came from a men-only subgroup after adjustment; across all volunteers there was no significant difference in any measure except daytime pulse pressure.",
+              "src": [
+                "s7:3",
+                "s7:4"
+              ]
+            }
+          ],
+          "src": [
+            "s7:0",
+            "s7:1",
+            "s7:2",
+            "s7:3"
+          ]
+        },
+        {
+          "who": "Jakubcik EM, Rutherfurd-Markwick K, Chabert M, Wong M, Ali A",
+          "year": 2021,
+          "system": "11 healthy adults each drinking 250 mL beetroot juice with four different nitrate and nitrite contents",
+          "did": "Plasma nitrate and nitrite and blood pressure were measured every hour after each drink.",
+          "found": "Plasma nitrate peaked about 1 hour after the high-nitrate drink and plasma nitrite about 2 hours after it.",
+          "caveats": [
+            {
+              "t": "The authors suggest the participants' low baseline systolic pressure (111 mm Hg) may better explain the lack of effect, compared with earlier studies in people at 127 to 149 mm Hg.",
+              "src": [
+                "s8:2",
+                "s8:3"
+              ]
+            }
+          ],
+          "src": [
+            "s8:1",
+            "s8:0"
+          ]
+        }
+      ]
+    },
+    "nt-sport": {
+      "id": "nt-sport",
+      "kind": "puzzle",
+      "title": "Beetroot juice and running: promising, not proven",
+      "body": [
+        {
+          "t": "A review suggests nitrate is the active part of beetroot juice. It describes describes one small trial: eleven fit adults ate baked beetroot or a placebo relish 75 minutes before a 5 km treadmill run.",
+          "src": [
+            "s9:3",
+            "s9:2",
+            "s9:0"
+          ]
+        },
+        {
+          "t": "The beetroot group was about 41 seconds faster, but the difference was p = 0.06, just short of the usual cut-off of 0.05. What would settle it: larger, repeated trials with the same dose. Not found in the full texts read here: a large trial.",
+          "src": [
+            "s9:1"
+          ]
+        }
+      ],
+      "gaps": [
+        "A large trial of beetroot and running: not found by the PMC searches run for this card."
+      ]
+    },
+    "nt-short": {
+      "id": "nt-short",
+      "kind": "short",
+      "title": "Who makes less nitric oxide from it, and why",
+      "examples": [
+        {
+          "who": "People who use antiseptic mouthwash",
+          "why": "The mouth bacteria do the nitrate-to-nitrite step, and antiseptic mouthwash kills them.",
+          "what": "In one study a week of chlorhexidine mouthwash nearly stopped that step (about 90% less), lowered nitrite in blood, and was followed by slightly higher blood pressure.",
+          "src": [
+            "s2:17",
+            "s2:4",
+            "s2:5"
+          ]
+        },
+        {
+          "who": "People who eat few vegetables",
+          "why": "About 80% of dietary nitrate comes from vegetables.",
+          "what": "They take in less nitrate. Even then the body recycles some of the nitrate it makes from its own nitric oxide; that endogenous source supplied most plasma nitrate in people on a low-nitrate diet.",
+          "src": [
+            "s4:0",
+            "s2:10"
+          ]
+        }
+      ],
+      "body": [
+        {
+          "t": "Nobody is known to develop a deficiency disease from too little nitrate. It is useful, not essential, and that is a finding: not found by the ten full texts read for this card.",
+          "plain": true
+        }
+      ],
+      "gaps": [
+        "A named nitrate deficiency disease: not found by the ten full-text papers read for this card."
+      ]
+    },
+    "nt-kitchen": {
+      "id": "nt-kitchen",
+      "kind": "kitchen",
+      "title": "What cooking does to nitrate",
+      "body": [
+        {
+          "t": "Soaking, boiling and storing leafy vegetables can lower their nitrate. Water carries it away, because nitrate dissolves easily.",
+          "src": [
+            "s4:7",
+            "s6:0"
+          ]
+        },
+        {
+          "t": "In one test, Swiss chard lost 15% of its nitrate when soaked, 35% when cooked, and 47% when both. Spinach lost the most; see [[the experiment|nt-ev-cook]].",
+          "src": [
+            "s6:1",
+            "s6:8",
+            "s6:6"
+          ]
+        }
+      ]
+    },
+    "nt-ev-cook": {
+      "id": "nt-ev-cook",
+      "kind": "evidence",
+      "title": "Testing greens in the kitchen",
+      "experiments": [
+        {
+          "who": "Luetic S, Knezovic Z, Jurcic K, Perasovic ML, Sutlovic D",
+          "year": 2025,
+          "system": "92 samples of Swiss chard, spinach and white cabbage bought at market, prepared raw, soaked, boiled for 10 minutes or soaked then boiled",
+          "did": "Nitrate in each sample was measured before and after each preparation.",
+          "found": "Soaking plus cooking cut nitrate most, soaking alone least. Swiss chard fell by 15.35% (soaked), 35.12% (cooked) and 46.91% (both).",
+          "caveats": [
+            {
+              "t": "The authors say the chard reduction was much less than expected, and chard still held a mean of 1253.5 mg per kg after soaking and cooking.",
+              "src": [
+                "s6:6",
+                "s6:5"
+              ]
+            }
+          ],
+          "src": [
+            "s6:7",
+            "s6:3",
+            "s6:4",
+            "s6:0",
+            "s6:1"
+          ]
+        }
+      ]
+    },
+    "nt-risk": {
+      "id": "nt-risk",
+      "kind": "pathway",
+      "title": "The other side: nitrosamines and infants",
+      "steps": [
+        {
+          "n": 1,
+          "t": "Nitrate becomes nitrite in the mouth or gut.",
+          "where": "mouth",
+          "src": [
+            "s5:1"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "In acid in the stomach, nitrite makes nitrous acid and other reactive nitrogen oxides.",
+          "where": "stomach",
+          "src": [
+            "s5:4"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Those can react with amines (nitrogen-containing molecules) to form [[nitrosamines|nt-nitrosamine]], which are considered carcinogenic.",
+          "where": "stomach",
+          "src": [
+            "s4:3",
+            "s4:4"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "In babies, nitrite can lock up haemoglobin: [[infant methaemoglobinaemia|nt-infants]].",
+          "where": "blood",
+          "src": [
+            "s5:0"
+          ]
+        }
+      ],
+      "body": [
+        {
+          "t": "The big question is whether nitrate from vegetables is risky like nitrate from additives. [[One large cohort|nt-ev-risk]] looked. Rules on intake, such as [[the acceptable daily intake|nt-adi]], were written with the risks in mind.",
+          "src": [
+            "s2:13"
+          ]
+        }
+      ]
+    },
+    "nt-nitrosamine": {
+      "id": "nt-nitrosamine",
+      "kind": "explain",
+      "title": "Nitrosamines and why vegetables differ",
+      "body": [
+        {
+          "t": "Nitrosamines form when nitrite reacts with amines. Vegetables carry a lot of ascorbic acid (vitamin C), which makes these reactions far less likely; processed meats and dairy carry much less, so more nitrosamines form.",
+          "src": [
+            "s4:3",
+            "s4:4"
+          ]
+        },
+        {
+          "t": "This is one reason the same ion, nitrate, can look protective in beetroot and worrying in cured meat. It is a hypothesis from reviews here, not a measured result in this card.",
+          "src": [
+            "s4:9"
+          ]
+        }
+      ]
+    },
+    "nt-infants": {
+      "id": "nt-infants",
+      "kind": "explain",
+      "title": "Methaemoglobinaemia in babies",
+      "body": [
+        {
+          "t": "Nitrite binds to haemoglobin, the oxygen carrier in red blood cells, and turns it into methaemoglobin, which carries oxygen poorly. This is why drinking water limits were set.",
+          "src": [
+            "s5:0",
+            "s5:2"
+          ]
+        },
+        {
+          "t": "Babies are more at risk because the infant stomach is less acidic and bacteria there convert nitrate to nitrite. Risk factors listed include formula made with high-nitrate water, high-nitrate foods and gut infections.",
+          "src": [
+            "s5:1",
+            "s5:3"
+          ]
+        }
+      ]
+    },
+    "nt-adi": {
+      "id": "nt-adi",
+      "kind": "explain",
+      "title": "What an acceptable daily intake is",
+      "body": [
+        {
+          "t": "An ADI is a limit, set per kilogram of body weight, which regulators treat as safe over a lifetime. The EU figure for nitrate is 3.65 mg per kg; for nitrite it is 0.07 mg per kg.",
+          "src": [
+            "s4:5",
+            "s4:11"
+          ]
+        },
+        {
+          "t": "One review reports that, in all scenarios, total dietary exposure to nitrites exceeded the nitrite ADI, mainly from vegetables, fruit and fruit products.",
+          "src": [
+            "s4:11"
+          ]
+        }
+      ]
+    },
+    "nt-ev-risk": {
+      "id": "nt-ev-risk",
+      "kind": "evidence",
+      "title": "Does nitrate from vegetables raise cancer risk?",
+      "experiments": [
+        {
+          "who": "Chazelas E, Pierre F, Druesne-Pecollo N, Esseddik Y, Szabo de Edelenyi F, Agaesse C, De Sa A, Lutchia R, Gigandet S, Srour B, Debras C, Huybrechts I, Julia C, Kesse-Guyot E, Allès B, Galan P, Hercberg S, Deschasaux-Tanguy M, Touvier M",
+          "year": 2022,
+          "system": "101 056 adults in the French NutriNet-Santé cohort, followed a median 6.7 years, intakes from repeated 24-hour diet records",
+          "did": "Intake of nitrate and nitrite from natural sources, water and additives was compared with new cancer diagnoses.",
+          "found": "High intake of nitrate from food additives went with higher breast cancer risk (hazard ratio 1.24). No association was detected for nitrites or nitrates from natural sources.",
+          "caveats": [
+            {
+              "t": "It is an observational study, and residual confounding cannot be ruled out.",
+              "src": [
+                "s10:3"
+              ]
+            }
+          ],
+          "src": [
+            "s10:0",
+            "s10:1",
+            "s10:2"
+          ]
+        }
+      ]
+    }
+  },
+  "sources": {
+    "s1": {
+      "title": "PubChem compound record CID 943 (nitrate)",
+      "authors": "PubChem, National Library of Medicine",
+      "year": 2026,
+      "venue": "PubChem database",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/943",
+      "licence": "US government work (public domain)",
+      "read": "DATABASE",
+      "file": "DB-pubchem-943",
+      "quotes": [
+        "MolecularFormula: NO3-",
+        "[property|Charge] Charge: -1",
+        "ConnectivitySMILES: [N+](=O)([O-])[O-]"
+      ]
+    },
+    "s2": {
+      "title": "Physiological role for nitrate-reducing oral bacteria in blood pressure control",
+      "authors": "Kapil V, Haydar SM, Pearl V, Lundberg JO, Weitzberg E, Ahluwalia A.",
+      "year": 2013,
+      "venue": "Free Radic Biol Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3605573/",
+      "doi": "10.1016/j.freeradbiomed.2012.11.013",
+      "pmid": "23183324",
+      "pmcid": "PMC3605573",
+      "licence": "CC BY-NC-ND 3.0",
+      "read": "FULL",
+      "file": "PMC3605573",
+      "quotes": [
+        "Circulating nitrate (NO3−), derived from dietary sources or endogenous nitric oxide production, is extracted from blood by the salivary glands, accumulates in saliva, and is then reduced to nitrite (NO2−) by the oral microflora.",
+        "Ingested nitrate is rapidly absorbed and accumulates selectively in saliva [7,8,30] via active transport from blood to the salivary glands [31].",
+        "We now know that both nitrate and nitrite can be recycled back to NO under certain scenarios (particularly being favored by a hypoxic and/or acidic environment), thereby identifying a potential alternative to the l-arginine/NO synthase pathway for the in vivo generation of NO",
+        "A crossover study was performed in 19 healthy nonsmoking volunteers, who reported no prior oral mouthwash use.",
+        "Salivary nitrite concentration was reduced by ∼90% (Δ 282 ± 35 μmol/L, p < 0.001) and plasma nitrite concentration by ∼25% (Δ 71±15 nmol/L, p = 0.001).",
+        "Seven days’ use of antiseptic mouthwash caused a rise in clinic systolic (SBP) and diastolic BP (DBP)",
+        "The changes in BP were similar irrespective of the method of measurement",
+        "In this study the application of the intervention was not randomized and not placebo controlled.",
+        "Previous studies in healthy volunteers support a role for deoxygenated hemoglobin in red blood cells as the mammalian nitrite reductase [13] and studies with human blood vessels ex vivo implicate xanthine oxidoreductase [44]",
+        "What is still unclear is exactly how NO-like bioactivity is obtained from the nitrite formed and where this occurs.",
+        "therefore, the majority of the circulating nitrate measured in their plasma originates from the endogenous source of the NO synthase pathway.",
+        "the BP-reducing effects of exogenously administered inorganic nitrate are correlated with levels of the signaling nucleotide cyclic guanosine monophosphate [25]",
+        "More recent research, however, suggests that nitrite can also serve as a precursor for systemic generation of vasodilatory nitric oxide, and exogenous administration of nitrate reduces blood pressure in humans.",
+        "This has led to strict regulations of permissible levels of nitrate in food and drinking water.",
+        "it is estimated that 30–45 % of U.K. and U.S. adults regularly use antiseptic mouthwash",
+        "we used a particular type of mouthwash that contains chlorhexidine as the active ingredient",
+        "Before mouthwash treatment oral nitrate-reducing capacity was found to be dose-dependent",
+        "After mouthwash, oral nitrate-reducing capacity was nearly abolished (∼90% reduction, p < 0.001 for both nitrate doses compared to pretreatment rates, Fig. 3).",
+        "Chlorhexidine has a very distinctive taste, complicating development of a “true” placebo."
+      ]
+    },
+    "s3": {
+      "title": "Nitrate-responsive oral microbiome modulates nitric oxide homeostasis and blood pressure in humans",
+      "authors": "Vanhatalo A, Blackwell JR, L'Heureux JE, Williams DW, Smith A, van der Giezen M, Winyard PG, Kelly J, Jones AM.",
+      "year": 2018,
+      "venue": "Free Radic Biol Med",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6191927/",
+      "doi": "10.1016/j.freeradbiomed.2018.05.078",
+      "pmid": "29807159",
+      "pmcid": "PMC6191927",
+      "licence": "CC BY-NC-ND 4.0",
+      "read": "FULL",
+      "file": "PMC6191927",
+      "quotes": [
+        "NO3- supplementation altered the salivary microbiome compared to placebo by increasing the relative abundance of Proteobacteria (+225%) and decreasing the relative abundance of Bacteroidetes (−46%; P < 0.05).",
+        "After NO3-supplementation the relative abundances of Rothia (+127%) and Neisseria (+351%) were greater, and Prevotella (−60%) and Veillonella (−65%) were lower than in the placebo condition (all P < 0.05).",
+        "NO3- supplementation increased plasma concentration of NO2- and reduced systemic blood pressure in old (70–79 yrs), but not young (18–22 yrs), participants.",
+        "High abundances of Rothia and Neisseria and low abundances of Prevotella and Veillonella were correlated with greater increases in plasma [NO2-] in response to NO3- supplementation.",
+        "The magnitude of the BP response to NO3-supplementation is correlated with baseline blood pressure",
+        "10 days of NO3- (12 mmol/d) and placebo supplementation in young (18–22 yrs) and old (70–79 yrs) normotensive humans (n = 18)"
+      ]
+    },
+    "s4": {
+      "title": "Nitrate and Nitrite in the Diet: Protective and Harmful Effects in Health and Disease",
+      "authors": "Sokal-Dembowska A, Jarmakiewicz-Czaja S, Tabarkiewicz J, Filip R.",
+      "year": 2025,
+      "venue": "Curr Nutr Rep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209013/",
+      "doi": "10.1007/s13668-025-00678-5",
+      "pmid": "40587020",
+      "pmcid": "PMC12209013",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC12209013",
+      "quotes": [
+        "Research shows that as a result of vegetable consumption, the largest amount (about 80%) of nitrates is supplied in the diet.",
+        "The content of nitrates in saliva is about 10 times higher than nitrates in plasma [11].",
+        "In saliva, nitrates are reduced to nitrites by commensal bacteria, and then to biologically active nitric oxides [23].",
+        "Ascorbic acid is naturally found at high levels in fruits and vegetables, which makes nitrates and nitrites in these foods far less likely to form carcinogenic nitrosamines.",
+        "In contrast, processed meats and dairy products contain much lower levels of ascorbic acid, leading to higher levels of nitrosamines.",
+        "The acceptable daily intake (ADI) of nitrates in Poland and the European Union is 3.65 mg/kg of body weight [28].",
+        "Nitrate reaches the salivary glands through the bloodstream after being absorbed into the human body through the gastrointestinal tract (small intestine).",
+        "Storage, heat treatment, and pickling may reduce the content of nitrates in vegetables and fruits [7].",
+        "The nitrate content in the soil can vary geographically and seasonally.",
+        "Dietary nitrates are naturally abundant in fruits and vegetables or can be introduced as additives, notably in processed and cured meats.",
+        "the highest concentrations of nitrates were found in rocket, radish, spinach, chard, lettuce, zucchini, and red chicory",
+        "In all scenarios, total dietary exposure to nitrites exceeded the ADI of 0.07 mg nitrites/kg bw/day (mainly from vegetables, fruits, and fruit products)."
+      ]
+    },
+    "s5": {
+      "title": "Drinking Water Nitrate and Human Health: An Updated Review",
+      "authors": "Ward MH, Jones RR, Brender JD, de Kok TM, Weyer PJ, Nolan BT, Villanueva CM, van Breda SG.",
+      "year": 2018,
+      "venue": "Int J Environ Res Public Health",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6068531/",
+      "doi": "10.3390/ijerph15071557",
+      "pmid": "30041450",
+      "pmcid": "PMC6068531",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC6068531",
+      "quotes": [
+        "Nitrite binds to hemoglobin to form methemoglobin, which interferes with the oxygen carrying capacity of the blood.",
+        "Ingested nitrate is reduced to nitrite by bacteria in the mouth and in the infant stomach, which is less acidic than adults.",
+        "The regulatory limit for nitrate in public drinking water supplies was set to protect against infant methemoglobinemia, but other health effects were not considered.",
+        "Risk factors for infant methemoglobinemia include formula made with water containing high nitrate levels, foods and medications that have high nitrate levels [91,92], and enteric infections [93].",
+        "Under acidic conditions in the stomach, nitrite can be protonated to nitrous acid (HNO2), and subsequently yield dinitrogen trioxide (N2O3), nitric oxide (NO), and nitrogen dioxide (NO2).",
+        "Considering all studies, the strongest evidence for a relationship between drinking water nitrate ingestion and adverse health outcomes (besides methemoglobinemia) is for colorectal cancer, thyroid disease, and neural tube defects."
+      ]
+    },
+    "s6": {
+      "title": "Nitrates and Nitrites in Leafy Vegetables: The Influence of Culinary Processing on Concentration Levels and Possible Impact on Health",
+      "authors": "Luetic S, Knezovic Z, Jurcic K, Perasovic ML, Sutlovic D.",
+      "year": 2025,
+      "venue": "Int J Mol Sci",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11988860/",
+      "doi": "10.3390/ijms26073018",
+      "pmid": "40243642",
+      "pmcid": "PMC11988860",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC11988860",
+      "quotes": [
+        "The combination of the soaking and cooking methods had the biggest effect on the nitrate content, whereas the vegetable soaking method had the least effect.",
+        "After soaking, cooking, and a combination of soaking and cooking, the reduction in nitrate concentration was 15.35, 35.12, and 46.91%, respectively.",
+        "Of the 92 samples analyzed, the highest nitrate concentration was found in the Swiss chard sample (4723 mg kg−1)",
+        "Vegetable samples were subjected to culinary preparations: soaking, cooking, and a combination of soaking and cooking.",
+        "Boiling: samples were boiled in deionized water at 100 °C for 10 min and drained.",
+        "After the most intensive processing procedures (immersion and cooking) the residual nitrate concentrations were still high (mean 1253.5 mg kg−1; range 147.8–3018.5 mg kg−1).",
+        "It is important to note that the nitrate content reduction in the Swiss chard samples was much less than expected.",
+        "For this purpose, samples of Swiss chard, spinach, and white cabbage were collected from the market to determine the nitrate and nitrite content.",
+        "The greatest impact on reducing nitrate concentration was observed for spinach samples (Figure 2)."
+      ]
+    },
+    "s7": {
+      "title": "Effect of beetroot juice on lowering blood pressure in free-living, disease-free adults: a randomized, placebo-controlled trial",
+      "authors": "Coles LT, Clifton PM.",
+      "year": 2012,
+      "venue": "Nutr J",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3545899/",
+      "doi": "10.1186/1475-2891-11-106",
+      "pmid": "23231777",
+      "pmcid": "PMC3545899",
+      "licence": "CC BY 2.0",
+      "read": "FULL",
+      "file": "PMC3545899",
+      "quotes": [
+        "Fifteen women and fifteen men participated in a double-blind, randomized, placebo-controlled, crossover study.",
+        "Volunteers were randomized to receive 500 g of beetroot and apple juice (BJ) or a placebo juice (PL).",
+        "Overall, there was a trend (P=0.064) to lower systolic blood pressure (SBP) at 6-h after drinking BJ relative to PL.",
+        "Analysis in men only (n=13) after adjustment for baseline differences demonstrated a significant (P<0.05) reduction in SBP of 4 – 5 mmHg at 6-h after drinking BJ.",
+        "Overall, there was no significant difference in treatments for any parameter except day time pulse pressure"
+      ]
+    },
+    "s8": {
+      "title": "Pharmacokinetics of Nitrate and Nitrite Following Beetroot Juice Drink Consumption",
+      "authors": "Jakubcik EM, Rutherfurd-Markwick K, Chabert M, Wong M, Ali A.",
+      "year": 2021,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7908977/",
+      "doi": "10.3390/nu13020281",
+      "pmid": "33498220",
+      "pmcid": "PMC7908977",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC7908977",
+      "quotes": [
+        "Following the consumption of HL, peak plasma [NO3−] occurred after 1 h, and peak plasma [NO2−] occurred after 2 h.",
+        "In four separate treatments, 11 healthy adults consumed 250 mL of BR containing one of the following",
+        "Most previous studies which have shown BR consumption to have an effect on SBP had participants with baseline SBP measures ranging between 127–149 mmHg",
+        "and in the current study (111 mmHg) may better explain the lack of effect.",
+        "Multiple studies have reported a reduction of systolic BP (SBP; 5–22 mmHg) and diastolic BP (DBP; 2.4–18.3 mmHg) following supplementation with BR"
+      ]
+    },
+    "s9": {
+      "title": "Nitrate Ingestion: A Review of the Health and Physical Performance Effects",
+      "authors": "Clements WT, Lee SR, Bloomer RJ.",
+      "year": 2014,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4245587/",
+      "doi": "10.3390/nu6115224",
+      "pmid": "25412154",
+      "pmcid": "PMC4245587",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC4245587",
+      "quotes": [
+        "Subjects consumed either baked beetroot (200 g with ≥ 500 mg of NO3−) or placebo cranberry relish 75 min before a 5 km time trial (TT) treadmill run.",
+        "The authors noted that individuals consuming the baked beetroot had finishing times approximately 41 s (12.3 ± 2.7 versusi 11.9 ± 2.6 km/h, respectively; p = 0.06) faster than the placebo condition.",
+        "Murphy and colleagues tested eleven healthy and fit men and women in an effort to determine the effect of baked beetroot on running performance [88].",
+        "Evidence suggests that NO3− is the viable active component within beetroot juice (BRJ) and other vegetables, responsible for health-promoting and ergogenic effects."
+      ]
+    },
+    "s10": {
+      "title": "Nitrites and nitrates from food additives and natural sources and cancer risk: results from the NutriNet-Santé cohort",
+      "authors": "Chazelas E, Pierre F, Druesne-Pecollo N, Esseddik Y, Szabo de Edelenyi F, Agaesse C, De Sa A, Lutchia R, Gigandet S, Srour B, Debras C, Huybrechts I, Julia C, Kesse-Guyot E, Allès B, Galan P, Hercberg S, Deschasaux-Tanguy M, Touvier M.",
+      "year": 2022,
+      "venue": "Int J Epidemiol",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365633/",
+      "doi": "10.1093/ije/dyac046",
+      "pmid": "35303088",
+      "pmcid": "PMC9365633",
+      "licence": "CC BY-NC 4.0",
+      "read": "FULL",
+      "file": "PMC9365633",
+      "quotes": [
+        "Overall, 101 056 adults from the French NutriNet-Santé cohort (2009–ongoing, median follow-up 6.7 years) were included.",
+        "Compared with non-consumers, high consumers of food additive nitrates had higher breast cancer risk [hazard ratio (HR) = 1.24 (95% CI 1.03–1.48), P = 0.02]",
+        "No association was detected for nitrites or nitrates from natural sources.",
+        "the possibility of residual confounding cannot entirely be ruled out due to the observational design of this study.",
+        "Nitrates and nitrites occur naturally in water and soil. They are also used as food additives (preservatives) in processed meats."
+      ]
+    }
+  },
+  "check": {
+    "by": "independent checker agent (relish-cardwave)",
+    "date": "2026-12-19",
+    "found": 14,
+    "fixed": 14
+  },
+  "leftOut": [
+    {
+      "claim": "Across 16 trials nitrate or beetroot juice lowered systolic pressure 4.4 mmHg (site text, Journal of Nutrition meta-analysis)",
+      "why": "Paper not opened in full (abstract/PubMed only); card cites only the individual trials it read"
+    },
+    {
+      "claim": "A high-nitrate DASH-style day reached 1,222 mg and exceeded the WHO ADI by 550% (AJCN 2009)",
+      "why": "Source not read in full text; not found by the PMC searches run"
+    },
+    {
+      "claim": "Chlorhexidine raised BP 2-3.5 mmHg within a day (site) - the within-a-day part",
+      "why": "Kapil 2013 supports the figures only for a week of use and a first-day home BP rise; not quoted separately"
+    },
+    {
+      "claim": "Vascular effects of dietary nitrate (BJCP 2013) and Nitrate-nitrite-NO pathway (Nat Rev Drug Discov 2008)",
+      "why": "BJCP not found in PMC full text by the search run; Nature-family host is barred"
+    },
+    {
+      "claim": "Word origin (nitre, natron)",
+      "why": "No full-text source read; word slot omitted"
+    },
+    {
+      "claim": "Haem-like bound structure, other jobs, nitrate in the plant",
+      "why": "No true, sourced content found; slots omitted"
+    }
+  ],
+  "wallsMet": [
+    "none met; all sources were PMC open-access full text via the provided tool, and the PubChem database record"
+  ],
+  "injection": []
+}

@@ -1,0 +1,1235 @@
+{
+  "schema": 1,
+  "id": "arachidonic-acid",
+  "term": "Arachidonic acid",
+  "updated": "2026-12-19",
+  "attach": {
+    "nutrient": "arachidonic-acid"
+  },
+  "base": {
+    "text": "The omega-6 behind [[prostaglandins|prostanoids]], and a fat that [[infants|infant]] and [[cats|cat]] need ready-made.",
+    "from": "src/nutrients/data/arachidonic-acid.json#lede.real"
+  },
+  "carousel": [
+    {
+      "id": "itself",
+      "slot": "itself",
+      "title": "The molecule itself",
+      "line": {
+        "t": "Twenty carbons and four double bonds, at positions 5, 8, 11 and 14, which makes it an [[omega-6|omega6]] fat.",
+        "src": [
+          "s13:0",
+          "s12:4"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/arachidonic-acid/ACD-ideal.sdf",
+        "format": "sdf",
+        "label": "Arachidonic acid, a 20-carbon chain with four double bonds",
+        "credit": "wwPDB Chemical Component Dictionary, ACD",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/ACD"
+      },
+      "layer": "omega6"
+    },
+    {
+      "id": "main-job",
+      "slot": "main-job",
+      "title": "Cut loose from the membrane",
+      "line": {
+        "t": "An enzyme frees it from the inner face of the cell membrane, and [[cyclooxygenase|prostanoids]] turns it into prostaglandins and thromboxane.",
+        "src": [
+          "s1:0",
+          "s1:1"
+        ]
+      },
+      "media": {
+        "type": "figure",
+        "name": "aa-cascade",
+        "figureSpec": "Three-stage cascade, left to right: (1) a cell membrane cross-section with arachidonic acid tails on the inner face; (2) phospholipase A2 snips it free; (3) it splits into three arrows: COX to prostaglandins and thromboxane, 5-LOX to leukotrienes, CYP to EETs. Labels only from quote s1:0."
+      },
+      "layer": "prostanoids"
+    },
+    {
+      "id": "other-jobs",
+      "slot": "other-jobs",
+      "title": "Two more routes",
+      "line": {
+        "t": "[[5-lipoxygenase|leukotrienes]] makes leukotrienes, and cytochrome P450 enzymes make [[epoxides|cyp]].",
+        "src": [
+          "s1:2",
+          "s1:4"
+        ]
+      },
+      "media": null,
+      "layer": "leukotrienes"
+    },
+    {
+      "id": "zeitgeist",
+      "slot": "zeitgeist",
+      "title": "Villain or both?",
+      "line": {
+        "t": "Widely called pro-inflammatory, yet its products are described as both [[mediators and regulators|balance]].",
+        "src": [
+          "s7:5"
+        ]
+      },
+      "media": null,
+      "layer": "balance"
+    },
+    {
+      "id": "short",
+      "slot": "short",
+      "title": "Who ends up short",
+      "line": {
+        "t": "Newborns cannot yet make enough, so milk or formula supplies it ready-made.",
+        "src": [
+          "s7:0"
+        ]
+      },
+      "media": null,
+      "layer": "short"
+    },
+    {
+      "id": "foods",
+      "slot": "foods",
+      "title": "Animal fats, not plants",
+      "line": {
+        "t": "Mainly animal fats, offal, fish oils and egg yolk; plant foods, apart from mosses, contain none.",
+        "src": [
+          "s9:1",
+          "s9:0"
+        ]
+      },
+      "media": null,
+      "layer": "foods"
+    }
+  ],
+  "layers": {
+    "prostanoids": {
+      "id": "prostanoids",
+      "kind": "pathway",
+      "title": "From membrane fat to prostaglandins",
+      "body": [
+        {
+          "t": "Arachidonic acid is stored [[tucked into the cell membrane|membrane]]. When a cell is injured or switched on, an enzyme snips it free, and [[cyclooxygenase|ev-cox]] turns it into prostaglandins and thromboxane.",
+          "src": [
+            "s1:0",
+            "s1:1"
+          ]
+        },
+        {
+          "t": "These are the [[eicosanoids|eicosanoid]]: a spread of signals made from the one fat. Which one a cell makes depends on which enzymes it carries.",
+          "src": [
+            "s1:0",
+            "s2:3",
+            "s2:4"
+          ]
+        },
+        {
+          "t": "[[Aspirin|aspirin]] blocks this very enzyme.",
+          "src": [
+            "s6:0"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Arachidonic acid sits esterified (chemically attached) on the inner face of the cell membrane.",
+          "where": "inner membrane face",
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Phospholipase A2 hydrolyses that bond, freeing the acid.",
+          "where": "membrane",
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Cyclooxygenase pulls a hydrogen off carbon 13 and adds molecular oxygen, building a ring (the endoperoxide bridge between carbons 9 and 11) that defines prostaglandins.",
+          "where": "enzyme active site",
+          "src": [
+            "s2:1"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "A second oxygen goes on; then a peroxidase step gives prostaglandin H2, the parent of all 2-series prostaglandins and thromboxanes.",
+          "where": "same enzyme, second site",
+          "src": [
+            "s2:2",
+            "s2:0"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "Other enzymes then finish the job: thromboxane A2 in platelets, prostaglandin E2 in stomach lining cells.",
+          "where": "cell-specific",
+          "src": [
+            "s2:3",
+            "s2:4"
+          ]
+        }
+      ],
+      "gaps": [
+        "Which enzyme finishes prostaglandin H2 in which tissue: not found by the sources saved for this card beyond platelets and gastric cells."
+      ],
+      "media": null
+    },
+    "membrane": {
+      "id": "membrane",
+      "kind": "explain",
+      "title": "Why it waits in the membrane",
+      "body": [
+        {
+          "t": "Cell membranes are two sheets of fat molecules. Many of those fat molecules carry a long tail; arachidonic acid is one such tail, attached by an ester bond (a carbon-oxygen link made by removing water).",
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "t": "Keeping it attached holds it in reserve: the cell does not carry loose free fat around, and an enzyme (phospholipase A2) can release it when the cell is triggered. It is like a spring held in place until a catch is let go.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "media": null
+    },
+    "eicosanoid": {
+      "id": "eicosanoid",
+      "kind": "explain",
+      "title": "Eicosanoids: signals made from a 20-carbon fat",
+      "body": [
+        {
+          "t": "\"Eicosa\" is Greek for twenty. Eicosanoids are signalling molecules made from 20-carbon fats like arachidonic acid.",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "The family includes prostaglandins, thromboxane, leukotrienes and [[epoxides|cyp]]; one fat, many different messages, depending on which enzyme grabs it.",
+          "src": [
+            "s1:0",
+            "s7:5"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "ev-cox": {
+      "id": "ev-cox",
+      "kind": "evidence",
+      "title": "How we know: the enzyme and its aspirin lock",
+      "experiments": [
+        {
+          "who": "Not stated in the PDB record (entry 1CVU)",
+          "year": 2000,
+          "system": "Mouse cyclooxygenase-2 enzyme crystallised with arachidonic acid bound; X-ray diffraction at 2.4 angstrom resolution",
+          "did": "Crystallised the enzyme with its fat substrate in the active site, then used X-rays to map where the atoms sit.",
+          "found": "Arachidonic acid is bound in the cyclooxygenase active site; the model is deposited as entry 1CVU.",
+          "caveats": [
+            {
+              "t": "The enzyme is from mouse, not human, and a crystal is a frozen snapshot of one pose, not the moving reaction.",
+              "src": [
+                "s4:2"
+              ]
+            }
+          ],
+          "src": [
+            "s4:0",
+            "s4:1",
+            "s4:2"
+          ]
+        },
+        {
+          "who": "Structural study of ovine COX-1 (sheep enzyme) as described by the Cancer Metastasis Reviews review",
+          "system": "Sheep COX-1 enzyme treated with 2-bromoacetoxy benzoic acid, an aspirin analogue",
+          "did": "As described by the review: the chemically modified enzyme was studied structurally to see what the transferred group blocks.",
+          "found": "Acetylating serine 530 inhibits arachidonic acid binding at the cyclooxygenase end of the active site, and so the double oxygenation of the fat.",
+          "caveats": [
+            {
+              "t": "The review says the structures only \"suggest\" this; and the compound used is an aspirin analogue, not aspirin itself.",
+              "src": [
+                "s6:3"
+              ]
+            }
+          ],
+          "src": [
+            "s6:0",
+            "s6:3"
+          ]
+        }
+      ],
+      "gaps": [
+        "The original structural papers were not opened; only the review and database records were read."
+      ],
+      "media": null
+    },
+    "aspirin": {
+      "id": "aspirin",
+      "kind": "pathway",
+      "title": "Aspirin and the enzyme that cannot be undone",
+      "body": [
+        {
+          "t": "Aspirin hands an acetyl group (a small two-carbon chemical tag) to a serine in the enzyme's active site. That is thought to stop arachidonic acid getting in.",
+          "src": [
+            "s6:0",
+            "s6:3"
+          ]
+        },
+        {
+          "t": "In [[platelets|platelet]] the block is irreversible and is maintained for the platelet's whole 10-day life. Platelets have no nucleus, which the review links to how their enzyme is made and kept.",
+          "src": [
+            "s6:1",
+            "s6:2"
+          ]
+        },
+        {
+          "t": "The platelet then makes much less thromboxane A2, the signal that tells platelets to stick together.",
+          "src": [
+            "s6:4",
+            "s2:3"
+          ]
+        },
+        {
+          "t": "How we know: [[the structures|ev-cox]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Aspirin acetylates the serine at the cyclooxygenase active site (Ser 530 in COX-1).",
+          "where": "active site",
+          "src": [
+            "s6:0"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Arachidonic acid is then thought to be unable to bind and be oxygenated.",
+          "where": "active site",
+          "src": [
+            "s6:3"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "The block is irreversible and lasts the platelet's roughly 10-day life.",
+          "where": "platelet",
+          "src": [
+            "s6:1"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "This describes mechanism, not advice: the sources also discuss aspirin's effects beyond COX-1, and nothing here says who should take it.",
+          "src": [
+            "s6:4"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "platelet": {
+      "id": "platelet",
+      "kind": "explain",
+      "title": "Platelets: cell scraps that cannot rebuild",
+      "body": [
+        {
+          "t": "Platelets are small cell fragments with no nucleus, the part of a cell that holds the genes. With no nucleus they have little scope to rebuild what is damaged, so a permanently blocked enzyme tends to stay blocked until the platelet is replaced (our reading of the cited facts).",
+          "src": [
+            "s6:2",
+            "s6:1"
+          ]
+        },
+        {
+          "t": "It is like a battery-powered gadget with its factory removed: damage to a part stays until you swap the gadget.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "media": null
+    },
+    "leukotrienes": {
+      "id": "leukotrienes",
+      "kind": "pathway",
+      "title": "The second route: leukotrienes",
+      "body": [
+        {
+          "t": "Another enzyme, 5-lipoxygenase, has an iron atom at its heart. It puts oxygen onto arachidonic acid and makes leukotriene A4, the parent of the leukotrienes.",
+          "src": [
+            "s3:0",
+            "s3:1"
+          ]
+        },
+        {
+          "t": "A helper protein called FLAP passes the free fat to the enzyme at the nuclear envelope.",
+          "src": [
+            "s14:2"
+          ]
+        },
+        {
+          "t": "Structures that show the enzyme holding the fat are in [[the evidence|ev-lox]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Free arachidonic acid is passed by FLAP to 5-lipoxygenase at the nuclear envelope.",
+          "where": "nuclear envelope",
+          "src": [
+            "s14:2"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "The enzyme oxygenates it to 5-HPETE.",
+          "where": "cytoplasm",
+          "src": [
+            "s3:0"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "A second step removes water to give leukotriene A4, the first of the leukotrienes.",
+          "where": "cytoplasm",
+          "src": [
+            "s3:0",
+            "s14:1"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "ev-lox": {
+      "id": "ev-lox",
+      "kind": "evidence",
+      "title": "How we know: 5-lipoxygenase holding the fat",
+      "experiments": [
+        {
+          "who": "Not stated in the PDB record (entry 3V99)",
+          "year": 2012,
+          "system": "Human 5-lipoxygenase with a stabilising change plus a point change at serine 663; X-ray diffraction at 2.252 angstrom",
+          "did": "Solved the structure of the enzyme with arachidonic acid and an iron ion in the deposited model.",
+          "found": "Arachidonic acid is bound to the enzyme in the deposited model.",
+          "caveats": [
+            {
+              "t": "The citation title says this serine change converts the enzyme into a 15-lipoxygenase, so this is not the normal 5-lipoxygenase behaviour.",
+              "src": [
+                "s5:1"
+              ]
+            }
+          ],
+          "src": [
+            "s5:0",
+            "s5:2"
+          ]
+        }
+      ],
+      "gaps": [
+        "Only the database record was read, not the paper."
+      ],
+      "media": null
+    },
+    "cyp": {
+      "id": "cyp",
+      "kind": "explain",
+      "title": "The third route: epoxides from CYP enzymes",
+      "body": [
+        {
+          "t": "A third family, the cytochrome P450 enzymes, adds an oxygen bridge across one of the double bonds. The products are called epoxyeicosatrienoic acids, EETs for short.",
+          "src": [
+            "s1:3",
+            "s1:4"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "omega6": {
+      "id": "omega6",
+      "kind": "explain",
+      "title": "What 'omega-6' and '20:4' mean",
+      "body": [
+        {
+          "t": "The chain has 20 carbons and four double bonds, written 20:4. All four double bonds bend the same way (Z, or cis), at positions 5, 8, 11 and 14 counting from the acid end.",
+          "src": [
+            "s13:0",
+            "s12:4",
+            "s3:0"
+          ]
+        },
+        {
+          "t": "The last double bond, at position 14, sits six carbons in from the far end (carbons 15 to 20 are past it). Counting from that far end is why it is called n-6, or omega-6.",
+          "src": [
+            "s13:0",
+            "s12:4"
+          ]
+        },
+        {
+          "t": "Its chemical formula is C20H32O2.",
+          "src": [
+            "s13:1"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "The step that links 'position 14 from the acid end' to 'six from the other end' is our own counting.",
+          "ours": true
+        }
+      ],
+      "media": null
+    },
+    "infant": {
+      "id": "infant",
+      "kind": "pathway",
+      "title": "Why a newborn needs it ready-made",
+      "body": [
+        {
+          "t": "A baby's brain develops from late pregnancy to about two years, and arachidonic acid piles up in it. A newborn cannot yet [[make enough|synth]] to keep up.",
+          "src": [
+            "s7:2",
+            "s7:0"
+          ]
+        },
+        {
+          "t": "Human milk always carries some, and most formulas contain it too.",
+          "src": [
+            "s7:4",
+            "s7:6"
+          ]
+        },
+        {
+          "t": "The evidence sits in [[tracer and formula studies|ev-infant]]; one unsettled detail is in [[how steady the milk level is|milk-puzzle]].",
+          "src": [
+            "s7:4",
+            "s8:0"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Brain growth begins in the third trimester and continues to about two years.",
+          "where": "brain",
+          "src": [
+            "s7:2"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Arachidonic acid accumulates in the brain and makes up around 10 to 12 percent of the fatty acids in infant cortex and retina.",
+          "where": "brain",
+          "src": [
+            "s7:2",
+            "s7:3"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Without preformed supply, the baby's own making cannot meet the demand.",
+          "where": "whole body",
+          "src": [
+            "s7:0"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Milk and formula supply it ready-made.",
+          "where": "gut",
+          "src": [
+            "s7:4",
+            "s7:6"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "ev-infant": {
+      "id": "ev-infant",
+      "kind": "evidence",
+      "title": "How we know: formula trials and tracer studies",
+      "experiments": [
+        {
+          "who": "Studies of ARA-free infant formulas, as summarised in Nutrients 2016 (review)",
+          "system": "Infants, especially preterm, fed formulas without arachidonic acid; blood plasma levels measured (several studies pooled in the review)",
+          "did": "As described by the review: levels were compared after birth between formulas with and without added arachidonic acid.",
+          "found": "Formulas devoid of arachidonic acid were followed by a drop of up to 40 percent of the acid in plasma shortly after birth.",
+          "caveats": [
+            {
+              "t": "The review says preterm babies are hit hardest because they miss the late-pregnancy supply; it draws the conclusion that making is insufficient, which is an interpretation of falling levels.",
+              "src": [
+                "s7:8"
+              ]
+            }
+          ],
+          "src": [
+            "s7:1",
+            "s7:8"
+          ]
+        },
+        {
+          "who": "Wijendran et al., as described in Nutrients 2016 (review)",
+          "system": "Newborn baboons given a single dose of arachidonic acid tagged with a heavy carbon isotope (13C)",
+          "did": "As described by the review: followed the tagged fat to see how much reached the brain.",
+          "found": "Net accretion in the brain over the first four weeks was reported as 17 percent for ARA and 8 percent for adrenic acid.",
+          "caveats": [
+            {
+              "t": "These are baboons, not human babies, and the review gives the figures without saying 17 percent of what; we quote the number but do not interpret it.",
+              "src": [
+                "s7:7"
+              ]
+            }
+          ],
+          "src": [
+            "s7:9",
+            "s7:7"
+          ]
+        }
+      ],
+      "gaps": [
+        "The original formula trials and the Wijendran paper were not opened; only the review was read."
+      ],
+      "media": null
+    },
+    "milk-puzzle": {
+      "id": "milk-puzzle",
+      "kind": "puzzle",
+      "title": "Puzzle: is the milk level really fixed?",
+      "body": [
+        {
+          "t": "A 2016 review says arachidonic acid is always in human milk at a 'relatively fixed' level. A 2020 review says that is often stated but, in its reading, milk levels are modulated by what mothers eat.",
+          "src": [
+            "s7:4",
+            "s8:0",
+            "s8:1"
+          ]
+        },
+        {
+          "t": "A comparison of American mothers in 1985 found 0.30 percent in vegetarians and 0.28 percent in omnivores. The 2020 review notes a one-week supplement trial was probably too short to show change, while a 2025 review describes a small 33-person supplement trial that did see a dose-dependent rise.",
+          "src": [
+            "s8:5",
+            "s8:2",
+            "s8:6",
+            "s9:9"
+          ]
+        },
+        {
+          "t": "What would settle it: long, controlled trials of mothers across very different diets, with milk sampled the same way. Not found by the sources read for this card.",
+          "src": [
+            "s8:3"
+          ]
+        }
+      ],
+      "gaps": [
+        "No long trials in mothers on very different diets were found by the sources read for this card."
+      ],
+      "media": null
+    },
+    "synth": {
+      "id": "synth",
+      "kind": "pathway",
+      "title": "How adults make it from linoleic acid",
+      "body": [
+        {
+          "t": "Adults can build arachidonic acid from linoleic acid, an essential omega-6 fat. It takes desaturation (adding a double bond) and elongation (adding two carbons).",
+          "src": [
+            "s9:8",
+            "s9:2"
+          ]
+        },
+        {
+          "t": "The first desaturation, by delta-6-desaturase, is the rate-limiting step, meaning the slowest, so it sets the pace. The last step, FADS1, produces arachidonic acid itself.",
+          "src": [
+            "s11:1",
+            "s10:4"
+          ]
+        },
+        {
+          "t": "How much a person makes can differ by gene: see [[the evidence|ev-fads]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Linoleic acid (18 carbons, two double bonds) starts the route.",
+          "where": "liver and other tissues",
+          "src": [
+            "s9:8"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Delta-6-desaturase acts first and sets the speed.",
+          "where": "endoplasmic reticulum",
+          "src": [
+            "s11:1"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Elongation and a final desaturation, FADS1, give arachidonic acid.",
+          "where": "endoplasmic reticulum",
+          "src": [
+            "s9:8",
+            "s10:4"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "The sources do not say where in the cell each step happens in these exact words; the location labels are the usual textbook ones and are ours.",
+          "ours": true
+        }
+      ],
+      "media": null
+    },
+    "ev-fads": {
+      "id": "ev-fads",
+      "kind": "evidence",
+      "title": "How we know: a gene switch seen in plasma",
+      "experiments": [
+        {
+          "who": "Genotyping paper, Mol Biol Evol 2016 (authors as printed in the paper)",
+          "year": 2016,
+          "system": "234 people from a mostly vegetarian group in Pune, India, and 311 people from the US; a 22-letter insertion or deletion in the gene FADS2",
+          "did": "Read each person's genotype at the site (I/I, I/D or D/D) and compared plasma phospholipid arachidonic acid between genotypes.",
+          "found": "I/I was about 68 percent in Indians versus 18 percent in the US; arachidonic acid status was 8 percent greater in I/I than D/D. In 1000 Genomes data, I/I was 70 percent in South Asians and 17 percent in Europeans.",
+          "caveats": [
+            {
+              "t": "It is an association: the paper reasons that D/D carriers have lower making capacity, which it labels a hypothesis.",
+              "src": [
+                "s10:4"
+              ]
+            },
+            {
+              "t": "The same paper says high-capacity carriers eating a lot of seed-oil linoleic acid may face higher risk of proinflammatory states; this is a hypothesis, not a finding.",
+              "src": [
+                "s10:5"
+              ]
+            }
+          ],
+          "src": [
+            "s10:0",
+            "s10:7",
+            "s10:1",
+            "s10:2"
+          ]
+        },
+        {
+          "who": "Wood et al., as cited in the FADS2 paper",
+          "system": "People whose linoleic acid intake was cut from 8.5 to 4.2 grams a day for 4 weeks",
+          "did": "As cited by the paper: plasma phospholipid arachidonic acid was measured before and after.",
+          "found": "No significant change in arachidonic acid (9.7 to 9.9 percent), though DHA rose 8 percent.",
+          "caveats": [
+            {
+              "t": "It is a four-week study as summarised in one sentence; we do not know its size from the paper.",
+              "src": [
+                "s10:6"
+              ]
+            }
+          ],
+          "src": [
+            "s10:6"
+          ]
+        }
+      ],
+      "gaps": [
+        "Wood et al. original not opened; read only as cited in the FADS2 paper."
+      ],
+      "media": null
+    },
+    "cat": {
+      "id": "cat",
+      "kind": "pathway",
+      "title": "Cats: a missing first step",
+      "body": [
+        {
+          "t": "Cats are the only mammals reported to lack delta-6-desaturase in their intestines. That is the first, slowest step on the way from linoleic to arachidonic acid, so cats pile up linoleic acid instead.",
+          "src": [
+            "s11:0",
+            "s11:1"
+          ]
+        },
+        {
+          "t": "[[A parasite experiment|ev-cat]] shows how the gap can be mimicked in mice.",
+          "src": [
+            "s11:2"
+          ]
+        },
+        {
+          "t": "What this does not say: whether cats must eat ready-made arachidonic acid. The older papers that say so were not open to us.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "t": "Delta-6-desaturase makes the first, rate-limiting step.",
+          "where": "gut lining",
+          "src": [
+            "s11:1"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Cats lack it in the intestine, leaving linoleic acid in excess.",
+          "where": "intestine",
+          "src": [
+            "s11:0"
+          ]
+        }
+      ],
+      "gaps": [
+        "Cat need for dietary arachidonic acid: Nature 1975 and Nutr Res Rev 2002 were not open full text; not found by the PMC search run."
+      ],
+      "media": null
+    },
+    "ev-cat": {
+      "id": "ev-cat",
+      "kind": "evidence",
+      "title": "How we know: a parasite that needs a cat's missing enzyme",
+      "experiments": [
+        {
+          "who": "Toxoplasma host-range paper, PLoS Biology 2019 (authors as printed)",
+          "year": 2019,
+          "system": "Mouse gut cells in dishes, given linoleic acid with or without SC-26196, a drug that blocks delta-6-desaturase; then infected with Toxoplasma",
+          "did": "Counted parasites showing the sexual-stage markers GRA11B and BRP1.",
+          "found": "Markers appeared in mouse cells only with both linoleic acid and the blocker; on average 26 percent of vacuoles were positive.",
+          "caveats": [
+            {
+              "t": "The paper is about the parasite's host range, not about arachidonic acid nutrition; arachidonic acid was not measured here, so the link is the authors' inference.",
+              "src": [
+                "s11:5"
+              ]
+            }
+          ],
+          "src": [
+            "s11:2",
+            "s11:3"
+          ]
+        },
+        {
+          "who": "Same paper, whole mice",
+          "year": 2019,
+          "system": "Mice fed linoleic acid and the blocker, then infected",
+          "did": "Looked in gut tissue and faeces for early oocyst stages (the parasite's egg-like form).",
+          "found": "Early oocysts appeared only in mice given both; the figure caption says mice shed oocysts after blocking delta-6-desaturase.",
+          "caveats": [
+            {
+              "t": "Chemical blocking is not the same as a gene missing from birth; and the cat's other tissues were not tested here.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s11:4",
+            "s11:6"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "short": {
+      "id": "short",
+      "kind": "short",
+      "title": "Who ends up short, and what is known",
+      "examples": [
+        {
+          "who": "Newborns, especially preterm",
+          "why": "Their own making cannot meet demand, and preterm babies miss the supply from late pregnancy.",
+          "what": "Without preformed supply, plasma levels fall by up to 40 percent shortly after birth.",
+          "src": [
+            "s7:0",
+            "s7:1"
+          ]
+        },
+        {
+          "who": "People who eat no animal foods",
+          "why": "Plant foods, apart from mosses, carry no ready-made arachidonic acid.",
+          "what": "A 2025 position paper concludes healthy adults can make it from linoleic acid. It also says no deficiency can be diagnosed, because there are no agreed reference ranges.",
+          "src": [
+            "s9:0",
+            "s9:2",
+            "s9:3"
+          ]
+        },
+        {
+          "who": "People with two copies of the FADS2 deletion (D/D)",
+          "why": "The paper suggests lower capacity to make long-chain fats.",
+          "what": "I/I carriers had plasma arachidonic acid 8 percent greater than D/D carriers; the paper treats the capacity link as a hypothesis.",
+          "src": [
+            "s10:1",
+            "s10:4"
+          ]
+        }
+      ],
+      "gaps": [
+        "No measured harm from low arachidonic acid in healthy adults: not found by the sources read for this card."
+      ],
+      "media": null
+    },
+    "foods": {
+      "id": "foods",
+      "kind": "foods",
+      "title": "Where it comes from",
+      "body": [
+        {
+          "t": "Arachidonic acid is found mainly in animal fats, offal, fish oils and egg yolk. Plant foods, apart from a few mosses, contain none.",
+          "src": [
+            "s9:1",
+            "s9:0"
+          ]
+        },
+        {
+          "t": "Adults also [[make their own|synth]]. In infants, [[milk and formula|infant]] are the supply.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "gaps": [
+        "Amounts per serving: not found in the sources read; no bar chart drawn."
+      ],
+      "media": null
+    },
+    "balance": {
+      "id": "balance",
+      "kind": "puzzle",
+      "title": "Puzzle: villain, hero, or both?",
+      "body": [
+        {
+          "t": "It is often called pro-inflammatory. One review says its products are both mediators and regulators of inflammation. Another says they can push either way depending on the enzyme.",
+          "src": [
+            "s7:5",
+            "s14:0"
+          ]
+        },
+        {
+          "t": "The NIH fact sheet says higher EPA and DHA than arachidonic acid tip the balance toward less inflammatory activity, but that the optimal ratio, if any, has not been defined.",
+          "src": [
+            "s12:1",
+            "s12:2"
+          ]
+        },
+        {
+          "t": "In a mouse model of multiple sclerosis, blocking COX-2 reduced clinical signs, while the 5-lipoxygenase route can also make pro-resolving lipoxins.",
+          "src": [
+            "s14:4",
+            "s14:3"
+          ]
+        },
+        {
+          "t": "What would settle it: human trials that lower or raise arachidonic acid alone. Not found by the sources read.",
+          "src": [
+            "s12:0"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "Mouse results do not show what happens in people.",
+          "src": [
+            "s14:4"
+          ]
+        }
+      ],
+      "gaps": [
+        "Trials of arachidonic acid alone in adults: not found by the PMC searches run for this card."
+      ],
+      "media": null
+    }
+  },
+  "sources": {
+    "s1": {
+      "title": "Metabolism pathways of arachidonic acids: mechanisms and potential therapeutic targets",
+      "authors": "not stated in the saved text",
+      "year": 2021,
+      "venue": "Signal Transduct Target Ther",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7910446/",
+      "doi": "10.1038/s41392-020-00443-w",
+      "pmid": "33637672",
+      "pmcid": "PMC7910446",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC7910446",
+      "quotes": [
+        "Esterified AA on the inner surface of the cell membrane is hydrolyzed to its free form by phospholipase A2 (PLA2), which is in turn further metabolized by cyclooxygenases (COXs) and lipoxygenases (LOXs) and cytochrome P450 (CYP) enzymes to a spectrum of bioactive mediators that includes prostanoids, leukotrienes (LTs), epoxyeicosatrienoic acids (EETs), dihydroxyeicosatetraenoic acid (diHETEs), eicosatetraenoic acids (ETEs), and lipoxins (LXs).",
+        "The COXs, which generate prostanoids, i.e., prostaglandins (PGs) and thromboxane A2 (TXA2), were the first enzymes reported to metabolize AA.",
+        "The LOXs metabolize AA to leukotrienes and HETEs.",
+        "The third AA metabolizing pathway is the cytochrome P450 (CYP) pathway that was first described in 1980.",
+        "The epoxygenase activity of CYP enzymes, such as the CYP2J and 2C families, generates AA epoxides or epoxyeicosatrienoic acids (EETs; 5,6-EET, 8,9-EET, 11,12-EET, and 14,15-EET)."
+      ]
+    },
+    "s2": {
+      "title": "UniProtKB P23219: Prostaglandin G/H synthase 1 (PTGS1, COX-1), Homo sapiens",
+      "authors": "not stated in the saved text",
+      "year": 2026,
+      "venue": "UniProt database record",
+      "url": "https://www.uniprot.org/uniprotkb/P23219/entry",
+      "licence": "CC BY 4.0",
+      "read": "DATABASE",
+      "file": "DB-uniprot-P23219",
+      "quotes": [
+        "The cyclooxygenase activity oxygenates AA to the hydroperoxy endoperoxide prostaglandin G2 (PGG2), and the peroxidase activity reduces PGG2 to the hydroxy endoperoxide prostaglandin H2 (PGH2), the precursor of all 2-series prostaglandins and thromboxanes.",
+        "This complex transformation is initiated by abstraction of hydrogen at carbon 13 (with S-stereochemistry), followed by insertion of molecular O2 to form the endoperoxide bridge between carbon 9 and 11 that defines prostaglandins.",
+        "The insertion of a second molecule of O2 (bis-oxygenase activity) yields a hydroperoxy group in PGG2 that is then reduced to PGH2 by two electrons",
+        "In platelets, it is involved in the generation of thromboxane A2 (TXA2), which promotes platelet activation and aggregation, vasoconstriction and proliferation of vascular smooth muscle cells",
+        "In gastric epithelial cells, it is a key step in the generation of prostaglandins, such as prostaglandin E2 (PGE2), which plays an important role in cytoprotection."
+      ]
+    },
+    "s3": {
+      "title": "UniProtKB P09917: Polyunsaturated fatty acid 5-lipoxygenase (ALOX5), Homo sapiens",
+      "authors": "not stated in the saved text",
+      "year": 2026,
+      "venue": "UniProt database record",
+      "url": "https://www.uniprot.org/uniprotkb/P09917/entry",
+      "licence": "CC BY 4.0",
+      "read": "DATABASE",
+      "file": "DB-uniprot-P09917",
+      "quotes": [
+        "Catalyzes the oxygenation of arachidonate ((5Z,8Z,11Z,14Z)-eicosatetraenoate) to 5-hydroperoxyeicosatetraenoate (5-HPETE) followed by the dehydration to 5,6- epoxyeicosatetraenoate (Leukotriene A4/LTA4), the first two steps in the biosynthesis of leukotrienes, which are potent mediators of inflammation",
+        "[COFACTOR] Fe cation"
+      ]
+    },
+    "s4": {
+      "title": "RCSB PDB entry 1CVU: crystal structure of arachidonic acid bound to the cyclooxygenase active site of COX-2",
+      "authors": "not stated in the saved text",
+      "year": 2000,
+      "venue": "RCSB PDB database record",
+      "url": "https://www.rcsb.org/structure/1CVU",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "DB-pdb-1CVU",
+      "quotes": [
+        "CRYSTAL STRUCTURE OF ARACHIDONIC ACID BOUND TO THE CYCLOOXYGENASE ACTIVE SITE OF COX-2",
+        "[entry|resolution] 2.4",
+        "PROSTAGLANDIN H2 SYNTHASE-2 | organism Mus musculus"
+      ]
+    },
+    "s5": {
+      "title": "RCSB PDB entry 3V99: S663D stable-5-LOX in complex with arachidonic acid",
+      "authors": "not stated in the saved text",
+      "year": 2012,
+      "venue": "RCSB PDB database record",
+      "url": "https://www.rcsb.org/structure/3V99",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "DB-pdb-3V99",
+      "quotes": [
+        "S663D Stable-5-LOX in complex with Arachidonic Acid",
+        "Conversion of human 5-lipoxygenase to a 15-lipoxygenase by a point mutation to mimic phosphorylation at Serine-663.",
+        "[entry|resolution] 2.252"
+      ]
+    },
+    "s6": {
+      "title": "Beyond COX-1: the effects of aspirin on platelet biology and potential mechanisms of chemoprevention",
+      "authors": "not stated in the saved text",
+      "year": 2017,
+      "venue": "Cancer Metastasis Rev",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5557878/",
+      "doi": "10.1007/s10555-017-9675-z",
+      "pmid": "28762014",
+      "pmcid": "PMC5557878",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC5557878",
+      "quotes": [
+        "Inhibition of COX-1 and COX-2 activity by aspirin is attributed to the covalent modification of active site serine residues (Ser 530 in COX-1 and Ser 516 in COX-2)",
+        "Inhibition of platelet COX-1 by acetyl transfer is irreversible, and inhibition is maintained throughout the 10-day life of the platelet.",
+        "Platelets, however, are anucleate cell fragments and instead express COX-1 proteins in the dense tubular membrane system that originates from the demarcate membrane system during platelet biogenesis.",
+        "Structural studies of ovine COX-1 treated with 2-bromoacetoxy benzoic acid suggest that the binding of arachidonic acid to the cyclooxygenase end of the active site, and consequently the double oxygenation of arachidonic acid, are inhibited as a result of Serine 530 acetylation",
+        "Synthesis of thromboxane A2, prostaglandin E2 and prostacyclin (PGI2) are the most heavily affected in aspirin-treated platelets resulting in a deficiency in the clotting mechanism",
+        "COX-1 is expressed constitutively in most tissues and regulates basal levels of prostaglandins which control platelet activation and protect the lining of the gastrointestinal tract"
+      ]
+    },
+    "s7": {
+      "title": "The Essentiality of Arachidonic Acid in Infant Development",
+      "authors": "not stated in the saved text",
+      "year": 2016,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4848685/",
+      "doi": "10.3390/nu8040216",
+      "pmid": "27077882",
+      "pmcid": "PMC4848685",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC4848685",
+      "quotes": [
+        "Without the provision of preformed ARA in human milk or infant formula the growing infant cannot maintain ARA levels from synthetic pathways alone that are sufficient to meet metabolic demand.",
+        "Infant formulas devoid of ARA results in a dramatic decrease of up to 40% of ARA in plasma shortly after birth",
+        "ARA rapidly accumulates in the brain during development [1,14,15] which takes place from the beginning of the third trimester of gestation up to about 2 years of age",
+        "In human infant central nervous tissue (cerebral cortex and retina) ARA comprises approximately 10%–12% of total fatty acids",
+        "ARA is always present in human milk at a relatively fixed level and is accumulated in tissues throughout the body where it serves several important functions.",
+        "Although ARA has been widely viewed as a pro-inflammatory agent, the eicosanoids that ARA produces serve as both mediators and regulators of inflammation",
+        "Most infant formulas contain 0.2% to 0.4% of total fatty acids as DHA and between 0.35% and 0.7% of total fatty acids as ARA based on worldwide averages of DHA and ARA content in human milk",
+        "Based on tracer data, net accretion of ARA and adrenic acid during the first 4 weeks of age in the neonate baboon brain was 17% and 8%, respectively",
+        "The finding that there is a decrease in ARA shortly after birth shows that biosynthetic capability is insufficient to meet the infant’s demand",
+        "Using a single dose of U-13C-labeled ARA to investigate preformed ARA utilization in baboon neonates, Wijendran et al."
+      ]
+    },
+    "s8": {
+      "title": "Arachidonic Acid in Human Milk",
+      "authors": "not stated in the saved text",
+      "year": 2020,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7146261/",
+      "doi": "10.3390/nu12030626",
+      "pmid": "32121018",
+      "pmcid": "PMC7146261",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC7146261",
+      "quotes": [
+        "In spite of the scientific evidence, it is often stated that the human milk ARA levels are relatively stable and not responsive to dietary intake.",
+        "Human milk ARA levels are modulated by dietary intake as demonstrated by animal and human studies and consequently vary dependent on dietary habits among mothers and regions across the globe.",
+        "They found that the human milk ARA levels in vegetarians and omnivores was 0.30% and 0.28%, respectively, and for DHA, the values were 0.05% and 0.06%.",
+        "Since ARA is found in the meat and animal fat, it follows that the omnivores had a considerably higher intake of ARA than did the vegetarians, but this produced no change in the milk ARA content.",
+        "ARA is rapidly accumulated in the fetal brain during early development and reaches a very high concentration similar to that of DHA",
+        "For example, one study compared the fat and fatty acid composition of vegetarians and omnivores in American mothers in 1985",
+        "It must be noted that the short, one-week duration of the ARA supplementation most likely influenced the outcome of the study and the lack of human milk ARA responsiveness."
+      ]
+    },
+    "s9": {
+      "title": "Arachidonic acid as a potentially critical nutrient for vegetarians and vegans: position paper of the Research Institute for Plant-based Nutrition (IFPE)",
+      "authors": "not stated in the saved text",
+      "year": 2025,
+      "venue": "Lipids Health Dis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12275400/",
+      "doi": "10.1186/s12944-025-02645-z",
+      "pmid": "40684216",
+      "pmcid": "PMC12275400",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC12275400",
+      "quotes": [
+        "Plant foods (with few exceptions, i.e., mosses [92]) contain no preformed PUFAs with a chain length of C20 or C22 [93] and thus no ARA.",
+        "ARA is found mainly in animal fats, offal, fish oils, and egg yolk [37].",
+        "Preliminary recommendations are derived on the basis of the available literature: healthy adults and pregnant and lactating women are able to synthetize ARA from linoleic acid (LA, 18:2n-6)",
+        "Moreover, owing to the lack of well-established reference ranges, only relative differences in ARA status between vegetarians/vegans and omnivores can be determined, and no deficiency can be diagnosed.",
+        "ARA is discussed as conditionally essential, particularly in early infancy and childhood.",
+        "For Europe, the European Food Safety Authority (EFSA) does not classify ARA as an essential FA and thus proposes no dietary reference value (DRV) except for adequate intake (AI) for infants aged 0 to < 6 months.",
+        "Furthermore, after birth, the median ARA content in maternal milk is stable at approximately 0.5% (0.24–1.0%) of milk FAs or 140 mg per day throughout exclusive/full breastfeeding [23–27] because it mainly (~ 90%) originates from maternal internal storage.",
+        "Concerns have therefore been raised that a predominantly plant-based diet, i.e., a vegetarian or vegan diet, could lead to ARA deficiency.",
+        "In addition to the dietary intake of ARA, the LC-PUFA is formed by desaturation and elongation from the essential FA linoleic acid (LA, 18:2n-6).",
+        "conducted a small (n = 33) supplemental, double-blind, controlled trial showing a significant and dose-dependent increase in ARA concentrations in human milk dependent on supplement intake"
+      ]
+    },
+    "s10": {
+      "title": "Positive Selection on a Regulatory Insertion-Deletion Polymorphism in FADS2 Influences Apparent Endogenous Synthesis of Arachidonic Acid",
+      "authors": "not stated in the saved text",
+      "year": 2016,
+      "venue": "Mol Biol Evol",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4915354/",
+      "doi": "10.1093/molbev/msw049",
+      "pmid": "27188529",
+      "pmcid": "PMC4915354",
+      "licence": "CC BY-NC 4.0",
+      "read": "FULL",
+      "file": "PMC4915354",
+      "quotes": [
+        "Here, we determined rs66698963 genotype frequencies from 234 individuals of a primarily vegetarian Indian population and 311 individuals from the US.",
+        "Basal plasma phospholipid arachidonic acid (ARA) status was 8% greater in I/I compared with D/D individuals.",
+        "Analysis using 1000 Genomes Project data confirmed our observation, revealing a global I/I genotype of 70% in South Asians, 53% in Africans, 29% in East Asians, and 17% in Europeans.",
+        "By applying a series of tests for recent positive selection based on population divergence, site frequency spectrum (SFS), and long-range haplotype, we provide strong evidence that positive selection drove the insertion allele to high frequency not only in Africans, but also in South and some East Asians.",
+        "ARA is the immediate product of FADS1, leading directly to the hypothesis that individuals carrying D/D genotype have lower metabolic capacity to produce LCPUFA from precursors than I/I individuals.",
+        "individuals with I/I genotype having higher metabolic capacity to convert precursors to longer chain PUFA may be at increased risk for proinflammatory disease states as they efficiently convert LA to ARA.",
+        "reduction of LA intake from 8.5 to 4.2 g/day over 4 weeks resulted in no significant change in plasma PL ARA (9.7–9.9%,w/w), though DHA rose 8% (3.47–3.77%,w/w)",
+        "A much higher I/I genotype frequency was found in Indians (68%) than in the US (18%).",
+        "The rs66698963 polymorphism, a 22-bp insertion–deletion within FADS2, is associated with basal FADS1 expression, and coordinated induction of FADS1 and FADS2 in vitro."
+      ]
+    },
+    "s11": {
+      "title": "Intestinal delta-6-desaturase activity determines host range for Toxoplasma sexual reproduction",
+      "authors": "not stated in the saved text",
+      "year": 2019,
+      "venue": "PLoS Biol",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6701743/",
+      "doi": "10.1371/journal.pbio.3000364",
+      "pmid": "31430281",
+      "pmcid": "PMC6701743",
+      "licence": "CC0 1.0",
+      "read": "FULL",
+      "file": "PMC6701743",
+      "quotes": [
+        "Felines are the only mammals that lack delta-6-desaturase activity in their intestines, which is required for linoleic acid metabolism, resulting in systemic excess of linoleic acid.",
+        "Delta-6-desaturase is the first and rate-limiting step for the conversion of linoleic acid to arachidonic acid.",
+        "We detected expression of GRA11B and BRP1 in mouse intestinal cells only when supplemented with both linoleic acid and SC-26196 (Fig 4).",
+        "Three biological replicates were counted, and on average, 26% of the total vacuoles were positive for GRA11B and BRP1 in the linoleic acid–supplemented monolayers with the addition of SC-26196.",
+        "Presexual and early oocysts stages were present only in the tissue of mice fed linoleic acid and the delta-6-desaturase inhibitor (Fig 5b and 5c).",
+        "Second, inhibition of delta-6-desaturase likely lowers arachidonic acid levels, which would alter the production of immune lipid mediators known as eicosanoids.",
+        "Mice shed oocysts after inhibition of D6D."
+      ]
+    },
+    "s12": {
+      "title": "Omega-3 Fatty Acids: Fact Sheet for Health Professionals",
+      "authors": "not stated in the saved text",
+      "year": 2025,
+      "venue": "NIH Office of Dietary Supplements",
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "licence": "US government work",
+      "read": "FULL",
+      "file": "ods-omega3",
+      "quotes": [
+        "Most agree that raising EPA and DHA blood levels is far more important than lowering linoleic acid or arachidonic acid levels.",
+        "Thus, higher concentrations of EPA and DHA than arachidonic acid tip the eicosanoid balance toward less inflammatory activity",
+        "but the optimal ratio—if any—has not been defined",
+        "Similarly, EPA and DHA can compete with arachidonic acid for the synthesis of eicosanoids.",
+        "Linoleic acid (C18:2n-6) and arachidonic acid (C20:4n-6) are two of the major omega-6s."
+      ]
+    },
+    "s13": {
+      "title": "ChEBI 15843: arachidonic acid",
+      "authors": "not stated in the saved text",
+      "year": 2026,
+      "venue": "ChEBI database record",
+      "url": "https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:15843",
+      "licence": "CC BY 4.0",
+      "read": "DATABASE",
+      "file": "DB-chebi-15843",
+      "quotes": [
+        "-double bonds at positions 5, 8, 11 and 14.",
+        "\"formula\": \"C20H32O2\""
+      ]
+    },
+    "s14": {
+      "title": "Arachidonic acid-derived lipid mediators in multiple sclerosis pathogenesis: fueling or dampening disease progression?",
+      "authors": "not stated in the saved text",
+      "year": 2024,
+      "venue": "J Neuroinflammation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10792915/",
+      "doi": "10.1186/s12974-023-02981-w",
+      "pmid": "38233951",
+      "pmcid": "PMC10792915",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC10792915",
+      "quotes": [
+        "These findings have made COX-2 a prominent target in the context of MS pathology, where it is currently considered to mediate both beneficial as well as detrimental processes depending on the biosynthesis of its downstream LMs.",
+        "5-LOX then catalyses the oxygenation of AA, forming 5(S)-HpETE, which, in turn, is rapidly converted into either 5-HETE or into the unstable intermediate leukotriene A4 (LTA4) by an additional enzymatic cycle.",
+        "At the nuclear envelope, 5-LOX forms an enzymatic complex with FLAP that facilitates the transfer of free AA to 5-LOX.",
+        "A possible explanation for these contrasting effects on both inflammation and EAE disease progression may be attributed to the wide range of metabolites 5-LOX can synthesize, similar to the COX enzymes, as 5-LOX is also involved in the biosynthesis of the pro-resolving lipoxins and resolvins",
+        "Interestingly, inhibition of COX-2 in the experimental autoimmune encephalitis (EAE) murine model for MS was found to reduce clinical signs by preventing the proliferation of autoreactive T lymphocytes and the production of pro-inflammatory cytokines"
+      ]
+    }
+  },
+  "check": {
+    "by": "independent checker agent (relish-cardwave)",
+    "date": "2026-12-19",
+    "found": 21,
+    "fixed": 21
+  }
+}

@@ -1,0 +1,1358 @@
+{
+ "schema": 1,
+ "id": "ergothioneine",
+ "term": "Ergothioneine",
+ "updated": "2026-12-19",
+ "attach": {
+  "nutrient": "ergothioneine"
+ },
+ "base": {
+  "text": "A [[mushroom-made|ergo-made]] [[antioxidant|ergo-ox]] that humans [[cannot make|ergo-nomake]] but built [[a pump|ergo-pump]] for.",
+  "from": "src/nutrients/data/ergothioneine.json#lede.real"
+ },
+ "carousel": [
+  {
+   "id": "ergo-itself",
+   "slot": "itself",
+   "title": "The molecule itself",
+   "line": {
+    "t": "A small histidine-derived [[zwitterion|ergo-zwitterion]]: C9H15N3O2S, with a sulfur ring and a positive and a negative end.",
+    "src": [
+     "s8:0",
+     "s7:4",
+     "s7:5"
+    ]
+   },
+   "media": {
+    "type": "viewer",
+    "file": "/refcards/ergothioneine/ergothioneine-3d.sdf",
+    "format": "sdf",
+    "label": "Ergothioneine, 3D model",
+    "credit": "PubChem, NCBI/NLM, CID 5351619",
+    "licence": "NCBI/NLM open data",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5351619"
+   },
+   "layer": "ergo-lock"
+  },
+  {
+   "id": "ergo-bound",
+   "slot": "bound",
+   "title": "Held by its pump",
+   "line": {
+    "t": "In the pump OCTN1, three aromatic rings clamp the positive end and an arginine holds the negative end.",
+    "src": [
+     "s7:6",
+     "s7:7"
+    ]
+   },
+   "media": {
+    "type": "figure",
+    "name": "ergo-octn1-pocket",
+    "figureSpec": "Draw a schematic cross-section of the OCTN1 pocket in cell membrane (two lipid layers) with ergothioneine in the middle. Label: ergothioneine with its trimethylammonium (+) end near rings Y211 and F239; its thioimidazole ring beside F441; its carboxylate (-) end with a dotted hydrogen bond to R469. Add Na+ arrow entering with the molecule. Shows only residues named in the quotes s7:triad and s7:r469."
+   },
+   "layer": "ergo-pump"
+  },
+  {
+   "id": "ergo-zeitgeist",
+   "slot": "zeitgeist",
+   "title": "The 'longevity vitamin' question",
+   "line": {
+    "t": "Called a vitamin or a 'longevity vitamin'; but supplements are already sold while human trials have only begun.",
+    "src": [
+     "s1:40",
+     "s1:43",
+     "s1:52"
+    ]
+   },
+   "media": {
+    "type": "figure",
+    "name": "ergo-evidence-ladder",
+    "figureSpec": "Draw a four-rung ladder from bottom to top: test tube (reacts with hydroxyl radicals), animal knockout (worm, fish, mouse), observational people (cohorts), human controlled trials (labelled: few or none reported in the sources read). Fill rungs by what the card's quotes show; the top rung stays empty."
+   },
+   "layer": "ergo-job"
+  },
+  {
+   "id": "ergo-short-slide",
+   "slot": "short",
+   "title": "Who has less",
+   "line": {
+    "t": "Blood levels fall after about 60, and are lower in older adults with memory problems; none of the sources read names a deficiency disease.",
+    "src": [
+     "s1:34",
+     "s1:35"
+    ]
+   },
+   "media": null,
+   "layer": "ergo-short"
+  },
+  {
+   "id": "ergo-foods-slide",
+   "slot": "foods",
+   "title": "Mostly mushrooms",
+   "line": {
+    "t": "Mushrooms are usually the richest source, from 0.15 to 7.27 mg per gram dry, depending on species and growing.",
+    "src": [
+     "s3:12",
+     "s1:8"
+    ]
+   },
+   "media": {
+    "type": "image",
+    "src": "/refcards/ergothioneine/mushroom.jpg",
+    "alt": "White button mushrooms, whole and sliced, on a wooden surface.",
+    "w": 640,
+    "h": 456,
+    "credit": "chris_73, Wikimedia Commons",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:ChampignonMushroom.jpg"
+   },
+   "layer": "ergo-foods"
+  },
+  {
+   "id": "ergo-word-slide",
+   "slot": "word",
+   "title": "Named after a fungus",
+   "line": {
+    "t": "First isolated in 1909 from the ergot fungus, Claviceps purpurea, which gave it its name.",
+    "src": [
+     "s1:1"
+    ]
+   },
+   "media": null,
+   "layer": "ergo-word"
+  }
+ ],
+ "layers": {
+  "ergo-made": {
+   "id": "ergo-made",
+   "kind": "pathway",
+   "title": "Who makes it, and how",
+   "body": [
+    {
+     "t": "Ergothioneine is a small amino-acid-like molecule built from [[histidine|ergo-histidine]]. The best-known makers are fungi, including mushrooms, and some bacteria.",
+     "src": [
+      "s3:2",
+      "s1:4"
+     ]
+    },
+    {
+     "t": "In bacteria it takes four enzyme steps, in fungi three; either way the cell must bolt a sulfur atom onto a ring in histidine. [[How we know the recipe|ergo-biosyn-ev]].",
+     "src": [
+      "s3:2",
+      "s3:3",
+      "s3:5"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "An enzyme (EgtD in bacteria) adds three methyl groups to histidine's amino end, using three molecules of the methyl-donor S-adenosylmethionine.",
+     "where": "inside the microbe",
+     "src": [
+      "s3:3"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "A second enzyme (EgtB) then attaches sulfur to the ring, taking it from a carrier called γ-glutamylcysteine.",
+     "where": "inside the microbe",
+     "src": [
+      "s3:3"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Two more enzymes trim off the carrier pieces, leaving ergothioneine.",
+     "where": "inside the microbe",
+     "src": [
+      "s3:4"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Fungi do the same job in three steps; one protein, Egt1, does the methylating and also starts the sulfur step, by attaching a cysteine to the ring.",
+     "where": "inside the fungus",
+     "src": [
+      "s3:5",
+      "s3:6",
+      "s3:15"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "This is how the makers build it. It says nothing yet about whether we need it; that is the question the other layers chase.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "The makers' own reason for making it: not found by the sources read in full."
+   ],
+   "media": null
+  },
+  "ergo-biosyn-ev": {
+   "id": "ergo-biosyn-ev",
+   "kind": "evidence",
+   "title": "How we know the makers' recipe",
+   "experiments": [
+    {
+     "who": "Tanaka and colleagues, as described by the review of Sato S, Saika A, Koshiyama T, Higashiyama Y, Fukuoka T, Morita T",
+     "year": 2019,
+     "system": "E. coli, a bacterium that does not normally make ergothioneine (as described by the 2025 review)",
+     "did": "Gave it the five ergothioneine genes from Mycobacterium smegmatis, then fed it histidine, methionine and thiosulfate.",
+     "found": "The engineered bacterium made ergothioneine, 1.3 grams per litre after 216 hours. A mutant given the genes 'acquired the ability to produce' it.",
+     "caveats": [
+      {
+       "t": "This is a factory design. It shows the genes are enough to build the molecule in a bacterium; it does not show how a mushroom behaves in a kitchen.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s3:10",
+      "s3:11"
+     ]
+    },
+    {
+     "who": "Yang and colleagues, as described by the review of Sato S, et al.",
+     "year": 2020,
+     "system": "The edible mushroom Flammulina velutipes (enoki) and its three enzymes, tested in vitro",
+     "did": "Found three genes for ergothioneine enzymes in the mushroom, then used the three enzymes together in vitro.",
+     "found": "The three enzymes made ergothioneine in vitro, so the mushroom carries its own recipe.",
+     "caveats": [
+      {
+       "t": "A test-tube reaction shows the enzymes can do it. It does not tell us how much a living mushroom makes or why.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s3:7"
+     ]
+    },
+    {
+     "who": "Burn and colleagues, as described by the review of Sato S, et al.",
+     "year": 2017,
+     "system": "The green sulfur bacterium Chlorobium limicola, which lives without oxygen",
+     "did": "Found two enzymes, EanA and EanB, that build ergothioneine without oxygen and without a cysteine carrier.",
+     "found": "The enzyme EanB itself carries the sulfur, as a persulfide on one of its own cysteines, and attacks the ring directly.",
+     "caveats": [
+      {
+       "t": "This is a rare route in a specialist microbe. Whether it matters to anything we eat is not shown in the review.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s3:8",
+      "s3:9"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "All three experiments are about microbes making the molecule, not about people using it.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "ergo-histidine": {
+   "id": "ergo-histidine",
+   "kind": "explain",
+   "title": "Histidine, the starting block",
+   "body": [
+    {
+     "t": "Histidine is one of the amino acids, the building blocks of proteins. It has a ring on its side chain, called an imidazole ring. Ergothioneine is histidine with three methyl groups on its amino end and a sulfur atom on that ring.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "PubChem's record for ergothioneine gives its formula as C9H15N3O2S.",
+     "src": [
+      "s8:0"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "ergo-nomake": {
+   "id": "ergo-nomake",
+   "kind": "explain",
+   "title": "Why we cannot make it, and plants may not either",
+   "body": [
+    {
+     "t": "Animals including humans, and plants, are believed not to make ergothioneine; what they carry is thought to come from microbes in the soil or in the food chain.",
+     "src": [
+      "s3:0",
+      "s2:0"
+     ]
+    },
+    {
+     "t": "Plants are presumed to pick it up through their roots, from fungi living with them. This has been shown in a plant with no chlorophyll, Gastrodia elata, whose life depends on a fungus.",
+     "src": [
+      "s1:5",
+      "s1:6"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The same review warns that 'absence of evidence is not evidence of absence'; plant genes are still being searched.",
+     "src": [
+      "s1:7"
+     ]
+    }
+   ],
+   "gaps": [
+    "Whether human gut microbes make it: one study suggested a Lactobacillus may in vitro, but the review says there is no definitive evidence (see the gut puzzle)."
+   ],
+   "media": null
+  },
+  "ergo-ox": {
+   "id": "ergo-ox",
+   "kind": "pathway",
+   "title": "How it might protect a cell",
+   "body": [
+    {
+     "t": "In a test tube ergothioneine reacts with the very reactive hydroxyl radical, and its sulfur sits in a [[stable thione form|ergo-thione]]. The test of this is [[the animal experiments|ergo-ox-ev]].",
+     "src": [
+      "s1:26",
+      "s1:2"
+     ]
+    },
+    {
+     "t": "Reviewers say the test-tube data strongly suggest it works as an antioxidant that acts inside cells. When it takes a hit, vitamin C can put it back to its working form.",
+     "src": [
+      "s1:27",
+      "s1:28"
+     ]
+    },
+    {
+     "t": "It may also switch on the cell's own defences through [[a protein called Nrf2|ergo-nrf2]].",
+     "src": [
+      "s1:54"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Transporters carry ergothioneine from blood into a cell. (See the pump.)",
+     "where": "cell membrane",
+     "src": [
+      "s1:19",
+      "s1:20"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Inside, it can meet reactive oxygen molecules such as the hydroxyl radical and neutralise them in a test tube.",
+     "where": "inside the cell",
+     "src": [
+      "s1:26"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Vitamin C can restore the oxidised form, so it can be reused.",
+     "where": "inside the cell",
+     "src": [
+      "s1:28"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The review says the history of dietary antioxidants 'bears cautionary lessons'.",
+     "src": [
+      "s1:30"
+     ]
+    },
+    {
+     "t": "'Strongly suggests' in a test tube is not the same as 'shown to protect a person'.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "Direct proof in people that this antioxidant action is its job: not found in the reviews read here."
+   ],
+   "media": null
+  },
+  "ergo-ox-ev": {
+   "id": "ergo-ox-ev",
+   "kind": "evidence",
+   "title": "What the animal experiments say",
+   "experiments": [
+    {
+     "who": "As described by Tian X, Thorne JL, Moore JB",
+     "year": 2023,
+     "system": "The roundworm Caenorhabditis elegans lacking its version of the transporter gene",
+     "did": "Switched off the worm's SLC22A4-like transporter gene, so it could not take ergothioneine in.",
+     "found": "The worms had more oxidative damage and shorter lives.",
+     "caveats": [
+      {
+       "t": "A worm, in a lab. The transporter may carry other things too (see below), so lifespan may not be only about ergothioneine.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s1:29"
+     ]
+    },
+    {
+     "who": "As described by Tian X, Thorne JL, Moore JB (mice and zebrafish)",
+     "year": 2023,
+     "system": "Mice and zebrafish with the transporter gene SLC22A4 removed",
+     "did": "Removed the gene, then measured ergothioneine in tissues and tested stress responses.",
+     "found": "Tissue ergothioneine fell to undetectable levels (mouse liver 121 ± 25 versus under 2.13 micrograms per gram) and the animals were more prone to oxidative stress and inflammation, though they stayed alive.",
+     "caveats": [
+      {
+       "t": "A second review (Pochini and colleagues) describes an octn1 knockout mouse with 'lack of any apparent phenotype' under ordinary conditions, and suggests other transporters compensate.",
+       "src": [
+        "s2:1",
+        "s2:2"
+       ]
+      }
+     ],
+     "src": [
+      "s1:14",
+      "s1:15",
+      "s1:16"
+     ]
+    },
+    {
+     "who": "In vitro work reviewed by Tian X, Thorne JL, Moore JB",
+     "year": 2023,
+     "system": "Chemistry and cell culture, reviewed rather than done by the card's sources",
+     "did": "Mixed ergothioneine with reactive oxygen molecules in test tubes.",
+     "found": "It reacts almost instantly with hydroxyl radicals.",
+     "caveats": [
+      {
+       "t": "Speed in a test tube says how quickly it could react, not how much of that reaction happens in a living cell among other antioxidants.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s1:26"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The knockout results point the same way but are not unanimous: one mouse line looked normal. That is a puzzle, not a contradiction to hide.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "ergo-thione": {
+   "id": "ergo-thione",
+   "kind": "explain",
+   "title": "Thione or thiol: why it does not rust",
+   "body": [
+    {
+     "t": "The sulfur on ergothioneine can sit in two forms, a thiol (S–H) and a thione (S=C). At body pH it sits mostly as the thione.",
+     "src": [
+      "s3:1",
+      "s1:2"
+     ]
+    },
+    {
+     "t": "That makes it much harder to oxidise on its own than glutathione, which may help it last in the body.",
+     "src": [
+      "s1:3"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "'Lasting' is a chemical property in a tube. The sources do not measure how long a molecule survives in each human tissue.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "ergo-nrf2": {
+   "id": "ergo-nrf2",
+   "kind": "explain",
+   "title": "Nrf2, a master switch",
+   "body": [
+    {
+     "t": "A transcription factor is a protein that sits on DNA and turns genes on. Nrf2 is one that, when active, turns on a set of protective genes.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "Several lab and animal studies suggest ergothioneine activates Nrf2, which triggers the cell's antioxidant defence system.",
+     "src": [
+      "s1:54"
+     ]
+    },
+    {
+     "t": "Computer simulations predict that ergothioneine binds Nrf2 directly; the review says direct binding still needs experimental confirmation.",
+     "src": [
+      "s1:45"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "A prediction from a simulation is a hypothesis; the review itself asks for the experiment.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "Experimental proof of direct ergothioneine-Nrf2 binding: not found by the review read here (it states this still needs confirming)."
+   ],
+   "media": null
+  },
+  "ergo-pump": {
+   "id": "ergo-pump",
+   "kind": "pathway",
+   "title": "The pump: how it gets into cells",
+   "body": [
+    {
+     "t": "Cells carry a special doorway protein for ergothioneine, called [[SLC22A4 or OCTN1|ergo-transporter]]. It uses sodium to push ergothioneine across the cell wall, and it is far more selective for ergothioneine than for its other known cargo.",
+     "src": [
+      "s1:17",
+      "s7:11"
+     ]
+    },
+    {
+     "t": "It sits on the gut lining, taking it up from food, and on kidney tubes, taking it back from urine. It is also high in some blood cells and in the blood cells' bone-marrow parents.",
+     "src": [
+      "s1:20",
+      "s1:21",
+      "s1:19"
+     ]
+    },
+    {
+     "t": "Its shape makes ergothioneine fit: see [[the lock|ergo-lock]]. The test of all this is [[the experiments|ergo-pump-ev]].",
+     "src": [
+      "s7:4"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Mushroom ergothioneine arrives in the gut and is taken up through the gut-lining transporter.",
+     "where": "small intestine",
+     "src": [
+      "s1:20"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "In the blood it is carried to cells that have the transporter, such as white blood cells and bone-marrow precursors.",
+     "where": "blood",
+     "src": [
+      "s1:19"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "In the kidney, the same pump takes it back from urine, so little is lost.",
+     "where": "kidney tubes",
+     "src": [
+      "s1:21",
+      "s1:23"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Not every red blood cell has it: the review says the pump is high in the young, nucleated red-cell precursors but not mature red cells.",
+     "src": [
+      "s1:19"
+     ]
+    },
+    {
+     "t": "There is a second transporter, SLC22A15, found highly expressed in the brain.",
+     "src": [
+      "s1:51"
+     ]
+    }
+   ],
+   "gaps": [
+    "How ergothioneine leaves gut and kidney cells on the blood side: not found by the review read here; it says the transporter is unidentified."
+   ],
+   "media": null
+  },
+  "ergo-transporter": {
+   "id": "ergo-transporter",
+   "kind": "explain",
+   "title": "What a transporter is",
+   "body": [
+    {
+     "t": "A cell is wrapped in a fatty membrane that most water-loving molecules cannot slip through. A transporter is a protein that sits across the membrane and acts like a revolving door: it holds a molecule on one side, changes shape, and lets it go on the other. The shape is the specificity.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "SLC22A4 was originally termed OCTN1 and is called both OCTN1 and 'the ergothioneine transporter' in the literature.",
+     "src": [
+      "s1:53"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "ergo-pump-ev": {
+   "id": "ergo-pump-ev",
+   "kind": "evidence",
+   "title": "How we know the pump exists, and what it looks like",
+   "experiments": [
+    {
+     "who": "Grundemann and colleagues, as named in the review by Tian X, Thorne JL, Moore JB",
+     "year": 2005,
+     "system": "A mammalian membrane transporter, studied in cells (the review gives no more detail)",
+     "did": "Identified the transporter that takes ergothioneine from food into the body.",
+     "found": "A transporter, now called SLC22A4 or OCTN1, 'provided a mechanism by which ergothioneine is acquired from the diet'.",
+     "caveats": [
+      {
+       "t": "The review names the finding but not the method, so we cannot say here how it was tested.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s1:13"
+     ]
+    },
+    {
+     "who": "Xu B, Liang S, Wang Z, Zhou X, Wang L, Liang Q, Liu X, Guo W, Shi S, Zhu C, Ye S, Lou Z, Wang Y",
+     "year": 2026,
+     "system": "Human OCTN1, made in human cultured cells (HEK293F), purified and frozen for cryo-electron microscopy",
+     "did": "Took pictures of the protein with and without ergothioneine; then changed single amino acids of the pocket to alanine and measured uptake.",
+     "found": "The ergothioneine-bound structure is at 3.37 Å resolution; the change R469A cut uptake by more than 85%, which the authors call a pivotal role for that arginine.",
+     "caveats": [
+      {
+       "t": "The sodium itself was not visible in the maps, so where it sits is not shown; the authors compared with a related transporter, OCTN2, which moves carnitine.",
+       "src": [
+        "s7:10"
+       ]
+      },
+      {
+       "t": "The uptake tests used cultured cells with extra transporter made in them, not gut or kidney tissue.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s7:2",
+      "s7:8",
+      "s7:9",
+      "s7:1",
+      "s9:0"
+     ]
+    },
+    {
+     "who": "As described by Tian X, Thorne JL, Moore JB",
+     "year": 2023,
+     "system": "Mice and zebrafish with SLC22A4 removed",
+     "did": "Removed the gene and measured tissue ergothioneine.",
+     "found": "Ergothioneine in mouse liver fell from 121 ± 25 to under 2.13 micrograms per gram.",
+     "caveats": [
+      {
+       "t": "Animals stayed alive, so the pump is not strictly required for life.",
+       "src": [
+        "s1:15"
+       ]
+      }
+     ],
+     "src": [
+      "s1:14",
+      "s1:16"
+     ]
+    },
+    {
+     "who": "Cheah and colleagues, as described by Tian X, Thorne JL, Moore JB",
+     "year": 2023,
+     "system": "Forty-five healthy people given placebo, or ergothioneine capsules, for 7 days, then followed for 4 weeks",
+     "did": "Measured ergothioneine in plasma, whole blood and urine.",
+     "found": "It was rapidly absorbed and largely retained, with under 4% extra in urine; whole-blood levels kept rising for three weeks after the capsules stopped.",
+     "caveats": [
+      {
+       "t": "The review says this was the only human supplementation study at the time it was written.",
+       "src": [
+        "s1:25"
+       ]
+      },
+      {
+       "t": "Forty-five people over seven days; and the card describes the study, not a recommendation.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s1:22",
+      "s1:23",
+      "s1:24"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Four independent kinds of evidence (a gene, knockouts, a structure, a human supplementation study) agree that a pump exists. They do not agree about what it is for.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "ergo-lock": {
+   "id": "ergo-lock",
+   "kind": "explain",
+   "title": "The lock: why only this fits",
+   "body": [
+    {
+     "t": "Ergothioneine is a [[zwitterion|ergo-zwitterion]]: one end carries a positive charge, one a negative, with a sulfur ring on the side.",
+     "src": [
+      "s7:4",
+      "s7:5"
+     ]
+    },
+    {
+     "t": "In the pump's pocket three aromatic rings clamp the positive end and the ring, and a positively charged arginine, R469, reaches out a hydrogen bond to the negative carboxylate end.",
+     "src": [
+      "s7:6",
+      "s7:7"
+     ]
+    },
+    {
+     "t": "A close cousin pump, OCT1, has a pocket lined with negative residues (an aspartate and a glutamate), which suits plain positive ions; OCTN1 has a negative glutamate and a positive arginine together, so it also takes zwitterions.",
+     "src": [
+      "s7:12",
+      "s7:13",
+      "s7:14"
+     ]
+    }
+   ],
+   "media": {
+    "type": "viewer",
+    "file": "/refcards/ergothioneine/ergothioneine-3d.sdf",
+    "format": "sdf",
+    "label": "Ergothioneine in 3D (PubChem)",
+    "credit": "PubChem, NCBI/NLM, CID 5351619",
+    "licence": "NCBI/NLM open data",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5351619"
+   },
+   "caveats": [
+    {
+     "t": "This is a model from frozen protein in detergent. Inside a living membrane the pocket may flex differently.",
+     "ours": true
+    }
+   ]
+  },
+  "ergo-zwitterion": {
+   "id": "ergo-zwitterion",
+   "kind": "explain",
+   "title": "Zwitterion: a positive and a negative at once",
+   "body": [
+    {
+     "t": "A zwitterion is a molecule with one positive and one negative charge, so it is neutral overall. Ergothioneine's positive charge is a nitrogen with three methyl groups; its negative charge is a carboxylate.",
+     "src": [
+      "s7:4",
+      "s7:5"
+     ]
+    },
+    {
+     "t": "PubChem writes this as C[N+](C)(C)C(CC1=CNC(=S)N1)C(=O)[O-].",
+     "src": [
+      "s8:1"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Charged groups tend to make a molecule poor at slipping through a fatty membrane, which is one reason such molecules often need transporters.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "ergo-short": {
+   "id": "ergo-short",
+   "kind": "short",
+   "title": "Who ends up with less",
+   "body": [
+    {
+     "t": "None of the sources read names a deficiency disease for ergothioneine. What they report is lower blood levels in some groups.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "examples": [
+    {
+     "who": "People over about 60",
+     "why": "Blood ergothioneine falls with age; the review reports the decline but does not say why.",
+     "what": "Levels start declining in a straight line after age 60.",
+     "src": [
+      "s1:34"
+     ]
+    },
+    {
+     "who": "Older adults with mild cognitive impairment, dementia or Parkinson's disease",
+     "why": "Small studies found lower levels than in matched healthy people; cause and effect are open.",
+     "what": "Lower measured ergothioneine in several small case-control studies.",
+     "src": [
+      "s1:35"
+     ]
+    },
+    {
+     "who": "People whose transporter works less well",
+     "why": "A study in Chinese and Indian people living in Singapore tested eight transporter gene variants; four had reduced uptake.",
+     "what": "Their cells might take up less ergothioneine; whether blood or tissue levels follow is unknown.",
+     "src": [
+      "s1:33",
+      "s1:46"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Lower levels are a measurement, not a diagnosis. None of the sources say that people with lower levels are ill because of it.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "A named deficiency disease: not found by the reviews read here."
+   ],
+   "media": null
+  },
+  "ergo-brain-ev": {
+   "id": "ergo-brain-ev",
+   "kind": "evidence",
+   "title": "Brain and heart: what has been tested",
+   "experiments": [
+    {
+     "who": "Nakamichi N, Nakayama K, Ishimoto T, Masuo Y, Wakayama T, Sekiguchi H, Sutoh K, Usumi K, Iseki S, Kato Y",
+     "year": 2016,
+     "system": "Mice fed golden oyster mushroom extract (1.2% ergothioneine) or pure ergothioneine for 2 weeks",
+     "did": "Measured ergothioneine in plasma and brain, then ran two mouse behaviour tests, forced swimming and tail suspension.",
+     "found": "Brain ergothioneine rose with the dose and tracked plasma; mice moved more in both tests, taken as an antidepressant-like effect, and had more young neuron markers.",
+     "caveats": [
+      {
+       "t": "The tests measure how long a mouse struggles; they are used as a proxy for low mood, which a mouse cannot report.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s6:0",
+      "s6:2",
+      "s6:1",
+      "s6:3",
+      "s6:4",
+      "s6:6"
+     ]
+    },
+    {
+     "who": "Yang M, Cheah IK, Li Z, Ye KX, Guo J, Cao L, Li N, Zhang W, Lee TS, Lu L, Maier AB, Chen C, Feng L",
+     "year": 2026,
+     "system": "499 community-living adults aged 60 and over in Singapore, one blood sample and one cognitive screening score each",
+     "did": "Compared mushroom intake from a food-frequency questionnaire and plasma ergothioneine with cognitive screening scores.",
+     "found": "Eating mushrooms more than twice a week went with lower odds of cognitive impairment (odds ratio 0.421, 95% CI 0.180 to 0.986); higher plasma ergothioneine did too.",
+     "caveats": [
+      {
+       "t": "Less than half the original cohort was included, and those included had more impairment.",
+       "src": [
+        "s5:5"
+       ]
+      },
+      {
+       "t": "Education-stratified analyses did not consistently support the main result.",
+       "src": [
+        "s5:6"
+       ]
+      },
+      {
+       "t": "Lifetime mushroom intake was not recorded.",
+       "src": [
+        "s5:7"
+       ]
+      },
+      {
+       "t": "The authors say their findings give biological plausibility but 'do not establish corresponding effects in humans'.",
+       "src": [
+        "s5:8"
+       ]
+      }
+     ],
+     "src": [
+      "s5:0",
+      "s5:1",
+      "s5:2",
+      "s5:3",
+      "s5:4"
+     ]
+    },
+    {
+     "who": "As described by Tian X, Thorne JL, Moore JB",
+     "year": 2023,
+     "system": "A prospective cohort of 470 older adults in Singapore, followed 5 years",
+     "did": "Measured baseline ergothioneine and tracked cognitive scores.",
+     "found": "Lower baseline ergothioneine went with poorer baseline performance and faster decline in several domains.",
+     "caveats": [
+      {
+       "t": "An observational cohort cannot say whether low ergothioneine caused the decline or came along with an unseen factor such as diet quality or health.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s1:36"
+     ]
+    },
+    {
+     "who": "As described by Tian X, Thorne JL, Moore JB (Swedish cohort and a meta-analysis)",
+     "year": 2023,
+     "system": "3236 people followed a median of 21.4 years; and 601,893 people across prospective cohort studies for mushroom eating",
+     "did": "Related plasma ergothioneine to heart disease and death, and mushroom eating to death from any cause.",
+     "found": "Higher plasma ergothioneine went with lower risk (hazard ratios 0.85 for coronary disease, 0.79 for cardiovascular death, 0.86 for all-cause death per one standard deviation); mushroom eating with a risk ratio of 0.94.",
+     "caveats": [
+      {
+       "t": "Both are associations. Mushrooms carry many compounds besides ergothioneine.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "s1:37",
+      "s1:38",
+      "s1:39"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Plasma ergothioneine is not merely a mirror of mushroom intake; the Singapore authors say it is influenced by absorption, metabolism, tissue uptake, kidney handling and transporter activity.",
+     "src": [
+      "s5:9"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "ergo-foods": {
+   "id": "ergo-foods",
+   "kind": "foods",
+   "title": "Where it is found, and why numbers differ",
+   "body": [
+    {
+     "t": "Mushrooms are usually the richest dietary source; the amount varies wildly with strain and growing conditions. One 2025 review gives a range of 0.15 to 7.27 milligrams per gram of dry mushroom.",
+     "src": [
+      "s1:8",
+      "s3:12"
+     ]
+    },
+    {
+     "t": "Fermented foods can carry it too, and the spirulina sold as a supplement has relatively high amounts.",
+     "src": [
+      "s1:9",
+      "s1:10"
+     ]
+    },
+    {
+     "t": "Differences in growing substrate and soil, and in how labs measure it, likely explain much of the spread. In one study, the ultraviolet method found no difference between substrates, while mass spectrometry ranked one substrate highest (not significantly above another); amino acids and polyphenols interfered with the ultraviolet method.",
+     "src": [
+      "s1:11",
+      "s4:1",
+      "s4:4",
+      "s4:2"
+     ]
+    },
+    {
+     "t": "In that study, golden oyster mushroom (P. citrinopileatus) had the highest value, averaging 822 milligrams per kilogram dry.",
+     "src": [
+      "s4:0",
+      "s4:3"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "There is no single 'mushroom number'. Species, substrate and lab method all move it, so a figure for one batch tells you little about another.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "A cooked-portion table for common foods: not found by the sources read in full (the review's tables were not in the saved text)."
+   ],
+   "media": null
+  },
+  "ergo-word": {
+   "id": "ergo-word",
+   "kind": "word",
+   "title": "An ergot fungus gave it its name",
+   "body": [
+    {
+     "t": "It was first isolated in 1909 from the ergot fungus, Claviceps purpurea, which is where the 'ergo' comes from.",
+     "src": [
+      "s1:1"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The 'thioneine' part refers to sulfur in the ring; the sources read here do not explain it further.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "ergo-job": {
+   "id": "ergo-job",
+   "kind": "puzzle",
+   "title": "Puzzle: is it a vitamin, and what is it actually for?",
+   "body": [
+    {
+     "t": "Some call it a vitamin, a 'longevity vitamin', or a nutraceutical.",
+     "src": [
+      "s1:40"
+     ]
+    },
+    {
+     "t": "A conditionally essential nutrient is one that the body usually makes enough of but that can become rate-limiting in stress. Ergothioneine does not even fit the 'usually makes enough' clause, since we make none.",
+     "src": [
+      "s1:41"
+     ]
+    },
+    {
+     "t": "The 2023 review said there were no data on ergothioneine intervention in humans (its one supplementation study measured blood and urine levels, not health outcomes), and that trials were just beginning. Another review says it does not appear to play an essential role in human metabolism. See [[what has been tested|ergo-brain-ev]].",
+     "src": [
+      "s1:42",
+      "s1:43",
+      "s1:25",
+      "s2:3"
+     ]
+    },
+    {
+     "t": "Two loose threads: [[gene variants and disease|ergo-snp]] and [[how it crosses the gut|ergo-gut]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "caveats": [
+    {
+     "t": "What would settle it: a long, controlled human trial with a clinically meaningful outcome, and a diet low in ergothioneine as the control. Neither exists in the sources read.",
+     "ours": true
+    }
+   ],
+   "gaps": [
+    "A human deficiency state or a controlled trial showing a function: not found by the sources read."
+   ],
+   "media": null
+  },
+  "ergo-snp": {
+   "id": "ergo-snp",
+   "kind": "puzzle",
+   "title": "Puzzle: gene variants, Crohn's disease and arthritis",
+   "body": [
+    {
+     "t": "An early report tied a faster-acting version of the pump to Crohn's disease. It was later shown that the gene sits next to another, IRF1, which was the real risk locus.",
+     "src": [
+      "s1:31"
+     ]
+    },
+    {
+     "t": "An early link to rheumatoid arthritis did not replicate in other populations.",
+     "src": [
+      "s1:32"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "This tempers any claim that the pump gene causes either disease; the review treats both as leads that were set aside.",
+     "ours": true
+    }
+   ],
+   "media": null
+  },
+  "ergo-gut": {
+   "id": "ergo-gut",
+   "kind": "puzzle",
+   "title": "Puzzle: how does it cross the gut wall without the pump?",
+   "body": [
+    {
+     "t": "In mice with the pump removed, blood ergothioneine still rose after a dose, and the reviewers say it is unclear how it crossed the gut lining.",
+     "src": [
+      "s1:47",
+      "s1:48"
+     ]
+    },
+    {
+     "t": "The exit door on the blood side of the gut and kidney cell has not been identified either.",
+     "src": [
+      "s1:49"
+     ]
+    },
+    {
+     "t": "A study suggested the gut bacterium Lactobacillus reuteri may make it in a test tube, but there is no definitive evidence that gut microbes make it in a person.",
+     "src": [
+      "s2:4"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "What would settle it: a knockout in a gut-lining-only model, plus tracing a labelled dose through gut microbes.",
+     "ours": true
+    }
+   ],
+   "media": null
+  }
+ },
+ "sources": {
+  "s1": {
+   "title": "Ergothioneine: an underrecognised dietary micronutrient required for healthy ageing?",
+   "authors": "Tian X, Thorne JL, Moore JB",
+   "year": 2023,
+   "venue": "Br J Nutr",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9816654/",
+   "doi": "10.1017/S0007114522003592",
+   "pmid": "38018890",
+   "pmcid": "PMC9816654",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC9816654",
+   "quotes": [
+    "Ergothioneine is a naturally occurring, betaine amino acid found in many foods.",
+    "was first isolated in 1909 from the ergot fungus Claviceps purpurea, from which its name was derived",
+    "at physiological pH, ergothioneine exists primarily in its thione form and has a very high redox potential",
+    "ergothioneine is much more resistant to autooxidation in comparison with other thiols such as glutathione",
+    "evidence for ergothioneine biosynthesis, to date, is limited to bacteria and fungi",
+    "The typically low levels of ergothioneine found in plants have been presumed to be acquired through their roots from soil fungi or bacteria as part of mycorrhizal symbiosis.",
+    "This has been demonstrated interestingly in an achlorophyllous plant, Gastrodia elata, whose lifecycle is dependent on the presence of symbiotic fungi",
+    "absence of evidence is not evidence of absence",
+    "Mushrooms are typically the richest source of ergothioneine in the human diet, with amounts of ergothioneine varying wildly depending on strain and growing conditions",
+    "Fermented foods can also be significant sources of ergothioneine",
+    "spirulina, the dried biomass of cyanobacteria (Arthrospira platensis) sold commonly as a dietary supplement, contains relatively high amounts of ergothioneine",
+    "likely explain much of the large variation observed in the ergothioneine contents of both mushrooms and other foods from different places of production",
+    "Divergent sample preparation and analytical methods likely also contribute to the variable ergothioneine concentrations reported to date.",
+    "The seminal identification of a mammalian membrane transporter for ergothioneine by Grundemann and colleagues in 2005(24) provided a mechanism by which ergothioneine is acquired from the diet",
+    "resulted in dramatic reduction of ergothioneine to undetectable concentrations in many tissues",
+    "increased susceptibility to oxidative stress and inflammation, although organisms remained viable",
+    "liver ergothioneine was 121 ± 25 in wild-type mice v. <2·13 μg/g in SLC22A4 knockout mice",
+    "the transport efficiencies for other confirmed substrates are orders of magnitude lower than that of ergothioneine",
+    "SLC22A4 is also very highly expressed in nucleated erythroid precursor cells, bone marrow and fetal (but not adult) liver",
+    "SLC22A4 is highly expressed in granulocytes, monocytes and nucleated erythroid precursors, but not mature erythrocytes",
+    "notably highly expressed both on the apical membrane of the small intestine where it functions in a pH-dependent fashion to take ergothioneine up from the diet",
+    "the apical membrane of proximal tubular cells in the kidney where it functions in renal reabsorption",
+    "forty-five healthy humans received placebo, 5, or 25 mg encapsulated ergothioneine/d for 7 d and were followed up for an additional 4 weeks",
+    "ergothioneine was rapidly absorbed and largely retained by the body, with large increases in plasma ergothioneine levels and only minimal increases (<4 %) in urinary excretion observed",
+    "levels in whole blood continued to increase in a dose–response fashion reaching maximal levels 3 weeks after withdrawal of supplement",
+    "to date only one study has examined ergothioneine supplementation in humans",
+    "Ergothioneine reacts almost instantaneously with hydroxyl radicals in vitro",
+    "strongly suggests ergothioneine functions as an antioxidant and acts intracellularly as a cytoprotective agent",
+    "Redox repair of the oxidised forms (ergothioneine disulfide and 5-oxo-ergothioneine) of ergothioneine can be rapidly provided by ascorbate",
+    "the genetic knockout of SLC22A4 in Caenorhabditis elegans increased oxidative damage and reduced lifespan",
+    "While the historical study of dietary antioxidants bears cautionary lessons",
+    "Initial reports that a gain-of-function polymorphism (L503F variant, rs1050152) in SLC22A4 that increased transport efficiency of ergothioneine was associated with increased risk of Crohn’s disease(56) were subsequently shown to have been confounded by the SLC22A4 gene being in linkage disequilibrium with the interferon regulatory factor 1 (IRF1) gene, which was the locus conferring Crohn’s disease susceptibility(57)",
+    "an initial report that an intronic SNP (rs2268277) in SLC22A4 was associated with rheumatoid arthritis(58) did not replicate in independent populations",
+    "functional characterisation of eight non-synonymous SNP in Chinese and Indian populations of Singapore finding four of the variants had reduced transporter activity",
+    "blood levels of ergothioneine start declining linearly with the age after 60 years",
+    "A number of small human case–control studies have found lower ergothioneine levels in older adults with mild cognitive impairment(75), dementia(76) and Parkinson’s disease(77), in comparison with age-matched healthy individuals",
+    "in a prospective elderly cohort in Singapore (n 470, mean age 73), lower baseline ergothioneine levels were associated with poorer baseline cognitive performance and faster rates of decline in function in multiple cognitive domains over 5 years of follow-up",
+    "in a larger, longer-term prospective Swedish cohort (n 3236 participants with median follow-up of 21·4 years), higher plasma levels of ergothioneine were associated with significantly lower risk of coronary disease, cardiovascular mortality and overall mortality",
+    "hazard ratios per 1 sd increment of ergothioneine were 0·85, 0·79 and 0·86, respectively",
+    "in a meta-analysis of prospective cohort studies (n 601 893 participants) mushroom consumption was associated with lower risk of all-cause mortality (pooled risk ratio: 0·94; 95% CI: 0·91, 0·98)",
+    "Ergothioneine has alternately been suggested as a vitamin(5), ‘longevity vitamin’(8) and a nutraceutical(6)",
+    "conditionally essential nutrients were defined as those that may be synthesised in adequate amounts endogenously but could become rate-limiting under clinical conditions of stress",
+    "currently, there are no data in relation to ergothioneine intervention in humans",
+    "controlled human intervention trials are just beginning to directly investigate the effects of ergothioneine supplementation in humans",
+    "ergothioneine activates the transcription factor nuclear factor erythroid 2-related factor 2 (Nrf2), which triggers the cellular antioxidant defence system",
+    "Recent molecular docking and dynamic simulation data predict ergothioneine binds Nrf2 directly, preventing Nrf2 degradation",
+    "Whether or not polymorphisms in SLC22A4 adversely affect an individual’s ergothioneine status and/or are linked to disease risk is also unknown.",
+    "plasma concentrations of tritiated ergothioneine were reported to increase in response to oral administration of ergothioneine in SLC22A4 knockout mice",
+    "it is not clear how ergothioneine could have crossed the enterocyte in the absence of SLC22A4 or another transporter",
+    "a basolateral transporter responsible for the efflux of ergothioneine in polarised cells such as enterocytes and proximal tubules cells of the liver has yet to be identified",
+    "while SLC22A4 is highly expressed in rat(43) and mouse liver(44), in humans, although highly expressed in fetal liver(27), it is typically barely detectable in adult liver",
+    "With the recent de-orphaning of SLC22A15 as a second ergothioneine transporter expressed highly in the brain",
+    "supplemental ergothioneine is already marketed direct to consumers for its anti-ageing and anti-inflammatory effects",
+    "SLC22A4 was originally termed OCTN1(27) and is found referred to as both OCTN1 and the ergothioneine transporter in the literature",
+    "multiple in vitro (64,65) and in vivo (66,67) studies suggest that ergothioneine activates the transcription factor nuclear factor erythroid 2-related factor 2 (Nrf2)"
+   ]
+  },
+  "s2": {
+   "title": "OCTN1: A Widely Studied but Still Enigmatic Organic Cation Transporter Linked to Human Pathology and Drug Interactions",
+   "authors": "Pochini L, Galluccio M, Scalise M, Console L, Pappacoda G, Indiveri C",
+   "year": 2022,
+   "venue": "Int J Mol Sci",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8776198/",
+   "doi": "10.3390/ijms23020914",
+   "pmid": "35055100",
+   "pmcid": "PMC8776198",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC8776198",
+   "quotes": [
+    "It is produced by fungi and actinobacteria but not by plants and animals, thus mushrooms are considered the major source for humans.",
+    "a deficiency of ergothioneine among 112 metabolites examined through metabolome analysis was found. However, the knockout mouse was characterized by lack of any apparent phenotype.",
+    "Most probably, ergothioneine, which is an exogenous compound, is not the sole OCTN1 substrate and, after knocking it out, other transporters that share specificity for substrates with OCTN1 compensate for OCTN1 gene deletion",
+    "ergothioneine does not appear to play an essential role in human metabolism",
+    "A study indicated that Lactobacillus reuteri may produce ergothioneine in vitro, even though no definitive evidence shows that gut microbiota can produce it",
+    "in vivo measurements performed in rodents cannot be directly transferred to humans because of species differences"
+   ]
+  },
+  "s3": {
+   "title": "Biosynthesis of ergothioneine: current state, achievements, and perspectives",
+   "authors": "Sato S, Saika A, Koshiyama T, Higashiyama Y, Fukuoka T, Morita T",
+   "year": 2025,
+   "venue": "Appl Microbiol Biotechnol",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11993508/",
+   "doi": "10.1007/s00253-025-13476-4",
+   "pmid": "40220171",
+   "pmcid": "PMC11993508",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC11993508",
+   "quotes": [
+    "as plants and animals, including humans, cannot synthesize EGT, its presence in these organisms is believed to originate from microorganisms in natural or symbiotic environments",
+    "Its chemical structure involves a betaine configuration with a sulfur atom attached to the imidazole ring, and thiol and thione forms exist as a tautomer",
+    "EGT is synthesized from L-histidine via four enzymatic reactions",
+    "Nα-trimethylation of L-histidine with three molecules of S-adenosylmethionine is catalyzed by EgtD, followed by sulfur introduction into the imidazole ring, catalyzed by EgtB, using γ-glutamylcysteine as a sulfur donor.",
+    "EgtC catalyzes the cleavage of glutamic acid, followed by C-S cleavage to produce ergothioneine with EgtE.",
+    "In EGT-producing fungi, including N. crassa, EGT is synthesized via three enzymatic reactions, which is more efficient than the bacterial pathway",
+    "First, L-histidine is converted to hercynine by Egt1 using SAM.",
+    "three genes encoding enzymes for EGT biosynthesis were identified and in vitro formation of EGT using the three enzymes (FvEgt1, 2, and 3) was demonstrated",
+    "The strictly anaerobic photosynthetic green sulfur bacterium Chlorobium limicola possesses EanA and EanB enzymes, which catalyze the anaerobic biosynthesis of EGT from histidine",
+    "The sulfur donor in this reaction is EanB itself with the catalytic cysteine persulfide anion",
+    "Using egtA, egtB, egtC, egtD, and egtE from M. smegmatis, an E. coli cysteine-hyperproducing mutant acquired the ability to produce EGT.",
+    "produced EGT at 1.3 g/L in 216 h of fed-batch cultivation with supplementation of L-histidine, L-methionine, and sodium thiosulfate",
+    "the relatively low EGT content (0.15–7.27 mg/g dry mushrooms) in these organisms",
+    "Strains of cyanobacterial genera including Scytonema and Oscillatoria produced intracellular EGT at levels of up to 0.8 mg/g dry cells",
+    "its chemical synthesis is complicated by the need for protection and deprotection of carboxyl and amino groups",
+    "The same protein, with an additional enzymatic activity, then catalyzes the introduction of cysteine at the C- 2 position of the imidazole ring in hercynine"
+   ]
+  },
+  "s4": {
+   "title": "On the Identification and Quantification of Ergothioneine and Lovastatin in Various Mushroom Species: Assets and Challenges of Different Analytical Approaches",
+   "authors": "Tsiantas K, Tsiaka T, Koutrotsios G, Siapi E, Zervakis GI, Kalogeropoulos N, Zoumpoulakis P",
+   "year": 2021,
+   "venue": "Molecules",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8036957/",
+   "doi": "10.3390/molecules26071832",
+   "pmid": "33805096",
+   "pmcid": "PMC8036957",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC8036957",
+   "quotes": [
+    "Ergothioneine, although detected in all samples, was significantly higher in P. citrinopileatus mushrooms (822.1 (±20.6) mg kg−1 dry sample).",
+    "UV–Vis results showed no statistically significant differences (p-value > 0.05) in both ergothioneine and lovastatin contents among mushrooms from three substrates.",
+    "Both amino acids and polyphenols hindered the UV–Vis determination",
+    "P. citrinopileatus samples, which were produced in OL, demonstrated the highest ergothioneine content than any other mushroom sample, irrespectively of species or a cultivation substrate",
+    "On the other hand, LC–MS methods indicated that P. citrinopileatus produced in OL contained the highest amount of ergothioneine (although differences were not significant versus those of mushrooms deriving from WS)"
+   ]
+  },
+  "s5": {
+   "title": "Plasma Ergothioneine Levels and Mushroom Consumption Are Associated with Lower Odds of Cognitive Impairment in Community-Dwelling Older Adults",
+   "authors": "Yang M, Cheah IK, Li Z, Ye KX, Guo J, Cao L, Li N, Zhang W, Lee TS, Lu L, Maier AB, Chen C, Feng L",
+   "year": 2026,
+   "venue": "Nutrients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13807062/",
+   "doi": "10.3390/nu18223755",
+   "pmid": "43092870",
+   "pmcid": "PMC13807062",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC13807062",
+   "quotes": [
+    "The present cross-sectional analysis included 499 participants with available plasma ET and S-ET measurements.",
+    "Cognitive impairment (CI) was defined as Modified Mini-Mental State Examination (MMSE) score < 27.",
+    "Mushroom consumption >2 servings/week was associated with lower odds of CI (OR = 0.421, 95% CI: 0.180–0.986).",
+    "Higher plasma ET levels were also independently associated with lower CI odds.",
+    "Mushroom intake was assessed using a food frequency questionnaire",
+    "Less than half of the original cohort was included in the final analysis, and the incidence of cognitive impairment was higher among those included than among those excluded.",
+    "The exploratory education-stratified analyses did not consistently support the originally reported inverse associations; therefore, these results should be interpreted with particular caution",
+    "Lifetime dietary histories were not collected, and cumulative lifetime mushroom or ET exposure could not be estimated.",
+    "These findings provide biological plausibility for investigating ET in relation to cognition, but do not establish corresponding effects in humans.",
+    "plasma ET should not be considered merely a nutritional biomarker of mushroom intake. Although mushrooms are the primary dietary source of ET, circulating ET concentrations are influenced by multiple factors, including dietary absorption, metabolism, tissue uptake, renal handling, and individual variability in ET transporter OCTN1 activity"
+   ]
+  },
+  "s6": {
+   "title": "Food-derived hydrophilic antioxidant ergothioneine is distributed to the brain and exerts antidepressant effect in mice",
+   "authors": "Nakamichi N, Nakayama K, Ishimoto T, Masuo Y, Wakayama T, Sekiguchi H, Sutoh K, Usumi K, Iseki S, Kato Y",
+   "year": 2016,
+   "venue": "Brain Behav",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4842932/",
+   "doi": "10.1002/brb3.477",
+   "pmid": "27134772",
+   "pmcid": "PMC4842932",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC4842932",
+   "quotes": [
+    "ERGO or GOME (golden oyster mushroom extract) which contains 1.2% (w/w) ERGO was mixed with feed and provided to mice for 2 weeks",
+    "Diet containing ERGO or GOME greatly increased the ERGO concentrations in plasma and brain, and significantly decreased the immobility time in both FST and TST.",
+    "ERGO concentration in the brain was similar to that in plasma at every dosage",
+    "FST (forced swimming test) or TST (tail suspension test)",
+    "mice were fed diet containing authentic ERGO, the amount of which (120 mg ERGO/100 g diet) was equivalent to that in diet containing 10% GOME",
+    "The required amount of GOME (~37 mg/day) to show the antidepressant‐like effect corresponds to at most 8 g/day in humans.",
+    "In mice receiving GOME‐containing diet, doublecortin‐positive cells showed a significant increase from the basal level, suggesting promotion of neuronal differentiation."
+   ]
+  },
+  "s7": {
+   "title": "Structural and mechanistic insights into OCTN1-mediated transport and cancer cell proliferation",
+   "authors": "Xu B, Liang S, Wang Z, Zhou X, Wang L, Liang Q, Liu X, Guo W, Shi S, Zhu C, Ye S, Lou Z, Wang Y",
+   "year": 2026,
+   "venue": "Nat Commun",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13669368/",
+   "doi": "10.1038/s41467-026-77727-2",
+   "pmid": "42875455",
+   "pmcid": "PMC13669368",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC13669368",
+   "quotes": [
+    "we present cryo-EM structures of human OCTN1 in both apo and ET-bound states, revealing the binding site of ET and elucidating conformational changes essential for sodium-dependent substrate transport",
+    "full-length OCTN1 over-expressed in HEK293F cells",
+    "subsequently determined the structure of OCTN1 in ET-bound state at 3.37 Å resolution",
+    "capturing outward-open and inward-open conformations, respectively",
+    "ET is a thio-histidine betaine that exists as a zwitterion at physiological pH.",
+    "Its distinctive structure comprises a thioimidazole ring, a quaternary ammonium group and a carboxylic acid moiety",
+    "A triad of aromatic residues (Y211, F239, F441) encapsulates ET, with Y211 (TM4) and F239 (TM5) stabilizing its cationic quaternary ammonium group, and F441 (TM10) packing against the thioimidazole ring.",
+    "R469 (TM11) donates a hydrogen bond to the carboxylate oxygen of ET.",
+    "The R469A substitution was most detrimental, abrogating over 85% of uptake activity, demonstrating the pivotal role of this charge-stabilizing hydrogen bond.",
+    "Functional alanine mutagenesis confirmed the essential role of these residues, as all mutations impaired transport",
+    "no distinct Na⁺ density was observed in the corresponding cavity of apo and ET-bound OCTN1 cryo-EM maps",
+    "ET transport activity gradually increased with rising Na⁺ concentration from 10 to 200 mM, whereas a further elevation to 400 mM suppressed ET uptake",
+    "In OCT1, D474 forms a salt bridge with K214 (equivalent to I208 in OCTN1), and together with E386, creates a negatively charged binding pocket optimized for cationic substrates",
+    "In contrast, the binding pocket of OCTN1 features a complementary charge distribution: E381 provides a negative charge, while R469 contributes a positive charge",
+    "This configuration enables OCTN1 to accommodate not only cations but also zwitterionic substrates like ET.",
+    "The transport cycle starts with an apo occluded state of OCTN1, which transitions to an outward-open conformation to allow sequential binding of Na⁺ and ET substrate."
+   ]
+  },
+  "s8": {
+   "title": "PubChem compound record: Ergothioneine (CID 5351619)",
+   "authors": "National Center for Biotechnology Information",
+   "year": 2026,
+   "venue": "PubChem",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5351619",
+   "licence": "NCBI/NLM open data",
+   "read": "DATABASE",
+   "file": "DB-pubchem-ergothioneine",
+   "quotes": [
+    "\"MolecularFormula\": \"C9H15N3O2S\"",
+    "C[N+](C)(C)C(CC1=CNC(=S)N1)C(=O)[O-]",
+    "\"MolecularWeight\": \"229.30\"",
+    "(2S)-3-(2-sulfanylidene-1,3-dihydroimidazol-4-yl)-2-(trimethylazaniumyl)propanoate"
+   ]
+  },
+  "s9": {
+   "title": "wwPDB entry 9WTX: human OCTN1 bound to ergothioneine, cryo-EM",
+   "authors": "Xu B, Wang Y",
+   "year": 2026,
+   "venue": "RCSB PDB",
+   "url": "https://www.rcsb.org/structure/9WTX",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "DB-pdb-9WTX",
+   "quotes": [
+    "\"resolution\":3.37",
+    "Structural and mechanistic insights into OCTN1-mediated transport and cancer cell proliferation."
+   ]
+  }
+ },
+ "check": {
+  "by": "independent checker agent (relish-cardwave)",
+  "date": "2026-12-19",
+  "found": 27,
+  "fixed": 27
+ }
+}

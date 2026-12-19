@@ -1,0 +1,1443 @@
+{
+  "schema": 1,
+  "id": "phosphorus",
+  "term": "Phosphorus",
+  "updated": "2026-12-19",
+  "attach": {
+    "nutrient": "phosphorus"
+  },
+  "base": {
+    "text": "The [[spine of DNA|dna-spine]], the [[currency of ATP|atp]], and the phosphate in [[bone|bone]].",
+    "from": "src/nutrients/data/phosphorus.json#lede.real"
+  },
+  "carousel": [
+    {
+      "id": "p-itself",
+      "slot": "itself",
+      "title": "Phosphorus in its working form",
+      "line": {
+        "t": "In the body phosphorus works as [[phosphate|phosphate]]: one phosphorus atom ringed by four oxygens, carrying a charge of minus three.",
+        "src": [
+          "s10:0",
+          "s10:1"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/phosphorus/PO4-ideal.sdf",
+        "format": "sdf",
+        "label": "Phosphate ion, the working form of phosphorus",
+        "credit": "wwPDB Chemical Component Dictionary, PO4",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/PO4"
+      },
+      "layer": "phosphate"
+    },
+    {
+      "id": "p-bound",
+      "slot": "bound",
+      "title": "Phosphate on a chain: ATP",
+      "line": {
+        "t": "ATP is a sugar and a base with three phosphates in a row. [[ATP|atp]] is the energy carrier molecule cells spend.",
+        "src": [
+          "s11:1",
+          "s1:0"
+        ]
+      },
+      "media": {
+        "type": "viewer",
+        "file": "/refcards/phosphorus/ATP-ideal.sdf",
+        "format": "sdf",
+        "label": "ATP, with its chain of three phosphates",
+        "credit": "wwPDB Chemical Component Dictionary, ATP",
+        "licence": "CC0",
+        "url": "https://www.rcsb.org/ligand/ATP"
+      },
+      "layer": "atp"
+    },
+    {
+      "id": "p-main",
+      "slot": "main-job",
+      "title": "Most of it is in bone",
+      "line": {
+        "t": "About 85% of the body's phosphate is in [[bone|bone]], locked with calcium; about 14% is in soft tissue.",
+        "src": [
+          "s1:2",
+          "s1:0"
+        ]
+      },
+      "media": {
+        "type": "bars",
+        "unit": "percent of the body's phosphate",
+        "rows": [
+          {
+            "label": "Bone",
+            "value": 85,
+            "text": "85%"
+          },
+          {
+            "label": "Soft tissue",
+            "value": 14,
+            "text": "14%"
+          }
+        ],
+        "note": "A very small fraction is outside cells, in the fluid around them.",
+        "src": [
+          "s1:2"
+        ]
+      },
+      "layer": "bone"
+    },
+    {
+      "id": "p-other",
+      "slot": "other-jobs",
+      "title": "A spine, a skin, a switch and a buffer",
+      "line": {
+        "t": "Phosphate is also the [[backbone of DNA|dna-spine]], the heads of membrane fats, a signalling tag on proteins and a [[chemical buffer|jobs]].",
+        "src": [
+          "s1:0",
+          "s1:1"
+        ]
+      },
+      "media": null,
+      "layer": "jobs"
+    },
+    {
+      "id": "p-zeit",
+      "slot": "zeitgeist",
+      "title": "Phosphate on the ingredients list",
+      "line": {
+        "t": "Phosphate salts are added to many processed foods and are absorbed almost fully. Whether that matters is [[still debated|additives]].",
+        "src": [
+          "s1:14",
+          "s1:16"
+        ]
+      },
+      "media": null,
+      "layer": "additives"
+    },
+    {
+      "id": "p-short",
+      "slot": "short",
+      "title": "Who ends up short",
+      "line": {
+        "t": "Dietary shortage is rare. It happens when [[feeding restarts after starvation|short]], or when a hormone makes the kidneys lose phosphate.",
+        "src": [
+          "s1:8",
+          "s2:5"
+        ]
+      },
+      "media": null,
+      "layer": "short"
+    },
+    {
+      "id": "p-kitchen",
+      "slot": "kitchen",
+      "title": "What fermenting and cooking can free",
+      "line": {
+        "t": "Plants store phosphorus as phytate, which our own gut enzymes cannot cut. Fermenting, acidifying and cooking free around 30% of it, per one review.",
+        "src": [
+          "s1:10",
+          "s1:11"
+        ]
+      },
+      "media": null,
+      "layer": "kitchen-phytate"
+    },
+    {
+      "id": "p-foods",
+      "slot": "foods",
+      "title": "Where it comes from",
+      "line": {
+        "t": "In the average diet one review cites, dairy contributes most, then grain dishes and bread. Animal phosphate is absorbed better than plant [[phytate|phytate]].",
+        "src": [
+          "s1:12",
+          "s1:10"
+        ]
+      },
+      "media": null,
+      "layer": "foods"
+    }
+  ],
+  "layers": {
+    "phosphate": {
+      "id": "phosphate",
+      "kind": "explain",
+      "title": "What a phosphate is",
+      "body": [
+        {
+          "t": "A phosphate is one phosphorus atom with four oxygen atoms around it. The wwPDB record for the free ion gives it a charge of minus three: three of the four oxygens carry a negative charge.",
+          "src": [
+            "s10:0",
+            "s10:1"
+          ]
+        },
+        {
+          "t": "General chemistry, not from our sources: opposite charges attract. Calcium ions are positive and phosphate is negative, which is why the two can lock together into the hard mineral of [[bone|bone]].",
+          "src": [],
+          "plain": true
+        },
+        {
+          "t": "In blood, phosphate is kept between 0.8 and 1.5 mM, millimoles per litre, a count of molecules in a given volume.",
+          "src": [
+            "s1:21"
+          ]
+        }
+      ],
+      "gaps": [
+        "Why the charge matters for DNA, membranes and ATP is not found in the open full texts we read, beyond one sentence each; we say less rather than invent."
+      ],
+      "media": null
+    },
+    "dna-spine": {
+      "id": "dna-spine",
+      "kind": "explain",
+      "title": "The spine of DNA",
+      "body": [
+        {
+          "t": "Phosphate is part of the backbone of RNA and DNA molecules, the long chains that carry genetic information.",
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "t": "In general biochemistry (not from our sources) a DNA strand alternates sugar, [[phosphate|phosphate]], sugar, phosphate. The letters that spell the genes hang off the sugars like rungs.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "gaps": [
+        "Not found by our search of eight open full texts: a passage on how the phosphate-sugar links are made. Only one sentence on the backbone is sourced."
+      ],
+      "media": null
+    },
+    "atp": {
+      "id": "atp",
+      "kind": "pathway",
+      "title": "ATP: phosphate on a chain",
+      "steps": [
+        {
+          "n": 1,
+          "t": "ATP is adenosine, a sugar with a base attached, with a chain of three phosphates on one end; the wwPDB record gives the formula C10 H16 N5 O13 P3.",
+          "where": "every cell",
+          "src": [
+            "s11:0",
+            "s11:1"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Phosphate is part of this energy carrier molecule, adenosine triphosphate.",
+          "where": "every cell",
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Cells hold most of their phosphate inside: it is predominantly an intracellular anion, inside-to-outside ratio 10 to 15 to 1.",
+          "where": "inside cells",
+          "src": [
+            "s1:20",
+            "s1:29"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "In red blood cells, phosphate-rich ATP and 2,3-DPG tune [[how haemoglobin lets go of oxygen|dpg-evidence]].",
+          "where": "red blood cells",
+          "src": [
+            "s4:3"
+          ]
+        }
+      ],
+      "body": [
+        {
+          "t": "Where ATP's energy actually comes from is the textbook question, and no open full text among those we read states it; we leave it out rather than recite it from memory.",
+          "src": [],
+          "ours": true
+        }
+      ],
+      "gaps": [
+        "Not found by our search of eight open full texts: a sourced sentence on why splitting off a phosphate releases energy."
+      ],
+      "media": null
+    },
+    "dpg": {
+      "id": "dpg",
+      "kind": "pathway",
+      "title": "A phosphate molecule that steers oxygen",
+      "steps": [
+        {
+          "n": 1,
+          "t": "2,3-DPG (2,3-diphosphoglycerate), found mainly in red blood cells, helps decide how tightly haemoglobin holds oxygen.",
+          "where": "red blood cell",
+          "src": [
+            "s4:0"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "More 2,3-DPG shifts the oxygen curve to the right: haemoglobin holds oxygen less tightly and more is delivered to tissues.",
+          "where": "red blood cell",
+          "src": [
+            "s4:1"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "It binds in the central cavity between the two beta chains of haemoglobin; ATP binds elsewhere and has a weaker effect.",
+          "where": "haemoglobin",
+          "src": [
+            "s4:5"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Red cells make it by a side-route in sugar breakdown, the Rapoport-Luebering shuttle, which bypasses a step that would yield ATP.",
+          "where": "red blood cell",
+          "src": [
+            "s4:9"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "One study reported a positive link between blood phosphate and red-cell ATP and 2,3-DPG. [[What the studies show|dpg-evidence]].",
+          "where": "blood",
+          "src": [
+            "s4:8"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "The review itself says research on 2,3-DPG is outdated and limited.",
+          "src": [
+            "s4:6"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "dpg-evidence": {
+      "id": "dpg-evidence",
+      "kind": "evidence",
+      "title": "How we know phosphate-rich molecules steer oxygen",
+      "experiments": [
+        {
+          "who": "Reinhold Benesch, Ruth Benesch (as named by Jaafar LS, Kourie CMR, El-Mallah CA, Obeid O)",
+          "year": 1967,
+          "system": "Red blood cell phosphates and haemoglobin, as described by Jaafar et al. 2025; we did not open the 1967 paper.",
+          "did": "Looked at which phosphate-rich molecules inside red cells affect how haemoglobin takes up oxygen.",
+          "found": "Di- and triphosphates inside red cells, with 2,3-DPG and ATP the most abundant, had the most influence on haemoglobin's oxygenation.",
+          "caveats": [
+            {
+              "t": "The review gives one sentence about the 1967 work; sample sizes and methods are not stated there, and we did not read the original.",
+              "ours": true
+            },
+            {
+              "t": "ATP binds at different sites from 2,3-DPG and has a comparatively weaker effect.",
+              "src": [
+                "s4:5"
+              ]
+            }
+          ],
+          "src": [
+            "s4:2",
+            "s4:3"
+          ]
+        },
+        {
+          "who": "Studies on patients with low blood phosphate during total parenteral nutrition (feeding into a vein), as summarised by Jaafar LS, Kourie CMR, El-Mallah CA, Obeid O",
+          "year": 2025,
+          "system": "Patients whose blood phosphate fell while fed into a vein; numbers not given in the review text we read.",
+          "did": "Measured red-cell 2,3-DPG and haemoglobin's oxygen affinity.",
+          "found": "Low blood phosphate was associated with a reduction in 2,3-DPG and higher oxygen affinity (haemoglobin clinging to oxygen).",
+          "caveats": [
+            {
+              "t": "The same review reports that loading with phosphorus raised 2,3-DPG, so the link runs both ways but is based on summaries, not on one controlled trial we read.",
+              "src": [
+                "s4:7"
+              ]
+            },
+            {
+              "t": "The review says research on 2,3-DPG is outdated and limited.",
+              "src": [
+                "s4:6"
+              ]
+            }
+          ],
+          "src": [
+            "s4:4",
+            "s4:7"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "bone": {
+      "id": "bone",
+      "kind": "pathway",
+      "title": "Bone: the big store",
+      "steps": [
+        {
+          "n": 1,
+          "t": "Bone is hardened by apatite, a form of calcium phosphate.",
+          "where": "bone",
+          "src": [
+            "s8:0"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Together with calcium, phosphate forms [[hydroxyapatite|apatite]] in the skeleton.",
+          "where": "skeleton",
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Most of the body's phosphate, 85%, is in bone; 14% is in soft tissue; a very small fraction is outside cells.",
+          "where": "whole body",
+          "src": [
+            "s1:2"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "Bone is not fixed: the hormone PTH, indirectly, stimulates bone-dissolving cells (osteoclasts) to release calcium phosphate from bone. Mouse experiments on the controlling hormones: [[the evidence|fgf23-evidence]].",
+          "where": "bone surface",
+          "src": [
+            "s8:1"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "Several organs, kidney and gut among them, then keep blood phosphate steady: [[how the body keeps the level|homeostasis]].",
+          "where": "gut, kidney, bone",
+          "src": [
+            "s1:21"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "Chronic low blood phosphate causes rickets in children and osteomalacia (soft bones) in adults, but low blood phosphate is rarely a diet problem; see who ends up short.",
+          "src": [
+            "s1:7",
+            "s1:8"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "apatite": {
+      "id": "apatite",
+      "kind": "explain",
+      "title": "Hydroxyapatite, the mineral in bone",
+      "body": [
+        {
+          "t": "Apatite is a form of calcium phosphate, and it is what hardens bone.",
+          "src": [
+            "s8:0"
+          ]
+        },
+        {
+          "t": "Hydroxyapatite is the form that phosphate and calcium make together in the skeleton.",
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "t": "General chemistry, not from our sources: 'hydroxy' means the crystal also carries OH groups. A crystal is an orderly stack of ions, here positive calcium between negative phosphates, the same attraction of opposite charges as in [[phosphate|phosphate]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "media": null
+    },
+    "homeostasis": {
+      "id": "homeostasis",
+      "kind": "pathway",
+      "title": "Keeping blood phosphate steady",
+      "steps": [
+        {
+          "n": 1,
+          "t": "Blood phosphate sits between 0.8 and 1.5 mM.",
+          "where": "blood",
+          "src": [
+            "s1:21"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Depending on diet, 40 to 60% of dietary phosphate is absorbed in the gut, by [[two routes|routes]].",
+          "where": "small intestine",
+          "src": [
+            "s1:3",
+            "s1:24"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Under normal dietary conditions NaPi-IIb is the main sodium-dependent phosphate transporter in the gut, a carrier protein in the gut cell's outer membrane. [[How we know|gut-evidence]].",
+          "where": "gut lining",
+          "src": [
+            "s1:4"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "When blood phosphate rises, [[PTH and FGF23|fgf23]] reduce the kidney's re-uptake pumps, so more phosphate leaves in the urine.",
+          "where": "kidney",
+          "src": [
+            "s1:5",
+            "s8:2"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "High FGF23 inhibits calcitriol synthesis; high PTH promotes it. Low blood phosphate raises calcitriol. [[More on these hormones|pth-calcitriol]].",
+          "where": "kidney",
+          "src": [
+            "s1:6",
+            "s8:3"
+          ]
+        },
+        {
+          "n": 6,
+          "t": "Experiments with mice lacking these pieces show the loop is real: [[what they showed|fgf23-evidence]].",
+          "where": "mouse models",
+          "src": [
+            "s2:2"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "When kidney function declines, phosphate is retained; that is the opposite problem from running short.",
+          "src": [
+            "s1:19"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "routes": {
+      "id": "routes",
+      "kind": "explain",
+      "title": "Through the cell or between cells",
+      "body": [
+        {
+          "t": "Phosphate crosses the gut lining by two mechanisms: transcellular, sodium-dependent active transport, and paracellular transport.",
+          "src": [
+            "s1:24"
+          ]
+        },
+        {
+          "t": "Transcellular means through the cell: a carrier protein in the cell's outer membrane carries phosphate in. Paracellular means between neighbouring cells, through the gaps. 'Active' means the cell spends energy; the other route is passive, driven only by a concentration difference.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "media": null
+    },
+    "fgf23": {
+      "id": "fgf23",
+      "kind": "explain",
+      "title": "FGF23, a hormone from bone",
+      "body": [
+        {
+          "t": "FGF23 (fibroblast growth factor 23) is a phosphaturic hormone, meaning it makes the kidney pass phosphate in urine, made mainly by bone cells.",
+          "src": [
+            "s2:1"
+          ]
+        },
+        {
+          "t": "It acts only with a helper called alpha-Klotho, which mediates its binding to its receptor.",
+          "src": [
+            "s2:0"
+          ]
+        },
+        {
+          "t": "Only intact, full-length FGF23 is active; an enzyme called furin cuts it into inactive pieces.",
+          "src": [
+            "s2:3"
+          ]
+        },
+        {
+          "t": "A hormone is a chemical messenger carried in the blood from the organ that makes it to the organ it instructs.",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "media": null
+    },
+    "pth-calcitriol": {
+      "id": "pth-calcitriol",
+      "kind": "explain",
+      "title": "PTH and calcitriol",
+      "body": [
+        {
+          "t": "Four players link bone, kidney, gut and parathyroid glands: active vitamin D (called calcitriol), parathyroid hormone (PTH), FGF23 and alpha-Klotho.",
+          "src": [
+            "s1:26"
+          ]
+        },
+        {
+          "t": "PTH and FGF23 are released from the parathyroid glands and bone cells respectively; both lower the kidney's phosphate re-uptake pumps.",
+          "src": [
+            "s1:5"
+          ]
+        },
+        {
+          "t": "They pull calcitriol in opposite directions: high PTH raises it, high FGF23 lowers it.",
+          "src": [
+            "s1:6"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "fgf23-evidence": {
+      "id": "fgf23-evidence",
+      "kind": "evidence",
+      "title": "How we know FGF23 and the kidney steer phosphate",
+      "experiments": [
+        {
+          "who": "Yamashita et al. (year not stated in the review; 2021 is the review's year) (as described by Kurpas A, Supeł K, Idzikowska K, Zielińska M)",
+          "year": 2021,
+          "system": "Mice bred without FGF23 (FGF23-null), as described in the review; we did not open the original paper.",
+          "did": "Removed the FGF23 gene and measured blood phosphate, the kidney's phosphate re-uptake and active vitamin D.",
+          "found": "The mice showed severe hyperphosphataemia (too much phosphate in blood) with increased kidney re-uptake and a high concentration of active vitamin D. So normally FGF23 pulls phosphate down.",
+          "caveats": [
+            {
+              "t": "The review does not give group sizes or the original year.",
+              "ours": true
+            },
+            {
+              "t": "The mice's picture was reported as similar to that of patients with tumoral calcinosis, an inherited condition; that is a resemblance, not a proof.",
+              "src": [
+                "s2:7"
+              ]
+            }
+          ],
+          "src": [
+            "s2:2",
+            "s2:7"
+          ]
+        },
+        {
+          "who": "Mice with reduced Klotho or FGF23 function (as described by Mace ML, Olgaard K, Lewin E)",
+          "year": 2020,
+          "system": "Klotho and FGF23 hypomorphic mice (genes working at reduced strength), as described in the review.",
+          "did": "Looked at the kidney enzyme that makes active vitamin D (1-alpha-hydroxylase).",
+          "found": "The enzyme stayed inappropriately high, even with high blood calcium and low PTH, showing FGF23 normally holds it down.",
+          "caveats": [
+            {
+              "t": "We read the review's one-sentence summary, not the original experiment.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s9:0"
+          ]
+        },
+        {
+          "who": "Mice lacking the Xpr1 protein in the kidney (as summarised by Rubio-Aliaga I, Krapf R)",
+          "year": 2022,
+          "system": "Mice with Xpr1 removed from kidney cells, as described in the review.",
+          "did": "Removed one candidate phosphate exit pump from kidney cells.",
+          "found": "The mice developed low blood phosphate and a Fanconi-like syndrome (kidneys leaking many substances).",
+          "caveats": [
+            {
+              "t": "The review says more detailed studies are needed to define how much this transporter does and how it is regulated.",
+              "src": [
+                "s1:27"
+              ]
+            }
+          ],
+          "src": [
+            "s1:25"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "gut-evidence": {
+      "id": "gut-evidence",
+      "kind": "evidence",
+      "title": "How we know how phosphate crosses the gut",
+      "experiments": [
+        {
+          "who": "Conditional NaPi-IIb knockout mice (as described by Marks J)",
+          "year": 2019,
+          "system": "Mice in which the gut phosphate pump NaPi-IIb is removed only where wanted, as described in the review.",
+          "did": "Compared mice with and without the pump on normal and low phosphate diets.",
+          "found": "The pump is critical for skeletal integrity when phosphate is scarce; under normal conditions the passive, sodium-independent route is likely the more dominant one.",
+          "caveats": [
+            {
+              "t": "The review's wording is 'likely': the balance of the two routes is a consensus view, not a measured fact in people.",
+              "src": [
+                "s5:1"
+              ]
+            },
+            {
+              "t": "Mice, not people; the review itself notes the result was unexpected.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s5:0",
+            "s5:2"
+          ]
+        },
+        {
+          "who": "Walling (as quoted by Marks J)",
+          "year": 1977,
+          "system": "Adult rats kept on an adequate phosphate intake, as quoted in the review.",
+          "did": "Looked for active uptake of phosphate in each gut segment.",
+          "found": "Unpublished observations showed no active absorption in any gut segment.",
+          "caveats": [
+            {
+              "t": "The observations were unpublished, so this is a hint rather than a data set we can check.",
+              "src": [
+                "s5:5"
+              ]
+            }
+          ],
+          "src": [
+            "s5:5"
+          ]
+        }
+      ],
+      "gaps": [
+        "Not found by our search of open full texts: a measurement of the split between the two routes in living adult humans."
+      ],
+      "media": null
+    },
+    "jobs": {
+      "id": "jobs",
+      "kind": "explain",
+      "title": "A membrane, a switch and a buffer",
+      "body": [
+        {
+          "t": "Phosphate sits in cell membranes as phospholipids, the fats that form the skin of every cell.",
+          "src": [
+            "s1:0"
+          ]
+        },
+        {
+          "t": "Phosphorylation, adding a phosphate group to a protein, plays a major role in cell signalling.",
+          "src": [
+            "s1:1"
+          ]
+        },
+        {
+          "t": "With its buffering capacity, phosphate also contributes to acid-base balance: it soaks up excess acid or alkali like a sponge.",
+          "src": [
+            "s1:1"
+          ]
+        },
+        {
+          "t": "In red blood cells, phosphate-rich [[2,3-DPG|dpg]] changes how readily haemoglobin gives up oxygen.",
+          "src": [
+            "s4:1"
+          ]
+        },
+        {
+          "t": "It is essential for almost all intracellular processes, and for the structural integrity of the cell membrane.",
+          "src": [
+            "s3:11"
+          ]
+        },
+        {
+          "t": "[[How does the body sense phosphate?|sensor]]",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "media": null
+    },
+    "sensor": {
+      "id": "sensor",
+      "kind": "puzzle",
+      "title": "How does the body sense phosphate?",
+      "body": [
+        {
+          "t": "Known: blood phosphate is held in a narrow band.",
+          "src": [
+            "s1:21"
+          ]
+        },
+        {
+          "t": "One suggestion is that bone cells react not to phosphate itself but to colloidal protein-mineral complexes, called calciprotein particles, after a phosphate load.",
+          "src": [
+            "s1:17"
+          ]
+        },
+        {
+          "t": "Another is that inositol hexakisphosphate kinases may be phosphate sensors in mammals as in yeast and plants.",
+          "src": [
+            "s1:18"
+          ]
+        },
+        {
+          "t": "What would settle it: removing each candidate in a living animal and seeing whether the response to a phosphate load disappears. We found no study that does this in the sources read.",
+          "src": [],
+          "ours": true
+        }
+      ],
+      "gaps": [
+        "Not found by our search of eight open full texts: a study that decides between the particles and the kinases."
+      ],
+      "media": null
+    },
+    "additives": {
+      "id": "additives",
+      "kind": "puzzle",
+      "title": "Phosphate on the ingredients list",
+      "body": [
+        {
+          "t": "Phosphate salts are used in food manufacturing for smoothness, binding and moisture.",
+          "src": [
+            "s1:13"
+          ]
+        },
+        {
+          "t": "Added phosphate salts are inorganic phosphate with an almost 100% bioavailability, so they are absorbed nearly completely; plant phosphate, mostly phytate, has the lowest.",
+          "src": [
+            "s1:14",
+            "s1:9"
+          ]
+        },
+        {
+          "t": "One sales-based estimate: more than 50% of bread, processed meats and ready-made meals contained phosphate additives. Survey intakes probably underestimate total phosphate because additives are rarely counted.",
+          "src": [
+            "s6:0",
+            "s6:1"
+          ]
+        },
+        {
+          "t": "One review puts the average adult intake at about twice the US recommended allowance.",
+          "src": [
+            "s1:15"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "The studies on chronic high intake suffer from incomplete dietary phosphate assessment, which makes their data hard to read.",
+          "src": [
+            "s1:16"
+          ]
+        },
+        {
+          "t": "High phosphate has been associated with cardiovascular events; an association is not proof that phosphate caused them.",
+          "src": [
+            "s1:28"
+          ]
+        },
+        {
+          "t": "The additive share rests on sales categories as a proxy for what people actually eat.",
+          "src": [
+            "s6:2"
+          ]
+        }
+      ],
+      "gaps": [
+        "Not found by our search of eight open full texts: a controlled trial in people with healthy kidneys showing harm from additive phosphate at usual intakes."
+      ],
+      "media": null
+    },
+    "short": {
+      "id": "short",
+      "kind": "short",
+      "title": "Who ends up short",
+      "examples": [
+        {
+          "who": "People starting to eat again after a long period of under-nutrition",
+          "why": "Eating again raises blood glucose, which raises insulin, and [[insulin drives phosphate into cells|refeed]].",
+          "what": "Blood phosphate drops. Low phosphate is the hallmark of refeeding syndrome.",
+          "src": [
+            "s3:12",
+            "s3:2",
+            "s3:3",
+            "s3:1"
+          ]
+        },
+        {
+          "who": "People with prolonged poor intake because of illness, such as head and neck cancer",
+          "why": "They have had long periods of poor nutritional intake.",
+          "what": "They are at particular risk of refeeding syndrome.",
+          "src": [
+            "s3:10"
+          ]
+        },
+        {
+          "who": "People with too much FGF23 activity, from an inherited condition or a tumour",
+          "why": "FGF23 makes the kidney lose phosphate.",
+          "what": "A phosphate re-uptake defect in the kidney tube causes hypophosphataemic rickets or osteomalacia.",
+          "src": [
+            "s2:5",
+            "s2:4",
+            "s2:8"
+          ]
+        },
+        {
+          "who": "Almost everyone else",
+          "why": "Phosphate is in most foods and the kidney holds on to it very efficiently when intake is low.",
+          "what": "Low blood phosphate rarely has a dietary cause outside refeeding.",
+          "src": [
+            "s1:8"
+          ]
+        }
+      ],
+      "caveats": [
+        {
+          "t": "The incidence of refeeding syndrome is unknown because no universally accepted definition exists.",
+          "src": [
+            "s3:8"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "refeed": {
+      "id": "refeed",
+      "kind": "pathway",
+      "title": "Refeeding: when food arrives, phosphate leaves the blood",
+      "steps": [
+        {
+          "n": 1,
+          "t": "Phosphorus is mainly inside cells, where nearly all cell processes need it.",
+          "where": "cells",
+          "src": [
+            "s3:6",
+            "s3:11"
+          ]
+        },
+        {
+          "n": 2,
+          "t": "Feeding after starvation puts the body into a building state that needs phosphate, magnesium and the vitamin thiamine.",
+          "where": "whole body",
+          "src": [
+            "s3:9"
+          ]
+        },
+        {
+          "n": 3,
+          "t": "Insulin drives potassium into cells; magnesium and phosphate are taken up too.",
+          "where": "cell membrane",
+          "src": [
+            "s3:2"
+          ]
+        },
+        {
+          "n": 4,
+          "t": "That lowers blood phosphate, potassium and magnesium further, and causes the clinical features.",
+          "where": "blood",
+          "src": [
+            "s3:3"
+          ]
+        },
+        {
+          "n": 5,
+          "t": "The hallmark feature is low blood phosphate. [[How we know|refeed-evidence]].",
+          "where": "blood",
+          "src": [
+            "s3:1"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "refeed-evidence": {
+      "id": "refeed-evidence",
+      "kind": "evidence",
+      "title": "How we know refeeding lowers phosphate",
+      "experiments": [
+        {
+          "who": "Observers after the Second World War (as described by Mehanna H, Nankivell PC, Moledina J, Travis J)",
+          "year": 2009,
+          "system": "Prisoners who exhibited heart and nerve abnormalities when feeding began after long starvation, as described in the review.",
+          "did": "Noted the pattern of trouble that appeared once feeding restarted.",
+          "found": "Cardiac and neurological abnormalities followed the start of feeding after long starvation, the first description of refeeding syndrome.",
+          "caveats": [
+            {
+              "t": "The review gives no numbers for this early report and the original is not one we read.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s3:0"
+          ]
+        },
+        {
+          "who": "A prospective cohort of intensive-care patients (as described by Mehanna H, Nankivell PC, Moledina J, Travis J)",
+          "year": 2009,
+          "system": "A heterogeneous group of intensive-care patients, tracked from the start of feeding.",
+          "did": "Watched blood phosphate after feeding began.",
+          "found": "34% of patients had low blood phosphate soon after feeding started, on average 1.9 days later.",
+          "caveats": [
+            {
+              "t": "The review says the incidence of refeeding syndrome is unknown because no universally accepted definition exists.",
+              "src": [
+                "s3:8"
+              ]
+            },
+            {
+              "t": "These are intensive-care patients, not people eating at home.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s3:5"
+          ]
+        },
+        {
+          "who": "Hospital study using low phosphate as a marker (as described by Mehanna H, Nankivell PC, Moledina J, Travis J)",
+          "year": 2009,
+          "system": "Hospital patients; severe low phosphate used as a stand-in for refeeding risk.",
+          "did": "Counted how many had severe low phosphate.",
+          "found": "0.43% of hospital patients did; malnutrition was one of the strongest risk factors.",
+          "caveats": [
+            {
+              "t": "A stand-in marker is not the syndrome itself; the review says there is no accepted definition.",
+              "src": [
+                "s3:8"
+              ]
+            }
+          ],
+          "src": [
+            "s3:4"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "kitchen-phytate": {
+      "id": "kitchen-phytate",
+      "kind": "kitchen",
+      "title": "Soaking, fermenting and cooking",
+      "body": [
+        {
+          "t": "Intestinal enzymes cannot cut phosphate off the phytates in plants, but fermentation, acidification, cooking and gut microbes that carry phytase let around 30% of plant organic phosphate be freed and absorbed.",
+          "src": [
+            "s1:10",
+            "s1:11"
+          ]
+        },
+        {
+          "t": "This is description, not advice: it is why the same milligrams on a table can behave differently on a plate. [[What phytate is and how we know|phytate-evidence]].",
+          "src": [],
+          "plain": true
+        }
+      ],
+      "caveats": [
+        {
+          "t": "The 30% figure is a review-level estimate; the review points to other papers we did not read.",
+          "ours": true
+        }
+      ],
+      "media": null
+    },
+    "phytate": {
+      "id": "phytate",
+      "kind": "explain",
+      "title": "Phytate, a plant's phosphate store",
+      "body": [
+        {
+          "t": "Phytic acid, also called inositol hexaphosphate or IP6, is found mainly in cereals, legumes, oilseeds and nuts. Hexa means six: six phosphates on one ring.",
+          "src": [
+            "s7:0"
+          ]
+        },
+        {
+          "t": "Its main function is to serve as one of the main forms of phosphorus storage in plant tissues.",
+          "src": [
+            "s7:1"
+          ]
+        },
+        {
+          "t": "It is also a strong chelating agent, a molecule that grips metal ions: it binds zinc, iron, calcium and others and forms insoluble complexes.",
+          "src": [
+            "s7:2"
+          ]
+        },
+        {
+          "t": "Phytases are enzymes that release phosphate from it step by step; human intestinal phosphatases cannot do this.",
+          "src": [
+            "s7:3",
+            "s1:10"
+          ]
+        }
+      ],
+      "media": null
+    },
+    "phytate-evidence": {
+      "id": "phytate-evidence",
+      "kind": "evidence",
+      "title": "How we know phytate matters",
+      "experiments": [
+        {
+          "who": "Chondrou T, Adamidi N, Lygouras D, Hirota SA, Androutsos O, Svolos V",
+          "year": 2024,
+          "system": "A narrative review of 42 human intervention studies on phytic acid, phytase and minerals.",
+          "did": "Pooled the findings of human feeding trials that added phytase, removed phytate or fed phytate-rich food.",
+          "found": "Phytase worked in 9 of 11 studies and removing phytate in 11 of 14, raising iron and zinc uptake; phytate-rich food compromised iron and zinc in 13 of 17.",
+          "caveats": [
+            {
+              "t": "The review says it does not assess the quality of the studies included.",
+              "src": [
+                "s7:7"
+              ]
+            },
+            {
+              "t": "These trials measured iron and zinc, not phosphorus uptake.",
+              "ours": true
+            }
+          ],
+          "src": [
+            "s7:4",
+            "s7:5",
+            "s7:6"
+          ]
+        }
+      ],
+      "gaps": [
+        "Not found by our search of open full texts: a human trial that measured phosphorus uptake itself from dephytinised food."
+      ],
+      "media": null
+    },
+    "foods": {
+      "id": "foods",
+      "kind": "foods",
+      "title": "Where phosphorus comes from",
+      "body": [
+        {
+          "t": "In the average diet composition one review cites, dairy products are the major contributors to phosphate intake, followed by grain-based dishes and bread products.",
+          "src": [
+            "s1:12"
+          ]
+        },
+        {
+          "t": "Animal-origin organic phosphate is absorbed better than plant phosphate, because plant phosphate is mostly [[phytate|phytate]]; added phosphate salts are almost fully absorbed ([[additives|additives]]).",
+          "src": [
+            "s1:10",
+            "s1:14"
+          ]
+        },
+        {
+          "t": "Calcium and magnesium in the same meal lower phosphate bioavailability, as they bind it in the gut.",
+          "src": [
+            "s1:22"
+          ]
+        }
+      ],
+      "gaps": [
+        "Not found by our search: a numeric food table that we could open in full. The NIH Office of Dietary Supplements fact sheet was blocked; the Indian Food Composition Tables were not opened. The per-food bars on the nutrient page are therefore not backed here."
+      ],
+      "media": null
+    }
+  },
+  "sources": {
+    "s1": {
+      "title": "Phosphate intake, hyperphosphatemia, and kidney function",
+      "authors": "Rubio-Aliaga I, Krapf R",
+      "year": 2022,
+      "venue": "Pflugers Arch",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9338892/",
+      "doi": "10.1007/s00424-022-02691-x",
+      "pmid": "35511366",
+      "pmcid": "PMC9338892",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC9338892",
+      "quotes": [
+        "Together with calcium, it forms hydroxyapatite in the skeleton, is part of the energy carrier molecule adenosine triphosphate and the backbone of RNA and DNA molecules, and is present in cell membranes as phospholipids.",
+        "Phosphorylation of proteins plays a major role in intracellular signalling and with its buffering capacity phosphate contributes to acid–base homeostasis.",
+        "Most phosphate (85%) is found in bone tissue and 14% in soft tissue, and a very small fraction is found in the extracellular space [81].",
+        "Depending on the type of diet, between 40 and 60% of the dietary phosphate content is absorbed in the intestine [40].",
+        "Under normal dietary conditions, NaPi-IIb (SLC34A2) is the main sodium-dependent phosphate transporter in the intestine [66].",
+        "When phosphate levels in plasma raise, PTH and FGF23 secreted from parathyroid glands and osteocytes, respectively, decrease the expression and translocation especially of NaPi-IIa and NaPi-IIc to the apical membrane which results in lower reabsorption and higher phosphate excretion in the urine.",
+        "High FGF23 concentrations inhibit calcitriol synthesis, whereas high PTH concentrations in the blood promote calcitriol synthesis in the kidney [10]",
+        "Chronic hypophosphatemia causes rickets in children and osteomalacia in adults and is associated with cardiomyopathy, whereas chronic hyperphosphatemia has long been known to cause soft tissue calcification.",
+        "As phosphate is present in most foods and renal phosphate conservation in states of low dietary intake is extremely efficient, hypophosphatemia rarely has a dietary or external cause except for the refeeding syndrome [65].",
+        "Phosphate in plants is mostly present as phytates and has the lowest bioavailability [108].",
+        "Organic phosphate of animal origin has a higher bioavailability than phosphate of plant origin, as the intestinal phosphatases in the organism are not able to hydrolyse the organic phosphate, mostly phytates, found in plants.",
+        "However, fermentation, acidification, cooking, and constituents of the gut microbiota, which are phytase sources, allow that around 30% of the organic phosphate present in plants is liberated and absorbed in the human intestine [93, 108].",
+        "Considering the average daily diet composition, dairy products are the major contributors to phosphate intake followed by grain-based dishes and bread products (Fig.",
+        "Phosphate salts are use in food manufacturing for retention of smoothness, binding, and moisture [81].",
+        "Moreover, phosphate salts added as additives are inorganic phosphate with an almost 100% bioavailability (Fig.",
+        "The average intake is now about twice the recommended dietary allowance.",
+        "Studies investigating the side effect of chronic high dietary phosphate intake suffer from incomplete dietary phosphate assessment and, therefore, often make data interpretation difficult.",
+        "Other studies suggest, however, that it may not be the ambient phosphate levels per se but the levels of colloidal protein-mineral complexes specifically calciprotein particles (CPP) that trigger FGF23 secretion in bone after a dietary phosphate load [2] (Fig.",
+        "IP6Ks may be phosphate sensors and regulators not only in yeast and plants but also in mammals [76].",
+        "Kidney function decline leads to phosphate retention, although higher phosphate levels in plasma are only measured in the later stages of CKD [45, 57, 75].",
+        "Phosphate is predominantly an intracellular anion.",
+        "Phosphate levels in plasma are maintained in a broader range than the levels of the related mineral calcium and vary between 0.8 and 1.5 mM [81].",
+        "Increased dietary content of these divalent cations decreases the bioavailability of dietary phosphate due to the intestinal formation of poorly soluble mineral complexes [81].Fig.",
+        "Inorganic phosphate has a higher bioavailability than organic phosphate, which hast to be first hydrolysed in the intestine by phosphatases in order to be absorbed [102].",
+        "Two mechanisms are responsible for this absorption: transcellular sodium-dependent active transport and paracellular transport.",
+        "Renal ablation of Xrp1 function leads to hypophosphatemia in mice and a Fanconi-like syndrome [4].",
+        "The crosstalk between the organs is mainly guaranteed by the action of active vitamin D (calcitriol), parathyroid hormone (PTH), fibroblast growth factor 23 (FGF23), and αKlotho.",
+        "More detailed studies are necessary to delineate the quantitative role of this transporter and the mechanisms by which it is regulated.",
+        "Hyperphosphatemia and phosphate levels at the higher end of the normal range have been associated with a risk of cardiovascular events, coronary calcification, mortality, and diminished kidney function [19, 108].",
+        "The ratio of intra- to extracellular concentration is 10 to 15:1."
+      ]
+    },
+    "s2": {
+      "title": "FGF23: A Review of Its Role in Mineral Metabolism and Renal and Cardiovascular Disease",
+      "authors": "Kurpas A, Supeł K, Idzikowska K, Zielińska M",
+      "year": 2021,
+      "venue": "Dis Markers",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8149241/",
+      "doi": "10.1155/2021/8821292",
+      "pmid": "34055103",
+      "pmcid": "PMC8149241",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC8149241",
+      "quotes": [
+        "FGF23 can only act in the presence of an alternative cofactor called α-Klotho, which mediates its binding to the receptor.",
+        "It is a phosphaturic hormone secreted mainly by osteocytes and osteoblasts in bone but also expressed by salivary glands, stomach, and, in much lower concentrations, by other tissues, including skeletal muscles, brain, mammary gland, liver, and heart [3, 4].",
+        "Yamashita et al. showed that one generation of FGF23-null mice showed severe hyperphosphatemia with increased renal phosphate reabsorption and a high concentration of 1,25(OH)2D [64].",
+        "A furin proprotein convertase cleaves an intact FGF23 between Arg179 and Ser180 into bioinactive N- and C-terminal fragments that do not reduce phosphate levels.",
+        "Patients suffering from these diseases have a phosphate reabsorption defect in the proximal tubules.",
+        "There are several medical conditions that cause hypophosphatemic rickets/osteomalacia and have a common clinical manifestation.",
+        "The expression of FGF23 is regulated by phosphate and 1,25-dihydroxyvitamin D [1,25(OH)2D].",
+        "They also showed that the clinical and biochemical phenotype of mutant mice and TC patients is similar.",
+        "These are three genetic diseases: ADHR, autosomal recessive hypophosphatemic rickets/osteomalacia (ARHR), XLH, a paraneoplastic syndrome-TIO, and hypophosphatemic rickets/osteomalacia associated with McCune Albright Syndrome (MAS)/fibrous dysplasia (FD)."
+      ]
+    },
+    "s3": {
+      "title": "Refeeding syndrome - awareness, prevention and management",
+      "authors": "Mehanna H, Nankivell PC, Moledina J, Travis J",
+      "year": 2009,
+      "venue": "Head Neck Oncol",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2654033/",
+      "doi": "10.1186/1758-3284-1-4",
+      "pmid": "19284691",
+      "pmcid": "PMC2654033",
+      "licence": "CC BY 2.0",
+      "read": "FULL",
+      "file": "PMC2654033",
+      "quotes": [
+        "Refeeding syndrome was first described after the Second World War in prisoners who exhibited cardiac and neurological abnormalities with commencement of feeding after long periods of starvation [1].",
+        "The hallmark feature is hypophosphataemia, however other biochemical abnormalities are common including disorder of sodium and fluid balance, changes in glucose, protein and fat metabolism, thiamine deficiency, hypokalaemia and hypomagnesaemia [2,3].",
+        "Insulin stimulates the absorption of potassium into the cells (via the Na-K ATPase symporter), with both magnesium and phosphate also taken up.",
+        "This decreases serum levels of phosphate, potassium and magnesium further, and results in the clinical features of refeeding syndrome.",
+        "Using a proxy marker to show patients at risk of refeeding syndrome, namely those with severe hypophosphataemia, one study demonstrated a rate of 0.43% in hospital patients, with malnutrition being one of the strongest risk factors [4].",
+        "In a well-designed prospective cohort study of a heterogeneous group of intensive care unit ICU patients, 34% of patients experienced hypophosphataemia soon after feeding was started (mean1.9 SD 1.1 days) [5].",
+        "Phosphorus is a predominantly intracellular mineral.",
+        "Refeeding syndrome is caused by rapid refeeding after a period of under-nutrition, characterised by hypophosphataemia, electrolyte shifts and has metabolic and clinical complications.",
+        "The incidence of refeeding syndrome is unknown, largely because no universally accepted definition exists.",
+        "This anabolic state requires minerals such as phosphate and magnesium and cofactors such as thiamine.",
+        "Head and neck cancer patients are at particular risk owing to prolonged periods of poor nutritional intake.",
+        "It is essential for almost all intracellular processes and structural integrity of the cell membrane.",
+        "On refeeding, the absorbed glucose leads to increased blood glucose levels, which increase insulin and decrease glucagon secretion."
+      ]
+    },
+    "s4": {
+      "title": "2,3-Diphosphoglycerate: the forgotten metabolic regulator of oxygen affinity",
+      "authors": "Jaafar LS, Kourie CMR, El-Mallah CA, Obeid O",
+      "year": 2025,
+      "venue": "Br J Nutr",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12795640/",
+      "doi": "10.1017/S0007114525105345",
+      "pmid": "41070558",
+      "pmcid": "PMC12795640",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC12795640",
+      "quotes": [
+        "2,3-Diphosphoglycerate (2,3-DPG), found primarily in red blood cells, plays a key role in regulating hemoglobin’s (Hb) affinity for oxygen.",
+        "Increased 2,3-DPG levels shift the oxygen dissociation curve to the right, reducing Hb’s oxygen affinity and enhancing oxygen delivery to tissues—particularly important in conditions like anemia and high-altitude adaptation.",
+        "As the latter was found to be present in a concentration similar to that of Hb (4–5 mmol/l), it was later suggested to be a potent allosteric regulator of Hb by Reinhold and Ruth Benesch in 1967.",
+        "They reported that intraerythrocytic di- and triphosphates, with 2,3-DPG and ATP being the most abundant, have the most influence on the oxygenation of Hb, thus affecting the oxyhemoglobin dissociation curve(2,3).",
+        "Moreover, hypophosphatemia associated with total parenteral nutrition causes a reduction in 2,3-DPG and increased Hb oxygen affinity(10–13).",
+        "Unlike 2,3-DPG, which binds within the central cavity between the β-subunits, ATP interacts at different sites, resulting in a comparatively weaker allosteric effect on Hb(65).",
+        "Despite its physiological significance, research on 2,3-DPG is outdated and limited.",
+        "On the other hand, phosphorus loading was reported to increase plasma and erythrocytes 2,3-DPG levels and hence cause a right shift in the oxygen dissociation curve(14–16).",
+        "Notably, Card et al. reported a positive correlation between plasma phosphate levels and erythrocyte ATP and 2,3-DPG(8).",
+        "Around 20 % of the glycolytic pathway is fluxed via the Rapoport-Luebering shuttle, thus bypassing the direct conversion of 1,3-PBG to 3-phosphoglycerate, which would, under normal conditions, yield ATP, as mediated by phosphoglycerate kinase(47,48)."
+      ]
+    },
+    "s5": {
+      "title": "The role of SLC34A2 in intestinal phosphate absorption and phosphate homeostasis",
+      "authors": "Marks J",
+      "year": 2019,
+      "venue": "Pflugers Arch",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325986/",
+      "doi": "10.1007/s00424-018-2221-1",
+      "pmid": "30343332",
+      "pmcid": "PMC6325986",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC6325986",
+      "quotes": [
+        "Generation of a conditional NaPi-IIb knockout mouse has demonstrated that this protein is critical for the maintenance of skeletal integrity during periods of phosphate restriction and that under normal physiological conditions, the passive sodium-independent pathway is likely be the more dominant pathway for intestinal phosphate absorption.",
+        "Recent results from studies utilising these concentrations to evaluate phosphate transport in rats [48], NaPi-IIb knockout mice [29] and Caco-2 cells [11] have promoted the consensus that sodium-independent transport is indeed likely to be dominant under normal physiological conditions.",
+        "Studies from NaPi-IIb−/− mice suggest that the adaptation in NaPi-IIb is required to protect bone during phosphate restriction [36]. c Phosphate binders reduce the luminal phosphate concentration and therefore the gradient for paracellular phosphate absorption.",
+        "While these studies demonstrate that SLC20 levels are regulated by dietary phosphate intake, proof for a functional role of these proteins in intestinal phosphate absorption is lacking.",
+        "It is widely accepted that the kidneys play the major role in maintaining extracellular phosphate concentrations within their narrow limits.",
+        "In 1977, Walling commented that their unpublished observations in adult rats maintained on an adequate phosphate intake showed no active absorption of phosphate by any gut segment [64].Fig."
+      ]
+    },
+    "s6": {
+      "title": "Industrial Use of Phosphate Food Additives: A Mechanism Linking Ultra-Processed Food Intake to Cardiorenal Disease Risk?",
+      "authors": "Calvo MS, Dunford EK, Uribarri J",
+      "year": 2023,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10459924/",
+      "doi": "10.3390/nu15163510",
+      "pmid": "37630701",
+      "pmcid": "PMC10459924",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC10459924",
+      "quotes": [
+        "More than 50% of bread, processed meats, and ready-made meals contained phosphate additives.",
+        "USDA survey intakes of total P are thought to significantly underestimate total phosphate intake when phosphate additive use is not included, and evidence of this underestimation was shown in over 25 clinical studies [23].",
+        "Using category-level sales data as a proxy for the actual intake of foods with phosphate additives, we determined the percentage of foods that contained phosphate additives in the 6 categories (Figure 2 below)."
+      ]
+    },
+    "s7": {
+      "title": "Dietary Phytic Acid, Dephytinization, and Phytase Supplementation Alter Trace Element Bioavailability - A Narrative Review of Human Interventions",
+      "authors": "Chondrou T, Adamidi N, Lygouras D, Hirota SA, Androutsos O, Svolos V",
+      "year": 2024,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11643945/",
+      "doi": "10.3390/nu16234069",
+      "pmid": "39683463",
+      "pmcid": "PMC11643945",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC11643945",
+      "quotes": [
+        "Inositol hexaphosphate (IP6), commonly known as phytic acid, is a natural compound predominantly present in cereals, legumes, oilseeds, and nuts, with the richest foods from each category being maize germ, kidney beans, soybean oil, and peanuts, respectively [1].",
+        "Its main function is to serve as one of the main forms of phosphorus storage in plant tissues [2].",
+        "Phytic acid is a potent chelating agent, capable of binding to essential micronutrients such as zinc, iron, calcium, manganese, and magnesium [3].",
+        "They catalyze the sequential release of phosphate from phytic acid (IP6), resulting in lower inositol phosphate esters (IP5 to IP1) and free inorganic phosphate (PI) [5].",
+        "Most studies exploring the efficacy of exogenous phytase (9 of 11, 82%) or the efficacy of food dephytinization (11 of 14, 79%) demonstrated augmented iron and zinc bioavailability.",
+        "Most phytic acid-rich food-feeding studies (13 of 17, 77%) showed compromised iron and zinc bioavailability.",
+        "Conclusions: Strong evidence supports decreased iron and zinc bioavailability in phytic acid-rich diets and significant improvements with phytase interventions.",
+        "In addition, the review does not include an assessment of the quality of the studies included, which may reduce the reliability of the overall findings, as it does not consider any methodological weaknesses or limitations of the studies included."
+      ]
+    },
+    "s8": {
+      "title": "The Role of Diet in Bone and Mineral Metabolism and Secondary Hyperparathyroidism",
+      "authors": "Bargagli M, Arena M, Naticchia A, Gambaro G, Mazzaferro S, Fuster D, Ferraro PM",
+      "year": 2021,
+      "venue": "Nutrients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8308808/",
+      "doi": "10.3390/nu13072328",
+      "pmid": "34371838",
+      "pmcid": "PMC8308808",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC8308808",
+      "quotes": [
+        "Bone is a specialized connective tissue hardened by apatite, a form of calcium phosphate.",
+        "Osteoclasts are indirectly stimulated by PTH via osteoblasts to release calcium phosphate from bone [5] and are regulated by the osteoprotegerin/receptor activator nuclear receptor ligand (OPG/RANK-L) system [6]: osteoblasts express RANKL, which binds RANK on the surface of osteoclast precursors, inducing their maturation.",
+        "PTH exerts its phosphaturic function by reducing NpT2a and NpT2c activity [16], but it decreases the expression of NpT2b [17], as well.",
+        "Moreover, low serum phosphate levels increase 1,25(OH)2D3 synthesis [18], whereas hyperphosphatemia inhibits 1α-hydroxylase exacerbating 1,25(OH)2D3 deficiency [19]."
+      ]
+    },
+    "s9": {
+      "title": "New Aspects of the Kidney in the Regulation of Fibroblast Growth Factor 23 (FGF23) and Mineral Homeostasis",
+      "authors": "Mace ML, Olgaard K, Lewin E",
+      "year": 2020,
+      "venue": "Int J Mol Sci",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7699902/",
+      "doi": "10.3390/ijms21228810",
+      "pmid": "33233840",
+      "pmcid": "PMC7699902",
+      "licence": "CC BY 4.0",
+      "read": "FULL",
+      "file": "PMC7699902",
+      "quotes": [
+        "A principal role of FGF23 in the regulation of 1α-hydroxylase has been demonstrated in Klotho and FGF23 hypomorphic mice, these have an inappropriately high 1α-hydroxylase expression, despite hypercalcemia and suppressed PTH [8,49]."
+      ]
+    },
+    "s10": {
+      "title": "wwPDB Chemical Component Dictionary: PO4 (phosphate ion)",
+      "authors": "wwPDB",
+      "year": 2011,
+      "venue": "RCSB PDB",
+      "url": "https://www.rcsb.org/ligand/PO4",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "DB-ccd-PO4",
+      "quotes": [
+        "[chem-comp] PO4 is PHOSPHATE ION, formula O4 P, formula weight 94.971, formal charge -3.",
+        "[smiles] The PO4 SMILES string is [O-]P([O-])([O-])=O: one phosphorus atom bonded to four oxygen atoms, three of them written with a negative charge."
+      ]
+    },
+    "s11": {
+      "title": "wwPDB Chemical Component Dictionary: ATP (adenosine triphosphate)",
+      "authors": "wwPDB",
+      "year": 2011,
+      "venue": "RCSB PDB",
+      "url": "https://www.rcsb.org/ligand/ATP",
+      "licence": "CC0",
+      "read": "DATABASE",
+      "file": "DB-ccd-ATP",
+      "quotes": [
+        "[chem-comp] ATP is ADENOSINE-5'-TRIPHOSPHATE, formula C10 H16 N5 O13 P3, formula weight 507.181.",
+        "[smiles] The ATP SMILES string is O=P(O)(O)OP(=O)(O)OP(=O)(O)OCC3OC(n2cnc1c(ncnc12)N)C(O)C3O: a chain of three phosphorus atoms, each joined to the next through an oxygen, with the last joined to the sugar of adenosine."
+      ]
+    }
+  },
+  "check": {
+    "by": "independent checker agent (relish-cardwave)",
+    "date": "2026-12-19",
+    "found": 9,
+    "fixed": 9
+  },
+  "entry": [
+    "dna-spine",
+    "atp",
+    "bone"
+  ],
+  "leftOut": [
+    {
+      "claim": "US RDA 700 mg/day (cited from the NIH ODS fact sheet), Upper Limit 4,000 mg, Daily Value 1,250 mg, and per-food phosphorus amounts (yogurt, salmon, lentils)",
+      "why": "NIH ODS fact sheet blocked (Cloudflare block page); not read. Only the 'about twice the recommended allowance' line from an open review is used."
+    },
+    {
+      "claim": "ICMR-NIN 2020 recommended intake of 1,000 mg/day and the IFCT 2017 food values (rajma 409, urad 345, chana 267 mg per 100 g) on the nutrient page",
+      "why": "Source PDFs not opened in this run; not backed by a full-text read here. The foods layer says so."
+    },
+    {
+      "claim": "Site says humans lack phytase so 'only about half' of plant phosphorus is available",
+      "why": "Our full-text source (Rubio-Aliaga & Krapf 2022) says intestinal phosphatases cannot hydrolyse phytates and around 30% of plant organic phosphate is liberated and absorbed. This differs from 'about half'; the site line needs checking."
+    },
+    {
+      "claim": "Site: 'Phosphate additives add about 67 mg per serving'; '1-1.4% of fat-free mass'; refeeding hypophosphataemia 'within 2-5 days'",
+      "why": "Not found in the open full texts read. The refeeding source reports a cohort with low phosphate on average 1.9 days after feeding began (as described by Mehanna et al.), which is not the same claim."
+    },
+    {
+      "claim": "Why splitting a phosphate off ATP releases energy; how the phosphodiester link in DNA is built; why phospholipids form bilayers",
+      "why": "Not found by a search of eight open full-text reviews for a sentence stating these; left out rather than recited from memory."
+    },
+    {
+      "claim": "Original papers: Benesch 1967, Yamashita FGF23-null mice, Walling 1977, Kuro-o 1997 (Klotho)",
+      "why": "Not opened; each is described only as it appears in an open review and is labelled 'as described by' in the card."
+    },
+    {
+      "claim": "Phytase raising phosphorus uptake from dephytinised food in people",
+      "why": "Not found by our PMC search for 'phytate phosphorus bioavailability humans phytase'; the human trials in the one review we read measured iron and zinc."
+    },
+    {
+      "claim": "A hydroxyapatite or bone image",
+      "why": "Commons image search not run in this pass; slides use the CC0 wwPDB 3D files and a bars chart instead."
+    }
+  ],
+  "wallsMet": [
+    "ods.od.nih.gov: the generic fetch client received a Cloudflare 'you have been blocked' page for the Phosphorus health-professional fact sheet; stopped, not retried, no mirror sought; the saved block page was deleted."
+  ],
+  "injection": []
+}

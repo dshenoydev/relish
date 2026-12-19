@@ -2,14 +2,18 @@
 // inside the screen, phones included. It never scrolls the page. Cards nest: a word inside a card opens another at that
 // word and the first stays. Tap away or Esc closes; hover (mouse) or keyboard focus peeks.
 // One stack for the whole page (a tiny module store) drawn by one <TermHost>, mounted once in App.
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
 import { BY_ID, KIND } from "./data.js";
 import { glossify } from "./glossify.jsx";
 import Figure from "./figures.jsx";
+import { cardForTerm, loadCard } from "../refcards/index.js";
 import "./glossary.css";
+
+// reference cards (docs/card-depth-schema.md): carousel + tap-to-deepen layers, loaded only for a term that has one
+const RefCard = lazy(() => import("../refcards/RefCard.jsx"));
 
 let stack = []; // [{ uid, id, anchor, pinned }], oldest first; anchor = anything with getBoundingClientRect()
 const subs = new Set();
@@ -94,13 +98,15 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
   const [pos, setPos] = useState(null);
   const k = KIND[e.kind] || KIND.food;
   const close = useCallback(() => closeFrom(depth, true), [depth]);
+  const rcId = cardForTerm(id), [rc, setRc] = useState(null), side = useRef(null);
+  useEffect(() => { let on = true; if (rcId) loadCard(rcId).then((c) => { if (on) setRc(c); }); return () => { on = false; }; }, [rcId]);
 
   useLayoutEffect(() => {
     let raf = 0;
     const place = () => {
       const a = anchor.getBoundingClientRect(), el = box.current; if (!el) return;
       const w = el.offsetWidth, h = el.scrollHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      const under = vh - a.bottom - 14, over = a.top - 14, below = h <= under || under >= over;
+      const under = vh - a.bottom - 14, over = a.top - 14; if (side.current === null) side.current = h <= under || under >= over; const below = side.current; // the side is chosen once, so a card that grows does not jump
       const height = Math.min(h, vh * .78, Math.max(140, below ? under : over));
       const left = Math.min(Math.max(8, a.left + a.width / 2 - w / 2), vw - w - 8);
       setPos({ left, top: Math.max(8, Math.min(below ? a.bottom + 8 : a.top - 8 - height, vh - height - 8)), maxHeight: height + 2 });
@@ -108,7 +114,8 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
     place();
     const again = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); };
     window.addEventListener("scroll", again, { passive: true, capture: true }); window.addEventListener("resize", again);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", again, { capture: true }); window.removeEventListener("resize", again); };
+    const mo = typeof MutationObserver !== "undefined" && box.current ? new MutationObserver(again) : null; mo?.observe(box.current, { childList: true, subtree: true }); // a layer opened inside
+    return () => { cancelAnimationFrame(raf); mo?.disconnect(); window.removeEventListener("scroll", again, { capture: true }); window.removeEventListener("resize", again); };
   }, [anchor, id]);
   useEffect(() => { if (pinned && top && pos) box.current?.focus({ preventScroll: true }); }, [pinned, !!pos]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -116,13 +123,13 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
   const external = e.links.filter((l) => !l.href.startsWith("/")).slice(0, 1);
   return (
     <div ref={box} id={popId} role="dialog" aria-label={e.term} tabIndex={-1} data-depth={depth}
-      className={`gl-pop${dark ? " is-dark" : ""}${pinned ? " is-pinned" : ""}`} style={pos ? { ...pos, zIndex: 1000 + depth } : { left: 8, top: 0, visibility: "hidden" }}>
+      className={`gl-pop${dark ? " is-dark" : ""}${pinned ? " is-pinned" : ""}${rc ? " has-rc" : ""}`} style={pos ? { ...pos, zIndex: 1000 + depth } : { left: 8, top: 0, visibility: "hidden" }}>
       <div className="gl-pop-head">
         <span className="gl-chip"><Icon name={k.icon} size={14} /> {k.label}</span>
         <button type="button" className="gl-close" aria-label="Close" onClick={close}><Icon name="close" size={18} /></button>
       </div>
       <p className="gl-pop-term">{e.term}{e.say && <span className="gl-say"> · say “{e.say}”</span>}</p>
-      <p className="gl-pop-short">{deeper(e.short, e.id)}</p>
+      {rc ? <Suspense fallback={<p className="gl-pop-short">{e.short}</p>}><RefCard card={rc} part="base" compact /></Suspense> : <p className="gl-pop-short">{deeper(e.short, e.id)}</p>}
       {e.figure && <Figure name={e.figure} />}
       {e.how && <p className="gl-pop-short">{deeper(e.how, e.id)}</p>}
       {e.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {deeper(e.connotation, e.id)}</p>}
@@ -132,6 +139,7 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
           <figcaption>{e.imagePage ? <a href={e.imagePage} target="_blank" rel="noopener noreferrer">{e.imageCredit}</a> : e.imageCredit}</figcaption>
         </figure>
       )}
+      {rc && <Suspense fallback={null}><RefCard card={rc} part="carousel" compact /><Link className="gl-pop-full" to={`/deep/${rcId}`} onClick={closeAll}>Open the whole card <Icon name="arrow" size={14} /></Link></Suspense>}
       {DEEP[e.id] && <p><Link className="gl-pop-deep" to={`/deep/niacin#${DEEP[e.id]}`} onClick={closeAll}>Go deeper <Icon name="arrow" size={14} /></Link></p>}
       {(internal.length > 0 || external.length > 0) && (
         <ul className="gl-pop-links">

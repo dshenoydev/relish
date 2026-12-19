@@ -1,0 +1,1524 @@
+{
+ "schema": 1,
+ "id": "vitamin-c",
+ "term": "Vitamin C",
+ "updated": "2026-12-19",
+ "attach": {
+  "glossary": [
+   "vitamin-c"
+  ],
+  "nutrient": "vitamin-c"
+ },
+ "base": {
+  "text": "A water-soluble [[vitamin|vc-gulo]] and [[antioxidant|vc-electron]] that also [[helps you absorb iron|vc-iron]] from plant foods.",
+  "from": "src/content/glossary.json#vitamin-c.short"
+ },
+ "carousel": [
+  {
+   "id": "vc-itself",
+   "slot": "itself",
+   "title": "A small molecule that gives electrons away",
+   "line": {
+    "t": "Vitamin C is one small molecule, ascorbic acid. Its talent is handing out [[electrons|vc-electron]] very easily.",
+    "src": [
+     "asc:0",
+     "smirnoff:0"
+    ]
+   },
+   "media": {
+    "type": "viewer",
+    "file": "/refcards/vitamin-c/ASC-ideal.sdf",
+    "format": "sdf",
+    "label": "Ascorbic acid, vitamin C",
+    "credit": "wwPDB Chemical Component Dictionary, ASC",
+    "licence": "CC0",
+    "url": "https://www.rcsb.org/ligand/ASC"
+   },
+   "layer": "vc-structure"
+  },
+  {
+   "id": "vc-main",
+   "slot": "main-job",
+   "title": "The glue-makers' helper",
+   "line": {
+    "t": "Its best-known job: keeping an iron enzyme running so the body can build strong [[collagen|vc-collagen]], the protein of gums, skin and vessel walls.",
+    "src": [
+     "smirnoff:3",
+     "ods:2"
+    ]
+   },
+   "media": null,
+   "layer": "vc-collagen"
+  },
+  {
+   "id": "vc-other",
+   "slot": "other-jobs",
+   "title": "Carnitine, adrenaline, DNA marks",
+   "line": {
+    "t": "The same trick serves a whole family of [[iron enzymes|vc-2odd]]: some make carnitine and adrenaline; others take chemical tags off DNA.",
+    "src": [
+     "smirnoff:6",
+     "smirnoff:9"
+    ]
+   },
+   "media": null,
+   "layer": "vc-2odd"
+  },
+  {
+   "id": "vc-zeit",
+   "slot": "zeitgeist",
+   "title": "Does it stop a cold?",
+   "line": {
+    "t": "Pooled trials found it did not prevent colds in the general population, but [[modestly shortened them|vc-cold]], with a bigger effect in people under extreme exercise or cold.",
+    "src": [
+     "ods:23",
+     "ods:25"
+    ]
+   },
+   "media": null,
+   "layer": "vc-cold"
+  },
+  {
+   "id": "vc-short-slide",
+   "slot": "short",
+   "title": "Who ends up short",
+   "line": {
+    "t": "Smoke, a very narrow diet, and boiled milk for babies all cut vitamin C. Among older Indians, [[three in four in the north|vc-ev-india]] were deficient in one survey.",
+    "src": [
+     "ods:19",
+     "ravindran:2"
+    ]
+   },
+   "media": null,
+   "layer": "vc-short"
+  },
+  {
+   "id": "vc-kitchen-slide",
+   "slot": "kitchen",
+   "title": "Heat and water take it",
+   "line": {
+    "t": "Vitamin C dissolves in water and heat destroys it, so what ends up on the plate can be less than the raw table says.",
+    "src": [
+     "ods:11",
+     "ravindran:7"
+    ]
+   },
+   "media": null,
+   "layer": "vc-kitchen"
+  },
+  {
+   "id": "vc-foods-slide",
+   "slot": "foods",
+   "title": "What carries it",
+   "line": {
+    "t": "Peppers, citrus and kiwifruit are strong, and amla is reported at 193 to 720 mg per 100 g; grains carry none naturally.",
+    "src": [
+     "ods:13",
+     "gul:1",
+     "ods:14"
+    ]
+   },
+   "media": {
+    "type": "bars",
+    "unit": "mg per serving (amla per 100 g)",
+    "rows": [
+     {
+      "label": "Amla fruit, raw, 100 g (reported range 193 to 720; low end shown)",
+      "value": 193,
+      "text": "193 to 720 mg"
+     },
+     {
+      "label": "Red pepper, sweet, raw, ½ cup",
+      "value": 95,
+      "text": "95 mg"
+     },
+     {
+      "label": "Orange, 1 medium",
+      "value": 70,
+      "text": "70 mg"
+     },
+     {
+      "label": "Kiwifruit, 1 medium",
+      "value": 64,
+      "text": "64 mg"
+     },
+     {
+      "label": "Broccoli, cooked, ½ cup",
+      "value": 51,
+      "text": "51 mg"
+     },
+     {
+      "label": "Strawberries, fresh, sliced, ½ cup",
+      "value": 49,
+      "text": "49 mg"
+     },
+     {
+      "label": "Broccoli, raw, ½ cup",
+      "value": 39,
+      "text": "39 mg"
+     },
+     {
+      "label": "Potato, baked, 1 medium",
+      "value": 17,
+      "text": "17 mg"
+     },
+     {
+      "label": "Spinach, cooked, ½ cup",
+      "value": 9,
+      "text": "9 mg"
+     }
+    ],
+    "note": "Sweet pepper to spinach are NIH ODS table servings; amla is a different unit (per 100 g) and a range between varieties.",
+    "src": [
+     "gul:1",
+     "ods:31",
+     "ods:32",
+     "ods:33",
+     "ods:34",
+     "ods:35",
+     "ods:36",
+     "ods:37",
+     "ods:38"
+    ]
+   },
+   "layer": "vc-foods"
+  }
+ ],
+ "layers": {
+  "vc-structure": {
+   "id": "vc-structure",
+   "kind": "explain",
+   "title": "The molecule: ascorbic acid",
+   "body": [
+    {
+     "t": "Vitamin C is the single molecule ascorbic acid: six carbons, eight hydrogens and six oxygens, weighing 176 in atomic units.",
+     "src": [
+      "asc:0"
+     ]
+    },
+    {
+     "t": "What makes it useful is how easily it gives away [[electrons|vc-electron]], the tiny charged particles that carry energy between molecules. Losing one leaves a [[radical|vc-radical]] that is unusually stable, which the review gives as the basis of its biological activity.",
+     "src": [
+      "smirnoff:17",
+      "smirnoff:0"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-radical": {
+   "id": "vc-radical",
+   "kind": "explain",
+   "title": "What a radical is, and why this one is calm",
+   "body": [
+    {
+     "t": "A radical is an atom or molecule with a lone, unpaired electron. Most radicals are desperate to grab a partner electron from whatever is nearby, which is why they damage cells.",
+     "src": [],
+     "plain": true
+    },
+    {
+     "t": "When ascorbate gives up one electron it becomes the monodehydroascorbate radical. The review calls this radical the probable key to ascorbate's biological role, and says it is relatively stable because the lone electron is spread over the molecule (a resonance-stabilised radical).",
+     "src": [
+      "smirnoff:1",
+      "smirnoff:17"
+     ]
+    },
+    {
+     "t": "So ascorbate soaks up a dangerous radical and hands back a mild one: a fire-break rather than a fuel.",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "media": null
+  },
+  "vc-electron": {
+   "id": "vc-electron",
+   "kind": "pathway",
+   "title": "The electron donor",
+   "body": [
+    {
+     "t": "Ascorbate's one big trick is giving electrons away. That lets it mop up free radicals, and it lets it push iron from its higher charge state back to Fe2+ (iron with two positive charges).",
+     "src": [
+      "smirnoff:0"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Ascorbate gives one electron to something that needs it, such as a free radical, and becomes the [[calm radical|vc-radical]].",
+     "where": "any cell compartment",
+     "src": [
+      "smirnoff:1"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Where the receiver is iron in a higher oxidation state, the iron is pushed back to Fe2+, the form many enzymes need to work.",
+     "where": "enzyme active site",
+     "src": [
+      "smirnoff:0"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "That keeps a family of iron-holding enzymes, the [[2-oxoglutarate-dependent dioxygenases|vc-2odd]], from being stuck switched off, including the one that [[stabilises collagen|vc-collagen]].",
+     "where": "cytosol and endoplasmic reticulum",
+     "src": [
+      "smirnoff:2"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Ascorbate can also pass electrons to vitamin E radicals and so regenerate the vitamin E.",
+     "where": "membranes",
+     "src": [
+      "ods:3",
+      "smirnoff:19"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The same iron-reducing trick can run the other way: [[a pro-oxidant side|vc-prooxidant]].",
+     "src": [
+      "smirnoff:16"
+     ]
+    },
+    {
+     "t": "Reading it as an 'antioxidant' alone misses the point the review makes: the iron-enzyme job is the part that scurvy shows is essential, and [[how we know|vc-ev-scurvy]] is a different kind of evidence from the radical-mopping story.",
+     "src": [
+      "smirnoff:22"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-2odd": {
+   "id": "vc-2odd",
+   "kind": "explain",
+   "title": "The iron-holding enzyme family it helps",
+   "body": [
+    {
+     "t": "The name is long, and the idea is simple: a family of enzymes with an iron atom in the middle of the working part (the active site), abbreviated 2-ODDs. They add oxygen to other molecules, and the iron must be Fe2+ to do so.",
+     "src": [
+      "smirnoff:4"
+     ]
+    },
+    {
+     "t": "One member stiffens [[collagen|vc-collagen]]. Others make carnitine (a molecule used in moving fats into the cell's power plants) and the messengers adrenaline and its relatives.",
+     "src": [
+      "smirnoff:6"
+     ]
+    },
+    {
+     "t": "Another set senses oxygen: when oxygen is plentiful they hydroxylate a protein called HIF, which marks it for destruction.",
+     "src": [
+      "smirnoff:8"
+     ]
+    },
+    {
+     "t": "A last set strip methyl tags off DNA and histones, the [[epigenetic|vc-tet]] marks.",
+     "src": [
+      "smirnoff:12",
+      "smirnoff:9"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Ascorbate is the normal reductant for these enzymes, but the review notes that for a few of them glutathione can keep activity going, so 'needs vitamin C' is not equally true of every one.",
+     "src": [
+      "smirnoff:7"
+     ]
+    }
+   ],
+   "gaps": [
+    "Whether each of the human 2-ODDs is limited by vitamin C at ordinary intakes: not found by our search of the reviews read here; the review states the possibility for the DNA-demethylating ones, not an established human effect."
+   ],
+   "media": null
+  },
+  "vc-collagen": {
+   "id": "vc-collagen",
+   "kind": "pathway",
+   "title": "How vitamin C helps make collagen",
+   "body": [
+    {
+     "t": "Collagen is the long, rope-like protein that gives connective tissue its strength. Special amino-acid units in it, hydroxyproline and hydroxylysine, are added after the chain is built, and they are essential for its structure.",
+     "src": [
+      "ods:2",
+      "smirnoff:3"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "An enzyme called peptidyl prolyl hydroxylase attaches an oxygen-containing group to proline units in the new collagen chain, making hydroxyproline.",
+     "where": "endoplasmic reticulum",
+     "src": [
+      "smirnoff:3"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "That enzyme is an [[iron enzyme of the 2-ODD family|vc-2odd]]: it has an iron atom in its active site.",
+     "where": "active site",
+     "src": [
+      "smirnoff:4"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Sometimes the enzyme runs its reaction cycle without its target bound. The iron then gets stalled in a high oxidation state and the enzyme is stuck.",
+     "where": "active site",
+     "src": [
+      "smirnoff:5"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Ascorbate [[reduces the iron back to Fe2+|vc-electron]] and the enzyme works again.",
+     "where": "active site",
+     "src": [
+      "smirnoff:5"
+     ]
+    },
+    {
+     "n": 5,
+     "t": "Without enough ascorbate, step 4 fails, collagen is made badly and tissues weaken. That weak-tissue picture is [[scurvy|vc-scurvy]], and how it was shown to be a vitamin problem is told in [[the evidence|vc-ev-scurvy]].",
+     "where": "whole body",
+     "src": [
+      "smirnoff:24",
+      "smirnoff:22"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The 'uncoupled cycle' picture is the review's summary of earlier enzyme studies; those original papers were not opened here.",
+     "src": [
+      "smirnoff:5"
+     ]
+    }
+   ],
+   "gaps": [
+    "The original enzyme experiments behind the uncoupled-cycle mechanism (cited in the review as its refs 134 and 135): not found by our search; we read the review only."
+   ],
+   "media": null
+  },
+  "vc-scurvy": {
+   "id": "vc-scurvy",
+   "kind": "explain",
+   "title": "Scurvy: what failing collagen looks like",
+   "body": [
+    {
+     "t": "Scurvy is the disease of too little vitamin C. The first signs are tiredness and sore, inflamed gums. Then connective tissue weakens: bruising, joint pain, slow wound healing, corkscrew-shaped hairs, bleeding gums and loose teeth. Untreated, it is fatal.",
+     "src": [
+      "ods:16",
+      "ods:48",
+      "ods:49",
+      "ods:17"
+     ]
+    },
+    {
+     "t": "The tiredness is probably the carnitine route: carnitine is also made by an [[iron enzyme the vitamin keeps running|vc-2odd]], so early on, energy handling suffers before collagen fails.",
+     "src": [
+      "ods:16",
+      "smirnoff:6"
+     ]
+    },
+    {
+     "t": "Signs can appear within a month of intakes below about 10 mg a day. The official daily figures are set far above that, because they are based on what white blood cells need rather than on avoiding scurvy.",
+     "src": [
+      "ods:15",
+      "ods:10"
+     ]
+    },
+    {
+     "t": "How the body stores and holds on to the vitamin is in [[how it is absorbed and held|vc-absorb]]; who is at risk is under [[who ends up short|vc-short]].",
+     "src": [],
+     "plain": true
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Whether a person who is 'low but not scorbutic' feels or does anything differently is not shown by these sources. The fact sheet only describes inadequacy as intake below the recommended figure but above about 10 mg a day.",
+     "src": [
+      "ods:51"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-absorb": {
+   "id": "vc-absorb",
+   "kind": "explain",
+   "title": "How it is absorbed and held",
+   "body": [
+    {
+     "t": "In the gut, vitamin C crosses into the body through a specific transporter, a protein channel that can be saturated. That is why a moderate intake is absorbed at roughly 70 to 90 percent, and a very large one at under half; and what is absorbed but not used is passed out in the urine.",
+     "src": [
+      "ods:41",
+      "ods:7"
+     ]
+    },
+    {
+     "t": "The body holds from about 300 mg, near scurvy, to about 2 g. Cells hold it at millimolar levels, highest in white blood cells, eyes, adrenal glands, pituitary and brain.",
+     "src": [
+      "ods:8",
+      "ods:9"
+     ]
+    },
+    {
+     "t": "Status is usually read from plasma, the liquid part of blood; white-blood-cell levels may reflect tissue stores better but are harder to measure reliably.",
+     "src": [
+      "ods:44",
+      "ods:45"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The transporter-saturation explanation of the falling absorption is the fact sheet's; the exact numbers vary with the study.",
+     "src": [
+      "ods:7"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-iron": {
+   "id": "vc-iron",
+   "kind": "pathway",
+   "title": "How vitamin C helps you take up iron from plants",
+   "body": [
+    {
+     "t": "The iron in plants is 'nonheme' iron, not tucked inside a haem ring. Vitamin C is the organic acid with the strongest boosting effect found in the review.",
+     "src": [
+      "ods:5",
+      "milman:0"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Ferric iron (Fe3+), the higher-charged form, tends to form insoluble compounds that the gut cannot absorb.",
+     "where": "gut",
+     "src": [
+      "milman:1"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Ascorbic acid grabs the ferric iron in a soluble chelate (a molecule that clasps a metal like a claw), so it does not clump.",
+     "where": "gut lumen",
+     "src": [
+      "milman:1"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "It is also assumed to hand the iron an electron, reducing it from ferric to ferrous (Fe2+), the form the uptake machinery takes. This is the same [[electron-donor trick|vc-electron]] as elsewhere.",
+     "where": "gut lumen",
+     "src": [
+      "milman:1"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "A cell-line study found a second route: ascorbate boosted uptake of ferric iron itself, through a Fe3+-ascorbate complex.",
+     "where": "gut-lining cells (cell line)",
+     "src": [
+      "milman:2",
+      "milman:7"
+     ]
+    },
+    {
+     "n": 5,
+     "t": "Experiments with real meals show the size of the effect; see [[the evidence|vc-ev-iron]].",
+     "where": "meals",
+     "src": [
+      "milman:4"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The review itself says the mechanism of the effect is still not fully clarified: chelation, reduction and the Fe3+-ascorbate complex are competing or overlapping explanations.",
+     "src": [
+      "milman:3"
+     ]
+    },
+    {
+     "t": "A theoretical worry is more iron absorbed than wanted. The fact sheet says that does not appear to be a concern in healthy people, but could worsen iron overload in people with hereditary haemochromatosis.",
+     "src": [
+      "ods:52"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-ev-iron": {
+   "id": "vc-ev-iron",
+   "kind": "evidence",
+   "title": "How we know: meals with and without vitamin C",
+   "experiments": [
+    {
+     "who": "Studies summarised by Milman N (2020 review)",
+     "system": "People eating test meals (a basic rice meal), as described by the review; participant numbers not given in the review text",
+     "did": "Meals were eaten with or without added ascorbic acid, and the iron that got into the body was measured.",
+     "found": "Adding 15 mg ascorbic acid, an amount commonly found in vegetables, raised the geometric mean nonheme iron absorption from a basic rice meal by 98%.",
+     "caveats": [
+      {
+       "t": "A relative rise of 98% is from a starting absorption the review does not give in the passage we read, so it does not tell you how much iron is gained in absolute terms.",
+       "src": [
+        "milman:4"
+       ]
+      },
+      {
+       "t": "The review cites this result without naming its authors in the text we read; we are describing it through the review, not the original paper.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "milman:4"
+     ]
+    },
+    {
+     "who": "Studies summarised by Milman N (2020 review)",
+     "system": "Test meals with different ratios of ascorbic acid to iron, as described by the review",
+     "did": "Ascorbic acid was added to a meal at set molar ratios to the iron in it, and nonheme iron uptake was compared.",
+     "found": "At a molar ratio of ascorbic acid to iron of 4 : 1, nonheme iron uptake rose by 185%. Fruit juices gave iron absorption closely correlated with their ascorbic acid content.",
+     "caveats": [
+      {
+       "t": "The review passage supplies the ratio and the percentage but not the design or numbers of people, so how well-controlled it was cannot be judged from what we read.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "milman:5",
+      "milman:6"
+     ]
+    },
+    {
+     "who": "Study of human gut-lining cells (Caco-2 line), as described by Milman N (2020 review)",
+     "system": "A laboratory cell line from human gut-lining tissue, in a dish",
+     "did": "Cells were given ferric iron with increasing ascorbate.",
+     "found": "Ascorbate increased ferric iron uptake in a concentration-dependent manner, apparently through a Fe3+-ascorbate complex.",
+     "caveats": [
+      {
+       "t": "Cells in a dish lack the rest of the gut, and the review says the full mechanism is still not clarified.",
+       "src": [
+        "milman:3"
+       ]
+      }
+     ],
+     "src": [
+      "milman:7",
+      "milman:2"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-tet": {
+   "id": "vc-tet",
+   "kind": "pathway",
+   "title": "Vitamin C and the marks on DNA",
+   "body": [
+    {
+     "t": "Your DNA carries chemical tags, methyl groups, that help switch genes on and off. They can be removed by enzymes of the same [[iron enzyme family|vc-2odd]], and the review reports that ascorbate speeds that removal.",
+     "src": [
+      "smirnoff:9",
+      "smirnoff:10"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "TET enzymes change the methyl-tagged DNA letter 5mC step by step: first to 5hmC, then 5fC, then 5caC.",
+     "where": "nucleus",
+     "src": [
+      "smirnoff:9"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "The cell's repair machinery then swaps the last two forms for a plain cytosine, so the tag is gone.",
+     "where": "nucleus",
+     "src": [
+      "smirnoff:25"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Jumonji-type enzymes do the same job on histones, the proteins DNA is wound round, and they also need ascorbate.",
+     "where": "nucleus",
+     "src": [
+      "smirnoff:12"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "So ascorbate level could, in principle, tune how readily genes are switched, which is what [[the experiments|vc-ev-tet]] test.",
+     "where": "nucleus",
+     "src": [
+      "smirnoff:13"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The review frames this as a possibility and a recent boost to interest, and says there is no compelling evidence for ascorbate acting as a signalling molecule with a sensor.",
+     "src": [
+      "smirnoff:20"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-ev-tet": {
+   "id": "vc-ev-tet",
+   "kind": "evidence",
+   "title": "How we know: stem cells and DNA marks",
+   "experiments": [
+    {
+     "who": "Studies summarised by Smirnoff N (2018 review)",
+     "system": "Mouse embryonic stem cells in culture, as described by the review",
+     "did": "Cells were treated with ascorbate or with other antioxidants and the DNA mark 5hmC was measured.",
+     "found": "Ascorbate, but not other antioxidants, increased TET-dependent 5hmC production and cytosine demethylation, leading to changes in development.",
+     "caveats": [
+      {
+       "t": "A review warns that cell-culture medium often has little ascorbate and that studies may be 'abnormally ascorbate deficient', so cell-dish results need care in both directions.",
+       "src": [
+        "smirnoff:15"
+       ]
+      },
+      {
+       "t": "Mouse embryonic cells are not human adult tissue; the review calls the regulatory role a question, not a result.",
+       "src": [
+        "smirnoff:13"
+       ]
+      }
+     ],
+     "src": [
+      "smirnoff:10"
+     ]
+    },
+    {
+     "who": "Studies summarised by Smirnoff N (2018 review)",
+     "system": "Humans and mice that cannot make vitamin C (L-gulonolactone oxidase mutants), blood stem cells, as described by the review",
+     "did": "Blood stem cell behaviour was compared with and without ascorbate, and with or without the TET2 enzyme.",
+     "found": "Ascorbate promoted TET2-dependent 5hmC formation and allowed normal differentiation; a lack of ascorbate or of TET2 allowed the stem cells to proliferate, resulting in leukaemia.",
+     "caveats": [
+      {
+       "t": "The wording is the review's one-sentence summary of three studies; numbers of animals or people were not in the text read, so the size and the human part of the evidence cannot be judged here.",
+       "ours": true
+      },
+      {
+       "t": "Nothing here says eating more vitamin C prevents leukaemia; the findings are about stem-cell biology in mutant mice and cells.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "smirnoff:11"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-ev-scurvy": {
+   "id": "vc-ev-scurvy",
+   "kind": "evidence",
+   "title": "How we know it is a vitamin: scurvy and the sailors",
+   "experiments": [
+    {
+     "who": "James Lind (1747 trial, as described by Harrison M, 2013, and by the NIH fact sheet)",
+     "system": "Sailors with scurvy on a ship, as described by the sources; numbers not given in the text read",
+     "did": "Lind, a British Navy surgeon, tried different remedies including citrus and compared outcomes.",
+     "found": "He determined that eating citrus fruits or juices could cure scurvy. Scientists did not prove that ascorbic acid was the active component until 1932.",
+     "caveats": [
+      {
+       "t": "The history review says Lind did not 'discover' scurvy as a deficiency disease: he saw it as having many causes, including poor hygiene and discipline.",
+       "src": [
+        "harrison:0"
+       ]
+      },
+      {
+       "t": "The same review says his methods were not as persuasive as they are now, and that his work was not unjustly neglected by the Admiralty.",
+       "src": [
+        "harrison:2",
+        "harrison:8"
+       ]
+      }
+     ],
+     "src": [
+      "ods:18",
+      "harrison:0"
+     ]
+    },
+    {
+     "who": "Naval reforms of the 1790s (as described by Harrison M, 2013)",
+     "system": "The Royal Navy: ships' crews after citrus juice was issued as standard",
+     "did": "Citrus juice was provided to naval vessels from the mid-1790s, alongside other reforms.",
+     "found": "The history review says the lemon-juice issue was one of a series of reforms that improved sailors' health, including new rules on hygiene and cleanliness.",
+     "caveats": [
+      {
+       "t": "Because several changes arrived together, this cannot separate the juice's effect from the rest; the review makes that point.",
+       "src": [
+        "harrison:3"
+       ]
+      },
+      {
+       "t": "It also records that preserving lemon and lime juice on long voyages was a problem still to be overcome in 1786.",
+       "src": [
+        "harrison:7"
+       ]
+      }
+     ],
+     "src": [
+      "harrison:3",
+      "harrison:7",
+      "harrison:9"
+     ]
+    }
+   ],
+   "gaps": [
+    "Lind's own paper and the numbers in his trial: not found by our searches; we read two secondary accounts (a government fact sheet and a history review), not the original."
+   ],
+   "media": null
+  },
+  "vc-gulo": {
+   "id": "vc-gulo",
+   "kind": "puzzle",
+   "title": "Why do we have to eat it at all?",
+   "body": [
+    {
+     "t": "Most vertebrates make their own vitamin C, so the puzzle is why we, and a few other animals, do not. In every case studied, the loss traces to the last enzyme of the production line, called GLO (L-gulono-γ-lactone oxidase).",
+     "src": [
+      "drouin:0"
+     ]
+    },
+    {
+     "t": "Humans cannot make it; the NIH fact sheet says so plainly. The lost lineages include the teleost fishes, anthropoid primates, guinea pigs, and some bats and perching birds.",
+     "src": [
+      "ods:0",
+      "drouin:1"
+     ]
+    },
+    {
+     "t": "The gene is not simply gone in us: in anthropoid primates it survives as a broken copy that has lost seven of its twelve exons (coding segments), a loss dated to roughly 61 million years ago.",
+     "src": [
+      "drouin:3",
+      "drouin:4"
+     ]
+    },
+    {
+     "t": "The leading answer: losing it did no harm while the diet was rich in vitamin C. The review calls the loss a neutral trait, and notes that the GLO enzyme serves only this one product, so losing it spares other pathways.",
+     "src": [
+      "drouin:5",
+      "drouin:6"
+     ]
+    },
+    {
+     "t": "It is neutral only while the diet delivers enough: if it stops, [[scurvy|vc-scurvy]] follows. The experiments are under [[how we know|vc-ev-glo]].",
+     "src": [
+      "drouin:15"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The review says the neutral-loss idea is favoured by current evidence (the review does not call it proven), and that the nature of the first mutations in primates and guinea pigs is not known.",
+     "src": [
+      "drouin:20",
+      "drouin:27"
+     ]
+    },
+    {
+     "t": "The 'losing it was harmless' story depends on diet: the review adds that loss is neutral only when the diet supplies enough.",
+     "src": [
+      "drouin:14"
+     ]
+    }
+   ],
+   "gaps": [
+    "Why humans specifically kept eating enough vitamin C for tens of millions of years: not found by our search; the review gives wild primate intakes but does not measure ancestral human diets."
+   ],
+   "media": null
+  },
+  "vc-ev-glo": {
+   "id": "vc-ev-glo",
+   "kind": "evidence",
+   "title": "How we know: the lost gene, bats and birds",
+   "experiments": [
+    {
+     "who": "Birney et al., as described by Drouin G, Godin JR, Pagé B (2011)",
+     "system": "Liver samples from 34 bat species in 6 families, as described by the review",
+     "did": "They assayed for the GLO protein in bat liver.",
+     "found": "They did not detect GLO activity in any species, and concluded that all bats had lost the ability to make vitamin C.",
+     "caveats": [
+      {
+       "t": "Later work found two bat species with working GLO genes, so 'all bats' was too strong; the review notes GLO activity in those two had not been measured before.",
+       "src": [
+        "drouin:11",
+        "drouin:28"
+       ]
+      }
+     ],
+     "src": [
+      "drouin:9",
+      "drouin:10"
+     ]
+    },
+    {
+     "who": "Cui et al., as described by Drouin G, Godin JR, Pagé B (2011)",
+     "system": "Two bat species (Rousettus leschenaultia and Hipposideros armiger, from different suborders), gene sequences, as described by the review",
+     "did": "They sequenced GLO cDNAs and compared expression with mice.",
+     "found": "The genes produced functional GLO proteins in both species, so inactive genes can be reactivated during evolution. Expression was 6-fold and 4-fold lower than in mice.",
+     "caveats": [
+      {
+       "t": "Their low expression suggests the genes may drift back into pseudogenes, and the review says reactivations seem random rather than selected for.",
+       "src": [
+        "drouin:12",
+        "drouin:29"
+       ]
+      },
+      {
+       "t": "A third bat's GLO gene looked intact but carried eight amino-acid changes at sites otherwise conserved in 11 other mammals, so it probably could not be reactivated; we are given that as the authors' reading, not a test.",
+       "src": [
+        "drouin:26",
+        "drouin:30"
+       ]
+      }
+     ],
+     "src": [
+      "drouin:11",
+      "drouin:12",
+      "drouin:13"
+     ]
+    },
+    {
+     "who": "Martinez del Rio's phylogenetic reanalysis of Ray Chaudhuri and Chatterjee's bird data, as described by Drouin G, Godin JR, Pagé B (2011)",
+     "system": "Perching birds (Passeriformes) with or without vitamin C synthesis, mapped on a family tree",
+     "did": "The older interpretation was a one-way 'evolutionary ascent' from synthesis to loss; the reanalysis mapped the same data on a bird family tree.",
+     "found": "The ability to synthesise has been unequivocally reacquired at least twice, in the Corvus/Dendrocitta and Turdoides lineages.",
+     "caveats": [
+      {
+       "t": "Whether synthesis was the ancestral state in this group is not settled, so the number of losses and gains depends on that assumption.",
+       "src": [
+        "drouin:16"
+       ]
+      }
+     ],
+     "src": [
+      "drouin:16"
+     ]
+    },
+    {
+     "who": "BLAST gene searches, as described by Drouin G, Godin JR, Pagé B (2011)",
+     "system": "Completely sequenced genomes of teleost fishes",
+     "did": "A GLO protein sequence was used to search for matching genes in each genome.",
+     "found": "No GLO gene sequence could be found in any completely sequenced teleost fish genome, while the same search readily finds GLO in other animals such as sturgeon.",
+     "caveats": [
+      {
+       "t": "The review itself reads this absence as significant because the same search finds GLO in sturgeon and even a sea squirt, but an absence from a search is still only 'not found by this method'.",
+       "src": [
+        "drouin:23"
+       ]
+      }
+     ],
+     "src": [
+      "drouin:22"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-cold": {
+   "id": "vc-cold",
+   "kind": "puzzle",
+   "title": "The cold question",
+   "body": [
+    {
+     "t": "The idea that vitamin C stops colds was pushed in the 1970s by Linus Pauling. Later controlled studies were inconsistent, and left what the fact sheet calls confusion and controversy.",
+     "src": [
+      "ods:46",
+      "ods:47"
+     ]
+    },
+    {
+     "t": "A 2007 review pooled the placebo-controlled trials. For the general population, taking it regularly did not significantly cut the number of colds, and starting it after symptoms began changed neither length nor severity.",
+     "src": [
+      "ods:23",
+      "ods:26"
+     ]
+    },
+    {
+     "t": "Two things did turn up: regular use trimmed cold length modestly, and in people under extreme exercise or cold, such as marathon runners, skiers and soldiers, colds were halved. See [[the trials|vc-ev-cold]].",
+     "src": [
+      "ods:25",
+      "ods:24"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The extreme-conditions result comes from trials of unusual groups (marathon runners, skiers, soldiers), so it should not be read as applying to ordinary people.",
+     "src": [
+      "ods:24"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-ev-cold": {
+   "id": "vc-ev-cold",
+   "kind": "evidence",
+   "title": "How we know: pooled trials on colds",
+   "experiments": [
+    {
+     "who": "A 2007 Cochrane Review, as described by the NIH Office of Dietary Supplements (authors not named in the fact sheet)",
+     "system": "Placebo-controlled trials of at least 200 mg a day of vitamin C, taken continuously or after cold symptoms began; number of trials and people not given in the fact sheet",
+     "did": "The review pooled trials that gave vitamin C or a dummy pill and counted colds, their length and severity.",
+     "found": "In the general population it did not cut the chance of getting a cold; it modestly shortened colds by 8% in adults and 14% in children. In marathon runners, skiers and soldiers, doses of 250 mg to 1 g a day cut colds by 50%. Taken after onset, it did nothing.",
+     "caveats": [
+      {
+       "t": "The fact sheet describes the pooled result, not the trial sizes or the quality of each trial, so how firm the 50% is cannot be judged from it.",
+       "src": [
+        "ods:27"
+       ]
+      },
+      {
+       "t": "Earlier controlled studies were described as inconsistent, and the fact sheet itself says the benefit for people exposed to extreme exercise or cold, or with marginal status, is 'might be helpful', not proven.",
+       "src": [
+        "ods:47"
+       ]
+      }
+     ],
+     "src": [
+      "ods:27",
+      "ods:23",
+      "ods:24",
+      "ods:25",
+      "ods:26"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-prooxidant": {
+   "id": "vc-prooxidant",
+   "kind": "puzzle",
+   "title": "An antioxidant that can also do the opposite",
+   "body": [
+    {
+     "t": "The same electron-giving that mops up radicals can also fuel one. Ascorbate can reduce Fe3+ and Cu2+, and the reduced metals react with hydrogen peroxide (the Fenton reaction) to make the dangerous hydroxyl radical.",
+     "src": [
+      "smirnoff:16"
+     ]
+    },
+    {
+     "t": "The NIH fact sheet says vitamin C can act as a pro-oxidant under certain conditions. A few lab studies suggested oral vitamin C could damage DNA; other studies found no increase in oxidative damage or cancer risk with high intakes.",
+     "src": [
+      "ods:30",
+      "ods:53"
+     ]
+    },
+    {
+     "t": "A further twist from cell culture: ascorbate is often at low concentration in culture medium, so cells in a dish are often short of it, which may distort what lab studies show.",
+     "src": [
+      "smirnoff:14",
+      "smirnoff:15"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "Which way it tips in a living person depends on the surroundings (metal, peroxide, dose). The sources describe the chemistry and mixed lab findings, not an effect shown in people eating ordinary food.",
+     "src": [
+      "ods:30"
+     ]
+    }
+   ],
+   "gaps": [
+    "A human trial showing harm from ordinary dietary vitamin C through this route: not found by the sources read here."
+   ],
+   "media": null
+  },
+  "vc-short": {
+   "id": "vc-short",
+   "kind": "short",
+   "title": "Who ends up short, and why",
+   "examples": [
+    {
+     "who": "People who smoke, and people breathing secondhand smoke",
+     "why": "Smoke adds oxidative stress, and ascorbate gets used up faster.",
+     "what": "They have lower vitamin C in blood plasma and white blood cells; the US reference figure for smokers is 35 mg a day higher.",
+     "src": [
+      "ods:19",
+      "ods:42",
+      "smirnoff:18"
+     ]
+    },
+    {
+     "who": "Infants fed boiled or evaporated cow's milk",
+     "why": "Cow's milk has very little vitamin C naturally, and heat can destroy what there is.",
+     "what": "The practice can cause deficiency.",
+     "src": [
+      "ods:20"
+     ]
+    },
+    {
+     "who": "People with a very narrow diet",
+     "why": "Fruit and vegetables are the best sources, and few other foods carry much.",
+     "what": "A varied diet is usually enough to prevent scurvy; the fact sheet names some older people who prepare their own food, and people who abuse alcohol or drugs, as groups who might not get enough.",
+     "src": [
+      "ods:21",
+      "ods:50"
+     ]
+    },
+    {
+     "who": "People on long-term kidney dialysis",
+     "why": "The fact sheet notes low concentrations occur in end-stage kidney disease on chronic haemodialysis; it does not say why.",
+     "what": "Lower vitamin C levels.",
+     "src": [
+      "ods:22"
+     ]
+    },
+    {
+     "who": "Older people in rural and town India (north and south)",
+     "why": "The survey found deficiency tied to lower dietary intake, tobacco and biomass cooking fuel, season and poor nutrition; the authors suggest smoke has effects like tobacco.",
+     "what": "73.9% in the north and 45.7% in the south had deficient plasma levels. See [[the survey|vc-ev-india]].",
+     "src": [
+      "ravindran:2",
+      "ravindran:4"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "vc-ev-india": {
+   "id": "vc-ev-india",
+   "kind": "evidence",
+   "title": "How we know: a survey of older Indians",
+   "experiments": [
+    {
+     "who": "Ravindran RD, Vashist P, Gupta SK, Young IS, Maraini G, Camparini M, Jayanthi R, John N, Fitzpatrick KE, Chakravarthy U, Ravilla TD, Fletcher AE",
+     "year": 2011,
+     "system": "5,638 people aged 60 and over with plasma vitamin C results, from villages and towns in Haryana (north) and Tamil Nadu (south), sampled in clusters 2004 to 2006",
+     "did": "Interviewed people about tobacco, cooking fuel and food eaten, then measured plasma vitamin C. Deficient meant below 11 µmol/L (micromoles per litre).",
+     "found": "Deficiency was 73.9% in the north and 45.7% in the south; only 10.8% and 25.9% were adequate. It was higher with tobacco, biomass fuel and lower intake. In the north, median intake was 30.6 mg/day in winter, 15.7 in June to September.",
+     "caveats": [
+      {
+       "t": "It is cross-sectional: one snapshot per person, so it shows association, not cause. The paper notes that its food-table values are for raw foods and that dietary vitamin C in India is probably overestimated by at least 25% because cooking loses it.",
+       "src": [
+        "ravindran:7"
+       ]
+      },
+      {
+       "t": "Diet recall tracked plasma level only weakly (r = 0.20), so the 'lower intakes' link rests on a rough measure.",
+       "src": [
+        "ravindran:9"
+       ]
+      },
+      {
+       "t": "Only people aged 60 and over, and those without blood results were older, so the figures do not describe younger Indians.",
+       "src": [
+        "ravindran:10"
+       ]
+      }
+     ],
+     "src": [
+      "ravindran:0",
+      "ravindran:1",
+      "ravindran:2",
+      "ravindran:3",
+      "ravindran:4",
+      "ravindran:6",
+      "ravindran:14"
+     ]
+    },
+    {
+     "who": "Ravindran RD et al., on smoke",
+     "year": 2011,
+     "system": "The same 5,638 people",
+     "did": "Compared deficiency with tobacco use and cooking fuel in a regression that adjusted for other factors.",
+     "found": "Tobacco and biomass fuels went with more deficiency; the authors read smokers' lower levels as lower intake plus faster turnover from oxidative stress.",
+     "caveats": [
+      {
+       "t": "That biomass smoke acts like tobacco on vitamin C is the authors' inference ('it is likely'), not something they tested.",
+       "src": [
+        "ravindran:11"
+       ]
+      }
+     ],
+     "src": [
+      "ravindran:11",
+      "ravindran:12"
+     ]
+    }
+   ],
+   "gaps": [
+    "Equivalent surveys of younger Indians or of children: not found by our search of the open-access index (PMC) for this card."
+   ],
+   "media": null
+  },
+  "vc-kitchen": {
+   "id": "vc-kitchen",
+   "kind": "kitchen",
+   "title": "Heat, water and the pan",
+   "body": [
+    {
+     "t": "Vitamin C dissolves in water and is destroyed by heat, so cooking can lower the amount in food. The fact sheet suggests steaming or microwaving may lessen cooking losses, and notes that many of the best sources are eaten raw.",
+     "src": [
+      "ods:11",
+      "ods:12"
+     ]
+    },
+    {
+     "t": "This matters for numbers on a food table. The Indian survey used tables that list raw foods, and says dietary vitamin C there is probably overestimated by at least 25% for a diet of cooked food. [[More on that survey|vc-ev-india]].",
+     "src": [
+      "ravindran:8",
+      "ravindran:7"
+     ]
+    },
+    {
+     "t": "A historical echo: an eighteenth-century physician found lemon and lime juice effective, but preserving it on long voyages was still a problem in 1786.",
+     "src": [
+      "harrison:7"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "These sources do not give the percentage lost by boiling a particular vegetable or by typical Indian home cooking; only the 'at least 25%' estimate, which is an assumption in the survey paper.",
+     "src": [
+      "ravindran:7"
+     ]
+    }
+   ],
+   "gaps": [
+    "Percentage vitamin C lost by common Indian cooking methods (tadka, pressure cooking, boiling): not found by our PMC search for this card."
+   ],
+   "media": null
+  },
+  "vc-foods": {
+   "id": "vc-foods",
+   "kind": "foods",
+   "title": "Where it is found",
+   "body": [
+    {
+     "t": "The best sources are fruit and vegetables: citrus, red and green peppers, kiwifruit, broccoli, strawberries and Brussels sprouts. It is not naturally in grains, though added to some fortified cereals.",
+     "src": [
+      "ods:13",
+      "ods:14"
+     ]
+    },
+    {
+     "t": "Amla, the Indian gooseberry, is an unusually rich fruit; a review gives reported values of 193 to 720 mg per 100 g across varieties, which shows how much one fruit's vitamin C can vary with the cultivar.",
+     "src": [
+      "gul:1",
+      "gul:2"
+     ]
+    },
+    {
+     "t": "Cooking and storage lower it: [[see the kitchen layer|vc-kitchen]].",
+     "src": [
+      "ods:40"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The fact sheet's numbers are per serving as listed (half a cup or one medium fruit), so a bar for broccoli cooked and one for raw are not equal weights; amla is per 100 g.",
+     "src": [
+      "ods:34"
+     ]
+    }
+   ],
+   "media": {
+    "type": "image",
+    "src": "/refcards/vitamin-c/amla-cross-section.jpg",
+    "alt": "Amla, the Indian gooseberry: whole pale green fruits beside one cut open to show the flesh and the stone.",
+    "w": 960,
+    "h": 582,
+    "credit": "Salil Kumar Mukherjee, Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Phyllanthus_emblica_-_whole_and_cross_section.jpg"
+   }
+  }
+ },
+ "sources": {
+  "ods": {
+   "title": "Vitamin C: Fact Sheet for Health Professionals",
+   "authors": "NIH Office of Dietary Supplements",
+   "year": 2025,
+   "venue": "NIH Office of Dietary Supplements",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+   "licence": "US government work",
+   "read": "FULL",
+   "file": "ods-vitaminc-hp",
+   "quotes": [
+    "Humans, unlike most animals, are unable to synthesize vitamin C endogenously, so it is an essential dietary component",
+    "Vitamin C is required for the biosynthesis of collagen, L-carnitine, and certain neurotransmitters",
+    "Collagen is an essential component of connective tissue, which plays a vital role in wound healing.",
+    "has been shown to regenerate other antioxidants within the body, including alpha-tocopherol (vitamin E)",
+    "improves the absorption of nonheme iron",
+    "the form of iron that is present in plant-based foods",
+    "Insufficient vitamin C intake causes scurvy, which is characterized by fatigue or lassitude, widespread connective tissue weakness, and capillary fragility",
+    "Approximately 70% to 90% of vitamin C is absorbed at moderate intakes of 30 to 180 milligrams (mg)/day. However, at doses above 1 gram (g)/day, absorption falls to less than 50%, and absorbed, unmetabolized ascorbic acid is excreted in the urine",
+    "The total body content of vitamin C ranges from 300 mg (at near scurvy) to about 2 g",
+    "High levels of vitamin C (millimolar concentrations) are maintained in cells and tissues and are highest in leukocytes (white blood cells), eyes, adrenal glands, the pituitary gland, and the brain.",
+    "The RDAs for vitamin C are based on its known physiological and antioxidant functions in white blood cells and are much higher than the amount required for protection from deficiency",
+    "Vitamin C is water soluble and susceptible to heat, so cooking can reduce the vitamin C content of food.",
+    "Steaming or microwaving may lessen cooking losses.",
+    "The best sources of vitamin C are fruits and vegetables, especially citrus fruits, red and green peppers, kiwifruit, broccoli, strawberries, and Brussels sprouts.",
+    "Although vitamin C is not naturally present in grains, it is added to some fortified breakfast cereals.",
+    "The signs and symptoms of scurvy can appear within 1 month of consuming less than about 10 mg/day of vitamin C.",
+    "Initial symptoms can include fatigue (probably the result of impaired carnitine biosynthesis), malaise, and inflammation of the gums",
+    "Left untreated, scurvy is fatal",
+    "Sir James Lind, a British Navy surgeon, conducted experiments and determined that eating citrus fruits or juices could cure scurvy, although scientists did not prove that ascorbic acid was the active component until 1932",
+    "Studies consistently show that people who smoke have lower plasma and leukocyte vitamin C levels than people who do not smoke, due in part to increased oxidative stress",
+    "This practice can cause vitamin C deficiency because cow's milk naturally has very little vitamin C and heat can destroy vitamin C",
+    "Thus, through a varied diet, most people should be able to meet the vitamin C RDA or at least obtain enough to prevent scurvy.",
+    "Low vitamin C concentrations can also occur in patients with end-stage renal disease who are on chronic hemodialysis",
+    "Prophylactic use of vitamin C did not significantly reduce the risk of developing a cold in the general population.",
+    "prophylactic use of vitamin C in doses ranging from 250 mg/day to 1 g/day reduced cold incidence by 50%",
+    "the use of prophylactic vitamin C modestly reduced cold duration by 8% in adults and 14% in children",
+    "When taken after the onset of cold symptoms, vitamin C did not affect cold duration or symptom severity.",
+    "A 2007 Cochrane Review examined placebo-controlled trials that involved the use of at least 200 mg/day vitamin C taken either continuously as a prophylactic treatment or after the onset of cold symptoms",
+    "in individuals with hereditary hemochromatosis, chronic consumption of high doses of vitamin C could exacerbate iron overload and result in tissue damage",
+    "The most common complaints are diarrhea, nausea, abdominal cramps, and other gastrointestinal disturbances due to the osmotic effect of unabsorbed vitamin C in the gastrointestinal tract",
+    "Under certain conditions, vitamin C can act as a pro-oxidant, potentially contributing to oxidative damage",
+    "Red pepper, sweet, raw, ½ cup 95 106",
+    "Orange, 1 medium 70 78",
+    "Kiwifruit, 1 medium 64 71",
+    "Broccoli, cooked, ½ cup 51 57",
+    "Strawberries, fresh, sliced, ½ cup 49 54",
+    "Broccoli, raw, ½ cup 39 43",
+    "Potato, baked, 1 medium 17 19",
+    "Spinach, cooked, ½ cup 9 10",
+    "Consuming five varied servings of fruits and vegetables a day can provide more than 200 mg of vitamin C.",
+    "The vitamin C content of food may be reduced by prolonged storage and by cooking because ascorbic acid is water soluble and is destroyed by heat",
+    "The intestinal absorption of vitamin C is regulated by at least one specific dose-dependent, active transporter",
+    "the FNB concluded that people who smoke need 35 mg more vitamin C per day than people who do not smoke",
+    "Overt deficiency symptoms occur only if vitamin C intake falls below approximately 10 mg/day for many weeks",
+    "Vitamin C status is typically assessed by measuring plasma vitamin C levels",
+    "Other measures, such as a leukocyte vitamin C concentration, could be more accurate indicators of tissue vitamin C levels, but they are more difficult to assess and the results are not always reliable",
+    "In the 1970s Linus Pauling suggested that vitamin C could successfully treat and/or prevent the common cold",
+    "Results of subsequent controlled studies have been inconsistent, resulting in confusion and controversy",
+    "As vitamin C deficiency progresses, collagen synthesis becomes impaired and connective tissues become weakened, causing petechiae, ecchymoses, purpura, joint pain, poor wound healing, hyperkeratosis, and corkscrew hairs",
+    "Additional signs of scurvy include depression as well as swollen, bleeding gums and loosening or loss of teeth due to tissue and capillary fragility",
+    "People who have limited food variety—including some older, impoverished individuals who prepare their own food; people who abuse alcohol or drugs; food faddists; people with mental illness; and, occasionally, children—might not obtain sufficient vitamin C",
+    "Vitamin C inadequacy can occur with intakes that fall below the RDA but are above the amount required to prevent overt deficiency (approximately 10 mg/day).",
+    "In healthy individuals, this does not appear to be a concern.",
+    "However, other studies have not shown an increase in oxidative damage or cancer risk with high intakes of vitamin C"
+   ]
+  },
+  "drouin": {
+   "title": "The genetics of vitamin C loss in vertebrates",
+   "authors": "Drouin G, Godin JR, Pagé B",
+   "year": 2011,
+   "venue": "Curr Genomics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3145266/",
+   "doi": "10.2174/138920211796429736",
+   "pmid": "22294879",
+   "pmcid": "PMC3145266",
+   "licence": "CC BY 2.5",
+   "read": "FULL",
+   "file": "PMC3145266",
+   "quotes": [
+    "In all cases so far studied, the inability to synthesize vitamin C is due to mutations in the L-gulono-γ-lactone oxidase (GLO) gene which codes for the enzyme responsible for catalyzing the last step of vitamin C biosynthesis.",
+    "Surprisingly, many species, such as teleost fishes, anthropoid primates, guinea pigs, as well as some bat and Passeriformes bird species, have lost the capacity to synthesize it.",
+    "Whereas vitamin C is produced by the kidneys of fishes, amphibians, reptiles, and older bird orders, it is produced by the liver of more recent bird orders and of mammals",
+    "The GLO gene of anthropoid primates has lost seven of the twelve exons found in functional vertebrate GLO genes",
+    "the inactivation dates have been calculated to be about 61 MYA in anthropoid primates and 14 MYA in guinea pigs",
+    "This suggests that losing the ability to make vitamin C is a neutral trait.",
+    "Therefore, losing this gene only impacts the ability to make vitamin C",
+    "losing the gene coding for gluconolactonase (EC number 3.1.1.17), would not only affect the formation of L-gulono-1,4-lactone, but would also affect caprolactam degradation and the pentose phosphate pathway, among others",
+    "gorillas (Gorilla gorilla) consume 20-30 mg/kg/day, howler monkeys (Alouatta palliata) consume 88 mg/kg/day, and spider monkeys (Ateles geoffroyi) consume 106 mg/kg/day",
+    "assayed the presence of the GLO protein in the liver of 34 bats species from 6 different Chiroptera families",
+    "Since they did not detect GLO activity in any of these species, they concluded that all bats lacked the ability to synthesize vitamin C",
+    "showed these genes produced functional GLO proteins in both species",
+    "their expression levels were 6-fold and 4-fold less than those of mice",
+    "these results therefore conclusively demonstrate that inactive genes can be reactivated during evolution",
+    "Vitamin C loss is therefore only neutral when sufficient quantities of vitamin C are part of the diet.",
+    "However, individuals from such a species will develop scurvy if their diet changes so as to no longer contain sufficient amounts of vitamin C.",
+    "the ability of synthesizing vitamin C has been unequivocally reacquired at least twice, once in the Corvus/Dendrocitta lineage and once in the Turdoides lineage",
+    "An alternative hypothesis is that losing the capacity to synthesize vitamin C might be advantageous because vitamin C synthesis leads to the formation of hydrogen peroxide (H2O2) and the depletion of glutathione",
+    "However, if this hypothesis were true, then GLO gene reactivations would be selected against.",
+    "This demonstrates that vitamin C synthesis is an ancestral trait of vertebrates and that it was lost in the common ancestor of teleost fish",
+    "The nature of the initial mutations which inactivated the anthropoid primate and guinea pig GLO genes is not known.",
+    "Although, minimum daily requirements have not been established for these wild species, it seems reasonable to assume that they obtain ample vitamin C supplies from their diets.",
+    "BLAST searches cannot identify GLO gene sequences in any of the completely sequenced teleost fish genomes",
+    "These negative results are likely significant",
+    "a phylogenetic reanalysis of Ray Chaudhuri and Chatterjee’s [5] data",
+    "Such diet changes occurred repeatedly during human history, causing the death of millions of people",
+    "Given the nature of the mutations found in the gene of this species, it could represent an example of a gene which could not be reactivated during evolution because too many reversions would be required.",
+    "Therefore, current evidence favors the hypothesis that the multiple gains and losses in the ability to synthesize vitamin C are random, as would be expected for a neutral trait.",
+    "Note that the GLO activity in these two species had not been assessed previously",
+    "The fact that reactivations occur in species which have already ample supplies of vitamin C in their diets suggests that these reactivations are random and not selected for.",
+    "accumulated 8 amino acid changes at sites which are perfectly conserved in 11 other mammalian species"
+   ]
+  },
+  "smirnoff": {
+   "title": "Ascorbic acid metabolism and functions: A comparison of plants and mammals",
+   "authors": "Smirnoff N",
+   "year": 2018,
+   "venue": "Free Radic Biol Med",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6191929/",
+   "doi": "10.1016/j.freeradbiomed.2018.03.033",
+   "pmid": "29567393",
+   "pmcid": "PMC6191929",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC6191929",
+   "quotes": [
+    "The ability of ascorbate to donate electrons enables it to act as a free radical scavenger and to reduce higher oxidation states of iron to Fe2+.",
+    "The one electron oxidation product of ascorbate is the monodehydroascorbate (MDHA) radical and this is probably the key determinant of its biological role.",
+    "The iron reducing activity of ascorbate maintains the reactive centre Fe2+ of 2-oxoglutarate-dependent dioxygenases (2-ODDs) thus preventing inactivation.",
+    "Collagen contains hydroxyproline and hydroxylysine residues essential for its structural properties and these are formed post-translationally by peptidyl prolyl hydroxylase",
+    "This enzyme is a 2-oxoglutarate dependent dioxygenase (2-ODD) with Fe in its active site.",
+    "Ascorbate is an effective chaperone for this enzyme because, if substrate does not bind, the enzyme undergoes an uncoupled reaction cycle resulting in the active site Fe becoming stalled in a high oxidation state. Ascorbate reduces it back to Fe2+ and restores activity",
+    "Other 2-ODDs synthesise carnitine and adrenaline/catecholamines which impact energy metabolism during the development of scurvy",
+    "there are some 2-ODDs in which glutathione can maintain activity",
+    "This provides an oxygen sensing mechanism in which high oxygen concentration increases hydroxylation of prolyl residues leading to ubiquitination and proteolytic degradation of HIF",
+    "TET (ten eleven translocation) proteins are 2-ODDs that convert 5-methylcytosine (5mC) to 5-hydroxy-methylcytosine (5hmC), 5-formylcytosine (5fC) and then 5-carboxylcytosine (5caC).",
+    "Ascorbate, but not other antioxidants, increases TET-dependent 5hmC production and cytosine demethylation in mice embryonic stem cells leading to changes in development",
+    "In humans and L-gulonolactone oxidase mutant mice studies, ascorbate promoted TET2-dependent 5hmC formation allowing normal differentiation while ascorbate or TET2 deficiency allows HSCs to proliferate resulting in leukaemia",
+    "Histone demethylation requires Jumonji C-domain-containing histone demethylases, which are also ascorbate-dependent 2-ODDs",
+    "The possibility of ascorbate influencing cell differentiation and therefore cancer raises the question of the extent to which it might have a regulatory influence.",
+    "Ascorbate is often present at low concentration in mammalian cell culture media",
+    "many studies with cell cultures (even in ascorbate synthesising species) will be based on abnormally ascorbate deficient cells",
+    "A well-characterised pro-oxidant effect of ascorbate derives from its ability to reduce Fe3+ and Cu2+, resulting in hydroxyl radical production in the Fenton reaction between Fe2+/Cu+ and H2O2",
+    "These reactions are the basis of its biological activity along with the relative stability of the resulting resonance stabilised monodehydroascorbate radical.",
+    "Consistent with a role in removing radicals, smokers in general require a higher daily intake of ascorbate to maintain its plasma concentration compared to non-smokers.",
+    "has the potential to regenerate tocopherol from tocopheroxyl radicals in vivo",
+    "If ascorbate has a direct role in signalling, then a sensing system is required and currently there is no compelling evidence for one.",
+    "Ascorbate is also high in the adrenal gland, which houses numerous 2-ODD-dependent biosynthetic pathways.",
+    "Impaired collagen synthesis is the most obvious symptom of scurvy.",
+    "Presumably one electron reduction of Fe by GSH would produce a potentially damaging thiyl radical.",
+    "The various symptoms are consistent with a lack of collagen, a protein critical for the structure of the extracellular matrix.",
+    "5fC and 5caC are then replaced by cytosine by base excision repair"
+   ]
+  },
+  "ravindran": {
+   "title": "Prevalence and risk factors for vitamin C deficiency in north and south India: a two centre population based study in people aged 60 years and over",
+   "authors": "Ravindran RD, Vashist P, Gupta SK, Young IS, Maraini G, Camparini M, Jayanthi R, John N, Fitzpatrick KE, Chakravarthy U, Ravilla TD, Fletcher AE",
+   "year": 2011,
+   "venue": "PLoS One",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3232233/",
+   "doi": "10.1371/journal.pone.0028588",
+   "pmid": "22163038",
+   "pmcid": "PMC3232233",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC3232233",
+   "quotes": [
+    "We carried out a population-based cross-sectional survey in two areas of north and south India.",
+    "We categorised vitamin C status as deficient (<11 µmol/L), sub-optimal (11–28 µmol/L) and adequate (>28 µmol/L).",
+    "The age, sex and season standardized prevalence of vitamin C deficiency was 73.9% (95% confidence Interval, CI 70.4,77.5) in 2668 people in north India and 45.7% (95% CI 42.5,48.9) in 2970 from south India.",
+    "Only 10.8% in the north and 25.9% in the south met the criteria for adequate levels.",
+    "Vitamin C deficiency varied by season, and was more prevalent in men, with increasing age, users of tobacco and biomass fuels, in those with anthropometric indicators of poor nutrition and with lower intakes of dietary vitamin C.",
+    "In the north, the highest PRRs were observed for the main monsoon period (June to September) compared to the winter.",
+    "Dietary vitamin C levels also varied by season especially in the north (median of 30.6 mg/day in the winter compared to 15.7 in June to September).",
+    "Loss of vitamin C occurs with heating and therefore dietary vitamin C in our study and in other studies in India is probably overestimated by at least 25%",
+    "A limitation of these tables is that the values are based on raw foods.",
+    "In our study the correlation coefficient between diet and plasma vitamin C was much lower (r = 0.20) and did not vary by sex.",
+    "Those without vitamin C data (non responders to the clinical exam and those with no blood sample) were older",
+    "The lower levels of vitamin C in smokers partly reflect lower intakes but also a higher rate of ascorbate turnover possibly due to higher levels of oxidative stress in smokers",
+    "Use of biomass fuels was associated with vitamin C deficiency.",
+    "Vitamin C was measured using an enzyme-based assay in plasma stabilized with metaphosphoric acid.",
+    "Of 7518 enumerated people aged 60 years and over, 5900 (78%) attended the hospital-based clinical examination of whom 5702 (76%) gave a blood sample.",
+    "In poor communities, such as in our study, consideration needs to be given to measures to improve the consumption of vitamin C rich foods and to discourage the use of tobacco."
+   ]
+  },
+  "milman": {
+   "title": "A review of nutrients and compounds, which promote or inhibit intestinal iron absorption: making a platform for dietary measures that can reduce iron deficiency in the population",
+   "authors": "Milman NT",
+   "year": 2020,
+   "venue": "J Nutr Metab",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509542/",
+   "pmcid": "PMC7509542",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC7509542",
+   "quotes": [
+    "Among the organic acids, ascorbic acid possesses the most pronounced enhancing effect on nonheme iron absorption",
+    "Ascorbic acid forms a soluble chelate with ferric iron, which prevents the formation of insoluble and unabsorbable iron compounds and it is assumed that ascorbic acid facilitates the reduction of ferric to ferrous iron",
+    "ascorbate enhanced the uptake of ferric chloride iron through the formation of a Fe3+-ascorbate complex",
+    "Therefore, the mechanisms of the enhancing effect of ascorbic acid on iron uptake are still not fully clarified.",
+    "Addition of 15 mg ascorbic acid, which is commonly found in vegetables, improved the geometric mean nonheme iron absorption from a basic rice meal with 98%",
+    "adding ascorbic acid to a test meal with a molar ratio ascorbic acid : iron of 4 : 1 increased nonheme iron uptake with 185%",
+    "The corrected geometric mean iron absorptions with different fruit juices were closely correlated with the ascorbic acid contents of the juices",
+    "an in vitro study on the human epithelial Caco-2 cell line showed that ascorbate increased apical ferric iron uptake in a concentration-dependent manner"
+   ]
+  },
+  "harrison": {
+   "title": "Scurvy on sea and land: political economy and natural history, c. 1780-c. 1850",
+   "authors": "Harrison M",
+   "year": 2013,
+   "venue": "J Marit Res",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4337985/",
+   "doi": "10.1080/21533369.2013.783167",
+   "pmid": "25717391",
+   "pmcid": "PMC4337985",
+   "licence": "Taylor & Francis iOpenAccess (open access, reuse permitted)",
+   "read": "FULL",
+   "file": "PMC4337985",
+   "quotes": [
+    "even James Lind (who seemingly demonstrated the efficacy of citrus juices during a trial in 1747) saw scurvy as having many causes, including poor hygiene and discipline",
+    "Lind did not therefore ‘discover’ that scurvy was a deficiency disease; nor was his work unjustly neglected by the Admiralty.",
+    "His results were significant, but the methods he employed were not as persuasive as they are now.",
+    "But he recognised that the issue of lemon juice was only one of a series of reforms which had improved the health of sailors, including new regulations on hygiene and cleanliness",
+    "Ships were able to remain at sea for longer because of the discovery of longitude and other aids to navigation.",
+    "It was widely recognised as a land disease, occurring among soldiers on active service and among all peoples subject to famine and deprivation.",
+    "However, scurvy was not yet regarded as a disease of deficiency in any sense of the term.",
+    "Trotter thought the juices of lemons and limes particularly effective, but at the time he wrote his first treatise on the subject, in 1786, the problem of preserving them on long voyages had still to be overcome.",
+    "nor was his work unjustly neglected by the Admiralty",
+    "From the mid-1790s, the view that scurvy was due to defective diet was bolstered by practical experience. The universal provision of citrus juices for naval vessels brought a dramatic reduction in cases of scurvy"
+   ]
+  },
+  "gul": {
+   "title": "Functional and nutraceutical significance of amla (Phyllanthus emblica L.): a review",
+   "authors": "Gul M, Liu ZW, Iahtisham-Ul-Haq, Rabail R, Faheem F, Walayat N, Nawaz A, Shabbir MA, Munekata PES, Lorenzo JM, Aadil RM",
+   "year": 2022,
+   "venue": "Antioxidants (Basel)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9137578/",
+   "doi": "10.3390/antiox11050816",
+   "pmid": "35624683",
+   "pmcid": "PMC9137578",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC9137578",
+   "quotes": [
+    "Another important component found in amla fruit is ascorbic acid (vitamin C).",
+    "Values between 193 and 720 mg/100 g have been reported in different studies that evaluated a different variety of amla",
+    "The variability in the composition of amla fruit has been attributed to the cultivar in many studies"
+   ]
+  },
+  "asc": {
+   "title": "wwPDB Chemical Component Dictionary record ASC (ascorbic acid)",
+   "authors": "wwPDB / RCSB PDB",
+   "year": 2026,
+   "venue": "RCSB PDB",
+   "url": "https://www.rcsb.org/ligand/ASC",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "rcsb-ccd-ASC",
+   "quotes": [
+    "Name: ASCORBIC ACID. Formula: C6 H8 O6. Formula weight: 176.124."
+   ]
+  }
+ },
+ "check": {
+  "by": "independent checker agent (relish-cardwave)",
+  "date": "2026-12-19",
+  "found": 14,
+  "fixed": 14
+ }
+}

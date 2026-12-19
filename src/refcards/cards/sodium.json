@@ -1,0 +1,1392 @@
+{
+ "schema": 1,
+ "id": "sodium",
+ "term": "Sodium",
+ "updated": "2026-12-19",
+ "attach": {
+  "glossary": [
+   "sodium"
+  ],
+  "nutrient": "sodium"
+ },
+ "base": {
+  "text": "A mineral we [[mostly eat as salt|na-salt]]; [[the body needs a little|na-need]], and too much [[raises blood pressure|na-bp]] for many.",
+  "from": "src/content/glossary.json#sodium.short"
+ },
+ "carousel": [
+  {
+   "id": "na-s-itself",
+   "slot": "itself",
+   "title": "A bare ion, charge +1",
+   "line": {
+    "t": "In the body sodium is an ion with one positive charge; the wwPDB's ideal model is one atom with no bonds.",
+    "src": [
+     "ccd:0",
+     "ccd:1"
+    ]
+   },
+   "media": {
+    "type": "viewer",
+    "file": "/refcards/sodium/NA-ideal.sdf",
+    "format": "sdf",
+    "label": "Na+, a single atom with a +1 charge",
+    "credit": "wwPDB Chemical Component Dictionary, NA",
+    "licence": "CC0",
+    "url": "https://www.rcsb.org/ligand/NA"
+   },
+   "layer": "na-ion"
+  },
+  {
+   "id": "na-s-bound",
+   "slot": "bound",
+   "title": "Three out, two in",
+   "line": {
+    "t": "Each cycle the sodium pump spends one ATP to throw three sodium ions out and pull two potassium ions in.",
+    "src": [
+     "nka:1"
+    ]
+   },
+   "media": {
+    "type": "figure",
+    "name": "na-pump-cycle",
+    "figureSpec": "Two-state pump cycle: E1 open inside with 3 Na+, E2 open outside with 2 K+; arrows show 3 Na+ out and 2 K+ in."
+   },
+   "layer": "na-pump"
+  },
+  {
+   "id": "na-s-main",
+   "slot": "main-job",
+   "title": "Sodium pays for sugar",
+   "line": {
+    "t": "Gut cells use the pump's gradient to drag glucose in, two sodium per glucose, and water follows.",
+    "src": [
+     "upg:0",
+     "upg:3"
+    ]
+   },
+   "media": null,
+   "layer": "na-cotransport"
+  },
+  {
+   "id": "na-s-zeit",
+   "slot": "zeitgeist",
+   "title": "Salt and blood pressure",
+   "line": {
+    "t": "Across 133 trials, eating less sodium lowered systolic pressure by about 4 mm Hg; why people differ is still argued.",
+    "src": [
+     "bmj:1",
+     "bmj:2"
+    ]
+   },
+   "media": null,
+   "layer": "na-bp"
+  },
+  {
+   "id": "na-s-short",
+   "slot": "short",
+   "title": "Who ends up short",
+   "line": {
+    "t": "Almost nobody is short from diet; low blood sodium in athletes mostly comes from water flooding in.",
+    "src": [
+     "who:1",
+     "eah:1"
+    ]
+   },
+   "media": null,
+   "layer": "na-short"
+  },
+  {
+   "id": "na-s-kitchen",
+   "slot": "kitchen",
+   "title": "Where the salt really is",
+   "line": {
+    "t": "Sodium is high in breads, processed meat and sauces; in India a survey says cooking is the main source.",
+    "src": [
+     "who:4",
+     "ind:6"
+    ]
+   },
+   "media": {
+    "type": "image",
+    "src": "/refcards/sodium/halite.jpg",
+    "alt": "A pale, glassy, cube-shaped crystal of halite, the mineral form of table salt, on a blue cloth.",
+    "w": 360,
+    "h": 309,
+    "credit": "US Government (per the Commons file name 'USGOV'), Wikimedia Commons",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Halite(Salt)USGOV.jpg"
+   },
+   "layer": "na-processed"
+  }
+ ],
+ "layers": {
+  "na-ion": {
+   "id": "na-ion",
+   "kind": "explain",
+   "title": "The sodium ion",
+   "body": [
+    {
+     "t": "Sodium has the symbol Na. In the body it is an ion with a charge of +1, and the wwPDB's record of it is a single atom with formula weight 22.99.",
+     "src": [
+      "ccd:0",
+      "ccd:1"
+     ]
+    },
+    {
+     "t": "An ion is an atom that has lost or gained electrons, so it carries an electric charge. Na+ has lost one electron.",
+     "plain": true,
+     "src": []
+    },
+    {
+     "t": "An adult of 70 kg holds about 100 g of sodium: about 40% in bone and 60% in the fluid in and around cells. Most of it travels as [[salt|na-salt]] and is moved by [[a pump in every cell wall|na-pump]].",
+     "src": [
+      "lpi:0"
+     ]
+    }
+   ],
+   "gaps": [
+    "How a sodium ion carries a shell of water molecules and why that matters at a membrane: not searched for in this pass, so left out."
+   ],
+   "media": null
+  },
+  "na-salt": {
+   "id": "na-salt",
+   "kind": "explain",
+   "title": "Sodium or salt?",
+   "body": [
+    {
+     "t": "Table salt is sodium and chloride together, but sodium also turns up naturally in milk, meat and shellfish, and in additives such as sodium glutamate.",
+     "src": [
+      "who:5",
+      "who:6"
+     ]
+    },
+    {
+     "t": "The two numbers are linked: 1 g of salt carries 400 mg of sodium, so 5 g of salt is 2000 mg of sodium.",
+     "src": [
+      "who:2",
+      "who:3"
+     ]
+    },
+    {
+     "t": "The chloride half may matter too: one review says [[sodium chloride behaves differently from other sodium salts|na-chloride]] for blood pressure.",
+     "src": [
+      "kur:3"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-need": {
+   "id": "na-need",
+   "kind": "explain",
+   "title": "What the body needs it for",
+   "body": [
+    {
+     "t": "WHO lists sodium as essential for the volume of plasma (the liquid part of blood), acid-base balance, [[nerve impulses|na-pump]] and normal cell function.",
+     "src": [
+      "who:0"
+     ]
+    },
+    {
+     "t": "Sodium is also called indispensable for the action potential, the electrical spike of every nerve cell.",
+     "src": [
+      "nut:13"
+     ]
+    },
+    {
+     "t": "Yet WHO says deficiency is extremely unlikely in healthy people, and the LPI notes low intakes rarely lower blood sodium; [[the kidneys' hormone chain|na-kidney]] is how the body adjusts what it keeps.",
+     "src": [
+      "who:1",
+      "lpi:7"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-gradient": {
+   "id": "na-gradient",
+   "kind": "explain",
+   "title": "A gradient is a stored push",
+   "body": [
+    {
+     "t": "The sodium pump keeps sodium and potassium at different levels on the two sides of a cell's membrane, which it helps maintain as the resting membrane potential, the cell's electrical charge difference.",
+     "src": [
+      "nka:3"
+     ]
+    },
+    {
+     "t": "Think of water held behind a dam: lifting it cost energy, and anything that lets it run back down can use that push. The pump does the lifting; other proteins spend the push.",
+     "plain": true,
+     "src": []
+    },
+    {
+     "t": "One spender is the gut's sugar carrier, [[SGLT1|na-cotransport]]. Another job the review names is carrying nerve impulses.",
+     "src": [
+      "upg:1",
+      "nka:2"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-pump": {
+   "id": "na-pump",
+   "kind": "pathway",
+   "title": "The pump: three out, two in",
+   "body": [
+    {
+     "t": "The sodium-potassium pump (NKA) is a membrane protein in animal cells; each cycle it spends one ATP to push three sodium ions out and pull two potassium ions in.",
+     "src": [
+      "nka:0",
+      "nka:1",
+      "upk:0"
+     ]
+    },
+    {
+     "t": "It is drawn as a two-state cycle, the Post-Albers scheme, a model. [[How we know the gates and sites|na-pump-evidence]]; what the push is for: [[a stored gradient|na-gradient]].",
+     "src": [
+      "nka:4"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "In the E1 shape the pump opens to the inside of the cell and holds sodium tightly, with ATP bound.",
+     "where": "inner face of the membrane",
+     "src": [
+      "nka:5"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Only when all the sodium sites are full does the binding of the third sodium change the membrane part's shape, and only then does the pump phosphorylate (a phosphate from ATP is attached).",
+     "where": "membrane and the pump's ATP part",
+     "src": [
+      "nka:6"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "The pump then opens to the outside (E2) and lets the sodium go.",
+     "where": "outer face of the membrane",
+     "src": [
+      "nka:7"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Outside, it grips potassium instead; potassium binding removes the phosphate, new ATP binds, the pump opens inward again and drops the potassium.",
+     "where": "outside, then inside",
+     "src": [
+      "nka:8"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The review calls this a model of the cycle, not a movie of it.",
+     "src": [
+      "nka:4"
+     ]
+    }
+   ],
+   "media": {
+    "type": "figure",
+    "name": "na-pump-cycle",
+    "figureSpec": "A cell membrane cross-section with the pump drawn twice: left E1 (open to inside, three Na+ bound, ATP), right E2 (open to outside, two K+ bound). Arrows: 3 Na+ out, 2 K+ in. Shows the facts quoted in the layer's steps."
+   }
+  },
+  "na-pump-evidence": {
+   "id": "na-pump-evidence",
+   "kind": "evidence",
+   "title": "How we know how the pump picks sodium",
+   "body": [
+    {
+     "t": "Structures show the shapes; the experiments below ask why a site picks sodium over potassium. Words like [[protonation|na-protonation]] unpack below.",
+     "plain": true,
+     "src": []
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Computer simulations, as described by Bejček J, Spiwok V, Kmoníčková E, Rimpelová S",
+     "year": 2021,
+     "system": "Simulated pump with its three ion sites (the review does not name the simulation's authors in the passage we read)",
+     "did": "Simulated the pump in its E1 and E2 shapes and asked which acidic amino-acid side chains hold a hydrogen ion (are protonated).",
+     "found": "Ion affinity is tuned by protonation; one residue, Asp926, when deprotonated lets sodium bind, and when protonated sends potassium into sites I and II. Site III takes sodium only, and only in E1.",
+     "caveats": [
+      {
+       "t": "The review says the exact place where chloride drives this protonation was not yet found.",
+       "src": [
+        "nka:12"
+       ]
+      },
+      {
+       "t": "A simulation predicts what should happen; it does not film ions moving.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "nka:9",
+      "nka:10",
+      "nka:11"
+     ]
+    },
+    {
+     "who": "Molecular docking and dynamics studies, as described by Bejček J, Spiwok V, Kmoníčková E, Rimpelová S",
+     "year": 2021,
+     "system": "Computer model of the pump with magnesium ions",
+     "did": "Docked Mg2+ into the pump and ran molecular dynamics (atoms moved by physics rules over time).",
+     "found": "Mg2+ helped the pump go from open to occluded (closed around its ions) and to phosphorylate itself.",
+     "caveats": [
+      {
+       "t": "Again a computer result; the passage gives no wet-lab test of it.",
+       "ours": true
+      },
+      {
+       "t": "The review does not report numbers for this run.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "nka:13"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-protonation": {
+   "id": "na-protonation",
+   "kind": "explain",
+   "title": "Protonation, in plain words",
+   "body": [
+    {
+     "t": "A proton is a hydrogen ion. An amino acid like aspartate has an acidic side chain that can carry one (protonated) or not (deprotonated). That flips its charge, and a site that is negative grabs a positive sodium ion.",
+     "plain": true,
+     "src": []
+    },
+    {
+     "t": "In the pump, the review says Asp926's deprotonation enables sodium binding, so a single added hydrogen can change which ion a site prefers.",
+     "src": [
+      "nka:11"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-cotransport": {
+   "id": "na-cotransport",
+   "kind": "pathway",
+   "title": "Sodium pays for sugar",
+   "body": [
+    {
+     "t": "In gut cells a carrier called SGLT1 lets sodium run down the pump's gradient and drags glucose in with it, two sodium per glucose.",
+     "src": [
+      "upg:0",
+      "upg:1",
+      "upg:2"
+     ]
+    },
+    {
+     "t": "As sugar and sodium enter, water follows through the same carrier.",
+     "src": [
+      "upg:3"
+     ]
+    },
+    {
+     "t": "A 1978 Lancet editorial, quoted in a 2020 paper, called this coupling possibly the most important medical advance of the century. [[How we know|na-ors-evidence]].",
+     "src": [
+      "ors:0"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "The pump keeps sodium low inside the gut cell.",
+     "where": "gut-lining cell",
+     "src": [
+      "upg:1"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "SGLT1 takes two sodium and one glucose in together across the brush-border (gut-facing) membrane.",
+     "where": "brush border",
+     "src": [
+      "upg:0",
+      "upg:2"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Water crosses through the carrier toward the sugar and sodium.",
+     "where": "brush border",
+     "src": [
+      "upg:3"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "In a dish, the best mix was not the 2:1 of the carrier: see [[the ratio puzzle|na-ratio]].",
+     "src": [
+      "ors:9"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-ors-evidence": {
+   "id": "na-ors-evidence",
+   "kind": "evidence",
+   "title": "The salt-sugar drink experiments",
+   "body": [
+    {
+     "t": "Why a pinch of sugar helps salt: without glucose, gut sodium is not actively absorbed. The test below put it to a human gut-cell line.",
+     "plain": true,
+     "src": []
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Buccigrossi V, Lo Vecchio A, Bruzzese E, Russo C, Marano A, Terranova S, Cioffi V, Guarino A",
+     "year": 2020,
+     "system": "Caco-2 cells (a human gut-lining cell line) grown as a sheet in Ussing chambers, which measure ion flow across a sheet",
+     "did": "Exposed the sheets to three oral rehydration solutions (WHO original, WHO reduced-salt, ESPGHAN) and watched for fluid absorption.",
+     "found": "The ESPGHAN mix, 60 mmol/L sodium and 111 mmol/L glucose, absorbed fluid most strongly, and the effect depended on the sodium/glucose ratio.",
+     "caveats": [
+      {
+       "t": "The authors say the in vitro data should be confirmed by clinical trials.",
+       "src": [
+        "ors:11"
+       ]
+      },
+      {
+       "t": "A cell sheet has no blood flow, mucus or whole gut; it models one step.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "ors:3",
+      "ors:4",
+      "ors:5"
+     ]
+    },
+    {
+     "who": "Buccigrossi V, Lo Vecchio A, Bruzzese E, Russo C, Marano A, Terranova S, Cioffi V, Guarino A",
+     "year": 2020,
+     "system": "The same sheets, infected with rotavirus, which makes cells secrete fluid",
+     "did": "Fixed sodium at 60 mEq/L and raised glucose from 70 to 110 mM in lab-made solutions; the authors also tested commercial solutions.",
+     "found": "Solutions near 45–60 mEq/L sodium and 80–110 mM glucose reversed the secretion toward absorption; above 60 mEq/L sodium only limited the secretion.",
+     "caveats": [
+      {
+       "t": "The authors repeat that the findings need clinical trials.",
+       "src": [
+        "ors:11"
+       ]
+      },
+      {
+       "t": "The ranges are for one cell line under one virus.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "ors:7",
+      "ors:16",
+      "ors:17"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-ratio": {
+   "id": "na-ratio",
+   "kind": "puzzle",
+   "title": "Why isn't the best ratio 2 to 1?",
+   "body": [
+    {
+     "t": "The best mix had a sodium-to-glucose ratio of 0.64 to 0.82, which is about 3 sodium to 4 glucose, though SGLT1 itself takes 2 to 1.",
+     "src": [
+      "ors:8",
+      "ors:9"
+     ]
+    },
+    {
+     "t": "The authors' guess: since sodium is abundant outside cells, more glucose probably boosts pump activity.",
+     "src": [
+      "ors:10"
+     ]
+    },
+    {
+     "t": "A test that would settle it: hold the ratio fixed and measure the pump's activity directly, separately from SGLT1.",
+     "plain": true,
+     "src": []
+    }
+   ],
+   "gaps": [
+    "A direct test of that guess: not found by our reading of the paper; the authors say 'probably'."
+   ],
+   "media": null
+  },
+  "na-bp": {
+   "id": "na-bp",
+   "kind": "pathway",
+   "title": "From salt to blood pressure",
+   "body": [
+    {
+     "t": "The first step is water: sodium retention brings water retention, and loss brings loss.",
+     "src": [
+      "lpi:1"
+     ]
+    },
+    {
+     "t": "The kidney's [[hormone chain|na-kidney]] controls this, and [[trials|na-bp-evidence]] show lower sodium lowers pressure on average. Why [[people differ|na-sens]], and why [[very low intakes|na-low]] are argued, are open.",
+     "src": [
+      "bmj:4"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "More sodium kept means more water kept, so blood volume rises.",
+     "where": "blood and kidney",
+     "src": [
+      "lpi:1"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "More flow through the vessels may raise pressure.",
+     "where": "arteries",
+     "src": [
+      "nut:14"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "The kidney is thought to push back by excreting sodium and water (pressure natriuresis).",
+     "where": "kidney",
+     "src": [
+      "nut:0"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Another account puts the start in tight vessels, not extra cardiac output.",
+     "where": "vessel wall",
+     "src": [
+      "kur:8"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The review calls the pathways 'long-time debated'.",
+     "src": [
+      "nut:5"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-kidney": {
+   "id": "na-kidney",
+   "kind": "pathway",
+   "title": "The kidney's sodium dial",
+   "body": [
+    {
+     "t": "When blood volume falls, the kidney starts a hormone chain that makes it keep sodium. The same antidiuretic hormone, AVP, is also made by [[overdrinking athletes|na-eah-evidence]].",
+     "src": [
+      "lpi:2",
+      "eah:2"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "t": "Low volume or pressure makes the kidneys release renin (an enzyme).",
+     "where": "kidney",
+     "src": [
+      "lpi:2"
+     ]
+    },
+    {
+     "n": 2,
+     "t": "Renin starts a split that ends in angiotensin II.",
+     "where": "blood",
+     "src": [
+      "lpi:3"
+     ]
+    },
+    {
+     "n": 3,
+     "t": "Angiotensin II narrows small arteries, raising pressure.",
+     "where": "arteries",
+     "src": [
+      "lpi:4"
+     ]
+    },
+    {
+     "n": 4,
+     "t": "Aldosterone, a steroid hormone, makes the kidney reabsorb sodium.",
+     "where": "kidney",
+     "src": [
+      "lpi:5"
+     ]
+    },
+    {
+     "n": 5,
+     "t": "ADH opens sodium channels (ENaC) in distal tubules.",
+     "where": "kidney tubule",
+     "src": [
+      "lpi:6"
+     ]
+    }
+   ],
+   "caveats": [
+    {
+     "t": "The LPI page gives the broad account; it is a textbook summary, not one experiment.",
+     "src": [
+      "lpi:5"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-bp-evidence": {
+   "id": "na-bp-evidence",
+   "kind": "evidence",
+   "title": "How we know salt moves pressure",
+   "body": [
+    {
+     "t": "Most evidence is [[how intake is measured|na-measure]] by trials that cut sodium and watch blood pressure.",
+     "plain": true,
+     "src": []
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Huang L, Trieu K, Yoshimura S, Neal B, Woodward M, Campbell NRC, Li Q, Lackland DT, Leung AA, Anderson CAM, MacGregor GA, He FJ",
+     "year": 2020,
+     "system": "133 randomised trials, 12 197 adults, intake checked by 24-hour urine",
+     "did": "Pooled trials comparing lower and usual sodium.",
+     "found": "Mean systolic pressure fell 4.26 mm Hg and diastolic 2.07 mm Hg; each 50 mmol cut in sodium excretion went with a 1.10 mm Hg fall in systolic pressure. Falls were seen in people with and without hypertension.",
+     "caveats": [
+      {
+       "t": "Most studies did not report how they randomised or concealed allocation.",
+       "src": [
+        "bmj:6"
+       ]
+      },
+      {
+       "t": "The authors say few long trials exist.",
+       "src": [
+        "bmj:7"
+       ]
+      }
+     ],
+     "src": [
+      "bmj:0",
+      "bmj:1",
+      "bmj:2",
+      "bmj:3",
+      "bmj:4"
+     ]
+    },
+    {
+     "who": "Grim and Weinberger protocol, as described by Grillo A, Salvi L, Coruzzi P, Salvi P, Parati G",
+     "year": 2019,
+     "system": "Patients, one week on high sodium and one on low",
+     "did": "200 mmol NaCl a day for a week, then 30 mmol a day for a week, with a 24-hour urine on each last day.",
+     "found": "Blood-pressure change between the diets defines salt sensitivity.",
+     "caveats": [
+      {
+       "t": "The review says methods for identifying salt sensitivity may be imprecise.",
+       "src": [
+        "nut:3"
+       ]
+      },
+      {
+       "t": "The passage gives no numbers for results.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "nut:1",
+      "nut:2"
+     ]
+    },
+    {
+     "who": "Obst and colleagues, as described by Kurtz TW, Pravenec M, DiCarlo SE",
+     "year": 2022,
+     "system": "Mice with one kidney removed",
+     "did": "Gave a salt-retaining hormone (DOCA) and a 1% NaCl drink.",
+     "found": "Blood pressure rose without a rise in cardiac output.",
+     "caveats": [
+      {
+       "t": "A mouse model with one kidney removed and a hormone added; not a model of ordinary eating.",
+       "ours": true
+      },
+      {
+       "t": "Kurtz et al. describe it; we did not read the original.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "kur:6",
+      "kur:7"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-measure": {
+   "id": "na-measure",
+   "kind": "explain",
+   "title": "How do we know what someone eats?",
+   "body": [
+    {
+     "t": "Trials here used 24-hour urine; the Indian survey used a single spot sample read by an ion-selective electrode.",
+     "src": [
+      "bmj:0",
+      "ind:2"
+     ]
+    },
+    {
+     "t": "One review warns a single morning sample can misjudge usual intake.",
+     "src": [
+      "nut:10"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-sens": {
+   "id": "na-sens",
+   "kind": "puzzle",
+   "title": "Why does the same salt hit people differently?",
+   "body": [
+    {
+     "t": "Many people with normal pressure eat high-salt diets without raised pressure; this is called salt resistance; people whose pressure does rise are called salt sensitive.",
+     "src": [
+      "kur:0"
+     ]
+    },
+    {
+     "t": "One framework blames a kidney that cannot excrete sodium well.",
+     "src": [
+      "nut:8"
+     ]
+    },
+    {
+     "t": "Another says sodium can be stored in skin, bound to glycosaminoglycans, without extra water.",
+     "src": [
+      "nut:7"
+     ]
+    },
+    {
+     "t": "A third points to abnormal vessel responses.",
+     "src": [
+      "kur:8"
+     ]
+    },
+    {
+     "t": "A test to separate these would measure kidney handling, skin sodium and vessel tone in the same people.",
+     "plain": true,
+     "src": []
+    }
+   ],
+   "gaps": [
+    "A single sourced share of people who are salt sensitive: not found in the reviews read here; the site's older 'about half of people with hypertension' line is left out."
+   ],
+   "media": null
+  },
+  "na-low": {
+   "id": "na-low",
+   "kind": "puzzle",
+   "title": "Can you eat too little?",
+   "body": [
+    {
+     "t": "Some cohorts found poor outcomes with both very high and very low 24-hour sodium excretion.",
+     "src": [
+      "nut:9"
+     ]
+    },
+    {
+     "t": "Critics note a single morning sample may mislead.",
+     "src": [
+      "nut:10"
+     ]
+    },
+    {
+     "t": "Low sodium also goes with more renin-angiotensin-aldosterone activity.",
+     "src": [
+      "nut:12"
+     ]
+    },
+    {
+     "t": "The review says it is unclear whether the other 90% of people gain from reducing sodium.",
+     "src": [
+      "nut:11"
+     ]
+    },
+    {
+     "t": "Others disagree with the 'safe range' view.",
+     "src": [
+      "kur:11"
+     ]
+    }
+   ],
+   "gaps": [
+    "A trial testing very low intake for years: not found by our reading of these reviews."
+   ],
+   "media": null
+  },
+  "na-chloride": {
+   "id": "na-chloride",
+   "kind": "puzzle",
+   "title": "Is it the sodium, or the chloride?",
+   "body": [
+    {
+     "t": "One review argues non-chloride sodium salts do not necessarily harm blood pressure; sodium citrate had little effect.",
+     "src": [
+      "kur:3",
+      "kur:4"
+     ]
+    },
+    {
+     "t": "Yet some regulators target all sodium, and that review says the value of cutting non-chloride sodium has not been established.",
+     "src": [
+      "kur:5"
+     ]
+    },
+    {
+     "t": "Sodium also arrives as glutamate in foods.",
+     "src": [
+      "who:6"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-short": {
+   "id": "na-short",
+   "kind": "short",
+   "title": "Who ends up short",
+   "examples": [
+    {
+     "who": "Endurance athletes who overdrink",
+     "why": "Fluid beyond what the body sheds dilutes the sodium in the blood.",
+     "what": "Blood sodium falls below normal; this is [[exercise-associated hyponatraemia|na-eah-evidence]]. Symptoms occur in 0.1% to 1.0% of endurance athletes.",
+     "src": [
+      "eah:0",
+      "eah:1",
+      "eah:5"
+     ]
+    },
+    {
+     "who": "Children with severe diarrhoea",
+     "why": "Water and electrolytes are lost in the stool.",
+     "what": "A glucose-and-salt mix restores balance by using SGLT1 to induce fluid absorption.",
+     "src": [
+      "ors:13",
+      "ors:14"
+     ]
+    },
+    {
+     "who": "People eating very little sodium",
+     "why": "The kidneys adjust what they let go.",
+     "what": "WHO says deficiency is extremely unlikely, and low intake rarely causes low blood sodium.",
+     "src": [
+      "who:1",
+      "lpi:7"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-eah-evidence": {
+   "id": "na-eah-evidence",
+   "kind": "evidence",
+   "title": "Where low blood sodium comes from",
+   "body": [
+    {
+     "t": "Overdrinking dilutes blood, and AVP can keep water in even when the blood is dilute.",
+     "src": [
+      "eah:1",
+      "eah:3"
+     ]
+    },
+    {
+     "t": "Sweat loss is thought to matter less, and the body holds sodium in bone, skin and cartilage.",
+     "src": [
+      "eah:4",
+      "eah:11"
+     ]
+    }
+   ],
+   "experiments": [
+    {
+     "who": "Marathon studies, as described by Altieri B, Aini I, Cannavale G, Magnelli C, Mancini C, Zamponi V, Isidori AM, Colao A, Faggiano A, Peri A, NIKE group",
+     "year": 2026,
+     "system": "Marathon runners weighed after racing",
+     "did": "Compared runners who gained weight with those who lost it.",
+     "found": "Runners who gained weight were more likely to have low blood sodium.",
+     "caveats": [
+      {
+       "t": "This is an observation: weight gain marks overdrinking but is not randomised.",
+       "ours": true
+      },
+      {
+       "t": "The review says there is insufficient evidence that sodium supplements prevent it.",
+       "src": [
+        "eah:10"
+       ]
+      }
+     ],
+     "src": [
+      "eah:7"
+     ]
+    },
+    {
+     "who": "Christchurch and Boston marathons 2002, as described by Altieri B, Aini I, Cannavale G, Magnelli C, Mancini C, Zamponi V, Isidori AM, Colao A, Faggiano A, Peri A, NIKE group",
+     "year": 2002,
+     "system": "Two marathons that year with different drinks-station spacing",
+     "did": "Christchurch put stations 5 km apart, Boston 1.6 km.",
+     "found": "No cases at Christchurch among 134 finishers, 13% at Boston.",
+     "caveats": [
+      {
+       "t": "Different races and runners, not a trial.",
+       "ours": true
+      },
+      {
+       "t": "The review gives no confidence interval.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "eah:8",
+      "eah:9"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-processed": {
+   "id": "na-processed",
+   "kind": "kitchen",
+   "title": "Where the salt really is",
+   "body": [
+    {
+     "t": "WHO says high amounts are in breads, processed meat, snacks and sauces.",
+     "src": [
+      "who:4"
+     ]
+    },
+    {
+     "t": "In the US about 75% comes from processing, not the table.",
+     "src": [
+      "lpi:8"
+     ]
+    },
+    {
+     "t": "An Indian survey says cooking is the main source in countries like India; see [[India's salt survey|na-india-evidence]].",
+     "src": [
+      "ind:6"
+     ]
+    },
+    {
+     "t": "WHO's own tip is herbs and spices instead of salt.",
+     "src": [
+      "who:7"
+     ]
+    }
+   ],
+   "media": null
+  },
+  "na-india-evidence": {
+   "id": "na-india-evidence",
+   "kind": "evidence",
+   "title": "How much salt does India eat?",
+   "experiments": [
+    {
+     "who": "Mathur P, Kulothungan V, Nath A, Vinay Urs KS, Ramakrishnan L",
+     "year": 2023,
+     "system": "2266 adults, spot urine, across India",
+     "did": "Measured urinary sodium and asked about salt habits.",
+     "found": "Estimated mean 8.0 g of salt a day (8.9 men, 7.1 women), above 5 g in all groups.",
+     "caveats": [
+      {
+       "t": "The study did not capture where the salt came from.",
+       "src": [
+        "ind:7"
+       ]
+      },
+      {
+       "t": "A review warns a single morning urine sample can misjudge intake.",
+       "src": [
+        "nut:10"
+       ]
+      }
+     ],
+     "src": [
+      "ind:1",
+      "ind:3",
+      "ind:4"
+     ]
+    },
+    {
+     "who": "UK food-industry salt cuts, as described by Kurtz TW, Pravenec M, DiCarlo SE",
+     "year": 2022,
+     "system": "England's food supply",
+     "did": "Cut sodium density of nearly all foods by 21%.",
+     "found": "Little or no change in population salt intake.",
+     "caveats": [
+      {
+       "t": "The authors suggest intake was already near a physiological floor.",
+       "src": [
+        "kur:2"
+       ]
+      },
+      {
+       "t": "We did not read the UK monitoring reports.",
+       "ours": true
+      }
+     ],
+     "src": [
+      "kur:1"
+     ]
+    }
+   ],
+   "media": null
+  }
+ },
+ "sources": {
+  "who": {
+   "title": "Sodium reduction (fact sheet)",
+   "authors": "World Health Organization",
+   "year": 2026,
+   "venue": "WHO fact sheet (page dated 11 May 2026)",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+   "licence": "WHO website terms (read as a person would; quoted briefly)",
+   "read": "FULL",
+   "file": "who-sodium",
+   "quotes": [
+    "Sodium is an essential nutrient necessary for the maintenance of plasma volume, acid-base balance, transmission of nerve impulses and normal cell function.",
+    "Sodium deficiency is extremely unlikely in healthy individuals.",
+    "1 gram of salt is equivalent to 400 mg of sodium",
+    "5 grams of salt is equivalent to 2000 mg of sodium",
+    "It is often found in high amounts in processed foods such as breads, processed meat, and snack foods, as well as in condiments (e.g., soy and fish sauce).",
+    "Sodium and chloride are the main components of regular table salt, but sodium can be found in other forms and is also found naturally in a variety of foods such as milk, meat, and shellfish.",
+    "Sodium is also contained in sodium glutamate, which is used as a food ingredient and additive in many parts of the world.",
+    "use herbs and spices to flavour food, rather than salt",
+    "The global mean intake of adults was 4278 mg/day sodium (equivalent to 11 g/day salt) in 2021"
+   ]
+  },
+  "nka": {
+   "title": "Na+/K+-ATPase Revisited: On Its Mechanism of Action, Role in Cancer, and Activity Modulation",
+   "authors": "Bejček J, Spiwok V, Kmoníčková E, Rimpelová S",
+   "year": 2021,
+   "venue": "Molecules 26(7):1905",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8061769/",
+   "doi": "10.3390/molecules26071905",
+   "pmid": "33800655",
+   "pmcid": "PMC8061769",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC8061769",
+   "quotes": [
+    "NKA is an integral membrane protein localized in the cell plasma membrane of animal cells.",
+    "During one cycle, NKA exports three Na+ and imports two K+ ions while hydrolyzing one molecule of adenosine triphosphate (ATP).",
+    "Therefore, NKA is also the key player in the transmission of nerve impulses throughout the body of a neuron",
+    "the main role of NKA is to maintain the homeostasis of Na+ and K+ ion concentrations, by which it significantly contributes to osmoregulation and maintenance of the resting membrane potential",
+    "The catalytic cycle of NKA is represented by the Post-Albers scheme, a model proposing how NKA transports the Na+ and K+ ions.",
+    "In the E1 state with bound ATP, the Na+ binding site in NKA is opened to the intracellular space and NKA has a high affinity for Na+ in this state.",
+    "NKA phosphorylation occurs only when all Na+ binding sites are occupied since binding of the third Na+ ion causes a conformational change in the transmembrane domain",
+    "Then, after NKA phosphorylation, another conformational change takes place leading to the opening of the NKA cavity to the extracellular space, i.e., to the E2 state, and a release of Na+",
+    "In the E2 state, NKA has a higher affinity for K+ ions. Upon their binding, NKA dephosphorylates and binds another molecule of ATP, which promotes the opening of the NKA cavity to the intracellular space, conversion to E1 state, and release of K+ ions",
+    "By computational simulations, it was also shown that the NKA affinity to the corresponding ions is regulated in the E1 and E2 states by amino acid protonation",
+    "The binding sites I and II are identical for K+ and Na+. However, the binding site III is highly selective only for Na+ ions and occurs only in the E1 state",
+    "l-Asp926 is an important amino acid residue necessary for the formation of the binding site III, since its deprotonation enables Na+ binding, and on the contrary, its protonation causes K+ transition into the binding sites I and II",
+    "but the exact binding site has not been uncovered yet",
+    "who used molecular docking and simulations of molecular dynamics to show that Mg2+ facilitates NKA transition from the open to occluded conformation and subsequent autophosphorylation"
+   ]
+  },
+  "upk": {
+   "title": "UniProtKB P05023 (ATP1A1), Sodium/potassium-transporting ATPase subunit alpha-1, Homo sapiens",
+   "authors": "UniProt Consortium",
+   "year": 2026,
+   "venue": "UniProtKB database record",
+   "url": "https://www.uniprot.org/uniprotkb/P05023/entry",
+   "licence": "CC BY 4.0",
+   "read": "DATABASE",
+   "file": "DB-uniprot-P05023",
+   "quotes": [
+    "exporting 3 Na(+) and importing 2 K(+) per cycle against electrochemical gradients",
+    "2 K(+)(out) + 3 Na(+)(in) + ATP + H2O = 2 K(+)(in) + 3 Na(+)(out) + ADP + phosphate + H(+)"
+   ]
+  },
+  "upg": {
+   "title": "UniProtKB P13866 (SLC5A1), Sodium/glucose cotransporter 1, Homo sapiens",
+   "authors": "UniProt Consortium",
+   "year": 2026,
+   "venue": "UniProtKB database record",
+   "url": "https://www.uniprot.org/uniprotkb/P13866/entry",
+   "licence": "CC BY 4.0",
+   "read": "DATABASE",
+   "file": "DB-uniprot-P13866",
+   "quotes": [
+    "Electrogenic Na(+)-coupled sugar symporter that actively transports D-glucose or D-galactose at the plasma membrane, with a Na(+) to sugar coupling ratio of 2:1.",
+    "Transporter activity is driven by a transmembrane Na(+) electrochemical gradient set by the Na(+)/K(+) pump",
+    "Responsible for the absorption of D-glucose or D-galactose across the apical brush-border membrane of enterocytes",
+    "Acts as a water channel enabling passive water transport across the plasma membrane in response to the osmotic gradient created upon sugar and Na(+) uptake."
+   ]
+  },
+  "ccd": {
+   "title": "wwPDB Chemical Component Dictionary entry NA (sodium ion)",
+   "authors": "wwPDB / RCSB PDB",
+   "year": 2026,
+   "venue": "RCSB PDB chemical component record",
+   "url": "https://www.rcsb.org/ligand/NA",
+   "licence": "CC0",
+   "read": "DATABASE",
+   "file": "rcsb-ccd-NA",
+   "quotes": [
+    "id NA | name SODIUM ION | formula Na | type non-polymer | formula weight 22.99 | formal charge 1",
+    "the downloaded ideal file holds 1 atom (NA, charge +1) and 0 bonds"
+   ]
+  },
+  "ors": {
+   "title": "Potency of Oral Rehydration Solution in Inducing Fluid Absorption is Related to Glucose Concentration",
+   "authors": "Buccigrossi V, Lo Vecchio A, Bruzzese E, Russo C, Marano A, Terranova S, Cioffi V, Guarino A",
+   "year": 2020,
+   "venue": "Sci Rep 10:7803",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7210290/",
+   "doi": "10.1038/s41598-020-64818-3",
+   "pmid": "32385331",
+   "pmcid": "PMC7210290",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC7210290",
+   "quotes": [
+    "The discovery that sodium transport and glucose transport are coupled in the small intestine so that glucose accelerates absorption of solute and water, is potentially the most important medical advance of this century",
+    "Millions of lives of children and adults were saved by the use of a simple mixture of salt-glucose",
+    "ORS efficacy exploits the Na+/glucose cotransporter (SGLT1), located on the apical membrane of intestinal epithelial cells",
+    "Ussing chambers technique was used for electophysiology experiments to evaluate ion fluid flux.",
+    "Caco-2 cells were used as they differentiate in mature enterocytes of upper villus forming monolayers.",
+    "ESPGHAN ORS (sodium 60 mmol/L and glucose 111 mmol/L) induced a more potent proabsorptive effect in Caco-2 cells than WHO ORS, and this effect depended on the sodium/glucose ratio.",
+    "Both activate SGLT-1 which uses the energy from the downstream sodium ion (Na+) gradient created by the ATPase pump to transport glucose across the apical membrane, against an uphill glucose gradient.",
+    "specifically 45–60 mEq/L and 80–110 mM respectively",
+    "an optimal proabsorptive effect is observed with Na+/glucose ratio between 0.64 and 0.82",
+    "This value corresponds to 3 sodium ions and 4 glucose molecules, which is different to the ratio of SGLT-1, i.e., 2 sodium ions and 1 glucose molecule.",
+    "Because sodium is an abundant component of the extracellular medium, more glucose probably boosts pump activity.",
+    "These in vitro data should be confirmed by clinical trials.",
+    "ORSs include both sodium and glucose because, without glucose, intestinal sodium is not actively absorbed",
+    "The severity of gastroenteritis corresponds to the degree of dehydration defined by the amount of water and electrolyte losses.",
+    "it restores the electrolyte balance by stimulating the intestinal sodium/glucose transporter SGLT1 to induce fluid absorption",
+    "This ORS occasionally caused hypernatremia in children",
+    "Na+ concentration ≤60 mEq/L induced a proabsorptive effect in RV-infected cells, whereas higher doses were only effective in limiting the RV-induced ion secretion",
+    "we performed a titration experiment using lab-prepared ORSs fixing sodium concentration at 60 mEq/L and titrating glucose concentration in a range of 70 to110 mM"
+   ]
+  },
+  "bmj": {
+   "title": "Effect of dose and duration of reduction in dietary sodium on blood pressure levels: systematic review and meta-analysis of randomised trials",
+   "authors": "Huang L, Trieu K, Yoshimura S, Neal B, Woodward M, Campbell NRC, Li Q, Lackland DT, Leung AA, Anderson CAM, MacGregor GA, He FJ",
+   "year": 2020,
+   "venue": "BMJ 368:m315",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7190039/",
+   "doi": "10.1136/bmj.m315",
+   "pmid": "32094151",
+   "pmcid": "PMC7190039",
+   "licence": "CC BY-NC 4.0",
+   "read": "FULL",
+   "file": "PMC7190039",
+   "quotes": [
+    "Randomised trials comparing different levels of sodium intake undertaken among adult populations with estimates of intake made using 24 hour urinary sodium excretion.",
+    "133 studies with 12 197 participants were included.",
+    "The mean reductions (reduced sodium v usual sodium) of 24 hour urinary sodium, systolic blood pressure (SBP), and diastolic blood pressure (DBP) were 130 mmol (95% confidence interval 115 to 145, P<0.001), 4.26 mm Hg (3.62 to 4.89, P<0.001), and 2.07 mm Hg (1.67 to 2.48, P<0.001), respectively.",
+    "Each 50 mmol reduction in 24 hour sodium excretion was associated with a 1.10 mm Hg (0.66 to 1.54; P<0.001) reduction in SBP",
+    "Reductions in blood pressure were observed in diverse population subsets examined, including hypertensive and non-hypertensive individuals.",
+    "Populations with older age and higher baseline blood pressure achieved greater blood pressure lowering from the same amount of sodium reduction",
+    "Most studies did not report whether there was random sequence generation (80.1%, 109/136) or appropriate allocation concealment (83.8%, 114/136).",
+    "With few long term studies available, additional research is required to draw a definitive conclusion about whether prolonged sodium reduction influences the magnitude of the blood pressure lowering.",
+    "Short term studies underestimate the effect of sodium reduction on blood pressure."
+   ]
+  },
+  "nut": {
+   "title": "Sodium Intake and Hypertension",
+   "authors": "Grillo A, Salvi L, Coruzzi P, Salvi P, Parati G",
+   "year": 2019,
+   "venue": "Nutrients 11(9):1970",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6770596/",
+   "doi": "10.3390/nu11091970",
+   "pmid": "31438636",
+   "pmcid": "PMC6770596",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC6770596",
+   "quotes": [
+    "Nearly half a century ago, Guyton and Coleman proposed that whenever arterial pressure is elevated, the pressure natriuresis mechanism enhances the excretion of sodium and water until blood volume is reduced adequately in order to return BP to normal values",
+    "Generally, the definition of salt-sensitivity is based on the BP response to moderate reduction and increase of salt intake.",
+    "According to this protocol, patients are prescribed to follow a diet with high sodium (200 mmol NaCl per day) and with a low sodium intake (30 mmol NaCl per day) diet, each for one week, with the quantification of 24-hour urinary sodium excretion on the last day of each diet week",
+    "the existing methods to identify salt-sensitivity and resistance may be imprecise",
+    "Strains of rats whose BP was either sensitive or resistant to changes in sodium intake were developed",
+    "the pathophysiologic mechanisms leading to increased BP values have been long-time debated and have not yet been completely elucidated",
+    "However, rigorous studies have demonstrated that sodium may accumulate in the body without a concomitant retention of water, both in humans",
+    "Recent experiments [83,84,85] have shown that sodium homeostasis is regulated by negatively-charged glycosaminoglycans in the skin interstitium, where sodium is bound to glycosaminoglycans without causing an effect on extracellular volume.",
+    "Salt-sensitivity is thus conceived and explained by a relative ‘natriuretic handicap’ from the kidney, which is unable to produce a sufficient excretion of sodium to preserve sodium balance and volumes without sufficiently higher pressure.",
+    "It was observed that a poor patient prognosis is associated with either a very high and a very low 24h urinary sodium excretion.",
+    "It has been remarked that a single morning urine sample may offer an inaccurate measure of usual sodium intake, ignoring day-to-day variability in sodium intake, diurnal variation in sodium excretion, and the effects of medications.",
+    "it is unclear whether the remaining more than 90% of the population will profit from dietary sodium reduction",
+    "In humans, the relationship between salt restriction and increased renin-angiotensin-aldosterone system activation has been described",
+    "Sodium is an indispensable cation, essential to the action potential of all cells in the body, and its homoeostasis is under tight physiological regulation.",
+    "Increased salt consumption may provoke water retention, thus leading to a condition of high flow in arterial vessels."
+   ]
+  },
+  "kur": {
+   "title": "Mechanism-based strategies to prevent salt sensitivity and salt-induced hypertension",
+   "authors": "Kurtz TW, Pravenec M, DiCarlo SE",
+   "year": 2022,
+   "venue": "Clin Sci (Lond) 136:599-620",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9069470/",
+   "doi": "10.1042/CS20210566",
+   "pmid": "35452099",
+   "pmcid": "PMC9069470",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "FULL",
+   "file": "PMC9069470",
+   "quotes": [
+    "Many normal individuals (salt-resistant individuals with normal blood pressure) can consume high-salt diets without developing salt-induced hypertension.",
+    "reducing the sodium density of nearly all foods consumed in England by 21% had little or no effect on salt intake in the general population",
+    "This may be due to the fact that in England, as in other countries including the U.S.A., mean salt intake is already close to the lower normal physiologic limit for mean salt intake of free-living populations.",
+    "A focus on sodium chloride is relevant because non-chloride sodium salts do not necessarily have adverse effects on blood pressure",
+    "For example, compared with sodium chloride, increased intake of sodium citrate appears to have relatively little or no effect on blood pressure",
+    "even though the medical value of reducing consumption of non-chloride sodium salts has not been established",
+    "Obst and colleagues studied unilaterally nephrectomized mice during induction of hypertension by subcutaneous administration of deoxycorticosterone acetate (DOCA) and provision of a 1% NaCl solution to drink",
+    "Cardiac output measured with a Doppler flow probe around the ascending aorta did not increase during induction of the DOCA-NaCl hypertension",
+    "It is now recognized that the initiation of salt-induced increases in blood pressure often involves a combination of normal increases in sodium balance, blood volume and cardiac output together with abnormal vascular resistance responses to increased salt intake.",
+    "It is estimated that 75–80% of the salt consumed in European and North American countries comes from processed, packaged, and prepared foods",
+    "However, questions have been raised about the benefits of reducing salt intake close to 5.8 g/day or lower",
+    "However, many prominent scientists disagree with this view"
+   ]
+  },
+  "ind": {
+   "title": "Awareness, behavior, and determinants of dietary salt intake in adults: results from the National NCD Monitoring Survey, India",
+   "authors": "Mathur P, Kulothungan V, Nath A, Vinay Urs KS, Ramakrishnan L",
+   "year": 2023,
+   "venue": "Sci Rep 13:15890",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10517942/",
+   "doi": "10.1038/s41598-023-42694-x",
+   "pmid": "37741845",
+   "pmcid": "PMC10517942",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC10517942",
+   "quotes": [
+    "A sub-sample of 3000 adults selected through simple random sampling from 150 nationally representative Primary Sampling Units (PSUs) was included.",
+    "Among the subsample of adults selected for the urinary sodium excretion study, 2643 study participants provided spot urine samples, of which 2266 (85.7%) samples were the final number of samples processed and included for analysis.",
+    "The indirect Ion-Selective Electrode (ISE) method was used to estimate urinary sodium (Na) and potassium (K) levels using automated analysers",
+    "The estimated mean daily salt intake was 8.0 g (8.9 g/day for men and 7.1 g/day for women).",
+    "A salt intake of > 5 g/day was observed across all the strata",
+    "The proportion of adults who knew that daily high salt intake could affect health was less than one-third among respondents in all age categories",
+    "The salt added during food preparation constitutes the primary source of dietary salt in low- and middle-income such as India",
+    "The study did not capture data on the actual dietary sources of salt in food items and condiments for any correlation analysis.",
+    "The information on awareness and behaviour of salt intake was self-reported and could be subjected to information bias.",
+    "Approximately 43.8% of adults indicated that they consumed high-salt homemade food items every week (1–6 days per week), while 36.1% reported consuming salty snacks like namkeen, papad, and packaged chips at least once a month"
+   ]
+  },
+  "eah": {
+   "title": "Pathophysiology and treatment of exercise-associated hyponatremia",
+   "authors": "Altieri B, Aini I, Cannavale G, Magnelli C, Mancini C, Zamponi V, Isidori AM, Colao A, Faggiano A, Peri A, NIKE group",
+   "year": 2026,
+   "venue": "J Endocrinol Invest 49",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12847173/",
+   "doi": "10.1007/s40618-025-02673-7",
+   "pmid": "40913680",
+   "pmcid": "PMC12847173",
+   "licence": "CC BY 4.0",
+   "read": "FULL",
+   "file": "PMC12847173",
+   "quotes": [
+    "EAH occurs when serum sodium levels drop below the physiological range",
+    "The primary cause of EAH is the overconsumption of fluids, which dilutes the sodium concentration in the blood",
+    "AVP promotes water reabsorption in the kidneys, reducing urine output and contributing to fluid retention.",
+    "During prolonged exercise, AVP secretion can be stimulated by non-osmotic factors such as physical stress, pain, nausea, and hypoglycemia, leading to water retention despite a hypotonic plasma state.",
+    "Sodium loss through sweat appears to play a less important role in contributing to EAH.",
+    "Symptomatic EAH is less frequent and occurs in 0.1% to 1.0% of endurance athletes",
+    "An incidence of asymptomatic EAH ranging between 5 and 70% in athletes after endurance events has been reported",
+    "In marathon runners it has been shown that participants who gained weight during the race—a marker of overhydration—were more likely to develop EAH than those who lost weight",
+    "in the 134 marathon runners who finished the course in the first city, there were no cases of hyponatremia compared to a 13% incidence at the end of the Boston Marathon",
+    "fewer refreshment stations were placed than in the Boston Marathon of the same year (every 5 km versus 1.6 km)",
+    "there is to date insufficient evidence to show that such supplementation is able to prevent or reduce the risk of EAH",
+    "a significant portion of the body’s sodium is stored in bone, skin, and cartilage, bound to substances like glycosaminoglycans"
+   ]
+  },
+  "lpi": {
+   "title": "Sodium (Chloride)",
+   "authors": "Linus Pauling Institute Micronutrient Information Center, Oregon State University",
+   "year": 2019,
+   "venue": "Linus Pauling Institute",
+   "url": "https://lpi.oregonstate.edu/mic/minerals/sodium",
+   "licence": "site terms; robots file signals search=yes, ai-train=no, use=reference (we quote briefly; no training)",
+   "read": "FULL",
+   "file": "lpi-sodium",
+   "quotes": [
+    "Total body sodium in an average 70-kg person is of about 4,200 mmol (~100 g), of which 40% is found in bone and 60% in the fluid inside and outside of cells",
+    "In general, sodium retention results in water retention, and sodium loss results in water loss",
+    "In response to a significant decrease in blood volume or pressure (e.g., serious blood loss or dehydration), the kidneys release renin into the circulation.",
+    "Angiotensin I is split into a smaller peptide (angiotensin II) by angiotensin converting enzyme (ACE)",
+    "Angiotensin II stimulates the constriction of small arteries, resulting in increased blood pressure.",
+    "Aldosterone is a steroid hormone that acts on the kidneys to increase the reabsorption of sodium and the excretion of potassium.",
+    "ADH stimulates epithelial sodium channels (ENaC) in apical cell membranes along kidney nephron distal tubules to increase the reabsorption of sodium and water",
+    "Inadequate sodium intakes rarely result in hyponatremia, even in those on very low-salt diets",
+    "It has been estimated that 75% of the salt intake in the US is derived from salt added during food processing or manufacturing, rather than from salt added at the table or during cooking"
+   ]
+  }
+ },
+ "check": {
+  "by": "independent checker agent (relish-cardwave)",
+  "date": "2026-12-19",
+  "found": 9,
+  "fixed": 9
+ },
+ "leftOut": [
+  {
+   "claim": "Pump uses 20-40% of resting energy",
+   "why": "no full-text source read; the source was not found by our searches"
+  },
+  {
+   "claim": "About 1.9% of US people (3.1% at 65-84) have hyponatraemia",
+   "why": "not found by our searches in the full texts read"
+  },
+  {
+   "claim": "About half of people with hypertension are salt-sensitive",
+   "why": "not found by our search of the two salt-sensitivity reviews"
+  },
+  {
+   "claim": "Hunter-gatherers ate little salt; 'thirsty genes' hypothesis (Lev-Ran & Porta 2005)",
+   "why": "abstract only, so not citable"
+  },
+  {
+   "claim": "ICMR-NIN 2,000 mg/day, US NASEM AI 1,500 mg and CDRR 2,300 mg, FDA DV",
+   "why": "primary documents were not read by this agent (the ICMR copy is a college-hosted PDF)"
+  },
+  {
+   "claim": "Sweat sodium varies widely between athletes (Baker 2017)",
+   "why": "abstract only"
+  },
+  {
+   "claim": "Food sodium amounts for a to-scale bar",
+   "why": "no open database record read in this pass"
+  },
+  {
+   "claim": "Word origin of 'sodium' / 'natrium'",
+   "why": "no source read"
+  }
+ ]
+}

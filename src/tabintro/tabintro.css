@@ -1,0 +1,36 @@
+/* Tab intros and the first-visit tour (src/tabintro). Colours come from the page's own --rl-* tokens, so both worlds
+   and high contrast follow without rules of their own. z-index sits BELOW the "I'm overstimulated" button (1500) on
+   purpose: that button stays reachable while an intro plays. */
+.ti { position: fixed; inset: 0; z-index: 1400; background: var(--rl-paper, #fbfaf7); color: var(--rl-ink, #16211b); cursor: pointer; overflow: hidden;
+  transform-origin: 100% 50%; animation: ti-in .42s cubic-bezier(.2, .8, .2, 1) both; box-shadow: -18px 0 50px #0003; }
+.ti-short { animation-duration: .26s; }
+.ti-still { animation: none; }
+.ti-out { animation: ti-out .28s ease-in both; pointer-events: none; }
+@keyframes ti-in { from { transform: perspective(1400px) translateX(100%) rotateY(-22deg) scale(.92); border-radius: 28px 0 0 28px; } to { transform: none; border-radius: 0; } }
+@keyframes ti-out { to { opacity: 0; transform: scale(1.05); } }
+.ti canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ti-head { position: absolute; left: 0; right: 0; top: max(1rem, env(safe-area-inset-top)); display: grid; justify-items: center; gap: .1rem; padding: 0 1rem; text-align: center; pointer-events: none; }
+.ti-kicker { font: 700 .74rem/1.2 "Manrope", system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.ti-title { font: 400 clamp(1.7rem, 6vw, 2.6rem)/1.05 "Instrument Serif", "Fraunces", Georgia, serif; }
+.ti-say { position: absolute; left: 0; right: 0; bottom: 4.6rem; min-height: 4.5rem; display: grid; place-items: center; padding: 0 1.1rem; pointer-events: none; }
+.ti-fact { margin: 0; max-width: 34rem; text-align: center; font: 600 clamp(1.05rem, 4.3vw, 1.45rem)/1.3 "Manrope", system-ui, sans-serif; text-wrap: balance; animation: ti-fact .32s ease-out both; }
+@keyframes ti-fact { from { opacity: 0; transform: translateY(.7rem); } to { opacity: 1; transform: none; } }
+.ti-facts { margin: 0; padding: 0 0 0 1.1rem; max-width: 34rem; font: 600 1rem/1.45 "Manrope", system-ui, sans-serif; }
+.ti-dots { position: absolute; left: 0; right: 0; bottom: 3.6rem; display: flex; justify-content: center; gap: .35rem; pointer-events: none; }
+.ti-dots i { width: 1.4rem; height: 3px; border-radius: 3px; background: currentColor; opacity: .18; transition: opacity .25s; }
+.ti-dots i.on { opacity: .8; }
+.ti-skip { position: absolute; left: max(.7rem, env(safe-area-inset-left)); bottom: max(.7rem, env(safe-area-inset-bottom)); min-height: 2.75rem; min-width: 7rem; border: 1px solid currentColor; background: var(--rl-paper, #fff); color: inherit; border-radius: 99px; padding: .5rem 1.2rem; font: 600 .92rem "Manrope", system-ui, sans-serif; cursor: pointer; }
+.ti-skip:focus-visible { outline: 3px solid var(--rl-accent, #1f3d2e); outline-offset: 2px; }
+html:is([data-intro=""], :not([data-intro])) .rl-menu-intro { display: none; }
+
+/* the tour: one pointer at a time, beside the thing it is about */
+.tt-ring { position: fixed; z-index: 1450; border: 2px solid var(--rl-accent, #1f3d2e); border-radius: 12px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--rl-accent, #1f3d2e) 22%, transparent); pointer-events: none; transition: all .25s; }
+.tt { position: fixed; z-index: 1451; width: min(19rem, calc(100vw - 1.2rem)); background: var(--rl-paper, #fff); color: var(--rl-ink, #111); border: 1px solid var(--rl-ink, #111); border-radius: 16px; padding: .8rem .9rem .7rem; box-shadow: 0 10px 34px #0004; font: 500 .94rem/1.4 "Manrope", system-ui, sans-serif; animation: ti-fact .25s ease-out both; }
+.tt b { display: block; font-size: 1rem; margin-bottom: .15rem; }
+.tt p { margin: 0 0 .6rem; }
+.tt-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.tt-n { margin-right: auto; font-size: .8rem; opacity: .7; }
+.tt button { min-height: 2.75rem; border-radius: 99px; padding: .4rem 1rem; font: 600 .9rem "Manrope", system-ui, sans-serif; cursor: pointer; border: 1px solid var(--rl-ink, #111); background: transparent; color: inherit; }
+.tt button.tt-next { background: var(--rl-accent, #1f3d2e); color: var(--rl-accent-ink, #fff); border-color: var(--rl-accent, #1f3d2e); }
+.tt .tt-never { border: 0; text-decoration: underline; padding: .4rem .2rem; min-height: 2.75rem; font-weight: 500; font-size: .82rem; }
+html[data-contrast="high"] .tt button.tt-next { background-color: #000 !important; color: #fff !important; }

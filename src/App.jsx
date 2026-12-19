@@ -12,6 +12,8 @@ import Calm from './calm/Calm.jsx';
 import ReadMarks from './read/ReadMarks';
 import { bootAccounts } from './account/boot';
 
+// tab intros and the first-visit tour (src/tabintro): its own chunk, so it never delays a page
+const TabIntro = lazy(() => import('./tabintro/TabIntro.jsx'));
 const Home = lazy(() => import('./home/Home'));
 const HomeNext = lazy(() => import('./home/HomeNext.jsx'));
 const First = lazy(() => import('./first/First'));
@@ -102,6 +104,7 @@ export default function App() {
       <Route path="/story" element={<Navigate to="/" replace />} />
     </Routes>
     </SafetyNet>
+    <Suspense fallback={null}><TabIntro /></Suspense>
     <MusicRoute />
     <VersionSwitch />
     <WorldAsk />

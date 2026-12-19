@@ -64,6 +64,9 @@ function Menu({ label, icon, links, here, sections }) {
           </div>
         ))}
         <div className="rl-menu-sep" />
+        {/* src/tabintro: shown only on pages that have an intro (html[data-intro]) */}
+        <button type="button" className="rl-menu-still rl-menu-intro" onClick={() => { ref.current.open = false; window.dispatchEvent(new Event("relish:tabintro-replay")); }}>Replay this page’s intro</button>
+        <button type="button" className="rl-menu-still rl-menu-intro" onClick={() => { ref.current.open = false; try { const k = "relish.tour.v1", v = JSON.parse(localStorage.getItem(k) || "{}"); delete v.off; localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } window.dispatchEvent(new Event("relish:tour-replay")); }}>Show the tour again</button>
         <ActiveSwitch />
         <MusicSwitch variant="menu" />
       </div>

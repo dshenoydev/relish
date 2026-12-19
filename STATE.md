@@ -1,3 +1,8 @@
+## UPDATE 2026-12-19: first term ladder LIVE (/deep/niacin, v2 and og)
+- src/deepterms/ (niacin.json, LadderPage, Chain); "Go deeper" map is DEEP in src/glossary/Term.jsx. Check: python scripts/deepterms/check.py src/deepterms/niacin.json C:/Temp/relish/ladder/cache (28 quotes, 0 problems).
+- Mail queued (outbox 2026-12-19-relish-niacin-ladder.md). Europe PMC fullTextXML returned 500 that day; NCBI efetch worked (sleep between calls).
+- Next: more ladders (same JSON shape), menu + quiz design, Atlas worked example, tab intros, competitor section.
+
 ## SAVE POINT 2026-12-19 ~15:05 UTC (storage upgrade; box may restart)
 - Nothing running: no servers, loops or downloads of ours. No heavy work until master says upgrade done.
 - Live and done: 3D landing, moving thumbnails, 43/78 nutrient cards, SG + Dubai cert routes.

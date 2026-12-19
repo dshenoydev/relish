@@ -27,7 +27,23 @@ function resource(file) {
     notRead: arr(r.notRead).map(txt),
   };
 }
-const fields = src.fields.map((f) => ({ ...f, resources: arr(f.files).map((x) => resource(x)).filter(Boolean), files: undefined }));
+const snapOf = (file) => {
+  if (!file || !fs.existsSync(path.join(DATA, file))) return undefined;
+  const d = JSON.parse(fs.readFileSync(path.join(DATA, file), "utf8"));
+  const cite = (x) => ({ title: x.title, journal: x.journal, year: x.year, url: x.doiUrl || (x.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${x.pmid}/` : ""), readMethod: x.readMethod, side: x.side, says: x.says });
+  const one = (s) => (s && typeof s === "object" ? cite(s) : null);
+  return {
+    readNote: d.readMethodNote,
+    known: arr(d.known).map((k) => ({ name: k.name, layman: k.layman, mechanism: k.mechanism, source: one(k.source) })),
+    unknown: arr(d.unknown).map((u) => ({ area: u.area, why: u.why, sources: arr(u.sources).map(cite) })),
+    unexplained: arr(d.unexplained).map((u) => ({ bin: u.bin, title: u.title, observation: u.observation, candidates: arr(u.candidateExplanations).map(txt), evidence: arr(u.evidence).map(cite), test: u.decidingTest })),
+    zeitgeist: { summary: d.zeitgeist?.summary, bottlenecks: arr(d.zeitgeist?.bottlenecks).map((b) => ({ name: b.name, claim: b.claim, sources: arr(b.sources).map(cite) })), guess: txt(d.zeitgeist?.amitGuess) },
+    papers: { query: d.papersPerYear.query, db: d.papersPerYear.database, run: d.papersPerYear.dateRun, counts: d.papersPerYear.counts, caveats: arr(d.papersPerYear.caveats) },
+    groups: arr(d.groups).map((g) => ({ institution: g.institution, city: g.city, lat: g.lat, lon: g.lon, topic: g.topic })),
+    coverage: txt(d.coverage?.conclusion),
+  };
+};
+const fields = src.fields.map((f) => ({ ...f, snap: snapOf(f.snapFile), snapFile: undefined, resources: arr(f.files).map((x) => resource(x)).filter(Boolean), files: undefined }));
 fs.writeFileSync(path.join(root, "src/fieldatlas/fields.json"), JSON.stringify({ updated: src.updated, fields }, null, 1));
 fs.writeFileSync(path.join(DATA, "people-held.json"), JSON.stringify(held, null, 1));
 console.log("fields", fields.map((f) => f.id + ":" + f.resources.length).join(" "), "| names held:", Object.values(held).flat().length);

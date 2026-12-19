@@ -21,6 +21,7 @@ const t0 = Date.now(); const appeared = await until(".ti.ti-full", true, 6000);
 ok("first visit plays the full intro", appeared >= 0);
 const under = await until(".np-card", true, 3000);
 ok("the page renders underneath while the intro plays", under >= 0 && (await has(".ti")), `cards after ${under} ms`);
+await sleep(650);                          // the panel slides in for about 0.42 s; measure once it has settled
 const calmOnTop = await c.ev(`(() => { const b = document.querySelector(".calm-btn"); if (!b) return "no button"; const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e === b || b.contains(e); })()`);
 ok("the overstimulated button stays reachable during the intro", calmOnTop === true, String(calmOnTop));
 const overlap = await c.ev(`(() => { const a = document.querySelector(".ti-skip")?.getBoundingClientRect(), b = document.querySelector(".calm-btn")?.getBoundingClientRect(); if (!a || !b) return "missing"; return !(a.right < b.left || b.right < a.left || a.bottom < b.top || b.bottom < a.top); })()`);

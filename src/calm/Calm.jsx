@@ -1,7 +1,7 @@
 // "I'm overstimulated": always within reach, four steps, remembered on this device only, nothing sent anywhere.
 // 1 and above use the site's existing "keep things still" switch (src/ui/still.js), so every animation, the first-open
 // sequence included, shows its still version. 2 takes away moving pictures and adds space. 3 shows one block at a time.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { isStill, setStill } from "../ui/still.js";
 import "./calm.css";
@@ -58,8 +58,15 @@ export default function Calm() {
   const [level, setLevel] = useState(() => (typeof window === "undefined" ? 0 : read("relish.calm") || (isStill() ? 1 : 0)));
   const [contrast, setContrast] = useState(() => (typeof window === "undefined" ? 0 : read("relish.contrast") || (window.matchMedia?.("(prefers-contrast: more)").matches ? 1 : 0)));
   const [open, setOpen] = useState(false);
+  const btn = useRef(null), panel = useRef(null), wasOpen = useRef(false);
   useEffect(() => { document.documentElement.dataset.calm = String(level); }, [level]);
   useEffect(() => { document.documentElement.dataset.contrast = contrast ? "high" : ""; }, [contrast]);
+  // keyboard: opening moves focus into the panel (the checked level); closing returns it to the button (WAI-ARIA dialog pattern)
+  useEffect(() => {
+    if (open) panel.current?.querySelector("input:checked, input")?.focus();
+    else if (wasOpen.current) btn.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
   useEffect(() => {
     const key = (ev) => { if (ev.key === "Escape") setOpen(false); };
     document.addEventListener("keydown", key); return () => document.removeEventListener("keydown", key);
@@ -67,9 +74,11 @@ export default function Calm() {
   const pick = (n) => { write("relish.calm", n); setLevel(n); if ((n > 0) !== isStill()) setStill(n > 0); };
   return (
     <div className="calm" data-no-gloss>
+      {/* the button comes before the panel in the page order, so Tab from the button reaches the panel's controls */}
+      <button ref={btn} type="button" className="calm-btn" aria-expanded={open} aria-controls={open ? "calm-panel" : undefined} onClick={() => setOpen(!open)}>{open ? "Close" : "I’m overstimulated"}</button>
       {level === 3 && <Focus />}
       {open && (
-        <div className="calm-panel" role="dialog" aria-label="Make this page easier">
+        <div id="calm-panel" ref={panel} className="calm-panel" role="dialog" aria-label="Make this page easier">
           <fieldset>
             <legend>How much should the page do?</legend>
             {LEVELS.map(([name, what], n) => (
@@ -83,7 +92,6 @@ export default function Calm() {
           </details>
         </div>
       )}
-      <button type="button" className="calm-btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Close" : "I’m overstimulated"}</button>
     </div>
   );
 }

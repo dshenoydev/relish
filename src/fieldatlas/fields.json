@@ -1,0 +1,536 @@
+{
+ "updated": "2026-12-19",
+ "fields": [
+  {
+   "id": "molecular",
+   "name": "Molecular biology",
+   "lede": "The molecules of food and the body: which proteins exist, where they sit, what shape they take, and what nutrients do to them.",
+   "coverage": "Three resources so far, chosen as the worked example. A claim of being exhaustive needs two unlike searches and a capture-recapture estimate; not run yet, so this field is not claimed complete.",
+   "snapshot": [],
+   "resources": [
+    {
+     "id": "hpa",
+     "name": "The Human Protein Atlas (HPA)",
+     "url": "https://www.proteinatlas.org",
+     "oneLine": "A free, Sweden-based map showing where each human protein is made and found: in tissues, cells, blood, brain and cancer.",
+     "whatItIs": "The Human Protein Atlas is an open-access knowledge resource, begun in Sweden in 2003, that maps human proteins in cells, tissues and organs by combining antibody-based imaging, mass spectrometry, RNA sequencing and systems biology. Each gene gets a page showing where its protein is found and how much, with images and data tables. Since version 26.0 it is organized as 13 resources.",
+     "questions": [
+      {
+       "text": "Where in the human body, and where inside cells, is each protein found, and in what amount?",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Which genes are specific to a tissue, cell type or blood cell population, and which are everywhere?",
+       "src": [
+        "p2015",
+        "p2019"
+       ]
+      },
+      {
+       "text": "How is protein expression linked to cancer outcome and to disease signatures in blood?",
+       "src": [
+        "s2"
+       ]
+      }
+     ],
+     "achievements": [
+      {
+       "text": "Tissue-based map: detected more than 90% of putative protein-coding genes across 32 tissues and organs (2015 abstract)",
+       "src": [
+        "p2015"
+       ]
+      },
+      {
+       "text": "Cell Atlas: in situ localization of 12,003 proteins to 30 subcellular structures, 13 organelle proteomes; about half of proteins in multiple compartments (2017 abstract)",
+       "src": [
+        "p2017"
+       ]
+      },
+      {
+       "text": "v26.0 (2026): over 26,700 antibodies against proteins from over 16,500 genes (~82% of human protein-coding genes); 13 resources",
+       "src": [
+        "s4"
+       ]
+      },
+      {
+       "text": "v25.0 (2025): over 27,800 antibodies, over 17,400 genes (~88%), 9 resources",
+       "src": [
+        "s4"
+       ]
+      },
+      {
+       "text": "Brain atlas: 10 major brain regions and subregions in human, pig and mouse (2020 abstract)",
+       "src": [
+        "p2020"
+       ]
+      },
+      {
+       "text": "Pathology Atlas (2017): transcriptomics and clinical data of almost 8000 patients, 17 cancer types",
+       "src": [
+        "s2"
+       ]
+      }
+     ],
+     "maintenance": {
+      "summary": "Version 26.0, released 2026-11-11 (Ensembl 109)",
+      "rows": {
+       "lastRelease": "Version 26.0, released 2026-11-11 (Ensembl 109)",
+       "versionOrDate": "26.0 / 2026.11.11; previous 25.1 on 2026.05.25, 25.0 on 2025.11.15",
+       "cadence": "One major release a year (first launched 2005, 26 major versions), usually in autumn, with a mid-year .1 update in recent years (25.1). Release dates parsed from the release history page.",
+       "fundingStated": "Footer on every page: 'The Human Protein Atlas project is funded by the Knut and Alice Wallenberg Foundation.' History page: KAW support from 2003 made the program an exclusively academic endeavor. Acknowledgments also list Science for Life Laboratory, KTH, Uppsala University, Karolinska Institutet, Chalmers, Global Biodata Coalition and ELIXIR."
+      },
+      "src": [
+       "s4",
+       "s2",
+       "s6"
+      ]
+     },
+     "orgs": [
+      "KTH",
+      "Uppsala University",
+      "Karolinska Institutet",
+      "Linköping University",
+      "Stanford",
+      "Science for Life Laboratory, KTH Royal Institute of Technology, Stockholm",
+      "Science for Life Laboratory, School of Biotechnology, KTH",
+      "Dept of Neuroscience, Karolinska Institutet",
+      "Science for Life Laboratory, KTH"
+     ],
+     "peopleLine": "32 people named on the project's own pages, at 9 institutions",
+     "limits": [
+      "Antibody-covered genes fell from over 17,400 (~88%, v25.0) to over 16,500 (~82%, v26.0) after a quality control removed antibody data for 2,050 genes",
+      "Data from third parties may be under separate licences",
+      "Mouse in situ hybridization data from Allen Brain Atlas removed from Brain in v26.0",
+      "Per its robots file, staining and intensity image files are disallowed to crawlers"
+     ],
+     "sources": [
+      {
+       "id": "s1",
+       "title": "HPA Introduction (about)",
+       "url": "https://www.proteinatlas.org/about",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s2",
+       "title": "HPA background and history",
+       "url": "https://www.proteinatlas.org/about/history",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s3",
+       "title": "HPA Organization",
+       "url": "https://www.proteinatlas.org/about/organization",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s4",
+       "title": "HPA Release history",
+       "url": "https://www.proteinatlas.org/about/releases",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s5",
+       "title": "HPA Licence & Citation",
+       "url": "https://www.proteinatlas.org/about/licence",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s6",
+       "title": "HPA Acknowledgments",
+       "url": "https://www.proteinatlas.org/about/acknowledgments",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s7",
+       "title": "HPA Downloadable data",
+       "url": "https://www.proteinatlas.org/about/download",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s8",
+       "title": "HPA robots.txt",
+       "url": "https://www.proteinatlas.org/robots.txt",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "p2015",
+       "title": "Uhlen M et al. Tissue-based map of the human proteome. Science 2015. PMID 25613900, doi 10.1126/science.1260419",
+       "url": "https://europepmc.org/article/MED/25613900",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p2017",
+       "title": "Thul PJ et al. A subcellular map of the human proteome. Science 2017. PMID 28495876, doi 10.1126/science.aal3321",
+       "url": "https://europepmc.org/article/MED/28495876",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p2019",
+       "title": "Uhlen M et al. A genome-wide transcriptomic analysis of protein-coding genes in human blood cells. Science 2019. PMID 31857451, doi 10.1126/science.aax9198",
+       "url": "https://europepmc.org/article/MED/31857451",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p2020",
+       "title": "Sjostedt E et al. An atlas of the protein-coding genes in the human, pig, and mouse brain. Science 2020. PMID 32139519, doi 10.1126/science.aay5947",
+       "url": "https://europepmc.org/article/MED/32139519",
+       "readMethod": "ABSTRACT"
+      }
+     ],
+     "notRead": [
+      "Full text of the four Science papers (paywalled / no open PMC copy); only abstracts and author lists read, so 'methods' claims are from HPA pages.",
+      "Science 2025 pan-disease blood atlas (PMID 41066540), Science 2017 pathology atlas, Sci Adv 2021: listed on Licence page only.",
+      "HPA Disclaimer, Antibody availability, Publications list (publications.html fetched but not read), per-milestone pop-ups on History page.",
+      "Older release notes before 25.0 (dates only).",
+      "Team page: /about/team returned 404; Organization page used. Affiliations at time of each paper for non-first authors not captured. Emma Lundberg's affiliation at the time of the 2015/2017 papers not captured; Organization page says Stanford.",
+      "Emma Lundberg is not named on the Advisory Board list or Executive Management Group; her role here comes only from the Subcellular Profiling entry."
+     ]
+    },
+    {
+     "id": "uniprot",
+     "name": "UniProt (UniProtKB: Swiss-Prot + TrEMBL, UniRef, UniParc)",
+     "url": "https://www.uniprot.org",
+     "oneLine": "The world's central, free catalogue of protein sequences, each linked to what is known about what the protein does.",
+     "whatItIs": "UniProt is a family of databases: UniProtKB (the main knowledgebase of protein sequences with functional notes), UniRef (clusters of similar sequences) and UniParc (an archive of every sequence seen). Inside UniProtKB, Swiss-Prot entries are checked and written up by expert curators from the literature; TrEMBL entries are annotated by computer programs only. It is run jointly by EMBL-EBI, SIB and PIR.",
+     "questions": [
+      {
+       "text": "Provide the scientific community with a comprehensive, high-quality and freely accessible resource of protein sequence and functional information (mission, quoted).",
+       "src": []
+      },
+      {
+       "text": "How can protein sequence growth be kept manageable? Limit UniProtKB to sequences from high-quality, non-redundant reference proteomes plus expert-reviewed entries (2025 paper abstract; implemented in release 2026_02).",
+       "src": []
+      },
+      {
+       "text": "How can unreviewed entries for unstudied proteins gain functional information? Rule-based automatic annotation and the Protein Natural Language Model (ProtNLM) (2027 paper abstract).",
+       "src": []
+      }
+     ],
+     "achievements": [
+      {
+       "text": "UniProtKB/Swiss-Prot (reviewed) held 576,073 entries in release 2026_04 (4 Nov 2026), counted by REST search query reviewed:true via the X-Total-Results header.",
+       "src": []
+      },
+      {
+       "text": "UniProtKB/TrEMBL (unreviewed) held 153,646,132 entries in release 2026_04, same method (reviewed:false).",
+       "src": []
+      },
+      {
+       "text": "Release 2026_03 (Sept 2026) contains 150 million protein entries from 184 thousand species; cross-links 190 external resources.",
+       "src": []
+      },
+      {
+       "text": "Rule-based automatic annotation covers 91,493,387 TrEMBL entries; ProtNLM annotates 26,857.",
+       "src": []
+      },
+      {
+       "text": "Before the reorganisation, release 2024_04 had ~246 million sequence records in UniProtKB.",
+       "src": []
+      },
+      {
+       "text": "2026_02 release: UniRef100 reduced by 52% (221 million entries), UniRef90 by 36% (121 million), UniRef50 by 36% (39 million); species with a reference proteome up 34%, number of reference proteomes up 36%.",
+       "src": []
+      },
+      {
+       "text": "Awarded Global Core Biodata Resource status (one of the first, December 2022).",
+       "src": []
+      },
+      {
+       "text": "Community curation: as of release 2024_04, 3967 submissions updated 3504 proteins with 1744 publications.",
+       "src": []
+      }
+     ],
+     "maintenance": {
+      "summary": "UniProt release 2026_04, 4 November 2026 (release notes page dated 2026-11-04; API header X-UniProt-Release-Date 04-November-2026)",
+      "rows": {
+       "lastRelease": "UniProt release 2026_04, 4 November 2026 (release notes page dated 2026-11-04; API header X-UniProt-Release-Date 04-November-2026)",
+       "versionOrDate": "2026_04",
+       "cadence": "Roughly every 2-4 months in 2026 per release-notes dates: 2026_01 (28 Jan), 2026_02 (10 Jun), 2026_03 (2 Sep), 2026_04 (4 Nov). Cadence statement not found on the pages read.",
+       "fundingStated": "NHGRI, NIH Office of Director, NIAID, NIA, NIGMS, NIDDK, NEI, NCI, NHLBI of NIH [U24HG007822]; EMBL core funds for EMBL-EBI; at SIB the Swiss State Secretariat for Education, Research and Innovation (SERI) and Novo Nordisk Foundation grant NNF25SA0110272. Past: NIH U01HG02712 (2002-2010), U41HG006104 (2010-2014), EU FP6/FP7 projects, others."
+      },
+      "src": []
+     },
+     "orgs": [
+      "EMBL-EBI",
+      "SIB Swiss Institute of Bioinformatics",
+      "PIR",
+      "SIB",
+      "Dept of Biochemistry, University of Cambridge"
+     ],
+     "peopleLine": "17 people named on the project's own pages, at 5 institutions",
+     "limits": [
+      "TrEMBL entries are computer-annotated only; only Swiss-Prot entries are expert reviewed (about page, 2025 paper).",
+      "Since release 2026_02 UniProtKB no longer holds all sequences: proteomes outside the reference selection are reachable only through UniParc (release 2026_01 notes).",
+      "No warranty on correctness; medical or genetic information is not medical advice (license page)."
+     ],
+     "sources": [
+      {
+       "id": "s_about",
+       "title": "UniProt help: About UniProt (via rest.uniprot.org/help/about; the website itself is a JavaScript app)",
+       "url": "https://www.uniprot.org/help/about",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s_keystaff",
+       "title": "UniProt help: Key staff",
+       "url": "https://www.uniprot.org/help/key_staff",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s_sab",
+       "title": "UniProt help: Scientific Advisory Board",
+       "url": "https://www.uniprot.org/help/sab",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s_bateman",
+       "title": "UniProt help: Alex Bateman biography",
+       "url": "https://www.uniprot.org/help/bateman",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s_license",
+       "title": "UniProt help: License and disclaimer",
+       "url": "https://www.uniprot.org/help/license",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s_pubs",
+       "title": "UniProt help: How to cite us / publications",
+       "url": "https://www.uniprot.org/help/publications",
+       "readMethod": "FULL (opening part; list of older papers skimmed)"
+      },
+      {
+       "id": "s_rnlatest",
+       "title": "UniProt release 2026_04 notes",
+       "url": "https://www.uniprot.org/release-notes/2026-11-04-release",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s_rn0602",
+       "title": "UniProt release 2026_02 notes",
+       "url": "https://www.uniprot.org/release-notes/2026-06-10-release",
+       "readMethod": "FULL (searched for keywords plus read opening; not every line)"
+      },
+      {
+       "id": "s_rn0128",
+       "title": "UniProt release 2026_01 notes",
+       "url": "https://www.uniprot.org/release-notes/2026-01-28-release",
+       "readMethod": "FULL (keyword-searched, not every line)"
+      },
+      {
+       "id": "s_rn1986",
+       "title": "Swiss-Prot release 3.0 notes (1986)",
+       "url": "https://www.uniprot.org/release-notes/1986-11-28-full",
+       "readMethod": "FULL (first ~1800 characters)"
+      },
+      {
+       "id": "s_api",
+       "title": "UniProt REST API search headers (X-Total-Results, X-UniProt-Release)",
+       "url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed:true&size=0",
+       "readMethod": "FULL (response headers; documented public API, 2 calls)"
+      },
+      {
+       "id": "s_nar2025",
+       "title": "The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Res 53:D609-D617. doi:10.1093/nar/gkae1010 (PMC11701636, CC BY)",
+       "url": "https://doi.org/10.1093/nar/gkae1010",
+       "readMethod": "FULL (Europe PMC full-text XML; abstract, intro, funding and keyword passages used, not every section read line by line)"
+      },
+      {
+       "id": "s_nar2027",
+       "title": "The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2027. Nucleic Acids Res, gkag1225, first published 2026-12-08 (PMID 43150870)",
+       "url": "https://doi.org/10.1093/nar/gkag1225",
+       "readMethod": "ABSTRACT (Europe PMC record; not yet in PMC)"
+      }
+     ],
+     "notRead": [
+      "Full text of the 2027 NAR paper (gkag1225): publisher page returned a 403 bot check (stopped, not evaded); Europe PMC lists it as not in PMC. Only the abstract was read; its counts (150 million entries, etc.) are from the abstract.",
+      "uniprot.org pages are a JavaScript app; content was read through the site's own documented REST help/release-notes endpoints, not rendered pages. robots.txt read: disallows only /blast/, /align/, /peptide-search/, /id-mapping/, /basket/. No AI-ingestion bar found in robots or the help content read.",
+      "Who founded Swiss-Prot and when is not stated in the pages read; the 1986 release note is signed 'A. Bairo...' (truncated) and I did not read further. Cathy Wu's biography page and the full staff list (uniprot_staff, 100+ people) were not read.",
+      "Release cadence is inferred from release dates, not stated. Counts 576,073 and 153,646,132 are live API totals for release 2026_04; the 2027 paper's '150 million' is for 2026_03, so the two are not directly comparable.",
+      "No SUMMARY (WebFetch digest) reads were used; all text fetched with curl and saved under raw/uniprot/."
+     ]
+    },
+    {
+     "id": "pdb",
+     "name": "Protein Data Bank (PDB), run by the worldwide PDB (wwPDB)",
+     "url": "https://www.wwpdb.org/",
+     "oneLine": "The world's single free archive of 3D atomic structures of proteins, DNA, RNA and their complexes, deposited by scientists.",
+     "whatItIs": "The PDB is a public archive of the 3D coordinates of biological molecules, mostly measured by X-ray crystallography, cryo-electron microscopy and NMR. Four to five partner data centres (RCSB PDB, PDBe, PDBj, PDBc, plus EMDB and BMRB for experimental data) jointly curate one archive; anyone can download it with no restrictions. Researchers deposit a structure with the paper that reports it.",
+     "questions": [
+      {
+       "text": "Sustain freely accessible, interoperating core archives of structure data and metadata for biological macromolecules as an enduring public good.",
+       "src": []
+      },
+      {
+       "text": "Provide expert deposition, validation, biocuration and remediation services at no charge to depositors worldwide.",
+       "src": []
+      },
+      {
+       "text": "Ensure universal open access to public-domain structural biology data with no limitations on usage; develop community-endorsed data standards.",
+       "src": []
+      }
+     ],
+     "achievements": [
+      {
+       "text": "264,843 current entries in the archive (264,433 experimental + 410 integrative), counted live on 2026-12-19; both the RCSB home page and the holdings API list agree.",
+       "src": []
+      },
+      {
+       "text": "Entries by method (RCSB search, 2026-12-19): 210,198 X-ray diffraction; 38,791 electron microscopy; 14,787 solution NMR. Entries can list more than one method, so the three need not sum to the total.",
+       "src": []
+      },
+      {
+       "text": "RCSB also serves 1,062,058 Computed Structure Models (AlphaFold DB and ModelArchive), separate from the experimental archive.",
+       "src": []
+      },
+      {
+       "text": "Newest weekly release found: entries with initial release date 2026-12-16 (a Wednesday); 2,860 entries released after 2026-11-01.",
+       "src": []
+      },
+      {
+       "text": "RCSB PDB claims a public-sector return on investment of more than 1,500 times federal funding (its own analysis, not independently checked).",
+       "src": []
+      },
+      {
+       "text": "Data licensed CC0 1.0 (public domain).",
+       "src": []
+      }
+     ],
+     "maintenance": {
+      "summary": "2026-12-16 (newest entry release date, API)",
+      "rows": {
+       "lastRelease": "2026-12-16 (newest entry release date, API)",
+       "versionOrDate": "Live archive; also a PDB Beta/NextGen archive in parallel (s1 menu, s4)",
+       "cadence": "not stated on pages read; weekly release inferred from release dates only",
+       "fundingStated": "RCSB PDB core operations: US National Science Foundation DBI-2321666; US Department of Energy DE-SC0019749; NCI, NIAID and NIGMS of the NIH grant R01GM157729. Past funders: National Library of Medicine, NCRR, NIBIB, NINDS. Next-generation archive co-funded by NSF DBI-2019297 (RCSB) and UK BBSRC BB/V004247/1 (PDBe). The wwPDB pages I read state no funding for the other partners (PDBe, PDBj, BMRB, PDBc): not stated. A wwPDB Foundation accepts donations (home page news item, 2026-11-30)."
+      },
+      "src": [
+       "s5",
+       "s10",
+       "s1"
+      ]
+     },
+     "orgs": [
+      "RCSB PDB, Rutgers University",
+      "Brookhaven National Laboratory",
+      "PDBe, EMBL-EBI",
+      "Osaka University",
+      "RCSB PDB, Rutgers",
+      "RCSB PDB, Rutgers and Scripps Research",
+      "RCSB PDB, UCSF",
+      "mostly RCSB PDB at Rutgers, UCSD/SDSC, UCSF"
+     ],
+     "peopleLine": "12 people named on the project's own pages, at 8 institutions",
+     "limits": [
+      "Protein coverage can be partial: PDB structures may not cover the whole polypeptide chain of many multi-domain eukaryotic proteins, which is why computed models are shown beside them.",
+      "Computed Structure Models (1.06 M at RCSB) are predictions, not experimental data, and are kept distinct from the experimental entries.",
+      "Legacy PDB file format cannot hold new five-character chemical component IDs; those entries exist only in PDBx/mmCIF.",
+      "Integrative/hybrid models are managed in a separate system (PDB-IHM); only 410 integrative entries are in the archive count.",
+      "NMR data deposition is being changed (unified file from Feb 2027), i.e. current software-specific NMR files are being deprecated."
+     ],
+     "sources": [
+      {
+       "id": "s1",
+       "title": "wwPDB home page (members, vision/mission, news)",
+       "url": "https://www.wwpdb.org/",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s2",
+       "title": "wwPDB Agreement (2021 Charter)",
+       "url": "https://www.wwpdb.org/about/agreement",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s3",
+       "title": "wwPDB Usage Policies",
+       "url": "https://www.wwpdb.org/about/usage-policies",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s4",
+       "title": "wwPDB Publications",
+       "url": "https://www.wwpdb.org/about/publications",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s5",
+       "title": "RCSB PDB About Us (funding, services)",
+       "url": "https://www.rcsb.org/pages/about-us/index",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s6",
+       "title": "RCSB PDB History",
+       "url": "https://www.rcsb.org/pages/about-us/history",
+       "readMethod": "FULL (timeline widget is JavaScript; only the static text was read)"
+      },
+      {
+       "id": "s7",
+       "title": "RCSB PDB home page (live counts)",
+       "url": "https://www.rcsb.org/",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s8",
+       "title": "RCSB data API holdings: current entry IDs",
+       "url": "https://data.rcsb.org/rest/v1/holdings/current/entry_ids",
+       "readMethod": "FULL (JSON list, counted)"
+      },
+      {
+       "id": "s9",
+       "title": "RCSB search API + data API: newest entry release date; counts by method",
+       "url": "https://search.rcsb.org/rcsbsearch/v2/query",
+       "readMethod": "FULL (API JSON)"
+      },
+      {
+       "id": "s10",
+       "title": "Burley et al. 2025, Nucleic Acids Res 53:D564-D574, doi:10.1093/nar/gkae1091 (PMC11701563, CC BY)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11701563/",
+       "readMethod": "FULL (open copy at PMC; Europe PMC XML endpoint returned HTTP 500)"
+      },
+      {
+       "id": "s11",
+       "title": "PubMed record PMID 39607707 (author list and affiliations)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/39607707/",
+       "readMethod": "FULL (metadata via PubMed connector)"
+      },
+      {
+       "id": "s12",
+       "title": "RCSB robots.txt",
+       "url": "https://www.rcsb.org/robots.txt",
+       "readMethod": "FULL"
+      }
+     ],
+     "notRead": [
+      "wwPDB funding: no statement on any wwPDB page read for PDBe, PDBj, BMRB, PDBc; RCSB funding only. Also not read: wwPDB FAQ, Advisory Committee member list, deposition statistics pages.",
+      "Latest NAR paper: gkae1091 (2025 database issue, PMID 39607707) is the newest RCSB overview found by PubMed search; a 2026 PDB/wwPDB NAR paper was not found - not proven absent (one PubMed query only).",
+      "Weekly-release cadence and 'latest release' wording are inferred from API release dates; wwPDB's own release-schedule page was not read.",
+      "RCSB timeline widget (JavaScript) and the full 2021 charter PDF not read; charter text only the signatory heading page.",
+      "wwpdb.org robots.txt returns 404 (none); rcsb.org robots.txt read - documented APIs (data/search) used at ~12 calls, generic client name. Neither site's own words barred AI reading in pages read.",
+      "Funding of wwPDB Foundation and exact PDB budget numbers: not stated."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anatomy",
+   "name": "Human anatomy",
+   "lede": "Whole-body structure: organs, tissues and how they connect.",
+   "status": "Planned after the molecular worked example is approved.",
+   "coverage": "Not built yet.",
+   "resources": []
+  },
+  {
+   "id": "digestion",
+   "name": "Digestion and absorption",
+   "lede": "How food is broken down, absorbed and moved: from mouth to gut microbes.",
+   "status": "Planned after the molecular worked example is approved.",
+   "coverage": "Not built yet.",
+   "resources": []
+  }
+ ]
+}

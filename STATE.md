@@ -46,7 +46,12 @@ Older detail, word for word: `docs/state-archive-2026-12.md`.
 ## Open
 - Dashboard, deck and both previews redeployed 2026-12-17 with all 302 article tops; v2 72c2f84, og f592c9b.
 - **Owed:** women's line for sources that only state "not stated" in the abstract would need full papers;
-  an independent second reading of the new tops; a real iPhone test.
+  a real iPhone test. Previews NOT yet redeployed with the 2026-12-19 source fixes (v2 1fe15ec, og b836b60).
+- **Second reading of the tops: DONE 2026-12-19** (`research/arc-second-reading-2026-12-19.md`, rerun with
+  `scripts/sources/make-arc-units.py` + `research/arc-second-reading-brief.md`). 70 fixes in both trees. Owed from it:
+  225 who-was-studied corrections (listed there); 4 articles still cite MedlinePlus `/ency/` pages, whose licensor
+  bars AI use (the-morning-after, dry-month-plate, drinks-first, pressure-not-a-race-gene); a held copy of one such
+  page is in C:\Temp\relish\arc-check\u13\held-medlineplus\ (delete is Amit's call).
 - **Held for Amit's yes:** any git push (the GitHub repo is PUBLIC); launch and domain (relish.org.uk does not resolve);
   Diya's name or photo anywhere new; Diya's booking link (`src/content/community.json` diya.cta.href); measurement.
 - **Diya:** original logo file; Firebase, Amazon Associates, Instacart; her review (`docs/HANDOFF-TO-DIYA.md`).

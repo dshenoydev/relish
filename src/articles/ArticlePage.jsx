@@ -198,12 +198,12 @@ export default function ArticlePage() {
       </div>
 
       <div className="ar2-end">
-        <NextStep key={slug} slug={slug} related={related} />
         {a.careLine && (
           <aside className="ar2-care" aria-label="When to call in a pro">
             <p><b><W real="When to see a professional." cozy="When to call in a pro." /></b> {a.careLine}</p>
           </aside>
         )}
+        <NextStep key={slug} slug={slug} related={related} />
         {cpCount > 0 && (
           <Fold id="check" icon={<WorldIcon name="check" size={20} />} title={a.checkpoint.title || "Check yourself"}
             preview={{ real: `${cpCount} questions, with answers and sources.`, cozy: `${cpCount} quick ones. Answers and sources inside.` }}>

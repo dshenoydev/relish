@@ -1,3 +1,7 @@
+## UPDATE 2026-12-19 night: search lines, article next step, workers
+- LIVE v2: src/content/searchLines.json typed in FinderBox (test: scripts/articles/test-search-lines.mjs); src/articles/NextStep.jsx (localStorage relish.start.firstRead), below the care line.
+- Workers relish-atlas (Atlas + competitors) and relish-intros (per-tab intros + tour): docs/worker-notes.md; I merge their commits and own the live v2 home.
+
 ## UPDATE 2026-12-19 late: intro, calm button, /home-next
 - LIVE v2: src/intro (first open, ?intro=1, ?at=ms freezes a frame; pieces from scripts/intro/cut-fruit.py), /home-next preview (StoryPage with nest), src/calm (button, levels, contrast; uses ui/still.js), 'Key idea' label (v2+og). og has NOT got intro/calm/home-next/niacin-later changes beyond ladder + label.
 - A11y baseline: scripts/a11y/scan.mjs (own 5 checks): 0/695 low contrast, 17/487 small targets. No manual pass.

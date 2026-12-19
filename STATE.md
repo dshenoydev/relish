@@ -1,3 +1,8 @@
+## UPDATE 2026-12-19 late: intro, calm button, /home-next
+- LIVE v2: src/intro (first open, ?intro=1, ?at=ms freezes a frame; pieces from scripts/intro/cut-fruit.py), /home-next preview (StoryPage with nest), src/calm (button, levels, contrast; uses ui/still.js), 'Key idea' label (v2+og). og has NOT got intro/calm/home-next/niacin-later changes beyond ladder + label.
+- A11y baseline: scripts/a11y/scan.mjs (own 5 checks): 0/695 low contrast, 17/487 small targets. No manual pass.
+- Queue: rename done; iron + B12 reference cards (carousel + tap-to-deepen), then ask master for 2 workers; per-tab intros; accessibility research + audit prompt + /design page; fix 16 small targets on nutrient page; Diya's colourful illustrations (samples first, licence + credit); menu + quiz; Atlas; competitors. Asks verbatim in prompts.md.
+
 ## UPDATE 2026-12-19: first term ladder LIVE (/deep/niacin, v2 and og)
 - src/deepterms/ (niacin.json, LadderPage, Chain); "Go deeper" map is DEEP in src/glossary/Term.jsx. Check: python scripts/deepterms/check.py src/deepterms/niacin.json C:/Temp/relish/ladder/cache (28 quotes, 0 problems).
 - Mail queued (outbox 2026-12-19-relish-niacin-ladder.md). Europe PMC fullTextXML returned 500 that day; NCBI efetch worked (sleep between calls).

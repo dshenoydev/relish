@@ -2,6 +2,11 @@
 - LIVE v2: src/content/searchLines.json typed in FinderBox (test: scripts/articles/test-search-lines.mjs); src/articles/NextStep.jsx (localStorage relish.start.firstRead), below the care line.
 - Workers relish-atlas (Atlas + competitors) and relish-intros (per-tab intros + tour): docs/worker-notes.md; I merge their commits and own the live v2 home.
 
+## 2026-12-19 late: worker merges live on v2 (integrator)
+- Live: 27 tap-to-deepen reference cards /deep/<id> (all load at 390, check.py 0 problems), tab intros + first-visit tour, /fields, calm-panel focus fix, /home-diya and /home-next (docs/home-parity.md). Montage only at /plate?intro=1.
+- Held: /fields snapshot (abstract-only sources; shows with ?draft); atlas devdash competitor commit 258992b (internal critiques; take into the private dashboard only, repo is public if pushed); a11y /design pages (not merged, not asked).
+- Open on cards: phosphorus, arachidonic-acid, ergothioneine site pages disagree with full text (C:\Temp\relish-cardwave\STATE.md). None of today's merges is on og.
+
 ## UPDATE 2026-12-19 late: intro, calm button, /home-next
 - LIVE v2: src/intro (first open, ?intro=1, ?at=ms freezes a frame; pieces from scripts/intro/cut-fruit.py), /home-next preview (StoryPage with nest), src/calm (button, levels, contrast; uses ui/still.js), 'Key idea' label (v2+og). og has NOT got intro/calm/home-next/niacin-later changes beyond ladder + label.
 - A11y baseline: scripts/a11y/scan.mjs (own 5 checks): 0/695 low contrast, 17/487 small targets. No manual pass.

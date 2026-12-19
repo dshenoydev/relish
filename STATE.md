@@ -1,3 +1,11 @@
+## SAVE POINT 2026-12-19 ~15:05 UTC (storage upgrade; box may restart)
+- Nothing running: no servers, loops or downloads of ours. No heavy work until master says upgrade done.
+- Live and done: 3D landing, moving thumbnails, 43/78 nutrient cards, SG + Dubai cert routes.
+- New asks (verbatim in prompts.md, 2026-12-19): deep clickable term ladders + word origins, My menu + quiz, Atlas page, app-like tab intros, competitor section in dev dashboard. NONE built.
+- Next: niacin -> NAD -> electron transport ladder (check his examples against primary sources), then email Amit. Defaults: no LinkedIn/X scraping; named-people cards dev dashboard only; quiz items built at build time; max 3 agents.
+- Still owed: cards 44-78 (vitamins A, D, E await independent check), more cert routes. Git push held.
+- Repos on C:\Temp\relish\work-v2 and work-og (D: copies behind). Deploy: bash C:/Temp/relish/deploy-c-v2.sh / deploy-c-og.sh
+
 # STATE: where Relish is right now (2026-12-17)
 Older detail, word for word: `docs/state-archive-2026-12.md`.
 

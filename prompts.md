@@ -699,3 +699,70 @@ Amit's words, verbatim, sent with https://v2.relish-nutrient-atlas.pages.dev/ :
 > out in rotation passively; 3D, and most thumbnails should have animations
 
 Built and deployed to v2 and og the same day: "the 4 things" taken as the four home cards (Read, Nutrients, Plate, Work with Diya).
+
+## 2026-12-19 ~04:15-06:00 UTC — Amit's words, relayed by master-session-maker (verbatim; five messages)
+
+### 1 (~04:15)
+Relish, I think a key thing that we can do is make literally almost everything clickable and even more nested, right? For example, if I click niacin, I see vitamin B3, which forms NAD, a major electron carrier, but most people still don't know what that fully means. This should be something a layman can understand, and you can explain it. You would then link common FAQs in the dropdown for each term, or you don't even have to frame them as FAQs, but "What are electron carriers used for?" If you drop that down, you can show common electron carriers like NADH and FADH2 that carry for photosynthesis as part of the electron transport chain, whatever role they do.
+
+It should go even more and more technical as you go deeper. Then you can understand that there are actually multiple electron transporters, and I think there are four or five different levels that we've discovered, maybe more. Each one is slightly less efficient than the others. If people want, they can get even deeper into the evolution of that. They can then read more and more about how this electron transport chain is actually conserved in many different species, but this species actually doesn't have it.
+
+Also bringing in these unobserved explanations that are related to that term, to then see how people reason through it, as well as observations that were observed previously that didn't have an explanation and that recently or later were discovered to have an explanation. Hiding and then revealing the finding after the fact to sort of calibrate people's minds to these discoveries, because only nerds are going to be clicking this far in. You can kind of do a tailoring to your audience sort of thing, but the goal is that more.
+
+Also, I think more and more things can have better and better animations. Even for NADH, you can actually show pathways, or maybe even information from the Human Protein Atlas. Really, we want Relish to become the hub for the human body of knowledge in nutrition, and nutrition spans: molecular biology; neuroscience; digestive system; whole-body sort of anatomy; absorption.
+
+All of that science should be packed into Relish. The beauty of it is it doesn't have to live at the surface, even though it would be nice to sort of have a one-stop shop that beautifully organizes every single idea in Relish, maybe as a knowledge graph.
+
+Primarily, all of that science can be packed into these cards or into these clickable terms, and then people can learn about these things. I think what would be nice as a feature is that once people have clicked on a set of terms, those terms all get added to their menu. If they want, they can automatically ask to take a quiz, and that quiz is automatically generated, maybe using API credits in some way. Ideally, you could bake in the logic very cleverly so that different terms of different types are quizzed together in a similar way, but are done in such a way that people retain things well and are able to connect different ideas together.
+
+They can add things to their menu and then auto-quiz themselves on certain terms to see how much they remember and see if they can actually apply ideas for each of those terms that they looked at to infer something new and do so correctly. Then they've truly understood. But what I'm asking here is actually to put a lot of effort into this: a lot of agents, probably a lot of data, to be packed into this page. I think if you do it smartly, a lot of the data can be represented via an API call, or we don't necessarily have to host the video, the image, or the simulation. We just call it from somewhere else, and we don't have to call everything all at once.
+
+Still, we do want to have access to all of that knowledge, and maybe if we can't necessarily add it in per se, we can at least embed it or access it. Again, big, big, big on visuals and graphics and things.
+
+I definitely invite you to continue using Gemini, Flow, and I may be missing other atlases or resources that people have already put together. We should be leveraging all of those tools that have already been put together out there. I think we can also just have a whole comprehensive body of knowledge on just food as well, like linseeds. I want to be able to click on that, or like sardine. Again, we want to get to the point where you can literally click on any word. It's not just the underlined words that are the ones that are commonly clicked, but you should be able to click on any word to get that summary.
+
+### 2 (~04:35)
+And another thing is, when you click on a term, you also want to start teaching people to generalize to new terms as well. For example, when I click on the word pellagra, it says "a disease of niacin lack," which is already helpful, but I want to know why it is called pellagra. Maybe a brief note on the origin of the word and the language: where it comes from, and then note with the rule from before.
+
+Now the language is also clickable, and people can dive deeper into linguistics if they want to understand the taxonomy of nutrition. I think that's also illustrative.
+
+### 3 (~04:45)
+I also want a competitor dashboard in the Relish dev dashboard, highlighting all the other sites, nutrition coaches, or just people who are doing things really well. We can call them competitors, but also with the caveat that these are people to learn from, these are people to critique and improve upon, and everybody has their own niche.
+
+It's still good to not only look at the competitors, compare them, and see how each one has made their own niche, but also at the coach level and at the resource level: who has been able to compile all this information in an accessible and easy way. That's the key.
+
+### 4 (~05:05)
+Another feature that I think would just be cool is having an Atlas. What would happen is I could click on that, and then it would pull up this page, and it would rotate between different resources that exist.
+
+For example, I would have bars at the top, and I'd be able to select different types of meta concepts in nutrition: molecular biology; human anatomy; maybe digestion.
+
+You can abstract these in an appropriate way, but for each meta category, there will be its own exhaustive set of resources. When I say exhaustive, I mean literally exhaustive: you should be showing the human body of knowledge that has been done on nutrition.
+
+When you click on a particular category, it should start rotating through different resources. With each resource, it should rotate between all the people that contributed to that resource, including the main PI who maybe led the work, or a team of people, or a startup, or whoever. It should pull up pictures sourced from their LinkedIn or X or wherever, and then explain: their motivation for doing the work; their vision; what their work otherwise has been, sourcing from their LinkedIn work history, whatever; what they were able to accomplish with this resource; how accurate and up to date it is still maintained. The main research questions, or set of questions, that the resource hopes to answer and it should also be a snapshot of all the human body of knowledge that we have in that domain. For molecular biology, maybe it shows: all the interactions that we do have a good understanding of; a set of nutritional interactions that we really have no idea about; a rotatable set of unexplained observations that we still have yet to figure out, maybe categorized into those that we really have no idea what's going on, as well as those that we have hypotheses for or conflicting hypotheses for that are untested.
+
+It shows, with cards, the arguments for each side and the evidence for each side, and then people can decide, maybe, what they think about it.
+
+And again, the same level of rigor and depth. Again, all of this should be clickable. Again, all of this should be organized in a nice, UI/UX, psychologically optimized way.
+
+I think also maybe a quick domain primer, like a graph, would also be useful, just to show research progress in that particular field over time, to show the number of papers published. Also, a map showing the different groups, not just leading groups, but maybe the leading groups highlighted as well as other groups all over the world working on this particular problem.
+
+You can: click on one of the groups to see what work they're doing; click on the PI to see their work; learn more about their work and/or compare different PIs to see how their work differs; see what other similar PIs are doing in that field and, again, how it differs. But also, what's key is showing the real students who are doing the work in the trenches, because those are the people that people could potentially reach out to, or Dia could reach out to.
+
+Also, having their contact information if people have questions about any of their research, as well as their Google Scholar. When you click on their persona card, you can then see: their work; key ideas that they're trying to push for; exploring research questions that they've explored; key answers or findings that they've made, so that people can discuss; maybe potentially active, debated, or speculative claims that they've made that could potentially be discussed.
+
+Again, going really, really deep here would be super interesting. And just to be clear, the animation I'm imagining is that page automatically rotates. By default, it passively rotates between meta fields, but then also, while it's in that meta field, it maybe rotates once or twice between different tools in that field.
+
+I'm imagining for molecular biology: you have the Human Protein Atlas that shows up, and then behind it, you see other cards or other tools, like Uniprot or the PDB. For the Human Protein Atlas, it shows the PI that led the work for that, or a set of PIs, each with a circle around their face, the name, and what institute they're affiliated with (or were affiliated with at the time of creating the resource), as well as all the students organized under each PI, especially the key contributors to the work. And then everything is clickable: the PI, the students. It's clickable already, pre. All the information about what work they've done and all that stuff is all pulled in, organized, and synthesized, as well as what direction they're going in next with their research.
+
+I think it'd also be good to comment on the zeitgeist in each meta field. For molecular biology, the zeitgeist is, of course, that there are problems with scale, biological scale. A lot of experiments take a long time, so nutritionists are probably just waiting for automated robots to scale up and be able to do this stuff. There's probably talk of certain pathways that are really interesting.
+
+In anatomy, I imagine there's maybe talk about how certain systems interplay or how to represent different components of the system for machine learning, and then getting technical there. Again, it's about getting progressively technical, so even if a layperson was to start looking at the site, they can then progressively introduce into it.
+
+### 5 (~06:00)
+For every relish, each tab that you click (I think we discussed this earlier) should definitely have an animation when clicked and open up from the side in a neat little animation, almost like you're opening an app. It should have a nice, cool 3D animation and intro to just prime you for what's possible.
+
+For nutrition, for the nutrients page, for example, I'm imagining all the nutrients sort of circling around you and then flying outward. Then, boom, you land on the nutrient page, and you see, "Oh, there's actually not just the five vitamins A through E that I knew about. There's also all these other random nutrients that I need that I'm not really getting yet."
+
+Packing a lot of information into a 3- to 5-second little intro opening animation could just be interesting. Also, the first time somebody opens up that page, they could get a little bit of a tour about what's around as well.
+
+(Note, not his words: the master's numbered readings 1-26 of these five messages are in the relay message; the plan and defaults taken are in STATE.md when written.)

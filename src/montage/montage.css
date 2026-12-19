@@ -1,0 +1,18 @@
+/* First-open montage (preview). Sits under the calm button (1500) like the tab intro. */
+.mt { position: fixed; inset: 0; z-index: 1400; background: var(--rl-paper, #fbfaf7); color: var(--rl-ink, #16211b); font-family: "Manrope", "Nunito Sans", system-ui, sans-serif; }
+.mt-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mt-tap { position: absolute; inset: 0; background: transparent; border: 0; cursor: pointer; }
+.mt-cap { position: absolute; left: 0; right: 0; top: max(1rem, env(safe-area-inset-top)); margin: 0; padding: .5rem .8rem; background: color-mix(in srgb, var(--rl-paper, #fbfaf7) 92%, transparent); text-align: center; font-weight: 800; font-size: clamp(1.1rem, 3.6vw, 1.7rem); letter-spacing: -0.01em; pointer-events: none; }
+.mt-skip, .mt-go { position: absolute; bottom: max(4.6rem, env(safe-area-inset-bottom)); left: max(.9rem, env(safe-area-inset-left)); min-height: 44px; padding: .55rem 1.1rem; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--rl-ink, #16211b); background: var(--rl-paper, #fbfaf7); color: inherit; }
+.mt-go { left: auto; right: max(.9rem, env(safe-area-inset-right)); background: var(--rl-accent, #1f3d2e); color: #fff; border-color: var(--rl-accent, #1f3d2e); }
+.mt-skip:focus-visible, .mt-go:focus-visible, .mt-ans:focus-visible { outline: 3px solid var(--rl-accent, #1f3d2e); outline-offset: 3px; }
+.mt-why { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem 1.1rem 5rem; text-align: center; }
+.mt-h { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+.mt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; width: min(100%, 26rem); }
+.mt-ans { width: 100%; min-height: 44px; padding: .6rem .9rem; border-radius: 14px; border: 2px solid var(--rl-accent, #1f3d2e); background: var(--rl-paper, #fbfaf7); color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.mt-ans.on { background: var(--rl-accent, #1f3d2e); color: #fff; }
+.mt-line { margin: 0; max-width: 28rem; min-height: 3.2em; font-size: 1rem; line-height: 1.5; }
+.mt-row { position: absolute; left: 0; right: 0; bottom: 4.6rem; display: flex; justify-content: space-between; padding: 0 0 max(.9rem, env(safe-area-inset-bottom)) 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .mt * { animation: none !important; transition: none !important; } }
+html[data-contrast="high"] .mt { background: #fff; color: #000; }

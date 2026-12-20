@@ -1,9 +1,40 @@
-{ "updated": "2026-12-19",
-  "fields": [
-    { "id": "molecular", "name": "Molecular biology", "lede": "The molecules of food and the body: which proteins exist, where they sit, what shape they take, and what nutrients do to them.",
-      "files": ["res-hpa.json", "res-uniprot.json", "res-pdb.json"],
-      "coverage": "Three resources so far, chosen as the worked example. A claim of being exhaustive needs two unlike searches and a capture-recapture estimate; not run yet, so this field is not claimed complete.",
-      "snapFile": "snap-molecular.json" },
-    { "id": "anatomy", "name": "Human anatomy", "lede": "Whole-body structure: organs, tissues and how they connect.", "files": [], "status": "Planned after the molecular worked example is approved.", "coverage": "Not built yet." },
-    { "id": "digestion", "name": "Digestion and absorption", "lede": "How food is broken down, absorbed and moved: from mouth to gut microbes.", "files": [], "status": "Planned after the molecular worked example is approved.", "coverage": "Not built yet." }
-  ] }
+{
+ "updated": "2026-12-19",
+ "fields": [
+  {
+   "id": "molecular",
+   "name": "Molecular biology",
+   "lede": "The molecules of food and the body: which proteins exist, where they sit, what shape they take, and what nutrients do to them.",
+   "files": [
+    "res-hpa.json",
+    "res-uniprot.json",
+    "res-pdb.json"
+   ],
+   "coverage": "Three resources so far, chosen as the worked example. A claim of being exhaustive needs two unlike searches and a capture-recapture estimate; not run yet, so this field is not claimed complete.",
+   "snapFile": "snap-molecular.json"
+  },
+  {
+   "id": "anatomy",
+   "name": "Human anatomy",
+   "lede": "Whole-body structure: organs, tissues and how they connect.",
+   "files": [
+    "res-anat-1.json",
+    "res-anat-2.json",
+    "res-anat-3.json"
+   ],
+   "coverage": "Three resources so far; coverage not claimed exhaustive (see the snapshot note).",
+   "snapFile": "snap-anatomy.json"
+  },
+  {
+   "id": "digestion",
+   "name": "Digestion and absorption",
+   "lede": "How food is broken down, absorbed and moved: from mouth to gut microbes.",
+   "files": [
+    "res-dig-1.json",
+    "res-dig-2.json",
+    "res-dig-3.json"
+   ],
+   "coverage": "Three resources so far; the literature snapshot (known, unknown, unexplained) for this field is still being written, so it is not shown yet."
+  }
+ ]
+}

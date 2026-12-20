@@ -1331,17 +1331,1645 @@
    "id": "anatomy",
    "name": "Human anatomy",
    "lede": "Whole-body structure: organs, tissues and how they connect.",
-   "status": "Planned after the molecular worked example is approved.",
-   "coverage": "Not built yet.",
-   "resources": []
+   "coverage": "Three resources so far; coverage not claimed exhaustive (see the snapshot note).",
+   "snap": {
+    "readNote": "All sources are ABSTRACT only (NCBI efetch XML, cached under data/raw/snap-anatomy/pm_<pmid>.xml). Several abstracts were read only in part (about the first 1,300-1,700 characters), noted in the card text where it matters. No full text was read; no source here is tagged FULL.",
+    "known": [
+     {
+      "name": "Organs burn energy at very different rates per kilogram",
+      "layman": "Your liver, brain, heart and kidneys burn tens of times more energy per kilo than muscle or fat, so a small organ can matter more than a big one for daily calories.",
+      "mechanism": "Whole-body resting energy expenditure equals the sum over organs of (specific metabolic rate x organ mass). With organ masses from MRI and energy use from indirect calorimetry in 131 non-obese adults, the textbook values (kcal/kg/day: liver 200, brain 240, heart and kidneys 440, skeletal muscle 13, adipose 4.5) fitted in adults up to 50 y; over 50 y the fitted values were slightly lower (liver 194, brain 233, heart/kidney 426, muscle 12.6, fat 4.4).",
+      "source": {
+       "title": "Specific metabolic rates of major organs and tissues across adulthood: evaluation by mechanistic model of resting energy expenditure.",
+       "journal": "Am J Clin Nutr",
+       "year": "2010",
+       "url": "https://doi.org/10.3945/ajcn.2010.29885",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "The gut lining is about 32 m2, not a tennis court",
+      "layman": "Folds, finger-like villi and microscopic microvilli multiply the gut lining that meets food; the old textbook figure of 260-300 m2 was too big.",
+      "mechanism": "Gut length is about 5 m (two thirds small intestine). Folds enlarge the small-intestinal lining 1.6x; villi plus microvilli amplify it 60-120x in total; colonic microvilli about 6.5x. Biopsy morphometry gave a total of about 32 m2, about 2 m2 of it large intestine.",
+      "source": {
+       "title": "Surface area of the digestive tract - revisited.",
+       "journal": "Scand J Gastroenterol",
+       "year": "2014",
+       "url": "https://doi.org/10.3109/00365521.2014.898326",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Adult humans have cold-activated brown fat, less in people with more body fat",
+      "layman": "Brown fat, a heat-making tissue once thought to be only for babies, switches on in the cold in adults.",
+      "mechanism": "In 24 men, FDG-PET/CT showed glucose uptake in brown adipose tissue in 23 of 24 (96%) at 16 C but not at 22 C; activity was lower with higher BMI and body-fat percentage and tracked positively with resting metabolic rate.",
+      "source": {
+       "title": "Cold-activated brown adipose tissue in healthy men.",
+       "journal": "N Engl J Med",
+       "year": "2009",
+       "url": "https://doi.org/10.1056/NEJMoa0808718",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Where fat sits matters: visceral and ectopic fat vs expandable subcutaneous fat",
+      "layman": "Fat packed around the organs and inside liver or muscle predicts disease more than total weight; fat on hips and thighs is comparatively safe.",
+      "mechanism": "Reviews: excess intra-abdominal (visceral) fat comes with ectopic fat in liver, heart and muscle, high triglycerides, liver insulin resistance and inflammation; people who can expand subcutaneous (especially gluteal-femoral) fat are at lower risk than their weight predicts.",
+      "source": {
+       "title": "Pathophysiology of human visceral obesity: an update.",
+       "journal": "Physiol Rev",
+       "year": "2013",
+       "url": "https://doi.org/10.1152/physrev.00033.2011",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Body composition differs by sex",
+      "layman": "Men carry more lean mass and trunk fat; women carry more total fat, mostly on hips and thighs.",
+      "mechanism": "Review: men accumulate adipose around trunk and abdomen, women around hips and thighs; less is known about sex differences in ectopic depots (liver, muscle, heart, neck fat), which imaging now measures.",
+      "source": {
+       "title": "Sex Differences in Body Composition.",
+       "journal": "Adv Exp Med Biol",
+       "year": "2017",
+       "url": "https://doi.org/10.1007/978-3-319-70178-3_2",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Liver cells divide the labour along the blood-flow axis (zonation)",
+      "layman": "A liver lobule is a hexagon with blood flowing in at the edge and out at the centre; cells at different positions run different metabolic jobs.",
+      "mechanism": "Single-cell transcriptomes of mouse liver cells placed back onto lobule coordinates via landmark genes showed that a large fraction of hepatocyte genes vary across the lobule. Mouse data; a human equivalent was not read.",
+      "source": {
+       "title": "Single-cell spatial reconstruction reveals global division of labour in the mammalian liver.",
+       "journal": "Nature",
+       "year": "2017",
+       "url": "https://doi.org/10.1038/nature21065",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Gut-to-brain signalling runs through defined vagal sensory cell types",
+      "layman": "Nerve cells of the vagus nerve report what the gut contains to the brain.",
+      "mechanism": "Reviews: nutrient-triggered gut hormones act on the brain directly or via paracrine action; transcriptomic and genetic work has divided vagal sensory neurons into types with distinct gut innervation, response profiles and functions.",
+      "source": {
+       "title": "Vagal sensory pathway for the gut-brain communication.",
+       "journal": "Semin Cell Dev Biol",
+       "year": "2024",
+       "url": "https://doi.org/10.1016/j.semcdb.2023.07.009",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "A shared coordinate system for the whole body now exists in draft",
+      "layman": "Researchers are building a 3D map of the healthy adult body in which any tissue sample can be given an address.",
+      "mechanism": "HuBMAP Human Reference Atlas v2.0 links 4,499 anatomical structures, 1,195 cell types and 2,089 biomarkers across 33 ASCT+B tables and 65 3D reference objects, tied to ontologies; new data are mapped by cell-type annotation, antibody panels or spatial tissue registration. Caveat: counts are from the abstract; the paper body is inconsistent on cell-type and biomarker counts (1,195 vs 1,295; 2,089 vs 2,098), per res-anat-2.json notes.",
+      "source": {
+       "title": "Human BioMolecular Atlas Program (HuBMAP): 3D Human Reference Atlas construction and usage.",
+       "journal": "Nat Methods",
+       "year": "2025",
+       "url": "https://doi.org/10.1038/s41592-024-02563-5",
+       "readMethod": "ABSTRACT"
+      }
+     }
+    ],
+    "unknown": [
+     {
+      "area": "How much does gut anatomy vary between people, and does it matter for nutrition?",
+      "why": "Gut length and organ sizes are rarely measured: one paper says limited GI variation data have been collected since 1885; radiographic length was checked against surgery in only 22 patients; a 2026 bariatric cohort links length to HbA1c but explains little variance.",
+      "sources": [
+       {
+        "title": "Hidden diversity: comparative functional morphology of humans and other species.",
+        "journal": "PeerJ",
+        "year": "2023",
+        "url": "https://doi.org/10.7717/peerj.15148",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Student-collected gut morphology data show more variation than the literature documented; limited GI variation data since 1885."
+       },
+       {
+        "title": "Association of Total Small Bowel Length with Glycaemic Control and Metabolic Syndrome in Metabolic and Bariatric Surgery Patients: A Cross-Sectional Study in a Taiwanese Cohort.",
+        "journal": "Obes Surg",
+        "year": "2026",
+        "url": "https://doi.org/10.1007/s11695-026-08594-5",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "478 surgery patients: longer small bowel length associated with higher HbA1c and metabolic syndrome independent of BMI; model R2 0.131."
+       }
+      ]
+     },
+     {
+      "area": "What is the reference body, across sex, age and body mass?",
+      "why": "The Human Reference Atlas collects donors varying in sex, age, ethnicity and BMI, but harmonising data is hard; body composition differs by sex. Ours: how well one reference object covers population variation is not answered in the abstracts read.",
+      "sources": [
+       {
+        "title": "Tissue registration and exploration user interfaces in support of a human reference atlas.",
+        "journal": "Commun Biol",
+        "year": "2022",
+        "url": "https://doi.org/10.1038/s42003-022-03644-x",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Harmonising data on 25 organs and 15+ assay types is hard; donors vary in sex, age, ethnicity and BMI."
+       },
+       {
+        "title": "Sex Differences in Body Composition.",
+        "journal": "Adv Exp Med Biol",
+        "year": "2017",
+        "url": "https://doi.org/10.1007/978-3-319-70178-3_2",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Less is known about sex differences in ectopic fat depots."
+       }
+      ]
+     },
+     {
+      "area": "A quantitative map of which organ talks to which, and how much",
+      "why": "Reviews now list myokines and exerkines reaching 15+ tissues, but the molecular mechanisms of exercise benefit are described as incompletely elucidated; magnitudes of each organ-to-organ link are not given in the abstracts read.",
+      "sources": [
+       {
+        "title": "Myokine-mediated muscle-organ interactions: Molecular mechanisms and clinical significance.",
+        "journal": "Biochem Pharmacol",
+        "year": "2025",
+        "url": "https://doi.org/10.1016/j.bcp.2025.117326",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Myokine-mediated multi-organ network across heart, liver, brain, bone, adipose, intestine and others."
+       },
+       {
+        "title": "Exercise, Exerkines, and Sarcopenia.",
+        "journal": "Diabetes Metab J",
+        "year": "2026",
+        "url": "https://doi.org/10.4093/dmj.2025.0972",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Underlying molecular mechanisms of exercise benefit remain incompletely elucidated; exerkines secreted by multiple tissues."
+       }
+      ]
+     },
+     {
+      "area": "What speeds or slows ageing of individual organs, and does diet move it?",
+      "why": "Plasma-protein models date organs separately; nearly 20% of people show one strongly accelerated organ. Neither abstract states a dietary cause.",
+      "sources": [
+       {
+        "title": "Organ aging signatures in the plasma proteome track health and disease.",
+        "journal": "Nature",
+        "year": "2023",
+        "url": "https://doi.org/10.1038/s41586-023-06802-1",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "11 organs, 5 cohorts, 5,676 adults; accelerated organ age gives 20-50% higher mortality risk."
+       },
+       {
+        "title": "Plasma protein-based organ-specific aging and mortality models unveil diseases as accelerated aging of organismal systems.",
+        "journal": "Cell Metab",
+        "year": "2025",
+        "url": "https://doi.org/10.1016/j.cmet.2024.10.005",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Elastic-net organ-specific ageing models on plasma proteomes of over 50,000 people in UK Biobank and other cohorts."
+       }
+      ]
+     },
+     {
+      "area": "What is happening in each gut region in a living person (chemistry, microbes)?",
+      "why": "Stool and colonoscopy do not capture region-specific microbiota; colonic capsule sampling is hard because gut pH varies between people; the appendix microbiome role is reviewed but unsettled.",
+      "sources": [
+       {
+        "title": "A smart capsule with a bacteria- and pH-triggered enteric polymer coating for targeted colonic microbiome sampling.",
+        "journal": "Acta Biomater",
+        "year": "2025",
+        "url": "https://doi.org/10.1016/j.actbio.2025.04.025",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Conventional sampling fails to capture microbes of specific GI regions; colonic capsule sampling difficult due to interpersonal pH variability."
+       },
+       {
+        "title": "The functional landscape of the appendix microbiome under conditions of health and disease.",
+        "journal": "Gut Pathog",
+        "year": "2025",
+        "url": "https://doi.org/10.1186/s13099-025-00696-2",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Appendix proposed as a safe house for gut bacteria; formerly considered vestigial."
+       }
+      ]
+     }
+    ],
+    "unexplained": [
+     {
+      "bin": "no idea",
+      "title": "Why does a longer small bowel go with worse blood sugar, beyond BMI?",
+      "observation": "In 478 bariatric patients with measured small bowel length, longer length associated with higher HbA1c and more metabolic syndrome after adjusting for BMI, sex and height, yet the model explained only 13.1% of length variance.",
+      "candidates": [
+       "None leading in the abstract. Candidates (ours, not tested): more absorptive surface, different gut-hormone output, more fat absorbed."
+      ],
+      "evidence": [
+       {
+        "title": "Association of Total Small Bowel Length with Glycaemic Control and Metabolic Syndrome in Metabolic and Bariatric Surgery Patients: A Cross-Sectional Study in a Taiwanese Cohort.",
+        "journal": "Obes Surg",
+        "year": "2026",
+        "url": "https://doi.org/10.1007/s11695-026-08594-5",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Longer total small bowel length independently associated with HbA1c and metabolic syndrome."
+       },
+       {
+        "title": "Reliability of radiographic measurement of small intestinal length.",
+        "journal": "Colorectal Dis",
+        "year": "2004",
+        "url": "https://doi.org/10.1111/j.1463-1318.2004.00603.x",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Radiographic bowel length was compared with intra-operative measurement in 22 patients; length matters for absorption after resection. Ours: measuring length in vivo is itself uncertain."
+       }
+      ],
+      "test": "Ours: in a prospective cohort, measure length noninvasively (validated MR enterography), record the same people eating a fixed meal, and compare absorption markers and hormone curves by length tertile; if length drives it, curves differ at matched BMI."
+     },
+     {
+      "bin": "no idea",
+      "title": "Why is dorsocervical brown fat seen mostly in women?",
+      "observation": "FDG uptake in superficial dorsocervical fat was seen in 6 of 12 lean women but 1 of 12 men, though total BAT activity per body size did not differ.",
+      "candidates": [
+       "The authors suggest a remnant of infant interscapular brown fat (hypothesis in the abstract, untested)."
+      ],
+      "evidence": [
+       {
+        "title": "Sexual Dimorphisms in Adult Human Brown Adipose Tissue.",
+        "journal": "Obesity (Silver Spring)",
+        "year": "2020",
+        "url": "https://doi.org/10.1002/oby.22698",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Dorsocervical uptake 6/12 women vs 1/12 men (P = 0.02); no sex difference in relative BAT amount after normalising."
+       }
+      ],
+      "test": "Ours: image the same depot in children and adults of both sexes, plus MR fat-fraction mapping, to see whether the depot persists from infancy."
+     },
+     {
+      "bin": "no idea",
+      "title": "Why do about 20% of people have one organ that ages fast?",
+      "observation": "Plasma-protein organ-age models found nearly 20% of 5,676 adults with a strongly accelerated organ and 1.7% multi-organ agers; the abstract does not give the cause.",
+      "candidates": [
+       "None leading in the abstracts."
+      ],
+      "evidence": [
+       {
+        "title": "Organ aging signatures in the plasma proteome track health and disease.",
+        "journal": "Nature",
+        "year": "2023",
+        "url": "https://doi.org/10.1038/s41586-023-06802-1",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Accelerated organ ageing confers 20-50% higher mortality risk; accelerated heart ageing gives 250% higher heart failure risk."
+       },
+       {
+        "title": "Plasma protein-based organ-specific aging and mortality models unveil diseases as accelerated aging of organismal systems.",
+        "journal": "Cell Metab",
+        "year": "2025",
+        "url": "https://doi.org/10.1016/j.cmet.2024.10.005",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Organ-specific ageing models trained on age, mortality and longitudinal proteome data."
+       }
+      ],
+      "test": "Ours: a diet-controlled intervention (for example caloric restriction vs usual diet) with serial plasma proteomes, asking whether organ age moves differently by organ."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "Why do women have longer small intestines?",
+      "observation": "Among dissected humans, females had significantly longer small intestines than males (t = 2.245, p = 0.040; small sample).",
+      "candidates": [
+       "Female canalization hypothesis: greater female investment in digestion and absorption of lipids (the authors)."
+      ],
+      "evidence": [
+       {
+        "title": "Hidden diversity: comparative functional morphology of humans and other species.",
+        "journal": "PeerJ",
+        "year": "2023",
+        "url": "https://doi.org/10.7717/peerj.15148",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Females had consistently longer small intestines; authors say this supports the female canalization hypothesis."
+       }
+      ],
+      "test": "Ours: measure bowel length by imaging in a large cohort of both sexes across age, plus fat-absorption tests; if the hypothesis holds, length predicts fat absorption in women more than in men."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "Why does the same weight gain produce ectopic fat in some people and not others?",
+      "observation": "Overfeeding studies show wide variation in who stores excess energy in subcutaneous fat versus visceral and liver fat.",
+      "candidates": [
+       "Limited expandability of subcutaneous fat (hypertrophy rather than hyperplasia) pushes lipid into ectopic depots (from the review abstract)."
+      ],
+      "evidence": [
+       {
+        "title": "What have human experimental overfeeding studies taught us about adipose tissue expansion and susceptibility to obesity and metabolic complications?",
+        "journal": "Int J Obes (Lond)",
+        "year": "2017",
+        "url": "https://doi.org/10.1038/ijo.2017.4",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Subcutaneous fat remodelling by hyperplasia or hypertrophy governs the extent of ectopic deposition."
+       },
+       {
+        "title": "Obesity Phenotypes, Diabetes, and Cardiovascular Diseases.",
+        "journal": "Circ Res",
+        "year": "2020",
+        "url": "https://doi.org/10.1161/CIRCRESAHA.120.316101",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Ability to expand subcutaneous gluteal-femoral fat associated with lower risk."
+       }
+      ],
+      "test": "Ours: overfeed matched volunteers for 8 weeks with serial adipose biopsies and MRI fat fractions; if expandability matters, those with hyperplasia gain less liver fat."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "What is the appendix for?",
+      "observation": "Long called vestigial, yet it is highly conserved, rarely malformed and rich in lymphoid tissue.",
+      "candidates": [
+       "Safe house for commensal bacteria that reseeds the colon after diarrhoea (review hypothesis)."
+      ],
+      "evidence": [
+       {
+        "title": "The immunological functions of the Appendix: An example of redundancy?",
+        "journal": "Semin Immunol",
+        "year": "2018",
+        "url": "https://doi.org/10.1016/j.smim.2018.02.005",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Appendix is lymphoid tissue, the primary site of IgA production, and a niche for biofilm bacteria that could replenish the colon."
+       },
+       {
+        "title": "Gut microbiota of Parkinson's disease in an appendectomy cohort: a preliminary study.",
+        "journal": "Sci Rep",
+        "year": "2023",
+        "url": "https://doi.org/10.1038/s41598-023-29219-2",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Appendectomy cohort studied for gut microbiota in Parkinson disease; abstract says the appendix may maintain microbiota as a reservoir."
+       }
+      ],
+      "test": "Ours: follow people after appendectomy vs matched controls through an antibiotic course or gastroenteritis episode with serial stool sequencing; if the safe-house idea is right, appendectomy slows microbiota recovery."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Is metabolically healthy obesity a stable state?",
+      "observation": "Some people with obesity have normal glucose, lipids and blood pressure, with less ectopic fat and more leg fat; their risk is still higher than healthy lean people.",
+      "candidates": [
+       "Healthy through expandable subcutaneous fat and fitness (review).",
+       "Ours: a transient stage before disease (not tested in the abstract read)."
+      ],
+      "evidence": [
+       {
+        "title": "Metabolically Healthy Obesity.",
+        "journal": "Endocr Rev",
+        "year": "2020",
+        "url": "https://doi.org/10.1210/endrev/bnaa004",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "MHO linked to lower ectopic fat, higher leg fat, preserved insulin sensitivity and better fitness."
+       },
+       {
+        "title": "Metabolically Healthy Obesity.",
+        "journal": "Endocr Rev",
+        "year": "2020",
+        "url": "https://doi.org/10.1210/endrev/bnaa004",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "Risk of type 2 diabetes and cardiovascular disease is still higher than in healthy lean individuals."
+       }
+      ],
+      "test": "Ours: long-term follow-up with repeated MRI of visceral and liver fat in MHO versus unhealthy obesity, asking how often MHO converts."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Does brown fat matter for human energy balance?",
+      "observation": "Adult brown fat is real and cold-activated, but its contribution to body weight is unknown; the beige-fat thermogenesis mechanism is called highly controversial.",
+      "candidates": [
+       "Brown fat activity helps determine adaptive thermogenesis (for).",
+       "Its mass in adults may be too small to matter (ours, untested)."
+      ],
+      "evidence": [
+       {
+        "title": "Cold-activated brown adipose tissue in healthy men.",
+        "journal": "N Engl J Med",
+        "year": "2009",
+        "url": "https://doi.org/10.1056/NEJMoa0808718",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "BAT activity negatively correlated with BMI and body fat percentage; positively with resting metabolic rate."
+       },
+       {
+        "title": "Molecular Regulation of Thermogenic Mechanisms in Beige Adipocytes.",
+        "journal": "Int J Mol Sci",
+        "year": "2024",
+        "url": "https://doi.org/10.3390/ijms25126303",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "The mechanism of thermogenesis in beige adipose tissue is described as highly controversial."
+       },
+       {
+        "title": "Sexual Dimorphisms in Adult Human Brown Adipose Tissue.",
+        "journal": "Obesity (Silver Spring)",
+        "year": "2020",
+        "url": "https://doi.org/10.1002/oby.22698",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Authors say future studies must discern how BAT contributes to whole-body thermal physiology and body weight regulation."
+       }
+      ],
+      "test": "Ours: chronic mild-cold exposure over weeks with whole-body calorimetry and PET-measured BAT metabolism; if BAT matters, energy expenditure rises in proportion to BAT activity."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Is neck fat a cause of risk or a marker?",
+      "observation": "Neck circumference suggests subcutaneous neck fat is an independent pathogenic depot adding risk beyond visceral fat; the neck also holds brown and beige adipocytes.",
+      "candidates": [
+       "Independent pathogenic depot (review).",
+       "Marker of visceral burden (ours, not tested in the abstracts read)."
+      ],
+      "evidence": [
+       {
+        "title": "Neck adipose tissue - tying ties in metabolic disorders.",
+        "journal": "Horm Mol Biol Clin Investig",
+        "year": "2018",
+        "url": "https://doi.org/10.1515/hmbci-2017-0075",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Neck circumference suggests an independent pathogenic depot adding risk beyond VAT."
+       },
+       {
+        "title": "Pathophysiology of human visceral obesity: an update.",
+        "journal": "Physiol Rev",
+        "year": "2013",
+        "url": "https://doi.org/10.1152/physrev.00033.2011",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Visceral obesity describes the clustering risk phenotype; the neck depot is not covered in the part read."
+       }
+      ],
+      "test": "Ours: MRI-measured neck fat compared with visceral fat in a large cohort, testing whether neck fat predicts outcomes after adjusting for visceral and liver fat."
+     }
+    ],
+    "zeitgeist": {
+     "summary": "Anatomy for nutrition is moving from textbook diagrams to measured, per-person bodies: automatic segmentation of scans (organs, fat depots, muscle) at 10,000-50,000-person scale, and shared reference coordinate systems that give every tissue sample an address. Ours: the gap is joining these to diet and to gut-region chemistry.",
+     "bottlenecks": [
+      {
+       "name": "Measuring the body per person at scale",
+       "claim": "TotalSegmentator segments 104 structures in CT (27 organs, 59 bones, 10 muscles, 8 vessels) trained on 1,204 exams; its MRI version segments 80 structures independent of sequence; MRSegmentator quantified visceral, abdominal subcutaneous and gluteofemoral fat, trunk muscle and liver fat in 45,851 adults across two cohorts (mean Dice 0.91).",
+       "sources": [
+        {
+         "title": "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images.",
+         "journal": "Radiol Artif Intell",
+         "year": "2023",
+         "url": "https://doi.org/10.1148/ryai.230024",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "TotalSegmentator MRI: Robust Sequence-independent Segmentation of Multiple Anatomic Structures in MRI.",
+         "journal": "Radiology",
+         "year": "2025",
+         "url": "https://doi.org/10.1148/radiol.241613",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Pooled two-cohort MRI body composition phenotyping with open-source deep learning.",
+         "journal": "Commun Med (Lond)",
+         "year": "2026",
+         "url": "https://doi.org/10.1038/s43856-026-01888-w",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "A shared coordinate system",
+       "claim": "HRA v2.0 covers 4,499 anatomical structures and 65 3D reference objects; a CCF ontology interlinks specimen, structure and spatial data and has a programmatic API; 5,909 tissue blocks were registered as of April 2022.",
+       "sources": [
+        {
+         "title": "Human BioMolecular Atlas Program (HuBMAP): 3D Human Reference Atlas construction and usage.",
+         "journal": "Nat Methods",
+         "year": "2025",
+         "url": "https://doi.org/10.1038/s41592-024-02563-5",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Specimen, biological structure, and spatial ontologies in support of a Human Reference Atlas.",
+         "journal": "Sci Data",
+         "year": "2023",
+         "url": "https://doi.org/10.1038/s41597-023-01993-8",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Tissue registration and exploration user interfaces in support of a human reference atlas.",
+         "journal": "Commun Biol",
+         "year": "2022",
+         "url": "https://doi.org/10.1038/s42003-022-03644-x",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "How systems interplay",
+       "claim": "Reviews describe skeletal muscle as an endocrine organ sending myokines to many tissues; gut-brain communication runs via gut hormones and vagal sensory neurons; interplay of liver, fat and muscle governs where lipids are stored (visceral obesity phenotype).",
+       "sources": [
+        {
+         "title": "Myokine-mediated muscle-organ interactions: Molecular mechanisms and clinical significance.",
+         "journal": "Biochem Pharmacol",
+         "year": "2025",
+         "url": "https://doi.org/10.1016/j.bcp.2025.117326",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Role of the gut-brain axis in energy and glucose metabolism.",
+         "journal": "Exp Mol Med",
+         "year": "2022",
+         "url": "https://doi.org/10.1038/s12276-021-00677-w",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Pathophysiology of human visceral obesity: an update.",
+         "journal": "Physiol Rev",
+         "year": "2013",
+         "url": "https://doi.org/10.1152/physrev.00033.2011",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Organs age separately",
+       "claim": "Plasma proteins originating from specific organs let machine-learning models estimate the age of 11 organs; about 20% of people had one strongly accelerated organ.",
+       "sources": [
+        {
+         "title": "Organ aging signatures in the plasma proteome track health and disease.",
+         "journal": "Nature",
+         "year": "2023",
+         "url": "https://doi.org/10.1038/s41586-023-06802-1",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Plasma protein-based organ-specific aging and mortality models unveil diseases as accelerated aging of organismal systems.",
+         "journal": "Cell Metab",
+         "year": "2025",
+         "url": "https://doi.org/10.1016/j.cmet.2024.10.005",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Individual variation in the gut itself",
+       "claim": "Bowel length varies considerably between people, sparse data on GI variation exist, and radiographic length was checked against surgery.",
+       "sources": [
+        {
+         "title": "Hidden diversity: comparative functional morphology of humans and other species.",
+         "journal": "PeerJ",
+         "year": "2023",
+         "url": "https://doi.org/10.7717/peerj.15148",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Surface area of the digestive tract - revisited.",
+         "journal": "Scand J Gastroenterol",
+         "year": "2014",
+         "url": "https://doi.org/10.3109/00365521.2014.898326",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Reliability of radiographic measurement of small intestinal length.",
+         "journal": "Colorectal Dis",
+         "year": "2004",
+         "url": "https://doi.org/10.1111/j.1463-1318.2004.00603.x",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Regional access to the living gut",
+       "claim": "Capsules can sample the small intestine with pH-triggered coatings, but colonic sampling is limited by between-person pH variability.",
+       "sources": [
+        {
+         "title": "A smart capsule with a bacteria- and pH-triggered enteric polymer coating for targeted colonic microbiome sampling.",
+         "journal": "Acta Biomater",
+         "year": "2025",
+         "url": "https://doi.org/10.1016/j.actbio.2025.04.025",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      }
+     ]
+    },
+    "papers": {
+     "query": "(anatom*[Title/Abstract]) AND (nutrition[Title/Abstract] OR diet*[Title/Abstract] OR \"body composition\"[Title/Abstract])",
+     "db": "pubmed",
+     "run": "2026-12-20",
+     "counts": {
+      "2000": 59,
+      "2001": 72,
+      "2002": 55,
+      "2003": 59,
+      "2004": 71,
+      "2005": 73,
+      "2006": 80,
+      "2007": 93,
+      "2008": 96,
+      "2009": 101,
+      "2010": 119,
+      "2011": 122,
+      "2012": 133,
+      "2013": 151,
+      "2014": 186,
+      "2015": 181,
+      "2016": 220,
+      "2017": 219,
+      "2018": 195,
+      "2019": 244,
+      "2020": 289,
+      "2021": 281,
+      "2022": 273,
+      "2023": 293,
+      "2024": 309,
+      "2025": 358,
+      "2026": 497
+     },
+     "caveats": [
+      "2026 is a partial year (run 2026-12-20); recent counts can still rise as records are indexed.",
+      "The query needs the stem \"anatom*\" in title or abstract plus nutrition, diet* or \"body composition\"; it misses papers about organs or fat depots that never say \"anatomy\", and counts papers where \"anatomical\" is a methods word. The trend also tracks PubMed growth and is not normalised by total output (not done).",
+      "The 2018 dip (195 vs 219 in 2017) is unexplained and not investigated."
+     ]
+    },
+    "groups": [
+     {
+      "institution": "Maastricht University (Nutrition and Toxicology Research Institute)",
+      "city": "Maastricht, Netherlands",
+      "lat": 50.8467,
+      "lon": 5.6889,
+      "topic": "Cold-activated brown fat in men"
+     },
+     {
+      "institution": "NIDDK, National Institutes of Health",
+      "city": "Bethesda, MD, USA",
+      "lat": 39,
+      "lon": -77.103,
+      "topic": "Sex and brown fat distribution"
+     },
+     {
+      "institution": "University of Gothenburg (Sahlgrenska Academy)",
+      "city": "Gothenburg, Sweden",
+      "lat": 57.6828,
+      "lon": 11.9624,
+      "topic": "Gut surface area"
+     },
+     {
+      "institution": "Columbia University / St Luke's-Roosevelt Hospital",
+      "city": "New York, NY, USA",
+      "lat": 40.8075,
+      "lon": -73.9626,
+      "topic": "Organ specific metabolic rates"
+     },
+     {
+      "institution": "Universite Laval / Centre Hospitalier Universitaire de Quebec",
+      "city": "Quebec City, Canada",
+      "lat": 46.7814,
+      "lon": -71.275,
+      "topic": "Visceral obesity and ectopic fat"
+     },
+     {
+      "institution": "Weizmann Institute of Science",
+      "city": "Rehovot, Israel",
+      "lat": 31.904,
+      "lon": 34.81,
+      "topic": "Liver zonation"
+     },
+     {
+      "institution": "Indiana University Bloomington (Luddy School)",
+      "city": "Bloomington, IN, USA",
+      "lat": 39.1653,
+      "lon": -86.5264,
+      "topic": "HuBMAP Human Reference Atlas"
+     },
+     {
+      "institution": "University Hospital Basel",
+      "city": "Basel, Switzerland",
+      "lat": 47.5596,
+      "lon": 7.5886,
+      "topic": "TotalSegmentator anatomy segmentation"
+     },
+     {
+      "institution": "Technical University of Munich (TUM Klinikum)",
+      "city": "Munich, Germany",
+      "lat": 48.1371,
+      "lon": 11.5754,
+      "topic": "MRI body composition with deep learning"
+     },
+     {
+      "institution": "Stanford University",
+      "city": "Stanford, CA, USA",
+      "lat": 37.4275,
+      "lon": -122.1697,
+      "topic": "Organ ageing in plasma proteome"
+     },
+     {
+      "institution": "Brigham and Women's Hospital, Harvard Medical School / Broad Institute",
+      "city": "Boston, MA, USA",
+      "lat": 42.3358,
+      "lon": -71.1053,
+      "topic": "Organ-specific ageing models"
+     },
+     {
+      "institution": "University of Leipzig",
+      "city": "Leipzig, Germany",
+      "lat": 51.3397,
+      "lon": 12.3731,
+      "topic": "Metabolically healthy obesity"
+     },
+     {
+      "institution": "Clinica Universidad de Navarra",
+      "city": "Pamplona, Spain",
+      "lat": 42.8125,
+      "lon": -1.6458,
+      "topic": "Body composition phenotyping"
+     },
+     {
+      "institution": "Massachusetts General Hospital",
+      "city": "Boston, MA, USA",
+      "lat": 42.3631,
+      "lon": -71.0686,
+      "topic": "Sex differences in body composition"
+     },
+     {
+      "institution": "Purdue University",
+      "city": "West Lafayette, IN, USA",
+      "lat": 40.4237,
+      "lon": -86.9212,
+      "topic": "Smart capsule for regional gut sampling"
+     }
+    ],
+    "coverage": "The capture-recapture estimate is not usable here: the three searches define different populations (text word, indexing term, any full-text mention) and overlap by only 5 and 17 records, which gives estimates of 15,000-80,000 that are not credible. Defensible statement: at least 309 papers in 2024 match the PubMed title/abstract definition and at least 1,132 match either that or the Europe PMC full-text definition; how many papers are truly about the anatomy of nutrition is not estimated."
+   },
+   "resources": [
+    {
+     "id": "anat-1",
+     "name": "The NLM Visible Human Project (VHP)",
+     "url": "https://www.nlm.nih.gov/research/visible/visible_human.html",
+     "oneLine": "Free, public-domain whole-body scans and photographed slices of one male and one female cadaver, an anatomical map of the human body.",
+     "whatItIs": "The Visible Human Project, run by the US National Library of Medicine (NLM), made 3D, anatomically detailed images of one man's and one woman's whole body. Each body was scanned by MRI (magnetic resonance imaging) and CT (computed tomography), then frozen and shaved away slice by slice, with every slice photographed in colour (cryosection). The Visible Man was released in 1994 and the Visible Woman in 1995.",
+     "questions": [
+      {
+       "text": "Can NLM build a public-domain library of images that shows a complete human body, to serve as a reference for studying anatomy?",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Can the same data serve as public test data for medical-imaging algorithms?",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Can it serve as a test bed and model for building network-accessible image libraries?",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Can visual knowledge be linked to symbolic knowledge such as the names of body parts? (quoted from a 1998 NLM Board of Regents report that the page cites as the long-term goal)",
+       "src": [
+        "s1"
+       ]
+      }
+     ],
+     "achievements": [
+      {
+       "text": "Visible Male: CT and anatomical (colour cryosection) images at 1 mm intervals, 1,871 cross-sections each; cryosection pixel 0.33 mm; MRI at 4 mm intervals; about 15 GB",
+       "src": [
+        "s1",
+        "s2"
+       ]
+      },
+      {
+       "text": "Visible Female: same design but anatomical images at 0.33 mm intervals (cubic voxels), 5,189 anatomical images, about 40 GB",
+       "src": [
+        "s1",
+        "s2"
+       ]
+      },
+      {
+       "text": "Higher-resolution male cryosections (4096 x 2700 pixels, about 32 MB each) added August 2000, all 1,871 sections",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "About 4,000 licensees from 66 countries were authorised to access the data before licences were dropped in 2019; by 1998 about 1,000 groups in 28 countries (per a 1998 Board of Regents report quoted by NLM)",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Used for teaching, radiation-absorption and therapy modelling, equipment design, surgical simulation, diagnostic simulation (1998 report quoted on page); NLM also lists educational, diagnostic, treatment-planning, virtual-reality, artistic, mathematical and industrial uses",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Spitzer 1996 technical report describes the male cadaver's history and the methods and technology used to produce the data set",
+       "src": [
+        "p1996"
+       ]
+      }
+     ],
+     "maintenance": {
+      "summary": "Data sets unchanged since the 2000 high-resolution male addition as far as the pages state; NLM page last reviewed December 26, 2023; data portal record last modified 2025-06-18 (Unix timestamp 1750280877, metadata only)",
+      "rows": {
+       "lastRelease": "Data sets unchanged since the 2000 high-resolution male addition as far as the pages state; NLM page last reviewed December 26, 2023; data portal record last modified 2025-06-18 (Unix timestamp 1750280877, metadata only)",
+       "versionOrDate": "Male 1994; Female 1995; high-res male Aug 2000; licence replaced by Terms and Conditions July 2019",
+       "cadence": "Archival; not a continuously updated database. No new releases stated.",
+       "fundingStated": "Created under contract to NLM by the University of Colorado Health Sciences Center (primary) and the National Center for Atmospheric Research. Funding amounts not stated."
+      },
+      "src": [
+       "s1",
+       "s2",
+       "s5"
+      ]
+     },
+     "orgs": [
+      "University of Colorado School of Medicine, Denver",
+      "1996: University of Colorado School of Medicine, Denver",
+      "University of Maryland at College Park",
+      "institutions, no individuals named on the overview page"
+     ],
+     "peopleLine": "7 people named on the project's own pages, at 4 institutions",
+     "limits": [
+      "Only two bodies: one male and one female cadaver. NLM's own pages say 'one male cadaver and one female cadaver'. (A 2006 paper by Spitzer and Scherzinger says the population of photographic 'Visible Humans' is by then at least 10 and calls for more racial and statistical diversity; abstract only.)",
+      "Data are images (MRI, CT, colour cryosection photographs); the pages do not describe tissue composition, nutrient or biochemical measurements. Whether the bodies' age, weight, body fat or health are recorded is not stated on the pages read.",
+      "Cadaver, not a living body: CT is offered both before and after freezing; the gallery lists 'fresh cadaver' and 'frozen cadaver' CT sets. Nothing about physiology, digestion or diet is stated.",
+      "Our reading (ours): nothing in NLM's pages mentions gut contents, nutrient status or dietary information for either body, so as a nutrition source it gives body geometry (organ size, fat and muscle layout) only if someone segments it. NLM does not say this itself.",
+      "Male MRI is coarse: 4 mm intervals, 256x256 pixels; the head and neck are axial, the rest longitudinal.",
+      "No automatic labelled organ map is described on the pages read; the 1998 report quoted names linking images to body-part names as a long-term goal, not a delivered product."
+     ],
+     "sources": [
+      {
+       "id": "s1",
+       "title": "NLM: The Visible Human Project (overview)",
+       "url": "https://www.nlm.nih.gov/research/visible/visible_human.html",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s2",
+       "title": "NLM: VHP Getting the Data",
+       "url": "https://www.nlm.nih.gov/research/visible/getting_data.html",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s3",
+       "title": "NLM: VHP Gallery",
+       "url": "https://www.nlm.nih.gov/research/visible/visible_gallery.html",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s4",
+       "title": "NLM robots.txt",
+       "url": "https://www.nlm.nih.gov/robots.txt",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s5",
+       "title": "NLM Data Discovery record 'Visible Human Project' (Socrata metadata JSON)",
+       "url": "https://datadiscovery.nlm.nih.gov/api/views/ux2j-9i9a.json",
+       "readMethod": "SUMMARY"
+      },
+      {
+       "id": "s6",
+       "title": "NLM Web Policies (copyright/logo/source line)",
+       "url": "https://www.nlm.nih.gov/web_policies.html",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p1996",
+       "title": "Spitzer V, Ackerman MJ, Scherzinger AL, Whitlock D. The visible human male: a technical report. J Am Med Inform Assoc 1996;3(2):118-130. PMID 8653448, PMCID PMC116294, doi 10.1136/jamia.1996.96236280",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC116294/",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p1995",
+       "title": "Ackerman MJ, Spitzer VM, Scherzinger AL, Whitlock DG. The Visible Human data set: an image resource for anatomical visualization. Medinfo 1995. PMID 8591405",
+       "url": "https://europepmc.org/article/MED/8591405",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p1998",
+       "title": "Ackerman MJ. The Visible Human Project: a resource for anatomical visualization. Stud Health Technol Inform 1998. PMID 10384616",
+       "url": "https://europepmc.org/article/MED/10384616",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p1998b",
+       "title": "Spitzer VM, Whitlock DG. The Visible Human Dataset: the anatomical platform for human simulation. Anat Rec 1998;253:49-57. PMID 9605360",
+       "url": "https://europepmc.org/article/MED/9605360",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p2006",
+       "title": "Spitzer VM, Scherzinger AL. Virtual anatomy: an anatomist's playground. Clin Anat 2006. PMID 16565945",
+       "url": "https://europepmc.org/article/MED/16565945",
+       "readMethod": "ABSTRACT"
+      }
+     ],
+     "notRead": [
+      "Full text of Spitzer et al. 1996 (PMC116294): a PMC copy exists but only as PDF; PMC returned a bot/proof-of-work response and Europe PMC render returned 403, so not read. So FULL-paper reads: 0.",
+      "Full text of all other cited VHP papers (not open access / not in PMC).",
+      "NLM 'Terms and Conditions' that replaced the Data License in 2019 (linked from the Getting the Data page, not fetched), so the exact reuse terms are not verified; only the 'public-domain library' statement on s1 and 'no registration' on s2.",
+      "The data portal page itself (JavaScript app) and the FTP index pages; the images, sample PNGs and the gallery video were not opened.",
+      "Rest of the NLM robots.txt file beyond its first 40 lines.",
+      "Cadaver details (age, weight, cause of death) and the Spitzer 1998 Board of Regents report: not stated on pages read. Archived conference pages (1996-2002) and Current Bibliographies in Medicine lists were not opened.",
+      "Searches that returned nothing relevant: Europe PMC for 'Visible Human' AND author Spitzer returned only older papers, none open access; no 'Proc IEEE 1998 Ackerman' record found on Europe PMC; no VHP team/staff page exists on the pages read, so current NLM staff are 'not stated'. Later derivative resources (e.g. Visible Korean, Chinese Visible Human, Virtual Population models) were not examined."
+     ]
+    },
+    {
+     "id": "anat-2",
+     "name": "HuBMAP and the Human Reference Atlas (HRA: Common Coordinate Framework + ASCT+B tables)",
+     "url": "https://humanatlas.io",
+     "oneLine": "A shared 3D map of the healthy human body: organs, their tissue parts, the cell types in them, and the marker genes that identify each cell.",
+     "whatItIs": "HuBMAP (Human BioMolecular Atlas Program) is a US NIH-funded consortium, launched in 2018, building an open atlas of the healthy human body at cellular level. Its Human Reference Atlas (HRA) is the common map: a Common Coordinate Framework (a shared 3D body 'address system'), 3D reference organs, and ASCT+B tables (Anatomical Structures, Cell Types, Biomarkers) that list, organ by organ, which structures contain which cell types and which genes/proteins mark them. New data are mapped onto it; it does not replace the experiments.",
+     "questions": [
+      {
+       "text": "What is a shared, quantitative reference for where every organ, tissue structure and cell type sits in the healthy human body, so data from different labs can be compared?",
+       "src": [
+        "p2025"
+       ]
+      },
+      {
+       "text": "Which cell types and marker biomarkers make up each anatomical structure (e.g. a gut crypt)?",
+       "src": [
+        "p2021",
+        "p2025"
+       ]
+      },
+      {
+       "text": "How can new tissue samples and single-cell data be placed (registered) onto the reference and compared with healthy tissue, aging and disease?",
+       "src": [
+        "p2025"
+       ]
+      }
+     ],
+     "achievements": [
+      {
+       "text": "Sixth HRA release: 4,499 unique anatomical structures, 1,195 cell types and 2,089 biomarkers from 33 ASCT+B tables, plus 65 3D reference objects (the same paper elsewhere says 1,295 cell types and 2,098 biomarkers: internal inconsistency in the paper)",
+       "src": [
+        "p2025"
+       ]
+      },
+      {
+       "text": "3D reference objects: 1,192 anatomical structures of 516 types (unique Uberon IDs) for 65 organs; 2D illustrations of 22 functional tissue units in 10 organs with 3,742 cells of 116 types",
+       "src": [
+        "p2025"
+       ]
+      },
+      {
+       "text": "HRA data objects linked to 7,103,180 publications, 583,117 authors, 896,680 funded projects, 1,816 experimental datasets (HRAlit)",
+       "src": [
+        "p2025"
+       ]
+      },
+      {
+       "text": "First ASCT+B master tables (2021): 1,534 anatomical structures, 622 cell types, 2,154 biomarkers (1,492 gene + 632 protein), 14,987 structure-cell-type relations, supported by 293 publications for 11 organs incl. large intestine",
+       "src": [
+        "p2021"
+       ]
+      },
+      {
+       "text": "HRA Knowledge Graph v2.2 (May 2025): 71 organs, 5,800 structures, 2,268 cell types, 2,531 biomarkers; 10,064,033 nodes, 171,250,177 edges, 125.84 GB",
+       "src": []
+      },
+      {
+       "text": "More than 170 unique experts contributed as authors/reviewers of HRA digital objects; 18 atlas projects feed the HRA Portal; 50+ open-source algorithms by 30+ teams integrated",
+       "src": [
+        "p2025"
+       ]
+      },
+      {
+       "text": "Three organs have cell type populations computed from transcriptomics and proteomics: large intestine, small intestine and skin",
+       "src": [
+        "p2025"
+       ]
+      }
+     ],
+     "maintenance": {
+      "summary": "Not verified for 2026: humanatlas.io content is JavaScript-rendered and could not be read. Latest evidence read: HRA KG v2.2 (May 2025); paper text mentions an eighth release published mid-December 2024.",
+      "rows": {
+       "lastRelease": "Not verified for 2026: humanatlas.io content is JavaScript-rendered and could not be read. Latest evidence read: HRA KG v2.2 (May 2025); paper text mentions an eighth release published mid-December 2024.",
+       "versionOrDate": "Paper analysed the sixth HRA release (data cut-off ontologies Sept 2024); seventh release mentioned as upcoming",
+       "cadence": "'Every 6 months, a new HRA release is published' (2025 paper); HRA working group formed March 2020 after an NIH/Human Cell Atlas meeting",
+       "fundingStated": "NIH Common Fund via Office of Strategic Coordination/Office of the NIH Director (e.g. awards OT2OD033756, OT2OD026671, many others listed in acknowledgements); CIFAR MacMillan Multiscale Human program funds co-directors K. Börner and S. Teichmann. HuBMAP site: 'funded by the Common Fund at the National Institutes of Health'. HuBMAP's 2019 paper says it intended a seven-year programme."
+      },
+      "src": [
+       "s2",
+       "p2025",
+       "p2019"
+      ]
+     },
+     "orgs": [
+      "Luddy School of Informatics, Computing, and Engineering, Indiana University",
+      "Indiana University, Intelligent Systems Engineering",
+      "Cambridge Stem Cell Institute / Dept of Medicine, University of Cambridge",
+      "New York Genome Center",
+      "Pittsburgh Supercomputing Center, Carnegie Mellon University",
+      "Dept of Biomedical Informatics, University of Pittsburgh",
+      "Ray and Stephanie Lane Computational Biology Dept, Carnegie Mellon University",
+      "University of Rochester Medical Center",
+      "Indiana University",
+      "Dept of Genetics, Stanford School of Medicine",
+      "Johns Hopkins",
+      "Many"
+     ],
+     "peopleLine": "14 people named on the project's own pages, at 12 institutions",
+     "limits": [
+      "Covers healthy (non-diseased) reference only; disease comparisons are future use of the reference",
+      "962 anatomical-structure terms missing from Uberon or not crosswalked; 119 cell types unmapped to Cell Ontology; about 600 cell types still carry temporary IDs",
+      "Cell states are not captured in Cell Ontology; HRA uses 'cell type:state' labels with confidence scores",
+      "3D spatial reference organs do not exist for blood, adipose tissue and bone marrow; datasets for some organs (e.g. urinary bladder) do not exist",
+      "Functional tissue unit segmentation currently limited to kidney glomeruli; large-intestine crypts and spleen white pulp to follow",
+      "Nutrition not a stated scope: the atlas is anatomy/cell-type/biomarker reference, not diet or metabolite data (ours)",
+      "Portal organ list (as read) has small intestine, large intestine, liver, pancreas, adipose tissue; no stomach or esophagus page seen in the portal list (ASCT+B coverage of them not verified)"
+     ],
+     "sources": [
+      {
+       "id": "s1",
+       "title": "HuBMAP Consortium About page",
+       "url": "https://hubmapconsortium.org/about/",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s2",
+       "title": "HuBMAP site menu (Policies: Overview, Data Use Agreement, Citing HuBMAP)",
+       "url": "https://hubmapconsortium.org/",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s3",
+       "title": "HuBMAP Data Portal llms.txt",
+       "url": "https://portal.hubmapconsortium.org/llms.txt",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s4",
+       "title": "portal.hubmapconsortium.org robots.txt",
+       "url": "https://portal.hubmapconsortium.org/robots.txt",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s5",
+       "title": "humanatlas.io sitemap.xml",
+       "url": "https://humanatlas.io/sitemap.xml",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s6",
+       "title": "humanatlas.io robots.txt",
+       "url": "https://humanatlas.io/robots.txt",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "p2025",
+       "title": "Börner K et al. HuBMAP: 3D Human Reference Atlas construction and usage. Nat Methods 2025. PMID 40082611, PMC11978508, doi 10.1038/s41592-024-02563-5",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11978508/",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "p2021",
+       "title": "Börner K et al. Anatomical structures, cell types and biomarkers of the Human Reference Atlas. Nat Cell Biol 2021. PMID 34750582, PMC10079270",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10079270/",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "p2019",
+       "title": "HuBMAP Consortium. The human body at cellular resolution: the NIH Human Biomolecular Atlas Program. Nature 2019. PMID 31597973, PMC6800388",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6800388/",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "pKG",
+       "title": "Bueckle A et al. Construction, Deployment, and Usage of the HRA Knowledge Graph. Sci Data 2025. PMID 40592888, PMC12218032",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12218032/",
+       "readMethod": "ABSTRACT"
+      }
+     ],
+     "notRead": [
+      "humanatlas.io page content (about, ASCT+B tables, release notes, team page): site is a JavaScript single-page app; plain fetch returns only an empty shell, so no release list, team page or data licence from the HRA portal itself. Not worked around.",
+      "HuBMAP Data Use Agreement, Citing HuBMAP and news/publications pages (links seen, not opened).",
+      "Body text of the 2019 Nature, 2021 Nature Cell Biol and Sci Data KG papers beyond passages noted; supplementary tables (Supplementary Tables 2-3 repositories) of the 2025 paper.",
+      "Actual ASCT+B tables for stomach, esophagus, liver, pancreas, small and large intestine (contents and per-organ counts) not opened.",
+      "Latest 2026 release number/date for HRA; Europe PMC fullTextXML endpoint returned HTTP 500 (used NCBI efetch instead).",
+      "Affiliations at time of paper for several authors (e.g. Griffin Weber, Yun Zhang) not captured; people list is a lead subset, not the ~170-author roster."
+     ]
+    },
+    {
+     "id": "anat-3",
+     "name": "BodyParts3D / Anatomography (DBCLS)",
+     "url": "https://lifesciencedb.jp/bp3d/",
+     "oneLine": "A free 3D model of an adult male body cut into named parts (organs, bones, muscles, vessels), each tied to a standard anatomy term.",
+     "whatItIs": "BodyParts3D is a dictionary of anatomy in which each anatomical concept (for example 'mitral valve') is a 3D shape cut out of one whole-body model of an adult man. Each shape is labelled with an ID from the Foundational Model of Anatomy (FMA, a formal anatomy vocabulary) and arranged in part-of and is-a trees. Anatomography is the companion web viewer where you pick parts and render your own image. For nutrition work it supplies the body's structures (gut, liver, pancreas, fat-bearing regions) as downloadable meshes with shared names.",
+     "questions": [
+      {
+       "text": "Can anatomical concepts be defined by 3D shape and position as well as by words, so computers can reason about geometry?",
+       "src": [
+        "p2009"
+       ]
+      },
+      {
+       "text": "Can one universal body coordinate system index where a sample (biopsy, tumour) came from, so data from different studies can be mapped to the same place?",
+       "src": [
+        "p2009"
+       ]
+      },
+      {
+       "text": "Can a lightweight, shareable whole-body model serve bioinformatics and information sharing, rather than needing dedicated graphics machines as earlier Visible-Human-based atlases did?",
+       "src": [
+        "p2009"
+       ]
+      }
+     ],
+     "achievements": [
+      {
+       "text": "382 anatomical concepts specified at the time of the 2008 paper, described as sufficient for mapping most molecular-medicine experiments",
+       "src": [
+        "p2009"
+       ]
+      },
+      {
+       "text": "Release 4.0 (2013) download set: polygon-mesh OBJ files (99% reduction) as IS-A tree zip 136 MB and PART-OF tree zip 62 MB, plus tables of part names, inclusion relations and compound-organ definitions",
+       "src": [
+        "s4"
+       ]
+      },
+      {
+       "text": "Concepts are keyed to FMA IDs, searchable by English synonyms and Japanese names; each file with phase 2 or higher is downloadable as VTK or STL (2008 paper)",
+       "src": [
+        "p2009"
+       ]
+      },
+      {
+       "text": "Viewer exposes FMA 3.0 concept IS-A and HAS-PART trees, clipping, distance/coordinate readout, and filters for Bone, Muscle, Vessel, Internal",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Derived work: Z-Anatomy (Blender-based libre atlas) states its models derive from BodyParts3D",
+       "src": [
+        "s7"
+       ]
+      }
+     ],
+     "maintenance": {
+      "summary": "3D data Release 4.0, 2013-06-19",
+      "rows": {
+       "lastRelease": "3D data Release 4.0, 2013-06-19",
+       "versionOrDate": "Release 4.0 (2013-06-19); licence page updated 2025-02-27",
+       "cadence": "Releases 1.0 (2009-02-09), 2.0 (2010-08-16), 3.0 (2011-09-15), 4.0 (2013-06-19); nothing since except licence text. Viewer footer reads '©2010 DBCLS - Anatomography'.",
+       "fundingStated": "MEXT (Ministry of Education, Culture, Sports, Science and Technology, Japan) Integrated Database Project (archive page and paper funding statement). Current funding: not stated."
+      },
+      "src": [
+       "s5",
+       "s2",
+       "p2009"
+      ]
+     },
+     "orgs": [
+      "Database Center for Life Science",
+      "Database Center for Life Science, ROIS, Tokyo",
+      "Bits Co., Ltd., Shizuoka",
+      "as listed"
+     ],
+     "peopleLine": "7 people named on the project's own pages, at 4 institutions",
+     "limits": [
+      "One model: an adult Japanese-derived male (built on the TARO voxel model from 2 mm MRI slices of a male volunteer); no female, child or variation. (Paper: 'adult human male'; TARO = Japanese adult male model, paper ref 4 title.)",
+      "Only 382 concepts at paper time; non-material entities (surfaces, holes, notches, points) flagged as an unsolved challenge",
+      "No tissue composition, mass, chemistry or function: shape and position only; physical specification, not physiology",
+      "Data frozen at Release 4.0 (2013); viewer footer dated 2010",
+      "Download tables note that compound organs are built from element parts; 'incomplete compound' parts exist (viewer filter)"
+     ],
+     "sources": [
+      {
+       "id": "s1",
+       "title": "Anatomography / BodyParts3D viewer front page",
+       "url": "https://lifesciencedb.jp/bp3d/",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s2",
+       "title": "BodyParts3D database description (LSDB Archive)",
+       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s3",
+       "title": "BodyParts3D licence (LSDB Archive)",
+       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s4",
+       "title": "BodyParts3D download page",
+       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s5",
+       "title": "BodyParts3D update history",
+       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/update.html",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s6",
+       "title": "robots.txt of lifesciencedb.jp and dbarchive.biosciencedbc.jp",
+       "url": "https://lifesciencedb.jp/robots.txt",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "p2009",
+       "title": "Mitsuhashi N et al. BodyParts3D: 3D structure database for anatomical concepts. Nucleic Acids Res 2009;37:D782-5. PMID 18835852, PMC2686534, doi 10.1093/nar/gkn613",
+       "url": "https://europepmc.org/article/PMC/PMC2686534",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s7",
+       "title": "Z-Anatomy README (GitHub)",
+       "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s8",
+       "title": "Z-Anatomy repo metadata (GitHub API)",
+       "url": "https://api.github.com/repos/Z-Anatomy/Models-of-human-anatomy",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "w1",
+       "title": "Web search results (title/URL list and search-engine digest)",
+       "url": "search: BodyParts3D Anatomography status Z-Anatomy",
+       "readMethod": "SUMMARY"
+      }
+     ],
+     "notRead": [
+      "Europe PMC search for 'BodyParts3D' title returned only the 2009 paper; later BodyParts3D papers (e.g. Anatomography, Kokubu/Tatsukawa) not found by that title search; many 2024-26 papers merely use the models (not read).",
+      "AnatomyTool.org Open 3D Model pages: HTTP 503, not read.",
+      "Anatomography web-service API page (/bp3d/info_en/webapi/), README_e.html (404), paper figures and PDF.",
+      "Actual mesh files not downloaded; concept count of Release 4.0 not stated on pages read (only the 2008 count of 382).",
+      "Visible Korean, Virtual Human and the Open Anatomy Project were not searched; alternatives list is incomplete.",
+      "Current funding and staffing: not stated on any page read; no explicit 'maintenance stopped' or 'superseded' notice found, nor any statement of active maintenance."
+     ]
+    }
+   ]
   },
   {
    "id": "digestion",
    "name": "Digestion and absorption",
    "lede": "How food is broken down, absorbed and moved: from mouth to gut microbes.",
-   "status": "Planned after the molecular worked example is approved.",
-   "coverage": "Not built yet.",
-   "resources": []
+   "coverage": "Three resources so far; the literature snapshot (known, unknown, unexplained) for this field is still being written, so it is not shown yet.",
+   "resources": [
+    {
+     "id": "dig-infogest",
+     "name": "INFOGEST (international network and consensus in vitro digestion protocols)",
+     "url": "https://doi.org/10.1038/s41596-018-0119-1",
+     "oneLine": "A worldwide expert network's agreed recipe for imitating mouth, stomach and small-intestine digestion in a test tube, so labs get comparable results.",
+     "whatItIs": "INFOGEST began as a COST Action (a European science-networking grant) and brought together experts from more than 35 countries to agree one set of conditions (enzymes, acid level, bile, dilution, timing) for simulating digestion of food in the lab. The static protocol (2014, revised as INFOGEST 2.0 in 2019) has since been extended to a semi-dynamic stomach model (2020) and to older adults (2023). It is a method, not a database.",
+     "questions": [
+      {
+       "text": "How can labs digest the same food in vitro under physiologically justified, shared conditions so that results can be compared?",
+       "src": [
+        "s1",
+        "s2"
+       ]
+      },
+      {
+       "text": "How much of a nutrient or micronutrient is released from the food matrix (bioaccessibility) and what are the digestion products (peptides, fatty acids, sugars)?",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "How can a static model be extended to include stomach kinetics, and to different life stages (older adults)?",
+       "src": [
+        "s3",
+        "s4"
+       ]
+      }
+     ],
+     "achievements": [
+      {
+       "text": "Network of multidisciplinary experts from more than 35 countries produced the consensus parameter set (per the 2019 protocol's introduction)",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Inter-laboratory trial with standardised skim milk powder: the harmonised protocol, with standardised pepsin assays, gave clearly better agreement of gastric peptide patterns than labs' own in-house protocols (Egger et al., cited in s1; we read the claim in s1, not the original trial paper)",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "End point of the static method compared with digests taken from human jejunum after casein and whey protein ingestion showed 'excellent correlation' in protein degradation and peptide patterns (cited study 16 in s1; original not read)",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Protocol extended to a semi-dynamic gastric model (2020) and to older adults (2023) by the same network",
+       "src": [
+        "s3",
+        "s4"
+       ]
+      }
+     ],
+     "maintenance": {
+      "summary": "Most recent consensus document found: older-adult static model, Food & Function 2023 (PubMed record 37099034)",
+      "rows": {
+       "lastRelease": "Most recent consensus document found: older-adult static model, Food & Function 2023 (PubMed record 37099034)",
+       "versionOrDate": "2014 original static; 2019 INFOGEST 2.0; 2020 semi-dynamic; 2023 older adult",
+       "cadence": "Not stated; a new consensus paper every 1-4 years, 2014 to 2023 (ours, from the dates)",
+       "fundingStated": "2019 protocol acknowledgments: COST Action FA1005 INFOGEST provided funding for travel, meetings and conferences (2011-2015); the French national agricultural institute INRA continuously supported the network by organising and co-funding the International Conference on Food Digestion and workgroup meetings"
+      },
+      "src": [
+       "s1"
+      ]
+     },
+     "orgs": [
+      "Teagasc Food Research Centre, Moorepark, Fermoy, Ireland",
+      "Instituto de Investigacion en Ciencias de la Alimentacion",
+      "INRAE - Institut Agro, STLO, Rennes, France",
+      "Quadram Institute Bioscience, Norwich Research Park, UK"
+     ],
+     "peopleLine": "6 people named on the project's own pages, at 4 institutions",
+     "limits": [
+      "Static: constant pH, no gradual gastric fluid addition, no gastric emptying, constant enzyme activity regardless of food, intestine treated as one phase; unsuitable for kinetics, end points only",
+      "The model does not capture interaction with the host (no absorption, no gut microbiome); the older-adult review says mimicking interplay with the microbiome is still a challenge",
+      "Most literature simulates the fasted state; the adult model describes healthy adults only (children, patients and the elderly needed separate work)"
+     ],
+     "sources": [
+      {
+       "id": "s1",
+       "title": "Brodkorb et al. 2019, INFOGEST static in vitro simulation of gastrointestinal food digestion, Nat Protoc 14:991-1014 (author-accepted manuscript, White Rose Research Online)",
+       "url": "https://eprints.whiterose.ac.uk/145123/",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s2",
+       "title": "Minekus et al. 2014, A standardised static in vitro digestion method suitable for food - an international consensus, Food Funct 5:1113 (PMID 24803111)",
+       "url": "https://doi.org/10.1039/c3fo60702j",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s3",
+       "title": "Mulet-Cabero et al. 2020, A standardised semi-dynamic in vitro digestion method suitable for food (PMID 32039430)",
+       "url": "https://doi.org/10.1039/c9fo01293a",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s4",
+       "title": "Menard et al. 2023, Static in vitro digestion model adapted to the general older adult population: an INFOGEST international consensus (PMID 37099034)",
+       "url": "https://doi.org/10.1039/d3fo00535f",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s5",
+       "title": "Review: Assessing food digestion in the elderly using in vitro gastrointestinal models, Adv Food Nutr Res 2025 (PMID 40155086)",
+       "url": "https://doi.org/10.1016/bs.afnr.2024.09.004",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s6",
+       "title": "infogest.org front page",
+       "url": "https://www.infogest.org/",
+       "readMethod": "FULL"
+      }
+     ],
+     "notRead": [
+      "The network's own website cost-infogest.eu (named in s1's acknowledgments): connection failed (no response) from this machine on 2026-12-20; infogest.net also failed. Membership counts, news and release notes there were not read.",
+      "Full text of the 2014, 2020 and 2023 consensus papers (2014 RSC page returned 403; 2020 and 2023 not in Europe PMC open access per EPMC lookup); only abstracts read.",
+      "The original inter-laboratory trial (Egger et al.) and the human-jejunum comparison: claims taken from the protocol's own text, original papers not read.",
+      "Funding or governance of the network after 2015: not stated in anything read."
+     ]
+    },
+    {
+     "id": "dig-hmp",
+     "name": "NIH Human Microbiome Project (HMP) and its Data Analysis and Coordination Center",
+     "url": "https://commonfund.nih.gov/hmp",
+     "oneLine": "A US government project that sequenced the microbes living on and in healthy people (mouth, skin, gut, vagina) and then followed three disease groups over time.",
+     "whatItIs": "The Human Microbiome Project (HMP) was funded by the NIH Common Fund from 2007 to 2016 to build shared resources for studying the microbial communities of the human body. Phase 1 produced reference genomes and a profile of the microbiome of 300 healthy adults; phase 2 (the integrative HMP, iHMP) combined sequencing with host and metabolite measurements over time in pregnancy and preterm birth, inflammatory bowel disease and prediabetes. Its data live in a data coordination centre.",
+     "questions": [
+      {
+       "text": "What does the microbiome of healthy people look like, and how much do healthy people differ from each other?",
+       "src": [
+        "s2",
+        "s1"
+       ]
+      },
+      {
+       "text": "How do microbiome and host change together over time in pregnancy, inflammatory bowel disease and prediabetes?",
+       "src": [
+        "s4",
+        "s1"
+       ]
+      },
+      {
+       "text": "Which microbial strains, functions and time dynamics are stable or personal across body sites?",
+       "src": [
+        "s3"
+       ]
+      }
+     ],
+     "achievements": [
+      {
+       "text": "2012: the project encountered an estimated 81-99% of the genera, enzyme families and community configurations of the healthy Western microbiome; metabolic pathway carriage was stable across individuals despite varying community structure",
+       "src": [
+        "s2"
+       ]
+      },
+      {
+       "text": "2017: 1,631 new metagenomes (2,355 total) from 265 individuals; strain-level analysis found body-site-specific subspecies clades; pathways sorted into universal, human-enriched and site-enriched sets",
+       "src": [
+        "s3"
+       ]
+      },
+      {
+       "text": "By end of 2017 HMP investigators had published over 650 papers cited over 70,000 times (Common Fund's own count)",
+       "src": [
+        "s1"
+       ]
+      },
+      {
+       "text": "Sequenced about 3,000 reference bacterial genomes; profile of over 300 healthy humans; iHMP datasets in preterm birth, inflammatory bowel disease and prediabetes",
+       "src": [
+        "s1"
+       ]
+      }
+     ],
+     "maintenance": {
+      "summary": "Common Fund page last reviewed 2025-07-11 and states it is an archive that will not be updated regularly; iHMP papers published May 2019",
+      "rows": {
+       "lastRelease": "Common Fund page last reviewed 2025-07-11 and states it is an archive that will not be updated regularly; iHMP papers published May 2019",
+       "versionOrDate": "Program funded 2007-2016 (s1); phase 2 papers 2019 (s4)",
+       "cadence": "Not maintained as a program: 'transitioned from Common Fund support'",
+       "fundingStated": "NIH Common Fund 2007 to 2016; the 2017 and 2012 papers list many NIH grants (e.g. U54DK102557, U54HG004969, U54HG004973, U54AI084844, U54HG004968, U54HG003079) in their acknowledgments"
+      },
+      "src": [
+       "s1",
+       "s3",
+       "s2"
+      ]
+     },
+     "orgs": [
+      "Department of Biostatistics, Harvard T.H. Chan School of Public Health, and the Broad Institute, Boston/Cambridge MA, USA",
+      "Harvard T.H. Chan School of Public Health and the Broad Institute",
+      "National Human Genome Research Institute, NIH, Bethesda MD, USA",
+      "Institute for Genome Sciences, University of Maryland School of Medicine, Baltimore MD, USA",
+      "The Jackson Laboratory for Genomic Medicine, Farmington CT, USA",
+      "Virginia Commonwealth University, Richmond VA, USA",
+      "Stanford University School of Medicine, USA"
+     ],
+     "peopleLine": "8 people named on the project's own pages, at 7 institutions",
+     "limits": [
+      "Healthy cohort is described as the healthy Western microbiome; ethnic/racial background was among the strongest associations with microbes and pathways",
+      "The Common Fund page is an archive and will not be updated regularly; microbiome funding moved to other NIH institutes",
+      "Stool and body-site sampling only: the small intestine and mucosa, where digestion and absorption happen, are not sampled (ours: none of the cohorts read describe small-intestinal sampling)",
+      "The 2012 paper's data URL, http://hmpdacc.org, now serves unrelated casino advertising (observed 2026-12-20); we did not determine why"
+     ],
+     "sources": [
+      {
+       "id": "s1",
+       "title": "NIH Common Fund: Human Microbiome Project (HMP) program page",
+       "url": "https://commonfund.nih.gov/hmp",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s2",
+       "title": "Human Microbiome Project Consortium 2012, Structure, function and diversity of the healthy human microbiome, Nature (PMC3564958)",
+       "url": "https://doi.org/10.1038/nature11234",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s3",
+       "title": "Lloyd-Price et al. 2017, Strains, functions and dynamics in the expanded Human Microbiome Project, Nature (PMC5831082, CC BY)",
+       "url": "https://doi.org/10.1038/nature23889",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s4",
+       "title": "Integrative HMP (iHMP) Research Network Consortium 2019, The Integrative Human Microbiome Project, Nature (PMC6784865, CC BY)",
+       "url": "https://doi.org/10.1038/s41586-019-1238-8",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s5",
+       "title": "hmpdacc.org front page and robots file",
+       "url": "https://www.hmpdacc.org/",
+       "readMethod": "FULL"
+      }
+     ],
+     "notRead": [
+      "portal.hmpdacc.org (the current data portal): returns a JavaScript application shell ('Javascript is required'), content not read; whether it is the official DCC site is not verified by us.",
+      "Whole-paper reading of the 2012, 2017 and 2019 papers: only abstracts and selected passages read, so methods claims are limited to those.",
+      "Common Fund 'program publications', 'databases/libraries' and 'highlights' sub-pages, news archive and the HMP videocast: not opened.",
+      "Roles of individuals within the DCC: not stated on any page read; corresponding-author roles come from the paper author lists.",
+      "Data-use terms of the DCC portal: not read."
+     ]
+    },
+    {
+     "id": "dig-vmh",
+     "name": "Virtual Metabolic Human (VMH) with the AGORA2 gut-microbe models",
+     "url": "https://www.vmh.life",
+     "oneLine": "A free website linking maps of human metabolism, thousands of gut-microbe metabolic models, foods and diseases so you can simulate who makes what from a meal.",
+     "whatItIs": "The Virtual Metabolic Human database links genome-scale metabolic reconstructions (computer models listing every enzyme reaction an organism can do) of humans and of human gut microbes with nutrition, disease and microbiome data, and offers online tools, a diet designer and a documented programming interface. AGORA2, its gut-microbe collection, models 7,302 strains including how they transform drugs.",
+     "questions": [
+      {
+       "text": "How do human and gut-microbe metabolism connect with nutrition and disease, in a form a computer can simulate?",
+       "src": [
+        "s2",
+        "s1"
+       ]
+      },
+      {
+       "text": "Can strain-resolved microbe models predict drug conversion and personalised metabolic outputs from a person's microbiome?",
+       "src": [
+        "s4"
+       ]
+      }
+     ],
+     "achievements": [
+      {
+       "text": "2019 database paper: 5,180 unique metabolites, 17,730 reactions, 3,695 human genes, 255 Mendelian diseases, 818 microbes, 632,685 microbial genes and 8,790 food items; entities connected to 57 other web resources",
+       "src": [
+        "s2"
+       ]
+      },
+      {
+       "text": "AGORA2: 7,302 strains, drug degradation and biotransformation for 98 drugs; accuracy 0.72 to 0.84 against three independent experimental datasets and 0.81 for known drug transformations",
+       "src": [
+        "s4"
+       ]
+      },
+      {
+       "text": "AGORA2 applied to gut microbiomes of 616 patients with colorectal cancer and controls: predicted drug-conversion potential varied greatly between people and correlated with age, sex, body mass index and disease stage",
+       "src": [
+        "s4"
+       ]
+      }
+     ],
+     "maintenance": {
+      "summary": "Site page carries '(c) 2026 by ThieleLab/FlemingLab @ DMTC' and lists AGORA2 and APOLLO as current microbe resources; a precise release date was not stated on the pages read",
+      "rows": {
+       "lastRelease": "Site page carries '(c) 2026 by ThieleLab/FlemingLab @ DMTC' and lists AGORA2 and APOLLO as current microbe resources; a precise release date was not stated on the pages read",
+       "versionOrDate": "Database paper 2019 (NAR); AGORA2 paper 2023 (Nat Biotechnol)",
+       "cadence": "Not stated; content updates integrated after user feedback per the 2019 paper's data-availability statement",
+       "fundingStated": "2019 paper: Luxembourg National Research Fund (ATTRACT FNR/A12/01 for open-access charge), European Research Council grant 757922 (to I. Thiele), Art2Cure ASBL support for ReconMaps. AGORA2: ERC 757922 and US National Institute on Aging grants 1RF1AG058942 and 1U19AG063744, among others"
+      },
+      "src": [
+       "s2",
+       "s4"
+      ]
+     },
+     "orgs": [
+      "Luxembourg Centre for Systems Biomedicine, University of Luxembourg",
+      "Luxembourg Centre for Systems Biomedicine and Leiden Academic Centre for Drug Research",
+      "School of Medicine and Ryan Institute, University of Galway, Ireland"
+     ],
+     "peopleLine": "4 people named on the project's own pages, at 3 institutions",
+     "limits": [
+      "Models are predictions: AGORA2 accuracy is 0.72-0.84 against experiments, and the site has a 'Prediction QC' tool to flag artefacts from unsupported exchanges",
+      "Disclaimer on the site: for research purposes only",
+      "Models describe what genes allow, not what is actually expressed in a person's gut; no absorption measurements (ours, from how reconstructions work as described in s2)"
+     ],
+     "sources": [
+      {
+       "id": "s1",
+       "title": "VMH home page (vmh.life), plain curl text of the single-page application front page",
+       "url": "https://www.vmh.life/",
+       "readMethod": "FULL"
+      },
+      {
+       "id": "s2",
+       "title": "Noronha et al. 2019, The Virtual Metabolic Human database, Nucleic Acids Res 47:D614 (PMC6323901, CC BY)",
+       "url": "https://doi.org/10.1093/nar/gky992",
+       "readMethod": "ABSTRACT"
+      },
+      {
+       "id": "s4",
+       "title": "Heinken et al. 2023, Genome-scale metabolic reconstruction of 7,302 human microorganisms for personalized medicine, Nat Biotechnol (PMC10497413, CC BY)",
+       "url": "https://doi.org/10.1038/s41587-022-01628-0",
+       "readMethod": "ABSTRACT"
+      }
+     ],
+     "notRead": [
+      "vmh.life About, Statistics, How to cite, FAQ, API documentation and release notes: single-page app views not opened.",
+      "Whole-paper reading of the 2019 and 2023 papers (only abstract plus funding, affiliation and availability passages).",
+      "Formal data licence and usage terms.",
+      "Current counts of metabolites, reactions and microbes on the live site: only the 2019 counts and the 2023 AGORA2 count were read.",
+      "Dates of AGORA2/APOLLO releases and any release-note history."
+     ]
+    }
+   ]
   }
  ]
 }

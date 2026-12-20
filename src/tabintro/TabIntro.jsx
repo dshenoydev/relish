@@ -24,15 +24,19 @@ function forced() {
 }
 const still = () => !forced() && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const done = (key) => window.dispatchEvent(new CustomEvent("relish:tabintro-done", { detail: { key } }));
+// The full intro plays by itself for AUTO ms, then waits: "Scroll to keep going". From there the scroll position of the
+// track drives the rest of the timeline, so a reader can go slowly, stop, or scroll to the end. Tap or Esc still skips.
+const AUTO = 1600;
 
 export default function TabIntro() {
   const { pathname } = useLocation();
   const [run, setRun] = useState(null);          // { id, key, scene, mode: "full" | "short" | "still" }
   const [fact, setFact] = useState(0);
   const [leaving, setLeaving] = useState(false);
-  const canvas = useRef(null), last = useRef(null), count = useRef(0);
+  const [phase, setPhase] = useState("auto");    // "auto" plays by itself; "scroll" waits for the reader
+  const canvas = useRef(null), track = useRef(null), last = useRef(null), count = useRef(0);
 
-  const start = (key, scene, mode) => { setFact(0); setLeaving(false); setRun({ id: ++count.current, key, scene, mode }); };
+  const start = (key, scene, mode) => { setFact(0); setLeaving(false); setPhase("auto"); setRun({ id: ++count.current, key, scene, mode }); };
   const end = () => setLeaving(true);
 
   // decide what to play when the address changes
@@ -67,24 +71,29 @@ export default function TabIntro() {
     if (!run) return undefined;
     const c = canvas.current, g = c.getContext("2d"), pal = palette(), { scene, mode } = run;
     const hold = Number(query().get("at")) || 0, total = mode === "short" ? SHORT : FULL;
-    let raf = 0, t0 = 0, W = 0, H = 0, shown = -1;
+    let raf = 0, t0 = 0, W = 0, H = 0, shown = -1, waiting = false, prog = 0;
     preload(scene, pal);
     const size = () => { const r = Math.min(window.devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); scene._grid = null; };
+    const tr = track.current;
+    const onScroll = () => { if (!tr) return; const max = tr.scrollHeight - tr.clientHeight; prog = max > 0 ? Math.min(1, tr.scrollTop / max) : 0; };
+    tr?.addEventListener("scroll", onScroll, { passive: true });
     const frame = (now) => {
       if (!t0) t0 = now;
-      const t = mode === "still" ? FULL : hold || now - t0;
+      const elapsed = now - t0;
+      if (mode === "full" && !hold && !waiting && elapsed >= AUTO) { waiting = true; setPhase("scroll"); }
+      const t = mode === "still" ? FULL : hold || (waiting ? AUTO + prog * (FULL - AUTO) : elapsed);
       draw(g, scene, t, W, H, pal, mode === "still" ? "full" : mode);
       const n = scene.facts.length, f = mode === "full" ? Math.min(n - 1, Math.floor((t / (FULL - 700)) * n)) : 0;
       if (f !== shown) { shown = f; setFact(f); }
       if (mode === "still") { if (scene.actors.some((a) => a.img) && now - t0 < 1200) raf = requestAnimationFrame(frame); return; }
-      if (!hold && t >= total) { end(); return; }
+      if (!hold && t >= total) { end(); return; }   // scrolled to the end, or the timed end of a short intro
       raf = requestAnimationFrame(frame);
     };
     size(); window.addEventListener("resize", size);
     raf = requestAnimationFrame(frame);
     const key = (ev) => { if (ev.key === "Escape") end(); };
     document.addEventListener("keydown", key);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); document.removeEventListener("keydown", key); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); tr?.removeEventListener("scroll", onScroll); document.removeEventListener("keydown", key); };
   }, [run]);
 
   // leave: fade out, then hand over to the tour
@@ -100,6 +109,12 @@ export default function TabIntro() {
       {run && (
         <div className={`ti ti-${run.mode}${leaving ? " ti-out" : ""}`} key={run.id} onClick={end} data-no-gloss>
           <canvas ref={canvas} aria-hidden="true" />
+          {run.mode === "full" && (
+            <div ref={track} className="ti-track" style={{ overflowY: phase === "scroll" ? "auto" : "hidden" }} aria-hidden="true">
+              <div className="ti-spacer" />
+            </div>
+          )}
+          {run.mode === "full" && phase === "scroll" && <p className="ti-hint" aria-hidden="true">Scroll to keep going</p>}
           <div className="ti-head" aria-hidden="true">
             <span className="ti-kicker">{s.kicker}</span>
             <span className="ti-title">{s.title}</span>

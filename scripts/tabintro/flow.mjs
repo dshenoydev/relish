@@ -26,8 +26,12 @@ const calmOnTop = await c.ev(`(() => { const b = document.querySelector(".calm-b
 ok("the overstimulated button stays reachable during the intro", calmOnTop === true, String(calmOnTop));
 const overlap = await c.ev(`(() => { const a = document.querySelector(".ti-skip")?.getBoundingClientRect(), b = document.querySelector(".calm-btn")?.getBoundingClientRect(); if (!a || !b) return "missing"; return !(a.right < b.left || b.right < a.left || a.bottom < b.top || b.bottom < a.top); })()`);
 ok("Skip does not sit under the overstimulated button", overlap === false, String(overlap));
-const gone = await until(".ti", false, 7000); const total = Date.now() - t0;
-ok("it ends by itself within 3 to 5.5 seconds", gone >= 0 && total > 3000 && total < 5800, `${total} ms from navigation`);
+// since 2026-12-20 the full intro plays itself for about 1.6 s, then waits: "Scroll to keep going". Scrolling to the end ends it.
+const waits = await until(".ti-hint", true, 4000);
+ok("it plays itself, then waits for the reader to scroll", waits >= 0);
+await c.ev(`(() => { const t = document.querySelector(".ti-track"); if (t) t.scrollTop = t.scrollHeight; })()`);
+const gone = await until(".ti", false, 5000); const total = Date.now() - t0;
+ok("scrolling to the end ends it", gone >= 0 && total < 9000, `${total} ms from navigation`);
 
 // 2. the tour follows, once
 const tour = await until(".tt", true, 3500);

@@ -53,7 +53,11 @@ export default function Tour() {
     if (!el) { if (at < stops.length - 1) setAt(at + 1); else setStops(null); return undefined; }
     const r0 = el.getBoundingClientRect();
     if (r0.top < 70 || r0.bottom > window.innerHeight - 200) el.scrollIntoView({ block: "center", behavior: "auto" });
+    // a menu open on top of the page (src/ui/TopBar.jsx) covers what the pointer points at: pause the tour until it closes
+    const menuOpen = () => !!document.querySelector("details.rl-menu[open]");
+    const sync = () => (menuOpen() ? setBox(null) : place());
     const place = () => {
+      if (menuOpen()) { setBox(null); return; }
       const r = el.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, w = Math.min(304, W - 19), h = 190;
       const below = r.bottom + 12 + h < H || r.top < h + 12;
       setBox({
@@ -62,10 +66,11 @@ export default function Tour() {
       });
     };
     place();
-    window.addEventListener("scroll", place, { passive: true }); window.addEventListener("resize", place);
+    window.addEventListener("scroll", sync, { passive: true }); window.addEventListener("resize", sync);
+    document.addEventListener("toggle", sync, true); // a menu opening or closing (toggle does not bubble)
     const key = (ev) => { if (ev.key === "Escape") setStops(null); };
     document.addEventListener("keydown", key);
-    return () => { window.removeEventListener("scroll", place); window.removeEventListener("resize", place); document.removeEventListener("keydown", key); };
+    return () => { window.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); document.removeEventListener("toggle", sync, true); document.removeEventListener("keydown", key); };
   }, [stops, at]);
 
   if (!stops || !box) return null;

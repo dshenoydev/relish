@@ -1,0 +1,13 @@
+/* the enlarged picture of a glossary card (Term.jsx): it pops out of the card, above the page and the card stack */
+.gl-pop-zoom { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; line-height: 0; }
+.gl-pop-zoom img { border-radius: 8px; }
+.gl-pop-zoom:focus-visible { outline: 3px solid var(--rl-accent, #1f3d2e); outline-offset: 2px; }
+.gl-zoom { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 3.5rem 1rem 1.5rem; background: #000c; cursor: zoom-out; }
+.gl-zoom figure { margin: 0; display: grid; justify-items: center; gap: .6rem; max-width: min(100%, 44rem); }
+.gl-zoom img { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; object-fit: contain; border-radius: 12px; background: #fff; }
+.gl-zoom figcaption { color: #fff; font: 500 .85rem/1.35 "Manrope", system-ui, sans-serif; text-align: center; }
+.gl-zoom figcaption a { color: #fff; }
+.gl-zoom-x { position: absolute; top: max(.8rem, env(safe-area-inset-top)); right: max(.8rem, env(safe-area-inset-right)); min-width: 2.75rem; min-height: 2.75rem; border-radius: 99px; border: 1px solid #fff; background: #000; color: #fff; font: 600 .92rem "Manrope", system-ui, sans-serif; cursor: pointer; }
+.gl-zoom-x:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+html[data-contrast="high"] .gl-zoom { background: #fff; }
+html[data-contrast="high"] .gl-zoom figcaption, html[data-contrast="high"] .gl-zoom figcaption a, html[data-contrast="high"] .gl-zoom-x { color: #000; background: #fff; border-color: #000; }

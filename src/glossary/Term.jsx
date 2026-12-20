@@ -10,6 +10,7 @@ import { BY_ID, KIND } from "./data.js";
 import { glossify } from "./glossify.jsx";
 import Figure from "./figures.jsx";
 import "./glossary.css";
+import "./zoom.css";
 
 let stack = []; // [{ uid, id, anchor, pinned }], oldest first; anchor = anything with getBoundingClientRect()
 const subs = new Set();
@@ -67,9 +68,12 @@ export function TermHost() {
   const s = useSyncExternalStore(subscribe, get, () => NONE);
   useEffect(() => {
     if (!s.length) return undefined;
-    const key = (ev) => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeFrom(stack.length - 1, true); } };
+    const key = (ev) => {
+      if (document.querySelector(".gl-zoom")) return; // Esc closes the enlarged picture first (Zoom), then the card
+      if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeFrom(stack.length - 1, true); }
+    };
     const down = (ev) => {
-      if (ev.target.closest?.(".gl-term")) return;
+      if (ev.target.closest?.(".gl-term, .gl-zoom")) return; // a picture enlarged from a card is not a tap away from it
       const card = ev.target.closest?.(".gl-pop");
       closeFrom(card ? +card.dataset.depth + 1 : 0);
     };
@@ -78,6 +82,26 @@ export function TermHost() {
   }, [s.length]);
   if (!s.length) return null;
   return createPortal(s.map((x, i) => <Card key={x.uid + i} {...x} depth={i} top={i === s.length - 1} />), document.body);
+}
+
+// The enlarged picture: it pops out of the card to the middle of the screen. A tap anywhere, Esc or the close button
+// ends it. The card under it stays open. Credit and link stay with the picture.
+function Zoom({ src, alt, caption, onClose }) {
+  useEffect(() => {
+    const key = (ev) => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); onClose(); } };
+    document.addEventListener("keydown", key, true);
+    return () => document.removeEventListener("keydown", key, true);
+  }, [onClose]);
+  return createPortal(
+    <div className="gl-zoom" role="dialog" aria-modal="true" aria-label={`${alt}, enlarged`} onClick={onClose}>
+      <figure>
+        <img src={src} alt={alt} decoding="async" />
+        <figcaption>{caption}</figcaption>
+      </figure>
+      <button type="button" className="gl-zoom-x" onClick={onClose}>Close picture</button>
+    </div>,
+    document.body,
+  );
 }
 
 // terms with a layered page of their own (src/deepterms)
@@ -94,6 +118,8 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
   const [pos, setPos] = useState(null);
   const k = KIND[e.kind] || KIND.food;
   const close = useCallback(() => closeFrom(depth, true), [depth]);
+  const [zoom, setZoom] = useState(false);
+  const unzoom = useCallback(() => setZoom(false), []);
 
   useLayoutEffect(() => {
     let raf = 0;
@@ -128,10 +154,13 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
       {e.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {deeper(e.connotation, e.id)}</p>}
       {e.image && (
         <figure className="gl-pop-fig">
-          <img src={e.image} alt="" loading="lazy" decoding="async" width="96" height="72" />
+          <button type="button" className="gl-pop-zoom" aria-label={`Enlarge the picture: ${e.term}`} onClick={() => setZoom(true)}>
+            <img src={e.image} alt="" loading="lazy" decoding="async" width="96" height="72" />
+          </button>
           <figcaption>{e.imagePage ? <a href={e.imagePage} target="_blank" rel="noopener noreferrer">{e.imageCredit}</a> : e.imageCredit}</figcaption>
         </figure>
       )}
+      {zoom && e.image && <Zoom src={e.image} alt={e.term} caption={e.imagePage ? <a href={e.imagePage} target="_blank" rel="noopener noreferrer">{e.imageCredit}</a> : e.imageCredit} onClose={unzoom} />}
       {DEEP[e.id] && <p><Link className="gl-pop-deep" to={`/deep/niacin#${DEEP[e.id]}`} onClick={closeAll}>Go deeper <Icon name="arrow" size={14} /></Link></p>}
       {(internal.length > 0 || external.length > 0) && (
         <ul className="gl-pop-links">

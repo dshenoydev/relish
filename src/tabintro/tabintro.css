@@ -34,3 +34,9 @@ html:is([data-intro=""], :not([data-intro])) .rl-menu-intro { display: none; }
 .tt button.tt-next { background: var(--rl-accent, #1f3d2e); color: var(--rl-accent-ink, #fff); border-color: var(--rl-accent, #1f3d2e); }
 .tt .tt-never { border: 0; text-decoration: underline; padding: .4rem .2rem; min-height: 2.75rem; font-weight: 500; font-size: .82rem; }
 html[data-contrast="high"] .tt button.tt-next { background-color: #000 !important; color: #fff !important; }
+
+/* the full intro's scroll track: it sits over the picture, transparent, and its length is what the reader scrolls through */
+.ti-track { position: absolute; inset: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.ti-spacer { height: 300%; }
+.ti-hint { position: absolute; left: 0; right: 0; bottom: max(1.1rem, env(safe-area-inset-bottom)); margin: 0; text-align: center; font: 600 .86rem "Manrope", system-ui, sans-serif; opacity: .75; pointer-events: none; animation: ti-bob 1.6s ease-in-out infinite; }
+@keyframes ti-bob { 50% { transform: translateY(.3rem); } }

@@ -2,6 +2,10 @@
 - LIVE v2: src/content/searchLines.json typed in FinderBox (test: scripts/articles/test-search-lines.mjs); src/articles/NextStep.jsx (localStorage relish.start.firstRead), below the care line.
 - Workers relish-atlas (Atlas + competitors) and relish-intros (per-tab intros + tour): docs/worker-notes.md; I merge their commits and own the live v2 home.
 
+## 2026-12-20 resume (after storage upgrade and zed-to-vscode move)
+- Nothing of ours was running. Resumed and finished: three nutrient entries brought into line with full-text reviews (phosphorus "cannot cut" phytate; arachidonic acid milk level "debated" with the 2020 review cited; ergothioneine: red cells -> white cells and young red-cell precursors, arthritis link "did not replicate", Crohn's signal traced to IRF1). Live on v2 and og, checked at 390 px, 0 errors.
+- Still open: a11y baseline fails on v2 (16 small targets on /nutrients/beta-carotene, 12 on /plate, 4 small inputs on /atlas, 1 contrast on /play; keyboard issues on /play and /plate/build); relish-atlas wave (anatomy + digestion snapshots, people cards in private devdash); Diya's illustration samples; success-stories candidate list.
+
 ## 2026-12-19 late: worker merges live on v2 (integrator)
 - Live: 27 tap-to-deepen reference cards /deep/<id> (all load at 390, check.py 0 problems), tab intros + first-visit tour, /fields, calm-panel focus fix, /home-diya and /home-next (docs/home-parity.md). Montage only at /plate?intro=1.
 - Held: /fields snapshot (abstract-only sources; shows with ?draft); atlas devdash competitor commit 258992b (internal critiques; take into the private dashboard only, repo is public if pushed); a11y /design pages (not merged, not asked).

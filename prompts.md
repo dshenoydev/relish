@@ -811,3 +811,7 @@ Also, on the phone version of the page, the search bar to say, "It's dark at 4 p
 His words: "Just confirming the "next" home page contains all of the core features in this feature branch home page; https://feat-nutrient-atlas.relish-nutrient-atlas.pages.dev/ Maybe one version that's a one:one upgrade + addnl esthetics and sources and UI/UX psychology boosted, as well as upgrading the next home page to incorporate all of these elements"
 
 Done: parity table `docs/home-parity.md`; version A `/home-diya` (feature-branch design plus additions); `/home-next` gaps closed; calm button no longer covers Ask Relish. Live `/` unchanged until Amit and Diya pick.
+
+## 2026-12-20: resume after the storage upgrade (relayed by master-session-maker-ae)
+"Amit says: resume everything. Read your STATE.md, restart anything of yours that was running (check first that it is not already running), and carry on from where you stopped. If you were finished and only owed a closing email, send it and park." (the master's wording)
+Nothing of ours was running. Carried on: phosphorus, arachidonic acid and ergothioneine entries brought into line with the full texts the card writers read.

@@ -2626,7 +2626,859 @@
    "id": "digestion",
    "name": "Digestion and absorption",
    "lede": "How food is broken down, absorbed and moved: from mouth to gut microbes.",
-   "coverage": "Three resources so far; the literature snapshot (known, unknown, unexplained) for this field is still being written, so it is not shown yet.",
+   "coverage": "Three resources so far; coverage not claimed exhaustive (see the snapshot note).",
+   "snap": {
+    "readNote": "Almost all sources are ABSTRACT only (NCBI E-utilities efetch; PubMed MCP not used). One source is FULL: the INFOGEST 2.0 protocol (Brodkorb 2019, author-accepted manuscript), read as text. Some abstracts were read only in their first ~1,500-1,700 characters (noted in the \"says\" lines). FULL is tagged only where open full text was actually read.",
+    "known": [
+     {
+      "name": "SGLT1 and GLUT2: how dietary glucose crosses the gut lining",
+      "layman": "Glucose from starch is pulled into the cells lining the small intestine by a sodium-driven carrier, then passed on to the blood.",
+      "mechanism": "SGLT1 (sodium-D-glucose cotransporter 1) in the brush-border membrane (the fuzzy surface of the lining cells) uses the sodium gradient to drag glucose in; in mice lacking it, glucose-galactose malabsorption develops. High glucose raises SGLT1 and GLUT2 in the membrane, SGLT1 is required for the GLUT2 increase, and SGLT1-positive cells also release the gut hormones GIP and GLP-1 that raise insulin.",
+      "source": {
+       "title": "Na(+)-D-glucose cotransporter SGLT1 is pivotal for intestinal glucose absorption and glucose-dependent incretin secretion.",
+       "journal": "Diabetes",
+       "year": "2012",
+       "url": "https://doi.org/10.2337/db11-1029",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Lactase and the DNA switch that keeps it on after weaning",
+      "layman": "Milk sugar needs one enzyme to be split; most people switch its gene down after childhood, and a few DNA changes keep it on.",
+      "mechanism": "Lactase-phlorizin hydrolase splits lactose into glucose and galactose. A variant (C/T-13910) about 14 kb upstream of the lactase gene LCT associates completely with biochemically verified lactase non-persistence in Finnish families (2002); a 2025 review says such SNPs sit in an LCT enhancer inside the neighbouring MCM6 gene, alter transcription-factor binding and likely prevent the age-related rise in DNA methylation of the enhancer.",
+      "source": {
+       "title": "Identification of a variant associated with adult-type hypolactasia.",
+       "journal": "Nat Genet",
+       "year": "2002",
+       "url": "https://doi.org/10.1038/ng826",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "NPC1L1: the cholesterol door of the intestine (and the target of ezetimibe)",
+      "layman": "Dietary cholesterol does not simply seep in: a specific membrane protein admits it, and a drug blocks that protein.",
+      "mechanism": "NPC1L1 is enriched in the small-intestine brush-border membrane; knockout mice absorb much less cholesterol, and the drug ezetimibe has no effect in them. Cryo-electron-microscopy structures show an open state and a closed state; ezetimibe occludes a tunnel that carries cholesterol into the membrane instead of competing with it (2020).",
+      "source": {
+       "title": "Niemann-Pick C1 Like 1 protein is critical for intestinal cholesterol absorption.",
+       "journal": "Science",
+       "year": "2004",
+       "url": "https://doi.org/10.1126/science.1093131",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "PepT1: absorbing protein as di- and tripeptides",
+      "layman": "Most protein is taken up as tiny two- and three-amino-acid pieces by a proton-driven carrier, which also lets some drugs in.",
+      "mechanism": "PepT1 (SLC15A1), abundant in the intestinal brush border, transports amino acids in the form of di- and tripeptides and accepts structurally similar drugs; the review calls it the hub for oral bioavailability of dietary peptides and peptide-like drugs.",
+      "source": {
+       "title": "Proton Coupled Oligopeptide Transporter 1 (PepT1) Function, Regulation, and Influence on the Intestinal Homeostasis.",
+       "journal": "Compr Physiol",
+       "year": "2018",
+       "url": "https://doi.org/10.1002/cphy.c170038",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Bile acids as hormones: FXR to FGF15/19",
+      "layman": "Bile does more than dissolve fat: in the last part of the small intestine it flips a switch that tells the liver to make less bile.",
+      "mechanism": "Bile acids bind the nuclear receptor FXR in ileal cells, inducing FGF15 (FGF19 in humans); FGF15 travels to the liver, binds FGFR4 and with SHP represses CYP7A1, the rate-limiting enzyme of bile acid synthesis. Mice lacking FGF15 have more CYP7A1 and more faecal bile acid.",
+      "source": {
+       "title": "Fibroblast growth factor 15 functions as an enterohepatic signal to regulate bile acid homeostasis.",
+       "journal": "Cell Metab",
+       "year": "2005",
+       "url": "https://doi.org/10.1016/j.cmet.2005.09.001",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Gut bacteria convert primary to secondary bile acids",
+      "layman": "Only a small share of gut bacteria can chemically trim bile acids made by the liver, and the products act on us.",
+      "mechanism": "Bile salt hydrolysis and hydroxy-group dehydrogenation are widespread among gut anaerobes, but 7-dehydroxylation (which makes secondary bile acids) is restricted to a limited number of anaerobes. A 2022 metagenome analysis identified a cluster of Oscillospiraceae-related bacteria carrying a complete bai operon (the gene set for this step) plus bile salt hydrolase, whose baiE abundance correlated with the secondary-to-primary bile acid ratio.",
+      "source": {
+       "title": "Bile salt biotransformations by human intestinal bacteria.",
+       "journal": "J Lipid Res",
+       "year": "2006",
+       "url": "https://doi.org/10.1194/jlr.R500013-JLR200",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Dietary fibre to short-chain fatty acids (SCFAs)",
+      "layman": "Fibre we cannot digest is fermented by gut bacteria into small acids that feed the gut lining and signal to the body.",
+      "mechanism": "SCFAs (such as butyrate, propionate, acetate) can activate G-protein-coupled receptors on host cells, inhibit histone deacetylases (enzymes that tighten DNA packaging) and serve as energy substrates.",
+      "source": {
+       "title": "From Dietary Fiber to Host Physiology: Short-Chain Fatty Acids as Key Bacterial Metabolites.",
+       "journal": "Cell",
+       "year": "2016",
+       "url": "https://doi.org/10.1016/j.cell.2016.05.041",
+       "readMethod": "ABSTRACT"
+      }
+     },
+     {
+      "name": "Choline to TMA to TMAO: a gut-bacteria-dependent step",
+      "layman": "Gut bacteria can turn choline from food into a compound that is converted to TMAO, which is linked to heart disease risk.",
+      "mechanism": "In 2011, plasma choline, TMAO and betaine predicted cardiovascular risk in a human cohort; in mice, germ-free animals confirmed that dietary choline and gut flora are needed for TMAO production, and flavin monooxygenases are named as an enzymatic source of TMAO. Whether TMAO causes disease is disputed (see o9).",
+      "source": {
+       "title": "Gut flora metabolism of phosphatidylcholine promotes cardiovascular disease.",
+       "journal": "Nature",
+       "year": "2011",
+       "url": "https://doi.org/10.1038/nature09922",
+       "readMethod": "ABSTRACT"
+      }
+     }
+    ],
+    "unknown": [
+     {
+      "area": "What most gut-microbial genes and species actually do",
+      "why": "Metagenomes hold far more protein families than any reference database annotates, and many gut species have never been grown in the lab.",
+      "sources": [
+       {
+        "title": "Unraveling the functional dark matter through global metagenomics.",
+        "journal": "Nature",
+        "year": "2023",
+        "url": "https://doi.org/10.1038/s41586-023-06583-7",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Across 26,931 metagenomes, 1.17 billion protein sequences had no similarity to 102,491 reference genomes or Pfam; clustering gave 106,198 novel families, doubling the number of families from the reference genomes (all habitats, not only gut)."
+       },
+       {
+        "title": "A new genomic blueprint of the human gut microbiota.",
+        "journal": "Nature",
+        "year": "2019",
+        "url": "https://doi.org/10.1038/s41586-019-0965-1",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "92,143 metagenome-assembled genomes from 11,850 human gut microbiomes gave 1,952 uncultured candidate species, a 281% increase in phylogenetic diversity."
+       },
+       {
+        "title": "Human Gut Microbiome: Function Matters.",
+        "journal": "Trends Microbiol",
+        "year": "2018",
+        "url": "https://doi.org/10.1016/j.tim.2017.11.002",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "2018 opinion: the functional repertoire actually contributed to human physiology remains largely unexplored; argues for a most-wanted gene list and high-throughput measurements."
+       }
+      ]
+     },
+     {
+      "area": "What lives in, and what happens in, the small intestine, where absorption happens",
+      "why": "Most human microbiome data come from stool, which comes from the colon; the small intestine is hard to sample.",
+      "sources": [
+       {
+        "title": "Small intestinal microbiota: from taxonomic composition to metabolism.",
+        "journal": "Trends Microbiol",
+        "year": "2024",
+        "url": "https://doi.org/10.1016/j.tim.2024.02.013",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "The small intestinal microbiota has been poorly characterised because of sampling challenges and ethics; evidence suggests five core genera plus segment-specific taxa, and two forms of small intestinal bacterial overgrowth."
+       },
+       {
+        "title": "Beyond stool: sampling context and inferential scope in gut mechanistic studies.",
+        "journal": "Microbiol Mol Biol Rev",
+        "year": "2026",
+        "url": "https://doi.org/10.1128/mmbr.00212-26",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "2026 review: fecal output is not a neutral readout of every gut compartment; stool-based findings do not by themselves localise activity (abstract read to about 1,700 of its characters; the end was cut)."
+       }
+      ]
+     },
+     {
+      "area": "What a \"healthy\" gut microbiome is",
+      "why": "Without a definition of healthy there is no baseline against which to call something dysbiosis.",
+      "sources": [
+       {
+        "title": "What defines a healthy gut microbiome?",
+        "journal": "Gut",
+        "year": "2024",
+        "url": "https://doi.org/10.1136/gutjnl-2024-333378",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "2024 Gut review: the term dysbiosis links imbalances to chronic illness without precision, and it is very difficult to pinpoint an accepted definition of a healthy microbiome or of gut health."
+       },
+       {
+        "title": "Looking for a Signal in the Noise: Revisiting Obesity and the Microbiome.",
+        "journal": "mBio",
+        "year": "2016",
+        "url": "https://doi.org/10.1128/mBio.01018-16",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Even for obesity, pooled studies found a 2.07% difference in Shannon diversity and cross-study classifiers with median accuracy about 57%."
+       }
+      ]
+     },
+     {
+      "area": "In vitro digestion that follows time, host cells, microbes and different people",
+      "why": "The standard test-tube method is static, models healthy adults, and leaves out absorption and the microbiome.",
+      "sources": [
+       {
+        "title": "INFOGEST static in vitro simulation of gastrointestinal food digestion.",
+        "journal": "Nat Protoc",
+        "year": "2019",
+        "url": "https://doi.org/10.1038/s41596-018-0119-1",
+        "readMethod": "FULL",
+        "side": "context",
+        "says": "The static INFOGEST method keeps pH, enzyme activity and the meal-to-fluid ratio constant, the intestine is one phase, so it is unsuitable for kinetics and should only assess end points."
+       },
+       {
+        "title": "A standardised semi-dynamic in vitro digestion method suitable for food - an international consensus.",
+        "journal": "Food Funct",
+        "year": "2020",
+        "url": "https://doi.org/10.1039/c9fo01293a",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "The 2020 semi-dynamic consensus adds gradual acidification, secretion and emptying to the gastric phase to close the gap between static and costly dynamic models."
+       },
+       {
+        "title": "Static in vitro digestion model adapted to the general older adult population: an INFOGEST international consensus.",
+        "journal": "Food Funct",
+        "year": "2023",
+        "url": "https://doi.org/10.1039/d3fo00535f",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "The 2023 consensus found older adults have slower gastric emptying, higher stomach pH, lower enzyme activity and lower bile salt concentration, so the adult model is not relevant for them."
+       },
+       {
+        "title": "Assessing food digestion in the elderly using in vitro gastrointestinal models.",
+        "journal": "Adv Food Nutr Res",
+        "year": "2025",
+        "url": "https://doi.org/10.1016/bs.afnr.2024.09.004",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "2025 review: models still struggle to mimic the interplay between digestion and the gut microbiome."
+       }
+      ]
+     },
+     {
+      "area": "How food structure sets the energy and nutrients we actually extract",
+      "why": "Calories on labels come from composition-only (Atwater) factors that ignore structure.",
+      "sources": [
+       {
+        "title": "Discrepancy between the Atwater factor predicted and empirically measured energy values of almonds in human diets.",
+        "journal": "Am J Clin Nutr",
+        "year": "2012",
+        "url": "https://doi.org/10.3945/ajcn.112.035782",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "In 18 adults, almonds provided 4.6 +/- 0.8 kcal/g measured against 6.0-6.1 kcal/g predicted by Atwater factors, a 32% overestimate."
+       },
+       {
+        "title": "Food processing and structure impact the metabolizable energy of almonds.",
+        "journal": "Food Funct",
+        "year": "2016",
+        "url": "https://doi.org/10.1039/c6fo01076h",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Whole natural almonds 4.42, roasted 4.86, chopped 5.04 kcal/g, almond butter 6.53 kcal/g (close to predicted); authors attribute the difference partly to hardness and larger particles inhibiting lipid release."
+       },
+       {
+        "title": "How food structure and processing govern metabolizable energy: a critical review of the food-matrix determinants of energy availability and the limits of the Atwater accounting.",
+        "journal": "Food Res Int",
+        "year": "2026",
+        "url": "https://doi.org/10.1016/j.foodres.2026.120693",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "2026 review: structure and processing can move metabolizable energy away from Atwater values; for tree nuts, from about 5% below (pistachio) to over 30% below (whole almonds), explained by matrix integrity and lipid encapsulation (abstract read to about 1,500 of 1,844 characters)."
+       }
+      ]
+     }
+    ],
+    "unexplained": [
+     {
+      "bin": "no idea",
+      "title": "Why is the microbiome-obesity link so faint in people when it is so strong in mice?",
+      "observation": "Faecal microbiota from obese-lean twin pairs transferred the body-mass difference to germ-free mice, and cohousing with the lean-twin microbiota rescued it. In humans, pooling 10 studies gave only small associations (about 2% difference in Shannon diversity) and cross-study prediction accuracy near chance; the Bacteroidetes/Firmicutes ratio showed no pooled association.",
+      "candidates": [
+       "None leading. Candidates in general discussion (ours, not tested head-to-head in the sources read): diet and medication confounding, transit time, mouse-specific biology, differences in how studies were done."
+      ],
+      "evidence": [
+       {
+        "title": "Gut microbiota from twins discordant for obesity modulate metabolism in mice.",
+        "journal": "Science",
+        "year": "2013",
+        "url": "https://doi.org/10.1126/science.1241214",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Increased adiposity and metabolic phenotypes were transmissible to germ-free mice, diet-dependent, and prevented by cohousing; invasion of specific Bacteroidetes correlated with rescue."
+       },
+       {
+        "title": "Looking for a Signal in the Noise: Revisiting Obesity and the Microbiome.",
+        "journal": "mBio",
+        "year": "2016",
+        "url": "https://doi.org/10.1128/mBio.01018-16",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "Across 10 studies, only 1 had power to detect a 5% diversity difference; pooled difference 2.07%; random forest trained on one data set predicted the others with median accuracy 56.68%; no signal for Bacteroidetes/Firmicutes ratio."
+       }
+      ],
+      "test": "Ours: a 10-12 week controlled-feeding crossover in about 60 adults with matched diet and stool transit time measured, plus gnotobiotic mice colonised with each person's microbiota fed the same diet; readouts are body fat and microbial metabolites. If the microbiome matters in people, mouse and human responses to the same donor microbiota should correlate across donors; if not, the mouse effect is not predictive. Cost: several hundred thousand dollars, about a year."
+     },
+     {
+      "bin": "no idea",
+      "title": "What do the billion unannotated microbial proteins do for digestion?",
+      "observation": "Reference-free clustering of 26,931 metagenomes found 1.17 billion protein sequences with no similarity to reference genomes, forming 106,198 new families; in the gut, 1,952 species were known only from assembled DNA. Which of these chop food, transport nutrients or signal to us is unknown.",
+      "candidates": [
+       "None leading; a most-wanted gene list and high-throughput assays are proposed rather than hypotheses about function (2018 review)."
+      ],
+      "evidence": [
+       {
+        "title": "Unraveling the functional dark matter through global metagenomics.",
+        "journal": "Nature",
+        "year": "2023",
+        "url": "https://doi.org/10.1038/s41586-023-06583-7",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "106,198 novel protein families with taxonomic, habitat and gene-neighbourhood annotation; structures predicted where sequence diversity allowed."
+       },
+       {
+        "title": "A new genomic blueprint of the human gut microbiota.",
+        "journal": "Nature",
+        "year": "2019",
+        "url": "https://doi.org/10.1038/s41586-019-0965-1",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Uncultured species encode hundreds of newly identified biosynthetic gene clusters and distinctive functional capacity that might explain why they are hard to grow."
+       },
+       {
+        "title": "Human Gut Microbiome: Function Matters.",
+        "journal": "Trends Microbiol",
+        "year": "2018",
+        "url": "https://doi.org/10.1016/j.tim.2017.11.002",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "The functional repertoire actually contributed to human physiology remains largely unexplored."
+       }
+      ],
+      "test": "Ours: pick 200 gut-associated unknown families by gene neighbourhood near sugar or bile-acid genes, express each in E. coli, and screen against a panel of dietary glycans and bile acids with mass spectrometry. Controls: empty vector and known enzymes. Positive if product peaks appear versus control. Cost about $50k and 4-6 months at an academic lab; expected hit rate unknown."
+     },
+     {
+      "bin": "no idea",
+      "title": "Does the gut microbiome change mood in people, and by which route?",
+      "observation": "In 1,054 people from the Flemish Gut Flora Project, butyrate-producing Faecalibacterium and Coprococcus associated with better quality of life and Coprococcus and Dialister were depleted in depression, but human evidence is correlational; routes proposed from animal work include the immune system, tryptophan metabolism, the vagus nerve and microbial metabolites.",
+      "candidates": [
+       "SCFAs, tryptophan metabolites, vagal signalling and immune routes (listed in a 2019 review) - none shown to cause the human association in the sources read."
+      ],
+      "evidence": [
+       {
+        "title": "The neuroactive potential of the human gut microbiota in quality of life and depression.",
+        "journal": "Nat Microbiol",
+        "year": "2019",
+        "url": "https://doi.org/10.1038/s41564-018-0337-x",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Population-scale association of butyrate producers with quality of life; catalogue of neuroactive potential; microbial GABA production potential indicated in depression; emphasises confounders such as antidepressants."
+       },
+       {
+        "title": "The Microbiota-Gut-Brain Axis.",
+        "journal": "Physiol Rev",
+        "year": "2019",
+        "url": "https://doi.org/10.1152/physrev.00018.2018",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "The axis operates via the immune system, tryptophan metabolism, the vagus nerve and enteric nervous system, with SCFAs among the mediators; animal models have been paramount (abstract read in part)."
+       }
+      ],
+      "test": "Ours: randomised double-blind trial of a defined butyrate-producing consortium or butyrate enteric capsule versus placebo in about 150 adults with mild depression for 12 weeks; readouts are validated mood scale, stool and plasma SCFAs, and vagal-tone measures. If gut butyrate drives mood, change in mood should track change in plasma butyrate; null otherwise. Cost about $1M, 18 months."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "Why does the same meal cause very different blood sugar and fat responses in different people?",
+      "observation": "Identical meals gave glucose-response coefficient of variation of 68% and triglyceride 103% across 1,002 people; models predict well (r = 0.77 glucose) but explained variance is split: for glycaemia meal macronutrients 15.4% and microbiome 6.0%; for triglycerides microbiome 7.1% and macronutrients 3.6%.",
+      "candidates": [
+       "Gut microbiome composition and function (the 2015 prediction model includes it)",
+       "Genetics (modest: 9.5% glucose, 0.8% triglyceride)",
+       "Meal context, sleep, exercise and prior meals (PREDICT measured them)",
+       "Baseline microbiota diversity, which in another trial separated immune responses to fibre"
+      ],
+      "evidence": [
+       {
+        "title": "Personalized Nutrition by Prediction of Glycemic Responses.",
+        "journal": "Cell",
+        "year": "2015",
+        "url": "https://doi.org/10.1016/j.cell.2015.11.001",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "800 people, 46,898 meals; a machine-learning model with microbiota features predicted personal glycaemic response; a blinded dietary trial based on it lowered postprandial responses."
+       },
+       {
+        "title": "Human postprandial responses to food and potential for precision nutrition.",
+        "journal": "Nat Med",
+        "year": "2020",
+        "url": "https://doi.org/10.1038/s41591-020-0934-0",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Variance split among macronutrients, microbiome, genetics and meal context as above; US validation cohort of 100."
+       },
+       {
+        "title": "Gut-microbiota-targeted diets modulate human immune status.",
+        "journal": "Cell",
+        "year": "2021",
+        "url": "https://doi.org/10.1016/j.cell.2021.06.019",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "In a 17-week trial, three immune trajectories in high-fibre consumers corresponded to baseline microbiota diversity."
+       }
+      ],
+      "test": "Ours: crossover trial in about 40 people eating the same 5 standard meals, with germ-depleting antibiotics versus placebo for one arm (ethics permitting), then continuous glucose monitoring; if the microbiome causes the variance, the between-person spread should shrink after depletion; if not, spread should persist. Alternative: gnotobiotic mice with donor microbiomes. Cost about $400k, 12 months."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "Why was lactase persistence selected, if not only for milk?",
+      "observation": "Strong selection at the LCT enhancer in Europeans and Africans was long attributed to milk drinking; convergent African variants arose independently in the last ~7,000 years. A 2025 study found a Neanderthal-derived haplotype under positive selection in East Asians (about 25%) that alters LCT expression but is unlikely to have been selected for milk drinking, and it affects immune-cell genes.",
+      "candidates": [
+       "Fitness benefit from dairy calories or hydration (the classical view)",
+       "Pleiotropic effects on neighbouring genes (UBXN4, DARS1) and immune function (2025 study)",
+       "Different reasons in different populations (stated in the 2025 abstract as a possibility)"
+      ],
+      "evidence": [
+       {
+        "title": "Convergent adaptation of human lactase persistence in Africa and Europe.",
+        "journal": "Nat Genet",
+        "year": "2007",
+        "url": "https://doi.org/10.1038/ng1946",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Three African SNPs enhance LCT promoter transcription in vitro and show haplotype homozygosity over >2.0 Mb consistent with a selective sweep over ~7,000 years: convergent evolution under shared cultural traits."
+       },
+       {
+        "title": "Neanderthal adaptive introgression shaped LCT enhancer region diversity without linking to lactase persistence in East Asian populations.",
+        "journal": "Proc Natl Acad Sci U S A",
+        "year": "2025",
+        "url": "https://doi.org/10.1073/pnas.2404393122",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "East-Asian haplotype altering LCT expression and methylation but selected, it argues, for reasons unrelated to milk; selection at 2q21.3 may be for different reasons in different populations."
+       },
+       {
+        "title": "The molecular basis of lactase persistence: Linking genetics and epigenetics.",
+        "journal": "Ann Hum Genet",
+        "year": "2025",
+        "url": "https://doi.org/10.1111/ahg.12575",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "The molecular basis (transcription-factor binding, methylation) is proposed but not fully characterised."
+       }
+      ],
+      "test": "Ours: CRISPR base-editing of the enhancer variants in human intestinal organoids and in immune cells (neutrophil lineage) from isogenic lines, reading LCT, UBXN4 and DARS1 expression; if selection acts through immunity, the immune-cell effect should be as large as the gut effect. Cost about $150k, 8-12 months."
+     },
+     {
+      "bin": "hypotheses",
+      "title": "Why do people differ in how their gut bacteria change the drugs they swallow?",
+      "observation": "76 gut bacteria metabolised 271 oral drugs in a screen, microbial genes were linked to the activity, and enzymes affected drug levels in mice; the abstract links gene content to person-to-person differences but does not say how far this holds across drugs.",
+      "candidates": [
+       "Strain-level gene content of drug-metabolising enzymes (shown in 2019 for the genes found)",
+       "Abundance of the few bacteria that carry the key gene clusters",
+       "Diet and local pH shaping enzyme expression (ours, not tested in the sources read)"
+      ],
+      "evidence": [
+       {
+        "title": "Mapping human microbiome drug metabolism by gut bacteria and their genes.",
+        "journal": "Nature",
+        "year": "2019",
+        "url": "https://doi.org/10.1038/s41586-019-1291-3",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Many drugs are chemically modified by microorganisms; high-throughput genetics plus mass spectrometry identified microbial gene products that metabolise drugs and explain community activity from gene content."
+       },
+       {
+        "title": "Identification and Characterization of Major Bile Acid 7α-Dehydroxylating Bacteria in the Human Gut.",
+        "journal": "mSystems",
+        "year": "2022",
+        "url": "https://doi.org/10.1128/msystems.00455-22",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "Analogous case for bile acids: a restricted bacterial cluster carrying baiE and a bai operon is largely responsible for the 7-dehydroxylation step."
+       }
+      ],
+      "test": "Ours: stool samples from 100 donors tested ex vivo against 20 drugs, then correlate activity with metagenomic gene counts; spike in the candidate gene-bearing strain into low-activity stool. If gene content explains variation, spiking restores activity. Cost about $80k, 6 months."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Do probiotics help the gut, or get in the way?",
+      "observation": "Two 2018 papers from one group found that the gut mucosa of many people resists colonisation by an 11-strain probiotic (with person-specific patterns), and after antibiotics the probiotic delayed microbiome recovery, while autologous faecal transplant restored it within days. The same products are widely taken for prevention.",
+      "candidates": [
+       "Colonisation resistance by the resident microbiota (human mucosal colonisation was personalised)",
+       "Lactobacillus-secreted factors inhibit indigenous recovery (in vitro result)",
+       "Benefit is real but only in defined settings (ours, not in these abstracts)"
+      ],
+      "evidence": [
+       {
+        "title": "Personalized Gut Mucosal Colonization Resistance to Empiric Probiotics Is Associated with Unique Host and Microbiome Features.",
+        "journal": "Cell",
+        "year": "2018",
+        "url": "https://doi.org/10.1016/j.cell.2018.08.041",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "Probiotic colonisation is person-, region- and strain-specific and the effect on the mucosa is transient and individual; supplementation may be limited in universal and persistent impact."
+       },
+       {
+        "title": "Post-Antibiotic Gut Mucosal Microbiome Reconstitution Is Impaired by Probiotics and Improved by Autologous FMT.",
+        "journal": "Cell",
+        "year": "2018",
+        "url": "https://doi.org/10.1016/j.cell.2018.08.047",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "After antibiotics, probiotics induced markedly delayed and incomplete microbiome and transcriptome recovery compared with spontaneous recovery; autologous FMT recovered near-completely."
+       }
+      ],
+      "test": "Ours: after an antibiotic course, randomise about 60 volunteers to probiotic, autologous FMT or watchful waiting, with colonoscopic mucosal biopsies at baseline, week 1 and week 4 and the same readouts as the 2018 studies, plus independent replication site. If the delayed-recovery result is general, the probiotic arm lags the waiting arm at week 4 in the new cohort. Cost about $1.5M, 18 months (invasive sampling dominates)."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Do zero-calorie sweeteners disturb blood sugar through the gut microbiome?",
+      "observation": "A 2014 mouse and human study reported glucose intolerance through microbiota changes; a 2022 randomised trial of 120 adults found only saccharin and sucralose impaired glycaemic response, with person-specific microbiome-dependent effects; a separate 2023 trial of four sweeteners in 42 healthy women found no change in glucose, insulin or GLP-1 after 4 weeks.",
+      "candidates": [
+       "Compound-specific effects on microbes (saccharin and sucralose, not aspartame or stevia, per 2022)",
+       "Person-specific microbiome responders versus non-responders",
+       "Dose, duration and population differences between trials (ours)"
+      ],
+      "evidence": [
+       {
+        "title": "Artificial sweeteners induce glucose intolerance by altering the gut microbiota.",
+        "journal": "Nature",
+        "year": "2014",
+        "url": "https://doi.org/10.1038/nature13793",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "In mice, sweetener consumption drove glucose intolerance transferable by faecal transplant and abrogated by antibiotics; similar effects reported in healthy human subjects."
+       },
+       {
+        "title": "Personalized microbiome-driven effects of non-nutritive sweeteners on human glucose tolerance.",
+        "journal": "Cell",
+        "year": "2022",
+        "url": "https://doi.org/10.1016/j.cell.2022.07.016",
+        "readMethod": "ABSTRACT",
+        "side": "context",
+        "says": "In 120 adults, each sweetener altered stool and oral microbiome and plasma metabolome; saccharin and sucralose significantly impaired glycaemic responses; gnotobiotic mice mirrored donor responses."
+       },
+       {
+        "title": "The effect of regular consumption of four low- or no-calorie sweeteners on glycemic response in healthy women: A randomized controlled trial.",
+        "journal": "Nutrition",
+        "year": "2023",
+        "url": "https://doi.org/10.1016/j.nut.2022.111885",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "In 42 healthy women, 4 weeks of saccharin, sucralose or aspartame plus acesulfame-K gave no differences in glucose, insulin, GLP-1, HbA1c or HOMA-IR versus control (abstract read to about 1,900 of its characters)."
+       }
+      ],
+      "test": "Ours: preregistered crossover, 150 adults, sucralose at 20 percent of the acceptable daily intake versus placebo for 4 weeks each, with continuous glucose monitoring and shotgun metagenomics, analysed by baseline microbiome type; plus a matched mouse arm using each donor's microbiome. Positive if glycaemic impairment appears only in a pre-specified responder microbiome type. Cost about $600k, 14 months."
+     },
+     {
+      "bin": "conflicting untested hypotheses",
+      "title": "Is TMAO a cause of heart disease, or a marker of something else?",
+      "observation": "In 2011, choline-derived TMAO predicted cardiovascular risk in people and promoted atherosclerosis in mice; a 2017 review argues the relation is confounded by kidney function, gut microbiome and FMO3 genotype, so whether TMAO is causal or a marker remains inconclusive, and dietary TMAO sources such as fish are beneficial.",
+      "candidates": [
+       "TMAO promotes macrophage foam-cell formation (2011 mouse data)",
+       "Reduced kidney clearance raises TMAO and risk independently (confounding, 2017 review)",
+       "Genetic variation in FMO3 shifts both TMAO and risk (2017 review)"
+      ],
+      "evidence": [
+       {
+        "title": "Gut flora metabolism of phosphatidylcholine promotes cardiovascular disease.",
+        "journal": "Nature",
+        "year": "2011",
+        "url": "https://doi.org/10.1038/nature09922",
+        "readMethod": "ABSTRACT",
+        "side": "for",
+        "says": "TMAO, choline and betaine predicted cardiovascular risk; choline or TMAO supplementation promoted atherosclerosis in mice; germ-free and antibiotic-treated mice showed dependence on gut flora."
+       },
+       {
+        "title": "Trimethylamine-N-Oxide: Friend, Foe, or Simply Caught in the Cross-Fire?",
+        "journal": "Trends Endocrinol Metab",
+        "year": "2017",
+        "url": "https://doi.org/10.1016/j.tem.2016.10.005",
+        "readMethod": "ABSTRACT",
+        "side": "against",
+        "says": "Relation with chronic disease can be confounded by kidney function, gut microbiome and FMO3 genotype; causal agent or marker is inconclusive; restricting TMAO-generating nutrients may not be justified."
+       }
+      ],
+      "test": "Ours: a trial that changes TMAO without changing diet or kidney function, such as a bacterial choline-TMA-lyase inhibitor versus placebo for 6 months in people with raised TMAO, with plaque imaging (coronary CT angiography) as readout. If TMAO is causal, plaque progression slows with the inhibitor; if only a marker, no change. Cost about $5-10M, 2 years; a Mendelian randomisation (genetic proxy) analysis is the cheap first step."
+     }
+    ],
+    "zeitgeist": {
+     "summary": "The reviews read name sampling place, method realism (static vs dynamic digestion), unannotated microbial function, food matrix and the definition of healthy as limits; they do not name a single dominant bottleneck, and none of those abstracts is about lab automation.",
+     "bottlenecks": [
+      {
+       "name": "Standardising and extending in vitro digestion",
+       "claim": "The consensus static method is simple and reproducible but cannot follow kinetics, host cells or the microbiome; semi-dynamic and older-adult versions are the field's responses.",
+       "sources": [
+        {
+         "title": "INFOGEST static in vitro simulation of gastrointestinal food digestion.",
+         "journal": "Nat Protoc",
+         "year": "2019",
+         "url": "https://doi.org/10.1038/s41596-018-0119-1",
+         "readMethod": "FULL"
+        },
+        {
+         "title": "A standardised semi-dynamic in vitro digestion method suitable for food - an international consensus.",
+         "journal": "Food Funct",
+         "year": "2020",
+         "url": "https://doi.org/10.1039/c9fo01293a",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Static in vitro digestion model adapted to the general older adult population: an INFOGEST international consensus.",
+         "journal": "Food Funct",
+         "year": "2023",
+         "url": "https://doi.org/10.1039/d3fo00535f",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Assessing food digestion in the elderly using in vitro gastrointestinal models.",
+         "journal": "Adv Food Nutr Res",
+         "year": "2025",
+         "url": "https://doi.org/10.1016/bs.afnr.2024.09.004",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Sampling the right place: stool is not the small intestine",
+       "claim": "Absorption occurs in the small intestine, which is poorly characterised because of sampling and ethics; a 2026 review says fecal findings do not localise activity.",
+       "sources": [
+        {
+         "title": "Small intestinal microbiota: from taxonomic composition to metabolism.",
+         "journal": "Trends Microbiol",
+         "year": "2024",
+         "url": "https://doi.org/10.1016/j.tim.2024.02.013",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Beyond stool: sampling context and inferential scope in gut mechanistic studies.",
+         "journal": "Microbiol Mol Biol Rev",
+         "year": "2026",
+         "url": "https://doi.org/10.1128/mmbr.00212-26",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Knowing what microbial genes do",
+       "claim": "Large fractions of microbial protein space and uncultured gut species lack functional annotation.",
+       "sources": [
+        {
+         "title": "Unraveling the functional dark matter through global metagenomics.",
+         "journal": "Nature",
+         "year": "2023",
+         "url": "https://doi.org/10.1038/s41586-023-06583-7",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "A new genomic blueprint of the human gut microbiota.",
+         "journal": "Nature",
+         "year": "2019",
+         "url": "https://doi.org/10.1038/s41586-019-0965-1",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Human Gut Microbiome: Function Matters.",
+         "journal": "Trends Microbiol",
+         "year": "2018",
+         "url": "https://doi.org/10.1016/j.tim.2017.11.002",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Food structure is missing from energy and nutrient accounting",
+       "claim": "Measured energy can fall far below composition-based predictions depending on matrix and processing.",
+       "sources": [
+        {
+         "title": "Discrepancy between the Atwater factor predicted and empirically measured energy values of almonds in human diets.",
+         "journal": "Am J Clin Nutr",
+         "year": "2012",
+         "url": "https://doi.org/10.3945/ajcn.112.035782",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "How food structure and processing govern metabolizable energy: a critical review of the food-matrix determinants of energy availability and the limits of the Atwater accounting.",
+         "journal": "Food Res Int",
+         "year": "2026",
+         "url": "https://doi.org/10.1016/j.foodres.2026.120693",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      },
+      {
+       "name": "Defining a healthy microbiome and proving causality in humans",
+       "claim": "The word dysbiosis lacks a defined baseline, and human gut-brain and obesity links are mostly associations.",
+       "sources": [
+        {
+         "title": "What defines a healthy gut microbiome?",
+         "journal": "Gut",
+         "year": "2024",
+         "url": "https://doi.org/10.1136/gutjnl-2024-333378",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "Looking for a Signal in the Noise: Revisiting Obesity and the Microbiome.",
+         "journal": "mBio",
+         "year": "2016",
+         "url": "https://doi.org/10.1128/mBio.01018-16",
+         "readMethod": "ABSTRACT"
+        },
+        {
+         "title": "The neuroactive potential of the human gut microbiota in quality of life and depression.",
+         "journal": "Nat Microbiol",
+         "year": "2019",
+         "url": "https://doi.org/10.1038/s41564-018-0337-x",
+         "readMethod": "ABSTRACT"
+        }
+       ]
+      }
+     ],
+     "guess": "{\"guess\":\"Not provided for this field.\",\"verdict\":\"Not assessed.\",\"supported\":[],\"notSupported\":[],\"caveat\":\"No hypothesis was supplied, so none was scored.\"}"
+    },
+    "papers": {
+     "query": "main: (\"in vitro digestion\"[Title/Abstract] OR \"gut microbiome\"[Title/Abstract] OR \"gut microbiota\"[Title/Abstract] OR \"intestinal absorption\"[Title/Abstract] OR \"gut-brain axis\"[Title/Abstract])",
+     "db": "pubmed",
+     "run": "2026-12-20",
+     "counts": {
+      "2000": 188,
+      "2001": 192,
+      "2002": 208,
+      "2003": 222,
+      "2004": 240,
+      "2005": 276,
+      "2006": 334,
+      "2007": 347,
+      "2008": 405,
+      "2009": 476,
+      "2010": 600,
+      "2011": 753,
+      "2012": 1112,
+      "2013": 1460,
+      "2014": 1854,
+      "2015": 2307,
+      "2016": 3138,
+      "2017": 3942,
+      "2018": 4934,
+      "2019": 6694,
+      "2020": 8663,
+      "2021": 10905,
+      "2022": 13049,
+      "2023": 13588,
+      "2024": 16072,
+      "2025": 20682,
+      "2026": 22789
+     },
+     "caveats": [
+      "2026 is a nearly complete year (run 2026-12-20); counts for recent years can still rise as records are indexed.",
+      "The main query is a union of five phrases; the gut microbiome phrases dominate it (14,566 of 16,072 in 2024 are in the gut microbiome sub-series, though a record can match both). The trend mostly tracks gut-microbiome publishing; digestion and absorption proper are the smaller sub-series (in vitro digestion 1,041 in 2024; intestinal absorption 324).",
+      "Not normalised by total PubMed output (not done); phrase popularity (e.g. \"gut microbiota\" vs \"gut flora\") also moves the counts."
+     ]
+    },
+    "groups": [
+     {
+      "institution": "Weizmann Institute of Science",
+      "city": "Rehovot, Israel",
+      "lat": 31.9078,
+      "lon": 34.8133,
+      "topic": "Personalised glycaemic response, probiotic colonisation, sweeteners"
+     },
+     {
+      "institution": "King's College London (Department of Nutrition; Twins Research)",
+      "city": "London, UK",
+      "lat": 51.5115,
+      "lon": -0.116,
+      "topic": "PREDICT postprandial responses"
+     },
+     {
+      "institution": "KU Leuven / VIB Center for Microbiology",
+      "city": "Leuven, Belgium",
+      "lat": 50.8798,
+      "lon": 4.7005,
+      "topic": "Gut microbiota neuroactive potential and depression"
+     },
+     {
+      "institution": "Yale University School of Medicine",
+      "city": "New Haven, CT, USA",
+      "lat": 41.3034,
+      "lon": -72.933,
+      "topic": "Gut bacterial drug metabolism"
+     },
+     {
+      "institution": "European Bioinformatics Institute (EMBL-EBI)",
+      "city": "Hinxton, UK",
+      "lat": 52.0786,
+      "lon": 0.1853,
+      "topic": "Uncultured gut species from metagenomes"
+     },
+     {
+      "institution": "Stanford University School of Medicine",
+      "city": "Stanford, CA, USA",
+      "lat": 37.433,
+      "lon": -122.175,
+      "topic": "Fibre and fermented-food diets and immune status"
+     },
+     {
+      "institution": "Washington University School of Medicine",
+      "city": "St. Louis, MO, USA",
+      "lat": 38.6358,
+      "lon": -90.2646,
+      "topic": "Obesity-discordant twin microbiota in mice"
+     },
+     {
+      "institution": "Cleveland Clinic (Department of Cell Biology)",
+      "city": "Cleveland, OH, USA",
+      "lat": 41.503,
+      "lon": -81.621,
+      "topic": "Choline, gut flora and TMAO"
+     },
+     {
+      "institution": "University College Cork (APC Microbiome Ireland)",
+      "city": "Cork, Ireland",
+      "lat": 51.8935,
+      "lon": -8.4919,
+      "topic": "Microbiota-gut-brain axis"
+     },
+     {
+      "institution": "University of Gothenburg (Sahlgrenska Center)",
+      "city": "Gothenburg, Sweden",
+      "lat": 57.6826,
+      "lon": 11.9626,
+      "topic": "Short-chain fatty acids from dietary fibre"
+     },
+     {
+      "institution": "Quadram Institute Bioscience",
+      "city": "Norwich, UK",
+      "lat": 52.6218,
+      "lon": 1.2192,
+      "topic": "Semi-dynamic in vitro digestion (INFOGEST)"
+     },
+     {
+      "institution": "Teagasc Food Research Centre, Moorepark",
+      "city": "Fermoy, Ireland",
+      "lat": 52.1578,
+      "lon": -8.2688,
+      "topic": "INFOGEST static digestion protocol"
+     },
+     {
+      "institution": "INRAE - Institut Agro, STLO",
+      "city": "Rennes, France",
+      "lat": 48.1173,
+      "lon": -1.6778,
+      "topic": "In vitro digestion model for older adults"
+     },
+     {
+      "institution": "University of Galway (School of Medicine, Ryan Institute)",
+      "city": "Galway, Ireland",
+      "lat": 53.2784,
+      "lon": -9.0626,
+      "topic": "AGORA2 gut-microbe metabolic models"
+     },
+     {
+      "institution": "Harvard T.H. Chan School of Public Health / Broad Institute",
+      "city": "Boston / Cambridge, MA, USA",
+      "lat": 42.3358,
+      "lon": -71.103,
+      "topic": "Human Microbiome Project analysis"
+     }
+    ],
+    "coverage": "The capture-recapture estimate is not usable: it assumes two independent samples of one defined population, but the three comparisons define different populations (MeSH indexing; full-text mention of INFOGEST; any-text phrase mention) and are dependent on A through shared vocabulary, which pushes N_hat in unpredictable directions (MeSH: 11,885 from an overlap of 84; INFOGEST full text: 1,619; phrase: 1,935). Defensible statement: at least 1,734 distinct 2024 papers match the in-vitro-digestion phrases in PubMed title/abstract or Europe PMC text; 1,041 match the title/abstract query; 90 of 252 papers that mention INFOGEST anywhere in indexed text (36%) do not mention it, or the phrases, in title or abstract and are missed by A. The true number of 2024 papers that use in vitro digestion is not estimated."
+   },
    "resources": [
     {
      "id": "dig-infogest",

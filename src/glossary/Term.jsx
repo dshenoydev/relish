@@ -9,6 +9,7 @@ import Icon from "../ui/Icon.jsx";
 import { BY_ID, KIND } from "./data.js";
 import { glossify } from "./glossify.jsx";
 import Figure from "./figures.jsx";
+import { ZoomPic } from "./ZoomPic.jsx";
 import { cardForTerm, loadCard } from "../refcards/index.js";
 import "./glossary.css";
 
@@ -71,8 +72,9 @@ export function TermHost() {
   const s = useSyncExternalStore(subscribe, get, () => NONE);
   useEffect(() => {
     if (!s.length) return undefined;
-    const key = (ev) => { if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeFrom(stack.length - 1, true); } };
+    const key = (ev) => { if (document.querySelector(".lb-back")) return; if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeFrom(stack.length - 1, true); } };
     const down = (ev) => {
+      if (document.querySelector(".lb-back") || ev.target.closest?.(".lb-back")) return;
       if (ev.target.closest?.(".gl-term")) return;
       const card = ev.target.closest?.(".gl-pop");
       closeFrom(card ? +card.dataset.depth + 1 : 0);
@@ -133,12 +135,7 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
       {e.figure && <Figure name={e.figure} />}
       {e.how && <p className="gl-pop-short">{deeper(e.how, e.id)}</p>}
       {e.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {deeper(e.connotation, e.id)}</p>}
-      {e.image && (
-        <figure className="gl-pop-fig">
-          <img src={e.image} alt="" loading="lazy" decoding="async" width="96" height="72" />
-          <figcaption>{e.imagePage ? <a href={e.imagePage} target="_blank" rel="noopener noreferrer">{e.imageCredit}</a> : e.imageCredit}</figcaption>
-        </figure>
-      )}
+      {e.image && <ZoomPic src={e.image} alt={e.term} credit={e.imageCredit} creditUrl={e.imagePage} width="96" height="72" />}
       {rc && <Suspense fallback={null}><RefCard card={rc} part="carousel" compact /><Link className="gl-pop-full" to={`/deep/${rcId}`} onClick={closeAll}>Open the whole card <Icon name="arrow" size={14} /></Link></Suspense>}
       {DEEP[e.id] && <p><Link className="gl-pop-deep" to={`/deep/niacin#${DEEP[e.id]}`} onClick={closeAll}>Go deeper <Icon name="arrow" size={14} /></Link></p>}
       {(internal.length > 0 || external.length > 0) && (

@@ -276,11 +276,10 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   const world = useWorld();
   const reduceMotion = useReducedMotion();
   const canvasRef = useRef(null);
-  const [want3d, setWant3d] = useState(() => { try { const v = localStorage.getItem(PREF3D); if (forced3d()) return true; if (v) return v === "3d"; } catch { /* private mode */ } return !weakDevice(); });
+  const [want3d] = useState(() => { try { const v = localStorage.getItem(PREF3D); if (forced3d()) return true; if (v) return v === "3d"; } catch { /* private mode */ } return !weakDevice(); });
   const [broken, setBroken] = useState(() => !forced3d() && typeof document !== "undefined" && !webglOk());
   const [ready, setReady] = useState(false);
   const on3d = want3d && !broken;
-  const setMode = (m) => { setWant3d(m); try { localStorage.setItem(PREF3D, m ? "3d" : "flat"); } catch { /* fine */ } };
   const itemsRef = useRef(plate.items); itemsRef.current = plate.items;
   useEffect(() => {
     if (!on3d || !canvasRef.current) return undefined;
@@ -375,13 +374,6 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
             </button>
           );
         })}
-      </div>
-      <div className="bp-3d-bar" role="group" aria-label="Plate view">
-        {on3d && ready && <>
-          <button type="button" className="bp-3d-btn" onClick={() => apiRef.current?.turnBy(-30)} aria-label="Turn the plate left"><span aria-hidden="true">↺</span> Turn</button>
-          <button type="button" className="bp-3d-btn" onClick={() => apiRef.current?.turnBy(30)} aria-label="Turn the plate right">Turn <span aria-hidden="true">↻</span></button>
-        </>}
-        {!broken && <button type="button" className="bp-3d-btn" aria-pressed={on3d} onClick={() => setMode(!want3d)}>{on3d ? "Flat view" : "3D view"}</button>}
       </div>
       <div className="bp-explore" role="group" aria-label="Open a part of the plate">
         <span><W real="Tap a part of the plate, or:" cozy="Poke the plate, or pick:" /></span>

@@ -116,10 +116,53 @@
   document.addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
   document.addEventListener("click", (e) => { if (!e.target.closest("#results,.search")) close(); });
 
+  // ---------- "Give me a tour": walks the real landing page, one component per step
+  const TOUR = [
+    { sel: null, title: "How to think about this dashboard", what: "It answers one question: what stands between Relish and its first client, and is the work behind each step sound?", how: "Read top to bottom: verdict, then the road, then the numbers and changes, then the sections with the detail." },
+    { sel: ".hero", title: "The verdict", what: "One sentence saying how many steps are still missing from the road to a first booking.", why: "You learn in ten seconds whether anything is blocking.", how: "If it says every step is in place, the road is clear. If it names missing steps, those are next." },
+    { sel: ".road", title: "The road to the first client", what: "Each stop is one step a visitor must complete, from landing to booking.", why: "It is the shortest path to the goal, so the first red stop is the most useful thing to fix.", how: "Press a stop to read what it needs. A tick means done, a ! means blocked, a number means not yet reached." },
+    { sel: ".waiting", title: "Waiting on", what: "Items that need a named person to act, grouped by who can unblock them.", why: "Work blocked on a person needs a different push than work blocked on code.", how: "Each line links to the section where the item lives." },
+    { sel: ".nums", title: "The four numbers", what: "Articles, distinct sources cited, automated checks passing, and policy hits outside articles.", why: "They are the quickest signs of scale and of whether the quality checks are green.", how: "Green is healthy, amber needs work. Press a number to see the list behind it." },
+    { sel: ".news", title: "What changed", what: "The newest changes, dated, newest first.", why: "It shows what moved since your last visit, so you do not re-check finished work.", how: "Read the top few. Open a change for its detail." },
+    { sel: ".tiles", title: "Sections", what: "Each tile is one area of the project, with its status and an optional screenshot.", why: "Sections hold the detail: cards, checks and evidence, one level down.", how: "Open a section for its cards. Terms in the cards are clickable, so you can keep going without leaving the site." },
+    { sel: ".search", title: "Search and theme", what: "Search finds any card by its words. The button beside it switches light and dark.", why: "Search is the fastest way to a term or a card you half remember.", how: "Press / anywhere to jump to search. Escape closes this tour at any step." }
+  ];
+  const tourPanel = document.createElement("div");
+  tourPanel.id = "tour-panel"; tourPanel.hidden = true;
+  tourPanel.setAttribute("role", "dialog"); tourPanel.setAttribute("aria-modal", "false"); tourPanel.setAttribute("aria-label", "Dashboard tour");
+  document.body.appendChild(tourPanel);
+  let tourAt = -1;
+  const tourSteps = () => TOUR.filter((s) => !s.sel || document.querySelector(s.sel));
+  function tourClear() { document.querySelectorAll(".tour-hl").forEach((n) => n.classList.remove("tour-hl")); }
+  function tourEnd() { tourClear(); tourPanel.hidden = true; tourAt = -1; $("#tour").focus(); }
+  function tourShow(i) {
+    const steps = tourSteps();
+    if (i < 0 || i >= steps.length) return tourEnd();
+    tourAt = i; tourClear();
+    const s = steps[i];
+    if (s.sel) {
+      const el = document.querySelector(s.sel); el.classList.add("tour-hl");
+      el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    tourPanel.hidden = false;
+    tourPanel.innerHTML = `<div class="tour-card"><p class="tour-n">Step ${i + 1} of ${steps.length}</p><h2>${esc(s.title)}</h2>
+      <p><b>What it is.</b> ${esc(s.what)}</p>${s.why ? `<p><b>Why it is here.</b> ${esc(s.why)}</p>` : ""}
+      <p><b>How to read it.</b> ${esc(s.how)}</p>
+      <div class="tour-btns"><button id="tour-back" class="ghost"${i === 0 ? " disabled" : ""}>Back</button><button id="tour-skip" class="ghost">Close</button><button id="tour-next">${i === steps.length - 1 ? "Done" : "Next"}</button></div></div>`;
+    $("#tour-back").onclick = () => tourShow(i - 1);
+    $("#tour-skip").onclick = tourEnd;
+    $("#tour-next").onclick = () => (i === steps.length - 1 ? tourEnd() : tourShow(i + 1));
+    $("#tour-next").focus();
+  }
+  function tourStart() { location.hash = "#/"; route(); tourShow(0); }
+  $("#tour").onclick = tourStart;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tourAt >= 0) tourEnd(); });
+
   // ---------- router
   function route() {
     const m = location.hash.match(/^#\/s\/([^/]+)(?:\/(.+))?$/);
     if (m) section(m[1], m[2] && decodeURIComponent(m[2])); else { landing(); scrollTo(0, 0); }
+    if (tourAt >= 0) tourShow(Math.min(tourAt, tourSteps().length - 1));
   }
   addEventListener("hashchange", route);
   route();

@@ -9,7 +9,9 @@ const KEY = "relish.tour.v1";
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
 const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode: shows again next time */ } };
 const visible = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(el).visibility !== "hidden"; };
-const find = (sel) => [...document.querySelectorAll(sel)].find(visible) || null;
+// the menu's panel is never a stop: when it is open it covers the page and repeats its links, so a pointer would land on the menu copy
+const find = (sel) => [...document.querySelectorAll(sel)].find((el) => visible(el) && !el.closest(".rl-menu-pop")) || null;
+const closeMenus = () => document.querySelectorAll("details.rl-menu[open]").forEach((d) => { d.open = false; });
 
 export default function Tour() {
   const [stops, setStops] = useState(null);     // [{ sel, title, text }]
@@ -20,6 +22,7 @@ export default function Tour() {
   useEffect(() => {
     const begin = (key, force) => {
       clearTimeout(pending.current);
+      closeMenus();
       const st = read();
       if (!force && (st.off || (st.seen || []).includes(key))) return;
       if (!force && Number(document.documentElement.dataset.calm) >= 2) return;
@@ -49,6 +52,7 @@ export default function Tour() {
   // place the pointer beside its target, and keep it there while the page scrolls or resizes
   useEffect(() => {
     if (!stops) { setBox(null); return undefined; }
+    closeMenus();
     const el = find(stops[at].sel);
     if (!el) { if (at < stops.length - 1) setAt(at + 1); else setStops(null); return undefined; }
     const r0 = el.getBoundingClientRect();

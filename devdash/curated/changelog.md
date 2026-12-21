@@ -223,3 +223,10 @@ These are deployed to the og preview (noindex), unlike the entries below.
   coaching offer reads as a typical result under the US FTC endorsement guides (16 CFR 255.2). Diya can restore it
   by renaming the key, ideally adding a line on what results are typical.
 - **Arcade data regenerated** (commit 1ecdf5a). It was stale, and that failed the arcade check.
+
+## 2026-12-20: "Give me a tour" (default, master-session request)
+- Added a visible "Give me a tour" button in the header. It walks the real landing page in 8 steps: the mental model, the verdict, the road, waiting on, the four numbers, what changed, sections, and search and theme. Each step says what the component is, why it is there, and how to read it.
+- Escape or Close ends it. Works at 390 px; keyboard focus moves with the steps.
+- Default taken without asking; reverse by removing the #tour button and the TOUR block in app.js.
+- Not yet done: the tour covers the landing page only; section pages and the shared kit (dashboard-kit) still lack it.
+- Checked headless at 390 px: 8 steps, no console errors, Escape closes.

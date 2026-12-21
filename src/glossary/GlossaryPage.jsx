@@ -10,6 +10,7 @@ import { PageHead, Fold, MoreList } from "../ui/Fold.jsx";
 import { W, WorldIcon, useWords } from "../ui/world.jsx";
 import { ENTRIES, KINDS, KIND } from "./data.js";
 import "./glossary.css";
+import { ZoomPic } from "./ZoomPic.jsx";
 
 const SORTED = [...ENTRIES].sort((a, b) => a.term.localeCompare(b.term));
 const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
@@ -24,12 +25,7 @@ function Entry({ e }) {
       {e.how && <p className="gl-pop-short">{e.how}</p>}
       {e.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {e.connotation}</p>}
       {e.aliases.length > 0 && <p className="gl-entry-alias">Also written: {e.aliases.join(", ")}</p>}
-      {e.image && (
-        <figure className="gl-pop-fig">
-          <img src={e.image} alt="" loading="lazy" decoding="async" width="140" height="104" />
-          <figcaption>{e.imagePage ? <a href={e.imagePage} target="_blank" rel="noopener noreferrer">{e.imageCredit}</a> : e.imageCredit}</figcaption>
-        </figure>
-      )}
+      {e.image && <ZoomPic src={e.image} alt={e.term} credit={e.imageCredit} creditUrl={e.imagePage} width="140" height="104" />}
       {e.links.length > 0 && (
         <ul className="gl-pop-links">
           {e.links.map((l) => (

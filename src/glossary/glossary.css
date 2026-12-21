@@ -136,3 +136,15 @@
 @keyframes gf-turn { to { transform: rotate(360deg); } }
 @keyframes gf-up { from { transform: none; } to { transform: translateY(-24px); } }
 @keyframes gf-dn { from { transform: none; } to { transform: translateY(24px); } }
+
+/* picture zoom: the thumbnail is a button; the enlarged view pops out of the card */
+.gl-zoom { all: unset; cursor: zoom-in; border-radius: var(--rl-radius-sm, 8px); }
+.gl-zoom:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.gl-zoom img { display: block; }
+.lb-back { position: fixed; inset: 0; z-index: 2000; background: rgba(12, 14, 12, .92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; }
+.lb-fig { margin: 0; max-width: min(96vw, 900px); max-height: 80vh; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lb-fig img { max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: var(--rl-radius-sm, 8px); background: #fff; }
+.lb-fig figcaption { font-size: 13px; line-height: 1.35; color: #f4f4f0; text-align: center; }
+.lb-fig figcaption a { color: inherit; }
+.lb-close { all: unset; cursor: pointer; font-size: 14px; color: #fff; padding: 8px 14px; border: 1px solid #fff; border-radius: 999px; }
+.lb-close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

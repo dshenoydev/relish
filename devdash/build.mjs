@@ -186,6 +186,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 <style>${css}</style></head><body>
 <header class="top"><a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11" stroke="currentColor" stroke-width="2"/></svg><span>Relish <small>dev dashboard</small></span></a>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Search every card" autocomplete="off" aria-label="Search every card"></label>
+<button id="tour" class="ghost" aria-haspopup="dialog">Give me a tour</button>
 <button id="theme" class="ghost" aria-label="Switch between light and dark">◐</button></header>
 <div id="results" hidden></div>
 <main id="app" tabindex="-1"></main>

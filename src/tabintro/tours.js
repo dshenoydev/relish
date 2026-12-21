@@ -34,7 +34,6 @@ export const PAGE = {
   "/plate/build": [
     [".bp-listen-b", "Say it", "“One cup rice, two spoons dal.” Foods land as you talk."],
     [".bp-mode", "Other views", "The healthy plate, a four-week plan, and what the plate is short of."],
-    [".bp-3d-btn", "Flat or 3D", "Turn the plate, or lay it flat."],
   ],
   "/certified": [
     [".tk-panels", "Four tracks", "Pick the one that sounds like you. Each opens its routes and a checklist."],

@@ -8,6 +8,7 @@ import {
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { makeKit, buildFood, freeFood } from "./foods.js";
 import { lookOf, sizeOf, crowd, groundY, PROFILE } from "./look.js";
+import { settleDrops } from "./physics.js";
 
 const TILT = 50, MAX_TURN = 60;
 const SKIN = {
@@ -127,6 +128,10 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     sync(items, opt = {}) {
       const t = performance.now(), live = new Set(items.map((i) => i.id)), k = crowd(items.map((i) => sizeOf(lookOf(i.food), i.grams).r)), firstFill = !api.filled; api.filled = true; selected = opt.selected ?? null;
       for (const [id, f] of foods) if (!live.has(id) && !f.gone) f.gone = t;
+      // new foods on the plate fall and roll against what is already settled (skipped when the page asks for still)
+      const fresh = items.filter((it) => !foods.has(it.id) && zones[it.zone]);
+      const rest = (!quiet && fresh.length) ? settleDrops(fresh.map((it) => ({ id: it.id, x: it.x, y: it.y, r: sizeOf(lookOf(it.food), it.grams).r * k })),
+        [...foods.values()].filter((f) => !f.gone && f.zone && zones[f.zone]).map((f) => ({ x: f.tx, y: f.ty, r: f.r * (f.to || 1) }))) : new Map();
       for (const it of items) {
         let f = foods.get(it.id); const key = `${it.food.k}|${Math.round(it.grams * 10)}|${name}`;
         if (f?.gone) { f.group.removeFromParent(); freeFood(f.body); foods.delete(it.id); f = null; }
@@ -136,7 +141,10 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
           Object.assign(f, { key, body: b.group, r: b.r, h: b.h }); f.group.add(b.group);
         }
         f.zone = it.zone;
-        f.to = k * (opt.merging?.includes(it.id) ? .25 : opt.target === it.id ? 1.12 : 1); f.tx = it.x; f.ty = it.y;
+        f.to = k * (opt.merging?.includes(it.id) ? .25 : opt.target === it.id ? 1.12 : 1);
+        const p = rest.get(it.id);
+        if (p) { f.phys = true; f.tx = p.x; f.ty = p.y; }       // dropped: eases from the drop spot to where it came to rest
+        else if (!f.phys) { f.tx = it.x; f.ty = it.y; }         // laid out (side items, still mode, older foods keep rest spots)
       }
       kick(60);
     },

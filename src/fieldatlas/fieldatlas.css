@@ -34,3 +34,26 @@ html[data-contrast="high"] .fa-card, html[data-contrast="high"] .fa-fields butto
 .fa-reveal { border: var(--rl-bw) solid var(--rl-accent); background: none; color: var(--rl-accent); border-radius: 99px; min-height: 44px; padding: 0 1rem; font-weight: 600; cursor: pointer; }
 html[data-calm="2"] .fa-map, html[data-calm="3"] .fa-map { display: none; }
 .fa-dl div { flex-wrap: wrap; } .fa-dl dt { min-width: 7rem; } .fa-dl dd { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; } .fa-tabs button { white-space: normal; }
+
+/* Resource icons (the resource's own favicon) and the fly-in hero. */
+.fa-ico { border-radius: 8px; vertical-align: middle; object-fit: contain; background: #fff; padding: 2px; border: 1px solid var(--rl-line); }
+.fa-ico-init { display: inline-grid; place-items: center; font: 700 .8rem var(--rl-sans); background: var(--rl-accent); color: var(--rl-accent-ink); }
+.fa-hero { position: relative; margin: .5rem 0 1rem; padding: .75rem; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); overflow: hidden; }
+.fa-hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .5rem 1rem; }
+.fa-orbit h2 { font: 400 1.2rem/1.2 var(--rl-serif); margin: 0 0 .25rem; }
+.fa-meds { display: flex; gap: .4rem; flex-wrap: wrap; }
+.fa-med { position: relative; width: 84px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--rl-ink); font: 600 11px/1.2 var(--rl-sans); text-align: center; min-height: 44px; }
+.fa-med-bg { width: 84px; height: 84px; display: block; }
+.fa-med .fa-ico { position: absolute; left: 50%; top: 42px; transform: translate(-50%, -50%) rotate(-4deg); border: 0; padding: 3px; }
+.fa-med span:not(.fa-ico) { display: block; margin-top: -2px; }
+.fa-med:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; border-radius: 12px; }
+.fa-skip { position: absolute; right: .5rem; top: .5rem; z-index: 3; min-height: 44px; padding: .4rem .9rem; border-radius: 99px; border: var(--rl-bw) solid var(--rl-line); background: var(--rl-card); color: var(--rl-ink); font: 600 13px var(--rl-sans); cursor: pointer; }
+.fa-hero.is-fly .fa-med { animation: fa-fly 2.2s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--n) * 140ms); }
+@keyframes fa-fly { 0% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.2); opacity: 0; } 15% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.fa-hero.is-fly { min-height: 260px; }
+@media (prefers-reduced-motion: reduce) { .fa-hero.is-fly .fa-med { animation: none; } .fa-skip { display: none; } }
+html[data-calm="1"] .fa-hero .fa-med, html[data-calm="2"] .fa-hero .fa-med, html[data-calm="3"] .fa-hero .fa-med { animation: none !important; }
+html[data-calm="1"] .fa-skip, html[data-calm="2"] .fa-skip, html[data-calm="3"] .fa-skip { display: none; }
+html[data-calm="3"] .fa-med-bg { display: none; }
+html[data-contrast="high"] .fa-med-bg { filter: contrast(1.3); }
+.fa-hero { max-width: 960px; margin-inline: auto; width: calc(100% - 1.5rem); }

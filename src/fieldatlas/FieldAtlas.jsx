@@ -15,6 +15,46 @@ const ROTATE_MS = 9000;
 const calmOn = () => typeof document !== "undefined" && Number(document.documentElement.dataset.calm || 0) >= 1;
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const HAS_ICON = new Set(["hpa", "uniprot", "pdb", "anat-1", "anat-2", "anat-3", "dig-hmp", "dig-vmh"]);
+const initials = (n) => short(n).split(/[\s:]+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w, _, a) => (a.length === 1 ? w.slice(0, 2) : w[0]).toUpperCase()).join("");
+// The resource's own favicon (fetched from its site; sources in public/fieldatlas/icons-sources.json), else an initials tile.
+function ResIcon({ r, size = 40 }) {
+  const [bad, setBad] = useState(false);
+  if (HAS_ICON.has(r.id) && !bad) return <img className="fa-ico" width={size} height={size} src={`/fieldatlas/icon-${r.id}.png`} alt="" onError={() => setBad(true)} />;
+  return <span className="fa-ico fa-ico-init" style={{ width: size, height: size }} aria-hidden="true">{initials(r.name)}</span>;
+}
+
+function Hero({ fields, onPick }) {
+  const [state, setState] = useState(() => (reduced() || calmOn() ? "done" : "fly"));
+  useEffect(() => {
+    if (state !== "fly") return undefined;
+    const t = setTimeout(() => setState("done"), 3600);
+    return () => clearTimeout(t);
+  }, [state]);
+  return (
+    <section className={"fa-hero is-" + state} aria-label="All the resources in the atlas">
+      {state === "fly" && <button className="fa-skip" onClick={() => setState("done")}>Skip</button>}
+      <div className="fa-hero-grid">
+        {fields.filter((f) => f.resources.length).map((f, fi) => (
+          <div className="fa-orbit" key={f.id} data-f={f.id}>
+            <h2>{f.name}</h2>
+            <div className="fa-meds">
+              {f.resources.map((r, k) => (
+                <button key={r.id} className="fa-med" style={{ "--n": fi * 3 + k, "--dx": ((fi * 3 + k) % 2 ? 1 : -1) * (40 + ((fi * 3 + k) * 37) % 60) + "vw", "--dy": -30 - ((fi * 3 + k) * 23) % 50 + "vh", "--rot": (((fi * 3 + k) * 71) % 360) + "deg" }}
+                  onClick={() => onPick(f.id, r.id)} aria-label={`Open ${r.name}`}>
+                  <img className="fa-med-bg" src={`/fieldatlas/medal-${f.id}.png`} alt="" width="120" height="120" />
+                  <ResIcon r={r} size={44} />
+                  <span>{short(r.name)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Src({ r, ids }) {
   const list = (ids || []).map((id) => r.sources.find((s) => s.id === id)).filter(Boolean);
   if (!list.length) return null;
@@ -25,7 +65,7 @@ function Card({ r, active }) {
   return (
     <article className={"fa-card" + (active ? " is-front" : "")} aria-hidden={!active} aria-label={r.name} data-res={r.id}>
       <header className="fa-card-head">
-        <h3>{r.name}</h3>
+        <h3><ResIcon r={r} size={36} /> {r.name}</h3>
         <p className="fa-one">{r.oneLine}</p>
         <a className="fa-visit" href={r.url} target="_blank" rel="noopener noreferrer">Open {r.name} ↗</a>
       </header>
@@ -59,12 +99,12 @@ function Card({ r, active }) {
   );
 }
 
-function FieldBody({ f }) {
+function FieldBody({ f, want }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(() => reduced() || calmOn());
   const hold = useRef(false);
   const n = f.resources.length;
-  useEffect(() => { setI(0); }, [f.id]);
+  useEffect(() => { const k = f.resources.findIndex((r) => r.id === want); setI(k >= 0 ? k : 0); }, [f.id, want]);
   useEffect(() => {
     if (paused || n < 2) return undefined;
     const t = setInterval(() => { if (!hold.current) setI((x) => (x + 1) % n); }, ROTATE_MS);
@@ -102,6 +142,8 @@ function FieldBody({ f }) {
 
 export default function FieldAtlas() {
   const [fid, setFid] = useState(DATA.fields[0].id);
+  const [want, setWant] = useState(null);
+  const pick = (f, r) => { setFid(f); setWant(r); setTimeout(() => document.getElementById("fa-field")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }), 50); };
   const f = DATA.fields.find((x) => x.id === fid);
   useEffect(() => { const p = document.title; document.title = "Field Atlas · Relish"; return () => { document.title = p; }; }, []);
   return (
@@ -111,15 +153,16 @@ export default function FieldAtlas() {
         lede="Every field of nutrition science, the resources that hold it, and the people and questions behind them." >
         <p className="fa-date">Last updated {DATA.updated}. Work in progress: fields marked not built yet are honest placeholders.</p>
       </PageHead>
-      <main className="fa-main">
+      <Hero fields={DATA.fields} onPick={pick} />
+      <main className="fa-main" id="fa-field">
         <div className="fa-fields" role="tablist" aria-label="Fields of nutrition science">
           {DATA.fields.map((x) => (
-            <button key={x.id} role="tab" aria-selected={x.id === fid} onClick={() => setFid(x.id)}>
+            <button key={x.id} role="tab" aria-selected={x.id === fid} onClick={() => { setWant(null); setFid(x.id); }}>
               {x.name}<small>{x.resources.length ? `${x.resources.length} resources` : "not built yet"}</small>
             </button>
           ))}
         </div>
-        <FieldBody f={f} />
+        <FieldBody f={f} want={want} />
       </main>
     </div>
   );

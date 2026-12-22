@@ -1,13 +1,18 @@
 // The insights basket in the top bar. A count, one citrus slice that drops in when something is collected (none in calm
 // or reduced motion), a panel of cards, and a quick check of up to three questions from the shared format.
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { load, remove, clearAll, EVENT } from "./store.js";
 import { T } from "./strings.js";
 import QUESTIONS from "./questions.json";
 import { problems } from "./format.js";
 import { langOf } from "../i18n/lang.js";
+import UnlockSprite from "../unlock/UnlockSprite.jsx";
 import "./insights.css";
+
+// The unlock rule (hand-off from relish-intros, 22 Dec): at most one unlock every 45 s; earned insights that arrive
+// close together become one unlock, shown when the window opens. Calm and reduced motion: no sprite, the count simply changes.
+const GAP_MS = 45000;
 
 export default function Basket() {
   const { pathname } = useLocation();
@@ -15,22 +20,30 @@ export default function Basket() {
   const t = T[lang] || T.en;
   const [items, setItems] = useState(() => load());
   const [open, setOpen] = useState(false);
-  const [drop, setDrop] = useState(false);
+  const [unlock, setUnlock] = useState(false);
   const [quiz, setQuiz] = useState(null);     // { list, i, picked }
+  const lastAt = useRef(0), pending = useRef(null);
+  const doneUnlock = useCallback(() => setUnlock(false), []);
 
   useEffect(() => {
     const sync = () => setItems(load());
+    const fire = () => { lastAt.current = Date.now(); setUnlock(true); };
     const added = () => {
       sync();
-      if (!document.documentElement.dataset.calm || document.documentElement.dataset.calm === "0") {
-        if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-          setDrop(true); setTimeout(() => setDrop(false), 900);
-        }
-      }
+      const calm = Number(document.documentElement.dataset.calm || 0) >= 1 || document.documentElement.dataset.still !== undefined;
+      if (calm || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      if (pending.current) return;                       // already queued: this one joins that unlock
+      const wait = lastAt.current + GAP_MS - Date.now();
+      if (wait <= 0) fire();
+      else pending.current = setTimeout(() => { pending.current = null; fire(); }, wait);
     };
     window.addEventListener(EVENT, sync);
     window.addEventListener("relish-insight-added", added);
-    return () => { window.removeEventListener(EVENT, sync); window.removeEventListener("relish-insight-added", added); };
+    return () => {
+      window.removeEventListener(EVENT, sync);
+      window.removeEventListener("relish-insight-added", added);
+      clearTimeout(pending.current);
+    };
   }, []);
 
   // questions that test something in the basket, at most three at a time
@@ -43,11 +56,11 @@ export default function Basket() {
   const q = quiz && quiz.list[quiz.i];
   return (
     <div className="ib">
-      <button type="button" className={"ib-btn" + (drop ? " is-drop" : "")} aria-expanded={open} aria-controls="ib-panel"
+      <button type="button" className="ib-btn" aria-expanded={open} aria-controls="ib-panel"
         aria-label={`${t.basket}: ${t.count(items.length)}`} onClick={() => setOpen((o) => !o)}>
-        <span className="ib-slice" aria-hidden="true" />
         <span className="ib-n" aria-hidden="true">{items.length}</span>
       </button>
+      {unlock && <UnlockSprite className="ib-unlock" onDone={doneUnlock} />}
       {open && (
         <section id="ib-panel" className="ib-panel" aria-label={t.basket}>
           <div className="ib-head">

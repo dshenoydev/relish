@@ -23,7 +23,7 @@
 
 ## SAVE POINT 2026-12-19 ~15:05 UTC (storage upgrade; box may restart)
 - Nothing running: no servers, loops or downloads of ours. No heavy work until master says upgrade done.
-- Live and done: 3D landing, moving thumbnails, 43/78 nutrient cards, SG + Dubai cert routes.
+- Live and done: 3D landing, moving thumbnails, 49/78 nutrient cards (22 Dec; was 43 on 18 Dec), SG + Dubai cert routes.
 - New asks (verbatim in prompts.md, 2026-12-19): deep clickable term ladders + word origins, My menu + quiz, Atlas page, app-like tab intros, competitor section in dev dashboard. NONE built.
 - Next: niacin -> NAD -> electron transport ladder (check his examples against primary sources), then email Amit. Defaults: no LinkedIn/X scraping; named-people cards dev dashboard only; quiz items built at build time; max 3 agents.
 - Still owed: cards 44-78 (vitamins A, D, E await independent check), more cert routes. Git push held.
@@ -41,7 +41,7 @@ Older detail, word for word: `docs/state-archive-2026-12.md`.
 - The importer now drops a structure view with no 3D coordinates (beta-carotene "ideal").
 
 ## UPDATE 2026-12-18: DEPLOYED to v2 and og (read first)
-- **43 of 78 deep cards live.** Vitamins A, D, E are written but refused (no independent check); 32 not yet delivered.
+- **49 of 78 deep cards live (22 Dec; 43 on 18 Dec).** Imported 22 Dec under the evidence standard: alpha-lipoic-acid, choline, anthocyanins, folate, vitamin-c, thiamin, arachidonic-acid, arginine. Vitamins A, D, E still refused (no independent check); 29 not yet live.
 - **Certified: Singapore and Dubai routes live.** Checked live: both routes render, 8 new cards 0 failed.
 - Menu tab "Get certified" is client-rendered: `a.rl-key[href="/certified"]` on desktop, inside the menu on phones.
 - og's first upload failed with a Cloudflare internal error; re-uploading dist worked.

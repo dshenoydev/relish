@@ -17,6 +17,7 @@ export default function RouteTransition() {
   const [wave, setWave] = useState(null);
   useEffect(() => {
     if (first.current) { first.current = false; return; }
+    if (document.documentElement.dataset.citrus) return; // the citrus slice (CitrusHome.jsx) is the transition for Home
     if (!FORCE_MOTION && typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cols = innerWidth < 640 ? 6 : 10;
     const rows = Math.max(4, Math.round(cols * innerHeight / innerWidth));

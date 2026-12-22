@@ -108,6 +108,8 @@ const out = {};
     actors: pick,
     src: ["src/plate/build/foods.json", "world-foods.json", "more-foods.json", "lib.js (PLATE_ZONES)"],
   };
+  // a rendered clip instead of the canvas drawing: Blender, 3 s, public/intros/plate-build.{mp4,webm} + poster (2026-12-22)
+  out["/plate/build"].clip = "plate-build";
 }
 
 // ---------- /foods ----------

@@ -34,7 +34,7 @@ export default function TabIntro() {
   const [fact, setFact] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const [phase, setPhase] = useState("auto");    // "auto" plays by itself; "scroll" waits for the reader
-  const canvas = useRef(null), track = useRef(null), last = useRef(null), count = useRef(0);
+  const canvas = useRef(null), track = useRef(null), video = useRef(null), last = useRef(null), count = useRef(0);
 
   const start = (key, scene, mode) => { setFact(0); setLeaving(false); setPhase("auto"); setRun({ id: ++count.current, key, scene, mode }); };
   const end = () => setLeaving(true);
@@ -46,10 +46,10 @@ export default function TabIntro() {
     document.documentElement.dataset.intro = found ? key : "";
     const same = last.current === key; last.current = key;
     if (!found || q === "0" || (same && q !== "1")) { setRun(null); if (!same) done(key); return undefined; }
-    if (still()) { setRun(null); done(key); return undefined; }
+    if (still()) { if (found.scene?.clip) { start(key, found.scene, "still"); return undefined; } setRun(null); done(key); return undefined; }
     const mode = q === "1" || !seen().includes(key) ? "full" : "short";
     let live = true;
-    const go = (scene) => { if (!live) return; if (!scene) { done(key); return; } mark(key); start(key, scene, mode); };
+    const go = (scene) => { if (!live) return; if (!scene) { done(key); return; } if (scene.clip && mode !== "full") { mark(key); done(key); return; } mark(key); start(key, scene, mode); };
     if (found.scene) go(found.scene);
     else { setRun(null); const t0 = performance.now(); found.load().then((s) => (performance.now() - t0 < 1500 ? go(s) : done(key)), () => done(key)); }
     return () => { live = false; };
@@ -68,7 +68,7 @@ export default function TabIntro() {
 
   // the animation itself
   useEffect(() => {
-    if (!run) return undefined;
+    if (!run || run.scene.clip) return undefined;
     const c = canvas.current, g = c.getContext("2d"), pal = palette(), { scene, mode } = run;
     const hold = Number(query().get("at")) || 0, total = mode === "short" ? SHORT : FULL;
     let raf = 0, t0 = 0, W = 0, H = 0, shown = -1, waiting = false, prog = 0;
@@ -96,6 +96,33 @@ export default function TabIntro() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); tr?.removeEventListener("scroll", onScroll); document.removeEventListener("keydown", key); };
   }, [run]);
 
+  // a rendered clip (scene.clip): plays by itself for AUTO ms, then waits; the reader's scroll scrubs the rest of it.
+  useEffect(() => {
+    const v = video.current;
+    if (!run?.scene?.clip) return undefined;
+    if (run.mode === "still") { const t = setTimeout(end, 2600); return () => clearTimeout(t); }   // reduced motion: the poster, briefly
+    if (!v) return undefined;
+    const hold = Number(query().get("at")) || 0, tr = track.current;
+    let waiting = false, timer = 0;
+    const onScroll = () => {
+      if (!tr || !waiting) return;
+      const max = tr.scrollHeight - tr.clientHeight, p = max > 0 ? Math.min(1, tr.scrollTop / max) : 0;
+      if (p >= 0.999) { end(); return; }
+      const d = v.duration || 3, a = AUTO / 1000;
+      v.currentTime = a + p * (d - a);
+    };
+    const wait = () => { waiting = true; v.pause(); setPhase("scroll"); };
+    v.onerror = () => end();
+    tr?.addEventListener("scroll", onScroll, { passive: true });
+    if (hold) { v.currentTime = hold / 1000; v.pause(); }
+    else {
+      v.muted = true;
+      v.play().catch(() => wait());     // if the browser will not autoplay, go straight to the scroll
+      timer = setTimeout(wait, AUTO);
+    }
+    return () => { clearTimeout(timer); tr?.removeEventListener("scroll", onScroll); v.pause(); v.onerror = null; };
+  }, [run]);
+
   // leave: fade out, then hand over to the tour
   useEffect(() => {
     if (!leaving || !run) return undefined;
@@ -107,8 +134,16 @@ export default function TabIntro() {
   return (
     <>
       {run && (
-        <div className={`ti ti-${run.mode}${leaving ? " ti-out" : ""}`} key={run.id} onClick={end} data-no-gloss>
+        <div className={`ti ti-${run.mode}${leaving ? " ti-out" : ""}${s.clip ? " ti-clipped" : ""}`} key={run.id} onClick={end} data-no-gloss>
           <canvas ref={canvas} aria-hidden="true" />
+          {s.clip && run.mode === "full" && (
+            <video ref={video} className="ti-clip" muted playsInline preload="auto" poster={`/intros/${s.clip}-poster.jpg`} aria-hidden="true">
+              <source src={`/intros/${s.clip}.webm`} type="video/webm" />
+              <source src={`/intros/${s.clip}.mp4`} type="video/mp4" />
+            </video>
+          )}
+          {s.clip && run.mode === "still" && <img className="ti-clip" src={`/intros/${s.clip}-poster.jpg`} alt="" />}
+          {s.clip && <h2 className="ti-sr">{s.title}</h2>}
           {run.mode === "full" && (
             <div ref={track} className="ti-track" style={{ overflowY: phase === "scroll" ? "auto" : "hidden" }} aria-hidden="true">
               <div className="ti-spacer" />

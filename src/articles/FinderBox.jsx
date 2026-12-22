@@ -112,7 +112,7 @@ export default function FinderBox({ value, onChange, results = true, initial = "
       <label className="fd-label" htmlFor={id}><W real="I'm coming to Relish because…" cozy="I'm coming to Relish because…" /></label>
       <div className="fd-field">
         <Icon name="search" size={20} />
-        <input id={id} type="search" value={q} onChange={(e) => set(e.target.value)} onFocus={() => { setWant(true); setFocused(true); }} onBlur={() => setFocused(false)} autoFocus={autoFocus}
+        <input id={id} type="search" spellCheck={false} value={q} onChange={(e) => set(e.target.value)} onFocus={() => { setWant(true); setFocused(true); }} onBlur={() => setFocused(false)} autoFocus={autoFocus}
           placeholder={typed}
           autoComplete="off" enterKeyHint="search" aria-describedby={id + "-n"} />
       </div>

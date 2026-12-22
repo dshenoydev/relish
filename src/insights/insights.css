@@ -1,0 +1,27 @@
+/* Insights basket: sits in the top bar. The slice drops in once on collect; calm and reduced motion turn it off. */
+.ib { position: relative; }
+.ib-btn { position: relative; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid #b9c4b5; border-radius: 999px; background: #fff; font: inherit; cursor: pointer; padding: 0 10px; }
+.ib-slice { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #f5a623 45%, #ffd27a 46%); display: inline-block; }
+.ib-n { font-size: 14px; font-weight: 600; }
+.ib-btn.is-drop .ib-slice { animation: ib-drop .9s ease-out; }
+@keyframes ib-drop { 0% { transform: translateY(-18px); opacity: 0; } 60% { transform: translateY(2px); opacity: 1; } 100% { transform: none; } }
+.ib-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(360px, 92vw); max-height: 70vh; overflow: auto; z-index: 60;
+  background: #fff; border: 1px solid #d8dfd3; border-radius: 14px; padding: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .14); }
+.ib-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ib-head h2 { font-size: 18px; margin: 0; }
+.ib-x { min-height: 44px; padding: 0 10px; border: 0; background: none; font: inherit; cursor: pointer; }
+.ib-empty, .ib-today { font-size: 14px; color: #4d5a4f; line-height: 1.5; }
+.ib-cards { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.ib-card { display: flex; justify-content: space-between; gap: 8px; align-items: center; border: 1px solid #e3e8df; border-radius: 10px; padding: 8px 10px; }
+.ib-card a { font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.ib-rm { min-height: 44px; border: 0; background: none; font: inherit; font-size: 14px; color: #6b3a1d; cursor: pointer; }
+.ib-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ib-quiz { margin-top: 12px; border-top: 1px solid #e3e8df; padding-top: 10px; }
+.ib-q { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.ib-choices { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ib-opt { width: 100%; min-height: 48px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid #b9c4b5; background: #fff; font: inherit; font-size: 15px; line-height: 1.4; cursor: pointer; }
+.ib-opt:disabled { cursor: default; opacity: .8; }
+.ib-why { font-size: 14px; line-height: 1.5; margin: 6px 2px 0; }
+.ib-why.is-right { color: #1f3d2e; }
+@media (prefers-reduced-motion: reduce) { .ib-btn.is-drop .ib-slice { animation: none; } }

@@ -1,0 +1,40 @@
+/* /certified/compare: phone first. One column; cards and tables open into a grid from 760 px up. */
+.cp-main { padding: 0 16px 48px; max-width: 1180px; margin: 0 auto; }
+.cp-status { background: #fdf6e8; border: 1px solid #e6d9b8; border-radius: 10px; padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+.cp-note { font-size: 14px; line-height: 1.5; color: #4d5a4f; }
+.cp-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.cp-filter button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid #b9c4b5; background: #fff; font: inherit; cursor: pointer; }
+.cp-filter button[aria-pressed="true"] { background: #1f3d2e; color: #fff; border-color: #1f3d2e; }
+.cp-sec { margin: 28px 0; }
+.cp-sec h2 { font-size: 24px; margin: 0 0 6px; }
+.cp-help { font-size: 14px; color: #4d5a4f; margin: 0 0 12px; line-height: 1.5; }
+.cp-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cp-card { border: 1px solid #d8dfd3; border-radius: 12px; padding: 14px; background: #fff; }
+.cp-card h3 { font-size: 19px; margin: 2px 0; }
+.cp-card p { margin: 6px 0; font-size: 15px; line-height: 1.5; }
+.cp-country, .cp-short { font-size: 13px !important; color: #4d5a4f; text-transform: uppercase; letter-spacing: .04em; }
+.cp-pick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.cp-pick input { width: 22px; height: 22px; }
+.cp-pick input:disabled + span { opacity: .5; }
+.cp-card details { margin: 8px 0; }
+.cp-card summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.cp-costs { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.cp-cost-l { font-weight: 600; }
+.cp-np { color: #6b6b6b; font-style: italic; }
+.cp-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.cp-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.cp-table th, .cp-table td { border-top: 1px solid #d8dfd3; padding: 8px 6px; text-align: left; vertical-align: top; }
+.cp-table thead th { border-top: none; font-weight: 700; }
+.cp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cp-act { display: block; margin: 8px 0 12px; font-size: 15px; }
+.cp-act select { min-height: 44px; font: inherit; padding: 6px 10px; margin-left: 6px; }
+.cp-mat { border: 1px solid #d8dfd3; border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; background: #fff; }
+.cp-mat summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.cp-compare th[scope="row"] { min-width: 120px; }
+
+@media (min-width: 760px) {
+  .cp-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1040px) {
+  .cp-cards { grid-template-columns: 1fr 1fr 1fr; }
+}

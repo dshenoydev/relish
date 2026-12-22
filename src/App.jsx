@@ -36,6 +36,9 @@ const RefRoute = lazy(() => import('./refcards/RefRoute.jsx'));
 const CertifiedPage = lazy(() => import('./certified/CertifiedPage'));
 const CertLanding = lazy(() => import('./certified/LandingPage'));
 const CertTrack = lazy(() => import('./certified/TrackPage'));
+const CertCompare = lazy(() => import('./certified/Compare'));
+const SurveyPage = lazy(() => import('./survey/SurveyPage'));
+import Christmas from './christmas/Christmas.jsx';
 const NutrientsIndex = lazy(() => import('./nutrients/NutrientsIndex'));
 const NutrientPage = lazy(() => import('./nutrients/NutrientPage'));
 const PlatePage = lazy(() => import('./plate/PlatePage'));
@@ -67,6 +70,7 @@ export default function App() {
     <Motion />
     <Calm />
     <ReadMarks />
+    <Christmas />
     <Routes>
       <Route path="/" element={L(<Home />)} />
       <Route path="/home-next" element={L(<HomeNext />)} />
@@ -97,9 +101,13 @@ export default function App() {
       <Route path="/for/:id" element={L(<AudiencePage />)} />
       <Route path="/play" element={L(<PlayPage />)} />
       <Route path="/play/:id" element={L(<PlayPage />)} />
-      <Route path="/you" element={L(<YouPage />)} />
+      {/* shelved (docs/shelf.md): old links land on the home page; the page code stays in src/you */}
+      <Route path="/you" element={<Navigate to="/" replace />} />
       <Route path="/certified" element={L(<CertLanding />)} />
       <Route path="/certified/track/:track" element={L(<CertTrack />)} />
+      <Route path="/certified/compare" element={L(<CertCompare />)} />
+      <Route path="/survey" element={L(<SurveyPage />)} />
+      <Route path="/hi/survey" element={L(<SurveyPage />)} />
       <Route path="/certified/:route" element={L(<CertifiedPage />)} />
       <Route path="/glossary" element={L(<GlossaryPage />)} />
       <Route path="/deep/niacin" element={L(<LadderPage id="niacin" />)} />
@@ -108,7 +116,8 @@ export default function App() {
       <Route path="/deep/:id" element={L(<RefRoute />)} />
       <Route path="/account" element={L(<AccountPage />)} />
       <Route path="/privacy" element={L(<PrivacyPage />)} />
-      <Route path="/body" element={L(<BodyPage />)} />
+      {/* shelved (docs/shelf.md): old links land on the home page; the page code stays in src/body */}
+      <Route path="/body" element={<Navigate to="/" replace />} />
       <Route path="/active" element={L(<ActivePage />)} />
       {/* v2 retires the scroll story as a landing page (docs/v2-plan.md); v1 keeps it */}
       <Route path="/story" element={<Navigate to="/" replace />} />

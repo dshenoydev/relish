@@ -64,6 +64,7 @@ export default function Home() {
           <p className="home-lede"><W real="Short reads, a nutrient guide and a plate builder; every claim cited, no supplements, no ads."
             cozy="Bite-sized reads, friendly nutrient notes and a plate to play with; every claim sourced, no supplements, no ads." /></p>
           <FinderBox className="home-search" />
+          <p className="home-tour-row"><button type="button" className="rl-btn home-tour" onClick={() => window.dispatchEvent(new Event("relish:tour-replay"))}>Take the tour</button></p>
         </header>
 
         <section className="rl-wrap" aria-label="Start here">
@@ -73,7 +74,8 @@ export default function Home() {
         </section>
 
         <section className="rl-wrap home-how" aria-labelledby="home-how-t">
-          <h2 id="home-how-t" className="home-how-t"><W real="How Relish works" cozy="How we do things" /></h2>
+          <details className="home-how-more">
+          <summary id="home-how-t" className="home-how-t"><W real="How Relish works" cozy="How we do things" /></summary>
           <ul className="home-how-row">
             {HOW.map(([icon, t, d]) => (
               <li key={icon}>
@@ -82,6 +84,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          </details>
         </section>
       </main>
       <SiteFooter />

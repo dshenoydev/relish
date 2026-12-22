@@ -147,16 +147,6 @@ function Hub() {
                   <summary className="rl-more-btn">Show more ({list.length - FIRST} more)</summary>
                   <div className="pk-cabinets">
                     {list.slice(FIRST).map((g) => <Cabinet key={g.id} g={g} got={p.stickers[g.id]} />)}
-                    {tab === "all" && (
-                      <Link to="/you" className="pk-cab is-feature" data-entity="cabinet">
-                        <span className="pk-cab-body">
-                          <span className="pk-cab-genre">Build your character</span>
-                          <b className="pk-cab-title">Future you</b>
-                          <span className="pk-cab-blurb">Pick your effort or your goal and see who you are in 3, 6 or 12 months, off weeks included.</span>
-                          <span className="pk-cab-cta">Open Future you</span>
-                        </span>
-                      </Link>
-                    )}
                   </div>
                 </details>
               )}

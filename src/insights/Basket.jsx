@@ -1,0 +1,102 @@
+// The insights basket in the top bar. A count, one citrus slice that drops in when something is collected (none in calm
+// or reduced motion), a panel of cards, and a quick check of up to three questions from the shared format.
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { load, remove, clearAll, EVENT } from "./store.js";
+import { T } from "./strings.js";
+import QUESTIONS from "./questions.json";
+import { problems } from "./format.js";
+import { langOf } from "../i18n/lang.js";
+import "./insights.css";
+
+export default function Basket() {
+  const { pathname } = useLocation();
+  const lang = langOf(pathname);
+  const t = T[lang] || T.en;
+  const [items, setItems] = useState(() => load());
+  const [open, setOpen] = useState(false);
+  const [drop, setDrop] = useState(false);
+  const [quiz, setQuiz] = useState(null);     // { list, i, picked }
+
+  useEffect(() => {
+    const sync = () => setItems(load());
+    const added = () => {
+      sync();
+      if (!document.documentElement.dataset.calm || document.documentElement.dataset.calm === "0") {
+        if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+          setDrop(true); setTimeout(() => setDrop(false), 900);
+        }
+      }
+    };
+    window.addEventListener(EVENT, sync);
+    window.addEventListener("relish-insight-added", added);
+    return () => { window.removeEventListener(EVENT, sync); window.removeEventListener("relish-insight-added", added); };
+  }, []);
+
+  // questions that test something in the basket, at most three at a time
+  const startQuiz = () => {
+    const ids = new Set(items.map((x) => `${x.kind}:${x.ref}`));
+    const list = QUESTIONS.filter((q) => ids.has(q.about) && problems(q).length === 0).slice(0, 3);   // unchecked questions never show
+    setQuiz(list.length ? { list, i: 0, picked: null } : { list: [], i: 0, picked: null });
+  };
+
+  const q = quiz && quiz.list[quiz.i];
+  return (
+    <div className="ib">
+      <button type="button" className={"ib-btn" + (drop ? " is-drop" : "")} aria-expanded={open} aria-controls="ib-panel"
+        aria-label={`${t.basket}: ${t.count(items.length)}`} onClick={() => setOpen((o) => !o)}>
+        <span className="ib-slice" aria-hidden="true" />
+        <span className="ib-n" aria-hidden="true">{items.length}</span>
+      </button>
+      {open && (
+        <section id="ib-panel" className="ib-panel" aria-label={t.basket}>
+          <div className="ib-head">
+            <h2>{t.basket}</h2>
+            <button type="button" className="ib-x" onClick={() => setOpen(false)}>{t.close}</button>
+          </div>
+          {items.length === 0 ? <p className="ib-empty">{t.empty}</p> : (
+            <>
+              <p className="ib-today">{t.today}: {t.count(items.length)}</p>
+              <ul className="ib-cards">
+                {items.map((x) => (
+                  <li key={x.id} className="ib-card">
+                    <Link to={x.kind === "article" ? `/articles/${x.ref}` : `/glossary#${x.ref}`}>{x.title}</Link>
+                    <button type="button" className="ib-rm" onClick={() => remove(x.id)}>{t.remove}<span className="rl-sr"> {x.title}</span></button>
+                  </li>
+                ))}
+              </ul>
+              <div className="ib-actions">
+                <button type="button" className="rl-btn" onClick={startQuiz}>{t.check}</button>
+                <button type="button" className="rl-btn is-ghost" onClick={() => { clearAll(); setQuiz(null); }}>{t.clear}</button>
+              </div>
+            </>
+          )}
+          {quiz && (
+            <div className="ib-quiz" aria-live="polite">
+              {quiz.list.length === 0 ? <p>{t.noCheck}</p> : quiz.i >= quiz.list.length ? (
+                <p>{t.done}</p>
+              ) : (
+                <>
+                  <p className="ib-q">{q.q}</p>
+                  <ul className="ib-choices">
+                    {q.choices.map((c, i) => (
+                      <li key={i}>
+                        <button type="button" className="ib-opt" disabled={quiz.picked !== null} onClick={() => setQuiz({ ...quiz, picked: i })}>{c.t}</button>
+                        {quiz.picked !== null && (
+                          <p className={"ib-why" + (c.right ? " is-right" : "")}><b>{c.right ? t.right : t.wrong}</b> {c.why}</p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  {quiz.picked !== null && (
+                    <button type="button" className="rl-btn" onClick={() => setQuiz({ ...quiz, i: quiz.i + 1, picked: null })}>{t.next}</button>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

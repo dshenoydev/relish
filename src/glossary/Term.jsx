@@ -10,6 +10,7 @@ import { BY_ID, KIND } from "./data.js";
 import { glossify } from "./glossify.jsx";
 import Figure from "./figures.jsx";
 import { ZoomPic } from "./ZoomPic.jsx";
+import { add as addInsight } from "../insights/store.js";
 import { cardForTerm, loadCard } from "../refcards/index.js";
 import "./glossary.css";
 
@@ -53,6 +54,12 @@ export default function Term({ id, children }) {
   const btn = useRef(null), timer = useRef(0);
   const clear = () => clearTimeout(timer.current);
   useEffect(() => () => { clear(); const i = stack.findIndex((x) => x.uid === uid); if (i >= 0) closeFrom(i); }, [uid]);
+  // the insights basket: a word that stays open for about 3 seconds counts as read (opening alone does not)
+  useEffect(() => {
+    if (!open || !e) return undefined;
+    const t = setTimeout(() => addInsight({ id: `term:${id}`, kind: "term", ref: id, title: e.term }), 3000);
+    return () => clearTimeout(t);
+  }, [open, id]);
   if (!e) return children;
   const peek = () => { const d = depthOf(btn.current); if (!stack[d]?.pinned) openTerm(uid, id, btn.current, d, false); };
   const unpeek = () => { const i = stack.findIndex((x) => x.uid === uid); if (i >= 0 && !stack[i].pinned) closeFrom(i); };

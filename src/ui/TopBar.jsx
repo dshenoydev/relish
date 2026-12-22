@@ -11,6 +11,7 @@ import { LensButton } from "./Lens.jsx";
 import MusicSwitch from "./MusicSwitch.jsx";
 import ActiveSwitch from "./ActiveSwitch.jsx";
 import { RelishLogo } from "../logo";
+import Basket from "../insights/Basket.jsx";
 import "./ui.css";
 
 // [path, icon, label] — the promoted core path
@@ -25,12 +26,10 @@ export const SITE_LINKS = [
 export const MORE_LINKS = [
   ["/plate/build", "bowl", "Build your plate"],
   ["/foods", "leaf", "Food anatomy"],
-  ["/body", "heart", "Digestion simulator"],
   ["/atlas", "map", "Full atlas (original)"],
   ["/glossary", "info", "Glossary"],
   ["/for", "people", "Pages by audience"],
   ["/play", "play", "Arcade"],
-  ["/you", "run", "Future you"],
   ["/active", "spark", "Active mode"],
   ["/account", "user", "Account"],
 ];
@@ -90,6 +89,7 @@ export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS
           })}
           <Menu label="More" icon="menu" here={here} sections={[["", MORE_LINKS]]} />
         </div>
+        <Basket />
         {extra && <div className="rl-top-extra">{extra}</div>}
         <WorldToggle />
         <LensButton />

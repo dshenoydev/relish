@@ -13,7 +13,7 @@ const ENTRIES = [["/articles", "Read", "Three-minute articles, each with its sou
   ["/plate", "Plate", "Build a plate and see what it covers."], ["/diya", "Work with Diya", "Coaching with Diya Shenoy."]];
 
 const PLACES = [["/articles", "book", "Library"], ["/atlas", "map", "Atlas"], ["/for", "people", "Your corner"], ["/play", "joystick", "Arcade"],
-  ["/you", "runner", "Future you"], ["/glossary", "bubble", "Words"], ["/deep/niacin", "sprout", "Niacin, all the way down"], ["/certified", "people", "Get certified"],
+["/glossary", "bubble", "Words"], ["/deep/niacin", "sprout", "Niacin, all the way down"], ["/certified", "people", "Get certified"],
   ["/home-diya", "sprout", "The first design"]];
 
 const nest = (

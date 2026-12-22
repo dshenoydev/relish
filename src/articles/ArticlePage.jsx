@@ -213,7 +213,7 @@ export default function ArticlePage() {
         <Fold id="ar-take" icon={<WorldIcon name="list" size={20} />} title="Take it with you" preview={a.takeaway?.title || "Checklist, shopping list and reminders."}>
           <Takeaway a={a} />
         </Fold>
-        <ReadControl key={slug} slug={slug} words={JSON.stringify(a.sections).split(" ").length} />
+        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} words={JSON.stringify(a.sections).split(" ").length} />
         <ArticleNudge slug={slug} />
         <AgentsCant />
         <DiyaBlock sensitive={sensitive} />

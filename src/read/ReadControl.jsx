@@ -2,8 +2,9 @@
 // or when you tick it yourself. Always clearable. No streaks, no nagging.
 import { useEffect, useRef, useState } from "react";
 import { load, put, clearAll, minSeconds, progress, EVENT } from "./store.js";
+import { add as addInsight } from "../insights/store.js";
 
-export default function ReadControl({ slug, words }) {
+export default function ReadControl({ slug, words, title }) {
   const ref = useRef(null);
   const [rec, setRec] = useState(() => load()[slug]);
   useEffect(() => {
@@ -26,6 +27,8 @@ export default function ReadControl({ slug, words }) {
       if (was?.done || was?.off) return;
       const done = end && seconds >= need;
       put(slug, { t: seconds, p: done ? 1 : Math.max(was?.p || 0, Math.min(0.95, progress(far, seconds, need))), done });
+      // the insights basket; sensitive pages pass no title, so they never enter it
+      if (done && title) addInsight({ id: `article:${slug}`, kind: "article", ref: slug, title });
     };
     window.addEventListener("scroll", look, { passive: true });
     const id = setInterval(tick, 2000);

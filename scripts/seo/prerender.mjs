@@ -395,7 +395,6 @@ const GAMES = extractConst("src/play/registry.js", "GAMES", { lazy: () => null }
       (g.articles || []).filter((s) => BY_SLUG.get(s)).length ? `    <p>Built from: ${(g.articles || []).filter((s) => BY_SLUG.get(s)).map(artLink).join(", ")}</p>` : "",
       `  </section>`,
     ].filter(Boolean).join("\n")),
-    `  <p><a href="/you">Future You</a></p>`,
     footHtml(), `</main>`,
   ].join("\n");
   writePage(route, page({ route, title: `The Relish Arcade · ${SITE_NAME}`, description, image: "/story/char-mango.webp", body,

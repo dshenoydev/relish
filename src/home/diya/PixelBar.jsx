@@ -11,7 +11,6 @@ export const SITE_LINKS = [
   ["/atlas", "map", "Atlas"],
   ["/for", "people", "Your corner"],
   ["/play", "joystick", "Arcade"],
-  ["/you", "runner", "Future you"],
   ["/glossary", "bubble", "Words"],
 ];
 

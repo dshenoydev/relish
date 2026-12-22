@@ -1,0 +1,17 @@
+/* Christmas layer: light snow and a small party card. Removed from 1 January 2027 by the component, not by CSS. */
+.xmas-snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.xmas-snow span { position: absolute; top: -10px; border-radius: 50%; background: rgba(255, 255, 255, .85);
+  box-shadow: 0 0 4px rgba(255, 255, 255, .6); animation-name: xmas-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes xmas-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(14px, 110vh, 0); }
+}
+.xmas-card { position: fixed; right: 12px; bottom: 12px; z-index: 50; max-width: 320px; max-height: 60vh; overflow: auto;
+  background: #fdf6e8; border: 1px solid #d9c9a3; border-radius: 14px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); font-size: 14px; line-height: 1.45; }
+.xmas-card h2 { font-size: 19px; margin: 0 0 4px; }
+.xmas-sub { margin: 0 0 8px; color: #4d5a4f; }
+.xmas-card ul { margin: 0 0 10px; padding-left: 18px; }
+.xmas-x { min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid #b9c4b5; background: #fff; font: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow { display: none; }
+}

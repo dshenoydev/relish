@@ -148,7 +148,7 @@ function Composer({ onStartDrag, onAddFood, inputRef, plateNow, replaceItems, ad
     <div className="bp-compose" data-group="compose">
       <form className="bp-form" onSubmit={(e) => { e.preventDefault(); submit(); }} role="search">
         <label className="rl-sr" htmlFor="bp-q">Add foods, or change what's on the plate</label>
-        <input id="bp-q" ref={inputRef} className="bp-input" type="text" autoComplete="off" enterKeyHint="go" value={text}
+        <input id="bp-q" ref={inputRef} className="bp-input" type="text" autoComplete="off" spellCheck={false} enterKeyHint="go" value={text}
           onChange={(e) => { setText(e.target.value); setMiss([]); }} readOnly={speech.on}
           placeholder={speech.on ? "Listening…" : "Type or say: 1 cup rice, 2 tbsp black beans"} aria-describedby="bp-hint" />
         {canListen && (
@@ -339,7 +339,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   if (pairing) for (const m of combos) if (m.ids.includes(pairing.id)) for (const id of m.ids) if (id !== pairing.id && pairOf[id] == null) pairOf[id] = m.color;
   return (
     <div className="bp-stage" data-group="plate">
-      {setName && <input className="bp-name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} aria-label="Plate name"
+      {setName && <input className="bp-name" spellCheck={false} value={name} maxLength={60} onChange={(e) => setName(e.target.value)} aria-label="Plate name"
         placeholder="Name this plate" />}
       <div className={"bp-plate" + (over ? " is-over" : "") + (on3d ? " is-3d" : "") + (on3d && ready ? " is-3d-ready" : "")} ref={plateRef}
         onClick={(e) => { if (e.target.closest(".bp-item")) return; const k = zoneAt(e.clientX, e.clientY); if (k) openCat(k); }}

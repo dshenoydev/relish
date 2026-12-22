@@ -1,0 +1,170 @@
+// /certified/compare: the credentials side by side. Phone first: one column; a grid from 760 px up.
+// Layout is live over the checked route cards (routes.js). Popularity and the matrix read atlas/data.js and show
+// "Not published" until sourced figures land. Every number links to its page (sources.js). General information only.
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import TopBar from "../ui/TopBar.jsx";
+import { PageHead } from "../ui/Fold.jsx";
+import { ROUTES, COUNTRIES, SOURCES } from "./routes.js";
+import { DATA_STATUS, ACTIVITIES, POPULARITY, POPULARITY_METRICS, MATRIX } from "./atlas/data.js";
+import "./certified.css";
+import "./compare.css";
+
+const countryName = Object.fromEntries(COUNTRIES);
+const MAX_PICK = 4;
+
+// a sourced figure: { v, src, year }. Anything without a known source reads "Not published".
+function Figure({ entry }) {
+  const s = entry?.src && SOURCES[entry.src];
+  if (!entry || entry.v == null || !s) return <span className="cp-np">Not published</span>;
+  return (
+    <a href={s[2]} target="_blank" rel="noopener noreferrer">
+      {entry.v}{entry.year ? ` (${entry.year})` : ""}
+      <span className="rl-sr"> source: {s[0]}, {s[1]} (opens in a new tab)</span>
+    </a>
+  );
+}
+
+// a cost line from a route: [label, value, sourceKey, quote]
+function Cost({ c }) {
+  const [label, value, k] = c; const s = SOURCES[k];
+  return (
+    <li>
+      <span className="cp-cost-l">{label}:</span>{" "}
+      {s ? <a href={s[2]} target="_blank" rel="noopener noreferrer">{value}<span className="rl-sr"> source: {s[0]}, {s[1]} (opens in a new tab)</span></a> : value}
+    </li>
+  );
+}
+
+function Matrix({ route, only }) {
+  const row = MATRIX[route.id] || {};
+  const list = only ? ACTIVITIES.filter(([id]) => id === only) : ACTIVITIES;
+  return list.map(([id, label]) => {
+    const cell = row[id]; const s = cell?.src && SOURCES[cell.src];
+    const word = cell?.v === "yes" ? "Yes" : cell?.v === "no" ? "No" : cell?.v === "unclear" ? "Unclear" : null;
+    return (
+      <tr key={id}>
+        <th scope="row">{label}</th>
+        <td>{word ? (s ? <a href={s[2]} target="_blank" rel="noopener noreferrer">{word}</a> : word) : <span className="cp-np">Not yet checked</span>}</td>
+      </tr>
+    );
+  });
+}
+
+export default function Compare() {
+  const [country, setCountry] = useState("all");
+  const [pick, setPick] = useState([]);
+  const [act, setAct] = useState("all");
+  useEffect(() => { const prev = document.title; document.title = "Credentials side by side · Relish"; return () => { document.title = prev; }; }, []);
+
+  const shown = ROUTES.filter((r) => country === "all" || r.country === country);
+  const chosen = pick.map((id) => ROUTES.find((r) => r.id === id)).filter(Boolean);
+  const toggle = (id) => setPick((p) => p.includes(id) ? p.filter((x) => x !== id) : p.length < MAX_PICK ? [...p, id] : p);
+
+  return (
+    <div className="ct-page rl-page cp-page">
+      <TopBar here="/certified" />
+      <PageHead title="Credentials side by side" lede="Each nutrition credential we have checked: what it costs, what it lets you do, and how it compares across countries." />
+      <main className="cp-main">
+        <p className="cp-status">{DATA_STATUS}</p>
+        <p className="cp-note">General information, not legal advice. Your state, country or regulator decides what a credential allows. <Link to="/certified">Back to the tracks</Link></p>
+
+        <nav className="cp-filter" aria-label="Filter by country">
+          <button type="button" aria-pressed={country === "all"} onClick={() => setCountry("all")}>All countries</button>
+          {COUNTRIES.map(([id, name]) => (
+            <button key={id} type="button" aria-pressed={country === id} onClick={() => setCountry(id)}>{name}</button>
+          ))}
+        </nav>
+
+        <section className="cp-sec" aria-labelledby="cp-cards">
+          <h2 id="cp-cards">The credentials</h2>
+          <p className="cp-help">Tick up to {MAX_PICK} to compare them side by side below.</p>
+          <ul className="cp-cards">
+            {shown.map((r) => (
+              <li key={r.id} className="cp-card">
+                <label className="cp-pick">
+                  <input type="checkbox" checked={pick.includes(r.id)} disabled={!pick.includes(r.id) && pick.length >= MAX_PICK} onChange={() => toggle(r.id)} />
+                  <span>Compare</span>
+                </label>
+                <p className="cp-country">{countryName[r.country]}</p>
+                <h3>{r.name}</h3>
+                <p className="cp-short">{r.short}</p>
+                <p><strong>For:</strong> {r.for}</p>
+                <p><strong>Lets you:</strong> {r.can}</p>
+                <p><strong>Does not let you:</strong> {r.cannot}</p>
+                <p><strong>Time:</strong> {r.time}</p>
+                {r.costs?.length > 0 && (
+                  <details>
+                    <summary>Costs ({r.costs.length})</summary>
+                    <ul className="cp-costs">{r.costs.map((c, i) => <Cost key={i} c={c} />)}</ul>
+                  </details>
+                )}
+                <p className="cp-holders"><strong>Holders:</strong> <Figure entry={POPULARITY[r.id]?.holders} /></p>
+                <p className="cp-links"><Link to={`/certified/${r.id}`}>Open the steps ({r.steps?.length || 0})</Link></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="cp-sec" aria-labelledby="cp-pop">
+          <h2 id="cp-pop">Popularity</h2>
+          <p className="cp-help">Counts come from the issuing body or a government register, each with its year and link. Search interest is not shown here.</p>
+          <div className="cp-scroll">
+            <table className="cp-table">
+              <thead><tr><th scope="col">Credential</th>{POPULARITY_METRICS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
+              <tbody>
+                {shown.map((r) => (
+                  <tr key={r.id}>
+                    <th scope="row">{r.short}</th>
+                    {POPULARITY_METRICS.map(([m, l]) => <td key={m}><Figure entry={POPULARITY[r.id]?.[m]} /></td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="cp-sec" aria-labelledby="cp-mat">
+          <h2 id="cp-mat">What each enables</h2>
+          <p className="cp-help">Each answer cites the law or the issuing body. It varies by state and country. &ldquo;Unclear&rdquo; is an allowed answer.</p>
+          <label className="cp-act">Activity{" "}
+            <select value={act} onChange={(e) => setAct(e.target.value)}>
+              <option value="all">All activities</option>
+              {ACTIVITIES.map(([id, l]) => <option key={id} value={id}>{l}</option>)}
+            </select>
+          </label>
+          {shown.map((r) => (
+            <details key={r.id} className="cp-mat">
+              <summary>{r.short}</summary>
+              <table className="cp-table">
+                <tbody><Matrix route={r} only={act === "all" ? null : act} /></tbody>
+              </table>
+            </details>
+          ))}
+        </section>
+
+        <section className="cp-sec" aria-labelledby="cp-cmp">
+          <h2 id="cp-cmp">Compare</h2>
+          {chosen.length < 2 ? (
+            <p className="cp-help">Pick two to {MAX_PICK} credentials above to see them side by side.</p>
+          ) : (
+            <div className="cp-scroll">
+              <table className="cp-table cp-compare">
+                <thead><tr><th scope="col">&nbsp;</th>{chosen.map((r) => <th scope="col" key={r.id}>{r.short}</th>)}</tr></thead>
+                <tbody>
+                  <tr><th scope="row">Country</th>{chosen.map((r) => <td key={r.id}>{countryName[r.country]}</td>)}</tr>
+                  <tr><th scope="row">For</th>{chosen.map((r) => <td key={r.id}>{r.for}</td>)}</tr>
+                  <tr><th scope="row">Lets you</th>{chosen.map((r) => <td key={r.id}>{r.can}</td>)}</tr>
+                  <tr><th scope="row">Does not let you</th>{chosen.map((r) => <td key={r.id}>{r.cannot}</td>)}</tr>
+                  <tr><th scope="row">Time</th>{chosen.map((r) => <td key={r.id}>{r.time}</td>)}</tr>
+                  <tr><th scope="row">Costs</th>{chosen.map((r) => <td key={r.id}><ul className="cp-costs">{(r.costs || []).map((c, i) => <Cost key={i} c={c} />)}</ul></td>)}</tr>
+                  <tr><th scope="row">Holders</th>{chosen.map((r) => <td key={r.id}><Figure entry={POPULARITY[r.id]?.holders} /></td>)}</tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}

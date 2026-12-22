@@ -1,0 +1,14 @@
+/* AnswerBox: tap targets 44px or more; the typed row wraps on narrow phones; Hindi words can be long, so buttons grow. */
+.ab { display: grid; gap: 14px; }
+.ab-q { font-size: 20px; line-height: 1.4; margin: 0; font-weight: 600; }
+.ab-sugg { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ab-opt { width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 14px; border: 1px solid #b9c4b5; background: #fff;
+  font: inherit; font-size: 17px; line-height: 1.4; text-align: left; cursor: pointer; }
+.ab-opt:hover:not(:disabled), .ab-opt:focus-visible { border-color: #1f3d2e; background: #f4f8f1; }
+.ab-opt:disabled { opacity: .55; cursor: default; }
+.ab-type { display: grid; gap: 6px; border-top: 1px solid #e3e8df; padding-top: 14px; }
+.ab-label { font-size: 15px; color: #4d5a4f; }
+.ab-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ab-in { flex: 1 1 200px; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid #b9c4b5; font: inherit; font-size: 17px; }
+.ab-send { min-height: 48px; min-width: 88px; padding: 10px 16px; border-radius: 12px; border: 0; background: #1f3d2e; color: #fff; font: inherit; font-size: 16px; cursor: pointer; }
+.ab-send:disabled { opacity: .5; cursor: default; }

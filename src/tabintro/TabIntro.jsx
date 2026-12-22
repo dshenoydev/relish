@@ -27,6 +27,7 @@ const done = (key) => window.dispatchEvent(new CustomEvent("relish:tabintro-done
 // The full intro plays by itself for AUTO ms, then waits: "Scroll to keep going". From there the scroll position of the
 // track drives the rest of the timeline, so a reader can go slowly, stop, or scroll to the end. Tap or Esc still skips.
 const AUTO = 1600;
+const CLIP = { frames: 72, fps: 24, len: 3.0 };   // a rendered clip: 72 frames at 24 fps (Blender, 2026-12-22)
 
 export default function TabIntro() {
   const { pathname } = useLocation();
@@ -34,7 +35,7 @@ export default function TabIntro() {
   const [fact, setFact] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const [phase, setPhase] = useState("auto");    // "auto" plays by itself; "scroll" waits for the reader
-  const canvas = useRef(null), track = useRef(null), video = useRef(null), last = useRef(null), count = useRef(0);
+  const canvas = useRef(null), track = useRef(null), last = useRef(null), count = useRef(0);
 
   const start = (key, scene, mode) => { setFact(0); setLeaving(false); setPhase("auto"); setRun({ id: ++count.current, key, scene, mode }); };
   const end = () => setLeaving(true);
@@ -96,31 +97,48 @@ export default function TabIntro() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); tr?.removeEventListener("scroll", onScroll); document.removeEventListener("keydown", key); };
   }, [run]);
 
-  // a rendered clip (scene.clip): plays by itself for AUTO ms, then waits; the reader's scroll scrubs the rest of it.
+  // a rendered clip (scene.clip): its frames (public/intros/<clip>/fNNNN.webp) are drawn on the canvas. It plays by
+  // itself for AUTO ms, then waits; the reader's scroll moves through the rest. Frames, not a video file, because a host
+  // that does not answer byte-range requests cannot seek a video.
   useEffect(() => {
-    const v = video.current;
-    if (!run?.scene?.clip) return undefined;
+    const cl = run?.scene?.clip;
+    if (!cl) return undefined;
     if (run.mode === "still") { const t = setTimeout(end, 2600); return () => clearTimeout(t); }   // reduced motion: the poster, briefly
-    if (!v) return undefined;
+    const c = canvas.current; if (!c) return undefined;
+    const g = c.getContext("2d"), { frames, fps, len } = CLIP;
+    const imgs = Array.from({ length: frames }, (_, i) => { const im = new Image(); im.src = `/intros/${cl}/f${String(i + 1).padStart(4, "0")}.webp`; return im; });
     const hold = Number(query().get("at")) || 0, tr = track.current;
-    let waiting = false, timer = 0;
-    const onScroll = () => {
-      if (!tr || !waiting) return;
-      const max = tr.scrollHeight - tr.clientHeight, p = max > 0 ? Math.min(1, tr.scrollTop / max) : 0;
-      if (p >= 0.999) { end(); return; }
-      const d = v.duration || 3, a = AUTO / 1000;
-      v.currentTime = a + p * (d - a);
+    let raf = 0, t0 = 0, W = 0, H = 0, waiting = false, prog = 0;
+    const size = () => { const r = Math.min(window.devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); };
+    const onScroll = () => { if (!tr || !waiting) return; const max = tr.scrollHeight - tr.clientHeight; prog = max > 0 ? Math.min(1, tr.scrollTop / max) : 0; };
+    const drawAt = (sec) => {
+      const i = Math.max(0, Math.min(frames - 1, Math.round(sec * fps))), im = imgs[i];
+      if (!im.complete || !im.naturalWidth) return;
+      const S = im.naturalWidth, wide = W >= 700;
+      const k = wide ? Math.min(W, H) / S : Math.max(W, H) / S;      // wide: the whole square; phone: fill the screen
+      g.fillStyle = "#fefcf3"; g.fillRect(0, 0, W, H);
+      g.drawImage(im, (W - S * k) / 2, (H - S * k) / 2, S * k, S * k);
+      c.dataset.sec = sec.toFixed(2);
     };
-    const wait = () => { waiting = true; v.pause(); setPhase("scroll"); };
-    v.onerror = () => end();
+    const frame = (now) => {
+      if (!t0) t0 = now;
+      let sec;
+      if (hold) sec = hold / 1000;
+      else if (waiting) sec = AUTO / 1000 + prog * (len - AUTO / 1000);
+      else {
+        sec = (now - t0) / 1000;
+        if (sec >= AUTO / 1000) { waiting = true; setPhase("scroll"); sec = AUTO / 1000; }
+      }
+      drawAt(sec);
+      if (!hold && waiting && prog >= 0.999) { end(); return; }
+      if (!hold) raf = requestAnimationFrame(frame);
+    };
+    size(); window.addEventListener("resize", size);
     tr?.addEventListener("scroll", onScroll, { passive: true });
-    if (hold) { v.currentTime = hold / 1000; v.pause(); }
-    else {
-      v.muted = true;
-      v.play().catch(() => wait());     // if the browser will not autoplay, go straight to the scroll
-      timer = setTimeout(wait, AUTO);
-    }
-    return () => { clearTimeout(timer); tr?.removeEventListener("scroll", onScroll); v.pause(); v.onerror = null; };
+    // draw as soon as the first frame is in; the rest load behind it
+    imgs[0].onload = () => { if (hold) drawAt(hold / 1000); };
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); tr?.removeEventListener("scroll", onScroll); };
   }, [run]);
 
   // leave: fade out, then hand over to the tour
@@ -136,12 +154,6 @@ export default function TabIntro() {
       {run && (
         <div className={`ti ti-${run.mode}${leaving ? " ti-out" : ""}${s.clip ? " ti-clipped" : ""}`} key={run.id} onClick={end} data-no-gloss>
           <canvas ref={canvas} aria-hidden="true" />
-          {s.clip && run.mode === "full" && (
-            <video ref={video} className="ti-clip" muted playsInline preload="auto" poster={`/intros/${s.clip}-poster.jpg`} aria-hidden="true">
-              <source src={`/intros/${s.clip}.webm`} type="video/webm" />
-              <source src={`/intros/${s.clip}.mp4`} type="video/mp4" />
-            </video>
-          )}
           {s.clip && run.mode === "still" && <img className="ti-clip" src={`/intros/${s.clip}-poster.jpg`} alt="" />}
           {s.clip && <h2 className="ti-sr">{s.title}</h2>}
           {run.mode === "full" && (

@@ -8,7 +8,7 @@ let fails = 0;
 const ok = (name, pass, note = "") => { if (!pass) fails++; console.log(`${pass ? "PASS" : "FAIL"}  ${name}${note ? "  (" + note + ")" : ""}`); };
 const has = (sel) => c.ev(`!!document.querySelector(${JSON.stringify(sel)})`);
 const until = async (sel, want, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if ((await has(sel)) === want) return Date.now() - t0; await sleep(80); } return -1; };
-const vt = () => c.ev(`document.querySelector(".ti-clip")?.currentTime ?? -1`);
+const vt = () => c.ev(`Number(document.querySelector(".ti canvas")?.dataset.sec ?? -1)`);
 const OUT = "C:/Temp/relish-intros/shots";
 
 await c.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
@@ -17,9 +17,9 @@ await c.ev(`localStorage.clear(); localStorage.setItem("rl-intro-v1", "1"); loca
 
 // first visit: the clip plays by itself and then waits
 await c.go(`${base}/plate/build?versions=0&motion=1`, 0);
-ok("first visit shows the clip", (await until("video.ti-clip", true, 5000)) >= 0);
+ok("first visit shows the clip", (await until(".ti-clipped", true, 5000)) >= 0);
 await sleep(400);
-const playing = await c.ev(`(() => { const v = document.querySelector("video.ti-clip"); return v ? !v.paused && v.currentTime > 0 : false; })()`);
+const playing = await c.ev(`Number(document.querySelector(".ti canvas")?.dataset.sec ?? 0) > 0`);
 ok("it plays by itself", playing === true);
 ok("the text layers stay off the clip", await c.ev(`[".ti-say",".ti-head",".ti-dots"].every((q) => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === "none"; })`));
 ok("the page title is still available to a screen reader", await c.ev(`document.querySelector(".ti-sr")?.textContent === "Build your plate"`));
@@ -41,7 +41,7 @@ ok("scrolling to the end finishes it", (await until(".ti", false, 3000)) >= 0);
 // a repeat visit: no clip
 await c.go(`${base}/plate/build?versions=0&motion=1`, 0);
 await sleep(1500);
-ok("a repeat visit shows no clip", !(await has(".ti-clip")));
+ok("a repeat visit shows no clip", !(await has(".ti-clipped")));
 
 // reduced motion: the poster only, briefly
 await c.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
@@ -49,7 +49,7 @@ await c.ev(`localStorage.removeItem("relish.tabintro.v1"); sessionStorage.remove
 await c.go(`${base}/plate/build?versions=0`, 0);
 const still = await until("img.ti-clip", true, 4000);
 ok("reduced motion shows the still poster", still >= 0);
-ok("reduced motion has no video", !(await has("video.ti-clip")));
+ok("reduced motion draws no clip frames", !(await has(".ti canvas[data-sec]")));
 
 console.log(fails ? `${fails} FAILED` : "all passed");
 await c.close?.();

@@ -120,10 +120,14 @@ const terms = [...termMap.values()].map((t) => ({ id: t.id, name: t.name, aka: [
 const matchers = terms.map((t) => ({ id: t.id, res: t.aka.map(wordRe) }));
 
 // ---------- links ----------
+// Words that mean something else in these phrases (reviewed 26 Dec 2026): hide the phrase before matching terms.
+const SENSE = /\b(coconut|soy|soya|almond|oat|rice|breast|cashew|plant|nut) milk\b|\b(peanut|nut|almond|shea|cocoa|cashew) butter\b|\bsweet potato(es)?\b|\bblood sugars?\b|\brice vinegar\b|\b(green|coffee|vanilla|jelly) beans?\b|\bpotato chips\b/gi;
+export const maskSense = (t) => t.replace(SENSE, " ");
 const pairs = new Map(); // key -> [{slug,g,text,src}]
 for (const a of articles) {
   if (!a.src) continue;
-  const hit = matchers.filter((m) => m.res.some((r) => r.test(a.text))).map((m) => m.id).sort();
+  const mt = maskSense(a.text);
+  const hit = matchers.filter((m) => m.res.some((r) => r.test(mt))).map((m) => m.id).sort();
   for (let i = 0; i < hit.length; i++) for (let j = i + 1; j < hit.length; j++) {
     const key = hit[i] + "|" + hit[j];
     (pairs.get(key) || pairs.set(key, []).get(key)).push(a);
@@ -189,7 +193,7 @@ for (const r of recipes) {
   recOut[r.id] = { name: r.name, cuisine: groupOf(r.cuisine), contains: r.contains || [], minutes: r.minutes, ing: r.ing.map((i) => String(i[0]).toLowerCase()) };
 }
 // a route for recipes? none exists in src/App.jsx (recipes only open inside the go sheet), so no href.
-const FOODS = ["lentils", "rice", "spinach", "chickpeas", "oats", "egg", "tofu", "yogurt", "milk", "banana", "tomato", "salmon", "beans", "almonds", "peanuts", "paneer", "onion", "garlic", "ginger", "potato", "wheat", "avocado", "apple", "orange", "mango", "carrot", "broccoli", "dal", "curd", "walnuts", "turmeric", "jaggery", "millet", "quinoa", "cheese", "butter", "chicken", "fish", "honey", "sugar", "tea", "coffee", "cauliflower", "cabbage", "peas", "corn", "mushroom", "sesame", "coconut", "cashews", "flax", "chia", "kale", "beetroot", "pumpkin", "sweet potato", "papaya", "guava", "lemon", "cucumber", "okra", "brinjal", "ragi", "barley", "buckwheat", "semolina", "besan", "moong", "rajma", "soy"];
+const FOODS = ["lentils", "rice", "spinach", "chickpeas", "oats", "egg", "tofu", "yogurt", "banana", "tomato", "salmon", "almonds", "peanuts", "paneer", "onion", "garlic", "ginger", "potato", "wheat", "avocado", "apple", "orange", "mango", "carrot", "broccoli", "dal", "curd", "walnuts", "turmeric", "jaggery", "millet", "quinoa", "cheese", "chicken", "fish", "honey", "sugar", "tea", "coffee", "cauliflower", "cabbage", "peas", "mushroom", "cashews", "flax", "chia", "kale", "beetroot", "pumpkin", "sweet potato", "papaya", "guava", "lemon", "cucumber", "okra", "brinjal", "ragi", "buckwheat", "semolina", "besan", "moong", "rajma"];
 const stem = (w) => (/oes$/.test(w) ? w.slice(0, -2) : /s$/.test(w) && w.length > 3 ? w.slice(0, -1) : w);
 const foodRe = (w) => new RegExp("(?<![\\p{L}\\p{N}])" + esc(stem(w)) + "(s|es)?(?![\\p{L}\\p{N}])", "iu");
 const foods = {};

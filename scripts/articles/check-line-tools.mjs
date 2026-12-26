@@ -23,7 +23,9 @@ for (const f of files) {
   let n = 0;
   (a.sections || []).forEach((s, i) => (s.steps || []).forEach((st, j) => {
     tot.lines++; const t = st.text || "";
-    if (st.mark) {
+    const sent = (t.match(/[^.!?]+[.!?]*\s*/g) || [t]).find((x) => norm(x).includes(norm(st.mark || "\u0000"))) || st.mark || "";
+    if (st.mark && sent.trim().split(" ").length < 5) tot.saltTooShort = (tot.saltTooShort || 0) + 1;
+    if (st.mark && sent.trim().split(" ").length >= 5) {
       tot.salt++; n++;
       if (!norm(t).includes(norm(st.mark))) fail(`${slug} s${i}.${j}: mark is not in the line`);
       const e = easy?.sections?.[i]?.steps?.[j]?.text;

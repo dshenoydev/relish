@@ -64,6 +64,7 @@ const InfoBtn = ({ tool, on, set }) => (
   <button type="button" className="ks-i" aria-expanded={on} aria-label={`What ${TOOLS.find((x) => x.id === tool).label} does`} onPointerDown={(e) => e.preventDefault()} onClick={(e) => { e.stopPropagation(); set(on ? null : tool); }}>i</button>
 );
 
+const Hi = ({ s, m }) => { const i = s.toLowerCase().indexOf(m.toLowerCase()); return i < 0 ? s : <>{s.slice(0, i)}<mark className="ks-ex-mark">{s.slice(i, i + m.length)}</mark>{s.slice(i + m.length)}</>; };
 /* ---- the card that opens under a line ---- */
 function Note({ n, a, quiet, close, taste, setTaste, S, M, easy, flash }) {
   const step = stepOf(a, n.g), text = n.el.innerText.trim();
@@ -75,7 +76,7 @@ function Note({ n, a, quiet, close, taste, setTaste, S, M, easy, flash }) {
     const s = saltOf(step), sim = simplerOf(easy, n.g, step?.text || text);
     body = (<>
       <p className="ks-lbl">Salt: the key point</p>
-      <p className="ks-big">{simple && sim ? sim : s?.point}</p>
+      <p className="ks-big">{simple && sim ? sim : <Hi s={s.point} m={s.mark} />}</p>
       <p className="ks-row2">
         {sim ? <button type="button" className="ks-ghost" onClick={() => setSimple(!simple)}>{simple ? "Back to the key point" : "Simpler"}</button> : <span className="ks-small">That is already as simple as we have it.</span>}
       </p>

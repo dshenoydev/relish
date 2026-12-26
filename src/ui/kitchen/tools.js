@@ -19,7 +19,7 @@ export const EXPLAIN = {
     what: "Salt shows the one thing to take from a line, in the words we wrote for it. Tap again for a simpler version.",
     why: "Salt does not add a flavour. It makes the one already there easier to taste.",
     sample: ["Spinach has iron, but ", "your body takes in less of it", " than from meat, and tea or coffee with a meal lowers it more."],
-    after: "The key point: your body takes in less of it.",
+    after: "The key point: your body takes in less iron from spinach.",
   },
   season: {
     what: "Season shows dishes from Relish's own recipes that use a food in the line, in the cuisines you pick.",
@@ -28,10 +28,10 @@ export const EXPLAIN = {
     after: "In your kitchen: a lentil dish from the cuisine you picked.",
   },
   mix: {
-    what: "Mix puts two lines, foods or words side by side and shows how they connect, with the source. If we have no sourced link, it says so.",
-    why: "Cooks mix things to see what they do together. Some foods help each other, some get in each other's way.",
-    sample: ["spinach", " + ", "lemon"],
-    after: "Example: vitamin C helps the body take in iron from plants.",
+    what: "Mix puts two lines, foods or words side by side and shows a sourced line on this site that names both. If we have none, it says so.",
+    why: "Cooks mix things to see what they make together. Here you mix two ideas to see where the site already ties them.",
+    sample: ["iron", " + ", "vitamin C"],
+    after: "Example: a sourced line that names both, with its source.",
   },
   batch: {
     what: "Batch keeps a line so you can come back to it. It stays on this device and opens back at its place.",
@@ -52,6 +52,9 @@ const SAFETY = /\b(pregnan|breastfeed|allerg|anaphyla|overdose|toxic|poison|emer
 export const canSeason = (step, text) => !!text && !SAFETY.test(text) && !(step?.fact && /\d/.test(text));
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Phrases where a food word means something else (soy milk is not milk, sweet potato is not potato): hidden before matching.
+const SENSE = /\b(coconut|soy|soya|almond|oat|rice|breast|cashew|plant|nut) milk\b|\b(peanut|nut|almond|shea|cocoa|cashew) butter\b|\bsweet potato(es)?\b|\bblood sugars?\b|\brice vinegar\b|\b(green|coffee|vanilla|jelly) beans?\b|\bpotato chips\b/gi;
+export const maskSense = (t) => String(t).replace(SENSE, " ");
 const reCache = new Map();
 export function wordRe(word) {
   let r = reCache.get(word);
@@ -61,9 +64,14 @@ export function wordRe(word) {
 
 /* ---------- Salt ---------- */
 export function saltOf(step) {
-  const mark = STRIP(step?.mark);
-  return mark ? { point: mark } : null;
+  const mark = STRIP(step?.mark), text = STRIP(step?.text);
+  if (!mark || !text) return null;
+  const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
+  const sentence = (parts.find((x) => x.toLowerCase().includes(mark.toLowerCase())) || mark).trim();
+  if (sentence.split(" ").length < 5) return null;            // a joke or a tag, not a point
+  return { point: sentence, mark };
 }
+const HEDGE = ["may", "might", "could", "usually", "suggest", "observational", "not proof", "about", "some", "lab", "most", "often"];
 /** The simpler wording of the same step, only if it brings no number the line does not already have. */
 export function simplerOf(easyVoice, g, original) {
   const p = parseG(g); if (!p || !easyVoice) return null;
@@ -71,6 +79,9 @@ export function simplerOf(easyVoice, g, original) {
   if (!t || t === STRIP(original)) return null;
   const had = new Set(nums(original));
   if (nums(t).some((n) => !had.has(n))) return null;
+  const lo = (x) => " " + x.toLowerCase().replace(/[^a-z0-9 ]/g, " ") + " ";
+  const o = lo(original), e = lo(t);
+  if (HEDGE.some((h) => o.includes(" " + h + " ") && !e.includes(" " + h + " ") && !(h === "may" && /\b(might|can|could)\b/.test(e)))) return null;   // never drop a caveat
   return t;
 }
 
@@ -116,8 +127,8 @@ export const hasSeasonFood = (S, text) => !!S && Object.keys(S.foods).some((f) =
 /* ---------- Mix ---------- */
 export function termsIn(M, text) {
   if (!M) return [];
-  const hit = [];
-  for (const t of M.terms) if ([t.name, ...(t.aka || [])].some((w) => w && w.length >= 3 && wordRe(w).test(text))) hit.push(t);
+  const hit = [], m = maskSense(text);
+  for (const t of M.terms) if ([t.name, ...(t.aka || [])].some((w) => w && w.length >= 3 && wordRe(w).test(m))) hit.push(t);
   return hit;
 }
 export function mixOf(M, textA, textB) {

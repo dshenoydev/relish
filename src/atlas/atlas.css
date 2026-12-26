@@ -138,10 +138,10 @@ button.chip:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); 
 
 /* evidence / verdict */
 .ev, .verdict { display: inline-block; font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; vertical-align: 2px; }
-.ev-strong, .v-supported { background: rgba(31, 92, 90, 0.14); color: var(--teal); }
+.ev-strong, .v-supported { background: rgba(31, 92, 90, 0.14); color: color-mix(in srgb, var(--teal) 70%, #16211b); }
 .ev-moderate, .v-mixed { background: rgba(184, 134, 43, 0.18); color: #7b5716; }
 .ev-weak { background: rgba(125, 117, 99, 0.18); color: var(--ink-2); }
-.ev-none, .v-unsupported { background: rgba(142, 47, 35, 0.13); color: var(--oxblood); }
+.ev-none, .v-unsupported { background: rgba(142, 47, 35, 0.13); color: color-mix(in srgb, var(--oxblood) 80%, #16211b); }
 
 /* refs */
 .refs { margin: 8px 0 0; padding-left: 22px; font-size: 14px; line-height: 1.45; }

@@ -102,6 +102,8 @@
 .rl-top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--rl-paper) 92%, transparent);
   -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px); border-bottom: var(--rl-top-border);
   font-family: var(--rl-sans); }
+/* an open menu or basket panel goes above everything that floats, the guide bar included */
+.rl-top:has(details[open], [aria-expanded="true"], .ib-panel) { z-index: 1500; }
 .rl-top-dock { display: flex; align-items: center; gap: 8px; max-width: 72rem; margin: 0 auto; padding: 8px 20px; min-height: 60px; }
 .rl-top-home { display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; text-decoration: none; color: var(--rl-ink); }
 .rl-top-home .relish-word { font-family: var(--rl-serif); font-size: 27px !important; }
@@ -339,3 +341,5 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 
 /* phones: the look card sits above the Guide and "I'm overstimulated" buttons, never under them */
 @media (max-width: 700px) { .rl-ask { bottom: calc(62px + env(safe-area-inset-bottom, 0px)); } }
+/* counts sit on tinted folds too (a finished one is green), so they use a deeper ink than muted text on paper */
+.rl-fold-meta { color: color-mix(in srgb, var(--rl-muted) 60%, var(--rl-ink)) !important; }

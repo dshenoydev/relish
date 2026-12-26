@@ -39,6 +39,7 @@ const CertTrack = lazy(() => import('./certified/TrackPage'));
 const CertCompare = lazy(() => import('./certified/Compare'));
 const SurveyPage = lazy(() => import('./survey/SurveyPage'));
 import Christmas from './christmas/Christmas.jsx';
+import Gate from './first/Gate.jsx';   // the first visit: one path, then one thing at a time (src/ui/turns.js)
 const NutrientsIndex = lazy(() => import('./nutrients/NutrientsIndex'));
 const NutrientPage = lazy(() => import('./nutrients/NutrientPage'));
 const PlatePage = lazy(() => import('./plate/PlatePage'));
@@ -71,6 +72,7 @@ export default function App() {
     <Calm />
     <ReadMarks />
     <Christmas />
+    <Gate />
     <Routes>
       <Route path="/" element={L(<Home />)} />
       <Route path="/home-next" element={L(<HomeNext />)} />

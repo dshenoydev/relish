@@ -1,6 +1,7 @@
 // Christmas layer (22 Dec 2026): a light snowfall and a "Cook for a party" card. It is OFF with the calm setting, with
 // reduced motion (no snow, the card stays), when dismissed, and for good after 1 January 2027. aria-hidden decoration only.
 import { useState } from "react";
+import { useFree } from "../ui/turns.js";   // a corner card: it waits for a free moment, never holds the turn (src/ui/turns.js)
 import "./christmas.css";
 
 const ENDS = new Date(2027, 0, 1);            // removes itself from 1 January 2027, local time
@@ -22,7 +23,9 @@ function write(k, v) { try { localStorage.setItem(k, v); } catch { /* private mo
 
 export default function Christmas() {
   const [hidden, setHidden] = useState(() => read(KEY) === "1");
-  if (new Date() >= ENDS || hidden) return null;
+  const over = new Date() >= ENDS;
+  const free = useFree();
+  if (over || hidden) return null;
   const calm = Number(document.documentElement.dataset.calm || read("relish.calm") || 0) >= 1;
   const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const snow = !calm && !still;
@@ -35,12 +38,12 @@ export default function Christmas() {
           ))}
         </div>
       )}
-      <aside className="xmas-card" aria-labelledby="xmas-t">
+      {free && <aside className="xmas-card" aria-labelledby="xmas-t">
         <h2 id="xmas-t">Cook for a party</h2>
         <p className="xmas-sub">Eight dishes that feed a table. Recipe pages open here as the bank grows.</p>
         <ul>{PARTY.map((n) => <li key={n}>{n}</li>)}</ul>
         <button type="button" className="xmas-x" onClick={() => { write(KEY, "1"); setHidden(true); }}>Hide for now</button>
-      </aside>
+      </aside>}
     </>
   );
 }

@@ -64,7 +64,8 @@ export default function Home() {
           <p className="home-tour-row"><button type="button" className="rl-btn home-tour" onClick={() => window.dispatchEvent(new Event("relish:tour-replay"))}>Take the tour</button></p>
         </header>
 
-        <BasketStory />
+        {/* the basket story waits for its licensed photos: ?basket=1 shows it */}
+        {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("basket") === "1" && <BasketStory />}
         <section className="rl-wrap" aria-label="Start here">
           <div className="home-grid">
             {ENTRIES.map(([to, title, line], i) => <EntryCard key={to} order={i} to={to} title={title} line={line} />)}

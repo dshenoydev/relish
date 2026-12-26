@@ -50,7 +50,7 @@ function Index() {
             <li key={f.id} className="fz-item">
               {open
                 ? <Link to={"/festivities/" + f.id} className="fz-card"><b>{f.name}</b><span>Next: {fmt(f.next)}</span></Link>
-                : <div className="fz-card fz-soon"><b>{f.name}</b><span>Next: {fmt(f.next)} · page not yet written</span></div>}
+                : <div className="fz-card fz-soon"><b>{f.name}</b><span>Next: {fmt(f.next)} · coming soon</span></div>}
             </li>
           );
         })}

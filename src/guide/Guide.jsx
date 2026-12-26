@@ -7,6 +7,7 @@
 // down a margin, float, swim past a wide picture. Calm levels 1-2 and reduced motion: no travel, it simply appears.
 // Calm level 3 has its own stepper, so the guide stands aside. Quiet lists (eating disorders, crisis help, grief): no
 // celebration, no sparkle, no jokes, no points; helplines are never softened.
+import { useTurn } from "../ui/turns.js";
 import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
@@ -354,7 +355,9 @@ function GuideInner() {
     return () => document.removeEventListener("click", click);
   }, [active, stops]);
 
-  const offer = mode == null && !!list && ready && calm < 3 && !busy;
+  // the offer waits for its turn, so it never sits on the first-visit questions or beside another card (src/ui/turns.js)
+  const wantOffer = mode == null && !!list && ready && calm < 3 && !busy;
+  const offer = useTurn("guide", wantOffer || active) && wantOffer;   // and it keeps the turn while the walk is on
   const showChip = !!list && ready && calm < 3 && !busy && (mode === "off" || paused);
   const n = stops.length;
   const label = useMemo(() => {

@@ -14,6 +14,7 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w, WorldImage } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, loadNutrient } from "./lib.js";
+import TabIntro from "../alive/TabIntro.jsx";
 import { GlossaryScope, Glossed } from "../glossary/glossify";
 import Icon from "../ui/Icon.jsx";
 import { cardForNutrient, loadCard } from "../refcards/index.js";
@@ -288,6 +289,7 @@ export default function NutrientPage() {
       <main className="rl-narrow np-article" aria-busy={!n}>
         {n ? (
           <GlossaryScope resetKey={id}>
+            <TabIntro key={n.id} n={n} />
             <Layers n={n} />
             <Deep3 id={id} />
             <div className="np-folds">

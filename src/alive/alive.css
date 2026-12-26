@@ -1,0 +1,182 @@
+/* Everything that moves: turntables, scenes, tab intros. World differences are tokens on [data-world] (docs/v2-plan.md),
+   never `[data-world=x] .thing`, so the UV lens keeps working. Only transform and opacity animate (smooth on phones). */
+:root, [data-world="real"] {
+  --al-bg: linear-gradient(180deg, #f3f5ef, #fbfaf7);
+  --al-ease: cubic-bezier(.22, .8, .3, 1);
+  --al-hop: 0px;
+  --al-ball-l: 62%; --al-ball-s: 30%; --al-ball-hue: 118; --al-ball-mix: .18;
+  --al-face: 0;
+  --al-stroke: 3; --al-knot: #b5452b; --al-line: #1f3d2e;
+  --al-page: #fffdf7; --al-cover: #1f3d2e;
+  --al-bar-r: 3px;
+}
+[data-world="cozy"] {
+  --al-bg: radial-gradient(circle at 18% 20%, #ffe2c4 0 70px, transparent 71px), radial-gradient(circle at 88% 80%, #dff0d2 0 90px, transparent 91px), #fff3e4;
+  --al-ease: cubic-bezier(.3, 1.7, .5, 1);
+  --al-hop: -9px;
+  --al-ball-l: 66%; --al-ball-s: 78%; --al-ball-hue: 0; --al-ball-mix: 1;
+  --al-face: 1;
+  --al-stroke: 7; --al-knot: #e86a5a; --al-line: #5fae4a;
+  --al-page: #fffaf0; --al-cover: #d2553a;
+  --al-bar-r: 999px;
+}
+
+/* ---- turntable ---- */
+@keyframes al-x { to { background-position-x: 100%; } }
+@keyframes al-y { to { background-position-y: 100%; } }
+.al-obj { display: inline-block; width: var(--al-size, 120px); aspect-ratio: 1; flex: none; background: var(--al-img) 0 0 / 600% 400% no-repeat;
+  animation: al-x calc(var(--al-T, 6s) / 4) steps(6, jump-none) infinite, al-y var(--al-T, 6s) steps(4, jump-none) infinite; }
+.al-obj.is-still { animation: none; }
+
+/* ---- scenes ---- */
+.al-scene { position: relative; box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: var(--al-bg);
+  color: var(--rl-ink); font-family: var(--rl-sans); container-type: inline-size; }
+.al-scene *, .al-scene { box-sizing: border-box; }
+.al-scene ul { list-style: none; margin: 0; padding: 0; }
+@keyframes al-cap { from { opacity: 0; transform: translateY(6px); } }
+.al-cap { margin: 0; font: 600 15px/1.35 var(--rl-sans); text-align: center; text-wrap: balance; animation: al-cap .35s ease-out; }
+.al-thumb .al-cap { position: absolute; left: 8px; right: 8px; bottom: 8px; font-size: 13.5px; }
+
+/* plate: the Blender clip plays with motion, the last stage shows as a still otherwise */
+.al-clip-anim { display: none; width: 100%; height: 100%; object-fit: contain; }
+.al-clip-still { width: 100%; height: 100%; object-fit: contain; }
+/* the clip's beige room fades into the card, so no hard rectangle shows */
+.al-clip-anim, .al-clip-still, .al-clip-trio .al-clip-box img { -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+@media (prefers-reduced-motion: no-preference) { .al-clip-anim { display: block; } .al-clip-still { display: none; } }
+/* plate */
+.al-plate-box { position: absolute; left: 50%; top: 44%; width: min(96%, 300px); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.al-part { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: transform .75s var(--al-ease), opacity .25s; }
+.al-scene .al-part { object-fit: contain; padding: 0; border-radius: 0; }
+.al-part-plate { transform: translateY(60%) scale(.7); } .al-part-veg { transform: translate(-90%, -50%) rotate(-50deg); }
+.al-part-dal { transform: translate(70%, 60%) rotate(30deg); } .al-part-rice { transform: translate(60%, -90%) rotate(25deg); } .al-part-roti { transform: translate(100%, 0) rotate(70deg); }
+.al-part.is-in { opacity: 1; transform: none; }
+.al-plate.al-intro .al-plate-box { top: 45%; width: min(80%, 330px); }
+.al-plate.al-intro .al-cap { position: absolute; left: 12px; right: 12px; bottom: 14px; font-size: 17px; }
+
+/* strength bars */
+.al-bowl-row { position: absolute; inset: 12px 12px 46px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.al-bar { display: grid; grid-template-rows: auto 1fr auto; gap: 4px; text-align: center; justify-items: center; min-width: 0; }
+.al-bar-track { position: relative; width: min(34px, 80%); height: 100%; border-radius: var(--al-bar-r); background: color-mix(in srgb, var(--rl-ink) 9%, transparent); overflow: hidden; }
+.al-bar-fill { position: absolute; inset: 0; transform-origin: bottom; transform: scaleY(max(.02, var(--al-h))); background: var(--rl-near);
+  transition: transform .7s var(--al-ease) var(--al-d), background-color .4s var(--al-d); }
+.al-bar.is-low .al-bar-fill { background: var(--rl-low); } .al-bar.is-high .al-bar-fill { background: var(--rl-good); }
+.al-bar-tag { font: 700 11.5px/1.1 var(--rl-sans); color: var(--rl-muted); white-space: nowrap; }
+.al-bar.is-high .al-bar-tag { color: var(--rl-ink); }
+.al-bar-l { font: 600 12px/1.1 var(--rl-sans); white-space: nowrap; }
+.al-food { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); font-weight: 700; }
+.al-food.is-off { border-style: dashed; }
+.al-bowl.al-intro .al-bowl-row { max-width: 460px; margin: 0 auto; inset: 18px 18px 62px; }
+.al-bowl.al-intro .al-cap { position: absolute; left: 0; right: 0; bottom: 16px; }
+
+/* balls to scale (--al-dia is a share of the largest ball's diameter; --al-unit is that ball in px) */
+.al-balls { display: grid; align-content: center; gap: 10px; padding: 16px 12px; overflow: visible; --al-unit: 118px; }
+.al-ball-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 6px 8px; }
+.al-ball-cell { position: relative; display: grid; justify-items: center; gap: 4px; min-width: 40px; opacity: 0; transform: translateY(-140px) scale(.4); transition: transform .7s var(--al-ease) var(--al-d), opacity .2s var(--al-d); }
+.al-ball-cell.is-in { opacity: 1; transform: none; }
+.al-ball-slot { display: grid; place-items: end center; min-height: 20px; }
+.al-ball { position: relative; display: block; width: calc(var(--al-unit) * var(--al-dia)); aspect-ratio: 1; border-radius: 50%;
+  --c: hsl(calc(var(--al-ball-hue) + var(--al-hue) * var(--al-ball-mix)) var(--al-ball-s) var(--al-ball-l));
+  background: radial-gradient(circle at 34% 28%, #fff 0 6%, color-mix(in srgb, var(--c) 55%, #fff) 18%, var(--c) 52%, color-mix(in srgb, var(--c) 72%, #000) 100%); transform-origin: bottom; }
+.al-face { position: absolute; inset: 0; opacity: var(--al-face);
+  background: radial-gradient(circle at 36% 48%, #3b2a24 0 6%, transparent 6.6%), radial-gradient(circle at 64% 48%, #3b2a24 0 6%, transparent 6.6%),
+    radial-gradient(ellipse 16% 9% at 50% 64%, #3b2a24 0 96%, transparent); border-radius: 50%; }
+.al-ball-l { display: grid; justify-items: center; font: 600 12px/1.15 var(--rl-sans); }
+.al-ball-l b { font-size: 14px; } .al-ball-l small { font-size: 11px; color: var(--rl-muted); white-space: nowrap; }
+.al-ball-note { position: absolute; bottom: 100%; margin-bottom: 4px; padding: 2px 7px; border-radius: 999px; font: 700 12.5px/1.2 var(--rl-sans); background: var(--rl-low); color: #fff; opacity: 0; transition: opacity .3s; z-index: 1; }
+.is-short .al-ball-note, .is-fed .al-ball-note { opacity: 1; }
+.is-fed .al-ball-note { background: var(--rl-good); }
+.is-step2 .al-ball-cell:not(.is-short), .is-step3 .al-ball-cell:not(.is-fed) { opacity: .38; transition-delay: 0s; }
+@keyframes al-cower { 0%, 100% { transform: scale(.94, .74) rotate(-2deg); } 50% { transform: scale(.97, .7) translateX(2px) rotate(2deg); } }
+@keyframes al-jump { 0%, 100% { transform: scale(1.06, .9); } 45% { transform: translateY(-20px) scale(.97, 1.06); } }
+.is-short .al-ball { animation: al-cower .28s linear infinite; }
+.is-fed .al-ball { animation: al-jump .7s cubic-bezier(.3, 0, .5, 1) var(--al-d) infinite; }
+.al-feed { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 34px; }
+.al-feed li { padding: 5px 11px; border-radius: 999px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); font: 600 13.5px/1.25 var(--rl-sans); opacity: 0; transform: translateY(-26px); transition: transform .5s var(--al-ease) var(--al-d), opacity .2s var(--al-d); }
+.al-feed li b { color: var(--rl-accent); }
+.al-feed.is-in li { opacity: 1; transform: none; }
+
+/* one nutrient: the jar */
+.al-fill { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 22px; align-items: center; justify-content: center; padding: 20px; }
+.al-jar { position: relative; height: 170px; border: 3px solid var(--al-line); border-top-width: 0; border-radius: 6px 6px 26px 26px; overflow: hidden; display: grid; place-items: center; }
+.al-jar b { position: relative; font: 700 24px/1 var(--rl-sans); padding: 5px 8px; border-radius: 8px; background: color-mix(in srgb, var(--rl-card) 82%, transparent); }
+.al-jar-in { position: absolute; inset: 0; transform-origin: bottom; transform: scaleY(var(--al-h)); background: var(--rl-chart-3); transition: transform .9s var(--al-ease); }
+.al-fill-need { margin: 0 0 8px; font-weight: 700; }
+.al-fill-t li { display: grid; padding: 5px 0; opacity: .25; transition: opacity .3s; font-size: 15px; line-height: 1.3; }
+.al-fill-t li span { color: var(--rl-muted); font-size: 13.5px; } .al-fill-t li.is-in { opacity: .7; } .al-fill-t li.is-on { opacity: 1; }
+
+/* the book */
+.al-read { perspective: 900px; }
+.al-book { position: absolute; inset: 14px 14px 26px; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 8px; background: var(--al-cover); transform: rotateX(14deg); transform-style: preserve-3d; max-width: 520px; margin: 0 auto; }
+.al-page, .al-leaf { position: relative; background: linear-gradient(90deg, rgb(0 0 0 / .1), transparent 14%), var(--al-page); padding: 12px 10px; display: grid; align-content: center; gap: 7px; overflow: hidden; border-radius: 0 5px 5px 0; }
+.al-page-l { background: linear-gradient(270deg, rgb(0 0 0 / .13), transparent 14%), var(--al-page); border-radius: 5px 0 0 5px; }
+.al-page i, .al-leaf i { height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--rl-ink) 14%, transparent); } .al-page i:nth-child(3n) { width: 64%; }
+.al-fact { font: 600 12.5px/1.28 var(--rl-serif); color: #2c241f; }
+.al-page small { font: 600 11px/1.2 var(--rl-sans); color: #6d5c51; }
+@keyframes al-turn { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+.al-leaf { position: absolute; top: 5px; bottom: 5px; left: 50%; width: calc(50% - 5px); transform-origin: left; backface-visibility: hidden; animation: al-turn .9s cubic-bezier(.5, .1, .3, 1) both; }
+.al-dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; gap: 5px; justify-content: center; }
+.al-dots span { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--rl-ink) 20%, transparent); transition: background-color .3s; } .al-dots .is-on { background: var(--rl-accent); }
+.al-read.al-intro .al-fact { font-size: clamp(15px, 4.2cqw, 20px); } .al-read.al-intro .al-page { padding: 18px 16px; }
+
+/* the knot and the bowl */
+.al-diya svg { position: absolute; left: 50%; top: 42%; width: min(82%, 300px); transform: translate(-50%, -50%); overflow: visible; }
+.al-diya path { fill: none; stroke: var(--al-line); stroke-width: var(--al-stroke); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s ease-in-out, opacity .4s; opacity: 0; }
+.al-diya .al-knot { stroke: var(--al-knot); }
+.al-diya.is-step0 .al-knot, .al-diya.is-step1 .al-loose, .al-diya.is-step2 .al-bowlp, .al-diya.is-step2 .al-steam path { stroke-dashoffset: 0; opacity: 1; }
+.al-diya .al-steam path { stroke-width: calc(var(--al-stroke) * .6); transition-delay: .9s; }
+.al-diya .al-cap { font-family: var(--rl-serif); font-size: 15px; }
+.al-diya.al-intro .al-cap { position: absolute; left: 12px; right: 12px; bottom: 16px; font-size: 20px; }
+
+/* three things this page does */
+.al-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center; padding: 18px 12px !important; text-align: center; }
+.al-trio li { display: grid; justify-items: center; gap: 8px; font: 600 15px/1.35 var(--rl-sans); opacity: 0; transform: translate(60vw, -30px) rotate(30deg); transition: transform .8s var(--al-ease), opacity .2s; }
+.al-trio li:nth-child(1) { transform: translate(-60vw, -30px) rotate(-30deg); } .al-trio li:nth-child(2) { transform: translateY(-200px) scale(.5); }
+.al-trio li.is-in { opacity: 1; transform: none; }
+.al-trio-o { --al-size: clamp(76px, 22cqw, 130px); display: grid; place-items: center; height: clamp(76px, 22cqw, 130px); }
+@keyframes al-hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(var(--al-hop)); } }
+.al-pal { height: clamp(76px, 22cqw, 130px); width: auto; animation: al-hop 1.6s ease-in-out infinite; }
+
+/* ---- tab intro strip ---- */
+.al-strip { position: relative; max-width: 60rem; margin: 14px auto 0; padding: 0 16px; font-family: var(--rl-sans); color: var(--rl-ink); box-sizing: border-box; width: 100%; }
+.al-strip-stage { position: relative; height: 292px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); overflow: hidden; background: var(--al-bg); }
+.al-strip-stage.is-tall { height: auto; min-height: 320px; }
+.al-strip-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 2px; font-size: 14px; }
+.al-strip-bar button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--rl-accent); font: 700 14.5px/1 var(--rl-sans); cursor: pointer; }
+.al-strip-bar button:focus-visible { outline: none; box-shadow: var(--rl-focus); border-radius: 8px; }
+.al-strip-src { margin: 0; flex: 1 1 100%; color: var(--rl-muted); font-size: 13.5px; line-height: 1.5; }
+.al-strip-src summary { min-height: 32px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 700; } .al-strip-src ul { margin: 4px 0 8px; padding-left: 18px; } .al-strip-src a { color: var(--rl-accent); }
+@media (max-width: 640px) {
+  .al-balls { --al-unit: 84px; padding: 12px 6px; } .al-ball-cell { min-width: 36px; } .al-ball-row { gap: 6px 4px; }
+  .al-strip-stage { height: 264px; } .al-feed li { font-size: 12.5px; }
+  .al-fill { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .al-trio li { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .al-obj, .al-pal, .al-leaf, .is-short .al-ball, .is-fed .al-ball, .al-cap { animation: none; } .al-scene * { transition: none !important; } .al-leaf { display: none; } }
+
+/* small cards (two to a row on a phone): fewer words, bigger shapes */
+.al-read.al-thumb .al-fact { font-size: clamp(12px, 9.5cqw, 19px); line-height: 1.15; } .al-read.al-thumb .al-page { padding: 8px 7px; }
+.al-bowl.al-thumb .al-bar-tag { display: none; } .al-bowl.al-thumb .al-bar { grid-template-rows: 1fr auto; }
+@container (max-width: 190px) {
+  .al-read .al-book { inset: 8px 8px 18px; } .al-dots { bottom: 4px; } .al-dots span { width: 5px; height: 5px; }
+  .al-thumb .al-cap { left: 4px; right: 4px; bottom: 4px; font-size: 12px; line-height: 1.2; }
+  .al-plate.al-thumb .al-cap { display: none; } .al-plate.al-thumb .al-plate-box { top: 50%; width: 104%; }
+  .al-bowl-row { inset: 8px 6px 34px; gap: 4px; grid-template-columns: repeat(3, minmax(0, 1fr)); } .al-bar:nth-child(2) { display: none; }
+  .al-bar-l { font-size: 11px; letter-spacing: -.02em; } .al-food { padding: 3px 9px; } .al-diya svg { top: 36%; width: 78%; }
+}
+/* room for the tags above the balls; faces smile, or worry when their vitamin runs short */
+.al-ball-row { row-gap: 34px !important; padding-top: 26px; } .al-balls .al-cap { min-height: 2.7em; }
+.al-face { background: radial-gradient(circle at 36% 46%, #3b2a24 0 6%, transparent 6.6%), radial-gradient(circle at 64% 46%, #3b2a24 0 6%, transparent 6.6%); }
+.al-face::after { content: ""; position: absolute; left: 39%; top: 52%; width: 22%; height: 15%; box-sizing: border-box; border: solid #3b2a24; border-width: 0 0 2px; border-radius: 0 0 50% 50%; }
+.is-short .al-face::after { transform: scaleY(-1) translateY(-20%); }
+
+/* strip layout: no second gutter inside a column, sources beside the buttons until opened, short stage for the trio */
+main .al-strip { padding: 0; } .al-strip-src { flex: 0 1 auto; } .al-strip-src[open] { flex: 1 1 100%; } .al-strip-src summary { min-height: 44px; }
+.al-strip-stage:has(.al-trio) { height: 220px; }
+@media (max-width: 640px) { .al-strip-stage:has(.al-trio) { height: 196px; } .al-strip-bar { gap: 0 10px; } }
+
+/* body: the Blender clip on top, the three captions beneath it */
+.al-clip-trio { display: flex; flex-direction: column; }
+.al-clip-trio .al-clip-box { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; }
+.al-clip-trio .al-clip-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.al-clip-caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 6px 12px 14px; list-style: none; text-align: center; font: 600 15px/1.35 var(--rl-sans); }
+.al-clip-caps li { opacity: 0; transition: opacity .4s; } .al-clip-caps li.is-in { opacity: 1; }

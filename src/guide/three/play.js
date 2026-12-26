@@ -3,7 +3,7 @@
 // text), plays with a solid 3D copy, and puts it back. Any scroll, resize, tab change or fault restores it at once.
 import { Vector3 } from "three";
 import { makeLetter } from "./letter3d.js";
-import { burst } from "./burst.js";
+import { burst } from "../moves.js";
 
 export const canPlay = () => !!(window.CSS?.highlights && window.Highlight);
 

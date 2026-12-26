@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getStage } from "./stage.js";
 import { perform, letters, canPlay, WANT } from "./play.js";
 import { mayPlayAlone, played, tapped } from "./memory.js";
-import { burst } from "./burst.js";
+import { burst } from "../moves.js";
 
 const MET = "relish.guide.met";
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };

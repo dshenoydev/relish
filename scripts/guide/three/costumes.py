@@ -41,7 +41,7 @@ def ring(name, centre, rx, rz, thick, colour, flat=False, N=40, seg=10):
 
 def topper():
     """Hats hide the stalk or the curls."""
-    (scrolls if QUILL else tuft)()
+    (TOPPER or (scrolls if QUILL else tuft))()
 
 def boxing():
     for S, s in (("L", -1), ("R", 1)):

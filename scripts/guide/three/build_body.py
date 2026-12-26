@@ -38,7 +38,7 @@ CINNAMON = dict(
     skin=lin("#b4672f"), light=lin("#dc9c60"), dark=lin("#8c4a1f"), deep=lin("#5e2d12"), tip=lin("#c98a50"),
     blush=lin("#ee7a62"), brow=lin("#4a210c"), limb=lin("#a35d2a"), foot=lin("#85461d"), lid=lin("#bd7238"),
 )
-P = {"cardamom": CARDAMOM, "cinnamon": CINNAMON}[BODY]
+P = {"cardamom": CARDAMOM, "cinnamon": CINNAMON}.get(BODY)     # every other body brings P in bodies/<body>.py
 QUILL = BODY == "cinnamon"
 EYE_X, EYE_Z, EYE_R = 0.215, 1.24, 0.175
 MOUTH_Z = 0.965
@@ -284,7 +284,7 @@ def mouth():
 JOINTS = {}
 def limbs():
     for s, S in ((-1, "L"), (1, "R")):
-        ax = P["rx"] - (0.085 if QUILL else 0.035)
+        ax = ARM_X if ARM_X is not None else P["rx"] - (0.085 if QUILL else 0.035)
         sh = Vector((s * ax, -0.06, 0.91)); el = Vector((s * (ax + 0.2), -0.11, 0.79)); wr = Vector((s * (ax + 0.305), -0.17, 0.63))
         JOINTS.update({"arm_" + S: sh, "fore_" + S: el, "hand_" + S: wr})
         def aw(t, S=S):
@@ -370,8 +370,14 @@ def join(obs, name):
     return obs[0]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
+# a body's own file may redefine P, radius, surf, front_y, skin_colour, limbs and set BODY_SHAPE, TOPPER, ARM_X
+BODY_SHAPE = TOPPER = ARM_X = None
+MODULE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bodies", BODY + ".py")
+if os.path.exists(MODULE):
+    exec(open(MODULE, encoding="utf-8").read())
+assert P, "no shape for " + BODY
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "costumes.py"), encoding="utf-8").read())
-pod(); face(); m = mouth(); limbs()
+(BODY_SHAPE or pod)(); face(); m = mouth(); limbs()
 GROUP = "topbit"; topper()
 for name, build in COSTUME_BUILDERS.items():
     GROUP = "c_" + name; build()

@@ -1,0 +1,139 @@
+{
+ "id": "newton-s-laws",
+ "term": "Newton's laws of motion",
+ "aliases": [
+  "Newton's laws",
+  "Newton's three laws",
+  "laws of motion",
+  "Newton's second law",
+  "F = ma"
+ ],
+ "kind": "body",
+ "short": "Three rules linking force and motion: a body keeps moving unless pushed, force is the rate of change of momentum, and forces come in equal and opposite pairs.",
+ "why": "A [[molecular-dynamics|molecular dynamics]] program moves every atom by these laws. A bond acts like a spring that pushes or pulls each atom, the atom accelerates as force divided by mass, and the program repeats this over many tiny time steps.",
+ "how": "Momentum is mass times velocity. The second law says force is the rate at which momentum changes. Each atom feels pushes from its neighbours, and their sum sets its acceleration. The third law says that when two atoms pull on each other, the pulls are equal and opposite, so total momentum stays the same unless something outside pushes.",
+ "elsewhere": "A swimmer pushes water backward and is pushed forward by it. The two forces act on different bodies, just as each pair in Newton's third law does.",
+ "terms": [
+  "force-field",
+  "molecular-dynamics",
+  "quantum-mechanics"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Newton's laws of motion",
+   "href": "https://en.wikipedia.org/wiki/Newton's_laws_of_motion",
+   "read": "PART",
+   "quote": "Newton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it.",
+   "cache": "sources-cache/wiki-Newton's_laws_of_motion.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/newton-s-laws/three-laws.svg",
+  "alt": "Three panels: a puck keeps moving; a push changes its motion; two bodies push each other with equal and opposite forces.",
+  "credit": "Relish drawing by the round-3 closure writer, after the Wikipedia article named on the page; no third-party image.",
+  "licence": "Relish's own drawing; no third-party material",
+  "page": "https://en.wikipedia.org/wiki/Newton's_laws_of_motion",
+  "caption": "Arrows show direction and rough size; the drawing is schematic."
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "Motion changes only when a force acts; force sets the rate of change of momentum; every force has an equal and opposite partner.",
+    "body": [
+     "“Newton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it.” The first says: “A body remains at rest, or in motion at a constant speed in a straight line, unless it is acted upon by a force.”",
+     "The second, in the lead's words, is that “the net force on a body is equal to the body's acceleration multiplied by its mass”. The third is the equal-and-opposite pair. Isaac Newton's statement was “originally published in 1687”."
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/newton-s-laws/three-laws.svg",
+      "alt": "Three panels: a puck keeps moving, a push changes motion, and two bodies push each other equally and oppositely.",
+      "caption": "Arrows show direction and rough size; the drawing is schematic.",
+      "credit": "Relish drawing by the round-3 closure writer, after the Wikipedia article named on the page; no third-party image.",
+      "licence": "Relish's own drawing; no third-party material",
+      "page": "https://en.wikipedia.org/wiki/Newton's_laws_of_motion"
+     }
+    ],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "A simulation is these laws run on a computer, one tiny time step at a time, for every atom.",
+    "body": [
+     "The modern second law: “the time derivative of the momentum is the force”. In symbols, force is the change of momentum per unit time.",
+     "A [[molecular-dynamics|molecular dynamics]] program applies that rule to each atom, moves it a tiny step, and repeats. Its jiggling molecule is these laws, plus the force model in the [[force-field|force field]].",
+     "The laws are a model, not the last word: “limitations to Newton's laws have been discovered”, and [[quantum-mechanics|quantum mechanics]] replaces them where those limits bite."
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "A falling cup, a pushed trolley and a swimmer all follow these laws; free fall gives the same acceleration for every mass, without air resistance.",
+    "body": [
+     "“If a body falls from rest near the surface of the Earth, then in the absence of air resistance, it will accelerate at a constant rate.” “Importantly, the acceleration is the same for all bodies, independently of their mass.”",
+     "A book rests on a table: the table pushes up as hard as the book pushes down. The source warns that “action equals reaction” can confuse students, because the two forces act on different bodies."
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "Without these laws a model could not say where an atom goes next; they make prediction possible.",
+    "body": [
+     "Momentum conservation is the deeper principle: “Newton's third law relates to a more fundamental principle, the conservation of momentum.” “The latter remains true even in cases where Newton's statement does not”.",
+     "If force did not set acceleration this way, a push would not tell you how a body moves, and a simulation would have no rule to step forward with. Chemists check their simulations against measurements, because the laws are a model."
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Year Newton's laws were first published",
+    "value": 1687,
+    "unit": "year",
+    "conditions": "Principia; Wikipedia's history statement",
+    "ref": 0,
+    "quote": "originally published in 1687"
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "Where Newton's laws stop describing atoms: the article names the limit but gives no size for it; not searched in round 3.",
+    "searched": "Wikipedia Newton's laws of motion, plain text"
+   }
+  ],
+  "needs": [
+   "quantum-mechanics"
+  ],
+  "check": {
+   "by": "check-round-slice-01 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "if-different: 'a given push would predict no motion' was not sensible; reworded. where SKIM: added the air-resistance condition from the source"
+   ],
+   "open": [
+    "Where Newton's laws stop describing atoms: no size given in the saved article (see notKnown)"
+   ]
+  }
+ }
+}

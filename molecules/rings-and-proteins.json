@@ -1,0 +1,566 @@
+{
+ "id": "rings-and-proteins",
+ "term": "Rings and proteins",
+ "aliases": [
+  "ring binding",
+  "rings in binding pockets",
+  "how rings bind proteins"
+ ],
+ "kind": "body",
+ "short": "A protein pocket holds a ring in one of four ways: a flat stack, a greasy fill, a CH-pi grip, or no fit at all.",
+ "why": "Food and drug molecules fit proteins, and rings are common in both. How a ring meets the protein decides how tightly it binds and how selectively. One ring can grip in different ways in different pockets.",
+ "how": "A flat aromatic ring has a cloud of [[pi-bond|pi electrons]] above and below each face. That cloud is polarizable: fluctuations in one ring's electrons induce matching ones in its neighbour, so flat rings attract by [[london-dispersion-force|dispersion]], the major pull in stacking. Electron richness changes the pull. C-H bonds and hydroxyl groups add smaller pulls. Each is weak alone; together they hold the molecule.",
+ "elsewhere": "Graphite is stacked sheets of carbon held by weak attractions that let the layers slide. Many weak contacts add up to a firm hold.",
+ "terms": [
+  "angstrom",
+  "aromatic-side-chain",
+  "aromaticity",
+  "aspirin-and-cyclooxygenase",
+  "caffeine-in-adenosine-receptor",
+  "ch-pi-interaction",
+  "glucose-in-glucose-binding-protein",
+  "hydrogen-bond",
+  "hydrophobic-effect",
+  "hydroxyl-group",
+  "kilocalorie-per-mole",
+  "london-dispersion-force",
+  "lysozyme",
+  "non-covalent-interaction",
+  "pi-bond",
+  "pi-stacking",
+  "retinol-in-retinol-binding-protein",
+  "ring-that-does-not-fit"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Stacking (chemistry)",
+   "href": "https://en.wikipedia.org/wiki/Stacking_(chemistry)",
+   "read": "FULL",
+   "cache": "sources-cache/B-wiki-Stacking_chemistry.txt",
+   "quote": "π–π stacking is a noncovalent interaction between the pi bonds of aromatic rings."
+  },
+  {
+   "label": "Wikipedia: Pi-interaction",
+   "href": "https://en.wikipedia.org/wiki/Pi-interaction",
+   "read": "PART",
+   "cache": "sources-cache/B-wiki-Pi-stacking.txt",
+   "quote": "These interactions are well studied using experimental as well as computational techniques."
+  },
+  {
+   "label": "Wikipedia: Non-covalent interaction",
+   "href": "https://en.wikipedia.org/wiki/Non-covalent_interaction",
+   "read": "PART",
+   "cache": "sources-cache/B-wiki-Non-covalent_interaction.txt",
+   "quote": "is typically on the order of 1–5 kcal/mol"
+  },
+  {
+   "label": "Hudson KL et al. Carbohydrate-aromatic interactions in proteins. J Am Chem Soc 2015;137:15152-15160 (CC BY) (read as the PubMed Central copy PMC4676033)",
+   "href": "https://doi.org/10.1021/jacs.5b08424",
+   "read": "PART",
+   "cache": "sources-cache/B-pmc-PMC4676033.txt",
+   "quote": "The greatest preference is for tryptophan with an increased prevalence of 9-fold."
+  },
+  {
+   "label": "Kim M, Cho AE. The role of water molecules in stereoselectivity of glucose/galactose-binding protein. Sci Rep 2016;6:36807 (CC BY 4.0) (read as the PubMed Central copy PMC5101532)",
+   "href": "https://doi.org/10.1038/srep36807",
+   "read": "PART",
+   "cache": "sources-cache/B-pmc-PMC5101532.txt",
+   "quote": "the dissociation constant (Kd) of 0.2 and 0.4 μM, respectively"
+  },
+  {
+   "label": "Merski M, Shoichet BK. The impact of introducing a histidine into an apolar cavity site on docking and ligand recognition. J Med Chem 2013;56:2874-2884 (read as the PubMed Central copy PMC3624796)",
+   "href": "https://doi.org/10.1021/jm301823g",
+   "read": "PART",
+   "cache": "sources-cache/B-pmc-PMC3624796.txt",
+   "quote": "phenol does not measurably bind"
+  },
+  {
+   "label": "Merski M, Shoichet BK. The impact of introducing a histidine into an apolar cavity site on docking and ligand recognition. J Med Chem 2013;56:2874-2884 (read as the PubMed Central copy PMC3624796)",
+   "href": "https://doi.org/10.1021/jm301823g",
+   "read": "PART",
+   "cache": "sources-cache/B-pmc-PMC3624796.txt",
+   "quote": "with an affinity of 102 μM"
+  },
+  {
+   "label": "Niitsu A et al. De novo prediction of binders and nonbinders for T4 lysozyme by gREST simulations. J Chem Inf Model 2019 (read as the PubMed Central copy PMC11995371)",
+   "href": "https://doi.org/10.1021/acs.jcim.9b00416",
+   "read": "PART",
+   "cache": "sources-cache/B-pmc-PMC11995371.txt",
+   "quote": "are binders to the protein, while the last two are known nonbinders"
+  },
+  {
+   "label": "RCSB Protein Data Bank entry 5MZP: ring-to-ring geometry, caffeine orientation A, computed here by tools/b_ring_geometry.py",
+   "href": "https://www.rcsb.org/structure/5MZP",
+   "read": "DATABASE",
+   "cache": "sources-cache/pdb-5MZP-CFF-ring-geometry.json",
+   "quote": "\"centroid_A\": 3.4"
+  },
+  {
+   "label": "RCSB Protein Data Bank entry 1RBP: ring geometry of retinol's ring and nearby aromatic side chains, computed here by tools/b_ring_geometry.py",
+   "href": "https://www.rcsb.org/structure/1RBP",
+   "read": "DATABASE",
+   "cache": "sources-cache/pdb-1RBP-RTL-ring-geometry.json",
+   "quote": "\"plane_angle_deg\": 64.0"
+  },
+  {
+   "label": "Müller CE, Jacobson KA. Xanthines as adenosine receptor antagonists. Handb Exp Pharmacol 2011;200:151-199 (read as the PubMed Central copy PMC3882893)",
+   "href": "https://doi.org/10.1007/978-3-642-13443-2_6",
+   "read": "PART",
+   "cache": "sources-cache/B-pmc-PMC3882893.txt",
+   "quote": "23,400 (h)2 9,560 (h)1 45,000 (r)4"
+  },
+  {
+   "label": "Wikipedia: Angstrom",
+   "href": "https://en.wikipedia.org/wiki/Angstrom",
+   "read": "PART",
+   "cache": "sources-cache/B-wiki-Angstrom.txt",
+   "quote": "that is, one ten-billionth of a metre"
+  },
+  {
+   "label": "Wikipedia: Hydrophobic effect",
+   "href": "https://en.wikipedia.org/wiki/Hydrophobic_effect",
+   "read": "PART",
+   "cache": "sources-cache/B-wiki-Hydrophobic_effect.txt",
+   "quote": "The hydrophobic effect is the observed tendency of nonpolar substances to aggregate in an aqueous solution and to be excluded by water."
+  },
+  {
+   "label": "Hudson KL et al. Carbohydrate-aromatic interactions in proteins. J Am Chem Soc 2015;137:15152-15160 (CC BY) (read as the PubMed Central copy PMC4676033)",
+   "href": "https://doi.org/10.1021/jacs.5b08424",
+   "read": "PART",
+   "cache": "sources-cache/B-pmc-PMC4676033.txt",
+   "quote": "CH−π interactions have an agreed dispersion, or van der Waals component."
+  },
+  {
+   "label": "Wikipedia: Pi-interaction",
+   "href": "https://en.wikipedia.org/wiki/Pi-interaction",
+   "read": "PART",
+   "cache": "sources-cache/B-wiki-Pi-stacking.txt",
+   "quote": "the CH−π interaction arises mainly from charge transfer between the C–H orbital and the π-system"
+  },
+  {
+   "label": "RCSB Protein Data Bank entry 2FVY: entry record (title, method, resolution, citation)",
+   "href": "https://www.rcsb.org/structure/2FVY",
+   "read": "DATABASE",
+   "cache": "sources-cache/bio-rcsb-entry-2FVY.json",
+   "quote": "\"resolution_combined\":[0.92]"
+  },
+  {
+   "label": "RCSB Protein Data Bank entry 5MZP: entry record (title, method, resolution, citation)",
+   "href": "https://www.rcsb.org/structure/5MZP",
+   "read": "DATABASE",
+   "cache": "sources-cache/bio-rcsb-entry-5MZP.json",
+   "quote": "\"resolution_combined\":[2.1]"
+  },
+  {
+   "label": "RCSB Protein Data Bank entry 1RBP: entry record (title, method, resolution, citation)",
+   "href": "https://www.rcsb.org/structure/1RBP",
+   "read": "DATABASE",
+   "cache": "sources-cache/bio-rcsb-entry-1RBP.json",
+   "quote": "\"resolution_combined\":[2.0]"
+  },
+  {
+   "label": "RCSB Protein Data Bank entry 1PTH: entry record (title, method, resolution, citation)",
+   "href": "https://www.rcsb.org/structure/1PTH",
+   "read": "DATABASE",
+   "cache": "sources-cache/bio-rcsb-entry-1PTH.json",
+   "quote": "\"resolution_combined\":[3.4]"
+  },
+  {
+   "label": "RCSB Protein Data Bank entry 5F19: entry record (title, method, resolution, citation)",
+   "href": "https://www.rcsb.org/structure/5F19",
+   "read": "DATABASE",
+   "cache": "sources-cache/bio-rcsb-entry-5F19.json",
+   "quote": "\"resolution_combined\":[2.04]"
+  },
+  {
+   "label": "Wikipedia: Retinol binding protein 4",
+   "href": "https://en.wikipedia.org/wiki/Retinol_binding_protein_4",
+   "read": "PART",
+   "cache": "sources-cache/B-wiki-Retinol_binding_protein_4.txt",
+   "quote": "is the specific carrier for retinol (vitamin A) in the blood"
+  },
+  {
+   "label": "RCSB Protein Data Bank entry 2FVY: ring-to-ring geometry around glucose, computed here by tools/b_ring_geometry.py",
+   "href": "https://www.rcsb.org/structure/2FVY",
+   "read": "DATABASE",
+   "cache": "sources-cache/pdb-2FVY-BGC-ring-geometry.json",
+   "quote": "\"centroid_A\": 4.39"
+  },
+  {
+   "label": "Wikipedia: London dispersion force",
+   "href": "https://en.wikipedia.org/wiki/London_dispersion_force",
+   "read": "PART",
+   "cache": "sources-cache/B-wiki-London_dispersion_force.txt",
+   "quote": "the fluctuations in electron positions in one atom induce a corresponding"
+  },
+  {
+   "label": "Wikipedia: Non-covalent interaction",
+   "href": "https://en.wikipedia.org/wiki/Non-covalent_interaction",
+   "read": "PART",
+   "cache": "sources-cache/B-wiki-Non-covalent_interaction.txt",
+   "quote": "The high polarizability of aromatic rings lead to dispersive interactions as major contribution to so-called stacking effects"
+  },
+  {
+   "label": "Hudson KL et al. Carbohydrate-aromatic interactions in proteins. J Am Chem Soc 2015;137:15152-15160 (CC BY) (read as the PubMed Central copy PMC4676033)",
+   "href": "https://doi.org/10.1021/jacs.5b08424",
+   "read": "PART",
+   "cache": "sources-cache/B-pmc-PMC4676033.txt",
+   "quote": "engage more often in CH−π interactions involving electron-rich aromatic partners"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "structure",
+  "src": "media/rings-and-proteins/5MZP_CFF_site.pdb",
+  "alt": "Caffeine (CFF) lying flat against phenylalanine 168 of the adenosine A2A receptor, cut-out from PDB entry 5MZP",
+  "caption": "The flat-stack pocket: caffeine on phenylalanine 168. A measured structure; the cut-out keeps residues within 6 angstrom.",
+  "credit": "Protein Data Bank entry 5MZP, as deposited; cut-out of the CFF ligand and residues within 6 angstrom, made here with tools/fetch_pdb.py. A measured structure.",
+  "licence": "PDB data files are CC0 1.0 (wwPDB policy, saved copy of the RCSB policies page)",
+  "page": "https://www.rcsb.org/structure/5MZP",
+  "computed": false,
+  "parts": [
+   {
+    "label": "Flat stack: caffeine on phenylalanine 168",
+    "card": "pi-stacking"
+   },
+   {
+    "label": "Greasy fill: benzene in a hole in T4 lysozyme",
+    "card": "ring-that-does-not-fit"
+   },
+   {
+    "label": "CH-pi grip: glucose on tryptophan 183",
+    "card": "ch-pi-interaction"
+   },
+   {
+    "label": "Retinol's ring in a lipocalin barrel",
+    "card": "retinol-in-retinol-binding-protein"
+   },
+   {
+    "label": "Aspirin's salicylate in cyclooxygenase",
+    "card": "aspirin-and-cyclooxygenase"
+   }
+  ]
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A ring in a protein pocket is held by one of four contacts: a [[pi-stacking|flat stack]], a greasy fill, a [[ch-pi-interaction|CH-pi grip]] or a [[hydrogen-bond|hydrogen bond]].",
+    "body": [
+     "Flat rings stack. An [[aromaticity|aromatic]] ring lies in layers with a flat partner, a [[pi-stacking|stack]] between the ligand's ring and an [[aromatic-side-chain|aromatic side chain]] of the protein. Caffeine lies flat on phenylalanine 168 this way (Protein Data Bank, PDB, entry 5MZP).",
+     "Greasy rings fill holes. A nonpolar ring sits in a pocket walled by small greasy side chains, and water is pushed out: the [[hydrophobic-effect|hydrophobic effect]]. Retinol's ring does this, with alanines and methionine around it.",
+     "Sugar rings grip with C-H bonds. A sugar's [[ch-pi-interaction|C-H bonds]] grip an aromatic face while its [[hydroxyl-group|hydroxyl groups]] make hydrogen bonds. Glucose does both in its binding protein (PDB 2FVY).",
+     "One ring does not fit. Benzene fits a hole in T4 [[lysozyme|lysozyme]]; phenol's OH has no partner there, and phenol does not measurably bind it. See [[ring-that-does-not-fit|the ring that does not fit]].",
+     "Distances are in [[angstrom|angstroms]] (Å). The Wikipedia copy defines one as one ten-billionth of a metre."
+    ],
+    "refs": [
+     0,
+     1,
+     3,
+     8,
+     9,
+     5,
+     12,
+     11,
+     21
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "Each contact is weak. A pocket wins by making several at once and by pushing water out.",
+    "body": [
+     "One [[non-covalent-interaction|non-covalent]] contact is weak. The Wikipedia copy gives the energy scale as 1–5 [[kilocalorie-per-mole|kcal per mole]], so a ring needs several contacts to hold on.",
+     "Electrons decide the arrangement. Wikipedia calls stacks straight on top of each other 'generally electrostatically repulsive', and offset or T-shaped arrangements electrostatically attractive. [[london-dispersion-force|Dispersion]], from fluctuating electron clouds, is the major contribution to stacking."
+    ],
+    "refs": [
+     2,
+     0,
+     1,
+     23,
+     22
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "The same four grips hold a sugar in bacteria, caffeine in a brain receptor, vitamin A in blood and aspirin's ring in an enzyme.",
+    "body": [
+     "[[glucose-in-glucose-binding-protein|Glucose in a bacterial binding protein]] (PDB 2FVY, 0.92 Å). [[caffeine-in-adenosine-receptor|Caffeine in the adenosine A2A receptor]] (PDB 5MZP, 2.1 Å).",
+     "[[retinol-in-retinol-binding-protein|Retinol in the blood carrier]] (PDB 1RBP, 2.0 Å). [[aspirin-and-cyclooxygenase|Salicylate from aspirin, in cyclooxygenase]] (PDB 1PTH, 3.4 Å; the acetylated enzyme, PDB 5F19, 2.04 Å)."
+    ],
+    "refs": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "What changes if it were different",
+    "skim": "Without a partner, a ring leaves: phenol does not measurably bind a hole that takes toluene.",
+    "body": [
+     "Merski and Shoichet quote toluene binding the L99A hole at 102 μM, from earlier work. Phenol does not measurably bind that hole. Add one polar glutamine (L99A/M102Q) and they quote phenol binding at 91 μM.",
+     "In another test set, benzene, ethylbenzene and n-hexylbenzene bind this hole; phenol and benzaldehyde are known nonbinders (Niitsu and colleagues)."
+    ],
+    "refs": [
+     5,
+     7
+    ]
+   },
+   {
+    "id": "proteins",
+    "title": "The proteins behind the pictures",
+    "skim": "Five measured pockets, each with its own card, contact table and ring geometry.",
+    "body": [
+     "[[caffeine-in-adenosine-receptor|Caffeine]], [[glucose-in-glucose-binding-protein|glucose]], [[retinol-in-retinol-binding-protein|retinol]], [[aspirin-and-cyclooxygenase|aspirin]] and [[ring-that-does-not-fit|benzene and phenol]] each have a card with their own measured structure. The charts below put the measured pairs side by side."
+    ],
+    "refs": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     5,
+     7
+    ]
+   },
+   {
+    "id": "debated",
+    "title": "Still argued",
+    "skim": "What drives the CH-pi grip? Dispersion is agreed; the charge part is still argued, and our two sources differ in emphasis.",
+    "body": [
+     "Dispersion is the weak attraction all atoms feel from [[london-dispersion-force|London dispersion]] forces. Hudson and colleagues write that CH-pi interactions have 'an agreed dispersion, or van der Waals component'.",
+     "They call the electrostatic part 'less certain'. The Wikipedia copy says the CH-pi grip 'arises mainly from charge transfer'. The card keeps both."
+    ],
+    "refs": [
+     13,
+     14
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Energy of a non-covalent contact, typical range",
+    "value": "1–5",
+    "unit": "kcal/mol",
+    "conditions": "Wikipedia's stated typical range (Non-covalent interaction)",
+    "ref": 2,
+    "quote": "is typically on the order of 1–5 kcal/mol"
+   },
+   {
+    "what": "Caffeine ring to the Phe168 ring, centre to centre",
+    "value": 3.4,
+    "unit": "Å",
+    "conditions": "computed here from deposited coordinates of PDB 5MZP at 2.1 Å; caffeine orientation A",
+    "ref": 8,
+    "quote": "\"centroid_A\": 3.4"
+   },
+   {
+    "what": "Retinol ring to the Phe45 ring, angle between the two planes",
+    "value": 64.0,
+    "unit": "degrees",
+    "conditions": "computed here from deposited coordinates of PDB 1RBP at 2.0 Å; 0 is face-on, 90 is edge-on",
+    "ref": 9,
+    "quote": "\"plane_angle_deg\": 64.0"
+   },
+   {
+    "what": "Tryptophan preference in carbohydrate pockets",
+    "value": 9,
+    "unit": "fold",
+    "conditions": "Hudson et al.: increased prevalence of tryptophan contacts in protein-carbohydrate crystal structures",
+    "ref": 3,
+    "quote": "with an increased prevalence of 9-fold"
+   },
+   {
+    "what": "Glucose dissociation constant, glucose-binding protein",
+    "value": 0.2,
+    "unit": "μM",
+    "conditions": "as quoted by Kim and Cho from an earlier experiment (that paper not opened)",
+    "ref": 4,
+    "quote": "the dissociation constant (Kd) of 0.2 and 0.4 μM, respectively"
+   },
+   {
+    "what": "Phenol affinity, T4 lysozyme L99A/M102Q",
+    "value": 91,
+    "unit": "μM",
+    "conditions": "as quoted by Merski and Shoichet from their earlier work (their ref 30)",
+    "ref": 5,
+    "quote": "with affinities of 91 and 156 μM"
+   },
+   {
+    "what": "Toluene affinity, T4 lysozyme L99A",
+    "value": 102,
+    "unit": "μM",
+    "conditions": "as quoted by Merski and Shoichet from their earlier work (their ref 31)",
+    "ref": 6,
+    "quote": "with an affinity of 102 μM"
+   },
+   {
+    "what": "Resolution of PDB 2FVY",
+    "value": 0.92,
+    "unit": "Å",
+    "conditions": "RCSB record, combined resolution",
+    "ref": 15,
+    "quote": "\"resolution_combined\":[0.92]"
+   },
+   {
+    "what": "Resolution of PDB 5MZP",
+    "value": 2.1,
+    "unit": "Å",
+    "conditions": "RCSB record, combined resolution",
+    "ref": 16,
+    "quote": "\"resolution_combined\":[2.1]"
+   },
+   {
+    "what": "Resolution of PDB 1RBP",
+    "value": 2.0,
+    "unit": "Å",
+    "conditions": "RCSB record, combined resolution",
+    "ref": 17,
+    "quote": "\"resolution_combined\":[2.0]"
+   },
+   {
+    "what": "Resolution of PDB 1PTH",
+    "value": 3.4,
+    "unit": "Å",
+    "conditions": "RCSB record, combined resolution",
+    "ref": 18,
+    "quote": "\"resolution_combined\":[3.4]"
+   },
+   {
+    "what": "Resolution of PDB 5F19",
+    "value": 2.04,
+    "unit": "Å",
+    "conditions": "RCSB record, combined resolution",
+    "ref": 19,
+    "quote": "\"resolution_combined\":[2.04]"
+   }
+  ],
+  "chartData": [
+   {
+    "id": "one-change-nM",
+    "title": "Caffeine to theophylline: one methyl removed (human adenosine A2A receptor, Ki)",
+    "x": "compound",
+    "y": "Ki (lower is tighter)",
+    "unit": "nM",
+    "rows": [
+     {
+      "label": "Caffeine (1,3,7-trimethylxanthine)",
+      "value": 9560,
+      "ref": 10,
+      "note": "review table, reference key 1, human A2A; the key's paper not opened"
+     },
+     {
+      "label": "Theophylline (1,3-dimethylxanthine)",
+      "value": 6700,
+      "ref": 10,
+      "note": "same review key 1, human A2A; one methyl fewer (the 7-methyl)"
+     }
+    ],
+    "wants": "Two bars, same colour family. Label the removed group. Lower bar = tighter binding."
+   },
+   {
+    "id": "one-change-uM",
+    "title": "Measured affinities where one group or one ring changes",
+    "x": "pair",
+    "y": "Kd or affinity (lower is tighter)",
+    "unit": "μM",
+    "rows": [
+     {
+      "label": "Glucose, binding protein (wild type)",
+      "value": 0.2,
+      "ref": 4,
+      "note": "Kd as quoted by Kim and Cho"
+     },
+     {
+      "label": "Galactose, binding protein (wild type)",
+      "value": 0.4,
+      "ref": 4,
+      "note": "one carbon (C-4) flipped from glucose"
+     },
+     {
+      "label": "Glucose, binding protein Phe16Ala",
+      "value": 200,
+      "ref": 4,
+      "note": "saved copy reads 2.0 × 102 μM; read as 2.0 × 10 to the power 2 (superscript lost in the saved copy)"
+     },
+     {
+      "label": "Toluene, T4 lysozyme L99A",
+      "value": 102,
+      "ref": 5,
+      "note": "as quoted by Merski and Shoichet"
+     },
+     {
+      "label": "Toluene, T4 lysozyme L99A/M102Q",
+      "value": 156,
+      "ref": 5,
+      "note": "one polar group added"
+     },
+     {
+      "label": "Phenol, T4 lysozyme L99A",
+      "value": null,
+      "ref": 5,
+      "note": "does not measurably bind"
+     },
+     {
+      "label": "Phenol, T4 lysozyme L99A/M102Q",
+      "value": 91,
+      "ref": 5,
+      "note": "as quoted by Merski and Shoichet"
+     }
+    ],
+    "wants": "Pairs side by side. A null value is drawn as the words 'does not measurably bind', not as zero."
+   }
+  ],
+  "notKnown": [
+   {
+    "text": "Whether CH-pi is mainly charge transfer or mainly dispersion",
+    "searched": "Wikipedia Pi-interaction page; Hudson et al. 2015 (PMC4676033); no third source read"
+   },
+   {
+    "text": "Energy of each grip inside a real pocket",
+    "searched": "saved sources: Wikipedia Non-covalent interaction (a range only); no per-contact energy in the saved papers"
+   },
+   {
+    "text": "The same ring in the same protein with and without each grip",
+    "searched": "saved sources only: GGBP Phe16Ala (Kim and Cho quoting an earlier experiment) and T4 lysozyme L99A/M102Q (Merski and Shoichet)"
+   },
+   {
+    "text": "Whether 2FVY hydrogen positions are measured or placed by the refinement",
+    "searched": "not checked in the saved entry record; the CH-pi distances use the hydrogens the file contains"
+   },
+   {
+    "text": "Hudson et al.'s electrostatic and dispersion split for CH-pi grips in any measured pocket",
+    "searched": "saved Hudson 2015 copy read for the split; no per-grip energy in it"
+   }
+  ],
+  "needs": [
+   "kilocalorie-per-mole",
+   "london-dispersion-force"
+  ],
+  "check": {
+   "by": "check-B, independent second reader",
+   "date": "2026-12-26",
+   "verdict": "12 numbers and 9 chart rows checked. Read in full. Every number checked at its passage or recomputed from the saved coordinates (centroid distances and plane angles agree with the writer's values to 0.2 Å and 0.3°). Two quoted affinities called 'measured' fixed; the stacking mechanism rewritten to what the sources say.",
+   "fixes": [
+    "'Measured in T4 lysozyme' changed to 'Merski and Shoichet quote' (102 and 91 uM are quoted from earlier work).",
+    "Stacking 'why' rewritten: 'the two clouds push apart; offset, the pair can attract' replaced by the Wikipedia statements (sandwich repulsive, offset attractive) and the non-covalent page's statement that dispersion is the major contribution.",
+    "'Their edges are greasy' (unsourced) removed; dispersion and polarizability now carry the mechanism, with a London dispersion source.",
+    "Electrostatic dependence on ring electron richness now cites Hudson et al. (electron-rich aromatic partners)."
+   ],
+   "open": [
+    "Hydrogen positions in 2FVY (2386 deposited) are not stated in the saved record as measured or calculated; CH-pi distances use them as the file has them.",
+    "Phe16Ala Kd superscript (2.0 x 10^2 uM) read from context; original paper not opened.",
+    "Kd values for GGBP and the T4 lysozyme pairs are quoted from earlier papers that were not opened.",
+    "Hudson's 9-fold figure: its comparison baseline was not read."
+   ]
+  }
+ }
+}

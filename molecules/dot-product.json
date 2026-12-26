@@ -1,0 +1,157 @@
+{
+ "id": "dot-product",
+ "term": "Dot product",
+ "aliases": [
+  "dot products",
+  "scalar product"
+ ],
+ "kind": "body",
+ "short": "Multiply matching parts of two vectors and add the results, giving one number that is largest when the vectors point the same way (for fixed lengths).",
+ "why": "It turns a push and a movement into work, and it shows whether two directions are at right angles.",
+ "how": "Algebraically, the dot product is the sum of the products of the corresponding entries of two lists of numbers. Geometrically, it is the product of the two lengths and the cosine of the angle between them. The cosine, a trigonometry ratio that is 1 at zero degrees and 0 at 90 degrees, is 1 when the vectors point the same way and 0 at right angles, so only the part of one vector that lies along the other counts.",
+ "elsewhere": "A shadow works this way: the length of a stick's shadow on the ground depends on the sun's angle, and the shadow keeps only the part of the stick that lies along the ground.",
+ "terms": [
+  "scalar",
+  "work"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Dot product",
+   "href": "https://en.wikipedia.org/wiki/Dot_product",
+   "read": "PART",
+   "quote": "Algebraically, the dot product is the sum of the products of the corresponding entries of the two sequences of numbers.",
+   "cache": "sources-cache/final-wiki-Dot_product.txt"
+  },
+  {
+   "label": "Wikipedia: Dot product",
+   "href": "https://en.wikipedia.org/wiki/Dot_product",
+   "read": "PART",
+   "quote": "Geometrically, the scalar product of two vectors is the product of their lengths and the cosine of the angle between them.",
+   "cache": "sources-cache/final-wiki-Dot_product.txt"
+  },
+  {
+   "label": "Wikipedia: Dot product",
+   "href": "https://en.wikipedia.org/wiki/Dot_product",
+   "read": "PART",
+   "quote": "The terms \"dot product\" and \"scalar product\" are often used interchangeably",
+   "cache": "sources-cache/final-wiki-Dot_product.txt"
+  },
+  {
+   "label": "Wikipedia: Dot product",
+   "href": "https://en.wikipedia.org/wiki/Dot_product",
+   "read": "PART",
+   "quote": "the cosine of the angle between two vectors is the quotient of their scalar product by the product of their lengths",
+   "cache": "sources-cache/final-wiki-Dot_product.txt"
+  },
+  {
+   "label": "Wikipedia: Work (physics)",
+   "href": "https://en.wikipedia.org/wiki/Work_(physics)",
+   "read": "PART",
+   "quote": "The work done is given by the dot product of the two vectors, where the result is a scalar.",
+   "cache": "sources-cache/wiki-Work_physics.txt"
+  },
+  {
+   "label": "Wikipedia: Dot product",
+   "href": "https://en.wikipedia.org/wiki/Dot_product",
+   "read": "PART",
+   "quote": "the dot product is an algebraic operation that takes two equal-length sequences of numbers (usually coordinate vectors), and returns a single number",
+   "cache": "sources-cache/final-wiki-Dot_product.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/dot-product/relish-drawing.svg",
+  "alt": "Relish drawing: vector a along the floor, vector b at an angle; a dashed line drops from b onto a, showing the part of b along a.",
+  "credit": "Relish drawing, made for this card (not a photograph; no third-party image)",
+  "licence": "Relish house drawing; original, no third-party image",
+  "page": "https://en.wikipedia.org/wiki/Dot_product"
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "Multiply matching parts, add them up: one number, largest when the two vectors point the same way (for fixed lengths).",
+    "body": [
+     "The dot product is an algebraic operation that takes two equal-length sequences of numbers (usually coordinate vectors), and returns a single number.",
+     "It also goes by the name [[scalar|scalar]] product. The source says the two terms are often used interchangeably."
+    ],
+    "refs": [
+     5,
+     2
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/dot-product/relish-drawing.svg",
+      "alt": "Relish drawing: vector b at an angle to vector a, with a dashed drop showing the part of b along a.",
+      "caption": "Relish drawing.",
+      "credit": "Relish drawing, made for this card (not a photograph; no third-party image)",
+      "licence": "Relish house drawing; original, no third-party image",
+      "page": "https://en.wikipedia.org/wiki/Dot_product"
+     }
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why the cosine keeps only one part",
+    "skim": "The cosine keeps only the part of one vector that lies along the other.",
+    "body": [
+     "Geometrically, the scalar product of two vectors is the product of their lengths and the cosine of the angle between them.",
+     "[[work|Work]] is the dot product of force and displacement: the work done is given by the dot product of the two vectors, a scalar."
+    ],
+    "refs": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it sits",
+    "skim": "In geometry the dot product measures lengths and angles; in physics it turns force and displacement into work.",
+    "body": [
+     "In modern geometry the scalar product defines lengths and angles: the cosine of the angle between two vectors is the quotient of their scalar product by the product of their lengths.",
+     "Two vectors are at right angles when their dot product is zero, because the cosine of a right angle is zero."
+    ],
+    "refs": [
+     3
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different, or a common mistake",
+    "skim": "Common mistake: using the lengths alone, without the cosine, which would count a sideways push as useful work.",
+    "body": [
+     "Drop the cosine and a sideways push would count as work. The cosine removes the part of the push that does not move the object along its path.",
+     "Example: twist a jar lid with one hand while pressing down with the other. The press is at right angles to the twist, so its dot product with the turn is zero, and the press does nothing to the turn."
+    ],
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "numbers": [],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "The shadow and jar-lid examples are general reasoning, not from the saved text. The rule that a zero dot product means right angles follows from the cosine of 90 degrees. The saved text states orthogonality only in symbols (two non-zero vectors are orthogonal if and only if their dot product is 0), so the plain-words version is general reasoning.",
+    "searched": "Wikipedia Dot product, lead and named sections"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-final-slice-2 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "short and skim: 'largest when they point the same way' now says it holds for fixed lengths (the dot product is |a||b| cos θ)",
+    "how: cosine explained in plain words"
+   ],
+   "open": [
+    "Shadow, jar-lid and right-angle wording are general reasoning; the saved text states orthogonality only in symbols (labelled in notKnown)"
+   ]
+  }
+ }
+}

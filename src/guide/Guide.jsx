@@ -15,7 +15,7 @@ import { loadSteps } from "./steps.js";
 import Sprite, { META_OF } from "./Sprite.jsx";
 import Look from "./Look.jsx";
 import { getLook, LOOK_EVENT } from "./look.js";
-import { plan, run, pictures, dipWord, sparkle } from "./moves.js";
+import { plan, run, pictures, dipWord, sparkle, burst, popNumber } from "./moves.js";
 import { paintMark, clearMark } from "./mark.js";
 import CHEER from "./cheer.json";
 import { markFoldRead } from "../ui/Fold.jsx";
@@ -176,6 +176,8 @@ function GuideInner() {
   const stop = stops[Math.min(at, stops.length - 1)];
   const quiet = !!list?.quiet;
 
+  // the read underline is for this visit only: cleared when the guide closes
+  useEffect(() => { if (!active) document.querySelectorAll(".gd-read").forEach((n) => n.classList.remove("gd-read")); }, [active]);
   useEffect(() => {
     if (!active) return undefined;
     document.body.setAttribute("data-gd-on", "");
@@ -271,13 +273,17 @@ function GuideInner() {
       const quietStop = !!view.stop.safe;
       const layer = paintMark(view.key, r, {
         still: silent || quietStop || isStill(),
-        flourish: (host, x, y) => { const cr = host.getBoundingClientRect(); sparkle(x + cr.left + scrollX, y + cr.top + scrollY, isStill() || quietStop, FLOURISH[look.body] || "#ffd34d"); },
+        flourish: (host, x, y) => { const cr = host.getBoundingClientRect(); burst(x + cr.left + scrollX, y + cr.top + scrollY, look.body, isStill() || quietStop, FLOURISH[look.body] || "#ffd34d"); },
       });
       drawn = true;
+      if (!silent && !quietStop) popNumber(r, view.sentence, isStill());   // one key number per step, when the sentence has one
       if (!layer && window.CSS?.highlights && window.Highlight) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); }
     };
-    // the page finishes moving first, then the mark (about 380 ms after the step opens, or at once when still)
-    later(() => doMark(false), isStill() ? 0 : 380);
+    // the sprite lands first; the stroke starts only after it has landed, so it never draws under a body in the air.
+    // Still or no move: about 380 ms after the step opens.
+    let alive = true;
+    if (move.current && !isStill()) move.current.done.then(() => { if (alive) later(() => doMark(false), 60); });
+    else later(() => doMark(false), isStill() ? 0 : 380);
     // the mark itself is a child of the sentence's element: its own insertions must not start another paint
     const watch = typeof MutationObserver === "undefined" ? null : new MutationObserver((recs) => {
       const real = recs.some((r) => [...r.addedNodes, ...r.removedNodes].some((n) => !(n.classList?.contains("gd-mark"))) || r.type === "characterData");
@@ -319,7 +325,7 @@ function GuideInner() {
     }, still ? 0 : 700);
     sayRef.current = sayIt;
     if (voiced) stopVoice.current = sayIt();
-    return () => { clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); relayout?.disconnect(); clearMark(view.key); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
+    return () => { alive = false; clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); relayout?.disconnect(); clearMark(view.key); view.key.classList?.add("gd-read"); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
   }, [view]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the bubble's size changes with its extra line: measure again so the sprite still stands on the words

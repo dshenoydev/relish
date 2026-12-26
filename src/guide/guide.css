@@ -50,6 +50,9 @@
 
 /* the word the sprite lands on dips: a copy of the word laid over it (src/guide/moves.js dipWord) */
 .gd-dip { position: absolute; z-index: 899; pointer-events: none; white-space: pre; background: color-mix(in srgb, #ffd666 70%, var(--rl-paper)); transform-origin: 50% 100%; }
+.gd-pop { position: absolute; z-index: 899; pointer-events: none; white-space: pre; background: var(--gd-mark); border-radius: 4px; transform-origin: 50% 60%; }
+/* read so far: a faint underline in the mark's colour, cleared when the guide closes (Guide.jsx) */
+.gd-read { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gd-mark) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .gd-spark { position: absolute; z-index: 901; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 2px; pointer-events: none; box-shadow: 0 0 6px currentColor; }
 
 /* the look editor: opens in place above the bar */

@@ -23,6 +23,7 @@ import ArticleNudge from "../active/ArticleNudge.jsx";
 import { ArticleCard } from "./ArticleCard";
 import ReadControl from "../read/ReadControl.jsx";
 import Finale from "./Finale.jsx";
+import MoodRow from "./Mood.jsx";
 import { load as wantLoad, save as wantSave } from "../start/want.js";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
 import { artScene, artReal } from "./art";
@@ -187,6 +188,7 @@ export default function ArticlePage() {
         <h1 className="ar2-title">{a.title}</h1>
         <p className="ar2-dek"><W real={words.real.dek} cozy={words.cozy.dek} /></p>
         <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}</p>
+        <MoodRow explicit={pickedOk} full={fullAll} setVoice={setVoice} setFull={setFullAll} has={has} sensitive={sensitive} tags={tags} />
       </header>
       {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 

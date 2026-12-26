@@ -1,0 +1,1172 @@
+{
+ "_meta": {
+  "built": "2026-12-26",
+  "scope": "Relish Festivities tab - calendar slice. 18 festivals, civil dates for 2027-2030 (plus Christmas 2026). The remaining 2026-27 winter-spring season falls entirely in 2027 and is covered by the 2027 entries.",
+  "selection_rule": "The ten festivals named in the brief are included as given. Eight more were added by a two-part rule: (1) the festival is kept by a large community among South Asian, US or UK readers, and (2) a shared meal or a named dish IS the observance (the pot of pongal, the Onasadya, the modak offering, the langar, the iftar, the Seder, the Easter table after Lent, the mooncake), rather than food being incidental. Where two candidates tied, the South Asian one was preferred because the site is South Asian kitchens first. I did not compute population figures; the rule was applied by judgement and that is stated here rather than dressed up as a number.",
+  "status_values": {
+   "fixed": "a fixed civil date",
+   "announced": "published by a government or official calendar body for that year",
+   "calculated": "from a published astronomical or rule-based calculation; not an official announcement",
+   "not found": "could not be sourced; date is null"
+  },
+  "eid_warning": "Eid and Ramadan dates depend on the sighting of the new crescent moon and can differ by a day (sometimes two) by country and by mosque. The calculated dates here come from the Umm al-Qura civil calendar via the AlAdhan API, whose own description says the first visual sighting 'can occur up to two days after the date predicted'. For 2027, governments that publish ahead (India, Singapore) list the day AFTER the calculated date for both Eids.",
+  "hindu_calendar_warning": "Hindu festival dates for 2028-2030 are from one calculator (Drik Panchang) computed for New Delhi. For 2027 the Government of India's gazetted list disagrees with that calculator by one day for Holi and for Makar Sankranti, and Singapore's Deepavali is a day before India's Diwali. Treat 2028-2030 Hindu dates as plus or minus one day until each year's official list is out (the Indian list is issued about six months before the year starts).",
+  "sunset_note": "Jewish and Islamic days begin at sunset. Hanukkah and Passover 'date' is the evening the festival begins. Eid and Ramadan dates are the daytime civil date.",
+  "left_out": [
+   {
+    "id": "raksha-bandhan",
+    "why": "Sweets are exchanged, but the rite is the tying of the thread, not a shared meal; its mithai is covered by the Diwali page.",
+    "dates": {
+     "2027": {
+      "date": "2027-08-17",
+      "status": "announced",
+      "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+      "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)"
+     },
+     "2028": {
+      "date": "2028-08-05",
+      "status": "calculated",
+      "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+      "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)"
+     },
+     "2029": {
+      "date": "2029-08-23",
+      "status": "calculated",
+      "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+      "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)"
+     },
+     "2030": {
+      "date": "2030-08-13",
+      "status": "calculated",
+      "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+      "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)"
+     }
+    }
+   },
+   {
+    "id": "rosh-hashanah",
+    "why": "Strong food symbolism (apples and honey, round challah) and a strong candidate for a next round; left out to keep one page per tradition from crowding out South Asian festivals. Two Jewish festivals (Hanukkah, Passover) are already in.",
+    "dates": {
+     "2027": {
+      "date": "2027-10-01",
+      "end_date": "2027-10-03",
+      "status": "calculated",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2027&month=x&ss=off&mf=off&c=off&s=off",
+      "source_name": "Hebcal Jewish calendar API, diaspora, 2027",
+      "note": "Begins at sundown on 'date' (Erev Rosh Hashana)."
+     },
+     "2028": {
+      "date": "2028-09-20",
+      "end_date": "2028-09-22",
+      "status": "calculated",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2028&month=x&ss=off&mf=off&c=off&s=off",
+      "source_name": "Hebcal Jewish calendar API, diaspora, 2028"
+     },
+     "2029": {
+      "date": "2029-09-09",
+      "end_date": "2029-09-11",
+      "status": "calculated",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2029&month=x&ss=off&mf=off&c=off&s=off",
+      "source_name": "Hebcal Jewish calendar API, diaspora, 2029"
+     },
+     "2030": {
+      "date": "2030-09-27",
+      "end_date": "2030-09-29",
+      "status": "calculated",
+      "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2030&month=x&ss=off&mf=off&c=off&s=off",
+      "source_name": "Hebcal Jewish calendar API, diaspora, 2030"
+     }
+    }
+   },
+   {
+    "id": "juneteenth",
+    "why": "A shared meal with red foods is central, and it is a US federal holiday; left out of this first set only for size. First in line for the next round.",
+    "dates": {
+     "2027": {
+      "date": "2027-06-19",
+      "status": "fixed",
+      "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)",
+      "note": "A Saturday; federal holiday observed Fri 18 June 2027."
+     },
+     "2028": {
+      "date": "2028-06-19",
+      "status": "fixed",
+      "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+     },
+     "2029": {
+      "date": "2029-06-19",
+      "status": "fixed",
+      "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+     },
+     "2030": {
+      "date": "2030-06-19",
+      "status": "fixed",
+      "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+     }
+    }
+   },
+   {
+    "id": "vesak",
+    "why": "Food is alms-giving and free food stalls (dansal) rather than a defined festive meal; relevant to Sri Lankan and Nepali readers and a candidate for later.",
+    "dates": {
+     "2027": {
+      "date": "2027-05-20",
+      "status": "announced",
+      "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+      "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)",
+      "note": "Buddha Purnima, India; Singapore Vesak Day is also 20 May 2027 (MOM). Hong Kong's Birthday of the Buddha is a different day, 13 May 2027 (GovHK): traditions differ."
+     },
+     "2028": {
+      "date": "2028-05-08",
+      "status": "calculated",
+      "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+      "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)"
+     },
+     "2029": {
+      "date": "2029-05-27",
+      "status": "calculated",
+      "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+      "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)"
+     },
+     "2030": {
+      "date": "2030-05-17",
+      "status": "calculated",
+      "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+      "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)"
+     }
+    }
+   },
+   {
+    "id": "orthodox-christmas",
+    "why": "Folded into the Christmas page (Nativity Fast and the twelve-dish Holy Supper) rather than a separate page.",
+    "dates": null,
+    "dates_note": "null - 7 January not confirmed in a page I read."
+   },
+   {
+    "id": "kwanzaa",
+    "why": "The karamu feast is central, but the celebrating population among the stated readers is smaller; candidate for later.",
+    "dates": null,
+    "dates_note": "null - not searched."
+   },
+   {
+    "id": "dia-de-los-muertos",
+    "why": "Ofrenda foods are central, but fewer of the stated readers (South Asian, UK, India) keep it; candidate for a US-focused round.",
+    "dates": null,
+    "dates_note": "null - not searched."
+   }
+  ],
+  "counts": {
+   "festivals": 18,
+   "primary_dates_sourced": 73,
+   "primary_dates_null": 0,
+   "primary_by_status": {
+    "fixed": 5,
+    "announced": 11,
+    "calculated": 57
+   },
+   "variant_dates_sourced": 22,
+   "variant_dates_null": 3
+  }
+ },
+ "festivals": [
+  {
+   "id": "christmas",
+   "name": "Christmas",
+   "required": true,
+   "other_names": [
+    "Nativity of Christ",
+    "Natal (Goa)",
+    "Bada Din (north India)"
+   ],
+   "who_celebrates": "Christians worldwide (Catholic, Protestant, Orthodox, Saint Thomas/Syrian Christians of Kerala, Goan and Mangalorean Catholics, Anglo-Indians, Naga and Mizo churches) and many non-Christians as a civil holiday in the US, UK and India.",
+   "date_rule": "Fixed civil date: 25 December (Gregorian). Churches that keep the Julian calendar celebrate 13 days later; the Christmas Eve 'Holy Supper' in those parishes falls on 6 January.",
+   "date_rule_type": "fixed civil date",
+   "dates": {
+    "2026": {
+     "date": "2026-12-25",
+     "status": "fixed",
+     "source_url": "https://www.gov.uk/bank-holidays.json",
+     "source_name": "GOV.UK bank holidays, England and Wales (JSON)",
+     "note": "Listed as a bank holiday; also in OPM 2026 schedule."
+    },
+    "2027": {
+     "date": "2027-12-25",
+     "status": "fixed",
+     "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+     "source_name": "Singapore Ministry of Manpower, Public holidays 2027",
+     "note": "A Saturday. Observed day off differs: US federal holiday observed Fri 24 Dec 2027 (OPM); UK substitute bank holiday Mon 27 Dec 2027 (GOV.UK); India gazetted 25 Dec (DoPT)."
+    },
+    "2028": {
+     "date": "2028-12-25",
+     "status": "fixed",
+     "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+     "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+    },
+    "2029": {
+     "date": "2029-12-25",
+     "status": "fixed",
+     "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+     "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+    },
+    "2030": {
+     "date": "2030-12-25",
+     "status": "fixed",
+     "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+     "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+    }
+   },
+   "related": [
+    {
+     "id": "orthodox-christmas",
+     "note": "Julian-calendar Christmas. The exact civil date (7 January) was NOT confirmed in a page I read: the Ukrainian Orthodox Church of the USA page read describes a 'Julian Calendar Celebration' of Christmas Eve on a page dated 6 Jan 2026. Date field: null - not found by the pages fetched.",
+     "dates": null
+    }
+   ]
+  },
+  {
+   "id": "lunar-new-year",
+   "name": "Lunar New Year",
+   "required": true,
+   "other_names": [
+    "Chinese New Year / Spring Festival (Chunjie)",
+    "Tet Nguyen Dan (Vietnam)",
+    "Seollal (Korea)"
+   ],
+   "who_celebrates": "Chinese communities worldwide (China, Hong Kong, Taiwan, Singapore, Malaysia and diasporas), Vietnamese (Tet), Koreans (Seollal). These are three related festivals with different foods and, in some years, different dates.",
+   "date_rule": "Lunisolar: first day of the first month of the Chinese lunisolar calendar (new moon). Each country computes the new moon for its own time zone (China/Hong Kong/Singapore UTC+8, Vietnam UTC+7, Korea UTC+9), so a new moon close to midnight puts the festival on different civil dates.",
+   "date_rule_type": "lunisolar rule (astronomical, computed in advance; not sighting-based)",
+   "dates": {
+    "2027": {
+     "date": "2027-02-06",
+     "status": "announced",
+     "source_url": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2027e.txt",
+     "source_name": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table 2027",
+     "note": "Also gazetted: Hong Kong (Lunar New Year's Day 6 Feb 2027) and Singapore (Chinese New Year 6-7 Feb 2027).",
+     "variants": [
+      {
+       "label": "Seollal (Korea)",
+       "date": "2027-02-07",
+       "status": "announced",
+       "source_url": "https://biz.heraldcorp.com/article/10791105",
+       "source_name": "Herald Business report of the Korea AeroSpace Administration 2027 calendar guidelines (press report of an official release)",
+       "note": "One day later than China/Hong Kong/Vietnam: 'seollal (the first day of the first lunar month) on Feb. 7, a Sunday'."
+      },
+      {
+       "label": "Tet (Vietnam)",
+       "date": "2027-02-06",
+       "status": "announced",
+       "source_url": "https://www.vietnamtourism.com/en/calendar",
+       "source_name": "vietnamtourism.com Vietnam calendar (a travel site, not a government body; lunar dates 'calculated for Vietnam's time zone')",
+       "note": "Site marks 2027 as 'Official' citing Government Office texts; I did not open the Vietnamese government texts themselves."
+      }
+     ]
+    },
+    "2028": {
+     "date": "2028-01-26",
+     "status": "calculated",
+     "source_url": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2028e.txt",
+     "source_name": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table 2028",
+     "variants": [
+      {
+       "label": "Tet (Vietnam)",
+       "date": "2028-01-26",
+       "status": "calculated",
+       "source_url": "https://www.vietnamtourism.com/en/calendar",
+       "source_name": "vietnamtourism.com Vietnam calendar (a travel site, not a government body; lunar dates 'calculated for Vietnam's time zone')",
+       "note": "Non-government source."
+      },
+      {
+       "label": "Seollal (Korea)",
+       "date": null,
+       "status": "not found",
+       "source_url": null,
+       "source_name": null,
+       "note": "Not found by: web search for a KASI/KASA almanac for 2028-2030. Only an uncited Wikipedia table surfaced in a search digest; not used."
+      }
+     ]
+    },
+    "2029": {
+     "date": "2029-02-13",
+     "status": "calculated",
+     "source_url": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2029e.txt",
+     "source_name": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table 2029",
+     "variants": [
+      {
+       "label": "Tet (Vietnam)",
+       "date": "2029-02-13",
+       "status": "calculated",
+       "source_url": "https://www.vietnamtourism.com/en/calendar",
+       "source_name": "vietnamtourism.com Vietnam calendar (a travel site, not a government body; lunar dates 'calculated for Vietnam's time zone')",
+       "note": "Non-government source."
+      },
+      {
+       "label": "Seollal (Korea)",
+       "date": null,
+       "status": "not found",
+       "source_url": null,
+       "source_name": null,
+       "note": "Not found by: web search for a KASI/KASA almanac for 2028-2030."
+      }
+     ]
+    },
+    "2030": {
+     "date": "2030-02-03",
+     "status": "calculated",
+     "source_url": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2030e.txt",
+     "source_name": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table 2030",
+     "variants": [
+      {
+       "label": "Tet (Vietnam)",
+       "date": "2030-02-02",
+       "status": "calculated",
+       "source_url": "https://www.vietnamtourism.com/en/calendar",
+       "source_name": "vietnamtourism.com Vietnam calendar (a travel site, not a government body; lunar dates 'calculated for Vietnam's time zone')",
+       "note": "One day EARLIER than the Hong Kong Observatory date, per a non-government source that computes for UTC+7. Treat as likely but unconfirmed; check a Vietnamese government calendar before publishing."
+      },
+      {
+       "label": "Seollal (Korea)",
+       "date": null,
+       "status": "not found",
+       "source_url": null,
+       "source_name": null,
+       "note": "Not found by: web search for a KASI/KASA almanac for 2028-2030."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "diwali",
+   "name": "Diwali",
+   "required": true,
+   "other_names": [
+    "Deepavali",
+    "Lakshmi Puja day",
+    "Bandi Chhor Divas (Sikh)",
+    "Tihar (Nepal)"
+   ],
+   "who_celebrates": "Hindus, Jains, Sikhs and some Buddhists; India, Nepal, Sri Lanka, Singapore, Malaysia, Fiji, the Caribbean and diasporas in the UK and US. A five-day festival in much of north and west India; the day after is the Gujarati/Vaishnava New Year with the Annakut offering.",
+   "date_rule": "Lunisolar: new-moon day (Amavasya) of the month Kartika (Ashvina in the amanta system). In south India and Singapore the main day is Naraka Chaturdashi, usually one day earlier.",
+   "date_rule_type": "lunisolar rule",
+   "dates": {
+    "2027": {
+     "date": "2027-10-29",
+     "status": "announced",
+     "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+     "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)",
+     "note": "'Diwali (Deepavali) October 29 ... Friday' in the gazetted list. The Drik Panchang calculation agrees.",
+     "variants": [
+      {
+       "label": "Deepavali public holiday, Singapore",
+       "date": "2027-10-28",
+       "status": "announced",
+       "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+       "source_name": "Singapore Ministry of Manpower, Public holidays 2027",
+       "note": "One day earlier than India's gazetted date."
+      },
+      {
+       "label": "Naraka Chaturdasi (India, restricted holiday)",
+       "date": "2027-10-28",
+       "status": "announced",
+       "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+       "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)"
+      }
+     ]
+    },
+    "2028": {
+     "date": "2028-10-17",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+     "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)"
+    },
+    "2029": {
+     "date": "2029-11-05",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+     "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)"
+    },
+    "2030": {
+     "date": "2030-10-26",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+     "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)"
+    }
+   }
+  },
+  {
+   "id": "eid-al-fitr",
+   "name": "Eid al-Fitr",
+   "required": true,
+   "other_names": [
+    "Eid ul-Fitr",
+    "Meethi Eid (South Asia)",
+    "Hari Raya Puasa / Aidilfitri",
+    "Ramazan Bayrami"
+   ],
+   "who_celebrates": "Muslims worldwide, at the end of the Ramadan fast.",
+   "date_rule": "Lunar: 1 Shawwal. Traditionally fixed by sighting the new crescent moon the evening before, so the day is only confirmed a night ahead and can differ by a day (occasionally two) between countries and between mosques in the same city. Dates here are a calculated calendar and are NOT a prediction of any one community's announcement.",
+   "date_rule_type": "moon sighting (calculated dates shown)",
+   "dates": {
+    "2027": {
+     "date": "2027-03-09",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/01-10-1448?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "note": "Umm al-Qura civil calendar. Governments that publish a year ahead list the next day.",
+     "variants": [
+      {
+       "label": "India gazetted holiday (Id-ul-Fitr)",
+       "date": "2027-03-10",
+       "status": "announced",
+       "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+       "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)",
+       "note": "Still subject to moon sighting in practice."
+      },
+      {
+       "label": "Singapore public holiday (Hari Raya Puasa)",
+       "date": "2027-03-10",
+       "status": "announced",
+       "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+       "source_name": "Singapore Ministry of Manpower, Public holidays 2027"
+      }
+     ]
+    },
+    "2028": {
+     "date": "2028-02-26",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/01-10-1449?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "variants": [
+      {
+       "label": "India-based calendar",
+       "date": "2028-02-27",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+       "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)"
+      }
+     ]
+    },
+    "2029": {
+     "date": "2029-02-14",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/01-10-1450?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "variants": [
+      {
+       "label": "India-based calendar",
+       "date": "2029-02-15",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+       "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)"
+      }
+     ]
+    },
+    "2030": {
+     "date": "2030-02-04",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/01-10-1451?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "variants": [
+      {
+       "label": "India-based calendar",
+       "date": "2030-02-05",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+       "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "eid-al-adha",
+   "name": "Eid al-Adha",
+   "required": true,
+   "other_names": [
+    "Eid ul-Adha",
+    "Bakrid / Bakra Eid (South Asia)",
+    "Hari Raya Haji",
+    "Qurbani Eid",
+    "Kurban Bayrami"
+   ],
+   "who_celebrates": "Muslims worldwide, at the time of the Hajj pilgrimage.",
+   "date_rule": "Lunar: 10 Dhu al-Hijjah; depends on the sighting of the crescent that starts the month, so it can differ by a day by country. Calculated dates shown.",
+   "date_rule_type": "moon sighting (calculated dates shown)",
+   "dates": {
+    "2027": {
+     "date": "2027-05-16",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/10-12-1448?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "variants": [
+      {
+       "label": "India gazetted holiday (Id-ul-Zuha/Bakrid)",
+       "date": "2027-05-17",
+       "status": "announced",
+       "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+       "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)"
+      },
+      {
+       "label": "Singapore public holiday (Hari Raya Haji)",
+       "date": "2027-05-17",
+       "status": "announced",
+       "source_url": "https://www.mom.gov.sg/employment-practices/public-holidays",
+       "source_name": "Singapore Ministry of Manpower, Public holidays 2027"
+      }
+     ]
+    },
+    "2028": {
+     "date": "2028-05-05",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/10-12-1449?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "variants": [
+      {
+       "label": "India-based calendar",
+       "date": "2028-05-05",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+       "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)"
+      }
+     ]
+    },
+    "2029": {
+     "date": "2029-04-24",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/10-12-1450?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "variants": [
+      {
+       "label": "India-based calendar",
+       "date": "2029-04-24",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+       "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)"
+      }
+     ]
+    },
+    "2030": {
+     "date": "2030-04-13",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/10-12-1451?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "variants": [
+      {
+       "label": "India-based calendar",
+       "date": "2030-04-14",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+       "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "holi",
+   "name": "Holi",
+   "required": true,
+   "other_names": [
+    "Rangwali Holi / Dhulandi",
+    "Holika Dahan (the bonfire the evening before)",
+    "Dol Jatra / Dol Purnima (Bengal, Odisha)",
+    "Phagwah (Caribbean)",
+    "Shigmo (Goa)"
+   ],
+   "who_celebrates": "Hindus across north, west and east India and Nepal, and diasporas (UK, US, Caribbean, Fiji, Mauritius).",
+   "date_rule": "Lunisolar: the bonfire is on the full-moon evening (Purnima) of the month Phalguna; colours are played the next morning.",
+   "date_rule_type": "lunisolar rule",
+   "dates": {
+    "2027": {
+     "date": "2027-03-23",
+     "status": "announced",
+     "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+     "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)",
+     "note": "DISAGREEMENT: India's gazetted holiday is Tue 23 March 2027 (with 'Holika Dahan, Dolyatra' on 22 March). The Drik Panchang calculation puts both one day earlier.",
+     "variants": [
+      {
+       "label": "Drik Panchang (New Delhi): Holika Dahan 21 March, Holi 22 March",
+       "date": "2027-03-22",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2027",
+       "source_name": "Drik Panchang Indian calendar 2027 (computed for New Delhi)"
+      }
+     ]
+    },
+    "2028": {
+     "date": "2028-03-11",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+     "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)",
+     "note": "Holika Dahan 10 March 2028."
+    },
+    "2029": {
+     "date": "2029-03-01",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+     "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)",
+     "note": "Holika Dahan 28 February 2029."
+    },
+    "2030": {
+     "date": "2030-03-20",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+     "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)",
+     "note": "Holika Dahan 19 March 2030. Given the 2027 one-day gap between this calculator and the gazette, treat 2028-2030 as plus or minus one day."
+    }
+   }
+  },
+  {
+   "id": "navratri",
+   "name": "Navratri (Sharad Navratri), with Durga Puja and Dussehra",
+   "required": true,
+   "other_names": [
+    "Navaratri",
+    "Durga Puja (Bengal, Assam, Odisha, Bangladesh)",
+    "Dussehra / Vijayadashami (tenth day)",
+    "Golu / Bommai Kolu (Tamil Nadu, Karnataka, Andhra)",
+    "Dashain (Nepal)"
+   ],
+   "who_celebrates": "Hindus across India, Nepal and Bangladesh and the diaspora. Gujarat: garba and fasting; north India: fasting, Ramlila and Kanya Pujan; Bengal: Durga Puja (the last five days) with community feasting; south India: doll displays (Golu) with a daily offering.",
+   "date_rule": "Lunisolar: the first nine lunar days (Pratipada to Navami) of the bright half of Ashvina; Dussehra is the tenth. Durga Puja's main days are Saptami, Ashtami, Navami and Dashami.",
+   "date_rule_type": "lunisolar rule",
+   "dates": {
+    "2027": {
+     "date": "2027-09-30",
+     "end_date": "2027-10-09",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/navratri/ashwin-shardiya-navratri-dates.html?year=2027",
+     "source_name": "Drik Panchang Shardiya Navratri dates 2027 (computed for New Delhi)",
+     "note": "Start (Ghatasthapana) is calculated; the end is announced: Dussehra (Vijaya Dashmi) Sat 9 Oct 2027 in India's gazetted list, with Saptami 6 Oct, Mahashtami 7 Oct, Mahanavmi 8 Oct as restricted holidays (DoPT)."
+    },
+    "2028": {
+     "date": "2028-09-19",
+     "end_date": "2028-09-27",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/navratri/ashwin-shardiya-navratri-dates.html?year=2028",
+     "source_name": "Drik Panchang Shardiya Navratri dates 2028 (computed for New Delhi)"
+    },
+    "2029": {
+     "date": "2029-10-08",
+     "end_date": "2029-10-16",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/navratri/ashwin-shardiya-navratri-dates.html?year=2029",
+     "source_name": "Drik Panchang Shardiya Navratri dates 2029 (computed for New Delhi)"
+    },
+    "2030": {
+     "date": "2030-09-28",
+     "end_date": "2030-10-06",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/navratri/ashwin-shardiya-navratri-dates.html?year=2030",
+     "source_name": "Drik Panchang Shardiya Navratri dates 2030 (computed for New Delhi)"
+    }
+   }
+  },
+  {
+   "id": "thanksgiving-us",
+   "name": "Thanksgiving (United States)",
+   "required": true,
+   "other_names": [
+    "Thanksgiving Day",
+    "National Day of Mourning (observed the same day by United American Indians of New England)"
+   ],
+   "who_celebrates": "A US national civil holiday kept by people of every religion and none. (Canadian Thanksgiving is a different day in October and is not covered here.)",
+   "date_rule": "Fixed civil rule: the fourth Thursday of November.",
+   "date_rule_type": "fixed civil rule",
+   "dates": {
+    "2027": {
+     "date": "2027-11-25",
+     "status": "announced",
+     "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+     "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+    },
+    "2028": {
+     "date": "2028-11-23",
+     "status": "announced",
+     "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+     "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+    },
+    "2029": {
+     "date": "2029-11-22",
+     "status": "announced",
+     "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+     "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+    },
+    "2030": {
+     "date": "2030-11-28",
+     "status": "announced",
+     "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+     "source_name": "US Office of Personnel Management, Federal Holidays (2026-2030 schedules)"
+    }
+   }
+  },
+  {
+   "id": "hanukkah",
+   "name": "Hanukkah",
+   "required": true,
+   "other_names": [
+    "Chanukah",
+    "Festival of Lights"
+   ],
+   "who_celebrates": "Jews worldwide (Ashkenazi, Sephardi, Mizrahi, Bene Israel and Cochin Jews of India, and others).",
+   "date_rule": "Lunisolar, by a fixed arithmetic calendar: eight days from 25 Kislev. No sighting is involved, so the dates are certain decades ahead. The day begins at sundown: 'date' is the evening the first candle is lit; 'end_date' is the eighth day (ends at nightfall).",
+   "date_rule_type": "lunisolar rule (fixed arithmetic calendar)",
+   "dates": {
+    "2027": {
+     "date": "2027-12-24",
+     "end_date": "2028-01-01",
+     "status": "calculated",
+     "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2027&month=x&ss=off&mf=off&c=off&s=off",
+     "source_name": "Hebcal Jewish calendar API, diaspora, 2027",
+     "note": "First candle on the evening of 24 December 2027, so the first night coincides with Christmas Eve."
+    },
+    "2028": {
+     "date": "2028-12-12",
+     "end_date": "2028-12-20",
+     "status": "calculated",
+     "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2028&month=x&ss=off&mf=off&c=off&s=off",
+     "source_name": "Hebcal Jewish calendar API, diaspora, 2028"
+    },
+    "2029": {
+     "date": "2029-12-01",
+     "end_date": "2029-12-09",
+     "status": "calculated",
+     "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2029&month=x&ss=off&mf=off&c=off&s=off",
+     "source_name": "Hebcal Jewish calendar API, diaspora, 2029"
+    },
+    "2030": {
+     "date": "2030-12-20",
+     "end_date": "2030-12-28",
+     "status": "calculated",
+     "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2030&month=x&ss=off&mf=off&c=off&s=off",
+     "source_name": "Hebcal Jewish calendar API, diaspora, 2030"
+    }
+   }
+  },
+  {
+   "id": "nowruz",
+   "name": "Nowruz",
+   "required": true,
+   "other_names": [
+    "Norooz",
+    "Navroz / Jamshedi Navroz (Parsi, Ismaili)",
+    "Nauryz (Kazakhstan)",
+    "Newroz (Kurdish)",
+    "Persian New Year"
+   ],
+   "who_celebrates": "Iranians, Afghans, Tajiks, Kurds, Azerbaijanis, Central Asians, Zoroastrians and Parsis, Ismaili and other Shia Muslims, Baha'is; and their diasporas. It is a seasonal and cultural new year shared across several religions.",
+   "date_rule": "Astronomical: the March (vernal) equinox. In the Iranian calendar the year begins on the day whose noon follows the equinox instant.",
+   "date_rule_type": "astronomical (equinox)",
+   "dates": {
+    "2027": {
+     "date": "2027-03-21",
+     "status": "calculated",
+     "source_url": "https://aa.usno.navy.mil/api/seasons?year=2027",
+     "source_name": "US Naval Observatory, Astronomical Applications seasons API 2027",
+     "note": "Equinox 2027-03-20 20:25 UT = 23:55 Tehran time (after noon), so 1 Farvardin is 21 March. In the UK the moment is the evening of 20 March; in the US the afternoon of 20 March. Sourced fact: the March equinox instant (US Naval Observatory, Universal Time). DERIVED by me: the civil date of 1 Farvardin in Iran, using the rule 'if the vernal equinox falls before noon ... that day is the first day of the year' (Heydari-Malayeri, arXiv astro-ph/0409620) and Tehran time = UT + 3h30. Diaspora families mark the equinox moment itself in their own time zone. Other countries (Afghanistan, Central Asia, Parsi Jamshedi Navroz in India) commonly fix 21 March: not verified here."
+    },
+    "2028": {
+     "date": "2028-03-20",
+     "status": "calculated",
+     "source_url": "https://aa.usno.navy.mil/api/seasons?year=2028",
+     "source_name": "US Naval Observatory, Astronomical Applications seasons API 2028",
+     "note": "Equinox 2028-03-20 02:17 UT = 05:47 Tehran time (before noon). In US time zones the moment falls on the evening of 19 March. Sourced fact: the March equinox instant (US Naval Observatory, Universal Time). DERIVED by me: the civil date of 1 Farvardin in Iran, using the rule 'if the vernal equinox falls before noon ... that day is the first day of the year' (Heydari-Malayeri, arXiv astro-ph/0409620) and Tehran time = UT + 3h30. Diaspora families mark the equinox moment itself in their own time zone. Other countries (Afghanistan, Central Asia, Parsi Jamshedi Navroz in India) commonly fix 21 March: not verified here."
+    },
+    "2029": {
+     "date": "2029-03-20",
+     "status": "calculated",
+     "source_url": "https://aa.usno.navy.mil/api/seasons?year=2029",
+     "source_name": "US Naval Observatory, Astronomical Applications seasons API 2029",
+     "note": "Equinox 2029-03-20 08:02 UT = 11:32 Tehran clock time, under half an hour before noon: the closest call of the four years. Sourced fact: the March equinox instant (US Naval Observatory, Universal Time). DERIVED by me: the civil date of 1 Farvardin in Iran, using the rule 'if the vernal equinox falls before noon ... that day is the first day of the year' (Heydari-Malayeri, arXiv astro-ph/0409620) and Tehran time = UT + 3h30. Diaspora families mark the equinox moment itself in their own time zone. Other countries (Afghanistan, Central Asia, Parsi Jamshedi Navroz in India) commonly fix 21 March: not verified here."
+    },
+    "2030": {
+     "date": "2030-03-21",
+     "status": "calculated",
+     "source_url": "https://aa.usno.navy.mil/api/seasons?year=2030",
+     "source_name": "US Naval Observatory, Astronomical Applications seasons API 2030",
+     "note": "Equinox 2030-03-20 13:52 UT = 17:22 Tehran time (after noon), so 1 Farvardin is 21 March. Sourced fact: the March equinox instant (US Naval Observatory, Universal Time). DERIVED by me: the civil date of 1 Farvardin in Iran, using the rule 'if the vernal equinox falls before noon ... that day is the first day of the year' (Heydari-Malayeri, arXiv astro-ph/0409620) and Tehran time = UT + 3h30. Diaspora families mark the equinox moment itself in their own time zone. Other countries (Afghanistan, Central Asia, Parsi Jamshedi Navroz in India) commonly fix 21 March: not verified here."
+    }
+   },
+   "rule_source": {
+    "source_url": "https://ar5iv.labs.arxiv.org/html/astro-ph/0409620",
+    "source_name": "Heydari-Malayeri, 'A concise review of the Iranian calendar' (arXiv astro-ph/0409620)"
+   }
+  },
+  {
+   "id": "pongal-makar-sankranti-lohri",
+   "name": "Pongal, Makar Sankranti and Lohri",
+   "required": false,
+   "other_names": [
+    "Thai Pongal (Tamil)",
+    "Uttarayan (Gujarat)",
+    "Magh Bihu (Assam)",
+    "Maghi (Punjab)",
+    "Khichdi (UP, Bihar)",
+    "Bhogi (the day before, south India)"
+   ],
+   "who_celebrates": "Hindus across India and Sri Lanka, with Sikhs and Hindus of Punjab for Lohri; Tamil communities worldwide for Pongal. Winter harvest thanksgiving to the sun, cattle and land.",
+   "date_rule": "Solar: the sun's entry into Makara (sidereal Capricorn), mid-January. Lohri is the evening before; Pongal is a four-day festival around it. Because it is solar it barely moves, but the day shifts between 14 and 15 January with the hour of the transit and the place.",
+   "date_rule_type": "solar rule (sidereal)",
+   "dates": {
+    "2027": {
+     "date": "2027-01-14",
+     "status": "announced",
+     "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+     "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)",
+     "note": "DISAGREEMENT: India's restricted-holiday list gives Makar Sankranti Thu 14 Jan and Pongal Fri 15 Jan 2027. Drik Panchang (New Delhi) gives Lohri 14 Jan and both Makara Sankranti and Pongal on 15 Jan.",
+     "variants": [
+      {
+       "label": "Pongal (India restricted holiday)",
+       "date": "2027-01-15",
+       "status": "announced",
+       "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+       "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)"
+      },
+      {
+       "label": "Makara Sankranti and Pongal, Drik Panchang",
+       "date": "2027-01-15",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2027",
+       "source_name": "Drik Panchang Indian calendar 2027 (computed for New Delhi)"
+      },
+      {
+       "label": "Lohri, Drik Panchang",
+       "date": "2027-01-14",
+       "status": "calculated",
+       "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2027",
+       "source_name": "Drik Panchang Indian calendar 2027 (computed for New Delhi)"
+      }
+     ]
+    },
+    "2028": {
+     "date": "2028-01-15",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+     "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)",
+     "note": "Makara Sankranti and Pongal 15 Jan; Lohri 14 Jan."
+    },
+    "2029": {
+     "date": "2029-01-14",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+     "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)",
+     "note": "Makara Sankranti and Pongal 14 Jan; Lohri 13 Jan."
+    },
+    "2030": {
+     "date": "2030-01-14",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+     "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)",
+     "note": "Makara Sankranti and Pongal 14 Jan; Lohri 13 Jan."
+    }
+   }
+  },
+  {
+   "id": "onam",
+   "name": "Onam",
+   "required": false,
+   "other_names": [
+    "Thiruvonam (the main day)",
+    "Onasadya (the feast)"
+   ],
+   "who_celebrates": "Malayalis of every religion, in Kerala and the diaspora (large communities in the Gulf, UK and US). A harvest festival that welcomes the legendary king Mahabali.",
+   "date_rule": "Solar-plus-star: the day the moon is in the Shravana (Thiruvonam) star in the Malayalam month Chingam (sun in Leo). A ten-day festival ending on Thiruvonam.",
+   "date_rule_type": "lunisolar rule (solar month + lunar mansion)",
+   "dates": {
+    "2027": {
+     "date": "2027-09-12",
+     "status": "announced",
+     "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+     "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)",
+     "note": "'Onam or Thiru Onam Day, September 12' (restricted holiday). Drik Panchang agrees."
+    },
+    "2028": {
+     "date": "2028-09-01",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+     "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)"
+    },
+    "2029": {
+     "date": "2029-08-22",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+     "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)"
+    },
+    "2030": {
+     "date": "2030-09-09",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+     "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)"
+    }
+   }
+  },
+  {
+   "id": "ganesh-chaturthi",
+   "name": "Ganesh Chaturthi",
+   "required": false,
+   "other_names": [
+    "Vinayaka Chaturthi / Vinayaka Chavithi",
+    "Ganeshotsav"
+   ],
+   "who_celebrates": "Hindus, most prominently in Maharashtra, Goa, Karnataka, Andhra Pradesh, Telangana and Tamil Nadu, and diasporas. Ten days from the fourth lunar day to Anant Chaturdashi.",
+   "date_rule": "Lunisolar: fourth day (Chaturthi) of the bright half of Bhadrapada.",
+   "date_rule_type": "lunisolar rule",
+   "dates": {
+    "2027": {
+     "date": "2027-09-04",
+     "status": "announced",
+     "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+     "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)",
+     "note": "Restricted holiday, Sat 4 Sept 2027. Drik Panchang agrees."
+    },
+    "2028": {
+     "date": "2028-08-23",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+     "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)"
+    },
+    "2029": {
+     "date": "2029-09-11",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+     "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)"
+    },
+    "2030": {
+     "date": "2030-09-01",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+     "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)"
+    }
+   }
+  },
+  {
+   "id": "vaisakhi",
+   "name": "Vaisakhi",
+   "required": false,
+   "other_names": [
+    "Baisakhi",
+    "Khalsa Sajna Divas",
+    "related solar new years the same week: Puthandu (Tamil), Vishu (Kerala), Pohela Boishakh (Bengal), Bohag Bihu (Assam)"
+   ],
+   "who_celebrates": "Sikhs worldwide (founding of the Khalsa, 1699) and Punjabi Hindus (spring harvest and solar new year). The largest South Asian street festival in the UK and Canada via nagar kirtan processions.",
+   "date_rule": "Solar: the sun's entry into Mesha (sidereal Aries), 13 or 14 April. Sikh bodies publish their own (Nanakshahi) calendar; I did not fetch it, so dates below are from the Indian government list and a Hindu calendar calculation.",
+   "date_rule_type": "solar rule (sidereal)",
+   "dates": {
+    "2027": {
+     "date": "2027-04-14",
+     "status": "announced",
+     "source_url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+     "source_name": "Government of India, DoPT O.M. F.No.12/2/2023-JCA dated 16 July 2026, Holidays 2027 (copy circulated by Department of Posts, 8 Sept 2026)",
+     "note": "'Vaisakhi ... April 14' (restricted holiday). Drik Panchang agrees."
+    },
+    "2028": {
+     "date": "2028-04-13",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2028",
+     "source_name": "Drik Panchang Indian calendar 2028 (computed for New Delhi)"
+    },
+    "2029": {
+     "date": "2029-04-14",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2029",
+     "source_name": "Drik Panchang Indian calendar 2029 (computed for New Delhi)"
+    },
+    "2030": {
+     "date": "2030-04-14",
+     "status": "calculated",
+     "source_url": "https://www.drikpanchang.com/calendars/indian/indiancalendar.html?year=2030",
+     "source_name": "Drik Panchang Indian calendar 2030 (computed for New Delhi)"
+    }
+   }
+  },
+  {
+   "id": "ramadan",
+   "name": "Ramadan (iftar and suhoor)",
+   "required": false,
+   "other_names": [
+    "Ramazan / Ramzan (South Asia, Turkey, Iran)",
+    "Puasa (Malay world)"
+   ],
+   "who_celebrates": "Muslims worldwide. A month, not a day: a dawn-to-sunset fast each day, broken at the evening meal (iftar), with a pre-dawn meal (suhoor/sehri). It ends with Eid al-Fitr.",
+   "date_rule": "Lunar: the ninth month, 29 or 30 days, beginning with the sighting of the new crescent. 'date' is the first day of fasting by a calculated calendar; local announcements can be a day later. The month moves about 11 days earlier each year, so 2030 contains two starts.",
+   "date_rule_type": "moon sighting (calculated dates shown)",
+   "dates": {
+    "2027": {
+     "date": "2027-02-08",
+     "end_date": "2027-03-08",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/01-09-1448?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "note": "End = day before the calculated Eid al-Fitr."
+    },
+    "2028": {
+     "date": "2028-01-28",
+     "end_date": "2028-02-25",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/01-09-1449?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)"
+    },
+    "2029": {
+     "date": "2029-01-16",
+     "end_date": "2029-02-13",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/01-09-1450?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)"
+    },
+    "2030": {
+     "date": "2030-01-05",
+     "end_date": "2030-02-03",
+     "status": "calculated",
+     "source_url": "https://api.aladhan.com/v1/hToG/01-09-1451?calendarMethod=UAQ",
+     "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+     "note": "A second Ramadan (1452 AH) begins within the same civil year.",
+     "variants": [
+      {
+       "label": "Second Ramadan of 2030 begins (1 Ramadan 1452)",
+       "date": "2030-12-26",
+       "status": "calculated",
+       "source_url": "https://api.aladhan.com/v1/hToG/01-09-1452?calendarMethod=UAQ",
+       "source_name": "AlAdhan Islamic Calendar API, Umm al-Qura method (hijri-to-gregorian)",
+       "note": "Its Eid al-Fitr is calculated for 24 January 2031."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "passover",
+   "name": "Passover",
+   "required": false,
+   "other_names": [
+    "Pesach",
+    "Festival of Unleavened Bread"
+   ],
+   "who_celebrates": "Jews worldwide. The Seder meal on the first night (first two nights outside Israel) is the central act of the festival.",
+   "date_rule": "Lunisolar, fixed arithmetic calendar: begins at sundown before 15 Nisan; eight days in the diaspora, seven in Israel. 'date' is the evening of the first Seder (Erev Pesach); 'end_date' is the eighth day (diaspora).",
+   "date_rule_type": "lunisolar rule (fixed arithmetic calendar)",
+   "dates": {
+    "2027": {
+     "date": "2027-04-21",
+     "end_date": "2027-04-29",
+     "status": "calculated",
+     "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2027&month=x&ss=off&mf=off&c=off&s=off",
+     "source_name": "Hebcal Jewish calendar API, diaspora, 2027"
+    },
+    "2028": {
+     "date": "2028-04-10",
+     "end_date": "2028-04-18",
+     "status": "calculated",
+     "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2028&month=x&ss=off&mf=off&c=off&s=off",
+     "source_name": "Hebcal Jewish calendar API, diaspora, 2028"
+    },
+    "2029": {
+     "date": "2029-03-30",
+     "end_date": "2029-04-07",
+     "status": "calculated",
+     "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2029&month=x&ss=off&mf=off&c=off&s=off",
+     "source_name": "Hebcal Jewish calendar API, diaspora, 2029"
+    },
+    "2030": {
+     "date": "2030-04-17",
+     "end_date": "2030-04-25",
+     "status": "calculated",
+     "source_url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&mod=off&nx=off&year=2030&month=x&ss=off&mf=off&c=off&s=off",
+     "source_name": "Hebcal Jewish calendar API, diaspora, 2030"
+    }
+   }
+  },
+  {
+   "id": "easter",
+   "name": "Easter",
+   "required": false,
+   "other_names": [
+    "Pascha (Orthodox)",
+    "Resurrection Sunday"
+   ],
+   "who_celebrates": "Christians worldwide. Dates here are the Western (Gregorian) computation used by Catholic, Anglican and Protestant churches. Most Orthodox churches compute Pascha on the Julian calendar and usually keep it later.",
+   "date_rule": "Lunisolar church rule: the Sunday after the first ecclesiastical full moon on or after 21 March. Preceded by Lent (40 days of fasting, not counting Sundays).",
+   "date_rule_type": "lunisolar rule (ecclesiastical tables)",
+   "dates": {
+    "2027": {
+     "date": "2027-03-28",
+     "status": "calculated",
+     "source_url": "https://www.census.gov/data/software/x13as/genhol/easter-dates.html",
+     "source_name": "US Census Bureau, Easter Dates table",
+     "note": "Consistent with UK Good Friday 26 March 2027 (GOV.UK) and India's list (Easter Sunday 28 March)."
+    },
+    "2028": {
+     "date": "2028-04-16",
+     "status": "calculated",
+     "source_url": "https://www.census.gov/data/software/x13as/genhol/easter-dates.html",
+     "source_name": "US Census Bureau, Easter Dates table",
+     "note": "Consistent with UK Good Friday 14 April 2028 (GOV.UK)."
+    },
+    "2029": {
+     "date": "2029-04-01",
+     "status": "calculated",
+     "source_url": "https://www.census.gov/data/software/x13as/genhol/easter-dates.html",
+     "source_name": "US Census Bureau, Easter Dates table",
+     "note": "Consistent with UK Good Friday 30 March 2029 (GOV.UK)."
+    },
+    "2030": {
+     "date": "2030-04-21",
+     "status": "calculated",
+     "source_url": "https://www.census.gov/data/software/x13as/genhol/easter-dates.html",
+     "source_name": "US Census Bureau, Easter Dates table"
+    }
+   },
+   "related": [
+    {
+     "id": "orthodox-pascha",
+     "note": "Orthodox Pascha dates 2027-2030: null - not searched.",
+     "dates": null
+    }
+   ]
+  },
+  {
+   "id": "mid-autumn-festival",
+   "name": "Mid-Autumn Festival",
+   "required": false,
+   "other_names": [
+    "Mooncake Festival (Singapore, Malaysia)",
+    "Zhongqiu Jie",
+    "Tet Trung Thu (Vietnam)",
+    "Chuseok / Hangawi (Korea, a related harvest festival on the same lunar date)"
+   ],
+   "who_celebrates": "Chinese communities worldwide, Vietnamese, and Koreans (Chuseok).",
+   "date_rule": "Lunisolar: 15th day of the 8th lunar month (full moon).",
+   "date_rule_type": "lunisolar rule",
+   "dates": {
+    "2027": {
+     "date": "2027-09-15",
+     "status": "calculated",
+     "source_url": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2027e.txt",
+     "source_name": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table 2027",
+     "note": "Hong Kong gazetted 'the day following the Chinese Mid-Autumn Festival' as 16 Sept 2027, consistent. Korea: Chuseok on 15 Sept 2027 (press report of the official calendar)."
+    },
+    "2028": {
+     "date": "2028-10-03",
+     "status": "calculated",
+     "source_url": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2028e.txt",
+     "source_name": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table 2028"
+    },
+    "2029": {
+     "date": "2029-09-22",
+     "status": "calculated",
+     "source_url": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2029e.txt",
+     "source_name": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table 2029"
+    },
+    "2030": {
+     "date": "2030-09-12",
+     "status": "calculated",
+     "source_url": "https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2030e.txt",
+     "source_name": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Table 2030"
+    }
+   }
+  }
+ ]
+}

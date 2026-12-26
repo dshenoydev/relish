@@ -11,6 +11,7 @@ import { W, WorldIcon, useWords } from "../ui/world.jsx";
 import { ENTRIES, KINDS, KIND } from "./data.js";
 import "./glossary.css";
 import { ZoomPic } from "./ZoomPic.jsx";
+import SourceButton from "../sources/SourceButton.jsx";
 
 const SORTED = [...ENTRIES].sort((a, b) => a.term.localeCompare(b.term));
 const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
@@ -32,7 +33,7 @@ function Entry({ e }) {
             <li key={l.href}>
               {l.href.startsWith("/")
                 ? <Link to={l.href}><Icon name={l.href.startsWith("/atlas") ? "map" : "book"} size={14} /> {l.label}</Link>
-                : <a href={l.href} target="_blank" rel="noopener noreferrer"><Icon name="source" size={14} /> {l.label} ↗</a>}
+                : <SourceButton className="gl-pop-src" src={{ url: l.href, title: l.label }}><Icon name="source" size={14} /> {l.label}</SourceButton>}
             </li>
           ))}
         </ul>

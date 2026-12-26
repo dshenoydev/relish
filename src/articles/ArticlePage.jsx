@@ -31,6 +31,8 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import NextStep from "./NextStep.jsx";
 import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
+import { TalkEnd } from "./go/Talk.jsx";
+import { isQuiet } from "../guide/quiet.js";
 import { glossify } from "../glossary/glossify";
 import "./reader.css";
 
@@ -184,7 +186,7 @@ export default function ArticlePage() {
       </header>
       {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 
-      {a.arc ? <><Arc arc={a.arc} refs={a.refs || {}} gloss={gloss} /><p className="ar2-more"><W real="The detail, with every source" cozy="Want the whole story? Open any part" /></p></> : skim.length > 0 && (
+      {a.arc ? <><Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} /><p className="ar2-more"><W real="The detail, with every source" cozy="Want the whole story? Open any part" /></p></> : skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">
           <h2 id="ar2-skim-t">The 10-second version</h2>
           <ul>{skim.map((x, i) => <li key={i}>{x}</li>)}</ul>
@@ -223,9 +225,10 @@ export default function ArticlePage() {
         <Fold id="ar-take" icon={<WorldIcon name="list" size={20} />} title="Take it with you" preview={a.takeaway?.title || "Checklist, shopping list and reminders."}>
           <Takeaway a={a} />
         </Fold>
-        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} words={JSON.stringify(a.sections).split(" ").length} />
+        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} noPoints={isQuiet(a)} words={JSON.stringify(a.sections).split(" ").length} />
         <ArticleNudge slug={slug} />
         <AgentsCant />
+        <TalkEnd a={a} />
         <DiyaBlock sensitive={sensitive} />
         {related.length > 0 && (
           <Fold id="next" icon={<WorldIcon name="book" size={20} />} title="Read these next" preview={related.map((r) => r.title).join(" · ")}>

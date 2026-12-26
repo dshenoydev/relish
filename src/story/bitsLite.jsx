@@ -5,15 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useReducedMotion } from "./motion";
 import { EXPORT_TARGETS, canShare, runExport } from "./exportCore";
 import Icon from "../ui/Icon.jsx";
+import SourceButton from "../sources/SourceButton.jsx";
 
-export function SourcePill({ src, className = "" }) {
+export function SourcePill({ src, className = "", rest }) {
   if (!src?.url) return null;
   return (
-    <a className={`st-src ${className}`} href={src.url} target="_blank" rel="noopener noreferrer" title={src.title}>
+    <SourceButton className={`st-src ${className}`} src={src} rest={rest}>
       <span className="st-src-dot" aria-hidden="true" />
       <span className="st-src-t">{src.title || "Source"}</span>
-      <span aria-hidden="true"> ↗</span>
-    </a>
+    </SourceButton>
   );
 }
 

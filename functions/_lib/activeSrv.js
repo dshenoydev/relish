@@ -392,6 +392,9 @@ export async function deleteAll(db, uid) {
     db.prepare("DELETE FROM crew_counts WHERE uid = ?").bind(uid),
     db.prepare("DELETE FROM cal WHERE uid = ?").bind(uid),
   ]);
+  // remember the deletion for 2 hours so an old sign-in pass can't re-create data (db/active.sql, table gone)
+  try { await db.prepare("INSERT INTO gone (uid, at) VALUES (?, ?) ON CONFLICT(uid) DO UPDATE SET at = excluded.at").bind(uid, Date.now()).run(); }
+  catch { /* schema without the gone table: deletion itself already succeeded */ }
   for (const c of codes) await dropCrewIfEmpty(db, c);
   return { ok: true };
 }

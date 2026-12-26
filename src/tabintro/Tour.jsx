@@ -4,6 +4,7 @@
 // and does not block the page: you can ignore it and carry on. Not started under "Plainer" or "One thing at a time".
 import { useEffect, useRef, useState } from "react";
 import { PAGE, SHARED } from "./tours.js";
+import { take, done as turnDone } from "../ui/turns.js";
 
 const KEY = "relish.tour.v1";
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
@@ -35,22 +36,28 @@ export default function Tour() {
         // one question at a time: while the first-visit "which look?" card is up, the tour waits for it to be answered
         if (!force && find(".rl-ask") && waits++ < 60) { pending.current = setTimeout(look, 1000); return; }
         if (asking()) { pending.current = setTimeout(look, 600); return; }     // no limit: the reader takes the time they need
+        // a guide that walks this page (html[data-guide], docs/first-visit-path.md) does the tour's job: the tour stays away
+        if (!force && document.documentElement.dataset.guide) { turnDone("tour"); return; }
+        // one thing at a time (src/ui/turns.js): wait while the landing note or another card has the page's turn
+        if (!force && !take("tour")) { if (waits++ < 90) pending.current = setTimeout(look, 700); else turnDone("tour"); return; }
         const page = (PAGE[key] || []).filter(([sel]) => find(sel));
         if (!page.length && !force && tries++ < 8) { pending.current = setTimeout(look, 400); return; }
         const shared = force || !st.shared ? SHARED.filter(([sel]) => find(sel)) : [];
         const list = [...page, ...shared].slice(0, 5).map(([sel, title, text]) => ({ sel, title, text }));
-        if (!list.length) return;
+        if (!list.length) { turnDone("tour"); return; }
         write({ ...st, shared: st.shared || shared.length > 0, seen: [...new Set([...(st.seen || []), key])] });
         setAt(0); setStops(list);
       };
       pending.current = setTimeout(look, 450);
     };
-    const onDone = (ev) => { setStops(null); begin(ev.detail.key, false); };
+    const onDone = (ev) => { turnDone("tour"); setStops(null); begin(ev.detail.key, false); };
     const onAgain = () => begin(document.documentElement.dataset.intro || window.location.pathname, true);
     window.addEventListener("relish:tabintro-done", onDone);
     window.addEventListener("relish:tour-replay", onAgain);
     return () => { clearTimeout(pending.current); window.removeEventListener("relish:tabintro-done", onDone); window.removeEventListener("relish:tour-replay", onAgain); };
   }, []);
+
+  useEffect(() => { if (!stops) turnDone("tour"); }, [stops]);
 
   // place the pointer beside its target, and keep it there while the page scrolls or resizes
   useEffect(() => {

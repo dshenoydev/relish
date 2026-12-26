@@ -3,6 +3,7 @@
 // score is kept on this device only: no accounts, no leaderboard, no daily streak.
 import { useSyncExternalStore } from "react";
 import { plant } from "../../story/gardenStore";
+import { earn } from "../../insights/nourish.js";
 
 const KEY = "relish-play-v1";
 const EMPTY = { stickers: {}, best: {} };
@@ -36,5 +37,6 @@ export function award(gameId, { shiny = false, score } = {}) {
   if (typeof score === "number" && (best[gameId] == null || score > best[gameId])) best[gameId] = score;
   save({ stickers, best });
   plant(`play-${gameId}`, shiny ? "flower" : "sprout");
+  earn("arcade", gameId);   // nourishment: once per game, for finishing a round
   return { isNew: !had, nowShiny };
 }

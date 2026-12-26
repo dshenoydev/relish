@@ -13,7 +13,7 @@ const nav = (href) => c.ev(`(() => { const a = [...document.querySelectorAll('a[
 
 await motion("no-preference");
 await c.go(`${base}/privacy?versions=0`, 1500);
-await c.ev(`localStorage.clear(); localStorage.setItem("rl-intro-v1", "1"); localStorage.setItem("relish.world", "real")`);   // first-open sequence and the "which look?" card already answered
+await c.ev(`localStorage.clear(); localStorage.setItem("rl-intro-v1", "1"); localStorage.setItem("relish.world", "real"); localStorage.setItem("relish.start", JSON.stringify({seen:"read",v:1}))`);   // first-open sequence, the first-visit path and the "which look?" card already answered
 
 // 1. first visit: full intro, page renders underneath, ends by itself in 3-5.5 s
 await c.go(`${base}/nutrients?versions=0`, 0);

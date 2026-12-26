@@ -3,7 +3,7 @@
 // Pre-rendered HTML and crawlers never see it (it mounts after hydration only when no choice is stored).
 import { useEffect, useState } from "react";
 import { setWorld } from "./world.jsx";
-import { wantStart } from "../start/want.js";
+import { useTurn } from "./turns.js";
 import "./ui.css";
 
 const KEY = "relish.world";
@@ -13,10 +13,11 @@ export default function WorldAsk() {
   useEffect(() => {
     let stored = null;
     try { stored = localStorage.getItem(KEY); } catch { return; }
-    if (location.pathname === "/" && wantStart()) return;   // the first visit asks one thing at a time (src/first/); this waits for the next visit
     if (!stored && !/[?&](ask|versions)=0\b/.test(location.search)) setShow(true);
   }, []);
-  if (!show) return null;
+  // one thing at a time (src/ui/turns.js): after the first-visit path, the landing note and the tour, never beside them
+  const mine = useTurn("ask", show);
+  if (!show || !mine) return null;
   const choose = (w) => { setWorld(w); setShow(false); };
   return (
     <div className="rl-ask" role="dialog" aria-labelledby="rl-ask-q" data-group="ask">

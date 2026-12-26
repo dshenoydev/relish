@@ -7,6 +7,7 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import { BY_ID } from "../glossary/data.js";
 import RefCard, { LayerIndex, useCard } from "./RefCard.jsx";
 import { cardMeta } from "./index.js";
+import SourceButton from "../sources/SourceButton.jsx";
 
 export default function RefPage({ id }) {
   const card = useCard(id), meta = cardMeta(id);
@@ -37,7 +38,7 @@ export default function RefPage({ id }) {
             <details className="rcp-src" id="sources">
               <summary>Sources for this card ({src.length})</summary>
               <p>Every source was read in full, or is a database record we opened. Nothing here rests on an abstract alone.</p>
-              <ol>{src.map(([k, s]) => <li key={k}>{s.authors}{s.authors ? " " : ""}({s.year}). <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>. <i>{s.venue}</i> · {s.read === "DATABASE" ? "database record" : "full text"} · {s.licence}</li>)}</ol>
+              <ol>{src.map(([k, s]) => <li key={k}>{s.authors}{s.authors ? " " : ""}({s.year}). <SourceButton className="src-link" src={s} quotes={Object.values(s.quotes || {})}>{s.title}</SourceButton>. <i>{s.venue}</i> · {s.read === "DATABASE" ? "database record" : "full text"} · {s.licence}</li>)}</ol>
               <p>Checked by {card.check?.by || "not yet checked"}{card.check?.date ? ` on ${card.check.date}` : ""}. Card updated {card.updated}. This is an explanation, not medical advice.</p>
             </details>
             <p className="rcp-links">{card.attach.nutrient && <><Link to={`/nutrients/${card.attach.nutrient}`}>The {meta.term} page</Link> · </>}<Link to="/nutrients">All nutrients</Link> · <Link to="/glossary">All words</Link></p>

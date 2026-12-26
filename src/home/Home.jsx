@@ -2,7 +2,7 @@
 // core sections as single-link cards, each with its own pages peeking out (Peek.jsx). First viewport: nav + search + 4 cards = 6 entities at 390 and 1280 wide.
 // Below the fold, a short "how Relish works" row (text only) and the footer. Both worlds: words as {real, cozy} pairs,
 // The finder's catalog loads only on focus.
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
@@ -11,10 +11,7 @@ import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
 import Peek from "./Peek.jsx";
 import BasketStory from "../basket/BasketStory.jsx";
-import Intro from "../intro/Intro.jsx";
-import { wantStart } from "../start/want.js";
 import "./home.css";
-const First = lazy(() => import("../first/First.jsx"));   // first visit only
 
 // [path, title pair, one-line pair]
 const ENTRIES = [
@@ -50,7 +47,6 @@ function EntryCard({ to, title, line, order }) {
 }
 
 export default function Home() {
-  const [start, setStart] = useState(wantStart);
   useEffect(() => {
     const prev = document.title;
     document.title = "Relish · whole foods, honestly";
@@ -68,7 +64,8 @@ export default function Home() {
           <p className="home-tour-row"><button type="button" className="rl-btn home-tour" onClick={() => window.dispatchEvent(new Event("relish:tour-replay"))}>Take the tour</button></p>
         </header>
 
-        <BasketStory />
+        {/* the basket story waits for its licensed photos: ?basket=1 shows it */}
+        {typeof window !== "undefined" && new URLSearchParams(window.location.search).get("basket") === "1" && <BasketStory />}
         <section className="rl-wrap" aria-label="Start here">
           <div className="home-grid">
             {ENTRIES.map(([to, title, line], i) => <EntryCard key={to} order={i} to={to} title={title} line={line} />)}
@@ -90,8 +87,6 @@ export default function Home() {
         </section>
       </main>
       <SiteFooter />
-      <Intro />
-      {start && <Suspense fallback={null}><First onClose={() => setStart(false)} /></Suspense>}
     </div>
   );
 }

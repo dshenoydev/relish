@@ -42,7 +42,10 @@ const verified = (uid) => env.authenticatedContext(uid, { email: `${uid}@example
 const unverified = (uid) => env.authenticatedContext(uid, { email: `${uid}@example.com`, email_verified: false }).firestore();
 const anon = () => env.unauthenticatedContext().firestore();
 const profile = (extra = {}) => ({ ageOk: true, consentAt: serverTimestamp(), consentVersion: "v1-2026-11", createdAt: serverTimestamp(), updatedAt: serverTimestamp(), world: "real", ...extra });
-const state = (extra = {}) => ({ data: { plan: { s: "{}", t: 1 } }, updatedAt: serverTimestamp(), v: 1, ...extra });
+const FIELD = { articles: "read", plate: "plan", games: "stickers", you: "character", sim: "sim", settings: "world", guide: "points" };
+const KEYS = Object.keys(FIELD);
+const state = (extra = {}, key = "plate") => ({ data: { [FIELD[key]]: { s: "{}", t: 1 } }, updatedAt: serverTimestamp(), v: 1, ...extra });
+const big = (n) => "x".repeat(n);
 
 let pass = 0, fail = 0;
 async function t(name, fn) {
@@ -67,36 +70,73 @@ try {
   await t("other user cannot read the profile", () => assertFails(getDoc(doc(verified("bob"), "users/alice"))));
   await t("signed-out visitor cannot read the profile", () => assertFails(getDoc(doc(anon(), "users/alice"))));
   await t("nobody can list users", () => assertFails(getDocs(collection(alice, "users"))));
+  await t("a profile change within 3 s of the last is refused (rate cap)", () => assertFails(updateDoc(doc(alice, "users/alice"), { world: "cozy", updatedAt: serverTimestamp() })));
+  await sleep(3200);
   await t("owner switches world", () => assertSucceeds(updateDoc(doc(alice, "users/alice"), { world: "cozy", updatedAt: serverTimestamp() })));
+  await sleep(3200);
   await t("owner re-consents with server time", () => assertSucceeds(updateDoc(doc(alice, "users/alice"), { consentAt: serverTimestamp(), consentVersion: "v2", updatedAt: serverTimestamp() })));
+  await sleep(3200); // so the refusals below are for the stated reason, not the rate cap
+  await t("consent version cannot change without a fresh consent time", () => assertFails(updateDoc(doc(alice, "users/alice"), { consentVersion: "v9", updatedAt: serverTimestamp() })));
   await t("ageOk cannot be changed later", () => assertFails(updateDoc(doc(alice, "users/alice"), { ageOk: false, updatedAt: serverTimestamp() })));
   await t("createdAt cannot be changed", () => assertFails(updateDoc(doc(alice, "users/alice"), { createdAt: serverTimestamp(), updatedAt: serverTimestamp() })));
   await t("back-dated re-consent is refused", () => assertFails(updateDoc(doc(alice, "users/alice"), { consentAt: Timestamp.fromMillis(0), updatedAt: serverTimestamp() })));
   await t("other user cannot update the profile", () => assertFails(updateDoc(doc(verified("bob"), "users/alice"), { world: "real", updatedAt: serverTimestamp() })));
 
   // ---- state ----
-  for (const key of ["articles", "plate", "games", "you", "sim", "settings"])
-    await t(`owner writes state/${key}`, () => assertSucceeds(setDoc(doc(alice, `users/alice/state/${key}`), state())));
+  for (const key of KEYS)
+    await t(`owner writes state/${key}`, () => assertSucceeds(setDoc(doc(alice, `users/alice/state/${key}`), state({}, key))));
   await t("unknown state key is refused", () => assertFails(setDoc(doc(alice, "users/alice/state/weights"), state())));
-  await t("extra top-level state field is refused", () => assertFails(setDoc(doc(alice, "users/alice/state/plate"), state({ weightKg: 60 }))));
+  await t("extra top-level state field is refused", () => assertFails(setDoc(doc(alice, "users/alice/state/x1"), state({ weightKg: 60 }))));
+  await t("missing v is refused", () => { const d = state(); delete d.v; return assertFails(setDoc(doc(verified("carol"), "users/carol/state/plate"), d)); });
   await t("state data must be a map", () => assertFails(setDoc(doc(alice, "users/alice/state/plate"), state({ data: "x" }))));
   await t("state v must be an int", () => assertFails(setDoc(doc(alice, "users/alice/state/plate"), state({ v: 1.5 }))));
   await t("client-chosen updatedAt is refused", () => assertFails(setDoc(doc(alice, "users/alice/state/plate"), state({ updatedAt: Timestamp.fromMillis(0) }))));
-  await t("more than 16 entries is refused", () => assertFails(setDoc(doc(alice, "users/alice/state/plate"),
-    state({ data: Object.fromEntries(Array.from({ length: 17 }, (_, i) => [`k${i}`, { s: "1", t: 1 }])) }))));
-  await t("unverified owner cannot write state", () => assertFails(setDoc(doc(unverified("alice"), "users/alice/state/plate"), state())));
+  // the rate cap: alice just wrote every doc, so an immediate second write is refused
+  await t("a second write within 3 s is refused (rate cap)", () => assertFails(setDoc(doc(alice, "users/alice/state/plate"), state())));
+  await sleep(3200);
+  await t("after 3 s the owner can write again", () => assertSucceeds(setDoc(doc(alice, "users/alice/state/plate"), state())));
+  await sleep(3200);
+  const bad = (name, data, key = "plate") => t(name, () => assertFails(setDoc(doc(alice, `users/alice/state/${key}`), { data, updatedAt: serverTimestamp(), v: 1 })));
+  await bad("a field not listed for the document is refused", { plan: { s: "{}", t: 1 }, weightKg: { s: "60", t: 1 } });
+  await bad("a field from another document is refused", { world: { s: "real", t: 1 } });
+  await bad("an entry over 100,000 characters is refused", { plan: { s: big(100001), t: 1 } });
+  await bad("an entry with extra keys is refused", { plan: { s: "{}", t: 1, note: "x" } });
+  await bad("an entry without a time is refused", { plan: { s: "{}" } });
+  await bad("an entry whose value is not a string is refused", { plan: { s: { weightKg: 60 }, t: 1 } });
+  await bad("an entry with a negative time is refused", { plan: { s: "{}", t: -1 } });
+  await bad("an entry with a fractional time is refused", { plan: { s: "{}", t: 1.5 } });
+  await bad("an entry with a time far in the future is refused", { plan: { s: "{}", t: Date.now() + 3 * 86400000 } });
+  await bad("an entry with time 1e308 is refused", { plan: { s: "{}", t: 1e308 } });
+  await bad("more than the listed fields is refused", Object.fromEntries(Array.from({ length: 17 }, (_, i) => [`k${i}`, { s: "1", t: 1 }])), "settings");
+  await t("an entry of exactly 100,000 characters is accepted", () => assertSucceeds(setDoc(doc(alice, "users/alice/state/plate"), { data: { plan: { s: big(100000), t: 1 } }, updatedAt: serverTimestamp(), v: 1 })));
+  await sleep(3200);
+  await t("a null value (removed on the device) is accepted", () => assertSucceeds(setDoc(doc(alice, "users/alice/state/plate"), { data: { plan: { s: null, t: 2 } }, updatedAt: serverTimestamp(), v: 1 })));
+  await t("all twelve settings fields at once are accepted", () => assertSucceeds(setDoc(doc(alice, "users/alice/state/settings"), { data: Object.fromEntries(["world", "sound", "bodyOk", "plateMode", "plateEnergy", "plateView", "plate3d", "music", "still", "calm", "contrast", "shop"].map((f) => [f, { s: "1", t: 1 }])), updatedAt: serverTimestamp(), v: 1 })));
+  await sleep(3200); // so the refusals below are for the stated reason, not the rate cap
+  await t("unverified owner cannot write state", () => assertFails(setDoc(doc(unverified("alice"), "users/alice/state/sim"), state({}, "sim"))));
   await t("other user cannot read state", () => assertFails(getDoc(doc(verified("bob"), "users/alice/state/plate"))));
   await t("other user cannot write state", () => assertFails(setDoc(doc(verified("bob"), "users/alice/state/plate"), state())));
   await t("other user cannot delete state", () => assertFails(deleteDoc(doc(verified("bob"), "users/alice/state/plate"))));
+  await t("owner cannot delete a saved document while the profile exists (no delete+create around the cap)", () => assertFails(deleteDoc(doc(alice, "users/alice/state/plate"))));
   await t("signed-out visitor cannot read state", () => assertFails(getDoc(doc(anon(), "users/alice/state/plate"))));
+  await t("signed-out visitor cannot write state", () => assertFails(setDoc(doc(anon(), "users/alice/state/plate"), state())));
+  await t("signed-out visitor cannot delete state", () => assertFails(deleteDoc(doc(anon(), "users/alice/state/plate"))));
   await t("owner lists own state (export)", () => assertSucceeds(getDocs(collection(alice, "users/alice/state"))));
+  await t("other user cannot list alice's state", () => assertFails(getDocs(collection(verified("bob"), "users/alice/state"))));
   await t("nothing outside users/ is reachable", () => assertFails(setDoc(doc(alice, "public/x"), { a: 1 })));
 
   // ---- delete ----
-  for (const key of ["articles", "plate", "games", "you", "sim", "settings"])
-    await t(`owner deletes state/${key}`, () => assertSucceeds(deleteDoc(doc(alice, `users/alice/state/${key}`))));
+  await t("signed-out visitor cannot delete the profile", () => assertFails(deleteDoc(doc(anon(), "users/alice"))));
   await t("other user cannot delete the profile", () => assertFails(deleteDoc(doc(verified("bob"), "users/alice"))));
-  await t("owner deletes the profile", () => assertSucceeds(deleteDoc(doc(alice, "users/alice"))));
+  await t("owner deletes the profile first", () => assertSucceeds(deleteDoc(doc(alice, "users/alice"))));
+  await t("other user still cannot delete state", () => assertFails(deleteDoc(doc(verified("bob"), "users/alice/state/plate"))));
+  for (const key of KEYS)
+    await t(`owner deletes state/${key}`, () => assertSucceeds(deleteDoc(doc(alice, `users/alice/state/${key}`))));
+  await t("read-back after delete: every document is gone", async () => {
+    for (const key of KEYS) if ((await getDoc(doc(alice, `users/alice/state/${key}`))).exists()) throw new Error(`state/${key} still there`);
+    if ((await getDoc(doc(alice, "users/alice"))).exists()) throw new Error("profile still there");
+  });
+  await t("after delete, state cannot be written until a new profile (and consent) exists", () => assertFails(setDoc(doc(alice, "users/alice/state/plate"), state())));
 } finally {
   await env.cleanup();
   if (proc) proc.kill();

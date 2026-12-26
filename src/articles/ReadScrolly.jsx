@@ -27,7 +27,7 @@ export default function SectionText({ steps = [], real, cozy, full, onFull, glos
       {steps.map((st, j) => {
         const r = real ? real[j] : st.text, c = cozy ? cozy[j] : st.text;
         return (
-          <p key={j}>
+          <p key={j} data-g={`${k}.${j}`}>
             {r === c ? para(r, j, real ? "real" : "full") : <W real={para(r, j, "real")} cozy={para(c, j, "cozy")} />}
             {st.fact?.src?.url && <> <Src src={st.fact.src} rest={st.text} /></>}
           </p>
@@ -38,7 +38,7 @@ export default function SectionText({ steps = [], real, cozy, full, onFull, glos
   const long = (
     <div className="ar2-text is-full">
       {steps.map((st, j) => (
-        <p key={j}>{para(st.text, j, "full")}{st.fact?.src?.url && <> <Src src={st.fact.src} rest={st.text} /></>}</p>
+        <p key={j} data-g={`${k}.${j}`}>{para(st.text, j, "full")}{st.fact?.src?.url && <> <Src src={st.fact.src} rest={st.text} /></>}</p>
       ))}
     </div>
   );

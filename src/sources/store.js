@@ -24,12 +24,13 @@ export function loadRecord(url) {
   return cache.get(n).then((m) => m[id] || null);
 }
 
-let current = null; // { src: {url, title}, rest: [sentences], opener: Element }
+let current = null; // { src: {url, title, authors?, year?, venue?, read?}, rest: [sentences on the page], quotes: [{quote, loc}], opener }
 const subs = new Set();
 export const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 export const getOpen = () => current;
-export function openSource(src, rest, opener) {
-  current = { src, rest: (Array.isArray(rest) ? rest : [rest]).filter((x) => typeof x === "string" && x.trim()), opener };
+export function openSource(src, rest, opener, quotes) {
+  current = { src, rest: (Array.isArray(rest) ? rest : [rest]).filter((x) => typeof x === "string" && x.trim()), opener,
+    quotes: (quotes || []).map((q) => (typeof q === "string" ? { quote: q } : q)).filter((q) => q?.quote) };
   subs.forEach((f) => f());
 }
 export function closeSource() {

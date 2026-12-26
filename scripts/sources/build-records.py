@@ -349,11 +349,17 @@ for k, s in sorted(S.items()):
     r["read"] = v["read"] if v and v["read"] in ("FULL", "PART", "ABSTRACT", "NOT READ", "SUMMARY") else ""
     if v and v.get("read_note"): r["readNote"] = v["read_note"]
     if not scholarly: r["host"] = k.split("/")[0]
-    sm = sums.get(r["id"])
+    r["_paper"] = "pmid:" + r["pmid"] if r.get("pmid") else "doi:" + r["doi"] if r.get("doi") else ""
+    records.append(r)
+
+# a checked summary belongs to the paper, so the same paper cited under another link (PubMed, DOI, PMC) gets it too
+by_paper = {r["_paper"]: sums[r["id"]] for r in records if r["_paper"] and sums.get(r["id"], {}).get("checked")}
+for r in records:
+    pk = r.pop("_paper")
+    sm = sums.get(r["id"]) or by_paper.get(pk)
     if sm and sm.get("checked"):
         r["summary"] = {x: sm[x] for x in ("found", "limits", "who", "kindPlain") if sm.get(x)}
         if not r["read"] and sm.get("read") in ("FULL", "PART", "ABSTRACT"): r["read"] = sm["read"]  # the checker's own reading
-    records.append(r)
 
 out = os.path.join(ROOT, "research/sources"); os.makedirs(out, exist_ok=True)
 json.dump(records, open(os.path.join(out, "records.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=0)

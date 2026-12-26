@@ -1,4 +1,4 @@
-// Render check of every route at 390 and 1280 in both looks (Amit, 2026-12-15): runs phone-shots once per
+// Render check of every route at 390 and 1280 in both looks (2026-12-15): runs phone-shots once per
 // width and look, then lists what sticks out, overlaps or fails to render. First-visit layers are folded (?tour=0&intros=0
 // for a "returning" pass, ?intros=1 for a "first visit" pass).
 //   node scripts/alive/audit-all.mjs --base http://localhost:4173 --out C:/Temp/relish/audit

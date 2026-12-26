@@ -14,7 +14,7 @@ import ReadMarks from './read/ReadMarks';
 import { bootAccounts } from './account/boot';
 
 // tab intros and the first-visit tour (src/tabintro): its own chunk, so it never delays a page
-// The canvas text intros (src/tabintro, 19 Dec) are no longer mounted (Amit, 25 Dec: restore the Blender intros, src/alive).
+// The canvas text intros (src/tabintro, 19 Dec) are no longer mounted (25 Dec: restore the Blender intros, src/alive).
 // The first-visit pointer tour lives in src/tabintro/Tour.jsx and keeps its menu-pause fix.
 const PointerTour = lazy(() => import('./tabintro/Tour.jsx'));
 const Montage = lazy(() => import('./montage/Montage.jsx'));

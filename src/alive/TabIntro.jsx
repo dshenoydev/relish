@@ -1,4 +1,4 @@
-// A short animated intro for every tab (Amit, 2026-12-15): plays the first time a device opens the tab, then folds to a
+// A short animated intro for every tab (2026-12-15): plays the first time a device opens the tab, then folds to a
 // "Replay the intro" button. Never blocks the page, never moves it while it plays, ends as a still summary.
 //   <TabIntro id="/plate" />      by route; TopBar renders this for every page (RouteIntro)
 //   <TabIntro id="nutrients-minerals" />   sub-tabs; <TabIntro id="nutrient" n={data} /> one nutrient

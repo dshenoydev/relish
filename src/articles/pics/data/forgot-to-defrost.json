@@ -1,0 +1,86 @@
+{
+  "slug": "forgot-to-defrost",
+  "strips": {
+    "plan.0": {
+      "title": "Cold water, changed every 30 minutes",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "sealed bag" }, { "o": "bowl", "fill": "water", "name": "cold water" } ], "cap": "Sealed bag, in **cold water**." },
+        { "k": "wait", "minutes": 30, "show": { "o": "bowl", "fill": "water", "name": "fresh water" }, "cap": "Fresh water **every 30 minutes**." },
+        { "k": "heat", "vessel": "pot", "fill": "tomato", "flame": "on", "tag": "cook at once", "add": [ { "o": "chicken", "name": "thawed chicken" } ], "done": true, "cap": "Thawed? **Cook it at once.**" }
+      ]
+    },
+    "plan.1": {
+      "title": "Frozen: cook it, half as long again",
+      "frames": [
+        { "k": "heat", "vessel": "pot", "fill": "tomato", "flame": "on", "tag": "half as long again", "add": [ { "o": "chicken", "name": "frozen chicken" } ], "cap": "Cooking frozen? Allow **half as long again**." },
+        { "k": "scene", "items": [ { "o": "sign", "text": "165°F", "name": "check it", "tick": true } ], "done": true, "cap": "Check it reaches **165°F**." }
+      ]
+    },
+    "plan.2": {
+      "title": "Sunday: move Monday's pack to the fridge",
+      "frames": [
+        { "k": "move", "from": { "o": "box", "label": "Freezer", "name": "freezer" }, "to": { "o": "fridge", "name": "fridge" }, "it": { "o": "chicken" }, "cap": "On Sunday, move **Monday and Tuesday's packs** to the fridge." }
+      ]
+    },
+    "s0.1": { "same": "plan.0" },
+    "s0.2": {
+      "title": "Microwave: defrost, then cook now",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "box", "label": "Defrost", "name": "microwave: defrost" }, { "o": "chicken", "name": "frozen chicken" } ], "cap": "Use the microwave's **defrost** setting." },
+        { "k": "heat", "vessel": "pot", "fill": "tomato", "flame": "on", "tag": "cook now", "add": [ { "o": "chicken", "name": "thawed chicken" } ], "done": true, "cap": "Then **cook it straight away**." }
+      ]
+    },
+    "s0.3": {
+      "title": "Cook it frozen: about 50% longer",
+      "frames": [
+        { "k": "heat", "vessel": "pot", "fill": "tomato", "flame": "on", "tag": "longer", "add": [ { "o": "chicken", "name": "frozen chicken" } ], "cap": "Cooking from frozen takes **about 50% longer**." },
+        { "k": "heat", "vessel": "pot", "fill": "tomato", "flame": "on", "tag": "simmer longer", "add": [ { "o": "chicken", "name": "into the masala" } ], "done": true, "cap": "Brown the masala, add the chicken, **simmer longer**." }
+      ]
+    },
+    "s0.4": {
+      "title": "Check: 165°F chicken, 160°F keema",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "sign", "text": "165°F", "name": "chicken", "tick": true }, { "o": "sign", "text": "160°F", "name": "keema", "tick": true } ], "done": true, "cap": "Chicken to **165°F**, keema to **160°F**." }
+      ]
+    },
+    "s1.0": {
+      "title": "Not on the counter, not in hot water",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "on the counter", "cross": true }, { "o": "pot", "fill": "#BFE3F2", "flame": "on", "name": "hot water", "cross": true } ], "done": true, "cap": "**Not on the counter, not in hot water.**" }
+      ]
+    },
+    "s1.1": {
+      "title": "Left out all day: over 2 hours",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "on the counter", "cross": true }, { "o": "sign", "text": "2 hours", "name": "out too long" } ], "done": true, "cap": "Out on the counter over **2 hours**? That one goes." }
+      ]
+    },
+    "s1.2": {
+      "title": "Thaw meat before the slow cooker",
+      "frames": [
+        { "k": "swap", "out": { "o": "cooker", "name": "frozen, straight in" }, "in": [ { "o": "chicken", "name": "thawed first" } ], "done": true, "cap": "Frozen into the slow cooker? **Thaw meat first.**" }
+      ]
+    },
+    "s2.0": {
+      "title": "Egg bhurji: dinner in a pan",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "eggs", "name": "eggs" }, { "o": "rotis", "name": "roti" }, { "o": "bowl", "fill": "#7DBF5A", "name": "frozen peas" } ], "cap": "Egg bhurji with **frozen peas** and roti." },
+        { "k": "heat", "vessel": "pan", "fill": "oil", "flame": "on", "tag": "until firm", "add": [ { "o": "eggs", "name": "yolk and white" } ], "done": true, "cap": "Cook until **yolk and white are firm**." }
+      ]
+    },
+    "s2.1": {
+      "title": "Canned chana: rinse, then masala",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "can", "label": "Chana", "name": "drain and rinse", "tick": true } ], "cap": "Drain and rinse the **canned chana**." },
+        { "k": "heat", "vessel": "pot", "fill": "tomato", "flame": "on", "tag": "15-minute", "add": [ { "o": "can", "label": "Chana", "name": "drained chana" }, { "o": "lemon", "cut": true, "name": "squeeze of lemon" } ], "done": true, "cap": "Into the masala: a **15-minute curry**." }
+      ]
+    },
+    "s2.2": { "same": "plan.2" },
+    "s2.3": {
+      "title": "Freeze flat, dated, meal-size",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "flat, meal-size bag" }, { "o": "calendar", "day": "", "name": "date it" } ], "done": true, "cap": "Freeze it **flat, in meal-size bags**, with the date on." }
+      ]
+    }
+  }
+}

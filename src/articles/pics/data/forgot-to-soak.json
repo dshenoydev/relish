@@ -1,0 +1,92 @@
+{
+  "slug": "forgot-to-soak",
+  "strips": {
+    "plan.0": {
+      "title": "Dal tonight, or a rinsed tin",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "bowl", "fill": "dal", "name": "masoor dal and rice" }, { "o": "can", "label": "Rajma", "name": "rinsed rajma" } ], "join": "or", "cap": "Tonight: **masoor dal**, or a rinsed tin of rajma." }
+      ]
+    },
+    "plan.1": {
+      "title": "Before bed: cold water in the fridge",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "bag", "label": "Rajma", "name": "dry rajma" }, { "o": "bowl", "fill": "water", "name": "cold water" } ], "cap": "Dry rajma in **cold water**." },
+        { "k": "move", "from": { "o": "bowl", "fill": "water", "name": "beans in water" }, "to": { "o": "fridge", "name": "fridge" }, "done": true, "cap": "Into the fridge, **before bed**." }
+      ]
+    },
+    "plan.2": {
+      "title": "Tomorrow: boil hard for 30 minutes",
+      "frames": [
+        { "k": "heat", "vessel": "pot", "fill": "#BFE3F2", "flame": "on", "tag": "boil hard", "add": [ { "o": "legumes", "name": "soaked rajma" } ], "cap": "Boil it **hard** in fresh water." },
+        { "k": "wait", "minutes": 30, "show": { "o": "pot", "fill": "dal" }, "done": true, "cap": "Boil for **30 minutes**, then cook until soft." }
+      ]
+    },
+    "s0.0": {
+      "title": "Three ways out tonight",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "bowl", "fill": "dal", "name": "masoor dal" }, { "o": "can", "label": "Rajma", "name": "canned rajma" }, { "o": "pot", "fill": "#BFE3F2", "flame": "on", "name": "quick soak" } ], "join": "or", "cap": "**Three ways out**: dal, canned rajma, quick soak." }
+      ]
+    },
+    "s0.1": {
+      "title": "Masoor needs no soak",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "bowl", "fill": "dal", "name": "masoor dal", "tick": true } ], "done": true, "cap": "Masoor needs **no soaking** at all." }
+      ]
+    },
+    "s0.2": {
+      "title": "Canned rajma: drain and rinse",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "can", "label": "Rajma", "name": "drain and rinse", "tick": true } ], "done": true, "cap": "Canned rajma: **drain and rinse** first." }
+      ]
+    },
+    "s0.3": {
+      "title": "Rinsing cuts sodium",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "can", "label": "Rajma", "name": "drained|about 36% less sodium" } ], "cap": "Draining cuts sodium by **about 36%**." },
+        { "k": "scene", "items": [ { "o": "can", "label": "Rajma", "name": "drain and rinse|about 41% less sodium", "tick": true } ], "done": true, "cap": "Drain **and rinse**: about 41% less." }
+      ]
+    },
+    "s0.4": {
+      "title": "Quick soak for tomorrow",
+      "frames": [
+        { "k": "heat", "vessel": "pot", "fill": "#BFE3F2", "flame": "on", "tag": "2 to 3 minutes", "add": [ { "o": "legumes", "name": "dry beans" } ], "cap": "Boil the dry beans **2 to 3 minutes**." },
+        { "k": "heat", "vessel": "pot", "fill": "#BFE3F2", "flame": "off", "tag": "off the heat", "add": [ { "o": "legumes", "name": "dry beans" } ], "cap": "Take it **off the heat** and cover it." },
+        { "k": "scene", "items": [ { "o": "pot", "fill": "#BFE3F2", "name": "covered" } ], "done": true, "cap": "Leave it covered for **at least an hour**." }
+      ]
+    },
+    "s1.1": {
+      "title": "Rajma: soak, drain, then hard boil",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "bowl", "fill": "water", "name": "at least 5 hours" } ], "cap": "Soak rajma for **at least 5 hours**." },
+        { "k": "heat", "vessel": "pot", "fill": "#BFE3F2", "flame": "on", "tag": "hard boil", "add": [ { "o": "legumes", "name": "drained rajma" } ], "cap": "Drain, then **boil hard** in fresh water." },
+        { "k": "wait", "minutes": 30, "show": { "o": "pot", "fill": "#BFE3F2", "flame": "on" }, "done": true, "cap": "**At least 30 minutes** of hard boil." }
+      ]
+    },
+    "s1.2": {
+      "title": "Never dry rajma in a slow cooker",
+      "frames": [
+        { "k": "swap", "out": { "o": "cooker", "name": "dry rajma in" }, "in": [ { "o": "pot", "fill": "#BFE3F2", "name": "soak, boil first" } ], "done": true, "cap": "**Never dry rajma** straight into a slow cooker." }
+      ]
+    },
+    "s1.3": {
+      "title": "Pressure cooker: cook until soft",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "cooker", "name": "pressure cooker" }, { "o": "legumes", "name": "fully soft", "tick": true } ], "done": true, "cap": "Pressure cooker: **cook until fully soft**." }
+      ]
+    },
+    "s2.0": { "same": "plan.1" },
+    "s2.1": {
+      "title": "Cook a batch, freeze it flat",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "pot", "fill": "dal", "name": "big batch" }, { "o": "box", "label": "Rajma", "name": "freeze flat" } ], "done": true, "cap": "Cook a **big batch** once, freeze it flat." }
+      ]
+    },
+    "s2.2": {
+      "title": "Your if-then card",
+      "frames": [
+        { "k": "place", "where": "cupboard", "card": { "title": "If-then", "lines": [ "Not soaked?", "Masoor tonight", "Chana backup" ] }, "cap": "Tape the **if-then card** inside a cupboard door." },
+        { "k": "scene", "items": [ { "o": "can", "label": "Chana", "name": "chana" }, { "o": "can", "label": "Chana", "name": "chana" } ], "done": true, "cap": "Keep **two cans of chana** as the backup-backup." }
+      ]
+    }
+  }
+}

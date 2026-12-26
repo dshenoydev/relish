@@ -1,0 +1,285 @@
+{
+  "slug": "dal-smells-off",
+  "strips": {
+    "plan.0": {
+      "title": "Sat out? Bin it, then masoor",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "pot",
+              "fill": "dal",
+              "cross": true,
+              "name": "dal, out all day"
+            }
+          ],
+          "cap": "Sat out all day? **Bin it now.**"
+        },
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "add": [
+            {
+              "o": "legumes",
+              "color": "#D9A93A",
+              "name": "masoor"
+            }
+          ],
+          "done": true,
+          "cap": "Then start **masoor dal**, no soaking."
+        }
+      ]
+    },
+    "plan.1": {
+      "title": "Split the pot, fridge it fast",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "pot",
+              "fill": "dal",
+              "name": "just cooked"
+            }
+          ],
+          "cap": "Next time you cook, **split the pot**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "box",
+              "label": "Dal",
+              "name": "shallow boxes"
+            }
+          ],
+          "cap": "Into **shallow boxes**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "fridge",
+              "open": true,
+              "name": "fridge"
+            },
+            {
+              "o": "box",
+              "label": "Dal"
+            }
+          ],
+          "cap": "Fridge them **within two hours**.",
+          "done": true
+        }
+      ]
+    },
+    "plan.2": {
+      "title": "Thermometer: fridge at 40°F",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "fridge",
+              "open": true,
+              "name": "fridge"
+            }
+          ],
+          "cap": "This week, put a **thermometer** in the fridge."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "sign",
+              "text": "40°F|or below",
+              "name": "keep it at"
+            }
+          ],
+          "cap": "Keep it at **40°F or below**.",
+          "done": true
+        }
+      ]
+    },
+    "s0.1": {
+      "title": "Count the hours, not the sniffs",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "timer",
+              "label": "2 h",
+              "name": "out of the fridge"
+            }
+          ],
+          "cap": "Count the hours: **2 hours** out is the limit."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "timer",
+              "label": "1 h",
+              "name": "above 90°F"
+            }
+          ],
+          "cap": "Kitchen above **90°F**? Only **1 hour**.",
+          "done": true
+        }
+      ]
+    },
+    "s0.3": {
+      "title": "Odd smell? Toss it",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bowl",
+              "fill": "dal",
+              "heap": false,
+              "cross": true,
+              "name": "sour smell"
+            }
+          ],
+          "cap": "Sour or strange smell? **Toss it.**",
+          "done": true
+        }
+      ]
+    },
+    "s0.4": {
+      "title": "Masoor needs no soaking",
+      "frames": [
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "add": [
+            {
+              "o": "legumes",
+              "color": "#D9A93A",
+              "name": "masoor"
+            },
+            {
+              "o": "garlic",
+              "name": "garlic"
+            }
+          ],
+          "done": true,
+          "cap": "Masoor needs **no soaking**: rinse, then simmer."
+        }
+      ]
+    },
+    "s1.3": {
+      "title": "Overnight rice: bin it, don't boil it",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "cooker",
+              "name": "rice from overnight"
+            }
+          ],
+          "cap": "Rice left in the cooker **overnight**? Don't boil it."
+        },
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "#F6F1E4",
+          "flame": "on",
+          "tag": "boil again",
+          "add": [
+            {
+              "o": "bowl",
+              "fill": "#F6F1E4",
+              "name": "same rice"
+            }
+          ],
+          "cap": "Boiling again **won't fix the toxin**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bowl",
+              "fill": "#F6F1E4",
+              "cross": true,
+              "name": "into the bin"
+            }
+          ],
+          "cap": "Overnight cooker rice goes **in the bin**.",
+          "done": true
+        }
+      ]
+    },
+    "s2.0": {
+      "same": "plan.1"
+    },
+    "s2.1": {
+      "same": "plan.2"
+    },
+    "s2.2": {
+      "title": "Reheat until steaming hot",
+      "frames": [
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "tag": "steaming hot",
+          "cap": "Reheat until **steaming hot all the way through**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "sign",
+              "text": "165°F",
+              "name": "a few spots"
+            }
+          ],
+          "cap": "Microwave? Check a few spots: **165°F**.",
+          "done": true
+        }
+      ]
+    },
+    "s2.3": {
+      "title": "Your if-then card",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "card",
+              "title": "If-then",
+              "lines": [
+                "If pot sat out",
+                "then masoor and",
+                "jeera rice"
+              ]
+            }
+          ],
+          "cap": "**If** the pot sat out, **then** masoor and jeera."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bag",
+              "label": "Masoor",
+              "name": "keep in cupboard"
+            }
+          ],
+          "cap": "Keep a bag of **masoor** in the cupboard, always.",
+          "done": true
+        }
+      ]
+    }
+  }
+}

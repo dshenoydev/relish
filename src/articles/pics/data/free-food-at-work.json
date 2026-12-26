@@ -1,0 +1,56 @@
+{
+  "slug": "free-food-at-work",
+  "strips": {
+    "plan.0": {
+      "title": "Protein first, then a plant",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "protein first", "tick": true }, { "o": "greens", "name": "salad or fruit", "tick": true }, { "o": "box", "label": "Pizza", "name": "the rest, last" } ], "cap": "**Protein first**, then a plant, then the rest." }
+      ]
+    },
+    "plan.1": {
+      "title": "Stock the drawer on Monday",
+      "frames": [
+        { "k": "place", "where": "shelf", "items": [ { "o": "can", "label": "Chana", "name": "roasted chana" }, { "o": "nuts", "name": "peanuts" }, { "o": "apple", "name": "apple" }, { "o": "apple", "name": "apple" } ], "cap": "Stock the drawer: chana, peanuts, **two apples**." }
+      ]
+    },
+    "plan.2": {
+      "title": "Ask for one bean salad",
+      "frames": [
+        { "k": "talk", "say": "Could we add|a bean salad or|paneer wrap?", "to": { "o": "phone", "name": "email the orderer" }, "cap": "Ask for **one** bean salad or paneer wrap." }
+      ]
+    },
+    "s0.1": { "same": "plan.0" },
+    "s0.2": { "same": "plan.0" },
+    "s0.3": {
+      "title": "Pizza Friday: two slices, vegetables",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "box", "label": "Pizza", "name": "two slices" }, { "o": "greens", "name": "vegetables", "tick": true }, { "o": "can", "label": "Chana", "name": "add chana or nuts" } ], "done": true, "cap": "**Two slices** and vegetables. Plain cheese? Add chana." }
+      ]
+    },
+    "s1.3": {
+      "title": "Add vegetables and fruit",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "greens", "name": "vegetables", "tick": true }, { "o": "apple", "name": "fruit", "tick": true } ], "done": true, "cap": "**Add vegetables and fruit.** That's the whole strategy." }
+      ]
+    },
+    "s2.0": {
+      "title": "The drawer kit",
+      "frames": [
+        { "k": "place", "where": "shelf", "items": [ { "o": "can", "label": "Chana", "name": "roasted chana" }, { "o": "nuts", "name": "peanuts" }, { "o": "jar", "label": "Peanut", "name": "peanut butter" }, { "o": "apple", "name": "apples" }, { "o": "banana", "name": "bananas" }, { "o": "packet", "label": "Khakhra", "name": "khakhra" }, { "o": "can", "label": "Tuna", "name": "tuna or chickpeas" } ], "done": true, "cap": "Stock a **drawer kit**." }
+      ]
+    },
+    "s2.1": {
+      "title": "Office fridge: label it",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "tub", "label": "Dahi", "name": "dahi" }, { "o": "egg", "boiled": true, "name": "boiled eggs" }, { "o": "carton", "label": "Milk", "name": "milk" } ], "done": true, "cap": "Office fridge on Monday: **dahi, boiled eggs, milk**, each labelled." }
+      ]
+    },
+    "s2.2": {
+      "title": "Your if-then card",
+      "frames": [
+        { "k": "place", "where": "cupboard", "card": { "title": "If-then", "lines": [ "Platter again?", "Sandwich + salad", "Top up: chana" ] }, "done": true, "cap": "Tape the **if-then card** inside a cupboard door." }
+      ]
+    },
+    "s2.3": { "same": "plan.2" }
+  }
+}

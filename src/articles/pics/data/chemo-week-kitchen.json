@@ -1,0 +1,90 @@
+{
+  "slug": "chemo-week-kitchen",
+  "strips": {
+    "plan.0": {
+      "title": "Alarm every few hours",
+      "frames": [
+        { "k": "remind", "line": "Every 2 to 3|hours: eat", "show": { "o": "phone", "name": "a small meal" }, "cap": "Set an alarm **every 2 to 3 hours** for a small meal." }
+      ]
+    },
+    "plan.1": {
+      "title": "One person cooks this week",
+      "frames": [
+        { "k": "talk", "say": "Can you cook|this week?", "reply": "Of course", "to": { "o": "bubble", "name": "one person" }, "cap": "**Ask one person** to cook this week." },
+        { "k": "move", "from": { "o": "door", "name": "the kitchen" }, "big": "Sit away", "small": "from the smells", "cap": "And **sit away** from the kitchen smells." }
+      ]
+    },
+    "plan.2": {
+      "title": "Save the care team's numbers",
+      "frames": [
+        { "k": "remind", "line": "Save today|team numbers", "show": { "o": "phone", "name": "day and night numbers" }, "cap": "**Save the day and night numbers** in your phone today." }
+      ]
+    },
+    "s0.1": { "same": "plan.0", "title": "Alarm every few hours" },
+    "s0.2": {
+      "title": "Protein first, sip between bites",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "eggs", "name": "egg bhurji" }, { "o": "paneer", "name": "paneer" }, { "o": "bowl", "fill": "dal", "name": "a spoon of dal" }, { "o": "cup", "level": 1, "liquid": "curd", "name": "curd" } ], "join": "or", "cap": "**Protein first**: dal, egg, paneer or curd." },
+        { "k": "scene", "items": [ { "o": "glass", "name": "small sips between bites", "tick": true } ], "cap": "**Sip between bites**, not big glasses during." }
+      ]
+    },
+    "s0.3": {
+      "title": "Drink it when solids fail",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "banana", "name": "banana lassi" }, { "o": "bowl", "fill": "dal", "name": "thin moong dal soup" }, { "o": "carton", "label": "Milk", "name": "warm haldi milk" } ], "join": "or", "cap": "Can't face solids? **Drink your meal**: lassi, soup or milk." }
+      ]
+    },
+    "s1.0": {
+      "title": "Soft and wet foods",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "bowl", "fill": "#F3E6C2", "name": "curd rice" }, { "o": "bowl", "fill": "dal", "name": "khichdi" }, { "o": "bowl", "fill": "dal", "name": "mashed dal-chawal" } ], "cap": "Go **soft and wet**, with gravy or curd." }
+      ]
+    },
+    "s1.1": {
+      "title": "Skip crunchy, salty, spicy foods",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "packet", "label": "Papad", "name": "papad", "cross": true }, { "o": "jar", "label": "Pickle", "name": "chilli pickle", "cross": true } ], "cap": "**No papad or chilli pickle** this week." },
+        { "k": "scene", "items": [ { "o": "waterbottle", "name": "water close by", "tick": true } ], "cap": "Keep water **close**, and sip often." }
+      ]
+    },
+    "s1.2": {
+      "title": "Metal taste: non-metal, then sweet",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "pan", "name": "metal pan", "cross": true }, { "o": "bowl", "fill": "#F3E6C2", "name": "plastic bowl", "tick": true } ], "cap": "Tastes like coins? Go **non-metal**: plastic bowl, not metal pan." },
+        { "k": "scene", "items": [ { "o": "sugar", "name": "a little sweetness", "tick": true } ], "cap": "Salty or bitter? Try **a little sweetness**." }
+      ]
+    },
+    "s1.3": {
+      "title": "Ask someone else to cook",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "onion", "name": "onion", "cross": true }, { "o": "garlic", "name": "garlic", "cross": true }, { "o": "fish", "name": "fish", "cross": true } ], "cap": "**Ask someone else** to cook; skip strong smells." },
+        { "k": "move", "from": { "o": "door", "name": "the kitchen" }, "big": "Leave", "small": "the kitchen", "cap": "If the smell turns you, **leave the kitchen**." }
+      ]
+    },
+    "s1.4": {
+      "title": "Bland food, then sit upright",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "bag", "label": "Toast", "name": "toast" }, { "o": "bowl", "fill": "#F6F3EA", "name": "plain rice" }, { "o": "box", "label": "Crackers", "name": "crackers" } ], "join": "or", "cap": "**Bland and starchy**: toast, plain rice, crackers." },
+        { "k": "wait", "minutes": 30, "show": { "o": "chair", "name": "sit upright" }, "cap": "Sit upright for **30 minutes** after eating." }
+      ]
+    },
+    "s2.1": {
+      "title": "Ask before any fever pill",
+      "frames": [
+        { "k": "talk", "say": "Before a pill|for fever?", "reply": "Ask first", "to": { "o": "bubble", "name": "nurse or doctor" }, "cap": "**Ask your nurse or doctor** before any fever pill." }
+      ]
+    },
+    "s2.2": {
+      "title": "Ask for an oncology dietitian",
+      "frames": [
+        { "k": "talk", "say": "Can I see a|dietitian?", "reply": "Right away", "to": { "o": "bubble", "name": "your care team" }, "cap": "Losing weight? **Ask your team for a dietitian**, right away." }
+      ]
+    },
+    "s2.4": {
+      "title": "The helper shelf",
+      "frames": [
+        { "k": "place", "where": "shelf", "items": [ { "o": "tub", "label": "Curd", "name": "curd" }, { "o": "eggs", "name": "eggs" }, { "o": "bag", "label": "Bread", "name": "bread" }, { "o": "bag", "label": "Rice", "name": "rice" }, { "o": "bag", "label": "Poha", "name": "poha" }, { "o": "box", "label": "Khichdi", "name": "freezer, dated" } ], "cap": "Keep a **helper shelf**: curd, eggs, bread, rice, poha." }
+      ]
+    }
+  }
+}

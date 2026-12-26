@@ -38,6 +38,7 @@ import Arc from "./Arc.jsx";
 import { TalkEnd } from "./go/Talk.jsx";
 import { isQuiet } from "../guide/quiet.js";
 import { glossify } from "../glossary/glossify";
+import { usePics } from "./pics/index.js";
 import "./reader.css";
 
 // a section holding a safety, referral or lapse-not-relapse line never starts folded (docs/ui-mobile.md rule 3)
@@ -126,6 +127,8 @@ export default function ArticlePage() {
   const [fullAll, setFullAllState] = useState(readFull);
   const [fullSec, setFullSec] = useState({});
   const meta = BY_SLUG[slug];
+  // picture strips: never on quiet pages (eating disorders, crisis)
+  const pics = usePics(slug, !raw || isQuiet(raw));
 
   const a = useMemo(() => (raw ? resolve(raw) : null), [raw]);
   const has = (id) => !!ov?.[id];
@@ -192,7 +195,7 @@ export default function ArticlePage() {
       </header>
       {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 
-      {a.arc ? <><Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} /><p className="ar2-more"><W real="The detail, with every source" cozy="Want the whole story? Open any part" /></p></> : skim.length > 0 && (
+      {a.arc ? <><Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} pics={pics} /><p className="ar2-more"><W real="The detail, with every source" cozy="Want the whole story? Open any part" /></p></> : skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">
           <h2 id="ar2-skim-t">The 10-second version</h2>
           <ul>{skim.map((x, i) => <li key={i}>{x}</li>)}</ul>
@@ -210,7 +213,7 @@ export default function ArticlePage() {
               preview={{ real: words.real.sections[i].preview, cozy: words.cozy.sections[i].preview }}
               meta={`${i + 1}/${n}`} defaultOpen={sectionOpen(s) || fullAll}>
               <SectionText steps={s.steps} real={words.real.sections[i].texts} cozy={words.cozy.sections[i].texts} k={`s${i}`}
-                full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} />
+                full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} pics={pics} slug={slug} />
               {game && (game.after ?? 0) === i && <Game game={game} slug={a.slug} />}
               <NextPart i={i} n={n} />
             </Fold>

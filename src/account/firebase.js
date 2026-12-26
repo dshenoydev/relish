@@ -12,11 +12,12 @@ import {
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, runTransaction, serverTimestamp,
 } from "firebase/firestore/lite";
-import { FIREBASE_CONFIG, CONSENT_VERSION } from "./config.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, ReCaptchaV3Provider, getToken as getAppCheckToken } from "firebase/app-check";
+import { FIREBASE_CONFIG, CONSENT_VERSION, APPCHECK } from "./config.js";
 
-export const STATE_KEYS = ["articles", "plate", "games", "you", "sim", "settings"]; // must match firestore.rules
+export const STATE_KEYS = ["articles", "plate", "games", "you", "sim", "settings", "guide"]; // must match firestore.rules
 
-let app, auth, db;
+let app, auth, db, appCheck = null;
 export function fb() {
   if (!app) {
     app = getApps()[0] || initializeApp(FIREBASE_CONFIG);
@@ -24,9 +25,32 @@ export function fb() {
       persistence: [indexedDBLocalPersistence, browserLocalPersistence],
       popupRedirectResolver: browserPopupRedirectResolver,
     });
-    db = getFirestore(app);
   }
-  return { app, auth, db };
+  return { app, auth, get db() { return firestore(); } };
+}
+// Firestore is created on first use, after the bot check, so a signed-out visitor to /account never starts either.
+function firestore() {
+  if (!db) { ensureAppCheck(); db = getFirestore(fb().app); }
+  return db;
+}
+
+// ---------- bot check: Firebase App Check (docs/accounts-bot-check.md) ----------
+// Off unless VITE_APPCHECK_SITE_KEY is set. Started only when someone signs in or a signed-in device saves, never for
+// signed-out readers: initializing the provider is what downloads Google's reCAPTCHA script. Firestore (lite included)
+// attaches the token to every request by itself; our /api calls add it with appCheckHeaders().
+export function ensureAppCheck() {
+  if (appCheck || !APPCHECK.siteKey || typeof window === "undefined") return appCheck;
+  if (APPCHECK.debug && location.hostname === "localhost") self.FIREBASE_APPCHECK_DEBUG_TOKEN = true; // local testing only
+  const provider = APPCHECK.provider === "v3" ? new ReCaptchaV3Provider(APPCHECK.siteKey) : new ReCaptchaEnterpriseProvider(APPCHECK.siteKey);
+  appCheck = initializeAppCheck(fb().app, { provider, isTokenAutoRefreshEnabled: true });
+  return appCheck;
+}
+/** { "X-Firebase-AppCheck": token } for our own /api routes, or {} when the bot check is off or failed. */
+export async function appCheckHeaders() {
+  const ac = ensureAppCheck();
+  if (!ac) return {};
+  try { const { token } = await getAppCheckToken(ac, false); return token ? { "X-Firebase-AppCheck": token } : {}; }
+  catch { return {}; }
 }
 
 export const onUser = (cb) => onAuthStateChanged(fb().auth, cb);
@@ -38,6 +62,7 @@ const google = () => { const p = new GoogleAuthProvider(); p.setCustomParameters
 // fall back to a full-page redirect; getRedirectResult() on /account finishes it.
 const POPUP_FALLBACK = new Set(["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"]);
 export async function signInGoogle() {
+  ensureAppCheck(); // no await: the popup must open straight from the tap
   try {
     return await signInWithPopup(fb().auth, google());
   } catch (e) {
@@ -65,8 +90,8 @@ export function providerOf(user) {
 export const reauthGoogle = (user) => reauthenticateWithPopup(user, google());
 
 // ---------- profile: users/{uid} ----------
-const profileRef = (uid) => doc(fb().db, "users", uid);
-const stateRef = (uid, key) => doc(fb().db, "users", uid, "state", key);
+const profileRef = (uid) => doc(firestore(), "users", uid);
+const stateRef = (uid, key) => doc(firestore(), "users", uid, "state", key);
 
 export async function getProfile(uid) {
   const s = await getDoc(profileRef(uid));
@@ -91,7 +116,7 @@ export async function readState(uid, key) {
 /** Read-merge-write in one transaction so two devices never drop each other's newer entries.
  *  merge(cloudData | {}) returns the new data map, or null to skip the write. */
 export function mergeState(uid, key, merge) {
-  return runTransaction(fb().db, async (tx) => {
+  return runTransaction(firestore(), async (tx) => {
     const ref = stateRef(uid, key);
     const cur = await tx.get(ref);
     const next = merge(cur.exists() ? (cur.data().data || {}) : {});
@@ -113,7 +138,13 @@ export async function exportAll(user) {
   const uid = user.uid;
   const out = {
     exportedAt: new Date().toISOString(),
-    account: { uid, email: user.email || null, signInMethod: providerOf(user), createdAt: user.metadata?.creationTime || null },
+    account: {
+      uid, email: user.email || null, signInMethod: providerOf(user),
+      // what Firebase Authentication itself keeps from Google
+      name: user.displayName || null, photoURL: user.photoURL || null,
+      providers: (user.providerData || []).map((p) => ({ provider: p.providerId, id: p.uid, email: p.email || null, name: p.displayName || null })),
+      createdAt: user.metadata?.creationTime || null, lastSignIn: user.metadata?.lastSignInTime || null,
+    },
     profile: plain(await getProfile(uid)),
     state: {},
   };
@@ -131,9 +162,26 @@ export async function exportAll(user) {
   return out;
 }
 
-/** Firestore first (the rules need the person signed in to delete), then the sign-in itself. */
+// ---------- delete, with proof ----------
+// Order matters: the rules need the person signed in to delete their documents, so the sign-in goes last.
+/** Delete every Firestore document. Returns the paths that are still there when read back ([] = proven gone). */
 export async function deleteData(uid) {
+  await deleteDoc(profileRef(uid)); // first: the rules allow deleting saved documents only once the profile is gone
   for (const key of STATE_KEYS) await deleteDoc(stateRef(uid, key));
-  await deleteDoc(profileRef(uid));
+  return leftoverData(uid);
 }
-export const deleteAuthUser = (user) => deleteUser(user);
+export async function leftoverData(uid) {
+  const left = [];
+  for (const key of STATE_KEYS) if ((await getDoc(stateRef(uid, key))).exists()) left.push(`state/${key}`);
+  if ((await getDoc(profileRef(uid))).exists()) left.push("profile");
+  return left;
+}
+/** Delete the sign-in, then prove it: asking Google's servers about the account must now fail with "no such user". */
+// Only "no such user" proves it. A disabled account still exists; an expired pass means "sign in again", not "gone".
+const GONE = new Set(["auth/user-not-found"]);
+export async function deleteAuthUser(user) {
+  try { await deleteUser(user); }
+  catch (e) { if (GONE.has(e?.code)) return true; throw e; } // already gone (a retry after a lost answer)
+  try { await user.reload(); return false; }
+  catch (e) { return GONE.has(e?.code); }
+}

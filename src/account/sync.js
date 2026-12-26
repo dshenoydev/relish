@@ -3,76 +3,31 @@
 //
 // Model (firebase/firestore.rules): users/{uid}/state/{doc} = { data: { <field>: { s, t } }, updatedAt, v }
 //   s = the localStorage string exactly as the feature wrote it (after the privacy filters below), or null = removed
-//   t = when this device last changed that key (ms). Last writer wins PER KEY, so two devices editing different
-//       features never overwrite each other. Values stay strings: Firestore then never sees nested arrays/undefined.
+//   t = when this device last changed that key (ms). Settings: last writer wins PER KEY, so two devices editing
+//       different features never overwrite each other. Collections (reading progress, insights, stickers, points...)
+//       merge instead: both devices end with the union (merge.js). Values stay strings, so Firestore never sees nested
+//       arrays or undefined.
 // On sign-in we merge both ways without asking, then keep pushing changes (debounced, one small doc per feature).
-//
-// Privacy filters (what never leaves the device):
-//   - Future You (relish-you-v1): height, weight and the imported calendar busy blocks are on-device only by design
-//     ("kept in this browser's localStorage and never sent"); they are stripped before upload and kept on pull.
-//   - Plate (relish-plan-v2): weightKg and heightCm leave the device only if the person ticked "Also save my body
-//     numbers" on /account (BODY_OK). Untick it and the next push replaces the cloud copy with one without them.
-//   - The atlas experiment tracker (relish-experiment-v1) promises "Answers stay in this browser; nothing is sent",
-//     so it is not synced at all.
+// What is saved and what never leaves the device: specs.js. The per-field decision: syncCore.js (tested in Node).
 import { setWorld } from "../ui/world.jsx";
-import { BODY_OK, MARK, META, lsGet, lsSet, lsDel } from "./config.js";
+import { BODY_OK, MARK, META, BASE, lsGet, lsSet, lsDel } from "./config.js";
 import { fb, onUser, getProfile, mergeState } from "./firebase.js";
+import { SPECS } from "./specs.js";
+import { planDoc } from "./syncCore.js";
+import { parse } from "./merge.js";
+export { SPECS };
 
-const parse = (raw) => { try { return JSON.parse(raw); } catch { return null; } };
-const without = (raw, fields) => {
-  const o = parse(raw);
-  if (!o || typeof o !== "object") return raw;
-  for (const f of fields) delete o[f];
-  return JSON.stringify(o);
-};
-// keep this device's private fields when a cloud copy (which never has them) comes down
-const keepLocal = (cloudRaw, localRaw, fields) => {
-  const c = parse(cloudRaw), l = parse(localRaw);
-  if (!c || typeof c !== "object" || !l || typeof l !== "object") return cloudRaw;
-  for (const f of fields) if (f in l && !(f in c)) c[f] = l[f];
-  return JSON.stringify(c);
-};
-const PLATE_BODY = ["weightKg", "heightCm"];
-const YOU_LOCAL = ["body", "busy"];
-const bodyOk = () => lsGet(BODY_OK) === "1";
-
-/** Every synced localStorage key: which state doc it lives in, under what field, and its privacy filter. */
-export const SPECS = [
-  { key: "relish.world", doc: "settings", field: "world", what: { real: "Your look (Grounded or Approachable)", cozy: "Your look (grounded or cosy)" } },
-  { key: "relish-play-sound", doc: "settings", field: "sound", what: { real: "Arcade sound on or off", cozy: "Arcade sound on or off" } },
-  { key: BODY_OK, doc: "settings", field: "bodyOk", what: null },
-  { key: "relish-voice", doc: "articles", field: "voice", what: { real: "Your reading voice", cozy: "The voice you like reading in" } },
-  { key: "relish-length", doc: "articles", field: "length", what: { real: "Short or full article text", cozy: "Short or full articles" } },
-  // reserved for article reading progress (no feature writes it yet)
-  { key: "relish-articles-v1", doc: "articles", field: "progress", what: { real: "Articles you have read", cozy: "Articles you've read" } },
-  {
-    key: "relish-plan-v2", doc: "plate", field: "plan",
-    what: { real: "Your plate plan (preferences, pattern, household)", cozy: "Your plate plan" },
-    out: (raw) => (bodyOk() ? raw : without(raw, PLATE_BODY)),
-    in: (c, l) => keepLocal(c, l, PLATE_BODY),
-  },
-  { key: "relish-plates-v1", doc: "plate", field: "built", what: { real: "Plates you built and saved (recipes, not a food log)", cozy: "Your saved plates" } },
-  { key: "relish-rotation-v1", doc: "plate", field: "rotation", what: { real: "Your 4-week meal plan (a plan, not a food log)", cozy: "Your month of meals" } },
-  { key: "relish-plate-mode", doc: "settings", field: "plateMode", what: null },
-  { key: "relish-plate-energy", doc: "settings", field: "plateEnergy", what: null },
-  { key: "relish-play-v1", doc: "games", field: "stickers", what: { real: "Arcade stickers and best scores", cozy: "Your sticker book" } },
-  { key: "relish-story-v1", doc: "games", field: "garden", what: { real: "Your garden and basket", cozy: "Your garden and basket" } },
-  {
-    key: "relish-you-v1", doc: "you", field: "character",
-    what: { real: "Future You character and plan (not height, weight or calendar)", cozy: "Your Future You character (never height, weight or calendar)" },
-    out: (raw) => without(raw, YOU_LOCAL),
-    in: (c, l) => keepLocal(c, l, YOU_LOCAL),
-  },
-  // reserved for the upcoming simulation feature
-  { key: "relish-sim-v1", doc: "sim", field: "sim", what: { real: "Simulation progress", cozy: "Simulation progress" } },
-];
 const BY_KEY = Object.fromEntries(SPECS.map((s) => [s.key, s]));
 const DOCS = [...new Set(SPECS.map((s) => s.doc))];
-const MAX = 200_000; // chars per entry; Firestore caps a doc at 1 MiB and we keep each far below
+export const MAX = 100_000; // characters per entry; firebase/firestore.rules refuses more (and Firestore caps a document at 1 MiB)
 
 // ---------- local change times ----------
 const meta = () => parse(lsGet(META)) || {};
 const touch = (keys, t = Date.now()) => { const m = meta(); for (const k of keys) m[k] = t; lsSet(META, JSON.stringify(m)); };
+// the account's copy of each collection as of this device's last sync: the "base" of the three-way merge (merge.js)
+// (kept per account: a different account signing in on this device starts from no base, i.e. a plain union)
+const bases = () => { const o = parse(lsGet(BASE)); return o && o.uid === uid && o.b && typeof o.b === "object" ? o.b : {}; };
+const setBases = (pairs) => { if (!pairs.length || !uid) return; const b = bases(); for (const [k, v] of pairs) b[k] = v; lsSet(BASE, JSON.stringify({ uid, b })); };
 
 // ---------- status for the account page ----------
 let status = { state: "off", at: 0, error: "" };
@@ -85,9 +40,9 @@ export const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 let uid = null;
 let applying = false;
 
-function applyLocal(spec, cloud) {
+function applyLocal(spec, cloud, merged = false) {
   const localRaw = lsGet(spec.key);
-  const next = cloud.s == null ? null : (spec.in ? spec.in(cloud.s, localRaw) : cloud.s);
+  const next = cloud.s == null ? null : (merged || !spec.in ? cloud.s : spec.in(cloud.s, localRaw));
   applying = true;
   try {
     if (next == null) lsDel(spec.key); else lsSet(spec.key, next);
@@ -101,44 +56,43 @@ function applyLocal(spec, cloud) {
 
 async function syncDoc(docKey) {
   const specs = SPECS.filter((s) => s.doc === docKey);
-  let pulls = [];
+  let plan = null;
   await mergeState(uid, docKey, (cloud) => {
-    pulls = []; // a transaction may run this more than once
-    const m = meta();
-    const next = { ...cloud };
-    let changed = false;
-    for (const spec of specs) {
-      const raw = lsGet(spec.key);
-      const s = raw == null ? null : (spec.out ? spec.out(raw) : raw);
-      const lt = m[spec.key] || 0;
-      const c = cloud[spec.field];
-      if (!c) {
-        if (s == null || s.length > MAX) continue;
-        next[spec.field] = { s, t: lt || Date.now() };
-        changed = true;
-      } else if (lt > (c.t || 0)) {
-        if (s != null && s.length > MAX) continue;
-        if (c.s !== s) { next[spec.field] = { s, t: lt }; changed = true; }
-      } else if ((c.t || 0) > lt) {
-        if (c.s !== s) pulls.push([spec, c]); else touch([spec.key], c.t);
-      }
-    }
-    return changed ? next : null;
+    // a transaction may run this more than once: plan from scratch each time, act only after it commits
+    plan = planDoc(specs, cloud, lsGet, meta(), Date.now(), MAX, bases());
+    return plan.next;
   });
-  for (const [spec, c] of pulls) applyLocal(spec, c);
+  if (!plan) return;
+  for (const [key, t] of plan.touches) touch([key], t);
+  for (const [spec, c, merged] of plan.pulls) applyLocal(spec, c, merged);
+  setBases(plan.bases);
   // local entries uploaded without a recorded time now have one (keeps the next comparison exact)
   const m = meta(), fresh = specs.filter((s) => !m[s.key] && lsGet(s.key) != null).map((s) => s.key);
   if (fresh.length) touch(fresh);
 }
 
-async function syncDocs(docs) {
+// A save refused because the same document was written less than 3 s ago (the rules' rate cap, e.g. another device
+// or tab) is tried once more after 4 s; any other failure waits for the next change or visit.
+let retryTimer = 0, running = Promise.resolve();
+function syncDocs(docs, retry = true) {
+  running = running.then(() => syncDocsNow(docs, retry));
+  return running;
+}
+async function syncDocsNow(docs, retry) {
   if (!uid) return;
   setStatus({ state: "syncing", error: "" });
+  const left = [...docs];
   try {
-    for (const d of docs) await syncDoc(d);
+    while (left.length) { await syncDoc(left[0]); left.shift(); }
     setStatus({ state: "synced", at: Date.now() });
   } catch (e) {
-    setStatus({ state: "error", error: e?.code || e?.message || "sync failed" });
+    const code = e?.code || e?.message || "sync failed";
+    if (retry && /permission-denied|aborted|failed-precondition/.test(code)) {
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(() => syncDocs(left, false), 4000);
+      return;
+    }
+    setStatus({ state: "error", error: code });
   }
 }
 
@@ -172,7 +126,14 @@ export async function start(user) {
   patchStorage();
   await syncDocs(DOCS);
 }
-export function stop() { flush(); uid = null; dirty.clear(); setStatus({ state: "off", at: 0, error: "" }); }
+export function stop() { flush(); clearTimeout(retryTimer); uid = null; dirty.clear(); setStatus({ state: "off", at: 0, error: "" }); }
+/** Before deleting: stop at once WITHOUT saving pending changes, and wait for any save already under way, so nothing
+ *  can re-create a document after it was deleted. */
+export async function halt() {
+  clearTimeout(timer); clearTimeout(retryTimer); timer = 0; dirty.clear(); uid = null;
+  await running.catch(() => {});
+  setStatus({ state: "off", at: 0, error: "" });
+}
 export const syncNow = () => syncDocs(DOCS);
 
 /** From boot.js on any page: wait for Firebase to restore the session, then sync if the account is set up. */
@@ -181,7 +142,7 @@ export function resume() {
   return new Promise((resolve) => {
     const off = onUser(async (user) => {
       off();
-      if (!user) { lsDel(MARK); resolve(false); return; }
+      if (!user) { lsDel(MARK); lsDel(BASE); resolve(false); return; }
       try { if (await getProfile(user.uid)) await start(user); } catch { /* offline: try next visit */ }
       resolve(true);
     });

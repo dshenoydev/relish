@@ -6,10 +6,11 @@ import { lazy, Suspense } from "react";
 import TopBar from "../ui/TopBar.jsx";
 import { PageHead } from "../ui/Fold.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
-import { ACCOUNTS_ON } from "./config.js";
+import { ACCOUNTS_ON, ACCOUNTS_DEMO } from "./config.js";
 import "./account.css";
 
-const Live = import.meta.env.VITE_ACCOUNTS === "1" ? lazy(() => import("./AccountsLive.jsx")) : null;
+// VITE_ACCOUNTS_DEMO=1 (previews only) shows the live page on a simulated backend with a "Test, not connected" label.
+const Live = import.meta.env.VITE_ACCOUNTS === "1" || import.meta.env.VITE_ACCOUNTS_DEMO === "1" ? lazy(() => import("./AccountsLive.jsx")) : null;
 
 function Shell({ title, lede }) {
   return (
@@ -31,7 +32,7 @@ function ComingSoon() {
 }
 
 export default function AccountPage() {
-  if (!Live || !ACCOUNTS_ON) return <ComingSoon />; // ACCOUNTS_ON also needs all four config values
+  if (!Live || !(ACCOUNTS_ON || ACCOUNTS_DEMO)) return <ComingSoon />; // ACCOUNTS_ON also needs all four config values
   return (
     <Suspense fallback={<Shell title={{ real: "Your Relish account", cozy: "Your Relish corner" }} lede={null} />}>
       <Live />

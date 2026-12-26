@@ -2,7 +2,7 @@
 // scripts/alive/build-alive-data.mjs) or by a page's own data. Every scene has a professional and a cutesy version:
 // words through <W>, looks through --al-* tokens set per world in alive.css.
 import { W, w } from "../ui/world.jsx";
-import { Obj3D, useClock } from "./kit.jsx";
+import { Obj3D, useClock, useReducedMotion } from "./kit.jsx";
 import DATA from "./data.json";
 import NF from "./nutrient-foods.json";
 
@@ -20,12 +20,13 @@ const PLATE_CAP = [
 ];
 export function PlateScene({ on, loop, run, size = "thumb" }) {
   const i = useClock([700, 1000, 900, 900, 3200], { on, loop, run });
+  const calm = useReducedMotion();
   return (
     <div className={cls("al-scene al-plate", "al-" + size)}>
       {/* Blender depth pass (blender/plate-depth.py): the same five stages, rendered as one clip. Reduced motion
           shows the last stage as a still; the caption below still follows the stages. */}
       <div className="al-plate-box">
-        <img src="/intros/plate-depth.webp" alt="A thali plate fills in: vegetables, dal, rice and roti, one at a time." className="al-clip-anim" />
+        {!calm && <img src="/intros/plate-depth.webp" alt="A thali plate fills in: vegetables, dal, rice and roti, one at a time." className="al-clip-anim" />}
         <img src="/intros/plate-depth-still.webp" alt="" className="al-clip-still" />
       </div>
       <Cap k={i}>{w(PLATE_CAP[i])}</Cap>
@@ -164,10 +165,11 @@ export function DiyaScene({ on, loop, run, size = "thumb" }) {
 // ---- Three objects as one Blender clip (the depth pass), with the same three captions and timing as TrioScene ----
 export function ClipTrioScene({ on, loop, run, items, clip, still, alt }) {
   const i = useClock([500, 1300, 1300, 2500], { on, loop, run });
+  const calm = useReducedMotion();
   return (
     <div className="al-scene al-clip-trio al-intro">
       <div className="al-clip-box">
-        <img src={clip} alt={alt} className="al-clip-anim" />
+        {!calm && <img src={clip} alt={alt} className="al-clip-anim" />}
         <img src={still} alt="" className="al-clip-still" />
       </div>
       <ul className="al-clip-caps">

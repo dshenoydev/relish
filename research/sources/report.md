@@ -7,8 +7,8 @@
 - Records carrying a retraction, correction, update or expression-of-concern note: **39** (retracted: 0).
 - Abstract shown on the panel (licence CC BY or CC0 in Europe PMC): **202**; has an abstract we may not copy: 669.
 - Licences as Europe PMC reports them: [('none stated', 589), ('cc by', 200), ('cc by-nc', 47), ('cc by-nc-nd', 32), ('cc by-nc-sa', 7), ('cc0', 4)].
-- How we read it (research/sources-read.json): [('not recorded', 799), ('FULL', 365), ('ABSTRACT', 184), ('PART', 39), ('NOT READ', 1)].
-- Summaries checked and live: **237**.
+- How we read it (research/sources-read.json): [('not recorded', 793), ('FULL', 365), ('ABSTRACT', 185), ('PART', 44), ('NOT READ', 1)].
+- Summaries checked and live: **247**.
 
 ## Retracted, corrected or flagged
 

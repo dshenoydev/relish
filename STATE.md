@@ -1,7 +1,19 @@
 # STATE: "Let's go" plan tools (branch plan/worker)
 
-Last updated: 2026-12-26 (UTC). Worktree: D:\scratch\relish-plan\wt, branch plan/worker, from v2/clean (8bce8b5).
-Nothing pushed. No v2 deploy. No preview deploy yet (see Decisions for Diya).
+Last updated: 2026-12-26 (UTC). Worktree: D:\scratch\relish-plan\wt, branch plan/worker.
+Nothing pushed by this branch. No preview deploy from this branch (see Decisions for Diya).
+
+## Latest round (2026-12-26, later)
+- Merged v2/clean into plan/worker (`e66a13fb`). Conflicts in STATE.md and NOW.md were resolved by keeping this
+  branch's own files; v2's STATE.md is not carried over.
+- Checked-card match (`5ddbb3f8`): `scripts/articles/build-cards-bank.mjs <cardsDir>` builds a git-ignored bank
+  (`src/articles/go/data/cards.json`) from the recipes session's five checked cards (boiled eggs, masala omelette,
+  peanut-butter banana toast, biryani, rasam). Cards are labelled "read as digests" with their unverified count
+  (2+2+3+4+2 = 13). A card wins only a tie with an equally good repository recipe. Tests in `test-go.mjs`.
+- **Do NOT deploy a build made while `cards.json` exists**: the cards are unpublished and the repo is public.
+  Delete the file (or rebuild without it) before any deploy, unless Diya approves publishing the cards.
+- Re-sweep at 390 px: all 302 articles, 0 errors, after the preview server was restarted (it died mid-run once).
+- Production build passes; the walk's talk-end shot only appears on preview builds (VITE_VERSION_SWITCH=1), as designed.
 
 ## What exists
 - Plan steps: `scripts/articles/go-steps/*.jsonl` (typed by readers, 906 steps over all 302 articles). Built into

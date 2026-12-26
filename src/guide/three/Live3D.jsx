@@ -2,14 +2,20 @@
 // poses of the same model show instead, so nothing waits and nothing jumps.
 import { useEffect, useRef, useState } from "react";
 import { getStage } from "./stage.js";
+import { perform, letters, canPlay, clearOfControls, WANT } from "./play.js";
+import { mayPlayAlone, played } from "./memory.js";
+
+let playedThisPage = "";   // at most one letter game by itself on a page
 
 export default function Live3D({ body, pose, size, onReady }) {
-  const host = useRef(null), stage = useRef(null), talk = useRef(0);
+  const host = useRef(null), stage = useRef(null), talk = useRef(0), trick = useRef(null), redo = useRef(null), still = useRef(0);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let live = true, release = null, timer = 0;
     const wake = () => stage.current?.wake();
+    const step = (e) => { if (e.target.closest?.(".gd-bar")) { still.current = Date.now(); trick.current?.stop(); } };
+    const clap = () => setTimeout(() => { stage.current?.wake(); stage.current?.play("clap"); }, 1500);
     const point = (e) => {
       const s = stage.current, el = host.current;
       if (!s?.owns(host) || !el) return;
@@ -27,9 +33,29 @@ export default function Live3D({ body, pose, size, onReady }) {
         setReady(true); onReady?.(true);
       };
       attach();
+      redo.current = attach;
+      // between steps: once the reader has sat with a step for a while, a letter from somewhere else (never the sentence
+      // being read; the chooser skips it) gets tugged out. Once a page, and never two pages running unasked.
+      const game = () => {
+        const el = host.current.closest(".gd-sprite");
+        if (!el || trick.current || playedThisPage === location.pathname || !canPlay() || !mayPlayAlone()) return;
+        const r = el.getBoundingClientRect();
+        const near = letters(document.querySelector("main"), { want: WANT.tug, skip: "[data-gd-chunk]" })
+          .filter((p) => clearOfControls(p, size))
+          .sort((a, b) => Math.hypot(a.rect.left - r.left, a.rect.top - r.top) - Math.hypot(b.rect.left - r.left, b.rect.top - r.top));
+        if (!near.length) return;
+        playedThisPage = location.pathname; played();
+        trick.current = perform(s, "tug", near[0], { x: r.left + scrollX, y: r.top + scrollY, size }, { body });
+        trick.current.done.then(() => { trick.current = null; if (live) attach(); });
+      };
+      still.current = Date.now();
       let n = 0;
       timer = setInterval(() => {
+        if (trick.current) return;
         if (!s.owns(host)) { if (!s.canvas.isConnected) attach(); return; }
+        const sat = Date.now() - still.current;
+        if (sat > 9000 && sat < 10100) game();
+        else if (sat > 16000 && sat < 17100) { s.play("think"); setTimeout(() => s.stop("think"), 2200); }
         if (s.idleFor() > 35000 && !s.anim.busy.includes("doze")) s.play("doze", { fade: 1.2 });
         else if (++n % 5 === 0 && s.idleFor() > 4000 && s.idleFor() < 35000) s.lookAt(0.05, -0.7, 1200);   // back to the sentence
       }, 1000);
@@ -38,9 +64,12 @@ export default function Live3D({ body, pose, size, onReady }) {
       window.addEventListener("scroll", wake, { passive: true });
       window.addEventListener("keydown", wake);
       document.addEventListener("click", poke, true);
+      document.addEventListener("click", step, true);
+      window.addEventListener("relish-guide-done", clap);
     }).catch((e) => console.warn("guide model:", e.message));
     return () => {
-      live = false; clearInterval(timer); clearTimeout(talk.current); release?.(); onReady?.(false);
+      live = false; clearInterval(timer); clearTimeout(talk.current); trick.current?.stop(); release?.(); onReady?.(false);
+      document.removeEventListener("click", step, true); window.removeEventListener("relish-guide-done", clap);
       window.removeEventListener("pointermove", point); window.removeEventListener("pointerdown", point);
       window.removeEventListener("scroll", wake); window.removeEventListener("keydown", wake);
       document.removeEventListener("click", poke, true);
@@ -54,7 +83,9 @@ export default function Live3D({ body, pose, size, onReady }) {
     if (pose === "speak") {
       s.wake();
       if (!s.anim.busy.includes("talk")) s.play("talk");
-      clearTimeout(talk.current); talk.current = setTimeout(() => s.stop("talk"), 420);
+      clearTimeout(talk.current);
+      // when the talking stops, a little point down at the words
+      talk.current = setTimeout(() => { s.stop("talk"); s.play("point", { x: 0.5, y: -0.9 }); talk.current = setTimeout(() => s.stop("point"), 900); }, 420);
     } else if (pose === "cheer") { s.wake(); s.play("cheer"); }
     else if (pose === "hop") {
       s.wake();

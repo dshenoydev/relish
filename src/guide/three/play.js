@@ -4,6 +4,7 @@
 import { Vector3 } from "three";
 import { makeLetter } from "./letter3d.js";
 import { burst } from "../moves.js";
+import { CRUMBS } from "./support.js";
 
 export const canPlay = () => !!(window.CSS?.highlights && window.Highlight);
 
@@ -185,7 +186,7 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
       await time.tween(360, (u) => { const b = Math.sin(u * Math.PI * 2) * (1 - u); l.at.y = y - Math.max(0, b) * 7; l.at.sy = 1 - Math.max(0, -b) * 0.3; l.at.sx = 1 + Math.max(0, -b) * 0.2; });
       Object.assign(l.at, { y, sx: 1, sy: 1, ry: 0, rx: 0 });
     };
-    const pop = (l) => burst(l.at.x, l.at.y, body, false, "#9cc055");
+    const pop = (l) => burst(l.at.x, l.at.y, body, false, CRUMBS[body]);
     const pluck = async (l) => {    // reach, take hold, pull: it resists, then gives
       stage.play("reach", dir());
       await time.tween(380);
@@ -303,3 +304,15 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
 }
 
 void Vector3;
+
+/** Would the guide, standing by this letter, sit on a button, a link or the bubble? Then pick another letter. */
+export function clearOfControls(pick, size) {
+  const cx = pick.rect.left + pick.rect.width / 2, side = cx - 0.83 * size > -0.18 * size ? 1 : -1;
+  const x = cx - (side > 0 ? 0.83 : 0.17) * size, y = pick.rect.top - 0.77 * size;
+  const me = { l: x + size * 0.25, r: x + size * 0.75, t: y + size * 0.16, b: y + size * 0.87 };
+  return ![...document.querySelectorAll("button, a[href], summary, .gd-bubble, .gd-bar")].some((el) => {
+    if (el.matches(".gd-poke")) return false;
+    const q = el.getBoundingClientRect();
+    return q.width && q.left < me.r && q.right > me.l && q.top < me.b && q.bottom > me.t;
+  }) && me.t > 60;
+}

@@ -7,6 +7,7 @@ import { getStage } from "./stage.js";
 import { perform, letters, canPlay, WANT } from "./play.js";
 import { mayPlayAlone, played, tapped } from "./memory.js";
 import { burst } from "../moves.js";
+import { CRUMBS } from "./support.js";
 
 const MET = "relish.guide.met";
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -116,7 +117,7 @@ export default function Greeting({ body, onWalk, onRead }) {
         const lean = inLoop ? spin - Math.PI : clamp(Math.atan2(Math.sin(spin - Math.PI), Math.cos(spin - Math.PI)) * 0.55, -0.6, 0.6);
         setAt(p, lean);
         s.turn.y = inLoop ? -0.3 : -0.55 * Math.sign(q.x - p.x || 1);
-        if ((puff += dt) > 0.09) { puff = 0; burst(p.x - Math.cos(a) * c * 0.3, top + p.y + Math.sin(a) * c * 0.3, body, false, "#9cc055"); }
+        if ((puff += dt) > 0.09) { puff = 0; burst(p.x - Math.cos(a) * c * 0.3, top + p.y + Math.sin(a) * c * 0.3, body, false, CRUMBS[body]); }
         if (u >= 1) { skidding = 1e-3; s.stop("fly"); s.play("skid", { cut: false }); }
       });
       const skip = () => { if (skidding < 0.7 && s.owns(host)) { window.removeEventListener("pointerdown", skip, true); arrive(); skidding = 9; } };
@@ -216,7 +217,7 @@ export default function Greeting({ body, onWalk, onRead }) {
       )}
       {say && !say.fallback && !leaving && (
         <aside ref={bubble} className="gd-hello" data-tail={say.tail} aria-label="Reading guide" data-no-gloss style={{ left: say.x, top: say.y, width: say.w, "--tail": `${say.at || 24}px` }}>
-          <p><b>Hi, I'm your guide.</b> Want me to walk you through this page, one bit at a time? Tap Next, no scrolling.</p>
+          <p><b>{first.current ? "Hi, I'm your guide." : "Good to see you again."}</b> Want me to walk you through this page, one bit at a time? Tap Next, no scrolling.</p>
           <div className="gd-offer-actions">
             <button type="button" className="gd-next" onClick={() => answer(true)}>Walk me through</button>
             <button type="button" className="gd-plain" onClick={() => answer(false)}>I'll read myself</button>

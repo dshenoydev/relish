@@ -29,6 +29,7 @@ import { Fold } from "../ui/Fold.jsx";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import NextStep from "./NextStep.jsx";
+import { FocusToggle, NextPart } from "../read/FocusMode.jsx";
 import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
 import { TalkEnd } from "./go/Talk.jsx";
@@ -194,6 +195,7 @@ export default function ArticlePage() {
       )}
 
       <div className="ar2-secs">
+        <FocusToggle />
         {a.sections.map((s, i) => {
           const full = fullSec[i] ?? fullAll;
           return (
@@ -204,6 +206,7 @@ export default function ArticlePage() {
               <SectionText steps={s.steps} real={words.real.sections[i].texts} cozy={words.cozy.sections[i].texts} k={`s${i}`}
                 full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} />
               {game && (game.after ?? 0) === i && <Game game={game} slug={a.slug} />}
+              <NextPart i={i} n={n} />
             </Fold>
           );
         })}

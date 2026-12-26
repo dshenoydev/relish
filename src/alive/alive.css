@@ -178,5 +178,12 @@ main .al-strip { padding: 0; } .al-strip-src { flex: 0 1 auto; } .al-strip-src[o
 .al-clip-trio { display: flex; flex-direction: column; }
 .al-clip-trio .al-clip-box { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; }
 .al-clip-trio .al-clip-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* Feather all four edges so the rendered ground never reads as a hard-cut rectangle (foods, body). */
+.al-clip-trio .al-clip-box img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
 .al-clip-caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 6px 12px 14px; list-style: none; text-align: center; font: 600 15px/1.35 var(--rl-sans); }
 .al-clip-caps li { opacity: 0; transition: opacity .4s; } .al-clip-caps li.is-in { opacity: 1; }

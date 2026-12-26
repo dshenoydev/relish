@@ -3,7 +3,6 @@
 import StoryPage from "../story/StoryPage.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
 import Peek from "./Peek.jsx";
-import Intro from "../intro/Intro.jsx";
 import Icon from "../ui/Icon.jsx";
 import PixelIcon from "../ui/PixelIcon.jsx";
 import { Link } from "react-router-dom";
@@ -38,7 +37,6 @@ export default function HomeNext() {
   return (
     <>
       <StoryPage nest={nest} />
-      <Intro />
     </>
   );
 }

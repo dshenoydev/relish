@@ -11,6 +11,7 @@ import { loadCard } from "./index.js";
 import Figure from "./figures.jsx";
 import "./refcards.css";
 import "../nutrients/deep/deep.css"; // the 3D viewer's own base styles (.dc-viewer, .dc-vbar); normally loaded only by the nutrient page
+import SourceButton from "../sources/SourceButton.jsx";
 
 const Viewer = lazy(() => import("../nutrients/deep/Viewer.jsx"));
 const Ctx = createContext(null);
@@ -39,8 +40,7 @@ function Cites({ src }) {
   return (
     <span className="rc-cites">
       {[...by.keys()].map((sid) => (
-        <button key={sid} type="button" className="rc-cite" aria-expanded={open === sid} aria-label={`Source ${order.get(sid)}: show the sentence this rests on`}
-          onClick={() => setOpen(open === sid ? null : sid)}>{order.get(sid)}</button>
+        <SourceButton key={sid} className="rc-cite" src={card.sources[sid]} label={`Source ${order.get(sid)}: ${card.sources[sid].title}. Opens here.`} quotes={[...new Set(by.get(sid))].filter((k) => card.sources[sid].quotes?.[k]).map((k) => card.sources[sid].quotes[k])}>{order.get(sid)}</SourceButton>
       ))}
       {open && (() => { const s = card.sources[open]; return (
         <span className="rc-quote" role="note">

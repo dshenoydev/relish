@@ -1,0 +1,125 @@
+{
+ "page": "article:find-the-protein",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "plan.0",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.0\"]",
+   "say": "At your next meal out, name the protein before you read anything else.",
+   "line": "Name the protein before reading anything else."
+  },
+  {
+   "id": "plan.1",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.1\"]",
+   "say": "Add one plant to that order: side salad, beans, sabzi or fruit.",
+   "line": "Add one plant to the order."
+  },
+  {
+   "id": "plan.2",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.2\"]",
+   "say": "No protein on offer? Make your next meal dal or eggs.",
+   "line": "No protein? Make the next meal dal or eggs."
+  },
+  {
+   "id": "point",
+   "kind": "point",
+   "chunk": "[data-g=\"point\"]",
+   "key": "[data-g=\"point\"]",
+   "say": "On any menu, find one protein first, then one plant. After that, order the rest of what you came for.",
+   "line": "Find one protein, then one plant, then order the rest."
+  },
+  {
+   "id": "proof",
+   "kind": "proof",
+   "chunk": "[data-g=\"proof\"]",
+   "key": "[data-g=\"proof\"] p",
+   "say": "Researchers scored the menus of eight big US fast-food chains for diet quality.",
+   "line": "Fast food menus barely improved in twelve years."
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "chunk": "[data-g=\"why\"]",
+   "key": "[data-g=\"why\"] p",
+   "say": "Protein nudges your gut to send fullness signals.",
+   "line": "Protein sends fullness signals. Vegetables take up room."
+  },
+  {
+   "id": "women",
+   "kind": "women",
+   "chunk": "[data-g=\"women\"]",
+   "key": "[data-g=\"women\"] p",
+   "say": "The fullness trial was 20 young women with overweight who usually skipped breakfast.",
+   "line": "The fullness trial was in young women."
+  },
+  {
+   "id": "part.0",
+   "kind": "part",
+   "part": 0,
+   "step": 4,
+   "chunk": "#part-1",
+   "open": "#part-1",
+   "key": "#part-1 [data-g=\"s0.4\"]",
+   "read": "find-the-protein:0",
+   "say": {
+    "sister": "Read protein and fibre; skip the rest.",
+    "quick": "Read protein and fibre only.",
+    "easy": "Look at protein and fibre.",
+    "playful": "Read protein and fibre; ignore the rest.",
+    "deep": "Protein and fibre are the useful lines here."
+   },
+   "line": "Read protein and fibre, skip the rest."
+  },
+  {
+   "id": "part.1",
+   "kind": "part",
+   "part": 1,
+   "step": 4,
+   "chunk": "#part-2",
+   "open": "#part-2",
+   "key": "#part-2 [data-g=\"s1.4\"]",
+   "read": "find-the-protein:1",
+   "say": {
+    "sister": "Italian: chicken, fish, beans or cheese for protein; tomato or vegetable sauce over cream; vegetable or chicken on the pizza.",
+    "quick": "Italian: chicken, fish, beans or cheese; tomato sauce over cream; vegetable or chicken pizza.",
+    "easy": "Italian: chicken, fish, beans or cheese for protein.",
+    "playful": "Italian: chicken, fish, beans or cheese; tomato or veg sauce over cream; veg or chicken on the pizza.",
+    "deep": "For Italian, nidirect suggests tomato or vegetable pasta sauces rather than cream, and pizza toppings such as vegetables, chicken or fish; beans or cheese supply protein, and a side salad adds the plant."
+   },
+   "line": "Every cuisine has a protein to find."
+  },
+  {
+   "id": "part.2",
+   "kind": "part",
+   "part": 2,
+   "step": 4,
+   "chunk": "#part-3",
+   "open": "#part-3",
+   "key": "#part-3 [data-g=\"s2.4\"]",
+   "read": "find-the-protein:2",
+   "say": {
+    "sister": "Eat the plant and the rest, and make the next meal dal or eggs.",
+    "quick": "Make the next meal dal or eggs.",
+    "easy": "Make your next meal dal or eggs.",
+    "playful": "Eat the plant and the rest, and make the next meal dal or eggs.",
+    "deep": "If no protein is on offer, eat the plant and the starch and make the next meal dal or eggs; one thin meal does not undo a pattern."
+   },
+   "line": "Eat the plant, then make the next meal dal."
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "chunk": ".ar2-care",
+   "key": ".ar2-care p",
+   "say": "Vegetarian, often eating out, and always tired or short of breath? Ask your doctor to check iron and B12, and ask for a registered dietitian referral. Food allergy: tell the server before you order, every time.",
+   "safe": true,
+   "line": "Vegetarian and always tired? Ask to check iron and B12."
+  }
+ ]
+}

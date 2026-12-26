@@ -10,6 +10,7 @@ import { WorldIcon, WorldToggle } from "./world.jsx";
 import { LensButton } from "./Lens.jsx";
 import MusicSwitch from "./MusicSwitch.jsx";
 import ActiveSwitch from "./ActiveSwitch.jsx";
+import { RouteIntro } from "../alive/TabIntro.jsx";
 import { RelishLogo } from "../logo";
 import Basket from "../insights/Basket.jsx";
 import "./ui.css";
@@ -30,6 +31,7 @@ export const MORE_LINKS = [
   ["/glossary", "info", "Glossary"],
   ["/for", "people", "Pages by audience"],
   ["/play", "play", "Arcade"],
+  ["/festivities", "spark", "Festivities"],
   ["/active", "spark", "Active mode"],
   ["/account", "user", "Account"],
 ];
@@ -75,6 +77,7 @@ function Menu({ label, icon, links, here, sections }) {
 
 export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS, className = "" }) {
   return (
+    <>
     <nav className={`rl-top rl-top-${tone}${extra ? " has-extra" : ""} ${className}`} aria-label="Relish" data-group="nav">
       <div className="rl-top-dock">
         <Link to="/" className="rl-top-home" aria-label="Relish home"><RelishLogo variant="pom" size={0.5} color="var(--rl-accent)" /></Link>
@@ -98,5 +101,7 @@ export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS
         </div>
       </div>
     </nav>
+    <RouteIntro />
+    </>
   );
 }

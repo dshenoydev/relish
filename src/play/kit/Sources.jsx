@@ -2,6 +2,7 @@
 // items: [{ label, url, quote?, note? }]. Build items from data (sources.json, atlas refs, DECK_SOURCE), never by hand.
 import SOURCES from "../data/sources.json";
 import EXTRACT from "../data/atlas-images.json";
+import SourceButton from "../../sources/SourceButton.jsx";
 const ATLAS_IMAGES = EXTRACT.images;
 
 export const SRC = Object.fromEntries(SOURCES.sources.map((s) => [s.id, s]));
@@ -26,7 +27,7 @@ export default function Sources({ items, intro, className = "" }) {
       <ul>
         {uniq.map((x) => (
           <li key={x.url + x.label}>
-            {x.url ? <a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a> : x.label}
+            {x.url ? <SourceButton className="src-link" src={{ url: x.url, title: x.label }} quotes={x.quotes}>{x.label}</SourceButton> : x.label}
             {x.quotes?.length > 0 && <ul className="pk-src-q">{x.quotes.map((q) => <li key={q}>“{q}”</li>)}</ul>}
             {x.note && <small> {x.note}</small>}
           </li>

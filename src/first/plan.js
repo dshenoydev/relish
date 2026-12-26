@@ -15,7 +15,9 @@ export const SHORT = {
   "d-busy": "No time, so I order in",
   "d-cook": "I don't really know how to cook",
 };
-// two per screen, from public/tour/
+// the 3D object inside the ring of fruit pieces, per screen (public/tour/)
+export const CENTRE = { why: "thali", everyday: "tomato", family: "mango", health: "greens", weight: "greens", "food-feelings": "chai", life: "chai", curious: "lens" };
+// the older pairs (kept for the /start page and the check script)
 export const OBJECTS = {
   why: ["mango", "thali"], everyday: ["tomato", "chai"], family: ["thali", "greens"], health: ["greens", "lens"],
   weight: ["greens", "tomato"], "food-feelings": ["chai", "mango"], life: ["chai", "greens"], answer: ["book", "mango"],

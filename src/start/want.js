@@ -19,3 +19,11 @@ export function wantStart() {
   const s = load();
   return !s.seen && !s.tour;
 }
+
+// The landing after the last answer (src/first/First.jsx -> src/first/Arrival.jsx). Kept for this tab only.
+const ARRIVE = "relish.arrive";
+export function setArrival(a) { try { sessionStorage.setItem(ARRIVE, JSON.stringify({ ...a, t: Date.now() })); } catch {} }
+export function getArrival() { try { return JSON.parse(sessionStorage.getItem(ARRIVE) || "null"); } catch { return null; } }
+export function clearArrival() { try { sessionStorage.removeItem(ARRIVE); } catch {} }
+/** true for a few seconds after the first-visit path sent the reader to `pathname`: that page skips its own intro. */
+export function arriving(pathname) { const a = getArrival(); return !!a && a.to === pathname && Date.now() - a.t < 6000; }

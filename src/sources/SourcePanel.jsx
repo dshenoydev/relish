@@ -1,0 +1,163 @@
+// The source panel: a source opens HERE first. Title, authors, journal and year, what kind of study it is and who was
+// in it, our plain sentences on what it found and what it cannot show, the sentence on this page that rests on it,
+// and how we read it. One clearly labelled button leaves the site. Words inside are glossary terms like anywhere else;
+// their cards stack above the panel (z-index 1000+, the panel sits at 950).
+// Nothing here is written from memory: every field comes from the record (PubMed, Europe PMC or Crossref) or from a
+// summary that a second reader checked against the source. A summary that is not checked yet is not shown.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import Icon from "../ui/Icon.jsx";
+import { glossify } from "../glossary/glossify.jsx";
+import { closeSource, hostOf, loadRecord } from "./store.js";
+
+const READ = {
+  FULL: ["We read the whole paper", "Methods, results and tables, not only the summary at the top."],
+  PART: ["We read part of the paper", "The parts that were free to open."],
+  ABSTRACT: ["We read the abstract only", "The abstract is the short summary at the top of a paper. The full text was not free to open, so treat the detail with care."],
+  "NOT READ": ["We could not open this one", "It is listed so you can check it yourself."],
+};
+const NOTICE = {
+  retracted: ["Retracted", "The journal has withdrawn this paper. Do not rely on it."],
+  concern: ["Expression of concern", "The journal has raised a concern about this paper."],
+  corrected: ["Corrected after publication", "The journal published a correction to this paper."],
+  updated: ["Updated", "A newer version of this paper exists."],
+};
+const AGE = { "Infant, Newborn": "newborns", Infant: "babies", "Child, Preschool": "young children", Child: "children", Adolescent: "teenagers", "Young Adult": "young adults",
+  Adult: "adults", "Middle Aged": "middle-aged adults", Aged: "older adults", "Aged, 80 and over": "people over 80", Pregnancy: "pregnant women" };
+const SPECIES = { Mice: "mice", Rats: "rats", Swine: "pigs", Dogs: "dogs", Rabbits: "rabbits" };
+
+function people(a = []) {
+  const name = (x) => x.group || `${x.family}${x.initials ? " " + x.initials : ""}`;
+  if (a.length <= 6) return a.map(name).join(", ");
+  return `${a.slice(0, 5).map(name).join(", ")} and ${a.length - 5} others`;
+}
+
+/** "Women and men; adults, older adults", from the index tags only. */
+function whoLine(w) {
+  if (!w) return "";
+  if (w.animals) return `Animals${w.species ? ` (${SPECIES[w.species] || w.species.toLowerCase()})` : ""}, not people`;
+  if (!w.humans) return "";
+  const sex = w.female && w.male ? "Women and men" : w.female ? "Women only" : w.male ? "Men only" : "People (sex not tagged)";
+  const ages = [...new Set((w.ages || []).map((x) => AGE[x]).filter(Boolean))];
+  return ages.length ? `${sex}; ${ages.join(", ")}` : sex;
+}
+
+const READ_ALIAS = { "full text": "FULL", full: "FULL", abstract: "ABSTRACT", "abstract only": "ABSTRACT" };
+
+export default function SourcePanel({ src, rest, quotes = [] }) {
+  const [state, setState] = useState({ r: undefined, failed: false });
+  const box = useRef(null);
+  const seen = useMemo(() => new Map(), [src.url]);
+  const g = (text, k) => glossify(text, { seen, key: k, budget: { left: 6 } });
+
+  useEffect(() => {
+    let on = true;
+    loadRecord(src.url).then((r) => on && setState({ r, failed: false })).catch(() => on && setState({ r: null, failed: true }));
+    return () => { on = false; };
+  }, [src.url]);
+
+  useEffect(() => { box.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => {
+    const key = (ev) => {
+      if (ev.key === "Escape") { ev.preventDefault(); closeSource(); return; }
+      if (ev.key !== "Tab" || !box.current) return;
+      if (document.activeElement?.closest?.(".gl-pop")) return; // a word card is open on top: it keeps its own focus
+      const f = [...box.current.querySelectorAll("button, a[href], summary, [tabindex]:not([tabindex='-1'])")].filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1], at = document.activeElement;
+      if (ev.shiftKey && (at === first || at === box.current)) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && at === last) { ev.preventDefault(); first.focus(); }
+      else if (!box.current.contains(at)) { ev.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, []);
+
+  const r = state.r;
+  const title = r?.title || src.title || r?.ourTitle || "Source";
+  const scholarly = r ? !!r.scholarly : !!(src.authors && src.venue);
+  const host = hostOf(src.url);
+  const readKey = r?.read || READ_ALIAS[String(src.read || "").toLowerCase()] || src.read;
+  const read = readKey === "DATABASE" ? ["We opened the database record", "This is an entry in a public database, not a paper."] : READ[readKey];
+  const byline = r?.authors?.length ? people(r.authors) : typeof src.authors === "string" ? src.authors : "";
+  const venue = r?.journalFull || r?.journal || src.venue || src.publisher || "", year = r?.year || src.year || "";
+  const notices = [...new Map((r?.notices || []).map((n) => [n.kind, n])).values()].sort((a, b) => Object.keys(NOTICE).indexOf(a.kind) - Object.keys(NOTICE).indexOf(b.kind));
+  const s = r?.summary;
+  const who = s?.who || whoLine(r?.who);
+  const kind = s?.kindPlain || r?.studyKind;
+  // a PubMed link is the catalogue page (abstract and links onward), so the button says that and not "full article"
+  const leave = /(^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/.test(host) ? "Open its PubMed page" : scholarly ? "Show me the full article" : "Open the original page";
+
+  return createPortal(
+    <div className="src-back" onPointerDown={(ev) => { if (ev.target === ev.currentTarget) closeSource(); }}>
+      <div ref={box} className="src-panel" role="dialog" aria-modal="true" aria-labelledby="src-title" tabIndex={-1}>
+        <div className="src-head">
+          <span className="src-chip"><Icon name="source" size={14} /> {scholarly ? "Study" : "Source"}</span>
+          <button type="button" className="src-close" aria-label="Close and go back to the page" onClick={closeSource}><Icon name="close" size={20} /></button>
+        </div>
+
+        {notices.map((n) => (
+          <p key={n.kind} className={`src-flag is-${n.kind}`} role={n.kind === "retracted" ? "alert" : undefined}>
+            <b>{NOTICE[n.kind][0]}.</b> {NOTICE[n.kind][1]}{n.where ? <span className="src-flag-w"> Notice: {n.where}</span> : null}
+          </p>
+        ))}
+
+        <h2 id="src-title" className="src-title">{title}</h2>
+        {r === undefined && <p className="src-wait" aria-busy="true">Fetching the record…</p>}
+        {byline && <p className="src-by">{byline}</p>}
+        {(venue || year || host) && (
+          <p className="src-where">{venue ? <>Published in <i>{venue}</i>{year ? `, ${year}` : ""}</> : <>Published by <b>{host}</b>{year ? `, ${year}` : ""}</>}</p>
+        )}
+
+        {s?.found && (
+          <section className="src-sum" aria-label="Our summary">
+            <p><b className="src-lab is-found">What it found</b> {g(s.found, "found")}</p>
+            {s.limits && <p><b className="src-lab is-limit">What it cannot show</b> {g(s.limits, "limits")}</p>}
+          </section>
+        )}
+        {r && !s?.found && <p className="src-pending">Our plain summary of this source is still being checked against the source itself. Until it passes, you see only the record.</p>}
+        {r === null && !state.failed && !byline && !quotes.length && <p className="src-pending">We hold no fuller record for this link yet. The title above is the one this page gives it.</p>}
+        {state.failed && <p className="src-pending">The record did not load. The title above is the one this page gives it.</p>}
+
+        {rest.length > 0 && (
+          <section className="src-rest" aria-label="What on this page rests on it">
+            <h3>The sentence on this page that rests on it</h3>
+            {rest.map((t, i) => <blockquote key={i}>{g(t, `rest${i}`)}</blockquote>)}
+          </section>
+        )}
+
+        {quotes.length > 0 && (
+          <section className="src-rest is-quote" aria-label="The passage in the source">
+            <h3>The passage in the source we relied on</h3>
+            {quotes.map((q, i) => <blockquote key={i}>“{q.quote}”{q.loc ? <small> ({String(q.loc).replace("|", ", ")})</small> : null}</blockquote>)}
+          </section>
+        )}
+
+        {(kind || who || read) && (
+          <dl className="src-facts">
+            {kind && <div><dt>Kind of study</dt><dd>{g(kind, "kind")}</dd></div>}
+            {who && <div><dt>Who was in it</dt><dd>{g(who, "who")}{!s?.who && <small> (from the index tags on PubMed, the public catalogue of medical papers)</small>}</dd></div>}
+            {read && <div><dt>How we read it</dt><dd><b>{read[0]}.</b> {read[1]}</dd></div>}
+          </dl>
+        )}
+
+        {r?.abstract ? (
+          <details className="src-abs">
+            <summary>Read the abstract <span className="src-abs-hint">(the authors' own summary)</span></summary>
+            <p>{r.abstract}</p>
+            <p className="src-credit">From: {people(r.authors)}. “{r.title}.” <i>{r.journalFull || r.journal}</i>, {r.year}. Shared by the authors under a Creative Commons {r.abstractLicence === "CC0" ? "CC0 dedication" : "Attribution (CC BY) licence"}; the licence version is on the article. Words reproduced unchanged; formatting removed.</p>
+          </details>
+        ) : r?.hasAbstract ? <p className="src-noabs">The abstract is on the publisher's page. Its licence does not let us copy it here.</p> : null}
+
+        <div className="src-foot">
+          <a className="src-leave" href={src.url} target="_blank" rel="noopener noreferrer">
+            {leave} <Icon name="external" size={16} />
+          </a>
+          <p className="src-leave-note">Leaves Relish. Opens {host || "the publisher's site"} in a new tab.{/pubmed\.ncbi/.test(host) ? " PubMed is the public catalogue of medical papers; its page links on to the full article." : ""}</p>
+          <button type="button" className="src-stay" onClick={closeSource}>Back to the page</button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}

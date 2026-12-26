@@ -13,6 +13,7 @@ import { useLocation } from "react-router-dom";
 import { sceneFor } from "./scenes.js";
 import { draw, palette, preload, FULL, SHORT } from "./engine.js";
 import Tour from "./Tour.jsx";
+import { arriving } from "../start/want.js";
 import "./tabintro.css";
 
 const KEY = "relish.tabintro.v1";
@@ -42,7 +43,8 @@ export default function TabIntro() {
 
   // decide what to play when the address changes
   useEffect(() => {
-    const found = sceneFor(pathname), q = query().get("tabintro");
+    // a reader the first-visit path has just landed here has had their opening: this page's own intro waits for next time
+    const found = sceneFor(pathname), q = query().get("tabintro") || (arriving(pathname) ? "0" : null);
     const key = found?.key || pathname;
     document.documentElement.dataset.intro = found ? key : "";
     const same = last.current === key; last.current = key;

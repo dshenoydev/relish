@@ -32,6 +32,7 @@ import NextStep from "./NextStep.jsx";
 import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
 import { TalkEnd } from "./go/Talk.jsx";
+import { isQuiet } from "../guide/quiet.js";
 import { glossify } from "../glossary/glossify";
 import "./reader.css";
 
@@ -63,6 +64,16 @@ function useArticle(slug) {
     return () => { live = false; };
   }, [slug]);
   return state.slug === slug ? state : { slug, a: null, ov: null, missing: false };
+}
+
+/** Every sentence on the page that rests on one source (for the source panel opened from the list at the end). */
+function restOn(a, url) {
+  const R = a.refs || {}, out = [];
+  const is = (x) => ((typeof x === "string" ? R[x] : x) || {}).url === url;
+  for (const k of ["proof", "why", "women"]) if ((a.arc?.[k]?.src || []).some(is)) out.push(a.arc[k].text);
+  for (const s of a.sections || []) for (const st of s.steps || []) if (st.fact && is(st.fact.src)) out.push(st.text);
+  for (const it of a.checkpoint?.items || []) if (is(it.src)) out.push(it.why);
+  return [...new Set(out.filter(Boolean))];
 }
 
 /** Resolve "refId" strings to { title, url } so steps and checkpoint items can link their source. */
@@ -214,7 +225,7 @@ export default function ArticlePage() {
         <Fold id="ar-take" icon={<WorldIcon name="list" size={20} />} title="Take it with you" preview={a.takeaway?.title || "Checklist, shopping list and reminders."}>
           <Takeaway a={a} />
         </Fold>
-        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} words={JSON.stringify(a.sections).split(" ").length} />
+        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} noPoints={isQuiet(a)} words={JSON.stringify(a.sections).split(" ").length} />
         <ArticleNudge slug={slug} />
         <AgentsCant />
         <TalkEnd a={a} />
@@ -226,7 +237,7 @@ export default function ArticlePage() {
         )}
         {refs.length > 0 && (
           <Fold id="sources" icon={<WorldIcon name="source" size={20} />} title={`Sources (${refs.length})`} preview="Every study and guideline this article cites.">
-            <ol className="ar2-sources">{refs.map(([id, r]) => <li key={id}><Src src={r} /></li>)}</ol>
+            <ol className="ar2-sources">{refs.map(([id, r]) => <li key={id}><Src src={r} rest={restOn(a, r.url)} /></li>)}</ol>
           </Fold>
         )}
         <p className="ar2-fine ar2-disclaim">Relish explains food; it doesn't diagnose or treat. If something here doesn't fit your body or your medicines, your doctor wins. Illustrations were made with Google Gemini from our own briefs; they decorate and claim nothing.</p>

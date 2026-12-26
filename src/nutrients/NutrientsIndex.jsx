@@ -9,6 +9,7 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, today } from "./lib.js";
+import TabIntro from "../alive/TabIntro.jsx";
 import "./nutrients.css";
 
 const glyph = (n) => n.symbol || n.name.replace(/^(Vitamin |Omega-3 )/, "").replace(/[^A-Za-z0-9]/g, "").slice(0, 3);
@@ -62,6 +63,7 @@ export default function NutrientsIndex() {
             ))}
           </div>
         )}
+        <TabIntro key={tab} id={`nutrients-${tab}`} />
         <div id="np-list" role="tabpanel" className="np-cards">
           <MoreList items={shown} initial={3} label={<W real="Show more" cozy="Show me more" />}
             render={(n) => <NutrientCard key={n.id} n={n} />} />

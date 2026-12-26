@@ -160,7 +160,6 @@ export default function PlatePage() {
 
   const preset = PRESETS.find((p) => JSON.stringify(p.on) === JSON.stringify(s.on));
   const pattern = (PATTERNS.find(([k]) => k === s.pattern)?.[1] || "").toLowerCase();
-  const who = `${s.sex === "female" ? "woman" : "man"}, ${s.age}, ${s.weightKg} kg, ${s.heightCm} cm, eats ${pattern === "everything" ? "everything" : pattern}`;
   const openRecipes = () => {
     const el = document.getElementById("recipes");
     if (!el) return;
@@ -185,7 +184,7 @@ export default function PlatePage() {
             </Link>
             <div className="pl-folds">
               <Fold id="adjust" icon="user" title={{ real: "Adjust for you", cozy: "Make it yours" }}
-                preview={{ real: `Built for a guess: ${who}. Change anything and it rebuilds.`, cozy: `My guess: ${who}. Fix anything!` }}>
+                preview={{ real: "Built for a guess: a default adult.", cozy: "My guess: a default adult." }}>
                 <Knobs s={s} set={set} preset={preset} onMore={openRecipes} />
               </Fold>
               <Fold id="todo" icon="spark" title={{ real: "What to do with it", cozy: "Your game plan" }}

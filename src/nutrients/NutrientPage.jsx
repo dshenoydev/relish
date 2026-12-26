@@ -14,10 +14,13 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w, WorldImage } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, loadNutrient } from "./lib.js";
+import TabIntro from "../alive/TabIntro.jsx";
+import NutrientRead from "./NutrientRead.jsx";
 import { GlossaryScope, Glossed } from "../glossary/glossify";
 import Icon from "../ui/Icon.jsx";
 import { cardForNutrient, loadCard } from "../refcards/index.js";
 import "./nutrients.css";
+import SourceButton from "../sources/SourceButton.jsx";
 
 // reference card (docs/card-depth-schema.md): tap the name and its carousel and tap-to-deepen layers open under the head
 const RefCard = lazy(() => import("../refcards/RefCard.jsx"));
@@ -218,7 +221,7 @@ function Deep({ n }) {
             ))}</>
         )}
         {d.deeper.map((x, i) => (<div key={i}><h3 className="np-h3">{x.title}</h3><P text={x.body} ids={x.refs} /></div>))}
-        {d.links.length > 0 && <p className="np-muted">Read further: {d.links.map((l, i) => <span key={i}>{i ? " · " : ""}<a href={l.url} target="_blank" rel="noreferrer">{l.label}</a></span>)}</p>}
+        {d.links.length > 0 && <p className="np-muted">Read further: {d.links.map((l, i) => <span key={i}>{i ? " · " : ""}<SourceButton className="src-link" src={{ url: l.url, title: l.label }}>{l.label}</SourceButton></span>)}</p>}
       </div>
     </Fold>
   );
@@ -233,7 +236,7 @@ function Sources({ refs }) {
         {refs.map((r) => (
           <li key={r.n} id={`src-${r.n}`}>
             <span className={`np-tier np-tier-${r.tier}`}>{r.tierLabel}</span>
-            <a href={r.url} target="_blank" rel="noreferrer">{r.title}</a>
+            <SourceButton className="src-link" src={r}>{r.title}</SourceButton>
             {(r.publisher || r.year) && <span className="np-muted"> · {[r.publisher, r.year].filter(Boolean).join(", ")}</span>}
           </li>
         ))}
@@ -288,6 +291,7 @@ export default function NutrientPage() {
       <main className="rl-narrow np-article" aria-busy={!n}>
         {n ? (
           <GlossaryScope resetKey={id}>
+            <TabIntro key={n.id} n={n} />
             <Layers n={n} />
             <Deep3 id={id} />
             <div className="np-folds">
@@ -299,6 +303,7 @@ export default function NutrientPage() {
               <Link to="/plate"><W real="The plate" cozy="Build your plate" /></Link>
               <a href={`/atlas#n=${n.id}`}><W real="In the full atlas" cozy="See it in the big atlas" /></a>
             </nav>
+            <NutrientRead id={n.id} name={n.name} />
           </GlossaryScope>
         ) : <div className="np-skeleton" />}
       </main>

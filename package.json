@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/accounts/build-sensitive.mjs && node scripts/articles/build-catalog.mjs && node scripts/nutrients/build-nutrients.mjs",
+    "prebuild": "node scripts/accounts/build-sensitive.mjs && node scripts/articles/build-catalog.mjs && node scripts/nutrients/build-nutrients.mjs && node scripts/articles/build-go-data.mjs",
     "build": "vite build && node scripts/seo/prerender.mjs",
     "check:seo": "node scripts/seo/check-prerender.mjs",
     "check:all": "node scripts/check-all.mjs",
+    "test:go": "node scripts/articles/build-go-data.mjs && node scripts/articles/test-go.mjs",
     "check:articles":"node scripts/articles/check-articles.mjs",
     "test:rules": "node scripts/accounts/test-rules.mjs",
     "test:active": "node scripts/active/check-active.mjs && node scripts/active/test-match.mjs && node scripts/active/test-api.mjs",

@@ -10,6 +10,8 @@
     "check:all": "node scripts/check-all.mjs",
     "test:go": "node scripts/articles/build-go-data.mjs && node scripts/articles/test-go.mjs",
     "check:articles":"node scripts/articles/check-articles.mjs",
+    "build:kitchen": "node scripts/articles/build-kitchen.mjs",
+    "check:kitchen": "node scripts/articles/check-kitchen.mjs",
     "test:rules": "node scripts/accounts/test-rules.mjs",
     "test:active": "node scripts/active/check-active.mjs && node scripts/active/test-match.mjs && node scripts/active/test-api.mjs",
     "test:builder": "node scripts/plate/test-builder.mjs && node scripts/plate/test-plan-model.mjs && node scripts/plate/test-suggest.mjs && node scripts/plate/test-dish.mjs && node scripts/plate/test-combos.mjs && node scripts/plate/test-pantry.mjs",

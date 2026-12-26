@@ -121,6 +121,8 @@
 .rl-menu > summary { list-style: none; }
 .rl-menu > summary::-webkit-details-marker { display: none; }
 .rl-menu[open] > summary { color: var(--rl-ink); background: color-mix(in srgb, var(--rl-ink) 6%, transparent); }
+/* A closed menu's popover still lays out in Chrome and widened the page on 320-360 px phones; remove it until open. */
+.rl-menu:not([open]) > .rl-menu-pop { display: none; }
 .rl-menu-pop { position: absolute; right: 0; top: calc(100% + 8px); min-width: 15rem; padding: 6px; margin: 0;
   background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); box-shadow: 0 12px 32px rgba(22, 33, 27, .12);
   animation: rl-fade .15s ease-out; }
@@ -144,6 +146,9 @@ a.rl-music-menu { text-decoration: none; box-sizing: border-box; }
 .rl-top.has-extra .rl-top-row .rl-key { padding: 0 9px; }
 @media (max-width: 1200px) { .rl-top.has-extra .rl-top-row { display: none; } .rl-top.has-extra .rl-top-phone { display: block; } .rl-top.has-extra .rl-top-home { margin-right: auto; } }
 @media (max-width: 980px) { .rl-top-row { display: none; } .rl-top-phone { display: block; } .rl-top-home { margin-right: auto; } }
+/* 320-380 px phones: the dock's items together were wider than the screen, pushing the menu button off the edge. */
+@media (max-width: 380px) { .rl-top-dock { gap: 4px; padding: 6px 8px; } .rl-top-home { margin-right: 0; } .rl-top-home .relish-word { font-size: 22px !important; } }
+@media (max-width: 340px) { .rl-top-dock { gap: 2px; padding: 6px; } .rl-top-phone .rl-key > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 .rl-top-dark { --rl-paper: #14130f; --rl-ink: #f3efe6; --rl-muted: #b9b3a6; --rl-line: #2c2a24; --rl-accent: #9fd3ae; --rl-accent-soft: #1f2b23; --rl-card: #1b1a16; }
 @media (max-width: 760px) {
   .rl-top-dock { padding: 6px 12px; min-height: 56px; }

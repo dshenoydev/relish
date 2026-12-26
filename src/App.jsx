@@ -72,7 +72,7 @@ export default function App() {
     <Calm />
     <Suspense fallback={null}><Guide /></Suspense>
     <ReadMarks />
-    <Christmas />
+    <Christmas card={pathname === "/"} />
     <Routes>
       <Route path="/" element={L(<Home />)} />
       <Route path="/home-next" element={L(<HomeNext />)} />

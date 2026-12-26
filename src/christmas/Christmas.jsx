@@ -20,7 +20,8 @@ const FLAKES = Array.from({ length: 18 }, (_, i) => ({ left: (i * 37) % 100, del
 function read(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function write(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
 
-export default function Christmas() {
+// The party card shows on the home page only, and never on a phone, where it covered the text being read.
+export default function Christmas({ card = false }) {
   const [hidden, setHidden] = useState(() => read(KEY) === "1");
   if (new Date() >= ENDS || hidden) return null;
   const calm = Number(document.documentElement.dataset.calm || read("relish.calm") || 0) >= 1;
@@ -35,12 +36,12 @@ export default function Christmas() {
           ))}
         </div>
       )}
-      <aside className="xmas-card" aria-labelledby="xmas-t">
+      {card && <aside className="xmas-card" aria-labelledby="xmas-t">
         <h2 id="xmas-t">Cook for a party</h2>
         <p className="xmas-sub">Eight dishes that feed a table. Recipe pages open here as the bank grows.</p>
         <ul>{PARTY.map((n) => <li key={n}>{n}</li>)}</ul>
         <button type="button" className="xmas-x" onClick={() => { write(KEY, "1"); setHidden(true); }}>Hide for now</button>
-      </aside>
+      </aside>}
     </>
   );
 }

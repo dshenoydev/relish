@@ -79,15 +79,20 @@ function indexFor(page) {
   if (!indexes.has(k)) indexes.set(k, fetch(`/audio/${k}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
   return indexes.get(k);
 }
+const wholes = new Map();   // page -> Blob, when the host ignores Range and sends the whole file (Cloudflare Pages does): fetched once, then sliced
 async function clipUrl(page, text) {
   if (!page) return null;
   const idx = await indexFor(page), id = await clipId(text), at = idx && id ? idx[id] : null;
   if (!at) return null;
+  const k = `${audioLang()}/${page}`, mk = (b) => URL.createObjectURL(new Blob([b], { type: "audio/mpeg" }));
   try {
-    const r = await fetch(`/audio/${audioLang()}/${page}.mp3`, { headers: { Range: `bytes=${at[0]}-${at[1] - 1}` } });
+    if (wholes.has(k)) return mk((await wholes.get(k)).slice(at[0], at[1]));
+    const r = await fetch(`/audio/${k}.mp3`, { headers: { Range: `bytes=${at[0]}-${at[1] - 1}` } });
     if (!r.ok) return null;
-    let b = await r.blob(); if (r.status === 200) b = b.slice(at[0], at[1]);
-    return URL.createObjectURL(new Blob([b], { type: "audio/mpeg" }));
+    const b = await r.blob();
+    if (r.status === 206) return mk(b);
+    wholes.set(k, Promise.resolve(b));
+    return mk(b.slice(at[0], at[1]));
   } catch { return null; }
 }
 // the reader wants the recorded voice unless they picked a device voice

@@ -11,6 +11,10 @@
     <meta property="og:title" content="Relish — Eat with evidence" />
     <meta property="og:description" content="Evidence-first whole-foods nutrition, South Asian-first. Every claim cited. No supplements, no ads." />
     <meta property="og:image" content="/story/title-fruit.webp" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1F3D2E" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,9 +24,10 @@
     <script>try{var w=localStorage.getItem("relish.world");document.documentElement.dataset.world=(w==="cozy"||w==="real")?w:"real"}catch(e){document.documentElement.dataset.world="real"}</script>
       <script>(function(){try{if(localStorage.getItem("relish.still")!=="1")return}catch(e){return}document.documentElement.dataset.still="1";var o=window.matchMedia.bind(window);window.matchMedia=function(q){if(!/prefers-reduced-motion/.test(q))return o(q);var m=/no-preference/.test(q)?false:true;return{matches:m,media:q,onchange:null,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return false}}}})()</script>
     <style>html[data-still="1"],html[data-still="1"] *,html[data-still="1"] *::before,html[data-still="1"] *::after{animation-delay:0s!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}</style>
+    <style>.rl-boot{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:6px;background:#F4EDDD;color:#1F3D2E;font:600 15px/1.3 system-ui,sans-serif}.rl-boot img{border-radius:22px;animation:rl-boot-bob 1.6s ease-in-out infinite}.rl-boot p{margin:6px 0 0;font:400 30px Georgia,serif}.rl-boot span{opacity:.75}@keyframes rl-boot-bob{50%{transform:translateY(-8px) rotate(-3deg)}}@media (prefers-reduced-motion:reduce){.rl-boot img{animation:none}}html[data-still="1"] .rl-boot img{animation:none}</style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="rl-boot" role="status" aria-live="polite"><img src="/icon-192.png" width="96" height="96" alt="" /><p>Relish</p><span>Plating it up&hellip;</span></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

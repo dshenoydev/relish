@@ -3,11 +3,11 @@
 //   <TabIntro id="/plate" />      by route; TopBar renders this for every page (RouteIntro)
 //   <TabIntro id="nutrients-minerals" />   sub-tabs; <TabIntro id="nutrient" n={data} /> one nutrient
 // ?intros=0 keeps them folded (screenshots), ?intros=1 plays them again. Sources are listed under each intro.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
 import { W } from "../ui/world.jsx";
-import { useSeen } from "./kit.jsx";
+import { useSeen, IntroCtx, useReducedMotion } from "./kit.jsx";
 import { PlateScene, BowlScene, BallScene, VITAMINS, MINERALS, FillScene, fillData, ReadScene, DiyaScene, TrioScene, ClipTrioScene, FACTS } from "./scenes.jsx";
 import DATA from "./data.json";
 
@@ -63,6 +63,28 @@ export default function TabIntro({ id, n }) {
   const [run, setRun] = useState(0);
   const [ref, seen] = useSeen();
   const [hold, setHold] = useState(false);   // true after 1.6 s of playing, until the reader scrolls (scroll-to-continue)
+  const calm = useReducedMotion();
+  // the caption the intro is on (999 = the last one: reduced motion starts at the end, as a still), how many captions the
+  // scene has, and whether auto-play still runs (the reader's first step turns it off until the intro is replayed)
+  const [stage, setStage] = useState(0);
+  const [count, setCount] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const cur = Math.max(0, Math.min(stage, count - 1));
+  const curRef = useRef(cur);
+  curRef.current = cur;
+  const step = (d) => {
+    const c = curRef.current;
+    const to = Math.max(0, Math.min(c + d, count - 1));
+    if (to === c) return;
+    setStage(to);
+    setAuto(false);
+  };
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const autoRef = useRef(auto);
+  autoRef.current = auto;
+  const countRef = useRef(count);
+  countRef.current = count;
   const done = () => window.dispatchEvent(new CustomEvent("relish:tabintro-done", { detail: { key } }));   // the pointer tour waits for this
   useEffect(() => { if (open && it) mark(key); }, [key]);   // eslint-disable-line react-hooks/exhaustive-deps
   // once per mount: a folded intro hands over to the tour at once; an open one after its first 9 s
@@ -77,6 +99,8 @@ export default function TabIntro({ id, n }) {
     window.addEventListener("relish:tabintro-replay", r);
     return () => window.removeEventListener("relish:tabintro-replay", r);
   }, []);
+  // every (re)play starts at the first caption, or at the end when the reader asked for reduced motion, and auto-plays
+  useEffect(() => { setStage(calm ? 999 : 0); setAuto(true); }, [run, calm]);
   // scroll-to-continue: it plays on its own for 1.6 s, then waits; any scroll lets it run on
   useEffect(() => {
     if (!open) return undefined;
@@ -86,13 +110,75 @@ export default function TabIntro({ id, n }) {
     window.addEventListener("scroll", k, { passive: true });
     return () => { clearTimeout(t); window.removeEventListener("scroll", k); };
   }, [open, run]);
+  // Rewind: while the intro is on screen at the top, a scroll UP (wheel up, a finger dragged down), the Up key or the
+  // Back button runs it back one caption. Scrolling DOWN is unchanged. Once the first caption is reached, the page scrolls
+  // as usual; at the top of the page, a drag down on the first caption is held so it does not pull the page to refresh.
+  useEffect(() => {
+    if (!open) return undefined;
+    const inZone = () => {
+      const r = ref.current && ref.current.getBoundingClientRect();
+      return !!r && r.top > -60 && r.top < window.innerHeight * 0.5;
+    };
+    let lastStep = 0;
+    const back = (d = -1) => {
+      const now = Date.now();
+      if (now - lastStep < 350) return;   // one caption per gesture, not one per trackpad event
+      lastStep = now;
+      stepRef.current(d);
+    };
+    let lastY = null;
+    let acc = 0;
+    // once the reader has taken over, scrolling down walks forward one caption at a time (the page scrolls on past the last)
+    const canFwd = () => !autoRef.current && curRef.current < countRef.current - 1;
+    const wheel = (e) => {
+      if (!inZone()) return;
+      if (e.deltaY < 0 && curRef.current > 0) { e.preventDefault(); back(); }
+      else if (e.deltaY > 0 && canFwd()) { e.preventDefault(); back(1); }
+    };
+    const tStart = (e) => { lastY = e.touches.length ? e.touches[0].clientY : null; acc = 0; };
+    const tMove = (e) => {
+      if (lastY == null || !e.touches.length) return;
+      const y = e.touches[0].clientY;
+      const dy = y - lastY;
+      lastY = y;
+      if (!inZone()) return;
+      if (dy > 0) {
+        if (curRef.current > 0) { e.preventDefault(); acc += dy; if (acc > 28) { acc = 0; back(); } }
+        else if (window.scrollY <= 0) e.preventDefault();
+      } else if (dy < 0 && canFwd()) {
+        e.preventDefault(); acc += dy; if (acc < -28) { acc = 0; back(1); }
+      }
+    };
+    const tEnd = () => { lastY = null; };
+    const onKey = (e) => {
+      if (!inZone()) return;
+      const t = e.target;
+      if (t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable)) return;
+      if (e.key === "ArrowUp" && curRef.current > 0) { e.preventDefault(); stepRef.current(-1); }
+      else if (e.key === "ArrowDown" && canFwd()) { e.preventDefault(); stepRef.current(1); }
+    };
+    window.addEventListener("wheel", wheel, { passive: false });
+    window.addEventListener("touchstart", tStart, { passive: true });
+    window.addEventListener("touchmove", tMove, { passive: false });
+    window.addEventListener("touchend", tEnd, { passive: true });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", wheel);
+      window.removeEventListener("touchstart", tStart);
+      window.removeEventListener("touchmove", tMove);
+      window.removeEventListener("touchend", tEnd);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, ref]);
   if (!it) return null;
   const { Scene, props, src, tall } = it;
+  const ctxValue = { stage, setStage, count, setCount, auto };
   return (
     <section className="al-strip" ref={ref} aria-label="Intro" data-group="intro">
-      {open && <div className={"al-strip-stage" + (tall ? " is-tall" : "")}><Scene key={run} {...props} on={seen && !hold} run={run} /></div>}
+      {open && <div className={"al-strip-stage" + (tall ? " is-tall" : "")}><IntroCtx.Provider value={ctxValue}><Scene key={run} {...props} on={seen && !hold} run={run} /></IntroCtx.Provider></div>}
       <div className="al-strip-bar">
         <button type="button" onClick={() => { setOpen(true); setRun((x) => x + 1); }}><Icon name="play" size={16} /> <W real="Replay the intro" cozy="Play it again" /></button>
+        {open && <button type="button" className="al-back" disabled={cur <= 0} onClick={() => stepRef.current(-1)}><W real="Back a caption" cozy="Back a bit" /></button>}
         {open && <button type="button" onClick={() => { setOpen(false); done(); }}><W real="Hide" cozy="Tuck it away" /></button>}
         {open && hold && <span className="al-hold" aria-live="polite"><W real="Scroll to keep going" cozy="Scroll on, it's waiting" /></span>}
         {open && src && (

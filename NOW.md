@@ -25,3 +25,6 @@
 ## Blockers
 - Diya's booking link (`src/content/community.json`, `diya.booking`) is empty. Shows placeholder.
 - Instacart export needs a production retailer key.
+
+## Step-type check (independent reader, 90 sampled of 906)
+- 84 of 90 agree (93%). The six disagreements are borderline (set vs card, eat vs choose, shop vs stock, and similar). Each step still opens a sensible tool either way, so the data is left as typed. Report: `D:\scratch\relish-plan\work\check\CHECK-REPORT.md`. The 816 unsampled steps are unchecked.

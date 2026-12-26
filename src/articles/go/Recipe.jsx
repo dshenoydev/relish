@@ -15,7 +15,8 @@ export function useGoData() {
   useEffect(() => {
     if (DATA) return undefined;
     let live = true;
-    Promise.all([import("./data/recipes.json"), import("./data/foods.json")]).then(([r, f]) => { DATA = { recipes: r.default.recipes, foods: f.default.foods }; if (live) setD(DATA); });
+    Promise.all([import("./data/recipes.json"), import("./data/foods.json")]).then(([r, f]) => { DATA = { recipes: r.default.recipes, foods: f.default.foods }; if (live) setD(DATA); })
+      .catch(() => { if (live) setD({ recipes: [], foods: [], failed: true }); });
     return () => { live = false; };
   }, []);
   return d;
@@ -82,6 +83,7 @@ export default function RecipeMatch({ text, url, onPick }) {
   const [picked, setPicked] = useState(null);
   useEffect(() => { setPicked(null); }, [text]);
   if (!text) return null;
+  if (data?.failed) return <p className="go-fine" role="status">The recipe cards could not load. Check the connection and open the step again.</p>;
   if (!data || !found) return <p className="go-fine">Looking through the recipes…</p>;
   const all = [found.best, ...found.others].filter(Boolean);
   const cur = picked || found.best || null;

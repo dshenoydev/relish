@@ -46,10 +46,12 @@ function Week({ a, steps, slug, url, onStep }) {
 export default function GoSheet({ a, steps, at, onClose }) {
   const ref = useRef(null);
   const [view, setView] = useState(at); // "week" or a step number
+  const [wipe, setWipe] = useState(false); // "Clear everything" asks twice
+  const titleRef = useRef(null);
   const go = useGo();
   const slug = a.slug, url = articleUrl(a);
   useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => { if (d?.open) d.close(); }; }, []);
-  useEffect(() => { ref.current?.querySelector(".go-body")?.scrollTo(0, 0); }, [view]);
+  useEffect(() => { ref.current?.querySelector(".go-body")?.scrollTo(0, 0); titleRef.current?.focus({ preventScroll: true }); }, [view]);
   const n = a.arc.plan.length;
   const step = typeof view === "number" ? steps[view] : null;
   const T = step ? TOOLS[step.t] || TOOLS.none : null;
@@ -65,17 +67,20 @@ export default function GoSheet({ a, steps, at, onClose }) {
         <div className="go-body">
           {step ? <>
             <p className="go-count"><span className={`go-chip is-${step.t}`}><Icon name={T.icon} size={13} /> {T.label}</span> Step {view + 1} of {n}</p>
-            <h2 id="go-title" className="go-title">{a.arc.plan[view]}</h2>
+            <h2 id="go-title" ref={titleRef} tabIndex={-1} className="go-title">{a.arc.plan[view]}</h2>
             <p className="go-hint">{T.hint}</p>
             <T.C key={`${slug}:${view}`} step={step} text={a.arc.plan[view]} a={a} slug={slug} i={view} url={url} />
           </> : <>
-            <h2 id="go-title" className="go-title">Let's go: {a.title}</h2>
+            <h2 id="go-title" ref={titleRef} tabIndex={-1} className="go-title">Let's go: {a.title}</h2>
             <p className="go-hint">Three steps. Each one opens here, so you never have to leave the page.</p>
             <Week a={a} steps={steps} slug={slug} url={url} onStep={setView} />
             <TalkChoice a={a} where="sheet" />
             <details className="go-how"><summary>What's kept, and where</summary>
               <p><b>Everything stays on this device:</b> your ticks, picks, cards, drawings, notes and times. Relish's servers never see them.</p>
-              <button type="button" className="go-mini" onClick={() => { clearGo(); }}><Icon name="close" size={14} /> Clear everything saved by these tools</button>
+              {wipe ? <p className="go-actions"><span>Delete every tick, pick, card, drawing, note and time on this device? This cannot be undone.</span>
+                <button type="button" className="go-mini" onClick={() => { clearGo(); setWipe(false); }}>Yes, delete everything</button>
+                <button type="button" className="go-mini" onClick={() => setWipe(false)}>Keep it</button></p>
+                : <button type="button" className="go-mini" onClick={() => setWipe(true)}><Icon name="close" size={14} /> Clear everything saved by these tools</button>}
             </details>
           </>}
         </div>

@@ -93,6 +93,7 @@ function Choose({ step, slug, i, url }) {
   const picks = go.picks[key] || [];
   const set = (n, v) => save((s) => { const p = [...(s.picks[key] || [])]; p[n] = v; return { picks: { ...s.picks, [key]: p } }; });
   const chosen = slots.map((_, n) => picks[n]).filter(Boolean);
+  if (data?.failed) return <p className="go-fine" role="status">The food cards could not load. Check the connection and open the step again.</p>;
   if (!data) return <p className="go-fine">Loading the food cards…</p>;
   return (
     <div className="go-choose">
@@ -118,6 +119,7 @@ function Card({ step, text, slug, i, url, a }) {
   const [line, setLine] = useState(mine?.text ?? step.q ?? "");
   const [asked, setAsked] = useState(mine ? dishIn(mine.text) : "");
   const [msg, setMsg] = useState("");
+  const [inked, setInked] = useState(!!mine?.strokes?.length);
   const keep = () => {
     const ok = addNote({ key, slug, title: a.title, text: line.trim(), img: pad.current?.image() || "", strokes: pad.current?.strokes() || [] });
     setAsked(/\b(make|have|eat|cook)\b/i.test(line) || (step.d || []).length ? dishIn(line) : "");
@@ -125,11 +127,11 @@ function Card({ step, text, slug, i, url, a }) {
   };
   return (
     <div className="go-cardtool">
-      <Sketch ref={pad} initial={mine?.strokes || []} />
+      <Sketch ref={pad} initial={mine?.strokes || []} onChange={(s) => setInked(s.length > 0)} />
       <label className="go-line"><span>Your card, typed <small>(this line is what Relish reads; a drawing is kept as a picture)</small></span>
         <textarea rows={2} value={line} onChange={(e) => setLine(e.target.value)} maxLength={240} placeholder={step.q || "Write it your way"} /></label>
       <div className="go-actions">
-        <button type="button" className="rl-btn" onClick={keep} disabled={!line.trim() && !pad.current?.strokes().length}><Icon name="check" size={16} /> Keep this card</button>
+        <button type="button" className="rl-btn" onClick={keep} disabled={!line.trim() && !inked}><Icon name="check" size={16} /> Keep this card</button>
         <button type="button" className="go-mini" onClick={async () => setMsg((await copyText(line)) ? "Copied." : "Couldn't reach the clipboard.")}><Icon name="copy" size={14} /> Copy the words</button>
         {mine?.img && <a className="go-mini" href={mine.img} download={`relish-card-${slug}.png`}><Icon name="download" size={14} /> Save the picture</a>}
       </div>

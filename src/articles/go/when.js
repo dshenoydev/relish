@@ -88,7 +88,7 @@ export function blocksIcs(blocks, { url = "", now = new Date() } = {}) {
   const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Relish//Plan//EN", "CALSCALE:GREGORIAN"];
   blocks.forEach((b, i) => {
     const { start, end } = blockDates(b, now);
-    L.push("BEGIN:VEVENT", `UID:plan-${i}-${stampLocal(start)}-${Math.abs(hash(b.title))}@relish.org.uk`, `DTSTAMP:${utc}`, `DTSTART:${stampLocal(start)}`, `DTEND:${stampLocal(end)}`);
+    L.push("BEGIN:VEVENT", `UID:${String(b.id || `plan-${i}`).replace(/[^A-Za-z0-9.-]/g, "-")}-${Math.abs(hash(b.title))}@relish.org.uk`, `DTSTAMP:${utc}`, `DTSTART:${stampLocal(start)}`, `DTEND:${stampLocal(end)}`);
     if (RULE[b.repeat]) L.push(`RRULE:${RULE[b.repeat]}`);
     L.push(`SUMMARY:${esc(b.title)}`);
     const desc = [b.note, url && `From Relish: ${url}`].filter(Boolean).join("\n");

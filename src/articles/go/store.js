@@ -8,17 +8,37 @@ const EMPTY = { afterWork: "18:00", alert: 10, have: {}, done: {}, picks: {}, no
 const subs = new Set();
 let cache = null;
 
+const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+/** Reads the device copy and keeps only fields of the right type, so a damaged value cannot crash the plan. */
+function read() {
+  let o = {};
+  try { const raw = JSON.parse(localStorage.getItem(KEY) || "null"); if (isObj(raw)) o = raw; } catch { /* unreadable: start empty */ }
+  return {
+    afterWork: typeof o.afterWork === "string" ? o.afterWork : EMPTY.afterWork,
+    alert: typeof o.alert === "number" ? o.alert : EMPTY.alert,
+    have: isObj(o.have) ? o.have : {}, done: isObj(o.done) ? o.done : {}, picks: isObj(o.picks) ? o.picks : {},
+    notes: Array.isArray(o.notes) ? o.notes : [], logs: isObj(o.logs) ? o.logs : {},
+    planned: isObj(o.planned) ? o.planned : {}, talk: isObj(o.talk) ? o.talk : {},
+  };
+}
 function load() {
-  if (cache) return cache;
-  try { cache = { ...EMPTY, ...(JSON.parse(localStorage.getItem(KEY) || "null") || {}) }; } catch { cache = { ...EMPTY }; }
+  if (!cache) cache = read();
   return cache;
 }
-/** Returns false when the browser refused to store it (private mode, or storage full: drawings are the big item). */
+// Another tab wrote the device copy: take it, so this tab never writes back stale data over it.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => { if (e.key === KEY) { cache = read(); subs.forEach((f) => f()); } });
+}
+/**
+ * Merges into the device copy (re-read first, so another tab's ticks survive). Returns false when the browser refused
+ * to store it (private mode, or storage full: drawings are the big item). On refusal the in-memory copy falls back to
+ * what the device really holds, so the page never shows a note that was not saved.
+ */
 export function save(patch) {
-  const next = { ...load(), ...(typeof patch === "function" ? patch(load()) : patch) };
-  cache = next;
+  const base = read();
+  const next = { ...base, ...(typeof patch === "function" ? patch(base) : patch) };
   let ok = true;
-  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { ok = false; }
+  try { localStorage.setItem(KEY, JSON.stringify(next)); cache = next; } catch { ok = false; cache = base; }
   subs.forEach((f) => f());
   return ok;
 }

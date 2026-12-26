@@ -42,7 +42,9 @@ function whoLine(w) {
   return ages.length ? `${sex}; ${ages.join(", ")}` : sex;
 }
 
-export default function SourcePanel({ src, rest }) {
+const READ_ALIAS = { "full text": "FULL", full: "FULL", abstract: "ABSTRACT", "abstract only": "ABSTRACT" };
+
+export default function SourcePanel({ src, rest, quotes = [] }) {
   const [state, setState] = useState({ r: undefined, failed: false });
   const box = useRef(null);
   const seen = useMemo(() => new Map(), [src.url]);
@@ -73,20 +75,24 @@ export default function SourcePanel({ src, rest }) {
 
   const r = state.r;
   const title = r?.title || src.title || r?.ourTitle || "Source";
-  const scholarly = !!r?.scholarly;
+  const scholarly = r ? !!r.scholarly : !!(src.authors && src.venue);
   const host = hostOf(src.url);
-  const read = r?.read && READ[r.read];
+  const readKey = r?.read || READ_ALIAS[String(src.read || "").toLowerCase()] || src.read;
+  const read = readKey === "DATABASE" ? ["We opened the database record", "This is an entry in a public database, not a paper."] : READ[readKey];
+  const byline = r?.authors?.length ? people(r.authors) : typeof src.authors === "string" ? src.authors : "";
+  const venue = r?.journalFull || r?.journal || src.venue || src.publisher || "", year = r?.year || src.year || "";
   const notices = [...new Map((r?.notices || []).map((n) => [n.kind, n])).values()].sort((a, b) => Object.keys(NOTICE).indexOf(a.kind) - Object.keys(NOTICE).indexOf(b.kind));
   const s = r?.summary;
   const who = s?.who || whoLine(r?.who);
   const kind = s?.kindPlain || r?.studyKind;
-  const leave = scholarly ? "Show me the full article" : "Open the original page";
+  // a PubMed link is the catalogue page (abstract and links onward), so the button says that and not "full article"
+  const leave = /(^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/.test(host) ? "Open its PubMed page" : scholarly ? "Show me the full article" : "Open the original page";
 
   return createPortal(
     <div className="src-back" onPointerDown={(ev) => { if (ev.target === ev.currentTarget) closeSource(); }}>
       <div ref={box} className="src-panel" role="dialog" aria-modal="true" aria-labelledby="src-title" tabIndex={-1}>
         <div className="src-head">
-          <span className="src-chip"><Icon name="source" size={14} /> {scholarly ? "Study" : "Source"}{kind ? <> · {kind.split(" (")[0].split(":")[0]}</> : null}</span>
+          <span className="src-chip"><Icon name="source" size={14} /> {scholarly ? "Study" : "Source"}</span>
           <button type="button" className="src-close" aria-label="Close and go back to the page" onClick={closeSource}><Icon name="close" size={20} /></button>
         </div>
 
@@ -98,17 +104,9 @@ export default function SourcePanel({ src, rest }) {
 
         <h2 id="src-title" className="src-title">{title}</h2>
         {r === undefined && <p className="src-wait" aria-busy="true">Fetching the record…</p>}
-        {r?.authors?.length > 0 && <p className="src-by">{people(r.authors)}</p>}
-        {(r?.journal || r?.year || (!scholarly && host)) && (
-          <p className="src-where">{scholarly ? <><i>{r.journalFull || r.journal}</i>{r.year ? `, ${r.year}` : ""}</> : <>Published by <b>{host}</b></>}</p>
-        )}
-
-        {(kind || who || read) && (
-          <dl className="src-facts">
-            {kind && <div><dt>Kind of study</dt><dd>{g(kind, "kind")}</dd></div>}
-            {who && <div><dt>Who was in it</dt><dd>{g(who, "who")}{!s?.who && <small> (from the index tags on PubMed, the public catalogue of medical papers)</small>}</dd></div>}
-            {read && <div><dt>How we read it</dt><dd><b>{read[0]}.</b> {read[1]}</dd></div>}
-          </dl>
+        {byline && <p className="src-by">{byline}</p>}
+        {(venue || year || host) && (
+          <p className="src-where">{venue ? <>Published in <i>{venue}</i>{year ? `, ${year}` : ""}</> : <>Published by <b>{host}</b>{year ? `, ${year}` : ""}</>}</p>
         )}
 
         {s?.found && (
@@ -118,14 +116,29 @@ export default function SourcePanel({ src, rest }) {
           </section>
         )}
         {r && !s?.found && <p className="src-pending">Our plain summary of this source is still being checked against the source itself. Until it passes, you see only the record.</p>}
-        {r === null && !state.failed && <p className="src-pending">We hold no record for this link yet. The title above is the one this page gives it.</p>}
+        {r === null && !state.failed && !byline && !quotes.length && <p className="src-pending">We hold no fuller record for this link yet. The title above is the one this page gives it.</p>}
         {state.failed && <p className="src-pending">The record did not load. The title above is the one this page gives it.</p>}
 
         {rest.length > 0 && (
           <section className="src-rest" aria-label="What on this page rests on it">
-            <h3>On this page, this rests on it</h3>
+            <h3>The sentence on this page that rests on it</h3>
             {rest.map((t, i) => <blockquote key={i}>{g(t, `rest${i}`)}</blockquote>)}
           </section>
+        )}
+
+        {quotes.length > 0 && (
+          <section className="src-rest is-quote" aria-label="The passage in the source">
+            <h3>The passage in the source we relied on</h3>
+            {quotes.map((q, i) => <blockquote key={i}>“{q.quote}”{q.loc ? <small> ({String(q.loc).replace("|", ", ")})</small> : null}</blockquote>)}
+          </section>
+        )}
+
+        {(kind || who || read) && (
+          <dl className="src-facts">
+            {kind && <div><dt>Kind of study</dt><dd>{g(kind, "kind")}</dd></div>}
+            {who && <div><dt>Who was in it</dt><dd>{g(who, "who")}{!s?.who && <small> (from the index tags on PubMed, the public catalogue of medical papers)</small>}</dd></div>}
+            {read && <div><dt>How we read it</dt><dd><b>{read[0]}.</b> {read[1]}</dd></div>}
+          </dl>
         )}
 
         {r?.abstract ? (
@@ -140,7 +153,7 @@ export default function SourcePanel({ src, rest }) {
           <a className="src-leave" href={src.url} target="_blank" rel="noopener noreferrer">
             {leave} <Icon name="external" size={16} />
           </a>
-          <p className="src-leave-note">Leaves Relish. Opens {host || "the publisher's site"} in a new tab.</p>
+          <p className="src-leave-note">Leaves Relish. Opens {host || "the publisher's site"} in a new tab.{/pubmed\.ncbi/.test(host) ? " PubMed is the public catalogue of medical papers; its page links on to the full article." : ""}</p>
           <button type="button" className="src-stay" onClick={closeSource}>Back to the page</button>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { lazy, Suspense, useState, createContext, useContext } from "react";
 import { Link } from "react-router-dom";
 import { Fold } from "../../ui/Fold.jsx";
 import "./deep.css";
+import SourceButton from "../../sources/SourceButton.jsx";
 const Viewer = lazy(() => import("./Viewer.jsx"));
 const Ctx = createContext({ n: () => 0, src: () => null });
 
@@ -16,11 +17,7 @@ function Cite({ refs }) {
   const key = refs.join();
   return (
     <span className="dc-cites">
-      {[...by.keys()].map((sid) => { const o = open === key + "@" + sid; return <button key={sid} type="button" className="dc-cite" aria-expanded={o} aria-label={`Source ${n(sid)}`} onClick={() => setOpen(o ? null : key + "@" + sid)}>{n(sid)}</button>; })}
-      {[...by.entries()].map(([sid, ks]) => { const s = src(sid); if (open !== key + "@" + sid) return null;
-        return <span key={"p" + sid} className="dc-pop" role="note"><b>{s.authors ? s.authors.split(",")[0] : ""} {s.year}</b> · {s.title}
-          {[...new Set(ks)].filter((k) => k != null && s.passages?.[+k]).map((k) => <span key={k} className="dc-q"><q>{s.passages[+k].quote}</q> <small>({s.passages[+k].loc.replace("|", ", ")})</small></span>)}
-          <small className="dc-q">read: {s.read === "DATABASE" ? "database record" : "full text"} · <a href={s.url} target="_blank" rel="noreferrer">open source</a> · <a href="#dc-sources">source list</a></small></span>; })}
+      {[...by.entries()].map(([sid, ks]) => { const s = src(sid); return <SourceButton key={sid} className="dc-cite" src={s} label={`Source ${n(sid)}: ${s.title}. Opens here.`} quotes={[...new Set(ks)].filter((k) => k != null && s.passages?.[+k]).map((k) => s.passages[+k])}>{n(sid)}</SourceButton>; })}
     </span>
   );
 }
@@ -66,7 +63,7 @@ export default function DeepCard({ card }) {
         </div>
         <Suspense fallback={<div className="dc-viewer"><p className="dc-vmsg">Loading…</p></div>}><Viewer key={view.id} view={view} label={`${view.label}: ${view.caption.text.slice(0, 120)}`} /></Suspense>
         <p className="dc-cap">{view.caption.text}<Cite refs={view.caption.refs} /></p>
-        <p className="dc-meta">{view.sourceDb} {view.sourceId} · {view.origin.replace(/-/g, " ")}{view.resolution ? ` · ${view.resolution}` : ""}{view.organism ? ` · ${view.organism}` : ""} · <a href={view.url} target="_blank" rel="noreferrer">record</a> · {view.licence.split(";")[0].slice(0, 90)}</p>
+        <p className="dc-meta">{view.sourceDb} {view.sourceId} · {view.origin.replace(/-/g, " ")}{view.resolution ? ` · ${view.resolution}` : ""}{view.organism ? ` · ${view.organism}` : ""} · <SourceButton className="src-link" src={{ url: view.url, title: `${view.sourceDb} record ${view.sourceId}` }}>record</SourceButton> · {view.licence.split(";")[0].slice(0, 90)}</p>
         <h3 className="dc-h3">The name</h3><p>{nm.short}</p>
         <h3 className="dc-h3">Its journey</h3>
         <Claim c={card.journey.summary} />
@@ -99,13 +96,13 @@ export default function DeepCard({ card }) {
           </Fold>
           <Fold title="Pathways" meta={`${card.pathways.length}`} level={3}>
             {card.pathways.map((p, i) => (
-              <div key={i} className="dc-item"><h4 className="dc-h4">{p.name}</h4>{p.reactome && <p className="dc-meta"><a href={`https://reactome.org/content/detail/${p.reactome}`} target="_blank" rel="noreferrer">Reactome {p.reactome}</a></p>}
+              <div key={i} className="dc-item"><h4 className="dc-h4">{p.name}</h4>{p.reactome && <p className="dc-meta"><SourceButton className="src-link" src={{ url: `https://reactome.org/content/detail/${p.reactome}`, title: `Reactome pathway ${p.reactome}` }}>Reactome {p.reactome}</SourceButton></p>}
                 <Claim c={p.summary} />
                 <ol className="dc-list">{p.steps.map((s) => <li key={s.n}><b>{s.reaction}</b> · {[["", s.enzyme], ["cofactor ", s.cofactor], ["", s.compartment], ["", s.tissue]].filter(([, v]) => stated(v)).map(([label, v], k) => <span key={k}>{k > 0 && " · "}{label}<T v={v} /></span>)}<Cite refs={s.refs} />{s.ifFails?.text && <><br /><small><b>If it fails:</b> {s.ifFails.text}<Cite refs={s.ifFails.refs} /></small></>}</li>)}</ol>
               </div>))}
           </Fold>
           <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>
-            <ul className="dc-list">{card.relatives.map((r, i) => <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`} target="_blank" rel="noreferrer">PubChem</a></>}<br /><T v={r.differs} /> <i><T v={r.changes} /></i><Cite refs={r.refs} /></li>)}</ul>
+            <ul className="dc-list">{card.relatives.map((r, i) => <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}<br /><T v={r.differs} /> <i><T v={r.changes} /></i><Cite refs={r.refs} /></li>)}</ul>
           </Fold>
           <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
             {un.items.map((u, i) => (
@@ -127,7 +124,7 @@ export default function DeepCard({ card }) {
           </Fold>
           <Fold id="dc-sources" title="Sources for this card" meta={`${card.sources.length}`} level={3}>
             <p className="dc-meta">Every source was read in full or is a database record we opened. Numbers in the text open the exact passage.</p>
-            <ol className="dc-src">{card.sources.map((s) => <li key={s.id} id={`dc-src-${s.id}`}>{s.authors}{s.authors ? " " : ""}({s.year}). <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>. <i>{s.venue}</i> <small>· {s.read === "DATABASE" ? "database record" : "full text"} · {s.licence}</small></li>)}</ol>
+            <ol className="dc-src">{card.sources.map((s) => <li key={s.id} id={`dc-src-${s.id}`}>{s.authors}{s.authors ? " " : ""}({s.year}). <SourceButton className="src-link" src={s} quotes={s.passages}>{s.title}</SourceButton>. <i>{s.venue}</i> <small>· {s.read === "DATABASE" ? "database record" : "full text"} · {s.licence}</small></li>)}</ol>
             <p className="dc-meta">Checked by {card.check?.by || "—"} on {card.check?.date || "—"}. Card updated {card.updated}. <Link to="/nutrients">All nutrients</Link></p>
           </Fold>
         </div>

@@ -12,7 +12,9 @@ rules_version = '2';
 //
 // Caps (rules cannot measure bytes, so they count characters and entries):
 //   - only the listed fields, each { s, t } and nothing else; s at most 100,000 characters (sync.js MAX)
-//   - at most one write per document every 3 seconds (the browser waits 4 s after the last change anyway)
+//   - at most one update per document every 3 seconds (the browser waits 4 s after the last change anyway); saved
+//     documents can be deleted only once the profile is deleted. Deleting and re-creating the profile itself is not
+//     capped (rules cannot see a deleted document): the bot check and the daily quota bound that case.
 //   - Firestore itself refuses any document over 1 MiB
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -38,8 +40,9 @@ service cloud.firestore {
     }
     // one entry: { s: string up to 100,000 characters or null, t: a non-negative number (ms). A missing t or a wrong
     // type is an evaluation error, which Firestore treats as a refusal.
+    // t is a whole number of ms, never more than a day ahead of the server (a far-future t would freeze the field)
     function entryOk(e) {
-      return e is map && e.keys().hasOnly(['s', 't']) && e.t is number && e.t >= 0
+      return e is map && e.keys().hasOnly(['s', 't']) && e.t is int && e.t >= 0 && e.t <= request.time.toMillis() + 86400000
         && (e.get('s', null) == null || (e.s is string && e.s.size() <= 100000));
     }
     // Checks every entry PRESENT (k = its keys, at most 12, all already in the allowed list). Written out because rules
@@ -77,14 +80,19 @@ service cloud.firestore {
       allow update: if isOwner(uid) && verified() && notTooSoon()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['world', 'updatedAt', 'consentAt', 'consentVersion'])
         && request.resource.data.updatedAt == now()
-        // re-consent stamps the server time and a short version string, never a back-dated value
+        // re-consent stamps the server time and a short version string, never a back-dated value, and the version
+        // never changes without a fresh consent time (so the record shows when each wording was agreed)
         && (!('consentAt' in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.consentAt == now())
+        && (('consentVersion' in request.resource.data.diff(resource.data).affectedKeys()) == ('consentAt' in request.resource.data.diff(resource.data).affectedKeys()))
         && request.resource.data.consentVersion is string
         && request.resource.data.consentVersion.size() <= 40
         && (!('world' in request.resource.data) || request.resource.data.world in ['real', 'cozy']);
 
       match /state/{key} {
-        allow read, delete: if isOwner(uid);
+        allow read: if isOwner(uid);
+        // saved documents can be deleted only after the profile is gone (deleting an account deletes the profile first),
+        // so a script cannot dodge the write cap by deleting and re-creating one document; see docs/accounts-bot-check.md
+        allow delete: if isOwner(uid) && !exists(/databases/$(database)/documents/users/$(uid));
         allow create: if isOwner(uid) && verified()
           && exists(/databases/$(database)/documents/users/$(uid))   // profile (and its consent) must exist first
           && stateOk(key);

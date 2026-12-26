@@ -35,11 +35,19 @@ check for both the database and `/api` means one script, not two.
   page says App Check stops "some, but not all" abuse. What limits that case is the rules: one person can only write
   their own seven documents, each field at most 100,000 characters, only listed fields, at most one write every 3
   seconds per document. So the worst one bot account can store is bounded.
-- **Deleting and re-creating** a document skips the 3-second wait for that one write. Still bounded by the same size caps.
+- **Deleting and re-creating.** Rules cannot see a document that was deleted, so a cap can't survive deletion. Saved
+  documents can only be deleted after the profile is gone, so the loop has to go through the profile (delete it, create
+  it again with a fresh consent stamp, then the documents): four writes a turn, and not capped by the rules. The reviewer
+  measured 465 delete+create pairs in 3 seconds on the emulator before this change. What bounds it is the bot check (each
+  request needs a pass that only a real browser on our site can get), Firestore's fixed daily free quota on the no-cost plan (the
+  number is on Firebase's pricing page; not re-checked for this note; if a bot used it up, saving would stop for everyone until the next day,
+  which is why enforcing the bot check matters), and disabling the account in Authentication > Users.
 - **Signing in many Google accounts.** Each one is a real Google account; Firebase caps new accounts at 100 an hour per
   internet address. If this happens, the Authentication > Users list shows it, and accounts can be disabled there.
-- **Reading.** Reading your own records never needs the pass, and deleting your own data never does either, so a reader
-  whose browser blocks Google's script can still leave.
+- **Reading and deleting, once enforced.** Firebase's enforcement covers every Firestore request, reads and deletes too.
+  Our own server exempts deleting (`DELETE /api/active/me`), but Firebase does not. So once step 9 is done, a reader whose
+  browser blocks Google's script can't download or delete their saved progress from the page; the page then points them
+  to deletion by email (docs/accounts-delete-requests.md).
 - **Readers whose browsers block reCAPTCHA** (some privacy tools do) cannot *save* once enforcement is on. Their
   progress stays on their device. That is the price; watch the App Check metrics before enforcing.
 
@@ -53,4 +61,5 @@ check for both the database and `/api` means one script, not two.
 
 ## Privacy
 `/privacy` names the script, says when it loads, and links Google's privacy policy and terms. It is never loaded for
-signed-out readers: `ensureAppCheck()` in `src/account/firebase.js` runs on sign-in and before the first database call.
+signed-out readers: `ensureAppCheck()` in `src/account/firebase.js` runs on sign-in and before the first database call,
+which for a signed-in reader happens on every page (the background sync), so it loads on every page while signed in.

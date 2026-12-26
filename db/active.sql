@@ -61,3 +61,11 @@ CREATE TABLE IF NOT EXISTS cal (
   uid TEXT NOT NULL UNIQUE,
   created INTEGER NOT NULL
 );
+
+-- Accounts deleted in the last 2 hours (uid, time). A sign-in pass issued before the deletion stays valid for up to an
+-- hour, so without this a tab left open could save new data for an account that no longer exists. Rows older than 2 hours
+-- are removed on the next write by anyone (functions/_lib/auth.js), so nothing about a deleted account stays longer.
+CREATE TABLE IF NOT EXISTS gone (
+  uid TEXT PRIMARY KEY,
+  at INTEGER NOT NULL
+);

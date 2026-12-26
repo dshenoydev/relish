@@ -10,7 +10,7 @@
 // On sign-in we merge both ways without asking, then keep pushing changes (debounced, one small doc per feature).
 // What is saved and what never leaves the device: specs.js. The per-field decision: syncCore.js (tested in Node).
 import { setWorld } from "../ui/world.jsx";
-import { BODY_OK, MARK, META, lsGet, lsSet, lsDel } from "./config.js";
+import { BODY_OK, MARK, META, BASE, lsGet, lsSet, lsDel } from "./config.js";
 import { fb, onUser, getProfile, mergeState } from "./firebase.js";
 import { SPECS } from "./specs.js";
 import { planDoc } from "./syncCore.js";
@@ -24,6 +24,10 @@ export const MAX = 100_000; // characters per entry; firebase/firestore.rules re
 // ---------- local change times ----------
 const meta = () => parse(lsGet(META)) || {};
 const touch = (keys, t = Date.now()) => { const m = meta(); for (const k of keys) m[k] = t; lsSet(META, JSON.stringify(m)); };
+// the account's copy of each collection as of this device's last sync: the "base" of the three-way merge (merge.js)
+// (kept per account: a different account signing in on this device starts from no base, i.e. a plain union)
+const bases = () => { const o = parse(lsGet(BASE)); return o && o.uid === uid && o.b && typeof o.b === "object" ? o.b : {}; };
+const setBases = (pairs) => { if (!pairs.length || !uid) return; const b = bases(); for (const [k, v] of pairs) b[k] = v; lsSet(BASE, JSON.stringify({ uid, b })); };
 
 // ---------- status for the account page ----------
 let status = { state: "off", at: 0, error: "" };
@@ -38,9 +42,7 @@ let applying = false;
 
 function applyLocal(spec, cloud, merged = false) {
   const localRaw = lsGet(spec.key);
-  let next = cloud.s == null ? null : (merged || !spec.in ? cloud.s : spec.in(cloud.s, localRaw));
-  // a collection coming down onto a device that already has some of it: merge, never replace
-  if (!merged && spec.merge && next != null && localRaw != null) next = spec.merge(next, localRaw);
+  const next = cloud.s == null ? null : (merged || !spec.in ? cloud.s : spec.in(cloud.s, localRaw));
   applying = true;
   try {
     if (next == null) lsDel(spec.key); else lsSet(spec.key, next);
@@ -57,12 +59,13 @@ async function syncDoc(docKey) {
   let plan = null;
   await mergeState(uid, docKey, (cloud) => {
     // a transaction may run this more than once: plan from scratch each time, act only after it commits
-    plan = planDoc(specs, cloud, lsGet, meta(), Date.now(), MAX);
+    plan = planDoc(specs, cloud, lsGet, meta(), Date.now(), MAX, bases());
     return plan.next;
   });
   if (!plan) return;
   for (const [key, t] of plan.touches) touch([key], t);
   for (const [spec, c, merged] of plan.pulls) applyLocal(spec, c, merged);
+  setBases(plan.bases);
   // local entries uploaded without a recorded time now have one (keeps the next comparison exact)
   const m = meta(), fresh = specs.filter((s) => !m[s.key] && lsGet(s.key) != null).map((s) => s.key);
   if (fresh.length) touch(fresh);
@@ -139,7 +142,7 @@ export function resume() {
   return new Promise((resolve) => {
     const off = onUser(async (user) => {
       off();
-      if (!user) { lsDel(MARK); resolve(false); return; }
+      if (!user) { lsDel(MARK); lsDel(BASE); resolve(false); return; }
       try { if (await getProfile(user.uid)) await start(user); } catch { /* offline: try next visit */ }
       resolve(true);
     });

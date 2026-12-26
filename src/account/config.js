@@ -41,6 +41,7 @@ export const MARK = "relish-account";              // "1" while signed in on thi
 export const PENDING = "relish-account-pending";   // { email, ageOk, consent, at } while an email link is out
 export const BODY_OK = "relish-account-body";      // "1" = the person also chose to save plate body numbers
 export const META = "relish-sync-meta";            // { <localStorage key>: last local change, ms }
+export const BASE = "relish-sync-base";            // { <localStorage key>: the account's copy at the last sync (merge.js) }
 
 export const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 export const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };

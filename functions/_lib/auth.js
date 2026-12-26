@@ -57,7 +57,7 @@ export async function verifyFirebase(request, env) {
     if (head.alg !== "RS256" || !head.kid) return null;
     const now = Math.floor(Date.now() / 1000);
     if (claims.aud !== pid || claims.iss !== `https://securetoken.google.com/${pid}`) return null;
-    if (!(claims.exp > now - SKEW) || !(claims.iat <= now + SKEW)) return null;
+    if (!(claims.exp > now) || !(claims.iat <= now + SKEW)) return null; // skew only for iat/auth_time, never past exp
     if (claims.auth_time != null && !(claims.auth_time <= now + SKEW)) return null;
     if (typeof claims.sub !== "string" || !claims.sub || claims.sub.length > 128) return null;
     const key = await keyFor(head.kid, env);
@@ -121,7 +121,18 @@ export async function requireUser(request, env) {
   const method = String(request.method || "GET").toUpperCase();
   if (env.APPCHECK_ENFORCE === "1" && !READ.has(method) && method !== "DELETE" && !(await verifyAppCheck(request, env)))
     return { error: json(401, { error: "bot_check" }) };
+  if (!READ.has(method) && method !== "DELETE" && (await recentlyDeleted(env.DB, uid))) return { error: json(401, { error: "deleted" }) };
   return { uid };
+}
+
+const GONE_MS = 2 * 3600_000;
+/** true when this account was deleted in the last 2 hours (db/active.sql, table gone); also clears older rows. */
+async function recentlyDeleted(db, uid) {
+  try {
+    const cut = Date.now() - GONE_MS;
+    await db.prepare("DELETE FROM gone WHERE at < ?").bind(cut).run();
+    return !!(await db.prepare("SELECT 1 AS x FROM gone WHERE uid = ?").bind(uid).first());
+  } catch { return false; } // schema not migrated yet: behave as before
 }
 
 export const TOKEN_RE = /^rlsh_[a-z2-7]{32,64}$/;

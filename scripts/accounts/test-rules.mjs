@@ -76,6 +76,7 @@ try {
   await sleep(3200);
   await t("owner re-consents with server time", () => assertSucceeds(updateDoc(doc(alice, "users/alice"), { consentAt: serverTimestamp(), consentVersion: "v2", updatedAt: serverTimestamp() })));
   await sleep(3200); // so the refusals below are for the stated reason, not the rate cap
+  await t("consent version cannot change without a fresh consent time", () => assertFails(updateDoc(doc(alice, "users/alice"), { consentVersion: "v9", updatedAt: serverTimestamp() })));
   await t("ageOk cannot be changed later", () => assertFails(updateDoc(doc(alice, "users/alice"), { ageOk: false, updatedAt: serverTimestamp() })));
   await t("createdAt cannot be changed", () => assertFails(updateDoc(doc(alice, "users/alice"), { createdAt: serverTimestamp(), updatedAt: serverTimestamp() })));
   await t("back-dated re-consent is refused", () => assertFails(updateDoc(doc(alice, "users/alice"), { consentAt: Timestamp.fromMillis(0), updatedAt: serverTimestamp() })));
@@ -103,6 +104,9 @@ try {
   await bad("an entry without a time is refused", { plan: { s: "{}" } });
   await bad("an entry whose value is not a string is refused", { plan: { s: { weightKg: 60 }, t: 1 } });
   await bad("an entry with a negative time is refused", { plan: { s: "{}", t: -1 } });
+  await bad("an entry with a fractional time is refused", { plan: { s: "{}", t: 1.5 } });
+  await bad("an entry with a time far in the future is refused", { plan: { s: "{}", t: Date.now() + 3 * 86400000 } });
+  await bad("an entry with time 1e308 is refused", { plan: { s: "{}", t: 1e308 } });
   await bad("more than the listed fields is refused", Object.fromEntries(Array.from({ length: 17 }, (_, i) => [`k${i}`, { s: "1", t: 1 }])), "settings");
   await t("an entry of exactly 100,000 characters is accepted", () => assertSucceeds(setDoc(doc(alice, "users/alice/state/plate"), { data: { plan: { s: big(100000), t: 1 } }, updatedAt: serverTimestamp(), v: 1 })));
   await sleep(3200);
@@ -113,6 +117,7 @@ try {
   await t("other user cannot read state", () => assertFails(getDoc(doc(verified("bob"), "users/alice/state/plate"))));
   await t("other user cannot write state", () => assertFails(setDoc(doc(verified("bob"), "users/alice/state/plate"), state())));
   await t("other user cannot delete state", () => assertFails(deleteDoc(doc(verified("bob"), "users/alice/state/plate"))));
+  await t("owner cannot delete a saved document while the profile exists (no delete+create around the cap)", () => assertFails(deleteDoc(doc(alice, "users/alice/state/plate"))));
   await t("signed-out visitor cannot read state", () => assertFails(getDoc(doc(anon(), "users/alice/state/plate"))));
   await t("signed-out visitor cannot write state", () => assertFails(setDoc(doc(anon(), "users/alice/state/plate"), state())));
   await t("signed-out visitor cannot delete state", () => assertFails(deleteDoc(doc(anon(), "users/alice/state/plate"))));
@@ -122,10 +127,11 @@ try {
 
   // ---- delete ----
   await t("signed-out visitor cannot delete the profile", () => assertFails(deleteDoc(doc(anon(), "users/alice"))));
+  await t("other user cannot delete the profile", () => assertFails(deleteDoc(doc(verified("bob"), "users/alice"))));
+  await t("owner deletes the profile first", () => assertSucceeds(deleteDoc(doc(alice, "users/alice"))));
+  await t("other user still cannot delete state", () => assertFails(deleteDoc(doc(verified("bob"), "users/alice/state/plate"))));
   for (const key of KEYS)
     await t(`owner deletes state/${key}`, () => assertSucceeds(deleteDoc(doc(alice, `users/alice/state/${key}`))));
-  await t("other user cannot delete the profile", () => assertFails(deleteDoc(doc(verified("bob"), "users/alice"))));
-  await t("owner deletes the profile", () => assertSucceeds(deleteDoc(doc(alice, "users/alice"))));
   await t("read-back after delete: every document is gone", async () => {
     for (const key of KEYS) if ((await getDoc(doc(alice, `users/alice/state/${key}`))).exists()) throw new Error(`state/${key} still there`);
     if ((await getDoc(doc(alice, "users/alice"))).exists()) throw new Error("profile still there");

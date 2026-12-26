@@ -138,7 +138,13 @@ export async function exportAll(user) {
   const uid = user.uid;
   const out = {
     exportedAt: new Date().toISOString(),
-    account: { uid, email: user.email || null, signInMethod: providerOf(user), createdAt: user.metadata?.creationTime || null },
+    account: {
+      uid, email: user.email || null, signInMethod: providerOf(user),
+      // what Firebase Authentication itself keeps from Google
+      name: user.displayName || null, photoURL: user.photoURL || null,
+      providers: (user.providerData || []).map((p) => ({ provider: p.providerId, id: p.uid, email: p.email || null, name: p.displayName || null })),
+      createdAt: user.metadata?.creationTime || null, lastSignIn: user.metadata?.lastSignInTime || null,
+    },
     profile: plain(await getProfile(uid)),
     state: {},
   };
@@ -160,8 +166,8 @@ export async function exportAll(user) {
 // Order matters: the rules need the person signed in to delete their documents, so the sign-in goes last.
 /** Delete every Firestore document. Returns the paths that are still there when read back ([] = proven gone). */
 export async function deleteData(uid) {
+  await deleteDoc(profileRef(uid)); // first: the rules allow deleting saved documents only once the profile is gone
   for (const key of STATE_KEYS) await deleteDoc(stateRef(uid, key));
-  await deleteDoc(profileRef(uid));
   return leftoverData(uid);
 }
 export async function leftoverData(uid) {
@@ -171,7 +177,8 @@ export async function leftoverData(uid) {
   return left;
 }
 /** Delete the sign-in, then prove it: asking Google's servers about the account must now fail with "no such user". */
-const GONE = new Set(["auth/user-not-found", "auth/user-token-expired", "auth/invalid-user-token", "auth/user-disabled"]);
+// Only "no such user" proves it. A disabled account still exists; an expired pass means "sign in again", not "gone".
+const GONE = new Set(["auth/user-not-found"]);
 export async function deleteAuthUser(user) {
   try { await deleteUser(user); }
   catch (e) { if (GONE.has(e?.code)) return true; throw e; } // already gone (a retry after a lost answer)

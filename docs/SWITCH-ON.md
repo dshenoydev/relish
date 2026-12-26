@@ -83,7 +83,9 @@ Do these signed in with your own Google account, after the owner's step 2.
    | `FIREBASE_PROJECT_ID` | `projectId` (our server checks sign-ins with it) |
    | `APPCHECK_PROJECT_NUMBER` | the project number |
 
-   Then deploy a preview. (Or hand the values to the Relish session, which can do this step and the deploy.)
+   Then add the server's small "recently deleted" table once: `node scripts/active/migrate.mjs --remote` prints the
+   command (it only adds tables that are missing). Then deploy a preview. (Or hand the values to the Relish session,
+   which can do this step and the deploy.)
    - *Undo:* delete `VITE_ACCOUNTS` and redeploy: the page goes back to "Accounts are coming soon" and no Firebase code
      is downloaded.
 8. **Test on the preview** (5 minutes): sign in with Google; read a normal article and a sensitive one; open *Download my
@@ -94,8 +96,9 @@ Do these signed in with your own Google account, after the owner's step 2.
 
 9. **Enforce the bot check.** App Check > *APIs* > **Cloud Firestore** > look at the share of verified requests; when
    nearly all are verified, *Enforce*. Then set `APPCHECK_ENFORCE=1` in Cloudflare (Production and Preview) and redeploy.
-   - *Does:* scripts without a pass can no longer write. Readers whose browsers block Google's script can still read
-     and delete, but not save.
+   - *Does:* scripts without a pass can no longer write. Readers whose browsers block Google's script then can't save,
+     download or delete their Firebase progress from the page (Firebase checks every request); the page sends them to
+     deletion by email (docs/accounts-delete-requests.md), and our own server still deletes their active-mode data.
    - *Undo:* App Check > Cloud Firestore > *Unenforce*; delete `APPCHECK_ENFORCE`.
 10. **Production.** Repeat step 7 for **Production** only when the owner has filled every `[BLANK]` on /privacy and says go.
 

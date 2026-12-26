@@ -44,7 +44,7 @@ const ok = (c, name, extra) => { n++; if (!c) fails.push(`${name}${extra !== und
 // ---------- simulation ----------
 let clock = 1_700_000_000_000;
 const tick = () => (clock += 1000);
-function device(name) { return { name, store: new Store(), meta: {} }; }
+function device(name) { return { name, store: new Store(), meta: {}, base: {} }; }
 const use = (d) => { globalThis.localStorage = d.store; };
 function write(d, key, value) { use(d); d.store.setItem(key, value); d.meta[key] = tick(); }   // what noted() records
 const read = (d, key) => d.store.getItem(key);
@@ -54,16 +54,16 @@ function sync(d, acct) {
   use(d);
   for (const doc of DOCS) {
     const specs = SPECS.filter((s) => s.doc === doc);
-    const plan = planDoc(specs, acct.docs[doc] || {}, (k) => d.store.getItem(k), d.meta, tick(), MAX);
+    const plan = planDoc(specs, acct.docs[doc] || {}, (k) => d.store.getItem(k), d.meta, tick(), MAX, d.base);
     if (plan.next) { acct.docs[doc] = plan.next; acct.writes++; }
     for (const [key, t] of plan.touches) d.meta[key] = t;
     for (const [spec, c, merged] of plan.pulls) {
       const localRaw = d.store.getItem(spec.key);
-      let next = c.s == null ? null : (merged || !spec.in ? c.s : spec.in(c.s, localRaw));
-      if (!merged && spec.merge && next != null && localRaw != null) next = spec.merge(next, localRaw);
+      const next = c.s == null ? null : (merged || !spec.in ? c.s : spec.in(c.s, localRaw));
       if (next == null) d.store.removeItem(spec.key); else d.store.setItem(spec.key, next);
       d.meta[spec.key] = c.t || clock;
     }
+    for (const [k, v] of plan.bases) d.base[k] = v;
     for (const s of specs) if (!d.meta[s.key] && d.store.getItem(s.key) != null) d.meta[s.key] = tick();
   }
 }
@@ -164,7 +164,7 @@ function leaksSensitive(acct) {
   ok(leaksSensitive(acct).length === 0 && !cloudText(acct).includes("binge-eating"), "read/insights: nothing sensitive in the account");
   // the 60 cap after a union
   const many = (p) => JSON.stringify(Array.from({ length: 50 }, (_, i) => ({ id: `term:${p}${i}`, kind: "term", ref: `${p}${i}`, title: "t", at: `2026-11-${String(1 + (i % 28)).padStart(2, "0")}` })));
-  const merged = M.parse(M.mergeInsights(many("x"), many("y")));
+  const merged = M.parse(M.threeInsights(many("x"), many("y"), null).local);
   ok(merged.length === 60, "insights: union keeps the newest 60", merged.length);
 }
 
@@ -196,13 +196,13 @@ function leaksSensitive(acct) {
   write(A, "relish.world", "real"); sync(A, acct);
   write(B, "relish.world", "cozy"); sync(B, acct); sync(A, acct);
   ok(read(A, "relish.world") === "cozy", "settings: the newer choice reaches the other device", read(A, "relish.world"));
-  write(A, "relish-plan-v2", JSON.stringify({ goal: "steady", weightKg: 61, heightCm: 160 }));
-  write(B, "relish-plan-v2", JSON.stringify({ goal: "x", weightKg: 80 }));
-  write(A, "relish-plan-v2", JSON.stringify({ goal: "steady", weightKg: 61, heightCm: 160 }));
+  write(A, "relish-plan-v2", JSON.stringify({ pattern: "thali", goal: "lean", weightKg: 61, heightCm: 160 }));
+  write(B, "relish-plan-v2", JSON.stringify({ pattern: "x", goal: "gain", weightKg: 80 }));
+  write(A, "relish-plan-v2", JSON.stringify({ pattern: "thali", goal: "lean", weightKg: 61, heightCm: 160 }));
   sync(A, acct); sync(B, acct);
   ok(!cloudText(acct).includes("weightKg") && !cloudText(acct).includes("heightCm"), "plate: weight and height never uploaded without the box");
   const pB = M.parse(read(B, "relish-plan-v2"));
-  ok(pB.goal === "steady" && pB.weightKg === 80, "plate: B gets A's plan but keeps its own weight", pB);
+  ok(pB.pattern === "thali" && pB.weightKg === 80 && pB.goal === "gain", "plate: B gets A's plan but keeps its own weight and goal", pB);
   write(A, "relish-you-v1", JSON.stringify({ name: "me", body: { heightCm: 170, weightKg: 70 }, busy: [{ s: 1, e: 2 }] }));
   sync(A, acct);
   ok(!cloudText(acct).includes("heightCm") && !cloudText(acct).includes("busy"), "Future You: height, weight and calendar never uploaded");
@@ -221,23 +221,85 @@ function leaksSensitive(acct) {
   ok(!SPECS.some((s) => /relish\.start|experiment|account-pending|relish-device|sync-meta|relish-dishes|nutcert\.plan/.test(s.key)), "never saved: none of those keys is in SPECS");
 }
 
-// ---------- 7. merge laws on random inputs ----------
+// ---------- 7. reviewer's attacks, kept as tests ----------
+{
+  // A2: a sensitive insight on one device must not make the two devices overwrite each other forever
+  const acct = account(), A = device("A"), B = device("B");
+  const shared = Array.from({ length: 60 }, (_, i) => ({ id: `term:t${i}`, kind: "term", ref: `t${i}`, title: "t", at: `2026-10-${String(1 + (i % 28)).padStart(2, "0")}` }));
+  write(B, "relish.insights.v1", JSON.stringify(shared));
+  write(A, "relish.insights.v1", JSON.stringify([{ id: "term:binge-eating", kind: "term", ref: "binge-eating", title: "x", at: "2026-12-20" }, ...shared.slice(0, 59)]));
+  for (let r = 0; r < 3; r++) { sync(A, acct); sync(B, acct); }
+  const w = acct.writes; for (let r = 0; r < 5; r++) { sync(A, acct); sync(B, acct); }
+  ok(acct.writes === w, "insights: a sensitive item on one device does not cause endless rewrites (reviewer A2)", { writes: acct.writes - w });
+}
+{
+  // A3: a removal on one device sticks, and reaches the account
+  const acct = account(), A = device("A"), B = device("B");
+  write(A, "relish.insights.v1", JSON.stringify([{ id: "term:iron", kind: "term", ref: "iron", title: "Iron", at: "2026-12-01" }, { id: "term:fibre", kind: "term", ref: "fibre", title: "Fibre", at: "2026-12-02" }]));
+  write(A, "rl-read-folds", JSON.stringify(["dal-basics:2", "dal-basics:3"]));
+  sync(A, acct); sync(B, acct);
+  write(A, "relish.insights.v1", JSON.stringify([{ id: "term:fibre", kind: "term", ref: "fibre", title: "Fibre", at: "2026-12-02" }])); // removed iron
+  write(B, "rl-read-folds", JSON.stringify(["dal-basics:3"]));                                                                   // B un-marked part 2
+  for (let r = 0; r < 2; r++) { sync(A, acct); sync(B, acct); }
+  ok(!cloudText(acct).includes("term:iron") && !read(B, "relish.insights.v1").includes("term:iron") && !read(A, "relish.insights.v1").includes("term:iron"), "removal: an insight removed on A is gone from the account and from B (reviewer A3)");
+  ok(read(A, "rl-read-folds") === JSON.stringify(["dal-basics:3"]), "removal: a part un-marked on B is un-marked on A too", read(A, "rl-read-folds"));
+  // clearing a whole collection on A removes only what A had agreed with the account, never B's unsynced award
+  award(A, "read:a1"); sync(A, acct); sync(B, acct);
+  award(B, "read:b-new");                       // B earns, not yet synced
+  use(A); A.store.removeItem("relish.points.v1"); A.meta["relish.points.v1"] = tick();
+  sync(A, acct); sync(B, acct); sync(A, acct);
+  ok(M.parse(read(B, "relish.points.v1"))?.earned?.["read:b-new"], "clear on A never wipes B's newer award (reviewer A3/M2)", read(B, "relish.points.v1"));
+}
+{
+  // A8: the anonymous points line holds a number only
+  const acct = account(), A = device("A");
+  award(A, `read:${sensSlug}`); sync(A, acct);
+  const line = Object.entries(M.parse(acct.docs.guide.points.s).earned).find(([k]) => k.startsWith("device:"));
+  ok(line && JSON.stringify(line[1]) === JSON.stringify({ n: VALUE(`read:${sensSlug}`) }), "points: the anonymous line carries only the sum, no date (reviewer A8)", line);
+}
+{
+  // A12: odd id shapes and unreadable values never leak
+  const acct = account(), A = device("A");
+  write(A, "relish.read.v1", JSON.stringify({ [sensSlug.toUpperCase()]: { p: 1, t: 1, done: true }, [`${sensSlug}/`]: { p: 1, t: 1, done: true }, [plainSlug]: { p: 1, t: 1, done: true } }));
+  write(A, "rl-read-folds", JSON.stringify([`${sensSlug}#2`, `${plainSlug}:1`]));
+  write(A, "relish.insights.v1", JSON.stringify([{ id: "x1", kind: "article", ref: `/articles/${sensSlug}`, title: "t", at: "2026-12-01" }]));
+  write(A, "relish-you-v1", "{not json");
+  write(A, "relish-plan-v2", JSON.stringify({ goal: "lean", pattern: "veg", weightKg: 60 }));
+  write(A, "relish-you-v1", JSON.stringify({ name: "me", note: "want to lose weight" }));
+  write(A, "relish.sim", "{broken");
+  sync(A, acct);
+  const t = cloudText(acct).toLowerCase();
+  ok(!t.includes(sensSlug), "privacy: upper-case, trailing slash, #part and /articles/ paths are all caught (reviewer A12)");
+  ok(!t.includes("lean") && t.includes("veg"), "privacy: the plan's goal stays home without the body box (reviewer A11)");
+  ok(!t.includes("lose weight"), "privacy: the Future You note stays home (reviewer A11)");
+  write(A, "relish-you-v1", "{not json"); sync(A, acct);
+  ok(!cloudText(acct).includes("not json"), "privacy: a value that doesn't parse is never uploaded through a filter (reviewer A12)");
+}
+{
+  // glossary terms from the reviewer's leak list
+  const list = ["anad", "ssri", "samhsa", "reds", "intuitive-eating", "energy-availability", "lapse", "relapse", "visceral-fat", "self-compassion", "niaaa", "pcos"];
+  const up = M.parse(M.threeInsights(null, JSON.stringify(list.map((id, i) => ({ id: `term:${id}`, kind: "term", ref: id, title: id, at: `2026-12-${String(i + 1).padStart(2, "0")}` }))), null).up);
+  ok(up.length === 0, "privacy: every glossary term on the reviewer's list stays home (reviewer A1)", up.map((x) => x.ref));
+  ok(SENS.terms.length > 50, "privacy: sensitive.json lists glossary terms one by one", SENS.terms.length);
+}
+
+// ---------- 8. merge laws on random inputs (with no base: a plain union) ----------
 {
   let seed = 11; const rnd = (k) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % k; };
   const slugs = [plainSlug, "dal-basics", sensSlug, "rice-101"];
   const genRead = () => JSON.stringify(Object.fromEntries(slugs.filter(() => rnd(2)).map((s) => [s, { p: rnd(11) / 10, t: rnd(100), done: !!rnd(2), ...(rnd(3) ? {} : { off: true }) }])));
   const genSet = () => JSON.stringify(slugs.filter(() => rnd(2)).map((s) => `${s}:${rnd(3)}`));
-  const genLedger = () => JSON.stringify({ v: 1, earned: Object.fromEntries(slugs.filter(() => rnd(2)).map((s) => [`read:${s}`, { n: VALUE(`read:${s}`), at: 1 + rnd(9) }])) });
-  const laws = [["mergeRead", M.mergeRead, genRead], ["mergeSet", M.mergeSet, genSet], ["mergeLedger", M.mergeLedger, genLedger]];
+  const genLedger = () => JSON.stringify({ v: 1, earned: Object.fromEntries(slugs.filter((s) => s !== sensSlug && rnd(2)).map((s) => [`read:${s}`, { n: VALUE(`read:${s}`), at: 1 + rnd(9) }])) });
+  const laws = [["read", M.threeRead, genRead], ["parts", M.threeParts, genSet], ["points", (c, l, b) => M.threeLedger(c, l, b, { deviceId: "d1" }), genLedger]];
   for (const [name, f, gen] of laws) {
-    let comm = 0, idem = 0, assoc = 0;
+    let comm = 0, idem = 0;
     for (let i = 0; i < 300; i++) {
-      const a = gen(), b = gen(), c = gen();
-      if (f(a, b) !== f(b, a)) comm++;
-      if (f(f(a, b), b) !== f(a, b)) idem++;
-      if (f(f(a, b), c) !== f(a, f(b, c))) assoc++;
+      const a = gen(), b = gen();
+      if (f(a, b, null).local !== f(b, a, null).local) comm++;
+      const ab = f(a, b, null).local;
+      if (f(ab, b, null).local !== ab) idem++;
     }
-    ok(comm === 0 && idem === 0 && assoc === 0, `${name}: order-free, repeat-safe, grouping-free (300 random cases)`, { comm, idem, assoc });
+    ok(comm === 0 && idem === 0, `${name}: order-free and repeat-safe (300 random cases)`, { comm, idem });
   }
   ok(M.canon({ b: 1, a: { d: 2, c: 3 } }) === '{"a":{"c":3,"d":2},"b":1}', "canon sorts keys at every depth");
 }

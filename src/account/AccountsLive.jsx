@@ -9,7 +9,7 @@ import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w, useWorld, useWords } from "../ui/world.jsx";
-import { BODY_OK, MARK, META, PENDING, EMAIL_LINK_ON, ACCOUNTS_DEMO, lsGet, lsSet, lsDel } from "./config.js";
+import { BODY_OK, MARK, META, BASE, PENDING, EMAIL_LINK_ON, ACCOUNTS_DEMO, lsGet, lsSet, lsDel } from "./config.js";
 import "./account.css";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -55,13 +55,17 @@ const loadBackend = () => (import.meta.env.VITE_ACCOUNTS_DEMO === "1"
 async function activeMe(user, method, fbm) {
   if (fbm?.activeMe) return fbm.activeMe(method); // demo
   let token;
-  try { token = await user.getIdToken(); } catch { return { skip: true }; }
+  try { token = await user.getIdToken(); } catch { return { offline: true }; }
   let res;
   try { res = await fetch("/api/active/me", { method, headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }); }
   catch { return { offline: true }; }
-  if ([404, 405, 503].includes(res.status)) return { skip: true };
   let data = null;
-  try { data = await res.json(); } catch { return { skip: true }; }
+  try { data = await res.json(); } catch { data = null; }
+  // "nothing stored there" only when it is certain: our server says it isn't set up, or the route isn't deployed (the
+  // site answers with its HTML page instead of JSON). A Cloudflare error page or any other failure is a failure.
+  if (res.status === 503 && data?.error === "not_configured") return { skip: true };
+  if (data == null && (res.ok || res.status === 404 || res.status === 405) && /text\/html/.test(res.headers.get("content-type") || "")) return { skip: true };
+  if (data == null) return { error: res.status || 0 };
   return res.ok ? { data } : { error: res.status };
 }
 /** true when the active-mode export holds nothing for this person (the read-back after deleting). */
@@ -193,7 +197,7 @@ export default function Accounts() {
   });
   const signOut = () => run(async () => {
     api.sync.stop();
-    lsDel(MARK);
+    lsDel(MARK); lsDel(BASE); // the merge base belongs to this account: another account on this device starts fresh
     await api.fbm.signOut();
     started.current = false;
     setMode("start");
@@ -217,7 +221,7 @@ export default function Accounts() {
   const del = () => run(async () => {
     const fbm = api.fbm;
     const fresh = Date.now() - new Date(user.metadata?.lastSignInTime || 0).getTime() < RECENT;
-    if (!fresh && !delReady && !(parts && parts.signin === "fail")) {
+    if (!fresh && !delReady) {
       if (fbm.providerOf(user) === "google.com") await fbm.reauthGoogle(user);
       else {
         savePending({ email: user.email, del: true });
@@ -226,12 +230,16 @@ export default function Accounts() {
         return;
       }
     }
-    const st = { active: "todo", docs: "todo", signin: "todo", ...(parts || {}) };
+    // stop active mode's own background saves first, so a pending one can't re-create what we delete
+    if (!fbm.activeMe) { try { await (await import("../active/store.js")).halt(); } catch { /* not loaded: nothing pending */ } }
+    // "skip" is never carried over: it is checked again on every run
+    const prev = parts || {};
+    const st = { active: prev.active === "ok" ? "ok" : "todo", docs: prev.docs === "ok" ? "ok" : "todo", signin: "todo" };
     const show = (id, v) => { st[id] = v; setParts({ ...st }); };
     const fail = (id, code) => { show(id, "fail"); throw Object.assign(new Error(code), { code }); };
 
     // 1. active mode on our server (missions, crews, agent keys, calendar link), then read it back
-    if (st.active !== "ok" && st.active !== "skip") {
+    if (st.active !== "ok") {
       show("active", "run");
       const d = await activeMe(user, "DELETE", fbm);
       if (d.skip) show("active", "skip");
@@ -255,13 +263,20 @@ export default function Accounts() {
     let gone;
     try { gone = await fbm.deleteAuthUser(user); }
     catch (e) {
-      if (e?.code !== "auth/requires-recent-login" || fbm.providerOf(user) !== "google.com") fail("signin", e?.code || "signin/delete");
+      const stale = e?.code === "auth/requires-recent-login" || e?.code === "auth/user-token-expired";
+      if (!stale || fbm.providerOf(user) !== "google.com") fail("signin", e?.code || "signin/delete");
       try { await fbm.reauthGoogle(user); gone = await fbm.deleteAuthUser(user); } catch (e2) { fail("signin", e2?.code || "signin/delete"); }
     }
     if (!gone) fail("signin", "signin/left");
     show("signin", "ok");
+    // last look at the server copy (another tab could have saved in between); the old sign-in pass still works for
+    // a few minutes, and the server refuses new saves for a deleted account
+    if (st.active === "ok") {
+      const back = await activeMe(user, "GET", fbm);
+      if (back.data && !activeEmpty(back.data)) { await activeMe(user, "DELETE", fbm); }
+    }
 
-    [MARK, PENDING, BODY_OK, META].forEach(lsDel);
+    [MARK, PENDING, BODY_OK, META, BASE].forEach(lsDel);
     started.current = false;
     setConfirmDel(false); setDelReady(false); setProfile(undefined); setDone(true);
     setNote({ real: "Your account is deleted. We checked each part afterwards and nothing is left. Progress in this browser is untouched.", cozy: "All gone from your account, and we double-checked. Whatever's in this browser is still here." });
@@ -288,6 +303,17 @@ export default function Accounts() {
         {note && <p className="ac-msg" role="status">{w(note)}</p>}
 
         {(user === undefined || (user && profile === undefined)) && !err &&<p className="ac-quiet" aria-busy="true"><W real="Checking…" cozy="One sec…" /></p>}
+
+        {!done && parts && !(user && profile) && (
+          <section className="ac-card" aria-label={words({ real: "Deleting", cozy: "Deleting" })}>
+            <h2 className="ac-h"><W real="Deleting your account" cozy="Deleting your account" /></h2>
+            <Parts parts={parts} />
+            {Object.values(parts).includes("fail") && (
+              <p className="ac-quiet"><W real="If you can't sign in again to finish, we can do it for you:" cozy="Can't get back in to finish? We can do it for you:" />{" "}
+                <Link to="/privacy#delete" className="ac-link"><W real="ask by email" cozy="ask us by email" /></Link></p>
+            )}
+          </section>
+        )}
 
         {done && parts && (
           <section className="ac-card" aria-label={words({ real: "Deleted", cozy: "Deleted" })}>
@@ -385,6 +411,10 @@ export default function Accounts() {
                     cozy="Want a copy first? Totally optional." />{" "}
                     <button className="ac-linkbtn" type="button" onClick={download} disabled={busy}><W real="Download my data" cozy="Download my stuff" /></button></p>
                   {parts && <Parts parts={parts} />}
+                  {parts && Object.values(parts).includes("fail") && (
+                    <p className="ac-quiet"><W real="Still failing? We can delete it for you:" cozy="Still stuck? We can do it for you:" />{" "}
+                      <Link to="/privacy#delete" className="ac-link"><W real="ask by email" cozy="ask us by email" /></Link></p>
+                  )}
                   <div className="ac-row">
                     <button className="rl-btn ac-danger-solid" type="button" onClick={del} disabled={busy}>
                       {parts && Object.values(parts).includes("fail")

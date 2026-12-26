@@ -300,6 +300,15 @@ export function startSync() {
   }).catch(() => setSync({ mode: "local" }));
 }
 
+/** Before an account is deleted (src/account/AccountsLive.jsx): stop pushing and polling at once, and wait for a push
+ *  already under way, so nothing can re-create server data after it was deleted. This device's copy is kept. */
+export async function halt() {
+  clearTimeout(pushTimer); clearInterval(pollTimer);
+  user = null; dirty = 0;
+  setSync({ mode: "local", signedIn: false });
+  for (let i = 0; i < 50 && pushing; i++) await new Promise((r) => setTimeout(r, 100));
+}
+
 /** The /active page tells the store it is open (polling runs while it is, even with active mode off). */
 export function pageOpened() {
   pageOpen++; startSync();

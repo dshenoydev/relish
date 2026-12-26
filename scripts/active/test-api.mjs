@@ -486,6 +486,27 @@ const payload = (r) => r?.result?.structuredContent;
   ok(t2.status === 401, "appcheck: test keys ignored unless __TEST=1", t2.status);
 }
 
+// ===== a deleted account can't be re-created by an old sign-in pass (reviewer A5, B8) =====
+{
+  const tD = await idToken("goneUser");
+  const g0 = (await call(H.state.onRequestGet, "/api/active/state", { token: tD })).data;
+  await call(H.state.onRequestPut, "/api/active/state", { method: "PUT", token: tD, body: { state: { ...g0.state, log: [entry(M[0])] }, baseVer: g0.ver } });
+  const d = await call(H.me.onRequestDelete, "/api/active/me", { method: "DELETE", token: tD });
+  ok(d.status === 200, "gone: delete ok", d);
+  const stale = await call(H.state.onRequestPut, "/api/active/state", { method: "PUT", token: tD, body: { state: { ...defaultState(), log: [entry(M[1])] }, baseVer: 0 } });
+  ok(stale.status === 401 && stale.data.error === "deleted", "gone: a save with the old pass after deletion is refused", stale);
+  const crew = await call(H.crews.onRequestPost, "/api/crews", { method: "POST", token: tD, body: { goal: 6 } });
+  ok(crew.status === 401, "gone: making a crew after deletion is refused", crew.status);
+  ok(DB.raw.prepare("SELECT COUNT(*) AS n FROM users WHERE uid = ?").get("goneUser").n === 0, "gone: no row came back");
+  const again = await call(H.me.onRequestDelete, "/api/active/me", { method: "DELETE", token: tD });
+  ok(again.status === 200, "gone: deleting again still works", again.status);
+  DB.raw.prepare("UPDATE gone SET at = ? WHERE uid = ?").run(Date.now() - 3 * 3600_000, "goneUser");
+  await call(H.state.onRequestPut, "/api/active/state", { method: "PUT", token: tA, body: { state: defaultState(), baseVer: -1 } });
+  ok(!DB.raw.prepare("SELECT uid FROM gone WHERE uid = ?").get("goneUser"), "gone: the note is removed after 2 hours");
+  const late = await call(H.state.onRequestGet, "/api/active/state", { token: await idToken("u9", { exp: Math.floor(Date.now() / 1000) - 240 }) });
+  ok(late.status === 401, "auth: a pass expired 4 minutes ago is refused (no grace after exp)", late.status);
+}
+
 // ===== email deletion request: the printed SQL does what DELETE /api/active/me does =====
 {
   const { execFileSync } = await import("node:child_process");

@@ -50,7 +50,8 @@ export default function PrivacyPage() {
 
           <h2>What an account stores</h2>
           <ul>
-            <li><b>Your sign-in:</b> your email address and the Google account number.</li>
+            <li><b>Your sign-in:</b> your email address, the Google account number, and the name and profile picture link your
+              Google account shares (Firebase keeps these with every Google sign-in), plus when you signed up and last signed in.</li>
             <li><b>A profile:</b> that you said you are 13 or older, when you agreed to save progress and which version of
               the wording you agreed to, and your chosen look.</li>
             <li><b>Your progress:</b> the same things this browser already keeps: settings (look, sound, calm-screen
@@ -60,13 +61,15 @@ export default function PrivacyPage() {
           </ul>
 
           <h2 id="never">What never leaves your device</h2>
+          <p>Even with an account, these stay in this browser only:</p>
           <ul>
             <li><b>Sensitive reading.</b> Which articles you read about eating disorders, body image, weight, mental health
               or crisis help, and anything that would name them (parts read, insights, glossary terms). Points you earn
               from them are saved only as a plain number with nothing attached, so your total stays right on your other
               devices.</li>
-            <li><b>Body numbers and calendar.</b> Future You height, weight and calendar busy times. The weight and height in
-              your plate plan stay too, unless you tick the separate "Also save my plate body numbers" box on <Link to="/account">your
+            <li><b>Body numbers, calendar and your note.</b> Future You height, weight, calendar busy times and the free-text
+              note you write there. The weight and height in
+              your plate plan stay too, and so does its goal (for example "lean out"), unless you tick the separate "Also save my plate body numbers" box on <Link to="/account">your
               account page</Link>; untick it and the next save removes them.</li>
             <li><b>Your first-visit answers</b> about why you came to Relish.</li>
             <li><b>The atlas experiment tracker</b>, and anything you type into Ask Relish or the article finder.</li>
@@ -75,31 +78,42 @@ export default function PrivacyPage() {
 
           <h2>Active mode</h2>
           <p>Signed out, <Link to="/active">active mode</Link> lives only in this browser. Signed in, it is kept on Relish's
-            own server (a Cloudflare D1 database), not in Firebase, so your calendar and your own AI agents can see it: your
-            answers about your days, the missions you ticked or skipped, and a snapshot of your plate plan (meal names, dates
-            and the shopping list) for your calendar link and agents. Agent keys are stored only as a scrambled fingerprint
-            (a hash), never the key itself, and you can revoke any of them. Crews show only made-up names. The community jar
-            is an anonymous weekly count with nothing that points back to you.</p>
+            own server (a Cloudflare database), not in Firebase, so your calendar and your own AI agents can see it.</p>
+          <ul>
+            <li><b>Stored:</b> your answers about your days, the missions you ticked or skipped, and a snapshot of your plate
+              plan (meal names, dates, shopping list) for your calendar link and agents.</li>
+            <li><b>Agent keys</b> are kept only as a scrambled fingerprint (a hash), never the key itself. You can revoke any.</li>
+            <li><b>Crews</b> show only made-up names. The community jar is an anonymous weekly count.</li>
+          </ul>
 
           <h2>The bot check</h2>
           <p>To stop automated programs from filling our database, a signed-in browser proves it is a real browser before
-            saving. We use Google's reCAPTCHA Enterprise through Firebase App Check. It runs <b>only</b> when you sign in
-            or when a signed-in browser saves progress; it is never loaded for people who are not signed in. It is
-            invisible: no puzzles. To do its job, Google's script looks at signals from your browser and device and
-            sends them to Google, under <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google's
-            Privacy Policy</a> and <a href="https://policies.google.com/terms" rel="noopener noreferrer" target="_blank">Terms</a>.
-            Deleting your account never needs the bot check.</p>
+            saving. It is invisible: no puzzles.</p>
+          <ul>
+            <li><b>What:</b> Google's reCAPTCHA Enterprise, through Firebase App Check.</li>
+            <li><b>When:</b> from the moment you sign in, on the pages you visit while signed in. Never for people who are
+              not signed in.</li>
+            <li><b>What Google sees:</b> its script reads signals from your browser and device and sends them to Google,
+              under <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google's Privacy
+              Policy</a> and <a href="https://policies.google.com/terms" rel="noopener noreferrer" target="_blank">Terms</a>.</li>
+            <li>Deleting your active mode data from our own server never needs it. Once the check is fully switched on,
+              Firebase asks for it when your browser reads, saves or deletes your progress; if your browser blocks Google's
+              script, <a href="#delete">ask us by email</a> and we delete it for you.</li>
+          </ul>
 
           <h2>Why</h2>
           <p>Only so you can pick up where you left off on another device. We do not use it for advertising, profiling or
             anything else.</p>
 
           <h2>Where, and who can read it</h2>
-          <p>Your sign-in and progress are in Google Firebase (Authentication and Cloud Firestore), in a project owned by
-            Relish, stored in this region: <Blank>REGION, chosen when the database is created</Blank>. Active mode is on
-            Cloudflare. Our database rules let each signed-in person read and write only their own records; nobody can list
-            other people's accounts from a browser. People who run Relish can see the database in Firebase's own console;
-            they look only to answer a request from you or to fix a fault.</p>
+          <ul>
+            <li><b>Sign-in and progress:</b> Google Firebase (Authentication and Cloud Firestore), in a project owned by
+              Relish, stored in this region: <Blank>REGION, chosen when the database is created</Blank>.</li>
+            <li><b>Active mode:</b> Cloudflare.</li>
+            <li><b>Who can read it:</b> our database rules let each signed-in person read and write only their own records;
+              nobody can list other people's accounts from a browser. People who run Relish can see the database in
+              Firebase's own console, and look only to answer your request or fix a fault.</li>
+          </ul>
 
           <h2>What we never do</h2>
           <ul>
@@ -124,17 +138,27 @@ export default function PrivacyPage() {
             your account, including active mode. You never have to download before deleting; it is offered, not required.</p>
 
           <h2 id="delete">Delete your account</h2>
-          <p><b>If you can sign in:</b> on <Link to="/account">your account page</Link>, open "Delete my account". One button
-            deletes, in order, your active mode data on our server, every document saved to your account, and your sign-in.
-            After each part the page checks that nothing is left and shows you the result. If one part fails, it says which
-            and you can try again; nothing is left half-done without you knowing. The copy in your own browser stays until
-            you clear it.</p>
-          <p><b>If you can't sign in</b> (for example, you lost the Google account): email <Blank>CONTACT EMAIL</Blank> from
-            the address you signed up with, with the subject "Delete my Relish account". If you can't use that address,
-            tell us what you can and we will work out with you how to confirm it is your account. We delete everything
-            listed above and reply to confirm, within <Blank>NUMBER</Blank> days.</p>
-          <p>Deleting removes your data from our live database at once. <Blank>BACKUPS: confirm that no Firestore backups or
-            point-in-time recovery are switched on, or say how long they keep data</Blank></p>
+          <h3>If you can sign in</h3>
+          <p>On <Link to="/account">your account page</Link>, open "Delete my account". One button deletes, in this order:</p>
+          <ol>
+            <li>your active mode data on our server,</li>
+            <li>every document saved to your account,</li>
+            <li>your sign-in.</li>
+          </ol>
+          <p>Before starting, the page stops your other saves on this device. After each part it checks that nothing is
+            left and shows the result. If one part fails, it says which,
+            and you can try again. The copy in your own browser stays until you clear it.</p>
+          <h3>If you can't sign in</h3>
+          <p>For example, you lost the Google account. Email <Blank>CONTACT EMAIL</Blank> from
+            the address you signed up with, subject "Delete my Relish account". We delete everything listed above and reply
+            to confirm, within <Blank>NUMBER</Blank> days.</p>
+          <p>Can't use that address? Tell us what you can, and we will work out with you how to confirm it is your
+            account.</p>
+          <h3>Afterwards</h3>
+          <p>Deleting removes your data from our live databases at once. For two hours afterwards our server keeps one
+            note, the deleted account's random id and the time, so that a browser tab still open somewhere cannot save new
+            data to it; then the note is removed too. <Blank>BACKUPS: confirm that no Firestore backups
+            or point-in-time recovery are switched on, or say how long they keep data</Blank></p>
 
           <h2>Contact</h2>
           <p><Blank>CONTACT EMAIL</Blank></p>

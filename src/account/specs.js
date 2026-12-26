@@ -8,24 +8,26 @@
 //     numbers" on /account (BODY_OK). Untick it and the next push replaces the cloud copy with one without them.
 //   - Reading progress, parts read, insights and points: nothing about the sensitive articles (merge.js).
 import { BODY_OK, lsGet, lsSet } from "./config.js";
-import { outRead, mergeRead, outParts, mergeSet, outInsights, mergeInsights, mergeStickers, mergeGarden, mergeCertified, mergeLedger, outLedger } from "./merge.js";
+import { threeRead, threeParts, threeSet, threeInsights, threeStickers, threeGarden, threeLedger, threeCertified } from "./merge.js";
 
 const parse = (raw) => { try { return JSON.parse(raw); } catch { return null; } };
+// fail closed: a value that doesn't parse as an object is not uploaded at all (undefined = skip this field)
 const without = (raw, fields) => {
   const o = parse(raw);
-  if (!o || typeof o !== "object") return raw;
+  if (!o || typeof o !== "object" || Array.isArray(o)) return undefined;
   for (const f of fields) delete o[f];
   return JSON.stringify(o);
 };
-// keep this device's private fields when a cloud copy (which never has them) comes down
 const keepLocal = (cloudRaw, localRaw, fields) => {
   const c = parse(cloudRaw), l = parse(localRaw);
   if (!c || typeof c !== "object" || !l || typeof l !== "object") return cloudRaw;
   for (const f of fields) if (f in l && !(f in c)) c[f] = l[f];
   return JSON.stringify(c);
 };
-const PLATE_BODY = ["weightKg", "heightCm"];
-const YOU_LOCAL = ["body", "busy"];
+// the plan's goal (e.g. "lean out") travels with weight and height: only with the body box
+const PLATE_BODY = ["weightKg", "heightCm", "goal"];
+// Future You: height and weight, the imported calendar, and the free-text note stay on the device
+const YOU_LOCAL = ["body", "busy", "note"];
 const bodyOk = () => lsGet(BODY_OK) === "1";
 
 /** A random id for this browser, never synced: it names this device's anonymous points line (merge.js). */
@@ -41,9 +43,9 @@ function deviceId() {
 
 // Every value the site keeps on the device was decided one by one: SAVE (a row below), DEVICE ONLY, or NEVER.
 // The full list with the reason for each: docs/accounts.md, "Every value on the device".
-//   merge: the value is a collection that grows on each device; the account keeps the union (merge.js), never one
-//          side's copy. Without merge, the newest change wins per key.
-//   out/in: privacy filter on upload, and keeping this device's private part on download.
+//   three: the value is a collection; merged three-way against the copy both sides last agreed on (merge.js), so
+//          additions from every device are kept and removals stick. The privacy filter is part of it.
+//   out/in: for settings (newest wins): privacy filter on upload, and keeping this device's private part on download.
 const pref = (label) => ({ real: label, cozy: label });
 /** Every synced localStorage key: which state doc it lives in, under what field, and its privacy filter.
  *  Field names and documents must match firebase/firestore.rules (FIELDS); at most 16 per document. */
@@ -66,17 +68,17 @@ export const SPECS = [
   { key: "relish-voice", doc: "articles", field: "voice", what: { real: "Your reading voice", cozy: "The voice you like reading in" } },
   { key: "relish-voice-asked", doc: "articles", field: "voiceAsked", what: null },
   { key: "relish-length", doc: "articles", field: "length", what: { real: "Short or full article text", cozy: "Short or full articles" } },
-  { key: "relish.read.v1", doc: "articles", field: "read", out: outRead, merge: mergeRead,
+  { key: "relish.read.v1", doc: "articles", field: "read", three: threeRead,
     what: { real: "Articles you have read (never the sensitive ones)", cozy: "Articles you've read (never the private-topic ones)" } },
-  { key: "rl-read-folds", doc: "articles", field: "parts", out: outParts, merge: mergeSet,
+  { key: "rl-read-folds", doc: "articles", field: "parts", three: threeParts,
     what: { real: "Parts of articles you have read (never the sensitive ones)", cozy: "Which parts you've read (never the private-topic ones)" } },
-  { key: "relish.insights.v1", doc: "articles", field: "insights", out: outInsights, merge: mergeInsights,
+  { key: "relish.insights.v1", doc: "articles", field: "insights", three: threeInsights,
     what: { real: "Your insights basket (never sensitive articles or terms)", cozy: "Your insights basket (never the private-topic ones)" } },
 
   // plate
   {
     key: "relish-plan-v2", doc: "plate", field: "plan",
-    what: { real: "Your plate plan (preferences, pattern, household)", cozy: "Your plate plan" },
+    what: { real: "Your plate plan (preferences, pattern, household; not weight, height or goal)", cozy: "Your plate plan (never weight, height or goal)" },
     out: (raw) => (bodyOk() ? raw : without(raw, PLATE_BODY)),
     in: (c, l) => keepLocal(c, l, PLATE_BODY),
   },
@@ -84,14 +86,14 @@ export const SPECS = [
   { key: "relish-rotation-v1", doc: "plate", field: "rotation", what: { real: "Your 4-week meal plan (a plan, not a food log)", cozy: "Your month of meals" } },
 
   // games and checklists
-  { key: "relish-play-v1", doc: "games", field: "stickers", merge: mergeStickers, what: { real: "Arcade stickers and best scores", cozy: "Your sticker book" } },
-  { key: "relish-story-v1", doc: "games", field: "garden", merge: mergeGarden, what: { real: "Your garden and basket", cozy: "Your garden and basket" } },
-  { key: "relish.nutcert.v1", doc: "games", field: "certified", merge: mergeCertified, what: { real: "Your career-route checklists and notes (/certified)", cozy: "Your career checklists" } },
+  { key: "relish-play-v1", doc: "games", field: "stickers", three: threeStickers, what: { real: "Arcade stickers and best scores", cozy: "Your sticker book" } },
+  { key: "relish-story-v1", doc: "games", field: "garden", three: threeGarden, what: { real: "Your garden and basket", cozy: "Your garden and basket" } },
+  { key: "relish.nutcert.v1", doc: "games", field: "certified", three: threeCertified, what: { real: "Your career-route checklists and notes (/certified)", cozy: "Your career checklists" } },
 
   // Future You
   {
     key: "relish-you-v1", doc: "you", field: "character",
-    what: { real: "Future You character and plan (not height, weight or calendar)", cozy: "Your Future You character (never height, weight or calendar)" },
+    what: { real: "Future You character and plan (not height, weight, calendar or your note)", cozy: "Your Future You character (never height, weight, calendar or your note)" },
     out: (raw) => without(raw, YOU_LOCAL),
     in: (c, l) => keepLocal(c, l, YOU_LOCAL),
   },
@@ -102,12 +104,12 @@ export const SPECS = [
   // the guide: its switches, points and certificates (contract: docs/accounts.md, "The guide's keys"), and which intros
   // and tours this reader has already seen, so a second device doesn't replay them
   { key: "relish.guide.v1", doc: "guide", field: "switches", what: pref("The guide's switches") },
-  { key: "relish.points.v1", doc: "guide", field: "points", merge: mergeLedger, out: (raw) => outLedger(raw, deviceId()),
+  { key: "relish.points.v1", doc: "guide", field: "points", three: (c, l, b) => threeLedger(c, l, b, { deviceId: deviceId() }),
     what: { real: "Nourishment points (points from sensitive articles saved only as an anonymous sum)", cozy: "Your nourishment points" } },
-  { key: "relish.certs.v1", doc: "guide", field: "certs", merge: mergeLedger, out: (raw) => outLedger(raw, deviceId()), what: pref("Certificates you earned") },
+  { key: "relish.certs.v1", doc: "guide", field: "certs", three: (c, l, b) => threeLedger(c, l, b, { deviceId: deviceId() }), what: pref("Certificates you earned") },
   { key: "rl-intro-v1", doc: "guide", field: "intro", what: null },
   { key: "relish.montage.v1", doc: "guide", field: "montage", what: null },
-  { key: "relish.tabintro.v1", doc: "guide", field: "tabintro", merge: mergeSet, what: null },
+  { key: "relish.tabintro.v1", doc: "guide", field: "tabintro", three: threeSet, what: null },
   { key: "relish.tour.v1", doc: "guide", field: "tour", what: null },
   { key: "relish.xmas.hide", doc: "guide", field: "xmas", what: null },
 ];

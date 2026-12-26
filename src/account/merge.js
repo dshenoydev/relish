@@ -2,21 +2,26 @@
 //   node scripts/accounts/test-merge.mjs
 //
 // Two kinds of value are saved:
-//   - small settings: the newest change wins (sync.js compares change times; nothing here)
+//   - small settings: the newest change wins (syncCore.js compares change times; nothing here)
 //   - collections that grow on each device (reading progress, parts read, insights, stickers, garden, points,
-//     certificates): these MERGE. merge(cloud, local) keeps every item either side has, so a second device never
-//     erases the first. Each merge is order-free and repeat-safe: merging the result again changes nothing, and points
-//     are keyed by the award's id, so the same award on two devices counts once.
-// Every function takes and returns the localStorage STRING, and writes JSON with sorted keys so two devices that
-// hold the same items produce the same string (which is how sync.js knows nothing changed).
+//     certificates): a THREE-WAY merge. Each device remembers the account's copy as it was when they last agreed (the
+//     "base"). Compared with that base:
+//       an item this device added, or another device added, is kept;
+//       an item that was in the base and is now missing on one side was REMOVED there, so it goes on both;
+//       an item on both sides is combined (furthest progress, shiny kept, best score, earliest date...).
+//     So a second device never erases the first, nothing is counted twice (items are keyed by id), and a removal on one
+//     device sticks instead of coming back. Clearing a whole collection on one device removes only what that device had
+//     already agreed with the account, never another device's newer items.
+// Values are the localStorage STRINGS; output JSON has sorted keys so equal content gives equal strings.
 //
-// Privacy filters ("out"): what must never leave the device is cut before upload and kept locally on download.
-// Sensitive articles (src/account/sensitive.json, generated) never appear in what is uploaded, nor do glossary terms
-// matching its pattern.
+// Privacy filters: what must never leave the device is cut from the account's copy and kept locally. Sensitive articles
+// and glossary terms are listed in src/account/sensitive.json (generated). Filters fail CLOSED: a value that does not
+// parse is not uploaded at all.
 import SENSITIVE from "./sensitive.json";
 import { merge as mergeCertifiedObj } from "../certified/store.js";
 
 const SLUGS = new Set(SENSITIVE.slugs);
+const TERMS = new Set(SENSITIVE.terms || []);
 const TERM_RE = new RegExp(SENSITIVE.termPattern, "i");
 const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
@@ -32,150 +37,147 @@ export function canon(v) {
   return JSON.stringify(v ?? null);
 }
 
-// ---------- sensitivity ----------
-export const isSensitiveSlug = (slug) => SLUGS.has(String(slug));
-export const isSensitiveTerm = (id) => TERM_RE.test(String(id));
+// ---------- sensitivity (ids are normalised: lower case, split on : / # ?) ----------
+const pieces = (x) => String(x ?? "").toLowerCase().split(/[:/#?\s]+/).filter(Boolean);
+export const isSensitiveSlug = (slug) => pieces(slug).some((p) => SLUGS.has(p));
+export const isSensitiveTerm = (id) => { const s = String(id ?? "").toLowerCase(); return TERMS.has(s) || TERM_RE.test(s); };
 /** An award or insight id such as "article:<slug>", "read:<slug>", "term:<id>", "<slug>:3". */
 export function isSensitiveId(id) {
-  const parts = String(id).split(":");
-  if (parts.some((p) => SLUGS.has(p))) return true;
-  const kind = parts[0];
-  return (kind === "term" || kind === "glossary") && isSensitiveTerm(parts.slice(1).join(":"));
+  const p = pieces(id);
+  if (p.some((x) => SLUGS.has(x))) return true;
+  return (p[0] === "term" || p[0] === "glossary") && isSensitiveTerm(p.slice(1).join(":"));
 }
 
-// ---------- reading progress: relish.read.v1 = { <slug>: { p, t, done, off? } } ----------
-// Same article on both devices: furthest progress, longest time, read if read on either. "off" (the reader unticked
-// it) survives only when every copy is off: an untick on one device does not undo a finished read on the other.
-function readEntry(a, b) {
-  if (!isObj(a)) return b; if (!isObj(b)) return a;
-  const out = { p: Math.max(num(a.p), num(b.p)), t: Math.max(num(a.t), num(b.t)), done: !!(a.done || b.done) };
-  if (a.off && b.off) out.off = true;
-  return out;
+// ---------- the three-way merge ----------
+// A collection type: items(raw) -> Map(id -> value) or null when raw does not parse; combine(a, b); keep(id, value) for
+// the account's copy; build(map, forUpload, ctx) -> string.
+function threeWay(type, cloudRaw, localRaw, baseRaw, ctx = {}) {
+  const L = localRaw == null ? new Map() : type.items(localRaw);
+  if (!L) return null;                                         // this device's value is unreadable: leave everything
+  const C = (cloudRaw == null ? null : type.items(cloudRaw)) || new Map();
+  const B = (baseRaw == null ? null : type.items(baseRaw)) || new Map();
+  const merged = new Map();
+  for (const id of new Set([...L.keys(), ...C.keys()])) {
+    if (B.has(id) && (!L.has(id) || !C.has(id))) continue;    // removed on one side since the two last agreed
+    const a = L.get(id), b = C.get(id);
+    merged.set(id, a === undefined ? b : b === undefined ? a : type.combine(a, b));
+  }
+  const local = localRaw == null && merged.size === 0 ? null : type.build(merged, false, ctx);
+  const kept = new Map([...merged].filter(([id, v]) => type.keep(id, v)));
+  return { local, up: type.build(kept, true, ctx) };
 }
-export function mergeRead(cloudRaw, localRaw) {
-  const out = {};
-  for (const src of [parse(cloudRaw), parse(localRaw)]) for (const [slug, e] of entries(src)) if (isObj(e)) out[slug] = out[slug] ? readEntry(out[slug], e) : readEntry(null, e);
-  return canon(out);
-}
-export function outRead(raw) {
-  const o = parse(raw);
-  if (!isObj(o)) return raw;
-  return canon(Object.fromEntries(entries(o).filter(([slug]) => !isSensitiveSlug(slug))));
-}
+const mapOf = (pairs) => new Map(pairs);
 
-// ---------- parts read: rl-read-folds = ["<slug>:<part>", ...] ----------
-export function mergeSet(cloudRaw, localRaw) {
-  const s = new Set();
-  for (const src of [parse(cloudRaw), parse(localRaw)]) if (Array.isArray(src)) for (const x of src) if (typeof x === "string") s.add(x);
-  return JSON.stringify([...s].sort());
-}
-export function outParts(raw) {
-  const a = parse(raw);
-  if (!Array.isArray(a)) return raw;
-  return JSON.stringify(a.filter((x) => typeof x === "string" && !isSensitiveSlug(x.split(":")[0])).sort());
-}
-
-// ---------- insights basket: relish.insights.v1 = [{ id, kind, ref, title, text?, at }], newest first, at most 60 ----------
+// reading progress: relish.read.v1 = { <slug>: { p, t, done, off? } }
+const READ = {
+  items: (raw) => { const o = parse(raw); return isObj(o) ? mapOf(entries(o).filter(([, e]) => isObj(e))) : null; },
+  // same article on both: furthest progress, longest time, read if read on either; "off" (unticked) only if both
+  combine: (a, b) => { const o = { p: Math.max(num(a.p), num(b.p)), t: Math.max(num(a.t), num(b.t)), done: !!(a.done || b.done) }; if (a.off && b.off) o.off = true; return o; },
+  keep: (slug) => !isSensitiveSlug(slug),
+  build: (m) => canon(Object.fromEntries(m)),
+};
+// parts read (rl-read-folds = ["<slug>:<part>"]) and other plain sets (relish.tabintro.v1)
+const SET = (keep) => ({
+  items: (raw) => { const a = parse(raw); return Array.isArray(a) ? mapOf(a.filter((x) => typeof x === "string").map((x) => [x, true])) : null; },
+  combine: () => true,
+  keep,
+  build: (m) => JSON.stringify([...m.keys()].sort()),
+});
+const PARTS = SET((id) => !isSensitiveSlug(id.split(":")[0]));
+const PLAIN_SET = SET(() => true);
+// insights basket: relish.insights.v1 = [{ id, kind, ref, title, text?, at }], newest first, at most 60 (cap applied
+// after the privacy filter for the account's copy, so a sensitive item on one device can't push a shared one out)
 export const INSIGHTS_MAX = 60;
-export function mergeInsights(cloudRaw, localRaw) {
-  const by = new Map();
-  for (const src of [parse(cloudRaw), parse(localRaw)]) {
-    if (!Array.isArray(src)) continue;
-    for (const x of src) {
-      if (!isObj(x) || typeof x.id !== "string") continue;
-      const had = by.get(x.id);
-      // keep the first day it was collected
-      if (!had || String(x.at || "") < String(had.at || "")) by.set(x.id, { ...had, ...x, at: had && had.at && had.at < x.at ? had.at : x.at });
-    }
-  }
-  const list = [...by.values()].sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")) || a.id.localeCompare(b.id));
-  return canon(list.slice(0, INSIGHTS_MAX));
-}
-export function outInsights(raw) {
-  const a = parse(raw);
-  if (!Array.isArray(a)) return raw;
-  return canon(a.filter((x) => isObj(x) && typeof x.id === "string" && !isSensitiveId(x.id) && !isSensitiveSlug(x.ref) && !(x.kind === "term" && isSensitiveTerm(x.ref))));
-}
-
-// ---------- arcade: relish-play-v1 = { stickers: { <game>: { at, shiny } }, best: { <game>: score } } ----------
-export function mergeStickers(cloudRaw, localRaw) {
-  const out = { stickers: {}, best: {} };
-  for (const src of [parse(cloudRaw), parse(localRaw)]) {
-    if (!isObj(src)) continue;
-    for (const [g, s] of entries(src.stickers)) {
-      if (!isObj(s)) continue;
-      const had = out.stickers[g];
-      out.stickers[g] = { at: had ? Math.min(num(had.at) || Infinity, num(s.at) || Infinity) : num(s.at), shiny: !!(had?.shiny || s.shiny) };
-      if (!Number.isFinite(out.stickers[g].at)) out.stickers[g].at = 0;
-    }
-    for (const [g, score] of entries(src.best)) if (typeof score === "number") out.best[g] = Math.max(score, out.best[g] ?? -Infinity);
-  }
-  return canon(out);
-}
-
-// ---------- garden: relish-story-v1 = { planted: [{ id, ... }], basket: { <id>: takeaway }, have: { <k>: v } } ----------
-export function mergeGarden(cloudRaw, localRaw) {
-  const planted = new Map(), basket = {}, have = {};
-  for (const src of [parse(cloudRaw), parse(localRaw)]) {
-    if (!isObj(src)) continue;
-    for (const p of Array.isArray(src.planted) ? src.planted : []) if (isObj(p) && typeof p.id === "string" && !planted.has(p.id)) planted.set(p.id, p);
-    for (const [k, v] of entries(src.basket)) if (!(k in basket)) basket[k] = v;
-    for (const [k, v] of entries(src.have)) if (!(k in have) || (v && !have[k])) have[k] = v;
-  }
-  return canon({ planted: [...planted.values()].sort((a, b) => a.id.localeCompare(b.id)), basket, have });
-}
-
-// ---------- ledgers: points and certificates ----------
-// relish.points.v1 = { v: 1, earned: { <award id>: { n: points, at: ms } } }   the total is always COMPUTED (pointsTotal)
-// relish.certs.v1  = { v: 1, earned: { <certificate id>: { at: ms } } }
-// One entry per award id, so merging is a union: nothing is lost, nothing counts twice.
-// Awards for sensitive content stay on the device. So that the account still carries their VALUE (and a second device
-// shows the right total), the upload replaces them with one anonymous line per device, "device:<random id>", holding
-// only their sum. Each device owns its own line and its sum only grows, so merging takes the larger value.
+const sortInsights = (list) => list.sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")) || a.id.localeCompare(b.id));
+const INSIGHTS = {
+  items: (raw) => { const a = parse(raw); return Array.isArray(a) ? mapOf(a.filter((x) => isObj(x) && typeof x.id === "string").map((x) => [x.id, x])) : null; },
+  combine: (a, b) => (String(a.at || "") <= String(b.at || "") ? { ...b, ...a } : { ...a, ...b, at: b.at }), // first day collected
+  keep: (id, x) => !isSensitiveId(id) && !isSensitiveSlug(x.ref) && !(x.kind === "term" && isSensitiveTerm(x.ref)),
+  build: (m) => canon(sortInsights([...m.values()]).slice(0, INSIGHTS_MAX)),
+};
+// arcade: relish-play-v1 = { stickers: { <game>: { at, shiny } }, best: { <game>: score } }
+const STICKERS = {
+  items: (raw) => {
+    const o = parse(raw); if (!isObj(o)) return null;
+    return mapOf([...entries(o.stickers).filter(([, s]) => isObj(s)).map(([g, s]) => [`s:${g}`, s]), ...entries(o.best).filter(([, v]) => typeof v === "number").map(([g, v]) => [`b:${g}`, v])]);
+  },
+  combine: (a, b) => (typeof a === "number" ? Math.max(a, b) : { at: Math.min(num(a.at) || num(b.at), num(b.at) || num(a.at)), shiny: !!(a.shiny || b.shiny) }),
+  keep: () => true,
+  build: (m) => { const o = { stickers: {}, best: {} }; for (const [k, v] of m) (k[0] === "s" ? o.stickers : o.best)[k.slice(2)] = v; return canon(o); },
+};
+// garden: relish-story-v1 = { planted: [{ id, ... }], basket: { <id>: takeaway }, have: { <k>: v } }
+const GARDEN = {
+  items: (raw) => {
+    const o = parse(raw); if (!isObj(o)) return null;
+    return mapOf([
+      ...(Array.isArray(o.planted) ? o.planted : []).filter((p) => isObj(p) && typeof p.id === "string").map((p) => [`p:${p.id}`, p]),
+      ...entries(o.basket).map(([k, v]) => [`k:${k}`, v]),
+      ...entries(o.have).map(([k, v]) => [`h:${k}`, v]),
+    ]);
+  },
+  combine: (a, b) => (isObj(a) ? a : a || b),
+  keep: () => true,
+  build: (m) => {
+    const o = { planted: [], basket: {}, have: {} };
+    for (const [k, v] of m) { const id = k.slice(2); if (k[0] === "p") o.planted.push(v); else if (k[0] === "k") o.basket[id] = v; else o.have[id] = v; }
+    o.planted.sort((a, b) => a.id.localeCompare(b.id));
+    return canon(o);
+  },
+};
+// ledgers: relish.points.v1 = { v: 1, earned: { <award id>: { n, at } } }; relish.certs.v1 = { v: 1, earned: { <id>: { at } } }
+// The total is always COMPUTED (pointsTotal). One entry per award id: nothing is lost, nothing counts twice.
+// Awards for sensitive content stay on the device. So that other devices still show the right total, the account gets
+// one line per device, "device:<random id>", holding ONLY their sum (no dates, no ids). Each device owns its line.
 // Known limit, the price of not naming the article: the same sensitive award earned on two devices counts on both.
 export const DEVICE_PREFIX = "device:";
-export function mergeLedger(cloudRaw, localRaw) {
-  const earned = {};
-  for (const src of [parse(cloudRaw), parse(localRaw)]) {
-    if (!isObj(src)) continue;
-    for (const [id, e] of entries(src.earned)) {
-      if (!isObj(e)) continue;
-      const had = earned[id];
-      if (!had) { earned[id] = { ...e }; continue; }
-      const at = Math.min(num(had.at) || Infinity, num(e.at) || Infinity);
-      earned[id] = { ...had, ...e, at: Number.isFinite(at) ? at : 0 };
-      // an award's value is fixed when earned, and a device's anonymous sum only grows: the larger is right either way
-      if ("n" in had || "n" in e) earned[id].n = Math.max(num(had.n), num(e.n));
+const LEDGER = {
+  items: (raw) => { const o = parse(raw); return isObj(o) ? mapOf(entries(o.earned).filter(([, e]) => isObj(e))) : null; },
+  combine: (a, b) => {
+    const at = Math.min(num(a.at) || Infinity, num(b.at) || Infinity);
+    const o = { ...b, ...a };
+    if ("at" in a || "at" in b) o.at = Number.isFinite(at) ? at : 0;
+    if ("n" in a || "n" in b) o.n = Math.max(num(a.n), num(b.n)); // fixed per award; a device's sum only grows
+    return o;
+  },
+  keep: (id) => !isSensitiveId(id),
+  build: (m, forUpload, { deviceId } = {}) => {
+    const earned = Object.fromEntries(m);
+    if (forUpload) {
+      // replace this device's line with the current sum of its sensitive awards (computed from the LOCAL copy)
+      if (deviceId) delete earned[DEVICE_PREFIX + deviceId];
+      if (deviceId && ctxHidden.n > 0) earned[DEVICE_PREFIX + deviceId] = { n: ctxHidden.n };
     }
-  }
-  return canon({ v: 1, earned });
+    return canon({ v: 1, earned });
+  },
+};
+let ctxHidden = { n: 0 };
+function ledgerThreeWay(cloudRaw, localRaw, baseRaw, deviceId) {
+  const L = localRaw == null ? new Map() : LEDGER.items(localRaw);
+  ctxHidden = { n: 0 };
+  if (L) for (const [id, e] of L) if (!id.startsWith(DEVICE_PREFIX) && isSensitiveId(id)) ctxHidden.n += num(e.n);
+  return threeWay(LEDGER, cloudRaw, localRaw, baseRaw, { deviceId });
 }
-/** Upload copy: sensitive awards become this device's anonymous sum. */
-export function outLedger(raw, deviceId) {
-  const o = parse(raw);
-  if (!isObj(o)) return raw;
-  const earned = {};
-  let hidden = 0, last = 0;
-  for (const [id, e] of entries(o.earned)) {
-    if (!isObj(e)) continue;
-    if (id.startsWith(DEVICE_PREFIX)) { if (id !== DEVICE_PREFIX + deviceId) earned[id] = e; continue; }
-    if (isSensitiveId(id)) { hidden += num(e.n); last = Math.max(last, num(e.at)); continue; }
-    earned[id] = e;
-  }
-  if (hidden > 0 && deviceId) earned[DEVICE_PREFIX + deviceId] = { n: hidden, at: last };
-  return canon({ v: 1, earned });
-}
+
 /** Points total for display on THIS device: every award, plus other devices' anonymous sums (never our own line,
  *  whose awards are already here by name). */
 export function pointsTotal(raw, deviceId) {
   const o = parse(raw);
   let total = 0;
-  for (const [id, e] of entries(o?.earned)) {
-    if (id === DEVICE_PREFIX + deviceId) continue;
-    total += num(e?.n);
-  }
+  for (const [id, e] of entries(o?.earned)) if (id !== DEVICE_PREFIX + deviceId) total += num(e?.n);
   return total;
 }
 
-// ---------- /certified checklists: relish.nutcert.v1 (its own merge in src/certified/store.js never removes) ----------
-export const mergeCertified = (cloudRaw, localRaw) => canon(mergeCertifiedObj(parse(localRaw), parse(cloudRaw)));
+// ---------- the collection kinds, as specs.js uses them: (cloud, local, base, ctx) -> { local, up } | null ----------
+export const threeRead = (c, l, b) => threeWay(READ, c, l, b);
+export const threeParts = (c, l, b) => threeWay(PARTS, c, l, b);
+export const threeSet = (c, l, b) => threeWay(PLAIN_SET, c, l, b);
+export const threeInsights = (c, l, b) => threeWay(INSIGHTS, c, l, b);
+export const threeStickers = (c, l, b) => threeWay(STICKERS, c, l, b);
+export const threeGarden = (c, l, b) => threeWay(GARDEN, c, l, b);
+export const threeLedger = (c, l, b, ctx = {}) => ledgerThreeWay(c, l, b, ctx.deviceId);
+// /certified checklists keep their own never-remove merge (src/certified/store.js); there is no base to compare
+export const threeCertified = (c, l) => {
+  if (l != null && !isObj(parse(l))) return null;
+  const v = canon(mergeCertifiedObj(parse(l), parse(c)));
+  return { local: v, up: v };
+};

@@ -11,6 +11,8 @@ import { getLook } from "../guide/look.js";
 import { isStill } from "../ui/still.js";
 import { total, EVENT as NOURISH } from "../insights/nourish.js";
 import { BY_SLUG } from "./meta";
+import { artReal, artScene } from "./art";
+import { W } from "../ui/world.jsx";
 import { load as wantLoad, save as wantSave } from "../start/want.js";
 import "./finale.css";
 
@@ -33,12 +35,23 @@ function arrange(doors, last) {
   return r;
 }
 
-function Door({ d, big }) {
+function Pic({ slug, k, big }) {
+  const ph = slug && artReal(slug), sc = slug && artScene(slug);
+  const img = (x, credit) => x && <><img className="fin-img" src={x.src} alt="" width={x.w} height={x.h} loading="lazy" decoding="async" />{credit && x.credit && <span className="fin-credit">{x.credit}</span>}</>;
+  return (
+    <span className="fin-pic" aria-hidden="true">
+      <W real={img(ph, true) || img(sc)} cozy={img(sc) || img(ph, true)} />
+      <span className="fin-glyph"><Icon name={k.icon} size={big ? 54 : 38} /></span><i /><i /><i />
+    </span>
+  );
+}
+
+function Door({ d, big, here }) {
   const k = KIND[d.kind] || KIND.read;
   return (
     <li className={`fin-door fin-k-${d.kind}${big ? " is-big" : ""}`}>
       <Link to={d.to} className="fin-door-link" data-kind={d.kind} onClick={() => put("relish.finale.last", d.kind)}>
-        <span className="fin-pic" aria-hidden="true"><span className="fin-glyph"><Icon name={k.icon} size={big ? 54 : 38} /></span><i /><i /><i /></span>
+        <Pic slug={d.slug || here} k={k} big={big} />
         <span className="fin-verb">{k.verb}</span>
         <span className="fin-title">{d.title}</span>
         <span className="fin-why">{d.reason}</span>
@@ -96,7 +109,7 @@ export default function Finale({ a, quiet, first }) {
     <section ref={root} className="fin fin-quiet" id="finale" aria-labelledby="fin-t">
       <h2 id="fin-t">Take your time</h2>
       <p className="fin-line">There is nothing to finish. When you are ready, here is one gentle place to go next.</p>
-      {lead[0] && <ul className="fin-rail is-single"><Door d={lead[0]} big /></ul>}
+      {lead[0] && <ul className="fin-rail is-single"><Door d={lead[0]} big here={slug} /></ul>}
       <p className="fin-alt"><Link to="/articles">Browse the library</Link></p>
     </section>
   );
@@ -118,7 +131,7 @@ export default function Finale({ a, quiet, first }) {
       {lead.length > 0 && (
         <div className="fin-doorway">
           <h3 className="fin-h">Where to next?</h3>
-          <ul className="fin-rail" ref={rail} tabIndex={0} aria-label="Next steps, swipe sideways for more">{lead.map((d, i) => <Door key={d.to + d.kind} d={d} big={i === 0} />)}</ul>
+          <ul className="fin-rail" ref={rail} tabIndex={0} aria-label="Next steps, swipe sideways for more">{lead.map((d, i) => <Door key={d.to + d.kind} d={d} big={i === 0} here={slug} />)}</ul>
           {lead.length > 1 && <div className="fin-arrows"><button type="button" onClick={() => next(-1)} aria-label="Previous next step"><Icon name="back" size={18} /></button><span>{lead.length} ways on</span><button type="button" onClick={() => next(1)} aria-label="More next steps"><Icon name="arrow" size={18} /></button></div>}
         </div>
       )}

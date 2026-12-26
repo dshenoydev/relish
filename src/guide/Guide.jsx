@@ -230,7 +230,7 @@ function GuideInner() {
     const h = run(sprite.current, mv, from, s, { c: cell, m, keyLeft: view.key.getBoundingClientRect().left + scrollX }, setPose);
     move.current = h;
     sprite.current.dataset.move = mv.kind;
-    h.done.then(() => { if (move.current === h) { move.current = null; dipWord(s.range, still); } });
+    h.done.then(() => { if (move.current === h) { move.current = null; placeRef.current?.(false); dipWord(spot.current?.range, still); } });
     spot.current = s;
     const want = Math.max(0, Math.min(s.by, s.y + cell * m.box[1]) - Math.min(120, innerHeight * 0.16));
     window.scrollTo({ top: want, behavior: still ? "auto" : "smooth" });
@@ -264,6 +264,11 @@ function GuideInner() {
     }
     return () => { clearTimers(); if (hl) CSS.highlights.delete("gd-say"); };
   }, [view]);  // eslint-disable-line react-hooks/exhaustive-deps
+
+  // the bubble's size changes with its extra line: measure again so the sprite still stands on the words
+  const placeRef = useRef(null);
+  placeRef.current = place;
+  useLayoutEffect(() => { if (view) place(false); }, [extra, done]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // keep everything in place when the page reflows (fonts, pictures, a word card opening)
   useEffect(() => {

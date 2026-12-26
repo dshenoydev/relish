@@ -249,14 +249,14 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
     } else if (kind === "juggle" && second) {
       lift();
       const c = hand("R"), a = { x: pos.x + size * 0.2, y: c.y }, b = { x: pos.x + size * 0.8, y: c.y };
-      await flyTo(second, { x: a.x, y: a.y, s: big(second, 0.2), z: Z }, 320, { arc: size * 0.3, ry: 1 });
+      await flyTo(second, { x: a.x, y: a.y, s: big(second, 0.2), z: Z }, 320, { arc: Math.min(size * 0.3, 24), ry: 1 });
       stage.stop("hold"); stage.play("clap");
       const s0 = main.at.s;
       await time.tween(2200, (u) => {
         const t = u * Math.PI * 5;
         [main, second].forEach((l, i) => {
           const q = t + i * Math.PI;
-          l.at.x = mix(a.x, b.x, (1 - Math.cos(q)) / 2); l.at.y = c.y - Math.abs(Math.sin(q)) * size * 0.62 + (Math.sin(q) < 0 ? -0 : 0);
+          l.at.x = mix(a.x, b.x, (1 - Math.cos(q)) / 2); l.at.y = c.y - Math.abs(Math.sin(q)) * Math.max(14, Math.min(size * 0.62, c.y - scrollY - 90));
           l.at.ry = q * 1.3; l.at.rz = Math.sin(q) * 0.4; l.at.s = mix(l === main ? s0 : big(second, 0.2), big(l, 0.2), Math.min(1, u * 5)); l.at.z = Z;
         });
       });

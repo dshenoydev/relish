@@ -21,6 +21,10 @@ const OUT = path.join(root, "src/guide/steps/articles");
 const PICKS = path.join(root, "src/guide/picks.json");
 const LINES = path.join(root, "src/guide/lines");
 const strict = process.argv.includes("--strict");
+// --dry: build and verify in memory, write nothing, skip the stale-file check (for writers checking their own lines)
+// --only=slug,slug: just these articles
+const dry = process.argv.includes("--dry");
+const only = (process.argv.find((x) => x.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 const check = process.argv.includes("--check");
 const picks = fs.existsSync(PICKS) ? JSON.parse(fs.readFileSync(PICKS, "utf8")) : {};
 
@@ -55,13 +59,15 @@ function inVoice(text, sisterSentence, mark) {
 }
 
 function build(a, ov) {
+  const lfp = path.join(LINES, `${a.slug}.json`);
+  const own = fs.existsSync(lfp) ? JSON.parse(fs.readFileSync(lfp, "utf8"))._picks || {} : {};
   const stops = [];
   const arc = a.arc || {};
   (arc.plan || []).forEach((t, i) => stops.push({ id: `plan.${i}`, kind: "plan", chunk: '[data-g="plan"]', key: `[data-g="plan.${i}"]`, say: t }));
   if (arc.point) stops.push({ id: "point", kind: "point", chunk: '[data-g="point"]', key: '[data-g="point"]', say: arc.point });
   for (const k of ["proof", "why", "women"]) if (arc[k]?.text) stops.push({ id: k, kind: k, chunk: `[data-g="${k}"]`, key: `[data-g="${k}"] p`, say: first(arc[k].text) });
   a.sections.forEach((sec, i) => {
-    const [j, s] = pickPart(sec, picks[a.slug]?.[i]);
+    const [j, s] = pickPart(sec, own[i] ?? picks[a.slug]?.[i]);
     const say = { sister: s };
     for (const [v, o] of Object.entries(ov || {})) {
       const t = o?.sections?.[i]?.steps?.[j]?.text;
@@ -111,8 +117,8 @@ function verify(a, ov, p) {
   return bad;
 }
 
-const files = fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json")).sort();
-if (!check) fs.mkdirSync(OUT, { recursive: true });
+const files = fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json") && (!only.length || only.includes(f.slice(0, -5)))).sort();
+if (!check && !dry) fs.mkdirSync(OUT, { recursive: true });
 let problems = [], n = 0, stops = 0, quiet = 0, lined = 0;
 for (const f of files) {
   const a = JSON.parse(fs.readFileSync(path.join(CONTENT, f), "utf8"));
@@ -121,13 +127,13 @@ for (const f of files) {
   const p = build(a, ov);
   problems.push(...verify(a, ov, p));
   n++; stops += p.stops.length; lined += p.stops.filter((x) => x.line).length; if (p.quiet) quiet++;
-  if (check) {
+  if (dry) { /* nothing written */ } else if (check) {
     const on = path.join(OUT, f);
     if (!fs.existsSync(on)) problems.push(`${a.slug}: no path file (run without --check)`);
     else if (fs.readFileSync(on, "utf8") !== JSON.stringify(p, null, 1) + "\n") problems.push(`${a.slug}: path file is stale (run without --check)`);
   } else fs.writeFileSync(path.join(OUT, f), JSON.stringify(p, null, 1) + "\n");
 }
-if (!check) for (const f of fs.readdirSync(OUT)) if (!files.includes(f)) fs.rmSync(path.join(OUT, f));
+if (!check && !dry && !only.length) for (const f of fs.readdirSync(OUT)) if (!files.includes(f)) fs.rmSync(path.join(OUT, f));
 console.log(`${n} articles, ${stops} stops (${(stops / n).toFixed(1)} each), ${quiet} quiet, ${lined} with a written line; ${problems.length} problems`);
-problems.slice(0, 40).forEach((x) => console.log("  " + x));
+problems.slice(0, dry ? 400 : 40).forEach((x) => console.log("  " + x));
 process.exit(problems.length ? 1 : 0);

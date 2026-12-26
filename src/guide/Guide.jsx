@@ -48,7 +48,7 @@ function shownText(el) {
 /** The highlighted sentence: the version on screen, else the first sentence actually shown. */
 function sentenceFor(stop, key) {
   const shown = squash(shownText(key).text);
-  const cands = typeof stop.say === "string" ? [stop.say] : stop.say ? VOICES.map((v) => stop.say[v]).filter(Boolean) : [];
+  const cands = typeof stop.say === "string" ? [stop.say] : stop.say ? [...VOICES.map((v) => stop.say[v]), ...Object.values(stop.say)].filter(Boolean) : [];
   const hit = cands.find((c) => shown.includes(squash(c)));
   return hit || (shown.match(/^.*?[.!?](?=\s|$)/) || [shown])[0].slice(0, 260);
 }
@@ -123,7 +123,7 @@ function GuideInner() {
     firstMove.current = true; spot.current = null; resumed.current = false;
     loadSteps(pathname).then((l) => {
       if (!live) return;
-      const ok = l && l.stops?.length ? l : null;
+      const ok = l && l.stops?.length ? { ...l, all: l.stops } : null;
       let start = 0;
       try { const s = JSON.parse(get(AT) || "{}")[pathname]; if (ok && s > 0 && s < ok.stops.length) { start = s; resumed.current = true; } } catch { /* none */ }
       setAt(start); setList(ok);
@@ -138,7 +138,15 @@ function GuideInner() {
   useEffect(() => {
     if (!list) return undefined;
     let n = 0;
-    const id = setInterval(() => { const ok = !!document.querySelector(list.stops[0].chunk); if (ok || ++n > 40) { setReady(ok); clearInterval(id); } }, 150);
+    // a page may lack some blocks (a nutrient with no "signs" section): keep only the stops whose block is drawn
+    const id = setInterval(() => {
+      const here = list.all.filter((s) => document.querySelector(s.chunk));
+      if (here.length === list.all.length || (here.length && ++n > 12) || ++n > 40) {
+        clearInterval(id);
+        if (here.length !== list.stops.length) setList((l) => (l ? { ...l, stops: here } : l));
+        setReady(here.length > 0);
+      }
+    }, 150);
     return () => clearInterval(id);
   }, [list]);
   useEffect(() => {

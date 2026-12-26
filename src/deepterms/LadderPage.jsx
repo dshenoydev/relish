@@ -6,6 +6,7 @@ import niacin from "./niacin.json";
 import Chain from "./Chain.jsx";
 import TopBar from "../ui/TopBar.jsx";
 import "./ladder.css";
+import SourceButton from "../sources/SourceButton.jsx";
 
 const LADDERS = { niacin };
 
@@ -13,7 +14,7 @@ function Cites({ ids, sources }) {
   if (!ids.length) return null;
   return (
     <p className="ld-src">
-      Read: {ids.map((id, i) => <span key={id}>{i > 0 && "; "}<a href={sources[id].url} target="_blank" rel="noopener noreferrer">{sources[id].title}</a></span>)}
+      Read: {ids.map((id, i) => <span key={id}>{i > 0 && "; "}<SourceButton className="src-link" src={sources[id]}>{sources[id].title}</SourceButton></span>)}
     </p>
   );
 }

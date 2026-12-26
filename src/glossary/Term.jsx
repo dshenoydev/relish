@@ -13,6 +13,7 @@ import { ZoomPic } from "./ZoomPic.jsx";
 import { add as addInsight } from "../insights/store.js";
 import { cardForTerm, loadCard } from "../refcards/index.js";
 import "./glossary.css";
+import SourceButton from "../sources/SourceButton.jsx";
 
 // reference cards (docs/card-depth-schema.md): carousel + tap-to-deepen layers, loaded only for a term that has one
 const RefCard = lazy(() => import("../refcards/RefCard.jsx"));
@@ -148,7 +149,7 @@ function Card({ uid, id, anchor, pinned, depth, top }) {
       {(internal.length > 0 || external.length > 0) && (
         <ul className="gl-pop-links">
           {internal.slice(0, 3).map((l) => <li key={l.href}><Link to={l.href} onClick={closeAll}><Icon name={l.href.startsWith("/atlas") ? "map" : "book"} size={14} /> {l.label}</Link></li>)}
-          {external.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer"><Icon name="source" size={14} /> {l.label}<span className="gl-vh"> (opens in a new tab)</span> ↗</a></li>)}
+          {external.map((l) => <li key={l.href}><SourceButton className="gl-pop-src" src={{ url: l.href, title: l.label }} rest={e.short}><Icon name="source" size={14} /> {l.label}</SourceButton></li>)}
         </ul>
       )}
       <Link className="gl-pop-all" to={`/glossary#g-${e.id}`} onClick={closeAll}>All words, decoded <Icon name="arrow" size={14} /></Link>

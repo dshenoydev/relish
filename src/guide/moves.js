@@ -150,3 +150,74 @@ export function sparkle(x, y, still, colour = "#ffd34d") {
       { duration: 700 + (i % 3) * 120, easing: "cubic-bezier(.2,.8,.3,1)" }).finished.then(() => s.remove(), () => s.remove());
   }
 }
+
+/** What each body's flourish is made of, so the burst at the end of the stroke comes from the body itself. */
+const MATERIAL = {
+  cardamom: "seed", staranise: "star", turmeric: "dot", cinnamon: "sliver", cumin: "sliver", mustard: "dot", chilli: "fleck",
+  clove: "nail", vanilla: "speck", peppercorn: "dot", laddoo: "crumb", jalebi: "drop", mochi: "puff", samosa: "tri", popcorn: "puff", pretzel: "salt",
+};
+const SHAPE_CSS = {
+  seed: "width:7px;height:3.5px;border-radius:50%",
+  star: "width:8px;height:8px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)",
+  dot: "width:4px;height:4px;border-radius:50%",
+  sliver: "width:9px;height:2px;border-radius:2px",
+  fleck: "width:5px;height:5px;border-radius:1px",
+  nail: "width:3px;height:8px;border-radius:2px",
+  speck: "width:2px;height:2px;border-radius:50%",
+  crumb: "width:4px;height:4px;border-radius:1px",
+  drop: "width:5px;height:6px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%",
+  puff: "width:8px;height:8px;border-radius:50%",
+  tri: "width:8px;height:7px;clip-path:polygon(50% 0,100% 100%,0 100%)",
+  salt: "width:4px;height:4px;border-radius:1px",
+};
+
+/** The flourish at the end of the stroke: a few pieces of the body's own material, out and down, under 500 ms. */
+export function burst(x, y, body, still, colour = "#ffd34d") {
+  if (still) return;
+  const shape = SHAPE_CSS[MATERIAL[body]] || SHAPE_CSS.dot;
+  for (let i = 0; i < 7; i++) {
+    const s = document.createElement("span");
+    s.className = "gd-spark"; s.setAttribute("aria-hidden", "true");
+    s.style.cssText += `;left:${x}px;top:${y}px;background:${colour};${shape};box-shadow:none;margin:0`;
+    document.body.appendChild(s);
+    const a = -Math.PI / 2 + (i - 3) * 0.42, d = 22 + (i % 2) * 10;
+    s.animate([{ transform: "translate(0,0) scale(.5)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 8}px) rotate(${i * 50}deg)`, opacity: 0 }],
+      { duration: 420 + (i % 3) * 30, easing: "cubic-bezier(.2,.7,.3,1)" }).finished.then(() => s.remove(), () => s.remove());
+  }
+}
+
+// a number that carries the sentence: a figure with a unit or a percentage (the first one only, once per step)
+const KEY_NUMBER = /\d[\d.,]*\s?(?:%|mg|mcg|µg|g|kg|ml|kcal|IU|hours?|minutes?|days?|weeks?|years?|times?|°C)(?![A-Za-z])/;
+
+/** Pop the one key number of a sentence: a copy of it laid over the original, grows and settles. Returns false if none. */
+export function popNumber(range, sentence, still) {
+  if (still || !range || !sentence || range.toString() !== sentence) return false;
+  const m = KEY_NUMBER.exec(sentence);
+  if (!m) return false;
+  const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let pos = 0, node, hit = null;
+  while ((node = walker.nextNode())) {
+    if (!range.intersectsNode(node)) continue;
+    const from = node === range.startContainer ? range.startOffset : 0;
+    const to = node === range.endContainer ? range.endOffset : node.length;
+    const text = node.data.slice(from, to);
+    const at = m.index - pos;
+    if (!hit && at >= 0 && at + m[0].length <= text.length) hit = { node, start: from + at, len: m[0].length };
+    pos += text.length;
+  }
+  if (!hit) return false;
+  const probe = document.createRange();
+  probe.setStart(hit.node, hit.start); probe.setEnd(hit.node, hit.start + hit.len);
+  const wr = probe.getBoundingClientRect();
+  if (!wr.width) return false;
+  const host = hit.node.parentElement, cs = getComputedStyle(host);
+  const s = document.createElement("span");
+  s.className = "gd-pop"; s.textContent = probe.toString(); s.setAttribute("aria-hidden", "true");
+  Object.assign(s.style, { left: `${wr.left + scrollX}px`, top: `${wr.top + scrollY}px`, width: `${wr.width}px`, height: `${wr.height}px`,
+    font: cs.font, letterSpacing: cs.letterSpacing, color: cs.color, lineHeight: `${wr.height}px` });
+  document.body.appendChild(s);
+  s.animate([{ transform: "scale(.96)" }, { transform: "scale(1.22)", offset: 0.4 }, { transform: "scale(1)" }],
+    { duration: 480, easing: "cubic-bezier(.3,.7,.3,1)" }).finished.then(() => s.remove(), () => s.remove());
+  return true;
+}

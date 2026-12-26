@@ -23,3 +23,6 @@ Each body the reader can pick has one short English line about itself (`src/guid
 | Black peppercorn | Black pepper is the unripe green fruit of the pepper plant, cooked briefly in hot water before it dries. | https://en.wikipedia.org/wiki/Black_pepper, read 26 Dec 2026: "Black pepper is produced from the still-green, unripe drupe of the pepper plant." and "The drupes are cooked briefly in hot water, both to clean them and to prepare them for drying." |
 
 Not yet written (no source read yet, so no line): Cardamom, Star anise, Turmeric, Laddoo, Jalebi, Mochi, Samosa, Popcorn, Pretzel. The new spices are being drawn (see the table above for their sources). Smoked paprika is not sourced yet and is not in this round.
+
+## Smoked paprika (America, not yet a body)
+Source read: Pimentón de la Vera PDO specification (UK Government copy, `Pimenton_de_la_Vera_DOP_20.pdf`, read in full text). It says the product is ground from peppers "dried with holm oak and/or oak wood", and that the drying is "smoke-drying", taking "10 to 15 days", the fruit going "from 80% moisture content to less than 15%". No body is added yet; the sprite work is paused by the sprite session's ownership of models.

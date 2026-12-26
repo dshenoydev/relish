@@ -58,7 +58,7 @@ await need(".arc-step", "plan steps as buttons"); await need(".arc-go", "Let's g
 await js(`document.querySelector(".arc-plan").scrollIntoView({block:"start"})`); await shot("plan-in-article");
 
 // 2. choose
-await click(".arc-step", 0); await need("dialog.go-sheet[open]", "sheet opens"); await sheetFits("choose"); await shot("choose-open");
+await click(".arc-step", 0); for (let i = 0; i < 15 && !(await js(`!!document.querySelector("dialog.go-sheet[open]")`)); i++) await sleep(300); await need("dialog.go-sheet[open]", "sheet opens"); await sheetFits("choose"); await shot("choose-open");
 await click(".go-slot:nth-of-type(1) .go-card", 0); await click(".go-slot:nth-of-type(2) .go-card", 1); await click(".go-slot:nth-of-type(3) .go-card", 0);
 await sleep(600); await need(".go-plate", "plate after picks");
 await js(`document.querySelector(".go-plate")?.scrollIntoView({block:"start"})`); await shot("choose-plate");

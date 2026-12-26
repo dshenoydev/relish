@@ -132,7 +132,7 @@ function Event({ id }) {
       <section className="fz-sec" aria-labelledby="fz-g">
         <h2 id="fz-g">Not yet on this page</h2>
         <ul className="fz-steps">{e.gaps.map((g) => <li key={g}><R>{g}</R></li>)}</ul>
-        <p className="fz-small">Recipe cards are not yet written: the recipes folder was not found on this machine.</p>
+        <p className="fz-small">Step-by-step recipes for these dishes are coming soon.</p>
       </section>
 
       <section className="fz-sec" aria-labelledby="fz-s">

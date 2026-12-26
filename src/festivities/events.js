@@ -32,7 +32,7 @@ export const EVENTS = {
       { what: "Spice aroma in tadka", traditional: "Whole spices fried in ghee or oil.", change: "Most spice aroma molecules prefer oil to water (computed log P: cuminaldehyde 2.7, mustard's allyl isothiocyanate 2.4; PubChem). So the fat carries the flavour: a small amount of oil, gently heated, can carry the same aroma. Heat too long and aroma is lost (one seasoning-oil study: best at 160 °C for 15 minutes).", evidence: "The log P values are computed, not measured. The heat study is a Chinese seasoning oil, not a tadka. No tadka trial found." },
     ],
     gaps: [
-      "Bloating advice for a big festive meal, including what [[fibre|fibre]] and pulses do, is researched (research/lighter/bloating.md) but not yet written onto this page.",
+      "Coming next: how to feel comfortable after a big festive meal, and what [[fibre|fibre]] and pulses do.",
       "South Indian Deepavali (the oil bath, the early-morning sweets) and Tamil and Telugu snack sets are not covered: no source read.",
       "Jain rules (no root vegetables) are not sourced here.",
     ],
@@ -70,7 +70,7 @@ export const EVENTS = {
       sweet: { dish: "Kuswar: a plate of small sweets to share", lighter: "The sugar's jobs in syrup sweets and in baked cake are being researched; not yet sourced." },
     },
     lighter: [
-      { what: "Whole lighter menu", traditional: "Rich main, fried sides, sweets.", change: "Not yet sourced for Christmas. The research on frying oil, sugar and salt is in progress (research/lighter/jobs.md covers fat, sugar and salt; the Christmas dishes are not yet mapped to it).", evidence: "No claim is made on this page until a source is read." },
+      { what: "Whole lighter menu", traditional: "Rich main, fried sides, sweets.", change: "Coming soon. We are still reading the evidence for these dishes. The Diwali page already shows how it works for frying oil and sugar.", evidence: "No claim is made on this page until a source is read." },
     ],
     gaps: [
       "The Eve fast rules (fish days, oil days) and the twelve dishes of the Holy Supper are not yet read from a church rule page.",
@@ -106,7 +106,7 @@ export const EVENTS = {
       sweet: { dish: "Sticky rice cake, or a fruit dish", lighter: "Sugar's jobs in sticky sweets are being researched; not yet sourced." },
     },
     lighter: [
-      { what: "Whole lighter menu", traditional: "Feast of fried and braised dishes.", change: "Not yet sourced for these dishes. The general mechanisms for oil and sugar are on the Diwali page and in research/lighter/jobs.md.", evidence: "No claim is made on this page until a source is read." },
+      { what: "Whole lighter menu", traditional: "Feast of fried and braised dishes.", change: "Coming soon. We are still reading the evidence for these dishes. The Diwali page already shows how it works for frying oil and sugar.", evidence: "No claim is made on this page until a source is read." },
     ],
     gaps: [
       "Buddhist vegetarian first-day rules: not sourced yet.",

@@ -134,6 +134,7 @@ function GuideInner() {
   useEffect(() => (voice ? watchVoices(setVoices) : undefined), [voice]);
   const [extra, setExtra] = useState("");            // encouragement or points line
   const [editing, setEditing] = useState(false);
+  const [away, setAway] = useState(0);               // the guide's spot: 0 on screen, -1 above the banner, 1 below the screen
   const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]);
   const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
 
@@ -452,6 +453,24 @@ function GuideInner() {
     return s.label || "";
   }, [view, stops]);
 
+  // follow-along: when the reader scrolls the guide's spot out of view, a still note says where it is, with one tap back.
+  useEffect(() => {
+    if (!active || !view) { setAway(0); return undefined; }
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const sp = spot.current; if (!sp) return;
+      const top = sp.y - scrollY, bottom = top + cell;
+      const banner = document.querySelector(".rl-top")?.getBoundingClientRect().bottom ?? 0;
+      setAway(bottom <= banner ? -1 : top >= innerHeight ? 1 : 0);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { if (raf) cancelAnimationFrame(raf); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, [active, view, cell]);
+
   if (typeof document === "undefined" || !list) return null;
   const speakIcon = <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
   return createPortal(
@@ -483,6 +502,14 @@ function GuideInner() {
         </div>
       )}
       {active && voice && choosing && <VoiceChooser voices={voices} onVoices={setVoices} onClose={() => setChoosing(false)} onHear={hear} />}
+      {active && view && away !== 0 && !editing && (
+        <button type="button" className={"gd-away " + (away < 0 ? "is-up" : "is-down")} onClick={() => {
+          const sp = spot.current; if (sp) window.scrollTo({ top: Math.max(0, sp.y - innerHeight * 0.35), behavior: isStill() ? "auto" : "smooth" });
+          setAway(0);
+        }}>
+          <span aria-hidden="true">{away < 0 ? "↑" : "↓"}</span> {away < 0 ? "We were up here" : "We were down here"}
+        </button>
+      )}
       {active && editing && !choosing && <Look onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
       {active && (
         <nav className="gd-bar" aria-label="Reading guide" data-no-gloss>

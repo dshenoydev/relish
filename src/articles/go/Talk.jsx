@@ -13,7 +13,8 @@ import { useGo, setTalk } from "./store.js";
 const D = COMMUNITY.diya || {};
 export const BOOKING = /^https:\/\//.test(D.booking || "") ? D.booking : null;
 const ENV = import.meta.env || {};
-export const PREVIEW = !!ENV.DEV || ENV.VITE_VERSION_SWITCH === "1";
+// ?talk=1 shows the labelled placeholder on a preview build; the public preview site must not show builders' notes
+export const PREVIEW = (!!ENV.DEV || ENV.VITE_VERSION_SWITCH === "1") && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("talk") === "1";
 export const talkOn = () => !!BOOKING || PREVIEW;
 const first = (D.name || "Diya").split(" ")[0];
 

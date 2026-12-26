@@ -1,0 +1,107 @@
+{
+ "page": "article:forward-checker",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "plan.0",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.0\"]",
+   "say": "On the next health forward, ask who said it, then open the link."
+  },
+  {
+   "id": "plan.1",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.1\"]",
+   "say": "Search the claim with the word 'study' or 'myth' before you share it."
+  },
+  {
+   "id": "plan.2",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.2\"]",
+   "say": "Reply privately to one person this week: thanks, the true thing, one link."
+  },
+  {
+   "id": "point",
+   "kind": "point",
+   "chunk": "[data-g=\"point\"]",
+   "key": "[data-g=\"point\"]",
+   "say": "Before you forward a health message, open the link and check it says what the message says. Not sure? Don't send it."
+  },
+  {
+   "id": "proof",
+   "kind": "proof",
+   "chunk": "[data-g=\"proof\"]",
+   "key": "[data-g=\"proof\"] p",
+   "say": "In a survey of 1,137 WhatsApp users in India, false COVID messages with a link or source attached were marked true six times more often than false ones without."
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "chunk": "[data-g=\"why\"]",
+   "key": "[data-g=\"why\"] p",
+   "say": "Your brain takes shortcuts."
+  },
+  {
+   "id": "part.0",
+   "kind": "part",
+   "part": 0,
+   "step": 4,
+   "chunk": "#part-1",
+   "open": "#part-1",
+   "key": "#part-1 [data-g=\"s0.4\"]",
+   "read": "forward-checker:0",
+   "say": {
+    "sister": "Spot the double arrows.",
+    "quick": "Spot the double arrows: forwarded many times.",
+    "easy": "Look for two small arrows on a message.",
+    "playful": "Spot the double arrows.",
+    "deep": "WhatsApp gives a special label, two arrows, to messages forwarded many times, which shows the message was not written by a close contact."
+   }
+  },
+  {
+   "id": "part.1",
+   "kind": "part",
+   "part": 1,
+   "step": 4,
+   "chunk": "#part-2",
+   "open": "#part-2",
+   "key": "#part-2 [data-g=\"s1.4\"]",
+   "read": "forward-checker:1",
+   "say": {
+    "sister": "Try it on jeera water: we found no trial of it.",
+    "quick": "Jeera water: we found no trial.",
+    "easy": "We found no test of jeera water.",
+    "playful": "Jeera water test: we found no study of it.",
+    "deep": "Applied to jeera water: we found no study of it."
+   }
+  },
+  {
+   "id": "part.2",
+   "kind": "part",
+   "part": 2,
+   "step": 2,
+   "chunk": "#part-3",
+   "open": "#part-3",
+   "key": "#part-3 [data-g=\"s2.2\"]",
+   "read": "forward-checker:2",
+   "say": {
+    "sister": "Forwards about stopping insulin, curing cancer or skipping vaccines get one line: 'Please check with your doctor before changing anything.'",
+    "quick": "Insulin, cancer or vaccine forwards get one line: 'Please check with your doctor before changing anything.'",
+    "easy": "Reply with one line: 'Please check with your doctor before changing anything.'",
+    "playful": "Forwards about stopping insulin, curing cancer or skipping vaccines get one line: 'Please check with your doctor before changing anything.'",
+    "deep": "Forwards about stopping insulin, curing cancer or skipping vaccines get a single line, 'Please check with your doctor before changing anything', and then you stop; you have done your part."
+   }
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "chunk": ".ar2-care",
+   "key": ".ar2-care p",
+   "say": "If a forward suggests stopping or changing a medicine, a cancer 'cure', or skipping a vaccine, the answer is always: talk to your doctor or pharmacist first. Feeling anxious about a health message? Your doctor's office can tell you if it applies to you.",
+   "safe": true
+  }
+ ]
+}

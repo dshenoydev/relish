@@ -152,6 +152,15 @@ a.rl-music-menu { text-decoration: none; box-sizing: border-box; }
   .rl-top-extra .rl-key > span, .rl-world > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .rl-top-home { margin-right: auto; }
 }
+/* small phones: the bar must fit at 320 px (checked by scripts/guide/topbar-fit.mjs): tighter gaps, Menu as an icon */
+@media (max-width: 480px) {
+  .rl-top-dock { gap: 4px; padding: 6px 8px; }
+  .rl-top-phone .rl-menu > summary > span:not(:first-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rl-top-phone .rl-menu > summary { padding: 0 10px; }
+  .rl-top-extra .rl-key { padding: 0 8px; }
+  .ib-btn { padding: 0 8px; }
+}
+@media (max-width: 360px) { .rl-top-home svg { max-width: 52px; } .rl-lens-btn { padding: 0 6px !important; } }
 @media print { .rl-top, .rl-lens, .rl-ver { display: none !important; } }
 
 /* ---- Page head: small kicker, serif title, one-line lede ---- */

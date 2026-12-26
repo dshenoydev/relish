@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>voxel render</title>
+<style>html,body{margin:0;background:transparent}</style>
+<canvas id="c" width="480" height="480"></canvas>
+<script type="importmap">{ "imports": { "three": "/three.module.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { CHARACTERS } from "/voxels.js";
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setClearColor(0x000000, 0);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+window.render = (name, pose, size = 480) => {
+  renderer.setSize(size, size, false);
+  const scene = new THREE.Scene();
+  const cubes = CHARACTERS[name](pose);
+  const geo = new THREE.BoxGeometry(0.97, 0.97, 0.97);
+  const mat = new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0 });
+  const mesh = new THREE.InstancedMesh(geo, mat, cubes.length);
+  const m = new THREE.Matrix4(), col = new THREE.Color();
+  cubes.forEach(([x, y, z, c], i) => { m.makeTranslation(x, y, z); mesh.setMatrixAt(i, m); mesh.setColorAt(i, col.set(c)); });
+  mesh.castShadow = mesh.receiveShadow = true;
+  scene.add(mesh);
+  // soft studio light like the site's voxel friends: warm key from the upper left, cool fill, sky/ground bounce
+  scene.add(new THREE.HemisphereLight(0xfff6e8, 0x8a7560, 1.15));
+  const key = new THREE.DirectionalLight(0xfff1dc, 2.1); key.position.set(-14, 22, 26); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 90 });
+  key.shadow.bias = -0.0008; key.shadow.radius = 3;
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.55); fill.position.set(20, 4, 12); scene.add(fill);
+  // bounding box -> camera fit, three-quarter view from slightly above and to the left
+  const box = new THREE.Box3(); cubes.forEach(([x, y, z]) => box.expandByPoint(new THREE.Vector3(x, y, z)));
+  const ctr = box.getCenter(new THREE.Vector3()), half = box.getSize(new THREE.Vector3()).length() / 2 + 0.8;
+  const cam = new THREE.OrthographicCamera(-half, half, half, -half, 0.1, 200);
+  cam.position.copy(ctr).add(new THREE.Vector3(-18, 13, 38).normalize().multiplyScalar(60));
+  cam.lookAt(ctr);
+  renderer.render(scene, cam);
+  geo.dispose(); mat.dispose();
+  return canvas.toDataURL("image/png");
+};
+window.ready = true;
+</script>

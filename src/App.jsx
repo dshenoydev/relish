@@ -14,6 +14,7 @@ import { bootAccounts } from './account/boot';
 
 // tab intros and the first-visit tour (src/tabintro): its own chunk, so it never delays a page
 const TabIntro = lazy(() => import('./tabintro/TabIntro.jsx'));
+const Guide = lazy(() => import('./guide/Guide.jsx'));
 const Montage = lazy(() => import('./montage/Montage.jsx'));
 const Home = lazy(() => import('./home/Home'));
 const HomeNext = lazy(() => import('./home/HomeNext.jsx'));
@@ -69,6 +70,7 @@ export default function App() {
     <PageTerms />
     <Motion />
     <Calm />
+    <Suspense fallback={null}><Guide /></Suspense>
     <ReadMarks />
     <Christmas />
     <Routes>

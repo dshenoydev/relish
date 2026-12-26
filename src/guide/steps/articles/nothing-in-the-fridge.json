@@ -1,0 +1,104 @@
+{
+ "page": "article:nothing-in-the-fridge",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "plan.0",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.0\"]",
+   "say": "Tonight: one egg, a cup of frozen peas, onion, spices, on toast or roti."
+  },
+  {
+   "id": "plan.1",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.1\"]",
+   "say": "Next shop, add three backups: masoor dal, poha and a can of chana."
+  },
+  {
+   "id": "plan.2",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.2\"]",
+   "say": "If money is the reason the fridge is empty, call 211 today. It's confidential."
+  },
+  {
+   "id": "point",
+   "kind": "point",
+   "chunk": "[data-g=\"point\"]",
+   "key": "[data-g=\"point\"]",
+   "say": "Dinner is still on. Cook from the shelf and the freezer: an egg with frozen peas, or dal and rice, in about ten minutes."
+  },
+  {
+   "id": "proof",
+   "kind": "proof",
+   "chunk": "[data-g=\"proof\"]",
+   "key": "[data-g=\"proof\"] p",
+   "say": "Researchers compared eight fruits and vegetables, frozen or kept in the fridge."
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "chunk": "[data-g=\"why\"]",
+   "key": "[data-g=\"why\"] p",
+   "say": "Picked vegetables are still alive, so they slowly use up their vitamin C while they sit."
+  },
+  {
+   "id": "part.0",
+   "kind": "part",
+   "part": 0,
+   "step": 1,
+   "chunk": "#part-1",
+   "open": "#part-1",
+   "key": "#part-1 [data-g=\"s0.1\"]",
+   "read": "nothing-in-the-fridge:0",
+   "say": {
+    "sister": "Plate one: egg bhurji with frozen peas, onion if you have it, on toast or roti.",
+    "quick": "Plate one: egg bhurji with frozen peas on toast or roti.",
+    "easy": "Meal one: egg bhurji with frozen peas.",
+    "deep": "Plate one is egg bhurji with frozen peas, plus onion if available, on toast or roti; FDA guidance is to cook eggs until both yolk and white are firm."
+   }
+  },
+  {
+   "id": "part.1",
+   "kind": "part",
+   "part": 1,
+   "step": 1,
+   "chunk": "#part-2",
+   "open": "#part-2",
+   "key": "#part-2 [data-g=\"s1.1\"]",
+   "read": "nothing-in-the-fridge:1",
+   "say": {
+    "sister": "Canned beans, fish and veg keep 2 to 5 years on the shelf.",
+    "quick": "Beans, fish and veg cans keep 2 to 5 years.",
+    "easy": "Cans of beans, fish and vegetables keep 2 to 5 years.",
+    "deep": "USDA FSIS shelf guidance: low-acid canned goods such as beans, fish and vegetables keep 2 to 5 years; high-acid cans such as tomatoes keep 12 to 18 months."
+   }
+  },
+  {
+   "id": "part.2",
+   "kind": "part",
+   "part": 2,
+   "step": 0,
+   "chunk": "#part-3",
+   "open": "#part-3",
+   "key": "#part-3 [data-g=\"s2.0\"]",
+   "read": "nothing-in-the-fridge:2",
+   "say": {
+    "sister": "Dial 211 anywhere in the US; every call is confidential.",
+    "quick": "Dial 211 anywhere in the US; every call is confidential.",
+    "easy": "Call 211 anywhere in the US.",
+    "deep": "Dial 211 anywhere in the US; it lists food programs, and every call is confidential."
+   }
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "chunk": ".ar2-care",
+   "key": ".ar2-care p",
+   "say": "Can't afford food right now? Call USDA's National Hunger Hotline, 1-866-348-6479 (weekdays 8 am–8 pm ET); in Massachusetts, Project Bread's FoodSource Hotline, 1-800-645-8333; or dial 211 for local food programs. If not eating has become a pattern, talk to your doctor or call ANAD, 1-888-375-7767 (Mon–Fri, 9am–9pm Central).",
+   "safe": true
+  }
+ ]
+}

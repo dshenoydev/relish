@@ -1,0 +1,76 @@
+/* The reading guide (src/guide/Guide.jsx). Colours read --rl-* tokens only, so both worlds and the UV lens work. */
+
+/* softened text stays readable: the ink mixed 70% with the page colour is above 4.5:1 in both worlds (checked by
+   scripts/guide/walk.mjs, which measures every softened paragraph) */
+[data-gd-dim] { transition: color .25s ease, opacity .25s ease; }
+[data-gd-dim], [data-gd-dim] :is(p, li, span, a, b, strong, em, i, h1, h2, h3, h4, h5, summary, dt, dd, td, th, figcaption, small, button, label, blockquote) {
+  color: color-mix(in srgb, var(--rl-ink) 70%, var(--rl-paper)) !important;
+}
+[data-gd-dim] :is(img, svg, video, canvas, picture) { opacity: .45; transition: opacity .25s ease; }
+[data-gd-dim] { cursor: pointer; }
+[data-gd-key] { margin-top: var(--gd-gap, 0) !important; scroll-margin-top: 8rem; }
+[data-gd-key]:focus { outline: none; }
+[data-gd-key]:focus-visible { outline: 3px solid color-mix(in srgb, var(--rl-accent) 55%, transparent); outline-offset: 4px; border-radius: 6px; }
+/* the block in focus is lifted like a card under a lamp: the focus is obvious without making the rest unreadable */
+[data-gd-chunk] { position: relative; z-index: 1; background-color: var(--rl-paper); border-radius: 14px;
+  box-shadow: 0 0 0 10px var(--rl-paper), 0 0 0 11px color-mix(in srgb, var(--rl-accent) 30%, transparent), 0 18px 40px -8px #0004; transition: box-shadow .25s ease; }
+::highlight(gd-say) { background-color: color-mix(in srgb, #ffd666 70%, transparent); color: var(--rl-ink); }
+
+.gd-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 900; }
+.gd-sprite { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.gd-sprite-art { display: block; background-repeat: no-repeat; image-rendering: auto; }
+.gd-sprite.is-moving .gd-sprite-art { animation: gd-bob 2.6s ease-in-out infinite; }
+@keyframes gd-bob { 50% { transform: translateY(-3px); } }
+
+.gd-bubble { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: .6rem .8rem .55rem; border-radius: 14px;
+  background: var(--rl-paper); color: var(--rl-ink); border: 2px solid var(--rl-accent); box-shadow: 0 6px 18px #0002;
+  font: 500 1rem/1.45 var(--rl-sans, system-ui), sans-serif; }
+.gd-bubble::before { content: ""; position: absolute; left: -9px; bottom: 14px; width: 14px; height: 14px; background: var(--rl-paper);
+  border-left: 2px solid var(--rl-accent); border-bottom: 2px solid var(--rl-accent); transform: rotate(45deg); }
+.gd-bubble p { margin: 0; }
+.gd-bubble-label { font-size: .78rem; font-weight: 700; letter-spacing: .02em; color: var(--rl-muted); margin-bottom: .15rem !important; }
+.gd-bubble-say { font-weight: 650; }
+.gd-bubble-earn { margin-top: .35rem !important; font-size: .9rem; color: var(--rl-accent); font-weight: 600; }
+.gd-voice { display: flex; gap: .4rem; margin-top: .45rem; flex-wrap: wrap; }
+.gd-voice button, .gd-try { min-height: 36px; padding: .25rem .7rem; border-radius: 99px; border: 1px solid var(--rl-accent); background: transparent;
+  color: var(--rl-accent); font: inherit; font-size: .85rem; cursor: pointer; }
+.gd-voice button[aria-pressed="true"] { background: var(--rl-accent-soft); }
+.gd-try { margin-top: .45rem; background: var(--rl-accent); color: var(--rl-accent-ink); }
+
+/* the bar: full width at the foot of the screen, Next under the right thumb; the calm button moves above it */
+.gd-bar { position: fixed; left: .5rem; right: .5rem; bottom: calc(.5rem + env(safe-area-inset-bottom, 0px)); z-index: 1400;
+  display: flex; align-items: center; gap: .4rem; padding: .45rem; padding-top: .7rem; border-radius: 18px;
+  background: var(--rl-paper); color: var(--rl-ink); border: 1px solid color-mix(in srgb, var(--rl-ink) 25%, transparent); box-shadow: 0 8px 26px #0003;
+  max-width: 40rem; margin: 0 auto; font-family: var(--rl-sans, system-ui), sans-serif; }
+.gd-progress { position: absolute; left: 14px; right: 14px; top: 5px; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--rl-ink) 14%, transparent); overflow: hidden; }
+.gd-progress span { display: block; height: 100%; background: var(--rl-accent); border-radius: 4px; transition: width .3s ease; }
+.gd-bar button { min-height: 48px; border-radius: 14px; font: inherit; cursor: pointer; }
+.gd-off { display: inline-flex; align-items: center; gap: .2rem; padding: 0 .5rem 0 .3rem; border: 1px solid color-mix(in srgb, var(--rl-ink) 30%, transparent); background: transparent; color: var(--rl-ink); font-size: .85rem !important; }
+.gd-back { padding: 0 .85rem; border: 1px solid color-mix(in srgb, var(--rl-ink) 30%, transparent); background: transparent; color: var(--rl-ink); }
+.gd-back:disabled { opacity: .45; cursor: default; }
+.gd-count { flex: 1; text-align: center; font-size: .85rem; color: var(--rl-muted); white-space: nowrap; }
+.gd-next { min-width: 7.5rem; padding: 0 1.2rem; border: 0; background: var(--rl-accent); color: var(--rl-accent-ink); font-weight: 700 !important; font-size: 1.05rem !important; }
+.gd-bar button:focus-visible, .gd-offer button:focus-visible, .gd-chip:focus-visible, .gd-bubble button:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+body[data-gd-on] { padding-bottom: 6rem; }
+body[data-gd-on] .calm-btn { bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); }
+body[data-gd-on] .calm-panel { bottom: calc(8.2rem + env(safe-area-inset-bottom, 0px)); max-height: 60vh; }
+@media (max-width: 380px) { .gd-off span { display: none; } .gd-next { min-width: 6.5rem; padding: 0 .9rem; } .gd-back { padding: 0 .6rem; } }
+
+/* first visit: offered, never forced */
+.gd-offer { position: fixed; left: .5rem; right: .5rem; bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px)); z-index: 1400; max-width: 26rem; margin: 0 auto;
+  display: flex; gap: .6rem; align-items: flex-start; padding: .75rem; border-radius: 16px; background: var(--rl-paper); color: var(--rl-ink);
+  border: 2px solid var(--rl-accent); box-shadow: 0 10px 30px #0003; font: 500 .95rem/1.45 var(--rl-sans, system-ui), sans-serif; }
+.gd-offer p { margin: 0 0 .5rem; }
+.gd-offer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.gd-offer button { min-height: 44px; border-radius: 12px; font: inherit; cursor: pointer; }
+.gd-offer .gd-next { min-width: 0; font-size: .95rem !important; }
+.gd-plain { padding: 0 .9rem; border: 1px solid color-mix(in srgb, var(--rl-ink) 35%, transparent); background: transparent; color: var(--rl-ink); }
+
+/* guide off: one small button, bottom left (the calm button owns bottom right) */
+.gd-chip { position: fixed; left: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)); z-index: 1400; display: inline-flex; align-items: center; gap: .15rem;
+  min-height: 44px; padding: 0 .7rem 0 .25rem; border-radius: 99px; border: 1px solid #333; background: #fff; color: #111; font-size: .85rem; cursor: pointer; box-shadow: 0 2px 10px #0003; }
+
+@media (prefers-reduced-motion: reduce) { .gd-sprite .gd-sprite-art { animation: none !important; } [data-gd-dim] { transition: none; } .gd-progress span { transition: none; } }
+html[data-calm="1"] .gd-sprite-art, html[data-calm="2"] .gd-sprite-art, html[data-still] .gd-sprite-art { animation: none !important; }
+html[data-contrast="high"] [data-gd-dim], html[data-contrast="high"] [data-gd-dim] * { color: #000 !important; opacity: 1 !important; }
+@media print { .gd-layer, .gd-bar, .gd-offer, .gd-chip { display: none !important; } }

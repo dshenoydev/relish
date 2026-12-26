@@ -67,6 +67,13 @@ export function Fold({ id, icon, title, preview, meta, defaultOpen = false, chil
     if (id && typeof location !== "undefined" && location.hash === "#" + id && ref.current) { ref.current.open = true; setOpen(true); }
   }, [id]);
   useEffect(() => { if (readKey) setRead(isFoldRead(readKey)); }, [readKey]);
+  // the reading guide (src/guide) finishes a part by walking through it: it marks the fold read and says so here
+  useEffect(() => {
+    if (!readKey) return undefined;
+    const on = (e) => { if (e.detail === readKey) setRead(true); };
+    window.addEventListener("rl-fold-read", on);
+    return () => window.removeEventListener("rl-fold-read", on);
+  }, [readKey]);
 
   // Read = open, and the end of the body on screen, for the dwell time. Any break restarts the clock.
   useEffect(() => {

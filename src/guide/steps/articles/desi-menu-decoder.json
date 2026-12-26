@@ -1,0 +1,114 @@
+{
+ "page": "article:desi-menu-decoder",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "plan.0",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.0\"]",
+   "say": "Next order: one tandoor dish, one dal or sabzi, and roti or plain rice."
+  },
+  {
+   "id": "plan.1",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.1\"]",
+   "say": "Order one fewer dish than people, and box leftovers before you're stuffed."
+  },
+  {
+   "id": "plan.2",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.2\"]",
+   "say": "Allergy? Tell the server before ordering, every time, and ask what's in the gravy."
+  },
+  {
+   "id": "point",
+   "kind": "point",
+   "chunk": "[data-g=\"point\"]",
+   "key": "[data-g=\"point\"]",
+   "say": "Start at the tandoor, add a dal or sabzi, share one naan, swap pickle for raita, and say any allergy before you order."
+  },
+  {
+   "id": "proof",
+   "kind": "proof",
+   "chunk": "[data-g=\"proof\"]",
+   "key": "[data-g=\"proof\"] p",
+   "say": "Across 58 studies and 6,603 people, bigger portions, packs and plates led people to eat more."
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "chunk": "[data-g=\"why\"]",
+   "key": "[data-g=\"why\"] p",
+   "say": "Salt holds water in your blood, so more fluid pushes on the vessel walls."
+  },
+  {
+   "id": "women",
+   "kind": "women",
+   "chunk": "[data-g=\"women\"]",
+   "key": "[data-g=\"women\"] p",
+   "say": "Salt may matter more for you."
+  },
+  {
+   "id": "part.0",
+   "kind": "part",
+   "part": 0,
+   "step": 3,
+   "chunk": "#part-1",
+   "open": "#part-1",
+   "key": "#part-1 [data-g=\"s0.3\"]",
+   "read": "desi-menu-decoder:0",
+   "say": {
+    "sister": "Same cuisine, five times the salt.",
+    "quick": "Watch the salt.",
+    "easy": "Salt changes a lot from dish to dish.",
+    "playful": "Same cuisine, five times the salt.",
+    "deep": "A 2010 Action on Salt survey of UK takeaway curries found salt varied roughly fivefold, from 1.37 g a portion (vegetable korma) to 6.81 g (chicken tikka masala)."
+   }
+  },
+  {
+   "id": "part.1",
+   "kind": "part",
+   "part": 1,
+   "step": 0,
+   "chunk": "#part-2",
+   "open": "#part-2",
+   "key": "#part-2 [data-g=\"s1.0\"]",
+   "read": "desi-menu-decoder:1",
+   "say": {
+    "sister": "Start at the tandoor: chicken tikka, tandoori fish, paneer tikka.",
+    "quick": "Start at the tandoor: chicken tikka, tandoori fish, paneer tikka.",
+    "easy": "Start with tandoor dishes: chicken tikka, tandoori fish or paneer tikka.",
+    "playful": "Open at the tandoor: chicken tikka, tandoori fish, paneer tikka.",
+    "deep": "UK public health guidance from nidirect favours tandoori dishes, such as chicken tikka, tandoori fish or paneer tikka, over creamy curries like korma, pasanda and masala."
+   }
+  },
+  {
+   "id": "part.2",
+   "kind": "part",
+   "part": 2,
+   "step": 0,
+   "chunk": "#part-3",
+   "open": "#part-3",
+   "key": "#part-3 [data-g=\"s2.0\"]",
+   "read": "desi-menu-decoder:2",
+   "say": {
+    "sister": "Do it every time, even at your regular place.",
+    "quick": "Tell your server before ordering, every time, even at your regular place.",
+    "easy": "Do this before you order, every time.",
+    "playful": "Do it every time, even at your regular spot.",
+    "deep": "Massachusetts requires menus to ask diners to tell the server about any food allergy before ordering; the advice holds at every visit, including familiar places."
+   }
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "chunk": ".ar2-care",
+   "key": ".ar2-care p",
+   "say": "Lips, tongue or throat swelling, trouble breathing, or hives with dizziness after eating: use prescribed epinephrine and call 911. Watching blood pressure or told to cut salt? Ask your doctor for a registered dietitian referral.",
+   "safe": true
+  }
+ ]
+}

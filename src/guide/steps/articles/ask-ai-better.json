@@ -1,0 +1,107 @@
+{
+ "page": "article:ask-ai-better",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "plan.0",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.0\"]",
+   "say": "Next food question, add 'give me your sources', then open one link."
+  },
+  {
+   "id": "plan.1",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.1\"]",
+   "say": "Put every allergy in your first message, then reread the ingredients yourself."
+  },
+  {
+   "id": "plan.2",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.2\"]",
+   "say": "Save dose, lab and medicine questions for your doctor or pharmacist."
+  },
+  {
+   "id": "point",
+   "kind": "point",
+   "chunk": "[data-g=\"point\"]",
+   "key": "[data-g=\"point\"]",
+   "say": "Ask the bot for its sources and open one. Never ask it for doses, lab results or medicine changes."
+  },
+  {
+   "id": "proof",
+   "kind": "proof",
+   "chunk": "[data-g=\"proof\"]",
+   "key": "[data-g=\"proof\"] p",
+   "say": "Researchers checked 636 references written by ChatGPT."
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "chunk": "[data-g=\"why\"]",
+   "key": "[data-g=\"why\"] p",
+   "say": "A chatbot predicts which words usually come next."
+  },
+  {
+   "id": "part.0",
+   "kind": "part",
+   "part": 0,
+   "step": 0,
+   "chunk": "#part-1",
+   "open": "#part-1",
+   "key": "#part-1 [data-g=\"s0.0\"]",
+   "read": "ask-ai-better:0",
+   "say": {
+    "sister": "Let's make that safer, not shameful.",
+    "quick": "Make it safer, not shameful.",
+    "easy": "Let's make it safer.",
+    "playful": "Let's make it safer, not shameful.",
+    "deep": "Many people now ask a chatbot first, such as 'is ghee bad for cholesterol' at 11:48 pm; the aim here is safer use, not shame."
+   }
+  },
+  {
+   "id": "part.1",
+   "kind": "part",
+   "part": 1,
+   "step": 0,
+   "chunk": "#part-2",
+   "open": "#part-2",
+   "key": "#part-2 [data-g=\"s1.0\"]",
+   "read": "ask-ai-better:1",
+   "say": {
+    "sister": "Ask for sources, then open them.",
+    "quick": "Ask for sources.",
+    "easy": "Then open them.",
+    "playful": "Ask for sources, then actually open them.",
+    "deep": "Ask for sources and open each one: if the link fails or the study does not support the statement, discard the answer."
+   }
+  },
+  {
+   "id": "part.2",
+   "kind": "part",
+   "part": 2,
+   "step": 4,
+   "chunk": "#part-3",
+   "open": "#part-3",
+   "key": "#part-3 [data-g=\"s2.4\"]",
+   "read": "ask-ai-better:2",
+   "say": {
+    "sister": "No account, no logging, no streaks.",
+    "quick": "No account, no logging, no streaks.",
+    "easy": "No account, no logging, no streaks.",
+    "playful": "No account, no logging, no streaks.",
+    "deep": "There is no account, logging or streak."
+   }
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "chunk": ".ar2-care",
+   "key": ".ar2-care p",
+   "say": "Anything about medicine doses, lab results, pregnancy, diabetes medication or an eating disorder goes to a real clinician, not a chatbot. If food or tracking has started to feel compulsive, ANAD's free helpline is 1-888-375-7767 (Mon–Fri, 9am–9pm Central).",
+   "safe": true
+  }
+ ]
+}

@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { load, put, clearAll, minSeconds, progress, EVENT } from "./store.js";
 import { add as addInsight } from "../insights/store.js";
+import { earn } from "../insights/nourish.js";
 
-export default function ReadControl({ slug, words, title }) {
+export default function ReadControl({ slug, words, title, noPoints = false }) {
   const ref = useRef(null);
   const [rec, setRec] = useState(() => load()[slug]);
   useEffect(() => {
@@ -29,11 +30,13 @@ export default function ReadControl({ slug, words, title }) {
       put(slug, { t: seconds, p: done ? 1 : Math.max(was?.p || 0, Math.min(0.95, progress(far, seconds, need))), done });
       // the insights basket; sensitive pages pass no title, so they never enter it
       if (done && title) addInsight({ id: `article:${slug}`, kind: "article", ref: slug, title });
+      // nourishment points: once per article, for reaching the end with enough time (never on quiet pages)
+      if (done && title && !noPoints) earn("article", slug, title);
     };
     window.addEventListener("scroll", look, { passive: true });
     const id = setInterval(tick, 2000);
     return () => { clearInterval(id); window.removeEventListener("scroll", look); };
-  }, [slug, words]);
+  }, [slug, words, noPoints]);
   const done = !!rec?.done;
   return (
     <div className="rd" ref={ref}>

@@ -1,0 +1,114 @@
+{
+ "page": "article:is-this-food-bad",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "plan.0",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.0\"]",
+   "say": "Next time someone says a food is bad, ask: instead of what?"
+  },
+  {
+   "id": "plan.1",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.1\"]",
+   "say": "Eat one whole fruit a day, and keep juice for now and then."
+  },
+  {
+   "id": "plan.2",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.2\"]",
+   "say": "Make one rice meal this week brown rice or millet, with dal."
+  },
+  {
+   "id": "point",
+   "kind": "point",
+   "chunk": "[data-g=\"point\"]",
+   "key": "[data-g=\"point\"]",
+   "say": "Stop asking if a food is bad. Ask three things: instead of what, how much, and how often?"
+  },
+  {
+   "id": "proof",
+   "kind": "proof",
+   "chunk": "[data-g=\"proof\"]",
+   "key": "[data-g=\"proof\"] p",
+   "say": "Same fruit, two answers."
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "chunk": "[data-g=\"why\"]",
+   "key": "[data-g=\"why\"] p",
+   "say": "Juicing takes out most of the fibre and all of the chewing, so the sugar goes down fast and is absorbed fast."
+  },
+  {
+   "id": "women",
+   "kind": "women",
+   "chunk": "[data-g=\"women\"]",
+   "key": "[data-g=\"women\"] p",
+   "say": "For women, some answers flip."
+  },
+  {
+   "id": "part.0",
+   "kind": "part",
+   "part": 0,
+   "step": 0,
+   "chunk": "#part-1",
+   "open": "#part-1",
+   "key": "#part-1 [data-g=\"s0.0\"]",
+   "read": "is-this-food-bad:0",
+   "say": {
+    "sister": "The verdict usually hangs on three things the question leaves out.",
+    "quick": "The verdict hangs on three missing questions.",
+    "easy": "The answer depends on three things the question leaves out.",
+    "playful": "The verdict hangs on three things the question leaves out.",
+    "deep": "Questions like 'is rice bad?' or 'are eggs bad?' cannot be answered as asked, because the verdict depends on three things the question leaves out."
+   }
+  },
+  {
+   "id": "part.1",
+   "kind": "part",
+   "part": 1,
+   "step": 4,
+   "chunk": "#part-2",
+   "open": "#part-2",
+   "key": "#part-2 [data-g=\"s1.4\"]",
+   "read": "is-this-food-bad:1",
+   "say": {
+    "sister": "Whole fruit counts toward WHO's 400 g of fruit and vegetables a day; juice counts as free sugar.",
+    "quick": "Whole fruit counts toward WHO's 400 g; juice is free sugar.",
+    "easy": "Whole fruit counts toward WHO's 400 g of fruit and vegetables a day.",
+    "playful": "Whole fruit counts toward WHO's 400 g of fruit and vegetables a day; juice counts as free sugar.",
+    "deep": "Fruit: whole fruit counts toward WHO's 400 g of fruit and vegetables a day, while sugars in fruit juice count as free sugars."
+   }
+  },
+  {
+   "id": "part.2",
+   "kind": "part",
+   "part": 2,
+   "step": 3,
+   "chunk": "#part-3",
+   "open": "#part-3",
+   "key": "#part-3 [data-g=\"s2.3\"]",
+   "read": "is-this-food-bad:2",
+   "say": {
+    "sister": "Ask your doctor how eggs fit your plan.",
+    "quick": "Ask your doctor about eggs.",
+    "easy": "Ask your doctor about eggs.",
+    "playful": "Ask your doctor how eggs fit your plan.",
+    "deep": "If your LDL is already high, ask your doctor how eggs fit your plan."
+   }
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "chunk": ".ar2-care",
+   "key": ".ar2-care p",
+   "say": "Pregnant, managing high LDL, kidney disease or diabetes, or on medicines that interact with food? Ask your doctor or a registered dietitian how a food fits your plan, and never stop or change a medicine on your own.",
+   "safe": true
+  }
+ ]
+}

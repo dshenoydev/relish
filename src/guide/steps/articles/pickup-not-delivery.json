@@ -1,0 +1,104 @@
+{
+ "page": "article:pickup-not-delivery",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "plan.0",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.0\"]",
+   "say": "Pick one place on your way home and order ahead from it this week."
+  },
+  {
+   "id": "plan.1",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.1\"]",
+   "say": "Before you open an app, decide the dish, then search for it by name."
+  },
+  {
+   "id": "plan.2",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.2\"]",
+   "say": "Getting delivery? Order two meals and fridge the second within two hours."
+  },
+  {
+   "id": "point",
+   "kind": "point",
+   "chunk": "[data-g=\"point\"]",
+   "key": "[data-g=\"point\"]",
+   "say": "Same bowl, smaller bill: order ahead for pickup. When you do get delivery, search for the dish instead of scrolling."
+  },
+  {
+   "id": "proof",
+   "kind": "proof",
+   "chunk": "[data-g=\"proof\"]",
+   "key": "[data-g=\"proof\"] p",
+   "say": "On DoorDash in Massachusetts, the service fee is 15% on most orders, before the delivery fee."
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "chunk": "[data-g=\"why\"]",
+   "key": "[data-g=\"why\"] p",
+   "say": "The app stacks charges: a service fee, a delivery fee, sometimes a small-order fee, and menu prices can be higher too."
+  },
+  {
+   "id": "part.0",
+   "kind": "part",
+   "part": 0,
+   "step": 1,
+   "chunk": "#part-1",
+   "open": "#part-1",
+   "key": "#part-1 [data-g=\"s0.1\"]",
+   "read": "pickup-not-delivery:0",
+   "say": {
+    "sister": "Layer one: on DoorDash in Massachusetts, the service fee is 15% of your subtotal on most orders.",
+    "quick": "Layer one: DoorDash's Massachusetts service fee is 15% of your subtotal on most orders.",
+    "easy": "On DoorDash in Massachusetts, it is 15% of your food total on most orders.",
+    "deep": "Layer one: DoorDash's fee page says that in Massachusetts the service fee is 15% of the subtotal on most orders, may vary, and can carry a minimum."
+   }
+  },
+  {
+   "id": "part.1",
+   "kind": "part",
+   "part": 1,
+   "step": 4,
+   "chunk": "#part-2",
+   "open": "#part-2",
+   "key": "#part-2 [data-g=\"s1.4\"]",
+   "read": "pickup-not-delivery:1",
+   "say": {
+    "sister": "Groceries stack up too.",
+    "quick": "Groceries too: in one TV test, app grocery delivery cost about 35% more than in store, fees and tip included.",
+    "easy": "Groceries cost more by app too.",
+    "deep": "Grocery delivery adds up the same way: in a 2021 NBC Los Angeles test of one store, Instacart items ran 15-17% above shelf price, about 35% more in total with fees and tip."
+   }
+  },
+  {
+   "id": "part.2",
+   "kind": "part",
+   "part": 2,
+   "step": 0,
+   "chunk": "#part-3",
+   "open": "#part-3",
+   "key": "#part-3 [data-g=\"s2.0\"]",
+   "read": "pickup-not-delivery:2",
+   "say": {
+    "sister": "Delivery is the right call.",
+    "quick": "Delivery is the right call.",
+    "easy": "Then delivery is the right choice.",
+    "deep": "Illness, a snowstorm, sole care of a toddler or plain exhaustion all make delivery the right call; paying for help is a reasonable trade, not a failure."
+   }
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "chunk": ".ar2-care",
+   "key": ".ar2-care p",
+   "say": "If delivery costs are crowding out groceries or rent, call the National Hunger Hotline (1-866-348-6479), Project Bread's FoodSource Hotline in Massachusetts (1-800-645-8333) or 211. If you're ordering in because you're sick and can't keep fluids down, call your doctor.",
+   "safe": true
+  }
+ ]
+}

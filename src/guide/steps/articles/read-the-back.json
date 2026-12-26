@@ -1,0 +1,107 @@
+{
+ "page": "article:read-the-back",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "plan.0",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.0\"]",
+   "say": "Next shop, compare the sodium on two packets of namkeen, papad or instant noodles."
+  },
+  {
+   "id": "plan.1",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.1\"]",
+   "say": "Read the first three ingredients before anything else."
+  },
+  {
+   "id": "plan.2",
+   "kind": "plan",
+   "chunk": "[data-g=\"plan\"]",
+   "key": "[data-g=\"plan.2\"]",
+   "say": "Allergy at home? Read the 'Contains' line every time, even on old favourites."
+  },
+  {
+   "id": "point",
+   "kind": "point",
+   "chunk": "[data-g=\"point\"]",
+   "key": "[data-g=\"point\"]",
+   "say": "Flip the packet over. Match the serving sizes, then pick the one with less sodium and less added sugar."
+  },
+  {
+   "id": "proof",
+   "kind": "proof",
+   "chunk": "[data-g=\"proof\"]",
+   "key": "[data-g=\"proof\"] p",
+   "say": "The US food regulator's guide: 5% of the daily value or less per serving is low, 20% or more is high."
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "chunk": "[data-g=\"why\"]",
+   "key": "[data-g=\"why\"] p",
+   "say": "The front is there to sell, and the back has to follow rules."
+  },
+  {
+   "id": "part.0",
+   "kind": "part",
+   "part": 0,
+   "step": 1,
+   "chunk": "#part-1",
+   "open": "#part-1",
+   "key": "#part-1 [data-g=\"s0.1\"]",
+   "read": "read-the-back:0",
+   "say": {
+    "sister": "Compare two packets at the same serving.",
+    "quick": "Compare two packets at the same serving size.",
+    "easy": "Compare two packets at the same serving size.",
+    "playful": "Compare two packets at the same serving.",
+    "deep": "The FDA says serving size is not a recommendation of how much to eat; it is a reference for comparing products, so compare %DV only at matching serving sizes."
+   }
+  },
+  {
+   "id": "part.1",
+   "kind": "part",
+   "part": 1,
+   "step": 2,
+   "chunk": "#part-2",
+   "open": "#part-2",
+   "key": "#part-2 [data-g=\"s1.2\"]",
+   "read": "read-the-back:1",
+   "say": {
+    "sister": "Namkeen, papad, instant noodles and pickles: put two packets side by side and take the one whose sodium %DV is nearer 5 than 20.",
+    "quick": "Pick sodium %DV nearer 5 than 20.",
+    "easy": "Put two packets of namkeen, papad, noodles or pickles side by side.",
+    "playful": "Namkeen, papad, instant noodles, pickles: line up two packets and take the one with sodium %DV nearer 5 than 20.",
+    "deep": "For a low-salt diet, compare namkeen, papad, instant noodles or pickles side by side and choose the packet whose sodium %DV sits nearer 5 than 20."
+   }
+  },
+  {
+   "id": "part.2",
+   "kind": "part",
+   "part": 2,
+   "step": 0,
+   "chunk": "#part-3",
+   "open": "#part-3",
+   "key": "#part-3 [data-g=\"s2.0\"]",
+   "read": "read-the-back:2",
+   "say": {
+    "sister": "Sesame joined in 2023, so til counts.",
+    "quick": "Sesame since 2023: til counts.",
+    "easy": "Sesame was added in 2023, so til counts.",
+    "playful": "Sesame joined the club in 2023, so til counts.",
+    "deep": "The FDA's nine major allergens are milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame, with sesame rules applying from January 1, 2023, so til counts."
+   }
+  },
+  {
+   "id": "care",
+   "kind": "care",
+   "chunk": ".ar2-care",
+   "key": ".ar2-care p",
+   "say": "Lips, tongue or throat swelling, trouble breathing, or hives with dizziness after eating: use prescribed epinephrine and call 911 now. Told to cut salt or sugar? Ask your doctor for a referral to a registered dietitian. If reading labels has started to feel scary or takes over your day, read recovery-first or call ANAD at 1-888-375-7767 (Mon–Fri, 9am–9pm Central).",
+   "safe": true
+  }
+ ]
+}

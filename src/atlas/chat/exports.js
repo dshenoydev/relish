@@ -5,6 +5,7 @@ import { NUTRIENTS, coverage } from "../planner/engine";
 import { PRESETS } from "../planner/planStore";
 import { PATTERNS, GOALS } from "../planner/PlanBuilder";
 import { stripLinks } from "./sections";
+import { heightText, weightText } from "../../ui/units.jsx";
 
 const fmtG = (g) => (g >= 1000 ? `${(Math.round(g / 100) / 10).toLocaleString()} kg` : `${Math.max(1, Math.round(g))} g`);
 const label = (pairs, k) => pairs.find(([x]) => x === k)?.[1] || k;
@@ -124,7 +125,7 @@ export function assistantPrompt(s, model, messages, { includeBody = true, batchI
   const b = plan?.batches?.[batchIdx] || plan?.batches?.[0];
   const about = [
     `${s.sex === "female" ? "Woman" : "Man"}`,
-    includeBody ? `${s.age} years, ${s.weightKg} kg, ${s.heightCm} cm` : "",
+    includeBody ? `${s.age} years, ${weightText(s.weightKg)}, ${heightText(s.heightCm)}` : "",
     `eats ${label(PATTERNS, s.pattern).toLowerCase()}`,
     `goal: ${label(GOALS, s.goal).toLowerCase()}`,
     daysLabel(s) ? `days: ${daysLabel(s)}` : "",

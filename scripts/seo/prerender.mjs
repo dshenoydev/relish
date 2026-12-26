@@ -76,6 +76,8 @@ const TEMPLATE = fs.readFileSync(TEMPLATE_PATH, "utf8")
   // a previous run's home head/body in index.html (see "home" below), so re-running on the same build is safe
   .replace(/\s*<!--seo:head-->[\s\S]*?<!--\/seo:head-->/, "")
   .replace(/<div id="root"><!--seo:body-->[\s\S]*?<!--\/seo:body--><\/div>/, '<div id="root"></div>')
+  // the start-up screen gives way to the readable copy on pre-built pages; other addresses keep it
+  .replace(/<div id="root"><div class="rl-boot"[\s\S]*?<\/div><\/div>/, '<div id="root"></div>')
   // drop the site-wide defaults; each page writes its own
   .replace(/\s*<meta\s+name="description"[^>]*>/gi, "")
   .replace(/\s*<meta\s+property="og:[^"]*"[^>]*>/gi, "")

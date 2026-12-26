@@ -1,0 +1,62 @@
+[
+ {
+  "id": "aac5a38e",
+  "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+  "kindPlain": "Government food-safety guidance (advice for the public, not a study)",
+  "who": "Households facing a power cut or flood. It is a consumer guide, so it has no study group.",
+  "found": "An unopened fridge keeps food cold for about 4 hours, and a full freezer with its door shut keeps it cold for about 48 hours (24 hours if it is half full). Perishable food held at room temperature for 2 hours or more should be thrown away, or after 1 hour when outdoor temperatures are above 90° F.",
+  "limits": "The times are rules of thumb that assume the door stays shut; the page does not test any particular fridge or freezer. It is written for US households, so it does not cover other settings.",
+  "read": "FULL",
+  "channel": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods (plain fetch, HTTP 200, whole page text read)",
+  "checked": true,
+  "checkedNote": "Opened the FDA page with a plain fetch (HTTP 200) after reading robots.txt (no AI-use bar found on the page text). Changed 'closed fridge' to 'unopened fridge' to match the page. Confirmed 4 h fridge, 48 h / 24 h freezer, the 2 h and 1 h above 90° F rule, the 0° F and 40° F thermometer advice and 'you can't rely on appearance or odor'. Writer's flags: the 'past 2 hours' claim is wrong by omission (recorded in claimProblem); the two power-cut sentences are not on the page (recorded in claimProblem)."
+ },
+ {
+  "id": "be19a46a",
+  "url": "https://doi.org/10.1056/NEJM199704173361601",
+  "kindPlain": "Randomised controlled trial (people were put in groups by chance)",
+  "who": "459 adults whose systolic blood pressure (the top number, the pressure when the heart beats) was below 160 mm Hg and diastolic (the bottom number, between beats) 80 to 95 mm Hg; 133 of them had hypertension (high blood pressure, which the trial defined as systolic 140 or more, or diastolic 90 or more). Sex is not stated in the abstract.",
+  "found": "The combination diet (rich in fruit, vegetables and low-fat dairy, with less saturated and total fat) lowered systolic and diastolic blood pressure by 5.5 and 3.0 mm Hg more than the control diet over eight weeks. In the 133 people with hypertension the extra drop was 11.4 and 5.5 mm Hg.",
+  "limits": "The biggest drop comes from a subgroup of 133 people, and salt and body weight were held fixed on purpose, so the trial cannot show what happens when either changes. It lasted only eight weeks.",
+  "read": "ABSTRACT",
+  "channel": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9099655&retmode=xml&tool=citation-check (PubMed record and abstract only; the doi.org link and the journal page were not opened)",
+  "checked": true,
+  "checkedNote": "Read the PubMed abstract via NCBI efetch (PMID 9099655); full text not opened (the journal page is a wall for this checker). Changed 'drop' to 'extra drop' for the hypertensive figures (the source gives reductions relative to the control diet). Removed 'multicentre (several sites)': the abstract does not say it. Added the trial's own hypertension definition. Confirmed 459, 133, 5.5/3.0, 11.4/5.5, eight weeks, sodium and weight held constant, random assignment. Sex not stated in the abstract: confirmed."
+ },
+ {
+  "id": "dd9b3b1d",
+  "url": "https://doi.org/10.1016/j.cmet.2017.12.016",
+  "kindPlain": "Animal study in mice (sugar atoms labelled with a heavy form of carbon were tracked through the body, a method called isotope tracing)",
+  "who": "Male C57BL/6 laboratory mice (a standard inbred strain), 9 to 14 weeks old. Each figure gives its group size as N = 3, 4 or 5 mice. Some experiments used knockout mice that lack the ketohexokinase enzyme (Khk). Not people.",
+  "found": "Low doses of fructose (one of the two sugars in table sugar) were about 90% cleared by the small intestine before reaching the liver. At 1 g/kg (grams per kilogram of body weight) or more, the surplus reached the liver and the gut bacteria in the colon, and clearance needed the enzyme ketohexokinase (the enzyme that starts fructose breakdown).",
+  "limits": "Only male mice of one strain were studied, and the paper says the dose response in people was not tested. Its matching of mouse doses to human doses is a rough calorie-based conversion, not a measurement.",
+  "read": "FULL",
+  "channel": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6032988&rettype=xml&tool=citation-check (PMC full-text XML; abstract, results, figure legends, methods and limitations read)",
+  "checked": true,
+  "checkedNote": "Read the PMC full-text XML via NCBI efetch (PMC6032988): summary, methods, figure legends, discussion and Study Limitations. Changed group size from 'about 3 to 6' to the legends' N = 3, 4 or 5. Added the Khk knockout mice. Confirmed ~90% clearance by the small intestine at low doses, >=1 g/kg reaching liver and colonic microbes, ketohexokinase requirement, male C57BL/6 mice aged 9 to 14 weeks (oral gavage), and the limitation that human dose-response was not addressed. The calorie-based conversion is the paper's own 'one sensible way'; it is described as not straightforward. Writer's 'shields the liver' quote verified verbatim."
+ },
+ {
+  "id": "e65e3f46",
+  "url": "https://doi.org/10.1093/sleep/zsz015",
+  "kindPlain": "Panel study (the same people were interviewed every year)",
+  "who": "2,541 women and 2,118 men in Germany who had a first, second or third child between 2008 and 2015, followed for up to 6 years after the birth.",
+  "found": "Sleep fell most in the first 3 months after the birth: by 62 minutes a night for women and 13 minutes for men, compared with before pregnancy. Neither had fully recovered to pre-pregnancy levels up to 6 years after the first child.",
+  "limits": "This is an observational panel, so it shows that sleep changed around childbirth, not that the birth caused every change. Sleep was self-reported in yearly interviews, and only the abstract was read, so the full model and the number of drop-outs are not checked here.",
+  "read": "ABSTRACT",
+  "channel": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30649536&retmode=xml&tool=citation-check (PubMed record and abstract only; the doi.org link was not opened)",
+  "checked": true,
+  "checkedNote": "Read the PubMed abstract via NCBI efetch (PMID 30649536); full text not opened. Changed the design label from 'Cohort study' to 'Panel study' because the methods call it a population-representative panel study with yearly interviews and fixed-effects regression. Confirmed 2,541 women and 2,118 men, births 2008 to 2015, 62 min (women) and 13 min (men) duration drop, first three months nadir, no full recovery up to 6 years. Writer's STOP-Bang flag kept (see claimProblem)."
+ },
+ {
+  "id": "f1b7e404",
+  "url": "https://www.nfhs.org/articles/participation-in-high-school-sports-hits-record-high-with-sizable-increase-in-2024-25/",
+  "kindPlain": "Survey (totals that each state's school sports association reported)",
+  "who": "High school students taking part in sports across the US, counted by the 51 NFHS member state associations, which include the District of Columbia; the 2024-25 school year. The total includes 4,726,648 boys and 3,539,596 girls.",
+  "found": "8,266,244 participants took part in high school sports in 2024-25, up 203,942 on the year before. Girls' flag football led the gains, with 68,847 girls taking part, a 60 percent rise.",
+  "limits": "This is a press release with national totals and a few sport-level and state-level figures, not the full survey, which 'will be available soon'. It does not say whether a student who plays two sports is counted twice, and the full survey was not read.",
+  "read": "PART",
+  "channel": "https://www.nfhs.org/stories/participation-in-high-school-sports-hits-record-high-with-sizable-increase-in-2024-25 (the unit URL redirected here with HTTP 301; plain fetch, HTTP 200; press release read, the full survey report was not available to read)",
+  "checked": true,
+  "checkedNote": "Read the NFHS press release (plain fetch of /stories/...; HTTP 200; robots file allows all for *; no AI-use notice in the page text; the page has an 'Ask our AI expert' site widget, which is not a notice). Confirmed 8,266,244, up 203,942, 68,847 girls' flag football (60 percent), 51 associations incl. DC, and the 'available soon' sentence. Changed 'totals only' because the release also gives sport and state figures. Added the sex split. The 'counted twice' point is an absence on this page: searched for 'counted', 'twice', 'multiple', 'one sport' and 'more than one', 0 hits. Writer's claim figures (girls' track 513,808, boys' track 644,235, Unified Sports 70,006 in 15 sports) confirmed on the page."
+ }
+]

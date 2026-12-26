@@ -1,0 +1,79 @@
+/* The article finale. Real world: calm cards. Approachable world: rounder, warmer. Motion is decoration only. */
+.fin { margin: 1.5rem 0 1.2rem; padding: 1.1rem 0 .4rem; }
+.fin h2, .fin h3 { margin: 0; }
+.fin-moment { display: flex; gap: 1rem; align-items: center; padding: 1rem; border: 2px solid currentColor; border-radius: 20px; background: color-mix(in srgb, #2f7a5f 9%, transparent); }
+.fin-sprite { position: relative; flex: none; width: 88px; height: 88px; }
+.fin-said { min-width: 0; }
+.fin-said h2 { font-size: 1.35rem; }
+.fin-take { margin: .45rem 0; font-size: 1.02rem; line-height: 1.4; }
+.fin-nour { margin: .3rem 0 0; font-size: .92rem; display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; }
+.fin-nour-n { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fin-gain { color: #1d6b4d; }
+.fin-meter { flex: 1 1 100%; height: 8px; border-radius: 9px; background: color-mix(in srgb, currentColor 14%, transparent); overflow: hidden; }
+.fin-meter > span { display: block; width: var(--w, 0%); height: 100%; background: #2f7a5f; border-radius: 9px; }
+.fin-h { font-size: 1.05rem; margin: 1.3rem 0 .6rem !important; }
+.fin-rail { list-style: none; margin: 0; padding: 0 0 .5rem; display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.fin-rail.is-single { display: block; }
+.fin-door { flex: 0 0 min(78%, 270px); scroll-snap-align: start; }
+.fin-door.is-big { flex-basis: min(92%, 340px); }
+.fin-door-link { display: flex; flex-direction: column; gap: .35rem; height: 100%; box-sizing: border-box; padding: .8rem; border: 2px solid currentColor; border-radius: 18px; text-decoration: none; color: inherit; background: var(--paper, #fff); }
+.fin-door-link:focus-visible { outline: 3px solid #2f7a5f; outline-offset: 2px; }
+.fin-pic { position: relative; display: grid; place-items: center; height: 92px; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--k, #2f7a5f) 16%, transparent); color: var(--k, #2f7a5f); }
+.is-big .fin-pic { height: 140px; }
+.fin-pic i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .35; }
+.fin-pic i:nth-of-type(1) { left: 14%; top: 22%; } .fin-pic i:nth-of-type(2) { right: 18%; top: 60%; } .fin-pic i:nth-of-type(3) { left: 40%; bottom: 12%; }
+.fin-glyph { display: grid; place-items: center; }
+.fin-k-read { --k: #2f7a5f; } .fin-k-play { --k: #b5472f; } .fin-k-inside { --k: #5b4bb0; } .fin-k-anatomy { --k: #8a6a12; }
+.fin-k-festival { --k: #b03a74; } .fin-k-plate { --k: #1f6f8b; } .fin-k-words { --k: #55606b; } .fin-k-home { --k: #2f7a5f; }
+.fin-verb { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--k, #2f7a5f); }
+.fin-title { font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+.fin-why { font-size: .92rem; line-height: 1.4; opacity: .88; }
+.fin-go { margin-top: auto; display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; }
+.fin-arrows { display: flex; align-items: center; justify-content: center; gap: .8rem; font-size: .88rem; }
+.fin-arrows button { min-width: 44px; min-height: 44px; border-radius: 50%; border: 2px solid currentColor; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }
+.fin-stones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem .35rem; align-items: center; }
+.fin-stone { position: relative; max-width: 100%; }
+.fin-stone + .fin-stone::before { content: "›"; margin-right: .35rem; opacity: .5; }
+.fin-stone a, .fin-stone > span { display: inline-block; max-width: 15rem; padding: .4rem .8rem; border-radius: 99px; border: 2px solid currentColor; font-size: .88rem; text-decoration: none; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; min-height: 20px; }
+.fin-stone.is-past a { border-style: solid; opacity: .7; }
+.fin-stone.is-here > span { background: #2f7a5f; border-color: #2f7a5f; color: #fff; font-weight: 700; }
+.fin-stone.is-ahead a { border-style: dashed; }
+.fin-thread { font-size: .9rem; margin: .8rem 0 0; }
+.fin-quiet { padding: 1rem; border: 2px solid currentColor; border-radius: 18px; }
+.fin-quiet .fin-line { margin: .5rem 0 .8rem; line-height: 1.45; }
+.fin-alt { margin: .8rem 0 0; font-size: .92rem; }
+.fin-more { margin: 1rem 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.fin-more > summary { cursor: pointer; padding: .8rem 0; min-height: 44px; box-sizing: border-box; font-weight: 700; font-size: .95rem; list-style: none; display: flex; align-items: center; gap: .5rem; }
+.fin-more > summary::-webkit-details-marker { display: none; }
+.fin-more > summary small { font-weight: 400; opacity: .75; }
+[data-world="cozy"] .fin-moment, [data-world="cozy"] .fin-door-link { border-radius: 26px; }
+[data-world="cozy"] .fin-pic { border-radius: 20px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-still="1"]) .fin-meter > span { width: 0 !important; }
+  :root:not([data-still="1"]) .fin.is-on .fin-meter > span { animation: fin-fill 1.1s .3s ease-out forwards; }
+  :root:not([data-still="1"]) .fin-sprite { animation: fin-hop 1.3s ease-in-out .2s 2; }
+  :root:not([data-still="1"]) .fin-pop i { position: absolute; left: 50%; top: 40%; width: 8px; height: 8px; border-radius: 50%; opacity: 0; animation: fin-burst 1.2s .35s ease-out 1; }
+  :root:not([data-still="1"]) .fin-pop i:nth-child(1) { background: #f4b942; --x: -48px; --y: -44px; } .fin-pop i:nth-child(2) { background: #e86a4a; --x: 50px; --y: -40px; }
+  :root:not([data-still="1"]) .fin-pop i:nth-child(3) { background: #5bb98b; --x: -62px; --y: -6px; } .fin-pop i:nth-child(4) { background: #7b6fd6; --x: 64px; --y: -8px; }
+  :root:not([data-still="1"]) .fin-pop i:nth-child(5) { background: #f4b942; --x: -26px; --y: -62px; } .fin-pop i:nth-child(6) { background: #e86a4a; --x: 28px; --y: -64px; }
+  :root:not([data-still="1"]) .fin-glyph { animation: fin-bob 2.6s ease-in-out infinite; }
+  :root:not([data-still="1"]) .fin-k-inside .fin-glyph { animation-name: fin-zoom; }
+  :root:not([data-still="1"]) .fin-k-festival .fin-glyph { animation-name: fin-spin; animation-duration: 6s; animation-timing-function: linear; }
+  :root:not([data-still="1"]) .fin-k-read .fin-glyph { animation-name: fin-flip; }
+  :root:not([data-still="1"]) .fin-pic i { animation: fin-drift 4s ease-in-out infinite alternate; }
+  :root:not([data-still="1"]) .fin-door-link:hover .fin-glyph { animation-duration: 1s; }
+}
+@keyframes fin-fill { to { width: var(--w, 100%); } }
+@keyframes fin-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
+@keyframes fin-burst { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+@keyframes fin-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+@keyframes fin-zoom { 0%, 100% { transform: scale(.85); } 50% { transform: scale(1.25); } }
+@keyframes fin-spin { to { transform: rotate(360deg); } }
+@keyframes fin-flip { 0%, 100% { transform: perspective(200px) rotateY(-25deg); } 50% { transform: perspective(200px) rotateY(25deg); } }
+@keyframes fin-drift { to { transform: translate(14px, -10px); } }
+@media (max-width: 380px) { .fin-moment { flex-direction: column; text-align: center; } .fin-nour { justify-content: center; } }
+.fin, .fin-doorway, .fin-trail { min-width: 0; max-width: 100%; }
+.fin-rail { max-width: 100%; box-sizing: border-box; }
+.fin-stone { min-width: 0; }
+.fin { scroll-margin-top: 72px; }

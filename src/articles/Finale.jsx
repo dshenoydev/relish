@@ -1,0 +1,137 @@
+// The end of an article, as a finale (Amit, 26 Dec 2026): the moment (the guide arrives, the nourishment counter fills, the
+// one takeaway), the doorway (one big next step, with swipe-able others, each a different KIND), and a trail of stepping
+// stones. Quiet articles (eating disorders, crisis, grief) get a calm version: no celebration, one gentle step.
+// The doors are data: src/articles/finale/<slug>.json, built and checked by scripts/articles/{build,check}-finale.mjs.
+// Nothing leaves this device: the trail and "last time" live in localStorage (relish.trail, relish.finale.last).
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import Icon from "../ui/Icon.jsx";
+import Sprite from "../guide/Sprite.jsx";
+import { getLook } from "../guide/look.js";
+import { isStill } from "../ui/still.js";
+import { total, EVENT as NOURISH } from "../insights/nourish.js";
+import { BY_SLUG } from "./meta";
+import { load as wantLoad, save as wantSave } from "../start/want.js";
+import "./finale.css";
+
+const FILES = import.meta.glob("./finale/*.json", { import: "default" });
+const KIND = {
+  read: { verb: "Read on", icon: "book" }, play: { verb: "Play it", icon: "play" }, inside: { verb: "Go inside", icon: "spark" },
+  anatomy: { verb: "Cut it open", icon: "leaf" }, festival: { verb: "A festival", icon: "calendar" },
+  plate: { verb: "Build it on a plate", icon: "bowl" }, words: { verb: "Look a word up", icon: "type" }, home: { verb: "There is more", icon: "heart" },
+};
+const THREAD = { sleep: "Sleep", train: "Movement", stretch: "Movement", mind: "Wellbeing", rescue: "Wellbeing", life: "Wellbeing" };
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: lasts for this page */ } };
+
+/** Doors in the order to show: never the same first kind as last time; the data already keeps kinds from sitting side by side. */
+function arrange(doors, last) {
+  const i = doors.findIndex((d) => d.kind !== last && d.kind !== "words");
+  if (i <= 0) return doors;
+  const r = [...doors.slice(i), ...doors.slice(0, i)];
+  for (let j = 1; j < r.length; j++) if (r[j].kind === r[j - 1].kind) return doors;   // a rotation must not break the rule
+  return r;
+}
+
+function Door({ d, big }) {
+  const k = KIND[d.kind] || KIND.read;
+  return (
+    <li className={`fin-door fin-k-${d.kind}${big ? " is-big" : ""}`}>
+      <Link to={d.to} className="fin-door-link" data-kind={d.kind} onClick={() => put("relish.finale.last", d.kind)}>
+        <span className="fin-pic" aria-hidden="true"><span className="fin-glyph"><Icon name={k.icon} size={big ? 54 : 38} /></span><i /><i /><i /></span>
+        <span className="fin-verb">{k.verb}</span>
+        <span className="fin-title">{d.title}</span>
+        <span className="fin-why">{d.reason}</span>
+        <span className="fin-go">Go <Icon name="arrow" size={16} /></span>
+      </Link>
+    </li>
+  );
+}
+
+export default function Finale({ a, quiet, first }) {
+  const slug = a.slug;
+  const [doors, setDoors] = useState(null);
+  const [pts, setPts] = useState(() => total());
+  const [gain, setGain] = useState(0);
+  const [shown, setShown] = useState(false);
+  const root = useRef(null), rail = useRef(null);
+  const [look] = useState(getLook);
+  const [trail, setTrail] = useState([]);
+
+  useEffect(() => {
+    let live = true;
+    FILES[`./finale/${slug}.json`]?.().then((d) => { if (live) setDoors(arrange(d, get("relish.finale.last", ""))); }).catch(() => {});
+    return () => { live = false; };
+  }, [slug]);
+  useEffect(() => {
+    const t = get("relish.trail", []).filter((s) => s !== slug && BY_SLUG[s]);
+    t.push(slug); put("relish.trail", t.slice(-12)); setTrail(t.slice(-6));
+  }, [slug]);
+  useEffect(() => {
+    const on = (e) => { setGain(e.detail?.n || 0); setPts(e.detail?.total ?? total()); };
+    window.addEventListener(NOURISH, on); return () => window.removeEventListener(NOURISH, on);
+  }, []);
+  useEffect(() => {      // the moment plays once, when the finale is first on screen
+    if (!root.current || typeof IntersectionObserver === "undefined") { setShown(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(root.current); return () => io.disconnect();
+  }, []);
+  useEffect(() => {      // the guide's last Next lands here
+    const go = () => root.current?.scrollIntoView({ behavior: isStill() || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    window.addEventListener("relish-guide-done", go); return () => window.removeEventListener("relish-guide-done", go);
+  }, []);
+
+  const lead = useMemo(() => {
+    if (!doors) return [];
+    const d = quiet ? doors.filter((x) => x.kind === "read").slice(0, 1) : doors;
+    return first && !quiet ? [{ kind: "home", to: "/?start=0", title: "Take me to Relish", reason: "That was your first one. There is a whole kitchen behind it." }, ...d] : d;
+  }, [doors, quiet, first]);
+  const point = a.arc?.point || (a.skim || [])[0] || a.dek;
+  const still = typeof document !== "undefined" && isStill();
+  const next = (dir) => { const r = rail.current; if (r) r.scrollBy({ left: dir * (r.firstChild?.getBoundingClientRect().width || 280), behavior: still ? "auto" : "smooth" }); };
+  const ahead = (doors || []).filter((d) => d.kind !== "words").slice(0, 3);
+  const thread = THREAD[a.kind] || "Food";
+
+  if (quiet) return (
+    <section ref={root} className="fin fin-quiet" id="finale" aria-labelledby="fin-t">
+      <h2 id="fin-t">Take your time</h2>
+      <p className="fin-line">There is nothing to finish. When you are ready, here is one gentle place to go next.</p>
+      {lead[0] && <ul className="fin-rail is-single"><Door d={lead[0]} big /></ul>}
+      <p className="fin-alt"><Link to="/articles">Browse the library</Link></p>
+    </section>
+  );
+
+  return (
+    <section ref={root} className={`fin${shown ? " is-on" : ""}`} id="finale" aria-labelledby="fin-t">
+      <div className="fin-moment">
+        <div className="fin-sprite" aria-hidden="true"><Sprite body={look.body} costume={look.costume} pose="cheer" size={88} />{!still && <span className="fin-pop"><i /><i /><i /><i /><i /><i /></span>}</div>
+        <div className="fin-said">
+          <h2 id="fin-t">You got to the end.</h2>
+          <p className="fin-take"><b>One thing to keep:</b> {point}</p>
+          <p className="fin-nour" role="status">
+            <span className="fin-nour-n">{pts}</span> nourishment{gain > 0 && <b className="fin-gain"> +{gain} for this one</b>}
+            <span className="fin-meter" aria-hidden="true"><span style={{ "--w": `${(pts % 50) * 2}%` }} /></span>
+          </p>
+        </div>
+      </div>
+
+      {lead.length > 0 && (
+        <div className="fin-doorway">
+          <h3 className="fin-h">Where to next?</h3>
+          <ul className="fin-rail" ref={rail} tabIndex={0} aria-label="Next steps, swipe sideways for more">{lead.map((d, i) => <Door key={d.to + d.kind} d={d} big={i === 0} />)}</ul>
+          {lead.length > 1 && <div className="fin-arrows"><button type="button" onClick={() => next(-1)} aria-label="Previous next step"><Icon name="back" size={18} /></button><span>{lead.length} ways on</span><button type="button" onClick={() => next(1)} aria-label="More next steps"><Icon name="arrow" size={18} /></button></div>}
+        </div>
+      )}
+
+      <div className="fin-trail">
+        <h3 className="fin-h">Your trail</h3>
+        <ol className="fin-stones" aria-label="The path you have walked, and where it could go">
+          {trail.slice(0, -1).map((s) => <li key={s} className="fin-stone is-past"><Link to={`/articles/${s}`}>{BY_SLUG[s]?.title}</Link></li>)}
+          <li className="fin-stone is-here" aria-current="step"><span>{a.title}</span></li>
+          {ahead.map((d) => <li key={d.to} className="fin-stone is-ahead"><Link to={d.to}>{d.title}</Link></li>)}
+        </ol>
+        <p className="fin-thread">This one sits under <b>{thread}</b>. Food, sleep, movement and wellbeing all meet on the plate: <Link to="/plate/build">build one</Link>.</p>
+      </div>
+    </section>
+  );
+}

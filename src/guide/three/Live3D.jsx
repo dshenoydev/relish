@@ -22,6 +22,11 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.45);
       s.wake(); s.lookAt(dx / 220, -dy / 220, 1400);
     };
+    const travel = (e) => {
+      const s = stage.current, kind = e.detail?.kind;
+      if (!s?.owns(host) || !e.target.contains?.(host.current) || !["peek", "crawl", "swim", "float"].includes(kind)) return;
+      trick.current?.stop(); s.wake(); s.play(kind);
+    };
     const poke = (e) => { if (e.target.closest?.(".gd-poke") && e.target.closest(".gd-sprite")?.contains(host.current)) { stage.current?.wake(); stage.current?.play("giggle"); } };
     getStage(body, costume).then((s) => {
       if (!live) return;
@@ -65,11 +70,12 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       window.addEventListener("keydown", wake);
       document.addEventListener("click", poke, true);
       document.addEventListener("click", step, true);
+      document.addEventListener("gd-move", travel);
       window.addEventListener("relish-guide-done", clap);
     }).catch((e) => console.warn("guide model:", e.message));
     return () => {
       live = false; clearInterval(timer); clearTimeout(talk.current); trick.current?.stop(); release?.(); onReady?.(false);
-      document.removeEventListener("click", step, true); window.removeEventListener("relish-guide-done", clap);
+      document.removeEventListener("click", step, true); document.removeEventListener("gd-move", travel); window.removeEventListener("relish-guide-done", clap);
       window.removeEventListener("pointermove", point); window.removeEventListener("pointerdown", point);
       window.removeEventListener("scroll", wake); window.removeEventListener("keydown", wake);
       document.removeEventListener("click", poke, true);
@@ -90,7 +96,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
     else if (pose === "hop") {
       s.wake();
       const kind = host.current.closest(".gd-sprite")?.dataset.move;
-      if (kind === "swim" || kind === "crawl") { s.play("fly"); setTimeout(() => s.stop("fly"), 1400); } else s.play("hop");
+      if (kind !== "swim" && kind !== "crawl" && kind !== "float") s.play("hop");   // those three act through "gd-move"
     } else if (pose === "idle") s.stop("fly");
   }, [pose, ready]);
 

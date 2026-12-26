@@ -123,6 +123,39 @@ export const ACTS = {
     for (const S of ["L", "R"]) arm(p, S, sin(clamp(t / 0.62) * PI) * k, { up: 0.8 });
     face(p, { open: 0.5 }, sin(clamp(t / 0.62) * PI) * k);
   } },
+  // ---- travelling (moves.js moves the guide; these are what its body does on the way; lengths match the moves)
+  peek: { dur: 1.9, fn(p, t, k) {
+    const hide = k * ease((1.5 - t) / 0.2), look = sin(clamp((t - 0.55) / 0.5) * PI * 2);
+    for (const S of ["L", "R"]) arm(p, S, hide, { up: 0.55, bend: 0.5 }); rot(p, "arm_" + S, 0, -side(S) * 1.15 * hide, 0);   // hands in front, on the edge
+    rot(p, "body", 0.08 * hide, look * 0.18 * hide, 0);
+    face(p, { oh: 0.35, brow: 0.9, lookX: look }, hide);
+    const over = pulse(t, 1.38, 1.9, 0.14) * k;                                                      // and over it
+    for (const S of ["L", "R"]) { arm(p, S, over, { up: 1.5 }); rot(p, "leg_" + S, -0.7 * over, 0, side(S) * 0.3 * over); }
+    face(p, { grin: 1, happy: 0.7 }, over);
+  } },
+  crawl: { dur: 1.5, fn(p, t, k) {
+    const a = sin(t * 13), up = k * ease(t / 0.15) * ease((1.5 - t) / 0.2);
+    arm(p, "L", up, { up: 1.25 + a * 0.55, fwd: 0.5, bend: 0.4 }); arm(p, "R", up, { up: 1.25 - a * 0.55, fwd: 0.5, bend: 0.4 });
+    rot(p, "leg_L", -(0.35 + a * 0.35) * up, 0, -0.1 * up); rot(p, "leg_R", -(0.35 - a * 0.35) * up, 0, 0.1 * up);
+    rot(p, "body", 0, 0, a * 0.07 * up);
+    face(p, { flat: 0.7, lookY: -0.7, browTilt: 0.4 }, up);
+  } },
+  swim: { dur: 1.6, fn(p, t, k) {
+    const up = k * ease(t / 0.18) * ease((1.6 - t) / 0.22);
+    for (const S of ["L", "R"]) {
+      const a = t * 9 + (S === "L" ? 0 : PI);                                                        // front crawl: one arm after the other
+      arm(p, S, up, { up: 0.95 + sin(a) * 0.85, fwd: 0.75 + Math.cos(a) * 0.7, bend: 0.15 });
+      rot(p, "leg_" + S, (0.55 + sin(t * 17 + side(S) * 1.6) * 0.4) * up, 0, 0);
+    }
+    rot(p, "body", 0, sin(t * 9) * 0.22 * up, 0);
+    face(p, { oh: 0.3 + 0.3 * Math.max(0, sin(t * 9)), happy: 0.5 }, up);
+  } },
+  float: { dur: 1.4, fn(p, t, k) {
+    const up = k * ease(t / 0.25) * ease((1.4 - t) / 0.3), w = sin(t * 4.2);
+    for (const S of ["L", "R"]) { arm(p, S, up, { up: 0.95 + w * 0.12, bend: 0.25 }); rot(p, "leg_" + S, 0.2 * up, 0, side(S) * (0.12 + w * 0.06) * up); }
+    squash(p, -0.04 * up);
+    face(p, { happy: 0.9, lid: 0.35, grin: 0.4 }, up);
+  } },
   // ---- with letters (play.js drives these; o.x/o.y point from the guide to the letter)
   reach: { dur: 0, fn(p, t, k, o) {
     const x = o.x ?? 0.6, y = o.y ?? -0.6, S = x < 0 ? "L" : "R", s = side(S);

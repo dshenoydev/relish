@@ -28,6 +28,7 @@ const TrackPage = lazy(() => import('./home/TrackPage'));
 const DiyaPage = lazy(() => import('./home/DiyaPage'));
 const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
 const FieldAtlas = lazy(() => import('./fieldatlas/FieldAtlas'));
+const Mysteries = lazy(() => import('./mysteries/Mysteries'));
 const LibraryPage = lazy(() => import('./articles/LibraryPage'));
 const ArticlePage = lazy(() => import('./articles/ArticlePage'));
 const AudiencePage = lazy(() => import('./articles/AudiencePage'));
@@ -103,6 +104,7 @@ export default function App() {
       <Route path="/foods" element={L(<FoodsIndex />)} />
       <Route path="/foods/:id" element={L(<FoodPage />)} />
       <Route path="/fields" element={L(<FieldAtlas />)} />
+      <Route path="/mysteries" element={L(<Mysteries />)} />
       <Route path="/atlas" element={L(<AtlasPage />)} />
       <Route path="/articles" element={L(<LibraryPage />)} />
       <Route path="/articles/:slug" element={L(<ArticlePage />)} />

@@ -29,6 +29,7 @@ export const MORE_LINKS = [
   ["/plate/build", "bowl", "Build your plate"],
   ["/foods", "leaf", "Food anatomy"],
   ["/atlas", "map", "Full atlas (original)"],
+  ["/mysteries", "spark", "Nobody knows yet"],
   ["/glossary", "info", "Glossary"],
   ["/for", "people", "Pages by audience"],
   ["/play", "play", "Arcade"],

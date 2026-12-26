@@ -11,8 +11,8 @@ import { BODIES, COSTUMES } from "./Sprite.jsx";
 export const LOOK = "relish.guide.look";
 export const LOOK_EVENT = "relish-guide-look";
 export const REGION = "relish.guide.region";
-export const FAMILY = { cardamom: "Spices", staranise: "Spices", turmeric: "Spices", cinnamon: "Spices", laddoo: "Sweets", jalebi: "Sweets", mochi: "Sweets", samosa: "Snacks", popcorn: "Snacks", pretzel: "Snacks" };
-export const NAMES = { cardamom: "Cardamom", staranise: "Star anise", turmeric: "Turmeric", cinnamon: "Cinnamon", laddoo: "Laddoo", jalebi: "Jalebi", mochi: "Mochi", samosa: "Samosa", popcorn: "Popcorn", pretzel: "Pretzel" };
+export const FAMILY = { cardamom: "Spices", staranise: "Spices", turmeric: "Spices", cinnamon: "Spices", cumin: "Spices", mustard: "Spices", chilli: "Spices", clove: "Spices", vanilla: "Spices", peppercorn: "Spices", laddoo: "Sweets", jalebi: "Sweets", mochi: "Sweets", samosa: "Snacks", popcorn: "Snacks", pretzel: "Snacks" };
+export const NAMES = { cardamom: "Cardamom", staranise: "Star anise", turmeric: "Turmeric", cinnamon: "Cinnamon", cumin: "Cumin", mustard: "Black mustard", chilli: "Dried chilli", clove: "Clove", vanilla: "Vanilla", peppercorn: "Black peppercorn", laddoo: "Laddoo", jalebi: "Jalebi", mochi: "Mochi", samosa: "Samosa", popcorn: "Popcorn", pretzel: "Pretzel" };
 
 // the starting body for each region (only used until the reader picks one)
 export const START = { india: "cardamom", america: "cinnamon", other: "cardamom" };

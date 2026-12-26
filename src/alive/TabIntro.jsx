@@ -18,7 +18,7 @@ const t = (obj, pal, real, cozy) => ({ obj, pal, text: { real, cozy } });
 const trio = (...items) => ({ Scene: TrioScene, props: { items } });
 
 export const INTROS = {
-  "/articles": { Scene: ReadScene, props: { size: "intro" }, src: FACTS.map((f) => [f.src, f.to]) },
+  "/articles": { Scene: ClipTrioScene, props: { clip: "/intros/articles-depth.webp", still: "/intros/articles-depth-still.webp", alt: "A domed cover sits over a plate with an apple; it lifts away to show the food underneath.", items: [t("lens", "lemon", "Lift the cover", "Lift the cover"), t("tomato", "carrot", "Look at what is under it", "See what is under it"), t("book", "mango", "Read it in plain words", "Read it in plain words")] }, src: FACTS.map((f) => [f.src, f.to]) },
   "/plate": { Scene: PlateScene, props: { size: "intro" }, src: [["Half vegetables and fruit, a quarter protein, a quarter grains: Healthy Eating Plate, Harvard T.H. Chan School of Public Health", "https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/"]] },
   "/plate/build": { Scene: BowlScene, props: { size: "intro" }, src: [["The bowl: 1 cup rice, 1 cup dal, ½ cup cooked spinach, 1 orange, as shares of the Daily Value", "https://fdc.nal.usda.gov/"], FDA] },
   "/diya": { Scene: DiyaScene, props: { size: "intro" }, src: [["An illustration of what the work is about. Not a client, a quote or a promised result.", null]] },

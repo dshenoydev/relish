@@ -70,7 +70,7 @@ export default function App() {
     <Motion />
     <Calm />
     <ReadMarks />
-    <Christmas />
+    <Christmas card={pathname === "/"} />
     <Routes>
       <Route path="/" element={L(<Home />)} />
       <Route path="/home-next" element={L(<HomeNext />)} />

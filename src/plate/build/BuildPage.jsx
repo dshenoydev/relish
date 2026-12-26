@@ -5,7 +5,7 @@
 //   Plan 4 weeks (Rotation.jsx, lazy): days of breakfast/lunch/dinner plates in prep batches, and the 4-week insights.
 // Health rules (CLAUDE.md): energy is per plate, never summed into a day; no targets, "left today", streaks or food
 // log; saved plates are recipes; energy can be hidden.
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import TopBar from "../../ui/TopBar.jsx";
 import { PageHead, Fold } from "../../ui/Fold.jsx";
 import SiteFooter from "../../ui/SiteFooter.jsx";
@@ -15,6 +15,9 @@ import { totals, shoppingList, recipe, encodePlate, decodePlate, loadStore, save
 import { Workbench, photoFor } from "./Workbench.jsx";
 import { Nutrition, Recipe, Shopping, Saved, How } from "./Folds.jsx";
 import { drawCard } from "./card.js";
+import RollingPlate from "../meals/RollingPlate.jsx";
+import ShowMe from "../meals/ShowMe.jsx";
+import TabIntro from "../../alive/TabIntro.jsx";
 import "./build.css";
 
 const Rotation = lazy(() => import("./Rotation.jsx"));
@@ -64,6 +67,9 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   const [plate, setPlate] = useState(() => store.draft || emptyPlate());
   const [banner, setBanner] = useState("");
   const [shareMsg, setShareMsg] = useState("");
+  const [editing, setEditing] = useState(null);   // a meal from "Show me" opened on the plate
+  const saveRef = useRef(null);
+  const [editMsg, setEditMsg] = useState("");
 
   // a shared plate in the URL hash (#s=…) opens as a new, unsaved plate
   useEffect(() => {
@@ -128,6 +134,12 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   return (
     <>
       {banner && <p className="bp-banner" role="status">{banner} <button type="button" className="bp-link" onClick={() => setBanner("")}>OK</button></p>}
+      <RollingPlate plate={plate} setPlate={setPlate} />
+      <ShowMe plate={plate} setPlate={setPlate} editing={editing} setEditing={setEditing} saveRef={saveRef} />
+      {editing && (
+        <p id="rp-edit" className="bp-banner" role="status">Editing {editing.date} ({editing.slot === "b" ? "breakfast" : editing.slot === "l" ? "lunch" : editing.slot === "d" ? "dinner" : editing.slot === "s" ? "snack" : "drink"}). Swap any food below; its numbers, recipe and shopping list follow.{" "}
+          <button type="button" className="bp-link" onClick={() => setEditMsg(saveRef.current?.() || "")}>Save to my month</button>{" "}
+          <button type="button" className="bp-link" onClick={() => { setEditing(null); setEditMsg(""); }}>Cancel</button>{editMsg && <> <b>{editMsg}</b></>}</p>)}
       <Workbench plate={plate} setPlate={setPlate} showEnergy={showEnergy} setShowEnergy={setShowEnergy}>
         <div className="bp-actions" data-group="actions">
           <button type="button" className="rl-btn" onClick={save} disabled={!has || !dirty}>
@@ -147,6 +159,7 @@ function OnePlate({ showEnergy, setShowEnergy }) {
         </div>
       </Workbench>
 
+      <div className="bp-intro-replay"><TabIntro id="/plate/build" /></div>
       <div className="bp-folds">
         <Fold id="nutrition" icon="leaf" title={{ real: "Nutrition", cozy: "What's in it" }}
           preview={has ? { real: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre, ${fmt(t.iron, 1)} mg iron, and more, from ${plate.items.length} foods.`, cozy: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre and lots more!` } : { real: "Add foods to see every nutrient.", cozy: "Add some food first!" }}>

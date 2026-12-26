@@ -196,5 +196,6 @@ export function RouteIntro() {
   const { pathname } = useLocation();
   const p = pathname.replace(/\/$/, "") || "/";
   const id = p.startsWith("/for/") ? "/for" : p;
+  if (id === "/plate/build") return null;   // the rolling plate is this page's first thing; the intro replays lower down (BuildPage)
   return INTROS[id] ? <TabIntro key={id} id={id} /> : null;
 }

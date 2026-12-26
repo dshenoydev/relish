@@ -1,0 +1,460 @@
+// The reading guide (Amit, 25 Dec 2026): a small voxel friend hops from key sentence to key sentence. Tap Next and the
+// page moves itself, a closed part opens, the sentence is highlighted, the sprite stands on it and gives the takeaway in
+// a short bubble, and everything else softens (still readable, at least 4.5:1). One switch turns it off; off is the
+// ordinary page. It runs on any route with a step list (src/guide/steps.js). Nothing leaves the device:
+//   relish.guide "on"|"off" (unset = offered once, never forced) · relish.guide.voice "1" = read aloud · relish.guide.look
+// The sprite reads the real layout to choose how to travel (src/guide/moves.js): peek from behind a picture, hop, crawl
+// down a margin, float, swim past a wide picture. Calm levels 1-2 and reduced motion: no travel, it simply appears.
+// Calm level 3 has its own stepper, so the guide stands aside. Quiet lists (eating disorders, crisis help, grief): no
+// celebration, no sparkle, no jokes, no points; helplines are never softened.
+import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useLocation } from "react-router-dom";
+import { loadSteps } from "./steps.js";
+import Sprite, { META_OF } from "./Sprite.jsx";
+import Look from "./Look.jsx";
+import { getLook, LOOK_EVENT } from "./look.js";
+import { plan, run, pictures, dipWord, sparkle } from "./moves.js";
+import CHEER from "./cheer.json";
+import { markFoldRead } from "../ui/Fold.jsx";
+import { EVENT as NOURISH, WHY, isHidden as pointsHidden } from "../insights/nourish.js";
+import "./guide.css";
+
+const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at";
+const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const set = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private mode */ } };
+const SAFE = ".ar2-care, [data-gd-safe], .sf-card, .help-card";
+const VOICES = ["sister", "quick", "easy", "playful", "deep"];
+const PROMPT = { plan: "This week's plan, line by line.", point: "The point, in one line.", proof: "Here's how we know.", why: "What's going on underneath.",
+  women: "What the research found for women.", part: "The line to remember here.", care: "Who to talk to, if you need it." };
+const isStill = () => typeof window !== "undefined" && (!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  || Number(document.documentElement.dataset.calm || 0) >= 1 || document.documentElement.dataset.still !== undefined);
+const calmLevel = () => Number(document.documentElement.dataset.calm || 0);
+const squash = (s) => s.replace(/\s+/g, " ").trim();
+
+/** Text nodes of `el` that are actually shown (the other world's words are display:none; display:contents still shows). */
+function shownText(el) {
+  const nodes = [], seen = new Map();
+  const shown = (e) => {
+    if (!e || e === el.parentElement) return true;
+    if (seen.has(e)) return seen.get(e);
+    const v = getComputedStyle(e).display !== "none" && shown(e.parentElement);
+    seen.set(e, v); return v;
+  };
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (shown(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) nodes.push(n);
+  return { nodes, text: nodes.map((n) => n.nodeValue).join("") };
+}
+/** The highlighted sentence: the version on screen, else the first sentence actually shown. */
+function sentenceFor(stop, key) {
+  const shown = squash(shownText(key).text);
+  const cands = typeof stop.say === "string" ? [stop.say] : stop.say ? [...VOICES.map((v) => stop.say[v]), ...Object.values(stop.say)].filter(Boolean) : [];
+  const hit = cands.find((c) => shown.includes(squash(c)));
+  return hit || (shown.match(/^.*?[.!?](?=\s|$)/) || [shown])[0].slice(0, 260);
+}
+/** A Range over `text` inside `el` (across glossary buttons and other inline elements). */
+function rangeOf(el, text) {
+  const { nodes } = shownText(el);
+  const flat = []; nodes.forEach((n) => { for (let i = 0; i < n.nodeValue.length; i++) flat.push([n, i]); });
+  const hay = flat.map(([n, i]) => n.nodeValue[i]).join("").replace(/\s/g, " ");
+  const needle = text.replace(/\s+/g, " ");
+  const at = hay.indexOf(needle);
+  if (at < 0 || at + needle.length > flat.length) return null;
+  const r = document.createRange();
+  const [sn, si] = flat[at], [en, ei] = flat[at + needle.length - 1];
+  r.setStart(sn, si); r.setEnd(en, ei + 1);
+  return r;
+}
+/** Soften everything in main except the chunk, its ancestors, and anything holding a helpline. */
+function dimAround(chunk) {
+  const marked = [];
+  const main = chunk.closest("main") || document.querySelector("main");
+  const mark = (el) => {
+    if (el.matches(SAFE)) return;
+    if (el.querySelector(SAFE)) { [...el.children].forEach(mark); return; }
+    el.setAttribute("data-gd-dim", ""); marked.push(el);
+  };
+  for (let el = chunk; el && el !== main && el.parentElement; el = el.parentElement)
+    for (const sib of el.parentElement.children) if (sib !== el && !/^(SCRIPT|STYLE)$/.test(sib.tagName)) mark(sib);
+  return () => marked.forEach((e) => e.removeAttribute("data-gd-dim"));
+}
+/** One encouragement line for a moment, never one of the last few used. */
+const recent = [];
+function cheerFor(kind, quiet) {
+  const bank = quiet ? (CHEER.quiet[kind] || []) : (CHEER[kind] || []);
+  const fresh = bank.filter((x) => !recent.includes(x));
+  const pick = (fresh.length ? fresh : bank)[Math.floor(Math.random() * (fresh.length || bank.length))];
+  if (pick) { recent.push(pick); if (recent.length > 6) recent.shift(); }
+  return pick || "";
+}
+
+function GuideInner() {
+  const { pathname } = useLocation();
+  const [mode, setModeState] = useState(() => (typeof window === "undefined" ? null : get(MODE)));
+  const [voice, setVoiceState] = useState(() => (typeof window === "undefined" ? false : get(VOICE) === "1"));
+  const [look, setLookState] = useState(() => (typeof window === "undefined" ? { body: "cardamom", costume: "none" } : getLook()));
+  const [list, setList] = useState(null);
+  const [at, setAt] = useState(0);
+  const [done, setDone] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [calm, setCalm] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [view, setView] = useState(null);            // { stop, chunk, key, sentence, line }
+  const [pose, setPose] = useState("idle");
+  const [speaking, setSpeaking] = useState(false);
+  const [extra, setExtra] = useState("");            // encouragement or points line
+  const [editing, setEditing] = useState(false);
+  const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]);
+  const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
+
+  const setMode = (m) => { set(MODE, m); setModeState(m); };
+  const setVoice = (v) => { set(VOICE, v ? "1" : null); setVoiceState(v); if (!v) window.speechSynthesis?.cancel(); };
+  const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
+  const clearTimers = () => { timers.current.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers.current = []; };
+  const phone = typeof window !== "undefined" && window.innerWidth < 720;
+  const cell = phone ? 150 : 172;
+  const m = META_OF(look.body);
+
+  // the page's steps; resume where the reader left this page
+  useEffect(() => {
+    let live = true;
+    setList(null); setDone(false); setPaused(false); setView(null); setReady(false); setExtra(""); visited.current = new Set();
+    firstMove.current = true; spot.current = null; resumed.current = false;
+    loadSteps(pathname).then((l) => {
+      if (!live) return;
+      const ok = l && l.stops?.length ? { ...l, all: l.stops } : null;
+      let start = 0;
+      try { const s = JSON.parse(get(AT) || "{}")[pathname]; if (ok && s > 0 && s < ok.stops.length) { start = s; resumed.current = true; } } catch { /* none */ }
+      setAt(start); setList(ok);
+    });
+    return () => { live = false; };
+  }, [pathname]);
+  useEffect(() => {
+    if (!list) return;
+    try { const all = JSON.parse(get(AT) || "{}"); if (done) delete all[pathname]; else all[pathname] = at; set(AT, JSON.stringify(all)); } catch { /* private mode */ }
+  }, [at, done, list, pathname]);
+
+  useEffect(() => {
+    if (!list) return undefined;
+    let n = 0;
+    // a page may lack some blocks (a nutrient with no "signs" section): keep only the stops whose block is drawn
+    const id = setInterval(() => {
+      const here = list.all.filter((s) => chunkOf(s));
+      if (here.length === list.all.length || (here.length && ++n > 12) || ++n > 40) {
+        clearInterval(id);
+        if (here.length !== list.stops.length) setList((l) => (l ? { ...l, stops: here } : l));
+        setReady(here.length > 0);
+      }
+    }, 150);
+    return () => clearInterval(id);
+  }, [list]);
+  useEffect(() => {
+    const read = () => setCalm(calmLevel());
+    read();
+    const mo = new MutationObserver(read); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-calm", "data-still"] });
+    return () => mo.disconnect();
+  }, []);
+  // the page's own intro (src/tabintro) and first-visit tour come first
+  useEffect(() => { const look2 = () => setBusy(!!document.querySelector(".ti, .tt")); look2(); const id = setInterval(look2, 500); return () => clearInterval(id); }, []);
+  useEffect(() => { const on = (e) => setLookState(e.detail || getLook()); window.addEventListener(LOOK_EVENT, on); return () => window.removeEventListener(LOOK_EVENT, on); }, []);
+
+  const active = mode === "on" && !!list && ready && calm < 3 && !paused && !busy;
+  const stops = list?.stops || [];
+  const stop = stops[Math.min(at, stops.length - 1)];
+  const quiet = !!list?.quiet;
+
+  useEffect(() => {
+    if (!active) return undefined;
+    document.body.setAttribute("data-gd-on", "");
+    return () => document.body.removeAttribute("data-gd-on");
+  }, [active]);
+
+  // 1. prepare the block: open it, mark it, soften the rest, find the sentence
+  useLayoutEffect(() => {
+    if (!active || !stop) { setView(null); return undefined; }
+    const chunk = chunkOf(stop);
+    if (!chunk) { setView(null); return undefined; }
+    if (stop.open) { const d = document.querySelector(stop.open); if (d && d.tagName === "DETAILS" && !d.open) d.open = true; }
+    const key = keyOf(stop, chunk);
+    chunk.setAttribute("data-gd-chunk", ""); key.setAttribute("data-gd-key", "");
+    if (stop.safe) chunk.setAttribute("data-gd-safe-on", "");
+    const hadTab = key.hasAttribute("tabindex"); if (!hadTab) key.setAttribute("tabindex", "-1");
+    const undim = dimAround(chunk);
+    setView({ stop, chunk, key, sentence: sentenceFor(stop, key), line: stop.line || PROMPT[stop.kind] || "" });
+    return () => {
+      undim(); chunk.removeAttribute("data-gd-chunk"); chunk.removeAttribute("data-gd-safe-on"); key.removeAttribute("data-gd-key"); if (!hadTab) key.removeAttribute("tabindex");
+      document.documentElement.style.removeProperty("--gd-gap");
+    };
+  }, [active, stop]);
+
+  // 2. layout: a gap above the sentence as tall as the sprite; the sprite stands on the first highlighted line, the
+  // bubble beside it in the same gap. Returns the spot (page coords) without moving anything.
+  const measure = useCallback(() => {
+    if (!view || !bubble.current) return null;
+    const root = document.documentElement;
+    const bodyH = cell * (m.feet - m.box[1]), bodyL = cell * m.box[0], bodyR = cell * m.box[2];
+    root.style.setProperty("--gd-gap", `${Math.round(bodyH + 12)}px`);
+    const range = rangeOf(view.key, view.sentence);
+    const kr = view.key.getBoundingClientRect();
+    // the gap sits above the paragraph, so the sprite can only stand on the paragraph's first line: on the sentence
+    // itself when it starts there, else at the paragraph's first word
+    const all = document.createRange(); all.selectNodeContents(view.key);
+    const lineOne = [...all.getClientRects()].find((r) => r.width > 2) || kr;
+    const startRect = range && [...range.getClientRects()].find((r) => r.width > 2);
+    const onFirst = (r) => r && Math.abs(r.top - lineOne.top) < lineOne.height * 0.6;
+    const first = onFirst(startRect) ? startRect : lineOne;
+    // feet on the first highlighted line, near where the sentence starts; the bubble takes the wider side
+    const vw = document.documentElement.clientWidth;
+    let feetX = first.left + 18;
+    const roomR = (fx) => Math.min(kr.right, vw - 8) - (fx - cell / 2 + bodyR) - 8;
+    const roomL = (fx) => (fx - cell / 2 + bodyL) - Math.max(kr.left, 8) - 8;
+    if (Math.max(roomR(feetX), roomL(feetX)) < 170) feetX = Math.max(kr.left, 8) - bodyL + cell / 2;      // stand at the left edge
+    feetX = Math.min(Math.max(feetX, 8 - bodyL + cell / 2), vw - 8 - bodyR + cell / 2);
+    const right = roomR(feetX) >= roomL(feetX);
+    const bw = Math.max(150, Math.min(right ? roomR(feetX) : roomL(feetX), 330));
+    bubble.current.style.width = `${bw}px`;
+    const bh = bubble.current.offsetHeight;
+    if (bh + 10 > bodyH + 12) root.style.setProperty("--gd-gap", `${Math.round(bh + 22)}px`);
+    const all2 = document.createRange(); all2.selectNodeContents(view.key);
+    const f2 = [...all2.getClientRects()].find((r) => r.width > 2) || view.key.getBoundingClientRect();   // after the gap
+    const lineTop = f2.top + scrollY;
+    const x = feetX - cell / 2 + scrollX, y = lineTop - cell * m.feet - 1;
+    const bx = right ? x + bodyR + 6 : x + bodyL - 6 - bw, by = lineTop - bh - 8;
+    return { x, y, bx, by, right, range: onFirst(startRect) ? range : null };
+  }, [view, cell, m]);
+
+  const place = useCallback((animate) => {
+    const s = measure();
+    if (!s || !sprite.current || !bubble.current) return;
+    bubble.current.style.transform = `translate(${s.bx}px, ${s.by}px)`;
+    bubble.current.dataset.side = s.right ? "right" : "left";
+    if (!animate) { if (!move.current) sprite.current.style.transform = `translate(${s.x}px, ${s.y}px)`; spot.current = s; return; }
+    const still = isStill();
+    const from = spot.current;
+    const mv = plan(from, s, { c: cell, m, first: firstMove.current, still, phone, gutter: view.key.getBoundingClientRect().left, keyLeft: view.key.getBoundingClientRect().left + scrollX, pics: pictures() });
+    firstMove.current = false;
+    move.current?.finish();
+    const h = run(sprite.current, mv, from, s, { c: cell, m, keyLeft: view.key.getBoundingClientRect().left + scrollX }, setPose);
+    move.current = h;
+    sprite.current.dataset.move = mv.kind;
+    h.done.then(() => { if (move.current === h) { move.current = null; placeRef.current?.(false); dipWord(spot.current?.range, still); } });
+    spot.current = s;
+    const want = Math.max(0, Math.min(s.by, s.y + cell * m.box[1]) - Math.min(120, innerHeight * 0.16));
+    window.scrollTo({ top: want, behavior: still ? "auto" : "smooth" });
+  }, [measure, cell, m, phone, view]);
+
+  useLayoutEffect(() => {
+    if (!view) return undefined;
+    clearTimers();
+    place(true);
+    try { view.key.focus({ preventScroll: true }); } catch { /* old browser */ }
+    let hl = null;
+    if (window.CSS?.highlights && window.Highlight) { const r = rangeOf(view.key, view.sentence); if (r) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); } }
+    // a line of encouragement at real moments only
+    const n = stops.length, i = stops.indexOf(view.stop), words = (view.chunk.innerText || "").split(/\s+/).length;
+    const moment = i === 0 && !resumed.current && visited.current.size === 0 ? "start" : resumed.current && visited.current.size === 0 ? "back"
+      : i === Math.floor(n / 2) && n > 5 ? "half" : view.stop.kind === "part" && words > 150 ? "long" : "";
+    setExtra(moment && !view.stop.safe ? cheerFor(moment, quiet) : "");
+    const still = isStill();
+    const talkMs = Math.min(2400, 500 + view.line.split(/\s+/).length * 140);
+    later(() => {
+      if (still) { setPose("idle"); return; }
+      let flip = 0; const id = setInterval(() => setPose(flip++ % 2 ? "idle" : "speak"), 150);
+      timers.current.push(id);
+      later(() => { clearInterval(id); setPose("idle"); }, talkMs);
+    }, still ? 0 : 700);
+    if (voice && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(view.sentence);
+      u.onstart = () => setSpeaking(true); u.onend = u.onerror = () => setSpeaking(false);
+      window.speechSynthesis.speak(u);
+    }
+    return () => { clearTimers(); if (hl) CSS.highlights.delete("gd-say"); };
+  }, [view]);  // eslint-disable-line react-hooks/exhaustive-deps
+
+  // the bubble's size changes with its extra line: measure again so the sprite still stands on the words
+  const placeRef = useRef(null);
+  placeRef.current = place;
+  useLayoutEffect(() => { if (view) place(false); }, [extra, done]);  // eslint-disable-line react-hooks/exhaustive-deps
+
+  // keep everything in place when the page reflows (fonts, pictures, a word card opening)
+  useEffect(() => {
+    if (!view) return undefined;
+    let raf = 0;
+    const again = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => place(false)); };
+    const ro = new ResizeObserver(again); ro.observe(document.body);
+    window.addEventListener("resize", again);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("resize", again); };
+  }, [view, place]);
+
+  useEffect(() => {
+    if (!active || isStill()) return undefined;
+    const id = setInterval(() => { setPose((p) => (p === "idle" ? "blink" : p)); setTimeout(() => setPose((p) => (p === "blink" ? "idle" : p)), 160); }, 3800);
+    return () => clearInterval(id);
+  }, [active]);
+  useEffect(() => { if (!active) { window.speechSynthesis?.cancel(); setSpeaking(false); setEditing(false); } }, [active]);
+  useEffect(() => () => window.speechSynthesis?.cancel(), [pathname]);
+
+  // points earned while the guide is on: one plain line, a cheer and a sparkle (never on quiet pages: they earn nothing)
+  useEffect(() => {
+    const on = (e) => {
+      if (!e.detail?.n || pointsHidden() || !active) return;
+      setExtra(`+${e.detail.n} nourishment, ${WHY[e.detail.kind]}.`);
+      if (!quiet && !isStill() && sprite.current) {
+        setPose("cheer"); later(() => setPose("idle"), 1400);
+        const r = sprite.current.getBoundingClientRect(); sparkle(r.left + scrollX + r.width / 2, r.top + scrollY + r.height * 0.4, false);
+      }
+    };
+    window.addEventListener(NOURISH, on);
+    return () => window.removeEventListener(NOURISH, on);
+  }, [active, quiet]);  // eslint-disable-line react-hooks/exhaustive-deps
+
+  const finishPart = (s) => {
+    if (!s?.read) return;
+    markFoldRead(s.read, true); window.dispatchEvent(new CustomEvent("rl-fold-read", { detail: s.read }));
+    if (!quiet && !isStill() && sprite.current) { const r = sprite.current.getBoundingClientRect(); sparkle(r.left + scrollX + r.width / 2, r.top + scrollY + r.height * 0.35, false, "#9be37a"); }
+  };
+  const go = (i) => {
+    if (!stops.length) return;
+    move.current?.finish();                                  // Next always answers at once
+    if (i > at) { finishPart(stop); visited.current.add(stop.id); }
+    if (i >= stops.length) {
+      setDone(true);
+      const careLast = !!stop?.safe;
+      // the care message keeps the screen: no cheer and no "well done" over a helpline
+      if (!careLast) setExtra(cheerFor("finish", quiet));
+      if (!quiet && !careLast && !isStill()) { setPose("cheer"); later(() => setPose("idle"), 1600); }
+      window.dispatchEvent(new CustomEvent("relish-guide-done", { detail: { page: list.page, visited: [...visited.current] } }));
+      return;
+    }
+    resumed.current = false;
+    setDone(false);
+    setAt(Math.max(0, i));
+  };
+
+  // tapping softened text moves the focus there
+  useEffect(() => {
+    if (!active) return undefined;
+    const click = (ev) => {
+      const t = ev.target;
+      if (!t.closest?.("[data-gd-dim]") || !t.closest("main")) return;
+      let best = -1, depth = -1;
+      stops.forEach((s, i) => {
+        const c = chunkOf(s), k = keyOf(s, c);
+        const hit = k?.contains(t) ? k : c?.contains(t) ? c : null;
+        if (!hit) return;
+        let d = 0; for (let e = hit; e; e = e.parentElement) d++;
+        if (hit === k) d += 1000;
+        if (d > depth) { depth = d; best = i; }
+      });
+      if (best >= 0) { move.current?.finish(); setDone(false); setAt(best); }
+    };
+    document.addEventListener("click", click);
+    return () => document.removeEventListener("click", click);
+  }, [active, stops]);
+
+  const offer = mode == null && !!list && ready && calm < 3 && !busy;
+  const showChip = !!list && ready && calm < 3 && !busy && (mode === "off" || paused);
+  const n = stops.length;
+  const label = useMemo(() => {
+    if (!view) return "";
+    const s = view.stop;
+    if (s.kind === "plan") return `Your plan · ${+s.id.split(".")[1] + 1} of ${stops.filter((x) => x.kind === "plan").length}`;
+    return s.label || "";
+  }, [view, stops]);
+
+  if (typeof document === "undefined" || !list) return null;
+  const speakIcon = <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
+  return createPortal(
+    <>
+      {active && view && (
+        <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
+          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving")} style={{ width: cell, height: cell }}>
+            <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
+            <button type="button" className="gd-poke" onClick={() => setEditing((e) => !e)} aria-label="Change how your guide looks"
+              style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
+          </div>
+          <div ref={bubble} className="gd-bubble">
+            {label && <p className="gd-bubble-label">{label}</p>}
+            <p className="gd-bubble-say">{view.line}</p>
+            {extra && <p className="gd-bubble-extra">{extra}</p>}
+            {"speechSynthesis" in window && (
+              <span className="gd-voice">
+                <button type="button" aria-pressed={voice} onClick={() => setVoice(!voice)} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>
+                {speaking && <button type="button" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false); }}>Stop</button>}
+              </span>
+            )}
+            {view.stop.tool && !done && <button type="button" className="gd-try" onClick={() => setPaused(true)}>Try it</button>}
+          </div>
+        </div>
+      )}
+      {active && editing && <Look onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
+      {active && (
+        <nav className="gd-bar" aria-label="Reading guide" data-no-gloss>
+          <div className="gd-progress" aria-hidden="true"><span style={{ width: `${((done ? n : at + 1) / n) * 100}%` }} /></div>
+          <button type="button" className="gd-off" onClick={() => setMode("off")} aria-label="Turn off the reading guide"><Sprite body={look.body} costume={look.costume} size={34} /><span>Off</span></button>
+          <button type="button" className="gd-back" onClick={() => go(at - 1)} disabled={at === 0 && !done}>Back</button>
+          <span className="gd-count" aria-live="polite">{done ? "Done" : `${at + 1} of ${n}`}</span>
+          {done
+            ? <button type="button" className="gd-next" onClick={() => { setDone(false); setExtra(""); setAt(0); }}>Start again</button>
+            : <button type="button" className="gd-next" onClick={() => go(at + 1)}>{at === n - 1 ? "Finish" : "Next"}</button>}
+        </nav>
+      )}
+      {offer && (
+        <aside className="gd-offer" aria-label="Reading guide" data-no-gloss>
+          <Sprite body={look.body} costume={look.costume} size={72} />
+          <div>
+            <p><b>Hi, I'm your guide.</b> Want me to walk you through this page, one bit at a time? Tap Next, no scrolling.</p>
+            <div className="gd-offer-actions">
+              <button type="button" className="gd-next" onClick={() => setMode("on")}>Walk me through</button>
+              <button type="button" className="gd-plain" onClick={() => setMode("off")}>I'll read myself</button>
+            </div>
+          </div>
+        </aside>
+      )}
+      {showChip && (
+        <button type="button" className="gd-chip" onClick={() => { setPaused(false); setMode("on"); }} aria-label="Turn on the reading guide">
+          <Sprite body={look.body} costume={look.costume} size={38} /><span>Guide</span>
+        </button>
+      )}
+    </>,
+    document.body,
+  );
+}
+
+// A fault in the guide must never take the page with it: it removes the guide only, and cleans up what it marked.
+class Boundary extends Component {
+  constructor(p) { super(p); this.state = { err: null }; }
+  static getDerivedStateFromError(err) { return { err }; }
+  componentDidCatch(err) {
+    console.warn("reading guide stopped:", err?.message);
+    document.querySelectorAll("[data-gd-dim],[data-gd-key],[data-gd-chunk]").forEach((e) => { e.removeAttribute("data-gd-dim"); e.removeAttribute("data-gd-key"); e.removeAttribute("data-gd-chunk"); });
+    document.body.removeAttribute("data-gd-on"); document.documentElement.style.removeProperty("--gd-gap");
+  }
+  render() { return this.state.err ? null : this.props.children; }
+}
+
+// Find a stop's block. Articles and nutrients use CSS selectors; other pages name a heading by its own text
+// (stop.h), so the list survives class-name changes: the block is the heading's section, the key its first paragraph.
+const norm = (t) => (t || "").replace(/\s+/g, " ").trim();
+const shown = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).display === "none") return false; return true; };
+function headingOf(text) {
+  const want = norm(text);
+  return [...document.querySelectorAll("main h1, main h2, main h3, main summary, main legend")].find((h) => norm(h.innerText) === want && shown(h)) || null;
+}
+function chunkOf(stop) {
+  if (stop.chunk) return document.querySelector(stop.chunk);
+  const h = stop.h && headingOf(stop.h);
+  if (!h) return null;
+  return h.closest("details, section, article, fieldset, [data-group], li") || h.parentElement;
+}
+function keyOf(stop, chunk) {
+  if (stop.key) return document.querySelector(stop.key) || chunk;
+  if (!stop.h || !chunk) return chunk;
+  const want = norm(typeof stop.say === "string" ? stop.say : "");
+  const ps = [...chunk.querySelectorAll("p, li, dd, figcaption")].filter(shown);
+  return (want && ps.find((p) => norm(p.innerText).includes(want))) || ps[0] || headingOf(stop.h) || chunk;
+}
+
+export default function Guide() { return <Boundary><GuideInner /></Boundary>; }

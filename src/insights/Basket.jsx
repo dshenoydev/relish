@@ -3,6 +3,8 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { load, remove, clearAll, EVENT } from "./store.js";
+import { earn } from "./nourish.js";
+import { Dabba, NourishSection, tinsFilled, useNourish } from "./Nourish.jsx";
 import { T } from "./strings.js";
 import QUESTIONS from "./questions.json";
 import { problems } from "./format.js";
@@ -75,12 +77,15 @@ export default function Basket() {
   };
 
   const q = quiz && quiz.list[quiz.i];
+  const nr = useNourish();
   return (
     <div className="ib">
-      <button type="button" className="ib-btn" aria-expanded={open} aria-controls="ib-panel"
-        aria-label={`${t.basket}: ${t.count(items.length)}`} onClick={() => setOpen((o) => !o)}>
-        <span className="ib-n" aria-hidden="true">{items.length}</span>
+      <button type="button" className={"ib-btn" + (nr.bump ? " is-bump" : "")} aria-expanded={open} aria-controls="ib-panel"
+        aria-label={nr.hidden ? `${t.basket}: ${t.count(items.length)}` : `${t.basket}: ${t.count(items.length)}; nourishment points: ${nr.n}`} onClick={() => setOpen((o) => !o)}>
+        {nr.hidden ? <span className="ib-n" aria-hidden="true">{items.length}</span>
+          : <><Dabba filled={tinsFilled(nr.n)} /><span className="ib-n" aria-hidden="true">{nr.n}</span></>}
       </button>
+      <span className="rl-sr" aria-live="polite">{nr.bump && !nr.hidden ? `Nourishment points: ${nr.n}` : ""}</span>
       {unlock && <UnlockSprite className="ib-unlock" onDone={doneUnlock} />}
       {open && (
         <section ref={panel} id="ib-panel" className="ib-panel" aria-label={t.basket}>
@@ -88,6 +93,7 @@ export default function Basket() {
             <h2>{t.basket}</h2>
             <button type="button" className="ib-x" onClick={() => setOpen(false)}>{t.close}</button>
           </div>
+          <NourishSection n={nr.n} hidden={nr.hidden} />
           {items.length === 0 ? <p className="ib-empty">{t.empty}</p> : (
             <>
               <p className="ib-today">{t.today}: {t.count(items.length)}</p>
@@ -124,7 +130,7 @@ export default function Basket() {
                     ))}
                   </ul>
                   {quiz.picked !== null && (
-                    <button type="button" className="rl-btn" onClick={() => setQuiz({ ...quiz, i: quiz.i + 1, picked: null })}>{t.next}</button>
+                    <button type="button" className="rl-btn" onClick={() => { if (quiz.i + 1 >= quiz.list.length) earn("check", quiz.list.map((x) => x.id || x.about).sort().join("+")); setQuiz({ ...quiz, i: quiz.i + 1, picked: null }); }}>{t.next}</button>
                   )}
                 </>
               )}

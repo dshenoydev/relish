@@ -41,16 +41,16 @@ function Plan({ a }) {
   const [open, setOpen] = useState(null); // null, "week" or a step number
   const ready = !!steps && steps.every(Boolean);
   return (
-    <section className={`arc-plan${ready ? " is-go" : ""}`}>
+    <section className={`arc-plan${ready ? " is-go" : ""}`} data-g="plan">
       <h2><W real="Your plan this week" cozy="Do this, this week" /></h2>
       <ol>
         {arc.plan.map((x, i) => {
-          if (!ready) return <li key={i}>{x}</li>;
+          if (!ready) return <li key={i} data-g={`plan.${i}`}>{x}</li>;
           const [label, icon] = CHIP[steps[i].t] || CHIP.none, done = !!go.done[stepKey(a.slug, i)];
           return (
             <li key={i} className={done ? "is-done" : ""}>
               <button type="button" className="arc-step" onClick={() => setOpen(i)} aria-haspopup="dialog">
-                <span className="arc-step-t">{x}</span>
+                <span className="arc-step-t" data-g={`plan.${i}`}>{x}</span>
                 <span className={`go-chip is-${steps[i].t}`}><Icon name={done ? "check" : icon} size={13} /> {done ? "Done" : label}</span>
               </button>
             </li>
@@ -70,12 +70,12 @@ export default function Arc({ a, arc, refs, gloss }) {
   const g = (t, k) => <W real={gloss("real", t, k)} cozy={gloss("cozy", t, k)} />;
   return (
     <div className="arc">
-      {a ? <Plan a={a} /> : <section className="arc-plan"><h2><W real="Your plan this week" cozy="Do this, this week" /></h2><ol>{arc.plan.map((x, i) => <li key={i}>{x}</li>)}</ol></section>}
-      <p className="arc-point">{arc.point}</p>
-      <section><h2><W real="The proof" cozy="How we know" /></h2><p>{g(arc.proof.text, "arc-p")} <Src ids={arc.proof.src} refs={refs} order={order} rest={arc.proof.text} /></p></section>
-      <section><h2><W real="Why it happens" cozy="What's going on inside" /></h2><p>{g(arc.why.text, "arc-y")} <Src ids={arc.why.src} refs={refs} order={order} rest={arc.why.text} /></p></section>
+      {a ? <Plan a={a} /> : <section className="arc-plan" data-g="plan"><h2><W real="Your plan this week" cozy="Do this, this week" /></h2><ol>{arc.plan.map((x, i) => <li key={i} data-g={`plan.${i}`}>{x}</li>)}</ol></section>}
+      <p className="arc-point" data-g="point">{arc.point}</p>
+      <section data-g="proof"><h2><W real="The proof" cozy="How we know" /></h2><p>{g(arc.proof.text, "arc-p")} <Src ids={arc.proof.src} refs={refs} order={order} rest={arc.proof.text} /></p></section>
+      <section data-g="why"><h2><W real="Why it happens" cozy="What's going on inside" /></h2><p>{g(arc.why.text, "arc-y")} <Src ids={arc.why.src} refs={refs} order={order} rest={arc.why.text} /></p></section>
       {arc.women && (
-        <section className="arc-women"><h2>For women <span className="arc-tag">{TAG[arc.women.status]}</span></h2>
+        <section className="arc-women" data-g="women"><h2>For women <span className="arc-tag">{TAG[arc.women.status]}</span></h2>
           <p>{g(arc.women.text, "arc-w")} <Src ids={arc.women.src} refs={refs} order={order} rest={arc.women.text} /></p></section>
       )}
     </div>

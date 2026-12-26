@@ -32,6 +32,7 @@ import NextStep from "./NextStep.jsx";
 import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
 import { TalkEnd } from "./go/Talk.jsx";
+import { isQuiet } from "../guide/quiet.js";
 import { glossify } from "../glossary/glossify";
 import "./reader.css";
 
@@ -224,7 +225,7 @@ export default function ArticlePage() {
         <Fold id="ar-take" icon={<WorldIcon name="list" size={20} />} title="Take it with you" preview={a.takeaway?.title || "Checklist, shopping list and reminders."}>
           <Takeaway a={a} />
         </Fold>
-        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} words={JSON.stringify(a.sections).split(" ").length} />
+        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} noPoints={isQuiet(a)} words={JSON.stringify(a.sections).split(" ").length} />
         <ArticleNudge slug={slug} />
         <AgentsCant />
         <TalkEnd a={a} />

@@ -1,0 +1,53 @@
+{
+ "page": "nutrient:lysine",
+ "quiet": false,
+ "stops": [
+  {
+   "id": "does",
+   "kind": "does",
+   "label": "What it does",
+   "chunk": ".np-does",
+   "key": ".np-lead",
+   "say": {
+    "real": "Lysine is the first amino acid to run out in a wheat or rice diet.",
+    "cozy": "Lysine is the first amino acid to run out in a wheat or rice diet."
+   },
+   "line": "Why your body needs lysine."
+  },
+  {
+   "id": "foods",
+   "kind": "foods",
+   "label": "Where to get it",
+   "chunk": "section[aria-label=\"Where to get it\"]",
+   "key": ".np-bar-row",
+   "say": "Milk, cow",
+   "line": "Top of the list: Milk, cow, 8.59 g per 100 g protein."
+  },
+  {
+   "id": "need",
+   "kind": "need",
+   "label": "How much",
+   "chunk": "section[aria-label=\"How much\"]",
+   "key": ".np-need > div",
+   "say": "Adults (US)",
+   "line": "Adults (US): 30 mg/kg/day."
+  },
+  {
+   "id": "risk",
+   "kind": "risk",
+   "label": "Running short",
+   "chunk": "section[aria-label^=\"Signs you\"]",
+   "key": "section[aria-label^=\"Signs you\"] p",
+   "say": "No distinct lysine syndrome; the diet simply delivers less usable protein",
+   "line": "When it runs short: Low protein quality (lysine-limited diet)."
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "label": "More",
+   "chunk": ".np-end",
+   "key": ".np-end",
+   "line": "That's the short version. The deep dive is above."
+  }
+ ]
+}

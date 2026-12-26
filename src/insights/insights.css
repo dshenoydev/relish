@@ -25,3 +25,18 @@
 
 /* the citrus unlock sprite sits over the basket icon, never takes taps (hand-off: relish-intros) */
 .ib-unlock { position: absolute; right: -14px; top: -26px; pointer-events: none; z-index: 4; }
+
+/* nourishment points: the spice-box total is the face of the insights button (src/insights/Nourish.jsx) */
+.ib-btn .nr-dabba { flex: none; }
+.ib-btn.is-bump .nr-dabba { animation: nr-bump .8s ease; }
+@keyframes nr-bump { 30% { transform: scale(1.25) rotate(-8deg); } 60% { transform: scale(.95) rotate(4deg); } }
+html[data-calm="1"] .ib-btn.is-bump .nr-dabba, html[data-calm="2"] .ib-btn.is-bump .nr-dabba, html[data-calm="3"] .ib-btn.is-bump .nr-dabba, html[data-still] .ib-btn.is-bump .nr-dabba { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ib-btn.is-bump .nr-dabba { animation: none; } }
+.ib-n { font-variant-numeric: tabular-nums; }
+.nr-sec { margin: 6px 0 10px; padding: 10px; border-radius: 12px; background: #f7f4ec; font-size: 14px; line-height: 1.5; color: #3d4a41; }
+.nr-total { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 16px; color: #16211b; }
+.nr-total b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.nr-how summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.nr-how p { margin: 0 0 6px; }
+.nr-list { margin: 4px 0; padding-left: 18px; }
+.nr-hide { min-height: 44px; border: 0; background: none; padding: 0; font: inherit; font-size: 14px; color: #6b3a1d; text-decoration: underline; cursor: pointer; }

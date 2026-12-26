@@ -17,6 +17,7 @@ import { bootAccounts } from './account/boot';
 // The canvas text intros (src/tabintro, 19 Dec) are no longer mounted (25 Dec: restore the Blender intros, src/alive).
 // The first-visit pointer tour lives in src/tabintro/Tour.jsx and keeps its menu-pause fix.
 const PointerTour = lazy(() => import('./tabintro/Tour.jsx'));
+const Guide = lazy(() => import('./guide/Guide.jsx'));
 const Montage = lazy(() => import('./montage/Montage.jsx'));
 const Home = lazy(() => import('./home/Home'));
 const HomeNext = lazy(() => import('./home/HomeNext.jsx'));
@@ -75,6 +76,7 @@ export default function App() {
     <SourceHost />
     <Motion />
     <Calm />
+    <Suspense fallback={null}><Guide /></Suspense>
     <ReadMarks />
     <Christmas card={pathname === "/"} />
     <Gate />

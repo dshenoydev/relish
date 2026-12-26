@@ -15,6 +15,7 @@ import { W, w, WorldImage } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, loadNutrient } from "./lib.js";
 import TabIntro from "../alive/TabIntro.jsx";
+import NutrientRead from "./NutrientRead.jsx";
 import { GlossaryScope, Glossed } from "../glossary/glossify";
 import Icon from "../ui/Icon.jsx";
 import { cardForNutrient, loadCard } from "../refcards/index.js";
@@ -302,6 +303,7 @@ export default function NutrientPage() {
               <Link to="/plate"><W real="The plate" cozy="Build your plate" /></Link>
               <a href={`/atlas#n=${n.id}`}><W real="In the full atlas" cozy="See it in the big atlas" /></a>
             </nav>
+            <NutrientRead id={n.id} name={n.name} />
           </GlossaryScope>
         ) : <div className="np-skeleton" />}
       </main>

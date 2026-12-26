@@ -190,7 +190,7 @@ function Stock({ step, text, slug, i, url, a }) {
       ) : <p className="go-allset"><Icon name="check" size={16} /> You have everything. Nothing to buy.</p>}
       {need.length > 0 && <>
         <details className="go-fold"><summary><Icon name="map" size={15} /> Find a store</summary><StoreFinder wantDesi={groups.some(([s]) => s === "desi")} onStore={setStore} store={store} /></details>
-        <Timed step={step} text={text} slug={slug} i={i} a={a} url={url} open={false} place={store || ""} />
+        <Timed step={step} text={text} slug={slug} i={i} a={a} url={url} place={store || ""} />
       </>}
     </div>
   );
@@ -269,7 +269,7 @@ export const TOOLS = {
   reach: { label: "Call or book", icon: "chat", C: Say, hint: "The words ready, and a time to make the call." },
   say: { label: "Say it", icon: "chat", C: Say, hint: "Get the line ready before you need it." },
   notice: { label: "Notice", icon: "search", C: Notice, hint: "Jot what you see. Dated lines, nothing scored." },
-  set: { label: "Do once", icon: "check", C: (p) => <Timed {...p} open={false} />, hint: "A one-off. Tick it when it's done." },
+  set: { label: "Do once", icon: "check", C: (p) => <Timed {...p} />, hint: "A one-off. Tick it when it's done." },
   safety: { label: "For the moment", icon: "info", C: ({ step }) => <Plain>{step.p && <p className="go-phone"><a className="rl-btn" href={`tel:${step.p.replace(/[^\d+]/g, "")}`}><Icon name="chat" size={16} /> Call {step.p}</a></p>}<p><b>Nothing to plan.</b> This step is for the moment it happens, so it gets no calendar slot and no game. Read it once now, so it's familiar then.</p></Plain>, hint: "No tool needed: this is for when it happens." },
   none: { label: "No task", icon: "heart", C: () => <Plain><p><b>Nothing to do here.</b> This line is permission, not a task.</p></Plain>, hint: "No tool needed." },
 };

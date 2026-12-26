@@ -6,7 +6,11 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "../story/motion.js";
 import N from "./numbers.json";
+import { Glossed, GlossaryScope } from "../glossary/glossify.jsx";
 import "./basket.css";
+
+// Prose goes through the glossary so every term of art opens its own card in place.
+const G = ({ t, k }) => <Glossed text={t} k={k} />;
 
 const money = (x) => `$${Math.round(x)}`;
 const range = (a, b) => `${money(a)} to ${money(b)}`;
@@ -40,7 +44,7 @@ function Scene1() {
           <figcaption>{f.name}</figcaption>
         </figure>
       ))}
-      <p className="bs-note">Snacks, biscuits with chai, a noodle bowl for lunch, a frozen meal. Real weeks look like this for many people. Photos are licensed from Wikimedia Commons; the credits are on the page.</p>
+      <p className="bs-note"><G t="Snacks, biscuits with chai, a noodle bowl for lunch, a frozen meal. Real weeks look like this for many people. Photos are licensed from Wikimedia Commons; the credits are on the page." k="basket-s1" /></p>
     </div>
   );
 }
@@ -66,7 +70,7 @@ function Scene3() {
       <div className="bs-basket bs-from"><b>Usual</b><span>{money(N.week_cost_usd.usual.mid)}</span></div>
       <div className="bs-coins" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i key={i} style={{ "--bs-i": i }} />)}</div>
       <div className="bs-basket bs-to"><b>New</b><span>about {money(N.week_cost_usd.new.mid)}</span></div>
-      <p className="bs-small">Same kind of week, built from fewer chips and more beans, lentils, eggs and frozen vegetables. The chai and the biscuits stay, in smaller amounts.</p>
+      <p className="bs-small"><G t="Same kind of week, built from fewer chips and more beans, lentils, eggs and frozen vegetables. The chai and the biscuits stay, in smaller amounts." k="basket-s3" /></p>
     </div>
   );
 }
@@ -77,7 +81,7 @@ function Scene4() {
       <p className="bs-big"><b>about {money(N.saving_week_mid_usd)}</b> a week, or about <b>{money(N.saving_month_mid_usd)}</b> a month, saved on groceries at middle amounts.</p>
       <p className="bs-small">Most weeks land between {range(N.saving_week_range_usd[0], N.saving_week_range_usd[1])} a week ({range(N.saving_month_range_usd[0], N.saving_month_range_usd[1])} a month). Some do not save at all.</p>
       <p><b>What could erase it:</b></p>
-      <ul className="bs-erase">{N.erases_it.map((x) => <li key={x}>{x}</li>)}</ul>
+      <ul className="bs-erase">{N.erases_it.map((x) => <li key={x}><G t={x} k={"basket-erase-" + x.slice(0, 24)} /></li>)}</ul>
       <div className="bs-nut">
         <div><span>Protein, grams a week</span><b>{N.protein_g_week.usual} → {N.protein_g_week.new}</b><small>middle amounts; the range is wide</small></div>
         <div><span>Fibre, grams a week</span><b>{N.fibre_g_week.usual} → {N.fibre_g_week.new}</b><small>middle amounts; the range is wide</small></div>
@@ -100,11 +104,11 @@ function Scene5() {
       </ul>
       <p><b>Why it happens</b></p>
       <dl className="bs-why">
-        <dt>Price</dt><dd>{why.price}</dd>
-        <dt>Time</dt><dd>{why.time}</dd>
-        <dt>Marketing</dt><dd>{why.marketing}</dd>
-        <dt>Sleep</dt><dd>{why.sleep}</dd>
-        <dt>Work hours</dt><dd>{why.work_hours}</dd>
+        <dt>Price</dt><dd><G t={why.price} k="basket-why-price" /></dd>
+        <dt>Time</dt><dd><G t={why.time} k="basket-why-time" /></dd>
+        <dt>Marketing</dt><dd><G t={why.marketing} k="basket-why-marketing" /></dd>
+        <dt>Sleep</dt><dd><G t={why.sleep} k="basket-why-sleep" /></dd>
+        <dt>Work hours</dt><dd><G t={why.work_hours} k="basket-why-work" /></dd>
       </dl>
     </div>
   );
@@ -114,6 +118,10 @@ const BODY = [Scene1, Scene2, Scene3, Scene4, Scene5];
 const MS = 7000;
 
 export default function BasketStory() {
+  return <GlossaryScope resetKey="basket"><Story /></GlossaryScope>;
+}
+
+function Story() {
   const calm = useReducedMotion();
   const [at, setAt] = useState(0);
   const [paused, setPaused] = useState(false);

@@ -23,7 +23,8 @@
 .gd-mark > span { position: absolute; display: block; background: var(--gd-mark); }
 ::highlight(gd-say) { background-color: color-mix(in srgb, #ffd666 70%, transparent); color: var(--rl-ink); }
 
-.gd-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 900; }
+/* order: page, sprite and bubble (27-29), top banners (30-50), guide bar (1400), then an open menu or basket (1500) */
+.gd-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 28; }
 .gd-sprite { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; transform-origin: 50% 86%; }
 .gd-poke { position: absolute; pointer-events: auto; background: transparent; border: 0; padding: 0; border-radius: 40%; cursor: pointer; }
 .gd-poke:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
@@ -49,11 +50,11 @@
 .gd-layer.is-quiet .gd-bubble { border-color: color-mix(in srgb, var(--rl-ink) 40%, transparent); }
 
 /* the word the sprite lands on dips: a copy of the word laid over it (src/guide/moves.js dipWord) */
-.gd-dip { position: absolute; z-index: 899; pointer-events: none; white-space: pre; background: color-mix(in srgb, #ffd666 70%, var(--rl-paper)); transform-origin: 50% 100%; }
-.gd-pop { position: absolute; z-index: 899; pointer-events: none; white-space: pre; background: var(--gd-mark); border-radius: 4px; transform-origin: 50% 60%; }
+.gd-dip { position: absolute; z-index: 27; pointer-events: none; white-space: pre; background: color-mix(in srgb, #ffd666 70%, var(--rl-paper)); transform-origin: 50% 100%; }
+.gd-pop { position: absolute; z-index: 27; pointer-events: none; white-space: pre; background: var(--gd-mark); border-radius: 4px; transform-origin: 50% 60%; }
 /* read so far: a faint underline in the mark's colour, cleared when the guide closes (Guide.jsx) */
 .gd-read { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gd-mark) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
-.gd-spark { position: absolute; z-index: 901; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 2px; pointer-events: none; box-shadow: 0 0 6px currentColor; }
+.gd-spark { position: absolute; z-index: 29; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 2px; pointer-events: none; box-shadow: 0 0 6px currentColor; }
 
 /* the look editor: opens in place above the bar */
 .gd-look { position: fixed; left: .5rem; right: .5rem; bottom: calc(5.6rem + env(safe-area-inset-bottom, 0px)); z-index: 1450; max-width: 30rem; margin: 0 auto;

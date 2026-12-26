@@ -9,6 +9,7 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
+import KitchenShelf from "../ui/Kitchen.jsx";
 import Peek from "./Peek.jsx";
 import BasketStory from "../basket/BasketStory.jsx";
 import "./home.css";
@@ -64,6 +65,7 @@ export default function Home() {
           <p className="home-tour-row"><button type="button" className="rl-btn home-tour" onClick={() => window.dispatchEvent(new Event("relish:tour-replay"))}>Take the tour</button></p>
         </header>
 
+        <div className="rl-wrap"><KitchenShelf /></div>
         <BasketStory />
         <section className="rl-wrap" aria-label="Start here">
           <div className="home-grid">

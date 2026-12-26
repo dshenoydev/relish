@@ -12,6 +12,7 @@ import Icon from "../ui/Icon.jsx";
 import FinderBox, { FinderResults, useFinderModule, useDebounced } from "./FinderBox.jsx";
 import { ArticleCard } from "./ArticleCard.jsx";
 import ReadCount from "../read/ReadCount.jsx";
+import ContinueStrip from "../read/ContinueStrip.jsx";
 import LITE from "./catalog-lite.json";
 import "./library.css";
 
@@ -90,6 +91,7 @@ export default function LibraryPage() {
           </section>
         ) : (
           <section className="lib-browse" aria-label="Browse by topic">
+            <ContinueStrip catalog={LITE} />
             <div className="rl-tabs lib-tabs" role="tablist" aria-label="Topics" data-group="tabs">
               {GROUPS.map((g) => (
                 <button key={g.id} type="button" role="tab" id={`lib-t-${g.id}`} aria-selected={g.id === tab} aria-controls="lib-panel" onClick={() => setTab(g.id)}>

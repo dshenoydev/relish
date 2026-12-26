@@ -13,6 +13,7 @@ import ActiveSwitch from "./ActiveSwitch.jsx";
 import { RouteIntro } from "../alive/TabIntro.jsx";
 import { RelishLogo } from "../logo";
 import Basket from "../insights/Basket.jsx";
+import SiteSearch, { SearchButton, openSearch } from "../search/SiteSearch.jsx";
 import "./ui.css";
 
 // [path, icon, label] — the promoted core path
@@ -54,6 +55,7 @@ function Menu({ label, icon, links, here, sections }) {
     <details className="rl-menu" ref={ref}>
       <summary className="rl-key"><Icon name={icon} size={18} /><span>{label}</span></summary>
       <div className="rl-menu-pop">
+        <button type="button" className="rl-menu-search" onClick={() => { ref.current.open = false; openSearch(); }}><Icon name="search" size={18} />Search the site</button>
         <button type="button" className="rl-menu-still" aria-pressed={isStill()} onClick={() => setStill(!isStill())}>{isStill() ? "Motion is off: turn it on" : "Keep things still"}</button>
         {sections.map(([title, list], i) => (
           <div key={title || i}>
@@ -91,6 +93,7 @@ export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS
             );
           })}
           <Menu label="More" icon="menu" here={here} sections={[["", MORE_LINKS]]} />
+          <SearchButton />
         </div>
         <Basket />
         {extra && <div className="rl-top-extra">{extra}</div>}
@@ -102,6 +105,7 @@ export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS
       </div>
     </nav>
     <RouteIntro />
+    <SiteSearch />
     </>
   );
 }

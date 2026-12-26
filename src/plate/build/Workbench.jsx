@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import Icon from "../../ui/Icon.jsx";
 import { W, useWorld } from "../../ui/world.jsx";
 import {
-  food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, zoneOf, uid,
+  food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, zoneOf, zoneFill, uid,
 } from "./lib.js";
 import { canListen, useSpeech, useTween, useReducedMotion } from "./hooks.js";
 import { HepView, MacroMap } from "./Views.jsx";
@@ -236,7 +236,7 @@ const MicGlyph = () => (
 // ---------------------------------------------------------------- the plate
 // the Healthy Eating Plate's sections, drawn before anything is added (lib.js PLATE_ZONES / PLATE_SIDES)
 const SIDE_GLYPH = { oil: "🫒", drink: "💧", dairy: "🥛", extra: "🍯" };
-function PlateZones({ items = [], open }) {
+function PlateZones({ items = [], open, onOpen }) {
   const used = new Set(items.map((it) => zoneOf(food(it.k))));
   const arc = (a0, a1, r) => {
     const p = (a) => [50 + r * Math.sin((a * Math.PI) / 180), 50 - r * Math.cos((a * Math.PI) / 180)];
@@ -258,9 +258,10 @@ function PlateZones({ items = [], open }) {
         })}
       </svg>
       {Object.entries(PLATE_SIDES).map(([k, s]) => (
-        <span key={k} className={"bp-side bp-side-" + k + (used.has(k) ? " is-used" : "")} style={{ left: s.spots[0][0] * 100 + "%", top: s.spots[0][1] * 100 + "%" }} aria-hidden="true">
-          <span className="bp-side-e">{SIDE_GLYPH[k]}</span><small>{s.label}</small>
-        </span>
+        <button key={k} type="button" className={"bp-side bp-side-" + k + (used.has(k) ? " is-used" : "")} style={{ left: s.spots[0][0] * 100 + "%", top: s.spots[0][1] * 100 + "%" }}
+          onClick={(e) => { e.stopPropagation(); onOpen?.(k); }} aria-label={`Open ${s.label}: every food, and what to know`} tabIndex={used.has(k) ? -1 : 0}>
+          <span className="bp-side-e" aria-hidden="true">{SIDE_GLYPH[k]}</span><small>{s.label}</small>
+        </button>
       ))}
     </>
   );
@@ -273,6 +274,8 @@ function webglOk() { try { const c = document.createElement("canvas"); return !!
 
 function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef, onAdd }) {
   const [cat, setCat] = useState(null);             // the opened part of the plate
+  const [aside, setAside] = useState(() => new Set());   // sections the reader set aside (a plate without dairy-free fruit, say): the rest can still unlock
+  const [unlockedMsg, setUnlockedMsg] = useState(false);
   const world = useWorld();
   const reduceMotion = useReducedMotion();
   const canvasRef = useRef(null);
@@ -315,6 +318,10 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   useEffect(() => { if (ready) apiRef.current?.skin(world); }, [ready, world, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.still(reduceMotion); }, [ready, reduceMotion, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.open(cat); }, [ready, cat, apiRef]);
+  useEffect(() => { if (ready) apiRef.current?.onUnlock((on) => setUnlockedMsg(on)); }, [ready, apiRef]);
+  useEffect(() => { if (ready) { const z = zoneFill(plate.items); apiRef.current?.fill(z.enough, aside, z.roomy); } }, [ready, plate.items, aside, apiRef]);
+  const toggleAside = useCallback((k) => setAside((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; }), []);
+  useEffect(() => { if (!unlockedMsg) return undefined; const t = setTimeout(() => setUnlockedMsg(false), 6000); return () => clearTimeout(t); }, [unlockedMsg]);
   // which part of the plate is under a screen point: a section of the circle, or one of the things standing beside it
   const zoneAt = (cx, cy) => {
     const root = plateRef.current; if (!root) return null;
@@ -347,7 +354,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         onPointerMove={on3d && ready && !reduceMotion ? (e) => { const b = e.currentTarget.getBoundingClientRect(); apiRef.current?.lean((e.clientX - b.left) / b.width - .5, (e.clientY - b.top) / b.height - .5); if (e.pointerType === "mouse") apiRef.current?.hover(e.target.closest(".bp-item") ? null : zoneAt(e.clientX, e.clientY)); } : undefined}>
         {on3d && <canvas ref={canvasRef} className="bp-3d" aria-hidden="true" />}
         <div className="bp-plate-rim" aria-hidden="true" />
-        <PlateZones items={plate.items} open={cat} />
+        <PlateZones items={plate.items} open={cat} onOpen={(k) => openCat(cat === k ? null : k)} />
         <div className="bp-plate-well" aria-hidden="true" />
         {!plate.items.length && (
           <p className="bp-empty"><W real="Drag foods here, or type and press Enter" cozy="Drop yummy things here!" /></p>
@@ -379,7 +386,8 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         <span><W real="Tap a part of the plate, or:" cozy="Poke the plate, or pick:" /></span>
         {GROUP_KEYS.map((k) => <button key={k} type="button" className={"bp-3d-btn bp-x-" + k} aria-haspopup="dialog" aria-expanded={cat === k} onClick={() => openCat(cat === k ? null : k)}>{groupName(k)}</button>)}
       </div>
-      {cat && <Category zone={cat} onPick={setCat} onClose={closeCat} onAdd={onAdd} onPlate={onPlateKeys} FoodIcon={FoodIcon} />}
+      <p className={"bp-unlock" + (unlockedMsg ? " is-on" : "")} role="status">{unlockedMsg ? <W real="Every part of the plate has enough. It unlocked." cozy="Every slab is happy! The plate unlocked!" /> : ""}</p>
+      {cat && <Category zone={cat} onPick={setCat} onClose={closeCat} onAdd={onAdd} onPlate={onPlateKeys} FoodIcon={FoodIcon} aside={aside.has(cat)} onAside={PLATE_ZONES[cat] ? () => toggleAside(cat) : null} />}
       {combos.length > 0 && (
         <ul className="bp-combos" aria-label="Dishes these foods make">
           {combos.slice(0, 3).map((m) => (

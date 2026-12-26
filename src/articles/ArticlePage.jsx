@@ -22,13 +22,16 @@ import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
 import ArticleNudge from "../active/ArticleNudge.jsx";
 import { ArticleCard } from "./ArticleCard";
 import ReadControl from "../read/ReadControl.jsx";
+import Finale from "./Finale.jsx";
+import { load as wantLoad, save as wantSave } from "../start/want.js";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
 import { artScene, artReal } from "./art";
 import { beatsOf } from "./beats";
 import { Fold } from "../ui/Fold.jsx";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
-import NextStep from "./NextStep.jsx";
+import { FocusToggle, NextPart } from "../read/FocusMode.jsx";
+import KitchenShelf from "../ui/Kitchen.jsx";
 import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
 import { TalkEnd } from "./go/Talk.jsx";
@@ -156,6 +159,7 @@ export default function ArticlePage() {
     </div>
   );
 
+  const first = useMemo(() => { const was = wantLoad().firstRead; if (!was) wantSave({ firstRead: slug }); return !was || was === slug; }, [slug]);
   if (missing) return shell(
     <main id="ar-main" className="ar2-main ar2-missing">
       <h1 className="ar2-title"><W real="Article not found" cozy="Hmm, that one's not here." /></h1>
@@ -194,6 +198,8 @@ export default function ArticlePage() {
       )}
 
       <div className="ar2-secs">
+        <KitchenShelf />
+        <FocusToggle />
         {a.sections.map((s, i) => {
           const full = fullSec[i] ?? fullAll;
           return (
@@ -204,6 +210,7 @@ export default function ArticlePage() {
               <SectionText steps={s.steps} real={words.real.sections[i].texts} cozy={words.cozy.sections[i].texts} k={`s${i}`}
                 full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} />
               {game && (game.after ?? 0) === i && <Game game={game} slug={a.slug} />}
+              <NextPart i={i} n={n} />
             </Fold>
           );
         })}
@@ -215,7 +222,9 @@ export default function ArticlePage() {
             <p><b><W real="When to see a professional." cozy="When to call in a pro." /></b> {a.careLine}</p>
           </aside>
         )}
-        <NextStep key={slug} slug={slug} related={related} />
+        <Finale key={slug} a={a} quiet={isQuiet(a)} first={first} />
+        <details className="fin-more">
+          <summary>More from this article <small>{[cpCount > 0 && "check yourself", "take it with you", "ask", refs.length > 0 && "sources"].filter(Boolean).join(" · ")}</small></summary>
         {cpCount > 0 && (
           <Fold id="check" icon={<WorldIcon name="check" size={20} />} title={a.checkpoint.title || "Check yourself"}
             preview={{ real: `${cpCount} questions, with answers and sources.`, cozy: `${cpCount} quick ones. Answers and sources inside.` }}>
@@ -225,21 +234,17 @@ export default function ArticlePage() {
         <Fold id="ar-take" icon={<WorldIcon name="list" size={20} />} title="Take it with you" preview={a.takeaway?.title || "Checklist, shopping list and reminders."}>
           <Takeaway a={a} />
         </Fold>
-        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} noPoints={isQuiet(a)} words={JSON.stringify(a.sections).split(" ").length} />
-        <ArticleNudge slug={slug} />
-        <AgentsCant />
         <TalkEnd a={a} />
-        <DiyaBlock sensitive={sensitive} />
-        {related.length > 0 && (
-          <Fold id="next" icon={<WorldIcon name="book" size={20} />} title="Read these next" preview={related.map((r) => r.title).join(" · ")}>
-            <div className="ar2-related">{related.map((r) => <ArticleCard key={r.slug} a={r} />)}</div>
-          </Fold>
-        )}
         {refs.length > 0 && (
           <Fold id="sources" icon={<WorldIcon name="source" size={20} />} title={`Sources (${refs.length})`} preview="Every study and guideline this article cites.">
             <ol className="ar2-sources">{refs.map(([id, r]) => <li key={id}><Src src={r} rest={restOn(a, r.url)} /></li>)}</ol>
           </Fold>
         )}
+        </details>
+        <ReadControl key={slug} slug={slug} title={sensitive ? undefined : a.title} noPoints={isQuiet(a)} words={JSON.stringify(a.sections).split(" ").length} />
+        <ArticleNudge slug={slug} />
+        <AgentsCant />
+        <DiyaBlock sensitive={sensitive} />
         <p className="ar2-fine ar2-disclaim">Relish explains food; it doesn't diagnose or treat. If something here doesn't fit your body or your medicines, your doctor wins. Illustrations were made with Google Gemini from our own briefs; they decorate and claim nothing.</p>
       </div>
     </main>,

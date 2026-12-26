@@ -11,3 +11,12 @@ a.ar-card[data-read="part"]::after { background-color: var(--rl-bg, #fff); box-s
 .rd .rd-clear { border: 0; padding: 0; text-decoration: underline; font-size: 13px; opacity: .8; }
 .rd small { flex-basis: 100%; opacity: .75; font-size: 13px; }
 .rd-count { font-size: 14px; opacity: .8; margin: 4px 0 10px; }
+
+.rd-strip { margin: 0 0 20px; }
+.rd-strip h2 { margin: 0 0 8px; font: 700 12px/1 var(--rl-sans, system-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--rl-muted, #66705f); }
+.rd-strip ul { display: flex; gap: 10px; margin: 0; padding: 0 0 4px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
+.rd-strip li { flex: 0 0 min(15rem, 78%); scroll-snap-align: start; }
+.rd-strip a { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 64px; padding: 12px 14px 14px; border: 1px solid var(--rl-line, #d8d3c6); border-radius: 14px; background: var(--rl-card, #fff); color: inherit; text-decoration: none; overflow: hidden; }
+.rd-strip b { font-size: 15px; line-height: 1.25; }
+.rd-strip span { font-size: 12.5px; color: var(--rl-muted, #66705f); }
+.rd-strip i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--rl-accent, #2f5d3a); }

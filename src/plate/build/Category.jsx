@@ -50,7 +50,7 @@ function Steps({ zone }) {
   );
 }
 
-export default function Category({ zone, onPick, onClose, onAdd, onPlate, FoodIcon }) {
+export default function Category({ zone, onPick, onClose, onAdd, onPlate, FoodIcon, aside, onAside }) {
   const [look] = useWorld();
   const [tab, setTab] = useState("foods");
   const [added, setAdded] = useState(null);
@@ -67,6 +67,7 @@ export default function Category({ zone, onPick, onClose, onAdd, onPlate, FoodIc
         <div>
           <h2 id="bp-cat-h" ref={head} tabIndex={-1}>{g.name}</h2>
           <p>{g.plate} · {list.length} foods here</p>
+          {onAside && <button type="button" className="bp-cat-aside" aria-pressed={!!aside} onClick={onAside}>{aside ? "Put this part back on the plate" : "Set this part aside"}</button>}
         </div>
         <button type="button" className="bp-cat-x" onClick={onClose} aria-label="Close"><Icon name="close" size={20} /></button>
       </header>

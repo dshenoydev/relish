@@ -40,14 +40,21 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
   top.receiveShadow = true; under.castShadow = true; turntable.add(top, under);
   const mark = new Mesh(new RingGeometry(.94, 1.06, 48).rotateX(-Math.PI / 2), new MeshBasicMaterial({ transparent: true, opacity: .9, depthWrite: false })); mark.visible = false; scene.add(mark);
 
-  // one raised wedge per section: it lifts and slides outward when that part of the plate is opened
+  // one floating slab per section. They hover above the plate all the time and bob a little (an invitation to tap), glow
+  // when hovered, sink and glow steadily once that part of the plate has enough, and the whole plate unlocks and flashes
+  // when every part has enough. A part the reader sets aside drops flat and dims, so the rest can still unlock.
+  // Text is engraved into each slab's top (painted into its own canvas, same disc layout the cylinder cap uses).
+  const FLOAT = .1, SINK = .06, SLAB_R = .82;
   const wedges = new Map();
   for (const [k, z] of Object.entries(zones)) {
     const len = MathUtils.degToRad(z.a1 - z.a0);
-    const m = new Mesh(new CylinderGeometry(.82, .8, .07, 48, 1, false, Math.PI - MathUtils.degToRad(z.a1), len), new MeshStandardMaterial({ roughness: .34 }));
-    m.castShadow = true; m.receiveShadow = true; m.visible = false; turntable.add(m);
-    wedges.set(k, { m, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), a0: z.a0, a1: z.a1, amt: 0, vel: 0, wait: 0 });
+    const cv = document.createElement("canvas"); cv.width = cv.height = 512; const map = new CanvasTexture(cv); map.colorSpace = SRGBColorSpace; map.anisotropy = 4;
+    const top = new MeshStandardMaterial({ roughness: .3, map, emissiveMap: map, emissive: "#ffffff", emissiveIntensity: 0 }), side = new MeshStandardMaterial({ roughness: .4, emissive: "#ffffff", emissiveIntensity: 0 });
+    const m = new Mesh(new CylinderGeometry(SLAB_R, SLAB_R - .02, .1, 48, 1, false, Math.PI - MathUtils.degToRad(z.a1), len), [side, top, side]);
+    m.castShadow = true; m.receiveShadow = true; turntable.add(m);
+    wedges.set(k, { m, cv, map, top, side, label: z.label, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), a0: z.a0, a1: z.a1, amt: 0, vel: 0, wait: 0, sink: 0, glow: 0, away: 0, lift: FLOAT, enough: false, aside: false, hop: 0, phase: Math.random() * 6.28 });
   }
+  let unlocked = false, flashAt = 0, onUnlock = null, idleT = 0;
   let opened = null, hovered = null, introduced = false;
 
   let kit = makeKit(), skin = SKIN.real, name = "real", turn = 0, turnTo = 0, lean = [0, 0], leanTo = [0, 0], raf = 0, until = 0, last = 0, dead = false, W = 1, H = 1, quiet = still, selected = null, held = null, seen = true;
@@ -63,6 +70,28 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       c.save(); c.translate(R, R); c.rotate(MathUtils.degToRad(mid > 90 && mid < 270 ? mid - 180 : mid)); c.fillStyle = ZONE[name][k]; c.filter = "brightness(.72)"; c.font = `800 38px ${getComputedStyle(canvas).fontFamily || "sans-serif"}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(z.label, 0, (mid > 90 && mid < 270 ? 1 : -1) * R * .745); c.restore();
     }
     c.lineWidth = name === "cozy" ? 5 : 3; c.strokeStyle = skin.line; c.beginPath(); c.arc(R, R, R * .945, 0, 7); if (name === "cozy") c.setLineDash([16, 14]); c.stroke(); c.setLineDash([]); tex.needsUpdate = true;
+  }
+  // a slab's top: its colour, then the label engraved (a dark cut with a pale lip on the lower edge)
+  function paintSlab(k) {
+    const wd = wedges.get(k), c = wd.cv.getContext("2d"), S = 512, col = ZONE[name][k];
+    c.clearRect(0, 0, S, S); c.fillStyle = name === "cozy" ? "#fff6e8" : "#fbfaf5"; c.fillRect(0, 0, S, S);
+    c.fillStyle = col; c.globalAlpha = name === "cozy" ? .8 : .72; c.fillRect(0, 0, S, S); c.globalAlpha = 1;
+    // the text lies along the slab's middle line and reads left to right on screen (canvas x is world z, canvas y is minus world x)
+    const sx = Math.sin(wd.mid), cz = -Math.cos(wd.mid), flip = sx < -1e-6 || (Math.abs(sx) < 1e-6 && cz > 0), q = flip ? -1 : 1;
+    const r = .56 * SLAB_R, cx = S * (.5 + .5 * (cz * r) / SLAB_R), cy = S * (.5 - .5 * (sx * r) / SLAB_R);
+    const dir = Math.atan2(-sx * q, cz * q);
+    const words = wd.label.split(" "), font = getComputedStyle(canvas).fontFamily || "sans-serif";
+    c.save(); c.translate(cx, cy); c.rotate(dir); c.textAlign = "center"; c.textBaseline = "middle";
+    const room = 188;
+    let size = 40; c.font = `800 ${size}px ${font}`;
+    const lines = words.length > 1 && c.measureText(wd.label).width > room ? words : [wd.label];
+    while (size > 20 && Math.max(...lines.map((w) => c.measureText(w).width)) > room) { size -= 2; c.font = `800 ${size}px ${font}`; }
+    lines.forEach((ln, i) => { const y = (i - (lines.length - 1) / 2) * size * 1.08;
+      c.fillStyle = "rgba(255,255,255,.85)"; c.fillText(ln, 1.6, y + 2.2);
+      c.fillStyle = "rgba(0,0,0,.34)"; c.fillText(ln, -.8, y - .9);
+      c.fillStyle = name === "cozy" ? "#6a2412" : "#1d2a22"; c.globalAlpha = .82; c.fillText(ln, 0, y); c.globalAlpha = 1; });
+    c.restore(); wd.map.needsUpdate = true;
+    wd.side.color.set(col).multiplyScalar(.78); wd.side.emissive.set(col); wd.top.emissive.set(col);
   }
   function aim() {   // the closest camera that keeps the whole table square in view
     const el = MathUtils.degToRad(TILT + lean[1]), az = MathUtils.degToRad(lean[0]), dir = v2.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).clone();
@@ -84,13 +113,29 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     const ease = quiet ? 1 : 1 - Math.exp(-dt * 9);
     turn += (turnTo - turn) * ease; lean = lean.map((x, i) => x + (leanTo[i] - x) * ease); if (Math.abs(turnTo - turn) > .05 || lean.some((x, i) => Math.abs(x - leanTo[i]) > .03)) busy = true; else turn = turnTo;
     turntable.rotation.y = MathUtils.degToRad(turn); aim();
+    const flash = flashAt && t - flashAt < 1400 ? 1 - (t - flashAt) / 1400 : 0; if (flash) busy = true;
+    let wi = 0, idle = false;
     for (const [k, wd] of wedges) {
+      wi++;
       const to = opened === k ? 1 : hovered === k ? .22 : 0;
       if (quiet) { wd.amt = to; wd.vel = 0; wd.wait = 0; }
       else if (wd.wait > t) busy = true;
       else { wd.vel += ((to - wd.amt) * 170 - wd.vel * 17) * dt; wd.amt += wd.vel * dt; if (Math.abs(to - wd.amt) > .004 || Math.abs(wd.vel) > .02) busy = true; else { wd.amt = to; wd.vel = 0; } }
-      wd.m.visible = wd.amt > .012 || wd.amt < -.012;
-      wd.m.position.set(Math.sin(wd.mid) * .15 * wd.amt, -.005 + .15 * wd.amt, -Math.cos(wd.mid) * .15 * wd.amt);
+      const sinkTo = wd.enough && !wd.aside ? 1 : 0, awayTo = wd.aside ? 1 : 0;
+      wd.sink += (sinkTo - wd.sink) * (quiet ? 1 : 1 - Math.exp(-dt * 5)); wd.away += (awayTo - wd.away) * (quiet ? 1 : 1 - Math.exp(-dt * 6));
+      if (Math.abs(sinkTo - wd.sink) > .004 || Math.abs(awayTo - wd.away) > .004) busy = true; else { wd.sink = sinkTo; wd.away = awayTo; }
+      const hopP = flashAt && !quiet ? (t - flashAt - wi * 110) / 520 : 2; wd.hop = hopP > 0 && hopP < 1 ? Math.sin(hopP * Math.PI) * .09 : 0;
+      const bob = quiet ? 0 : Math.sin(t / 700 + wd.phase) * .009 * (1 - wd.sink) * (1 - wd.away);
+      const invite = quiet || wd.enough || wd.aside ? 0 : (hovered === k ? .5 : .12 + .1 * (.5 + .5 * Math.sin(t / 650 + wd.phase)));
+      const target = wd.aside ? 0 : wd.enough ? .5 : invite;
+      wd.glow += (target - wd.glow) * (quiet ? 1 : 1 - Math.exp(-dt * 8));
+      const lvl = Math.min(1.1, wd.glow + flash * .9 + (unlocked ? .22 : 0));
+      wd.top.emissiveIntensity = wd.side.emissiveIntensity = lvl * .85;
+      const op = 1 - .5 * wd.away; wd.top.opacity = wd.side.opacity = op; wd.top.transparent = wd.side.transparent = op < .999;
+      wd.lift = FLOAT * (1 - wd.away * .85) - SINK * wd.sink + bob + wd.hop;
+      wd.m.visible = true;
+      wd.m.position.set(Math.sin(wd.mid) * .15 * wd.amt, -.005 + wd.lift + .15 * wd.amt, -Math.cos(wd.mid) * .15 * wd.amt);
+      if (!quiet && !wd.aside) idle = true;
     }
     const spots = new Map(); mark.visible = false;
     for (const [id, f] of foods) {
@@ -102,9 +147,9 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       if (held === id) lift = Math.max(lift, .16);
       f.group.visible = true; toWorld(f.x, f.y, f.group.position); const ground = f.group.position.y; f.group.position.y += lift;
       const wd = wedges.get(f.zone), side = !wd && opened === f.zone;
-      if (wd && wd.amt > .012) {
+      if (wd) {
         const deg = (MathUtils.radToDeg(Math.atan2(f.x - .5, .5 - f.y)) + 360) % 360, inside = Math.hypot(f.x - .5, f.y - .5) < .5 && deg >= wd.a0 && deg < wd.a1;
-        if (inside) { const dx = Math.sin(wd.mid) * .15 * wd.amt, dz = -Math.cos(wd.mid) * .15 * wd.amt, a = -MathUtils.degToRad(turn), c = Math.cos(a), s = Math.sin(a); f.group.position.x += dx * c - dz * s; f.group.position.z += dx * s + dz * c; f.group.position.y += .17 * wd.amt; }
+        if (inside) { const dx = Math.sin(wd.mid) * .15 * wd.amt, dz = -Math.cos(wd.mid) * .15 * wd.amt, a = -MathUtils.degToRad(turn), c = Math.cos(a), s = Math.sin(a); f.group.position.x += dx * c - dz * s; f.group.position.z += dx * s + dz * c; f.group.position.y += .17 * wd.amt + (wd.lift || 0) + .01; }
       } else if (side) f.group.position.y += .14; f.group.rotation.y = Math.hypot(f.x - .5, f.y - .5) < .5 ? MathUtils.degToRad(turn) : 0;
       f.group.scale.set(f.scale, f.scale * k, f.scale); if (f.gone) f.group.scale.setScalar(Math.max(.001, f.scale * k));
       const R = f.r * f.scale, hgt = f.h * f.scale, g = f.group.position;
@@ -113,6 +158,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     }
     renderer.render(scene, cam); place(spots, (x, y) => px(toWorld(x, y, v)));
     if (busy && seen && !document.hidden) kick();
+    else if (idle && seen && !document.hidden && !idleT) idleT = setTimeout(() => { idleT = 0; kick(); }, 40);   // the slow bob: about 25 frames a second
   }
   const kick = (ms = 0) => { if (ms) until = Math.max(until, performance.now() + ms); if (!raf && !dead) { raf = requestAnimationFrame(frame); } };
   function fit() { const b = canvas.parentElement.getBoundingClientRect(); if (!b.width) return; W = b.width; H = b.height; renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W, H, false); kick(); }
@@ -122,7 +168,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
   const lost = (e) => { e.preventDefault(); onLost?.(); }; canvas.addEventListener("webglcontextlost", lost);
 
   const api = {
-    skin(w) { name = w === "cozy" ? "cozy" : "real"; skin = SKIN[name]; underM.color.set(skin.under); mark.material.color.set(name === "cozy" ? "#b23f26" : "#1f3d2e"); paint(); for (const [k, wd] of wedges) wd.m.material.color.set(ZONE[name][k]);
+    skin(w) { name = w === "cozy" ? "cozy" : "real"; skin = SKIN[name]; underM.color.set(skin.under); mark.material.color.set(name === "cozy" ? "#b23f26" : "#1f3d2e"); paint(); for (const k of wedges.keys()) paintSlab(k);
       if (!introduced && !quiet) { introduced = true; let i = 0; const t0 = performance.now(); for (const wd of wedges.values()) { wd.amt = .9; wd.wait = t0 + 250 + 130 * i++; } } for (const f of foods.values()) f.key = ""; kick(); },
     /** items: [{ id, food, grams, x, y, delay }] */
     sync(items, opt = {}) {
@@ -154,13 +200,21 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       const r = Math.hypot(v.x, v.z), a = r < 1 ? MathUtils.degToRad(turn) : 0, X = v.x * Math.cos(a) - v.z * Math.sin(a), Z = v.x * Math.sin(a) + v.z * Math.cos(a); return { x: X / 2 + .5, y: Z / 2 + .5 };
     },
     hold(id, pos) { held = id; const f = foods.get(id); if (f && pos) { f.tx = pos.x; f.ty = pos.y; } kick(80); },
+    /** enough: { veg: true, ... } for the parts that have enough; aside: Set of parts set aside. Flashes once when every part not set aside has enough. */
+    fill(enough, aside = new Set(), minTotal = true) {
+      for (const [k, wd] of wedges) { wd.enough = !!enough[k]; wd.aside = aside.has(k); }
+      const live = [...wedges.values()].filter((w) => !w.aside), all = minTotal && live.length > 0 && live.every((w) => w.enough);
+      if (all && !unlocked) { flashAt = performance.now(); onUnlock?.(true); } else if (!all && unlocked) onUnlock?.(false);
+      unlocked = all; kick(60);
+    },
+    onUnlock(fn) { onUnlock = fn; },
     open(k) { opened = k; for (const wd of wedges.values()) wd.wait = 0; kick(80); },
     hover(k) { if (quiet || k === hovered) return; hovered = k; kick(); },
     turnBy(d) { turnTo = MathUtils.clamp(turnTo + d, -MAX_TURN, MAX_TURN); kick(); return turnTo; },
     lean(x, y) { if (quiet) return; leanTo = [x * 5, y * 4]; kick(); },
     still(s) { quiet = s; kick(); },
     stats: () => ({ foods: foods.size, turn: Math.round(turn), tris: renderer.info.render.triangles, calls: renderer.info.render.calls }),
-    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark, ...[...wedges.values()].map((w) => w.m)].forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
+    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark, ...[...wedges.values()].map((w) => w.m)].forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
   };
   fit(); api.skin(world); return api;
 }

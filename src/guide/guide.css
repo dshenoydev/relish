@@ -100,3 +100,13 @@ html[data-calm="1"] .gd-sprite-art, html[data-calm="2"] .gd-sprite-art, html[dat
 html[data-contrast="high"] [data-gd-dim], html[data-contrast="high"] [data-gd-dim] * { color: #000 !important; opacity: 1 !important; }
 @media print { .gd-layer, .gd-bar, .gd-offer, .gd-chip { display: none !important; } }
 .gd-offer .gd-sprite-art, .gd-chip .gd-sprite-art, .gd-off .gd-sprite-art { flex: none; }
+
+/* voice chooser (src/guide/VoiceChooser.jsx) */
+.gd-vc { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid color-mix(in srgb, var(--rl-ink) 18%, transparent); display: grid; gap: .4rem; font-size: .85rem; }
+.gd-vc-note { color: var(--rl-muted); font-size: .78rem; }
+.gd-vc-row { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.gd-vc-row > span { min-width: 3.2rem; font-weight: 700; }
+.gd-vc select { flex: 1; min-width: 0; max-width: 100%; min-height: 36px; font: inherit; font-size: .8rem; color: var(--rl-ink); background: var(--rl-paper); border: 1px solid color-mix(in srgb, var(--rl-accent) 50%, transparent); border-radius: 8px; }
+.gd-vc button { min-height: 36px; padding: 0 .7rem; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--rl-accent) 50%, transparent); background: transparent; color: var(--rl-accent); font: inherit; font-size: .8rem; cursor: pointer; }
+.gd-vc button[aria-checked="true"], .gd-vc .gd-vc-hear { background: var(--rl-accent); color: var(--rl-accent-ink); }
+::highlight(gd-word) { background-color: color-mix(in srgb, var(--rl-accent) 35%, #ffd666); color: var(--rl-ink); text-decoration: underline; text-decoration-thickness: 2px; }

@@ -19,6 +19,8 @@ import { plan, run, pictures, dipWord, sparkle } from "./moves.js";
 import CHEER from "./cheer.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden } from "../insights/nourish.js";
+import VoiceChooser from "./VoiceChooser.jsx";
+import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 import "./guide.css";
 
 const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at";
@@ -104,13 +106,17 @@ function GuideInner() {
   const [view, setView] = useState(null);            // { stop, chunk, key, sentence, line }
   const [pose, setPose] = useState("idle");
   const [speaking, setSpeaking] = useState(false);
+  const [voices, setVoices] = useState([]);
+  const [choosing, setChoosing] = useState(false);
+  const stopVoice = useRef(null), sayRef = useRef(null);
+  useEffect(() => (voice ? watchVoices(setVoices) : undefined), [voice]);
   const [extra, setExtra] = useState("");            // encouragement or points line
   const [editing, setEditing] = useState(false);
   const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]);
   const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
 
   const setMode = (m) => { set(MODE, m); setModeState(m); };
-  const setVoice = (v) => { set(VOICE, v ? "1" : null); setVoiceState(v); if (!v) window.speechSynthesis?.cancel(); };
+  const setVoice = (v) => { set(VOICE, v ? "1" : null); setVoiceState(v); if (!v) { window.speechSynthesis?.cancel(); setChoosing(false); } };
   const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
   const clearTimers = () => { timers.current.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers.current = []; };
   const phone = typeof window !== "undefined" && window.innerWidth < 720;
@@ -258,20 +264,33 @@ function GuideInner() {
       : i === Math.floor(n / 2) && n > 5 ? "half" : view.stop.kind === "part" && words > 150 ? "long" : "";
     setExtra(moment && !view.stop.safe ? cheerFor(moment, quiet) : "");
     const still = isStill();
+    // speak the sentence: mouth opens and closes with each word, the spoken word is lit on the page
+    const sayIt = () => {
+      const whole = window.CSS?.highlights && window.Highlight ? rangeOf(view.key, view.sentence) : null;
+      const same = whole && whole.toString() === view.sentence;
+      let t = 0;
+      return speakText(view.sentence, {
+        voices, calm: !!view.stop.safe,
+        onstart: () => setSpeaking(true),
+        onend: () => { setSpeaking(false); clearTimeout(t); setPose("idle"); window.CSS?.highlights?.delete("gd-word"); },
+        onword: (i, len) => {
+          if (!isStill()) { setPose("speak"); clearTimeout(t); t = setTimeout(() => setPose("idle"), 160); }
+          const r = same ? subRange(whole, i, len) : null;
+          if (r) CSS.highlights.set("gd-word", new window.Highlight(r));
+        },
+      });
+    };
     const talkMs = Math.min(2400, 500 + view.line.split(/\s+/).length * 140);
+    const voiced = voice && voiceSupported();   // with sound on, the mouth follows the voice instead of a timer
     later(() => {
-      if (still) { setPose("idle"); return; }
+      if (still || voiced) { setPose("idle"); return; }
       let flip = 0; const id = setInterval(() => setPose(flip++ % 2 ? "idle" : "speak"), 150);
       timers.current.push(id);
       later(() => { clearInterval(id); setPose("idle"); }, talkMs);
     }, still ? 0 : 700);
-    if (voice && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(view.sentence);
-      u.onstart = () => setSpeaking(true); u.onend = u.onerror = () => setSpeaking(false);
-      window.speechSynthesis.speak(u);
-    }
-    return () => { clearTimers(); if (hl) CSS.highlights.delete("gd-say"); };
+    sayRef.current = sayIt;
+    if (voiced) stopVoice.current = sayIt();
+    return () => { clearTimers(); stopVoice.current?.(); stopVoice.current = null; if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
   }, [view]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the bubble's size changes with its extra line: measure again so the sprite still stands on the words
@@ -319,6 +338,7 @@ function GuideInner() {
   const go = (i) => {
     if (!stops.length) return;
     move.current?.finish();                                  // Next always answers at once
+    stopVoice.current?.(); stopVoice.current = null;         // and the voice stops at once
     if (i > at) { finishPart(stop); visited.current.add(stop.id); }
     if (i >= stops.length) {
       setDone(true);
@@ -383,11 +403,16 @@ function GuideInner() {
             {label && <p className="gd-bubble-label">{label}</p>}
             <p className="gd-bubble-say">{view.line}</p>
             {extra && <p className="gd-bubble-extra">{extra}</p>}
-            {"speechSynthesis" in window && (
+            {voiceSupported() && (
               <span className="gd-voice">
                 <button type="button" aria-pressed={voice} onClick={() => setVoice(!voice)} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>
+                {voice && <button type="button" aria-expanded={choosing} onClick={() => setChoosing((c) => !c)}>Voice</button>}
                 {speaking && <button type="button" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false); }}>Stop</button>}
               </span>
+            )}
+            {voice && choosing && (
+              <VoiceChooser voices={voices} onVoices={setVoices} onClose={() => setChoosing(false)}
+                onHear={() => { stopVoice.current?.(); stopVoice.current = sayRef.current?.() || null; }} />
             )}
             {view.stop.tool && !done && <button type="button" className="gd-try" onClick={() => setPaused(true)}>Try it</button>}
           </div>

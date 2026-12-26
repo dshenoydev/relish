@@ -4,11 +4,12 @@ export const MODELS = ["cardamom", "cinnamon"];
 /** the colour of the bits each body throws off (seeds, bark) */
 export const CRUMBS = { cardamom: "#9cc055", cinnamon: "#b8713e" };
 export const CLASSIC = "relish.guide.classic";
-export const POSES_OF = (body) => `/guide/three/${body}-poses.webp`;
+export const WEARS = ["none", "boxing", "climbing", "cricket", "running", "swimming"];
+export const POSES_OF = (body, costume = "none") => `/guide/three/${body}${costume === "none" ? "" : "-" + costume}-poses.webp`;
 
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 export const isClassic = () => get(CLASSIC) === "1";
-export const has3D = (body, costume = "none") => MODELS.includes(body) && costume === "none" && !isClassic();
+export const has3D = (body, costume = "none") => MODELS.includes(body) && WEARS.includes(costume) && !isClassic();
 
 let gl;
 /** A live model only where the phone copes; everyone else gets the pre-drawn poses of the same model. */
@@ -39,6 +40,6 @@ export function whenIdle(fn) {
 
 // ?guide=cardamom on a link shows that body (the time zone picks another in America); it counts as the reader's pick
 if (typeof window !== "undefined") {
-  const want = new URLSearchParams(window.location.search).get("guide");
-  if (MODELS.includes(want)) { try { localStorage.setItem("relish.guide.look", JSON.stringify({ body: want, costume: "none", picked: true })); } catch { /* private mode */ } }
+  const q = new URLSearchParams(window.location.search), want = q.get("guide"), wear = WEARS.includes(q.get("wear")) ? q.get("wear") : "none";
+  if (MODELS.includes(want)) { try { localStorage.setItem("relish.guide.look", JSON.stringify({ body: want, costume: wear, picked: true })); } catch { /* private mode */ } }
 }

@@ -5,7 +5,7 @@
 #   body > pupil_S, lidT_S, lidB_S, brow_S        (S = L or R; L is the reader's left, -X)
 # Every bone points straight up, so in three.js each bone's local axes equal the world axes (Y up, +Z to the reader).
 # The mouth is its own mesh with morph targets: open, grin, oh, flat (rest = a closed smile).
-import bpy, bmesh, math, sys
+import bpy, bmesh, math, os, sys
 from mathutils import Vector, Matrix
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -108,6 +108,7 @@ def skin_colour(theta, t, p):
 
 # ------------------------------------------------------------------ mesh helpers
 parts = {"skin": [], "eye": []}
+GROUP = None    # while set, new meshes go into their own object (a costume, or the stalk a hat hides)
 
 def make(name, verts, faces, cols, groups, kind="skin"):
     me = bpy.data.meshes.new(name)
@@ -126,7 +127,7 @@ def make(name, verts, faces, cols, groups, kind="skin"):
     for i, w in enumerate(groups):
         for g, v in w.items():
             if v > 0.001: vg[g].add([i], v, "REPLACE")
-    if kind: parts[kind].append(ob)
+    if kind: parts.setdefault(GROUP or kind, []).append(ob)
     return ob
 
 def grid_faces(rows, cols, wrap, base=0):
@@ -298,6 +299,7 @@ def limbs():
         ellipsoid("thumb" + S, hc + Vector((-s * 0.068, -0.055, 0.028)), (0.038, 0.038, 0.060), P["limb"], {"hand_" + S: 1}, 10, 8, "skin",
                   Matrix.Rotation(s * -0.7, 3, "Y") @ Matrix.Rotation(0.4, 3, "X"))
         hip = Vector((s * 0.22, -0.02, 0.33)); an = Vector((s * 0.25, -0.04, 0.09))
+        JOINTS["palm_" + S] = hc
         JOINTS.update({"leg_" + S: hip, "foot_" + S: an})
         tube("legg" + S, [hip, an], lambda t: 0.078 - 0.012 * t, P["foot"], lambda t, S=S: {"leg_" + S: 1 - smooth(0.6, 1, t), "foot_" + S: smooth(0.6, 1, t)}, 12)
         ellipsoid("shoe" + S, an + Vector((s * 0.02, -0.075, -0.015)), (0.135, 0.195, 0.082), P["foot"], {"foot_" + S: 1}, 20, 12)
@@ -368,10 +370,17 @@ def join(obs, name):
     return obs[0]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-pod(); face(); m = mouth(); limbs(); (scrolls if QUILL else tuft)()
-skin = join(parts["skin"], "skin"); eye = join(parts["eye"], "eyes")
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "costumes.py"), encoding="utf-8").read())
+pod(); face(); m = mouth(); limbs()
+GROUP = "topbit"; topper()
+for name, build in COSTUME_BUILDERS.items():
+    GROUP = "c_" + name; build()
+GROUP = None
+skin = join(parts.pop("skin"), "skin"); eye = join(parts.pop("eye"), "eyes")
+extras = [join(obs, name) for name, obs in parts.items()]
 rig = armature()
-for ob, mat in ((skin, material("skin", 0.6)), (eye, material("eye", 0.15)), (m, material("mouth", 0.5))):
+cloth = material("skin", 0.6)
+for ob, mat in [(skin, cloth), (eye, material("eye", 0.15)), (m, material("mouth", 0.5))] + [(o, cloth) for o in extras]:
     ob.data.materials.clear(); ob.data.materials.append(mat)
     ob.parent = rig
     md = ob.modifiers.new("rig", "ARMATURE"); md.object = rig

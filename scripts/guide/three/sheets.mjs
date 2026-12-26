@@ -7,10 +7,10 @@ const [, , bodies = "cardamom", base = "http://localhost:4731"] = process.argv;
 const c = await open({ w: 800, h: 800 });
 await c.go(`${base}/scripts/guide/three/harness.html`, 1500);
 for (let i = 0; i < 60 && !(await c.ev("window.ready === true")); i++) await sleep(500);
-for (const body of bodies.split(",")) {
-  const url = await c.ev(`sheet(${JSON.stringify(body)})`);
+for (const body of bodies.split(",")) for (const wear of ["none", "boxing", "climbing", "cricket", "running", "swimming"]) {
+  const url = await c.ev(`sheet(${JSON.stringify(body)}, ${JSON.stringify(wear)})`);
   if (typeof url !== "string" || !url.startsWith("data:image/webp")) throw new Error(String(url).slice(0, 500));
-  const file = `public/guide/three/${body}-poses.webp`;
+  const file = `public/guide/three/${body}${wear === "none" ? "" : "-" + wear}-poses.webp`;
   fs.writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
   console.log(file, fs.statSync(file).size, "bytes");
 }

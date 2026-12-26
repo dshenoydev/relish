@@ -7,7 +7,7 @@ import { mayPlayAlone, played } from "./memory.js";
 
 let playedThisPage = "";   // at most one letter game by itself on a page
 
-export default function Live3D({ body, pose, size, onReady }) {
+export default function Live3D({ body, costume = "none", pose, size, onReady }) {
   const host = useRef(null), stage = useRef(null), talk = useRef(0), trick = useRef(null), redo = useRef(null), still = useRef(0);
   const [ready, setReady] = useState(false);
 
@@ -23,7 +23,7 @@ export default function Live3D({ body, pose, size, onReady }) {
       s.wake(); s.lookAt(dx / 220, -dy / 220, 1400);
     };
     const poke = (e) => { if (e.target.closest?.(".gd-poke") && e.target.closest(".gd-sprite")?.contains(host.current)) { stage.current?.wake(); stage.current?.play("giggle"); } };
-    getStage(body).then((s) => {
+    getStage(body, costume).then((s) => {
       if (!live) return;
       stage.current = s;
       const attach = () => {
@@ -74,7 +74,7 @@ export default function Live3D({ body, pose, size, onReady }) {
       window.removeEventListener("scroll", wake); window.removeEventListener("keydown", wake);
       document.removeEventListener("click", poke, true);
     };
-  }, [body, size]);  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [body, costume, size]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the walk's poses (Guide.jsx, moves.js) become moves
   useEffect(() => {

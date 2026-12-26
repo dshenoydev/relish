@@ -3,16 +3,16 @@
 // offset moves the picture without changing its perspective. Draws fast while something happens, slowly while the guide
 // only breathes, and not at all when it is off screen or the tab is hidden.
 import { Raycaster, Plane, Scene, Vector2, Vector3, WebGLRenderer } from "three";
-import { loadGltf, makeCharacter, applyPose, addLights } from "./rig.js";
+import { loadGltf, makeCharacter, applyPose, addLights, setCostume } from "./rig.js";
 import { animator } from "./acts.js";
 import { cellCamera, VIEW } from "./frame.js";
 import { tooSlow } from "./support.js";
 
 let shared = null;
 
-export async function getStage(body) {
+export async function getStage(body, costume = "none") {
   if (!shared) shared = create();
-  await shared.use(body);
+  await shared.use(body, costume);
   return shared;
 }
 
@@ -64,12 +64,12 @@ function create() {
     get character() { return ch; },
     get cell() { return cell; },
     get rect() { return rect; },
-    async use(name) {
-      if (name === body) return;
+    async use(name, costume = "none") {
+      if (name === body) { setCostume(ch, costume); kick(); return; }
       const gltf = await loadGltf(name);
       if (!chars[name]) chars[name] = makeCharacter(gltf);
       if (ch) scene.remove(ch.group);
-      ch = chars[name]; body = name; scene.add(ch.group);
+      ch = chars[name]; body = name; scene.add(ch.group); setCostume(ch, costume);
     },
     /** Move the canvas into `host` and take it over. Returns release(). */
     attach(host, who) {

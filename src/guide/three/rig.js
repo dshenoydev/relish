@@ -52,7 +52,9 @@ export function makeCharacter(gltf, style = "clay") {
   const model = gltf.scene;
   const bones = {}, rest = {};
   let mouth = null;
+  const extras = {};                        // costumes (c_<name>) and the stalk or curls a hat hides (topbit)
   model.traverse((o) => {
+    if (o.name === "topbit" || o.name.startsWith("c_")) { extras[o.name] = o; o.visible = !o.name.startsWith("c_"); }
     if (o.isBone) { bones[o.name] = o; rest[o.name] = { p: o.position.clone(), s: o.scale.clone() }; }
     if (!o.isMesh) return;
     o.frustumCulled = false;
@@ -64,7 +66,12 @@ export function makeCharacter(gltf, style = "clay") {
   const group = new Group(); group.add(model);
   const shadow = new Mesh(new PlaneGeometry(1.7, 0.42), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   shadow.position.set(0, 0.015, 0.05); group.add(shadow);
-  return { group, model, bones, rest, mouth, shadow };
+  return { group, model, bones, rest, mouth, shadow, extras };
+}
+
+const HATS = ["climbing", "cricket", "swimming"];
+export function setCostume(ch, costume = "none") {
+  for (const name in ch.extras) ch.extras[name].visible = name === "topbit" ? !HATS.includes(costume) : name === `c_${costume}`;
 }
 
 /** Put a pose (acts.js) on the bones. */

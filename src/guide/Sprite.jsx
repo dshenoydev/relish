@@ -10,7 +10,7 @@ const FRAMES = { idle: 0, blink: 1, speak: 2, hop: 3, cheer: 4 };
 export const BODIES = Object.keys(META.bodies);
 export const COSTUMES = META.costumes;
 export const META_OF = (body) => META.bodies[body] || META.bodies.cardamom;
-export const sheet = (body, costume) => has3D(body, costume) ? POSES_OF(body) : `/guide/sprites/${BODIES.includes(body) ? body : "cardamom"}-${COSTUMES.includes(costume) ? costume : "none"}.webp`;
+export const sheet = (body, costume) => has3D(body, costume) ? POSES_OF(body, costume) : `/guide/sprites/${BODIES.includes(body) ? body : "cardamom"}-${COSTUMES.includes(costume) ? costume : "none"}.webp`;
 
 export default function Sprite({ body = "cardamom", costume = "none", pose = "idle", size = 60, className = "", live = false }) {
   const i = FRAMES[pose] ?? 0;
@@ -23,7 +23,7 @@ export default function Sprite({ body = "cardamom", costume = "none", pose = "id
   return (
     <span className={"gd-model" + (drawn ? " is-drawn" : "")} style={{ width: size, height: size }} aria-hidden="true">
       {flat}
-      <Suspense fallback={null}><Live3D body={body} pose={pose} size={size} onReady={setDrawn} /></Suspense>
+      <Suspense fallback={null}><Live3D body={body} costume={costume} pose={pose} size={size} onReady={setDrawn} /></Suspense>
     </span>
   );
 }

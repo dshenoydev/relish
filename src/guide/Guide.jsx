@@ -24,6 +24,7 @@ import VoiceChooser from "./VoiceChooser.jsx";
 import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 import "./guide.css";
 import { has3D, canLive, whenIdle } from "./three/support.js";
+const FlatGreeting = lazy(() => import("./three/FlatGreeting.jsx"));   // the same hello without three.js
 const Greeting = lazy(() => import("./three/Greeting.jsx"));
 
 const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at";
@@ -451,10 +452,12 @@ function GuideInner() {
   const reserve = early && mode == null && calm < 3 && !busy && pathname.startsWith("/articles/");
   const offer = useTurn("guide", wantOffer || active || reserve) && wantOffer;   // and it keeps the turn while the walk is on
   const showChip = !asking && !!list && ready && calm < 3 && !busy && (mode === "off" || paused);
-  // the flying hello: on articles, where the model can run and motion is welcome; everywhere else, the card
+  // the flying hello: on articles, where motion is welcome (the model where the device can run it, the drawn poses
+  // where it cannot); everywhere else, the card
   const [idle, setIdle] = useState(false);
   useEffect(() => whenIdle(() => setIdle(true)), []);
-  const hello = idle && !quiet && !isStill() && pathname.startsWith("/articles/") && has3D(look.body, look.costume) && canLive();
+  const hello = idle && !quiet && !isStill() && pathname.startsWith("/articles/");
+  const Hello = hello && has3D(look.body, look.costume) && canLive() ? Greeting : FlatGreeting;
   const n = stops.length;
   const label = useMemo(() => {
     if (!view) return "";
@@ -507,7 +510,7 @@ function GuideInner() {
         </nav>
       )}
       {offer && hello && (
-        <Suspense fallback={null}><Greeting key={pathname} body={look.body} onWalk={() => setMode("on")} onRead={() => setMode("off")} /></Suspense>
+        <Suspense fallback={null}><Hello key={pathname} body={look.body} costume={look.costume} onWalk={() => setMode("on")} onRead={() => setMode("off")} /></Suspense>
       )}
       {offer && !hello && idle && (
         <aside className="gd-offer" aria-label="Reading guide" data-no-gloss>

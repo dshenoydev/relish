@@ -1,5 +1,6 @@
 // Records the 3D guide in headless Chrome as an mp4 (screencast frames -> ffmpeg).
 //   node scripts/guide/three/record.mjs <scenario> <width> <out.mp4> [base]
+// FLAT=1 records the path a device takes when it will not run the live model.
 // scenarios: first (first-ever visit), tug | peek | balance | give | juggle | lean | dust, reduced, quiet
 import fs from "node:fs";
 import path from "node:path";
@@ -18,8 +19,10 @@ c.on.set("Page.screencastFrame", (p) => {
   list.push({ file, t: p.metadata.timestamp });
   c.send("Page.screencastFrameAck", { sessionId: p.sessionId });
 });
-await c.send("Page.addScriptToEvaluateOnNewDocument", { source: "window.__gdAnyGL = true; if (!sessionStorage.gdRec) { localStorage.clear(); sessionStorage.gdRec = 1; }" });
+await c.send("Page.addScriptToEvaluateOnNewDocument", { source: `window.__gdAnyGL = ${!process.env.FLAT}; if (!sessionStorage.gdRec) { localStorage.clear(); localStorage.setItem("relish.first", "done"); sessionStorage.gdRec = 1; }` });
 if (scenario === "reduced") await c.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+// FLAT: a device with no usable 3D at all
+if (process.env.FLAT) await c.send("Page.addScriptToEvaluateOnNewDocument", { source: "const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); };" });
 await c.send("Page.startScreencast", { format: "jpeg", quality: 82, everyNthFrame: 1 });
 await c.send("Page.navigate", { url: base + page });
 const waitFor = async (expr, ms = 30000) => { for (let i = 0; i < ms / 100; i++) { if (await c.ev(expr)) return true; await sleep(100); } return false; };

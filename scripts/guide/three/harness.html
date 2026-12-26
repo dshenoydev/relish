@@ -6,7 +6,7 @@
 <script type="module">
 import { WebGLRenderer, Scene, InstancedMesh, BoxGeometry, MeshStandardMaterial, MeshPhysicalMaterial, Object3D, Color, Vector3, PMREMGenerator } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { loadGltf, makeCharacter, applyPose, addLights } from "../../../src/guide/three/rig.js";
+import { loadGltf, makeCharacter, applyPose, addLights, setCostume } from "../../../src/guide/three/rig.js";
 import { animator } from "../../../src/guide/three/acts.js";
 import { cellCamera } from "../../../src/guide/three/frame.js";
 
@@ -56,23 +56,23 @@ function voxelise(ch, s = 0.055) {
   }
   ch.group.add(m);
 }
-window.render = async ({ body = "cardamom", style = "clay", act = "idle", t = 0.5, yaw = 0, size = 480, pitch = 0, opts = {}, shadow = true, face = {} }) => {
+window.render = async ({ costume = "none", body = "cardamom", style = "clay", act = "idle", t = 0.5, yaw = 0, size = 480, pitch = 0, opts = {}, shadow = true, face = {} }) => {
   const { scene, ch } = await get(body, style);
   renderer.setPixelRatio(1); renderer.setSize(size, size, false);
   const cam = cellCamera();
   const pose = animator().still(act, t, opts); Object.assign(pose.face, face);
-  applyPose(ch, pose);
+  applyPose(ch, pose); setCostume(ch, costume);
   ch.group.rotation.y = yaw; ch.group.rotation.x = pitch; ch.shadow.visible = shadow;
   renderer.render(scene, cam);
   return renderer.domElement.toDataURL("image/png");
 };
 // the five poses in a row, the same layout as the block sprites, for phones that do not run the model
-window.sheet = async (body, cell = 288) => {
+window.sheet = async (body, costume = "none", cell = 288) => {
   const c = document.createElement("canvas"); c.width = cell * 5; c.height = cell;
   const g = c.getContext("2d");
   const poses = [{ act: "idle" }, { act: "idle", face: { lid: 1 } }, { act: "talk", t: 0.17 }, { act: "hop", t: 0.3 }, { act: "cheer", t: 1.36 }];
   for (let i = 0; i < 5; i++) {
-    const img = new Image(); img.src = await window.render({ body, size: cell, shadow: false, ...poses[i] }); await img.decode();
+    const img = new Image(); img.src = await window.render({ body, costume, size: cell, shadow: false, ...poses[i] }); await img.decode();
     g.drawImage(img, i * cell, 0);
   }
   return c.toDataURL("image/webp", 0.9);

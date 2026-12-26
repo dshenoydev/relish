@@ -139,6 +139,8 @@ body:has(.gd-stage) .gd-sprite, body:has(.gd-stage) .gd-greeter { visibility: hi
 .gd-hello .gd-next { min-width: 0; font-size: .95rem !important; }
 @keyframes gd-open { from { transform: scale(.4); opacity: 0; } }
 /* a letter the guide is holding: the printed one is only not painted; the text itself is untouched */
+.gd-greeter.gd-flat { pointer-events: none; will-change: transform; transform-origin: 50% 52%; }
+.gd-flat .gd-sprite-art { display: block; transform-origin: 50% 90%; }
 ::highlight(gd-gone) { color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; }
 @media print { .gd-greeter, .gd-stage, .gd-hello, .gd-greeter-poke, .gd-take { display: none !important; } }
 

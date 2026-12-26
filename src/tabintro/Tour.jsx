@@ -11,6 +11,8 @@ const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } cat
 const visible = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(el).visibility !== "hidden"; };
 // the menu's panel is never a stop: when it is open it covers the page and repeats its links, so a pointer would land on the menu copy
 const find = (sel) => [...document.querySelectorAll(sel)].find((el) => visible(el) && !el.closest(".rl-menu-pop")) || null;
+// the first-visit questions (src/first/First.jsx) cover the whole page: nothing on it may be pointed at until they close
+const asking = () => !!document.querySelector(".fv-overlay");
 const closeMenus = () => document.querySelectorAll("details.rl-menu[open]").forEach((d) => { d.open = false; });
 
 export default function Tour() {
@@ -32,6 +34,7 @@ export default function Tour() {
       const look = () => {
         // one question at a time: while the first-visit "which look?" card is up, the tour waits for it to be answered
         if (!force && find(".rl-ask") && waits++ < 60) { pending.current = setTimeout(look, 1000); return; }
+        if (asking()) { pending.current = setTimeout(look, 600); return; }     // no limit: the reader takes the time they need
         const page = (PAGE[key] || []).filter(([sel]) => find(sel));
         if (!page.length && !force && tries++ < 8) { pending.current = setTimeout(look, 400); return; }
         const shared = force || !st.shared ? SHARED.filter(([sel]) => find(sel)) : [];
@@ -58,7 +61,7 @@ export default function Tour() {
     const r0 = el.getBoundingClientRect();
     if (r0.top < 70 || r0.bottom > window.innerHeight - 200) el.scrollIntoView({ block: "center", behavior: "auto" });
     // a menu open on top of the page (src/ui/TopBar.jsx) covers what the pointer points at: pause the tour until it closes
-    const menuOpen = () => !!document.querySelector("details.rl-menu[open]");
+    const menuOpen = () => asking() || !!document.querySelector("details.rl-menu[open]");
     const sync = () => (menuOpen() ? setBox(null) : place());
     const place = () => {
       if (menuOpen()) { setBox(null); return; }
@@ -70,11 +73,12 @@ export default function Tour() {
       });
     };
     place();
+    const watch = setInterval(sync, 500);     // the questions load late, so they can open after the tour has started
     window.addEventListener("scroll", sync, { passive: true }); window.addEventListener("resize", sync);
     document.addEventListener("toggle", sync, true); // a menu opening or closing (toggle does not bubble)
     const key = (ev) => { if (ev.key === "Escape") setStops(null); };
     document.addEventListener("keydown", key);
-    return () => { window.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); document.removeEventListener("toggle", sync, true); document.removeEventListener("keydown", key); };
+    return () => { clearInterval(watch); window.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); document.removeEventListener("toggle", sync, true); document.removeEventListener("keydown", key); };
   }, [stops, at]);
 
   if (!stops || !box) return null;

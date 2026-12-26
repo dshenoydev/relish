@@ -61,6 +61,7 @@ export const holderNow = () => holder;
 export function nudge() { if (!holder && want.size) soon(GAP); }
 
 const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
+export const onTurn = subscribe;
 /** true while `name` holds the turn. Pass wants=false to stop asking. */
 export function useTurn(name, wants = true) {
   const mine = useSyncExternalStore(subscribe, () => holder === name, () => false);

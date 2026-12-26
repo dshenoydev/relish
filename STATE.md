@@ -21,11 +21,16 @@ Nothing pushed. No v2 deploy. No preview deploy yet (see Decisions for Diya).
 
 ## Verification status
 - test-go: passes. build-go-data: 906 typed, 0 untyped.
-- Sweep 390 px: 906 of 906 steps open their tool cleanly after the choose fix (18 choose steps had no option list and rendered empty; now show the typed box).
-- Walk 1280 px: 18 shots, no fails. Walk 360 px: passes on rerun (first run failed once on a fixed 350 ms wait for the lazy sheet; timing flake, not layout).
-- Walk 390 px: passed earlier.
+- Independent check (blind re-typing of every 4th step, 227 steps): agreed on 203 (89.4%). Seven corrections applied in
+  `scripts/articles/go-steps/zz-fixes.jsonl` (commit 707b7dac). Two low-confidence items left as typed for a human read:
+  farmers-market-season (step 1, SNAP/HIP line) and the-amylase-mirage (step 1). The other 679 steps were only scanned
+  for six risks, not re-typed. Report: `work/typed/CHECK-REPORT.md` (outside the repo).
+- Sweep 390 px after the corrections: 906 of 906 steps open their tool cleanly (run restarted after the preview server
+  went down mid-run; 32 articles re-run; 302 of 302 articles with 0 errors in the final resume file).
+- Walk 1280 px and 360 px: pass. Walk 390 px: pass (rerun after the preview restart).
+- `npm run build` passes (prerender 368 pages). `node scripts/articles/check-articles.mjs`: 302 of 302 ok.
 - Page gate on /articles/back-on-track: FAIL on existing article copy (headings over 18 words, one paragraph of 82 words). Not caused by the new tools; not edited (copy is Diya's).
-- Not done: independent read of step types by a second reader (its agent hit the 5-hour limit; output not produced); screenshots reviewed by someone who did not build this.
+- Not done: screenshots reviewed by someone who did not build this; the two low-confidence step types.
 
 ## Pick this up from nothing
 1. `cd D:\scratch\relish-plan\wt` (on plan/worker). `npm ci` if node_modules is missing.

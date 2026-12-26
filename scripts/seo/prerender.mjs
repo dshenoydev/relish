@@ -174,9 +174,12 @@ function imageFor(key) {
 // the instructive top (src/articles/Arc.jsx) for readers without JavaScript and for chatbots
 const ARC = [["proof", "The proof"], ["why", "Why it happens"], ["women", "For women"]];
 const WHO = { "men-only": "Main study: men only. ", "mostly-men": "Main studies: mostly men. ", tested: "Women were tested too. ", "women-only": "Tested in women. ", unclear: "Who was tested isn't clear. " };
-const arcHtml = (r, sup) => !r ? "" : [`  <section>\n    <p><strong>${esc(r.point)}</strong></p>`, ...ARC.filter(([k]) => r[k]).map(([k, h]) => `    <h2>${h}</h2>\n    <p>${esc(WHO[r[k].status] || "")}${esc(r[k].text)}${(r[k].src || []).map(sup).join("")}</p>`),
-  `    <h2>Your plan this week</h2>\n    <ol>${r.plan.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>\n  </section>`].join("\n");
-const arcMd = (r, sup) => [`**${mdText(r.point)}**`, "", ...ARC.filter(([k]) => r[k]).flatMap(([k, h]) => [`## ${h}`, "", `${WHO[r[k].status] || ""}${mdText(r[k].text)}${(r[k].src || []).map(sup).join("")}`, ""]), "## Your plan this week", "", ...r.plan.map((x, i) => `${i + 1}. ${mdText(x)}`)];
+// The plan comes FIRST (25 Dec 2026: "Do this, this week" at the top, then the explanations). Source numbers
+// are unchanged: the plan carries no sources, so the numbering still follows proof, why, women.
+const arcHtml = (r, sup) => !r ? "" : [`  <section>\n    <h2>Your plan this week</h2>\n    <ol>${r.plan.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>\n  </section>`,
+  `  <section>\n    <p><strong>${esc(r.point)}</strong></p>`, ...ARC.filter(([k]) => r[k]).map(([k, h]) => `    <h2>${h}</h2>\n    <p>${esc(WHO[r[k].status] || "")}${esc(r[k].text)}${(r[k].src || []).map(sup).join("")}</p>`),
+  `  </section>`].join("\n");
+const arcMd = (r, sup) => ["## Your plan this week", "", ...r.plan.map((x, i) => `${i + 1}. ${mdText(x)}`), "", `**${mdText(r.point)}**`, "", ...ARC.filter(([k]) => r[k]).flatMap(([k, h]) => [`## ${h}`, "", `${WHO[r[k].status] || ""}${mdText(r[k].text)}${(r[k].src || []).map(sup).join("")}`, ""])];
 
 // Sources of an article, numbered in order of first use (step facts), then any refs not used in a step.
 function sourcesOf(a) {

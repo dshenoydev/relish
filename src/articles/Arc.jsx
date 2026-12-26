@@ -16,6 +16,7 @@ export default function Arc({ arc, refs, gloss }) {
   const g = (t, k) => <W real={gloss("real", t, k)} cozy={gloss("cozy", t, k)} />;
   return (
     <div className="arc">
+      <section className="arc-plan"><h2><W real="Your plan this week" cozy="Do this, this week" /></h2><ol>{arc.plan.map((x, i) => <li key={i}>{x}</li>)}</ol></section>
       <p className="arc-point">{arc.point}</p>
       <section><h2><W real="The proof" cozy="How we know" /></h2><p>{g(arc.proof.text, "arc-p")} <Src ids={arc.proof.src} refs={refs} order={order} /></p></section>
       <section><h2><W real="Why it happens" cozy="What's going on inside" /></h2><p>{g(arc.why.text, "arc-y")} <Src ids={arc.why.src} refs={refs} order={order} /></p></section>
@@ -23,7 +24,6 @@ export default function Arc({ arc, refs, gloss }) {
         <section className="arc-women"><h2>For women <span className="arc-tag">{TAG[arc.women.status]}</span></h2>
           <p>{g(arc.women.text, "arc-w")} <Src ids={arc.women.src} refs={refs} order={order} /></p></section>
       )}
-      <section className="arc-plan"><h2><W real="Your plan this week" cozy="Do this, this week" /></h2><ol>{arc.plan.map((x, i) => <li key={i}>{x}</li>)}</ol></section>
     </div>
   );
 }

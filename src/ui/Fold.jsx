@@ -4,6 +4,10 @@
 // Fold is a native <details>, so it works before JavaScript, with the keyboard, and in pre-rendered HTML.
 // `icon` is an Icon name, or any node (e.g. a plate numeral) to put in the icon badge.
 // Colours come from --rl-* custom properties so each page's palette can restyle it (defaults suit the cream pages).
+// `readKey` (optional) turns on "read" tracking: a fold counts as read only when it is open AND its end has been on
+// screen for a dwell that scales with its length (opening alone does not count). Read folds turn green and show a
+// tick with the word "Read" (colour is never the only sign). The read list lives on the device (localStorage) and
+// can be cleared per fold with "Mark unread". Nothing is scored, counted or announced.
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 import PixelIcon, { PIXEL_NAMES } from "./PixelIcon.jsx";
@@ -32,27 +36,77 @@ export function PageHead({ icon, kicker, title, lede, children, className = "" }
   );
 }
 
-export function Fold({ id, icon, title, preview, meta, defaultOpen = false, children, className = "", level = 2, onToggle }) {
+// ---- read tracking (device only) -------------------------------------------------------------
+const STORE = "rl-read-folds";
+function readAll() {
+  try { return new Set(JSON.parse(localStorage.getItem(STORE) || "[]")); } catch { return new Set(); }
+}
+function writeAll(set) {
+  try { localStorage.setItem(STORE, JSON.stringify([...set])); } catch { /* private mode: the mark just won't stick */ }
+}
+export function isFoldRead(key) { return typeof window !== "undefined" && readAll().has(key); }
+export function markFoldRead(key, on) {
+  const s = readAll();
+  if (on) s.add(key); else s.delete(key);
+  writeAll(s);
+}
+// Dwell: about four words a second of the fold's own text, at least 4 s and at most 20 s.
+export function dwellMs(text) {
+  const words = (String(text || "").match(/\S+/g) || []).length;
+  return Math.min(20000, Math.max(4000, words * 250));
+}
+
+export function Fold({ id, icon, title, preview, meta, defaultOpen = false, children, className = "", level = 2, onToggle, readKey }) {
   const ref = useRef(null);
+  const body = useRef(null);
+  const end = useRef(null);
+  const [open, setOpen] = useState(!!defaultOpen);
+  const [read, setRead] = useState(false);
   // open when the URL hash points at this fold (deep links from search, chat and other pages)
   useEffect(() => {
-    if (id && typeof location !== "undefined" && location.hash === "#" + id && ref.current) ref.current.open = true;
+    if (id && typeof location !== "undefined" && location.hash === "#" + id && ref.current) { ref.current.open = true; setOpen(true); }
   }, [id]);
+  useEffect(() => { if (readKey) setRead(isFoldRead(readKey)); }, [readKey]);
+
+  // Read = open, and the end of the body on screen, for the dwell time. Any break restarts the clock.
+  useEffect(() => {
+    if (!readKey || !open || read || !end.current || typeof IntersectionObserver === "undefined") return undefined;
+    let timer = 0;
+    const need = dwellMs(body.current?.textContent);
+    const io = new IntersectionObserver(([entry]) => {
+      clearTimeout(timer);
+      if (entry.isIntersecting) {
+        timer = setTimeout(() => { markFoldRead(readKey, true); setRead(true); io.disconnect(); }, need);
+      }
+    }, { threshold: 0.9 });
+    io.observe(end.current);
+    return () => { clearTimeout(timer); io.disconnect(); };
+  }, [readKey, open, read]);
+
   const H = `h${Math.min(6, Math.max(2, level))}`;
   title = w(title); preview = w(preview);
+  const cls = "rl-fold " + (read ? "is-read " : "") + className;
   return (
-    <details ref={ref} id={id} className={"rl-fold " + className} open={defaultOpen || undefined}
-      onToggle={onToggle ? (e) => onToggle(e.currentTarget.open) : undefined}>
+    <details ref={ref} id={id} className={cls} open={defaultOpen || undefined}
+      onToggle={(e) => { setOpen(e.currentTarget.open); if (onToggle) onToggle(e.currentTarget.open); }}>
       <summary className="rl-fold-sum">
         {icon && <span className="rl-fold-icon" aria-hidden="true">{typeof icon === "string" ? <WorldIcon name={icon} size={20} /> : icon}</span>}
         <span className="rl-fold-text">
           <H className="rl-fold-title">{title}</H>
           {preview && <span className="rl-fold-preview">{preview}</span>}
         </span>
+        {read && <span className="rl-fold-read"><span aria-hidden="true">✓</span> Read</span>}
         {meta && <span className="rl-fold-meta">{meta}</span>}
         <span className="rl-fold-chev"><Icon name="chevron" size={18} /></span>
       </summary>
-      <div className="rl-fold-body">{children}</div>
+      <div className="rl-fold-body" ref={body}>
+        {children}
+        {readKey && <span ref={end} className="rl-fold-end" aria-hidden="true" />}
+        {readKey && read && (
+          <p className="rl-fold-unread"><button type="button" className="rl-fold-unread-btn"
+            onClick={() => { markFoldRead(readKey, false); setRead(false); }}>Mark as unread</button></p>
+        )}
+      </div>
     </details>
   );
 }

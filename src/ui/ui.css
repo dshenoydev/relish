@@ -303,3 +303,19 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
   :root.rl-world-anim, :root.rl-world-anim * { transition: none !important; }
 }
 .rl-menu-still { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--rl-ink); font: 600 15px/1.25 var(--rl-sans); text-align: left; cursor: pointer; border-radius: var(--rl-radius-sm); } .rl-menu-still:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+
+/* Read folds (Fold readKey): green once read, with a tick and the word "Read" so colour is never the only sign.
+   Text pairs are above 4.5:1 in light and dark. No motion; the change is instant. */
+.rl-fold.is-read > .rl-fold-sum { background: #d4eedb; color: #0d2b17; }
+.rl-fold.is-read > .rl-fold-sum .rl-fold-preview { color: #1f4a2d; }
+.rl-fold-read { display: inline-flex; align-items: center; gap: 0.3em; font-weight: 700; font-size: 0.9em; color: #0d2b17; white-space: nowrap; }
+.rl-fold-unread { margin: 0.8em 0 0; }
+.rl-fold-unread-btn { font: inherit; font-size: 0.9em; background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 0.2em 0.8em; color: inherit; cursor: pointer; }
+.rl-fold-unread-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.rl-fold-end { display: block; height: 1px; }
+@media (prefers-color-scheme: dark) {
+  .rl-fold.is-read > .rl-fold-sum { background: #1f4029; color: #e6f6ea; }
+  .rl-fold.is-read > .rl-fold-sum .rl-fold-preview { color: #c9e9d2; }
+  .rl-fold-read { color: #e6f6ea; }
+}
+@media (prefers-reduced-motion: reduce) { .rl-fold, .rl-fold * { transition: none !important; animation: none !important; } }

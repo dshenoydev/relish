@@ -185,7 +185,7 @@ export default function ArticlePage() {
         {a.sections.map((s, i) => {
           const full = fullSec[i] ?? fullAll;
           return (
-            <Fold key={`${slug}-${i}-${fullAll ? "f" : "s"}`} id={`part-${i + 1}`} className="ar2-sec"
+            <Fold key={`${slug}-${i}-${fullAll ? "f" : "s"}`} id={`part-${i + 1}`} className="ar2-sec" readKey={`${slug}:${i}`}
               title={{ real: words.real.sections[i].title || `Part ${i + 1}`, cozy: words.cozy.sections[i].title || `Part ${i + 1}` }}
               preview={{ real: words.real.sections[i].preview, cozy: words.cozy.sections[i].preview }}
               meta={`${i + 1}/${n}`} defaultOpen={sectionOpen(s) || fullAll}>

@@ -6,14 +6,15 @@
 // File name kept from v1 (the "big read" engine) so history stays in one place.
 import { W } from "../ui/world.jsx";
 import Icon from "../ui/Icon.jsx";
+import SourceButton from "../sources/SourceButton.jsx";
 
-export function Src({ src }) {
+/** A source pill. It opens the source panel here (src/sources); `rest` is the sentence on the page that rests on it. */
+export function Src({ src, rest }) {
   if (!src?.url) return null;
   return (
-    <a className="ar2-src" href={src.url} target="_blank" rel="noopener noreferrer" title={src.title}
-      aria-label={`Source: ${src.title || src.url} (opens in a new tab)`}>
+    <SourceButton className="ar2-src" src={src} rest={rest}>
       <Icon name="source" size={13} /> <span className="ar2-src-t">{src.title || "Source"}</span>
-    </a>
+    </SourceButton>
   );
 }
 
@@ -28,7 +29,7 @@ export default function SectionText({ steps = [], real, cozy, full, onFull, glos
         return (
           <p key={j}>
             {r === c ? para(r, j, real ? "real" : "full") : <W real={para(r, j, "real")} cozy={para(c, j, "cozy")} />}
-            {st.fact?.src?.url && <> <Src src={st.fact.src} /></>}
+            {st.fact?.src?.url && <> <Src src={st.fact.src} rest={st.text} /></>}
           </p>
         );
       })}
@@ -37,7 +38,7 @@ export default function SectionText({ steps = [], real, cozy, full, onFull, glos
   const long = (
     <div className="ar2-text is-full">
       {steps.map((st, j) => (
-        <p key={j}>{para(st.text, j, "full")}{st.fact?.src?.url && <> <Src src={st.fact.src} /></>}</p>
+        <p key={j}>{para(st.text, j, "full")}{st.fact?.src?.url && <> <Src src={st.fact.src} rest={st.text} /></>}</p>
       ))}
     </div>
   );

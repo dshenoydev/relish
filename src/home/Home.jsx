@@ -10,6 +10,7 @@ import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
 import Peek from "./Peek.jsx";
+import BasketStory from "../basket/BasketStory.jsx";
 import "./home.css";
 
 // [path, title pair, one-line pair]
@@ -63,6 +64,7 @@ export default function Home() {
           <p className="home-tour-row"><button type="button" className="rl-btn home-tour" onClick={() => window.dispatchEvent(new Event("relish:tour-replay"))}>Take the tour</button></p>
         </header>
 
+        <BasketStory />
         <section className="rl-wrap" aria-label="Start here">
           <div className="home-grid">
             {ENTRIES.map(([to, title, line], i) => <EntryCard key={to} order={i} to={to} title={title} line={line} />)}

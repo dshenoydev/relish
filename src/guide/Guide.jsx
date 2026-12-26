@@ -140,7 +140,7 @@ function GuideInner() {
     let n = 0;
     // a page may lack some blocks (a nutrient with no "signs" section): keep only the stops whose block is drawn
     const id = setInterval(() => {
-      const here = list.all.filter((s) => document.querySelector(s.chunk));
+      const here = list.all.filter((s) => chunkOf(s));
       if (here.length === list.all.length || (here.length && ++n > 12) || ++n > 40) {
         clearInterval(id);
         if (here.length !== list.stops.length) setList((l) => (l ? { ...l, stops: here } : l));
@@ -173,10 +173,10 @@ function GuideInner() {
   // 1. prepare the block: open it, mark it, soften the rest, find the sentence
   useLayoutEffect(() => {
     if (!active || !stop) { setView(null); return undefined; }
-    const chunk = document.querySelector(stop.chunk);
+    const chunk = chunkOf(stop);
     if (!chunk) { setView(null); return undefined; }
     if (stop.open) { const d = document.querySelector(stop.open); if (d && d.tagName === "DETAILS" && !d.open) d.open = true; }
-    const key = (stop.key && document.querySelector(stop.key)) || chunk;
+    const key = keyOf(stop, chunk);
     chunk.setAttribute("data-gd-chunk", ""); key.setAttribute("data-gd-key", "");
     if (stop.safe) chunk.setAttribute("data-gd-safe-on", "");
     const hadTab = key.hasAttribute("tabindex"); if (!hadTab) key.setAttribute("tabindex", "-1");
@@ -341,7 +341,7 @@ function GuideInner() {
       if (!t.closest?.("[data-gd-dim]") || !t.closest("main")) return;
       let best = -1, depth = -1;
       stops.forEach((s, i) => {
-        const k = (s.key && document.querySelector(s.key)) || document.querySelector(s.chunk), c = document.querySelector(s.chunk);
+        const c = chunkOf(s), k = keyOf(s, c);
         const hit = k?.contains(t) ? k : c?.contains(t) ? c : null;
         if (!hit) return;
         let d = 0; for (let e = hit; e; e = e.parentElement) d++;
@@ -434,4 +434,27 @@ class Boundary extends Component {
   }
   render() { return this.state.err ? null : this.props.children; }
 }
+
+// Find a stop's block. Articles and nutrients use CSS selectors; other pages name a heading by its own text
+// (stop.h), so the list survives class-name changes: the block is the heading's section, the key its first paragraph.
+const norm = (t) => (t || "").replace(/\s+/g, " ").trim();
+const shown = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).display === "none") return false; return true; };
+function headingOf(text) {
+  const want = norm(text);
+  return [...document.querySelectorAll("main h1, main h2, main h3, main summary, main legend")].find((h) => norm(h.innerText) === want && shown(h)) || null;
+}
+function chunkOf(stop) {
+  if (stop.chunk) return document.querySelector(stop.chunk);
+  const h = stop.h && headingOf(stop.h);
+  if (!h) return null;
+  return h.closest("details, section, article, fieldset, [data-group], li") || h.parentElement;
+}
+function keyOf(stop, chunk) {
+  if (stop.key) return document.querySelector(stop.key) || chunk;
+  if (!stop.h || !chunk) return chunk;
+  const want = norm(typeof stop.say === "string" ? stop.say : "");
+  const ps = [...chunk.querySelectorAll("p, li, dd, figcaption")].filter(shown);
+  return (want && ps.find((p) => norm(p.innerText).includes(want))) || ps[0] || headingOf(stop.h) || chunk;
+}
+
 export default function Guide() { return <Boundary><GuideInner /></Boundary>; }

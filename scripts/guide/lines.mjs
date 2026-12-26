@@ -21,6 +21,8 @@ export function lineProblems(line, own, article, quiet) {
   const bad = [];
   const words = String(line).match(/[A-Za-z][A-Za-z'’-]*/g) || [];
   if (!line || !line.trim()) return ["empty line"];
+  const norm = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (norm(line) && norm(line) === norm(own)) bad.push("repeats the highlighted sentence (the bubble must add a takeaway)");
   if (words.length > 12) bad.push(`${words.length} words (max 12)`);
   for (const n of String(line).match(NUM) || []) if (!String(own).includes(n.replace(/%$/, ""))) bad.push(`number ${n} is not in the text`);
   const pool = new Set((String(article).match(/[A-Za-z][A-Za-z'’-]*/g) || []).map(stem));

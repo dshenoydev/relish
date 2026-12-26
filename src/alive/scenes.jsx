@@ -22,8 +22,11 @@ export function PlateScene({ on, loop, run, size = "thumb" }) {
   const i = useClock([700, 1000, 900, 900, 3200], { on, loop, run });
   return (
     <div className={cls("al-scene al-plate", "al-" + size)}>
+      {/* Blender depth pass (blender/plate-depth.py): the same five stages, rendered as one clip. Reduced motion
+          shows the last stage as a still; the caption below still follows the stages. */}
       <div className="al-plate-box">
-        {PARTS.map((p, n) => <img key={p} src={`/tour/thali-${p}.webp`} alt="" className={cls("al-part al-part-" + p, n <= i && "is-in")} />)}
+        <img src="/intros/plate-depth.webp" alt="A thali plate fills in: vegetables, dal, rice and roti, one at a time." className="al-clip-anim" />
+        <img src="/intros/plate-depth-still.webp" alt="" className="al-clip-still" />
       </div>
       <Cap k={i}>{w(PLATE_CAP[i])}</Cap>
     </div>
@@ -154,6 +157,22 @@ export function DiyaScene({ on, loop, run, size = "thumb" }) {
         <g className="al-steam"><path d="M84 30c-6-8 6-12 0-22" /><path d="M106 28c-6-8 6-12 0-22" /><path d="M128 30c-6-8 6-12 0-22" /></g>
       </svg>
       <Cap k={i}>{w(DIYA[i])}</Cap>
+    </div>
+  );
+}
+
+// ---- Three objects as one Blender clip (the depth pass), with the same three captions and timing as TrioScene ----
+export function ClipTrioScene({ on, loop, run, items, clip, still, alt }) {
+  const i = useClock([500, 1300, 1300, 2500], { on, loop, run });
+  return (
+    <div className="al-scene al-clip-trio al-intro">
+      <div className="al-clip-box">
+        <img src={clip} alt={alt} className="al-clip-anim" />
+        <img src={still} alt="" className="al-clip-still" />
+      </div>
+      <ul className="al-clip-caps">
+        {items.map((x, n) => <li key={n} className={cls(n < i && "is-in")}><span>{w(x.text)}</span></li>)}
+      </ul>
     </div>
   );
 }

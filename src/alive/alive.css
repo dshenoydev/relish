@@ -37,6 +37,12 @@
 .al-cap { margin: 0; font: 600 15px/1.35 var(--rl-sans); text-align: center; text-wrap: balance; animation: al-cap .35s ease-out; }
 .al-thumb .al-cap { position: absolute; left: 8px; right: 8px; bottom: 8px; font-size: 13.5px; }
 
+/* plate: the Blender clip plays with motion, the last stage shows as a still otherwise */
+.al-clip-anim { display: none; width: 100%; height: 100%; object-fit: contain; }
+.al-clip-still { width: 100%; height: 100%; object-fit: contain; }
+/* the clip's beige room fades into the card, so no hard rectangle shows */
+.al-clip-anim, .al-clip-still, .al-clip-trio .al-clip-box img { -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+@media (prefers-reduced-motion: no-preference) { .al-clip-anim { display: block; } .al-clip-still { display: none; } }
 /* plate */
 .al-plate-box { position: absolute; left: 50%; top: 44%; width: min(96%, 300px); aspect-ratio: 1; transform: translate(-50%, -50%); }
 .al-part { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: transform .75s var(--al-ease), opacity .25s; }
@@ -167,3 +173,10 @@
 main .al-strip { padding: 0; } .al-strip-src { flex: 0 1 auto; } .al-strip-src[open] { flex: 1 1 100%; } .al-strip-src summary { min-height: 44px; }
 .al-strip-stage:has(.al-trio) { height: 220px; }
 @media (max-width: 640px) { .al-strip-stage:has(.al-trio) { height: 196px; } .al-strip-bar { gap: 0 10px; } }
+
+/* body: the Blender clip on top, the three captions beneath it */
+.al-clip-trio { display: flex; flex-direction: column; }
+.al-clip-trio .al-clip-box { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; }
+.al-clip-trio .al-clip-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.al-clip-caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 6px 12px 14px; list-style: none; text-align: center; font: 600 15px/1.35 var(--rl-sans); }
+.al-clip-caps li { opacity: 0; transition: opacity .4s; } .al-clip-caps li.is-in { opacity: 1; }

@@ -8,7 +8,7 @@ import { useLocation } from "react-router-dom";
 import Icon from "../ui/Icon.jsx";
 import { W } from "../ui/world.jsx";
 import { useSeen } from "./kit.jsx";
-import { PlateScene, BowlScene, BallScene, VITAMINS, MINERALS, FillScene, fillData, ReadScene, DiyaScene, TrioScene, FACTS } from "./scenes.jsx";
+import { PlateScene, BowlScene, BallScene, VITAMINS, MINERALS, FillScene, fillData, ReadScene, DiyaScene, TrioScene, ClipTrioScene, FACTS } from "./scenes.jsx";
 import DATA from "./data.json";
 
 const C = DATA.counts;
@@ -32,8 +32,8 @@ export const INTROS = {
     ["Calcium: 39% of people aged 4 and over, counting supplements (NHANES 2007 to 2010), NIH fact sheet", "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"], USDA] },
   "nutrients-macros": trio(t("thali", "dal", "Fats, fibre and protein parts", "The big stuff: fats, fibre, protein bits"), t("lens", "lemon", "What each one does", "What each one does for you"), t("book", "mango", "A short article each", "One little read each")),
   "nutrients-bioactives": trio(t("chilli", "carrot", "Compounds plants make", "Colourful extras plants make"), t("lens", "lemon", "How strong the evidence is", "How sure the science is"), t("book", "mango", "A short article each", "One little read each")),
-  "/foods": trio(t("tomato", "carrot", `${C.anatomy} foods, taken apart`, `${C.anatomy} foods, opened up`), t("lens", "lemon", "See what each part holds", "Peek inside each bit"), t("vitc", "mango", "Down to the nutrients", "All the way to the nutrients")),
-  "/body": trio(t("tomato", "dal", "Pick a meal", "Pick something to eat"), t("lens", "lemon", "Follow it through the gut", "Ride along on its trip"), t("vitc", "mango", "See where nutrients go in", "See where the good bits hop off")),
+  "/foods": { Scene: ClipTrioScene, props: { clip: "/intros/foods-depth.webp", still: "/intros/foods-depth-still.webp", alt: "A tomato, a magnifier lens and a vitamin C molecule arrive one at a time on a plain beige floor.", items: [t("tomato", "carrot", `${C.anatomy} foods, taken apart`, `${C.anatomy} foods, opened up`), t("lens", "lemon", "See what each part holds", "Peek inside each bit"), t("vitc", "mango", "Down to the nutrients", "All the way to the nutrients")] } },
+  "/body": { Scene: ClipTrioScene, props: { clip: "/intros/body-depth.webp", still: "/intros/body-depth-still.webp", alt: "A tomato, a magnifier lens and a mango arrive one at a time on a plain beige floor.", items: [t("tomato", "dal", "Pick a meal", "Pick something to eat"), t("lens", "lemon", "Follow it through the gut", "Ride along on its trip"), t("vitc", "mango", "See where nutrients go in", "See where the good bits hop off")] } },
   "/atlas": trio(t("vitc", "lemon", `${C.nutrients} nutrients in one place`, `${C.nutrients} nutrients in one big garden`), t("greens", "carrot", "Foods, regions and pathways", "Foods, places and journeys"), t("book", "mango", "Every entry sourced", "Sources on everything")),
   // routes newer than 15 Dec: same style, same objects (25 Dec)
   "/certified": trio(t("book", "mango", "Routes to a nutrition credential", "Ways to get certified"), t("lens", "lemon", "Every step checked", "Each step checked"), t("chai", "dal", "Tick off as you go", "Tick as you go")),

@@ -69,11 +69,59 @@ export async function verifyFirebase(request, env) {
   }
 }
 
-/** Browser endpoints: { uid } or { error: Response } (503 when accounts or the database are not set up, else 401). */
+// ---------- bot check: Firebase App Check tokens (docs/accounts-bot-check.md) ----------
+// Env APPCHECK_PROJECT_NUMBER (the numeric project number, not the id) turns verification on; APPCHECK_ENFORCE=1 makes
+// a missing or bad token on a WRITE (anything but GET/HEAD) a 401. Without APPCHECK_ENFORCE it only counts as "unverified"
+// so the owner can watch before enforcing, the same two steps the Firebase console uses.
+// Checks (Firebase "Verify App Check tokens using a JWT library"): RS256, kid in the App Check key set, iss =
+// https://firebaseappcheck.googleapis.com/<project number>, aud contains projects/<project number>, not expired.
+const APPCHECK_JWKS = "https://firebaseappcheck.googleapis.com/v1/jwks";
+let acCache = { at: 0, keys: new Map() };
+async function appCheckKey(kid, env) {
+  if (env.__TEST === "1" && env.__TEST_APPCHECK_JWKS) return (await importKeys(env.__TEST_APPCHECK_JWKS)).get(kid) || null;
+  if (Date.now() - acCache.at < 6 * 3600_000 && acCache.keys.has(kid)) return acCache.keys.get(kid);
+  if (Date.now() - acCache.at < 60_000) return null; // unknown kid just after a fetch
+  const res = await fetch(APPCHECK_JWKS);
+  if (!res.ok) return null;
+  acCache = { at: Date.now(), keys: await importKeys(await res.json()) };
+  return acCache.keys.get(kid) || null;
+}
+/** true when the request carries a valid App Check token for this project. */
+export async function verifyAppCheck(request, env) {
+  const num = String(env.APPCHECK_PROJECT_NUMBER || "");
+  const tok = request.headers.get("x-firebase-appcheck") || "";
+  if (!/^\d{3,20}$/.test(num) || !tok || tok.length > 4096) return false;
+  const parts = tok.split(".");
+  if (parts.length !== 3) return false;
+  try {
+    const head = parse(parts[0]), claims = parse(parts[1]);
+    if (head.alg !== "RS256" || head.typ !== "JWT" || !head.kid) return false;
+    const now = Math.floor(Date.now() / 1000);
+    if (claims.iss !== `https://firebaseappcheck.googleapis.com/${num}`) return false;
+    const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+    if (!aud.includes(`projects/${num}`)) return false;
+    if (!(claims.exp > now - SKEW)) return false;
+    if (typeof claims.sub !== "string" || !claims.sub) return false;
+    const key = await appCheckKey(head.kid, env);
+    if (!key) return false;
+    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+  } catch {
+    return false;
+  }
+}
+const READ = new Set(["GET", "HEAD", "OPTIONS"]);
+
+/** Browser endpoints: { uid } or { error: Response } (503 when accounts or the database are not set up, else 401).
+ *  Writes also need a valid App Check token once APPCHECK_ENFORCE=1 (401 { error: "bot_check" }). Deleting your own
+ *  data is exempt, so a reader whose browser blocks the check can still leave. */
 export async function requireUser(request, env) {
   if (!env.FIREBASE_PROJECT_ID || !env.DB) return { error: json(503, { error: "not_configured" }) };
   const uid = await verifyFirebase(request, env);
-  return uid ? { uid } : { error: json(401, { error: "sign_in" }) };
+  if (!uid) return { error: json(401, { error: "sign_in" }) };
+  const method = String(request.method || "GET").toUpperCase();
+  if (env.APPCHECK_ENFORCE === "1" && !READ.has(method) && method !== "DELETE" && !(await verifyAppCheck(request, env)))
+    return { error: json(401, { error: "bot_check" }) };
+  return { uid };
 }
 
 export const TOKEN_RE = /^rlsh_[a-z2-7]{32,64}$/;

@@ -1,72 +1,83 @@
 # Relish accounts (sign-in + saved progress)
 
-Optional sign-in so a reader's progress follows them between devices. **Off until Diya turns it on.** Diya owns the
-Firebase project (it lives under her Google account); Amit operates. Code: `src/account/`. Rules (the data contract):
-`firebase/firestore.rules`. Privacy notice draft: `src/account/PrivacyPage.jsx` (`/privacy`, must be reviewed before launch).
+Optional sign-in so a reader's progress follows them between devices. **Off on every deployed build until the owner
+turns it on** (docs/SWITCH-ON.md: the clicks, in order). The owner's Google account owns the Firebase project; the
+operator runs it. Code: `src/account/`. Rules (the data contract): `firebase/firestore.rules`. Privacy notice:
+`src/account/PrivacyPage.jsx` (`/privacy`, has marked blanks to fill before launch). Bot check: docs/accounts-bot-check.md.
+Deletion by email: docs/accounts-delete-requests.md.
 
 ## What it does
-- `/account`: "Continue with Google" or "Email me a sign-in link" (Firebase Authentication). A required "I am 13 or older"
-  box and a consent line ("Save my reading and plate progress to my account", linking to `/privacy`).
-- After sign-in, this device's progress (look, reading voice/length, plate plan, arcade stickers and garden, Future You
-  character) is merged with the account, newest change per item wins, nothing is asked. Changes keep saving in the
-  background (4 s after the last change, one small document per feature).
-- Never uploaded: Future You height, weight and calendar busy times (on-device by design); the atlas experiment tracker;
-  plate weight/height unless the person ticks the separate "Also save my plate body numbers" box.
-- Signed in: what's saved, "Download my data" (JSON of every document), "Delete my account" (Firestore documents first,
-  then the sign-in; asks to sign in again when the last sign-in is old), "Sign out".
+- `/account`: **"Continue with Google"**. The emailed sign-in link is built but behind its own flag,
+  `VITE_ACCOUNTS_EMAIL_LINK=1`, **off**: Firebase's no-cost plan sends only 5 such emails a day for the whole site
+  (firebase.google.com/docs/auth/limits). A required "I am 13 or older" box and a consent line link to `/privacy`.
+  Signing in is optional; the page says so.
+- After sign-in, this device's progress is merged with the account without asking: settings by newest change, collections
+  (reading, parts read, insights, stickers, garden, checklists, points, certificates) as the union of both devices
+  (`src/account/merge.js`). Changes keep saving in the background (4 s after the last change, one small document per
+  feature; a save refused by the rules' 3-second cap is retried once).
+- Signed in: what's saved, "Download my data" (JSON of every document plus active mode), "Delete my account", "Sign out".
+- **Delete** runs three parts in order and proves each by reading back: active-mode data on our server
+  (`DELETE /api/active/me`, then `GET` must be empty), every Firestore document (each read back must be missing), then
+  the sign-in (`deleteUser`, then asking Google about the account must answer "no such user"). If one part fails the page
+  says which; "Try again" resumes from it. Download first is offered, never required. Deleting needs no bot check.
 - With `VITE_ACCOUNTS` unset the page says "Accounts are coming soon" and no Firebase code is downloaded anywhere.
   With it on, the Firebase SDK is downloaded only on `/account`, or on other pages once this device is signed in.
+- `VITE_ACCOUNTS_DEMO=1` (previews only): the live page on a simulated backend (`demo.js`) with a "Test, not connected"
+  label. No Firebase code, nothing sent or stored. `?demo-fail=active|docs|signin` shows a failing part and the retry.
 
-## Diya's 15-minute setup
-Do this signed in to **your** Google account (not Amit's). Amit can be added later as a project member if needed
-(Project settings → Users and permissions), but the project stays yours.
+## Every value on the device, and what happens to it
+Decided key by key (inventory of every localStorage, sessionStorage and IndexedDB value, 2026-12-26). **SAVE** = in
+`src/account/specs.js`; **DEVICE** = stays on the device by decision; **NEVER** = never saved, by rule.
 
-1. **Create the project.** Go to https://console.firebase.google.com → *Create a project* → name it `relish`
-   (the ID it suggests, e.g. `relish-1a2b3`, is the *project ID*). Google Analytics: **off** (no trackers on Relish).
-2. **Add a web app.** Project overview → the `</>` (Web) icon → nickname `relish-web` → *Register app*. Don't set up
-   Firebase Hosting (the site stays on Cloudflare Pages). You'll see a `firebaseConfig` block; keep that tab open.
-3. **Put the four values in Cloudflare Pages.** Cloudflare dashboard → Workers & Pages → the Relish Pages project →
-   Settings → Variables and Secrets. Add these as plain text (they are public identifiers, not secrets), for **both**
-   *Production* and *Preview*:
+| Key | Holds | Decision | Document / field, merge |
+|---|---|---|---|
+| `relish.world`, `relish-play-sound`, `relish-plate-mode`, `relish-plate-energy`, `relish-plate-view`, `relish.plate3d`, `relish-music`, `relish.still`, `relish.calm`, `relish.contrast`, `relish-shop-v1` | small switches | SAVE | `settings`, newest wins |
+| `relish-account-body` | consent to save plate body numbers | SAVE | `settings/bodyOk` |
+| `relish-voice`, `relish-voice-asked`, `relish-length` | reading voice and length | SAVE | `articles`, newest wins |
+| `relish.read.v1` | progress per article | SAVE minus sensitive articles | `articles/read`, union (max progress; read on either) |
+| `rl-read-folds` | parts read, `slug:part` | SAVE minus sensitive articles | `articles/parts`, union |
+| `relish.insights.v1` | insights basket (60 max) | SAVE minus sensitive articles and terms | `articles/insights`, union, newest 60 |
+| `relish-plan-v2` | plate plan | SAVE; weight and height only with the box | `plate/plan`, newest wins |
+| `relish-plates-v1`, `relish-rotation-v1` | saved plates, 4-week plan | SAVE | `plate/built`, `plate/rotation` |
+| `relish-play-v1` | stickers, best scores | SAVE | `games/stickers`, union, shiny kept, best = max |
+| `relish-story-v1` | garden, basket | SAVE | `games/garden`, union |
+| `relish.nutcert.v1` | /certified checklists and notes | SAVE | `games/certified`, its own never-remove merge |
+| `relish-you-v1` | Future You | SAVE minus height, weight, calendar | `you/character`, newest wins |
+| `relish.sim` | body simulator | SAVE | `sim/sim` |
+| `relish.guide.v1`, `relish.points.v1`, `relish.certs.v1` | the guide (not built yet) | SAVE | `guide/*`, see "The guide's keys" |
+| `rl-intro-v1`, `relish.montage.v1`, `relish.tabintro.v1`, `relish.tour.v1`, `relish.xmas.hide` | intros and tours seen | SAVE | `guide/*` (tabintro: union) |
+| `relish-dishes-v1` | lookup cache | DEVICE | rebuilt on demand |
+| `relish.nutcert.plan.<track>` | free-text plans | DEVICE | (could join later) |
+| `relish.start` | first-visit answers (food feelings, weight, GLP-1) | **NEVER** | sensitive |
+| `relish-experiment-v1` | experiment tracker | **NEVER** | promises "nothing is sent" |
+| `relish-active-v1` | active mode | own server copy | `/api/active` (D1), not Firestore |
+| `relish-account`, `relish-account-pending`, `relish-sync-meta`, `relish-device` | account plumbing | **NEVER** | |
+| sessionStorage `relish-chat-v1`, `relish-finder-q` | typed text | **NEVER** | |
 
-   | Variable | From `firebaseConfig` |
-   |---|---|
-   | `VITE_ACCOUNTS` | `1` (leave it out to keep accounts off) |
-   | `VITE_FIREBASE_API_KEY` | `apiKey` |
-   | `VITE_FIREBASE_AUTH_DOMAIN` | `authDomain` (e.g. `relish-1a2b3.firebaseapp.com`) |
-   | `VITE_FIREBASE_PROJECT_ID` | `projectId` |
-   | `VITE_FIREBASE_APP_ID` | `appId` |
+**Sensitive articles** (`src/account/sensitive.json`, generated by `scripts/accounts/build-sensitive.mjs` on every
+build): the article's own `sensitive` flag OR a tag about eating disorders, body image, weight, mental health or crisis
+help. 72 of 302 today. The flag alone missed about 20 such articles. Glossary terms matching the same topics are also
+kept off the account. Calories are never stored (the plate's energy view is a display switch only); meal photos are not
+part of accounts.
 
-   They are read when the site is *built*, so trigger a new deploy afterwards.
-4. **Turn on the two sign-in methods.** Build → Authentication → *Get started* → Sign-in method:
-   - *Google* → Enable → choose your support email → Save.
-   - *Email/Password* → Enable, then also enable **Email link (passwordless sign-in)** → Save.
-     (Leave plain email/password sign-up off in the app; Relish only uses the link.)
-5. **Authorized domains.** Authentication → Settings → Authorized domains → *Add domain* for each address the site
-   is served from:
-   - `relish-nutrient-atlas.pages.dev`
-   - each branch alias you use, e.g. `v2.relish-nutrient-atlas.pages.dev`, `feat-nutrient-atlas.relish-nutrient-atlas.pages.dev`
-     (Firebase does not accept wildcards; add each alias you want sign-in to work on)
-   - the production domain `relish.org.uk` and `www.relish.org.uk`
-   `localhost` is there by default for local testing.
-6. **Create the database.** Build → Firestore Database → *Create database* → **Standard edition**, *Production mode*.
-   **Pick the region carefully; it can't be changed later.** For US readers `nam5 (United States)` or a single region
-   such as `us-east1`; write the one you chose into `/privacy` ("[REGION — Diya to fill in]").
-7. **Deploy the rules** (from the repo folder, once; then again whenever `firebase/firestore.rules` changes):
-   ```
-   npx firebase-tools login
-   npx firebase-tools deploy --only firestore:rules --config firebase/firebase.json --project <your project id>
-   ```
-   (Or paste the contents of `firebase/firestore.rules` into Firestore → Rules → Publish.)
-8. **Email link settings.** Nothing to configure in code: the link returns to `/account` on the site the person is on,
-   so in production the action URL is `https://relish.org.uk/account` (on a preview, that preview's `/account`), which
-   is why each domain must be in step 5. Optional: Authentication → Templates → *Email address sign-in* to
-   change the sender name to "Relish".
-9. **Fill in `/privacy`** (`src/account/PrivacyPage.jsx`): the region, a contact email, and read every line. It is
-   a plain-language draft, not legal advice; consider a lawyer's read before launch, especially the consumer-health-data
-   paragraph (Washington My Health My Data Act and similar state laws).
-10. **Test on the preview**: sign in with Google, then sign out and sign in with an email link on your phone; tick
-    and untick the body-numbers box; Download my data; Delete my account.
+## The guide's keys (contract for the guide feature)
+The guide is not built yet; these names and shapes are reserved so its progress saves from day one:
+- `relish.guide.v1`: its switches, any JSON object (e.g. `{ "sprite": "on", "offered": true }`); newest change wins.
+- `relish.points.v1`: `{ "v": 1, "earned": { "<award id>": { "n": <points>, "at": <ms> } } }`. **Never store a running
+  total**: compute it with `pointsTotal()` from `src/account/merge.js`. One entry per award id (e.g. `read:<slug>`,
+  `term:<id>`, `game:<id>:sticker`); awarding the same id twice changes nothing. That is what makes two devices merge
+  without losing or doubling points. Awards whose id names a sensitive article or term never leave the device; the
+  account gets one anonymous line per device, `device:<random>`, holding only their sum, so other devices show the right
+  total. Known limit: the same sensitive award earned on two devices counts on both.
+- `relish.certs.v1`: `{ "v": 1, "earned": { "<certificate id>": { "at": <ms> } } }`, union.
+A new key = a row in `specs.js` and the field name in `fields()` in the rules (`check-accounts.mjs` fails if they differ).
+
+## Tests
+- `node scripts/accounts/check-accounts.mjs --rules`: sensitive list fresh, rules and `specs.js` agree, the merge and
+  sync simulation (`test-merge.mjs`: 2-3 simulated devices, 150 random runs, no lost or doubled points, nothing sensitive
+  uploaded, syncs settle), and the Firestore emulator tests (`test-rules.mjs`: own data only, another user, signed out,
+  extra and oversized fields, the write cap, delete and read-back). `--launch` also refuses blanks left on /privacy.
+- `npm run test:active`: the server side, including the bot check on `/api` writes and the email-deletion SQL.
 
 ## The "firebaseapp.com" name in the Google window
 Google's account chooser says "to continue to **relish-1a2b3.firebaseapp.com**" because sign-in runs on Firebase's
@@ -80,24 +91,26 @@ domains, add `https://auth.relish.org.uk/__/auth/handler` to the Google OAuth cl
 APIs & Services → Credentials), and set the OAuth consent screen's app name to "Relish". Firebase documents this as
 "Best practices for using signInWithRedirect on browsers that block third-party storage access" (option 3, proxy).
 
-## What Amit must not do
-- Don't create the Firebase project under Amit's account, and don't paste the config into the repo. The values live
+## What the operator must not do
+- Don't create the Firebase project under the operator's account, and don't paste the config into the repo. The values live
   only in Cloudflare Pages variables (and, for local runs, in a gitignored `.env.local`).
 - Don't commit service-account keys, `firebase-debug.log`, or any `.env*` file. The browser app needs no admin key;
   nothing in this feature uses one.
 - Don't loosen `firebase/firestore.rules` to make something work; run `node scripts/accounts/test-rules.mjs` after
   any change (needs Java; it starts the Firestore emulator from `~/.cache/firebase/emulators`).
-- Don't add analytics, Crashlytics or any other Firebase product without Diya's decision and a `/privacy` update.
+- Don't add analytics, Crashlytics or any other Firebase product without the owner's decision and a `/privacy` update.
 
 ## For developers
 - Flag + config: `src/account/config.js` (tiny, imports nothing). SDK wrapper (the only Firebase import):
-  `src/account/firebase.js`, Firestore *lite* (REST). Sync: `src/account/sync.js` (`SPECS` maps localStorage keys to
+  `src/account/firebase.js`, Firestore *lite* (REST). Sync: `src/account/sync.js`; `src/account/specs.js` (`SPECS` maps localStorage keys to
   state docs and holds the privacy filters). Resume on other pages: `src/account/boot.js` → `bootAccounts()`, which
   loads the SDK only when the device has the signed-in marker `relish-account=1`.
-- State doc shape: `users/{uid}/state/{articles|plate|games|you|sim|settings}` =
+- State doc shape: `users/{uid}/state/{articles|plate|games|you|sim|settings|guide}` =
   `{ data: { <field>: { s: <the localStorage string or null>, t: <ms of last change> } }, updatedAt: <server>, v: 1 }`.
-  A new synced key = one row in `SPECS` (≤ 16 per doc, per the rules). Reserved keys: `relish-articles-v1`
-  (reading progress), `relish-sim-v1` (the upcoming sim).
+  A new synced key = one row in `SPECS` (`specs.js`, at most 12 per doc) and its field in the rules' `fields()`.
+- Per-field decision: `syncCore.js` `planDoc()` (pure; run by the tests). Merges and privacy filters: `merge.js` (pure).
+- Bot check: `ensureAppCheck()` / `appCheckHeaders()` in `firebase.js`; server side `verifyAppCheck()` in
+  `functions/_lib/auth.js` (env `APPCHECK_PROJECT_NUMBER`, `APPCHECK_ENFORCE=1`).
 - Data pulled from the account is written to localStorage and announced with a `storage` event; stores that keep an
   in-memory copy (plate plan, sticker book, garden) show it on the next page load.
 - Local test: put the five `VITE_*` values in `.env.local`, `npx vite`, open `http://localhost:5173/account`.

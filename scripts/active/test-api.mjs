@@ -437,6 +437,81 @@ const payload = (r) => r?.result?.structuredContent;
   ok(g.data.ver === 0, "me: state is back to default after delete", g.data);
 }
 
+// ===== bot check (App Check) =====
+{
+  const NUM = "123456789012";
+  const acKeys = await crypto.subtle.generateKey(alg, true, ["sign", "verify"]);
+  const acJwk = { ...(await crypto.subtle.exportKey("jwk", acKeys.publicKey)), kid: "ac1", alg: "RS256", use: "sig" };
+  async function acToken(over = {}, key = acKeys.privateKey, head = {}) {
+    const t = Math.floor(Date.now() / 1000);
+    const claims = { iss: `https://firebaseappcheck.googleapis.com/${NUM}`, aud: [`projects/${NUM}`, `projects/${PID}`], sub: "1:1:web:abc", iat: t - 10, exp: t + 3600, ...over };
+    const h = enc({ alg: "RS256", kid: "ac1", typ: "JWT", ...head }), b = enc(claims);
+    const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(`${h}.${b}`));
+    return `${h}.${b}.${b64u(sig)}`;
+  }
+  const eOn = { ...env, APPCHECK_PROJECT_NUMBER: NUM, APPCHECK_ENFORCE: "1", __TEST_APPCHECK_JWKS: { keys: [acJwk] } };
+  const eWatch = { ...eOn, APPCHECK_ENFORCE: "" };
+  const tB = await idToken("botcheck");
+  const put = async (e, headers = {}) => {
+    const cur = (await call(H.state.onRequestGet, "/api/active/state", { token: tB }, e)).data;
+    return call(H.state.onRequestPut, "/api/active/state", { method: "PUT", token: tB, headers, body: { state: cur.state, baseVer: cur.ver } }, e);
+  };
+  const g = await call(H.state.onRequestGet, "/api/active/state", { token: tB }, eOn);
+  ok(g.status === 200, "appcheck: reads need no token", g.status);
+  const w0 = await put(eOn);
+  ok(w0.status === 401 && w0.data.error === "bot_check", "appcheck: write without token -> 401 bot_check", w0);
+  const w1 = await put(eOn, { "x-firebase-appcheck": await acToken() });
+  ok(w1.status === 200, "appcheck: write with a valid token -> 200", w1);
+  const bad = [
+    ["wrong signing key", await acToken({}, rogue.privateKey)],
+    ["wrong issuer", await acToken({ iss: "https://firebaseappcheck.googleapis.com/999999" })],
+    ["wrong audience", await acToken({ aud: ["projects/999999"] })],
+    ["expired", await acToken({ exp: Math.floor(Date.now() / 1000) - 3600 })],
+    ["unknown kid", await acToken({}, acKeys.privateKey, { kid: "nope" })],
+    ["alg none", await acToken({}, acKeys.privateKey, { alg: "none" })],
+    ["a Firebase ID token instead", tB],
+    ["garbage", "a.b.c"],
+  ];
+  for (const [name, tok] of bad) {
+    const r = await put(eOn, { "x-firebase-appcheck": tok });
+    ok(r.status === 401 && r.data.error === "bot_check", `appcheck: ${name} -> 401`, r);
+  }
+  const w2 = await put(eWatch);
+  ok(w2.status === 200, "appcheck: watch mode (not enforced) lets writes through", w2);
+  const c = await call(H.crews.onRequestPost, "/api/crews", { method: "POST", token: tB, body: { goal: 10 } }, eOn);
+  ok(c.status === 401 && c.data.error === "bot_check", "appcheck: crew create without token -> 401", c);
+  const d = await call(H.me.onRequestDelete, "/api/active/me", { method: "DELETE", token: tB }, eOn);
+  ok(d.status === 200, "appcheck: deleting your own data never needs the bot check", d);
+  const t2 = await call(H.state.onRequestPut, "/api/active/state", { method: "PUT", token: tB, headers: { "x-firebase-appcheck": await acToken() }, body: { state: defaultState(), baseVer: 0 } }, { ...eOn, __TEST: "0" });
+  ok(t2.status === 401, "appcheck: test keys ignored unless __TEST=1", t2.status);
+}
+
+// ===== email deletion request: the printed SQL does what DELETE /api/active/me does =====
+{
+  const { execFileSync } = await import("node:child_process");
+  const tX = await idToken("reqX"), tY = await idToken("reqY");
+  const own = await call(H.crews.onRequestPost, "/api/crews", { method: "POST", token: tX, body: { goal: 5 } });
+  await call(H.join.onRequestPost, "/api/crews/join", { method: "POST", token: tY, body: { code: own.data.code } });
+  const solo = await call(H.crews.onRequestPost, "/api/crews", { method: "POST", token: await idToken("reqZ"), body: { goal: 6 } });
+  ok(solo.status === 200 && solo.data?.code, "delete request: setup crew for a lone owner", solo);
+  await call(H.tokens.onRequestPost, "/api/active/tokens", { method: "POST", token: tX, body: { label: "a", scopes: "read", adult: true } });
+  await call(H.cal.onRequestPost, "/api/active/cal", { method: "POST", token: tX });
+  const cur = (await call(H.state.onRequestGet, "/api/active/state", { token: tX })).data;
+  await call(H.state.onRequestPut, "/api/active/state", { method: "PUT", token: tX, body: { state: { ...cur.state, log: [entry(M[0])] }, baseVer: cur.ver } });
+  const rows = (u) => ["users", "tokens", "crew_members", "crew_counts", "cal"].reduce((a, t) => a + DB.raw.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE uid = ?`).get(u).n, 0) + DB.raw.prepare("SELECT COUNT(*) AS n FROM crews WHERE owner = ?").get(u).n;
+  ok(rows("reqX") > 3, "delete request: rows exist first", rows("reqX"));
+  const sql = execFileSync(process.execPath, [join(ROOT, "scripts/accounts/delete-request-sql.mjs"), "reqX", "--sql"], { encoding: "utf8" });
+  DB.raw.exec(sql);
+  DB.raw.exec(execFileSync(process.execPath, [join(ROOT, "scripts/accounts/delete-request-sql.mjs"), "reqZ", "--sql"], { encoding: "utf8" }));
+  ok(rows("reqX") === 0, "delete request: the printed SQL leaves no row for the uid", rows("reqX"));
+  ok(DB.raw.prepare("SELECT owner FROM crews WHERE code = ?").get(own.data.code)?.owner === "reqY", "delete request: a shared crew passes to the remaining member");
+  ok(!DB.raw.prepare("SELECT code FROM crews WHERE code = ?").get(solo.data.code), "delete request: a crew left empty is removed");
+  ok(rows("reqY") > 0, "delete request: other people's rows are untouched");
+  let refused = false;
+  try { execFileSync(process.execPath, [join(ROOT, "scripts/accounts/delete-request-sql.mjs"), "x'; DROP TABLE users; --"], { stdio: "pipe" }); } catch { refused = true; }
+  ok(refused, "delete request: a uid with quotes or spaces is refused");
+}
+
 if (fails.length) {
   console.error(`test-api FAILED ${fails.length} of ${n}:\n  - ${fails.join("\n  - ")}`);
   process.exit(1);

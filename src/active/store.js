@@ -143,7 +143,7 @@ export const getSync = () => sync;
 export function useSync() { return useSyncExternalStore((f) => { syncSubs.add(f); return () => syncSubs.delete(f); }, getSync, getSync); }
 export const clearToast = () => setSync({ toast: null });
 
-let user = null, started = false, dirty = 0, pushTimer = 0, pollTimer = 0, pushing = false, pageOpen = 0;
+let user = null, fbmod = null, started = false, dirty = 0, pushTimer = 0, pollTimer = 0, pushing = false, pageOpen = 0;
 
 /** fetch with the signed-in person's Firebase ID token. Returns { ok, status, data }; status 0 = network failure,
  *  -1 = not signed in. A 503 means the server isn't set up yet (local mode). */
@@ -151,10 +151,11 @@ export async function authedFetch(path, { method = "GET", body } = {}) {
   if (!user) return { ok: false, status: -1, data: null };
   let token;
   try { token = await user.getIdToken(); } catch { return { ok: false, status: 0, data: null }; }
+  const check = method !== "GET" && fbmod ? await fbmod.appCheckHeaders() : {}; // bot check on writes (no-op when off)
   try {
     const res = await fetch(path, {
       method,
-      headers: { Authorization: `Bearer ${token}`, ...(body !== undefined ? { "content-type": "application/json" } : {}) },
+      headers: { Authorization: `Bearer ${token}`, ...check, ...(body !== undefined ? { "content-type": "application/json" } : {}) },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
     let data = null;
@@ -282,6 +283,7 @@ export function startSync() {
   started = true;
   setSync({ mode: "checking" });
   import("../account/firebase.js").then((fbm) => {
+    fbmod = fbm;
     fbm.fb();
     fbm.onUser(async (u) => {
       user = u || null;

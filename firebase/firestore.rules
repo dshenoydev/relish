@@ -1,20 +1,67 @@
 rules_version = '2';
 // Relish accounts (docs/accounts.md). Each signed-in person can read and write only their own documents.
-// Everything else is denied, including listing other users. Deploy with:
-//   npx firebase-tools deploy --only firestore:rules --project <diya's project id>
+// Everything else is denied, including listing other users. Test: node scripts/accounts/test-rules.mjs (emulator).
+// Deploy: npx firebase-tools deploy --only firestore:rules --config firebase/firebase.json --project <project id>
+// (or paste this file into the Firebase console's Firestore Rules tab and Publish; SWITCH-ON.md).
 //
 // Data model
 //   users/{uid}                      profile: { world, createdAt, updatedAt, ageOk, consentAt, consentVersion }
-//   users/{uid}/state/{key}          one doc per feature: articles | plate | games | you | sim | settings
-//                                    { data: map, updatedAt: timestamp, v: int }
+//   users/{uid}/state/{key}          one doc per feature: articles | plate | games | you | sim | settings | guide
+//                                    { data: { <field>: { s: string | null, t: number } }, updatedAt: timestamp, v: int }
+//   Field names per document are listed in fields() and must match SPECS in src/account/sync.js.
+//
+// Caps (rules cannot measure bytes, so they count characters and entries):
+//   - only the listed fields, each { s, t } and nothing else; s at most 100,000 characters (sync.js MAX)
+//   - at most one write per document every 3 seconds (the browser waits 4 s after the last change anyway)
+//   - Firestore itself refuses any document over 1 MiB
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
-    // email-link and Google sign-ins both give a verified email; anonymous auth is not used
+    // Google sign-in (and the optional email link) both give a verified email; anonymous and password sign-up are off
     function verified() { return request.auth.token.email_verified == true; }
     function now() { return request.time; }
+    // write-rate cap: an update must come at least 3 s after the document's last server-stamped change
+    function notTooSoon() { return request.time > resource.data.updatedAt + duration.value(3, 's'); }
+
+    function fields(key) {
+      return {
+        'settings': ['world', 'sound', 'bodyOk', 'plateMode', 'plateEnergy', 'plateView', 'plate3d', 'music', 'still', 'calm', 'contrast', 'shop'],
+        'articles': ['voice', 'voiceAsked', 'length', 'read', 'parts', 'insights'],
+        'plate':    ['plan', 'built', 'rotation'],
+        'games':    ['stickers', 'garden', 'certified'],
+        'you':      ['character'],
+        'sim':      ['sim'],
+        'guide':    ['switches', 'points', 'certs', 'intro', 'montage', 'tabintro', 'tour', 'xmas']
+      }.get(key, null);
+    }
+    // one entry: { s: string up to 100,000 characters or null, t: a non-negative number (ms). A missing t or a wrong
+    // type is an evaluation error, which Firestore treats as a refusal.
+    function entryOk(e) {
+      return e is map && e.keys().hasOnly(['s', 't']) && e.t is number && e.t >= 0
+        && (e.get('s', null) == null || (e.s is string && e.s.size() <= 100000));
+    }
+    // Checks every entry PRESENT (k = its keys, at most 12, all already in the allowed list). Written out because rules
+    // have no loops; kept lean because a request may evaluate at most 1,000 expressions.
+    function entriesOk(d, k) {
+      return k.size() <= 12
+        && (k.size() < 1 || entryOk(d[k[0]])) && (k.size() < 2 || entryOk(d[k[1]])) && (k.size() < 3 || entryOk(d[k[2]]))
+        && (k.size() < 4 || entryOk(d[k[3]])) && (k.size() < 5 || entryOk(d[k[4]])) && (k.size() < 6 || entryOk(d[k[5]]))
+        && (k.size() < 7 || entryOk(d[k[6]])) && (k.size() < 8 || entryOk(d[k[7]])) && (k.size() < 9 || entryOk(d[k[8]]))
+        && (k.size() < 10 || entryOk(d[k[9]])) && (k.size() < 11 || entryOk(d[k[10]])) && (k.size() < 12 || entryOk(d[k[11]]));
+    }
+    function stateOk(key) {
+      let d = request.resource.data;
+      let fs = fields(key);
+      return fs != null
+        && d.keys().hasOnly(['data', 'updatedAt', 'v']) && d.keys().hasAll(['data', 'updatedAt', 'v'])
+        && d.data is map
+        && d.data.keys().hasOnly(fs)
+        && entriesOk(d.data, d.data.keys())
+        && d.updatedAt == now()
+        && d.v is int && d.v >= 1 && d.v <= 100;
+    }
 
     match /users/{uid} {
       allow read, delete: if isOwner(uid);
@@ -27,7 +74,7 @@ service cloud.firestore {
         && request.resource.data.createdAt == now()
         && request.resource.data.updatedAt == now()
         && (!('world' in request.resource.data) || request.resource.data.world in ['real', 'cozy']);
-      allow update: if isOwner(uid) && verified()
+      allow update: if isOwner(uid) && verified() && notTooSoon()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['world', 'updatedAt', 'consentAt', 'consentVersion'])
         && request.resource.data.updatedAt == now()
         // re-consent stamps the server time and a short version string, never a back-dated value
@@ -38,15 +85,12 @@ service cloud.firestore {
 
       match /state/{key} {
         allow read, delete: if isOwner(uid);
-        allow create, update: if isOwner(uid) && verified()
-          && key in ['articles', 'plate', 'games', 'you', 'sim', 'settings']
+        allow create: if isOwner(uid) && verified()
           && exists(/databases/$(database)/documents/users/$(uid))   // profile (and its consent) must exist first
-          && request.resource.data.keys().hasOnly(['data', 'updatedAt', 'v'])
-          && request.resource.data.data is map
-          && request.resource.data.data.size() <= 16                 // a handful of entries per feature (src/account/sync.js)
-          && request.resource.data.updatedAt == now()
-          && request.resource.data.v is int;
-        // Firestore caps a document at 1 MiB; the client keeps each state doc small (no photos, no free-text diaries).
+          && stateOk(key);
+        allow update: if isOwner(uid) && verified() && notTooSoon()
+          && exists(/databases/$(database)/documents/users/$(uid))
+          && stateOk(key);
       }
     }
 

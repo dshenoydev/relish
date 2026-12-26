@@ -84,5 +84,17 @@ ok(g.startsWith("https://calendar.google.com/calendar/r/eventedit?action=TEMPLAT
     console.log("skip: no card bank (build with scripts/articles/build-cards-bank.mjs)");
   }
 }
+// The activities table (docs/lets-go-activities.md) must list every kind in the data, with the same step counts.
+{
+  const byArticle = JSON.parse(fs.readFileSync(path.join(ROOT, "src/articles/go/data/steps.json"), "utf8")).steps || {};
+  const counts = {};
+  for (const list of Object.values(byArticle)) for (const s of list) counts[s.t] = (counts[s.t] || 0) + 1;
+  const rows = fs.readFileSync(path.join(ROOT, "docs/lets-go-activities.md"), "utf8").split("\n")
+    .filter((l) => /^\| /.test(l) && !/^\| Kind \|/.test(l)).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+  const tabled = {};
+  for (const r of rows) { const k = r[0].split(" ")[0]; tabled[k] = Number(r[1]); }
+  for (const [k, n] of Object.entries(counts)) ok(tabled[k] === n, `activities table lists ${k} with ${n} steps`, tabled[k]);
+  ok(Object.keys(tabled).length === Object.keys(counts).length, "activities table has no extra kinds", Object.keys(tabled));
+}
 console.log(fail ? `${fail} failed` : "go: all passed");
 process.exit(fail ? 1 : 0);

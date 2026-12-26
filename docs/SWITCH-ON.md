@@ -92,6 +92,44 @@ Do these signed in with your own Google account, after the owner's step 2.
    data* and check the sensitive one is not in it; tick and untick the body-numbers box; *Delete my account* and watch
    the three parts turn to "deleted, checked". Then Security > Authentication > Users: your account is gone.
 
+## Calendar sign-in (not built; the flag `VITE_GCAL` stays unset)
+Nothing here is switched on. The site works without it: the "Let's go" blocks go into any calendar as a file
+(.ics) or a plain link (docs/CALENDAR.md, section 1). This section is the route for the day the owner says yes to
+"Find free time with Google" (docs/CALENDAR.md, section 2). Every step below is a click the owner does, one at a
+time, and each says what it does and how to undo it. Do none of them until the owner has said yes to section 2 of
+docs/CALENDAR.md, and until the privacy wording in section 3 is written.
+
+The owner uses the same Google Cloud project as the sign-in in steps 1 to 10 above (one project, one consent
+screen, one review: docs/CALENDAR.md, "Who must own it").
+
+1. **Turn on the Calendar API.** Google Cloud console > the `relish` project > *APIs & Services* > *Library* >
+   *Google Calendar API* > **Enable**.
+   - *Does:* lets the project ask for calendar access at all. Free; no quota is used until the site calls it.
+   - *Undo:* the same page > *Manage* > *Disable API*.
+2. **Look at the scope classes (looking only).** *APIs & Services* > *OAuth consent screen* > *Data Access* >
+   *Add or remove scopes*. Add `calendar.freebusy` and `calendar.app.created` in the filter, and read the sensitivity
+   column that Google shows for each. Then cancel without saving.
+   - *Does:* shows whether Google counts the two scopes as sensitive, which decides the review in docs/CALENDAR.md.
+     Nothing is submitted. This is the check the UNVERIFIED line in docs/CALENDAR.md is waiting for.
+   - *Undo:* not needed; nothing was saved.
+3. **Write the calendar privacy wording** (the owner's text, not ours). It goes on /privacy beside the sign-in text,
+   and must say: calendar access is asked on tap, only for free-time lookup and for adding blocks; busy times are not
+   stored or sent to Relish; the blocks go to a calendar the site creates.
+   - *Does:* the text Google's reviewers will read. Changing it later means another review.
+   - *Undo:* edit the page; a review already started keeps the version it was given.
+4. **Request verification only when the owner says so.** *OAuth consent screen* > *Publish app* (or *Prepare for
+   verification*). This is an outward act: Google reads the app, the privacy page and the demo video.
+   - *Does:* starts Google's review. Until approved, readers see an "unverified app" warning and at most 100 users can
+     be added as testers.
+   - *Undo:* *Back to testing*, which removes the public grant and keeps the project.
+   - Needs: the domain verified in Search Console, the homepage and privacy page on it, and the preview and production
+     addresses as authorised origins (docs/CALENDAR.md). UNVERIFIED in this doc: the exact labels in Google's console
+     change; re-read the page before clicking.
+
+When the flag is set on purpose, the operator sets `VITE_GCAL=1` in Cloudflare (Preview first) and redeploys. The
+operator's test: a reader without an account can still add blocks by file; a reader who taps "Find free time" sees the
+Google prompt asking only for free-busy and the app's own calendar.
+
 ## Later, after a few days of real use
 
 9. **Enforce the bot check.** App Check > *APIs* > **Cloud Firestore** > look at the share of verified requests; when

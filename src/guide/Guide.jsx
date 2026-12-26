@@ -137,6 +137,8 @@ function GuideInner() {
   useEffect(() => (voice ? watchVoices(setVoices) : undefined), [voice]);
   const [extra, setExtra] = useState("");            // encouragement or points line
   const [editing, setEditing] = useState(false);
+  const [tucked, setTucked] = useState(false);       // the sprite or bubble is under the top banner: both tuck away
+  const [away, setAway] = useState(0);               // the guide's spot: 0 on screen, -1 above the banner, 1 below the screen
   const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]);
   const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
 
@@ -466,18 +468,41 @@ function GuideInner() {
     return s.label || "";
   }, [view, stops]);
 
+  // follow-along: when the reader scrolls the guide's spot out of view, a still note says where it is, with one tap back.
+  useEffect(() => {
+    if (!active || !view) { setAway(0); setTucked(false); return undefined; }
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const sp = spot.current; if (!sp) return;
+      const top = sp.y - scrollY, bottom = top + cell;
+      const banner = document.querySelector(".rl-top")?.getBoundingClientRect().bottom ?? 0;
+      setAway(bottom <= banner ? -1 : top >= innerHeight ? 1 : 0);
+      // manners: the sprite or its bubble never sits under the top banner. If any part of either is in the band, both
+      // tuck away (hidden, not moved); the reader's scroll is not touched, and the follow-along note gives the way back.
+      const hit = (r) => r && r.top < banner && r.bottom > 0 && r.height > 0;
+      const bub = bubble.current?.getBoundingClientRect();
+      setTucked(!!banner && (hit({ top, bottom }) || hit(bub)));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { if (raf) cancelAnimationFrame(raf); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, [active, view, cell]);
+
   if (typeof document === "undefined" || !list) return null;
   const speakIcon = <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
   return createPortal(
     <>
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
-          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving")} style={{ width: cell, height: cell }}>
+          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} live />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
           </div>
-          <div ref={bubble} className="gd-bubble">
+          <div ref={bubble} className={"gd-bubble" + (tucked ? " is-tucked" : "")}>
             {label && <p className="gd-bubble-label">{label}</p>}
             <p className="gd-bubble-say">{view.line}</p>
             {extra && <p className="gd-bubble-extra">{extra}</p>}
@@ -497,6 +522,14 @@ function GuideInner() {
         </div>
       )}
       {active && voice && choosing && <VoiceChooser voices={voices} onVoices={setVoices} onClose={() => setChoosing(false)} onHear={hear} />}
+      {active && view && away !== 0 && !editing && (
+        <button type="button" className={"gd-away " + (away < 0 ? "is-up" : "is-down")} onClick={() => {
+          const sp = spot.current; if (sp) window.scrollTo({ top: Math.max(0, sp.y - innerHeight * 0.35), behavior: isStill() ? "auto" : "smooth" });
+          setAway(0);
+        }}>
+          <span aria-hidden="true">{away < 0 ? "↑" : "↓"}</span> {away < 0 ? "We were up here" : "We were down here"}
+        </button>
+      )}
       {active && editing && !choosing && <Look onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
       {active && (
         <nav className="gd-bar" aria-label="Reading guide" data-no-gloss>

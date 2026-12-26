@@ -23,8 +23,11 @@ export const ROUTES = {
   for: "/for", "for-one": "/for/students", deep: "/deep/iron", certified: "/certified", "certified-compare": "/certified/compare",
   consult: "/consult", lean: "/lean", strength: "/strength", longevity: "/longevity", welcome: "/welcome", privacy: "/privacy",
   account: "/account", creator: "/creator", diya: "/diya", survey: "/survey",
+  "home-next": "/home-next", "home-diya": "/home-diya", article: "/article", start: "/start", foods: "/foods",
+  articles: "/articles", play: "/play", "certified-track": "/certified/track/nestle", "hi-survey": "/hi/survey",
+  "certified-route": "/certified/exam-facts", festivities: "/festivities/christmas",
 };
-const TOOLS = new Set(["plate-build", "play-game", "play", "you", "active", "atlas", "body", "survey", "account", "creator", "start"]);
+const TOOLS = new Set(["plate-build", "play-game", "play", "you", "active", "atlas", "body", "survey", "account", "creator", "start", "hi-survey", "festivities"]);
 const SKIP_HEAD = /^(sources?|references|more|menu|contents|on this page|share|related)$/i;
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -41,20 +44,22 @@ for (const [key, route] of Object.entries(ROUTES)) {
   const found = JSON.parse(await c.ev(`JSON.stringify((() => {
     const norm = (t) => (t || "").replace(/\\s+/g, " ").trim();
     const shown = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === "none" || s.visibility === "hidden") return false; } return el.getClientRects().length > 0; };
-    const heads = [...document.querySelectorAll("main h1, main h2, main h3, main summary")].filter(shown);
+    const heads = [...document.querySelectorAll("h1, h2, h3, summary")].filter((h) => !h.closest("nav, footer, .rl-top, .rl-foot") && shown(h));
     const seen = new Set();
     return heads.map((h) => {
       const t = norm(h.innerText); if (!t || seen.has(t) || t.length > 80) return null; seen.add(t);
       const box = h.closest("details, section, article, fieldset, [data-group], li") || h.parentElement;
+      const det = h.closest("details");
+      const fold = det && det.id ? "#" + det.id : null;   // a closed fold is opened first (the guide opens stop.open)
       const p = [...box.querySelectorAll("p, li, dd, figcaption")].filter(shown).map((x) => norm(x.innerText)).find((x) => x.split(" ").length >= 5) || "";
-      return { h: t, tag: h.tagName, p, top: h.getBoundingClientRect().top + scrollY };
+      return { h: t, tag: h.tagName, p, fold, top: h.getBoundingClientRect().top + scrollY };
     }).filter(Boolean);
   })())`));
   // uniqueness at run time: chunkOf takes the first visible heading with that text
   let stops = found.filter((f) => !SKIP_HEAD.test(f.h) && f.tag !== "SUMMARY" || f.p).filter((f) => !SKIP_HEAD.test(f.h))
     .map((f, i) => {
       const say = sentences(f.p)[0] || "";
-      return { id: `s${i}`, kind: i === 0 ? "point" : "part", label: f.h, h: f.h, ...(say ? { say } : {}), line: say ? `${f.h}.` : `This part: ${f.h}.` };
+      return { id: `s${i}`, kind: i === 0 ? "point" : "part", label: f.h, h: f.h, ...(say ? { say } : {}), ...(f.fold ? { open: f.fold } : {}), };   // no line: the guide shows its prompt for the kind (a line that repeats the heading is a repeat)
     });
   const tool = TOOLS.has(key);
   stops = tool ? stops.slice(0, 3) : stops.slice(0, 10);

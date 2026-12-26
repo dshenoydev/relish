@@ -110,6 +110,71 @@ const BODIES = {
     const ft = feet(g, { xs: [-5, 2], y: -12, z: -1, c: "#9a6224" });
     return { top: 11, ey: 1, hands, feet: ft, w: 9, front: 7 };
   },
+  // laddoo: a round golden sweet ball, speckled with nut bits; face on the front
+  laddoo(g, pose) {
+    const R = 11;
+    g.ellipsoid(0, 0, 0, R, R - 1, R - 1, (x, y, z) => ((x * 73 + y * 151 + z * 37) % 23 === 0 ? jitter("#b8742a", x + y) : jitter("#f5c542", x * 5 + y * 11 + z * 3)));
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -R - 1, x1: R + 1, y: -3, z: -1, c: "#f5c542" });
+    const ft = feet(g, { xs: [-5, 2], y: -R, z: -1, c: "#e0a52a" });
+    return { top: R - 1, ey: 1, hands, feet: ft, w: R - 1, front: R - 1 };
+  },
+  // jalebi: a flat coil of syrup-bright spirals, the spiral bands in three oranges; face on the front of the disc
+  jalebi(g, pose) {
+    const RX = 12, RY = 11, RZ = 3;
+    g.ellipsoid(0, 0, 0, RX, RY, RZ, (x, y, z) => {
+      const r = Math.hypot(x / RX, y / RY), a = Math.atan2(y, x);
+      const band = Math.floor(r * 7 + a * 1.6) % 3;
+      return jitter(["#ff8a1f", "#ffa640", "#e5680d"][((band % 3) + 3) % 3], x * 3 + y * 5 + z);
+    });
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -RX - 1, x1: RX + 1, y: -3, z: 0, c: "#ff8a1f" });
+    const ft = feet(g, { xs: [-5, 2], y: -RY, z: -1, c: "#e5680d" });
+    return { top: RY, ey: 1, hands, feet: ft, w: RX, front: RZ };
+  },
+  // mochi: a soft white rice-cake, squashed, with a pale pink dusting on one shoulder
+  mochi(g, pose) {
+    g.ellipsoid(0, 0, 0, 11, 10, 9, (x, y, z) => (x > 3 && y > 3 && z > 0 ? jitter("#f6c6d0", x + y * 3) : jitter("#fbf7ef", x * 7 + y * 3 + z)));
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -12, x1: 12, y: -3, z: -1, c: "#fbf7ef" });
+    const ft = feet(g, { xs: [-5, 2], y: -11, z: -1, c: "#ece5d6" });
+    return { top: 10, ey: 1, hands, feet: ft, w: 11, front: 9 };
+  },
+  // samosa: a triangular pastry seen from the front (point up), golden with a darker crimped rim; face on the wide part
+  samosa(g, pose) {
+    for (let y = -9; y <= 10; y++) {
+      const hw = Math.round((13 * (10 - y)) / 19);
+      for (let x = -hw; x <= hw; x++) for (let z = -4; z <= 4; z++) {
+        const rim = Math.abs(x) >= hw - 1 || z === 4 || z === -4;
+        g.set(x, y, z, jitter(rim ? "#b9782a" : "#d9a14a", x * 9 + y * 4 + z));
+      }
+    }
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -8, x1: 8, y: -3, z: 0, c: "#d9a14a" });
+    const ft = feet(g, { xs: [-5, 2], y: -10, z: -1, c: "#b9782a" });
+    return { top: 10, ey: 1, hands, feet: ft, w: 6, front: 4 };
+  },
+  // popcorn: a cluster of cream puffs with a few butter-yellow ones; face on the big front puff
+  popcorn(g, pose) {
+    const puffs = [[0, 2, 0, 9], [-6, -4, 2, 6], [6, -4, 2, 6], [0, 8, -2, 5], [-3, -6, -3, 4]];
+    for (const [cx, cy, cz, r] of puffs) g.ellipsoid(cx, cy, cz, r, r, r, (x, y, z) => ((x + 2 * y + z) % 5 === 0 ? jitter("#f2c44a", x + y) : jitter("#fff3c4", x * 3 + y * 5 + z)));
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -11, x1: 11, y: -3, z: 0, c: "#fff3c4" });
+    const ft = feet(g, { xs: [-5, 2], y: -11, z: -1, c: "#e9d9a3" });
+    return { top: 11, ey: 1, hands, feet: ft, w: 10, front: 9 };
+  },
+  // pretzel: a fat brown twist-knot, a darker band running across it like the crossed strands, coarse salt on the shell
+  pretzel(g, pose) {
+    g.ellipsoid(0, 0, 0, 11, 9, 6, (x, y, z) => {
+      const band = Math.abs(((x + y) % 9 + 9) % 9 - 4) < 1.5;
+      if ((x * 31 + y * 17 + z * 7) % 13 === 0) return jitter("#fbf7ef", x + y);
+      return jitter(band ? "#6e3a17" : "#a8662f", x * 5 + y + z * 9);
+    });
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -12, x1: 12, y: -3, z: -1, c: "#a8662f" });
+    const ft = feet(g, { xs: [-5, 2], y: -9, z: -1, c: "#6e3a17" });
+    return { top: 9, ey: 1, hands, feet: ft, w: 11, front: 6 };
+  },
 };
 
 // a cap or helmet: the part of an ellipsoid above `cut`, resting on the head

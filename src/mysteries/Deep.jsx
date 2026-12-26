@@ -29,6 +29,7 @@ export default function Deep({ d }) {
   if (!d) return null;
   return (
     <div className="my-deep">
+      {d.care && <p className="my-note"><b>Care:</b> {typeof d.care === "string" ? d.care : "General information only; talk to a clinician about your own situation."}</p>}
       <p className="my-deep-why"><b>Why people argue:</b> {d.why}</p>
       <p className="my-deep-plain"><strong>{d.plain}</strong></p>
       {d.steps?.length > 0 && (

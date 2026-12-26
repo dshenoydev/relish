@@ -33,7 +33,7 @@ export default function Deep({ d }) {
       <p className="my-deep-plain"><strong>{d.plain}</strong></p>
       {d.steps?.length > 0 && (
         <ol className="my-steps" aria-label="How it works, step by step">
-          {d.steps.map((s, i) => <li key={i}><b>{s.t}</b><span>{s.d} <Src ids={s.src} src={d.sources} /></span></li>)}
+          {d.steps.map((s, i) => <li key={i}><b>{s.t}</b><div><Paras text={s.d}> <Src ids={s.src} src={d.sources} /></Paras></div></li>)}
         </ol>
       )}
       {LAYERS.filter(([k]) => d[k]?.d).map(([k, title]) => (

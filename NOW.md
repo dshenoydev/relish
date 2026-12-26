@@ -28,3 +28,9 @@
 
 ## Step-type check (independent reader, 90 sampled of 906)
 - 84 of 90 agree (93%). The six disagreements are borderline (set vs card, eat vs choose, shop vs stock, and similar). Each step still opens a sensible tool either way, so the data is left as typed. Report: `D:\scratch\relish-plan\work\check\CHECK-REPORT.md`. The 816 unsampled steps are unchecked.
+
+## Independent code review (not the author)
+- 5 important findings, all fixed in `b717049b`: two-tab overwrite, cache out of step with a refused save, one-tap "Clear everything" (now asks twice), drawing-only card could not be kept, focus lost between steps.
+- Minor fixed in the same commit: calendar UID follows the block (a moved block replaces its event), recipe load failure says so, saved fields are type-checked on load.
+- Not fixed, by choice: Finish does not change its own setting (M12, intent unclear); times past 22:00 are not clamped (M13); Devanagari typed text cannot match a dish (M7, needs a transliteration decision); the Google link `stz/etz` parameters are unverified (M5). Full list: `D:\scratch\relish-plan\work\review\REVIEW.md`.
+- Still to check in a browser: focus restoration when the sheet closes; the Google link parameters.

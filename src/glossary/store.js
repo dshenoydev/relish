@@ -5,6 +5,7 @@ const base = import.meta.env.BASE_URL || "/";
 let old, index;
 const cards = new Map();
 const labels = new Map(); // id -> first form, for "See also" chips
+let moved = {}; // an id the old glossary used -> the id the store gave that meaning (basket items, reference cards)
 
 const json = async (path) => {
   const r = await fetch(base + path);
@@ -14,7 +15,7 @@ const json = async (path) => {
 const fallback = () => (old ||= import("./data.js").then((m) => m.ENTRIES));
 
 export function loadIndex() {
-  return (index ||= json("terms/index.json").then((d) => d.entries, () => fallback().then((all) => all.map((e) => ({ id: e.id, kind: e.kind, forms: [e.term, ...(e.aliases || [])] })))).then((entries) => {
+  return (index ||= json("terms/index.json").then((d) => { moved = d.moved || {}; return d.entries; }, () => fallback().then((all) => all.map((e) => ({ id: e.id, kind: e.kind, forms: [e.term, ...(e.aliases || [])] })))).then((entries) => {
     for (const e of entries) labels.set(e.id, e.forms[0]);
     return entries;
   }));
@@ -23,7 +24,12 @@ export const labelOf = (id) => labels.get(id) || id.replace(/-/g, " ");
 
 const fromOld = (e) => e && ({ ...e, picture: e.image ? { src: e.image, alt: e.term, credit: e.imageCredit, page: e.imagePage } : null });
 
-export function loadCard(id) {
+/** the ids the old glossary used for this card (its own id first) */
+export const oldIdsOf = (id) => [id, ...Object.keys(moved).filter((k) => moved[k] === id)];
+
+export async function loadCard(id0) {
+  await loadIndex();
+  const id = moved[id0] || id0;
   if (!cards.has(id)) {
     cards.set(id, json(`terms/cards/${encodeURIComponent(id)}.json`).catch(() => fallback().then((all) => {
       const e = fromOld(all.find((x) => x.id === id));

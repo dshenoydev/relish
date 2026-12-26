@@ -1,0 +1,26 @@
+.enl { min-width: 0; }
+.enl-tap:not(.enl-big) svg[role="img"] { cursor: zoom-in; }
+.enl-btn { display: block; margin: 6px 0 0 auto; min-height: 36px; padding: 4px 12px; border: 1px solid currentColor; border-radius: 999px;
+  background: none; color: inherit; font: 600 13px/1.2 var(--rl-sans, system-ui, sans-serif); cursor: pointer; }
+.enl-cap { max-width: 720px; margin: 12px auto 0; font-size: 15px; line-height: 1.5; text-align: left; }
+
+.enl-big { position: fixed; inset: 0; z-index: 9990; overflow: auto; overscroll-behavior: contain; padding: 60px 12px 24px;
+  background: var(--rl-bg, #fbf7ee); color: var(--rl-ink, #1f2a24); }
+.enl-big > .enl-btn { position: fixed; top: 10px; right: 10px; margin: 0; min-height: 44px; z-index: 2; background: var(--rl-bg, #fbf7ee); }
+.enl-big > svg, .enl-big > figure > svg { display: block; width: min(1000px, 100%); height: auto; max-width: none; max-height: 70vh; margin: 0 auto; }
+.enl-big .dc-viewer { aspect-ratio: 1; width: min(100%, 68vh); max-height: none; margin: 0 auto; }
+.enl-big .map-svg { min-width: 900px; }
+.enl-big > .map-stage { overflow-x: auto; }
+.enl-big > .celldiag { overflow-x: auto; }
+.enl-big > .celldiag > svg { min-width: 640px; }
+.enl-big .yu-av { zoom: 1.8; margin-left: auto; margin-right: auto; }
+.enl-tap:not(.enl-big) [role="img"] { cursor: zoom-in; }
+/* the turnable 3D models (StructureView, nutrients/deep/Viewer): drag turns them, the button enlarges them */
+.enl:not(.enl-tap) canvas[role="img"] { cursor: grab; }
+.enl:not(.enl-tap) canvas[role="img"]:active { cursor: grabbing; }
+
+/* inside a word card the whole card grows instead: it keeps its own scroll and stacking */
+.gl-pop:has(.enl-big) { inset: 0 !important; width: auto; max-width: none; height: auto; max-height: none; border-radius: 0; transform: none; }
+.gl-pop .enl-big { position: static; padding: 0; background: none; color: inherit; overflow: visible; }
+.gl-pop .enl-big > .enl-btn { position: sticky; bottom: 8px; top: auto; margin: 8px 0 0 auto; background: var(--gl-bg, #fbf7ee); }
+.gl-pop .sv.enl-big > div:first-child { aspect-ratio: 1 !important; max-width: 68vh; margin: 0 auto; }

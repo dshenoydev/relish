@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Merge every term-card source into one store, one id per meaning.
-//   node scripts/glossary/build-store.mjs
+//   node scripts/glossary-terms/build-store.mjs
 // 1. each source found on disk is normalised into src/content/terms/NN-<source>.json (a missing source is skipped and
 //    its last normalised file, if any, is kept); 00-phosphatidylcholine.json is written elsewhere and only read here.
 // 2. all src/content/terms/*.json are merged in filename order (= priority) into public/terms/index.json and
-//    public/terms/cards/<id>.json. Also writes scripts/glossary/{conflicts,held,need-how}.json and src/glossary/quiet.json.
+//    public/terms/cards/<id>.json. Also writes scripts/glossary-terms/{conflicts,held,need-how}.json and src/glossary/quiet.json.
 // Source locations can be moved with RELISH_TEMP and RELISH_MOVE_REF.
 import fs from "node:fs";
 import path from "node:path";
@@ -13,8 +13,12 @@ import { execFileSync } from "node:child_process";
 import { SAME, DIFFERENT, FORM_OWNER, AMBIGUOUS, TERM, NOT_ALIAS } from "./merge-rules.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const TEMP = process.env.RELISH_TEMP || "C:/Temp";
-const MOVE_REPO = process.env.RELISH_MOVE_REPO || "D:/Users/ashenoy00000/.devin/relish-move-sleep/wt"; // read only, committed head
+// Outside sources (other sessions' folders) are read only with --refresh. Without it the committed, already
+// normalised src/content/terms/NN-*.json files are the input, so a build never depends on another folder.
+const at0 = (p) => path.join(path.dirname(fileURLToPath(import.meta.url)), p);
+const REFRESH = process.argv.includes("--refresh");
+const TEMP = REFRESH ? process.env.RELISH_TEMP || "C:/Temp" : at0("no-such-folder");
+const MOVE_REPO = REFRESH ? process.env.RELISH_MOVE_REPO || "D:/Users/ashenoy00000/.devin/relish-move-sleep/wt" : at0("no-such-folder"); // read only, committed head
 const MOVE_REF = process.env.RELISH_MOVE_REF || "move-sleep/worker";
 const at = (...p) => path.join(ROOT, ...p);
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8").replace(/^\uFEFF/, ""));
@@ -57,7 +61,7 @@ function structure(ref, alt, credit, licence) {
 function picture(c, term) {
   const p = c.picture;
   if (p && typeof p === "object") {
-    if (p.src) return { kind: p.kind || "image", src: p.src, alt: p.alt || term, credit: text(p.credit), licence: text(p.licence), page: text(p.page), ...(p.parts && { parts: p.parts }) };
+    if (p.src) return { kind: p.kind || "image", src: p.src, alt: p.alt || term, credit: text(p.credit), licence: text(p.licence), page: text(p.page), ...(p.caption && { caption: text(p.caption) }), ...(p.computed && { computed: true }), ...(p.parts && { parts: p.parts }) };
     if (p.kind === "structure") return structure(p.source, p.alt || term, p.credit, p.licence);
     if (p.type === "pubchem" && p.id) return structure(`CID ${p.id}`, term);
     return null;
@@ -122,6 +126,8 @@ function normalize(c) {
     picture: picture(c, term),
     flag,
     unresolved: arr(c.unresolved || inner.unresolved),
+    say: text(c.say), figure: text(c.figure),
+    ...(c.depth && typeof c.depth === "object" && { depth: c.depth }),
   };
   for (const [k, v] of Object.entries(out)) if (v === null || v === "" || (Array.isArray(v) && !v.length && !["aliases", "links"].includes(k))) delete out[k];
   return out;
@@ -135,6 +141,28 @@ const skipped = [];
 
 const live = tryJson(at("src/content/glossary.json"));
 if (live) emit("10-glossary.json", "src/content/glossary.json (live)", live.entries);
+
+// the live science entries (src/glossary/science.json): cards of their own, plus extra spellings for live cards
+{
+  const sci = tryJson(at("src/glossary/science.json"));
+  if (sci && live) {
+    const byId = new Map(live.entries.map((e) => [e.id, e]));
+    const extra = Object.entries(sci.extra || {}).filter(([id]) => byId.has(id)).map(([id, aliases]) => ({ id, aliasOf: id, term: byId.get(id).term, aliases }));
+    emit("11-science.json", "src/glossary/science.json (live)", [...sci.entries, ...extra]);
+  }
+}
+// molecule cards (molecules/*.json, written to D:/scratch/relish-depth/FORMAT.md): the term-card keys plus `depth`
+{
+  const dir = at("molecules");
+  const fix = (m) => (m && m.src && !/^(https?:|\/)/.test(m.src) ? { ...m, src: "/terms/" + m.src } : m);
+  const cards = fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort().map((x) => readJson(path.join(dir, x))) : [];
+  for (const c of cards) {
+    c.picture = fix(c.picture);
+    for (const l of c.depth?.layers || []) l.media = arr(l.media).map(fix);
+  }
+  if (cards.length) emit("15-molecules.json", "molecules/*.json (relish-molecules, second-read)", cards);
+  if (fs.existsSync(path.join(dir, "media"))) fs.cpSync(path.join(dir, "media"), at("public/terms/media"), { recursive: true });
+}
 
 for (const [n, name] of [["20", "lipids"], ["21", "cells"], ["22", "pathways"]]) {
   const file = `${TEMP}/relish-atlas/cards/cards-${name}.json`;
@@ -248,9 +276,9 @@ let quiet = null;
   else skipped.push(dir);
 }
 
-// second-read term cards and aliases (scripts/glossary/wave/*.checked.json)
+// second-read term cards and aliases (scripts/glossary-terms/wave/*.checked.json)
 {
-  const dir = at("scripts/glossary/wave");
+  const dir = at("scripts/glossary-terms/wave");
   const cards = [];
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".checked.json")).sort() : []) {
     for (const c of tryJson(path.join(dir, f)) || []) {
@@ -259,7 +287,7 @@ let quiet = null;
       else cards.push({ id: c.id, aliasOf: c.id, term: tryJson(at("public/terms/cards", `${c.id}.json`))?.term || c.id, aliases: c.aliases });
     }
   }
-  if (cards.length) emit("80-wave.json", "scripts/glossary/wave/*.checked.json", cards);
+  if (cards.length) emit("80-wave.json", "scripts/glossary-terms/wave/*.checked.json", cards);
 }
 
 // ---------------------------------------------------------------- merge
@@ -269,7 +297,7 @@ const byName = new Map(); // norm(term) -> store id
 const conflicts = [];
 const held = [];
 const perSource = [];
-const FIELDS = ["short", "why", "connotation", "how", "elsewhere", "picture", "flag"];
+const FIELDS = ["short", "why", "connotation", "how", "elsewhere", "picture", "flag", "say", "figure", "depth"];
 const pendingAlias = [];
 
 const termsDir = at("src/content/terms");
@@ -337,8 +365,8 @@ for (const [k, list] of claims) {
   forms.get(win.id).push(...win.spellings);
 }
 
-// "how it works" lines: only those a second reader passed (scripts/glossary/how/*.checked.json); never overwrites
-const howDir = at("scripts/glossary/how");
+// "how it works" lines: only those a second reader passed (scripts/glossary-terms/how/*.checked.json); never overwrites
+const howDir = at("scripts/glossary-terms/how");
 for (const f of fs.existsSync(howDir) ? fs.readdirSync(howDir).filter((x) => x.endsWith(".checked.json")).sort() : []) {
   for (const h of tryJson(path.join(howDir, f)) || []) {
     const cur = store.get(resolveId(h.id));
@@ -348,7 +376,7 @@ for (const f of fs.existsSync(howDir) ? fs.readdirSync(howDir).filter((x) => x.e
   }
 }
 // molecule pictures (PubChem structures in public/structures), only for cards that have no picture
-for (const p of tryJson(at("scripts/glossary/pictures.json")) || []) {
+for (const p of tryJson(at("scripts/glossary-terms/pictures.json")) || []) {
   const cur = store.get(p.id);
   if (cur && !cur.picture) cur.picture = p.picture;
 }
@@ -374,27 +402,45 @@ for (const e of store.values()) {
   e.unresolved = [...new Set([...(e.unresolved || []), ...missing])];
   for (const t of terms) refCount.set(t, (refCount.get(t) || 0) + 1);
 }
+// [[id|words]] marks inside depth layers: point at the id the store ended up with; a mark with no card becomes plain words
+const noCard = [];
+const marks = (s, owner) => String(s).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, id, label) => {
+  const r = resolveId(id.trim());
+  const to = store.has(r) && forms.has(r) ? r : formId.get(norm(id.replace(/-/g, " "))) || (label && formId.get(norm(label)));
+  if (to) return `[[${to}|${label || id.replace(/-/g, " ")}]]`;
+  noCard.push({ card: owner, id, words: label || id });
+  return label || id.replace(/-/g, " ");
+});
+for (const e of store.values()) {
+  if (!e.depth) continue;
+  e.depth = JSON.parse(JSON.stringify(e.depth));
+  for (const l of e.depth.layers || []) { if (l.skim) l.skim = marks(l.skim, e.id); l.body = arr(l.body).map((p) => marks(p, e.id)); }
+  for (const n of e.depth.notKnown || []) if (n.text) n.text = marks(n.text, e.id);
+}
+writeJson(at("scripts/glossary-terms/out/marks-without-card.json"), noCard);
 for (const e of [...store.values()].sort((a, b) => a.id.localeCompare(b.id))) {
   const { from, ...card } = e;
   for (const k of ["terms", "unresolved", "sources"]) if (!card[k]?.length) delete card[k];
   card.links ||= [];
+  if (from.some((x) => /^1[01]-/.test(x))) card.listed = true; // also on /glossary
   writeJson(path.join(outDir, `${e.id}.json`), card, 0);
   if (forms.has(e.id)) index.push({ id: e.id, forms: forms.get(e.id), kind: e.kind });
   else held.push({ source: from[0], id: e.id, why: "every spelling belongs to another card or is quieted" });
   if (!card.how) needHow.push(e);
 }
-writeJson(at("public/terms/index.json"), { version: 1, entries: index }, 0);
+const movedIds = Object.fromEntries([...idOf].filter(([k, v]) => !k.includes(":") && k !== v && store.has(v) && !store.has(k)));
+writeJson(at("public/terms/index.json"), { version: 1, entries: index, moved: movedIds }, 0);
 
 // need-how, ranked: how often other cards point at it, then how many sources carry it, body and nutrient first
 const rank = (e) => (refCount.get(e.id) || 0) * 10 + new Set(e.from).size + ({ body: 0.5, nutrient: 0.5, evidence: 0.3, food: 0.2 }[e.kind] || 0);
-writeJson(at("scripts/glossary/need-how.json"), needHow.sort((a, b) => rank(b) - rank(a) || a.id.localeCompare(b.id)).map((e) => e.id));
-writeJson(at("scripts/glossary/conflicts.json"), conflicts);
-writeJson(at("scripts/glossary/held.json"), held);
+writeJson(at("scripts/glossary-terms/need-how.json"), needHow.sort((a, b) => rank(b) - rank(a) || a.id.localeCompare(b.id)).map((e) => e.id));
+writeJson(at("scripts/glossary-terms/conflicts.json"), conflicts);
+writeJson(at("scripts/glossary-terms/held.json"), held);
 if (quiet) {
   for (const [page, ids] of Object.entries(quiet.skipCards)) quiet.skipCards[page] = [...new Set(ids.map(resolveId))];
   writeJson(at("src/glossary/quiet.json"), quiet);
 }
 
-console.table(perSource);
+if (!process.argv.includes('--quiet')) console.table(perSource);
 for (const s of skipped) console.log(`skipped (missing): ${s}`);
 console.log(`${store.size} cards, ${index.length} indexed, ${claims.size} forms, ${conflicts.length} conflicts, ${held.length} held, ${needHow.length} without "how", ${droppedLinks} internal links dropped (article not on this branch)`);

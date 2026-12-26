@@ -7,7 +7,7 @@
 import { lazy, Suspense, useEffect, useSyncExternalStore } from "react";
 import { useLocation } from "react-router-dom";
 import { openSource, closeSource, subscribe, getOpen } from "./store.js";
-import { closeAll } from "../glossary/Term.jsx"; // a source opened from inside a word card: the card closes, the panel takes over
+import { closeAll } from "../glossary/stack.js"; // a source opened from inside a word card: the card closes, the panel takes over
 import "./sources.css";
 
 const Panel = lazy(() => import("./SourcePanel.jsx"));

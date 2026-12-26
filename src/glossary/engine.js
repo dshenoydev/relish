@@ -10,11 +10,11 @@
 // rest of the control still works. In a short one (a tab, a chip, a menu item) the word stays part of the button and a
 // small "?" after it opens the card.
 const SVG_NS = "http://www.w3.org/2000/svg";
-const SKIP = "script,style,noscript,template,textarea,input,select,option,title,desc,pre:not(.ar2-prompt),code,gl-t,gl-w,.gl-w,.gl-chip,.gl-pop-term,.gl-vh,.rl-sr,.rl-lens,[inert],[contenteditable=true],[data-no-gloss]";
+const SKIP = "nav:not(.gl-trail),script,style,noscript,template,textarea,input,select,option,title,desc,pre:not(.ar2-prompt),code,gl-t,gl-w,.gl-w,.gl-chip,.gl-pop-term,.gl-vh,.rl-sr,.rl-lens,[inert],[contenteditable=true],[data-no-gloss]";
 const CONTROL = "a[href],button,summary,label,[role=button],[role=tab],[role=option],[role=menuitem],[role=link],[role=switch],[role=radio],[role=checkbox]";
 const LONG = 60;
 
-export function startEngine(find, onOpen) {
+export function startEngine(find, onOpen, { zoom = false } = {}) {
   const marked = new WeakMap(); // the emptied text node -> its wrapper
   const first = new Map(); // term id -> its first opener on screen (solid underline; repeats are faint)
   const queue = new Set();
@@ -82,7 +82,7 @@ export function startEngine(find, onOpen) {
       return;
     }
     if (root.nodeType !== Node.ELEMENT_NODE || root.localName === "gl-w" || root.localName === "gl-t") return;
-    zoomable(root);
+    if (zoom) zoomable(root);
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode());) {
       if (marked.has(n)) reseat(n); else if (n.length > 1) queue.add(n);

@@ -102,7 +102,7 @@ function FieldBody({ f }) {
   );
 }
 
-const brief = (t) => { const w = String(t || "").split(/\s+/); return w.length > 14 ? w.slice(0, 13).join(" ") + "…" : t; };
+const brief = (t) => { const w = String(t || "").split(/\s+/); return w.length > 10 ? w.slice(0, 9).join(" ") + "…" : t; };
 export default function FieldAtlas() {
   const [fid, setFid] = useState(DATA.fields[0].id);
   const f = DATA.fields.find((x) => x.id === fid);

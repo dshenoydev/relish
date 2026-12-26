@@ -13,6 +13,8 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const SKIP = "nav:not(.gl-trail),script,style,noscript,template,textarea,input,select,option,title,desc,pre:not(.ar2-prompt),code,gl-t,gl-w,.gl-w,.gl-chip,.gl-pop-term,.gl-vh,.rl-sr,.rl-lens,[inert],[contenteditable=true],[data-no-gloss]";
 const CONTROL = "a[href],button,summary,label,[role=button],[role=tab],[role=option],[role=menuitem],[role=link],[role=switch],[role=radio],[role=checkbox]";
 const LONG = 60;
+// what counts as "near" for a word with a limited sense: its paragraph, list item, heading, cell or small box
+const BLOCK = "p,li,h1,h2,h3,h4,h5,h6,dd,dt,td,th,figcaption,blockquote,summary,label,text,div";
 
 export function startEngine(find, onOpen, { zoom = false } = {}) {
   const marked = new WeakMap(); // the emptied text node -> its wrapper
@@ -55,7 +57,8 @@ export function startEngine(find, onOpen, { zoom = false } = {}) {
     const self = el.closest(".gl-pop")?.dataset.self;
     const off = el.closest("[data-skip-cards]")?.dataset.skipCards.split(" ");
     const text = node.data;
-    const hits = find(text).filter((h) => h.id !== self && !off?.includes(h.id));
+    const block = el.closest(BLOCK);
+    const hits = find(text, block ? block.textContent : text).filter((h) => h.id !== self && !off?.includes(h.id));
     if (!hits.length) return;
     const control = controlOf(el);
     const dot = !!control && control.textContent.trim().length < LONG;

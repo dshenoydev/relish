@@ -42,6 +42,25 @@ export const SAME = {
 };
 export const DIFFERENT = {};
 export const FORM_OWNER = {
+  // the everyday meaning of a common word wins over the special card that also claimed it (02-everyday.json)
+  "food": "food-word",
+  "foods": "food-word",
+  "human": "human-word",
+  "humans": "human-word",
+  "skin": "skin-word",
+  "skins": "skin-word",
+  "seed": "seed-word",
+  "seeds": "seed-word",
+  "race": "race-word",
+  "races": "race-word",
+  "work": "work-word",
+  "works": "work-word",
+  "gas": "gas-word",
+  "stock": "stock-word",
+  "law": "law-word",
+  "laws": "law-word",
+  "charity": "charity-word",
+  "charities": "charity-word",
   "blood glucose": "blood-sugar",
   "haem iron": "haem-iron",
   "heme iron": "haem-iron",

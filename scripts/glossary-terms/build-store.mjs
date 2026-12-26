@@ -11,14 +11,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { SAME, DIFFERENT, FORM_OWNER, AMBIGUOUS, TERM, NOT_ALIAS } from "./merge-rules.mjs";
+import { readSenses, ruleOf } from "./senses.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 // Outside sources (other sessions' folders) are read only with --refresh. Without it the committed, already
 // normalised src/content/terms/NN-*.json files are the input, so a build never depends on another folder.
 const at0 = (p) => path.join(path.dirname(fileURLToPath(import.meta.url)), p);
 const REFRESH = process.argv.includes("--refresh");
-const TEMP = REFRESH ? process.env.RELISH_TEMP || "C:/Temp" : at0("no-such-folder");
-const MOVE_REPO = REFRESH ? process.env.RELISH_MOVE_REPO || "D:/Users/ashenoy00000/.devin/relish-move-sleep/wt" : at0("no-such-folder"); // read only, committed head
+const TEMP = REFRESH ? process.env.RELISH_TEMP || at0("no-such-folder") : at0("no-such-folder");
+const MOVE_REPO = REFRESH ? process.env.RELISH_MOVE_REPO || at0("no-such-folder") : at0("no-such-folder"); // read only, committed head
 const MOVE_REF = process.env.RELISH_MOVE_REF || "move-sleep/worker";
 const at = (...p) => path.join(ROOT, ...p);
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8").replace(/^\uFEFF/, ""));
@@ -32,6 +33,8 @@ const text = (v) => (typeof v === "string" ? v.trim() : "");
 const slug = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const norm = (s) => String(s).toLowerCase().replace(/\bhaem/g, "heme").replace(/isation/g, "ization").replace(/[^\p{L}\p{N}]+/gu, " ").trim()
   .split(" ").map((w) => (w.length > 3 && w.endsWith("s") && !/(ss|is|us)$/.test(w) ? w.slice(0, -1) : w)).join(" ");
+
+const COMMON = new Set(fs.readFileSync(at0("common-words.txt"), "utf8").split(/\s+/).map((x) => x.toLowerCase()));
 
 const KINDS = new Set(["nutrient", "body", "food", "evidence", "habit", "culture"]);
 const KIND_MAP = { compound: "nutrient", form: "nutrient", cooking: "habit", method: "evidence", source: "evidence", database: "evidence", concept: "evidence", process: "body", condition: "body", symptom: "body", medicine: "body", drug: "body", "blood-test": "body", test: "body", term: "body" };
@@ -92,7 +95,8 @@ function normalize(c) {
   let term = text(c.term);
   const extra = [];
   const paren = term.match(/^(.*?)\s*\(([^)]*)\)$/);
-  if (paren) { term = paren[1]; if (paren[2].split(/\s+/).length <= 2) extra.push(paren[2]); }
+  if (paren) { term = paren[1]; // "Over (cricket)": a bracketed everyday word says which sense, it is not another name
+  if (paren[2].split(/\s+/).length <= 2 && !COMMON.has(paren[2].toLowerCase())) extra.push(paren[2]); }
   if (/^[a-z]+( [a-z]+)*$/.test(term)) term = term[0].toUpperCase() + term.slice(1);
   if (c.term === "pka") term = "pKa";
   term = TERM[slug(c.id)] || term;
@@ -151,7 +155,7 @@ if (live) emit("10-glossary.json", "src/content/glossary.json (live)", live.entr
     emit("11-science.json", "src/glossary/science.json (live)", [...sci.entries, ...extra]);
   }
 }
-// molecule cards (molecules/*.json, written to D:/scratch/relish-depth/FORMAT.md): the term-card keys plus `depth`
+// molecule cards (molecules/*.json, written to the relish-depth FORMAT.md): the term-card keys plus `depth`
 {
   const dir = at("molecules");
   const fix = (m) => (m && m.src && !/^(https?:|\/)/.test(m.src) ? { ...m, src: "/terms/" + m.src } : m);
@@ -385,6 +389,14 @@ for (const e of store.values()) {
   const first = (e.sources || []).find((x) => x.href);
   if (!e.links?.length && !e.terms?.length && first) e.links = [{ label: first.label || "Source", href: first.href }];
 }
+// the judged sense of each single word per card ("always" needs no rule); later files override earlier ones
+const judged = new Map();
+for (const r of readSenses(at0("senses"))) {
+  const rule = ruleOf(r.decision), key = `${r.word}\t${resolveId(r.id)}`;
+  if (rule) judged.set(key, rule); else judged.delete(key);
+}
+const senseById = new Map(); // id -> { word as written on the page, lowercased: rule }
+for (const [key, rule] of judged) { const [word, id] = key.split("\t"); if (!senseById.has(id)) senseById.set(id, {}); senseById.get(id)[word] = rule; }
 const formId = new Map([...forms].flatMap(([id, fs_]) => fs_.map((f) => [norm(f), id])));
 const outDir = at("public/terms/cards");
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -424,7 +436,10 @@ for (const e of [...store.values()].sort((a, b) => a.id.localeCompare(b.id))) {
   card.links ||= [];
   if (from.some((x) => /^1[01]-/.test(x))) card.listed = true; // also on /glossary
   writeJson(path.join(outDir, `${e.id}.json`), card, 0);
-  if (forms.has(e.id)) index.push({ id: e.id, forms: forms.get(e.id), kind: e.kind });
+  if (forms.has(e.id)) {
+    const senses = senseById.get(e.id);
+    index.push({ id: e.id, forms: forms.get(e.id), kind: e.kind, ...(senses && { senses }) });
+  }
   else held.push({ source: from[0], id: e.id, why: "every spelling belongs to another card or is quieted" });
   if (!card.how) needHow.push(e);
 }

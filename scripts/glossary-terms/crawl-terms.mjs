@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
-const GUARD = "D:/Users/ashenoy00000/.pycharm/Master_Session_Maker/global/resource-guard.ps1";
+const GUARD = process.env.RELISH_GUARD || ""; // optional script that exits 2 when this machine is too busy
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); if (i < 0) return d; const v = argv[i + 1]; argv.splice(i, 2); return v; };
 const flag = (k) => { const i = argv.indexOf(k); if (i >= 0) argv.splice(i, 1); return i >= 0; };
@@ -551,7 +551,7 @@ async function main() {
     if (halted()) { console.error("resource guard: HALT; not starting"); process.exit(2); }
     const require = createRequire(import.meta.url);
     let puppeteer;
-    try { puppeteer = require("puppeteer-core"); } catch { puppeteer = require("C:/Temp/tools/site-check/node_modules/puppeteer-core"); }
+    try { puppeteer = require("puppeteer-core"); } catch { puppeteer = require(process.env.RELISH_PUPPETEER || "puppeteer"); }
     puppeteer = puppeteer.default || puppeteer;
     const exe = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"].find((p) => fs.existsSync(p));
     const browser = await puppeteer.launch({ executablePath: exe, headless: true, protocolTimeout: 600000,

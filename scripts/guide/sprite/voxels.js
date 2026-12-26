@@ -80,6 +80,23 @@ const BODIES = {
     const ft = feet(g, { xs: [-5, 2], y: -RY - 1, z: -1, c: "#6f9a3a" });
     return { top, ey: 1, hands, feet: ft, w: RX, front: RZ };
   },
+  // cinnamon stick: a rolled bark quill, layers of tan and brown wound round a pale inner core, a cut tip at the top
+  cinnamon(g, pose) {
+    const RY = 13, RX = 8, RZ = 6;
+    g.ellipsoid(0, 0, 0, RX, RY, RZ, (x, y, z) => {
+      const ang = Math.atan2(z, x), groove = ((Math.round(ang * 2.5) + y) % 4 + 4) % 4 === 0;   // one dark spiral groove per turn of the roll
+      return jitter(groove ? "#5a2e16" : "#b8713e", x * 29 + y * 11 + z, 0.03);
+    });
+    for (let y = RY - 2; y <= RY; y++) for (let x = -RX; x <= RX; x++) for (let z = -RZ; z <= RZ; z++) {   // flatten the top into a quill end
+      if (y === RY && (x / RX) ** 2 + (z / RZ) ** 2 > 0.55) g.del(x, y, z);
+    }
+    for (let x = -5; x <= 5; x++) { const z = g.frontZ(x, -7); if (z !== null) g.set(x, -7, z + 1, jitter("#e8b982", x * 3)); }   // pale inner layer below the face
+    const top = g.topY(0, 0); g.set(0, top + 1, 0, "#f2d3a4");
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -RX - 1, x1: RX + 1, y: -3, z: -1, c: "#a0643a" });
+    const ft = feet(g, { xs: [-4, 2], y: -RY - 1, z: -1, c: "#7a4424" });
+    return { top, ey: 1, hands, feet: ft, w: RX, front: RZ };
+  },
   // star anise: an eight-pointed star of boat-shaped pods, a seed in each, face on the hub
   staranise(g, pose) {
     const R = 14, T = 3;
@@ -199,6 +216,19 @@ const COSTUMES = {
     for (let y = a.top - 4; y > a.ey + 2; y--) { const x = a.w; const z = g.frontZ(x, y); if (z !== null) g.set(x, y, z + 1, "#333"); }
     for (let t = 0; t < 24; t++) { const ang = (t / 24) * Math.PI * 2; const x = Math.round(-a.w * 0.5 + Math.cos(ang) * 3.4), y = Math.round(a.ey - 7 + Math.sin(ang) * 3.4); const z = g.frontZ(x, y); if (z !== null) g.set(x, y, z + 1, jitter("#2f8fbf", t)); }
     const hx = a.w - 2, hy = a.ey - 9; g.box(hx, hy - 2, a.front - 1, hx + 3, hy, a.front + 1, "#7a4bbf"); g.box(hx, hy + 1, a.front - 1, hx + 3, hy + 1, a.front + 1, "#f5f5f5");
+  },
+  // cricket: a white cap with a red band, and a wooden bat held in the right hand (no team, no badge)
+  cricket(g, a) {
+    cap(g, a, ["#f4f4f0", "#dcdcd4"]);
+    for (let x = -a.w; x <= a.w; x++) { const z = g.frontZ(x, a.top - 5); if (z !== null) g.set(x, a.top - 5, z + 1, "#c62f22"); }
+    const [hx, hy, hz] = a.hands[1];
+    g.box(hx + 1, hy - 1, hz - 1, hx + 2, hy + 7, hz + 1, "#d9a441");   // blade
+    g.box(hx + 1, hy - 3, hz, hx + 2, hy - 2, hz + 1, "#7a4424");        // handle
+  },
+  // running: a green and white sweatband across the forehead (no bib: it read as teeth)
+  running(g, a) {
+    const hy = a.ey + 5;
+    for (let x = -a.w - 2; x <= a.w + 2; x++) { const z = g.frontZ(x, hy); if (z !== null) g.set(x, hy, z + 1, jitter(Math.abs(x) % 4 === 1 ? "#f3f0e8" : "#2fb06a", x)); }
   },
   // swimming: a blue cap, goggles pushed up on the forehead (eyes stay visible), a striped float ring at the waist
   swimming(g, a) {

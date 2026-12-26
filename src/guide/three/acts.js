@@ -126,7 +126,7 @@ export const ACTS = {
   // ---- travelling (moves.js moves the guide; these are what its body does on the way; lengths match the moves)
   peek: { dur: 1.9, fn(p, t, k) {
     const hide = k * ease((1.5 - t) / 0.2), look = sin(clamp((t - 0.55) / 0.5) * PI * 2);
-    for (const S of ["L", "R"]) arm(p, S, hide, { up: 0.55, bend: 0.5 }); rot(p, "arm_" + S, 0, -side(S) * 1.15 * hide, 0);   // hands in front, on the edge
+    for (const S of ["L", "R"]) { arm(p, S, hide, { up: 0.55, bend: 0.5 }); rot(p, "arm_" + S, 0, -side(S) * 1.15 * hide, 0); }   // hands in front, on the edge
     rot(p, "body", 0.08 * hide, look * 0.18 * hide, 0);
     face(p, { oh: 0.35, brow: 0.9, lookX: look }, hide);
     const over = pulse(t, 1.38, 1.9, 0.14) * k;                                                      // and over it

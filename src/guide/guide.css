@@ -12,8 +12,15 @@
 [data-gd-key]:focus { outline: none; }
 [data-gd-key]:focus-visible { outline: 3px solid color-mix(in srgb, var(--rl-accent) 55%, transparent); outline-offset: 4px; border-radius: 6px; }
 /* the block in focus is lifted like a card under a lamp: the focus is obvious without making the rest unreadable */
+/* the section lifts a little while it is read: no ring, no slab. The sprite's brush (below) is the only mark. */
 [data-gd-chunk] { position: relative; z-index: 1; background-color: var(--rl-paper); border-radius: 14px;
-  box-shadow: 0 0 0 10px var(--rl-paper), 0 0 0 11px color-mix(in srgb, var(--rl-accent) 30%, transparent), 0 18px 40px -8px #0004; transition: box-shadow .25s ease; }
+  box-shadow: 0 6px 18px -14px #0005; transition: box-shadow .25s ease; }
+/* the brush stroke: one soft wash per line, behind the text (z-index -1 inside the section's stacking context) */
+:root, [data-world="real"] { --gd-mark: color-mix(in srgb, var(--rl-chart-3) 78%, var(--rl-paper)); }
+[data-world="cozy"] { --gd-mark: color-mix(in srgb, var(--rl-warm) 62%, var(--rl-paper)); }
+.gd-mark { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.gd-mark > span { will-change: transform; }
+.gd-mark > span { position: absolute; display: block; background: var(--gd-mark); }
 ::highlight(gd-say) { background-color: color-mix(in srgb, #ffd666 70%, transparent); color: var(--rl-ink); }
 
 .gd-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 900; }
@@ -24,9 +31,9 @@
 .gd-sprite.is-moving .gd-sprite-art { animation: gd-bob 2.6s ease-in-out infinite; }
 @keyframes gd-bob { 50% { transform: translateY(-3px); } }
 
-.gd-bubble { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: .5rem 2.4rem .5rem .75rem; border-radius: 14px;
-  background: var(--rl-paper); color: var(--rl-ink); border: 2px solid var(--rl-accent); box-shadow: 0 6px 18px #0002;
-  font: 500 .95rem/1.35 var(--rl-sans, system-ui), sans-serif; }
+.gd-bubble { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: .5rem 2.4rem .5rem .75rem; border-radius: 18px;
+  background: var(--rl-card, var(--rl-paper)); color: var(--rl-ink); border: 1px solid color-mix(in srgb, var(--rl-ink) 12%, transparent);
+  box-shadow: 0 10px 26px -12px #0005; font: 500 .95rem/1.35 var(--rl-sans, system-ui), sans-serif; }
 .gd-bubble::before { content: ""; position: absolute; bottom: 12px; width: 12px; height: 12px; background: var(--rl-paper); transform: rotate(45deg); }
 .gd-bubble[data-side="right"]::before { left: -8px; border-left: 2px solid var(--rl-accent); border-bottom: 2px solid var(--rl-accent); }
 .gd-bubble[data-side="left"]::before { right: -8px; border-right: 2px solid var(--rl-accent); border-top: 2px solid var(--rl-accent); }

@@ -16,6 +16,7 @@ import Sprite, { META_OF } from "./Sprite.jsx";
 import Look from "./Look.jsx";
 import { getLook, LOOK_EVENT } from "./look.js";
 import { plan, run, pictures, dipWord, sparkle } from "./moves.js";
+import { paintMark, clearMark } from "./mark.js";
 import CHEER from "./cheer.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden } from "../insights/nourish.js";
@@ -30,6 +31,8 @@ const SAFE = ".ar2-care, [data-gd-safe], .sf-card, .help-card";
 const VOICES = ["sister", "quick", "easy", "playful", "deep"];
 const PROMPT = { plan: "This week's plan, line by line.", point: "The point, in one line.", proof: "Here's how we know.", why: "What's going on underneath.",
   women: "What the research found for women.", part: "The line to remember here.", care: "Who to talk to, if you need it." };
+// the little flourish at the end of the stroke, in the body's own colour (a seed, a petal, a pinch of spice)
+const FLOURISH = { cardamom: "#8fbf6a", staranise: "#b5652f", turmeric: "#f0a52a", cinnamon: "#b8713e", clove: "#8a4a22", cumin: "#a8895c", mustard: "#c9892f", chilli: "#c62f22", vanilla: "#6b3d1e", peppercorn: "#4a3b2c", laddoo: "#f2c230", jalebi: "#f08a2a", mochi: "#f7f2ee", samosa: "#d9a04a", popcorn: "#fff3c4", pretzel: "#a0643a" };
 const isStill = () => typeof window !== "undefined" && (!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
   || Number(document.documentElement.dataset.calm || 0) >= 1 || document.documentElement.dataset.still !== undefined);
 const calmLevel = () => Number(document.documentElement.dataset.calm || 0);
@@ -257,17 +260,31 @@ function GuideInner() {
     clearTimers();
     place(true);
     try { view.key.focus({ preventScroll: true }); } catch { /* old browser */ }
-    let hl = null;
-    // the highlight is a live Range: if the text under it is re-rendered (a list item re-mounting after a turn change),
-    // the range collapses. Watch the block and draw the sentence again whenever its text changes.
-    const drawSay = () => {
-      if (!window.CSS?.highlights || !window.Highlight) return;
+    // the sprite's mark: a brush stroke behind the sentence (mark.js). ::highlight is the fallback when no rects come back.
+    // The range is live: if the text under it is re-rendered (a list item re-mounting after a turn change), draw again.
+    let hl = null, drawn = false;
+    const doMark = (silent) => {
       const r = rangeOf(view.key, view.sentence);
-      if (r) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); }
+      if (!r) return;
+      const quietStop = !!view.stop.safe;
+      const layer = paintMark(view.key, r, {
+        still: silent || quietStop || isStill(),
+        flourish: (host, x, y) => { const cr = host.getBoundingClientRect(); sparkle(x + cr.left + scrollX, y + cr.top + scrollY, isStill() || quietStop, FLOURISH[look.body] || "#ffd34d"); },
+      });
+      drawn = true;
+      if (!layer && window.CSS?.highlights && window.Highlight) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); }
     };
-    drawSay();
-    const watch = typeof MutationObserver === "undefined" ? null : new MutationObserver(() => drawSay());
+    // the page finishes moving first, then the mark (about 380 ms after the step opens, or at once when still)
+    later(() => doMark(false), isStill() ? 0 : 380);
+    // the mark itself is a child of the sentence's element: its own insertions must not start another paint
+    const watch = typeof MutationObserver === "undefined" ? null : new MutationObserver((recs) => {
+      const real = recs.some((r) => [...r.addedNodes, ...r.removedNodes].some((n) => !(n.classList?.contains("gd-mark"))) || r.type === "characterData");
+      if (drawn && real) doMark(true);
+    });
     watch?.observe(view.key, { childList: true, subtree: true, characterData: true });
+    // resize, a font change or an unfold moves the lines: draw the mark again in place, no motion
+    const relayout = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { if (drawn) doMark(true); });
+    relayout?.observe(document.body);
     // a line of encouragement at real moments only
     const n = stops.length, i = stops.indexOf(view.stop), words = (view.chunk.innerText || "").split(/\s+/).length;
     const moment = i === 0 && !resumed.current && visited.current.size === 0 ? "start" : resumed.current && visited.current.size === 0 ? "back"
@@ -300,7 +317,7 @@ function GuideInner() {
     }, still ? 0 : 700);
     sayRef.current = sayIt;
     if (voiced) stopVoice.current = sayIt();
-    return () => { clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
+    return () => { clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); relayout?.disconnect(); clearMark(view.key); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
   }, [view]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the bubble's size changes with its extra line: measure again so the sprite still stands on the words

@@ -91,7 +91,7 @@ function Nutrients({ items, landed, still, finalT }) {
   return (
     <div className="rp-nut" data-testid="rp-nutrients">
       <div className="rp-macros" role="group" aria-label="Macronutrients in grams">
-        {MACROS.map(([k, l]) => (<div key={k} className="rp-macro"><b><Roll v={t[k]} d={t[k] < 10 ? 1 : 0} still={still} /><small> g</small></b><span>{l}</span></div>))}
+        {MACROS.map(([k, l]) => (<div key={k} className="rp-macro"><b>{landed === 0 ? "–" : <Roll v={t[k]} d={t[k] < 10 ? 1 : 0} still={still} />}<small> g</small></b><span>{l}</span></div>))}
       </div>
       <div className="rp-micros">{rows.slice(0, 4).map(row)}</div>
       <details className="rp-more"><summary>All {rows.length} nutrients, strongest first</summary><div className="rp-micros">{rows.slice(4).map(row)}</div>
@@ -104,7 +104,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   const still = useStill();
   const root = useRef(null);
   const onScreen = useOnScreen(root);
-  const [dir, setDir] = useState(() => { try { const q = /[?&]dir=([abc])/.exec(location.search)?.[1]; return q || localStorage.getItem("relish-plate-dir") || "a"; } catch { return "a"; } });
+  const [dir, setDir] = useState(() => { try { const q = /[?&]dir=([abc])/.exec(location.search)?.[1]; return q || localStorage.getItem("relish-plate-dir") || "b"; } catch { return "b"; } });
   const showSwitch = typeof location !== "undefined" && (/[?&]dirs=1/.test(location.search) || /\.pages\.dev$|localhost|127\.0\.0\.1/.test(location.hostname));
   const prefs = useMemo(loadPrefs, []);
   const list = useMemo(() => {
@@ -231,7 +231,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
           </div>
           {mode === "browse" && zones.map(([k, z]) => { const c = zonePos(k, 0.3); return (
             <span key={k} className={"rp-slab" + (focus === k ? " is-focus" : "")} style={pos(c.x, c.y)}>{z.label}</span>); })}
-          {mode === "meal" && dir === "b" && zones.map(([k, z]) => { const c = polar((z.a0 + z.a1) / 2, 0.34); const lit = placed.some((it) => zoneOf(food(it.k)) === k); return (
+          {mode === "meal" && dir === "b" && zones.map(([k, z]) => { const c = polar((z.a0 + z.a1) / 2, 0.29); const lit = placed.some((it) => zoneOf(food(it.k)) === k); return (
             <span key={k} className={"rp-slab rp-slab-rest" + (lit ? " is-focus" : "")} style={pos(c.x, c.y)}>{z.label}</span>); })}
           {mode === "meal" && placed.map((it, i) => (
             <Chip key={it.id} k={it.k} cls={"rp-food" + (i === landed - 1 && !still ? " is-drop" : "")} style={pos(it.x, it.y)} />
@@ -257,6 +257,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
         <button type="button" onClick={() => { if (mode === "browse") { setMode("meal"); setPlaying(!still); } else setPlaying((v) => !v); }} aria-pressed={playing} disabled={still && mode === "meal"}>{playing ? "Pause" : mode === "browse" ? "Back to meals" : "Play"}</button>
         <button type="button" onClick={() => step(1)} aria-label="Next meal">Next ›</button>
         <button type="button" className="rp-use" onClick={useThis}>{has ? "Add these to my plate" : "Use this one"}</button>
+        {mode === "meal" && <button type="button" onClick={beginBrowse}>Browse foods</button>}
         <button type="button" className="rp-show" onClick={() => window.dispatchEvent(new Event("relish-showme"))}>Show me a month of meals</button>
       </div>
       <details className="rp-seeit rp-note"><summary>See the recipe</summary>

@@ -1,16 +1,36 @@
 {
  "page": "home",
  "route": "/",
+ "hand": true,
  "quiet": false,
- "generated": true,
  "stops": [
   {
-   "id": "s0",
+   "id": "intro",
    "kind": "point",
-   "label": "Whole foods, explained with evidence.",
-   "h": "Whole foods, explained with evidence.",
-   "say": "Short reads, a nutrient guide and a plate builder; every claim cited, no supplements, no ads.",
-   "line": "Whole foods, explained with evidence.."
+   "label": "Start here",
+   "chunk": "header.home-head",
+   "line": "Every claim here is cited. Start anywhere."
+  },
+  {
+   "id": "search",
+   "kind": "part",
+   "label": "Search",
+   "chunk": "div.fd.home-search",
+   "line": "Type what brings you here. Nothing leaves your browser."
+  },
+  {
+   "id": "how",
+   "kind": "part",
+   "label": "How it works",
+   "chunk": "section.rl-wrap",
+   "line": "Four short routes in. Pick the one that fits."
+  },
+  {
+   "id": "cards",
+   "kind": "part",
+   "label": "The cards",
+   "chunk": "div.home-grid",
+   "line": "Each card opens a different kind of read."
   }
  ]
 }

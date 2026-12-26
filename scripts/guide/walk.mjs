@@ -13,7 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 const w = +W, h = w < 600 ? 800 : 900;
 const c = await open({ w, h });
 await c.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
-const q = "?tour=0&intros=0&boot=0&tabintro=0";
+const q = "?tour=0&intros=0&boot=0&tabintro=0&start=0";
 await c.go(B + "/glossary" + q, 1500);
 await c.ev(`localStorage.clear(); localStorage.setItem('relish.world','${world}'); localStorage.setItem('relish.guide','on'); localStorage.setItem('relish.tour.v1', JSON.stringify({off:1}));`);
 await c.go(B + route + q, 4500);
@@ -32,8 +32,11 @@ const probe = `(() => {
     const er = r(el);
     if (er.bottom < 0 || er.top > innerHeight) continue;
     // the letters themselves (a range's boxes), not the element's line boxes with their empty leading
-    const rg = document.createRange(); rg.selectNodeContents(el);
-    const glyphs = [...rg.getClientRects()].filter((g) => g.width > 1);
+    // only the text nodes' own boxes: a range over the element also returns its block children's boxes (a list item's padding), which are not letters
+    const glyphs = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let tn = tw.nextNode(); tn; tn = tw.nextNode()) { if (!tn.nodeValue.trim()) continue; const rr = document.createRange(); rr.selectNodeContents(tn); glyphs.push(...rr.getClientRects()); }
+    glyphs.splice(0, glyphs.length, ...glyphs.filter((g) => g.width > 1));
     for (const [n, x] of [['bubble', bub], ['sprite', spr]]) if (x && r(x).width && glyphs.some((g) => hit(shrink(r(x), n), g))) { const g = glyphs.find((g) => hit(shrink(r(x), n), g)), q = r(x); covered.push(n + ': ' + el.innerText.slice(0, 40) + ' [' + [q.left, q.top, q.right, q.bottom].map(Math.round) + ' vs ' + [g.left, g.top, g.right, g.bottom].map(Math.round) + ']'); break; }
   }
   function shrink(b, n) { const p = n === 'sprite' ? 4 : 0; return { left: b.left + p, right: b.right - p, top: b.top + p, bottom: b.bottom - p }; }
@@ -60,6 +63,7 @@ const probe = `(() => {
     covered: covered.slice(0, 3), barCalm: hit(r(bar), r(calm)),
     overflow: Math.max(document.documentElement.scrollWidth, innerWidth) - ${w}, worst: +worst.toFixed(2), worstTxt,
     focusInKey: !!key && (document.activeElement === key || key.contains(document.activeElement)),
+    active: (document.activeElement?.tagName || '') + '.' + String(document.activeElement?.className || '').slice(0, 24), keyTag: key ? key.tagName + '.' + String(key.className).slice(0, 24) : null,
     hl: !!(window.CSS?.highlights?.get('gd-say')),
   };
 })()`;
@@ -82,7 +86,7 @@ for (let i = 0; i < total + 1; i++) {
   if (s.barCalm) bad.push(`${tag}: bar touches the calm button`);
   if (s.overflow > 1) bad.push(`${tag}: sideways scroll ${s.overflow}px`);
   if (s.worst < 4.5) bad.push(`${tag}: softened text ${s.worst}:1 (${s.worstTxt})`);
-  if (!s.focusInKey) bad.push(`${tag}: keyboard focus not on the sentence`);
+  if (!s.focusInKey) bad.push(`${tag}: keyboard focus not on the sentence (active ${s.active}, key ${s.keyTag})`);
   if (shots && (i < 2 || i === 4 || i === total - 1)) await c.shot(`${out}/${route.replace(/\W+/g, "_")}-${w}-${world}-${i + 1}.png`);
   await c.ev(`document.querySelector('.gd-next').click()`);
 }

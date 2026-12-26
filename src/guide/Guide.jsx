@@ -227,7 +227,8 @@ function GuideInner() {
     const f2 = [...all2.getClientRects()].find((r) => r.width > 2) || view.key.getBoundingClientRect();   // after the gap
     const lineTop = f2.top + scrollY;
     const x = feetX - cell / 2 + scrollX, y = lineTop - cell * m.feet - 1;
-    const bx = right ? x + bodyR + 6 : x + bodyL - 6 - bw, by = lineTop - bh - 8;
+    // keep the bubble on screen: a 150 px floor can run past a narrow edge, and a bubble must not widen the page
+    const bx = Math.min(Math.max(right ? x + bodyR + 6 : x + bodyL - 6 - bw, scrollX + 8), scrollX + vw - 8 - bw), by = lineTop - bh - 8;
     return { x, y, bx, by, right, range: onFirst(startRect) ? range : null };
   }, [view, cell, m]);
 
@@ -257,7 +258,16 @@ function GuideInner() {
     place(true);
     try { view.key.focus({ preventScroll: true }); } catch { /* old browser */ }
     let hl = null;
-    if (window.CSS?.highlights && window.Highlight) { const r = rangeOf(view.key, view.sentence); if (r) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); } }
+    // the highlight is a live Range: if the text under it is re-rendered (a list item re-mounting after a turn change),
+    // the range collapses. Watch the block and draw the sentence again whenever its text changes.
+    const drawSay = () => {
+      if (!window.CSS?.highlights || !window.Highlight) return;
+      const r = rangeOf(view.key, view.sentence);
+      if (r) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); }
+    };
+    drawSay();
+    const watch = typeof MutationObserver === "undefined" ? null : new MutationObserver(() => drawSay());
+    watch?.observe(view.key, { childList: true, subtree: true, characterData: true });
     // a line of encouragement at real moments only
     const n = stops.length, i = stops.indexOf(view.stop), words = (view.chunk.innerText || "").split(/\s+/).length;
     const moment = i === 0 && !resumed.current && visited.current.size === 0 ? "start" : resumed.current && visited.current.size === 0 ? "back"
@@ -290,13 +300,22 @@ function GuideInner() {
     }, still ? 0 : 700);
     sayRef.current = sayIt;
     if (voiced) stopVoice.current = sayIt();
-    return () => { clearTimers(); stopVoice.current?.(); stopVoice.current = null; if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
+    return () => { clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
   }, [view]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the bubble's size changes with its extra line: measure again so the sprite still stands on the words
   const placeRef = useRef(null);
   placeRef.current = place;
   useLayoutEffect(() => { if (view) place(false); }, [extra, done]);  // eslint-disable-line react-hooks/exhaustive-deps
+  // the bubble can grow after it was measured (a greeting line, a late word): measure again so it never sits on the text
+  useEffect(() => {
+    const b = bubble.current;
+    if (!view || !b || typeof ResizeObserver === "undefined") return undefined;
+    let last = b.offsetHeight;
+    const ro = new ResizeObserver(() => { const h = b.offsetHeight; if (h !== last) { last = h; placeRef.current?.(false); } });
+    ro.observe(b);
+    return () => ro.disconnect();
+  }, [view]);
 
   // keep everything in place when the page reflows (fonts, pictures, a word card opening)
   useEffect(() => {
@@ -470,7 +489,7 @@ const norm = (t) => (t || "").replace(/\s+/g, " ").trim();
 const shown = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).display === "none") return false; return true; };
 function headingOf(text) {
   const want = norm(text);
-  return [...document.querySelectorAll("main h1, main h2, main h3, main summary, main legend")].find((h) => norm(h.innerText) === want && shown(h)) || null;
+  return [...document.querySelectorAll("h1, h2, h3, summary, legend")].find((h) => !h.closest("nav, footer, .rl-top, .rl-foot") && norm(h.innerText) === want && shown(h)) || null;
 }
 function chunkOf(stop) {
   if (stop.chunk) return document.querySelector(stop.chunk);

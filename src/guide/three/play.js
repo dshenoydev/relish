@@ -274,11 +274,16 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
       await time.tween(700);
     } else if (kind === "balance") {
       lift();
-      const { x, y } = main.home, foot = main.height / 2, from = { ...pos };
-      await time.tween(1900, (u) => {
-        const a = Math.sin(u * 17) * 0.16 * Math.sin(u * Math.PI);
+      const { x, y } = main.home, foot = main.height / 2;
+      // feet right on top of the ink, wherever this typeface puts it
+      const perch = y - foot - size * 0.875 + size * 0.025, was = pos.y;
+      await time.tween(200, (u) => { pos.y = mix(was, perch, u * u); put(); });
+      pop(main);
+      const from = { ...pos };
+      await time.tween(2000, (u) => {
+        const a = Math.sin(u * 17) * 0.27 * Math.sin(u * Math.PI);
         main.at.rz = a; main.at.x = x - Math.sin(a) * foot; main.at.y = y + (1 - Math.cos(a)) * foot;
-        stage.turn.z = a * 1.5; pos.x = from.x - Math.sin(a) * size * 0.14; put();
+        stage.turn.z = a; pos.x = from.x - Math.sin(a) * (main.height + size * 0.05); pos.y = from.y + (1 - Math.cos(a)) * main.height; put();
       });
       stage.turn.z = 0; stage.play("cheer"); await time.tween(1400);
     } else if (kind === "dust") {

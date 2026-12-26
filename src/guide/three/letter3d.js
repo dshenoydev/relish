@@ -74,7 +74,7 @@ export function makeLetter(ch, style) {
     shapes.push(s);
   });
   const em = parseFloat(style.fontSize), depth = em * 0.16;
-  const geo = new ExtrudeGeometry(shapes, { depth, bevelEnabled: true, bevelThickness: em * 0.025, bevelSize: em * 0.012, bevelSegments: 2, curveSegments: 4 });
+  const geo = new ExtrudeGeometry(shapes, { depth, bevelEnabled: true, bevelThickness: em * 0.025, bevelSize: em * 0.012, bevelOffset: -em * 0.012, bevelSegments: 2, curveSegments: 4 });
   geo.translate(0, 0, -depth / 2);
   const colour = new Color(style.color);
   // the face is unlit, so at rest it is exactly the colour of the text; the sides catch the light as it turns

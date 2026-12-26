@@ -20,7 +20,7 @@ import CHEER from "./cheer.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden } from "../insights/nourish.js";
 import VoiceChooser from "./VoiceChooser.jsx";
-import { speak as speakText, supported as voiceSupported, watchVoices } from "./voice.js";
+import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 import "./guide.css";
 
 const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at";
@@ -108,7 +108,7 @@ function GuideInner() {
   const [speaking, setSpeaking] = useState(false);
   const [voices, setVoices] = useState([]);
   const [choosing, setChoosing] = useState(false);
-  const stopVoice = useRef(null);
+  const stopVoice = useRef(null), sayRef = useRef(null);
   useEffect(() => (voice ? watchVoices(setVoices) : undefined), [voice]);
   const [extra, setExtra] = useState("");            // encouragement or points line
   const [editing, setEditing] = useState(false);
@@ -264,17 +264,33 @@ function GuideInner() {
       : i === Math.floor(n / 2) && n > 5 ? "half" : view.stop.kind === "part" && words > 150 ? "long" : "";
     setExtra(moment && !view.stop.safe ? cheerFor(moment, quiet) : "");
     const still = isStill();
+    // speak the sentence: mouth opens and closes with each word, the spoken word is lit on the page
+    const sayIt = () => {
+      const whole = window.CSS?.highlights && window.Highlight ? rangeOf(view.key, view.sentence) : null;
+      const same = whole && whole.toString() === view.sentence;
+      let t = 0;
+      return speakText(view.sentence, {
+        voices, calm: !!view.stop.safe,
+        onstart: () => setSpeaking(true),
+        onend: () => { setSpeaking(false); clearTimeout(t); setPose("idle"); window.CSS?.highlights?.delete("gd-word"); },
+        onword: (i, len) => {
+          if (!isStill()) { setPose("speak"); clearTimeout(t); t = setTimeout(() => setPose("idle"), 160); }
+          const r = same ? subRange(whole, i, len) : null;
+          if (r) CSS.highlights.set("gd-word", new window.Highlight(r));
+        },
+      });
+    };
     const talkMs = Math.min(2400, 500 + view.line.split(/\s+/).length * 140);
+    const voiced = voice && voiceSupported();   // with sound on, the mouth follows the voice instead of a timer
     later(() => {
-      if (still) { setPose("idle"); return; }
+      if (still || voiced) { setPose("idle"); return; }
       let flip = 0; const id = setInterval(() => setPose(flip++ % 2 ? "idle" : "speak"), 150);
       timers.current.push(id);
       later(() => { clearInterval(id); setPose("idle"); }, talkMs);
     }, still ? 0 : 700);
-    if (voice && voiceSupported()) {
-      stopVoice.current = speakText(view.sentence, { voices, calm: !!view.stop.safe, onstart: () => setSpeaking(true), onend: () => setSpeaking(false) });
-    }
-    return () => { clearTimers(); if (hl) CSS.highlights.delete("gd-say"); };
+    sayRef.current = sayIt;
+    if (voiced) stopVoice.current = sayIt();
+    return () => { clearTimers(); stopVoice.current?.(); stopVoice.current = null; if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
   }, [view]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the bubble's size changes with its extra line: measure again so the sprite still stands on the words
@@ -322,6 +338,7 @@ function GuideInner() {
   const go = (i) => {
     if (!stops.length) return;
     move.current?.finish();                                  // Next always answers at once
+    stopVoice.current?.(); stopVoice.current = null;         // and the voice stops at once
     if (i > at) { finishPart(stop); visited.current.add(stop.id); }
     if (i >= stops.length) {
       setDone(true);
@@ -395,7 +412,7 @@ function GuideInner() {
             )}
             {voice && choosing && (
               <VoiceChooser voices={voices} onVoices={setVoices} onClose={() => setChoosing(false)}
-                onHear={() => { stopVoice.current = speakText(view.sentence, { voices, calm: !!view.stop.safe, onstart: () => setSpeaking(true), onend: () => setSpeaking(false) }); }} />
+                onHear={() => { stopVoice.current?.(); stopVoice.current = sayRef.current?.() || null; }} />
             )}
             {view.stop.tool && !done && <button type="button" className="gd-try" onClick={() => setPaused(true)}>Try it</button>}
           </div>

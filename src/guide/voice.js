@@ -63,7 +63,7 @@ export function chosen(voices, lang = pageLang()) {
 }
 
 // speak(text, hooks): returns a stopper. calm = steadier pace for the sensitive pages.
-export function speak(text, { voices = [], onstart, onend, calm = false } = {}) {
+export function speak(text, { voices = [], onstart, onend, onword, calm = false } = {}) {
   if (!supported()) return () => {};
   const ss = window.speechSynthesis;
   ss.cancel();
@@ -72,9 +72,25 @@ export function speak(text, { voices = [], onstart, onend, calm = false } = {}) 
   if (v) { u.voice = v; u.lang = v.lang; } else u.lang = pageLang();
   u.rate = savedRate() * (calm ? 0.92 : 1);
   u.onstart = () => onstart?.();
+  u.onboundary = (e) => { if (e.name === "word" || e.name === undefined) onword?.(e.charIndex, e.charLength || (text.slice(e.charIndex).match(/^\S+/) || [""])[0].length); };
   u.onend = u.onerror = () => onend?.();
   ss.speak(u);
   return () => { ss.cancel(); onend?.(); };
 }
 
 export const label = (v) => `${v.name.replace(/^(Microsoft|Google)\s+/i, "")} · ${v.lang}${/natural|neural|online|premium|enhanced/i.test(v.name) ? " · high quality" : ""}`;
+
+// A Range over the word at [start, start+len) of the text a Range covers (null if the page text and the spoken text differ).
+export function subRange(range, start, len) {
+  if (!range) return null;
+  const root = range.commonAncestorContainer, w = document.createTreeWalker(root.nodeType === 3 ? root.parentNode : root, NodeFilter.SHOW_TEXT);
+  let pos = 0, out = null; const r = document.createRange();
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    if (!range.intersectsNode(n)) continue;
+    const s = n === range.startContainer ? range.startOffset : 0, e = n === range.endContainer ? range.endOffset : n.length, l = e - s;
+    if (!out && start < pos + l) { r.setStart(n, s + start - pos); out = true; }
+    if (out && start + len <= pos + l) { r.setEnd(n, s + start + len - pos); return r; }
+    pos += l;
+  }
+  return null;
+}

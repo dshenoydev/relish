@@ -1,6 +1,7 @@
 // The first visit, walked like a newcomer: node first.mjs BASE WIDTH WORLD OUTDIR
 // Asserts: 3 options at first, the suggested one only on everyday questions, More reveals, Back undoes, safety check
-// shows every option, Skip closes and it does not come back, keyboard works, nothing overflows.
+// shows every option, the last answer lands on a page that says why, Skip closes and it does not come back, keyboard
+// works, nothing overflows.
 import { open, sleep } from "./cdp.mjs";
 import fs from "node:fs";
 const [, , B, W, world, out] = process.argv; fs.mkdirSync(out, { recursive: true });
@@ -16,8 +17,17 @@ await click("lose some weight"); await sleep(900); s = await st(); console.log("
 await click("Back"); await sleep(400); s = await st(); ok(s.opts.length === 7, "back restores More");
 await click("health number"); await sleep(900); s = await st(); console.log("health", s); ok(s.opts.length === 3 && s.on === 0, "health never pre-selected"); await shot("4-health");
 await click("Back"); await sleep(300); await click("day to day"); await sleep(1500); s = await st(); ok(s.opts.length === 3 && s.on === 1, "everyday hard"); await shot("5-everyday");
-await click("Continue"); await sleep(1500); s = await st(); console.log("answer", s); await shot("6-answer"); ok(/Decide once/.test(s.h), "answer");
-await click("Take me to Relish"); await sleep(700); ok(!(await st()).h, "closes"); await c.go(B + "/", 2500); ok(!(await st()).h, "does not come back");
+// the last answer lands on the page that fits it, and that page says why (src/first/Arrival.jsx); nothing pops up beside the note
+await click("Continue"); await sleep(3200); await shot("6-landed");
+const land = JSON.parse(await c.ev(`JSON.stringify({path:location.pathname,q:!!document.querySelector('.fv-overlay'),note:document.querySelector('.fv-arrive')?.innerText||'',top:document.querySelector('.fv-arrive')?.getBoundingClientRect().top,tour:!!document.querySelector('.tt'),ask:!!document.querySelector('.rl-ask'),card:!!document.querySelector('.xmas-card,.fx-card'),intro:!!document.querySelector('.ti')})`)); console.log("landed", land);
+ok(land.path === "/articles/easy-default-meals" && !land.q, "lands on the article");
+ok(/You said/.test(land.note) && /Decide once/.test(land.note) && land.top === 0, "the page says why, at its top");
+ok(!land.tour && !land.ask && !land.card && !land.intro, "nothing else on screen beside the note");
+await c.go(B + "/", 2500); ok(!(await st()).h, "does not come back");
+// a sensitive answer: the help card is in the landing note, in full
+await c.ev(`localStorage.removeItem('relish.start');sessionStorage.clear()`); await c.go(B + "/", 2500); await click("More:"); await sleep(300); await click("relationship with food"); await sleep(700);
+await click("Show"); await sleep(300); await click("Once I start"); await sleep(3200); await shot("7-landed-sensitive");
+const safe = await c.ev(`(document.querySelector('.fv-arrive-safe')?.innerText||'')+' @ '+location.pathname`); console.log("sensitive", safe.replace(/\n/g, " ").slice(0, 160)); ok(/\d{3}/.test(safe) || safe.length > 40, "help card shown on a sensitive landing");
 await c.ev(`localStorage.removeItem('relish.start')`); await c.go(B + "/", 2500); ok(await c.ev("document.activeElement.tagName") === "H1", "focus on the question");
 await c.ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`); await sleep(600); ok(!(await st()).h && !(await c.ev("document.getElementById('root').inert")), "Esc closes");
 console.log(bad.length ? "FAIL " + bad.join("; ") : "PASS", "errors", c.errs.slice(0, 3)); await c.close();

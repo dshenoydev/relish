@@ -31,6 +31,7 @@ export const MORE_LINKS = [
   ["/glossary", "info", "Glossary"],
   ["/for", "people", "Pages by audience"],
   ["/play", "play", "Arcade"],
+  ["/festivities", "spark", "Festivities"],
   ["/active", "spark", "Active mode"],
   ["/account", "user", "Account"],
 ];

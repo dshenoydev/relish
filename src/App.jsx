@@ -42,6 +42,7 @@ const CertTrack = lazy(() => import('./certified/TrackPage'));
 const CertCompare = lazy(() => import('./certified/Compare'));
 const SurveyPage = lazy(() => import('./survey/SurveyPage'));
 import Christmas from './christmas/Christmas.jsx';
+import Gate from './first/Gate.jsx';   // the first visit: one path, then one thing at a time (src/ui/turns.js)
 const NutrientsIndex = lazy(() => import('./nutrients/NutrientsIndex'));
 const NutrientPage = lazy(() => import('./nutrients/NutrientPage'));
 const PlatePage = lazy(() => import('./plate/PlatePage'));
@@ -52,6 +53,7 @@ const AccountPage = lazy(() => import('./account/AccountPage'));
 const PrivacyPage = lazy(() => import('./account/PrivacyPage'));
 const BodyPage = lazy(() => import('./body/BodyPage'));
 const ActivePage = lazy(() => import('./active/ActivePage'));
+const FestivitiesPage = lazy(() => import('./festivities/FestivitiesPage.jsx'));   // the Festivities tab (src/festivities)
 // resumes account sync on any page for a device that is already signed in; compiles to nothing with VITE_ACCOUNTS off
 bootAccounts();
 const loading =<div className="rl-page" style={{ padding: 48 }} aria-busy="true" />;
@@ -75,6 +77,7 @@ export default function App() {
     <Calm />
     <ReadMarks />
     <Christmas card={pathname === "/"} />
+    <Gate />
     <Routes>
       <Route path="/" element={L(<Home />)} />
       <Route path="/home-next" element={L(<HomeNext />)} />
@@ -123,6 +126,8 @@ export default function App() {
       {/* shelved (docs/shelf.md): old links land on the home page; the page code stays in src/body */}
       <Route path="/body" element={<Navigate to="/" replace />} />
       <Route path="/active" element={L(<ActivePage />)} />
+      <Route path="/festivities" element={L(<FestivitiesPage />)} />
+      <Route path="/festivities/:id" element={L(<FestivitiesPage />)} />
       {/* v2 retires the scroll story as a landing page (docs/v2-plan.md); v1 keeps it */}
       <Route path="/story" element={<Navigate to="/" replace />} />
     </Routes>

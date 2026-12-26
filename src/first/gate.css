@@ -1,0 +1,27 @@
+/* Loaded with the app (tiny): the first-visit backdrop, so the home page never flashes before the path, and the landing note. */
+:root, [data-world="real"] { --fv-bg: radial-gradient(circle at 50% 40%, #ffffff 0, #f3f4ee 62%, #e3e9de 100%); --fv-ease: cubic-bezier(.16, .84, .3, 1); }
+[data-world="cozy"] { --fv-bg: radial-gradient(circle at 50% 40%, #fffaf2 0, #ffecd6 60%, #ffd9b6 100%); --fv-ease: cubic-bezier(.25, 1.4, .4, 1); }
+.fv-wait { position: fixed; inset: 0; z-index: 95; background: var(--fv-bg); }
+
+/* The landing note: in the page's own flow, above everything, so it covers nothing. */
+.fv-arrive { position: relative; z-index: 1; background: var(--rl-accent-soft, #e8f1ea); color: var(--rl-ink, #16211b); border-bottom: 2px solid var(--rl-accent, #1f4d3c); font-family: var(--rl-sans, Manrope, system-ui, sans-serif); animation: fv-arrive .5s .25s both; }
+.fv-arrive-in { max-width: 44rem; margin: 0 auto; padding: 16px 20px 14px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 14px; align-items: start; }
+.fv-arrive-pic { grid-row: span 2; width: 64px; height: 64px; }
+.fv-arrive-said { margin: 0; font: 600 14.5px/1.35 var(--rl-sans, Manrope, system-ui, sans-serif); color: var(--rl-muted, #4d5a4f); }
+.fv-arrive-said q { color: var(--rl-ink, #16211b); quotes: "“" "”"; }
+.fv-arrive-why { margin: 0; font: var(--rl-head-weight, 400) 21px/1.25 var(--rl-serif, Newsreader, Georgia, serif); text-wrap: balance; }
+.fv-arrive-why b { font-weight: 600; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--rl-accent, #1f4d3c) 24%, transparent) 62%); }
+.fv-arrive-more { grid-column: 1 / -1; display: grid; gap: 10px; }
+.fv-arrive-more p { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.fv-arrive-safe { padding: 12px 16px; border-radius: var(--rl-radius, 12px); border: 2px solid var(--rl-low, #b3261e); background: var(--rl-card, #fff); color: var(--rl-ink, #16211b); line-height: 1.45; }
+.fv-arrive-safe ul { margin: 6px 0 0; padding-left: 18px; } .fv-arrive-safe a { color: inherit; }
+.fv-arrive-care { padding: 10px 14px; border-radius: var(--rl-radius-sm, 8px); background: var(--rl-card, #fff); border: 1px solid var(--rl-line, #d9ddd5); }
+.fv-arrive details summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.fv-arrive-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.fv-arrive-row button, .fv-arrive-row a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font: 700 15px/1 var(--rl-sans, Manrope, system-ui, sans-serif); cursor: pointer; }
+.fv-arrive-row button { border: 0; background: var(--rl-accent, #1f4d3c); color: var(--rl-accent-ink, #fff); }
+.fv-arrive-row a { padding: 0 4px; color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.fv-arrive :is(button, a, summary):focus-visible { outline: 3px solid var(--rl-accent, #1f4d3c); outline-offset: 2px; }
+@keyframes fv-arrive { from { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .fv-arrive { animation: none; } }
+@media (max-width: 420px) { .fv-arrive-in { grid-template-columns: 52px 1fr; padding-inline: 16px; } .fv-arrive-pic { width: 52px; height: 52px; } .fv-arrive-why { font-size: 19px; } }

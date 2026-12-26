@@ -758,6 +758,18 @@ export const PLATE_SIDES = {
 const ZONE_OF = { veg: "veg", fruit: "fruit", whole: "grains", refined: "grains", potato: "grains", protein: "protein", red: "protein", processed: "protein",
   oil: "oil", butter: "oil", fat: "oil", drink: "drink", juice: "drink", sugary: "drink", dairy: "dairy", extra: "extra", mixed: "center" };
 export const zoneOf = (f) => ZONE_OF[f?.hep] || "center";
+// The plate cue: a section has "enough" when it holds at least 4/5 of the share the Healthy Eating Plate drawing gives it
+// (its slice of the circle: vegetables 3/8, fruit 1/8, grains 1/4, protein 1/4, by volume) and at least 60 ml (about a quarter cup).
+// The whole plate "unlocks" when every section not set aside has enough and the plate holds at least 300 ml. It is a picture of
+// proportions, not a prescription: no amount is advised and nothing here says what a person should eat.
+export const ZONE_TARGET = { veg: 3 / 8, fruit: 1 / 8, grains: 1 / 4, protein: 1 / 4 };
+export function zoneFill(items) {
+  const ml = {}; let total = 0;
+  for (const x of hepPlate(items).foods) { const z = ZONE_OF[x.hep]; if (ZONE_TARGET[z]) { ml[z] = (ml[z] || 0) + x.ml; total += x.ml; } }
+  const enough = {};
+  for (const z of Object.keys(ZONE_TARGET)) enough[z] = (ml[z] || 0) >= 60 && total > 0 && (ml[z] || 0) / total >= 0.8 * ZONE_TARGET[z];
+  return { ml, total, enough, roomy: total >= 300 };
+}
 const polar = (deg, r) => { const t = (deg * Math.PI) / 180; return { x: 0.5 + r * Math.sin(t), y: 0.5 - r * Math.cos(t) }; };
 /** Where a new food goes: inside its section of the plate (or beside it), as far from the foods already there as it can. */
 export function spotFor(items, f) {

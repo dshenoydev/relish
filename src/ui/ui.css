@@ -336,3 +336,6 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 
 .rl-foot-pics { max-width: 38rem; margin: 6px 0 10px; font-size: 13px; line-height: 1.45; color: var(--rl-muted, #66705f); }
 @media (min-width: 1121px) { .rl-top.has-extra .rl-top-extra .rl-key > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* phones: the look card sits above the Guide and "I'm overstimulated" buttons, never under them */
+@media (max-width: 700px) { .rl-ask { bottom: calc(62px + env(safe-area-inset-bottom, 0px)); } }

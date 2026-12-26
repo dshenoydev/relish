@@ -21,11 +21,11 @@ export function LensButton() {
   const on = useLensOn();
   return (
     <button type="button" className="rl-key rl-lens-btn" aria-pressed={on} onClick={() => toggleLens()}
-      title="UV lens: drag it over the page to see the other version underneath">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-        <circle cx="10" cy="10" r="6.5" /><path d="M15 15l5.5 5.5" /><path d="M7.5 8.5a3 3 0 0 1 3-2" />
+      title="Other look: drag the lens over the page to see the other version underneath over the page to see the other version underneath">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="12" height="12" rx="3" /><rect x="9" y="9" width="12" height="12" rx="3" strokeDasharray="2.5 3" /><path d="M17 3v3M15.5 4.5h3" />
       </svg>
-      <span className="rl-sr">UV lens</span>
+      <span className="rl-sr">Other-look lens</span>
     </button>
   );
 }

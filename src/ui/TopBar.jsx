@@ -31,6 +31,7 @@ export const MORE_LINKS = [
   ["/digestion", "bowl", "Digestion"],
   ["/atlas", "map", "Full atlas (original)"],
   ["/mysteries", "spark", "Nobody knows yet"],
+  ["/fields", "map", "Field atlas"],
   ["/glossary", "info", "Glossary"],
   ["/how-we-grade", "info", "How we grade evidence"],
   ["/for", "people", "Pages by audience"],

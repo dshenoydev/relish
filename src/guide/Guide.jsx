@@ -68,18 +68,37 @@ function rangeOf(el, text) {
   r.setStart(sn, si); r.setEnd(en, ei + 1);
   return r;
 }
+// lightness 0..1 and alpha of a computed colour, whatever notation the browser reports it in
+let inkPad = null;
+function shade(c) {
+  inkPad ||= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  if (!inkPad) return [0, 0];
+  inkPad.clearRect(0, 0, 1, 1); inkPad.fillStyle = c; inkPad.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = inkPad.getImageData(0, 0, 1, 1).data;
+  return [(0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, a / 255];
+}
+const seen = new Map();
+const shadeOf = (c) => { if (!seen.has(c)) seen.set(c, shade(c)); return seen.get(c); };
+function ownGround(el) {
+  const s = getComputedStyle(el), [ink] = shadeOf(s.color), [bg, a] = shadeOf(s.backgroundColor);
+  return ink > 0.6 || (a > 0.4 && bg < 0.6);
+}
 /** Soften everything in main except the chunk, its ancestors, and anything holding a helpline. */
 function dimAround(chunk) {
-  const marked = [];
+  const marked = [], owned = [];
   const main = chunk.closest("main") || document.querySelector("main");
   const mark = (el) => {
     if (el.matches(SAFE)) return;
     if (el.querySelector(SAFE)) { [...el.children].forEach(mark); return; }
+    // light text, or text on a dark ground (buttons, badges, picture cards), keeps its own ink: greying it would hide it.
+    // Read before the mark goes on, or the grey itself would be measured.
+    for (const x of [el, ...el.querySelectorAll("*")]) if (x instanceof HTMLElement && ownGround(x)) owned.push(x);
     el.setAttribute("data-gd-dim", ""); marked.push(el);
   };
   for (let el = chunk; el && el !== main && el.parentElement; el = el.parentElement)
     for (const sib of el.parentElement.children) if (sib !== el && !/^(SCRIPT|STYLE)$/.test(sib.tagName)) mark(sib);
-  return () => marked.forEach((e) => e.removeAttribute("data-gd-dim"));
+  owned.forEach((e) => e.setAttribute("data-gd-own", ""));
+  return () => { marked.forEach((e) => e.removeAttribute("data-gd-dim")); owned.forEach((e) => e.removeAttribute("data-gd-own")); };
 }
 /** One encouragement line for a moment, never one of the last few used. */
 const recent = [];
@@ -332,7 +351,10 @@ function GuideInner() {
     const id = setInterval(() => { setPose((p) => (p === "idle" ? "blink" : p)); setTimeout(() => setPose((p) => (p === "blink" ? "idle" : p)), 160); }, 3800);
     return () => clearInterval(id);
   }, [active]);
-  useEffect(() => { if (!active) { window.speechSynthesis?.cancel(); setSpeaking(false); setEditing(false); } }, [active]);
+  useEffect(() => { if (!active) { window.speechSynthesis?.cancel(); setSpeaking(false); setEditing(false); setChoosing(false); } }, [active]);
+  // the bubble grows a row when reading aloud is on: measure it again so it never sits on the words
+  useEffect(() => { if (active) placeRef.current?.(false); }, [voice, active]);
+  const hear = () => { stopVoice.current?.(); stopVoice.current = sayRef.current?.() || null; };
   useEffect(() => () => window.speechSynthesis?.cancel(), [pathname]);
 
   // points earned while the guide is on: one plain line, a cheer and a sparkle (never on quiet pages: they earn nothing)
@@ -415,7 +437,7 @@ function GuideInner() {
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
           <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
-            <button type="button" className="gd-poke" onClick={() => setEditing((e) => !e)} aria-label="Change how your guide looks"
+            <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
           </div>
           <div ref={bubble} className="gd-bubble">
@@ -423,21 +445,22 @@ function GuideInner() {
             <p className="gd-bubble-say">{view.line}</p>
             {extra && <p className="gd-bubble-extra">{extra}</p>}
             {voiceSupported() && (
-              <span className="gd-voice">
-                <button type="button" aria-pressed={voice} onClick={() => setVoice(!voice)} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>
-                {voice && <button type="button" aria-expanded={choosing} onClick={() => setChoosing((c) => !c)}>Voice</button>}
-                {speaking && <button type="button" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false); }}>Stop</button>}
-              </span>
+              <button type="button" className="gd-voice" aria-pressed={voice} onClick={() => { setVoice(!voice); setChoosing(false); }} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>
             )}
-            {voice && choosing && (
-              <VoiceChooser voices={voices} onVoices={setVoices} onClose={() => setChoosing(false)}
-                onHear={() => { stopVoice.current?.(); stopVoice.current = sayRef.current?.() || null; }} />
+            {voiceSupported() && voice && (
+              <div className="gd-voice-row">
+                {speaking
+                  ? <button type="button" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false); }}>Stop</button>
+                  : <button type="button" onClick={hear}>Play</button>}
+                <button type="button" aria-expanded={choosing} aria-haspopup="dialog" onClick={() => { setEditing(false); setChoosing((c) => !c); }}>Voice</button>
+              </div>
             )}
             {view.stop.tool && !done && <button type="button" className="gd-try" onClick={() => setPaused(true)}>Try it</button>}
           </div>
         </div>
       )}
-      {active && editing && <Look onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
+      {active && voice && choosing && <VoiceChooser voices={voices} onVoices={setVoices} onClose={() => setChoosing(false)} onHear={hear} />}
+      {active && editing && !choosing && <Look onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
       {active && (
         <nav className="gd-bar" aria-label="Reading guide" data-no-gloss>
           <div className="gd-progress" aria-hidden="true"><span style={{ width: `${((done ? n : at + 1) / n) * 100}%` }} /></div>

@@ -2,6 +2,18 @@ These are changes made on defaults, without asking, because they concern interna
 local commits on `v2/clean` and `feat/og-cutesy`, deployed to the two previews, and none is pushed. To undo one, revert the
 commit named.
 
+### 2026-12-19: a second reader for all 302 article tops
+- **What:** 21 agents re-read every source behind the new tops (point, proof, why, plan, women). 1,047 checks: 952
+  supported, 0 contradicted, 64 partly supported, 17 unreadable (walls). 69 fixes went into 62 tops, in both trees.
+- **Safety fixes:** alendronate goes down with plain water, not beside dahi (`bones-drug-or-dairy`); chicken seekh
+  165°F (`cookout-season`); move food to an iced cooler at the 4-hour mark, not after (`power-cut-fridge`).
+- **Default taken:** where a fix needed a source nobody had read, the sentence was softened or the citation dropped,
+  not a new source added. MedlinePlus encyclopedia pages bar AI use, so `period-week-plate` no longer cites one.
+- **Still open:** 225 corrections to who-was-studied records (`research/arc-second-reading-2026-12-19.md`);
+  4 other articles cite MedlinePlus encyclopedia pages; mechanism lines in `bones-drug-or-dairy`,
+  `chemo-week-kitchen`, `after-treatment-plate` and `too-hot-to-cook` still lack their own source.
+- **Reverse:** revert the commit in each tree.
+
 ### 2026-12-17: "Get certified" is a tab in the main menu
 - **What:** `/certified` opens on a tickable checklist. Eight routes: four for the United States, three for the United Kingdom, one for India; 72 steps. The next step is open and marked "Start here". Notes and ticks stay in the reader's browser and can be saved to a file. Code: `src/certified/`.
 - **What is published:** only claims read on the official page on 17 December. 262 quotes are compared word for word with the saved pages, and every number in a step must appear in one of its quotes or be marked as ours (`scripts/certified/check-certified.mjs`).

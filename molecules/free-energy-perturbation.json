@@ -1,0 +1,149 @@
+{
+ "id": "free-energy-perturbation",
+ "term": "Free-energy perturbation (FEP)",
+ "aliases": [
+  "FEP",
+  "free energy perturbation",
+  "alchemical free energy calculation",
+  "alchemical method"
+ ],
+ "kind": "body",
+ "short": "A way to compute the free-energy difference between two molecules by changing one into the other, step by step, in a computer simulation.",
+ "why": "Drug designers use FEP to estimate how much more or less tightly one candidate binds a protein than another, before either is made. The steps are independent, so many processors can work at once, as in [[relative-binding-free-energy|relative binding free energy]].",
+ "how": "Free energy is a state function: its change depends only on the two ends. FEP runs a simulation of state A and, at each saved moment, asks how much the energy would change if A were B. Taking the logarithm of the average of an exponential of those energy gaps gives the change; that formula is general statistical mechanics, not written out in the saved article text. That averaging works only if the states overlap, so the change is cut into windows.",
+ "elsewhere": "Walking from town A to town B by many short hops: the total height gained depends only on the two towns, not on the route. Summing the small steps gives the same answer as the big one.",
+ "terms": [
+  "force-field",
+  "pka",
+  "relative-binding-free-energy"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Free-energy perturbation",
+   "href": "https://en.wikipedia.org/wiki/Free_energy_perturbation",
+   "read": "FULL",
+   "quote": "Free-energy perturbation (FEP) is an alchemical method based on statistical mechanics that is used in computational chemistry for computing free-energy differences from molecular dynamics or Metropolis Monte Carlo simulations.",
+   "cache": "sources-cache/wiki-Free_energy_perturbation.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/free-energy-perturbation/cycle.svg",
+  "alt": "A thermodynamic cycle: ligand A changes to B in water and in a protein; the two sides differ by the binding free energy.",
+  "credit": "Relish drawing by the round-3 closure writer, after the Wikipedia article named on the page; no third-party image.",
+  "licence": "Relish's own drawing; no third-party material",
+  "page": "https://en.wikipedia.org/wiki/Free_energy_perturbation",
+  "caption": "The loop must close: the two routes around it give the same total."
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "FEP walks one molecule into another through made-up in-between states and adds up the small energy steps.",
+    "body": [
+     "“Free-energy perturbation (FEP) is an alchemical method based on statistical mechanics that is used in computational chemistry for computing free-energy differences from molecular dynamics or Metropolis Monte Carlo simulations.”",
+     "The method came from Robert W. Zwanzig: “The FEP method was introduced by Robert W. Zwanzig in 1954.” The change is split into windows with a knob, lambda: “A value of λ = 0 represent 100% state A, and λ = 1 represent 100% state B.”",
+     "The stages in between are “non-physical intermediate states”, an alchemical path, not something a molecule does in a flask."
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/free-energy-perturbation/cycle.svg",
+      "alt": "Thermodynamic cycle with four boxes: A and B in water on top, A and B in a protein below, with arrows for the change and for binding.",
+      "caption": "The loop must close: the two routes around it give the same total.",
+      "credit": "Relish drawing by the round-3 closure writer, after the Wikipedia article named on the page; no third-party image.",
+      "licence": "Relish's own drawing; no third-party material",
+      "page": "https://en.wikipedia.org/wiki/Free_energy_perturbation"
+     }
+    ],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "Free energy is a state function, so a loop of changes must add to zero; FEP uses this to compare two ligands bound to one protein.",
+    "body": [
+     "“Since free energy is a state function, the total free energy change between two states are independent of the path taken.”",
+     "“Using FEP calculations and closed thermodynamic cycles, it is possible to calculate the relative change in free energy, for example comparing two ligands A and B binding to a target substrate.” The difference of the two binding legs gives the answer.",
+     "Other routes exist: “Another alternative, which is probably more efficient, is the Bennett acceptance ratio method.” Thermodynamic integration is named as another alternative."
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "FEP screens drug candidates and predicts acidity ([[pka|pKa]]); its real limit is that bonds cannot break inside a force field.",
+    "body": [
+     "“Other applications are the virtual screening of ligands in drug discovery, in silico mutagenesis studies and antibody affinity maturation.” It is used for “host–guest binding energetics, pKa predictions, solvent effects on reactions, and enzymatic reactions”.",
+     "For reactions, “it is often necessary to involve a quantum-mechanical (QM) representation of the reaction center”, because [[force-field|force fields]] cannot follow bonds breaking."
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "If the two states differed too much, the windows would stop overlapping and the answer would fail to settle; the small steps are what make it work.",
+    "body": [
+     "“Free-energy perturbation calculations only converge properly when the difference between the two states is small enough (the phase space of the two states overlap).”",
+     "The windows are independent: “there is no need for constant communication between the simulation for one window and the next”, so they can run in parallel."
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Year the FEP method was introduced",
+    "value": 1954,
+    "unit": "year",
+    "conditions": "Wikipedia's statement (Robert W. Zwanzig)",
+    "ref": 0,
+    "quote": "The FEP method was introduced by Robert W. Zwanzig in 1954."
+   },
+   {
+    "what": "Lambda at the starting state",
+    "value": 0,
+    "unit": "lambda (0 = state A, 1 = state B)",
+    "conditions": "coupling parameter lambda; Wikipedia's definition",
+    "ref": 0,
+    "quote": "A value of λ = 0 represent 100% state A, and λ = 1 represent 100% state B."
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "Typical error of an FEP number in kcal/mol: not stated in Wikipedia Free-energy perturbation; not searched further in round 3 (the relative binding card's sources are the place to look).",
+    "searched": "Wikipedia Free-energy perturbation, plain text"
+   },
+   {
+    "text": "Best spacing of the windows: not stated in this article.",
+    "searched": "Wikipedia Free-energy perturbation, plain text"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-round-slice-01 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "HOW: labelled the log-of-average formula as general statistical mechanics (not in the saved text)"
+   ],
+   "open": [
+    "Typical FEP error size and window spacing: not in the saved article (see notKnown)"
+   ]
+  }
+ }
+}

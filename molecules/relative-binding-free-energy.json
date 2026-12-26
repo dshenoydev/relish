@@ -1,0 +1,161 @@
+{
+ "id": "relative-binding-free-energy",
+ "term": "Relative binding free energy (RBFE)",
+ "aliases": [
+  "RBFE",
+  "relative binding free energy",
+  "relative binding free-energy calculation",
+  "relative binding free energy calculations"
+ ],
+ "kind": "body",
+ "short": "A computed difference in binding energy between two similar molecules. One is changed into the other in small steps, so the shared parts cancel out.",
+ "why": "Two close relatives share most of their atoms, so the errors in the calculation largely cancel and it converges well. That is why drug teams have adopted it more widely than the absolute method.",
+ "how": "The computer changes one molecule into the other through a path of small steps, using [[free-energy-perturbation|free energy perturbation]] (FEP). Each step is a [[molecular-dynamics|molecular dynamics]] run. Small steps mean small perturbations, so the sums of the step costs are reliable (our reading of why the cancellation works).",
+ "elsewhere": "To tell how much taller a new tree is than an old one, you measure the difference, not both heights from sea level. Measuring a difference cancels the errors that the two share.",
+ "terms": [
+  "free-energy-perturbation",
+  "molecular-dynamics",
+  "s-ligand"
+ ],
+ "sources": [
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, J Chem Theory Comput, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, CC BY 4.0; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "FEP approaches can be broadly classified into relative and absolute binding free energy calculations (RBFE and ABFE respectively)",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, J Chem Theory Comput, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, CC BY 4.0; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "In RBFE calculations, binding affinity differences are estimated relative to a reference ligand through an alchemical transformation between typically congeneric ligands.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, J Chem Theory Comput, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, CC BY 4.0; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "Because these transformations involve relatively small perturbations, RBFE calculations often benefit from favorable error cancellation and exhibit good convergence, which has led to their widespread adoption.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, J Chem Theory Comput, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, CC BY 4.0; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "As a result, despite their conceptual advantages, ABFE methods often exhibit lower reliability and therefore are not as widely adopted as RBFE approaches.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, J Chem Theory Comput, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, CC BY 4.0; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "Relative Binding Free Energy Calculations in Drug Discovery: Recent Advances and Practical Considerations.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, J Chem Theory Comput, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, CC BY 4.0; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "Relative Binding Free-Energy Calculations at Lipid-Exposed Sites: Deciphering Hot Spots.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  }
+ ],
+ "links": [],
+ "depth": {
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A binding energy difference between two similar molecules, found by morphing one into the other on a computer.",
+    "body": [
+     "The paper divides the [[free-energy-perturbation|free energy perturbation]] (FEP) family into relative (RBFE) and absolute (ABFE) binding calculations. RBFE compares two molecules rather than measuring one alone.",
+     "It estimates binding-affinity differences relative to a reference [[s-ligand|ligand]], through a path of changes between closely related molecules, which the paper calls congeneric ligands."
+    ],
+    "media": [],
+    "refs": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why the shared parts cancel",
+    "skim": "Two close relatives share most atoms, so the errors cancel in the difference and the answer settles quickly.",
+    "body": [
+     "Because each step changes only a small part of the molecule, the source says RBFE often benefits from favourable error cancellation and shows good convergence.",
+     "Convergence means the estimate stops changing as the calculation is run longer. Each small step needs its own [[molecular-dynamics|molecular dynamics]] run."
+    ],
+    "media": [],
+    "refs": [
+     2
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Drug teams use RBFE more often than ABFE, because it is more reliable in practice.",
+    "body": [
+     "The paper says ABFE methods are less reliable and therefore not as widely adopted as RBFE. Its reference list includes practical reviews of RBFE for drug discovery.",
+     "The method compares a series of related drug candidates against one another, so the numbers rank candidates rather than measure each one alone (our summary of the method; the paper's text read says 'relative to a reference ligand')."
+    ],
+    "media": [],
+    "refs": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "If the two molecules were far apart in shape, the steps would be large and the cancellation would fail.",
+    "body": [
+     "Our reading: the cancellation relies on small changes. Far-apart pairs need large changes, and the sources read do not give their accuracy.",
+     "The reference list includes a title on RBFE between chemically distant compounds, a sign that far-apart pairs are treated as a harder special case. Its findings were not read."
+    ],
+    "media": [],
+    "refs": [
+     2,
+     5
+    ]
+   }
+  ],
+  "numbers": [],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "Accuracy of RBFE for any specific target: not stated in the paper's introduction and methods, the parts read.",
+    "searched": "Nithishwer Mouroug et al. 2026, PMC13671163, introduction and methods"
+   },
+   {
+    "text": "Whether the reference-list RBFE titles give results for chemically distant compounds: not read.",
+    "searched": "reference list title only"
+   }
+  ],
+  "needs": [],
+  "status": "new",
+  "check": {
+   "by": "check-round-slice-02 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes: 0 numbers; 6 quotes confirmed in the saved PMC copy; 'chemically distant' confirmed as a reference-list title only",
+   "fixes": [
+    "method sentence in the where layer labelled as our summary",
+    "stale needs entry removed (free-energy-perturbation has a card)"
+   ],
+   "open": [
+    "accuracy of RBFE for any target is not in the parts read",
+    "the 'far-apart pairs fail' caution rests on a reference title only; that paper was not read"
+   ]
+  }
+ },
+ "picture": {
+  "kind": "image",
+  "src": "media/relative-binding-free-energy/rbfe-walk-relish-drawing.svg",
+  "alt": "Molecule A on the left changes through four small steps into molecule B on the right; the result is the difference between them.",
+  "credit": "Relish drawing, from the card's own text (source paper: Europe PMC PMC13671163). Not a figure from the paper.",
+  "licence": "Relish's own drawing (no third-party image used)",
+  "page": "https://europepmc.org/article/PMC/PMC13671163",
+  "computed": false,
+  "parts": []
+ }
+}

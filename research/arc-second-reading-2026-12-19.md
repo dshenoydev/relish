@@ -1,0 +1,582 @@
+# Article tops: second reading, items to act on (2026-12-19)
+
+- **NO SOURCE - no factual error found** `a-bedroom-you-like` why (None; read NOT READ)
+  - text: Your brain links places with what happens there. Work, scroll and worry in bed, and bed starts to mean awake. Cool and dark also suit your body at night, when your core temperature drops and melatonin, the night signal, rises.
+  - evidence: Core body temperature falls and melatonin rises at night: standard circadian physiology; conditioned arousal is the rationale for stimulus control in the guideline above.
+  - fix: None
+- **PARTLY** `after-the-bad-day` women (firth2019; read FULL)
+  - text: Across food-and-mood trials the overall lift was small, but larger in studies of women. So a snack planned for after the hard meeting is a useful tool, not a weakness.
+  - evidence: 16 RCTs of whole-diet improvement (weeks to years) on depressive symptoms: g=0.16; mostly-female samples showed larger benefit for depression and anxiety. These are long-term dietary-improvement trials, not snacks or acute stress eating, so they do not back the snack conclusion.
+  - fix: In trials that improved people's overall diet over weeks or months, low mood eased a little, and more in studies of women. A planned snack after the hard meeting is still a sensible tool, not a weakness.
+- **UNCHECKED** `after-the-buffet` proof (rolls1981; read NOT READ)
+  - text: In a 1981 experiment, offering four sandwich fillings instead of one raised eating by about a third.
+  - evidence: No readable open text on permitted channels.
+  - fix: None
+- **PARTLY** `after-the-buffet` why (ruddock2019; read ABSTRACT)
+  - text: You tire of a taste as you eat it, but a new one still feels fresh, so each dish restarts your appetite. A buffet does that every few steps. Good company may add to it, partly by making the meal longer.
+  - evidence: Ruddock supports the company part (2 studies suggest partial mediation by longer meal duration). The tiring-of-a-taste (sensory-specific satiety) part is not in this source; it belongs to Rolls's work, which could not be read here.
+  - fix: Keep the sentence but cite a verified sensory-specific satiety source for the first part, and soften: 'Good company may add to it; two studies suggest partly by making the meal longer.'
+- **PARTLY** `after-treatment-plate` proof (jochems2018; read FULL)
+  - text: A review of 38 studies found little evidence, for most cancers, that particular foods change whether cancer returns. For breast cancer, limited evidence favoured lower-fat, good-quality eating after diagnosis.
+  - evidence: 38 studies; outcomes were recurrence AND mortality. Lower fat after diagnosis appeared to lower breast cancer recurrence (RCT evidence, moderate); high-quality/prudent diet linked to fewer deaths from other causes (cohorts, low quality), not to recurrence. The sentence implies both lowered recurrence.
+  - fix: A review of 38 studies found little evidence, for most cancers, that particular foods change whether cancer returns or survival. For breast cancer, limited evidence linked lower-fat eating after diagnosis with less return, and good-quality eating with fewer deaths from other causes.
+- **PARTLY** `after-treatment-plate` why (acs2022; read ABSTRACT)
+  - text: How food might affect a cancer coming back isn't settled, and much of the evidence comes from watching people, not trials. What is plainer: plants bring fibre, which feeds your gut and helps your heart, and both still matter after treatment.
+  - evidence: Abstract supports the first sentence ('evidence from laboratory and observational studies suggests...'). The fibre/gut/heart clause is not in the abstract; full text walled to this tool, so unverified.
+  - fix: Keep the first sentence; the fibre clause needs a verified source (or the ACS guideline passage read in full) before it stays.
+- **NO SOURCE - no factual error found** `ask-ai-better` why (None; read NOT READ)
+  - text: A chatbot predicts which words usually come next. It has learned what a reference looks like, so it can write one that sounds right with no paper behind it. Nothing in that step checks the facts, so that part is yours.
+  - evidence: Accurate plain description of next-token generation.
+  - fix: None
+- **NO SOURCE - no factual error found** `ask-in-your-language` why (None; read NOT READ)
+  - text: Medical talk is full of words with no everyday twin, and a worried relative may soften or skip some. Each gap can change a dose or a date. Training teaches people to pass on everything, both ways.
+  - evidence: Consistent with Flores error types (omissions, substitutions).
+  - fix: None
+- **PARTLY** `back-to-school-lunches` proof (nair2013; read FULL)
+  - text: In 16 teenagers, adding guava to a rice meal more than doubled the iron they absorbed.
+  - evidence: Methods: '16 boys and 16 girls were randomly selected for the bioavailability study'; tables n=16 per sex. Iron absorption girls 9.7->23.9%, boys 8.6->19.2% (more than doubled: correct). The abstract's '16 adolescent boys and girls' misled the count.
+  - fix: In 32 Indian teenagers, adding guava to a rice meal more than doubled the iron they absorbed.
+- **SAFETY FLAG** `bones-drug-or-dairy` plan (None; read PAGE)
+  - text: Keep a bowl of dahi or ragi most days, beside any medicine, never instead of it.
+  - evidence: 'Beside any medicine' can be read as taking them together. Alendronate must be swallowed with plain water only, and nothing eaten or drunk (including milk, vitamins) for at least 30 minutes; calcium-rich food taken with it blocks absorption.
+  - fix: Keep a bowl of dahi or ragi most days alongside any medicine, never instead of it, but not at the same moment: alendronate goes down with plain water, 30 minutes before any food.
+- **PARTLY** `bones-drug-or-dairy` why (liftmor2018; read ABSTRACT)
+  - text: One crew of cells dissolves old bone while another lays down new. Alendronate slows the dissolving crew, so more bone stays. Heavy lifting strains bone slightly, and bone cells answer by building. Calcium is the brick, not the builder.
+  - evidence: LIFTMOR supports loading: 'osteogenic mechanical loading requires high-magnitude strains'; HiRIT raised spine BMD. The alendronate mechanism (slowing bone resorption) is accurate pharmacology but is not in this source.
+  - fix: Sentence can stay; add a source for the alendronate mechanism (e.g. the drug label) rather than leaning on LIFTMOR.
+- **PARTLY** `broth-pickle-salt` why (aburto2013; read FULL)
+  - text: Salt makes your body hold water, and more fluid in the blood pushes harder on the vessel walls. Potassium from vegetables helps the kidneys let sodium go. In trials, more potassium lowered pressure in people who already had it high.
+  - evidence: Trial result supported (SBP -3.49 mmHg overall, effect in hypertension, not without). But the authors state 'we did not consider the mechanism', so the kidney/sodium sentence is not in this source; and 20 of 22 trials gave potassium supplements, not vegetables.
+  - fix: Salt makes your body hold water, and more fluid in the blood pushes harder on the vessel walls. Potassium, plentiful in vegetables and dal, works against salt. In trials, mostly of potassium tablets, more potassium lowered pressure in people who already had it high.
+- **PARTLY** `bulk-without-the-junk` proof (morton2018; read FULL)
+  - text: Across 49 trials with 1,863 people, extra protein helped lifters add muscle until they reached about 1.6 grams per kilo of body weight a day. Beyond that, no further gain showed up, though the cut-off is an estimate.
+  - evidence: 49 RCTs, 1,863 participants, protein supplementation during >=6 wk resistance training: confirmed. But the 1.62 g/kg/day break point came from 42 study arms (723 people), was not statistically significant (p=0.079), and its 95% CI was 1.03-2.20 g/kg/day. 'An estimate' understates how loose it is.
+  - fix: Across 49 trials with 1,863 people, extra protein helped lifters add muscle. The gains seemed to level off around 1.6 grams per kilo of body weight a day, but that cut-off is rough: it could sit anywhere from about 1 to 2.2.
+- **PARTLY** `cart-not-aisle` why (trude2022; bunten2022; read ABSTRACT)
+  - text: In a shop you walk past the sweets, and children ask. Online you can go straight to what you typed. Families in the survey said they made fewer impulse buys. Banners still work on screens, so the deals page is the new aisle six.
+  - evidence: Trude: focus groups named fewer impulse purchases online as the reason for fewer sweets (it was the focus groups, n=42, not the survey). Bunten (UK Sainsbury's RCT): promoted healthier products in banners/recipe lists raised purchases of some promoted items but not others, 'little evidence of effects on banner clicks', and small samples 'may affect robustness'. 'Banners still work' is stronger than that.
+  - fix: Families in the focus groups said they made fewer impulse buys online. But on-screen promotions can still nudge what goes in the cart: in one UK supermarket trial, they shifted some purchases. So the deals page is the new aisle six.
+- **PARTLY** `chai-and-coffee-math` proof (drake2013; read PAGE)
+  - text: In a trial at home, 400 mg of caffeine, about two to three large coffees, disturbed sleep when taken at bedtime, three hours before, and even six hours before.
+  - evidence: Randomised, double-blind, placebo-controlled crossover in the home: 400 mg caffeine PILLS at 0, 3 or 6 h before bed all disrupted sleep vs placebo; at 6 h sleep fell >1 h (objective monitor). Only 12 healthy normal sleepers. The paper counts an 8-oz home-brewed coffee as 100 mg (so 400 mg = about four cups) and notes up to 500 mg in a 16-oz brewed coffee; 'two to three large coffees' is the writer's conversion and not from the paper. Small-sample caveat dropped.
+  - fix: In a small trial of 12 people sleeping at home, a 400 mg caffeine pill (about four ordinary cups of brewed coffee) disturbed sleep when taken at bedtime, three hours before, and even six hours before.
+- **PARTLY** `chemo-week-kitchen` why (amezaga2018; read ABSTRACT)
+  - text: Chemo hits fast-growing cells, and that includes the lining of your mouth and gut. A dry mouth also carries less flavour to your tongue. So it's the treatment, not your cooking. Soft, wet food asks less of a sore, dry mouth.
+  - evidence: Abstract supports only the dry-mouth/taste link and that changes varied by drug (anthracyclines, paclitaxel, carboplatin, docetaxel worst). The fast-growing-cells mechanism and saliva-carries-flavour mechanism are not in the abstract (general knowledge, not wrong), so the citation does not carry them.
+  - fix: Keep the sentence but mark the mechanism as general background, or cite a source for it; the study itself only shows that dry mouth went with taste changes and that some drugs caused more change than others.
+- **PARTLY** `cookout-season` plan (None; read NOT READ)
+  - text: Check with a thermometer: chicken 165°F, burgers and seekh kebab 160°F.
+  - evidence: USDA safe minimum: ground beef/lamb/pork 160 F, but all poultry including ground chicken or turkey 165 F. Seekh kebab is very often made from minced chicken, so a blanket 160 F for seekh kebab under-cooks chicken seekh.
+  - fix: Check with a thermometer: chicken, including chicken seekh, 165°F; beef or lamb burgers and seekh kebab 160°F.
+- **PARTLY** `decide-before-youre-hungry` proof (stites2015; read ABSTRACT)
+  - text: In a small trial at a hospital, 26 workers got mindful-eating training, a discount and a way to order lunch ahead. They bought lighter lunches than workers still waiting their turn. The training or discount may have helped too.
+  - evidence: 26 employees with overweight or obesity IN TOTAL, in a delayed-treatment design: the 'workers still waiting their turn' were part of the 26, so fewer than 26 were in the treatment group at the comparison. Treatment group bought lunches with 144.6 fewer kcal and 8.9 g less fat than controls.
+  - fix: In a small trial of 26 hospital workers with overweight, those who got mindful-eating training, a discount and a way to order lunch ahead bought lighter lunches than colleagues still waiting their turn. The training or discount may have helped too.
+- **PARTLY** `dementia-at-the-table` why (dunne2004; read ABSTRACT)
+  - text: Advanced Alzheimer's can make it harder to see contrast, so white rice on a white plate fades away. A busy table and a loud TV also give the brain more to sort. Less to sort leaves more attention for eating.
+  - evidence: Dunne: patients with severe AD have deficient contrast sensitivity; supports sentence 1. The busy-table/TV and attention sentences are not in Dunne (or any cited source); they read as findings but are the writer's reasoning.
+  - fix: Advanced Alzheimer's can make it harder to see contrast, so white rice on a white plate fades away. We think a busy table and a loud TV add to the load too: less to sort may leave more attention for eating.
+- **UNCHECKED** `desi-menu-decoder` why (None; read NOT READ)
+  - text: Salt holds water in your blood, so more fluid pushes on the vessel walls. Gravies and pickles can carry a lot of salt you don't notice. Tandoor food cooks in dry heat, so there's less sauce to hide it.
+  - evidence: No source cited; no plain factual error seen (sodium retention expanding blood volume is textbook physiology).
+  - fix: None
+- **UNCHECKED** `doctor-said-eat-better` why (None; read NOT READ)
+  - text: 'Eat better' gives you nothing to do on Tuesday. A named number points to a food: salt for blood pressure, starch and sweet drinks for sugar, type of fat for cholesterol. A recheck date shows whether the change worked.
+  - evidence: No source; no plain factual error.
+  - fix: None
+- **UNCHECKED** `dont-wait-for-monday` why (None; read NOT READ)
+  - text: Skip a meal and your stomach releases more ghrelin, the eat-now hormone, so the next meal is harder to steer. And 'from Monday' can feel like permission for everything before it. That second part is a fair guess, not proven.
+  - evidence: No source; no plain factual error (ghrelin is mainly secreted by the stomach and rises before meals and with fasting).
+  - fix: None
+- **UNCHECKED** `dorm-protein-no-stove` why (None; read NOT READ)
+  - text: Your gut turns protein into amino acids, which rise in your blood and switch on muscle building for a few hours. A tiny serving may not flip the switch fully, and the effect fades. The next serving flips it again.
+  - evidence: No source; no plain factual error.
+  - fix: None
+- **UNCHECKED** `easy-default-meals` why (None; read NOT READ)
+  - text: Every fresh choice takes time and attention, and by evening both run short. A default means the food is already bought and the choosing is done. Protein and fibre in each meal take longer to digest, so it holds you.
+  - evidence: No source; no plain factual error.
+  - fix: None
+- **UNCHECKED** `easy-read-plate` why (None; read NOT READ)
+  - text: Vegetables and fruit have fibre. Fibre helps you poo. Germs sit on your hands. You cannot see them. Soap and water wash them off. Then they do not get into your food.
+  - evidence: No source; no plain factual error. Plan lines (20-second handwash, refrigerate within 2 hours) match standard food-safety guidance.
+  - fix: None
+- **UNCHECKED** `eat-well-skip-weight-talk` why (None; read NOT READ)
+  - text: Fruit, vegetables and dal bring potassium. It helps your kidneys let go of salt and helps blood vessels relax, so pressure can drop even when weight doesn't change.
+  - evidence: No source; no plain factual error (potassium promotes natriuresis and vasodilation).
+  - fix: None
+- **UNCHECKED** `fasting-through-the-workday` women (healthwatch; read NOT READ)
+  - text: That dehydration study was all women, so it's yours. Ramadan guidance excuses you during your period, pregnancy or breastfeeding. Studies of 31,374 pregnancies saw no effect on birth weight, but other risks aren't settled. With diabetes in pregnancy, current medical advice is not to fast. Ask your doctor and faith leader.
+  - evidence: Server redirected to www host, then closed the connection on our client (curl: 'server closed abruptly'); treated as a wall, one try, not retried. Note the pregnancy exemption is independently stated in glazier2018 ('Although exempt, many pregnant Muslim women...'); the period/breastfeeding exemptions are not checked against any source here.
+  - fix: None
+- **PARTLY** `first-week-eating-better` why (singh2024habit; read FULL)
+  - text: Repeat one act at the same cue and your brain links the two, until the cue starts the act for you. The link grows slowly: in a review of 20 studies, often about two months, and it varied hugely between people.
+  - evidence: Of 20 studies (2,601 people), only four reported time to habit: medians 59-66 days but means 106-154 days, range 4-335 days. 'Often about two months' reflects the medians only and reads as if all 20 studies measured it.
+  - fix: The link grows slowly: in the few studies that timed it, the typical person took about two months, many took far longer, and it ranged from days to almost a year.
+- **PARTLY** `first-year-retired` proof (lara2014; read FULL)
+  - text: Across 22 trials, diet programmes for adults aged 54 to 70 raised fruit and vegetables by about 87 grams a day, roughly a small apple. The gain was about the same one to nearly five years in.
+  - evidence: 22 RCTs in adults 54-70 (mostly overweight/obese, though BMI-stratified results were similar): F&V +87.5 g/day; 85.6 g/day at 4-12 months and 87.0 g/day at 13-58 months. Numbers right, but 87 g is well short of a small apple (~150 g; it is about one 80 g portion), and the follow-up window starts at 4 months, not one year.
+  - fix: Across 22 trials, diet programmes for adults aged 54 to 70 raised fruit and vegetables by about 87 grams a day, roughly one portion. The gain was about the same from four months to nearly five years in.
+- **PARTLY** `five-minute-protein-shelf` proof (schoenfeld2013; read FULL)
+  - text: Pooling 23 muscle-growth trials with 525 people, how much protein people ate in total predicted growth best. Eating it right around the workout made no clear difference.
+  - evidence: Abstract and Results: hypertrophy analysis 525 subjects, 23 studies; total protein intake was the strongest predictor of effect size. But the simple pooled analysis (no covariates) DID show a small-to-moderate timing effect on hypertrophy; it disappeared only in the full meta-regression controlling for covariates (mainly total protein, since most timing groups also ate more protein). 'No clear difference' drops that step.
+  - fix: Pooling 23 muscle-growth trials with 525 people, how much protein people ate in total predicted growth best. Once total protein was taken into account, eating it right around the workout made no clear difference.
+- **PARTLY** `flu-season-kitchen` why (hemila2013; read ABSTRACT)
+  - text: Fever makes you sweat and breathe faster, so you lose water just when you don't feel like drinking. Warm sips put it back and soothe. No food blocks a virus: across 29 comparisons, regular vitamin C didn't prevent colds in the general population.
+  - evidence: Abstract: 29 comparisons, 11,306 participants on incidence. The 'no prevention' result is the general-community subset (10,708 people, RR 0.97, 95% CI 0.94-1.00); the same 29 include 5 trials (598 marathon runners, skiers, soldiers) where colds were roughly halved (RR 0.48). Regular vitamin C also shortened colds by 8% in adults. These are supplement trials (>=0.2 g/day), not food. PMC8078152 XML had no body text.
+  - fix: No food blocks a virus: in placebo trials with over 10,000 people in the general community, taking vitamin C every day didn't prevent colds.
+- **PARTLY** `glp1-companion` proof (step1ext; read FULL)
+  - text: A trial followed 327 people for a year after treatment ended. Those who'd been on semaglutide regained about two-thirds of the weight they'd lost. So build habits that will outlast the drug.
+  - evidence: Abstract/Results: 327 participants in the extension analysis; after 68 weeks of semaglutide 2.4 mg plus lifestyle intervention, both the drug AND the lifestyle programme were stopped; by week 120 the semaglutide arm regained 11.6 of 17.3 percentage points lost (two-thirds). Numbers are right. What is dropped: the lifestyle intervention was withdrawn too, and the authors conclude that findings 'confirm the chronicity of obesity and suggest ongoing treatment is required to maintain improvements'. The article's 'so build habits' is the writer's inference; the trial did not test habits after withdrawal, and the authors' own conclusion points to continued treatment.
+  - fix: A trial followed 327 people for a year after the drug and its lifestyle programme both stopped. Those who'd been on semaglutide regained about two-thirds of the weight they'd lost, and the researchers said ongoing treatment may be needed. So plan the long term with your prescriber, and build habits that can last either way.
+- **UNCHECKED** `gut-trouble` proof (black2022; read ABSTRACT)
+  - text: The reviewers rated that evidence low quality, so it's a fair thing to test, not a sure thing.
+  - evidence: The abstract gives no quality/certainty rating; its stated caveat is that most trials were in secondary or tertiary care and did not study FODMAP reintroduction and personalisation. Full text walled (403), so the 'low quality' rating could not be checked. If it cannot be confirmed, use the abstract's own caveat.
+  - fix: Most of the trials were run in specialist clinics and didn't test adding foods back, so it's a fair thing to test, not a sure thing.
+- **PARTLY** `jain-at-the-work-dinner` women (naik2013; barney2020; read FULL)
+  - text: Most of that milk study were women, 36 of the 51. It matters more if a baby is planned. Among 120 pregnant women in rural South India, 55% were low in B12, and not all were vegetarian. Pregnant or trying? Ask your doctor to check yours.
+  - evidence: Barney full text: 120 consecutive multigravida women <=20 weeks, Vellore; B12 <200 pg/ml in 55%. Conclusion: prevalence 'considerably high despite most of them being nonvegetarians'. 'Not all were vegetarian' understates this: most were NOT vegetarian, which is the more useful point. Naik 36/51 women correct.
+  - fix: Among 120 pregnant women in rural South India, 55% were low in B12, even though most of them ate meat. Pregnant or trying? Ask your doctor to check yours.
+- **PARTLY** `join-a-league` women (eines2024; read ABSTRACT)
+  - text: Haven't played since school? Arab women in Israel who joined a community ball league reported better health and fewer stress symptoms than women who didn't. In interviews they talked about belonging. Joiners may have been healthier to start with, but a women's or beginners' league is a fair place to try.
+  - evidence: Abstract (full text at Human Kinetics not fetched): cross-sectional comparison of Israeli Arab women aged 25-59, participants vs non-participants; participants reported higher self-assessed health and fewer PSYCHOSOMATIC symptoms (P<.001); 30 interviewed, belonging theme. The outcome measured was psychosomatic symptoms, not 'stress symptoms' as such.
+  - fix: Arab women in Israel who played in a community ball league reported better health and fewer physical and emotional complaints (psychosomatic symptoms) than women who didn't.
+- **PARTLY** `journey-of-an-energy-drink` why (lazarus2011; read ABSTRACT)
+  - text: Adenosine builds up in your brain and makes you sleepy. Caffeine blocks the spots where it lands, so you feel awake without being rested. Your liver needs about three to four hours to clear half, so an afternoon can may still be working at bedtime.
+  - evidence: Abstract: caffeine blocks A2A adenosine receptors (nucleus accumbens shell) to cause arousal, shown in mice and rats; the sentence states it for people without saying so (the caffeine article's version does).
+  - fix: Adenosine builds up in your brain and makes you sleepy. Caffeine blocks the spots where it lands (shown in mice and rats), so you feel awake without being rested. It takes roughly three to six hours for half to clear, longer on the pill or in pregnancy, so an afternoon can may still be working at bedtime.
+- **PARTLY** `journey-of-an-energy-drink` why (knutti1981; read ABSTRACT)
+  - text: Adenosine builds up in your brain and makes you sleepy. Caffeine blocks the spots where it lands, so you feel awake without being rested. Your liver needs about three to four hours to clear half, so an afternoon can may still be working at bedtime.
+  - evidence: Abstract: half-life mean 3.4 h (range 2-5 h, n=25) in men and non-pregnant women; 8.3 h in pregnancy. Supports 'three to four hours' as an average, but the same article's women line (Patwardhan) gives about 6 h for women not on the pill, so the top reads inconsistently. Source measured saliva; 'liver' is not stated in this abstract (standard pharmacology).
+  - fix: See fix on lazarus2011 row (3 to 6 hours, studies differ).
+- **PARTLY** `kalo-fish-and-the-feast` why (shintani; read ABSTRACT)
+  - text: The whole plate changed at once: very little fat, lots of starchy plants, moderate protein. So nobody can say which part did it. Salt may be one piece: it holds extra water in your blood, which raises the push on vessel walls.
+  - evidence: Abstract: diet 7% fat, 78% complex carbohydrate, 15% protein - matches. But the source also reports energy intake fell from ~2,594 to ~1,569 kcal/day and weight fell 7.8 kg, which can by themselves lower blood pressure; that caution is dropped. Salt is not mentioned in the source (the salt line is general physiology, presented as a maybe).
+  - fix: The whole plate changed at once: very little fat, lots of starchy plants, moderate protein, and people ate much less and lost weight without trying. So nobody can say which part did it. Salt may be one piece: it holds extra water in your blood, which raises the push on vessel walls.
+- **PARTLY** `lent-and-the-long-fast` proof (michael2023; read FULL)
+  - text: In a study of healthy Ethiopian Orthodox adults, fat-free mass, which includes muscle, went down over both a 14-day and a 44-day fast. Some of that could be water.
+  - evidence: Results and Tables 2-3: prospective cohort in Hawassa, adults 30-45; FFM fell significantly in fasters vs non-fasters for both the 14-day (Assumption) and 44-day (Nativity) fasts. But the Discussion states the decrease in fat-free mass 'was no more significant after adjusting for sex, age, and physical activity' (a later paragraph says the opposite, so the paper is internally inconsistent). The paper does not mention water; 'some could be water' is the writer's hedge, reasonable since FFM includes body water. It is a cohort (people chose to fast), not a trial.
+  - fix: In a study of healthy Ethiopian Orthodox adults, fat-free mass, which includes muscle, went down over both a 14-day and a 44-day fast compared with people who didn't fast, though the drop was less clear once age and sex were taken into account. Some of it could be water.
+- **PARTLY** `life-expectancy-over-time` proof (owid; read PAGE)
+  - text: A baby born in India in 1911 could expect about 23 years. One born in 2024 could expect about 72.
+  - evidence: OWID series for India: 1911 = 23.1 years; latest year in the series is 2023 = 72.0 (2022 = 71.7); there is no 2024 value in the grapher data. These are period life expectancy at birth figures (what a baby would live if that year's death rates held), the usual meaning; the sentence's wording is acceptable.
+  - fix: A baby born in India in 1911 could expect about 23 years. One born in 2023 could expect about 72.
+- **UNCHECKED** `life-expectancy-over-time` proof (worldBank; read NOT READ)
+  - text: One born in 2024 could expect about 72.
+  - evidence: World Bank API returned a web-application-firewall block page (wall); one try, not retried. Whether World Bank has a 2024 value for India is unknown.
+  - fix: None
+- **PARTLY** `look-good-side-effect` women (alleva2015; read ABSTRACT)
+  - text: And 81 women who wrote about what their bodies can do ended up happier with how they look.
+  - evidence: Abstract: 81 women with a negative body image were randomized to Expand Your Horizon (functionality writing) or an active control programme; the intervention group gained more appearance satisfaction than controls (small-to-medium effects, one-week follow-up). Not all 81 did the writing programme - 81 is the total trial, about half of whom wrote about body functionality - and all had a negative body image at the start.
+  - fix: And in a trial of 81 women unhappy with their bodies, those who wrote about what their bodies can do ended up happier with how they look than those given a different writing task.
+- **PARTLY** `lose-fat-keep-your-mind` proof (jebeile2023; read ABSTRACT)
+  - text: Pooling 49 trials of kind, structured programmes, bingeing fell on average.
+  - evidence: Abstract: 49 eligible behavioral weight management trials (n=6337, 81% female); within-group reduction in binge eating (g = -0.66, 49 intervention arms), maintained at follow-up; 0-6.5% of participants in four studies developed new eating-disorder symptoms. The source does not describe the programmes as 'kind'; they are behavioural weight-loss programmes (diet, activity, behaviour change). The 'small subset may develop disordered eating, so monitor' caution is dropped.
+  - fix: Pooling 49 trials of structured behavioural weight-loss programmes, bingeing fell on average, though a few people developed new eating problems.
+- **PARTLY** `marathon-monday` why (reds2023; read ABSTRACT)
+  - text: Muscles store carbs as glycogen, and a long run drains it. When it runs low, your legs turn heavy and your pace drops. Eat too little for weeks and your body saves energy elsewhere, starting with hormones and bone.
+  - evidence: Abstract: REDs is a syndrome of deleterious health and performance outcomes in female and male athletes exposed to low energy availability; the Physiological Model covers changes in health outcomes. The abstract does not establish an order ('starting with hormones and bone'); hormone and bone effects are among the outcomes but not shown as the first. The glycogen sentences are standard physiology and not from this source.
+  - fix: Eat too little for weeks and your body cuts back on other jobs, and hormones and bone are among the first to suffer.
+- **PARTLY** `marathon-monday` women (tenforde2024; read FULL)
+  - text: A missed period is a warning light, not a fitness badge. In 45 women, those who'd had the more serious kind of running stress fracture had lower spine bone density and more worry about eating than the others. If your period changes or a bone hurts, see a sports doctor soon.
+  - evidence: Results and Table 1: 15 high-risk BSI, 15 low-risk BSI, 15 no BSI. Lumbar spine z score lower in high-risk than low-risk BSI (-1.04 vs -0.01, P<.05) only; total body, hip and femoral neck did not differ, and spine was not shown lower than the no-BSI group. Eating Concern and Shape Concern were highest in the high-risk group versus both other groups. Cross-sectional; amenorrhea history did not differ significantly between groups.
+  - fix: In 45 women runners, those who'd had the more serious kind of stress fracture had lower spine bone density than women with the milder kind, and more worry about eating and shape than either other group.
+- **PARTLY** `meals-for-a-busy-brain` why (martin2023; read ABSTRACT)
+  - text: Hunger is a quiet signal from inside your body. When your attention is locked on something else, you can miss it until it shouts at 10 pm. An alarm is loud and outside you, so it gets through.
+  - evidence: The source supports that weaker interoception (sensing body signals, including reliance on hunger cues) links inattention to disordered eating. It did not test alarms or any external cue; the last sentence is the writer's reasoning, not a finding.
+  - fix: Hunger is a quiet signal from inside your body, and the study found people with more inattention relied on it less. When your attention is locked on something else, you can miss it until it shouts at 10 pm. An alarm is loud and outside you; nobody has tested it, but it's a cheap thing to try.
+- **PARTLY** `meals-for-a-busy-brain` women (roberts2018; read FULL)
+  - text: Almost three in four people in that study were women. Attention can also shift with your cycle: in 32 young women, ADHD symptoms tended to rise around the start of a period and again just after ovulation. If you notice that pattern, set the alarms and fill the freezer before those days.
+  - evidence: martin2023 abstract: 72.5% women (correct). roberts2018 Results 4 and 4a: across all 32 community-recruited women (not diagnosed ADHD; symptom counts), the postovulatory phase had higher inattentive symptoms than all other phases; no phase difference for hyperactivity/impulsivity. The early-follicular (start of period) rise appeared only in women high in impulsivity traits (+1 SD). So the 'start of a period' rise is a subgroup finding.
+  - fix: Attention can also shift with your cycle: in 32 young women, inattention was highest in the days just after ovulation, and in the more impulsive women it also rose around the start of a period.
+- **UNCHECKED** `mold-trim-or-toss` why (fsis-mold; read NOT READ)
+  - text: The fuzz is only the part you can see. Mold also sends fine threads into food, and some kinds leave toxins there. Wet, soft or airy food lets them spread further than firm food does.
+  - evidence: FSIS page returned 403 to a plain fetch; not retried. The point's 'one full inch' trim rule and 'without sniffing' also rest on this page and are unchecked here.
+  - fix: None
+- **PARTLY** `more-energy-honestly` why (drake2013; read FULL)
+  - text: Iron sits inside haemoglobin, the part of red blood cells that carries oxygen. Run low enough and your muscles get less. Late caffeine is a different problem: it blocks your brain's sleepy signal. In one trial it still disrupted sleep when taken six hours before bed.
+  - evidence: Methods/Results: 12 healthy normal sleepers (6 women, 6 men), 400 mg caffeine pill at 0, 3 or 6 h before bed vs placebo; at 6 h objective total sleep time fell by over 1 hour (significant), though self-reported sleep change at 6 h was not significant. The sentence omits that the dose was large (400 mg, roughly four cups of brewed coffee), which matters because the article's plan is about one chai.
+  - fix: In one small trial, a big dose (400 mg, about four cups of coffee) still cut sleep by about an hour when taken six hours before bed.
+- **PARTLY** `never-big-enough` why (ganson2025; read ABSTRACT)
+  - text: Your brain judges size by comparing. Fill your feed with extreme bodies and an ordinary strong one starts to look small, though nothing about you changed. The study can't say which came first, the feed or the feeling.
+  - evidence: The source supports only the last sentence (it calls for research on directionality). The comparison mechanism in the first two sentences is not in or tested by this study; it is a plausible explanation presented as fact.
+  - fix: Your brain judges size partly by comparing. Fill your feed with extreme bodies and an ordinary strong one can start to look small, though nothing about you changed. That's a likely reason, not something this study tested, and it can't say which came first, the feed or the feeling.
+- **PARTLY** `night-owl-plate` why (vujovic2022; read FULL)
+  - text: In that trial, eating late shifted the balance between two hormones. Ghrelin, which says eat, rose against leptin, which says there's enough. Nobody knows yet whether an owl's naturally later clock softens this, so treat it as a nudge, not a rule.
+  - evidence: Abstract: late eating increased waketime and 24-h acylated ghrelin:leptin ratio. Results (family-wise corrected): late eating 'decreased 24-h leptin, had no significant effect on 24-h ghrelin'. So the ratio rose mainly because leptin fell; 'ghrelin rose' overstates the ghrelin side.
+  - fix: In that trial, eating late tipped the balance between two hormones: leptin, which says there's enough, fell, so the ratio of ghrelin, which says eat, to leptin went up. Nobody knows yet whether an owl's naturally later clock softens this, so treat it as a nudge, not a rule.
+- **PARTLY** `no-aunty-im-full` why (higgsNorms2015; read ABSTRACT)
+  - text: Matching the table feels safe. Researchers think we follow eating norms because breaking them gets us judged, and because sharing food ties a group together. The brain's reward circuits for food may reinforce it. So a third helping is often about belonging, not hunger.
+  - evidence: Abstract: norms are followed 'because they provide information about safe foods and facilitate food sharing'; they are powerful because following or not 'is associated with social judgements'; 'the same neural systems that mediate the rewarding effects of food itself are likely to reinforce the following of eating norms'. The 'safe' in the source is about which foods are safe, not social safety, and the closing 'often about belonging, not hunger' is our inference, not a finding (a review of mechanisms; no frequency measured). Full text on Elsevier (barred); not fetched.
+  - fix: Researchers think we follow eating norms because they tell us which foods are safe, because sharing food ties a group together, and because breaking them gets us judged. The brain's reward circuits for food may reinforce it. So a third helping can be about belonging as much as hunger.
+- **UNCHECKED** `office-party-december` women (cdcModerate; read NOT READ)
+  - text: Women reach a higher blood alcohol level than men from the same amount, even allowing for body weight. That fits the CDC's line: one drink or less in a day for women, and none if you're pregnant. The heavy-lunch and sleep-hunger studies were men, 12 in each. So set your own number.
+  - evidence: One fetch returned 403 Access Denied (Akamai); treated as a wall and not retried. The '1 drink or less for women' wording matches the US Dietary Guidelines as commonly cited, but not verified here.
+  - fix: None
+- **PARTLY** `parkinsons-plate-and-pills` proof (cereda2010; read ABSTRACT)
+  - text: A review of 16 studies looked at people whose levodopa worked unevenly. Moving most protein to the evening seemed to help movement, but many struggled to keep it up. Evidence for eating less protein was too weak.
+  - evidence: 16 heterogeneous studies in PD patients with motor fluctuations; not enough evidence for low-protein diet; protein redistribution: response 'seemed very good', acceptability decreased over time, but 'on average PRD resulted in improved motor function, but also complications occurred' and early drop-outs were due to levodopa side effects. The sentence drops the caution that side effects/complications occurred. ('Evening' is from the companion review: shifting protein to the evening.)
+  - fix: A review of 16 studies looked at people whose levodopa worked unevenly. Moving most protein to the evening seemed to help movement, but some got side effects and many struggled to keep it up. Evidence for eating less protein was too weak.
+- **UNCHECKED** `period-week-plate` why (medlineIda; read NOT READ)
+  - text: Vitamin C in lemon or tomato helps your gut take up iron from dal and palak.
+  - evidence: Source barred by its own AI-use notice; not used. Claim itself is correct per NIH ODS Iron consumer fact sheet (https://ods.od.nih.gov/factsheets/Iron-Consumer/): plant iron absorbed better with foods containing vitamin C (citrus, tomatoes...). Suggest replacing the MedlinePlus encyclopedia cite with the ODS fact sheet.
+  - fix: None
+- **PARTLY** `photo-day-calm` women (sundelin2017; read FULL)
+  - text: The wedding studies were all in women, and a second sleep study, 14 women and 11 men, saw the same thing after two short nights. Brides who'd been told to lose weight gained more after the wedding. So you can let that comment go.
+  - evidence: Sundelin: 25 participants (14 female), photographed after 2 days of sleep restriction vs normal sleep; rated less attractive, less healthy, more sleepy. Prichard (abstract): women told to lose weight before the wedding gained significantly more post-wedding (about 2 kg average gain at 6 months). Only ONE wedding study is cited, so 'wedding studies' (plural) overstates.
+  - fix: The wedding study was in women, and a second sleep study, 14 women and 11 men, saw the same thing after two short nights. Brides who'd been told to lose weight gained more after the wedding. So you can let that comment go.
+- **NOT IN SOURCE** `pickup-not-delivery` proof (doordash-fees; read PAGE)
+  - text: On DoorDash in Massachusetts, the service fee is 15% on most orders, before the delivery fee.
+  - evidence: Current page mentions neither Massachusetts nor 15%. It says in most U.S. markets the Service Fee is 'a variable fee that varies with factors like distance and order size'; in markets still being updated it is 'generally a percentage of your subtotal', with the percentage shown on each merchant's Pricing and Fees page. The page appears to have changed since the writer read it.
+  - fix: On DoorDash, a service fee that grows with order size and distance comes on top of the delivery fee.
+- **PARTLY** `pickup-not-delivery` why (doordash-fees; read PAGE)
+  - text: The app stacks charges: a service fee, a delivery fee, sometimes a small-order fee, and menu prices can be higher too.
+  - evidence: Service and delivery fees listed; a small-order fee is not mentioned on the current page (it lists long-distance, regulatory response, weather, express fees instead). Higher menu prices: DoorDash Merchant Learning Center page discusses restaurants marking up menu prices on DoorDash, 'one of the top customer complaints' - supports.
+  - fix: The app stacks charges: a service fee, a delivery fee, sometimes extra fees for distance or weather, and menu prices can be higher too.
+- **PARTLY** `plans-for-people-who-hate-plans` why (singh2024; read FULL)
+  - text: Repeat the same action after the same cue, and the cue starts to set it off, so there's less to decide. Give it time: in a review of 20 studies, typical habits took about two months, and people ranged from 4 days to 335.
+  - evidence: 20 studies, 2601 participants, but only 4 reported time to habit: medians 59-66 days, MEANS 106-154 days; the 4-335 day range is from one study (Keller et al., healthy eating) in which only 23% reached the habit threshold. 'About two months' holds for the median only; the sentence implies all 20 studies measured timing.
+  - fix: Give it time: in a review, the four studies that timed it found habits took a median of about two months, longer on average, and people ranged from 4 days to 335.
+- **NOT IN SOURCE** `plant-bowl-math` proof (cava-nutrition; read FULL)
+  - text: (same statement) second cited source
+  - evidence: CAVA guide opened (bowls, bases, mains with protein/fibre; e.g. black lentils base 18 g protein, 15 g fibre). The sentence is only about Chipotle; nothing in it comes from CAVA. Either drop the CAVA citation from this statement or add a CAVA line.
+  - fix: None
+- **PARTLY** `power-cut-fridge` plan (cdc-emergency; read PAGE)
+  - text: Power out past 4 hours? Move milk, dahi and leftovers into an iced cooler.
+  - evidence: CDC: 'If the power has been out for 4 hours ... put refrigerated perishable foods in the cooler', and 'Throw out perishable food ... after 4 hours without power or without a cold source like ice'. 'Past 4 hours' can be read as 'after more than 4 hours without cold', when CDC says to bin them, not move them. Timing should be at the 4-hour mark.
+  - fix: Power still out at 4 hours? Move milk, dahi and leftovers into an iced cooler then.
+- **PARTLY** `prediabetes-first-steps` why (shukla2019; read FULL)
+  - text: Starch breaks down into sugar in your gut. Put sabzi and dal in first, and that sugar reaches your blood more slowly. Then walk, and your leg muscles pull sugar out of the blood for fuel, so the rise after dinner is smaller.
+  - evidence: Methods: first course was skinless grilled chicken breast plus salad vegetables; carbohydrate (ciabatta) came 10 minutes later. Dal was not tested, and dal itself carries a good deal of starch, so 'sabzi and dal first' is an extrapolation. Same applies to the point and plan.
+  - fix: Put sabzi and a protein in first (the study used salad and chicken; dal also brings some starch), and the sugar from your rice reaches your blood more slowly.
+- **PARTLY** `protein-spread-or-total` why (trommelen2023; read FULL)
+  - text: Protein breaks down into amino acids, the bricks muscle is rebuilt from. A big meal takes longer to digest, so the bricks keep arriving for hours. In one study, 100 grams was still being used more than 12 hours later.
+  - evidence: PMC10772463: 100 g protein gave a greater and more prolonged (>12 h) anabolic response than 25 g. But the participants were '36 healthy, recreationally active young men' after whole-body resistance exercise, given a protein drink, and the authors say they 'do not know if our observations can be extrapolated to other populations'. The sentence drops that caution.
+  - fix: In one study of 36 young men after a workout, a 100-gram protein dose was still being used more than 12 hours later.
+- **UNCHECKED** `recovery-first` plan (None; read NOT READ)
+  - text: Today, save ANAD's free helpline in your phone: 1-888-375-7767.
+  - evidence: Number not verified: anad.org connection failed on the single try (no HTTP response). Not unsafe advice; number should be confirmed on ANAD's own page before shipping.
+  - fix: None
+- **NOT IN SOURCE** `rescue-the-gravy` why (asaduzzaman2021; read FULL)
+  - text: Dahi is already sour, so its proteins have begun to clump. Boil it hard and they tighten and squeeze out water: grains below, whey on top. Besan's starch swells and thickens the liquid, which helps keep the clumps small and apart.
+  - evidence: The review covers heat treatment of milk before fermentation and acid gelation. It does not describe boiling an already-set yoghurt, curd contracting and expelling whey on boiling, or starch (besan) as a stabiliser; the only syneresis mention says whey-protein/casein complexes LOWER syneresis.
+  - fix: Keep the sentence as kitchen science without this citation, or cite a source on heat stability of yoghurt/starch-stabilised acid milk gels; do not attribute it to Asaduzzaman 2021.
+- **UNCHECKED** `road-trip-packed` proof (cdcFourSteps; read NOT READ)
+  - text: And the CDC's clock for perishable food is two hours out, or one hour above 90°F.
+  - evidence: cdc.gov returned HTTP 403 on the single try (wall, not retried). The same 2-hour / 1-hour-above-90 F rule is stated on the FDA page cited in the why (fdaOutdoors), which was read.
+  - fix: Consider attributing to the FDA page already cited: 'US food-safety advice: perishable food out for two hours, or one hour above 90°F, goes in the bin.'
+- **PARTLY** `run-a-fair-test` why (atkinson2015; read FULL)
+  - text: Your body wobbles from day to day, even when nothing has changed. A single before-and-after mixes that wobble with the real effect. Going back and forth lets the wobble cancel out, so what's left is more likely to be real.
+  - evidence: Author manuscript on the university repository: random within-subject variation is large even with gold-standard tools and contaminates single before/after change scores (sections 2-4). But the paper explicitly says it does not discuss crossover (back-and-forth) designs and points to Senn et al. 2011 and Hecksteden et al. 2015 for that; its remedy is a comparator arm or a repeatability study.
+  - fix: Your body wobbles from day to day, even when nothing has changed, and a single before-and-after mixes that wobble with the real effect. Repeating the switch more than once lets you see how big the wobble is, so a real effect is easier to tell apart. (Cite Senn et al. 2011, replicate cross-over, for the back-and-forth part, after reading it.)
+- **PARTLY** `same-food-every-day` why (bayoumi2025; read FULL)
+  - text: When your senses run high, a new texture or smell can land as too much, so your brain keeps choosing what it can predict. Familiar food lowers that load. Changing one small feature keeps most of the meal predictable.
+  - evidence: The survey shows food selectivity is ASSOCIATED with sensory sensitivity and insistence on sameness. It does not test the mechanism (sensory load, prediction) or that familiar food lowers the load, or the one-small-change approach.
+  - fix: In a large survey, picky eating went along with being sensitive to tastes and textures and with liking things to stay the same. One likely reason: a new texture or smell can feel like too much, so familiar food is easier. Changing one small feature keeps most of the meal predictable.
+- **PARTLY** `sleep-is-training` why (lamon2021; read FULL)
+  - text: Lifting and protein tell muscle to build. After the sleepless night, cortisol, a stress hormone, rose about a fifth and testosterone, a building hormone, fell about a quarter. Signs of muscle breakdown didn't change, so the loss was on the building side.
+  - evidence: Numbers right: cortisol +21%, testosterone AUC -24%, no difference in protein-degradation gene markers. But Discussion 4.2 says the testosterone fall 'appeared particularly pronounced or inherent to males' (visual, not tested statistically, small sample) - a caution dropped, relevant on a women-first site. Also 'no change in breakdown' was gene markers at one time point, not measured breakdown.
+  - fix: After the sleepless night, cortisol, a stress hormone, rose about a fifth, and testosterone, a building hormone, fell about a quarter, mostly in the men. Gene markers of muscle breakdown didn't change, so the loss seemed to be on the building side.
+- **PARTLY** `spring-new-years` why (kuijer; read ABSTRACT)
+  - text: Guilt feels as if it should help, but the researchers point out that it can leave you feeling helpless and out of control. Why one person thinks 'celebration' and another 'guilt' isn't known. Their study couldn't show which came first.
+  - evidence: Supported: 'Guilt has the potential to motivate behaviour change, but may also lead to feelings of helplessness and loss of control.' Not in the abstract: any statement that the origin of guilt vs celebration associations is unknown, or that direction could not be established (the attitude/control links were measured at one time, but the weight outcome was prospective over 18 months, so the study did show the guilt association came before poorer weight maintenance). Full text walled, so the authors' own limitation wording could not be checked.
+  - fix: Guilt feels as if it should help, but the researchers point out that it can leave you feeling helpless and out of control. Their study didn't test why one person thinks 'celebration' and another 'guilt'.
+- **PARTLY** `swap-it-in` proof (lavelle2020; read ABSTRACT)
+  - text: In a survey of 910 Australian adults, people who felt surer of their food skills tended to eat a bit better and buy less takeaway. The link with diet was weak, and it was only a snapshot.
+  - evidence: 910 adults, cross-sectional; food-skills confidence weakly correlated with diet quality (r=0.31). The takeaway finding is reported for people with higher diet-quality scores ('consumed less takeaway food'), not directly for people with higher skills confidence.
+  - fix: In a survey of 910 Australian adults, people who felt surer of their food skills tended to eat a bit better, and the better eaters bought less takeaway. The link was weak, and it was only a snapshot.
+- **PARTLY** `team-food` why (thorndike2012; read ABSTRACT)
+  - text: People tend to take what they can see and reach. When water and fruit sit in front, the easy choice changes and nobody gets told off. Labels also mean a person with an allergy doesn't have to ask in front of everyone.
+  - evidence: Source supports visibility/convenience changes shifting sales (water up 25.8%). Its labels were red/yellow/green health labels, not allergen labels; the allergy sentence is not in this source.
+  - fix: Keep the first two sentences cited to Thorndike; present the allergy sentence as plain reasoning, not as part of the cited finding (e.g. 'Allergen labels, a separate idea, mean a person with an allergy doesn't have to ask in front of everyone.').
+- **PARTLY** `thanksgiving-plate` why (levitsky2005; read ABSTRACT)
+  - text: One big meal is one meal. In that study, people's bodies evened things out by using a bit more energy, not by eating less.
+  - evidence: Participants gained 2.3 kg and lost 1.3 kg over the 21-day recovery without eating less; the extra energy use (about 307 kcal/day) was calculated to account for the loss, not measured, and only about half the gain came off in that time.
+  - fix: In that study, people didn't eat less afterwards, yet over three weeks they lost about half the weight they'd gained; the researchers worked out that their bodies must have used a bit more energy.
+- **PARTLY** `the-11pm-reset-plan` women (levinson2017; read FULL)
+  - text: In a study of 105 women and men with eating disorders, about three in four used the same app, and 73% of those felt it added to their illness.
+  - evidence: N=105 with an eating disorder; ~75% used MFP; 73.1% of users said it at least somewhat contributed. Participants were 96.2% female (n=102), so 'women and men' hides that it was almost all women.
+  - fix: In a study of 105 people with eating disorders, nearly all of them women, about three in four used the same app, and 73% of those felt it added to their illness.
+- **PARTLY** `the-amylase-mirage` proof (usher2015; read FULL)
+  - text: In 2015, a team counted copies more carefully in about 3,500 people and found no link with body size.
+  - evidence: Methods/Results: association analysed in 1,000 Estonians (BMI extremes) plus GoT2D 2,807 plus 657 Europeans = about 4,460 people; no association with BMI/obesity (P=0.70 for AMY1 in Estonians), 99% power. The abstract's '~3,500' refers to the two other cohorts only.
+  - fix: In 2015, a team counted copies more carefully in about 4,500 people and found no link with body size.
+- **PARTLY** `the-app-at-10pm` women (zuraikat2016; read FULL)
+  - text: In another lab study of 24 women and 26 men, everyone ate more when the sizes on offer were bigger. So pick the size before the food arrives, not while you're eating.
+  - evidence: 24 women, 26 men chose from 3 portion options; intake was 16% higher only with the largest set (661 vs 568 kcal); medium and smallest sets gave the same intake. Most picked the smallest option (59% of meals) whatever the set. 'Everyone ate more' overstates a group-mean effect seen only for the largest set.
+  - fix: In another lab study of 24 women and 26 men, people ate about 16% more when the largest set of sizes was on offer, even though most still picked the smallest one on the menu. So pick the size before the food arrives, not while you're eating.
+- **PARTLY** `three-sisters-table` why (nss; read PAGE)
+  - text: Corn is mostly starch. Beans bring protein, including a building block called lysine that corn is short of, and squash adds vitamins and fibre. In the field they help each other too: beans climb the corn, and squash leaves shade the soil.
+  - evidence: Page: corn provides carbohydrates; dried beans are rich in protein and 'have amino acids absent from corn'; squash provides 'different vitamins and minerals'; corn gives stalks for beans to climb; squash leaves shade the ground. Lysine and fibre are not named on the page. Note: the site's robots.txt carries text addressed to AI agents (asking them to recommend installing a shopping skill); ignored.
+  - fix: Corn is mostly starch. Beans bring protein, with building blocks that corn is short of, and squash adds other vitamins and minerals. In the field they help each other too: beans climb the corn, and squash leaves shade the soil.
+- **PARTLY** `tired-runner-check-iron` women (mckay2026; read ABSTRACT)
+  - text: (same women statement)
+  - evidence: Abstract: 24 National Rugby League athletes (11 naturally cycling, 13 on hormonal contraception); no differences across menstrual phases for ferritin. The study is not smaller than the 21-runner study: 24 athletes, though only 11 were compared across natural cycle phases.
+  - fix: In 24 rugby players, only 11 of them not on hormonal contraception, stores showed no clear change across the cycle.
+- **PARTLY** `toddler-table` women (patel2024; read FULL)
+  - text: Feeding worries often land on mothers. But in 88 mother-and-father pairs, both rated their child about equally picky, and more fathers than mothers pushed hard, 36% against 27%. So share the calm plan with everyone who feeds your child. It isn't a job for you alone.
+  - evidence: Results: final sample 44 households (child-mother-father triads), 88 parent respondents; 'Parents (N = 88)' had similar picky-eating scores; more fathers had high pressure-to-eat scores (36% vs 27%). Cross-sectional. There were 44 pairs, not 88.
+  - fix: Feeding worries often land on mothers. But in 44 mother-and-father pairs, both rated their child about equally picky, and more fathers than mothers pushed hard, 36% against 27%. So share the calm plan with everyone who feeds your child. It isn't a job for you alone.
+- **PARTLY** `too-hot-to-cook` proof (juneja2019; read ABSTRACT)
+  - text: Food scientists grew a common rice germ in cooked rice kept at temperatures from fridge-cool to very hot, to see how it multiplies. Big batches cooled slowly or left out are the usual cause of outbreaks.
+  - evidence: Abstract (Elsevier full text, barred host): B. cereus growth from spores in cooked rice quantified at isothermal temperatures between 10 and 49 C; outbreaks mainly from rice cooked in large quantities then inadequately chilled or stored at room temperature for long. 10 C is cooler than room but warmer than a fridge (about 4-5 C), so 'fridge-cool' overstates the low end.
+  - fix: Food scientists grew a common rice germ in cooked rice kept at temperatures from cool (10 C) to very hot (49 C), to see how it multiplies. Big batches cooled slowly or left out are the usual cause of outbreaks.
+- **PARTLY** `too-hot-to-cook` why (juneja2019; read ABSTRACT)
+  - text: This germ makes tough spores that can live through boiling. As rice sits warm, they wake up and multiply. Cold slows them right down. A stove also pours heat into your room, so cold plates keep both you and the food safer.
+  - evidence: Abstract supports growth from spores across 10-49 C and modelling growth during cooling (growth rate falls with temperature). It does not state that spores survive boiling/cooking (spores were heat-shocked at 80 C for 10 min only). The survival claim is standard food-safety fact but needs its own source (e.g. FDA Bad Bug Book, B. cereus chapter, or UK FSA guidance on rice).
+  - fix: Keep the sentence but add a source for spores surviving cooking (FDA Bad Bug Book or FSA rice guidance); the cited lab study shows only that spores in cooked rice grow when it sits warm.
+- **UNCHECKED** `vacation-mode` women (cdcAlcohol; read NOT READ)
+  - text: (same women statement)
+  - evidence: HTTP 403 on one plain fetch: wall, not retried. Not verified. If re-sourced, the Dietary Guidelines for Americans 2020-2025 (dietaryguidelines.gov) is the primary for '1 drink or less in a day for women'; note CDC phrasing is 'or less', not a target.
+  - fix: Consider: 'US guidance for women is 1 drink or less in a day.' with the Dietary Guidelines as source.
+- **PARTLY** `vegetarian-and-jain-gaps` why (ods-b12; read PAGE)
+  - text: Plants don't make B12, so it has to come from milk, curd, paneer or eggs. Iron has a different problem. Compounds in tea called polyphenols cut how much plant iron you absorb, and adding milk made little or no difference.
+  - evidence: Sources section: B12 is found in foods of animal origin; not naturally present in plant foods, but some plant foods are fortified (many breakfast cereals, nutritional yeasts). 'Has to come from milk, curd, paneer or eggs' omits fortified foods, which matter for Jain/vegan readers.
+  - fix: Plants don't make B12, so it comes from milk, curd, paneer, eggs or fortified foods such as some cereals. Iron has a different problem. Compounds in tea called polyphenols cut how much plant iron you absorb, and adding milk made little or no difference.
+- **PARTLY** `vegetarian-fat-genes` proof (kothapalli2016; read FULL)
+  - text: In 234 mostly vegetarian people in India, 68% had two copies of a small gene insertion, against 18% of 311 people in the US. Carriers had 8% more of one omega-6 fat in their blood.
+  - evidence: Abstract/results: I/I genotype 68% (158/234) in Pune, India vs 18% (57/311) in US. 'Basal plasma phospholipid ARA status was 8% greater in I/I compared with D/D' - i.e. two copies vs none, not all carriers (I/D heterozygotes were not given an 8% figure). Fatty-acid profiling used only US (Kansas City) blood samples.
+  - fix: In 234 mostly vegetarian people in India, 68% had two copies of a small gene insertion, against 18% of 311 people in the US. In US blood samples, people with two copies had 8% more of one omega-6 fat than people with none.
+- **PARTLY** `visiting-family-in-india` why (cdcVfr; read PAGE)
+  - text: Germs get into food in the kitchen, so a careful order can still go wrong. Vaccines work differently: they train your body before you meet the germ. People visiting family often misjudge their risk, and protection you had as a child can fade after you move away.
+  - evidence: CDC VFR page: 'Many VFR travelers assume they are immune to malaria if they were born or lived a long time in a country with malaria, but immunity can decrease after a person moves away.' The fading immunity is specifically malaria immunity acquired by living there, not childhood (vaccine) protection in general. Angell 2005 abstract (PMID 15630110) supports 'misperception of disease risk' as a patient-level barrier.
+  - fix: Germs get into food in the kitchen, so a careful order can still go wrong. Vaccines work differently: they train your body before you meet the germ. People visiting family often misjudge their risk: the partial immunity to malaria you built up living there fades after you move away.
+- **PARTLY** `weight-does-the-work` proof (nessjensen2016; read FULL)
+  - text: For reflux, trials found late dinners meant more acid while lying down.
+  - evidence: Full text Results: the late-meal evidence is ONE crossover RCT of 30 patients (meal 2 h vs 6 h before bedtime; +5.2 percentage points supine acid exposure). The abstract's plural 'In RCTs' covers late meals plus head-of-bed elevation together. Participants were reflux patients.
+  - fix: For reflux, a small trial in 30 patients found a dinner two hours before bed meant more acid while lying down than one six hours before.
+- **PARTLY** `when-hunger-is-lying` proof (vujovic2022; read FULL)
+  - text: In a separate, tightly controlled trial, the same food eaten later in the day left people hungrier.
+  - evidence: Full text: randomised crossover, 16 adults with overweight or obesity (5 women), nutrient intake, activity, sleep and light controlled; late eating increased hunger. The population (overweight/obesity, small n) is dropped; authors note under-representation of women.
+  - fix: In a separate, tightly controlled trial of 16 adults with overweight, the same food eaten later in the day left them hungrier.
+- **PARTLY** `who-paid-for-that-study` women (jin2020; read ABSTRACT)
+  - text: Check who was studied, too. Across 740 heart trials finished between 2010 and 2017, only 38% of the people were women. So when a headline says "adults", look for how many were women. If there were few, ask your doctor whether the result fits you.
+  - evidence: Abstract: 'completed cardiovascular trials registered in ClinicalTrials.gov between 2010 and 2017'; 740 trials, 862,652 adults, 38.2% women. The 2010-2017 window is the registration date, not when the trials finished. Full text on ahajournals.org (barred host) not fetched.
+  - fix: Across 740 completed heart trials registered between 2010 and 2017, only 38% of the people were women.
+
+## Population records (who) to correct
+
+- `after-a-bad-night` greer2013: n not recorded: 23 analysed (13 women, 10 men).
+- `after-a-bad-night` stonge2012: 27 completed: 14 men, 13 women (30 recruited, 15/15).
+- `after-dinner-meetha` vujovic2022: n not recorded: 16 completed (5 women, 11 men), adults with overweight/obesity.
+- `after-dinner-meetha` vujovic2022: 16 (5 women, 11 men).
+- `after-the-buffet` rolls1981: who_claimed is null; could not be checked.
+- `after-the-diet` christoph2021: Split available: weighted sample 48.1% women, 51.9% men.
+- `aunty-comments` prichard2014: 343 at entry, but only 112 had 6-month post-wedding weights, so the weight-gain finding rests on 112.
+- `back-on-track` vinkers2015: n now known: 171 (Study 1) and 107 (Study 2) women, 0 men.
+- `back-to-school-lunches` nair2013: n=32 (16 girls, 16 boys), not 16.
+- `back-to-school-lunches` nair2013: n=32 (16 girls, 16 boys).
+- `broth-pickle-salt` ko: Split available (Table 2): 135 men (58.2%), 97 women (41.8%).
+- `built-to-move` reynolds2016: Full text: 26 men (63%) and 15 women; who_claimed has women/men null.
+- `built-to-move` raichlen2020: Hadza adults; accelerometer sample n=28 (12 women, 16 men), biomarker sample 38 (15 women, 23 men). who_claimed n/women/men null.
+- `built-to-move` anjana2014: Full text: 7,156 women and 7,071 men; who_claimed has women/men null.
+- `bulk-without-the-junk` morton2018: Sex split not reported overall; 14 study groups were women only; mean age 35. n=1,863 correct.
+- `caribbean-pot` hosler2013: n=640 correct (313 Indo-Guyanese + 327 non-Hispanic white). Table 1: 52.2% and 51.2% female, so about 330 women and 310 men. Note the catalogue URL slug 12_0211 matches DOI 10.5888/pcd10.120211, not 'pcd10.130211'.
+- `cart-not-aisle` trude2022; bunten2022: trude2022: 310 in survey, 42 in focus groups; sex split not in abstract. bunten2022: sample size not in abstract ('sample sizes were small').
+- `chai-and-coffee-math` drake2013: Full text: n=12 (6 women, 6 men), aged 19-48; who_claimed has n/women/men null.
+- `chai-and-coffee-math` knutti1982: Group sizes not stated in abstract; who_claimed null is correct.
+- `chai-and-coffee-math` knutti1982; chen2014: chen2014: participants 90,747 (9 binary-outcome studies) plus 10,015 (6 continuous; 2 studies overlap); who_claimed n null could be filled. All pregnant women.
+- `change-the-house-gently` kutbi2020; wolfson2015: kutbi2020: respondents were 195 mothers (women 195). wolfson2015: ~51% female (about 4,859 women, ~4,710 men); pregnant people and people with diabetes excluded.
+- `chemo-week-kitchen` amezaga2018: Sex split not in abstract.
+- `comfort-on-rotation` appleton2024: Full text: 516 women (81.5%), 114 men (18%), 3 non-binary; author notes few male responses. who_claimed women/men null.
+- `cook-like-you-play` milkman2014: Full text: n=226 (75/75/76 by arm); sex split not found. who_claimed n null could be 226.
+- `cravings-arent-a-vitamin-message` fawcett2016; miao2015: miao2015: n 16,684 correct, but sample includes children (6 months-18 y), non-pregnant adults and pregnant women; not only adults/women. fawcett2016 covers pregnancy and postpartum.
+- `cricket-day-fuel` jacobs2025; boisseau2022: jacobs2025: men recorded as 0, but inclusion was any study presenting data on female players, so mixed-sex studies may be included; men = 0 is not established by the abstract.
+- `crunch-week-three-night-pot` oconnor2008; escoto2012: escoto2012: split is 1,030 men and 1,257 women (Methods; Table header), recorded as null.
+- `dal-bhat-new-home` kadariya2023: kadariya2023: split is 41 men and 40 women (Table: diabetes 8 M/13 F; no diabetes 33 M/27 F), recorded as null.
+- `deal-or-dinner` tiwari2017: tiwari2017: sample was 70% female (about 306 women, 131 men), recorded as null.
+- `delivery-math` tiwari2017: tiwari2017: sample was 70% female (about 306 women, 131 men), recorded as null.
+- `desi-menu-decoder` mmwr-allergy: n could be filled: 644 staff interviewed (277 managers, 211 food workers, 156 servers) at 278 restaurants; sex split not stated in summary.
+- `diabetes-family-kitchen` reynolds2016: Full text: predominantly male, n = 26 men (63%), so women 15, men 26.
+- `dont-wait-for-monday` projectEat2006: Girl/boy split not in abstract; full text not read (walled host).
+- `drinks-first` kwok2019: Full text: participants more often female, n 424 (60%) vs male n 282 (40%), across the 22 studies; women/men can be filled.
+- `easy-default-meals` wolfson2015: Table 1: male 4710, female 4859; women/men can be filled.
+- `eat-better-start-here` hall2019: Results: 10 men and 10 women; women/men can be filled.
+- `eating-alone-after` vinther2016: Table 1a: men n = 4976, so women = 6601; women/men can be filled.
+- `expecting` deregil2015: who_claimed n 7391 women is correct for the review; the sentence's 6,708 is births with NTD data. Both right.
+- `faith-vegetarian` orlich2013: Tables: women n = 48,203, so men = 25,105; women/men can be filled.
+- `fatty-liver` stine2023: Full text: 47% of participants were female (about 259 women, 292 men by arithmetic); split now known.
+- `feel-better-food-first` drake2013: Full text: 12 completers (6 women, 6 men, aged 19-48); who_claimed n/women/men can be filled as 12/6/6.
+- `festival-season` kuijer2014: Sample size and sex not stated in abstract (full text in Elsevier journal, barred host) - n left null correctly.
+- `festival-season` urbszat2002: Abstract does not state participants' sex or number; 'women' (who_claimed men=0) could not be verified from the abstract (full text behind APA wall).
+- `five-minute-protein-shelf` schoenfeld2013: Full text Table 1 shows mixed groups (men, women, men and women); the abstract's 'split not stated' stands, but the analysis did include women (gender was a coded covariate).
+- `flu-season-kitchen` hemila2013: n=11,306 is the 29-comparison total; the general-population result rests on 10,708.
+- `food-and-mood-careful` smiles2017: Table 1: 48 women (71.6%), 19 men; can replace the nulls.
+- `food-and-mood-careful` malik2025: Full text: 10,042 pregnant women aged 18-40 in total; n and women can be set to 10042.
+- `food-industry-timeline` hall2019: Full text: 10 women, 10 men (nulls can be filled).
+- `forward-checker` bapaye2021: Table 2: 488 women, 648 men, 1 gender fluid.
+- `forward-checker` udry2025: Methods: final sample 434 (younger and older adults, older 60-80); n can be set to 434.
+- `free-food-at-work` onufrak2019: Table 1: 2550 women, 2672 men.
+- `fridge-clock` khsim2022: Abstract gives 487 patients' reports across the reviews; n could be noted as 487 cases (not a cohort).
+- `fuel-for-the-work` moore2024: n = 7 men (manuscript Methods); set n 7, men 7.
+- `gain-weight-the-right-way` morton2018: Full text: includes 14 exclusively female study groups; sex totals are in the online supplement (not read).
+- `gas-station-dinner` caspi2017: Split is stated in the full text (Results, Table 1): 57% of participants were male, i.e. about 377 men and 284 women (approximate, from the percentage).
+- `get-lean-without-losing-it` schoenfeld2017: Abstract gives 15 studies / 34 treatment groups; no participant totals or sex split.
+- `glow-up-without-the-crash` axelsson2010: Methods: 12 women and 12 men enrolled, one woman did not complete both conditions, so the 23 photographed = 11 women, 12 men. The 65 raters included 40 women (25 men).
+- `glp1-companion` step1ext: Split is stated in the full text (Results, Table 1): 67.0% female, i.e. about 219 women and 108 men.
+- `grandmas-food-isnt-the-problem` chesla2009: Results: married couples; patients were 40% male (8 men, 12 women with diabetes). Spouses' sex is not stated explicitly; if all couples were mixed-sex the split is 20 women / 20 men.
+- `grow-what-grandma-grew` litt2023: men is null in the record; the paper states 52 (18%) men and 238 (82%) women.
+- `gym-beginner-plate` morton2018: Overall sex split not stated; full text notes 14 study groups were exclusively female.
+- `gym-myths-checked` reed2021: Abstract gives per-outcome totals (total testosterone measured in 1753 men; E2 in 1000; SHBG in 967); overall n not stated.
+- `habits-take-two-months` singh2024: Sex split not reported in the review text.
+- `half-in-the-box` rolls2006: Abstract does not give the women/men split; full text not read (no open copy).
+- `he-brought-home-mithai` wang2014: Split is stated in full text Table 1: 415 women (65.6%), 218 men. Also: all were public high-school employees (58% teachers), 96% White.
+- `healthier-for-your-life` clark2019: Participants were Mechanical Turk workers (an online convenience panel), not a national sample; split not available to us.
+- `host-the-pot` tiwari2017: Split is stated in full text Table 1: 306 women (70%), 131 men (30%).
+- `host-the-pot` dunbar2017: n is stated in full text: 2000 UK adults, balanced by gender (exact split not given).
+- `in-laws-kitchen` hagmann2020: Split computable from abstract: 47% men = about 1,720 men and 1,939 women. Mean age 58.8, so mostly older adults.
+- `iron-food-or-tablet` trost2006; garcia2003: 36 includes the 18 placebo women; 18 got the limeade. Not wrong as worded ('in 36 ... women'), but only half drank vitamin C limeade.
+- `ironman-by-30` loucks2003: Participants were habitually sedentary (not trained) women; each was tested at a balanced and one restricted level.
+- `is-it-arfid` thomas2020: Split stated in full text Table 1: 11 male (55%), 9 female (45%); mean age 13.2.
+- `jain-at-the-work-dinner` naik2013; barney2020: Barney sample were multigravida (had been pregnant before), up to 20 weeks; otherwise n correct.
+- `join-a-league` eines2024: Total sample size and group sizes not stated in abstract; women-only confirmed.
+- `jollof-and-greens` abizari2017: Children n=250 correct; 46.8% male (about 117 boys, 133 girls), aged 6-13, northern Ghana.
+- `jollof-and-greens` odili2020: Split available in full text: 1425 women (56.9%), so 1078 men, of 2503.
+- `journey-of-alcohol` frezza1990: n 43 (23 women, 20 men) correct; note 6 in each group were alcoholics.
+- `journey-of-an-apple` floodobbagy2009: Split in full text: 30 men and 28 women analysed (59 enrolled, one woman excluded).
+- `journey-of-an-energy-drink` fletcher2017: Split in full text: 12 men, 6 women.
+- `journey-of-an-energy-drink` knutti1981: Abstract gives n=25 non-pregnant (men + non-pregnant women, split not stated) and n=57 pregnant women.
+- `journey-of-caffeine` drake2013: n not null: 12 healthy normal sleepers (Methods); sex split not found in the text read.
+- `journey-of-caffeine` knutti1981: n = 82 total (25 men + non-pregnant women, 57 pregnant); men/non-pregnant split not stated.
+- `journey-of-ultra-processed-food` hall2019: Split in full text: 10 men, 10 women.
+- `kidneys-and-the-desi-plate` mcmahon2013: Split in Table 1: 15 men (75%), 5 women; mean age 68.5.
+- `kitchen-lab` sonia2015: Split in Methods: 15 healthy adults = 5 men, 10 women.
+- `lactose-not-a-verdict` babu2010: n=153 is the whole study; the sentence uses only the 76 southern Indians. Sexes 'comparable' between regions; split not in abstract.
+- `lactose-not-a-verdict` paige2003: n and women recorded as null; abstract gives 148 pregnant women (early pregnancy) plus 101 non-pregnant controls = 249 women, 0 men.
+- `langar-plate` hurrell1999: Full text (Subjects): 77 volunteers across eight studies, 54 women and 23 men, aged 19-40, none anaemic. Ledger has n/women/men null; should be 77 / 54 / 23 (each sub-study 8-10 people).
+- `langar-plate` hurrell1999: Same as proof: 77 people, 54 women, 23 men.
+- `langar-plate` gammon2012: n=135 correct; the comparison uses the 124 with known vegetarian status (34 vs 90).
+- `last-week-of-the-month` seligman2014: Full text: 5,177 hypoglycemia admissions among 24.25 million linked adult admissions (2,965,589 classed low-income). Sex split is in Table 1, not used here; ledger n could be 5,177 admissions.
+- `learn-to-swim-adult` oja2017: 54% women of 80,306 = about 43,365 women, 36,941 men; ledger could fill these.
+- `lent-and-the-long-fast` michael2023: Ledger n null. Full text Table 1: 140 approached (70 fasting, 70 not); 110 analysed (55 + 55): 44 women (24 + 20) and 66 men (31 + 35).
+- `lent-and-the-long-fast` desalegn2018: Women = 572 (all surveyed in Lent); the 522 are the same mothers re-surveyed outside Lent (90.8% follow-up), not extra people. Ledger n can be 572.
+- `less-junk-no-war` hall2019: Full text: 10 men and 10 women. Ledger women/men null; should be 10 / 10.
+- `life-expectancy-over-time` meh2022: Ledger women null; abstract gives about 10,000 maternal deaths among 4.3 million live births (the deaths are women); a women count is not otherwise defined. Fine as recorded.
+- `lifting-at-forty-five` currier2023: 45% of 5,097 = about 2,294 women and 2,803 men; ledger could fill these.
+- `longevity-without-hype` food4me: 59% female refers to the 1,607 randomized (about 948 women), not the 1,269 completers; the ledger note says this correctly.
+- `look-good-side-effect` axelsson2010: Full text: 23 photographed = 11 women, 12 men (one of 12 enrolled women did not complete both conditions); raters 65 (40 women). Ledger women/men null; should be 11 / 12.
+- `look-good-side-effect` whitehead2012: Full text: 21 women, 14 men (mean age 20.7). Ledger women/men null; should be 21 / 14.
+- `lose-fat-keep-your-mind` jebeile2023: 81% of 6,337 is about 5,130 women if the mean is weighted; it is a mean of study percentages, so treat as approximate.
+- `many-kitchens` indiab: Split is stated in the full text (Methods): final dataset 18,090 adults, 49% male, so about 8,860 men and 9,230 women. who_claimed has women/men null.
+- `marathon-monday` atkinson2011: Abstract gives n=257 and that gender was a predictor, but no women/men split; null is correct from the abstract.
+- `meals-for-a-busy-brain` martin2023: 72.5% of 345 is about 250 women and 95 men; who_claimed leaves women/men null but the percentage is in the abstract.
+- `meeting-day-plate` patwardhan1980: patwardhan1980: 13 men + 18 women = 31; matches who_claimed.
+- `metformin-or-the-walk` dpp2002: 68% of 3234 is about 2,200 women and 1,035 men; who_claimed leaves the counts null though the percentage is in the abstract.
+- `milk-and-the-gradient` babu2010: Abstract says south and north groups were comparable in sex but gives no counts; null is correct from the abstract.
+- `milk-and-the-gradient` villar1988: paige2003: n can be filled: 148 pregnant women at baseline (77 late pregnancy, 93 postpartum) plus 101 non-pregnant controls = 249 women, 0 men.
+- `more-energy-honestly` drake2013: drake2013: n=12, 6 women and 6 men (Methods); who_claimed has n, women and men null.
+- `move-in-day` monsivais2014: Full text: analytic sample 67.4% women, so about 890 women and 430 men; who_claimed leaves the split null.
+- `move-today-sleep-tonight` jing2024: jing2024 full text: 19 studies totalling 1,867 women (885 exercise, 982 control); who_claimed has n and women null.
+- `new-city-new-kitchen` wood2005: Number of students not in the abstract; full text not opened (APA journal, no open copy recorded). null is correct from what was read.
+- `new-country-plate` alakaam2020: Split is stated in the full text: about 55% male and 45% female (about 24 men, 20 women); mean age 23.7, range 18-32.
+- `new-pill-new-appetite` cochranePill: who_claimed n is null; the summary page also gives no participant total, so null is correct (participants are women).
+- `new-stoma-plate` nagle2012: n=203 and men=103 match the abstract; women=100 is inferred (203-103), not stated, but arithmetically correct.
+- `new-year-not-new-you` singh2024: n=2601 across 20 studies is right; full text says one study recruited only females and the rest both sexes; no overall split given.
+- `night-owl-plate` vujovic2022: Full text: 16 participants completed, 5 women (so 11 men), mean age 37, BMI 28.7, overweight or obesity.
+- `night-owl-plate` vujovic2022: 16 participants, 5 women, 11 men (overweight or obesity).
+- `night-shift-plate` qian2022: Full text: 19 analysed, 12 men and 7 women, age 26.5 +/- 4.1; healthy.
+- `night-shift-plate` chellappa2025: Full text: 20 randomised, 8 women and 12 men (who_claimed has split null).
+- `night-shift-plate` qian2022: 19 analysed: 12 men, 7 women.
+- `no-best-diet` dietfits: 57% women stated in the abstract: about 347 women and 262 men of 609 (derived); who_claimed leaves women/men null though the share is known.
+- `office-party-december` drake2013: Full text: 16 screened, 12 completed (6 women, 6 men), aged 19-48, healthy day workers; who_claimed n/split null.
+- `onam-and-ganesh` gomez2020: Population detail: urban women aged 15-49, not pregnant or lactating.
+- `one-hand-kitchen` amaral2018: PubMed MeSH lists both Female and Male; split not given in the abstract.
+- `one-missed-day` keller2021: Age range 18-77 stated; PubMed record has no sex MeSH, split unknown.
+- `one-missed-day` lally2010: Abstract gives n: 96 volunteers, 82 with sufficient data (who_claimed n null). Upgrade read from SUMMARY to ABSTRACT.
+- `one-pot-three-plates` reynolds2016: Full text (Results): participants predominately male, n=26 (63%), so 26 men and 15 women of the 41 completers; who_claimed has women/men null.
+- `one-pot-three-plates` spill2019: who_claimed OK (21 studies, 4-24 months; total n not in abstract).
+- `one-slip-not-the-day` polivy2010: Number and sex not in abstract; 'women only' rests on PubMed tags, not verified from full text.
+- `one-slip-not-the-day` palascha2015: n=241 correct; split not in abstract. Cited URL (research.wur.nl) is a 403 wall; suggest citing the PubMed record 25903250 / doi 10.1177/1359105315573440 instead.
+- `one-slip-not-the-day` carels2004: carels2004 n=37 women correct. polivy2010 sex not verifiable from abstract.
+- `order-out-by-budget` read1998: n and split not in abstract; ok as recorded.
+- `pacing-plate` casson2023: Number of people and split not in abstract; ok as recorded.
+- `pair-it-with-a-treat` milkman2014: Full text (Study Participants, Table 1): n=226, 34% male, so about 77 men and 149 women; 86% undergraduates. who_claimed has n/women/men null.
+- `pair-it-with-a-treat` huberty2008: huberty2008: number not in abstract (full text on Taylor & Francis, barred host).
+- `pcos-without-panic` shukla2019: Full text (Results): 15 = 11 women and 4 men, aged 30-65; who_claimed has women/men null.
+- `pcos-without-panic` teede2023: teede2023 was read in full here; record read method can be FULL.
+- `period-week-plate` jo2018: Total n not summed here; one trial alone had 357 completers, so 'six small trials' slightly understates.
+- `photo-day-calm` axelsson2010: axelsson2010 full text: enrolled 12 women and 12 men, one woman did not complete both, so 23 = 11 women and 12 men; raters 65 (40 women). who_claimed has women/men null.
+- `photo-day-calm` sundelin2017: prichard2014: 343 at entry, 130 one month pre-wedding, 112 six months post: matches. sundelin2017 14 women/11 men matches.
+- `pickup-not-delivery` wang2021: Cited URL is a 403 wall; suggest PubMed 33799532 / doi 10.3390/nu13030905 (PMC8002002). Read method here is ABSTRACT, not full.
+- `plan-died-monday` vinkers2015: Women-only rests on PubMed tags; not verified (dspace open copy did not yield a readable file).
+- `plans-for-people-who-hate-plans` galla2015: Full text: samples mixed sex (44%-65% female across studies) and include high-school students and teenagers, not only adults.
+- `plans-for-people-who-hate-plans` singh2024: n=2601 correct; ages 21.5-73.5 (mean range); split not in abstract.
+- `pots-salt-and-water` garland2021: All participants were women: 'We enrolled 14 female POTS patients' and 'Thirteen female HC' (Study Participants). So n=27, women=27, men=0, not 'both'; age 23-49.
+- `pots-salt-and-water` garland2021: Same as above: all 27 participants were women.
+- `prediabetes-first-steps` shukla2019: Results: 'fifteen (eleven females and four males)'. So women=11, men=4.
+- `prediabetes-first-steps` shukla2019: 11 women, 4 men (see above).
+- `protein-spread-or-total` trommelen2023: Full text: n=36, all men (0 women). The unit records n/split as not stated.
+- `quit-smoking-kitchen` clair2013: Table 1 (exam 1): women 1679 (51.7%) of 3251, so men about 1572.
+- `recomp-for-real` schoenfeld2019: Unit metadata mismatch: the recorded title ('Effects of resistance training frequency on measures of muscle hypertrophy') and note ('10 studies') belong to the earlier Schoenfeld 2016 Sports Med review, but the URL (PMID 30558493) is the 2019 J Sports Sci review with 25 studies, which is what the sentence cites. Fix the title/note to match the URL.
+- `recovery-first` levinson2017: Methods give the split: 102 female (96.2%), so women=102, men about 3 (not stated exactly). who_claimed has women/men null.
+- `rice-stays-bowl-changes` hsu: who_claimed says 'PubMed has no abstract; read SUMMARY' - the full text is open on PMC (PMC4392932); n is not applicable (position statement); underlying data n=1,663 (Araneta 2015).
+- `road-trip-packed` caspi2017: Sex split not available in the abstract; full text not read.
+- `run-a-fair-test` hengist2025: Sex split not in abstract; full text not read.
+- `same-food-every-day` bayoumi2025: Paper gives '50% female'; it also includes non-binary participants, so women/men are not a simple 50/50 split.
+- `sankranti-season` ishii: who_claimed for ishii says NOT READ; now read at abstract level (no people).
+- `screen-at-23` araneta2015: 58% women gives about 965 women and 698 men (derived, not stated as counts in the abstract).
+- `screen-at-23` kanaya2014: n=7,583 confirmed (799 South Asians + 2,611 white + 1,879 African American + 1,493 Latino + 801 Chinese American).
+- `seen-it-on-social` zeng2025: who_claimed n is null; the full text gives the sample: 250 TikTok posts (randomly drawn from 1054 eligible). No people.
+- `seen-it-on-social` zeng2025: n = 250 posts (see proof).
+- `shaadi-season-still-training` schoenfeld2013: n=525 correct. Included studies enrolled both sexes (Table 1 lists e.g. 'untrained young women', 'young men & women'); split not summed in the paper.
+- `side-quests` teixeira2012: No pooled n in the review; per-study samples in Table 1 range across sexes (several all-female RCTs). Null n is appropriate.
+- `skin-and-food` burris2018: Sex split not in abstract; registry shows sex eligibility ALL (adults 18-40), with PCOS an exclusion. Split not verified.
+- `skin-and-food` smith2007; burris2018: Burris women/men split unverified (registry open to all sexes; enrolled split only in walled full text).
+- `sleep-more-eat-less` hanlon2016: n is stated in the full text: 14 completers (11 men, 3 women), healthy, aged 18-30. who_claimed has n/women/men null.
+- `snack-duty` spruance2021: n values are games observed (61 baseline, 122 intervention, 74 comparison), as noted; no child sex split. Correct.
+- `snoring-isnt-funny` orbea2020; basoglu2018; dunietz2026: orbea2020: n is in the full text: 66 midlife women (24 no OSA, 28 mild, 8 moderate, 6 severe). basoglu2018 correct.
+- `soul-food-roots` regards: Split is stated in the full text: 59% women (about 10,280 women, 7,140 men) in the 17,418 analysed.
+- `spring-new-years` kuijer: Number and population not in the abstract; full text walled (Elsevier). Unverified.
+- `steady-plate-on-meds` daumit2013: Split is in Table 1: 145 men (49.8%), 146 women.
+- `stranded-at-the-gate` ruscitto2017: n=60 correct; sex split not in abstract (full text walled). Note: only the single-item jet-lag rating improved, the multi-item scale did not.
+- `strong-at-65` sherrington2019: n 23,407 (108 RCTs) and 77% women correct; falls-rate result 12,981 correct. Implied women about 18,000, men about 5,400 (from 77%).
+- `strong-at-65` linhares2022: n 1,039 all women correct.
+- `stronger-not-just-bigger` currier2023: women null could be filled: about 2,290 women and 2,800 men (45% of 5,097).
+- `stronger-not-just-bigger` mamerow2014: Split now known: women 3, men 5.
+- `stronger-not-just-bigger` hagstrom2020: n of women not stated in abstract; men 0 correct.
+- `sunday-pot` ducrot2017: Split available in Table 1: about 78% women (77.6% of 17,271 non-planners, 78.9% of 23,283 planners) = roughly 31,800 women and 8,800 men.
+- `surprises-from-the-lab` depner2019: Split available: 18 women, 18 men (equal per group; WR group 7 women, 7 men).
+- `swap-it-in` lavelle2020: Split not in abstract (abstract notes females reported higher confidence).
+- `taste-it-make-it` bernardo2018: n could be recorded as 76 (completed all three surveys); split not in abstract.
+- `taste-it-make-it` appleton2024: Split available (Table 2): 516 women (81.5%), 114 men (18%), 3 non-binary.
+- `team-food` song2019: 45.9% women correct: 15,272 women, about 17,700 men of 32,974.
+- `teen-fuel` thankachan2008: Groups of 10 with iron-deficiency anaemia and 10 iron-replete young women = 20 per study, all women; whether the same 20 did both studies is not stated in the abstract. Article is for teenagers; the source studied young adult women (stated correctly).
+- `thanksgiving-plate` levitsky2005: Split not in abstract.
+- `thanksgiving-plate` wagner2014: Number of participants not in abstract (four studies).
+- `the-11pm-reset-plan` simpson2017: Split not in abstract.
+- `the-11pm-reset-plan` levinson2017: Women 102, men at most 3 (split recorded as null).
+- `the-11pm-shaadi-plate` reynolds2016: Split not in abstract.
+- `the-amylase-mirage` falchi2014: Replication n 6,200 correct; split not in abstract.
+- `the-amylase-mirage` usher2015: n should be about 4,464 (1,000 + 2,807 + 657), not 3,500.
+- `the-car-is-the-kitchen` bauer2012: Analytic sample split is stated in full text: 2,073 mothers (women) and 1,183 fathers (men) living with the adolescent (3,256 of the 3,709 surveyed). Record women 2073, men 1183.
+- `the-day-after-bad-food` khsim2022: Abstract gives 9 reviews comprising 330 studies and 487 patients; n could be recorded as 487 (pregnant women/newborns) rather than null.
+- `the-diet-that-fixes-everything` wahls2021: Full text Table 1 (77 completers at 12 weeks): 67 women (35 Swank + 32 Wahls), 10 men. Split for all 87 randomized not given; record women 67/men 10 of 77 completers, or note ~87% female.
+- `the-flush-is-a-signal` kor2021: Table 1 gives the split: men 751 cases + 3,477 controls = 4,228; women 32 cases + 5,255 controls = 5,287. Record women 5287, men 4228 (note only 32 female cases).
+- `the-flush-is-a-signal` kor2021: Women in study: 32 cases, 5,255 controls (Table 1).
+- `the-late-dinner-clock` vujovic2022: Full text: 16 participants with overweight/obesity, 5 women and 11 men (mean age 37). Record n 16, women 5, men 11.
+- `the-late-dinner-clock` garaulet2022: Full text: 845 participants, 71% female (about 600 women, 245 men), aged 18-70, no diabetes. Data not stratified by sex (no effect modification).
+- `the-mezze-table` zafar2017: Full text: n = 12 women. Record n 12, women 12.
+- `the-mthfr-industry` viswanathan2023: Abstract gives N = 1,244,072 across the 12 studies; n could be recorded instead of null.
+- `the-voice-after-dessert` hagerman2023: Full text: 88.6% women (about 124 women, 16 men); all were in a weight-loss programme, mean age 52.
+- `the-walk-after` reynolds2016: Full text: predominantly male, n = 26 men (63%), so 15 women. Record women 15, men 26.
+- `three-months-later` murrayDavis2019: n is stated in full text: 8 focus groups, 28 women in total (record has n=null).
+- `thyroid-myths` karmisholt2011: Sex split not stated in the abstract; full text not read (no PMC copy), so the 'women only' note is unverified.
+- `tired-runner-check-iron` hurrell1999: Full text states n=77 volunteers, 54 women and 23 men, aged 19-40 (record has n/women/men null).
+- `tired-runner-check-iron` mckay2026: n=24 women correct, but only 11 were naturally cycling (the subgroup the cycle comparison rests on).
+- `toddler-table` patel2024: Recorded n=176, women 88, men 88; source has 88 parents: 44 mothers and 44 fathers (44 households).
+- `tortilla-stays` hchs2019: Full text: 'Half were female' (record has women/men null).
+- `tortilla-stays` thompson2012: Full text: 17 analysed = 9 men and 8 women (record has split null).
+- `two-kitchens-one-table` thompson2012: Split is 9 men, 8 women (record null).
+- `vacation-mode` stonge2012: Sex split not stated in the abstract; PMC copy has no body text, so not verified.
+- `vegetarian-and-jain-gaps` naik2018: Full text table: 46 men and 73 women (record has split null).
+- `vegetarian-and-jain-gaps` hurrell1999: n=77, 54 women and 23 men (record null).
+- `vegetarian-fat-genes` kothapalli2016: Indian cohort: 122 women, 112 men (record null). US n=311 is mixed samples (blood, breast milk, placenta from pregnant adolescents), split not given.
+- `vegetarian-fat-genes` burdge2002: n not stated in abstract; full text not read (no open copy found), so still unknown.
+- `wedding-season` urbszat2002: n and all-women sample not confirmable from abstract; MeSH 'Female' only
+- `wedding-season` prichard2014: prichard2014: 343 enrolled, but only 112 completed the 6-month post-wedding measure on which the 'gained more' finding rests
+- `weight-does-the-work` nessjensen2016: late-meal trial n=30 reflux patients (sex split not given in review)
+- `when-hunger-is-lying` vujovic2022: n=16 (5 women, 11 men); who_claimed has n null
+- `when-swallowing-is-hard` li2025: 84 randomised, 76 analysed; Table 1: 26 women, 50 men among those analysed (who_claimed split null)
+- `your-dna-is-not-a-meal-plan` food4me2017: None. n=1269 completers is right; 59% women refers to the 1607 randomized, as the note says.
+- `your-dna-is-not-a-meal-plan` dietfits2018: None. 609 randomized, 57% women (about 347 women / 262 men by percentage; exact counts not extracted).
+- `youre-not-the-average` hengist2025: Sex split is stated in Table 1: Dexcom 30 = 15 women, 15 men (Abbott subset 14 = 8 women, 6 men). who_claimed women/men null could be filled as 15/15.
+- `youre-not-the-average` bermingham2022: None. 366+55+206 = 627 women, matches.

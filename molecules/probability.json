@@ -1,0 +1,150 @@
+{
+ "id": "probability",
+ "term": "Probability",
+ "aliases": [
+  "chance",
+  "probability of an event",
+  "likelihood"
+ ],
+ "kind": "body",
+ "short": "A number from 0 to 1 that says how likely an event is: 0 means it never happens, 1 means it always does.",
+ "why": "Quantum mechanics gives chances, not certain answers. Probability is the scale those chances sit on, so a prediction can be checked by repeating a measurement many times and counting.",
+ "how": "For equally likely outcomes, the probability of an event is the number of ways it can happen divided by the number of all possible outcomes. A coin has two outcomes, so heads has one chance in two. Events that cannot happen together add: the chance one of them happens is the sum of their chances. All the chances over every possible outcome total one.",
+ "elsewhere": "A weather forecast of rain is a chance of this kind: it says how often days like this one turned out wet.",
+ "terms": [
+  "born-rule"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Probability (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Probability",
+   "read": "PART",
+   "quote": "The probability of an event is a number between 0 and 1; the larger the probability, the more likely an event is to occur.",
+   "cache": "sources-cache/wiki-Probability.txt"
+  },
+  {
+   "label": "Wikipedia: Probability (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Probability",
+   "read": "PART",
+   "quote": "the probability of either \"heads\" or \"tails\" is 1/2",
+   "cache": "sources-cache/wiki-Probability.txt"
+  },
+  {
+   "label": "Wikipedia: Probability (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Probability",
+   "read": "PART",
+   "quote": "the probability that at least one of the events will occur is given by the sum of the probabilities of all the individual events",
+   "cache": "sources-cache/wiki-Probability.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/probability/relish-drawing-probability.svg",
+  "alt": "Relish drawing: a line from 0 (never) through 0.5 (a fair coin) to 1 (certain).",
+  "credit": "Relish drawing (made for Relish; no third-party image used)",
+  "licence": "Relish's own drawing; all rights with Relish",
+  "page": "n/a: Relish's own drawing",
+  "computed": false,
+  "parts": [
+   {
+    "label": "Born rule",
+    "card": "born-rule"
+   }
+  ]
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A probability is a number from 0 to 1 for how likely something is.",
+    "body": [
+     "Probability is about events and numbers describing how likely they are. The source's rule: the larger the number, the more likely the event.",
+     "A fair coin gives heads one chance in two, written 1/2. Certain events score 1 and impossible ones score 0."
+    ],
+    "refs": [
+     0,
+     1
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/probability/relish-drawing-probability.svg",
+      "alt": "Relish drawing: a line from 0 (never) through 0.5 (a fair coin) to 1 (certain).",
+      "credit": "Relish drawing (made for Relish; no third-party image used)",
+      "licence": "Relish's own drawing; all rights with Relish",
+      "page": "n/a: Relish's own drawing",
+      "computed": false,
+      "caption": "Relish drawing: the probability scale from never (0) to certain (1), with a fair coin at one half."
+     }
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "The count of ways out of all ways gives the chance, and a chance can never be below 0 or above 1.",
+    "body": [
+     "Counting favourable outcomes against all outcomes is the simplest rule. It works only when each outcome is equally likely, as with a fair coin.",
+     "Adding chances for events that cannot both happen is the rule that keeps the total at one; the source states it as the sum rule."
+    ],
+    "refs": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Chances appear in weather, games, insurance and quantum physics alike.",
+    "body": [
+     "In quantum physics the [[born-rule|Born rule]] turns a wave's size into a probability for each result of a measurement.",
+     "In food science a tasting panel's ratings are summarized as chances too; this is general practice, not from the sources here."
+    ],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "If chances did not add to one, a list of possible results would have no total to check against.",
+    "body": [
+     "The sum rule would fail, so every prediction would have to be re-scaled by hand before it could be tested.",
+     "Experiments would have no fixed yardstick, and a physicist could not say whether a result was surprising."
+    ],
+    "refs": [
+     2
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Probability of heads for a fair coin",
+    "value": 0.5,
+    "unit": "dimensionless (0 to 1)",
+    "conditions": "one toss, two equally likely outcomes",
+    "ref": 1,
+    "quote": "the probability of either \"heads\" or \"tails\" is 1/2"
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "not stated in Wikipedia: Probability, the exact chance of any named food spoiling (the article covers general theory).",
+    "searched": "sources-cache/wiki-Probability.txt"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-round-slice-01 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass",
+   "fixes": [],
+   "open": [
+    "'Tasting panel' sentence is general practice, labelled as such in the card"
+   ]
+  }
+ }
+}

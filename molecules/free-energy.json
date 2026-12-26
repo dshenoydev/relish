@@ -1,0 +1,152 @@
+{
+ "id": "free-energy",
+ "term": "Free energy (Gibbs free energy)",
+ "aliases": [
+  "Gibbs free energy",
+  "Gibbs energy",
+  "free energy",
+  "ΔG"
+ ],
+ "kind": "body",
+ "short": "The energy a reaction can use to do work at fixed temperature and pressure. Its change, ΔG, tells whether a reaction runs on its own.",
+ "why": "One number, ΔG, decides whether a reaction goes forward and how strongly a molecule sticks to a protein. A binding energy computed for a drug or pigment is a change in free energy.",
+ "how": "G combines the bond-and-heat term (enthalpy, H) with a disorder term (entropy, S) weighted by temperature: G = H − TS. A reaction runs on its own when G goes down, so a fall in the bond term or a rise in disorder can each push it forward.",
+ "elsewhere": "A ball rolls downhill because it loses height, but a crowd also spreads out when it has room. Both pull a system downhill in free energy (our analogy).",
+ "terms": [
+  "absolute-binding-free-energy",
+  "binding-affinity",
+  "enthalpy",
+  "entropy",
+  "temperature",
+  "thermodynamic-potential"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Gibbs free energy (plain-text extract, saved)",
+   "href": "https://en.wikipedia.org/wiki/Gibbs_free_energy",
+   "read": "PART",
+   "quote": "In thermodynamics, the Gibbs free energy (or Gibbs energy as the recommended name; symbol G) is a thermodynamic potential that can be used to calculate the maximum amount of work, other than pressure–volume work, that may be performed by a thermodynamically closed system at constant temperature and pressure.",
+   "cache": "sources-cache/G-wp-Gibbs_free_energy.txt"
+  },
+  {
+   "label": "Wikipedia: Gibbs free energy (as above)",
+   "href": "https://en.wikipedia.org/wiki/Gibbs_free_energy",
+   "read": "PART",
+   "quote": "The Gibbs free energy change (ΔG=ΔH−TΔS, measured in joules in SI)",
+   "cache": "sources-cache/G-wp-Gibbs_free_energy.txt"
+  },
+  {
+   "label": "Wikipedia: Gibbs free energy (as above)",
+   "href": "https://en.wikipedia.org/wiki/Gibbs_free_energy",
+   "read": "PART",
+   "quote": "As such, a reduction in G is necessary for a reaction to be spontaneous under these conditions.",
+   "cache": "sources-cache/G-wp-Gibbs_free_energy.txt"
+  },
+  {
+   "label": "Wikipedia: Gibbs free energy (as above)",
+   "href": "https://en.wikipedia.org/wiki/Gibbs_free_energy",
+   "read": "PART",
+   "quote": "H is enthalpy, T is absolute temperature, and S is entropy.",
+   "cache": "sources-cache/G-wp-Gibbs_free_energy.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug et al. 2026, PMC13671163 (CC BY 4.0; read: introduction, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "absolute binding free energy (ABFE) calculations are especially valuable as they enable affinity prediction for novel compounds without prior experimental data.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  }
+ ],
+ "links": [],
+ "depth": {
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A thermodynamic number, G, whose change ΔG says how much work a process can do and whether it goes on its own.",
+    "body": [
+     "The Gibbs free energy (symbol G) is a [[thermodynamic-potential|thermodynamic potential]]. Its change, ΔG, is the maximum non-volume work a process can give, at constant temperature and pressure.",
+     "Its change is written ΔG = ΔH − TΔS. ΔH is the change in [[enthalpy|enthalpy]] (heat content), T is [[temperature|absolute temperature]], and ΔS is the change in [[entropy|entropy]] (disorder)."
+    ],
+    "media": [],
+    "refs": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it decides what happens",
+    "skim": "A reaction runs on its own when G goes down; that one rule decides the direction of most chemistry.",
+    "body": [
+     "The source puts it plainly: a reduction in G is necessary for a reaction to be spontaneous under these conditions. Spontaneous means it goes forward without an outside push.",
+     "Our reading of the two terms: making bonds releases heat (a fall in H), and spreading out adds disorder (a rise in S). The temperature T sets how much the disorder term counts."
+    ],
+    "media": [],
+    "refs": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "In drug and pigment design, a computed binding energy is a free energy change for a molecule moving into a protein.",
+    "body": [
+     "A [[binding-affinity|binding affinity]] measured or computed for a molecule is a free energy change. The [[absolute-binding-free-energy|absolute binding free energy]] (ABFE) method computes it for one molecule with no reference, which the source says enables affinity prediction for novel compounds without prior experimental data.",
+     "The same test applies to any reaction at constant temperature and pressure, as the source states."
+    ],
+    "media": [],
+    "refs": [
+     4,
+     2
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "Without the temperature-weighted disorder term, only bond energy would decide; many reactions would behave differently.",
+    "body": [
+     "Our reading, not stated in the source: if the disorder term were removed, only the heat term would decide direction, and reactions that absorb heat but spread out would never run.",
+     "Because the temperature multiplies the disorder term, a hot cell and a cold one can run the same reaction in opposite directions."
+    ],
+    "media": [],
+    "refs": [
+     3,
+     2
+    ]
+   }
+  ],
+  "numbers": [],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "Numerical values of ΔG for any particular binding event: not given in this card; the ABFE card has the method.",
+    "searched": "Wikipedia Gibbs free energy; ABFE paper introduction"
+   }
+  ],
+  "needs": [],
+  "status": "new",
+  "check": {
+   "by": "check-round-slice-00 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "needs pruned: enthalpy, temperature and thermodynamic-potential have cards and are already in terms"
+   ],
+   "open": [
+    "'a hot cell and a cold one can run the same reaction in opposite directions' is general thermodynamics, not sourced, not labelled; 'cell' is ambiguous (biological or electrochemical)"
+   ]
+  }
+ },
+ "picture": {
+  "kind": "image",
+  "src": "media/free-energy/gibbs-two-terms-relish-drawing.svg",
+  "alt": "G equals H minus T times S, drawn as two competing terms, with the rule that a reaction runs on its own when G goes down.",
+  "credit": "Relish drawing, from the card's own text and the Wikipedia Gibbs free energy article.",
+  "licence": "Relish's own drawing (no third-party image used)",
+  "page": "https://en.wikipedia.org/wiki/Gibbs_free_energy",
+  "computed": false,
+  "parts": []
+ }
+}

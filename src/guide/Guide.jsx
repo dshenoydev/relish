@@ -8,7 +8,7 @@
 // Calm level 3 has its own stepper, so the guide stands aside. Quiet lists (eating disorders, crisis help, grief): no
 // celebration, no sparkle, no jokes, no points; helplines are never softened.
 import { useTurn, onTurn, holderNow } from "../ui/turns.js";
-import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { loadSteps } from "./steps.js";
@@ -23,6 +23,8 @@ import { EVENT as NOURISH, WHY, isHidden as pointsHidden } from "../insights/nou
 import VoiceChooser from "./VoiceChooser.jsx";
 import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 import "./guide.css";
+import { has3D, canLive, whenIdle } from "./three/support.js";
+const Greeting = lazy(() => import("./three/Greeting.jsx"));
 
 const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at";
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -416,6 +418,10 @@ function GuideInner() {
   const wantOffer = mode == null && !!list && ready && calm < 3 && !busy;
   const offer = useTurn("guide", wantOffer || active) && wantOffer;   // and it keeps the turn while the walk is on
   const showChip = !asking && !!list && ready && calm < 3 && !busy && (mode === "off" || paused);
+  // the flying hello: on articles, where the model can run and motion is welcome; everywhere else, the card
+  const [idle, setIdle] = useState(false);
+  useEffect(() => whenIdle(() => setIdle(true)), []);
+  const hello = idle && !quiet && !isStill() && pathname.startsWith("/articles/") && has3D(look.body, look.costume) && canLive();
   const n = stops.length;
   const label = useMemo(() => {
     if (!view) return "";
@@ -431,7 +437,7 @@ function GuideInner() {
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
           <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving")} style={{ width: cell, height: cell }}>
-            <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
+            <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} live />
             <button type="button" className="gd-poke" onClick={() => setEditing((e) => !e)} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
           </div>
@@ -466,7 +472,10 @@ function GuideInner() {
             : <button type="button" className="gd-next" onClick={() => go(at + 1)}>{at === n - 1 ? "Finish" : "Next"}</button>}
         </nav>
       )}
-      {offer && (
+      {offer && hello && (
+        <Suspense fallback={null}><Greeting key={pathname} body={look.body} onWalk={() => setMode("on")} onRead={() => setMode("off")} /></Suspense>
+      )}
+      {offer && !hello && idle && (
         <aside className="gd-offer" aria-label="Reading guide" data-no-gloss>
           <Sprite body={look.body} costume={look.costume} size={72} />
           <div>

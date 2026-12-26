@@ -17,6 +17,9 @@ import { Nutrition, Recipe, Shopping, Saved, How } from "./Folds.jsx";
 import { drawCard } from "./card.js";
 import RollingPlate from "../meals/RollingPlate.jsx";
 import ShowMe from "../meals/ShowMe.jsx";
+import { loadPrefs } from "../meals/store.js";
+import { barred } from "../meals/rules.js";
+import { food as foodOf } from "./lib.js";
 import TabIntro from "../../alive/TabIntro.jsx";
 import "./build.css";
 
@@ -70,6 +73,8 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   const [editing, setEditing] = useState(null);   // a meal from "Show me" opened on the plate
   const saveRef = useRef(null);
   const [editMsg, setEditMsg] = useState("");
+  // a food the reader said to leave out (Show me answers) is flagged, never silently kept on the plate
+  const leftOut = useMemo(() => { const o = loadPrefs().out; return plate.items.filter((it) => barred({ ing: [[it.k, 1]] }, o)).map((it) => foodOf(it.k)?.name || it.k); }, [plate.items]);
 
   // a shared plate in the URL hash (#s=…) opens as a new, unsaved plate
   useEffect(() => {
@@ -135,6 +140,7 @@ function OnePlate({ showEnergy, setShowEnergy }) {
     <>
       {banner && <p className="bp-banner" role="status">{banner} <button type="button" className="bp-link" onClick={() => setBanner("")}>OK</button></p>}
       <RollingPlate plate={plate} setPlate={setPlate} />
+      {leftOut.length > 0 && <p className="bp-banner" role="status">You said to leave out: {[...new Set(leftOut)].join(", ")}. It is on this plate; remove it or keep it, your call.</p>}
       <ShowMe plate={plate} setPlate={setPlate} editing={editing} setEditing={setEditing} saveRef={saveRef} />
       {editing && (
         <p id="rp-edit" className="bp-banner" role="status">Editing {editing.date} ({editing.slot === "b" ? "breakfast" : editing.slot === "l" ? "lunch" : editing.slot === "d" ? "dinner" : editing.slot === "s" ? "snack" : "drink"}). Swap any food below; its numbers, recipe and shopping list follow.{" "}

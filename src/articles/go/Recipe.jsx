@@ -55,7 +55,7 @@ export function RecipeCard({ hit, url, onSwap, others = [] }) {
       <p className="go-why"><Icon name="search" size={14} /> {hit.why}</p>
       <Allergens r={r} />
       <details className="go-fold"><summary>What you need ({r.ing.length})</summary>
-        <ul className="go-ing">{r.ing.map(([a, g]) => <li key={a}>{a}{g ? <span> {g} g</span> : null}</li>)}</ul>
+        <ul className="go-ing">{r.ing.map(([a, g], n) => <li key={n}>{a}{g ? <span> {g} g</span> : null}</li>)}</ul>
       </details>
       <details className="go-fold"><summary>How to make it ({r.steps.length} steps)</summary>
         <ol className="go-method">{r.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>

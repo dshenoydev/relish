@@ -11,9 +11,16 @@ import "./basket.css";
 const money = (x) => `$${Math.round(x)}`;
 const range = (a, b) => `${money(a)} to ${money(b)}`;
 
+// Each tile is a licensed photo of the food itself (no packaging, no logos); credits are in public/basket/credits.json.
 const FOODS = [
-  "Doritos Nacho Cheese chips", "Tostitos Scoops chips", "Goldfish crackers", "India-market biscuits",
-  "Chai tea bags", "Instant noodle bowl (Maggi or pot noodles)", "Frozen single meal", "Bottled yogurt smoothie",
+  { name: "Cheese puffs", src: "/basket/cheese-puffs.jpg", alt: "A pile of orange cheese puffs" },
+  { name: "Soda crackers", src: "/basket/soda-crackers.jpg", alt: "Round soda crackers" },
+  { name: "Tea biscuits with chai", src: "/basket/tea-biscuits-chai.jpg", alt: "Tea biscuits on a plate beside a cup of chai" },
+  { name: "Masala chai", src: "/basket/masala-chai.jpg", alt: "A cup of masala chai" },
+  { name: "Veg instant noodles", src: "/basket/noodle-bowl.jpg", alt: "A bowl of vegetable instant noodles with two wooden forks" },
+  { name: "Frozen dinner", src: "/basket/frozen-dinner.jpg", alt: "A frozen dinner tray: a meat dish, corn and potato" },
+  { name: "Fruit smoothie", src: "/basket/fruit-smoothie.jpg", alt: "A glass of fruit smoothie" },
+  { name: "Osmania biscuits", src: "/basket/osmania-biscuits.jpg", alt: "Osmania biscuits stacked on a plate" },
 ];
 
 const SCENES = [
@@ -28,12 +35,12 @@ function Scene1() {
   return (
     <div className="bs-grid">
       {FOODS.map((f, i) => (
-        <figure key={f} className="bs-tile" style={{ "--bs-i": i }}>
-          <span className="bs-photo" role="img" aria-label={`${f}: photo pending licence check`}>Photo pending</span>
-          <figcaption>{f}</figcaption>
+        <figure key={f.name} className="bs-tile" style={{ "--bs-i": i }}>
+          <img className="bs-photo" src={f.src} alt={f.alt} loading="lazy" decoding="async" />
+          <figcaption>{f.name}</figcaption>
         </figure>
       ))}
-      <p className="bs-note">Chips, a snack, biscuits with chai, a noodle bowl for lunch, a frozen meal. Real weeks look like this for many people.</p>
+      <p className="bs-note">Snacks, biscuits with chai, a noodle bowl for lunch, a frozen meal. Real weeks look like this for many people. Photos are licensed from Wikimedia Commons; the credits are on the page.</p>
     </div>
   );
 }
@@ -42,12 +49,13 @@ function Scene2() {
   return (
     <div className="bs-receipt">
       <ul>
-        {FOODS.map((f, i) => (
-          <li key={f} style={{ "--bs-i": i }}><span>{f}</span><span className="bs-pending">price pending</span></li>
+        {N.receipt.lines.map((r, i) => (
+          <li key={r.label} style={{ "--bs-i": i }}><span>{r.label}</span><span className="bs-price">${r.price_usd.toFixed(2)}</span></li>
         ))}
+        <li className="bs-more"><span>{N.receipt.other_items_count} more items</span><span className="bs-price">in the total</span></li>
       </ul>
-      <p className="bs-total"><span>Usual week</span><b>about {money(N.week_cost_usd.usual.mid)}</b></p>
-      <p className="bs-small">Range {range(N.week_cost_usd.usual.low, N.week_cost_usd.usual.high)}. Item prices are being checked; the total is computed from them.</p>
+      <p className="bs-total"><span>Usual week, middle amounts</span><b>about {money(N.week_cost_usd.usual.mid)}</b></p>
+      <p className="bs-small">Range {range(N.week_cost_usd.usual.low, N.week_cost_usd.usual.high)}. Prices are as recorded on 26 December 2026 at one US store; the total is the sum of every item at its amount.</p>
     </div>
   );
 }

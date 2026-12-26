@@ -38,7 +38,9 @@ function score(q, r, raw = []) {
   const cover = inName.length / Math.max(1, name.size);
   // the reader's own spelling in the name beats a synonym ("dal" prefers a dish called dal over one called pappu)
   const lit = raw.filter((w) => r.name.toLowerCase().includes(w)).length / Math.max(1, raw.length);
-  return { s: s + cover * 0.25 + lit * 0.2, inName, inIng };
+  // a checked card wins a tie with an equally good repository recipe (the relish session's checked cards are preferred), never a better match
+  const checked = r.source === "card" ? 0.2 : 0;
+  return { s: s + cover * 0.25 + lit * 0.2 + checked, inName, inIng };
 }
 
 /**
@@ -99,10 +101,10 @@ export function foodFor(item, foods) {
 }
 
 /** Shopping-list lines for a recipe: [{ name, display }] */
-export const recipeItems = (r) => (r?.ing || []).map(([as, g]) => ({ name: String(as).split(",")[0], display: `${as}${g ? ` (${g} g)` : ""}`, grams: g }));
+export const recipeItems = (r) => (r?.ing || []).map(([as, g, amt]) => ({ name: String(as).split(",")[0], display: `${as}${g ? ` (${g} g)` : amt ? ` (${amt})` : ""}`, grams: g }));
 export function recipeText(r, url = "") {
   return [r.name, "", r.minutes ? `About ${r.minutes} minutes.` : "", `Contains: ${r.contains.length ? r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") : "none of the listed allergens; check your own labels"}.`, "",
-    "You need:", ...r.ing.map(([as, g]) => `- ${as}${g ? ` (${g} g)` : ""}`), "", "Method:", ...r.steps.map((s, i) => `${i + 1}. ${s}`), "", r.keeps ? `Keeping: ${r.keeps}` : "", url ? `From Relish: ${url}` : ""].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+    "You need:", ...r.ing.map(([as, g, amt]) => `- ${as}${g ? ` (${g} g)` : amt ? ` (${amt})` : ""}`), "", "Method:", ...r.steps.map((s, i) => `${i + 1}. ${s}`), "", r.keeps ? `Keeping: ${r.keeps}` : "", url ? `From Relish: ${url}` : ""].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
 }
 
 // Which store a shopping word usually needs. "desi": an Indian or other South Asian grocer is the dependable place.

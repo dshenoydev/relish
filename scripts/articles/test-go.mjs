@@ -66,5 +66,23 @@ ok(ics.split("\r\n").every((l) => new TextEncoder().encode(l).length <= 75), "ic
 const g = gcalLink(blocks[0], { now: wed10 });
 ok(g.startsWith("https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE") && g.includes(`dates=${new Date(2026, 11, 30, 17, 30).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z")}%2F`) && g.includes("stz=") && g.includes("location=Corner"), "google link", g);
 
+// checked-card bank: a card is found by its dish words, labelled as a card, its amounts survive, and it never forces a match
+{
+  const cardFile = path.join(ROOT, "src/articles/go/data/cards.json");
+  if (fs.existsSync(cardFile)) {
+    const cards = JSON.parse(fs.readFileSync(cardFile, "utf8")).recipes;
+    const all = [...recipes, ...cards];
+    const eggs = matchRecipes("boiled eggs", all);
+    ok(eggs.best && eggs.best.recipe.source === "card", "boiled eggs matches the checked card", eggs.best && eggs.best.recipe.id);
+    if (eggs.best) {
+      ok(/\(8 large eggs|large eggs.*8 \(6 to 12/.test(recipeText(eggs.best.recipe)), "card amounts reach the shopping text");
+      ok(eggs.best.recipe.contains.join() === "egg", "card allergens come from its note", eggs.best.recipe.contains);
+    }
+    const none = matchRecipes("tuna sandwich", all);
+    ok(!none.best, "no card is forced onto an unrelated dish", none.best && none.best.recipe.id);
+  } else {
+    console.log("skip: no card bank (build with scripts/articles/build-cards-bank.mjs)");
+  }
+}
 console.log(fail ? `${fail} failed` : "go: all passed");
 process.exit(fail ? 1 : 0);

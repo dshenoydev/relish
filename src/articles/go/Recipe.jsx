@@ -9,13 +9,19 @@ import { matchRecipes, recipeItems, recipeText, ALLERGEN_LABEL } from "./match.j
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let DATA = null;
+const CARD_BANK = import.meta.glob("./data/cards.json");
 /** Recipes and foods load once, only when a tool that needs them opens. */
 export function useGoData() {
   const [d, setD] = useState(DATA);
   useEffect(() => {
     if (DATA) return undefined;
     let live = true;
-    Promise.all([import("./data/recipes.json"), import("./data/foods.json")]).then(([r, f]) => { DATA = { recipes: r.default.recipes, foods: f.default.foods }; if (live) setD(DATA); })
+    // the checked-card bank is git-ignored and exists only on a machine that built it (scripts/articles/build-cards-bank.mjs);
+    // without the file the glob is empty and the match uses the repository recipes alone
+    const cardLoader = CARD_BANK["./data/cards.json"];
+    const cards = cardLoader ? cardLoader().then((m) => m.default.recipes).catch(() => []) : Promise.resolve([]);
+    Promise.all([import("./data/recipes.json"), import("./data/foods.json"), cards])
+      .then(([r, f, c]) => { DATA = { recipes: [...r.default.recipes, ...c], foods: f.default.foods }; if (live) setD(DATA); })
       .catch(() => { if (live) setD({ recipes: [], foods: [], failed: true }); });
     return () => { live = false; };
   }, []);
@@ -29,7 +35,7 @@ export function Allergens({ r }) {
       {r.contains.length
         ? r.contains.map((c) => <span key={c} className="go-alg">{ALLERGEN_LABEL[c] || c}</span>)
         : <span className="go-alg is-none">none of the allergens we list</span>}
-      <small>Listed from the recipe's ingredients. Brands differ, so check your own packets.</small>
+      <small>{r.source === "card" ? `From the card's own allergen note${r.allergenNote ? `: “${r.allergenNote}”` : ""}.` : "Listed from the recipe's ingredients."} Brands differ, so check your own packets.</small>
     </p>
   );
 }
@@ -38,7 +44,7 @@ function payload(r, url) {
   const text = recipeText(r, url);
   const items = recipeItems(r);
   const md = [`# ${r.name}`, "", ...text.split("\n").slice(2)].join("\n");
-  const html = `<h1>${esc(r.name)}</h1><p><b>Contains:</b> ${esc(r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") || "none of the listed allergens")}</p><h2>You need</h2><ul>${r.ing.map(([a, g]) => `<li>${esc(a)}${g ? ` (${g} g)` : ""}</li>`).join("")}</ul><h2>Method</h2><ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  const html = `<h1>${esc(r.name)}</h1><p><b>Contains:</b> ${esc(r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") || "none of the listed allergens")}</p><h2>You need</h2><ul>${r.ing.map(([a, g, amt]) => `<li>${esc(a)}${g ? ` (${g} g)` : amt ? ` (${esc(amt)})` : ""}</li>`).join("")}</ul><h2>Method</h2><ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
   const printHtml = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(r.name)}</title><style>body{font:17px/1.55 Georgia,serif;color:#1a1a17;max-width:640px;margin:36px auto;padding:0 20px}h1{font-weight:400;font-size:34px;margin:0 0 8px}h2{font:700 15px/1.3 system-ui;margin:22px 0 6px}li{padding:3px 0}small{color:#666}</style></head><body>${html}<p><small>From Relish${url ? ` · ${esc(url)}` : ""}</small></p></body></html>`;
   return { title: r.name, text, markdown: md, html, printHtml, items, slug: `relish-${r.id}` };
 }
@@ -49,13 +55,14 @@ export function RecipeCard({ hit, url, onSwap, others = [] }) {
     <article className={`go-recipe${hit.strength === "name" ? "" : " is-weak"}`}>
       <header>
         <p className="go-kicker">{hit.strength === "name" ? "Closest recipe we have" : "Not the same dish, but near"}</p>
+        {r.source === "card" && <p className="go-card-note" role="note"><b>Checked card.</b> Its sources were read as digests, not word for word; {r.unverified ?? "some"} amount{r.unverified === 1 ? "" : "s"} still unverified against the page.</p>}
         <h4>{r.name}</h4>
         <p className="go-recipe-meta">{r.minutes ? <><Icon name="clock" size={14} /> about {r.minutes} min</> : null}{r.diet ? <span>{r.diet.replace(/-/g, " ")}</span> : null}</p>
       </header>
       <p className="go-why"><Icon name="search" size={14} /> {hit.why}</p>
       <Allergens r={r} />
       <details className="go-fold"><summary>What you need ({r.ing.length})</summary>
-        <ul className="go-ing">{r.ing.map(([a, g]) => <li key={a}>{a}{g ? <span> {g} g</span> : null}</li>)}</ul>
+        <ul className="go-ing">{r.ing.map(([a, g, amt], n) => <li key={n}>{a}{g ? <span> {g} g</span> : amt ? <span> ({amt})</span> : null}</li>)}</ul>
       </details>
       <details className="go-fold"><summary>How to make it ({r.steps.length} steps)</summary>
         <ol className="go-method">{r.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>

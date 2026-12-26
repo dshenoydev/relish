@@ -67,7 +67,7 @@ export default function Remind({ blocks, onChange, url, slug, others = [] }) {
   const go = useGo();
   const [active, setActive] = useState(blocks[0]?.id);
   const [msg, setMsg] = useState("");
-  const now = useMemo(() => new Date(), []);
+  const now = new Date(); // not memoised: a sheet left open past midnight relabels "Today" on the next interaction
   const patch = (id, p) => onChange(blocks.map((b) => (b.id === id ? { ...b, ...p } : b)));
   const out = blocks.map((b) => ({ ...b, alert: go.alert }));
   const keep = () => { blocks.forEach((b) => setPlanned(b.id, toSaved(b, now))); };
@@ -82,7 +82,7 @@ export default function Remind({ blocks, onChange, url, slug, others = [] }) {
             <div className="go-brow-c">
               <label><span>Day</span>
                 <select value={b.day} onChange={(e) => patch(b.id, { day: Number(e.target.value) })}>{[0, 1, 2, 3, 4, 5, 6].map((d) => <option key={d} value={d}>{dayLabel(d, now)}</option>)}</select></label>
-              <label><span>Starts</span><input type="time" step="300" value={fromMin(b.start)} onChange={(e) => e.target.value && patch(b.id, { start: toMin(e.target.value) })} /></label>
+              <label><span>Starts</span><input type="time" step="300" value={fromMin(b.start)} onChange={(e) => e.target.value && patch(b.id, { start: Math.min(toMin(e.target.value), H1 * 60 - b.minutes) })} /></label>
               <label><span>For</span>
                 <select value={b.minutes} onChange={(e) => patch(b.id, { minutes: Number(e.target.value) })}>{[...new Set([...LENGTHS, b.minutes])].sort((x, y) => x - y).map((m) => <option key={m} value={m}>{m} min</option>)}</select></label>
             </div>

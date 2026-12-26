@@ -18,20 +18,20 @@ sentence itself is never rewritten.
 
 | Type | The reader... | Tool that opens | Steps |
 |---|---|---|---|
-| eat | changes what, how or when they eat at a meal | the options as cards if the sentence offers some, a recipe if it names a dish, and a nudge at that meal | 253 |
+| eat | changes what, how or when they eat at a meal | the options as cards if the sentence offers some, a recipe if it names a dish, and a nudge at that meal | 250 |
 | reach | contacts a professional, a service or a helpline, or books something | the words ready to copy, the number as a call button when the sentence gives one, a time to make the call | 116 |
 | set | changes their surroundings, phone or routine once | tick it done; optional calendar nudge | 84 |
-| cook | cooks or assembles a dish | closest recipe with allergens, and calendar time (with a shop block first when the article has a list) | 76 |
-| notice | observes, counts or tracks | dated lines on the device, nothing scored; optional daily nudge | 70 |
+| cook | cooks or assembles a dish | closest recipe with allergens, and calendar time (with a shop block first when the article has a list) | 79 |
+| notice | observes, counts or tracks | dated lines on the device, nothing scored; optional daily nudge | 69 |
 | say | says or asks something to someone in their life | the line, editable, to copy and practise | 56 |
 | stock | gets named foods home | each item opens its own card; tick what is at home; the rest is the list, split by store; store search; time to shop | 55 |
-| move | walks, lifts, trains | calendar time, repeating when the sentence says daily or weekdays | 51 |
+| move | walks, lifts, trains | calendar time, repeating when the sentence says daily or weekdays | 50 |
 | safety | first aid, food safety in the moment, "get care now" | **no tool, on purpose**: never scheduled, never a game; a call button if the sentence has a number | 45 |
 | card | writes a card, a rule, a list | sketch pad plus a typed line; the typed line finds the closest recipe | 32 |
-| choose | picks foods or a meal | cards to flick through per slot, or type your own; the picks become a plate with a recipe | 31 |
+| choose | picks foods or a meal | cards to flick through per slot, or type your own; the picks become a plate with a recipe | 32 |
 | prep | soaks, chops, freezes ahead | calendar time | 23 |
 | shop | makes a shopping trip with nothing named | store search and calendar time | 7 |
-| none | nothing to do (reassurance, permission) | **marked honestly as needing none** | 7 |
+| none | nothing to do (reassurance, permission) | **marked honestly as needing none** | 8 |
 
 A step that only applies on an occasion ("Next time...", "If...", a question lead, "Right now") is marked
 conditional: its tool opens, but no day is guessed for it. The reader can say "I know when" and pick one.

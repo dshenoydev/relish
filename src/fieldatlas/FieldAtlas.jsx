@@ -30,30 +30,30 @@ function Card({ r, active }) {
         <a className="fa-visit" href={r.url} target="_blank" rel="noopener noreferrer">Open {r.name} ↗</a>
       </header>
       <p>{r.whatItIs}</p>
-      <Fold title="The questions it sets out to answer" preview={r.questions[0]?.text} level={4}>
+      <Fold title="The questions it sets out to answer" preview={brief(r.questions[0]?.text)} level={4}>
         <ul>{r.questions.map((q, i) => <li key={i}>{q.text} <Src r={r} ids={q.src} /></li>)}</ul>
       </Fold>
-      <Fold title="What it has achieved" preview={r.achievements[0]?.text} level={4}>
+      <Fold title="What it has achieved" preview={brief(r.achievements[0]?.text)} level={4}>
         <ul>{r.achievements.map((q, i) => <li key={i}>{q.text} <Src r={r} ids={q.src} /></li>)}</ul>
       </Fold>
-      <Fold title="Is it still alive?" preview={r.maintenance.summary} level={4}>
+      <Fold title="Is it still alive?" preview={brief(r.maintenance.summary)} level={4}>
         <dl className="fa-dl">
           {Object.entries(r.maintenance.rows).map(([k, v]) => <div key={k}><dt>{label(k)}</dt><dd>{v}</dd></div>)}
         </dl>
         <Src r={r} ids={r.maintenance.src} />
       </Fold>
-      <Fold title="Who made it" preview={r.peopleLine} level={4}>
+      <Fold title="Who made it" preview={brief(r.peopleLine)} level={4}>
         <ul className="fa-orgs">{r.orgs.map((o, i) => <li key={i}>{o}</li>)}</ul>
         <p className="fa-note">Named researchers and students are held back from the public site until each person has been agreed. They are on the private build.</p>
       </Fold>
       {r.limits.length > 0 && (
-        <Fold title="What it does not cover" preview={r.limits[0]} level={4}>
+        <Fold title="What it does not cover" preview={brief(r.limits[0])} level={4}>
           <ul>{r.limits.map((l, i) => <li key={i}>{l}</li>)}</ul>
         </Fold>
       )}
       <Fold title="Sources and how we read them" preview={`${r.sources.length} sources`} level={4}>
         <ul className="fa-srclist">{r.sources.map((s) => <li key={s.id}><b>[{s.id}]</b> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <i>read: {s.readMethod}</i></li>)}</ul>
-        {r.notRead.length > 0 && <p className="fa-note"><b>Not read:</b> {r.notRead.join("; ")}</p>}
+        {r.notRead.length > 0 && <><p className="fa-note"><b>Not read:</b></p><ul className="fa-srclist">{r.notRead.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
       </Fold>
     </article>
   );
@@ -102,6 +102,7 @@ function FieldBody({ f }) {
   );
 }
 
+const brief = (t) => { const w = String(t || "").split(/\s+/); return w.length > 10 ? w.slice(0, 9).join(" ") + "…" : t; };
 export default function FieldAtlas() {
   const [fid, setFid] = useState(DATA.fields[0].id);
   const f = DATA.fields.find((x) => x.id === fid);

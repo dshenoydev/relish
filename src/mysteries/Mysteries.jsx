@@ -6,6 +6,8 @@ import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
 import D from "./pairs.json";
 import TM from "./topics.json";
+import Deep from "./Deep.jsx";
+import DEEP from "./deep.json";
 import "./mysteries.css";
 
 const KEY = "relish.mysteries.guesses";
@@ -226,6 +228,7 @@ function TopicMap() {
       {list.map((t) => (
         <Fold key={t.id} title={t.title} preview={`${t.bin} · ${t.field}`} level={4}>
           {t.fullTitle && <p className="my-note"><b>The full question:</b> {t.fullTitle}</p>}
+          {DEEP[t.id] ? <Deep d={DEEP[t.id]} /> : null}
           <p>{t.oneLine}</p>
           <h5>Who says what</h5><ul>{t.camps.map((x, i) => <li key={i}>{x}</li>)}</ul>
           <p><b>Why it is unsettled:</b> {t.whyUnsettled}</p>

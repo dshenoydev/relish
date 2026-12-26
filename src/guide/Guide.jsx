@@ -134,6 +134,7 @@ function GuideInner() {
   useEffect(() => (voice ? watchVoices(setVoices) : undefined), [voice]);
   const [extra, setExtra] = useState("");            // encouragement or points line
   const [editing, setEditing] = useState(false);
+  const [tucked, setTucked] = useState(false);       // the sprite or bubble is under the top banner: both tuck away
   const [away, setAway] = useState(0);               // the guide's spot: 0 on screen, -1 above the banner, 1 below the screen
   const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]);
   const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
@@ -455,7 +456,7 @@ function GuideInner() {
 
   // follow-along: when the reader scrolls the guide's spot out of view, a still note says where it is, with one tap back.
   useEffect(() => {
-    if (!active || !view) { setAway(0); return undefined; }
+    if (!active || !view) { setAway(0); setTucked(false); return undefined; }
     let raf = 0;
     const check = () => {
       raf = 0;
@@ -463,6 +464,11 @@ function GuideInner() {
       const top = sp.y - scrollY, bottom = top + cell;
       const banner = document.querySelector(".rl-top")?.getBoundingClientRect().bottom ?? 0;
       setAway(bottom <= banner ? -1 : top >= innerHeight ? 1 : 0);
+      // manners: the sprite or its bubble never sits under the top banner. If any part of either is in the band, both
+      // tuck away (hidden, not moved); the reader's scroll is not touched, and the follow-along note gives the way back.
+      const hit = (r) => r && r.top < banner && r.bottom > 0 && r.height > 0;
+      const bub = bubble.current?.getBoundingClientRect();
+      setTucked(!!banner && (hit({ top, bottom }) || hit(bub)));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(check); };
     check();
@@ -477,12 +483,12 @@ function GuideInner() {
     <>
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
-          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving")} style={{ width: cell, height: cell }}>
+          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
           </div>
-          <div ref={bubble} className="gd-bubble">
+          <div ref={bubble} className={"gd-bubble" + (tucked ? " is-tucked" : "")}>
             {label && <p className="gd-bubble-label">{label}</p>}
             <p className="gd-bubble-say">{view.line}</p>
             {extra && <p className="gd-bubble-extra">{extra}</p>}

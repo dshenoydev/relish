@@ -430,8 +430,19 @@ for (const e of store.values()) {
   for (const n of e.depth.notKnown || []) if (n.text) n.text = marks(n.text, e.id);
 }
 writeJson(at("scripts/glossary-terms/out/marks-without-card.json"), noCard);
+// card text rewritten so it reads on any page (text-fixes.json: whole strings, old -> new, per card)
+const textFixes = new Map();
+for (const f of tryJson(at0("text-fixes.json")) || []) { if (!textFixes.has(f.id)) textFixes.set(f.id, new Map()); textFixes.get(f.id).set(f.old, f.new); }
+let unusedFixes = [...textFixes.values()].reduce((n, m) => n + m.size, 0);
+const used = new Set();
+const fixText = (v, m, id) => {
+  if (typeof v === "string") { if (!m.has(v)) return v; used.add(`${id}\t${v}`); return m.get(v); }
+  if (Array.isArray(v)) return v.map((x) => fixText(x, m, id));
+  return v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "sources" || k === "links" ? x : fixText(x, m, id)])) : v;
+};
 for (const e of [...store.values()].sort((a, b) => a.id.localeCompare(b.id))) {
-  const { from, ...card } = e;
+  const { from, ...rest } = e;
+  const card = textFixes.has(e.id) ? fixText(rest, textFixes.get(e.id), e.id) : rest;
   for (const k of ["terms", "unresolved", "sources"]) if (!card[k]?.length) delete card[k];
   card.links ||= [];
   if (from.some((x) => /^1[01]-/.test(x))) card.listed = true; // also on /glossary
@@ -443,6 +454,7 @@ for (const e of [...store.values()].sort((a, b) => a.id.localeCompare(b.id))) {
   else held.push({ source: from[0], id: e.id, why: "every spelling belongs to another card or is quieted" });
   if (!card.how) needHow.push(e);
 }
+if (used.size < unusedFixes) console.log(`warn: ${unusedFixes - used.size} text fix(es) no longer match their card`);
 const movedIds = Object.fromEntries([...idOf].filter(([k, v]) => !k.includes(":") && k !== v && store.has(v) && !store.has(k)));
 writeJson(at("public/terms/index.json"), { version: 1, entries: index, moved: movedIds }, 0);
 

@@ -5,6 +5,7 @@ import { lazy, Suspense, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
+import KitchenShelf from "../ui/Kitchen.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, WorldIcon } from "../ui/world.jsx";
 import { NUTRIENTS, coverage } from "../atlas/planner/engine";
@@ -174,6 +175,7 @@ export default function PlatePage() {
       <PageHead icon="bowl" title={{ real: "Your plate", cozy: "Your happy plate" }}
         lede={{ real: "A month of whole-food meals built for a guess at you, measured against what your body needs.", cozy: "I built you a month of meals from a guess. Let's see what's topped up!" }} />
       <main className="rl-wrap pl-main">
+        <KitchenShelf />
         {ready && t && plan ? (
           <>
             <PlateChart items={items} />

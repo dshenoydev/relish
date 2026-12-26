@@ -1,0 +1,31 @@
+.ks { position: relative; margin: 14px 0; padding: 10px 12px; border: 2px dashed var(--rl-accent, #b23f26); border-radius: 18px; background: color-mix(in srgb, var(--rl-card, #fff) 85%, var(--rl-accent-soft, #ffe9d6)); }
+.ks-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ks-title { margin-right: 4px; font: 800 13px/1 var(--rl-sans, system-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--rl-accent, #b23f26); }
+.ks-tool { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px 0 8px; border: 2px solid var(--rl-line, #e3cdb6); border-radius: 14px; background: var(--rl-card, #fff); font: 700 14px var(--rl-sans, system-ui); color: var(--rl-ink, #3b2a24); cursor: pointer; }
+.ks-tool .px, .ks-tool svg { image-rendering: pixelated; }
+.ks-tool[aria-pressed="true"] { background: var(--rl-accent, #b23f26); border-color: var(--rl-accent, #b23f26); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); transform: translateY(-1px); }
+.ks-tool:focus-visible { outline: 3px solid var(--rl-ink, #3b2a24); outline-offset: 2px; }
+.ks-tool[data-tool="salt"].is-play svg { animation: ks-shake .6s ease; transform-origin: 50% 100%; }
+.ks-tool[data-tool="season"].is-play svg { animation: ks-shake .6s ease; transform-origin: 0 0; }
+.ks-tool[data-tool="mix"].is-play svg { animation: ks-swirl .8s ease; }
+.ks-tool[data-tool="batch"].is-play svg { animation: ks-hop .6s ease; }
+.ks-hint { margin: 8px 2px 0; font-size: 13.5px; color: var(--rl-muted, #6b5a50); }
+.ks-batch { margin: 6px 2px 0; font-size: 13.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ks-batch button { min-height: 44px; padding: 0 12px; border: 1px solid var(--rl-line, #e3cdb6); border-radius: 999px; background: var(--rl-card, #fff); font: 600 13px var(--rl-sans, system-ui); color: inherit; cursor: pointer; }
+.ks-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1600; overflow: hidden; }
+.ks-grain { position: absolute; width: 5px; height: 5px; border-radius: 50%; animation: ks-fall .9s ease-in forwards; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+@keyframes ks-fall { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes ks-shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-25deg); } 40% { transform: rotate(22deg); } 60% { transform: rotate(-16deg); } 80% { transform: rotate(10deg); } }
+@keyframes ks-swirl { 0% { transform: rotate(0); } 50% { transform: rotate(-40deg) translateX(2px); } 100% { transform: rotate(0); } }
+@keyframes ks-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-7px); } 60% { transform: translateY(0) scaleY(.9); } }
+/* what the tools leave on the page: always visible, with or without motion */
+html[data-ks-on] main :is(p, li, h2, h3, blockquote, figcaption, dd) { cursor: copy; }
+[data-ks-salted] { background-image: radial-gradient(circle, rgba(255,255,255,.95) 0 1.4px, transparent 1.8px); background-size: 14px 11px; box-shadow: inset 0 -2px 0 rgba(120,110,90,.18); border-radius: 6px; }
+[data-ks-salted]::after { content: " 🧂"; font-size: .8em; }
+[data-ks-seasoned] { background: linear-gradient(transparent 62%, color-mix(in srgb, #f4c542 55%, transparent) 62%), radial-gradient(circle, rgba(217,72,59,.35) 0 1.2px, transparent 1.6px) 0 0 / 16px 13px; border-radius: 6px; }
+[data-ks-seasoned]::after { content: " 🌶"; font-size: .8em; }
+[data-ks-batched] { outline: 2px dashed var(--rl-accent, #b23f26); outline-offset: 3px; border-radius: 6px; }
+[data-ks-batched]::before { content: "Batched ✓ "; font: 800 11px var(--rl-sans, system-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--rl-accent, #b23f26); }
+.ks-stir { animation: ks-wobble .6s ease; }
+@keyframes ks-wobble { 0%, 100% { transform: none; } 20% { transform: rotate(-1.4deg) translateX(-3px); } 40% { transform: rotate(1.2deg) translateX(3px); } 60% { transform: rotate(-.8deg) translateX(-2px); } 80% { transform: rotate(.5deg) translateX(1px); } }
+@media (prefers-reduced-motion: reduce) { .ks-tool.is-play svg, .ks-stir, .ks-grain { animation: none !important; } .ks-grain { display: none; } }

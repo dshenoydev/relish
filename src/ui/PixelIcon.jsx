@@ -11,9 +11,13 @@ const PX = {
   sprout: ["..........", "..gg..gg..", ".gGg..gGg.", ".ggGggGgg.", "...gGGg...", "....GG....", "....G.....", "..bbbbbb..", "..bBBBBb..", "...bbbb..."],
   book: ["..........", "..rrrrrrk.", ".rRrrrrrk.", ".rRrcccrk.", ".rRrrrrrk.", ".rRrcccrk.", ".rRrrrrrk.", ".rRrrrrrk.", ".rRwwwwwk.", "..kkkkkk.."],
   map: ["..........", ".gg.yy.uu.", ".gGyyYuUu.", ".ggyYyuuu.", ".gGyyyuUu.", ".ggyYyuuu.", ".gGyyyuUu.", ".ggyYyuuu.", ".gg.yy.uu.", ".........."],
-  people: ["..........", ".kk....kk.", "kcck..kcck", "kcck..kcck", ".kk....kk.", "rrrr..uuuu", "rRrrr.uUuu", "rrrrr.uuuu", "rrrr..uuuu", ".........."],
+  people: ["..w..w....", "...w..w...", ".rrrrrr...", ".rRrrrrrr.", ".rRrrrr.rr", ".rRrrrr.rr", ".rRrrrrrr.", ".rrrrrr...", "..rrrr....", ".........."],   // a mug: an object, not people
   joystick: ["....rr....", "...rRRr...", "...rRRr...", "....rr....", "....kk....", "....kk....", ".ssssssss.", "sSyySSrrSs", "sSSSSSSSSs", ".ssssssss."],
-  runner: [".....oo...", ".....oo...", "...rrrr...", "..r.rr.r..", "....rr....", "...uu.u...", "..u....u..", ".u......u.", "..........", ".........."],
+  runner: ["..........", "..........", "...kk.....", "..kwwk....", "..kwwkkk..", ".kwwwwwwk.", "kuuwwwwwwk", "kuuuuuuuuk", "kssssssssk", ".kkkkkkkk."],   // a sneaker: an object, not a person
+  salt: ["...kkkk...", "..kwwwwk..", "..kskskk..", "..kwwwwk..", ".kwwwwwwk.", ".kwuuuuwk.", ".kwuuuuwk.", ".kwwwwwwk.", ".kwwwwwwk.", "..kkkkkk.."],
+  chili: ["......gg..", ".....gG...", "....rrg...", "...rrRr...", "..rrRrr...", ".rrRrr....", ".rRrr.....", "rrRr......", "rrr.......", "rr........"],
+  spoon: ["........bb", ".......bBb", ".......bb.", "......bb..", ".....bb...", "....bb....", "...bb.....", "..bbbb....", ".bbBBbb...", "..bbbb...."],
+  tiffin: ["..kkkkkk..", ".kyyyyyyk.", ".kkkkkkkk.", ".kgggggGk.", ".kkkkkkkk.", ".krrrrrRk.", ".kkkkkkkk.", ".kbbbbbBk.", ".kkkkkkkk.", ".........."],
   bubble: ["..........", ".kkkkkkkk.", "kcccccccck", "kcckkcccck", "kckcckccck", "kckkkkccck", "kckcckccck", "kcccccccck", ".kkkkkkkk.", "..kk......"],
   carrot: ["......g.g.", ".....gGg..", "....ooGg..", "...oOoo...", "...ooOo...", "..oOoo....", "..ooo.....", ".oOo......", ".oo.......", "o........."],
   dumbbell: ["..........", "..........", "SS......SS", "SsS....SsS", "SsSkkkkSsS", "SsSkkkkSsS", "SsS....SsS", "SS......SS", "..........", ".........."],

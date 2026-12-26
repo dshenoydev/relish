@@ -30,6 +30,7 @@ import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import NextStep from "./NextStep.jsx";
 import { FocusToggle, NextPart } from "../read/FocusMode.jsx";
+import KitchenShelf from "../ui/Kitchen.jsx";
 import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
 import { TalkEnd } from "./go/Talk.jsx";
@@ -195,6 +196,7 @@ export default function ArticlePage() {
       )}
 
       <div className="ar2-secs">
+        <KitchenShelf />
         <FocusToggle />
         {a.sections.map((s, i) => {
           const full = fullSec[i] ?? fullAll;

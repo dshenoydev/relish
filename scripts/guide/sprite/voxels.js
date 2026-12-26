@@ -1,10 +1,9 @@
-// Voxel spice characters for the reading guide. Each builder returns a list of [x, y, z, hex] cubes, y up, face on +z.
-// Poses change only the face and the little arms: idle, blink, speak, hop, cheer. Rendered by render.html.
-// Colours are picked to read as the real spice at 64 px; faces follow the site's voxel friends (big dark eyes with a
-// white catch-light, pink cheeks, small mouth).
+// Voxel characters for the reading guide, built in layers: body (a spice, sweet or snack) + face + costume.
+// build(body, costume, pose) returns [[x, y, z, hex], ...], y up, face on +z. Rendered by render.html (three.js).
+// Poses change the face and arms: idle, blink, speak, hop, cheer. Every body reports anchors (top of head, eye row,
+// hands, feet, front surface) so every costume fits every body. Original designs only: no mascots, kits or logos.
 
 const jitter = (hex, seed, amt = 0.07) => {
-  // small per-cube shade change, like the hand-made voxel art on the site
   const r = Math.sin(seed * 12.9898) * 43758.5453; const f = 1 + ((r - Math.floor(r)) - 0.5) * 2 * amt;
   const n = parseInt(hex.slice(1), 16);
   const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(v * f))));
@@ -13,119 +12,146 @@ const jitter = (hex, seed, amt = 0.07) => {
 
 class Grid {
   constructor() { this.m = new Map(); }
-  set(x, y, z, c) { this.m.set(`${x},${y},${z}`, [x, y, z, c]); }
+  set(x, y, z, c) { if (c) this.m.set(`${x},${y},${z}`, [x, y, z, c]); }
   get(x, y, z) { return this.m.get(`${x},${y},${z}`); }
   del(x, y, z) { this.m.delete(`${x},${y},${z}`); }
-  // the front-most cube in a column (largest z) at x, y
-  front(x, y) { let best = null; for (const v of this.m.values()) if (v[0] === x && v[1] === y && (!best || v[2] > best[2])) best = v; return best; }
-  paint(x, y, c, depth = 0) { const f = this.front(x, y); if (f) { this.set(x, y, f[2] + depth, c); } }
+  frontZ(x, y) { let z = null; for (const v of this.m.values()) if (v[0] === x && v[1] === y && (z === null || v[2] > z)) z = v[2]; return z; }
+  topY(x, z) { let y = null; for (const v of this.m.values()) if (v[0] === x && v[2] === z && (y === null || v[1] > y)) y = v[1]; return y; }
+  paint(x, y, c, lift = 1) { const z = this.frontZ(x, y); if (z !== null) this.set(x, y, z + lift, c); }
+  ellipsoid(cx, cy, cz, rx, ry, rz, color) {
+    for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) for (let z = -rz; z <= rz; z++)
+      if ((x / rx) ** 2 + (y / ry) ** 2 + (z / rz) ** 2 <= 1) this.set(cx + x, cy + y, cz + z, typeof color === "function" ? color(cx + x, cy + y, cz + z) : jitter(color, (cx + x) * 31 + (cy + y) * 17 + cz + z));
+  }
+  box(x0, y0, z0, x1, y1, z1, color) {
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, jitter(color, x * 7 + y * 13 + z));
+  }
   list() { return [...this.m.values()]; }
 }
 
-// face drawn onto the front surface; cx = centre column, ey = eye row
-function face(g, pose, { cx = 0, ey = 0, gap = 3, skin }) {
-  const L = cx - gap - 3, R = cx + gap;           // left-eye and right-eye left columns (eyes are 3 wide)
+const INK = "#1b1410", SHINE = "#ffffff", CHEEK = "#f39a9a", LIP = "#6d1c1c", TONGUE = "#e86b6b";
+
+// big eyes (4 wide, 4 tall, a catch-light), cheeks, a small mouth; drawn on the front surface
+function face(g, pose, { cx = 0, ey = 0, gap = 2 }) {
+  const L = cx - gap - 4, R = cx + gap;
   const eye = (x0) => {
-    if (pose === "blink") { for (let dx = 0; dx < 3; dx++) g.paint(x0 + dx, ey - 1, "#1b1410", 1); return; }
-    if (pose === "cheer") { g.paint(x0, ey - 1, "#1b1410", 1); g.paint(x0 + 1, ey, "#1b1410", 1); g.paint(x0 + 2, ey, "#1b1410", 1); g.paint(x0 + 3, ey - 1, "#1b1410", 1); return; }
-    if (pose === "blink") return;
-    for (let dx = 0; dx < 3; dx++) for (let dy = -1; dy < 2; dy++) g.paint(x0 + dx, ey + dy, "#1b1410", 1);
-    g.paint(x0, ey + 1, "#ffffff", 1);             // catch-light, top left
+    if (pose === "blink") { for (let dx = 0; dx < 4; dx++) g.paint(x0 + dx, ey - 1, INK); return; }
+    if (pose === "cheer") { [[0, -1], [1, 0], [2, 0], [3, -1]].forEach(([dx, dy]) => g.paint(x0 + dx, ey + dy, INK)); return; }
+    for (let dx = 0; dx < 4; dx++) for (let dy = -2; dy < 2; dy++) g.paint(x0 + dx, ey + dy, INK);
+    g.paint(x0, ey + 1, SHINE); g.paint(x0 + 1, ey + 1, SHINE); g.paint(x0, ey, SHINE);
   };
   eye(L); eye(R);
-  g.paint(L - 1, ey - 2, "#f08a8a", 1); g.paint(L - 2, ey - 2, "#f08a8a", 1);   // cheeks
-  g.paint(R + 3, ey - 2, "#f08a8a", 1); g.paint(R + 4, ey - 2, "#f08a8a", 1);
-  const my = ey - 3;
-  if (pose === "speak" || pose === "cheer") {
-    g.paint(cx - 1, my, "#7a2020", 1); g.paint(cx, my, "#7a2020", 1);
-    g.paint(cx - 1, my - 1, "#e86b6b", 1); g.paint(cx, my - 1, "#e86b6b", 1);
-  } else if (pose === "hop") {
-    g.paint(cx, my, "#7a2020", 1); g.paint(cx - 1, my, "#7a2020", 1);
-  } else {
-    g.paint(cx - 1, my, "#7a2020", 1); g.paint(cx, my, "#7a2020", 1);
-    g.paint(cx - 2, my + 1, "#7a2020", 1); g.paint(cx + 1, my + 1, "#7a2020", 1);  // small smile
-  }
-  void skin;
+  for (const x of [L - 2, L - 1, R + 4, R + 5]) g.paint(x, ey - 3, CHEEK);
+  const my = ey - 4;
+  if (pose === "speak" || pose === "cheer") { g.paint(cx - 1, my, LIP); g.paint(cx, my, LIP); g.paint(cx - 1, my - 1, TONGUE); g.paint(cx, my - 1, TONGUE); }
+  else if (pose === "hop") { g.paint(cx - 1, my, LIP); g.paint(cx, my, LIP); }
+  else { g.paint(cx - 1, my, LIP); g.paint(cx, my, LIP); g.paint(cx - 2, my + 1, LIP); g.paint(cx + 1, my + 1, LIP); }
 }
 
-// stubby arms: idle down, hop out, cheer up; z is the arm's depth row
+// stubby arms; returns the two hand positions so costumes can put gloves or items there
 function arms(g, pose, { x0, x1, y, z, c }) {
-  const arm = (x, dir) => {
-    const pts = pose === "cheer" ? [[0, 0], [1, 1], [1, 2], [2, 3], [2, 4]]
-      : pose === "hop" ? [[0, 0], [1, 0], [2, 1], [3, 1]]
-      : [[0, 0], [1, -1], [1, -2], [1, -3]];
+  const pts = pose === "cheer" ? [[0, 0], [1, 1], [1, 2], [2, 3], [2, 4]]
+    : pose === "hop" ? [[0, 0], [1, 0], [2, 1], [3, 1]]
+    : [[0, 0], [1, -1], [1, -2], [1, -3]];
+  const hands = [];
+  for (const [x, dir] of [[x0, -1], [x1, 1]]) {
     for (const [dx, dy] of pts) for (let t = 0; t < 2; t++) g.set(x + dir * dx, y + dy, z + t, jitter(c, x * 7 + dy * 3 + t));
-  };
-  arm(x0, -1); arm(x1, 1);
-}
-function feet(g, { xs, y, z, c }) { for (const x of xs) for (let dx = 0; dx < 2; dx++) for (let dz = 0; dz < 3; dz++) g.set(x + dx, y, z + dz, jitter(c, x + dz)); }
-
-// ---- 1. green cardamom: an upright ribbed pod with a pointed tip and a little stalk ----------------------------
-export function cardamom(pose) {
-  const g = new Grid();
-  const RY = 11, RX = 7, RZ = 6;
-  for (let y = -RY; y <= RY + 2; y++) for (let x = -RX; x <= RX; x++) for (let z = -RZ; z <= RZ; z++) {
-    const yy = y > RY - 3 ? (y - (RY - 3)) * 1.9 + (RY - 3) : y;       // taper to a point at the top
-    const k = (x / RX) ** 2 + (yy / RY) ** 2 + (z / RZ) ** 2;
-    if (k > 1) continue;
-    const ang = Math.atan2(z, x);
-    const rib = Math.abs(Math.sin(ang * 1.5 - Math.PI / 4)) < 0.16;    // three long ridges, two flanking the face
-    const base = rib ? "#5d8a33" : y > 4 ? "#a3c766" : "#88b24f";
-    g.set(x, y, z, jitter(base, x * 31 + y * 17 + z));
+    const [ex, ey] = pts[pts.length - 1]; hands.push([x + dir * ex, y + ey, z]);
   }
-  for (let y = -RY - 2; y < -RY + 1; y++) g.set(0, y, 0, jitter("#a58a52", y));   // stalk
-  let top = -99; for (const [x, y, z] of g.list()) if (x === 0 && z === 0 && y > top) top = y;
-  g.set(0, top + 1, 0, "#6f9a3a"); g.set(0, top + 2, 0, "#5d8a33");                 // pointed tip
-  face(g, pose, { cx: 0, ey: 1, gap: 2 });
-  arms(g, pose, { x0: -RX - 1, x1: RX + 1, y: -2, z: -1, c: "#88b24f" });
-  feet(g, { xs: [-4, 2], y: -RY - 1, z: -1, c: "#6f9a3a" });
-  return g.list();
+  return hands;
 }
+function feet(g, { xs, y, z, c }) { for (const x of xs) g.box(x, y, z, x + 2, y, z + 3, c); return xs.map((x) => [x + 1, y, z + 1]); }
 
-// ---- 2. turmeric root: a knobbly ringed rhizome with one bright cut finger ----------------------------------
-export function turmeric(pose) {
-  const g = new Grid();
-  const blob = (cx, cy, cz, rx, ry, rz, skin) => {
-    for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) for (let z = -rz; z <= rz; z++) {
-      if ((x / rx) ** 2 + (y / ry) ** 2 + (z / rz) ** 2 > 1) continue;
-      const ring = ((y + cy + 40) % 4) === 0;                          // the root's rings
-      g.set(cx + x, cy + y, cz + z, jitter(ring ? "#9a6224" : skin, (cx + x) * 13 + (cy + y) * 7 + z));
+// ---- bodies: each returns anchors { top, ey, hands, feet, w (half width), front (z of the face) } -------------
+const BODIES = {
+  // green cardamom: an upright ribbed pod with a pointed tip and a little stalk
+  cardamom(g, pose) {
+    const RY = 13, RX = 9, RZ = 7;
+    g.ellipsoid(0, 0, 0, RX, RY, RZ, (x, y, z) => {
+      const ang = Math.atan2(z, x), rib = Math.abs(Math.sin(ang * 1.5 - Math.PI / 4)) < 0.16;
+      return jitter(rib ? "#5d8a33" : y > 5 ? "#a3c766" : "#88b24f", x * 31 + y * 17 + z);
+    });
+    for (let y = RY - 3; y <= RY; y++) for (let x = -RX; x <= RX; x++) for (let z = -RZ; z <= RZ; z++) {   // taper the top
+      const k = (x / RX) ** 2 + (((y - (RY - 3)) * 1.9 + (RY - 3)) / RY) ** 2 + (z / RZ) ** 2; if (k > 1) g.del(x, y, z);
     }
-  };
-  blob(0, 0, 0, 8, 9, 6, "#c98a3a");                 // body
-  blob(7, 6, -1, 4, 3, 3, "#c98a3a");                // finger out to the right
-  blob(10, 9, -1, 2, 3, 2, "#c4843a");               // its tip, cut
-  blob(-5, 8, -2, 2, 2, 2, "#c4843a");               // small bud top-left
-  // cut top of the right finger shows the orange inside
-  for (let x = 8; x <= 12; x++) for (let z = -3; z <= 1; z++) { g.del(x, 12, z); if (g.get(x, 11, z)) g.set(x, 11, z, jitter("#f39a1d", x + z, 0.05)); }
-  face(g, pose, { cx: 0, ey: 1, gap: 2 });
-  arms(g, pose, { x0: -9, x1: 9, y: -3, z: -1, c: "#c98a3a" });
-  feet(g, { xs: [-4, 2], y: -10, z: -1, c: "#9a6224" });
-  return g.list();
-}
-
-// ---- 3. star anise: an eight-pointed star of boat-shaped pods, a shiny seed in each, face on the hub ---------
-export function staranise(pose) {
-  const g = new Grid();
-  const R = 12, T = 3;
-  for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
-    const r = Math.hypot(x, y); if (r > R) continue;
-    const a = Math.atan2(y, x) + Math.PI / 8;                          // a point straight up
-    const s = Math.abs(Math.cos(a * 4));                               // 1 on a point, 0 between
-    const reach = 5 + 7 * s ** 1.6;
-    if (r > reach) continue;
-    const th = r < 5 ? T : Math.max(1, Math.round(T * (1 - (r - 5) / 9) + 0.6));
-    for (let z = -th; z <= th; z++) {
-      const seed = r > 6 && r < 9 && s > 0.8 && z === th;              // glossy seed showing in each pod
-      const edge = r > reach - 1.2;
-      const c = seed ? "#b77a3e" : edge ? "#5a2c17" : r < 4.5 ? "#8e4a28" : "#7a3d20";
-      g.set(x, y, z, jitter(c, x * 19 + y * 5 + z));
+    const top = g.topY(0, 0); g.set(0, top + 1, 0, "#6f9a3a"); g.set(0, top + 2, 0, "#5d8a33");
+    for (let y = -RY - 2; y < -RY + 1; y++) g.set(0, y, 0, jitter("#a58a52", y));
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -RX - 1, x1: RX + 1, y: -3, z: -1, c: "#88b24f" });
+    const ft = feet(g, { xs: [-5, 2], y: -RY - 1, z: -1, c: "#6f9a3a" });
+    return { top, ey: 1, hands, feet: ft, w: RX, front: RZ };
+  },
+  // star anise: an eight-pointed star of boat-shaped pods, a seed in each, face on the hub
+  staranise(g, pose) {
+    const R = 14, T = 3;
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
+      const r = Math.hypot(x, y); if (r > R) continue;
+      const a = Math.atan2(y, x) + Math.PI / 8, s = Math.abs(Math.cos(a * 4)), reach = 6 + 8 * s ** 1.6;
+      if (r > reach) continue;
+      const th = r < 6 ? T : Math.max(1, Math.round(T * (1 - (r - 6) / 10) + 0.6));
+      for (let z = -th; z <= th; z++) {
+        const seed = r > 7 && r < 10.5 && s > 0.8 && z === th, edge = r > reach - 1.2;
+        g.set(x, y, z, jitter(seed ? "#b77a3e" : edge ? "#5a2c17" : r < 5.5 ? "#8e4a28" : "#7a3d20", x * 19 + y * 5 + z));
+      }
     }
-  }
-  face(g, pose, { cx: 0, ey: 1, gap: 2 });
-  if (pose === "cheer" || pose === "hop") arms(g, pose, { x0: -5, x1: 5, y: -4, z: 3, c: "#8e4a28" });
-  return g.list();
+    face(g, pose, { ey: 1, gap: 1 });
+    const hands = (pose === "cheer" || pose === "hop") ? arms(g, pose, { x0: -7, x1: 7, y: -5, z: 3, c: "#8e4a28" }) : [[-9, -6, 2], [9, -6, 2]];
+    return { top: 8, ey: 1, hands, feet: [[-3, -R, 0], [3, -R, 0]], w: 7, front: T };
+  },
+  // turmeric root: a knobbly ringed rhizome with one cut finger showing the orange inside
+  turmeric(g, pose) {
+    const ring = (sk) => (x, y, z) => jitter(((y + 40) % 4) === 0 ? "#9a6224" : sk, x * 13 + y * 7 + z);
+    g.ellipsoid(0, 0, 0, 10, 11, 7, ring("#c98a3a"));
+    g.ellipsoid(9, 7, -1, 4, 3, 3, ring("#c98a3a"));
+    g.ellipsoid(12, 10, -1, 2, 3, 2, ring("#c4843a"));
+    g.ellipsoid(-6, 10, -2, 2, 2, 2, ring("#c4843a"));
+    for (let x = 10; x <= 14; x++) for (let z = -3; z <= 1; z++) { g.del(x, 13, z); if (g.get(x, 12, z)) g.set(x, 12, z, jitter("#f39a1d", x + z, 0.05)); }
+    face(g, pose, { ey: 1 });
+    const hands = arms(g, pose, { x0: -11, x1: 11, y: -3, z: -1, c: "#c98a3a" });
+    const ft = feet(g, { xs: [-5, 2], y: -12, z: -1, c: "#9a6224" });
+    return { top: 11, ey: 1, hands, feet: ft, w: 9, front: 7 };
+  },
+};
+
+// a cap or helmet: the part of an ellipsoid above `cut`, resting on the head
+function cap(g, a, color, extra = 0) {
+  const rx = a.w + 1 + extra, rz = a.front + 1 + extra, cy = a.top - 3, cut = a.top - 4;
+  g.ellipsoid(0, cy, 0, rx, 5, rz, (x, y, z) => (y < cut ? null : jitter(y > cy + 2 ? color[0] : color[1], x + y * 3 + z)));
 }
 
-export const CHARACTERS = { cardamom, turmeric, staranise };
+// ---- costumes: drawn from the anchors, so each fits every body ------------------------------------------------
+const COSTUMES = {
+  none() {},
+  // boxing: red gloves on both hands with white cuffs, a white headband with red stripes (no brand, no badge)
+  boxing(g, a) {
+    for (const [x, y, z] of a.hands) g.box(x - 1, y - 3, z - 1, x + 1, y - 2, z + 2, "#f3f0e8");
+    for (const [x, y, z] of a.hands) g.ellipsoid(x, y, z + 1, 2, 2, 2, (X, Y, Z) => jitter(Y > y ? "#e04a3a" : "#c62f22", X + Y * 3 + Z));
+    const hy = a.ey + 5;
+    for (let x = -a.w - 2; x <= a.w + 2; x++) for (const dy of [0, 1]) { const z = g.frontZ(x, hy + dy); if (z !== null) g.set(x, hy + dy, z + 1, jitter(Math.abs(x) % 4 === 1 ? "#d23b2c" : "#f3f0e8", x + dy)); }
+  },
+  // climbing: a yellow helmet with a dark strap, a blue rope coil on the front, a purple chalk bag at the side
+  climbing(g, a) {
+    cap(g, a, ["#f2c230", "#d9a516"], 1);
+    for (let y = a.top - 4; y > a.ey + 2; y--) { const x = a.w; const z = g.frontZ(x, y); if (z !== null) g.set(x, y, z + 1, "#333"); }
+    for (let t = 0; t < 24; t++) { const ang = (t / 24) * Math.PI * 2; const x = Math.round(-a.w * 0.5 + Math.cos(ang) * 3.4), y = Math.round(a.ey - 7 + Math.sin(ang) * 3.4); const z = g.frontZ(x, y); if (z !== null) g.set(x, y, z + 1, jitter("#2f8fbf", t)); }
+    const hx = a.w - 2, hy = a.ey - 9; g.box(hx, hy - 2, a.front - 1, hx + 3, hy, a.front + 1, "#7a4bbf"); g.box(hx, hy + 1, a.front - 1, hx + 3, hy + 1, a.front + 1, "#f5f5f5");
+  },
+  // swimming: a blue cap, goggles pushed up on the forehead (eyes stay visible), a striped float ring at the waist
+  swimming(g, a) {
+    cap(g, a, ["#2a6fdb", "#1f5fc4"]);
+    const gy = a.ey + 4;
+    for (let x = -a.w - 1; x <= a.w + 1; x++) { const z = g.frontZ(x, gy); if (z !== null) g.set(x, gy, z + 1, "#1d1d1d"); }
+    for (const cx of [-5, 2]) for (let dx = 0; dx < 3; dx++) for (let dy = 0; dy < 2; dy++) { const z = g.frontZ(cx + dx, gy + dy); if (z !== null) g.set(cx + dx, gy + dy, z + 1, dy ? "#9fe3ff" : "#4cc4f5"); }
+    const ry = a.ey - 9, R = a.w + 2;
+    for (let t = 0; t < 72; t++) { const ang = (t / 72) * Math.PI * 2; for (const rr of [R, R + 1]) for (const yy of [ry, ry + 1]) g.set(Math.round(Math.cos(ang) * rr), yy, Math.round(Math.sin(ang) * (a.front + 2)), (t / 9 | 0) % 2 ? "#ffffff" : "#f0503c"); }
+  },
+};
+
+export const BODY_NAMES = Object.keys(BODIES);
+export const COSTUME_NAMES = Object.keys(COSTUMES);
 export const POSES = ["idle", "blink", "speak", "hop", "cheer"];
+export function build(body, costume = "none", pose = "idle") {
+  const g = new Grid();
+  const a = BODIES[body](g, pose);
+  COSTUMES[costume](g, a, pose);
+  return g.list();
+}

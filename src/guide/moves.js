@@ -1,0 +1,152 @@
+// How the sprite gets from one sentence to the next. It looks at the real page (pictures, margins, distance) and picks
+// a move that fits; a move that will not fit is never chosen. Everything is the Web Animations API on transforms and
+// clip paths only (no layout, so it stays smooth on a mid-range phone). Reduced motion and calm: no moves at all.
+// Each move returns an Animation-like handle with finish(), so a tap on Next skips straight to the end.
+//
+// Coordinates are page (document) pixels for the sprite's top-left corner; `c` is the cell size; `m` is the body's
+// measured box in the cell (src/guide/sprites.json): m.box = [left, top, right, bottom] fractions, m.feet.
+
+const EASE = "cubic-bezier(.3,.7,.4,1)";
+const T = (x, y, extra = "") => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)${extra}`;
+
+/** Pictures on the page, in page coordinates, that are on screen or near it. */
+export function pictures(root = document.querySelector("main")) {
+  if (!root) return [];
+  const out = [];
+  for (const el of root.querySelectorAll("img, picture, video, canvas, figure svg")) {
+    if (el.closest("[data-gd-dim] .gl-pop")) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 90 || r.height < 70) continue;
+    out.push({ el, left: r.left + scrollX, top: r.top + scrollY, right: r.right + scrollX, bottom: r.bottom + scrollY, width: r.width, height: r.height });
+  }
+  return out;
+}
+
+/** Choose a move. from/to: { x, y } sprite corners; ctx: { c, m, first, still, phone, gutter, keyLeft, pics }. */
+export function plan(from, to, ctx) {
+  if (ctx.still) return { kind: "appear" };
+  const dy = to.y - (from?.y ?? to.y), vh = innerHeight;
+  const bodyH = ctx.c * (ctx.m.feet - ctx.m.box[1]);
+  if (!from || ctx.first) {
+    // a picture just above the target (on screen once we scroll there) that the sprite can hide behind
+    const pic = ctx.pics.filter((p) => p.top < to.y + bodyH && p.top > to.y - vh * 0.7 && p.width > ctx.c * 0.8).sort((a, b) => b.top - a.top)[0];
+    if (pic) return { kind: "peek", pic };
+    return { kind: "drop" };
+  }
+  if (Math.abs(dy) < vh * 0.85) return { kind: "hop" };
+  // far: a wide picture in between → swim past it; a real margin → crawl down it; else float
+  const lo = Math.min(from.y, to.y), hi = Math.max(from.y, to.y);
+  const wide = ctx.pics.find((p) => p.top > lo && p.bottom < hi + bodyH && p.width > (innerWidth < 720 ? innerWidth * 0.7 : 420));
+  if (wide) return { kind: "swim", pic: wide };
+  if (!ctx.phone && ctx.gutter >= ctx.c * (ctx.m.box[2] - ctx.m.box[0]) + 8) return { kind: "crawl" };
+  return { kind: "float" };
+}
+
+/** Run a move on the sprite element `el` (absolutely placed, transform-origin set by CSS). Returns { finish, done }. */
+export function run(el, mv, from, to, ctx, onPose) {
+  const anims = [];
+  const add = (target, frames, opts) => { const a = target.animate(frames, { fill: "none", ...opts }); anims.push(a); return a; };
+  const handle = { finish: () => anims.forEach((a) => { try { a.finish(); } catch { /* done */ } }), done: Promise.resolve() };
+  el.style.transform = T(to.x, to.y);
+  el.style.clipPath = "";
+  if (mv.kind === "appear") { onPose("idle"); return handle; }
+  const sq = (x, y, sx, sy) => T(x, y, ` scale(${sx}, ${sy})`);
+  const land = (d0) => [ // takeoff squash, stretch in the air, land squash, settle
+    { transform: sq(to.x, to.y, 1.12, 0.86), offset: d0 },
+    { transform: sq(to.x, to.y, 0.97, 1.04), offset: d0 + (1 - d0) * 0.55 },
+    { transform: sq(to.x, to.y, 1, 1), offset: 1 },
+  ];
+  let a;
+  if (mv.kind === "drop") {
+    onPose("hop");
+    a = add(el, [{ transform: sq(to.x, to.y - 220, 0.92, 1.12), opacity: 0 }, { transform: sq(to.x, to.y - 30, 0.94, 1.1), opacity: 1, offset: 0.55 }, ...land(0.78)], { duration: 640, easing: "cubic-bezier(.5,0,.6,1)" });
+  } else if (mv.kind === "hop") {
+    onPose("hop");
+    const lift = Math.min(150, 50 + Math.abs(to.y - from.y) * 0.18), mx = (from.x + to.x) / 2, my = Math.min(from.y, to.y) - lift, tilt = to.x > from.x ? 8 : -8;
+    a = add(el, [
+      { transform: sq(from.x, from.y, 1, 1) },
+      { transform: sq(from.x, from.y, 1.1, 0.84), offset: 0.12 },
+      { transform: T(mx, my, ` rotate(${tilt}deg) scale(.94, 1.1)`), offset: 0.5 },
+      ...land(0.86),
+    ], { duration: 680, easing: EASE });
+  } else if (mv.kind === "peek") {
+    // behind the picture's top edge: clip away everything below the edge, rise until the eyes show, pause, climb over
+    const p = mv.pic, edge = p.top - to.y;                     // picture top in sprite-local pixels at the end spot
+    const sx = Math.min(Math.max(p.left + 10, to.x), p.right - ctx.c);   // peek where the picture is
+    const below = p.top - ctx.c * ctx.m.box[1] + 4;            // fully hidden: head just under the edge
+    const eyes = p.top - ctx.c * (ctx.m.box[1] + 0.22);        // up to the eyes
+    const clip = (y) => `inset(0 0 ${Math.max(0, ctx.c - (p.top - y))}px 0)`;
+    onPose("idle");
+    a = add(el, [
+      { transform: T(sx, below), clipPath: clip(below) },
+      { transform: T(sx, eyes), clipPath: clip(eyes), offset: 0.3 },
+      { transform: T(sx, eyes), clipPath: clip(eyes), offset: 0.55 },
+      { transform: T(sx, p.top - ctx.c * ctx.m.feet), clipPath: "inset(0 0 0 0)", offset: 0.75 },
+      { transform: T((sx + to.x) / 2, Math.min(p.top - ctx.c * ctx.m.feet, to.y) - 60, " rotate(6deg)"), clipPath: "inset(0 0 0 0)", offset: 0.88 },
+      { transform: T(to.x, to.y), clipPath: "inset(0 0 0 0)" },
+    ], { duration: 1900, easing: "ease-in-out" });
+    void edge;
+  } else if (mv.kind === "crawl") {
+    // down the left margin, small side-to-side steps, then a hop onto the word
+    onPose("hop");
+    const gx = ctx.keyLeft - ctx.c * ctx.m.box[2] - 6, steps = 8, frames = [{ transform: T(from.x, from.y) }, { transform: T(gx, from.y, " rotate(-12deg)"), offset: 0.12 }];
+    for (let i = 1; i < steps; i++) frames.push({ transform: T(gx + (i % 2 ? 4 : -4), from.y + ((to.y - from.y) * i) / steps, ` rotate(${i % 2 ? -14 : -6}deg)`), offset: 0.12 + (0.7 * i) / steps });
+    frames.push({ transform: T(gx, to.y - 40, " rotate(-8deg)"), offset: 0.86 }, { transform: T(to.x, to.y) });
+    a = add(el, frames, { duration: 1500, easing: "linear" });
+  } else if (mv.kind === "float") {
+    onPose("blink");
+    const frames = [{ transform: T(from.x, from.y) }, { transform: T(from.x, from.y - 30, " scale(1.04)"), offset: 0.12 }];
+    for (let i = 1; i <= 5; i++) frames.push({ transform: T(from.x + (to.x - from.x) * (i / 6) + (i % 2 ? 16 : -16), from.y - 30 + (to.y - from.y) * (i / 6), ` rotate(${i % 2 ? 5 : -5}deg)`), offset: 0.12 + 0.13 * i });
+    frames.push({ transform: T(to.x, to.y) });
+    a = add(el, frames, { duration: 1400, easing: "ease-in-out" });
+  } else if (mv.kind === "swim") {
+    // a wave path past the wide picture, body tilted forward like a swimmer
+    onPose("hop");
+    const p = mv.pic, sy = (p.top + p.bottom) / 2 - ctx.c / 2, frames = [{ transform: T(from.x, from.y) }];
+    for (let i = 0; i <= 6; i++) frames.push({ transform: T(p.left + ((p.right - p.left - ctx.c) * i) / 6, sy + (i % 2 ? -14 : 14), ` rotate(${i % 2 ? 14 : 22}deg)`), offset: 0.15 + 0.1 * i });
+    frames.push({ transform: T(to.x, to.y) });
+    a = add(el, frames, { duration: 1600, easing: "ease-in-out" });
+  }
+  handle.done = a ? a.finished.then(() => { el.style.clipPath = ""; }, () => {}) : Promise.resolve();
+  return handle;
+}
+
+/** The word under the sprite's feet dips and springs back, without moving the lines around it: a copy of the word is
+ *  laid exactly over it and that copy moves (transforms never change layout). */
+export function dipWord(range, still) {
+  if (still || !range) return;
+  const rects = [...range.getClientRects()];
+  if (!rects.length) return;
+  const r = rects[0], host = range.startContainer.parentElement;
+  if (!host) return;
+  const cs = getComputedStyle(host);
+  const word = range.toString().split(/\s+/)[0];
+  if (!word) return;
+  const probe = document.createRange();
+  probe.setStart(range.startContainer, range.startOffset);
+  probe.setEnd(range.startContainer, Math.min(range.startContainer.length, range.startOffset + word.length));
+  const wr = probe.getBoundingClientRect();
+  if (!wr.width) return;
+  const s = document.createElement("span");
+  s.className = "gd-dip"; s.textContent = probe.toString(); s.setAttribute("aria-hidden", "true");
+  Object.assign(s.style, { left: `${wr.left + scrollX}px`, top: `${wr.top + scrollY}px`, width: `${wr.width}px`, height: `${wr.height}px`,
+    font: cs.font, letterSpacing: cs.letterSpacing, color: cs.color, lineHeight: `${wr.height}px` });
+  document.body.appendChild(s);
+  s.animate([{ transform: "translateY(0)" }, { transform: "translateY(4px) scaleY(.9)", offset: 0.35 }, { transform: "translateY(-1px)", offset: 0.7 }, { transform: "translateY(0)" }],
+    { duration: 420, easing: "ease-out" }).finished.then(() => s.remove(), () => s.remove());
+  void r;
+}
+
+/** A small burst of sparkles at a point: only for real moments (a finished part, points earned). */
+export function sparkle(x, y, still, colour = "#ffd34d") {
+  if (still) return;
+  for (let i = 0; i < 9; i++) {
+    const s = document.createElement("span");
+    s.className = "gd-spark"; s.setAttribute("aria-hidden", "true");
+    s.style.left = `${x}px`; s.style.top = `${y}px`; s.style.background = colour;
+    document.body.appendChild(s);
+    const a = (i / 9) * Math.PI * 2, d = 34 + (i % 3) * 14;
+    s.animate([{ transform: "translate(0,0) scale(.4)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) scale(1) rotate(45deg)`, opacity: 0 }],
+      { duration: 700 + (i % 3) * 120, easing: "cubic-bezier(.2,.8,.3,1)" }).finished.then(() => s.remove(), () => s.remove());
+  }
+}

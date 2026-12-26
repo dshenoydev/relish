@@ -12,12 +12,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { sentences, overlap, takeawayScore } from "./sentences.mjs";
 import { isQuiet } from "../../src/guide/quiet.js";
+import { lineProblems } from "./lines.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CONTENT = path.join(root, "src/articles/content");
 const VOICES = path.join(root, "src/articles/voices");
 const OUT = path.join(root, "src/guide/steps/articles");
 const PICKS = path.join(root, "src/guide/picks.json");
+const LINES = path.join(root, "src/guide/lines");
+const strict = process.argv.includes("--strict");
 const check = process.argv.includes("--check");
 const picks = fs.existsSync(PICKS) ? JSON.parse(fs.readFileSync(PICKS, "utf8")) : {};
 
@@ -69,6 +72,10 @@ function build(a, ov) {
   });
   if (a.careLine) stops.push({ id: "care", kind: "care", chunk: ".ar2-care", key: ".ar2-care p", say: a.careLine, safe: true });
   const quiet = isQuiet(a);
+  // the bubble's own words (scripts/guide/lines.mjs): a takeaway or prompt, never the sentence again
+  const lf = path.join(LINES, `${a.slug}.json`);
+  const lines = fs.existsSync(lf) ? JSON.parse(fs.readFileSync(lf, "utf8")) : {};
+  for (const st of stops) if (lines[st.id]) st.line = lines[st.id];
   return { page: `article:${a.slug}`, quiet, stops };
 }
 
@@ -88,6 +95,15 @@ function verify(a, ov, p) {
       for (const [v, s] of Object.entries(st.say)) if (v !== "sister") has(ov[v].sections[st.part].steps[st.step].text, s, `${st.id} ${v}`);
     }
   }
+  const all = [a.title, a.dek, ...(arc.plan || []), arc.point, arc.proof?.text, arc.why?.text, arc.women?.text, a.careLine,
+    ...a.sections.flatMap((x) => [x.title, ...x.steps.map((y) => y.text)])].join(" ");
+  for (const st of p.stops) {
+    if (!st.line) continue;
+    const own = st.kind === "part" ? a.sections[st.part].steps.map((y) => y.text).join(" ") : st.kind === "plan" ? arc.plan[+st.id.split(".")[1]]
+      : st.kind === "care" ? a.careLine : st.kind === "point" ? arc.point : arc[st.kind]?.text;
+    for (const x of lineProblems(st.line, own, all, p.quiet)) bad.push(`${a.slug} ${st.id} line "${st.line}": ${x}`);
+  }
+  if (strict) for (const st of p.stops) if (!st.line) bad.push(`${a.slug} ${st.id}: no bubble line`);
   const parts = new Set(p.stops.filter((s) => s.kind === "part").map((s) => s.part));
   a.sections.forEach((_, i) => { if (!parts.has(i)) bad.push(`${a.slug}: part ${i + 1} has no stop`); });
   if (!p.stops.some((s) => s.kind === "plan")) bad.push(`${a.slug}: no plan stop (the plan comes first)`);
@@ -97,14 +113,14 @@ function verify(a, ov, p) {
 
 const files = fs.readdirSync(CONTENT).filter((f) => f.endsWith(".json")).sort();
 if (!check) fs.mkdirSync(OUT, { recursive: true });
-let problems = [], n = 0, stops = 0, quiet = 0;
+let problems = [], n = 0, stops = 0, quiet = 0, lined = 0;
 for (const f of files) {
   const a = JSON.parse(fs.readFileSync(path.join(CONTENT, f), "utf8"));
   const vf = path.join(VOICES, f);
   const ov = fs.existsSync(vf) ? JSON.parse(fs.readFileSync(vf, "utf8")).voices || {} : {};
   const p = build(a, ov);
   problems.push(...verify(a, ov, p));
-  n++; stops += p.stops.length; if (p.quiet) quiet++;
+  n++; stops += p.stops.length; lined += p.stops.filter((x) => x.line).length; if (p.quiet) quiet++;
   if (check) {
     const on = path.join(OUT, f);
     if (!fs.existsSync(on)) problems.push(`${a.slug}: no path file (run without --check)`);
@@ -112,6 +128,6 @@ for (const f of files) {
   } else fs.writeFileSync(path.join(OUT, f), JSON.stringify(p, null, 1) + "\n");
 }
 if (!check) for (const f of fs.readdirSync(OUT)) if (!files.includes(f)) fs.rmSync(path.join(OUT, f));
-console.log(`${n} articles, ${stops} stops (${(stops / n).toFixed(1)} each), ${quiet} quiet; ${problems.length} problems`);
+console.log(`${n} articles, ${stops} stops (${(stops / n).toFixed(1)} each), ${quiet} quiet, ${lined} with a written line; ${problems.length} problems`);
 problems.slice(0, 40).forEach((x) => console.log("  " + x));
 process.exit(problems.length ? 1 : 0);

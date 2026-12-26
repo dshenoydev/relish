@@ -6,7 +6,7 @@
 <script type="importmap">{ "imports": { "three": "/three.module.js" } }</script>
 <script type="module">
 import * as THREE from "three";
-import { CHARACTERS } from "/voxels.js";
+import { build } from "/voxels.js";
 
 const canvas = document.getElementById("c");
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
@@ -17,10 +17,10 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
-window.render = (name, pose, size = 480) => {
+window.render = (body, costume, pose, size = 480) => {
   renderer.setSize(size, size, false);
   const scene = new THREE.Scene();
-  const cubes = CHARACTERS[name](pose);
+  const cubes = build(body, costume, pose);
   const geo = new THREE.BoxGeometry(0.97, 0.97, 0.97);
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0 });
   const mesh = new THREE.InstancedMesh(geo, mat, cubes.length);
@@ -36,8 +36,8 @@ window.render = (name, pose, size = 480) => {
   scene.add(key);
   const fill = new THREE.DirectionalLight(0xdfe8ff, 0.55); fill.position.set(20, 4, 12); scene.add(fill);
   // bounding box -> camera fit, three-quarter view from slightly above and to the left
-  const box = new THREE.Box3(); cubes.forEach(([x, y, z]) => box.expandByPoint(new THREE.Vector3(x, y, z)));
-  const ctr = box.getCenter(new THREE.Vector3()), half = box.getSize(new THREE.Vector3()).length() / 2 + 0.8;
+  // one fixed frame for every body, costume and pose: same scale, feet always at the same height in the picture
+  const ctr = new THREE.Vector3(0, 0, 0), half = 21;
   const cam = new THREE.OrthographicCamera(-half, half, half, -half, 0.1, 200);
   cam.position.copy(ctr).add(new THREE.Vector3(-18, 13, 38).normalize().multiplyScalar(60));
   cam.lookAt(ctr);

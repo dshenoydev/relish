@@ -1,55 +1,56 @@
-// The reading guide (Amit, 25 Dec 2026): a small cardamom sprite hops from key sentence to key sentence. Tap Next and
-// the page moves itself, a closed part opens, the sentence is highlighted, the sprite says it in a bubble, and
-// everything else softens (still readable, at least 4.5:1). One switch turns it all off; off is the ordinary page.
-// It runs on any route that has a step list (src/guide/steps.js). Nothing is sent anywhere; three device settings:
-//   relish.guide        "on" | "off" (unset = offer it once, never force it)
-//   relish.guide.voice  "1" = read the bubble aloud with the browser's own voice (off until turned on)
-// Calm levels 1-2 and reduced motion: no hops or bobbing, the sprite simply appears. Calm level 3 ("one thing at a
-// time") has its own stepper, so the guide stands aside there. Quiet lists (eating disorders, crisis help, grief):
-// no celebration, no points, helplines never dimmed.
+// The reading guide (Amit, 25 Dec 2026): a small voxel friend hops from key sentence to key sentence. Tap Next and the
+// page moves itself, a closed part opens, the sentence is highlighted, the sprite stands on it and gives the takeaway in
+// a short bubble, and everything else softens (still readable, at least 4.5:1). One switch turns it off; off is the
+// ordinary page. It runs on any route with a step list (src/guide/steps.js). Nothing leaves the device:
+//   relish.guide "on"|"off" (unset = offered once, never forced) · relish.guide.voice "1" = read aloud · relish.guide.look
+// The sprite reads the real layout to choose how to travel (src/guide/moves.js): peek from behind a picture, hop, crawl
+// down a margin, float, swim past a wide picture. Calm levels 1-2 and reduced motion: no travel, it simply appears.
+// Calm level 3 has its own stepper, so the guide stands aside. Quiet lists (eating disorders, crisis help, grief): no
+// celebration, no sparkle, no jokes, no points; helplines are never softened.
 import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { loadSteps } from "./steps.js";
-import Sprite from "./Sprite.jsx";
+import Sprite, { META_OF } from "./Sprite.jsx";
+import Look from "./Look.jsx";
+import { getLook, LOOK_EVENT } from "./look.js";
+import { plan, run, pictures, dipWord, sparkle } from "./moves.js";
+import CHEER from "./cheer.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden } from "../insights/nourish.js";
 import "./guide.css";
 
-const MODE = "relish.guide", VOICE = "relish.guide.voice";
+const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at";
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private mode */ } };
 const SAFE = ".ar2-care, [data-gd-safe], .sf-card, .help-card";
 const VOICES = ["sister", "quick", "easy", "playful", "deep"];
+const PROMPT = { plan: "This week's plan, line by line.", point: "The point, in one line.", proof: "Here's how we know.", why: "What's going on underneath.",
+  women: "What the research found for women.", part: "The line to remember here.", care: "Who to talk to, if you need it." };
 const isStill = () => typeof window !== "undefined" && (!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
   || Number(document.documentElement.dataset.calm || 0) >= 1 || document.documentElement.dataset.still !== undefined);
 const calmLevel = () => Number(document.documentElement.dataset.calm || 0);
+const squash = (s) => s.replace(/\s+/g, " ").trim();
 
-/** Text nodes of `el` that are actually shown (the other world's words are display:none). */
+/** Text nodes of `el` that are actually shown (the other world's words are display:none; display:contents still shows). */
 function shownText(el) {
   const nodes = [], seen = new Map();
-  // shown = no ancestor (up to el) is display:none; spans with display:contents have no box but their words show
   const shown = (e) => {
     if (!e || e === el.parentElement) return true;
     if (seen.has(e)) return seen.get(e);
     const v = getComputedStyle(e).display !== "none" && shown(e.parentElement);
     seen.set(e, v); return v;
   };
-  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => (shown(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
-  });
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (shown(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
   for (let n = walk.nextNode(); n; n = walk.nextNode()) nodes.push(n);
   return { nodes, text: nodes.map((n) => n.nodeValue).join("") };
 }
-const squash = (s) => s.replace(/\s+/g, " ").trim();
-/** The words this step says: the version that is on screen, else the first sentence actually shown. */
-function wordsFor(stop, key) {
+/** The highlighted sentence: the version on screen, else the first sentence actually shown. */
+function sentenceFor(stop, key) {
   const shown = squash(shownText(key).text);
   const cands = typeof stop.say === "string" ? [stop.say] : stop.say ? VOICES.map((v) => stop.say[v]).filter(Boolean) : [];
   const hit = cands.find((c) => shown.includes(squash(c)));
-  if (hit) return { text: hit, onPage: true };
-  const first = (shown.match(/^.*?[.!?](?=\s|$)/) || [shown])[0];
-  return { text: first.slice(0, 260), onPage: !!first };
+  return hit || (shown.match(/^.*?[.!?](?=\s|$)/) || [shown])[0].slice(0, 260);
 }
 /** A Range over `text` inside `el` (across glossary buttons and other inline elements). */
 function rangeOf(el, text) {
@@ -77,73 +78,91 @@ function dimAround(chunk) {
     for (const sib of el.parentElement.children) if (sib !== el && !/^(SCRIPT|STYLE)$/.test(sib.tagName)) mark(sib);
   return () => marked.forEach((e) => e.removeAttribute("data-gd-dim"));
 }
+/** One encouragement line for a moment, never one of the last few used. */
+const recent = [];
+function cheerFor(kind, quiet) {
+  const bank = quiet ? (CHEER.quiet[kind] || []) : (CHEER[kind] || []);
+  const fresh = bank.filter((x) => !recent.includes(x));
+  const pick = (fresh.length ? fresh : bank)[Math.floor(Math.random() * (fresh.length || bank.length))];
+  if (pick) { recent.push(pick); if (recent.length > 6) recent.shift(); }
+  return pick || "";
+}
 
 function GuideInner() {
   const { pathname } = useLocation();
   const [mode, setModeState] = useState(() => (typeof window === "undefined" ? null : get(MODE)));
   const [voice, setVoiceState] = useState(() => (typeof window === "undefined" ? false : get(VOICE) === "1"));
+  const [look, setLookState] = useState(() => (typeof window === "undefined" ? { body: "cardamom", costume: "none" } : getLook()));
   const [list, setList] = useState(null);
   const [at, setAt] = useState(0);
   const [done, setDone] = useState(false);
-  const [paused, setPaused] = useState(false);        // a tool step said "try it": the sprite steps aside on this page
+  const [paused, setPaused] = useState(false);
   const [calm, setCalm] = useState(0);
-  const [view, setView] = useState(null);             // { stop, say, key, chunk }
+  const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [view, setView] = useState(null);            // { stop, chunk, key, sentence, line }
   const [pose, setPose] = useState("idle");
   const [speaking, setSpeaking] = useState(false);
-  const [earned, setEarned] = useState(null);
-  const [ready, setReady] = useState(false);          // the first stop's block exists on the page
-  const sprite = useRef(null), bubble = useRef(null), last = useRef(null), timers = useRef([]);
-  const visited = useRef(new Set());
+  const [extra, setExtra] = useState("");            // encouragement or points line
+  const [editing, setEditing] = useState(false);
+  const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]);
+  const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
 
   const setMode = (m) => { set(MODE, m); setModeState(m); };
   const setVoice = (v) => { set(VOICE, v ? "1" : null); setVoiceState(v); if (!v) window.speechSynthesis?.cancel(); };
   const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
-  const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  const clearTimers = () => { timers.current.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers.current = []; };
+  const phone = typeof window !== "undefined" && window.innerWidth < 720;
+  const cell = phone ? 150 : 172;
+  const m = META_OF(look.body);
 
-  // the page's steps
+  // the page's steps; resume where the reader left this page
   useEffect(() => {
     let live = true;
-    setList(null); setAt(0); setDone(false); setPaused(false); setView(null); setReady(false); setEarned(null); visited.current = new Set();
-    loadSteps(pathname).then((l) => { if (live) setList(l && l.stops?.length ? l : null); });
+    setList(null); setDone(false); setPaused(false); setView(null); setReady(false); setExtra(""); visited.current = new Set();
+    firstMove.current = true; spot.current = null; resumed.current = false;
+    loadSteps(pathname).then((l) => {
+      if (!live) return;
+      const ok = l && l.stops?.length ? l : null;
+      let start = 0;
+      try { const s = JSON.parse(get(AT) || "{}")[pathname]; if (ok && s > 0 && s < ok.stops.length) { start = s; resumed.current = true; } } catch { /* none */ }
+      setAt(start); setList(ok);
+    });
     return () => { live = false; };
   }, [pathname]);
+  useEffect(() => {
+    if (!list) return;
+    try { const all = JSON.parse(get(AT) || "{}"); if (done) delete all[pathname]; else all[pathname] = at; set(AT, JSON.stringify(all)); } catch { /* private mode */ }
+  }, [at, done, list, pathname]);
 
-  // wait for the page to draw its first block (pages load lazily)
   useEffect(() => {
     if (!list) return undefined;
     let n = 0;
-    const id = setInterval(() => { if (document.querySelector(list.stops[0].chunk) || ++n > 40) { setReady(!!document.querySelector(list.stops[0].chunk)); clearInterval(id); } }, 150);
+    const id = setInterval(() => { const ok = !!document.querySelector(list.stops[0].chunk); if (ok || ++n > 40) { setReady(ok); clearInterval(id); } }, 150);
     return () => clearInterval(id);
   }, [list]);
-
-  // the calm button's level (level 3 has its own stepper)
   useEffect(() => {
     const read = () => setCalm(calmLevel());
     read();
     const mo = new MutationObserver(read); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-calm", "data-still"] });
     return () => mo.disconnect();
   }, []);
-
-  // the page's own intro (src/tabintro) and first-visit tour come first: the guide waits until they are gone
-  const [busy, setBusy] = useState(false);
-  useEffect(() => {
-    const look = () => setBusy(!!document.querySelector(".ti, .tt"));
-    look(); const id = setInterval(look, 500);
-    return () => clearInterval(id);
-  }, []);
+  // the page's own intro (src/tabintro) and first-visit tour come first
+  useEffect(() => { const look2 = () => setBusy(!!document.querySelector(".ti, .tt")); look2(); const id = setInterval(look2, 500); return () => clearInterval(id); }, []);
+  useEffect(() => { const on = (e) => setLookState(e.detail || getLook()); window.addEventListener(LOOK_EVENT, on); return () => window.removeEventListener(LOOK_EVENT, on); }, []);
 
   const active = mode === "on" && !!list && ready && calm < 3 && !paused && !busy;
   const stops = list?.stops || [];
   const stop = stops[Math.min(at, stops.length - 1)];
+  const quiet = !!list?.quiet;
 
-  // body flag: moves the calm button above the guide bar, adds room at the foot of the page
   useEffect(() => {
     if (!active) return undefined;
     document.body.setAttribute("data-gd-on", "");
     return () => document.body.removeAttribute("data-gd-on");
   }, [active]);
 
-  // 1. prepare the block: open it, mark it, soften the rest, work out the words
+  // 1. prepare the block: open it, mark it, soften the rest, find the sentence
   useLayoutEffect(() => {
     if (!active || !stop) { setView(null); return undefined; }
     const chunk = document.querySelector(stop.chunk);
@@ -151,81 +170,95 @@ function GuideInner() {
     if (stop.open) { const d = document.querySelector(stop.open); if (d && d.tagName === "DETAILS" && !d.open) d.open = true; }
     const key = (stop.key && document.querySelector(stop.key)) || chunk;
     chunk.setAttribute("data-gd-chunk", ""); key.setAttribute("data-gd-key", "");
+    if (stop.safe) chunk.setAttribute("data-gd-safe-on", "");
     const hadTab = key.hasAttribute("tabindex"); if (!hadTab) key.setAttribute("tabindex", "-1");
     const undim = dimAround(chunk);
-    setView({ stop, chunk, key, say: wordsFor(stop, key).text });
+    setView({ stop, chunk, key, sentence: sentenceFor(stop, key), line: stop.line || PROMPT[stop.kind] || "" });
     return () => {
-      undim(); chunk.removeAttribute("data-gd-chunk"); key.removeAttribute("data-gd-key"); if (!hadTab) key.removeAttribute("tabindex");
+      undim(); chunk.removeAttribute("data-gd-chunk"); chunk.removeAttribute("data-gd-safe-on"); key.removeAttribute("data-gd-key"); if (!hadTab) key.removeAttribute("tabindex");
       document.documentElement.style.removeProperty("--gd-gap");
     };
   }, [active, stop]);
 
-  // 2. place the bubble and sprite in the gap above the sentence, scroll there, move focus, highlight, speak, hop
-  const place = useCallback((scroll) => {
-    if (!view || !bubble.current) return;
-    const root = document.documentElement, still = isStill();
-    const phone = window.innerWidth < 720, size = phone ? 56 : 68;
-    const kr0 = view.key.getBoundingClientRect();
-    const gutter = kr0.left - 16;
-    const side = !phone && gutter >= size + 12;                    // desktop: the sprite stands in the margin
-    const bw = side ? Math.min(kr0.width, 560) : Math.max(160, kr0.width - size - 8);
-    bubble.current.style.width = bw + "px";
+  // 2. layout: a gap above the sentence as tall as the sprite; the sprite stands on the first highlighted line, the
+  // bubble beside it in the same gap. Returns the spot (page coords) without moving anything.
+  const measure = useCallback(() => {
+    if (!view || !bubble.current) return null;
+    const root = document.documentElement;
+    const bodyH = cell * (m.feet - m.box[1]), bodyL = cell * m.box[0], bodyR = cell * m.box[2];
+    root.style.setProperty("--gd-gap", `${Math.round(bodyH + 12)}px`);
+    const range = rangeOf(view.key, view.sentence);
+    const kr = view.key.getBoundingClientRect();
+    // the gap sits above the paragraph, so the sprite can only stand on the paragraph's first line: on the sentence
+    // itself when it starts there, else at the paragraph's first word
+    const all = document.createRange(); all.selectNodeContents(view.key);
+    const lineOne = [...all.getClientRects()].find((r) => r.width > 2) || kr;
+    const startRect = range && [...range.getClientRects()].find((r) => r.width > 2);
+    const onFirst = (r) => r && Math.abs(r.top - lineOne.top) < lineOne.height * 0.6;
+    const first = onFirst(startRect) ? startRect : lineOne;
+    // feet on the first highlighted line, near where the sentence starts; the bubble takes the wider side
+    const vw = document.documentElement.clientWidth;
+    let feetX = first.left + 18;
+    const roomR = (fx) => Math.min(kr.right, vw - 8) - (fx - cell / 2 + bodyR) - 8;
+    const roomL = (fx) => (fx - cell / 2 + bodyL) - Math.max(kr.left, 8) - 8;
+    if (Math.max(roomR(feetX), roomL(feetX)) < 170) feetX = Math.max(kr.left, 8) - bodyL + cell / 2;      // stand at the left edge
+    feetX = Math.min(Math.max(feetX, 8 - bodyL + cell / 2), vw - 8 - bodyR + cell / 2);
+    const right = roomR(feetX) >= roomL(feetX);
+    const bw = Math.max(150, Math.min(right ? roomR(feetX) : roomL(feetX), 330));
+    bubble.current.style.width = `${bw}px`;
     const bh = bubble.current.offsetHeight;
-    const gap = Math.max(bh, side ? 0 : size) + 14;
-    root.style.setProperty("--gd-gap", gap + "px");
-    const kr = view.key.getBoundingClientRect();                   // after the gap is applied
-    const top = kr.top + window.scrollY - gap + 4;
-    const left = kr.left + window.scrollX;
-    bubble.current.style.transform = `translate(${side ? left : left + size + 8}px, ${top}px)`;
-    const sx = side ? left - size - 12 : left, sy = side ? top + Math.max(0, bh - size) : top + Math.max(0, bh - size);
-    const el = sprite.current;
-    if (el) {
-      el.style.width = el.style.height = size + "px";
-      const to = `translate(${sx}px, ${sy}px)`;
-      const from = last.current;
-      el.style.transform = to;
-      if (scroll && from && from !== to && !still && el.animate) {
-        const [fx, fy] = from.match(/-?[\d.]+/g).map(Number);
-        const lift = Math.min(140, 40 + Math.abs(sy - fy) * 0.15);
-        setPose("hop");
-        el.animate([
-          { transform: from },
-          { transform: `translate(${(fx + sx) / 2}px, ${Math.min(fy, sy) - lift}px) rotate(${sx > fx ? 8 : -8}deg)`, offset: 0.5 },
-          { transform: `${to} scale(1.08, .86)`, offset: 0.88 },
-          { transform: to },
-        ], { duration: 620, easing: "cubic-bezier(.3,.7,.4,1)" });
-      }
-      last.current = to;
-    }
-    if (scroll) {
-      const want = Math.max(0, top - Math.min(140, window.innerHeight * 0.18));
-      window.scrollTo({ top: want, behavior: still ? "auto" : "smooth" });
-    }
-  }, [view]);
+    if (bh + 10 > bodyH + 12) root.style.setProperty("--gd-gap", `${Math.round(bh + 22)}px`);
+    const all2 = document.createRange(); all2.selectNodeContents(view.key);
+    const f2 = [...all2.getClientRects()].find((r) => r.width > 2) || view.key.getBoundingClientRect();   // after the gap
+    const lineTop = f2.top + scrollY;
+    const x = feetX - cell / 2 + scrollX, y = lineTop - cell * m.feet - 1;
+    const bx = right ? x + bodyR + 6 : x + bodyL - 6 - bw, by = lineTop - bh - 8;
+    return { x, y, bx, by, right, range: onFirst(startRect) ? range : null };
+  }, [view, cell, m]);
+
+  const place = useCallback((animate) => {
+    const s = measure();
+    if (!s || !sprite.current || !bubble.current) return;
+    bubble.current.style.transform = `translate(${s.bx}px, ${s.by}px)`;
+    bubble.current.dataset.side = s.right ? "right" : "left";
+    if (!animate) { if (!move.current) sprite.current.style.transform = `translate(${s.x}px, ${s.y}px)`; spot.current = s; return; }
+    const still = isStill();
+    const from = spot.current;
+    const mv = plan(from, s, { c: cell, m, first: firstMove.current, still, phone, gutter: view.key.getBoundingClientRect().left, keyLeft: view.key.getBoundingClientRect().left + scrollX, pics: pictures() });
+    firstMove.current = false;
+    move.current?.finish();
+    const h = run(sprite.current, mv, from, s, { c: cell, m, keyLeft: view.key.getBoundingClientRect().left + scrollX }, setPose);
+    move.current = h;
+    sprite.current.dataset.move = mv.kind;
+    h.done.then(() => { if (move.current === h) { move.current = null; dipWord(s.range, still); } });
+    spot.current = s;
+    const want = Math.max(0, Math.min(s.by, s.y + cell * m.box[1]) - Math.min(120, innerHeight * 0.16));
+    window.scrollTo({ top: want, behavior: still ? "auto" : "smooth" });
+  }, [measure, cell, m, phone, view]);
 
   useLayoutEffect(() => {
     if (!view) return undefined;
     clearTimers();
     place(true);
     try { view.key.focus({ preventScroll: true }); } catch { /* old browser */ }
-    // highlight the sentence itself (CSS Custom Highlight API; without it the bubble alone carries the words)
     let hl = null;
-    if (window.CSS?.highlights && window.Highlight) {
-      const r = rangeOf(view.key, view.say);
-      if (r) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); }
-    }
-    // pose: hop (if moving), then talk while the bubble is new, then idle
+    if (window.CSS?.highlights && window.Highlight) { const r = rangeOf(view.key, view.sentence); if (r) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); } }
+    // a line of encouragement at real moments only
+    const n = stops.length, i = stops.indexOf(view.stop), words = (view.chunk.innerText || "").split(/\s+/).length;
+    const moment = i === 0 && !resumed.current && visited.current.size === 0 ? "start" : resumed.current && visited.current.size === 0 ? "back"
+      : i === Math.floor(n / 2) && n > 5 ? "half" : view.stop.kind === "part" && words > 150 ? "long" : "";
+    setExtra(moment && !view.stop.safe ? cheerFor(moment, quiet) : "");
     const still = isStill();
-    const talkMs = Math.min(2600, 500 + view.say.split(/\s+/).length * 110);
+    const talkMs = Math.min(2400, 500 + view.line.split(/\s+/).length * 140);
     later(() => {
       if (still) { setPose("idle"); return; }
       let flip = 0; const id = setInterval(() => setPose(flip++ % 2 ? "idle" : "speak"), 150);
-      later(() => { clearInterval(id); setPose("idle"); }, talkMs);
       timers.current.push(id);
-    }, still ? 0 : 620);
+      later(() => { clearInterval(id); setPose("idle"); }, talkMs);
+    }, still ? 0 : 700);
     if (voice && window.speechSynthesis) {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(view.say);
+      const u = new SpeechSynthesisUtterance(view.sentence);
       u.onstart = () => setSpeaking(true); u.onend = u.onerror = () => setSpeaking(false);
       window.speechSynthesis.speak(u);
     }
@@ -242,37 +275,48 @@ function GuideInner() {
     return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener("resize", again); };
   }, [view, place]);
 
-  // idle blink
   useEffect(() => {
     if (!active || isStill()) return undefined;
-    const id = setInterval(() => setPose((p) => (p === "idle" ? "blink" : p)), 3600);
-    const id2 = setInterval(() => setPose((p) => (p === "blink" ? "idle" : p)), 3600 + 160);
-    return () => { clearInterval(id); clearInterval(id2); };
+    const id = setInterval(() => { setPose((p) => (p === "idle" ? "blink" : p)); setTimeout(() => setPose((p) => (p === "blink" ? "idle" : p)), 160); }, 3800);
+    return () => clearInterval(id);
   }, [active]);
-
-  // stop speaking whenever the guide goes away
-  useEffect(() => { if (!active) { window.speechSynthesis?.cancel(); setSpeaking(false); } }, [active]);
+  useEffect(() => { if (!active) { window.speechSynthesis?.cancel(); setSpeaking(false); setEditing(false); } }, [active]);
   useEffect(() => () => window.speechSynthesis?.cancel(), [pathname]);
 
-  // points earned while the guide is on: one plain line in the bubble
+  // points earned while the guide is on: one plain line, a cheer and a sparkle (never on quiet pages: they earn nothing)
   useEffect(() => {
-    const on = (e) => { if (e.detail?.n && !pointsHidden()) { setEarned(e.detail); if (!list?.quiet && !isStill()) { setPose("cheer"); later(() => setPose("idle"), 1400); } } };
+    const on = (e) => {
+      if (!e.detail?.n || pointsHidden() || !active) return;
+      setExtra(`+${e.detail.n} nourishment, ${WHY[e.detail.kind]}.`);
+      if (!quiet && !isStill() && sprite.current) {
+        setPose("cheer"); later(() => setPose("idle"), 1400);
+        const r = sprite.current.getBoundingClientRect(); sparkle(r.left + scrollX + r.width / 2, r.top + scrollY + r.height * 0.4, false);
+      }
+    };
     window.addEventListener(NOURISH, on);
     return () => window.removeEventListener(NOURISH, on);
-  }, [list]);  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [active, quiet]);  // eslint-disable-line react-hooks/exhaustive-deps
 
-  const finishPart = (s) => { if (s?.read) { markFoldRead(s.read, true); window.dispatchEvent(new CustomEvent("rl-fold-read", { detail: s.read })); } };
+  const finishPart = (s) => {
+    if (!s?.read) return;
+    markFoldRead(s.read, true); window.dispatchEvent(new CustomEvent("rl-fold-read", { detail: s.read }));
+    if (!quiet && !isStill() && sprite.current) { const r = sprite.current.getBoundingClientRect(); sparkle(r.left + scrollX + r.width / 2, r.top + scrollY + r.height * 0.35, false, "#9be37a"); }
+  };
   const go = (i) => {
     if (!stops.length) return;
+    move.current?.finish();                                  // Next always answers at once
     if (i > at) { finishPart(stop); visited.current.add(stop.id); }
     if (i >= stops.length) {
-      finishPart(stop);
       setDone(true);
-      if (!list.quiet && !isStill()) { setPose("cheer"); later(() => setPose("idle"), 1600); }
+      const careLast = !!stop?.safe;
+      // the care message keeps the screen: no cheer and no "well done" over a helpline
+      if (!careLast) setExtra(cheerFor("finish", quiet));
+      if (!quiet && !careLast && !isStill()) { setPose("cheer"); later(() => setPose("idle"), 1600); }
       window.dispatchEvent(new CustomEvent("relish-guide-done", { detail: { page: list.page, visited: [...visited.current] } }));
       return;
     }
-    setDone(false); setEarned(null);
+    resumed.current = false;
+    setDone(false);
     setAt(Math.max(0, i));
   };
 
@@ -284,21 +328,19 @@ function GuideInner() {
       if (!t.closest?.("[data-gd-dim]") || !t.closest("main")) return;
       let best = -1, depth = -1;
       stops.forEach((s, i) => {
-        const k = (s.key && document.querySelector(s.key)) || document.querySelector(s.chunk);
-        const c = document.querySelector(s.chunk);
+        const k = (s.key && document.querySelector(s.key)) || document.querySelector(s.chunk), c = document.querySelector(s.chunk);
         const hit = k?.contains(t) ? k : c?.contains(t) ? c : null;
         if (!hit) return;
         let d = 0; for (let e = hit; e; e = e.parentElement) d++;
         if (hit === k) d += 1000;
         if (d > depth) { depth = d; best = i; }
       });
-      if (best >= 0) { setDone(false); setAt(best); }
+      if (best >= 0) { move.current?.finish(); setDone(false); setAt(best); }
     };
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);
   }, [active, stops]);
 
-  const quiet = !!list?.quiet;
   const offer = mode == null && !!list && ready && calm < 3 && !busy;
   const showChip = !!list && ready && calm < 3 && !busy && (mode === "off" || paused);
   const n = stops.length;
@@ -306,47 +348,51 @@ function GuideInner() {
     if (!view) return "";
     const s = view.stop;
     if (s.kind === "plan") return `Your plan · ${+s.id.split(".")[1] + 1} of ${stops.filter((x) => x.kind === "plan").length}`;
-    if (s.label) return s.label;
-    const h = view.chunk.querySelector("h2, h3, .rl-fold-title");
-    return h ? squash(h.innerText).slice(0, 60) : "";
+    return s.label || "";
   }, [view, stops]);
 
   if (typeof document === "undefined" || !list) return null;
+  const speakIcon = <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
   return createPortal(
     <>
       {active && view && (
-        <div className="gd-layer" data-no-gloss>
-          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving")} aria-hidden="true"><Sprite pose={pose} size={window.innerWidth < 720 ? 56 : 68} /></div>
+        <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
+          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving")} style={{ width: cell, height: cell }}>
+            <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
+            <button type="button" className="gd-poke" onClick={() => setEditing((e) => !e)} aria-label="Change how your guide looks"
+              style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
+          </div>
           <div ref={bubble} className="gd-bubble">
             {label && <p className="gd-bubble-label">{label}</p>}
-            <p className="gd-bubble-say">{done ? (quiet ? "That is the whole page. Take your time with any part." : "That's every part. Nicely read.") : view.say}</p>
-            {earned && <p className="gd-bubble-earn">+{earned.n} nourishment, {WHY[earned.kind]}.</p>}
-            {view.stop.tool && !done && <button type="button" className="gd-try" onClick={() => setPaused(true)}>Try it</button>}
+            <p className="gd-bubble-say">{view.line}</p>
+            {extra && <p className="gd-bubble-extra">{extra}</p>}
             {"speechSynthesis" in window && (
-              <div className="gd-voice">
-                <button type="button" aria-pressed={voice} onClick={() => setVoice(!voice)}>{voice ? "Reading aloud: on" : "Read aloud"}</button>
+              <span className="gd-voice">
+                <button type="button" aria-pressed={voice} onClick={() => setVoice(!voice)} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>
                 {speaking && <button type="button" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false); }}>Stop</button>}
-              </div>
+              </span>
             )}
+            {view.stop.tool && !done && <button type="button" className="gd-try" onClick={() => setPaused(true)}>Try it</button>}
           </div>
         </div>
       )}
+      {active && editing && <Look onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
       {active && (
         <nav className="gd-bar" aria-label="Reading guide" data-no-gloss>
           <div className="gd-progress" aria-hidden="true"><span style={{ width: `${((done ? n : at + 1) / n) * 100}%` }} /></div>
-          <button type="button" className="gd-off" onClick={() => setMode("off")} aria-label="Turn off the reading guide"><Sprite size={30} /><span>Off</span></button>
+          <button type="button" className="gd-off" onClick={() => setMode("off")} aria-label="Turn off the reading guide"><Sprite body={look.body} costume={look.costume} size={34} /><span>Off</span></button>
           <button type="button" className="gd-back" onClick={() => go(at - 1)} disabled={at === 0 && !done}>Back</button>
           <span className="gd-count" aria-live="polite">{done ? "Done" : `${at + 1} of ${n}`}</span>
           {done
-            ? <button type="button" className="gd-next" onClick={() => { setDone(false); setAt(0); }}>Start again</button>
+            ? <button type="button" className="gd-next" onClick={() => { setDone(false); setExtra(""); setAt(0); }}>Start again</button>
             : <button type="button" className="gd-next" onClick={() => go(at + 1)}>{at === n - 1 ? "Finish" : "Next"}</button>}
         </nav>
       )}
       {offer && (
         <aside className="gd-offer" aria-label="Reading guide" data-no-gloss>
-          <Sprite size={56} />
+          <Sprite body={look.body} costume={look.costume} size={72} />
           <div>
-            <p><b>Hi, I'm Ela.</b> Want me to walk you through this page, one bit at a time? Tap Next, no scrolling.</p>
+            <p><b>Hi, I'm your guide.</b> Want me to walk you through this page, one bit at a time? Tap Next, no scrolling.</p>
             <div className="gd-offer-actions">
               <button type="button" className="gd-next" onClick={() => setMode("on")}>Walk me through</button>
               <button type="button" className="gd-plain" onClick={() => setMode("off")}>I'll read myself</button>
@@ -356,7 +402,7 @@ function GuideInner() {
       )}
       {showChip && (
         <button type="button" className="gd-chip" onClick={() => { setPaused(false); setMode("on"); }} aria-label="Turn on the reading guide">
-          <Sprite size={34} /><span>Guide</span>
+          <Sprite body={look.body} costume={look.costume} size={38} /><span>Guide</span>
         </button>
       )}
     </>,

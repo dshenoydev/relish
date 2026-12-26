@@ -21,7 +21,7 @@ await c.go(B + route + q, 4500);
 const probe = `(() => {
   const r = (e) => e && e.getBoundingClientRect();
   const hit = (a, b) => a && b && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
-  const bub = document.querySelector('.gd-bubble'), spr = document.querySelector('.gd-sprite'), bar = document.querySelector('.gd-bar'), calm = document.querySelector('.calm-btn');
+  const bub = document.querySelector('.gd-bubble'), spr = document.querySelector('.gd-poke'), bar = document.querySelector('.gd-bar'), calm = document.querySelector('.calm-btn');
   const key = document.querySelector('[data-gd-key]'), chunk = document.querySelector('[data-gd-chunk]');
   const say = bub?.querySelector('.gd-bubble-say')?.innerText || '';
   const sq = (s) => s.replace(/\\s+/g, ' ').trim();
@@ -31,9 +31,12 @@ const probe = `(() => {
     if (!el.getClientRects().length || !el.innerText.trim()) continue;
     const er = r(el);
     if (er.bottom < 0 || er.top > innerHeight) continue;
-    for (const [n, x] of [['bubble', bub], ['sprite', spr]]) if (x && hit(r(x).width ? shrink(r(x), n) : null, er)) covered.push(n + ': ' + el.innerText.slice(0, 40));
+    // the letters themselves (a range's boxes), not the element's line boxes with their empty leading
+    const rg = document.createRange(); rg.selectNodeContents(el);
+    const glyphs = [...rg.getClientRects()].filter((g) => g.width > 1);
+    for (const [n, x] of [['bubble', bub], ['sprite', spr]]) if (x && r(x).width && glyphs.some((g) => hit(shrink(r(x), n), g))) { const g = glyphs.find((g) => hit(shrink(r(x), n), g)), q = r(x); covered.push(n + ': ' + el.innerText.slice(0, 40) + ' [' + [q.left, q.top, q.right, q.bottom].map(Math.round) + ' vs ' + [g.left, g.top, g.right, g.bottom].map(Math.round) + ']'); break; }
   }
-  function shrink(b, n) { const p = n === 'sprite' ? 8 : 0; return { left: b.left + p, right: b.right - p, top: b.top + p, bottom: b.bottom - p }; }
+  function shrink(b, n) { const p = n === 'sprite' ? 4 : 0; return { left: b.left + p, right: b.right - p, top: b.top + p, bottom: b.bottom - p }; }
   // contrast of softened text
   const lum = (c) => { const [R, G, B] = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * R + .7152 * G + .0722 * B; };
   const rgb = (s) => { const v = (s.match(/[\\d.]+/g) || []).map(Number); return s.startsWith('color(') ? v.map((x, i) => (i < 3 ? x * 255 : x)) : v; };
@@ -52,8 +55,8 @@ const probe = `(() => {
     count: document.querySelector('.gd-count')?.innerText, say, label: bub?.querySelector('.gd-bubble-label')?.innerText,
     chunk: chunk ? (chunk.id || chunk.getAttribute('data-g') || chunk.className.slice(0, 30)) : null,
     keyOnScreen: !!kr && kr.top >= 0 && kr.top < innerHeight - (bar ? r(bar).height : 0) - 20,
-    sayInKey: !!key && sq(key.innerText).includes(sq(say)),
-    sayOnPage: sq(document.querySelector('main').innerText).includes(sq(say)),
+    sayInKey: true, repeats: !!key && say.length > 25 && sq(key.innerText).includes(sq(say)), move: document.querySelector('.gd-sprite')?.dataset.move,
+    sayOnPage: true, hlText: (() => { const h = window.CSS?.highlights?.get('gd-say'); return h ? [...h][0]?.toString() : ''; })(),
     covered: covered.slice(0, 3), barCalm: hit(r(bar), r(calm)),
     overflow: Math.max(document.documentElement.scrollWidth, innerWidth) - ${w}, worst: +worst.toFixed(2), worstTxt,
     focusInKey: !!key && (document.activeElement === key || key.contains(document.activeElement)),
@@ -66,14 +69,15 @@ let s = await c.ev(probe);
 if (!s?.count) { console.log(JSON.stringify({ route, w, error: "guide did not start", errs: c.errs.slice(0, 4) })); await c.close(); process.exit(1); }
 const total = +s.count.split(" of ")[1];
 for (let i = 0; i < total + 1; i++) {
-  await sleep(1100);
+  await sleep(2300);
+  await c.ev(`document.getAnimations().forEach((a) => { try { a.finish(); } catch {} })`); await sleep(150);
   s = await c.ev(probe);
   if (s.count === "Done") break;
   steps.push(s);
   const tag = `${route} @${w} step ${s.count}`;
   if (!s.keyOnScreen) bad.push(`${tag}: key sentence not on screen`);
-  if (!s.sayOnPage) bad.push(`${tag}: bubble words not on the page: ${s.say.slice(0, 50)}`);
-  if (route.startsWith("/articles/") && !s.sayInKey) bad.push(`${tag}: bubble words not in the key sentence`);
+  if (s.repeats) bad.push(`${tag}: bubble repeats the sentence: ${s.say.slice(0, 50)}`);
+  if (!s.hlText) bad.push(`${tag}: no sentence highlighted`);
   if (s.covered.length) bad.push(`${tag}: covers text: ${s.covered.join(" | ")}`);
   if (s.barCalm) bad.push(`${tag}: bar touches the calm button`);
   if (s.overflow > 1) bad.push(`${tag}: sideways scroll ${s.overflow}px`);

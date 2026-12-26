@@ -162,7 +162,7 @@ export default function TwinPlates({ onFinish }) {
   }, [cards, pairs, matched, up, reduced, onFinish]);
 
   const onTilt = (e) => {
-    if (reduced) return;
+    if (reduced || e.pointerType === "touch") return; // a finger covers the card: tilting under it only looks wrong
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
@@ -241,6 +241,7 @@ export default function TwinPlates({ onFinish }) {
                       className={`tp-card${faceUp ? " is-up" : ""}${isMatched ? " is-matched" : ""}${swap && swap.pair === c.pair ? " is-swapping" : ""}${shaking ? " is-miss" : ""}`}
                       aria-label={label} aria-disabled={isMatched || undefined}
                       onClick={() => flip(i)} onPointerMove={onTilt} onPointerLeave={offTilt}>
+                      <span className="tp-tilt">
                       <motion.span className="tp-flip" initial={false} animate={{ rotateY: faceUp ? 180 : 0 }} transition={flipT}>
                         <span className="tp-back" aria-hidden="true">
                           <span className="tp-back-pattern" />
@@ -268,10 +269,11 @@ export default function TwinPlates({ onFinish }) {
                           <span className="tp-sheen" />
                         </span>
                       </motion.span>
+                      </span>
                       {isMatched && (
                         <motion.span className="tp-stamp" aria-hidden="true"
-                          initial={reduced ? false : { scale: 2.6, opacity: 0, rotate: -30, z: 30 }}
-                          animate={{ scale: 1, opacity: 1, rotate: -14, z: 30 }}
+                          initial={reduced ? false : { scale: 2.6, opacity: 0, rotate: -30 }}
+                          animate={{ scale: 1, opacity: 1, rotate: -14 }}
                           transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 14, delay: 0.32 }}>
                           SWAP!
                         </motion.span>

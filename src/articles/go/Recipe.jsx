@@ -1,0 +1,97 @@
+// The closest recipe for some typed words, shown where the reader is: why it matched, what it contains (allergens,
+// every time), what to buy, how to make it, two others to swap to, and ways to take recipe and list along.
+// When nothing is close it says so and offers the nearest as "not the same dish".
+import { useEffect, useMemo, useState } from "react";
+import Icon from "../../ui/Icon.jsx";
+import { ExportButtons } from "../Takeaway.jsx";
+import ShopExport from "../../shop/ShopExport.jsx";
+import { matchRecipes, recipeItems, recipeText, ALLERGEN_LABEL } from "./match.js";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let DATA = null;
+/** Recipes and foods load once, only when a tool that needs them opens. */
+export function useGoData() {
+  const [d, setD] = useState(DATA);
+  useEffect(() => {
+    if (DATA) return undefined;
+    let live = true;
+    Promise.all([import("./data/recipes.json"), import("./data/foods.json")]).then(([r, f]) => { DATA = { recipes: r.default.recipes, foods: f.default.foods }; if (live) setD(DATA); });
+    return () => { live = false; };
+  }, []);
+  return d;
+}
+
+export function Allergens({ r }) {
+  return (
+    <p className="go-allergens" data-allergens>
+      <b>Contains</b>
+      {r.contains.length
+        ? r.contains.map((c) => <span key={c} className="go-alg">{ALLERGEN_LABEL[c] || c}</span>)
+        : <span className="go-alg is-none">none of the allergens we list</span>}
+      <small>Listed from the recipe's ingredients. Brands differ, so check your own packets.</small>
+    </p>
+  );
+}
+
+function payload(r, url) {
+  const text = recipeText(r, url);
+  const items = recipeItems(r);
+  const md = [`# ${r.name}`, "", ...text.split("\n").slice(2)].join("\n");
+  const html = `<h1>${esc(r.name)}</h1><p><b>Contains:</b> ${esc(r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") || "none of the listed allergens")}</p><h2>You need</h2><ul>${r.ing.map(([a, g]) => `<li>${esc(a)}${g ? ` (${g} g)` : ""}</li>`).join("")}</ul><h2>Method</h2><ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  const printHtml = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(r.name)}</title><style>body{font:17px/1.55 Georgia,serif;color:#1a1a17;max-width:640px;margin:36px auto;padding:0 20px}h1{font-weight:400;font-size:34px;margin:0 0 8px}h2{font:700 15px/1.3 system-ui;margin:22px 0 6px}li{padding:3px 0}small{color:#666}</style></head><body>${html}<p><small>From Relish${url ? ` · ${esc(url)}` : ""}</small></p></body></html>`;
+  return { title: r.name, text, markdown: md, html, printHtml, items, slug: `relish-${r.id}` };
+}
+
+export function RecipeCard({ hit, url, onSwap, others = [] }) {
+  const r = hit.recipe;
+  return (
+    <article className={`go-recipe${hit.strength === "name" ? "" : " is-weak"}`}>
+      <header>
+        <p className="go-kicker">{hit.strength === "name" ? "Closest recipe we have" : "Not the same dish, but near"}</p>
+        <h4>{r.name}</h4>
+        <p className="go-recipe-meta">{r.minutes ? <><Icon name="clock" size={14} /> about {r.minutes} min</> : null}{r.diet ? <span>{r.diet.replace(/-/g, " ")}</span> : null}</p>
+      </header>
+      <p className="go-why"><Icon name="search" size={14} /> {hit.why}</p>
+      <Allergens r={r} />
+      <details className="go-fold"><summary>What you need ({r.ing.length})</summary>
+        <ul className="go-ing">{r.ing.map(([a, g]) => <li key={a}>{a}{g ? <span> {g} g</span> : null}</li>)}</ul>
+      </details>
+      <details className="go-fold"><summary>How to make it ({r.steps.length} steps)</summary>
+        <ol className="go-method">{r.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+        {r.keeps && <p className="go-fine">{r.keeps}</p>}
+      </details>
+      <details className="go-fold"><summary>Take the recipe and the list with you</summary>
+        <ExportButtons ids={["share", "copy", "notes", "print", "md"]} getPayload={() => payload(r, url)} labels={{ copy: "Copy recipe and list", share: "Share…" }} first={3} />
+        <p className="go-sub">Shopping list for this recipe</p>
+        <ShopExport items={recipeItems(r)} title={`Relish list: ${r.name}`} />
+        <p className="go-fine">Instacart's one-tap list switches on when Relish has its Instacart key. Until then, "Shop at…" opens a store search for each item.</p>
+      </details>
+      {others.length > 0 && (
+        <div className="go-others"><p className="go-sub">Or one of these</p>
+          {others.map((o) => <button key={o.recipe.id} type="button" className="go-other" onClick={() => onSwap(o)}><span>{o.recipe.name}</span><small>{o.recipe.contains.length ? `Contains ${o.recipe.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ")}` : "None of the listed allergens"}</small></button>)}
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** props: text (the typed words that name a dish), url. */
+export default function RecipeMatch({ text, url, onPick }) {
+  const data = useGoData();
+  const found = useMemo(() => (data && text ? matchRecipes(text, data.recipes) : null), [data, text]);
+  const [picked, setPicked] = useState(null);
+  useEffect(() => { setPicked(null); }, [text]);
+  if (!text) return null;
+  if (!data || !found) return <p className="go-fine">Looking through the recipes…</p>;
+  const all = [found.best, ...found.others].filter(Boolean);
+  const cur = picked || found.best || null;
+  const swap = (o) => { setPicked(o); onPick?.(o.recipe); };
+  if (found.none) return <p className="go-nomatch" role="status"><b>No recipe of ours matches “{text}”.</b> Your note is saved as you wrote it. More recipes are on the way.</p>;
+  if (!cur) return (
+    <div className="go-nomatch" role="status">
+      <p><b>No close match for “{text}” yet.</b> We won't pretend one of ours is the same dish. The nearest we have:</p>
+      <div className="go-others">{found.others.map((o) => <button key={o.recipe.id} type="button" className="go-other" onClick={() => swap(o)}><span>{o.recipe.name}</span><small>{o.why}</small></button>)}</div>
+    </div>
+  );
+  return <RecipeCard hit={cur} url={url} onSwap={swap} others={all.filter((o) => o.recipe.id !== cur.recipe.id).slice(0, 2)} />;
+}

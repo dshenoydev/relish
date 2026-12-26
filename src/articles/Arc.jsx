@@ -1,8 +1,21 @@
 // The instructive top of an article: the point, the proof, why it happens, what to do this week, and what it means
 // for women when the evidence is mostly from men. Data: `arc` in the article JSON (scripts/articles/merge-arc.mjs).
+// Each plan step is a button: it opens the tool that fits it, in place (src/articles/go/). The sentence itself is
+// never changed, and before the step types load (or without JavaScript) the plan reads as the plain list it was.
+import { lazy, Suspense, useEffect, useState } from "react";
 import { W } from "../ui/world.jsx";
+import Icon from "../ui/Icon.jsx";
+import { useGo, stepKey } from "./go/store.js";
+import { TalkChoice } from "./go/Talk.jsx";
+import { loadSteps } from "./go/steps.js";
+import "./go/go.css";
 
+const GoSheet = lazy(() => import("./go/GoSheet.jsx"));
 const TAG = { "men-only": "Main study: men only", "mostly-men": "Main studies: mostly men", tested: "Women were tested too", "women-only": "Tested in women", unclear: "Who was tested isn't clear" };
+// label and icon per step type, kept here so the list does not wait for the tools to download
+const CHIP = { choose: ["Choose", "list"], card: ["Write", "type"], stock: ["Stock up", "cart"], shop: ["Shop", "cart"], cook: ["Cook", "bowl"], prep: ["Prep", "clock"],
+  eat: ["At the meal", "bowl"], move: ["Move", "run"], reach: ["Call or book", "chat"], say: ["Say it", "chat"], notice: ["Notice", "search"], set: ["Do once", "check"],
+  safety: ["For the moment", "info"], none: ["No task", "heart"] };
 
 function Src({ ids, refs, order }) {
   const l = (ids || []).filter((k) => refs[k]).map((k) => ({ ...refs[k], n: order.indexOf(k) + 1 }));
@@ -10,13 +23,53 @@ function Src({ ids, refs, order }) {
   return <span className="arc-src">{l.map((r) => <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" title={r.title} aria-label={`Source: ${r.title}`}>{r.n}</a>)}</span>;
 }
 
-export default function Arc({ arc, refs, gloss }) {
+function useSteps(slug) {
+  const [steps, setSteps] = useState(null);
+  useEffect(() => {
+    let live = true;
+    loadSteps().then((all) => { if (live) setSteps(all[slug] || null); }).catch(() => {});
+    return () => { live = false; };
+  }, [slug]);
+  return steps;
+}
+
+function Plan({ a }) {
+  const arc = a.arc;
+  const steps = useSteps(a.slug);
+  const go = useGo();
+  const [open, setOpen] = useState(null); // null, "week" or a step number
+  const ready = !!steps && steps.every(Boolean);
+  return (
+    <section className={`arc-plan${ready ? " is-go" : ""}`}>
+      <h2><W real="Your plan this week" cozy="Do this, this week" /></h2>
+      <ol>
+        {arc.plan.map((x, i) => {
+          if (!ready) return <li key={i}>{x}</li>;
+          const [label, icon] = CHIP[steps[i].t] || CHIP.none, done = !!go.done[stepKey(a.slug, i)];
+          return (
+            <li key={i} className={done ? "is-done" : ""}>
+              <button type="button" className="arc-step" onClick={() => setOpen(i)} aria-haspopup="dialog">
+                <span className="arc-step-t">{x}</span>
+                <span className={`go-chip is-${steps[i].t}`}><Icon name={done ? "check" : icon} size={13} /> {done ? "Done" : label}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      {ready && <button type="button" className="rl-btn arc-go" onClick={() => setOpen("week")} aria-haspopup="dialog"><Icon name="arrow" size={17} /> Let's go</button>}
+      <TalkChoice a={a} where="start" />
+      {open !== null && <Suspense fallback={null}><GoSheet key={`${a.slug}:${open}`} a={a} steps={steps} at={open} onClose={() => setOpen(null)} /></Suspense>}
+    </section>
+  );
+}
+
+export default function Arc({ a, arc, refs, gloss }) {
   // One number per paper for the whole block, so "2" always means the same study.
   const order = [...new Set([arc.proof, arc.why, arc.women].flatMap((x) => x?.src || []).filter((k) => refs[k]))];
   const g = (t, k) => <W real={gloss("real", t, k)} cozy={gloss("cozy", t, k)} />;
   return (
     <div className="arc">
-      <section className="arc-plan"><h2><W real="Your plan this week" cozy="Do this, this week" /></h2><ol>{arc.plan.map((x, i) => <li key={i}>{x}</li>)}</ol></section>
+      {a ? <Plan a={a} /> : <section className="arc-plan"><h2><W real="Your plan this week" cozy="Do this, this week" /></h2><ol>{arc.plan.map((x, i) => <li key={i}>{x}</li>)}</ol></section>}
       <p className="arc-point">{arc.point}</p>
       <section><h2><W real="The proof" cozy="How we know" /></h2><p>{g(arc.proof.text, "arc-p")} <Src ids={arc.proof.src} refs={refs} order={order} /></p></section>
       <section><h2><W real="Why it happens" cozy="What's going on inside" /></h2><p>{g(arc.why.text, "arc-y")} <Src ids={arc.why.src} refs={refs} order={order} /></p></section>

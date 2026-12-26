@@ -40,7 +40,7 @@ export default function Checkpoint({ cp }) {
             {done && (
               <p className="ar2-why" role="status">
                 <b>{right ? <W real="Correct." cozy="Yes!" /> : <W real={`Answer: ${it.options[it.answer]}.`} cozy={`Not quite: ${it.options[it.answer]}.`} />}</b>{" "}
-                {it.why} {it.src && <Src src={it.src} />}
+                {it.why} {it.src && <Src src={it.src} rest={it.why} />}
               </p>
             )}
           </li>

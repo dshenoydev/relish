@@ -2,7 +2,7 @@
 // Opens every step of every article's plan in headless Chrome (302 articles, 906 steps) and checks that the step's
 // tool really opens: the sheet shows, the tool has something in it, nothing runs off the side, no page error.
 // Prints a table of steps done, by type. Skips articles already in the --resume file, so a stopped run continues.
-//   node scripts/articles/go-sweep.mjs --base http://localhost:4317 --width 390 --resume D:/scratch/sweep.jsonl
+//   node scripts/articles/go-sweep.mjs --base http://localhost:4317 --width 390 --resume ./sweep.jsonl
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";

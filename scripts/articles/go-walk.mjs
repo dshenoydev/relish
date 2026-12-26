@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Walks the "Let's go" tools in headless Chrome and photographs each stage, at one width per run.
 //   npx vite preview --port 4317     (in another shell)
-//   node scripts/articles/go-walk.mjs --base http://localhost:4317 --out D:/scratch/shots --width 390
+//   node scripts/articles/go-walk.mjs --base http://localhost:4317 --out ./shots --width 390
 // Walks: the four example steps (choose, write a card, stock up on /articles/back-on-track; cook with calendar time
 // on /articles/first-time-cook), then the finish. Fails (exit 1) on a page error, a missing element, sideways
 // scroll inside the sheet, or a recipe match with no allergen line.

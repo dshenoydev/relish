@@ -4,58 +4,312 @@
     "plan.0": {
       "title": "A ten-minute plate tonight",
       "frames": [
-        { "k": "choose", "items": [ { "o": "bowl", "fill": "#F3E6C2", "name": "curd rice" }, { "o": "can", "label": "Chana", "name": "chana chaat" }, { "o": "eggs", "name": "egg bhurji on toast" } ], "join": "or", "cap": "**Curd rice, chana chaat or egg bhurji** on the plate." },
-        { "k": "wait", "minutes": 10, "show": { "o": "plate", "name": "dinner" }, "cap": "**Ten minutes**, and dinner is ready." }
+        {
+          "k": "choose",
+          "items": [
+            {
+              "o": "bowl",
+              "fill": "#F3E6C2",
+              "name": "curd rice"
+            },
+            {
+              "o": "can",
+              "label": "Chana",
+              "name": "chana chaat"
+            },
+            {
+              "o": "eggs",
+              "name": "egg bhurji on toast"
+            }
+          ],
+          "join": "or",
+          "cap": "**Curd rice, chana chaat or egg bhurji** on the plate."
+        },
+        {
+          "k": "wait",
+          "minutes": 10,
+          "show": {
+            "o": "plate",
+            "name": "dinner"
+          },
+          "cap": "**Ten minutes**, and dinner is ready."
+        }
       ]
     },
     "plan.1": {
       "title": "One pot, three dinners",
       "frames": [
-        { "k": "heat", "vessel": "pot", "fill": "dal", "flame": "on", "tag": "one pot", "add": [ { "o": "bowl", "fill": "dal", "name": "masoor dal or khichdi" } ], "cap": "Cook **one pot** of dal or khichdi for **three dinners**." },
-        { "k": "scene", "items": [ { "o": "box", "label": "Dal", "name": "shallow boxes" }, { "o": "fridge", "name": "in the fridge, within two hours" } ], "cap": "Into the fridge **within two hours**, in shallow boxes." }
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "tag": "one pot",
+          "add": [
+            {
+              "o": "bowl",
+              "fill": "dal",
+              "name": "masoor dal or khichdi"
+            }
+          ],
+          "cap": "Cook **one pot** of dal or khichdi for **three dinners**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "box",
+              "label": "Dal",
+              "name": "shallow boxes"
+            },
+            {
+              "o": "fridge",
+              "name": "in the fridge, within two hours"
+            }
+          ],
+          "cap": "Into the fridge **within two hours**, in shallow boxes."
+        }
       ]
     },
     "plan.2": {
       "title": "Desk drawer snacks for tomorrow",
       "frames": [
-        { "k": "scene", "items": [ { "o": "legumes", "name": "roasted chana" }, { "o": "nuts", "name": "peanuts" }, { "o": "banana", "name": "fruit" } ], "cap": "Tomorrow: **chana, peanuts and fruit** in your desk drawer." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "legumes",
+              "name": "roasted chana"
+            },
+            {
+              "o": "nuts",
+              "name": "peanuts"
+            },
+            {
+              "o": "banana",
+              "name": "fruit"
+            }
+          ],
+          "cap": "Tomorrow: **chana, peanuts and fruit** in your desk drawer."
+        }
       ]
     },
-    "s0.1": { "same": "plan.0", "title": "A ten-minute plate tonight" },
-    "s0.3": { "same": "plan.1", "title": "One pot, three dinners" },
+    "s0.1": {
+      "same": "plan.0",
+      "title": "A ten-minute plate tonight"
+    },
+    "s0.3": {
+      "title": "One big pot, shallow boxes",
+      "frames": [
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "tag": "one big pot",
+          "add": [
+            {
+              "o": "bowl",
+              "fill": "dal",
+              "name": "dal or khichdi"
+            }
+          ],
+          "cap": "Put on **one big pot**: masoor dal or moong khichdi."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "box",
+              "label": "Dal",
+              "name": "shallow boxes"
+            },
+            {
+              "o": "fridge",
+              "name": "within two hours"
+            }
+          ],
+          "cap": "Into **shallow boxes** and the fridge **within two hours**."
+        }
+      ]
+    },
     "s0.4": {
       "title": "Reheat to 165°F, stirring",
       "frames": [
-        { "k": "scene", "items": [ { "o": "box", "label": "Khichdi", "name": "microwave until steaming" } ], "cap": "Thursday and Friday: **microwave a box** until steaming." },
-        { "k": "scene", "items": [ { "o": "box", "label": "Khichdi", "name": "stir, stand a minute" } ], "cap": "Stir, let it stand, and **reach 165°F**." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "box",
+              "label": "Khichdi",
+              "name": "microwave until steaming"
+            }
+          ],
+          "cap": "Thursday and Friday: **microwave a box** until steaming."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "box",
+              "label": "Khichdi",
+              "name": "stir, stand a minute"
+            }
+          ],
+          "cap": "Stir, let it stand, and **reach 165°F**."
+        }
       ]
     },
     "s1.1": {
       "title": "Hassle days: snacks up, meals down",
       "frames": [
-        { "k": "scene", "items": [ { "o": "packet", "label": "Biscuits", "name": "4 pm biscuits" } ], "cap": "On hassle days, **snacks go up**." },
-        { "k": "scene", "items": [ { "o": "plate", "name": "lunch skipped", "cross": true }, { "o": "greens", "name": "fewer vegetables", "cross": true } ], "cap": "Fewer main meals and vegetables: **lunch skipped**." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "packet",
+              "label": "Biscuits",
+              "name": "4 pm biscuits"
+            }
+          ],
+          "cap": "On hassle days, **snacks go up**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "name": "lunch skipped",
+              "cross": true
+            },
+            {
+              "o": "greens",
+              "name": "fewer vegetables",
+              "cross": true
+            }
+          ],
+          "cap": "Fewer main meals and vegetables: **lunch skipped**."
+        }
       ]
     },
-    "s1.3": { "same": "plan.1", "title": "One pot, three dinners" },
-    "s2.0": { "same": "plan.2", "title": "Desk drawer snacks for tomorrow" },
+    "s1.3": {
+      "title": "One pot that lasts three nights",
+      "frames": [
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "tag": "three nights",
+          "cap": "**One pot** that lasts **three nights** counts."
+        }
+      ]
+    },
+    "s2.0": {
+      "title": "Desk drawer snacks",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "legumes",
+              "name": "roasted chana"
+            },
+            {
+              "o": "nuts",
+              "name": "peanuts"
+            },
+            {
+              "o": "bowl",
+              "fill": "#F3E6C2",
+              "name": "makhana"
+            },
+            {
+              "o": "banana",
+              "name": "bananas or apples"
+            }
+          ],
+          "cap": "Stock a **desk drawer** with chana, peanuts, makhana, fruit."
+        }
+      ]
+    },
     "s2.1": {
       "title": "If-then: 8 pm, then the pot",
       "frames": [
-        { "k": "scene", "items": [ { "o": "card", "title": "If-then", "lines": ["If it's 8 pm", "and I'm still", "working,"], "name": "one trigger" } ], "cap": "One trigger: **8 pm and still working**." },
-        { "k": "scene", "items": [ { "o": "fridge", "name": "the pot, in the fridge" } ], "cap": "Then dinner is **the pot in the fridge**." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "card",
+              "title": "If-then",
+              "lines": [
+                "If it's 8 pm",
+                "and I'm still",
+                "working,"
+              ],
+              "name": "one trigger"
+            }
+          ],
+          "cap": "One trigger: **8 pm and still working**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "fridge",
+              "name": "the pot, in the fridge"
+            }
+          ],
+          "cap": "Then dinner is **the pot in the fridge**."
+        }
       ]
     },
     "s2.2": {
       "title": "Breakfast that travels",
       "frames": [
-        { "k": "scene", "items": [ { "o": "eggs", "name": "two boiled eggs" }, { "o": "banana", "name": "a banana" }, { "o": "rotis", "name": "roti, rolled round sabzi" }, { "o": "tiffin", "name": "for the early train" } ], "cap": "Grab and go: **two eggs, a banana, a roti**." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "eggs",
+              "name": "two boiled eggs"
+            },
+            {
+              "o": "banana",
+              "name": "a banana"
+            },
+            {
+              "o": "rotis",
+              "name": "roti, rolled round sabzi"
+            },
+            {
+              "o": "tiffin",
+              "name": "for the early train"
+            }
+          ],
+          "cap": "Grab and go: **two eggs, a banana, a roti**."
+        }
       ]
     },
     "s2.3": {
       "title": "Next meal: normal again",
       "frames": [
-        { "k": "scene", "items": [ { "o": "plate", "name": "a normal meal", "tick": true }, { "o": "plate", "name": "no skipping", "cross": true } ], "cap": "One missed day barely matters: **eat a normal meal** next." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "name": "a normal meal",
+              "tick": true
+            },
+            {
+              "o": "plate",
+              "name": "no skipping",
+              "cross": true
+            }
+          ],
+          "cap": "One missed day barely matters: **eat a normal meal** next."
+        }
       ]
     }
   }

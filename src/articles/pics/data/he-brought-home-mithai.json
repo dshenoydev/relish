@@ -4,38 +4,148 @@
     "plan.0": {
       "title": "Say thanks, one piece on a plate",
       "frames": [
-        { "k": "talk", "say": "Thank you!", "cap": "When the box arrives, **say thank you**." },
-        { "k": "scene", "items": [ { "o": "plate", "fill": "#E3A02E", "name": "a piece, on a plate", "tick": true } ], "done": true, "cap": "Have **a piece on a plate**, if you want it." }
+        {
+          "k": "talk",
+          "say": "Thank you!",
+          "cap": "When the box arrives, **say thank you**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "fill": "#E3A02E",
+              "name": "a piece, on a plate",
+              "tick": true
+            }
+          ],
+          "done": true,
+          "cap": "Have **a piece on a plate**, if you want it."
+        }
       ]
     },
     "plan.1": {
       "title": "Ask once, on a calm Saturday",
       "frames": [
-        { "k": "scene", "items": [ { "o": "calendar", "day": "Sat", "name": "Saturday morning" } ], "cap": "On a calm **Saturday morning**, pick the moment." },
-        { "k": "talk", "say": "Could sweets be a|weekend thing?", "done": true, "cap": "Ask **once**: could sweets be a weekend thing?" }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "calendar",
+              "day": "Sat",
+              "name": "Saturday morning"
+            }
+          ],
+          "cap": "On a calm **Saturday morning**, pick the moment."
+        },
+        {
+          "k": "talk",
+          "say": "Could sweets be a|weekend thing?",
+          "done": true,
+          "cap": "Ask **once**: could sweets be a weekend thing?"
+        }
       ]
     },
     "plan.2": {
       "title": "Add a dish on one weeknight",
       "frames": [
-        { "k": "heat", "vessel": "pot", "fill": "dal", "flame": "on", "tag": "a weeknight", "add": [ { "o": "greens", "name": "sabzi" }, { "o": "bowl", "fill": "dal", "heap": false, "name": "dal" } ], "join": "or", "done": true, "cap": "On **one weeknight**, offer to make the sabzi or a dal." }
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "tag": "a weeknight",
+          "add": [
+            {
+              "o": "greens",
+              "name": "sabzi"
+            },
+            {
+              "o": "bowl",
+              "fill": "dal",
+              "heap": false,
+              "name": "dal"
+            }
+          ],
+          "join": "or",
+          "done": true,
+          "cap": "On **one weeknight**, offer to make the sabzi or a dal."
+        }
       ]
     },
-    "s0.1": { "same": "plan.0" },
+    "s0.1": {
+      "same": "plan.0"
+    },
     "s1.3": {
       "title": "One shared change, not a separate plate",
       "frames": [
-        { "k": "scene", "items": [ { "o": "plate", "fill": "#F1ECE0", "name": "separate plate", "cross": true }, { "o": "plate", "fill": "#E3B23C", "name": "one shared change", "tick": true } ], "cap": "A separate plate says **'I'm on a diet'**." },
-        { "k": "talk", "say": "We", "done": true, "cap": "One shared change at the table says **'we'**." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "fill": "#F1ECE0",
+              "name": "separate plate",
+              "cross": true
+            },
+            {
+              "o": "plate",
+              "fill": "#E3B23C",
+              "name": "one shared change",
+              "tick": true
+            }
+          ],
+          "cap": "A separate plate says **'I'm on a diet'**."
+        },
+        {
+          "k": "talk",
+          "say": "We",
+          "done": true,
+          "cap": "One shared change at the table says **'we'**."
+        }
       ]
     },
     "s2.0": {
       "title": "The script: one ask, then stop",
       "frames": [
-        { "k": "talk", "say": "I love that you|think of me.", "cap": "Start warm: **thank them**." },
-        { "k": "talk", "say": "Could sweets be a|weekend thing?", "done": true, "cap": "One ask. **Then stop talking.**" }
+        {
+          "k": "talk",
+          "say": "I love that you|think of me.",
+          "cap": "Start warm: **thank them**."
+        },
+        {
+          "k": "talk",
+          "say": "Could sweets be a|weekend thing?",
+          "done": true,
+          "cap": "One ask. **Then stop talking.**"
+        }
       ]
     },
-    "s2.2": { "same": "plan.2" }
+    "s2.2": {
+      "title": "Ask for a small change",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Can I make the|sabzi tonight?",
+          "reply": "Sure",
+          "to": {
+            "o": "bubble",
+            "name": "the cook"
+          },
+          "cap": "**Ask** for a small change."
+        },
+        {
+          "k": "talk",
+          "say": "Could we add a|dal on weeknights?",
+          "reply": "Good idea",
+          "to": {
+            "o": "bubble",
+            "name": "the cook"
+          },
+          "cap": "Adding **beats** removing.",
+          "done": true
+        }
+      ]
+    }
   }
 }

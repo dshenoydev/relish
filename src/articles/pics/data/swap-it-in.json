@@ -2,7 +2,104 @@
   "slug": "swap-it-in",
   "strips": {
     "plan.0": {
-      "same": "s0.1"
+      "title": "No buttermilk: lemon and milk",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "carton",
+            "label": "Butter|milk",
+            "band": "#4E8B3A",
+            "name": "no buttermilk"
+          },
+          "in": [
+            {
+              "o": "lemon",
+              "cut": true,
+              "name": "lemon"
+            },
+            {
+              "o": "carton",
+              "label": "Milk",
+              "name": "milk"
+            }
+          ],
+          "join": "+",
+          "cap": "**No buttermilk** or chaas? Lemon and milk do the job."
+        },
+        {
+          "k": "pour",
+          "src": {
+            "o": "spoon",
+            "size": "tbsp",
+            "fill": "lemon"
+          },
+          "with": {
+            "o": "lemon",
+            "cut": true
+          },
+          "big": "1 Tbsp",
+          "small": "lemon juice",
+          "stream": "lemon",
+          "cup": {
+            "level": 0.07,
+            "from": 0,
+            "liquid": "lemon",
+            "mark": "1 cup"
+          },
+          "cap": "**1 tablespoon** lemon juice into a cup."
+        },
+        {
+          "k": "pour",
+          "src": {
+            "o": "carton",
+            "label": "Milk"
+          },
+          "big": "to 1 cup",
+          "small": "top up|with milk",
+          "stream": "milk",
+          "cup": {
+            "level": 1,
+            "from": 0.07,
+            "liquid": "milk",
+            "mark": "1 cup"
+          },
+          "secs": 3.4,
+          "cap": "Top up with milk **to the 1 cup line**."
+        },
+        {
+          "k": "wait",
+          "minutes": 5,
+          "show": {
+            "o": "cup",
+            "level": 1,
+            "liquid": "curd",
+            "thick": true,
+            "mark": "1 cup"
+          },
+          "secs": 3.6,
+          "cap": "Wait **5 minutes**. It turns sour and a little thick."
+        },
+        {
+          "k": "equal",
+          "a": {
+            "o": "cup",
+            "level": 1,
+            "liquid": "curd",
+            "thick": true,
+            "mark": "",
+            "name": "your mix"
+          },
+          "b": {
+            "o": "carton",
+            "label": "Butter|milk",
+            "band": "#4E8B3A",
+            "name": "1 cup buttermilk"
+          },
+          "done": true,
+          "cap": "Use it like **1 cup of buttermilk**."
+        }
+      ]
     },
     "plan.1": {
       "same": "s0.4"
@@ -103,10 +200,6 @@
           {
             "id": "vinegar",
             "label": "Vinegar"
-          },
-          {
-            "id": "dahi",
-            "label": "Plain dahi"
           }
         ]
       },
@@ -304,50 +397,49 @@
             "done": true,
             "cap": "Use it like **1 cup of buttermilk**."
           }
-        ],
-        "dahi": [
-          {
-            "k": "swap",
-            "out": {
-              "o": "carton",
-              "label": "Butter|milk",
-              "band": "#4E8B3A",
-              "name": "no buttermilk"
-            },
-            "in": [
-              {
-                "o": "tub",
-                "label": "Dahi",
-                "name": "plain dahi"
-              }
-            ],
-            "cap": "**No buttermilk**, but there's dahi? Use the dahi."
-          },
-          {
-            "k": "equal",
-            "a": {
-              "o": "cup",
-              "level": 1,
-              "liquid": "dahi",
-              "mark": "1 cup",
-              "name": "1 cup plain dahi"
-            },
-            "b": {
-              "o": "carton",
-              "label": "Butter|milk",
-              "band": "#4E8B3A",
-              "name": "1 cup buttermilk"
-            },
-            "done": true,
-            "cap": "Plain dahi swaps in **cup for cup**: 1 cup for 1 cup."
-          }
         ]
       }
     },
     "s0.2": {
-      "same": "s0.1",
-      "only": "dahi",
-      "title": "Dahi for buttermilk, cup for cup"
+      "title": "Dahi for buttermilk, cup for cup",
+      "badge": "tested",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "carton",
+            "label": "Butter|milk",
+            "band": "#4E8B3A",
+            "name": "no buttermilk"
+          },
+          "in": [
+            {
+              "o": "tub",
+              "label": "Dahi",
+              "name": "plain dahi"
+            }
+          ],
+          "cap": "**No buttermilk**, but there's dahi? Use the dahi."
+        },
+        {
+          "k": "equal",
+          "a": {
+            "o": "cup",
+            "level": 1,
+            "liquid": "dahi",
+            "mark": "1 cup",
+            "name": "1 cup plain dahi"
+          },
+          "b": {
+            "o": "carton",
+            "label": "Butter|milk",
+            "band": "#4E8B3A",
+            "name": "1 cup buttermilk"
+          },
+          "done": true,
+          "cap": "Plain dahi swaps in **cup for cup**: 1 cup for 1 cup."
+        }
+      ]
     },
     "s0.3": {
       "title": "No lemon: vinegar, half as much",
@@ -528,7 +620,7 @@
                 "name": "a little tamarind"
               }
             ],
-            "cap": "Add **a little** tamarind. Taste, then add more."
+            "cap": "Add **a little** tamarind for the tang."
           }
         ],
         "amchur": [
@@ -560,7 +652,7 @@
                 "name": "a pinch of amchur"
               }
             ],
-            "cap": "Add **a pinch** of amchur. Taste, then add more."
+            "cap": "Add **a pinch** of amchur for the tang."
           }
         ]
       }

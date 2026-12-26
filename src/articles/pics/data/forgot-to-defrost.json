@@ -22,7 +22,14 @@
         { "k": "move", "from": { "o": "box", "label": "Freezer", "name": "freezer" }, "to": { "o": "fridge", "name": "fridge" }, "it": { "o": "chicken" }, "cap": "On Sunday, move **Monday and Tuesday's packs** to the fridge." }
       ]
     },
-    "s0.1": { "same": "plan.0" },
+    "s0.1": {
+      "title": "Route one: cold water, every 30 minutes",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "leak-proof bag" }, { "o": "bowl", "fill": "water", "name": "cold water" } ], "cap": "Chicken in a **leak-proof bag**, under **cold water**." },
+        { "k": "wait", "minutes": 30, "show": { "o": "bowl", "fill": "water", "name": "fresh water" }, "cap": "Change the water **every 30 minutes**." },
+        { "k": "scene", "items": [ { "o": "sign", "text": "an hour|or less", "name": "one-pound pack" } ], "done": true, "cap": "A **one-pound pack** thaws in **an hour or less**." }
+      ]
+    },
     "s0.2": {
       "title": "Microwave: defrost, then cook now",
       "frames": [

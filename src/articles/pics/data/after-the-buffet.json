@@ -2,44 +2,224 @@
   "slug": "after-the-buffet",
   "strips": {
     "plan.0": {
-      "title": "Sit, water, then stroll",
+      "title": "Sit, then stroll",
       "frames": [
-        { "k": "scene", "items": [ { "o": "glass", "name": "water", "tick": true }, { "o": "chair", "name": "sit a few minutes" } ], "cap": "Plate down, **water**, then sit a few minutes." },
-        { "k": "move", "from": { "o": "door", "name": "the buffet" }, "big": "Stroll", "small": "around the block", "cap": "Then **stroll**, slowly, around the block." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "chair",
+              "name": "sit a few minutes"
+            }
+          ],
+          "cap": "**Sit** a few minutes first."
+        },
+        {
+          "k": "move",
+          "from": {
+            "o": "door",
+            "name": "the buffet"
+          },
+          "big": "Stroll",
+          "small": "around the block",
+          "cap": "Then **stroll**, slowly, around the block."
+        }
       ]
     },
     "plan.1": {
       "title": "Tonight: your usual dinner",
       "frames": [
-        { "k": "scene", "items": [ { "o": "bowl", "fill": "dal", "name": "dal" }, { "o": "greens", "name": "sabzi" }, { "o": "rotis", "name": "roti" } ], "cap": "Tonight: your **usual dal, sabzi and roti**." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bowl",
+              "fill": "dal",
+              "name": "dal"
+            },
+            {
+              "o": "greens",
+              "name": "sabzi"
+            },
+            {
+              "o": "rotis",
+              "name": "roti"
+            }
+          ],
+          "cap": "Tonight: your **usual dal, sabzi and roti**."
+        }
       ]
     },
     "plan.2": {
       "title": "Walk the table before a plate",
       "frames": [
-        { "k": "move", "from": { "o": "door", "name": "the buffet" }, "big": "Walk first", "small": "the whole table", "cap": "**Walk the whole table** before you pick a plate." },
-        { "k": "scene", "items": [ { "o": "plate", "name": "a single plate, a single trip", "tick": true } ], "cap": "Then fill **a single plate**, in a single trip." }
+        {
+          "k": "move",
+          "from": {
+            "o": "door",
+            "name": "the buffet"
+          },
+          "big": "Walk first",
+          "small": "the whole table",
+          "cap": "**Walk the whole table** before you pick a plate."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "name": "a plate",
+              "tick": true
+            }
+          ],
+          "cap": "Walk first, **then** pick up a plate."
+        }
       ]
     },
-    "s0.1": { "same": "plan.0", "title": "Sit, water, then stroll" },
+    "s0.1": {
+      "title": "Plate down, water, sit",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "name": "plate down",
+              "tick": true
+            },
+            {
+              "o": "glass",
+              "name": "water",
+              "tick": true
+            }
+          ],
+          "cap": "Put the **plate down**, ask for **water**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "chair",
+              "name": "sit a few minutes"
+            },
+            {
+              "o": "plate",
+              "name": "no fifth trip",
+              "cross": true
+            }
+          ],
+          "cap": "Sit a few minutes. **No fifth trip.**"
+        }
+      ]
+    },
     "s1.0": {
       "title": "Four fillings, a third more",
       "frames": [
-        { "k": "scene", "items": [ { "o": "bowl", "fill": "#E7A24C", "name": "filling" }, { "o": "bowl", "fill": "#D98A3A", "name": "filling" }, { "o": "bowl", "fill": "#F3E6C2", "name": "filling" }, { "o": "bowl", "fill": "#7FA65A", "name": "filling" } ], "cap": "**Four fillings** instead of one: a third more eaten." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bowl",
+              "fill": "#E7A24C",
+              "name": "filling"
+            },
+            {
+              "o": "bowl",
+              "fill": "#D98A3A",
+              "name": "filling"
+            },
+            {
+              "o": "bowl",
+              "fill": "#F3E6C2",
+              "name": "filling"
+            },
+            {
+              "o": "bowl",
+              "fill": "#7FA65A",
+              "name": "filling"
+            }
+          ],
+          "cap": "**Four fillings** instead of one: a third more eaten."
+        }
       ]
     },
-    "s1.3": { "same": "plan.1", "title": "Tonight: your usual dinner" },
-    "s2.0": { "same": "plan.2", "title": "Walk the table before a plate" },
+    "s1.3": {
+      "same": "plan.1",
+      "title": "Tonight: your usual dinner"
+    },
+    "s2.0": {
+      "title": "Walk the table before a plate",
+      "frames": [
+        {
+          "k": "move",
+          "from": {
+            "o": "door",
+            "name": "the buffet"
+          },
+          "big": "Walk first",
+          "small": "the whole table",
+          "cap": "**Walk the whole table** before you pick a plate."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "name": "a single plate, a single trip",
+              "tick": true
+            }
+          ],
+          "cap": "Then fill **a single plate**, in a single trip."
+        }
+      ]
+    },
     "s2.1": {
       "title": "Half the plate: vegetables",
       "frames": [
-        { "k": "plate", "parts": [ { "share": 0.5, "fill": "veg", "big": "half", "name": "vegetables" }, { "share": 0.5, "fill": "rice", "big": "half", "name": "your favourites" } ], "cap": "**Half the plate** vegetables; favourites the other half." }
+        {
+          "k": "plate",
+          "parts": [
+            {
+              "share": 0.5,
+              "fill": "veg",
+              "big": "half",
+              "name": "vegetables"
+            },
+            {
+              "share": 0.5,
+              "fill": "rice",
+              "big": "half",
+              "name": "your favourites"
+            }
+          ],
+          "cap": "**Half the plate** vegetables; favourites the other half."
+        }
       ]
     },
     "s2.2": {
       "title": "If-then: chai before a third plate",
       "frames": [
-        { "k": "scene", "items": [ { "o": "card", "title": "If-then", "lines": ["If I'm going back", "for more,", "then chai first"], "name": "a fallback" }, { "o": "chai", "name": "chai first", "tick": true } ], "cap": "**Chai first**, then decide about the third plate." }
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "card",
+              "title": "If-then",
+              "lines": [
+                "If I'm going back",
+                "for more,",
+                "then chai first"
+              ],
+              "name": "a fallback"
+            },
+            {
+              "o": "chai",
+              "name": "chai first",
+              "tick": true
+            }
+          ],
+          "cap": "**Chai first**, then decide about the third plate."
+        }
       ]
     }
   }

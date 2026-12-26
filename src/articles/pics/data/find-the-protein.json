@@ -56,7 +56,8 @@
     "s2.2": {
       "title": "Dining hall pizza: salad, beans, one slice",
       "frames": [
-        { "k": "swap", "out": { "o": "box", "label": "Pizza", "name": "pizza again" }, "in": [ { "o": "greens", "name": "salad bar" }, { "o": "legumes", "name": "beans or eggs" } ], "join": "+", "cap": "Pizza again? **Salad bar and beans or eggs**, then one slice." }
+        { "k": "scene", "items": [ { "o": "greens", "name": "salad bar", "tick": true }, { "o": "legumes", "name": "beans or eggs", "tick": true } ], "cap": "Pizza again? **Salad bar, then beans or eggs** first." },
+        { "k": "scene", "items": [ { "o": "box", "label": "Pizza", "name": "one slice", "tick": true } ], "done": true, "cap": "Then **one slice**." }
       ]
     },
     "s2.3": {

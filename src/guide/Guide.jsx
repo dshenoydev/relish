@@ -422,7 +422,12 @@ function GuideInner() {
   const asking = useSyncExternalStore(onTurn, () => holderNow() === "welcome", () => false);   // the first-visit questions have the screen to themselves
   // the offer waits for its turn, so it never sits on the first-visit questions or beside another card (src/ui/turns.js)
   const wantOffer = mode == null && !!list && ready && calm < 3 && !busy;
-  const offer = useTurn("guide", wantOffer || active) && wantOffer;   // and it keeps the turn while the walk is on
+  // on a first-time reader's article the hello keeps its place in line while the steps load, so a later card
+  // cannot slip in ahead of it on a slow phone (given up after 5 s if the page turns out to have no steps)
+  const [early, setEarly] = useState(true);
+  useEffect(() => { setEarly(true); const id = setTimeout(() => setEarly(false), 5000); return () => clearTimeout(id); }, [pathname]);
+  const reserve = early && mode == null && calm < 3 && !busy && pathname.startsWith("/articles/");
+  const offer = useTurn("guide", wantOffer || active || reserve) && wantOffer;   // and it keeps the turn while the walk is on
   const showChip = !asking && !!list && ready && calm < 3 && !busy && (mode === "off" || paused);
   // the flying hello: on articles, where the model can run and motion is welcome; everywhere else, the card
   const [idle, setIdle] = useState(false);

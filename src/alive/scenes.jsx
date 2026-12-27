@@ -16,7 +16,7 @@ const PLATE_CAP = [
   { real: "Vegetables: half.", cozy: "Half of it: sabzi!" },
   { real: "Protein: a quarter. Here, dal.", cozy: "A quarter: dal, plop." },
   { real: "Grains: a quarter.", cozy: "The last quarter: rice…" },
-  { real: "Rice or roti. Your plate, your kitchen.", cozy: "…and roti. Dinner!" },
+  { real: "Rice or roti.", cozy: "…and roti. Dinner!" },
 ];
 export function PlateScene({ on, loop, run, size = "thumb" }) {
   const i = useClock([700, 1000, 900, 900, 3200], { on, loop, run });

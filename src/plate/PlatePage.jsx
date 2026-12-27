@@ -172,8 +172,8 @@ export default function PlatePage() {
   return (
     <div className="rl-page pl-page">
       <TopBar here="/plate" />
-      <PageHead icon="bowl" title={{ real: "Your plate", cozy: "Your happy plate" }}
-        lede={{ real: "A month of whole-food meals built for a guess at you, measured against what your body needs.", cozy: "I built you a month of meals from a guess. Let's see what's topped up!" }} />
+      <PageHead keepLede icon="bowl" title={{ real: "Your plate", cozy: "Your happy plate" }}
+        lede={{ real: "A month of meals, built from a guess about you.", cozy: "A month of meals, guessed for you." }} />
       <main className="rl-wrap pl-main">
         {ready && t && plan ? (
           <>

@@ -16,7 +16,7 @@ import "./home.css";
 // [path, title pair, one-line pair]
 const ENTRIES = [
   ["/articles", { real: "Read", cozy: "Read something short" },
-    { real: "Three-minute articles on food, training and sleep.", cozy: "Little reads for real days." }],
+    { real: "Three-minute articles on food, training and sleep.", cozy: "Three-minute reads on food, training and sleep." }],
   ["/nutrients", { real: "Nutrients", cozy: "Meet the nutrients" },
     { real: "What each one does for you.", cozy: "What each one does for you." }],
   ["/plate", { real: "Plate", cozy: "Play with a plate" },

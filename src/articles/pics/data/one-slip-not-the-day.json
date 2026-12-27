@@ -1,0 +1,237 @@
+{
+ "slug": "one-slip-not-the-day",
+ "strips": {
+  "plan.0": {
+   "title": "Dinner stays dinner",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "moon",
+       "name": "usual time"
+      },
+      {
+       "o": "c_plate",
+       "name": "dal or rajma, sabzi,|roti or rice",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "greens",
+         "frac": 0.4
+        },
+        {
+         "food": "roti",
+         "frac": 0.3
+        }
+       ],
+       "s": 1.2
+      }
+     ],
+     "cap": "Eat **dinner at the usual time**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Write one card",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "If at",
+       "mark": "4 pm"
+      },
+      {
+       "o": "sweet",
+       "name": "mithai"
+      }
+     ],
+     "cap": "**If** there's mithai at 4…",
+     "join": "+"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "sweet",
+       "name": "one piece|on a plate",
+       "s": 1.2
+      },
+      {
+       "o": "teacup",
+       "name": "chai"
+      }
+     ],
+     "cap": "…**one piece** on a plate, with chai",
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Lunch and 3:30 snack",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "lunch",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "greens",
+         "frac": 0.35
+        },
+        {
+         "food": "rice",
+         "frac": 0.3
+        }
+       ],
+       "s": 1.2
+      }
+     ],
+     "cap": "Eat a **real lunch**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "clock",
+       "name": "snack time",
+       "time": "3:30"
+      },
+      {
+       "o": "bowl",
+       "name": "roasted chana",
+       "fill": "besan"
+      }
+     ],
+     "cap": "**Roasted chana at 3:30**",
+     "done": true
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "Call for help",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "ANAD",
+       "lines": [
+        "1-888-",
+        "375-7767"
+       ],
+       "icon": "call"
+      }
+     ],
+     "cap": "Out of control most weeks, skipping meals or purging? **ANAD 1-888-375-7767**"
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Close box, carry on",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "close it",
+       "label": "Mithai"
+      },
+      {
+       "o": "glass",
+       "name": "water"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Email",
+       "lines": [
+        "back to it"
+       ],
+       "name": "carry on"
+      }
+     ],
+     "cap": "**One slip is one snack.** Water, close the box, back to email",
+     "arrows": [
+      [
+       105,
+       120
+      ]
+     ]
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "No good or bad days",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_notebook",
+      "title": "Day",
+      "lines": [
+       "good or bad?"
+      ],
+      "name": "day rating"
+     },
+     "in": [
+      {
+       "o": "c_plate",
+       "name": "next plate",
+       "parts": [
+        {
+         "food": "greens",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "roti",
+         "frac": 0.3
+        }
+       ]
+      }
+     ],
+     "cap": "Ask: what makes my next plate **fuller**?"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Plan the add",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "If-then",
+       "lines": [
+        "mithai at 4:",
+        "1 piece + chai",
+        "+ peanuts"
+       ],
+       "name": "plan the add"
+      }
+     ],
+     "cap": "**Plan the add**, not the ban"
+    }
+   ]
+  }
+ }
+}

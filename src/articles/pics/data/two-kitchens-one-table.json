@@ -1,0 +1,187 @@
+{
+ "slug": "two-kitchens-one-table",
+ "strips": {
+  "plan.0": {
+   "title": "Rotate the nights",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "This week",
+       "lines": [
+        "whose food,",
+        "which night,",
+        "kids' pick"
+       ],
+       "name": "write it down|Sunday",
+       "s": 1.4
+      }
+     ],
+     "cap": "Whose food, **which night**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Ask the rules",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "pose": "stand",
+       "name": "this family"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Faith? Allergy?|Beef? Pork?"
+      },
+      {
+       "o": "person",
+       "pose": "stand",
+       "name": "that family"
+      }
+     ],
+     "cap": "**Ask the rules** before cooking",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "One mix this week",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "beans",
+       "name": "rajma"
+      },
+      {
+       "o": "roti",
+       "name": "in tortillas"
+      }
+     ],
+     "join": "+",
+     "cap": "**Rajma in tortillas**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "greens",
+       "name": "sabzi"
+      },
+      {
+       "o": "bowl",
+       "fill": "flour",
+       "name": "over rice|noodles"
+      }
+     ],
+     "join": "+",
+     "cap": "Or **sabzi over rice noodles**",
+     "done": true
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "Whose dinner?",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "heap": false,
+       "name": "my food"
+      },
+      {
+       "o": "pot",
+       "fill": "tomato",
+       "name": "your food"
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.3
+        },
+        {
+         "food": "rice",
+         "frac": 0.3
+        }
+       ],
+       "name": "kids: pasta"
+      }
+     ],
+     "join": "or",
+     "cap": "**Whose dinner** is it?"
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "One plate shape",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "protein",
+         "frac": 0.25
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        }
+       ],
+       "name": "half veg, quarter protein,|quarter staple",
+       "s": 1.3
+      }
+     ],
+     "cap": "**One plate shape** works for both"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "One dish each",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "pose": "cook",
+       "name": "grandparent|teaches"
+      },
+      {
+       "o": "child",
+       "name": "child"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Recipe",
+       "lines": [
+        "Film it",
+        "Cook again"
+       ],
+       "name": "write it down"
+      }
+     ],
+     "cap": "**One dish** from each grandparent"
+    }
+   ]
+  }
+ }
+}

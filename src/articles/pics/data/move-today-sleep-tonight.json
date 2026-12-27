@@ -1,0 +1,196 @@
+{
+ "slug": "move-today-sleep-tonight",
+ "strips": {
+  "plan.0": {
+   "title": "Walk after dinner",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "After dinner, **walk 15 minutes**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "dinner",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "veg",
+         "frac": 0.5
+        }
+       ]
+      },
+      {
+       "o": "person",
+       "name": "15 min walk",
+       "pose": "walk"
+      }
+     ],
+     "arrows": [
+      [
+       120,
+       190
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "On **weeknights**",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "Mon–Fri",
+       "mark": "walk"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Early last chai",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Last chai by 2 pm**",
+     "items": [
+      {
+       "o": "clock",
+       "name": "2 pm",
+       "time": ""
+      },
+      {
+       "o": "mug",
+       "name": "last chai",
+       "label": "Chai"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Morning sleep score",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Each morning, **rate sleep 1–5**",
+     "items": [
+      {
+       "o": "window",
+       "name": "morning",
+       "sky": "dawn"
+      },
+      {
+       "o": "c_notebook",
+       "name": "1 to 5",
+       "title": "Sleep",
+       "lines": [
+        "1 to 5"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Do it for **two weeks**",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "two weeks",
+       "label": "2 weeks",
+       "mark": "1–5"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "Movement helps sleep",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "It **helps on bad weeks** too",
+     "items": [
+      {
+       "o": "moon",
+       "name": "short night"
+      },
+      {
+       "o": "person",
+       "name": "intervals",
+       "pose": "run"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Caffeine pushes back",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Caffeine **delays and cuts** sleep",
+     "items": [
+      {
+       "o": "mug",
+       "name": "chai",
+       "label": "Chai"
+      },
+      {
+       "o": "bed",
+       "name": "bed"
+      },
+      {
+       "o": "clock",
+       "name": "awake",
+       "time": ""
+      }
+     ],
+     "arrows": [
+      [
+       92,
+       122
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.4": {
+   "title": "Take notes to a doctor",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Not a failure: **take notes to a doctor**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "notes",
+       "title": "Sleep",
+       "lines": [
+        "1 to 5"
+       ]
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      }
+     ],
+     "arrows": [
+      [
+       120,
+       195
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

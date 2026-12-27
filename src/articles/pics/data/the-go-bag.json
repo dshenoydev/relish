@@ -1,0 +1,234 @@
+{
+ "slug": "the-go-bag",
+ "strips": {
+  "plan.0": {
+   "title": "Pack tonight",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bag",
+       "label": "Roasted|chana"
+      },
+      {
+       "o": "nuts",
+       "name": "nuts"
+      },
+      {
+       "o": "cracker",
+       "name": "khakhra"
+      }
+     ],
+     "cap": "**Chana, nuts, khakhra.**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "apple",
+       "name": "fruit"
+      },
+      {
+       "o": "banana",
+       "name": "fruit"
+      },
+      {
+       "o": "can",
+       "label": "Pull-tab"
+      },
+      {
+       "o": "shopbag",
+       "name": "the bag"
+      }
+     ],
+     "arrows": [
+      [
+       215,
+       238
+      ]
+     ],
+     "cap": "**Two fruits, one can.**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Refill that night",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "shopbag",
+       "name": "eat from it"
+      },
+      {
+       "o": "moon",
+       "name": "same night"
+      },
+      {
+       "o": "shopbag",
+       "name": "full again",
+       "tick": true
+      }
+     ],
+     "arrows": [
+      [
+       105,
+       125
+      ],
+      [
+       198,
+       218
+      ]
+     ],
+     "cap": "**Refill it that night.**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Perishables need ice",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "tub",
+       "label": "Curd"
+      },
+      {
+       "o": "eggs",
+       "name": "boiled"
+      },
+      {
+       "o": "icepack",
+       "name": "add ice"
+      }
+     ],
+     "join": "+",
+     "cap": "Curd or eggs: **add ice**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "tub",
+       "label": "Curd",
+       "name": "2 hours|at most"
+      },
+      {
+       "o": "icepack",
+       "cross": true,
+       "name": "no ice pack"
+      }
+     ],
+     "cap": "**No ice? Two hours is the limit.**",
+     "done": true
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Out of the fridge",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "tub",
+       "label": "Yogurt",
+       "name": "2 hours max"
+      },
+      {
+       "o": "sun",
+       "name": "above 90°F:|1 hour"
+      }
+     ],
+     "cap": "**Perishables: max 2 hours out, 1 hour above 90°F.**"
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Nearest store",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "carton",
+       "name": "milk",
+       "label": "Milk"
+      },
+      {
+       "o": "banana",
+       "name": "banana"
+      },
+      {
+       "o": "nuts",
+       "name": "plain nuts"
+      }
+     ],
+     "cap": "Nearest store: **milk, banana, nuts**"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "The no-fridge bag",
+   "frames": [
+    {
+     "k": "place",
+     "where": "shelf",
+     "items": [
+      {
+       "o": "bag",
+       "label": "Chana"
+      },
+      {
+       "o": "nuts",
+       "name": "almonds"
+      },
+      {
+       "o": "jar",
+       "label": "Peanut|butter"
+      },
+      {
+       "o": "cracker",
+       "name": "crackers"
+      },
+      {
+       "o": "apple",
+       "name": "apple"
+      }
+     ],
+     "cap": "Food that **waits without a fridge**."
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Flying",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "plane",
+       "name": "flying?"
+      },
+      {
+       "o": "apple",
+       "name": "solid food:|fine"
+      },
+      {
+       "o": "jar",
+       "name": "carry-on:|3.4 oz max",
+       "label": "Spread",
+       "s": 0.8
+      }
+     ],
+     "cap": "Flying? **Spreads: pack small.**"
+    }
+   ]
+  }
+ }
+}

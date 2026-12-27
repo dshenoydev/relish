@@ -1,0 +1,245 @@
+{
+ "slug": "parkinsons-plate-and-pills",
+ "strips": {
+  "plan.0": {
+   "title": "Note the times",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "one week",
+       "label": "Week",
+       "mark": "1"
+      },
+      {
+       "o": "c_notebook",
+       "name": "your notes",
+       "title": "Times",
+       "lines": [
+        "pills",
+        "meals",
+        "moving hard"
+       ]
+      }
+     ],
+     "cap": "For **one week**, note:"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "pills"
+      },
+      {
+       "o": "c_plate",
+       "name": "meals",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.5
+        },
+        {
+         "food": "roti",
+         "frac": 0.5
+        }
+       ]
+      },
+      {
+       "o": "person",
+       "name": "harder to move",
+       "pose": "walk"
+      }
+     ],
+     "cap": "Pill time, meal time, **when moving is harder**.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Protein every day",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "dal",
+       "fill": "dal",
+       "heap": false
+      },
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "paneer",
+       "name": "paneer"
+      },
+      {
+       "o": "fish",
+       "name": "fish"
+      }
+     ],
+     "cap": "Protein in **every day's meals**.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Show the team first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "walk"
+      },
+      {
+       "o": "c_notebook",
+       "name": "notes",
+       "title": "Times",
+       "lines": [
+        "pills",
+        "meals"
+       ]
+      },
+      {
+       "o": "doctor",
+       "name": "your team"
+      }
+     ],
+     "cap": "**Show your notes** to the team.",
+     "arrows": [
+      [
+       88,
+       122
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "ask first"
+      },
+      {
+       "o": "clock",
+       "time": "",
+       "name": "meal or pill|time change"
+      }
+     ],
+     "cap": "**Ask before moving protein or pills.**",
+     "done": true
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "Iron apart from levodopa",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "iron"
+      },
+      {
+       "o": "clock",
+       "time": "",
+       "name": "usually|2–3 hours apart"
+      },
+      {
+       "o": "pills",
+       "name": "levodopa"
+      }
+     ],
+     "cap": "Iron: **usually 2–3 hours apart**; ask the pharmacist."
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "Keep the protein",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "same family|dinner",
+       "tick": true,
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.4
+        },
+        {
+         "food": "rice",
+         "frac": 0.3
+        },
+        {
+         "food": "veg",
+         "frac": 0.3
+        }
+       ]
+      },
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "name": "vary the|protein"
+      }
+     ],
+     "cap": "**Protein every day**, varied. Same family dinner."
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Constipation",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "greens",
+       "name": "constipated:|fibre"
+      },
+      {
+       "o": "glass",
+       "name": "6 to 8|glasses a day"
+      }
+     ],
+     "cap": "Constipated? **Fibre and fluids.**"
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Choking: see a doctor",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "cough or choke|when eating",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "urgent visit"
+      },
+      {
+       "o": "doctor",
+       "name": "speech|therapist"
+      }
+     ],
+     "cap": "Cough or choke eating? **Doctor, urgently.**"
+    }
+   ]
+  }
+ }
+}

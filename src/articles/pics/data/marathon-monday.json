@@ -1,0 +1,255 @@
+{
+ "slug": "marathon-monday",
+ "strips": {
+  "plan.0": {
+   "title": "Before the long run",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "idli",
+       "name": "idli"
+      },
+      {
+       "o": "poha",
+       "name": "poha"
+      }
+     ],
+     "join": "or",
+     "cap": "Before a long run: **idli or poha**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "banana",
+       "name": "banana"
+      },
+      {
+       "o": "toast",
+       "name": "toast"
+      }
+     ],
+     "join": "+",
+     "cap": "Or a **banana with toast**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Fuel on the run",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "dates",
+       "name": "dates"
+      },
+      {
+       "o": "banana",
+       "name": "banana"
+      }
+     ],
+     "join": "or",
+     "cap": "**Carry dates or a banana**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "running",
+       "pose": "run"
+      },
+      {
+       "o": "banana",
+       "name": "eat early"
+      }
+     ],
+     "cap": "Start eating **before you feel empty**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "After the run",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "shoe",
+       "name": "finish"
+      },
+      {
+       "o": "c_phone",
+       "name": "within",
+       "title": "2 hours",
+       "icon": "timer"
+      },
+      {
+       "o": "chair",
+       "name": "sit down"
+      }
+     ],
+     "cap": "Finish, then eat **within two hours**",
+     "arrows": [
+      [
+       92,
+       122
+      ]
+     ]
+    },
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "rajma-chawal",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.4
+        },
+        {
+         "food": "rice",
+         "frac": 0.4
+        }
+       ]
+      },
+      {
+       "o": "c_plate",
+       "name": "dal-rice",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.4
+        },
+        {
+         "food": "rice",
+         "frac": 0.4
+        }
+       ]
+      }
+     ],
+     "join": "or",
+     "cap": "**Rajma-chawal or dal-rice**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "dal-rice",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.4
+        },
+        {
+         "food": "rice",
+         "frac": 0.4
+        }
+       ]
+      },
+      {
+       "o": "tub",
+       "name": "dahi",
+       "label": "Dahi"
+      }
+     ],
+     "join": "+",
+     "cap": "**With dahi**",
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Fuel is training",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "long run",
+       "pose": "run"
+      },
+      {
+       "o": "c_plate",
+       "name": "fuel",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "cap": "**Food is training**, not a reward",
+     "join": "+"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Rebuild, vegetarian style",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "rice",
+       "name": "carbs"
+      },
+      {
+       "o": "paneer",
+       "name": "protein"
+      },
+      {
+       "o": "beans",
+       "name": "rajma"
+      }
+     ],
+     "cap": "After the long run: **carbs plus protein**",
+     "join": "+"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Spot under-fuelling",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "more miles",
+       "pose": "run"
+      },
+      {
+       "o": "c_plate",
+       "name": "same plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.3
+        },
+        {
+         "food": "dal",
+         "frac": 0.2
+        }
+       ]
+      }
+     ],
+     "cap": "**Mileage up, plate didn't?**"
+    }
+   ]
+  }
+ }
+}

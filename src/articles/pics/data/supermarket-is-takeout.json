@@ -1,0 +1,209 @@
+{
+ "slug": "supermarket-is-takeout",
+ "strips": {
+  "plan.0": {
+   "title": "Grocery, not takeout",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_phone",
+      "name": "order in",
+      "title": "Order",
+      "lines": [
+       "takeout"
+      ],
+      "icon": "list"
+     },
+     "in": [
+      {
+       "o": "shopbag",
+       "name": "grocery"
+      }
+     ],
+     "cap": "Order-in night? **Buy groceries** instead."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "can",
+       "name": "chickpeas",
+       "label": "Chick|peas"
+      },
+      {
+       "o": "bag",
+       "name": "salad kit",
+       "label": "Salad"
+      }
+     ],
+     "cap": "Buy **a can** of chickpeas and a salad kit."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "can",
+       "name": "chickpeas",
+       "label": "Chick|peas"
+      },
+      {
+       "o": "bowl",
+       "name": "salad kit",
+       "fill": "#6E9E3B"
+      }
+     ],
+     "cap": "**Tip them together.** Dinner.",
+     "arrows": [
+      [
+       118,
+       200
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Two-minute chana chaat",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "jar",
+       "name": "chaat masala",
+       "label": "Chaat"
+      },
+      {
+       "o": "lemon",
+       "name": "lemon",
+       "cut": true
+      }
+     ],
+     "cap": "Keep **chaat masala** and one lemon."
+    },
+    {
+     "k": "wait",
+     "minutes": 2,
+     "show": {
+      "o": "bowl",
+      "name": "chana chaat",
+      "fill": "#D9A93A"
+     },
+     "cap": "Toss with chickpeas: **2 minutes**.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Box the leftovers",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "covered",
+       "label": "Chana"
+      },
+      {
+       "o": "fridge",
+       "name": "fridge"
+      }
+     ],
+     "cap": "Leftovers in a **covered box**, fridge."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "eat by",
+       "label": "Within",
+       "mark": "3 days"
+      }
+     ],
+     "cap": "Finish **within three days**.",
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "The fridge case",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "tub",
+       "name": "Greek yogurt",
+       "label": "Yogurt"
+      },
+      {
+       "o": "eggs",
+       "name": "boiled eggs"
+      }
+     ],
+     "cap": "One yogurt cup: **15 g protein, $0.99**. Prices vary."
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Plate one",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "can",
+       "name": "chickpeas,|rinsed",
+       "label": "Chick|peas"
+      },
+      {
+       "o": "bag",
+       "name": "salad kit",
+       "label": "Salad"
+      },
+      {
+       "o": "bowl",
+       "name": "$5.18",
+       "fill": "#D9A93A"
+      }
+     ],
+     "cap": "About **31 g protein, $5.18**. Prices vary."
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Chana chaat",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "can",
+       "name": "chickpeas",
+       "label": "Chick|peas"
+      },
+      {
+       "o": "jar",
+       "name": "chaat masala",
+       "label": "Chaat"
+      },
+      {
+       "o": "lemon",
+       "name": "lemon",
+       "cut": true
+      },
+      {
+       "o": "onion",
+       "name": "onion,|if any"
+      }
+     ],
+     "cap": "**Chana chaat** in two minutes."
+    }
+   ]
+  }
+ }
+}

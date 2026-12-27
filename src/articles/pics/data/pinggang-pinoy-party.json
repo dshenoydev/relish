@@ -1,0 +1,195 @@
+{
+ "slug": "pinggang-pinoy-party",
+ "strips": {
+  "plan.0": {
+   "title": "Vegetables every night",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**One vegetable ulam** every night",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "sinigang",
+       "fill": "#D9B45A"
+      },
+      {
+       "o": "bowl",
+       "name": "pinakbet",
+       "fill": "#6FA544"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "At the next party",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Vegetables and fish first**",
+     "items": [
+      {
+       "o": "greens",
+       "name": "vegetables"
+      },
+      {
+       "o": "fish",
+       "name": "fish"
+      }
+     ],
+     "join": "+"
+    },
+    {
+     "k": "scene",
+     "cap": "**Dip** in patis, **don't pour**",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "dip",
+       "fill": "#9A5A24",
+       "heap": false,
+       "tick": true
+      },
+      {
+       "o": "bottle",
+       "name": "pouring",
+       "label": "Patis",
+       "liquid": "#9A5A24",
+       "cross": true
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Check the pressure",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**One reading** before the month ends",
+     "items": [
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "pharmacy or clinic"
+      },
+      {
+       "o": "c_calendar",
+       "name": "this month",
+       "label": "Month",
+       "mark": "✓"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "The Filipino plate",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**More vegetables and fruit**; fish or beans daily",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "Pinggang Pinoy",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.4
+        },
+        {
+         "food": "fruit",
+         "frac": 0.3
+        },
+        {
+         "food": "protein",
+         "frac": 0.3
+        }
+       ],
+       "s": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Party plate order",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Vegetables, then rice**, rich ulam last",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "veg + fish",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "protein",
+         "frac": 0.3
+        }
+       ]
+      },
+      {
+       "o": "rice",
+       "name": "a scoop"
+      },
+      {
+       "o": "bowl",
+       "name": "1 or 2|richer ulam",
+       "fill": "#B9772F"
+      }
+     ],
+     "arrows": [
+      [
+       100,
+       132
+      ],
+      [
+       196,
+       228
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Why check",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Ask for a sugar test** too",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "ask"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Check",
+       "lines": [
+        "sugar test:",
+        "Asian adults,",
+        "BMI 23+"
+       ],
+       "s": 1.35
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "slug": "who-paid-for-that-study",
+ "strips": {
+  "plan.0": {
+   "title": "Scroll to the money",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Family chat",
+       "icon": "chat",
+       "name": "new study"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Funding",
+       "lines": [
+        "Conflict of",
+        "interest"
+       ],
+       "name": "read first",
+       "s": 1.3
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       185
+      ]
+     ],
+     "cap": "Scroll to **Conflict of interest** first",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Check the trial number",
+   "frames": [
+    {
+     "k": "equal",
+     "a": {
+      "o": "c_notebook",
+      "title": "Paper",
+      "lines": [
+       "main goal"
+      ],
+      "name": "study"
+     },
+     "b": {
+      "o": "c_phone",
+      "title": "ClinicalTrials",
+      "icon": "search",
+      "name": "ClinicalTrials.gov"
+     },
+     "sign": "=?",
+     "cap": "Does the **main goal** match?",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Find a second group",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "A study",
+       "lines": [
+        "result"
+       ],
+       "s": 1.3
+      },
+      {
+       "o": "c_notebook",
+       "title": "Another",
+       "lines": [
+        "same result"
+       ],
+       "name": "no stake",
+       "s": 1.3
+      }
+     ],
+     "join": "+",
+     "cap": "**One independent group** finds the same",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Hidden sugar money",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "money",
+       "label": "sugar",
+       "name": "paid,|not disclosed"
+      },
+      {
+       "o": "c_notebook",
+       "title": "1965",
+       "lines": [
+        "Review:",
+        "blame fat"
+       ],
+       "name": "heart review"
+      }
+     ],
+     "arrows": [
+      [
+       132,
+       188
+      ]
+     ],
+     "cap": "**Hidden money** shaped the story"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Zero versus 37%",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Industry",
+       "lines": [
+        "0%"
+       ],
+       "name": "fully industry|funded",
+       "s": 1.5
+      },
+      {
+       "o": "c_notebook",
+       "title": "Independent",
+       "lines": [
+        "37%"
+       ],
+       "name": "independently|funded",
+       "s": 1.5
+      }
+     ],
+     "cap": "Drink trials, unfavourable: **0% vs 37%**"
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Disclosed: weigh it",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Disclosed",
+       "lines": [
+        "founders, staff,",
+        "consultants"
+       ],
+       "name": "weigh it",
+       "s": 1.3
+      }
+     ],
+     "cap": "Disclosed, so you can **weigh it**"
+    }
+   ]
+  }
+ }
+}

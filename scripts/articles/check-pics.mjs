@@ -13,7 +13,7 @@ const DATA = path.join(ROOT, "src/articles/pics/data"), CONTENT = path.join(ROOT
 const src = (f) => fs.readFileSync(path.join(ROOT, "src/articles/pics", f), "utf8");
 const KINDS = src("frames.jsx").match(/const KINDS = \{([^}]+)\}/)[1].split(",").map((x) => x.split(":")[0].trim());
 const OBJECTS = [...src("objects.jsx").match(/const OBJECTS = \{([\s\S]+?)\};/)[1].matchAll(/(\w+):/g)].map((m) => m[1])
-  .concat([...src("objects2.jsx").match(/export const OBJECTS2 = \{([\s\S]+?)\};/)[1].matchAll(/(\w+):/g)].map((m) => m[1]), "spoon");
+  .concat([...src("objects2.jsx").match(/export const OBJECTS2 = \{([\s\S]+?)\};/)[1].matchAll(/(\w+):/g)].map((m) => m[1]), [...src("objects3.jsx").match(/export const OBJECTS3 = \{([\s\S]+?)\};/)[1].matchAll(/(\w+):/g)].map((m) => m[1]), "spoon");
 
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twice: 2, half: 0.5, "½": 0.5, "¼": 0.25, "¾": 0.75, a: null };
 /** every number in a text, digits and words alike, as a set of strings */

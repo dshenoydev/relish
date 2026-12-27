@@ -1,0 +1,253 @@
+{
+ "slug": "move-in-day",
+ "strips": {
+  "plan.0": {
+   "title": "Tonight's dinner",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Tonight: **eggs on toast** and a banana.",
+     "items": [
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "toast",
+       "name": "toast"
+      },
+      {
+       "o": "banana",
+       "name": "banana"
+      }
+     ],
+     "join": "+"
+    },
+    {
+     "k": "scene",
+     "cap": "**That counts** as dinner.",
+     "items": [
+      {
+       "o": "person",
+       "pose": "sit"
+      },
+      {
+       "o": "toast",
+       "name": "eggs on toast"
+      },
+      {
+       "o": "banana",
+       "name": "banana"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Tomorrow: build shelf",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Buy **dal, rice, oats**.",
+     "items": [
+      {
+       "o": "bag",
+       "name": "dal",
+       "label": "Dal"
+      },
+      {
+       "o": "bag",
+       "name": "rice",
+       "label": "Rice"
+      },
+      {
+       "o": "oats",
+       "name": "oats"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Plus **eggs or paneer**, frozen spinach.",
+     "items": [
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "paneer",
+       "name": "or paneer"
+      },
+      {
+       "o": "bag",
+       "name": "frozen spinach",
+       "label": "Spinach"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "And **onions, tomatoes, bananas**.",
+     "items": [
+      {
+       "o": "onion",
+       "name": "onions"
+      },
+      {
+       "o": "tomato",
+       "name": "tomatoes"
+      },
+      {
+       "o": "banana",
+       "name": "bananas"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Sunday pot of dal",
+   "frames": [
+    {
+     "k": "heat",
+     "cap": "Sunday: cook **one pot** of dal.",
+     "vessel": "pot",
+     "fill": "dal",
+     "flame": "on"
+    },
+    {
+     "k": "scene",
+     "cap": "Cool it in **shallow boxes**.",
+     "items": [
+      {
+       "o": "pot",
+       "fill": "dal"
+      },
+      {
+       "o": "c_box",
+       "name": "shallow",
+       "label": "Dal"
+      },
+      {
+       "o": "c_box",
+       "name": "shallow",
+       "label": "Dal"
+      }
+     ],
+     "arrows": [
+      [
+       90,
+       130
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Freeze half** the same day.",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "other half",
+       "label": "Dal"
+      },
+      {
+       "o": "freezer",
+       "name": "freeze half"
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       195
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Cooking for one",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Plan in **fruit, vegetables, fish**.",
+     "items": [
+      {
+       "o": "house",
+       "name": "living alone"
+      },
+      {
+       "o": "apple",
+       "name": "fruit"
+      },
+      {
+       "o": "greens",
+       "name": "vegetables"
+      },
+      {
+       "o": "fish",
+       "name": "fish"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Store-brand staples",
+   "frames": [
+    {
+     "k": "place",
+     "cap": "**Store brand**: rice, dal, oats, oil.",
+     "items": [
+      {
+       "o": "bag",
+       "label": "Rice"
+      },
+      {
+       "o": "bag",
+       "label": "Dal"
+      },
+      {
+       "o": "oats"
+      },
+      {
+       "o": "bottle",
+       "name": "oil",
+       "label": "Oil",
+       "liquid": "#E9B93A"
+      }
+     ],
+     "where": "shelf"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "One pot, one Sunday",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "One pot of dal is **four lunches**.",
+     "items": [
+      {
+       "o": "pot",
+       "name": "one pot",
+       "fill": "dal"
+      },
+      {
+       "o": "tiffin",
+       "name": "4 lunches"
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       195
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

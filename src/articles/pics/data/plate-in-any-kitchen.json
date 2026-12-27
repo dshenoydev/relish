@@ -1,0 +1,283 @@
+{
+ "slug": "plate-in-any-kitchen",
+ "strips": {
+  "plan.0": {
+   "title": "Vegetables go first",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Vegetables first**",
+     "items": [
+      {
+       "o": "ladle",
+       "name": "veg first"
+      },
+      {
+       "o": "c_plate",
+       "name": "about half",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        }
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       120,
+       188
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Cover **about half** the plate",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "half plants",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        }
+       ],
+       "s": 1.4
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Grain gets a quarter",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Grain or starch: **one quarter**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "rice in|a quarter",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "protein",
+         "frac": 0.25
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "choose",
+     "cap": "Rice, roti, tortilla or plantain",
+     "items": [
+      {
+       "o": "rice",
+       "name": "rice"
+      },
+      {
+       "o": "roti",
+       "name": "roti,|tortilla"
+      },
+      {
+       "o": "banana",
+       "name": "plantain"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Find the salt",
+   "frames": [
+    {
+     "k": "choose",
+     "cap": "**Find your salt source**",
+     "items": [
+      {
+       "o": "jar",
+       "name": "pickle",
+       "label": "Achar",
+       "color": "#B5622F"
+      },
+      {
+       "o": "tub",
+       "name": "bouillon",
+       "label": "Cube"
+      }
+     ],
+     "join": "or"
+    },
+    {
+     "k": "swap",
+     "cap": "Use **a little less** of it",
+     "out": {
+      "o": "jar",
+      "name": "lots",
+      "label": "Achar",
+      "color": "#B5622F"
+     },
+     "in": [
+      {
+       "o": "jar",
+       "name": "a little|less",
+       "label": "Achar",
+       "color": "#B5622F",
+       "s": 0.6
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "The one plate",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Half plants, quarter grain, quarter protein**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "any meal",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "protein",
+         "frac": 0.25
+        }
+       ],
+       "s": 1.4
+      },
+      {
+       "o": "glass",
+       "name": "water",
+       "fill": "water"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Same shape, your food",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Your dishes, **same shape**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "thali",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "bowl",
+       "name": "curd",
+       "fill": "curd",
+       "heap": false
+      },
+      {
+       "o": "c_plate",
+       "name": "sambar, poriyal,|rice",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "Any kitchen, watch salt",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Adults: **salt under 5 g a day**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "your plate",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "protein",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "jar",
+       "name": "pickle",
+       "label": "Achar",
+       "color": "#B5622F"
+      },
+      {
+       "o": "bottle",
+       "name": "soy",
+       "label": "Soy",
+       "liquid": "#4A2A1A"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

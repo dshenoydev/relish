@@ -6,6 +6,7 @@
 export const LIQ = { milk: "#FFFFFF", buttermilk: "#FFF9E3", lemon: "#F1DF6B", vinegar: "#F0E4B8", curd: "#FFFDF2", water: "#BFE3F2", dahi: "#FFFFFF", oil: "#E9B93A", dal: "#E3B23C", tomato: "#D9482F" };
 export const POW = { flour: "#FBF6EA", cornstarch: "#FFFFFF", besan: "#E9C25A", amchur: "#C9A871", hing: "#E2C65A", ginger: "#D9BC85", lemon: "#F1DF6B", vinegar: "#F0E4B8", water: "#BFE3F2", salt: "#FFFFFF", sugar: "#FFFFFF", tamarind: "#6B3F26", dahi: "#FFFFFF" };
 import { OBJECTS2 } from "./objects2.jsx";
+import { OBJECTS3 } from "./objects3.jsx";
 
 const STEEL = "#C9CED3", STEEL_D = "#AEB5BC", INK = "#2C2A26";
 
@@ -366,6 +367,7 @@ function Glass({ fill = "water", level = 0.8 }) {
 
 const OBJECTS = { carton: Carton, lemon: Lemon, bottle: Bottle, tub: Tub, cup: Cup, tin: Tin, bag: Bag, jar: Jar, can: Can, bowl: Bowl, tomato: Tomato,
   onion: Onion, garlic: Garlic, ginger: Ginger, tamarind: Tamarind, eggs: Eggs, pot: Pot, pan: Pan, keys: Keys, card: Card, glass: Glass, ...OBJECTS2 };
+Object.assign(OBJECTS, OBJECTS3);
 export const OBJECT_NAMES = Object.keys(OBJECTS);
 
 /** Draw one object from data: { o: "carton", label: "Milk", ... }. Unknown names draw nothing (the checker reports them). */

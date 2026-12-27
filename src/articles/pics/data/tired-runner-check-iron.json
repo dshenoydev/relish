@@ -1,0 +1,170 @@
+{
+ "slug": "tired-runner-check-iron",
+ "strips": {
+  "plan.0": {
+   "title": "Book the test",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "this week",
+       "label": "Week",
+       "mark": "✓"
+      },
+      {
+       "o": "doctor",
+       "name": "blood test"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Ferritin,|please"
+      }
+     ],
+     "cap": "Book a test, **ask for ferritin**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Iron food daily",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "kala chana",
+       "fill": "#6B3F26"
+      },
+      {
+       "o": "bowl",
+       "name": "rajma",
+       "fill": "#8A3B2A"
+      },
+      {
+       "o": "bowl",
+       "name": "masoor",
+       "fill": "#D9822F"
+      }
+     ],
+     "join": "or",
+     "cap": "**Daily**, an iron food"
+    },
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "lemon",
+       "name": "lemon",
+       "cut": true
+      },
+      {
+       "o": "tomato",
+       "name": "tomato"
+      }
+     ],
+     "join": "or",
+     "cap": "Add **lemon or tomato**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Move the chai",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "teacup",
+      "name": "with lunch"
+     },
+     "in": [
+      {
+       "o": "c_plate",
+       "name": "lunch first",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.35
+        }
+       ]
+      },
+      {
+       "o": "teacup",
+       "name": "chai later"
+      }
+     ],
+     "cap": "Chai **between meals**, not with them",
+     "join": "",
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Why runners run low",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "runner",
+       "pose": "run"
+      },
+      {
+       "o": "c_calendar",
+       "name": "periods",
+       "label": "Month"
+      },
+      {
+       "o": "shoe",
+       "name": "hard training"
+      }
+     ],
+     "cap": "**Periods and training** drain iron"
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Food first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "beans",
+       "name": "chana,|rajma, masoor"
+      },
+      {
+       "o": "bowl",
+       "name": "ragi,|chaulai",
+       "fill": "#8A3B2A"
+      }
+     ],
+     "cap": "An **iron food** on the plate daily."
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Test, don't guess",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "ferritin test"
+      }
+     ],
+     "cap": "**Test before you treat.**"
+    }
+   ]
+  }
+ }
+}

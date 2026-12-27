@@ -1,0 +1,221 @@
+{
+ "slug": "pcos-without-panic",
+ "strips": {
+  "plan.0": {
+   "title": "Protein at breakfast",
+   "frames": [
+    {
+     "k": "choose",
+     "cap": "Tomorrow: **besan chilla or sprouts poha**",
+     "items": [
+      {
+       "o": "paratha",
+       "name": "besan chilla"
+      },
+      {
+       "o": "poha",
+       "name": "moong sprouts|poha"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Rice last",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Sabzi and dal first**",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "sabzi",
+       "fill": "#6E9B45"
+      },
+      {
+       "o": "bowl",
+       "name": "dal",
+       "fill": "dal"
+      }
+     ],
+     "join": "+"
+    },
+    {
+     "k": "scene",
+     "cap": "**Rice or roti last**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "sabzi, dal",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "c_plate",
+       "name": "then rice|or roti",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       128,
+       192
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Ask about sugar",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Ask: **was my sugar checked?**",
+     "items": [
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "stand"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Has my sugar|been checked?"
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "No single diet",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**No special PCOS diet** needed",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Branded",
+       "lines": [
+        "PCOS diet"
+       ],
+       "s": 1.3,
+       "cross": true
+      },
+      {
+       "o": "c_plate",
+       "name": "dal, roti,|sabzi, curd",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        },
+        {
+         "food": "veg",
+         "frac": 0.25
+        },
+        {
+         "food": "curd",
+         "frac": 0.25
+        }
+       ],
+       "tick": true
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Speak up",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Food feels like a fight? **Tell your doctor**",
+     "items": [
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Say",
+       "lines": [
+        "food feels",
+        "like a fight"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "A calm plate",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Keep **roti and rice**; add protein, fibre",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "keep both",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.25
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "paratha",
+       "name": "besan chilla"
+      },
+      {
+       "o": "bowl",
+       "name": "curd, fruit,|nuts",
+       "fill": "curd",
+       "heap": false
+      }
+     ],
+     "join": "+"
+    }
+   ]
+  }
+ }
+}

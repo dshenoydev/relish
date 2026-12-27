@@ -1,0 +1,200 @@
+{
+ "slug": "the-mezze-table",
+ "strips": {
+  "plan.0": {
+   "title": "A legume dish daily",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "lentil soup",
+       "fill": "#D9822F"
+      },
+      {
+       "o": "bowl",
+       "name": "ful",
+       "fill": "#7A4A2B"
+      },
+      {
+       "o": "c_plate",
+       "name": "mujaddara",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.35
+        }
+       ]
+      }
+     ],
+     "join": "or",
+     "cap": "**One legume dish** every day",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Bread as a scoop",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "toast",
+       "name": "one piece"
+      },
+      {
+       "o": "bowl",
+       "name": "to scoop",
+       "fill": "#E3C989"
+      }
+     ],
+     "cap": "**One piece** of bread to scoop",
+     "arrows": [
+      [
+       128,
+       192
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "fork",
+       "name": "fork"
+      }
+     ],
+     "cap": "Then **switch to a fork**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Get a glucose test",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "this month",
+       "label": "Month",
+       "mark": "✓"
+      },
+      {
+       "o": "doctor",
+       "name": "glucose test"
+      }
+     ],
+     "cap": "Diabetes in family? **Book a test**",
+     "arrows": [
+      [
+       130,
+       188
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "feel fine",
+       "pose": "wave"
+      }
+     ],
+     "cap": "Even if you **feel fine**",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "One shared core",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "lentils",
+       "fill": "#D9822F"
+      },
+      {
+       "o": "bowl",
+       "name": "ful",
+       "fill": "#7A4A2B"
+      },
+      {
+       "o": "herb",
+       "name": "herbs"
+      },
+      {
+       "o": "tomato",
+       "name": "vegetables"
+      }
+     ],
+     "cap": "One shared core: **legumes, vegetables, herbs**.",
+     "join": "+"
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "The risk is the overlay",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bread",
+       "name": "stacks of|white bread"
+      },
+      {
+       "o": "teacup",
+       "name": "sweets with|every tea"
+      },
+      {
+       "o": "can",
+       "name": "soda",
+       "label": "Soda"
+      }
+     ],
+     "cap": "Risk: **bread stacks, sweets, soda**"
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Keep it, shift it",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Keep baklava for Eid**; most days **dates, fruit, nuts**",
+     "items": [
+      {
+       "o": "sweet",
+       "name": "baklava:|guests, Eid",
+       "tick": true
+      },
+      {
+       "o": "dates",
+       "name": "dates"
+      },
+      {
+       "o": "apple",
+       "name": "fruit"
+      },
+      {
+       "o": "nuts",
+       "name": "nuts"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

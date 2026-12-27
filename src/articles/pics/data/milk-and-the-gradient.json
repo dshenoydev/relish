@@ -1,0 +1,234 @@
+{
+ "slug": "milk-and-the-gradient",
+ "strips": {
+  "plan.0": {
+   "title": "Your own milk test",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Half a glass** of milk with dinner",
+     "items": [
+      {
+       "o": "glass",
+       "name": "half glass",
+       "fill": "milk",
+       "level": 0.5
+      },
+      {
+       "o": "c_plate",
+       "name": "dinner",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "veg",
+         "frac": 0.3
+        }
+       ]
+      }
+     ],
+     "join": "+"
+    },
+    {
+     "k": "scene",
+     "cap": "**Notice your tummy** for a few hours",
+     "items": [
+      {
+       "o": "moon",
+       "name": "after dinner"
+      },
+      {
+       "o": "person",
+       "name": "how is your tummy?",
+       "pose": "sit"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "If milk bothers you",
+   "frames": [
+    {
+     "k": "swap",
+     "cap": "Swap milk for **dahi or lactose-free milk**",
+     "out": {
+      "o": "glass",
+      "name": "milk",
+      "fill": "milk",
+      "level": 0.8
+     },
+     "in": [
+      {
+       "o": "bowl",
+       "name": "dahi",
+       "fill": "curd"
+      },
+      {
+       "o": "carton",
+       "name": "lactose-free|milk",
+       "label": "Milk"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Calcium without milk",
+   "frames": [
+    {
+     "k": "choose",
+     "cap": "Calcium: **ragi or leafy greens** most days",
+     "items": [
+      {
+       "o": "bag",
+       "name": "ragi",
+       "label": "Ragi"
+      },
+      {
+       "o": "greens",
+       "name": "leafy greens"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "s2.4": {
+   "title": "When to see a doctor",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Night pain, blood in stool: see a doctor**",
+     "items": [
+      {
+       "o": "person",
+       "name": "symptoms even|without dairy",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "Adult milk tolerance",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Milk tolerance evolved more than once**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Europe",
+       "lines": [
+        "its own",
+        "DNA change"
+       ],
+       "s": 1.45
+      },
+      {
+       "o": "c_notebook",
+       "title": "E. Africa",
+       "lines": [
+        "three other",
+        "DNA changes"
+       ],
+       "s": 1.45
+      }
+     ],
+     "join": "+"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Milk tolerance in India",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Falls northwest to southeast**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Northwest",
+       "lines": [
+        "more common"
+       ],
+       "s": 1.45
+      },
+      {
+       "o": "c_notebook",
+       "title": "Southeast",
+       "lines": [
+        "less common"
+       ],
+       "s": 1.45
+      }
+     ],
+     "arrows": [
+      [
+       149,
+       171
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Your own milk test",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Your gut beats your ancestry's average**",
+     "items": [
+      {
+       "o": "glass",
+       "name": "small, with a meal",
+       "fill": "milk",
+       "level": 0.4
+      },
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "sit"
+      }
+     ]
+    }
+   ]
+  },
+  "s3.0": {
+   "title": "How we know",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Samples show where, never who**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Samples",
+       "lines": [
+        "many",
+        "places"
+       ],
+       "s": 1.25
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

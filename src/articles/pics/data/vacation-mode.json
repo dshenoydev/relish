@@ -1,213 +1,261 @@
 {
- "slug": "vacation-mode",
- "strips": {
-  "plan.0": {
-   "title": "Protein at breakfast",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "eggs",
-       "name": "eggs"
-      },
-      {
-       "o": "tub",
-       "name": "yogurt",
-       "label": "Yogurt"
-      },
-      {
-       "o": "paneer",
-       "name": "paneer"
-      }
-     ],
-     "cap": "Each morning, **add a protein**.",
-     "join": "or",
-     "done": true
-    }
-   ]
-  },
-  "plan.1": {
-   "title": "Walk after meals",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_plate",
-       "name": "big meal",
-       "parts": [
+  "slug": "vacation-mode",
+  "strips": {
+    "plan.0": {
+      "title": "Protein at breakfast",
+      "frames": [
         {
-         "food": "protein",
-         "frac": 0.34
-        },
-        {
-         "food": "rice",
-         "frac": 0.33
-        },
-        {
-         "food": "veg",
-         "frac": 0.33
+          "k": "scene",
+          "items": [
+            {
+              "o": "eggs",
+              "name": "eggs"
+            },
+            {
+              "o": "tub",
+              "name": "yogurt",
+              "label": "Yogurt"
+            },
+            {
+              "o": "paneer",
+              "name": "paneer"
+            }
+          ],
+          "cap": "Each morning, **add a protein**.",
+          "join": "or",
+          "done": true
         }
-       ]
-      }
-     ],
-     "cap": "After your **biggest meal**:"
+      ]
     },
-    {
-     "k": "wait",
-     "minutes": 10,
-     "show": {
-      "o": "person",
-      "name": "walk",
-      "pose": "walk"
-     },
-     "cap": "Walk **ten minutes**.",
-     "done": true
-    }
-   ]
-  },
-  "plan.2": {
-   "title": "First night home",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "house",
-       "name": "home"
-      },
-      {
-       "o": "c_plate",
-       "name": "dal, rice,|sabzi",
-       "parts": [
+    "plan.1": {
+      "title": "Walk after meals",
+      "frames": [
         {
-         "food": "dal",
-         "frac": 0.34
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "big meal",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.34
+                },
+                {
+                  "food": "rice",
+                  "frac": 0.33
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.33
+                }
+              ]
+            }
+          ],
+          "cap": "After your **biggest meal**:"
         },
         {
-         "food": "rice",
-         "frac": 0.33
-        },
-        {
-         "food": "veg",
-         "frac": 0.33
+          "k": "wait",
+          "minutes": 10,
+          "show": {
+            "o": "person",
+            "name": "walk",
+            "pose": "walk"
+          },
+          "cap": "Walk **ten minutes**.",
+          "done": true
         }
-       ]
-      }
-     ],
-     "cap": "Home: **a normal dinner**."
+      ]
     },
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "bed",
-       "name": "early bed"
-      },
-      {
-       "o": "moon",
-       "name": "early"
-      }
-     ],
-     "cap": "Then an **early night**.",
-     "done": true
-    }
-   ]
-  },
-  "s0.0": {
-   "title": "No earning it",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_notebook",
-       "title": "Diet",
-       "lines": [
-        "before trip"
-       ],
-       "name": "crash diet",
-       "cross": true
-      },
-      {
-       "o": "c_plate",
-       "name": "just food",
-       "tick": true,
-       "parts": [
+    "plan.2": {
+      "title": "First night home",
+      "frames": [
         {
-         "food": "protein",
-         "frac": 0.34
+          "k": "scene",
+          "items": [
+            {
+              "o": "house",
+              "name": "home"
+            },
+            {
+              "o": "c_plate",
+              "name": "dal, rice,|sabzi",
+              "parts": [
+                {
+                  "food": "dal",
+                  "frac": 0.34
+                },
+                {
+                  "food": "rice",
+                  "frac": 0.33
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.33
+                }
+              ]
+            }
+          ],
+          "cap": "Home: **a normal dinner**."
         },
         {
-         "food": "fruit",
-         "frac": 0.33
-        },
-        {
-         "food": "rice",
-         "frac": 0.33
+          "k": "scene",
+          "items": [
+            {
+              "o": "bed",
+              "name": "early bed"
+            },
+            {
+              "o": "moon",
+              "name": "early"
+            }
+          ],
+          "cap": "Then an **early night**.",
+          "done": true
         }
-       ]
-      }
-     ],
-     "cap": "**No crash diet** before the trip"
-    }
-   ]
-  },
-  "s1.0": {
-   "title": "Protein at breakfast",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**Protein at breakfast**",
-     "items": [
-      {
-       "o": "eggs",
-       "name": "eggs"
-      },
-      {
-       "o": "tub",
-       "name": "yogurt",
-       "label": "Yogurt"
-      }
-     ],
-     "join": "or"
-    }
-   ]
-  },
-  "s2.1": {
-   "title": "Fly, cruise, come home",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**One lap to look**, then one plate",
-     "items": [
-      {
-       "o": "person",
-       "name": "one lap",
-       "pose": "walk"
-      },
-      {
-       "o": "c_plate",
-       "name": "half veg|or fruit",
-       "parts": [
+      ]
+    },
+    "s0.0": {
+      "title": "No earning it",
+      "frames": [
         {
-         "food": "veg",
-         "frac": 0.5
-        },
-        {
-         "food": "protein",
-         "frac": 0.25
-        },
-        {
-         "food": "rice",
-         "frac": 0.25
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_notebook",
+              "title": "Diet",
+              "lines": [
+                "before trip"
+              ],
+              "name": "crash diet",
+              "cross": true
+            },
+            {
+              "o": "c_plate",
+              "name": "just food",
+              "tick": true,
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.34
+                },
+                {
+                  "food": "fruit",
+                  "frac": 0.33
+                },
+                {
+                  "food": "rice",
+                  "frac": 0.33
+                }
+              ]
+            }
+          ],
+          "cap": "**No crash diet** before the trip"
         }
-       ]
-      }
-     ]
+      ]
+    },
+    "s1.0": {
+      "title": "Protein at breakfast",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**Protein at breakfast**",
+          "items": [
+            {
+              "o": "eggs",
+              "name": "eggs"
+            },
+            {
+              "o": "tub",
+              "name": "yogurt",
+              "label": "Yogurt"
+            }
+          ],
+          "join": "or"
+        }
+      ]
+    },
+    "s2.1": {
+      "title": "Fly, cruise, come home",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**One lap to look**, then one plate",
+          "items": [
+            {
+              "o": "person",
+              "name": "one lap",
+              "pose": "walk"
+            },
+            {
+              "o": "c_plate",
+              "name": "half veg|or fruit",
+              "parts": [
+                {
+                  "food": "veg",
+                  "frac": 0.5
+                },
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                },
+                {
+                  "food": "rice",
+                  "frac": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "s1.1": {
+      "title": "Water first",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Thirsty yet?",
+          "reply": "Refill before you are",
+          "to": {
+            "o": "bubble",
+            "name": "the water"
+          },
+          "cap": "Water **before you are thirsty**: refill every time you pass a tap.",
+          "done": true
+        }
+      ]
+    },
+    "s1.4": {
+      "title": "Alcohol, plainly",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "How much is moderate?",
+          "reply": "Less is better",
+          "to": {
+            "o": "bubble",
+            "name": "the CDC"
+          },
+          "cap": "CDC: **one drink** a day for women, **two** for men; less is better.",
+          "done": true
+        }
+      ]
+    },
+    "s2.0": {
+      "title": "Flying",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Flying across time zones?",
+          "reply": "Water, less alcohol",
+          "to": {
+            "o": "bubble",
+            "name": "the flight"
+          },
+          "cap": "Flying: stay **hydrated** and skip excess alcohol.",
+          "done": true
+        }
+      ]
     }
-   ]
   }
- }
 }

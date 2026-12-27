@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { open, sleep } from "./chrome.mjs";
 
-const [, , body, base = "http://localhost:4731"] = process.argv;
+const [, , body, wears = "boxing,climbing,cricket,running,swimming", base = "http://localhost:4731"] = process.argv;
 const c = await open({ w: 1200, h: 1000 });
 await c.go(`${base}/scripts/guide/three/harness.html`, 1500);
 for (let i = 0; i < 60 && !(await c.ev("window.ready === true")); i++) await sleep(500);
@@ -12,7 +12,7 @@ const url = await c.ev(`(async () => {
   const rows = [
     [{ yaw: 0 }, { yaw: 0.6 }, { yaw: 1.57 }, { yaw: 3.14 }, { yaw: -0.6 }],
     [{ face: { lid: 1 } }, { act: "talk", t: 0.17 }, { act: "hop", t: 0.3 }, { act: "cheer", t: 1.36 }, { act: "wave", t: 0.6 }],
-    [{ costume: "boxing" }, { costume: "climbing" }, { costume: "cricket" }, { costume: "running" }, { costume: "swimming" }],
+    ${JSON.stringify(wears.split(",").map((costume) => ({ costume })))},
   ];
   const S = 240, cv = document.createElement("canvas"); cv.width = S * 5; cv.height = S * 3 + 140;
   const g = cv.getContext("2d"); g.fillStyle = "#fbfaf7"; g.fillRect(0, 0, cv.width, cv.height);

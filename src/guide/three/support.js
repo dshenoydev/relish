@@ -7,7 +7,7 @@ export const CRUMBS = {
   vanilla: "#8a5a30", peppercorn: "#5a4433", laddoo: "#f7c038", jalebi: "#ffa630", mochi: "#f6a9bd", samosa: "#e9a843", popcorn: "#f6c64f", pretzel: "#c98038",
 };
 export const CLASSIC = "relish.guide.classic";
-export const WEARS = ["none", "boxing", "climbing", "cricket", "running", "swimming"];
+export const WEARS = ["none", "boxing", "climbing", "cricket", "running", "swimming", "dancing", "music", "gardening", "reading", "gaming", "football"];
 export const POSES_OF = (body, costume = "none") => `/guide/three/${body}${costume === "none" ? "" : "-" + costume}-poses.webp`;
 
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };

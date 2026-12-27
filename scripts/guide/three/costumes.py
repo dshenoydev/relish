@@ -106,3 +106,8 @@ def swimming():
     tube("float", pts, lambda t: 0.085, lambda t: WHITE if int(t * 10) % 2 else lin("#f0503c"), lambda t: body_weights(zr), 14, False, 80)
 
 COSTUME_BUILDERS = dict(boxing=boxing, climbing=climbing, cricket=cricket, running=running, swimming=swimming)
+# the interest costumes, in their own files; each adds itself to COSTUME_BUILDERS
+for _f in ("costumes_a.py", "costumes_b.py"):
+    _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), _f)
+    if os.path.exists(_p):
+        exec(open(_p, encoding="utf-8").read())

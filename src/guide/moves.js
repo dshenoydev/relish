@@ -29,7 +29,9 @@ export function plan(from, to, ctx) {
   const bodyH = ctx.c * (ctx.m.feet - ctx.m.box[1]);
   if (!from || ctx.first) {
     // a picture just above the target (on screen once we scroll there) that the sprite can hide behind
-    const pic = ctx.pics.filter((p) => p.top < to.y + bodyH && p.top > to.y - vh * 0.7 && p.width > ctx.c * 0.8).sort((a, b) => b.top - a.top)[0];
+    // the picture must still be on screen after the scroll to the spot (the scroll target is the same one place() uses)
+    const top = Math.max(0, Math.min(to.by ?? to.y, to.y + ctx.c * ctx.m.box[1]) - Math.min(120, vh * 0.16));
+    const pic = ctx.pics.filter((p) => p.top < to.y + bodyH && p.top > to.y - vh * 0.7 && p.top > top + 70 && p.top < top + vh * 0.8 && p.width > ctx.c * 0.8).sort((a, b) => b.top - a.top)[0];
     if (pic) return { kind: "peek", pic };
     return { kind: "drop" };
   }
@@ -40,6 +42,13 @@ export function plan(from, to, ctx) {
   if (wide) return { kind: "swim", pic: wide };
   if (!ctx.phone && ctx.gutter >= ctx.c * (ctx.m.box[2] - ctx.m.box[0]) + 8) return { kind: "crawl" };
   return { kind: "float" };
+}
+
+/** Long moves start just outside the view they travel to, so the sprite is never off screen mid-flight. */
+export function nearStart(from, to, vh) {
+  const dy = from.y - to.y;
+  if (Math.abs(dy) < vh * 0.85) return from;
+  return { ...from, y: to.y + Math.sign(dy) * vh * 0.6 };
 }
 
 /** Run a move on the sprite element `el` (absolutely placed, transform-origin set by CSS). Returns { finish, done }. */
@@ -75,7 +84,7 @@ export function run(el, mv, from, to, ctx, onPose) {
     const p = mv.pic, edge = p.top - to.y;                     // picture top in sprite-local pixels at the end spot
     const sx = Math.min(Math.max(p.left + 10, to.x), p.right - ctx.c);   // peek where the picture is
     const below = p.top - ctx.c * ctx.m.box[1] + 4;            // fully hidden: head just under the edge
-    const eyes = p.top - ctx.c * (ctx.m.box[1] + 0.22);        // up to the eyes
+    const eyes = p.top - ctx.c * (ctx.m.box[1] + 0.38);        // up to the eyes (lowered from 0.22 so the peek shows: relish-sprite, 27 Dec)
     const clip = (y) => `inset(0 0 ${Math.max(0, ctx.c - (p.top - y))}px 0)`;
     onPose("idle");
     a = add(el, [
@@ -85,7 +94,7 @@ export function run(el, mv, from, to, ctx, onPose) {
       { transform: T(sx, p.top - ctx.c * ctx.m.feet), clipPath: "inset(0 0 0 0)", offset: 0.75 },
       { transform: T((sx + to.x) / 2, Math.min(p.top - ctx.c * ctx.m.feet, to.y) - 60, " rotate(6deg)"), clipPath: "inset(0 0 0 0)", offset: 0.88 },
       { transform: T(to.x, to.y), clipPath: "inset(0 0 0 0)" },
-    ], { duration: 1900, easing: "ease-in-out" });
+    ], { duration: 2200, easing: "ease-in-out" });
     void edge;
   } else if (mv.kind === "crawl") {
     // down the left margin, small side-to-side steps, then a hop onto the word
@@ -109,6 +118,9 @@ export function run(el, mv, from, to, ctx, onPose) {
     a = add(el, frames, { duration: 1600, easing: "ease-in-out" });
   }
   handle.done = a ? a.finished.then(() => { el.style.clipPath = ""; }, () => {}) : Promise.resolve();
+  // the landing moment (relish-sprite: the word dips at keyframe 0.78 for a drop, 0.86 for a hop or a crawl)
+  const dur = a ? a.effect.getTiming().duration : 0;
+  handle.landed = a ? new Promise((r) => setTimeout(r, dur * (mv.kind === "drop" ? 0.78 : 0.86))) : Promise.resolve();
   return handle;
 }
 

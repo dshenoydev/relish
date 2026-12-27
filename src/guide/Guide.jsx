@@ -15,7 +15,7 @@ import { loadSteps } from "./steps.js";
 import Sprite, { META_OF } from "./Sprite.jsx";
 import Look from "./Look.jsx";
 import { getLook, LOOK_EVENT } from "./look.js";
-import { plan, run, pictures, dipWord, sparkle, burst, popNumber } from "./moves.js";
+import { plan, run, pictures, dipWord, sparkle, burst, popNumber, nearStart } from "./moves.js";
 import { paintMark } from "./mark.js";
 import { paintAura, clearAura, auraLook } from "./aura.js";
 import CHEER from "./cheer.json";
@@ -273,10 +273,13 @@ function GuideInner() {
     const mv = plan(from, s, { c: cell, m, first: firstMove.current, still, phone, gutter: view.key.getBoundingClientRect().left, keyLeft: view.key.getBoundingClientRect().left + scrollX, pics: pictures() });
     firstMove.current = false;
     move.current?.finish();
-    const h = run(sprite.current, mv, from, s, { c: cell, m, keyLeft: view.key.getBoundingClientRect().left + scrollX }, setPose);
+    const h = run(sprite.current, mv, from ? nearStart(from, s, innerHeight) : from, s, { c: cell, m, keyLeft: view.key.getBoundingClientRect().left + scrollX }, setPose);
     move.current = h;
+    // long moves: the bubble steps aside while the body travels (it covered the guide at the end of a crawl), and returns at the landing
+    if (mv.kind === "crawl" || mv.kind === "swim" || mv.kind === "float") { bubble.current?.classList.add("is-away"); h.landed.then(() => bubble.current?.classList.remove("is-away")); }
     sprite.current.dataset.move = mv.kind;
-    h.done.then(() => { if (move.current === h) { move.current = null; placeRef.current?.(false); dipWord(spot.current?.range, still); } });
+    h.done.then(() => { if (move.current === h) { move.current = null; placeRef.current?.(false); } });
+    h.landed.then(() => { if (move.current === h || !move.current) dipWord(spot.current?.range, still); });
     spot.current = s;
     const want = Math.max(0, Math.min(s.by, s.y + cell * m.box[1]) - Math.min(120, innerHeight * 0.16));
     window.scrollTo({ top: want, behavior: still ? "auto" : "smooth" });

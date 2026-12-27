@@ -6,7 +6,7 @@
 <script type="module">
 import { WebGLRenderer, Scene, InstancedMesh, BoxGeometry, MeshStandardMaterial, MeshPhysicalMaterial, Object3D, Color, Vector3, PMREMGenerator } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { loadGltf, makeCharacter, applyPose, addLights, setCostume } from "../../../src/guide/three/rig.js";
+import { loadGltf, loadWear, dress, makeCharacter, applyPose, addLights, setCostume } from "../../../src/guide/three/rig.js";
 import { animator } from "../../../src/guide/three/acts.js";
 import { cellCamera } from "../../../src/guide/three/frame.js";
 
@@ -61,6 +61,8 @@ window.render = async ({ costume = "none", body = "cardamom", style = "clay", ac
   renderer.setPixelRatio(1); renderer.setSize(size, size, false);
   const cam = cellCamera();
   const pose = animator().still(act, t, opts); Object.assign(pose.face, face);
+  dress(ch, costume, await loadWear(body, costume));
+  if (costume !== "none" && !ch.extras[`c_${costume}`]) throw new Error(`no costume file: ${body}-${costume}.glb`);
   applyPose(ch, pose); setCostume(ch, costume);
   ch.group.rotation.y = yaw; ch.group.rotation.x = pitch; ch.shadow.visible = shadow;
   renderer.render(scene, cam);

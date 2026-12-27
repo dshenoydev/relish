@@ -1,24 +1,24 @@
 // Numbers for the 3D guide at a 4x slower processor: bytes fetched, frame rate while it flies, plays and idles, memory.
-//   node scripts/guide/three/perf.mjs <base> [width=390]
+//   node scripts/guide/three/perf.mjs <base> [width=390] [body=cardamom] [wear=none] [modes=live,poses]
 // "live" is the model; "poses" is the same page with the model switched off (a phone that does not cope).
 import { open, sleep } from "./chrome.mjs";
 
-const [, , base = "http://localhost:4731", width = "390"] = process.argv;
-for (const mode of ["live", "poses"]) {
+const [, , base = "http://localhost:4731", width = "390", body = "cardamom", wear = "none", modes = "live,poses"] = process.argv;
+for (const mode of modes.split(",")) {
   const c = await open({ w: +width, h: 780, dpr: 2 });
   const urls = new Map(), bytes = {};
   await c.send("Performance.enable");
   c.on.set("Network.responseReceived", (p) => urls.set(p.requestId, p.response.url));
-  c.on.set("Network.loadingFinished", (p) => { const u = urls.get(p.requestId) || ""; const m = u.match(/(three\.module|stage|Greeting|Live3D|cardamom-poses|cardamom(?=\.glb))/); if (m) bytes[m[1]] = p.encodedDataLength; });
+  c.on.set("Network.loadingFinished", (p) => { const u = urls.get(p.requestId) || ""; const m = u.match(/\/guide\/three\/([^/?]+\.(?:glb|webp))/) || u.match(/(three\.module|stage|Greeting|Live3D)/); if (m) bytes[m[1]] = p.encodedDataLength; });
   await c.send("Network.setCacheDisabled", { cacheDisabled: true });
   await c.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await c.send("Page.addScriptToEvaluateOnNewDocument", { source: `window.__gdAnyGL = true; ${mode === "poses" ? "Object.defineProperty(navigator,'deviceMemory',{get:()=>1});" : ""}
     window.__f = []; (function tick(t){ window.__f.push(t); requestAnimationFrame(tick); })(0);` });
-  await c.send("Page.navigate", { url: `${base}/articles/first-time-cook?guide=cardamom` });
+  await c.send("Page.navigate", { url: `${base}/articles/first-time-cook?guide=${body}&wear=${wear}` });
   const until = async (e, ms = 40000) => { for (let i = 0; i < ms / 50; i++) { if (await c.ev(e)) return true; await sleep(50); } return false; };
   const fps = (from, to) => c.ev(`(()=>{const f=window.__f.filter(t=>t>=${from}&&t<=${to});const d=f.slice(1).map((t,i)=>t-f[i]).sort((a,b)=>a-b);return d.length?{fps:+(1000*d.length/(f[f.length-1]-f[0])).toFixed(1),p95ms:Math.round(d[Math.floor(d.length*.95)])}:null})()`);
   const now = () => c.ev("performance.now()");
-  const out = { mode };
+  const out = { mode, body, wear };
   if (mode === "live") {
     await until("!!document.querySelector('.gd-greeter .gd-canvas')");
     const t0 = await now(); await until("!!document.querySelector('.gd-hello')"); out.textToGreetingMs = Math.round(await now()); out.flight = await fps(t0, await now());

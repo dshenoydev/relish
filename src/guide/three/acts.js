@@ -52,6 +52,9 @@ export function breathe(p, t) {
 
 /** seconds into "touch" at which the hand arrives */
 export const TOUCH_AT = 0.45;
+export const TOUCH_END = 1.8;
+/** how far the reach is out at t seconds */
+export const touchWeight = (t) => ease(t / TOUCH_AT) * ease((TOUCH_END - t) / 0.35);
 
 // Each action: { dur (seconds; 0 = runs until told to stop), fn(pose, t, k, opts) }
 export const ACTS = {
@@ -96,16 +99,21 @@ export const ACTS = {
     rot(p, "body", 0, 0, -side(S) * 0.06 * k);
     face(p, { open: 0.35, brow: 0.5 }, k);
   } },
-  // a hand laid on the words: out by TOUCH_AT, a tap, held a moment, back. o.x/o.y point to the spot (y up)
-  touch: { dur: 1.2, fn(p, t, k, o) {
-    const x = o.x ?? -1, y = o.y ?? -0.6, S = x < 0 ? "L" : "R";
-    const out = ease(t / TOUCH_AT) * ease((1.2 - t) / 0.3) * k, tap = pulse(t, TOUCH_AT, TOUCH_AT + 0.2, 0.08) * k;
-    arm(p, S, out, { up: Math.atan2(y, Math.abs(x)) + 0.55, fwd: 0.55, bend: 0.3 * (1 - out) });
-    move(p, "root", side(S) * 0.12 * out, 0, 0);
-    rot(p, "body", 0.16 * out, side(S) * 0.2 * out, -side(S) * (0.24 * out + 0.05 * tap));
-    squash(p, tap * 0.09);
-    p.face.lookX += clamp(x) * out; p.face.lookY += clamp(y) * out;
-    face(p, { oh: 0.45 * (1 - ease((t - TOUCH_AT) / 0.15)), grin: 0.8 * ease((t - TOUCH_AT) / 0.15), brow: 0.6 }, out);
+  // a hand laid on the words, below its own feet: it crouches, bows over to that side and reaches down (stage.js aims
+  // and stretches the arm to the exact spot), taps, stays while the light spreads, and comes up. o.x points to the spot
+  touch: { dur: TOUCH_END, fn(p, t, k, o) {
+    const x = o.x ?? -1, S = x < 0 ? "L" : "R", s = side(S), other = S === "L" ? "R" : "L", lean = o.lean ?? 1;
+    const out = touchWeight(t) * k, tap = pulse(t, TOUCH_AT - 0.02, TOUCH_AT + 0.22, 0.09) * k;
+    const wind = pulse(t, 0, 0.24, 0.1) * k;                                                          // a little lift before the dive
+    arm(p, S, out, { up: -0.2, fwd: 0.55 });
+    arm(p, other, out, { up: 1.35, bend: 0.35 });                                                     // the other one up for balance
+    move(p, "root", s * 0.07 * out * lean, 0.07 * wind, 0);
+    move(p, "hips", s * 0.05 * out * lean, -(0.16 * out + 0.05 * tap), 0.04 * out);
+    rot(p, "body", 0.34 * out, s * 0.12 * out, -s * (0.5 * out * lean + 0.05 * tap));
+    rot(p, "leg_" + other, 0, 0, -s * 0.28 * out);
+    squash(p, tap * 0.11 + 0.05 * out - 0.06 * wind);
+    p.face.lookX += s * 0.6 * out; p.face.lookY -= out;
+    face(p, { oh: 0.5 * (1 - ease((t - TOUCH_AT) / 0.15)), grin: 0.9 * ease((t - TOUCH_AT) / 0.15), brow: 0.7 }, out);
   } },
   cheer: { dur: 1.6, fn(p, t, k) {
     const up = ease(t / 0.18) * ease((1.6 - t) / 0.28) * k;

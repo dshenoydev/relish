@@ -2,13 +2,14 @@
 // the canvas: the guide's "cell" (the square Guide.jsx places it by) can sit anywhere in it, because the camera's view
 // offset moves the picture without changing its perspective. Draws fast while something happens, slowly while the guide
 // only breathes, and not at all when it is off screen or the tab is hidden.
-import { Raycaster, Plane, Scene, Vector2, Vector3, WebGLRenderer } from "three";
-import { loadGltf, makeCharacter, applyPose, addLights, setCostume } from "./rig.js";
-import { animator } from "./acts.js";
+import { Quaternion, Raycaster, Plane, Scene, Vector2, Vector3, WebGLRenderer } from "three";
+import { loadGltf, loadWear, dress, makeCharacter, applyPose, addLights, setCostume } from "./rig.js";
+import { animator, touchWeight, TOUCH_END } from "./acts.js";
 import { cellCamera, VIEW } from "./frame.js";
 import { tooSlow } from "./support.js";
 
 let shared = null;
+const WEAR_WAIT = 2500;     // ms the guide waits to arrive dressed; a slower costume goes on when it lands
 
 export async function getStage(body, costume = "none") {
   if (!shared) shared = create();
@@ -30,6 +31,7 @@ function create() {
   let rect = { w: 1, h: 1 }, cell = { x: 0, y: 0, size: 1 }, slow = 0, frames = 0;
   const look = { x: 0, y: 0, tx: 0, ty: 0, until: 0 };
   const turn = { y: 0, x: 0, z: 0 };
+  let goal = null;                          // a spot the hand is going to: {S, x, y} canvas pixels, t0
   const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) kick(); });
   io?.observe(canvas);
 
@@ -54,8 +56,37 @@ function create() {
     applyPose(ch, pose);
     ch.group.rotation.set(turn.x, turn.y + (now < look.until ? look.x * 0.28 : 0), turn.z);
     view();
+    if (goal) reach(now);
     renderer.render(scene, camera);
   }
+  // The arm aimed at the goal and stretched to get there: these arms are short and the words are under its feet. The
+  // forearm and hand slide out along the arm, which the soft skin follows.
+  function reach(now) {
+    const t = (now - goal.t0) / 1000;
+    if (t >= TOUCH_END) { goal = null; return; }
+    const w = touchWeight(t), a = ch.bones["arm_" + goal.S], f = ch.bones["fore_" + goal.S], h = ch.bones["hand_" + goal.S];
+    if (!a || !f || !h) return;
+    f.quaternion.slerp(still, w); h.quaternion.slerp(still, w);
+    camera.updateMatrixWorld();
+    const to = api.toWorld(goal.x, goal.y, 0.75, new Vector3());
+    let stretch = 1;
+    for (let pass = 0; pass < 3; pass++) {
+      ch.group.updateMatrixWorld(true);
+      const s = a.getWorldPosition(new Vector3()), hp = h.getWorldPosition(new Vector3()), fp = f.getWorldPosition(new Vector3());
+      const palm = hp.clone().addScaledVector(hp.clone().sub(fp), 0.4);
+      const have = palm.sub(s), want = to.clone().sub(s);
+      stretch = Math.max(0.9, Math.min(2.6, stretch * (want.length() / have.length())));
+      const turnTo = new Quaternion().setFromUnitVectors(have.normalize(), want.normalize());
+      if (w < 0.999) turnTo.slerp(still, 1 - w);
+      const parent = a.parent.getWorldQuaternion(new Quaternion());
+      a.quaternion.premultiply(parent.clone().invert().multiply(turnTo).multiply(parent));
+      const k = 1 + (stretch - 1) * w;
+      f.position.copy(ch.rest["fore_" + goal.S].p).multiplyScalar(k);
+      h.position.copy(ch.rest["hand_" + goal.S].p).multiplyScalar(k);
+      h.scale.copy(ch.rest["hand_" + goal.S].s).multiplyScalar(1 + 0.45 * w);   // a bigger hand, to be seen on a phone
+    }
+  }
+  const still = new Quaternion();
   function kick() { if (!raf && owner) raf = requestAnimationFrame((t) => { last = t - 16; draw(t); }); }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
   const ray = new Raycaster(), ndc = new Vector2(), plane = new Plane(), at = new Vector3(), tmp = new Vector3();
@@ -67,21 +98,28 @@ function create() {
     get rect() { return rect; },
     async use(name, costume = "none") {
       wanted = { name, costume };
-      if (name === body) { setCostume(ch, costume); kick(); return; }
+      if (name === body) { setCostume(ch, costume); kick(); }
+      const coming = loadWear(name, costume);        // asked for alongside the body, not after it
       const gltf = await loadGltf(name);
       if (wanted.name !== name) return;   // another body was picked while this one was on its way
-      if (!chars[name]) chars[name] = makeCharacter(gltf);
-      if (ch) scene.remove(ch.group);
-      ch = chars[name]; body = name; scene.add(ch.group); setCostume(ch, wanted.costume); kick();
+      const next = chars[name] || (chars[name] = makeCharacter(gltf));
+      const on = coming.then((wear) => { dress(next, costume, wear); kick(); });
+      await Promise.race([on, new Promise((r) => setTimeout(r, WEAR_WAIT))]);
+      if (wanted.name !== name) return;
+      if (ch !== next) { if (ch) scene.remove(ch.group); ch = next; body = name; scene.add(ch.group); }
+      setCostume(ch, wanted.costume); kick();
     },
     /** Move the canvas into `host` and take it over. Returns release(). */
     attach(host, who) {
-      owner = who; onFrame = null; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0;
+      owner = who; onFrame = null; goal = null; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0;
       if (ch) ch.group.visible = true;
       host.appendChild(canvas); visible = true; kick();
       return () => { if (owner !== who) return; owner = null; onFrame = null; anim.clear(); cancelAnimationFrame(raf); raf = 0; canvas.remove(); };
     },
     owns: (who) => owner === who,
+    /** send the S hand to a canvas pixel; letGo() when the guide is off somewhere else */
+    reachFor(S, x, y) { goal = { S, x, y, t0: performance.now() }; idleSince = performance.now(); kick(); },
+    letGo() { goal = null; },
     /** canvas box (CSS px, relative to its host) and where the cell sits inside it */
     layout(box, c) {
       // never past the right edge of the page: a canvas must not make the page scroll sideways

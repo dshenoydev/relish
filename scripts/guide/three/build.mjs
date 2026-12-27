@@ -1,6 +1,7 @@
 // Blender -> GLB -> packed GLB for the page. One Blender at a time.
 //   node scripts/guide/three/build.mjs [bodies=cardamom]
-// Needs Blender 4.2 (BLENDER env var overrides the path). Output: public/guide/three/<body>.glb
+// Needs Blender 4.2 (BLENDER env var overrides the path). Output: public/guide/three/<body>.glb and, per costume,
+// <body>-<costume>.glb (split.mjs).
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -10,6 +11,7 @@ import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { meshopt, weld, prune, dedup } from "@gltf-transform/functions";
 import { MeshoptEncoder, MeshoptDecoder } from "meshoptimizer";
+import { split } from "./split.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
@@ -27,6 +29,6 @@ for (const body of bodies) {
   const doc = await io.read(raw);
   await doc.transform(weld(), dedup(), prune(), meshopt({ encoder: MeshoptEncoder, level: "high" }));
   await io.write(out, doc);
-  console.log(body, fs.statSync(raw).size, "->", fs.statSync(out).size, "bytes");
+  console.log(body, fs.statSync(raw).size, "->", JSON.stringify(await split(out)), "bytes");
   fs.rmSync(raw);
 }

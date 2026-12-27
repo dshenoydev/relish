@@ -1,6 +1,6 @@
 // The guide as a real 3D model: loads a body built by scripts/guide/three/build.mjs, gives it its look and lights, and
 // turns a "pose" (see acts.js) into bone turns, morph weights and lids. Nothing here touches the page.
-import { BackSide, BufferAttribute, CanvasTexture, DirectionalLight, DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry } from "three";
+import { CanvasTexture, DirectionalLight, DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Skeleton } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 
@@ -11,12 +11,33 @@ export const STYLES = {
 };
 
 const cache = new Map();
-export function loadGltf(body, base = "/guide/three/") {
-  if (!cache.has(body)) {
+/** <body>.glb, or <body>-<costume>.glb (scripts/guide/three/split.mjs). A failed download is asked for again next time. */
+export function loadGltf(name, base = "/guide/three/") {
+  if (!cache.has(name)) {
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    cache.set(body, loader.loadAsync(`${base}${body}.glb`).catch((e) => { cache.delete(body); throw e; }));
+    cache.set(name, loader.loadAsync(`${base}${name}.glb`).catch((e) => { cache.delete(name); throw e; }));
   }
-  return cache.get(body);
+  return cache.get(name);
+}
+
+/** The costume's file, fetched only when it is worn. null for no costume, or if it did not arrive. */
+export function loadWear(body, costume) {
+  if (!costume || costume === "none") return Promise.resolve(null);
+  return loadGltf(`${body}-${costume}`).catch((e) => { console.warn("guide costume:", e.message); return null; });
+}
+
+/** Put a loaded costume on a character: its mesh, bound to the character's own bones. */
+export function dress(ch, costume, gltf) {
+  const name = `c_${costume}`;
+  if (!gltf || ch.extras[name]) return;
+  const from = gltf.scene.getObjectByName(name), skin = ch.model.getObjectByName("skin");
+  const mesh = from.clone(false);                  // shares the geometry with every other wearer
+  mesh.bind(new Skeleton(from.skeleton.bones.map((b) => ch.bones[b.name]), from.skeleton.boneInverses), from.bindMatrix);
+  mesh.material = skin.material;
+  mesh.frustumCulled = false;
+  skin.parent.add(mesh);
+  ch.extras[name] = mesh;
+  setCostume(ch, ch.costume);
 }
 
 /** A soft light round the edge: what makes a small figure read against cream paper. */
@@ -52,7 +73,7 @@ export function makeCharacter(gltf, style = "clay") {
   const model = gltf.scene;
   const bones = {}, rest = {};
   let mouth = null;
-  const extras = {};                        // costumes (c_<name>) and the stalk or curls a hat hides (topbit)
+  const extras = {};                        // the stalk or curls a hat hides (topbit), and costumes (c_<name>) once worn
   model.traverse((o) => {
     if (o.name === "topbit" || o.name.startsWith("c_")) { extras[o.name] = o; o.visible = !o.name.startsWith("c_"); }
     if (o.isBone) { bones[o.name] = o; rest[o.name] = { p: o.position.clone(), s: o.scale.clone() }; }
@@ -70,8 +91,11 @@ export function makeCharacter(gltf, style = "clay") {
 }
 
 const HATS = ["climbing", "cricket", "swimming"];
+/** Show the costume if it has arrived; until then (or if it never does) the plain body, stalk and all. */
 export function setCostume(ch, costume = "none") {
-  for (const name in ch.extras) ch.extras[name].visible = name === "topbit" ? !HATS.includes(costume) : name === `c_${costume}`;
+  ch.costume = costume;
+  const hat = HATS.includes(costume) && !!ch.extras[`c_${costume}`];
+  for (const name in ch.extras) ch.extras[name].visible = name === "topbit" ? !hat : name === `c_${costume}`;
 }
 
 /** Put a pose (acts.js) on the bones. */

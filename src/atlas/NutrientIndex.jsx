@@ -245,8 +245,8 @@ export default function NutrientIndex({ onMap, onBody, onCell, onPathway, focus 
                   {n.element ? n.element.symbol : n.name.replace(/^(Vitamin |Omega-3 )/, "").slice(0, 3)}
                 </span>
                 <span className="nrow-name">
-                  {n.name}
-                  {has(n.aka) && <span className="nrow-aka">{n.aka.slice(0, 2).join(", ")}</span>}
+                  <span>{n.name}</span>
+                  {has(n.aka) && <span className="nrow-aka"><span>{n.aka.slice(0, 2).join(", ")}</span></span>}
                 </span>
                 <span className="nrow-line">{n.oneLiner}</span>
                 <span className={`nrow-status st-${n.status}`}>{STATUS_LABEL[n.status] || n.status}</span>

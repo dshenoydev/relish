@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PAGE, SHARED } from "./tours.js";
 import { take, done as turnDone } from "../ui/turns.js";
+import "./tabintro.css";   // .tt styles: TabIntro, which used to import them, is no longer mounted
 
 const KEY = "relish.tour.v1";
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };

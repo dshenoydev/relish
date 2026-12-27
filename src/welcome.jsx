@@ -8,11 +8,11 @@ const STATES = {
   },
   unsubscribed: {
     h: "You're unsubscribed.",
-    p: "You won't get another email from us. If that was a mistake, sign up again from the homepage.",
+    p: "You won't get another email from us. The site has no sign-up form right now, so there is nothing else you need to do.",
   },
   unknown: {
     h: "We couldn't find that link.",
-    p: "It may have expired or already been used. If you were trying to confirm, sign up again from the homepage and we'll send a fresh one.",
+    p: "It may have expired or already been used. The site has no sign-up form right now, so we can't send a fresh one from here.",
   },
   error: {
     h: "Something went wrong on our side.",

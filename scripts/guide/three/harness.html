@@ -70,7 +70,7 @@ window.render = async ({ costume = "none", body = "cardamom", style = "clay", ac
 window.sheet = async (body, costume = "none", cell = 288) => {
   const c = document.createElement("canvas"); c.width = cell * 5; c.height = cell;
   const g = c.getContext("2d");
-  const poses = [{ act: "idle" }, { act: "idle", face: { lid: 1 } }, { act: "talk", t: 0.17 }, { act: "hop", t: 0.3 }, { act: "cheer", t: 1.36 }];
+  const poses = [{ act: "idle" }, { act: "idle", face: { lid: 1 } }, { act: "talk", t: 0.17 }, { act: "hop", t: 0.18 }, { act: "cheer", t: 1.36 }];
   for (let i = 0; i < 5; i++) {
     const img = new Image(); img.src = await window.render({ body, costume, size: cell, shadow: false, ...poses[i] }); await img.decode();
     g.drawImage(img, i * cell, 0);

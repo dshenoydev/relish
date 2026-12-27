@@ -5,6 +5,7 @@ import { getStage } from "./stage.js";
 import { perform, letters, canPlay, clearOfControls, WANT } from "./play.js";
 import { mayPlayAlone, played } from "./memory.js";
 import { traveller } from "./travel.js";
+import { TOUCH_AT } from "./acts.js";
 
 let playedThisPage = "";   // at most one letter game by itself on a page
 
@@ -13,7 +14,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let live = true, release = null, timer = 0;
+    let live = true, release = null, timer = 0, reach = 0;
     const wake = () => stage.current?.wake();
     const step = (e) => { if (e.target.closest?.(".gd-bar")) { still.current = Date.now(); trick.current?.stop(); } };
     const clap = () => setTimeout(() => { stage.current?.wake(); stage.current?.play("clap"); }, 1500);
@@ -23,10 +24,25 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.45);
       s.wake(); s.lookAt(dx / 220, -dy / 220, 1400);
     };
+    // the hand on the words (the guide's aura starts where it lands): "gd-touch" says where that was, in the viewport
+    const touch = (s, at) => {
+      const r = host.current.getBoundingClientRect();
+      const x = at ? (at.x - (r.left + r.width / 2)) / size : -1, y = at ? (r.top + r.height / 2 - at.y) / size : -0.6;
+      s.wake(); s.stop("point"); s.play("touch", { x, y });
+      clearTimeout(reach);
+      reach = setTimeout(() => {
+        if (!live || !s.owns(host) || !host.current) return;
+        const S = x < 0 ? "L" : "R", c = s.canvas.getBoundingClientRect(), f = s.boneAt("fore_" + S), h = s.boneAt("hand_" + S);
+        // the palm is a little past the wrist bone
+        host.current.dispatchEvent(new CustomEvent("gd-touch", { bubbles: true, detail: { x: c.left + h.x + (h.x - f.x) * 0.4, y: c.top + h.y + (h.y - f.y) * 0.4 } }));
+      }, TOUCH_AT * 1000);
+    };
     const travel = (e) => {
       const s = stage.current, kind = e.detail?.kind;
-      if (!s?.owns(host) || !e.target.contains?.(host.current) || !trip.current) return;
-      trick.current?.stop(); trip.current.start(kind);
+      const mine = host.current && (e.target.contains?.(host.current) || e.target.closest?.(".gd-sprite")?.contains(host.current));
+      if (!s?.owns(host) || !mine || !trip.current) return;
+      trick.current?.stop();
+      if (kind === "touch") touch(s, e.detail.at); else trip.current.start(kind);
     };
     const poke = (e) => { if (e.target.closest?.(".gd-poke") && e.target.closest(".gd-sprite")?.contains(host.current)) { stage.current?.wake(); stage.current?.play("giggle"); } };
     getStage(body, costume).then((s) => {
@@ -77,7 +93,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       window.addEventListener("relish-guide-done", clap);
     }).catch((e) => console.warn("guide model:", e.message));
     return () => {
-      live = false; clearInterval(timer); clearTimeout(talk.current); trick.current?.stop(); trip.current?.stop(); trip.current = null; release?.(); onReady?.(false);
+      live = false; clearInterval(timer); clearTimeout(reach); clearTimeout(talk.current); trick.current?.stop(); trip.current?.stop(); trip.current = null; release?.(); onReady?.(false);
       document.removeEventListener("click", step, true); document.removeEventListener("gd-move", travel); window.removeEventListener("relish-guide-done", clap);
       window.removeEventListener("pointermove", point); window.removeEventListener("pointerdown", point);
       window.removeEventListener("scroll", wake); window.removeEventListener("keydown", wake);

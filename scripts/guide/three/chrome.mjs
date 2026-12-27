@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-export async function open({ w = 390, h = 844, mobile = w < 700, gl = "swiftshader", dpr = 1 } = {}) {
+export async function open({ w = 390, h = 844, mobile = w < 700, gl = "swiftshader-webgl", dpr = 1 } = {}) {
   const port = 9800 + Math.floor(Math.random() * 190);
   fs.mkdirSync("D:/scratch/relish-sprite/tmp", { recursive: true });
   const dir = fs.mkdtempSync("D:/scratch/relish-sprite/tmp/prof-");

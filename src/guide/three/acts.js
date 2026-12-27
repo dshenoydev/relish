@@ -50,6 +50,9 @@ export function breathe(p, t) {
   p.face.lid += Math.max(blink(1.4), g % 4 === 1 ? blink(1.68) : 0);
 }
 
+/** seconds into "touch" at which the hand arrives */
+export const TOUCH_AT = 0.45;
+
 // Each action: { dur (seconds; 0 = runs until told to stop), fn(pose, t, k, opts) }
 export const ACTS = {
   idle: { dur: 0, fn: () => {} },
@@ -92,6 +95,17 @@ export const ACTS = {
     p.face.lookX += clamp(x) * k + (x < 0 ? clamp(x, -1, 0) : 0) * 0; p.face.lookY += clamp(y, -1, 1) * k;
     rot(p, "body", 0, 0, -side(S) * 0.06 * k);
     face(p, { open: 0.35, brow: 0.5 }, k);
+  } },
+  // a hand laid on the words: out by TOUCH_AT, a tap, held a moment, back. o.x/o.y point to the spot (y up)
+  touch: { dur: 1.2, fn(p, t, k, o) {
+    const x = o.x ?? -1, y = o.y ?? -0.6, S = x < 0 ? "L" : "R";
+    const out = ease(t / TOUCH_AT) * ease((1.2 - t) / 0.3) * k, tap = pulse(t, TOUCH_AT, TOUCH_AT + 0.2, 0.08) * k;
+    arm(p, S, out, { up: Math.atan2(y, Math.abs(x)) + 0.55, fwd: 0.55, bend: 0.3 * (1 - out) });
+    move(p, "root", side(S) * 0.12 * out, 0, 0);
+    rot(p, "body", 0.16 * out, side(S) * 0.2 * out, -side(S) * (0.24 * out + 0.05 * tap));
+    squash(p, tap * 0.09);
+    p.face.lookX += clamp(x) * out; p.face.lookY += clamp(y) * out;
+    face(p, { oh: 0.45 * (1 - ease((t - TOUCH_AT) / 0.15)), grin: 0.8 * ease((t - TOUCH_AT) / 0.15), brow: 0.6 }, out);
   } },
   cheer: { dur: 1.6, fn(p, t, k) {
     const up = ease(t / 0.18) * ease((1.6 - t) / 0.28) * k;

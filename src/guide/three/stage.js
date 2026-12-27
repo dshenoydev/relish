@@ -25,6 +25,7 @@ function create() {
   const camera = cellCamera();
   const anim = animator();
   const chars = {};
+  let wanted = null;                        // the last body and costume asked for: a slow load must not overtake it
   let ch = null, body = null, raf = 0, last = 0, owner = null, visible = true, onFrame = null, idleSince = performance.now();
   let rect = { w: 1, h: 1 }, cell = { x: 0, y: 0, size: 1 }, slow = 0, frames = 0;
   const look = { x: 0, y: 0, tx: 0, ty: 0, until: 0 };
@@ -65,11 +66,13 @@ function create() {
     get cell() { return cell; },
     get rect() { return rect; },
     async use(name, costume = "none") {
+      wanted = { name, costume };
       if (name === body) { setCostume(ch, costume); kick(); return; }
       const gltf = await loadGltf(name);
+      if (wanted.name !== name) return;   // another body was picked while this one was on its way
       if (!chars[name]) chars[name] = makeCharacter(gltf);
       if (ch) scene.remove(ch.group);
-      ch = chars[name]; body = name; scene.add(ch.group); setCostume(ch, costume);
+      ch = chars[name]; body = name; scene.add(ch.group); setCostume(ch, wanted.costume); kick();
     },
     /** Move the canvas into `host` and take it over. Returns release(). */
     attach(host, who) {

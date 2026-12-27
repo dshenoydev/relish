@@ -10,7 +10,7 @@ import { open, sleep } from "./chrome.mjs";
 const [, , scenario = "first", width = "390", out = "rec.mp4", base = "http://localhost:4731", page = "/articles/first-time-cook?guide=cardamom"] = process.argv;
 const w = +width, h = w < 700 ? 780 : 800;
 const FFMPEG = process.env.FFMPEG || execFileSync("python", ["-c", "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"], { encoding: "utf8" }).trim();
-const c = await open({ w, h, gl: process.env.GL || "swiftshader", mobile: w < 700 });
+const c = await open({ w, h, gl: process.env.GL || "swiftshader-webgl", mobile: w < 700 });
 const frames = fs.mkdtempSync("D:/scratch/relish-sprite/tmp/frames-");
 const list = [];
 c.on.set("Page.screencastFrame", (p) => {

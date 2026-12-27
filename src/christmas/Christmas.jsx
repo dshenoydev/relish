@@ -32,7 +32,7 @@ export default function Christmas({ card = false }) {
       )}
       {card && free && <aside className="xmas-card" aria-labelledby="xmas-t">
         <h2 id="xmas-t">Cooking for a festival?</h2>
-        <p className="xmas-sub">Festive menus for a table of 2, 6 or 12, with a lighter version beside the traditional one, and what the food means.</p>
+        <p className="xmas-sub">Menus for 2, 6 or 12, traditional and lighter.</p>
         <p><Link className="xmas-go" to="/festivities/christmas">Open Festivities</Link></p>
         <button type="button" className="xmas-x" onClick={() => { write(KEY, "1"); setHidden(true); }}>Hide for now</button>
       </aside>}

@@ -16,20 +16,20 @@ import "./home.css";
 // [path, title pair, one-line pair]
 const ENTRIES = [
   ["/articles", { real: "Read", cozy: "Read something short" },
-    { real: "Three-minute articles on food, training, sleep and everyday life, each with its sources.", cozy: "Little reads for real days, with the sources at the bottom. Always." }],
+    { real: "Three-minute articles on food, training and sleep.", cozy: "Little reads for real days." }],
   ["/nutrients", { real: "Nutrients", cozy: "Meet the nutrients" },
-    { real: "One short article per nutrient, starting with what it does for you.", cozy: "What each one does for you, basics first, deep dives if you want them." }],
+    { real: "What each one does for you.", cozy: "What each one does for you." }],
   ["/plate", { real: "Plate", cozy: "Play with a plate" },
-    { real: "Build a plate and see which nutrients it covers.", cozy: "Pick your foods and watch the nutrient bar fill up." }],
+    { real: "See which nutrients your plate covers.", cozy: "Pick your foods and watch the nutrient bar fill up." }],
   ["/diya", { real: "Work with Diya", cozy: "Work with Diya" },
-    { real: "Coaching with Diya Shenoy, Relish's in-house expert.", cozy: "Your older sister in your corner, starting with a free consultation." }],
+    { real: "Coaching with Diya Shenoy.", cozy: "Starts with a free consultation." }],
 ];
 
 const HOW = [
   ["source", { real: "Every claim cited", cozy: "Every claim has a source" },
-    { real: "Articles link the studies and guidelines behind them, at the end of every page.", cozy: "If we say it, we show you where it came from." }],
-  ["heart", { real: "No supplements, no ads", cozy: "Nothing to sell you" },
-    { real: "Relish sells no supplements and runs no ads.", cozy: "No pills, no powders, no ads. Just food." }],
+    { real: "Articles link the studies and guidelines behind them, at the end of every page.", cozy: "At the end of every article." }],
+  ["heart", { real: "No supplements, no ads", cozy: "No pills, no powders, no ads" },
+    null],
   ["bowl", { real: "Whole foods, South Asian kitchens first", cozy: "Dal, rice, roti, sabzi first" },
     { real: "Advice starts from the food already in your kitchen.", cozy: "We start from what's already in your kitchen." }],
   ["user", { real: "Search stays private", cozy: "Your searches are yours" },
@@ -78,7 +78,7 @@ export default function Home() {
             {HOW.map(([icon, t, d]) => (
               <li key={icon}>
                 <span className="home-how-i" aria-hidden="true"><Icon name={icon} size={20} /></span>
-                <span><b>{w(t)}</b><span className="home-how-d">{w(d)}</span></span>
+                <span><b>{w(t)}</b>{d && <span className="home-how-d">{w(d)}</span>}</span>
               </li>
             ))}
           </ul>

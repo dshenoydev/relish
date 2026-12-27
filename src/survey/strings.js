@@ -5,7 +5,6 @@ export const S = {
     step: "Question",
     of: "of",
     q: "What brings you here?",
-    lede: "Pick the one closest to you. You can change it.",
     options: [
       ["start", "I don't know where to start"],
       ["keep", "I start a plan and can't keep it"],
@@ -19,14 +18,13 @@ export const S = {
     next: "Read the next step",
     again: "Start again",
     draft: "Draft: the next step is not written yet.",
-    typed: { label: "Or write it in your own words", placeholder: "Type your answer", submit: "Send", result: "Thanks, that helps. Start with the smallest step you can name today." },
+    typed: { label: "Or write it in your own words", placeholder: "", submit: "Send", result: "Start with the smallest step you can name today." },
     switch: "हिन्दी | English",
   },
   hi: {
     step: "सवाल",
     of: "में से",
     q: "आप यहाँ किस वजह से आए हैं?",
-    lede: "जो सबसे ज़्यादा आपसे मिलता हो, उसे चुनें। आप बाद में बदल सकते हैं।",
     options: [
       ["start", "मुझे समझ नहीं आता कि शुरुआत कहाँ से करूँ"],
       ["keep", "योजना बनाता/बनाती हूँ, पर उसे निभा नहीं पाता/पाती"],
@@ -40,7 +38,7 @@ export const S = {
     next: "अगला कदम पढ़ें",
     again: "फिर से शुरू करें",
     draft: "ड्राफ़्ट: अगला कदम अभी नहीं लिखा गया है।",
-    typed: { label: "या अपने शब्दों में लिखें", placeholder: "अपना जवाब यहाँ लिखें", submit: "भेजें", result: "शुक्रिया, इससे बात साफ़ हुई। आज जो सबसे छोटा कदम आप कर सकते हैं, वही चुनें।" },
+    typed: { label: "या अपने शब्दों में लिखें", placeholder: "", submit: "भेजें", result: "आज जो सबसे छोटा कदम आप कर सकते हैं, वही चुनें।" },
     switch: "हिन्दी | English",
   },
 };

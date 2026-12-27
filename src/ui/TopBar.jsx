@@ -40,7 +40,7 @@ export const MORE_LINKS = [
 
 const isHere = (here, to) => here === to || (here && here.startsWith(to + "/"));
 
-function Menu({ label, icon, links, here, sections }) {
+function Menu({ label, icon, links, here, sections, search = false }) {
   const ref = useRef(null);
   const { pathname } = useLocation();
   // close on navigation and on outside click / Escape
@@ -56,7 +56,7 @@ function Menu({ label, icon, links, here, sections }) {
     <details className="rl-menu" ref={ref}>
       <summary className="rl-key"><Icon name={icon} size={18} /><span>{label}</span></summary>
       <div className="rl-menu-pop">
-        <button type="button" className="rl-menu-search" onClick={() => { ref.current.open = false; openSearch(); }}><Icon name="search" size={18} />Search the site</button>
+        {search && <button type="button" className="rl-menu-search" onClick={() => { ref.current.open = false; openSearch(); }}><Icon name="search" size={18} />Search the site</button>}
         <button type="button" className="rl-menu-still" aria-pressed={isStill()} onClick={() => setStill(!isStill())}>{isStill() ? "Motion is off: turn it on" : "Keep things still"}</button>
         {sections.map(([title, list], i) => (
           <div key={title || i}>
@@ -101,7 +101,7 @@ export default function TopBar({ here, extra, tone = "light", links = SITE_LINKS
         <WorldToggle />
         <LensButton />
         <div className="rl-top-phone">
-          <Menu label="Menu" icon="menu" here={here} sections={[["", links], ["More", MORE_LINKS]]} />
+          <Menu search label="Menu" icon="menu" here={here} sections={[["", links], ["More", MORE_LINKS]]} />
         </div>
       </div>
     </nav>

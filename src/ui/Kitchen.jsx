@@ -92,7 +92,7 @@ function Note({ n, a, quiet, close, taste, setTaste, S, M, easy, flash }) {
         <li key={d.id}><b>{d.name}</b><span className="ks-small"> · {d.minutes} min · uses {d.food}</span>{d.href && <> <a className="ks-link" href={d.href}>See the recipe</a></>}</li>))}</ul>)}
       {!ask && r && r.dishes.length === 0 && <p>We have no dish with {r.foods[0]} for the cuisines you picked yet.</p>}
       {!ask && <p className="ks-row2"><button type="button" className="ks-ghost" onClick={() => setTaste({ ...taste, set: false })}>Change my tastes</button></p>}
-      <p className="ks-small">The advice stays the same; these are Relish's own recipes. Foods you leave out never appear.</p>
+      <p className="ks-small">Relish's own recipes. Foods you leave out never appear.</p>
     </>);
   } else if (n.tool === "mix") {
     const other = n.other;
@@ -106,7 +106,6 @@ function Note({ n, a, quiet, close, taste, setTaste, S, M, easy, flash }) {
         <p>{res.link.text}</p>
         <p className="ks-row2"><SourceButton className="ks-src" src={res.link.src} rest={res.link.text}>Source: {res.link.src.title || "open"}</SourceButton> <a className="ks-link" href={`/articles/${res.link.slug}`}>From this article</a></p>
       </>) : <p className="ks-big">We don't have a sourced link between these.</p>}
-      <p className="ks-small">Shown only when a sourced line on this site names both. We do not guess at links.</p>
     </>);
   } else if (n.tool === "batch") {
     const can = doable(text) && !quiet;
@@ -129,7 +128,7 @@ function Taste({ S, taste, onDone }) {
   const OUT = ["peanut", "tree nut", "dairy", "egg", "gluten", "soy", "fish", "shellfish", "sesame", "pork", "beef"];
   return (
     <div className="ks-taste">
-      <p className="ks-small">Two quick taps, kept on this device only.</p>
+      <p className="ks-small">Kept on this device only.</p>
       <p className="ks-lbl2">Cuisines you cook</p>
       <div className="ks-chips">{(S?.cuisines || []).map((x) => <button key={x.id} type="button" aria-pressed={c.includes(x.id)} onClick={() => tg(c, setC, x.id)}>{x.label}</button>)}</div>
       <p className="ks-lbl2">Foods to leave out</p>

@@ -29,7 +29,7 @@ export default class SafetyNet extends Component {
     return (
       <div className="rl-page"><main className="rl-narrow" style={{ padding: "64px 20px" }}>
         <h1 className="rl-head-title">This page didn't open.</h1>
-        <p style={{ fontSize: 18, lineHeight: 1.6 }}>It's our fault, not yours. Loading it again usually fixes it, and anything you saved is still here.</p>
+        <p style={{ fontSize: 18, lineHeight: 1.6 }}>Loading it again usually fixes it. Anything you saved is still here.</p>
         <p style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
           <button type="button" className="rl-btn" onClick={() => location.reload()}>Load it again</button>
           <a className="rl-btn is-ghost" href="/">Go to the front page</a>

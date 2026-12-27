@@ -7,10 +7,10 @@ import { isStill, setStill } from "../ui/still.js";
 import "./calm.css";
 
 const LEVELS = [
-  ["Full page", "Everything, as designed."],
+  ["Full page", ""],
   ["Calmer", "Nothing moves by itself."],
   ["Plainer", "Still, fewer pictures, more space."],
-  ["One thing at a time", "One block on screen, with Back and Next."],
+  ["One thing at a time", "One block on screen."],
 ];
 const read = (k) => { try { return Number(localStorage.getItem(k)) || 0; } catch { return 0; } };
 const write = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* private mode: lasts for this page */ } };

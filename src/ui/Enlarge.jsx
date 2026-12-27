@@ -21,7 +21,7 @@ export default function Enlarge({ caption, tap = false, className = "", children
       {children}
       {big && caption && <p className="enl-cap">{caption}</p>}
       <button type="button" className="enl-btn" data-enlarge="" aria-expanded={big} onClick={(ev) => { ev.stopPropagation(); setBig(!big); }}>
-        {big ? "Close ✕" : "Bigger view · what is this?"}
+        {big ? "Close ✕" : "Bigger view"}
       </button>
     </div>
   );

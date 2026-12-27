@@ -17,7 +17,7 @@ function Shell({ title, lede }) {
     <div className="rl-page ac-page">
       <TopBar />
       <main className="rl-narrow ac-main">
-        <PageHead keepLede icon="user" kicker={{ real: "Account", cozy: "Your spot" }} title={title} lede={lede} />
+        <PageHead keepLede icon="user" title={title} lede={lede} />
       </main>
       <SiteFooter />
     </div>

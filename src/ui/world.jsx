@@ -91,7 +91,7 @@ export function WorldToggle() {
   const [wd, set] = useWorld();
   return (
     <button type="button" className="rl-key rl-world" onClick={() => set(other(wd))} aria-pressed={wd === "cozy"}
-      title={wd === "real" ? "Switch to the approachable look: illustrated, warmer, friendlier words" : "Switch to the grounded look: photographic, precise, editorial"}>
+      title={wd === "real" ? "Switch to the approachable look" : "Switch to the grounded look"}>
       <span className="rl-world-track" aria-hidden="true"><span className="rl-world-knob" /></span>
       <span>{WORLD_LABEL[wd]}</span>
     </button>

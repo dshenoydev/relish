@@ -53,7 +53,7 @@ export default function Arrival() {
     <aside className="fv-arrive" role="note" aria-label="Why you are on this page" data-no-gloss>
       <div className="fv-arrive-in">
         <Ring />
-        <p className="fv-arrive-said">You said <q>{said}</q>. So you are on this page{H.minutes ? `, a ${H.minutes}-minute read` : ""}.</p>
+        <p className="fv-arrive-said">You said <q>{said}</q>.{H.minutes ? ` A ${H.minutes}-minute read.` : ""}</p>
         <p className="fv-arrive-why">Why this one: <b>{H.aha}</b></p>
         {(c || a.care || H.lapse || H.referral) && (
           <div className="fv-arrive-more">

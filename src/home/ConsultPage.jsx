@@ -16,7 +16,7 @@ const BOOKING = /^https:\/\//.test(D.booking || "") ? D.booking : null;
 const BRING = [
   ["bowl", "A normal day of food", "What you really ate yesterday, takeaway included. A photo or two is plenty."],
   ["clock", "Your week", "When you cook, when you can't, and who else eats with you."],
-  ["heart", "One thing you want to change", "One is enough. It can be as small as breakfast."],
+  ["heart", "One thing you want to change", "It can be as small as breakfast."],
   ["info", "Anything your doctor told you", "Allergies, test results you were given, and advice you want to fit around."],
 ];
 
@@ -29,14 +29,14 @@ export default function ConsultPage() {
   return (
     <div className="rl-page consult">
       <TopBar here="/diya" />
-      <PageHead keepLede icon="calendar" kicker={{ real: "Work with Diya", cozy: "Work with Diya" }}
+      <PageHead keepLede icon="calendar"
         title={{ real: "Sign up for a free consultation", cozy: "Let's talk about your food" }}
-        lede={{ real: "A one-to-one first conversation with Diya Shenoy. It costs nothing.", cozy: "A free first chat with Diya, just the two of you." }} />
+        lede={{ real: "One-to-one with Diya Shenoy.", cozy: "Free, one-to-one with Diya." }} />
       <main className="rl-narrow consult-main">
         <section className="consult-box" aria-label="Booking">
           {BOOKING ? <a className="rl-btn" href={BOOKING} rel="noopener">Pick a time</a> : <>
             <p className="consult-state"><Icon name="clock" size={20} /> Booking isn't open yet</p>
-            <p>Diya's calendar will open on this page. Nothing to fill in until then.</p></>}
+            <p>Diya's calendar will open on this page.</p></>}
           <p><Link to="/diya" className="consult-meet">Meet Diya</Link></p>
         </section>
         <section aria-labelledby="consult-b">

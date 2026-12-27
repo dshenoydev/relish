@@ -138,7 +138,7 @@ export default function ShopExport({ items = [], title = "Relish shopping list" 
                 {all ? "Show fewer" : `Show all (${links.length - FIRST} more)`}
               </button>
             )}
-            <p className="shx-note">Searches at {store.name}; check each match. Relish shows no prices.</p>
+            <p className="shx-note">Check each match. No prices shown.</p>
           </>
         )}
       </details>

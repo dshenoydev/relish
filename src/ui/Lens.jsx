@@ -21,7 +21,7 @@ export function LensButton() {
   const on = useLensOn();
   return (
     <button type="button" className="rl-key rl-lens-btn" aria-pressed={on} onClick={() => toggleLens()}
-      title="Other look: drag the lens over the page to see the other version underneath over the page to see the other version underneath">
+      title="Other look: drag a lens over the page">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="3" y="3" width="12" height="12" rx="3" /><rect x="9" y="9" width="12" height="12" rx="3" strokeDasharray="2.5 3" /><path d="M17 3v3M15.5 4.5h3" />
       </svg>

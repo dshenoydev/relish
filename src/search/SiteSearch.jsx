@@ -65,9 +65,7 @@ export default function SiteSearch() {
           <input ref={input} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Try iron, sleep, ferritin, thali…" autoComplete="off" aria-label="Search articles, words, nutrients and foods" />
           <button type="button" className="ss-x" onClick={() => dlg.current.close()} aria-label="Close search"><Icon name="close" size={20} /></button>
         </div>
-        <p className="ss-note">Searches this site only. Nothing you type leaves your browser.</p>
         <div className="ss-out" aria-live="polite">
-          {!res && !q.trim() && <p className="ss-hint">Type two letters or more. Articles, word cards, nutrients and foods all answer together.</p>}
           {empty && <p className="ss-hint">Nothing matches “{q.trim()}”. Try a shorter word, or the plain name of a food or nutrient.</p>}
           {arts.length > 0 && (
             <section><h3>Articles</h3>
@@ -89,8 +87,8 @@ export default function SiteSearch() {
               ))}</ul>
             </section>)}
           {res?.foods.length > 0 && (
-            <section><h3>Foods, taken apart</h3>
-              <ul>{res.foods.map((f) => (<li key={f.id}><Link to={`/foods/${f.id}`}><b>{f.name}</b><span>Food anatomy</span></Link></li>))}</ul>
+            <section><h3>Foods</h3>
+              <ul>{res.foods.map((f) => (<li key={f.id}><Link to={`/foods/${f.id}`}><b>{f.name}</b></Link></li>))}</ul>
             </section>)}
         </div>
       </div>

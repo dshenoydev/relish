@@ -11,7 +11,7 @@ import { glossify } from "../glossary/glossify.jsx";
 import { closeSource, hostOf, loadRecord } from "./store.js";
 
 const READ = {
-  FULL: ["We read the whole paper", "Methods, results and tables, not only the summary at the top."],
+  FULL: ["We read the whole paper", "Methods, results and tables."],
   PART: ["We read part of the paper", "The parts that were free to open."],
   ABSTRACT: ["We read the abstract only", "The abstract is the short summary at the top of a paper. The full text was not free to open, so treat the detail with care."],
   "NOT READ": ["We could not open this one", "It is listed so you can check it yourself."],
@@ -115,8 +115,8 @@ export default function SourcePanel({ src, rest, quotes = [] }) {
             {s.limits && <p><b className="src-lab is-limit">What it cannot show</b> {g(s.limits, "limits")}</p>}
           </section>
         )}
-        {r && !s?.found && <p className="src-pending">Our plain summary of this source is still being checked against the source itself. Until it passes, you see only the record.</p>}
-        {r === null && !state.failed && !byline && !quotes.length && <p className="src-pending">We hold no fuller record for this link yet. The title above is the one this page gives it.</p>}
+        {r && !s?.found && <p className="src-pending">Our summary is still being checked, so you see only the record.</p>}
+        {r === null && !state.failed && !byline && !quotes.length && <p className="src-pending">No fuller record yet. The title is the one this page gives it.</p>}
         {state.failed && <p className="src-pending">The record did not load. The title above is the one this page gives it.</p>}
 
         {rest.length > 0 && (
@@ -153,7 +153,7 @@ export default function SourcePanel({ src, rest, quotes = [] }) {
           <a className="src-leave" href={src.url} target="_blank" rel="noopener noreferrer">
             {leave} <Icon name="external" size={16} />
           </a>
-          <p className="src-leave-note">Leaves Relish. Opens {host || "the publisher's site"} in a new tab.{/pubmed\.ncbi/.test(host) ? " PubMed is the public catalogue of medical papers; its page links on to the full article." : ""}</p>
+          <p className="src-leave-note">Leaves Relish. Opens {host || "the publisher's site"} in a new tab.</p>
           <button type="button" className="src-stay" onClick={closeSource}>Back to the page</button>
         </div>
       </div>

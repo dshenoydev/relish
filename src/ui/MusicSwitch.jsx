@@ -20,7 +20,7 @@ export default function MusicSwitch({ variant = "menu", className = "" }) {
     <button type="button" className={`rl-music-menu ${className}`} aria-pressed={on} aria-label={label} onClick={() => setMusic(!on)}>
       <Icon name="music" size={18} />
       <span>{on ? "Music: on" : "Music: off"}</span>
-      <small>{on ? now : "Quiet, one tune per page"}</small>
+      {on && <small>{now}</small>}
     </button>
   );
 }

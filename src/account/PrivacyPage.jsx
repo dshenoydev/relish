@@ -18,9 +18,8 @@ export default function PrivacyPage() {
     <div className="rl-page ac-page">
       <TopBar />
       <main className="rl-narrow ac-main">
-        <PageHead keepLede icon="info" kicker={{ real: "Privacy", cozy: "Your data" }}
-          title={{ real: "Privacy at Relish", cozy: "What we keep, and why" }}
-          lede={{ real: "What an account stores, why, where, and how to take it back.", cozy: "The short, honest version of what an account keeps and how you take it back." }} />
+        <PageHead keepLede icon="info"
+          title={{ real: "Privacy at Relish", cozy: "What we keep, and why" }} />
         <p className="ac-draft" role="note">DRAFT: the parts in [brackets] are still to be filled in and checked before accounts
           open. This page is not legal advice and makes no claim of compliance with any law.</p>
 

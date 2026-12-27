@@ -22,7 +22,7 @@ export function ArticleThumb({ a, big = false }) {
   const tag = (t) => <span className="ar-thumb-credit">{t}</span>;
   return (
     <span className={`ar-thumb${big ? " is-big" : ""}`} aria-hidden="true">
-      <W real={<>{plain}{photo?.credit && tag(photo.credit)}</>} cozy={<>{still || <span className="ar-thumb-plain"><WorldIcon name={kindIcon} size={big ? 38 : 28} /></span>}{still && tag("Illustration: made with Gemini")}</>} />
+      <W real={<>{plain}{photo?.credit && tag(photo.credit)}</>} cozy={<>{still || <span className="ar-thumb-plain"><WorldIcon name={kindIcon} size={big ? 38 : 28} /></span>}</>} />
     </span>
   );
 }

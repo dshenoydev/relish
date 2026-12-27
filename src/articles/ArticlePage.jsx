@@ -247,7 +247,7 @@ export default function ArticlePage() {
         <ArticleNudge slug={slug} />
         <AgentsCant />
         <DiyaBlock sensitive={sensitive} />
-        <p className="ar2-fine ar2-disclaim">Relish explains food; it doesn't diagnose or treat. If something here doesn't fit your body or your medicines, your doctor wins. Illustrations were made with Google Gemini from our own briefs; they decorate and claim nothing.</p>
+        <p className="ar2-fine ar2-disclaim">Relish explains food; it doesn't diagnose or treat. If something here doesn't fit your body or your medicines, your doctor wins.</p>
       </div>
     </main>,
   );

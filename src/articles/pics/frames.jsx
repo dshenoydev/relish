@@ -357,7 +357,7 @@ export const KIND_NAMES = Object.keys(KINDS);
 export default function Frame({ f, label, id }) {
   const K = KINDS[f.k] || Scene, H = heightOf(f), g = H - 40;
   return (
-    <svg className="pic-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} data-kind={f.k}>
+    <svg data-no-gloss="" className="pic-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} data-kind={f.k}>
       <defs><clipPath id={`${id}-c`}><rect width={W} height={H} rx="14" /></clipPath></defs>
       <g clipPath={`url(#${id}-c)`}>
         <rect width={W} height={H} fill="#F7E9D2" />

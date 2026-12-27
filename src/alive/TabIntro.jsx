@@ -180,7 +180,6 @@ export default function TabIntro({ id, n }) {
         <button type="button" onClick={() => { setOpen(true); setRun((x) => x + 1); }}><Icon name="play" size={16} /> <W real="Replay the intro" cozy="Play it again" /></button>
         {open && <button type="button" className="al-back" disabled={cur <= 0} onClick={() => stepRef.current(-1)}><W real="Back a caption" cozy="Back a bit" /></button>}
         {open && <button type="button" onClick={() => { setOpen(false); done(); }}><W real="Hide" cozy="Tuck it away" /></button>}
-        {open && hold && <span className="al-hold" aria-live="polite"><W real="Scroll to keep going" cozy="Scroll on, it's waiting" /></span>}
         {open && src && (
           <details className="al-strip-src"><summary>Where this comes from</summary>
             <ul>{src.map(([x, u]) => <li key={x}>{u ? <a href={u} {...(u.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{x}</a> : x}</li>)}</ul>

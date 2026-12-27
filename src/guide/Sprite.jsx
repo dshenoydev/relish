@@ -9,7 +9,8 @@ const Live3D = lazy(() => import("./three/Live3D.jsx"));   // three.js arrives o
 const FRAMES = { idle: 0, blink: 1, speak: 2, hop: 3, cheer: 4 };
 export const BODIES = Object.keys(META.bodies);
 export const COSTUMES = META.costumes;
-export const META_OF = (body) => META.bodies[body] || META.bodies.cardamom;
+// every 3D model is drawn by one camera, so they share one frame (feet line, tap box); only the block sprites differ
+export const META_OF = (body) => (has3D(body) ? META.bodies.cardamom : META.bodies[body] || META.bodies.cardamom);
 export const sheet = (body, costume) => has3D(body, costume) ? POSES_OF(body, costume) : `/guide/sprites/${BODIES.includes(body) ? body : "cardamom"}-${COSTUMES.includes(costume) ? costume : "none"}.webp`;
 
 export default function Sprite({ body = "cardamom", costume = "none", pose = "idle", size = 60, className = "", live = false }) {

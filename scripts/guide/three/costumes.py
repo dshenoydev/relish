@@ -1,6 +1,7 @@
 # The six costumes, as separate parts on the same skeleton (objects c_<name> in the body's file, hidden until worn).
 # Exec'd by build_body.py, so it shares its shape functions and mesh helpers. No brands, badges or team colours.
 RED, WHITE, DARK = lin("#cc3628"), lin("#f4f2ea"), lin("#26262a")
+GREEN = lin("#2f6b46")
 BLUE, BLUE2, YELLOW = lin("#2a6fdb"), lin("#1c56ac"), lin("#f2c230")
 TOP = P["cz"] + P["hz"]
 BRIM = 1.615          # hats and headbands start here: just above the highest the brows go
@@ -69,17 +70,17 @@ def climbing():
     ring("chalkrim", (b.x, b.y, b.z + 0.11), 0.082, 0.068, 0.022, WHITE, flat=True)
 
 def cricket():
-    dome("cap", BRIM + 0.02, 0.04, lambda k, th: WHITE if k > 0.04 else RED)
-    band("capband", BRIM + 0.035, 0.035, 0.048, lambda th: RED)
+    dome("cap", BRIM + 0.02, 0.062, lambda k, th: GREEN if k > 0.04 else WHITE)
+    band("capband", BRIM + 0.035, 0.035, 0.07, lambda th: WHITE)
     for name, dz in (("brimtop", 0.012), ("brimunder", -0.012)):
         verts, cols, grp = [], [], []
         for i in range(5):
             k = i / 4
             for j in range(17):
                 th = -1.05 + 2.1 * j / 16
-                p = at(th, BRIM + 0.015, 0.035)
+                p = at(th, BRIM + 0.015, 0.058)
                 p += Vector((0, -0.23 * k * math.cos(th * 1.45), -0.055 * k + dz))
-                verts.append(p); cols.append(WHITE if dz > 0 else lin("#c9c7bd")); grp.append(body_weights(BRIM))
+                verts.append(p); cols.append(GREEN if dz > 0 else lin("#1f4a30")); grp.append(body_weights(BRIM))
         make(name, verts, grid_faces(5, 17, False), cols, grp)
     hc = JOINTS["palm_R"]
     w = {"hand_R": 1}
@@ -92,11 +93,11 @@ def running():
     band("sweatband", BRIM + 0.02, 0.062, 0.022, lambda th: WHITE if abs(math.sin(th * 7)) < 0.2 else lin("#2fb06a"))
 
 def swimming():
-    dome("swimcap", BRIM, 0.028, lambda k, th: BLUE2 if k < 0.12 or abs(th) < 0.09 else BLUE)
+    dome("swimcap", BRIM, 0.046, lambda k, th: BLUE2 if k < 0.12 or abs(th) < 0.09 else BLUE)
     z = BRIM + 0.065
-    band("gstrap", z, 0.022, 0.05, lambda th: DARK)
+    band("gstrap", z, 0.022, 0.068, lambda th: DARK)
     for s in (-1, 1):
-        y = front_y(s * 0.14, z) - 0.075
+        y = front_y(s * 0.14, z) - 0.093
         ellipsoid("lens%d" % (s + 1), (s * 0.135, y + 0.012, z), (0.082, 0.034, 0.062), lin("#8fdcff"), body_weights(z), 16, 10)
         ring("goggle%d" % (s + 1), (s * 0.135, y, z), 0.092, 0.07, 0.022, DARK)
     zr = 0.53

@@ -1,8 +1,11 @@
 // What Sprite.jsx and Guide.jsx need to know without downloading three.js: does this body have a 3D model, can this
 // phone draw it, and does the reader want the old block sprite ("classic") or stillness.
-export const MODELS = ["cardamom", "cinnamon"];
+export const MODELS = ["cardamom", "staranise", "turmeric", "cinnamon", "cumin", "mustard", "chilli", "clove", "vanilla", "peppercorn", "laddoo", "jalebi", "mochi", "samosa", "popcorn", "pretzel"];
 /** the colour of the bits each body throws off (seeds, bark) */
-export const CRUMBS = { cardamom: "#9cc055", cinnamon: "#b8713e" };
+export const CRUMBS = {
+  cardamom: "#9cc055", staranise: "#e59a2c", turmeric: "#f4900f", cinnamon: "#b8713e", cumin: "#c9a66b", mustard: "#8e4526", chilli: "#c4301f", clove: "#a0602f",
+  vanilla: "#8a5a30", peppercorn: "#5a4433", laddoo: "#f7c038", jalebi: "#ffa630", mochi: "#f6a9bd", samosa: "#e9a843", popcorn: "#f6c64f", pretzel: "#c98038",
+};
 export const CLASSIC = "relish.guide.classic";
 export const WEARS = ["none", "boxing", "climbing", "cricket", "running", "swimming"];
 export const POSES_OF = (body, costume = "none") => `/guide/three/${body}${costume === "none" ? "" : "-" + costume}-poses.webp`;

@@ -1,199 +1,186 @@
 {
- "slug": "one-missed-day",
- "strips": {
-  "plan.0": {
-   "title": "Just eat normally",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Today: **normal lunch and dinner**.",
-     "items": [
-      {
-       "o": "c_plate",
-       "parts": [
+  "slug": "one-missed-day",
+  "strips": {
+    "plan.0": {
+      "title": "Just eat normally",
+      "frames": [
         {
-         "food": "rice",
-         "frac": 0.4
-        },
-        {
-         "food": "dal",
-         "frac": 0.3
-        },
-        {
-         "food": "veg",
-         "frac": 0.3
+          "k": "scene",
+          "cap": "Today: **normal lunch and dinner**.",
+          "items": [
+            {
+              "o": "c_plate",
+              "parts": [
+                {
+                  "food": "rice",
+                  "frac": 0.4
+                },
+                {
+                  "food": "dal",
+                  "frac": 0.3
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.3
+                }
+              ]
+            },
+            {
+              "o": "c_plate",
+              "parts": [
+                {
+                  "food": "roti",
+                  "frac": 0.4
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.3
+                },
+                {
+                  "food": "protein",
+                  "frac": 0.3
+                }
+              ]
+            }
+          ],
+          "join": "+",
+          "done": true
         }
-       ]
-      },
-      {
-       "o": "c_plate",
-       "parts": [
-        {
-         "food": "roti",
-         "frac": 0.4
-        },
-        {
-         "food": "veg",
-         "frac": 0.3
-        },
-        {
-         "food": "protein",
-         "frac": 0.3
-        }
-       ]
-      }
-     ],
-     "join": "+",
-     "done": true
-    }
-   ]
-  },
-  "plan.1": {
-   "title": "Same cue tomorrow",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Tomorrow, after your **morning chai**.",
-     "items": [
-      {
-       "o": "teacup",
-       "name": "chai"
-      },
-      {
-       "o": "c_plate",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.4
-        },
-        {
-         "food": "dal",
-         "frac": 0.5
-        }
-       ]
-      }
-     ],
-     "arrows": [
-      [
-       125,
-       195
       ]
-     ],
-     "done": true
-    }
-   ]
-  },
-  "plan.2": {
-   "title": "The tiny version",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Rushed? **Banana and boiled egg** counts.",
-     "items": [
-      {
-       "o": "clock",
-       "name": "rushed",
-       "time": ""
-      },
-      {
-       "o": "banana",
-       "name": "banana"
-      },
-      {
-       "o": "eggs",
-       "name": "boiled egg"
-      }
-     ],
-     "done": true
-    }
-   ]
-  },
-  "s0.0": {
-   "title": "One miss is fine",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Missed a day? **It isn't over**.",
-     "items": [
-      {
-       "o": "c_calendar",
-       "label": "Day 12",
-       "mark": "missed"
-      },
-      {
-       "o": "person",
-       "pose": "stand"
-      }
-     ]
-    }
-   ]
-  },
-  "s1.2": {
-   "title": "What the study found",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "On average **about 66 days**, not 21.",
-     "items": [
-      {
-       "o": "c_calendar",
-       "name": "21 days",
-       "label": "Day",
-       "mark": "21",
-       "cross": true
-      },
-      {
-       "o": "c_calendar",
-       "name": "about 66",
-       "label": "Day",
-       "mark": "66"
-      },
-      {
-       "o": "c_calendar",
-       "name": "early",
-       "label": "Day",
-       "mark": "12"
-      }
-     ]
-    }
-   ]
-  },
-  "s2.0": {
-   "title": "Make tomorrow easy",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Hang it on a **daily cue**.",
-     "items": [
-      {
-       "o": "teacup",
-       "name": "after chai"
-      },
-      {
-       "o": "c_notebook",
-       "title": "My cue",
-       "lines": [
-        "same time",
-        "same place"
-       ],
-       "name": "fixed cue"
-      },
-      {
-       "o": "c_plate",
-       "parts": [
+    },
+    "plan.1": {
+      "title": "Same cue tomorrow",
+      "frames": [
         {
-         "food": "protein",
-         "frac": 0.5
-        },
-        {
-         "food": "fruit",
-         "frac": 0.5
+          "k": "scene",
+          "cap": "Tomorrow, after your **morning chai**.",
+          "items": [
+            {
+              "o": "teacup",
+              "name": "chai"
+            },
+            {
+              "o": "c_plate",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.4
+                },
+                {
+                  "food": "dal",
+                  "frac": 0.5
+                }
+              ]
+            }
+          ],
+          "arrows": [
+            [
+              125,
+              195
+            ]
+          ],
+          "done": true
         }
-       ]
-      }
-     ]
+      ]
+    },
+    "plan.2": {
+      "title": "The tiny version",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "Rushed? **Banana and boiled egg** counts.",
+          "items": [
+            {
+              "o": "clock",
+              "name": "rushed",
+              "time": ""
+            },
+            {
+              "o": "banana",
+              "name": "banana"
+            },
+            {
+              "o": "eggs",
+              "name": "boiled egg"
+            }
+          ],
+          "done": true
+        }
+      ]
+    },
+    "s0.0": {
+      "title": "One miss is fine",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "Missed a day? **It isn't over**.",
+          "items": [
+            {
+              "o": "c_calendar",
+              "label": "Day 12",
+              "mark": "missed"
+            },
+            {
+              "o": "person",
+              "pose": "stand"
+            }
+          ]
+        }
+      ]
+    },
+    "s1.2": {
+      "title": "What the study found",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "On average **about 66 days**, not 21.",
+          "items": [
+            {
+              "o": "c_calendar",
+              "name": "21 days",
+              "label": "Day",
+              "mark": "21",
+              "cross": true
+            },
+            {
+              "o": "c_calendar",
+              "name": "about 66",
+              "label": "Day",
+              "mark": "66"
+            },
+            {
+              "o": "c_calendar",
+              "name": "early",
+              "label": "Day",
+              "mark": "12"
+            }
+          ]
+        }
+      ]
+    },
+    "s2.0": {
+      "title": "Make tomorrow easy",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "Hang it on a **daily cue**.",
+          "items": [
+            {
+              "o": "teacup",
+              "name": "after chai"
+            },
+            {
+              "o": "c_notebook",
+              "title": "My cue",
+              "lines": [
+                "same time",
+                "same place"
+              ],
+              "name": "fixed cue"
+            }
+          ]
+        }
+      ]
     }
-   ]
   }
- }
 }

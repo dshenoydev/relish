@@ -261,7 +261,7 @@ export default function NutrientPage() {
     return (
       <div className="rl-page np-page">
         <TopBar here="/nutrients" />
-        <PageHead icon="leaf" kicker="Nutrients" title="We don't have that one" lede={<>Try the <Link to="/nutrients">list of nutrients</Link>.</>} />
+        <PageHead keepLede icon="leaf" kicker="Nutrients" title="We don't have that one" lede={<>Try the <Link to="/nutrients">list of nutrients</Link>.</>} />
         <SiteFooter />
       </div>
     );
@@ -272,7 +272,7 @@ export default function NutrientPage() {
     return (
       <div className="rl-page np-page">
         <TopBar here="/nutrients" />
-        <PageHead icon="leaf" kicker={meta.classLabel} title={meta.name}
+        <PageHead keepLede icon="leaf" kicker={meta.classLabel} title={meta.name}
           lede={{ real: `This article comes out on ${fmtDate(meta.release)}.`, cozy: `This one's still in the oven: it comes out on ${fmtDate(meta.release)}.` }} />
         <main className="rl-narrow"><p><Link className="rl-btn is-ghost" to="/nutrients"><W real="All nutrients" cozy="See the ones that are out" /></Link></p></main>
         <SiteFooter />
@@ -283,7 +283,7 @@ export default function NutrientPage() {
   return (
     <div className="rl-page np-page">
       <TopBar here="/nutrients" />
-      <PageHead icon="leaf" kicker={n ? `${n.classLabel} · ${n.statusLabel}` : meta.classLabel} lede={meta.line}
+      <PageHead keepLede icon="leaf" kicker={n ? `${n.classLabel} · ${n.statusLabel}` : meta.classLabel} lede={meta.line}
         title={rcId ? <button type="button" className="rc-name" aria-expanded={ref} aria-controls={ref ? "rc-panel" : undefined} title="Tap the name to explore it card by card" onClick={() => setRef(!ref)}>{meta.name}<Icon name="chevron" size={20} /><span className="gl-vh"> : explore it card by card</span></button> : meta.name}>
         {!out && <p className="np-sched">Scheduled · {fmtDate(meta.release)}</p>}
       </PageHead>

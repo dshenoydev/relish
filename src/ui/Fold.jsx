@@ -12,13 +12,15 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 import PixelIcon, { PIXEL_NAMES } from "./PixelIcon.jsx";
 import { WorldIcon, w } from "./world.jsx";
+import { useInfo } from "./Info.jsx";
 import "./ui.css";
 
 // The page head: small kicker, serif title, one-line lede. `kicker`, `title` and `lede` may be { real, cozy } pairs
 // (src/ui/world.jsx); the icon swaps between a line icon (Grounded) and a pixel sprite (Approachable).
 // `stickers` is accepted for v1 call sites and ignored.
-export function PageHead({ icon, kicker, title, lede, children, className = "" }) {
-  const k = w(kicker), ti = w(title), l = w(lede);
+export function PageHead({ icon, kicker, title, lede, keepLede = false, children, className = "" }) {
+  const k = w(kicker), ti = w(title), l = w(lede), tuck = !!l && !keepLede;
+  const [infoButton, infoText] = useInfo(title, l);
   return (
     <header className={"rl-head " + className}>
       {k && (
@@ -27,10 +29,12 @@ export function PageHead({ icon, kicker, title, lede, children, className = "" }
             {icon && <span className="rl-head-badge" aria-hidden="true">{typeof icon === "string" ? <WorldIcon name={icon} size={16} /> : icon}</span>}
             <span>{k}</span>
           </p>
+          {tuck && infoButton}
         </div>
       )}
-      <h1 className="rl-head-title">{ti}</h1>
-      {l && <p className="rl-head-lede">{l}</p>}
+      {tuck && !k ? <div className="rl-head-titlerow"><h1 className="rl-head-title">{ti}</h1>{infoButton}</div> : <h1 className="rl-head-title">{ti}</h1>}
+      {tuck && infoText}
+      {l && keepLede && <p className="rl-head-lede">{l}</p>}
       {children}
     </header>
   );

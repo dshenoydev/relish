@@ -24,7 +24,7 @@ export default function DiyaPage() {
   return (
     <div className="rl-page diya">
       <TopBar here="/diya" />
-      <PageHead icon="user" kicker={{ real: "Work with Diya", cozy: D.kicker }} title={{ real: D.name, cozy: `Meet ${D.name.split(" ")[0]}` }}
+      <PageHead keepLede icon="user" kicker={{ real: "Work with Diya", cozy: D.kicker }} title={{ real: D.name, cozy: `Meet ${D.name.split(" ")[0]}` }}
         lede={{ real: D.role, cozy: D.invite }} />
       <main className="rl-narrow diya-main">
         <section className="diya-card" aria-label={D.name}>

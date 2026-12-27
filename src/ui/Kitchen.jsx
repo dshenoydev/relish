@@ -341,7 +341,7 @@ export default function KitchenTools({ a }) {
             </div>
           ))}
           {side && info && <Explain tool={info} onClose={() => setInfo(null)} />}
-          {side && <p className="ks-hint" aria-live="polite">{armed ? `${TOOLS.find((x) => x.id === armed).label} is on: click a line. Click it again to put it down.` : "Pick a tool, then click a line. Or pause on a line."}</p>}
+          {side && <p className="ks-hint" aria-live="polite">{armed ? `${TOOLS.find((x) => x.id === armed).label}: click a line` : ""}</p>}
           {side && batch.length > 0 && <p className="ks-batch"><b>Batch: {batch.length}</b> <button type="button" onClick={copy}>Copy</button> <button type="button" onClick={() => { clearBatch(); }}>Empty</button></p>}
           {msg && <p className="ks-hint" role="status">{msg}</p>}
         </aside>

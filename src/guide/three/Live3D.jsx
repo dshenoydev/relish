@@ -78,7 +78,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       stage.current = s;
       const attach = () => {
         release = s.attach(host.current, host);
-        const bx = Math.round(size * 0.12), top = Math.round(size * 0.4), bottom = Math.round(size * 0.06);
+        const bx = Math.round(size * 0.22), top = Math.round(size * 0.4), bottom = Math.round(size * 0.06);
         s.layout({ x: -bx, y: -top, w: size + bx * 2, h: size + top + bottom }, { x: bx, y: top, size });
         setReady(true); onReady?.(true);
       };

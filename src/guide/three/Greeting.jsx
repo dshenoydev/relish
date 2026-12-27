@@ -21,7 +21,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
   const host = useRef(null), bubble = useRef(null), stage = useRef(null), trick = useRef(null), busy = useRef(true), taps = useRef(0);
   const first = useRef(get(MET) !== "1");
   const h1Ref = useRef(null), release = useRef(null);
-  const arriveNow = useRef(null), width = useRef(0), later2 = useRef(0), gone = useRef(false);
+  const arriveNow = useRef(null), width = useRef(0), later2 = useRef(0), autoTimer = useRef(0), gone = useRef(false);
 
   /** the canvas round the guide where it stands */
   const rest = (h) => {
@@ -59,7 +59,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
         later(open, 260);
         set(MET, "1");
         // a first letter trick, once, if the reader is still just looking
-        later(() => auto(), 6500);
+        autoTimer.current = setTimeout(() => live && auto(), 6500);
       };
       if (!first.current || scrollY > h.y) { rest(h); s.play("hop"); later(() => { s.play("wave"); open(); }, 500); later(() => { busy.current = false; }, 2200); return; }
 
@@ -70,6 +70,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
       Object.assign(host.current.style, { left: "0px", top: `${top}px` });
       s.layout({ x: 0, y: 0, w: vw, h: H }, { x: vw + c, y: H, size: c });
       s.play("fly", { cut: true });
+      s.free(true);                                     // it comes in from off the side of the screen
       let t = 0, puff = 0, spin = 0, prevA = null, skidding = 0;
       const setAt = (p, lean) => {
         const L = 1.08 * unit;
@@ -97,7 +98,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
         setAt(p, lean);
         s.turn.y = inLoop ? -0.3 : -0.55 * Math.sign(q.x - p.x || 1);
         if ((puff += dt) > 0.09 && p.x < vw - 44) { puff = 0; burst(p.x - Math.cos(a) * c * 0.3, top + p.y + Math.sin(a) * c * 0.3, body, false, CRUMBS[body]); }
-        if (u >= 1) { skidding = 1e-3; s.stop("fly"); s.play("skid", { cut: false }); }
+        if (u >= 1) { skidding = 1e-3; s.stop("fly"); s.free(false); s.play("skid", { cut: false }); }
       });
       // any tap or key ends the entrance (the key still does whatever it does: nothing is swallowed)
       const skip = () => { if (s.owns(host)) { arrive(); skidding = 9; } };
@@ -113,7 +114,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
       if (pick.length) { played(); run("tug", pick[pick.length - 1]); }
     }
     return () => {
-      live = false; gone.current = true; timers.forEach(clearTimeout); clearTimeout(later2.current); off(); arriveNow.current = null;
+      live = false; gone.current = true; timers.forEach(clearTimeout); clearTimeout(later2.current); clearTimeout(autoTimer.current); off(); arriveNow.current = null;
       trick.current?.stop(); trick.current = null; release.current?.();
     };
   }, [body, costume]);
@@ -146,6 +147,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
     const s = stage.current, h = homeBeside(h1Ref.current);
     if (busy.current || !s) return;
     busy.current = true;
+    clearTimeout(autoTimer.current);     // one has played: the unprompted one must not start after it, cut short or not
     const other = kind === "juggle" ? letters(document.querySelector("main"), { want: WANT.juggle }).find((p) => p.el === pick.el && p.rect.left !== pick.rect.left) : null;
     const t = trick.current = perform(s, kind, pick, h, { body, other, onTap: tapped });
     await t.done;
@@ -158,6 +160,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
     tapped();
     const s = stage.current;
     if (!s || busy.current) return;
+    clearTimeout(autoTimer.current);
     s.wake(); s.play("giggle");
     const kind = TAPS[taps.current++ % TAPS.length];
     const all = letters(document.querySelector("main"), { want: WANT[kind] });
@@ -179,7 +182,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
   }, []);
 
   const answer = (walk) => {
-    clearTimeout(later2.current); cutTrick();
+    clearTimeout(later2.current); clearTimeout(autoTimer.current); cutTrick();
     const s = stage.current;
     setLeaving(true);
     if (!walk || !s) { s?.play("wave"); setTimeout(onRead, 650); return; }

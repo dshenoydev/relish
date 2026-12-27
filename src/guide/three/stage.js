@@ -7,8 +7,10 @@ import { loadGltf, loadWear, dress, makeCharacter, applyPose, addLights, setCost
 import { animator, touchWeight, TOUCH_END } from "./acts.js";
 import { cellCamera, VIEW } from "./frame.js";
 import { tooSlow } from "./support.js";
+import { span } from "./inside.js";
 
 let shared = null;
+const EDGE = 2;             // css px the body keeps from either side of the screen
 const WEAR_WAIT = 2500;     // ms the guide waits to arrive dressed; a slower costume goes on when it lands
 
 export async function getStage(body, costume = "none") {
@@ -31,11 +33,16 @@ function create() {
   let rect = { w: 1, h: 1 }, cell = { x: 0, y: 0, size: 1 }, slow = 0, frames = 0;
   const look = { x: 0, y: 0, tx: 0, ty: 0, until: 0 };
   const turn = { y: 0, x: 0, z: 0 };
+  let shift = 0;                            // px the body is slid sideways to keep it on screen
+  let slid = 0, clipped = false;            // how much of that is the canvas itself moved; canvas cut at the page's edge
+  let drawnAt = 0;                          // where the canvas was (unslid) when last drawn
+  let free = false;                         // true while it is meant to be off screen (flying in)
   let goal = null;                          // a spot the hand is going to: {S, x, y} canvas pixels, t0
-  const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) kick(); });
+  // (the margin: the notice arrives a frame late, so drawing starts again while the guide is still just off screen)
+  const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (visible) kick(); }, { rootMargin: "240px" });
   io?.observe(canvas);
 
-  const view = () => camera.setViewOffset(cell.size, cell.size, -cell.x, -cell.y, rect.w, rect.h);
+  const view = () => camera.setViewOffset(cell.size, cell.size, -cell.x - (shift - slid), -cell.y, rect.w, rect.h);
 
   function draw(now) {
     raf = 0;
@@ -44,7 +51,8 @@ function create() {
     const dozing = anim.busy.includes("doze");
     const gap = busy && !dozing ? 0 : dozing ? 90 : 33;
     raf = requestAnimationFrame(draw);
-    if (now - last < gap) return;
+    // (but at once if it is being carried sideways: how far to slide in from the edge depends on where it is)
+    if (now - last < gap && Math.abs(canvas.getBoundingClientRect().left - slid - drawnAt) < 0.5) return;
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     // a phone that cannot keep up while busy gets the pre-drawn poses from then on
     if (!gap && last && frames < 90) { frames++; if (now - last > 55) slow++; if (frames === 90 && slow > 60) tooSlow(); }
@@ -57,7 +65,33 @@ function create() {
     ch.group.rotation.set(turn.x, turn.y + (now < look.until ? look.x * 0.28 : 0), turn.z);
     view();
     if (goal) reach(now);
+    keepIn(dt);
+    drawnAt = canvas.getBoundingClientRect().left - slid;
     renderer.render(scene, camera);
+  }
+  // These wide bodies' arms are wider than the cell they are placed by, so near a side of the screen the body slides
+  // inward by as much as the pose needs: at once when it grows, gently back when it shrinks. The canvas itself moves
+  // when that cannot widen the page (nothing gets cut off by the canvas's own sides). Where it was trimmed to the page's
+  // width, or a letter game is placing things on the page through this canvas, only the picture inside it slides.
+  function keepIn(dt) {
+    let need = 0;
+    const s = !free && span(ch, camera);
+    if (s) {
+      const c = canvas.getBoundingClientRect(), k = c.width / rect.w || 1, vw = document.documentElement.clientWidth;
+      const at = (x) => c.left + (((x + 1) / 2) * rect.w - shift) * k;      // where it would be, not slid at all
+      const a = at(s[0]), b = at(s[1]);
+      if (a < EDGE) need = (EDGE - a) / k;
+      else if (b > vw - EDGE) need = (vw - EDGE - b) / k;
+      // further out than this is a body that is leaving on purpose
+      if (Math.abs(need) > cell.size * 0.45) need = 0;
+    }
+    let next = free || need * shift < 0 || Math.abs(need) >= Math.abs(shift) ? need : shift + (need - shift) * Math.min(1, dt * 1.5);
+    if (Math.abs(next) < 0.05) next = 0;
+    const move = !onFrame && (next > 0 || !clipped) ? next : 0;
+    if (next === shift && move === slid) return;
+    shift = next; slid = move;
+    canvas.style.translate = slid ? `${slid}px 0` : "";
+    view();
   }
   // The arm aimed at the goal and stretched to get there: these arms are short and the words are under its feet. The
   // forearm and hand slide out along the arm, which the soft skin follows.
@@ -111,12 +145,14 @@ function create() {
     },
     /** Move the canvas into `host` and take it over. Returns release(). */
     attach(host, who) {
-      owner = who; onFrame = null; goal = null; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0;
+      owner = who; onFrame = null; goal = null; shift = slid = 0; free = false; canvas.style.translate = ""; anim.clear(); turn.x = turn.y = turn.z = 0; look.until = 0;
       if (ch) ch.group.visible = true;
       host.appendChild(canvas); visible = true; kick();
       return () => { if (owner !== who) return; owner = null; onFrame = null; anim.clear(); cancelAnimationFrame(raf); raf = 0; canvas.remove(); };
     },
     owns: (who) => owner === who,
+    /** true: let the body be off the sides of the screen (the entrance) */
+    free(on) { free = on; },
     /** send the S hand to a canvas pixel; letGo() when the guide is off somewhere else */
     reachFor(S, x, y) { goal = { S, x, y, t0: performance.now() }; idleSince = performance.now(); kick(); },
     letGo() { goal = null; },
@@ -127,6 +163,7 @@ function create() {
       const wide = Math.min(box.w, Math.floor(document.documentElement.clientWidth - left));
       const changed = Math.round(wide) !== rect.w || Math.round(box.h) !== rect.h;
       rect = { w: Math.max(1, Math.round(wide)), h: Math.max(1, Math.round(box.h)) };
+      clipped = wide < box.w;
       cell = { ...cell, ...c };
       if (changed) {
         const big = rect.w * rect.h > 180000;

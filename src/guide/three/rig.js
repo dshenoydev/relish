@@ -90,7 +90,7 @@ export function makeCharacter(gltf, style = "clay") {
   return { group, model, bones, rest, mouth, shadow, extras };
 }
 
-const HATS = ["climbing", "cricket", "swimming"];
+const HATS = ["climbing", "cricket", "swimming", "music", "gardening"];
 /** Show the costume if it has arrived; until then (or if it never does) the plain body, stalk and all. */
 export function setCostume(ch, costume = "none") {
   ch.costume = costume;

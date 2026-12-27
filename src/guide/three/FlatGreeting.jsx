@@ -9,20 +9,36 @@ import { MET, get, set, homeBeside, flight, placeBubble, Bubble, Said, FLY } fro
 
 const IDLE = 0, BLINK = 1, HOP = 3, CHEER = 4;
 
+/** How far right the drawn body reaches, as a share of its square, over all the poses on the sheet. */
+function reachRight(img) {
+  try {
+    const cells = 5, c = 100, el = document.createElement("canvas");
+    el.width = c * cells; el.height = c;
+    const g = el.getContext("2d", { willReadFrequently: true });
+    g.drawImage(img, 0, 0, el.width, el.height);
+    const d = g.getImageData(0, 0, el.width, c).data;
+    let most = 0;
+    for (let j = 0; j < c; j++) for (let i = 0; i < el.width; i++) if (d[(j * el.width + i) * 4 + 3] > 200) most = Math.max(most, ((i % c) + 1) / c);
+    return most;
+  } catch { return 0; }
+}
+
 export default function FlatGreeting({ body, costume = "none", onWalk, onRead }) {
   const [home, setHome] = useState(null);
   const [say, setSay] = useState(null);
   const [leaving, setLeaving] = useState(false);
   const host = useRef(null), art = useRef(null), box = useRef(null), h1Ref = useRef(null), busy = useRef(true);
   const first = useRef(get(MET) !== "1");
-  const size = useRef(0), arriveNow = useRef(null), width = useRef(0);
+  const wideTo = useRef(0), size = useRef(0), arriveNow = useRef(null), width = useRef(0);
 
   const pose = (i) => { if (art.current) art.current.style.backgroundPosition = `${-i * size.current}px 0`; };
   const stand = (h) => {
     size.current = h.size;
     // cut at the page's right edge: an overhanging box would make the page scroll sideways
-    const wide = Math.min(h.size, document.documentElement.clientWidth - (h.x - scrollX));
-    Object.assign(host.current.style, { left: `${h.x}px`, top: `${h.y}px`, width: `${wide}px`, height: `${h.size}px`, transform: "", overflow: "clip" });
+    const vw = document.documentElement.clientWidth;
+    const x = Math.min(h.x, Math.floor(scrollX + vw - 2 - wideTo.current * h.size));     // a wide body stands further in
+    const wide = Math.min(h.size, vw - (x - scrollX));
+    Object.assign(host.current.style, { left: `${x}px`, top: `${h.y}px`, width: `${wide}px`, height: `${h.size}px`, transform: "", overflow: "clip" });
     Object.assign(art.current.style, { width: `${h.size}px`, height: `${h.size}px`, backgroundSize: `${h.size * 5}px ${h.size}px` });
   };
   const bounce = (keys, ms) => art.current?.animate(keys.map(([y, sx, sy, r = 0]) => ({ transform: `translateY(${y}px) rotate(${r}deg) scale(${sx}, ${sy})` })), { duration: ms, easing: "ease-out" });
@@ -39,6 +55,7 @@ export default function FlatGreeting({ body, costume = "none", onWalk, onRead })
       await img.decode().catch(() => {});
       if (!live) return;
       h1Ref.current = h1;
+      wideTo.current = reachRight(img);
       const h = homeBeside(h1), c = h.size;
       stand(h); setHome(h);
       art.current.style.backgroundImage = `url(${img.src})`;

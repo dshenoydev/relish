@@ -1,243 +1,243 @@
 {
- "slug": "should-you-bet-on-yourself",
- "strips": {
-  "plan.0": {
-   "title": "Bet on an action",
-   "frames": [
-    {
-     "k": "swap",
-     "out": {
-      "o": "c_notebook",
-      "title": "Number",
-      "lines": [
-       "on a scale"
-      ],
-      "name": "a number"
-     },
-     "in": [
-      {
-       "o": "c_notebook",
-       "title": "My bet",
-       "lines": [
-        "3 dinners",
-        "this week"
-       ],
-       "name": "3 home-cooked|dinners"
-      }
-     ],
-     "cap": "**Bet on doing**, never a scale number.",
-     "done": true
-    }
-   ]
-  },
-  "plan.1": {
-   "title": "Add a referee",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "person",
-       "name": "you",
-       "pose": "wave"
-      },
-      {
-       "o": "person",
-       "name": "friend",
-       "pose": "wave"
-      }
-     ],
-     "cap": "**Ask one friend** to be referee."
-    },
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_plate",
-       "name": "dinner",
-       "parts": [
+  "slug": "should-you-bet-on-yourself",
+  "strips": {
+    "plan.0": {
+      "title": "Bet on an action",
+      "frames": [
         {
-         "food": "dal",
-         "frac": 0.4
-        },
-        {
-         "food": "roti",
-         "frac": 0.3
-        },
-        {
-         "food": "veg",
-         "frac": 0.3
+          "k": "swap",
+          "out": {
+            "o": "c_notebook",
+            "title": "Number",
+            "lines": [
+              "on a scale"
+            ],
+            "name": "a number"
+          },
+          "in": [
+            {
+              "o": "c_notebook",
+              "title": "My bet",
+              "lines": [
+                "3 dinners",
+                "this week"
+              ],
+              "name": "3 home-cooked|dinners"
+            }
+          ],
+          "cap": "**Bet on doing**, never a scale number.",
+          "done": true
         }
-       ]
-      },
-      {
-       "o": "c_phone",
-       "name": "to friend",
-       "title": "Photo",
-       "lines": [
-        "tonight's",
-        "dinner"
-       ],
-       "icon": "camera"
-      }
-     ],
-     "cap": "Send **a photo** of each dinner.",
-     "arrows": [
-      [
-       118,
-       198
       ]
-     ],
-     "done": true
-    }
-   ]
-  },
-  "plan.2": {
-   "title": "Lost the bet?",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "money",
-       "name": "pay up"
-      }
-     ],
-     "cap": "Lost? **Pay up**."
     },
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_plate",
-       "name": "next meal",
-       "parts": [
+    "plan.1": {
+      "title": "Add a referee",
+      "frames": [
         {
-         "food": "dal",
-         "frac": 0.4
+          "k": "scene",
+          "items": [
+            {
+              "o": "person",
+              "name": "you",
+              "pose": "wave"
+            },
+            {
+              "o": "person",
+              "name": "friend",
+              "pose": "wave"
+            }
+          ],
+          "cap": "**Ask one friend** to be referee."
         },
         {
-         "food": "rice",
-         "frac": 0.3
-        },
-        {
-         "food": "veg",
-         "frac": 0.3
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "dinner",
+              "parts": [
+                {
+                  "food": "dal",
+                  "frac": 0.4
+                },
+                {
+                  "food": "roti",
+                  "frac": 0.3
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.3
+                }
+              ]
+            },
+            {
+              "o": "c_phone",
+              "name": "referee",
+              "title": "Photo",
+              "lines": [
+                "tonight's",
+                "dinner"
+              ],
+              "icon": "camera"
+            }
+          ],
+          "cap": "Send **a photo** of each dinner.",
+          "arrows": [
+            [
+              118,
+              198
+            ]
+          ],
+          "done": true
         }
-       ]
-      }
-     ],
-     "cap": "Then **next meal as normal**.",
-     "done": true
+      ]
+    },
+    "plan.2": {
+      "title": "Lost the bet?",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "money",
+              "name": "pay up"
+            }
+          ],
+          "cap": "Lost? **Pay up**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "next meal",
+              "parts": [
+                {
+                  "food": "dal",
+                  "frac": 0.4
+                },
+                {
+                  "food": "rice",
+                  "frac": 0.3
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.3
+                }
+              ]
+            }
+          ],
+          "cap": "Then **next meal as normal**.",
+          "done": true
+        }
+      ]
+    },
+    "s0.3": {
+      "title": "A small effect",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_notebook",
+              "title": "Aids only",
+              "lines": [
+                "0.5% quit",
+                "6 months"
+              ],
+              "name": "free aids"
+            },
+            {
+              "o": "c_notebook",
+              "title": "Aids + $600",
+              "lines": [
+                "2.9% quit",
+                "6 months"
+              ],
+              "name": "account"
+            }
+          ],
+          "cap": "Smokers: it helps **a little**, 2.9% vs 0.5%."
+        }
+      ]
+    },
+    "s1.0": {
+      "title": "Bet on doing",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_notebook",
+              "name": "action",
+              "title": "My bet",
+              "lines": [
+                "3 dinners",
+                "this week"
+              ],
+              "tick": true
+            },
+            {
+              "o": "c_notebook",
+              "name": "action",
+              "title": "My bet",
+              "lines": [
+                "walk after",
+                "lunch"
+              ],
+              "tick": true
+            },
+            {
+              "o": "c_notebook",
+              "name": "not this",
+              "title": "Scale",
+              "lines": [
+                "a number"
+              ],
+              "cross": true
+            }
+          ],
+          "cap": "Bet on **actions you control**, never the scale."
+        }
+      ]
+    },
+    "s2.0": {
+      "title": "When not to bet",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_notebook",
+              "title": "Skip bets",
+              "lines": [
+                "eating",
+                "disorder"
+              ]
+            },
+            {
+              "o": "c_notebook",
+              "name": "to make up",
+              "title": "Skip bets",
+              "lines": [
+                "skip meals,",
+                "over-exercise"
+              ]
+            },
+            {
+              "o": "c_phone",
+              "name": "ANAD|helpline",
+              "title": "ANAD",
+              "lines": [
+                "1-888-",
+                "375-7767"
+              ],
+              "icon": "call"
+            }
+          ],
+          "cap": "**Skip bets** with that history or habit. Call ANAD."
+        }
+      ]
     }
-   ]
-  },
-  "s0.3": {
-   "title": "A small effect",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_notebook",
-       "title": "Aids only",
-       "lines": [
-        "0.5% quit",
-        "6 months"
-       ],
-       "name": "free aids"
-      },
-      {
-       "o": "c_notebook",
-       "title": "Aids + $600",
-       "lines": [
-        "2.9% quit",
-        "6 months"
-       ],
-       "name": "account"
-      }
-     ],
-     "cap": "Smokers: it helps **a little**, 2.9% vs 0.5%."
-    }
-   ]
-  },
-  "s1.0": {
-   "title": "Bet on doing",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_notebook",
-       "name": "action",
-       "title": "My bet",
-       "lines": [
-        "3 dinners",
-        "this week"
-       ],
-       "tick": true
-      },
-      {
-       "o": "c_notebook",
-       "name": "action",
-       "title": "My bet",
-       "lines": [
-        "walk after",
-        "lunch"
-       ],
-       "tick": true
-      },
-      {
-       "o": "c_notebook",
-       "name": "not this",
-       "title": "Scale",
-       "lines": [
-        "a number"
-       ],
-       "cross": true
-      }
-     ],
-     "cap": "Bet on **actions you control**, never the scale."
-    }
-   ]
-  },
-  "s2.0": {
-   "title": "When not to bet",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_notebook",
-       "title": "Skip bets",
-       "lines": [
-        "eating",
-        "disorder"
-       ]
-      },
-      {
-       "o": "c_notebook",
-       "name": "to make up",
-       "title": "Skip bets",
-       "lines": [
-        "skip meals,",
-        "over-exercise"
-       ]
-      },
-      {
-       "o": "c_phone",
-       "name": "ANAD|helpline",
-       "title": "ANAD",
-       "lines": [
-        "1-888-",
-        "375-7767"
-       ],
-       "icon": "call"
-      }
-     ],
-     "cap": "**Skip bets** with that history or habit. Call ANAD."
-    }
-   ]
   }
- }
 }

@@ -82,7 +82,8 @@ export function makeCharacter(gltf, style = "clay") {
     const name = o.material?.name;
     if (name === "eye") o.material = new MeshStandardMaterial({ name, vertexColors: true, roughness: 0.16, metalness: 0 });
     else if (name === "mouth") { o.material = new MeshStandardMaterial({ name, vertexColors: true, roughness: 0.6, side: DoubleSide }); mouth = o; }
-    else if (name === "skin") o.material = softEdge(new MeshStandardMaterial({ name, vertexColors: true, roughness: st.rough, metalness: 0 }), st.rim, st.sheen);
+    // both sides: the thin parts of a costume (book pages) are flat sheets, some built facing away (costumes_b.py _slab)
+    else if (name === "skin") o.material = softEdge(new MeshStandardMaterial({ name, vertexColors: true, roughness: st.rough, metalness: 0, side: DoubleSide }), st.rim, st.sheen);
   });
   const group = new Group(); group.add(model);
   const shadow = new Mesh(new PlaneGeometry(1.7, 0.42), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));

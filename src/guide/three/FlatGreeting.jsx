@@ -52,7 +52,8 @@ export default function FlatGreeting({ body, costume = "none", onWalk, onRead })
       if (!h1) return;
       await document.fonts?.ready;
       const img = new Image(); img.src = sheet(body, costume);
-      await img.decode().catch(() => {});
+      // a costume's picture that does not arrive: the bare guide says hello, never an empty spot
+      await img.decode().catch(() => { img.src = sheet(body, "none"); return img.decode().catch(() => {}); });
       if (!live) return;
       h1Ref.current = h1;
       wideTo.current = reachRight(img);

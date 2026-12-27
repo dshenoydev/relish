@@ -1,6 +1,6 @@
 // The guide's picture: one voxel sheet per body and costume (scripts/guide/sprite/, rendered with three.js), five poses
 // in a row: idle, blink, speak, hop, cheer. Movement is done by the parent with transforms, so calm mode can switch it off.
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import META from "./sprites.json";
 import { has3D, canLive, isStill, POSES_OF, WEARS } from "./three/support.js";
 
@@ -17,9 +17,19 @@ export const sheet = (body, costume) => has3D(body, costume) ? POSES_OF(body, co
 export default function Sprite({ body = "cardamom", costume = "none", pose = "idle", size = 60, className = "", live = false }) {
   const i = FRAMES[pose] ?? 0;
   const [drawn, setDrawn] = useState(false);
+  // a costume's picture that does not arrive: the bare guide stands there, never an empty spot
+  const [lost, setLost] = useState("");
+  const wanted = sheet(body, costume), url = lost === wanted ? sheet(body, "none") : wanted;
+  useEffect(() => {
+    if (costume === "none") return undefined;
+    const img = new Image();
+    img.onerror = () => setLost(wanted);
+    img.src = wanted;
+    return () => { img.onerror = null; };
+  }, [wanted, costume]);
   const flat = (
     <span className={`gd-sprite-art ${className}`.trim()} aria-hidden="true"
-      style={{ width: size, height: size, backgroundImage: `url(${sheet(body, costume)})`, backgroundSize: `${size * 5}px ${size}px`, backgroundPosition: `${-i * size}px 0` }} />
+      style={{ width: size, height: size, backgroundImage: `url(${url})`, backgroundSize: `${size * 5}px ${size}px`, backgroundPosition: `${-i * size}px 0` }} />
   );
   if (!live || !has3D(body, costume) || !canLive() || isStill()) return flat;
   return (

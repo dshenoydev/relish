@@ -1,291 +1,323 @@
 {
- "slug": "protein-spread-or-total",
- "strips": {
-  "plan.0": {
-   "title": "Protein at breakfast",
-   "frames": [
-    {
-     "k": "choose",
-     "cap": "**Add protein** to breakfast",
-     "items": [
-      {
-       "o": "eggs",
-       "name": "eggs"
-      },
-      {
-       "o": "bowl",
-       "name": "dahi",
-       "fill": "dahi",
-       "heap": false
-      },
-      {
-       "o": "paratha",
-       "name": "besan chilla"
-      }
-     ],
-     "join": "or",
-     "done": true
-    }
-   ]
-  },
-  "plan.1": {
-   "title": "A palm of protein",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**Palm-sized protein**, every lunch",
-     "items": [
-      {
-       "o": "c_plate",
-       "name": "lunch",
-       "parts": [
+  "slug": "protein-spread-or-total",
+  "strips": {
+    "plan.0": {
+      "title": "Protein at breakfast",
+      "frames": [
         {
-         "food": "protein",
-         "frac": 0.25
-        },
-        {
-         "food": "veg",
-         "frac": 0.5
-        },
-        {
-         "food": "roti",
-         "frac": 0.25
+          "k": "choose",
+          "cap": "**Add protein** to breakfast",
+          "items": [
+            {
+              "o": "eggs",
+              "name": "eggs"
+            },
+            {
+              "o": "bowl",
+              "name": "dahi",
+              "fill": "dahi",
+              "heap": false
+            },
+            {
+              "o": "paratha",
+              "name": "besan chilla"
+            }
+          ],
+          "join": "or",
+          "done": true
         }
-       ]
-      },
-      {
-       "o": "paneer",
-       "name": "palm-sized"
-      }
-     ]
-    },
-    {
-     "k": "scene",
-     "cap": "**Same on every dinner plate**",
-     "items": [
-      {
-       "o": "moon",
-       "name": "dinner"
-      },
-      {
-       "o": "c_plate",
-       "name": "dinner",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.25
-        },
-        {
-         "food": "veg",
-         "frac": 0.5
-        },
-        {
-         "food": "rice",
-         "frac": 0.25
-        }
-       ]
-      }
-     ],
-     "done": true
-    }
-   ]
-  },
-  "plan.2": {
-   "title": "Big dinner, fine",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Big protein dinner? **Enjoy it**",
-     "items": [
-      {
-       "o": "c_plate",
-       "name": "big dinner",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.5
-        },
-        {
-         "food": "veg",
-         "frac": 0.25
-        },
-        {
-         "food": "roti",
-         "frac": 0.25
-        }
-       ],
-       "s": 1.3
-      },
-      {
-       "o": "person",
-       "name": "enjoy",
-       "pose": "sit"
-      }
-     ]
-    },
-    {
-     "k": "scene",
-     "cap": "**Nothing to fix** tomorrow",
-     "items": [
-      {
-       "o": "sun",
-       "name": "tomorrow"
-      },
-      {
-       "o": "c_notebook",
-       "name": "tomorrow",
-       "title": "To fix",
-       "lines": [
-        "nothing"
-       ]
-      }
-     ],
-     "done": true
-    }
-   ]
-  },
-  "s2.2": {
-   "title": "Who should spread",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**Older or small eater? Spread it**",
-     "items": [
-      {
-       "o": "c_plate",
-       "name": "breakfast",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.25
-        }
-       ]
-      },
-      {
-       "o": "c_plate",
-       "name": "lunch",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.25
-        }
-       ]
-      },
-      {
-       "o": "c_plate",
-       "name": "dinner",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.25
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  "s0.1": {
-   "title": "The case for spreading",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "One small study: **even meals** built more",
-     "items": [
-      {
-       "o": "c_plate",
-       "name": "breakfast",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.25
-        }
-       ]
-      },
-      {
-       "o": "c_plate",
-       "name": "lunch",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.25
-        }
-       ]
-      },
-      {
-       "o": "c_plate",
-       "name": "dinner",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.25
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  "s1.1": {
-   "title": "Total wins",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "The **30 g limit** is a myth",
-     "items": [
-      {
-       "o": "c_notebook",
-       "title": "30 g limit",
-       "lines": [
-        "a myth"
-       ]
-      },
-      {
-       "o": "person",
-       "name": "after exercise:|100 g beat 25 g",
-       "pose": "lift"
-      }
-     ]
-    }
-   ]
-  },
-  "s2.0": {
-   "title": "One anchor meal",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "**Total first**, then one rich meal",
-     "items": [
-      {
-       "o": "c_notebook",
-       "title": "First",
-       "lines": [
-        "day total"
-       ]
-      },
-      {
-       "o": "c_plate",
-       "name": "one protein-|rich meal",
-       "parts": [
-        {
-         "food": "protein",
-         "frac": 0.5
-        },
-        {
-         "food": "veg",
-         "frac": 0.25
-        }
-       ]
-      }
-     ],
-     "arrows": [
-      [
-       122,
-       192
       ]
-     ]
+    },
+    "plan.1": {
+      "title": "A palm of protein",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**Palm-sized protein**, every lunch",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "lunch",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.5
+                },
+                {
+                  "food": "roti",
+                  "frac": 0.25
+                }
+              ]
+            },
+            {
+              "o": "paneer",
+              "name": "palm-sized"
+            }
+          ]
+        },
+        {
+          "k": "scene",
+          "cap": "**Same on every dinner plate**",
+          "items": [
+            {
+              "o": "moon",
+              "name": "dinner"
+            },
+            {
+              "o": "c_plate",
+              "name": "dinner",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.5
+                },
+                {
+                  "food": "rice",
+                  "frac": 0.25
+                }
+              ]
+            }
+          ],
+          "done": true
+        }
+      ]
+    },
+    "plan.2": {
+      "title": "Big dinner, fine",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "Big protein dinner? **Enjoy it**",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "big dinner",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.5
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.25
+                },
+                {
+                  "food": "roti",
+                  "frac": 0.25
+                }
+              ],
+              "s": 1.3
+            },
+            {
+              "o": "person",
+              "name": "enjoy",
+              "pose": "sit"
+            }
+          ]
+        },
+        {
+          "k": "scene",
+          "cap": "**Nothing to fix** tomorrow",
+          "items": [
+            {
+              "o": "sun",
+              "name": "tomorrow"
+            },
+            {
+              "o": "c_notebook",
+              "name": "tomorrow",
+              "title": "To fix",
+              "lines": [
+                "nothing"
+              ]
+            }
+          ],
+          "done": true
+        }
+      ]
+    },
+    "s2.2": {
+      "title": "Who should spread",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**Older or small eater? Spread it**",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "breakfast",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                }
+              ]
+            },
+            {
+              "o": "c_plate",
+              "name": "lunch",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                }
+              ]
+            },
+            {
+              "o": "c_plate",
+              "name": "dinner",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "s0.1": {
+      "title": "The case for spreading",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "One small study: **even meals** built more",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "breakfast",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                }
+              ]
+            },
+            {
+              "o": "c_plate",
+              "name": "lunch",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                }
+              ]
+            },
+            {
+              "o": "c_plate",
+              "name": "dinner",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.25
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "s1.1": {
+      "title": "Total wins",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "The **30 g limit** is a myth",
+          "items": [
+            {
+              "o": "c_notebook",
+              "title": "30 g limit",
+              "lines": [
+                "a myth"
+              ]
+            },
+            {
+              "o": "person",
+              "name": "after exercise:|100 g beat 25 g",
+              "pose": "lift"
+            }
+          ]
+        }
+      ]
+    },
+    "s2.0": {
+      "title": "One anchor meal",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "**Total first**, then one rich meal",
+          "items": [
+            {
+              "o": "c_notebook",
+              "title": "First",
+              "lines": [
+                "day total"
+              ]
+            },
+            {
+              "o": "c_plate",
+              "name": "one protein-|rich meal",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.5
+                },
+                {
+                  "food": "veg",
+                  "frac": 0.25
+                }
+              ]
+            }
+          ],
+          "arrows": [
+            [
+              122,
+              192
+            ]
+          ]
+        }
+      ]
+    },
+    "s1.3": {
+      "title": "Limited evidence",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Spread it evenly?",
+          "reply": "Evidence is limited",
+          "to": {
+            "o": "bubble",
+            "name": "the review"
+          },
+          "cap": "The spread evidence is **limited and inconsistent**; total protein matters most.",
+          "done": true
+        }
+      ]
+    },
+    "s1.2": {
+      "title": "Timing trials",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Eat it around the workout?",
+          "reply": "Total counted, no difference",
+          "to": {
+            "o": "bubble",
+            "name": "the trial"
+          },
+          "cap": "Once total protein counted, **timing made no difference**.",
+          "done": true
+        }
+      ]
     }
-   ]
   }
- }
 }

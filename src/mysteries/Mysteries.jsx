@@ -268,10 +268,10 @@ export default function Mysteries() {
         {view.k === "mystery" && <Mystery key={m.id} m={m} twin={t} onTwin={() => { setView({ i: view.i, k: "twin" }); window.scrollTo(0, 0); }} />}
         {view.k === "twin" && <Twin key={t.id} t={t} onMystery={() => { setView({ i: view.i, k: "mystery" }); window.scrollTo(0, 0); }} />}
         <TopicMap />
-        <Fold title={`Coming next: ${D.more.length} more on the shortlist`} preview="Leads checked once by a second reader; not yet researched in full" level={3}>
+        {D.more.length > 0 && <Fold title={`Coming next: ${D.more.length} more on the shortlist`} preview="Leads checked once by a second reader; not yet researched in full" level={3}>
           <p className="my-note">The label shows what the second reader found when trying to explain each one away.</p>
           <ul className="my-more">{D.more.map((x) => <li key={x.id}><span className={"my-tag " + (x.kind === "breakthrough" ? "b" : "m")}>{x.kind === "breakthrough" ? "solved" : x.status.toLowerCase()}</span> {x.question} <small>(how sure: {x.howSure}{x.fullQuestion ? "; full question: " + x.fullQuestion : ""})</small></li>)}</ul>
-        </Fold>
+        </Fold>}
       </main>
     </div>
   );

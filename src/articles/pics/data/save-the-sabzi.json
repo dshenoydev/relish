@@ -1,230 +1,292 @@
 {
- "slug": "save-the-sabzi",
- "strips": {
-  "plan.0": {
-   "title": "Crisper before shopping",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Thursday: **open the crisper first**",
-     "items": [
-      {
-       "o": "c_calendar",
-       "label": "Thursday",
-       "mark": "rescue"
-      },
-      {
-       "o": "c_fridge",
-       "name": "crisper|first",
-       "open": true
-      }
-     ],
-     "arrows": [
-      [
-       92,
-       122
+  "slug": "save-the-sabzi",
+  "strips": {
+    "plan.0": {
+      "title": "Crisper before shopping",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "Thursday: **open the crisper first**",
+          "items": [
+            {
+              "o": "c_calendar",
+              "label": "Thursday",
+              "mark": "rescue"
+            },
+            {
+              "o": "c_fridge",
+              "name": "crisper|first",
+              "open": true
+            }
+          ],
+          "arrows": [
+            [
+              92,
+              122
+            ]
+          ]
+        },
+        {
+          "k": "scene",
+          "cap": "**Cook the oldest** that night",
+          "items": [
+            {
+              "o": "tomato",
+              "name": "soft|tomato"
+            },
+            {
+              "o": "greens",
+              "name": "tired|greens"
+            },
+            {
+              "o": "pot",
+              "name": "cook tonight"
+            }
+          ],
+          "arrows": [
+            [
+              190,
+              224
+            ]
+          ],
+          "done": true
+        }
       ]
-     ]
     },
-    {
-     "k": "scene",
-     "cap": "**Cook the oldest** that night",
-     "items": [
-      {
-       "o": "tomato",
-       "name": "soft|tomato"
-      },
-      {
-       "o": "greens",
-       "name": "tired|greens"
-      },
-      {
-       "o": "pot",
-       "name": "cook tonight"
-      }
-     ],
-     "arrows": [
-      [
-       190,
-       224
+    "plan.1": {
+      "title": "Blanch, then freeze",
+      "frames": [
+        {
+          "k": "heat",
+          "cap": "**Dunk palak** in boiling water",
+          "vessel": "pot",
+          "fill": "water",
+          "flame": "on",
+          "add": [
+            {
+              "o": "greens",
+              "name": "palak"
+            }
+          ],
+          "tag": "boiling"
+        },
+        {
+          "k": "scene",
+          "cap": "**Cool fast**, then squeeze",
+          "items": [
+            {
+              "o": "bowl",
+              "name": "cool fast",
+              "fill": "water",
+              "big": true,
+              "heap": false
+            },
+            {
+              "o": "greens",
+              "name": "squeeze"
+            }
+          ],
+          "arrows": [
+            [
+              128,
+              192
+            ]
+          ]
+        },
+        {
+          "k": "scene",
+          "cap": "Freeze in **handfuls**",
+          "items": [
+            {
+              "o": "bag",
+              "name": "handfuls",
+              "label": "Palak",
+              "color": "#8FB36A"
+            },
+            {
+              "o": "freezer",
+              "name": "freezer"
+            }
+          ],
+          "arrows": [
+            [
+              128,
+              190
+            ]
+          ],
+          "done": true
+        }
       ]
-     ],
-     "done": true
-    }
-   ]
-  },
-  "plan.1": {
-   "title": "Blanch, then freeze",
-   "frames": [
-    {
-     "k": "heat",
-     "cap": "**Dunk palak** in boiling water",
-     "vessel": "pot",
-     "fill": "water",
-     "flame": "on",
-     "add": [
-      {
-       "o": "greens",
-       "name": "palak"
-      }
-     ],
-     "tag": "boiling"
     },
-    {
-     "k": "scene",
-     "cap": "**Cool fast**, then squeeze",
-     "items": [
-      {
-       "o": "bowl",
-       "name": "cool fast",
-       "fill": "water",
-       "big": true,
-       "heap": false
-      },
-      {
-       "o": "greens",
-       "name": "squeeze"
-      }
-     ],
-     "arrows": [
-      [
-       128,
-       192
+    "plan.2": {
+      "title": "Buy for four",
+      "frames": [
+        {
+          "k": "swap",
+          "cap": "Buy vegetables for **four dinners**",
+          "out": {
+            "o": "c_calendar",
+            "name": "7 dinners",
+            "label": "Dinners",
+            "mark": "7"
+          },
+          "in": [
+            {
+              "o": "c_calendar",
+              "name": "4 dinners",
+              "label": "Dinners",
+              "mark": "4"
+            }
+          ],
+          "done": true
+        }
       ]
-     ]
     },
-    {
-     "k": "scene",
-     "cap": "Freeze in **handfuls**",
-     "items": [
-      {
-       "o": "bag",
-       "name": "handfuls",
-       "label": "Palak",
-       "color": "#8FB36A"
-      },
-      {
-       "o": "freezer",
-       "name": "freezer"
-      }
-     ],
-     "arrows": [
-      [
-       128,
-       190
+    "s0.1": {
+      "title": "The 20-minute rescue",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "Wilted greens: **ice water, 15–20 min**",
+          "items": [
+            {
+              "o": "greens",
+              "name": "slice"
+            },
+            {
+              "o": "bowl",
+              "name": "ice water|15–20 min",
+              "fill": "water",
+              "big": true,
+              "heap": false
+            },
+            {
+              "o": "greens",
+              "name": "slime, mold,|discoloured? bin it",
+              "cross": true
+            }
+          ],
+          "arrows": [
+            [
+              92,
+              122
+            ]
+          ]
+        }
       ]
-     ],
-     "done": true
-    }
-   ]
-  },
-  "plan.2": {
-   "title": "Buy for four",
-   "frames": [
-    {
-     "k": "swap",
-     "cap": "Buy vegetables for **four dinners**",
-     "out": {
-      "o": "c_calendar",
-      "name": "7 dinners",
-      "label": "Dinners",
-      "mark": "7"
-     },
-     "in": [
-      {
-       "o": "c_calendar",
-       "name": "4 dinners",
-       "label": "Dinners",
-       "mark": "4"
-      }
-     ],
-     "done": true
-    }
-   ]
-  },
-  "s0.1": {
-   "title": "The 20-minute rescue",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Wilted greens: **ice water, 15–20 min**",
-     "items": [
-      {
-       "o": "greens",
-       "name": "slice"
-      },
-      {
-       "o": "bowl",
-       "name": "ice water|15–20 min",
-       "fill": "water",
-       "big": true,
-       "heap": false
-      },
-      {
-       "o": "greens",
-       "name": "slime, mold,|discoloured? bin it",
-       "cross": true
-      }
-     ],
-     "arrows": [
-      [
-       92,
-       122
+    },
+    "s1.2": {
+      "title": "The freezer is hero",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "One study: frozen food, **less waste**",
+          "items": [
+            {
+              "o": "greens",
+              "name": "veg"
+            },
+            {
+              "o": "freezer",
+              "name": "freezer"
+            },
+            {
+              "o": "money",
+              "name": "less waste",
+              "label": "$"
+            }
+          ],
+          "arrows": [
+            [
+              92,
+              122
+            ]
+          ]
+        }
       ]
-     ]
-    }
-   ]
-  },
-  "s1.2": {
-   "title": "The freezer is hero",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "One study: frozen food, **less waste**",
-     "items": [
-      {
-       "o": "greens",
-       "name": "veg"
-      },
-      {
-       "o": "freezer",
-       "name": "freezer"
-      },
-      {
-       "o": "money",
-       "name": "less waste",
-       "label": "$"
-      }
-     ],
-     "arrows": [
-      [
-       92,
-       122
+    },
+    "s2.2": {
+      "title": "Next week, easier",
+      "frames": [
+        {
+          "k": "scene",
+          "cap": "Buy for **four dinners**, not seven",
+          "items": [
+            {
+              "o": "shopbag",
+              "name": "4 dinners"
+            },
+            {
+              "o": "c_calendar",
+              "name": "not 7",
+              "label": "Dinners",
+              "mark": "4"
+            }
+          ]
+        }
       ]
-     ]
+    },
+    "s0.2": {
+      "title": "Soft tomatoes",
+      "frames": [
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "#BFE3F2",
+          "flame": "on",
+          "tag": "30 seconds",
+          "add": [
+            {
+              "o": "legumes",
+              "name": "soft tomatoes"
+            }
+          ],
+          "cap": "Dip soft tomatoes in boiling water for **30 seconds**, then core and peel.",
+          "done": true
+        }
+      ]
+    },
+    "s0.3": {
+      "title": "Fading herbs",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "herb",
+              "name": "dhania"
+            },
+            {
+              "o": "c_fridge",
+              "name": "freezer"
+            }
+          ],
+          "join": "+",
+          "cap": "Fading herbs: wash, dry, and **freeze** them.",
+          "done": true
+        }
+      ]
+    },
+    "s2.1": {
+      "title": "Cook the oldest first",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "tub",
+              "name": "soft tomatoes"
+            },
+            {
+              "o": "pot",
+              "name": "tonight's dal"
+            }
+          ],
+          "join": "+",
+          "cap": "Cook the **soft tomatoes** and tired greens first.",
+          "done": true
+        }
+      ]
     }
-   ]
-  },
-  "s2.2": {
-   "title": "Next week, easier",
-   "frames": [
-    {
-     "k": "scene",
-     "cap": "Buy for **four dinners**, not seven",
-     "items": [
-      {
-       "o": "shopbag",
-       "name": "4 dinners"
-      },
-      {
-       "o": "c_calendar",
-       "name": "not 7",
-       "label": "Dinners",
-       "mark": "4"
-      }
-     ]
-    }
-   ]
   }
- }
 }

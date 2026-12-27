@@ -1,235 +1,235 @@
 {
- "slug": "pressure-cooker-rules",
- "strips": {
-  "plan.0": {
-   "title": "Check before cooking",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "cooker",
-       "name": "vent"
-      }
-     ],
-     "cap": "Look **through the vent**."
-    },
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "cooker",
-       "name": "cooker"
-      },
-      {
-       "o": "c_notebook",
-       "title": "Ring",
-       "lines": [
-        "sits flat"
-       ],
-       "name": "the gasket"
-      }
-     ],
-     "cap": "Rubber ring **sits flat**.",
-     "done": true
-    }
-   ]
-  },
-  "plan.1": {
-   "title": "Find the fill line",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_notebook",
-       "name": "your manual",
-       "title": "Manual",
-       "lines": [
-        "fill line"
-       ]
-      },
-      {
-       "o": "cooker",
-       "name": "cooker"
-      }
-     ],
-     "cap": "Manual: **fill line**."
-    },
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "bowl",
-       "name": "dal",
-       "fill": "dal",
-       "heap": false
-      },
-      {
-       "o": "rice",
-       "name": "rice"
-      },
-      {
-       "o": "cooker",
-       "name": "fill line"
-      }
-     ],
-     "cap": "Especially for **dal and rice**.",
-     "arrows": [
-      [
-       190,
-       224
+  "slug": "pressure-cooker-rules",
+  "strips": {
+    "plan.0": {
+      "title": "Check before cooking",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "cooker",
+              "name": "vent"
+            }
+          ],
+          "cap": "Look **through the vent**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "cooker",
+              "name": "cooker"
+            },
+            {
+              "o": "c_notebook",
+              "title": "Ring",
+              "lines": [
+                "sits flat"
+              ],
+              "name": "the gasket"
+            }
+          ],
+          "cap": "Rubber ring **sits flat**.",
+          "done": true
+        }
       ]
-     ],
-     "done": true
-    }
-   ]
-  },
-  "plan.2": {
-   "title": "Steam burn",
-   "frames": [
-    {
-     "k": "wait",
-     "minutes": 20,
-     "show": {
-      "o": "sink",
-      "name": "running water"
-     },
-     "cap": "Cool running water, **20 minutes**."
     },
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_notebook",
-       "title": "Film",
-       "lines": [
-        "lay it on",
-        "loosely"
-       ],
-       "name": "cling film"
-      }
-     ],
-     "cap": "Then **loose** cling film."
+    "plan.1": {
+      "title": "Find the fill line",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_notebook",
+              "name": "your manual",
+              "title": "Manual",
+              "lines": [
+                "fill line"
+              ]
+            },
+            {
+              "o": "cooker",
+              "name": "cooker"
+            }
+          ],
+          "cap": "Manual: **fill line**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bowl",
+              "name": "dal",
+              "fill": "dal",
+              "heap": false
+            },
+            {
+              "o": "rice",
+              "name": "rice"
+            },
+            {
+              "o": "cooker",
+              "name": "fill line"
+            }
+          ],
+          "cap": "Especially for **dal and rice**.",
+          "arrows": [
+            [
+              190,
+              224
+            ]
+          ],
+          "done": true
+        }
+      ]
     },
-    {
-     "k": "swap",
-     "out": {
-      "o": "jar",
-      "name": "ghee",
-      "label": "Ghee"
-     },
-     "in": [
-      {
-       "o": "sink",
-       "name": "tap water"
-      }
-     ],
-     "cap": "**No ghee.**",
-     "done": true
+    "plan.2": {
+      "title": "Steam burn",
+      "frames": [
+        {
+          "k": "wait",
+          "minutes": 20,
+          "show": {
+            "o": "sink",
+            "name": "running water"
+          },
+          "cap": "Cool running water, **20 minutes**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_notebook",
+              "title": "Film",
+              "lines": [
+                "lay it on",
+                "loosely"
+              ],
+              "name": "cling film"
+            }
+          ],
+          "cap": "Then **loose** cling film."
+        },
+        {
+          "k": "swap",
+          "out": {
+            "o": "jar",
+            "name": "ghee",
+            "label": "Ghee"
+          },
+          "in": [
+            {
+              "o": "sink",
+              "name": "tap water"
+            }
+          ],
+          "cap": "**No ghee.**",
+          "done": true
+        }
+      ]
+    },
+    "s2.0": {
+      "title": "Water, fast",
+      "frames": [
+        {
+          "k": "wait",
+          "minutes": 20,
+          "show": {
+            "o": "sink",
+            "name": "running water"
+          },
+          "cap": "Cool running water, **20 minutes**, within 3 hours.",
+          "done": true
+        }
+      ]
+    },
+    "s2.2": {
+      "title": "When to call 911",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_phone",
+              "title": "911",
+              "icon": "call",
+              "name": "or go to ER"
+            },
+            {
+              "o": "doctor",
+              "name": "large, deep,|face, eye, genitals"
+            }
+          ],
+          "cap": "Big, deep, face, eye, genitals: **911 or ER**. Unsure? Urgent care.",
+          "done": true
+        }
+      ]
+    },
+    "s0.2": {
+      "title": "How it goes wrong",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "cooker",
+              "name": "steam"
+            },
+            {
+              "o": "person",
+              "name": "user",
+              "pose": "stand"
+            },
+            {
+              "o": "c_notebook",
+              "title": "Blasts",
+              "lines": [
+                "26 of 32:",
+                "user error"
+              ],
+              "name": "one burn|centre"
+            }
+          ],
+          "cap": "In one Turkish burn centre, **26 of 32** explosions were user error."
+        }
+      ]
+    },
+    "s1.4": {
+      "title": "Face away",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "cooker",
+              "name": "steam or|open lid"
+            },
+            {
+              "o": "person",
+              "name": "face away",
+              "pose": "stand"
+            },
+            {
+              "o": "person",
+              "name": "kids clear",
+              "pose": "stand",
+              "s": 0.7
+            },
+            {
+              "o": "c_notebook",
+              "name": "multicooker",
+              "title": "Electric",
+              "lines": [
+                "follow its",
+                "manual"
+              ]
+            }
+          ],
+          "cap": "Steam or lid opening: **face away, kids clear**."
+        }
+      ]
     }
-   ]
-  },
-  "s2.0": {
-   "title": "Water, fast",
-   "frames": [
-    {
-     "k": "wait",
-     "minutes": 20,
-     "show": {
-      "o": "sink",
-      "name": "running water"
-     },
-     "cap": "Cool running water, **20 minutes**, within 3 hours.",
-     "done": true
-    }
-   ]
-  },
-  "s2.2": {
-   "title": "When to call 911",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "c_phone",
-       "title": "911",
-       "icon": "call",
-       "name": "or go to ER"
-      },
-      {
-       "o": "doctor",
-       "name": "large, deep,|face, eye, genitals"
-      }
-     ],
-     "cap": "Big, deep, face, eye, genitals: **911 or ER**. Unsure? Urgent care.",
-     "done": true
-    }
-   ]
-  },
-  "s0.2": {
-   "title": "How it goes wrong",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "cooker",
-       "name": "steam"
-      },
-      {
-       "o": "person",
-       "name": "user",
-       "pose": "stand"
-      },
-      {
-       "o": "c_notebook",
-       "title": "Blasts",
-       "lines": [
-        "26 of 32:",
-        "user error"
-       ],
-       "name": "one burn|centre"
-      }
-     ],
-     "cap": "Mostly **how it’s used**, not the cooker."
-    }
-   ]
-  },
-  "s1.4": {
-   "title": "Face away",
-   "frames": [
-    {
-     "k": "scene",
-     "items": [
-      {
-       "o": "cooker",
-       "name": "steam or|open lid"
-      },
-      {
-       "o": "person",
-       "name": "face away",
-       "pose": "stand"
-      },
-      {
-       "o": "person",
-       "name": "kids clear",
-       "pose": "stand",
-       "s": 0.7
-      },
-      {
-       "o": "c_notebook",
-       "name": "multicooker",
-       "title": "Electric",
-       "lines": [
-        "follow its",
-        "manual"
-       ]
-      }
-     ],
-     "cap": "Steam or lid opening: **face away, kids clear**."
-    }
-   ]
   }
- }
 }

@@ -14,16 +14,27 @@ def _body_pts():
     return _pts_cache
 
 def _slab(name, corner, colour, weight, nu=2, nv=2):
-    """A thin solid from corner(u, v, side): u, v in 0..1, side 0 = front, 1 = back. Hard edges."""
-    def sheet(tag, rows, cols, f):
-        verts = [f(i / (rows - 1), j / (cols - 1)) for i in range(rows) for j in range(cols)]
-        make(name + tag, verts, grid_faces(rows, cols, False), [colour] * len(verts), [weight] * len(verts))
-    sheet("f", nv, nu, lambda v, u: corner(u, v, 0))
-    sheet("k", nv, nu, lambda v, u: corner(u, v, 1))
-    sheet("b", 2, nu, lambda s, u: corner(u, 0, s))
-    sheet("t", 2, nu, lambda s, u: corner(u, 1, s))
-    sheet("l", 2, nv, lambda s, v: corner(0, v, s))
-    sheet("r", 2, nv, lambda s, v: corner(1, v, s))
+    """A thin closed solid from corner(u, v, side): u, v in 0..1, side 0 = front, 1 = back. Every face points outwards."""
+    verts = [corner(j / (nu - 1), i / (nv - 1), k) for k in (0, 1) for i in range(nv) for j in range(nu)]
+    at_ = lambda k, i, j: k * nv * nu + i * nu + j
+    # the outline of the sheet, anticlockwise in (u, v)
+    edge = [(0, j) for j in range(nu)] + [(i, nu - 1) for i in range(1, nv)] + \
+           [(nv - 1, j) for j in range(nu - 2, -1, -1)] + [(i, 0) for i in range(nv - 2, 0, -1)]
+    faces = []
+    for i in range(nv - 1):
+        for j in range(nu - 1):
+            q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
+            faces.append(tuple(at_(1, *c) for c in q))
+            faces.append(tuple(at_(0, *c) for c in reversed(q)))
+    for n, c in enumerate(edge):
+        d = edge[(n + 1) % len(edge)]
+        faces.append((at_(0, *c), at_(0, *d), at_(1, *d), at_(1, *c)))
+    # wind them outwards here (some slabs are mirrored, so go by the signed volume)
+    mid = sum(verts, Vector()) / len(verts)
+    vol = sum((verts[f[0]] - mid).dot((verts[f[i]] - mid).cross(verts[f[i + 1]] - mid)) for f in faces for i in (1, 2))
+    if vol < 0: faces = [f[::-1] for f in faces]
+    ob = make(name, verts, faces, [colour] * len(verts), [weight] * len(verts))
+    for f in ob.data.polygons: f.use_smooth = False      # hard edges
 
 def reading():
     frame = lin("#27386b")
@@ -117,11 +128,11 @@ def gaming():
         ellipsoid("stick%d" % (s + 1), P3(s * 0.038, -0.066, -0.050), (0.030, 0.024, 0.030), shell, w, 10, 6, "skin", R)
 
 def football():
-    a, b, trim = lin("#6a3fb5"), lin("#ffb020"), lin("#fbf8ee")
+    a, b, trim = lin("#2457d6"), lin("#ffc21f"), lin("#fbf8ee")
     pts = _body_pts()
-    low = max(0.40, min(p.z for p in pts) + 0.07)
-    high = 0.98
-    LEVELS, ROWS, STRIPES, SUB = 9, 7, 16, 3
+    low = max(0.43, min(p.z for p in pts) + 0.05)
+    high = 1.04
+    LEVELS, ROWS, COLS = 11, 9, 64
     dirs = [(2 * math.pi * k / 40) for k in range(40)]
     levels = []
     for i in range(LEVELS):
@@ -131,7 +142,9 @@ def football():
         cy = (min(p.y for p in sl) + max(p.y for p in sl)) / 2
         levels.append((cy, [max(p.x * math.sin(q) - (p.y - cy) * math.cos(q) for p in sl) for q in dirs]))
     def top(th):
-        return 0.80 + 0.17 * smooth(0.40, 1.25, abs(math.atan2(math.sin(th), math.cos(th))))
+        # a V neck under the chin, rising to shoulders at the arms
+        q = abs(math.atan2(math.sin(th), math.cos(th)))
+        return 0.705 + 0.120 * min(1.0, q / 0.40) + 0.20 * smooth(0.55, 1.35, q)
     def point(z, th, off):
         u = max(0.0, min(0.999, (z - low) / (high - low))) * (LEVELS - 1)
         i, f = int(u), u - int(u)
@@ -140,21 +153,43 @@ def football():
         r0, c0 = rad(*levels[i]); r1, c1 = rad(*levels[i + 1])
         r = r0 + (r1 - r0) * f + off
         return Vector((r * math.sin(th), c0 + (c1 - c0) * f - r * math.cos(th), z))
-    for k in range(STRIPES):
-        angles = [2 * math.pi * (k + j / SUB - 0.5) / STRIPES for j in range(SUB + 1)]
-        verts = [point(low + (top(th) - low) * i / (ROWS - 1), th, 0.022) for i in range(ROWS) for th in angles]
-        make("shirt%d" % k, verts, grid_faces(ROWS, SUB + 1, False), [a if k % 2 == 0 else b] * len(verts),
-             [body_weights(v.z) for v in verts])
-    for name, zf, n in (("hem", lambda th: low, 16), ("collar", top, 32)):
-        loop = [point(zf(2 * math.pi * j / 32), 2 * math.pi * j / 32, 0.024) for j in range(33)]
-        tube(name, loop, lambda t: 0.028, trim, lambda t, zf=zf: body_weights(zf(2 * math.pi * t)), 6, False, n + 8)
+    # one closed shell (outside up, inside back down), so its faces all point outwards
+    rows = [(i / (ROWS - 1), 0.030) for i in range(ROWS)] + [(i / (ROWS - 1), 0.004) for i in range(ROWS - 1, -1, -1)]
+    verts = []
+    for k, off in rows:
+        for j in range(COLS):
+            th = 2 * math.pi * j / COLS - math.pi
+            verts.append(point(low + (top(th) - low) * k, th, off))
+    faces = grid_faces(len(rows), COLS, True)
+    last = (len(rows) - 1) * COLS
+    faces += [(last + j, last + (j + 1) % COLS, (j + 1) % COLS, j) for j in range(COLS)]
+    make("shirt", verts, faces, [a] * len(verts), [body_weights(v.z) for v in verts])
+    def rim(name, zf, th0, th1, thick, colour, off, N):
+        ang = [th0 + (th1 - th0) * j / 48 for j in range(49)]
+        loop = [point(zf(th), th, off) for th in ang]
+        tube(name, loop, lambda t: thick, colour, lambda t: body_weights(zf(th0 + (th1 - th0) * t)), 8, th1 - th0 < 6, N)
+    rim("hem", lambda th: low, -math.pi, math.pi, 0.026, trim, 0.026, 96)
+    rim("neckrim", top, -math.pi, math.pi, 0.022, a, 0.020, 96)
+    rim("collar", top, -0.52, 0.52, 0.032, trim, 0.038, 32)
+    # a big shirt number on the front, laid on the cloth
+    def on_front(x, z):
+        th = 0.0
+        for _ in range(6):
+            p = point(z, th, 0.044)
+            th += (x - p.x) / max(0.3, math.hypot(p.x, p.y))
+        return point(z, th, 0.040)
+    z1, z0 = 0.625, low + 0.040
+    seven = [(-0.085, z1), (0.0, z1), (0.085, z1), (0.042, (z0 + z1) / 2 + 0.012), (-0.004, z0)]
+    for name, path in (("num1", seven[:3]), ("num2", seven[2:])):
+        tube(name, [on_front(x, z) for x, z in path], lambda t: 0.028, trim, lambda t: body_weights((z0 + z1) / 2), 8, True, 14)
+    # short sleeves, standing proud of the arms
     for S in "LR":
         sh, el = JOINTS["arm_" + S], JOINTS["fore_" + S]
         d = (el - sh).normalized()
         w = {"arm_" + S: 1}
-        tube("sleeve" + S, [sh - d * 0.05, sh + d * 0.07, sh + d * 0.16], lambda t: 0.108 - 0.016 * t, a, lambda t, w=w: w, 10, True, 6)
-        tube("sleevetrim" + S, [sh + d * 0.145, sh + d * 0.185], lambda t: 0.096, b, lambda t, w=w: w, 10, True, 2)
-    band("fbband", BRIM + 0.035, 0.052, 0.026, lambda th: a if int((th + math.pi) / (2 * math.pi) * 16) % 2 else b)
+        tube("sleeve" + S, [sh - d * 0.05, sh + d * 0.10, sh + d * 0.235], lambda t: 0.142 - 0.030 * t, a, lambda t, w=w: w, 14, True, 8)
+        tube("sleevetrim" + S, [sh + d * 0.210, sh + d * 0.262], lambda t: 0.120, trim, lambda t, w=w: w, 14, True, 2)
+    band("fbband", BRIM + 0.035, 0.052, 0.026, lambda th: a if abs(math.sin(th * 8)) > 0.35 else trim)
 
     # boots with studs
     for S, s in (("L", -1), ("R", 1)):

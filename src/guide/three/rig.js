@@ -99,6 +99,22 @@ export function setCostume(ch, costume = "none") {
   for (const name in ch.extras) ch.extras[name].visible = name === "topbit" ? !hat : name === `c_${costume}`;
 }
 
+// Costumes with something in the reader's-right hand (scripts/guide/three/costumes*.py, palm_R). Turned with the arm, a
+// raised book, ball or bat swings in over the face and hides an eye on the narrower bodies. So that hand stays level
+// however the arm goes, as a waiter's does, and keeps only a little of its own flick (eyes.mjs checks every act).
+const HOLDS = ["cricket", "dancing", "gardening", "reading", "gaming", "football"];
+const FLICK = 0.3;
+// the book and the controller are wide: their arm also curls, and reaches in and forward, less, and they lean away from the face
+const WIDE = { reading: { lean: 0.65, bend: 0.2, inw: 0.3, fwd: 0.35 }, gaming: { lean: 0.45, bend: 0.3, inw: 0.5, fwd: 0.5 } };
+function keepLevel(ch) {
+  const { arm_R: a, fore_R: f, hand_R: h } = ch.bones;
+  if (!a || !f || !h || !HOLDS.includes(ch.costume) || !ch.extras[`c_${ch.costume}`]) return;
+  const flick = h.rotation.z * FLICK, wide = WIDE[ch.costume];
+  if (wide) { a.rotation.x = Math.max(a.rotation.x, -wide.fwd); f.rotation.y = Math.max(f.rotation.y, -wide.inw); f.rotation.z = Math.min(f.rotation.z, wide.bend); }
+  h.quaternion.copy(a.quaternion).multiply(f.quaternion).invert();
+  h.rotateZ(flick - (wide?.lean || 0));
+}
+
 /** Put a pose (acts.js) on the bones. */
 export function applyPose(ch, pose) {
   const { bones, rest, mouth } = ch;
@@ -109,6 +125,7 @@ export function applyPose(ch, pose) {
     b.position.set(r.p.x + v[3], r.p.y + v[4], r.p.z + v[5]);
     b.scale.set(r.s.x * v[6], r.s.y * v[7], r.s.z * v[8]);
   }
+  keepLevel(ch);
   const f = pose.face;
   for (const [S, s] of [["L", -1], ["R", 1]]) {
     // pupils slide over the white; upper lid turns down, lower lid turns up, both about the eye's centre

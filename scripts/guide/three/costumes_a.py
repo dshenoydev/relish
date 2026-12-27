@@ -119,7 +119,6 @@ def _a_uke():
 def music():
     shell, deep, soft, disc = lin("#e8473f"), lin("#b3302c"), lin("#33303a"), lin("#fbe9c8")
     z = 1.215
-    top = TOP + 0.085
     sides = {}
     for s in (-1, 1):
         x = abs(at(s * math.pi / 2, z).x)
@@ -129,13 +128,15 @@ def music():
         ellipsoid("pad%d" % (s + 1), c + R @ Vector((-s * 0.048, 0, 0)), (0.064, 0.150, 0.188), soft, body_weights(z), 14, 9, "skin", R)
         ellipsoid("cup%d" % (s + 1), c + R @ Vector((s * 0.028, 0, 0)), (0.084, 0.132, 0.170), shell, body_weights(z), 16, 10, "skin", R)
         ellipsoid("disc%d" % (s + 1), c + R @ Vector((s * 0.108, 0, 0)), (0.020, 0.074, 0.096), disc, body_weights(z), 14, 8, "skin", R)
-    # the band: up the sides and over the crown
-    half = []
-    for i, zz in enumerate((z + 0.14, z + 0.30, BRIM + 0.08, max(BRIM + 0.16, TOP - 0.06))):
-        x = abs(at(math.pi / 2, zz, 0.075).x)
-        half.append((max(x, 0.16 if i == 3 else 0.2), -0.085 - 0.01 * i, zz))
-    pts = [Vector((-x, y, zz)) for x, y, zz in half] + [Vector((0, -0.12, top))] + [Vector((x, y, zz)) for x, y, zz in reversed(half)]
-    tube("hpband", pts, lambda t: 0.040, lambda t: soft if 0.3 < t < 0.7 else deep, lambda t: body_weights(1.4 + 0.5 * math.sin(math.pi * t)), 8, True, 30)
+    # the band: a rounded arch from cup to cup, just clear of the body as built (_body_pts, in costumes_b.py)
+    crown = max(p.z for p in _body_pts() if abs(p.x) < 0.45 and abs(p.y) < 0.3) + 0.065
+    z0 = z + 0.13
+    pts = []
+    for i in range(15):
+        q = -1 + i / 7
+        x = (abs(sides[1 if q > 0 else -1].x) - 0.008) * math.copysign(abs(math.sin(q * math.pi / 2)) ** 0.85, q)
+        pts.append(Vector((x, -0.085, z0 + (crown - z0) * max(0.0, math.cos(q * math.pi / 2)) ** 0.6)))
+    tube("hpband", pts, lambda t: 0.040, lambda t: soft if 0.3 < t < 0.7 else deep, lambda t: body_weights(1.4 + 0.5 * math.sin(math.pi * t)), 8, True, 40)
     _a_uke()
 
 def gardening():

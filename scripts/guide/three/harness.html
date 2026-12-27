@@ -4,10 +4,10 @@
 <body style="margin:0;background:#fbfaf7">
 <canvas id="c" width="600" height="600"></canvas>
 <script type="module">
-import { WebGLRenderer, Scene, InstancedMesh, BoxGeometry, MeshStandardMaterial, MeshPhysicalMaterial, Object3D, Color, Vector3, PMREMGenerator } from "three";
+import { WebGLRenderer, Scene, InstancedMesh, BoxGeometry, MeshStandardMaterial, MeshPhysicalMaterial, Object3D, Color, Vector3, PMREMGenerator, MeshBasicMaterial, Float32BufferAttribute } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { loadGltf, loadWear, dress, makeCharacter, applyPose, addLights, setCostume } from "../../../src/guide/three/rig.js";
-import { animator } from "../../../src/guide/three/acts.js";
+import { animator, blank, ACTS } from "../../../src/guide/three/acts.js";
 import { cellCamera } from "../../../src/guide/three/frame.js";
 
 const renderer = new WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -63,7 +63,7 @@ window.render = async ({ costume = "none", body = "cardamom", style = "clay", ac
   const pose = animator().still(act, t, opts); Object.assign(pose.face, face);
   dress(ch, costume, await loadWear(body, costume));
   if (costume !== "none" && !ch.extras[`c_${costume}`]) throw new Error(`no costume file: ${body}-${costume}.glb`);
-  applyPose(ch, pose); setCostume(ch, costume);
+  setCostume(ch, costume); applyPose(ch, pose);
   ch.group.rotation.y = yaw; ch.group.rotation.x = pitch; ch.shadow.visible = shadow;
   renderer.render(scene, cam);
   return renderer.domElement.toDataURL("image/png");
@@ -78,6 +78,40 @@ window.sheet = async (body, costume = "none", cell = 288) => {
     g.drawImage(img, i * cell, 0);
   }
   return c.toDataURL("image/webp", 0.9);
+};
+// How much of each eye the arms and held things cover, over many moments of many acts (eyes.mjs). Flat colours only:
+// eyes red (the reader's left) and green, everything else black. Compared with the same pose with the arms shrunk away.
+window.eyes = async (body, costume, jobs, size = 160) => {
+  const { scene, ch } = await get(body, "clay");
+  dress(ch, costume, await loadWear(body, costume)); setCostume(ch, costume);
+  if (costume !== "none" && !ch.extras[`c_${costume}`]) throw new Error(`no costume file: ${body}-${costume}.glb`);
+  if (!ch.ids) {
+    const black = new MeshBasicMaterial({ color: 0, side: 2 }), eyeMat = new MeshBasicMaterial({ vertexColors: true }), v = new Vector3();
+    ch.ids = { black, eyeMat }; applyPose(ch, blank()); ch.group.updateMatrixWorld(true);
+    ch.model.traverse((o) => {
+      if (!o.isMesh || o.material.name !== "eye") return;
+      const g = o.geometry.clone(), n = g.attributes.position.count, col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(g.attributes.position, i); o.applyBoneTransform(i, v); v.applyMatrix4(o.matrixWorld); col[i * 3 + (v.x < 0 ? 0 : 1)] = 1; }
+      g.setAttribute("color", new Float32BufferAttribute(col, 3)); o.userData.eye = g;
+    });
+  }
+  const was = [];
+  ch.model.traverse((o) => { if (!o.isMesh) return; was.push([o, o.material, o.geometry]); o.material = o.userData.eye ? ch.ids.eyeMat : ch.ids.black; if (o.userData.eye) o.geometry = o.userData.eye; });
+  renderer.setPixelRatio(1); renderer.setSize(size, size, false); renderer.setClearColor(0x000000, 1); ch.shadow.visible = false;
+  const cam = cellCamera(); cam.setViewOffset(100, 100, -20, -35, 140, 140);
+  const gl = renderer.getContext(), buf = new Uint8Array(size * size * 4);
+  const count = () => { renderer.render(scene, cam); gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, buf); let l = 0, r = 0; for (let i = 0; i < buf.length; i += 4) { if (buf[i] > 128) l++; else if (buf[i + 1] > 128) r++; } return [l, r]; };
+  const out = jobs.map(({ act, t, k = 1, opts = {}, yaw = 0, held }) => {
+    const pose = blank(); ACTS[act].fn(pose, t, k, opts); if (held) pose.bones.hand_R = [0, 0, 0, ...held, 1, 1, 1];      // held: a made-up hand position, to test this test
+    ch.group.rotation.set(0, yaw, 0); applyPose(ch, pose);
+    const seen = count();
+    for (const S of ["L", "R"]) ch.bones["arm_" + S].scale.setScalar(0.001);
+    const ref = count();
+    return Math.max(...[0, 1].map((e) => (ref[e] > 15 ? 1 - seen[e] / ref[e] : 0)));
+  });
+  for (const [o, m, g] of was) { o.material = m; o.geometry = g; }
+  renderer.setClearColor(0x000000, 0); ch.shadow.visible = true; ch.group.rotation.set(0, 0, 0);
+  return out;
 };
 window.ready = true;
 </script>

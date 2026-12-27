@@ -146,15 +146,16 @@ export const ACTS = {
     face(p, { open: 0.5 }, sin(clamp(t / 0.62) * PI) * k);
   } },
   // ---- travelling (moves.js moves the guide; these are what its body does on the way; lengths match the moves)
-  peek: { dur: 1.9, fn(p, t, k) {
-    // moves.js shows only what is above the picture's edge: the body rises in its own square so the eyes clear it
-    const hide = k * ease((1.3 - t) / 0.2), lift = k * ease((t - 0.3) / 0.35) * ease((1.35 - t) / 0.3);
-    const look = sin(clamp((t - 0.7) / 0.55) * PI * 2), lean = ease((t - 0.35) / 0.3) * hide;
-    move(p, "root", 0, 0.46 * lift, 0);
+  peek: { dur: 2.1, fn(p, t, k) {
+    // moves.js shows only what is above the picture's edge, down to just under the eyes: the body only bobs up a little
+    // (times follow moves.js's 2200 ms: up by 0.8 s, looking until 1.2 s, over the edge by 1.5 s)
+    const hide = k * ease((1.4 - t) / 0.2), lift = k * ease((t - 0.6) / 0.3) * ease((1.45 - t) / 0.3);
+    const look = sin(clamp((t - 0.75) / 0.55) * PI * 2), lean = ease((t - 0.6) / 0.3) * hide;
+    move(p, "root", 0, 0.06 * lift, 0);
     for (const S of ["L", "R"]) { arm(p, S, hide, { up: 1.5, bend: 0.85, fwd: 0.45, hand: -0.5 }); }   // two paws up on the edge
-    rot(p, "body", 0.06 * hide, look * 0.2 * hide, (0.13 - 0.1 * ease((t - 0.9) / 0.3)) * lean);        // one eye first
+    rot(p, "body", 0.06 * hide, look * 0.2 * hide, (0.13 - 0.1 * ease((t - 1.0) / 0.3)) * lean);        // one eye first
     face(p, { oh: 0.3, brow: 0.9, lookX: look }, hide);
-    const over = pulse(t, 1.22, 1.9, 0.16) * k;                                                        // and over it
+    const over = pulse(t, 1.3, 2.1, 0.16) * k;                                                        // and over it
     for (const S of ["L", "R"]) { arm(p, S, over, { up: 1.5 }); rot(p, "leg_" + S, -0.7 * over, 0, side(S) * 0.3 * over); }
     face(p, { grin: 1, happy: 0.7 }, over);
   } },

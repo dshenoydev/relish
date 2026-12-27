@@ -1,0 +1,198 @@
+{
+ "slug": "two-minute-wind-down",
+ "strips": {
+  "plan.0": {
+   "title": "Two-minute wind-down",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "sink",
+       "name": "brush, floss"
+      }
+     ],
+     "cap": "**Brush and floss.**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bed",
+       "name": "bed"
+      },
+      {
+       "o": "c_phone",
+       "title": "Charging",
+       "icon": "alarm",
+       "lines": [
+        "across room"
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ],
+     "cap": "Phone **across the room**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "lamp",
+       "on": false,
+       "name": "off"
+      },
+      {
+       "o": "window",
+       "sky": "night"
+      },
+      {
+       "o": "bed",
+       "name": "sleep"
+      }
+     ],
+     "cap": "**Lights out.**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Tomorrow's list",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Tomorrow",
+       "lines": [
+        "tomorrow's",
+        "jobs"
+       ]
+      },
+      {
+       "o": "bed",
+       "name": "by the bed"
+      }
+     ],
+     "cap": "List **tomorrow's jobs**"
+    },
+    {
+     "k": "wait",
+     "minutes": 5,
+     "big": "5 min",
+     "show": {
+      "o": "c_notebook",
+      "title": "To do",
+      "lines": [
+       "jobs"
+      ]
+     },
+     "cap": "**Five minutes.**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Same alarm all week",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Alarm",
+       "icon": "alarm",
+       "lines": [
+        "same time"
+       ]
+      },
+      {
+       "o": "c_calendar",
+       "label": "all week",
+       "mark": "same"
+      }
+     ],
+     "cap": "**Same alarm**, even after late nights.",
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Phone across the room",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bed",
+       "name": "bed"
+      },
+      {
+       "o": "c_phone",
+       "title": "Charging",
+       "icon": "alarm",
+       "lines": [
+        "across room"
+       ]
+      }
+     ],
+     "cap": "Phone charges **across the room**",
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Journal forward",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Tomorrow",
+       "lines": [
+        "Email prof",
+        "Buy dahi",
+        "Call Nani"
+       ],
+       "name": "5 minutes"
+      }
+     ],
+     "cap": "**Tomorrow's list**, be specific"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Caffeine cut-off",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "teacup",
+       "name": "late chai",
+       "cross": true
+      },
+      {
+       "o": "c_calendar",
+       "label": "Before bed",
+       "mark": "6 h+",
+       "name": "chai, coffee"
+      }
+     ],
+     "cap": "Chai, coffee: stop **6 h+** before bed"
+    }
+   ]
+  }
+ }
+}

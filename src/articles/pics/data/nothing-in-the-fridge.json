@@ -1,0 +1,226 @@
+{
+ "slug": "nothing-in-the-fridge",
+ "strips": {
+  "plan.0": {
+   "title": "Tonight's bhurji",
+   "frames": [
+    {
+     "k": "heat",
+     "vessel": "pan",
+     "fill": "#F2C94C",
+     "flame": "on",
+     "add": [
+      {
+       "o": "eggs",
+       "name": "1 egg"
+      },
+      {
+       "o": "bowl",
+       "fill": "#7FB04A",
+       "name": "1 cup|peas"
+      },
+      {
+       "o": "onion",
+       "name": "onion"
+      }
+     ],
+     "cap": "One egg, **a cup of peas**, onion"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "toast",
+       "name": "toast"
+      },
+      {
+       "o": "roti",
+       "name": "or roti"
+      }
+     ],
+     "join": "or",
+     "cap": "Egg on **toast or roti**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Three backups",
+   "frames": [
+    {
+     "k": "place",
+     "where": "shelf",
+     "items": [
+      {
+       "o": "bag",
+       "label": "Masoor|dal",
+       "name": "masoor dal"
+      },
+      {
+       "o": "bag",
+       "label": "Poha",
+       "name": "poha"
+      },
+      {
+       "o": "can",
+       "label": "Chana",
+       "name": "chana"
+      }
+     ],
+     "cap": "Next shop: **masoor, poha, chana**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Money tight? Call",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "money",
+       "label": "tight",
+       "name": "money tight"
+      },
+      {
+       "o": "c_phone",
+       "title": "211",
+       "icon": "call",
+       "lines": [
+        "Confidential"
+       ],
+       "name": "today"
+      }
+     ],
+     "arrows": [
+      [
+       130,
+       188
+      ]
+     ],
+     "cap": "**Call 211** today; it's confidential"
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Hunger hotline",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Food help",
+       "icon": "call",
+       "lines": [
+        "1-866-348-6479"
+       ],
+       "name": "call"
+      },
+      {
+       "o": "shopbag",
+       "name": "food banks,|meal sites"
+      }
+     ],
+     "arrows": [
+      [
+       132,
+       188
+      ]
+     ],
+     "cap": "**Call for food help**, weekdays"
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "That's dinner",
+   "frames": [
+    {
+     "k": "equal",
+     "a": {
+      "o": "freezer",
+      "name": "frozen peas|+ egg"
+     },
+     "b": {
+      "o": "c_plate",
+      "parts": [
+       {
+        "food": "roti",
+        "frac": 0.5
+       },
+       {
+        "food": "protein",
+        "frac": 0.25
+       },
+       {
+        "food": "veg",
+        "frac": 0.25
+       }
+      ],
+      "name": "egg bhurji"
+     },
+     "cap": "Egg bhurji with peas; cook egg **until firm**"
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Bin or keep",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "can",
+       "name": "bulging|can",
+       "label": "Bulging",
+       "cross": true
+      },
+      {
+       "o": "can",
+       "name": "badly|dented",
+       "label": "Dented",
+       "cross": true
+      },
+      {
+       "o": "jar",
+       "name": "bulging|lid",
+       "cross": true
+      }
+     ],
+     "cap": "Bin **bulging, leaking, badly dented** cans"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "You're not alone",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Food help",
+       "icon": "call",
+       "lines": [
+        "211"
+       ],
+       "name": "call"
+      },
+      {
+       "o": "shopbag",
+       "name": "food|programs"
+      }
+     ],
+     "arrows": [
+      [
+       132,
+       188
+      ]
+     ],
+     "cap": "Money tight? **Dial 211**"
+    }
+   ]
+  }
+ }
+}

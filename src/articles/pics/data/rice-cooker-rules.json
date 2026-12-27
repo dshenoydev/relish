@@ -1,0 +1,205 @@
+{
+ "slug": "rice-cooker-rules",
+ "strips": {
+  "plan.0": {
+   "title": "Cool it fast",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Spread rice in **shallow boxes**",
+     "items": [
+      {
+       "o": "pot",
+       "name": "rice",
+       "fill": "#FFFFFF"
+      },
+      {
+       "o": "c_box",
+       "name": "shallow",
+       "label": "Rice"
+      },
+      {
+       "o": "c_box",
+       "name": "shallow",
+       "label": "Rice"
+      }
+     ],
+     "arrows": [
+      [
+       96,
+       128
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Fridge within an hour**",
+     "items": [
+      {
+       "o": "clock",
+       "time": "",
+       "name": "within an hour"
+      },
+      {
+       "o": "c_fridge",
+       "name": "fridge it",
+       "open": true
+      }
+     ],
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Hot or cold",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pot",
+       "name": "hot: above|60 °C",
+       "fill": "#FFFFFF",
+       "flame": "on"
+      },
+      {
+       "o": "c_fridge",
+       "name": "cold: below|5 °C",
+       "open": true
+      }
+     ],
+     "cap": "Keep rice **above 60 °C** or fridge it **below 5 °C**.",
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Label and eat",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Write the time** on the box",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "time|on box",
+       "label": "Time"
+      },
+      {
+       "o": "fridge",
+       "name": "fridge"
+      }
+     ],
+     "arrows": [
+      [
+       126,
+       190
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Eat within 24 hours**",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "next day",
+       "label": "24 hours",
+       "mark": "eat by"
+      },
+      {
+       "o": "c_box",
+       "name": "rice",
+       "label": "Rice"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Reheat once only",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Take out **only what you'll eat**",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "rest stays|cold",
+       "label": "Rice"
+      },
+      {
+       "o": "bowl",
+       "name": "your|portion",
+       "fill": "#FFFFFF"
+      }
+     ],
+     "arrows": [
+      [
+       126,
+       190
+      ]
+     ]
+    },
+    {
+     "k": "heat",
+     "cap": "Reheat **once**, steaming all through",
+     "vessel": "pan",
+     "fill": "#FFFFFF",
+     "flame": "on",
+     "add": [],
+     "tag": "steaming",
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "Sat out? Bin it",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Left out overnight? **Throw it out**",
+     "items": [
+      {
+       "o": "pot",
+       "name": "sat|overnight",
+       "fill": "#FFFFFF",
+       "cross": true
+      },
+      {
+       "o": "moon",
+       "name": "all night"
+      },
+      {
+       "o": "c_bubble",
+       "text": "No tasting,|no sniffing"
+      }
+     ]
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Next-day fried rice",
+   "frames": [
+    {
+     "k": "heat",
+     "cap": "Chilled fast? **Fry till piping hot**",
+     "vessel": "pan",
+     "fill": "#F1E3A0",
+     "flame": "on",
+     "add": [
+      {
+       "o": "c_box",
+       "name": "fridge|24 hours",
+       "label": "Rice"
+      }
+     ],
+     "tag": "piping hot"
+    }
+   ]
+  }
+ }
+}

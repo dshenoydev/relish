@@ -17,8 +17,7 @@ export function ArticleThumb({ a, big = false }) {
   const plain = photo
     ? <img className="ar-thumb-photo" src={photo.src} alt="" width={photo.w} height={photo.h} loading="lazy" decoding="async" />
     : still || <span className="ar-thumb-plain"><Icon name={kindIcon} size={big ? 40 : 30} /></span>;
-  // every picture that is not drawn by us says where it came from: a photograph gives its author and licence; an
-  // illustration says it was made with an image model (it decorates and claims nothing)
+  // a photograph gives its author and licence; how the illustrations are made is said once, in the footer (About the pictures)
   const tag = (t) => <span className="ar-thumb-credit">{t}</span>;
   return (
     <span className={`ar-thumb${big ? " is-big" : ""}`} aria-hidden="true">

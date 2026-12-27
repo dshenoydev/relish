@@ -1,0 +1,195 @@
+{
+ "slug": "same-food-every-day",
+ "strips": {
+  "plan.0": {
+   "title": "Safe foods stay",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "your list",
+       "title": "Safe foods",
+       "lines": [
+        "___",
+        "___",
+        "___"
+       ]
+      }
+     ],
+     "cap": "**List** your safe foods"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "shopbag",
+       "name": "safe foods"
+      }
+     ],
+     "cap": "**Restock** them this week",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Add beside",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "usual plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.35
+        }
+       ]
+      },
+      {
+       "o": "banana",
+       "name": "fruit you|like"
+      }
+     ],
+     "cap": "Same plate, **plus a fruit you like**",
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Look or touch",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "cucumber",
+       "name": "just look"
+      },
+      {
+       "o": "cucumber",
+       "name": "or touch"
+      }
+     ],
+     "join": "or",
+     "cap": "One new food: **look or touch**"
+    },
+    {
+     "k": "swap",
+     "out": {
+      "o": "person",
+      "name": "must eat",
+      "pose": "sit"
+     },
+     "in": [
+      {
+       "o": "person",
+       "name": "just being|near it",
+       "pose": "breathe"
+      }
+     ],
+     "cap": "**No eating** needed",
+     "done": true
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "Safe foods allowed",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "toast",
+       "name": "toast"
+      },
+      {
+       "o": "c_plate",
+       "name": "dal-chawal",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.35
+        }
+       ]
+      },
+      {
+       "o": "cracker",
+       "name": "biscuits"
+      }
+     ],
+     "cap": "Same food daily is **allowed**",
+     "join": "+"
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "Build around them",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bread",
+       "name": "same bread"
+      },
+      {
+       "o": "toast",
+       "name": "wholewheat"
+      }
+     ],
+     "cap": "Bridge food: **one feature different**",
+     "arrows": [
+      [
+       95,
+       120
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "Small steps, ask when",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "few foods",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.3
+        }
+       ]
+      },
+      {
+       "o": "doctor",
+       "name": "doctor or|dietitian"
+      }
+     ],
+     "cap": "**Under 20 foods, weight loss, poor growth, tooth decay or missed school? Ask**",
+     "arrows": [
+      [
+       130,
+       188
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

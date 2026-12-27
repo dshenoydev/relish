@@ -1,0 +1,233 @@
+{
+ "slug": "one-pot-three-plates",
+ "strips": {
+  "plan.0": {
+   "title": "Toddler's bowl first",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Toddler's bowl out** first",
+     "items": [
+      {
+       "o": "pot",
+       "name": "the dal",
+       "fill": "dal"
+      },
+      {
+       "o": "bowl",
+       "name": "toddler|mild",
+       "fill": "dal",
+       "heap": false
+      }
+     ],
+     "arrows": [
+      [
+       132,
+       188
+      ]
+     ]
+    },
+    {
+     "k": "heat",
+     "cap": "Then **chilli tadka, extra salt**",
+     "vessel": "pot",
+     "fill": "dal",
+     "flame": "on",
+     "add": [
+      {
+       "o": "chili",
+       "name": "chilli|tadka"
+      },
+      {
+       "o": "jar",
+       "name": "extra salt",
+       "label": "Salt",
+       "color": "#FFFFFF"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Walk with Nani",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "After dinner, **walk 10 minutes**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "dinner",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "walk"
+      },
+      {
+       "o": "person",
+       "name": "Nani",
+       "pose": "walk"
+      }
+     ],
+     "arrows": [
+      [
+       100,
+       130
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Offer it again",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Refused veg? **Once a day**",
+     "items": [
+      {
+       "o": "carrot",
+       "name": "refused veg"
+      },
+      {
+       "o": "c_calendar",
+       "label": "10 days",
+       "mark": "daily"
+      }
+     ],
+     "join": "+"
+    },
+    {
+     "k": "scene",
+     "cap": "**No pressure**; offer tomorrow",
+     "items": [
+      {
+       "o": "child",
+       "name": "toddler"
+      },
+      {
+       "o": "carrot",
+       "name": "offered"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Okay,|tomorrow"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "One pot, many plates",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**One pot of dal**, all waiting",
+     "items": [
+      {
+       "o": "pot",
+       "name": "one dal",
+       "fill": "dal"
+      },
+      {
+       "o": "person",
+       "name": "Nani"
+      },
+      {
+       "o": "person",
+       "name": "teen"
+      },
+      {
+       "o": "child",
+       "name": "toddler"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Three smart plates",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Nani: **sabzi and dal first**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "first",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "c_plate",
+       "name": "rice after",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       128,
+       192
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Spare the cook",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Fridge **3–4 days**; freeze the rest",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "Sunday|dal",
+       "label": "Dal"
+      },
+      {
+       "o": "c_fridge",
+       "name": "3–4 days",
+       "open": true
+      },
+      {
+       "o": "freezer",
+       "name": "the rest"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

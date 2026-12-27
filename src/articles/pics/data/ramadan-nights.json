@@ -1,0 +1,191 @@
+{
+ "slug": "ramadan-nights",
+ "strips": {
+  "plan.0": {
+   "title": "Build suhoor",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "roti",
+       "name": "rotis"
+      },
+      {
+       "o": "oats",
+       "name": "or oats"
+      }
+     ],
+     "join": "or",
+     "cap": "Start with **rotis or oats**"
+    },
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "heap": false,
+       "name": "dal"
+      },
+      {
+       "o": "beans",
+       "name": "chana"
+      },
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "tub",
+       "label": "Curd",
+       "name": "curd"
+      }
+     ],
+     "join": "or",
+     "cap": "Plus **dal, chana, eggs or curd**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Sip all night",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bottlewater",
+       "level": 1,
+       "name": "fill at iftar"
+      },
+      {
+       "o": "moon",
+       "name": "sip"
+      },
+      {
+       "o": "window",
+       "sky": "dawn",
+       "name": "until suhoor"
+      }
+     ],
+     "arrows": [
+      [
+       92,
+       128
+      ],
+      [
+       198,
+       226
+      ]
+     ],
+     "cap": "**Sip from iftar to suhoor**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Doctor first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "Before",
+       "mark": "1-2 mo"
+      },
+      {
+       "o": "doctor",
+       "name": "diabetes, kidney|disease, pregnant"
+      }
+     ],
+     "cap": "See a doctor **1 or 2 months before**"
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "It moves each year",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "moon",
+       "name": "lunar year"
+      },
+      {
+       "o": "c_calendar",
+       "label": "Each year",
+       "mark": "-11 days"
+      }
+     ],
+     "cap": "Ramadan comes **about 11 days earlier** yearly"
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Dates, pause, dinner",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "dates",
+       "name": "dates"
+      },
+      {
+       "o": "glass",
+       "fill": "water",
+       "name": "water"
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "protein",
+         "frac": 0.25
+        }
+       ],
+       "name": "then dinner"
+      }
+     ],
+     "arrows": [
+      [
+       192,
+       218
+      ]
+     ],
+     "cap": "**Dates and water first**, then dinner"
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Checking is okay",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "meter",
+       "name": "sugar check"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Checking sugar|keeps the fast"
+      }
+     ],
+     "cap": "Checking is fine. Low, high or ill: **break the fast**"
+    }
+   ]
+  }
+ }
+}

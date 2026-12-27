@@ -1,0 +1,188 @@
+{
+ "slug": "order-out-by-budget",
+ "strips": {
+  "plan.0": {
+   "title": "Save three orders",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "My orders",
+       "lines": [
+        "$5",
+        "$10",
+        "$15"
+       ],
+       "icon": "list",
+       "name": "save after|lunch"
+      },
+      {
+       "o": "greens",
+       "name": "veg|included"
+      }
+     ],
+     "cap": "Save **$5, $10, $15** orders, veg included",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Choose by 4 pm",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_calendar",
+      "label": "Not at",
+      "mark": "9",
+      "name": "not at 9"
+     },
+     "in": [
+      {
+       "o": "c_calendar",
+       "label": "By",
+       "mark": "4 pm",
+       "name": "by 4 pm"
+      }
+     ],
+     "cap": "Choose **by 4 pm**, not 9",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Over? Carry on",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "money",
+       "label": "over",
+       "name": "went over"
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.25
+        },
+        {
+         "food": "curd",
+         "frac": 0.25
+        },
+        {
+         "food": "fruit",
+         "frac": 0.25
+        }
+       ],
+       "name": "breakfast|as usual"
+      }
+     ],
+     "arrows": [
+      [
+       132,
+       188
+      ]
+     ],
+     "cap": "**Eat breakfast as usual**; go back next time",
+     "done": true
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "The $10 bowl",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bowl",
+       "fill": "#8B5A3C",
+       "name": "$10: chicken bowl|45 g protein"
+      }
+     ],
+     "cap": "At $10, **a chicken bean bowl**"
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Protein, plant, rest",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "chicken",
+       "name": "protein first"
+      },
+      {
+       "o": "greens",
+       "name": "a plant second"
+      },
+      {
+       "o": "rice",
+       "name": "the rest third"
+      }
+     ],
+     "cap": "**Protein first**, then a plant, then the rest",
+     "arrows": [
+      [
+       95,
+       118
+      ],
+      [
+       200,
+       222
+      ]
+     ]
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "What money buys",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "can",
+       "label": "Chick|peas",
+       "name": "$5: + salad kit|about 31 g protein"
+      },
+      {
+       "o": "greens",
+       "name": "salad kit"
+      }
+     ],
+     "join": "+",
+     "cap": "At $5, **the supermarket wins**"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Save your default",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Orders",
+       "lines": [
+        "five",
+        "ten",
+        "fifteen"
+       ],
+       "name": "save one|per budget"
+      }
+     ],
+     "cap": "**One saved order** per budget"
+    }
+   ]
+  }
+ }
+}

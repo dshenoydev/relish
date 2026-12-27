@@ -1,0 +1,200 @@
+{
+ "slug": "too-much-namak",
+ "strips": {
+  "plan.0": {
+   "title": "Swap the salty liquid",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Ladle out a cup** of liquid",
+     "items": [
+      {
+       "o": "pot",
+       "name": "salty dal",
+       "fill": "dal"
+      },
+      {
+       "o": "cup",
+       "name": "cup out",
+       "liquid": "dal",
+       "mark": ""
+      }
+     ],
+     "arrows": [
+      [
+       128,
+       192
+      ]
+     ]
+    },
+    {
+     "k": "heat",
+     "cap": "**Top up with water**, simmer",
+     "vessel": "pot",
+     "fill": "dal",
+     "flame": "on",
+     "add": [
+      {
+       "o": "glass",
+       "name": "water",
+       "fill": "water"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Add unsalted food",
+   "frames": [
+    {
+     "k": "choose",
+     "cap": "Stir in **unsalted food**",
+     "items": [
+      {
+       "o": "greens",
+       "name": "plain boiled|vegetables"
+      },
+      {
+       "o": "can",
+       "name": "rinsed|chana",
+       "label": "Chana"
+      }
+     ],
+     "join": "or"
+    },
+    {
+     "k": "scene",
+     "cap": "Serve with **plain rice**",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "sabzi",
+       "fill": "#6E9B45"
+      },
+      {
+       "o": "rice",
+       "name": "plain rice"
+      }
+     ],
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Salt goes last",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Pinches near the end**",
+     "items": [
+      {
+       "o": "pot",
+       "name": "nearly done",
+       "fill": "#6E9B45"
+      },
+      {
+       "o": "jar",
+       "name": "pinch",
+       "label": "Salt",
+       "color": "#FFFFFF"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Taste** each time",
+     "items": [
+      {
+       "o": "ladle",
+       "name": "taste"
+      },
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "cook"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Dilute in minutes",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Same salt, more food**, milder",
+     "items": [
+      {
+       "o": "pot",
+       "name": "too salty",
+       "fill": "dal"
+      },
+      {
+       "o": "tomato",
+       "name": "unsalted|veg"
+      },
+      {
+       "o": "potato",
+       "name": "boiled|potato"
+      }
+     ],
+     "join": "+"
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Milk for the burn",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Burn: **milk**, not soda.",
+     "items": [
+      {
+       "o": "can",
+       "name": "soda",
+       "label": "Soda",
+       "cross": true
+      },
+      {
+       "o": "glass",
+       "name": "fruit drink",
+       "fill": "#F2A93B"
+      },
+      {
+       "o": "glass",
+       "name": "milk",
+       "fill": "milk",
+       "tick": true
+      }
+     ]
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Why salt matters",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Limit **under 5 g**; world eats about **11 g**.",
+     "items": [
+      {
+       "o": "jar",
+       "name": "under 5 g|a day limit",
+       "label": "Salt",
+       "color": "#FFFFFF"
+      },
+      {
+       "o": "jar",
+       "name": "about 11 g|world average",
+       "label": "Salt",
+       "color": "#FFFFFF"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

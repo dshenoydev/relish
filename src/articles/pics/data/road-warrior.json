@@ -1,0 +1,166 @@
+{
+ "slug": "road-warrior",
+ "strips": {
+  "plan.0": {
+   "title": "Set the coffee alarm",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Last coffee",
+       "icon": "alarm",
+       "lines": [
+        "local time"
+       ]
+      },
+      {
+       "o": "mug",
+       "label": "coffee"
+      },
+      {
+       "o": "bed",
+       "name": "bedtime"
+      }
+     ],
+     "arrows": [
+      [
+       193,
+       224
+      ]
+     ],
+     "cap": "Set an alarm **nine hours** before local bedtime.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Night flight swap",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "mug",
+      "label": "coffee",
+      "name": "coffee"
+     },
+     "in": [
+      {
+       "o": "glass",
+       "fill": "water",
+       "name": "water"
+      },
+      {
+       "o": "teacup",
+       "name": "herbal tea"
+      }
+     ],
+     "join": "or",
+     "cap": "Red-eye? **Water or herbal tea.**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Pack the snack kit",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bag",
+       "label": "Roasted|chana"
+      },
+      {
+       "o": "nuts",
+       "name": "peanuts"
+      },
+      {
+       "o": "apple",
+       "name": "apple"
+      },
+      {
+       "o": "apple",
+       "name": "apple"
+      }
+     ],
+     "join": "+",
+     "cap": "**Chana, peanuts, two apples.**",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Buffet like home",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "eggs",
+       "name": "protein"
+      },
+      {
+       "o": "oats",
+       "name": "grain"
+      },
+      {
+       "o": "banana",
+       "name": "fruit"
+      }
+     ],
+     "join": "+",
+     "cap": "**Protein, grain, fruit** at the buffet."
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Order without fuss",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "chicken",
+       "name": "grilled main"
+      },
+      {
+       "o": "greens",
+       "name": "veg side"
+      },
+      {
+       "o": "potato",
+       "name": "veg side"
+      },
+      {
+       "o": "bread",
+       "name": "bread if|you want"
+      }
+     ],
+     "join": "+",
+     "cap": "**Main + two veg sides.**"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Count back from bed",
+   "frames": [
+    {
+     "k": "equal",
+     "a": {
+      "o": "mug",
+      "label": "coffee",
+      "name": "last cup"
+     },
+     "b": {
+      "o": "bed",
+      "name": "about 9 h|before bed"
+     },
+     "sign": "→",
+     "cap": "Coffee ends **about 9 hours before bed**."
+    }
+   ]
+  }
+ }
+}

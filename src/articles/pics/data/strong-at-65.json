@@ -1,0 +1,255 @@
+{
+ "slug": "strong-at-65",
+ "strips": {
+  "plan.0": {
+   "title": "Protein twice more",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "tub",
+       "label": "Curd",
+       "name": "curd"
+      },
+      {
+       "o": "eggs",
+       "name": "or an egg"
+      },
+      {
+       "o": "sun",
+       "name": "breakfast"
+      }
+     ],
+     "cap": "Breakfast: **curd or an egg**"
+    },
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "paneer",
+       "name": "paneer"
+      },
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "heap": false,
+       "name": "or dal"
+      },
+      {
+       "o": "teacup",
+       "name": "tea time"
+      }
+     ],
+     "cap": "Tea time: **paneer or dal**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Five chair stands",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "pose": "sit",
+       "name": "sit"
+      },
+      {
+       "o": "person",
+       "pose": "stand",
+       "name": "stand, hold|the counter"
+      },
+      {
+       "o": "chair",
+       "name": "5 times"
+      }
+     ],
+     "arrows": [
+      [
+       92,
+       128
+      ]
+     ],
+     "cap": "**Stand up 5 times** before lunch",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Kidneys? Ask first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "paneer",
+       "name": "more protein?"
+      },
+      {
+       "o": "doctor",
+       "name": "ask first"
+      }
+     ],
+     "arrows": [
+      [
+       132,
+       188
+      ]
+     ],
+     "cap": "Kidney disease? **Ask your doctor first**"
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "Listeria care at 65+",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "65+: **heat deli meat until steaming; skip raw milk, unheated queso fresco**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Deli meat",
+       "lines": [
+        "Heat until",
+        "steaming"
+       ],
+       "s": 1.3
+      },
+      {
+       "o": "carton",
+       "label": "Milk",
+       "cross": true,
+       "name": "raw milk"
+      },
+      {
+       "o": "tub",
+       "label": "Queso",
+       "cross": true,
+       "name": "unheated|queso fresco"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Call the doctor",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.25
+        }
+       ],
+       "name": "eating less,|loose clothes"
+      },
+      {
+       "o": "person",
+       "name": "falls",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "choking while|eating"
+      }
+     ],
+     "cap": "Eating less, loose clothes, falls, choking: **tell your doctor**"
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "Spread the protein",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "tub",
+       "label": "Curd",
+       "name": "breakfast"
+      },
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "heap": false,
+       "name": "lunch"
+      },
+      {
+       "o": "eggs",
+       "name": "tea"
+      }
+     ],
+     "cap": "Small appetite? **Spread protein** across the day"
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Cook once, freeze",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pot",
+       "fill": "dal",
+       "name": "one pot|of dal"
+      },
+      {
+       "o": "c_box",
+       "label": "Dal",
+       "name": "single|katoris"
+      },
+      {
+       "o": "freezer",
+       "name": "freeze"
+      }
+     ],
+     "arrows": [
+      [
+       96,
+       120
+      ],
+      [
+       202,
+       224
+      ]
+     ],
+     "cap": "One pot of dal; **freeze the rest** in katoris"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Ask about B12",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "B12",
+       "lines": [
+        "Ask for",
+        "a test"
+       ],
+       "name": "can run low"
+      },
+      {
+       "o": "pills",
+       "name": "metformin can|lower it"
+      }
+     ],
+     "cap": "B12 can run low: **ask for a test**"
+    }
+   ]
+  }
+ }
+}

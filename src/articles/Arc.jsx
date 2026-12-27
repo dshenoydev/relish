@@ -12,6 +12,8 @@ import { loadSteps } from "./go/steps.js";
 import "./go/go.css";
 
 const GoSheet = lazy(() => import("./go/GoSheet.jsx"));
+const PicStrip = lazy(() => import("./pics/PicStrip.jsx"));
+const Pic = ({ pics, slug, k }) => (pics?.[k] ? <Suspense fallback={null}><PicStrip strip={pics[k]} slug={slug} k={k} /></Suspense> : null);
 const TAG = { "men-only": "Main study: men only", "mostly-men": "Main studies: mostly men", tested: "Women were tested too", "women-only": "Tested in women", unclear: "Who was tested isn't clear" };
 // label and icon per step type, kept here so the list does not wait for the tools to download
 const CHIP = { choose: ["Choose", "list"], card: ["Write", "type"], stock: ["Stock up", "cart"], shop: ["Shop", "cart"], cook: ["Cook", "bowl"], prep: ["Prep", "clock"],
@@ -34,7 +36,7 @@ function useSteps(slug) {
   return steps;
 }
 
-function Plan({ a }) {
+function Plan({ a, pics }) {
   const arc = a.arc;
   const steps = useSteps(a.slug);
   const go = useGo();
@@ -45,7 +47,7 @@ function Plan({ a }) {
       <h2><W real="Your plan this week" cozy="Do this, this week" /></h2>
       <ol>
         {arc.plan.map((x, i) => {
-          if (!ready) return <li key={i} data-g={`plan.${i}`}>{x}</li>;
+          if (!ready) return <li key={i} data-g={`plan.${i}`}>{x}<Pic pics={pics} slug={a.slug} k={`plan.${i}`} /></li>;
           const [label, icon] = CHIP[steps[i].t] || CHIP.none, done = !!go.done[stepKey(a.slug, i)];
           return (
             <li key={i} className={done ? "is-done" : ""}>
@@ -53,6 +55,7 @@ function Plan({ a }) {
                 <span className="arc-step-t" data-g={`plan.${i}`}>{x}</span>
                 <span className={`go-chip is-${steps[i].t}`}><Icon name={done ? "check" : icon} size={13} /> {done ? "Done" : label}</span>
               </button>
+              <Pic pics={pics} slug={a.slug} k={`plan.${i}`} />
             </li>
           );
         })}
@@ -64,13 +67,13 @@ function Plan({ a }) {
   );
 }
 
-export default function Arc({ a, arc, refs, gloss }) {
+export default function Arc({ a, arc, refs, gloss, pics }) {
   // One number per paper for the whole block, so "2" always means the same study.
   const order = [...new Set([arc.proof, arc.why, arc.women].flatMap((x) => x?.src || []).filter((k) => refs[k]))];
   const g = (t, k) => <W real={gloss("real", t, k)} cozy={gloss("cozy", t, k)} />;
   return (
     <div className="arc">
-      {a ? <Plan a={a} /> : <section className="arc-plan" data-g="plan"><h2><W real="Your plan this week" cozy="Do this, this week" /></h2><ol>{arc.plan.map((x, i) => <li key={i} data-g={`plan.${i}`}>{x}</li>)}</ol></section>}
+      {a ? <Plan a={a} pics={pics} /> : <section className="arc-plan" data-g="plan"><h2><W real="Your plan this week" cozy="Do this, this week" /></h2><ol>{arc.plan.map((x, i) => <li key={i} data-g={`plan.${i}`}>{x}</li>)}</ol></section>}
       <p className="arc-point" data-g="point">{arc.point}</p>
       <section data-g="proof"><h2><W real="The proof" cozy="How we know" /></h2><p>{g(arc.proof.text, "arc-p")} <Src ids={arc.proof.src} refs={refs} order={order} rest={arc.proof.text} /></p></section>
       <section data-g="why"><h2><W real="Why it happens" cozy="What's going on inside" /></h2><p>{g(arc.why.text, "arc-y")} <Src ids={arc.why.src} refs={refs} order={order} rest={arc.why.text} /></p></section>

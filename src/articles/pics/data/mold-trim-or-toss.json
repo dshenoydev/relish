@@ -1,0 +1,193 @@
+{
+ "slug": "mold-trim-or-toss",
+ "strips": {
+  "plan.0": {
+   "title": "Spot? Bin it",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_fridge",
+       "name": "tonight",
+       "open": true
+      },
+      {
+       "o": "person",
+       "name": "look, don't sniff",
+       "pose": "stand"
+      }
+     ],
+     "cap": "Check the fridge tonight. **Don't sniff.**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "paneer",
+       "name": "paneer",
+       "cross": true
+      },
+      {
+       "o": "tub",
+       "name": "dahi",
+       "cross": true,
+       "label": "Dahi"
+      },
+      {
+       "o": "bread",
+       "name": "bread",
+       "cross": true
+      }
+     ],
+     "cap": "A spot on these? **Bin all of it.**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Trim hard cheese",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "board",
+       "name": "hard cheese"
+      },
+      {
+       "o": "knife",
+       "name": "cut an inch"
+      }
+     ],
+     "cap": "Hard cheese: cut **an inch** around and below."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Bin it",
+       "lines": [
+        "wide mold"
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "title": "Bin it",
+       "lines": [
+        "blue mold"
+       ]
+      }
+     ],
+     "cap": "**Wide or blue** mold? Bin it.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Freeze half",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "shopbag",
+       "name": "buy paneer"
+      },
+      {
+       "o": "paneer",
+       "name": "half"
+      },
+      {
+       "o": "freezer",
+       "name": "same day"
+      }
+     ],
+     "cap": "Freeze **half the paneer** the same day.",
+     "arrows": [
+      [
+       84,
+       128
+      ],
+      [
+       190,
+       234
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Out of the fridge",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Perishables: **out 2 hours max**.",
+     "items": [
+      {
+       "o": "clock",
+       "time": "",
+       "name": "out: 2 hours|max"
+      },
+      {
+       "o": "c_box",
+       "label": "Leftovers",
+       "name": "then fridge"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Toss the whole thing",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "paneer",
+       "name": "paneer",
+       "cross": true
+      },
+      {
+       "o": "tub",
+       "name": "dahi",
+       "cross": true,
+       "label": "Dahi"
+      },
+      {
+       "o": "paneer",
+       "name": "soft cheese",
+       "cross": true
+      }
+     ],
+     "cap": "Paneer, dahi, soft cheese: **toss the whole thing**."
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Trim or toss",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "carrot",
+       "name": "firm: trim",
+       "tick": true
+      },
+      {
+       "o": "tomato",
+       "name": "soft veg",
+       "cross": true
+      }
+     ],
+     "cap": "Firm veg: **trim 1 inch** around. Soft veg: toss."
+    }
+   ]
+  }
+ }
+}

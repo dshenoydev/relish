@@ -1,0 +1,235 @@
+{
+ "slug": "taste-it-make-it",
+ "strips": {
+  "plan.0": {
+   "title": "Get its name",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Pick **one dish**",
+     "items": [
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "sit"
+      },
+      {
+       "o": "c_plate",
+       "name": "work lunch",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.25
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "veg",
+         "frac": 0.25
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Snap the label** or ask",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Label",
+       "lines": [
+        "dish",
+        "name"
+       ],
+       "icon": "camera"
+      },
+      {
+       "o": "c_bubble",
+       "text": "What's this|called?"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Cook it Saturday",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Read **two recipes**",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Recipes",
+       "lines": [
+        "recipe",
+        "recipe"
+       ],
+       "icon": "search"
+      },
+      {
+       "o": "c_calendar",
+       "label": "Saturday",
+       "mark": "cook"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Five ingredients**, two dinners",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "My version",
+       "lines": [
+        "5 main",
+        "ingredients"
+       ],
+       "s": 1.2
+      },
+      {
+       "o": "pot",
+       "name": "cook",
+       "fill": "tomato"
+      },
+      {
+       "o": "c_box",
+       "name": "dinner 2",
+       "label": "2"
+      }
+     ],
+     "arrows": [
+      [
+       96,
+       126
+      ],
+      [
+       196,
+       226
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Monthly dish slot",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**One Saturday a month**",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "dish from|work",
+       "label": "Saturday",
+       "mark": "monthly"
+      },
+      {
+       "o": "pot",
+       "name": "cook",
+       "fill": "tomato"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Eat it first",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Free lunch is lunch: **eat it**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "eat it",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.25
+        },
+        {
+         "food": "rice",
+         "frac": 0.5
+        },
+        {
+         "food": "veg",
+         "frac": 0.25
+        }
+       ],
+       "tick": true
+      },
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "sit"
+      },
+      {
+       "o": "c_box",
+       "name": "seconds if|offered",
+       "label": "+"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Taste like a detective",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Name it**, note two tastes",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "the dish",
+       "fill": "#E07B3C"
+      },
+      {
+       "o": "c_phone",
+       "title": "Notes",
+       "lines": [
+        "smoky?",
+        "creamy?"
+       ],
+       "icon": "list"
+      }
+     ]
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Your Saturday version",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Your version** on Saturday",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "Saturday",
+       "mark": "cook"
+      },
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "cook"
+      },
+      {
+       "o": "pot",
+       "name": "two dinners",
+       "fill": "tomato"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

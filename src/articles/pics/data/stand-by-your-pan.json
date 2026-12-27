@@ -1,0 +1,247 @@
+{
+ "slug": "stand-by-your-pan",
+ "strips": {
+  "plan.0": {
+   "title": "Lid within reach",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Before oil heats: **lid within reach**.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "oil",
+       "flame": "off"
+      },
+      {
+       "o": "pot",
+       "name": "fitting lid",
+       "fill": "#A9B0B7"
+      },
+      {
+       "o": "person",
+       "pose": "cook"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Handles turned in",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Turn handles in**; children out.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "handle inward",
+       "flame": "on"
+      },
+      {
+       "o": "person",
+       "pose": "cook"
+      },
+      {
+       "o": "door",
+       "name": "doorway"
+      },
+      {
+       "o": "child",
+       "name": "kids out"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Flame off first",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Phone or doorbell** rings?",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Call",
+       "lines": [
+        "ringing"
+       ],
+       "icon": "call"
+      },
+      {
+       "o": "door",
+       "name": "doorbell"
+      },
+      {
+       "o": "person",
+       "pose": "cook"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Flame off** first, then go.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "flame off",
+       "flame": "off"
+      },
+      {
+       "o": "person",
+       "pose": "walk"
+      },
+      {
+       "o": "door",
+       "name": "then go"
+      }
+     ],
+     "arrows": [
+      [
+       108,
+       135
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "Lid on, flame off",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Flames? **Lid on, flame off**. No tap.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "oil fire",
+       "flame": "on"
+      },
+      {
+       "o": "pot",
+       "name": "slide lid on",
+       "fill": "#A9B0B7"
+      },
+      {
+       "o": "pan",
+       "name": "flame off",
+       "flame": "off"
+      }
+     ],
+     "arrows": [
+      [
+       205,
+       220
+      ]
+     ]
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Never water",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Grease fire: **never use water**.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "grease fire",
+       "flame": "on"
+      },
+      {
+       "o": "glass",
+       "name": "water",
+       "fill": "water",
+       "cross": true
+      }
+     ]
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "Get out, call 911",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Flames spreading? **Get out, call 911** from outside.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "flames spread",
+       "flame": "on"
+      },
+      {
+       "o": "door",
+       "name": "everyone out"
+      },
+      {
+       "o": "c_phone",
+       "name": "call outside",
+       "title": "911",
+       "lines": [
+        "from outside"
+       ],
+       "icon": "call"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Don't walk away",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "The big one is **walking away**.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "hot oil"
+      },
+      {
+       "o": "person",
+       "name": "walking off",
+       "pose": "walk",
+       "cross": true
+      }
+     ]
+    }
+   ]
+  },
+  "s2.4": {
+   "title": "Boring is safe",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Last out: **every knob off**.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "flame off",
+       "flame": "off"
+      },
+      {
+       "o": "door",
+       "name": "last out"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Check",
+       "lines": [
+        "knobs",
+        "regulator",
+        "tawa"
+       ],
+       "name": "check"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -6,7 +6,10 @@
 // File name kept from v1 (the "big read" engine) so history stays in one place.
 import { W } from "../ui/world.jsx";
 import Icon from "../ui/Icon.jsx";
+import { lazy, Suspense } from "react";
 import SourceButton from "../sources/SourceButton.jsx";
+
+const PicStrip = lazy(() => import("./pics/PicStrip.jsx"));
 
 /** A source pill. It opens the source panel here (src/sources); `rest` is the sentence on the page that rests on it. */
 export function Src({ src, rest }) {
@@ -20,26 +23,29 @@ export function Src({ src, rest }) {
 
 /** `steps`: the original steps (text + resolved fact.src). `real`/`cozy`: the trimmed text per step for each world
  *  (null = that world shows the original). `gloss(variant, text, key)` underlines glossary words per variant. */
-export default function SectionText({ steps = [], real, cozy, full, onFull, gloss, k = "" }) {
+export default function SectionText({ steps = [], real, cozy, full, onFull, gloss, k = "", pics, slug }) {
   const para = (text, j, variant) => gloss(variant, text, `${variant}:${k}.${j}`);
+  // a step with a picture strip: the pictures lead, the sentence sits under them as one block
+  const wrap = (j, p) => (pics?.[`${k}.${j}`]
+    ? <div className="ar2-step" key={j}><Suspense fallback={null}><PicStrip strip={pics[`${k}.${j}`]} slug={slug} k={`${k}.${j}`} /></Suspense>{p}</div> : p);
   const short = (
     <div className="ar2-text">
       {steps.map((st, j) => {
         const r = real ? real[j] : st.text, c = cozy ? cozy[j] : st.text;
-        return (
+        return wrap(j, (
           <p key={j} data-g={`${k}.${j}`}>
             {r === c ? para(r, j, real ? "real" : "full") : <W real={para(r, j, "real")} cozy={para(c, j, "cozy")} />}
             {st.fact?.src?.url && <> <Src src={st.fact.src} rest={st.text} /></>}
           </p>
-        );
+        ));
       })}
     </div>
   );
   const long = (
     <div className="ar2-text is-full">
-      {steps.map((st, j) => (
+      {steps.map((st, j) => wrap(j, (
         <p key={j} data-g={`${k}.${j}`}>{para(st.text, j, "full")}{st.fact?.src?.url && <> <Src src={st.fact.src} rest={st.text} /></>}</p>
-      ))}
+      )))}
     </div>
   );
   // the toggle exists only in a world whose default text differs from the original

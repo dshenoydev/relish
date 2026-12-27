@@ -1,0 +1,63 @@
+{
+  "slug": "gas-station-dinner",
+  "strips": {
+    "plan.0": {
+      "title": "Cooler first, then fruit and nuts",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "fridge", "open": true, "name": "the cooler" } ], "cap": "Cooler first: **milk or cheese**." },
+        { "k": "scene", "items": [ { "o": "carton", "label": "Milk", "name": "milk" }, { "o": "banana", "name": "a banana each" }, { "o": "nuts", "name": "plain nuts" } ], "done": true, "cap": "Then **a banana each**, then plain nuts." }
+      ]
+    },
+    "plan.1": {
+      "title": "Swap soda for water or milk",
+      "frames": [
+        { "k": "swap", "out": { "o": "soda", "name": "soda" }, "in": [ { "o": "waterbottle", "name": "water" }, { "o": "carton", "label": "Milk", "name": "milk" } ], "join": "or", "done": true, "cap": "Swap the **soda for water or milk**, for everyone." }
+      ]
+    },
+    "plan.2": {
+      "title": "Pack the no-ice car bag",
+      "frames": [
+        { "k": "buy", "items": [ { "o": "legumes", "name": "chana" }, { "o": "jar", "label": "Peanut|butter", "name": "peanut|butter" }, { "o": "packet", "label": "Crackers", "name": "crackers" } ], "cap": "Pack **chana, peanut butter, crackers**." },
+        { "k": "buy", "items": [ { "o": "apple", "name": "apples" }, { "o": "waterbottle", "name": "water", "tick": true } ], "done": true, "cap": "And **apples and water**, for the car." }
+      ]
+    },
+    "s0.1": {
+      "title": "Cooler first: dairy and eggs",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "fridge", "open": true, "name": "the cooler" } ], "cap": "Cooler first: **milk, yogurt drinks, cheese**." },
+        { "k": "scene", "items": [ { "o": "carton", "label": "Milk", "name": "milk" }, { "o": "egg", "boiled": true, "name": "boiled eggs" }, { "o": "tub", "label": "Hummus", "name": "hummus cups" } ], "done": true, "cap": "**Boiled eggs, hummus cups**: all in the cooler." }
+      ]
+    },
+    "s0.2": {
+      "title": "Fruit on the counter, then the shelf",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "banana", "name": "bananas" }, { "o": "apple", "name": "apples" }, { "o": "orange", "name": "oranges" } ], "cap": "Then the **counter fruit**: bananas, apples, oranges." },
+        { "k": "scene", "items": [ { "o": "nuts", "name": "plain nuts" }, { "o": "packet", "label": "Crackers", "name": "crackers" }, { "o": "can", "label": "Tuna", "name": "pull-tab can|tuna or beans" } ], "done": true, "cap": "Then the **shelf**: plain nuts, crackers, a can." }
+      ]
+    },
+    "s0.3": {
+      "title": "One protein, one fruit, one drink",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "egg", "boiled": true, "name": "one protein" }, { "o": "banana", "name": "one fruit" } ], "join": "+", "cap": "Everyone gets **one protein, one fruit**." },
+        { "k": "scene", "items": [ { "o": "waterbottle", "name": "one water" }, { "o": "carton", "label": "Milk", "name": "milk" } ], "join": "or", "done": true, "cap": "**One water or milk**. Kids pick inside the rule." }
+      ]
+    },
+    "s0.4": {
+      "title": "Read the first ingredient",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "packet", "label": "Snack", "name": "packaged snack" } ], "cap": "Packaged snack? **Read the first ingredient.**" },
+        { "k": "scene", "items": [ { "o": "labelcard", "title": "Ingredients", "rows": ["Nuts", "Cheese", "Milk", "Fruit"], "mark": 0, "name": "nuts, cheese, milk or fruit" } ], "done": true, "cap": "**Nuts, cheese, milk or fruit** first is a good sign." }
+      ]
+    },
+    "s1.2": { "same": "plan.1" },
+    "s2.0": { "same": "plan.2" },
+    "s2.1": {
+      "title": "Cooler with ice packs, then the clock",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "fridge", "name": "cooler with ice packs" } ], "cap": "Yogurt or cut fruit? Use **a cooler with ice packs**." },
+        { "k": "scene", "items": [ { "o": "tub", "label": "Yogurt", "name": "out 2 hours max" } ], "cap": "Out **no more than 2 hours**." },
+        { "k": "scene", "items": [ { "o": "sun", "name": "1 hour, above 90°F" } ], "done": true, "cap": "**1 hour** if above 90°F, like a hot car." }
+      ]
+    }
+  }
+}

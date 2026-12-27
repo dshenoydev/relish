@@ -1,0 +1,137 @@
+{
+  "slug": "half-in-the-box",
+  "strips": {
+    "plan.0": {
+      "title": "Ask for a box when you order",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Could I get|a box, please?",
+          "cap": "Ask for it **when you order**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "tiffin",
+              "name": "a box for the rest"
+            }
+          ],
+          "done": true,
+          "cap": "The **box** is ready before the plate lands."
+        }
+      ]
+    },
+    "plan.1": {
+      "title": "Pack half, then tomorrow's lunch",
+      "frames": [
+        {
+          "k": "plate",
+          "parts": [
+            {
+              "share": 0.5,
+              "fill": "protein",
+              "big": "half",
+              "name": "eat now"
+            },
+            {
+              "share": 0.5,
+              "fill": "empty",
+              "big": "half",
+              "name": "box it"
+            }
+          ],
+          "cap": "Pack **half** before your first bite."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "tiffin",
+              "name": "tomorrow's lunch"
+            },
+            {
+              "o": "greens",
+              "name": "a salad"
+            }
+          ],
+          "join": "+",
+          "done": true,
+          "cap": "Call it **tomorrow's lunch**, with a salad."
+        }
+      ]
+    },
+    "plan.2": {
+      "title": "One dish fewer than people",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "fill": "#E7C587",
+              "name": "one dish fewer",
+              "tick": true
+            },
+            {
+              "o": "chair",
+              "name": "than people"
+            }
+          ],
+          "done": true,
+          "cap": "Order **one dish fewer than people** at the table."
+        }
+      ]
+    },
+    "s1.1": {
+      "title": "Bigger portion, more eaten",
+      "frames": [
+        {
+          "k": "equal",
+          "a": {
+            "o": "plate",
+            "fill": "#E7C587",
+            "name": "normal portion"
+          },
+          "b": {
+            "o": "plate",
+            "fill": "#E7C587",
+            "s": 1.5,
+            "name": "50% bigger"
+          },
+          "sign": "→",
+          "done": true,
+          "cap": "**50% bigger** portions: 16% more eaten."
+        }
+      ]
+    },
+    "s2.1": {
+      "title": "Lunch-size main, plus a vegetable",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "plate",
+              "fill": "#B9753B",
+              "name": "lunch-size main"
+            },
+            {
+              "o": "plate",
+              "fill": "#57A044",
+              "name": "dal or vegetable"
+            }
+          ],
+          "join": "+",
+          "cap": "Order the **lunch-size main**, plus a dal or vegetable."
+        },
+        {
+          "k": "talk",
+          "say": "Protein plus|a plant, done.",
+          "done": true,
+          "cap": "**Protein plus a plant**, done."
+        }
+      ]
+    }
+  }
+}

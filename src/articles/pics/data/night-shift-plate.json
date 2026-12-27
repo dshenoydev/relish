@@ -1,0 +1,198 @@
+{
+ "slug": "night-shift-plate",
+ "strips": {
+  "plan.0": {
+   "title": "Main meal before shift",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Before the shift, eat a **real meal**.",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "veg",
+         "frac": 0.25
+        },
+        {
+         "food": "curd",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "window",
+       "name": "before shift",
+       "sky": "day"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Dal, sabzi, curd**, rice or roti.",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "dal",
+       "fill": "dal",
+       "heap": false
+      },
+      {
+       "o": "greens",
+       "name": "sabzi"
+      },
+      {
+       "o": "tub",
+       "name": "curd",
+       "label": "Curd"
+      },
+      {
+       "o": "roti",
+       "name": "roti or rice"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Pack two things",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Pack **a banana** and a partner.",
+     "items": [
+      {
+       "o": "banana",
+       "name": "banana"
+      },
+      {
+       "o": "nuts",
+       "name": "roasted chana"
+      },
+      {
+       "o": "tub",
+       "name": "or curd",
+       "label": "Curd"
+      }
+     ],
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Stop coffee early",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Last coffee around **midnight** for 9 am sleep.",
+     "items": [
+      {
+       "o": "mug",
+       "name": "coffee",
+       "x": 45
+      },
+      {
+       "o": "c_moon",
+       "name": "last cup",
+       "x": 132
+      },
+      {
+       "o": "c_bed",
+       "name": "sleep 9 am",
+       "x": 262
+      }
+     ],
+     "arrows": [
+      [
+       170,
+       205
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Small proof",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**20-person lab trial**, not a real ward.",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Trial",
+       "lines": [
+        "20 people",
+        "simulated"
+       ],
+       "name": "one small trial"
+      },
+      {
+       "o": "person",
+       "name": "not a real ward",
+       "pose": "stand"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.4": {
+   "title": "A plan to try",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Small breakfast, sleep**; big meal before shift.",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "veg",
+         "frac": 0.3
+        }
+       ],
+       "name": "before shift",
+       "x": 55
+      },
+      {
+       "o": "oats",
+       "name": "small breakfast",
+       "x": 170
+      },
+      {
+       "o": "c_bed",
+       "name": "dark sleep",
+       "x": 278
+      }
+     ],
+     "arrows": [
+      [
+       205,
+       230
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

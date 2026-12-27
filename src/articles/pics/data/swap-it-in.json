@@ -1,0 +1,1017 @@
+{
+  "slug": "swap-it-in",
+  "strips": {
+    "plan.0": {
+      "title": "No buttermilk: lemon and milk",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "carton",
+            "label": "Butter|milk",
+            "band": "#4E8B3A",
+            "name": "no buttermilk"
+          },
+          "in": [
+            {
+              "o": "lemon",
+              "cut": true,
+              "name": "lemon"
+            },
+            {
+              "o": "carton",
+              "label": "Milk",
+              "name": "milk"
+            }
+          ],
+          "join": "+",
+          "cap": "**No buttermilk** or chaas? Lemon and milk do the job."
+        },
+        {
+          "k": "pour",
+          "src": {
+            "o": "spoon",
+            "size": "tbsp",
+            "fill": "lemon"
+          },
+          "with": {
+            "o": "lemon",
+            "cut": true
+          },
+          "big": "1 Tbsp",
+          "small": "lemon juice",
+          "stream": "lemon",
+          "cup": {
+            "level": 0.07,
+            "from": 0,
+            "liquid": "lemon",
+            "mark": "1 cup"
+          },
+          "cap": "**1 tablespoon** lemon juice into a cup."
+        },
+        {
+          "k": "pour",
+          "src": {
+            "o": "carton",
+            "label": "Milk"
+          },
+          "big": "to 1 cup",
+          "small": "top up|with milk",
+          "stream": "milk",
+          "cup": {
+            "level": 1,
+            "from": 0.07,
+            "liquid": "milk",
+            "mark": "1 cup"
+          },
+          "secs": 3.4,
+          "cap": "Top up with milk **to the 1 cup line**."
+        },
+        {
+          "k": "wait",
+          "minutes": 5,
+          "show": {
+            "o": "cup",
+            "level": 1,
+            "liquid": "curd",
+            "thick": true,
+            "mark": "1 cup"
+          },
+          "secs": 3.6,
+          "cap": "Wait **5 minutes**. It turns sour and a little thick."
+        },
+        {
+          "k": "equal",
+          "a": {
+            "o": "cup",
+            "level": 1,
+            "liquid": "curd",
+            "thick": true,
+            "mark": "",
+            "name": "your mix"
+          },
+          "b": {
+            "o": "carton",
+            "label": "Butter|milk",
+            "band": "#4E8B3A",
+            "name": "1 cup buttermilk"
+          },
+          "done": true,
+          "cap": "Use it like **1 cup of buttermilk**."
+        }
+      ]
+    },
+    "plan.1": {
+      "same": "s0.4"
+    },
+    "plan.2": {
+      "title": "Tape a swap card inside a cupboard door",
+      "frames": [
+        {
+          "k": "scene",
+          "s": 1.5,
+          "items": [
+            {
+              "o": "card",
+              "title": "My swaps",
+              "lines": [
+                "",
+                "",
+                ""
+              ],
+              "name": "your 3 most-used swaps"
+            }
+          ],
+          "cap": "Pick your **three most-used swaps** and write them on a card."
+        },
+        {
+          "k": "place",
+          "where": "cupboard",
+          "card": {
+            "title": "My swaps",
+            "lines": [
+              "",
+              "",
+              ""
+            ]
+          },
+          "cap": "This week, tape it **inside a cupboard door**.",
+          "done": true
+        }
+      ]
+    },
+    "s0.0": {
+      "title": "Missing one thing mid-recipe",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bowl",
+              "big": true,
+              "fill": "#E7A24C",
+              "heap": false,
+              "name": "marinade, half done"
+            },
+            {
+              "o": "tub",
+              "empty": true,
+              "label": "Dahi",
+              "name": "dahi tub: empty"
+            }
+          ],
+          "cap": "The marinade's half done and the **dahi tub is empty**."
+        },
+        {
+          "k": "swap",
+          "out": {
+            "o": "keys",
+            "name": "the store"
+          },
+          "in": [
+            {
+              "o": "lemon",
+              "cut": true
+            },
+            {
+              "o": "carton",
+              "label": "Milk"
+            },
+            {
+              "o": "bottle",
+              "label": "Vinegar"
+            }
+          ],
+          "cap": "**Don't grab your keys.** There's almost always a swap on the shelf."
+        }
+      ]
+    },
+    "s0.1": {
+      "title": "No buttermilk: make it from milk",
+      "badge": "tested",
+      "choice": {
+        "id": "acid",
+        "ask": "I have",
+        "options": [
+          {
+            "id": "lemon",
+            "label": "Lemon"
+          },
+          {
+            "id": "vinegar",
+            "label": "Vinegar"
+          }
+        ]
+      },
+      "frames": {
+        "lemon": [
+          {
+            "k": "swap",
+            "out": {
+              "o": "carton",
+              "label": "Butter|milk",
+              "band": "#4E8B3A",
+              "name": "no buttermilk"
+            },
+            "in": [
+              {
+                "o": "lemon",
+                "cut": true,
+                "name": "lemon"
+              },
+              {
+                "o": "carton",
+                "label": "Milk",
+                "name": "milk"
+              }
+            ],
+            "join": "+",
+            "cap": "**No buttermilk** or chaas? Lemon and milk do the job."
+          },
+          {
+            "k": "pour",
+            "src": {
+              "o": "spoon",
+              "size": "tbsp",
+              "fill": "lemon"
+            },
+            "with": {
+              "o": "lemon",
+              "cut": true
+            },
+            "big": "1 Tbsp",
+            "small": "lemon juice",
+            "stream": "lemon",
+            "cup": {
+              "level": 0.07,
+              "from": 0,
+              "liquid": "lemon",
+              "mark": "1 cup"
+            },
+            "cap": "**1 tablespoon** lemon juice into a cup."
+          },
+          {
+            "k": "pour",
+            "src": {
+              "o": "carton",
+              "label": "Milk"
+            },
+            "big": "to 1 cup",
+            "small": "top up|with milk",
+            "stream": "milk",
+            "cup": {
+              "level": 1,
+              "from": 0.07,
+              "liquid": "milk",
+              "mark": "1 cup"
+            },
+            "secs": 3.4,
+            "cap": "Top up with milk **to the 1 cup line**."
+          },
+          {
+            "k": "wait",
+            "minutes": 5,
+            "show": {
+              "o": "cup",
+              "level": 1,
+              "liquid": "curd",
+              "thick": true,
+              "mark": "1 cup"
+            },
+            "secs": 3.6,
+            "cap": "Wait **5 minutes**. It turns sour and a little thick."
+          },
+          {
+            "k": "equal",
+            "a": {
+              "o": "cup",
+              "level": 1,
+              "liquid": "curd",
+              "thick": true,
+              "mark": "",
+              "name": "your mix"
+            },
+            "b": {
+              "o": "carton",
+              "label": "Butter|milk",
+              "band": "#4E8B3A",
+              "name": "1 cup buttermilk"
+            },
+            "done": true,
+            "cap": "Use it like **1 cup of buttermilk**."
+          }
+        ],
+        "vinegar": [
+          {
+            "k": "swap",
+            "out": {
+              "o": "carton",
+              "label": "Butter|milk",
+              "band": "#4E8B3A",
+              "name": "no buttermilk"
+            },
+            "in": [
+              {
+                "o": "bottle",
+                "label": "Vinegar",
+                "name": "vinegar"
+              },
+              {
+                "o": "carton",
+                "label": "Milk",
+                "name": "milk"
+              }
+            ],
+            "join": "+",
+            "cap": "**No buttermilk** or chaas? Vinegar and milk do the job."
+          },
+          {
+            "k": "pour",
+            "src": {
+              "o": "spoon",
+              "size": "tbsp",
+              "fill": "vinegar"
+            },
+            "with": {
+              "o": "bottle",
+              "label": "Vinegar"
+            },
+            "big": "1 Tbsp",
+            "small": "vinegar",
+            "stream": "vinegar",
+            "cup": {
+              "level": 0.07,
+              "from": 0,
+              "liquid": "vinegar",
+              "mark": "1 cup"
+            },
+            "cap": "**1 tablespoon** vinegar into a cup."
+          },
+          {
+            "k": "pour",
+            "src": {
+              "o": "carton",
+              "label": "Milk"
+            },
+            "big": "to 1 cup",
+            "small": "top up|with milk",
+            "stream": "milk",
+            "cup": {
+              "level": 1,
+              "from": 0.07,
+              "liquid": "milk",
+              "mark": "1 cup"
+            },
+            "secs": 3.4,
+            "cap": "Top up with milk **to the 1 cup line**."
+          },
+          {
+            "k": "wait",
+            "minutes": 5,
+            "show": {
+              "o": "cup",
+              "level": 1,
+              "liquid": "curd",
+              "thick": true,
+              "mark": "1 cup"
+            },
+            "secs": 3.6,
+            "cap": "Wait **5 minutes**. It turns sour and a little thick."
+          },
+          {
+            "k": "equal",
+            "a": {
+              "o": "cup",
+              "level": 1,
+              "liquid": "curd",
+              "thick": true,
+              "mark": "",
+              "name": "your mix"
+            },
+            "b": {
+              "o": "carton",
+              "label": "Butter|milk",
+              "band": "#4E8B3A",
+              "name": "1 cup buttermilk"
+            },
+            "done": true,
+            "cap": "Use it like **1 cup of buttermilk**."
+          }
+        ]
+      }
+    },
+    "s0.2": {
+      "title": "Dahi for buttermilk, cup for cup",
+      "badge": "tested",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "carton",
+            "label": "Butter|milk",
+            "band": "#4E8B3A",
+            "name": "no buttermilk"
+          },
+          "in": [
+            {
+              "o": "tub",
+              "label": "Dahi",
+              "name": "plain dahi"
+            }
+          ],
+          "cap": "**No buttermilk**, but there's dahi? Use the dahi."
+        },
+        {
+          "k": "equal",
+          "a": {
+            "o": "cup",
+            "level": 1,
+            "liquid": "dahi",
+            "mark": "1 cup",
+            "name": "1 cup plain dahi"
+          },
+          "b": {
+            "o": "carton",
+            "label": "Butter|milk",
+            "band": "#4E8B3A",
+            "name": "1 cup buttermilk"
+          },
+          "done": true,
+          "cap": "Plain dahi swaps in **cup for cup**: 1 cup for 1 cup."
+        }
+      ]
+    },
+    "s0.3": {
+      "title": "No lemon: vinegar, half as much",
+      "badge": "tested",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "lemon",
+            "name": "no lemon"
+          },
+          "in": [
+            {
+              "o": "bottle",
+              "label": "Vinegar",
+              "name": "vinegar"
+            }
+          ],
+          "cap": "**No lemon?** Reach for the vinegar."
+        },
+        {
+          "k": "measure",
+          "a": {
+            "n": 1,
+            "size": "half",
+            "fill": "vinegar",
+            "name": "½ tsp vinegar"
+          },
+          "mid": "for|each",
+          "b": {
+            "n": 1,
+            "size": "tsp",
+            "fill": "lemon",
+            "name": "1 tsp lemon juice",
+            "cross": true
+          },
+          "done": true,
+          "cap": "**½ teaspoon vinegar** for every **1 teaspoon** of lemon juice."
+        }
+      ]
+    },
+    "s0.4": {
+      "title": "No cornstarch: flour, twice as much",
+      "badge": "tested",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "tin",
+            "label": "Corn|starch",
+            "name": "no cornstarch"
+          },
+          "in": [
+            {
+              "o": "bag",
+              "label": "Flour",
+              "name": "all-purpose flour"
+            }
+          ],
+          "cap": "**No cornstarch** to thicken? Use flour."
+        },
+        {
+          "k": "measure",
+          "a": {
+            "n": 2,
+            "size": "tbsp",
+            "fill": "flour",
+            "name": "2 Tbsp flour"
+          },
+          "mid": "for|each",
+          "b": {
+            "n": 1,
+            "size": "tbsp",
+            "fill": "cornstarch",
+            "name": "1 Tbsp cornstarch",
+            "cross": true
+          },
+          "done": true,
+          "cap": "**2 tablespoons flour** for each **1 tablespoon** of cornstarch."
+        }
+      ]
+    },
+    "s1.0": {
+      "title": "Tradition swaps: taste as you go",
+      "badge": "tradition",
+      "save": false,
+      "frames": [
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "tag": "taste as you go",
+          "cap": "These come from **home kitchens**, not a lab. **Taste as you go.**"
+        }
+      ]
+    },
+    "s1.1": {
+      "title": "No tomato: three ways to get the tang",
+      "badge": "tradition",
+      "choice": {
+        "id": "sour",
+        "ask": "I have",
+        "options": [
+          {
+            "id": "dahi",
+            "label": "Dahi"
+          },
+          {
+            "id": "tamarind",
+            "label": "Tamarind"
+          },
+          {
+            "id": "amchur",
+            "label": "Amchur"
+          }
+        ]
+      },
+      "frames": {
+        "dahi": [
+          {
+            "k": "swap",
+            "out": {
+              "o": "tomato",
+              "name": "no tomato"
+            },
+            "in": [
+              {
+                "o": "bowl",
+                "fill": "dahi",
+                "heap": false,
+                "name": "whisked dahi"
+              }
+            ],
+            "cap": "**No tomato?** Dahi brings the tang."
+          },
+          {
+            "k": "heat",
+            "vessel": "pot",
+            "fill": "#D98A3A",
+            "flame": "off",
+            "tag": "off the heat",
+            "add": [
+              {
+                "o": "bowl",
+                "fill": "dahi",
+                "heap": false,
+                "name": "a spoon of|whisked dahi"
+              }
+            ],
+            "cap": "Stir in a spoon of whisked dahi, **off the heat**."
+          }
+        ],
+        "tamarind": [
+          {
+            "k": "swap",
+            "out": {
+              "o": "tomato",
+              "name": "no tomato"
+            },
+            "in": [
+              {
+                "o": "tamarind",
+                "name": "tamarind"
+              }
+            ],
+            "cap": "**No tomato?** Tamarind brings the tang."
+          },
+          {
+            "k": "heat",
+            "vessel": "pot",
+            "fill": "#D98A3A",
+            "flame": "on",
+            "tag": "a little",
+            "add": [
+              {
+                "o": "tamarind",
+                "name": "a little tamarind"
+              }
+            ],
+            "cap": "Add **a little** tamarind for the tang."
+          }
+        ],
+        "amchur": [
+          {
+            "k": "swap",
+            "out": {
+              "o": "tomato",
+              "name": "no tomato"
+            },
+            "in": [
+              {
+                "o": "bowl",
+                "fill": "amchur",
+                "name": "amchur"
+              }
+            ],
+            "cap": "**No tomato?** Amchur brings the tang."
+          },
+          {
+            "k": "heat",
+            "vessel": "pot",
+            "fill": "#D98A3A",
+            "flame": "on",
+            "tag": "a pinch",
+            "add": [
+              {
+                "o": "bowl",
+                "fill": "amchur",
+                "name": "a pinch of amchur"
+              }
+            ],
+            "cap": "Add **a pinch** of amchur for the tang."
+          }
+        ]
+      }
+    },
+    "s1.2": {
+      "title": "No onion, ginger or garlic",
+      "badge": "tradition",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "onion",
+              "name": "onion",
+              "cross": true
+            },
+            {
+              "o": "ginger",
+              "name": "ginger",
+              "cross": true
+            },
+            {
+              "o": "garlic",
+              "name": "garlic",
+              "cross": true
+            }
+          ],
+          "cap": "**No onion, ginger or garlic**, or a Jain kitchen?"
+        },
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "tomato",
+          "flame": "on",
+          "tag": "a little more",
+          "add": [
+            {
+              "o": "tomato",
+              "name": "more tomato"
+            }
+          ],
+          "cap": "**A little more tomato** for body."
+        },
+        {
+          "k": "heat",
+          "vessel": "pan",
+          "fill": "oil",
+          "flame": "on",
+          "tag": "hot oil",
+          "add": [
+            {
+              "o": "jar",
+              "label": "Hing",
+              "name": "a pinch of hing"
+            }
+          ],
+          "cap": "**A pinch of hing in hot oil**."
+        },
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "tomato",
+          "flame": "on",
+          "add": [
+            {
+              "o": "bowl",
+              "fill": "ginger",
+              "name": "dry ginger powder"
+            }
+          ],
+          "done": true,
+          "cap": "And **dry ginger powder**."
+        }
+      ]
+    },
+    "s1.3": {
+      "title": "No dahi for the marinade",
+      "badge": "tradition",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "tub",
+            "label": "Dahi",
+            "empty": true,
+            "name": "no dahi"
+          },
+          "in": [
+            {
+              "o": "cup",
+              "level": 1,
+              "liquid": "curd",
+              "thick": false,
+              "mark": "",
+              "name": "lemon-and-milk mix"
+            }
+          ],
+          "cap": "**No dahi** for the marinade? The lemon-and-milk mix gives the tang."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bowl",
+              "big": true,
+              "fill": "#F3E6C2",
+              "heap": false,
+              "name": "big bowl",
+              "cross": true
+            },
+            {
+              "o": "bowl",
+              "fill": "#F3E6C2",
+              "heap": false,
+              "name": "smaller bowl",
+              "tick": true
+            }
+          ],
+          "cap": "It's thinner than dahi, so marinate in a **smaller bowl**."
+        }
+      ]
+    },
+    "s1.4": {
+      "title": "Thicken without cornstarch or flour",
+      "badge": "tradition",
+      "choice": {
+        "id": "thick",
+        "ask": "I have",
+        "options": [
+          {
+            "id": "besan",
+            "label": "Besan"
+          },
+          {
+            "id": "dal",
+            "label": "Just the dal"
+          }
+        ]
+      },
+      "frames": {
+        "besan": [
+          {
+            "k": "scene",
+            "items": [
+              {
+                "o": "tin",
+                "label": "Corn|starch",
+                "name": "no cornstarch",
+                "cross": true
+              },
+              {
+                "o": "bag",
+                "label": "Flour",
+                "name": "no flour",
+                "cross": true
+              }
+            ],
+            "cap": "**No cornstarch and no flour?** Still fine."
+          },
+          {
+            "k": "heat",
+            "vessel": "pot",
+            "fill": "dal",
+            "flame": "on",
+            "add": [
+              {
+                "o": "bowl",
+                "fill": "besan",
+                "name": "roasted besan"
+              }
+            ],
+            "done": true,
+            "cap": "Stir in **roasted besan**."
+          }
+        ],
+        "dal": [
+          {
+            "k": "scene",
+            "items": [
+              {
+                "o": "tin",
+                "label": "Corn|starch",
+                "name": "no cornstarch",
+                "cross": true
+              },
+              {
+                "o": "bag",
+                "label": "Flour",
+                "name": "no flour",
+                "cross": true
+              }
+            ],
+            "cap": "**No cornstarch and no flour?** Still fine."
+          },
+          {
+            "k": "heat",
+            "vessel": "pot",
+            "fill": "dal",
+            "flame": "on",
+            "tag": "mash some in",
+            "done": true,
+            "cap": "**Mash some of the dal** into itself. Old trick, still works."
+          }
+        ]
+      }
+    },
+    "s2.0": {
+      "title": "The cornstarch slurry",
+      "frames": [
+        {
+          "k": "measure",
+          "a": {
+            "n": 1,
+            "size": "tbsp",
+            "fill": "cornstarch",
+            "name": "1 Tbsp cornstarch"
+          },
+          "mid": "+",
+          "b": {
+            "n": 2,
+            "size": "tbsp",
+            "fill": "water",
+            "name": "2 Tbsp cool water"
+          },
+          "cap": "A slurry: **1 tablespoon cornstarch** to **2 tablespoons cool water**."
+        },
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "dal",
+          "flame": "on",
+          "tag": "stir it in",
+          "add": [
+            {
+              "o": "bowl",
+              "fill": "#F6F3EA",
+              "heap": false,
+              "name": "the slurry"
+            }
+          ],
+          "done": true,
+          "cap": "**Stir it into the pot.**"
+        }
+      ]
+    },
+    "s2.1": {
+      "title": "Check the swap card before the store",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "keys",
+            "name": "the store"
+          },
+          "in": [
+            {
+              "o": "card",
+              "title": "Swaps",
+              "lines": [
+                "",
+                "",
+                ""
+              ],
+              "name": "the swap card, first"
+            }
+          ],
+          "cap": "Something missing? **Check the swap card** before the store."
+        },
+        {
+          "k": "place",
+          "where": "cupboard",
+          "card": {
+            "title": "Swaps",
+            "lines": [
+              "",
+              "",
+              ""
+            ]
+          },
+          "done": true,
+          "cap": "**Tape it inside a cupboard door.**"
+        }
+      ]
+    },
+    "s2.2": {
+      "title": "A small swap shelf",
+      "frames": [
+        {
+          "k": "place",
+          "where": "shelf",
+          "items": [
+            {
+              "o": "bottle",
+              "label": "Vinegar",
+              "name": "vinegar"
+            },
+            {
+              "o": "carton",
+              "label": "Milk",
+              "name": "milk"
+            },
+            {
+              "o": "bag",
+              "label": "Besan",
+              "color": "#EBD08A",
+              "name": "besan"
+            },
+            {
+              "o": "jar",
+              "label": "Hing",
+              "name": "hing"
+            },
+            {
+              "o": "jar",
+              "label": "Amchur",
+              "color": "#C9A871",
+              "lid": "#4E8B3A",
+              "name": "amchur"
+            },
+            {
+              "o": "tamarind",
+              "name": "tamarind"
+            },
+            {
+              "o": "can",
+              "label": "Tomato",
+              "name": "canned tomatoes"
+            }
+          ],
+          "cap": "Keep a small **swap shelf**: they cover most of this page."
+        }
+      ]
+    },
+    "s2.3": {
+      "title": "Missing the main protein",
+      "frames": [
+        {
+          "k": "heat",
+          "vessel": "pot",
+          "fill": "tomato",
+          "flame": "on",
+          "tag": "same masala",
+          "add": [
+            {
+              "o": "eggs",
+              "name": "eggs"
+            },
+            {
+              "o": "can",
+              "label": "Chana",
+              "color": "#D9A93A",
+              "name": "canned|chana"
+            }
+          ],
+          "join": "or",
+          "done": true,
+          "cap": "No main protein? **Eggs or canned chana** into the same masala. Dinner still happens."
+        }
+      ]
+    }
+  }
+}

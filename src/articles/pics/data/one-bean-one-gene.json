@@ -1,0 +1,224 @@
+{
+ "slug": "one-bean-one-gene",
+ "strips": {
+  "plan.0": {
+   "title": "Save to medical ID",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "name": "your phone",
+       "title": "Medical ID",
+       "lines": [
+        "G6PD",
+        "deficiency",
+        "no fava"
+       ],
+       "icon": "list"
+      },
+      {
+       "o": "beans",
+       "name": "fava beans",
+       "cross": true
+      }
+     ],
+     "cap": "Today: save it in **medical ID**.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Ask for the list",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "stand"
+      },
+      {
+       "o": "doctor",
+       "name": "pharmacist"
+      },
+      {
+       "o": "c_notebook",
+       "name": "the list",
+       "title": "Avoid",
+       "lines": [
+        "medicines"
+       ]
+      }
+     ],
+     "cap": "Ask the pharmacist: **which medicines** to avoid?",
+     "arrows": [
+      [
+       96,
+       128
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Urgent signs",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "beans",
+       "name": "fava",
+       "cross": true
+      },
+      {
+       "o": "pills",
+       "name": "new medicine"
+      }
+     ],
+     "cap": "After **fava or a new medicine**:"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "glass",
+       "name": "dark urine",
+       "fill": "#8A4B1F"
+      },
+      {
+       "o": "c_bubble",
+       "name": "yellow eyes",
+       "text": "yellow|eyes?"
+      }
+     ],
+     "cap": "**Dark urine or yellow eyes?**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "go today",
+       "pose": "run"
+      },
+      {
+       "o": "doctor",
+       "name": "get care"
+      }
+     ],
+     "cap": "Get care **the same day**.",
+     "arrows": [
+      [
+       118,
+       200
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "One bean, one warning",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "paediatrician"
+      },
+      {
+       "o": "c_notebook",
+       "title": "G6PD",
+       "lines": [
+        "no fava",
+        "beans"
+       ]
+      },
+      {
+       "o": "beans",
+       "name": "fava beans",
+       "cross": true
+      }
+     ],
+     "cap": "“G6PD, **no fava beans**”: why that one bean?"
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "One hospital",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "one Delhi|hospital"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Newborns",
+       "lines": [
+        "13,376",
+        "screened"
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "title": "G6PD low",
+       "lines": [
+        "about 1",
+        "in 125"
+       ]
+      }
+     ],
+     "cap": "Delhi newborns: low G6PD in about **1 in 125**."
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "At home",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "beans",
+       "name": "fava beans",
+       "cross": true
+      },
+      {
+       "o": "doctor",
+       "name": "test|relatives?"
+      }
+     ],
+     "cap": "Diagnosed? **No fava.** Ask about testing relatives."
+    }
+   ]
+  },
+  "s3.2": {
+   "title": "Referred patients",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "UP study",
+       "lines": [
+        "8.8% deficient",
+        "but referred"
+       ]
+      }
+     ],
+     "cap": "**8.8%** deficient, in people **already suspected**."
+    }
+   ]
+  }
+ }
+}

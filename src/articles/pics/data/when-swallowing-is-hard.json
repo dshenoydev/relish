@@ -1,0 +1,204 @@
+{
+ "slug": "when-swallowing-is-hard",
+ "strips": {
+  "plan.0": {
+   "title": "Call this week",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "This week: **tell the doctor** about coughing.",
+     "items": [
+      {
+       "o": "person",
+       "name": "coughs at meals",
+       "pose": "sit"
+      },
+      {
+       "o": "c_phone",
+       "title": "Doctor",
+       "lines": [
+        "this week"
+       ],
+       "icon": "call"
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Level in writing",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Therapist **writes the level** down.",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "therapist"
+      },
+      {
+       "o": "c_notebook",
+       "name": "food + drinks",
+       "title": "Level",
+       "lines": [
+        "food",
+        "drinks"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Keep it **on the fridge**.",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Level",
+       "lines": [
+        "food:",
+        "drinks:"
+       ],
+       "name": "from therapist"
+      },
+      {
+       "o": "fridge"
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       195
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Clean after meals",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**After every meal**, clean teeth or dentures.",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.4
+        }
+       ]
+      },
+      {
+       "o": "sink",
+       "name": "clean teeth"
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       195
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "Spot the signs",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Coughing at meals**? Trust what you notice.",
+     "items": [
+      {
+       "o": "person",
+       "name": "coughing",
+       "pose": "sit"
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "The level has a name",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "drinks",
+       "title": "Drinks",
+       "lines": [
+        "0 to 4"
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "name": "foods",
+       "title": "Foods",
+       "lines": [
+        "3 to 7"
+       ]
+      }
+     ],
+     "cap": "IDDSI levels: **0 to 7**"
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Taste like home",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Keep the flavour; **ask about seeds and leaves**",
+     "items": [
+      {
+       "o": "jar",
+       "name": "hing",
+       "label": "Hing"
+      },
+      {
+       "o": "jar",
+       "name": "jeera",
+       "label": "Jeera",
+       "color": "#A57B4A"
+      },
+      {
+       "o": "lemon",
+       "name": "lemon"
+      },
+      {
+       "o": "doctor",
+       "name": "ask: seeds,|curry leaves?"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

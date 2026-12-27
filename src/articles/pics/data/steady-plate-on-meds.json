@@ -1,0 +1,224 @@
+{
+ "slug": "steady-plate-on-meds",
+ "strips": {
+  "plan.0": {
+   "title": "Meal reminders",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Set **two meal reminders**",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Lunch",
+       "lines": [
+        "reminder"
+       ],
+       "icon": "alarm"
+      },
+      {
+       "o": "c_phone",
+       "title": "Dinner",
+       "lines": [
+        "reminder"
+       ],
+       "icon": "alarm"
+      }
+     ],
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Snacks at eye level",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Wash** fruit, cucumber, carrots",
+     "items": [
+      {
+       "o": "sink",
+       "name": "wash"
+      },
+      {
+       "o": "apple",
+       "name": "apple"
+      },
+      {
+       "o": "cucumber",
+       "name": "cucumber"
+      },
+      {
+       "o": "carrot",
+       "name": "carrot"
+      }
+     ]
+    },
+    {
+     "k": "place",
+     "cap": "Keep them **at eye level**",
+     "where": "shelf",
+     "items": [
+      {
+       "o": "apple"
+      },
+      {
+       "o": "cucumber"
+      },
+      {
+       "o": "carrot"
+      },
+      {
+       "o": "apple"
+      },
+      {
+       "o": "cucumber"
+      },
+      {
+       "o": "carrot"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Take the list",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Write down** what changed",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "your list",
+       "title": "Changes",
+       "lines": [
+        "appetite",
+        "sleep",
+        "bowels"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Take it to **your prescriber**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "list",
+       "title": "Changes",
+       "lines": [
+        "appetite",
+        "sleep",
+        "bowels"
+       ]
+      },
+      {
+       "o": "doctor",
+       "name": "prescriber"
+      }
+     ],
+     "arrows": [
+      [
+       122,
+       196
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "Don't stop on your own",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Never **stop or change** medicine on your own",
+     "items": [
+      {
+       "o": "pills",
+       "name": "keep|taking"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Not easing?"
+      },
+      {
+       "o": "doctor",
+       "name": "tell your|doctor"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "A steady plate",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Same thali, **not a bigger one**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "usual size",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        },
+        {
+         "food": "veg",
+         "frac": 0.5
+        }
+       ],
+       "tick": true
+      },
+      {
+       "o": "bowl",
+       "name": "curd",
+       "fill": "curd",
+       "heap": false
+      }
+     ]
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Ask for checks",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "With schizophrenia: **a yearly check**",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "book it",
+       "label": "Yearly",
+       "mark": "check"
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Check",
+       "lines": [
+        "pressure",
+        "blood test",
+        "weight"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

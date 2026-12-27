@@ -1,0 +1,211 @@
+{
+ "slug": "pressure-pill-or-plate",
+ "strips": {
+  "plan.0": {
+   "title": "Taste before salting",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Taste before you salt**",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.35
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "veg",
+         "frac": 0.35
+        }
+       ]
+      },
+      {
+       "o": "fork",
+       "name": "taste first"
+      },
+      {
+       "o": "jar",
+       "name": "then salt",
+       "label": "Salt",
+       "color": "#FFFFFF"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Swap the salty side",
+   "frames": [
+    {
+     "k": "swap",
+     "cap": "**Dahi or fruit, not achaar**, four days",
+     "out": {
+      "o": "jar",
+      "name": "achaar|papad, namkeen",
+      "label": "Achaar",
+      "color": "#C8553D"
+     },
+     "in": [
+      {
+       "o": "tub",
+       "name": "dahi",
+       "label": "Dahi"
+      },
+      {
+       "o": "apple",
+       "name": "fruit"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Check and bring readings",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Check your pressure** at home or pharmacy",
+     "items": [
+      {
+       "o": "person",
+       "pose": "sit"
+      },
+      {
+       "o": "c_notebook",
+       "name": "readings",
+       "title": "Pressure",
+       "lines": [
+        "date",
+        "number"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Take the readings to your doctor**",
+     "items": [
+      {
+       "o": "person",
+       "pose": "walk"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Pressure",
+       "lines": [
+        "readings"
+       ]
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Five points count",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Every 5 points** lower: about 10% fewer events.",
+     "items": [
+      {
+       "o": "pills",
+       "name": "drug trials"
+      },
+      {
+       "o": "c_notebook",
+       "title": "5 points down",
+       "lines": [
+        "about 10%",
+        "fewer major",
+        "heart events"
+       ],
+       "name": "major heart events"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "What the plate does",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Low-salt DASH: 11.5 points lower** with high pressure.",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "fruit",
+         "frac": 0.25
+        },
+        {
+         "food": "curd",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "title": "Top number",
+       "lines": [
+        "11.5 points",
+        "lower than",
+        "salty diet"
+       ],
+       "name": "high pressure"
+      }
+     ]
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "Ask before potassium salt",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Ask before potassium salt. Never stop a pill** yourself.",
+     "items": [
+      {
+       "o": "jar",
+       "name": "potassium salt",
+       "label": "K salt",
+       "color": "#FFFFFF"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Kidney disease|or some pills?"
+      },
+      {
+       "o": "doctor",
+       "name": "ask first"
+      },
+      {
+       "o": "pills",
+       "name": "never stop|on your own",
+       "tick": true
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

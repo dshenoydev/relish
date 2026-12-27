@@ -90,12 +90,12 @@ def core():
         for j in range(SEG):
             th = 2 * math.pi * j / SEG - math.pi
             p = surf(th, t)
-            p = Vector((p.x * 0.94, p.y, P["cz"] + (p.z - P["cz"]) * 0.94))
+            p = Vector((p.x * 0.80, p.y, P["cz"] + (p.z - P["cz"]) * 0.80))
             front = p.y < 0
             f = smooth(1.12, 0.86, face_rho(p.x, p.z)) if front else 0.0
-            if front: p.y = -(yenv(p.x, p.z) * f + yenv(p.x / 0.94, p.z) * 0.55 * (1 - f))
+            if front: p.y = -(yenv(p.x, p.z) * f + yenv(p.x / 0.80, p.z) * 0.55 * (1 - f))
             else: p.y *= 0.55
-            c = mix(P["deep"], P["dark"], 0.1)
+            c = mix(P["deep"], lin("#6e2404"), 0.45)          # dark in the gaps, so the coil stands out
             face = mix(lin("#ffc85a"), P["skin"], smooth(0.45, 1.1, face_rho(p.x, p.z)))
             c = mix(c, blush(face, p.x, p.z), smooth(0.0, 0.6, f))
             verts.append(p); cols.append(c); grp.append(body_weights(p.z))
@@ -103,28 +103,46 @@ def core():
 
 def jalebi():
     core()
-    taper = lambda u: 0.090 * (0.86 + 0.14 * smooth(0.0, 0.08, u)) * (1 - 0.34 * smooth(0.72, 1.0, u))
-    # front: once and three quarters round the face, curling inwards
-    rope("coilf", spiral(0.945, 0.685, 1.75, math.radians(205), -1, 0.090, 130, 0.006), taper,
-         lambda u, v, nv: glaze(u, v, nv), 14)
-    # back: the whole coil, from the rim to the middle
-    rope("coilb", spiral(0.90, 0.05, 3.6, math.radians(150), 1, 0.11, 170, 0.008), lambda u: 0.108 - 0.012 * u,
+    # front: ONE rope, so it reads as a squeezed spiral and not as rings. A loose end flicks out at the upper right,
+    # the rope goes once and a quarter round the face, stepping inwards with a dark gap, and curls in under the chin.
+    def keys(u, table):
+        for (u0, v0), (u1, v1) in zip(table, table[1:]):
+            if u <= u1: return v0 + (v1 - v0) * (u - u0) / (u1 - u0)
+        return table[-1][1]
+    def point(a, rho, r):
+        x, z = rho * P["rx"] * math.sin(a), P["cz"] + rho * P["hz"] * math.cos(a)
+        return Vector((x, -max(0.04, yenv(x, z) - r * 0.6), z))
+    pts = []
+    for i in range(231):
+        d = 838 * i / 230                                   # degrees travelled, ending just past the bottom
+        rho = keys(d, [(0, 1.17), (40, 1.07), (400, 0.89), (760, 0.725), (838, 0.69)])
+        pts.append(point(math.radians(62 + d), rho, 0.070))
+    # the curl under the chin: carries on round a small circle, winding in, below the mouth
+    end = pts[-1]
+    rad = 0.082
+    cx, cz = end.x, end.z + rad
+    for i in range(1, 36):
+        u = i / 35
+        an = -math.pi / 2 - u * 1.6 * math.pi
+        rr = rad * (1 - 0.40 * u)
+        x, z = cx + rr * math.cos(an), cz + rr * math.sin(an) - (rad - rr) * 0.3
+        pts.append(Vector((x, -(yenv(x, z) * 0.75 + 0.075 + 0.05 * u), z)))
+    def front_paint(u, v, nv):
+        c = glaze(u, v, nv)
+        inward = Vector((-v.x, 0, P["cz"] - v.z)).normalized()
+        # a dark seam down the inner side of the rope: one unbroken line, which is what reads as a spiral when small
+        c = mix(c, lin("#8a2c05"), smooth(0.25, 0.80, nv.dot(inward)) * 0.95)
+        return mix(c, lin("#ffcb52"), smooth(0.2, 0.8, -nv.dot(inward)) * 0.35)
+    rope("coilf", pts, lambda u: 0.072 * (0.80 + 0.20 * smooth(0.0, 0.10, u)) * (1 - 0.30 * smooth(0.82, 1.0, u)), front_paint, 14)
+    # back: the whole coil, from the rim to the middle; kept inside the front one so it adds no extra ring
+    rope("coilb", spiral(0.82, 0.05, 3.3, math.radians(150), 1, 0.11, 170, 0.008), lambda u: 0.108 - 0.012 * u,
          lambda u, v, nv: glaze(u, v, nv, 2.0), 10)
-    # the rim: the strip of batter joining the two faces
+    # the strip of batter joining the two faces, hidden just inside
     pts = []
     for i in range(65):
         a = 2 * math.pi * i / 64
-        pts.append(Vector((0.885 * P["rx"] * math.sin(a), 0, P["cz"] + 0.885 * P["hz"] * math.cos(a))))
-    rope("rim", pts, lambda u: 0.11, lambda u, v, nv: glaze(u, v, nv, 4.0), 10)
-    # the loose tail that crosses over the coil at the bottom, like a real jalebi's last squeeze
-    pts = []
-    for i in range(25):
-        u = i / 24
-        a = math.radians(152 + 62 * u)
-        rho = 0.70 + 0.27 * u
-        x, z = rho * P["rx"] * math.sin(a), P["cz"] + rho * P["hz"] * math.cos(a)
-        pts.append(Vector((x, -(yenv(x, z) * 0.6 + 0.085 + 0.05 * math.sin(math.pi * u)), z)))
-    rope("tail", pts, lambda u: 0.080 - 0.022 * u, lambda u, v, nv: glaze(u, v, nv, 1.0), 12)
+        pts.append(Vector((0.77 * P["rx"] * math.sin(a), 0, P["cz"] + 0.77 * P["hz"] * math.cos(a))))
+    rope("rim", pts, lambda u: 0.11, lambda u, v, nv: mix(P["deep"], P["dark"], 0.4), 10)
     # chopped pistachio and a few saffron threads stuck in the syrup
     k = 0
     for a, rho, col in ((-52, 0.84, "#8fbf3a"), (-36, 0.86, "#c2dd62"), (-44, 0.76, "#6f9e2c"), (58, 0.83, "#8fbf3a"),

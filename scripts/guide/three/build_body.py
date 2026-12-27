@@ -195,15 +195,69 @@ def pod():
     make("pod", verts, grid_faces(RING + 1, SEG, True), cols, grp)
 
 # ------------------------------------------------------------------ face
+# The eyes lie almost flat on the face, so a shut eye can be flush with it. rig.js only ever turns the lid bones, so
+# each lid vertex takes a share (LID_W) of a turn about a point far behind the eye. A lid is drawn where it shows
+# (shut; or happy, for the lower one) and worked back to rest: turned away from there it sinks inside the head, and it
+# comes up out of the face as it shuts.
 eyes = {}
+lid_pivot = {}
+EYE_W = 0.165                  # half width of the white
+EYE_H = 0.175                  # half height
+LID_W = dict(T=0.4, B=0.3)
+# per lid bone: the angle it is drawn at, how far back its pivot is, the pivot's lift
+LID = dict(T=(-0.66 + 1.30, 0.82, -0.47), B=(0.98 - 0.92, 1.50, 0.058))
+
+def skin_sampler():
+    """colour of the body's front surface at (x, z), so a shut lid matches the face round it exactly"""
+    from mathutils.bvhtree import BVHTree
+    trees = []
+    for ob in parts["skin"]:
+        me = ob.data
+        trees.append((BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [list(f.vertices) for f in me.polygons]),
+                      me, me.color_attributes["Col"].data))
+    def sample(x, z):
+        best = None
+        for tree, me, col in trees:
+            hit, _, index, _ = tree.ray_cast(Vector((x, -3, z)), Vector((0, 1, 0)))
+            if hit is not None and (best is None or hit.y < best[0].y): best = (hit, me, col, index)
+        if best is None: return P["lid"]
+        hit, me, col, index = best
+        total, out = 0.0, [0.0, 0.0, 0.0]
+        for i in me.polygons[index].vertices:
+            w = 1 / ((me.vertices[i].co - hit).length_squared + 1e-6)
+            total += w
+            for k in range(3): out[k] += col[i].color[k] * w
+        return tuple(v / total for v in out)
+    return sample
+
 def face():
+    sample = skin_sampler()
     for s, S in ((-1, "L"), (1, "R")):
         x = s * EYE_X
-        c = Vector((x, front_y(x, EYE_Z) + 0.082, EYE_Z))
-        eyes[S] = c
-        rx, ry, rz = EYE_R * 0.92, EYE_R, EYE_R        # round in the plane the lids turn in
-        ellipsoid("white" + S, c, (rx, ry, rz), lin("#fbfdf6"), {"body": 1}, 28, 18, "eye")
-        # iris and pupil: domes sitting on the front of the white; they slide with the pupil bone
+        cy = front_y(x, EYE_Z)
+        eyes[S] = Vector((x, cy + 0.082, EYE_Z))      # where the pupil and brow bones sit
+        for L, (A, far, a0) in LID.items():
+            lid_pivot["lid" + L + "_" + S] = Vector((x, cy + far * math.cos(a0), EYE_Z + far * math.sin(a0)))
+        def eye_y(dx, dz, x=x):
+            k = (dx / EYE_W) ** 2 + (dz / EYE_H) ** 2
+            # averaged sideways, so a ridge in the body (cardamom's) does not crease the eye
+            flat = sum(front_y(x + dx + k * 0.025, EYE_Z + dz) for k in (-2, -1, 0, 1, 2)) / 5
+            return min(flat, front_y(x + dx, EYE_Z + dz) + 0.004) - 0.003 - 0.024 * math.sqrt(max(0.0, 1 - k))
+        # the white: a soft lens lying on the face
+        verts = []
+        n, m = 9, 40
+        for i in range(n + 1):
+            q = i / n
+            for j in range(m):
+                a = 2 * math.pi * j / m
+                dx, dz = math.cos(a) * EYE_W * q, math.sin(a) * EYE_H * q
+                verts.append(Vector((x + dx, eye_y(dx, dz), EYE_Z + dz)))
+        make("white" + S, verts, grid_faces(n + 1, m, True), [lin("#fbfdf6")] * len(verts), [{"body": 1}] * len(verts), "eye")
+        # a fine soft rim, so a flat eye still has an edge on a pale face
+        ring = [Vector((x + math.cos(a) * EYE_W, eye_y(math.cos(a) * EYE_W, math.sin(a) * EYE_H) + 0.002, EYE_Z + math.sin(a) * EYE_H))
+                for a in (2 * math.pi * j / 32 for j in range(33))]
+        tube("eyerim" + S, ring, lambda t: 0.007, mix(P["lid"], P["deep"], 0.55), lambda t: {"body": 1}, 6, False, N=32)
+        # iris and pupil: discs just above the white; they slide with the pupil bone
         def dome(name, dx, dz, r, lift, colour):
             verts, cols = [], []
             n, m = 6, 24
@@ -212,34 +266,70 @@ def face():
                 for j in range(m):
                     a = 2 * math.pi * j / m
                     ux, uz = dx + math.cos(a) * r * q, dz + math.sin(a) * r * q
-                    k = max(0.0, 1 - (ux / rx) ** 2 - (uz / rz) ** 2)
-                    verts.append(Vector((c.x + ux, c.y - ry * math.sqrt(k) - lift * (1.0 - 0.35 * q * q), c.z + uz)))
+                    verts.append(Vector((x + ux, eye_y(ux, uz) - lift * (1.0 - 0.3 * q * q), EYE_Z + uz)))
                     cols.append(colour(q, a) if callable(colour) else colour)
             make(name, verts, grid_faces(n + 1, m, True), cols, [{"pupil_" + S: 1}] * len(verts), "eye")
         inx = -s * 0.012
-        dome("iris" + S, inx, -0.008, 0.108, 0.004, lambda q, a: mix(lin("#2a1608"), lin("#8a5522"), max(0, -math.sin(a)) * smooth(0.45, 0.85, q)))
-        dome("pupil" + S, inx, -0.004, 0.068, 0.007, lin("#0d0704"))
-        dome("glint" + S, inx - 0.036, 0.040, 0.034, 0.011, (1, 1, 1))
-        dome("glint2" + S, inx + 0.040, -0.046, 0.015, 0.011, (1, 1, 1))
-        # lids: shells around the eye that turn about its centre
-        def lid(name, sign, scale):
-            # half a shell round the eye: its rim is a half circle, so turning it about the eye reads as an eyelid,
-            # with a lash line on the upper one
+        dome("iris" + S, inx, -0.008, 0.108, 0.007, lambda q, a: mix(lin("#2a1608"), lin("#8a5522"), max(0, -math.sin(a)) * smooth(0.45, 0.85, q)))
+        dome("pupil" + S, inx, -0.004, 0.068, 0.010, lin("#0d0704"))
+        dome("glint" + S, inx - 0.036, 0.040, 0.034, 0.013, (1, 1, 1))
+        dome("glint2" + S, inx + 0.040, -0.046, 0.015, 0.013, (1, 1, 1))
+        # ---- lids
+        def place(name, dx, dz, off):
+            """the rest point for something that shows at (dx, dz), off in front of the face, with the lid at its angle"""
+            p, A, w = lid_pivot[name], LID[name[3]][0], LID_W[name[3]]
+            # on a face that swells above the eye the lid rides further out, so it stays over the eye as it slides
+            over = min(front_y(x + dx, EYE_Z + min(dz + k, max(dz, 0.22))) for k in (0.0, 0.06, 0.12, 0.18, 0.24))
+            t = Vector((x + dx, over - off, EYE_Z + dz))
+            f, u = p.y - t.y, t.z - p.z
+            c, sn = 1 - w + w * math.cos(A), w * math.sin(A)
+            d = c * c + sn * sn
+            r = Vector((t.x, p.y - (f * c - u * sn) / d, p.z + (u * c + f * sn) / d))
+            if name.startswith("lidB") and dz < -0.10:
+                # on a body that tapers below the eye, keep the lower lid's edge inside the face when the eyes shut
+                shut = 0.98 - 0.30                       # the lower lid's angle in a blink (rig.js)
+                ry, ru = p.y - r.y, r.z - p.z
+                c, sn = 1 - w + w * math.cos(shut), w * math.sin(shut)
+                my, mz = p.y - (ry * c + ru * sn), p.z + (ru * c - ry * sn)
+                over = front_y(t.x, mz) + 0.006 - my
+                if over > 0: r.y += min(over, 0.035) * smooth(-0.10, -0.17, dz)
+            return r
+        def lid(name, off, top, bottom, shade):
             verts, cols = [], []
-            angles = [math.radians(d) for d in (0, 12, 24, 36, 48, 60, 72, 82, 86, 86, 90)]
-            m = 32
-            for i, a in enumerate(angles):
+            n, m = 14, 33
+            for i in range(n + 1):
+                v = i / n
                 for j in range(m):
-                    b = 2 * math.pi * j / m
-                    v = Vector((math.sin(a) * math.cos(b) * rx * scale, math.sin(a) * math.sin(b) * ry * scale, sign * math.cos(a) * rz * scale))
-                    verts.append(c + v)
-                    cols.append((P["deep"] if sign > 0 else mix(P["lid"], P["deep"], 0.35)) if i >= 9 else P["lid"])
-            make(name, verts, grid_faces(len(angles), m, True), cols, [{name: 1}] * len(verts))
-        lid("lidT_" + S, 1, 1.10)
-        lid("lidB_" + S, -1, 1.08)
+                    u = -1 + 2 * j / (m - 1)
+                    dx = u * EYE_W * 1.17
+                    hi, lo = top(u), bottom(u)
+                    dz = lo + (hi - lo) * v
+                    soft = smooth(1.0, 1.17, math.hypot(dx / EYE_W, dz / EYE_H))    # sinks into the face just past the eye
+                    verts.append(place(name, dx, dz, off - (off + 0.012) * soft))
+                    cols.append(mix(sample(x + dx, EYE_Z + dz), P["deep"], shade(u, v, dz)))
+            make(name, verts, grid_faces(n + 1, m, False), cols, [{name: LID_W[name[3]], "body": 1 - LID_W[name[3]]}] * len(verts))
+        def line(mesh, name, off, pts, thick, colour):
+            path = [place(name, dx, dz, off) for dx, dz in pts]
+            tube(mesh, path, lambda t: thick * (0.35 + 0.65 * math.sin(math.pi * min(max(t, 0.07), 0.93))), colour,
+                 lambda t: {name: LID_W[name[3]], "body": 1 - LID_W[name[3]]}, 8, N=24)
+        round_ = lambda u: math.sqrt(max(0.0, 1 - min(1.0, u * u)))
+        top = lambda u: 0.205 * round_(u)
+        low = lambda u: -0.205 * round_(u)
+        arch = lambda u: -0.078 + 0.066 * (1 - u * u)          # the shut eye: a happy upward curve
+        T = "lidT_" + S
+        lid(T, 0.047, top, low, lambda u, v, dz: max(0.45 * (1 - smooth(0.0, 0.09, v)) * round_(u * 0.8),
+                                                    0.07 * math.exp(-((dz - arch(u) + 0.035) / 0.035) ** 2) * round_(u)))
+        us = [k / 5 - 1 for k in range(11)]
+        line("lash" + S, T, 0.053, [(u * 0.130, arch(u)) for u in us], 0.0190, P["brow"])
+        line("flick" + S, T, 0.051, [(s * 0.124, arch(1) + 0.008), (s * 0.150, arch(1) - 0.006), (s * 0.172, arch(1) - 0.010)], 0.011, P["brow"])
+        # lower lid: rises into a happy squint
+        upper = lambda u: max(under(u), -0.105 + 0.060 * (1 - u * u))
+        under = lambda u: -0.205 * round_(u)
+        B = "lidB_" + S
+        lid(B, 0.040, upper, under, lambda u, v, dz: 0.40 * smooth(0.88, 1.0, v) * round_(u * 0.8))
         # brow: a soft arc
         bz = EYE_Z + EYE_R + 0.075
-        pts = [Vector((x + u * 0.11, front_y(x + u * 0.11, bz) - 0.012, bz + 0.028 * (1 - u * u) - 0.008 * s * u)) for u in (-1, -0.5, 0, 0.5, 1)]
+        pts = [Vector((x + u * 0.11, front_y(x + u * 0.11, bz) - 0.040, bz + 0.028 * (1 - u * u) - 0.008 * s * u)) for u in (-1, -0.5, 0, 0.5, 1)]
         tube("brow" + S, pts, lambda t: 0.012 + 0.016 * math.sin(math.pi * min(max(t, 0.04), 0.96)), P["brow"], lambda t, S=S: {"brow_" + S: 1}, 8)
 
 # mouth: a flat patch laid on the face; every shape has the same vertices
@@ -348,7 +438,7 @@ def armature():
     for S in "LR":
         bone("arm_" + S, JOINTS["arm_" + S], "body"); bone("fore_" + S, JOINTS["fore_" + S], "arm_" + S); bone("hand_" + S, JOINTS["hand_" + S], "fore_" + S)
         bone("leg_" + S, JOINTS["leg_" + S], "root"); bone("foot_" + S, JOINTS["foot_" + S], "leg_" + S)
-        bone("pupil_" + S, eyes[S], "body"); bone("lidT_" + S, eyes[S], "body"); bone("lidB_" + S, eyes[S], "body")
+        bone("pupil_" + S, eyes[S], "body"); bone("lidT_" + S, lid_pivot["lidT_" + S], "body"); bone("lidB_" + S, lid_pivot["lidB_" + S], "body")
         bone("brow_" + S, (eyes[S].x, eyes[S].y - 0.17, EYE_Z + EYE_R + 0.09), "body")
     bpy.ops.object.mode_set(mode="OBJECT")
     return ob

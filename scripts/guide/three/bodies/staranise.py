@@ -2,11 +2,11 @@
 # surf() is a smooth hull for the costumes; the visible star is built in BODY_SHAPE.
 P = dict(
     cz=1.12, hz=0.83, rx=0.55, ry=0.36,
-    skin=lin("#a2552b"), light=lin("#e2a06a"), dark=lin("#7a3a1b"), deep=lin("#4c200d"), tip=lin("#c57c46"),
-    blush=lin("#f27661"), brow=lin("#3d1807"), limb=lin("#8e4a28"), foot=lin("#6e3318"), lid=lin("#da9661"),
+    skin=lin("#8c431f"), light=lin("#e2a06a"), dark=lin("#642c13"), deep=lin("#3c1707"), tip=lin("#c57c46"),
+    blush=lin("#f27661"), brow=lin("#3d1807"), limb=lin("#e9a764"), foot=lin("#6e3318"), lid=lin("#f4c58f"),
 )
-HUB_R, HUB_D = 0.545, 0.34
-ARM_X = 0.47
+HUB_R, HUB_D = 0.60, 0.34
+ARM_X = 0.545
 INNER, SEED, SEED_HI = lin("#dc9a5e"), lin("#e59a2c"), lin("#ffd36e")
 
 def radius(theta, t):
@@ -40,12 +40,12 @@ def hub():
             crease = math.exp(-((math.sin(4 * (a - math.pi / 8 - math.pi / 8)) ** 2 - 1) / 0.12) ** 2)
             crease = math.exp(-(math.cos(4 * (a - math.pi / 8)) + 1) ** 2 / 0.02)
             col = mix(col, P["deep"], crease * smooth(0.62, 0.95, q) * 0.75)
-            face_ = math.exp(-(((x / 0.40) ** 2 + ((z - 1.12) / 0.40) ** 2) ** 2))
-            col = mix(col, P["light"], face_ * 0.9 if c > 0 else 0)
+            face_ = math.exp(-(((x / 0.50) ** 2 + ((z - 1.14) / 0.47) ** 2) ** 3))
+            col = mix(col, lin("#f6cb96"), face_ if c > 0 else 0)
             col = mix(col, P["dark"], smooth(0.85, 1.0, q) * 0.45)
             if c > 0:
                 for s in (-1, 1):
-                    d = ((x - s * 0.34) / 0.105) ** 2 + ((z - 1.03) / 0.07) ** 2
+                    d = ((x - s * 0.39) / 0.11) ** 2 + ((z - 1.03) / 0.075) ** 2
                     col = mix(col, P["blush"], math.exp(-d) * 0.85)
             if c < 0:                                          # ridges down the back, one for each pod
                 ridge = math.cos(4 * (a - math.pi / 8)) ** 8 * smooth(0.12, 0.45, q)
@@ -57,7 +57,7 @@ def hub():
 def pod_arm(k):
     a = math.pi / 8 + k * math.pi / 4
     top = math.sin(a)
-    L = 0.93 if abs(top) > 0.7 else 0.88
+    L = 0.93 if top > 0.7 else 0.90 if top > 0 else 0.80 if top > -0.7 else 0.86   # lower side pods short, clear of the arms
     d = Vector((math.cos(a), 0, math.sin(a)))
     e = Vector((-math.sin(a), 0, math.cos(a)))
     base = Vector((0, 0.085, P["cz"]))       # set back, so the arms pass in front of the pods

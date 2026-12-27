@@ -9,7 +9,7 @@ import { mayPlayAlone, played, tapped } from "./memory.js";
 import { burst } from "../moves.js";
 import { CRUMBS } from "./support.js";
 import FlatGreeting from "./FlatGreeting.jsx";
-import { MET, get, set, clamp, homeBeside, flight, placeBubble, Bubble, FLY } from "./hello.jsx";
+import { MET, get, set, clamp, homeBeside, flight, placeBubble, Bubble, Said, FLY } from "./hello.jsx";
 
 const TAPS = ["peek", "tug", "balance", "give"];
 
@@ -20,7 +20,8 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
   const [failed, setFailed] = useState(false);           // the model did not arrive: the pre-drawn guide says hello instead
   const host = useRef(null), bubble = useRef(null), stage = useRef(null), trick = useRef(null), busy = useRef(true), taps = useRef(0);
   const first = useRef(get(MET) !== "1");
-  const skipRef = useRef(null), h1Ref = useRef(null), release = useRef(null);
+  const h1Ref = useRef(null), release = useRef(null);
+  const arriveNow = useRef(null), width = useRef(0), later2 = useRef(0), gone = useRef(false);
 
   /** the canvas round the guide where it stands */
   const rest = (h) => {
@@ -31,7 +32,8 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
   };
 
   useEffect(() => {
-    let live = true, timers = [];
+    let live = true, timers = [], off = () => {};
+    gone.current = false; width.current = document.documentElement.clientWidth;
     const later = (fn, ms) => timers.push(setTimeout(() => live && fn(), ms));
     (async () => {
       const h1 = document.querySelector("main h1");
@@ -47,16 +49,19 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
       const c = h.size, unit = c / 3, vw = document.documentElement.clientWidth;
       const arrive = () => {
         if (!live) return;
+        off(); arriveNow.current = null;
+        const h = homeBeside(h1);                       // asked again: the window may have changed shape on the way
+        setHome(h);
         s.frame(null); s.turn.x = s.turn.y = s.turn.z = 0; s.stop("fly");
         rest(h);
         s.play("wave");
         later(() => { busy.current = false; }, 1700);
-        later(() => open(h), 260);
+        later(open, 260);
         set(MET, "1");
         // a first letter trick, once, if the reader is still just looking
         later(() => auto(), 6500);
       };
-      if (!first.current || scrollY > h.y) { rest(h); s.play("hop"); later(() => { s.play("wave"); open(h); }, 500); later(() => { busy.current = false; }, 2200); return; }
+      if (!first.current || scrollY > h.y) { rest(h); s.play("hop"); later(() => { s.play("wave"); open(); }, 500); later(() => { busy.current = false; }, 2200); return; }
 
       // ---- the flight: across, one loop, round to the title, skid
       release.current = s.attach(host.current, host);
@@ -94,28 +99,45 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
         if ((puff += dt) > 0.09 && p.x < vw - 44) { puff = 0; burst(p.x - Math.cos(a) * c * 0.3, top + p.y + Math.sin(a) * c * 0.3, body, false, CRUMBS[body]); }
         if (u >= 1) { skidding = 1e-3; s.stop("fly"); s.play("skid", { cut: false }); }
       });
-      const skip = () => { if (skidding < 0.7 && s.owns(host)) { window.removeEventListener("pointerdown", skip, true); arrive(); skidding = 9; } };
-      skipRef.current = skip;
-      window.addEventListener("pointerdown", skip, true);
-      later(() => window.removeEventListener("pointerdown", skip, true), 3000);
+      // any tap or key ends the entrance (the key still does whatever it does: nothing is swallowed)
+      const skip = () => { if (s.owns(host)) { arrive(); skidding = 9; } };
+      arriveNow.current = skip;
+      window.addEventListener("pointerdown", skip, true); window.addEventListener("keydown", skip, true);
+      off = () => { window.removeEventListener("pointerdown", skip, true); window.removeEventListener("keydown", skip, true); };
     })().catch((e) => { console.warn("greeting:", e.message); setFailed(true); });
 
-    function open(h) { setSay(placeBubble(h, h1Ref.current)); }
+    function open() { setSay(placeBubble(homeBeside(h1Ref.current), h1Ref.current)); }
     function auto() {
       if (busy.current || !canPlay() || !mayPlayAlone() || document.hidden) return;
       const pick = letters(document.querySelector("main"), { want: WANT.tug }).filter((p) => p.el.closest("h1"));
       if (pick.length) { played(); run("tug", pick[pick.length - 1]); }
     }
     return () => {
-      live = false; timers.forEach(clearTimeout);
-      if (skipRef.current) window.removeEventListener("pointerdown", skipRef.current, true);
-      trick.current?.stop(); release.current?.();
+      live = false; gone.current = true; timers.forEach(clearTimeout); clearTimeout(later2.current); off(); arriveNow.current = null;
+      trick.current?.stop(); trick.current = null; release.current?.();
     };
   }, [body, costume]);
 
-  // the window changed shape: stand beside the title again
+  /** stop a letter game and put the guide back beside the title, at once */
+  const cutTrick = () => {
+    const t = trick.current;
+    if (!t) return;
+    trick.current = null; t.stop(); busy.current = false;
+    rest(homeBeside(h1Ref.current));
+  };
+
+  // the window changed shape (a rotated phone): stand beside the title again and keep the greeting. A change of height
+  // only (a phone's toolbar sliding) moves nothing.
   useEffect(() => {
-    const again = () => { if (!h1Ref.current || busy.current) return; trick.current?.stop(); const h = homeBeside(h1Ref.current); setHome(h); rest(h); setSay(null); };
+    const again = () => {
+      const w = document.documentElement.clientWidth;
+      if (!h1Ref.current || w === width.current) return;
+      width.current = w;
+      if (arriveNow.current) { arriveNow.current(); return; }      // mid-flight: straight to the new spot
+      cutTrick();
+      const h = homeBeside(h1Ref.current);
+      setHome(h); rest(h); setSay((old) => old && placeBubble(h, h1Ref.current));
+    };
     window.addEventListener("resize", again);
     return () => window.removeEventListener("resize", again);
   }, []);
@@ -125,10 +147,11 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
     if (busy.current || !s) return;
     busy.current = true;
     const other = kind === "juggle" ? letters(document.querySelector("main"), { want: WANT.juggle }).find((p) => p.el === pick.el && p.rect.left !== pick.rect.left) : null;
-    trick.current = perform(s, kind, pick, h, { body, other, onTap: tapped });
-    await trick.current.done;
+    const t = trick.current = perform(s, kind, pick, h, { body, other, onTap: tapped });
+    await t.done;
+    if (trick.current !== t || gone.current) return;      // already cut and put back, or the page has gone
     trick.current = null;
-    if (host.current) rest(h);
+    rest(homeBeside(h1Ref.current));
     busy.current = false;
   }
   const poke = () => {
@@ -139,7 +162,8 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
     const kind = TAPS[taps.current++ % TAPS.length];
     const all = letters(document.querySelector("main"), { want: WANT[kind] });
     const pick = all.find((p) => p.el.closest("h1")) || all[0];
-    if (pick && canPlay()) setTimeout(() => run(kind, pick), 900);
+    clearTimeout(later2.current);
+    if (pick && canPlay()) later2.current = setTimeout(() => run(kind, pick), 900);
   };
 
   // for the recorder (scripts/guide/three/record.mjs): play a named trick now; dev builds only
@@ -155,7 +179,7 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
   }, []);
 
   const answer = (walk) => {
-    trick.current?.stop();
+    clearTimeout(later2.current); cutTrick();
     const s = stage.current;
     setLeaving(true);
     if (!walk || !s) { s?.play("wave"); setTimeout(onRead, 650); return; }
@@ -166,7 +190,8 @@ export default function Greeting({ body, costume = "none", onWalk, onRead }) {
   if (failed) return <FlatGreeting body={body} costume={costume} onWalk={onWalk} onRead={onRead} />;
   return (
     <>
-      <div ref={host} className="gd-greeter" data-no-gloss />
+      <div ref={host} className="gd-greeter" data-no-gloss aria-hidden="true" />
+      <Said say={say && !leaving} first={first.current} />
       {home && !leaving && (
         <button type="button" className="gd-greeter-poke" onClick={poke} aria-label="Say hello to your guide"
           style={{ left: home.x + home.size * 0.25, top: home.y + home.size * 0.16, width: home.size * 0.5, height: home.size * 0.72 }} />

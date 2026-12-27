@@ -459,7 +459,10 @@ function GuideInner() {
   const [idle, setIdle] = useState(false);
   useEffect(() => whenIdle(() => setIdle(true)), []);
   const hello = idle && !quiet && !isStill() && pathname.startsWith("/articles/");
-  const Hello = hello && has3D(look.body, look.costume) && canLive() ? Greeting : FlatGreeting;
+  // chosen once per page and look: if the model turns out too slow mid-hello, the entrance must not start again
+  const helloPick = useRef(null), helloKey = `${pathname}|${look.body}|${look.costume}`;
+  if (hello && helloPick.current?.key !== helloKey) helloPick.current = { key: helloKey, C: has3D(look.body, look.costume) && canLive() ? Greeting : FlatGreeting };
+  const Hello = helloPick.current?.C || FlatGreeting;
   const n = stops.length;
   const label = useMemo(() => {
     if (!view) return "";

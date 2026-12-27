@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { getStage } from "./stage.js";
 import { perform, letters, canPlay, clearOfControls, WANT } from "./play.js";
 import { mayPlayAlone, played } from "./memory.js";
+import { traveller } from "./travel.js";
 
 let playedThisPage = "";   // at most one letter game by itself on a page
 
 export default function Live3D({ body, costume = "none", pose, size, onReady }) {
-  const host = useRef(null), stage = useRef(null), talk = useRef(0), trick = useRef(null), redo = useRef(null), still = useRef(0);
+  const host = useRef(null), stage = useRef(null), talk = useRef(0), trick = useRef(null), redo = useRef(null), still = useRef(0), trip = useRef(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -24,8 +25,8 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
     };
     const travel = (e) => {
       const s = stage.current, kind = e.detail?.kind;
-      if (!s?.owns(host) || !e.target.contains?.(host.current) || !["peek", "crawl", "swim", "float"].includes(kind)) return;
-      trick.current?.stop(); s.wake(); s.play(kind);
+      if (!s?.owns(host) || !e.target.contains?.(host.current) || !trip.current) return;
+      trick.current?.stop(); trip.current.start(kind);
     };
     const poke = (e) => { if (e.target.closest?.(".gd-poke") && e.target.closest(".gd-sprite")?.contains(host.current)) { stage.current?.wake(); stage.current?.play("giggle"); } };
     getStage(body, costume).then((s) => {
@@ -39,11 +40,13 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       };
       attach();
       redo.current = attach;
+      trip.current = traveller(s, host.current, size);
+      trip.current.join();
       // between steps: once the reader has sat with a step for a while, a letter from somewhere else (never the sentence
       // being read; the chooser skips it) gets tugged out. Once a page, and never two pages running unasked.
       const game = () => {
         const el = host.current.closest(".gd-sprite");
-        if (!el || trick.current || playedThisPage === location.pathname || !canPlay() || !mayPlayAlone()) return;
+        if (!el || document.hidden || trick.current || playedThisPage === location.pathname || !canPlay() || !mayPlayAlone()) return;
         const r = el.getBoundingClientRect();
         const near = letters(document.querySelector("main"), { want: WANT.tug, skip: "[data-gd-chunk]" })
           .filter((p) => clearOfControls(p, size))
@@ -74,7 +77,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       window.addEventListener("relish-guide-done", clap);
     }).catch((e) => console.warn("guide model:", e.message));
     return () => {
-      live = false; clearInterval(timer); clearTimeout(talk.current); trick.current?.stop(); release?.(); onReady?.(false);
+      live = false; clearInterval(timer); clearTimeout(talk.current); trick.current?.stop(); trip.current?.stop(); trip.current = null; release?.(); onReady?.(false);
       document.removeEventListener("click", step, true); document.removeEventListener("gd-move", travel); window.removeEventListener("relish-guide-done", clap);
       window.removeEventListener("pointermove", point); window.removeEventListener("pointerdown", point);
       window.removeEventListener("scroll", wake); window.removeEventListener("keydown", wake);
@@ -87,6 +90,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
     const s = stage.current;
     if (!ready || !s?.owns(host)) return;
     if (pose === "speak") {
+      if (trip.current?.moving()) return;   // the mouth waits until it has arrived
       s.wake();
       if (!s.anim.busy.includes("talk")) s.play("talk");
       clearTimeout(talk.current);
@@ -94,9 +98,9 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       talk.current = setTimeout(() => { s.stop("talk"); s.play("point", { x: 0.5, y: -0.9 }); talk.current = setTimeout(() => s.stop("point"), 900); }, 420);
     } else if (pose === "cheer") { s.wake(); s.play("cheer"); }
     else if (pose === "hop") {
+      // a move's own hop is acted out from "gd-move" (travel.js)
       s.wake();
-      const kind = host.current.closest(".gd-sprite")?.dataset.move;
-      if (kind !== "swim" && kind !== "crawl" && kind !== "float") s.play("hop");   // those three act through "gd-move"
+      if (!trip.current?.moving() && !host.current.closest(".gd-sprite")?.dataset.move) s.play("hop");
     } else if (pose === "idle") s.stop("fly");
   }, [pose, ready]);
 

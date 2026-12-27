@@ -125,30 +125,39 @@ export const ACTS = {
   } },
   // ---- travelling (moves.js moves the guide; these are what its body does on the way; lengths match the moves)
   peek: { dur: 1.9, fn(p, t, k) {
-    const hide = k * ease((1.5 - t) / 0.2), look = sin(clamp((t - 0.55) / 0.5) * PI * 2);
-    for (const S of ["L", "R"]) { arm(p, S, hide, { up: 0.55, bend: 0.5 }); rot(p, "arm_" + S, 0, -side(S) * 1.15 * hide, 0); }   // hands in front, on the edge
-    rot(p, "body", 0.08 * hide, look * 0.18 * hide, 0);
-    face(p, { oh: 0.35, brow: 0.9, lookX: look }, hide);
-    const over = pulse(t, 1.38, 1.9, 0.14) * k;                                                      // and over it
+    // moves.js shows only what is above the picture's edge: the body rises in its own square so the eyes clear it
+    const hide = k * ease((1.3 - t) / 0.2), lift = k * ease((t - 0.3) / 0.35) * ease((1.35 - t) / 0.3);
+    const look = sin(clamp((t - 0.7) / 0.55) * PI * 2), lean = ease((t - 0.35) / 0.3) * hide;
+    move(p, "root", 0, 0.46 * lift, 0);
+    for (const S of ["L", "R"]) { arm(p, S, hide, { up: 1.5, bend: 0.85, fwd: 0.45, hand: -0.5 }); }   // two paws up on the edge
+    rot(p, "body", 0.06 * hide, look * 0.2 * hide, (0.13 - 0.1 * ease((t - 0.9) / 0.3)) * lean);        // one eye first
+    face(p, { oh: 0.3, brow: 0.9, lookX: look }, hide);
+    const over = pulse(t, 1.22, 1.9, 0.16) * k;                                                        // and over it
     for (const S of ["L", "R"]) { arm(p, S, over, { up: 1.5 }); rot(p, "leg_" + S, -0.7 * over, 0, side(S) * 0.3 * over); }
     face(p, { grin: 1, happy: 0.7 }, over);
   } },
   crawl: { dur: 1.5, fn(p, t, k) {
-    const a = sin(t * 13), up = k * ease(t / 0.15) * ease((1.5 - t) / 0.2);
-    arm(p, "L", up, { up: 1.25 + a * 0.55, fwd: 0.5, bend: 0.4 }); arm(p, "R", up, { up: 1.25 - a * 0.55, fwd: 0.5, bend: 0.4 });
-    rot(p, "leg_L", -(0.35 + a * 0.35) * up, 0, -0.1 * up); rot(p, "leg_R", -(0.35 - a * 0.35) * up, 0, 0.1 * up);
-    rot(p, "body", 0, 0, a * 0.07 * up);
-    face(p, { flat: 0.7, lookY: -0.7, browTilt: 0.4 }, up);
+    // hand over hand down a vine (travel.js draws it)
+    const a = sin(t * 12), up = k * ease(t / 0.15);
+    for (const S of ["L", "R"]) {
+      const g = a * side(S);
+      arm(p, S, up, { up: 1.15 + g * 0.65, fwd: 0.35, bend: 0.75 + g * 0.4 });
+      rot(p, "leg_" + S, -(0.4 - g * 0.45) * up, 0, side(S) * 0.12 * up);
+    }
+    rot(p, "body", 0, a * 0.16 * up, a * 0.1 * up);
+    face(p, { grin: 0.5, lookY: -0.8, brow: 0.4 }, up);
   } },
   swim: { dur: 1.6, fn(p, t, k) {
-    const up = k * ease(t / 0.18) * ease((1.6 - t) / 0.22);
+    const up = k * ease(t / 0.18) * ease((1.6 - t) / 0.22), lie = 0.95 * up;
+    // lying along the water, head first: tipped over about its own middle so it stays in its square
+    rot(p, "root", 0, 0.25 * up, -lie); move(p, "root", -Math.sin(lie) * 0.95, (1 - Math.cos(lie)) * 0.95 + sin(t * 9) * 0.05 * up, 0);
+    rot(p, "body", 0, sin(t * 11) * 0.2 * up, 0);
     for (const S of ["L", "R"]) {
-      const a = t * 9 + (S === "L" ? 0 : PI);                                                        // front crawl: one arm after the other
-      arm(p, S, up, { up: 0.95 + sin(a) * 0.85, fwd: 0.75 + Math.cos(a) * 0.7, bend: 0.15 });
-      rot(p, "leg_" + S, (0.55 + sin(t * 17 + side(S) * 1.6) * 0.4) * up, 0, 0);
+      const a = t * 11 + (S === "L" ? 0 : PI);                                                       // front crawl: one arm after the other
+      arm(p, S, up, { up: 0.95 + sin(a) * 0.85, fwd: 0.6 + Math.cos(a) * 0.7, bend: 0.15 });
+      rot(p, "leg_" + S, (0.2 + sin(t * 19 + side(S) * 1.6) * 0.45) * up, 0, side(S) * 0.1 * up);
     }
-    rot(p, "body", 0, sin(t * 9) * 0.22 * up, 0);
-    face(p, { oh: 0.3 + 0.3 * Math.max(0, sin(t * 9)), happy: 0.5 }, up);
+    face(p, { oh: 0.25 + 0.3 * Math.max(0, sin(t * 11)), happy: 0.55, brow: 0.5 }, up);
   } },
   float: { dur: 1.4, fn(p, t, k) {
     const up = k * ease(t / 0.25) * ease((1.4 - t) / 0.3), w = sin(t * 4.2);
@@ -191,6 +200,22 @@ export const ACTS = {
     arm(p, S, up, { up: -0.2 + sin(t * 22) * 0.25, fwd: 0.8 });
     rot(p, "body", 0.2 * up, side(S) * 0.2 * up, 0);
     face(p, { oh: 0.7, lookX: clamp(x), lookY: -0.8 }, up);
+  } },
+  // ---- arriving (Live3D.jsx plays these against the move's own clock: in the air, then the moment the feet touch)
+  leap: { dur: 0, fn(p, t, k) {
+    squash(p, -0.1 * k);
+    for (const S of ["L", "R"]) { arm(p, S, k, { up: 1.35, bend: 0.3 }); rot(p, "leg_" + S, -0.55 * k, 0, side(S) * 0.28 * k); }
+    face(p, { grin: 0.8, open: 0.3, brow: 0.8, lookY: -0.7 }, k);
+  } },
+  land: { dur: 0.85, fn(p, t, k) {
+    const u = t / 0.85;
+    const hit = pulse(u, -0.08, 0.26, 0.11), again = pulse(u, 0.56, 0.8, 0.1);                         // the weight, then the smaller one
+    const air = u > 0.24 && u < 0.6 ? sin(((u - 0.24) / 0.36) * PI) : 0;                              // the bounce between
+    move(p, "root", 0, air * 0.17 * k, 0);
+    squash(p, (hit * 0.25 + again * 0.11 - air * 0.07) * k);
+    for (const S of ["L", "R"]) { arm(p, S, k * ease((0.85 - t) / 0.25), { up: 0.85 * hit + 0.45 * air + 0.2 * again }); rot(p, "leg_" + S, 0, 0, side(S) * (hit * 0.22) * k); }
+    move(p, "top", 0, -hit * 0.05 * k, 0);
+    face(p, { happy: 0.9 * ease((u - 0.3) / 0.2), grin: 0.7, lid: hit * 0.7, brow: air * 0.6, lookY: -0.3 }, k * ease((0.85 - t) / 0.2));
   } },
 };
 

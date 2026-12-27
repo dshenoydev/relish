@@ -34,6 +34,6 @@ export async function open({ w = 390, h = 844, mobile = w < 700, gl = "swiftshad
     send, ev, errs, size, on,
     go: async (u, ms = 2500) => { await send("Page.navigate", { url: u }); await sleep(ms); },
     shot: async (file) => fs.writeFileSync(file, Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64")),
-    close: async () => { await send("Browser.close"); await sleep(500); proc.kill(); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch { /* still locked */ } },
+    close: async () => { await Promise.race([send("Browser.close"), sleep(3000)]); await sleep(500); proc.kill(); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch { /* still locked */ } },
   };
 }

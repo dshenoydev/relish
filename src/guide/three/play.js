@@ -106,6 +106,7 @@ export function perform(stage, kind, pick, home, { body = "cardamom", other = nu
   const onKey = (e) => { if (e.key === "Escape") stop(); };
 
   const run = async () => {
+    if (document.hidden) throw new Error("cut");      // nobody is looking: lift nothing
     const page = (r) => ({ x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, cx: r.left + scrollX + r.width / 2, cy: r.top + scrollY + r.height / 2 });
     const at = page(pick.range.getBoundingClientRect());
     const vw = document.documentElement.clientWidth;

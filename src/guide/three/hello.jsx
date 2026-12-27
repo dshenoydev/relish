@@ -49,6 +49,16 @@ export function placeBubble(h, h1) {
   return { x, y, w, tail: "up", at: clamp(h.x + h.size / 2 - x, 24, w - 24), room: true };
 }
 
+/** Tells a screen reader, once, that the hello has opened. It is in the page (empty) from the start, as a live region
+ *  must be; it is never painted and never part of a copied selection. */
+export function Said({ say, first }) {
+  return (
+    <span role="status" data-no-gloss style={{ position: "fixed", left: 0, top: 0, width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap", userSelect: "none" }}>
+      {say ? `${first ? "Hi, I'm your guide." : "Good to see you again."} I can walk you through this page. The choices are under Reading guide.` : ""}
+    </span>
+  );
+}
+
 export function Bubble({ say, first, h1Ref, box, onWalk, onRead }) {
   // on a phone the words make room under the title, so the bubble never sits on them
   useLayoutEffect(() => {

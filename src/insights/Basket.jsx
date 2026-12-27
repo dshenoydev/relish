@@ -101,7 +101,7 @@ export default function Basket() {
                 {items.map((x) => (
                   <li key={x.id} className="ib-card">
                     <span className="ib-title"><G text={x.title} term={x.kind === "term" ? x.ref : undefined} /></span>
-                    <Link className="ib-go" to={x.kind === "article" ? `/articles/${x.ref}` : `/glossary#${x.ref}`}>{t.read}<span className="rl-sr">: {x.title}</span></Link>
+                    <Link className="ib-go" to={x.kind === "article" ? `/articles/${x.ref}` : x.kind === "line" ? `/articles/${x.ref.split("#")[0]}#${x.ref.split("#")[1]}` : `/glossary#${x.ref}`}>{t.read}<span className="rl-sr">: {x.title}</span></Link>
                     <button type="button" className="ib-rm" onClick={() => remove(x.id)}>{t.remove}<span className="rl-sr"> {x.title}</span></button>
                   </li>
                 ))}

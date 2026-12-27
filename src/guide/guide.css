@@ -162,6 +162,8 @@ html[data-contrast="high"] [data-gd-dim], html[data-contrast="high"] [data-gd-di
 .gd-away { position: fixed; left: 50%; transform: translateX(-50%); z-index: 1100; display: inline-flex; gap: .4rem; align-items: center; padding: .45rem .9rem; border-radius: 999px; background: var(--rl-paper); color: var(--rl-ink); border: 1px solid color-mix(in srgb, var(--rl-ink) 25%, transparent); box-shadow: 0 4px 14px color-mix(in srgb, var(--rl-ink) 14%, transparent); font: inherit; font-size: .9rem; cursor: pointer; white-space: nowrap; }
 .gd-away.is-up { top: 4.25rem; }
 .gd-away.is-down { bottom: calc(5.9rem + env(safe-area-inset-bottom, 0px)); }
+.gd-bubble.is-away { opacity: 0; pointer-events: none; transition: opacity 160ms; }
 .gd-sprite.is-tucked, .gd-bubble.is-tucked { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 150ms; }
-@media (prefers-reduced-motion: reduce) { .gd-sprite.is-tucked, .gd-bubble.is-tucked { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+.gd-sprite.is-tucked, .gd-bubble.is-tucked { transition: none; } }
 .gd-away:focus-visible { outline: 2px solid var(--rl-accent); outline-offset: 2px; }

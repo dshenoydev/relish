@@ -272,6 +272,8 @@ function GuideInner() {
     move.current?.finish();
     const h = run(sprite.current, mv, from ? nearStart(from, s, innerHeight) : from, s, { c: cell, m, keyLeft: view.key.getBoundingClientRect().left + scrollX }, setPose);
     move.current = h;
+    // long moves: the bubble steps aside while the body travels (it covered the guide at the end of a crawl), and returns at the landing
+    if (mv.kind === "crawl" || mv.kind === "swim" || mv.kind === "float") { bubble.current?.classList.add("is-away"); h.landed.then(() => bubble.current?.classList.remove("is-away")); }
     sprite.current.dataset.move = mv.kind;
     h.done.then(() => { if (move.current === h) { move.current = null; placeRef.current?.(false); } });
     h.landed.then(() => { if (move.current === h || !move.current) dipWord(spot.current?.range, still); });

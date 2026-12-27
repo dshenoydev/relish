@@ -10,6 +10,7 @@ import "./you.css";
 import TopBar from "../ui/TopBar.jsx";
 import Icon from "../ui/Icon.jsx";
 import { W } from "../ui/world.jsx";
+import { BodyType, heightText, useUnits } from "../ui/units.jsx";
 import { sfx, setSound, useSound } from "../play/kit/sfx";
 import COMMUNITY from "../content/community.json";
 import SAFETY from "../content/safety.json";
@@ -139,6 +140,7 @@ function HelpCard({ kind, teen }) {
 
 // ---------- the Grounded profile card (the Approachable world shows the voxel avatar instead) ----------
 function ProfileCard({ s }) {
+  const units = useUnits();
   const adult = isAdult(s.age);
   const rows = [
     ["Name", s.name || "—"],
@@ -148,7 +150,7 @@ function ProfileCard({ s }) {
     ["Sleep lately", labelOf(SLEEP_OPTS, s.now.sleep)],
     ["With people", labelOf(PEOPLE_OPTS, s.now.friends)],
   ];
-  if (adult && s.body.heightCm) rows.push(["Height", `${s.body.heightCm} cm`]);
+  if (adult && s.body.heightCm) rows.push(["Height", heightText(Number(s.body.heightCm), units.height)]);
   if (adult && s.body.weightKg) rows.push(["Weight", "Saved; used only for a protein range"]);
   return (
     <section className="yu-profile" aria-label="Your profile">
@@ -225,12 +227,8 @@ function Create({ s, set, next }) {
               <h2 id="yu-body-t">Optional: height and weight</h2>
               <p>Skip this if you like; everything still works. We use weight for one thing only: a protein range in grams a day. No BMI, no target weight, no body picture.</p>
               <div className="yu-row">
-                <label className="yu-num">Height (cm)
-                  <input className="yu-input" inputMode="decimal" autoComplete="off" value={s.body.heightCm} onChange={(e) => set((p) => ({ body: { ...p.body, heightCm: e.target.value.replace(/[^0-9.]/g, "").slice(0, 5) } }))} />
-                </label>
-                <label className="yu-num">Weight (kg)
-                  <input className="yu-input" inputMode="decimal" autoComplete="off" aria-invalid={kgBad} value={s.body.weightKg} onChange={(e) => set((p) => ({ body: { ...p.body, weightKg: e.target.value.replace(/[^0-9.]/g, "").slice(0, 5) } }))} />
-                </label>
+                <BodyType kind="height" className="yu-num" inputClass="yu-input" value={s.body.heightCm} onChange={(v) => set((p) => ({ body: { ...p.body, heightCm: String(v) } }))} />
+                <BodyType kind="weight" className="yu-num" inputClass="yu-input" value={s.body.weightKg} invalid={kgBad} onChange={(v) => set((p) => ({ body: { ...p.body, weightKg: String(v) } }))} />
               </div>
               {kgBad && <p className="yu-help" style={{ marginTop: 8 }}>That number looks off, so we'll leave protein grams out. Fix it or leave it blank; both are fine.</p>}
               <div className="yu-private"><W real="" cozy={<span aria-hidden="true">🔒</span>} /><span><b>Stays on this device.</b> Saved in this browser only, never sent anywhere, never in a link. Height isn't used for any number; it's just on your card. <button type="button" className="yu-linkbtn" onClick={() => set({ body: { heightCm: "", weightKg: "" } })}>Forget these</button></span></div>

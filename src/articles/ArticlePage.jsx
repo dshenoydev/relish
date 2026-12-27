@@ -200,7 +200,7 @@ export default function ArticlePage() {
       )}
 
       <div className="ar2-secs">
-        <KitchenShelf />
+        <KitchenShelf a={a} />
         <FocusToggle />
         {a.sections.map((s, i) => {
           const full = fullSec[i] ?? fullAll;

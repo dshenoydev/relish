@@ -1,0 +1,150 @@
+{
+ "id": "scalar",
+ "term": "Scalar",
+ "aliases": [
+  "scalars",
+  "scalar quantity"
+ ],
+ "kind": "body",
+ "short": "A plain quantity with a size and a unit but no direction, so it needs no arrow, unlike a vector that has both a size and a direction.",
+ "why": "Work is a scalar. Telling scalars from vectors matters because direction can change the answer, so mixing them up gives wrong results.",
+ "how": "In linear algebra a scalar is an element of a field that scales vectors: multiplying a vector v by a scalar a produces a new vector, av. Real numbers and complex numbers serve as scalars in their own vector spaces.",
+ "elsewhere": "A thermometer reading or a bag of flour on a kitchen scale is a scalar: a bare number with a unit and nothing to point along.",
+ "terms": [
+  "temperature",
+  "vector",
+  "vector-space",
+  "work"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Scalar (mathematics)",
+   "href": "https://en.wikipedia.org/wiki/Scalar_(mathematics)",
+   "read": "PART",
+   "quote": "In mathematics, more specifically in linear algebra, a scalar is an element of a field which is used to define a vector space through the operation of scalar multiplication",
+   "cache": "sources-cache/final-wiki-Scalar_mathematics.txt"
+  },
+  {
+   "label": "Wikipedia: Scalar (mathematics)",
+   "href": "https://en.wikipedia.org/wiki/Scalar_(mathematics)",
+   "read": "PART",
+   "quote": "a vector (denoted v) multiplied by a scalar (denoted a) produces another vector (av).",
+   "cache": "sources-cache/final-wiki-Scalar_mathematics.txt"
+  },
+  {
+   "label": "Wikipedia: Scalar (mathematics)",
+   "href": "https://en.wikipedia.org/wiki/Scalar_(mathematics)",
+   "read": "PART",
+   "quote": "Real numbers and complex numbers may be used as scalars in real and complex vector spaces, respectively.",
+   "cache": "sources-cache/final-wiki-Scalar_mathematics.txt"
+  },
+  {
+   "label": "Wikipedia: Work (physics)",
+   "href": "https://en.wikipedia.org/wiki/Work_(physics)",
+   "read": "PART",
+   "quote": "Work is a scalar quantity, so it has only magnitude and no direction.",
+   "cache": "sources-cache/wiki-Work_physics.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/scalar/relish-drawing.svg",
+  "alt": "Relish drawing: on the left a thermometer-style bar labelled as a scalar (size only); on the right a blue arrow labelled as a vector (size and direction).",
+  "credit": "Relish drawing, made for this card (not a photograph; no third-party image)",
+  "licence": "Relish house drawing; original, no third-party image",
+  "page": "https://en.wikipedia.org/wiki/Scalar_(mathematics)"
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A scalar is a size with no direction; in physics, work is a scalar, while force is not.",
+    "body": [
+     "In mathematics, more specifically in linear algebra, a scalar is an element of a field (a set of numbers that behave like ordinary numbers, such as the real numbers), used to define a [[vector-space|vector space]] through the operation of scalar multiplication.",
+     "Multiply a [[vector|vector]] by a scalar and you get another vector. The source's own example: a vector (denoted v) multiplied by a scalar (denoted a) produces another vector (av). Physics uses the word a little differently: there a scalar is a quantity with a size and no direction, such as work or temperature."
+    ],
+    "refs": [
+     0,
+     1
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/scalar/relish-drawing.svg",
+      "alt": "Relish drawing: a scalar as a size-only bar, a vector as an arrow with size and direction.",
+      "caption": "Relish drawing.",
+      "credit": "Relish drawing, made for this card (not a photograph; no third-party image)",
+      "licence": "Relish house drawing; original, no third-party image",
+      "page": "https://en.wikipedia.org/wiki/Scalar_(mathematics)"
+     }
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why the difference matters",
+    "skim": "Work is a scalar: it has a size but no direction. Multiplying a vector by a scalar keeps its line.",
+    "body": [
+     "[[work|Work]] is a scalar quantity, so it has only magnitude and no direction. Force, by contrast, has a direction (see the force card).",
+     "Multiplying a vector by a scalar changes its length and, if the scalar is negative, flips it. The direction stays on the same line; it is never turned sideways."
+    ],
+    "refs": [
+     3
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it sits",
+    "skim": "In a kitchen: the temperature of soup and the amount of flour are scalars.",
+    "body": [
+     "The [[temperature|temperature]] of soup on the stove is a bare number with a unit and no arrow.",
+     "Real numbers and complex numbers can serve as scalars in real and complex vector spaces, respectively."
+    ],
+    "refs": [
+     2
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different, or a common mistake",
+    "skim": "Common mistake: adding a scalar to a vector as if they were the same kind of thing, or dropping the direction of a force.",
+    "body": [
+     "A vector's size is a scalar, but the vector also has a direction, and dropping the direction discards the part that decides the result.",
+     "Example: the soup's temperature is a scalar, so 'the soup is hot' needs no arrow. The push you use to stir it is a vector: it needs both how hard and which way."
+    ],
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "numbers": [],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "Temperature and flour as scalars, and the stir push as a vector: general examples, not from the saved text.",
+    "searched": "Wikipedia Scalar (mathematics), lead and named sections"
+   },
+   {
+    "text": "Multiplying a vector by a negative scalar flips it: general linear algebra, not stated in the saved text.",
+    "searched": "Wikipedia Scalar (mathematics), lead and named sections"
+   }
+  ],
+  "needs": [
+   "vector-space"
+  ],
+  "check": {
+   "by": "check-final-slice-2 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "what: field and vector space glossed in plain words; 'vector space' marked and listed in needs (no card yet)",
+    "what: said plainly that physics uses 'scalar' for a size with no direction, which differs from the mathematical meaning"
+   ],
+   "open": [
+    "Negative-scalar flip is general, labelled in notKnown; temperature and flour examples are general"
+   ]
+  }
+ }
+}

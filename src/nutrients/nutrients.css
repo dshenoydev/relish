@@ -74,7 +74,7 @@
   font: var(--np-ev-font); letter-spacing: .04em; text-transform: var(--np-ev-case);
   color: var(--rl-ink); border: var(--rl-bw) solid currentColor; }
 .np-ev-strong { color: var(--np-ev-strong); }
-.np-ev-moderate { color: var(--np-ev-moderate); }
+.np-ev-moderate { color: color-mix(in srgb, var(--np-ev-moderate) 45%, #000); } /* dark enough to read on both looks (contrast 4.5+) */
 .np-ev-weak { color: var(--np-ev-weak); }
 .np-ev-none { color: var(--np-ev-none); }
 .np-sa { display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: var(--rl-radius-sm); background: var(--np-sa-bg);

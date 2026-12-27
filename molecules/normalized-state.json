@@ -1,0 +1,160 @@
+{
+ "id": "normalized-state",
+ "term": "Normalized state",
+ "aliases": [
+  "normalised state",
+  "normalized wave function",
+  "normalization",
+  "normalised wave function"
+ ],
+ "kind": "body",
+ "short": "A wave function scaled so that the chances of all its possible places add up to exactly one.",
+ "why": "Without this scaling, the chances from a quantum description could add up to more than certainty, which has no meaning. Normalizing is what turns a wave's squared size into a set of real chances that can be checked.",
+ "how": "The squared size of a [[wave-function|wave function]] at each place gives the chance of finding the particle there, under the [[born-rule|Born rule]]. Adding those chances over all places must give [[probability|one]]: certainty that the particle is somewhere. Multiplying the wave function by a constant changes its height but not the shape of the chances, so the constant is chosen to make the total one.",
+ "elsewhere": "A pie chart has slices that must add up to the whole pie. The shares are fixed by the data; the total is fixed at one hundred percent.",
+ "terms": [
+  "electron",
+  "probability",
+  "wave-function",
+  "born-rule"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Wave function (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Wave_function",
+   "read": "PART",
+   "quote": "The integral of a wavefunction's squared modulus over all the system's degrees of freedom must be equal to 1, a condition called normalization.",
+   "cache": "sources-cache/wiki-wave-function.txt"
+  },
+  {
+   "label": "Wikipedia: Wave function (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Wave_function",
+   "read": "PART",
+   "quote": "In one common form, it says that the squared modulus of a wave function that depends upon position is the probability density of measuring a particle as being at a given place.",
+   "cache": "sources-cache/wiki-wave-function.txt"
+  },
+  {
+   "label": "Wikipedia: Born rule (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Born_rule",
+   "read": "PART",
+   "quote": "(In the case where the eigenspace of A corresponding to λi is one-dimensional and spanned by the normalized eigenvector |λi⟩",
+   "cache": "sources-cache/wiki-Born_rule.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/normalized-state/relish-drawing-normalized-state.svg",
+  "alt": "Relish drawing: a bell-shaped curve of the squared wave function, its area shaded; the total area is one.",
+  "credit": "Relish drawing (made for Relish; no third-party image used)",
+  "licence": "Relish's own drawing; all rights with Relish",
+  "page": "n/a: Relish's own drawing",
+  "computed": false,
+  "parts": [
+   {
+    "label": "Wave function",
+    "card": "wave-function"
+   },
+   {
+    "label": "Born rule",
+    "card": "born-rule"
+   }
+  ]
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A normalized wave function has its squared size adding up to exactly one over all space.",
+    "body": [
+     "A [[wave-function|wave function]] is a mathematical description of a quantum particle. Its squared size, the modulus squared, gives the chance of finding the particle in each small region.",
+     "The source defines normalization as the condition that this squared size, added over all the system's degrees of freedom, equals 1. Adding over all space is written as an integral, a continuous sum."
+    ],
+    "refs": [
+     0,
+     1
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/normalized-state/relish-drawing-normalized-state.svg",
+      "alt": "Relish drawing: a bell-shaped curve of the squared wave function, its area shaded; the total area is one.",
+      "credit": "Relish drawing (made for Relish; no third-party image used)",
+      "licence": "Relish's own drawing; all rights with Relish",
+      "page": "n/a: Relish's own drawing",
+      "computed": false,
+      "caption": "Relish drawing: the shaded area under the squared wave function is one."
+     }
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "Chances are only meaningful if the total is one; normalizing forces that total.",
+    "body": [
+     "A chance is a number between 0 and 1, and the chances of every possible result must add to one. The [[probability|probability]] scale is what makes the total checkable.",
+     "If a calculation gave a total of two, both halves would be wrong by a factor of two. Scaling the wave function fixes this without changing where its chances are big or small."
+    ],
+    "refs": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Every quantum calculation of a single particle is normalized before its chances are read off.",
+    "body": [
+     "Chemists use normalized wave functions to find where [[electron|electrons]] are likely to be in a molecule, such as near a nucleus or in a bond.",
+     "Nothing in a kitchen shows it directly, but any answer about where a particle is likely to be assumes this scaling."
+    ],
+    "refs": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "Without normalizing, the numbers would be proportional to chances but not chances themselves.",
+    "body": [
+     "The shape of the chances would still be right, so the places where a particle is likely would not move. Only the size of the answer would be wrong.",
+     "Every probability would then need dividing by the total before it meant anything, so the total would have to be kept track of by hand."
+    ],
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Total chance over all places for a normalized wave function",
+    "value": 1,
+    "unit": "dimensionless",
+    "conditions": "integral over all coordinates of the squared modulus",
+    "ref": 0,
+    "quote": "must be equal to 1, a condition called normalization."
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "not stated in Wikipedia: Wave function, a worked numerical example of normalizing a particular function.",
+    "searched": "sources-cache/wiki-wave-function.txt"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-round-slice-01 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "terms: added born-rule (marked in the text but missing from terms)"
+   ],
+   "open": []
+  }
+ }
+}

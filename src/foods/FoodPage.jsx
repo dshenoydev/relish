@@ -167,7 +167,7 @@ function FoodView({ id }) {
     return (
       <div className="rl-page fd-page">
         <TopBar here="/foods" />
-        <PageHead kicker={{ real: "Food anatomy", cozy: "Inside your food" }} title={{ real: "Not drawn yet", cozy: "We haven't cut this one open yet" }}
+        <PageHead keepLede kicker={{ real: "Food anatomy", cozy: "Inside your food" }} title={{ real: "Not drawn yet", cozy: "We haven't cut this one open yet" }}
           lede={{ real: "This food has no anatomy page yet.", cozy: "Pick one of the foods we have opened up instead." }} />
         <div className="rl-narrow"><Link className="rl-btn" to="/foods"><W real="All foods" cozy="See the foods" /></Link></div>
         <SiteFooter />
@@ -179,7 +179,7 @@ function FoodView({ id }) {
   return (
     <div className="rl-page fd-page">
       <TopBar here="/foods" />
-      <PageHead kicker={food.kicker} title={food.name} lede={food.lede} />
+      <PageHead keepLede kicker={food.kicker} title={food.name} lede={food.lede} />
       <div className="rl-wrap fd-layout">
         <div className="fd-main">
           <Figure food={food} sel={part.id} onSel={setSel} />

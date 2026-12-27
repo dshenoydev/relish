@@ -1,0 +1,175 @@
+{
+ "id": "absolute-binding-free-energy",
+ "term": "Absolute binding free energy",
+ "aliases": [
+  "ABFE",
+  "absolute binding free energy (ABFE)"
+ ],
+ "kind": "body",
+ "short": "A binding energy computed from scratch: a molecule is switched off inside a protein and in water, with no reference molecule needed.",
+ "why": "It predicts how tightly a new molecule binds before anyone has made it, which is what drug designers need. Its reliability is lower than the comparison method's, so it is used less (the paper's words: 'lower reliability').",
+ "how": "The molecule is gradually switched off, a step at a time, in the protein's pocket and again in plain water. The difference between the two costs is the binding energy. Each step is a simulation of forces between atoms, so the answer depends on how well the simulation samples the protein's shape.",
+ "elsewhere": "To find how much a new bridge helps a boat cross, you can compare it with a known bridge (relative), or calculate its strength from its own materials (absolute), which needs no reference bridge.",
+ "terms": [
+  "binding-affinity",
+  "free-energy",
+  "molecular-dynamics",
+  "relative-binding-free-energy",
+  "s-ligand"
+ ],
+ "sources": [
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, open access; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "Among these, absolute binding free energy (ABFE) calculations are especially valuable as they enable affinity prediction for novel compounds without prior experimental data.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, open access; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "FEP approaches can be broadly classified into relative and absolute binding free energy calculations",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, open access; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "In contrast, ABFE methods compute the absolute binding affinity of a ligand by fully decoupling it from the protein environment and comparing this to its decoupling in solution.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, open access; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "While ABFE approaches do not require reference ligands and are therefore more generally applicable, they present significant challenges.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, open access; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "As a result, despite their conceptual advantages, ABFE methods often exhibit lower reliability and therefore are not as widely adopted as RBFE approaches.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug, Panescu, Knegtel et al. 2026, 'Improving ABFE Calculations for GPCRs by Addressing Errors in Apo-State Representation' (Europe PMC PMC13671163, open access; read: introduction and methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "ABFE calculations rely on accurate sampling of the apo state, which can involve slow protein and solvent rearrangements that are challenging to capture within accessible simulation time scales.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  }
+ ],
+ "links": [],
+ "depth": {
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A computed binding energy for one molecule and one protein, found by removing the molecule from the protein and from water.",
+    "body": [
+     "In the paper's words, ABFE methods 'compute the absolute [[binding-affinity|binding affinity]] of a [[s-ligand|ligand]] by fully decoupling it from the protein environment and comparing this to its decoupling in solution'. Decoupling means switching off the molecule's interactions step by step.",
+     "The method sits in the family of [[free-energy|free-energy]] perturbation (FEP) calculations, which the paper divides into relative (RBFE) and absolute (ABFE) [[relative-binding-free-energy|binding calculations]]."
+    ],
+    "media": [],
+    "refs": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is computed this way",
+    "skim": "Switching the molecule off in two places and subtracting the two costs gives the binding energy without a reference molecule.",
+    "body": [
+     "Each step is a [[molecular-dynamics|molecular dynamics]] run: the forces between atoms are computed and the molecule moves under them. The paper notes that these simulations rely on 'accurate sampling of the apo state' (the protein without its ligand), and that slow rearrangements are hard to capture in simulation time.",
+     "Our reading of why it is the harder route: the relative method only needs a difference between two close molecules, where errors cancel; the absolute method has no such cancellation."
+    ],
+    "media": [],
+    "refs": [
+     5,
+     3
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "In drug design, where a model must rank molecules before they are made; the paper's test set is membrane-protein receptors.",
+    "body": [
+     "The paper evaluates ABFE on three G-protein-coupled receptors, which are membrane proteins used as drug targets. Its aim is to test whether the method is reliable there.",
+     "Its own introduction lists the method's use: 'affinity prediction for novel compounds without prior experimental data'."
+    ],
+    "media": [],
+    "refs": [
+     0,
+     3
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "Our inference: if the protein's shape were easy to sample, the absolute method might be as reliable as the relative one; the paper names sampling as the cause of its weak point.",
+    "body": [
+     "The paper names the weak point: 'ABFE methods often exhibit lower reliability and therefore are not as widely adopted as RBFE approaches'. The cause it gives is sampling of the protein's apo (ligand-free) state.",
+     "Our inference: a faster protein with fewer slow shapes would make ABFE as dependable as RBFE. Not tested in this paper."
+    ],
+    "media": [],
+    "refs": [
+     4,
+     5
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Number of independent replicas per protein-ligand pair in the paper's ABFE runs",
+    "value": 3,
+    "unit": "replicas",
+    "conditions": "the paper's own protocol, for its GPCR set",
+    "ref": 1,
+    "quote": "A total of three independent replicas of the ABFE cycle are simulated for each protein–ligand pair."
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "A typical accuracy in kilocalories per mole for ABFE: the saved paper's results give its own error values for its own systems; no general figure is taken from it here.",
+    "searched": "PMC13671163 introduction and methods"
+   },
+   {
+    "text": "The mechanics of the 'Boresch restraints' used to make the calculation stable: named in the paper but not explained in the parts read.",
+    "searched": "PMC13671163 methods"
+   }
+  ],
+  "needs": [],
+  "status": "new",
+  "check": {
+   "by": "check-E, independent second reader",
+   "date": "2026-12-26",
+   "verdict": "1 number checked (3 independent replicas per protein-ligand pair; quote exact in the saved paper). Mechanism matches the paper: fully decoupling the ligand from the protein and from solution, and comparing the two costs. The paper calls the closed loop an 'ABFE cycle'; the card describes the same thing without naming the cycle. Quotes exact; the paper's three GPCR systems and FEP definition are in the saved text.",
+   "fixes": [
+    "'Harder than the comparison method' replaced by the paper's own reliability wording.",
+    "'Drug and pigment designers' (no source) changed to drug designers.",
+    "'Accurate sampling of the protein's shape' changed to the paper's 'apo state' wording.",
+    "Skim of the if-different layer labelled as our inference.",
+    "Analogy rewritten (the first version did not say what absolute means)."
+   ],
+   "open": [
+    "No picture: the Europe PMC figure download was an HTML page; a CC-BY figure from PMC13671163 is still needed.",
+    "Typical ABFE accuracy in kcal/mol: the paper gives its own errors for its own systems only; no general figure.",
+    "Boresch restraints: named in methods, not explained in the parts read."
+   ]
+  }
+ },
+ "picture": {
+  "kind": "image",
+  "src": "media/absolute-binding-free-energy/abfe-cycle-relish-drawing.svg",
+  "alt": "A two-row drawing. Top row: a molecule free in water is switched off step by step. Bottom row: the same molecule bound in a protein pocket is switched off step by step. The binding energy is the difference between the two switch-off costs.",
+  "credit": "Relish drawing, made from this card's own text. Not a figure from any paper. (A CC BY 4.0 figure from the source paper, Europe PMC PMC13671163, was looked for; its image page returned a bot check, so it was not fetched.)",
+  "licence": "Relish's own drawing (no third-party image used)",
+  "page": "https://europepmc.org/article/PMC/PMC13671163",
+  "computed": false,
+  "parts": []
+ }
+}

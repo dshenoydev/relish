@@ -4,8 +4,8 @@
 import { lazy, Suspense, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
+import { BodySlider } from "../ui/units.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
-import KitchenShelf from "../ui/Kitchen.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, WorldIcon } from "../ui/world.jsx";
 import { NUTRIENTS, coverage } from "../atlas/planner/engine";
@@ -65,8 +65,8 @@ function Knobs({ s, set, preset, onMore }) {
       </div>
       <div className="pl-sliders">
         <Slider label="Age" value={s.age} min={18} max={85} unit="yrs" onChange={(v) => set({ age: v })} />
-        <Slider label="Weight" value={s.weightKg} min={38} max={150} unit="kg" onChange={(v) => set({ weightKg: v })} />
-        <Slider label="Height" value={s.heightCm} min={140} max={205} unit="cm" onChange={(v) => set({ heightCm: v })} />
+        <BodySlider kind="weight" className="pl-slider" value={s.weightKg} min={38} max={150} onChange={(v) => set({ weightKg: v })} />
+        <BodySlider kind="height" className="pl-slider" value={s.heightCm} min={140} max={205} onChange={(v) => set({ heightCm: v })} />
       </div>
       <div className="pl-knob-row">
         <span className="pl-k"><W real="Eats" cozy="You eat" /></span>
@@ -175,7 +175,6 @@ export default function PlatePage() {
       <PageHead icon="bowl" title={{ real: "Your plate", cozy: "Your happy plate" }}
         lede={{ real: "A month of whole-food meals built for a guess at you, measured against what your body needs.", cozy: "I built you a month of meals from a guess. Let's see what's topped up!" }} />
       <main className="rl-wrap pl-main">
-        <KitchenShelf />
         {ready && t && plan ? (
           <>
             <PlateChart items={items} />

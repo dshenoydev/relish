@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { VOICES, AUTO, voiceOk } from "./voices";
 import Icon from "../ui/Icon.jsx";
 import { W } from "../ui/world.jsx";
+import { TOOLS, EXPLAIN } from "../ui/kitchen/tools.js";
 
 export default function ReaderMenu({ explicit, setVoice, sensitive, tags, has, full, setFull }) {
   const ref = useRef(null);
@@ -45,6 +46,12 @@ export default function ReaderMenu({ explicit, setVoice, sensitive, tags, has, f
             </button>
           ))}
         </div>
+        <div className="rl-menu-sep" />
+        <div className="rl-menu-label">Line tools</div>
+        <p className="ar2-aa-tools">{sensitive ? "Press and hold a line to select it; Batch keeps it." : "Press and hold a line to select it. A small bar of tools appears just under it."}</p>
+        {(sensitive ? TOOLS.filter((t) => t.id === "batch") : TOOLS).map((t) => (
+          <details key={t.id} className="ar2-aa-tool"><summary>{t.label}: {t.short}</summary><p>{EXPLAIN[t.id].what}</p><p><i>Why the name?</i> {EXPLAIN[t.id].why}</p></details>
+        ))}
       </div>
     </details>
   );

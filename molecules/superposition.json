@@ -1,0 +1,156 @@
+{
+ "id": "superposition",
+ "term": "Superposition",
+ "aliases": [
+  "quantum superposition",
+  "superposition principle",
+  "superposed state"
+ ],
+ "kind": "body",
+ "short": "A quantum system can be in a mix of several possible states at once, each with its own amplitude, until it is measured.",
+ "why": "Superposition is why one electron can show interference, and why a photon's polarization or a bond's electrons must be added together before a result is read.",
+ "how": "The Schrödinger equation is linear: if two solutions work, any weighted sum of them works too. A state is written as a sum of basis states with complex weights, called amplitudes. Each amplitude's squared size gives a [[probability|chance]] under the [[born-rule|Born rule]]. Amplitudes add where waves meet, so they can reinforce or cancel.",
+ "elsewhere": "Two water waves on a pond add where they meet; the sum is bigger or cancels, and sound from two speakers does the same.",
+ "terms": [
+  "qubit",
+  "schrodinger-equation"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Quantum superposition (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Quantum_superposition",
+   "read": "PART",
+   "quote": "Quantum superposition is a fundamental principle of quantum mechanics that states that linear combinations of solutions to the Schrödinger equation are also solutions of the Schrödinger equation.",
+   "cache": "sources-cache/wiki-Quantum_superposition.txt"
+  },
+  {
+   "label": "Wikipedia: Quantum superposition (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Quantum_superposition",
+   "read": "PART",
+   "quote": "More precisely, the state of a system is given by a linear combination of all the eigenfunctions of the Schrödinger equation governing that system.",
+   "cache": "sources-cache/wiki-Quantum_superposition.txt"
+  },
+  {
+   "label": "Wikipedia: Quantum superposition (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Quantum_superposition",
+   "read": "PART",
+   "quote": "The interference fringes in the double-slit experiment provide another example of the superposition principle.",
+   "cache": "sources-cache/wiki-Quantum_superposition.txt"
+  },
+  {
+   "label": "Wikipedia: Quantum superposition (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Quantum_superposition",
+   "read": "PART",
+   "quote": "An example is a qubit used in quantum information processing.",
+   "cache": "sources-cache/wiki-Quantum_superposition.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/superposition/relish-drawing-superposition.svg",
+  "alt": "Relish drawing: two waves added point by point; the sum is bigger where they reinforce and smaller where they cancel.",
+  "credit": "Relish drawing (made for Relish; no third-party image used)",
+  "licence": "Relish's own drawing; all rights with Relish",
+  "page": "n/a: Relish's own drawing",
+  "computed": false,
+  "parts": [
+   {
+    "label": "Wave function",
+    "card": "wave-function"
+   },
+   {
+    "label": "Photon polarization",
+    "card": "photon-spin"
+   }
+  ]
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "Superposition means quantum states add, so a system can carry several at once.",
+    "body": [
+     "The source calls it a fundamental principle: linear combinations of solutions to the [[schrodinger-equation|Schrödinger equation]] are also solutions.",
+     "The state is a linear combination of all the eigenfunctions, the basic states the equation allows."
+    ],
+    "refs": [
+     0,
+     1
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/superposition/relish-drawing-superposition.svg",
+      "alt": "Relish drawing: two waves added point by point; the sum is bigger where they reinforce and smaller where they cancel.",
+      "credit": "Relish drawing (made for Relish; no third-party image used)",
+      "licence": "Relish's own drawing; all rights with Relish",
+      "page": "n/a: Relish's own drawing",
+      "computed": false,
+      "caption": "Relish drawing: two waves added point by point."
+     }
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "The Schrödinger equation is linear, so adding its solutions gives another solution.",
+    "body": [
+     "Linear means a weighted sum keeps the rule satisfied. The source says this follows because the equation is linear in time and position.",
+     "The interference seen in the double-slit experiment is the same principle at work."
+    ],
+    "refs": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Quantum computers use superposition in their qubits.",
+    "body": [
+     "The source's example is a [[qubit|qubit]], a quantum bit that is a superposition of the two basis states.",
+     "Chemistry uses it in every orbital mix that builds a chemical bond (general chemistry, not in the saved source)."
+    ],
+    "refs": [
+     3
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "If quantum states could not add, the double-slit pattern of bands would not appear.",
+    "body": [
+     "Electrons would hit only where a single path led, not in the bands that interference makes.",
+     "Quantum computing would have no way to hold many possibilities at once."
+    ],
+    "refs": [
+     2
+    ]
+   }
+  ],
+  "numbers": [],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "not stated in Wikipedia: Quantum superposition, the physical cause of the step in which a measurement gives one result.",
+    "searched": "sources-cache/wiki-Quantum_superposition.txt"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-round-slice-02 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes: 0 numbers; 4 quotes confirmed, including 'linear in time and position'",
+   "fixes": [
+    "orbital-mix sentence labelled general chemistry",
+    "stale needs removed (qubit, schrodinger-equation have cards)"
+   ],
+   "open": [
+    "the physical cause of the measurement step is not in the saved text (in notKnown)"
+   ]
+  }
+ }
+}

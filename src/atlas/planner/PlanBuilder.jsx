@@ -6,6 +6,7 @@ import { KitchenControls, KitchenOutputs } from "./KitchenPlan";
 import { PRESETS, usePlanState, usePlanModel, n0, KEY_TO_ID as INDEX_ID } from "./planStore";
 import { PATTERNS, GOALS, gapNotes } from "./plannerData";
 import ShopExport from "../../shop/ShopExport.jsx";
+import { BodySlider } from "../../ui/units.jsx";
 
 const INTENSITY = [["light", "Easy"], ["moderate", "Steady"], ["vigorous", "Hard"]];
 const EXCLUDES = [["dairy", "No dairy"], ["gluten", "No gluten"], ["nuts", "No nuts"], ["soy", "No soy"], ["sesame", "No sesame"]];
@@ -199,8 +200,8 @@ export default function PlanBuilder({ onOpenNutrient }) {
           <div className="me">
             <div className="seg seg-sm">{[["female", "Woman"], ["male", "Man"]].map(([k, l]) => <button key={k} type="button" className={s.sex === k ? "is-active" : ""} onClick={() => set({ sex: k })}>{l}</button>)}</div>
             <Knob label="Age" value={s.age} min={18} max={85} unit="yrs" onChange={(v) => set({ age: v })} />
-            <Knob label="Weight" value={s.weightKg} min={38} max={150} unit="kg" onChange={(v) => set({ weightKg: v })} />
-            <Knob label="Height" value={s.heightCm} min={140} max={205} unit="cm" onChange={(v) => set({ heightCm: v })} />
+            <BodySlider kind="weight" className="knob" labelClass="knob-l" value={s.weightKg} min={38} max={150} onChange={(v) => set({ weightKg: v })} />
+            <BodySlider kind="height" className="knob" labelClass="knob-l" value={s.heightCm} min={140} max={205} onChange={(v) => set({ heightCm: v })} />
             <div className="me-row"><span className="mini-k">Goal</span><div className="seg seg-sm">{GOALS.map(([k, l]) => <button key={k} type="button" className={s.goal === k ? "is-active" : ""} onClick={() => set({ goal: k })}>{l}</button>)}</div></div>
             <div className="me-row"><span className="mini-k">Eats</span><div className="chips">{PATTERNS.map(([k, l]) => <Chip key={k} active={s.pattern === k} onClick={() => set({ pattern: k })}>{l}</Chip>)}</div></div>
             <div className="me-row"><span className="mini-k">Leave out</span><div className="chips">{EXCLUDES.map(([k, l]) => <Chip key={k} active={s.excludes.includes(k)} onClick={() => set({ excludes: s.excludes.includes(k) ? s.excludes.filter((x) => x !== k) : [...s.excludes, k] })}>{l}</Chip>)}</div></div>

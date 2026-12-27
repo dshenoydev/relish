@@ -1,0 +1,148 @@
+{
+ "id": "thermodynamic-potential",
+ "term": "Thermodynamic potential",
+ "aliases": [
+  "thermodynamic potentials",
+  "characteristic function",
+  "characteristic functions"
+ ],
+ "kind": "body",
+ "short": "One energy-like function of a system's state, such as internal energy, enthalpy or free energy, each suited to a different set of controls.",
+ "why": "Each potential is the best bookkeeping for one set of controls. Chemists use [[free-energy|free energy]] for reactions held at constant temperature and pressure, and [[enthalpy|enthalpy]] when pressure is the thing held fixed. With the right one, the answer is a simple difference.",
+ "how": "Every potential starts from the internal energy U. A [[legendre-transform|Legendre transform]] swaps one variable for its partner, which changes the variables the function naturally depends on. Helmholtz's A = U − TS swaps entropy S for temperature T, so its natural variables become T and V. Controlled variables are easier to hold in an experiment, and that is the payoff.",
+ "elsewhere": "One land, many map projections: the ground is the same, but each projection keeps different things simple. Each thermodynamic potential is the same energy written with a different pair of variables held fixed.",
+ "terms": [
+  "enthalpy",
+  "free-energy",
+  "legendre-transform",
+  "relative-binding-free-energy"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Thermodynamic potential",
+   "href": "https://en.wikipedia.org/wiki/Thermodynamic_potential",
+   "read": "PART",
+   "quote": "A thermodynamic potential is a scalar quantity used to represent the thermodynamic state of a system.",
+   "cache": "sources-cache/wiki-Thermodynamic_potential.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/thermodynamic-potential/potentials.svg",
+  "alt": "Internal energy U in the centre, with enthalpy, Helmholtz and Gibbs functions around it, each linked by an arrow for one swap of variables.",
+  "credit": "Relish drawing made for this card, after the Wikipedia article on thermodynamic potentials named on the page; no third-party image.",
+  "licence": "Relish's own drawing; no third-party material",
+  "page": "https://en.wikipedia.org/wiki/Thermodynamic_potential",
+  "caption": "Each arrow is one Legendre swap: one variable is traded for its partner."
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A thermodynamic potential is one energy-like function, and each one is internal energy with a different pair of variables fixed.",
+    "body": [
+     "“A thermodynamic potential is a scalar quantity used to represent the thermodynamic state of a system.”",
+     "Each potential comes from internal energy U by a [[legendre-transform|Legendre transform]], a mathematical swap of the variables: “Expressions for all other thermodynamic energy potentials are derivable via Legendre transforms from an expression for U.”",
+     "The idea is old: “Francois Massieu introduced the concept in 1869 under the name characteristic functions.”"
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/thermodynamic-potential/potentials.svg",
+      "alt": "Internal energy at the centre, with enthalpy, Helmholtz and Gibbs functions around it, each linked by a swap arrow.",
+      "caption": "Each arrow is one Legendre swap: one variable is traded for its partner.",
+      "credit": "Relish drawing made for this card, after the Wikipedia article on thermodynamic potentials named on the page; no third-party image.",
+      "licence": "Relish's own drawing; no third-party material",
+      "page": "https://en.wikipedia.org/wiki/Thermodynamic_potential"
+     }
+    ],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "Choose the potential whose natural variables you can control, and the answer becomes a simple difference.",
+    "body": [
+     "Helmholtz's A has natural variables T and V, which are easy to hold in an experiment: “These variables may be much more convienent for experimental or practical applications.”",
+     "Gibbs's version, which the source calls the fundamental equation, “is now known as free enthalpy”, the same quantity as [[free-energy|Gibbs free energy]].",
+     "Changes can be measured directly, while absolute sizes need calculation: “Effects of changes in thermodynamic potentials can sometimes be measured directly, while their absolute magnitudes can only be assessed using computational chemistry or similar methods.”"
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Enthalpy is the potential for heat at constant pressure, like a pan on an open stove; free energy suits reactions in water.",
+    "body": [
+     "A pan on an open stove stays at about the same pressure, so the enthalpy change counts the heat it gives. Cells and reactions in water stay at about constant temperature and pressure, and free energy is the potential that fits them. (General chemistry, not in the saved source.)",
+     "The binding calculations on the [[relative-binding-free-energy|relative binding free energy]] card are built on that choice."
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "If the potentials were unrelated, each would need its own theory; one swap links them all.",
+    "body": [
+     "Each potential is a rewrite of the same energy: “each potential is a different expression of the others”. A measurement in one set of variables gives the others.",
+     "The names took time to settle: “In 1894 Pierre Duhem unified the various functions under the modern name of thermodynamic potentials.”"
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Year the concept was introduced under the name characteristic functions",
+    "value": 1869,
+    "unit": "year",
+    "conditions": "Wikipedia's history statement",
+    "ref": 0,
+    "quote": "Francois Massieu introduced the concept in 1869 under the name characteristic functions."
+   },
+   {
+    "what": "Year Duhem gave the functions their modern name",
+    "value": 1894,
+    "unit": "year",
+    "conditions": "Wikipedia's history statement",
+    "ref": 0,
+    "quote": "In 1894 Pierre Duhem unified the various functions under the modern name of thermodynamic potentials."
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "Which potential suits food processing in particular: not stated in Wikipedia Thermodynamic potential; not searched in round 3.",
+    "searched": "Wikipedia Thermodynamic potential, plain text"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-round-slice-02 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes: 2 years (1869, 1894) confirmed at quotes; other quotes confirmed (the source's spelling 'convienent' kept as printed)",
+   "fixes": [
+    "general-chemistry label added to the pan-and-stove paragraph",
+    "credit lines reworded (internal process name removed)",
+    "stale needs removed (legendre-transform has a card)"
+   ],
+   "open": [
+    "which potential suits food processing is not in the saved text (in notKnown)",
+    "'enthalpy when pressure is held fixed' is a simplification: its natural variables are entropy and pressure"
+   ]
+  }
+ }
+}

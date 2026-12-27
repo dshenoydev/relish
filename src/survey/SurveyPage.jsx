@@ -19,7 +19,7 @@ export default function SurveyPage() {
   return (
     <div className={"rl-page sv-page" + (lang === "hi" ? " is-hi" : "")} lang={lang}>
       <TopBar here="/survey" />
-      <PageHead title={t.q} lede={t.lede} />
+      <PageHead keepLede title={t.q} lede={t.lede} />
       <main className="sv-main">
         {answer === null ? (
           <AnswerBox question={t.q} suggestions={t.options} typed={t.typed} onAnswer={setAnswer} />

@@ -1,0 +1,167 @@
+{
+ "id": "molecular-dynamics",
+ "term": "Molecular dynamics (MD)",
+ "aliases": [
+  "MD",
+  "molecular dynamics simulation",
+  "molecular dynamics simulations"
+ ],
+ "kind": "body",
+ "short": "A computer method that moves every atom of a molecule in small time steps, using the forces between atoms, to show how it wiggles and changes shape.",
+ "why": "A single picture of a protein cannot show its pocket opening and closing. The ABFE paper says its calculations rely on sampling the protein's shape accurately over time.",
+ "how": "The program computes the force on each atom from its neighbours, then solves Newton's equations of motion to move each atom a little. It repeats this many times. Small errors add up in each step, so long runs need careful choice of algorithms and settings.",
+ "elsewhere": "A weather forecast works the same way: a model takes today's air, steps it forward in small time steps, and repeats (our analogy).",
+ "terms": [
+  "absolute-binding-free-energy",
+  "force-field",
+  "free-energy",
+  "newton-s-laws"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Molecular dynamics (plain-text extract, saved)",
+   "href": "https://en.wikipedia.org/wiki/Molecular_dynamics",
+   "read": "PART",
+   "quote": "Molecular dynamics (MD) is a computer simulation method for analyzing the physical movements of atoms and molecules.",
+   "cache": "sources-cache/G-wp-Molecular_dynamics.txt"
+  },
+  {
+   "label": "Wikipedia: Molecular dynamics (as above)",
+   "href": "https://en.wikipedia.org/wiki/Molecular_dynamics",
+   "read": "PART",
+   "quote": "In the most common version, the trajectories of atoms and molecules are determined by numerically solving Newton's equations of motion for a system of interacting particles, where forces between the particles and their potential energies are often calculated using interatomic potentials or molecular mechanical force fields.",
+   "cache": "sources-cache/G-wp-Molecular_dynamics.txt"
+  },
+  {
+   "label": "Wikipedia: Molecular dynamics (as above)",
+   "href": "https://en.wikipedia.org/wiki/Molecular_dynamics",
+   "read": "PART",
+   "quote": "However, long MD simulations are mathematically ill-conditioned, generating cumulative errors in numerical integration that can be minimized with proper selection of algorithms and parameters, but not eliminated.",
+   "cache": "sources-cache/G-wp-Molecular_dynamics.txt"
+  },
+  {
+   "label": "Wikipedia: Molecular dynamics (as above)",
+   "href": "https://en.wikipedia.org/wiki/Molecular_dynamics",
+   "read": "PART",
+   "quote": "MD simulations are widely applied in chemical physics, materials science, and biophysics.",
+   "cache": "sources-cache/G-wp-Molecular_dynamics.txt"
+  },
+  {
+   "label": "Wikipedia: Molecular dynamics (as above)",
+   "href": "https://en.wikipedia.org/wiki/Molecular_dynamics",
+   "read": "PART",
+   "quote": "MD was originally developed in the early 1950s, following earlier successes with Monte Carlo simulations",
+   "cache": "sources-cache/G-wp-Molecular_dynamics.txt"
+  },
+  {
+   "label": "Nithishwer Mouroug et al. 2026, PMC13671163 (CC BY 4.0; read: methods, PART)",
+   "href": "https://europepmc.org/article/PMC/PMC13671163",
+   "read": "PART",
+   "quote": "ABFE calculations rely on accurate sampling of the apo state, which can involve slow protein and solvent rearrangements that are challenging to capture within accessible simulation time scales.",
+   "cache": "sources-cache/E-txt-PMC13671163.txt"
+  }
+ ],
+ "links": [],
+ "depth": {
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A simulation that moves every atom over time under the forces between atoms, so you can watch a molecule move.",
+    "body": [
+     "Molecular dynamics (MD) is a computer simulation of how atoms and molecules move. The atoms are allowed to interact for a fixed period, and the result is a film of their motion, called a trajectory.",
+     "The forces come from a [[force-field|force field]], a set of formulas for how atoms pull and push on each other. The motion follows [[newton-s-laws|Newton's equations of motion]]."
+    ],
+    "media": [],
+    "refs": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why a film beats a picture",
+    "skim": "A protein's shape is not fixed; MD shows the shapes it visits, which a single structure cannot.",
+    "body": [
+     "The [[absolute-binding-free-energy|ABFE]] paper states that its calculations rely on accurate sampling of the protein's shape, and that slow rearrangements are hard to capture within accessible simulation times.",
+     "Sampling means visiting enough of the shapes a molecule can take. Without it, a calculation averages over the wrong set."
+    ],
+    "media": [],
+    "refs": [
+     5
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Drug design, materials science and biophysics all use MD to study how atoms move.",
+    "body": [
+     "The source says MD is widely applied in chemical physics, materials science and biophysics. In drug design, it runs the steps behind a [[free-energy|free energy]] calculation.",
+     "MD has a long history: the source dates its early development to the 1950s, following Monte Carlo simulations at Los Alamos."
+    ],
+    "media": [],
+    "refs": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "A bad force field gives a wrong film, however carefully it is run; the forces decide the motion.",
+    "body": [
+     "Our reading, not stated in the source: the motion can only be as good as the forces fed in. A poor force field gives motion that looks smooth and is wrong.",
+     "The source also warns that errors grow in long runs, so the time step and algorithm matter as much as the physics."
+    ],
+    "media": [],
+    "refs": [
+     2,
+     1
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Decade in which molecular dynamics was first developed",
+    "value": 1950,
+    "unit": "year (early 1950s)",
+    "conditions": "Wikipedia: origin of MD, following Monte Carlo",
+    "ref": 4,
+    "quote": "MD was originally developed in the early 1950s"
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "The length of one time step used in these simulations: not stated in the sources read.",
+    "searched": "Wikipedia Molecular dynamics; ABFE paper methods"
+   }
+  ],
+  "needs": [
+   "force-field",
+   "newton-s-laws"
+  ],
+  "status": "new",
+  "check": {
+   "by": "check-round-slice-01 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "added depth.numbers for 1950 (early 1950s); narrowed 'these methods' to the ABFE paper's own calculations"
+   ],
+   "open": [
+    "Author surname form in the source label: the record gives 'Anand Nithishwer Mouroug'; confirm the surname before publishing"
+   ]
+  }
+ },
+ "picture": {
+  "kind": "image",
+  "src": "media/molecular-dynamics/md-loop-relish-drawing.svg",
+  "alt": "A loop of four steps: positions, forces from a force field, a small move of each atom by Newton's equations, and back to the start.",
+  "credit": "Relish drawing, from the card's own text. Not a figure from any paper.",
+  "licence": "Relish's own drawing (no third-party image used)",
+  "page": "https://en.wikipedia.org/wiki/Molecular_dynamics",
+  "computed": false,
+  "parts": []
+ }
+}

@@ -1,0 +1,12 @@
+/* lb / kg and ft in / cm (src/ui/units.jsx) */
+.un-pick { display: inline-flex; vertical-align: middle; margin-left: 6px; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; }
+.un-pick button { all: unset; box-sizing: border-box; min-width: 40px; min-height: 32px; padding: 4px 10px; font: 600 13px/1.2 var(--rl-sans, system-ui, sans-serif); text-align: center; color: #1f2a24; background: #fff; cursor: pointer; }
+.un-pick button[aria-pressed="true"] { background: #1f3d2f; color: #fff; }
+.un-pick button:focus-visible { outline: 2px solid #1f3d2f; outline-offset: -4px; }
+.un-pick button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+.un-slider input[type="range"] { width: 100%; }
+.un-type, .un-head, .un-fields { min-width: 0; }
+.un-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.un-fields { display: flex; gap: 10px; align-items: center; }
+.un-field { display: inline-flex; align-items: center; gap: 5px; }
+.un-field input { width: 84px; min-width: 0; }

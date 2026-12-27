@@ -7,7 +7,6 @@ export default function SiteFooter() {
   return (
     <footer className="rl-foot" data-group="footer">
       <div className="rl-foot-in">
-        <span>Relish · whole foods, honestly. Every claim is cited.</span>
         <details>
           <summary>About the pictures</summary>
           <p className="rl-foot-pics">Grounded mode shows openly licensed photographs; the author and licence are printed on each one and on the article page. Approachable mode shows illustrations made with an image model (Google Gemini) from our own briefs. They decorate; they never stand in for a fact. Drawings of foods and objects, not of people.</p>

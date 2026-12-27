@@ -1,0 +1,140 @@
+{
+ "id": "force-field",
+ "term": "Force field (chemistry)",
+ "aliases": [
+  "force fields",
+  "force field",
+  "molecular force field",
+  "interatomic potential",
+  "interatomic potentials"
+ ],
+ "kind": "body",
+ "short": "A recipe that turns the positions of a molecule's atoms into an energy, so a computer can push the atoms around.",
+ "why": "A simulation needs the energy of every arrangement of atoms, and a force field supplies it cheaply: springs for bonds, hinges for angles, and charges that pull or push. It drives [[molecular-dynamics|molecular dynamics]] and [[free-energy-perturbation|free-energy perturbation]].",
+ "how": "The energy is summed in pieces: bonds stretching, angles bending, twists about a bond (dihedrals), electrostatic pulls between charges, and contacts (van der Waals). The force on each atom is the slope of that energy with respect to the atom's position. A stiff bond spring means high vibration frequencies.",
+ "elsewhere": "A hillside map: water runs downhill because the height has a slope at every point. Atoms move the same way, pushed along the slope of an energy landscape.",
+ "terms": [
+  "free-energy-perturbation",
+  "molecular-dynamics",
+  "quantum-mechanics",
+  "van-der-waals-force"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Force field (chemistry)",
+   "href": "https://en.wikipedia.org/wiki/Force_field_(chemistry)",
+   "read": "PART",
+   "quote": "From a force field, the acting forces on every particle are derived as a gradient of the potential energy with respect to the particle coordinates.",
+   "cache": "sources-cache/wiki-Force_field_(chemistry).txt"
+  },
+  {
+   "label": "Wikipedia: Free-energy perturbation",
+   "href": "https://en.wikipedia.org/wiki/Free_energy_perturbation",
+   "read": "FULL",
+   "quote": "the molecular mechanics (MM) force fields used for FEP simulations cannot handle breaking bonds",
+   "cache": "sources-cache/wiki-Free_energy_perturbation.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/force-field/bond-angle-charge.svg",
+  "alt": "Three energy terms: a bond drawn as a spring, an angle as a hinge, and two charges pulling each other.",
+  "credit": "Relish drawing by the round-3 closure writer, after the Wikipedia article named on the page; no third-party image.",
+  "licence": "Relish's own drawing; no third-party material",
+  "page": "https://en.wikipedia.org/wiki/Force_field_(chemistry)",
+  "caption": "Schematic; the numbers in a real force field come from fitting it, not from this drawing."
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A force field is a formula with fitted numbers that gives a molecule's energy; the slopes of that energy are the forces on its atoms.",
+    "body": [
+     "A force field is “a computational model that is used to describe the forces between atoms, and within or between molecules”. Its formula and its numbers, the parameters, are the recipe.",
+     "There are many: “A large number of different force field types exist (e.g. for organic molecules, ions, polymers, minerals, and metals).” The form changes with the system, because different forces dominate in each."
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/force-field/bond-angle-charge.svg",
+      "alt": "A bond as a spring, an angle as a hinge, and two charges pulling each other.",
+      "caption": "Schematic; the numbers in a real force field come from fitting it, not from this drawing.",
+      "credit": "Relish drawing by the round-3 closure writer, after the Wikipedia article named on the page; no third-party image.",
+      "licence": "Relish's own drawing; no third-party material",
+      "page": "https://en.wikipedia.org/wiki/Force_field_(chemistry)"
+     }
+    ],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "Each term is a physical picture with a number: bonds as springs, charges as pulls, contacts as weak sticking.",
+    "body": [
+     "Bonds and angles are springs: “The bond and angle terms are commonly modeled by quadratic energy functions that do not allow bond breaking.” The spring constant decides the stiffness: “The stronger the bond between atoms, the higher is the value of the force constant”.",
+     "The spring constant also sets the rhythm: “The constant kij determines vibrational frequencies in molecular dynamics simulations.”",
+     "Contacts and charges are separate terms: “The van der Waals term is usually computed with a Lennard-Jones potential or the Mie potential and the electrostatic term with Coulomb's law.” See [[van-der-waals-force|van der Waals force]]."
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Force fields power the simulations behind drug binding and protein motion, for organic molecules and polymers alike.",
+    "body": [
+     "“Force fields are used in molecular dynamics or Monte Carlo simulations.” They are the engine of those runs.",
+     "[[free-energy-perturbation|FEP]] calculations use them too, and the FEP article says so plainly: “the molecular mechanics (MM) force fields used for FEP simulations cannot handle breaking bonds”. Reactions that break bonds need [[quantum-mechanics|quantum mechanics]].",
+     "FEP is built into several packages: “FEP methods have been implemented in several molecular dynamics software packages”, among them AMBER, CHARMM, GROMACS and OpenMM."
+    ],
+    "media": [],
+    "refs": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "A force field is only as good as its numbers: a set fitted to water may not suit a sugar, and a coarse model hides hydrogens.",
+    "body": [
+     "Parameters can be fitted to one molecule or built from reusable parts: “For a component-specific parametrization, the considered force field is developed solely for describing a single given molecule (e.g. water).”",
+     "Simpler models group atoms: “United-atom interatomic potentials treat the hydrogen and carbon atoms in methyl groups and methylene bridges as one interaction center.”"
+    ],
+    "media": [],
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "numbers": [],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "Which parameter set suits a given molecule: not stated in the Wikipedia article; the force field's own paper is the place to look; not searched in round 3.",
+    "searched": "Wikipedia Force field (chemistry), plain text"
+   }
+  ],
+  "needs": [
+   "quantum-mechanics"
+  ],
+  "check": {
+   "by": "check-round-slice-00 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "'for water, sugars and polymers alike' changed to 'for organic molecules and polymers alike' (the source's own list: organic molecules, ions, polymers, minerals, metals)"
+   ],
+   "open": [
+    "'Reactions that break bonds need quantum mechanics' is a consequence of the FEP quote plus general knowledge; not labelled"
+   ]
+  }
+ }
+}

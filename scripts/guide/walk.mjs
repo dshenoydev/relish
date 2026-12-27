@@ -59,7 +59,7 @@ const probe = `(() => {
     chunk: chunk ? (chunk.id || chunk.getAttribute('data-g') || chunk.className.slice(0, 30)) : null,
     keyOnScreen: !!kr && kr.top >= 0 && kr.top < innerHeight - (bar ? r(bar).height : 0) - 20,
     sayInKey: true, repeats: !!key && say.length > 25 && sq(key.innerText).includes(sq(say)), move: document.querySelector('.gd-sprite')?.dataset.move,
-    sayOnPage: true, hlText: (() => { const m = document.querySelector('.gd-mark'); if (m && m.children.length) return 'mark:' + m.children.length; const h = window.CSS?.highlights?.get('gd-say'); return h ? [...h][0]?.toString() : ''; })(),
+    sayOnPage: true, hlText: (() => { const au = document.querySelector('.gd-aura'); if (au) return 'aura:' + au.children.length; const m = document.querySelector('.gd-mark'); if (m && m.children.length) return 'mark:' + m.children.length; const h = window.CSS?.highlights?.get('gd-say'); return h ? [...h][0]?.toString() : ''; })(),
     covered: covered.slice(0, 3), barCalm: hit(r(bar), r(calm)),
     overflow: Math.max(document.documentElement.scrollWidth, innerWidth) - ${w}, worst: +worst.toFixed(2), worstTxt,
     focusInKey: !!key && (document.activeElement === key || key.contains(document.activeElement)),

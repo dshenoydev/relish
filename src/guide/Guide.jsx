@@ -16,7 +16,8 @@ import Sprite, { META_OF } from "./Sprite.jsx";
 import Look from "./Look.jsx";
 import { getLook, LOOK_EVENT } from "./look.js";
 import { plan, run, pictures, dipWord, sparkle, burst, popNumber } from "./moves.js";
-import { paintMark, clearMark } from "./mark.js";
+import { paintMark } from "./mark.js";
+import { paintAura, clearAura, auraLook } from "./aura.js";
 import CHEER from "./cheer.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden } from "../insights/nourish.js";
@@ -136,7 +137,7 @@ function GuideInner() {
   const [editing, setEditing] = useState(false);
   const [tucked, setTucked] = useState(false);       // the sprite or bubble is under the top banner: both tuck away
   const [away, setAway] = useState(0);               // the guide's spot: 0 on screen, -1 above the banner, 1 below the screen
-  const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]);
+  const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]), auraAt = useRef(null);
   const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
 
   const setMode = (m) => { set(MODE, m); setModeState(m); };
@@ -285,27 +286,61 @@ function GuideInner() {
     try { view.key.focus({ preventScroll: true }); } catch { /* old browser */ }
     // the sprite's mark: a brush stroke behind the sentence (mark.js). ::highlight is the fallback when no rects come back.
     // The range is live: if the text under it is re-rendered (a list item re-mounting after a turn change), draw again.
-    let hl = null, drawn = false;
+    let hl = null, drawn = false, touchTimer = 0;
+    const colourOf = view.key.closest("[data-world]")?.dataset.world === "cozy" ? (FLOURISH[look.body] || "#ffd34d") : null;
+    // the aura (aura.js): the words gain light from the touch point. ?aura=mark keeps the old wash for comparison.
     const doMark = (silent) => {
       const r = rangeOf(view.key, view.sentence);
       if (!r) return;
       const quietStop = !!view.stop.safe;
-      const layer = paintMark(view.key, r, {
-        still: silent || quietStop || isStill(),
-        flourish: (host, x, y) => { const cr = host.getBoundingClientRect(); burst(x + cr.left + scrollX, y + cr.top + scrollY, look.body, isStill() || quietStop, FLOURISH[look.body] || "#ffd34d"); },
-      });
+      const calm = quiet || quietStop || isStill();
+      const lookName = auraLook();
+      if (lookName === "mark") {
+        const layer = paintMark(view.key, r, {
+          still: silent || calm,
+          flourish: (host, x, y) => { const cr = host.getBoundingClientRect(); burst(x + cr.left + scrollX, y + cr.top + scrollY, look.body, isStill() || quietStop, FLOURISH[look.body] || "#ffd34d"); },
+        });
+        if (!layer && window.CSS?.highlights && window.Highlight) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); }
+      } else {
+        paintAura(view.key, r, { look: lookName, live: !calm, intro: !silent && !calm, origin: auraAt.current, colour: colourOf });
+      }
       drawn = true;
       if (!silent && !quietStop) popNumber(r, view.sentence, isStill());   // one key number per step, when the sentence has one
-      if (!layer && window.CSS?.highlights && window.Highlight) { hl = new window.Highlight(r); CSS.highlights.set("gd-say", hl); }
     };
-    // the sprite lands first; the stroke starts only after it has landed, so it never draws under a body in the air.
+    // the aura starts at the touch: the sprite lands, we send gd-move (touch, at) on the sprite; its 3D body answers with
+    // gd-touch (the hand's point) at contact; if none comes within 700 ms (flat body, or no 3D), start from our own point.
+    // Still and calm: no move is sent, the aura appears at once from the first line's start.
+    const firstLinePoint = () => {
+      const rr = rangeOf(view.key, view.sentence);
+      const rc = rr && [...rr.getClientRects()].find((x) => x.width > 2);
+      return rc ? { x: rc.left + 6, y: rc.top + rc.height * 0.6 } : null;
+    };
+    const startAura = (silent) => {
+      if (silent) { doMark(true); return; }
+      const at = firstLinePoint();
+      auraAt.current = at;
+      if (isStill() || quiet || view.stop.safe || auraLook() === "mark" || !sprite.current) { doMark(false); return; }
+      const el = sprite.current;
+      let done = false;
+      const finish = (pt) => {
+        if (done || !alive) return;
+        done = true; clearTimeout(touchTimer); el.removeEventListener("gd-touch", onTouch);
+        if (pt) auraAt.current = pt;
+        doMark(false);
+      };
+      const onTouch = (e) => { const d = e.detail || {}; finish(typeof d.x === "number" ? { x: d.x, y: d.y } : null); };
+      el.addEventListener("gd-touch", onTouch);
+      touchTimer = setTimeout(() => finish(null), 700);
+      el.dispatchEvent(new CustomEvent("gd-move", { bubbles: true, detail: { kind: "touch", at } }));
+    };
+    // the sprite lands first; the words light up only after it has landed, so nothing lights under a body in the air.
     // Still or no move: about 380 ms after the step opens.
     let alive = true;
-    if (move.current && !isStill()) move.current.done.then(() => { if (alive) later(() => doMark(false), 60); });
-    else later(() => doMark(false), isStill() ? 0 : 380);
+    if (move.current && !isStill()) move.current.done.then(() => { if (alive) later(() => startAura(false), 60); });
+    else later(() => startAura(false), isStill() ? 0 : 380);
     // the mark itself is a child of the sentence's element: its own insertions must not start another paint
     const watch = typeof MutationObserver === "undefined" ? null : new MutationObserver((recs) => {
-      const real = recs.some((r) => [...r.addedNodes, ...r.removedNodes].some((n) => !(n.classList?.contains("gd-mark"))) || r.type === "characterData");
+      const real = recs.some((r) => [...r.addedNodes, ...r.removedNodes].some((n) => !(n.classList?.contains("gd-mark") || n.classList?.contains("gd-aura"))) || r.type === "characterData");
       if (drawn && real) doMark(true);
     });
     watch?.observe(view.key, { childList: true, subtree: true, characterData: true });
@@ -344,7 +379,7 @@ function GuideInner() {
     }, still ? 0 : 700);
     sayRef.current = sayIt;
     if (voiced) stopVoice.current = sayIt();
-    return () => { alive = false; clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); relayout?.disconnect(); clearMark(view.key); view.key.classList?.add("gd-read"); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
+    return () => { alive = false; clearTimeout(touchTimer); clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); relayout?.disconnect(); clearAura(view.key); view.key.classList?.add("gd-read"); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
   }, [view]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the bubble's size changes with its extra line: measure again so the sprite still stands on the words

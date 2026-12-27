@@ -23,6 +23,32 @@
 .gd-mark > span { position: absolute; display: block; background: var(--gd-mark); }
 ::highlight(gd-say) { background-color: color-mix(in srgb, #ffd666 70%, transparent); color: var(--rl-ink); }
 
+/* the aura (src/guide/aura.js): the key words gain light, not a box. Colours come from the page; animations are transform,
+   opacity, background-position and clip-path only. Still and calm: the static glow and shadow, nothing moves. */
+:root, [data-world="real"] { --gd-aura: color-mix(in srgb, #f2b632 92%, var(--rl-paper)); --gd-aura-hi: color-mix(in srgb, #fff1b8 80%, var(--rl-paper)); --gd-aura-ink: color-mix(in srgb, var(--rl-ink) 30%, transparent); }
+[data-world="cozy"] { --gd-aura: color-mix(in srgb, var(--rl-warm) 58%, var(--rl-paper)); --gd-aura-hi: color-mix(in srgb, var(--rl-warm) 30%, var(--rl-paper)); --gd-aura-ink: color-mix(in srgb, var(--rl-ink) 26%, transparent); }
+::highlight(gd-aura) { text-shadow: 0 0 .5em var(--gd-aura), 0 0 .18em var(--gd-aura-hi); }
+/* the aura is the step's indicator, so the focus ring (a box) is hidden while the aura is painted on that key */
+[data-gd-key]:has(> .gd-aura):focus-visible { outline: none; }
+.gd-aura { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.gd-aura > span { position: absolute; display: block; }
+.gd-au-glow { border-radius: 50%; background: radial-gradient(closest-side, var(--gd-aura) 0%, color-mix(in srgb, var(--gd-aura) 55%, transparent) 55%, transparent 100%); filter: blur(4px); opacity: .95; }
+.gd-au-shadow { border-radius: 40%; background: var(--gd-aura-ink); filter: blur(4px); opacity: .42; transform: translateY(3px); }
+.gd-au-sweep { border-radius: 40%; background: linear-gradient(100deg, transparent 38%, var(--gd-aura-hi) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: soft-light; opacity: 0; }
+.gd-au-mote { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--gd-aura-hi); box-shadow: 0 0 6px var(--gd-aura); opacity: 0; }
+.gd-aura.is-live .gd-au-glow { animation: gd-au-breathe 3.2s ease-in-out infinite; }
+.gd-aura.is-intro.is-lift .gd-au-shadow { animation: gd-au-rise .42s ease-out both; }
+.gd-aura.is-intro.is-lift .gd-au-sweep { animation: gd-au-sweep .85s ease-in-out both; }
+.gd-aura.is-ink.is-intro .gd-au-glow { animation: gd-au-grow .6s cubic-bezier(.2,.7,.2,1) both; }
+.gd-aura.is-ink.is-intro.is-live .gd-au-glow { animation: gd-au-grow .6s cubic-bezier(.2,.7,.2,1) both, gd-au-breathe 3.2s ease-in-out .6s infinite; }
+.gd-aura.is-ink.is-intro .gd-au-mote { animation: gd-au-mote 1.4s ease-out both; }
+@keyframes gd-au-breathe { 0%, 100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes gd-au-grow { from { clip-path: circle(0px at var(--ox) var(--oy)); } to { clip-path: circle(150% at var(--ox) var(--oy)); } }
+@keyframes gd-au-rise { from { opacity: 0; transform: translateY(-1px); } to { opacity: .42; transform: translateY(3px); } }
+@keyframes gd-au-sweep { 0% { opacity: 0; background-position: 130% 0; } 20% { opacity: .85; } 100% { opacity: 0; background-position: -30% 0; } }
+@keyframes gd-au-mote { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 30% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .gd-aura *, .gd-aura > span { animation: none !important; } .gd-aura .gd-au-mote { display: none; } }
+
 /* order: page, sprite and bubble (27-29), top banners (30-50), guide bar (1400), then an open menu or basket (1500) */
 .gd-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 28; }
 .gd-sprite { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; transform-origin: 50% 86%; }

@@ -1,0 +1,182 @@
+{
+ "id": "legendre-transform",
+ "term": "Legendre transform",
+ "aliases": [
+  "Legendre transformation",
+  "convex conjugate"
+ ],
+ "kind": "body",
+ "short": "A way to rewrite a bowl-shaped curve in terms of its slopes, swapping one variable for its conjugate partner.",
+ "why": "Thermodynamics uses it to derive its thermodynamic potentials from one another.",
+ "how": "The transform is defined by a condition on slopes: the first derivatives of the two functions are inverse functions of each other. Because the slope of one function fixes the input of the other, the rewritten form keeps the same information. The [[thermodynamic-potential|thermodynamic potentials]] are built this way.",
+ "elsewhere": "In classical mechanics the same transform takes the Lagrangian form to the Hamiltonian form, the source says.",
+ "terms": [
+  "thermodynamic-potential"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Legendre transformation",
+   "href": "https://en.wikipedia.org/wiki/Legendre_transformation",
+   "read": "PART",
+   "quote": "is an involutive transformation on real-valued functions that are convex on a real variable",
+   "cache": "sources-cache/wiki-Legendre_transformation.txt"
+  },
+  {
+   "label": "Wikipedia: Legendre transformation",
+   "href": "https://en.wikipedia.org/wiki/Legendre_transformation",
+   "read": "PART",
+   "quote": "convert functions of one quantity (such as position, pressure, or temperature) into functions of the conjugate quantity (momentum, volume, and entropy, respectively)",
+   "cache": "sources-cache/wiki-Legendre_transformation.txt"
+  },
+  {
+   "label": "Wikipedia: Legendre transformation",
+   "href": "https://en.wikipedia.org/wiki/Legendre_transformation",
+   "read": "PART",
+   "quote": "the functions' first derivatives are inverse functions of each other",
+   "cache": "sources-cache/wiki-Legendre_transformation.txt"
+  },
+  {
+   "label": "Wikipedia: Legendre transformation",
+   "href": "https://en.wikipedia.org/wiki/Legendre_transformation",
+   "read": "PART",
+   "quote": "in thermodynamics to derive the thermodynamic potentials",
+   "cache": "sources-cache/wiki-Legendre_transformation.txt"
+  },
+  {
+   "label": "Wikipedia: Legendre transformation",
+   "href": "https://en.wikipedia.org/wiki/Legendre_transformation",
+   "read": "PART",
+   "quote": "it is commonly used in classical mechanics to derive the Hamiltonian formalism out of the Lagrangian formalism",
+   "cache": "sources-cache/wiki-Legendre_transformation.txt"
+  },
+  {
+   "label": "Wikipedia: Legendre transformation",
+   "href": "https://en.wikipedia.org/wiki/Legendre_transformation",
+   "read": "PART",
+   "quote": "if a real-valued multivariable function is convex on one of its real independent variables, then the Legendre transform with respect to this variable is applicable to the function",
+   "cache": "sources-cache/wiki-Legendre_transformation.txt"
+  },
+  {
+   "label": "Wikipedia: Legendre transformation",
+   "href": "https://en.wikipedia.org/wiki/Legendre_transformation",
+   "read": "PART",
+   "quote": "The generalization of the Legendre transformation to affine spaces and non-convex functions is known as the convex conjugate",
+   "cache": "sources-cache/wiki-Legendre_transformation.txt"
+  },
+  {
+   "label": "Wikipedia: Legendre transformation",
+   "href": "https://en.wikipedia.org/wiki/Legendre_transformation",
+   "read": "PART",
+   "quote": "as well as in the solution of differential equations of several variables",
+   "cache": "sources-cache/wiki-Legendre_transformation.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/legendre-transform/relish-drawing-legendre-transform.svg",
+  "alt": "A convex curve with two tangent lines; each tangent's slope and height describe the curve.",
+  "credit": "Relish drawing (made for Relish; no third-party image used)",
+  "licence": "Relish's own drawing; all rights with Relish",
+  "page": "n/a: Relish's own drawing",
+  "computed": false
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "The Legendre transform rewrites a convex function in terms of its slopes, swapping a variable for its conjugate.",
+    "body": [
+     "The transform is \"an involutive transformation on real-valued functions that are convex on a real variable\", first introduced by Adrien-Marie Legendre in 1787.",
+     "It turns \"functions of one quantity (such as position, pressure, or temperature)\" into \"functions of the conjugate quantity (momentum, volume, and entropy, respectively)\"."
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/legendre-transform/relish-drawing-legendre-transform.svg",
+      "alt": "A convex curve with two tangent lines.",
+      "credit": "Relish drawing (made for Relish; no third-party image used)",
+      "licence": "Relish's own drawing; all rights with Relish",
+      "page": "n/a: Relish's own drawing",
+      "computed": false
+     }
+    ],
+    "refs": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "Thermodynamics needs the transform to derive its potentials from one another.",
+    "body": [
+     "The source says the transform is used \"in thermodynamics to derive the thermodynamic potentials\".",
+     "The rule behind it is: \"the functions' first derivatives are inverse functions of each other\". The slope of one curve is the input of the other."
+    ],
+    "media": [],
+    "refs": [
+     3,
+     2
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Classical mechanics uses it to move from the Lagrangian to the Hamiltonian form, and differential equations use it too.",
+    "body": [
+     "\"it is commonly used in classical mechanics to derive the Hamiltonian formalism out of the Lagrangian formalism\", the source says.",
+     "It is also used \"as well as in the solution of differential equations of several variables\"."
+    ],
+    "media": [],
+    "refs": [
+     4,
+     7
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "If the curve were not convex, the transform as defined would not apply.",
+    "body": [
+     "The source requires convexity: \"if a real-valued multivariable function is convex on one of its real independent variables, then the Legendre transform with respect to this variable is applicable\".",
+     "For the wider case the source says: \"The generalization of the Legendre transformation to affine spaces and non-convex functions is known as the convex conjugate\"."
+    ],
+    "media": [],
+    "refs": [
+     5,
+     6
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Year the Legendre transform was first introduced",
+    "value": 1787,
+    "unit": "year",
+    "conditions": "Wikipedia lead; Legendre, minimal surface problem",
+    "ref": 0,
+    "quote": "first introduced by Adrien-Marie Legendre in 1787"
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "A worked thermodynamic example with numbers: not stated in Wikipedia Legendre transformation (PART, lead and named sections read).",
+    "searched": "Wikipedia Legendre transformation (MediaWiki API plain text)"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-round-slice-01 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "added depth.numbers for 1787 (prose used it with no entry)"
+   ],
+   "open": []
+  }
+ }
+}

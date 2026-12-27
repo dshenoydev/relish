@@ -7,7 +7,6 @@ import VersionSwitch from './ui/VersionSwitch';
 import WorldAsk from './ui/WorldAsk';
 import Lens from './ui/Lens';
 import SafetyNet from './ui/SafetyNet';
-import PageTerms from './glossary/PageTerms';
 import { SourceHost } from './sources/SourceButton.jsx';
 import Calm from './calm/Calm.jsx';
 import ReadMarks from './read/ReadMarks';
@@ -34,6 +33,7 @@ const ArticlePage = lazy(() => import('./articles/ArticlePage'));
 const AudiencePage = lazy(() => import('./articles/AudiencePage'));
 const PlayPage = lazy(() => import('./play/PlayPage'));
 const YouPage = lazy(() => import('./you/YouPage'));
+const TermHost = lazy(() => import('./glossary/TermHost'));
 const GlossaryPage = lazy(() => import('./glossary/GlossaryPage'));
 const LadderPage = lazy(() => import('./deepterms/LadderPage.jsx'));
 const RefPage = lazy(() => import('./refcards/RefPage.jsx'));
@@ -73,7 +73,8 @@ export default function App() {
   return (
     <>
     <SafetyNet at={pathname}>
-    <PageTerms />
+    {/* every known word on every page opens its card, at every mention (src/glossary/engine.js) */}
+    <Suspense fallback={null}><TermHost /></Suspense>
     <SourceHost />
     <Motion />
     <Calm />

@@ -3,10 +3,10 @@
 // snacks; Keep locks a meal; Edit opens it on the plate; Undo always. Changing a drink or snack answer reshuffles only
 // those slots and says what changed. Answers stay on the device (export and delete in "Your answers").
 import { useEffect, useMemo, useRef, useState } from "react";
-import { food, totals } from "../build/lib.js";
+import { food, totals, shoppingList } from "../build/lib.js";
 import { DISHES, dishById, SLOT_NAME } from "./dishes.js";
 import { ALLERGENS, PATTERNS, itemsOf, barred, DV, MACROS } from "./rules.js";
-import { generateMonth, reroll, reshuffle, auditMonth, toIcs, dayName, dateOf, iso, SLOTS } from "./engine.js";
+import { generateMonth, reroll, reshuffle, auditMonth, toIcs, dayName, dateOf, iso, SLOTS, monthItems } from "./engine.js";
 import { loadPrefs, savePrefs, hasPrefs, clearAll } from "./store.js";
 import { picOf } from "./RollingPlate.jsx";
 import COOKERS from "./cookers.json";
@@ -149,6 +149,11 @@ export default function ShowMe({ plate, setPlate, editing, setEditing, saveRef }
     // a setting changed: reshuffle only what it affects, then say what changed
     const a = prevPrefs.current, kind = JSON.stringify([next.drinks, next.drinkKinds]) !== JSON.stringify([a.drinks, a.drinkKinds]) && JSON.stringify({ ...next, drinks: 0, drinkKinds: 0 }) === JSON.stringify({ ...a, drinks: 0, drinkKinds: 0 }) ? "k"
       : JSON.stringify([next.snacks, next.snackKinds]) !== JSON.stringify([a.snacks, a.snackKinds]) && JSON.stringify({ ...next, snacks: 0, snackKinds: 0 }) === JSON.stringify({ ...a, snacks: 0, snackKinds: 0 }) ? "s" : "all";
+    const onlyPeople = next.people !== a.people && JSON.stringify({ ...next, people: 0 }) === JSON.stringify({ ...a, people: 0 });
+    if (onlyPeople) { // portions only: the picks stay, the shopping list scales
+      savePrefs(next); prevPrefs.current = next; setMonth({ ...month, people: next.people },
+        `Portions now for ${next.people} ${next.people === 1 ? "person" : "people"}. Your meals stay the same; the shopping list has scaled.`); return;
+    }
     savePrefs(next); const r = reshuffle(month, next, kind); prevPrefs.current = next; setMonth(r.month,
       `${kind === "k" ? "Drinks" : kind === "s" ? "Snacks" : "Your answers"} changed: ${r.changed} slot${r.changed === 1 ? "" : "s"} re-picked${r.dropped ? `, ${r.dropped} removed` : ""}. Meals you kept or edited were left alone.`);
   };
@@ -195,6 +200,9 @@ export default function ShowMe({ plate, setPlate, editing, setEditing, saveRef }
                       </div>))}
                   </div>
                 </details>))}
+              {month && <details className="sm-shop"><summary>Shopping list for the month, for {month.people || 1} {(month.people || 1) === 1 ? "person" : "people"}</summary>
+                {shoppingList(monthItems(month), month.people || 1).map((grp) => (<div key={grp.aisle}><p className="sm-lab">{grp.title}</p><ul>{grp.lines.map((l) => <li key={l.key}>{l.name}: {l.label}</li>)}</ul></div>))}
+              </details>}
               <p className="sm-small">Each meal's numbers are estimates from public food tables (USDA). Pictures are AI-made from the ingredient lists; a dish with no picture yet shows its foods. This is a menu to cook from, not a prescription.</p>
             </>)}
         </div>)}

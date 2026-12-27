@@ -113,7 +113,7 @@ export function generateMonth(prefs, { seed = 1, start = new Date(), n = 28, kee
       days[i].meals[slot] = { dish: d.id, state: "auto", cook, reason, tried: [...prev, ...(keep[key] ? [keep[key].dish] : [])].slice(-6) };
     }
   }
-  return { v: 1, start: days[0].date, seed, days };
+  return { v: 1, start: days[0].date, seed, people: Math.max(1, prefs.people || 1), days };
 }
 
 const keepOf = (month, pred) => { const o = {}; month.days.forEach((d, i) => { for (const [s, c] of Object.entries(d.meals)) if (c && pred(i, s, c)) o[i + ":" + s] = c; }); return o; };
@@ -185,16 +185,14 @@ export function auditMonth(month, prefs) {
   return bad;
 }
 
-/** Month as a shopping list's food totals: grams per food across the month (leftovers are cooked once, so they are not counted twice). */
-export function monthFoods(month) {
-  const g = {};
+/** Every food item the month needs, one entry per meal for ONE person. Leftovers are cooked once, so they add nothing. */
+export function monthItems(month) {
+  const out = [];
   for (const d of month.days) for (const c of Object.values(d.meals)) {
     if (!c || c.cook === "leftover") continue;
-    const items = c.items || itemsOf(dishById[c.dish]);
-    const mult = c.cook === "cook" ? 1 : 1;
-    for (const it of items) g[it.k] = (g[it.k] || 0) + it.q * mult;
+    for (const it of c.items || itemsOf(dishById[c.dish])) out.push(it);
   }
-  return g;
+  return out;
 }
 
 /** A calendar file (.ics): one all-day-free timed event per meal, at a sensible hour, no alerts, no personal data. */

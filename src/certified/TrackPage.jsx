@@ -80,7 +80,7 @@ function Quiz({ items }) {
   const [pick, setPick] = useState({});
   return (
     <>
-      <p className="ct-why">Our own questions, written to feel like the job. None is from a real exam, and nothing is scored or saved.</p>
+      <p className="ct-why">Our own questions, not from any real exam. Nothing is saved.</p>
       <ol className="tk-quiz">
         {items.map(([q, choices, right, why, claim], i) => (
           <li key={q}>
@@ -109,7 +109,7 @@ function Plan({ id }) {
       {field("when", "My first step, and when and where I'll do it")}
       {field("block", "What is most likely to get in the way")}
       {field("then", "If that happens, I will")}
-      <p className="ct-why">Stays in this browser. We can't see it.</p>
+      <p className="ct-why">Stays in this browser.</p>
     </div>
   );
 }
@@ -157,7 +157,7 @@ export default function TrackPage() {
             <h3>Now try two questions</h3>
             <Quiz items={QUIZ[t.id]} />
             <h3>Watch</h3>
-            <p className="ct-why">YouTube's own player, loaded only when you press play. Picked by title; we have not watched them.</p>
+            <p className="ct-why">YouTube loads only when you press play. Picked by title; we have not watched them.</p>
             <ul className="tk-videos">{t.videos.map((v) => <Video key={v} id={v} />)}</ul>
           </section>
 
@@ -166,7 +166,6 @@ export default function TrackPage() {
             <p><Words text={t.exam} /></p>
             <Proof q={t.exam_q} />
             {t.facts.length > 0 && <ul className="tk-facts">{t.facts.map((f) => <li key={f.t}><Words text={f.t} /><Proof q={f.q} /></li>)}</ul>}
-            <p className="ct-why">Relish writes its own practice questions and copies none from any exam.</p>
           </section>
 
           <section id="tk-steps">
@@ -180,7 +179,6 @@ export default function TrackPage() {
           <Fold icon="info" title="Why this page is built this way" preview="What the studies suggest about finishing" level={2}>
             <ul className="tk-lessons">{METHOD.map((m) => <li key={m.url}><p><Words text={m.t} /></p><details className="ct-src"><summary>{m.from}</summary><ul>{m.q.map(([, words]) => <li key={words}><q>{words}</q></li>)}</ul><p><Out href={m.url}>Open the paper</Out></p></details></li>)}</ul>
           </Fold>
-          <p className="ct-more">Other sites open in a new tab and are not shown inside this page: most refuse to be framed, and a copy could be out of date without you knowing.</p>
         </main>
       </WordsProvider>
     </div>

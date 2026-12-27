@@ -68,7 +68,7 @@ export default function Swipe({ cp, id, ui }) {
   const done = i >= items.length && items.length > 0;
 
   return (
-    <CheckpointCard kicker={cp.kicker} title={cp.title} intro={cp.intro || ui?.checkpoint?.swipeIntro} success={fire} className="st-cp-swipe">
+    <CheckpointCard kicker={cp.kicker} title={cp.title} intro={cp.intro} success={fire} className="st-cp-swipe">
       <div className="st-swipe">
         <div className="st-swipe-stack">
           {items.slice(i + 1, i + 3).map((it, k) => (
@@ -94,7 +94,6 @@ export default function Swipe({ cp, id, ui }) {
           {last.src && <SourcePill src={last.src} />}
         </div>
       )}
-      {done && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.swipeDone}</p>}
     </CheckpointCard>
   );
 }

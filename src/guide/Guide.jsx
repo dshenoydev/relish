@@ -476,7 +476,7 @@ function GuideInner() {
         <aside className="gd-offer" aria-label="Reading guide" data-no-gloss>
           <Sprite body={look.body} costume={look.costume} size={72} />
           <div>
-            <p><b>Hi, I'm your guide.</b> Want me to walk you through this page, one bit at a time? Tap Next, no scrolling.</p>
+            <p><b>Hi, I'm your guide.</b> Want me to walk you through this page, one bit at a time?</p>
             <div className="gd-offer-actions">
               <button type="button" className="gd-next" onClick={() => setMode("on")}>Walk me through</button>
               <button type="button" className="gd-plain" onClick={() => setMode("off")}>I'll read myself</button>

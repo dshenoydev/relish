@@ -50,7 +50,7 @@ export default function Coach({ cp, id, ui }) {
       <ExportRow ids={COACH_TARGETS} ui={ui} labels={cp.targets || {}} icons={EXPORT_ICONS}
         getPayload={() => ({ title: "Relish coach prompt", text: safe, bodyText: full, slug: "relish-coach-prompt" })}
         onDone={() => { plant(id, "fruit"); stash("coach", { title: "Coach prompt", text: safe, kind: "coach" }); setFire((f) => f + 1); setSaved(true); }} />
-      {saved && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.exportDone}</p>}
+      {saved && <p className="st-cp-done" role="status">{cp.success}</p>}
     </CheckpointCard>
   );
 }

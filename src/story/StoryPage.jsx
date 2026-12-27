@@ -95,7 +95,7 @@ export default function StoryPage({ nest = null, top = null }) {
           <WhereBar chapters={rest} cur={cur} ui={ui} reduced={reduced} />
         </div>
 
-        <CoverHero chapter={cover} hint={cover?.checkpoint?.type === "intro" ? cover.checkpoint : null} lede={ui.lede} />
+        <CoverHero chapter={cover} hint={cover?.checkpoint?.type === "intro" ? cover.checkpoint : null} />
         <div className="st-contents">
           <Fold icon="list" title={ui.contents?.title || "What's inside"} preview={ui.contents?.preview} className="st-fold">
             <ol className="st-contents-list">
@@ -131,7 +131,7 @@ export default function StoryPage({ nest = null, top = null }) {
           {ui.footer?.disclaimer && <p>{ui.footer.disclaimer}</p>}
           {ui.footer?.credits && <p className="st-foot-small">{ui.footer.credits}</p>}
           {reduced && ui.reducedMotion && <p className="st-foot-small">{ui.reducedMotion}</p>}
-          <p><Link to="/articles">Short reads for every season →</Link> · <Link to="/atlas">{ui.footer?.atlas || "The full atlas"} →</Link></p>
+          <p><Link to="/articles">Short reads →</Link> · <Link to="/atlas">{ui.footer?.atlas || "The full atlas"} →</Link></p>
         </footer>
 
         <GardenBed ui={ui} />

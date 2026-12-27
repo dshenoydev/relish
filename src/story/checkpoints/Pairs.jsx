@@ -51,10 +51,9 @@ export default function Pairs({ cp, id, ui }) {
 
   const todo = pairs.filter((p) => !placed[p.i]);
   const lastPair = pairs.find((p) => p.i === last);
-  const allDone = todo.length === 0 && pairs.length > 0;
 
   return (
-    <CheckpointCard kicker={cp.kicker} title={cp.title} intro={cp.intro || ui?.checkpoint?.pairsIntro} success={fire} className="st-cp-pairs">
+    <CheckpointCard kicker={cp.kicker} title={cp.title} intro={cp.intro} success={fire} className="st-cp-pairs">
       <div className="st-pairs">
         <ul className="st-pair-cards">
           <AnimatePresence initial={false}>
@@ -96,7 +95,6 @@ export default function Pairs({ cp, id, ui }) {
           {lastPair.src && <SourcePill src={lastPair.src} />}
         </div>
       )}
-      {allDone && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.pairsDone}</p>}
     </CheckpointCard>
   );
 }

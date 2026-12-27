@@ -48,7 +48,6 @@ export default function BudgetPicker({ title = "Set your budget" }) {
 
   return (
     <section className="gm bp" aria-labelledby="bp-t">
-      <span className="gm-kicker">Tool · ordering out</span>
       <h2 id="bp-t" className="gm-title">{title}</h2>
       <label className="bp-slider">
         <span>How much will you spend on this meal? <b>${budget}</b></span>

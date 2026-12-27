@@ -3,6 +3,7 @@
 // When nothing is close it says so and offers the nearest as "not the same dish".
 import { useEffect, useMemo, useState } from "react";
 import Icon from "../../ui/Icon.jsx";
+import Info from "../../ui/Info.jsx";
 import { ExportButtons } from "../Takeaway.jsx";
 import ShopExport from "../../shop/ShopExport.jsx";
 import { matchRecipes, recipeItems, recipeText, ALLERGEN_LABEL } from "./match.js";
@@ -72,7 +73,7 @@ export function RecipeCard({ hit, url, onSwap, others = [] }) {
         <ExportButtons ids={["share", "copy", "notes", "print", "md"]} getPayload={() => payload(r, url)} labels={{ copy: "Copy recipe and list", share: "Share…" }} first={3} />
         <p className="go-sub">Shopping list for this recipe</p>
         <ShopExport items={recipeItems(r)} title={`Relish list: ${r.name}`} />
-        <p className="go-fine">Instacart's one-tap list switches on when Relish has its Instacart key. Until then, "Shop at…" opens a store search for each item.</p>
+        <div className="go-fine"><Info about="the shop buttons">Instacart's one-tap list switches on when Relish has its Instacart key. Until then, "Shop at…" opens a store search for each item.</Info></div>
       </details>
       {others.length > 0 && (
         <div className="go-others"><p className="go-sub">Or one of these</p>
@@ -95,10 +96,10 @@ export default function RecipeMatch({ text, url, onPick }) {
   const all = [found.best, ...found.others].filter(Boolean);
   const cur = picked || found.best || null;
   const swap = (o) => { setPicked(o); onPick?.(o.recipe); };
-  if (found.none) return <p className="go-nomatch" role="status"><b>No recipe of ours matches “{text}”.</b> Your note is saved as you wrote it. More recipes are on the way.</p>;
+  if (found.none) return <p className="go-nomatch" role="status"><b>No recipe of ours matches “{text}”.</b> Your note is saved as you wrote it.</p>;
   if (!cur) return (
     <div className="go-nomatch" role="status">
-      <p><b>No close match for “{text}” yet.</b> We won't pretend one of ours is the same dish. The nearest we have:</p>
+      <p><b>No close match for “{text}” yet.</b> The nearest we have:</p>
       <div className="go-others">{found.others.map((o) => <button key={o.recipe.id} type="button" className="go-other" onClick={() => swap(o)}><span>{o.recipe.name}</span><small>{o.why}</small></button>)}</div>
     </div>
   );

@@ -9,7 +9,7 @@ import "../ui/ui.css";
 
 export { HelpCard, ArticleCard, ArticleThumb };
 
-export default function IntentFinder({ title = "What brings you to Relish?", initial = "" }) {
+export default function IntentFinder({ title = "", initial = "" }) {
   return (
     <section className="rl-narrow" style={{ padding: "32px 20px" }} aria-label="Find an article">
       {title && <h2 className="rl-h2" style={{ marginTop: 0 }}>{w(title)}</h2>}

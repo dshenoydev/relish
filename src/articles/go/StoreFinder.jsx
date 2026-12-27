@@ -24,7 +24,7 @@ export default function StoreFinder({ wantDesi = true, store, onStore }) {
   const kinds = wantDesi ? KINDS : [KINDS[1], KINDS[0]];
   return (
     <div className="go-store">
-      <label className="go-line"><span>Postcode or town <small>(optional; leave it empty and the map uses its own idea of where you are)</small></span>
+      <label className="go-line"><span>Postcode or town <small>(optional)</small></span>
         <input type="text" value={place} onChange={(e) => setPlace(e.target.value)} maxLength={60} autoComplete="off" placeholder="e.g. 02139 or Leicester" /></label>
       {kinds.map(([id, label, what]) => (
         <div key={id} className={`go-store-row is-${id}`}>

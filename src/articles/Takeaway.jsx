@@ -5,6 +5,7 @@ import { useState } from "react";
 import { EXPORT_TARGETS, canShare, runExport } from "../story/exportCore";
 import { checklistPayload, shopPayload, calendarPayload, promptPayload, repeatLabel } from "./articleExports";
 import Icon from "../ui/Icon.jsx";
+import Info from "../ui/Info.jsx";
 import { W } from "../ui/world.jsx";
 
 const LIST_TARGETS = ["share", "copy", "notion", "notes", "reminders", "print", "md"];
@@ -78,7 +79,7 @@ export default function Takeaway({ a }) {
         <div role="tabpanel">
           <ul className="ar2-rows">{tk.shop.map((x) => <li key={x}>{x}</li>)}</ul>
           <ExportButtons ids={SHOP} getPayload={() => shopPayload(a)} labels={{ copy: "Copy the list" }} />
-          <p className="ar2-fine">Alexa and Amazon don't let other sites add to your list or cart, so those buttons copy the list and open the site. Instacart opens a ready-made list when Relish has its Instacart key; until then it copies and opens.</p>
+          <div className="ar2-fine"><Info about="the shop buttons">Alexa and Amazon don't let other sites add to your list or cart, so those buttons copy the list and open the site. Instacart opens a ready-made list when Relish has its Instacart key; until then it copies and opens.</Info></div>
         </div>
       )}
       {tab === "cal" && (
@@ -93,7 +94,7 @@ export default function Takeaway({ a }) {
       )}
       {tab === "coach" && (
         <div role="tabpanel">
-          <p className="ar2-fine"><W real="The prompt below opens in the assistant you pick. Read it before you press Enter." cozy="Your AI coach, already briefed. It opens with this typed in; read it, then press Enter." /></p>
+          <p className="ar2-fine"><W real="Read the prompt before you press Enter." cozy="Read it, then press Enter." /></p>
           <pre className="ar2-prompt">{promptPayload(a).text}</pre>
           <ExportButtons ids={COACH} getPayload={() => promptPayload(a)} first={3} />
         </div>

@@ -939,7 +939,7 @@ export default function GutRun({ onFinish }) {
         {usedArticles.map((slug, i) => (
           <span key={slug}>{i > 0 && " · "}<Link to={`/articles/${slug}`}>{BY_SLUG[slug]?.title ?? slug}</Link></span>
         ))}
-        . The oesophagus has no glow because the articles have no sourced fact for it.
+        .
       </p>
     </section>
   );

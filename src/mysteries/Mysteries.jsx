@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import useOpens from "../opens/useOpens";
 import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
+import Info from "../ui/Info.jsx";
 import D from "./pairs.json";
 import TM from "./topics.json";
 import Deep from "./Deep.jsx";
@@ -63,7 +64,7 @@ function Guess({ id, chips, onDone }) {
         <label>Or type your own<input value={g} onChange={(e) => { setG(e.target.value); setSaved(false); }} maxLength={200} /></label>
         <button className="my-go" type="submit">Lock in my guess</button>
       </form>
-      {saved && <p className="my-note">Saved on this device only: "{g}". Come back later and see if you still think so.</p>}
+      {saved && <p className="my-note">Saved on this device only: "{g}".</p>}
     </div>
   );
 }
@@ -74,7 +75,7 @@ function Sources({ src, todo }) {
     <>
       <p className="my-note">{src.length} sources: {n("FULL")} read in full, {n("ABSTRACT")} abstract only, {n("SUMMARY")} read as a machine summary, {n("NOT READ")} not read.</p>
       <ul className="my-srclist">{src.map((s) => <li key={s.id}><b>[{s.id}]</b> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> {s.journal} {s.year} <i>read: {s.readMethod}</i></li>)}</ul>
-      {todo?.length > 0 && <Fold title="Not yet checked (we say so on purpose)" level={5}><ul>{todo.map((t, i) => <li key={i}>{t}</li>)}</ul></Fold>}
+      {todo?.length > 0 && <Fold title="Not yet checked" level={5}><ul>{todo.map((t, i) => <li key={i}>{t}</li>)}</ul></Fold>}
     </>
   );
 }
@@ -115,7 +116,7 @@ function Mystery({ m, twin, onTwin }) {
           </Fold>
           <Fold title="6. The twin that got solved" preview="A puzzle that felt the same, and the move that cracked it" level={4}>
             <p>A puzzle that felt the same and got solved: <b>{twin.question}</b> <button className="my-link" onClick={onTwin}>Read the twin story →</button></p>
-            <p className="my-note">The matching move here, and where it breaks, is on the twin's page. It is the page authors' own reasoning, not a published plan.</p>
+            <p className="my-note">The matching move is on the twin's page: our own reasoning, not a published plan.</p>
           </Fold>
           <Fold title="7. What would settle it" preview={m.experiment.roughCost} level={4}>
             <p>{m.experiment.design}</p>
@@ -213,12 +214,13 @@ function TopicMap() {
   return (
     <section className="my-map" aria-label="Topic map">
       <h2>The map: {TM.topics.length} topics so far</h2>
-      <p className="my-note">Found by three unlike searches (recent reviews: {c.perFamily["1"]}; official guideline gaps: {c.perFamily["2"]}; live trials, meetings and public debates: {c.perFamily["3"]}). Only {Object.values(c.freq).slice(1).reduce((a, x) => a + x, 0)} turned up in more than one, which means the true list is much longer than this one. Pairing the searches gives rough estimates of {Math.min(p["13"][1], p["12"][1], p["23"][1])} to {Math.max(p["13"][1], p["12"][1], p["23"][1])}, and a harder-to-fool lower bound is about 760. We do not call this complete. Every card below says how its sources were read; none has had the full-page treatment yet unless marked.</p>
+      <div className="my-note">We do not call this complete. Every card below says how its sources were read; none has had the full-page treatment yet unless marked.{" "}
+      <Info about="how the map was built">Found by three unlike searches (recent reviews: {c.perFamily["1"]}; official guideline gaps: {c.perFamily["2"]}; live trials, meetings and public debates: {c.perFamily["3"]}). Only {Object.values(c.freq).slice(1).reduce((a, x) => a + x, 0)} turned up in more than one, which means the true list is much longer than this one. Pairing the searches gives rough estimates of {Math.min(p["13"][1], p["12"][1], p["23"][1])} to {Math.max(p["13"][1], p["12"][1], p["23"][1])}, and a harder-to-fool lower bound is about 760.</Info></div>
       <ul className="my-bins" aria-label="Topics by how settled they are">
         {BINS.map((x) => (
           <li key={x.k}><button aria-pressed={b === x.k} onClick={() => setB(b === x.k ? "all" : x.k)}><b>{TM.topics.filter((t) => t.bin === x.k).length}</b><span>{x.label}</span><small>{x.say}</small></button></li>
         ))}
-        <li className="my-bin-solved"><span><b>{D.pairs.length}</b><span>Solved twins</span><small>the shelf above: each mystery beside a puzzle that was answered</small></span></li>
+        <li className="my-bin-solved"><span><b>{D.pairs.length}</b><span>Solved twins</span></span></li>
       </ul>
       <div className="my-filters">
         <label>Field <select value={f} onChange={(e) => setF(e.target.value)}><option value="all">all</option>{FIELDS.map((x) => <option key={x}>{x}</option>)}</select></label>
@@ -234,7 +236,7 @@ function TopicMap() {
           <p><b>Why it is unsettled:</b> {t.whyUnsettled}</p>
           <h5>Where this comes from</h5>
           <ul className="my-srclist">{t.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a> : s.title} {s.org_or_journal} {s.year} <i>read: {s.readMethod}</i></li>)}</ul>
-          <p className="my-note">Short card from one pass over the sources above; evidence for and against each side, what would settle it, and a how-sure rating come with the full page. {t.families > 1 ? "Seen independently in more than one kind of source. " : ""}{t.care ? "Touches pregnancy, infants or eating disorders: general information only, talk to a clinician." : ""}</p>
+          <p className="my-note">Short card from one pass over the sources above. {t.families > 1 ? "Seen independently in more than one kind of source. " : ""}{t.care ? "Touches pregnancy, infants or eating disorders: general information only, talk to a clinician." : ""}</p>
         </Fold>
       ))}
     </section>
@@ -249,8 +251,8 @@ export default function Mysteries() {
   return (
     <div className="my-root rl-page">
       <TopBar here="/mysteries" />
-      <PageHead icon="map" kicker="Nobody knows yet" title="Questions in nutrition nobody has answered" lede="Real puzzles, each with a solved twin: a mystery that was cracked, and the move that cracked it.">
-        <p className="my-meta"><span className="my-mchip"><b>{D.pairs.length}</b> complete pair{D.pairs.length > 1 ? "s" : ""}</span>{D.more.length > 0 && <span className="my-mchip"><b>{D.more.length}</b> coming</span>}<span className="my-mchip">Updated {new Date(D.updated + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span><span className="my-mchip">Not advice</span></p>
+      <PageHead title="Questions in nutrition nobody has answered" lede="Real puzzles, each with a solved twin: a mystery that was cracked, and the move that cracked it.">
+        <p className="my-meta"><span className="my-mchip">Updated {new Date(D.updated + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span><span className="my-mchip">Not advice</span></p>
         </PageHead>
       <main className="my-main">
         <div className="my-wall" role="tablist" aria-label="Mysteries and their solved twins">
@@ -263,12 +265,11 @@ export default function Mysteries() {
             </div>
           ))}
         </div>
-        {view.k === "wall" && <p className="my-note">Tap a card. You will be asked for your guess before the story opens.</p>}
         {view.k === "mystery" && <Mystery key={m.id} m={m} twin={t} onTwin={() => { setView({ i: view.i, k: "twin" }); window.scrollTo(0, 0); }} />}
         {view.k === "twin" && <Twin key={t.id} t={t} onMystery={() => { setView({ i: view.i, k: "mystery" }); window.scrollTo(0, 0); }} />}
         <TopicMap />
         <Fold title={`Coming next: ${D.more.length} more on the shortlist`} preview="Leads checked once by a second reader; not yet researched in full" level={3}>
-          <p className="my-note">These are leads, not finished pages. The label shows what the second reader found when trying to explain each one away.</p>
+          <p className="my-note">The label shows what the second reader found when trying to explain each one away.</p>
           <ul className="my-more">{D.more.map((x) => <li key={x.id}><span className={"my-tag " + (x.kind === "breakthrough" ? "b" : "m")}>{x.kind === "breakthrough" ? "solved" : x.status.toLowerCase()}</span> {x.question} <small>(how sure: {x.howSure}{x.fullQuestion ? "; full question: " + x.fullQuestion : ""})</small></li>)}</ul>
         </Fold>
       </main>

@@ -55,7 +55,7 @@ export default function Deep({ d }) {
         <ul className="my-srclist">{d.sources.map((s) => <li key={s.id}><b>[{s.id}]</b> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> {brief(s.org_or_journal)} {s.year} <i>read: {s.readMethod}{s.whyStillAbstract ? " (" + s.whyStillAbstract + ")" : ""}</i></li>)}</ul>
       </Fold>
       {d.omitted && Object.keys(d.omitted).length > 0 && (
-        <p className="my-note">Left out on purpose: {Object.entries(d.omitted).map(([k, v]) => `${k} (${v})`).join("; ")}.</p>
+        <p className="my-note">Left out: {Object.entries(d.omitted).map(([k, v]) => `${k} (${v})`).join("; ")}.</p>
       )}
     </div>
   );

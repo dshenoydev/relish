@@ -3,6 +3,7 @@
 // (at most 6 scoops), summed from food.js and rounded DOWN to a friendly number, so every ticket can be filled. A stated
 // rule (veg / no dairy / plant-only) appears only when that hidden plate keeps it. Rules: docs/play.md.
 import { useEffect, useRef, useState } from "react";
+import Info from "../../ui/Info.jsx";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../../story/motion";
 import { FOOD, value, UNITS, NUTRIENT_LABEL, NUTRIENT_COLOR, DECK_SOURCE } from "../kit/food";
@@ -524,7 +525,6 @@ export default function KitchenRush({ onFinish, relaxed = false }) {
         </div>
 
         <div className="kr-counter">
-          <p className="kr-counter-note">Bins show one 50 g scoop{sel ? " for the selected ticket" : ""}.</p>
           <div className="kr-counter-top">
             {S.deck.map((id, i) => {
               const f = FOOD[id];
@@ -547,7 +547,9 @@ export default function KitchenRush({ onFinish, relaxed = false }) {
       </div>
 
       <p className="kr-toast" role="status" aria-live="polite">{S.toast}</p>
-      <p className="kr-help">Tap a ticket to aim at it. Keys: <kbd>1</kbd>–<kbd>0</kbd> add from the bins, <kbd>Backspace</kbd> takes the last scoop off, <kbd>Enter</kbd> sends. &ldquo;Veg&rdquo; here means no egg.</p>
+      <div className="kr-help">&ldquo;Veg&rdquo; here means no egg.{" "}
+        <Info about="the controls">Tap a ticket to aim at it. Keys: <kbd>1</kbd>–<kbd>0</kbd> add from the bins, <kbd>Backspace</kbd> takes the last scoop off, <kbd>Enter</kbd> sends.</Info>
+      </div>
       <p className="kr-src">
         {DECK_SOURCE.text} Values are per 100 g, raw weight for fruit and veg; cooked weight where the name says cooked. Each tap is a 50 g scoop. {" "}
         {DECK_SOURCE.links.map((l, i) => <span key={l.url}>{i ? " · " : ""}<a href={l.url} target="_blank" rel="noreferrer">{l.label}</a></span>)}

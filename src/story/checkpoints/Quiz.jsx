@@ -56,7 +56,6 @@ export default function Quiz({ cp, id, ui }) {
           );
         })}
       </ol>
-      {Object.keys(picked).length === items.length && items.length > 0 && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.quizDone}</p>}
     </CheckpointCard>
   );
 }

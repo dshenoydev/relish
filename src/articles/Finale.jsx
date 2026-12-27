@@ -22,7 +22,6 @@ const KIND = {
   anatomy: { verb: "Cut it open", icon: "leaf" }, festival: { verb: "A festival", icon: "calendar" },
   plate: { verb: "Build it on a plate", icon: "bowl" }, words: { verb: "Look a word up", icon: "type" }, home: { verb: "There is more", icon: "heart" },
 };
-const THREAD = { sleep: "Sleep", train: "Movement", stretch: "Movement", mind: "Wellbeing", rescue: "Wellbeing", life: "Wellbeing" };
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: lasts for this page */ } };
 
@@ -97,13 +96,12 @@ export default function Finale({ a, quiet, first }) {
   const lead = useMemo(() => {
     if (!doors) return [];
     const d = quiet ? doors.filter((x) => x.kind === "read").slice(0, 1) : doors;
-    return first && !quiet ? [{ kind: "home", to: "/?start=0", title: "Take me to Relish", reason: "That was your first one. There is a whole kitchen behind it." }, ...d] : d;
+    return first && !quiet ? [{ kind: "home", to: "/?start=0", title: "Take me to Relish", reason: "The rest of the kitchen." }, ...d] : d;
   }, [doors, quiet, first]);
   const point = a.arc?.point || (a.skim || [])[0] || a.dek;
   const still = typeof document !== "undefined" && isStill();
   const next = (dir) => { const r = rail.current; if (r) r.scrollBy({ left: dir * (r.firstChild?.getBoundingClientRect().width || 280), behavior: still ? "auto" : "smooth" }); };
   const ahead = (doors || []).filter((d) => d.kind !== "words").slice(0, 3);
-  const thread = THREAD[a.kind] || "Food";
 
   if (quiet) return (
     <section ref={root} className="fin fin-quiet" id="finale" aria-labelledby="fin-t">
@@ -132,7 +130,7 @@ export default function Finale({ a, quiet, first }) {
         <div className="fin-doorway">
           <h3 className="fin-h">Where to next?</h3>
           <ul className="fin-rail" ref={rail} tabIndex={0} aria-label="Next steps, swipe sideways for more">{lead.map((d, i) => <Door key={d.to + d.kind} d={d} big={i === 0} here={slug} />)}</ul>
-          {lead.length > 1 && <div className="fin-arrows"><button type="button" onClick={() => next(-1)} aria-label="Previous next step"><Icon name="back" size={18} /></button><span>{lead.length} ways on</span><button type="button" onClick={() => next(1)} aria-label="More next steps"><Icon name="arrow" size={18} /></button></div>}
+          {lead.length > 1 && <div className="fin-arrows"><button type="button" onClick={() => next(-1)} aria-label="Previous next step"><Icon name="back" size={18} /></button><button type="button" onClick={() => next(1)} aria-label="More next steps"><Icon name="arrow" size={18} /></button></div>}
         </div>
       )}
 
@@ -143,7 +141,7 @@ export default function Finale({ a, quiet, first }) {
           <li className="fin-stone is-here" aria-current="step"><span>{a.title}</span></li>
           {ahead.map((d) => <li key={d.to} className="fin-stone is-ahead"><Link to={d.to}>{d.title}</Link></li>)}
         </ol>
-        <p className="fin-thread">This one sits under <b>{thread}</b>. Food, sleep, movement and wellbeing all meet on the plate: <Link to="/plate/build">build one</Link>.</p>
+        <p className="fin-thread"><Link to="/plate/build">Build a plate</Link></p>
       </div>
     </section>
   );

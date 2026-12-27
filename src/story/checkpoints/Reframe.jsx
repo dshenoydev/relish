@@ -27,7 +27,7 @@ export default function Reframe({ cp, id, ui }) {
   };
 
   return (
-    <CheckpointCard kicker={cp.kicker} title={cp.title} intro={cp.intro || ui?.checkpoint?.reframeIntro} success={fire} className="st-cp-reframe">
+    <CheckpointCard kicker={cp.kicker} title={cp.title} intro={cp.intro} success={fire} className="st-cp-reframe">
       <ul className="st-thoughts">
         {items.map((x, i) => (
           <li key={i}>

@@ -182,7 +182,7 @@ export default function KneadDough({ onFinish, relaxed }) {
           <div className="pk-panel">
             <h3>Gluten network <small>(illustration)</small></h3>
             <div className="kd-bar" role="img" aria-label={`Kneaded ${Math.round(formed * 100)} percent`}><i style={{ transform: `scaleX(${formed})` }} /></div>
-            <p className="kd-small">More strands as you knead. Drawn to show the IFST statement, not measured.</p>
+            <p className="kd-small">Drawn, not measured.</p>
           </div>
           <div className="pk-panel">
             <h3>{ATTA.name}, per 100 g</h3>

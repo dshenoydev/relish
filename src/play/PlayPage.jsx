@@ -14,6 +14,7 @@ import TopBar from "../ui/TopBar.jsx";
 import MusicSwitch from "../ui/MusicSwitch.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, useWorld } from "../ui/world.jsx";
+import { useInfo } from "../ui/Info.jsx";
 import { GAMES, GAME, TABS } from "./registry";
 import { award, usePrizes } from "./kit/prizes";
 import { FxLayer, confetti } from "./kit/fx";
@@ -87,7 +88,7 @@ function StickerBook({ compact }) {
         {!compact && <h2 id="pk-book-t"><W real="Sticker book" cozy="Your sticker book" /> <small>{got} of {GAMES.length}</small></h2>}
         {got === GAMES.length
           ? <Link className="rl-btn" to="/play/prize">Open your prize</Link>
-          : <p>Finish every game to unlock the prize: a printable pantry poster built from the same numbers.{compact ? ` ${got} of ${GAMES.length} so far.` : ""}</p>}
+          : <p>Finish every game to unlock the prize: a printable pantry poster.{compact ? ` ${got} of ${GAMES.length} so far.` : ""}</p>}
       </div>
       <ul className="pk-stickers">
         {GAMES.map((g) => {
@@ -110,6 +111,8 @@ function Hub() {
   const p = usePrizes();
   const [tab, setTab] = useState(() => { try { return sessionStorage.getItem("relish.play.tab") || "all"; } catch { return "all"; } });
   const pick = (t) => { setTab(t); try { sessionStorage.setItem("relish.play.tab", t); } catch { /* private mode */ } };
+  const [aboutButton, aboutText] = useInfo("the arcade", <W real={`${GAMES.length} short games built on public food tables and sourced articles. Ungraded; a few minutes each.`}
+    cozy={`${GAMES.length} little games made from real food numbers. Play one before dinner, use it at dinner.`} />);
   const list = tab === "all" || tab === "stickers" ? GAMES : GAMES.filter((g) => g.tab === tab);
   const tabs = [...TABS, { id: "stickers", label: "Stickers" }];
   const onKey = (e) => {
@@ -124,12 +127,8 @@ function Hub() {
   return (
     <Shell title="The arcade">
       <header className="rl-head pk-head">
-        <div className="rl-head-row"><p className="rl-head-kicker"><W real="Arcade" cozy="Play with your food" /></p></div>
-        <h1 className="rl-head-title"><W real="The Relish Arcade" cozy="The Relish Arcade!" /></h1>
-        <p className="rl-head-lede">
-          <W real={`${GAMES.length} short games built on public food tables and sourced articles. Ungraded; a few minutes each.`}
-            cozy={`${GAMES.length} little games made from real food numbers. Play one before dinner, use it at dinner.`} />
-        </p>
+        <div className="rl-head-titlerow"><h1 className="rl-head-title"><W real="The Relish Arcade" cozy="The Relish Arcade!" /></h1>{aboutButton}</div>
+        {aboutText}
       </header>
       <main id="pk-main" className="pk-main">
         <div className="rl-tabs pk-tabs" role="tablist" aria-label="Game types" data-group="tabs" onKeyDown={onKey}>
@@ -187,7 +186,7 @@ function Finish({ g, result, onAgain }) {
       )}
       {d?.enabled && (
         <aside className="pk-fin-coach">
-          <p><b>Games teach the facts. A person helps them stick.</b> {d.name} turns this into your own week: your kitchen, your schedule, your bad Tuesdays.</p>
+          <p>{d.name} turns this into your own week: your kitchen, your schedule, your bad Tuesdays.</p>
           <a className="rl-btn" href={d.cta.href}>{d.cta.label}</a>
           <small>{d.fineprint}</small>
         </aside>
@@ -224,7 +223,7 @@ function Frame({ g }) {
         <header className="pk-frame-head">
           <GamePic g={g} className="pk-frame-img" />
           <div>
-            <p className="rl-head-kicker">Arcade · {g.genre}</p>
+            <p className="rl-head-kicker">{g.genre}</p>
             <h1 className="pk-frame-title">{g.title}</h1>
           </div>
         </header>
@@ -265,7 +264,7 @@ function Prize() {
   return (
     <Shell title="Your pantry poster">
       <main id="pk-main" className="pk-poster-wrap">
-        {!all && <p className="pk-locked">Fill the sticker book to unlock this poster. You can peek, though.</p>}
+        {!all && <p className="pk-locked">Fill the sticker book to unlock this poster.</p>}
         <article className={`pk-poster${all ? "" : " is-peek"}`}>
           <header>
             <p className="rl-head-kicker">Relish · pantry poster</p>

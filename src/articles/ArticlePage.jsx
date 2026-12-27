@@ -113,7 +113,7 @@ function Game({ game, slug }) {
   const G = GAMES[game.type];
   if (!G) return null;
   return (
-    <Fold title={game.title || "Try it"} preview="A short, ungraded game built on the food tables." icon={<WorldIcon name="play" size={20} />} className="ar2-game" level={3}>
+    <Fold title={game.title || "Try it"} preview="Ungraded." icon={<WorldIcon name="play" size={20} />} className="ar2-game" level={3}>
       <Suspense fallback={<p className="ar2-fine">Loading…</p>}><div className="ar2-gm"><G id={`${game.type}-${slug}`} {...game} /></div></Suspense>
     </Fold>
   );
@@ -192,7 +192,7 @@ export default function ArticlePage() {
       </header>
       {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 
-      {a.arc ? <><Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} /><p className="ar2-more"><W real="The detail, with every source" cozy="Want the whole story? Open any part" /></p></> : skim.length > 0 && (
+      {a.arc ? <Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} /> : skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">
           <h2 id="ar2-skim-t">The 10-second version</h2>
           <ul>{skim.map((x, i) => <li key={i}>{x}</li>)}</ul>
@@ -229,7 +229,7 @@ export default function ArticlePage() {
           <summary>More from this article <small>{[cpCount > 0 && "check yourself", "take it with you", "ask", refs.length > 0 && "sources"].filter(Boolean).join(" · ")}</small></summary>
         {cpCount > 0 && (
           <Fold id="check" icon={<WorldIcon name="check" size={20} />} title={a.checkpoint.title || "Check yourself"}
-            preview={{ real: `${cpCount} questions, with answers and sources.`, cozy: `${cpCount} quick ones. Answers and sources inside.` }}>
+            preview={{ real: `${cpCount} questions`, cozy: `${cpCount} quick ones` }}>
             <Checkpoint cp={a.checkpoint} />
           </Fold>
         )}
@@ -238,7 +238,7 @@ export default function ArticlePage() {
         </Fold>
         <TalkEnd a={a} />
         {refs.length > 0 && (
-          <Fold id="sources" icon={<WorldIcon name="source" size={20} />} title={`Sources (${refs.length})`} preview="Every study and guideline this article cites.">
+          <Fold id="sources" icon={<WorldIcon name="source" size={20} />} title={`Sources (${refs.length})`}>
             <ol className="ar2-sources">{refs.map(([id, r]) => <li key={id}><Src src={r} rest={restOn(a, r.url)} /></li>)}</ol>
           </Fold>
         )}

@@ -59,7 +59,7 @@ export default function MoreOrLess({ id = "more-or-less", nutrients = Object.key
 
   return (
     <section className="gm gm-mol" aria-labelledby={`gm-${id}-t`}>
-      <span className="gm-kicker">Mini-game · {done ? "done" : `${i + 1} of ${rounds.length}`}</span>
+      {!done && <span className="gm-kicker">{i + 1} of {rounds.length}</span>}
       <h2 id={`gm-${id}-t`} className="gm-title">{title}</h2>
       {!done && r && (
         <>

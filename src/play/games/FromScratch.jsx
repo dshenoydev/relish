@@ -482,7 +482,7 @@ export default function FromScratch({ onFinish }) {
           {ticket && <OrderPanel s={s} o={ORDERS.find((x) => x.id === ticket)} dispatch={dispatch} onClose={() => setTicket(null)} />}
 
           <div className="fs-kitchen" data-group="counter">
-            <h3 className="fs-h">Kitchen <small>drop food on a station to cook it; stack two things on the worktop to combine them</small></h3>
+            <h3 className="fs-h">Kitchen</h3>
             <div className="fs-surface">
               <div className="fs-rack" role="group" aria-label="Stations">
                 {stations.map((sv) => {

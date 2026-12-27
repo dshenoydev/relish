@@ -2,6 +2,7 @@
 // real per-100 g nutrients pour into five glass meters. Every number on screen comes from kit/food.js; the meter
 // targets are derived from the same numbers (see `targetsFor`). Rules for games: docs/play.md.
 import { useEffect, useMemo, useRef, useState } from "react";
+import Info from "../../ui/Info.jsx";
 import { AnimatePresence, motion, useAnimationControls } from "framer-motion";
 import { useReducedMotion } from "../../story/motion";
 import { FOODS, value, fmt, UNITS, NUTRIENT_LABEL, NUTRIENT_COLOR, DECK_SOURCE } from "../kit/food";
@@ -486,10 +487,11 @@ export default function ThaliMatch({ onFinish }) {
         </div>
       </div>
 
-      <p className="tm-note">
-        Each meter's target is what {perFood} tiles of every food on this thali would pour in. A cleared tile adds that food's
-        real numbers per 100 g. These are game points, not daily needs.
-      </p>
+      <div className="tm-note">
+        Game points, not daily needs.{" "}
+        <Info about="the meters">Each meter's target is what {perFood} tiles of every food on this thali would pour in. A cleared tile adds that food's
+        real numbers per 100 g.</Info>
+      </div>
       <p className="tm-source">
         {DECK_SOURCE.text} Values are per 100 g; dry dals and grains are weighed uncooked.{" "}
         {DECK_SOURCE.links.map((l, i) => (

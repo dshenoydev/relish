@@ -36,7 +36,6 @@ export default function ShopExport({ cp, id, ui }) {
   const g = useGarden();
   const [from, setFrom] = useState("plan");
   const [fire, setFire] = useState(0);
-  const [saved, setSaved] = useState(false);
   const b = model.plan?.batches?.[0];
   const rows = useMemo(() => (from === "meals" || !b ? mealsWeekRows(s.pattern) : shopRows(b)), [from, b, s.pattern]);
   const left = rows.filter((r) => !g.have[r.id]);
@@ -85,9 +84,8 @@ export default function ShopExport({ cp, id, ui }) {
       <Fold icon="share" title={cp.takeTitle || "Send the list"} preview={cp.takePreview} className="st-fold st-take" level={4}>
         <ExportRow ids={SHOP_TARGETS} ui={ui} icons={EXPORT_ICONS}
           getPayload={() => ({ title, text: shopText(left, title), items: left, slug: "relish-shopping-list" })}
-          onDone={() => { plant(id, "fruit"); stash("shop", { title, text: shopText(left, title), kind: "shop" }); setFire((f) => f + 1); setSaved(true); }} />
+          onDone={() => { plant(id, "fruit"); stash("shop", { title, text: shopText(left, title), kind: "shop" }); setFire((f) => f + 1); }} />
       </Fold>
-      {saved && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.exportDone}</p>}
     </CheckpointCard>
   );
 }

@@ -24,7 +24,6 @@ export default function MealsExport({ cp, id, ui }) {
   const reduced = useReducedMotion();
   const [pick, setPick] = useState(null);
   const [fire, setFire] = useState(0);
-  const [saved, setSaved] = useState(false);
   const f = cp.formats || {};
   const labels = { notion: f.notion, md: f.markdown || f.md, csv: f.csv, ics: f.ics, gcal: f.gcal, print: f.print };
   const cur = pick || byPattern(s.pattern);
@@ -76,9 +75,8 @@ export default function MealsExport({ cp, id, ui }) {
       </div>
       <Fold icon="download" title={cp.takeTitle || "Take them with you"} preview={cp.takePreview} className="st-fold st-take" level={4}>
         <ExportRow ids={MEAL_TARGETS} ui={ui} getPayload={() => payload} labels={labels} icons={EXPORT_ICONS}
-          onDone={() => { plant(id, "fruit"); stash("meals", { title, text: payload.markdown, markdown: payload.markdown, html: payload.html, kind: "meals" }); setFire((f) => f + 1); setSaved(true); }} />
+          onDone={() => { plant(id, "fruit"); stash("meals", { title, text: payload.markdown, markdown: payload.markdown, html: payload.html, kind: "meals" }); setFire((f) => f + 1); }} />
       </Fold>
-      {saved && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.exportDone}</p>}
     </CheckpointCard>
   );
 }

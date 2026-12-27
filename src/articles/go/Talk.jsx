@@ -35,7 +35,7 @@ export function TalkChoice({ a, where = "start" }) {
   return (
     <div className={`go-talk is-${where}`}>
       <label><input type="checkbox" checked={on} onChange={(e) => setTalk(a.slug, e.target.checked)} />
-        <span><b>Talk with {first} after this</b><small>Optional. At the end of the article we'll point you to her. Nothing is sent now.</small></span></label>
+        <span><b>Talk with {first} after this</b><small>Optional. Nothing is sent now.</small></span></label>
       {!BOOKING && <Placeholder />}
     </div>
   );
@@ -68,7 +68,6 @@ export function TalkEnd({ a }) {
       {on ? (
         <section ref={card} tabIndex={-1} className="go-talk-end" aria-labelledby="go-talk-t">
           {help ? <HelpCard kind={help} /> : a.sensitive && a.careLine ? <p className="go-talk-care"><b>First, if you need help now:</b> {a.careLine}</p> : null}
-          <p className="go-kicker">You asked for this</p>
           <h2 id="go-talk-t" className="go-title">Talk with {first}</h2>
           {BOOKING
             ? <a className="rl-btn" href={BOOKING} target="_blank" rel="noopener noreferrer">Open {first}'s booking page <Icon name="external" size={15} /></a>

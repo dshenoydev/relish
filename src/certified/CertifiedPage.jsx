@@ -108,7 +108,7 @@ function Keep({ state, setState }) {
   };
   return (
     <>
-      <p>Your ticks and notes stay in this browser. We can't see them. To use another phone or computer, save a file here and open it there.</p>
+      <p>Your ticks and notes stay in this browser. To use another phone or computer, save a file here and open it there.</p>
       <div className="ct-keep">
         <button type="button" onClick={out}><Icon name="download" size={18} /> Save a file</button>
         <button type="button" onClick={() => file.current.click()}><Icon name="share" size={18} /> Open a file</button>
@@ -189,7 +189,7 @@ export default function CertifiedPage() {
             </Fold>
           </div>
         </section>
-        <p className="ct-more">Five countries are here: the United States, the United Kingdom, India, Australia and Ireland. Canada is held back: the bodies that run it ask AI tools not to read their sites, so we did not.</p>
+        <p className="ct-more">Canada is held back: the bodies that run it ask AI tools not to read their sites, so we did not.</p>
       </main>
     </div>
   );

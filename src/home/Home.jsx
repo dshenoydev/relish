@@ -9,7 +9,6 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
-import KitchenShelf from "../ui/Kitchen.jsx";
 import Peek from "./Peek.jsx";
 import BasketStory from "../basket/BasketStory.jsx";
 import "./home.css";
@@ -33,6 +32,8 @@ const HOW = [
     { real: "Relish sells no supplements and runs no ads.", cozy: "No pills, no powders, no ads. Just food." }],
   ["bowl", { real: "Whole foods, South Asian kitchens first", cozy: "Dal, rice, roti, sabzi first" },
     { real: "Advice starts from the food already in your kitchen.", cozy: "We start from what's already in your kitchen." }],
+  ["user", { real: "Search stays private", cozy: "Your searches are yours" },
+    { real: "What you type in the search box is matched in your own browser.", cozy: "What you type in the search box is matched right here, in your browser." }],
 ];
 
 function EntryCard({ to, title, line, order }) {
@@ -59,13 +60,10 @@ export default function Home() {
       <main>
         <header className="rl-wrap home-head">
           <h1 className="home-title"><W real="Whole foods, explained with evidence." cozy="Eating well, explained like your older sister would." /></h1>
-          <p className="home-lede"><W real="Short reads, a nutrient guide and a plate builder; every claim cited, no supplements, no ads."
-            cozy="Bite-sized reads, friendly nutrient notes and a plate to play with; every claim sourced, no supplements, no ads." /></p>
           <FinderBox className="home-search" />
           <p className="home-tour-row"><button type="button" className="rl-btn home-tour" onClick={() => window.dispatchEvent(new Event("relish:tour-replay"))}>Take the tour</button></p>
         </header>
 
-        <div className="rl-wrap"><KitchenShelf /></div>
         <BasketStory />
         <section className="rl-wrap" aria-label="Start here">
           <div className="home-grid">

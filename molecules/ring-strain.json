@@ -1,0 +1,842 @@
+{
+ "id": "ring-strain",
+ "term": "Ring strain",
+ "aliases": [
+  "ring strain energy",
+  "strain energy",
+  "angle strain",
+  "torsional strain",
+  "strained ring",
+  "strained rings"
+ ],
+ "kind": "body",
+ "short": "The extra energy a ring carries because closing the loop forces its bonds into angles and positions they would not choose.",
+ "why": "It explains why nature builds with five- and six-membered rings: sugars, steroids, DNA's ribose. Three- and four-membered rings are rare, and where they occur they are the reactive part, as in penicillin.",
+ "how": "A carbon with four single bonds wants them 109.5 degrees apart and staggered against its neighbours' bonds. A triangle forces 60 degrees; a square about 88 to 90. Bent away from the ideal, the orbitals overlap poorly and the bonds are weaker. Flat rings also line bonds up with their neighbours. Burning the ring shows the cost: heat per CH2 falls from 156.2 kcal/mol (three carbons) to 147.0 (six).",
+ "elsewhere": "By analogy, a bent bow stores energy the same way and releases it when the string is cut. Epoxides, three-membered rings with an oxygen, are opened like this in industrial chemistry.",
+ "terms": [
+  "bond-angle",
+  "tetrahedral-carbon",
+  "sigma-bond",
+  "atomic-orbital",
+  "cyclopropane",
+  "bond-energy",
+  "electron",
+  "ch2-methylene",
+  "cyclohexane",
+  "five-carbon-ring",
+  "cyclobutane",
+  "chair-conformation",
+  "pyranose",
+  "furanose",
+  "steroid",
+  "penicillin",
+  "dna",
+  "epoxide",
+  "combustion",
+  "calorie",
+  "kilojoule-per-mole",
+  "antibiotic"
+ ],
+ "sources": [
+  {
+   "label": "LibreTexts, Organic Chemistry (Morsch et al.) 4.3: Stability of Cycloalkanes, Ring Strain (CC BY-SA 4.0)",
+   "href": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(Morsch_et_al.)/04:_Organic_Compounds_-_Cycloalkanes_and_their_Stereochemistry/4.03:_Stability_of_Cycloalkanes_-_Ring_Strain",
+   "read": "FULL",
+   "quote": "Cyclopropane n = 3 468.7 156.2 27.6",
+   "cache": "sources-cache/libretexts-morsch-4-03-ring-strain.txt"
+  },
+  {
+   "label": "LibreTexts, Organic Chemistry (Morsch et al.) 4.4: Conformations of Cycloalkanes (CC BY-SA 4.0)",
+   "href": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(Morsch_et_al.)/04:_Organic_Compounds_-_Cycloalkanes_and_their_Stereochemistry/4.04:_Conformations_of_Cycloalkanes",
+   "read": "FULL",
+   "quote": "Cyclopentane has very little angle strain (the angles of a pentagon are 108º), but its eclipsing strain would be large (about 40 kJ/mol) if it remained planar.",
+   "cache": "sources-cache/libretexts-morsch-4-04-conformations.txt"
+  },
+  {
+   "label": "Wikipedia: Ring strain",
+   "href": "https://en.wikipedia.org/wiki/Ring_strain",
+   "read": "FULL",
+   "quote": "Ring strain results from a combination of angle strain, conformational strain or Pitzer strain (torsional eclipsing interactions), and transannular strain, also known as van der Waals strain or Prelog strain.",
+   "cache": "sources-cache/wiki-Ring_strain.txt"
+  },
+  {
+   "label": "Wikipedia: Cyclohexane conformation",
+   "href": "https://en.wikipedia.org/wiki/Cyclohexane_conformation",
+   "read": "PART",
+   "quote": "The internal angles of a regular, flat hexagon are 120°, while the preferred angle between successive bonds in a carbon chain is about 109.5°",
+   "cache": "sources-cache/wiki-Cyclohexane_conformation.txt"
+  },
+  {
+   "label": "Wikipedia: Cyclohexane",
+   "href": "https://en.wikipedia.org/wiki/Cyclohexane",
+   "read": "FULL",
+   "quote": "The new conformation puts the carbons at an angle of 109.5°.",
+   "cache": "sources-cache/wiki-Cyclohexane.txt"
+  },
+  {
+   "label": "Wikipedia: Cyclopropane",
+   "href": "https://en.wikipedia.org/wiki/Cyclopropane",
+   "read": "FULL",
+   "quote": "The C-C distances are 151 pm versus 153-155 pm.",
+   "cache": "sources-cache/wiki-Cyclopropane.txt"
+  },
+  {
+   "label": "Wikipedia: Strain (chemistry)",
+   "href": "https://en.wikipedia.org/wiki/Strain_(chemistry)",
+   "read": "PART",
+   "quote": "ΔfH° for cyclohexane is -29.9 kcal mol−1 while ΔfH° for methylcyclopentane is -25.5 kcal mol−1",
+   "cache": "sources-cache/wiki-Strain_chemistry.txt"
+  },
+  {
+   "label": "Wikipedia: Cycloalkane",
+   "href": "https://en.wikipedia.org/wiki/Cycloalkane",
+   "read": "PART",
+   "quote": "Cycloalkanes with high angle strain, such as cyclopropane, have weaker C–C bonds, promoting ring-opening reactions.",
+   "cache": "sources-cache/wiki-Cycloalkane.txt"
+  },
+  {
+   "label": "Wikipedia: Cyclobutane",
+   "href": "https://en.wikipedia.org/wiki/Cyclobutane",
+   "read": "FULL",
+   "quote": "Cyclobutane photo dimers (CPD) are formed by photochemical reactions that result in the coupling of the C=C double bonds of pyrimidines.",
+   "cache": "sources-cache/wiki-Cyclobutane.txt"
+  },
+  {
+   "label": "Wikipedia: Cyclopentane",
+   "href": "https://en.wikipedia.org/wiki/Cyclopentane",
+   "read": "FULL",
+   "quote": "This means that the average C-C-C angle is less than 108°.",
+   "cache": "sources-cache/wiki-Cyclopentane.txt"
+  },
+  {
+   "label": "LibreTexts, Organic Chemistry (Morsch et al.) 4.5: Conformations of Cyclohexane (CC BY-SA 4.0)",
+   "href": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(Morsch_et_al.)/04:_Organic_Compounds_-_Cycloalkanes_and_their_Stereochemistry/4.05:_Conformations_of_Cyclohexane",
+   "read": "PART",
+   "quote": "the carbon-carbon ring bonds are able to assume bonding angles of ~111o which is very near the optimal tetrahedral 109.5o",
+   "cache": "sources-cache/libretexts-morsch-4-05-cyclohexane.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "structure",
+  "src": "media/ring-strain/pubchem-6351-cyclopropane-3d.sdf",
+  "alt": "A cyclopropane molecule you can turn: three carbons in a flat triangle, two hydrogens on each.",
+  "credit": "PubChem CID 6351 (cyclopropane). The 3D shape is PubChem's computed conformer, not a measured structure.",
+  "licence": "PubChem record data (NCBI, public domain)",
+  "page": "https://pubchem.ncbi.nlm.nih.gov/compound/6351",
+  "computed": true,
+  "parts": [
+   {
+    "label": "Three-carbon ring",
+    "card": "cyclopropane"
+   }
+  ]
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "Energy stored in a ring because its bond angles and bond positions are forced away from what the atoms prefer.",
+    "body": [
+     "Ring strain is a kind of instability. It appears when the bonds in a ring cannot take their normal angles or positions because the ring holds them in place. It is counted as energy: how much higher the ring sits than the same atoms would in an unstrained chain.",
+     "It has two main parts in small rings. Angle strain: the [[bond-angle|bond angles]] are squeezed below what a [[tetrahedral-carbon|tetrahedral carbon]] wants. Torsional strain: bonds on neighbouring carbons are lined up (eclipsed) instead of staggered."
+    ],
+    "media": [
+     {
+      "kind": "structure",
+      "src": "media/ring-strain/pubchem-6351-cyclopropane-3d.sdf",
+      "alt": "Cyclopropane.",
+      "credit": "PubChem CID 6351 (cyclopropane). The 3D shape is PubChem's computed conformer, not a measured structure.",
+      "licence": "PubChem record data (NCBI, public domain)",
+      "page": "https://pubchem.ncbi.nlm.nih.gov/compound/6351",
+      "computed": true,
+      "caption": "Three carbons: 60 degree angles, every C-H bond lined up with its neighbour."
+     },
+     {
+      "kind": "structure",
+      "src": "media/ring-strain/pubchem-9250-cyclobutane-3d.sdf",
+      "alt": "Cyclobutane.",
+      "credit": "PubChem CID 9250 (cyclobutane). The 3D shape is PubChem's computed conformer, not a measured structure.",
+      "licence": "PubChem record data (NCBI, public domain)",
+      "page": "https://pubchem.ncbi.nlm.nih.gov/compound/9250",
+      "computed": true,
+      "caption": "Four carbons: folded a little, angles about 88 degrees."
+     },
+     {
+      "kind": "structure",
+      "src": "media/ring-strain/pubchem-9253-cyclopentane-3d.sdf",
+      "alt": "Cyclopentane.",
+      "credit": "PubChem CID 9253 (cyclopentane). The 3D shape is PubChem's computed conformer, not a measured structure.",
+      "licence": "PubChem record data (NCBI, public domain)",
+      "page": "https://pubchem.ncbi.nlm.nih.gov/compound/9253",
+      "computed": true,
+      "caption": "Five carbons: nearly the right angle, puckered to stop bonds lining up."
+     },
+     {
+      "kind": "structure",
+      "src": "media/ring-strain/pubchem-8078-cyclohexane-3d.sdf",
+      "alt": "Cyclohexane.",
+      "credit": "PubChem CID 8078 (cyclohexane). The 3D shape is PubChem's computed conformer, not a measured structure.",
+      "licence": "PubChem record data (NCBI, public domain)",
+      "page": "https://pubchem.ncbi.nlm.nih.gov/compound/8078",
+      "computed": true,
+      "caption": "Six carbons: the chair, close to the right angle and fully staggered."
+     }
+    ],
+    "refs": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why bent bonds cost energy",
+    "skim": "A bond is strongest when the two orbitals point straight at each other; a small ring makes them meet at a slant.",
+    "body": [
+     "A [[sigma-bond|sigma bond]] forms where two [[atomic-orbital|orbitals]] overlap head-on. A carbon with four single bonds points its orbitals 109.5 degrees apart. In a three-ring the carbons sit at 60 degrees, so the orbitals cannot point at each other. They overlap at a slant, in bent 'banana' bonds, and hold less tightly.",
+     "The number shows it. A ring C-C bond in [[cyclopropane|cyclopropane]] takes 255 kJ/mol to break; a C-C bond in open-chain propane takes 370. See [[bond-energy|bond energy]].",
+     "Torsional strain is separate. A molecule sits higher in energy when bonds on neighbouring carbons line up (eclipsed) than when they are staggered. In ethane the difference is about 2.9 kcal/mol. A flat ring lines up every pair, so rings of four or more carbons pucker, even when that squeezes the angles a little more.",
+     "Why eclipsed is worse is still argued. It was first put down to crowding between the hydrogens, but they are too small for that. Newer work points to a stabilising sharing of [[electron|electrons]] between neighbouring bonds that only the staggered form allows."
+    ],
+    "refs": [
+     1,
+     2,
+     6
+    ]
+   },
+   {
+    "id": "compare",
+    "title": "Three, four, five and six carbons in one chart",
+    "skim": "Strain is 27.6 and 26.4 kcal/mol for three- and four-carbon rings, 6.5 for five, 0.0 for six: a cliff between four and five, a small step between five and six.",
+    "body": [
+     "How it is measured: burn each ring completely and divide the heat by the number of [[ch2-methylene|CH2 groups]] (a carbon with two hydrogens). Every CH2 burns to the same products, so a CH2 that releases more heat started higher. At 25 °C the values are 156.2, 153.6, 148.3 and 147.0 kcal/mol for rings of three, four, five and six.",
+     "An unstrained CH2 in a long chain gives 147.0. [[cyclohexane|Cyclohexane]] matches it exactly: strain 0.0. The [[five-carbon-ring|five-carbon ring]] is 1.3 above per CH2, 6.5 in total. [[cyclobutane|Cyclobutane]] totals 26.4 and cyclopropane 27.6.",
+     "Angles explain most of it. Flat polygons have 60, 90, 108 and 120 degrees. Three and four are far below 109.5. Five is almost right but must pucker to unstagger its bonds. Six is too wide when flat, and puckering into the [[chair-conformation|chair]] cures both problems at once.",
+     "Sources differ a little. Wikipedia lists 29, 26.3, 7.4 and 1.3 kcal/mol for the same four rings. The order and the cliff do not change."
+    ],
+    "refs": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "media": [
+     {
+      "kind": "interactive",
+      "src": "media/ring-strain/ring-chart.html",
+      "height": 640,
+      "alt": "Three small charts for rings of three to six carbons: bond angles against the preferred tetrahedral angle, total ring strain, and heat of combustion per CH2.",
+      "caption": "Angles, strain and heat of combustion for rings of three to six carbons.",
+      "credit": "Drawn by Relish from the numbers in this card; tap a mark for its source.",
+      "licence": "Relish drawing; data as cited",
+      "computed": true
+     }
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it matters",
+    "skim": "Nature's common rings are the low-strain sizes; high-strain rings turn up where a molecule needs to react.",
+    "body": [
+     "Six-membered rings are by far the most common in nature and five-membered rings come second. Sugars use both sizes ([[pyranose|pyranose]] and [[furanose|furanose]]); a [[steroid|steroid]] has three six-rings and one five-ring.",
+     "Small rings are spring-loaded. Break one bond and the ring opens, releasing energy as the bonds return to tetrahedral angles. The action of [[penicillin|penicillin]] and of the [[antibiotic|antibiotic]] fosfomycin depends largely on the reactivity of their four- and three-membered rings.",
+     "Ultraviolet light can join two neighbouring bases in [[dna|DNA]] through a [[cyclobutane|cyclobutane]] ring. And [[epoxide|epoxides]], three-membered rings holding an oxygen, are opened on a large scale in industry."
+    ],
+    "refs": [
+     0,
+     1,
+     2,
+     8
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "If carbon preferred 60 or 90 degree angles, small rings would be the stable ones and biology's ring sizes would be different.",
+    "body": [
+     "The preferred ring sizes follow from one number, the 109.5 degree angle of a carbon with four single bonds. Rings whose atoms can reach that angle while staying staggered are cheap; the rest pay.",
+     "One carbon makes a measurable difference. Methylcyclopentane and cyclohexane have the same atoms and the same number of bonds, yet the five-ring compound sits 4.4 kcal/mol higher (heats of formation -25.5 against -29.9 kcal/mol).",
+     "Strain does not always forbid a ring; it sets its price. Three-membered rings exist and are well studied. They are simply readier to open."
+    ],
+    "refs": [
+     6,
+     1,
+     7
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Heat of combustion of cyclopropane, whole molecule",
+    "value": 468.7,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated",
+    "ref": 0,
+    "quote": "Cyclopropane n = 3 468.7 156.2 27.6"
+   },
+   {
+    "what": "Heat of combustion of cyclopropane per CH2 group",
+    "value": 156.2,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated",
+    "ref": 0,
+    "quote": "Cyclopropane n = 3 468.7 156.2 27.6"
+   },
+   {
+    "what": "Total ring strain of cyclopropane",
+    "value": 27.6,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated; relative to a long open chain at 147.0 per CH2",
+    "ref": 0,
+    "quote": "Cyclopropane n = 3 468.7 156.2 27.6"
+   },
+   {
+    "what": "Heat of combustion of cyclobutane, whole molecule",
+    "value": 614.3,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated",
+    "ref": 0,
+    "quote": "Cyclobutane n = 4 614.3 153.6 26.4"
+   },
+   {
+    "what": "Heat of combustion of cyclobutane per CH2 group",
+    "value": 153.6,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated",
+    "ref": 0,
+    "quote": "Cyclobutane n = 4 614.3 153.6 26.4"
+   },
+   {
+    "what": "Total ring strain of cyclobutane",
+    "value": 26.4,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated; relative to a long open chain at 147.0 per CH2",
+    "ref": 0,
+    "quote": "Cyclobutane n = 4 614.3 153.6 26.4"
+   },
+   {
+    "what": "Heat of combustion of cyclopentane, whole molecule",
+    "value": 741.5,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated",
+    "ref": 0,
+    "quote": "Cyclopentane n = 5 741.5 148.3 6.5"
+   },
+   {
+    "what": "Heat of combustion of cyclopentane per CH2 group",
+    "value": 148.3,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated",
+    "ref": 0,
+    "quote": "Cyclopentane n = 5 741.5 148.3 6.5"
+   },
+   {
+    "what": "Total ring strain of cyclopentane",
+    "value": 6.5,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated; relative to a long open chain at 147.0 per CH2",
+    "ref": 0,
+    "quote": "Cyclopentane n = 5 741.5 148.3 6.5"
+   },
+   {
+    "what": "Heat of combustion of cyclohexane, whole molecule",
+    "value": 882.1,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated",
+    "ref": 0,
+    "quote": "Cyclohexane n = 6 882.1 147.0 0.0"
+   },
+   {
+    "what": "Heat of combustion of cyclohexane per CH2 group",
+    "value": 147.0,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated",
+    "ref": 0,
+    "quote": "Cyclohexane n = 6 882.1 147.0 0.0"
+   },
+   {
+    "what": "Total ring strain of cyclohexane",
+    "value": 0.0,
+    "unit": "kcal/mol",
+    "conditions": "from heats of combustion at 25 °C, LibreTexts table (after W. Reusch); phase not stated; relative to a long open chain at 147.0 per CH2",
+    "ref": 0,
+    "quote": "Cyclohexane n = 6 882.1 147.0 0.0"
+   },
+   {
+    "what": "Ring strain of cyclopropane per CH2 group",
+    "value": 9.2,
+    "unit": "kcal/mol",
+    "conditions": "our arithmetic from the LibreTexts table (total strain divided by number of CH2 groups); not a measurement: 27.6 / 3",
+    "ref": 0,
+    "quote": "Cyclopropane n = 3 468.7 156.2 27.6"
+   },
+   {
+    "what": "Ring strain of cyclobutane per CH2 group",
+    "value": 6.6,
+    "unit": "kcal/mol",
+    "conditions": "our arithmetic from the LibreTexts table (total strain divided by number of CH2 groups); not a measurement: 26.4 / 4",
+    "ref": 0,
+    "quote": "Cyclobutane n = 4 614.3 153.6 26.4"
+   },
+   {
+    "what": "Ring strain of cyclopentane per CH2 group",
+    "value": 1.3,
+    "unit": "kcal/mol",
+    "conditions": "our arithmetic from the LibreTexts table (total strain divided by number of CH2 groups); not a measurement: 6.5 / 5",
+    "ref": 0,
+    "quote": "Cyclopentane n = 5 741.5 148.3 6.5"
+   },
+   {
+    "what": "Ring strain of cyclohexane per CH2 group",
+    "value": 0.0,
+    "unit": "kcal/mol",
+    "conditions": "our arithmetic from the LibreTexts table (total strain divided by number of CH2 groups); not a measurement: 0.0 / 6",
+    "ref": 0,
+    "quote": "Cyclohexane n = 6 882.1 147.0 0.0"
+   },
+   {
+    "what": "C-C-C angle in cyclopropane",
+    "value": 60,
+    "unit": "degrees",
+    "conditions": "forced by the triangle; the ring is necessarily flat",
+    "ref": 1,
+    "quote": "The 60º bond angles are much smaller than the optimum 109.5º angles of a normal tetrahedral carbon atom"
+   },
+   {
+    "what": "Ideal angle for a carbon with four single bonds",
+    "value": 109.5,
+    "unit": "degrees",
+    "conditions": "tetrahedral angle, as stated by LibreTexts",
+    "ref": 1,
+    "quote": "The 60º bond angles are much smaller than the optimum 109.5º angles of a normal tetrahedral carbon atom"
+   },
+   {
+    "what": "Angle in a flat square ring",
+    "value": 90,
+    "unit": "degrees",
+    "conditions": "geometry of a flat square, as stated by Wikipedia",
+    "ref": 2,
+    "quote": "if cyclobutane were completely square planar, its bond angles would be 90° whereas tetrahedral 109.5° bond angles are expected."
+   },
+   {
+    "what": "Real C-C-C angle in puckered cyclobutane",
+    "value": 88,
+    "unit": "degrees",
+    "conditions": "LibreTexts' stated value (Wikipedia Ring strain also gives 88°); method not stated",
+    "ref": 1,
+    "quote": "This conformation relives some of the torsional strain but increases the angle strain because the ring bond angles decreases to 88o."
+   },
+   {
+    "what": "Fold of the cyclobutane ring out of the plane",
+    "value": 25,
+    "unit": "degrees",
+    "conditions": "'about 25º', LibreTexts; Wikipedia Cyclobutane also gives 25°",
+    "ref": 1,
+    "quote": "Cyclobutane reduces some bond-eclipsing strain by folding (the out-of-plane dihedral angle is about 25º)"
+   },
+   {
+    "what": "Angle in a flat regular pentagon",
+    "value": 108,
+    "unit": "degrees",
+    "conditions": "geometry of a flat pentagon, as stated by LibreTexts (the same page elsewhere says 'about 107')",
+    "ref": 1,
+    "quote": "Cyclopentane has very little angle strain (the angles of a pentagon are 108º), but its eclipsing strain would be large (about 40 kJ/mol) if it remained planar."
+   },
+   {
+    "what": "Eclipsing (torsional) strain cyclopentane would have if flat",
+    "value": 40,
+    "unit": "kJ/mol",
+    "conditions": "'about 40 kJ/mol', LibreTexts' stated estimate; method not stated",
+    "ref": 1,
+    "quote": "Cyclopentane has very little angle strain (the angles of a pentagon are 108º), but its eclipsing strain would be large (about 40 kJ/mol) if it remained planar."
+   },
+   {
+    "what": "Angle in a flat regular hexagon",
+    "value": 120,
+    "unit": "degrees",
+    "conditions": "geometry of a flat hexagon, as stated by Wikipedia",
+    "ref": 3,
+    "quote": "The internal angles of a regular, flat hexagon are 120°, while the preferred angle between successive bonds in a carbon chain is about 109.5°"
+   },
+   {
+    "what": "C-C-C angle in the cyclohexane chair",
+    "value": 109.5,
+    "unit": "degrees",
+    "conditions": "Wikipedia's stated value for the chair (the ideal tetrahedral figure); LibreTexts 4.5 gives about 111",
+    "ref": 4,
+    "quote": "The new conformation puts the carbons at an angle of 109.5°."
+   },
+   {
+    "what": "Strength of a ring C-C bond in cyclopropane",
+    "value": 255,
+    "unit": "kJ/mol",
+    "conditions": "LibreTexts' stated value; temperature and method not stated",
+    "ref": 1,
+    "quote": "weakens the C-C ring bonds (255 kJ/mol) when compared to C-C bonds in open-chain propane (370 kJ/mol)"
+   },
+   {
+    "what": "Strength of a C-C bond in open-chain propane",
+    "value": 370,
+    "unit": "kJ/mol",
+    "conditions": "LibreTexts' stated value; temperature and method not stated",
+    "ref": 1,
+    "quote": "weakens the C-C ring bonds (255 kJ/mol) when compared to C-C bonds in open-chain propane (370 kJ/mol)"
+   },
+   {
+    "what": "Ring strain of cyclopropane, in kilojoules",
+    "value": 115,
+    "unit": "kJ/mol",
+    "conditions": "LibreTexts 4.4 text; conditions not stated",
+    "ref": 1,
+    "quote": "Overall the ring strain in cyclobutane (110 kJ/mol) is slightly less than cyclopropane (115 kJ/mol)."
+   },
+   {
+    "what": "Ring strain of cyclobutane, in kilojoules",
+    "value": 110,
+    "unit": "kJ/mol",
+    "conditions": "LibreTexts 4.4 text; conditions not stated",
+    "ref": 1,
+    "quote": "Overall the ring strain in cyclobutane (110 kJ/mol) is slightly less than cyclopropane (115 kJ/mol)."
+   },
+   {
+    "what": "Ring strain of cyclopentane, in kilojoules",
+    "value": 26,
+    "unit": "kJ/mol",
+    "conditions": "LibreTexts 4.4 text; conditions not stated",
+    "ref": 1,
+    "quote": "Overall, cyclopentane has very little ring strain (26 kJ/mol) when compared to cyclopropane and cyclobutane."
+   },
+   {
+    "what": "Ring strain of cyclopropane, second source",
+    "value": 29,
+    "unit": "kcal/mol",
+    "conditions": "Wikipedia Ring strain list; conditions not stated (its Cyclopropane article says 27.6)",
+    "ref": 2,
+    "quote": "cyclopropane (29 kcal/mol), C3H6"
+   },
+   {
+    "what": "Ring strain of cyclobutane, second source",
+    "value": 26.3,
+    "unit": "kcal/mol",
+    "conditions": "Wikipedia Ring strain list; conditions not stated",
+    "ref": 2,
+    "quote": "cyclobutane (26.3 kcal/mol), C4H8"
+   },
+   {
+    "what": "Ring strain of cyclopentane, second source",
+    "value": 7.4,
+    "unit": "kcal/mol",
+    "conditions": "Wikipedia Ring strain list; conditions not stated",
+    "ref": 2,
+    "quote": "cyclopentane (7.4 kcal/mol), C5H10"
+   },
+   {
+    "what": "Ring strain of cyclohexane, second source",
+    "value": 1.3,
+    "unit": "kcal/mol",
+    "conditions": "Wikipedia Ring strain list; conditions not stated",
+    "ref": 2,
+    "quote": "cyclohexane (1.3 kcal/mol), C6H12"
+   },
+   {
+    "what": "Energy barrier between staggered and eclipsed ethane",
+    "value": 2.9,
+    "unit": "kcal/mol",
+    "conditions": "'approximately 2.9 kcal mol-1', barrier to rotation, Wikipedia's stated value",
+    "ref": 6,
+    "quote": "The barrier of rotation between staggered conformations of ethane is approximately 2.9 kcal"
+   },
+   {
+    "what": "Average C-C-C angle in puckered cyclopentane",
+    "value": 108,
+    "unit": "degrees (upper bound: 'less than 108')",
+    "conditions": "Wikipedia gives only this bound, no measured value",
+    "ref": 9,
+    "quote": "This means that the average C-C-C angle is less than 108°."
+   },
+   {
+    "what": "Heat of formation of cyclohexane",
+    "value": -29.9,
+    "unit": "kcal/mol",
+    "conditions": "standard heat of formation, Wikipedia's stated value; phase not stated",
+    "ref": 6,
+    "quote": "ΔfH° for cyclohexane is -29.9 kcal mol−1 while ΔfH° for methylcyclopentane is -25.5 kcal mol−1"
+   },
+   {
+    "what": "Heat of formation of methylcyclopentane",
+    "value": -25.5,
+    "unit": "kcal/mol",
+    "conditions": "standard heat of formation, Wikipedia's stated value; phase not stated",
+    "ref": 6,
+    "quote": "ΔfH° for cyclohexane is -29.9 kcal mol−1 while ΔfH° for methylcyclopentane is -25.5 kcal mol−1"
+   },
+   {
+    "what": "Energy gap, methylcyclopentane above cyclohexane",
+    "value": 4.4,
+    "unit": "kcal/mol",
+    "conditions": "our arithmetic, 29.9 - 25.5, from the two Wikipedia values; not a measurement",
+    "ref": 6,
+    "quote": "ΔfH° for cyclohexane is -29.9 kcal mol−1 while ΔfH° for methylcyclopentane is -25.5 kcal mol−1"
+   },
+   {
+    "what": "Reference heat of combustion per unstrained CH2, second source",
+    "value": 658.6,
+    "unit": "kJ/mol",
+    "conditions": "Wikipedia Ring strain; from an unstrained long-chain alkane; conditions not stated. Not the same convention as the 147.0 kcal/mol in the LibreTexts table",
+    "ref": 2,
+    "quote": "The value 658.6 kJ per mole is obtained from an unstrained long-chain alkane."
+   },
+   {
+    "what": "C-C-C angle in the cyclohexane chair, second source",
+    "value": 111,
+    "unit": "degrees",
+    "conditions": "'~111', LibreTexts 4.5; method not stated. Disagrees with Wikipedia Cyclohexane's 109.5",
+    "ref": 10,
+    "quote": "the carbon-carbon ring bonds are able to assume bonding angles of ~111o which is very near the optimal tetrahedral 109.5o"
+   }
+  ],
+  "chartData": [
+   {
+    "id": "flat-angle",
+    "title": "Angle the ring would have if it were a flat polygon",
+    "x": "ring size (number of carbons)",
+    "y": "internal angle of the flat polygon",
+    "unit": "degrees",
+    "rows": [
+     {
+      "label": "cyclopropane (3)",
+      "value": 60,
+      "ref": 1,
+      "note": "triangle; the real ring is flat too"
+     },
+     {
+      "label": "cyclobutane (4)",
+      "value": 90,
+      "ref": 2,
+      "note": "square"
+     },
+     {
+      "label": "cyclopentane (5)",
+      "value": 108,
+      "ref": 1,
+      "note": "pentagon; closest to 109.5"
+     },
+     {
+      "label": "cyclohexane (6)",
+      "value": 120,
+      "ref": 3,
+      "note": "hexagon; too wide, so the ring puckers"
+     }
+    ],
+    "wants": "One panel of a four-panel small-multiples chart (rings 3, 4, 5, 6 on x). Draw a horizontal reference line at 109.5 degrees labelled 'what carbon wants'.",
+    "drawn": true
+   },
+   {
+    "id": "real-angle",
+    "title": "Real C-C-C angle in the ring's preferred shape",
+    "x": "ring size (number of carbons)",
+    "y": "C-C-C angle",
+    "unit": "degrees",
+    "rows": [
+     {
+      "label": "cyclopropane (3)",
+      "value": 60,
+      "ref": 1,
+      "note": "flat triangle"
+     },
+     {
+      "label": "cyclobutane (4)",
+      "value": 88,
+      "ref": 1,
+      "note": "puckered 'butterfly', folded about 25 degrees"
+     },
+     {
+      "label": "cyclohexane (6)",
+      "value": 111,
+      "ref": 10,
+      "note": "chair; about 111 in LibreTexts 4.5, 109.5 in Wikipedia Cyclohexane"
+     }
+    ],
+    "wants": "Overlay on the flat-angle panel as filled dots (flat-polygon values as hollow dots). Cyclopentane's envelope: the only sourced statement is 'average C-C-C angle is less than 108 degrees' (Wikipedia Cyclopentane, source index for w-cyclopentane); draw a small downward arrow from 108 rather than a dot.",
+    "drawn": true
+   },
+   {
+    "id": "strain-total",
+    "title": "Total ring strain",
+    "x": "ring size (number of carbons)",
+    "y": "strain energy of the whole ring",
+    "unit": "kcal/mol",
+    "rows": [
+     {
+      "label": "cyclopropane (3)",
+      "value": 27.6,
+      "ref": 0,
+      "note": "115 kJ/mol in LibreTexts 4.4; Wikipedia lists 29 and 27.6"
+     },
+     {
+      "label": "cyclobutane (4)",
+      "value": 26.4,
+      "ref": 0,
+      "note": "110 kJ/mol in LibreTexts 4.4; Wikipedia lists 26.3"
+     },
+     {
+      "label": "cyclopentane (5)",
+      "value": 6.5,
+      "ref": 0,
+      "note": "26 kJ/mol in LibreTexts 4.4; Wikipedia lists 7.4"
+     },
+     {
+      "label": "cyclohexane (6)",
+      "value": 0.0,
+      "ref": 0,
+      "note": "Wikipedia lists 1.3"
+     }
+    ],
+    "wants": "Bars. The cliff between 4 and 5, and the small step between 5 and 6, are the story. Show the second-source values as small ticks so the disagreement is visible.",
+    "drawn": true
+   },
+   {
+    "id": "strain-per-ch2",
+    "title": "Ring strain per CH2 group",
+    "x": "ring size (number of carbons)",
+    "y": "strain per CH2",
+    "unit": "kcal/mol",
+    "rows": [
+     {
+      "label": "cyclopropane (3)",
+      "value": 9.2,
+      "ref": 0,
+      "note": "27.6 / 3, our arithmetic"
+     },
+     {
+      "label": "cyclobutane (4)",
+      "value": 6.6,
+      "ref": 0,
+      "note": "26.4 / 4, our arithmetic"
+     },
+     {
+      "label": "cyclopentane (5)",
+      "value": 1.3,
+      "ref": 0,
+      "note": "6.5 / 5, our arithmetic"
+     },
+     {
+      "label": "cyclohexane (6)",
+      "value": 0.0,
+      "ref": 0,
+      "note": "0.0 / 6"
+     }
+    ],
+    "wants": "Bars; label as computed from the table, not measured.",
+    "drawn": true
+   },
+   {
+    "id": "combustion-per-ch2",
+    "title": "Heat of combustion per CH2 group",
+    "x": "ring size (number of carbons)",
+    "y": "heat released per CH2 on burning",
+    "unit": "kcal/mol",
+    "rows": [
+     {
+      "label": "cyclopropane (3)",
+      "value": 156.2,
+      "ref": 0,
+      "note": "468.7 / 3"
+     },
+     {
+      "label": "cyclobutane (4)",
+      "value": 153.6,
+      "ref": 0,
+      "note": "614.3 / 4"
+     },
+     {
+      "label": "cyclopentane (5)",
+      "value": 148.3,
+      "ref": 0,
+      "note": "741.5 / 5"
+     },
+     {
+      "label": "cyclohexane (6)",
+      "value": 147.0,
+      "ref": 0,
+      "note": "882.1 / 6"
+     },
+     {
+      "label": "long open chain",
+      "value": 147.0,
+      "ref": 0,
+      "note": "reference: unstrained CH2"
+     }
+    ],
+    "wants": "Bars with a baseline drawn at 147.0 (unstrained CH2); the part of each bar above the line is the strain per CH2. Do not start the axis at zero without also showing the zoomed difference. State: 25 °C, LibreTexts table after W. Reusch.",
+    "drawn": true
+   },
+   {
+    "id": "cc-bond-strength",
+    "title": "Strength of a ring C-C bond, where a source gives it",
+    "x": "ring size (number of carbons)",
+    "y": "energy to break one C-C bond",
+    "unit": "kJ/mol",
+    "rows": [
+     {
+      "label": "cyclopropane ring C-C",
+      "value": 255,
+      "ref": 1,
+      "note": "LibreTexts' stated value"
+     },
+     {
+      "label": "propane C-C (open chain)",
+      "value": 370,
+      "ref": 1,
+      "note": "LibreTexts' stated value"
+     }
+    ],
+    "wants": "Two bars only. Ring C-C bond strengths for cyclobutane, cyclopentane and cyclohexane were not found; leave them out and say 'not found'.",
+    "drawn": true
+   }
+  ],
+  "notKnown": [
+   {
+    "text": "A measured C-C-C angle for cyclopentane's envelope shape. Wikipedia says only that the average is less than 108 degrees.",
+    "searched": "not found by reading LibreTexts Morsch 4.3 and 4.4, Wikipedia Ring strain, Wikipedia Cycloalkane and Wikipedia Cyclopentane"
+   },
+   {
+    "text": "Why eclipsed bonds cost energy (crowding, or loss of a stabilising electron sharing called hyperconjugation) is still debated.",
+    "searched": "Wikipedia Strain (chemistry), section Torsional strain"
+   },
+   {
+    "text": "Ring C-C bond strengths for cyclobutane, cyclopentane and cyclohexane. Only cyclopropane's (255 kJ/mol) was found.",
+    "searched": "not found by reading LibreTexts Morsch 4.4, Wikipedia Bond-dissociation energy (plain text; its tables were not retrievable) and Wikipedia Cyclobutane"
+   },
+   {
+    "text": "The two sources use different reference values for an unstrained CH2 (147.0 kcal/mol in the LibreTexts table, 658.6 kJ/mol in Wikipedia) and neither states its conditions fully. Strain values are differences inside one table, so compare within a table only.",
+    "searched": "LibreTexts Morsch 4.3 and Wikipedia Ring strain; the original combustion papers were not fetched"
+   },
+   {
+    "text": "The exact C-C-C angle of the cyclohexane chair: 109.5 degrees in Wikipedia Cyclohexane, about 111 in LibreTexts 4.5. The chart uses 111.",
+    "searched": "Wikipedia Cyclohexane; LibreTexts Morsch 4.5; no diffraction paper was fetched"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-A, independent second reader",
+   "date": "2026-12-26",
+   "verdict": "41 numbers and 22 chart rows read at the passage in the saved copy, none mis-transcribed; 4 fixes to wording, sourcing or marking",
+   "fixes": [
+    "chartData 'real-angle', cyclohexane row: 109.5 changed to 111 (LibreTexts 4.5), note names both sources. THE CHART MUST BE REDRAWN",
+    "bent bow labelled as an analogy in the text",
+    "marked antibiotic",
+    "chair angle wording softened from 'ideal/preferred' to 'close to' (sources differ: 109.5 and about 111)"
+   ],
+   "open": [
+    "the LibreTexts table does not state phase; its 147.0 kcal/mol per CH2 and Wikipedia's 658.6 kJ/mol are different conventions (not converted, not mixed)",
+    "strain values differ between sources by up to 1.4 kcal/mol (29 against 27.6 for cyclopropane; 7.4 against 6.5 for cyclopentane)",
+    "255 and 370 kJ/mol: the source states them without method or temperature",
+    "the lead must redraw ring-chart.html: real-angle cyclohexane is now 111"
+   ]
+  }
+ }
+}

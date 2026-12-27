@@ -74,3 +74,10 @@ html[data-calm="3"] .my-glyph { display: none; }
 .my-bins button[aria-pressed="true"]{outline:2px solid var(--rl-accent,#2f6b4f)}
 .my-bins b{font-size:1.5rem;line-height:1}
 .my-bins small{font-size:.8rem;opacity:.8}
+
+.my-deep{margin:8px 0}
+.my-deep-plain{font-size:1.05rem;margin:6px 0 10px}
+.my-steps{list-style:none;counter-reset:st;margin:8px 0;padding:0;display:grid;gap:6px}
+.my-steps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:2px 8px;padding:8px 10px;border:1px solid var(--rl-line,#d8d2c4);border-radius:10px;position:relative}
+.my-steps li::before{content:counter(st);grid-row:1/3;font-weight:700;color:var(--rl-accent,#2f6b4f)}
+.my-steps li:not(:last-child)::after{content:"↓";position:absolute;left:12px;bottom:-12px;font-size:.9rem;color:var(--rl-accent,#2f6b4f)}

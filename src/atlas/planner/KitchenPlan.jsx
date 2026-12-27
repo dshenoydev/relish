@@ -1,5 +1,6 @@
 // The practical layer of the plan builder: how you cook, who you feed, what you need, and how to take
 // the plan with you (Notion export, a Claude automation prompt, checklists with store links).
+import { heightText, weightText } from "../../ui/units.jsx";
 import { useMemo, useState } from "react";
 import { annotations, kitchenData, householdData, triageData, foodTable, has } from "../data";
 import { Refs, Chip, Fold } from "../ui";
@@ -113,7 +114,7 @@ export function KitchenOutputs({ s, set, plan, t, profile }) {
   const prompt = `You are my weekly meal-prep assistant. Set up a recurring task that emails me the day before each prep. Use my email and calendar connectors if they are available; if one is missing, tell me what to connect.
 
 ABOUT ME
-- ${profile.sex === "male" ? "Man" : "Woman"}, ${profile.age}, ${profile.weightKg} kg, ${profile.heightCm} cm. Goal: ${{ maintain: "hold steady", lean: "lean out slowly", gain: "build strength and muscle" }[profile.goal]}.
+- ${profile.sex === "male" ? "Man" : "Woman"}, ${profile.age}, ${weightText(profile.weightKg)}, ${heightText(profile.heightCm)}. Goal: ${{ maintain: "hold steady", lean: "lean out slowly", gain: "build strength and muscle" }[profile.goal]}.
 - Activities: ${profile.prototypes.map((p) => `${p.id} ${p.sessions}×/week, ${p.minutes} min, ${p.intensity}`).join("; ") || "none set"}.
 - Eats: ${profile.pattern}. Leave out: ${[...(profile.excludes || []), ...s.allergies].join(", ") || "nothing"}. ALLERGIES ARE STRICT: never suggest a dish or swap containing ${s.allergies.join(", ") || "(none listed)"}; check labels for hidden sources.
 - Flavours I love: ${[...s.flavors, ...ayurFlavors(s.dosha)].join(", ") || "anything"}. How I cook: ${COOK_TYPES.find((c) => c.id === s.cookType)?.label}.

@@ -2,7 +2,7 @@ import { spawn } from "node:child_process"; import fs from "node:fs"; import pat
 export const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 export async function open({w=390,h=844,mobile=w<700}={}){
   const port=9400+Math.floor(Math.random()*400);const dir=fs.mkdtempSync("C:/Temp/relish/v2/prof-");
-  const proc=spawn("C:/Program Files/Google/Chrome/Application/chrome.exe",["--headless=new","--use-angle=swiftshader",`--remote-debugging-port=${port}`,`--user-data-dir=${dir}`,"about:blank"],{stdio:"ignore"});
+  const proc=spawn("C:/Program Files/Google/Chrome/Application/chrome.exe",["--headless=new",`--remote-debugging-port=${port}`,`--user-data-dir=${dir}`,"about:blank"],{stdio:"ignore"});
   let url;for(let i=0;i<60&&!url;i++){await sleep(400);try{url=(await(await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=>t.type==="page")?.webSocketDebuggerUrl}catch{}}
   const ws=new WebSocket(url);await new Promise(r=>ws.addEventListener("open",r));let id=0;const pend=new Map();const errs=[];
   ws.addEventListener("message",e=>{const m=JSON.parse(e.data);if(m.id){pend.get(m.id)?.(m);pend.delete(m.id)}

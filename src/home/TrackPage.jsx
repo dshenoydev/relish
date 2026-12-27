@@ -26,7 +26,7 @@ export default function TrackPage({ id }) {
   return (
     <div className="rl-page track">
       <TopBar here="/articles" />
-      <PageHead icon={t.icon} kicker={{ real: "Choose your path", cozy: "Choose your path" }} title={{ real: t.name, cozy: t.name }} lede={{ real: t.point, cozy: t.point }} />
+      <PageHead keepLede icon={t.icon} kicker={{ real: "Choose your path", cozy: "Choose your path" }} title={{ real: t.name, cozy: t.name }} lede={{ real: t.point, cozy: t.point }} />
       <main className="rl-wrap track-main">
         <img className="track-art" src={`/articles/scene/track-${id}.webp`} alt="" width="1024" height="720" decoding="async" />
         {t.care && <p className="track-care"><Icon name="heart" size={20} /><span>{t.care} <Link to="/articles/is-this-binge-eating">Is this binge eating?</Link></span></p>}

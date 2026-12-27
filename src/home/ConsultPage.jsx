@@ -29,7 +29,7 @@ export default function ConsultPage() {
   return (
     <div className="rl-page consult">
       <TopBar here="/diya" />
-      <PageHead icon="calendar" kicker={{ real: "Work with Diya", cozy: "Work with Diya" }}
+      <PageHead keepLede icon="calendar" kicker={{ real: "Work with Diya", cozy: "Work with Diya" }}
         title={{ real: "Sign up for a free consultation", cozy: "Let's talk about your food" }}
         lede={{ real: "A one-to-one first conversation with Diya Shenoy. It costs nothing.", cozy: "A free first chat with Diya, just the two of you." }} />
       <main className="rl-narrow consult-main">

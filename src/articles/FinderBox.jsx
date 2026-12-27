@@ -114,9 +114,8 @@ export default function FinderBox({ value, onChange, results = true, initial = "
         <Icon name="search" size={20} />
         <input id={id} type="search" spellCheck={false} value={q} onChange={(e) => set(e.target.value)} onFocus={() => { setWant(true); setFocused(true); }} onBlur={() => setFocused(false)} autoFocus={autoFocus}
           placeholder={typed}
-          autoComplete="off" enterKeyHint="search" aria-describedby={id + "-n"} />
+          autoComplete="off" enterKeyHint="search" />
       </div>
-      <p id={id + "-n"} className="fd-note"><W real="Nothing you type leaves your browser." cozy="Nothing you type leaves your browser, promise." /></p>
       {results && (
         <FinderResults q={shown} m={m}>
           <p className="fd-none"><Link to={`/articles?q=${encodeURIComponent(shown.trim())}`}><W real="See every match in the library" cozy="See everything that matches" /></Link></p>

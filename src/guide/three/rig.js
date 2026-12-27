@@ -113,7 +113,7 @@ export function applyPose(ch, pose) {
   for (const [S, s] of [["L", -1], ["R", 1]]) {
     // pupils slide over the white; upper lid turns down, lower lid turns up, both about the eye's centre
     const pu = bones["pupil_" + S];
-    if (pu) pu.position.set(rest["pupil_" + S].p.x + f.lookX * 0.032, rest["pupil_" + S].p.y + f.lookY * 0.032, rest["pupil_" + S].p.z - (Math.abs(f.lookX) + Math.abs(f.lookY)) * 0.004);
+    if (pu) pu.position.set(rest["pupil_" + S].p.x + f.lookX * 0.032, rest["pupil_" + S].p.y + f.lookY * 0.032, rest["pupil_" + S].p.z + (Math.abs(f.lookX) + Math.abs(f.lookY)) * 0.013);
     const wink = S === "R" ? f.wink : 0;
     const top = bones["lidT_" + S], low = bones["lidB_" + S];
     if (top) top.rotation.x = -0.66 + Math.max(f.lid, wink) * 1.3;

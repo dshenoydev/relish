@@ -22,12 +22,12 @@ page.on("pageerror", (e) => errs.push(e.message));
 page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource|same key/.test(m.text())) errs.push(m.text()); });
 await page.setViewport({ width, height: width < 700 ? 844 : 900, deviceScaleFactor: 2, isMobile: width < 700, hasTouch: width < 700 });
 await page.evaluateOnNewDocument((world, motion) => {
-  try { localStorage.setItem("relish.world", world); if (!motion) localStorage.setItem("relish.still", "1"); localStorage.setItem("relish.guide.off", "1"); } catch { /* */ }
+  try { localStorage.setItem("relish.world", world); if (!motion) localStorage.setItem("relish.still", "1"); localStorage.setItem("relish.guide.off", "1"); localStorage.setItem("relish.tour.v1", JSON.stringify({ off: true })); } catch { /* */ }
 }, world, motion);
 if (motion) await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
 await page.goto(`${base}/articles/${slug}${motion ? "?motion=1" : ""}`, { waitUntil: "networkidle2", timeout: 90000 });
 await new Promise((r) => setTimeout(r, 2500));
-await page.evaluate(() => { document.querySelectorAll("details").forEach((d) => { d.open = true; }); });
+await page.evaluate(() => { document.querySelectorAll("details:not(.rl-menu)").forEach((d) => { d.open = true; }); });
 await new Promise((r) => setTimeout(r, 2500));
 const tag = `${slug}-${width}-${world}${motion ? "-motion" : ""}`;
 const strips = await page.$$(".pic");

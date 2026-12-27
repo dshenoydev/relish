@@ -11,6 +11,7 @@ import { EVENTS, PAGED } from "./events.js";
 import { BIGGER } from "./bigger.js";
 import SRC from "./bigger-sources.json";
 import "./festivities.css";
+import Info from "../ui/Info.jsx";
 
 
 // [[glossary-id|shown words]] in the text becomes a link to that term's card in the glossary (src/content/glossary.json)
@@ -40,10 +41,10 @@ function Index() {
       <header className="fz-head">
         <p className="fz-kick">Festivities</p>
         <h1>Festive food, lighter where it can be</h1>
-        <p className="fz-lede">One page per festival. The next one comes first. Each page says what the food means, gives a menu for a table, and sets a lighter version beside the traditional one, with what changed and what the change rests on.</p>
+        <div className="fz-lede"><Info about="these pages">One page per festival, the next one first. Each says what the food means, gives a menu, and sets a lighter version beside the traditional one, with what the change rests on.</Info></div>
       </header>
       <ul className="fz-list">
-        <li className="fz-item"><Link to="/festivities/why-bigger" className="fz-card fz-why"><b>{BIGGER.title}</b><span>A card: what the evidence shows, what is argued, and what nobody has measured. About five minutes.</span></Link></li>
+        <li className="fz-item"><Link to="/festivities/why-bigger" className="fz-card fz-why"><b>{BIGGER.title}</b><span>What the evidence shows, what is argued, what is unmeasured. About five minutes.</span></Link></li>
         {list.map((f) => {
           const open = PAGED.includes(f.id);
           return (
@@ -102,7 +103,6 @@ function Event({ id }) {
 
       <section className="fz-sec" aria-labelledby="fz-l">
         <h2 id="fz-l">What changed, and what it rests on</h2>
-        <p className="fz-small">A lighter version has to taste right. Each line says what the oil, sugar or salt was doing, what changes, and how strong the evidence is.</p>
         {e.lighter.map((l) => (
           <details key={l.what} className="fz-dd">
             <summary>{l.what}</summary>

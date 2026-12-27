@@ -247,7 +247,7 @@ export default function WorldMap({ nutrient, setNutrient, onOpenNutrient }) {
         <div className="season-notes">
           <h4>{MONTHS[month - 1]}: what the season is doing</h4>
           {showVitD && (
-            <p className="prose small">Hatched latitudes: the noon sun stays below 45°, your shadow is longer than you are, and skin makes little or no vitamin D. Slide the month and watch the line migrate.</p>
+            <p className="prose small">Hatched latitudes: the noon sun stays below 45°, your shadow is longer than you are, and skin makes little or no vitamin D.</p>
           )}
           {seasonNotes.length ? (
             <ul>
@@ -299,7 +299,7 @@ function NutrientChips({ ids, onOpenNutrient }) {
 }
 
 function DetailPanel({ sel, onClose, onOpenNutrient }) {
-  if (!sel) return <div className="dp dp-empty"><p className="prose small">Choose a mark on the map. Circles are places where geology, climate or ocean chemistry decide what is on the plate; dots are living things; diamonds are civilizations; triangles are populations whose genes changed the arithmetic.</p></div>;
+  if (!sel) return <div className="dp dp-empty"><p className="prose small">Circles: places. Dots: living things. Diamonds: civilizations. Triangles: genes that changed a need.</p></div>;
   const it = sel.item;
   const local = it._refs;
   let kicker, title, body;

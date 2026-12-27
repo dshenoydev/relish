@@ -135,8 +135,8 @@ export function MacroMap({ items }) {
       </ul>
       <p className="bp-view-note">
         {sel ? <>{sel.f.name}: {pct(sel.s.carbs)} of its energy from carbs, {pct(sel.s.protein)} protein, {pct(sel.s.fat)} fat. </> : null}
-        <W real="Where a food sits = how its own energy splits (4/4/9 kcal per g, FAO 2003); bigger = more of this plate's energy. Tap one."
-          cozy="Each food sits where its energy comes from. Bigger means it brings more to this plate. Tap one!" />
+        <W real="Where a food sits = how its own energy splits (4/4/9 kcal per g, FAO 2003); bigger = more of this plate's energy."
+          cozy="Each food sits where its energy comes from. Bigger means it brings more to this plate." />
       </p>
     </div>
   );

@@ -67,7 +67,7 @@ export default function Viewer({ view, label }) {
       {state.startsWith("error") && <p className="dc-vmsg">Could not load this structure ({state.slice(6)}).</p>}
       {state === "ready" && <div className="dc-vbar">
         {!reduce && <button type="button" className="dc-chip" aria-pressed={spin} onClick={() => { setSpin(!spin); setTimeout(() => window.__dcSpin?.(), 30); }}>{spin ? "Stop turning" : "Turn it"}</button>}
-        <span className="dc-pick" aria-live="polite">{pick || (view.format === "pdb" ? "Drag to turn, tap an atom to name it. Dotted lines: oxygen or nitrogen within 3.2 Å, measured from these coordinates" : "Drag to turn, pinch or scroll to zoom, tap an atom to name it")}</span>
+        <span className="dc-pick" aria-live="polite">{pick || (view.format === "pdb" ? "Tap an atom to name it. Dotted lines: oxygen or nitrogen within 3.2 Å, measured from these coordinates" : "Tap an atom to name it")}</span>
       </div>}
     </figure>
   );

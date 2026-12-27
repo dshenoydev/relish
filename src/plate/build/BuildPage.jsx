@@ -153,19 +153,18 @@ function OnePlate({ showEnergy, setShowEnergy }) {
           <Nutrition plate={plate} t={t} showEnergy={showEnergy} />
         </Fold>
         <Fold id="recipe" icon="bowl" title={{ real: "Recipe", cozy: "How to make it" }}
-          preview={has ? { real: `${rec.ingredients.length} ingredients, ${rec.steps.length} steps, for ${plate.serves}.`, cozy: `${rec.steps.length} easy steps!` } : { real: "Your plate, written out as a recipe.", cozy: "I'll write it up as a recipe." }}>
+          preview={has ? { real: `${rec.ingredients.length} ingredients, ${rec.steps.length} steps, for ${plate.serves}.`, cozy: `${rec.steps.length} easy steps!` } : undefined}>
           <Recipe rec={rec} serves={plate.serves} setServes={(serves) => setPlate((p) => ({ ...p, serves }))} />
         </Fold>
         <Fold id="shopping" icon="cart" title={{ real: "Shopping list", cozy: "Shopping list" }}
-          preview={has ? { real: `${shop.reduce((a, g) => a + g.lines.length, 0)} things to buy, by aisle, for ${plate.serves}.`, cozy: `${shop.reduce((a, g) => a + g.lines.length, 0)} things for the basket!` } : { real: "What to buy, dry weights for rice and dal.", cozy: "What to put in the basket." }}>
+          preview={has ? { real: `${shop.reduce((a, g) => a + g.lines.length, 0)} things to buy, by aisle, for ${plate.serves}.`, cozy: `${shop.reduce((a, g) => a + g.lines.length, 0)} things for the basket!` } : undefined}>
           <Shopping shop={shop} serves={plate.serves} title={`${plate.name || "Relish plate"}: shopping list for ${plate.serves}`} />
         </Fold>
         <Fold id="saved" icon="heart" title={{ real: "Saved plates", cozy: "My plates" }}
-          preview={store.saved.length ? `${store.saved.length} saved on this device.` : { real: "Plates you save appear here.", cozy: "Save a plate and it lives here." }}>
+          preview={store.saved.length ? `${store.saved.length} saved on this device.` : undefined}>
           <Saved list={store.saved} onOpen={openSaved} onDelete={deleteSaved} />
         </Fold>
-        <Fold id="how" icon="info" title={{ real: "Where the numbers come from", cozy: "Where the numbers come from" }}
-          preview={{ real: "Public food tables, cup and spoon weights they measured, and what an estimate can't tell you.", cozy: "Real lab numbers, and what they can't tell you." }}>
+        <Fold id="how" icon="info" title={{ real: "Where the numbers come from", cozy: "Where the numbers come from" }}>
           <How />
         </Fold>
       </div>

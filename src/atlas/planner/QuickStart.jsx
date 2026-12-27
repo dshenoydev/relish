@@ -193,7 +193,7 @@ export default function QuickStart({ onOpenNutrient, onJump }) {
       <div className="qs-you">
         <p className="qs-guess">
           <b>Built for a guess at you:</b> a {s.age}-year-old {s.sex === "female" ? "woman" : "man"}, {weightText(s.weightKg, units.weight)}, {heightText(s.heightCm, units.height)},
-          eating {pattern}, {preset ? preset.name.replace(/^The /, "the ").toLowerCase() : "your own mix of days"}. Change anything; it rebuilds.
+          eating {pattern}, {preset ? preset.name.replace(/^The /, "the ").toLowerCase() : "your own mix of days"}.
         </p>
         <div className="qs-controls">
           <div className="seg seg-sm">{[["female", "Woman"], ["male", "Man"]].map(([k, l]) => <button key={k} type="button" className={s.sex === k ? "is-active" : ""} onClick={() => set({ sex: k })}>{l}</button>)}</div>

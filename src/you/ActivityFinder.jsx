@@ -15,6 +15,7 @@ import {
   resolveInterest, recommend, templateExplanation, meetupLinks,
 } from "../../functions/_lib/activities.js";
 import "./finder.css";
+import Info from "../ui/Info.jsx";
 
 const HUE = { climbing: 18, boxing: 0, dance: 320, yoga: 270, gym: 40, swimming: 200, running: 140, team: 95, cycling: 175, hiking: 120, walking: 105, cooking: 30 };
 const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
@@ -136,7 +137,7 @@ export default function ActivityFinder({ interests = [], onPick }) {
       <header className="af-head">
         <p className="af-kicker">Activity finder</p>
         <h2 id="af-title" className="af-title">Find your three</h2>
-        <p className="af-dek">Real places near you from OpenStreetMap, ranked by what you like and how close they are. Then a plan: three to try for the next 3 months, and a Plan B.</p>
+        <div className="af-dek"><Info about="the activity finder">Real places near you from OpenStreetMap, ranked by what you like and how close they are. Then three to try for the next 3 months, and a Plan B.</Info></div>
       </header>
 
       <form className="af-form" onSubmit={search}>
@@ -416,7 +417,7 @@ function Radar({ venues, radiusKm, picks, active, setActive }) {
         <circle cx={C} cy={C} r="5" className="af-you" />
         <text x={C} y={C + 17} className="af-rlabel is-you" textAnchor="middle">you</text>
       </svg>
-      <figcaption>Each dot is a place, by direction and distance. Big dots are your three.</figcaption>
+      <figcaption>Big dots are your three.</figcaption>
     </figure>
   );
 }

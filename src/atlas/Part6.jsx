@@ -154,7 +154,7 @@ export function ShortsPlate() {
     <div>
       <Sections list={d.sections} />
       <Sub title="Treats worth making">
-        <p className="prose small">Videos play from the creator's own channel. Ingredients come from the recipe the creator wrote down; the steps are ours. The plan builder can slot these in as extras.</p>
+        <p className="prose small">Videos play from the creator's own channel. Ingredients come from the recipe the creator wrote down; the steps are ours.</p>
         <div className="chips">
           <Chip active={cuisine === "all"} onClick={() => setCuisine("all")}>All</Chip>
           {cuisines.map((c) => <Chip key={c} active={cuisine === c} onClick={() => setCuisine(c)}>{c}</Chip>)}

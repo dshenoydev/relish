@@ -191,8 +191,7 @@ function FoodView({ id }) {
               preview={{ real: food.parts.map((p) => p.name.real).join(" · "), cozy: food.parts.map((p) => p.name.cozy).join(" · ") }}>
               <PartList food={food} />
             </Fold>
-            <Fold id="nutrients" icon="spark" title={{ real: "Where the nutrients are", cozy: "Where the good stuff lives" }}
-              preview={{ real: "USDA values per 100 g of each part.", cozy: "Each part side by side, in bars." }}>
+            <Fold id="nutrients" icon="spark" title={{ real: "Where the nutrients are", cozy: "Where the good stuff lives" }}>
               <Charts food={food} />
             </Fold>
             <Fold id="sources" icon="book" title={{ real: "Sources", cozy: "Where the numbers come from" }}

@@ -150,7 +150,6 @@ export default function Tour({ meta, onJump }) {
 
             {!persona ? (
               <div className="tour-pick">
-                <p className="tour-kicker">Under two minutes, four ways in</p>
                 <h2 className="tour-h">What brought you here?</h2>
                 <div className="tour-personas">
                   {PERSONAS.map((p) => (

@@ -143,7 +143,7 @@ function Layers({ n }) {
           {figs.length >= 2 && (
             <Bars label={`How much ${n.name}, to scale`}
               rows={figs.map((r) => ({ label: r.label, text: r.fig.text, value: r.fig.value }))}
-              note={<W real={`First figure in each row, to scale (${figs[0].fig.unit}).`} cozy="The same numbers, drawn as bars." />} />
+              note={<W real={`First figure in each row, to scale (${figs[0].fig.unit}).`} cozy={`First number in each row, to scale (${figs[0].fig.unit}).`} />} />
           )}
         </section>
       )}
@@ -175,8 +175,7 @@ function Deep({ n }) {
   const d = n.deep, refs = n.refs;
   const P = ({ text, ids }) => (text ? <p><Glossed text={text} k={text} /> <Sup ids={ids} refs={refs} /></p> : null);
   return (
-    <Fold id="deep" icon="book" title={{ real: "Deep dive: the full atlas entry", cozy: "The nerdy deep dive" }}
-      preview={{ real: "The original atlas text, every reaction, food and source.", cozy: "Everything the atlas knows, word for word." }}>
+    <Fold id="deep" icon="book" title={{ real: "Deep dive: the full atlas entry", cozy: "The nerdy deep dive" }}>
       <div className="np-deep">
         {d.why && <><h3 className="np-h3">Why it matters</h3><p><Glossed text={d.why} k={d.why} /></p></>}
         {d.reactions.length > 0 && (
@@ -230,8 +229,7 @@ function Deep({ n }) {
 function Sources({ refs }) {
   if (!refs.length) return null;
   return (
-    <Fold id="sources" icon="source" title={{ real: "Sources", cozy: "Where this comes from" }} meta={`${refs.length}`}
-      preview={{ real: "Every source in this entry, with its type.", cozy: "The real studies and fact sheets behind every line." }}>
+    <Fold id="sources" icon="source" title={{ real: "Sources", cozy: "Where this comes from" }} meta={`${refs.length}`}>
       <ol className="np-refs">
         {refs.map((r) => (
           <li key={r.n} id={`src-${r.n}`}>
@@ -284,7 +282,7 @@ export default function NutrientPage() {
     <div className="rl-page np-page">
       <TopBar here="/nutrients" />
       <PageHead keepLede icon="leaf" kicker={n ? `${n.classLabel} · ${n.statusLabel}` : meta.classLabel} lede={meta.line}
-        title={rcId ? <button type="button" className="rc-name" aria-expanded={ref} aria-controls={ref ? "rc-panel" : undefined} title="Tap the name to explore it card by card" onClick={() => setRef(!ref)}>{meta.name}<Icon name="chevron" size={20} /><span className="gl-vh"> : explore it card by card</span></button> : meta.name}>
+        title={rcId ? <button type="button" className="rc-name" aria-expanded={ref} aria-controls={ref ? "rc-panel" : undefined} onClick={() => setRef(!ref)}>{meta.name}<Icon name="chevron" size={20} /><span className="gl-vh"> : explore it card by card</span></button> : meta.name}>
         {!out && <p className="np-sched">Scheduled · {fmtDate(meta.release)}</p>}
       </PageHead>
       {rcId && ref && <RefPanel id={rcId} />}

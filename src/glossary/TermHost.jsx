@@ -272,7 +272,6 @@ function Lines() {
     <details className="gl-fold gl-lines">
       <summary>Lines under words</summary>
       <div role="group" aria-label="Lines under words">{LINES.map(([k, l]) => <button key={k} type="button" aria-pressed={v === k} onClick={() => pick(k)}>{l}</button>)}</div>
-      <p>This changes the lines only. Every word still opens its card when you tap it.</p>
     </details>
   );
 }

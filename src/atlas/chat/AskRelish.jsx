@@ -345,7 +345,6 @@ export default function AskRelish({ onOpenNutrient, onJump }) {
             <Sprout className="ar-head-sprout" />
             <div className="ar-head-t">
               <h2 id="ar-title">Ask Relish</h2>
-              <span>about your plan, your kitchen, your gaps</span>
             </div>
             <button type="button" className={`ar-tool${showExport ? " is-on" : ""}`} onClick={() => setShowExport((v) => !v)} aria-expanded={showExport}>Export</button>
             {messages.length > 0 && <button type="button" className="ar-tool" onClick={clear} disabled={busy}>Clear</button>}
@@ -357,7 +356,7 @@ export default function AskRelish({ onOpenNutrient, onJump }) {
           <div className="ar-body" ref={scroller} aria-live="polite" aria-busy={busy}>
             {messages.length === 0 && (
               <div className="ar-hello">
-                <p>Hi. I can see the plan you built above{low.length ? `, and that it runs lowest on ${low.slice(0, 2).map((r) => r.label.replace(/^(?!Vitamin|Omega)\w/, (c) => c.toLowerCase())).join(" and ")}` : ""}. Ask me what to cook, swap or add. I stick to whole foods, and I'll point you to the part of the atlas that has the sources.</p>
+                <p>Hi. I can see the plan you built above{low.length ? `, and that it runs lowest on ${low.slice(0, 2).map((r) => r.label.replace(/^(?!Vitamin|Omega)\w/, (c) => c.toLowerCase())).join(" and ")}` : ""}. Ask me what to cook, swap or add. </p>
                 <div className="ar-chips">
                   {chips.map((c) => <button key={c} type="button" onClick={() => send(c)}>{c}</button>)}
                 </div>

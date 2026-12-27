@@ -81,7 +81,7 @@ function Knobs({ s, set, preset, onMore }) {
         <Seg label="Goal" value={s.goal} options={GOALS} onChange={(v) => set({ goal: v })} />
       </div>
       <button type="button" className="pl-link" onClick={onMore}>
-        <W real="Allergies, household, how you cook: in Recipes and shopping list" cozy="Allergies, who you feed, how you cook? Open Recipes and shopping list" /> →
+        <W real="Allergies, household, cooking" cozy="Allergies, who you feed, cooking" /> →
       </button>
     </div>
   );
@@ -111,7 +111,7 @@ function Insights({ s, t, plan, items, monthAvg, onMore }) {
               <b>{it.label} <W real="lands at" cozy="only gets to" /> {Math.round(it.ratio * 100)}%.</b>{" "}
               {notes.length
                 ? notes.slice(0, 2).map((a, i) => <span key={i}>{a.text} <Evidence level={a.evidence} /> <Refs ids={a.refs} /> </span>)
-                : (FALLBACK[it.k] || <W real="Its page lists the everyday foods richest in it." cozy="Its page has the everyday foods that carry the most." />)}{" "}
+                : FALLBACK[it.k]}{" "}
               {it.id
                 ? <Link className="pl-link" to={`/nutrients/${it.id}`}><W real={`More on ${lower(it.label)}`} cozy={`Meet ${lower(it.label)}`} /> →</Link>
                 : <button type="button" className="pl-link" onClick={onMore}><W real="Adjust the plan" cozy="Tweak the plan" /> →</button>}
@@ -121,8 +121,8 @@ function Insights({ s, t, plan, items, monthAvg, onMore }) {
         {close.length > 0 && (
           <li>
             <b><W real="Close:" cozy="Nearly there:" /></b> {close.map((i) => `${i.label} ${Math.round(i.ratio * 100)}%`).join(", ")}.{" "}
-            <W real="Shuffling the menu or turning up the add-ons in the plan builder usually closes these."
-              cozy="Shuffle the menu or add a little extra in the plan builder and these usually fill up." />
+            <W real="Shuffling the menu or turning up the add-ons usually closes these."
+              cozy="Shuffle the menu or add a little extra and these usually fill up." />
           </li>
         )}
         {sodium && sodium.ratio > 1.05 && (
@@ -180,20 +180,19 @@ export default function PlatePage() {
             <PlateChart items={items} />
             <Link to="/plate/build" className="rl-card pl-build">
               <h3><W real="Build your plate" cozy="Build your own plate!" /> →</h3>
-              <p><W real="Type or say a meal in cups and spoons; drag it on and see what it holds. Save it, share it, get the shopping list."
-                cozy="Say what you're eating, drag it on, watch it add up, then share it with friends." /></p>
+              <p><W real="Type or say a meal in cups and spoons."
+                cozy="Say what you're eating and watch it add up." /></p>
             </Link>
             <div className="pl-folds">
               <Fold id="adjust" icon="user" title={{ real: "Adjust for you", cozy: "Make it yours" }}
                 preview={{ real: "Built for a guess: a default adult.", cozy: "My guess: a default adult." }}>
                 <Knobs s={s} set={set} preset={preset} onMore={openRecipes} />
               </Fold>
-              <Fold id="todo" icon="spark" title={{ real: "What to do with it", cozy: "Your game plan" }}
-                preview={{ real: "What to cook first, what to aim for, and where food falls short.", cozy: "What to cook first and how to top up the low tubes." }}>
+              <Fold id="todo" icon="spark" title={{ real: "What to do with it", cozy: "Your game plan" }}>
                 <Insights s={s} t={t} plan={plan} items={items} monthAvg={monthAvg} onMore={openRecipes} />
               </Fold>
               <Fold id="recipes" icon={<WorldIcon name="bowl" size={20} />}title={{ real: "Recipes and shopping list", cozy: "Recipes and shopping list" }}
-                preview={{ real: `${plan.batches.length} cooking sessions, ${plan.batches.reduce((a, b) => a + b.dishes.length, 0)} dishes, every quantity on the list.`, cozy: `${plan.batches.length} cook-ups, ${plan.batches.reduce((a, b) => a + b.dishes.length, 0)} dishes, and the whole grocery list.` }}
+                preview={{ real: `${plan.batches.length} cooking sessions, ${plan.batches.reduce((a, b) => a + b.dishes.length, 0)} dishes.`, cozy: `${plan.batches.length} cook-ups, ${plan.batches.reduce((a, b) => a + b.dishes.length, 0)} dishes.` }}
                 onToggle={(open) => open && setDeep(true)}>
                 {deep && (
                   <Suspense fallback={<p className="pl-note" aria-busy="true"><W real="Loading the plan builder…" cozy="Getting the recipes out…" /></p>}>

@@ -238,7 +238,7 @@ export default function AtlasPage({ embedded = false }) {
             <div><b>{counts.zones}</b><span>places</span></div>
             <div><b>{counts.refs}</b><span>sources</span></div>
           </div>
-          <UIFold icon="list" title="All 30 plates" preview="From the nutrient index to method and sources." meta={`${CONTENTS.length}`} className="cover-toc" level={2}>
+          <UIFold icon="list" title="All 30 plates" meta={`${CONTENTS.length}`} className="cover-toc" level={2}>
             <ol className="cover-contents">
               {CONTENTS.map(([id, n, label]) => (
                 <li key={id}><button type="button" onClick={() => go(id)}><span className="cc-n">{n}</span>{label}</button></li>
@@ -252,10 +252,6 @@ export default function AtlasPage({ embedded = false }) {
 
       <section className="start" id="start" aria-labelledby="start-h">
         <h2 className="start-h" id="start-h"><Icon name="bowl" size={20} /> Start here: your plan, already built</h2>
-        <p className="start-promise">
-          What to cook, what you are probably short of, and when to eat, for <em>your</em> body. Every claim links to its source.
-          No calorie counting, no supplements to sell.
-        </p>
         <Art name="start-garden" className="start-art" />
         <QuickStart onOpenNutrient={openNutrient} onJump={go} />
         <h2 className="start-h start-h2"><Icon name="arrow" size={20} /> Jump to what you need</h2>
@@ -271,12 +267,11 @@ export default function AtlasPage({ embedded = false }) {
       <main className="atlas-main">
         <div className="plates-head">
           <h2 className="start-h"><Icon name="book" size={20} /> The 30 plates</h2>
-          <p className="start-more">The atlas itself: every nutrient, from source to cell. Tap a plate to open it.</p>
         </div>
 
         <Plate n={PLATE_NO["index"]} id="index" open kicker="Every nutrient a human needs, and a few we are glad of" title="The index of nutrients"
           meta={`${counts.nutrients} nutrients`}
-          dek={`Tap any entry to open it. ${nutrientClasses.map((c) => `${nutrients.filter((n) => n.class === c).length} ${CLASS_LABEL[c].toLowerCase()}`).join(", ")}.`}>
+          dek={`${nutrientClasses.map((c) => `${nutrients.filter((n) => n.class === c).length} ${CLASS_LABEL[c].toLowerCase()}`).join(", ")}.`}>
           <NutrientIndex onMap={showOnMap} onBody={showInBody} onCell={showCell} onPathway={showPathway} focus={indexFocus} />
         </Plate>
 
@@ -470,7 +465,7 @@ export default function AtlasPage({ embedded = false }) {
 
       <footer className="atlas-foot">
         <span>An Atlas of Nutrients · Relish · 2026</span>
-        <span>Every claim is linked. If one is wrong, tell us and we will correct it in public.</span>
+        <span>Found a wrong claim? Tell us and we will correct it in public.</span>
       </footer>
     </div>
   );

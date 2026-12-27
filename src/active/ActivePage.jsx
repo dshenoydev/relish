@@ -19,6 +19,7 @@ import Crews, { CommunityJar } from "./Crews.jsx";
 import Connect from "./Connect.jsx";
 import { KIND_WORDS, KIND_ICON, niceDate } from "./labels.js";
 import "./active.css";
+import Info from "../ui/Info.jsx";
 
 const ActiveArticles = lazy(() => import("./ActiveArticles.jsx"));
 
@@ -154,26 +155,25 @@ function Missions({ s, onChange }) {
         <ShareButton s={s} />
       </div>
 
-      <Fold id="crews" icon="people" title={{ real: "Crews and the community jar", cozy: "Your crew's jar" }}
-        preview={signedIn ? "Fill one jar together with friends, by invite code." : "Fill a jar together, plus what everyone did this week."}>
+      <Fold id="crews" icon="people" title={{ real: "Crews and the community jar", cozy: "Your crew's jar" }}>
         <Crews signedIn={signedIn} />
       </Fold>
-      <Fold id="for-you" icon="book" title={{ real: "Articles for you", cozy: "Reads for you" }} preview="Three short reads picked from what you told me and what you've done.">
+      <Fold id="for-you" icon="book" title={{ real: "Articles for you", cozy: "Reads for you" }} preview="Picked from your answers and what you've done.">
         <Suspense fallback={<p className="am-soft" aria-busy="true">Finding a few…</p>}>
           <ActiveArticles prefs={s.prefs} recentSlugs={recentSlugs} />
         </Suspense>
       </Fold>
       <Fold id="connect" icon="calendar" title={{ real: "Calendar and agents", cozy: "Your calendar and helpers" }}
-        preview={signedIn ? "A calendar link that updates itself, and keys for your own AI agent." : "Download this week as a calendar file."}>
+        preview={signedIn ? undefined : "Download this week as a calendar file."}>
         <Connect signedIn={signedIn} />
       </Fold>
-      <Fold id="enough" icon="heart" title={{ real: "Your enough and your answers", cozy: "Your enough and your answers" }} preview={`${s.goal.perWeek} missions is a full week. Change it, or what you told me.`}>
+      <Fold id="enough" icon="heart" title={{ real: "Your enough and your answers", cozy: "Your enough and your answers" }} preview={`${s.goal.perWeek} missions is a full week.`}>
         <div className="am-stepper">
           <button type="button" className="am-chip" onClick={() => setGoal(Math.max(2, s.goal.perWeek - 1))} aria-label="One fewer">−</button>
           <span><b>{s.goal.perWeek}</b> missions a week is enough</span>
           <button type="button" className="am-chip" onClick={() => setGoal(Math.min(10, s.goal.perWeek + 1))} aria-label="One more">+</button>
         </div>
-        <p className="am-soft">Points never go down and nothing resets if you miss a day. Rest and kindness missions count the same as moving.</p>
+        <div className="am-soft"><Info about="how points work">Points never go down and nothing resets if you miss a day. Rest and kindness missions count the same as moving.</Info></div>
         <button type="button" className="rl-btn is-ghost" onClick={onChange}>Change what I told you</button>
         <p className="am-soft">{signedIn ? "Saved to your account on Relish's server, so your agents and calendar see it." : "Saved in this browser only."} <Link to="/privacy">Privacy</Link></p>
       </Fold>
@@ -200,7 +200,7 @@ export default function ActivePage() {
       {view === "intro" && (
         <section className="am-intro">
           <button type="button" className="rl-btn am-big" onClick={() => setView("talk")}><Icon name="chat" size={18} /> Tell me about your days</button>
-          <p className="am-soft">No ranks, nothing that resets, nothing about your body. Saved in this browser unless you sign in.</p>
+          <p className="am-soft">Saved in this browser unless you sign in.</p>
           <CommunityJar />
         </section>
       )}

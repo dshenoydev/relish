@@ -16,6 +16,7 @@ import RATES from "./rates.json";
 import FOODS_FILE from "./foods.json";
 import MEDIA from "./media.json";
 import "./body.css";
+import Info from "../ui/Info.jsx";
 
 const KEY = "relish.sim";
 const SPEEDS = [[1, { real: "1 min/s", cozy: "slow" }], [10, { real: "10 min/s", cozy: "quick" }], [60, { real: "1 h/s", cozy: "zoom" }]];
@@ -194,8 +195,8 @@ function Day({ plan, setPlan, t }) {
           ))}
         </ul>
       ) : <p><W real="An empty day. Feed something from the panel." cozy="Nothing planned yet. Pick a fruit and press Feed." /></p>}
-      <p><W real="Move the time slider to any moment and press Feed to eat then; pick an activity to switch to it from that moment on. The simulation runs two days so you can follow the fibre to the end."
-        cozy="Slide to a time, then Feed to snack then. Picking an activity switches your person to it from that moment. We run two days so the fibre can finish its trip." /></p>
+      <div><Info about="how your day works"><W real="Move the time slider to any moment and press Feed to eat then; pick an activity to switch to it from that moment on. The simulation runs two days so you can follow the fibre to the end."
+        cozy="Slide to a time, then Feed to snack then. Picking an activity switches your person to it from that moment. We run two days so the fibre can finish its trip." /></Info></div>
       <p className="bd-muted"><W real="The stores show glycogen as a fill and fat only as a direction (taking in or giving out). This simulator never shows body weight or body shape, and it only knows fruit so far: a real day needs proper meals too."
         cozy="Stores show how full the sugar stores are, and whether fat is being tucked away or used. We never show weight or body shape. And fruit alone isn't a day's food: your person needs real meals too." /></p>
       <button type="button" className="bd-ghost" onClick={() => setPlan((p) => ({ ...p, feeds: [], acts: [] }))}><W real="Clear the day" cozy="Start fresh" /></button>
@@ -207,8 +208,8 @@ function Sources() {
   const facts = RATES.rates.filter((r) => !r.assumption), assumptions = RATES.rates.filter((r) => r.assumption);
   return (
     <div className="bd-src">
-      <p><W real="Every number the simulator uses, with where it came from. Assumptions are ours: simplifications we needed to make the model run, flagged so you can judge them."
-        cozy="Every number we used and where we found it. The ones marked 'our guess' are simplifications we made, not findings." /></p>
+      <p><W real="Assumptions are ours: simplifications the model needed to run."
+        cozy="The ones marked 'our guess' are simplifications we made, not findings." /></p>
       <h3 className="rl-fold-title"><W real="Findings" cozy="What studies and textbooks say" /></h3>
       <ol>
         {facts.map((r) => (
@@ -314,12 +315,11 @@ export default function BodyPage() {
               cozy="A simple model, not a medical tool. Chewing slowly makes smaller bits that leave the stomach a little sooner (one study, on a different meal); for gulping, nobody has measured it." /></p>
           </section>
           <div className="bd-folds">
-            <Fold id="ledger" icon="spark" title={{ real: "Energy ledger", cozy: "Where the energy went" }}
-              preview={{ real: "Absorbed, burned, stored, lost: and why urine gets none.", cozy: "Burned, saved, lost, and a myth check." }}>
+            <Fold id="ledger" icon="spark" title={{ real: "Energy ledger", cozy: "Where the energy went" }}>
               <Ledger led={led} t={t} />
             </Fold>
             <Fold id="day" icon="clock" title={{ real: "Your day", cozy: "Your person's day" }}
-              preview={{ real: `${plan.feeds.length} feed${plan.feeds.length === 1 ? "" : "s"}, ${plan.acts.length} activity change${plan.acts.length === 1 ? "" : "s"}.`, cozy: "Snacks and moves you've planned." }}>
+              preview={{ real: `${plan.feeds.length} feed${plan.feeds.length === 1 ? "" : "s"}, ${plan.acts.length} activity change${plan.acts.length === 1 ? "" : "s"}.`, cozy: `${plan.feeds.length} snack${plan.feeds.length === 1 ? "" : "s"}, ${plan.acts.length} move${plan.acts.length === 1 ? "" : "s"}.` }}>
               <Day plan={plan} setPlan={setPlan} t={t} />
             </Fold>
             <Fold id="sources" icon="book" title={{ real: "Sources and assumptions", cozy: "Where the numbers come from" }}

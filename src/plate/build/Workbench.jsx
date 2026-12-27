@@ -383,7 +383,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         })}
       </div>
       <div className="bp-explore" role="group" aria-label="Open a part of the plate">
-        <span><W real="Tap a part of the plate, or:" cozy="Poke the plate, or pick:" /></span>
+        <span><W real="Or pick a part:" cozy="Or pick a part:" /></span>
         {GROUP_KEYS.map((k) => <button key={k} type="button" className={"bp-3d-btn bp-x-" + k} aria-haspopup="dialog" aria-expanded={cat === k} onClick={() => openCat(cat === k ? null : k)}>{groupName(k)}</button>)}
       </div>
       <p className={"bp-unlock" + (unlockedMsg ? " is-on" : "")} role="status">{unlockedMsg ? <W real="Every part of the plate has enough. It unlocked." cozy="Every slab is happy! The plate unlocked!" /> : ""}</p>
@@ -404,8 +404,8 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
           ))}
         </ul>
       )}
-      {combos.length > 0 && <p className="bp-note bp-combo-tip"><W real="Sparkling foods make a dish: hold one and drop it on a glowing partner, or say “combine them”."
-        cozy="Sparkly foods go together! Hold one, drop it on a glowing buddy, or say “combine them”." /></p>}
+      {combos.length > 0 && <p className="bp-note bp-combo-tip"><W real="Drop a sparkling food on a glowing one to make a dish, or say “combine them”."
+        cozy="Drop a sparkly food on a glowing buddy, or say “combine them”!" /></p>}
     </div>
   );
 }

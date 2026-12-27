@@ -237,8 +237,7 @@ export default function PlanBuilder({ onOpenNutrient }) {
             <p className="prose small">
               Resting energy by the Mifflin–St Jeor equation ({fmt(t.bmr)} kcal), times a desk-day activity factor of {t.pal}, plus the
               net cost of your sessions from the Compendium of Physical Activities ({fmt(t.exercise)} kcal a day on average)
-              {s.goal !== "maintain" ? `, adjusted for your goal` : ""}: about {fmt(t.energy)} kcal. We use it only to size portions.
-              Relish does not ask you to count. <Refs ids={[...(planner.baseline?.bmr?.refs || []), ...(planner.baseline?.pal?.refs || [])]} inline />
+              {s.goal !== "maintain" ? `, adjusted for your goal` : ""}: about {fmt(t.energy)} kcal. We use it only to size portions. <Refs ids={[...(planner.baseline?.bmr?.refs || []), ...(planner.baseline?.pal?.refs || [])]} inline />
             </p>
             {has(planner.baseline?.carbNote) && <p className="prose small"><b>Carbohydrate.</b> {planner.baseline.carbNote} <Refs ids={planner.baseline.carbRefs} inline /></p>}
             {(planner.baseline?.goalNotes || []).filter((g) => g.id === s.goal && has(g.text)).map((g) => (
@@ -250,7 +249,7 @@ export default function PlanBuilder({ onOpenNutrient }) {
           </Fold>
           <h3 className="pb-h">A month at a glance</h3>
           <Bars day={monthAvg} targets={t} onOpenNutrient={onOpenNutrient} />
-          <p className="prose small">Average day across the month, add-ons included. Green meets the target; amber is within 30%. Tap a nutrient to read about it.</p>
+          <p className="prose small">Average day across the month, add-ons included. Green meets the target; amber is within 30%.</p>
           <Gaps avg={monthAvg} t={t} onOpenNutrient={onOpenNutrient} />
         </div>
       </div>

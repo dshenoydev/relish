@@ -102,8 +102,7 @@ export function TalkThrough({ start, onHeard, onCancel }) {
   return (
     <section className="am-panel" aria-labelledby="am-talk-h">
       <h2 id="am-talk-h" className="am-h2"><W real="Tell me about your days" cozy="Tell me about your days" /></h2>
-      <p className="am-soft"><W real="Where you live, what your kitchen has, how much time you get, what moving you enjoy. Say it how you'd say it to me."
-        cozy="Where you live, your kitchen, your time, the moving you actually like. Say it like you'd tell me." /></p>
+      <p className="am-soft"><W real="Home, kitchen, time, moving you enjoy." cozy="Home, kitchen, time, moving you like." /></p>
       <div className="am-talk">
         <textarea className="am-text" value={text} onChange={(e) => setText(e.target.value)} rows={5} readOnly={speech.on}
           placeholder={speech.on ? "Listening…" : "I'm in a dorm with a microwave, I have about 15 minutes, I like dancing but hate running…"}
@@ -173,7 +172,7 @@ export function Heard({ prefs: start, heard, picked, perWeek: goal0, onStart, on
           <span aria-live="polite"><b>{perWeek}</b> missions</span>
           <button type="button" className="am-chip" onClick={() => setPerWeek((n) => Math.min(10, n + 1))} aria-label="One more">+</button>
         </div>
-        <small className="am-soft">When you reach it, you're done for the week. It never asks for more.</small>
+        <small className="am-soft">Reach it and you're done for the week.</small>
       </fieldset>
       <Chips label="Keep active mode on" value={until} options={["today", "week"]} words={{ today: "Just today", week: "This week" }} onPick={setUntil} />
       <div className="am-row">

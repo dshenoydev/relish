@@ -88,7 +88,7 @@ export function ExperimentTracker({ experiments }) {
           </div>
         ))}
       </div>
-      <p className="prose small">1 is poor, 5 is great. There is no streak and nothing to lose by missing a day.</p>
+      <p className="prose small">1 is poor, 5 is great.</p>
       {dayIndex >= 7 && (
         <dl className="exp-result">
           {measures.map((m) => { const a = avg(0, 6, m), b = avg(7, 13, m); return (

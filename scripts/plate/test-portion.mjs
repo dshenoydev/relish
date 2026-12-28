@@ -25,6 +25,15 @@ ok("a cut below the floor is stopped at 0.75", clampScale(0.5, adult) === 0.75, 
 ok("the top is stopped at 1.5", clampScale(2.4, adult) === 1.5);
 ok("a cut is offered to an adult", boundsFor(adult).cut === true);
 
+// 1b. not answered yet, or "not sure": no cut, floor 1 (a child who never answers must not reach 0.75)
+ok("no answers: floor is 1, no cut", boundsFor(null).min === 1 && boundsFor(null).cut === false);
+ok("no answers: sliding to 0.75 is held at 1", clampScale(0.75, null) === 1, String(clampScale(0.75, null)));
+ok("no answers: a note asks the reader to answer", boundsFor(null).notes.some((n) => /Answer the questions/.test(n)));
+ok("not sure: floor is 1, no cut", boundsFor({ ...adult, unsure: true }).min === 1 && clampScale(0.5, { ...adult, unsure: true }) === 1);
+ok("answering clears not sure: the adult floor returns", clampScale(0.5, { ...adult, unsure: false }) === 0.75);
+ok("a stored not-sure record keeps its flag", cleanStored({ v: 1, answers: { ...adult, unsure: true }, scale: 0.8 }).answers.unsure === true);
+ok("a stored not-sure record is held at 1", cleanStored({ v: 1, answers: { ...adult, unsure: true }, scale: 0.8 }).scale === 1);
+
 // 2. under 18: never cut, the floor is 1
 ok("under 18: floor is 1", boundsFor(child).min === 1 && boundsFor(child).cut === false);
 ok("under 18: a cut request is held at 1", clampScale(0.8, child) === 1, String(clampScale(0.8, child)));

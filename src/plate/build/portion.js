@@ -33,14 +33,20 @@ export const FLAGS = {
 };
 
 export const DEFAULT_ANSWERS = { age: "adult", activity: "mid", goal: "keep", flags: [] };
+// Not answered yet, or "not sure": we do not know the person's age or flags, so the plate stays at the reference (1) with no cut.
+export const UNSURE = { ...DEFAULT_ANSWERS, unsure: true };
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const round = (v) => +(Math.round(v / SCALE_STEP) * SCALE_STEP).toFixed(2);
 
 /** The care rules for a set of answers: the lowest and highest portion allowed, whether a cut is offered, and the notes to show. */
-export function boundsFor(answers = DEFAULT_ANSWERS) {
-  const a = { ...DEFAULT_ANSWERS, ...answers, flags: Array.isArray(answers?.flags) ? answers.flags.filter((f) => FLAGS[f]) : [] };
+export function boundsFor(answers) {
   const notes = [];
+  if (!answers || answers.unsure) {
+    notes.push("Answer the questions below to set a portion. Until then the plate stays at the reference and offers no cut.");
+    return { min: 1, max: SCALE_MAX, cut: false, notes };
+  }
+  const a = { ...DEFAULT_ANSWERS, ...answers, flags: Array.isArray(answers.flags) ? answers.flags.filter((f) => FLAGS[f]) : [] };
   let min = SCALE_MIN, cut = true;
   if (a.age === "child") {
     min = 1; cut = false;
@@ -67,7 +73,7 @@ export function startFor(answers = DEFAULT_ANSWERS) {
 }
 
 /** Keep a slider value inside the care rules. */
-export function clampScale(scale, answers = DEFAULT_ANSWERS) {
+export function clampScale(scale, answers) {
   const b = boundsFor(answers);
   const v = Number.isFinite(+scale) ? +scale : 1;
   return round(clamp(v, b.min, b.max));
@@ -81,6 +87,7 @@ export function cleanStored(raw) {
   if (!ACTIVITY[answers.activity]) answers.activity = DEFAULT_ANSWERS.activity;
   if (!GOAL[answers.goal]) answers.goal = DEFAULT_ANSWERS.goal;
   answers.flags = Array.isArray(answers.flags) ? answers.flags.filter((f) => FLAGS[f]) : [];
+  answers.unsure = !!raw.answers?.unsure;
   return { v: 1, answers, scale: clampScale(raw.scale, answers), at: Number(raw.at) || 0 };
 }
 

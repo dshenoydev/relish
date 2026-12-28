@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import "./portion.css";
 import {
-  AGE, ACTIVITY, GOAL, FLAGS, DEFAULT_ANSWERS, SCALE_STEP, boundsFor, startFor, clampScale,
+  AGE, ACTIVITY, GOAL, FLAGS, DEFAULT_ANSWERS, UNSURE, SCALE_STEP, boundsFor, startFor, clampScale,
   loadPortion, savePortion, deletePortion, exportPortion,
 } from "./portion.js";
 
@@ -18,7 +18,8 @@ export function usePortion() {
     window.addEventListener(EV, on);
     return () => window.removeEventListener(EV, on);
   }, []);
-  const answers = rec?.answers || DEFAULT_ANSWERS;
+  // no saved answers = not answered yet: the reference plate, no cut (boundsFor(null))
+  const answers = rec ? rec.answers : null;
   const scale = clampScale(rec ? rec.scale : 1, answers);
   return { saved: !!rec, answers, scale, bounds: boundsFor(answers) };
 }
@@ -29,21 +30,23 @@ export default function PortionBar() {
   const p = usePortion();
   const b = p.bounds;
   const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState(p.answers);
+  const [draft, setDraft] = useState(p.answers || DEFAULT_ANSWERS);
   const [msg, setMsg] = useState("");
 
   const commit = (answers, scale) => {
     savePortion(answers, clampScale(scale, answers));
     notify();
   };
-  const onSlide = (e) => commit(p.answers, +e.target.value);
+  // sliding before any answers exist keeps the unanswered rule (floor 1, no cut), not the adult defaults
+  const onSlide = (e) => commit(p.answers || UNSURE, +e.target.value);
   const toggleFlag = (f) => setDraft((d) => ({ ...d, flags: d.flags.includes(f) ? d.flags.filter((x) => x !== f) : [...d.flags, f] }));
   const fit = () => {
-    commit(draft, startFor(draft));
-    setMsg(`Set to ${fmt(startFor(draft))}×. You can move the slider any time.`);
+    const answers = { ...draft, unsure: false };   // answering clears "not sure"
+    commit(answers, startFor(answers));
+    setMsg(`Set to ${fmt(startFor(answers))}×. You can move the slider any time.`);
     setOpen(false);
   };
-  const reference = () => { commit(DEFAULT_ANSWERS, 1); setDraft(DEFAULT_ANSWERS); setMsg("Set to the reference plate, 1×."); };
+  const reference = () => { commit(UNSURE, 1); setDraft(DEFAULT_ANSWERS); setMsg("Set to the reference plate, 1×, with no cut until you answer the questions."); };
   const download = () => {
     const blob = new Blob([exportPortion()], { type: "application/json" });
     const a = document.createElement("a");

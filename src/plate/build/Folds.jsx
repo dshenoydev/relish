@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { FOODS, NUTRIENTS, SOURCE, ATWATER, food, totals, itemEnergy, gramsOf, describe, niceGrams } from "./lib.js";
 import { FoodIcon } from "./Workbench.jsx";
 import ShopExport from "../../shop/ShopExport.jsx";
+import { ExportButtons } from "../../articles/Takeaway.jsx";
+import "../../articles/reader.css";
 
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: 0 }) : "—");
 
@@ -46,7 +48,18 @@ export function Nutrition({ plate, t, showEnergy }) {
   );
 }
 
-export function Recipe({ rec, serves, setServes }) {
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// The written-out recipe as something to take away. No `items`: a notes app gets the whole recipe, not only names.
+function recipePayload(rec, serves, name) {
+  const title = `${name}: recipe for ${serves} ${serves === 1 ? "plate" : "plates"}`;
+  const need = rec.ingredients.map((x) => `${x.amount} ${x.name.toLowerCase()} (${niceGrams(x.grams)})`);
+  const text = [title, "", "You need:", ...need.map((x) => `- [ ] ${x}`), "", "Method:", ...rec.steps.map((s, i) => `${i + 1}. ${s}`)].join("\n");
+  const html = `<h1>${esc(title)}</h1><h2>You need</h2><ul>${need.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><h2>Method</h2><ol>${rec.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  return { title, text, markdown: `# ${text}`, html, printHtml: `<!doctype html><meta charset="utf-8"><title>${esc(title)}</title><body>${html}</body>`, slug: "relish-recipe" };
+}
+
+export function Recipe({ rec, serves, setServes, name = "Relish plate" }) {
   if (!rec.ingredients.length) return <p className="bp-note">Nothing on the plate yet.</p>;
   return (
     <div className="bp-rec">
@@ -62,6 +75,7 @@ export function Recipe({ rec, serves, setServes }) {
       <h3 className="bp-h3">Method</h3>
       <ol className="bp-steps">{rec.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
       <p className="bp-note">Amounts per plate are the ones you set; the nutrition above is for one plate.</p>
+      <ExportButtons ids={["share", "copy", "notes", "notion", "print", "md"]} getPayload={() => recipePayload(rec, serves, name)} labels={{ copy: "Copy recipe", share: "Share…" }} first={3} />
     </div>
   );
 }

@@ -154,7 +154,7 @@ function OnePlate({ showEnergy, setShowEnergy }) {
         </Fold>
         <Fold id="recipe" icon="bowl" title={{ real: "Recipe", cozy: "How to make it" }}
           preview={has ? { real: `${rec.ingredients.length} ingredients, ${rec.steps.length} steps, for ${plate.serves}.`, cozy: `${rec.steps.length} easy steps!` } : { real: "Your plate, written out as a recipe.", cozy: "I'll write it up as a recipe." }}>
-          <Recipe rec={rec} serves={plate.serves} setServes={(serves) => setPlate((p) => ({ ...p, serves }))} />
+          <Recipe rec={rec} name={plate.name || "Relish plate"} serves={plate.serves} setServes={(serves) => setPlate((p) => ({ ...p, serves }))} />
         </Fold>
         <Fold id="shopping" icon="cart" title={{ real: "Shopping list", cozy: "Shopping list" }}
           preview={has ? { real: `${shop.reduce((a, g) => a + g.lines.length, 0)} things to buy, by aisle, for ${plate.serves}.`, cozy: `${shop.reduce((a, g) => a + g.lines.length, 0)} things for the basket!` } : { real: "What to buy, dry weights for rice and dal.", cozy: "What to put in the basket." }}>

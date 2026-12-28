@@ -191,10 +191,18 @@ export default function TabIntro({ id, n }) {
   );
 }
 
+const NO_INTRO_TOUR = ["/consult", "/mysteries", "/fields", "/festivities"];
+
 /** Rendered by TopBar: the intro for this exact route, if it has one (nutrient pages place their own). */
 export function RouteIntro() {
   const { pathname } = useLocation();
   const p = pathname.replace(/\/$/, "") || "/";
   const id = p.startsWith("/for/") ? "/for" : p;
+  // a page with no intro still gets the pointer tour: hand over once the lazily loaded tour is listening
+  useEffect(() => {
+    if (!NO_INTRO_TOUR.includes(p)) return undefined;
+    const t = setTimeout(() => window.dispatchEvent(new CustomEvent("relish:tabintro-done", { detail: { key: p } })), 1500);
+    return () => clearTimeout(t);
+  }, [p]);
   return INTROS[id] ? <TabIntro key={id} id={id} /> : null;
 }

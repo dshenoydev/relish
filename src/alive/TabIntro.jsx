@@ -45,6 +45,9 @@ export const INTROS = {
   "/play": trio(t("chilli", "carrot", `${C.games} short games`, `${C.games} little games`), t("lens", "lemon", "Facts you can check", "Real facts hiding inside"), t("mango", "mango", "Ungraded, no streaks", "Play once or a hundred times")),
   "/you": trio(t("chilli", "carrot", "Pick an ability you want", "Pick a power to grow"), t("greens", "dal", "See the habits behind it", "See what feeds it"), t("chai", "mango", "Abilities, never a body", "It's about what you can do")),
   "/active": trio(t("chilli", "carrot", "One small mission", "One tiny mission"), t("thali", "dal", "Do it in your real day", "Do it in real life"), t("chai", "mango", "Come back when you like", "Come back whenever")),
+  "/mysteries": trio(t("lens", "lemon", "Questions nobody has answered", "Puzzles nobody has cracked"), t("book", "mango", "Each with a solved twin", "Each with a cracked cousin"), t("chai", "dal", "Guess first, then read", "Have a guess, then peek")),
+  "/festivities": trio(t("thali", "dal", "One page per festival", "A page for each festival"), t("lens", "lemon", "What the food means", "Why it is on the table"), t("greens", "carrot", "A lighter version beside it", "A lighter take next to it")),
+  "/fields": trio(t("book", "mango", "Fields of nutrition science", "The fields behind your food"), t("lens", "lemon", "The resources that hold each one", "Where the knowledge lives"), t("chai", "dal", "Who asked what", "Who was curious, and why")),
   "/kitchen": trio(t("chai", "dal", "What's cooking, day by day", "What's cooking today?"), t("greens", "carrot", "Seasonal ingredients", "What's in season"), t("thali", "mango", "Ideas to borrow", "Steal an idea")),
 };
 

@@ -194,7 +194,7 @@ export default function TabIntro({ id, n }) {
   );
 }
 
-const NO_INTRO_TOUR = ["/consult", "/mysteries", "/fields", "/festivities"];
+const NO_INTRO_TOUR = ["/consult"]; // the other new pages have intro strips, whose "done" starts the tour
 
 /** Rendered by TopBar: the intro for this exact route, if it has one (nutrient pages place their own). */
 export function RouteIntro() {

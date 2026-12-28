@@ -26,5 +26,8 @@ execFileSync("npm", ["run", "build"], { cwd: ROOT, stdio: "inherit", shell: true
 fs.writeFileSync(path.join(ROOT, "dist", "_redirects"), VERSION === "v1" ? "/ /story 302\n" : "");
 // versions.json is fetched cross-origin by older versions' switchers
 // previews must not compete with relish.org.uk in search: noindex every preview page
-fs.appendFileSync(path.join(ROOT, "dist", "_headers"), "\n/*\n  X-Robots-Tag: noindex\n/versions.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-cache\n");
+// public/_headers already has a /* rule: add to that rule, because a second /* rule would replace it
+const headersFile = path.join(ROOT, "dist", "_headers");
+const headers = fs.readFileSync(headersFile, "utf8").replace(/^\/\*\r?$/m, "/*\n  X-Robots-Tag: noindex");
+fs.writeFileSync(headersFile, headers + "\n/versions.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-cache\n");
 execFileSync("npx", ["wrangler", "pages", "deploy", "dist", `--project-name=${PROJECT}`, `--branch=${VERSION}`, "--commit-dirty=true"], { cwd: ROOT, stdio: "inherit", shell: true });

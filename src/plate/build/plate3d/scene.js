@@ -214,7 +214,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     lean(x, y) { if (quiet) return; leanTo = [x * 5, y * 4]; kick(); },
     still(s) { quiet = s; kick(); },
     stats: () => ({ foods: foods.size, turn: Math.round(turn), tris: renderer.info.render.triangles, calls: renderer.info.render.calls }),
-    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark, ...[...wedges.values()].map((w) => w.m)].forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
+    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark, ...[...wedges.values()].map((w) => w.m)].forEach((m) => { m.geometry.dispose(); [m.material].flat().forEach((x) => x.dispose()); }); for (const w of wedges.values()) w.map.dispose(); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
   };
   fit(); api.skin(world); return api;
 }

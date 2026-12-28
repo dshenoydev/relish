@@ -2,6 +2,7 @@
 // shape of the site go by in well under two minutes — one card per stop, each with a jump-in button.
 // Auto-advances unless the viewer has asked for reduced motion, in which case it waits for a click.
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 const STEP_MS = 5200;
 
@@ -143,7 +144,8 @@ export default function Tour({ meta, onJump }) {
         <span className="tour-launch-ring" aria-hidden="true" />
         <span className="tour-long">Take the tour</span><span className="tour-short">Tour</span>
       </button>
-      {open && (
+      {/* Out of the top bar: its backdrop-filter would make position:fixed centre on the bar and cut the dialog off. */}
+      {open && createPortal(
         <div className="tour-scrim" onClick={close}>
           <div className="tour-dialog" role="dialog" aria-modal="true" aria-label="Guided tour of the atlas" ref={dialogRef} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
             <button type="button" className="tour-close" onClick={close} aria-label="Close tour">×</button>
@@ -199,7 +201,8 @@ export default function Tour({ meta, onJump }) {
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.querySelector(".atlas") || document.body
       )}
     </>
   );

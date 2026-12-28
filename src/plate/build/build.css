@@ -461,10 +461,10 @@ button.bp-row-t { display: flex; align-items: center; gap: 10px; min-height: 48p
 .bp-lv { display: inline-block; font: 600 11px/1.6 var(--rl-sans); padding: 0 8px; border-radius: 99px; border: 1px solid var(--rl-line); color: var(--rl-muted); vertical-align: middle; white-space: nowrap; }
 .bp-lv-trials { border-color: var(--rl-accent); color: var(--rl-ink); }
 .bp-lv-none, .bp-lv-custom { border-style: dashed; }
-.bp-steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 6px; }
-.bp-steps li { flex: 1; min-width: 0; text-align: center; font-size: 12px; padding: 8px 4px; border: 1px solid var(--rl-line); border-radius: var(--rl-radius-sm); }
-.bp-steps li b { display: block; font-size: 17px; }
-.bp-steps li.is-here { background: var(--rl-accent-soft); border-color: var(--rl-accent); }
+.bp-steps[aria-label] { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 6px; }
+.bp-steps[aria-label] li { flex: 1; min-width: 0; text-align: center; font-size: 12px; padding: 8px 4px; border: 1px solid var(--rl-line); border-radius: var(--rl-radius-sm); }
+.bp-steps[aria-label] li b { display: block; font-size: 17px; }
+.bp-steps[aria-label] li.is-here { background: var(--rl-accent-soft); border-color: var(--rl-accent); }
 .bp-claim { border-top: 1px solid var(--rl-line); padding: 8px 0; }
 .bp-claim p { margin: 0 0 4px; }
 .bp-claim summary, .bp-cat-more > summary { cursor: pointer; min-height: 32px; display: list-item; }

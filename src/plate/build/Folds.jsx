@@ -1,11 +1,13 @@
 // The plate builder's folds (docs/plate-builder.md): nutrition, recipe, shopping list, saved plates, sources.
 // Shared by the single plate (BuildPage) and the rotation planner.
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FOODS, NUTRIENTS, SOURCE, ATWATER, food, totals, itemEnergy, gramsOf, describe, niceGrams } from "./lib.js";
 import { FoodIcon } from "./Workbench.jsx";
 import ShopExport from "../../shop/ShopExport.jsx";
 import { ExportButtons } from "../../articles/Takeaway.jsx";
 import "../../articles/reader.css";
+import { storeOf } from "../../articles/go/match.js";
 
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: 0 }) : "—");
 
@@ -80,16 +82,38 @@ export function Recipe({ rec, serves, setServes, name = "Relish plate" }) {
   );
 }
 
+// Two shopping stops. storeOf guesses from the food's name; the reader can move any line, kept on this device.
+const STOPS = [["desi", "Indian or South Asian store"], ["any", "Any supermarket"], ["world", "Specialist or international store"]];
+const STOP_KEY = "relish-shop-stops-v1";
+const readMoved = () => { try { return JSON.parse(localStorage.getItem(STOP_KEY)) || {}; } catch { return {}; } };
+
 export function Shopping({ shop, serves, title }) {
+  const [moved, setMoved] = useState(readMoved);
   if (!shop.length) return <p className="bp-note">Nothing on the plate yet.</p>;
-  const items = shop.flatMap((g) => g.lines.map((l) => ({ name: l.name, qty: Math.round(l.g), unit: "g", label: l.label })));
+  const stopOf = (l) => moved[l.key] || storeOf(l.name);
+  const move = (l) => {
+    const n = { ...moved, [l.key]: stopOf(l) === "desi" ? "any" : "desi" };
+    setMoved(n);
+    try { localStorage.setItem(STOP_KEY, JSON.stringify(n)); } catch { /* blocked */ }
+  };
+  const lines = shop.flatMap((g) => g.lines);
+  const stops = STOPS.map(([id, name]) => ({ id, name, lines: lines.filter((l) => stopOf(l) === id) })).filter((s) => s.lines.length);
+  const items = stops.flatMap((s) => s.lines.map((l) => ({ name: l.name, qty: Math.round(l.g), unit: "g", label: l.label, stop: s.name })));
   return (
     <div className="bp-shop">
       <p className="bp-note">For {serves} {serves === 1 ? "plate" : "plates"}. Cooked rice, dal, pasta and grains are listed as the dry weight to buy.</p>
-      {shop.map((g) => (
-        <div key={g.aisle} className="bp-aisle">
-          <h3 className="bp-h3">{g.title}</h3>
-          <ul>{g.lines.map((l) => <li key={l.key}><label><input type="checkbox" /> <span>{l.name}</span> <b>{l.label}</b></label></li>)}</ul>
+      <p className="bp-note">The stop is a guess from each food's name. Tap a line's shop button to move it.</p>
+      {stops.map((s) => (
+        <div key={s.id} className="bp-aisle">
+          <h3 className="bp-h3">{s.name}</h3>
+          <ul>{s.lines.map((l) => (
+            <li key={l.key} className="bp-stop-line">
+              <label><input type="checkbox" /> <span>{l.name}</span> <b>{l.label}</b></label>
+              <button type="button" className="bp-link" onClick={() => move(l)} aria-label={`Move ${l.name} to ${s.id === "desi" ? "Any supermarket" : "Indian or South Asian store"}`}>
+                {s.id === "desi" ? "to supermarket" : "to Indian store"}
+              </button>
+            </li>
+          ))}</ul>
         </div>
       ))}
       <p className="bp-note">Dry weights are worked out from USDA's energy per 100 g of the cooked and the dry food (cooking adds or loses water, not

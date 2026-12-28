@@ -37,8 +37,8 @@ import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
 import { TalkEnd } from "./go/Talk.jsx";
 import { isQuiet } from "../guide/quiet.js";
-import { glossify } from "../glossary/glossify";
 import { usePics } from "./pics/index.js";
+import { glossWithRecipes } from "../recipes/glossWithRecipes.jsx";
 import "./reader.css";
 
 // a section holding a safety, referral or lapse-not-relapse line never starts folded (docs/ui-mobile.md rule 3)
@@ -142,7 +142,7 @@ export default function ArticlePage() {
   const gl = useRef(null);
   const glKey = `${slug}:${realV}:${cozyV}`;
   if (!gl.current || gl.current.key !== glKey) gl.current = { key: glKey, real: new Map(), cozy: new Map(), full: new Map() };
-  const gloss = (variant, text, key) => glossify(text, { seen: gl.current[variant], key });
+  const gloss = (variant, text, key) => glossWithRecipes(text, { seen: gl.current[variant], key });
 
   useEffect(() => {
     const prev = document.title;

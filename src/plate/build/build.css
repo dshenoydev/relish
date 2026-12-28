@@ -167,7 +167,7 @@
 .bp-ticker { display: grid; gap: 6px; margin: 14px 0 0; padding: 12px 0 0; border-top: var(--rl-bw) solid var(--rl-line); list-style: none; }
 .bp-tick { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font: 500 13px/1.35 var(--rl-sans); color: var(--rl-ink); animation: bp-tick .45s var(--bp-pop) both; }
 .bp-tick:not(:first-child) { color: var(--rl-muted); }
-.bp-cite { font: 600 12px/1.35 var(--rl-sans); color: var(--rl-accent); white-space: nowrap; }
+.bp-cite { font: 600 12px/1.35 var(--rl-sans); color: var(--rl-accent); min-width: 0; overflow-wrap: anywhere; }
 @keyframes bp-tick { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
 .bp-switch { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; margin-top: 10px; font: 500 13.5px/1.2 var(--rl-sans); color: var(--rl-muted); cursor: pointer; }
 .bp-switch input { width: 18px; height: 18px; accent-color: var(--rl-accent); }

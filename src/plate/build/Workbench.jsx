@@ -9,6 +9,7 @@ import {
   food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, zoneOf, zoneFill, uid,
 } from "./lib.js";
 import { canListen, useSpeech, useTween, useReducedMotion } from "./hooks.js";
+import { usePortion } from "./PortionBar.jsx";
 import { HepView, MacroMap } from "./Views.jsx";
 import { combosOn, combine, splitDish } from "./combos.js";
 import Category, { GROUP_KEYS, groupName } from "./Category.jsx";
@@ -275,6 +276,7 @@ function webglOk() { try { const c = document.createElement("canvas"); return !!
 function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef, onAdd }) {
   const [cat, setCat] = useState(null);             // the opened part of the plate
   const [aside, setAside] = useState(() => new Set());   // sections the reader set aside (a plate without dairy-free fruit, say): the rest can still unlock
+  const portion = usePortion();                          // the reader's portion (PortionBar.jsx): how much counts as enough
   const [unlockedMsg, setUnlockedMsg] = useState(false);
   const world = useWorld();
   const reduceMotion = useReducedMotion();
@@ -319,7 +321,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   useEffect(() => { if (ready) apiRef.current?.still(reduceMotion); }, [ready, reduceMotion, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.open(cat); }, [ready, cat, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.onUnlock((on) => setUnlockedMsg(on)); }, [ready, apiRef]);
-  useEffect(() => { if (ready) { const z = zoneFill(plate.items); apiRef.current?.fill(z.enough, aside, z.roomy); } }, [ready, plate.items, aside, apiRef]);
+  useEffect(() => { if (ready) { const z = zoneFill(plate.items, portion.scale); apiRef.current?.fill(z.enough, aside, z.roomy, z.levels); } }, [ready, plate.items, aside, apiRef, portion.scale]);
   const toggleAside = useCallback((k) => setAside((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; }), []);
   useEffect(() => { if (!unlockedMsg) return undefined; const t = setTimeout(() => setUnlockedMsg(false), 6000); return () => clearTimeout(t); }, [unlockedMsg]);
   // which part of the plate is under a screen point: a section of the circle, or one of the things standing beside it

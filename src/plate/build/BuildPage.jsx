@@ -13,6 +13,7 @@ import Icon from "../../ui/Icon.jsx";
 import { W, useWorld } from "../../ui/world.jsx";
 import { totals, shoppingList, recipe, encodePlate, decodePlate, loadStore, saveStore, uid } from "./lib.js";
 import { Workbench, photoFor } from "./Workbench.jsx";
+import PortionBar from "./PortionBar.jsx";
 import { Nutrition, Recipe, Shopping, Saved, How } from "./Folds.jsx";
 import { drawCard } from "./card.js";
 import RollingPlate from "../meals/RollingPlate.jsx";
@@ -146,6 +147,7 @@ function OnePlate({ showEnergy, setShowEnergy }) {
         <p id="rp-edit" className="bp-banner" role="status">Editing {editing.date} ({editing.slot === "b" ? "breakfast" : editing.slot === "l" ? "lunch" : editing.slot === "d" ? "dinner" : editing.slot === "s" ? "snack" : "drink"}). Swap any food below; its numbers, recipe and shopping list follow.{" "}
           <button type="button" className="bp-link" onClick={() => setEditMsg(saveRef.current?.() || "")}>Save to my month</button>{" "}
           <button type="button" className="bp-link" onClick={() => { setEditing(null); setEditMsg(""); }}>Cancel</button>{editMsg && <> <b>{editMsg}</b></>}</p>)}
+      <PortionBar />
       <Workbench plate={plate} setPlate={setPlate} showEnergy={showEnergy} setShowEnergy={setShowEnergy}>
         <div className="bp-actions" data-group="actions">
           <button type="button" className="rl-btn" onClick={save} disabled={!has || !dirty}>

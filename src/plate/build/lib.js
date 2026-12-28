@@ -763,12 +763,19 @@ export const zoneOf = (f) => ZONE_OF[f?.hep] || "center";
 // The whole plate "unlocks" when every section not set aside has enough and the plate holds at least 300 ml. It is a picture of
 // proportions, not a prescription: no amount is advised and nothing here says what a person should eat.
 export const ZONE_TARGET = { veg: 3 / 8, fruit: 1 / 8, grains: 1 / 4, protein: 1 / 4 };
-export function zoneFill(items) {
+// `scale` is the portion (portion.js): a bigger portion needs more food in each section to count as enough.
+// `levels` runs 0 to 1 per section: how far its share has got toward its drawn share (capped at 1), so a slab can
+// settle a little more with each food, not only at the end.
+export function zoneFill(items, scale = 1) {
   const ml = {}; let total = 0;
   for (const x of hepPlate(items).foods) { const z = ZONE_OF[x.hep]; if (ZONE_TARGET[z]) { ml[z] = (ml[z] || 0) + x.ml; total += x.ml; } }
-  const enough = {};
-  for (const z of Object.keys(ZONE_TARGET)) enough[z] = (ml[z] || 0) >= 60 && total > 0 && (ml[z] || 0) / total >= 0.8 * ZONE_TARGET[z];
-  return { ml, total, enough, roomy: total >= 300 };
+  const enough = {}, levels = {};
+  for (const z of Object.keys(ZONE_TARGET)) {
+    const share = total > 0 ? (ml[z] || 0) / total : 0;
+    levels[z] = Math.min(1, share / ZONE_TARGET[z]);
+    enough[z] = (ml[z] || 0) >= 60 * scale && total > 0 && share >= 0.8 * ZONE_TARGET[z];
+  }
+  return { ml, total, enough, levels, roomy: total >= 300 * scale };
 }
 const polar = (deg, r) => { const t = (deg * Math.PI) / 180; return { x: 0.5 + r * Math.sin(t), y: 0.5 - r * Math.cos(t) }; };
 /** Where a new food goes: inside its section of the plate (or beside it), as far from the foods already there as it can. */

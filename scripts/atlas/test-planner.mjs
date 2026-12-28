@@ -47,7 +47,7 @@ for (const c of cases) {
   const c = cases[0];
   const t = computeTargets(planner, c.profile);
   for (const cadence of ["twice", "weekly", "biweekly", "monthly"]) {
-    const plan = buildPlan({ recipes, foods, targets: t, profile: c.profile, seed: 3, options: { cadence, flavors: ["spicy"], timeCost: 0.8, allergies: ["peanuts"] } });
+    const plan = buildPlan({ recipes, foods, targets: t, profile: c.profile, seed: 3, options: { cadence, flavors: ["spicy"], timeCost: 0.8, allergies: ["peanuts"], annotations: read("annotations.json").recipes } });
     const ids = plan.batches.flatMap((b) => b.dishes.map((d) => d.id));
     const days = plan.batches.reduce((s, b) => s + b.days, 0);
     console.log(`cadence ${cadence}: batches ${plan.batches.length} · dishes ${ids.length} · unique ${new Set(ids).size} · days ${days} · shortfall ${plan.shortfall}`);

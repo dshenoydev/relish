@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { annotations, kitchenData, householdData, triageData, foodTable, has } from "../data";
 import { Refs, Chip, Fold } from "../ui";
 import { CADENCES } from "./engine";
+import { ALLERGY_CHIPS } from "./allergy";
+import { exportPlan, deletePlan } from "./planStore";
 import { householdMultiplier, ayurFlavors } from "./plannerData";
 
 export const COOK_TYPES = [
@@ -14,7 +16,31 @@ export const COOK_TYPES = [
   { id: "necessity", label: "I cook because I have to", cadence: "weekly", timeCost: 0.9, maxActive: 30 },
 ];
 const FLAVORS = ["spicy", "savory", "tangy", "sweet", "herby", "smoky", "umami", "mild", "creamy", "crunchy"];
-const ALLERGENS = [["milk", "Milk"], ["egg", "Egg"], ["fish", "Fish"], ["shellfish", "Shellfish"], ["tree-nuts", "Tree nuts"], ["peanuts", "Peanuts"], ["wheat", "Wheat"], ["gluten", "Gluten"], ["soy", "Soy"], ["sesame", "Sesame"], ["mustard", "Mustard"]];
+const ALLERGENS = ALLERGY_CHIPS; // the same list the hard filter reads (allergy.js)
+
+// Download or delete the plate answers kept on this device. Delete is two taps, and says what it does to an account copy.
+function PlanAnswers() {
+  const [sure, setSure] = useState(false);
+  const download = () => {
+    const blob = new Blob([exportPlan()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "relish-plate-answers.json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  return (
+    <div className="pt-store-row">
+      <button type="button" className="chip" onClick={download}>Download my plate answers</button>
+      {!sure
+        ? <button type="button" className="chip" onClick={() => setSure(true)}>Delete my plate answers</button>
+        : <>
+            <p className="prose small">This resets your plate answers on this device. If you are signed in, your account copy is replaced at its next sync.</p>
+            <button type="button" className="chip" onClick={() => { deletePlan(); setSure(false); }}>Yes, delete them</button>
+            <button type="button" className="chip" onClick={() => setSure(false)}>Keep them</button>
+          </>}
+    </div>
+  );
+}
 const RAILS = [["never", "Rarely"], ["monthly", "About once a month"], ["biweekly", "Every other week"], ["weekly", "Most weeks"]];
 const DAYS = ["", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -47,7 +73,10 @@ export function KitchenControls({ s, set }) {
       </div>
       <div className="me-row"><span className="mini-k">Allergies at the table</span><div className="chips">
         {ALLERGENS.map(([k, l]) => <Chip key={k} active={s.allergies.includes(k)} onClick={() => set({ allergies: s.allergies.includes(k) ? s.allergies.filter((x) => x !== k) : [...s.allergies, k] })}>{l}</Chip>)}
-      </div></div>
+      </div>
+        {s.allergies.length > 0 && <p className="prose small">Dishes that contain one of these are left out, and so is any dish with no allergen data on record (check labels). Your answers stay on this device, except that Ask Relish sends your plan, allergies included, with each question you ask it.</p>}
+        <PlanAnswers />
+      </div>
       <div className="members">
         <span className="mini-k">Also eating</span>
         {(s.members || []).map((m, i) => (

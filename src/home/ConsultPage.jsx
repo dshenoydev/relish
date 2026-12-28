@@ -43,6 +43,7 @@ export default function ConsultPage() {
           <h2 id="consult-b" className="rl-h2"><W real="Have these ready" cozy="Bring these along" /></h2>
           <ul className="consult-list">{BRING.map(([i, t, d]) => <li key={t}><Icon name={i} size={22} /><span><b>{t}</b>{d}</span></li>)}</ul>
         </section>
+        <p className="consult-next"><Link className="rl-btn" to="/plate/build"><W real="Next: build your plate" cozy="Next: build your own plate" /></Link></p>
         <p className="diya-fine">{D.fineprint}</p>
       </main>
       <SiteFooter />

@@ -70,6 +70,11 @@
 .tk-quiz button { text-align: left; }
 .tk-quiz button.is-right { border-color: var(--rl-good); background: color-mix(in srgb, var(--rl-good) 18%, var(--rl-card)); }
 .tk-quiz button.is-not { border-color: var(--rl-low); background: color-mix(in srgb, var(--rl-low) 14%, var(--rl-card)); }
+.tk-card { display: grid; place-content: center; gap: 8px; width: 100%; min-height: 160px; padding: 18px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-card); color: var(--rl-ink); font: 400 16px/1.5 var(--rl-sans); text-align: center; cursor: pointer; }
+.tk-card b { font: var(--rl-head-weight) 24px/1.2 var(--rl-serif); }
+.tk-card small { color: var(--rl-muted); }
+.tk-cardnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.tk-cardnav button { min-height: 44px; padding: 8px 14px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-key-radius); background: var(--rl-card); color: var(--rl-ink); font: 600 15px/1.3 var(--rl-sans); cursor: pointer; }
 .tk-video iframe, .tk-video button { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--rl-radius-sm); }
 .tk-video button { background: color-mix(in srgb, var(--rl-ink) 85%, #000); color: #fff; font-size: 18px; }
 .tk-video p { margin: 6px 0 0; font-size: 14px; }

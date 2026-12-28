@@ -9,7 +9,8 @@ import groups from "../plate/build/groups.json";
 import { trackById, PEOPLE, VIDEOS, QUIZ, METHOD, PAPERS } from "./tracks.js";
 import { ROUTES, SOURCES, COUNTRIES, CHECKED, readOn } from "./routes.js";
 import Scene from "./Scene.jsx";
-import { WordsProvider, Words } from "./Words.jsx";
+import { WordsProvider, Words, split } from "./Words.jsx";
+import { TERM } from "./terms.js";
 import "./certified.css";
 import "./tracks.css";
 
@@ -97,6 +98,32 @@ function Quiz({ items }) {
   );
 }
 
+// Flashcards: the words this track's own pages use (terms.js), one at a time. Term first, tap for the meaning.
+const wordsOf = (t) => {
+  const text = [t.line, t.degree, t.fun, t.hard, t.exam, ...t.facts.map((f) => f.t), ...QUIZ[t.id].flatMap(([q, , , why]) => [q, why]),
+    ...ROUTES.filter((r) => t.routes.includes(r.id)).flatMap((r) => r.steps.flatMap((x) => [x.t, x.why, x.do]))];
+  return [...new Set(text.flatMap((x) => split(x).filter(Array.isArray).map(([id]) => id)))];
+};
+
+function Cards({ ids }) {
+  const [i, setI] = useState(0), [turned, setTurned] = useState(false);
+  const term = TERM[ids[i]], src = term.src && SOURCES[term.src];
+  const go = (d) => { setI((i + d + ids.length) % ids.length); setTurned(false); };
+  return (
+    <div className="tk-cards">
+      <button type="button" className="tk-card" data-no-gloss aria-live="polite" onClick={() => setTurned((v) => !v)}>
+        {turned ? <span>{term.d}</span> : <><b>{term.t}</b><small>Tap to turn</small></>}
+      </button>
+      {turned && src && <p><Out href={src[2]}>{src[0]}: {src[1]}</Out></p>}
+      <div className="tk-cardnav">
+        <button type="button" onClick={() => go(-1)}>Previous</button>
+        <span>{i + 1} of {ids.length}</span>
+        <button type="button" onClick={() => go(1)}>Next</button>
+      </div>
+    </div>
+  );
+}
+
 // "when and where, what gets in the way, what I'll do then": kept on this device only
 function Plan({ id }) {
   const KEY = "relish.nutcert.plan." + id;
@@ -122,7 +149,7 @@ export default function TrackPage() {
     return () => { document.title = prev; };
   }, [t]);
   if (!t) return <Navigate to="/certified" replace />;
-  const routes = ROUTES.filter((r) => t.routes.includes(r.id));
+  const routes = ROUTES.filter((r) => t.routes.includes(r.id)), cards = wordsOf(t);
   return (
     <div className="ct-page rl-page" key={t.id}>
       <TopBar here="/certified" />
@@ -156,6 +183,7 @@ export default function TrackPage() {
             <ul className="tk-lessons">{t.lessons.map((id) => <Lesson key={id} id={id} />)}</ul>
             <h3>Now try two questions</h3>
             <Quiz items={QUIZ[t.id]} />
+            {cards.length > 0 && <><h3>Flashcards: the words of this job</h3><Cards ids={cards} /></>}
             <h3>Watch</h3>
             <p className="ct-why">YouTube's own player, loaded only when you press play. Picked by title; we have not watched them.</p>
             <ul className="tk-videos">{t.videos.map((v) => <Video key={v} id={v} />)}</ul>

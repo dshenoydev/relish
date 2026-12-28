@@ -179,10 +179,10 @@ function Body({ card, rc, rcId, name }) {
       {card.connotation && <p className="gl-pop-imp"><b>Key idea:</b> {rich(card.connotation)}</p>}
       {p && (p.kind === "image" || !p.kind) && !/\.sdf$/i.test(p.src || "") && <ZoomPic src={p.src} alt={p.alt || name} credit={p.credit} creditUrl={p.page} width="96" height="72" />}
       {p && p.kind && p.kind !== "image" && <Media m={p} name={name} folded />}
-      {card.why && <Fold title="Why it matters"><p>{rich(card.why)}</p></Fold>}
-      {card.elsewhere && <Fold title="Where else you meet it"><p>{rich(card.elsewhere)}</p></Fold>}
+      {card.why && <Fold title="Why does it matter?"><p>{rich(card.why)}</p></Fold>}
+      {card.elsewhere && <Fold title="Where else will you meet it?"><p>{rich(card.elsewhere)}</p></Fold>}
       {layers.length > 0 && (
-        <Fold title={`Go deeper: ${layers.length} layers, down to the molecule`} cls="gl-deep">
+        <Fold title={`How does it work, down to the molecule? (${layers.length} layers)`} cls="gl-deep">
           {layers.map((l) => (
             <section key={l.id} className="gl-layer">
               <h4>{l.title}</h4>
@@ -195,13 +195,13 @@ function Body({ card, rc, rcId, name }) {
             </section>
           ))}
           {card.depth.numbers?.length > 0 && (
-            <Fold title={`The numbers (${card.depth.numbers.length})`}>
+            <Fold title={`What are the numbers? (${card.depth.numbers.length})`}>
               <table className="gl-nums"><tbody>{card.depth.numbers.map((n, i) => (
                 <tr key={i}><th scope="row">{n.what}</th><td><b>{String(n.value)}{n.unit ? ` ${n.unit}` : ""}</b>{n.conditions && <small> {n.conditions}</small>} {sources[n.ref] && <span data-no-gloss><SourceButton n={n.ref + 1} src={srcOf(sources[n.ref])} rest={n.what} quotes={n.quote ? [{ quote: n.quote }] : undefined} /></span>}</td></tr>
               ))}</tbody></table>
             </Fold>
           )}
-          {card.depth.notKnown?.length > 0 && <Fold title="What is not known">{card.depth.notKnown.map((n, i) => <p key={i}>{rich(n.text || String(n))}</p>)}</Fold>}
+          {card.depth.notKnown?.length > 0 && <Fold title="What can nobody explain yet?">{card.depth.notKnown.map((n, i) => <p key={i}>{rich(n.text || String(n))}</p>)}</Fold>}
         </Fold>
       )}
       {rc && <Suspense fallback={null}><RefCard card={rc} part="carousel" compact /><Link className="gl-pop-full" to={`/deep/${rcId}`} onClick={closeAll}>Open the whole card <Icon name="arrow" size={14} /></Link></Suspense>}
@@ -209,7 +209,7 @@ function Body({ card, rc, rcId, name }) {
       {see.length > 0 && (see.length <= 6
         ? <div className="gl-part"><b>See also:</b> {see.map((t) => <Term key={t} id={t} chip>{labelOf(t)}</Term>)}</div>
         : <Fold title={`See also (${see.length})`}>{see.map((t) => <Term key={t} id={t} chip>{labelOf(t)}</Term>)}</Fold>)}
-      {open.length > 0 && <Fold title="Not settled yet"><p>{open.join(" ")}</p></Fold>}
+      {open.length > 0 && <Fold title="What is not settled yet?"><p>{open.join(" ")}</p></Fold>}
       {sources.length > 0 && (
         <Fold title={`Sources (${sources.length})`} cls="gl-sources">
           <ul data-no-gloss>{sources.map((x, i) => (

@@ -331,6 +331,10 @@ button.chip:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); 
 .season-notes h4 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0 0 8px; }
 .season-notes ul { padding-left: 18px; margin: 0; font-size: 15px; }
 .season-notes li { margin-bottom: 8px; }
+.map-list { margin-top: 18px; }
+.map-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px 24px; }
+.map-list li { min-width: 0; overflow-wrap: anywhere; }
+.map-list h4 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 2px 0 6px; }
 
 /* ─── hidden hunger ───────────────────────────────────────────────────────── */
 .hh { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--rule-2); border-left: 1px solid var(--rule-2); }

@@ -83,12 +83,13 @@ function Quiz({ items }) {
     <>
       <p className="ct-why">Our own questions, written to feel like the job. None is from a real exam, and nothing is scored or saved.</p>
       <ol className="tk-quiz">
-        {items.map(([q, choices, right, why, claim], i) => (
+        {items.map(([q, choices, right, why, claim, hint], i) => (
           <li key={q}>
             <p><Words text={q} /></p>
             <div role="group" aria-label={`Answers to question ${i + 1}`}>
               {choices.map((c, k) => <button key={c} type="button" aria-pressed={pick[i] === k} className={pick[i] === k ? (k === right ? "is-right" : "is-not") : ""} onClick={() => setPick((p) => ({ ...p, [i]: k }))}>{c}</button>)}
             </div>
+            {hint && pick[i] === undefined && <details className="ct-src"><summary>A hint</summary><p><Words text={hint} /></p></details>}
             <p className="tk-answer" aria-live="polite">{pick[i] === undefined ? "" : <><b>{pick[i] === right ? "Yes." : `Not quite. It is “${choices[right]}”.`}</b> <Words text={why} /></>}</p>
             {pick[i] !== undefined && claim && <details className="ct-src"><summary>The source</summary><ul>{groups.claims[claim].quotes.map(([k, words]) => <li key={words}><q>{words}</q> <Out href={groups.sources[k].url}>{groups.sources[k].cite}</Out></li>)}</ul></details>}
           </li>
@@ -129,13 +130,21 @@ function Plan({ id }) {
   const KEY = "relish.nutcert.plan." + id;
   const [v, setV] = useState(() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } });
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window */ } }, [KEY, v]);
-  const field = (k, label) => <label><span>{label}</span><input type="text" maxLength={300} value={v[k] || ""} onChange={(e) => setV((o) => ({ ...o, [k]: e.target.value }))} /></label>;
+  // Tap a ready answer to fill the box, then change it, or type your own.
+  const field = (k, label, ready) => (
+    <div className="tk-field">
+      <label><span>{label}</span><input type="text" maxLength={300} value={v[k] || ""} onChange={(e) => setV((o) => ({ ...o, [k]: e.target.value }))} /></label>
+      <div className="tk-ready" role="group" aria-label={`Ready answers: ${label}`}>
+        {ready.map((r) => <button key={r} type="button" aria-pressed={v[k] === r} onClick={() => setV((o) => ({ ...o, [k]: r }))}>{r}</button>)}
+      </div>
+    </div>
+  );
   return (
     <div className="tk-plan">
-      {field("want", "What I want from this")}
-      {field("when", "My first step, and when and where I'll do it")}
-      {field("block", "What is most likely to get in the way")}
-      {field("then", "If that happens, I will")}
+      {field("want", "What I want from this", ["A new career", "To do my current job better", "To help my family and community"])}
+      {field("when", "My first step, and when and where I'll do it", ["Read one route page this weekend", "Email one programme on Monday", "Ask someone who does the job, this month"])}
+      {field("block", "What is most likely to get in the way", ["Time", "Money", "Not sure I can handle the science"])}
+      {field("then", "If that happens, I will", ["Set one fixed hour a week", "Look for a shorter or cheaper route", "Try one free lesson first"])}
       <p className="ct-why">Stays in this browser. We can't see it.</p>
     </div>
   );

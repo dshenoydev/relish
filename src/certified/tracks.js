@@ -99,22 +99,22 @@ export const VIDEOS = {
 };
 
 // Our own practice questions. None comes from a real exam. [question, choices, index of the answer, why, claim id or null]
-export const QUIZ = {
+export const QUIZ = { // [question, choices, right, why, claim, hint: a nudge that adds no new fact]
   dietitian: [
-    ["A vegetarian eats dal and spinach daily and wants more iron from them. Which addition at the same meal is best supported?", ["A cup of tea", "A food rich in vitamin C", "An extra glass of milk"], 1, "Vitamin C helps the gut take up the iron in plant foods.", "k-vitc"],
-    ["Someone asks which greens to count on for calcium. What matters besides how much calcium is on the label?", ["How much of it the gut can absorb", "The colour of the leaf", "Whether it is eaten in the morning"], 0, "Some plant compounds hold calcium, so two foods with the same amount can give you different amounts.", "k-calcium"],
+    ["A vegetarian eats dal and spinach daily and wants more iron from them. Which addition at the same meal is best supported?", ["A cup of tea", "A food rich in vitamin C", "An extra glass of milk"], 1, "Vitamin C helps the gut take up the iron in plant foods.", "k-vitc", "Think about what else in the meal changes how much iron the gut takes up."],
+    ["Someone asks which greens to count on for calcium. What matters besides how much calcium is on the label?", ["How much of it the gut can absorb", "The colour of the leaf", "Whether it is eaten in the morning"], 0, "Some plant compounds hold calcium, so two foods with the same amount can give you different amounts.", "k-calcium", "The label counts what is in the food, not what reaches you."],
   ],
   nutritionist: [
-    ["A study finds that people who eat vegetables first have lower blood sugar. They chose their own order. What can you say?", ["Vegetables first lowers blood sugar", "The two go together; the study cannot show which causes which", "The result is wrong"], 1, "When people choose, other habits travel with the choice. Assigning the order by chance is what separates cause from company.", null],
-    ["A trial served one test meal to a small group in two orders. What is the fairest summary?", ["It proves a lifelong benefit", "It shows a short-term effect in the people and meal tested", "It shows nothing"], 1, "One meal measures one afternoon. It does not measure years.", "o-prediab"],
+    ["A study finds that people who eat vegetables first have lower blood sugar. They chose their own order. What can you say?", ["Vegetables first lowers blood sugar", "The two go together; the study cannot show which causes which", "The result is wrong"], 1, "When people choose, other habits travel with the choice. Assigning the order by chance is what separates cause from company.", null, "Who decided the order: the people, or the researchers?"],
+    ["A trial served one test meal to a small group in two orders. What is the fairest summary?", ["It proves a lifelong benefit", "It shows a short-term effect in the people and meal tested", "It shows nothing"], 1, "One meal measures one afternoon. It does not measure years.", "o-prediab", "Look at how many meals and how many people were measured."],
   ],
   foodservice: [
-    ["A resident on your ward says the vegetables are grey and soft and leaves them. You want to keep more of their nutrients and their appeal. What do you try first?", ["Boil them longer", "Change the cooking method and time, then ask the resident", "Remove vegetables from the plate"], 1, "Cooking method changes what survives, and food that is not eaten feeds nobody.", "k-broccoli"],
-    ["The menu swaps whole fruit for juice to save preparation time. What is lost?", ["Nothing", "Much of the fibre", "All of the sugar"], 1, "Juicing leaves most of the fibre behind.", "k-juice"],
+    ["A resident on your ward says the vegetables are grey and soft and leaves them. You want to keep more of their nutrients and their appeal. What do you try first?", ["Boil them longer", "Change the cooking method and time, then ask the resident", "Remove vegetables from the plate"], 1, "Cooking method changes what survives, and food that is not eaten feeds nobody.", "k-broccoli", "Two things matter: what survives cooking, and whether it gets eaten."],
+    ["The menu swaps whole fruit for juice to save preparation time. What is lost?", ["Nothing", "Much of the fibre", "All of the sugar"], 1, "Juicing leaves most of the fibre behind.", "k-juice", "Ask what is left behind in the pulp."],
   ],
   coach: [
-    ["A client says they have diabetes and asks you for an eating plan to treat it. What do you do?", ["Write the plan", "Say it is outside a coach's scope and point them to a registered dietitian or their doctor", "Suggest a supplement"], 1, "A coaching certificate does not let you treat medical conditions.", null],
-    ["A client wants to eat more iron from plants. Which small habit is best supported?", ["Add something rich in vitamin C to the meal", "Drink tea with the meal", "Skip the meal and take a pill"], 0, "Vitamin C helps the gut take up plant iron.", "k-vitc"],
+    ["A client says they have diabetes and asks you for an eating plan to treat it. What do you do?", ["Write the plan", "Say it is outside a coach's scope and point them to a registered dietitian or their doctor", "Suggest a supplement"], 1, "A coaching certificate does not let you treat medical conditions.", null, "Think about what a coach is, and is not, trained to do."],
+    ["A client wants to eat more iron from plants. Which small habit is best supported?", ["Add something rich in vitamin C to the meal", "Drink tea with the meal", "Skip the meal and take a pill"], 0, "Vitamin C helps the gut take up plant iron.", "k-vitc", "It is something added to the same meal."],
   ],
 };
 

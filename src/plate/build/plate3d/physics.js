@@ -1,67 +1,119 @@
-// Drop physics for the 3D plate (cannon-es, MIT). When new foods arrive on the plate they fall from just above it,
-// bounce, and roll against the foods that are already settled, so an apple that lands on a banana rolls off it.
-// Works in plate units (the plate's radius is 1; coordinates X,Z = (x-.5)*2, (y-.5)*2, before the turntable turns).
-// Runs once per batch of new foods (a few ms), not every frame; the result is the resting spot each food eases to.
-import { World, Body, Sphere, Plane, Vec3 } from "cannon-es";
-import { groundY } from "./look.js";
+// Live rigid-body physics for the 3D plate (cannon-es, MIT). Every piece of food is a body: a sprout rolls, a carrot
+// coin lands flat or wobbles, rice pours down in little mounds, and they bump into each other and into the walls between
+// the sections. It works in plate units (the plate's radius is 1, coordinates turn with the turntable) on one flat floor:
+// a section's slab sinking is only drawn (scene.js adds the slab's height), so the springs never shake the bodies.
+import { World, Body, Sphere, Box, Cylinder, Plane, Vec3, Material, ContactMaterial, SAPBroadphase } from "cannon-es";
+import { PLATE_ZONES } from "../lib.js";
+import { inSection, SECTION_R } from "../section.js";
 
-const TOP = 0.035;          // height of the plate's well (PROFILE[0])
-const RIM = 0.985;          // plate radius
-const STEP = 1 / 60, MAX_T = 4, SETTLE_V = 0.06;
+export const MAX_BODIES = 70;       // keeps a phone smooth; more food makes fewer pieces each (foods.js)
+export const STEP = 1 / 60;
+const GRAVITY = -6.5;
+const KIND = {                      // friction and bounce against the plate; damping is how fast rolling dies away
+  roll: { friction: 0.3, bounce: 0.38, ang: 0.2, lin: 0.1 },
+  hard: { friction: 0.5, bounce: 0.22, ang: 0.3, lin: 0.12 },
+  soft: { friction: 0.9, bounce: 0.02, ang: 0.9, lin: 0.45 },
+};
+const hash = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-/**
- * @param incoming [{ id, x, y, r }]  plate coords (0..1) where each food is dropped, r = its radius in plate units
- * @param settled  [{ x, y, r }]      foods already resting on the plate; they act as fixed colliders
- * @returns Map id -> { x, y } resting plate coords
- */
-export function settleDrops(incoming, settled) {
-  const out = new Map();
-  if (!incoming.length) return out;
-  const world = new World({ gravity: new Vec3(0, -9.82, 0) });
+export function createSim() {
+  const world = new World({ gravity: new Vec3(0, GRAVITY, 0) });
   world.allowSleep = true;
+  world.broadphase = new SAPBroadphase(world);
+  world.solver.iterations = 8;
+  const plate = new Material("plate"), mats = {};
+  for (const [k, v] of Object.entries(KIND)) {
+    mats[k] = new Material(k);
+    world.addContactMaterial(new ContactMaterial(mats[k], plate, { friction: v.friction, restitution: v.bounce }));
+  }
+  world.defaultContactMaterial.friction = 0.4; world.defaultContactMaterial.restitution = 0.2;
 
-  const floor = new Body({ mass: 0, shape: new Plane() });
-  floor.quaternion.setFromEuler(-Math.PI / 2, 0, 0);     // normal to +Y
-  floor.position.set(0, TOP, 0);
+  const floor = new Body({ mass: 0, shape: new Plane(), material: plate });
+  floor.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
   world.addBody(floor);
-
-  // a low rim of fixed spheres so foods stop at the plate's edge
-  for (let i = 0; i < 28; i++) {
-    const a = (i / 28) * Math.PI * 2, b = new Body({ mass: 0, shape: new Sphere(0.05) });
-    b.position.set(Math.cos(a) * (RIM + 0.02), TOP + 0.09, Math.sin(a) * (RIM + 0.02));
-    world.addBody(b);
+  const wall = (x, z, hx, hz, turn) => {
+    const b = new Body({ mass: 0, shape: new Box(new Vec3(hx, 0.6, hz)), material: plate });
+    b.position.set(x, 0.6, z); b.quaternion.setFromEuler(0, turn, 0); world.addBody(b);
+  };
+  // the outer ring, and one wall along every line between two sections
+  const N = 28;
+  for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2; wall(Math.sin(a) * (SECTION_R + 0.04), -Math.cos(a) * (SECTION_R + 0.04), (Math.PI * SECTION_R) / N + 0.02, 0.03, -a); }
+  for (const z of Object.values(PLATE_ZONES)) {
+    const a = (z.a0 * Math.PI) / 180;
+    wall((Math.sin(a) * SECTION_R) / 2, (-Math.cos(a) * SECTION_R) / 2, 0.012, SECTION_R / 2, -a);
   }
 
-  for (const s of settled) {
-    const X = (s.x - 0.5) * 2, Z = (s.y - 0.5) * 2, y = groundY(Math.hypot(X, Z)) + s.r * 0.9;
-    const b = new Body({ mass: 0, shape: new Sphere(s.r * 0.9) });
-    b.position.set(X, y, Z);
-    world.addBody(b);
-  }
+  const items = new Map();   // id -> { zone, bits: [{ body, spec, r, at }] }
+  let time = 0, queue = [];
 
-  const dyn = incoming.map((f, i) => {
-    const R = Math.max(0.02, f.r * 0.9);
-    // a food never lands dead centre on another (that balances, which real foods do not): nudge it by a fixed amount per id
-    const h = [...String(f.id)].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) >>> 0, 7);
-    const X = (f.x - 0.5) * 2 + (((h % 97) / 97) - 0.5) * 0.12, Z = (f.y - 0.5) * 2 + ((((h >> 7) % 89) / 89) - 0.5) * 0.12;
-    const b = new Body({ mass: 1, shape: new Sphere(R), linearDamping: 0.35, angularDamping: 0.35 });
-    b.allowSleep = true; b.sleepSpeedLimit = SETTLE_V; b.sleepTimeLimit = 0.35;
-    b.position.set(X, TOP + R + 0.5 + i * 0.12, Z);   // stagger the drop height a little
-    world.addBody(b);
-    return { id: f.id, b, R };
-  });
+  const shapeOf = (s, k) => (s[0] === "sphere" ? new Sphere(s[1] * k) : s[0] === "cyl" ? new Cylinder(s[1] * k, s[1] * k, s[2] * k, 9) : new Box(new Vec3(s[1] * k, s[2] * k, s[3] * k)));
+  const radiusOf = (s, k) => (s[0] === "box" ? Math.hypot(s[1], s[3]) : s[1]) * k;
 
-  for (let t = 0; t < MAX_T; t += STEP) {
-    world.step(STEP);
-    if (dyn.every(({ b }) => b.sleepState === Body.SLEEPING || b.velocity.length() < SETTLE_V)) break;
+  function remove(id) {
+    const it = items.get(id); if (!it) return;
+    for (const b of it.bits) if (b.body.world) world.removeBody(b.body);
+    items.delete(id); queue = queue.filter((q) => q.id !== id);
+    wake();                                  // what was leaning on it settles again
   }
-
-  for (const { id, b, R } of dyn) {
-    // keep each food on the plate and inside the rim, whatever the sim did
-    const rr = Math.hypot(b.position.x, b.position.z), lim = RIM - R * 0.5;
-    let X = b.position.x, Z = b.position.z;
-    if (rr > lim) { X *= lim / rr; Z *= lim / rr; }
-    out.set(id, { x: X / 2 + 0.5, y: Z / 2 + 0.5 });
+  const stir = (b) => { b.body.wakeUp(); b.since = time; };
+  function wake() { for (const it of items.values()) for (const b of it.bits) if (b.in) stir(b); }
+  /** Drop one food's pieces over (x, y) in plate coords (0..1), inside its section, one after another. */
+  function add(id, specs, { x, y, zone, k = 1, delay = 0, gap = 0.07 }) {
+    remove(id);
+    let h = hash(id);
+    const next = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
+    const bits = specs.map((spec, i) => {
+      const kind = KIND[spec.mat] || KIND.hard, r = radiusOf(spec.shape, k);
+      const body = new Body({ mass: spec.mass || 1, material: mats[spec.mat] || mats.hard, linearDamping: kind.lin, angularDamping: kind.ang });
+      body.addShape(shapeOf(spec.shape, k));
+      body.allowSleep = true; body.sleepSpeedLimit = 0.13; body.sleepTimeLimit = 0.3;
+      const spread = 0.05 + 0.1 * Math.min(1, specs.length / 8);
+      const p = inSection(x + (next() - 0.5) * spread, y + (next() - 0.5) * spread, zone, r);
+      body.position.set((p.x - 0.5) * 2, 0.55 + next() * 0.15, (p.y - 0.5) * 2);
+      body.quaternion.setFromEuler(spec.upright ? 0 : (next() - 0.5) * 1.6, next() * 6.28, spec.upright ? 0 : (next() - 0.5) * 1.6);
+      if (spec.upright) body.angularFactor.set(0, 1, 0);
+      else body.angularVelocity.set((next() - 0.5) * 7, (next() - 0.5) * 4, (next() - 0.5) * 7);
+      body.velocity.set((next() - 0.5) * 0.5, -0.4, (next() - 0.5) * 0.5);
+      return { body, spec, r, in: false, since: 0 };
+    });
+    items.set(id, { zone, bits });
+    bits.forEach((bit, i) => queue.push({ id, bit, at: time + delay + i * gap }));
+    return bits;
   }
-  return out;
+  // nothing may end up outside its section, however hard it was squeezed
+  function keep() {
+    for (const it of items.values()) {
+      if (!PLATE_ZONES[it.zone]) continue;
+      for (const { body, r, in: on } of it.bits) {
+        if (!on || body.sleepState === Body.SLEEPING) continue;
+        const x = body.position.x / 2 + 0.5, y = body.position.z / 2 + 0.5, p = inSection(x, y, it.zone, r * 0.6);
+        if (Math.abs(p.x - x) + Math.abs(p.y - y) > 0.004) { body.position.x = (p.x - 0.5) * 2; body.position.z = (p.y - 0.5) * 2; body.velocity.x *= -0.3; body.velocity.z *= -0.3; }
+      }
+    }
+  }
+  // a pile can tremble for ever: slow pieces are put to sleep after a while, and everything after a few seconds more
+  function tire() {
+    for (const it of items.values()) for (const b of it.bits) {
+      if (!b.in || b.body.sleepState === Body.SLEEPING) continue;
+      const age = time - b.since;
+      if (age > 6 || (age > 2.5 && b.body.velocity.lengthSquared() < 0.12)) b.body.sleep();
+    }
+  }
+  /** Advance by dt seconds in fixed steps. True while anything is still falling or rolling. */
+  let spare = 0;
+  function step(dt) {
+    spare = Math.min(spare + dt, 4 * STEP);
+    while (spare >= STEP) {
+      spare -= STEP; time += STEP;
+      if (queue.length) queue = queue.filter((q) => { if (q.at > time) return true; world.addBody(q.bit.body); q.bit.in = true; stir(q.bit); return false; });
+      world.step(STEP); keep(); tire();
+    }
+    return queue.length > 0 || [...items.values()].some((it) => it.bits.some((b) => b.in && b.body.sleepState !== Body.SLEEPING));
+  }
+  /** Run to rest at once (reduced motion: the reader sees only the end). */
+  function settle() { for (let i = 0; i < 420; i++) if (!step(STEP)) break; }
+  /** A small hop when a slab hits the bottom. */
+  function thud(zone) { for (const it of items.values()) if (it.zone === zone) for (const b of it.bits) if (b.in) { stir(b); b.body.velocity.y += 0.45 + Math.random() * 0.2; } }
+  const count = () => [...items.values()].reduce((a, it) => a + it.bits.length, 0);
+  return { add, remove, wake, step, settle, thud, count, items };
 }

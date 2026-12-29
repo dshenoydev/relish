@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import Icon from "../../ui/Icon.jsx";
 import { W, useWorld } from "../../ui/world.jsx";
 import {
-  food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, zoneOf, zoneFill, uid,
+  food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, ZONE_TARGET, zoneOf, zoneFill, uid,
 } from "./lib.js";
 import { inSection } from "./section.js";
 import { canListen, useSpeech, useTween, useReducedMotion } from "./hooks.js";
@@ -269,11 +269,15 @@ function PlateZones({ items = [], open, onOpen }) {
 }
 
 const PREF3D = "relish.plate3d";
+// how far each slab is weighed down: by the amount on it, and never past its share of the plate
+const weighed = (z, scale) => Object.fromEntries(Object.entries(ZONE_TARGET).map(([k, t]) => [k, Math.min(z.levels[k], (z.ml[k] || 0) / (Math.max(60, t * 300) * scale))]));
+// the same state in words (for everyone, and for screen readers); more than a share is only said, never judged
+const stateOf = (z, k, aside) => (aside.has(k) ? "set aside" : !z.ml[k] ? "empty" : z.enough[k] ? (z.ml[k] / z.total > 1.5 * ZONE_TARGET[k] ? "full, more than its share" : "full") : "part full");
 const weakDevice = () => (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 1;
 const forced3d = () => typeof location !== "undefined" && /[?&]plate3d=1/.test(location.search);
 function webglOk() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } }
 
-function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef, onAdd }) {
+function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef, onAdd, under }) {
   const [cat, setCat] = useState(null);             // the opened part of the plate
   const [aside, setAside] = useState(() => new Set());   // sections the reader set aside (a plate without dairy-free fruit, say): the rest can still unlock
   const portion = usePortion();                          // the reader's portion (PortionBar.jsx): how much counts as enough
@@ -321,7 +325,8 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   useEffect(() => { if (ready) apiRef.current?.still(reduceMotion); }, [ready, reduceMotion, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.open(cat); }, [ready, cat, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.onUnlock((on) => setUnlockedMsg(on)); }, [ready, apiRef]);
-  useEffect(() => { if (ready) { const z = zoneFill(plate.items, portion.scale); apiRef.current?.fill(z.enough, aside, z.roomy, z.levels); } }, [ready, plate.items, aside, apiRef, portion.scale]);
+  const fill = useMemo(() => zoneFill(plate.items, portion.scale), [plate.items, portion.scale]);
+  useEffect(() => { if (ready) apiRef.current?.fill(fill.enough, aside, fill.roomy, weighed(fill, portion.scale)); }, [ready, fill, aside, apiRef, portion.scale]);
   const toggleAside = useCallback((k) => setAside((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; }), []);
   useEffect(() => { if (!unlockedMsg) return undefined; const t = setTimeout(() => setUnlockedMsg(false), 6000); return () => clearTimeout(t); }, [unlockedMsg]);
   // which part of the plate is under a screen point: a section of the circle, or one of the things standing beside it
@@ -347,6 +352,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   const pairOf = {};
   if (pairing) for (const m of combos) if (m.ids.includes(pairing.id)) for (const id of m.ids) if (id !== pairing.id && pairOf[id] == null) pairOf[id] = m.color;
   return (
+    <>
     <div className="bp-stage" data-group="plate">
       {setName && <input className="bp-name" spellCheck={false} value={name} maxLength={60} onChange={(e) => setName(e.target.value)} aria-label="Plate name"
         placeholder="Name this plate" />}
@@ -384,9 +390,10 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
           );
         })}
       </div>
+    </div>
+    <div className="bp-stage-rest">
       <div className="bp-explore" role="group" aria-label="Open a part of the plate">
-        <span><W real="Or pick a part:" cozy="Or pick a part:" /></span>
-        {GROUP_KEYS.map((k) => <button key={k} type="button" className={"bp-3d-btn bp-x-" + k} aria-haspopup="dialog" aria-expanded={cat === k} onClick={() => openCat(cat === k ? null : k)}>{groupName(k)}</button>)}
+        {GROUP_KEYS.map((k) => <button key={k} type="button" className={"bp-3d-btn bp-x-" + k + (ZONE_TARGET[k] && fill.enough[k] && !aside.has(k) ? " is-full" : "")} aria-haspopup="dialog" aria-expanded={cat === k} onClick={() => openCat(cat === k ? null : k)}>{groupName(k)}{ZONE_TARGET[k] && plate.items.length > 0 ? <small>{stateOf(fill, k, aside)}</small> : null}</button>)}
       </div>
       <p className={"bp-unlock" + (unlockedMsg ? " is-on" : "")} role="status">{unlockedMsg ? <W real="Every part of the plate has enough. It unlocked." cozy="Every slab is happy! The plate unlocked!" /> : ""}</p>
       {cat && <Category zone={cat} onPick={setCat} onClose={closeCat} onAdd={onAdd} onPlate={onPlateKeys} FoodIcon={FoodIcon} aside={aside.has(cat)} onAside={PLATE_ZONES[cat] ? () => toggleAside(cat) : null} />}
@@ -406,7 +413,9 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
           ))}
         </ul>
       )}
+      {under}
     </div>
+    </>
   );
 }
 
@@ -566,7 +575,7 @@ function Tally({ t, items, showEnergy, setShowEnergy, ticker, count, mic }) {
 
 // ---------------------------------------------------------------- the workbench
 /** Everything that edits one plate. `children` render under the tally (e.g. Save / Share). `compact` hides the name. */
-export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = () => {}, compact = false, children }) {
+export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = () => {}, compact = false, studio = null, under = null, children }) {
   const [world] = useWorld();
   const reduce = useReducedMotion();
   const [selected, setSelected] = useState(null);
@@ -796,13 +805,18 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
   const sel = plate.items.find((i) => i.id === selected);
 
   return (
+    <>
+    {/* the studio and your own plate, seen together (side by side; on a narrow phone your plate stays pinned above) */}
+    <div className={studio ? "bp-duo" : "bp-solo"}>
+      {studio && <div className="bp-duo-studio">{studio}</div>}
+      <Plate under={under} plate={plate} plateRef={plateRef} selected={selected} onSelect={onSelect} onStartDrag={onStartDrag} fresh={fresh}
+          name={plate.name} setName={compact ? null : (name) => setPlate((p) => ({ ...p, name }))} over={ghost?.over && !ghost?.makes}
+          combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} apiRef={apiRef} onAdd={(k, el) => addFood(k, el)} />
+    </div>
     <div className="bp-grid">
       <div className="bp-left">
         <Composer micApi={micApi} onListening={setListening} onStartDrag={onStartDrag} onAddFood={(k, el) => addFood(k, el)} inputRef={inputRef}
           plateNow={now} replaceItems={replaceItems} addDish={addDish} onSplitAsk={doSplit} />
-        <Plate plate={plate} plateRef={plateRef} selected={selected} onSelect={onSelect} onStartDrag={onStartDrag} fresh={fresh}
-          name={plate.name} setName={compact ? null : (name) => setPlate((p) => ({ ...p, name }))} over={ghost?.over && !ghost?.makes}
-          combos={combos} pairing={pairing} merge={merge} onCombine={(m) => doCombine(m)} apiRef={apiRef} onAdd={(k, el) => addFood(k, el)} />
         <OnPlate items={plate.items} showEnergy={showEnergy} selected={selected} onSelect={onSelect} onRemove={removeItem}
           onQty={(id, q) => setItems((items) => items.map((i) => (i.id === id ? { ...i, q } : i)))} />
         {note && <p className="bp-undo" role="status">{note}</p>}
@@ -826,5 +840,6 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
             : ghost.kind === "move" && !ghost.over && <span className="bp-ghost-tag">Remove</span>}
         </div>, document.body)}
     </div>
+    </>
   );
 }

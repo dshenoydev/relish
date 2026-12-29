@@ -11,7 +11,9 @@ import "./sheet.css";
 
 const NutrientPage = lazy(() => import("../nutrients/NutrientPage.jsx"));
 const NAMES = new Map(index.nutrients.map((n) => [n.id, n.name]));
-const read = () => (window.history.state?.rlNut || []).filter((id) => NAMES.has(id));
+// an entry is "<id>" or "<id>#foods" (open at the list of foods)
+const idOf = (s) => s.split("#")[0];
+const read = () => (window.history.state?.rlNut || []).filter((s) => NAMES.has(idOf(s)));
 const scrolls = new Map(); // "<depth>:<id>" -> scrollTop
 
 export default function NutrientSheets() {
@@ -33,8 +35,8 @@ export default function NutrientSheets() {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target.closest?.("a[href]");
       if (!a || a.target === "_blank" || a.hasAttribute("data-full")) return;
-      const id = /^\/nutrients\/([a-z0-9-]+)$/.exec(a.getAttribute("href"))?.[1];
-      if (!id || !NAMES.has(id)) return;
+      const id = /^\/nutrients\/([a-z0-9-]+(?:#foods)?)$/.exec(a.getAttribute("href"))?.[1];
+      if (!id || !NAMES.has(idOf(id))) return;
       e.preventDefault();
       e.stopPropagation();
       const cur = read();
@@ -66,13 +68,13 @@ export default function NutrientSheets() {
     <div className="ns-root">
       <div className="ns-scrim" onClick={back} />
       {stack.map((id, i) => (
-        <Sheet key={`${i}:${id}`} k={`${i}:${id}`} id={id} top={i === n - 1} level={i} back={back}
-          from={i ? NAMES.get(stack[i - 1]) : "Back"} home={() => window.history.go(-n)} />
+        <Sheet key={`${i}:${id}`} k={`${i}:${id}`} id={idOf(id)} focus={id.split("#")[1]} top={i === n - 1} level={i} back={back}
+          from={i ? NAMES.get(idOf(stack[i - 1])) : "Back"} home={() => window.history.go(-n)} />
       ))}
     </div>, document.body);
 }
 
-function Sheet({ k, id, top, level, back, home, from }) {
+function Sheet({ k, id, focus, top, level, back, home, from }) {
   const box = useRef(null), body = useRef(null);
   useLayoutEffect(() => { if (top) box.current?.focus({ preventScroll: true }); }, [top]);
   // put the reader back where they were once the page has its content again
@@ -95,7 +97,7 @@ function Sheet({ k, id, top, level, back, home, from }) {
         <button type="button" aria-label="Close" onClick={level ? home : back}><Icon name="close" size={18} /></button>
       </div>
       <div ref={body} className="ns-body" onScroll={(e) => scrolls.set(k, e.currentTarget.scrollTop)}>
-        <Suspense fallback={<div className="np-skeleton" />}><NutrientPage sheetId={id} /></Suspense>
+        <Suspense fallback={<div className="np-skeleton" />}><NutrientPage sheetId={id} focus={focus} /></Suspense>
       </div>
     </div>
   );

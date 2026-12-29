@@ -15,6 +15,7 @@ import { W, w, WorldImage } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, loadNutrient } from "./lib.js";
 import TabIntro from "../alive/TabIntro.jsx";
+import FoodList from "./FoodList.jsx";
 import NutrientRead from "./NutrientRead.jsx";
 import { GlossaryScope, Glossed } from "../glossary/glossify";
 import Icon from "../ui/Icon.jsx";
@@ -100,7 +101,7 @@ const SECTION = {
 };
 const H2 = ({ k }) => <h2 className="np-h2">{w(SECTION[k])}</h2>;
 
-function Layers({ n }) {
+function Layers({ n, focus }) {
   const refs = n.refs;
   const foods = n.foods.slice(0, 5);
   const bars = foods.some((f) => f.bar);
@@ -130,6 +131,7 @@ function Layers({ n }) {
             rows={foods.map((f) => ({ label: f.food, sa: f.sa, text: <Pcts text={f.amount} refs={cited(f.refs, refs)} />, value: f.bar?.value ?? null, sup: <Sup ids={f.refs} refs={refs} /> }))}
             note={null} />
 
+          <FoodList id={n.id} name={n.name} show={focus === "foods"} />
           <nav className="np-links" data-group="food-links" aria-label="Foods and plate">
             {n.foodLinks.map((f) => ({ ...f, to: ANATOMY_ID[f.id] || f.id })).filter((f) => ANATOMY.has(f.to)).slice(0, 3)
               .map((f) => <Link key={f.id} to={`/foods/${f.to}`}>{f.name}</Link>)}
@@ -249,7 +251,7 @@ function Sources({ refs }) {
 }
 
 // sheetId: the same page inside a pop-up (src/sheet/NutrientSheets.jsx): no top bar, footer, intro or title change
-export default function NutrientPage({ sheetId }) {
+export default function NutrientPage({ sheetId, focus }) {
   const { id: routeId } = useParams();
   const id = sheetId || routeId;
   const bar = sheetId ? null : <TopBar here="/nutrients" />, foot = sheetId ? null : <SiteFooter />;
@@ -301,7 +303,7 @@ export default function NutrientPage({ sheetId }) {
           <GlossaryScope resetKey={id}>
           <PctRecords.Provider value={pcts}>
             {!sheetId && <TabIntro key={n.id} n={n} />}
-            <Layers n={n} />
+            <Layers focus={focus} n={n} />
             <Deep3 id={id} />
             <div className="np-folds">
               <Deep n={n} />

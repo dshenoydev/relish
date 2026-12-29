@@ -1,0 +1,153 @@
+{
+ "nutrient": "molybdenum",
+ "agent": "cr-mo-journey",
+ "updated": "2026-12-29",
+ "cards_file": "wt/src/digestion/data/cards-chromium-molybdenum.json",
+ "safety": "Amounts are described, not prescribed. People with kidney or heart conditions, gout, or on certain medicines should ask their clinician before changing molybdenum intake. No supplement advice. Symptoms: talk to a clinician.",
+ "sources": ["ods-mo", "usda-sr", "uni-mocos", "uni-mocs1", "uni-suox", "uni-xdh", "uni-aox1", "uni-slc26a1"],
+ "serving": {
+  "name": "Food example: open. No food in the USDA SR Legacy 2018-04 release reports molybdenum (0 of 7,793 foods).",
+  "grams": null,
+  "mg": null,
+  "ions": "Reference only: 45 mcg per day is the recommended dietary allowance for males aged 19 and over (ODS Table 1). 45 mcg is not a food amount.",
+  "arithmetic": "45 micrograms = 45 x 10^-6 g. Divide by 95.95 g/mol: 4.69 x 10^-7 mol (469 nmol). Multiply by Avogadro's number 6.022 x 10^23 per mol: about 2.82 x 10^17 molybdenum atoms. Adults absorb 40% to 100% (ODS), so about 18 to 45 mcg is absorbed.",
+  "src": ["ods-mo", "usda-sr"],
+  "ledger": "Molar mass 95.95 g/mol. Absorption 40% to 100% (ODS). Food amount: open."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "The food: molybdenum in food, amount open",
+   "line": "Molybdenum is in many foods, but the USDA file gives no number for any of them. Adults absorb most of what they eat.",
+   "form": "Molybdenum is a trace element in food. Adults absorb 40% to 100% of the dietary amount (ODS, FULL).",
+   "movers": [{"name": "molybdenum in food", "gene": null, "card": "mo-food"}],
+   "control": ["Open: what food matrix changes absorption; not sourced in this pass."],
+   "fraction": {"text": "Absorbed share: 40% to 100% (ODS, FULL). Food molybdenum content: open.", "src": ["ods-mo", "usda-sr"]},
+   "next": ["stomach-intestine"],
+   "cards": ["mo-food"],
+   "scene": {
+    "caption": "A meal: molybdenum is a trace part of the food.",
+    "actors": [
+     {"name": "molybdenum atom (Mo)", "shape": "single metal atom", "size_nm": "open", "count_relative": "about 2.8 x 10^17 atoms in a 45 mcg reference amount (arithmetic)", "motion": "held in the food; released during digestion"}
+    ],
+    "events": ["Molybdenum is held in the food", "Adults absorb 40% to 100% (ODS)"]
+   }
+  },
+  {
+   "id": "stomach-intestine",
+   "title": "Gut: passive absorption, site unknown",
+   "line": "Molybdenum crosses the gut wall by a passive process, with no carrier named. Where in the gut this happens is not known.",
+   "form": "Molybdenum appears to be absorbed by a passive, non-mediated process. The intestinal site is unknown (ODS, FULL).",
+   "movers": [{"name": "molybdate ion crossing the gut wall (ion form not stated in the source)", "gene": null, "card": "mo-molybdate-absorption"}],
+   "control": ["Open: whether the absorbed share changes with intake size. Not sourced here."],
+   "fraction": {"text": "40% to 100% of dietary molybdenum is absorbed (ODS, FULL). Infants absorb almost all of breast milk or formula molybdenum (ODS, FULL).", "src": ["ods-mo"]},
+   "next": ["blood"],
+   "cards": ["mo-molybdate-absorption"],
+   "scene": {
+    "caption": "Gut lumen to gut wall: molybdenum passes across without a named carrier.",
+    "actors": [
+     {"name": "molybdate ion (MoO4 2-), form not confirmed by the source", "shape": "oxyanion", "size_nm": "open", "count_relative": "open", "motion": "passes the gut wall passively"}
+    ],
+    "events": ["Molybdenum crosses the gut wall passively (ODS)", "Site of absorption: unknown (ODS)"]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: molybdenum in plasma, form open",
+   "line": "Molybdenum circulates in blood. The form it travels in is not sourced in this pass.",
+   "form": "Plasma transport of molybdenum is not sourced in the records read. Stores are in liver, kidney, adrenal glands and bone, as molybdopterin (ODS, FULL).",
+   "movers": [{"name": "plasma molybdenum (carrier open)", "gene": null, "card": "mo-kidney"}],
+   "control": ["Open: plasma carrier and levels in adults."],
+   "fraction": {"text": "Plasma molybdenum concentration: open in this pass.", "src": []},
+   "next": ["kidney"],
+   "cards": ["mo-kidney"],
+   "scene": {
+    "caption": "Blood: molybdenum moves to stores in the liver, kidney, adrenal glands and bone.",
+    "actors": [],
+    "events": ["Molybdenum circulates (carrier open)", "It is stored as molybdopterin in liver, kidney, adrenal glands and bone (ODS)"]
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney: the main regulator of molybdenum",
+   "line": "The kidneys keep the body's molybdenum level steady, mainly by excreting the excess. The kidney transporter for molybdate is open.",
+   "form": "The kidneys are the main regulators of molybdenum levels and are responsible for its excretion (ODS, FULL). The renal transporter is not identified in the sources read.",
+   "movers": [{"name": "kidney handling of molybdate (transporter open)", "gene": null, "card": "mo-kidney"}],
+   "control": ["The kidney sets body levels by excretion (ODS, FULL)."],
+   "fraction": {"text": "Share of absorbed molybdenum excreted by the kidney: not quantified in this pass; ODS calls the kidney the main route.", "src": ["ods-mo"]},
+   "next": ["cell"],
+   "cards": ["mo-kidney"],
+   "scene": {
+    "caption": "Kidney: the filter that sets how much molybdenum is kept.",
+    "actors": [
+     {"name": "SLC26A1 (sulfate transporter, not shown to carry molybdate)", "shape": "membrane transporter, 701 residues (UniProt Q9H2B4)", "size_nm": "open", "count_relative": "open", "motion": "transports sulfate and other anions; molybdate role open"}
+    ],
+    "events": ["Kidney controls molybdenum levels (ODS)", "Transporter for molybdate: open"]
+   }
+  },
+  {
+   "id": "cell",
+   "title": "Cell: molybdenum is made into a cofactor, then used by four enzymes",
+   "line": "Molybdenum on its own does little. The body wraps it in a pterin ring, molybdopterin, and that cofactor runs four enzymes.",
+   "form": "Molybdopterin is made by MOCS1, and MOCOS adds sulfur to the molybdenum (UniProt Q9NZB8 and Q96EN8, DATABASE RECORDS). The cofactor is needed by sulfite oxidase, xanthine oxidase, aldehyde oxidase and mARC (ODS, FULL).",
+   "movers": [
+    {"name": "MOCS1 (molybdenum cofactor biosynthesis), 636 residues", "gene": "MOCS1", "card": "mo-moco"},
+    {"name": "MOCOS (molybdenum cofactor sulfurase), 888 residues", "gene": "MOCOS", "card": "mo-moco"},
+    {"name": "sulfite oxidase (SUOX), 545 residues", "gene": "SUOX", "card": "suox"},
+    {"name": "xanthine dehydrogenase/oxidase (XDH), 1333 residues", "gene": "XDH", "card": "xdh"},
+    {"name": "aldehyde oxidase (AOX1), 1338 residues", "gene": "AOX1", "card": "aox1"}
+   ],
+   "control": ["A genetic break in the cofactor pathway stops sulfite oxidase: molybdenum cofactor deficiency (ODS, FULL)."],
+   "fraction": {"text": "Share of body molybdenum in cofactor form: open in this pass.", "src": []},
+   "next": ["excretion"],
+   "cards": ["mo-moco", "suox", "xdh", "aox1"],
+   "scene": {
+    "caption": "Cell: the cofactor is built in steps, then docks into enzymes that break down sulfite, purines and drugs.",
+    "actors": [
+     {"name": "MOCS1", "shape": "biosynthesis protein, 636 residues (UniProt Q9NZB8)", "size_nm": "open", "count_relative": "open", "motion": "builds cyclic pyranopterin monophosphate from GTP"},
+     {"name": "MOCOS", "shape": "sulfurase, 888 residues (UniProt Q96EN8)", "size_nm": "open", "count_relative": "open", "motion": "adds sulfur to the cofactor"},
+     {"name": "sulfite oxidase (SUOX)", "shape": "enzyme, 545 residues (UniProt P51687)", "size_nm": "open", "count_relative": "open", "motion": "oxidises sulfite to sulfate"},
+     {"name": "xanthine oxidoreductase (XDH)", "shape": "enzyme, 1333 residues (UniProt P47989)", "size_nm": "open", "count_relative": "open", "motion": "oxidises hypoxanthine to xanthine, and xanthine to uric acid"},
+     {"name": "aldehyde oxidase (AOX1)", "shape": "enzyme, 1338 residues (UniProt Q06278)", "size_nm": "open", "count_relative": "open", "motion": "oxidises drugs and foreign chemicals"}
+    ],
+    "events": ["MOCS1 builds the pterin", "MOCOS adds sulfur to the molybdenum", "The cofactor docks into SUOX, XDH and AOX1"]
+   }
+  },
+  {
+   "id": "excretion",
+   "title": "Excretion: urine, quickly",
+   "line": "Excess molybdenum leaves in urine within a short time. Urine levels do not show the body's status.",
+   "form": "Molybdenum is rapidly excreted in urine in healthy people (ODS, FULL). Average urinary concentration is 69 ng/mL (ODS, FULL).",
+   "movers": [{"name": "urinary molybdenum through the kidney", "gene": null, "card": "mo-excretion"}],
+   "control": ["Urinary molybdenum does not reflect molybdenum status (ODS, FULL)."],
+   "fraction": {"text": "Daily urinary molybdenum for adults: open in this pass; the 69 ng/mL figure is a concentration, not a daily amount.", "src": ["ods-mo"]},
+   "next": [],
+   "cards": ["mo-excretion"],
+   "scene": {
+    "caption": "Exit: molybdenum leaves in urine.",
+    "actors": [],
+    "events": ["Excess molybdenum leaves in urine", "Urine does not show body status (ODS)"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "Molybdenum is a nutrient the body uses directly.", "answer": "It is used through a cofactor: molybdopterin, a pterin ring the body makes, holds the molybdenum (ODS, FULL).", "card": "mo-moco"},
+  {"guess": "Molybdenum is absorbed by a dedicated gut transporter like iron.", "answer": "The fact sheet describes passive, non-mediated absorption, with the site unknown (ODS, FULL).", "card": "mo-molybdate-absorption"},
+  {"guess": "A high molybdenum intake builds up in the body.", "answer": "In healthy people a high diet is usually not a risk, because molybdenum is rapidly excreted in urine (ODS, FULL).", "card": "mo-excretion"}
+ ],
+ "ledger_amounts": [
+  {"a": "Reference amount 45 mcg (ODS RDA, males 19 and over)", "alternative": "Another age group, or a 100 mcg meal used for illustration", "effect": "Scales the atom count and absorbed amount linearly."},
+  {"a": "Absorbed share 40% to 100%", "alternative": "A single fixed fraction", "effect": "The absorbed amount ranges 2.5-fold across the stated range."},
+  {"a": "Molar mass 95.95 g/mol", "alternative": "Another isotope", "effect": "Atom count shifts with isotope mix; not computed here."}
+ ],
+ "card_ids_needed": ["mo-food", "mo-molybdate-absorption", "mo-moco", "suox", "xdh", "aox1", "mo-kidney", "mo-excretion"],
+ "open": [
+  "Food amounts for molybdenum: none in SR Legacy 2018-04 (0 of 7,793 foods).",
+  "Ion form of molybdenum crossing the gut wall: not stated in the source.",
+  "Plasma carrier of molybdenum: not sourced.",
+  "Renal transporter for molybdate: open.",
+  "mARC (mitochondrial amidoxime reducing component) record: not read.",
+  "Daily urinary molybdenum for adults: not read."
+ ],
+ "method": "NIH ODS molybdenum fact sheet read in full (plain fetch of the web page). UniProt REST records read for MOCS1, MOCOS, SUOX, XDH, AOX1, SLC26A1. USDA SR Legacy 2018-04: nutrient 1102 exists, no food rows. Europe PMC full-text reviews were not read (service errors this pass); no abstract was used as a source. Read methods recorded per source in cards-chromium-molybdenum.json."
+}

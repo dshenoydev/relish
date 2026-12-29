@@ -7,7 +7,7 @@ import { Rich } from "../foods/life/Text.jsx";
 import { arr, list, text } from "./data.js";
 import { Name, Status } from "./bits.jsx";
 
-const LABEL = { calcium: "Calcium", sodium: "Sodium", potassium: "Potassium", "phosphorus (as inorganic phosphate, pi)": "Phosphate", iron: "Iron", "vitamin-c": "Vitamin C", folate: "Folate", "vitamin-b12": "Vitamin B12", "magnesium (mg2+)": "Magnesium", zinc: "Zinc", iodine: "Iodine", selenium: "Selenium", thiamine: "Thiamine (B1)", riboflavin: "Riboflavin (B2)", niacin: "Niacin (B3)", "vitamin b6": "Vitamin B6", biotin: "Biotin", pantothenate: "Pantothenate (B5)" };
+const LABEL = { calcium: "Calcium", sodium: "Sodium", potassium: "Potassium", "phosphorus (as inorganic phosphate, pi)": "Phosphate", iron: "Iron", "vitamin-c": "Vitamin C", folate: "Folate", "vitamin-b12": "Vitamin B12", "magnesium (mg2+)": "Magnesium", zinc: "Zinc", iodine: "Iodine", selenium: "Selenium", thiamine: "Thiamine (B1)", riboflavin: "Riboflavin (B2)", niacin: "Niacin (B3)", "vitamin b6": "Vitamin B6", biotin: "Biotin", pantothenate: "Pantothenate (B5)", copper: "Copper", manganese: "Manganese", chromium: "Chromium", molybdenum: "Molybdenum", fluoride: "Fluoride", choline: "Choline" };
 
 /** sources come as a list ({id, title, url}) in one file and as an object ({label, href}) in the others */
 function sourceMap(src) {

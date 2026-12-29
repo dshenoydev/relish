@@ -1,0 +1,155 @@
+{
+ "id": "cards-copper",
+ "title": "Copper: follow-the-nutrient cards",
+ "line": "Cards for the copper journey. Each card opens to its mechanism and its sources.",
+ "safety": "Amounts here are described, not prescribed. People with kidney or liver conditions, Wilson disease, Menkes disease, or on medicines that bind copper should ask their clinician before changing copper intake. No supplement advice. Symptoms: talk to a clinician.",
+ "note": "Quotes are from passages read by builder cu-journey. Read methods: FULL = the full open-access text was read; DATABASE RECORD = UniProt record fields read; DATASET = USDA SR Legacy values read from the saved file.",
+ "licences": "Europe PMC open-access articles: each article's own licence (not checked in this pass). UniProt: CC BY 4.0. USDA FoodData Central SR Legacy: US government work. NIH ODS: not read.",
+ "cards": [
+  {
+   "id": "copper-food-matrix",
+   "title": "Food: copper in the food, mostly as Cu(II)",
+   "line": "Copper in food is mostly oxidised, Cu(II). What the meal does to it in the gut sets how much is taken up.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it is", "text": "Dietary copper enters the bloodstream mainly in its oxidised Cu(II) form (PMC12731240, FULL). Main food sources are nuts, whole grains, seafood and organ meats (PMC13024964, FULL).", "refs": ["pmc12731240", "pmc13024964"]},
+    {"heading": "Our number", "text": "A cup of cooked lentils (198 g) holds 0.251 mg copper per 100 g, so 0.497 mg per cup. A glass of whole milk (244 g) holds 0.025 mg per 100 g, so 0.061 mg per glass (USDA SR Legacy, FDC 172421 and 171265). Per cup, the lentils hold about 8 times the milk's copper.", "refs": ["usda-sr"]},
+    {"heading": "Not known here", "text": "The share of this lentil's copper that is absorbed is not sourced in this pass.", "refs": []}
+   ],
+   "unknown": ["Share of food copper absorbed at typical intakes: not sourced."]
+  },
+  {
+   "id": "copper-ion",
+   "title": "Copper ion: why it is never free in the cell",
+   "line": "Copper moves between two charged forms and can damage cells if left loose. So it is passed from protein to protein.",
+   "status": "established",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "Two forms", "text": "Copper exists as Cu(I) and Cu(II). Cu(II) must be reduced to Cu(I) for the importer CTR1 to take it in (PMC13024964, FULL; PMC13346419, FULL).", "refs": ["pmc13024964", "pmc13346419"]},
+    {"heading": "Why it is never loose", "text": "Free copper is cytotoxic. Inside cells copper is either built into enzymes or stored in non-toxic forms; metallothioneins and glutathione (a tripeptide of glutamate, cysteine and glycine) keep free copper low (PMC13024964, FULL). Free cytosolic Cu(I) is almost undetectable (PMC12731240, FULL).", "refs": ["pmc13024964", "pmc12731240"]},
+    {"heading": "Glutathione", "text": "Glutathione is the main intracellular buffer and the likely first acceptor of copper after uptake; it can pass Cu(I) to chaperones or to metallothionein (PMC13024964, FULL).", "refs": ["pmc13024964"]}
+   ],
+   "unknown": ["The gastric share of copper release: not sourced."]
+  },
+  {
+   "id": "steap-copper-reductase",
+   "title": "STEAP: the reductase that makes Cu(I) at the gut surface",
+   "line": "Before the importer can take copper in, a reductase turns Cu(II) into Cu(I). In the gut this is a family of STEAP enzymes.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it does", "text": "Absorption of copper requires enzymatic reduction of Cu2+ to Cu+, mediated by metalloreductases including the STEAP family (PMC13024964, FULL).", "refs": ["pmc13024964"]},
+    {"heading": "Which member", "text": "The family is named in the review; the single member that does this in the human gut is not resolved in this pass.", "refs": ["pmc13024964"]}
+   ],
+   "unknown": ["Which STEAP member reduces copper in the human gut."]
+  },
+  {
+   "id": "ctr1",
+   "title": "CTR1 (SLC31A1): the copper door into the gut-wall cell",
+   "line": "CTR1 is a three-part protein that forms a trimer and lets Cu(I) through a ring of methionines. It is the main high-affinity importer.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Identity", "text": "CTR1 (SLC31A1) is a 190-residue protein, the high-affinity copper importer of human cells (UniProt O15431, DATABASE RECORD; PMC12731240, FULL).", "refs": ["uniprot-o15431", "pmc12731240"]},
+    {"heading": "Shape", "text": "CTR1 functions as a homotrimer. Each subunit has three transmembrane helices; methionine-rich motifs in the transmembrane domain are the selectivity filter for Cu(I) (PMC12731240, FULL). The N-terminal region captures Cu(II) from albumin and reduces it (PMC12731240, FULL).", "refs": ["pmc12731240"]},
+    {"heading": "In the gut", "text": "In the intestine CTR1 is the apical Cu(I) importer of enterocytes. Intestinal CTR1 deletion compromises dietary copper absorption and leads to systemic deficiency (PMC12731240, FULL).", "refs": ["pmc12731240"]},
+    {"heading": "Regulation", "text": "CTR1 degrades under high copper to prevent toxicity, and moves to the membrane during deficiency to raise uptake (PMC13024964, FULL). The SLC31A1 gene is regulated by SP1 (PMC12731240, FULL).", "refs": ["pmc13024964", "pmc12731240"]},
+    {"heading": "The test of a mutation", "text": "UniProt records a mutagenesis result at residue 3 that decreases affinity for Cu(I) (UniProt O15431, DATABASE RECORD).", "refs": ["uniprot-o15431"]}
+   ],
+   "unknown": ["No experimental atomic structure of full-length human CTR1 in an open state is available, per the review (PMC12731240, FULL)."]
+  },
+  {
+   "id": "atox1",
+   "title": "ATOX1: the courier from CTR1 to the export pumps",
+   "line": "ATOX1 is a small chaperone that takes Cu(I) from the importer to the export pumps at the Golgi.",
+   "status": "established",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "Identity", "text": "ATOX1 (copper transport protein) is a 68-residue protein; UniProt records copper binding sites at residues 12 and 15 (UniProt O00244, DATABASE RECORD).", "refs": ["uniprot-o00244"]},
+    {"heading": "Role", "text": "After CTR1, copper is intercepted by chaperones. ATOX1 ferries Cu(I) through the cytosol to the trans-Golgi network and delivers it to ATP7A and ATP7B (PMC12731240, FULL; PMC13024964, FULL).", "refs": ["pmc12731240", "pmc13024964"]},
+    {"heading": "Hand-off", "text": "Each CTR1 subunit has a cytosolic C-terminal tail ending in an HCH motif that binds Cu(I) and passes it to ATOX1 (PMC12731240, FULL).", "refs": ["pmc12731240"]}
+   ],
+   "unknown": ["Coordination geometry of Cu(I) on ATOX1 is not read in this pass."]
+  },
+  {
+   "id": "atp7a",
+   "title": "ATP7A: the pump that exports copper from the gut",
+   "line": "ATP7A is a copper pump that sits in the Golgi and moves to the cell surface when copper is in excess. In the gut it pushes copper into the blood.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Identity", "text": "ATP7A (copper-transporting ATPase 1) is a 1500-residue protein (UniProt Q04656, DATABASE RECORD).", "refs": ["uniprot-q04656"]},
+    {"heading": "Where it works", "text": "ATP7A is constitutively in the trans-Golgi network in most tissues, supplying copper to enzymes. Under copper excess it relocates to the plasma membrane to mediate efflux (PMC13024964, FULL).", "refs": ["pmc13024964"]},
+    {"heading": "In the gut", "text": "In enterocytes, copper is exported into the circulation by ATP7A (PMC13024964, FULL). Its abundance in enterocytes rises during systemic deficiency to boost absorption, and falls in peripheral tissues to conserve copper (PMC13024964, FULL).", "refs": ["pmc13024964"]},
+    {"heading": "Disease", "text": "Mutations in ATP7A cause Menkes disease, an X-linked recessive disorder with impaired copper absorption and systemic deficiency (PMC13024964, FULL).", "refs": ["pmc13024964"]}
+   ],
+   "unknown": ["Share of absorbed copper that ATP7A exports, versus other routes: not sourced."]
+  },
+  {
+   "id": "atp7b",
+   "title": "ATP7B: the pump that loads ceruloplasmin and clears the liver",
+   "line": "ATP7B is the liver's copper pump. It gives copper to ceruloplasmin for the blood and pushes excess into bile.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Identity", "text": "ATP7B (copper-transporting ATPase 2) is a 1465-residue protein (UniProt P35670, DATABASE RECORD). ATP7A and ATP7B share about 60 percent sequence homology (PMC13024964, FULL).", "refs": ["uniprot-p35670", "pmc13024964"]},
+    {"heading": "Function", "text": "UniProt describes ATP7B as the copper transporter that exports copper from hepatocytes into bile in response to copper overload (UniProt P35670, DATABASE RECORD). It also facilitates copper incorporation into ceruloplasmin for systemic distribution (PMC13024964, FULL).", "refs": ["uniprot-p35670", "pmc13024964"]},
+    {"heading": "Disease", "text": "Loss-of-function mutations in ATP7B cause Wilson disease, in which copper accumulates; the review reports more than 700 pathogenic variants (PMC13024964, FULL).", "refs": ["pmc13024964"]}
+   ],
+   "unknown": ["Daily biliary copper amounts: not sourced in this pass."]
+  },
+  {
+   "id": "ceruloplasmin",
+   "title": "Ceruloplasmin: the blood's copper carrier and iron oxidiser",
+   "line": "Ceruloplasmin holds six or seven copper atoms and carries them through the blood. It also oxidises iron so that it can bind transferrin.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Identity", "text": "Ceruloplasmin (CP) is a 1065-residue blue glycoprotein with 6 to 7 copper atoms per molecule. It is expressed by the liver and secreted into plasma (UniProt P00450, DATABASE RECORD).", "refs": ["uniprot-p00450"]},
+    {"heading": "Function", "text": "It is a ferroxidase: it oxidises Fe(2+) to Fe(3+), which then binds transferrin. It also oxidises biogenic amines such as noradrenaline and serotonin (UniProt P00450, DATABASE RECORD).", "refs": ["uniprot-p00450"]},
+    {"heading": "Loading", "text": "ATP7B facilitates copper incorporation into ceruloplasmin for systemic distribution (PMC13024964, FULL).", "refs": ["pmc13024964"]},
+    {"heading": "Clinical use", "text": "Serum ceruloplasmin is widely used in Wilson disease diagnosis but is susceptible to interference from inflammation (PMC13024964, FULL).", "refs": ["pmc13024964"]}
+   ],
+   "unknown": ["Share of plasma copper carried by ceruloplasmin versus albumin: not sourced in this pass."]
+  },
+  {
+   "id": "metallothionein",
+   "title": "Metallothionein: the copper sponge in the liver",
+   "line": "Metallothionein is a small protein rich in cysteine that grabs copper and holds it in a non-toxic form.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Role", "text": "Free copper is kept low by high-affinity chelation by metallothioneins and glutathione (PMC13024964, FULL).", "refs": ["pmc13024964"]},
+    {"heading": "Liver", "text": "Hepatocytes store copper on metallothioneins, or excrete it into bile through ATP7B (PMC13024964, FULL).", "refs": ["pmc13024964"]}
+   ],
+   "unknown": ["Metallothionein sequence record: not read in this pass."]
+  },
+  {
+   "id": "copper-biliary-excretion",
+   "title": "Liver to bile: how the body sends copper out",
+   "line": "When copper is in excess, the liver pumps it into bile. Bile carries it to the gut, where it leaves in faeces.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Hub", "text": "The liver receives copper through the portal vein, stores it, builds it into copper proteins, and distributes it; biliary excretion and bloodstream regulation both carry copper out of the hub (PMC13024964, FULL).", "refs": ["pmc13024964"]},
+    {"heading": "Trigger", "text": "ATP7B moves copper into bile in response to copper overload (UniProt P35670, DATABASE RECORD). Its trafficking follows intracellular copper levels (PMC13024964, FULL).", "refs": ["uniprot-p35670", "pmc13024964"]},
+    {"heading": "Kidney", "text": "Renal excretion and reabsorption also contribute to homeostasis (PMC13024964, FULL).", "refs": ["pmc13024964"]}
+   ],
+   "unknown": ["Daily faecal, urinary and biliary copper amounts for adults: not read in this pass."]
+  },
+  {
+   "id": "copper-enzymes",
+   "title": "The copper enzymes: eight sourced here",
+   "line": "Copper does its work inside enzymes. Eight human copper enzymes were checked in their UniProt records.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The eight", "text": "Ceruloplasmin (CP, P00450), superoxide dismutase SOD1 (P00441), cytochrome c oxidase subunit 2 (MT-CO2, P00403), lysyl oxidase LOX (P28300), dopamine beta-hydroxylase DBH (P09172), tyrosinase TYR (P14679), peptidylglycine amidating monooxygenase PAM (P19021), and hephaestin HEPH (Q9BQS7). Each has copper-binding sites annotated in UniProt (DATABASE RECORD).", "refs": ["uniprot-p00450", "uniprot-p00441", "uniprot-p00403", "uniprot-p28300", "uniprot-p09172", "uniprot-p14679", "uniprot-p19021", "uniprot-q9bqs7"]},
+    {"heading": "What they do", "text": "SOD1 breaks down superoxide. Cytochrome c oxidase, the last enzyme of the respiratory chain, uses copper for electron transfer during oxygen reduction (UniProt P00403; PMC13024964, FULL). LOX deaminates lysines in collagen and elastin precursors. DBH converts dopamine to noradrenaline. TYR starts melanin synthesis from tyrosine. PAM amidates the C-terminus of peptide hormones. HEPH is an intestinal ferroxidase that couples iron export to transferrin (UniProt records).", "refs": ["uniprot-p00441", "uniprot-p00403", "uniprot-p28300", "uniprot-p09172", "uniprot-p14679", "uniprot-p19021", "uniprot-q9bqs7", "pmc13024964"]},
+    {"heading": "Count", "text": "This is a count of the records read in this pass (eight), not a census of the field. Reviews name more copper-dependent enzymes.", "refs": []}
+   ],
+   "unknown": ["Full census of copper enzymes: not attempted in this pass."]
+  }
+ ]
+}

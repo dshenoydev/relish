@@ -1,0 +1,419 @@
+{
+ "nutrient": "choline",
+ "agent": "choline-journey",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "choline",
+  "file": "wt/src/nutrients/deep/choline.json",
+  "href": "/nutrients/choline",
+  "note": "Linked, not repeated: this file covers the journey only. The nutrient card itself is not written by this agent."
+ },
+ "sources": [
+  {
+   "id": "ods-choline",
+   "title": "NIH Office of Dietary Supplements, Choline: Fact Sheet for Health Professionals",
+   "read": "FULL",
+   "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
+   "note": "Page fetched as HTML and converted to text; the passages cited were read in that text."
+  },
+  {
+   "id": "nordic-choline-2023",
+   "title": "Choline - a scoping review for Nordic Nutrition Recommendations 2023 (Food Nutr Res), PMC10770654",
+   "read": "FULL (Europe PMC XML; the sentences cited were located by keyword search in the full text, not read end to end)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10770654/"
+  },
+  {
+   "id": "ijms-choline-2025",
+   "title": "Choline: An Essential Nutrient with Health Benefits and a Signaling Molecule (Int J Mol Sci 2025), PMC12346485",
+   "read": "FULL (Europe PMC XML; sentences located by keyword search)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12346485/"
+  },
+  {
+   "id": "pemt-ko-2026",
+   "title": "PEMT knockout mice develop hepatic steatosis, inflammation and fibrosis (Clin Sci 2026), PMC13314529 (title truncated in our search record)",
+   "read": "FULL (Europe PMC XML; sentences located by keyword search). Mouse study.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13314529/"
+  },
+  {
+   "id": "bhmt-lko-2026",
+   "title": "Hepatocyte-Specific Deletion of Betaine-Homocysteine Methyltransferase (Biomolecules 2026), PMC13113975",
+   "read": "FULL (Europe PMC XML; sentences located by keyword search). Mouse study.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13113975/"
+  },
+  {
+   "id": "uniprot-slc44a1",
+   "title": "UniProt Q8WWI5, SLC44A1 (CTL1, choline transporter-like protein 1), human, 657 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q8WWI5.txt"
+  },
+  {
+   "id": "uniprot-slc44a2",
+   "title": "UniProt Q8IWA5, SLC44A2 (CTL2), human, 706 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q8IWA5.txt"
+  },
+  {
+   "id": "uniprot-slc5a7",
+   "title": "UniProt Q9GZV3, SLC5A7 (CHT1, high-affinity choline transporter 1), human, 580 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9GZV3.txt"
+  },
+  {
+   "id": "uniprot-pemt",
+   "title": "UniProt Q9UBM1, PEMT (phosphatidylethanolamine N-methyltransferase), human, 199 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9UBM1.txt"
+  },
+  {
+   "id": "uniprot-bhmt",
+   "title": "UniProt Q93088, BHMT (betaine-homocysteine S-methyltransferase 1), human, 406 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q93088.txt"
+  },
+  {
+   "id": "uniprot-chat",
+   "title": "UniProt P28329, CHAT (choline O-acetyltransferase), human, 748 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P28329.txt"
+  },
+  {
+   "id": "uniprot-slc18a3",
+   "title": "UniProt Q16572, SLC18A3 (VAChT, vesicular acetylcholine transporter), human, 532 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q16572.txt"
+  },
+  {
+   "id": "uniprot-pla2g1b",
+   "title": "UniProt P04054, PLA2G1B (group IB phospholipase A2, pancreatic), human, 148 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P04054.txt"
+  },
+  {
+   "id": "uniprot-pnlip",
+   "title": "UniProt P16233, PNLIP (pancreatic triacylglycerol lipase), human, 465 aa",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P16233.txt"
+  },
+  {
+   "id": "pubchem-cation",
+   "title": "PubChem CID 305, choline cation C5H14NO+, MolecularWeight 104.17",
+   "read": "DATABASE RECORD (PubChem REST property table)",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/305"
+  },
+  {
+   "id": "pubchem-chloride-salt",
+   "title": "PubChem CID 6209, choline chloride C5H14ClNO, MolecularWeight 139.62",
+   "read": "DATABASE RECORD (PubChem REST property table)",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6209"
+  },
+  {
+   "id": "rcsb-entries",
+   "title": "RCSB PDB entry records: 7WWB, 9QU3 (SLC44A1), 8J74 (SLC5A7), 1LT7 (BHMT), 2FY2 (CHAT), 8XTW (VAChT), 3ELO (PLA2G1B); titles and methods read from the RCSB core entry record",
+   "read": "DATABASE RECORD",
+   "url": "https://www.rcsb.org/"
+  }
+ ],
+ "serving": {
+  "name": "Beef liver, pan fried, 3 ounces (ODS Table 2)",
+  "grams": 85,
+  "mg": 356,
+  "ions": "3.42 mmol of choline cation, on the cation basis (open: see ledger)",
+  "arithmetic": "356 mg = 0.356 g. 0.356 g / 104.17 g per mol (choline cation C5H14NO+, PubChem CID 305) = 0.003418 mol = 3.42 mmol. The 85 g is 3 ounces at 28.35 g per ounce, a unit conversion. ODS Table 2 gives 356 mg but does not say which chemical form the milligrams count, so this is the cation basis by our choice. The same 356 mg read as choline chloride (139.62 g per mol, CID 6209) would be 0.356 / 139.62 = 2.55 mmol. The figure 103.16 g per mol for the chloride was not found in any record read and is not used.",
+  "src": ["ods-choline", "pubchem-cation", "pubchem-chloride-salt"],
+  "ledger": "Which form the ODS milligrams count (cation, salt, or total choline across forms) is not stated in the fact sheet: open. Choice made here: cation basis, 104.17 g per mol. Egg, hard boiled, 1 large: 147 mg (ODS Table 2), not converted."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "Food: choline inside fat-soluble and water-soluble molecules",
+   "line": "Most of the choline in food is inside phosphatidylcholine, a fat-type molecule that forms cell membranes. Some is in water-soluble forms such as free choline.",
+   "form": "Phosphatidylcholine and sphingomyelin (fat-soluble), with phosphocholine, glycerophosphocholine and free choline (water-soluble) in the food matrix.",
+   "movers": [
+    {"name": "phosphatidylcholine", "gene": null, "card": "phosphatidylcholine"},
+    {"name": "free choline", "gene": null, "card": "choline"}
+   ],
+   "control": [
+    "Food form and fat content change how much is freed for absorption (nordic-choline-2023: the proportion absorbed depends on the form, bile secretion and dietary fat)."
+   ],
+   "fraction": {
+    "text": "About half the choline consumed in the United States is phosphatidylcholine (ods-choline). Precise percentage absorption of each form is not available (ods-choline).",
+    "src": ["ods-choline"]
+   },
+   "next": ["gut-lumen"],
+   "cards": ["choline", "phosphatidylcholine", "choline-molar-mass", "choline-intake-reference"],
+   "scene": {
+    "caption": "A bite of beef liver: choline sits inside phosphatidylcholine molecules, with a little free choline.",
+    "actors": [
+     {"name": "phosphatidylcholine", "shape": "phospholipid: two fatty-acid tails on a glycerol backbone, with a choline head group", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "about half of US dietary choline (ods-choline)", "motion": "packed inside food fat"},
+     {"name": "free choline", "shape": "small charged molecule (C5H14NO+)", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "dissolves in water"}
+    ],
+    "events": ["Choline is packed into fat molecules", "Some is already free"]
+   }
+  },
+  {
+   "id": "gut-lumen",
+   "title": "Gut lumen: enzymes free about half of the fat-bound choline",
+   "line": "Enzymes from the pancreas and the gut lining cut the fatty tails off phosphatidylcholine. What is left can release choline.",
+   "form": "Phosphocholine and lysophosphatidylcholine, with free choline appearing as the head group comes off.",
+   "movers": [
+    {"name": "PLA2G1B, pancreatic secretory phospholipase A2 (P04054, 148 aa)", "gene": "PLA2G1B", "card": "phospholipase-a2", "accession": "P04054", "length_aa": 148},
+    {"name": "PNLIP, pancreatic lipase (P16233, 465 aa): acts on fats called triglycerides, not shown to act on phosphatidylcholine in the record read", "gene": "PNLIP", "card": "pancreatic-lipase", "accession": "P16233", "length_aa": 465},
+    {"name": "bile phosphatidylcholine, brought in with bile", "gene": null, "card": "bile-phosphatidylcholine"}
+   ],
+   "control": [
+    "PLA2G1B hydrolyses the ester bond at the sn-2 position of phospholipids and primarily targets dietary phospholipids in the intestinal tract (uniprot-pla2g1b).",
+    "Phospholipases convert dietary and bile phosphatidylcholine to choline (nordic-choline-2023). Which enzyme removes the phosphate from phosphocholine and glycerophosphocholine in the gut: open, not sourced in our reads."
+   ],
+   "fraction": {
+    "text": "Pancreatic and mucosal enzymes liberate free choline from about half of the fat-soluble forms and some water-soluble forms (ods-choline).",
+    "src": ["ods-choline"]
+   },
+   "next": ["enterocyte"],
+   "cards": ["phospholipase-a2", "pancreatic-lipase", "bile-phosphatidylcholine", "phosphatidylcholine", "choline"],
+   "scene": {
+    "caption": "The gut lumen: a pancreatic enzyme cuts the second fatty tail off a phosphatidylcholine; choline comes free when the head group is released.",
+    "actors": [
+     {"name": "PLA2G1B", "shape": "small secreted enzyme", "accession": "P04054", "length_aa": 148, "size_nm": "open", "count_relative": "open", "motion": "binds the fat-water surface and cuts the sn-2 ester"},
+     {"name": "phosphatidylcholine", "shape": "phospholipid", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "about half of US dietary choline (ods-choline)", "motion": "cut at the second tail"},
+     {"name": "bile phosphatidylcholine", "shape": "phospholipid carried in bile", "accession": "ABCB4 (not read; export role from nordic-choline-2023)", "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "arrives with bile"}
+    ],
+    "events": ["PLA2G1B cuts the sn-2 tail", "Head group is released as choline"]
+   }
+  },
+  {
+   "id": "enterocyte",
+   "title": "Gut-lining cell: CTL1 (SLC44A1) takes free choline in",
+   "line": "The choline transporter-like protein 1 (CTL1) on the gut-lining cell brings free choline inside. It is a low-affinity transporter that trades choline for a proton.",
+   "form": "Free choline at the brush-border surface of the small intestine, entering the enterocyte.",
+   "movers": [
+    {"name": "SLC44A1 / CTL1 (Q8WWI5, 657 aa; cryo-EM 7WWB, 9QU3)", "gene": "SLC44A1", "card": "slc44a1-ctl1", "accession": "Q8WWI5", "length_aa": 657},
+    {"name": "SLC44A2 / CTL2 (Q8IWA5, 706 aa): mainly mitochondrial in UniProt; gut role not sourced", "gene": "SLC44A2", "card": "slc44a2-ctl2", "accession": "Q8IWA5", "length_aa": 706}
+   ],
+   "control": [
+    "CTL1 is a low-affinity universal choline transporter present in enterocytes and other tissues (nordic-choline-2023). Its choline/H+ exchange is in uniprot-slc44a1 (evidence: protein level and by-experiment papers listed there).",
+    "The sodium-dependent CHT1 (SLC5A7) is NOT shown in the gut in the reads we did. It is a neuron transporter (see stop 7)."
+   ],
+   "fraction": {
+    "text": "Choline in the diet is actively taken up by enterocytes via CTL1 (SLC44A1) (nordic-choline-2023). Share of intake absorbed: open (ods-choline).",
+    "src": ["nordic-choline-2023", "ods-choline"]
+   },
+   "next": ["portal-lymph"],
+   "cards": ["slc44a1-ctl1", "slc44a2-ctl2", "choline"],
+   "scene": {
+    "caption": "A gut-lining cell: CTL1 pulls free choline in, exchanging it for a proton.",
+    "actors": [
+     {"name": "CTL1 (SLC44A1)", "shape": "membrane transporter, 12-pass (open: pass count from structure)", "accession": "Q8WWI5", "length_aa": 657, "size_nm": "open", "count_relative": "open", "motion": "choline in, proton out (uniprot-slc44a1)"},
+     {"name": "free choline", "shape": "C5H14NO+", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "the released load", "motion": "enters the cell"},
+     {"name": "proton", "shape": "H+", "accession": null, "length_aa": null, "size_nm": "negligible", "count_relative": "open", "motion": "leaves the cell as choline enters"}
+    ],
+    "events": ["CTL1 takes choline in", "A proton goes out"]
+   }
+  },
+  {
+   "id": "portal-lymph",
+   "title": "Two exits from the gut: free choline to the liver by blood, intact phosphatidylcholine by lymph",
+   "line": "Free choline goes into the blood vein that leads to the liver. Phosphatidylcholine that was not cut goes into fat droplets called chylomicrons and into the lymph.",
+   "form": "Free choline in the portal vein; phosphatidylcholine inside chylomicrons in the lymph.",
+   "movers": [
+    {"name": "chylomicron (fat droplet carrying intact phosphatidylcholine)", "gene": null, "card": "chylomicron"}
+   ],
+   "control": [
+    "Free choline, phosphocholine and glycerophosphocholine are absorbed in the small intestine, enter the portal circulation, and are stored in the liver, where they are phosphorylated (ods-choline).",
+    "Plasma free choline peaks at 3 to 4 hours after a phosphatidylcholine meal and is cleared within about 8 hours (nordic-choline-2023)."
+   ],
+   "fraction": {
+    "text": "The remaining phosphatidylcholine and sphingomyelin are absorbed intact, incorporated into chylomicrons, and secreted into the lymph (ods-choline). Percentage absorbed by form: not available (ods-choline).",
+    "src": ["ods-choline"]
+   },
+   "next": ["liver-pemt"],
+   "cards": ["chylomicron", "choline", "phosphatidylcholine"],
+   "scene": {
+    "caption": "The gut-lining cell releases two kinds of cargo: choline into the blood to the liver, and fat-wrapped phosphatidylcholine into the lymph.",
+    "actors": [
+     {"name": "free choline", "shape": "C5H14NO+", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "portal vein to the liver"},
+     {"name": "chylomicron", "shape": "fat droplet with a surface layer", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "lymph, then blood, to tissues including brain and placenta (ods-choline)"}
+    ],
+    "events": ["Free choline goes to the liver", "Intact phosphatidylcholine goes via lymph"]
+   }
+  },
+  {
+   "id": "liver-pemt",
+   "title": "Liver: PEMT makes phosphatidylcholine from phosphatidylethanolamine in three methyl steps",
+   "line": "The liver can build phosphatidylcholine itself. PEMT moves three methyl groups from a donor onto a related lipid, phosphatidylethanolamine.",
+   "form": "Phosphatidylethanolamine in the liver endoplasmic reticulum, converted to phosphatidylcholine.",
+   "movers": [
+    {"name": "PEMT (Q9UBM1, 199 aa; no PDB cross-reference in UniProt)", "gene": "PEMT", "card": "pemt", "accession": "Q9UBM1", "length_aa": 199},
+    {"name": "S-adenosylmethionine (methyl donor; SAM)", "gene": null, "card": "betaine"}
+   ],
+   "control": [
+    "PEMT uses S-adenosylmethionine as the methyl donor, and its activity follows the ratio of SAM to S-adenosylhomocysteine (pemt-ko-2026).",
+    "Estrogen induces the PEMT gene; one common PEMT variant reduces endogenous choline synthesis in women induced by estrogen (ods-choline).",
+    "Endogenous synthesis in the liver, mostly as phosphatidylcholine, is not enough to meet human needs (ods-choline). Its size in human body choline: open (nordic-choline-2023)."
+   ],
+   "fraction": {
+    "text": "Humans produce choline endogenously in the liver, mostly as phosphatidylcholine (ods-choline). Share of body choline made this way: open.",
+    "src": ["ods-choline"]
+   },
+   "next": ["liver-bhmt"],
+   "cards": ["pemt", "pemt-estrogen", "phosphatidylcholine", "choline-deficiency-liver"],
+   "scene": {
+    "caption": "A liver cell: PEMT takes three methyl groups from SAM and adds them to phosphatidylethanolamine, one step at a time.",
+    "actors": [
+     {"name": "PEMT", "shape": "membrane enzyme", "accession": "Q9UBM1", "length_aa": 199, "size_nm": "open", "count_relative": "open", "motion": "three methyl transfers"},
+     {"name": "SAM", "shape": "methyl donor", "accession": null, "length_aa": null, "size_nm": "negligible", "count_relative": "open", "motion": "gives its methyl groups"},
+     {"name": "phosphatidylethanolamine", "shape": "phospholipid", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "becomes phosphatidylcholine"}
+    ],
+    "events": ["PEMT adds a methyl", "Three steps make phosphatidylcholine"]
+   }
+  },
+  {
+   "id": "liver-bhmt",
+   "title": "Liver methyl route: BHMT moves a methyl from betaine to homocysteine",
+   "line": "Choline can also be used as a methyl source. Choline is oxidised to betaine, and BHMT passes betaine's methyl to homocysteine, making methionine.",
+   "form": "Betaine and homocysteine in the liver cytoplasm.",
+   "movers": [
+    {"name": "BHMT (Q93088, 406 aa; X-ray 1LT7, 4M3P)", "gene": "BHMT", "card": "bhmt", "accession": "Q93088", "length_aa": 406},
+    {"name": "betaine", "gene": null, "card": "betaine"},
+    {"name": "homocysteine", "gene": null, "card": "homocysteine"}
+   ],
+   "control": [
+    "BHMT converts betaine and homocysteine to dimethylglycine and methionine; this reaction is also required for the irreversible oxidation of choline (uniprot-bhmt).",
+    "BHMT contributes up to 50% of homocysteine remethylation in the liver (bhmt-lko-2026, citing earlier work)."
+   ],
+   "fraction": {
+    "text": "Up to 50% of liver homocysteine remethylation is via BHMT (bhmt-lko-2026). Share of choline that goes this way: open.",
+    "src": ["bhmt-lko-2026"]
+   },
+   "next": ["neuron-uptake"],
+   "cards": ["bhmt", "betaine", "homocysteine", "folate-choline-methyl"],
+   "scene": {
+    "caption": "A liver cell: BHMT hands a methyl group from betaine to homocysteine.",
+    "actors": [
+     {"name": "BHMT", "shape": "enzyme with a zinc ion per subunit (uniprot-bhmt)", "accession": "Q93088", "length_aa": 406, "size_nm": "open", "count_relative": "open", "motion": "moves a methyl group"},
+     {"name": "betaine", "shape": "small molecule", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "donates the methyl"},
+     {"name": "homocysteine", "shape": "amino acid", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "receives the methyl, becomes methionine"}
+    ],
+    "events": ["Betaine gives a methyl", "Homocysteine becomes methionine"]
+   }
+  },
+  {
+   "id": "neuron-uptake",
+   "title": "Nerve ending: CHT1 (SLC5A7) pulls choline in with sodium",
+   "line": "A cholinergic nerve ending uses a sodium-driven pump to take choline in. This is the step that sets how fast acetylcholine can be made.",
+   "form": "Free choline from the blood, at the cholinergic nerve terminal.",
+   "movers": [
+    {"name": "SLC5A7 / CHT1 (Q9GZV3, 580 aa; cryo-EM 8J74; 8J75 and 8J76 not confirmed)", "gene": "SLC5A7", "card": "slc5a7-cht1", "accession": "Q9GZV3", "length_aa": 580}
+   ],
+   "control": [
+    "CHT1 is Na+-coupled and is the rate-limiting step for acetylcholine production (uniprot-slc5a7; ijms-choline-2025).",
+    "CHT1 is also moved to the plasma membrane when neurons are active (uniprot-slc5a7)."
+   ],
+   "fraction": {
+    "text": "Share of choline that a nerve terminal takes up by CHT1: open.",
+    "src": []
+   },
+   "next": ["synapse"],
+   "cards": ["slc5a7-cht1", "acetylcholine"],
+   "scene": {
+    "caption": "A nerve ending: CHT1 pulls choline in, pulled along by sodium.",
+    "actors": [
+     {"name": "CHT1 (SLC5A7)", "shape": "membrane transporter", "accession": "Q9GZV3", "length_aa": 580, "size_nm": "open", "count_relative": "open", "motion": "sodium in, choline in"},
+     {"name": "sodium ion", "shape": "Na+", "accession": null, "length_aa": null, "size_nm": "negligible", "count_relative": "high outside the cell", "motion": "drives the carrier"},
+     {"name": "choline", "shape": "C5H14NO+", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "enters the terminal"}
+    ],
+    "events": ["Sodium and choline go in together"]
+   }
+  },
+  {
+   "id": "synapse",
+   "title": "Nerve ending: CHAT joins choline to acetyl-CoA; VAChT packs acetylcholine into vesicles",
+   "line": "Choline acetyltransferase joins choline to acetyl-CoA to make acetylcholine. The vesicle transporter VAChT loads it into small packets for release.",
+   "form": "Acetylcholine in the nerve terminal and inside synaptic vesicles.",
+   "movers": [
+    {"name": "CHAT (P28329, 748 aa; X-ray 2FY2)", "gene": "CHAT", "card": "chat", "accession": "P28329", "length_aa": 748},
+    {"name": "SLC18A3 / VAChT (Q16572, 532 aa; cryo-EM 8XTW)", "gene": "SLC18A3", "card": "slc18a3-vacht", "accession": "Q16572", "length_aa": 532}
+   ],
+   "control": [
+    "CHAT catalyses the reversible synthesis of acetylcholine from acetyl-CoA and choline (uniprot-chat).",
+    "VAChT exchanges acetylcholine or choline with two intravesicular protons, using the proton gradient made by the V-type ATPase (uniprot-slc18a3). The choline-exchange reaction is marked by similarity to another species in that record."
+   ],
+   "fraction": {
+    "text": "Acetylcholine synthesis is limited by CHT1-mediated uptake (uniprot-slc5a7). Share of choline going into acetylcholine: open.",
+    "src": ["uniprot-slc5a7"]
+   },
+   "next": [],
+   "cards": ["chat", "slc18a3-vacht", "acetylcholine"],
+   "scene": {
+    "caption": "A nerve ending: CHAT makes acetylcholine from choline and acetyl-CoA; VAChT pumps it into a vesicle using protons.",
+    "actors": [
+     {"name": "CHAT", "shape": "soluble enzyme", "accession": "P28329", "length_aa": 748, "size_nm": "open", "count_relative": "open", "motion": "joins choline and acetyl-CoA"},
+     {"name": "VAChT", "shape": "vesicle membrane transporter", "accession": "Q16572", "length_aa": 532, "size_nm": "open", "count_relative": "open", "motion": "acetylcholine in, two protons out"},
+     {"name": "acetylcholine", "shape": "C7H16NO2+", "accession": null, "length_aa": null, "size_nm": "open", "count_relative": "open", "motion": "packed into vesicle"}
+    ],
+    "events": ["CHAT makes acetylcholine", "VAChT packs it into a vesicle"]
+   }
+  }
+ ],
+ "flips": [
+  {
+   "guess": "Choline in food is one simple molecule, so the gut cuts nothing.",
+   "answer": "Most food choline is inside phosphatidylcholine and sphingomyelin, and about half of US dietary choline is phosphatidylcholine. Gut enzymes free about half of the fat-bound forms (ods-choline).",
+   "card": "phosphatidylcholine"
+  },
+  {
+   "guess": "Pancreatic lipase cuts phosphatidylcholine.",
+   "answer": "Pancreatic lipase (PNLIP) acts on triglyceride fats (uniprot-pnlip). The phospholipid cut is by phospholipase A2 (PLA2G1B), which hydrolyses the sn-2 ester (uniprot-pla2g1b).",
+   "card": "pancreatic-lipase"
+  },
+  {
+   "guess": "The sodium-driven transporter is the gut's choline door.",
+   "answer": "In the gut the transporter we read is CTL1 (SLC44A1), a choline/proton exchanger (nordic-choline-2023, uniprot-slc44a1). The sodium-driven CHT1 (SLC5A7) is a nerve-ending transporter (uniprot-slc5a7).",
+   "card": "slc44a1-ctl1"
+  },
+  {
+   "guess": "Folate and choline are interchangeable methyl donors.",
+   "answer": "They overlap, not swap: when the diet is short of folate, choline becomes the main methyl donor (ods-choline). Choline's methyl route also runs through BHMT in liver (uniprot-bhmt).",
+   "card": "folate-choline-methyl"
+  },
+  {
+   "guess": "Choline the gut does not absorb is simply lost.",
+   "answer": "Unabsorbed choline is converted by gut bacteria to trimethylamine, which the liver converts to trimethylamine-N-oxide (nordic-choline-2023). A link between that TMAO and cardiovascular risk is an association that ODS describes as not settled (ods-choline).",
+   "card": "trimethylamine"
+  }
+ ],
+ "ledger_amounts": [
+  {
+   "a": "Beef liver 356 mg per 3 oz read as choline cation (104.17 g/mol): 3.42 mmol (ods-choline, pubchem-cation)",
+   "alternative": "Same 356 mg read as choline chloride (139.62 g/mol): 2.55 mmol (pubchem-chloride-salt)",
+   "effect": "About 25% difference in mmol. Which form ODS counts is not stated in the fact sheet."
+  },
+  {
+   "a": "Free choline absorbed in the small intestine, phosphatidylcholine absorbed intact via lymph (ods-choline)",
+   "alternative": "Gut bacteria convert unabsorbed choline to trimethylamine (nordic-choline-2023)",
+   "effect": "The share going each way is open; the reads give the routes, not the percentages."
+  },
+  {
+   "a": "BHMT contributes up to 50% of liver homocysteine remethylation (bhmt-lko-2026, citing earlier work)",
+   "alternative": "Remethylation by the folate-dependent route (not read in this pass)",
+   "effect": "The 50% figure is from a mouse-study introduction citing earlier work; human share not read."
+  }
+ ],
+ "card_ids_needed": [
+  "choline", "choline-molar-mass", "choline-intake-reference", "phosphatidylcholine", "bile-phosphatidylcholine",
+  "chylomicron", "slc44a1-ctl1", "slc44a2-ctl2", "slc5a7-cht1", "slc18a3-vacht", "chat", "pemt", "pemt-estrogen",
+  "bhmt", "betaine", "homocysteine", "acetylcholine", "trimethylamine", "choline-deficiency-liver", "folate-choline-methyl",
+  "phospholipase-a2 (owned by the enzyme agents, referenced)", "pancreatic-lipase (owned by the enzyme agents, referenced)"
+ ],
+ "open": [
+  "Share of dietary choline absorbed, by form: ODS says precise estimates are not available.",
+  "Which enzyme removes the phosphate from phosphocholine and glycerophosphocholine in the gut: not sourced in our reads.",
+  "Gut role of SLC44A2 (CTL2): UniProt places it mainly in mitochondria; no gut-uptake passage read.",
+  "Whether CHT1 (SLC5A7) takes up choline in the gut: not shown in the reads.",
+  "Choline-to-betaine oxidation steps (CHDH, BADH): named in a figure key of nordic-choline-2023 only; not sourced here.",
+  "Share of blood choline that goes to the liver methyl route versus nerve uptake: not quantified in our reads.",
+  "Share of body choline made by PEMT in humans: nordic-choline-2023 says more human studies are needed.",
+  "Serving amounts beyond beef liver and egg: not computed in this pass.",
+  "Form counted by the ODS milligram values: not stated in ODS.",
+  "Protein-size and nanometre sizes of the choline carriers and enzymes: not read from structures; only amino-acid lengths from UniProt are given."
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "nutrient": "fluoride",
+ "agent": "f-journey",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "fluoride",
+  "file": "wt/src/nutrients/deep/fluoride.json",
+  "href": "/nutrients/fluoride",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "safety": "Amounts are described, not prescribed. People with kidney conditions should ask their clinician before changing fluoride intake, including from water, tea or toothpaste. Questions about fluoride for infants and children (fluorosis of the teeth) go to a dentist or clinician. No supplement advice. Symptoms: talk to a clinician.",
+ "sources": [
+  {"id": "ods-fluoride", "title": "NIH Office of Dietary Supplements, Fluoride: Health Professional Fact Sheet (Table 1 adequate intakes, Table 2 food values, absorption and urine statements)", "read": "FULL", "url": "https://ods.od.nih.gov/factsheets/Fluoride-HealthProfessional/", "note": "Page fetched 29 Dec 2026 (HTTP 200). Passages were extracted by keyword from the page text, so the statements quoted here are the relevant sentences, not every sentence of the page. The fact sheet does not describe hydrogen fluoride or the stomach step."},
+  {"id": "pmc11839772", "title": "Assessment of fluoride bio-accessibility in early childhood diets (PMC11839772, 2025)", "read": "FULL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11839772/", "note": "Full text read by keyword passages (XML, Europe PMC). Used for the bio-accessibility means by meal type and for the citation of Villa (tea 58% fasting, 32% with solids) and of the roughly 50% reduction with food; those two older studies are cited by this paper and were not read."},
+  {"id": "pmc13211342", "title": "The Effects of Exercise on Fluorosis: A Comprehensive Multisystem Review (PMC13211342, 2026)", "read": "FULL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13211342/", "note": "Full text read by keyword passages. Mostly animal evidence; the human pharmacokinetic statements cite studies 49 to 51 that were not read. Used for the ion swap in hydroxyapatite, the exercise effects on plasma and urine fluoride, and the femoral accumulation result in mice."},
+  {"id": "pmc12141933", "title": "Facts and Fallacies of the Fluoride Controversy: A Contemporary Perspective (PMC12141933, 2025)", "read": "FULL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12141933/", "note": "Full text read by keyword passages. The hydrogen fluoride (HF) statement is about bacterial cells, not the human stomach."},
+  {"id": "pmc13298224", "title": "Tooth Enamel Demineralization: Caries and Erosion from the Viewpoint of Chemistry (PMC13298224, 2026)", "read": "FULL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298224/", "note": "Full text read by keyword passages. Used for the hydroxyapatite formula, the 96% mineral share of enamel and the organic matrix. Note: a first download returned a server error; the second download was read in full."},
+  {"id": "pmc13275634", "title": "Global groundwater contamination by geogenic fluoride (PMC13275634, 2026)", "read": "FULL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13275634/", "note": "Full text read by keyword passages. Used only for the fluorapatite formula Ca10(PO4)6F2. Its groundwater material is not used on this journey."},
+  {"id": "pmc12014449", "title": "In vitro simulation of the bioavailability of fluoride in food roasted with high-fluoride fuel and its health risks (PMC12014449, 2025)", "read": "FULL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12014449/", "note": "Full text read by keyword passages. The study uses a Caco-2 cell model (cells that imitate the gut lining) in vitro, with foods from coal-burning areas. Not a food on this journey; cited only for the method."},
+  {"id": "uniprot-q99217", "title": "UniProtKB Q99217 (AMELX, amelogenin X isoform), human, 191 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q99217.json", "note": "Licence CC BY 4.0. Record found by a reviewed-entry gene search (UniProt REST, 29 Dec 2026). Name and length read from the search fields."},
+  {"id": "uniprot-q9nrm1", "title": "UniProtKB Q9NRM1 (ENAM, enamelin), human, 1142 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q9NRM1.json", "note": "Licence CC BY 4.0. Record found by a reviewed-entry gene search (UniProt REST, 29 Dec 2026). Name and length read from the search fields."},
+  {"id": "rcsb-fluorapatite", "title": "RCSB PDB full-text search for fluorapatite", "read": "DATABASE RECORD", "url": "https://www.rcsb.org/", "note": "Search returned HTTP 204 (no entries). Read as: not found by a full-text search for the word. A mineral in bone is not always deposited as a protein structure, so this measure cannot see fluorapatite crystals as such."}
+ ],
+ "walls": [],
+ "serving": {
+  "name": "One cup of black tea, brewed (ODS Table 2 range, 0.07 to 1.5 mg)",
+  "grams": null,
+  "mg": "0.07 to 1.5",
+  "mmol": "0.0037 to 0.079 (of fluorine atoms)",
+  "atoms": "2.2 x 10^18 to 4.8 x 10^19 fluorine atoms",
+  "arithmetic": "Fluorine molar mass 18.998 g/mol. 0.07 mg = 0.07 x 10^-3 g; divided by 18.998 g/mol = 3.7 micromol; multiplied by Avogadro's number 6.022 x 10^23 per mol gives 2.2 x 10^18 atoms. 1.5 mg gives 79 micromol and 4.8 x 10^19 atoms. Absorbed (not computed as a fact): at 80% or more (ODS), 1.5 mg gives 1.2 mg or more; at 32% (Villa, as cited in PMC11839772), 1.5 mg gives 0.48 mg.",
+  "src": ["ods-fluoride", "pmc11839772"],
+  "ledger": "The tea range is 20-fold wide because brew strength and source vary (ODS: depends on tea type and source). The absorbed share is the open question: the ODS figure and the Villa figure disagree, and both are shown."
+ },
+ "stops": [
+  {
+   "id": "water-and-food",
+   "title": "Water and food: fluoride arrives as an ion in a drink or meal",
+   "line": "Most fluoride in the diet comes from fluoridated water and from foods and drinks made with it. How much of it the body takes up depends on what it is in.",
+   "form": "In water and food, fluoride is the ion F- (a fluorine atom with one extra electron). Bio-accessibility is the share that dissolves out of the food during simulated digestion; it was measured for 103 foods and meals in a 2025 study (PMC11839772, FULL).",
+   "movers": [{"name": "fluoride ion (F-) dissolved in water, tea or food", "gene": null, "card": "fluoride-ion"}],
+   "control": ["Not hormonal. What the drink or meal is mixed with changes the share released: in the bio-accessibility study, meals made with juice averaged 79.0%, carbonated drinks 64.3%, milk 71.5% and tap water 40.2% (PMC11839772, FULL, group means)."],
+   "fraction": {"text": "ODS: about 60% of US fluoride intake comes from fluoridated tap water and foods or drinks made with it. Food and meal samples: mean bio-accessibility 44.7% (SD 37.5%) over the 36 individual foods. Tea: 58% bioavailability when taken fasting, 32% with solids (Villa, as cited in PMC11839772; not read directly).", "src": ["ods-fluoride", "pmc11839772"]},
+   "next": ["stomach"],
+   "cards": ["fluoride-food-water", "fluoride-ion"],
+   "scene": {
+    "caption": "A cup of black tea: fluoride dissolved in the liquid, and some held by the leaf or the meal.",
+    "actors": [
+     {"name": "fluoride ion (F-)", "shape": "single negative ion", "size_nm": "open", "count_relative": "2.2 x 10^18 to 4.8 x 10^19 atoms in one cup (arithmetic on this page, from 0.07 to 1.5 mg)", "motion": "dissolved in the drink; released from the food during digestion"}
+    ],
+    "events": ["Fluoride dissolves from the drink or meal", "Part stays bound in the food (the bio-accessibility gap, PMC11839772)"]
+   }
+  },
+  {
+   "id": "stomach",
+   "title": "Stomach: acid can turn fluoride into hydrogen fluoride (HF), which is uncharged",
+   "line": "In acid, the ion F- can take up a proton (H+) and become HF, a small molecule with no charge. How much of this happens in the human stomach is open here.",
+   "form": "F- + H+ gives HF. A 2025 review states that HF, not the ion, passes into bacterial cells, and that this simple picture is an over-simplification: bacteria also use fluoride-specific channels (PMC12141933, FULL). No human stomach passage was read.",
+   "movers": [{"name": "hydrogen fluoride (HF): fluoride plus a proton in acid, no charge", "gene": null, "card": "hydrogen-fluoride"}],
+   "control": ["Open: the share of fluoride that becomes HF depends on the stomach's pH, which is not sourced in a passage read here. The ODS fact sheet does not describe this step."],
+   "fraction": {"text": "Open: the fraction of stomach fluoride that is HF at stomach pH is not sourced.", "src": []},
+   "next": ["small-intestine"],
+   "cards": ["hydrogen-fluoride"],
+   "scene": {
+    "caption": "The stomach: acid meets fluoride and some becomes HF, an uncharged molecule.",
+    "actors": [
+     {"name": "hydrogen fluoride (HF)", "shape": "small molecule, H-F, no net charge", "size_nm": "open", "count_relative": "open", "motion": "uncharged, so it can cross a membrane more easily than the ion (bacterial evidence, PMC12141933)"}
+    ],
+    "events": ["F- meets H+ in acid", "Open: how much becomes HF in the human stomach"]
+   }
+  },
+  {
+   "id": "small-intestine",
+   "title": "Gut: most of the swallowed fluoride crosses into the blood",
+   "line": "The gut takes up most of the fluoride that is swallowed. The sources read do not say how much happens in the stomach and how much in the small intestine.",
+   "form": "Absorption happens across the gut lining. 80% or more of orally ingested fluoride is absorbed in the gastrointestinal tract (ODS). The route across the wall (passive crossing or a carrier) is not sourced; no human fluoride transporter record was searched for in this pass.",
+   "movers": [{"name": "passive or carried crossing of the gut lining (route not sourced)", "gene": null, "card": "fluoride-absorption-gut"}],
+   "control": ["Open: whether uptake is passive or carried. A Caco-2 study (cells that imitate the gut lining) measured fluoride uptake from foods in vitro (PMC12014449, FULL); that is a cell model, not people."],
+   "fraction": {"text": "ODS: 80% or more absorbed. Villa (cited in PMC11839772): 32% of tea taken with solids, 58% fasting. The two disagree; the disagreement is open.", "src": ["ods-fluoride", "pmc11839772"]},
+   "next": ["blood"],
+   "cards": ["fluoride-absorption-gut"],
+   "scene": {
+    "caption": "Gut lining: fluoride moves from the gut into the blood. The crossing route is open.",
+    "actors": [],
+    "events": ["Fluoride crosses the gut lining", "Absorbed share: 80% or more (ODS) against 32% to 58% for tea (Villa, as cited)"]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: fluoride circulates, and exercise changes the peak",
+   "line": "In blood, fluoride is the free ion. Its concentration rises and falls with what was swallowed and with exercise.",
+   "form": "Plasma fluoride is the ion in the blood's fluid. Its concentration is measured in plasma, saliva, urine, bones, nails, hair and teeth (ODS). How much is bound to blood proteins was not sourced.",
+   "movers": [{"name": "fluoride ion in plasma (protein binding not sourced)", "gene": null, "card": "fluoride-blood-plasma"}],
+   "control": ["Exercise: in healthy adults, moderate exercise after a fluoride dose raised peak plasma fluoride and the area under the curve, which suggests more absorption (PMC13211342, FULL; cites studies 49 to 51, not read)."],
+   "fraction": {"text": "Open: the share of plasma fluoride bound to protein is not sourced.", "src": []},
+   "next": ["bone", "kidney"],
+   "cards": ["fluoride-blood-plasma"],
+   "scene": {
+    "caption": "Blood: the free fluoride ion travels to bone, teeth and the kidney.",
+    "actors": [
+     {"name": "fluoride ion (F-)", "shape": "single negative ion", "size_nm": "open", "count_relative": "open", "motion": "carried in plasma; more peaks after exercise (PMC13211342)"}
+    ],
+    "events": ["Fluoride reaches plasma", "Exercise raises the peak after a dose (PMC13211342)"]
+   }
+  },
+  {
+   "id": "bone",
+   "title": "Bone and teeth: almost all the retained fluoride is stored in the mineral",
+   "line": "Adults keep about half of the fluoride they absorb. Nearly all of that is stored in bone and teeth, where it joins the mineral crystal.",
+   "form": "Bone and tooth mineral is hydroxyapatite, Ca5(PO4)3OH. Fluoride replaces the hydroxyl groups (OH) in these crystals and forms fluorapatite. This raises mineral density but weakens the structure in skeletal fluorosis (PMC13211342, FULL, citing animal studies).",
+   "movers": [
+    {"name": "fluoride ion built into bone mineral as fluorapatite", "gene": null, "card": "fluorapatite"},
+    {"name": "hydroxyapatite crystal (Ca5(PO4)3OH), the mineral being swapped", "gene": null, "card": "hydroxyapatite"}
+   ],
+   "control": ["Children keep more: up to 80% of absorbed fluoride is retained in young children (ODS). In fluorosis-resistant mice, high-intensity interval training led to greater femoral fluoride accumulation (PMC13211342, FULL, citing an animal study)."],
+   "fraction": {"text": "ODS, adults: about 50% of absorbed fluoride is retained, and all but 1% of that is stored in bones and teeth.", "src": ["ods-fluoride"]},
+   "next": ["enamel"],
+   "cards": ["fluoride-bone-retention", "fluorapatite", "hydroxyapatite"],
+   "scene": {
+    "caption": "Bone: fluoride swaps into the mineral crystal of bone and teeth.",
+    "actors": [
+     {"name": "hydroxyapatite crystal", "shape": "calcium phosphate lattice, Ca5(PO4)3OH (PMC13298224, FULL)", "size_nm": "open", "count_relative": "open", "motion": "static mineral; fluoride swaps into it"},
+     {"name": "fluorapatite", "shape": "apatite with F in place of OH (formula Ca10(PO4)6F2, PMC13275634)", "size_nm": "open", "count_relative": "open", "motion": "formed when F takes the OH site"}
+    ],
+    "events": ["About half of absorbed fluoride is kept in adults (ODS)", "F replaces OH: hydroxyapatite becomes fluorapatite (PMC13211342)"]
+   }
+  },
+  {
+   "id": "enamel",
+   "title": "Enamel: the ion swap makes the tooth crystal slower to dissolve in acid",
+   "line": "Enamel is the hard outer layer of the tooth. Its crystal is hydroxyapatite; when F takes the place of OH, the crystal resists acid better.",
+   "form": "Enamel is about 96% mineral by weight, as rods of hydroxyapatite (PMC13298224, FULL). Fluorine-containing apatites (fluorapatite and hydroxyfluorapatite) resist acid attack better than hydroxyapatite (PMC12141933, FULL). The OH group and the F ion are both singly charged negative ions, which is the chemical reason F fits the site; this general chemistry fact is not from a read passage.",
+   "movers": [{"name": "fluoride ion (F-) taking the place of hydroxide (OH-) in the enamel lattice", "gene": null, "card": "enamel-ion-swap"}],
+   "control": ["Open: where fluoride sits in the enamel crystal, and how the enamel proteins affect it, were not read. The enamel matrix proteins are shown on the card, not as movers."],
+   "fraction": {"text": "Open: fluoride's share of enamel by weight is not sourced. Uptake is greater in demineralised enamel than in sound enamel (PMC12141933, FULL).", "src": ["pmc12141933"]},
+   "next": ["kidney"],
+   "cards": ["enamel-ion-swap", "fluorapatite", "hydroxyapatite", "enamel-matrix"],
+   "scene": {
+    "caption": "Tooth crystal: each OH swapped for F makes the lattice tougher in acid.",
+    "actors": [
+     {"name": "hydroxyapatite rods", "shape": "Ca5(PO4)3OH in a rod-like microstructure (PMC13298224)", "size_nm": "open", "count_relative": "about 96% of enamel is mineral by weight", "motion": "static; dissolves in acid"},
+     {"name": "amelogenin (AMELX)", "shape": "enamel matrix protein, 191 residues (UniProt Q99217, DATABASE RECORD)", "size_nm": "open", "count_relative": "open", "motion": "organic matrix around the rods"},
+     {"name": "enamelin (ENAM)", "shape": "enamel matrix protein, 1142 residues (UniProt Q9NRM1, DATABASE RECORD)", "size_nm": "open", "count_relative": "open", "motion": "organic matrix around the rods"}
+    ],
+    "events": ["OH- leaves the lattice and F- takes its site (general chemistry)", "Fluorapatite resists acid better (PMC12141933)"]
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney: about half of absorbed fluoride leaves in the urine",
+   "line": "In adults, about half of the fluoride absorbed is excreted in urine. Exercise and age change that share.",
+   "form": "Urinary fluoride is the main route of loss from the body: 50% of absorbed fluoride is excreted in urine in adults (ODS). Children retain more, so less is lost in urine (ODS). The kidney's own transport of fluoride was not sourced.",
+   "movers": [{"name": "fluoride ion filtered by the kidney and passed in urine (tubule transport not sourced)", "gene": null, "card": "fluoride-kidney-excretion"}],
+   "control": ["Exercise: moderate and vigorous exercise tends to lower urinary fluoride, possibly through lower renal blood flow and more reabsorption in the tubules (PMC13211342, FULL; cites studies 49 to 51, not read)."],
+   "fraction": {"text": "Adults: about 50% of absorbed fluoride in urine (ODS). Children: up to 80% retained, so less excreted (ODS).", "src": ["ods-fluoride"]},
+   "next": [],
+   "cards": ["fluoride-kidney-excretion"],
+   "scene": {
+    "caption": "Kidney: fluoride leaves in the urine; about half of the absorbed amount in adults.",
+    "actors": [],
+    "events": ["Half of absorbed fluoride is excreted (adults, ODS)", "Exercise can lower urinary fluoride (PMC13211342)"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "Fluoride is stored in teeth as a coating on the surface.", "answer": "It is swapped into the crystal lattice: F takes the place of OH in hydroxyapatite, which forms fluorapatite (PMC13211342, FULL; PMC13298224, FULL).", "card": "enamel-ion-swap"},
+  {"guess": "Most fluoride is absorbed in the stomach because of its acid.", "answer": "The ODS fact sheet says 80% or more of ingested fluoride is absorbed in the gastrointestinal tract, without splitting out the stomach. The stomach's own share is open.", "card": "fluoride-absorption-gut"},
+  {"guess": "A drink with fluoride is absorbed the same as fluoride in food.", "answer": "No: bio-accessibility averaged 40.2% for meals made with tap water and 79.0% for meals made with juice (PMC11839772, FULL).", "card": "fluoride-food-water"},
+  {"guess": "Once taken in, fluoride stays in the body.", "answer": "Adults excrete about half of the absorbed fluoride in urine; the other half is mostly kept, nearly all in bone and teeth (ODS).", "card": "fluoride-kidney-excretion"}
+ ],
+ "ledger_amounts": [
+  {"a": "Tea serving range 0.07 to 1.5 mg per cup (ODS Table 2)", "alternative": "A specific brew, brand or cup size", "effect": "Atom counts scale linearly with the mg value: 2.2 x 10^18 to 4.8 x 10^19 atoms per cup."},
+  {"a": "Molar mass 18.998 g/mol for the fluorine atom", "alternative": "Counting HF molecules instead of the F atom", "effect": "HF also carries a hydrogen atom, so its molar mass is higher and the count per mg is lower. HF molar mass not sourced here."},
+  {"a": "Absorbed share: 80% or more (ODS)", "alternative": "32% with solids (Villa, as cited in PMC11839772)", "effect": "For 1.5 mg of tea fluoride: 1.2 mg or more against 0.48 mg. Open: which applies to which meal."},
+  {"a": "Bio-accessibility means by meal (PMC11839772)", "alternative": "A single fixed fraction", "effect": "Means range from 40.2% to 79.0% by drink; no absorbed amount is computed from them here, because bio-accessibility is not absorption."}
+ ],
+ "card_ids_needed": ["fluoride-food-water", "fluoride-ion", "hydrogen-fluoride", "fluoride-absorption-gut", "fluoride-blood-plasma", "fluoride-bone-retention", "fluorapatite", "hydroxyapatite", "enamel-ion-swap", "enamel-matrix", "fluoride-kidney-excretion"],
+ "open": [
+  "Stomach: the share of fluoride that becomes HF at stomach pH is not sourced; no human stomach passage read.",
+  "Stomach versus small intestine: the ODS 80% figure is for the whole gastrointestinal tract; the split is not sourced.",
+  "Absorption route across the gut lining (passive or carried): not sourced; no human fluoride transporter record searched.",
+  "Absorbed share of tea fluoride: ODS (80% or more) and Villa (32% with solids, 58% fasting) disagree; both shown.",
+  "Plasma protein binding of fluoride: not sourced.",
+  "Kidney tubule transport of fluoride: not sourced.",
+  "Enamel: fluoride's share of enamel by weight, and its exact site in the crystal: not sourced.",
+  "Enamel matrix proteins AMELX and ENAM: records read by name and length only; their roles in fluoride uptake not read.",
+  "RCSB: full-text search for fluorapatite returned no entries; no structure of a fluoride-bearing apatite with a protein was found by that search.",
+  "Scene sizes: no nanometre size source read for F-, HF or the crystals; residue counts only for the enamel proteins.",
+  "Lentil or other staple-food fluoride values: none in a source read in this pass."
+ ],
+ "corrections": [
+  "The ODS 80% absorbed figure and the Villa 32% with solids figure disagree; both are shown and the conflict is open."
+ ],
+ "method": "Europe PMC: keyword searches for open-access fluoride papers, then full-text XML read by keyword passages (PMC11839772, PMC13211342, PMC13275634, PMC12141933, PMC13298224, PMC12014449). NIH Office of Dietary Supplements fact sheet read as HTML page text by keyword. UniProt REST: reviewed-entry gene searches for AMELX and ENAM. RCSB full-text search for fluorapatite. Read methods are recorded per source. Search results that returned off-topic papers are recorded as not found, not as absent. No abstract-only source is used for a claim."
+}

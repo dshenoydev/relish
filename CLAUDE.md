@@ -176,7 +176,7 @@ When educator mode is on for the current person:
 - **Do-not-cite list:** Tian et al. 2018 JPSP (rituals/self-control, retracted 2024);
   Storhaug et al. 2017 Lancet Gastro lactose map (retracted 2025); any Brian Wansink paper.
   See `research/00-king/do-not-cite.json` for the enforced list.
-- Write only inside the repo; no commits or pushes unless Amit asks. Use conventional commit
+- Write only inside the repo; no commits or pushes unless Amit asks. He has asked, as a standing yes (2026-12-25, "you don't need my permission to push"): finished, checked work is committed, merged into v2/clean and pushed to branch `v2`, and v2 is deployed, without asking again. Never `main`, never force, never `git reset` the shared tree. Use conventional commit
   messages when asked.
 
 ## Working with Claude Code here (lessons from 2026-09-23)

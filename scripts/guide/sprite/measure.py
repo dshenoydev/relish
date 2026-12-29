@@ -12,7 +12,7 @@ from PIL import Image
 POSES = ["idle", "blink", "speak", "hop", "cheer"]
 CELL = 192
 sprites, out = sys.argv[1], sys.argv[2]
-COSTUMES = ["none", "boxing", "climbing", "swimming"]
+COSTUMES = ["none", "boxing", "climbing", "swimming", "cricket", "running"]
 
 def idle_cell(img):
     return img.crop((0, 0, CELL, CELL)).convert("RGBA")

@@ -17,9 +17,11 @@ export function ledger() {
 }
 export const total = (l = ledger()) => Object.values(l).reduce((s, x) => s + (Number(x?.n) || 0), 0);
 
-/** Earn points for one item, once. kind: article | nutrient | check | arcade. Returns the points earned (0 if already). */
-export function earn(kind, ref, title = "") {
-  const n = Number(AMOUNTS[kind]) || 0;
+/** Earn points for one item, once. kind: article | nutrient | check | arcade. Returns the points earned (0 if already).
+ *  points (optional): a scaled amount for this one item, clamped to 1..the kind's amount; the kind's amount is the ceiling. */
+export function earn(kind, ref, title = "", points) {
+  const ceiling = Number(AMOUNTS[kind]) || 0;
+  const n = points == null ? ceiling : Math.min(ceiling, Math.max(1, Math.round(Number(points)) || 1));
   if (!n || !ref || typeof window === "undefined") return 0;
   const id = `${kind}:${ref}`;
   const l = ledger();

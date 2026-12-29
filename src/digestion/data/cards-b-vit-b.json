@@ -1,0 +1,222 @@
+{
+ "agent": "b-vit-b",
+ "updated": "2026-12-29",
+ "journeys": ["follow-biotin.json", "follow-pantothenate.json"],
+ "note": "Cards for the B7 and B5 journeys. Each claim cites a source read in the journey file's sources list. Status 'established' unless marked open. Ids are shared where both journeys use them (smvt-slc5a6, sodium-coupled-symport).",
+ "cards": [
+  {
+   "id": "biotin",
+   "title": "Biotin (vitamin B7)",
+   "line": "A small water-soluble vitamin that the body needs as a cofactor for five carboxylases.",
+   "status": "established",
+   "src": ["ods-biotin"]
+  },
+  {
+   "id": "protein-bound-biotin",
+   "title": "Protein-bound biotin in food",
+   "line": "Most biotin in food is attached to protein, so it has to be released before it can be absorbed.",
+   "status": "established",
+   "src": ["ods-biotin"]
+  },
+  {
+   "id": "avidin-raw-egg",
+   "title": "Avidin in raw egg white",
+   "line": "Raw egg white contains avidin, which binds biotin tightly and blocks its absorption. Cooking denatures avidin.",
+   "status": "established",
+   "src": ["ods-biotin"]
+  },
+  {
+   "id": "dietary-intake-biotin",
+   "title": "Biotin intake from food",
+   "line": "The adult Adequate Intake is 30 mcg/day. Western food intake is about 35 to 70 mcg/day; the US has no national estimate.",
+   "status": "established",
+   "src": ["ods-biotin"]
+  },
+  {
+   "id": "biotinidase-btd",
+   "title": "Biotinidase (BTD)",
+   "line": "An enzyme that releases free biotin from biocytin, the leftover of carboxylase breakdown and of digested food protein.",
+   "status": "established",
+   "src": ["uniprot-btd", "ods-biotin"]
+  },
+  {
+   "id": "biocytin",
+   "title": "Biocytin",
+   "line": "Biotin still attached to one lysine. Biotinidase cuts biotin free from it.",
+   "status": "established",
+   "src": ["uniprot-btd", "ods-biotin"]
+  },
+  {
+   "id": "biotin-protein-release",
+   "title": "Digestive release of biotin from protein",
+   "line": "Gut proteases and peptidases break protein-bound biotin into biocytin and biotin-oligopeptides before biotinidase acts.",
+   "status": "established",
+   "src": ["ods-biotin"]
+  },
+  {
+   "id": "smvt-slc5a6",
+   "title": "SMVT (SLC5A6): the sodium-driven multivitamin transporter",
+   "line": "A transporter on the gut-cell surface that takes in biotin and pantothenate (and lipoate, iodide) using sodium's gradient. Its structure is 635 amino acids, about 68.6 kDa.",
+   "status": "established",
+   "src": ["uniprot-smvt", "smvt-struct-2026"]
+  },
+  {
+   "id": "sodium-coupled-symport",
+   "title": "Sodium-coupled symport",
+   "line": "A transporter that moves a sugar or vitamin into the cell at the same time as sodium moves in down its gradient. SMVT uses two sodium ions per substrate.",
+   "status": "established",
+   "src": ["smvt-struct-2026", "uniprot-smvt"]
+  },
+  {
+   "id": "hlcs",
+   "title": "Holocarboxylase synthetase (HLCS)",
+   "line": "The enzyme that attaches biotin to a lysine in four carboxylases, using ATP. It is 726 amino acids, about 80.8 kDa.",
+   "status": "established",
+   "src": ["uniprot-hlcs"]
+  },
+  {
+   "id": "atp-cofactor",
+   "title": "ATP",
+   "line": "The cell's energy-carrying molecule. HLCS uses it to join biotin to a lysine.",
+   "status": "established",
+   "src": ["uniprot-hlcs"]
+  },
+  {
+   "id": "acetyl-coa-carboxylase",
+   "title": "Acetyl-CoA carboxylase 1 (ACACA)",
+   "line": "A biotin-dependent enzyme that makes malonyl-CoA, the first and rate-limiting step of fatty-acid building. Its biotin lysine is Lys786.",
+   "status": "established",
+   "src": ["uniprot-acc1"]
+  },
+  {
+   "id": "pyruvate-carboxylase",
+   "title": "Pyruvate carboxylase (PC)",
+   "line": "A biotin-dependent mitochondrial enzyme that carboxylates pyruvate in two steps. Its biotin lysine is Lys1144.",
+   "status": "established",
+   "src": ["uniprot-pc"]
+  },
+  {
+   "id": "propionyl-coa-carboxylase",
+   "title": "Propionyl-CoA carboxylase (PCCA)",
+   "line": "A biotin-dependent mitochondrial enzyme in the breakdown of odd-chain fatty acids and some amino acids. Its biotin lysine is Lys694, attached by HLCS.",
+   "status": "established",
+   "src": ["uniprot-pcca"]
+  },
+  {
+   "id": "methylcrotonyl-coa-carboxylase",
+   "title": "Methylcrotonyl-CoA carboxylase (MCCC1)",
+   "line": "A biotin-dependent enzyme in leucine breakdown. Its biotin lysine is Lys681.",
+   "status": "established",
+   "src": ["uniprot-mccc1"]
+  },
+  {
+   "id": "biotin-status-urine",
+   "title": "Urinary biotin as a status clue",
+   "line": "Normal adults excrete 18 to 127 nmol of biotin in 24 hours in urine. Low urinary biotin is one sign of deficiency.",
+   "status": "established",
+   "evidence": "human observational",
+   "src": ["ods-biotin"]
+  },
+  {
+   "id": "biotin-deficiency",
+   "title": "Biotin deficiency and biotinidase deficiency",
+   "line": "Deficiency signs include hair thinning, skin rash and abnormal urine acids. Biotinidase deficiency, a rare recessive disorder, prevents release of free biotin. Talk to a clinician if this concerns you.",
+   "status": "established",
+   "evidence": "human observational",
+   "src": ["ods-biotin"]
+  },
+  {
+   "id": "biotin-lab-interference",
+   "title": "Biotin and lab tests",
+   "line": "High biotin intake can distort tests that use biotin-streptavidin assays, such as some thyroid tests. Tell the lab about any biotin supplement.",
+   "status": "established",
+   "evidence": "human observational",
+   "src": ["ods-biotin"]
+  },
+  {
+   "id": "pantothenic-acid",
+   "title": "Pantothenic acid (vitamin B5)",
+   "line": "A water-soluble vitamin whose main job is making coenzyme A and the acyl carrier protein. The adult Adequate Intake is 5 mg/day.",
+   "status": "established",
+   "src": ["ods-panto"]
+  },
+  {
+   "id": "coenzyme-a",
+   "title": "Coenzyme A (CoA)",
+   "line": "The molecule that carries acetyl and other acyl groups in many reactions. It is built from pantothenate, cysteine and ATP in five steps.",
+   "status": "established",
+   "src": ["ods-panto", "uniprot-coasy", "uniprot-ppcs", "uniprot-ppcdc"]
+  },
+  {
+   "id": "dietary-intake-pantothenate",
+   "title": "Pantothenate intake from food",
+   "line": "About 85% of food pantothenate is in CoA or phosphopantetheine. The body absorbs about 40 to 61% of it from foods. Typical US intake is about 6 mg/day.",
+   "status": "established",
+   "src": ["ods-panto"]
+  },
+  {
+   "id": "pantothenate-release",
+   "title": "Digestive release of pantothenate",
+   "line": "Nucleosidases, peptidases and phosphorylases in the gut turn CoA and phosphopantetheine back into pantothenate.",
+   "status": "established",
+   "src": ["ods-panto"]
+  },
+  {
+   "id": "pantetheine",
+   "title": "Pantetheine",
+   "line": "Dephosphorylated phosphopantetheine. Gut cells take it up and convert it to pantothenate before it reaches the blood.",
+   "status": "established",
+   "src": ["ods-panto"]
+  },
+  {
+   "id": "pank",
+   "title": "Pantothenate kinase (PANK1, PANK2)",
+   "line": "Adds a phosphate to pantothenate, making 4'-phosphopantothenate. This is the first and rate-determining step of CoA synthesis. PANK2 is mitochondrial, 570 amino acids; PANK1 is 598.",
+   "status": "established",
+   "src": ["uniprot-pank1", "uniprot-pank2", "ods-panto"]
+  },
+  {
+   "id": "ppcs",
+   "title": "Phosphopantothenate--cysteine ligase (PPCS)",
+   "line": "Joins cysteine to 4'-phosphopantothenate, the second step of CoA synthesis. It is 311 amino acids, about 34.0 kDa.",
+   "status": "established",
+   "src": ["uniprot-ppcs"]
+  },
+  {
+   "id": "ppcdc",
+   "title": "Phosphopantothenoylcysteine decarboxylase (PPCDC)",
+   "line": "Removes the carboxyl group from the cysteine, making 4'-phosphopantetheine. This is the third step. It is 204 amino acids, about 22.4 kDa.",
+   "status": "established",
+   "src": ["uniprot-ppcdc"]
+  },
+  {
+   "id": "coasy",
+   "title": "Bifunctional coenzyme A synthase (COASY)",
+   "line": "Does the fourth step (adds adenosine, making dephospho-CoA) and the fifth step (adds a phosphate, making CoA). It is 564 amino acids, about 62.3 kDa.",
+   "status": "established",
+   "src": ["uniprot-coasy"]
+  },
+  {
+   "id": "acyl-carrier-protein",
+   "title": "Acyl carrier protein, mitochondrial (NDUFAB1)",
+   "line": "A 156-amino-acid protein whose serine 112 carries a pantetheine arm. The arm holds the growing fatty-acid chain during fatty-acid building. The same protein is a subunit of complex I.",
+   "status": "established",
+   "src": ["uniprot-ndufab1", "ods-panto"]
+  },
+  {
+   "id": "phosphopantetheine",
+   "title": "4'-Phosphopantetheine",
+   "line": "The pantothenate-based arm that CoA and the acyl carrier protein both use to hold acyl groups.",
+   "status": "established",
+   "src": ["uniprot-ndufab1", "uniprot-ppcdc", "uniprot-coasy"]
+  },
+  {
+   "id": "pantothenate-status-urine",
+   "title": "Urinary pantothenate as a status clue",
+   "line": "Urine is the most reliable pantothenate status indicator. Typical excretion is about 2.6 mg/day; under 1 mg/day suggests deficiency.",
+   "status": "established",
+   "evidence": "human observational",
+   "src": ["ods-panto"]
+  }
+ ]
+}

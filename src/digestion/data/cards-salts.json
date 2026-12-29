@@ -1,878 +1,991 @@
 {
-  "id": "cards-salts",
-  "title": "Salts: sodium and potassium cards",
-  "line": "Sodium and potassium are ions; they are not cut by enzymes. They cross membranes through transporters, pumps and channels, and most of the work is done by the cell, not the gut.",
-  "safety": "Amounts here are described, not prescribed. People with kidney or heart conditions, or on certain medicines, should ask their clinician before changing salt or potassium intake. This page gives no supplement advice. Symptoms: talk to a clinician.",
-  "cards": [
+ "id": "cards-salts",
+ "title": "Salts: sodium and potassium cards",
+ "line": "Sodium and potassium are ions; they are not cut by enzymes. They cross membranes through transporters, pumps and channels, and most of the work is done by the cell, not the gut.",
+ "safety": "Amounts here are described, not prescribed. People with kidney or heart conditions, or on certain medicines, should ask their clinician before changing salt or potassium intake. This page gives no supplement advice. Symptoms: talk to a clinician.",
+ "cards": [
+  {
+   "id": "k-pump",
+   "title": "The sodium-potassium pump (Na+/K+-ATPase)",
+   "line": "One ATP is spent per cycle to push three sodium ions out of the cell and pull two potassium ions in.",
+   "more": [
+    "The alpha subunit (ATP1A1 in humans) is the catalytic part. It binds ATP and splits it, and the energy from that split changes its shape.",
+    "The pump cycles between two shapes. In the first, the ion-binding sites face the inside; three Na+ bind. ATP is then used and the sites turn to face outside, where the Na+ are released and two K+ bind.",
+    "The 2022 cryo-electron microscopy structures of the human alpha3 pump (Nguyen et al., 2022) capture the steps: an ATP-bound inside-open state, a sodium-occluded state with ADP trapped (the phosphate is on aspartate 366 in the P domain), an outside-open state, and a potassium-occluded state. Occluded means the ion is sealed inside, with no open path."
+   ],
+   "facts": [
     {
-      "id": "k-pump",
-      "title": "The sodium-potassium pump (Na+/K+-ATPase)",
-      "line": "One ATP is spent per cycle to push three sodium ions out of the cell and pull two potassium ions in.",
-      "more": [
-        "The alpha subunit (ATP1A1 in humans) is the catalytic part. It binds ATP and splits it, and the energy from that split changes its shape.",
-        "The pump cycles between two shapes. In the first, the ion-binding sites face the inside; three Na+ bind. ATP is then used and the sites turn to face outside, where the Na+ are released and two K+ bind.",
-        "The 2022 cryo-electron microscopy structures of the human alpha3 pump (Nguyen et al., 2022) capture the steps: an ATP-bound inside-open state, a sodium-occluded state with ADP trapped (the phosphate is on aspartate 366 in the P domain), an outside-open state, and a potassium-occluded state. Occluded means the ion is sealed inside, with no open path."
-      ],
-      "facts": [
-        {
-          "k": "Stoichiometry per cycle",
-          "v": "3 Na+ out, 2 K+ in, 1 ATP hydrolysed",
-          "src": [
-            "sl-uniprot-atp1a1",
-            "sl-pmc9458724"
-          ]
-        },
-        {
-          "k": "Subunits",
-          "v": "alpha (catalytic), beta (ATP1B1, folding and targeting), FXYD (regulatory)",
-          "src": [
-            "sl-uniprot-atp1a1",
-            "sl-uniprot-atp1b1"
-          ]
-        },
-        {
-          "k": "Phosphorylation site",
-          "v": "aspartate 366 in the P domain (human alpha3 structure paper)",
-          "src": [
-            "sl-pmc9458724"
-          ]
-        }
-      ],
-      "src": [
-        "sl-uniprot-atp1a1",
-        "sl-uniprot-atp1b1",
-        "sl-pmc9458724",
-        "sl-rcsb-3kdp"
-      ],
-      "links": [
-        "k-kidney",
-        "k-serum-range",
-        "na-sglt1",
-        "k-cytosol"
-      ],
-      "status": "established",
-      "unknown": [
-        "Which cell types in the gut express which alpha isoform, and the rate per cell: not read in this pass."
-      ]
+     "k": "Stoichiometry per cycle",
+     "v": "3 Na+ out, 2 K+ in, 1 ATP hydrolysed",
+     "src": [
+      "sl-uniprot-atp1a1",
+      "sl-pmc9458724"
+     ]
     },
     {
-      "id": "na-ion",
-      "title": "Sodium ion (Na+)",
-      "line": "A sodium ion is an atom that has lost one electron, so it carries a single positive charge.",
-      "more": [
-        "Na+ is the ion that carries most of the salt's charge in body fluids. Because it is charged, it cannot cross a fatty membrane on its own; it needs a protein path or a carrier.",
-        "In water, Na+ is surrounded by a shell of water molecules. How big that shell is, and how many waters it holds, was not read from a source in this pass."
-      ],
-      "facts": [
-        {
-          "k": "Charge",
-          "v": "+1",
-          "src": []
-        }
-      ],
-      "src": [
-        "sl-pmc9458724"
-      ],
-      "links": [
-        "na-crystal",
-        "na-hydration",
-        "k-pump"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): hydration shell count and ionic radius not yet read from a source",
-      "unknown": [
-        "Hydrated radius and number of water molecules in the first shell of Na+: looked for in a hydration-shell abstract (Sci Adv 2026, abstract only, not re-read here); not found as a count."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "sodium ion hydration shell water molecules coordination number",
-          "hydration number sodium ion first hydration shell (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "No source gives the Na+ first-shell water count. PMC13425336 (CC BY 4.0, MD of Na+/Mg2+ in a sulfonated membrane) gives only a qualitative comparison; see na-hydration."
-      }
+     "k": "Subunits",
+     "v": "alpha (catalytic), beta (ATP1B1, folding and targeting), FXYD (regulatory)",
+     "src": [
+      "sl-uniprot-atp1a1",
+      "sl-uniprot-atp1b1"
+     ]
     },
     {
-      "id": "na-crystal",
-      "title": "Salt crystal (NaCl)",
-      "line": "Table salt is a lattice of alternating Na+ and Cl- ions, held together by their opposite charges.",
-      "more": [
-        "In the crystal each ion sits in a grid, surrounded by ions of the other kind. Energy is needed to pull them apart, and water supplies that energy by surrounding each ion.",
-        "Dissolution at the atomic level (the water-shell mechanism) is textbook chemistry, but no source for the step-by-step version was read in this pass."
-      ],
-      "facts": [],
-      "src": [],
-      "links": [
-        "na-ion",
-        "mouth"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs a primary text on NaCl dissolution (e.g. a physical chemistry review)",
-      "unknown": [
-        "Lattice energy and ionic radii for NaCl: not read from a source here. Query tried: none yet beyond the planned Europe PMC search."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "NaCl dissolution water molecular dynamics mechanism",
-          "sodium chloride dissolution water hydration (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "No primary text on NaCl dissolution in open-access hits; results were off-topic (CO2 trapping, corrosion, salt crystallisation in cement)."
-      }
-    },
-    {
-      "id": "na-stomach",
-      "title": "Sodium in the stomach",
-      "line": "Little sodium is absorbed in the stomach; the stomach mainly secretes acid and chloride.",
-      "more": [
-        "This card has no source read in this pass. The claim that little sodium is absorbed in the stomach is carried from the page-level text and must be checked against a primary physiology source before it is shown as established."
-      ],
-      "facts": [],
-      "src": [],
-      "links": [
-        "na-nhe3"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs a gastric physiology review",
-      "unknown": [
-        "Stomach sodium absorption fraction: not read from a source."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "gastric sodium absorption stomach",
-          "gastric sodium absorption review (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "No open-access source on gastric sodium absorption found. PMC13804880 (CC BY 4.0, epithelial ion channels) covers gastric acid secretion, not sodium absorption. Keep open."
-      }
-    },
-    {
-      "id": "na-nhe3",
-      "title": "NHE3: sodium-hydrogen exchanger 3 (SLC9A3)",
-      "line": "NHE3 swaps one hydrogen ion from inside the cell for one sodium ion from the gut, one for one.",
-      "more": [
-        "NHE3 is an antiporter: it moves two different ions in opposite directions. Hydrogen leaves the cell into the lumen while sodium enters, and the 1:1 ratio means no net charge moves across the membrane.",
-        "It is the main apical sodium absorber in kidney and intestine (UniProt record for SLC9A3). It sits at the brush-border membrane, the outer surface of the intestinal cell that faces the gut lumen."
-      ],
-      "facts": [
-        {
-          "k": "Stoichiometry",
-          "v": "1 intracellular H+ out for 1 extracellular Na+ in",
-          "src": [
-            "sl-uniprot-slc9a3"
-          ]
-        },
-        {
-          "k": "Structure",
-          "v": "human NHE3 with CHP1, autoinhibited state, cryo-EM (PDB 7X2U)",
-          "src": [
-            "sl-rcsb-7x2u"
-          ]
-        }
-      ],
-      "src": [
-        "sl-uniprot-slc9a3",
-        "sl-rcsb-7x2u"
-      ],
-      "links": [
-        "k-pump",
-        "na-sglt1",
-        "na-enac"
-      ],
-      "status": "established",
-      "unknown": [
-        "How the autoinhibited state blocks the ion path, residue by residue: not read in this pass."
-      ]
-    },
-    {
-      "id": "na-sglt1",
-      "title": "SGLT1: sodium-glucose cotransporter 1 (SLC5A1)",
-      "line": "SGLT1 moves glucose into the intestinal cell by using the sodium gradient as the power source.",
-      "more": [
-        "Two sodium ions and one glucose bind together, and the sodium moving down its gradient pulls the glucose uphill into the cell. The coupling is 2:1, sodium to sugar (UniProt SLC5A1).",
-        "The sodium gradient itself is set by the sodium-potassium pump on the far side of the cell; SGLT1 borrows that gradient. Structure: human SGLT1 with MAP17, cryo-electron microscopy (PDB 7WMV)."
-      ],
-      "facts": [
-        {
-          "k": "Coupling",
-          "v": "2 Na+ per glucose or galactose",
-          "src": [
-            "sl-uniprot-slc5a1"
-          ]
-        },
-        {
-          "k": "Structure",
-          "v": "human SGLT1-MAP17 complex with LX2761, cryo-EM (PDB 7WMV)",
-          "src": [
-            "sl-rcsb-7wmv"
-          ]
-        }
-      ],
-      "src": [
-        "sl-uniprot-slc5a1",
-        "sl-rcsb-7wmv",
-        "sl-uniprot-atp1a1"
-      ],
-      "links": [
-        "k-pump",
-        "na-nhe3"
-      ],
-      "status": "established",
-      "unknown": [
-        "Amount of glucose absorbed per meal, and the effect of oral rehydration solutions: not read in this pass."
-      ]
-    },
-    {
-      "id": "na-enac",
-      "title": "ENaC: epithelial sodium channel",
-      "line": "ENaC is a channel that lets sodium slide through a pore; water follows the sodium by osmosis.",
-      "more": [
-        "The channel is built from three subunits (alpha, beta, gamma) that form a trimer with a central pore. Sodium moves down its electrical and chemical gradient through the pore, so no energy is spent at the channel itself.",
-        "Water follows because the salt concentration inside the cell drops relative to outside, and water moves toward the saltier side (UniProt SCNN1A). Structure: cryo-electron microscopy of ENaC (PDB 6BQN)."
-      ],
-      "facts": [
-        {
-          "k": "Composition",
-          "v": "alpha, beta and gamma subunits in a heterotrimer",
-          "src": [
-            "sl-uniprot-scnn1a"
-          ]
-        },
-        {
-          "k": "Structure",
-          "v": "cryo-EM ENaC (PDB 6BQN)",
-          "src": [
-            "sl-rcsb-6bqn"
-          ]
-        }
-      ],
-      "src": [
-        "sl-uniprot-scnn1a",
-        "sl-rcsb-6bqn"
-      ],
-      "links": [
-        "na-nhe3",
-        "k-kidney"
-      ],
-      "status": "established",
-      "unknown": [
-        "Whether ENaC is significant in the human small intestine (it is described mainly in kidney and colon epithelia here): not read in this pass."
-      ]
-    },
-    {
-      "id": "na-hydration",
-      "title": "Water around sodium",
-      "line": "Sodium carries a shell of water molecules that moves with it, and that shell sets how fast it can cross a channel.",
-      "more": [
-        "A 2026 abstract on sodium and water in gelatin hydrogels reports fast isotropic motion for sodium at distances greater than about 3 angstroms from the protein; this is an abstract only, read in a prior pass.",
-        "The count of water molecules in a free sodium shell is not established by any source read here."
-      ],
-      "facts": [],
-      "src": [],
-      "links": [
-        "na-ion",
-        "na-enac"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs a primary hydration-shell study",
-      "unknown": [
-        "Number of waters in the first hydration shell of Na+: looked for in the hydrogel abstract only; not found."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "hydration number sodium ion first hydration shell"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "Lead only: PMC13425336 (CC BY 4.0) states that smaller, higher-charge cations 'exhibit stronger Coulombic attraction to surrounding water molecules'; no Na+ count, so the card stays open."
-      }
-    },
-    {
-      "id": "k-kidney",
-      "title": "The kidney's control of potassium",
-      "line": "The kidney decides how much potassium leaves the body, and it adjusts that amount from day to day.",
-      "more": [
-        "Potassium is excreted primarily in the urine, some in the stool, and a very small amount in sweat. The kidneys control excretion in response to diet: after a potassium-rich meal, excretion rises quickly in healthy people (NIH Office of Dietary Supplements, Potassium fact sheet).",
-        "The fact sheet also states that a minimum of 5 mmol (about 195 mg) potassium is excreted daily in urine, and that the kidneys can adapt to variable intakes in healthy people."
-      ],
-      "facts": [
-        {
-          "k": "Minimum urinary loss",
-          "v": "5 mmol (about 195 mg) per day",
-          "src": [
-            "sl-ods-potassium"
-          ]
-        }
-      ],
-      "src": [
-        "sl-ods-potassium"
-      ],
-      "links": [
-        "k-serum-range",
-        "na-enac",
-        "k-pump"
-      ],
-      "status": "established",
-      "unknown": [
-        "Renal handling mechanism at the tubule level (which transporters): not read in this pass."
-      ]
-    },
-    {
-      "id": "k-serum-range",
-      "title": "Blood potassium is held in a narrow range",
-      "line": "Most body potassium is inside cells, and the blood level is held in a narrow band.",
-      "more": [
-        "The NIH fact sheet says that potassium is used to maintain its normal intracellular and extracellular concentrations, and that the extracellular level is tightly regulated within a narrow range.",
-        "The exact percentage inside cells (often quoted near 98%) is from a 2026 review that was only partly read in a prior pass; it is not confirmed here."
-      ],
-      "facts": [],
-      "src": [
-        "sl-ods-potassium"
-      ],
-      "links": [
-        "k-pump",
-        "k-kidney"
-      ],
-      "status": "established",
-      "unknown": [
-        "Exact intracellular fraction: from a prior partial read; not confirmed here."
-      ]
-    },
-    {
-      "id": "k-passive-absorption",
-      "title": "Potassium is absorbed by passive diffusion",
-      "line": "Potassium crosses the small-intestine wall without a pump; it moves down its concentration gradient.",
-      "more": [
-        "The NIH fact sheet states that potassium is absorbed via passive diffusion, primarily in the small intestine, and that about 90% of ingested potassium is absorbed.",
-        "The specific carrier or channel in the intestinal wall is not named in the fact sheet and was not read in this pass."
-      ],
-      "facts": [
-        {
-          "k": "Fraction absorbed",
-          "v": "about 90% of ingested potassium",
-          "src": [
-            "sl-ods-potassium"
-          ]
-        }
-      ],
-      "src": [
-        "sl-ods-potassium"
-      ],
-      "links": [
-        "k-pump",
-        "k-serum-range"
-      ],
-      "status": "established",
-      "unknown": [
-        "Which carrier or channel mediates intestinal potassium uptake: not found in the fact sheet; not yet searched beyond the fact sheet."
-      ]
-    },
-    {
-      "id": "k-stomach",
-      "title": "Potassium in the stomach",
-      "line": "The stomach does little to potassium; absorption is mainly in the small intestine.",
-      "more": [
-        "The fact sheet places absorption primarily in the small intestine. The stomach's role for potassium was not read in a primary source here."
-      ],
-      "facts": [],
-      "src": [
-        "sl-ods-potassium"
-      ],
-      "links": [
-        "k-passive-absorption"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs gastric physiology source",
-      "unknown": [
-        "Gastric potassium absorption: not found in the fact sheet."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "gastric potassium absorption stomach",
-          "gastric potassium absorption (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "No source on gastric potassium absorption. PMC13804880 (CC BY 4.0) describes K+ recycling in parietal cells for acid secretion, a different process. Keep open; the card's claim is not yet tested."
-      }
-    },
-    {
-      "id": "k-chewing",
-      "title": "Chewing and potassium release",
-      "line": "Chewing breaks cells open, so potassium dissolved in the cell water is free to mix with saliva.",
-      "more": [
-        "This card is open. The mechanical step (cell rupture) is plausible but has no source read in this pass.",
-        "Saliva amylase acts on starch, not potassium, so it does not release potassium."
-      ],
-      "facts": [],
-      "src": [],
-      "links": [
-        "k-banana-cell-wall"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs a food-structure study",
-      "unknown": [
-        "Fraction of potassium released by chewing: not measured in any source read here."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "mastication food particle size release of intracellular contents",
-          "mastication potassium release (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "No source found on potassium release during chewing; hits were food-processing and neural-control papers."
-      }
-    },
-    {
-      "id": "k-banana-cell-wall",
-      "title": "Banana cell wall and the potassium inside",
-      "line": "The banana's potassium is dissolved in the water inside its cells, not bound to the fibre.",
-      "more": [
-        "A 2019 paper on banana and mango cell walls (partly read in a prior pass) describes elongated cells with pectin and hemicellulose at the surface. The wall is mostly polysaccharide, not polypeptide.",
-        "Whether the potassium is free or bound in the fruit itself was not measured in the paper read."
-      ],
-      "facts": [],
-      "src": [],
-      "links": [
-        "k-chewing",
-        "k-cytosol"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs the 2019 full text and a potassium measurement",
-      "unknown": [
-        "Free versus bound potassium in ripe banana tissue: not measured in a source read here."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "banana fruit potassium content ripening",
-          "banana potassium free bound soluble (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "No source found that measures free versus bound potassium in banana tissue; hits were ripening and processing studies."
-      }
-    },
-    {
-      "id": "k-cytosol",
-      "title": "Cytosol: the water inside a cell",
-      "line": "The cytosol is the water and dissolved salts inside a cell, where most potassium sits.",
-      "more": [
-        "Most potassium is inside cells, held there by the pump. The inside of the cell is kept at a high potassium and low sodium level relative to the blood.",
-        "The exact cytosolic concentration was not read from a source in this pass."
-      ],
-      "facts": [],
-      "src": [
-        "sl-uniprot-atp1a1"
-      ],
-      "links": [
-        "k-pump",
-        "k-serum-range"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs a cell physiology source",
-      "unknown": [
-        "Cytosolic potassium concentration: not read."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "intracellular potassium concentration cytosol mammalian cells"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "PMC13511492 (CC BY 4.0, potassium homeostasis review) discusses intracellular K+ deficiency but gives no cytosolic concentration; the card's figure is not read."
-      }
-    },
-    {
-      "id": "k-cell-adhesion",
-      "title": "Beta subunit and cell adhesion",
-      "line": "The pump's beta subunit also helps neighbouring cells stick together in epithelia.",
-      "more": [
-        "UniProt for ATP1B1 states that the beta subunit acts as a homotypic cell adhesion molecule in epithelial cells, and that interactions between neighbouring cells help position the pump on the correct side of the membrane."
-      ],
-      "facts": [],
-      "src": [
-        "sl-uniprot-atp1b1"
-      ],
-      "links": [
-        "k-pump"
-      ],
-      "status": "established",
-      "unknown": [
-        "Experimental evidence for the adhesion role beyond the UniProt summary: not read in this pass."
-      ]
-    },
-    {
-      "id": "k-insulin",
-      "title": "Insulin and potassium",
-      "line": "Insulin can move potassium into cells; the mechanism was not read here.",
-      "more": [
-        "This card is open. The claim that insulin drives potassium into cells is carried from general knowledge and must be checked before it is shown as established."
-      ],
-      "facts": [],
-      "src": [],
-      "links": [
-        "k-pump"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs a human physiology study",
-      "unknown": [
-        "Insulin's effect on potassium uptake in humans: not read."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "insulin potassium uptake Na+/K+-ATPase human"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "Lead, not the card's claim: PMC13859533 (CC BY 4.0, Na+/K+-ATPase in diabetes and hypertension) says 'in insulin-responsive tissues, insulin regulates its activity, trafficking, and phosphorylation'. It does not say insulin moves potassium into cells. PMC13511492 links intracellular K+ depletion to impaired insulin secretion (association only)."
-      }
-    },
-    {
-      "id": "k-membrane-voltage",
-      "title": "Membrane voltage",
-      "line": "A cell's inside is negative relative to outside because potassium leaks out through open channels.",
-      "more": [
-        "This card is open. The resting voltage mechanism is standard physiology but no primary source was read in this pass."
-      ],
-      "facts": [],
-      "src": [],
-      "links": [
-        "k-neuron-channels",
-        "k-pump"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs a neurophysiology review",
-      "unknown": [
-        "Resting membrane voltage values and the channels that set them: not read."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "resting membrane potential potassium leak channels review"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "Partial: PMC13547729 (CC BY, cornea review) says K+ channels are key determinants of resting membrane potential. The card's causal claim (inside negative because K+ leaks out) is not in that passage; keep open for a primary physiology source."
-      }
-    },
-    {
-      "id": "k-neuron-channels",
-      "title": "Potassium channels in neurons",
-      "line": "Neurons use potassium channels to reset their voltage after each signal.",
-      "more": [
-        "This card is open. The specific channel families were not identified from a source in this pass. A first search for a potassium-channel database hit only an unrelated melatonin receptor record, so no channel is named here."
-      ],
-      "facts": [],
-      "src": [
-        "sl-pmc13547729"
-      ],
-      "links": [
-        "k-membrane-voltage",
-        "k-neuron-energy"
-      ],
-      "status": "established",
-      "unknown": [
-        "Which potassium channel genes are expressed in human neurons: not found; query by accession was wrong and is discarded."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "potassium channels neurons review Kv Kir K2P",
-          "potassium channels neurons review (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "Established for the general claim (repolarisation role) only. Named genes in human neurons still not found."
-      }
-    },
-    {
-      "id": "k-neuron-energy",
-      "title": "Neuron energy and the pump",
-      "line": "Much of a neuron's ATP goes into running the sodium-potassium pump.",
-      "more": [
-        "This card is open. The fraction of a neuron's energy spent on the pump is not read from a source here."
-      ],
-      "facts": [],
-      "src": [
-        "sl-pmc13457623"
-      ],
-      "links": [
-        "k-pump",
-        "k-membrane-voltage"
-      ],
-      "status": "established",
-      "unknown": [
-        "Percentage of neuronal ATP used by the pump: not read."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "neuronal energy budget sodium potassium pump fraction ATP",
-          "Na+/K+-ATPase brain neuron energy (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "Established for the qualitative claim only. The 22% and 20% figures in PMC13457623 are second-hand (citing de Lores Arnaiz and Ordieres 2014) and are NOT on the card."
-      }
-    },
-    {
-      "id": "k-ods-fraction",
-      "title": "How much potassium is absorbed",
-      "line": "About 90% of ingested potassium is absorbed, according to the NIH fact sheet.",
-      "more": [
-        "The NIH Office of Dietary Supplements states about 90% of ingested potassium is absorbed and used to maintain normal intracellular and extracellular concentrations. The amount left in the gut is excreted in stool."
-      ],
-      "facts": [
-        {
-          "k": "Absorbed fraction",
-          "v": "about 90%",
-          "src": [
-            "sl-ods-potassium"
-          ]
-        }
-      ],
-      "src": [
-        "sl-ods-potassium"
-      ],
-      "links": [
-        "k-passive-absorption"
-      ],
-      "status": "established",
-      "unknown": [
-        "Variation of the absorbed fraction with the amount eaten: not read."
-      ]
-    },
-    {
-      "id": "k-potassium-ion",
-      "title": "Potassium ion (K+)",
-      "line": "A potassium ion is an atom that has lost one electron, so it carries a single positive charge, like Na+ but larger.",
-      "more": [
-        "K+ is one of the body's main cations. Its ionic radius is larger than Na+, which affects how well it fits into pump and channel binding sites. The pump's selectivity for K+ over Na+ is described in the Na+/K+-ATPase structures; the specific radii were not read in this pass."
-      ],
-      "facts": [
-        {
-          "k": "Charge",
-          "v": "+1",
-          "src": []
-        }
-      ],
-      "src": [
-        "sl-pmc9458724"
-      ],
-      "links": [
-        "k-pump",
-        "na-ion"
-      ],
-      "status": "open",
-      "who": "salt-cards (this pass): needs ionic radius source",
-      "unknown": [
-        "Ionic radii of K+ and Na+ with a source: not read."
-      ],
-      "verify": {
-        "pass": "salt-verify 2026-12-29",
-        "queries": [
-          "ionic radii potassium sodium Shannon revised",
-          "ionic radii potassium sodium (OA)"
-        ],
-        "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
-        "result": "No open-access source giving K+ or Na+ ionic radii found; PMC13858832 (CC BY 4.0, K+ channel selectivity MD) has no radius values in the passages matched."
-      }
+     "k": "Phosphorylation site",
+     "v": "aspartate 366 in the P domain (human alpha3 structure paper)",
+     "src": [
+      "sl-pmc9458724"
+     ]
     }
-  ],
-  "terms": {
-    "ATP": "adenosine triphosphate, the cell's energy currency; splitting one ATP releases energy that drives the pump.",
-    "antiporter": "a carrier that moves two ions in opposite directions across a membrane.",
-    "cotransporter": "a carrier that moves two molecules in the same direction, using one gradient to power the other.",
-    "occluded": "sealed inside a protein, with no open path to either side of the membrane.",
-    "cryo-EM": "cryo-electron microscopy: freezing a sample and imaging it with electrons to reconstruct a 3D protein shape.",
-    "electrochemical gradient": "the combined pull of a charge difference and a concentration difference across a membrane.",
-    "brush-border membrane": "the membrane on the gut-facing surface of an intestinal cell, covered in finger-like folds that increase area.",
-    "ENaC": "epithelial sodium channel: a channel in epithelial cells that lets sodium through.",
-    "SGLT1": "sodium-glucose linked transporter 1.",
-    "NHE3": "sodium-hydrogen exchanger 3."
+   ],
+   "src": [
+    "sl-uniprot-atp1a1",
+    "sl-uniprot-atp1b1",
+    "sl-pmc9458724",
+    "sl-rcsb-3kdp"
+   ],
+   "links": [
+    "k-kidney",
+    "k-serum-range",
+    "na-sglt1",
+    "k-cytosol"
+   ],
+   "status": "established",
+   "unknown": [
+    "Which cell types in the gut express which alpha isoform, and the rate per cell: not read in this pass."
+   ]
   },
-  "sources": {
-    "sl-uniprot-atp1a1": {
-      "label": "UniProt P05023, ATP1A1 (sodium/potassium-transporting ATPase subunit alpha-1), function and subunit fields",
-      "href": "https://rest.uniprot.org/uniprotkb/P05023.json",
-      "type": "encyclopedia",
-      "year": 2026,
-      "read": "PART",
-      "quote": "exporting 3 Na(+) and importing 2 K(+) per cycle against electrochemical gradients"
-    },
-    "sl-uniprot-atp1b1": {
-      "label": "UniProt P05026, ATP1B1 (beta-1 subunit), function and subunit fields",
-      "href": "https://rest.uniprot.org/uniprotkb/P05026.json",
-      "type": "encyclopedia",
-      "year": 2026,
-      "read": "PART",
-      "quote": "acts as a homotypic cell adhesion molecule in epithelia cells"
-    },
-    "sl-uniprot-slc9a3": {
-      "label": "UniProt P48764, SLC9A3 (sodium/hydrogen exchanger 3), function field",
-      "href": "https://rest.uniprot.org/uniprotkb/P48764.json",
-      "type": "encyclopedia",
-      "year": 2026,
-      "read": "PART",
-      "quote": "Exchanges intracellular H(+) ions for extracellular Na(+) in 1:1 stoichiometry"
-    },
-    "sl-uniprot-slc5a1": {
-      "label": "UniProt P13866, SLC5A1 (sodium/glucose cotransporter 1), function field",
-      "href": "https://rest.uniprot.org/uniprotkb/P13866.json",
-      "type": "encyclopedia",
-      "year": 2026,
-      "read": "PART",
-      "quote": "with a Na(+) to sugar coupling ratio of 2:1"
-    },
-    "sl-uniprot-scnn1a": {
-      "label": "UniProt P37088, SCNN1A (epithelial sodium channel subunit alpha), function and subunit fields",
-      "href": "https://rest.uniprot.org/uniprotkb/P37088.json",
-      "type": "encyclopedia",
-      "year": 2026,
-      "read": "PART",
-      "quote": "Heterotrimer; containing an alpha/SCNN1A, a beta/SCNN1B and a gamma/SCNN1G subunit"
-    },
-    "sl-pmc9458724": {
-      "label": "Nguyen et al. 2022, Structural basis for gating mechanism of the human sodium-potassium pump, Nature Communications (PMC9458724, CC BY 4.0)",
-      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458724/",
-      "type": "paper",
-      "year": 2022,
-      "read": "PART",
-      "quote": "By utilizing energy from the hydrolysis of a single ATP, the Na + /K + -ATPase pumps three Na + ions out and two K + ions into the cell in each transport cycle."
-    },
-    "sl-rcsb-3kdp": {
-      "label": "RCSB PDB entry 3KDP, crystal structure of the sodium-potassium pump",
-      "href": "https://www.rcsb.org/structure/3KDP",
-      "type": "dataset",
-      "year": 2010,
-      "read": "PART",
-      "quote": "Crystal structure of the sodium-potassium pump"
-    },
-    "sl-rcsb-7x2u": {
-      "label": "RCSB PDB entry 7X2U, human NHE3-CHP1 complex, autoinhibited state (cryo-EM)",
-      "href": "https://www.rcsb.org/structure/7X2U",
-      "type": "dataset",
-      "year": 2022,
-      "read": "PART",
-      "quote": "Structure of a human NHE3-CHP1 complex in the autoinhibited state"
-    },
-    "sl-rcsb-7wmv": {
-      "label": "RCSB PDB entry 7WMV, human SGLT1-MAP17 complex bound with LX2761 (cryo-EM)",
-      "href": "https://www.rcsb.org/structure/7WMV",
-      "type": "dataset",
-      "year": 2022,
-      "read": "PART",
-      "quote": "Structure of human SGLT1-MAP17 complex bound with LX2761"
-    },
-    "sl-rcsb-6bqn": {
-      "label": "RCSB PDB entry 6BQN, cryo-EM structure of ENaC",
-      "href": "https://www.rcsb.org/structure/6BQN",
-      "type": "dataset",
-      "year": 2018,
-      "read": "PART",
-      "quote": "Cryo-EM structure of ENaC"
-    },
-    "sl-ods-potassium": {
-      "label": "NIH Office of Dietary Supplements, Potassium fact sheet for health professionals",
-      "href": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
-      "type": "agency",
-      "year": 2022,
-      "read": "PART",
-      "quote": "Potassium is absorbed via passive diffusion, primarily in the small intestine"
-    },
-    "sl-pmc13457623": {
-      "label": "Direct energy consumption by inhibitory GABAA receptors: from synaptic mechanisms to network activity (PMC13457623, CC BY 4.0), 2026 review",
-      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13457623/",
-      "type": "review",
-      "year": 2026,
-      "read": "PART",
-      "quote": "maintaining ion homeostasis in neurons and the recovery of cations level that generate postsynaptic responses during of the receptor activity by membrane ion pumps (transport ATPases) requires the greatest expenditure of energy"
-    },
-    "sl-pmc13547729": {
-      "label": "The cornea-trigeminal axis: potassium channels as master regulators of ocular surface homeostasis (PMC13547729, CC BY 4.0), 2026 review",
-      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13547729/",
-      "type": "review",
-      "year": 2026,
-      "read": "PART",
-      "quote": "K+ channels serve as key determinants of resting membrane potential, action potential repolarization, firing frequency, and sensory thresholds"
-    },
-    "sl-pmc13859533": {
-      "label": "From Glucose Homeostasis to Blood Pressure Control: the multifaceted role of Na+/K+-ATPase in diabetes and hypertension (PMC13859533, CC BY 4.0), 2026 review",
-      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859533/",
-      "type": "review",
-      "year": 2026,
-      "read": "PART",
-      "quote": "in insulin-responsive tissues, insulin regulates its activity, trafficking, and phosphorylation"
-    },
-    "sl-pmc13804880": {
-      "label": "Epithelial Ion Channels at Environmental Interfaces (PMC13804880, CC BY 4.0), 2026 review",
-      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13804880/",
-      "type": "review",
-      "year": 2026,
-      "read": "PART",
-      "quote": "Gastric parietal cells H+/K+-ATPase; KCNQ1/KCNE2; SLC26A9 Proton secretion, apical K+ recycling, and Cl- transport cooperate"
-    },
-    "sl-pmc13425336": {
-      "label": "Molecular Dynamics Study of Magnesium and Sodium Ion Transport in a Sulfonated Cation Exchange Membrane (PMC13425336, CC BY 4.0), 2026",
-      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13425336/",
-      "type": "paper",
-      "year": 2026,
-      "read": "PART",
-      "quote": "smaller cations with higher charge densities, such as Mg2+, exhibit stronger Coulombic attraction to surrounding water molecules"
-    },
-    "sl-pmc13511492": {
-      "label": "Potassium Homeostasis and the Systemic Consequences of Intracellular Potassium Deficiency (PMC13511492, CC BY 4.0), 2026 review",
-      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511492/",
-      "type": "review",
-      "year": 2026,
-      "read": "PART",
-      "quote": "Intracellular potassium depletion has been associated with mitochondrial dysfunction, oxidative stress, impaired insulin secretion and insulin sensitivity"
+  {
+   "id": "na-ion",
+   "title": "Sodium ion (Na+)",
+   "line": "A sodium ion is an atom that has lost one electron, so it carries a single positive charge.",
+   "more": [
+    "Na+ is the ion that carries most of the salt's charge in body fluids. Because it is charged, it cannot cross a fatty membrane on its own; it needs a protein path or a carrier.",
+    "In water, Na+ is surrounded by a shell of water molecules. How big that shell is, and how many waters it holds, was not read from a source in this pass."
+   ],
+   "facts": [
+    {
+     "k": "Charge",
+     "v": "+1",
+     "src": []
     }
+   ],
+   "src": [
+    "sl-pmc9458724"
+   ],
+   "links": [
+    "na-crystal",
+    "na-hydration",
+    "k-pump"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: searched by title words; still open",
+   "unknown": [
+    "Hydrated radius and number of water molecules in the first shell of Na+: looked for in a hydration-shell abstract (Sci Adv 2026, abstract only, not re-read here); not found as a count."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:\"hydration shell\" AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search (OPEN_ACCESS:y); no passage read for this claim",
+    "read": [],
+    "result": "No open source for the Na+ first-shell count in free water found; see na-hydration."
+   }
   },
-  "unknown": [
-    "NIH Sodium fact sheet: the URL https://ods.od.nih.gov/factsheets/Sodium-HealthProfessional/ returned 'File Not Found' in this pass; absorption and urine-loss figures for sodium are not quoted here.",
-    "Europe PMC full text of PMC3153279 (toxin-mediated diarrhoea review, cited for NHE3 and SGLT1 in the follow page) returned a landing page, not the article; those sentences are not re-read here.",
-    "Ionic radii, hydration-shell size, and lattice energy for Na+, K+ and Cl-: no primary source read in this pass.",
-    "Named potassium channel genes in neurons: a query returned an unrelated record; nothing named.",
-    "Insulin, aldosterone and intestinal potassium carriers: not read; cards marked open.",
-    "Search ledger for this pass: UniProt (6 records), RCSB (8 entries; 6BQN, 7WMV, 7X2U, 3KDP, 4HQJ, 2XQ2 read as titles), Europe PMC (pump stoichiometry search; 5 hits, 1 full text read), NIH ODS (potassium, read; sodium, not found). Not searched: Europe PMC full text for the NHE3, SGLT1 and ENaC structure papers; PubChem; NCBI Gene."
-  ],
-  "ledger": [
+  {
+   "id": "na-crystal",
+   "title": "Salt crystal (NaCl)",
+   "line": "Table salt is a lattice of alternating Na+ and Cl- ions, held together by their opposite charges.",
+   "more": [
+    "In the crystal each ion sits in a grid, surrounded by ions of the other kind. Energy is needed to pull them apart, and water supplies that energy by surrounding each ion.",
+    "Dissolution at the atomic level (the water-shell mechanism) is textbook chemistry, but no source for the step-by-step version was read in this pass."
+   ],
+   "facts": [],
+   "src": [],
+   "links": [
+    "na-ion",
+    "mouth"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: searched by title words; still open",
+   "unknown": [
+    "Lattice energy and ionic radii for NaCl: not read from a source here. Query tried: none yet beyond the planned Europe PMC search."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:\"sodium chloride\" AND TITLE:\"molecular dynamics\" AND OPEN_ACCESS:y",
+     "TITLE:\"ion pairing\" AND TITLE:\"sodium\" AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search (OPEN_ACCESS:y); no passage read for this claim",
+    "read": [],
+    "result": "Title-word searches for NaCl dissolution found no open review; results were off-topic."
+   }
+  },
+  {
+   "id": "na-stomach",
+   "title": "Sodium in the stomach",
+   "line": "Little sodium is absorbed in the stomach; the stomach mainly secretes acid and chloride.",
+   "more": [
+    "This card has no source read in this pass. The claim that little sodium is absorbed in the stomach is carried from the page-level text and must be checked against a primary physiology source before it is shown as established."
+   ],
+   "facts": [],
+   "src": [
+    "sl-pmc13804880"
+   ],
+   "links": [
+    "na-nhe3"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: gastric acid review read (PMC13804880); absorption claim still open",
+   "unknown": [
+    "Stomach sodium absorption fraction: not read from a source."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:\"gastric\" AND TITLE:\"sodium\" AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"gastric\" AND TITLE:\"absorption\" AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"stomach\" AND TITLE:\"electrolyte\" AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search; NCBI efetch full text; sentences read in context (PART)",
+    "read": [
+     {
+      "src": "sl-pmc13804880",
+      "quote": "Gastric acid secretion depends on the coordinated activity of several transport proteins."
+     }
+    ],
+    "result": "Open. The review covers gastric acid secretion (H+, K+ and Cl- transport), not sodium absorption. Title-word searches returned no open review on gastric sodium absorption."
+   }
+  },
+  {
+   "id": "na-nhe3",
+   "title": "NHE3: sodium-hydrogen exchanger 3 (SLC9A3)",
+   "line": "NHE3 swaps one hydrogen ion from inside the cell for one sodium ion from the gut, one for one.",
+   "more": [
+    "NHE3 is an antiporter: it moves two different ions in opposite directions. Hydrogen leaves the cell into the lumen while sodium enters, and the 1:1 ratio means no net charge moves across the membrane.",
+    "It is the main apical sodium absorber in kidney and intestine (UniProt record for SLC9A3). It sits at the brush-border membrane, the outer surface of the intestinal cell that faces the gut lumen."
+   ],
+   "facts": [
     {
-      "kind": "papers",
-      "status": "read",
-      "note": "PMC9458724 (Nguyen 2022), full XML fetched via Europe PMC; passages read."
+     "k": "Stoichiometry",
+     "v": "1 intracellular H+ out for 1 extracellular Na+ in",
+     "src": [
+      "sl-uniprot-slc9a3"
+     ]
     },
     {
-      "kind": "papers",
-      "status": "found, not opened",
-      "note": "PMC9463140 (H+/K+ pump mutants), PMC8481561 (gastric pump), PMC5026471 (selectivity of Na+/K+ pump): titles only from a search."
-    },
-    {
-      "kind": "datasets",
-      "status": "read",
-      "note": "UniProt REST records for P05023, P05026, P13866, P37088, P48764."
-    },
-    {
-      "kind": "datasets",
-      "status": "read",
-      "note": "RCSB entry metadata for 3KDP, 4HQJ, 6BQN, 7WMV, 7X2U, 2XQ2 (titles and method)."
-    },
-    {
-      "kind": "regulator",
-      "status": "read",
-      "note": "NIH ODS potassium fact sheet (PART)."
-    },
-    {
-      "kind": "regulator",
-      "status": "searched, empty",
-      "note": "NIH ODS sodium fact sheet at the expected URL: File Not Found."
-    },
-    {
-      "kind": "papers",
-      "status": "not searched",
-      "note": "Europe PMC full text for NHE3, SGLT1, ENaC structure papers; neurophysiology reviews; banana potassium measurements."
+     "k": "Structure",
+     "v": "human NHE3 with CHP1, autoinhibited state, cryo-EM (PDB 7X2U)",
+     "src": [
+      "sl-rcsb-7x2u"
+     ]
     }
-  ]
+   ],
+   "src": [
+    "sl-uniprot-slc9a3",
+    "sl-rcsb-7x2u"
+   ],
+   "links": [
+    "k-pump",
+    "na-sglt1",
+    "na-enac"
+   ],
+   "status": "established",
+   "unknown": [
+    "How the autoinhibited state blocks the ion path, residue by residue: not read in this pass."
+   ]
+  },
+  {
+   "id": "na-sglt1",
+   "title": "SGLT1: sodium-glucose cotransporter 1 (SLC5A1)",
+   "line": "SGLT1 moves glucose into the intestinal cell by using the sodium gradient as the power source.",
+   "more": [
+    "Two sodium ions and one glucose bind together, and the sodium moving down its gradient pulls the glucose uphill into the cell. The coupling is 2:1, sodium to sugar (UniProt SLC5A1).",
+    "The sodium gradient itself is set by the sodium-potassium pump on the far side of the cell; SGLT1 borrows that gradient. Structure: human SGLT1 with MAP17, cryo-electron microscopy (PDB 7WMV)."
+   ],
+   "facts": [
+    {
+     "k": "Coupling",
+     "v": "2 Na+ per glucose or galactose",
+     "src": [
+      "sl-uniprot-slc5a1"
+     ]
+    },
+    {
+     "k": "Structure",
+     "v": "human SGLT1-MAP17 complex with LX2761, cryo-EM (PDB 7WMV)",
+     "src": [
+      "sl-rcsb-7wmv"
+     ]
+    }
+   ],
+   "src": [
+    "sl-uniprot-slc5a1",
+    "sl-rcsb-7wmv",
+    "sl-uniprot-atp1a1"
+   ],
+   "links": [
+    "k-pump",
+    "na-nhe3"
+   ],
+   "status": "established",
+   "unknown": [
+    "Amount of glucose absorbed per meal, and the effect of oral rehydration solutions: not read in this pass."
+   ]
+  },
+  {
+   "id": "na-enac",
+   "title": "ENaC: epithelial sodium channel",
+   "line": "ENaC is a channel that lets sodium slide through a pore; water follows the sodium by osmosis.",
+   "more": [
+    "The channel is built from three subunits (alpha, beta, gamma) that form a trimer with a central pore. Sodium moves down its electrical and chemical gradient through the pore, so no energy is spent at the channel itself.",
+    "Water follows because the salt concentration inside the cell drops relative to outside, and water moves toward the saltier side (UniProt SCNN1A). Structure: cryo-electron microscopy of ENaC (PDB 6BQN)."
+   ],
+   "facts": [
+    {
+     "k": "Composition",
+     "v": "alpha, beta and gamma subunits in a heterotrimer",
+     "src": [
+      "sl-uniprot-scnn1a"
+     ]
+    },
+    {
+     "k": "Structure",
+     "v": "cryo-EM ENaC (PDB 6BQN)",
+     "src": [
+      "sl-rcsb-6bqn"
+     ]
+    }
+   ],
+   "src": [
+    "sl-uniprot-scnn1a",
+    "sl-rcsb-6bqn"
+   ],
+   "links": [
+    "na-nhe3",
+    "k-kidney"
+   ],
+   "status": "established",
+   "unknown": [
+    "Whether ENaC is significant in the human small intestine (it is described mainly in kidney and colon epithelia here): not read in this pass."
+   ]
+  },
+  {
+   "id": "na-hydration",
+   "title": "Water around sodium",
+   "line": "Sodium carries a shell of water molecules that moves with it, and that shell sets how fast it can cross a channel.",
+   "more": [
+    "A 2026 abstract on sodium and water in gelatin hydrogels reports fast isotropic motion for sodium at distances greater than about 3 angstroms from the protein; this is an abstract only, read in a prior pass.",
+    "The count of water molecules in a free sodium shell is not established by any source read here."
+   ],
+   "facts": [],
+   "src": [
+    "sl-pmc13850542",
+    "sl-pmc13425336"
+   ],
+   "links": [
+    "na-ion",
+    "na-enac"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: narrower facts read; card line still open (channel claim not in any passage)",
+   "unknown": [
+    "Number of waters in the first hydration shell of free Na+: not found. The membrane MD gives 4.3 to 5 for Na+ inside a sulfonated membrane (not free solution); the gel NMR gives no count.",
+    "Whether the shell sets channel crossing speed: no passage read says this."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:\"hydration shell\" AND OPEN_ACCESS:y",
+     "TITLE:\"sodium\" AND TITLE:\"hydration\" AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"ion hydration\" AND PUB_TYPE:review AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search; full text via NCBI efetch; sentences read in context (PART)",
+    "read": [
+     {
+      "src": "sl-pmc13850542",
+      "quote": "Fast isotropic motion similar to that in free solution is found for 23 Na and 17 O at distances greater than ∼3 angstrom from the protein."
+     },
+     {
+      "src": "sl-pmc13850542",
+      "quote": "At distances less than ∼3 angstrom, populations are weakly associated with the protein, exhibiting slower anisotropic motion and nonzero residual quadrupolar coupling (RQC) constants."
+     },
+     {
+      "src": "sl-pmc13425336",
+      "quote": "For Na+, the coordination number increases from 4.3 at λ = 11 to 5 at λ = 21, calculated within a radius of 0.305 nm corresponding to the first hydration layer."
+     }
+    ],
+    "result": "Open. Read: sodium in a hydrated gel moves freely beyond about 3 angstrom from the protein and slower nearer it; in a sulfonated membrane MD, Na+ has 4.3 to 5 waters in its first layer. Neither is free Na+ in water, and neither links the shell to channel speed."
+   }
+  },
+  {
+   "id": "k-kidney",
+   "title": "The kidney's control of potassium",
+   "line": "The kidney decides how much potassium leaves the body, and it adjusts that amount from day to day.",
+   "more": [
+    "Potassium is excreted primarily in the urine, some in the stool, and a very small amount in sweat. The kidneys control excretion in response to diet: after a potassium-rich meal, excretion rises quickly in healthy people (NIH Office of Dietary Supplements, Potassium fact sheet).",
+    "The fact sheet also states that a minimum of 5 mmol (about 195 mg) potassium is excreted daily in urine, and that the kidneys can adapt to variable intakes in healthy people."
+   ],
+   "facts": [
+    {
+     "k": "Minimum urinary loss",
+     "v": "5 mmol (about 195 mg) per day",
+     "src": [
+      "sl-ods-potassium"
+     ]
+    }
+   ],
+   "src": [
+    "sl-ods-potassium"
+   ],
+   "links": [
+    "k-serum-range",
+    "na-enac",
+    "k-pump"
+   ],
+   "status": "established",
+   "unknown": [
+    "Renal handling mechanism at the tubule level (which transporters): not read in this pass."
+   ]
+  },
+  {
+   "id": "k-serum-range",
+   "title": "Blood potassium is held in a narrow range",
+   "line": "Most body potassium is inside cells, and the blood level is held in a narrow band.",
+   "more": [
+    "The NIH fact sheet says that potassium is used to maintain its normal intracellular and extracellular concentrations, and that the extracellular level is tightly regulated within a narrow range.",
+    "The exact percentage inside cells (often quoted near 98%) is from a 2026 review that was only partly read in a prior pass; it is not confirmed here."
+   ],
+   "facts": [],
+   "src": [
+    "sl-ods-potassium"
+   ],
+   "links": [
+    "k-pump",
+    "k-kidney"
+   ],
+   "status": "established",
+   "unknown": [
+    "Exact intracellular fraction: from a prior partial read; not confirmed here."
+   ]
+  },
+  {
+   "id": "k-passive-absorption",
+   "title": "Potassium is absorbed by passive diffusion",
+   "line": "Potassium crosses the small-intestine wall without a pump; it moves down its concentration gradient.",
+   "more": [
+    "The NIH fact sheet states that potassium is absorbed via passive diffusion, primarily in the small intestine, and that about 90% of ingested potassium is absorbed.",
+    "The specific carrier or channel in the intestinal wall is not named in the fact sheet and was not read in this pass."
+   ],
+   "facts": [
+    {
+     "k": "Fraction absorbed",
+     "v": "about 90% of ingested potassium",
+     "src": [
+      "sl-ods-potassium"
+     ]
+    }
+   ],
+   "src": [
+    "sl-ods-potassium"
+   ],
+   "links": [
+    "k-pump",
+    "k-serum-range"
+   ],
+   "status": "established",
+   "unknown": [
+    "Which carrier or channel mediates intestinal potassium uptake: not found in the fact sheet; not yet searched beyond the fact sheet."
+   ]
+  },
+  {
+   "id": "k-stomach",
+   "title": "Potassium in the stomach",
+   "line": "The stomach does little to potassium; absorption is mainly in the small intestine.",
+   "more": [
+    "The fact sheet places absorption primarily in the small intestine. The stomach's role for potassium was not read in a primary source here."
+   ],
+   "facts": [],
+   "src": [
+    "sl-ods-potassium",
+    "sl-pmc13804880"
+   ],
+   "links": [
+    "k-passive-absorption"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: gastric acid review read (PMC13804880); absorption claim still open",
+   "unknown": [
+    "Gastric potassium absorption: not found in the fact sheet."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:\"gastric\" AND TITLE:\"potassium\" AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"gastric\" AND TITLE:\"absorption\" AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"stomach\" AND TITLE:\"electrolyte\" AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search; NCBI efetch full text; sentences read in context (PART)",
+    "read": [
+     {
+      "src": "sl-pmc13804880",
+      "quote": "Gastric acid secretion depends on the coordinated activity of several transport proteins."
+     }
+    ],
+    "result": "Open. The review covers gastric acid secretion (H+, K+ and Cl- transport), not potassium absorption. Title-word searches returned no open review on gastric potassium absorption."
+   }
+  },
+  {
+   "id": "k-chewing",
+   "title": "Chewing and potassium release",
+   "line": "Chewing breaks cells open, so potassium dissolved in the cell water is free to mix with saliva.",
+   "more": [
+    "This card is open. The mechanical step (cell rupture) is plausible but has no source read in this pass.",
+    "Saliva amylase acts on starch, not potassium, so it does not release potassium."
+   ],
+   "facts": [],
+   "src": [],
+   "links": [
+    "k-banana-cell-wall"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: searched by title words; still open",
+   "unknown": [
+    "Fraction of potassium released by chewing: not measured in any source read here."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:mastication AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"food breakdown\" AND TITLE:\"particle size\" AND PUB_TYPE:review AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search (OPEN_ACCESS:y); no passage read for this claim",
+    "read": [],
+    "result": "Title-word search for mastication and food breakdown found no open review on potassium release; mastication hits were neural and clinical."
+   }
+  },
+  {
+   "id": "k-banana-cell-wall",
+   "title": "Banana cell wall and the potassium inside",
+   "line": "The banana's potassium is dissolved in the water inside its cells, not bound to the fibre.",
+   "more": [
+    "A 2019 paper on ripe banana and mango cell walls (read in part) reports elongated banana cells with pectin and hemicellulose epitopes at the cell surface. The paper measures wall polymers and surface properties, not potassium.",
+    "Whether the potassium is free or bound in the fruit was not measured in the paper read, and no open review found addresses it."
+   ],
+   "facts": [],
+   "src": [
+    "sl-pmc6629905"
+   ],
+   "links": [
+    "k-chewing",
+    "k-cytosol"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: wall composition read (PMC6629905); potassium claim still open",
+   "unknown": [
+    "Free versus bound potassium in ripe banana tissue: not measured in any passage read."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:fruit AND TITLE:\"cell wall\" AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"fruit cell wall\" AND OPEN_ACCESS:y",
+     "TITLE:banana AND TITLE:\"cell wall\" AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search; NCBI efetch full text; sentences read in context (PART)",
+    "read": [
+     {
+      "src": "sl-pmc6629905",
+      "quote": "Banana cells showed distinctively elongated shapes with distinct distribution of pectin and hemicellulose epitopes at the cell surface."
+     }
+    ],
+    "result": "Open. Read: wall polymer composition at the cell surface. Potassium location not addressed in any passage."
+   }
+  },
+  {
+   "id": "k-cytosol",
+   "title": "Cytosol: the water inside a cell",
+   "line": "The cytosol is the water and dissolved salts inside a cell, where most potassium sits.",
+   "more": [
+    "Most potassium is inside cells, held there by the pump. The inside of the cell is kept at a high potassium and low sodium level relative to the blood.",
+    "The exact cytosolic concentration was not read from a source in this pass."
+   ],
+   "facts": [],
+   "src": [
+    "sl-uniprot-atp1a1",
+    "sl-pmc10815214"
+   ],
+   "links": [
+    "k-pump",
+    "k-serum-range"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: main-cation sentence read; concentration still open",
+   "unknown": [
+    "Cytosolic potassium concentration in molar units: not read. The review gives K+ per gram of protein (0.9 to 1.0 mmol/g in proliferating cells), which is not a concentration and is not converted here."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:\"intracellular potassium\" AND PUB_TYPE:review AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search; NCBI efetch full text; sentences read in context (PART)",
+    "read": [
+     {
+      "src": "sl-pmc10815214",
+      "quote": "K+ is the main cation in the cytoplasm of most animal cells; it is a housekeeping element"
+     }
+    ],
+    "result": "Open for the number. The main-cation sentence is read, but the card's claim that most potassium sits in the cytosol is not stated in that passage."
+   }
+  },
+  {
+   "id": "k-cell-adhesion",
+   "title": "Beta subunit and cell adhesion",
+   "line": "The pump's beta subunit also helps neighbouring cells stick together in epithelia.",
+   "more": [
+    "UniProt for ATP1B1 states that the beta subunit acts as a homotypic cell adhesion molecule in epithelial cells, and that interactions between neighbouring cells help position the pump on the correct side of the membrane."
+   ],
+   "facts": [],
+   "src": [
+    "sl-uniprot-atp1b1"
+   ],
+   "links": [
+    "k-pump"
+   ],
+   "status": "established",
+   "unknown": [
+    "Experimental evidence for the adhesion role beyond the UniProt summary: not read in this pass."
+   ]
+  },
+  {
+   "id": "k-insulin",
+   "title": "Insulin and potassium",
+   "line": "Insulin can move potassium into cells; the mechanism was not read here.",
+   "more": [
+    "Insulin acts through the sodium-potassium pump (Na+/K+-ATPase, which pushes 3 Na+ out and pulls 2 K+ in per cycle). After a meal with potassium and glucose, insulin activates the pump in skeletal muscle and liver, moving potassium from the blood into those cells (Epstein and Lifschitz 2016). Insulin is one of several pump regulators; the review also lists catecholamines and thyroid hormones.",
+    "Size of the insulin effect in humans is not quantified in the passages read."
+   ],
+   "facts": [],
+   "src": [
+    "sl-epstein-2016-k",
+    "sl-pmc13079193",
+    "sl-uniprot-atp1a1"
+   ],
+   "links": [
+    "k-pump"
+   ],
+   "status": "established",
+   "who": "salt-retry 2026-12-29: established from read passages (PMC5678840, PMC13079193)",
+   "unknown": [
+    "Size of the insulin effect on potassium uptake in humans: not quantified in the passages read."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:insulin AND TITLE:potassium AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"renal potassium\" AND PUB_TYPE:review AND OPEN_ACCESS:y",
+     "TITLE:\"potassium homeostasis\" AND PUB_TYPE:review AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search; full text via Europe PMC or NCBI efetch; sentences matched by keyword and read in context (PART)",
+    "read": [
+     {
+      "src": "sl-epstein-2016-k",
+      "quote": "In response to a high-potassium meal that includes glucose, pancreatic insulin secretion activates skeletal muscle and liver Na-K-ATPase, which moves potassium (Na/K exchange) from the plasma to the intracellular fluid of these cells."
+     },
+     {
+      "src": "sl-pmc13079193",
+      "quote": "Eating stimulates insulin secretion, which not only regulates glucose levels but also increases NKA activity, transferring K+ to muscle and other tissue cells before renal excretion, thus reducing the renal burden of potassium excretion."
+     }
+    ],
+    "result": "Established: insulin activates Na+/K+-ATPase in skeletal muscle and liver, moving K+ into cells. Read as PART. Human effect size not found."
+   }
+  },
+  {
+   "id": "k-membrane-voltage",
+   "title": "Membrane voltage",
+   "line": "A cell's inside is negative relative to outside because potassium leaks out through open channels.",
+   "more": [
+    "This card is open. The resting voltage mechanism is standard physiology but no primary source was read in this pass."
+   ],
+   "facts": [],
+   "src": [],
+   "links": [
+    "k-neuron-channels",
+    "k-pump"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: searched by title words; still open",
+   "unknown": [
+    "Resting membrane voltage values and the channels that set them: not read."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:\"resting membrane potential\" AND PUB_TYPE:review AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search (OPEN_ACCESS:y); no passage read for this claim",
+    "read": [],
+    "result": "Partial lead only: a cornea review says K+ channels are key determinants of resting potential; the card's causal claim is not in that passage. Title-word search for 'resting membrane potential' review returned none."
+   }
+  },
+  {
+   "id": "k-neuron-channels",
+   "title": "Potassium channels in neurons",
+   "line": "Neurons use potassium channels to reset their voltage after each signal.",
+   "more": [
+    "This card is open. The specific channel families were not identified from a source in this pass. A first search for a potassium-channel database hit only an unrelated melatonin receptor record, so no channel is named here."
+   ],
+   "facts": [],
+   "src": [
+    "sl-pmc13547729"
+   ],
+   "links": [
+    "k-membrane-voltage",
+    "k-neuron-energy"
+   ],
+   "status": "established",
+   "unknown": [
+    "Which potassium channel genes are expressed in human neurons: not found; query by accession was wrong and is discarded."
+   ],
+   "verify": {
+    "pass": "salt-verify 2026-12-29",
+    "queries": [
+     "potassium channels neurons review Kv Kir K2P",
+     "potassium channels neurons review (OA)"
+    ],
+    "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
+    "result": "Established for the general claim (repolarisation role) only. Named genes in human neurons still not found."
+   }
+  },
+  {
+   "id": "k-neuron-energy",
+   "title": "Neuron energy and the pump",
+   "line": "Much of a neuron's ATP goes into running the sodium-potassium pump.",
+   "more": [
+    "This card is open. The fraction of a neuron's energy spent on the pump is not read from a source here."
+   ],
+   "facts": [],
+   "src": [
+    "sl-pmc13457623"
+   ],
+   "links": [
+    "k-pump",
+    "k-membrane-voltage"
+   ],
+   "status": "established",
+   "unknown": [
+    "Percentage of neuronal ATP used by the pump: not read."
+   ],
+   "verify": {
+    "pass": "salt-verify 2026-12-29",
+    "queries": [
+     "neuronal energy budget sodium potassium pump fraction ATP",
+     "Na+/K+-ATPase brain neuron energy (OA)"
+    ],
+    "method": "Europe PMC search (keyword and OPEN_ACCESS:y variants); full text fetched for candidate reviews (fullTextXML); sentences matched by keyword and read in context",
+    "result": "Established for the qualitative claim only. The 22% and 20% figures in PMC13457623 are second-hand (citing de Lores Arnaiz and Ordieres 2014) and are NOT on the card."
+   }
+  },
+  {
+   "id": "k-ods-fraction",
+   "title": "How much potassium is absorbed",
+   "line": "About 90% of ingested potassium is absorbed, according to the NIH fact sheet.",
+   "more": [
+    "The NIH Office of Dietary Supplements states about 90% of ingested potassium is absorbed and used to maintain normal intracellular and extracellular concentrations. The amount left in the gut is excreted in stool."
+   ],
+   "facts": [
+    {
+     "k": "Absorbed fraction",
+     "v": "about 90%",
+     "src": [
+      "sl-ods-potassium"
+     ]
+    }
+   ],
+   "src": [
+    "sl-ods-potassium"
+   ],
+   "links": [
+    "k-passive-absorption"
+   ],
+   "status": "established",
+   "unknown": [
+    "Variation of the absorbed fraction with the amount eaten: not read."
+   ]
+  },
+  {
+   "id": "k-potassium-ion",
+   "title": "Potassium ion (K+)",
+   "line": "A potassium ion is an atom that has lost one electron, so it carries a single positive charge, like Na+ but larger.",
+   "more": [
+    "K+ is one of the body's main cations. Its ionic radius is larger than Na+, which affects how well it fits into pump and channel binding sites. The pump's selectivity for K+ over Na+ is described in the Na+/K+-ATPase structures; the specific radii were not read in this pass."
+   ],
+   "facts": [
+    {
+     "k": "Charge",
+     "v": "+1",
+     "src": []
+    }
+   ],
+   "src": [
+    "sl-pmc9458724"
+   ],
+   "links": [
+    "k-pump",
+    "na-ion"
+   ],
+   "status": "open",
+   "who": "salt-retry 2026-12-29: searched by title words; still open",
+   "unknown": [
+    "Ionic radii of K+ and Na+ with a source: not read."
+   ],
+   "verify": {
+    "pass": "salt-retry 2026-12-29",
+    "queries": [
+     "TITLE:\"effective ionic radii\" OR TITLE:\"ionic radii\" AND OPEN_ACCESS:y"
+    ],
+    "method": "Europe PMC title-word search (OPEN_ACCESS:y); no passage read for this claim",
+    "read": [],
+    "result": "No open source with K+ or Na+ ionic radii found by title-word search ('effective ionic radii', 'ionic radii'); hits were lanthanide and ceria papers."
+   }
+  }
+ ],
+ "terms": {
+  "ATP": "adenosine triphosphate, the cell's energy currency; splitting one ATP releases energy that drives the pump.",
+  "antiporter": "a carrier that moves two ions in opposite directions across a membrane.",
+  "cotransporter": "a carrier that moves two molecules in the same direction, using one gradient to power the other.",
+  "occluded": "sealed inside a protein, with no open path to either side of the membrane.",
+  "cryo-EM": "cryo-electron microscopy: freezing a sample and imaging it with electrons to reconstruct a 3D protein shape.",
+  "electrochemical gradient": "the combined pull of a charge difference and a concentration difference across a membrane.",
+  "brush-border membrane": "the membrane on the gut-facing surface of an intestinal cell, covered in finger-like folds that increase area.",
+  "ENaC": "epithelial sodium channel: a channel in epithelial cells that lets sodium through.",
+  "SGLT1": "sodium-glucose linked transporter 1.",
+  "NHE3": "sodium-hydrogen exchanger 3."
+ },
+ "sources": {
+  "sl-uniprot-atp1a1": {
+   "label": "UniProt P05023, ATP1A1 (sodium/potassium-transporting ATPase subunit alpha-1), function and subunit fields",
+   "href": "https://rest.uniprot.org/uniprotkb/P05023.json",
+   "type": "encyclopedia",
+   "year": 2026,
+   "read": "PART",
+   "quote": "exporting 3 Na(+) and importing 2 K(+) per cycle against electrochemical gradients"
+  },
+  "sl-uniprot-atp1b1": {
+   "label": "UniProt P05026, ATP1B1 (beta-1 subunit), function and subunit fields",
+   "href": "https://rest.uniprot.org/uniprotkb/P05026.json",
+   "type": "encyclopedia",
+   "year": 2026,
+   "read": "PART",
+   "quote": "acts as a homotypic cell adhesion molecule in epithelia cells"
+  },
+  "sl-uniprot-slc9a3": {
+   "label": "UniProt P48764, SLC9A3 (sodium/hydrogen exchanger 3), function field",
+   "href": "https://rest.uniprot.org/uniprotkb/P48764.json",
+   "type": "encyclopedia",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Exchanges intracellular H(+) ions for extracellular Na(+) in 1:1 stoichiometry"
+  },
+  "sl-uniprot-slc5a1": {
+   "label": "UniProt P13866, SLC5A1 (sodium/glucose cotransporter 1), function field",
+   "href": "https://rest.uniprot.org/uniprotkb/P13866.json",
+   "type": "encyclopedia",
+   "year": 2026,
+   "read": "PART",
+   "quote": "with a Na(+) to sugar coupling ratio of 2:1"
+  },
+  "sl-uniprot-scnn1a": {
+   "label": "UniProt P37088, SCNN1A (epithelial sodium channel subunit alpha), function and subunit fields",
+   "href": "https://rest.uniprot.org/uniprotkb/P37088.json",
+   "type": "encyclopedia",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Heterotrimer; containing an alpha/SCNN1A, a beta/SCNN1B and a gamma/SCNN1G subunit"
+  },
+  "sl-pmc9458724": {
+   "label": "Nguyen et al. 2022, Structural basis for gating mechanism of the human sodium-potassium pump, Nature Communications (PMC9458724, CC BY 4.0)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458724/",
+   "type": "paper",
+   "year": 2022,
+   "read": "PART",
+   "quote": "By utilizing energy from the hydrolysis of a single ATP, the Na + /K + -ATPase pumps three Na + ions out and two K + ions into the cell in each transport cycle."
+  },
+  "sl-rcsb-3kdp": {
+   "label": "RCSB PDB entry 3KDP, crystal structure of the sodium-potassium pump",
+   "href": "https://www.rcsb.org/structure/3KDP",
+   "type": "dataset",
+   "year": 2010,
+   "read": "PART",
+   "quote": "Crystal structure of the sodium-potassium pump"
+  },
+  "sl-rcsb-7x2u": {
+   "label": "RCSB PDB entry 7X2U, human NHE3-CHP1 complex, autoinhibited state (cryo-EM)",
+   "href": "https://www.rcsb.org/structure/7X2U",
+   "type": "dataset",
+   "year": 2022,
+   "read": "PART",
+   "quote": "Structure of a human NHE3-CHP1 complex in the autoinhibited state"
+  },
+  "sl-rcsb-7wmv": {
+   "label": "RCSB PDB entry 7WMV, human SGLT1-MAP17 complex bound with LX2761 (cryo-EM)",
+   "href": "https://www.rcsb.org/structure/7WMV",
+   "type": "dataset",
+   "year": 2022,
+   "read": "PART",
+   "quote": "Structure of human SGLT1-MAP17 complex bound with LX2761"
+  },
+  "sl-rcsb-6bqn": {
+   "label": "RCSB PDB entry 6BQN, cryo-EM structure of ENaC",
+   "href": "https://www.rcsb.org/structure/6BQN",
+   "type": "dataset",
+   "year": 2018,
+   "read": "PART",
+   "quote": "Cryo-EM structure of ENaC"
+  },
+  "sl-ods-potassium": {
+   "label": "NIH Office of Dietary Supplements, Potassium fact sheet for health professionals",
+   "href": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+   "type": "agency",
+   "year": 2022,
+   "read": "PART",
+   "quote": "Potassium is absorbed via passive diffusion, primarily in the small intestine"
+  },
+  "sl-pmc13457623": {
+   "label": "Direct energy consumption by inhibitory GABAA receptors: from synaptic mechanisms to network activity (PMC13457623, CC BY 4.0), 2026 review",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13457623/",
+   "type": "review",
+   "year": 2026,
+   "read": "PART",
+   "quote": "maintaining ion homeostasis in neurons and the recovery of cations level that generate postsynaptic responses during of the receptor activity by membrane ion pumps (transport ATPases) requires the greatest expenditure of energy"
+  },
+  "sl-pmc13547729": {
+   "label": "The cornea-trigeminal axis: potassium channels as master regulators of ocular surface homeostasis (PMC13547729, CC BY 4.0), 2026 review",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13547729/",
+   "type": "review",
+   "year": 2026,
+   "read": "PART",
+   "quote": "K+ channels serve as key determinants of resting membrane potential, action potential repolarization, firing frequency, and sensory thresholds"
+  },
+  "sl-pmc13859533": {
+   "label": "From Glucose Homeostasis to Blood Pressure Control: the multifaceted role of Na+/K+-ATPase in diabetes and hypertension (PMC13859533, CC BY 4.0), 2026 review",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13859533/",
+   "type": "review",
+   "year": 2026,
+   "read": "PART",
+   "quote": "in insulin-responsive tissues, insulin regulates its activity, trafficking, and phosphorylation"
+  },
+  "sl-pmc13804880": {
+   "label": "Koza J et al. Epithelial Ion Channels at Environmental Interfaces (PMC13804880; Int J Mol Sci 2026; DOI 10.3390/ijms272210294)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13804880/",
+   "type": "review",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Gastric acid secretion depends on the coordinated activity of several transport proteins."
+  },
+  "sl-pmc13425336": {
+   "label": "Pérez-Grisales M et al. Molecular Dynamics Study of Magnesium and Sodium Ion Transport in a Sulfonated Cation Exchange Membrane (PMC13425336; ACS Omega 2026; DOI 10.1021/acsomega.6c02058)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13425336/",
+   "type": "primary",
+   "year": 2026,
+   "read": "PART",
+   "quote": "For Na+, the coordination number increases from 4.3 at λ = 11 to 5 at λ = 21, calculated within a radius of 0.305 nm corresponding to the first hydration layer."
+  },
+  "sl-pmc13511492": {
+   "label": "Potassium Homeostasis and the Systemic Consequences of Intracellular Potassium Deficiency (PMC13511492, CC BY 4.0), 2026 review",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511492/",
+   "type": "review",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Intracellular potassium depletion has been associated with mitochondrial dysfunction, oxidative stress, impaired insulin secretion and insulin sensitivity"
+  },
+  "sl-epstein-2016-k": {
+   "label": "Epstein M, Lifschitz MD. The Unappreciated Role of Extrarenal and Gut Sensors in Modulating Renal Potassium Handling (PMC5678840; Kidney Int Rep 2016; DOI 10.1016/j.ekir.2016.03.001)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5678840/",
+   "type": "review",
+   "year": 2016,
+   "read": "PART",
+   "quote": "pancreatic insulin secretion activates skeletal muscle and liver Na-K-ATPase, which moves potassium (Na/K exchange) from the plasma to the intracellular fluid of these cells."
+  },
+  "sl-pmc13079193": {
+   "label": "Wang C et al. The exquisite link between potassium homeostasis regulation and cardiovascular health (PMC13079193; Front Physiol 2026; DOI 10.3389/fphys.2026.1772535)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13079193/",
+   "type": "review",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Insulin, catecholamines, thyroid hormones, and β2 receptor agonists can enhance NKA activity, participating in the regulation of potassium homeostasis."
+  },
+  "sl-pmc13850542": {
+   "label": "Eykyn TR et al. Hydration-shell dynamics of sodium and water in anisotropic gelatin hydrogels revealed by quadrupolar NMR and molecular dynamics (PMC13850542; Sci Adv 2026; DOI 10.1126/sciadv.aej5063)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850542/",
+   "type": "primary",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Fast isotropic motion similar to that in free solution is found for 23 Na and 17 O at distances greater than ∼3 angstrom from the protein."
+  },
+  "sl-pmc6629905": {
+   "label": "Rongkaumpan G et al. Cell Wall Polymer Composition and Spatial Distribution in Ripe Banana and Mango Fruit (PMC6629905; Front Plant Sci 2019; DOI 10.3389/fpls.2019.00858)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6629905/",
+   "type": "primary",
+   "year": 2019,
+   "read": "PART",
+   "quote": "Banana cells showed distinctively elongated shapes with distinct distribution of pectin and hemicellulose epitopes at the cell surface."
+  },
+  "sl-pmc10815214": {
+   "label": "Marakhova II et al. The Role of Intracellular Potassium in Cell Quiescence, Proliferation, and Death (PMC10815214; Int J Mol Sci 2024; DOI 10.3390/ijms25020884)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10815214/",
+   "type": "review",
+   "year": 2024,
+   "read": "PART",
+   "quote": "K+ is the main cation in the cytoplasm of most animal cells; it is a housekeeping element"
+  }
+ },
+ "unknown": [
+  "NIH Sodium fact sheet: the URL https://ods.od.nih.gov/factsheets/Sodium-HealthProfessional/ returned 'File Not Found' in this pass; absorption and urine-loss figures for sodium are not quoted here.",
+  "Europe PMC full text of PMC3153279 (toxin-mediated diarrhoea review, cited for NHE3 and SGLT1 in the follow page) returned a landing page, not the article; those sentences are not re-read here.",
+  "Ionic radii, hydration-shell size, and lattice energy for Na+, K+ and Cl-: no primary source read in this pass.",
+  "Named potassium channel genes in neurons: a query returned an unrelated record; nothing named.",
+  "Insulin, aldosterone and intestinal potassium carriers: not read; cards marked open.",
+  "Search ledger for this pass: UniProt (6 records), RCSB (8 entries; 6BQN, 7WMV, 7X2U, 3KDP, 4HQJ, 2XQ2 read as titles), Europe PMC (pump stoichiometry search; 5 hits, 1 full text read), NIH ODS (potassium, read; sodium, not found). Not searched: Europe PMC full text for the NHE3, SGLT1 and ENaC structure papers; PubChem; NCBI Gene."
+ ],
+ "ledger": [
+  {
+   "kind": "papers",
+   "status": "read",
+   "note": "PMC9458724 (Nguyen 2022), full XML fetched via Europe PMC; passages read."
+  },
+  {
+   "kind": "papers",
+   "status": "found, not opened",
+   "note": "PMC9463140 (H+/K+ pump mutants), PMC8481561 (gastric pump), PMC5026471 (selectivity of Na+/K+ pump): titles only from a search."
+  },
+  {
+   "kind": "datasets",
+   "status": "read",
+   "note": "UniProt REST records for P05023, P05026, P13866, P37088, P48764."
+  },
+  {
+   "kind": "datasets",
+   "status": "read",
+   "note": "RCSB entry metadata for 3KDP, 4HQJ, 6BQN, 7WMV, 7X2U, 2XQ2 (titles and method)."
+  },
+  {
+   "kind": "regulator",
+   "status": "read",
+   "note": "NIH ODS potassium fact sheet (PART)."
+  },
+  {
+   "kind": "regulator",
+   "status": "searched, empty",
+   "note": "NIH ODS sodium fact sheet at the expected URL: File Not Found."
+  },
+  {
+   "kind": "papers",
+   "status": "not searched",
+   "note": "Europe PMC full text for NHE3, SGLT1, ENaC structure papers; neurophysiology reviews; banana potassium measurements."
+  }
+ ]
 }

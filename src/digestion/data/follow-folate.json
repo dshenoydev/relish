@@ -1,0 +1,467 @@
+{
+ "nutrient": "folate",
+ "agent": "water-vit",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "folate",
+  "file": "wt/src/nutrients/deep/folate.json",
+  "href": "/nutrients/folate",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "sources": [
+  {
+   "id": "ods-folate",
+   "title": "NIH Office of Dietary Supplements, Folate: Fact Sheet for Health Professionals",
+   "read": "FULL",
+   "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+  },
+  {
+   "id": "rev-folate-food",
+   "title": "Wang, Lin and Hsieh 2026, Food Folate Quality (Foods 15:3797), review",
+   "read": "PART",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13762936/"
+  },
+  {
+   "id": "engevik-2019",
+   "title": "Engevik et al. 2019, Microbial Metabolic Capacity for Intestinal Folate Production and Modulation of Host Folate Receptors (Front Microbiol)",
+   "read": "PART",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6795088/"
+  },
+  {
+   "id": "uniprot-ggh",
+   "title": "UniProt Q92820, GGH (gamma-glutamyl hydrolase), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q92820.txt"
+  },
+  {
+   "id": "uniprot-folh1",
+   "title": "UniProt Q04609, FOLH1 (glutamate carboxypeptidase II, GCPII), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q04609.txt"
+  },
+  {
+   "id": "uniprot-pcft",
+   "title": "UniProt Q96NT5, SLC46A1 (PCFT), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q96NT5.txt"
+  },
+  {
+   "id": "uniprot-rfc",
+   "title": "UniProt P41440, SLC19A1 (RFC, reduced folate carrier), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P41440.txt"
+  },
+  {
+   "id": "uniprot-fr1",
+   "title": "UniProt P15328, FOLR1 (folate receptor alpha), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P15328.txt"
+  }
+ ],
+ "serving": {
+  "name": "Not computed in this pass: no food composition record read for this vitamin yet",
+  "grams": null,
+  "mg": null,
+  "ions": null,
+  "arithmetic": "open: a serving needs a USDA FoodData Central record read (not yet done for this vitamin)",
+  "src": [],
+  "ledger": "Serving-based amounts are open for this journey."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "Food folate: a chain of glutamate units",
+   "line": "Folate in food usually has a tail of several glutamate units. Folic acid, the supplement form, has one.",
+   "form": "Polyglutamate folate in the food matrix, released as the stomach works on it.",
+   "movers": [
+    {
+     "name": "folate polyglutamate",
+     "gene": null,
+     "card": "polyglutamate"
+    },
+    {
+     "name": "folic acid (monoglutamate)",
+     "gene": null,
+     "card": "folic-acid"
+    }
+   ],
+   "control": [
+    "Stomach acid and the food matrix limit release (rev-folate-food, not quantified here)."
+   ],
+   "fraction": {
+    "text": "At least 85% of folic acid is estimated to be bioavailable when taken with food, whereas only about 50% of folate naturally present in food is bioavailable.",
+    "src": [
+     "ods-folate"
+    ]
+   },
+   "next": [
+    "brush-border"
+   ],
+   "cards": [
+    "folate",
+    "polyglutamate",
+    "folic-acid",
+    "dfe",
+    "atrophic-gastritis-folate"
+   ],
+   "scene": {
+    "caption": "A bite of spinach: folate sits as a chain of glutamate beads.",
+    "actors": [
+     {
+      "name": "folate polyglutamate",
+      "shape": "chain of 3 to 7 glutamate units (open: count from source)",
+      "size_nm": "open",
+      "count_relative": "the food load",
+      "motion": "released by the food matrix"
+     },
+     {
+      "name": "folic acid",
+      "shape": "single unit",
+      "size_nm": "open",
+      "count_relative": "supplement dose",
+      "motion": "no cutting needed"
+     }
+    ],
+    "events": [
+     "Food folate: a chain",
+     "Folic acid: one unit"
+    ]
+   }
+  },
+  {
+   "id": "brush-border",
+   "title": "Brush border: GCPII cuts the chain to one unit",
+   "line": "The enzyme on the gut lining snips folate chains to single units so the carrier can take them in.",
+   "form": "Monoglutamate folate at the brush border of the proximal small intestine.",
+   "movers": [
+    {
+     "name": "GCPII (FOLH1), the gut-lining enzyme",
+     "gene": "FOLH1",
+     "card": "gcpii-folh1"
+    },
+    {
+     "name": "GGH (lysosomal, not this step)",
+     "gene": "GGH",
+     "card": "ggh"
+    }
+   ],
+   "control": [
+    "Dietary polyglutamates must be hydrolyzed by intestinal glutamate carboxypeptidase II before absorption (rev-folate-food)."
+   ],
+   "fraction": {
+    "text": "Dietary polyglutamates must first be hydrolyzed to absorbable monoglutamates by intestinal glutamate carboxypeptidase II before absorption.",
+    "src": [
+     "rev-folate-food"
+    ]
+   },
+   "next": [
+    "small-intestine"
+   ],
+   "cards": [
+    "gcpii-folh1",
+    "ggh",
+    "polyglutamate"
+   ],
+   "scene": {
+    "caption": "Brush border of a gut cell: the enzyme cuts chains into single units at the surface.",
+    "actors": [
+     {
+      "name": "GCPII (FOLH1)",
+      "shape": "surface enzyme",
+      "size_nm": "open",
+      "count_relative": "many on the brush border",
+      "motion": "cuts the glutamate tail"
+     },
+     {
+      "name": "polyglutamate chain",
+      "shape": "chain",
+      "size_nm": "open",
+      "count_relative": "the food load",
+      "motion": "shortened to one unit"
+     }
+    ],
+    "events": [
+     "Chain cut to one unit by GCPII"
+    ]
+   }
+  },
+  {
+   "id": "small-intestine",
+   "title": "Small intestine: PCFT takes the unit in with the acid gradient",
+   "line": "PCFT is a proton-driven carrier in the upper gut that takes monoglutamate folate into the cell.",
+   "form": "Monoglutamate folate in the duodenum and proximal jejunum.",
+   "movers": [
+    {
+     "name": "PCFT (SLC46A1)",
+     "gene": "SLC46A1",
+     "card": "pcft"
+    },
+    {
+     "name": "RFC (SLC19A1)",
+     "gene": "SLC19A1",
+     "card": "rfc-slc19a1"
+    },
+    {
+     "name": "folate receptor alpha (FOLR1), not a main gut route",
+     "gene": "FOLR1",
+     "card": "folate-receptor-alpha"
+    }
+   ],
+   "control": [
+    "FOLR1 and FOLR2 are not believed to contribute significantly to intestinal absorption (engevik-2019)."
+   ],
+   "fraction": {
+    "text": "Monoglutamate folates are absorbed primarily in the duodenum and proximal jejunum.",
+    "src": [
+     "rev-folate-food"
+    ]
+   },
+   "next": [
+    "colon"
+   ],
+   "cards": [
+    "pcft",
+    "rfc-slc19a1",
+    "folate-receptor-alpha",
+    "folate-receptor-beta"
+   ],
+   "scene": {
+    "caption": "A gut cell in the upper small intestine: PCFT pulls folate in using the acid gradient.",
+    "actors": [
+     {
+      "name": "PCFT",
+      "shape": "proton-coupled carrier",
+      "size_nm": "open",
+      "count_relative": "many",
+      "motion": "folate in with protons"
+     },
+     {
+      "name": "proton",
+      "shape": "H+",
+      "size_nm": "negligible",
+      "count_relative": "high outside the cell",
+      "motion": "drives the carrier"
+     },
+     {
+      "name": "folate monoglutamate",
+      "shape": "molecule",
+      "size_nm": "open",
+      "count_relative": "the released load",
+      "motion": "enters"
+     }
+    ],
+    "events": [
+     "PCFT pulls folate in",
+     "Receptors are not the main route"
+    ]
+   }
+  },
+  {
+   "id": "colon",
+   "title": "Colon: bacteria make folate, and some is absorbed",
+   "line": "Gut bacteria make folate, and the colon can absorb some of it.",
+   "form": "Microbial folate in the colon lumen.",
+   "movers": [],
+   "control": [
+    "Extent of colon contribution to status: unclear (ods-folate)."
+   ],
+   "fraction": {
+    "text": "Folate is also synthesized by colonic microbiota and can be absorbed across the colon.",
+    "src": [
+     "ods-folate"
+    ]
+   },
+   "next": [
+    "blood-and-cells"
+   ],
+   "cards": [
+    "folate-colon-microbes"
+   ],
+   "scene": {
+    "caption": "The colon: bacteria make folate that some cells can absorb.",
+    "actors": [
+     {
+      "name": "microbial folate",
+      "shape": "molecule",
+      "size_nm": "open",
+      "count_relative": "depends on the bacteria",
+      "motion": "absorbed across the colon wall"
+     }
+    ],
+    "events": [
+     "Bacteria make folate",
+     "How much is unclear"
+    ]
+   }
+  },
+  {
+   "id": "blood-and-cells",
+   "title": "Blood and cells: 5-MTHF travels, FOLR1 delivers",
+   "line": "Folate in blood circulates in methylated forms; the cell receptor FOLR1 takes 5-MTHF in.",
+   "form": "Circulating folate; FOLR1 on the cell surface binds 5-MTHF.",
+   "movers": [
+    {
+     "name": "FOLR1 (folate receptor alpha)",
+     "gene": "FOLR1",
+     "card": "folate-receptor-alpha"
+    },
+    {
+     "name": "5-methyltetrahydrofolate",
+     "gene": null,
+     "card": "five-mthf"
+    }
+   ],
+   "control": [
+    "Folate is converted back to polyglutamate forms inside cells by folylpolyglutamate synthetase (rev-folate-food)."
+   ],
+   "fraction": {
+    "text": "FOLR1 mediates delivery of 5-methyltetrahydrofolate into cells.",
+    "src": [
+     "uniprot-fr1"
+    ]
+   },
+   "next": [
+    "methyl-route"
+   ],
+   "cards": [
+    "five-mthf",
+    "folate-receptor-alpha",
+    "folic-acid"
+   ],
+   "scene": {
+    "caption": "A cell surface: a receptor catches 5-MTHF and carries it inside.",
+    "actors": [
+     {
+      "name": "FOLR1",
+      "shape": "cell-surface receptor",
+      "size_nm": "open",
+      "count_relative": "a set number",
+      "motion": "binds 5-MTHF"
+     },
+     {
+      "name": "5-MTHF",
+      "shape": "methylated folate",
+      "size_nm": "open",
+      "count_relative": "the circulating share",
+      "motion": "delivered inside"
+     }
+    ],
+    "events": [
+     "Receptor catches 5-MTHF"
+    ]
+   }
+  },
+  {
+   "id": "methyl-route",
+   "title": "The methyl route: 5-MTHF meets B12 in methionine synthase",
+   "line": "In the cell, 5-MTHF hands its methyl group on in a reaction that needs vitamin B12. Folate and B12 meet here.",
+   "form": "The methyl group moves from 5-MTHF through methionine synthase.",
+   "movers": [
+    {
+     "name": "methionine synthase (B12-dependent)",
+     "gene": "MTR",
+     "card": "methionine-synthase"
+    },
+    {
+     "name": "MTHFR (variant effects open)",
+     "gene": "MTHFR",
+     "card": "mthfr"
+    }
+   ],
+   "control": [
+    "Atrophic gastritis reduces folate absorption (ods-folate)."
+   ],
+   "fraction": {
+    "text": "The Office of Dietary Supplements folate fact sheet has a section on MTHFR polymorphisms (not read here).",
+    "src": [
+     "ods-folate"
+    ]
+   },
+   "next": [],
+   "cards": [
+    "methionine-synthase",
+    "mthfr",
+    "cobalamin",
+    "atrophic-gastritis-folate"
+   ],
+   "scene": {
+    "caption": "Inside a cell: methyl groups move from folate to homocysteine through a B12-dependent enzyme.",
+    "actors": [
+     {
+      "name": "methionine synthase",
+      "shape": "enzyme",
+      "size_nm": "open",
+      "count_relative": "a set number",
+      "motion": "uses B12 as cofactor"
+     },
+     {
+      "name": "5-MTHF",
+      "shape": "methylated folate",
+      "size_nm": "open",
+      "count_relative": "the circulating share",
+      "motion": "donates its methyl group"
+     }
+    ],
+    "events": [
+     "Folate gives its methyl group",
+     "B12 is the cofactor"
+    ]
+   }
+  }
+ ],
+ "flips": [
+  {
+   "guess": "The gut enzyme GGH cuts folate chains.",
+   "answer": "In the gut lining the cutting enzyme is GCPII (FOLH1). UniProt places GGH mainly in lysosomes, with most activity secreted. We have not shown a GGH step in the human gut lumen.",
+   "card": "gcpii-folh1"
+  },
+  {
+   "guess": "Folic acid needs cutting like food folate.",
+   "answer": "No. Folic acid is already a single unit and does not need deconjugation (rev-folate-food).",
+   "card": "folic-acid"
+  },
+  {
+   "guess": "Folate receptors are the gut way in.",
+   "answer": "Not the main route: the Engevik review says FOLR1 and FOLR2 are localized outside the intestine and are not believed to contribute significantly to intestinal absorption. PCFT is the main carrier.",
+   "card": "pcft"
+  }
+ ],
+ "ledger_amounts": [
+  {
+   "a": "Folic acid bioavailability 85% with food; food folate 50% (ods-folate)",
+   "alternative": "Without food, nearly 100% of supplemental folic acid is bioavailable (ods-folate)",
+   "effect": "Supplement timing changes the figure; not computed here."
+  },
+  {
+   "a": "Colon contribution unclear (ods-folate)",
+   "alternative": "Engevik colonoid work shows microbial folate modulates receptor expression (research, PART)",
+   "effect": "Changes how much of folate status is microbial; open."
+  }
+ ],
+ "card_ids_needed": [
+  "folate",
+  "folic-acid",
+  "polyglutamate",
+  "gcpii-folh1",
+  "ggh",
+  "pcft",
+  "rfc-slc19a1",
+  "folate-receptor-alpha",
+  "folate-receptor-beta",
+  "five-mthf",
+  "folate-colon-microbes",
+  "dfe",
+  "atrophic-gastritis-folate",
+  "mthfr",
+  "methionine-synthase",
+  "cobalamin"
+ ],
+ "open": [
+  "GGH role in the human gut lumen: not established in our reads (UniProt places it mainly in lysosomes).",
+  "Gene-level MTHFR variant effects: ODS has a section we did not read.",
+  "Folate-to-methionine reaction details: not sourced here.",
+  "FOLR2 function in immune cells: not covered.",
+  "Serving amounts: not computed.",
+  "PDB structures for PCFT: UniProt lists none."
+ ]
+}

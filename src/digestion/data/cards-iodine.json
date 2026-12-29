@@ -1,0 +1,149 @@
+{
+ "id": "cards-iodine",
+ "title": "Iodine journey cards",
+ "line": "Cards for the iodine follow-the-nutrient journey. Each card states what it is, what the sourced passage says, and what is still open.",
+ "safety": "Amounts are described, not prescribed. Iodine has a narrow range: too little and too much both affect the thyroid. People with thyroid, kidney or heart conditions, or on certain medicines, should ask their clinician before changing iodine intake or taking iodine supplements or iodine-based antiseptics. No supplement advice. Symptoms: talk to a clinician.",
+ "note": "Quotes and passages are from pmc13468019 (read PART through the PubMed full-text tool, keyword passages), pmc13074601 (PART) and UniProt search-result records. Source details are in follow-iodine.json.",
+ "licences": "Europe PMC open-access full texts: each article's own licence (PMC13468019, PMC13074601). UniProt CC BY 4.0; check the UniProt licence page before reuse.",
+ "cards": [
+  {
+   "id": "iodide",
+   "title": "Iodide (I-): the form the body absorbs",
+   "line": "Iodide is the reduced ion of iodine. It is the form the gut transporters take up and the thyroid uses.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it is", "text": "Iodide (I-) is the reduced, inorganic anion that is the predominant circulating form absorbed from the diet and used by the thyroid (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Why it matters", "text": "Iodide is the only form that can efficiently cross specialised transporters such as NIS (pmc13468019).", "refs": ["pmc13468019"]}
+   ]
+  },
+  {
+   "id": "iodate",
+   "title": "Iodate (IO3-): the oxidised form in food and salt",
+   "line": "Iodate is the oxidised ion of iodine, added to much iodized salt. The gut turns it into iodide before absorption.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it is", "text": "Vertebrates are mainly exposed to iodine through dietary inorganic iodide and iodate (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "In salt", "text": "The Hungarian study measured iodate-fortified salts: 65 percent of retail samples held under 20 ppm iodine, and one held none (pmc13074601). The study's salts were labelled potassium iodate fortified.", "refs": ["pmc13074601"]}
+   ]
+  },
+  {
+   "id": "iodized-salt",
+   "title": "Iodized salt: a target of 20 to 40 ppm",
+   "line": "ppm means milligrams per kilogram, which is micrograms per gram. The production target is 20 to 40 ppm iodine; labels and tests can differ from it.",
+   "status": "established",
+   "sections": [
+    {"heading": "The target", "text": "WHO, UNICEF and ICCIDD guidance has recommended 20 to 40 mg iodine per kg of salt at production (20 to 40 ppm), which the paper says delivers around 150 micrograms per person per day (pmc13074601). The WHO page itself was not read.", "refs": ["pmc13074601"]},
+    {"heading": "The arithmetic", "text": "1 g at 20 ppm holds 20 micrograms of iodine. Example in follow-iodine.json: 5 g at 20 ppm gives 100 micrograms, 7.88 x 10^-7 mol with molar mass 126.90 g/mol, and 4.75 x 10^17 atoms.", "refs": ["pmc13074601"]},
+    {"heading": "Open", "text": "The molar mass 126.90 g/mol was given in the brief; its source (the NIH fact sheet) was walled, so it is open until a source is read.", "refs": []}
+   ]
+  },
+  {
+   "id": "iodate-reduction",
+   "title": "Stomach and duodenum: iodate becomes iodide",
+   "line": "The stomach and the first part of the small intestine turn iodate into iodide, the form the transporters can carry.",
+   "status": "established",
+   "sections": [
+    {"heading": "What happens", "text": "Iodine and iodate are reduced in the stomach and duodenum to iodide (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Open", "text": "The reducing agent and the share of iodate reduced are not in our passages.", "refs": []}
+   ]
+  },
+  {
+   "id": "nis-slc5a5",
+   "title": "NIS (SLC5A5): the sodium-iodide symporter",
+   "line": "NIS is a membrane protein that carries iodide into cells. It works in the small intestine, the thyroid and other tissues.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it is", "text": "UniProt Q92911 (SLC5A5, also called NIS) is the sodium:iodide symporter, 643 residues. Its record says it mediates iodide transport into the thyroid gland.", "refs": ["uniprot"]},
+    {"heading": "Where", "text": "NIS is on the apical membrane of enterocytes, where it mediates active iodide uptake from the lumen to the blood. Thyroid follicular cells express it on the basolateral membrane. It is also in salivary glands, gastric mucosa, mammary glands, thymus, bone marrow and spleen (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Regulation", "text": "The hypothalamus-pituitary-thyroid axis adjusts NIS expression. Excess iodide can suppress it in the thyroid, which is part of the escape from the Wolff-Chaikoff block (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Open", "text": "The number of sodium ions per iodide ion, and the mechanism in atomic detail, are not in the passages read. Experimental structures are not searched (RCSB open).", "refs": []}
+   ]
+  },
+  {
+   "id": "pendrin",
+   "title": "Pendrin (SLC26A4): the thyroid's exit for iodide",
+   "line": "Pendrin is an anion exchanger. It carries iodide from the cell into the thyroid's storage space.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it is", "text": "Pendrin is a transmembrane anion exchanger. In thyroid follicular cells, apical pendrin mediates iodide transport into the follicular lumen (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Open", "text": "The gene and UniProt record for pendrin were not read in this pass.", "refs": []}
+   ]
+  },
+  {
+   "id": "wolff-chaikoff",
+   "title": "The Wolff-Chaikoff block: too much iodide briefly shuts hormone making",
+   "line": "A large sudden rise in iodide switches off thyroid hormone synthesis for a short time. The thyroid usually escapes by lowering NIS.",
+   "status": "established",
+   "sections": [
+    {"heading": "What happens", "text": "When intrathyroidal iodide rises above a threshold, excess iodide transiently inhibits TPO-mediated oxidation and organification of iodide, so coupling into T3 and T4 falls (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Escape", "text": "The block is short-lived in a normal thyroid. Escape is mediated by downregulation of NIS; a block lasting beyond 24 to 50 hours implies the escape is impaired (pmc13468019).", "refs": ["pmc13468019"]}
+   ]
+  },
+  {
+   "id": "tpo",
+   "title": "TPO: thyroid peroxidase attaches iodine to thyroglobulin",
+   "line": "TPO is the enzyme that oxidises iodide and binds it to tyrosines on thyroglobulin, the first step in making thyroid hormone.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it is", "text": "UniProt P07202 (TPO, thyroid peroxidase), 933 residues. Its record says it catalyses iodination and coupling of the hormonogenic tyrosines in thyroglobulin to yield T3 and T4.", "refs": ["uniprot"]},
+    {"heading": "Mechanism in the review", "text": "TPO oxidises iodide and binds it to the tyrosyl residues of thyroglobulin, forming monoiodotyrosine and diiodotyrosine, which combine to form T4 and T3 (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Open", "text": "The oxidant TPO uses, which iodotyrosine pairs couple, and the structure of TPO are not in our passages. No RCSB entry was searched.", "refs": []}
+   ]
+  },
+  {
+   "id": "thyroglobulin",
+   "title": "Thyroglobulin: the scaffold that holds the hormone",
+   "line": "Thyroglobulin is a large protein stored in the thyroid colloid. Its tyrosines are iodinated in place, and the hormone is released from it later.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it is", "text": "UniProt P01266 (TG), 2768 residues. Its record says it acts as the substrate for production of the iodinated hormones T4 and T3.", "refs": ["uniprot"]},
+    {"heading": "Storage", "text": "T4 and T3 are stored in the thyroid colloid until TSH induces their release (pmc13468019).", "refs": ["pmc13468019"]}
+   ]
+  },
+  {
+   "id": "t4-t3",
+   "title": "T4 and T3: the thyroid hormones",
+   "line": "T4 (thyroxine) and T3 (triiodothyronine) are iodinated hormones. T4 carries four iodines; T3 carries three.",
+   "status": "established",
+   "sections": [
+    {"heading": "Release", "text": "TSH stimulates release of the stored hormones into the systemic circulation (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Half-lives", "text": "T3 has a half-life of about 6 to 24 hours; T4 about 4 to 7 days (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Where T3 comes from", "text": "Roughly 85 percent of T3 is made by type 1 deiodinase converting T4, in hepatocytes and renal proximal tubular cells (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Open", "text": "The share of secretion that is T4 versus T3 is not quantified in our passages. The atom counts for T4 and T3 are general chemistry, not sourced here.", "refs": []}
+   ]
+  },
+  {
+   "id": "tbg-transthyretin-albumin",
+   "title": "Carrier proteins: how T4 and T3 travel in blood",
+   "line": "Thyroid hormones are carried in blood bound to proteins. Thyroxine-binding globulin, transthyretin and albumin do this job, each with a different strength.",
+   "status": "established",
+   "sections": [
+    {"heading": "The carriers", "text": "Hepatic carriers: thyroxine-binding globulin has the highest affinity for T4 and T3; transthyretin also regulates transfer across the blood-brain and placental barriers; albumin has lower affinity but ensures efficient exchange in NIS-expressing tissues (pmc13468019).", "refs": ["pmc13468019"]}
+   ]
+  },
+  {
+   "id": "deiodinases",
+   "title": "Deiodinases: enzymes that remove iodine from hormone",
+   "line": "Three deiodinase enzymes remove iodine atoms from thyroid hormone. Type 1 makes most of the body's active T3.",
+   "status": "established",
+   "sections": [
+    {"heading": "The three", "text": "UniProt records: DIO1 P49895 (249 residues), DIO2 Q92813 (273), DIO3 P55073 (304). Each record says it plays a crucial role in thyroid hormone metabolism, with roles in activation and inactivation.", "refs": ["uniprot"]},
+    {"heading": "Type 1 in the review", "text": "Type 1 deiodinase converts T4 to T3 in hepatocytes and renal proximal tubular cells, the source of about 85 percent of T3 (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Open", "text": "The roles of type 2 and type 3, their tissues, and their regulation were not read in the passages. Their structures were not searched.", "refs": []}
+   ]
+  },
+  {
+   "id": "urinary-iodine",
+   "title": "Urinary iodine: the main exit",
+   "line": "Most iodine the body does not keep leaves in urine. Urinary iodine is also the standard way to measure iodine intake across a population.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "How much", "text": "The kidneys filter and eliminate 90 percent of iodine and iodide via urine; less than 10 percent leaves via sweat, milk, saliva and feces (pmc13468019, citing its ref 36).", "refs": ["pmc13468019"]},
+    {"heading": "Measuring it", "text": "Urinary iodine concentration is the standard population indicator. A single spot sample varies widely across hours and days; a 24-hour collection is the reference method (pmc13468019).", "refs": ["pmc13468019"]},
+    {"heading": "Open", "text": "The 90 percent figure rests on the review's reference 36, which was not opened. The NIH fact sheet, which would give adult values, was walled (HTTP 403).", "refs": []}
+   ]
+  }
+ ]
+}

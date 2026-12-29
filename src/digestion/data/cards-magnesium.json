@@ -1,0 +1,318 @@
+{
+ "id": "cards-magnesium",
+ "title": "Magnesium: journey cards",
+ "line": "Cards for the magnesium follow-the-nutrient journey. Each card is open to its mechanism and its sources.",
+ "safety": "Amounts here are described, not prescribed. People with kidney or heart conditions, or on certain medicines, should ask their clinician before changing magnesium intake. Magnesium supplements can affect kidney clearance, so that caution applies to them too. No supplement advice. Symptoms: talk to a clinician.",
+ "note": "Quotes are exact passages from the text read by agent mg-journey (NCBI PMC full text, NIH ODS fact sheet, UniProt flat-file records, RCSB entry records, USDA SR Legacy values). Every quote is checked as a substring of the saved text in fetch/mg-journey by a check script. Sources marked PART were read in passages, not end to end.",
+ "licences": "Vormann et al. 2026 (Nutrients): CC BY 4.0, as stated in the article. NIH ODS fact sheet: US government work. UniProt records: CC BY 4.0 (check the UniProt licence page before reuse). RCSB PDB entry data: CC0 (check RCSB terms). USDA FoodData Central SR Legacy: US government work.",
+ "cards": [
+  {
+   "id": "mg-free-ion",
+   "title": "Magnesium as the free ion (Mg2+)",
+   "line": "Magnesium is a 2+ ion. Gut, kidney and cell proteins handle the free ion, not the salt it came in.",
+   "status": "established",
+   "sections": [
+    {"heading": "What crosses", "text": "Mg2+ is the ion with two positive charges. Our main review reports that every characterised magnesium transport protein it covers moves the free ion, and that no pathway in the literature it reviewed recognises an intact magnesium-ligand complex.", "refs": ["pmc13765440"]},
+    {"heading": "Why it matters", "text": "The salt's other half (the anion, such as citrate or oxide) is handled on its own. The review's point is that the magnesium that moves is the free ion whatever the salt was.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"divalent": "carrying two positive charges", "anion": "an ion with a negative charge", "ion": "an atom or molecule that carries an electric charge"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J, Kisters K, Micke O, Kolisek M. Mechanisms of Magnesium Transport Through Cell Membranes (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Magnesium is absorbed as the free divalent cation Mg2+, and the anion of an ingested salt is handled independently.", "All characterised magnesium transport proteins, including TRPM6, TRPM7, SLC41A1, CNNM proteins, MagT1 and MRS2, handle the free Mg2+ ion."]}
+   }
+  },
+  {
+   "id": "mg-phytate",
+   "title": "Phytate: magnesium stored in seed globoids",
+   "line": "In seeds like lentils, much of the magnesium sits in a store that people cannot easily open with their own enzymes.",
+   "status": "established",
+   "sections": [
+    {"heading": "Where it sits", "text": "Inside the storage bodies of seeds (globoids), phytate is held together with potassium and magnesium ions. Phytate (inositol hexakisphosphate) is a sugar ring with six phosphate arms.", "refs": ["pmc13825885"]},
+    {"heading": "What it does to absorption", "text": "Phytate lowers magnesium absorption in a dose-dependent manner. How much of the seed's magnesium is locked this way in a given lentil is not sourced here.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"globoid": "a small protein-storage body inside a seed cell", "phytase": "an enzyme that cuts phosphate groups off phytate"},
+   "sources": {
+    "pmc13825885": {"label": "Choukri H et al., Beyond low phytate: phytic acid-mineral balance (2026)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13825885/", "type": "review (crops)", "year": 2026, "read": "PART", "quotes": ["Inside globoids, phytate is associated primarily with potassium (K) and magnesium (Mg) ions"]},
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Phytate lowers magnesium absorption in a dose-dependent manner"]}
+   }
+  },
+  {
+   "id": "mg-lumen",
+   "title": "The gut lumen: what dissolves and what precipitates",
+   "line": "Before any cell takes magnesium in, it has to be free in the water of the gut. Acid frees it; bicarbonate can lock it back up.",
+   "status": "established",
+   "sections": [
+    {"heading": "Acid helps", "text": "Stomach acid frees magnesium from food and supplements, by protonating the anion ligands of salts and dissolving poorly soluble salts such as magnesium oxide.", "refs": ["pmc13765440"]},
+    {"heading": "Bicarbonate can lock it back", "text": "Bicarbonate in the gut can precipitate Mg2+ as insoluble magnesium carbonate, which removes free ion from the pool that can be absorbed.", "refs": ["pmc13765440"]},
+    {"heading": "Food matrix", "text": "The review reports that protein intake increased magnesium absorption in human studies, and that oxalate-rich foods such as spinach give less absorption than low-oxalate foods.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"precipitate": "a solid that falls out of solution", "oxalate": "a small acid found in some plants that binds minerals"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Gastric acid plays a crucial role in liberating Mg2+ from dietary and supplemental sources.", "Luminal bicarbonate secretion, conversely, can precipitate Mg2+ as insoluble MgCO3"]}
+   }
+  },
+  {
+   "id": "mg-paracellular",
+   "title": "The paracellular route: between the cells",
+   "line": "Magnesium can slip between cells through the tight-junction seals, pulled by charge and by the water that flows past.",
+   "status": "established",
+   "sections": [
+    {"heading": "The seal has pores", "text": "The seal between two gut cells is made of claudin proteins. Their outer loops line a narrow water-filled pore. Charged amino acids in that loop decide which ions pass, so cations pass and anions are favoured or blocked according to the charges.", "refs": ["pmc13765440"]},
+    {"heading": "How much goes this way", "text": "A figure of 80 to 90 percent is often cited for the paracellular share, but the review says it should not be treated as fixed. It changes with intake and with the part of the gut.", "refs": ["pmc13765440"]},
+    {"heading": "What drives it", "text": "The lumen is positive relative to the blood side, and the concentration is higher in the gut, so cations move down both gradients. Mg2+ is thought to pass partly hydrated.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"tight junction": "a sealed seam between neighbouring cells", "claudin": "a family of membrane proteins that make tight-junction strands"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["The molecular conduits for paracellular Mg2+ flux are members of the claudin family of tight junction proteins.", "Estimates of approximately 80–90% are often cited, but they should not be treated as a fixed proportion across intakes and intestinal segments"]}
+   }
+  },
+  {
+   "id": "claudin-7-12",
+   "title": "Claudin-7 and claudin-12 in the small intestine",
+   "line": "Two gut claudins are the leading candidates for the magnesium pore. The proof that they form it is still missing.",
+   "status": "open",
+   "sections": [
+    {"heading": "Evidence", "text": "Claudin-7 and claudin-12 are implicated in paracellular Mg2+ permeability of the small intestine. In Caco-2 cells, a model of gut lining cells, omeprazole lowered both their amounts and passive magnesium transport.", "refs": ["pmc13765440"]},
+    {"heading": "What is missing", "text": "Knockout models or reconstitution studies would show that these proteins form the pore. The review says that proof is still lacking, so this card stays open.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"Caco-2": "a human colon cancer cell line that forms a gut-like sheet in culture", "knockout": "an animal or cell with a gene switched off"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Claudin-7 (CLDN7) and claudin-12 (CLDN12) have been implicated in paracellular Mg2+ permeability of the small intestine", "Direct proof that these proteins constitute the Mg2+-permeable pore, for example, from intestine-specific knockout models or reconstitution studies, is still lacking"]}
+   }
+  },
+  {
+   "id": "mg-transcellular",
+   "title": "The transcellular route: through the cell",
+   "line": "Magnesium can also be pulled through the cell, by channels that open to the gut side and sense how much magnesium the cell already has.",
+   "status": "established",
+   "sections": [
+    {"heading": "Where and how", "text": "Transcellular absorption happens mainly in the distal small intestine and colon. Mg2+ enters the cell through apical channels made of TRPM6 and TRPM7. The channels are saturable, while the review says the paracellular share rises at higher luminal concentrations.", "refs": ["pmc13765440"]},
+    {"heading": "Why heteromers", "text": "The review says epithelial transport relies largely on TRPM6/TRPM7 heteromers, which are less sensitive to inhibition by intracellular Mg2+ and MgATP than TRPM7 alone. That lets uptake continue across the usual range of intake.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"apical": "the side of a cell that faces the gut lumen", "heteromer": "a channel made of two different subunits", "MgATP": "magnesium bound to ATP, the form most energy enzymes use"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Transcellular absorption occurs mainly in the distal small intestine and colon, where Mg2+ enters the enterocyte through apical channels formed by TRPM6 and TRPM7", "Functional epithelial transport appears to rely largely on heteromeric TRPM6/TRPM7 channels, which are less sensitive to inhibition by intracellular Mg2+ and MgATP than TRPM7 homomers"]}
+   }
+  },
+  {
+   "id": "trpm6",
+   "title": "TRPM6: a channel that is also a kinase",
+   "line": "TRPM6 is a magnesium channel built with its own kinase domain. It is the epithelial gatekeeper for gut and kidney magnesium.",
+   "status": "established",
+   "sections": [
+    {"heading": "Size and job", "text": "The human TRPM6 chain has 2022 amino acids (UniProt Q9BX84). UniProt describes it as bifunctional: an ion channel with an intrinsic kinase domain, crucial for magnesium homeostasis.", "refs": ["uniprot-q9bx84"]},
+    {"heading": "In the kidney", "text": "The review describes TRPM6-mediated reabsorption in the distal convoluted tubule. Downregulation of that step lets excess filtered magnesium leave in the urine.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"kinase": "an enzyme that attaches a phosphate group to another protein"},
+   "sources": {
+    "uniprot-q9bx84": {"label": "UniProtKB Q9BX84 (TRPM6, human)", "href": "https://www.uniprot.org/uniprotkb/Q9BX84", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["Crucial for Mg(2+) homeostasis.", "Has an important role in epithelial Mg(2+) transport and in the active Mg(2+) absorption in the gut and kidney"]},
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["TRPM6-mediated reabsorption in the distal convoluted tubule is downregulated so that excess filtered Mg2+ is excreted in the urine"]}
+   }
+  },
+  {
+   "id": "trpm7",
+   "title": "TRPM7: the channel every cell has",
+   "line": "TRPM7 lets magnesium in and turns itself down when the cell has enough. It cannot pump magnesium out.",
+   "status": "established",
+   "sections": [
+    {"heading": "Size and shape", "text": "The human TRPM7 chain has 1865 amino acids (UniProt Q96QT4). It forms tetramers of four identical subunits. Cryo-EM structures of mouse TRPM7 exist (RCSB entries 6BWF, 5ZX5, 6BWD; resolution 3.3 to 4.1 angstroms). No human TRPM7 structure is checked here.", "refs": ["rcsb-trpm7", "uniprot-q96qt4"]},
+    {"heading": "Influx only", "text": "The review states that TRPM7 does not itself remove excess Mg2+ from cells. At physiological membrane voltage the gradient for Mg2+ points into the cell, so the channel can only let it in. Its brake is the cell's own free Mg2+ and MgATP.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"tetramer": "four identical protein subunits assembled together", "cryo-EM": "freezing molecules in ice and imaging them with an electron microscope", "angstrom": "one ten-billionth of a metre"},
+   "sources": {
+    "uniprot-q96qt4": {"label": "UniProtKB Q96QT4 (TRPM7, human)", "href": "https://www.uniprot.org/uniprotkb/Q96QT4", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": []},
+    "rcsb-trpm7": {"label": "RCSB PDB entries 6BWF, 5ZX5, 6BWD (mouse TRPM7 cryo-EM)", "href": "https://www.rcsb.org/", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["4.1 angstrom Mg2+-unbound structure of mouse TRPM7", "3.3 angstrom structure of mouse TRPM7 with EDTA"]},
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["TRPM7 forms functional homotetramers.", "It should be emphasised that TRPM7 does not itself remove excess Mg2+ from cells or from the body."]}
+   }
+  },
+  {
+   "id": "cnnm4-slc41a1",
+   "title": "The way out: CNNM4 and SLC41A1",
+   "line": "After the gut cell has taken magnesium in, it has to push it out the far side. CNNM4 is the main exit we know of, and the mechanism is not settled.",
+   "status": "open",
+   "sections": [
+    {"heading": "Exit", "text": "Basolateral extrusion (the exit on the blood side of the cell) is thought to be mediated mainly by CNNM4, with a possible contribution from SLC41A1. Human CNNM4 is 775 amino acids (UniProt Q6P4Q7).", "refs": ["pmc13765440", "uniprot-q6p4q7"]},
+    {"heading": "What is not settled", "text": "The review says a strict sodium dependence, electroneutrality and a fixed sodium-to-magnesium ratio should not be regarded as established for SLC41A1. The sodium pump (Na+/K+-ATPase) keeps the sodium gradient these models assume.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"basolateral": "the side of a cell facing the blood", "electroneutral": "moving equal positive and negative charge, so no net charge crosses", "stoichiometry": "the fixed ratio in which things combine or move"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Basolateral extrusion is thought to be mediated mainly by CNNM4, with a possible contribution from SLC41A1", "Strict Na+ dependence, electroneutrality and a fixed Na+:Mg2+ stoichiometry should therefore not be regarded as established for SLC41A1."]},
+    "uniprot-q6p4q7": {"label": "UniProtKB Q6P4Q7 (CNNM4, human)", "href": "https://www.uniprot.org/uniprotkb/Q6P4Q7", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["Probable metal transporter."]}
+   }
+  },
+  {
+   "id": "mg-plasma",
+   "title": "Magnesium in blood: three fractions",
+   "line": "Most blood magnesium is free and active. A part is parked on albumin and a part is attached to small anions.",
+   "status": "established",
+   "sections": [
+    {"heading": "Three fractions", "text": "About 55 percent of plasma magnesium is ionised (free), about 30 percent is bound to albumin, and about 15 percent is complexed with small anions such as citrate and phosphate. Only the free fraction interacts directly with channels and transporters.", "refs": ["pmc13765440"]},
+    {"heading": "Serum range", "text": "The NIH Office of Dietary Supplements gives a normal serum range of 0.75 to 0.95 mmol/L. Serum level is a poor guide to the cells' store, because most magnesium is inside cells or in bone.", "refs": ["ods-mg"]}
+   ],
+   "terms": {"albumin": "the most common protein in blood plasma", "ionised": "carrying an electric charge; here, free Mg2+", "mmol/L": "millimoles per litre: a count of ions per litre of fluid"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["In plasma, approximately 55% of magnesium is ionised, 30% is bound to albumin and 15% is complexed with small anions."]},
+    "ods-mg": {"label": "NIH ODS, Magnesium: Health Professional Fact Sheet", "href": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/", "type": "government fact sheet", "year": 2026, "read": "PART", "quotes": ["Normal serum magnesium concentrations range between 0.75 and 0.95 millimoles/liter(mmol/L)"]}
+   }
+  },
+  {
+   "id": "claudin-16",
+   "title": "Claudin-16 (paracellin-1): the kidney seal",
+   "line": "In the kidney's thick ascending limb, claudin-16 and claudin-19 build the seal that lets magnesium and calcium back into the blood.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it does", "text": "Claudin-16 (human, 235 amino acids, UniProt Q9Y5I7) coassembles with claudin-19 into tight-junction strands with cation-selective channels. In the thick ascending limb it drives paracellular magnesium and calcium reabsorption.", "refs": ["uniprot-q9y5i7", "pmc13765440"]},
+    {"heading": "When it fails", "text": "Mutations in these genes cause familial hypomagnesaemia with hypercalciuria and nephrocalcinosis, a disease of primary renal magnesium wasting.", "refs": ["uniprot-q9y5i7", "pmc13765440"]}
+   ],
+   "terms": {"thick ascending limb": "the part of the kidney's loop of Henle that reabsorbs salts", "nephrocalcinosis": "calcium deposits in the kidney"},
+   "sources": {
+    "uniprot-q9y5i7": {"label": "UniProtKB Q9Y5I7 (CLDN16, human)", "href": "https://www.uniprot.org/uniprotkb/Q9Y5I7", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["Forms paracellular channels: coassembles with CLDN19 into tight junction strands with cation-selective channels through the strands", "drives paracellular magnesium and calcium reabsorption"]},
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Renal claudin-16 (paracellin-1) and claudin-19 perform an analogous role in the thick ascending limb of the loop of Henle, where mutations cause familial hypomagnesaemia with hypercalciuria and nephrocalcinosis"]}
+   }
+  },
+  {
+   "id": "claudin-19",
+   "title": "Claudin-19: the partner seal",
+   "line": "Claudin-19 pairs with claudin-16. Neither works alone in the kidney seal.",
+   "status": "established",
+   "sections": [
+    {"heading": "Partnership", "text": "Claudin-19 (human, 224 amino acids, UniProt Q8N6F1) coassembles with claudin-16 into tight-junction strands. Both are needed for the cation-selective pore that carries magnesium in the thick ascending limb.", "refs": ["uniprot-q8n6f1"]},
+    {"heading": "Disease", "text": "UniProt records primary renal magnesium wasting with hypomagnesemia and hypercalciuria for claudin-19 variants. Some variants also affect the eye.", "refs": ["uniprot-q8n6f1"]}
+   ],
+   "terms": {"cation-selective": "lets positive ions through and blocks negative ones"},
+   "sources": {
+    "uniprot-q8n6f1": {"label": "UniProtKB Q8N6F1 (CLDN19, human)", "href": "https://www.uniprot.org/uniprotkb/Q8N6F1", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["Forms paracellular channels: coassembles with CLDN16 into tight junction strands", "primary renal magnesium wasting with hypomagnesemia, hypercalciuria and nephrocalcinosis"]}
+   }
+  },
+  {
+   "id": "casr",
+   "title": "The Ca2+/Mg2+-sensing receptor in the kidney",
+   "line": "A receptor on the kidney's surface senses blood magnesium and calcium, and when they are high it turns the reabsorption down.",
+   "status": "established",
+   "sections": [
+    {"heading": "The brake", "text": "When plasma Mg2+ rises, activation of the Ca2+/Mg2+-sensing receptor in the thick ascending limb reduces paracellular reabsorption. That is a feedback loop: more blood magnesium, less kept.", "refs": ["pmc13765440"]},
+    {"heading": "The partner brake", "text": "In the same passage the review says TRPM6-mediated reabsorption in the distal convoluted tubule is downregulated, so excess filtered magnesium leaves in the urine.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"feedback loop": "a loop where an output switches its own input off"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["When plasma Mg2+ rises, activation of the Ca2+/Mg2+-sensing receptor in the thick ascending limb reduces paracellular reabsorption"]}
+   }
+  },
+  {
+   "id": "mg-kidney-excretion",
+   "title": "The kidney: how much is kept",
+   "line": "The kidney filters most magnesium out of the blood and takes most of it back. What is left is the urine.",
+   "status": "established",
+   "sections": [
+    {"heading": "Filtered load", "text": "About 70 to 80 percent of circulating magnesium is ultrafilterable: free ions and small soluble complexes pass into the filter, while albumin-bound magnesium is largely kept back. Most filtered magnesium is reabsorbed along the nephron.", "refs": ["pmc13765440"]},
+    {"heading": "What leaves", "text": "The NIH ODS says the kidneys typically excrete about 120 milligrams of magnesium into the urine each day, and that urinary excretion falls when magnesium status is low.", "refs": ["ods-mg"]}
+   ],
+   "terms": {"nephron": "the filtering unit of the kidney", "ultrafilterable": "small enough to pass through the kidney's filter"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Approximately 70–80% of circulating magnesium is ultrafilterable", "Most filtered magnesium is reabsorbed along the nephron"]},
+    "ods-mg": {"label": "NIH ODS, Magnesium: Health Professional Fact Sheet", "href": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/", "type": "government fact sheet", "year": 2026, "read": "PART", "quotes": ["which typically excrete about 120 milligrams (mg) magnesium into the urine each day"]}
+   }
+  },
+  {
+   "id": "mg-bone-reservoir",
+   "title": "Bone: the big reservoir",
+   "line": "Most of the body's magnesium is in bone, where it stands in for calcium in the crystal.",
+   "status": "established",
+   "sections": [
+    {"heading": "How much", "text": "Approximately 60 percent of total body magnesium is in bone, in the hydroxyapatite crystal lattice, where it substitutes for calcium and modulates the crystal. Muscle holds about 25 percent and soft tissues about 14 percent.", "refs": ["pmc13765440"]},
+    {"heading": "Why it is slow", "text": "Serum magnesium is kept steady for long periods at the expense of bone and intracellular stores, so a blood test can look normal while the reservoir is low.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"hydroxyapatite": "the calcium phosphate mineral of bone", "lattice": "a regular repeating arrangement of atoms in a crystal"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Approximately 60% of total body magnesium resides in bone, predominantly in the hydroxyapatite crystal lattice, where it substitutes for calcium and modulates crystal structure."]}
+   }
+  },
+  {
+   "id": "mg-cell-stores",
+   "title": "Inside the cell: MgATP and the free pool",
+   "line": "Most cell magnesium is bound to ATP and other nucleotides. Only a small free pool signals.",
+   "status": "established",
+   "sections": [
+    {"heading": "Bound forms", "text": "The majority of intracellular magnesium is bound to ATP and other nucleotides. MgATP, not free ATP, is the real substrate of most kinases and ATPases, including the sodium pump. Further large fractions are bound to ribosomes, nucleic acids and membrane lipids.", "refs": ["pmc13765440"]},
+    {"heading": "Free pool", "text": "Only the small free fraction (0.5 to 1.0 mM) acts as a regulatory signal, for example by gating TRPM7, TRPM6 and MRS2 and by switching enzymes.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"nucleotide": "a building block of DNA, RNA or ATP", "ribosome": "the cell's protein-making machine", "MRS2": "a magnesium channel in mitochondria"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["The majority of intracellular magnesium is bound to ATP and other nucleotides", "Only the small free fraction (0.5–1.0 mM) acts as a regulatory signal"]}
+   }
+  },
+  {
+   "id": "mg-enzymes",
+   "title": "Enzymes that need magnesium",
+   "line": "Hundreds of enzymes need Mg2+ to work. A database count gives a floor, not the whole.",
+   "status": "established",
+   "sections": [
+    {"heading": "How many", "text": "The review reports that over 600 enzymatic reactions require Mg2+ for catalytic activity. As a database check, 752 reviewed human UniProt entries carry Mg2+ (CHEBI:18420) as an annotated cofactor. That count is a floor: it counts only entries curated with that annotation.", "refs": ["pmc13765440", "uniprot-count"]},
+    {"heading": "Typical jobs", "text": "Hexokinase and pyruvate kinase run glycolysis; creatine kinase moves phosphate between ATP and creatine phosphate; the sodium pump uses MgATP.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"cofactor": "a helper ion or molecule an enzyme needs to work", "glycolysis": "the first chain of reactions that breaks glucose down for energy", "CHEBI:18420": "the ChEBI ontology identifier for the magnesium(2+) ion"},
+   "sources": {
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["Over 600 enzymes require Mg2+ for catalytic activity"]},
+    "uniprot-count": {"label": "UniProtKB query cc_cofactor_chebi:\"CHEBI:18420\" AND organism_id:9606 AND reviewed:true (REST, run 2026-12-29): 752 results", "href": "https://rest.uniprot.org/", "type": "database query", "year": 2026, "read": "DATABASE RECORD", "quotes": []},
+    "ols-chebi": {"label": "EMBL-EBI OLS, ChEBI: CHEBI:18420 label magnesium(2+)", "href": "https://www.ebi.ac.uk/ols4/", "type": "ontology lookup", "year": 2026, "read": "DATABASE RECORD", "quotes": []}
+   }
+  },
+  {
+   "id": "hexokinase-1",
+   "title": "Hexokinase-1: the first step of glycolysis",
+   "line": "Hexokinase puts a phosphate on glucose so the cell can trap it. Magnesium helps hold the ATP in place.",
+   "status": "established",
+   "sections": [
+    {"heading": "Size and job", "text": "Human hexokinase-1 has 917 amino acids (UniProt P19367). It mediates the initial step of glycolysis.", "refs": ["uniprot-p19367"]},
+    {"heading": "Magnesium", "text": "Crystal structures of hexokinase-1 were solved in complex with AMP-PNP and magnesium.", "refs": ["uniprot-p19367"]}
+   ],
+   "terms": {"AMP-PNP": "a non-hydrolysable ATP analogue used to freeze an enzyme in its ATP-bound state", "active site": "the pocket where the reaction happens"},
+   "sources": {
+    "uniprot-p19367": {"label": "UniProtKB P19367 (HK1, human)", "href": "https://www.uniprot.org/uniprotkb/P19367", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["Mediates the initial step of glycolysis", "X-RAY CRYSTALLOGRAPHY IN COMPLEX WITH AMP-PNP AND MAGNESIUM"]}
+   }
+  },
+  {
+   "id": "pyruvate-kinase-pkm",
+   "title": "Pyruvate kinase M: the last step of glycolysis",
+   "line": "Pyruvate kinase makes the cell's ATP at the end of glycolysis, and magnesium is part of its active site.",
+   "status": "established",
+   "sections": [
+    {"heading": "Size and job", "text": "Human PKM has 531 amino acids (UniProt P14618). It catalyses the final rate-limiting step of glycolysis.", "refs": ["uniprot-p14618"]},
+    {"heading": "Magnesium", "text": "Crystal structures of PKM were solved in complex with ATP, fructose-1,6-diphosphate, magnesium ions and potassium ions (UniProt lists this under its reference lines).", "refs": ["uniprot-p14618"]}
+   ],
+   "terms": {"rate-limiting": "the slowest step, which sets the pace for the whole chain"},
+   "sources": {
+    "uniprot-p14618": {"label": "UniProtKB P14618 (PKM, human)", "href": "https://www.uniprot.org/uniprotkb/P14618", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["Catalyzes the final rate-limiting step of glycolysis", "X-RAY CRYSTALLOGRAPHY IN COMPLEX WITH ATP; FRUCTOSE-1-6-DIPHOSPHATE; MAGNESIUM IONS AND POTASSIUM IONS"]}
+   }
+  },
+  {
+   "id": "na-k-atpase",
+   "title": "The sodium pump (Na+/K+-ATPase)",
+   "line": "The sodium pump spends ATP to keep sodium out and potassium in. The ATP it spends is carried by magnesium.",
+   "status": "established",
+   "sections": [
+    {"heading": "Size and job", "text": "The alpha-1 chain has 1023 amino acids (UniProt P05023). It pumps three sodium ions out and two potassium ions in per cycle.", "refs": ["uniprot-p05023"]},
+    {"heading": "Magnesium", "text": "The review says MgATP, not free ATP, is the true substrate of the sodium pump and most other kinases and ATPases.", "refs": ["pmc13765440"]}
+   ],
+   "terms": {"alpha-1": "the catalytic subunit of the pump"},
+   "sources": {
+    "uniprot-p05023": {"label": "UniProtKB P05023 (ATP1A1, human)", "href": "https://www.uniprot.org/uniprotkb/P05023", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["Catalytic subunit of the Na(+)/K(+)-ATPase pump that hydrolyzes ATP to exchange ions across the plasma membrane, exporting 3 Na(+) and importing 2 K(+) per cycle"]},
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["MgATP, rather than free ATP, is the true substrate of virtually all kinases and ATPases, including the Na+/K+-ATPase"]}
+   }
+  },
+  {
+   "id": "creatine-kinase-b",
+   "title": "Creatine kinase B: an energy buffer",
+   "line": "Creatine kinase moves phosphate between ATP and creatine phosphate, so muscle and brain can refill ATP fast.",
+   "status": "established",
+   "sections": [
+    {"heading": "Job", "text": "Creatine kinase B (human, 381 amino acids, UniProt P12277) reversibly moves phosphate between ATP and phosphogens such as creatine phosphate.", "refs": ["uniprot-p12277"]},
+    {"heading": "Magnesium", "text": "The review lists creatine kinase among the kinases of energy metabolism that need Mg2+. The database record used here does not state that magnesium binding.", "refs": ["pmc13765440", "uniprot-p12277"]}
+   ],
+   "terms": {"phosphogen": "a molecule that stores a phosphate group for quick transfer, such as creatine phosphate"},
+   "sources": {
+    "uniprot-p12277": {"label": "UniProtKB P12277 (CKB, human)", "href": "https://www.uniprot.org/uniprotkb/P12277", "type": "database record", "year": 2026, "read": "DATABASE RECORD", "quotes": ["Reversibly catalyzes the transfer of phosphate between ATP and various phosphogens"]},
+    "pmc13765440": {"label": "Vormann J et al. (Nutrients 2026, 18(21):3651)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "type": "narrative review", "year": 2026, "read": "PART", "quotes": ["such as hexokinase, phosphofructokinase, pyruvate kinase and creatine kinase"]}
+   }
+  }
+ ]
+}

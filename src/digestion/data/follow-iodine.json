@@ -1,0 +1,253 @@
+{
+ "nutrient": "iodine",
+ "agent": "i-journey",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "iodine",
+  "file": "wt/src/nutrients/deep/iodine.json",
+  "href": "/nutrients/iodine",
+  "note": "Linked, not repeated: this file covers the journey only. The nutrient page may not exist yet; the link is the planned route."
+ },
+ "safety": "Amounts are described, not prescribed. Iodine has a narrow range: both too little and too much can affect the thyroid. People with thyroid conditions, kidney or heart conditions, or on certain medicines should ask their clinician before changing iodine intake, including iodine supplements or iodine-based antiseptics. No supplement advice. Symptoms: talk to a clinician.",
+ "sources": [
+  {"id": "pmc13468019", "title": "Iodine and Its Impact on the Immune System of Humans and Domesticated Mammals: A Narrative Review (Nutrients 2026; DOI 10.3390/nu18152432)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13468019/", "note": "Read through the PubMed full-text tool, which returned the whole article; the passages used were pulled by keyword (reduction, NIS, TPO, deiodinase, excretion, absorption). Not every paragraph was read end to end. Its own reference list was not opened, so its statements are cited to the review, not to the primary papers. Its immune claims are not used here."},
+  {"id": "pmc13074601", "title": "Iodine Content of Commercially Available Iodized Salts in Hungary Determined by Iodometric Titration (Nutrients 2026; DOI 10.3390/nu18071164)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13074601/", "note": "Used for the production target range of 20 to 40 ppm iodine in iodized salt, as the paper states it citing the WHO, UNICEF and ICCIDD guidance. The WHO page itself was not read."},
+  {"id": "uniprot", "title": "UniProtKB records: Q92911 (SLC5A5, sodium/iodide symporter, 643 residues), P07202 (TPO, 933), P01266 (TG, 2768), P49895 (DIO1, 249), Q92813 (DIO2, 273), P55073 (DIO3, 304)", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/", "note": "Accession, gene name, length and the first function sentence, read from search results. The full function text was not read for every entry. Licence CC BY 4.0; check the UniProt licence page before reuse."},
+  {"id": "ods", "title": "NIH Office of Dietary Supplements, Iodine fact sheet for health professionals", "read": "NOT READ", "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/", "result": "HTTP 403 (wall). Not worked round. Adult intake reference values and the urinary share are sourced from the review above instead."},
+  {"id": "rcsb", "title": "RCSB PDB entries for NIS, TPO, thyroglobulin or the deiodinases", "read": "NOT READ", "url": "https://www.rcsb.org/", "note": "Not searched in this pass. Experimental structures are open."}
+ ],
+ "walls": [
+  {"host": "ods.od.nih.gov", "what": "NIH Office of Dietary Supplements Iodine fact sheet", "result": "HTTP 403 (wall). Not worked round. Also walled for phosphorus in the minerals pass."}
+ ],
+ "serving": {
+  "name": "Example food: 5 g of iodized table salt at 20 ppm iodine (about one level teaspoon; the salt's own label gives the real value)",
+  "grams": 5,
+  "ppm_iodine": 20,
+  "ug_iodine": 100,
+  "mol": "7.88 x 10^-7 mol",
+  "atoms": "4.75 x 10^17 iodine atoms (about 475 quadrillion)",
+  "arithmetic": "ppm means mg per kg, which is the same as ug per g. 5 g x 20 ug/g = 100 ug iodine = 1.00 x 10^-4 g. Divide by the molar mass 126.90 g/mol: 1.00 x 10^-4 g / 126.90 g/mol = 7.88 x 10^-7 mol. Multiply by Avogadro's number 6.022 x 10^23 per mol: 7.88 x 10^-7 x 6.022 x 10^23 = 4.75 x 10^17 atoms. Each iodine atom is one iodide ion once absorbed, so the atom count is the ion count.",
+  "src": ["pmc13074601", "pmc13468019"],
+  "ledger": "The 20 ppm figure is an example value used for the arithmetic; the cited salt paper does not give it as a production range. The Hungarian study found 65 percent of retail samples under 20 ppm, so the real value of a given salt is what its label or a test says, not the target. The molar mass 126.90 g/mol is the standard atomic mass; it was given in the brief and its source page (NIH) was walled, so it is marked open until a source is read. The arithmetic does not depend on the source of the molar mass beyond that value."
+ },
+ "stops": [
+  {
+   "id": "food-and-salt",
+   "title": "Food and salt: iodine comes as iodide or iodate",
+   "line": "Iodine arrives in fish, seaweed, dairy, eggs and iodized salt. Most of it is iodide or iodate, two charged forms of the same element.",
+   "form": "Iodide (I-) is the reduced ion. Iodate (IO3-) is the oxidised ion, a central iodine atom with three oxygens. Molecular iodine (I2) appears in antiseptics and some supplements, not usually in food (pmc13468019).",
+   "movers": [
+    {"name": "iodide (I-)", "gene": null, "card": "iodide"},
+    {"name": "iodate (IO3-)", "gene": null, "card": "iodate"}
+   ],
+   "control": ["Not hormonal in the food. How much iodine a food holds depends on the soil or water, the feed, and whether salt was iodized."],
+   "fraction": {"text": "Food iodine by food type is not sourced in this pass (open). The example below uses iodized salt only.", "src": ["pmc13468019"]},
+   "next": ["stomach-and-duodenum"],
+   "cards": ["iodide", "iodate", "iodized-salt"],
+   "serving_ref": true,
+   "scene": {
+    "caption": "A pinch of iodized salt: the iodine is iodate added at the factory, held in the salt crystal.",
+    "actors": [
+     {"name": "iodate (IO3-)", "accession": null, "shape": "one iodine atom with three oxygens, a planar ion", "size_nm": "open: ion size source to add", "count_relative": "about 4.75 x 10^17 iodine atoms in the example 5 g (arithmetic above)", "motion": "held in the salt lattice until it dissolves in saliva or water"},
+     {"name": "iodide (I-)", "accession": null, "shape": "one iodine ion", "size_nm": "open", "count_relative": "open", "motion": "present in the food or made from iodate in the stomach"}
+    ],
+    "events": ["Salt dissolves in saliva and food juices", "Iodate is still iodate until reduced"]
+   }
+  },
+  {
+   "id": "stomach-and-duodenum",
+   "title": "Stomach and duodenum: iodate becomes iodide",
+   "line": "Iodate is reduced to iodide in the stomach and the first part of the small intestine. Only iodide crosses the gut transporters efficiently.",
+   "form": "The review states that iodate and iodine are reduced to iodide in the stomach and duodenum. The reductant is not named in our passages (open). Iodide is the only form that efficiently crosses specialised transporters such as NIS (pmc13468019).",
+   "movers": [
+    {"name": "gastric and duodenal reducing environment (not an enzyme named in our reading)", "gene": null, "card": "iodate-reduction"}
+   ],
+   "control": ["Not hormonal. The chemistry depends on what is in the stomach at the time."],
+   "fraction": {"text": "The share of iodate reduced here is not quantified in our reading (open). The review states the reduction happens in the stomach and duodenum.", "src": ["pmc13468019"]},
+   "next": ["small-intestine"],
+   "cards": ["iodate-reduction"],
+   "scene": {
+    "caption": "The stomach: iodate is handed two electrons and becomes iodide.",
+    "actors": [
+     {"name": "iodate (IO3-) turning into iodide (I-)", "accession": null, "shape": "ion changes charge state", "size_nm": "open", "count_relative": "open", "motion": "electrons move from a reducing agent in the food or juice to iodate"}
+    ],
+    "events": ["Iodate is reduced", "Iodide, the form the transporter takes, is left"]
+   }
+  },
+  {
+   "id": "small-intestine",
+   "title": "Small intestine: active uptake of iodide by NIS",
+   "line": "Iodide is absorbed mainly in the small intestine. The review says NIS on the enterocyte's apical membrane (the face toward the gut) takes it up actively from the lumen into the blood.",
+   "form": "The review calls this 'active iodide uptake' (pmc13468019): iodide moves into the cell against its concentration gradient. The energy source is not named in our passages (open).",
+   "movers": [
+    {"name": "sodium/iodide symporter NIS (SLC5A5)", "gene": "SLC5A5", "accession": "Q92911", "card": "nis-slc5a5"}
+   ],
+   "control": ["Excess iodine can suppress NIS expression (pmc13468019 says contaminants and some conditions can), and dietary restriction can change absorption."],
+   "fraction": {"text": "The fraction of ingested iodine absorbed in the small intestine is not quantified in our reading (open). The review says 'mainly'.", "src": ["pmc13468019"]},
+   "next": ["blood"],
+   "cards": ["nis-slc5a5"],
+   "answer_for_touch": "NIS is a membrane protein that takes iodide into the cell (UniProt Q92911: 'sodium:iodide symporter'). The review gives no sodium-to-iodide ratio and no mechanism detail beyond active uptake, so both are open (see the card).",
+   "scene": {
+    "caption": "Enterocyte: NIS on the gut side pulls iodide in from the lumen.",
+    "actors": [
+     {"name": "NIS (SLC5A5)", "accession": "Q92911", "shape": "membrane transporter, 643 residues (UniProt)", "size_nm": "open: size source to add", "count_relative": "open", "motion": "binds sodium and iodide on the outside, releases both inside"}
+    ],
+    "events": ["Iodide meets NIS on the gut side", "NIS carries iodide into the cell with sodium", "Iodide leaves the cell into the blood"]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: iodide is carried to the thyroid and to other tissues",
+   "line": "Iodide circulates and is taken up by tissues that express NIS. The thyroid takes up most of what it needs.",
+   "form": "Iodide in plasma. Thyroid hormones leave later bound to carrier proteins (see the release stop).",
+   "movers": [
+    {"name": "NIS on thyroid, salivary, gastric, mammary and immune tissues", "gene": "SLC5A5", "accession": "Q92911", "card": "nis-slc5a5"}
+   ],
+   "control": ["NIS expression is regulated by TSH (the thyroid's stimulating hormone) and by pregnancy and lactation hormones (prolactin, estrogen, hCG, pmc13468019)."],
+   "fraction": {"text": "The thyroid contains up to 80 percent of the iodide needed for thyroid hormone synthesis (pmc13468019).", "src": ["pmc13468019"]},
+   "next": ["thyroid-uptake"],
+   "cards": ["nis-slc5a5"],
+   "scene": {
+    "caption": "The blood: iodide travels to the thyroid and to other NIS-bearing tissues.",
+    "actors": [
+     {"name": "iodide in plasma", "accession": null, "shape": "one ion", "size_nm": "open", "count_relative": "open", "motion": "carried to thyroid follicle cells and to other NIS tissues"}
+    ],
+    "events": ["Iodide circulates", "NIS-bearing tissues take it up"]
+   }
+  },
+  {
+   "id": "thyroid-uptake",
+   "title": "Thyroid: NIS on the blood side pulls iodide in",
+   "line": "Thyroid follicle cells have NIS on the face toward the blood. It pulls iodide into the cell from the blood.",
+   "form": "Iodide enters the follicle cell, then moves into the colloid (the storage space in the follicle) through pendrin, an anion exchanger (pmc13468019: 'basolateral NIS and apical pendrin mediate I- transport to the follicular lumen').",
+   "movers": [
+    {"name": "NIS (SLC5A5), basolateral", "gene": "SLC5A5", "accession": "Q92911", "card": "nis-slc5a5"},
+    {"name": "pendrin (SLC26A4), apical", "gene": "SLC26A4", "accession": null, "card": "pendrin"}
+   ],
+   "control": ["TSH raises NIS expression (pmc13468019 states the HPT axis adjusts NIS expression). Too much iodide can shut NIS down briefly (the Wolff-Chaikoff effect)."],
+   "fraction": {"text": "Thyroid share of body iodine is not quantified here (open). The 80 percent figure is for the iodide used in hormone synthesis.", "src": ["pmc13468019"]},
+   "next": ["thyroid-synthesis"],
+   "cards": ["nis-slc5a5", "pendrin", "wolff-chaikoff"],
+   "scene": {
+    "caption": "A thyroid follicle cell: NIS on the blood side, pendrin on the lumen side.",
+    "actors": [
+     {"name": "NIS (SLC5A5)", "accession": "Q92911", "shape": "membrane transporter, 643 residues", "size_nm": "open", "count_relative": "open", "motion": "pulls iodide into the cell with sodium"},
+     {"name": "pendrin (SLC26A4)", "accession": null, "shape": "membrane anion exchanger", "size_nm": "open", "count_relative": "open", "motion": "moves iodide into the colloid"}
+    ],
+    "events": ["NIS pulls iodide in from the blood", "Pendrin moves it into the colloid", "Too much iodide triggers the Wolff-Chaikoff brake"]
+   }
+  },
+  {
+   "id": "thyroid-synthesis",
+   "title": "Thyroid colloid: TPO attaches iodine to thyroglobulin",
+   "line": "Thyroid peroxidase (TPO) oxidises iodide and attaches it to tyrosine residues on thyroglobulin, a large protein. The iodinated tyrosines are then joined into T4 and T3.",
+   "form": "TPO oxidises iodide and binds it to tyrosyl residues of thyroglobulin. The review says this forms monoiodotyrosine and diiodotyrosine, which combine to form T4 and T3 (pmc13468019). Which pairs join, and the oxidant TPO uses, are not in our passages (open).",
+   "movers": [
+    {"name": "thyroid peroxidase (TPO)", "gene": "TPO", "accession": "P07202", "card": "tpo"},
+    {"name": "thyroglobulin (TG)", "gene": "TG", "accession": "P01266", "card": "thyroglobulin"}
+   ],
+   "control": ["TSH stimulates the thyroid. Iodide excess blocks TPO briefly (the Wolff-Chaikoff effect)."],
+   "fraction": {"text": "The split of hormone made as T4 versus T3 by the thyroid is not quantified here (open). The review says the thyroid secretes both.", "src": ["pmc13468019"]},
+   "next": ["release"],
+   "cards": ["tpo", "thyroglobulin", "wolff-chaikoff"],
+   "answer_for_touch": "TPO oxidises iodide and binds it to tyrosines on thyroglobulin, the scaffold that holds the hormone until release (pmc13468019). The oxidant is open in our reading.",
+   "scene": {
+    "caption": "The colloid: thyroglobulin is a scaffold; TPO iodinates its tyrosines in place.",
+    "actors": [
+     {"name": "TPO (thyroid peroxidase)", "accession": "P07202", "shape": "membrane enzyme, 933 residues (UniProt)", "size_nm": "open", "count_relative": "open", "motion": "fixed on the apical membrane, reaches into the colloid"},
+     {"name": "thyroglobulin", "accession": "P01266", "shape": "large protein, 2768 residues (UniProt)", "size_nm": "open", "count_relative": "open", "motion": "stays in the colloid, holding the hormone"}
+    ],
+    "events": ["TPO oxidises iodide", "Iodine attaches to tyrosines on thyroglobulin", "Tyrosines join into T4 and T3 on the scaffold"]
+   }
+  },
+  {
+   "id": "release",
+   "title": "Release: T4 and T3 leave the thyroid, carried by proteins in blood",
+   "line": "When TSH signals, the thyroid takes thyroglobulin back in, cuts the hormones off, and releases T4 and T3 into the blood. In blood they ride on carrier proteins.",
+   "form": "T4 and T3 are thyroid hormones; the review says both are secreted. Carriers: thyroxine-binding globulin (highest affinity), transthyretin (also crosses the blood-brain and placental barriers), and albumin (pmc13468019).",
+   "movers": [
+    {"name": "thyroxine-binding globulin, transthyretin, albumin", "gene": null, "card": "tbg-transthyretin-albumin"}
+   ],
+   "control": ["TSH drives release. T3 half-life is about 6 to 24 hours; T4 is about 4 to 7 days (pmc13468019)."],
+   "fraction": {"text": "Share of T3 made by deiodinase of T4 in hepatocytes and renal proximal tubular cells: about 85 percent (pmc13468019, ref 29 and 31).", "src": ["pmc13468019"]},
+   "next": ["deiodinases"],
+   "cards": ["t4-t3", "tbg-transthyretin-albumin"],
+   "scene": {
+    "caption": "Blood: T4 and T3 leave the thyroid bound to carriers.",
+    "actors": [
+     {"name": "T4 (thyroxine)", "accession": null, "shape": "iodinated tyrosine with four iodine atoms", "size_nm": "open", "count_relative": "open", "motion": "bound to thyroxine-binding globulin in blood"},
+     {"name": "T3 (triiodothyronine)", "accession": null, "shape": "iodinated tyrosine with three iodine atoms", "size_nm": "open", "count_relative": "open", "motion": "bound to albumin, transthyretin and other carriers"}
+    ],
+    "events": ["TSH triggers release", "Hormones leave the thyroid bound to carriers", "Most T3 is made later in liver and kidney"]
+   }
+  },
+  {
+   "id": "deiodinases",
+   "title": "Liver and kidney: deiodinases remove or add iodine",
+   "line": "Three deiodinase enzymes (DIO1, DIO2, DIO3) remove iodine from thyroid hormone. The review names type 1 as the one that makes most T3, in liver and renal tubule cells. What the other two do is open in our reading.",
+   "form": "The review names the three deiodinases (UniProt P49895, Q92813, P55073 for DIO1, DIO2, DIO3). Their tissue locations and what happens to the removed iodine are not in the passages we read (open).",
+   "movers": [
+    {"name": "type 1 deiodinase (DIO1)", "gene": "DIO1", "accession": "P49895", "card": "deiodinases"},
+    {"name": "type 2 deiodinase (DIO2)", "gene": "DIO2", "accession": "Q92813", "card": "deiodinases"},
+    {"name": "type 3 deiodinase (DIO3)", "gene": "DIO3", "accession": "P55073", "card": "deiodinases"}
+   ],
+   "control": ["Not spelled out in our reading beyond the review's statement that type 1 deiodinase makes most T3 in liver and kidney (open: the regulation of DIO2 and DIO3)."],
+   "fraction": {"text": "Share of hormone turnover by each deiodinase: open. The 85 percent T3 share is from the review.", "src": ["pmc13468019"]},
+   "next": ["urine"],
+   "cards": ["deiodinases"],
+   "scene": {
+    "caption": "Liver and kidney: deiodinases cut one iodine off a hormone.",
+    "actors": [
+     {"name": "DIO1", "accession": "P49895", "shape": "membrane enzyme, 249 residues (UniProt)", "size_nm": "open", "count_relative": "open", "motion": "removes one iodine from T4 to make T3"},
+     {"name": "DIO2", "accession": "Q92813", "shape": "enzyme, 273 residues (UniProt)", "size_nm": "open", "count_relative": "open", "motion": "removes iodine from thyroid hormone (role open in our reading)"},
+     {"name": "DIO3", "accession": "P55073", "shape": "enzyme, 304 residues (UniProt)", "size_nm": "open", "count_relative": "open", "motion": "removes iodine from thyroid hormone (role open in our reading)"}
+    ],
+    "events": ["DIO1 turns T4 into T3 in liver and kidney", "Iodine atoms leave the hormone", "Freed iodide returns to the pool"]
+   }
+  },
+  {
+   "id": "urine",
+   "title": "Urine: most iodine leaves here",
+   "line": "The kidneys filter out about 90 percent of the iodine and iodide the body does not keep, and it leaves in urine. Less than 10 percent leaves in sweat, milk, saliva and feces.",
+   "form": "Urinary iodine is mostly iodide. It is the standard population marker: urinary iodine concentration is the usual indicator, with a 24-hour collection as the reference method (pmc13468019).",
+   "movers": [
+    {"name": "kidney filtration (glomerulus and tubule)", "gene": null, "card": "urinary-iodine"}
+   ],
+   "control": ["Kidney excretion is not hormonal in our reading. Pregnancy raises renal iodine loss (pmc13468019)."],
+   "fraction": {"text": "About 90 percent of iodine and iodide is eliminated via urine (pmc13468019, citing its own reference 36). The primary source of that figure was not opened.", "src": ["pmc13468019"]},
+   "next": [],
+   "cards": ["urinary-iodine"],
+   "scene": {
+    "caption": "Kidney: iodide is filtered, most of it leaves in urine.",
+    "actors": [],
+    "events": ["Kidneys filter iodide from blood", "About 90 percent leaves in urine", "Less than 10 percent leaves in sweat, milk, saliva and feces"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "Iodine stays in the thyroid, which is why the thyroid is called the iodine store.", "answer": "The thyroid takes up a large share of the iodide used for hormone (up to 80 percent, pmc13468019), but the body as a whole sends most iodine out: the kidneys eliminate about 90 percent in urine (pmc13468019).", "card": "urinary-iodine"},
+  {"guess": "The stomach absorbs iodine directly.", "answer": "The stomach reduces iodate to iodide. Absorption happens mainly in the small intestine (pmc13468019).", "card": "iodate-reduction"},
+  {"guess": "Iodine is made into thyroid hormone by an enzyme that reads a sequence.", "answer": "TPO attaches iodine to tyrosine residues on thyroglobulin. The scaffold is a protein that holds the finished hormone (pmc13468019, UniProt P07202 and P01266).", "card": "tpo"}
+ ],
+ "ledger_amounts": [
+  {"a": "Serving: 5 g of iodized salt at 20 ppm", "alternative": "A different pinch or teaspoon", "effect": "Scales linearly: 1 g gives 20 ug iodine."},
+  {"a": "Production target 20 to 40 ppm (pmc13074601, citing WHO/UNICEF/ICCIDD)", "alternative": "The label or a retail test value", "effect": "A 20 ppm salt gives 100 ug in 5 g; a 40 ppm salt gives 200 ug. The Hungarian study found 65 percent of retail samples below 20 ppm."},
+  {"a": "Molar mass 126.90 g/mol (given in the brief; standard atomic mass; source not read)", "alternative": "A different rounding (126.9)", "effect": "No practical change at this precision."},
+  {"a": "Excretion share: about 90 percent in urine (pmc13468019, citing its ref 36)", "alternative": "Another measure (24-hour collection vs spot sample)", "effect": "The review says a single spot sample only approximates habitual intake. Our figure is a population value, not a personal one."},
+  {"a": "Thyroid share of iodide for hormone: up to 80 percent (pmc13468019)", "alternative": "Share of total body iodine", "effect": "Not the same measure: the 80 percent is the share of iodide used for synthesis, not of body iodine."}
+ ],
+ "card_ids_needed": ["iodide", "iodate", "iodized-salt", "iodate-reduction", "nis-slc5a5", "pendrin", "wolff-chaikoff", "tpo", "thyroglobulin", "t4-t3", "tbg-transthyretin-albumin", "deiodinases", "urinary-iodine"],
+ "open": [
+  "Share of food iodine by food type (fish, dairy, eggs, seaweed): not searched in this pass.",
+  "Fraction of ingested iodine absorbed in the small intestine: review says 'mainly', no figure read.",
+  "NIS stoichiometry (sodium ions per iodide): not in the text read. UniProt Q92911 gives the function only.",
+  "Reduction chemistry in the stomach: which reductant, how much iodate is reduced (not read).",
+  "Structures: RCSB searched by name in no pass; experimental structures of NIS, TPO, thyroglobulin and the deiodinases are open.",
+  "Sizes of transporters, enzymes and ions in the scenes (no size source read).",
+  "NIH Office of Dietary Supplements iodine fact sheet: HTTP 403, so the adult reference intakes and the iodine content of foods are open here.",
+  "The 90 percent urinary figure rests on the review's own reference 36, which was not opened."
+ ],
+ "corrections": [
+  "None yet. The phosphorus journey's ODS wall is the same host; the iodine pass did not get past it either."
+ ]
+}

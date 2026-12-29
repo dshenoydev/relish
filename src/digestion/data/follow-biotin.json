@@ -1,0 +1,542 @@
+{
+ "nutrient": "biotin",
+ "vitamin": "B7",
+ "agent": "b-vit-b",
+ "updated": "2026-12-29",
+ "status_note": "Journey drafted from passages read in this pass. Read methods are per source. Anything not read is listed under open.",
+ "caveat": "Amounts here are described, not prescribed. If you have a kidney or heart condition, or take medicines, talk to a clinician before changing intake. Biotin can distort some blood tests (ods-biotin). No supplement advice.",
+ "nutrient_card": {
+  "id": "biotin",
+  "href": "/nutrients/biotin"
+ },
+ "sources": [
+  {
+   "id": "ods-biotin",
+   "title": "NIH Office of Dietary Supplements, Biotin: Fact Sheet for Health Professionals",
+   "read": "PART",
+   "read_detail": "Main text, Table 1 (AI), Table 2 (food content), absorption, status and safety passages read; reference list not read.",
+   "url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/",
+   "licence": "US government work (public domain in the US)"
+  },
+  {
+   "id": "ods-panto",
+   "title": "NIH Office of Dietary Supplements, Pantothenic Acid: Fact Sheet for Health Professionals",
+   "read": "PART",
+   "read_detail": "Main text, Table 1 (AI), Table 2 (food content), absorption and urinary status passages read.",
+   "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
+   "licence": "US government work (public domain in the US)"
+  },
+  {
+   "id": "smvt-struct-2026",
+   "title": "Zhen, Wang, Zhang et al. 2026, Structural basis for multivitamin recognition and transport by human SMVT (Nat Commun 17:8036), PMC13454448",
+   "read": "PART",
+   "read_detail": "Europe PMC full-text XML, open access. Read: abstract, the biotin-binding site, the D-PA comparison, and the sodium-site section. Methods and the molecular dynamics supplement not read.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13454448/",
+   "licence": "CC BY-NC-ND 4.0. Figures are not reproduced here; the text is paraphrased and linked out only."
+  },
+  {
+   "id": "uniprot-smvt",
+   "title": "UniProt Q9Y289, SLC5A6 (sodium-dependent multivitamin transporter), human",
+   "read": "DATABASE RECORD",
+   "read_detail": "Function, name, sequence length and mass, transmembrane count, PDB cross-references read from the flat-file record (rest.uniprot.org).",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9Y289.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-btd",
+   "title": "UniProt P43251, BTD (biotinidase), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P43251.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-hlcs",
+   "title": "UniProt P50747, HLCS (biotin--protein ligase, holocarboxylase synthetase), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P50747.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-acc1",
+   "title": "UniProt Q13085, ACACA (acetyl-CoA carboxylase 1), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q13085.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-pcca",
+   "title": "UniProt P05165, PCCA (propionyl-CoA carboxylase alpha), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P05165.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-pc",
+   "title": "UniProt P11498, PC (pyruvate carboxylase), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P11498.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-mccc1",
+   "title": "UniProt Q96RQ3, MCCC1 (methylcrotonoyl-CoA carboxylase alpha), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q96RQ3.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  }
+ ],
+ "serving": {
+  "name": "One whole egg, cooked (ODS Table 2 row 'Egg, whole, cooked')",
+  "grams": null,
+  "mg": null,
+  "mcg": 10.0,
+  "ions": null,
+  "arithmetic": "10.0 mcg ÷ 30 mcg (adult Adequate Intake, 19+ years) = 0.33, so about 33% of the adult AI. ODS gives the same 33% as its Daily Value percentage.",
+  "src": ["ods-biotin"],
+  "ledger": "Food biotin is measured per serving in ODS, with no gram weight given, so no grams are computed. Raw egg white holds avidin, which binds biotin and blocks its absorption; cooking denatures avidin (ods-biotin). Cooked egg is the value used here."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "Food: biotin is held on protein",
+   "line": "Most biotin in food is attached to protein, not floating free. The gut has to cut it off before it can be taken up.",
+   "form": "Protein-bound biotin in the food matrix; some free biotin.",
+   "movers": [],
+   "control": [
+    "Raw egg white avidin binds biotin and blocks absorption; cooking denatures it (ods-biotin).",
+    "Intake of biotin from food in western populations is about 35 to 70 mcg/day (ods-biotin, citing other studies; no national US estimate)."
+   ],
+   "fraction": {
+    "text": "Most biotin in foods is bound to protein, although some dietary biotin is in the free form.",
+    "src": ["ods-biotin"]
+   },
+   "next": ["lumen-release"],
+   "cards": ["biotin", "protein-bound-biotin", "avidin-raw-egg", "dietary-intake-biotin"],
+   "scene": {
+    "caption": "A bite of egg: biotin is a small tag on protein, not a loose molecule.",
+    "actors": [
+     {
+      "name": "biotin, protein-bound",
+      "accession": "open (no single accession: biotin is a small molecule; the bound protein varies by food)",
+      "shape": "small ring-and-chain molecule attached to a protein",
+      "size_nm": "open",
+      "size_sourced": "Biotin molecular weight 244 Da (smvt-struct-2026)",
+      "count_relative": "the food load",
+      "motion": "held in place by the food protein until the gut cuts it free"
+     },
+     {
+      "name": "avidin (raw egg white)",
+      "accession": "open (not read in this pass)",
+      "shape": "open",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "present only in raw egg white",
+      "motion": "binds free biotin tightly; cooking denatures it (ods-biotin)"
+     }
+    ],
+    "events": [
+     "Biotin is tagged onto food protein",
+     "Raw egg avidin would block it; cooking removes that block"
+    ]
+   }
+  },
+  {
+   "id": "lumen-release",
+   "title": "Gut lumen: proteases then biotinidase free the biotin",
+   "line": "Digestive proteases chop the protein. Biotinidase then snips the biotin off the small leftover piece, called biocytin.",
+   "form": "Biocytin (biotin still attached to one lysine) and biotin-oligopeptides in the intestinal lumen.",
+   "movers": [
+    {
+     "name": "gut proteases and peptidases",
+     "gene": null,
+     "card": "biotin-protein-release"
+    },
+    {
+     "name": "biotinidase (BTD)",
+     "gene": "BTD",
+     "card": "biotinidase-btd"
+    }
+   ],
+   "control": [
+    "Biotinidase deficiency (a rare recessive disorder) prevents release of free biotin, leading to deficiency despite normal intake; talk to a clinician if this concerns you (ods-biotin)."
+   ],
+   "fraction": {
+    "text": "Biotinidase catalyzes the release of biotin from biocytin, the product of biotin-dependent carboxylase degradation (UniProt P43251 function). In the food context ODS says the protein-bound forms are broken into biocytin and biotin-oligopeptides, which biotinidase processes to free biotin in the intestinal lumen.",
+    "src": ["uniprot-btd", "ods-biotin"]
+   },
+   "next": ["smvt-uptake"],
+   "cards": ["biotinidase-btd", "biocytin", "biotin-protein-release"],
+   "scene": {
+    "caption": "The gut lumen: enzymes snip the protein, then biotinidase removes the biotin tag.",
+    "actors": [
+     {
+      "name": "biotinidase (BTD)",
+      "accession": "UniProt P43251",
+      "shape": "enzyme",
+      "size_nm": "open",
+      "size_sourced": "523 aa, 58.9 kDa (uniprot-btd)",
+      "count_relative": "a set number",
+      "motion": "cuts biotin off biocytin"
+     },
+     {
+      "name": "biocytin",
+      "accession": "open (small molecule, not an entry in the records read)",
+      "shape": "biotin attached to one lysine",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "the food load",
+      "motion": "biotinidase releases free biotin"
+     }
+    ],
+    "events": [
+     "Proteases cut the food protein",
+     "Biotinidase frees biotin from biocytin"
+    ]
+   }
+  },
+  {
+   "id": "smvt-uptake",
+   "title": "Brush border: SMVT takes biotin in with sodium",
+   "line": "A transporter on the gut-cell surface carries biotin in, paid for by sodium that flows in down its gradient.",
+   "form": "Free biotin at the brush border of the small intestine.",
+   "movers": [
+    {
+     "name": "SMVT (SLC5A6), sodium-coupled",
+     "gene": "SLC5A6",
+     "card": "smvt-slc5a6"
+    },
+    {
+     "name": "sodium ion",
+     "gene": null,
+     "card": "sodium-coupled-symport"
+    }
+   ],
+   "control": [
+    "Free biotin absorption from the small intestine is described as 100% at pharmacologic oral doses up to 20 mg/day (ods-biotin). That figure is for supplement doses and is not applied to food here."
+   ],
+   "fraction": {
+    "text": "SMVT is required for biotin uptake in the intestine across the brush border membrane (UniProt Q9Y289 function, citing PubMed:19211916).",
+    "src": ["uniprot-smvt"]
+   },
+   "next": ["smvt-binding"],
+   "cards": ["smvt-slc5a6", "sodium-coupled-symport", "biotin"],
+   "scene": {
+    "caption": "The brush border: SMVT pulls in one biotin with two sodium ions.",
+    "actors": [
+     {
+      "name": "SMVT (SLC5A6)",
+      "accession": "UniProt Q9Y289",
+      "shape": "membrane transporter, 13 transmembrane helices",
+      "size_nm": "open",
+      "size_sourced": "635 aa, 68.6 kDa (uniprot-smvt)",
+      "count_relative": "many on the brush border",
+      "motion": "opens to the gut side, binds biotin and sodium, then opens inside"
+     },
+     {
+      "name": "sodium ion",
+      "accession": "open",
+      "shape": "Na+",
+      "size_nm": "negligible",
+      "size_sourced": "open",
+      "count_relative": "high outside the cell",
+      "motion": "two sodium per biotin, down its gradient (smvt-struct-2026)"
+     },
+     {
+      "name": "biotin",
+      "accession": "open",
+      "shape": "small molecule",
+      "size_nm": "open",
+      "size_sourced": "244 Da (smvt-struct-2026)",
+      "count_relative": "the released load",
+      "motion": "carried in"
+     }
+    ],
+    "events": [
+     "SMVT binds biotin and sodium",
+     "Two sodium per biotin (2:1)"
+    ]
+   }
+  },
+  {
+   "id": "smvt-binding",
+   "title": "Inside SMVT: biotin's acid end is pinned in a kink of a helix",
+   "line": "The transporter holds biotin by its carboxyl (acid) end with a charge, and wraps its ring and tail in a greasy pocket.",
+   "form": "Biotin in the occluded state of SMVT, sealed on both sides of the membrane.",
+   "movers": [
+    {
+     "name": "SMVT transmembrane helix 1 (kinked, TM1)",
+     "gene": "SLC5A6",
+     "card": "smvt-slc5a6"
+    }
+   ],
+   "control": [
+    "Mutating Phe79, Tyr156, Met267 or Ile428 to alanine reduces biotin transport to the level of the negative control (smvt-struct-2026, Fig 2d)."
+   ],
+   "fraction": {
+    "text": "The biotin carboxyl group inserts into the kink of TM1, electrostatically anchored with the main-chain amino groups of Ser81 and Ala84 and hydrogen-bonded to Tyr156. The ureido ring hydrogen-bonds Gln80, Tyr99, Tyr106 and Gln301; the valeric tail and sulfur ring sit in a hydrophobic pocket (smvt-struct-2026, Fig 2c text).",
+    "src": ["smvt-struct-2026"]
+   },
+   "next": ["blood-and-liver"],
+   "cards": ["smvt-slc5a6", "biotin"],
+   "scene": {
+    "caption": "Inside the transporter: a charge pins one end of biotin and the ring sits in a greasy niche.",
+    "actors": [
+     {
+      "name": "SMVT, TM1 kink",
+      "accession": "UniProt Q9Y289",
+      "shape": "kinked helix",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "one site per transporter",
+      "motion": "the kink exposes a partly positive helix end that holds biotin's carboxyl"
+     },
+     {
+      "name": "biotin",
+      "accession": "open",
+      "shape": "ring with a carboxyl tail",
+      "size_nm": "open",
+      "size_sourced": "244 Da (smvt-struct-2026)",
+      "count_relative": "one per site",
+      "motion": "carboxyl pinned, ring in pocket"
+     }
+    ],
+    "events": [
+     "Carboxyl pinned to the helix kink",
+     "Ring held by Gln80, Tyr99, Tyr106, Gln301"
+    ]
+   }
+  },
+  {
+   "id": "blood-and-liver",
+   "title": "Blood and liver: free biotin travels and is stored",
+   "line": "Once inside the gut cell, biotin passes to the blood, and most of the body's biotin ends up stored in the liver.",
+   "form": "Free biotin in blood and tissues.",
+   "movers": [],
+   "control": [
+    "Serum biotin concentration in healthy adults is 133 to 329 pmol/L (ods-biotin)."
+   ],
+   "fraction": {
+    "text": "The free biotin is absorbed in the small intestine, and most biotin is stored in the liver (ods-biotin).",
+    "src": ["ods-biotin"]
+   },
+   "next": ["carboxylase-attach"],
+   "cards": ["biotin", "biotin-status-urine"],
+   "scene": {
+    "caption": "Blood carries biotin to tissues; the liver keeps most of the store.",
+    "actors": [
+     {
+      "name": "free biotin",
+      "accession": "open",
+      "shape": "small molecule",
+      "size_nm": "open",
+      "size_sourced": "244 Da (smvt-struct-2026)",
+      "count_relative": "the absorbed load",
+      "motion": "travels in blood, enters cells"
+     }
+    ],
+    "events": [
+     "Biotin reaches blood",
+     "Liver holds most of the store"
+    ]
+   }
+  },
+  {
+   "id": "carboxylase-attach",
+   "title": "Inside the cell: holocarboxylase synthetase fixes biotin onto carboxylases",
+   "line": "An enzyme called HLCS uses ATP to attach biotin to a lysine inside each of four carboxylases. Without the tag, they cannot work.",
+   "form": "Apo (untagged) carboxylases, and biotin plus ATP, in the cell.",
+   "movers": [
+    {
+     "name": "holocarboxylase synthetase (HLCS)",
+     "gene": "HLCS",
+     "card": "hlcs"
+    },
+    {
+     "name": "ATP",
+     "gene": null,
+     "card": "atp-cofactor"
+    }
+   ],
+   "control": [
+    "The enzyme's reaction: biotin + L-lysyl-[protein] + ATP gives N6-biotinyl-L-lysyl-[protein] (UniProt P50747 reaction)."
+   ],
+   "fraction": {
+    "text": "HLCS biotinylates four biotin-dependent carboxylases: acetyl-CoA carboxylase, pyruvate carboxylase, propionyl-CoA carboxylase and methylcrotonyl-CoA carboxylase (UniProt P50747 function).",
+    "src": ["uniprot-hlcs"]
+   },
+   "next": ["carboxylases-work"],
+   "cards": ["hlcs", "acetyl-coa-carboxylase", "pyruvate-carboxylase", "propionyl-coa-carboxylase", "methylcrotonyl-coa-carboxylase"],
+   "scene": {
+    "caption": "Inside the cell: HLCS hangs biotin on a lysine of each carboxylase, like a handle.",
+    "actors": [
+     {
+      "name": "HLCS (holocarboxylase synthetase)",
+      "accession": "UniProt P50747",
+      "shape": "enzyme",
+      "size_nm": "open",
+      "size_sourced": "726 aa, 80.8 kDa (uniprot-hlcs)",
+      "count_relative": "a set number",
+      "motion": "joins biotin to a lysine using ATP"
+     },
+     {
+      "name": "apo-carboxylase (for example ACACA, PCCA)",
+      "accession": "UniProt Q13085 (ACACA), P05165 (PCCA)",
+      "shape": "enzyme with a biotin-binding lysine",
+      "size_nm": "open",
+      "size_sourced": "PCCA 728 aa, 80.1 kDa (uniprot-pcca); ACACA length open (not read in this pass)",
+      "count_relative": "a set number",
+      "motion": "receives biotin on its lysine"
+     }
+    ],
+    "events": [
+     "HLCS uses ATP to join biotin to a lysine",
+     "Carboxylase now carries its handle"
+    ]
+   }
+  },
+  {
+   "id": "carboxylases-work",
+   "title": "The carboxylases: a biotin handle carries CO2 to fat and sugar steps",
+   "line": "Each carboxylase uses its attached biotin as a cofactor to add a carboxyl group (CO2) to a substrate. ODS lists these steps as fatty-acid, sugar and amino-acid metabolism. How the CO2 moves on biotin is not read in this pass.",
+   "form": "Biotin-carrying carboxylases in mitochondria and cytosol.",
+   "movers": [
+    {
+     "name": "acetyl-CoA carboxylase 1 (ACACA)",
+     "gene": "ACACA",
+     "card": "acetyl-coa-carboxylase"
+    },
+    {
+     "name": "pyruvate carboxylase (PC)",
+     "gene": "PC",
+     "card": "pyruvate-carboxylase"
+    },
+    {
+     "name": "propionyl-CoA carboxylase (PCCA)",
+     "gene": "PCCA",
+     "card": "propionyl-coa-carboxylase"
+    },
+    {
+     "name": "methylcrotonyl-CoA carboxylase (MCCC1)",
+     "gene": "MCCC1",
+     "card": "methylcrotonyl-coa-carboxylase"
+    }
+   ],
+   "control": [
+    "ODS: the five carboxylases are propionyl-CoA, pyruvate, methylcrotonyl-CoA, acetyl-CoA carboxylase 1 and 2 (ods-biotin). Our records cover the four HLCS targets named by UniProt; ACC2 is listed by ODS and not read in its own record."
+   ],
+   "fraction": {
+    "text": "ACACA catalyzes the first and rate-limiting step of de novo fatty acid synthesis (UniProt Q13085). PC catalyzes ATP-dependent carboxylation of biotin, then transfer of the carboxyl to pyruvate (UniProt P11498). MCCC1 is the biotin-attachment subunit of methylcrotonyl-CoA carboxylase, a step in leucine and isovaleric acid catabolism (UniProt Q96RQ3).",
+    "src": ["uniprot-acc1", "uniprot-pc", "uniprot-mccc1"]
+   },
+   "next": ["urine-status"],
+   "cards": ["acetyl-coa-carboxylase", "pyruvate-carboxylase", "propionyl-coa-carboxylase", "methylcrotonyl-coa-carboxylase", "biotin"],
+   "scene": {
+    "caption": "A carboxylase: the biotin handle swings a CO2 from one site to another.",
+    "actors": [
+     {
+      "name": "biotin handle on carboxylase",
+      "accession": "lysine sites: ACACA Lys786, PCCA Lys694, PC Lys1144, MCCC1 Lys681 (UniProt MOD_RES)",
+      "shape": "biotin on a flexible arm",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "one per enzyme subunit",
+      "motion": "cofactor role described by ODS; the swing mechanism is open (not read)"
+     },
+     {
+      "name": "bicarbonate / CO2",
+      "accession": "open",
+      "shape": "small molecule",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "the cell pool",
+      "motion": "carried on biotin then passed to substrate"
+     }
+    ],
+    "events": [
+     "CO2 is attached to biotin",
+     "Biotin passes CO2 to the substrate"
+    ]
+   }
+  },
+  {
+   "id": "urine-status",
+   "title": "Urine: the body's leftover biotin shows its status",
+   "line": "Biotin not used by the body leaves in urine. Low urinary biotin is one sign of deficiency.",
+   "form": "Free biotin and metabolites in urine.",
+   "movers": [],
+   "control": [
+    "Biotin deficiency indicators in ODS: low urinary biotin, and high 3-hydroxyisovaleric acid in urine (above 3.3 mmol/mol creatinine). Our sources do not give a single cut-off for urinary biotin status.",
+    "Biotin in supplements can distort lab tests that use biotin-streptavidin assays, for example thyroid tests (ods-biotin). Tell the lab about any biotin supplement."
+   ],
+   "fraction": {
+    "text": "Normal adult urinary biotin is 18 to 127 nmol per 24 hours (ods-biotin, citing a healthy-adult reference range).",
+    "src": ["ods-biotin"]
+   },
+   "next": [],
+   "cards": ["biotin-status-urine", "biotin-deficiency", "biotin-lab-interference"],
+   "scene": {
+    "caption": "Urine carries away what the cells did not use; a low reading is a status clue.",
+    "actors": [
+     {
+      "name": "urinary biotin",
+      "accession": "open",
+      "shape": "small molecule",
+      "size_nm": "open",
+      "size_sourced": "244 Da (smvt-struct-2026)",
+      "count_relative": "the leftover load",
+      "motion": "filtered out in urine"
+     }
+    ],
+    "events": [
+     "Leftover biotin leaves in urine",
+     "Low urine biotin suggests deficiency"
+    ]
+   }
+  }
+ ],
+ "flips": [
+  {
+   "guess": "Biotin is absorbed as a free molecule, so the gut needs no enzyme for it.",
+   "answer": "Most food biotin is bound to protein. Proteases and then biotinidase free it before SMVT can take it in (ods-biotin, uniprot-btd).",
+   "card": "biotinidase-btd"
+  },
+  {
+   "guess": "The transporter that carries biotin is a channel that lets it slide through.",
+   "answer": "SMVT is a sodium-coupled symporter: it moves two sodium ions with each biotin, using the sodium gradient as the energy (smvt-struct-2026, uniprot-smvt).",
+   "card": "smvt-slc5a6"
+  },
+  {
+   "guess": "Biotin is a cofactor that the body itself makes in large amounts.",
+   "answer": "ODS describes biotin as an essential nutrient that must come from food or supplements. The source records we read do not describe human biotin synthesis, so we mark that as not established here.",
+   "card": "biotin"
+  }
+ ],
+ "ledger_amounts": [
+  {
+   "a": "Adult AI 30 mcg/day (ods-biotin, Table 1)",
+   "alternative": "Food intake in western populations about 35 to 70 mcg/day (ods-biotin, citing other studies)",
+   "effect": "The AI is a sufficiency reference, so a typical intake sits above it; the 33% in the food example is one serving, not a day's total."
+  },
+  {
+   "a": "Free biotin absorption 100% at up to 20 mg/day (ods-biotin)",
+   "alternative": "Food-bound biotin is released first and its absorption is not given as a percentage in our reads",
+   "effect": "The 100% figure is for free supplement biotin; it is not applied to food biotin."
+  }
+ ],
+ "card_ids_needed": [
+  "biotin", "protein-bound-biotin", "avidin-raw-egg", "dietary-intake-biotin",
+  "biotinidase-btd", "biocytin", "biotin-protein-release",
+  "smvt-slc5a6", "sodium-coupled-symport",
+  "hlcs", "atp-cofactor",
+  "acetyl-coa-carboxylase", "pyruvate-carboxylase", "propionyl-coa-carboxylase", "methylcrotonyl-coa-carboxylase",
+  "biotin-status-urine", "biotin-deficiency", "biotin-lab-interference"
+ ],
+ "open": [
+  "Biotin molecular structure drawing and the biotinidase active-site residues: not read here.",
+  "ACC2 (acetyl-CoA carboxylase 2) record: not read; ODS names it.",
+  "Biotin synthesis in humans: not established in our reads.",
+  "Whether gut microbes make biotin and how much is absorbed: not sourced here.",
+  "Serving gram weights for ODS food values: ODS gives per serving only.",
+  "Clinical trial sources for biotin supplements on hair or nails: out of scope for a food journey; ODS rates the evidence weak (ods-biotin)."
+ ]
+}

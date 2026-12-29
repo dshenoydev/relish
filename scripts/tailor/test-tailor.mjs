@@ -92,7 +92,7 @@ test("every Q1 answer that maps to a situation is a real situation", () => {
 });
 
 test("first slice data: vegetarian-muscle has a default and two real situations, and every variant is non-empty", () => {
-  const url = new URL("../../src/articles/content/vegetarian-muscle.tailor.json", import.meta.url);
+  const url = new URL("../../src/tailor/variants/vegetarian-muscle.json", import.meta.url);
   const data = JSON.parse(readFileSync(url, "utf8"));
   const block = data.blocks["skim.0"];
   assert.ok(block.default && block.default.length > 20);

@@ -7,6 +7,7 @@ import Sprite, { BODIES, COSTUMES } from "./Sprite.jsx";
 import { getLook, setLook, surprise, NAMES, FAMILY, REGIONS, REGION_NAMES, getRegionChoice, setRegionChoice, detectRegion } from "./look.js";
 import BODY_LINES from "./body-lines.json";
 import { MODELS, CLASSIC, isClassic } from "./three/support.js";
+import SHEET from "./sprites.json";   // the drawn (block) sheets cover fewer costumes than the models
 
 export default function Look({ onClose, readMode, readModes = [], onReadMode }) {
   const [look, setL] = useState(getLook);
@@ -78,7 +79,7 @@ export default function Look({ onClose, readMode, readModes = [], onReadMode }) 
           )}
           <p className="gd-look-h">Wearing</p>
           <div className="gd-look-row" role="group" aria-label="Wearing">
-            {COSTUMES.map((c) => (
+            {COSTUMES.filter((c) => (MODELS.includes(look.body) && !isClassic()) || SHEET.costumes.includes(c)).map((c) => (
               <button key={c} type="button" aria-pressed={look.costume === c} onClick={tap(look.costume === c, () => pick({ ...look, costume: c }))}>
                 <Sprite body={look.body} costume={c} size={48} /><span>{NAMES[c] || c}</span>
               </button>

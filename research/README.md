@@ -17,7 +17,7 @@ README with a map, ten takeaways, a proposals table, a serendipity log and hones
 - `00-king/` holds the king's own artifacts: the retraction sweep, the do-not-cite list, and the
   cross-queen synthesis (contradictions, convergences, master needs-from-Amit list).
 
-## The eleven domains
+## The domains
 | # | Domain | One-line thesis | README |
 |---|--------|-----------------|--------|
 | 01 | Product & UX | Make the four trust promises visible inside the reading experience; refuse streaks, calorie counters, comments and long quizzes. | [01-product-ux](01-product-ux/README.md) |
@@ -37,6 +37,21 @@ README with a map, ten takeaways, a proposals table, a serendipity log and hones
 | 15 | Attention and voice (2026-10-28) | 4 queens: how newsrooms hold attention (type, scrollytelling evidence and its limits), readability and media (type size, skimming, segmenting, video/GIF/a11y), attention elsewhere (hooks, retrieval practice, stories; what's off-limits), audience-tailored voices (tailoring effects are small; 5 voices + safety locks; ask and toggle). Basis for `docs/articles-reading.md`. | [15-attention-and-voice](15-attention-and-voice/) |
 | 16 | Go-live (2026-10-28) | Prior platforms (Noom, WW, MFP, Zoe, Lumen, Healthify, PN, Examine, Headspace): what they got right and wrong; ranked blockers to starting; big-picture lifestyle levers. Summary in `docs/go-live-analysis.md`. | [16-go-live](16-go-live/b-landscape-and-levers/README.md) |
 | 17 | Your world, round 4 (2026-10-28) | 9 queens: food journeys (molecular), genes × geography, drugs vs diet, sleep/unknowns/funding, fitness, side quests & sleep, cooking life & kitchen safety, meta & mindset, ordering out (priced dataset). 24 personas (P-X fitness, P-Y cooking, P-Z quests/sleep); 88 articles. Corrections: dal isn't leucine-poor; habits ~2 months; diet + exercise don't guarantee sleep; all-or-nothing backfires; Type A/B weak. | [17-audiences](17-audiences/) |
+| 18 | Evolution (2026-10-28) | What bodies evolved for, how food and eating changed, and how lifespan changed. | [18-evolution](18-evolution/README.md) |
+| 19 | Everyone, round 5 (2026-11-15) | Readers and needs not yet covered. | [19-everyone](19-everyone/README.md) |
+| 20 | First customer | What a first coaching client may need. | [20-first-customer](20-first-customer/README.md) |
+| 21 | First visit (2026-12-13) | What a new visitor should see. | [21-landing](21-landing/README.md) |
+| 22 | Coaching and culture (2026-12-13) | Evidence behind a coach's pre-meeting brief. | [22-mentee-culture](22-mentee-culture/README.md) |
+| 23 | Design (2026-12-15) | Teaching without overwhelming. | [23-design](23-design/README.md) |
+| 25 | Article arcs | The point, proof and plan at the top of each article. | [25-arc](25-arc/README.md) |
+
+## Other folders
+- [00-king](00-king/README.md): cross-checks and the do-not-cite list.
+- [14-active](14-active/README.md): shopping-list affiliate research.
+- [atlas](atlas/README.md): research behind the Nutrient Atlas.
+- [foods](foods/README.md): USDA rows behind the food pages.
+- [sources](sources/README.md): records for cited links.
+- `sex-split.json`, `sources-read.json`, `sources-reread-brief.md`, `sources-reread-problems-2026-12-14.md`: who was studied, how each source was read, and the re-read pass.
 
 ## Where the queens agreed (highest-confidence findings)
 These were reached independently by three or more domains; the full table is in

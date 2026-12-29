@@ -49,13 +49,15 @@ export default function Arrival() {
   const c = H.safety && safety[H.safety];
   const said = SHORT[H.id] || H.label;
   const close = () => { clearArrival(); setA(null); };
+  // the food-feelings path also shows the two ways of eating side by side, and what moves a reader from one to the other
+  const two = a.rid === "food-feelings" && H.safety !== "ed" ? flow.contrast : null;
   return (
     <aside className="fv-arrive" role="note" aria-label="Why you are on this page" data-no-gloss>
       <div className="fv-arrive-in">
         <Ring />
         <p className="fv-arrive-said">You said <q>{said}</q>.{H.minutes ? ` A ${H.minutes}-minute read.` : ""}</p>
         <p className="fv-arrive-why">Why this one: <b>{H.aha}</b></p>
-        {(c || a.care || H.lapse || H.referral) && (
+        {(c || a.care || H.lapse || H.referral || two) && (
           <div className="fv-arrive-more">
             {c && (
               <div className="fv-arrive-safe"><b>{c.title}</b><p>{c.body}</p>
@@ -63,6 +65,13 @@ export default function Arrival() {
             )}
             {a.care && <p className="fv-arrive-care">{a.care}</p>}
             {H.lapse && <p>{H.lapse}</p>}
+            {two && (
+              <details><summary>{two.kicker}</summary>
+                <b>{two.fightLabel}</b><ul>{two.fight.map((x) => <li key={x}>{x}</li>)}</ul>
+                <b>{two.homeLabel}</b><ul>{two.home.map((x) => <li key={x}>{x}</li>)}</ul>
+                <p>{two.note} <a href={R.guess.source.url} target="_blank" rel="noreferrer">Source</a></p>
+              </details>
+            )}
             {H.referral && <details><summary>When to get help</summary><p>{H.referral}</p></details>}
           </div>
         )}

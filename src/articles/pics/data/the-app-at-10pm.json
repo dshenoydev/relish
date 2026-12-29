@@ -1,0 +1,194 @@
+{
+ "slug": "the-app-at-10pm",
+ "strips": {
+  "plan.0": {
+   "title": "Three default orders",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Save **three dishes, three places**",
+     "items": [
+      {
+       "o": "c_phone",
+       "name": "tonight",
+       "title": "Default orders",
+       "lines": [
+        "a dish",
+        "a dish",
+        "a dish"
+       ],
+       "icon": "list"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Say it, then search",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Say the dish** out loud first",
+     "items": [
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "sit"
+      },
+      {
+       "o": "c_bubble",
+       "text": "My|dish"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Then **type it in search**",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Search",
+       "lines": [
+        "my dish"
+       ],
+       "icon": "search"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Half away first",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Put half away** before you start",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "half",
+       "label": "half"
+      },
+      {
+       "o": "bowl",
+       "name": "eat now",
+       "fill": "dal"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Fridge it within 2 hours**",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "half",
+       "label": "half"
+      },
+      {
+       "o": "fridge",
+       "name": "within 2 hours"
+      }
+     ],
+     "arrows": [
+      [
+       126,
+       196
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Not neutral",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Menu items: **80.5% sometimes-food**",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Homepage",
+       "lines": [
+        "13,841 items"
+       ],
+       "icon": "list"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Sydney",
+       "lines": [
+        "80.5%",
+        "sometimes",
+        "foods"
+       ],
+       "s": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "The two-minute rule",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Protein + vegetable + carb**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "one plate",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.35
+        },
+        {
+         "food": "veg",
+         "frac": 0.35
+        },
+        {
+         "food": "roti",
+         "frac": 0.3
+        }
+       ],
+       "s": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Your own default",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Stock a **10 pm shelf**",
+     "items": [
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "bread",
+       "name": "bread"
+      },
+      {
+       "o": "tub",
+       "name": "dahi",
+       "label": "Dahi"
+      },
+      {
+       "o": "bag",
+       "name": "poha",
+       "label": "Poha"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

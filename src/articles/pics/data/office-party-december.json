@@ -1,0 +1,205 @@
+{
+ "slug": "office-party-december",
+ "strips": {
+  "plan.0": {
+   "title": "Eat before you go",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.5
+        }
+       ],
+       "name": "dal-rice"
+      }
+     ],
+     "cap": "Eat a **real meal**: dal-rice"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "toast",
+       "name": "toast"
+      }
+     ],
+     "join": "+",
+     "cap": "or **eggs on toast**,"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "door",
+       "name": "then leave"
+      }
+     ],
+     "cap": "**an hour** before you leave.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Count drinks, add water",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "glass",
+       "fill": "#E9B93A",
+       "name": "drink"
+      },
+      {
+       "o": "glass",
+       "fill": "water",
+       "name": "water or|soda + lime"
+      },
+      {
+       "o": "glass",
+       "fill": "#E9B93A",
+       "name": "drink"
+      }
+     ],
+     "cap": "Between **every two drinks**.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Last coffee early",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "mug",
+       "label": "coffee"
+      },
+      {
+       "o": "sun",
+       "name": "2 pm:|last one"
+      }
+     ],
+     "cap": "Last coffee **before 2 pm**.",
+     "done": true
+    }
+   ]
+  },
+  "s1.4": {
+   "title": "Who should skip",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "glass",
+       "fill": "#E9B93A",
+       "cross": true,
+       "name": "alcohol"
+      }
+     ],
+     "cap": "**Pregnant, under 21, in recovery, or on interacting medicines: skip alcohol.**",
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Meal first, then party",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_plate",
+      "parts": [],
+      "name": "arrive hungry"
+     },
+     "in": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.5
+        }
+       ],
+       "name": "dal-rice|at 5:30"
+      }
+     ],
+     "cap": "**Eat a real meal** before the party."
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "One standard drink",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "beer",
+       "name": "12 oz, 5%"
+      },
+      {
+       "o": "glass",
+       "fill": "#8E2B3A",
+       "level": 0.45,
+       "name": "5 oz wine"
+      },
+      {
+       "o": "bottle",
+       "label": "Spirits",
+       "name": "1.5 oz shot"
+      }
+     ],
+     "join": "or",
+     "cap": "Each is **one drink**."
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Order for everyone",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "paneer",
+       "name": "veg main,|not just salad"
+      },
+      {
+       "o": "beans",
+       "name": "chana or|paneer"
+      },
+      {
+       "o": "c_box",
+       "label": "halal"
+      },
+      {
+       "o": "c_box",
+       "label": "Jain"
+      }
+     ],
+     "cap": "**Label halal and Jain**; feed everyone."
+    }
+   ]
+  }
+ }
+}

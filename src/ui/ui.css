@@ -283,6 +283,8 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-lens-grip:active { cursor: grabbing; }
 .rl-lens-size { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; pointer-events: auto; display: flex; align-items: center; gap: 10px;
   padding: 8px 14px; border-radius: 999px; background: rgba(20, 14, 48, .86); color: #fff; font: 600 13px/1 Manrope, system-ui, sans-serif; }
+/* phones: the bottom corners belong to the guide, version and calm pills, so the size bar goes under the top bar */
+@media (max-width: 700px) { .rl-lens-size { top: 64px; bottom: auto; } }
 .rl-lens-size input { width: min(46vw, 220px); accent-color: #9b84ff; }
 .rl-lens-size button { min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: #fff; color: #2a1c6b; font: inherit; cursor: pointer; }
 

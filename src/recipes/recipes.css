@@ -1,0 +1,61 @@
+/* Recipe names in articles and the recipe sheet. Colours and type come from the --gl-* and --rl-* tokens, so both
+   reader worlds (Grounded and Approachable) read the same way as the glossary cards. */
+.rc-term {
+  display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 3px;
+  text-decoration: underline wavy var(--gl-accent); text-decoration-thickness: 1px; text-underline-offset: 0.26em;
+  font-weight: 600;
+}
+.rc-term:focus-visible { outline: 2px solid var(--gl-accent); outline-offset: 2px; }
+
+.rc-scrim {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(22, 33, 27, 0.42);
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; justify-items: center;
+}
+.rc-sheet {
+  position: relative; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; max-height: 92vh; overflow-y: auto; outline: none;
+  overflow-wrap: anywhere;
+  background: var(--gl-bg); color: var(--gl-ink); border-radius: var(--gl-radius) var(--gl-radius) 0 0;
+  box-shadow: var(--gl-shadow); padding: 20px 18px 28px; font: 400 17px/1.55 var(--rl-sans, system-ui, sans-serif);
+}
+@media (min-width: 720px) {
+  .rc-scrim { align-items: center; }
+  .rc-sheet { width: min(680px, 92vw); max-height: 88vh; border-radius: var(--gl-radius); padding: 28px 30px 32px; }
+}
+.rc-close {
+  position: sticky; top: 0; float: right; margin: -6px -4px 6px 0; z-index: 1;
+  min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--gl-line);
+  background: var(--gl-bg); color: var(--gl-ink); font: 600 15px/1 var(--rl-sans, system-ui, sans-serif); cursor: pointer;
+}
+.rc-close:focus-visible { outline: 2px solid var(--gl-accent); outline-offset: 2px; }
+.rc-note { color: var(--gl-muted); }
+
+.rc-body { clear: both; }
+.rc-fig { margin: 0 0 14px; }
+.rc-fig img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; border-radius: var(--gl-radius); }
+.rc-fig figcaption { margin-top: 6px; text-align: center; font-size: 13px; color: var(--gl-muted); }
+.rc-kicker { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gl-muted); }
+.rc-title { margin: 0 0 10px; font: 400 26px/1.2 var(--rl-serif, Georgia, serif); color: var(--gl-ink); }
+.rc-status { margin: 0 0 12px; padding: 10px 12px; border-left: 4px solid var(--gl-accent); background: color-mix(in srgb, var(--gl-accent) 8%, transparent); border-radius: 6px; font-size: 15px; }
+.rc-allergy { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #b4402b; border-radius: 6px; color: #7a2412; font-size: 15px; }
+.rc-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.rc-facts > div { padding: 8px 6px; border: 1px solid var(--gl-line); border-radius: 10px; text-align: center; }
+.rc-facts dt { font-size: 12px; color: var(--gl-muted); }
+.rc-facts dd { margin: 2px 0 0; font-weight: 600; }
+.rc-facts-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rc-small { font-size: 14px; color: var(--gl-muted); margin: 6px 0; }
+.rc-tags { margin: 6px 0 10px; }
+.rc-tag { display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--gl-line); font-size: 13px; }
+.rc-sec { margin: 16px 0 0; }
+.rc-sec h3, .rc-safe h3 { margin: 0 0 6px; font: 600 18px/1.3 var(--rl-serif, Georgia, serif); }
+.rc-ing { margin: 0; padding-left: 0; list-style: none; }
+.rc-ing li { padding: 5px 0; border-bottom: 1px dashed var(--gl-line); }
+.rc-g { display: inline-block; min-width: 3.6em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rc-proxy { display: block; font-size: 14px; color: var(--gl-muted); padding-left: 3.6em; }
+.rc-steps { margin: 0; padding-left: 1.4em; }
+.rc-steps li { margin: 0 0 8px; }
+.rc-safe { margin: 16px 0 0; padding: 12px 14px; border-radius: 8px; background: #fbeee9; color: #5c1d0e; }
+.rc-safe ul { margin: 0; padding-left: 1.2em; }
+.rc-nut, .rc-src { margin-top: 14px; }
+.rc-nut summary, .rc-src summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.rc-src ul, .rc-nut ul { padding-left: 1.2em; }

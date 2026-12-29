@@ -1,0 +1,180 @@
+{
+ "slug": "pair-it-with-a-treat",
+ "strips": {
+  "plan.0": {
+   "title": "Pick the treat",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Pick one podcast or show, **only for the habit**",
+     "items": [
+      {
+       "o": "c_phone",
+       "name": "one podcast|or show",
+       "title": "Podcast",
+       "icon": "list"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Only",
+       "lines": [
+        "during the",
+        "habit"
+       ]
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Three times this week",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Two walks** with it",
+     "items": [
+      {
+       "o": "person",
+       "name": "walk 1",
+       "pose": "walk"
+      },
+      {
+       "o": "person",
+       "name": "walk 2",
+       "pose": "walk"
+      },
+      {
+       "o": "c_phone",
+       "title": "Podcast",
+       "icon": "list"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**One Sunday chopping** session",
+     "items": [
+      {
+       "o": "board",
+       "name": "Sunday chopping"
+      },
+      {
+       "o": "c_phone",
+       "title": "Podcast",
+       "icon": "list"
+      }
+     ],
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "When it goes stale",
+   "frames": [
+    {
+     "k": "swap",
+     "cap": "Gone stale? **Change the treat**",
+     "out": {
+      "o": "c_phone",
+      "name": "old show",
+      "title": "Old",
+      "icon": "list"
+     },
+     "in": [
+      {
+       "o": "c_phone",
+       "name": "new treat",
+       "title": "New",
+       "icon": "list"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Start at the next session**",
+     "items": [
+      {
+       "o": "person",
+       "name": "next session",
+       "pose": "walk"
+      },
+      {
+       "o": "c_phone",
+       "name": "new treat",
+       "title": "New",
+       "icon": "list"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Enjoyment beats \"healthy\"",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Pick the version you enjoy**",
+     "items": [
+      {
+       "o": "person",
+       "pose": "walk",
+       "name": "a walk|you like"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Healthy",
+       "lines": [
+        "health alone"
+       ],
+       "s": 1.2,
+       "cross": true
+      }
+     ]
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Build your bundle",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Treat **only inside the habit**",
+     "items": [
+      {
+       "o": "c_phone",
+       "name": "podcast",
+       "title": "Podcast",
+       "icon": "list"
+      },
+      {
+       "o": "person",
+       "name": "on walks",
+       "pose": "walk"
+      }
+     ],
+     "join": "+"
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "When it fades",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Restart at the **next walk**, not next Monday",
+     "items": [
+      {
+       "o": "person",
+       "name": "next walk",
+       "pose": "walk"
+      }
+     ],
+     "done": true
+    }
+   ]
+  }
+ }
+}

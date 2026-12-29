@@ -1,0 +1,226 @@
+{
+ "slug": "skin-and-food",
+ "strips": {
+  "plan.0": {
+   "title": "Photo now, later",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Today: **one photo** in daylight.",
+     "items": [
+      {
+       "o": "person",
+       "pose": "stand"
+      },
+      {
+       "o": "c_phone",
+       "title": "Camera",
+       "lines": [
+        "daylight"
+       ],
+       "icon": "camera"
+      },
+      {
+       "o": "sun"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Repeat it in **12 weeks**.",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Today",
+       "lines": [
+        "first photo"
+       ],
+       "icon": "camera"
+      },
+      {
+       "o": "c_calendar",
+       "name": "12 weeks",
+       "label": "Weeks",
+       "mark": "12"
+      },
+      {
+       "o": "c_phone",
+       "title": "Later",
+       "lines": [
+        "new photo"
+       ],
+       "icon": "camera"
+      }
+     ],
+     "arrows": [
+      [
+       100,
+       115
+      ],
+      [
+       205,
+       220
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "The one swap",
+   "frames": [
+    {
+     "k": "swap",
+     "cap": "From Monday: **dal, grains or fruit**.",
+     "out": {
+      "o": "bread",
+      "name": "maida, white bread|sweet drinks"
+     },
+     "in": [
+      {
+       "o": "bowl",
+       "name": "dal",
+       "fill": "dal",
+       "heap": false
+      },
+      {
+       "o": "bag",
+       "name": "whole grains",
+       "label": "Grain"
+      },
+      {
+       "o": "apple",
+       "name": "fruit"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Sunscreen every morning",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Every morning**, sunscreen, for skin health.",
+     "items": [
+      {
+       "o": "window",
+       "name": "morning",
+       "sky": "dawn"
+      },
+      {
+       "o": "person",
+       "pose": "stand"
+      },
+      {
+       "o": "bottle",
+       "name": "for health,|not colour",
+       "label": "SPF",
+       "liquid": "#FFF3D6"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "See a dermatologist",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Painful or scarring acne? **See a dermatologist**.",
+     "items": [
+      {
+       "o": "person",
+       "name": "stubborn acne",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "dermatologist"
+      }
+     ],
+     "arrows": [
+      [
+       122,
+       192
+      ]
+     ]
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "A fair acne test",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**One change**, 12 weeks, then judge.",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "Weeks",
+       "mark": "12"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Swap",
+       "lines": [
+        "dal, grains",
+        "or fruit"
+       ]
+      },
+      {
+       "o": "glass",
+       "name": "or less milk",
+       "fill": "milk"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Boring wins",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Daily sunscreen**: no detectable ageing increase.",
+     "items": [
+      {
+       "o": "bottle",
+       "name": "sunscreen",
+       "label": "SPF",
+       "liquid": "#FFF3D6"
+      },
+      {
+       "o": "c_calendar",
+       "name": "4.5 years",
+       "label": "Years",
+       "mark": "4.5"
+      }
+     ]
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Glow, not gora",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**No food lightens** skin. Glow, not gora.",
+     "items": [
+      {
+       "o": "carrot",
+       "name": "golden, not lighter"
+      },
+      {
+       "o": "person",
+       "pose": "stand"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

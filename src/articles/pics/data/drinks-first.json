@@ -1,0 +1,51 @@
+{
+  "slug": "drinks-first",
+  "strips": {
+    "plan.0": {
+      "title": "Protein first, before the first drink",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "something with protein" } ], "cap": "Order **something with protein** before the first drink." },
+        { "k": "scene", "items": [ { "o": "chicken", "name": "protein first" }, { "o": "glass", "fill": "#E0A526", "level": 0.8, "name": "first drink" } ], "join": "+", "done": true, "cap": "Food first, then the **first drink**." }
+      ]
+    },
+    "plan.1": {
+      "title": "Water with every round",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "glass", "fill": "#E0A526", "level": 0.8, "name": "round" }, { "o": "glass", "fill": "water", "level": 0.8, "tick": true, "name": "water" } ], "join": "+", "cap": "Ask for **one glass of water** with every round." },
+        { "k": "talk", "say": "One water|with each round", "reply": "Of course.", "done": true, "cap": "Say it with the drink: **one water** per round." }
+      ]
+    },
+    "plan.2": {
+      "title": "Your usual breakfast, usual time",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "sun", "name": "morning after" }, { "o": "eggs", "name": "usual breakfast" } ], "done": true, "cap": "Next morning: your **usual breakfast**, usual time." }
+      ]
+    },
+    "s0.1": {
+      "title": "Switch to water now",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "glass", "fill": "#E0A526", "level": 0.8, "cross": true, "name": "drink" }, { "o": "glass", "fill": "water", "level": 0.8, "tick": true, "name": "water" } ], "cap": "**Switch to water** now." },
+        { "k": "scene", "items": [ { "o": "chicken", "name": "something with protein" } ], "done": true, "cap": "Still hungry? Order **something with protein**." }
+      ]
+    },
+    "s0.3": {
+      "title": "Tomorrow: an ordinary day",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "eggs", "name": "breakfast" }, { "o": "plate", "fill": "#E3B23C", "name": "lunch" }, { "o": "plate", "fill": "#B9753B", "name": "dinner" } ], "done": true, "cap": "Tomorrow: an **ordinary** breakfast, lunch and dinner." }
+      ]
+    },
+    "s1.1": {
+      "title": "Drink adds; food doesn't drop",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "glass", "fill": "#E0A526", "level": 0.8, "name": "drink" }, { "o": "plate", "fill": "#E3B23C", "name": "food, still on" } ], "join": "+", "done": true, "cap": "Alcohol **adds**; appetite doesn't subtract." }
+      ]
+    },
+    "s2.0": {
+      "title": "If-then: protein first, one water",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "card", "title": "If-then", "lines": ["If handed", "a menu,", "then protein"] } ], "cap": "If handed a menu, **protein first**." },
+        { "k": "scene", "items": [ { "o": "glass", "fill": "water", "level": 0.8, "name": "water" }, { "o": "glass", "fill": "#E0A526", "level": 0.8, "name": "drink" } ], "join": "+", "done": true, "cap": "Add **one water** per round, with the drink." }
+      ]
+    }
+  }
+}

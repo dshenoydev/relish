@@ -1,0 +1,222 @@
+{
+ "slug": "meeting-day-plate",
+ "strips": {
+  "plan.0": {
+   "title": "Block your lunch",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Put **lunch** on tomorrow's calendar.",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "Tomorrow",
+       "mark": "Lunch"
+      },
+      {
+       "o": "clock",
+       "time": ""
+      }
+     ]
+    },
+    {
+     "k": "wait",
+     "cap": "Block **25 minutes** for it.",
+     "minutes": 25,
+     "big": "25 min",
+     "show": {
+      "o": "c_plate",
+      "parts": [
+       {
+        "food": "rice",
+        "frac": 0.4
+       },
+       {
+        "food": "dal",
+        "frac": 0.35
+       },
+       {
+        "food": "veg",
+        "frac": 0.25
+       }
+      ]
+     },
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Pack it tonight",
+   "frames": [
+    {
+     "k": "choose",
+     "cap": "**Night before**: pack any of these.",
+     "items": [
+      {
+       "o": "tiffin",
+       "name": "curd rice"
+      },
+      {
+       "o": "c_box",
+       "name": "rajma-chawal",
+       "label": "Rajma"
+      },
+      {
+       "o": "roti",
+       "name": "paneer roll"
+      }
+     ],
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Last coffee alarm",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Set the alarm for **2 pm**.",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Alarm",
+       "lines": [
+        "2 pm",
+        "Last coffee"
+       ],
+       "icon": "alarm"
+      },
+      {
+       "o": "mug",
+       "name": "coffee"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "That suits an **11 pm** bedtime.",
+     "items": [
+      {
+       "o": "mug",
+       "name": "last: 2 pm"
+      },
+      {
+       "o": "bed",
+       "name": "bed: 11 pm"
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       200
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "The afternoon dip",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Body clock dips; a **high-carb lunch** can worsen it.",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "clock",
+       "time": ""
+      },
+      {
+       "o": "person",
+       "name": "drowsy",
+       "pose": "sit"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Your caffeine clock",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Last coffee: **about 9 hours** before bed.",
+     "items": [
+      {
+       "o": "mug",
+       "name": "2 pm"
+      },
+      {
+       "o": "bed",
+       "name": "11 pm"
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       200
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "The boring list",
+   "frames": [
+    {
+     "k": "swap",
+     "cap": "Skip 'brain foods': **sleep, lunch, timed coffee**.",
+     "out": {
+      "o": "jar",
+      "label": "Brain|food"
+     },
+     "in": [
+      {
+       "o": "bed",
+       "name": "sleep"
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "veg",
+         "frac": 0.3
+        }
+       ]
+      },
+      {
+       "o": "mug",
+       "name": "coffee on a clock"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

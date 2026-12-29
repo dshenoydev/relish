@@ -1,0 +1,207 @@
+{
+ "slug": "prediabetes-first-steps",
+ "strips": {
+  "plan.0": {
+   "title": "Same thali, new order",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Sabzi and dal first**",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "sabzi",
+       "fill": "#6FA544"
+      },
+      {
+       "o": "bowl",
+       "name": "dal",
+       "fill": "dal"
+      }
+     ],
+     "join": "+"
+    },
+    {
+     "k": "scene",
+     "cap": "**Rice or roti last**, every night this week",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "sabzi, dal",
+       "fill": "dal"
+      },
+      {
+       "o": "rice",
+       "name": "then rice"
+      },
+      {
+       "o": "roti",
+       "name": "or roti"
+      }
+     ],
+     "arrows": [
+      [
+       106,
+       138
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Walk after dinner",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Walk 10 minutes** after dinner",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "dinner",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.4
+        },
+        {
+         "food": "rice",
+         "frac": 0.3
+        }
+       ]
+      },
+      {
+       "o": "person",
+       "name": "10 min",
+       "pose": "walk"
+      }
+     ],
+     "arrows": [
+      [
+       142,
+       196
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Do it on **five nights**",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "5 nights",
+       "label": "5 nights",
+       "mark": "✓"
+      },
+      {
+       "o": "moon",
+       "name": "after dinner"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Book the retest",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Ask for a **retest date**, calendar it today",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "when to retest?"
+      },
+      {
+       "o": "c_phone",
+       "title": "Reminder",
+       "lines": [
+        "Retest"
+       ],
+       "icon": "alarm"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "Habits beat the pill",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Habits beat the pill**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "US trial",
+       "lines": [
+        "habits: 58%",
+        "pill: 31%",
+        "less diabetes"
+       ],
+       "s": 1.45
+      }
+     ]
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "The plate, not the ban",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Rice isn't banned: **less, or swap type**",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "more dal + sabzi",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.35
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        }
+       ],
+       "s": 1.15
+      },
+      {
+       "o": "roti",
+       "name": "millet roti|or brown rice"
+      }
+     ]
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "Book the retest",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Retest reminder**: ask when; at least yearly",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "retest",
+       "label": "Retest",
+       "mark": "✓"
+      },
+      {
+       "o": "doctor",
+       "name": "when?"
+      }
+     ],
+     "done": true
+    }
+   ]
+  }
+ }
+}

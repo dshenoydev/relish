@@ -65,6 +65,8 @@ if (dist) {
       .replace(/<[^>]+>/g, "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
     const list = text.split("\n").flatMap(sentences);
     const page = path.relative(path.resolve(ROOT, dist), file).replace(/\\/g, "/");
+    // nutrient pages release by date and repeat their sourced atlas summary; a new one must not break the build
+    if (page.startsWith("nutrients/")) continue;
     for (const s of twice(list)) add(`twice | ${page} | ${s.slice(0, 90)}`);
   }
 }

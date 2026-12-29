@@ -64,6 +64,16 @@ export const PAGE = {
     [".bd-stage", "The body", "Feed it and watch where the food goes."],
     [".bd-field", "What to eat", "Pick a food and how well to chew."],
   ],
+  "/consult": [[".consult-list", "Have these ready", "What to bring to a first conversation."]],
+  "/for": [[".aud-tile", "Pick who you are", "The same evidence, gathered for one kind of reader."]],
+  "/mysteries": [
+    [".my-pair .my-pairno", "Mysteries and their twins", "Tap a card. You guess first, then the story opens."],
+  ],
+  "/fields": [
+    [".fa-fields", "Pick a field", "Fields of nutrition science, one at a time."],
+    [".fa-tabs", "Its resources", "Tap a name to see what it holds and its sources."],
+  ],
+  "/festivities": [[".fz-list .fz-card:not(.fz-why)", "One page per festival", "The next one comes first."]],
   "/you": [[".yu-card", "Start here", "Pick what you would actually do, and how often."]],
   "/active": [[".am-big", "One small mission", "Tell it about your day and it suggests a few."]],
   "/deep/niacin": [

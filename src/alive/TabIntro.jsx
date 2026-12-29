@@ -45,6 +45,9 @@ export const INTROS = {
   "/play": trio(t("chilli", "carrot", `${C.games} short games`, `${C.games} little games`), t("lens", "lemon", "Read more after each game", "A read after each one"), t("mango", "mango", "A sticker for each game", "Stickers to collect")),
   "/you": trio(t("chilli", "carrot", "Pick an ability you want", "Pick a power to grow"), t("greens", "dal", "See the habits behind it", "See what feeds it"), t("chai", "mango", "A week, planned", "Your week, planned")),
   "/active": trio(t("chilli", "carrot", "One small mission", "One tiny mission"), t("thali", "dal", "Do it in your real day", "Do it in real life"), t("chai", "mango", "Crews and a community jar", "Your crew's jar")),
+  "/mysteries": trio(t("lens", "lemon", "Questions nobody has answered", "Puzzles nobody has cracked"), t("book", "mango", "Each with a solved twin", "Each with a cracked cousin"), t("chai", "dal", "Guess first, then read", "Have a guess, then peek")),
+  "/festivities": trio(t("thali", "dal", "One page per festival", "A page for each festival"), t("lens", "lemon", "What the food means", "Why it is on the table"), t("greens", "carrot", "A lighter version beside it", "A lighter take next to it")),
+  "/fields": trio(t("book", "mango", "Fields of nutrition science", "The fields behind your food"), t("lens", "lemon", "The resources that hold each one", "Where the knowledge lives"), t("chai", "dal", "Who asked what", "Who was curious, and why")),
   "/kitchen": trio(t("chai", "dal", "What's cooking, day by day", "What's cooking today?"), t("greens", "carrot", "Seasonal ingredients", "What's in season"), t("thali", "mango", "Ideas to borrow", "Steal an idea")),
 };
 
@@ -190,10 +193,18 @@ export default function TabIntro({ id, n }) {
   );
 }
 
+const NO_INTRO_TOUR = ["/consult"]; // the other new pages have intro strips, whose "done" starts the tour
+
 /** Rendered by TopBar: the intro for this exact route, if it has one (nutrient pages place their own). */
 export function RouteIntro() {
   const { pathname } = useLocation();
   const p = pathname.replace(/\/$/, "") || "/";
   const id = p.startsWith("/for/") ? "/for" : p;
+  // a page with no intro still gets the pointer tour: hand over once the lazily loaded tour is listening
+  useEffect(() => {
+    if (!NO_INTRO_TOUR.includes(p)) return undefined;
+    const t = setTimeout(() => window.dispatchEvent(new CustomEvent("relish:tabintro-done", { detail: { key: p } })), 1500);
+    return () => clearTimeout(t);
+  }, [p]);
   return INTROS[id] ? <TabIntro key={id} id={id} /> : null;
 }

@@ -6,13 +6,14 @@
 .mt-skip, .mt-go { position: absolute; bottom: max(4.6rem, env(safe-area-inset-bottom)); left: max(.9rem, env(safe-area-inset-left)); min-height: 44px; padding: .55rem 1.1rem; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--rl-ink, #16211b); background: var(--rl-paper, #fbfaf7); color: inherit; }
 .mt-go { left: auto; right: max(.9rem, env(safe-area-inset-right)); background: var(--rl-accent, #1f3d2e); color: #fff; border-color: var(--rl-accent, #1f3d2e); }
 .mt-skip:focus-visible, .mt-go:focus-visible, .mt-ans:focus-visible { outline: 3px solid var(--rl-accent, #1f3d2e); outline-offset: 3px; }
-.mt-why { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem 1.1rem 5rem; text-align: center; }
+.mt-why { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 1rem; padding: 1.5rem 1.1rem 5rem; text-align: center; overflow-y: auto; }
 .mt-h { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
 .mt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; width: min(100%, 26rem); }
 .mt-ans { width: 100%; min-height: 44px; padding: .6rem .9rem; border-radius: 14px; border: 2px solid var(--rl-accent, #1f3d2e); background: var(--rl-paper, #fbfaf7); color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .mt-ans.on { background: var(--rl-accent, #1f3d2e); color: #fff; }
 .mt-line { margin: 0; max-width: 28rem; min-height: 3.2em; font-size: 1rem; line-height: 1.5; }
-.mt-row { position: absolute; left: 0; right: 0; bottom: 4.6rem; display: flex; justify-content: space-between; padding: 0 0 max(.9rem, env(safe-area-inset-bottom)) 0; }
+.mt-row { display: flex; flex-shrink: 0; justify-content: space-between; width: min(100%, 26rem); }
+.mt-row .mt-skip, .mt-row .mt-go { position: static; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { .mt * { animation: none !important; transition: none !important; } }
 html[data-contrast="high"] .mt { background: #fff; color: #000; }

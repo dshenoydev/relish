@@ -99,10 +99,16 @@ export function amountOf(it) {
 
 /** Plain text, one item per line: "Red lentils (dry): 250 g". Optional title on the first line. */
 export function listText(items = [], title = "") {
-  const lines = items.filter((it) => it && cleanQuery(it.name)).map((it) => {
+  const named = items.filter((it) => it && cleanQuery(it.name));
+  const line = (it) => {
     const a = amountOf(it);
     return a ? `${cleanQuery(it.name)}: ${a}` : cleanQuery(it.name);
-  });
+  };
+  // items may carry a `stop` (which shop to go to): each stop then gets its own heading
+  const stops = [...new Set(named.map((it) => it.stop || ""))];
+  const lines = stops.length > 1
+    ? stops.flatMap((s, i) => [...(i ? [""] : []), s || "Other", ...named.filter((it) => (it.stop || "") === s).map(line)])
+    : named.map(line);
   return (title ? [cleanQuery(title), "", ...lines] : lines).join("\n");
 }
 

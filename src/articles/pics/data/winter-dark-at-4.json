@@ -1,0 +1,165 @@
+{
+ "slug": "winter-dark-at-4",
+ "strips": {
+  "plan.0": {
+   "title": "Lunchtime daylight walk",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "sun",
+       "name": "daylight"
+      },
+      {
+       "o": "person",
+       "pose": "walk",
+       "name": "at lunch"
+      }
+     ],
+     "cap": "Walk at lunch, **in daylight**."
+    },
+    {
+     "k": "wait",
+     "minutes": 15,
+     "big": "15 min",
+     "show": {
+      "o": "c_calendar",
+      "label": "walk",
+      "mark": "weekdays"
+     },
+     "cap": "**15 minutes**, on weekdays.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Most days",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "teacup",
+       "name": "chai with milk"
+      },
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "fish",
+       "name": "fatty fish"
+      }
+     ],
+     "join": "or",
+     "cap": "**Any of these**, most days.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Ask about a test",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "doctor"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Vitamin D|test?"
+      },
+      {
+       "o": "c_calendar",
+       "label": "this month",
+       "mark": "ask"
+      }
+     ],
+     "cap": "**Ask about a test** this month.",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Winter sun",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "sun",
+       "name": "Nov–Feb sun",
+       "cross": true
+      },
+      {
+       "o": "person",
+       "name": "skin: no|vitamin D",
+       "pose": "stand"
+      },
+      {
+       "o": "window",
+       "name": "even clear days",
+       "sky": "day"
+      }
+     ],
+     "cap": "Boston Nov–Feb sun makes **no vitamin D**."
+    }
+   ]
+  },
+  "s1.4": {
+   "title": "Food helps a little",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.4
+        }
+       ],
+       "name": "food helps"
+      },
+      {
+       "o": "doctor",
+       "name": "test? doses"
+      }
+     ],
+     "cap": "Food helps; **doctor decides doses**."
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Catch the light",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "window",
+       "name": "lunch near|a window",
+       "sky": "day"
+      },
+      {
+       "o": "person",
+       "name": "walk 15 min",
+       "pose": "walk"
+      },
+      {
+       "o": "c_calendar",
+       "label": "Walk",
+       "mark": "15 min",
+       "name": "calendar it"
+      }
+     ],
+     "cap": "Lunch by a window, then **walk 15 minutes**"
+    }
+   ]
+  }
+ }
+}

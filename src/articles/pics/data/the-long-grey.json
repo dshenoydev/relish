@@ -1,0 +1,234 @@
+{
+ "slug": "the-long-grey",
+ "strips": {
+  "plan.0": {
+   "title": "Snack at your desk",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "apple",
+       "name": "fruit"
+      },
+      {
+       "o": "banana",
+       "name": "banana"
+      },
+      {
+       "o": "beans",
+       "name": "roasted chana"
+      }
+     ],
+     "cap": "Tomorrow: **fruit and roasted chana**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "clock",
+       "name": "before 3",
+       "time": "3"
+      },
+      {
+       "o": "person",
+       "name": "at your desk",
+       "pose": "sit"
+      },
+      {
+       "o": "c_plate",
+       "name": "ready",
+       "parts": [
+        {
+         "food": "fruit",
+         "frac": 0.5
+        },
+        {
+         "food": "protein",
+         "frac": 0.5
+        }
+       ]
+      }
+     ],
+     "cap": "At your desk **before 3 pm**.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Last coffee early",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "mug",
+       "name": "last coffee",
+       "label": "Coffee"
+      },
+      {
+       "o": "bed",
+       "name": "bedtime"
+      }
+     ],
+     "cap": "Last coffee **about 9 hours** before bed.",
+     "arrows": [
+      [
+       120,
+       200
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Stock one dinner",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "paratha",
+       "name": "paratha"
+      },
+      {
+       "o": "tub",
+       "name": "curd",
+       "label": "Curd"
+      },
+      {
+       "o": "eggs",
+       "name": "egg"
+      }
+     ],
+     "cap": "Pick **one tired-night dinner**: paratha, curd, egg."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "shopbag",
+       "name": "buy it"
+      },
+      {
+       "o": "paratha",
+       "name": "paratha"
+      },
+      {
+       "o": "fridge",
+       "name": "curd, eggs"
+      },
+      {
+       "o": "c_calendar",
+       "name": "Sunday",
+       "label": "Week",
+       "mark": "Sun"
+      }
+     ],
+     "cap": "**Stock it on Sunday.**",
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "The stretch with no exits",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_notebook",
+      "title": "Sugar",
+      "lines": [
+       "candy bar"
+      ],
+      "name": "vending"
+     },
+     "in": [
+      {
+       "o": "banana",
+       "name": "fruit"
+      },
+      {
+       "o": "beans",
+       "name": "chana"
+      }
+     ],
+     "cap": "**Fruit and chana**, not vending-machine sugar."
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "The stolen hour",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Week before the jump: **bed 15 min earlier**",
+     "items": [
+      {
+       "o": "bed",
+       "name": "every couple|of nights"
+      },
+      {
+       "o": "c_plate",
+       "name": "dinner a bit|earlier",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.5
+        },
+        {
+         "food": "veg",
+         "frac": 0.5
+        }
+       ]
+      },
+      {
+       "o": "curtain",
+       "name": "open on|waking"
+      }
+     ]
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Defaults for tired",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**A real lunch break**, then a 10-minute walk",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "plate, table,|no laptop",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.333
+        },
+        {
+         "food": "dal",
+         "frac": 0.333
+        },
+        {
+         "food": "veg",
+         "frac": 0.333
+        }
+       ]
+      },
+      {
+       "o": "person",
+       "name": "10-minute walk|while it's light",
+       "pose": "walk"
+      },
+      {
+       "o": "fridge",
+       "name": "closed till 4"
+      }
+     ],
+     "done": true
+    }
+   ]
+  }
+ }
+}

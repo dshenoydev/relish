@@ -1,0 +1,221 @@
+{
+ "slug": "rice-stays-bowl-changes",
+ "strips": {
+  "plan.0": {
+   "title": "Add one vegetable dish",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "rice",
+       "name": "rice stays",
+       "tick": true,
+       "s": 1.3
+      }
+     ],
+     "cap": "**Keep the rice**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "rice",
+       "name": "rice"
+      },
+      {
+       "o": "greens",
+       "name": "your veg"
+      },
+      {
+       "o": "bowl",
+       "name": "one more",
+       "fill": "#5E9A45"
+      }
+     ],
+     "cap": "Add **one more vegetable dish**",
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Protein, then walk",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "fish",
+       "name": "fish"
+      },
+      {
+       "o": "tofu",
+       "name": "tofu"
+      },
+      {
+       "o": "eggs",
+       "name": "egg"
+      },
+      {
+       "o": "beans",
+       "name": "beans"
+      }
+     ],
+     "cap": "**Fish, tofu, egg or beans** beside it"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "dinner",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.35
+        },
+        {
+         "food": "veg",
+         "frac": 0.35
+        },
+        {
+         "food": "protein",
+         "frac": 0.3
+        }
+       ]
+      },
+      {
+       "o": "person",
+       "name": "walk",
+       "pose": "walk"
+      }
+     ],
+     "cap": "**Walk** after dinner",
+     "arrows": [
+      [
+       140,
+       185
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Ask about testing",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "you"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Am I due a|sugar test?"
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      }
+     ],
+     "cap": "Asian heritage? **Is a test due?**",
+     "done": true
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "Rice stays",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_notebook",
+      "title": "Advice",
+      "lines": [
+       "cut rice"
+      ],
+      "name": "old advice"
+     },
+     "in": [
+      {
+       "o": "c_plate",
+       "name": "rice plus sides",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.35
+        },
+        {
+         "food": "greens",
+         "frac": 0.4
+        },
+        {
+         "food": "protein",
+         "frac": 0.25
+        }
+       ],
+       "s": 1.2
+      }
+     ],
+     "cap": "Told to cut rice? **Keep it**"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "The bowl grows",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "rice",
+       "name": "rice"
+      },
+      {
+       "o": "greens",
+       "name": "vegetable"
+      },
+      {
+       "o": "bowl",
+       "name": "more veg",
+       "fill": "#5E9A45"
+      },
+      {
+       "o": "fish",
+       "name": "fish, tofu,|egg or beans"
+      }
+     ],
+     "cap": "**Two vegetable dishes** plus a protein",
+     "join": "+"
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Consider testing",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "diabetes test"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Ask at",
+       "lines": [
+        "BMI 23",
+        "or more"
+       ],
+       "s": 1.3
+      }
+     ],
+     "cap": "Asian American adults: **consider testing** from BMI 23"
+    }
+   ]
+  }
+ }
+}

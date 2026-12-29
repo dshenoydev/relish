@@ -43,11 +43,10 @@ export function Allergens({ r }) {
 
 function payload(r, url) {
   const text = recipeText(r, url);
-  const items = recipeItems(r);
   const md = [`# ${r.name}`, "", ...text.split("\n").slice(2)].join("\n");
   const html = `<h1>${esc(r.name)}</h1><p><b>Contains:</b> ${esc(r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") || "none of the listed allergens")}</p><h2>You need</h2><ul>${r.ing.map(([a, g, amt]) => `<li>${esc(a)}${g ? ` (${g} g)` : amt ? ` (${esc(amt)})` : ""}</li>`).join("")}</ul><h2>Method</h2><ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
   const printHtml = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(r.name)}</title><style>body{font:17px/1.55 Georgia,serif;color:#1a1a17;max-width:640px;margin:36px auto;padding:0 20px}h1{font-weight:400;font-size:34px;margin:0 0 8px}h2{font:700 15px/1.3 system-ui;margin:22px 0 6px}li{padding:3px 0}small{color:#666}</style></head><body>${html}<p><small>From Relish${url ? ` · ${esc(url)}` : ""}</small></p></body></html>`;
-  return { title: r.name, text, markdown: md, html, printHtml, items, slug: `relish-${r.id}` };
+  return { title: r.name, text, markdown: md, html, printHtml, slug: `relish-${r.id}` };
 }
 
 export function RecipeCard({ hit, url, onSwap, others = [] }) {
@@ -70,7 +69,7 @@ export function RecipeCard({ hit, url, onSwap, others = [] }) {
         {r.keeps && <p className="go-fine">{r.keeps}</p>}
       </details>
       <details className="go-fold"><summary>Take the recipe and the list with you</summary>
-        <ExportButtons ids={["share", "copy", "notes", "print", "md"]} getPayload={() => payload(r, url)} labels={{ copy: "Copy recipe and list", share: "Share…" }} first={3} />
+        <ExportButtons ids={["share", "copy", "notes", "notion", "print", "md"]} getPayload={() => payload(r, url)} labels={{ copy: "Copy recipe and list", share: "Share…" }} first={3} />
         <p className="go-sub">Shopping list for this recipe</p>
         <ShopExport items={recipeItems(r)} title={`Relish list: ${r.name}`} />
         <div className="go-fine"><Info about="the shop buttons">Instacart's one-tap list switches on when Relish has its Instacart key. Until then, "Shop at…" opens a store search for each item.</Info></div>

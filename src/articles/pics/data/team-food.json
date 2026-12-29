@@ -1,0 +1,185 @@
+{
+ "slug": "team-food",
+ "strips": {
+  "plan.0": {
+   "title": "Ask before ordering",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "name": "before ordering",
+       "title": "Form",
+       "lines": [
+        "diets",
+        "allergies",
+        "fasting"
+       ],
+       "icon": "list"
+      },
+      {
+       "o": "person",
+       "name": "everyone"
+      }
+     ],
+     "cap": "Send a **short anonymous form**",
+     "s": 1.2,
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Vegetarian is the main",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "pot",
+       "name": "chana masala",
+       "fill": "#B9772E"
+      },
+      {
+       "o": "pot",
+       "name": "dal",
+       "fill": "dal"
+      }
+     ],
+     "join": "or",
+     "cap": "Make **chana masala or dal** the main",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Label and place",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "tray",
+       "label": "Milk"
+      },
+      {
+       "o": "c_box",
+       "name": "tray",
+       "label": "Nuts"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Allergens",
+       "lines": [
+        "milk egg fish",
+        "shellfish wheat soy",
+        "nuts peanut sesame"
+       ],
+       "s": 1.3
+      }
+     ],
+     "cap": "**Label every tray** for nine allergens"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bottlewater",
+       "name": "water first"
+      },
+      {
+       "o": "apple",
+       "name": "fruit first"
+      }
+     ],
+     "cap": "**Water and fruit** at the front",
+     "done": true
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "Change the default",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Red items: **24% to 21%** of sales",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Red items",
+       "lines": [
+        "24% to",
+        "21% of sales"
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "title": "Measured",
+       "lines": [
+        "sales, not",
+        "health"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Order for the room",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Ask, then **order to the answers**",
+     "items": [
+      {
+       "o": "c_phone",
+       "name": "one short form",
+       "title": "Form",
+       "lines": [
+        "diets",
+        "allergies",
+        "fasting"
+       ],
+       "icon": "list"
+      },
+      {
+       "o": "tiffin",
+       "name": "then order"
+      }
+     ],
+     "arrows": [
+      [
+       122,
+       190
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Fasting and privacy",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Fasting? **Ask what helps**",
+     "items": [
+      {
+       "o": "person",
+       "name": "colleague"
+      },
+      {
+       "o": "c_bubble",
+       "text": "What would|help?"
+      },
+      {
+       "o": "c_box",
+       "name": "for later",
+       "label": "Later"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -13,6 +13,7 @@ import ReadMarks from './read/ReadMarks';
 import { bootAccounts } from './account/boot';
 
 // tab intros and the first-visit tour (src/tabintro): its own chunk, so it never delays a page
+import CitrusHome from './ui/CitrusHome.jsx';
 // The canvas text intros (src/tabintro, 19 Dec) are no longer mounted (25 Dec: restore the Blender intros, src/alive).
 // The first-visit pointer tour lives in src/tabintro/Tour.jsx and keeps its menu-pause fix.
 const PointerTour = lazy(() => import('./tabintro/Tour.jsx'));
@@ -139,6 +140,7 @@ export default function App() {
     </SafetyNet>
     <Suspense fallback={null}><PointerTour /></Suspense>
     <Suspense fallback={null}><Montage /></Suspense>
+    <CitrusHome />
     <MusicRoute />
     <VersionSwitch />
     <WorldAsk />

@@ -53,6 +53,8 @@ export default function DiyaPage() {
           </Fold>
         )}
 
+        <p><Link className="rl-btn" to="/plate/build"><W real="Build your plate" cozy="Build your plate" /></Link></p>
+
         <p className="diya-fine">{D.fineprint}</p>
       </main>
       <SiteFooter />

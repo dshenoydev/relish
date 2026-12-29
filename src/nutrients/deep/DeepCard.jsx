@@ -5,8 +5,17 @@ import { lazy, Suspense, useState, createContext, useContext } from "react";
 import { Link } from "react-router-dom";
 import { Fold } from "../../ui/Fold.jsx";
 import "./deep.css";
+import index from "../data/index.json";
+import { canSee } from "../lib.js";
 import SourceButton from "../../sources/SourceButton.jsx";
 const Viewer = lazy(() => import("./Viewer.jsx"));
+// A close relative that has its own Relish page gets a link to it. Matched on the whole name only, after dropping a
+// bracketed note, anything past a comma, "ion" and a charge: "Zinc ion (Zn2+)" is zinc, "Calcium pantothenate" is not.
+const bare = (s) => s.toLowerCase().replace(/\([^)]*\)/g, "").split(",")[0].replace(/\bion\b/g, "").trim();
+const PAGES = new Map(index.nutrients.flatMap((n) => [[bare(n.name), n], [n.id, n]]));
+for (const [alias, id] of [["eicosapentaenoic acid", "omega-3-epa"], ["docosahexaenoic acid", "omega-3-dha"], ["alpha-linolenic acid", "omega-3-ala"], ["lutein", "lutein-zeaxanthin"], ["zeaxanthin", "lutein-zeaxanthin"]]) {
+  const n = index.nutrients.find((x) => x.id === id); if (n) PAGES.set(alias, n);
+}
 const Ctx = createContext({ n: () => 0, src: () => null });
 
 function Cite({ refs }) {
@@ -102,7 +111,7 @@ export default function DeepCard({ card }) {
               </div>))}
           </Fold>
           <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>
-            <ul className="dc-list">{card.relatives.map((r, i) => <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}<br /><T v={r.differs} /> <i><T v={r.changes} /></i><Cite refs={r.refs} /></li>)}</ul>
+            <ul className="dc-list">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}<br /><T v={r.differs} /> <i><T v={r.changes} /></i><Cite refs={r.refs} />{page && page.id !== card.id && canSee(page.id) && <><br /><Link to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></>}</li>; })}</ul>
           </Fold>
           <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
             {un.items.map((u, i) => (

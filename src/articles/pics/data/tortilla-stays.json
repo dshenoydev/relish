@@ -1,0 +1,163 @@
+{
+ "slug": "tortilla-stays",
+ "strips": {
+  "plan.0": {
+   "title": "Half the plate first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "nopales, salad,|curtido",
+       "parts": [
+        {
+         "food": "greens",
+         "frac": 0.5
+        }
+       ],
+       "s": 1.4
+      },
+      {
+       "o": "greens",
+       "name": "calabacitas"
+      }
+     ],
+     "cap": "Fill **half the plate** with vegetables first",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Water for one refresco",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "can",
+      "name": "refresco",
+      "label": "Soda"
+     },
+     "in": [
+      {
+       "o": "glass",
+       "name": "plain water",
+       "level": 0.9
+      }
+     ],
+     "cap": "Swap **one refresco a day** for water",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Ask the better question",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "you"
+      },
+      {
+       "o": "c_bubble",
+       "text": "How many?|And beside?"
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      }
+     ],
+     "cap": "**How many tortillas** fit my plan?",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Tortillas stay",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "roti",
+       "name": "tortillas",
+       "tick": true
+      },
+      {
+       "o": "beans",
+       "name": "frijoles",
+       "tick": true
+      },
+      {
+       "o": "c_notebook",
+       "title": "Guide",
+       "lines": [
+        "daily"
+       ],
+       "s": 1.2
+      }
+     ],
+     "cap": "**Tortillas and beans**: daily, says the guide",
+     "join": "+"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "The diabetes plate",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "tortillas in|the carb quarter",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "protein",
+         "frac": 0.25
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        }
+       ],
+       "s": 1.8
+      }
+     ],
+     "cap": "**Half veg, quarter protein, quarter carbs**"
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Watch the salt",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Watch the salt**: cubes, chips, deli meat",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "consomé cubes",
+       "label": "Cube"
+      },
+      {
+       "o": "bag",
+       "name": "chips",
+       "label": "Chips"
+      },
+      {
+       "o": "chicken",
+       "name": "deli meat"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

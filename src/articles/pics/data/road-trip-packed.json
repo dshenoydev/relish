@@ -1,0 +1,206 @@
+{
+ "slug": "road-trip-packed",
+ "strips": {
+  "plan.0": {
+   "title": "Freeze your ice",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bottlewater",
+       "level": 1,
+       "name": "bottle"
+      },
+      {
+       "o": "bottlewater",
+       "level": 1,
+       "name": "bottle"
+      },
+      {
+       "o": "freezer",
+       "name": "night before"
+      }
+     ],
+     "arrows": [
+      [
+       190,
+       218
+      ]
+     ],
+     "cap": "Freeze **two bottles** as ice",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Two coolers",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "paratha",
+       "name": "theplas"
+      },
+      {
+       "o": "eggs",
+       "name": "boiled eggs"
+      },
+      {
+       "o": "beans",
+       "name": "roasted chana"
+      },
+      {
+       "o": "banana",
+       "name": "fruit"
+      }
+     ],
+     "cap": "Pack theplas, eggs, chana, fruit"
+    },
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "c_box",
+       "label": "Food",
+       "name": "food|cooler"
+      },
+      {
+       "o": "c_box",
+       "label": "Drinks",
+       "name": "drinks|cooler"
+      }
+     ],
+     "cap": "**Drinks in a separate cooler**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "The hot-car clock",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "tiffin",
+       "name": "out of cooler"
+      },
+      {
+       "o": "c_calendar",
+       "label": "Max",
+       "mark": "2 hr",
+       "name": "two hours|max"
+      }
+     ],
+     "cap": "**Two hours** out, at most"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "car",
+       "name": "hot car"
+      },
+      {
+       "o": "c_calendar",
+       "label": "Max",
+       "mark": "1 hr",
+       "name": "one hour,|then bin"
+      }
+     ],
+     "cap": "Hot car: **one hour**, then bin"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "The hot-car limit",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "car",
+       "name": "above 90°F:|one hour"
+      },
+      {
+       "o": "tiffin",
+       "name": "out of cooler:|two hours max"
+      }
+     ],
+     "cap": "Out of the cooler: **two hours max; above 90°F, one hour**."
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Keep it cold",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "icepack",
+       "name": "ice"
+      },
+      {
+       "o": "c_box",
+       "label": "Food",
+       "name": "cooler"
+      },
+      {
+       "o": "thermometer",
+       "label": "40°F",
+       "name": "or colder"
+      }
+     ],
+     "cap": "Cold food at **40°F or colder**"
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Danger zone",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "tiffin",
+       "name": "biryani|doggy bag"
+      },
+      {
+       "o": "car",
+       "name": "all afternoon"
+      }
+     ],
+     "cap": "**Past the clock, bin it**"
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "The stop grid",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "nuts",
+       "name": "one protein"
+      },
+      {
+       "o": "apple",
+       "name": "one plant"
+      },
+      {
+       "o": "bottlewater",
+       "level": 1,
+       "name": "one water"
+      }
+     ],
+     "join": "+",
+     "cap": "**Protein, plant, water**"
+    }
+   ]
+  }
+ }
+}

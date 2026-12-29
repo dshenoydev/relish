@@ -357,7 +357,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         <PlateZones items={plate.items} open={cat} onOpen={(k) => openCat(cat === k ? null : k)} />
         <div className="bp-plate-well" aria-hidden="true" />
         {!plate.items.length && (
-          <p className="bp-empty"><W real="Drag foods here, or type and press Enter" cozy="Drop yummy things here!" /></p>
+          <p className="bp-empty"><span><W real="Drag foods here, or type and press Enter" cozy="Drop yummy things here!" /></span></p>
         )}
         {plate.items.map((it) => {
           const f = food(it.k);

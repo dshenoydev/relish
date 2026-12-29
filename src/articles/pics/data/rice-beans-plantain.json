@@ -1,0 +1,209 @@
+{
+ "slug": "rice-beans-plantain",
+ "strips": {
+  "plan.0": {
+   "title": "Batch the sofrito",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Blend **one batch** of sofrito.",
+     "items": [
+      {
+       "o": "garlic"
+      },
+      {
+       "o": "onion"
+      },
+      {
+       "o": "herb"
+      },
+      {
+       "o": "blender",
+       "name": "blend"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Freeze** it in cubes.",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "sofrito cubes",
+       "label": "Sofrito"
+      },
+      {
+       "o": "freezer",
+       "name": "freezer"
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       195
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Half the packet",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Use **half** the sazón or adobo.",
+     "items": [
+      {
+       "o": "bag",
+       "name": "half packet",
+       "label": "½ sazón"
+      },
+      {
+       "o": "pot",
+       "fill": "dal"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Finish with **lime**.",
+     "items": [
+      {
+       "o": "pot",
+       "fill": "dal"
+      },
+      {
+       "o": "lemon",
+       "name": "lime",
+       "cut": true
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Plantain two nights",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Two nights**: boil, bake or mash.",
+     "items": [
+      {
+       "o": "banana",
+       "name": "plantain"
+      },
+      {
+       "o": "pot",
+       "name": "boil",
+       "fill": "water"
+      },
+      {
+       "o": "oven",
+       "name": "bake"
+      },
+      {
+       "o": "bowl",
+       "name": "mash",
+       "fill": "#E9C25A"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Tostones: for a **special plate**.",
+     "items": [
+      {
+       "o": "pan",
+       "name": "tostones"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "It depends on sides",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Sides, meat and oil** decide the plate.",
+     "items": [
+      {
+       "o": "rice",
+       "name": "rice"
+      },
+      {
+       "o": "beans",
+       "name": "beans",
+       "tick": true
+      },
+      {
+       "o": "c_bubble",
+       "text": "What's|beside it?"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Build the plate",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Half vegetables**, rice and beans beside.",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.5
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "protein",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "greens",
+       "name": "broccoli, kale"
+      }
+     ]
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Where salt piles up",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Packets, cubitos, salami**: salt piles up.",
+     "items": [
+      {
+       "o": "bag",
+       "name": "sazón, adobo",
+       "label": "Salt"
+      },
+      {
+       "o": "bag",
+       "name": "cubitos",
+       "label": "Cubito"
+      },
+      {
+       "o": "bag",
+       "name": "salami",
+       "label": "Salami"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "slug": "the-flush-is-a-signal",
+ "strips": {
+  "plan.0": {
+   "title": "Pick your party drink",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "beer",
+      "name": "beer"
+     },
+     "in": [
+      {
+       "o": "glass",
+       "fill": "#C8553D",
+       "name": "alcohol-free,|you like it"
+      }
+     ],
+     "cap": "Pick **an alcohol-free drink** you like",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Tell your doctor",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "pose": "sit",
+       "name": "check-up"
+      },
+      {
+       "o": "c_bubble",
+       "text": "My face goes|red when I drink"
+      },
+      {
+       "o": "doctor",
+       "name": "doctor"
+      }
+     ],
+     "cap": "Say it: **my face goes red**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Heavy daily? Doctor first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bottle",
+       "label": "Alcohol",
+       "name": "heavy,|every day"
+      },
+      {
+       "o": "doctor",
+       "name": "before you|stop"
+      }
+     ],
+     "arrows": [
+      [
+       132,
+       188
+      ]
+     ],
+     "cap": "**Talk to a doctor** before stopping"
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Two cuts",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "beer",
+       "name": "alcohol"
+      },
+      {
+       "o": "c_notebook",
+       "title": "In liver",
+       "lines": [
+        "Acetaldehyde",
+        "is toxic"
+       ],
+       "name": "2nd cut:|ALDH2 clears it",
+       "s": 1.3
+      }
+     ],
+     "arrows": [
+      [
+       92,
+       126
+      ]
+     ],
+     "cap": "Alcohol becomes **acetaldehyde**, which is toxic"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "A warning sign",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_bubble",
+       "text": "Flush"
+      },
+      {
+       "o": "beer",
+       "name": "keep drinking"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Risk",
+       "lines": [
+        "Food-pipe",
+        "cancer"
+       ],
+       "name": "oesophagus"
+      }
+     ],
+     "join": "+",
+     "cap": "Flush and keep drinking: **cancer warning**"
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Less is better",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "glass",
+       "fill": "water",
+       "name": "drink less,|or skip it",
+       "tick": true
+      },
+      {
+       "o": "dna",
+       "name": "gene test",
+       "cross": true
+      }
+     ],
+     "cap": "**Less alcohol is better**, no test"
+    }
+   ]
+  },
+  "s3.1": {
+   "title": "Genes as a coin toss",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "dna",
+       "name": "genes:|coin toss"
+      }
+     ],
+     "cap": "Genes work like a **coin toss**"
+    }
+   ]
+  }
+ }
+}

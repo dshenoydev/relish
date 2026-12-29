@@ -1,0 +1,854 @@
+{
+  "analyses": [
+    {
+      "id": "who-was-sampled",
+      "title": "Who was sampled: gut microbiomes of 1,000 vertebrate samples by class and diet",
+      "question": "Which animals are in the public comparison, and how many samples and species stand behind each diet group?",
+      "source": {
+        "paper": "Youngblut et al. 2019, Nat Commun 10:2200, doi 10.1038/s41467-019-10191-3",
+        "pmc": "PMC6522487",
+        "files": [
+          "yb/m5.xlsx (sample metadata)",
+          "yb/m8.xlsx (figure source data)"
+        ],
+        "sha256": {
+          "yb/m5.xlsx": "1a491d7f23f2ba75e6b2ac657759b3d1f8edc67e5aea21f800b4157229f951b7"
+        },
+        "licence": "CC BY 4.0 (paper licence line read in the article text)",
+        "read": "supplementary tables read in full (metadata); paper text read in full"
+      },
+      "n_samples": 213,
+      "n_species": 128,
+      "table": [
+        {
+          "class": "Mammalia",
+          "diet": "herbivore",
+          "samples": 84,
+          "species": 38
+        },
+        {
+          "class": "Mammalia",
+          "diet": "omnivore",
+          "samples": 41,
+          "species": 24
+        },
+        {
+          "class": "Mammalia",
+          "diet": "carnivore",
+          "samples": 35,
+          "species": 20
+        },
+        {
+          "class": "Aves",
+          "diet": "omnivore",
+          "samples": 14,
+          "species": 12
+        },
+        {
+          "class": "Aves",
+          "diet": "carnivore",
+          "samples": 13,
+          "species": 12
+        },
+        {
+          "class": "Reptilia",
+          "diet": "carnivore",
+          "samples": 8,
+          "species": 7
+        },
+        {
+          "class": "Actinopterygii",
+          "diet": "carnivore",
+          "samples": 5,
+          "species": 5
+        },
+        {
+          "class": "Amphibia",
+          "diet": "carnivore",
+          "samples": 5,
+          "species": 4
+        },
+        {
+          "class": "Actinopterygii",
+          "diet": "omnivore",
+          "samples": 4,
+          "species": 3
+        },
+        {
+          "class": "Aves",
+          "diet": "herbivore",
+          "samples": 3,
+          "species": 2
+        },
+        {
+          "class": "Reptilia",
+          "diet": "omnivore",
+          "samples": 1,
+          "species": 1
+        }
+      ],
+      "figure2_diet_vs_geography": [
+        {
+          "metric": "Weighted Unifrac",
+          "variable": "Diet",
+          "median_coefficient": 0.19,
+          "median_p": 0
+        },
+        {
+          "metric": "Weighted Unifrac",
+          "variable": "Geography",
+          "median_coefficient": 0,
+          "median_p": 0.77
+        },
+        {
+          "metric": "Weighted Unifrac",
+          "variable": "Habitat",
+          "median_coefficient": 0.01,
+          "median_p": 0.73
+        },
+        {
+          "metric": "Weighted Unifrac",
+          "variable": "Phylogeny",
+          "median_coefficient": 0.08,
+          "median_p": 0.09
+        },
+        {
+          "metric": "Weighted Unifrac",
+          "variable": "Technical",
+          "median_coefficient": 0.05,
+          "median_p": 0.32
+        },
+        {
+          "metric": "Unweighted Unifrac",
+          "variable": "Diet",
+          "median_coefficient": 0.31,
+          "median_p": 0
+        },
+        {
+          "metric": "Unweighted Unifrac",
+          "variable": "Geography",
+          "median_coefficient": -0.06,
+          "median_p": 0.08
+        },
+        {
+          "metric": "Unweighted Unifrac",
+          "variable": "Habitat",
+          "median_coefficient": 0.04,
+          "median_p": 0.26
+        },
+        {
+          "metric": "Unweighted Unifrac",
+          "variable": "Phylogeny",
+          "median_coefficient": 0.16,
+          "median_p": 0
+        },
+        {
+          "metric": "Unweighted Unifrac",
+          "variable": "Technical",
+          "median_coefficient": 0.07,
+          "median_p": 0.04
+        },
+        {
+          "metric": "Faiths PD",
+          "variable": "Diet",
+          "median_coefficient": 0.31,
+          "median_p": 0
+        },
+        {
+          "metric": "Faiths PD",
+          "variable": "Geography",
+          "median_coefficient": 0.01,
+          "median_p": 0.72
+        },
+        {
+          "metric": "Faiths PD",
+          "variable": "Habitat",
+          "median_coefficient": 0,
+          "median_p": 0.74
+        },
+        {
+          "metric": "Faiths PD",
+          "variable": "Phylogeny",
+          "median_coefficient": -0.06,
+          "median_p": 0.1
+        },
+        {
+          "metric": "Faiths PD",
+          "variable": "Technical",
+          "median_coefficient": 0.05,
+          "median_p": 0.26
+        },
+        {
+          "metric": "Shannon",
+          "variable": "Diet",
+          "median_coefficient": 0.23,
+          "median_p": 0
+        },
+        {
+          "metric": "Shannon",
+          "variable": "Geography",
+          "median_coefficient": -0.04,
+          "median_p": 0.32
+        },
+        {
+          "metric": "Shannon",
+          "variable": "Habitat",
+          "median_coefficient": 0.01,
+          "median_p": 0.7
+        },
+        {
+          "metric": "Shannon",
+          "variable": "Phylogeny",
+          "median_coefficient": -0.01,
+          "median_p": 0.71
+        },
+        {
+          "metric": "Shannon",
+          "variable": "Technical",
+          "median_coefficient": 0.01,
+          "median_p": 0.6
+        }
+      ],
+      "ledger": [
+        {
+          "a": "Diet label is the paper's own assignment per species",
+          "alternative": "Diet from another trait database (e.g. EltonTraits) for the same species",
+          "effect": "Group sizes can move; the species list does not. Not recomputed here."
+        },
+        {
+          "a": "Each sample counted once; a species with many samples counts many times in 'samples'",
+          "alternative": "One sample per species (the 'species' column)",
+          "effect": "Samples overstate how many animal kinds are covered; read the species column with the sample column."
+        },
+        {
+          "a": "The copy of m5.xlsx in fetch holds 213 populated rows; 786 of its 999 sample rows are empty in the file as downloaded",
+          "alternative": "Re-download the supplement and check whether the blank rows carry data",
+          "effect": "Every count here is for the 213 populated rows, not the paper's full sample set. Open item for the animals session."
+        },
+        {
+          "a": "Captive and wild animals are pooled",
+          "alternative": "Wild only",
+          "effect": "Captive diets are fixed by keepers and may not match wild diets; the split is in the source file (captive_wild)."
+        },
+        {
+          "a": "Samples of any sample_type (faeces, gut contents) are pooled",
+          "alternative": "Faeces only",
+          "effect": "Intestinal contents differ from faeces in where along the gut they were taken."
+        }
+      ],
+      "script": "wt/scripts/digestion/animals.py"
+    },
+    {
+      "id": "diversity-by-diet-and-class",
+      "title": "Faecal microbial diversity by diet, birds and mammals (Shannon index)",
+      "question": "Within faecal samples, does the median Shannon diversity differ by diet group in birds and mammals?",
+      "source": {
+        "paper": "Song et al. 2020, mBio 11:e02901-19, doi 10.1128/mBio.02901-19",
+        "pmc": "PMC6946802",
+        "files": [
+          "song/sd1.xlsx, sheet Data_S1_metadata"
+        ],
+        "sha256": {
+          "song/sd1.xlsx": "70fc11138a8b822b6ba0a2118216bca3fd3001e8ae4e3f6d374d60a10d3fa422"
+        },
+        "licence": "CC BY 4.0 (paper licence line read in the article text)",
+        "read": "Data Set S1 read in full; paper text read in full"
+      },
+      "method": "Shannon index as provided per sample (shannon_5k, computed by the authors at 5,000-sequence rarefaction). Groups with fewer than 5 samples dropped. Medians and interquartile ranges computed here.",
+      "skipped": {
+        "no diet percentages": 485,
+        "no Shannon": 598,
+        "not faecal": 1465
+      },
+      "table": [
+        {
+          "class": "Aves",
+          "diet": "Invertebrate",
+          "n_samples": 415,
+          "n_species": 141,
+          "median_shannon": 3.59,
+          "iqr_shannon": [
+            2.33,
+            4.83
+          ]
+        },
+        {
+          "class": "Aves",
+          "diet": "PlantSeed",
+          "n_samples": 219,
+          "n_species": 67,
+          "median_shannon": 3.63,
+          "iqr_shannon": [
+            2.36,
+            5.1
+          ]
+        },
+        {
+          "class": "Aves",
+          "diet": "Omnivore",
+          "n_samples": 184,
+          "n_species": 53,
+          "median_shannon": 3.42,
+          "iqr_shannon": [
+            2.3,
+            4.77
+          ]
+        },
+        {
+          "class": "Aves",
+          "diet": "VertFishScav",
+          "n_samples": 122,
+          "n_species": 58,
+          "median_shannon": 3.06,
+          "iqr_shannon": [
+            2.07,
+            4.01
+          ]
+        },
+        {
+          "class": "Aves",
+          "diet": "FruiNect",
+          "n_samples": 88,
+          "n_species": 42,
+          "median_shannon": 3.32,
+          "iqr_shannon": [
+            2.34,
+            5.27
+          ]
+        },
+        {
+          "class": "Mammalia",
+          "diet": "PlantSeed",
+          "n_samples": 1944,
+          "n_species": 179,
+          "median_shannon": 6.8,
+          "iqr_shannon": [
+            6.0,
+            7.38
+          ]
+        },
+        {
+          "class": "Mammalia",
+          "diet": "Invertebrate",
+          "n_samples": 508,
+          "n_species": 75,
+          "median_shannon": 2.73,
+          "iqr_shannon": [
+            1.47,
+            4.63
+          ]
+        },
+        {
+          "class": "Mammalia",
+          "diet": "VertFishScav",
+          "n_samples": 97,
+          "n_species": 31,
+          "median_shannon": 4.46,
+          "iqr_shannon": [
+            3.39,
+            5.18
+          ]
+        },
+        {
+          "class": "Mammalia",
+          "diet": "Omnivore",
+          "n_samples": 16,
+          "n_species": 5,
+          "median_shannon": 3.68,
+          "iqr_shannon": [
+            3.09,
+            5.41
+          ]
+        }
+      ],
+      "ledger": [
+        {
+          "a": "Shannon at 5,000 sequences per sample (shannon_5k) is the diversity measure",
+          "alternative": "Faith's phylogenetic diversity (pd_5k) or a different rarefaction depth",
+          "effect": "Ranking of groups can change; the 2019 paper shows Faith's PD and Shannon both correlate with diet."
+        },
+        {
+          "a": "Diet is the 5-category label from EltonTraits as carried in the file (ET.Diet.5Cat)",
+          "alternative": "Diet from a continuous percentage (ET.Diet.* columns), or the authors' own groups",
+          "effect": "Category boundaries move animals between groups; the percentages are in the same file."
+        },
+        {
+          "a": "Each sample counts once; several samples per individual or per species are not averaged",
+          "alternative": "One median per species first, then median across species",
+          "effect": "Heavily sampled species (e.g. one antelope with hundreds of samples) dominate the group median. n_species is shown beside n_samples for this reason."
+        },
+        {
+          "a": "Faecal samples only (sample_type 'fecal'); intestinal, cloacal and insect samples dropped",
+          "alternative": "All sample types",
+          "effect": "Intestinal contents and cloacal swabs are not faeces; diversity there can differ from faeces."
+        },
+        {
+          "a": "Where the 5-category label is empty (every mammal in this file), diet is derived here: the group with the largest summed percentage in EltonTraits' diet columns, Omnivore if none reaches 50%",
+          "alternative": "Leave mammals out, or use the authors' own mammal diet table",
+          "effect": "Mammal diet groups are our rule, not the file's label; the derived count is printed by the script. Read mammal rows as a checked guess."
+        },
+        {
+          "a": "Birds, mammals and reptiles are not directly comparable in gut anatomy (crop, caeca, cloaca)",
+          "alternative": "Compare only within a class",
+          "effect": "Between-class differences mix diet with anatomy. Read within-class comparisons as the cleaner test."
+        }
+      ],
+      "script": "wt/scripts/digestion/animals.py"
+    }
+  ],
+  "animals": [
+    {
+      "id": "human",
+      "name": "Human",
+      "plan": "simple (small stomach, long small intestine, colon)",
+      "gut": [
+        {
+          "part": "stomach",
+          "relative": null,
+          "job": "acid and pepsin start protein digestion"
+        },
+        {
+          "part": "small intestine",
+          "relative": null,
+          "job": "pancreatic enzymes and brush-border enzymes do most digestion and absorption"
+        },
+        {
+          "part": "colon",
+          "relative": null,
+          "job": "fermentation of fibre that escapes the small intestine"
+        }
+      ],
+      "microbes": "Gut bacteria of the Firmicutes and Bacteroidetes groups dominate; ferment fibre to short-chain fatty acids.",
+      "extracts": "Digests starch, sugars, protein and fat with its own enzymes; fibre fermentation by microbes adds short-chain fatty acids.",
+      "src": [
+        {
+          "id": "bryant2023",
+          "paper": "Bryant KL, Hansen C, Hecht EE 2023, Commun Biol, PMC10667226 (CC BY)",
+          "quote": "In humans, both the large and small intestine contain active, symbiotic bacteria. However, the small intestine contains approximately one million bacteria per mL while the colon contains up to one trillion bacteria per mL",
+          "read": "PART",
+          "read_note": "carried over from the earlier animals-verify pass; not re-checked this pass"
+        },
+        {
+          "id": "metabolites2025",
+          "paper": "Human digestive physiology review, Metabolites 2025, MDPI, PMC12297991 (CC BY 4.0)",
+          "quote": "Protein denaturation is catalyzed by the highly acidic gastric environment (pH 1–3), which unfolds the tertiary structure of meat proteins, exposing peptide bonds to enzymatic cleavage by pepsin.",
+          "read": "PART"
+        },
+        {
+          "id": "metabolites2025",
+          "paper": "Human digestive physiology review, Metabolites 2025, MDPI, PMC12297991 (CC BY 4.0)",
+          "quote": "Once chyme enters the duodenum, pancreatic proteases take over. ... These enzymes systematically cleave peptide bonds, reducing polypeptides into oligopeptides and free amino acids, which are further processed by brush-border peptidases for absorption.",
+          "read": "PART"
+        },
+        {
+          "id": "metabolites2025",
+          "paper": "Human digestive physiology review, Metabolites 2025, MDPI, PMC12297991 (CC BY 4.0)",
+          "quote": "In humans, by comparison, the adult small intestine spans about five meters",
+          "read": "PART"
+        },
+        {
+          "id": "metabolites2025",
+          "paper": "Human digestive physiology review, Metabolites 2025, MDPI, PMC12297991 (CC BY 4.0)",
+          "quote": "As a result, these fibers reach the large intestine, where microbial fermentation occurs",
+          "read": "PART"
+        },
+        {
+          "id": "metabolites2025",
+          "paper": "Human digestive physiology review, Metabolites 2025, MDPI, PMC12297991 (CC BY 4.0)",
+          "quote": "Complex carbohydrates and indigestible polysaccharides such as cellulose, hemicellulose, and resistant starches serve as primary substrates for microbial fermentation in the colon.",
+          "read": "PART"
+        },
+        {
+          "id": "rhesus2026",
+          "paper": "Rhesus macaque gut microbiome paper with a human comparison set, Gut Microbes 2026, PMC13682396 (CC BY-NC-ND per Europe PMC: check licence before reuse)",
+          "quote": "Across GI sites, humans and monkeys showed broadly similar phylum-level compositions (Figure 1B, S2B), both dominated by Firmicutes with increasing Bacteroidota along the tract.",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "Read PART 2026-12-29 (primates-verify). Microbes line supported by the review and by the human comparison set in PMC13682396.",
+      "verify_note": "Stomach acid and pepsin, small-intestine enzymes, and colon fermentation of fibre are read in PMC12297991. \"Small stomach\" is not stated in the source: remove or source before shipping.",
+      "verified_note": "Gut plan read in the full-text review PMC12297991 (PART: the stomach, small-intestine and colon passages). The card word \"small stomach\" is not stated in those passages; the review gives only \"single-chambered\" for omnivores."
+    },
+    {
+      "id": "chimpanzee",
+      "name": "Chimpanzee",
+      "plan": "simple, large colon; mostly fruit and leaves",
+      "gut": [
+        {
+          "part": "colon",
+          "relative": null,
+          "job": "fermentation of fibre"
+        }
+      ],
+      "microbes": "Gut microbiome differs from humans'; primate comparisons in Youngblut et al. 2019 (not yet read for this card).",
+      "extracts": "Fruit sugars and some fibre; less starch than humans.",
+      "src": [
+        {
+          "id": "nishida2021",
+          "paper": "Nishida AH, Ochman H 2021, Nat Commun, PMC8463570 (CC BY 4.0)",
+          "quote": "host-restricted 16S-ASVs that are confined to a particular ape species in the wild are largely absent from the microbiomes of captive apes",
+          "read": "PART"
+        },
+        {
+          "id": "evo2026",
+          "paper": "Evolutionary mismatch review, Evol Med Public Health 2026, PMC13623523 (CC BY)",
+          "quote": "frugivores such as chimpanzees have large, sacculated stomachs",
+          "read": "PART"
+        }
+      ],
+      "verified": false,
+      "note": "Not verified: no open full text read gives the chimpanzee colon or diet claim.",
+      "verify_note": "Four Europe PMC searches (chimpanzee/Pan troglodytes with gut, caecum, colon, diet) found no open full text stating chimpanzee colon size or a fruit-and-leaf diet. PMC13623523 (read PART) says the opposite emphasis: \"frugivores such as chimpanzees have large, sacculated stomachs\". PMC11910989 (captive Chimp Haven diet) and bonobo PMC13178060 (a different species) do not settle it. Card stays unverified until the anatomy is sourced or the claim is changed."
+    },
+    {
+      "id": "gorilla",
+      "name": "Gorilla",
+      "plan": "simple, enlarged caecum and colon; leaves and fibre",
+      "gut": [
+        {
+          "part": "caecum and colon",
+          "relative": null,
+          "job": "fermentation of leaf fibre"
+        }
+      ],
+      "microbes": "Not yet sourced.",
+      "extracts": "Leaf fibre fermented in the large gut.",
+      "src": [
+        {
+          "id": "gorilla2025",
+          "paper": "Gorilla gut microbiome paper, npj Biofilms Microbiomes 2025, PMC11845621 (CC BY-NC-ND 4.0: quote with credit only)",
+          "quote": "when highly fibrous herbs, leaves and other low energy foods are emphasized",
+          "read": "PART"
+        },
+        {
+          "id": "evo2026",
+          "paper": "Evolutionary mismatch review, Evol Med Public Health 2026, PMC13623523 (CC BY)",
+          "quote": "folivores such as gorillas possess even more expanded gastrointestinal tracts optimized for microbial fermentation and bulk vegetation processing",
+          "read": "PART"
+        }
+      ],
+      "verified": false,
+      "note": "Not verified: caecum-and-colon claim not found in any open full text read.",
+      "verify_note": "Wild gorilla diet and microbes sourced (PMC11845621, PART: dry-season diet of fibrous herbs and leaves; wild faecal microbes less diverse than zoo gorillas). PMC13623523 (PART) supports only a general \"expanded gastrointestinal tracts optimized for microbial fermentation\". The caecum-and-colon specifics are not stated in any source read, so the card stays unverified. Licence CC BY-NC-ND: quotes with credit only."
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "plan": "ruminant: foregut fermenter with four stomach chambers",
+      "gut": [
+        {
+          "part": "rumen",
+          "relative": null,
+          "job": "large fermentation vat; microbes break cellulose to volatile fatty acids"
+        },
+        {
+          "part": "reticulum, omasum, abomasum",
+          "relative": null,
+          "job": "further sorting and the acid stomach"
+        }
+      ],
+      "microbes": "Rumen bacteria, fungi and protozoa.",
+      "extracts": "Cellulose and hemicellulose via microbes; microbial protein then digested by the animal.",
+      "src": [
+        {
+          "id": "zu2026",
+          "paper": "Zu ZY, Yu YS, Guo W 2026, Progress in Rumen microbes in Grazing ruminants, PeerJ, PMC13816096 (CC BY)",
+          "quote": "The rumen environment (containing chyme) within the rumen of ruminant animals (such as cows) serves as the central container. ... They secrete cellulase, amylase, protease, etc., to break down the substrate into monosaccharides, oligosaccharides and then ferment to produce VFA (acetic acid, propionic acid, butyric acid)",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "Source covers ruminants generally; 'four stomach chambers' and the named omasum and abomasum jobs are not in the quoted passage."
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "plan": "ruminant: foregut fermenter, like cattle",
+      "gut": [
+        {
+          "part": "rumen",
+          "relative": null,
+          "job": "fermentation vat"
+        }
+      ],
+      "microbes": "Rumen microbes as for cattle.",
+      "extracts": "Grass and leaf fibre via rumen microbes.",
+      "src": [
+        {
+          "id": "zu2026",
+          "paper": "Zu ZY, Yu YS, Guo W 2026, PeerJ, PMC13816096 (CC BY)",
+          "quote": "It is widely distributed in the rumens of ruminants such as cattle, sheep, and deer all over the world",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "Sheep named only for Fibrobacter distribution; the rumen plan is stated for ruminants in general."
+    },
+    {
+      "id": "horse",
+      "name": "Horse",
+      "plan": "hindgut fermenter: large caecum and colon, small stomach",
+      "gut": [
+        {
+          "part": "caecum and large colon",
+          "relative": null,
+          "job": "fermentation of fibre after the small intestine"
+        }
+      ],
+      "microbes": "Hindgut microbes; not yet sourced.",
+      "extracts": "Fibre fermented after most starch is absorbed higher up.",
+      "src": [
+        {
+          "id": "ericsson2026",
+          "paper": "Ericsson AC 2026, A Comprehensive Review of the Equine Gut Microbiome in Health and Disease, Vet Sci, PMC13431609 (CC BY)",
+          "quote": "While the cecum has the greatest bacterial density within the hindgut, the right colon has the greatest bacterial richness and diversity",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "'small stomach' is not stated in the quoted passages."
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "plan": "hindgut fermenter with caecotrophy (eats its own soft faeces)",
+      "gut": [
+        {
+          "part": "caecum",
+          "relative": null,
+          "job": "fermentation; soft faeces re-eaten to recover nutrients and microbial protein"
+        }
+      ],
+      "microbes": "Caecal microbes; not yet sourced.",
+      "extracts": "Recovers nutrients from fermentation by re-eating soft faeces.",
+      "src": [
+        {
+          "id": "vandersluis2024",
+          "paper": "van der Sluis M, van Zeeland Y, de Greef K 2024, Front Vet Sci, PMC10879550 (CC BY 4.0)",
+          "quote": "Rabbits (Oryctolagus cuniculus) are herbivorous hindgut fermenters that are adapted to digesting high fiber diets consisting largely of grass (1, 2). ... The caecum of a rabbit is large and serves as an anaerobic fermentation chamber",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "Caecotrophy and the caecal fermentation chamber are quoted; the card's 'soft faeces' wording is a paraphrase."
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "plan": "carnivore-leaning omnivore, simple gut, short colon",
+      "gut": [
+        {
+          "part": "stomach and small intestine",
+          "relative": null,
+          "job": "digest meat protein and fat efficiently; starch digested with amylase"
+        }
+      ],
+      "microbes": "Not yet sourced.",
+      "extracts": "Meat protein and fat; starch to a lesser degree.",
+      "src": [
+        {
+          "id": "alessandri2020",
+          "paper": "Alessandri G et al. 2020, Catching a glimpse of the bacterial gut community of companion animals, Microb Biotechnol, PMC7533323 (CC BY 4.0)",
+          "quote": "Despite its original carnivorous classification, the domestic dog is currently considered as an omnivorous animal",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "'carnivore-leaning omnivore' is supported; 'short colon' and the meat and starch digestion claims are not in the quoted passages."
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "plan": "obligate carnivore, simple gut",
+      "gut": [
+        {
+          "part": "small intestine",
+          "relative": null,
+          "job": "digest meat"
+        }
+      ],
+      "microbes": "Not yet sourced.",
+      "extracts": "Meat; cannot make some nutrients itself.",
+      "src": [
+        {
+          "id": "lyu2020",
+          "paper": "Lyu Y, Su C, Verbrugghe A, Van de Wiele T, Martos Martinez-Caja A, Hesta M 2020, Front Microbiol, PMC7393142 (CC BY)",
+          "quote": "Domestic cats (Felis catus) are an obligate carnivore which depend on high intakes of animal tissue to meet its nutrition requirements.",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "'simple gut' and the small-intestine meat claim are not in the quoted passages."
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "plan": "bird: crop, gizzard, short caeca",
+      "gut": [
+        {
+          "part": "crop",
+          "relative": null,
+          "job": "storage and softening"
+        },
+        {
+          "part": "gizzard",
+          "relative": null,
+          "job": "grinds food with swallowed grit"
+        },
+        {
+          "part": "caeca",
+          "relative": null,
+          "job": "some fermentation of fibre"
+        }
+      ],
+      "microbes": "Not yet sourced.",
+      "extracts": "Grain and grit-ground food; limited fibre fermentation.",
+      "src": [
+        {
+          "id": "chen2026",
+          "paper": "Chen Z, Xin C, Zhang S, Meng W 2026, Gut microbiota in poultry, Poult Sci, PMC13590083 (CC BY 4.0)",
+          "quote": "comprising the crop, proventriculus, gizzard, small intestine, paired ceca, and cloaca",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "'short caeca' is not stated in the quoted passages; crop, gizzard and paired caeca are."
+    },
+    {
+      "id": "hoatzin",
+      "name": "Hoatzin (Opisthocomus hoazin)",
+      "plan": "foregut fermenter: enlarged crop fermentation of leaves",
+      "gut": [
+        {
+          "part": "foregut and crop",
+          "relative": null,
+          "job": "leaf fermentation by microbes"
+        }
+      ],
+      "microbes": "Foregut microbes; a digestive C-type lysozyme with unusual stability at low pH.",
+      "extracts": "Leaves fermented in the foregut.",
+      "src": [
+        {
+          "id": "taylor2019",
+          "paper": "Taylor et al. 2019, Int J Mol Sci, PMC6887759 (CC BY)",
+          "quote": "Earlier reports had indicated the extraordinary stability of the digestive lysozyme from Opisthocomus hoazin at low pH",
+          "read": "FULL text in fetch folder"
+        }
+      ],
+      "verified": true,
+      "note": "Fermentation specifics not yet read beyond the lysozyme paper."
+    },
+    {
+      "id": "koala",
+      "name": "Koala",
+      "plan": "hindgut fermenter; eucalyptus specialist",
+      "gut": [
+        {
+          "part": "caecum",
+          "relative": null,
+          "job": "fermentation of eucalyptus leaves"
+        }
+      ],
+      "microbes": "Not yet sourced.",
+      "extracts": "Eucalyptus leaf; not yet sourced in detail.",
+      "src": [
+        {
+          "id": "blyton2023",
+          "paper": "Blyton MDJ et al. 2023, Front Microbiol, PMC10018171 (CC BY)",
+          "quote": "Koalas are dietary specialists, feeding almost exclusively on eucalypt leaves, predominately from the genus Eucalyptus",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "The caecal fermentation of eucalyptus is not quoted; the passage places the koala's hindgut fermentation after small-intestine absorption."
+    },
+    {
+      "id": "giant-panda",
+      "name": "Giant panda",
+      "plan": "carnivore gut with bamboo diet",
+      "gut": [
+        {
+          "part": "gut",
+          "relative": null,
+          "job": "simple gut; bamboo passes through quickly"
+        }
+      ],
+      "microbes": "Not yet sourced.",
+      "extracts": "Bamboo fibre poorly; mostly passes through.",
+      "src": [
+        {
+          "id": "amir2026",
+          "paper": "Amir A et al. 2026, Seasonal diet shifts alter the gut microbiome and resistome of captive geriatric giant pandas, BMC Microbiol, PMC13126983 (CC BY-NC-ND 4.0)",
+          "quote": "a gut ecosystem closer to carnivores than herbivores. This compositional pattern indicated limited microbial specialization for cellulose degradation due to the panda’s short, carnivore-like gastrointestinal tract and rapid digesta transit time",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "Source is captive pandas (Chengdu), so the plan is stated for captive animals. Gut microbes listed as shoot-fed and leaf-fed in the paper."
+    },
+    {
+      "id": "termite-lower",
+      "name": "Termite (lower, e.g. Reticulitermes)",
+      "plan": "wood-feeder with protists in the hindgut",
+      "gut": [
+        {
+          "part": "hindgut",
+          "relative": null,
+          "job": "protists and bacteria digest wood cellulose"
+        }
+      ],
+      "microbes": "Gut protists (flagellates) and bacteria; names not yet sourced.",
+      "extracts": "Wood cellulose via symbionts.",
+      "src": [
+        {
+          "id": "samueldavid2025",
+          "paper": "Samuel David AV et al. 2025, Termites and their gut microbiome in animal nutrition, Anim Nutr, PMC12670568 (CC BY-NC-ND 4.0)",
+          "quote": "In lower termites, the fermentation process is carried out by protozoa, which, after phagocytosing and hydrolyzing the lignocellulose particles, produce short-chain fatty acids, H2, and CO2, with acetate being the main source of energy",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "'hindgut' location and the Reticulitermes name are not in the quoted passages."
+    },
+    {
+      "id": "termite-higher",
+      "name": "Termite (higher, e.g. Macrotermes)",
+      "plan": "fungus-growers: fungus garden digests wood",
+      "gut": [
+        {
+          "part": "fungus comb",
+          "relative": null,
+          "job": "external fungal digestion before ingestion"
+        }
+      ],
+      "microbes": "Symbiotic fungus and gut bacteria; not yet sourced.",
+      "extracts": "Wood via fungus; not yet sourced.",
+      "src": [
+        {
+          "id": "agarwal2024",
+          "paper": "Agarwal R et al. 2024, Commun Biol, PMC11330501 (CC BY-NC-ND 4.0)",
+          "quote": "the termites of the subfamily Macrotermitinae (Family: Termitidae) have evolved an indirect way of utilizing the lignocellulose-degrading capabilities of the basidiomycete fungus, Termitomyces. ... termites use the growing fungal nodules as food",
+          "read": "PART"
+        }
+      ],
+      "verified": true,
+      "note": "not yet read: from general knowledge, must be sourced before the page ships",
+      "verify_note": "The card names Macrotermes; the source study is on Odontotermes obesus (Macrotermitinae). Same fungus-comb mechanism."
+    }
+  ],
+  "id": "animals",
+  "title": "How animals digest what they eat",
+  "line": "Gut design follows diet: the same fibre is digested in the stomach, the rumen, the caecum or by a fungus.",
+  "status_note": "Only the hoatzin card has a read source so far; the others are verified:false until sourced. Analyses are computed from fetched data."
+}

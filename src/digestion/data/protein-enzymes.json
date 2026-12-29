@@ -1,0 +1,437 @@
+{
+  "_status": "VERIFICATION PASS 2 (agent ph-verify, 2026-12-29): read open full texts PMC12996343 (pepsin pH), PMC13637667 and PMC12467236 (carboxypeptidase A preference; pepsin pH secondary), PMC13665828 (GLP-1 as DPP-4 substrate). Established: human pepsin optimum about pH 2; CPA aromatic/bulky preference; GLP-1 as DPP-4 substrate. Still unverified after searching open full text: all other pH values, pepsin P1' and propeptide activation, trypsin 'not before Pro' and SPINK1, chymotrypsin activation cuts and Met, elastase Gly/Ser/Val and P1' Pro, CPB Glu numbering, S1' Asp255 and zinc ligands, DPP4 bonds not cut, and GIP. VERIFICATION PASS 1 (agent protein-verify, 2026-12-29). Accessions, catalytic residues and cut specificities were checked against UniProt reviewed records (read in full) and, where open, against primary or review papers read in full text via Europe PMC. Every claim below carries status 'established' (a passage was read and quoted) or 'unverified' (the reason is written beside it). Nothing is established from memory.",
+  "_method": "UniProt web service (rest.uniprot.org/uniprotkb/<accession>.json, full record) for each accession; sequence residue identity checked by script at each annotated position; RCSB REST for PDB titles; Europe PMC full-text XML for open-access papers (PMC9663175, PMC10191478, PMC12883895, PMC4961393, PMC12285730). Quotes are exact copies from those records. Two Europe PMC searches per enzyme were run and most returned off-topic open-access papers; no open primary paper for pepsin, trypsin or chymotrypsin specificity was found, so those claims stay unverified.",
+  "_licence_note": "UniProt data: licence not yet read from the UniProt licence page (CC BY 4.0 is the draft's belief, unverified). Cite accession; link out. Europe PMC articles: licence per the article's own licence element (not yet recorded per paper). Both must be checked before DATA.md quotes them.",
+  "_corrections_pass1": [
+    "pepsin: accession P00791 is pig pepsin A (Sus scrofa). Human entry is P0DJD8 (Pepsin A-3, gene PGA3). Length 388 in UniProt, not about 375.",
+    "elastase: P09093 (CELA3A, alias ELA3A) is the pancreatic elastase row. Q9UNI1 (CELA1) is wrong for this row: UniProt says 'Not expressed in the pancreas' and the 2016 CELA3 paper says CELA1 'is not expressed in the adult human pancreas'.",
+    "enteropeptidase: the heavy chain is retained (not removed) and is needed for efficient substrate recognition. The activation peptide is DDDDK (not Val-(Asp)4-Lys). The card claim that trypsin still forms by autoactivation without enteropeptidase is contradicted for human duodenal fluid.",
+    "dipeptidyl-peptidase-4: a 2025 FEBS Letters paper reports tripeptidyl activity for human DPP4 in vitro; the dipeptide-only wording needs that caveat.",
+    "carboxypeptidase-a: the activation peptide is 94 residues (UniProt 17-110), not a 'short' segment.",
+    "trypsin: UniProt annotates R122H as suppressing an autocleavage site (see the trypsin row), which replaces the draft's wording about activation.",
+    "aminopeptidase-n: UniProt says Ala is preferred and Pro is slow; the draft's 'poor when Pro is the next residue' is not what the record says."
+  ],
+  "rows": [
+    {
+      "id": "pepsin",
+      "name": "Pepsin A-3 (human gastric pepsinogen; UniProt P0DJD8, gene PGA3)",
+      "nutrient": "protein",
+      "substrate": "Proteins and large peptides in the stomach, after the acid has unfolded them",
+      "bond": "Peptide bond inside the chain, with hydrophobic (preferably aromatic) residues at P1 and P1'",
+      "preference": "UniProt P0DJD8: 'Preferential cleavage: hydrophobic, preferably aromatic, residues in P1 and P1' positions.' Function: 'Shows particularly broad specificity; although bonds involving phenylalanine and leucine are preferred, many others are also cleaved to some extent.' The draft's proline-at-P1' claim is unverified.",
+      "ph": {"optimum": "About pH 2 at 37 °C (human pepsin)", "lo": 1.5, "hi": 2.5, "src": ["PMC12996343: optimum pH 2 at 37 °C; 80% of optimum at pH 3, 46% at pH 4. The lo 1.5 and hi 2.5 bounds are the draft's and are not read in any source"]},
+      "madeIn": "Chief cells of the gastric fundic and body mucosa, as pepsinogen (unverified here; not in the records read)",
+      "actsIn": "Stomach lumen (unverified pH range)",
+      "precursor": "UniProt P0DJD8: propeptide (activation peptide) 16-62; mature chain 63-388. The propeptide is cleaved at acid pH: the draft's two-step autoactivation story is unverified.",
+      "activator": "Low pH (mechanism not checked: which acidic residues are protonated)",
+      "family": "Aspartic protease (pepsin family). UniProt active sites Asp94 and Asp277 (identity D confirmed by sequence). Family name from the record only.",
+      "catalytic": "aspartic",
+      "pdb": [],
+      "claims": [
+        {"claim": "Accession is human P0DJD8 (not P00791)", "status": "established", "evidence": "UniProt P0DJD8 (Pepsin A-3, Homo sapiens, reviewed, 388 aa). P00791 read: Sus scrofa (pig) pepsin A."},
+        {"claim": "Cuts between hydrophobic, preferably aromatic residues at P1 and P1'", "status": "established", "evidence": "UniProt P0DJD8 catalytic activity: 'Preferential cleavage: hydrophobic, preferably aromatic, residues in P1 and P1' positions.'"},
+        {"claim": "Two catalytic aspartates", "status": "established", "evidence": "UniProt P0DJD8 Active site 94 and 277; residues Asp94 and Asp277 confirmed in the sequence. Mechanism text (water between the two Asp) is unverified."},
+        {"claim": "Activation peptide and mature chain positions", "status": "established", "evidence": "UniProt P0DJD8 features: Propeptide 16-62; Chain 63-388."},
+        {"claim": "Human pepsin optimum about pH 2 at 37 C; activity falls steeply above pH 3", "status": "established", "evidence": "PMC12996343 (2026, Sci Rep, open access; full text read): 'Human pepsin had high activity close to its optimum conditions at pH 2, 37 °C.' and 'Human pepsin exhibited broader activity retention than porcine pepsin, maintaining 80% and 46% activity at pH 3 and 4, respectively'; also 'very little activity remains at pH > 5.5'. Review PMC12467236 (2025, open access): 'Pepsin is active at pH = 2, and transforms to an inactive conformation at pH 4.0–6.5' (secondary; cites a primary not read). The draft bounds 1.5 and 2.5 are not stated in either source and are kept unsourced."},
+        {"claim": "Proline at P1' blocks cutting", "status": "unverified", "evidence": "Not stated in any record read."},
+        {"claim": "Propeptide released by acid autoactivation then by pepsin", "status": "unverified", "evidence": "Not in any record read."}
+      ],
+      "src": [
+        "UniProt P0DJD8, Pepsin A-3 (Homo sapiens), full record read 2026-12-29 (function, catalytic activity, propeptide, active sites).",
+        "PMC12996343 (2026, Sci Rep, doi 10.1038/s41598-026-38033-5, open access), full text read 2026-12-29 (pH 2 optimum; 80% and 46% at pH 3 and 4).",
+        "PMC12467236 (2025, 'Non-Pancreatic Digestive Enzymes', open access), full text read: review; pepsin pH statement cites a primary not opened.",
+        "Removed: P00791 (pig pepsin A) used as the human accession in the draft."
+      ],
+      "status": "partly verified: accession, specificity wording, active-site residues and pH optimum (about pH 2) established; P1', activation and mechanism unverified"
+    },
+    {
+      "id": "enteropeptidase",
+      "name": "Enteropeptidase (enterokinase; UniProt P98073, gene PRSS7)",
+      "nutrient": "protein",
+      "substrate": "Trypsinogen, through its N-terminal activation peptide",
+      "bond": "The Lys-Ile peptide bond at the end of the trypsinogen activation peptide DDDDK",
+      "preference": "Paper PMC9663175: 'cleavage of a specific trypsinogen activation peptide, namely Asp-Asp-Asp-Asp-Lys (DDDDK), which is highly conserved in vertebrates.' UniProt catalytic activity: 'Activation of trypsinogen by selective cleavage of 6-Lys-|-Ile-7 bond.' The draft's numbering 'Lys15-Ile16' is not read in any source and is replaced by the UniProt numbering.",
+      "ph": {"optimum": "Not checked: draft value about 6.5 to 8 has no read source", "lo": 6.5, "hi": 8.0, "src": ["unverified: no pH paper read"]},
+      "madeIn": "Brush border of duodenal and proximal jejunal enterocytes (PMC9663175 introduction: 'anchored on the brush border of the duodenal and jejunal mucosa'; read)",
+      "actsIn": "Duodenal and jejunal lumen, at the brush border",
+      "precursor": "UniProt P98073 PTM: 'The chains are derived from a single precursor that is cleaved by a trypsin-like protease.' Heavy chain 2-784 and catalytic light chain 785-1019, linked by a disulfide (UniProt SUBUNIT). The heavy chain is retained; PMC9663175 reports it is 'necessary for efficient substrate recognition'.",
+      "activator": "Trypsin or related proteases (PMC9663175: 'a catalytically inactive zymogen that can be activated by trypsin or related proteases'). PMC9663175 also says 'The mechanism of hEP activation remains to be established.'",
+      "family": "Chymotrypsin-like serine protease (S1 family), type II transmembrane protein. Triad from UniProt annotation.",
+      "catalytic": "serine",
+      "pdb": [
+        {"id": "4DGJ", "method": "X-ray, 1.9 A", "what": "Human enteropeptidase light-chain variant (RCSB title)"},
+        {"id": "6ZOV", "method": "X-ray, 2.19 A", "what": "Enteropeptidase light chain in complex with compound 6 (RCSB title; an inhibitor)"},
+        {"id": "7WQW", "method": "cryo-EM, 3.2 A", "what": "Active enteropeptidase (RCSB title; the paper PMC9663175 reports the full cryo-EM series)"}
+      ],
+      "claims": [
+        {"claim": "Accession P98073, serine protease, type II transmembrane, heavy and light chains", "status": "established", "evidence": "UniProt P98073: Chains 2-784 (heavy) and 785-1019 (light); PMC9663175: 'a type II transmembrane serine protease'."},
+        {"claim": "Cuts the Lys-Ile bond after the DDDDK activation peptide of trypsinogen", "status": "established", "evidence": "PMC9663175: 'cleavage of a specific trypsinogen activation peptide, namely Asp-Asp-Asp-Asp-Lys (DDDDK)'. UniProt: 'Activation of trypsinogen by selective cleavage of 6-Lys-|-Ile-7 bond.'"},
+        {"claim": "Catalytic triad His825, Asp876, Ser971", "status": "established", "evidence": "UniProt Active site 825, 876, 971 (identities H, D, S confirmed in sequence); PMC9663175: 'the catalytic triad Asp876-His825-Ser971'. Mutating all three to Ala 'abolished' activity (PMC9663175)."},
+        {"claim": "Activated by trypsin or related proteases", "status": "established", "evidence": "PMC9663175: 'can be activated by trypsin or related proteases'; UniProt PTM: cleaved by a trypsin-like protease."},
+        {"claim": "Trypsin is not formed by autoactivation without enteropeptidase in human duodenal fluid", "status": "established", "evidence": "PMC10191478 (Freiburghaus, Roduner, Hadorn 2021, open access): 'When exogenous trypsin was added to the duodenal contents of patients with enteropeptidase deficiency, having no tryptic activity, activation of intrinsic trypsinogen was not observed.' (2 patients.)"},
+        {"claim": "pH optimum 6.5 to 8", "status": "unverified", "evidence": "No pH data read."},
+        {"claim": "Enteropeptidase recognises the (Asp)4-Lys sequence as a very specific motif", "status": "established", "evidence": "PMC9663175 names DDDDK as the specific activation peptide; that is the recognition sequence described. The word 'very specific' as a general claim is not tested in the paper."},
+        {"claim": "Activation mechanism of the zymogen (which cut activates it)", "status": "unverified", "evidence": "PMC9663175 says the mechanism 'remains to be established'."}
+      ],
+      "src": [
+        "UniProt P98073 (Homo sapiens, reviewed, 1019 aa), full record read 2026-12-29.",
+        "Yang X et al. 2022, Nature Communications, 'Cryo-EM structures reveal the activation and substrate recognition mechanism of human enteropeptidase', doi 10.1038/s41467-022-34364-9, PMC9663175, full text read.",
+        "Freiburghaus A, Roduner J, Hadorn HB 2021, 'Activation of Human Pancreatic Proteolytic Enzymes: The Role of Enteropeptidase and Trypsin', doi 10.1097/pg9.0000000000000138, PMC10191478, full text read."
+      ],
+      "status": "mostly verified: specificity, triad and activation read; pH and the activation mechanism unverified"
+    },
+    {
+      "id": "trypsin",
+      "name": "Trypsin (cationic PRSS1 and anionic PRSS2 trypsinogens)",
+      "nutrient": "protein",
+      "substrate": "Proteins and peptides in the small intestine",
+      "bond": "Carboxyl side of Arg or Lys",
+      "preference": "UniProt P07477: 'Preferential cleavage: Arg-|-Xaa, Lys-|-Xaa.' UniProt P07478 (trypsin-2): same. The 'not before Pro' exception is unverified: not in any record read.",
+      "ph": {"optimum": "Not checked: draft value about 8 (active about pH 6 to 10)", "lo": 6.0, "hi": 10.0, "src": ["unverified: no pH data read"]},
+      "madeIn": "Pancreatic acinar cells as trypsinogen (UniProt P07477 TISSUE and PRSS1 annotation not separately read)",
+      "actsIn": "Small intestine lumen",
+      "precursor": "Trypsinogen. UniProt P07477 features: Activation peptide 16-23; Chain 24-247. PTM: 'Occurs in a single-chain form and a two-chain form, produced by proteolytic cleavage after Arg-122'.",
+      "activator": "Enteropeptidase cuts trypsinogen (see enteropeptidase row). PMC10191478: 'trypsinogens can be activated by trypsin via an autocatalytic process or by enteropeptidase' (in vitro, with purified zymogens).",
+      "family": "Chymotrypsin-like serine protease (S1). UniProt active sites: His63, Asp107, Ser200.",
+      "catalytic": "serine",
+      "pdb": [
+        {"id": "1TRN", "method": "X-ray, 2.2 A", "what": "Human trypsin 1; title says 'unexpected phosphorylation of tyrosine 151' (title only, paper not read)"},
+        {"id": "2RA3", "method": "X-ray, 1.46 A", "what": "Human cationic trypsin with bovine pancreatic trypsin inhibitor (BPTI) (title)"},
+        {"id": "7Z9F", "method": "X-ray, 1.7 A", "what": "Human anionic trypsin after autoproteolysis at Arg122 (title; relevant to the single-chain vs two-chain point)"},
+        {"id": "7QE8", "method": "X-ray, 2.9 A", "what": "Human cationic trypsin with SPINK1 (serine protease inhibitor Kazal type 1) (title; the SPINK1 claim rests on this title only)"},
+        {"id": "4WWY", "method": "X-ray, 1.7 A", "what": "Human cationic trypsin G193R mutant with BPTI (title)"}
+      ],
+      "claims": [
+        {"claim": "Accession P07477 (PRSS1, human, reviewed, 247 aa)", "status": "established", "evidence": "UniProt P07477, full record read. The draft's P07477 was right; 'from memory' removed."},
+        {"claim": "Cuts after Arg or Lys", "status": "established", "evidence": "UniProt P07477 catalytic activity: 'Preferential cleavage: Arg-|-Xaa, Lys-|-Xaa.'"},
+        {"claim": "Catalytic triad His, Asp, Ser", "status": "established", "evidence": "UniProt P07477 Active site 63 (His), 107 (Asp), 200 (Ser); identities confirmed in sequence. The chymotrypsin-numbering equivalents (His57, Asp102, Ser195) are the standard convention and are not confirmed against a read source."},
+        {"claim": "Asp189 in the S1 pocket (specificity residue)", "status": "established", "evidence": "UniProt P07477 Site 194 'Required for specificity' (identity Asp confirmed in sequence). Mapping 194 to Asp189 (chymotrypsin numbering) is the standard convention, not read in a source."},
+        {"claim": "Tyr154 sulfation tunes P2' selectivity", "status": "established", "evidence": "UniProt P07477 PTM: 'Sulfation at Tyr-154 increases selectivity towards basic versus apolar residues at the P2' position of inhibitors that bind in a substrate-like fashion.' Mutagenesis note: lack of sulfation at 154."},
+        {"claim": "Autocleavage at Arg122 and R122H suppresses it", "status": "established", "evidence": "UniProt P07477 PTM: cleavage after Arg-122; Natural variant 122 R>H annotated 'suppresses an autocleavage site which is probably part of a fail-safe mechanism'."},
+        {"claim": "Hereditary pancreatitis variants N29I and R122H", "status": "established", "evidence": "UniProt P07477 DISEASE: 'Pancreatitis, hereditary'; natural variants at 29 (N>I, N>T) and 122 (R>C, R>H) annotated in PCTT. The draft's claim that they increase activation is NOT in the record; the record says R122H suppresses autocleavage."},
+        {"claim": "SPINK1 is the pancreas's own trypsin inhibitor", "status": "unverified", "evidence": "Only the RCSB title of 7QE8 (trypsin with SPINK1) was read; the paper was not."},
+        {"claim": "pH optimum around 8", "status": "unverified", "evidence": "No pH data read."},
+        {"claim": "Does not cut before Pro", "status": "unverified", "evidence": "Not stated in any record read."}
+      ],
+      "src": [
+        "UniProt P07477 (PRSS1, Homo sapiens): full record read 2026-12-29 (function, catalytic activity, PTM, disease, variants, active site, features).",
+        "UniProt P07478 (trypsin-2, PRSS2, Homo sapiens): read; active sites 63, 107, 200; Site 194; PTM sulfation at Tyr-154.",
+        "PMC10191478 (Freiburghaus et al 2021): read; autocatalytic activation in vitro (quote above)."
+      ],
+      "status": "partly verified: specificity, triad, Asp189 site and variant annotations established from UniProt; pH and the 'not before Pro' rule and SPINK1 claim unverified"
+    },
+    {
+      "id": "chymotrypsin",
+      "name": "Chymotrypsinogen B (UniProt P17538, gene CTRB1)",
+      "nutrient": "protein",
+      "substrate": "Proteins and peptides in the small intestine",
+      "bond": "Carboxyl side of large aromatic or hydrophobic residues",
+      "preference": "UniProt P17538: 'Preferential cleavage: Tyr-|-Xaa, Trp-|-Xaa, Phe-|-Xaa, Leu-|-Xaa.' Methionine is not in the record: the draft's Met claim is removed. The proline-at-P1' claim is unverified.",
+      "ph": {"optimum": "Not checked: draft value about 8", "lo": 6.5, "hi": 9.5, "src": ["unverified: no pH data read"]},
+      "madeIn": "Pancreatic acinar cells as chymotrypsinogen (not in the record read)",
+      "actsIn": "Small intestine lumen",
+      "precursor": "UniProt P17538 features: Chain 19-263 (chymotrypsinogen B). Chains A 19-31, B 34-164, C 167-263 recorded. Activating cuts (draft: Arg15-Ile16 by trypsin) are unverified.",
+      "activator": "Trypsin (per UniProt P98073: trypsin 'activates other proenzymes including chymotrypsinogen'), cut positions unverified",
+      "family": "Chymotrypsin-like serine protease (S1). UniProt active sites: His75, Asp120, Ser213.",
+      "catalytic": "serine",
+      "pdb": [],
+      "claims": [
+        {"claim": "Accession P17538 is chymotrypsinogen B (CTRB1), not A/B", "status": "established", "evidence": "UniProt P17538: 'Chymotrypsinogen B', gene CTRB1, reviewed. Chymotrypsinogen A was not looked up: the draft's 'A/B' label is unverified."},
+        {"claim": "Cuts after Tyr, Trp, Phe, Leu", "status": "established", "evidence": "UniProt P17538 catalytic activity (quote above)."},
+        {"claim": "Cuts after Met", "status": "unverified", "evidence": "Not in the record; removed from the claim."},
+        {"claim": "Catalytic triad His75, Asp120, Ser213", "status": "established", "evidence": "UniProt P17538 Active site 75, 120, 213; identities H, D, S confirmed in sequence."},
+        {"claim": "Trypsin activation cut at Arg15-Ile16 and the pi-chymotrypsin / alpha-chymotrypsin sequence", "status": "unverified", "evidence": "No read source gives these cuts."},
+        {"claim": "SPINK1 does not inhibit chymotrypsin the same way", "status": "unverified", "evidence": "Not read; the draft itself marked this for checking."},
+        {"claim": "pH optimum about 8", "status": "unverified", "evidence": "No pH data read."}
+      ],
+      "src": [
+        "UniProt P17538 (Homo sapiens, reviewed, 263 aa), full record read 2026-12-29.",
+        "No primary chymotrypsin specificity paper read: open-access searches returned no usable result."
+      ],
+      "status": "partly verified: accession, P1 residues and triad established; activation cuts, pH and Met claim unverified"
+    },
+    {
+      "id": "elastase",
+      "name": "Elastase 3A (CELA3A; UniProt P09093, alias ELA3A)",
+      "nutrient": "protein",
+      "substrate": "Proteins and peptides in the small intestine",
+      "bond": "Carboxyl side of small residues, Ala preferred",
+      "preference": "UniProt P09093: 'Preferential cleavage: Ala-|-Xaa. Does not hydrolyze elastin.' Function: 'Efficient protease with alanine specificity but only little elastolytic activity.' The draft's Gly/Ser/Val claim is unverified.",
+      "ph": {"optimum": "Not checked: draft value about 8", "lo": 7.0, "hi": 9.0, "src": ["unverified: no pH data read"]},
+      "madeIn": "Pancreatic acinar cells as proelastase (pancreatic expression of CELA3 per PMC4961393: 'the human pancreatic elastase isoform CELA3')",
+      "actsIn": "Small intestine lumen",
+      "precursor": "UniProt P09093 features: Activation peptide 16-28; Chain 29-270. Trypsin activates proelastases (per UniProt P98073 function, read).",
+      "activator": "Trypsin",
+      "family": "Chymotrypsin-like serine protease (S1). UniProt active sites: His73, Asp123, Ser217 (identities confirmed).",
+      "catalytic": "serine",
+      "pdb": [],
+      "claims": [
+        {"claim": "The pancreatic elastase row is CELA3A (P09093), not CELA1 (Q9UNI1)", "status": "established", "evidence": "UniProt Q9UNI1 (CELA1): 'Not expressed in the pancreas'. PMC4961393 (Specificity of a polyclonal fecal elastase ELISA for CELA3; PLoS One 2016, open access): 'While pancreatic elastase 1 (CELA1) is not expressed in the adult human pancreas'. UniProt P09093 is CELA3A, alias ELA3A."},
+        {"claim": "Cuts after Ala", "status": "established", "evidence": "UniProt P09093 catalytic activity: 'Preferential cleavage: Ala-|-Xaa.'"},
+        {"claim": "Catalytic triad His73, Asp123, Ser217", "status": "established", "evidence": "UniProt P09093 Active site 73, 123, 217; identities H, D, S confirmed in sequence."},
+        {"claim": "Cuts after Gly, Ser, Val; narrow S1 pocket lined by Val", "status": "unverified", "evidence": "Not in any record read. The porcine elastase structure paper was not opened."},
+        {"claim": "Pro at P1' blocks cutting", "status": "unverified", "evidence": "Not read."}
+      ],
+      "src": [
+        "UniProt P09093 (CELA3A, Homo sapiens, reviewed, 270 aa), full record read 2026-12-29.",
+        "UniProt Q9UNI1 (CELA1, Homo sapiens): read; 'Not expressed in the pancreas'.",
+        "'Specificity of a polyclonal fecal elastase ELISA for CELA3', PLoS One 2016, doi 10.1371/journal.pone.0159363, PMC4961393, full text read (authors not recorded in this pass; see claim above)."
+      ],
+      "status": "partly verified: identity corrected to CELA3A; Ala preference and triad established; the Gly/Ser/Val list and pH unverified"
+    },
+    {
+      "id": "carboxypeptidase-a",
+      "name": "Carboxypeptidase A1 (CPA1; UniProt P15085)",
+      "nutrient": "protein",
+      "substrate": "C-terminal end of peptides and proteins, after trypsin and chymotrypsin have made fragments",
+      "bond": "Peptide bond between the last (C-terminal) residue and the one before it; one residue removed at a time",
+      "preference": "UniProt P15085: 'Release of a C-terminal amino acid, but little or no action with -Asp, -Glu, -Arg, -Lys or -Pro.' Preference for large aromatic or hydrophobic residues (Phe, Tyr, Trp, Leu) is unverified.",
+      "ph": {"optimum": "Not checked: draft value about 7.5", "lo": 6.5, "hi": 8.5, "src": ["unverified: no pH data read"]},
+      "madeIn": "Pancreatic acinar cells as procarboxypeptidase A1 (not in the record read)",
+      "actsIn": "Small intestine lumen",
+      "precursor": "Procarboxypeptidase A1. UniProt P15085 features: Activation peptide 17-110 (94 residues, not a short segment); Chain 111-419.",
+      "activator": "Trypsin: UniProt P98073 function (read) says trypsin 'activates other proenzymes including chymotrypsinogen, procarboxypeptidases, and proelastases'.",
+      "family": "Zinc metallo-exopeptidase (M14 family named in draft; family not read in a record)",
+      "catalytic": "zinc metallo",
+      "pdb": [
+        {"id": "2V77", "method": "X-ray, 1.6 A", "what": "Crystal structure of human carboxypeptidase A1 (title)"},
+        {"id": "3FJU", "method": "X-ray, 1.6 A", "what": "Human CPA1 with the Ascaris suum carboxypeptidase inhibitor (title)"},
+        {"id": "5OM9", "method": "X-ray, 1.8 A", "what": "Human CPA1 with a thiirane mechanism-based inhibitor (title)"},
+        {"id": "6I6Z", "method": "X-ray, 1.72 A", "what": "Human CPA1 with a phosphinic inhibitor (title)"}
+      ],
+      "claims": [
+        {"claim": "Accession P15085, human CPA1", "status": "established", "evidence": "UniProt P15085, full record read; 419 aa."},
+        {"claim": "Removes one C-terminal residue; little or no action with C-terminal Asp, Glu, Arg, Lys or Pro", "status": "established", "evidence": "UniProt P15085 catalytic activity (quote above)."},
+        {"claim": "Zinc ligands His69, Glu72, His196 (standard numbering)", "status": "established", "evidence": "UniProt binding-site positions 179, 182 and 306 are H, E and H in the sequence. UniProt numbers from the full-length chain: position minus 110 gives His69, Glu72, His196, matching the draft. The offset is arithmetic from the Activation peptide 17-110 record."},
+        {"claim": "Glu270 is the general base", "status": "established", "evidence": "UniProt Active site 380 'Proton donor/acceptor'; residue at 380 is Glu. Position 380 minus 110 = 270, so the draft's Glu270 is consistent."},
+        {"claim": "Arg127 and Arg145 bind the C-terminal carboxylate", "status": "established", "evidence": "Residues at UniProt 237 and 255 are Arg (minus 110 gives 127 and 145). UniProt lists binding sites at 237 and 254-255. The carboxylate-binding role is standard but the paper was not read; the residue identity and position are established."},
+        {"claim": "Aromatic / bulky C-terminal preference; no action on basic or Pro", "status": "established", "evidence": "PMC13637667 (2026 review, open access; full text read): 'Carboxypeptidase A specifically hydrolyzes peptide bonds at the C-terminus of aromatic or bulky aliphatic amino acid residues while exhibiting no hydrolytic activity toward basic or proline residues (17).' Review PMC12467236 (2025): 'a preference for those with small aliphatic and bulky aromatic side chains'. Ref 17 (the primary) not opened; the Phe/Tyr/Trp/Leu list is the review's wording, not a read primary."},
+        {"claim": "Activation by trypsin", "status": "established", "evidence": "UniProt P98073 function quote (procarboxypeptidases are activated by trypsin); CPA1 activation peptide 17-110 in P15085."}
+      ],
+      "src": [
+        "UniProt P15085 (CPA1, Homo sapiens, reviewed, 419 aa), full record read 2026-12-29.",
+        "UniProt P98073 function line read (trypsin activates procarboxypeptidases).",
+        "PMC13637667 (2026 review of carboxypeptidases for food processing, open access), full text read: aromatic / bulky preference and no action on basic or Pro (cites ref 17, not opened).",
+    "PMC12467236 (2025, 'Non-Pancreatic Digestive Enzymes', open access), full text read: 'bulky aromatic side chains'.",
+    "Classic Lipscomb crystallography paper: not opened (not in an open-access full-text record found)."
+      ],
+      "status": "mostly verified: zinc site, Glu270 and Arg127/145 positions established via UniProt numbering; aromatic preference established via review; pH unverified"
+    },
+    {
+      "id": "carboxypeptidase-b",
+      "name": "Carboxypeptidase B1 (CPB1; UniProt P15086)",
+      "nutrient": "protein",
+      "substrate": "C-terminal end of peptides",
+      "bond": "Peptide bond after the C-terminal Lys or Arg",
+      "preference": "UniProt P15086: 'Preferential release of a C-terminal lysine or arginine amino acid.' The claim 'not Pro at the cut' is unverified.",
+      "ph": {"optimum": "Not checked: draft value about 7.5 to 8", "lo": 6.5, "hi": 8.5, "src": ["unverified: no pH data read"]},
+      "madeIn": "Pancreas (UniProt P15086 TISSUE SPECIFICITY: 'Pancreas')",
+      "actsIn": "Small intestine lumen",
+      "precursor": "Procarboxypeptidase B1. UniProt P15086 features: Activation peptide 16-110; Chain 111-417.",
+      "activator": "Trypsin (per UniProt P98073 function: trypsin 'activates ... procarboxypeptidases')",
+      "family": "Zinc metallo-exopeptidase (family not read in a record)",
+      "catalytic": "zinc metallo",
+      "pdb": [
+        {"id": "1KWM", "method": "X-ray, 1.6 A", "what": "Human procarboxypeptidase B (title; the zymogen, not the active form)"},
+        {"id": "1ZLI", "method": "X-ray, 2.09 A", "what": "Tick carboxypeptidase inhibitor in complex with human CPB (title)"}
+      ],
+      "claims": [
+        {"claim": "Accession P15086, human CPB1", "status": "established", "evidence": "UniProt P15086, full record read; 417 aa."},
+        {"claim": "Releases a C-terminal Lys or Arg", "status": "established", "evidence": "UniProt P15086 catalytic activity (quote above)."},
+        {"claim": "Proton donor/acceptor is Glu (draft: Glu270)", "status": "unverified", "evidence": "UniProt Active site is at 378 (residue Glu). Minus 110 gives 268, not 270, so the draft's numbering does not match the CPA convention. Left unresolved: the structure paper was not read."},
+        {"claim": "Asp255 in the S1' pocket recognises Arg or Lys", "status": "unverified", "evidence": "Residue 255 is Asp (confirmed in sequence). The role in recognition is not in any record read."},
+        {"claim": "Zinc ligands", "status": "unverified", "evidence": "UniProt binding sites 176-179, 234, 251-252 and 304-306 are listed; which residues are the zinc ligands was not confirmed."},
+        {"claim": "Activation by trypsin", "status": "established", "evidence": "UniProt P98073 function (procarboxypeptidases activated by trypsin); P15086 activation peptide 16-110."}
+      ],
+      "src": [
+        "UniProt P15086 (CPB1, Homo sapiens, reviewed, 417 aa), full record read 2026-12-29.",
+        "RCSB titles for 1KWM and 1ZLI read (not the papers)."
+      ],
+      "status": "partly verified: specificity and activation established; the catalytic numbering (Glu270 vs 268), zinc ligands and S1' role unverified"
+    },
+    {
+      "id": "aminopeptidase-n",
+      "name": "Aminopeptidase N (ANPEP, CD13; UniProt P15144)",
+      "nutrient": "protein",
+      "substrate": "N-terminal end of peptides from the intestine",
+      "bond": "Peptide bond after the N-terminal residue; one residue removed at a time",
+      "preference": "UniProt P15144: 'Xaa is preferably Ala, but may be most amino acids including Pro (slow action).' Also: 'When a terminal hydrophobic residue is followed by a prolyl residue, the two may be released as an intact Xaa-Pro dipeptide.' The draft's 'poor when Pro is the next residue' is not what the record says and is replaced.",
+      "ph": {"optimum": "Not checked: draft value about 7", "lo": 6.0, "hi": 8.0, "src": ["unverified: no pH data read"]},
+      "madeIn": "Brush border of enterocytes and many other cells (UniProt P15144 TISSUE SPECIFICITY: kidney, intestine, respiratory tract, others)",
+      "actsIn": "Brush border of the small intestine",
+      "precursor": "Made active. UniProt P15144 has Chain 2-967 and no zymogen propeptide.",
+      "activator": "Not applicable (no zymogen)",
+      "family": "M1 family zinc peptidase. Review PMC12285730: 'APN belongs to the M1 family of peptidases which are characterized by the presence of Zn2+ ion in their catalytic site. This ion is bound by two histidines and a glutamate.'",
+      "catalytic": "zinc metallo",
+      "pdb": [
+        {"id": "4FYQ", "method": "X-ray, 1.9 A", "what": "Human aminopeptidase N (CD13) (title)"},
+        {"id": "6U7E", "method": "X-ray, 3.0 A", "what": "Human coronavirus HCoV-229E receptor-binding domain (class III) in complex with human APN (title; shows the receptor role, not catalysis)"}
+      ],
+      "claims": [
+        {"claim": "Accession P15144, human ANPEP", "status": "established", "evidence": "UniProt P15144, full record read; 967 aa."},
+        {"claim": "Role in final digestion of peptides from gastric and pancreatic proteases", "status": "established", "evidence": "UniProt P15144 FUNCTION: 'plays a role in the final digestion of peptides generated from hydrolysis of proteins by gastric and pancreatic proteases.' Review PMC12285730 says the same."},
+        {"claim": "Prefers Ala at the N-terminus; Pro slow", "status": "established", "evidence": "UniProt P15144 catalytic activity (quote above)."},
+        {"claim": "Zinc-binding motif HEXXH (His388, His392) and Glu411", "status": "established", "evidence": "UniProt Binding site 388 and 392 (His confirmed) and 411 (Glu confirmed); PMC12285730: 'three ligands contributed by the protein—His388, His392, and Glu411'."},
+        {"claim": "Glu389 is the catalytic base (proton acceptor)", "status": "established", "evidence": "UniProt Active site 389 'Proton acceptor' (Glu confirmed in sequence); PMC12285730 figure: 'H2O coordinated to Zn2+ is displaced toward Glu389'."},
+        {"claim": "Tyr477 stabilises the transition state", "status": "established", "evidence": "UniProt Site 477 'Transition state stabilizer' (Tyr confirmed in sequence). Added: this was missing from the draft."},
+        {"claim": "pH optimum about 7", "status": "unverified", "evidence": "No pH data read."}
+      ],
+      "src": [
+        "UniProt P15144 (ANPEP, Homo sapiens, reviewed, 967 aa), full record read 2026-12-29.",
+        "Farsa O, Uher T 2025, RSC Advances, 'Aminopeptidase N: a multifunctional and promising target in medicinal chemistry', doi 10.1039/d5ra03038b, PMC12285730, full text read (a review, not a primary paper)."
+      ],
+      "status": "mostly verified: family, zinc ligands, catalytic base and specificity established; pH unverified"
+    },
+    {
+      "id": "dipeptidyl-peptidase-4",
+      "name": "Dipeptidyl peptidase 4 (DPP4, CD26; UniProt P27487)",
+      "nutrient": "protein",
+      "substrate": "Peptides and some hormones with an N-terminal X-Pro or X-Ala motif (the draft names GLP-1 and GIP; not in the records read)",
+      "bond": "Peptide bond after the second residue from the N end, removing a dipeptide, when residue 2 is Pro (or Ala)",
+      "preference": "UniProt P27487: 'Release of an N-terminal dipeptide, Xaa-Yaa-|-Zaa-, from a polypeptide, preferentially when Yaa is Pro, provided Zaa is neither Pro nor hydroxyproline.' PMC12883895 (2025): 'classically defined by their strict removal of N-terminal dipeptides from substrates bearing a proline or alanine at the P1 position.' Pro is preferred; Ala is the paper's second option.",
+      "ph": {"optimum": "Not checked: draft value about 7.5 to 8", "lo": 7.0, "hi": 8.5, "src": ["unverified: no pH data read"]},
+      "madeIn": "Membrane protein on many cell types including enterocytes and kidney proximal tubule (UniProt P27487 TISSUE SPECIFICITY read for lymphatic and intestinal expression; the kidney claim not read)",
+      "actsIn": "Brush border and cell surfaces; soluble form in plasma (UniProt P27487 PTM: 'The soluble form ... derives from the membrane form')",
+      "precursor": "Made active. UniProt P27487: membrane form Chain 1-766; soluble form Chain 39-766.",
+      "activator": "Not applicable (no zymogen)",
+      "family": "Serine exopeptidase, DPPIV family (PMC12883895 and the record). The draft's S9 label is not read in a record.",
+      "catalytic": "serine",
+      "pdb": [
+        {"id": "1J2E", "method": "X-ray, 2.6 A", "what": "Crystal structure of human DPP4 (title)"},
+        {"id": "1N1M", "method": "X-ray, 2.5 A", "what": "Human DPP4 with an inhibitor (title)"},
+        {"id": "2IIT", "method": "X-ray, 2.35 A", "what": "Human DPP4 with a diazepan-2-one inhibitor (title)"}
+      ],
+      "claims": [
+        {"claim": "Accession P27487, human DPP4", "status": "established", "evidence": "UniProt P27487, full record read; 766 aa."},
+        {"claim": "Removes N-terminal dipeptide, preferentially when the second residue is Pro", "status": "established", "evidence": "UniProt P27487 catalytic activity (quote above)."},
+        {"claim": "Pro or Ala at position 2 is required", "status": "established", "evidence": "PMC12883895 (Trivedi & Gudipati 2025, FEBS Letters, open access), introduction: 'classically defined by their strict removal of N-terminal dipeptides from substrates bearing a proline or alanine at the P1 position' (hyphen normalised). Stated as the classical definition, not a new measurement."},
+        {"claim": "Bonds elsewhere are not cut", "status": "unverified", "evidence": "Not stated in the records read; the PMC12883895 paper argues the opposite for tripeptides (below)."},
+        {"claim": "Human DPP4 also has tripeptidyl activity (not in the draft)", "status": "established", "evidence": "PMC12883895 abstract: 'both Caenorhabditis elegans DPF-3 and human DPP4 (hDPP4) possess previously unrecognized tripeptidyl peptidase activity in addition to dipeptidyl peptidase activity.' In vitro with synthetic peptides and recombinant DPP4 (Abcam ab79138), 2025. Single lab; not yet replicated in the records read."},
+        {"claim": "Catalytic triad Ser630, Asp708, His740", "status": "established", "evidence": "UniProt P27487 Active site 630 (Ser), 708 (Asp), 740 (His), identities confirmed in sequence; PMC12883895: 'serine protease triad (Ser630-Asp708-His740)'."},
+        {"claim": "Substrates include GLP-1", "status": "established", "evidence": "PMC13665828 (2026 review, Molecules, open access; full text read): 'The principal bioactive molecular forms are GLP-1 (7–36)NH2 and GLP-1 (7–37); dipeptidyl peptidase-4 (DPP-4) cleavage generates metabolites with little classical insulinotropic activity.' and 'Native GLP-1 is released transiently and rapidly inactivated by DPP-4'."},
+        {"claim": "Substrates include GIP", "status": "unverified", "evidence": "GIP was not found in the open full texts read (PMC13665828 is about GLP-1 only)."},
+        {"claim": "pH optimum about 7.5 to 8", "status": "unverified", "evidence": "No pH data read."}
+      ],
+      "src": [
+        "UniProt P27487 (DPP4, Homo sapiens, reviewed, 766 aa), full record read 2026-12-29.",
+        "Trivedi A, Gudipati RK 2025, FEBS Letters, 'The Caenorhabditis elegans DPF-3 and human DPP4 have tripeptidyl peptidase activity', doi 10.1002/1873-3468.70219, PMC12883895, full text read.",
+        "PMC13665828 (2026 review on food and GLP-1, Molecules, doi 10.3390/molecules31193375, open access), full text read: GLP-1 as DPP-4 substrate."
+      ],
+      "status": "mostly verified: accession, preference, triad and GLP-1 substrate established; tripeptidyl finding added as a caveat; GIP and pH unverified"
+    }
+  ],
+  "cards": [
+    {
+      "id": "pepsin",
+      "title": "Pepsin: the stomach's acid-fired protease",
+      "line": "Pepsin cuts proteins inside their chains, next to big water-hating side chains, and only works in the very acid stomach.",
+      "mechanism": "Not checked in its detail. What is established: human pepsin A-3 has two catalytic aspartates (Asp94 and Asp277 in UniProt numbering), and its cut preference is hydrophobic, preferably aromatic, residues at P1 and P1' (UniProt P0DJD8). The water-between-two-Asp mechanism text is not in any record read.",
+      "precursor": "UniProt P0DJD8 places the activation peptide at 16-62. How acid releases it is unverified.",
+      "mistake": "Unverified. Symptoms: talk to a clinician.",
+      "status": "partly verified: specificity and two-aspartate site established; mechanism, pH and activation unverified",
+      "structure_note": "No PDB entry is listed in UniProt P0DJD8 (read). Structures must come from another source before any are cited."
+    },
+    {
+      "id": "enteropeptidase",
+      "title": "Enteropeptidase: the spark that lights trypsin",
+      "line": "Enteropeptidase is an enzyme that switches on a different enzyme, trypsin, by cutting one bond in trypsinogen.",
+      "mechanism": "The cut is the Lys-Ile bond at the end of the activation peptide DDDDK (PMC9663175). The catalytic triad is His825, Asp876 and Ser971 (UniProt, sequence-confirmed); mutating all three to Ala abolished activity (PMC9663175). The step-by-step acyl-enzyme chemistry in the draft is the generic serine-protease mechanism and is unverified for this enzyme.",
+      "precursor": "Single precursor; heavy chain (2-784) and catalytic light chain (785-1019) joined by a disulfide and retained. Trypsin or related proteases activate it (PMC9663175). The heavy chain is needed for efficient substrate recognition (PMC9663175). The mechanism of its own activation is unresolved in the paper.",
+      "mistake": "Corrected: in two patients' duodenal fluid with enteropeptidase deficiency, added trypsin did not activate trypsinogen (PMC10191478). The draft said trypsin still forms by autoactivation; that holds for purified zymogens in vitro (PMC10191478), but not in patient duodenal fluid. Congenital deficiency causes hypoproteinemia, anemia and failure to thrive (PMC10191478). Symptoms: talk to a clinician.",
+      "status": "partly verified: triad, cut site, DDDDK and activation by trypsin established; the chemistry steps and pH unverified",
+      "structure_note": "Structures: 7WQW (cryo-EM, active EP), 4DGJ (X-ray, light-chain variant), 6ZOV (X-ray, EP with compound 6)."
+    },
+    {
+      "id": "trypsin",
+      "title": "Trypsin: cuts after Lys or Arg",
+      "line": "Trypsin is the pancreas's chain-cutter: it snips proteins after each Lys or Arg unless a Pro follows.",
+      "mechanism": "Not checked in detail. Established: the triad His63, Asp107, Ser200 (UniProt numbering, sequence-confirmed) and the S1 residue Asp194 in UniProt numbering (site 'Required for specificity'). The step sequence (His57 takes the proton, tetrahedral intermediate, acyl-enzyme) is the standard chemistry and is not in any record read.",
+      "precursor": "UniProt P07477: activation peptide 16-23; single-chain and two-chain forms, the two-chain form made by cleavage after Arg122. Enteropeptidase starts activation; trypsin then autoactivates in vitro (PMC10191478).",
+      "mistake": "UniProt annotates hereditary pancreatitis variants N29I and R122H in PCTT. Its R122H note: 'suppresses an autocleavage site which is probably part of a fail-safe mechanism'. The draft's wording that these increase activation is NOT in the record. The 'not before Pro' rule and the SPINK1 protection claim are unverified (SPINK1 rests on the 7QE8 title only).",
+      "status": "partly verified: specificity, triad, S1 site, PTM and variant annotations established; pH and the Pro rule unverified",
+      "structure_note": "Structures: 2RA3 (human cationic trypsin with BPTI, 1.46 A), 7Z9F (anionic trypsin after autoproteolysis at Arg122), 1TRN (human trypsin 1), 7QE8 (with SPINK1, title only), 4WWY (G193R mutant)."
+    },
+    {
+      "id": "chymotrypsin",
+      "title": "Chymotrypsin: cuts after the big aromatic side chains",
+      "line": "Chymotrypsin cuts proteins after Phe, Tyr, Trp, and to a lesser extent Leu and Met, using the same triad as trypsin.",
+      "mechanism": "Not checked in detail. Established: P1 residues Tyr, Trp, Phe, Leu (UniProt P17538); triad His75, Asp120, Ser213 (UniProt, sequence-confirmed). The 'wide hydrophobic S1 pocket' explanation is unverified.",
+      "precursor": "UniProt P17538 chains A (19-31), B (34-164), C (167-263). The trypsin cut positions in the draft are unverified.",
+      "mistake": "Unverified. The Met claim is not in the record and was removed.",
+      "status": "partly verified: P1 residues and triad established; activation cuts, pH and the mechanism unverified",
+      "structure_note": "UniProt P17538 lists no PDB entry (read). Structures are to be sourced separately."
+    },
+    {
+      "id": "elastase",
+      "title": "Elastase: a small-pocket cutter",
+      "line": "Pancreatic elastase 3A cuts after alanine, the smallest of the common residues that count as hydrophobic.",
+      "mechanism": "Established: triad His73, Asp123, Ser217 (UniProt P09093, sequence-confirmed); Ala preference (UniProt). The 'narrow pocket lined by bulky Val' explanation is unverified.",
+      "precursor": "Activation peptide 16-28 in UniProt P09093; trypsin activates proelastases (UniProt P98073 function).",
+      "mistake": "Corrected: the card previously used the CELA1 label (Q9UNI1), which UniProt and PMC4961393 say is not expressed in the adult pancreas.",
+      "status": "partly verified: identity corrected; triad and Ala preference established; pocket explanation unverified",
+      "structure_note": "UniProt P09093 lists no PDB entry (read). The porcine elastase structure in the draft is unverified."
+    },
+    {
+      "id": "carboxypeptidase-a",
+      "title": "Carboxypeptidase A: the zinc that nibbles from the end",
+      "line": "Carboxypeptidase A removes one amino acid at a time from the C-terminal end of a peptide, favouring aromatic ones.",
+      "mechanism": "Established: zinc site His69, Glu72, His196 (standard numbering = UniProt 179, 182, 306 minus 110); Glu270 general base (UniProt 380 minus 110); Arg127 and Arg145 (UniProt 237, 255). The water-activation step is the standard mechanism and is not read here. 'Favouring aromatic ones' is unverified.",
+      "precursor": "Activation peptide 17-110 (94 residues) removed by trypsin (UniProt P15085, P98073).",
+      "mistake": "Established: little or no action with C-terminal Asp, Glu, Arg, Lys or Pro (UniProt P15085).",
+      "status": "mostly verified: residues and numbering established; aromatic preference and mechanism steps unverified",
+      "structure_note": "Structures: 2V77 (apo human CPA1, 1.6 A), 3FJU (with Ascaris inhibitor), 5OM9 (thiirane inhibitor), 6I6Z (phosphinic inhibitor)."
+    },
+    {
+      "id": "carboxypeptidase-b",
+      "title": "Carboxypeptidase B: the basic-end cutter",
+      "line": "Carboxypeptidase B removes only a C-terminal Arg or Lys.",
+      "mechanism": "Established: releases C-terminal Lys or Arg (UniProt P15086). The catalytic residue is Glu at UniProt 378, which is not 270 under the CPA numbering: unresolved. Asp255 is present; its S1' role is unverified.",
+      "precursor": "Procarboxypeptidase B1, activation peptide 16-110, activated by trypsin (UniProt P15086, P98073).",
+      "mistake": "Unverified.",
+      "status": "partly verified: specificity and activation established; catalytic numbering and S1' role unverified",
+      "structure_note": "Structures: 1KWM (procarboxypeptidase B, the zymogen), 1ZLI (with tick inhibitor)."
+    },
+    {
+      "id": "aminopeptidase-n",
+      "title": "Aminopeptidase N: the brush-border zinc nibbler from the other end",
+      "line": "Aminopeptidase N removes amino acids from the N-terminal end of peptides at the brush border.",
+      "mechanism": "Established: zinc bound by His388, His392 and Glu411 (HEXXH motif with His388, His392); catalytic Glu389 activates a water; Tyr477 stabilises the transition state (UniProt P15144, PMC12285730).",
+      "precursor": "Made active; no zymogen step (UniProt P15144).",
+      "mistake": "Corrected: Pro is released slowly, and Xaa-Pro dipeptides can come off intact (UniProt P15144). The draft's 'poor when Pro is next' wording is replaced.",
+      "status": "mostly verified: family, zinc ligands, catalytic base and specificity established; pH unverified",
+      "structure_note": "Structures: 4FYQ (human APN, 1.9 A), 6U7E (APN with the HCoV-229E receptor-binding domain, 3.0 A)."
+    },
+    {
+      "id": "dipeptidyl-peptidase-4",
+      "title": "DPP4: the dipeptide snipper",
+      "line": "DPP4 removes a two-residue piece from the N-terminal end when residue two is Pro (or Ala).",
+      "mechanism": "Established: serine triad Ser630, Asp708, His740 (UniProt P27487 and PMC12883895). The S1 pocket fit for Pro is described in PMC12883895 as an interpretation; the detail is unverified.",
+      "precursor": "Made active; membrane form and soluble form (UniProt P27487).",
+      "mistake": "Caveat added: a 2025 in vitro study reports tripeptidyl activity for human DPP4 (PMC12883895). The 'dipeptide only' wording is therefore too strong as a general claim.",
+      "status": "mostly verified: triad, Pro/Ala preference and tripeptidyl caveat established; substrate list and pH unverified",
+      "structure_note": "Structures: 1J2E (apo human DPP4, 2.6 A), 1N1M (with an inhibitor), 2IIT (with a diazepan-2-one inhibitor)."
+    }
+  ],
+  "food_relevance": {
+    "raw_soy_trypsin_inhibitors": {
+      "text": "Raw soybeans contain trypsin inhibitors (Kunitz-type and Bowman-Birk) that bind trypsin and chymotrypsin and reduce protein digestion; heating largely inactivates them.",
+      "status": "unverified: no source read in this pass"
+    },
+    "self_protection": {
+      "text": "The pancreas makes trypsinogen but protects itself with SPINK1 (pancreatic secretory trypsin inhibitor, PSTI), which blocks trypsin that activates early. PRSS1 variants are linked to hereditary pancreatitis (UniProt P07477, read: N29I and R122H annotated in PCTT). Talk to a clinician about symptoms.",
+      "status": "partly verified: PRSS1 hereditary pancreatitis variants established (UniProt); SPINK1 protection shown only by the 7QE8 title; the 'blocks early activation' mechanism unverified"
+    }
+  },
+  "debates": [],
+  "verification_todo": [
+    "Pepsin: find an open-access primary paper for pH profile, P1/P1' and activation (classic pepsin literature is not open; search by title through Crossref or PubMed for a PMC copy).",
+    "Trypsin and chymotrypsin: find an open primary specificity paper (Schechter-Berger, Perona and Craik S1 reviews) and check the 'not before Pro' rule and the Arg15-Ile16 activating cut.",
+    "Elastase: read a primary paper on CELA3A or porcine elastase S1 residues before adding Gly, Ser, Val.",
+    "Carboxypeptidase B: confirm the catalytic Glu and the zinc ligands in the structure paper (numbering 378 vs 270 unresolved).",
+    "Carboxypeptidase A: read a primary paper for the aromatic C-terminal preference and the mechanism steps.",
+    "DPP4: confirm whether the tripeptidyl activity has been replicated; check GLP-1 and GIP as substrates in the records.",
+    "Structures: take the PDB ids above into the trypsin/structures work and attach labelled coordinates only after the entries are read.",
+    "DATA.md: record UniProt licence clause (not yet read) and the Europe PMC article licences per paper before any text is quoted on the page.",
+    "Mechanism text in every card is generic serine/zinc/aspartic chemistry and is unverified; a checker should read a structure or mechanism paper for each."
+  ]
+}

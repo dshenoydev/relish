@@ -1,0 +1,505 @@
+{
+ "id": "trypsin",
+ "name": "Trypsin",
+ "status": "established",
+ "evidence": "in vitro",
+ "claim": {
+  "said": "this is trypsin, the enzyme in your intestine that grinds up the protein amino acids in fruits so that they can get into you.",
+  "right": [
+   "Trypsin is an enzyme in your small intestine. Your pancreas makes it as an inactive form (trypsinogen) and releases it into the gut.",
+   "It does act on protein from food, which is the part of the sentence that is right."
+  ],
+  "fix": [
+   "Trypsin does not grind. It has no teeth and no muscle. It is a protease: a protein that cuts other proteins by adding one water molecule across one peptide bond. The grinding you feel is your stomach and mouth (chewing, stomach muscle), which happen before trypsin.",
+   "It cuts only one kind of bond, the peptide bond after a lysine or an arginine (the carboxyl side of those two amino acids). It does not cut every bond, and it does not release free amino acids. It leaves short chains (peptides) that are one to several amino acids long.",
+   "Free amino acids come from other enzymes that trim those short chains from the ends (carboxypeptidases and aminopeptidases). Small peptides are taken in whole by the transporter PepT1 and split inside the cell.",
+   "Trypsin itself is not absorbed. It is a protein, and it is digested like any other protein, which is why it does not survive into the blood.",
+   "Fruits hold little protein. In the USDA FoodData Central database, a raw banana holds about 1 gram of protein per 100 grams and an apple about 0.3 grams. The number is not yet read from the database (see the open item below); the figure is from memory until then.",
+   "The bulk of a fruit is water and carbohydrate (sugar and fibre). Its protein is a small part, so trypsin is a minor player for fruit compared with the proteins in meat, eggs and milk."
+  ],
+  "line": "Trypsin is a pancreatic enzyme in the small intestine. It does not grind and it does not free amino acids: it cuts protein chains after lysine or arginine, leaving peptides that other enzymes trim. Most fruit contains little protein."
+ },
+ "open": [
+  {
+   "status": "open",
+   "what": "Exact FoodData Central values for banana and apple (protein per 100 g). The FoodData Central API returned OVER_RATE_LIMIT on 29 Dec; the figures in the text are unverified until read.",
+   "who": "trypsin session, retry later"
+  }
+ ],
+ "steps": [
+  {
+   "id": "pro-enzyme",
+   "title": "Made as a sleeping form",
+   "line": "The pancreas makes trypsinogen, an inactive chain. Its front end (residues 1 to 15 in the chymotrypsin-style numbering) would block the active site if it were switched on early.",
+   "detail": "Human trypsinogen is cut by enteropeptidase, a protease on the gut-wall surface, after lysine 15. The cut removes the short front piece, and the new front end, starting at isoleucine 16, slides into a pocket and pairs with Asp194. Only then is the active site ordered. Once some trypsin exists, it cuts more trypsinogen (autoactivation). The cut site is documented in the MEROPS S1 family summary and the UniProt entry for human PRSS1."
+  },
+  {
+   "id": "binding",
+   "title": "Binding: the lysine goes into the pocket",
+   "line": "The substrate's chain lies in a groove beside the active site. Its lysine or arginine side chain is pulled down into a pocket.",
+   "detail": "The pocket is called S1. Its floor is Asp189, whose carboxylate (negatively charged) forms a salt bridge with the positive end of lysine or arginine. That is why trypsin picks only these two (not glycine, not proline). The main chain of the substrate pairs with the enzyme's Ser214 to Trp215 stretch, like two strands of a zip, which orients the bond."
+  },
+  {
+   "id": "attack",
+   "title": "Attack: the serine oxygen strikes the bond",
+   "line": "His57 pulls a proton off Ser195, and the Ser195 oxygen attacks the carbon of the peptide bond.",
+   "detail": "The three-residue catalytic triad (Ser195, His57, Asp102) works as a relay. Asp102 holds His57 in the right tilt, so His57 can take the proton from the serine hydroxyl. The now-bare serine oxygen is a strong nucleophile (it wants a positive charge), and it bonds to the carbonyl carbon of the bond being cut."
+  },
+  {
+   "id": "tetrahedral",
+   "title": "The first tetrahedral intermediate",
+   "line": "The carbon now has four partners instead of three, and its oxygen carries a negative charge held in the oxyanion hole.",
+   "detail": "The oxyanion hole is two backbone N-H groups, from Gly193 and Ser195, which point into the active site and donate hydrogen bonds to the negative oxygen. This stabilises the high-energy state; it is the main reason the enzyme speeds up the reaction by something like a million-fold over the uncatalysed bond. In the chymotrypsin-family numbering this is the same hole in every member."
+  },
+  {
+   "id": "acyl",
+   "title": "The acyl-enzyme: half the cut is done",
+   "line": "The peptide bond after the lysine breaks. The half that starts with the next residue leaves as a free amine; the lysine half stays on the serine as an ester.",
+   "detail": "His57 gives its proton to the nitrogen of the next residue, which is leaving, so it departs as a free amine. The chain that stays behind, ending in the lysine, is now bonded to Ser195 through an ester. Structure 1HAX in this dataset freezes this state in elastase (a close cousin): the chain is still joined to the serine."
+  },
+  {
+   "id": "water",
+   "title": "Water finishes the job",
+   "line": "A water molecule, activated by His57, attacks the ester and frees the chain.",
+   "detail": "His57 pulls a proton off a water molecule, making hydroxide, which attacks the ester carbon. This is a second tetrahedral intermediate, with the same oxyanion hole stabilising it."
+  },
+  {
+   "id": "release",
+   "title": "Release and reset",
+   "line": "The chain's new end is released, the serine gets its proton back, and the enzyme is ready for the next bond.",
+   "detail": "The cut product leaves with a free carboxylic acid at the new end (the lysine side) and a free amine at the other. The enzyme returns to its starting form. It does not change; it is used again. Trypsin turns over many thousands of bonds per second under good conditions, which is why a little of it is enough."
+  }
+ ],
+ "family": [
+  {
+   "name": "Chymotrypsin (cattle, Bos taurus)",
+   "relation": "Same triad, same fold; the difference is residue 189 (serine, not aspartate), so the pocket takes oily side chains; the MEROPS summary records it as hydrophobic at P1, and we do not list residues it is not sourced to cut after.",
+   "src": "MEROPS S1 family summary (peptidase S01.001), licence GPL-type, see DATA.md"
+  },
+  {
+   "name": "Elastase (pig, Sus scrofa)",
+   "relation": "Same triad; residues 216 and 226 are bulkier, so the pocket is narrow and it cuts after small residues such as Ala and Val.",
+   "src": "MEROPS S1 family summary (types: trypsin-like, chymotrypsin-like, elastase-like)"
+  },
+  {
+   "name": "Blood clotting factors (thrombin, factor Xa, and others)",
+   "relation": "Share the catalytic triad and the trypsin-like fold; activated by cutting a precursor, as trypsinogen is. The MEROPS S1 summary records that the propeptide can stay bound in some clotting factors.",
+   "src": "MEROPS S1 family summary"
+  },
+  {
+   "name": "Subclan PA(S) of the same fold",
+   "relation": "The MEROPS entry places the S1 family in subclan PA(S). Its members share the triad in the same arrangement; the ancestry is inferred from that shared fold and sequence motif, not from a dated tree.",
+   "src": "MEROPS S1 family summary (active site paragraph)"
+  }
+ ],
+ "structures": [
+  {
+   "id": "trypsin-substrate",
+   "pdb": "2RA3",
+   "file": "trypsin-substrate.json",
+   "title": "Human trypsin holding a lysine",
+   "caption": "Human trypsin (blue trace) with five residues of a cattle protein inhibitor (green) lying where food protein would. The catalytic serine was swapped for alanine when the crystal was made, so the bond after the lysine stays whole. 1.46 angstroms.",
+   "labels": [
+    {
+     "residue": "Lys15",
+     "chain": "C",
+     "name": "Lysine from the chain",
+     "note": "Lys15 of the green chain. Its positive tip reaches to the bottom of the pocket. The cut would fall just after it.",
+     "xyz": [
+      21.69,
+      -35.697,
+      24.62
+     ]
+    },
+    {
+     "residue": "Asp189",
+     "chain": "A",
+     "name": "Asp189",
+     "note": "Aspartate at the bottom of the pocket, negatively charged. It is why trypsin picks lysine and arginine.",
+     "xyz": [
+      18.0,
+      -35.945,
+      26.537
+     ]
+    },
+    {
+     "residue": "Hoh258",
+     "chain": "A",
+     "name": "One water",
+     "note": "In this file the lysine does not touch Asp189 directly: one water molecule sits between them, hydrogen bonded to both.",
+     "xyz": [
+      20.487,
+      -35.059,
+      27.114
+     ]
+    },
+    {
+     "residue": "Ala195",
+     "chain": "A",
+     "name": "Where Ser195 was",
+     "note": "Normally a serine, whose oxygen attacks the bond. Here it is an alanine, with no oxygen.",
+     "xyz": [
+      28.163,
+      -37.686,
+      20.207
+     ]
+    },
+    {
+     "residue": "His57",
+     "chain": "A",
+     "name": "His57",
+     "note": "Histidine that borrows the serine proton and hands it on.",
+     "xyz": [
+      30.458,
+      -36.414,
+      21.941
+     ]
+    },
+    {
+     "residue": "Asp102",
+     "chain": "A",
+     "name": "Asp102",
+     "note": "Aspartate that holds His57 in position.",
+     "xyz": [
+      30.222,
+      -31.742,
+      20.993
+     ]
+    },
+    {
+     "residue": "Gly193",
+     "chain": "A",
+     "name": "Oxyanion hole",
+     "note": "The backbone N-H of Gly193, with that of position 195, holds the oxygen of the bond being cut.",
+     "xyz": [
+      26.445,
+      -42.673,
+      22.084
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trypsin-serine",
+   "pdb": "1TRN",
+   "file": "trypsin-serine.json",
+   "title": "Human trypsin with its serine intact",
+   "caption": "Human trypsin 1 with its real serine, caught by diisopropyl fluorophosphate, a reagent that bonds to that one oxygen and stays (green). 2.2 angstroms.",
+   "labels": [
+    {
+     "residue": "Ser195",
+     "chain": "A",
+     "name": "Ser195",
+     "note": "The oxygen that attacks food protein. Here it is bonded to the reagent, so this enzyme is switched off for good.",
+     "xyz": [
+      22.893,
+      24.368,
+      -3.639
+     ]
+    },
+    {
+     "residue": "Isp301",
+     "chain": "A",
+     "name": "Trapped reagent",
+     "note": "A phosphorus group left by the reagent. Its shape resembles the four-bonded middle state of a real cut.",
+     "xyz": [
+      24.455,
+      24.185,
+      -3.842
+     ]
+    },
+    {
+     "residue": "His57",
+     "chain": "A",
+     "name": "His57",
+     "note": "Histidine of the catalytic triad.",
+     "xyz": [
+      22.313,
+      25.991,
+      -6.392
+     ]
+    },
+    {
+     "residue": "Asp102",
+     "chain": "A",
+     "name": "Asp102",
+     "note": "Aspartate of the catalytic triad.",
+     "xyz": [
+      18.57,
+      28.469,
+      -5.785
+     ]
+    },
+    {
+     "residue": "Asp189",
+     "chain": "A",
+     "name": "Asp189",
+     "note": "The charge at the bottom of the specificity pocket.",
+     "xyz": [
+      24.988,
+      28.368,
+      6.176
+     ]
+    },
+    {
+     "residue": "Ile16",
+     "chain": "A",
+     "name": "Ile16",
+     "note": "The new front end made when the enzyme was switched on. It pairs with Asp194 and locks the working shape.",
+     "xyz": [
+      26.325,
+      20.077,
+      4.853
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trypsinogen",
+   "pdb": "1TGN",
+   "file": "trypsinogen.json",
+   "title": "Trypsinogen, not yet switched on",
+   "caption": "Cattle trypsinogen, the unfinished form. His57, Asp102 and Ser195 are already together, but the pocket and the oxyanion hole are not yet in working shape. One surface loop (residues 143 to 151) is marked tentative by its authors. 1.65 angstroms.",
+   "labels": [
+    {
+     "residue": "Val17",
+     "chain": "A",
+     "name": "Tail not seen",
+     "note": "The file starts here, at residue 17. The short tail before it, which activation removes, has no coordinates.",
+     "xyz": [
+      14.651,
+      42.492,
+      36.877
+     ]
+    },
+    {
+     "residue": "Ser195",
+     "chain": "A",
+     "name": "Ser195",
+     "note": "Already in place.",
+     "xyz": [
+      14.48,
+      26.76,
+      28.833
+     ]
+    },
+    {
+     "residue": "His57",
+     "chain": "A",
+     "name": "His57",
+     "note": "Already in place.",
+     "xyz": [
+      15.128,
+      24.243,
+      28.811
+     ]
+    },
+    {
+     "residue": "Asp102",
+     "chain": "A",
+     "name": "Asp102",
+     "note": "Already in place.",
+     "xyz": [
+      18.206,
+      21.598,
+      30.429
+     ]
+    },
+    {
+     "residue": "Gly193",
+     "chain": "A",
+     "name": "Gly193",
+     "note": "After the two backbones are superposed on their common atoms, this N-H sits 0.5 angstroms from its place in trypsin: the hole is nearly there. The loop that moves most is 143 to 151 (printed by this script).",
+     "xyz": [
+      12.329,
+      31.392,
+      28.866
+     ]
+    },
+    {
+     "residue": "Asp189",
+     "chain": "A",
+     "name": "Asp189",
+     "note": "Present, but the pocket around it is loosely organised.",
+     "xyz": [
+      18.493,
+      33.518,
+      37.02
+     ]
+    },
+    {
+     "residue": "Asp194",
+     "chain": "A",
+     "name": "Asp194",
+     "note": "In the finished enzyme this pairs with the new front end at Ile16. Here it has no partner yet.",
+     "xyz": [
+      16.305,
+      34.717,
+      27.718
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chymotrypsin",
+   "pdb": "1CHO",
+   "file": "chymotrypsin.json",
+   "title": "Chymotrypsin holding a leucine",
+   "caption": "Cattle chymotrypsin with part of a turkey egg-white inhibitor (green). Same fold and same three catalytic residues as trypsin, but position 189 is a serine, so the pocket takes oily side chains. The finished enzyme is three chains. 1.8 angstroms.",
+   "labels": [
+    {
+     "residue": "Leu18",
+     "chain": "I",
+     "name": "Leucine from the chain",
+     "note": "Leu18 of the green chain, an oily side chain with no charge, resting in the pocket.",
+     "xyz": [
+      -13.893,
+      5.842,
+      -17.205
+     ]
+    },
+    {
+     "residue": "Ser189",
+     "chain": "G",
+     "name": "Ser189",
+     "note": "Where trypsin has a charged aspartate, chymotrypsin has a small neutral serine.",
+     "xyz": [
+      -11.108,
+      6.554,
+      -22.708
+     ]
+    },
+    {
+     "residue": "Ser195",
+     "chain": "G",
+     "name": "Ser195",
+     "note": "The attacking oxygen, about 3 angstroms from the carbon it would attack.",
+     "xyz": [
+      -14.616,
+      5.815,
+      -12.118
+     ]
+    },
+    {
+     "residue": "His57",
+     "chain": "F",
+     "name": "His57",
+     "note": "Histidine of the catalytic triad.",
+     "xyz": [
+      -16.346,
+      4.623,
+      -10.737
+     ]
+    },
+    {
+     "residue": "Asp102",
+     "chain": "F",
+     "name": "Asp102",
+     "note": "Aspartate of the catalytic triad.",
+     "xyz": [
+      -21.375,
+      6.58,
+      -9.382
+     ]
+    },
+    {
+     "residue": "Gly193",
+     "chain": "G",
+     "name": "Oxyanion hole",
+     "note": "This N-H is hydrogen bonded to the oxygen of the bond that would be cut.",
+     "xyz": [
+      -8.95,
+      4.824,
+      -12.639
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elastase-caught",
+   "pdb": "1HAX",
+   "file": "elastase-caught.json",
+   "title": "Elastase caught halfway through a cut",
+   "caption": "Pig elastase with a piece of a milk protein (green) still joined to Ser195: the acyl-enzyme, the halfway point of every cut in this family, held still at pH 5. Two bulkier residues, Val216 and Thr226, narrow the pocket. 1.6 angstroms.",
+   "labels": [
+    {
+     "residue": "Ile7",
+     "chain": "A",
+     "name": "The new bond",
+     "note": "The carbon of the last amino acid (Ile) is bonded to the serine oxygen. The rest of the food chain after it has already left.",
+     "xyz": [
+      -8.54,
+      24.353,
+      37.108
+     ]
+    },
+    {
+     "residue": "Ser195",
+     "chain": "B",
+     "name": "Ser195",
+     "note": "Now carrying the chain.",
+     "xyz": [
+      -7.889,
+      23.985,
+      38.196
+     ]
+    },
+    {
+     "residue": "Val216",
+     "chain": "B",
+     "name": "Val216",
+     "note": "Trypsin and chymotrypsin have a glycine here. A valine narrows the way in.",
+     "xyz": [
+      -14.934,
+      26.326,
+      38.822
+     ]
+    },
+    {
+     "residue": "Thr226",
+     "chain": "B",
+     "name": "Thr226",
+     "note": "Another glycine in trypsin and chymotrypsin. A threonine fills part of the pocket.",
+     "xyz": [
+      -14.998,
+      29.798,
+      41.342
+     ]
+    },
+    {
+     "residue": "His57",
+     "chain": "B",
+     "name": "His57",
+     "note": "Next it takes a proton from water, which then attacks the green carbon.",
+     "xyz": [
+      -7.042,
+      21.08,
+      38.352
+     ]
+    },
+    {
+     "residue": "Gly193",
+     "chain": "B",
+     "name": "Oxyanion hole",
+     "note": "Still holding the carbonyl oxygen.",
+     "xyz": [
+      -7.499,
+      26.535,
+      33.879
+     ]
+    },
+    {
+     "residue": "Water",
+     "chain": "B",
+     "name": "Waiting water",
+     "note": "A water molecule close to the green carbon: the second attacker.",
+     "xyz": [
+      -7.05,
+      21.988,
+      35.624
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "follow-sodium",
+  "nutrient": "sodium",
+  "title": "Following the sodium from table salt",
+  "line": "Table salt is sodium chloride, a crystal of paired ions. Once dissolved, the sodium is already a free ion; no enzyme breaks it. The gut takes it up through a few transporters, and the kidney sets how much is kept.",
+  "food": {"id": "table-salt", "name": "table salt (sodium chloride)", "fdc": 173468},
+  "serving": {
+    "name": "1 gram of table salt",
+    "grams": 1,
+    "mg": 388,
+    "ions": "about 1.0 x 10^22 sodium ions (Na+); about the same number of chloride ions (Cl-) if the salt is pure sodium chloride",
+    "arithmetic": "Table salt, USDA: 38,758 mg sodium per 100 g, so 0.38758 g sodium per 1 g. 0.38758 g / 22.99 g per mol = 0.01686 mol. 0.01686 mol x 6.022 x 10^23 = 1.02 x 10^22 Na+ ions. Pure NaCl is 39.3% sodium by mass; the USDA figure is slightly lower, so the label's other ingredients are not counted.",
+    "src": ["na-fdc", "na-nacl-mass"]
+  },
+  "stops": [
+    {
+      "id": "crystal",
+      "title": "1. The crystal: sodium and chloride held side by side",
+      "line": "Salt is a lattice: Na+ and Cl- ions packed in an alternating grid, held by their opposite charges.",
+      "form": "solid NaCl lattice",
+      "movers": [],
+      "control": ["Water: the crystal only breaks apart when water is present"],
+      "fraction": {"text": "Not applicable (solid stage).", "src": []},
+      "next": ["mouth"],
+      "cards": ["na-crystal", "na-ion"],
+      "scene": {
+        "caption": "Alternating Na+ and Cl- ions in a grid, each surrounded by six neighbours of the other kind.",
+        "actors": [
+          {"name": "Na+ ion", "shape": "sphere", "size_nm": null, "count_relative": "1 per Cl-", "motion": "fixed in the lattice, vibrates"},
+          {"name": "Cl- ion", "shape": "larger sphere", "size_nm": null, "count_relative": "1 per Na+", "motion": "fixed in the lattice, vibrates"}
+        ],
+        "events": ["Water reaches the surface; the first ions come loose"]
+      }
+    },
+    {
+      "id": "mouth",
+      "title": "2. Mouth: dissolving, and the hydration shell",
+      "line": "Water molecules surround each freed ion. Each water molecule is a small bent molecule whose oxygen end is slightly negative, so it is pulled toward Na+ and the water shell hides the ion's charge.",
+      "form": "hydrated Na+ and Cl- ions in saliva",
+      "movers": [{"name": "saliva water (no enzyme touches sodium)", "gene": null, "card": "na-hydration"}],
+      "control": ["Saliva flow; the amount of water in the mouth"],
+      "fraction": {"text": "Not a digestion step: the ion does not change form. Sodium is not broken down by saliva enzymes, and the saliva's amylase acts only on starch.", "src": []},
+      "next": ["stomach"],
+      "cards": ["na-hydration", "salivary-amylase"],
+      "scene": {
+        "caption": "Water molecules crowd around a Na+ ion; the ion keeps its charge but moves with its water coat.",
+        "actors": [
+          {"name": "Na+ ion with water shell", "shape": "ion surrounded by water molecules", "size_nm": null, "count_relative": "several water molecules per ion", "motion": "fast drift; shell shifts"},
+          {"name": "water molecule", "shape": "small bent molecule", "size_nm": null, "count_relative": "many", "motion": "constant rapid motion"}
+        ],
+        "events": ["A water molecule swaps places in the shell, in picoseconds"]
+      }
+    },
+    {
+      "id": "stomach",
+      "title": "3. Stomach: acid is added, sodium stays put",
+      "line": "The stomach adds hydrochloric acid. The sodium stays as Na+; the acid adds more chloride and hydrogen ions. Little sodium is absorbed here.",
+      "form": "Na+ and Cl- in acidic stomach contents",
+      "movers": [{"name": "stomach acid (hydrochloric acid)", "gene": null, "card": "na-stomach"}],
+      "control": ["Gastric emptying rate"],
+      "fraction": {"text": "Not quantified for sodium in the sources read.", "src": []},
+      "next": ["small-intestine"],
+      "cards": ["na-stomach"],
+      "scene": {
+        "caption": "The stomach mixes salt with acid; sodium remains a free ion in solution.",
+        "actors": [{"name": "Na+ ion", "shape": "sphere with water shell", "size_nm": null, "count_relative": "many", "motion": "drifts in the stomach mix"}],
+        "events": ["The mix moves toward the small intestine"]
+      }
+    },
+    {
+      "id": "small-intestine",
+      "title": "4. Small intestine: the transporters that take sodium in",
+      "line": "Sodium enters the lining cells through transporters on the cell's entry face. Two of them matter most: NHE3 swaps sodium in for a hydrogen ion, and SGLT1 carries sodium in together with glucose.",
+      "form": "Na+ crossing the brush border (the cell's folded entry face) into the cell",
+      "movers": [
+        {"name": "NHE3, sodium-hydrogen exchanger 3", "gene": "SLC9A3", "card": "na-nhe3"},
+        {"name": "SGLT1, sodium-glucose cotransporter 1", "gene": "SLC5A1", "card": "na-sglt1"}
+      ],
+      "control": ["Aldosterone raises ENaC and SGLT1 activity in rat studies (see the kidney stop for ENaC); glucose supply for SGLT1"],
+      "fraction": {"text": "NHE3 is thought to be the main mediator of electroneutral sodium uptake in the intestine. SGLT1 moves two sodium ions with each glucose molecule.", "src": ["na-nhe3-review", "na-sglt1-stoich"]},
+      "next": ["blood-and-cells"],
+      "cards": ["na-nhe3", "na-sglt1", "na-enac"],
+      "scene": {
+        "caption": "Lining cell: NHE3 swaps Na+ in for H+ out; SGLT1 pulls Na+ and glucose in together, two sodium per glucose.",
+        "actors": [
+          {"name": "NHE3 (human, PDB 7X2U, complex with CHP1)", "shape": "membrane protein with a long cytoplasmic region", "size_nm": 13.3, "count_relative": "many on the brush border", "motion": "exchange cycle; PDB 7X2U (autoinhibited state)"},
+          {"name": "SGLT1 with MAP17 (PDB 7WMV, bound to an inhibitor)", "shape": "compact membrane transporter", "size_nm": 7.9, "count_relative": "many on the brush border", "motion": "alternating-access cycle"},
+          {"name": "Na+ ion", "shape": "sphere with water shell", "size_nm": null, "count_relative": "about 2 per glucose via SGLT1", "motion": "passes the transporter; the driving force is the sodium gradient"}
+        ],
+        "events": ["Na+ binds the transporter; the protein changes shape and releases Na+ into the cell"]
+      }
+    },
+    {
+      "id": "blood-and-cells",
+      "title": "5. Blood and cells: the pump sends sodium back out",
+      "line": "Inside the cell, sodium is kept low by the Na+/K+ pump, which pushes it out to the blood side. The blood then carries it to the kidney.",
+      "form": "Na+ in blood plasma and extracellular fluid",
+      "movers": [{"name": "Na+/K+-ATPase (the pump)", "gene": "ATP1A1", "card": "k-pump"}],
+      "control": ["Hormones and kidney handling set the body total; the link to fluid volume is not yet sourced for this page (see unknown)"],
+      "fraction": {"text": "Not quantified here for the whole body.", "src": []},
+      "next": ["kidney"],
+      "cards": ["k-pump"],
+      "scene": {
+        "caption": "The pump sends three Na+ out of the cell for every two K+ taken in.",
+        "actors": [{"name": "Na+/K+-ATPase", "shape": "ring-shaped membrane protein", "size_nm": 15.4, "count_relative": "many per cell", "motion": "pumps Na+ out; PDB 4HQJ"}],
+        "events": ["Na+ is released outside, where blood and fluid carry it"]
+      }
+    },
+    {
+      "id": "kidney",
+      "title": "6. Kidney: most sodium is taken back before urine",
+      "line": "The kidney filters a large volume of sodium and then reabsorbs most of it. Where the body keeps or loses sodium is set here, with aldosterone and the channel ENaC doing much of the fine tuning.",
+      "form": "Na+ in the filtrate, then reabsorbed",
+      "movers": [
+        {"name": "ENaC, epithelial sodium channel", "gene": "SCNN1A", "card": "na-enac"},
+        {"name": "Na+/K+-ATPase in the proximal tubule", "gene": "ATP1A1", "card": "k-pump"}
+      ],
+      "control": ["Aldosterone raises ENaC expression in rats (see sources)"],
+      "fraction": {"text": "The renal proximal tubule reabsorbs about 65% of the filtered load; the tubule as a whole reabsorbs 99% of solutes and water.", "src": ["na-rpt"]},
+      "next": [],
+      "cards": ["na-enac", "k-kidney"],
+      "scene": {
+        "caption": "Kidney tubule: ENaC channels in the last segment take sodium back in; the pump sends it to the blood.",
+        "actors": [
+          {"name": "ENaC (cryo-EM, PDB 6BQN)", "shape": "channel protein (subunit count not yet sourced here)", "size_nm": 15.4, "count_relative": "per tubule cell", "motion": "open or closed; regulated by aldosterone"}
+        ],
+        "events": ["Na+ slips through an open ENaC; the body keeps the sodium"]
+      }
+    }
+  ],
+  "flips": [
+    {"guess": "Enzymes in the gut break sodium down.", "answer": "Sodium is an ion and cannot be cut; it is already free once dissolved. Enzymes act on the food around it.", "card": "na-crystal"},
+    {"guess": "Stomach acid takes sodium up.", "answer": "The stomach adds acid and chloride; little sodium is absorbed there.", "card": "na-stomach"},
+    {"guess": "Sodium passes straight through the gut wall.", "answer": "It crosses through transporters (NHE3, SGLT1) that the cell pays to run, or through gaps.", "card": "na-nhe3"}
+  ],
+  "ledger_amounts": [
+    {"a": "Serving is 1 g of table salt", "alternative": "a teaspoon or a pinch", "effect": "Mass scales ion count linearly"},
+    {"a": "Table salt = 38,758 mg sodium per 100 g (USDA)", "alternative": "Pure NaCl at 39.3% sodium", "effect": "About 1.5% less sodium than pure NaCl per gram"},
+    {"a": "Chloride count equals sodium count", "alternative": "Iodine or anti-caking additives present", "effect": "Chloride count is slightly lower"}
+  ],
+  "sources": {
+    "na-fdc": {"label": "USDA FoodData Central, Salt, table (FDC ID 173468, SR Legacy); values as cached in the site's atlas data (wt/src/atlas/data/foods.json)", "href": "https://fdc.nal.usda.gov/food-details/173468/nutrients", "type": "dataset", "year": 2019, "read": "PART", "quote": "\"name\": \"Salt, table\" ... \"sodium\": 38758"},
+    "na-nacl-mass": {"label": "Sodium fraction of NaCl from atomic masses (Na 22.99, Cl 35.45): 22.99 / 58.44 = 39.3%", "href": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-chloride", "type": "encyclopedia", "year": 2026, "read": "NOT READ", "quote": "computed from standard atomic masses; the PubChem page was not opened in this pass"},
+    "na-nhe3-review": {"label": "Toxin-mediated diarrhea and intestinal ion transport review (Toxins 2011; PMC3153279)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3153279/", "type": "paper", "year": 2011, "read": "PART", "quote": "NHE3 is thought to be the main mediator of electroneutral Na + uptake"},
+    "na-sglt1-stoich": {"label": "Toxin-mediated diarrhea and intestinal ion transport review (Toxins 2011; PMC3153279)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3153279/", "type": "paper", "year": 2011, "read": "PART", "quote": "two Na + ions are needed to carry one glucose molecule across the apical membrane"},
+    "na-enac": {"label": "Ileostomy physiology review (Front Nutr 2022; PMC9072868)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9072868/", "type": "paper", "year": 2022, "read": "PART", "quote": "Expression levels of ENaC proteins were also elevated in non-colectomized aldosterone-infused rats"},
+    "na-rpt": {"label": "Na/K-ATPase in the renal proximal tubule cell (Front Physiol 2026; PMC13494715)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494715/", "type": "paper", "year": 2026, "read": "PART", "quote": "The contribution of the proximal nephron in this process is major, with the RPT responsible for the reabsorption of about 65% of the filtered load"},
+    "na-hydration-abstract": {"label": "Hydration-shell dynamics of sodium and water in gelatin hydrogels (Sci Adv 2026, PMID 43159474; abstract only)", "href": "https://doi.org/10.1126/sciadv.aej5063", "type": "paper", "year": 2026, "read": "ABSTRACT", "quote": "Fast isotropic motion similar to that in free solution is found for 23Na and 17O at distances greater than ?3?angstrom from the protein."},
+    "na-pdb": {"label": "PDB 7WMV (SGLT1-MAP17 with LX2761), 7X2U (NHE3-CHP1, autoinhibited), 6BQN (ENaC), 4HQJ (Na+,K+-ATPase); bounding boxes computed by us from all atoms", "href": "https://www.rcsb.org/", "type": "dataset", "year": 2022, "read": "FULL", "quote": "PDB titles: 'Structure of human SGLT1-MAP17 complex bound with LX2761' (7WMV); 'Structure of a human NHE3-CHP1 complex in the autoinhibited state' (7X2U); 'Cryo-EM structure of ENaC' (6BQN)"}
+  },
+  "unknown": [
+    "How the crystal dissolves step by step at the atomic level (the water-shell mechanism is textbook chemistry; no read source for this page yet). The hydration-shell abstract found reports sodium motion near a protein, not a free-water shell count.",
+    "The fraction of ingested sodium absorbed in the small intestine: not yet read from a source here.",
+    "Sodium's ionic sizes (size_nm null): not yet read from a source.",
+    "The NIH sodium fact sheet's exact absorption and urine-loss figures: the fetched text did not match our keyword search, so they are not quoted here yet.",
+    "Aldosterone's effect on NHE3 and SGLT1 in humans: only rat and ileostomy findings have been read."
+  ],
+  "safety": "Sodium amounts here are described, not prescribed. People with kidney or heart conditions, or on certain medicines, should ask their clinician before changing salt or sodium intake. This page gives no supplement advice. Symptoms: talk to a clinician."
+}

@@ -141,6 +141,22 @@ export const THEMES = {
     bass: "R . . 5 R . 5 .",
     drums: "k--t-tk-t--tk-t-",
   },
+  // Cut Here: precise, a tick-tock pulse, bell notes like a pipette
+  "enzyme-cut": {
+    bpm: 100, steps: 8, root: 60, scale: "dorian", lead: "bell", bassSound: "round", pad: "soft",
+    chords: [1, 4],
+    melody: "1 . 3 . 5 . 3 . | 2 . 4 . 6 . 4 . | 1 . 3 5 . 3 . . | 2 . 1 . 7, . . . | 1 . 3 . 5 . 6 . | 5 . 3 . 2 . 1 . | 4 . 5 . 6 . 5 . | 1 . . . - - - -",
+    bass: "R . . . 5 . . .",
+    drums: "k---t---k---t---",
+  },
+  // Name That Microbe: soft and mysterious, a faint pulse under a flute line
+  "name-that-microbe": {
+    bpm: 84, steps: 8, root: 62, scale: "minor", lead: "flute", bassSound: "sub", pad: "drone",
+    chords: [1],
+    melody: "1 . 2 . 3 . . 5 | 4 . 3 . 2 . . 1 | 6 . 5 . 3 . 2 . | 1 . . . 2 . 1 . | 3 . 5 . 6 . 5 . | 4 . 3 . 2 . 1 . | 2 . 3 . 5 . 3 . | 1 . . . - - - -",
+    bass: "R . . . 5 . . .",
+    drums: "k-------k-------",
+  },
   // Myth Busters: a swung, low-lit detective walk
   "myth-busters": {
     bpm: 88, steps: 8, root: 57, scale: "harmonic", lead: "reed", bassSound: "round", swing: 0.28,

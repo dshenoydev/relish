@@ -52,6 +52,7 @@ const PlatePage = lazy(() => import('./plate/PlatePage'));
 const BuildPage = lazy(() => import('./plate/build/BuildPage'));
 const FoodsIndex = lazy(() => import('./foods/FoodsIndex'));
 const FoodPage = lazy(() => import('./foods/FoodPage'));
+const DigestionPage = lazy(() => import('./digestion/DigestionPage.jsx'));
 const AccountPage = lazy(() => import('./account/AccountPage'));
 const PrivacyPage = lazy(() => import('./account/PrivacyPage'));
 const BodyPage = lazy(() => import('./body/BodyPage'));
@@ -105,6 +106,7 @@ export default function App() {
       <Route path="/plate/build" element={L(<BuildPage />)} />
       <Route path="/foods" element={L(<FoodsIndex />)} />
       <Route path="/foods/:id" element={L(<FoodPage />)} />
+      <Route path="/digestion" element={L(<DigestionPage />)} />
       <Route path="/fields" element={L(<FieldAtlas />)} />
       <Route path="/mysteries" element={L(<Mysteries />)} />
       <Route path="/atlas" element={L(<AtlasPage />)} />

@@ -129,6 +129,23 @@ export const GAMES = [
     articles: ["kitchen-lab", "first-time-cook", "farmers-market-season"], minutes: 10,
     load: lazy(() => import("./games/FromScratch")),
   },
+  // digestion games (2026-12-29): D:/scratch/relish-digestion/CONTRACT.md. Data: src/digestion/data/.
+  {
+    id: "enzyme-cut", tab: "puzzle", photo: "Boiled egg", title: "Cut Here", genre: "Enzyme puzzle", mascot: "char-dal", color: "#c9452e",
+    blurb: "A real piece of a food protein. Pick the enzyme, then tap the bond it cuts. Guess first; the pocket shows why.",
+    how: "Each round, pick an enzyme card and tap the bond it cuts in a real peptide from egg white or milk. Some rounds name the enzyme from a cut, or ask about starch and fat. Cut rules are the sourced rules in each enzyme card.",
+    challenge: "Get 5 of 6 rounds right on the first try.",
+    articles: ["find-the-protein", "gut-trouble"], minutes: 5,
+    load: lazy(() => import("./games/EnzymeCut")),
+  },
+  {
+    id: "name-that-microbe", tab: "puzzle", photo: "Dahi (curd)", title: "Name That Microbe", genre: "Name the bug", mascot: "char-carrot", color: "#4f7a5a",
+    blurb: "Clues about one real gut microbe, hardest first. Name it with as few clues as you can.",
+    how: "Each round shows one clue at a time. Fewer clues used means more points. After you answer, the microbe's card opens with its evidence and how strong that evidence is.",
+    challenge: "Name 4 of 6 microbes with two clues or fewer each.",
+    articles: ["gut-trouble", "find-the-protein"], minutes: 5,
+    load: lazy(() => import("./games/NameThatMicrobe")),
+  },
 ];
 
 /** genre tabs on the hub (one tab row = one entity) */

@@ -14,7 +14,10 @@
       ],
       "facts": [],
       "src": [],
-      "links": ["f-egg-grade", "f-egg-cold"]
+      "links": [
+        "f-egg-grade",
+        "f-egg-cold"
+      ]
     },
     {
       "id": "f-egg-grade",
@@ -28,12 +31,35 @@
         "The grade criteria that use candling are in the USDA standard AMS 56 (the Agricultural Marketing Service's shell egg standard). The government site returned 403 Forbidden this pass, so those criteria are not stated here."
       ],
       "facts": [
-        {"k": "US consumer grades", "v": "AA, A and B", "src": ["f-e-cfr56"]},
-        {"k": "Eggs of current production", "v": "no more than 21 days old", "src": ["f-e-cfr56"]},
-        {"k": "Nest run eggs", "v": "packed without washing, sizing or candling for quality", "src": ["f-e-cfr56"]}
+        {
+          "k": "US consumer grades",
+          "v": "AA, A and B",
+          "src": [
+            "f-e-cfr56"
+          ]
+        },
+        {
+          "k": "Eggs of current production",
+          "v": "no more than 21 days old",
+          "src": [
+            "f-e-cfr56"
+          ]
+        },
+        {
+          "k": "Nest run eggs",
+          "v": "packed without washing, sizing or candling for quality",
+          "src": [
+            "f-e-cfr56"
+          ]
+        }
       ],
-      "src": ["f-e-cfr56"],
-      "links": ["f-egg-wash", "f-egg-pack"]
+      "src": [
+        "f-e-cfr56"
+      ],
+      "links": [
+        "f-egg-wash",
+        "f-egg-pack"
+      ]
     },
     {
       "id": "f-egg-wash",
@@ -49,20 +75,62 @@
         "The 2025 trial used 150 parts per million (ppm) of sodium hypochlorite (bleach, the same chemical as household bleach) in wash water held at 39 degrees Celsius. Parts per million means one part in a million by weight."
       ],
       "facts": [
-        {"k": "EU washing rule", "v": "washed eggs marketed only where packing centres were authorised to wash on 1 June 2003", "src": ["f-e-eu589"]},
-        {"k": "Washing and surface bacteria", "v": "removes them from the surface, not from the pores (review finding)", "src": ["f-e-pmc12090039"]},
-        {"k": "Trial wash conditions", "v": "150 ppm sodium hypochlorite at 39 degrees Celsius", "src": ["f-e-pmc12248953"]},
-        {"k": "Hot-air treatment", "v": "widely used in the US; banned in the EU for grade A eggs (review's words)", "src": ["f-e-pmc12942837"]}
+        {
+          "k": "EU washing rule",
+          "v": "washed eggs marketed only where packing centres were authorised to wash on 1 June 2003",
+          "src": [
+            "f-e-eu589"
+          ]
+        },
+        {
+          "k": "Washing and surface bacteria",
+          "v": "removes them from the surface, not from the pores (review finding)",
+          "src": [
+            "f-e-pmc12090039"
+          ]
+        },
+        {
+          "k": "Trial wash conditions",
+          "v": "150 ppm sodium hypochlorite at 39 degrees Celsius",
+          "src": [
+            "f-e-pmc12248953"
+          ]
+        },
+        {
+          "k": "Hot-air treatment",
+          "v": "widely used in the US; banned in the EU for grade A eggs (review's words)",
+          "src": [
+            "f-e-pmc12942837"
+          ]
+        }
       ],
-      "src": ["f-e-eu589", "f-e-pmc12090039", "f-e-pmc12248953", "f-e-pmc12942837"],
-      "links": ["f-egg-grade", "f-egg-cold", "f-egg-store"],
+      "src": [
+        "f-e-eu589",
+        "f-e-pmc12090039",
+        "f-e-pmc12248953",
+        "f-e-pmc12942837"
+      ],
+      "links": [
+        "f-egg-grade",
+        "f-egg-cold",
+        "f-egg-store"
+      ],
       "test": {
         "hypothesis": "Washing with a sanitiser removes bacteria from the shell surface but leaves bacteria inside the pores.",
         "procedure": "Coat uncontaminated shells with a harmless marker bacterium (a non-disease strain, in an approved lab). Split the eggs into three groups. Group 1 is not washed. Group 2 is washed in 150 ppm sodium hypochlorite at 39 degrees Celsius. Group 3 is washed the same way, then its shells are crushed and the pieces rinsed to count bacteria that stayed in the shell itself. Count bacteria from the surface rinse and from the crushed shell, in colony-forming units (CFU, one living cell that grows into one colony on a plate).",
         "controls": {
-          "untreated": {"what": "Eggs that are never inoculated or washed; they should show no marker bacteria at all.", "why": "It shows the plates and rinse are uncontaminated, so any count comes from the eggs."},
-          "negative": {"what": "Shells washed in plain water with no marker bacteria added.", "why": "It shows the wash water itself carries no bacteria that would look like a result."},
-          "positive": {"what": "Inoculated eggs, not washed, counted at once.", "why": "It sets the starting load. If this is low, the test cannot show a drop."}
+          "untreated": {
+            "what": "Eggs that are never inoculated or washed; they should show no marker bacteria at all.",
+            "why": "It shows the plates and rinse are uncontaminated, so any count comes from the eggs."
+          },
+          "negative": {
+            "what": "Shells washed in plain water with no marker bacteria added.",
+            "why": "It shows the wash water itself carries no bacteria that would look like a result."
+          },
+          "positive": {
+            "what": "Inoculated eggs, not washed, counted at once.",
+            "why": "It sets the starting load. If this is low, the test cannot show a drop."
+          }
         },
         "readout": "CFU per egg from the surface rinse, and CFU per shell from the crushed pieces, in each group.",
         "ifRight": "Group 2 has fewer surface CFU than group 1, and group 3 has about as many shell CFU as group 1.",
@@ -80,10 +148,22 @@
         "EU packing and labelling rules were not read in this pass, beyond the 21-day limit in the storage card."
       ],
       "facts": [
-        {"k": "Case size in US trade", "v": "30 dozen shell eggs", "src": ["f-e-cfr56"]}
+        {
+          "k": "Case size in US trade",
+          "v": "30 dozen shell eggs",
+          "src": [
+            "f-e-cfr56"
+          ]
+        }
       ],
-      "src": ["f-e-cfr56"],
-      "links": ["f-egg-grade", "f-egg-cold", "f-egg-truck"]
+      "src": [
+        "f-e-cfr56"
+      ],
+      "links": [
+        "f-egg-grade",
+        "f-egg-cold",
+        "f-egg-truck"
+      ]
     },
     {
       "id": "f-egg-cold",
@@ -98,12 +178,38 @@
         "EU: the regulation read here sets no fixed number. It says eggs must be stored and transported at a temperature that is preferably constant and best suited to keep them, unless the national authority sets its own rules."
       ],
       "facts": [
-        {"k": "US cold holding limit", "v": "at or below 45 °F (7.2 °C) ambient", "src": ["f-e-cfr118"]},
-        {"k": "Start of the cold clock", "v": "36 hours after time of lay", "src": ["f-e-cfr118"]},
-        {"k": "EU storage temperature", "v": "preferably constant, best suited to keep eggs; no single number in the text read", "src": ["f-e-eu853"]}
+        {
+          "k": "US cold holding limit",
+          "v": "at or below 45 °F (7.2 °C) ambient",
+          "src": [
+            "f-e-cfr118"
+          ]
+        },
+        {
+          "k": "Start of the cold clock",
+          "v": "36 hours after time of lay",
+          "src": [
+            "f-e-cfr118"
+          ]
+        },
+        {
+          "k": "EU storage temperature",
+          "v": "preferably constant, best suited to keep eggs; no single number in the text read",
+          "src": [
+            "f-e-eu853"
+          ]
+        }
       ],
-      "src": ["f-e-cfr118", "f-e-pmc12090039", "f-e-eu853"],
-      "links": ["f-egg-wash", "f-egg-store", "f-egg-truck"]
+      "src": [
+        "f-e-cfr118",
+        "f-e-pmc12090039",
+        "f-e-eu853"
+      ],
+      "links": [
+        "f-egg-wash",
+        "f-egg-store",
+        "f-egg-truck"
+      ]
     },
     {
       "id": "f-egg-store",
@@ -116,13 +222,45 @@
         "Over the storage period, prolonged refrigerated storage increased dehydration (water loss) and fissures (tiny cracks) in the cuticle. That is the trade-off the trial measured: cold slows bacteria, but the shell film dries."
       ],
       "facts": [
-        {"k": "EU maximum age at delivery to the consumer", "v": "21 days from lay", "src": ["f-e-eu853"]},
-        {"k": "US eggs of current production", "v": "no more than 21 days old", "src": ["f-e-cfr56"]},
-        {"k": "Trial storage temperatures and length", "v": "7 degrees Celsius and 25 degrees Celsius, four weeks", "src": ["f-e-pmc12248953"]},
-        {"k": "Refrigerated storage and cuticle", "v": "more dehydration and fissures in the cuticle", "src": ["f-e-pmc12248953"]}
+        {
+          "k": "EU maximum age at delivery to the consumer",
+          "v": "21 days from lay",
+          "src": [
+            "f-e-eu853"
+          ]
+        },
+        {
+          "k": "US eggs of current production",
+          "v": "no more than 21 days old",
+          "src": [
+            "f-e-cfr56"
+          ]
+        },
+        {
+          "k": "Trial storage temperatures and length",
+          "v": "7 degrees Celsius and 25 degrees Celsius, four weeks",
+          "src": [
+            "f-e-pmc12248953"
+          ]
+        },
+        {
+          "k": "Refrigerated storage and cuticle",
+          "v": "more dehydration and fissures in the cuticle",
+          "src": [
+            "f-e-pmc12248953"
+          ]
+        }
       ],
-      "src": ["f-e-eu853", "f-e-cfr56", "f-e-pmc12248953"],
-      "links": ["f-egg-cold", "f-egg-wash", "f-egg-truck"]
+      "src": [
+        "f-e-eu853",
+        "f-e-cfr56",
+        "f-e-pmc12248953"
+      ],
+      "links": [
+        "f-egg-cold",
+        "f-egg-wash",
+        "f-egg-truck"
+      ]
     },
     {
       "id": "f-egg-truck",
@@ -135,11 +273,30 @@
         "No egg-specific trip, load or cooling rate was read in this pass."
       ],
       "facts": [
-        {"k": "TRU diesel use, to hold 0 degrees Fahrenheit (frozen)", "v": "0.7 to 0.9 US gallons per hour", "src": ["f-e-nyserda"]},
-        {"k": "Produce on one semitrailer, as modelled (all produce)", "v": "38,000 lb (about 17.2 tonnes)", "src": ["f-e-pirog"]}
+        {
+          "k": "TRU diesel use, to hold 0 degrees Fahrenheit (frozen)",
+          "v": "0.7 to 0.9 US gallons per hour",
+          "src": [
+            "f-e-nyserda"
+          ]
+        },
+        {
+          "k": "Produce on one semitrailer, as modelled (all produce)",
+          "v": "38,000 lb (about 17.2 tonnes)",
+          "src": [
+            "f-e-pirog"
+          ]
+        }
       ],
-      "src": ["f-e-nyserda", "f-e-pirog"],
-      "links": ["f-egg-fuel", "f-egg-store", "f-egg-shelf"]
+      "src": [
+        "f-e-nyserda",
+        "f-e-pirog"
+      ],
+      "links": [
+        "f-egg-fuel",
+        "f-egg-store",
+        "f-egg-shelf"
+      ]
     },
     {
       "id": "f-egg-fuel",
@@ -152,12 +309,38 @@
         "Worked default: 2,443 km is 1,518 miles; 1,518 divided by 6.9 is 220 gallons, or about 833 litres of driving diesel. Total about 933 litres, about 2.5 tonnes of CO2, or about 0.15 kg of CO2 per kg of the 17.2-tonne load."
       ],
       "facts": [
-        {"k": "Truck fuel economy, 70,000 to 80,000 lb, 2023", "v": "6.9 miles per US gallon", "src": ["f-e-atri"]},
-        {"k": "Average truck speed, 2023", "v": "40.20 miles per hour", "src": ["f-e-atri"]},
-        {"k": "CO2 from burning 1 US gallon of diesel", "v": "10,180 grams", "src": ["f-e-epa"]}
+        {
+          "k": "Truck fuel economy, 70,000 to 80,000 lb, 2023",
+          "v": "6.9 miles per US gallon",
+          "src": [
+            "f-e-atri"
+          ]
+        },
+        {
+          "k": "Average truck speed, 2023",
+          "v": "40.20 miles per hour",
+          "src": [
+            "f-e-atri"
+          ]
+        },
+        {
+          "k": "CO2 from burning 1 US gallon of diesel",
+          "v": "10,180 grams",
+          "src": [
+            "f-e-epa"
+          ]
+        }
       ],
-      "src": ["f-e-atri", "f-e-nyserda", "f-e-epa", "f-e-pirog"],
-      "links": ["f-egg-truck", "f-egg-shelf"]
+      "src": [
+        "f-e-atri",
+        "f-e-nyserda",
+        "f-e-epa",
+        "f-e-pirog"
+      ],
+      "links": [
+        "f-egg-truck",
+        "f-egg-shelf"
+      ]
     },
     {
       "id": "f-egg-shelf",
@@ -168,39 +351,179 @@
         "The 21-day limit (see the storage card) counts up to delivery to the consumer, so time in the store is part of the same clock."
       ],
       "facts": [],
-      "src": ["f-e-eu853"],
-      "links": ["f-egg-truck", "f-egg-store"]
+      "src": [
+        "f-e-eu853"
+      ],
+      "links": [
+        "f-egg-truck",
+        "f-egg-store"
+      ]
     }
   ],
   "steps": [
-    {"id": "collect", "title": "Collection", "line": "Eggs are taken from the nest; the EU 21-day clock starts at laying, and the US text gives no start point.", "card": "f-egg-collect", "days": "not stated in our sources"},
-    {"id": "grade", "title": "Grade and candle", "line": "Shells and insides are checked; US grades AA, A and B.", "card": "f-egg-grade", "days": "not stated in our sources"},
-    {"id": "wash", "title": "Wash (US) or no wash (EU, unless authorised)", "line": "US practice washes; the EU allows washing only where authorised on 1 June 2003.", "card": "f-egg-wash", "days": "not timed in our sources"},
-    {"id": "pack", "title": "Pack", "line": "US cases hold 30 dozen eggs.", "card": "f-egg-pack", "days": "not stated in our sources"},
-    {"id": "cold", "title": "Cool to 45 °F or below", "line": "US rule: at or below 45 °F (7.2 °C) from 36 hours after lay.", "card": "f-egg-cold", "days": "within 36 hours of lay (US rule)"},
-    {"id": "store", "title": "Cold storage", "line": "Kept cold; the trial shows cold storage slowly dries the cuticle.", "card": "f-egg-store", "days": "EU: up to 21 days from laying; US: no more than 21 days old"},
-    {"id": "truck", "title": "Cold truck", "line": "Cartons in a refrigerated trailer to a distribution centre.", "card": "f-egg-truck", "days": "about 38 hours of driving on the borrowed default trip"},
-    {"id": "shop", "title": "Shop shelf", "line": "On display, then home.", "card": "f-egg-shelf", "days": "not stated in our sources"}
+    {
+      "id": "collect",
+      "title": "Collection",
+      "line": "Eggs are taken from the nest; the EU 21-day clock starts at laying, and the US text gives no start point.",
+      "card": "f-egg-collect",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "grade",
+      "title": "Grade and candle",
+      "line": "Shells and insides are checked; US grades AA, A and B.",
+      "card": "f-egg-grade",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "wash",
+      "title": "Wash (US) or no wash (EU, unless authorised)",
+      "line": "US practice washes; the EU allows washing only where authorised on 1 June 2003.",
+      "card": "f-egg-wash",
+      "days": "not timed in our sources"
+    },
+    {
+      "id": "pack",
+      "title": "Pack",
+      "line": "US cases hold 30 dozen eggs.",
+      "card": "f-egg-pack",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "cold",
+      "title": "Cool to 45 °F or below",
+      "line": "US rule: at or below 45 °F (7.2 °C) from 36 hours after lay.",
+      "card": "f-egg-cold",
+      "days": "within 36 hours of lay (US rule)"
+    },
+    {
+      "id": "store",
+      "title": "Cold storage",
+      "line": "Kept cold; the trial shows cold storage slowly dries the cuticle.",
+      "card": "f-egg-store",
+      "days": "EU: up to 21 days from laying; US: no more than 21 days old"
+    },
+    {
+      "id": "truck",
+      "title": "Cold truck",
+      "line": "Cartons in a refrigerated trailer to a distribution centre.",
+      "card": "f-egg-truck",
+      "days": "about 38 hours of driving on the borrowed default trip"
+    },
+    {
+      "id": "shop",
+      "title": "Shop shelf",
+      "line": "On display, then home.",
+      "card": "f-egg-shelf",
+      "days": "not stated in our sources"
+    }
   ],
   "truck": {
     "inputs": [
-      {"id": "distance_km", "label": "One-way distance (BORROWED: all-produce default, 1,518 miles)", "value": 2443, "unit": "km", "min": 160, "max": 5000, "src": ["f-e-pirog"]},
-      {"id": "load_t", "label": "Load (BORROWED: all-produce study; eggs are volume-limited, not weight-limited)", "value": 17.2, "unit": "tonnes", "min": 1, "max": 20, "src": ["f-e-pirog"]},
-      {"id": "mpg", "label": "Truck fuel economy (ATRI, 70,000 to 80,000 lb class, 2023)", "value": 6.9, "unit": "miles per US gallon", "min": 5, "max": 8, "src": ["f-e-atri"]},
-      {"id": "reefer_lph", "label": "Refrigeration unit fuel (BORROWED: frozen-food study, 0 degrees Fahrenheit base; upper estimate for a 45 °F hold; carried from the orange build)", "value": 2.65, "unit": "litres per hour", "min": 2.65, "max": 3.41, "src": ["f-e-nyserda"]},
-      {"id": "speed_kmh", "label": "Average moving speed, traffic included (ATRI 2023)", "value": 64.7, "unit": "km per hour", "min": 40, "max": 100, "src": ["f-e-atri"]},
-      {"id": "co2_kg_per_l", "label": "CO2 per litre of diesel (EPA factor; carried from the orange build)", "value": 2.689, "unit": "kg", "min": 2.689, "max": 2.689, "src": ["f-e-epa"]}
+      {
+        "id": "distance_km",
+        "label": "One-way distance (BORROWED: all-produce default, 1,518 miles)",
+        "value": 2443,
+        "unit": "km",
+        "min": 160,
+        "max": 5000,
+        "src": [
+          "f-e-pirog"
+        ]
+      },
+      {
+        "id": "load_t",
+        "label": "Load (BORROWED: all-produce study; eggs are volume-limited, not weight-limited)",
+        "value": 17.2,
+        "unit": "tonnes",
+        "min": 1,
+        "max": 20,
+        "src": [
+          "f-e-pirog"
+        ]
+      },
+      {
+        "id": "mpg",
+        "label": "Truck fuel economy (ATRI, 70,000 to 80,000 lb class, 2023)",
+        "value": 6.9,
+        "unit": "miles per US gallon",
+        "min": 5,
+        "max": 8,
+        "src": [
+          "f-e-atri"
+        ]
+      },
+      {
+        "id": "reefer_lph",
+        "label": "Refrigeration unit fuel (BORROWED: frozen-food study, 0 degrees Fahrenheit base; upper estimate for a 45 °F hold; carried from the orange build)",
+        "value": 2.65,
+        "unit": "litres per hour",
+        "min": 2.65,
+        "max": 3.41,
+        "src": [
+          "f-e-nyserda"
+        ]
+      },
+      {
+        "id": "speed_kmh",
+        "label": "Average moving speed, traffic included (ATRI 2023)",
+        "value": 64.7,
+        "unit": "km per hour",
+        "min": 40,
+        "max": 100,
+        "src": [
+          "f-e-atri"
+        ]
+      },
+      {
+        "id": "co2_kg_per_l",
+        "label": "CO2 per litre of diesel (EPA factor; carried from the orange build)",
+        "value": 2.689,
+        "unit": "kg",
+        "min": 2.689,
+        "max": 2.689,
+        "src": [
+          "f-e-epa"
+        ]
+      }
     ],
     "formula": "Driving fuel plus cooling fuel. litres = distance_km / 1.609344 / mpg x 3.785411784 + distance_km / speed_kmh x reefer_lph. CO2 in kg = litres x co2_kg_per_l. Per kg of the assumed load = CO2 / (load_t x 1000).",
     "assumptions": [
-      {"a": "The distance is 1,518 miles, the 1998 produce average to Chicago (BORROWED). It is not an egg route.", "alternative": "A short route from a regional packing house, 160 km.", "effect": "Driving diesel falls from about 833 to about 55 litres for the same load."},
-      {"a": "The load is 17.2 tonnes, a full produce load (BORROWED). Eggs are light for their volume, so a real egg trailer may be full by volume at a different weight.", "alternative": "A volume-based load of cases, once the case count and weight per case are read.", "effect": "CO2 per kilogram of eggs cannot be fixed until this is read; the per-kilogram figure is only for the assumed load."},
-      {"a": "The reefer rate is 0.7 US gallons per hour (2.65 litres), the base for a 0 degrees Fahrenheit hold (BORROWED). Its slider range is 0.7 to 0.9 gallons per hour (2.65 to 3.41 litres), as NYSERDA gives. Eggs are held at 45 °F or below, a warmer hold, so this is an upper estimate.", "alternative": "A lower rate for a warmer hold. No sourced figure was read for it; the orange build's 0.4 gallons per hour is not in the quoted NYSERDA line.", "effect": "Cooling fuel is about 100 litres on the default trip. An unsourced 1.51 litres per hour would give about 57 litres (arithmetic only)."},
-      {"a": "The empty return trip is not counted.", "alternative": "The truck drives back empty at the same fuel per mile.", "effect": "Adds about 833 litres of driving fuel."},
-      {"a": "The EPA factor of 10,180 grams CO2 per US gallon counts only burning the diesel.", "alternative": "A life-cycle factor that also counts refining and transport of the fuel, not read in this pass.", "effect": "Not quantified here; the total is a burning-only figure."}
+      {
+        "a": "The distance is 1,518 miles, the 1998 produce average to Chicago (BORROWED). It is not an egg route.",
+        "alternative": "A short route from a regional packing house, 160 km.",
+        "effect": "Driving diesel falls from about 833 to about 55 litres for the same load."
+      },
+      {
+        "a": "The load is 17.2 tonnes, a full produce load (BORROWED). Eggs are light for their volume, so a real egg trailer may be full by volume at a different weight.",
+        "alternative": "A volume-based load of cases, once the case count and weight per case are read.",
+        "effect": "CO2 per kilogram of eggs cannot be fixed until this is read; the per-kilogram figure is only for the assumed load."
+      },
+      {
+        "a": "The reefer rate is 0.7 US gallons per hour (2.65 litres), the base for a 0 degrees Fahrenheit hold (BORROWED). Its slider range is 0.7 to 0.9 gallons per hour (2.65 to 3.41 litres), as NYSERDA gives. Eggs are held at 45 °F or below, a warmer hold, so this is an upper estimate.",
+        "alternative": "A lower rate for a warmer hold. No sourced figure was read for it; the orange build's 0.4 gallons per hour is not in the quoted NYSERDA line.",
+        "effect": "Cooling fuel is about 100 litres on the default trip. An unsourced 1.51 litres per hour would give about 57 litres (arithmetic only)."
+      },
+      {
+        "a": "The empty return trip is not counted.",
+        "alternative": "The truck drives back empty at the same fuel per mile.",
+        "effect": "Adds about 833 litres of driving fuel."
+      },
+      {
+        "a": "The EPA factor of 10,180 grams CO2 per US gallon counts only burning the diesel.",
+        "alternative": "A life-cycle factor that also counts refining and transport of the fuel, not read in this pass.",
+        "effect": "Not quantified here; the total is a burning-only figure."
+      }
     ]
   },
   "terms": {
+    "NYSERDA": "New York State Energy Research and Development Authority: a New York State public agency. The cooling-fuel figure on the card comes from one of its lines.",
+    "EUR": "the first part of EUR-Lex, the European Union's official website for its laws.",
+    "LII": "the Legal Information Institute at Cornell Law School, which publishes US laws online. The card uses its copy of each law.",
+    "III": "the Roman numeral three. In 'Annex III' it names the third annex, a numbered part, of an EU regulation.",
+    "PMC12248953": "PubMed Central record: one free full-text paper in PubMed Central, the open archive of the US National Library of Medicine. The link opens the paper.",
+    "PMC12090039": "PubMed Central record: one free full-text paper in PubMed Central, the open archive of the US National Library of Medicine. The link opens the paper.",
+    "PMC12942837": "PubMed Central record: one free full-text paper in PubMed Central, the open archive of the US National Library of Medicine. The link opens the paper.",
     "cuticle": "The outer layer of the shell, rich in protein; the egg's first barrier against microbial invasion, per a 2026 review.",
     "pores": "Tiny holes through the shell; a 2025 review names them as places bacteria can lodge.",
     "candling": "Holding the egg in front of a strong light to see the air cell, yolk and blood spots.",
@@ -329,17 +652,79 @@
     "Truck slider bounds (distance 160 to 5,000 km; load 1 to 20 tonnes; fuel economy 5 to 8 mpg; speed 40 to 100 km/h) are UI ranges, not sourced values."
   ],
   "ledger": [
-    {"kind": "papers", "status": "PART", "note": "Europe PMC full text: PMC12248953 (Yu et al. 2025, washing and storage temperature), PMC12090039 (2025 Salmonella review), PMC12942837 (2026 decontamination review). Search: 'egg washing cuticle' with open access. Candling search returned no relevant open paper."},
-    {"kind": "preprints", "status": "not searched", "note": ""},
-    {"kind": "theses", "status": "not searched", "note": ""},
-    {"kind": "patents", "status": "not searched", "note": ""},
-    {"kind": "regulator", "status": "PART", "note": "21 CFR 118.4 (LII mirror; eCFR blocked); 7 CFR 56.1 (LII mirror, definitions only); EU 853/2004 Annex III (legislation.gov.uk UK copy); EU 589/2008 Art. 3 (legislation.gov.uk point-in-time copy). Found, not opened: AMS 56 grade standard (403), EUR-Lex (empty or 429)."},
-    {"kind": "extension", "status": "not searched", "note": "University egg-quality and washing extension guides not searched this pass."},
-    {"kind": "datasets", "status": "PART", "note": "ATRI 2024 (Table 18 fuel economy; 2023 average speed). NYSERDA 2005 carried from orange build, host 502 this pass."},
-    {"kind": "trade press", "status": "not searched", "note": ""},
-    {"kind": "company pages", "status": "not searched", "note": ""},
-    {"kind": "other languages", "status": "not searched", "note": ""},
-    {"kind": "talks and video", "status": "not searched", "note": ""},
-    {"kind": "forums", "status": "not searched", "note": ""}
+    {
+      "kind": "papers",
+      "status": "PART",
+      "note": "Europe PMC full text: {PMC12248953} (Yu et al. 2025, washing and storage temperature), {PMC12090039} (2025 Salmonella review), {PMC12942837} (2026 decontamination review). Search: 'egg washing cuticle' with open access. Candling search returned no relevant open paper.",
+      "links": [
+        {
+          "id": "PMC12248953",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12248953/"
+        },
+        {
+          "id": "PMC12090039",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12090039/"
+        },
+        {
+          "id": "PMC12942837",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12942837/"
+        }
+      ]
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "PART",
+      "note": "21 CFR 118.4 (LII mirror; eCFR blocked); 7 CFR 56.1 (LII mirror, definitions only); EU 853/2004 Annex III (legislation.gov.uk UK copy); EU 589/2008 Art. 3 (legislation.gov.uk point-in-time copy). Found, not opened: AMS 56 grade standard (403), EUR-Lex (empty or 429)."
+    },
+    {
+      "kind": "extension",
+      "status": "not searched",
+      "note": "University egg-quality and washing extension guides not searched this pass."
+    },
+    {
+      "kind": "datasets",
+      "status": "PART",
+      "note": "ATRI 2024 (Table 18 fuel economy; 2023 average speed). NYSERDA 2005 carried from orange build, host 502 this pass."
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
   ]
 }

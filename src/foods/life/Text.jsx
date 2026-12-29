@@ -18,6 +18,9 @@ export function Rich({ text }) {
   return String(text).split(re).map((part, i) => {
     const key = part.toLowerCase();
     if (i % 2 === 0 || seen.has(key) || !lower[key]) return part;
+    // an all-capitals short form (PART, FULL, TOTAL) opens only where it is written in capitals, not inside ordinary words
+    const orig = Object.keys(terms).find((k) => k.toLowerCase() === key);
+    if (orig === orig.toUpperCase() && part !== orig) return part;
     seen.add(key);
     return <Word key={i} word={part} meaning={lower[key]} />;
   });

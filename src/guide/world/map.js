@@ -8,6 +8,14 @@ const SKIP = "nav, header.rl-top, footer, button, input, textarea, select, scrip
 const SLICE_MS = 5;          // how long one slice may work before it gives the frame back
 const BAND = 40;             // px above and below the viewport that are still mapped
 
+/** A card the eye can see the edge of. */
+export function edged(el) {
+  if (/^(IMG|FIGURE|DETAILS)$/.test(el.tagName)) return true;
+  if (/^H[1-6]$/.test(el.tagName)) return false;
+  const cs = getComputedStyle(el);
+  return (parseFloat(cs.borderLeftWidth) > 0 && parseFloat(cs.borderRightWidth) > 0) || cs.boxShadow !== "none" || (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && parseFloat(cs.borderTopLeftRadius) > 0);
+}
+
 let cached = null, watching = null, job = null, version = 0;
 export const stats = { builds: 0, ms: 0, slices: 0, maxSlice: 0, glyphs: 0, lines: 0 };
 export const invalidate = () => { cached = null; job = null; version++; };
@@ -63,10 +71,13 @@ function* builder() {
   }
   yield;
   // surfaces (climb a card edge, sit on a picture)
-  for (const el of root.querySelectorAll("img, figure, details, h1, h2, h3, [class*='card']")) {
+  for (const el of root.querySelectorAll("img, figure, details, h1, h2, h3, [class*='card'], section, aside, div, li, blockquote, table")) {
     const r = el.getBoundingClientRect();
-    if (near(r, vh) && r.height > 8) blocks.push({ ...doc(r, sx, sy), el });
     if (++count % 12 === 0) yield;
+    if (!near(r, vh) || r.height <= 8) continue;
+    // a plain box is a surface only if it is big enough to hold on to and has an edge to hold
+    if (!el.matches("img, figure, details, h1, h2, h3, [class*='card']") && (r.width < 140 || r.height < 70 || !shown(el) || !edged(el))) continue;
+    blocks.push({ ...doc(r, sx, sy), el });
   }
   const found = new Map();
   return {

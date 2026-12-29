@@ -17,7 +17,7 @@ export default {
     const v = map.view, out = [], rg = document.createRange();
     for (const c of map.chars(/\./)) {
       const r = c.rect;
-      if (r.top < v.top + 70 || r.bottom > v.bottom - 60 || r.left < v.left + 30 || r.right > v.right - 18) continue;
+      if (r.top < v.top + 50 || r.bottom > v.bottom - 45 || r.left < v.left + 18 || r.right > v.right - 10) continue;
       const next = c.node.nodeValue[c.i + 1];
       if ((next && !/\s/.test(next)) || c.el.closest(NO) || (opts.in && !c.el.closest(opts.in))) continue;   // not 3.5, not "e.g."
       const block = c.el.closest("p, li, h1, h2, h3, h4, figcaption, blockquote") || c.el;
@@ -37,13 +37,15 @@ export default {
     // blank paper above and to the right of the dot: it may sit and stay. Otherwise a quick sit and away
     const roomy = free(f.map, { left: cx - 4, right: cx + tall * 0.9, top: p.ink.top - tall, bottom: p.ink.bottom + tall * 0.35 });
     return {
+      // where it comes from when the real sprite is off screen: the side with room for it
+      home: { x: cx + 140 < f.map.view.right - 60 ? cx + 140 : cx - 140, y: p.ink.top - 121 },
       ch: ".", size: p.size, glyph: f.c, cx, seat: p.ink.top + 1, under: p.ink.bottom, tall, roomy,
       area: { left: cx - tall * 0.5, right: cx + tall * 0.5, top: p.ink.top - tall, bottom: p.ink.bottom + tall * 0.2 },
     };
   },
 
   bounds(p, ctx) {
-    const xs = [p.cx, ctx.from?.x ?? p.cx], ys = [p.seat, ctx.from?.y ?? p.seat - 100];
+    const from = ctx.from || p.home, xs = [p.cx, from.x], ys = [p.seat, from.y];
     return { left: Math.min(...xs) - ctx.cell, right: Math.max(...xs) + ctx.cell, top: Math.min(...ys) - ctx.cell, bottom: Math.max(...ys) + ctx.cell / 2 };
   },
 
@@ -58,7 +60,7 @@ export default {
     const rest = { x: p.cx + small.w * (p.roomy ? 0.38 : 0.08), y: p.seat - low };
     const off = rest.x - p.cx - small.w * 0.08;        // the legs go with the body
     const d = p.roomy ? 1 : 0;
-    const home = p.from || { x: p.cx + 140, y: p.seat - 120 };
+    const home = p.from || p.home;
     let now = { x: home.x, y: home.y, w: full.w, h: full.h };
 
     // sitting: thighs come forward over the dot, shins hang; `a`, `b` are each leg's swing

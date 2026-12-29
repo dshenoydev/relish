@@ -1,7 +1,10 @@
 // The page as a world: the planner. Behaviours are modules in this folder, found by themselves (no list to edit);
 // this file owns which one runs and when, the frame clock, cancelling, and giving the real sprite back. See DESIGN.md.
 import { getMap, prepare, breathe, invalidate, watch, stats } from "./map.js";
-import { makeActor } from "./actor.js";
+import { makeActor, warm } from "./actor.js";
+import { warmRig } from "./ledge.js";
+import { torso } from "./limbs.js";
+import { META_OF } from "../Sprite.jsx";
 import { getLook } from "../look.js";
 import { isStill } from "../three/support.js";
 
@@ -34,10 +37,20 @@ let getCtx = () => null;
 let running = null;        // { cancel() }
 let last = { state: "idle" };
 const history = [];        // names, newest last
+// how often each has played in this visit (kept for the tab, so a reload does not start the same show again)
+const SEEN = "relish.world.seen";
+const seen = (() => { try { return JSON.parse(sessionStorage.getItem(SEEN)) || {}; } catch { return {}; } })();
+function note(name) {
+  history.push(name); if (history.length > 8) history.shift();
+  seen.n = { ...seen.n, [name]: (seen.n?.[name] || 0) + 1 }; seen.last = name;
+  try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* private mode */ }
+}
+// the reader's own switch ("Make it yours", Tricks on the page): nothing starts by itself when it is off
+const playOff = () => { try { return localStorage.getItem("relish.guide.tricks") === "off"; } catch { return false; } };
 const usedSpots = new WeakSet();
 
 const quietNow = () => !!getCtx()?.quiet || !!document.querySelector(".gd-layer.is-quiet");
-const blocked = () => (isStill() ? "still" : quietNow() ? "quiet" : document.hidden ? "hidden" : getCtx()?.moving ? "moving" : [...document.querySelectorAll(".gd-stage, .gd-hello, .gd-look, .gd-vc, [aria-modal='true'], dialog[open]")].some(onScreen) ? "busy" : "");
+const blocked = () => (isStill() ? "still" : quietNow() ? "quiet" : document.hidden ? "hidden" : getCtx()?.moving ? "moving" : [...document.querySelectorAll(".gd-stage, .gd-hello, .gd-look, .gd-vc, .rl-ask, [aria-modal='true'], dialog[open]")].some(onScreen) ? "busy" : "");
 // on its own only on pages that are for reading, never over a form, a tool or a game
 const READING = /^\/(articles|nutrients)\//;
 // some pages keep closed sheets and dialogs in the document: only one the reader can see counts
@@ -66,6 +79,33 @@ function realSprite() {
   const x = r.left + r.width * (m.box[0] + m.box[2]) / 2, y = r.top + r.height * (m.box[1] + m.feet) / 2;
   if (y < 0 || y > innerHeight) return { el: null, from: null };
   return { el, from: { x: x + scrollX, y: y + scrollY } };
+}
+
+/** The first of a behaviour's spots that works, or null. Slices itself; `check` throws when the act is cut. */
+async function choose(b, map, world, opts, check) {
+  let t = performance.now();
+  for (const c of b.features(map, world, opts).slice(0, 12)) {
+    if (performance.now() - t > 5) { await breathe(); check(); t = performance.now(); }
+    if (opts.auto && c.el && usedSpots.has(c.el)) continue;
+    const p = b.plan(c, world, opts);
+    if (!p) continue;
+    const area = p.area || p.glyph?.rect;
+    if (area && !opts.allowKey && !clearOfSentence(area)) continue;
+    p.spot = c.el || p.glyph?.el || null;
+    return p;
+  }
+  return null;
+}
+
+/** Testing: would this behaviour find a spot on the screen as it is now? Nothing is drawn. */
+async function probe(name, opts = {}) {
+  await loadAll();
+  const b = behaviours.get(name), ctx = getCtx() || {};
+  const map = await prepare();
+  if (!b || !map) return false;
+  const cell = ctx.cell || (innerWidth < 720 ? 150 : 172);
+  const plan = await choose(b, map, { from: realSprite().from, cell, look: ctx.look || getLook(), clear: clearOfSentence, sprite: null }, opts, () => {});
+  return plan ? { ch: plan.ch, what: plan.what, roomy: plan.roomy } : false;
 }
 
 /** Run a behaviour now. Resolves { ok, reason?, name, mapMs, planMs, ... } when it ends. opts.auto: apply the variety rules. */
@@ -101,17 +141,7 @@ export async function play(name = "through-o", opts = {}) {
     const cell = ctx.cell || (innerWidth < 720 ? 150 : 172);
     const look = ctx.look || getLook();
     const world = { from: sprite.from, cell, look, clear: clearOfSentence, sprite: el };
-    let plan = null, t = performance.now();
-    for (const c of b.features(map, world, opts).slice(0, 12)) {
-      if (performance.now() - t > 5) { await breathe(); check(); t = performance.now(); }
-      if (opts.auto && c.el && usedSpots.has(c.el)) continue;
-      const p = b.plan(c, world, opts);
-      if (!p) continue;
-      const area = p.area || p.glyph?.rect;
-      if (area && !opts.allowKey && !clearOfSentence(area)) continue;
-      plan = p; plan.spot = c.el || p.glyph?.el || null;
-      break;
-    }
+    const plan = await choose(b, map, world, opts, check);
     if (!plan) return (last = { ok: false, reason: "no candidate", name, mapMs: map?.ms });
     Object.assign(plan, { from: sprite.from, viewLeft: map ? map.view.left : scrollX });
     const info = { ok: true, name, ch: plan.ch, size: plan.size, stuck: plan.stuck, hole: plan.hole && { w: plan.hole.x1 - plan.hole.x0, h: plan.hole.y1 - plan.hole.y0 }, mapMs: map?.ms, planMs: performance.now() - t0 };
@@ -124,6 +154,7 @@ export async function play(name = "through-o", opts = {}) {
     const where = plan.watch || (plan.glyph && (() => { const r = document.createRange(); r.setStart(plan.glyph.node, plan.glyph.i); r.setEnd(plan.glyph.node, plan.glyph.i + 1); const q = r.getBoundingClientRect(); return [q.left + scrollX, q.top + scrollY]; }));
     const home = where && where();
     guard = setTimeout(() => run.cancel("timeout"), b.maxMs || 12000);
+    const stage = document.getElementsByClassName("gd-stage");
     const tween = (ms, fn) => new Promise((res, rej) => {
       if (why) return rej(new Error("cut"));
       reject = rej;
@@ -131,7 +162,7 @@ export async function play(name = "through-o", opts = {}) {
       const step = (now) => {
         t0f ||= now;
         // one show at a time: the guide setting off, or a letter trick starting, ends this one
-        if (getCtx()?.moving || document.querySelector(".gd-stage")) return run.cancel("guide");
+        if (getCtx()?.moving || stage.length) return run.cancel("guide");
         // the text moved under us (a fold opened, a card loaded): stop rather than crawl through empty paper
         if (home && ++n % 8 === 0) { const [x, y] = where(); if (Math.abs(x - home[0]) > 1 || Math.abs(y - home[1]) > 1) return run.cancel("reflow"); }
         const k = Math.min(1, (now - t0f) / ms);
@@ -143,7 +174,11 @@ export async function play(name = "through-o", opts = {}) {
     // (a fixed canvas is in screen px, the sprite's place in page px)
     if (!plan.fixed) actor.draw({ x: sprite.from?.x ?? -999, y: sprite.from?.y ?? -999, w: actor.full.w, h: actor.full.h, frame: 0 });
     if (el) el.style.visibility = "hidden";
-    history.push(name); if (history.length > 8) history.shift();
+    // the one slow frame (a new canvas, the page restyled around it, its first upload) happens here, while the sprite
+    // still stands where it was, not in the middle of the first jump. (The timer: a hidden tab draws no frames.)
+    await new Promise((res) => { setTimeout(res, 300); requestAnimationFrame(() => requestAnimationFrame(res)); });
+    check();
+    note(name);
     if (plan.spot) usedSpots.add(plan.spot);
     const out = await b.run(plan, { actor, tween, contact, look, sprite: el, cancelled: () => !!why });
     if (el) { el.style.visibility = ""; if (sprite.from && !b.scrolls && !out?.silent) contact("land", sprite.from.x, sprite.from.y + actor.full.h / 2, 0.6, el); }
@@ -160,13 +195,30 @@ export async function play(name = "through-o", opts = {}) {
   }
 }
 
-/** Behaviours in the order to try them: weighted chance, the last two played only if nothing else will do. */
+/** Behaviours in the order to try them: the ones seen least this visit first (weighted chance among those), never the last one. */
 export function pickOrder(rand = Math.random) {
-  const recent = history.slice(-2);
+  const last1 = history[history.length - 1] || seen.last;
   return [...behaviours.values()]
-    .filter((b) => b.auto !== false && b.name !== history[history.length - 1])
-    .map((b) => ({ b, k: rand() ** (1 / (b.weight || 1)) - (recent.includes(b.name) ? 1 : 0) }))
+    .filter((b) => b.auto !== false && b.name !== last1)
+    .map((b) => ({ b, k: rand() ** (1 / (b.weight || 1)) - (seen.n?.[b.name] || 0) * 2 }))
     .sort((p, q) => q.k - p.k).map((p) => p.b.name);
+}
+
+// the picture work an act would otherwise do in its first frames (decode, pixel reading, limb cutting), done in
+// idle time, one small piece at a time, once per skin
+let warmed = "";
+async function prewarm() {
+  const look = getCtx()?.look || getLook(), key = look.body + "|" + look.costume;
+  if (key === warmed || playOff() || isStill() || !READING.test(location.pathname)) return;
+  warmed = key;
+  try {
+    await loadAll();
+    await breathe();
+    const img = await warm(look);
+    await breathe();
+    await warmRig(look, META_OF(look.body));
+    for (const frame of [0, 1, 2, 4]) { await breathe(); torso(img, frame); }
+  } catch { warmed = ""; /* no picture yet: the act will fetch it itself */ }
 }
 
 /** Start with a getter for the guide's state: { sprite, cell, m, look, quiet, active, moving }. Returns a stop function. */
@@ -174,16 +226,18 @@ export function startWorld(get) {
   getCtx = get || (() => null);
   const stopWatch = watch();
   const count = new Map();            // path -> acts played on their own
-  let timer = 0, lastEnd = 0, gone = false;
+  let timer = 0, soon = 0, lastEnd = 0, gone = false;
   const stops = [];
-  const api = { play, cancel, get: () => getCtx(), blocked: () => (READING.test(location.pathname) ? blocked() : "page") };
+  const own = (name, opts) => (playOff() ? Promise.resolve({ ok: false, reason: "off", name }) : play(name, opts));
+  const api = { play: own, cancel, get: () => getCtx(), blocked: () => (playOff() ? "off" : READING.test(location.pathname) ? blocked() : "page") };
   loadAll().then(() => { if (!gone) for (const b of behaviours.values()) { const off = b.setup?.(api); if (off) stops.push(off); } });
   // on its own: rarely, after the reader has been still for a while, and only with the walk on
   const arm = () => {
     clearTimeout(timer);
+    if (!soon) soon = setTimeout(() => { soon = 0; prewarm(); }, 2500);
     timer = setTimeout(async () => {
       const c = getCtx(), path = location.pathname;
-      if (c?.active && !c.moving && READING.test(path) && (count.get(path) || 0) < PER_PAGE && performance.now() - lastEnd > (lastEnd ? GAP_MS : 0) && !blocked() && realSprite().el) {
+      if (c?.active && !c.moving && !playOff() && READING.test(path) && (count.get(path) || 0) < PER_PAGE && performance.now() - lastEnd > (lastEnd ? GAP_MS : 0) && !blocked() && realSprite().el) {
         await loadAll();
         for (const name of pickOrder()) {
           const r = await play(name, { auto: true });
@@ -198,13 +252,13 @@ export function startWorld(get) {
   events.forEach((t) => window.addEventListener(t, arm, { passive: true, capture: true }));
   arm();
   window.__gdWorld = {
-    play, cancel, register, pickOrder, state: () => last,
+    play, cancel, register, pickOrder, probe, state: () => last,
     names: async () => { await loadAll(); return [...behaviours.keys()]; },
     map: () => { invalidate(); getMap(); return { ...stats }; },
     prepare: async () => { invalidate(); await prepare(); return { ...stats }; },
   };
   return () => {
-    gone = true; clearTimeout(timer); cancel("unmount"); stopWatch(); stops.forEach((f) => f());
+    gone = true; clearTimeout(timer); clearTimeout(soon); warmed = ""; cancel("unmount"); stopWatch(); stops.forEach((f) => f());
     events.forEach((t) => window.removeEventListener(t, arm, { capture: true }));
     delete window.__gdWorld;
   };

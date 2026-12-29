@@ -89,14 +89,12 @@ function pixels(url) {
   return p;
 }
 
-/**
- * The puppet, measured from its own pixels: each pose of the sheet is read once.
- * size: the height from crown to soles, in px. Returns { H, unit, pose(), eyes, arm, ctx }.
- */
-export async function rig(actor, look, size) {
-  const { box, feet } = actor.meta;
+// what rig() reads off the pose sheet's pixels, once per sheet
+const studies = new Map();
+async function measure(url, meta) {
+  const { box, feet } = meta;
   const mid = { x: (box[0] + box[2]) / 2, y: (box[1] + feet) / 2 };       // centre of the body, in cells of the frame
-  const { n, frames } = await pixels(sheet(look.body, look.costume));
+  const { n, frames } = await pixels(url);
   // soles: the lowest painted row. crown: the first row wide enough to be the head, not the curl of a stalk
   const poses = frames.map((d) => {
     let crown = -1, soles = -1;
@@ -109,8 +107,6 @@ export async function rig(actor, look, size) {
     return { crown: crown / n - mid.y, soles: soles / n - mid.y };          // in cells, from the centre of the body
   });
   const idle = frames[0];
-  const unit = size / (poses[0].soles - poses[0].crown);          // the frame's side, in px, at this size
-  const ratio = { w: box[2] - box[0], h: feet - box[1] };
 
   // the whites of the eyes: two small bright patches, one each side. Not found (pale body) = no drawn daze
   const eyes = [], cx = Math.round(mid.x * n);
@@ -134,6 +130,26 @@ export async function rig(actor, look, size) {
   const lift = count > 20 && tall < n * 0.12;
   if (!count) { const i = (Math.round(n * 0.68) * n + Math.round(n * 0.42)) * 4; r = idle[i]; gg = idle[i + 1]; b = idle[i + 2]; count = 1; }
   const arm = { colour: `rgb(${Math.round(r / count)},${Math.round(gg / count)},${Math.round(b / count)})`, lift };
+
+  return { poses, eyes, arm };
+}
+function study(url, meta) {
+  let p = studies.get(url);
+  if (!p) { studies.set(url, (p = measure(url, meta))); p.catch(() => studies.delete(url)); }
+  return p;
+}
+/** Measure a skin before an act needs it (called in idle time). */
+export const warmRig = (look, meta) => study(sheet(look.body, look.costume), meta);
+
+/**
+ * The puppet, measured from its own pixels: each pose of the sheet is read once.
+ * size: the height from crown to soles, in px. Returns { H, unit, pose(), eyes, arm, ctx }.
+ */
+export async function rig(actor, look, size) {
+  const { box, feet } = actor.meta;
+  const { poses, eyes, arm } = await study(sheet(look.body, look.costume), actor.meta);
+  const unit = size / (poses[0].soles - poses[0].crown);          // the frame's side, in px, at this size
+  const ratio = { w: box[2] - box[0], h: feet - box[1] };
 
   /**
    * Draw the sprite with its soles at `soles` (or its crown at `crown`), centred on x. sx, sy stretch it.

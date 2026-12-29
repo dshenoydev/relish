@@ -14,13 +14,22 @@ function load(url) {
   return p;
 }
 
+/** Fetch and decode the skin's sheet before an act needs it (called in idle time). Resolves to the image. */
+export async function warm(look) {
+  const img = await load(sheet(look.body, look.costume));
+  await img.decode?.().catch(() => {});
+  const c = document.createElement("canvas"); c.width = c.height = 8;
+  c.getContext("2d").drawImage(img, 0, 0, 8, 8);
+  return img;
+}
+
 /** box: the area of the document the act happens in. */
 export async function makeActor(look, cell, box, fixed = false) {
   const img = await load(sheet(look.body, look.costume));
   const m = META_OF(look.body);
   const bw = m.box[2] - m.box[0], bh = m.feet - m.box[1];
   const full = { w: cell * bw, h: cell * bh };
-  const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
   const root = document.documentElement;
   const left = Math.max(0, Math.floor(box.left)), top = Math.max(0, Math.floor(box.top));
   const maxH = fixed ? window.innerHeight : root.scrollHeight;

@@ -2,11 +2,35 @@
 // scrape down it, land on its seat on the baseline. The stroke's place and height come from the letter's own ink, and
 // the letter is drawn in front of the sprite's arm (the same masking as through.js), so it holds on to the real print.
 import { FRAME } from "./actor.js";
-import { mix, io, stem, rig } from "./ledge.js";
+import { mix, io, clamp, stem, rig } from "./ledge.js";
+import { edged } from "./map.js";
+import { free } from "./room.js";
 
 const PREF = { l: 3, L: 1, b: 2, h: 2, k: 2, d: 2, I: 1.2, t: 0.4, 1: 1 };
 const MIN_STEM = 17;       // px: a shorter stroke is no slide (body text is about 13)
 const RIGHT = "d1";        // the upright is on the right of these
+
+function cardPlan({ map, b, side, margin, el }) {
+  const v = map.view;
+  const face = side > 0 ? b.right : b.left, top = b.top + 1, base = Math.min(b.bottom - 4, b.top + 150, v.bottom - 50);
+  const h = clamp(margin * 1.9, 34, 46), tall = base - top;
+  if (tall < 66) return null;
+  // the edge must be the one seen (no sheet or bar over it), and the paper beside it blank all the way down
+  for (const y of [top + 6, base - 4]) {
+    const hit = document.elementFromPoint(face - side * 3 - scrollX, y - scrollY);
+    if (!hit || (hit !== el && !el.contains(hit))) return null;
+  }
+  const out = face + side * h * 0.75;
+  if (!free(map, { left: Math.min(face, out), right: Math.max(face, out), top: top + 4, bottom: base })) return null;
+  return {
+    ch: "|", side, h, tall, base, stem: { x0: face, x1: face, top },
+    // in a narrow margin it hugs the edge, over the card's own padding
+    lean: clamp((margin - h * 0.42) / h, 0.04, 0.27),
+    watch: () => { const r = el.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY]; },
+    area: { left: Math.min(face, out), right: Math.max(face, out), top: top - h, bottom: base },
+    mask: null,
+  };
+}
 
 export default {
   name: "l-slide",
@@ -16,7 +40,7 @@ export default {
     const v = map.view, mid = ctx.from ? ctx.from.y : (v.top + v.bottom) / 2;
     const size = new Map();
     const sizeOf = (el) => { let s = size.get(el); if (s === undefined) size.set(el, (s = parseFloat(getComputedStyle(el).fontSize))); return s; };
-    return map.chars(/[lLbdhkIt1]/)
+    const letters = map.chars(/[lLbdhkIt1]/)
       .filter((c) => (!opts.letter || c.ch === opts.letter) && (!opts.in || c.el.closest(opts.in)))
       .filter((c) => (opts.allowKey || !c.el.closest("[data-gd-key]")) && !c.el.closest("a, summary, label"))
       .filter((c) => c.rect.top > v.top + 30 && c.rect.bottom < v.bottom - 90 && c.rect.left > v.left + 4 && c.rect.right < v.right - 8 && sizeOf(c.el) >= 22)
@@ -26,9 +50,23 @@ export default {
         return { ...c, map, entry: c, score: (PREF[c.ch] || 0.5) * sizeOf(c.el) + (open ? 30 : 0) - Math.abs(c.rect.top - mid) / 50 };
       })
       .sort((a, b) => b.score - a.score);
+    // the outer edge of a card: big type is only the title, so this is what there is further down the page
+    const cards = [];
+    for (const b of opts.letter ? [] : map.blocks) {
+      if (b.width < 140 || b.top < v.top + 45 || Math.min(b.bottom, v.bottom - 50) - b.top < 70) continue;
+      if (b.el.closest("a, summary, label, [data-gd-key]") || (opts.in && !b.el.closest(opts.in)) || !edged(b.el)) continue;
+      for (const side of [1, -1]) {
+        const margin = side > 0 ? v.right - b.right : b.left - v.left;
+        if (margin >= 8) cards.push({ kind: "card", map, b, side, margin, el: b.el, score: margin * 3 + Math.min(150, b.height) + Math.random() * 60 });
+      }
+    }
+    cards.sort((a, b) => b.score - a.score);
+    // a few letters first, then cards: the planner only tries the first twelve
+    return opts.what === "card" ? cards : [...letters.slice(0, 4), ...cards, ...letters.slice(4)];
   },
 
   plan(c) {
+    if (c.kind === "card") return cardPlan(c);
     const ink = c.map.place(c.entry);
     if (!ink) return null;
     const s = stem(ink);
@@ -55,7 +93,8 @@ export default {
     const { stem: s, base, side, tall } = p;
     const top = s.top, cx = (s.x0 + s.x1) / 2;
     const face = side < 0 ? s.x0 : s.x1;                          // the face of the stroke it slides down
-    const hang = face + side * H * 0.27;                          // body just over that face
+    const hang = face + side * H * (p.lean ?? 0.27);             // body just over that face
+    const slow = clamp(tall / 55, 1, 2.6);                        // a long way down takes longer
     const home = p.from || { x: -full.w, y: top - 80 };
     const homeSoles = home.y + full.h / 2;
     r.pose({ x: home.x, soles: homeSoles, k: big });
@@ -91,9 +130,9 @@ export default {
       r.pose({ x: hang + Math.sin(t * 40) * shiver, soles: y, sx: 0.94, sy: 1.07, rot: side * 0.07, frame: FRAME.idle }, p.mask, scrape(y, shiver > 0.3 ? 1 : 0.4));
     });
     const stuckAt = top + tall * 0.58;
-    await leg(caught, stuckAt, 120, (t) => t * t, 0.9);
+    await leg(caught, stuckAt, 120 * slow, (t) => t * t, 0.9);
     await tween(60, (t) => r.pose({ x: hang, soles: stuckAt + t * 1.2, sx: 0.96, sy: 1.04, rot: side * 0.07, frame: FRAME.blink }, p.mask));
-    await tween(130, (t) => {
+    await tween(130 * slow, (t) => {
       const y = mix(stuckAt + 1.2, base, t * t);
       r.pose({ x: hang, soles: y, sx: 0.92, sy: 1.1, rot: side * 0.05, frame: FRAME.speak }, p.mask, t < 1 ? scrape(y, 1) : null);
       if (t === 1) contact("land", face + side * 3, base, 0.8);   // on the baseline, this frame

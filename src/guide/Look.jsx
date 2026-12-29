@@ -12,6 +12,9 @@ import SHEET from "./sprites.json";   // the drawn (block) sheets cover fewer co
 export default function Look({ onClose, readMode, readModes = [], onReadMode }) {
   const [look, setL] = useState(getLook);
   const [region, setRegion] = useState(getRegionChoice);
+  // the sprite's acts among the words (world/index.js reads this key)
+  const [tricks, setTricks] = useState(() => { try { return localStorage.getItem("relish.guide.tricks") !== "off"; } catch { return true; } });
+  const chooseTricks = (on) => { setTricks(on); try { if (on) localStorage.removeItem("relish.guide.tricks"); else localStorage.setItem("relish.guide.tricks", "off"); } catch { /* private mode */ } };
   const [pose, setPose] = useState("cheer");
   const box = useRef(null);
   const foot = useRef(null);
@@ -95,6 +98,12 @@ export default function Look({ onClose, readMode, readModes = [], onReadMode }) 
               </div>
             </>
           )}
+          <p className="gd-look-h">Tricks on the page</p>
+          <div className="gd-look-row" role="group" aria-label="Tricks on the page">
+            {[[true, "On"], [false, "Off"]].map(([on, name]) => (
+              <button key={name} type="button" aria-pressed={tricks === on} onClick={tap(tricks === on, () => chooseTricks(on))}><span>{name}</span></button>
+            ))}
+          </div>
           <p className="gd-look-note">Kept on this device only.</p>
         </div>
         <div className="gd-look-foot" ref={foot}>

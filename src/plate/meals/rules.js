@@ -2,6 +2,7 @@
 // list, so a left-out food is caught wherever it hides (soy sauce, miso, ghee, granola). The map errs on the side of
 // leaving a dish out: wheat-free is never assumed for oats, soba, miso or soy sauce.
 import { food } from "../build/lib.js";
+import { labelChecks } from "../../lib/labelCheck.js";
 
 const A = {
   egg: "egg boiled-egg scrambled-egg mayonnaise noodles",
@@ -49,6 +50,18 @@ export function allergensOf(dish) {
   const out = {};
   for (const [k] of dish.ing) for (const p of parts(k)) for (const a of listed(p)) (out[a] ||= []).push(k);
   return out;
+}
+const AS_LABEL = { milk: "dairy", peanut: "nuts", treenut: "nuts" };
+/** Brand-dependent allergens to check on the label. `items` are the foods of an edited meal. A dish named for a
+ *  masala, curry or sambar is usually made with a bought powder, so its name counts too. */
+export function checksOf(dish, items, name) {
+  const ing = items?.length ? items.map((i) => [i.k]) : dish.ing;
+  const title = name || dish.name;
+  // a dish built on the plate is opened into its foods too, so bread or miso inside it is still seen
+  const words = ing.flatMap(([k]) => [...new Set([k, ...parts(k)])]).map((k) => `${k.replace(/-/g, " ")} ${food(k)?.name || ""}`);
+  if (/\b(masala|tikka|curry)\b/i.test(title)) words.push("spice blend");
+  if (/\bsambar\b/i.test(title)) words.push("sambar powder");
+  return labelChecks(words, Object.keys(allergensOf({ ing })).map((a) => AS_LABEL[a] || a));
 }
 export const hasMeat = (dish) => dish.ing.some(([k]) => MEAT.has(k));
 export const hasFish = (dish) => dish.ing.some(([k]) => OF[k]?.has("fish") || OF[k]?.has("shellfish"));

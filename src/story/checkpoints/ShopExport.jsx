@@ -10,6 +10,7 @@ import { minimumSolved } from "../../atlas/data";
 import { EXPORT_TARGETS, SHOP_TARGETS, shopRows, shopText, shopTitle } from "../exports";
 import { Fold } from "../../ui/Fold.jsx";
 import Icon from "../../ui/Icon.jsx";
+import { labelChecks, mergeChecks } from "../../lib/labelCheck.js";
 import { EXPORT_ICONS } from "../scrolly";
 
 const FIRST = 6;
@@ -40,6 +41,7 @@ export default function ShopExport({ cp, id, ui }) {
   const rows = useMemo(() => (from === "meals" || !b ? mealsWeekRows(s.pattern) : shopRows(b)), [from, b, s.pattern]);
   const left = rows.filter((r) => !g.have[r.id]);
   const title = from === "meals" || !b ? "Relish shopping list: a week of the three meals" : shopTitle(b);
+  const check = from === "meals" || !b ? labelChecks(rows.map((r) => r.display)) : mergeChecks([...b.dishes, ...b.addons]);
   const src = cp.sourceLabels || {};
   const amazon = EXPORT_TARGETS.amazon;
   const item = (r) => (
@@ -81,10 +83,11 @@ export default function ShopExport({ cp, id, ui }) {
           </details>
         )}
       </fieldset>
+      {check.length > 0 && <p className="st-cp-note">Check the label: {check.join("; ")}.</p>}
       <Fold icon="share" title={cp.takeTitle || "Send the list"} preview={cp.takePreview} className="st-fold st-take" level={4}>
         <ExportRow ids={SHOP_TARGETS} ui={ui} icons={EXPORT_ICONS}
-          getPayload={() => ({ title, text: shopText(left, title), items: left, slug: "relish-shopping-list" })}
-          onDone={() => { plant(id, "fruit"); stash("shop", { title, text: shopText(left, title), kind: "shop" }); setFire((f) => f + 1); }} />
+          getPayload={() => ({ title, text: shopText(left, title, check), items: left, slug: "relish-shopping-list" })}
+          onDone={() => { plant(id, "fruit"); stash("shop", { title, text: shopText(left, title, check), kind: "shop" }); setFire((f) => f + 1); }} />
       </Fold>
     </CheckpointCard>
   );

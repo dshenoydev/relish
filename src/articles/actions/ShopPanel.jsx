@@ -5,6 +5,7 @@ import Icon from "../../ui/Icon.jsx";
 import { download } from "../../lib/clip";
 import { DAYS, shopIcs } from "./remind.js";
 import AISLES from "./data/aisles.json";
+import StoreWalk from "./StoreWalk.jsx";
 
 const KEY = "relish.act.shopday";
 // One shopping day for the whole page: every open panel reads and follows the same value.
@@ -30,13 +31,15 @@ export default function ShopPanel({ slug, i, act, note }) {
   };
   return (
     <div className="act-panel act-shop">
+      <p className="act-where">Where it usually is</p>
       <ul className="act-items">
         {act.items.map((x) => (
           <li key={x}><b>{x}</b>
-            {AISLES[x] && <span><em>Supermarket:</em> usually {AISLES[x].super}<br /><em>South Asian grocery:</em> usually {AISLES[x].desi}</span>}
+            {AISLES[x] && <span><em>Supermarket:</em> {AISLES[x].super}<br /><em>South Asian grocery:</em> {AISLES[x].desi}</span>}
           </li>
         ))}
       </ul>
+      <StoreWalk items={act.items} />
       {act.avoid && <p className="act-avoid"><Icon name="close" size={15} /> Skip: <b>{act.avoid}</b></p>}
       <div className="act-row">
         <label className="act-day">I usually shop on

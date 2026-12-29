@@ -8,7 +8,7 @@ import { CheckpointCard, ExportRow } from "../bits";
 import { plant, stash } from "../gardenStore";
 import { minimumSolved } from "../../atlas/data";
 import { usePlanState } from "../../atlas/planner/planStore";
-import { MEAL_TARGETS, mealsMarkdown, mealsHtml, mealsCsv, mealsIcs, mealsGcalUrl, mealsPrintHtml } from "../exports";
+import { MEAL_TARGETS, mealsMarkdown, mealsHtml, mealsCsv, mealsIcs, mealsGcalUrl, mealsPrintHtml, mealCheck } from "../exports";
 
 import { Fold } from "../../ui/Fold.jsx";
 import Icon from "../../ui/Icon.jsx";
@@ -57,6 +57,7 @@ export default function MealsExport({ cp, id, ui }) {
               <p className="st-meal-slot"><Icon name={SLOT_ICON[m.slot] || "bowl"} size={16} /> {SLOT[m.slot] || m.slot}</p>
               <h4>{m.name}</h4>
               {m.cuisine && <p className="st-meal-c">{m.cuisine}</p>}
+              {mealCheck(m) && <p className="st-meal-keeps">{mealCheck(m)}</p>}
               <details className="st-meal-how">
                 <summary>
                   <span>{cp.recipeLabel || "Ingredients and method"}</span>

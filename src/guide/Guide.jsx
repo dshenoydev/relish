@@ -568,12 +568,12 @@ function GuideInner() {
     <>
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
-          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (cheer ? " is-cheer" : "") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
+          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (cheer ? " is-cheer" : "")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
           </div>
-          <div ref={bubble} className={"gd-bubble" + (tucked ? " is-tucked" : "")}>
+          <div ref={bubble} className={"gd-bubble" + (tucked || away !== 0 ? " is-tucked" : "")}>
             {label && <p className="gd-bubble-label">{label}</p>}
             {view.stop.kind === "title" ? (
               <div className="gd-modes" role="group" aria-label="How do you want to read this?">
@@ -608,7 +608,7 @@ function GuideInner() {
           const sp = spot.current; if (sp) window.scrollTo({ top: Math.max(0, sp.y - innerHeight * 0.35), behavior: isStill() ? "auto" : "smooth" });
           setAway(0);
         }}>
-          <span aria-hidden="true">{away < 0 ? "↑" : "↓"}</span> {away < 0 ? "We were up here" : "We were down here"}
+          <span aria-hidden="true">{away < 0 ? "↑" : "↓"}</span> We were here
         </button>
       )}
       {active && editing && !choosing && <Look readMode={readMode} readModes={READ_MODES} onReadMode={(id) => { set(READ, id); setReadMode(id); }} onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}

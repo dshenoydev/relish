@@ -156,7 +156,7 @@ export default function ChooseForMe({ onOpenMonth }) {
     <section className="sm cf" aria-labelledby="cf-h">
       <div className="sm-panel">
         <div className="sm-top"><h2 id="cf-h">Choose for me</h2>{month && <button type="button" className="sm-link" onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</button>}</div>
-        <p className="sm-small">Tell Relish a little, and it lays out a month of dishes you can cook, with pictures and recipes. Change any answer, any time; it stays on this device.</p>
+        <p className="sm-small">Tell Relish a little, and it lays out a month of dishes you can cook, with pictures and recipes. Change any answer, any time; it is saved on this device.</p>
         <p className="cf-never">Never on your plate: {never.length ? never.join(", ") : "nothing set yet"}. <button type="button" className="sm-link" onClick={() => window.dispatchEvent(new Event("relish-showme"))}>Change on the Show me questions</button></p>
         {(!month || open) && (<>
           <p className="sm-lab">Money</p><div className="sm-chips">{BUDGET.map(([id, l]) => <Chip key={id} on={ans.budget === id} onClick={() => set({ budget: id })}>{l}</Chip>)}</div>

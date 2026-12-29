@@ -17,7 +17,7 @@ export default function CookPanel({ id, url }) {
   if (!r) return <p className="act-panel act-note" role="status">The recipe could not load. Check the connection and try again.</p>;
   // counts written inside an ingredient's name, "eggs (2)" or "(20 g in the dough)", scale with the grams
   const scaleName = (a) => a.replace(/\([^)]*\)/g, (p) => p.replace(/\d+(\.\d+)?/g, (d) => Math.round(d * n * 10) / 10));
-  const scaled = { ...r, ing: r.ing.map(([a, g, amt]) => [scaleName(a), g ? Math.round(g * n * 10) / 10 : g, amt && n > 1 ? `${amt}, times ${n}` : amt]) };
+  const scaled = { ...r, serves: n, ing: r.ing.map(([a, g, amt]) => [scaleName(a), g ? Math.round(g * n * 10) / 10 : g, amt && n > 1 ? `${amt}, times ${n}` : amt]) };
   const pressure = r.steps.some((s) => PRESSURE.test(s));
   const rajma = r.ing.some(([a]) => RAW_BEAN.test(a) && !/canned|tinned/i.test(a));
   return (

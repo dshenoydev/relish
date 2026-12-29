@@ -5,6 +5,9 @@ import { W, w } from "../ui/world.jsx";
 import { Obj3D, useClock, useReducedMotion } from "./kit.jsx";
 import DATA from "./data.json";
 import NF from "./nutrient-foods.json";
+import Pct from "../sources/Pct.jsx";
+import { Link } from "react-router-dom";
+import PCT from "../sources/percentages.json";
 
 const cls = (...x) => x.filter(Boolean).join(" ");
 const Cap = ({ children, k }) => <p className="al-cap" key={k} aria-live="off">{children}</p>;
@@ -16,7 +19,7 @@ const PLATE_CAP = [
   { real: "Vegetables: half.", cozy: "Half of it: sabzi!" },
   { real: "Protein: a quarter. Here, dal.", cozy: "A quarter: dal, plop." },
   { real: "Grains: a quarter.", cozy: "The last quarter: rice…" },
-  { real: "Rice or roti. Your plate, your kitchen.", cozy: "…and roti. Dinner!" },
+  { real: "Rice or roti.", cozy: "…and roti. Dinner!" },
 ];
 export function PlateScene({ on, loop, run, size = "thumb" }) {
   const i = useClock([700, 1000, 900, 900, 3200], { on, loop, run });
@@ -58,7 +61,7 @@ export function BowlScene({ on, loop, run, size = "thumb" }) {
 
 // ---- Balls drawn to scale: the vitamins or minerals, then the ones people run short of, then foods that help ----
 export function BallScene({ on, loop, run, set, size = "intro" }) {
-  const { items, closers, captions } = set;
+  const { items, closers, captions, shortHead } = set;
   const i = useClock([500, 3200, 4200, 5200], { on, loop, run });
   const food = Object.fromEntries(closers.map((c) => [c.nutrient, c]));
   return (
@@ -67,37 +70,55 @@ export function BallScene({ on, loop, run, set, size = "intro" }) {
       <ul className="al-ball-row">
         {items.map((v, n) => (
           <li key={v.id} className={cls("al-ball-cell", i > 0 && "is-in", v.short && i === 2 && "is-short", v.short && i === 3 && "is-fed")}
-            style={{ "--al-dia": v.d / 100, "--al-d": `${n * 130}ms`, "--al-hue": (n * 47) % 360 }}>
-            {v.short && <span className="al-ball-note">{i === 3 && food[v.id] ? `${food[v.id].pct}%` : `${v.short}%`}</span>}
+            style={{ "--al-dia": v.d / 100, "--al-d": `${n * 55}ms`, "--al-hue": (n * 47) % 360 }}>
+            {v.short && <span className="al-ball-note"><Pct rec={PCT[i === 3 && food[v.id] ? food[v.id].rec : `i-${v.id}`]} /></span>}
             <span className="al-ball-slot"><span className="al-ball"><span className="al-face" aria-hidden="true" /></span></span>
-            <span className="al-ball-l"><b>{v.sym}</b><small>{v.text}</small></span>
+            <Link data-no-gloss className="al-ball-l" to={`/nutrients/${v.id}`} aria-label={`${v.name}, ${v.text} a day`}><b>{v.sym}</b> <small>{v.text}</small></Link>
           </li>
         ))}
       </ul>
+      <div className={cls("al-short", i >= 2 && "is-in")}>
+        <p>{w(shortHead)}</p>
+        <ul>{items.filter((v) => v.short).map((v) => <li key={v.id}><Link data-no-gloss to={`/nutrients/${v.id}`}><b>{v.name}</b></Link> <Pct rec={PCT[`i-${v.id}`]} /></li>)}</ul>
+      </div>
       <ul className={cls("al-feed", i === 3 && "is-in")}>
-        {closers.map((c, n) => <li key={c.nutrient} style={{ "--al-d": `${n * 220}ms` }}><b>{c.sym}</b> {c.food}: {c.pct}% of a day</li>)}
+        {closers.map((c, n) => <li key={c.nutrient} style={{ "--al-d": `${n * 90}ms` }}><b>{c.sym}</b> <Link data-no-gloss to={`/nutrients/${c.nutrient}#foods`} aria-label={`${c.food}: more foods like it`}>{c.food}</Link>: <Pct rec={PCT[c.rec]} /> of a day</li>)}
       </ul>
     </div>
   );
 }
 const symOf = (list) => Object.fromEntries(list.map((v) => [v.id, v.sym]));
-const withSym = (list, cl) => { const s = symOf(list); return cl.map((c) => ({ ...c, sym: s[c.nutrient] })); };
+// each closer's record in src/sources/percentages.json
+const REC = { "vitamin-c": "i-guava", "vitamin-a": "i-carrot", "vitamin-e": "i-almonds", "vitamin-d": "i-salmon", magnesium: "i-pumpkin", calcium: "i-yogurt" };
+const withSym = (list, cl) => { const s = symOf(list); return cl.map((c) => ({ ...c, sym: s[c.nutrient], rec: REC[c.nutrient] })); };
 export const VITAMINS = {
   items: DATA.vitamins, closers: withSym(DATA.vitamins, DATA.closers),
+  shortHead: { real: "US adults whose food gives too little", cozy: "US adults not getting enough from food" },
   captions: [
     { real: "A day's worth of all 13 vitamins. The volume of each ball is to scale.", cozy: "Meet all 13 vitamins! Each ball is as big as the amount you need in a day." },
-    { real: "Four run short. This many US adults fall below the average need from food alone.", cozy: "These four are hiding: this many US adults don't get enough from food." },
-    { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple snack each, and look who's jumping!" },
+    { real: "Four run short: food gives many adults less than the average requirement.", cozy: "These four are hiding: lots of adults don't get enough from food." },
+    { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple snack each." },
   ],
 };
 export const MINERALS = {
   items: DATA.minerals, closers: withSym(DATA.minerals, DATA.mineralClosers),
+  shortHead: { real: "People in the US getting too little", cozy: "People in the US not getting enough" },
   captions: [
     { real: "A day's worth of the minerals. The volume of each ball is to scale.", cozy: "The minerals! Each ball is as big as the amount you need in a day." },
-    { real: "Two run short. This many people in the US fall below the average need.", cozy: "These two are hiding: this many people in the US don't get enough." },
-    { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple food each, and up they jump!" },
+    { real: "Two run short: many people get less than the average requirement.", cozy: "These two are hiding: lots of people don't get enough." },
+    { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple food each." },
   ],
 };
+
+// A food's share of a day: computed from USDA figures and recomputed by a second reader (2026-12-29).
+// Two caveats it found: 320 mg magnesium is the figure from age 31; the 25 g fibre target could not be confirmed.
+const foodRec = (n, need, x) => ({
+  id: `food-${n.id}-${x.fdc}`, fig: `${x.pct}%`, status: n.id === "fiber" ? "unverified" : "verified",
+  url: `https://fdc.nal.usda.gov/food-details/${x.fdc}/nutrients`, title: "USDA FoodData Central, SR Legacy", read: "DATABASE",
+  means: `${x.food[0].toUpperCase()}${x.food.slice(1)} (${x.g} g) has ${x.pct}% of the ${n.name.toLowerCase()} a woman aged ${n.id === "magnesium" ? "31 to 50" : "19 to 50"} is advised to eat in a day.`,
+  sum: `The amount in ${x.g} g of the food, from a USDA laboratory analysis, divided by ${need} a day = ${x.pct}%`,
+  note: n.id === "magnesium" ? "At ages 19 to 30 the figure is 310 mg, so the share is a little higher." : n.id === "calcium" && /tofu/.test(x.food) ? "Holds for firm tofu set with calcium sulfate; other tofu has far less." : undefined,
+});
 
 // ---- One nutrient: foods fill a day's need ----
 export function FillScene({ on, loop, run, n }) {
@@ -106,10 +127,10 @@ export function FillScene({ on, loop, run, n }) {
   const k = Math.min(Math.max(0, i - 1), fill.foods.length - 1), f = fill.foods[k];
   return (
     <div className="al-scene al-fill al-intro">
-      <div className="al-jar" style={{ "--al-h": i === 0 ? 0 : Math.min(1, f.pct / 100) }}><span className="al-jar-in" /><b>{i === 0 ? "0%" : `${f.pct}%`}</b></div>
+      <div className="al-jar" style={{ "--al-h": i === 0 ? 0 : Math.min(1, f.pct / 100) }}><span className="al-jar-in" /><b>{i === 0 ? "0%" : <Pct rec={foodRec(n, fill.need, f)} />}</b></div>
       <div className="al-fill-t">
         <p className="al-fill-need"><W real={`A day's need: ${fill.need}`} cozy={`You need ${fill.need} a day`} /></p>
-        <ul>{fill.foods.map((x, m) => <li key={x.food} className={cls(i > 0 && m === k && "is-on", i > 0 && m <= k && "is-in")}><b>{x.food}</b><span>{x.pct}% of a day</span></li>)}</ul>
+        <ul>{fill.foods.map((x, m) => <li key={x.food} className={cls(i > 0 && m === k && "is-on", i > 0 && m <= k && "is-in")}><b>{x.food}</b><span><Pct rec={foodRec(n, fill.need, x)} /> of a day</span></li>)}</ul>
       </div>
     </div>
   );

@@ -9,7 +9,6 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import Icon from "../ui/Icon.jsx";
 import { W, w } from "../ui/world.jsx";
 import FinderBox from "../articles/FinderBox.jsx";
-import KitchenShelf from "../ui/Kitchen.jsx";
 import Peek from "./Peek.jsx";
 import BasketStory from "../basket/BasketStory.jsx";
 import "./home.css";
@@ -17,31 +16,34 @@ import "./home.css";
 // [path, title pair, one-line pair]
 const ENTRIES = [
   ["/articles", { real: "Read", cozy: "Read something short" },
-    { real: "Three-minute articles on food, training, sleep and everyday life, each with its sources.", cozy: "Little reads for real days, with the sources at the bottom. Always." }],
+    null],
   ["/nutrients", { real: "Nutrients", cozy: "Meet the nutrients" },
-    { real: "One short article per nutrient, starting with what it does for you.", cozy: "What each one does for you, basics first, deep dives if you want them." }],
+    null],
   ["/plate", { real: "Plate", cozy: "Play with a plate" },
-    { real: "Build a plate and see which nutrients it covers.", cozy: "Pick your foods and watch the nutrient bar fill up." }],
+    null],
   ["/diya", { real: "Work with Diya", cozy: "Work with Diya" },
-    { real: "Coaching with Diya Shenoy, Relish's in-house expert.", cozy: "Your older sister in your corner, starting with a free consultation." }],
+    null],
 ];
 
 const HOW = [
   ["source", { real: "Every claim cited", cozy: "Every claim has a source" },
-    { real: "Articles link the studies and guidelines behind them, at the end of every page.", cozy: "If we say it, we show you where it came from." }],
-  ["heart", { real: "No supplements, no ads", cozy: "Nothing to sell you" },
-    { real: "Relish sells no supplements and runs no ads.", cozy: "No pills, no powders, no ads. Just food." }],
+    { real: "Articles link the studies and guidelines behind them, at the end of every page.", cozy: "At the end of every article." }],
+  ["heart", { real: "No supplements, no ads", cozy: "No pills, no powders, no ads" },
+    null],
   ["bowl", { real: "Whole foods, South Asian kitchens first", cozy: "Dal, rice, roti, sabzi first" },
-    { real: "Advice starts from the food already in your kitchen.", cozy: "We start from what's already in your kitchen." }],
+    null],
+  ["user", { real: "Search stays private", cozy: "Your searches are yours" },
+    { real: "What you type in the search box is matched in your own browser.", cozy: "What you type in the search box is matched right here, in your browser." }],
 ];
 
 function EntryCard({ to, title, line, order }) {
   return (
-    <div className="pk-card" data-entity="card" style={{ "--d": `${order * -1.7}s`, "--ry": `${(1.5 - order) * 2.5}deg` }}>
+    // one fan for all four: the outer cards lean -3.75deg, the inner -1.25deg (Plate and Work with Diya's angles, now for Read and Nutrients too)
+    <div className="pk-card" data-entity="card" style={{ "--d": `${order * -1.7}s`, "--ry": `${-2.5 * Math.abs(1.5 - order)}deg` }}>
       <Peek section={to} order={order} />
       <Link to={to} className="pk-body">
         <span className="home-card-t">{w(title)} <Icon name="arrow" size={16} /></span>
-        <span className="home-card-d">{w(line)}</span>
+        {line && <span className="home-card-d">{w(line)}</span>}
       </Link>
     </div>
   );
@@ -59,13 +61,10 @@ export default function Home() {
       <main>
         <header className="rl-wrap home-head">
           <h1 className="home-title"><W real="Whole foods, explained with evidence." cozy="Eating well, explained like your older sister would." /></h1>
-          <p className="home-lede"><W real="Short reads, a nutrient guide and a plate builder; every claim cited, no supplements, no ads."
-            cozy="Bite-sized reads, friendly nutrient notes and a plate to play with; every claim sourced, no supplements, no ads." /></p>
           <FinderBox className="home-search" />
           <p className="home-tour-row"><button type="button" className="rl-btn home-tour" onClick={() => window.dispatchEvent(new Event("relish:tour-replay"))}>Take the tour</button></p>
         </header>
 
-        <div className="rl-wrap"><KitchenShelf /></div>
         <BasketStory />
         <section className="rl-wrap" aria-label="Start here">
           <div className="home-grid">
@@ -80,7 +79,7 @@ export default function Home() {
             {HOW.map(([icon, t, d]) => (
               <li key={icon}>
                 <span className="home-how-i" aria-hidden="true"><Icon name={icon} size={20} /></span>
-                <span><b>{w(t)}</b><span className="home-how-d">{w(d)}</span></span>
+                <span><b>{w(t)}</b>{d && <span className="home-how-d">{w(d)}</span>}</span>
               </li>
             ))}
           </ul>

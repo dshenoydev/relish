@@ -1,0 +1,879 @@
+{
+ "nutrient": "calcium",
+ "agent": "calcium-journey",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "calcium",
+  "file": "wt/src/nutrients/deep/calcium.json",
+  "href": "/nutrients/calcium",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "sources": [
+  {
+   "id": "usda-sr",
+   "title": "USDA FoodData Central, SR Legacy, Milk whole 3.25% (FDC 171265) and cup portion (244 g)",
+   "read": "DATASET",
+   "url": "https://fdc.nal.usda.gov/"
+  },
+  {
+   "id": "pmc11013626",
+   "title": "Huppertz et al., Dairy Matrix Effects (Nutrients 2024)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11013626/"
+  },
+  {
+   "id": "pmc8746734",
+   "title": "Shkembi et al., Calcium Absorption from Food Products: Food Matrix Effects (Nutrients 2022)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8746734/"
+  },
+  {
+   "id": "pmc7327788",
+   "title": "Intestinal Ca2+ absorption revisited (World J Gastroenterol 2020)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327788/"
+  },
+  {
+   "id": "pmc11879016",
+   "title": "Deluque et al., Biology of calcium homeostasis regulation in intestine and kidney (Nephrol Dial Transplant 2024)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11879016/"
+  },
+  {
+   "id": "pmc12364583",
+   "title": "Kuhar et al., In silico study of solid food particles in the stomach (J R Soc Interface 2025)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12364583/"
+  },
+  {
+   "id": "pmc7489008",
+   "title": "Manios et al., Milk fat-based infant formulae, stool fatty acid soaps and calcium excretion (BMC Nutrition 2020)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7489008/"
+  },
+  {
+   "id": "pmc9137899",
+   "title": "Thum et al., Human Milk Fat Globule Composition Throughout Lactation (Front Nutr 2022)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9137899/"
+  },
+  {
+   "id": "pmc10456419",
+   "title": "Saliva as biomarker review (Metabolites 2023)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10456419/"
+  },
+  {
+   "id": "pmc8835232",
+   "title": "Structure, Function and Regulation of the Plasma Membrane Calcium Pump (Int J Mol Sci 2022)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8835232/"
+  },
+  {
+   "id": "pmc7916809",
+   "title": "Physiology and Physical Chemistry of Bile (Int J Mol Sci 2021)",
+   "read": "FULL",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7916809/"
+  },
+  {
+   "id": "ods-calcium",
+   "title": "NIH Office of Dietary Supplements, Calcium fact sheet for health professionals",
+   "read": "FULL",
+   "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+  },
+  {
+   "id": "pmc11061023",
+   "title": "Ma et al., gut microbiome features predicting response to a prebiotic that increases calcium absorption (Calcif Tissue Int 2024)",
+   "read": "ABSTRACT",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061023/",
+   "note": "Full text not retrieved in this session."
+  },
+  {
+   "id": "rcsb",
+   "title": "RCSB PDB entries cited per stop (IDs below)",
+   "read": "DATABASE RECORD",
+   "url": "https://www.rcsb.org/"
+  }
+ ],
+ "serving": {
+  "name": "One glass: 1 cup (244 g) whole milk, 3.25% fat, with added vitamin D (USDA SR Legacy, FDC 171265)",
+  "grams": 244,
+  "mg": 275.7,
+  "ions": "4.14 x 10^21 Ca2+ ions (about 4 sextillion)",
+  "arithmetic": "113 mg Ca per 100 g x 2.44 (244 g / 100 g) = 275.7 mg. Divide by molar mass 40.078 g/mol: 275.7 mg / 40.078 mg per mmol = 6.88 mmol. Multiply by Avogadro's number 6.022 x 10^23 per mol: 6.88 x 10^-3 mol x 6.022 x 10^23 = 4.14 x 10^21 ions. Script: wt/scripts/digestion/calcium_milk.py (reads the USDA zip).",
+  "src": [
+   "usda-sr"
+  ],
+  "ledger": "Typical value 300 mg per glass (Huppertz, pmc11013626) gives 4.5 x 10^21 ions; see ledger_amounts."
+ },
+ "stops": [
+  {
+   "id": "glass",
+   "title": "The glass: what milk is, and how calcium sits in it",
+   "line": "About 276 mg of calcium, but only about a third of it is free to dissolve. The rest is locked in clusters inside casein micelles.",
+   "form": "Milk is an emulsion (fat globules) plus a colloid (casein micelles) in water. Calcium exists as: free Ca2+ ions and soluble calcium citrate complexes (the soluble third), and micellar calcium phosphate (MCP), nanoclusters of calcium phosphate held inside casein micelles (about two thirds).",
+   "components": [
+    {
+     "name": "water",
+     "share": "majority by mass (open: not yet sourced)",
+     "src": []
+    },
+    {
+     "name": "fat globules",
+     "size": "about 3 um in colostrum and about 5 um in mature milk, as one human-milk review reports; that review also reports conflicting trends, so treat these as rough",
+     "src": [
+      "pmc9137899"
+     ]
+    },
+    {
+     "name": "casein micelles",
+     "role": "encapsulate calcium phosphate; prevent precipitation in a way plain calcium salts cannot",
+     "src": [
+      "pmc11013626"
+     ]
+    },
+    {
+     "name": "citrate",
+     "role": "forms soluble complexes with calcium",
+     "src": [
+      "pmc11013626"
+     ]
+    },
+    {
+     "name": "whey proteins and lactose",
+     "role": "soluble; not calcium carriers in the main pathway (open: not sourced in this pass)",
+     "src": []
+    }
+   ],
+   "movers": [
+    {
+     "name": "casein micelle (calcium phosphate cluster)",
+     "gene": null,
+     "card": "casein-micelle"
+    }
+   ],
+   "control": [
+    "Not hormonal: this is the food matrix itself. The fraction that is soluble depends on pH and on what else is present."
+   ],
+   "fraction": {
+    "text": "About one third of milk calcium is soluble salts; about two thirds is micellar calcium phosphate (MCP) in casein micelles. The free ionized share within the soluble third is not quantified in our sources.",
+    "src": [
+     "pmc8746734"
+    ]
+   },
+   "next": [
+    "mouth"
+   ],
+   "cards": [
+    "calcium",
+    "casein-micelle",
+    "milk-fat-globule",
+    "citrate-complex",
+    "micellar-calcium-phosphate"
+   ],
+   "scene": {
+    "caption": "A glass of milk at rest, labelled: fat globules, casein micelles with calcium phosphate inside, free ions in the water.",
+    "actors": [
+     {
+      "name": "Ca2+ ion",
+      "shape": "sphere with water shell",
+      "size_nm": "0.2 bare radius; about 0.8 hydrated diameter (open: ionic radius source to add)",
+      "count_relative": "about 4 x 10^21 per glass",
+      "motion": "rapid thermal jitter"
+     },
+     {
+      "name": "casein micelle",
+      "shape": "porous sphere of protein chains",
+      "size_nm": "open: diameter source to add",
+      "count_relative": "many thousands per ml (open)",
+      "motion": "Brownian drift; they do not settle, because they carry a surface charge"
+     },
+     {
+      "name": "fat globule",
+      "shape": "sphere",
+      "size_nm": "3000 to 5000 (3 to 5 um)",
+      "count_relative": "fewer, much larger",
+      "motion": "creams upward slowly"
+     }
+    ],
+    "events": [
+     "Calcium phosphate sits inside micelles",
+     "Some Ca2+ is free in water",
+     "Citrate binds some Ca2+ into soluble complexes"
+    ]
+   }
+  },
+  {
+   "id": "mouth",
+   "title": "Mouth: saliva arrives; no enzyme touches the calcium",
+   "line": "Saliva enzymes act on starch, fat and bacterial walls. None of them acts on the calcium ion itself.",
+   "form": "Still in the micelle, with some free ions. Chewing breaks the milk into a bolus with saliva; the time is seconds to a minute (open: source for transit).",
+   "movers": [
+    {
+     "name": "alpha-amylase (salivary)",
+     "gene": "AMY1",
+     "card": "salivary-amylase"
+    },
+    {
+     "name": "lingual lipase",
+     "gene": "not confirmed (UniProt lists LIPF as gastric lipase)",
+     "card": "gastric-lipase"
+    },
+    {
+     "name": "lysozyme",
+     "gene": "LYZ",
+     "card": null
+    }
+   ],
+   "control": [
+    "Saliva flow rises with taste and chewing (stimulated saliva carries more amylase, lingual lipase and lysozyme; pmc10456419)."
+   ],
+   "fraction": {
+    "text": "Calcium absorbed here: none of consequence (open: source needed for the statement that the mouth does not absorb calcium).",
+    "src": []
+   },
+   "answer_for_touch": "None. Salivary enzymes cut starch (amylase), triglycerides (lingual lipase) and bacterial cell walls (lysozyme). Calcium is an ion, not a bond; enzymes cut bonds. Saliva is itself calcium-rich (pmc10456419), and calcium-binding salivary proteins exist (statherin, histatins) but their sources are not yet read here.",
+   "next": [
+    "stomach"
+   ],
+   "cards": [
+    "salivary-amylase",
+    "lingual-lipase",
+    "lysozyme",
+    "saliva-calcium"
+   ],
+   "scene": {
+    "caption": "A bite of milk-soaked cereal: saliva floods in. Amylase cuts starch; the calcium sails past untouched.",
+    "actors": [
+     {
+      "name": "salivary alpha-amylase",
+      "shape": "globular enzyme with a calcium ion in its core",
+      "size_nm": "open: about 5 nm source to add",
+      "count_relative": "modest",
+      "motion": "binds starch chains and cuts them"
+     },
+     {
+      "name": "Ca2+ ion",
+      "shape": "sphere",
+      "size_nm": "0.8 hydrated",
+      "count_relative": "unchanged",
+      "motion": "passes through without binding to any enzyme active site"
+     }
+    ],
+    "events": [
+     "Amylase cuts starch",
+     "Lingual lipase cuts fat",
+     "Calcium is not cut"
+    ]
+   }
+  },
+  {
+   "id": "stomach",
+   "title": "Stomach: acid frees the calcium; grinding passes only small pieces",
+   "line": "Acid dissolves the calcium phosphate out of the casein micelles. Pepsin cuts the casein. The pylorus lets through only particles below about 2 mm.",
+   "form": "Acidic chyme with casein coagulated into clumps; calcium partly freed as Ca2+ and soluble salts. Stomach pH is low, the value is open (fasting pH range is common textbook; source to add).",
+   "movers": [
+    {
+     "name": "hydrochloric acid (gastric)",
+     "gene": null,
+     "card": "stomach-acid"
+    },
+    {
+     "name": "pepsin",
+     "gene": "PGA3",
+     "card": "pepsin"
+    }
+   ],
+   "control": [
+    "Gastric acid secretion (open: hormonal control source to add)."
+   ],
+   "fraction": {
+    "text": "Lower pH solubilizes micellar calcium phosphate, and the low pH is critical for solubilization and ionization of calcium salts in food (pmc8746734). The percentage freed is not quantified here.",
+    "src": [
+     "pmc8746734"
+    ]
+   },
+   "grinding": {
+    "muscle": "The stomach wall is smooth muscle; the antrum (lower part) generates the strongest contractions that push and shear food (open: layer names source to add).",
+    "pylorus_sieve": "The pyloric sphincter lets through particles smaller than about 2 mm into the duodenum; larger ones are ground in the antrum by fluid pressure, shear and acid (trituration) until they fit (pmc12364583).",
+    "particle_sizes": "A chewed bolus holds solids from below 1 mm up to about 4 mm and beyond (pmc12364583)."
+   },
+   "next": [
+    "small-intestine"
+   ],
+   "cards": [
+    "pepsin",
+    "stomach-acid",
+    "pylorus-sieve",
+    "trituration",
+    "casein-micelle"
+   ],
+   "scene": {
+    "caption": "Acid enters the micelle; the calcium phosphate cluster dissolves and the casein clumps; the antrum squeezes a clot until it fits the pylorus.",
+    "actors": [
+     {
+      "name": "H+ (acid)",
+      "shape": "proton",
+      "size_nm": "negligible",
+      "count_relative": "high at pH 2",
+      "motion": "diffuses into the micelle"
+     },
+     {
+      "name": "pepsin",
+      "shape": "aspartic protease",
+      "size_nm": "open: about 3.5 nm source to add",
+      "count_relative": "open",
+      "motion": "cuts casein chains at aromatic and leucine sites (open: cut-site source)"
+     },
+     {
+      "name": "food particle",
+      "shape": "sphere",
+      "size_nm": "1000000 to 4000000 (1 to 4 mm)",
+      "count_relative": "one per bite",
+      "motion": "stays in antrum until smaller than about 2 mm"
+     }
+    ],
+    "events": [
+     "Acid dissolves calcium phosphate",
+     "Pepsin cuts casein",
+     "Antrum grinds until particles pass the pylorus"
+    ]
+   }
+  },
+  {
+   "id": "small-intestine",
+   "title": "Small intestine: bile, calcium soaps, and the free ion",
+   "line": "Bile salts emulsify fat; they do not cut calcium. Fatty acids can bind calcium into insoluble soaps, which is a real absorption block.",
+   "form": "Duodenum (pH rising toward neutral); calcium is re-precipitated as phosphate or soaps where the chyme is alkaline (pmc8746734).",
+   "movers": [
+    {
+     "name": "bile salts (not an enzyme)",
+     "gene": null,
+     "card": "bile-salts"
+    },
+    {
+     "name": "fatty acid soaps",
+     "gene": null,
+     "card": "calcium-soaps"
+    },
+    {
+     "name": "phytate and oxalate",
+     "gene": null,
+     "card": "absorption-blockers"
+    }
+   ],
+   "control": [
+    "Bile flow is triggered by fat (open: hormone source to add: CCK)."
+   ],
+   "fraction": {
+    "text": "Calcium absorption requires the ionized form (pmc8746734). In infants, calcium in palmitate soaps is excreted (pmc7489008), the mechanism behind the blocker.",
+    "src": [
+     "pmc7489008"
+    ]
+   },
+   "bile_facts": "Bile salts are amphipathic: a steroid face and a charged tail. In the gut they coat fat droplets and make mixed micelles; the lipases then act on fat. They have no enzyme activity against calcium, and no effect on the ion itself. Bile is made in the liver and stored in the gallbladder (open: source to add).",
+   "next": [
+    "gut-wall"
+   ],
+   "cards": [
+    "bile-salts",
+    "calcium-soaps",
+    "absorption-blockers",
+    "duodenum"
+   ],
+   "scene": {
+    "caption": "Bile salts wrap fat droplets into micelles; a free fatty acid meets a calcium ion and the two lock into an insoluble soap.",
+    "actors": [
+     {
+      "name": "bile salt micelle",
+      "shape": "small mixed micelle",
+      "size_nm": "open: about 2 to 10 nm source to add",
+      "count_relative": "many",
+      "motion": "shuttles fat to the brush border"
+     },
+     {
+      "name": "fatty acid anion",
+      "shape": "long chain with carboxylate head",
+      "size_nm": "about 2 nm long (open)",
+      "count_relative": "from fat digestion",
+      "motion": "binds one or two calcium ions"
+     },
+     {
+      "name": "Ca2+ ion",
+      "shape": "sphere",
+      "size_nm": "0.8 hydrated",
+      "count_relative": "unchanged by bile",
+      "motion": "bridges two carboxylate heads into a soap"
+     }
+    ],
+    "events": [
+     "Bile salts make micelles",
+     "Calcium bridges fatty acids into soaps",
+     "Soaps are not absorbed and leave in stool"
+    ]
+   }
+  },
+  {
+   "id": "gut-wall",
+   "title": "The villi: calcium crosses by two routes",
+   "line": "Calcium enters the cell through channels and exits through a pump and an exchanger (transcellular), or slips between cells through claudin pores (paracellular).",
+   "form": "Free Ca2+ at the brush border; inside the enterocyte, buffered by calbindin-D9k.",
+   "movers": [
+    {
+     "name": "TRPV6 (apical Ca2+ channel)",
+     "gene": "TRPV6",
+     "card": "trpv6",
+     "structure": "PDB 6BO8 (human TRPV6 in nanodiscs, cryo-EM)"
+    },
+    {
+     "name": "CaV1.3 (apical L-type channel)",
+     "gene": "CACNA1D",
+     "card": "cav13",
+     "structure": "not searched in this pass (open)"
+    },
+    {
+     "name": "calbindin-D9k (cytosolic buffer and shuttle)",
+     "gene": "S100G",
+     "card": "calbindin-d9k",
+     "structure": "PDB 2BCA (calcium-loaded, NMR)"
+    },
+    {
+     "name": "PMCA1b (basolateral pump)",
+     "gene": "ATP2B1",
+     "card": "pmca1b",
+     "structure": "PDB 6A69 (PMCA1, cryo-EM)"
+    },
+    {
+     "name": "NCX1 (basolateral exchanger)",
+     "gene": "SLC8A1",
+     "card": "ncx1",
+     "structure": "PDB 8SGT (human NCX1, Ca2+-bound, cryo-EM)"
+    },
+    {
+     "name": "claudin-2, claudin-12, claudin-15 (paracellular pores)",
+     "gene": "CLDN2, CLDN12, CLDN15",
+     "card": "claudins",
+     "structure": "PDB 4P79 (mouse claudin-15, crystal). No claudin-2 experimental structure found by RCSB full-text search."
+    }
+   ],
+   "control": [
+    "1,25(OH)2D3 (active vitamin D) raises TRPV6 and calbindin expression; vitamin D is required for active transport (pmc7327788, ods-calcium).",
+    "PTH raises the kidney's production of 1,25(OH)2D3 (pmc11879016)."
+   ],
+   "fraction": {
+    "text": "On a normal diet, paracellular (between-cell) absorption dominates (Deluque, PMC11879016). The ledger below gives the arithmetic.",
+    "src": [
+     "ods-calcium",
+     "pmc7327788"
+    ]
+   },
+   "mechanism_steps": [
+    "1. Ca2+ enters through apical TRPV6 (or CaV1.3) down its gradient: outside about 1 to 2 mM, inside about 100 nM (pmc7327788).",
+    "2. Calbindin-D9k binds Ca2+ in the cytosol, keeping the free concentration low so entry keeps going.",
+    "3. Basolateral PMCA1b uses ATP to pump Ca2+ out; NCX1 exchanges Ca2+ for Na+ (electrogenic) (pmc11879016).",
+    "4. Paracellular route: claudin pores in the tight junction let small cations pass between cells, driven by the electrical and concentration gradient (pmc11879016)."
+   ],
+   "next": [
+    "blood"
+   ],
+   "cards": [
+    "trpv6",
+    "cav13",
+    "calbindin-d9k",
+    "pmca1b",
+    "ncx1",
+    "claudins",
+    "vitamin-d",
+    "pth"
+   ],
+   "scene": {
+    "caption": "Zoom to one villus: a brush border; calcium enters via TRPV6, is handed to calbindin, and leaves by PMCA1b and NCX1 at the bottom; some slips through claudin pores.",
+    "actors": [
+     {
+      "name": "TRPV6 tetramer",
+      "shape": "four-fold channel",
+      "size_nm": "about 10 nm across (open: source)",
+      "count_relative": "open",
+      "motion": "gates on and off; calcium through the pore"
+     },
+     {
+      "name": "calbindin-D9k",
+      "shape": "small EF-hand protein",
+      "size_nm": "about 2 nm (open: source)",
+      "count_relative": "abundant",
+      "motion": "binds Ca2+ and diffuses it to the membrane"
+     },
+     {
+      "name": "PMCA1b",
+      "shape": "P-type ATPase",
+      "size_nm": "about 10 nm (open)",
+      "count_relative": "fewer",
+      "motion": "ATP-driven pump: one Ca2+ out per ATP (open: stoichiometry source)"
+     },
+     {
+      "name": "NCX1",
+      "shape": "exchanger",
+      "size_nm": "about 10 nm (open)",
+      "count_relative": "fewer",
+      "motion": "one Ca2+ out for three Na+ in (open: stoichiometry source)"
+     },
+     {
+      "name": "claudin pore",
+      "shape": "strand in tight junction",
+      "size_nm": "open",
+      "count_relative": "many",
+      "motion": "selects small cations"
+     }
+    ],
+    "events": [
+     "Entry through TRPV6",
+     "Buffering by calbindin",
+     "Exit by PMCA1b and NCX1",
+     "Paracellular leak through claudins"
+    ]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: free ions and bound calcium",
+   "line": "Most blood calcium is either free Ca2+ (the active form) or bound to albumin; the free fraction is what the hormones hold steady.",
+   "form": "Plasma: total calcium about 8.5 to 10.2 mg/dL; ionized calcium about 4.6 mg/dL is the hypocalcaemia threshold of 1.15 mmol/L (ods-calcium).",
+   "movers": [
+    {
+     "name": "albumin (binds calcium)",
+     "gene": "ALB",
+     "card": "albumin"
+    },
+    {
+     "name": "calcium-sensing receptor (CaSR)",
+     "gene": "CASR",
+     "card": "casr"
+    }
+   ],
+   "control": [
+    "PTH, 1,25(OH)2D3 and FGF23 hold blood calcium steady; CaSR coordinates them (pmc11879016)."
+   ],
+   "fraction": {
+    "text": "Bound-to-albumin and complexed fractions: not yet sourced (open). The ionized fraction is the active one (ods-calcium).",
+    "src": [
+     "ods-calcium"
+    ]
+   },
+   "next": [
+    "liver",
+    "bone",
+    "kidney"
+   ],
+   "cards": [
+    "albumin",
+    "casr",
+    "ionized-calcium"
+   ],
+   "scene": {
+    "caption": "Blood plasma: free ions, albumin with calcium attached, citrate complexes.",
+    "actors": [
+     {
+      "name": "albumin",
+      "shape": "globular carrier",
+      "size_nm": "about 7 nm (open)",
+      "count_relative": "highest protein",
+      "motion": "carries calcium"
+     },
+     {
+      "name": "free Ca2+",
+      "shape": "ion",
+      "size_nm": "0.8 hydrated",
+      "count_relative": "the active fraction",
+      "motion": "reached by the hormones"
+     }
+    ],
+    "events": [
+     "Hormones read the free fraction",
+     "Albumin and citrate hold the rest"
+    ]
+   }
+  },
+  {
+   "id": "liver",
+   "title": "Liver: the portal route, and what our sources do not settle",
+   "line": "Calcium absorbed from the gut enters the portal vein and reaches the liver first. What the liver does with it is not settled in our sources.",
+   "form": "Portal blood; free Ca2+ and bound.",
+   "movers": [],
+   "control": [
+    "Open: liver calcium handling source to add."
+   ],
+   "fraction": {
+    "text": "Net calcium uptake or release by the liver: open. Biliary calcium excretion: open.",
+    "src": []
+   },
+   "next": [
+    "blood"
+   ],
+   "cards": [
+    "portal-vein",
+    "liver-calcium"
+   ],
+   "scene": {
+    "caption": "The portal vein carries calcium-rich blood through the liver sinusoids.",
+    "actors": [
+     {
+      "name": "Ca2+ in portal blood",
+      "shape": "ion",
+      "size_nm": "0.8",
+      "count_relative": "open",
+      "motion": "flows through the liver"
+     }
+    ],
+    "events": [
+     "Net handling: not yet sourced"
+    ]
+   }
+  },
+  {
+   "id": "bone",
+   "title": "Bone: the reservoir",
+   "line": "Over 98% of body calcium is stored in bone as hydroxyapatite, which is remodelled continuously.",
+   "form": "Hydroxyapatite: calcium and phosphate in a crystal matrix (ods-calcium).",
+   "movers": [
+    {
+     "name": "osteoclast and osteoblast (remodelling)",
+     "gene": null,
+     "card": "bone-remodelling"
+    }
+   ],
+   "control": [
+    "PTH stimulates resorption; 1,25(OH)2D3 and FGF23 act (pmc11879016)."
+   ],
+   "fraction": {
+    "text": "Over 98% of body calcium in the skeleton; over 99% in bones and teeth (ods-calcium).",
+    "src": [
+     "ods-calcium"
+    ]
+   },
+   "next": [
+    "kidney"
+   ],
+   "cards": [
+    "hydroxyapatite",
+    "bone-remodelling"
+   ],
+   "scene": {
+    "caption": "Bone remodelling: resorption and deposition in turn.",
+    "actors": [
+     {
+      "name": "hydroxyapatite crystal",
+      "shape": "rod-like crystal",
+      "size_nm": "open",
+      "count_relative": "bulk",
+      "motion": "dissolved and redeposited"
+     }
+    ],
+    "events": [
+     "Resorption releases Ca2+",
+     "Deposition locks it back"
+    ]
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney: filtered, then recovered",
+   "line": "The kidney filters calcium and recovers more than 98% along the tubule; the rest is excreted.",
+   "form": "Ionized and anion-complexed calcium filtered at the glomerulus.",
+   "movers": [
+    {
+     "name": "claudin-2 and claudin-12 (paracellular in proximal tubule and thick ascending limb)",
+     "gene": "CLDN2, CLDN12",
+     "card": "claudins"
+    },
+    {
+     "name": "TRPV5 (distal channel)",
+     "gene": "TRPV5",
+     "card": "trpv5"
+    }
+   ],
+   "control": [
+    "PTH increases reabsorption in distal segments; CaSR regulates (pmc11879016)."
+   ],
+   "fraction": {
+    "text": "Proximal tubule reabsorbs about 60% of filtered calcium; thick ascending limb 20 to 25%; distal segments 5 to 10% (pmc11879016). More than 98% reabsorbed; 100 to 200 mg per day excreted (pmc11879016).",
+    "src": [
+     "pmc11879016"
+    ]
+   },
+   "next": [
+    "losses"
+   ],
+   "cards": [
+    "nephron",
+    "trpv5",
+    "claudins",
+    "casr"
+   ],
+   "scene": {
+    "caption": "A nephron: calcium filtered, most pulled back along the tubule.",
+    "actors": [
+     {
+      "name": "TRPV5",
+      "shape": "channel",
+      "size_nm": "open",
+      "count_relative": "distal",
+      "motion": "reabsorbs in distal tubule"
+     }
+    ],
+    "events": [
+     "60% proximal",
+     "20-25% thick ascending limb",
+     "5-10% distal"
+    ]
+   }
+  },
+  {
+   "id": "losses",
+   "title": "Losses: urine, stool, and what leaves unabsorbed",
+   "line": "What is not absorbed in the gut leaves in stool; what is not reabsorbed in the kidney leaves in urine.",
+   "form": "Unabsorbed calcium in stool, often bound as soaps, phosphate or oxalate.",
+   "movers": [],
+   "control": [
+    "Dietary intake and supplement form."
+   ],
+   "fraction": {
+    "text": "Urine: 100 to 200 mg per day (pmc11879016). Stool: the unabsorbed remainder of intake (open: the number for milk is not computed here). Sweat: open.",
+    "src": [
+     "pmc11879016"
+    ]
+   },
+   "next": [],
+   "cards": [
+    "urinary-calcium",
+    "fecal-calcium"
+   ],
+   "scene": {
+    "caption": "Exit: urine and stool.",
+    "actors": [],
+    "events": [
+     "100 to 200 mg per day in urine"
+    ]
+   }
+  }
+ ],
+ "flips": [
+  {
+   "guess": "There are hundreds of thousands of calcium molecules in a glass of milk.",
+   "answer": "About 4 x 10^21 ions (4 sextillion): 276 mg divided by 40 mg per mmol, times Avogadro's number. Your guess is about 40 quadrillion times too small: 4 x 10^21 is 4 x 10^16 times a hundred thousand.",
+   "card": "avogadro"
+  },
+  {
+   "guess": "Saliva enzymes break calcium down.",
+   "answer": "None of them touches calcium. Amylase cuts starch, lingual lipase cuts fat, lysozyme cuts bacterial walls. Calcium is an ion; there is no bond to cut.",
+   "card": "saliva-calcium"
+  },
+  {
+   "guess": "Bile digests calcium.",
+   "answer": "Bile salts emulsify fat into micelles. They do not change the calcium ion. Bile's real effect on calcium is indirect: fatty acids bind it into insoluble soaps, which leave in stool.",
+   "card": "calcium-soaps"
+  },
+  {
+   "guess": "Stomach acid breaks calcium out of food.",
+   "answer": "Yes, but the acid is dissolving calcium phosphate clusters inside casein micelles, not releasing free calcium from a chemical bond. Pepsin cuts the casein; acid frees the mineral.",
+   "card": "micellar-calcium-phosphate"
+  },
+  {
+   "guess": "Calcium passes into the cell by one door.",
+   "answer": "Two routes: transcellular through TRPV6, calbindin, PMCA1b and NCX1; and paracellular through claudin pores between cells.",
+   "card": "claudins"
+  },
+  {
+   "guess": "Calcium goes straight into the bloodstream.",
+   "answer": "It enters the portal vein and reaches the liver first. What the liver does with it is not settled in our sources.",
+   "card": "portal-vein"
+  },
+  {
+   "guess": "Microbes digest calcium so it can be absorbed.",
+   "answer": "No: microbes do not change the ion. One pilot study linked a prebiotic to higher calcium absorption in some people (pmc11061023, abstract only). The mechanism is not established in our sources.",
+   "card": "gut-microbes-calcium"
+  }
+ ],
+ "ledger_amounts": [
+  {
+   "a": "Serving is 244 g (1 cup, USDA)",
+   "alternative": "A different glass or pour",
+   "effect": "Scales linearly: 100 g of milk gives 113 mg."
+  },
+  {
+   "a": "Milk is whole, 3.25% fat, USDA SR Legacy 113 mg per 100 g",
+   "alternative": "Typical 300 mg per glass (Huppertz, pmc11013626)",
+   "effect": "300 mg gives 4.5 x 10^21 ions instead of 4.1 x 10^21."
+  },
+  {
+   "a": "Calcium molar mass 40.078 g/mol; Avogadro 6.022 x 10^23",
+   "alternative": "Ca2+ vs elemental calcium: same atom count",
+   "effect": "No change."
+  },
+  {
+   "a": "Absorption fraction from food: 45% at 200 mg, 15% above 2,000 mg a day (ods-calcium)",
+   "alternative": "Dairy absorption is higher than supplements (pmc8746734)",
+   "effect": "At 276 mg no sourced fraction exists: the ODS values bracket it (15% above 2,000 mg, 45% at 200 mg), so the amount absorbed stays open. Milk-specific fraction not yet sourced."
+  },
+  {
+   "a": "Free share of milk calcium is one third (pmc8746734)",
+   "alternative": "Other estimates of free ion fraction",
+   "effect": "Changes how much dissolves in the stomach; ionized fraction not quantified."
+  },
+  {
+   "a": "Kidney reabsorbs over 98% (pmc11879016)",
+   "alternative": "Other filtered loads",
+   "effect": "Changes urine loss by a few tens of mg."
+  }
+ ],
+ "card_ids_needed": [
+  "calcium",
+  "avogadro",
+  "casein-micelle",
+  "milk-fat-globule",
+  "citrate-complex",
+  "micellar-calcium-phosphate",
+  "salivary-amylase",
+  "lingual-lipase",
+  "lysozyme",
+  "saliva-calcium",
+  "pepsin",
+  "stomach-acid",
+  "pylorus-sieve",
+  "trituration",
+  "bile-salts",
+  "calcium-soaps",
+  "absorption-blockers",
+  "duodenum",
+  "trpv6",
+  "cav13",
+  "calbindin-d9k",
+  "pmca1b",
+  "ncx1",
+  "claudins",
+  "vitamin-d",
+  "pth",
+  "albumin",
+  "casr",
+  "ionized-calcium",
+  "portal-vein",
+  "liver-calcium",
+  "hydroxyapatite",
+  "bone-remodelling",
+  "nephron",
+  "trpv5",
+  "urinary-calcium",
+  "fecal-calcium",
+  "gut-microbes-calcium"
+ ],
+ "open": [
+  "Liver handling of calcium (net uptake, biliary excretion).",
+  "Blood albumin-bound and complexed fractions.",
+  "Milk-specific absorption fraction.",
+  "Saliva protein list and statherin/histatin calcium binding (not read).",
+  "CaV1.3 structure and calbindin-D9k source beyond RCSB record.",
+  "Stomach pH and gastric hormone control.",
+  "Stoichiometry of PMCA1b and NCX1 from primary structural papers.",
+  "Sweat and menstrual losses.",
+  "Trajectories from relish-dynamics: none yet. Link: /nutrients/calcium#motion."
+ ]
+}

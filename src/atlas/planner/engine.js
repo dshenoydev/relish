@@ -1,5 +1,6 @@
 // Relish plan builder — pure functions, no React. Everything the UI shows is computed here from
 // src/atlas/data/planner.json (the evidence behind each knob), recipes-*.json and foods.json.
+import { allergyVerdict } from "./allergy.js";
 
 export const NUTRIENTS = [
   // key, label, unit, kind ("target" = aim to reach; "limit" = stay under)
@@ -167,9 +168,9 @@ export function buildPlan({ recipes, foods, targets, profile, seed = 1, people =
   } = options;
   const rand = rng(seed);
   const excl = new Set(profile.excludes || []);
-  const allergy = new Set(allergies);
   const ann = (r) => annotations[r.id] || {};
-  const ok = (r) => dietAllows(profile.pattern, r.diet) && !(r.contains || []).some((c) => excl.has(c)) && !(ann(r).allergens || []).some((a) => allergy.has(a));
+  // Allergies are a hard filter: any allergen found by annotation, tags or ingredient words leaves the dish out.
+  const ok = (r) => dietAllows(profile.pattern, r.diet) && !(r.contains || []).some((c) => excl.has(c)) && allergyVerdict(r, ann(r), allergies).ok;
   const pool = recipes.filter(ok).map((r) => {
     const c = recipeCost(r, prices);
     return { r, nut: recipeNutrients(r, foods), jitter: rand(), cost: c.coverage >= 0.8 ? c.cost / Math.max(0.8, c.coverage) : null, active: n(ann(r).activeMinutes) || n(r.prepMinutes) };

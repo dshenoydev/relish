@@ -6,6 +6,7 @@ import { KitchenControls, KitchenOutputs } from "./KitchenPlan";
 import { PRESETS, usePlanState, usePlanModel, n0, KEY_TO_ID as INDEX_ID } from "./planStore";
 import { PATTERNS, GOALS, gapNotes } from "./plannerData";
 import ShopExport from "../../shop/ShopExport.jsx";
+import { BodySlider } from "../../ui/units.jsx";
 
 const INTENSITY = [["light", "Easy"], ["moderate", "Steady"], ["vigorous", "Hard"]];
 const EXCLUDES = [["dairy", "No dairy"], ["gluten", "No gluten"], ["nuts", "No nuts"], ["soy", "No soy"], ["sesame", "No sesame"]];
@@ -147,7 +148,7 @@ function Batch({ b, t, onOpenNutrient }) {
       </header>
       <div className="batch-dishes">{b.dishes.map((d) => <Dish key={d.id} d={d} days={b.days} />)}</div>
       {b.addons.length > 0 && (
-        <p className="batch-addons"><span>Add each day</span>{b.addons.map((a) => a.name).join(" and ")}, to close the gap the three dishes leave.</p>
+        <p className="batch-addons"><span>Add each day</span>{b.addons.map((a) => a.name).join(" and ")}.</p>
       )}
       <Fold title="What a day of this batch covers" level={2}><Bars day={b.day} targets={t} onOpenNutrient={onOpenNutrient} /></Fold>
       <Fold title="Shopping list for this batch" meta={`${b.shop.length} items`} level={2}>
@@ -199,8 +200,8 @@ export default function PlanBuilder({ onOpenNutrient }) {
           <div className="me">
             <div className="seg seg-sm">{[["female", "Woman"], ["male", "Man"]].map(([k, l]) => <button key={k} type="button" className={s.sex === k ? "is-active" : ""} onClick={() => set({ sex: k })}>{l}</button>)}</div>
             <Knob label="Age" value={s.age} min={18} max={85} unit="yrs" onChange={(v) => set({ age: v })} />
-            <Knob label="Weight" value={s.weightKg} min={38} max={150} unit="kg" onChange={(v) => set({ weightKg: v })} />
-            <Knob label="Height" value={s.heightCm} min={140} max={205} unit="cm" onChange={(v) => set({ heightCm: v })} />
+            <BodySlider kind="weight" className="knob" labelClass="knob-l" value={s.weightKg} min={38} max={150} onChange={(v) => set({ weightKg: v })} />
+            <BodySlider kind="height" className="knob" labelClass="knob-l" value={s.heightCm} min={140} max={205} onChange={(v) => set({ heightCm: v })} />
             <div className="me-row"><span className="mini-k">Goal</span><div className="seg seg-sm">{GOALS.map(([k, l]) => <button key={k} type="button" className={s.goal === k ? "is-active" : ""} onClick={() => set({ goal: k })}>{l}</button>)}</div></div>
             <div className="me-row"><span className="mini-k">Eats</span><div className="chips">{PATTERNS.map(([k, l]) => <Chip key={k} active={s.pattern === k} onClick={() => set({ pattern: k })}>{l}</Chip>)}</div></div>
             <div className="me-row"><span className="mini-k">Leave out</span><div className="chips">{EXCLUDES.map(([k, l]) => <Chip key={k} active={s.excludes.includes(k)} onClick={() => set({ excludes: s.excludes.includes(k) ? s.excludes.filter((x) => x !== k) : [...s.excludes, k] })}>{l}</Chip>)}</div></div>
@@ -216,7 +217,7 @@ export default function PlanBuilder({ onOpenNutrient }) {
           <dl className="targets">
             <div><dt>Protein</dt><dd>{fmt(t.protein)} g</dd><span>{t.reasons.find((r) => r.key === "protein")?.text}</span></div>
             <div><dt>Carbohydrate</dt><dd>{fmt(t.carbs)} g</dd><span>{t.reasons.find((r) => r.key === "carbs")?.text}</span></div>
-            <div><dt>Fibre</dt><dd>{fmt(t.fiber)} g</dd><span>Scaled to how much you eat</span></div>
+            <div><dt>Fibre</dt><dd>{fmt(t.fiber)} g</dd></div>
             <div><dt>Water, all sources</dt><dd>{fmt(t.water, 1)} L</dd><span>More on hot and training days</span></div>
           </dl>
           {t.bumps.length > 0 && (
@@ -236,8 +237,7 @@ export default function PlanBuilder({ onOpenNutrient }) {
             <p className="prose small">
               Resting energy by the Mifflin–St Jeor equation ({fmt(t.bmr)} kcal), times a desk-day activity factor of {t.pal}, plus the
               net cost of your sessions from the Compendium of Physical Activities ({fmt(t.exercise)} kcal a day on average)
-              {s.goal !== "maintain" ? `, adjusted for your goal` : ""}: about {fmt(t.energy)} kcal. We use it only to size portions.
-              Relish does not ask you to count. <Refs ids={[...(planner.baseline?.bmr?.refs || []), ...(planner.baseline?.pal?.refs || [])]} inline />
+              {s.goal !== "maintain" ? `, adjusted for your goal` : ""}: about {fmt(t.energy)} kcal. We use it only to size portions. <Refs ids={[...(planner.baseline?.bmr?.refs || []), ...(planner.baseline?.pal?.refs || [])]} inline />
             </p>
             {has(planner.baseline?.carbNote) && <p className="prose small"><b>Carbohydrate.</b> {planner.baseline.carbNote} <Refs ids={planner.baseline.carbRefs} inline /></p>}
             {(planner.baseline?.goalNotes || []).filter((g) => g.id === s.goal && has(g.text)).map((g) => (
@@ -249,7 +249,7 @@ export default function PlanBuilder({ onOpenNutrient }) {
           </Fold>
           <h3 className="pb-h">A month at a glance</h3>
           <Bars day={monthAvg} targets={t} onOpenNutrient={onOpenNutrient} />
-          <p className="prose small">Average day across the month, add-ons included. Green meets the target; amber is within 30%. Tap a nutrient to read about it.</p>
+          <p className="prose small">Average day across the month, add-ons included. Green meets the target; amber is within 30%.</p>
           <Gaps avg={monthAvg} t={t} onOpenNutrient={onOpenNutrient} />
         </div>
       </div>

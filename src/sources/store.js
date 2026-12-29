@@ -28,13 +28,18 @@ let current = null; // { src: {url, title, authors?, year?, venue?, read?}, rest
 const subs = new Set();
 export const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 export const getOpen = () => current;
-export function openSource(src, rest, opener, quotes) {
-  current = { src, rest: (Array.isArray(rest) ? rest : [rest]).filter((x) => typeof x === "string" && x.trim()), opener,
+export function openSource(src, rest, opener, quotes, figure) {
+  current = { src, figure, rest: (Array.isArray(rest) ? rest : [rest]).filter((x) => typeof x === "string" && x.trim()), opener,
     quotes: (quotes || []).map((q) => (typeof q === "string" ? { quote: q } : q)).filter((q) => q?.quote) };
+  if (!window.history.state?.rlSrc) window.history.pushState({ ...window.history.state, rlSrc: true }, "");
   subs.forEach((f) => f());
 }
+if (typeof window !== "undefined") window.addEventListener("popstate", () => { if (current && !window.history.state?.rlSrc) closeSource(); });
 export function closeSource() {
-  const o = current?.opener;
+  if (!current) return;
+  // the reader closed it (button, Escape, scrim): step back over the entry it added
+  if (window.history.state?.rlSrc) { window.history.back(); return; }
+  const o = current.opener;
   current = null;
   subs.forEach((f) => f());
   if (o && o.isConnected) o.focus?.({ preventScroll: true });

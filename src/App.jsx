@@ -7,13 +7,14 @@ import VersionSwitch from './ui/VersionSwitch';
 import WorldAsk from './ui/WorldAsk';
 import Lens from './ui/Lens';
 import SafetyNet from './ui/SafetyNet';
-import PageTerms from './glossary/PageTerms';
 import { SourceHost } from './sources/SourceButton.jsx';
+import NutrientSheets from './sheet/NutrientSheets.jsx';
 import Calm from './calm/Calm.jsx';
 import ReadMarks from './read/ReadMarks';
 import { bootAccounts } from './account/boot';
 
 // tab intros and the first-visit tour (src/tabintro): its own chunk, so it never delays a page
+import CitrusHome from './ui/CitrusHome.jsx';
 // The canvas text intros (src/tabintro, 19 Dec) are no longer mounted (25 Dec: restore the Blender intros, src/alive).
 // The first-visit pointer tour lives in src/tabintro/Tour.jsx and keeps its menu-pause fix.
 const PointerTour = lazy(() => import('./tabintro/Tour.jsx'));
@@ -28,11 +29,13 @@ const TrackPage = lazy(() => import('./home/TrackPage'));
 const DiyaPage = lazy(() => import('./home/DiyaPage'));
 const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
 const FieldAtlas = lazy(() => import('./fieldatlas/FieldAtlas'));
+const Mysteries = lazy(() => import('./mysteries/Mysteries'));
 const LibraryPage = lazy(() => import('./articles/LibraryPage'));
 const ArticlePage = lazy(() => import('./articles/ArticlePage'));
 const AudiencePage = lazy(() => import('./articles/AudiencePage'));
 const PlayPage = lazy(() => import('./play/PlayPage'));
 const YouPage = lazy(() => import('./you/YouPage'));
+const TermHost = lazy(() => import('./glossary/TermHost'));
 const GlossaryPage = lazy(() => import('./glossary/GlossaryPage'));
 const LadderPage = lazy(() => import('./deepterms/LadderPage.jsx'));
 const RefPage = lazy(() => import('./refcards/RefPage.jsx'));
@@ -50,6 +53,7 @@ const PlatePage = lazy(() => import('./plate/PlatePage'));
 const BuildPage = lazy(() => import('./plate/build/BuildPage'));
 const FoodsIndex = lazy(() => import('./foods/FoodsIndex'));
 const FoodPage = lazy(() => import('./foods/FoodPage'));
+const DigestionPage = lazy(() => import('./digestion/DigestionPage.jsx'));
 const AccountPage = lazy(() => import('./account/AccountPage'));
 const PrivacyPage = lazy(() => import('./account/PrivacyPage'));
 const BodyPage = lazy(() => import('./body/BodyPage'));
@@ -72,7 +76,9 @@ export default function App() {
   return (
     <>
     <SafetyNet at={pathname}>
-    <PageTerms />
+    {/* every known word on every page opens its card, at every mention (src/glossary/engine.js) */}
+    <Suspense fallback={null}><TermHost /></Suspense>
+    <NutrientSheets />
     <SourceHost />
     <Motion />
     <Calm />
@@ -102,7 +108,9 @@ export default function App() {
       <Route path="/plate/build" element={L(<BuildPage />)} />
       <Route path="/foods" element={L(<FoodsIndex />)} />
       <Route path="/foods/:id" element={L(<FoodPage />)} />
+      <Route path="/digestion" element={L(<DigestionPage />)} />
       <Route path="/fields" element={L(<FieldAtlas />)} />
+      <Route path="/mysteries" element={L(<Mysteries />)} />
       <Route path="/atlas" element={L(<AtlasPage />)} />
       <Route path="/articles" element={L(<LibraryPage />)} />
       <Route path="/articles/:slug" element={L(<ArticlePage />)} />
@@ -136,6 +144,7 @@ export default function App() {
     </SafetyNet>
     <Suspense fallback={null}><PointerTour /></Suspense>
     <Suspense fallback={null}><Montage /></Suspense>
+    <CitrusHome />
     <MusicRoute />
     <VersionSwitch />
     <WorldAsk />

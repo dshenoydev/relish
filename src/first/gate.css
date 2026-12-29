@@ -4,7 +4,9 @@
 .fv-wait { position: fixed; inset: 0; z-index: 95; background: var(--fv-bg); }
 
 /* The landing note: in the page's own flow, above everything, so it covers nothing. */
-.fv-arrive { position: relative; z-index: 1; background: var(--rl-accent-soft, #e8f1ea); color: var(--rl-ink, #16211b); border-bottom: 2px solid var(--rl-accent, #1f4d3c); font-family: var(--rl-sans, Manrope, system-ui, sans-serif); animation: fv-arrive .5s .25s both; }
+.fv-arrive-scrim { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 12px; overflow: auto; background: color-mix(in srgb, var(--rl-ink, #16211b) 30%, transparent); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+.fv-arrive { position: relative; width: min(44rem, 100%); max-height: calc(100dvh - 24px); overflow: auto; border-radius: var(--rl-radius, 16px); background: var(--rl-accent-soft, #e8f1ea); color: var(--rl-ink, #16211b); border: 2px solid var(--rl-accent, #1f4d3c); box-shadow: 0 18px 48px #0004; font-family: var(--rl-sans, Manrope, system-ui, sans-serif); animation: fv-arrive .45s .1s both; }
+.fv-modal-open { overflow: hidden; }
 .fv-arrive-in { max-width: 44rem; margin: 0 auto; padding: 16px 20px 14px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 14px; align-items: start; }
 .fv-arrive-pic { grid-row: span 2; width: 64px; height: 64px; }
 .fv-arrive-said { margin: 0; font: 600 14.5px/1.35 var(--rl-sans, Manrope, system-ui, sans-serif); color: var(--rl-muted, #4d5a4f); }
@@ -17,11 +19,13 @@
 .fv-arrive-safe ul { margin: 6px 0 0; padding-left: 18px; } .fv-arrive-safe a { color: inherit; }
 .fv-arrive-care { padding: 10px 14px; border-radius: var(--rl-radius-sm, 8px); background: var(--rl-card, #fff); border: 1px solid var(--rl-line, #d9ddd5); }
 .fv-arrive details summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.fv-arrive-more details ul { margin: 4px 0 10px; padding-left: 18px; font-size: 15.5px; line-height: 1.45; }
+.fv-arrive-more details a { color: inherit; text-decoration: underline; }
 .fv-arrive-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
 .fv-arrive-row button, .fv-arrive-row a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font: 700 15px/1 var(--rl-sans, Manrope, system-ui, sans-serif); cursor: pointer; }
 .fv-arrive-row button { border: 0; background: var(--rl-accent, #1f4d3c); color: var(--rl-accent-ink, #fff); }
 .fv-arrive-row a { padding: 0 4px; color: inherit; font-weight: 600; text-underline-offset: 3px; }
 .fv-arrive :is(button, a, summary):focus-visible { outline: 3px solid var(--rl-accent, #1f4d3c); outline-offset: 2px; }
-@keyframes fv-arrive { from { opacity: 0; transform: translateY(-10px); } }
-@media (prefers-reduced-motion: reduce) { .fv-arrive { animation: none; } }
+@keyframes fv-arrive { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .fv-arrive, .fv-arrive-scrim { animation: none; } }
 @media (max-width: 420px) { .fv-arrive-in { grid-template-columns: 52px 1fr; padding-inline: 16px; } .fv-arrive-pic { width: 52px; height: 52px; } .fv-arrive-why { font-size: 19px; } }

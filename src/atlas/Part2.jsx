@@ -200,7 +200,7 @@ export function CellAtlas({ focus, onOpenNutrient, onPathway }) {
           <div className="cell-mid">
             <CellDiagram shape={c.shape} lit={lit} name={c.name} />
             <div className="cell-paths">
-              <div className="mini-k">What runs inside it · tap to light it up</div>
+              <div className="mini-k">What runs inside it</div>
               <ul>
                 {(c.pathways || []).map((p) => (
                   <li key={p.id} className={pathFocus === p.id ? "is-on" : ""}>

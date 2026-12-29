@@ -5,20 +5,35 @@
 //   part panel      what the selected part is, and its richest nutrients per 100 g (or "not measured separately")
 //   folds           The parts · Where the nutrients are (a bar chart per nutrient, both worlds) · Sources
 // Every number comes from src/foods/data/<id>.json, which scripts/foods/check-anatomy.mjs traces to USDA FDC rows.
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
 import { PageHead, Fold } from "../ui/Fold.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, w, useWords } from "../ui/world.jsx";
 import { FOODS, getFood, fmt, dataRows, highlights, placePills } from "./lib.js";
+import { Life, hasLife } from "./life/index.js";
+import { Word } from "./life/Text.jsx";
 import "./foods.css";
 
 const STATUS = {
-  measured: { real: "Measured by USDA", cozy: "USDA measured it" },
+  measured: { real: "Measured by USDA", cozy: "Measured by USDA" },
   proxy: { real: "Proxy (see note)", cozy: "Stand-in (see note)" },
   none: { real: "Not measured separately", cozy: "Not measured on its own" },
 };
+
+// A short form a reader can open: its plain meaning comes from the food's own "terms" (data/<id>.json).
+function Gloss({ food, text }) {
+  const terms = food.terms || {};
+  const keys = Object.keys(terms).sort((a, b) => b.length - a.length);
+  if (!keys.length || typeof text !== "string") return text;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(${keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "gu");
+  return text.split(re).map((part, i) => (i % 2 ? <Word key={i} word={part} meaning={terms[part]} /> : part));
+}
+// a {real, cozy} pair (or a plain string) with the short forms in each world made openable
+const gl = (food, v) => (v && typeof v === "object"
+  ? <W real={<Gloss food={food} text={v.real} />} cozy={<Gloss food={food} text={v.cozy} />} />
+  : <Gloss food={food} text={v} />);
 
 function Figure({ food, sel, onSel }) {
   const words = useWords();
@@ -88,7 +103,7 @@ function NutrientChart({ food, k }) {
   const label = `${n.label.real}, ${n.unit} per 100 g`;
   return (
     <figure className="fd-chart" aria-label={label}>
-      <figcaption className="fd-chart-h">{w(n.label)} <span className="fd-chart-u"><W real={`${n.unit} per 100 g`} cozy={`${n.unit} in every 100 g`} /></span></figcaption>
+      <figcaption className="fd-chart-h">{gl(food, n.label)} <span className="fd-chart-u"><W real={<Gloss food={food} text={`${n.unit} per 100 g`} />} cozy={<Gloss food={food} text={`${n.unit} in every 100 g`} />} /></span></figcaption>
       <ul className="fd-bars">
         {rows.map((r) => (
           <li key={r.key} className={"fd-bar-row" + (r.whole ? " is-whole" : "")} title={`${r.name.real}: ${r.v == null ? "not reported" : fmt(r.v) + " " + n.unit}`}>
@@ -96,7 +111,7 @@ function NutrientChart({ food, k }) {
             <span className="fd-bar-track" aria-hidden="true">
               {r.v != null && max > 0 && <span className="fd-bar-fill" style={{ width: `${Math.max(r.v > 0 ? 1.5 : 0, (r.v / max) * 100)}%` }} />}
             </span>
-            <span className="fd-bar-v">{r.v == null ? <W real="not reported" cozy="not reported" /> : `${fmt(r.v)} ${n.unit}`}</span>
+            <span className="fd-bar-v">{r.v == null ? <W real="not reported" cozy="not reported" /> : <Gloss food={food} text={`${fmt(r.v)} ${n.unit}`} />}</span>
           </li>
         ))}
       </ul>
@@ -131,7 +146,7 @@ function PartList({ food }) {
           <p className="fd-parts-h">{w(p.name)} <span className={`fd-status fd-status-${p.data}`}>{w(STATUS[p.data])}</span></p>
           <p>{w(p.say)}</p>
           {p.data === "none" ? <p className="fd-note">{w(p.noneNote)}</p>
-            : <p className="fd-note"><W real={`USDA entry: ${p.description} (FDC ${p.fdc}).`} cozy={`USDA calls it "${p.description}" (FDC ${p.fdc}).`} /></p>}
+            : <p className="fd-note"><W real={<Gloss food={food} text={`USDA entry: ${p.description} (FDC ${p.fdc}).`} />} cozy={<Gloss food={food} text={`USDA calls it "${p.description}" (FDC ${p.fdc}).`} />} /></p>}
         </li>
       ))}
     </ul>
@@ -142,7 +157,7 @@ function Sources({ food }) {
   const rows = [...food.parts.filter((p) => p.fdc), ...(food.whole ? [food.whole] : [])];
   return (
     <div className="fd-src">
-      <p>{food.sourceNote}</p>
+      <p><Gloss food={food} text={food.sourceNote} /></p>
       <ol>
         {rows.map((r) => (
           <li key={r.fdc}><a href={r.url} target="_blank" rel="noreferrer">{r.description}</a> <span className="fd-muted">FDC {r.fdc}</span></li>
@@ -167,7 +182,7 @@ function FoodView({ id }) {
     return (
       <div className="rl-page fd-page">
         <TopBar here="/foods" />
-        <PageHead kicker={{ real: "Food anatomy", cozy: "Inside your food" }} title={{ real: "Not drawn yet", cozy: "We haven't cut this one open yet" }}
+        <PageHead keepLede kicker={{ real: "Food anatomy", cozy: "Inside your food" }} title={{ real: "Not drawn yet", cozy: "We haven't cut this one open yet" }}
           lede={{ real: "This food has no anatomy page yet.", cozy: "Pick one of the foods we have opened up instead." }} />
         <div className="rl-narrow"><Link className="rl-btn" to="/foods"><W real="All foods" cozy="See the foods" /></Link></div>
         <SiteFooter />
@@ -179,7 +194,7 @@ function FoodView({ id }) {
   return (
     <div className="rl-page fd-page">
       <TopBar here="/foods" />
-      <PageHead kicker={food.kicker} title={food.name} lede={food.lede} />
+      <PageHead keepLede kicker={food.kicker} title={food.name} lede={food.lede} />
       <div className="rl-wrap fd-layout">
         <div className="fd-main">
           <Figure food={food} sel={part.id} onSel={setSel} />
@@ -187,12 +202,11 @@ function FoodView({ id }) {
         <div className="fd-side">
           <PartPanel food={food} part={part} />
           <div className="fd-folds">
-            <Fold id="parts" icon="leaf" title={{ real: "The parts", cozy: "Meet the parts" }}
-              preview={{ real: food.parts.map((p) => p.name.real).join(" · "), cozy: food.parts.map((p) => p.name.cozy).join(" · ") }}>
+            {/* the title only: the part names are the first thing in the body, so they are not repeated in the summary */}
+            <Fold id="parts" icon="leaf" title={{ real: "The parts", cozy: "Meet the parts" }}>
               <PartList food={food} />
             </Fold>
-            <Fold id="nutrients" icon="spark" title={{ real: "Where the nutrients are", cozy: "Where the good stuff lives" }}
-              preview={{ real: "USDA values per 100 g of each part.", cozy: "Each part side by side, in bars." }}>
+            <Fold id="nutrients" icon="spark" title={{ real: "Where the nutrients are", cozy: "Where the good stuff lives" }}>
               <Charts food={food} />
             </Fold>
             <Fold id="sources" icon="book" title={{ real: "Sources", cozy: "Where the numbers come from" }}
@@ -202,6 +216,7 @@ function FoodView({ id }) {
           </div>
         </div>
       </div>
+      {hasLife(food.id) && <Suspense fallback={null}><Life id={food.id} /></Suspense>}
       <nav className="rl-wrap fd-more" data-group="more-foods" aria-label="More foods">
         <span className="fd-more-k"><W real="More food anatomy:" cozy="Cut open another:" /></span>
         {others.map((f) => <Link key={f.id} to={`/foods/${f.id}`}>{w(f.name)}</Link>)}

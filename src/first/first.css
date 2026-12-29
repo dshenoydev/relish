@@ -47,3 +47,17 @@
 @media (max-width: 899px) and (max-height: 700px) { .fv-pic { --fv-pic: 104px; } .fv-opt { min-height: 50px; } }
 @media (prefers-reduced-motion: reduce) { .fv-pic i, .fv-body { animation: none; } .fv-overlay { transition: none; } }
 @media (min-width: 900px) { .fv-core { width: 27rem; } .fv-core h1 { margin-inline: -7rem; } .fv-stage { padding-block: 0 8px; } }
+/* behind the questions: each one has its own tint, and two drawings slide in from the sides (Peek.jsx) */
+.fv-peek { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; animation: fv-fade .6s ease-out both; }
+.fv-peek-1 { background: radial-gradient(circle at 100% 75%, rgb(79 108 190 / .13), transparent 55%); }
+.fv-peek-2 { background: radial-gradient(circle at 0 70%, rgb(184 82 134 / .12), transparent 55%); }
+.fv-peek span { position: absolute; width: clamp(96px, 16vw, 220px); aspect-ratio: 1; color: var(--rl-accent); opacity: .16; animation: fv-in-left .8s var(--fv-ease) .1s both; }
+.fv-peek span svg { width: 100%; height: 100%; }
+.fv-peek span:first-child { left: 0; top: 9%; translate: -36% 0; }
+.fv-peek span:last-child { right: 0; bottom: 9%; translate: 36% 0; animation-name: fv-in-right; }
+@media (min-width: 900px) { .fv-peek span:first-child { left: 4%; translate: 0; } .fv-peek span:last-child { right: 4%; translate: 0; } }
+@keyframes fv-fade { from { opacity: 0; } }
+@keyframes fv-in-left { from { opacity: 0; transform: translateX(-60%) rotate(-25deg); } }
+@keyframes fv-in-right { from { opacity: 0; transform: translateX(60%) rotate(25deg); } }
+@media (prefers-reduced-motion: reduce) { .fv-peek, .fv-peek span { animation: none; } }
+:root:is([data-calm="1"], [data-calm="2"], [data-calm="3"], [data-calm="4"]) .fv-peek span { display: none; }

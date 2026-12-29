@@ -17,10 +17,10 @@ import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import flow from "../start/flow.json";
 import FinderBox from "../articles/FinderBox.jsx";
-import { W } from "../ui/world.jsx";
 import { save, setArrival } from "../start/want.js";
 import { SHOW, SUGGEST, MORE_LABEL, SHORT, CENTRE } from "./plan.js";
 import { stage } from "./pieces.js";
+import Peek from "./Peek.jsx";
 import "./first.css";
 
 const all = flow.reasons;
@@ -132,7 +132,6 @@ export default function First({ mode = "overlay", onClose }) {
   if (phase !== "ask") body = null;
   else if (at === "why") {
     body = (<>
-      <p className="fv-kicker"><W real="Welcome to Relish" cozy="Hello! You made it." /></p>
       <h1 ref={head} tabIndex={-1}>{flow.why.title}</h1>
       <div className="fv-opts">
         <Options list={FIRST} suggest={SUGGEST.why} onPick={pickReason} />
@@ -171,7 +170,6 @@ export default function First({ mode = "overlay", onClose }) {
         ? <div className="fv-own"><p>None of these? Say it your way</p><FinderBox remember={false} /></div>
         : <button type="button" className="fv-more" aria-expanded="false" onClick={() => setMore(true)}>{rest.length ? `Show ${rest.length} more` : "None of these"}</button>}
       {s && !more && <button type="button" className="fv-go" onClick={() => land(R, list[0])}>Continue</button>}
-      <p className="fv-next">Your answer opens one short page, and that page says why it was picked.</p>
     </>);
   }
 
@@ -180,6 +178,7 @@ export default function First({ mode = "overlay", onClose }) {
     <div className={"fv fv-" + mode + " is-" + phase} ref={box} role={mode === "overlay" ? "dialog" : "main"} aria-modal={mode === "overlay" ? "true" : undefined}
       aria-label="Welcome to Relish" data-no-gloss onClick={phase === "open" ? () => st.current?.skip() : undefined}>
       <canvas ref={canvas} className="fv-cv" aria-hidden="true" />
+      {phase === "ask" && <Peek key={trail.length} n={trail.length} />}
       {phase === "open" && <p className="fv-sr" role="status">Eat like you mean it. Know why.</p>}
       <div className="fv-bar">
         {phase === "ask" && trail.length ? <button type="button" onClick={back}>← Back</button> : <span />}
@@ -194,7 +193,7 @@ export default function First({ mode = "overlay", onClose }) {
         </section>
       </div>
       <div className="fv-foot">
-        {phase === "ask" && <span>Question {n}, three at most. Your answers stay on this device.</span>}
+        {phase === "ask" && <span>{n} of 3 at most. Your answers stay on this device.</span>}
       </div>
     </div>
   );

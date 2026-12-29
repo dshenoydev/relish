@@ -44,7 +44,7 @@ function Scene1() {
           <figcaption>{f.name}</figcaption>
         </figure>
       ))}
-      <p className="bs-note"><G t="Snacks, biscuits with chai, a noodle bowl for lunch, a frozen meal. Real weeks look like this for many people. Photos are licensed from Wikimedia Commons; the credits are on the page." k="basket-s1" /></p>
+      <p className="bs-note"><G t="Photos: Wikimedia Commons, credited on this page." k="basket-s1" /></p>
     </div>
   );
 }
@@ -135,7 +135,6 @@ function Story() {
       <section className="rl-wrap bs-still" aria-label="The basket story">
         {SCENES.map((s, i) => { const B = BODY[i]; return (
           <article key={s.id} className="bs-block">
-            <p className="bs-kicker">{s.kicker}</p>
             <h2>{s.title}</h2>
             <B />
           </article>
@@ -147,7 +146,6 @@ function Story() {
   const B = BODY[at];
   return (
     <section className="rl-wrap bs-story" aria-label="The basket story" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <p className="bs-kicker">{S.kicker}</p>
       <h2 aria-live="polite">{S.title}</h2>
       <div className="bs-stage" key={at}><B /></div>
       <div className="bs-bar">

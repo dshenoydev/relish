@@ -1,0 +1,230 @@
+{
+ "slug": "power-cut-fridge",
+ "strips": {
+  "plan.0": {
+   "title": "Two thermometers",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "thermometer",
+       "label": "fridge"
+      },
+      {
+       "o": "fridge"
+      },
+      {
+       "o": "thermometer",
+       "label": "freezer"
+      },
+      {
+       "o": "freezer"
+      }
+     ],
+     "cap": "**Fridge and freezer**, today.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Freeze two bottles",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bottlewater",
+       "level": 0.8,
+       "name": "room on top"
+      },
+      {
+       "o": "bottlewater",
+       "level": 0.8,
+       "name": "room on top"
+      },
+      {
+       "o": "freezer",
+       "name": "freeze"
+      }
+     ],
+     "arrows": [
+      [
+       205,
+       230
+      ]
+     ],
+     "cap": "Freeze **two bottles**, not full.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Past 4 hours: cooler",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "fridge",
+       "name": "no power|past 4 hours"
+      }
+     ],
+     "cap": "Out **past 4 hours**?"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "carton",
+       "label": "Milk"
+      },
+      {
+       "o": "tub",
+       "label": "Dahi"
+      },
+      {
+       "o": "c_box",
+       "label": "leftovers"
+      },
+      {
+       "o": "c_box",
+       "label": "ice cooler",
+       "name": "cooler"
+      }
+     ],
+     "arrows": [
+      [
+       215,
+       240
+      ]
+     ],
+     "cap": "Move them **onto ice**.",
+     "done": true
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "Fridge medicines",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Insulin, long outage? Call pharmacist today**; don't just stop.",
+     "items": [
+      {
+       "o": "pills",
+       "name": "insulin,|long outage"
+      },
+      {
+       "o": "c_phone",
+       "title": "Call",
+       "lines": [],
+       "icon": "call",
+       "name": "pharmacist|or doctor"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "No grill indoors",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pot",
+       "flame": "on",
+       "cross": true,
+       "name": "grill|indoors"
+      },
+      {
+       "o": "c_box",
+       "label": "generator",
+       "name": "not indoors|or garage"
+      }
+     ],
+     "cap": "**No grill or generator indoors.** Carbon monoxide.",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Keep the doors shut",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "fridge",
+       "name": "shut: about|4 hours"
+      },
+      {
+       "o": "freezer",
+       "name": "full: about|48 hours"
+      },
+      {
+       "o": "freezer",
+       "name": "half: about|24 hours"
+      }
+     ],
+     "cap": "**Keep the doors closed.**"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Toss or refreeze",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "carton",
+       "label": "Milk",
+       "cross": true,
+       "name": "milk"
+      },
+      {
+       "o": "chicken",
+       "cross": true,
+       "name": "meat"
+      }
+     ],
+     "cap": "**Fridge off over 4 hours: toss perishables. Never taste.**"
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Ready before the storm",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bag",
+       "label": "Poha"
+      },
+      {
+       "o": "can",
+       "label": "Chana"
+      },
+      {
+       "o": "jar",
+       "label": "Peanut|butter"
+      },
+      {
+       "o": "cracker",
+       "name": "crackers"
+      },
+      {
+       "o": "apple",
+       "name": "fruit"
+      }
+     ],
+     "cap": "Keep a **no-fridge dinner** shelf."
+    }
+   ]
+  }
+ }
+}

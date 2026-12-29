@@ -12,6 +12,7 @@ import { NUTRIENTS } from "../atlas/planner/engine";
 
 import { copyText, download } from "../lib/clip";
 import { EXPORT_TARGETS } from "./exportCore";
+import { heightText, weightText } from "../ui/units.jsx";
 export { copyText, download };
 export { EXPORT_TARGETS, SHOP_TARGETS, COACH_TARGETS, MEAL_TARGETS, AMAZON_AFX, canShare, copyRich, amazonAfxPost, runExport } from "./exportCore";
 
@@ -145,7 +146,7 @@ export function coachPrompt(s, model, { intro = "", includeBody = false } = {}) 
   const b = plan?.batches?.[0];
   const about = [
     s.sex === "female" ? "Woman" : "Man",
-    includeBody ? `${s.age} years, ${s.weightKg} kg, ${s.heightCm} cm` : "",
+    includeBody ? `${s.age} years, ${weightText(s.weightKg)}, ${heightText(s.heightCm)}` : "",
     `eats ${label(PATTERNS, s.pattern).toLowerCase()}`,
     `goal: ${label(GOALS, s.goal).toLowerCase()}`,
     daysLabel(s) ? `days: ${daysLabel(s)}` : "",

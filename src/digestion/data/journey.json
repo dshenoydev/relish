@@ -1,0 +1,1081 @@
+{
+  "title": "One bite of egg, mouth to colon",
+  "line": "Follow the protein in one serving of cooked egg from the lips to the colon, zooming from organ to cell to molecule. Stomach and small intestine are source-checked for the main mechanisms (claims ledgers in each stop); mouth and colon are not yet.",
+  "food": {
+    "id": "egg",
+    "name": "Hen's egg, cooked (the protein in the white and the yolk)",
+    "why": "Egg protein is the textbook example of a highly digestible protein, which makes it a good test of how much protein is still left when the bite reaches the colon. Our food data (USDA FoodData Central, SR Legacy, raw whole egg) gives 12.56 g protein per 100 g; a 50 g egg therefore holds about 6.3 g of protein before cooking."
+  },
+  "status": "partly-built",
+  "sources": {
+    "read": [
+      {
+        "id": "s1",
+        "cite": "Evenepoel P, Claus D, Geypens B, et al. Amount and fate of egg protein escaping assimilation in the small intestine of humans. Am J Physiol 1999;277:G935-43.",
+        "doi": "10.1152/ajpgi.1999.277.5.G935",
+        "read": "ABSTRACT",
+        "quote": "Amounts of 5.73% and 35.10% (P < 0.005) of cooked and raw test meal, respectively, escaped digestion and absorption in the small intestine.",
+        "design": "10 healthy volunteers; 25 g of stable-isotope-labelled egg protein, cooked and raw, on separate days; tracers in breath and urine. Not an ileostomy study.",
+        "read_note": "Not in Europe PMC; no open full text found (searched by DOI, 2026-12-29). Abstract only."
+      },
+      {
+        "id": "s2",
+        "cite": "Evenepoel P, Geypens B, Luypaerts A, et al. Digestibility of cooked and raw egg protein in humans as assessed by stable isotope techniques. J Nutr 1998;128:1716-22.",
+        "doi": "10.1093/jn/128.10.1716",
+        "read": "ABSTRACT",
+        "quote": "The true ileal digestibility of cooked and raw egg protein amounted to 90.9 +/- 0.8 and 51.3 +/- 9.8%, respectively.",
+        "design": "5 ileostomy patients (a surgical opening where the end of the small intestine is brought out through the abdominal wall, so the effluent can be collected); 25 g labelled egg protein, cooked and raw; effluent sampled and breath 13C measured.",
+        "read_note": "Not in Europe PMC; no open full text found (searched by DOI, 2026-12-29). Abstract only."
+      },
+      {
+        "id": "s3",
+        "cite": "Rohm F, Daniel H, Spanier B. Transport Versus Hydrolysis: Reassessing Intestinal Assimilation of Di- and Tripeptides by LC-MS/MS Analysis. Mol Nutr Food Res 2019;63:e1900263.",
+        "doi": "10.1002/mnfr.201900263",
+        "read": "ABSTRACT",
+        "quote": "For peptides possessing less polar N-terminal residues, hydrolysis usually dominates over transport via PEPT1. For other peptides with high intrinsic hydrolysis resistance ... PEPT1 is the main determinant for appearance in peripheral blood.",
+        "design": "Caco-2 cell monolayers, PEPT1-knockout and wild-type mice, and human intestinal samples; LC-MS/MS measures each peptide and its fragments.",
+        "read_note": "Not in Europe PMC; Wiley title, not open. Abstract only."
+      },
+      {
+        "id": "s4",
+        "cite": "Guha S, Alvarez S, Majumder K. Transport of Dietary Anti-Inflammatory Peptide, gamma-Glutamyl Valine, across the Intestinal Caco-2 Monolayer. Nutrients 2021;13:1448.",
+        "doi": "10.3390/nu13051448",
+        "read": "FULL",
+        "quote": "The results indicated that γ-EV was nontoxic to the Caco-2 cells ... and could be transported across the intestinal cells intact ... the transport route of γ-EV could be via both PepT1-mediated and paracellular.",
+        "design": "Caco-2 monolayers with inhibitors (cytochalasin-D to open tight junctions, Gly-Sar as a PEPT1 competitor).",
+        "read_note": "Whole body read: introduction, methods, results, discussion, conclusions. Reference list and supplement not read. Caco-2 cell model; authors note low uptake-transporter expression versus human gut."
+      },
+      {
+        "id": "s5",
+        "cite": "Richter C, Tanaka T, Yada RY. Mechanism of activation of the gastric aspartic proteinases: pepsinogen, progastricsin and prochymosin. Biochem J 1998;335:481-90.",
+        "doi": "10.1042/bj3350481",
+        "read": "ABSTRACT",
+        "quote": "The gastric zymogens each contain a prosegment ... that serves to stabilize the inactive form and prevent entry of the substrate to the active site ... This activation reaction is initiated by the disruption of electrostatic interactions between the prosegment and the active enzyme moiety at acidic pH values.",
+        "design": "Review.",
+        "read_note": "In Europe PMC but no open full text (fullTextXML server error; NCBI PMC record has front matter only, no body). Abstract only."
+      },
+      {
+        "id": "s6",
+        "cite": "USDA FoodData Central, Egg, whole, raw, fresh (FDC 171287), SR Legacy April 2018.",
+        "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
+        "read": "DATA",
+        "quote": "protein 12.56 g per 100 g (from src/foods/data/egg.json, field whole.per100g.protein)",
+        "design": "Food-composition table; values are for raw egg."
+      },
+      {
+        "id": "s7",
+        "cite": "Freiburghaus A, Roduner J, Hadorn HB. Activation of Human Pancreatic Proteolytic Enzymes: The Role of Enteropeptidase and Trypsin. JPGN Reports (PMC10191478; accepted 2021).",
+        "doi": "10.1097/PG9.0000000000000138",
+        "read": "FULL",
+        "quote": "an octapeptide with the structure N-Ala-Pro-Phe-Asp-Asp-Asp-Asp -Lys is released from trypsinogen",
+        "design": "Full text retrieved (open access). Quoted passage read in context; the rest read by keyword only.",
+        "read_note": "Whole paper read (short clinical report: all sections, methods and results)."
+      },
+      {
+        "id": "s8",
+        "cite": "Yang X, et al. Cryo-EM structures reveal the activation and substrate recognition mechanism of human enteropeptidase. Nat Commun 2022;13:7019.",
+        "doi": "10.1038/s41467-022-34364-9",
+        "read": "FULL",
+        "quote": "trypsinogen activation peptide, namely Asp-Asp-Asp-Asp-Lys (DDDDK), which is highly conserved in vertebrates. Then trypsin initiates a cascade of activations of various pancreatic zymogens, for example, chymotrypsinogen, proelastase, procarboxypeptidase",
+        "design": "Cryo-electron microscopy structures of human enteropeptidase, inactive and active, and with trypsinogen. Full text retrieved; passages read; structure details not checked in this pass.",
+        "read_note": "Main text read: introduction, results, discussion, methods. Supplementary Information not read."
+      },
+      {
+        "id": "s9",
+        "cite": "Sachs G, et al. Gastric acid secretion: activation and inhibition. Yale J Biol Med (PMC2588922; year to be confirmed from the journal record).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2588922/",
+        "read": "FULL",
+        "quote": "The H+/K+ - ATPase is composed of two subunits: the larger alpha-subunit couples ion transport to hydrolysis of ATP, the smaller beta-subunit is required for appropriate assembly of the holoenzyme.",
+        "design": "Review of parietal cell signalling and the proton pump. Full text retrieved; passages read; the review is older than the structures used elsewhere in this card.",
+        "read_note": "Whole review read (Sachs et al., Yale J Biol Med 1994; old, pre-structure; pump cycle and pH sections)."
+      },
+      {
+        "id": "s10",
+        "cite": "Abe K, et al. Deep learning driven de novo drug design based on gastric proton pump structures. Commun Biol 2023.",
+        "doi": "10.1038/s42003-023-05334-8",
+        "read": "FULL",
+        "quote": "The molecular targets of acid suppressants, H+,K+-ATPase, is a gastric proton pump that mediates H+ export in exchange for luminal K+ across the parietal cell membrane accompanied by ATP hydrolysis",
+        "design": "Methods and introduction of a structure-based drug design paper; quotes the pump cycle (E1, E1P, E2P, E2). Full text retrieved; passages read.",
+        "read_note": "Body read: introduction, results, discussion, methods. Supplementary and reference list not read. Drug-design paper; only the pump-cycle introduction bears on the journey claims."
+      },
+      {
+        "id": "s11",
+        "cite": "Cerf NT, Zerbetto de Palma G, Fedosova NU, et al. How ligands modulate the gastric H,K-ATPase activity and its inhibition by tegoprazan. J Biol Chem 2024.",
+        "doi": "10.1016/j.jbc.2024.107986",
+        "read": "FULL",
+        "quote": "Whether the transport stoichiometry is 2H+/2K+/ATP or 1H+/1K+/ATP has long been debated",
+        "design": "Enzyme kinetics plus molecular dynamics simulations of the gastric pump. The 1:1:1 model is a fitted kinetic model, not a direct count of ions. Full text retrieved; passages read.",
+        "read_note": "Main text and experimental procedures read. Supplementary (Table S1, Figs S1-S2) not read. The 1:1 stoichiometry is the paper's fitted model, not a direct count."
+      },
+      {
+        "id": "s12",
+        "cite": "Borowitz D. Non-Pancreatic Digestive Enzymes. Biomolecules 2025;15:1259.",
+        "doi": "10.3390/biom15091259",
+        "read": "FULL",
+        "quote": "Pepsin is active at pH = 2, and transforms to an inactive conformation at pH 4.0-6.5",
+        "design": "Review of stomach and brush-border enzymes; open access; the pepsin cleavage rule cites ref. 38 of that review, which we have not read. Full text retrieved; the sections on pepsin, aminopeptidase N, dipeptidyl peptidase-4, gastric lipase and villi were read in full.",
+        "read_note": "Body read, sections 1-5 (pepsin, gastric and brush-border enzymes, clinical relevance). Reference list not read."
+      },
+      {
+        "id": "s13",
+        "cite": "Kurz A, Seifert J, Bergen W, et al. Factors Influencing Proteolysis and Protein Utilization in the Intestine of Pigs: A Review. Animals 2021;11:3551.",
+        "doi": "10.3390/ani11123551",
+        "read": "FULL",
+        "quote": "The endopeptidase trypsin hydrolyzes peptide bonds between arginine and lysine and any other amino acid, whereas the endopeptidase chymotrypsin cleaves between leucine and methionine and, in the case of aromatic AA, between phenylalanine, tyrosine and tryptophan.",
+        "design": "Review of pig intestinal proteolysis and amino acid transport (pig, not human). Full text retrieved; the specificity and transporter passages read; the rest not read in full.",
+        "read_note": "Body read, sections 1-6. Pig review, not human. Reference list not read."
+      },
+      {
+        "id": "s14",
+        "cite": "Luo Y, Gao J, Jiang X, Zhu L, et al. Molecular Insights to the Structure-Interaction Relationships of Human Proton-Coupled Oligopeptide Transporters (PepTs). Pharmaceutics 2023;15:2517.",
+        "doi": "10.3390/pharmaceutics15102517",
+        "read": "FULL",
+        "quote": "The topology model predicts that PepTs have 12 TMDs and an extracellular loop between TMD 9 and 10",
+        "design": "Review of PepT structure and drug interactions; open access, CC BY. Full text retrieved; structure passages read.",
+        "read_note": "Body read, sections 1-4 (transport, structure, drug design). Reference list not read."
+      },
+      {
+        "id": "s15",
+        "cite": "Selvam B, Chiang N, Shukla D. Energetics of substrate transport in proton-dependent oligopeptide transporters. Commun Chem 2024.",
+        "doi": "10.1038/s42004-024-01398-7",
+        "read": "FULL",
+        "quote": "Asp316 in helix 7 was maintained in its protonated state",
+        "design": "Molecular dynamics simulation (computer model of atom motion, about 85 microseconds of sampling) of a peptide transporter with an Ala-Ala dipeptide. Computational, not an experiment. Full text retrieved; methods and results passages read.",
+        "read_note": "Body read: introduction, results, discussion, methods. Computational study of a bacterial transporter (PepTSo, Shewanella). Supplement not read."
+      },
+      {
+        "id": "s16",
+        "cite": "Nandhra GK, Chaichanavichkij P, Birch M, Scott SM, et al. Gastrointestinal Transit Times in Health as Determined Using Ingestible Capsule Systems: A Systematic Review. J Clin Med 2023;12:5272.",
+        "doi": "10.3390/jcm12165272",
+        "read": "FULL",
+        "quote": "GI transit times in the included studies ranged between 0.4 and 15.3 h for GET, 3.3-7 h for SITT, 15.9-28.9 h for CTT and 23.0-37.4 h for WGTT",
+        "design": "Systematic review of 22 capsule studies in 1,885 healthy volunteers. GET is gastric emptying time. Full text retrieved; results passages read.",
+        "read_note": "Body read, sections 1-5 (capsule transit reference ranges). Non-digestible capsules, not egg protein. Reference list and supplement not read."
+      },
+      {
+        "id": "s17",
+        "cite": "UniProt entry Q695T7 (SLC6A19), 'Sodium-dependent neutral amino acid transporter B(0)AT1', Homo sapiens.",
+        "url": "https://rest.uniprot.org/uniprotkb/Q695T7.json",
+        "read": "DATA",
+        "quote": "Sodium-dependent neutral amino acid transporter B(0)AT1 (gene SLC6A19)",
+        "design": "UniProt web service record, read from the fetched copy in the project's fetch folder."
+      },
+      {
+        "id": "s18",
+        "cite": "UniProt entry Q9UM01 (SLC7A7), 'Y+L amino acid transporter 1', Homo sapiens.",
+        "url": "https://rest.uniprot.org/uniprotkb/Q9UM01.json",
+        "read": "DATA",
+        "quote": "Y+L amino acid transporter 1 (gene SLC7A7)",
+        "design": "UniProt web service record, read from the fetched copy in the project's fetch folder."
+      },
+      {
+        "id": "s19",
+        "cite": "Tatsumi E, Hirose M. Highly ordered molten globule-like state of ovalbumin at acidic pH: native-like fragmentation by protease and selective modification of Cys367 with dithiodipyridine. J Biochem 1997;122:300-8.",
+        "doi": "10.1093/oxfordjournals.jbchem.a021753",
+        "read": "ABSTRACT",
+        "quote": "At pH 2.2, the protein appeared to assume a partially denatured, molten globule-like conformation as evaluated by the binding of a hydrophobic probe, anilino-1-naphthalene-8-sulfonate. The protein was, however, resistant to proteolysis with pepsin under conditions in which the urea-denatured form was extensively hydrolyzed.",
+        "design": "Abstract only (full text not opened in this pass). Ovalbumin is the main protein of egg white. Abstract read in full.",
+        "read_note": "Not in Europe PMC or PMC; no open copy found. Abstract only. Three further Europe PMC queries on ovalbumin acid and pepsin returned no other primary paper."
+      }
+    ],
+    "unchecked": [
+      "Mouth: saliva pH and transit time (not read in this pass).",
+      "Colon: species and fermentation products (not read in this pass).",
+      "Stomach: fed-stomach pH for this meal; egg-specific emptying time; acid's bond-level effect on egg protein (only the ovalbumin abstract read, s19).",
+      "Small intestine: duodenal bicarbonate pH; time to absorb most protein; human-specific cut preferences of chymotrypsin, elastase and carboxypeptidases; b0,+AT gene symbol.",
+      "Pepsin: active-site residues of human pepsin; the primary paper behind the P1 rule (ref. 38 of s12)."
+    ],
+    "searched_and_not_found": [
+      "Europe PMC, PEPT1 queries (2): hits were mostly 2026 food-peptide papers; the proton-coupled structure reviews used (s14, s15) were found by a second query.",
+      "Europe PMC, pepsin specificity queries (5): no open-access primary paper on pepsin cleavage specificity found; the rule is taken from s12, which cites a paper not read.",
+      "Europe PMC, pepsinogen activation: the 1998 Biochem J paper (s5) is not in the open-access subset (full text returns a server error); only its abstract is read.",
+      "Europe PMC, gastric emptying of solid meals: no egg-specific figure found in open access in this pass.",
+      "PubMed query 'intact peptide absorption PEPT1 dipeptide transporter' (from the first pass): 11 hits, 4 read at abstract level; the rest not opened."
+    ]
+  },
+  "stops": [
+    {
+      "id": "mouth",
+      "title": "Mouth",
+      "line": "Chewing cuts the egg into pieces and mixes it with saliva. Saliva starts no protein digestion of importance; the protein is still whole.",
+      "status": "unchecked",
+      "ph": "Saliva about pH 6.2 to 7.4 (unchecked; general physiology)",
+      "time": "Roughly 10 to 30 seconds of chewing (unchecked)",
+      "arrives": [
+        "a bite of cooked egg: protein folded into a compact, heat-set network (denatured, see the zoom)",
+        "water, fat, minerals and the small amount of cholesterol from the yolk"
+      ],
+      "actors": [
+        {
+          "name": "Chewing muscles (masseter, temporalis)",
+          "card": null,
+          "does": "Break the egg into pieces and increase surface area. Nothing is changed at the molecular level."
+        },
+        {
+          "name": "Salivary alpha-amylase",
+          "card": "salivary-amylase",
+          "does": "Cuts starch, not protein. Egg has essentially no starch, so it has nothing to act on here."
+        }
+      ],
+      "leaves": [
+        "the same protein, now in pieces mixed with saliva, swallowed as a bolus"
+      ],
+      "absorbed": [],
+      "zoom": [
+        "egg-mouth-organ",
+        "egg-mouth-wall",
+        "egg-mouth-cell",
+        "egg-mouth-molecule"
+      ],
+      "cards": [
+        "salivary-amylase"
+      ]
+    },
+    {
+      "id": "stomach",
+      "title": "Stomach",
+      "line": "Acid lowers the pH and the stomach's parietal cells pump in more acid; pepsin, switched on by that acid, cuts long protein chains into shorter peptides. For ovalbumin, the main egg-white protein, acid alone leaves a partly folded state that resists pepsin (abstract only).",
+      "status": "partly-checked",
+      "ph": "Acidic; the fed-stomach pH is NOT settled by our sources (open, see claims). Pepsin is active near pH 2 and inactive above about pH 4 (s12).",
+      "time": "Gastric emptying time varies from about 0.4 to 15.3 hours across healthy-volunteer capsule studies, depending on the protocol (s16). A figure for egg specifically is open.",
+      "arrives": [
+        "pieces of cooked egg in a bolus",
+        "saliva"
+      ],
+      "actors": [
+        {
+          "name": "Hydrochloric acid (HCl), from parietal cells",
+          "card": "egg-stomach-cell",
+          "does": "Lowers the pH. Stomach acid is made by the parietal-cell proton pump (see its card). Egg-protein unfolding by acid is only partly known: at pH 2.2 ovalbumin, the main egg-white protein, stays in a partly folded molten-globule state and resists pepsin (s19, abstract only). What breaks its bonds in the full sense is open."
+        },
+        {
+          "name": "Parietal-cell H+/K+-ATPase (the proton pump)",
+          "card": "egg-stomach-cell",
+          "does": "Pumps H+ out into the stomach in exchange for K+ coming in, using one ATP per cycle (s10, s11). How many H+ and K+ per ATP is still debated: 2:2 or 1:1 (s11)."
+        },
+        {
+          "name": "Pepsin (from pepsinogen)",
+          "card": "egg-stomach-molecule",
+          "does": "An aspartic protease (s5 title). Made as pepsinogen; the prosegment blocks the active site until acid removes it (s5 abstract). Active near pH 2, inactive above about pH 4 (s12). Cuts more readily after phenylalanine or leucine; histidine, lysine, arginine or proline at the cut position block cutting (s12, citing a paper we have not read)."
+        }
+      ],
+      "leaves": [
+        "a mixture of long and medium peptides, free amino acids in small amounts, and the still-unhydrolysed bulk of the egg protein"
+      ],
+      "absorbed": [],
+      "zoom": [
+        "egg-stomach-organ",
+        "egg-stomach-wall",
+        "egg-stomach-cell",
+        "egg-stomach-molecule"
+      ],
+      "cards": [
+        "pepsin"
+      ],
+      "claims": [
+        {
+          "claim": "Acid lowers the pH of the stomach contents and the parietal cells supply it",
+          "status": "established",
+          "src": [
+            "s9",
+            "s10"
+          ]
+        },
+        {
+          "claim": "The proton pump moves H+ out and K+ in, using ATP, once per cycle",
+          "status": "established",
+          "src": [
+            "s9",
+            "s10",
+            "s11"
+          ],
+          "note": "s9 (1994 review) and s10 (2023) state one H+ out and one K+ in per ATP; the number of H+ and K+ per ATP (2:2 or 1:1) is debated, and the 1:1 model comes from kinetics and simulation (s11, a fitted model)."
+        },
+        {
+          "claim": "Acid unfolds the egg protein's bonds (protonates carboxylates, breaks salt bridges)",
+          "status": "open",
+          "src": [
+            "s19"
+          ],
+          "note": "Only the s19 abstract was found (J Biochem 1997; not open in Europe PMC or PMC). Three Europe PMC queries found no other primary paper on ovalbumin plus acid plus pepsin. The 2026 egg review (PMC13762729) cites a finding that pepsin digestibility of egg white peaked at a 65 C pretreatment (its ref. 40, not read), a secondary lead only.",
+          "owner": "journey agent, next pass (needs full text or a measurement)"
+        },
+        {
+          "claim": "Pepsin is made as an inactive zymogen (pepsinogen) whose prosegment blocks the active site until acid removes it",
+          "status": "partly-checked",
+          "src": [
+            "s5",
+            "s12"
+          ],
+          "note": "Prosegment blocking the active site rests on the s5 abstract only (full text not open). s12 (full body read) confirms that gastric acid converts pepsinogen to pepsin."
+        },
+        {
+          "claim": "Pepsin cuts more readily after phenylalanine or leucine; histidine, lysine, arginine or proline at P1 block cutting",
+          "status": "partly-checked",
+          "src": [
+            "s12"
+          ],
+          "note": "Full body of s12 read. It states the rule for porcine pepsin and cites ref. 38 of s12 for it, which is not read. The review says histidine, lysine, arginine or proline at P1 prohibit cleavage."
+        },
+        {
+          "claim": "Fed-stomach pH is 1.5 to 3.5 (the number in the earlier draft)",
+          "status": "open",
+          "src": [
+            "s12"
+          ],
+          "note": "s12 calls pH 4 to 5.4 'the pH of the fed stomach' in the context of gastric lipase. The sources read do not measure the fed-stomach pH for this meal. Needs a measurement, e.g. the capsule studies in s16.",
+          "owner": "journey agent, next pass (needs full text or a measurement)"
+        },
+        {
+          "claim": "Egg meal half emptied from the stomach in 1 to 2 hours",
+          "status": "open",
+          "src": [
+            "s16"
+          ],
+          "note": "No egg-specific source. s16 (capsule systematic review, body read) gives 2.4 to 3.5 h for a standard-calorie meal with a non-digestible capsule in its discussion. That is a proxy for a solid, not egg protein, and not a half-emptying time.",
+          "owner": "journey agent, next pass (needs full text or a measurement)"
+        }
+      ]
+    },
+    {
+      "id": "small-intestine",
+      "title": "Small intestine",
+      "line": "Pancreatic enzymes, switched on by a cascade that starts with enteropeptidase on the brush border, finish cutting the peptides; the short peptides and amino acids are taken into the gut's surface cells by transporters.",
+      "status": "partly-checked",
+      "ph": "Duodenum neutralised to about pH 6 to 7 by bicarbonate from the pancreas (unchecked)",
+      "time": "Most of the protein absorbed in the first several hours of the small intestine (unchecked)",
+      "arrives": [
+        "peptides and some free amino acids from the stomach",
+        "pancreatic juice (trypsinogen, chymotrypsinogen, proelastase, procarboxypeptidases, bicarbonate)",
+        "bile (salts and bile acids; bile acts on fat, not on protein)"
+      ],
+      "actors": [
+        {
+          "name": "Enteropeptidase (enterokinase)",
+          "card": "enteropeptidase",
+          "does": "A brush-border protease. Cuts trypsinogen after the lysine at the end of the 'DDDDK' sequence, releasing an octapeptide (s7, s8)."
+        },
+        {
+          "name": "Trypsin",
+          "card": "trypsin",
+          "does": "Cuts after lysine and arginine (s13). Its own activation cascade switches on chymotrypsinogen, proelastase and procarboxypeptidases (s8)."
+        },
+        {
+          "name": "Chymotrypsin, elastase, carboxypeptidases A and B",
+          "card": "chymotrypsin",
+          "does": "Chymotrypsin cuts after aromatic residues and after leucine and methionine (s13, pig review, body read). Elastase cuts after small residues such as alanine and valine among others (s13). Carboxypeptidases remove single amino acids from the C-terminal end; s13 gives phenylalanine, tyrosine, arginine and lysine for them without splitting A from B. Pig-based, human primary not yet read."
+        },
+        {
+          "name": "Brush-border peptidases (aminopeptidase N, dipeptidyl-peptidase-4)",
+          "card": "aminopeptidase-n",
+          "does": "Aminopeptidase N removes the amino acid at the N-terminal end; DPP-4 removes a dipeptide when the penultimate residue is alanine, proline or serine (s12). The review says many brush-border peptidases act mainly as signals rather than as the main digestive step (s12). How many peptides leave as di- and tripeptides in humans is not quantified."
+        },
+        {
+          "name": "Bile salts (not an enzyme)",
+          "card": "bile-salts",
+          "does": "Bile salts coat and emulsify fat droplets (s12, in the lipase context). None of the protein-cutting enzymes listed in s12 are bile salts, so bile does not cut protein. Stated to correct a common belief."
+        }
+      ],
+      "leaves": [
+        "free amino acids",
+        "di- and tripeptides",
+        "in the colon: the protein that was not absorbed (see below)"
+      ],
+      "absorbed": [
+        {
+          "what": "Dipeptides and tripeptides (intact)",
+          "transporter": "PEPT1 (proton-coupled peptide transporter)",
+          "gene": "SLC15A1",
+          "where": "apical membrane of enterocytes (villus absorptive cells)",
+          "card": "egg-smallint-molecule",
+          "status": "partly-checked: proton coupling is in s14 (review, full body) and s15 (computational, bacterial PepTSo); intact transport is in Caco-2 cells (s4, full body, for one dipeptide, partly PepT1) and in cells and mice (s3, abstract only). How many protons per transport cycle is not in the sources read; how much goes intact versus hydrolysed first is debated (debate card)."
+        },
+        {
+          "what": "Free amino acids",
+          "transporter": "B0AT1 (neutral amino acids; gene SLC6A19, s17), b0,+AT (gene SLC7A9 per s13, pig; to confirm in UniProt), and y+LAT1 (gene SLC7A7, s18; pig review s13)",
+          "gene": "SLC6A19; SLC7A7",
+          "where": "enterocytes (apical for B0AT1; y+LAT1 basolateral in pig)",
+          "card": "amino-acid-transporters",
+          "status": "partly-checked: names and roles from the pig review (s13, full body) and UniProt (s17, s18); human-side expression not checked"
+        }
+      ],
+      "zoom": [
+        "egg-smallint-organ",
+        "egg-smallint-wall",
+        "egg-smallint-cell",
+        "egg-smallint-molecule"
+      ],
+      "cards": [
+        "trypsin",
+        "enteropeptidase",
+        "chymotrypsin",
+        "aminopeptidase-n",
+        "pept1"
+      ],
+      "claims": [
+        {
+          "claim": "Enteropeptidase cuts trypsinogen after the lysine of DDDDK, releasing an octapeptide, which converts it to trypsin",
+          "status": "established",
+          "src": [
+            "s7",
+            "s8"
+          ],
+          "note": "s7 and s8 both full-text read: octapeptide DDDDK-containing activation peptide. s13 (pig review) describes a hexapeptide; this conflict is noted and the human papers are preferred."
+        },
+        {
+          "claim": "Trypsin cuts after arginine and lysine",
+          "status": "partly-checked",
+          "src": [
+            "s13"
+          ],
+          "note": "s13 full body read, but it is a pig review. Human primary not read."
+        },
+        {
+          "claim": "Trypsin activates other pancreatic zymogens (chymotrypsinogen, proelastase, procarboxypeptidases)",
+          "status": "established",
+          "src": [
+            "s8"
+          ]
+        },
+        {
+          "claim": "Chymotrypsin cuts after aromatic residues and after leucine and methionine; carboxypeptidases remove C-terminal residues",
+          "status": "partly-checked",
+          "src": [
+            "s13"
+          ],
+          "note": "Pig review (s13, full body read). s13 lumps carboxypeptidases as cutting C-terminal phenylalanine, tyrosine, arginine and lysine; it does not split carboxypeptidase A (aromatic) from B (arginine, lysine). Human-specific preferences not checked."
+        },
+        {
+          "claim": "Aminopeptidase N and DPP-4 trim peptides at the ends",
+          "status": "partly-checked",
+          "src": [
+            "s12"
+          ],
+          "note": "s12 (full body read): enzyme actions established. The review says many brush-border peptidases act mainly as signals rather than as the main digestive step. How many leave as di- and tripeptides in humans is not quantified, so that is not claimed here."
+        },
+        {
+          "claim": "Bile salts do not cut protein",
+          "status": "partly-checked",
+          "src": [
+            "s12"
+          ],
+          "note": "s12 body read: bile salts act on fat; s12 lists no bile-salt protease. Still a negative from a list of enzymes, not a direct experiment."
+        },
+        {
+          "claim": "PEPT1 carries di- and tripeptides into the cell with a proton (proton-coupled)",
+          "status": "partly-checked",
+          "src": [
+            "s3",
+            "s4",
+            "s14",
+            "s15"
+          ],
+          "note": "Proton coupling: s14 (full body, review) and s15 (MD of bacterial PepTSo, computational). Intact uptake: s4 (Caco-2, PepT1 part shown by Gly-Sar inhibition for one dipeptide, plus a paracellular part) and s3 (abstract only). The protons per cycle are not in the sources read."
+        },
+        {
+          "claim": "Free amino acids cross via named transporters (B0AT1 etc.)",
+          "status": "partly-checked",
+          "src": [
+            "s13",
+            "s17",
+            "s18"
+          ],
+          "note": "s13 (pig, full body) gives b0,+AT as SLC7A9; the journey gene field said unchecked. Confirm against UniProt before shipping. y+LAT1 SLC7A7 (s18, UniProt) and B0AT1 SLC6A19 (s17) agree."
+        },
+        {
+          "claim": "Most egg protein is absorbed in the small intestine (about 94% of cooked egg protein in healthy volunteers)",
+          "status": "partly-checked",
+          "src": [
+            "s1"
+          ],
+          "note": "Abstract only (s1; no open full text). Computed as 100 minus 5.73%: 5.73% is the cooked-egg amount escaping digestion and absorption in the small intestine (n = 10, labelled isotope study). Not an ileostomy study."
+        },
+        {
+          "claim": "Duodenum neutralised to about pH 6 to 7 by bicarbonate from the pancreas",
+          "status": "open",
+          "src": [],
+          "note": "Not read in this pass.",
+          "owner": "journey agent, next pass (needs full text or a measurement)"
+        },
+        {
+          "claim": "Most protein absorbed in the first several hours of the small intestine",
+          "status": "open",
+          "src": [],
+          "note": "Not read in this pass.",
+          "owner": "journey agent, next pass (needs full text or a measurement)"
+        }
+      ]
+    },
+    {
+      "id": "colon",
+      "title": "Colon",
+      "line": "Protein that escaped the small intestine is fermented by the gut microbes, which produce short-chain fatty acids and other compounds from it.",
+      "status": "partly-checked",
+      "ph": "Colon pH is lower than in the small intestine in the presence of fermentation (unchecked)",
+      "time": "Hours to a day or more in the colon (unchecked)",
+      "arrives": [
+        "the part of the egg protein that was not absorbed in the small intestine"
+      ],
+      "actors": [
+        {
+          "name": "Gut bacteria",
+          "card": null,
+          "does": "Ferment the amino acids and peptides into amines, phenols, cresols and short-chain fatty acids. Source s1 measured these as urinary metabolites (phenol and cresol). The species involved are not named here yet; see the microbes section."
+        }
+      ],
+      "leaves": [
+        "faeces",
+        "fermentation products that the colon absorbs or that leave in urine (s1)"
+      ],
+      "absorbed": [],
+      "zoom": [
+        "egg-colon-organ",
+        "egg-colon-wall",
+        "egg-colon-cell",
+        "egg-colon-molecule"
+      ],
+      "cards": []
+    }
+  ],
+  "amounts": {
+    "how_much_reaches_colon": {
+      "cooked_healthy_volunteers": "5.73% of the 25 g test meal escaped digestion and absorption in the small intestine (s1; n = 10).",
+      "raw_healthy_volunteers": "35.10% escaped (s1).",
+      "ileal_true_digestibility_cooked": "90.9 +/- 0.8% (s2; n = 5 ileostomy patients).",
+      "ileal_true_digestibility_raw": "51.3 +/- 9.8% (s2).",
+      "note": "These are different measurements: s1 measures escape from the whole small intestine using breath and urine tracers in healthy volunteers, and s2 measures ileal effluent in ileostomy patients. The numbers agree in direction but are not interchangeable."
+    }
+  },
+  "flips": [
+    {
+      "guess": "Bile digests protein.",
+      "answer": "Bile salts emulsify fat. They do not cut protein. The enzymes that cut protein are proteases.",
+      "card": "bile-salts"
+    },
+    {
+      "guess": "Saliva digests the egg.",
+      "answer": "Saliva's main enzyme is amylase, which cuts starch. Egg has very little starch, so saliva does almost nothing to the egg here.",
+      "card": "salivary-amylase"
+    },
+    {
+      "guess": "Raw and cooked egg protein digest the same.",
+      "answer": "Heat changes the protein's folding; cooked egg is far more digestible (s2: about 91% versus about 51% in ileostomy patients).",
+      "card": null
+    }
+  ],
+  "cards": [
+    {
+      "id": "egg-mouth-organ",
+      "title": "Mouth (organ level)",
+      "line": "The mouth breaks the food apart mechanically.",
+      "status": "unchecked",
+      "evidence": null,
+      "src": []
+    },
+    {
+      "id": "egg-stomach-organ",
+      "title": "Stomach (organ level)",
+      "line": "The stomach is an acid bath where pepsin starts cutting protein.",
+      "status": "partly-checked",
+      "src": [
+        "s5",
+        "s9",
+        "s12"
+      ]
+    },
+    {
+      "id": "egg-smallint-organ",
+      "title": "Small intestine (organ level)",
+      "line": "Most of the cooked egg protein is absorbed here: 5.73% escaped in healthy volunteers (s1).",
+      "status": "established",
+      "src": [
+        "s1"
+      ]
+    },
+    {
+      "id": "egg-colon-organ",
+      "title": "Colon (organ level)",
+      "line": "Protein that escaped absorption is fermented by microbes.",
+      "status": "partly-checked",
+      "src": [
+        "s1"
+      ]
+    },
+    {
+      "id": "pepsin",
+      "title": "Pepsin and its zymogen pepsinogen",
+      "line": "Pepsin is made as an inactive precursor, pepsinogen, so that it does not digest the stomach before food arrives; acid removes the blocking part.",
+      "status": "partly-checked",
+      "src": [
+        "s5",
+        "s12"
+      ]
+    },
+    {
+      "id": "trypsin",
+      "title": "Trypsin",
+      "line": "Trypsin cuts after lysine and arginine (pig review) and activates the other pancreatic zymogens (s8).",
+      "status": "partly-checked",
+      "src": [
+        "s7",
+        "s8",
+        "s13"
+      ],
+      "note": "The protein-enzymes agent owns the full card; this entry links to it."
+    },
+    {
+      "id": "enteropeptidase",
+      "title": "Enteropeptidase (enterokinase)",
+      "line": "A brush-border enzyme that cuts trypsinogen after the lysine of DDDDK, releasing an octapeptide; trypsin then forms.",
+      "status": "established",
+      "src": [
+        "s7",
+        "s8",
+        "s12"
+      ]
+    },
+    {
+      "id": "chymotrypsin",
+      "title": "Chymotrypsin",
+      "line": "Cuts after aromatic residues and after leucine and methionine (pig review; human primary not yet read).",
+      "status": "partly-checked",
+      "src": [
+        "s13"
+      ]
+    },
+    {
+      "id": "aminopeptidase-n",
+      "title": "Aminopeptidase N",
+      "line": "Removes the amino acid at the free N-terminal end of a peptide, one at a time.",
+      "status": "partly-checked",
+      "src": [
+        "s12"
+      ]
+    },
+    {
+      "id": "salivary-amylase",
+      "title": "Salivary amylase",
+      "line": "Cuts starch; not protein.",
+      "status": "unchecked",
+      "src": []
+    },
+    {
+      "id": "bile-salts",
+      "title": "Bile salts (not an enzyme)",
+      "line": "Bile salts emulsify fat; none of the protein-cutting enzymes is a bile salt.",
+      "status": "partly-checked",
+      "src": [
+        "s12"
+      ]
+    },
+    {
+      "id": "pept1",
+      "title": "PEPT1 (SLC15A1), the peptide transporter",
+      "line": "PEPT1 (SLC15A1) carries di- and tripeptides into the enterocyte, proton-coupled.",
+      "status": "partly-checked",
+      "evidence": "in vitro",
+      "src": [
+        "s3",
+        "s4",
+        "s14",
+        "s15"
+      ]
+    },
+    {
+      "id": "amino-acid-transporters",
+      "title": "Amino acid transporters",
+      "line": "B0AT1 (SLC6A19) takes up neutral amino acids at the brush border; y+LAT1 (SLC7A7) and b0,+AT are exchangers (pig review; human side not yet checked).",
+      "status": "partly-checked",
+      "src": [
+        "s13",
+        "s17",
+        "s18"
+      ]
+    },
+    {
+      "id": "egg-debate-intact-peptides",
+      "title": "Debate: how much protein crosses the wall intact",
+      "line": "Some peptides cross intact via PEPT1; many are hydrolysed first. The size of each share is contested.",
+      "status": "partly-checked",
+      "src": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "egg-stomach-wall",
+      "title": "Stomach lining: the gastric gland",
+      "line": "The stomach lining holds gland cells, each making one part of the digestive mix.",
+      "status": "partly-checked",
+      "evidence": null,
+      "more": [
+        "The stomach lining is not one kind of cell. Parietal cells make acid, chief cells make pepsinogen (the inactive form of pepsin), and hormone cells tune them.",
+        "Histamine from ECL cells (enterochromaffin-like cells) acts on the parietal cell's H2 receptor and switches on the pump. Gastrin from G cells and acetylcholine stimulate it too; somatostatin from D cells slows it (s9)."
+      ],
+      "facts": [
+        {
+          "k": "Cell types named in the sources",
+          "v": "parietal, chief, ECL, D and G cells",
+          "src": [
+            "s9",
+            "s12"
+          ]
+        },
+        {
+          "k": "What chief cells secrete",
+          "v": "pepsinogen, in response to gastrin and vagal stimulation",
+          "src": [
+            "s12"
+          ]
+        },
+        {
+          "k": "Regulation of acid",
+          "v": "histamine via H2 receptors; gastrin; acetylcholine via M3 receptors; somatostatin inhibits",
+          "src": [
+            "s9"
+          ]
+        }
+      ],
+      "src": [
+        "s9",
+        "s12"
+      ],
+      "links": [
+        "egg-stomach-cell",
+        "egg-stomach-molecule",
+        "pepsin"
+      ],
+      "unknown": [
+        "Gland shape, depth and cell numbers in humans: not read in this pass."
+      ]
+    },
+    {
+      "id": "egg-stomach-cell",
+      "title": "Parietal cell and its proton pump",
+      "line": "The parietal cell pumps hydrogen ions into the stomach against a steep gradient, spending ATP, through a protein called the H+/K+-ATPase.",
+      "status": "partly-checked",
+      "evidence": "in vitro",
+      "more": [
+        "The pump is a membrane protein. Its large alpha subunit (about 100 kDa) couples ion movement to splitting ATP; the small beta subunit helps it assemble (s9). ",
+        "Pump cycle (Post-Albers scheme): E1, E1P, E2P, E2. The pump flips its binding site between the inside and the outside and changes its affinity for H+ and K+ at each step (s10). In this notation P means phosphorylated (the standard meaning for P-type pumps; the phosphate is added from ATP).",
+        "How many ions per ATP is debated: 2 H+ and 2 K+, or 1 and 1 (s11). The 1:1 model fits kinetics and simulation; it is a model, not a direct count."
+      ],
+      "facts": [
+        {
+          "k": "Pump",
+          "v": "H+/K+-ATPase; H+ out, K+ in; ATP split once per cycle",
+          "src": [
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "k": "Subunits",
+          "v": "alpha (about 100 kDa, probably 10 membrane helices) plus beta",
+          "src": [
+            "s9"
+          ]
+        },
+        {
+          "k": "Stoichiometry",
+          "v": "2H+/2K+/ATP or 1H+/1K+/ATP: debated; s11 uses 1:1:1",
+          "src": [
+            "s11"
+          ]
+        },
+        {
+          "k": "Drugs",
+          "v": "tegoprazan and the potassium-competitive acid blockers (P-CABs) bind the luminal cavity",
+          "src": [
+            "s11"
+          ]
+        }
+      ],
+      "src": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "links": [
+        "egg-stomach-wall",
+        "egg-stomach-molecule"
+      ],
+      "test": {
+        "hypothesis": "The pump's ATP splitting rises with extracellular K+ up to a point, then falls at high K+ (a second, inhibitory K+ site), as the 1:1:1 model predicts.",
+        "procedure": "Membrane vesicles from gastric tissue (the kind of preparation used in s10), ATPase activity measured as released inorganic phosphate at pH 7.0 across a range of K+ concentrations, with and without the known inhibitor SCH28080 (named in s10's procedures).",
+        "controls": {
+          "untreated": {
+            "what": "Vesicles with K+ at the lowest tested concentration (baseline)",
+            "why": "Gives the activity without K+ stimulation."
+          },
+          "negative": {
+            "what": "Same vesicles with no ATP",
+            "why": "No energy source, so activity should be near zero; shows the signal is ATP-dependent."
+          },
+          "positive": {
+            "what": "SCH28080, a known H+/K+-ATPase inhibitor",
+            "why": "Activity must fall; shows the assay responds to the pump's inhibitor."
+          }
+        },
+        "readout": "Inorganic phosphate released per milligram protein per minute.",
+        "ifRight": "Activity rises with K+, then falls at high K+ (non-Michaelis-Menten curve).",
+        "ifWrong": "Activity rises monotonically with K+; the inhibitory site is not needed.",
+        "cost": "About 2 weeks in a lab that prepares membranes and runs ATPase assays. Not a home test."
+      },
+      "unknown": [
+        "How many pumps each parietal cell carries and the energy budget: not read in this pass.",
+        "Which atoms carry the H+ across: debated between proton jumping and hydronium transfer (cited in s11)."
+      ]
+    },
+    {
+      "id": "egg-stomach-molecule",
+      "title": "Pepsin: an aspartic protease that cuts before bulky side chains",
+      "line": "Pepsin cuts protein chains at bonds next to phenylalanine or leucine, and it works only in acid.",
+      "status": "partly-checked",
+      "evidence": "in vitro",
+      "more": [
+        "Pepsin is an aspartic protease (s5 title): the term means its catalytic site is built around aspartate residues that split a peptide bond with a water molecule. Which residues in human pepsin do this is not read yet.",
+        "It is made as pepsinogen. The prosegment sits in the active site and blocks it; acid removes it, and the enzyme then cuts (s5 abstract). Pepsin is active near pH 2 and goes inactive above about pH 4 (s12).",
+        "The P1 rule: the residue just before the cut is P1. Phenylalanine or leucine at P1 raises cutting above 40% in porcine pepsin; histidine, lysine, arginine or proline at P1 block it (s12, citing ref. 38, not yet read)."
+      ],
+      "facts": [
+        {
+          "k": "Class",
+          "v": "aspartic protease (gastric aspartic proteinase)",
+          "src": [
+            "s5"
+          ]
+        },
+        {
+          "k": "Working pH",
+          "v": "about 2; inactive at pH 4.0 to 6.5",
+          "src": [
+            "s12"
+          ]
+        },
+        {
+          "k": "Cut preference (porcine)",
+          "v": "Phe or Leu at P1 more than 40%; His, Lys, Arg or Pro at P1 prevent cutting",
+          "src": [
+            "s12"
+          ]
+        }
+      ],
+      "src": [
+        "s5",
+        "s12"
+      ],
+      "links": [
+        "pepsin",
+        "egg-stomach-cell"
+      ],
+      "test": {
+        "hypothesis": "At pH 2, pepsin cuts a model peptide after a phenylalanine or leucine faster than after a lysine.",
+        "procedure": "Four synthetic peptides identical except for the residue at P1 (Phe, Leu, Lys, Arg), digested with pepsin at pH 2.0, sampled over time, fragments measured by HPLC or mass spectrometry.",
+        "controls": {
+          "untreated": {
+            "what": "Each peptide at pH 2 with no pepsin",
+            "why": "Shows the peptide itself is stable."
+          },
+          "negative": {
+            "what": "Pepsin at pH 5.5 (inside the inactive band of s12)",
+            "why": "Inactive enzyme should cut nothing."
+          },
+          "positive": {
+            "what": "A standard pepsin substrate with Phe at P1, chosen from the primary paper once read (ref. 38 of s12)",
+            "why": "Known to be cut; confirms the enzyme is active."
+          }
+        },
+        "readout": "Fraction of intact peptide over time (HPLC peak area or mass spectrometry).",
+        "ifRight": "Phe and Leu peptides cut fastest; Lys and Arg peptides slowest.",
+        "ifWrong": "No difference by P1 residue; the rule in s12 does not hold for this substrate set.",
+        "cost": "A few days on HPLC or mass spectrometry. Lab only."
+      },
+      "unknown": [
+        "Active-site residues of human pepsin (the UniProt record is not read yet).",
+        "The primary paper behind the P1 rule (ref. 38 of s12)."
+      ]
+    },
+    {
+      "id": "egg-smallint-wall",
+      "title": "Villus: the finger of gut lining",
+      "line": "A villus is a finger-shaped fold of the small intestine lining; its surface cells carry the enzymes and transporters that finish digestion.",
+      "status": "partly-checked",
+      "evidence": null,
+      "more": [
+        "Villi are the fingers of the lining. Their surface cells (enterocytes) carry microvilli, the brush border: a dense forest of membrane projections where enzymes sit, so cutting happens next to the surface that absorbs (s12).",
+        "Lactase, the enzyme that splits milk sugar, is found at the villus tips. When injury blunts the villi, lactase is lost from the tips (s12). So the tips carry enzymes that are easy to lose when the lining is damaged."
+      ],
+      "facts": [
+        {
+          "k": "Brush border",
+          "v": "microvilli on enterocyte surface; enzymes anchored there, some shed in vesicles near the tips",
+          "src": [
+            "s12"
+          ]
+        },
+        {
+          "k": "Lactase",
+          "v": "highest in human jejunum; at the villus tips",
+          "src": [
+            "s12"
+          ]
+        }
+      ],
+      "src": [
+        "s12"
+      ],
+      "links": [
+        "egg-smallint-cell",
+        "egg-smallint-molecule",
+        "enteropeptidase"
+      ],
+      "unknown": [
+        "Villus height, number per square centimetre and cell turnover: not in the sources read.",
+        "Where the egg peptides go relative to the villus tips: open."
+      ]
+    },
+    {
+      "id": "egg-smallint-cell",
+      "title": "Enterocyte surface: the brush border",
+      "line": "Each absorbing cell is covered in microvilli that hold brush-border enzymes right next to the transporters.",
+      "status": "partly-checked",
+      "evidence": "in vitro",
+      "more": [
+        "The enterocyte's top surface (apical side) faces the gut contents. Its microvilli hold the brush-border enzymes: aminopeptidase N, dipeptidyl-peptidase-4 and enteropeptidase (s12, s7).",
+        "Aminopeptidase N is an N-terminal exopeptidase: it cuts one residue off the free end of a peptide. In a pig model it is more than half of the peptidase activity in the jejunum (s12). DPP-4 removes a dipeptide when the second residue is alanine, proline or serine.",
+        "PEPT1 (SLC15A1) sits in the same apical membrane and takes dipeptides and tripeptides in (s3, s14, s15)."
+      ],
+      "facts": [
+        {
+          "k": "Aminopeptidase N",
+          "v": "N-terminal exopeptidase; large share of jejunal peptidase activity in pig",
+          "src": [
+            "s12"
+          ]
+        },
+        {
+          "k": "DPP-4",
+          "v": "removes dipeptide when penultimate residue is Ala, Pro or Ser",
+          "src": [
+            "s12"
+          ]
+        },
+        {
+          "k": "Enteropeptidase",
+          "v": "brush-border; converts trypsinogen to trypsin",
+          "src": [
+            "s7",
+            "s12"
+          ]
+        }
+      ],
+      "src": [
+        "s7",
+        "s12",
+        "s3",
+        "s14"
+      ],
+      "links": [
+        "egg-smallint-wall",
+        "egg-smallint-molecule",
+        "aminopeptidase-n",
+        "dipeptidyl-peptidase-4"
+      ],
+      "unknown": [
+        "The fraction of protein cut at the brush border versus in the lumen, for egg specifically: open."
+      ]
+    },
+    {
+      "id": "egg-smallint-molecule",
+      "title": "PEPT1: the proton-coupled peptide carrier",
+      "line": "PEPT1 is a 12-helix membrane protein that carries a dipeptide into the cell together with a proton.",
+      "status": "partly-checked",
+      "evidence": "in vitro",
+      "more": [
+        "PEPT1 (SLC15A1) belongs to the major facilitator fold: 12 membrane helices, with an extracellular loop between helices 9 and 10 (s14). It is proton-coupled: a proton moves with the peptide (title of s14; s15).",
+        "In a molecular dynamics simulation of a dipeptide-bound peptide transporter, an aspartate in helix 7 stays protonated, and two pairs of residues act as gates at the outer and inner ends; the pairs open and close as the carrier flips (s15). That is a computer model, not a measurement.",
+        "Why it matters: peptides cross the gut wall intact in cell and mouse experiments (s3, s4), but how much goes intact versus cut first is debated (debate card)."
+      ],
+      "facts": [
+        {
+          "k": "Gene",
+          "v": "SLC15A1",
+          "src": [
+            "s15"
+          ]
+        },
+        {
+          "k": "Fold",
+          "v": "12 membrane helices, major facilitator superfamily",
+          "src": [
+            "s14"
+          ]
+        },
+        {
+          "k": "Coupling",
+          "v": "proton-coupled; protonated Asp316 in helix 7 in the simulation",
+          "src": [
+            "s14",
+            "s15"
+          ]
+        }
+      ],
+      "src": [
+        "s3",
+        "s4",
+        "s14",
+        "s15"
+      ],
+      "links": [
+        "pept1",
+        "egg-debate-intact-peptides",
+        "egg-smallint-cell"
+      ],
+      "test": {
+        "hypothesis": "PEPT1 uptake of a dipeptide into Caco-2 cells is faster at outside pH 6.0 than at pH 7.4, because the proton gradient drives it.",
+        "procedure": "Caco-2 monolayers (a human gut cell line grown on filters) in transport buffer with a labelled dipeptide (Gly-Sar, which s4 used as a PEPT1 competitor); uptake measured over 30 to 60 minutes at pH 6.0 and pH 7.4 outside. Whether Gly-Sar is hydrolysed in these cells must be checked before the run.",
+        "controls": {
+          "untreated": {
+            "what": "Both sides at pH 7.4 (no proton gradient)",
+            "why": "Baseline uptake without the gradient."
+          },
+          "negative": {
+            "what": "Incubation at 4 degrees C",
+            "why": "Slows or stops active transport; uptake should fall sharply."
+          },
+          "positive": {
+            "what": "Gly-Sar at pH 6.0 with excess unlabelled peptide as a competitor",
+            "why": "Competition should cut the labelled uptake, showing it goes through PEPT1."
+          }
+        },
+        "readout": "Labelled counts (or LC-MS) inside cells per well protein at 30 minutes.",
+        "ifRight": "pH 6.0 uptake several-fold above pH 7.4; 4 degrees C near zero.",
+        "ifWrong": "No pH effect: the uptake is not PEPT1-driven or the gradient is not the driver. Check tight-junction leak (s4 used cytochalasin-D to test this).",
+        "cost": "About 2 weeks in a cell lab; no animals. Lab only."
+      },
+      "unknown": [
+        "Protons per transport cycle: not in the sources read.",
+        "Whether the simulation's species matches human PEPT1 exactly: not stated in the passages read."
+      ]
+    }
+  ],
+  "gaps": [
+    "Cards for trypsin and the full protein-enzyme cards are owned by the protein agent; here the entries are links with status and sources only.",
+    "Mouth and colon journey stops are not yet source-checked.",
+    "Ref. 38 of s12 (pepsin cut rule) and the 1998 pepsinogen paper (s5, full text) are the two main unread primaries for the stomach.",
+    "The s2 (ileostomy) comparison remains the one the brief describes; s1 is healthy volunteers."
+  ],
+  "unchecked": [
+    "Mouth: saliva pH and transit time (not read in this pass).",
+    "Colon: species and fermentation products (not read in this pass).",
+    "Stomach: fed-stomach pH for this meal; egg-specific emptying time; ovalbumin bond-level effect of acid (abstract only, s19, no open full text).",
+    "Small intestine: duodenal bicarbonate pH; time to absorb most protein; human-specific cut preferences of chymotrypsin, elastase and carboxypeptidases; b0,+AT gene symbol to confirm in UniProt.",
+    "Pepsin: active-site residues of human pepsin; the primary paper behind the P1 rule (ref. 38 of s12)."
+  ],
+  "searched_and_not_found": [
+    "2026-12-29 full-text pass: Europe PMC by DOI for s1, s2, s3, s19 (not indexed or not open); s5 PMC record has no body; s4 and s8 to s16 full text fetched.",
+    "2026-12-29: Europe PMC, 3 queries on ovalbumin with acid, pepsin and heat: no open primary beyond s19; secondary egg review PMC13762729 only."
+  ],
+  "fulltext_pass": "2026-12-29: FULL = all body text read (introduction to conclusions, methods and results) excluding reference lists and supplements. Pass log: fetch/journey-full/reads.tsv"
+}

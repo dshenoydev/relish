@@ -1,0 +1,201 @@
+{
+  "slug": "surprises-from-the-lab",
+  "strips": {
+    "plan.0": {
+      "title": "Set a bedtime",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_calendar",
+              "name": "weeknights",
+              "label": "Mon",
+              "mark": "✓"
+            },
+            {
+              "o": "bed",
+              "name": "bedtime"
+            }
+          ],
+          "cap": "Pick a **weeknight bedtime**"
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_phone",
+              "name": "before bed",
+              "title": "Alarm",
+              "icon": "alarm"
+            },
+            {
+              "o": "bed",
+              "name": "then bed"
+            }
+          ],
+          "cap": "**Alarm thirty minutes before** bed",
+          "arrows": [
+            [
+              130,
+              188
+            ]
+          ],
+          "done": true
+        }
+      ]
+    },
+    "plan.1": {
+      "title": "Front of the shelf",
+      "frames": [
+        {
+          "k": "place",
+          "where": "shelf",
+          "cap": "**Fruit or roasted chana at the front**",
+          "items": [
+            {
+              "o": "banana",
+              "name": "fruit"
+            },
+            {
+              "o": "apple",
+              "name": "fruit"
+            },
+            {
+              "o": "jar",
+              "name": "roasted chana",
+              "label": "Chana"
+            },
+            {
+              "o": "orange",
+              "name": "fruit"
+            }
+          ],
+          "done": true
+        }
+      ]
+    },
+    "plan.2": {
+      "title": "Add one walk",
+      "frames": [
+        {
+          "k": "wait",
+          "minutes": 10,
+          "big": "10 min",
+          "cap": "Add one **10-minute walk**",
+          "show": {
+            "o": "person",
+            "name": "walk",
+            "pose": "walk"
+          },
+          "done": true
+        }
+      ]
+    },
+    "s0.3": {
+      "title": "Eating surprises",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_plate",
+              "name": "100 g at once",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.8
+                }
+              ]
+            },
+            {
+              "o": "c_plate",
+              "name": "vs 25 g",
+              "parts": [
+                {
+                  "food": "protein",
+                  "frac": 0.2
+                }
+              ]
+            }
+          ],
+          "cap": "A big protein meal **isn't wasted**"
+        }
+      ]
+    },
+    "s1.2": {
+      "title": "Not 10,000 steps",
+      "frames": [
+        {
+          "k": "swap",
+          "out": {
+            "o": "c_notebook",
+            "title": "Steps",
+            "lines": [
+              "10,000"
+            ],
+            "name": "10,000"
+          },
+          "in": [
+            {
+              "o": "shoe",
+              "name": "under 60|8,000–10,000"
+            },
+            {
+              "o": "shoe",
+              "name": "60 and over|6,000–8,000"
+            }
+          ],
+          "cap": "Lower death risk **levels off** around here",
+          "join": ""
+        }
+      ]
+    },
+    "s2.0": {
+      "title": "Sleep and habits",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bed",
+              "name": "Sunday|lie-in",
+              "cross": true
+            },
+            {
+              "o": "c_calendar",
+              "name": "short nights|again",
+              "label": "Mon",
+              "mark": "✓"
+            }
+          ],
+          "cap": "A Sunday lie-in **doesn't repay the week**"
+        }
+      ]
+    },
+    "s3.0": {
+      "title": "How sure are we",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "c_notebook",
+              "name": "trials",
+              "title": "Trial",
+              "lines": [
+                "assigned",
+                "by chance"
+              ]
+            },
+            {
+              "o": "shoe",
+              "name": "steps: a link,|not proof"
+            }
+          ],
+          "cap": "Trials test; **step counts only link**"
+        }
+      ]
+    }
+  }
+}

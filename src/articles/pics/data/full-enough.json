@@ -1,0 +1,53 @@
+{
+  "slug": "full-enough",
+  "strips": {
+    "plan.0": {
+      "title": "Fork down halfway, then sip water",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "plate", "fill": "#E7A24C", "name": "halfway through" } ], "cap": "Halfway through, **put the fork down**." },
+        { "k": "scene", "items": [ { "o": "waterbottle", "name": "sip some water", "tick": true } ], "done": true, "cap": "Then **sip some water**." }
+      ]
+    },
+    "plan.1": {
+      "title": "Ask someone a question between bites",
+      "frames": [
+        { "k": "talk", "say": "Ask them|a question?", "cap": "Eat with someone and **ask them a question**." },
+        { "k": "scene", "items": [ { "o": "plate", "fill": "#E7A24C", "name": "between bites" } ], "done": true, "cap": "Ask it **between bites**." }
+      ]
+    },
+    "plan.2": {
+      "title": "Past full? Next meal is normal",
+      "frames": [
+        { "k": "scene", "arrows": [[130, 190]], "items": [ { "o": "plate", "fill": "#C98A2E", "name": "ate past full" }, { "o": "plate", "fill": "#E7C587", "name": "a normal one", "tick": true } ], "done": true, "cap": "Ate past full? Next meal: **a normal one, not smaller**." }
+      ]
+    },
+    "s0.1": {
+      "title": "Walk, talk, laugh: near enough",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "plate", "fill": "#E7A24C", "name": "fork down" }, { "o": "waterbottle", "name": "sip water" } ], "cap": "Fork down. **Sip some water.**" },
+        { "k": "talk", "say": "Walk? Talk?|Laugh easily?", "reply": "Yes: near enough", "done": true, "cap": "Can you **walk, talk and laugh easily**? Then you're near enough." }
+      ]
+    },
+    "s1.3": {
+      "title": "Slow down: less eaten, not hungrier",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "plate", "fill": "#E7A24C", "name": "eat slower", "tick": true } ], "cap": "Better backed: **slow down**." },
+        { "k": "talk", "say": "Slower meant|eating less.", "done": true, "cap": "Slower meant **less eaten**, not hungrier later." }
+      ]
+    },
+    "s2.0": {
+      "title": "Start with water and a protein",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "waterbottle", "name": "water first", "tick": true } ], "cap": "**Water first**, then something with protein." },
+        { "k": "scene", "items": [ { "o": "bowl", "fill": "dal", "name": "dal" }, { "o": "legumes", "name": "chana chaat" } ], "join": "or", "done": true, "cap": "**Dal or chana chaat**, then the rest." }
+      ]
+    },
+    "s2.1": {
+      "title": "Write an if-then card",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "card", "title": "If-then", "name": "if racing, then fork down" } ], "cap": "Write an **if-then card** for when you notice racing." },
+        { "k": "talk", "say": "Can I ask you|something?", "done": true, "cap": "Then **ask someone a question**." }
+      ]
+    }
+  }
+}

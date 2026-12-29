@@ -9,6 +9,7 @@ import {
   food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, zoneOf, zoneFill, uid,
 } from "./lib.js";
 import { canListen, useSpeech, useTween, useReducedMotion } from "./hooks.js";
+import { usePortion } from "./PortionBar.jsx";
 import { HepView, MacroMap } from "./Views.jsx";
 import { combosOn, combine, splitDish } from "./combos.js";
 import Category, { GROUP_KEYS, groupName } from "./Category.jsx";
@@ -217,7 +218,6 @@ function Composer({ onStartDrag, onAddFood, inputRef, plateNow, replaceItems, ad
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAddFood(f.k, e.currentTarget); setText(""); } }}>
                   <FoodIcon k={f.k} size={34} />
                   <span className="bp-result-t">{f.name}<small>{describe(f, d)} · {fmt(itemEnergy({ k: f.k, ...d }))} kcal{c ? ` · ${c.label}` : ""}</small></span>
-                  <span className="bp-result-drag" aria-hidden="true"><W real="Drag or tap" cozy="Drag me!" /></span>
                 </button>
               </li>
             );
@@ -275,6 +275,7 @@ function webglOk() { try { const c = document.createElement("canvas"); return !!
 function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, setName, over, combos, pairing, merge, onCombine, apiRef, onAdd }) {
   const [cat, setCat] = useState(null);             // the opened part of the plate
   const [aside, setAside] = useState(() => new Set());   // sections the reader set aside (a plate without dairy-free fruit, say): the rest can still unlock
+  const portion = usePortion();                          // the reader's portion (PortionBar.jsx): how much counts as enough
   const [unlockedMsg, setUnlockedMsg] = useState(false);
   const world = useWorld();
   const reduceMotion = useReducedMotion();
@@ -319,7 +320,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   useEffect(() => { if (ready) apiRef.current?.still(reduceMotion); }, [ready, reduceMotion, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.open(cat); }, [ready, cat, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.onUnlock((on) => setUnlockedMsg(on)); }, [ready, apiRef]);
-  useEffect(() => { if (ready) { const z = zoneFill(plate.items); apiRef.current?.fill(z.enough, aside, z.roomy); } }, [ready, plate.items, aside, apiRef]);
+  useEffect(() => { if (ready) { const z = zoneFill(plate.items, portion.scale); apiRef.current?.fill(z.enough, aside, z.roomy, z.levels); } }, [ready, plate.items, aside, apiRef, portion.scale]);
   const toggleAside = useCallback((k) => setAside((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; }), []);
   useEffect(() => { if (!unlockedMsg) return undefined; const t = setTimeout(() => setUnlockedMsg(false), 6000); return () => clearTimeout(t); }, [unlockedMsg]);
   // which part of the plate is under a screen point: a section of the circle, or one of the things standing beside it
@@ -357,7 +358,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         <PlateZones items={plate.items} open={cat} onOpen={(k) => openCat(cat === k ? null : k)} />
         <div className="bp-plate-well" aria-hidden="true" />
         {!plate.items.length && (
-          <p className="bp-empty"><W real="Drag foods here, or type and press Enter" cozy="Drop yummy things here!" /></p>
+          <p className="bp-empty"><span><W real="Drag foods here" cozy="Drop yummy things here!" /></span></p>
         )}
         {plate.items.map((it) => {
           const f = food(it.k);
@@ -383,7 +384,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         })}
       </div>
       <div className="bp-explore" role="group" aria-label="Open a part of the plate">
-        <span><W real="Tap a part of the plate, or:" cozy="Poke the plate, or pick:" /></span>
+        <span><W real="Or pick a part:" cozy="Or pick a part:" /></span>
         {GROUP_KEYS.map((k) => <button key={k} type="button" className={"bp-3d-btn bp-x-" + k} aria-haspopup="dialog" aria-expanded={cat === k} onClick={() => openCat(cat === k ? null : k)}>{groupName(k)}</button>)}
       </div>
       <p className={"bp-unlock" + (unlockedMsg ? " is-on" : "")} role="status">{unlockedMsg ? <W real="Every part of the plate has enough. It unlocked." cozy="Every slab is happy! The plate unlocked!" /> : ""}</p>
@@ -404,8 +405,6 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
           ))}
         </ul>
       )}
-      {combos.length > 0 && <p className="bp-note bp-combo-tip"><W real="Sparkling foods make a dish: hold one and drop it on a glowing partner, or say “combine them”."
-        cozy="Sparkly foods go together! Hold one, drop it on a glowing buddy, or say “combine them”." /></p>}
     </div>
   );
 }
@@ -541,7 +540,7 @@ function Tally({ t, items, showEnergy, setShowEnergy, ticker, count, mic }) {
           <span className="bp-bigmic-t">
             {mic.on ? <W real="Listening… tap to stop" cozy="I'm listening! Tap to stop" />
               : <W real="Say your plate out loud" cozy="Tap and tell me what's on your plate!" />}
-            <small>{mic.on ? "Say “that's all” when you're done" : "“One cup rice, a bowl of dal… no, I meant rajma”"}</small>
+            {mic.on && <small>Say “that's all” when you're done</small>}
           </span>
         </button>
       )}

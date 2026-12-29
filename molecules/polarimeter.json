@@ -1,0 +1,164 @@
+{
+ "id": "polarimeter",
+ "term": "Polarimeter",
+ "aliases": [
+  "polarimeters",
+  "polarimetry instrument"
+ ],
+ "kind": "body",
+ "short": "An instrument that measures how far a sample turns the plane of polarized light, which reveals its handedness and concentration.",
+ "why": "A polarimeter reads the turn without taking the sample apart. For a pure chiral substance, the size of the turn gives its concentration.",
+ "how": "A polariser lets through light vibrating in one plane. A [[chiral|chiral]] sample turns that plane as the light passes. The analyser is then turned until the field goes dark again, and the angle it turns is the reading, the optical rotation.",
+ "elsewhere": "Polarized sunglasses use the same filter idea to cut glare; a polarimeter adds a sample that turns the light.",
+ "terms": [
+  "polarized-light",
+  "chiral"
+ ],
+ "sources": [
+  {
+   "label": "Wikipedia: Polarimeter (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Polarimeter",
+   "read": "PART",
+   "quote": "A polarimeter is a scientific instrument used to measure optical rotation: the angle of rotation caused by passing linearly polarized light through an optically active substance.",
+   "cache": "sources-cache/wiki-Polarimeter.txt"
+  },
+  {
+   "label": "Wikipedia: Polarimeter (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Polarimeter",
+   "read": "PART",
+   "quote": "With a known concentration of a sample, polarimeters may also be applied to determine the specific rotation when characterizing a new substance.",
+   "cache": "sources-cache/wiki-Polarimeter.txt"
+  },
+  {
+   "label": "Wikipedia: Polarimeter (plain-text extract)",
+   "href": "https://en.wikipedia.org/wiki/Polarimeter",
+   "read": "PART",
+   "quote": "defined as the optical rotation α at a path length l of 1 dm, a concentration c of 10 g/L",
+   "cache": "sources-cache/wiki-Polarimeter.txt"
+  }
+ ],
+ "links": [],
+ "picture": {
+  "kind": "image",
+  "src": "media/polarimeter/relish-drawing-polarimeter.svg",
+  "alt": "Relish drawing: light passes a polariser, then a sample that turns its plane, then an analyser turned to match.",
+  "credit": "Relish drawing (made for Relish; no third-party image used)",
+  "licence": "Relish's own drawing; all rights with Relish",
+  "page": "n/a: Relish's own drawing",
+  "computed": false,
+  "parts": [
+   {
+    "label": "Optical activity",
+    "card": "optical-activity"
+   },
+   {
+    "label": "Polarized light",
+    "card": "polarized-light"
+   }
+  ]
+ },
+ "depth": {
+  "status": "new",
+  "layers": [
+   {
+    "id": "what",
+    "title": "What it is",
+    "skim": "A polarimeter measures the angle by which a sample turns polarized light.",
+    "body": [
+     "The source's definition: an instrument that measures optical rotation, the angle through which [[polarized-light|linearly polarized light]] is turned by an optically active sample.",
+     "Specific rotation is the standard number built from that angle, for a set path length and concentration."
+    ],
+    "refs": [
+     0,
+     1
+    ],
+    "media": [
+     {
+      "kind": "image",
+      "src": "media/polarimeter/relish-drawing-polarimeter.svg",
+      "alt": "Relish drawing: light passes a polariser, then a sample that turns its plane, then an analyser turned to match.",
+      "credit": "Relish drawing (made for Relish; no third-party image used)",
+      "licence": "Relish's own drawing; all rights with Relish",
+      "page": "n/a: Relish's own drawing",
+      "computed": false,
+      "caption": "Relish drawing: the light path through a polariser, a sample, and an analyser."
+     }
+    ]
+   },
+   {
+    "id": "why",
+    "title": "Why it is so",
+    "skim": "The sample's molecules turn the plane because their shape is one-handed.",
+    "body": [
+     "The turn is a property of chiral molecules, so the size of the turn tracks how much chiral material is present.",
+     "The mechanism of the molecular turn is covered in the optical-activity card; here we only read the angle."
+    ],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "id": "where",
+    "title": "Where it turns up",
+    "skim": "Sugar syrup makers and chemistry labs use this instrument.",
+    "body": [
+     "Labs use it to check that a batch of one-handed drug or sugar is as pure as claimed.",
+     "Food use for sugar syrups is general practice; not stated in the sources here."
+    ],
+    "refs": [
+     1
+    ]
+   },
+   {
+    "id": "if-different",
+    "title": "If it were different",
+    "skim": "If sample molecules did not turn light, the instrument would read zero for every material.",
+    "body": [
+     "Mixtures of two hands would be impossible to tell apart, since each hand's turn would cancel the other.",
+     "No quick test for handedness would exist."
+    ],
+    "refs": [
+     0,
+     1
+    ]
+   }
+  ],
+  "numbers": [
+   {
+    "what": "Path length in the standard specific-rotation definition",
+    "value": 1,
+    "unit": "decimetre (dm)",
+    "conditions": "standard definition",
+    "ref": 2,
+    "quote": "defined as the optical rotation α at a path length l of 1 dm"
+   },
+   {
+    "what": "Concentration in the standard specific-rotation definition",
+    "value": 10,
+    "unit": "grams per litre",
+    "conditions": "standard definition",
+    "ref": 2,
+    "quote": "a concentration c of 10 g/L"
+   }
+  ],
+  "chartData": [],
+  "notKnown": [
+   {
+    "text": "not stated in Wikipedia: Polarimeter, the sugar concentrations read on a real instrument.",
+    "searched": "sources-cache/wiki-Polarimeter.txt"
+   }
+  ],
+  "needs": [],
+  "check": {
+   "by": "check-round-slice-01 (second reader)",
+   "date": "2026-12-26",
+   "verdict": "pass with fixes",
+   "fixes": [
+    "HOW: the analyser is turned to dark (extinction), not to 'light passes again' (the source describes the analyser turned until the field appears dark); SKIM: removed 'drugs' and 'flavour makers', not in the source; terms: added chiral"
+   ],
+   "open": [
+    "'Labs use it to check ... one-handed drug' is general knowledge, not in the saved text"
+   ]
+  }
+ }
+}

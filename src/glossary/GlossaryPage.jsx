@@ -1,4 +1,4 @@
-// /glossary — every word Relish underlines, with what it means and what it implies (src/content/glossary.json).
+// /glossary — every word Relish underlines, with what it means and its key idea (src/content/glossary.json).
 // v2 (docs/v2-plan.md): at most 6 entities in the first viewport: the top bar, one search box, one kind filter (a tab
 // row, data-group), the first terms and "Show all". Page copy has both worlds' words; the entries are as written.
 import Figure from "./figures.jsx";
@@ -81,7 +81,7 @@ export default function GlossaryPage() {
       <PageHead icon="book" kicker={{ real: "Glossary", cozy: "Word helper" }}
         title={{ real: "Words, decoded", cozy: "Big words, made friendly" }}
         lede={{
-          real: `${ENTRIES.length} terms used on Relish: what each one means, and what it implies.`,
+          real: `${ENTRIES.length} terms used on Relish: what each one means, and its key idea.`,
           cozy: `${ENTRIES.length} words you'll bump into on Relish, what they mean, and what they quietly hint at.`,
         }} />
       <main className="gl-main">
@@ -102,9 +102,7 @@ export default function GlossaryPage() {
           ))}
         </div>
         <p className="gl-count" aria-live="polite">
-          {all
-            ? <W real={`All ${list.length} terms, A to Z`} cozy={`All ${list.length} words, A to Z`} />
-            : <W real={`${list.length} of ${ENTRIES.length} terms`} cozy={`${list.length} of ${ENTRIES.length} words`} />}
+          {!all && <W real={`${list.length} of ${ENTRIES.length} terms`} cozy={`${list.length} of ${ENTRIES.length} words`} />}
         </p>
         {list.length === 0 && <p className="gl-empty"><W real="No term matches that. Try a shorter search." cozy="No word matches that yet. Try a shorter search." /></p>}
         <MoreList key={kind + "|" + q} className="gl-list" items={list} initial={FIRST}

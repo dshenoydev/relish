@@ -1,0 +1,264 @@
+{
+ "slug": "mehmaan-aa-gaye",
+ "strips": {
+  "plan.0": {
+   "title": "Time the food",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Food out: **set a phone timer**; 1 hour if very hot",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "serve",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        }
+       ]
+      },
+      {
+       "o": "c_phone",
+       "title": "Timer",
+       "lines": [
+        "2 hours",
+        "1 very hot"
+       ],
+       "icon": "timer"
+      }
+     ],
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Box it first",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Split big pots into **shallow boxes**",
+     "items": [
+      {
+       "o": "pot",
+       "name": "biryani|and dal",
+       "fill": "dal"
+      },
+      {
+       "o": "c_box",
+       "name": "shallow",
+       "label": "Dal"
+      },
+      {
+       "o": "c_box",
+       "name": "shallow",
+       "label": "Biryani"
+      }
+     ],
+     "arrows": [
+      [
+       100,
+       128
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Then** sit down with chai",
+     "items": [
+      {
+       "o": "person",
+       "name": "sit",
+       "pose": "sit"
+      },
+      {
+       "o": "teacup",
+       "name": "then chai"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Freezer insurance",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "This weekend, **freeze for next time**",
+     "items": [
+      {
+       "o": "paratha",
+       "name": "parathas"
+      },
+      {
+       "o": "c_box",
+       "name": "2 boxes|of dal",
+       "label": "Dal"
+      },
+      {
+       "o": "freezer",
+       "name": "freezer"
+      }
+     ],
+     "arrows": [
+      [
+       196,
+       232
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Time the food",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**2 hours** out; **1 hour** above 90°F",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Timer",
+       "lines": [
+        "2 hours"
+       ],
+       "icon": "timer",
+       "name": "food out"
+      },
+      {
+       "o": "thermometer",
+       "label": "90°F",
+       "name": "hotter?"
+      },
+      {
+       "o": "c_phone",
+       "title": "Timer",
+       "lines": [
+        "1 hour"
+       ],
+       "icon": "timer",
+       "name": "very hot"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Cold enough",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Fridge at **40°F or below**",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "shallow|box",
+       "label": "Food"
+      },
+      {
+       "o": "fridge",
+       "name": "40°F or|below"
+      }
+     ],
+     "arrows": [
+      [
+       130,
+       190
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Feed guests, and you",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Freezer raid: **that's a dinner**",
+     "items": [
+      {
+       "o": "freezer",
+       "name": "freezer|raid"
+      },
+      {
+       "o": "c_plate",
+       "name": "dinner",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "roti",
+         "frac": 0.25
+        },
+        {
+         "food": "curd",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       100,
+       185
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "An evening only",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Tomorrow: **normal breakfast**, no fasting",
+     "items": [
+      {
+       "o": "moon",
+       "name": "big evening"
+      },
+      {
+       "o": "sun",
+       "name": "morning"
+      },
+      {
+       "o": "c_plate",
+       "name": "normal|breakfast",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.25
+        },
+        {
+         "food": "fruit",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       90,
+       126
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

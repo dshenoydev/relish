@@ -1,0 +1,211 @@
+{
+ "slug": "three-months-later",
+ "strips": {
+  "plan.0": {
+   "title": "Pick one breakfast",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.4
+        },
+        {
+         "food": "fruit",
+         "frac": 0.3
+        }
+       ],
+       "name": "one breakfast"
+      },
+      {
+       "o": "cart",
+       "name": "only what|it needs"
+      }
+     ],
+     "cap": "One breakfast; **buy only what it needs**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Same time, same spot",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "sun",
+       "name": "same time"
+      },
+      {
+       "o": "chair",
+       "name": "same spot"
+      },
+      {
+       "o": "c_calendar",
+       "label": "weekdays",
+       "mark": "repeat"
+      }
+     ],
+     "cap": "**Same time, same spot.**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "missed",
+       "mark": "a day"
+      },
+      {
+       "o": "c_calendar",
+       "label": "next day",
+       "mark": "carry on"
+      }
+     ],
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ],
+     "cap": "Missed one? **Just carry on.**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Next week: one pot",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "Sunday",
+       "mark": "next week"
+      },
+      {
+       "o": "pot",
+       "fill": "dal",
+       "flame": "on",
+       "name": "dal, rajma|or chana"
+      }
+     ],
+     "cap": "**One Sunday pot** next week.",
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "No paying back",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [],
+       "name": "skipped meals",
+       "cross": true
+      },
+      {
+       "o": "c_notebook",
+       "title": "Crash plan",
+       "lines": [],
+       "name": "crash plan",
+       "cross": true
+      },
+      {
+       "o": "dumbbell",
+       "name": "punishment|workouts",
+       "cross": true
+      }
+     ],
+     "cap": "Lost months? **Nothing to pay back.**"
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Start with one",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_notebook",
+      "title": "Whole plan",
+      "lines": [
+       "day one"
+      ]
+     },
+     "in": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.4
+        },
+        {
+         "food": "fruit",
+         "frac": 0.3
+        }
+       ],
+       "name": "one breakfast"
+      }
+     ],
+     "cap": "**One breakfast**, not the whole plan."
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "Mood matters",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "low mood|most days",
+       "pose": "sit"
+      },
+      {
+       "o": "c_calendar",
+       "label": "Low mood",
+       "mark": "2+ wks"
+      },
+      {
+       "o": "doctor",
+       "name": "talk to|a doctor"
+      }
+     ],
+     "cap": "Low most days, **2+ weeks**? Talk to a doctor"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Write one card",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "If 7:30",
+       "lines": [
+        "weekday:",
+        "breakfast",
+        "before phone"
+       ]
+      }
+     ],
+     "cap": "**Weekday 7:30: breakfast** before phone."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "slug": "microwave-only-week",
+ "strips": {
+  "plan.0": {
+   "title": "Tonight's chana bowl",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "can",
+       "label": "Chana"
+      },
+      {
+       "o": "sink",
+       "name": "rinse it"
+      }
+     ],
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ],
+     "cap": "**Rinse** the canned chana first."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "beans",
+       "name": "chana"
+      },
+      {
+       "o": "greens",
+       "name": "frozen spinach"
+      },
+      {
+       "o": "tomato",
+       "name": "tomato"
+      },
+      {
+       "o": "jar",
+       "label": "Jeera"
+      }
+     ],
+     "join": "+",
+     "cap": "Add **frozen spinach**, tomato and jeera."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_box",
+       "label": "covered"
+      },
+      {
+       "o": "microwave"
+      }
+     ],
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ],
+     "cap": "**Cover** and microwave."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "ladle",
+       "name": "stir once"
+      },
+      {
+       "o": "microwave",
+       "name": "again"
+      }
+     ],
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ],
+     "cap": "**Stir once**, microwave again.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Shop for the week",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "can",
+       "label": "Pulses"
+      },
+      {
+       "o": "can",
+       "label": "Pulses"
+      },
+      {
+       "o": "bag",
+       "label": "Frozen|sabzi"
+      },
+      {
+       "o": "bag",
+       "label": "Frozen|sabzi"
+      }
+     ],
+     "cap": "**2 cans** pulses, **2 bags** frozen sabzi.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Stand, then check",
+   "frames": [
+    {
+     "k": "wait",
+     "minutes": 2,
+     "big": "2 min",
+     "show": {
+      "o": "bowl",
+      "fill": "dal",
+      "name": "let it stand"
+     },
+     "cap": "Let it **stand 2 minutes**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "name": "steaming hot"
+      }
+     ],
+     "cap": "Check the **middle** is steaming hot.",
+     "done": true
+    }
+   ]
+  },
+  "s1.4": {
+   "title": "Cook sprouts well",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Over 65, under 5, pregnant, weak immunity: **no raw sprouts**.",
+     "items": [
+      {
+       "o": "greens",
+       "cross": true,
+       "name": "raw sprouts"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "Egg in a mug",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "mug",
+       "label": "egg"
+      },
+      {
+       "o": "microwave",
+       "name": "short bursts,|stir between"
+      }
+     ],
+     "cap": "Done when yolk and white are **firm, nothing runny**.",
+     "done": true
+    }
+   ]
+  },
+  "s0.0": {
+   "title": "Two appliances feed you",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "microwave",
+       "name": "microwave"
+      },
+      {
+       "o": "mug",
+       "label": "kettle"
+      },
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "name": "dinner"
+      }
+     ],
+     "cap": "**Microwave and kettle** feed you well."
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Beat the cold middle",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "thermometer",
+       "label": "165°F",
+       "name": "leftovers"
+      }
+     ],
+     "cap": "Reheat leftovers to **165°F**; check the middle."
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "One fallback, four plates",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "name": "chana-spinach"
+      },
+      {
+       "o": "eggs",
+       "name": "egg mug, peas"
+      },
+      {
+       "o": "can",
+       "label": "Tuna",
+       "name": "poha + tuna"
+      },
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "name": "masoor dal"
+      }
+     ],
+     "cap": "**Rotate four plates**, then repeat."
+    }
+   ]
+  }
+ }
+}

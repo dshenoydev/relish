@@ -482,7 +482,7 @@ export default function FromScratch({ onFinish }) {
           {ticket && <OrderPanel s={s} o={ORDERS.find((x) => x.id === ticket)} dispatch={dispatch} onClose={() => setTicket(null)} />}
 
           <div className="fs-kitchen" data-group="counter">
-            <h3 className="fs-h">Kitchen <small>drop food on a station to cook it; stack two things on the worktop to combine them</small></h3>
+            <h3 className="fs-h">Kitchen</h3>
             <div className="fs-surface">
               <div className="fs-rack" role="group" aria-label="Stations">
                 {stations.map((sv) => {
@@ -536,7 +536,7 @@ export default function FromScratch({ onFinish }) {
                     </button>
                   );
                 })}
-                {!s.board.length && <p className="fs-board-empty" aria-hidden="true"><W real="Drop things here. Stack one on another to combine them: water on heat, milk on microbes…" cozy="Drop stuff here, then stack two to see what happens!" /></p>}
+                {!s.board.length && <p className="fs-board-empty" aria-hidden="true"><W real="Drop things here. Stack two to combine them." cozy="Drop stuff here, then stack two to see what happens!" /></p>}
                 {held && <span className="fs-board-tap" aria-hidden="true">Tap here to put {heldName} down</span>}
                 {s.board.length > 0 && <button type="button" className="fs-board-clear" onClick={(e) => { e.stopPropagation(); dispatch({ type: "clearBoard" }); }}>Wipe</button>}
                 {s.reveal && (
@@ -556,7 +556,7 @@ export default function FromScratch({ onFinish }) {
           </div>
 
           <div className="fs-yard" data-group="yard">
-            <h3 className="fs-h">Yard <small>beds, animals and the boat</small></h3>
+            <h3 className="fs-h">Yard</h3>
             <div className="fs-beds" role="group" aria-label="Four beds">
               {s.beds.map((b, i) => {
                 const t = b.crop ? E.bedState(D, b, s.now) : null;

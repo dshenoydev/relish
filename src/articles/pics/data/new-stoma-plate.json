@@ -1,0 +1,186 @@
+{
+ "slug": "new-stoma-plate",
+ "strips": {
+  "plan.0": {
+   "title": "Get the list",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Ask your nurse for **your list**",
+     "items": [
+      {
+       "o": "person",
+       "name": "you",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "stoma nurse"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Low-fibre list,|please?"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**In writing, with an end date**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Low fibre",
+       "lines": [
+        "foods I can eat",
+        "until: ___"
+       ]
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Track in and out",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Notebook **by the sink**",
+     "items": [
+      {
+       "o": "sink"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Today",
+       "lines": [
+        "every drink",
+        "every emptying"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Do it for **two weeks**",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "2 weeks",
+       "mark": "✓"
+      },
+      {
+       "o": "glass",
+       "name": "drinks",
+       "fill": "water",
+       "level": 0.8
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "One food at a time",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Nurse says yes? **One new food**",
+     "items": [
+      {
+       "o": "doctor",
+       "name": "nurse: yes"
+      },
+      {
+       "o": "carrot",
+       "name": "one new food"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Chew slowly**",
+     "items": [
+      {
+       "o": "person",
+       "name": "chew well",
+       "pose": "sit"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "When to get urgent help",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Severe cramps with vomiting, or no output over 12 hours: urgent help**",
+     "items": [
+      {
+       "o": "person",
+       "pose": "sit",
+       "name": "cramps +|vomiting"
+      },
+      {
+       "o": "c_phone",
+       "title": "Urgent",
+       "lines": [
+        "get help"
+       ],
+       "icon": "call",
+       "name": "ER or 911"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "The first weeks",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Low fibre** while healing; nurse sets timeline",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "your nurse's",
+       "title": "Low fibre",
+       "lines": [
+        "food list"
+       ]
+      },
+      {
+       "o": "c_calendar",
+       "name": "ileostomy",
+       "label": "6 weeks",
+       "mark": "~"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Chew well, eat regularly",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Chew well**, **eat regularly**",
+     "items": [
+      {
+       "o": "person",
+       "name": "chew",
+       "pose": "sit"
+      },
+      {
+       "o": "plate",
+       "name": "no long gaps"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

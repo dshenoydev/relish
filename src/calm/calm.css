@@ -1,4 +1,7 @@
 .calm-btn { position: fixed; right: .6rem; bottom: .6rem; z-index: 1500; border: 1px solid #333; background: #fff; color: #111; border-radius: 99px; padding: .45rem .85rem; font-size: .85rem; cursor: pointer; box-shadow: 0 2px 10px #0003; }
+/* phones: the long label covered chart values, so the pill says "Calm"; its accessible name keeps both */
+.calm-short { display: none; }
+@media (max-width: 480px) { .calm-long { display: none; } .calm-short { display: inline; } .calm-btn { min-width: 44px; min-height: 36px; } }
 .calm-panel { position: fixed; right: .6rem; bottom: 3.4rem; z-index: 1501; width: min(21rem, calc(100vw - 1.2rem)); max-height: 75vh; overflow: auto; background: #fff; color: #111; border: 1px solid #333; border-radius: 16px; padding: .8rem; box-shadow: 0 8px 30px #0004; font-size: .9rem; line-height: 1.45; }
 .calm-panel fieldset { border: 0; padding: 0; margin: 0 0 .5rem; }
 .calm-panel legend { font-weight: 700; margin-bottom: .3rem; }

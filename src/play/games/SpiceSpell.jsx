@@ -160,7 +160,6 @@ export default function SpiceSpell({ onFinish }) {
         ) : (
           <button type="button" className="pk-btn" onClick={next}>{n + 1 >= deck.length ? "Finish" : "Next jar"}</button>
         )}
-        <span className="pk-kbd">Or type the letters; Backspace undoes.</span>
       </div>
 
       <p className="pk-say" aria-live="polite">{say}</p>

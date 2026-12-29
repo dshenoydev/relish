@@ -60,6 +60,20 @@ export default function ShopExport({ items = [], title = "Relish shopping list" 
     await doCopy();
   };
   const doTxt = () => { download(`${slugOf(title)}.txt`, text()); setMsg("Downloaded."); };
+  // Prints the list alone (a hidden frame), not the whole page around it.
+  const doPrint = () => {
+    const f = document.createElement("iframe");
+    f.title = "Shopping list to print";
+    f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    document.body.appendChild(f);
+    const pre = f.contentDocument.createElement("pre");
+    pre.style.cssText = "font:14px/1.6 sans-serif;white-space:pre-wrap";
+    pre.textContent = text();
+    f.contentDocument.body.appendChild(pre);
+    f.contentWindow.focus();
+    f.contentWindow.print();
+    setTimeout(() => f.remove(), 60000);
+  };
   const doCsv = () => { download(`${slugOf(title)}.csv`, listCsv(list), "text/csv"); setMsg("Downloaded."); };
   const doInstacart = async () => {
     // Open the tab inside the click so pop-up blockers allow it, then point it at the list once it exists.
@@ -95,6 +109,7 @@ export default function ShopExport({ items = [], title = "Relish shopping list" 
       <div className="shx-row" role="group" aria-label="Take the shopping list with you">
         <button type="button" className="shx-btn" onClick={doCopy}><Icon name="copy" size={16} /> Copy list</button>
         <button type="button" className="shx-btn" onClick={doShare}><Icon name="share" size={16} /> Share</button>
+        <button type="button" className="shx-btn" onClick={doPrint}><Icon name="print" size={16} /> Print</button>
         <button type="button" className="shx-btn" onClick={doTxt}><Icon name="download" size={16} /> .txt</button>
         <button type="button" className="shx-btn" onClick={doCsv}><Icon name="download" size={16} /> .csv</button>
       </div>
@@ -138,7 +153,7 @@ export default function ShopExport({ items = [], title = "Relish shopping list" 
                 {all ? "Show fewer" : `Show all (${links.length - FIRST} more)`}
               </button>
             )}
-            <p className="shx-note">Searches at {store.name}; check each match. Relish shows no prices.</p>
+            <p className="shx-note">Check each match. No prices shown.</p>
           </>
         )}
       </details>

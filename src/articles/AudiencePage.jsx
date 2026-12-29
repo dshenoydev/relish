@@ -12,6 +12,7 @@ import { ArticleCard } from "./ArticleCard.jsx";
 import { BY_SLUG } from "./meta";
 import { artScene } from "./art";
 import { VOICES, useVoice } from "./voices";
+import Info from "../ui/Info.jsx";
 import DATA from "../content/audiences.json";
 import "./finder.css";
 import "./library.css";
@@ -53,7 +54,7 @@ function Index() {
   );
   return (
     <Shell title="Pages by audience">
-      <PageHead icon="user" kicker={{ real: "By audience", cozy: "Your corner" }} title={{ real: "Pages by audience", cozy: "Find your corner" }}
+      <PageHead title={{ real: "Pages by audience", cozy: "Find your corner" }}
         lede={{ real: "The same evidence, gathered for one kind of reader at a time.", cozy: "Pick the one that sounds like you. Same evidence, your language." }} />
       <main className="rl-narrow aud-main">
         <MoreList items={AUD} initial={3} render={tile} className="aud-main" label={<W real="Show all" cozy="Show me all" />} />
@@ -69,7 +70,7 @@ export default function AudiencePage() {
   const p = AUD.find((x) => x.id === id);
   if (!p) return (
     <Shell title="Not here">
-      <PageHead kicker={{ real: "By audience", cozy: "Your corner" }} title={{ real: "No page for that", cozy: "Hmm, no page for that" }} />
+      <PageHead title={{ real: "No page for that", cozy: "Hmm, no page for that" }} />
       <main className="rl-narrow aud-missing"><p><Link to="/for"><W real="See every audience page" cozy="See every corner" /></Link>.</p></main>
     </Shell>
   );
@@ -87,7 +88,7 @@ export default function AudiencePage() {
         {v && v.id !== "sister" && (
           <p className="aud-voice">
             {voice === v.id ? <>Reading in <b>{v.name}</b>.</> : <button type="button" className="rl-btn is-ghost" onClick={() => setVoice(v.id)}>Read these in {v.name}</button>}
-            <span>{v.blurb}</span>
+            <Info about={v.name}>{v.blurb}</Info>
           </p>
         )}
       </PageHead>
@@ -120,7 +121,7 @@ export default function AudiencePage() {
               {p.jargon.map((j) => (
                 <div key={j.word}>
                   <dt>{j.word}</dt>
-                  <dd>{j.ours}{BY_SLUG[j.slug] && <> · <Link to={`/articles/${j.slug}`}>{BY_SLUG[j.slug].title}</Link></>}</dd>
+                  <dd>{!BY_SLUG[j.slug] ? j.ours : j.ours.startsWith(BY_SLUG[j.slug].title) ? <Link to={`/articles/${j.slug}`}>{j.ours}</Link> : <>{j.ours} · <Link to={`/articles/${j.slug}`}>{BY_SLUG[j.slug].title}</Link></>}</dd>
                 </div>
               ))}
             </dl>

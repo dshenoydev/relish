@@ -76,6 +76,8 @@ const TEMPLATE = fs.readFileSync(TEMPLATE_PATH, "utf8")
   // a previous run's home head/body in index.html (see "home" below), so re-running on the same build is safe
   .replace(/\s*<!--seo:head-->[\s\S]*?<!--\/seo:head-->/, "")
   .replace(/<div id="root"><!--seo:body-->[\s\S]*?<!--\/seo:body--><\/div>/, '<div id="root"></div>')
+  // the start-up screen gives way to the readable copy on pre-built pages; other addresses keep it
+  .replace(/<div id="root"><div class="rl-boot"[\s\S]*?<\/div><\/div>/, '<div id="root"></div>')
   // drop the site-wide defaults; each page writes its own
   .replace(/\s*<meta\s+name="description"[^>]*>/gi, "")
   .replace(/\s*<meta\s+property="og:[^"]*"[^>]*>/gi, "")
@@ -406,7 +408,7 @@ const GAMES = extractConst("src/play/registry.js", "GAMES", { lazy: () => null }
 {
   const route = "/you";
   const trail = [[SITE_NAME, "/"], ["Future You", route]];
-  const description = extractText("src/you/YouPage.jsx", /className="yu-dek">([\s\S]*?)<\/p>/) || "Build a character and see who you'll be in a few months.";
+  const description = "See the habits you could build in 3, 6 or 12 months.";
   const body = [
     `<main class="seo-static">`, navHtml(trail), `  <h1>Future You</h1>`, `  <p>${esc(description)}</p>`,
     `  <p><a href="/play">The Relish Arcade</a> · <a href="/articles">All articles</a></p>`,
@@ -570,7 +572,7 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
     CC.map(([c, l]) => `  <h2>${esc(l)}</h2>\n  <ul>\n${CERT.filter((r) => r.country === c).map((r) => `    <li><a href="/certified/${r.id}">${esc(r.name)}</a>: ${esc(r.for)} ${esc(r.time)}</li>`).join("\n")}\n  </ul>`));
   for (const r of CERT) simplePage(`/certified/${r.id}`, r.name, { title: `${r.name}, ${CC.find(([c]) => c === r.country)[1]}: the checklist`, lede: r.for }, [
     `  <p>You can: ${esc(r.can)}</p>\n  <p>You can't: ${esc(r.cannot)}</p>\n  <p>Time: ${esc(r.time)}</p>`,
-    `  <ol>\n${r.steps.map((s) => `    <li><strong>${esc(s.t)}</strong>. ${esc(s.do)} Why: ${esc(s.why)}${s.q.length ? ` Sources: ${[...new Set(s.q.map((x) => x[0]))].map(src).join("; ")}.` : ""}</li>`).join("\n")}\n  </ol>`,
+    `  <ol>\n${r.steps.map((s) => `    <li><strong>${esc(s.t)}</strong>. ${esc(s.do)}${s.why && !s.noWhy ? ` Why: ${esc(s.why)}` : ""}${s.q.length ? ` Sources: ${[...new Set(s.q.map((x) => x[0]))].map(src).join("; ")}.` : ""}</li>`).join("\n")}\n  </ol>`,
     `  <h2>What it costs</h2>\n  <ul>\n${r.costs.map(([w, m, k]) => `    <li>${esc(w)}: ${esc(m)}${k ? ` (${src(k)})` : ""}</li>`).join("\n")}\n  </ul>`,
     `  <h2>What we couldn't check</h2>\n  <ul>\n${r.gaps.map((g) => `    <li>${esc(g)}</li>`).join("\n")}\n  </ul>\n  <p>Official pages read on ${CHECKED}. The official body has the final word. <a href="/certified">All routes</a></p>`,
   ]);

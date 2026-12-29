@@ -4,6 +4,7 @@
 // (a game bonus, shown separately from the real numbers). Each new food group lights a variety lantern.
 // Targets are derived from today's seed tray (see `targetsFor`). Rules for games: docs/play.md.
 import { useEffect, useMemo, useRef, useState } from "react";
+import Info from "../../ui/Info.jsx";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../../story/motion";
@@ -628,14 +629,14 @@ export default function GardenPlot({ onFinish }) {
         </aside>
       </div>
 
-      <p className="gp-note">
-        A harvest is 100 g of that crop, and the meters add its real numbers. Each meter's target is what the three richest
-        seeds in today's tray hold for that nutrient, added up, × {FACTOR}: game points, not daily needs. A crop next to a
-        legume blooms (✨) and adds a quarter of its harvest again as bonus points; that bonus is a game rule, not a nutrition
-        claim. In real fields, legumes partner with bacteria that live in small growths on their roots called nodules and
-        fix nitrogen from the air (<a href={LEGUME_SOURCE.url} target="_blank" rel="noreferrer">{LEGUME_SOURCE.label}</a>).
-        Each new food group lights a lantern: different foods carry different nutrients, and the meters show it.
-      </p>
+      <div className="gp-note">
+        Meters are game points, not daily needs; the legume bloom bonus is a game rule, not a nutrition claim.{" "}
+        <Info about="the meters">A harvest is 100 g of that crop, and the meters add its real numbers. Each meter's target is what the three richest
+        seeds in today's tray hold for that nutrient, added up, × {FACTOR}. A crop next to a legume blooms (✨) and adds a quarter of its harvest again as bonus points.
+        Each new food group lights a lantern.</Info>
+        <p>In real fields, legumes partner with bacteria that live in small growths on their roots called nodules and
+        fix nitrogen from the air (<a href={LEGUME_SOURCE.url} target="_blank" rel="noreferrer">{LEGUME_SOURCE.label}</a>).</p>
+      </div>
       <p className="gp-source">
         {DECK_SOURCE.text} Values are per 100 g; dry dals and millets are weighed uncooked.{" "}
         {DECK_SOURCE.links.map((l, i) => (

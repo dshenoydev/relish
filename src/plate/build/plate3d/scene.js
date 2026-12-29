@@ -121,7 +121,8 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       if (quiet) { wd.amt = to; wd.vel = 0; wd.wait = 0; }
       else if (wd.wait > t) busy = true;
       else { wd.vel += ((to - wd.amt) * 170 - wd.vel * 17) * dt; wd.amt += wd.vel * dt; if (Math.abs(to - wd.amt) > .004 || Math.abs(wd.vel) > .02) busy = true; else { wd.amt = to; wd.vel = 0; } }
-      const sinkTo = wd.enough && !wd.aside ? 1 : 0, awayTo = wd.aside ? 1 : 0;
+      // a slab settles part of the way down as its food adds up (level 0 to 1), and all the way once it has enough
+      const sinkTo = wd.aside ? 0 : wd.enough ? 1 : .5 * (wd.level || 0), awayTo = wd.aside ? 1 : 0;
       wd.sink += (sinkTo - wd.sink) * (quiet ? 1 : 1 - Math.exp(-dt * 5)); wd.away += (awayTo - wd.away) * (quiet ? 1 : 1 - Math.exp(-dt * 6));
       if (Math.abs(sinkTo - wd.sink) > .004 || Math.abs(awayTo - wd.away) > .004) busy = true; else { wd.sink = sinkTo; wd.away = awayTo; }
       const hopP = flashAt && !quiet ? (t - flashAt - wi * 110) / 520 : 2; wd.hop = hopP > 0 && hopP < 1 ? Math.sin(hopP * Math.PI) * .09 : 0;
@@ -201,8 +202,8 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     },
     hold(id, pos) { held = id; const f = foods.get(id); if (f && pos) { f.tx = pos.x; f.ty = pos.y; } kick(80); },
     /** enough: { veg: true, ... } for the parts that have enough; aside: Set of parts set aside. Flashes once when every part not set aside has enough. */
-    fill(enough, aside = new Set(), minTotal = true) {
-      for (const [k, wd] of wedges) { wd.enough = !!enough[k]; wd.aside = aside.has(k); }
+    fill(enough, aside = new Set(), minTotal = true, levels = {}) {
+      for (const [k, wd] of wedges) { wd.enough = !!enough[k]; wd.aside = aside.has(k); wd.level = Math.min(1, Math.max(0, +levels[k] || 0)); }
       const live = [...wedges.values()].filter((w) => !w.aside), all = minTotal && live.length > 0 && live.every((w) => w.enough);
       if (all && !unlocked) { flashAt = performance.now(); onUnlock?.(true); } else if (!all && unlocked) onUnlock?.(false);
       unlocked = all; kick(60);
@@ -214,7 +215,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     lean(x, y) { if (quiet) return; leanTo = [x * 5, y * 4]; kick(); },
     still(s) { quiet = s; kick(); },
     stats: () => ({ foods: foods.size, turn: Math.round(turn), tris: renderer.info.render.triangles, calls: renderer.info.render.calls }),
-    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark, ...[...wedges.values()].map((w) => w.m)].forEach((m) => { m.geometry.dispose(); m.material.dispose(); }); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
+    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const f of foods.values()) freeFood(f.body); kit.dispose(); [floor, top, under, mark, ...[...wedges.values()].map((w) => w.m)].forEach((m) => { m.geometry.dispose(); [m.material].flat().forEach((x) => x.dispose()); }); for (const w of wedges.values()) w.map.dispose(); tex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
   };
   fit(); api.skin(world); return api;
 }

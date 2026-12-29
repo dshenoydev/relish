@@ -41,9 +41,8 @@ export default function CompleteTheSet({ id = "complete-the-set", title = "Compl
 
   return (
     <section className="gm cts" aria-labelledby={`cts-${id}`}>
-      <span className="gm-kicker">Mini-game · protein puzzle</span>
       <h2 id={`cts-${id}`} className="gm-title">{title}</h2>
-      <p className="gm-q">Your muscles build with a full lineup of amino acids, like a band that can't play without its drummer. Slide the mix until every bar clears the line.</p>
+      <p className="gm-q">Slide the mix until every bar clears the line.</p>
       <div className="cts-pick">
         <span>{Object.entries(PULSES).map(([k, v]) => <button key={k} type="button" aria-pressed={pulse === k} className={pulse === k ? "is-on" : ""} onClick={() => setPulse(k)}>{v.name}</button>)}</span>
         <span>{Object.entries(GRAINS).map(([k, v]) => <button key={k} type="button" aria-pressed={grain === k} className={grain === k ? "is-on" : ""} onClick={() => setGrain(k)}>{v.name}</button>)}</span>

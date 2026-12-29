@@ -9,16 +9,17 @@
 .pk-page { position: absolute; left: 0; right: 0; bottom: 0; height: 212px; display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: inherit;
   background: var(--rl-card, #fff); border: 1px solid var(--rl-line, #ddd); border-radius: 10px; transform-origin: 50% 100%;
   box-shadow: 0 8px 18px -10px rgb(20 40 30 / .45); transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s ease; }
-.pk-page[data-depth="0"] { z-index: 4; transform: translate3d(0, 0, 30px); }
+.pk-page[data-depth="0"] { z-index: 4; transform: none; }
 .pk-page[data-depth="1"] { z-index: 3; transform: translate3d(5%, -20px, -20px) rotate(3.5deg) scale(.95); }
 .pk-page[data-depth="2"] { z-index: 2; transform: translate3d(-5%, -36px, -60px) rotate(-4.5deg) scale(.9); }
 .pk-page[data-depth="back"] { z-index: 1; opacity: 0; transform: translate3d(0, -36px, -90px) scale(.86); pointer-events: none; }
-.pk-page[data-depth="out"] { z-index: 5; opacity: 0; transform: translate3d(-60%, 8px, 40px) rotate(-11deg); pointer-events: none; }
+/* the turned page lifts and fades inside its own card; it never swings past the edge */
+.pk-page[data-depth="out"] { z-index: 5; opacity: 0; transform: translate3d(0, -22px, 0) rotate(-2deg) scale(.96); pointer-events: none; transition-duration: .55s, .4s; }
 .pk-page:focus-visible { outline: 2px solid var(--rl-accent, #2f6b4f); outline-offset: 2px; }
 .pk-vis { position: relative; display: block; flex: 1; min-height: 0; overflow: hidden; background: var(--rl-accent-soft, #e8efe9); }
 .pk-vis .ar-thumb { width: 100%; height: 100%; aspect-ratio: auto; }
 .pk-text { display: grid; gap: 1px; padding: 7px 10px 9px; }
-.pk-kicker { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--rl-muted, #5c6b62); }
+.pk-kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--rl-muted, #5c6b62); }
 .pk-title { font: 400 16px/1.2 var(--rl-serif, Georgia, serif); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.4em; }
 .pk-mol { display: block; width: 100%; height: 100%; }
 .pk-meal { display: grid; place-items: center; width: 100%; height: 100%; }
@@ -45,7 +46,7 @@
   .pk { height: 176px; margin: 8px 8px 0; }
   .pk-page { height: 142px; }
   .pk-text { padding: 5px 8px 7px; }
-  .pk-kicker { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pk-kicker { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pk-title { font-size: 13.5px; }
   .pk-page[data-depth="1"] { transform: translate3d(4%, -16px, -20px) rotate(3deg) scale(.95); }
   .pk-page[data-depth="2"] { transform: translate3d(-4%, -28px, -60px) rotate(-4deg) scale(.9); }

@@ -102,6 +102,8 @@
 .rl-top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--rl-paper) 92%, transparent);
   -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px); border-bottom: var(--rl-top-border);
   font-family: var(--rl-sans); }
+/* an open menu or basket panel goes above everything that floats, the guide bar included */
+.rl-top:has(details[open], [aria-expanded="true"], .ib-panel) { z-index: 1500; }
 .rl-top-dock { display: flex; align-items: center; gap: 8px; max-width: 72rem; margin: 0 auto; padding: 8px 20px; min-height: 60px; }
 .rl-top-home { display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; text-decoration: none; color: var(--rl-ink); }
 .rl-top-home .relish-word { font-family: var(--rl-serif); font-size: 27px !important; }
@@ -242,13 +244,17 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-tabs { display: flex; gap: 4px; padding: 4px; border: var(--rl-bw) solid var(--rl-line); border-radius: 999px; background: var(--rl-card);
   width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .rl-tabs::-webkit-scrollbar { display: none; }
-.rl-tabs button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--rl-muted);
+.rl-tabs button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--rl-ink);
   font: 700 14.5px/1 var(--rl-sans); white-space: nowrap; cursor: pointer; }
 .rl-tabs button[aria-selected="true"] { background: var(--rl-accent); color: var(--rl-accent-ink); }
 .rl-figure { margin: 18px 0; }
 .rl-figure img { display: block; width: 100%; height: auto; border-radius: var(--rl-radius); background: var(--rl-accent-soft); box-shadow: var(--rl-img-frame); }
 .rl-figure figcaption { margin-top: 8px; font: var(--rl-caption); color: var(--rl-muted); }
 .rl-credit { font-family: var(--rl-sans); font-size: 12px; font-weight: 400; }
+.rl-credit-more { margin-top: 4px; }
+.rl-credit-more summary { cursor: pointer; font: 600 13px/1 var(--rl-sans); min-height: 32px; display: inline-flex; align-items: center; }
+.rl-credit-more summary:focus-visible { outline: 2px solid var(--rl-accent, #2f6b4f); outline-offset: 2px; }
+.rl-credit-more .rl-credit { display: block; margin-top: 4px; }
 
 /* ---- Footer ---- */
 .rl-foot { margin-top: 64px; border-top: var(--rl-top-border); color: var(--rl-muted); font: 400 14.5px/1.5 var(--rl-sans); }
@@ -281,6 +287,8 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-lens-grip:active { cursor: grabbing; }
 .rl-lens-size { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; pointer-events: auto; display: flex; align-items: center; gap: 10px;
   padding: 8px 14px; border-radius: 999px; background: rgba(20, 14, 48, .86); color: #fff; font: 600 13px/1 Manrope, system-ui, sans-serif; }
+/* phones: the bottom corners belong to the guide, version and calm pills, so the size bar goes under the top bar */
+@media (max-width: 700px) { .rl-lens-size { top: 64px; bottom: auto; } }
 .rl-lens-size input { width: min(46vw, 220px); accent-color: #9b84ff; }
 .rl-lens-size button { min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: #fff; color: #2a1c6b; font: inherit; cursor: pointer; }
 
@@ -336,3 +344,8 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 
 .rl-foot-pics { max-width: 38rem; margin: 6px 0 10px; font-size: 13px; line-height: 1.45; color: var(--rl-muted, #66705f); }
 @media (min-width: 1121px) { .rl-top.has-extra .rl-top-extra .rl-key > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* phones: the look card sits above the Guide and "I'm overstimulated" buttons, never under them */
+@media (max-width: 700px) { .rl-ask { bottom: calc(62px + env(safe-area-inset-bottom, 0px)); } }
+/* counts sit on tinted folds too (a finished one is green), so they use a deeper ink than muted text on paper */
+.rl-fold-meta { color: color-mix(in srgb, var(--rl-muted) 60%, var(--rl-ink)) !important; }

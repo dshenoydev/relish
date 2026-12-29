@@ -1,0 +1,265 @@
+{
+ "slug": "too-hot-to-cook",
+ "strips": {
+  "plan.0": {
+   "title": "Early rice, chilled",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Cook rice in the **cool morning**.",
+     "items": [
+      {
+       "o": "window",
+       "name": "early",
+       "sky": "dawn"
+      },
+      {
+       "o": "cooker",
+       "name": "rice"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Spread thin**, then chill fast.",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "spread thin",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.5
+        }
+       ]
+      },
+      {
+       "o": "c_fridge",
+       "name": "chill fast",
+       "open": true
+      }
+     ],
+     "arrows": [
+      [
+       125,
+       195
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Tonight's plate",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Curd rice or chana chaat**, raita, chaas.",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "curd rice|or chana chaat",
+       "fill": "curd"
+      },
+      {
+       "o": "cucumber",
+       "name": "raita"
+      },
+      {
+       "o": "glass",
+       "name": "chaas",
+       "fill": "buttermilk"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Heat danger signs",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Hot skin, confusion, fainting in heat?**",
+     "items": [
+      {
+       "o": "person",
+       "name": "very hot",
+       "pose": "sit"
+      },
+      {
+       "o": "sun"
+      },
+      {
+       "o": "thermometer",
+       "name": "overheating"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Call 911**.",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "911",
+       "lines": [
+        "call now"
+       ],
+       "icon": "call"
+      },
+      {
+       "o": "person",
+       "pose": "stand"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s2.4": {
+   "title": "Heat stroke: call 911",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "thermometer",
+       "label": "103°F",
+       "name": "above 103°F"
+      },
+      {
+       "o": "c_phone",
+       "title": "911",
+       "lines": [
+        "call now"
+       ],
+       "icon": "call"
+      }
+     ],
+     "cap": "**Above 103°F, red, hot, dry skin: call 911 or get to a hospital**"
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Ask about your limit",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "water pills"
+      },
+      {
+       "o": "doctor",
+       "name": "ask"
+      }
+     ],
+     "cap": "Water pills or a fluid limit? **Ask**"
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Medicines and heat",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "keep cool"
+      },
+      {
+       "o": "sun",
+       "name": "no hot car"
+      }
+     ],
+     "cap": "**Never leave medicines** in a hot car"
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "The stove stays off",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Stove off**: cold plates",
+     "items": [
+      {
+       "o": "pot",
+       "name": "no flame",
+       "flame": "off"
+      },
+      {
+       "o": "bowl",
+       "name": "curd rice",
+       "fill": "curd"
+      },
+      {
+       "o": "cucumber",
+       "name": "raita"
+      }
+     ]
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Keep food safe",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "**Fridge in 2 hours; above 90°F, 1 hour**",
+     "items": [
+      {
+       "o": "c_box",
+       "name": "sat warm",
+       "label": "Curd|rice",
+       "cross": true
+      },
+      {
+       "o": "thermometer",
+       "label": "90°F",
+       "name": "above it:|1 hour"
+      },
+      {
+       "o": "c_fridge",
+       "name": "fridge",
+       "open": true
+      }
+     ],
+     "arrows": [
+      [
+       212,
+       238
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Keep drinking",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "glass",
+       "name": "water"
+      },
+      {
+       "o": "glass",
+       "name": "chaas",
+       "fill": "buttermilk"
+      },
+      {
+       "o": "orange",
+       "name": "watery fruit"
+      }
+     ],
+     "cap": "**Drink plenty of fluids**"
+    }
+   ]
+  }
+ }
+}

@@ -34,17 +34,19 @@ export const INTROS = {
   "nutrients-bioactives": trio(t("chilli", "carrot", "Compounds plants make", "Colourful extras plants make"), t("lens", "lemon", "How strong the evidence is", "How sure the science is"), t("book", "mango", "A short article each", "One little read each")),
   "/foods": { Scene: ClipTrioScene, props: { clip: "/intros/foods-depth.webp", still: "/intros/foods-depth-still.webp", alt: "A tomato, a magnifier lens and a vitamin C molecule arrive one at a time on a plain beige floor.", items: [t("tomato", "carrot", `${C.anatomy} foods, taken apart`, `${C.anatomy} foods, opened up`), t("lens", "lemon", "See what each part holds", "Peek inside each bit"), t("vitc", "mango", "Down to the nutrients", "All the way to the nutrients")] } },
   "/body": { Scene: ClipTrioScene, props: { clip: "/intros/body-depth.webp", still: "/intros/body-depth-still.webp", alt: "A tomato, a magnifier lens and a mango arrive one at a time on a plain beige floor.", items: [t("tomato", "dal", "Pick a meal", "Pick something to eat"), t("lens", "lemon", "Follow it through the gut", "Ride along on its trip"), t("vitc", "mango", "See where nutrients go in", "See where the good bits hop off")] } },
-  "/atlas": trio(t("vitc", "lemon", `${C.nutrients} nutrients in one place`, `${C.nutrients} nutrients in one big garden`), t("greens", "carrot", "Foods, regions and pathways", "Foods, places and journeys"), t("book", "mango", "Every entry sourced", "Sources on everything")),
+  "/atlas": trio(t("vitc", "lemon", `${C.nutrients} nutrients in one place`, `${C.nutrients} nutrients in one big garden`), t("greens", "carrot", "Foods, regions and pathways", "Foods, places and journeys"), t("book", "mango", "A plan, already built", "A plan made for you")),
   // routes newer than 15 Dec: same style, same objects (25 Dec)
-  "/certified": trio(t("book", "mango", "Routes to a nutrition credential", "Ways to get certified"), t("lens", "lemon", "Every step checked", "Each step checked"), t("chai", "dal", "Tick off as you go", "Tick as you go")),
-  "/deep/niacin": trio(t("vitc", "lemon", "Niacin, one layer at a time", "Niacin, layer by layer"), t("lens", "lemon", "Word origin and puzzles", "Where the word comes from"), t("book", "mango", "Each claim sourced", "Every claim sourced")),
+  "/certified": trio(t("book", "mango", "Routes to a nutrition credential", "Ways to get certified"), t("lens", "lemon", "What each route costs", "What each one costs"), t("chai", "dal", "Tick off as you go", "Tick as you go")),
+  "/deep/niacin": trio(t("vitc", "lemon", "Niacin, one layer at a time", "Niacin, layer by layer"), t("lens", "lemon", "Word origin and puzzles", "Where the word comes from"), t("book", "mango", "The electron transport chain", "Where the electrons go")),
   "/strength": trio(t("thali", "dal", "Protein math, by bodyweight", "Protein, worked out"), t("greens", "carrot", "Carbs are the fuel", "Carbs fuel you"), t("chai", "mango", "Recovery is when you grow", "Growing happens at rest")),
   "/longevity": trio(t("greens", "carrot", "Thirty plants a week", "Thirty plants a week"), t("lens", "lemon", "Polyphenols, simply explained", "Polyphenols, made simple"), t("chai", "mango", "Sleep, movement, sunlight", "Sleep, moving, sunlight")),
-  "/glossary": trio(t("lens", "lemon", `${C.terms} terms in plain words`, `${C.terms} tricky words, made easy`), t("book", "mango", "Tap any underlined word in an article", "Tap any underlined word while you read"), t("chai", "dal", "Then carry on reading", "Then back to your chai")),
-  "/for": trio(t("chai", "dal", "Pick the page that sounds like you", "Find the page that sounds like you"), t("book", "mango", "Reads chosen for that life", "Reads picked for your days"), t("thali", "carrot", "Start with one", "Start with just one")),
-  "/play": trio(t("chilli", "carrot", `${C.games} short games`, `${C.games} little games`), t("lens", "lemon", "Facts you can check", "Real facts hiding inside"), t("mango", "mango", "Ungraded, no streaks", "Play once or a hundred times")),
-  "/you": trio(t("chilli", "carrot", "Pick an ability you want", "Pick a power to grow"), t("greens", "dal", "See the habits behind it", "See what feeds it"), t("chai", "mango", "Abilities, never a body", "It's about what you can do")),
-  "/active": trio(t("chilli", "carrot", "One small mission", "One tiny mission"), t("thali", "dal", "Do it in your real day", "Do it in real life"), t("chai", "mango", "Come back when you like", "Come back whenever")),
+  "/glossary": trio(t("lens", "lemon", `${C.terms} terms in plain words`, `${C.terms} tricky words, made easy`), t("book", "mango", "Words from the articles", "Words from your reading"), t("chai", "dal", "Search, or filter by kind", "Search or sort the words")),
+  "/for": trio(t("chai", "dal", "Pages by reader", "Your corner"), t("book", "mango", "Reads chosen for that life", "Reads picked for your days"), t("thali", "carrot", "Start with one", "Start with just one")),
+  "/play": trio(t("chilli", "carrot", `${C.games} short games`, `${C.games} little games`), t("lens", "lemon", "Read more after each game", "A read after each one"), t("mango", "mango", "A sticker for each game", "Stickers to collect")),
+  "/you": trio(t("chilli", "carrot", "Pick an ability you want", "Pick a power to grow"), t("greens", "dal", "See the habits behind it", "See what feeds it"), t("chai", "mango", "A week, planned", "Your week, planned")),
+  "/active": trio(t("chilli", "carrot", "One small mission", "One tiny mission"), t("thali", "dal", "Do it in your real day", "Do it in real life"), t("chai", "mango", "Crews and a community jar", "Your crew's jar")),
+  "/festivities": trio(t("thali", "dal", "One page per festival", "A page for each festival"), t("lens", "lemon", "What the food means", "Why it is on the table"), t("greens", "carrot", "A lighter version beside it", "A lighter take next to it")),
+  "/fields": trio(t("book", "mango", "Fields of nutrition science", "The fields behind your food"), t("lens", "lemon", "The resources that hold each one", "Where the knowledge lives"), t("chai", "dal", "Who asked what", "Who was curious, and why")),
   "/kitchen": trio(t("chai", "dal", "What's cooking, day by day", "What's cooking today?"), t("greens", "carrot", "Seasonal ingredients", "What's in season"), t("thali", "mango", "Ideas to borrow", "Steal an idea")),
 };
 
@@ -180,7 +182,6 @@ export default function TabIntro({ id, n }) {
         <button type="button" onClick={() => { setOpen(true); setRun((x) => x + 1); }}><Icon name="play" size={16} /> <W real="Replay the intro" cozy="Play it again" /></button>
         {open && <button type="button" className="al-back" disabled={cur <= 0} onClick={() => stepRef.current(-1)}><W real="Back a caption" cozy="Back a bit" /></button>}
         {open && <button type="button" onClick={() => { setOpen(false); done(); }}><W real="Hide" cozy="Tuck it away" /></button>}
-        {open && hold && <span className="al-hold" aria-live="polite"><W real="Scroll to keep going" cozy="Scroll on, it's waiting" /></span>}
         {open && src && (
           <details className="al-strip-src"><summary>Where this comes from</summary>
             <ul>{src.map(([x, u]) => <li key={x}>{u ? <a href={u} {...(u.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{x}</a> : x}</li>)}</ul>
@@ -191,10 +192,19 @@ export default function TabIntro({ id, n }) {
   );
 }
 
+const NO_INTRO_TOUR = ["/consult"]; // the other new pages have intro strips, whose "done" starts the tour
+
 /** Rendered by TopBar: the intro for this exact route, if it has one (nutrient pages place their own). */
 export function RouteIntro() {
   const { pathname } = useLocation();
   const p = pathname.replace(/\/$/, "") || "/";
   const id = p.startsWith("/for/") ? "/for" : p;
+  // a page with no intro still gets the pointer tour: hand over once the lazily loaded tour is listening
+  useEffect(() => {
+    if (!NO_INTRO_TOUR.includes(p)) return undefined;
+    const t = setTimeout(() => window.dispatchEvent(new CustomEvent("relish:tabintro-done", { detail: { key: p } })), 1500);
+    return () => clearTimeout(t);
+  }, [p]);
+  if (id === "/plate/build") return null;   // the rolling plate is this page's first thing; the intro replays lower down (BuildPage)
   return INTROS[id] ? <TabIntro key={id} id={id} /> : null;
 }

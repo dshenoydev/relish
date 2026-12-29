@@ -1,0 +1,821 @@
+{
+ "_about": "Cut Here game data. Sequences are slices of UniProt entries (CC BY 4.0); cut positions are computed in the game from each enzyme's rule.",
+ "residues": {
+  "A": "alanine",
+  "R": "arginine",
+  "N": "asparagine",
+  "D": "aspartate",
+  "C": "cysteine",
+  "Q": "glutamine",
+  "E": "glutamate",
+  "G": "glycine",
+  "H": "histidine",
+  "I": "isoleucine",
+  "L": "leucine",
+  "K": "lysine",
+  "M": "methionine",
+  "F": "phenylalanine",
+  "P": "proline",
+  "S": "serine",
+  "T": "threonine",
+  "W": "tryptophan",
+  "Y": "tyrosine",
+  "V": "valine"
+ },
+ "enzymes": [
+  {
+   "id": "trypsin",
+   "name": "Trypsin",
+   "rule": {
+    "after": [
+     "K",
+     "R"
+    ],
+    "maybeBeforeP": true
+   },
+   "short": "cuts after lysine (K) or arginine (R)",
+   "pocket": "acid",
+   "pocketText": "A deep pocket with a negative charge at the bottom. The long, positively charged side chain of lysine or arginine reaches down and the opposite charges attract.",
+   "src": [
+    "ec-trypsin",
+    "pocket-trypsin",
+    "trypsin-proline"
+   ]
+  },
+  {
+   "id": "chymotrypsin",
+   "name": "Chymotrypsin",
+   "rule": {
+    "after": [
+     "F",
+     "Y",
+     "W",
+     "L"
+    ]
+   },
+   "short": "cuts after big oily or ring-shaped residues (F, Y, W, L)",
+   "pocket": "greasy",
+   "pocketText": "A roomy pocket with oily walls. Bulky, water-avoiding side chains such as phenylalanine's ring settle into it.",
+   "src": [
+    "ec-chymo",
+    "pocket-chymo"
+   ]
+  },
+  {
+   "id": "elastase",
+   "name": "Elastase",
+   "rule": {
+    "after": [
+     "L",
+     "M",
+     "F"
+    ]
+   },
+   "short": "human type II: cuts after L, M or F",
+   "pocket": "groove",
+   "pocketText": "The human pancreas mainly makes type II elastase, listed as cutting after leucine, methionine or phenylalanine. (The better-known pig type I cuts after small alanine.) We did not read a source for the shape of the type II pocket, so none is claimed.",
+   "src": [
+    "ec-elastase2",
+    "ec-elastase2-human"
+   ]
+  },
+  {
+   "id": "pepsin",
+   "name": "Pepsin",
+   "rule": {
+    "between": [
+     "A",
+     "V",
+     "I",
+     "L",
+     "M",
+     "F",
+     "W",
+     "Y"
+    ]
+   },
+   "short": "prefers a bond with a water-avoiding residue on both sides",
+   "pocket": "greasy",
+   "pocketText": "Pepsin prefers water-avoiding (hydrophobic) residues, best of all ring-shaped ones, on both sides of the bond. It is a preference, not a strict rule: in insulin it also cuts some bonds that do not fit.",
+   "src": [
+    "ec-pepsin"
+   ]
+  },
+  {
+   "id": "carboxypeptidase-a",
+   "name": "Carboxypeptidase A",
+   "rule": {
+    "cEnd": "not",
+    "set": [
+     "D",
+     "E",
+     "R",
+     "K",
+     "P"
+    ]
+   },
+   "short": "removes the last residue (not D, E, R, K or P)",
+   "pocket": "greasy",
+   "pocketText": "It works only from the right-hand (C) end. Its pocket for the last side chain is water-avoiding, and a zinc ion nearby helps water break the bond.",
+   "src": [
+    "ec-cpa",
+    "pocket-cpa"
+   ]
+  },
+  {
+   "id": "carboxypeptidase-b",
+   "name": "Carboxypeptidase B",
+   "rule": {
+    "cEnd": "only",
+    "set": [
+     "K",
+     "R"
+    ]
+   },
+   "short": "removes a last K or R",
+   "pocket": "acid",
+   "pocketText": "It works only from the right-hand (C) end. An aspartate in its pocket carries a negative charge that holds a positive lysine or arginine.",
+   "src": [
+    "ec-cpb",
+    "pocket-cpb"
+   ]
+  },
+  {
+   "id": "aminopeptidase-n",
+   "name": "Aminopeptidase N",
+   "rule": {
+    "nEnd": true
+   },
+   "short": "removes the first residue (alanine best, most others too)",
+   "pocket": "groove",
+   "pocketText": "It sits on the gut lining and takes residues one at a time from the left-hand (N) end. Alanine goes best; most others are accepted.",
+   "src": [
+    "ec-apn"
+   ]
+  },
+  {
+   "id": "dipeptidyl-peptidase-4",
+   "name": "DPP4 (dipeptidyl peptidase 4)",
+   "rule": {
+    "dipeptide": "P"
+   },
+   "short": "removes the first two when the second is proline (P)",
+   "pocket": "groove",
+   "pocketText": "It takes a pair of residues off the left-hand (N) end, best when the second one is proline, whose ring puts a stiff kink in the chain.",
+   "src": [
+    "ec-dpp4"
+   ]
+  }
+ ],
+ "enzymeNames": {
+  "pancreatic-amylase": "Pancreatic amylase",
+  "sucrase-isomaltase": "Sucrase-isomaltase",
+  "lactase": "Lactase",
+  "pancreatic-lipase": "Pancreatic lipase"
+ },
+ "peptides": [
+  {
+   "id": "ova-siin",
+   "acc": "P01012",
+   "food": "egg white (hen ovalbumin)",
+   "from": 256,
+   "to": 271,
+   "seq": "LESIINFEKLTEWTSS",
+   "note": "",
+   "src": [
+    "up-P01012"
+   ]
+  },
+  {
+   "id": "ova-rmk",
+   "acc": "P01012",
+   "food": "egg white (hen ovalbumin)",
+   "from": 272,
+   "to": 287,
+   "seq": "NVMEERKIKVYLPRMK",
+   "note": "",
+   "src": [
+    "up-P01012"
+   ]
+  },
+  {
+   "id": "ova-isq",
+   "acc": "P01012",
+   "food": "egg white (hen ovalbumin)",
+   "from": 325,
+   "to": 340,
+   "seq": "SQAVHAAHAEINEAGR",
+   "note": "",
+   "src": [
+    "up-P01012"
+   ]
+  },
+  {
+   "id": "ova-kp",
+   "acc": "P01012",
+   "food": "egg white (hen ovalbumin)",
+   "from": 89,
+   "to": 100,
+   "seq": "NQITKPNDVYSF",
+   "note": "",
+   "src": [
+    "up-P01012"
+   ]
+  },
+  {
+   "id": "cas-ypf",
+   "acc": "P02666",
+   "food": "milk (cow beta-casein)",
+   "from": 75,
+   "to": 85,
+   "seq": "YPFPGPIPNSL",
+   "note": "In this game the piece has already been freed from the whole protein, so its left end is a real end.",
+   "src": [
+    "up-P02666"
+   ]
+  },
+  {
+   "id": "cas-emp",
+   "acc": "P02666",
+   "food": "milk (cow beta-casein)",
+   "from": 118,
+   "to": 128,
+   "seq": "APKHKEMPFPK",
+   "note": "",
+   "src": [
+    "up-P02666"
+   ]
+  }
+ ],
+ "others": [
+  {
+   "id": "starch",
+   "title": "A short piece of starch",
+   "food": "rice, bread, potato",
+   "units": [
+    "glucose",
+    "glucose",
+    "glucose",
+    "glucose",
+    "glucose",
+    "glucose",
+    "glucose"
+   ],
+   "bonds": [
+    "α-1,4",
+    "α-1,4",
+    "α-1,4",
+    "α-1,4",
+    "α-1,4",
+    "α-1,4"
+   ],
+   "mode": "cut",
+   "enzyme": "pancreatic-amylase",
+   "ask": "Pancreatic amylase works from inside the chain. Tap a bond it would cut.",
+   "sites": {
+    "1": "cut",
+    "2": "cut",
+    "3": "cut",
+    "4": "cut"
+   },
+   "why": "Amylase is an inside cutter (endo-acting): it breaks α-1,4 links within the chain, more or less at random. The end links are left unmarked here because this game only counts inside cuts.",
+   "src": [
+    "ec-amylase"
+   ]
+  },
+  {
+   "id": "branch",
+   "title": "A leftover starch branch point",
+   "food": "rice, bread, potato",
+   "units": [
+    "glucose",
+    "glucose",
+    "glucose",
+    "glucose"
+   ],
+   "bonds": [
+    "α-1,4",
+    "α-1,6",
+    "α-1,4"
+   ],
+   "mode": "cut",
+   "enzyme": "sucrase-isomaltase",
+   "ask": "Amylase has left a little piece with a branch link. Tap the link that the isomaltase half of sucrase-isomaltase undoes.",
+   "sites": {
+    "1": "cut"
+   },
+   "why": "The α-1,6 link joins carbon 1 of one glucose to carbon 6 of the next. That is a different shape from α-1,4, so it needs its own active site. The branch is drawn flat here.",
+   "src": [
+    "ec-isomaltase"
+   ]
+  },
+  {
+   "id": "lactose",
+   "title": "Lactose, the milk sugar",
+   "food": "milk",
+   "units": [
+    "galactose",
+    "glucose"
+   ],
+   "bonds": [
+    "β-1,4"
+   ],
+   "mode": "name",
+   "enzyme": "lactase",
+   "options": [
+    "lactase",
+    "pancreatic-amylase",
+    "sucrase-isomaltase"
+   ],
+   "sites": {
+    "0": "cut"
+   },
+   "why": "Lactose plus water gives galactose and glucose. The link is β, pointing the other way from starch's α links, and lactase is the enzyme shaped for it.",
+   "src": [
+    "ec-lactase"
+   ]
+  },
+  {
+   "id": "sucrose",
+   "title": "Sucrose, table sugar",
+   "food": "fruit and sweets",
+   "units": [
+    "glucose",
+    "fructose"
+   ],
+   "bonds": [
+    "α-1,β-2"
+   ],
+   "mode": "name",
+   "enzyme": "sucrase-isomaltase",
+   "options": [
+    "lactase",
+    "pancreatic-amylase",
+    "sucrase-isomaltase"
+   ],
+   "sites": {
+    "0": "cut"
+   },
+   "why": "Sucrose plus water gives glucose and fructose. The sucrase half of sucrase-isomaltase grips the glucose side of the molecule.",
+   "src": [
+    "ec-sucrase"
+   ]
+  },
+  {
+   "id": "fat",
+   "title": "A fat (triacylglycerol)",
+   "food": "oil, ghee, nuts",
+   "units": [
+    "glycerol"
+   ],
+   "bonds": [
+    "ester at position 1",
+    "ester at position 2",
+    "ester at position 3"
+   ],
+   "mode": "cut",
+   "enzyme": "pancreatic-lipase",
+   "ask": "Three fatty acid tails hang from glycerol by ester bonds. Tap one that pancreatic lipase prefers to cut.",
+   "sites": {
+    "0": "cut",
+    "2": "cut"
+   },
+   "why": "Pancreatic lipase prefers the two outer ester bonds, leaving mostly a 2-monoacylglycerol (one tail on the middle) and two free fatty acids. It works on the surface of oil droplets, with a helper protein, colipase.",
+   "src": [
+    "up-lipase",
+    "ec-lipase"
+   ]
+  }
+ ],
+ "cards": {
+  "trypsin": {
+   "id": "trypsin",
+   "section": "zoom",
+   "title": "Trypsin",
+   "line": "Cuts after lysine (K) or arginine (R).",
+   "more": [
+    "A deep pocket with a negative charge at the bottom. The long, positively charged side chain of lysine or arginine reaches down and the opposite charges attract."
+   ],
+   "facts": [
+    {
+     "k": "Rule used in this game",
+     "v": "cuts after lysine (K) or arginine (R)",
+     "src": [
+      "ec-trypsin"
+     ]
+    },
+    {
+     "k": "Before proline",
+     "v": "The old textbook rule says trypsin never cuts before proline. A re-check of 14.5 million mass-spectrometry readings found many such cuts, so this game says \"sometimes\".",
+     "src": [
+      "trypsin-proline"
+     ]
+    }
+   ],
+   "links": [
+    "chymotrypsin",
+    "carboxypeptidase-b"
+   ],
+   "src": [
+    "ec-trypsin",
+    "pocket-trypsin",
+    "trypsin-proline"
+   ]
+  },
+  "chymotrypsin": {
+   "id": "chymotrypsin",
+   "section": "zoom",
+   "title": "Chymotrypsin",
+   "line": "Cuts after big oily or ring-shaped residues (F, Y, W, L).",
+   "more": [
+    "A roomy pocket with oily walls. Bulky, water-avoiding side chains such as phenylalanine's ring settle into it."
+   ],
+   "facts": [
+    {
+     "k": "Rule used in this game",
+     "v": "cuts after big oily or ring-shaped residues (F, Y, W, L)",
+     "src": [
+      "ec-chymo"
+     ]
+    }
+   ],
+   "links": [
+    "trypsin",
+    "elastase",
+    "carboxypeptidase-a"
+   ],
+   "src": [
+    "ec-chymo",
+    "pocket-chymo"
+   ]
+  },
+  "elastase": {
+   "id": "elastase",
+   "section": "zoom",
+   "title": "Elastase",
+   "line": "Human type II: cuts after L, M or F.",
+   "more": [
+    "The human pancreas mainly makes type II elastase, listed as cutting after leucine, methionine or phenylalanine. (The better-known pig type I cuts after small alanine.) We did not read a source for the shape of the type II pocket, so none is claimed."
+   ],
+   "facts": [
+    {
+     "k": "Rule used in this game",
+     "v": "human type II: cuts after L, M or F",
+     "src": [
+      "ec-elastase2"
+     ]
+    }
+   ],
+   "links": [
+    "chymotrypsin"
+   ],
+   "src": [
+    "ec-elastase2",
+    "ec-elastase2-human"
+   ]
+  },
+  "pepsin": {
+   "id": "pepsin",
+   "section": "zoom",
+   "title": "Pepsin",
+   "line": "Prefers a bond with a water-avoiding residue on both sides.",
+   "more": [
+    "Pepsin prefers water-avoiding (hydrophobic) residues, best of all ring-shaped ones, on both sides of the bond. It is a preference, not a strict rule: in insulin it also cuts some bonds that do not fit."
+   ],
+   "facts": [
+    {
+     "k": "Rule used in this game",
+     "v": "prefers a bond with a water-avoiding residue on both sides",
+     "src": [
+      "ec-pepsin"
+     ]
+    }
+   ],
+   "links": [
+    "trypsin"
+   ],
+   "src": [
+    "ec-pepsin"
+   ]
+  },
+  "carboxypeptidase-a": {
+   "id": "carboxypeptidase-a",
+   "section": "zoom",
+   "title": "Carboxypeptidase A",
+   "line": "Removes the last residue (not D, E, R, K or P).",
+   "more": [
+    "It works only from the right-hand (C) end. Its pocket for the last side chain is water-avoiding, and a zinc ion nearby helps water break the bond."
+   ],
+   "facts": [
+    {
+     "k": "Rule used in this game",
+     "v": "removes the last residue (not D, E, R, K or P)",
+     "src": [
+      "ec-cpa"
+     ]
+    }
+   ],
+   "links": [
+    "chymotrypsin",
+    "carboxypeptidase-b"
+   ],
+   "src": [
+    "ec-cpa",
+    "pocket-cpa"
+   ]
+  },
+  "carboxypeptidase-b": {
+   "id": "carboxypeptidase-b",
+   "section": "zoom",
+   "title": "Carboxypeptidase B",
+   "line": "Removes a last K or R.",
+   "more": [
+    "It works only from the right-hand (C) end. An aspartate in its pocket carries a negative charge that holds a positive lysine or arginine."
+   ],
+   "facts": [
+    {
+     "k": "Rule used in this game",
+     "v": "removes a last K or R",
+     "src": [
+      "ec-cpb"
+     ]
+    }
+   ],
+   "links": [
+    "trypsin",
+    "carboxypeptidase-a"
+   ],
+   "src": [
+    "ec-cpb",
+    "pocket-cpb"
+   ]
+  },
+  "aminopeptidase-n": {
+   "id": "aminopeptidase-n",
+   "section": "zoom",
+   "title": "Aminopeptidase N",
+   "line": "Removes the first residue (alanine best, most others too).",
+   "more": [
+    "It sits on the gut lining and takes residues one at a time from the left-hand (N) end. Alanine goes best; most others are accepted."
+   ],
+   "facts": [
+    {
+     "k": "Rule used in this game",
+     "v": "removes the first residue (alanine best, most others too)",
+     "src": [
+      "ec-apn"
+     ]
+    }
+   ],
+   "links": [
+    "dipeptidyl-peptidase-4"
+   ],
+   "src": [
+    "ec-apn"
+   ]
+  },
+  "dipeptidyl-peptidase-4": {
+   "id": "dipeptidyl-peptidase-4",
+   "section": "zoom",
+   "title": "DPP4 (dipeptidyl peptidase 4)",
+   "line": "Removes the first two when the second is proline (P).",
+   "more": [
+    "It takes a pair of residues off the left-hand (N) end, best when the second one is proline, whose ring puts a stiff kink in the chain."
+   ],
+   "facts": [
+    {
+     "k": "Rule used in this game",
+     "v": "removes the first two when the second is proline (P)",
+     "src": [
+      "ec-dpp4"
+     ]
+    }
+   ],
+   "links": [
+    "aminopeptidase-n"
+   ],
+   "src": [
+    "ec-dpp4"
+   ]
+  },
+  "pancreatic-amylase": {
+   "id": "pancreatic-amylase",
+   "section": "zoom",
+   "title": "Pancreatic amylase",
+   "line": "Cuts α-1,4 links inside starch chains.",
+   "more": [
+    "Amylase is an inside cutter (endo-acting): it breaks α-1,4 links within the chain, more or less at random. The end links are left unmarked here because this game only counts inside cuts."
+   ],
+   "src": [
+    "ec-amylase"
+   ]
+  },
+  "sucrase-isomaltase": {
+   "id": "sucrase-isomaltase",
+   "section": "zoom",
+   "title": "Sucrase-isomaltase",
+   "line": "Splits table sugar, and undoes starch's α-1,6 branch links.",
+   "more": [
+    "The α-1,6 link joins carbon 1 of one glucose to carbon 6 of the next. That is a different shape from α-1,4, so it needs its own active site. The branch is drawn flat here.",
+    "Sucrose plus water gives glucose and fructose. The sucrase half of sucrase-isomaltase grips the glucose side of the molecule."
+   ],
+   "src": [
+    "ec-isomaltase",
+    "ec-sucrase"
+   ]
+  },
+  "lactase": {
+   "id": "lactase",
+   "section": "zoom",
+   "title": "Lactase",
+   "line": "Splits lactose into galactose and glucose.",
+   "more": [
+    "Lactose plus water gives galactose and glucose. The link is β, pointing the other way from starch's α links, and lactase is the enzyme shaped for it."
+   ],
+   "src": [
+    "ec-lactase"
+   ]
+  },
+  "pancreatic-lipase": {
+   "id": "pancreatic-lipase",
+   "section": "zoom",
+   "title": "Pancreatic lipase",
+   "line": "Takes the outer two tails off a fat.",
+   "more": [
+    "Pancreatic lipase prefers the two outer ester bonds, leaving mostly a 2-monoacylglycerol (one tail on the middle) and two free fatty acids. It works on the surface of oil droplets, with a helper protein, colipase."
+   ],
+   "src": [
+    "up-lipase",
+    "ec-lipase"
+   ]
+  }
+ },
+ "sources": {
+  "ec-trypsin": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.21.4: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.21.4",
+   "quote": "Preferential cleavage: Arg-|-Xaa, Lys-|-Xaa.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-chymo": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.21.1: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.21.1",
+   "quote": "Preferential cleavage: Tyr-|-Xaa, Trp-|-Xaa, Phe-|-Xaa, Leu-|-Xaa.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-pepsin": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.23.1: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.23.1",
+   "quote": "Preferential cleavage: hydrophobic, preferably aromatic, residues in P1 and P1' positions. Cleaves 1-Phe-|-Val-2, 4-Gln-|-His-5, 13-Glu-|-Ala-14, 14-Ala-|-Leu-15, 15-Leu-|-Tyr-16, 16-Tyr-|-Leu-17, 23-Gly-|-Phe-24, 24-Phe-|-Phe-25 and 25-Phe-|-Tyr-26 bonds in the B chain of insulin.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-elastase2": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.21.71: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.21.71",
+   "quote": "Preferential cleavage: Leu-|-Xaa, Met-|-Xaa and Phe-|-Xaa.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-elastase2-human": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.21.71: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.21.71",
+   "quote": "human pancreatic elastase is of type II.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-cpa": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.17.1: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.17.1",
+   "quote": "Release of a C-terminal amino acid, but little or no action with -Asp, -Glu, -Arg, -Lys or -Pro.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-cpb": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.17.2: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.17.2",
+   "quote": "Preferential release of a C-terminal lysine or arginine amino acid.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-dpp4": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.14.5: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.14.5",
+   "quote": "Release of an N-terminal dipeptide, Xaa-Yaa-|-Zaa-, from a polypeptide, preferentially when Yaa is Pro, provided Zaa is neither Pro nor hydroxyproline.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-apn": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.4.11.2: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.4.11.2",
+   "quote": "Release of an N-terminal amino acid, Xaa-|-Yaa- from a peptide, amide or arylamide. Xaa is preferably Ala, but may be most amino acids including Pro (slow action). When a terminal hydrophobic residue is followed by a prolyl residue, the two may be released as an intact Xaa-Pro dipeptide.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-amylase": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.2.1.1: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.2.1.1",
+   "quote": "Endohydrolysis of (1->4)-alpha-D-glucosidic linkages in polysaccharides containing three or more (1->4)-alpha-linked D-glucose units.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-isomaltase": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.2.1.10: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.2.1.10",
+   "quote": "Hydrolysis of (1->6)-alpha-D-glucosidic linkages in some oligosaccharides produced from starch and glycogen by alpha-amylase, and in isomaltose.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-sucrase": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.2.1.48: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.2.1.48",
+   "quote": "sucrose + H2O = beta-D-fructose + alpha-D-glucose.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-lactase": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.2.1.108: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.2.1.108",
+   "quote": "lactose + H2O = beta-D-galactose + D-glucose.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "ec-lipase": {
+   "label": "ENZYME (Swiss Institute of Bioinformatics), EC 3.1.1.3: enzyme reaction record",
+   "href": "https://enzyme.expasy.org/EC/3.1.1.3",
+   "quote": "The pancreatic enzyme requires a protein cofactor, namely colipase, to counteract the inhibitory effects of bile salts.",
+   "read": "FULL",
+   "type": "database"
+  },
+  "up-lipase": {
+   "label": "UniProt P16233, human pancreatic triacylglycerol lipase",
+   "href": "https://www.uniprot.org/uniprotkb/P16233/entry",
+   "quote": "preferentially splits the esters of long-chain fatty acids at positions 1 and 3",
+   "read": "PART",
+   "type": "database"
+  },
+  "trypsin-proline": {
+   "label": "Rodriguez and colleagues, Does trypsin cut before proline? Journal of Proteome Research",
+   "href": "https://doi.org/10.1021/pr0705035",
+   "quote": "Our analysis revealed a surprisingly large number of cleavages before proline.",
+   "read": "ABSTRACT",
+   "type": "paper",
+   "year": 2008
+  },
+  "pocket-trypsin": {
+   "label": "Fluorine-induced polarity increases inhibitory activity of BPTI towards chymotrypsin (open access, 2022)",
+   "href": "https://europepmc.org/article/PMC/PMC9175108",
+   "quote": "Whereas in trypsin a negatively charged active site is comprised of Asp189, Gly216 and Gly226, explaining its specificity towards cleavage at arginine and lysine at the P1 position.",
+   "read": "PART",
+   "type": "paper",
+   "year": 2022
+  },
+  "pocket-chymo": {
+   "label": "Fluorine-induced polarity increases inhibitory activity of BPTI towards chymotrypsin (open access, 2022)",
+   "href": "https://europepmc.org/article/PMC/PMC9175108",
+   "quote": "This is accounted by the hydrophobic pocket formed by Ser189, Gly216 and Gly226, which is spacious enough for bulky residues.",
+   "read": "PART",
+   "type": "paper",
+   "year": 2022
+  },
+  "pocket-cpb": {
+   "label": "Structure-activity relationships of anabaenopeptins as carboxypeptidase and phosphatase inhibitors (open access, 2026)",
+   "href": "https://europepmc.org/article/PMC/PMC12927552",
+   "quote": "specificity pocket is lined with polar and acidic residues, including Asp255 and Ser207",
+   "read": "PART",
+   "type": "paper",
+   "year": 2026
+  },
+  "pocket-cpa": {
+   "label": "Structure-activity relationships of anabaenopeptins as carboxypeptidase and phosphatase inhibitors (open access, 2026)",
+   "href": "https://europepmc.org/article/PMC/PMC12927552",
+   "quote": "which favors stabilization of positively charged side chains, in contrast to the hydrophobic pocket in CPA",
+   "read": "PART",
+   "type": "paper",
+   "year": 2026
+  },
+  "up-P01012": {
+   "label": "UniProt P01012, hen ovalbumin (sequence; positions count from the first methionine)",
+   "href": "https://www.uniprot.org/uniprotkb/P01012/entry",
+   "read": "PART",
+   "type": "database"
+  },
+  "up-P02666": {
+   "label": "UniProt P02666, cow beta-casein (sequence; positions include the 15-residue signal)",
+   "href": "https://www.uniprot.org/uniprotkb/P02666/entry",
+   "read": "PART",
+   "type": "database"
+  }
+ },
+ "terms": {
+  "residue": "One amino acid once it is linked into a chain.",
+  "hydrophobic": "Water-avoiding: oily side chains that would rather touch each other than water.",
+  "ester": "The link between an acid and an alcohol. A fat is three fatty acids joined to glycerol by ester links.",
+  "glycerol": "A three-carbon molecule with a hook for one fatty acid on each carbon.",
+  "proline": "An amino acid whose side chain loops back onto the backbone, making a stiff kink.",
+  "endo-acting": "Cutting inside a chain, not nibbling from its end.",
+  "mass-spectrometry": "Weighing molecules very precisely, used here to read which pieces a digest produced."
+ }
+}

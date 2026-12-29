@@ -1,0 +1,222 @@
+{
+ "slug": "rda-label-decoded",
+ "strips": {
+  "plan.0": {
+   "title": "Compare two packs",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Pack A",
+       "lines": [
+        "sodium",
+        "%DV ?"
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "title": "Pack B",
+       "lines": [
+        "sodium",
+        "%DV ?"
+       ]
+      }
+     ],
+     "join": "or",
+     "cap": "Compare **sodium %DV** side by side.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Patterns, not one day",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_phone",
+      "title": "App",
+      "icon": "list",
+      "lines": [
+       "today's %"
+      ],
+      "name": "a day"
+     },
+     "in": [
+      {
+       "o": "c_calendar",
+       "label": "week",
+       "mark": "pattern"
+      }
+     ],
+     "cap": "Look for **patterns** instead.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Add to grains",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "rice",
+       "name": "rice"
+      },
+      {
+       "o": "roti",
+       "name": "roti"
+      }
+     ],
+     "join": "or",
+     "cap": "Mostly **rice or roti**?"
+    },
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "bowl",
+       "fill": "dal",
+       "name": "dal"
+      },
+      {
+       "o": "tub",
+       "label": "Dahi"
+      },
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "paneer",
+       "name": "paneer"
+      }
+     ],
+     "join": "or",
+     "cap": "Add **once a day**.",
+     "done": true
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "Low or high",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Low",
+       "lines": [
+        "5% DV",
+        "or less"
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "title": "High",
+       "lines": [
+        "20% DV",
+        "or more"
+       ]
+      }
+     ],
+     "cap": "Per serving: **5% low**, **20% high**.",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Which number is it?",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "EAR",
+       "lines": [
+        "half of",
+        "healthy",
+        "people"
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "title": "RDA",
+       "lines": [
+        "97–98% of",
+        "healthy",
+        "people"
+       ]
+      }
+     ],
+     "cap": "EAR: half. **RDA: nearly all.**"
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "Plan with EAR",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Menu",
+       "lines": [
+        "use EAR",
+        "not RDA"
+       ]
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.3
+        },
+        {
+         "food": "dal",
+         "frac": 0.35
+        },
+        {
+         "food": "curd",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "cap": "**Plan with EAR**, not RDA."
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Needs differ",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "shoe",
+       "s": 0.75
+      },
+      {
+       "o": "shoe",
+       "s": 1.1,
+       "name": "like shoe sizes"
+      },
+      {
+       "o": "shoe",
+       "s": 1.45
+      }
+     ],
+     "cap": "Healthy people's **needs vary**."
+    }
+   ]
+  }
+ }
+}

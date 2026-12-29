@@ -9,7 +9,8 @@ import groups from "../plate/build/groups.json";
 import { trackById, PEOPLE, VIDEOS, QUIZ, METHOD, PAPERS } from "./tracks.js";
 import { ROUTES, SOURCES, COUNTRIES, CHECKED, readOn } from "./routes.js";
 import Scene from "./Scene.jsx";
-import { WordsProvider, Words } from "./Words.jsx";
+import { WordsProvider, Words, split } from "./Words.jsx";
+import { TERM } from "./terms.js";
 import "./certified.css";
 import "./tracks.css";
 
@@ -80,14 +81,15 @@ function Quiz({ items }) {
   const [pick, setPick] = useState({});
   return (
     <>
-      <p className="ct-why">Our own questions, written to feel like the job. None is from a real exam, and nothing is scored or saved.</p>
+      <p className="ct-why">Our own questions, not from any real exam. Nothing is saved.</p>
       <ol className="tk-quiz">
-        {items.map(([q, choices, right, why, claim], i) => (
+        {items.map(([q, choices, right, why, claim, hint], i) => (
           <li key={q}>
             <p><Words text={q} /></p>
             <div role="group" aria-label={`Answers to question ${i + 1}`}>
               {choices.map((c, k) => <button key={c} type="button" aria-pressed={pick[i] === k} className={pick[i] === k ? (k === right ? "is-right" : "is-not") : ""} onClick={() => setPick((p) => ({ ...p, [i]: k }))}>{c}</button>)}
             </div>
+            {hint && pick[i] === undefined && <details className="ct-src"><summary>A hint</summary><p><Words text={hint} /></p></details>}
             <p className="tk-answer" aria-live="polite">{pick[i] === undefined ? "" : <><b>{pick[i] === right ? "Yes." : `Not quite. It is “${choices[right]}”.`}</b> <Words text={why} /></>}</p>
             {pick[i] !== undefined && claim && <details className="ct-src"><summary>The source</summary><ul>{groups.claims[claim].quotes.map(([k, words]) => <li key={words}><q>{words}</q> <Out href={groups.sources[k].url}>{groups.sources[k].cite}</Out></li>)}</ul></details>}
           </li>
@@ -97,19 +99,53 @@ function Quiz({ items }) {
   );
 }
 
+// Flashcards: the words this track's own pages use (terms.js), one at a time. Term first, tap for the meaning.
+const wordsOf = (t) => {
+  const text = [t.line, t.degree, t.fun, t.hard, t.exam, ...t.facts.map((f) => f.t), ...QUIZ[t.id].flatMap(([q, , , why]) => [q, why]),
+    ...ROUTES.filter((r) => t.routes.includes(r.id)).flatMap((r) => r.steps.flatMap((x) => [x.t, x.why, x.do]))];
+  return [...new Set(text.flatMap((x) => split(x).filter(Array.isArray).map(([id]) => id)))];
+};
+
+function Cards({ ids }) {
+  const [i, setI] = useState(0), [turned, setTurned] = useState(false);
+  const term = TERM[ids[i]], src = term.src && SOURCES[term.src];
+  const go = (d) => { setI((i + d + ids.length) % ids.length); setTurned(false); };
+  return (
+    <div className="tk-cards">
+      <button type="button" className="tk-card" data-no-gloss aria-live="polite" onClick={() => setTurned((v) => !v)}>
+        {turned ? <span>{term.d}</span> : <><b>{term.t}</b><small>Tap to turn</small></>}
+      </button>
+      {turned && src && <p><Out href={src[2]}>{src[0]}: {src[1]}</Out></p>}
+      <div className="tk-cardnav">
+        <button type="button" onClick={() => go(-1)}>Previous</button>
+        <span>{i + 1} of {ids.length}</span>
+        <button type="button" onClick={() => go(1)}>Next</button>
+      </div>
+    </div>
+  );
+}
+
 // "when and where, what gets in the way, what I'll do then": kept on this device only
 function Plan({ id }) {
   const KEY = "relish.nutcert.plan." + id;
   const [v, setV] = useState(() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } });
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window */ } }, [KEY, v]);
-  const field = (k, label) => <label><span>{label}</span><input type="text" maxLength={300} value={v[k] || ""} onChange={(e) => setV((o) => ({ ...o, [k]: e.target.value }))} /></label>;
+  // Tap a ready answer to fill the box, then change it, or type your own.
+  const field = (k, label, ready) => (
+    <div className="tk-field">
+      <label><span>{label}</span><input type="text" maxLength={300} value={v[k] || ""} onChange={(e) => setV((o) => ({ ...o, [k]: e.target.value }))} /></label>
+      <div className="tk-ready" role="group" aria-label={`Ready answers: ${label}`}>
+        {ready.map((r) => <button key={r} type="button" aria-pressed={v[k] === r} onClick={() => setV((o) => ({ ...o, [k]: r }))}>{r}</button>)}
+      </div>
+    </div>
+  );
   return (
     <div className="tk-plan">
-      {field("want", "What I want from this")}
-      {field("when", "My first step, and when and where I'll do it")}
-      {field("block", "What is most likely to get in the way")}
-      {field("then", "If that happens, I will")}
-      <p className="ct-why">Stays in this browser. We can't see it.</p>
+      {field("want", "What I want from this", ["A new career", "To do my current job better", "To help my family and community"])}
+      {field("when", "My first step, and when and where I'll do it", ["Read one route page this weekend", "Email one programme on Monday", "Ask someone who does the job, this month"])}
+      {field("block", "What is most likely to get in the way", ["Time", "Money", "Not sure I can handle the science"])}
+      {field("then", "If that happens, I will", ["Set one fixed hour a week", "Look for a shorter or cheaper route", "Try one free lesson first"])}
+      <p className="ct-why">Stays in this browser.</p>
     </div>
   );
 }
@@ -122,7 +158,7 @@ export default function TrackPage() {
     return () => { document.title = prev; };
   }, [t]);
   if (!t) return <Navigate to="/certified" replace />;
-  const routes = ROUTES.filter((r) => t.routes.includes(r.id));
+  const routes = ROUTES.filter((r) => t.routes.includes(r.id)), cards = wordsOf(t);
   return (
     <div className="ct-page rl-page" key={t.id}>
       <TopBar here="/certified" />
@@ -156,8 +192,9 @@ export default function TrackPage() {
             <ul className="tk-lessons">{t.lessons.map((id) => <Lesson key={id} id={id} />)}</ul>
             <h3>Now try two questions</h3>
             <Quiz items={QUIZ[t.id]} />
+            {cards.length > 0 && <><h3>Flashcards: the words of this job</h3><Cards ids={cards} /></>}
             <h3>Watch</h3>
-            <p className="ct-why">YouTube's own player, loaded only when you press play. Picked by title; we have not watched them.</p>
+            <p className="ct-why">YouTube loads only when you press play. Picked by title; we have not watched them.</p>
             <ul className="tk-videos">{t.videos.map((v) => <Video key={v} id={v} />)}</ul>
           </section>
 
@@ -166,7 +203,6 @@ export default function TrackPage() {
             <p><Words text={t.exam} /></p>
             <Proof q={t.exam_q} />
             {t.facts.length > 0 && <ul className="tk-facts">{t.facts.map((f) => <li key={f.t}><Words text={f.t} /><Proof q={f.q} /></li>)}</ul>}
-            <p className="ct-why">Relish writes its own practice questions and copies none from any exam.</p>
           </section>
 
           <section id="tk-steps">
@@ -180,7 +216,6 @@ export default function TrackPage() {
           <Fold icon="info" title="Why this page is built this way" preview="What the studies suggest about finishing" level={2}>
             <ul className="tk-lessons">{METHOD.map((m) => <li key={m.url}><p><Words text={m.t} /></p><details className="ct-src"><summary>{m.from}</summary><ul>{m.q.map(([, words]) => <li key={words}><q>{words}</q></li>)}</ul><p><Out href={m.url}>Open the paper</Out></p></details></li>)}</ul>
           </Fold>
-          <p className="ct-more">Other sites open in a new tab and are not shown inside this page: most refuse to be framed, and a copy could be out of date without you knowing.</p>
         </main>
       </WordsProvider>
     </div>

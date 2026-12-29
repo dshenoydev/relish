@@ -51,7 +51,7 @@ export function HepView({ items }) {
       <ul className="bp-hep-rows">
         {rows.map(([k, label, p, note]) => (
           <li key={k}>
-            <span className="bp-hep-l"><i className={`bp-sw bp-hep-${k}`} /><W real={label.real} cozy={label.cozy} /></span>
+            <span className="bp-hep-l"><i className={`bp-sw bp-hep-${k}`} /><span><W real={label.real} cozy={label.cozy} /></span></span>
             <span className="bp-hep-bar"><i style={{ width: pct(Math.min(1, p.counts / (HEP_GUIDE[k] * 2))) }} /><i className="is-no" style={{ width: pct(Math.min(1, (p.all - p.counts) / (HEP_GUIDE[k] * 2))) }} /><b style={{ left: "50%" }} aria-hidden="true" /></span>
             <span className="bp-hep-v">{pct(p.counts)} <small>/ {HEP_GUIDE[k] === 0.5 ? "½" : "¼"}</small></span>
             {note && <small className="bp-hep-note"><W real={note.real} cozy={note.cozy} /></small>}
@@ -135,8 +135,8 @@ export function MacroMap({ items }) {
       </ul>
       <p className="bp-view-note">
         {sel ? <>{sel.f.name}: {pct(sel.s.carbs)} of its energy from carbs, {pct(sel.s.protein)} protein, {pct(sel.s.fat)} fat. </> : null}
-        <W real="Where a food sits = how its own energy splits (4/4/9 kcal per g, FAO 2003); bigger = more of this plate's energy. Tap one."
-          cozy="Each food sits where its energy comes from. Bigger means it brings more to this plate. Tap one!" />
+        <W real="Where a food sits = how its own energy splits (4/4/9 kcal per g, FAO 2003); bigger = more of this plate's energy."
+          cozy="Each food sits where its energy comes from. Bigger means it brings more to this plate." />
       </p>
     </div>
   );

@@ -45,6 +45,8 @@
 .fin-more { margin: 1rem 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .fin-more > summary { cursor: pointer; padding: .8rem 0; min-height: 44px; box-sizing: border-box; font-weight: 700; font-size: .95rem; list-style: none; display: flex; align-items: center; gap: .5rem; }
 .fin-more > summary::-webkit-details-marker { display: none; }
+.fin-more > summary::after { content: "▾"; margin-left: auto; }
+.fin-more[open] > summary::after { content: "▴"; }
 .fin-more > summary small { font-weight: 400; opacity: .75; }
 [data-world="cozy"] .fin-moment, [data-world="cozy"] .fin-door-link { border-radius: 26px; }
 [data-world="cozy"] .fin-pic { border-radius: 20px; }
@@ -77,3 +79,10 @@
 .fin-rail { max-width: 100%; box-sizing: border-box; }
 .fin-stone { min-width: 0; }
 .fin { scroll-margin-top: 72px; }
+.fin-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fin-pic:has(.fin-img)::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--k, #2f7a5f) 30%, transparent); }
+.fin-pic:has(.fin-img) .fin-glyph { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.fin-pic:has(.fin-img) i { display: none; }
+.fin-credit { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--rl-muted, #5c6b62); }
+.fin-credit summary { cursor: pointer; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.fin-credit summary:focus-visible { outline: 2px solid var(--rl-accent, #2f6b4f); outline-offset: 2px; }

@@ -6,18 +6,28 @@ import { PageHead } from "../ui/Fold.jsx";
 import { TRACKS, PEOPLE } from "./tracks.js";
 import { ROUTES, COUNTRIES } from "./routes.js";
 import Scene from "./Scene.jsx";
+import { unlockState } from "./unlock.js";
 import { WordsProvider, Words } from "./Words.jsx";
 import "./certified.css";
 import "./tracks.css";
 
 export default function LandingPage() {
   useEffect(() => { const prev = document.title; document.title = "Get certified in nutrition · Relish"; return () => { document.title = prev; }; }, []);
+  const lock = unlockState();
   return (
     <div className="ct-page rl-page">
       <TopBar here="/certified" />
       <PageHead title="Get certified in nutrition" lede="Four kinds of work. Meet who does each, try a piece of it, then see the steps." />
       <WordsProvider>
         <main className="tk-land">
+          {lock.locked ? (
+            <section className="tk-lock" aria-labelledby="tk-lock">
+              <h2 id="tk-lock">Read {lock.need} articles to open this</h2>
+              <progress max={lock.need} value={lock.read} aria-label="Articles read" />
+              <p>{lock.read} of {lock.need} read</p>
+              <p><Link className="rl-btn" to="/articles">Pick an article</Link></p>
+            </section>
+          ) : (<>
           <ul className="tk-panels">
             {TRACKS.map((t) => (
               <li key={t.id} className={"tk-panel tk-" + t.scene}>
@@ -42,6 +52,7 @@ export default function LandingPage() {
             ))}
             <p className="tk-note">Canada is held back: the bodies that run it ask AI tools not to read their sites, so we did not.</p>
           </section>
+          </>)}
         </main>
       </WordsProvider>
     </div>

@@ -11,7 +11,7 @@ import { glossify } from "../glossary/glossify.jsx";
 import { closeSource, hostOf, loadRecord } from "./store.js";
 
 const READ = {
-  FULL: ["We read the whole paper", "Methods, results and tables, not only the summary at the top."],
+  FULL: ["We read the whole paper", "Methods, results and tables."],
   PART: ["We read part of the paper", "The parts that were free to open."],
   ABSTRACT: ["We read the abstract only", "The abstract is the short summary at the top of a paper. The full text was not free to open, so treat the detail with care."],
   "NOT READ": ["We could not open this one", "It is listed so you can check it yourself."],
@@ -32,6 +32,27 @@ function people(a = []) {
   return `${a.slice(0, 5).map(name).join(", ")} and ${a.length - 5} others`;
 }
 
+// The tapped percentage (src/sources/Pct.jsx): what it counts, in whom, when, and whether we found it in the source.
+function Figure({ f }) {
+  const ok = f.status === "verified";
+  const row = (label, v) => v && <div><dt>{label}</dt><dd>{v}</dd></div>;
+  return (
+    <section className="src-fig" aria-label="The number you tapped">
+      <p className="src-fig-n">{f.fig}{!ok && <span className="src-unv">Unverified</span>}</p>
+      {f.means && <p className="src-fig-means">{f.means}</p>}
+      {!ok && <p className="src-pending">We could not find this figure in the source below, so treat it as unconfirmed.</p>}
+      <dl className="src-facts">
+        {row("Who", f.population)}
+        {row("When", f.year)}
+        {row("Measured by", f.measured)}
+        {f.sum ? row("The sum", f.sum) : ok && row("The source says", f.quote && <q>{f.quote}</q>)}
+        {f.also && row("Daily amount from", <a href={f.also.url} target="_blank" rel="noopener noreferrer">{f.also.title}</a>)}
+        {row("Note", f.note)}
+      </dl>
+    </section>
+  );
+}
+
 /** "Women and men; adults, older adults", from the index tags only. */
 function whoLine(w) {
   if (!w) return "";
@@ -44,7 +65,7 @@ function whoLine(w) {
 
 const READ_ALIAS = { "full text": "FULL", full: "FULL", abstract: "ABSTRACT", "abstract only": "ABSTRACT" };
 
-export default function SourcePanel({ src, rest, quotes = [] }) {
+export default function SourcePanel({ src, rest, quotes = [], figure }) {
   const [state, setState] = useState({ r: undefined, failed: false });
   const box = useRef(null);
   const seen = useMemo(() => new Map(), [src.url]);
@@ -102,6 +123,7 @@ export default function SourcePanel({ src, rest, quotes = [] }) {
           </p>
         ))}
 
+        {figure && <Figure f={figure} />}
         <h2 id="src-title" className="src-title">{title}</h2>
         {r === undefined && <p className="src-wait" aria-busy="true">Fetching the record…</p>}
         {byline && <p className="src-by">{byline}</p>}
@@ -115,8 +137,8 @@ export default function SourcePanel({ src, rest, quotes = [] }) {
             {s.limits && <p><b className="src-lab is-limit">What it cannot show</b> {g(s.limits, "limits")}</p>}
           </section>
         )}
-        {r && !s?.found && <p className="src-pending">Our plain summary of this source is still being checked against the source itself. Until it passes, you see only the record.</p>}
-        {r === null && !state.failed && !byline && !quotes.length && <p className="src-pending">We hold no fuller record for this link yet. The title above is the one this page gives it.</p>}
+        {r && !s?.found && <p className="src-pending">Our summary is still being checked, so you see only the record.</p>}
+        {r === null && !state.failed && !byline && !quotes.length && <p className="src-pending">No fuller record yet. The title is the one this page gives it.</p>}
         {state.failed && <p className="src-pending">The record did not load. The title above is the one this page gives it.</p>}
 
         {rest.length > 0 && (
@@ -153,7 +175,7 @@ export default function SourcePanel({ src, rest, quotes = [] }) {
           <a className="src-leave" href={src.url} target="_blank" rel="noopener noreferrer">
             {leave} <Icon name="external" size={16} />
           </a>
-          <p className="src-leave-note">Leaves Relish. Opens {host || "the publisher's site"} in a new tab.{/pubmed\.ncbi/.test(host) ? " PubMed is the public catalogue of medical papers; its page links on to the full article." : ""}</p>
+          <p className="src-leave-note">Leaves Relish. Opens {host || "the publisher's site"} in a new tab.</p>
           <button type="button" className="src-stay" onClick={closeSource}>Back to the page</button>
         </div>
       </div>

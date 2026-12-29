@@ -27,7 +27,7 @@ export default function WorldAsk() {
         <button type="button" className="rl-ask-btn" data-world="cozy" onClick={() => choose("cozy")}>Make the site cutesy for me!!</button>
         <button type="button" className="rl-ask-btn" data-world="real" onClick={() => choose("real")}>No thanks, leave it professional</button>
       </div>
-      <p className="rl-ask-note">You can switch any time at the top, or drag the UV lens to peek at the other look.</p>
+      <p className="rl-ask-note">You can switch any time at the top.</p>
     </div>
   );
 }

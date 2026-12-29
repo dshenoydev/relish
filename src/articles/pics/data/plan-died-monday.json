@@ -1,0 +1,269 @@
+{
+ "slug": "plan-died-monday",
+ "strips": {
+  "plan.0": {
+   "title": "Pantry plate tonight",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "can",
+       "name": "canned chana",
+       "label": "Chana"
+      },
+      {
+       "o": "bowl",
+       "name": "dal",
+       "fill": "dal",
+       "heap": false
+      }
+     ],
+     "cap": "Canned chana **or** dal",
+     "join": "or"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "rice",
+       "name": "rice"
+      },
+      {
+       "o": "roti",
+       "name": "roti"
+      }
+     ],
+     "cap": "plus rice **or** roti",
+     "join": "or"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "tomato",
+       "name": "softest"
+      },
+      {
+       "o": "c_plate",
+       "name": "plate",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.34
+        },
+        {
+         "food": "rice",
+         "frac": 0.33
+        },
+        {
+         "food": "veg",
+         "frac": 0.33
+        }
+       ]
+      }
+     ],
+     "cap": "plus the **softest vegetable**.",
+     "arrows": [
+      [
+       108,
+       190
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "One if-then card",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "clock",
+       "name": "after 7",
+       "time": "7"
+      },
+      {
+       "o": "c_box",
+       "name": "prepped food",
+       "cross": true,
+       "label": "Prep"
+      }
+     ],
+     "cap": "**After 7**, nothing prepped?"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "If-then",
+       "lines": [
+        "after 7, no prep:",
+        "pantry plate"
+       ],
+       "name": "the card"
+      }
+     ],
+     "cap": "Then **I make the pantry plate**. Stick it up.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Size next week",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "this week",
+       "label": "Week",
+       "mark": "✓"
+      },
+      {
+       "o": "c_notebook",
+       "name": "real evenings",
+       "title": "Cooked",
+       "lines": [
+        "count the",
+        "nights"
+       ]
+      }
+     ],
+     "cap": "Sunday: count **this week's real evenings**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Plan",
+       "lines": [
+        "cook every",
+        "night"
+       ],
+       "name": "best week",
+       "cross": true
+      },
+      {
+       "o": "c_calendar",
+       "name": "real week",
+       "tick": true,
+       "label": "Next",
+       "mark": "✓"
+      }
+     ],
+     "cap": "Plan **only that many** cooked dinners.",
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "Just tonight",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "tonight",
+       "parts": [
+        {
+         "food": "dal",
+         "frac": 0.34
+        },
+        {
+         "food": "roti",
+         "frac": 0.33
+        },
+        {
+         "food": "veg",
+         "frac": 0.33
+        }
+       ]
+      },
+      {
+       "o": "sun",
+       "name": "tomorrow:|normal"
+      },
+      {
+       "o": "c_plate",
+       "name": "double portion",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.5
+        },
+        {
+         "food": "dal",
+         "frac": 0.5
+        }
+       ],
+       "cross": true
+      }
+     ],
+     "cap": "**Tomorrow** the plan **resumes**. No double portions."
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Set-up, not stamina",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_bubble",
+       "text": "stamina?",
+       "name": "willpower",
+       "cross": true
+      },
+      {
+       "o": "c_calendar",
+       "name": "this week's|evenings",
+       "tick": true,
+       "label": "Plan",
+       "mark": "✓"
+      }
+     ],
+     "cap": "It's the **plan's size**, not willpower."
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "One card",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "If",
+       "lines": [
+        "after 7,",
+        "nothing prepped"
+       ]
+      },
+      {
+       "o": "c_notebook",
+       "title": "Then",
+       "lines": [
+        "pantry",
+        "plate"
+       ]
+      },
+      {
+       "o": "fridge",
+       "name": "stick it here"
+      }
+     ],
+     "cap": "**One** card on the fridge: if this, then that."
+    }
+   ]
+  }
+ }
+}

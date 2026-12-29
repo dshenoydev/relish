@@ -10,11 +10,13 @@ import "./you.css";
 import TopBar from "../ui/TopBar.jsx";
 import Icon from "../ui/Icon.jsx";
 import { W } from "../ui/world.jsx";
+import { BodyType, heightText, useUnits } from "../ui/units.jsx";
 import { sfx, setSound, useSound } from "../play/kit/sfx";
 import COMMUNITY from "../content/community.json";
 import SAFETY from "../content/safety.json";
 import RATES from "./rates.json";
 import Avatar, { GEAR, HAIR_COLORS, HAIR_STYLES, OUTFITS, SKINS } from "./Avatar";
+import Info from "../ui/Info.jsx";
 import {
   AGE_BANDS, ASSUMPTIONS, DAYS, DAY_LONG, EFFORTS, GRID, HORIZONS, INTEREST, INTERESTS, LAPSE_LINE, REFERRAL_LINE, WPM,
   busyFromEvents, effectiveWeeks, friendMessage, gcalLink, isAdult, isTeen, kindForVenue, mondayOf, niceTime, outcomesFor, parseIcs,
@@ -76,8 +78,6 @@ function Shell({ children }) {
       } />
       {children}
       <footer className="yu-foot">
-        <p><W real="Every rate here comes from a public guideline or a study we read, listed under &quot;How we got this&quot;. The stats are a picture of habits, not a measurement of you."
-          cozy="Every rate here comes from a public guideline or a study we read, listed under &quot;How we got this&quot;. The game stats are a picture of habits, not a measurement of you." /></p>
         <p data-group="foot-links"><Link to="/articles">All articles</Link> · <Link to="/for">Find your corner</Link> · <Link to="/play">The arcade</Link></p>
       </footer>
     </div>
@@ -139,6 +139,7 @@ function HelpCard({ kind, teen }) {
 
 // ---------- the Grounded profile card (the Approachable world shows the voxel avatar instead) ----------
 function ProfileCard({ s }) {
+  const units = useUnits();
   const adult = isAdult(s.age);
   const rows = [
     ["Name", s.name || "—"],
@@ -148,7 +149,7 @@ function ProfileCard({ s }) {
     ["Sleep lately", labelOf(SLEEP_OPTS, s.now.sleep)],
     ["With people", labelOf(PEOPLE_OPTS, s.now.friends)],
   ];
-  if (adult && s.body.heightCm) rows.push(["Height", `${s.body.heightCm} cm`]);
+  if (adult && s.body.heightCm) rows.push(["Height", heightText(Number(s.body.heightCm), units.height)]);
   if (adult && s.body.weightKg) rows.push(["Weight", "Saved; used only for a protein range"]);
   return (
     <section className="yu-profile" aria-label="Your profile">
@@ -180,7 +181,7 @@ function Create({ s, set, next }) {
       <div className="yu-panel">
         <section className="yu-card" aria-labelledby="yu-age-t">
           <h2 id="yu-age-t"><W real="Age" cozy="First: how old are you?" /></h2>
-          <p><W real="Sleep needs, activity guidelines and the questions asked all depend on age." cozy="So the plan fits you. Sleep needs, activity guidelines and what we'll ask all change with age." /></p>
+          <div><Info about="why we ask your age"><W real="Sleep needs, activity guidelines and the questions asked all depend on age." cozy="So the plan fits you. Sleep needs, activity guidelines and what we'll ask all change with age." /></Info></div>
           <Radios label="Age" value={s.age} options={AGE_BANDS} onChange={(age) => set((p) => ({ age, outcomes: p.outcomes.filter((o) => outcomesFor(age).some((x) => x.id === o)), body: isAdult(age) ? p.body : { heightCm: "", weightKg: "" } }))} />
           {s.age === "u13" && (
             <div className="yu-stop" style={{ marginTop: 14 }}>
@@ -193,8 +194,6 @@ function Create({ s, set, next }) {
         {s.age && s.age !== "u13" && (<>
           <section className="yu-card" aria-labelledby="yu-look-t">
             <h2 id="yu-look-t"><W real="Your card" cozy="Make your character" /></h2>
-            <p><W real="A name and a look for your card. The look is the same now and later; only the equipment and the stats change."
-              cozy="Same person now and later. What changes is the gear and the stats." /></p>
             <label className="yu-num" style={{ marginTop: 6 }}>Name (optional)
               <input className="yu-input" maxLength={24} value={s.name} onChange={(e) => set({ name: e.target.value })} placeholder="Future legend" />
             </label>
@@ -213,7 +212,6 @@ function Create({ s, set, next }) {
 
           <section className="yu-card" aria-labelledby="yu-now-t">
             <h2 id="yu-now-t"><W real="Starting point" cozy="Where you are now" /></h2>
-            <p><W real="Approximate answers are enough. They set the starting values; nothing is graded." cozy="Rough answers are perfect. These set your starting stats; nobody is grading." /></p>
             <Radios label="Moving on purpose" value={s.now.moveDays} onChange={(v) => set((p) => ({ now: { ...p.now, moveDays: v } }))} options={MOVE_OPTS} />
             <Radios label="Dinners you cook in a week" value={s.now.cookNights} onChange={(v) => set((p) => ({ now: { ...p.now, cookNights: v } }))} options={COOK_OPTS} />
             <Radios label="Sleep lately" value={s.now.sleep} onChange={(v) => set((p) => ({ now: { ...p.now, sleep: v } }))} options={SLEEP_OPTS} />
@@ -223,14 +221,10 @@ function Create({ s, set, next }) {
           {adult && (
             <section className="yu-card" aria-labelledby="yu-body-t">
               <h2 id="yu-body-t">Optional: height and weight</h2>
-              <p>Skip this if you like; everything still works. We use weight for one thing only: a protein range in grams a day. No BMI, no target weight, no body picture.</p>
+              <p>We use weight only for a protein range in grams a day. No BMI or target weight.</p>
               <div className="yu-row">
-                <label className="yu-num">Height (cm)
-                  <input className="yu-input" inputMode="decimal" autoComplete="off" value={s.body.heightCm} onChange={(e) => set((p) => ({ body: { ...p.body, heightCm: e.target.value.replace(/[^0-9.]/g, "").slice(0, 5) } }))} />
-                </label>
-                <label className="yu-num">Weight (kg)
-                  <input className="yu-input" inputMode="decimal" autoComplete="off" aria-invalid={kgBad} value={s.body.weightKg} onChange={(e) => set((p) => ({ body: { ...p.body, weightKg: e.target.value.replace(/[^0-9.]/g, "").slice(0, 5) } }))} />
-                </label>
+                <BodyType kind="height" className="yu-num" inputClass="yu-input" value={s.body.heightCm} onChange={(v) => set((p) => ({ body: { ...p.body, heightCm: String(v) } }))} />
+                <BodyType kind="weight" className="yu-num" inputClass="yu-input" value={s.body.weightKg} invalid={kgBad} onChange={(v) => set((p) => ({ body: { ...p.body, weightKg: String(v) } }))} />
               </div>
               {kgBad && <p className="yu-help" style={{ marginTop: 8 }}>That number looks off, so we'll leave protein grams out. Fix it or leave it blank; both are fine.</p>}
               <div className="yu-private"><W real="" cozy={<span aria-hidden="true">🔒</span>} /><span><b>Stays on this device.</b> Saved in this browser only, never sent anywhere, never in a link. Height isn't used for any number; it's just on your card. <button type="button" className="yu-linkbtn" onClick={() => set({ body: { heightCm: "", weightKg: "" } })}>Forget these</button></span></div>
@@ -343,7 +337,7 @@ function Weeks({ months }) {
   return (
     <section className="yu-card" aria-labelledby="yu-weeks-t">
       <h2 id="yu-weeks-t" className="yu-h"><W real="Planned for real life" cozy="We planned for real life" /></h2>
-      <p className="yu-help">Plans that expect perfect weeks break. {R["gym-dropout"].text} So we counted your weeks generously:</p>
+      <p className="yu-help">{R["gym-dropout"].text}</p>
       <div className="yu-weeks">
         <div><b>{Math.round(e.weeks)}</b><span>weeks on the calendar</span></div>
         <div><b>{Math.round(e.likely)}</b><span>good weeks if most go to plan</span></div>
@@ -460,7 +454,7 @@ function ShareBox({ e, onClose }) {
         <button type="button" className="yu-mini" onClick={onClose}>Close</button>
       </div>
       {said && <p className="yu-status" role="status">{said}</p>}
-      <small className="yu-help" style={{ margin: 0 }}>You send it; Relish never messages anyone. Why bother? {R["friends-stick"].text}</small>
+      <small className="yu-help" style={{ margin: 0 }}>You send it; Relish never messages anyone. {R["friends-stick"].text}</small>
     </div>
   );
 }
@@ -544,7 +538,7 @@ function WeekCalendar({ plan, busy, setBusy, months }) {
   return (
     <section className="yu-card yu-cal" aria-labelledby="yu-cal-t">
       <h2 id="yu-cal-t" className="yu-h">Your new week</h2>
-      <p className="yu-help">Tap (or drag) to mark when you're busy; the plan moves around you. Arrow keys work too.</p>
+      <div className="yu-help"><Info about="the week grid">Tap or drag to mark when you're busy; the plan moves around you. Arrow keys work too.</Info></div>
       <div className="yu-cal-tools">
         <label className="rl-btn is-ghost yu-file"><Glyph icon="calendar" emoji="📥" /> Import a calendar (.ics)
           <input type="file" accept=".ics,text/calendar" onChange={onFile} />
@@ -578,7 +572,7 @@ function WeekCalendar({ plan, busy, setBusy, months }) {
           </li>
         ))}
       </ul>
-      <p className="yu-note"><b>Why not connect Google or Outlook directly?</b> That needs Relish to pass Google's and Microsoft's app verification, which the owner has to set up. Until then, import and export .ics files: they're read and made right here in your browser, and nothing leaves your device. (Google Calendar: Settings → Import &amp; export → Export, then unzip.) The links and the file carry only titles and times.</p>
+      <p className="yu-note">Calendar files are read and made in your browser; nothing is uploaded. Links and files carry only titles and times. <Info about="Google and Outlook">Google Calendar export: Settings → Import &amp; export → Export, then unzip.</Info></p>
     </section>
   );
 }
@@ -588,7 +582,6 @@ function FinderSlot({ interests, venues, onPick, onRemove }) {
   return (
     <section className="yu-card yu-finder" aria-labelledby="yu-find-t">
       <h2 id="yu-find-t" className="yu-h">Near you</h2>
-      <p className="yu-help">Find a place for it. Pick one and it lands in your week, ready to share.</p>
       <Suspense fallback={<p className="yu-help">Looking around…</p>}>
         <ActivityFinder interests={interests} onPick={onPick} />
       </Suspense>
@@ -724,10 +717,9 @@ function Reveal({ s, set, edit, restart, noteSafety }) {
       ) : d?.enabled && (
         <aside className="yu-coach" aria-labelledby="yu-coach-t">
           <span className="yu-kicker">{d.kicker}</span>
-          <h2 id="yu-coach-t">This is the plan if nothing goes wrong. {d.name.split(" ")[0]} is for when things do.</h2>
-          <p>{d.bio} She turns this into your actual week: your kitchen, your schedule, your bad Tuesdays.</p>
+          <h2 id="yu-coach-t">Plan it with {d.name.split(" ")[0]}</h2>
+          <p>{d.bio} She turns this into your week.</p>
           <a className="rl-btn" href={d.cta.href}>{d.cta.label}</a>
-          <small>{d.fineprint}</small>
         </aside>
       )}
 
@@ -766,8 +758,6 @@ export default function YouPage() {
           <header className="yu-hero">
             <p className="yu-kicker"><W real="Future You · habit planner" cozy="Build your character" /></p>
             <h1 className="yu-title">Future <span className="yu-title-pop">You</span></h1>
-            <div className="rl-w-real"><p className="yu-dek">Enter where you are now and pick a path to see the abilities and habits you could build in 3, 6 or 12 months. Habits, not a body; rough weeks are counted in.</p></div>
-            <div className="rl-w-cozy"><p className="yu-dek">Make your character, pick a path, and meet who you'll be in a few months. Abilities and habits, not a body. Bad weeks included.</p></div>
           </header>
         )}
         {step === "reveal" && <h1 className="yu-kicker yu-kicker-c">Future You</h1>}

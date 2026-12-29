@@ -1,0 +1,210 @@
+{
+ "slug": "water-without-the-math",
+ "strips": {
+  "plan.0": {
+   "title": "Water with meals",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.35
+        }
+       ],
+       "name": "every meal"
+      },
+      {
+       "o": "glass",
+       "fill": "water",
+       "name": "water"
+      }
+     ],
+     "cap": "**A glass beside every plate.**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Freeze a bottle",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bottlewater",
+       "level": 0.8
+      },
+      {
+       "o": "freezer",
+       "name": "overnight"
+      }
+     ],
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ],
+     "cap": "Freeze it **overnight**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "sun",
+       "name": "hot day"
+      },
+      {
+       "o": "person",
+       "pose": "carry",
+       "name": "carry it"
+      },
+      {
+       "o": "bottlewater",
+       "level": 0.8
+      }
+     ],
+     "cap": "**Carry it** on the hot day.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Pour for elders",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "pose": "sit",
+       "name": "Nani"
+      },
+      {
+       "o": "glass",
+       "fill": "water",
+       "name": "pour it"
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.35
+        }
+       ],
+       "name": "each meal"
+      }
+     ],
+     "cap": "**Pour for elders; don't wait to be asked**",
+     "done": true
+    }
+   ]
+  },
+  "s2.4": {
+   "title": "Get help",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "warning|signs",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "right away"
+      }
+     ],
+     "cap": "**Confusion, fainting, no pee, racing heart or fast breathing: get medical help right away.**"
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "Thirst is enough",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "thirsty?",
+       "pose": "stand"
+      },
+      {
+       "o": "glass",
+       "name": "drink",
+       "fill": "water"
+      }
+     ],
+     "cap": "Healthy? **Let thirst be your guide.**"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "It all counts",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "teacup",
+       "name": "chai"
+      },
+      {
+       "o": "teacup",
+       "name": "coffee"
+      },
+      {
+       "o": "can",
+       "name": "soft drink",
+       "label": "Soda"
+      }
+     ],
+     "cap": "Chai, coffee, soft drinks **count** too"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Drink more when",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "sun",
+       "name": "hot weather"
+      },
+      {
+       "o": "shoe",
+       "name": "more active"
+      },
+      {
+       "o": "thermometer",
+       "name": "fever"
+      },
+      {
+       "o": "glass",
+       "name": "diarrhea or|vomiting",
+       "fill": "water"
+      }
+     ],
+     "cap": "**More** in heat, activity, illness"
+    }
+   ]
+  }
+ }
+}

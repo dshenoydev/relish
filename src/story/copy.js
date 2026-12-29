@@ -79,12 +79,11 @@ export const CHAPTERS = [
     scene: "cover",
     art: ["story-cover"],
     steps: [
-      { text: "Hi. I read the nutrition studies so you don't have to. You're welcome.", cue: "hello" },
+      { text: "Hi. I read the nutrition studies so you don't have to.", cue: "hello" },
       { text: "Short version: real food, a little planning, and zero guilt trips.", cue: "promise" },
-      { text: "Every fact here comes with its source. Tap the little dot and nerd out.", cue: "dot" },
     ],
     nerdOut: [["start", "Start here in the full atlas"]],
-    checkpoint: { type: "intro", label: "Scroll, I'll keep it short", hint: "Things slide in as you go." },
+    checkpoint: { type: "intro" },
   },
 
   {
@@ -162,12 +161,12 @@ export const CHAPTERS = [
         cue: "vitamin-d",
         fact: { claim: "Few foods contain vitamin D naturally; skin makes it when UVB strikes it.", src: S.odsVitD, file: "nutrients-vitamins.json" },
       },
-      { text: "Three taps and I'll show your likely three. A planner's estimate, not a diagnosis. Thoda patience.", cue: "landing" },
+      { text: "Three taps and I'll show your likely three. A planner's estimate, not a diagnosis.", cue: "landing" },
     ],
     nerdOut: [["india", "The India lens"], ["regions", "Fill the gap where you live"]],
     checkpoint: {
       type: "plan3",
-      intro: "Three taps. I'll show where a plan like yours runs short, and what to eat.",
+      intro: "Where a plan like yours runs short, and what to eat.",
       prompts: { sex: "You are", pattern: "You eat", goal: "You're after" },
       result: "Your likely three. Planner maths, not a blood test.",
       clinicianLine: "Worried about a real deficiency? A clinician with your bloodwork beats any scroll story.",
@@ -260,13 +259,12 @@ export const CHAPTERS = [
         cue: "tadka",
         fact: { claim: "Carotenoids from a salad were barely absorbed with fat-free dressing and absorbed better with oil.", src: S.brown2004, file: "triage.json" },
       },
-      { text: "Your turn. Match or clash? Swipe them into place below. Jodi or no jodi.", cue: "landing" },
+      { text: "Your turn: match or clash?", cue: "landing" },
     ],
     nerdOut: [["table", "Chai with dinner? Tea, coffee and iron"], ["chemistry", "The chemistry"]],
     checkpoint: {
       type: "pairs",
-      intro: "Match or clash? Drag or tap.",
-      success: "Matchmaker energy. You just made three meals absorb better.",
+      intro: "Match or clash?",
       pairs: [
         {
           a: "Palak dal", b: "A squeeze of lemon", verdict: "match",
@@ -330,8 +328,8 @@ export const CHAPTERS = [
     nerdOut: [["minimum", "The bare-minimum three"], ["plan", "Build your plan"]],
     checkpoint: {
       type: "meals-export",
-      intro: "Three meals that cover the day. Pick your eater.",
-      sub: "Every number is computed by the atlas planner, none typed by hand.",
+      intro: "Pick your eater.",
+      sub: "Numbers are computed by the atlas planner.",
       takeTitle: "Take them with you",
       takePreview: "Notion, .md, CSV, calendar or print",
       formats: {
@@ -341,7 +339,6 @@ export const CHAPTERS = [
         ics: "Prep days",
         print: "Print",
       },
-      success: "Saved. Future you, standing at the fridge, says thanks.",
     },
   },
 
@@ -422,8 +419,6 @@ export const CHAPTERS = [
     nerdOut: [["myths", "Mythbusters"]],
     checkpoint: {
       type: "swipe",
-      intro: "Six myths. You judge.",
-      success: "Six for six or not, you now know more than the family group chat.",
       items: [
         {
           claim: "Walk a hundred steps after dinner.",
@@ -498,9 +493,9 @@ export const CHAPTERS = [
     nerdOut: [["treats", "Treats and thinking traps"]],
     checkpoint: {
       type: "reframe",
-      intro: "Had one of these thoughts? Tap it.",
+      intro: "Had one of these thoughts?",
       saveLabel: "Save this reframe",
-      success: "Saved to your basket. Read it next time the thought shows up.",
+      success: "Saved to your basket.",
       items: [
         {
           thought: "I haven't had this in so long.",
@@ -558,7 +553,6 @@ export const CHAPTERS = [
     nerdOut: [["groceries", "Where to buy, and who you feed"], ["cost", "Cost, and eating away from home"]],
     checkpoint: {
       type: "shop-export",
-      intro: "Your list, from your plan's next cook or a week of the three meals.",
       rulesTitle: "Three money rules",
       listTitle: "Shopping list",
       takeTitle: "Send the list",
@@ -580,7 +574,6 @@ export const CHAPTERS = [
           src: S.ersEconomize, file: "groceries.json",
         },
       ],
-      success: "List sent. Go get your groceries, main character.",
     },
   },
 
@@ -608,7 +601,7 @@ export const CHAPTERS = [
     nerdOut: [["plan", "Build your plan"], ["minimum", "The bare-minimum three"]],
     checkpoint: {
       type: "coach",
-      intro: "A coach prompt with your plan baked in. One tap opens it in a chatbot.",
+      intro: "A coach prompt with your plan in it.",
       previewLabel: "See the full prompt",
       promptIntro: [
         "You are my personal food and movement coach. Be warm, direct and a little funny, like an older sister who reads the research.",
@@ -626,7 +619,7 @@ export const CHAPTERS = [
       ].join("\n"),
       targets: { chatgpt: "ChatGPT", claude: "Claude", gemini: "Gemini", copy: "Copy" },
       privacyLine: "Your age, weight and height never go in a link. Add them yourself after you paste, if you want to.",
-      success: "Copied. Paste it in, answer its questions, and you've got a coach.",
+      success: "Then answer its questions.",
     },
   },
 
@@ -645,14 +638,11 @@ export const CHAPTERS = [
     checkpoint: {
       type: "finale",
       basketTitle: "Your basket",
-      basketIntro: "Everything you made, ready to take.",
       basketEmpty: "Empty so far. Grab a plan, a list or a coach above.",
-      atlasLine: "Every nutrient, food and source lives in the full atlas.",
       atlasCta: "Open the full atlas",
-      chatLine: "A question I didn't answer? Ask Relish. It cites sources and never judges your midnight snack.",
+      chatLine: "A question I didn't answer?",
       doorsTitle: "Every atlas page this story points to",
       chatCta: "Ask Relish",
-      signoff: "Now go eat like you mean it.",
     },
   },
 ];
@@ -660,21 +650,9 @@ export const CHAPTERS = [
 // ---- microcopy ----
 export const UI = {
   // orientation: the cover's one-line lede, the contents fold, the sticky "3 of 10 · Food pairings" bar, chapter heads
-  lede: "Ten short chapters on eating well. Every fact links to its source.",
-  contents: { title: "What's inside", preview: "Ten chapters, each ends with something to try" },
+  contents: { title: "What's inside", preview: "Ten chapters" },
   chapterWord: "Chapter",
   of: "of",
-  facts: (n) => (n === 1 ? "1 sourced fact" : `${n} sourced facts`),
-  then: {
-    quiz: "a quick quiz",
-    plan3: "your likely gaps in three taps",
-    pairs: "a match-or-clash game",
-    "meals-export": "three meals to take with you",
-    swipe: "a myth swipe",
-    reframe: "a kinder thought to keep",
-    "shop-export": "your shopping list",
-    coach: "a coach prompt to copy",
-  },
   buttons: {
     start: "Start scrolling",
     next: "Next",
@@ -695,19 +673,9 @@ export const UI = {
     backToTop: "Back to the top",
   },
   checkpoint: {
-    quizIntro: "Quick check. No grades, just vibes and facts.",
-    quizRight: "Correct. Unbothered and informed.",
-    quizWrong: "Close. Here's the real story.",
-    quizDone: "Done. A sprout just went into your garden.",
-    planIntro: "Three taps. That's it.",
-    planDone: "A flower for your garden. Your plan is in the basket.",
-    pairsIntro: "Match or clash?",
-    pairsDone: "Every pair placed. You're officially the family matchmaker.",
-    swipeIntro: "Swipe to judge.",
-    swipeDone: "Myths handled. Your garden says thanks.",
-    reframeIntro: "Pick the thought that sounds like you.",
-    reframeDone: "Reframe saved. That's a fruit for the garden.",
-    exportDone: "Exported. That one grew fruit.",
+    quizRight: "Correct.",
+    quizWrong: "Not quite.",
+    planDone: "Your plan is in the basket.",
   },
   garden: {
     tooltip: "Your garden. Every checkpoint plants something. Tap to open your basket.",
@@ -727,23 +695,23 @@ export const UI = {
     markdown: "Downloaded. Open it in any notes app; the headings and boxes come along.",
     csv: "Downloaded. Open it in Sheets or Excel.",
     ics: "Downloaded. Open the file and your prep days land in your calendar.",
-    print: "Your printer's turn. Fridge door, here it comes.",
+    print: "Print window opened.",
     notes: "Copied. Paste it into your notes app as a checklist.",
     reminders: "Copied. Paste it into Reminders and each line becomes a to-do.",
     keep: "Copied. Paste it into a Google Keep list.",
     alexa: "Copied. Open the Alexa app's shopping list and paste, or read it out item by item.",
     amazon: "Copied. Open Amazon Fresh and search each line, or paste them into your list.",
     instacart: "Opening Instacart with your list. Check the store and quantities before checkout.",
-    txt: "Downloaded as plain text. Works everywhere.",
+    txt: "Downloaded as plain text.",
     share: "Choose where to send it.",
     fallback: "Copied. Open the app and paste it in.",
     coach: "Copied. Paste it into the chat and send.",
   },
-  reducedMotion: "Motion is off, as your device asked. Everything still works.",
+  reducedMotion: "Motion is off, as your device asked.",
   sourceNote: "Every fact links to the study or fact sheet it came from.",
   footer: {
     disclaimer: "This explains; it doesn't prescribe. If you are pregnant, managing a condition, or taking medication, talk to a clinician who can see your bloodwork before changing what you take.",
-    credits: "Words by Relish. Every fact paraphrases the Relish Nutrient Atlas and links to its source. Illustrations made with Google Gemini and Flow from our own briefs; they decorate and claim nothing.",
+    credits: "Words by Relish. Facts paraphrase the Relish Nutrient Atlas. Illustrations made with Google Gemini and Flow from our own briefs; they decorate and claim nothing.",
     atlas: "The full atlas",
   },
 };

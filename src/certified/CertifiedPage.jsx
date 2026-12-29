@@ -67,15 +67,14 @@ function Step({ step, n, st, set, isNext, open, onOpen }) {
           </button>
         </h3>
         <div id={body} hidden={!open} className="ct-body">
-          <p>{step.do}</p>
+          {!step.noDo && <p>{step.do}</p>}
           {step.ask && <Ask step={step} st={st} set={set} />}
           {step.note && (
             <label className="ct-note"><span>{step.note}</span>
               <textarea rows={3} maxLength={4000} value={st.notes[step.id] || ""} onChange={(e) => { const v = e.target.value; set((r) => ({ ...r, notes: { ...r.notes, [step.id]: v } })); }} />
             </label>
           )}
-          <p className="ct-why"><b>Why:</b> {step.why}</p>
-          {step.real && <p className="ct-why"><b>Today:</b> about {step.min} minutes gets this started.</p>}
+          {step.why && !step.noWhy && <p className="ct-why"><b>Why:</b> {step.why}</p>}
           {step.link && <p className="ct-go"><SourceLink k={step.link}>Open the official page</SourceLink></p>}
           {step.q.length > 0 ? (
             <details className="ct-src">
@@ -108,7 +107,7 @@ function Keep({ state, setState }) {
   };
   return (
     <>
-      <p>Your ticks and notes stay in this browser. We can't see them. To use another phone or computer, save a file here and open it there.</p>
+      <p>Your ticks and notes stay in this browser. To use another phone or computer, save a file here and open it there.</p>
       <div className="ct-keep">
         <button type="button" onClick={out}><Icon name="download" size={18} /> Save a file</button>
         <button type="button" onClick={() => file.current.click()}><Icon name="share" size={18} /> Open a file</button>
@@ -174,7 +173,7 @@ export default function CertifiedPage() {
               <p><b>You can't:</b> {r.cannot}</p>
               <p><b>Time:</b> {r.time}</p>
             </Fold>
-            <Fold icon="list" title="What it costs" preview="Official fees, and what we couldn't find" level={3}>
+            <Fold icon="list" title="What it costs" level={3}>
               <dl className="ct-costs">
                 {r.costs.map(([what, much, k]) => <div key={what}><dt>{what}</dt><dd>{much}{k && <> <SourceLink k={k}>Source</SourceLink></>}</dd></div>)}
               </dl>
@@ -189,7 +188,7 @@ export default function CertifiedPage() {
             </Fold>
           </div>
         </section>
-        <p className="ct-more">Five countries are here: the United States, the United Kingdom, India, Australia and Ireland. Canada is held back: the bodies that run it ask AI tools not to read their sites, so we did not.</p>
+        <p className="ct-more">Canada is held back: the bodies that run it ask AI tools not to read their sites, so we did not.</p>
       </main>
     </div>
   );

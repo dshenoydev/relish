@@ -1,0 +1,187 @@
+{
+ "slug": "night-owl-plate",
+ "strips": {
+  "plan.0": {
+   "title": "Protein first",
+   "frames": [
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "tub",
+       "name": "dahi",
+       "label": "Dahi"
+      },
+      {
+       "o": "pan",
+       "name": "besan|chilla",
+       "fill": "#E9C25A"
+      }
+     ],
+     "join": "or",
+     "cap": "First meal, **whenever it lands**: protein",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Coffee cut-off",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "mug",
+       "name": "last coffee",
+       "label": "Coffee"
+      },
+      {
+       "o": "clock",
+       "time": "",
+       "name": "by 7 pm"
+      },
+      {
+       "o": "bed",
+       "name": "bed 1 am"
+      }
+     ],
+     "cap": "Bed at 1 am? Last coffee **by 7 pm**",
+     "arrows": [
+      [
+       199,
+       229
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Kitchen closed",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "door",
+       "name": "kitchen|closed"
+      },
+      {
+       "o": "clock",
+       "time": "",
+       "name": "2–3 hours"
+      },
+      {
+       "o": "bed",
+       "name": "your bed"
+      }
+     ],
+     "cap": "Close the kitchen **2–3 hours** before bed",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Later, not more",
+   "frames": [
+    {
+     "k": "equal",
+     "a": {
+      "o": "c_plate",
+      "name": "lark: earlier",
+      "parts": [
+       {
+        "food": "rice",
+        "frac": 0.4
+       },
+       {
+        "food": "dal",
+        "frac": 0.3
+       }
+      ]
+     },
+     "b": {
+      "o": "c_plate",
+      "name": "owl: later",
+      "parts": [
+       {
+        "food": "rice",
+        "frac": 0.4
+       },
+       {
+        "food": "dal",
+        "frac": 0.3
+       }
+      ]
+     },
+     "sign": "=",
+     "cap": "Owls eat **later, not more**"
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "The owl's day",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "big late|lunch",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "veg",
+         "frac": 0.3
+        }
+       ]
+      },
+      {
+       "o": "bowl",
+       "name": "lighter|dinner",
+       "fill": "curd"
+      }
+     ],
+     "cap": "Big late lunch, **lighter dinner**",
+     "s": 0.9
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Who should ask first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "insulin or|tablets"
+      },
+      {
+       "o": "doctor",
+       "name": "your doctor"
+      }
+     ],
+     "cap": "Insulin or diabetes tablets? **Ask before moving meals**",
+     "arrows": [
+      [
+       130,
+       188
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

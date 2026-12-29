@@ -36,7 +36,7 @@ function Week({ a, steps, slug, url, onStep }) {
       </ol>
       {blocks.length > 0 ? <>
         <h3 className="go-h"><Icon name="calendar" size={17} /> Time for it this week</h3>
-        <p className="go-fine">A first guess around your day. Drag a block, or change its day and time.</p>
+        <p className="go-fine">A first guess around your day.</p>
         <Remind blocks={blocks} onChange={setBlocks} url={url} slug={slug} others={others} />
       </> : <p className="go-fine">Nothing in this plan needs a calendar slot. Open a step to do it here.</p>}
     </div>
@@ -68,11 +68,9 @@ export default function GoSheet({ a, steps, at, onClose }) {
           {step ? <>
             <p className="go-count"><span className={`go-chip is-${step.t}`}><Icon name={T.icon} size={13} /> {T.label}</span> Step {view + 1} of {n}</p>
             <h2 id="go-title" ref={titleRef} tabIndex={-1} className="go-title">{a.arc.plan[view]}</h2>
-            <p className="go-hint">{T.hint}</p>
             <T.C key={`${slug}:${view}`} step={step} text={a.arc.plan[view]} a={a} slug={slug} i={view} url={url} />
           </> : <>
             <h2 id="go-title" ref={titleRef} tabIndex={-1} className="go-title">Let's go: {a.title}</h2>
-            <p className="go-hint">Three steps. Each one opens here, so you never have to leave the page.</p>
             <Week a={a} steps={steps} slug={slug} url={url} onStep={setView} />
             <TalkChoice a={a} where="sheet" />
             <details className="go-how"><summary>What's kept, and where</summary>

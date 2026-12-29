@@ -2,6 +2,7 @@ import { useState } from "react";
 import { has, resolveRefs, imageFor, tierOf, TIERS, allRefs } from "./data";
 import Art from "./garden/Illustration";
 import { plateArt } from "./garden/art";
+import Info from "../ui/Info.jsx";
 
 /** A collapsible section that renders NOTHING when it has no content. This is the guard against empty dropdowns. */
 export function Fold({ title, meta, children, open = false, level = 1, when = true }) {
@@ -177,7 +178,7 @@ export function Plate({ n, id, kicker, title, dek, art, meta, open = false, chil
       <div className="plate-body">
         {(dek || artName) && (
           <div className="plate-head">
-            {dek && <p className="plate-dek">{dek}</p>}
+            {dek && <div className="plate-dek"><Info about={title}>{dek}</Info></div>}
             {artName && <Art name={artName} className="plate-art" />}
           </div>
         )}
@@ -192,7 +193,7 @@ export function CredibilitySummary() {
   if (!byTier.length) return null;
   return (
     <div>
-      <p className="prose small">Every source in this atlas, by the weight it can bear:</p>
+      <p className="prose small">Sources by evidence strength:</p>
       <div className="cred-summary">
         {byTier.map(([t, n]) => (
           <span key={t}><b>{n}</b><span className={`cred cred-${t}`}>{TIERS[t]}</span></span>

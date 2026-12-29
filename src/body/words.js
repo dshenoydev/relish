@@ -59,8 +59,8 @@ export const ORGAN_ORDER = ["brain", "mouth", "oesophagus", "heart", "liver", "s
 export const TEAM = {
   title: { real: "How the organs work as a team", cozy: "The team" },
   body: {
-    real: "Mouth and stomach break food down, the small intestine absorbs it, the liver sorts it, the heart delivers it, muscle and fat store or burn it, the kidneys keep it, and the colon's microbes get the fibre. Tap an organ.",
-    cozy: "Chop, churn, absorb, sort, deliver, burn or save, and the microbes get the fibre. Tap any organ to meet it.",
+    real: "Mouth and stomach break food down, the small intestine absorbs it, the liver sorts it, the heart delivers it, muscle and fat store or burn it, the kidneys keep it, and the colon's microbes get the fibre.",
+    cozy: "Chop, churn, absorb, sort, deliver, burn or save, and the microbes get the fibre.",
   },
 };
 

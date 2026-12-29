@@ -1,0 +1,71 @@
+{
+  "slug": "find-the-protein",
+  "strips": {
+    "plan.0": {
+      "title": "Name the protein first",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "legumes", "name": "dal or beans" }, { "o": "eggs", "name": "eggs" }, { "o": "paneer", "name": "paneer" }, { "o": "chicken", "name": "chicken" } ], "join": "or", "cap": "Find the **protein** first, before anything else." }
+      ]
+    },
+    "plan.1": {
+      "title": "Add one plant",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "greens", "name": "side salad", "tick": true }, { "o": "apple", "name": "fruit", "tick": true } ], "cap": "Add **one plant**: a side salad or fruit." }
+      ]
+    },
+    "plan.2": {
+      "title": "No protein? Dal or eggs next",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "legumes", "name": "dal" }, { "o": "eggs", "name": "eggs" } ], "join": "or", "cap": "No protein on offer? Next meal: **dal or eggs**." }
+      ]
+    },
+    "s0.1": { "same": "plan.0" },
+    "s0.2": { "same": "plan.1" },
+    "s1.0": {
+      "title": "Indian: protein, a green, roti or rice",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "tandoori chicken", "tick": true }, { "o": "legumes", "name": "dal", "tick": true }, { "o": "greens", "name": "bhindi", "tick": true }, { "o": "rotis", "name": "roti or rice", "tick": true } ], "cap": "Indian: **protein**, a green, then roti or plain rice." }
+      ]
+    },
+    "s1.1": {
+      "title": "Mexican: one handful of chips",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "packet", "label": "Chips", "name": "one handful", "tick": true }, { "o": "basket", "name": "basket away", "cross": true } ], "cap": "Take **one handful** of chips, then slide the basket away." }
+      ]
+    },
+    "s1.2": {
+      "title": "Chinese: steamed, not battered",
+      "frames": [
+        { "k": "swap", "out": { "o": "packet", "label": "Batter", "name": "battered" }, "in": [ { "o": "fish", "name": "steamed fish" }, { "o": "chicken", "name": "chicken and vegetables" } ], "join": "or", "cap": "Skip **battered** for steamed fish or chicken with vegetables." }
+      ]
+    },
+    "s2.0": {
+      "title": "Fast food: the protein corner",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "grilled chicken", "tick": true }, { "o": "legumes", "name": "or beans", "tick": true }, { "o": "greens", "name": "side salad", "tick": true }, { "o": "glass", "fill": "water", "name": "milk or water", "tick": true } ], "cap": "Grilled chicken or beans, a side salad or fruit, **milk or water**." }
+      ]
+    },
+    "s2.1": {
+      "title": "Bowl counter: scan order",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "chicken", "name": "protein first", "tick": true } ], "cap": "Bowl counter: **protein first**." },
+        { "k": "scene", "items": [ { "o": "greens", "name": "vegetable", "tick": true }, { "o": "carrot", "name": "vegetable", "tick": true } ], "cap": "Then **two vegetables**." },
+        { "k": "scene", "items": [ { "o": "bowl", "fill": "#F6F1E4", "name": "rice last" } ], "cap": "Then the rice. **Salsa before the creamy sauce.**" }
+      ]
+    },
+    "s2.2": {
+      "title": "Dining hall pizza: salad, beans, one slice",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "greens", "name": "salad bar", "tick": true }, { "o": "legumes", "name": "beans or eggs", "tick": true } ], "cap": "Pizza again? **Salad bar, then beans or eggs** first." },
+        { "k": "scene", "items": [ { "o": "box", "label": "Pizza", "name": "one slice", "tick": true } ], "done": true, "cap": "Then **one slice**." }
+      ]
+    },
+    "s2.3": {
+      "title": "Small-town diner, no meat",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "eggs", "name": "eggs", "tick": true }, { "o": "carton", "label": "Milk", "name": "a glass of milk", "tick": true }, { "o": "greens", "name": "side salad", "tick": true } ], "cap": "No meat? **Eggs, a glass of milk**, and a side salad." }
+      ]
+    },
+    "s2.4": { "same": "plan.2" }
+  }
+}

@@ -78,7 +78,6 @@ export default function Compare() {
 
         <section className="cp-sec" aria-labelledby="cp-cards">
           <h2 id="cp-cards">The credentials</h2>
-          <p className="cp-help">Tick up to {MAX_PICK} to compare them side by side below.</p>
           <ul className="cp-cards">
             {shown.map((r) => (
               <li key={r.id} className="cp-card">
@@ -108,7 +107,7 @@ export default function Compare() {
 
         <section className="cp-sec" aria-labelledby="cp-pop">
           <h2 id="cp-pop">Popularity</h2>
-          <p className="cp-help">Counts come from the issuing body or a government register, each with its year and link. Search interest is not shown here.</p>
+          <p className="cp-help">Counts from the issuing body or a government register.</p>
           <div className="cp-scroll">
             <table className="cp-table">
               <thead><tr><th scope="col">Credential</th>{POPULARITY_METRICS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
@@ -126,7 +125,7 @@ export default function Compare() {
 
         <section className="cp-sec" aria-labelledby="cp-mat">
           <h2 id="cp-mat">What each enables</h2>
-          <p className="cp-help">Each answer cites the law or the issuing body. It varies by state and country. &ldquo;Unclear&rdquo; is an allowed answer.</p>
+          <p className="cp-help">It varies by state and country.</p>
           <label className="cp-act">Activity{" "}
             <select value={act} onChange={(e) => setAct(e.target.value)}>
               <option value="all">All activities</option>

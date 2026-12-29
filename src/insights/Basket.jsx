@@ -70,10 +70,12 @@ export default function Basket() {
   }, []);
 
   // questions that test something in the basket, at most three at a time
-  const startQuiz = () => {
+  const startQuiz = async () => {
     const ids = new Set(items.map((x) => `${x.kind}:${x.ref}`));
     const list = QUESTIONS.filter((q) => ids.has(q.about) && problems(q).length === 0).slice(0, 3);   // unchecked questions never show
-    setQuiz(list.length ? { list, i: 0, picked: null } : { list: [], i: 0, picked: null });
+    // then questions made from the collected words' own definitions (English cards only)
+    const made = lang === "en" ? await import("./autoQuiz.js").then((m) => m.termQuestions(items.filter((x) => x.kind === "term").map((x) => x.ref), 3 - list.length)).catch(() => []) : [];
+    setQuiz({ list: [...list, ...made], i: 0, picked: null });
   };
 
   const q = quiz && quiz.list[quiz.i];
@@ -101,7 +103,7 @@ export default function Basket() {
                 {items.map((x) => (
                   <li key={x.id} className="ib-card">
                     <span className="ib-title"><G text={x.title} term={x.kind === "term" ? x.ref : undefined} /></span>
-                    <Link className="ib-go" to={x.kind === "article" ? `/articles/${x.ref}` : `/glossary#${x.ref}`}>{t.read}<span className="rl-sr">: {x.title}</span></Link>
+                    <Link className="ib-go" to={x.kind === "article" ? `/articles/${x.ref}` : x.kind === "line" ? `/articles/${x.ref.split("#")[0]}#${x.ref.split("#")[1]}` : `/glossary#${x.ref}`}>{t.read}<span className="rl-sr">: {x.title}</span></Link>
                     <button type="button" className="ib-rm" onClick={() => remove(x.id)}>{t.remove}<span className="rl-sr"> {x.title}</span></button>
                   </li>
                 ))}

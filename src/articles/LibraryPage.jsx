@@ -70,8 +70,7 @@ export default function LibraryPage() {
   return (
     <div className="rl-page lib">
       <TopBar here="/articles" />
-      <PageHead className="lib-head" kicker={{ real: "Library", cozy: "The reading nook" }}
-        title={{ real: "Short reads, every fact sourced", cozy: "Little reads that actually help" }}
+      <PageHead className="lib-head" title={{ real: "Library", cozy: "The reading nook" }}
         lede={{ real: `${LITE.length} three-minute articles on food, training, sleep and everyday life.`, cozy: `${LITE.length} three-minute reads for real days, each with its sources at the end.` }} />
 
       <main className="rl-wrap lib-main">

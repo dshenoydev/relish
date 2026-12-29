@@ -7,10 +7,10 @@ import { isStill, setStill } from "../ui/still.js";
 import "./calm.css";
 
 const LEVELS = [
-  ["Full page", "Everything, as designed."],
+  ["Full page", ""],
   ["Calmer", "Nothing moves by itself."],
   ["Plainer", "Still, fewer pictures, more space."],
-  ["One thing at a time", "One block on screen, with Back and Next."],
+  ["One thing at a time", "One block on screen."],
 ];
 const read = (k) => { try { return Number(localStorage.getItem(k)) || 0; } catch { return 0; } };
 const write = (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* private mode: lasts for this page */ } };
@@ -75,7 +75,7 @@ export default function Calm() {
   return (
     <div className="calm" data-no-gloss>
       {/* the button comes before the panel in the page order, so Tab from the button reaches the panel's controls */}
-      <button ref={btn} type="button" className="calm-btn" aria-expanded={open} aria-controls={open ? "calm-panel" : undefined} onClick={() => setOpen(!open)}>{open ? "Close" : "I’m overstimulated"}</button>
+      <button ref={btn} type="button" className="calm-btn" aria-label={open ? undefined : "Calm: I’m overstimulated"} aria-expanded={open} aria-controls={open ? "calm-panel" : undefined} onClick={() => setOpen(!open)}>{open ? "Close" : <><span className="calm-long">I’m overstimulated</span><span className="calm-short">Calm</span></>}</button>
       {level === 3 && <Focus />}
       {open && (
         <div id="calm-panel" ref={panel} className="calm-panel" role="dialog" aria-label="Make this page easier">

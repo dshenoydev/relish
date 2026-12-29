@@ -23,6 +23,7 @@ import ArticleNudge from "../active/ArticleNudge.jsx";
 import { ArticleCard } from "./ArticleCard";
 import ReadControl from "../read/ReadControl.jsx";
 import Finale from "./Finale.jsx";
+import MoodRow from "./Mood.jsx";
 import { load as wantLoad, save as wantSave } from "../start/want.js";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
 import { artScene, artReal } from "./art";
@@ -36,7 +37,8 @@ import { W, WorldIcon, WorldImage } from "../ui/world.jsx";
 import Arc from "./Arc.jsx";
 import { TalkEnd } from "./go/Talk.jsx";
 import { isQuiet } from "../guide/quiet.js";
-import { glossify } from "../glossary/glossify";
+import { usePics } from "./pics/index.js";
+import { glossWithRecipes } from "../recipes/glossWithRecipes.jsx";
 import "./reader.css";
 
 // a section holding a safety, referral or lapse-not-relapse line never starts folded (docs/ui-mobile.md rule 3)
@@ -112,7 +114,7 @@ function Game({ game, slug }) {
   const G = GAMES[game.type];
   if (!G) return null;
   return (
-    <Fold title={game.title || "Try it"} preview="A short, ungraded game built on the food tables." icon={<WorldIcon name="play" size={20} />} className="ar2-game" level={3}>
+    <Fold title={game.title || "Try it"} preview="Ungraded." icon={<WorldIcon name="play" size={20} />} className="ar2-game" level={3}>
       <Suspense fallback={<p className="ar2-fine">Loading…</p>}><div className="ar2-gm"><G id={`${game.type}-${slug}`} {...game} /></div></Suspense>
     </Fold>
   );
@@ -125,6 +127,8 @@ export default function ArticlePage() {
   const [fullAll, setFullAllState] = useState(readFull);
   const [fullSec, setFullSec] = useState({});
   const meta = BY_SLUG[slug];
+  // picture strips: never on quiet pages (eating disorders, crisis)
+  const pics = usePics(slug, !raw || isQuiet(raw));
 
   const a = useMemo(() => (raw ? resolve(raw) : null), [raw]);
   const has = (id) => !!ov?.[id];
@@ -138,7 +142,7 @@ export default function ArticlePage() {
   const gl = useRef(null);
   const glKey = `${slug}:${realV}:${cozyV}`;
   if (!gl.current || gl.current.key !== glKey) gl.current = { key: glKey, real: new Map(), cozy: new Map(), full: new Map() };
-  const gloss = (variant, text, key) => glossify(text, { seen: gl.current[variant], key });
+  const gloss = (variant, text, key) => glossWithRecipes(text, { seen: gl.current[variant], key });
 
   useEffect(() => {
     const prev = document.title;
@@ -187,10 +191,11 @@ export default function ArticlePage() {
         <h1 className="ar2-title">{a.title}</h1>
         <p className="ar2-dek"><W real={words.real.dek} cozy={words.cozy.dek} /></p>
         <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}</p>
+        <MoodRow explicit={pickedOk} full={fullAll} setVoice={setVoice} setFull={setFullAll} has={has} sensitive={sensitive} tags={tags} />
       </header>
       {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 
-      {a.arc ? <><Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} /><p className="ar2-more"><W real="The detail, with every source" cozy="Want the whole story? Open any part" /></p></> : skim.length > 0 && (
+      {a.arc ? <Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} pics={pics} /> : skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">
           <h2 id="ar2-skim-t">The 10-second version</h2>
           <ul>{skim.map((x, i) => <li key={i}>{x}</li>)}</ul>
@@ -198,7 +203,7 @@ export default function ArticlePage() {
       )}
 
       <div className="ar2-secs">
-        <KitchenShelf />
+        <KitchenShelf a={a} />
         <FocusToggle />
         {a.sections.map((s, i) => {
           const full = fullSec[i] ?? fullAll;
@@ -208,7 +213,7 @@ export default function ArticlePage() {
               preview={{ real: words.real.sections[i].preview, cozy: words.cozy.sections[i].preview }}
               meta={`${i + 1}/${n}`} defaultOpen={sectionOpen(s) || fullAll}>
               <SectionText steps={s.steps} real={words.real.sections[i].texts} cozy={words.cozy.sections[i].texts} k={`s${i}`}
-                full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} />
+                full={full} onFull={(v) => setFullSec((x) => ({ ...x, [i]: v }))} gloss={gloss} pics={pics} slug={slug} />
               {game && (game.after ?? 0) === i && <Game game={game} slug={a.slug} />}
               <NextPart i={i} n={n} />
             </Fold>
@@ -224,10 +229,10 @@ export default function ArticlePage() {
         )}
         <Finale key={slug} a={a} quiet={isQuiet(a)} first={first} />
         <details className="fin-more">
-          <summary>More from this article <small>{[cpCount > 0 && "check yourself", "take it with you", "ask", refs.length > 0 && "sources"].filter(Boolean).join(" · ")}</small></summary>
+          <summary>More from this article</summary>
         {cpCount > 0 && (
           <Fold id="check" icon={<WorldIcon name="check" size={20} />} title={a.checkpoint.title || "Check yourself"}
-            preview={{ real: `${cpCount} questions, with answers and sources.`, cozy: `${cpCount} quick ones. Answers and sources inside.` }}>
+            preview={{ real: `${cpCount} questions`, cozy: `${cpCount} quick ones` }}>
             <Checkpoint cp={a.checkpoint} />
           </Fold>
         )}
@@ -236,7 +241,7 @@ export default function ArticlePage() {
         </Fold>
         <TalkEnd a={a} />
         {refs.length > 0 && (
-          <Fold id="sources" icon={<WorldIcon name="source" size={20} />} title={`Sources (${refs.length})`} preview="Every study and guideline this article cites.">
+          <Fold id="sources" icon={<WorldIcon name="source" size={20} />} title={`Sources (${refs.length})`}>
             <ol className="ar2-sources">{refs.map(([id, r]) => <li key={id}><Src src={r} rest={restOn(a, r.url)} /></li>)}</ol>
           </Fold>
         )}
@@ -245,7 +250,7 @@ export default function ArticlePage() {
         <ArticleNudge slug={slug} />
         <AgentsCant />
         <DiyaBlock sensitive={sensitive} />
-        <p className="ar2-fine ar2-disclaim">Relish explains food; it doesn't diagnose or treat. If something here doesn't fit your body or your medicines, your doctor wins. Illustrations were made with Google Gemini from our own briefs; they decorate and claim nothing.</p>
+        <p className="ar2-fine ar2-disclaim">Relish explains food; it doesn't diagnose or treat. If something here doesn't fit your body or your medicines, your doctor wins.</p>
       </div>
     </main>,
   );

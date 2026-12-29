@@ -1,0 +1,288 @@
+{
+ "slug": "the-day-after-bad-food",
+ "strips": {
+  "plan.0": {
+   "title": "Sip and wait",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "glass",
+       "name": "small sip",
+       "level": 0.3,
+       "s": 0.9
+      },
+      {
+       "o": "c_phone",
+       "title": "Pause",
+       "icon": "timer",
+       "name": "wait"
+      },
+      {
+       "o": "glass",
+       "name": "sip again",
+       "level": 0.25,
+       "s": 0.9
+      }
+     ],
+     "cap": "**Small sip**, wait, sip again",
+     "arrows": [
+      [
+       95,
+       120
+      ],
+      [
+       202,
+       226
+      ]
+     ]
+    },
+    {
+     "k": "swap",
+     "out": {
+      "o": "glass",
+      "name": "big gulp",
+      "level": 0.9
+     },
+     "in": [
+      {
+       "o": "glass",
+       "name": "small sips",
+       "level": 0.25
+      }
+     ],
+     "cap": "**Gulps tend to come back**",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Keep ORS ready",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bag",
+       "name": "packet",
+       "label": "ORS"
+      },
+      {
+       "o": "bag",
+       "name": "packet",
+       "label": "ORS"
+      }
+     ],
+     "cap": "Keep **two ORS packets** ready"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bag",
+       "name": "ORS",
+       "label": "ORS"
+      },
+      {
+       "o": "glass",
+       "name": "water"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Label",
+       "lines": [
+        "Follow",
+        "exactly"
+       ],
+       "name": "follow it"
+      }
+     ],
+     "cap": "Mix **exactly as the label says**",
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "See a doctor today",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "thermometer",
+       "name": "high fever"
+      },
+      {
+       "o": "bandage",
+       "name": "blood"
+      }
+     ],
+     "cap": "**Blood or high fever?**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "glass",
+       "name": "nothing|stays down",
+       "level": 0.1
+      },
+      {
+       "o": "doctor",
+       "name": "today"
+      }
+     ],
+     "cap": "**Very little pee, nothing stays down: doctor today**",
+     "arrows": [
+      [
+       130,
+       188
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "When to see a doctor",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bandage",
+       "name": "bloody|diarrhea"
+      },
+      {
+       "o": "c_calendar",
+       "name": "diarrhea|over 3 days",
+       "label": "Sick"
+      },
+      {
+       "o": "thermometer",
+       "name": "fever over|102°F"
+      }
+     ],
+     "cap": "Blood, over 3 days, over 102°F: **see a doctor**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "glass",
+       "name": "can’t keep|liquids down",
+       "level": 0.1
+      },
+      {
+       "o": "person",
+       "name": "dehydration|signs",
+       "pose": "sit"
+      },
+      {
+       "o": "doctor",
+       "name": "see a doctor"
+      }
+     ],
+     "cap": "Can’t keep liquids down, or dehydrated: **see a doctor**",
+     "done": true
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "Call sooner",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "over 65",
+       "pose": "sit"
+      },
+      {
+       "o": "person",
+       "name": "under 5",
+       "pose": "stand",
+       "s": 0.7
+      }
+     ],
+     "cap": "**Over 65 or under 5: call sooner**"
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "Sips first",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "can",
+      "name": "cola",
+      "label": "Cola"
+     },
+     "in": [
+      {
+       "o": "bag",
+       "name": "ORS",
+       "label": "ORS"
+      },
+      {
+       "o": "glass",
+       "name": "water"
+      }
+     ],
+     "cap": "**ORS or water**, not cola"
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Go now signs",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "blurry, slurred,|can't swallow",
+       "pose": "sit"
+      },
+      {
+       "o": "c_phone",
+       "name": "emergency|room now",
+       "title": "ER",
+       "icon": "call"
+      }
+     ],
+     "cap": "**Vision, speech, swallowing, breathing trouble: ER now**",
+     "arrows": [
+      [
+       130,
+       188
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Clean hands",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "soap",
+       "name": "soap"
+      },
+      {
+       "o": "sink",
+       "name": "20 seconds"
+      }
+     ],
+     "cap": "**Wash hands 20 seconds**, especially before cooking."
+    }
+   ]
+  }
+ }
+}

@@ -7,6 +7,7 @@ import { plant, stash } from "../gardenStore";
 import { usePlanState, usePlanModel } from "../../atlas/planner/planStore";
 import { COACH_TARGETS, coachPrompt } from "../exports";
 import { Fold } from "../../ui/Fold.jsx";
+import { BodyType } from "../../ui/units.jsx";
 import { EXPORT_ICONS } from "../scrolly";
 
 function Num({ label, value, onChange, min, max, unit }) {
@@ -41,15 +42,15 @@ export default function Coach({ cp, id, ui }) {
       {body && (
         <div className="st-nums">
           <Num label="Age" value={s.age} min={14} max={100} onChange={(v) => set({ age: v })} />
-          <Num label="Weight" unit="kg" value={s.weightKg} min={30} max={250} onChange={(v) => set({ weightKg: v })} />
-          <Num label="Height" unit="cm" value={s.heightCm} min={120} max={220} onChange={(v) => set({ heightCm: v })} />
+          <BodyType kind="weight" className="st-num" value={s.weightKg} onChange={(v) => { if (v >= 30 && v <= 250) set({ weightKg: v }); }} />
+          <BodyType kind="height" className="st-num" value={s.heightCm} onChange={(v) => { if (v >= 120 && v <= 220) set({ heightCm: v }); }} />
         </div>
       )}
       {cp.privacyLine && <p className="st-cp-note">{cp.privacyLine}</p>}
       <ExportRow ids={COACH_TARGETS} ui={ui} labels={cp.targets || {}} icons={EXPORT_ICONS}
         getPayload={() => ({ title: "Relish coach prompt", text: safe, bodyText: full, slug: "relish-coach-prompt" })}
         onDone={() => { plant(id, "fruit"); stash("coach", { title: "Coach prompt", text: safe, kind: "coach" }); setFire((f) => f + 1); setSaved(true); }} />
-      {saved && <p className="st-cp-done" role="status">{cp.success || ui?.checkpoint?.exportDone}</p>}
+      {saved && <p className="st-cp-done" role="status">{cp.success}</p>}
     </CheckpointCard>
   );
 }

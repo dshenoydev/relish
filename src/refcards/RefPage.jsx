@@ -8,6 +8,7 @@ import { BY_ID } from "../glossary/data.js";
 import RefCard, { LayerIndex, useCard } from "./RefCard.jsx";
 import { cardMeta } from "./index.js";
 import SourceButton from "../sources/SourceButton.jsx";
+import Info from "../ui/Info.jsx";
 
 export default function RefPage({ id }) {
   const card = useCard(id), meta = cardMeta(id);
@@ -27,11 +28,7 @@ export default function RefPage({ id }) {
               <RefCard card={card} />
               {g?.connotation && <p className="rcp-key"><b>Key idea:</b> {g.connotation}</p>}
             </div>
-            <ul className="rcp-how" aria-label="How this card works">
-              <li><b>Dotted words open.</b>Tap one and the explanation drops down right there.</li>
-              <li><b>Keep tapping.</b>Each layer has its own dotted words: the pathway, then the experiments.</li>
-              <li><b>Small numbers are proof.</b>Each opens the exact sentence we read.</li>
-            </ul>
+            <div className="rcp-note"><Info about="how this card works">Dotted words open, layer by layer. Each small number opens the exact sentence we read.</Info></div>
             <h2>Everything in this card</h2>
             <p className="rcp-note">{Object.keys(card.layers).length} layers, {nExp} experiments, {src.length} sources. Open any of them directly.</p>
             <LayerIndex card={card} />

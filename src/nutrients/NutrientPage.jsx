@@ -15,11 +15,14 @@ import { W, w, WorldImage } from "../ui/world.jsx";
 import index from "./data/index.json";
 import { PREVIEW, isOut, fmtDate, loadNutrient } from "./lib.js";
 import TabIntro from "../alive/TabIntro.jsx";
+import FoodList from "./FoodList.jsx";
 import NutrientRead from "./NutrientRead.jsx";
 import { GlossaryScope, Glossed } from "../glossary/glossify";
 import Icon from "../ui/Icon.jsx";
+import Info from "../ui/Info.jsx";
 import { cardForNutrient, loadCard } from "../refcards/index.js";
 import "./nutrients.css";
+import Pcts, { PctRecords } from "./Pcts.jsx";
 import SourceButton from "../sources/SourceButton.jsx";
 
 // reference card (docs/card-depth-schema.md): tap the name and its carousel and tap-to-deepen layers open under the head
@@ -44,6 +47,9 @@ function Deep3({ id }) {
   useEffect(() => { let on = true; setCard(null); const f = DEEP[`./deep/${id}.json`]; if (f) f().then((m) => { if (on) setCard(m.default); }); return () => { on = false; }; }, [id]);
   return card ? <Suspense fallback={null}><DeepCard card={card} /></Suspense> : null;
 }
+// the checked record behind each percentage: a first reader found it in the source, a second tried to disprove it
+const PCTS = import.meta.glob("./pct/*.json", { import: "default" });
+const cited = (ids, refs) => (ids || []).map((i) => refs[i - 1]).filter(Boolean);
 const META = new Map(index.nutrients.map((n) => [n.id, n]));
 // link only to foods that have an anatomy page (src/foods/data/<id>.json); atlas species ids that differ are mapped
 const ANATOMY = new Set(Object.keys(import.meta.glob("../foods/data/*.json")).map((p) => p.split("/").pop().replace(".json", "")));
@@ -95,7 +101,7 @@ const SECTION = {
 };
 const H2 = ({ k }) => <h2 className="np-h2">{w(SECTION[k])}</h2>;
 
-function Layers({ n }) {
+function Layers({ n, focus }) {
   const refs = n.refs;
   const foods = n.foods.slice(0, 5);
   const bars = foods.some((f) => f.bar);
@@ -108,7 +114,7 @@ function Layers({ n }) {
       <section className="np-sec np-does" aria-labelledby="np-does">
         <div className="np-does-text">
           <h2 className="np-h2" id="np-does">{w(SECTION.does)}</h2>
-          {n.does.real && <p className="np-lead">{w(n.does)}</p>}
+          {n.does.real && <p className="np-lead"><W real={<Pcts text={n.does.real} refs={refs} />} cozy={<Pcts text={n.does.cozy || n.does.real} refs={refs} />} /></p>}
         </div>
         {(img.real || img.cozy) && (
           <WorldImage className={`np-fig np-fig-${img.real?.kind || "art"}`} loading="eager"
@@ -122,9 +128,10 @@ function Layers({ n }) {
         <section className="np-sec" aria-label="Where to get it">
           <H2 k="foods" />
           <Bars label={`Foods with ${n.name}`}
-            rows={foods.map((f) => ({ label: f.food, sa: f.sa, text: f.amount, value: f.bar?.value ?? null, sup: <Sup ids={f.refs} refs={refs} /> }))}
-            note={bars ? <W real={`Bars compare foods measured per 100 g, in ${unit}.`} cozy={`Longer bar = more ${unit} in every 100 g.`} /> : null} />
-          {n.foods.length > 5 && <p className="np-more-note"><W real={`${n.foods.length - 5} more foods in the deep dive below.`} cozy={`${n.foods.length - 5} more foods are waiting in the deep dive.`} /></p>}
+            rows={foods.map((f) => ({ label: f.food, sa: f.sa, text: <Pcts text={f.amount} refs={cited(f.refs, refs)} />, value: f.bar?.value ?? null, sup: <Sup ids={f.refs} refs={refs} /> }))}
+            note={null} />
+
+          <FoodList id={n.id} name={n.name} show={focus === "foods"} />
           <nav className="np-links" data-group="food-links" aria-label="Foods and plate">
             {n.foodLinks.map((f) => ({ ...f, to: ANATOMY_ID[f.id] || f.id })).filter((f) => ANATOMY.has(f.to)).slice(0, 3)
               .map((f) => <Link key={f.id} to={`/foods/${f.to}`}>{f.name}</Link>)}
@@ -137,13 +144,12 @@ function Layers({ n }) {
         <section className="np-sec" aria-label="How much">
           <H2 k="need" />
           <dl className="np-need">
-            {n.need.rows.map((r) => (<div key={r.key}><dt>{r.label}</dt><dd>{r.text}</dd></div>))}
+            {n.need.rows.map((r) => (<div key={r.key}><dt>{r.label}</dt><dd><Pcts text={r.text} refs={cited(n.need.refs, refs)} /></dd></div>))}
           </dl>
           <p className="np-src-line"><W real="Sources" cozy="Where these numbers come from" /> <Sup ids={n.need.refs} refs={refs} /></p>
           {figs.length >= 2 && (
             <Bars label={`How much ${n.name}, to scale`}
-              rows={figs.map((r) => ({ label: r.label, text: r.fig.text, value: r.fig.value }))}
-              note={<W real={`First figure in each row, to scale (${figs[0].fig.unit}).`} cozy="The same numbers, drawn as bars." />} />
+              rows={figs.map((r) => ({ label: r.label, text: <Pcts text={r.fig.text} refs={cited(n.need.refs, refs)} />, value: r.fig.value }))} />
           )}
         </section>
       )}
@@ -151,8 +157,8 @@ function Layers({ n }) {
       {n.risk && (
         <section className="np-sec" aria-label="Signs you're short, and who's at risk">
           <H2 k="risk" />
-          {n.risk.signs && <p>{n.risk.name && <b>{n.risk.name}. </b>}<Glossed text={n.risk.signs} k={n.risk.signs} /> <Sup ids={n.risk.refs} refs={refs} /></p>}
-          {n.risk.india && <p><b><W real="In India." cozy="Back home in India:" /></b> <Glossed text={n.risk.india} k={n.risk.india} /> <Sup ids={n.risk.refs} refs={refs} /></p>}
+          {n.risk.signs && <p>{n.risk.name && <b>{n.risk.name}. </b>}<Pcts text={n.risk.signs} refs={cited(n.risk.refs, refs)} /> <Sup ids={n.risk.refs} refs={refs} /></p>}
+          {n.risk.india && <p><b><W real="In India." cozy="Back home in India:" /></b> <Pcts text={n.risk.india} refs={cited(n.risk.refs, refs)} /> <Sup ids={n.risk.refs} refs={refs} /></p>}
           {cond.length > 0 && (
             <>
               <h3 className="np-h3"><W real="Who needs more" cozy="Who needs a bit extra" /></h3>
@@ -160,7 +166,7 @@ function Layers({ n }) {
                 render={(c, i) => (
                   <div key={i} className="np-cond-row">
                     <p className="np-cond-state">{c.state} <Evidence level={c.evidence} /></p>
-                    <p className="np-cond-effect"><Glossed text={c.effect} k={c.effect} /> <Sup ids={c.refs} refs={refs} /></p>
+                    <p className="np-cond-effect"><Pcts text={c.effect} refs={cited(c.refs, refs)} /> <Sup ids={c.refs} refs={refs} /></p>
                   </div>
                 )} />
             </>
@@ -173,37 +179,37 @@ function Layers({ n }) {
 
 function Deep({ n }) {
   const d = n.deep, refs = n.refs;
-  const P = ({ text, ids }) => (text ? <p><Glossed text={text} k={text} /> <Sup ids={ids} refs={refs} /></p> : null);
+  const T = (text, ids) => <Pcts text={text} refs={cited(ids, refs)} />;
+  const P = ({ text, ids }) => (text ? <p>{T(text, ids)} <Sup ids={ids} refs={refs} /></p> : null);
   return (
-    <Fold id="deep" icon="book" title={{ real: "Deep dive: the full atlas entry", cozy: "The nerdy deep dive" }}
-      preview={{ real: "The original atlas text, every reaction, food and source.", cozy: "Everything the atlas knows, word for word." }}>
+    <Fold id="deep" icon="book" title={{ real: "Deep dive: the full atlas entry", cozy: "The nerdy deep dive" }}>
       <div className="np-deep">
-        {d.why && <><h3 className="np-h3">Why it matters</h3><p><Glossed text={d.why} k={d.why} /></p></>}
+        {d.why && <><h3 className="np-h3">Why it matters</h3><p>{T(d.why)}</p></>}
         {d.reactions.length > 0 && (
           <><h3 className="np-h3">What it does, reaction by reaction</h3>
             <ul className="np-list">{d.reactions.map((r, i) => (
-              <li key={i}><b>{r.name}</b>{r.role && `: ${r.role}`}{r.enzyme && <>. <i>{r.enzyme}</i></>}{r.where && <>. {r.where}</>}{r.cellState && <>. {r.cellState}</>}{r.frequency && <>. {r.frequency}</>} <Sup ids={r.refs} refs={refs} /></li>
+              <li key={i}><b>{r.name}</b>{r.role && <>: {T(r.role, r.refs)}</>}{r.enzyme && <>. <i>{r.enzyme}</i></>}{r.where && <>. {T(r.where, r.refs)}</>}{r.cellState && <>. {T(r.cellState, r.refs)}</>}{r.frequency && <>. {T(r.frequency, r.refs)}</>} <Sup ids={r.refs} refs={refs} /></li>
             ))}</ul></>
         )}
         {n.foods.length > 0 && (
           <><h3 className="np-h3">Where to find it</h3>
-            <ul className="np-list">{n.foods.map((f, i) => (<li key={i}><b>{f.food}</b>: {f.amount}{f.sa && " (South Asian)"} <Sup ids={f.refs} refs={refs} /></li>))}</ul></>
+            <ul className="np-list">{n.foods.map((f, i) => (<li key={i}><b>{f.food}</b>: {T(f.amount, f.refs)}{f.sa && " (South Asian)"} <Sup ids={f.refs} refs={refs} /></li>))}</ul></>
         )}
         {n.need && (
           <><h3 className="np-h3">How much</h3>
-            <dl className="np-need">{n.need.rows.map((r) => (<div key={r.key}><dt>{r.label}</dt><dd>{r.text}</dd></div>))}
-              {n.need.turnover && <div><dt>Turnover</dt><dd>{n.need.turnover}</dd></div>}</dl>
+            <dl className="np-need">{n.need.rows.map((r) => (<div key={r.key}><dt>{r.label}</dt><dd>{T(r.text, n.need.refs)}</dd></div>))}
+              {n.need.turnover && <div><dt>Turnover</dt><dd>{T(n.need.turnover, n.need.refs)}</dd></div>}</dl>
             <p className="np-src-line">Sources <Sup ids={n.need.refs} refs={refs} /></p></>
         )}
         {n.risk?.conditional.length > 0 && (
           <><h3 className="np-h3">When you need more of it</h3>
-            <ul className="np-list">{n.risk.conditional.map((c, i) => (<li key={i}><b>{c.state}</b> <Evidence level={c.evidence} />: {c.effect} <Sup ids={c.refs} refs={refs} /></li>))}</ul></>
+            <ul className="np-list">{n.risk.conditional.map((c, i) => (<li key={i}><b>{c.state}</b> <Evidence level={c.evidence} />: {T(c.effect, c.refs)} <Sup ids={c.refs} refs={refs} /></li>))}</ul></>
         )}
         {d.deficiency && (
           <><h3 className="np-h3">{d.deficiency.name ? `When it runs short: ${d.deficiency.name}` : "When it runs short"}</h3>
-            {d.deficiency.signs && <p><Glossed text={d.deficiency.signs} k={d.deficiency.signs} /></p>}
-            {d.deficiency.global && <p><b>Worldwide.</b> <Glossed text={d.deficiency.global} k={d.deficiency.global} /></p>}
-            {d.deficiency.india && <p><b>India.</b> <Glossed text={d.deficiency.india} k={d.deficiency.india} /></p>}
+            {d.deficiency.signs && <p>{T(d.deficiency.signs, d.deficiency.refs)}</p>}
+            {d.deficiency.global && <p><b>Worldwide.</b> {T(d.deficiency.global, d.deficiency.refs)}</p>}
+            {d.deficiency.india && <p><b>India.</b> {T(d.deficiency.india, d.deficiency.refs)}</p>}
             <p className="np-src-line">Sources <Sup ids={d.deficiency.refs} refs={refs} /></p></>
         )}
         {d.excess && <><h3 className="np-h3">Too much</h3><P text={d.excess.text} ids={d.excess.refs} /></>}
@@ -216,8 +222,8 @@ function Deep({ n }) {
         {d.ancestry.length > 0 && (
           <><h3 className="np-h3">Ancestry and inheritance</h3>
             {d.ancestry.map((a, i) => (
-              <div key={i}><p><b>{a.population}</b>{a.verdict && <span className="np-ev">{a.verdict === "supported" ? "Supported" : a.verdict === "mixed" ? "Mixed" : "Not supported"}</span>}</p>
-                <P text={a.claim} ids={a.refs} />{a.practical && <p><Glossed text={a.practical} k={a.practical} /></p>}</div>
+              <div key={i}><p><b>{T(a.population, a.refs)}</b>{a.verdict && <span className="np-ev">{a.verdict === "supported" ? "Supported" : a.verdict === "mixed" ? "Mixed" : "Not supported"}</span>}</p>
+                <P text={a.claim} ids={a.refs} />{a.practical && <p>{T(a.practical, a.refs)}</p>}</div>
             ))}</>
         )}
         {d.deeper.map((x, i) => (<div key={i}><h3 className="np-h3">{x.title}</h3><P text={x.body} ids={x.refs} /></div>))}
@@ -230,8 +236,7 @@ function Deep({ n }) {
 function Sources({ refs }) {
   if (!refs.length) return null;
   return (
-    <Fold id="sources" icon="source" title={{ real: "Sources", cozy: "Where this comes from" }} meta={`${refs.length}`}
-      preview={{ real: "Every source in this entry, with its type.", cozy: "The real studies and fact sheets behind every line." }}>
+    <Fold id="sources" icon="source" title={{ real: "Sources", cozy: "Where this comes from" }} meta={`${refs.length}`}>
       <ol className="np-refs">
         {refs.map((r) => (
           <li key={r.n} id={`src-${r.n}`}>
@@ -245,24 +250,29 @@ function Sources({ refs }) {
   );
 }
 
-export default function NutrientPage() {
-  const { id } = useParams();
+// sheetId: the same page inside a pop-up (src/sheet/NutrientSheets.jsx): no top bar, footer, intro or title change
+export default function NutrientPage({ sheetId, focus }) {
+  const { id: routeId } = useParams();
+  const id = sheetId || routeId;
+  const bar = sheetId ? null : <TopBar here="/nutrients" />, foot = sheetId ? null : <SiteFooter />;
   const meta = META.get(id);
   const [n, setN] = useState(null), [ref, setRef] = useState(false);
+  const [pcts, setPcts] = useState({});
   useEffect(() => {
     let on = true;
     setN(null); setRef(false);
-    if (meta) loadNutrient(id).then((d) => { if (on) setN(d); });
+    setPcts({});
+    if (meta) Promise.all([loadNutrient(id), PCTS[`./pct/${id}.json`]?.() || {}]).then(([d, p]) => { if (on) { setPcts(p); setN(d); } });
     return () => { on = false; };
   }, [id]);
-  useEffect(() => { document.title = `${meta ? meta.name : "Nutrient"} · Relish`; }, [meta]);
+  useEffect(() => { if (!sheetId) document.title = `${meta ? meta.name : "Nutrient"} · Relish`; }, [meta, sheetId]);
 
   if (!meta) {
     return (
       <div className="rl-page np-page">
-        <TopBar here="/nutrients" />
-        <PageHead icon="leaf" kicker="Nutrients" title="We don't have that one" lede={<>Try the <Link to="/nutrients">list of nutrients</Link>.</>} />
-        <SiteFooter />
+        {bar}
+        <PageHead keepLede icon="leaf" kicker="Nutrients" title="We don't have that one" lede={<>Try the <Link to="/nutrients">list of nutrients</Link>.</>} />
+        {foot}
       </div>
     );
   }
@@ -271,28 +281,29 @@ export default function NutrientPage() {
   if (!out && !PREVIEW) {
     return (
       <div className="rl-page np-page">
-        <TopBar here="/nutrients" />
-        <PageHead icon="leaf" kicker={meta.classLabel} title={meta.name}
+        {bar}
+        <PageHead keepLede icon="leaf" kicker={meta.classLabel} title={meta.name}
           lede={{ real: `This article comes out on ${fmtDate(meta.release)}.`, cozy: `This one's still in the oven: it comes out on ${fmtDate(meta.release)}.` }} />
         <main className="rl-narrow"><p><Link className="rl-btn is-ghost" to="/nutrients"><W real="All nutrients" cozy="See the ones that are out" /></Link></p></main>
-        <SiteFooter />
+        {foot}
       </div>
     );
   }
 
   return (
     <div className="rl-page np-page">
-      <TopBar here="/nutrients" />
-      <PageHead icon="leaf" kicker={n ? `${n.classLabel} · ${n.statusLabel}` : meta.classLabel} lede={meta.line}
-        title={rcId ? <button type="button" className="rc-name" aria-expanded={ref} aria-controls={ref ? "rc-panel" : undefined} title="Tap the name to explore it card by card" onClick={() => setRef(!ref)}>{meta.name}<Icon name="chevron" size={20} /><span className="gl-vh"> : explore it card by card</span></button> : meta.name}>
+      {bar}
+      <PageHead keepLede icon="leaf" kicker={n ? `${n.classLabel} · ${n.statusLabel}` : meta.classLabel} lede={meta.line}
+        title={rcId ? <button type="button" className="rc-name" aria-expanded={ref} aria-controls={ref ? "rc-panel" : undefined} onClick={() => setRef(!ref)}>{meta.name}<Icon name="chevron" size={20} /><span className="gl-vh"> : explore it card by card</span></button> : meta.name}>
         {!out && <p className="np-sched">Scheduled · {fmtDate(meta.release)}</p>}
       </PageHead>
       {rcId && ref && <RefPanel id={rcId} />}
       <main className="rl-narrow np-article" aria-busy={!n}>
         {n ? (
           <GlossaryScope resetKey={id}>
-            <TabIntro key={n.id} n={n} />
-            <Layers n={n} />
+          <PctRecords.Provider value={pcts}>
+            {!sheetId && <TabIntro key={n.id} n={n} />}
+            <Layers focus={focus} n={n} />
             <Deep3 id={id} />
             <div className="np-folds">
               <Deep n={n} />
@@ -304,10 +315,11 @@ export default function NutrientPage() {
               <a href={`/atlas#n=${n.id}`}><W real="In the full atlas" cozy="See it in the big atlas" /></a>
             </nav>
             <NutrientRead id={n.id} name={n.name} />
+          </PctRecords.Provider>
           </GlossaryScope>
         ) : <div className="np-skeleton" />}
       </main>
-      <SiteFooter />
+      {foot}
     </div>
   );
 }

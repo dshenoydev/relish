@@ -3,6 +3,7 @@
 // its shape; the bar is the part beyond the plate, counted against what this body needs.
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./quickstart.css";
+import { BodySlider, heightText, useUnits, weightText } from "../../ui/units.jsx";
 import { planner } from "../data";
 import { Refs, Evidence, Chip } from "../ui";
 import { NUTRIENTS, coverage } from "./engine";
@@ -183,6 +184,7 @@ export default function QuickStart({ onOpenNutrient, onJump }) {
   const close = items.filter((i) => i.ratio >= 0.7 && i.ratio < 1);
   const sodium = coverage(monthAvg, t).sodium;
   const first = plan.batches[0];
+  const units = useUnits();
   const pick = (it) => (it.id ? onOpenNutrient(it.id) : onJump("plan"));
   const pattern = PATTERNS.find(([k]) => k === s.pattern)?.[1].toLowerCase();
 
@@ -190,14 +192,14 @@ export default function QuickStart({ onOpenNutrient, onJump }) {
     <div className="qs">
       <div className="qs-you">
         <p className="qs-guess">
-          <b>Built for a guess at you:</b> a {s.age}-year-old {s.sex === "female" ? "woman" : "man"}, {s.weightKg} kg, {s.heightCm} cm,
-          eating {pattern}, {preset ? preset.name.replace(/^The /, "the ").toLowerCase() : "your own mix of days"}. Change anything; it rebuilds.
+          <b>Built for a guess at you:</b> a {s.age}-year-old {s.sex === "female" ? "woman" : "man"}, {weightText(s.weightKg, units.weight)}, {heightText(s.heightCm, units.height)},
+          eating {pattern}, {preset ? preset.name.replace(/^The /, "the ").toLowerCase() : "your own mix of days"}.
         </p>
         <div className="qs-controls">
           <div className="seg seg-sm">{[["female", "Woman"], ["male", "Man"]].map(([k, l]) => <button key={k} type="button" className={s.sex === k ? "is-active" : ""} onClick={() => set({ sex: k })}>{l}</button>)}</div>
           <Knob label="Age" value={s.age} min={18} max={85} unit="yrs" onChange={(v) => set({ age: v })} />
-          <Knob label="Weight" value={s.weightKg} min={38} max={150} unit="kg" onChange={(v) => set({ weightKg: v })} />
-          <Knob label="Height" value={s.heightCm} min={140} max={205} unit="cm" onChange={(v) => set({ heightCm: v })} />
+          <BodySlider kind="weight" className="qs-knob" value={s.weightKg} min={38} max={150} onChange={(v) => set({ weightKg: v })} />
+          <BodySlider kind="height" className="qs-knob" value={s.heightCm} min={140} max={205} onChange={(v) => set({ heightCm: v })} />
           <div className="qs-row"><span className="mini-k">Eats</span><div className="chips">{PATTERNS.map(([k, l]) => <Chip key={k} active={s.pattern === k} onClick={() => set({ pattern: k })}>{l}</Chip>)}</div></div>
           <div className="qs-row"><span className="mini-k">Your days</span><div className="chips">{PRESETS.map((p) => <Chip key={p.name} active={preset === p} onClick={() => set({ on: p.on })}>{p.name}</Chip>)}</div></div>
           <div className="qs-row"><span className="mini-k">Goal</span><div className="seg seg-sm">{GOALS.map(([k, l]) => <button key={k} type="button" className={s.goal === k ? "is-active" : ""} onClick={() => set({ goal: k })}>{l}</button>)}</div></div>

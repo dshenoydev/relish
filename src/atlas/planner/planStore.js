@@ -33,6 +33,17 @@ function setPlan(patch) {
 }
 const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 
+/** The answers kept on this device, as the file the person downloads (JSON text). */
+export function exportPlan() {
+  return JSON.stringify({ relish: "plate answers", kept: "this device only", plan: state }, null, 2);
+}
+/** Delete the answers on this device: the stored copy and the state (the page falls back to the defaults). */
+export function deletePlan() {
+  try { localStorage.removeItem(KEY); } catch { /* private mode */ }
+  state = DEFAULT;
+  subs.forEach((f) => f());
+}
+
 /** [state, set]: set merges a patch (or a function of the state) like a reducer. */
 export function usePlanState() {
   const s = useSyncExternalStore(subscribe, () => state, () => DEFAULT);

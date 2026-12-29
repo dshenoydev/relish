@@ -1,0 +1,191 @@
+{
+ "slug": "new-city-new-kitchen",
+ "strips": {
+  "plan.0": {
+   "title": "Five staples, day one",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bag",
+       "name": "dal",
+       "label": "Dal"
+      },
+      {
+       "o": "rice",
+       "name": "rice"
+      },
+      {
+       "o": "onion",
+       "name": "onions"
+      }
+     ],
+     "cap": "**Buy dal, rice, onions**",
+     "join": "+"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bag",
+       "name": "frozen peas",
+       "label": "Peas"
+      },
+      {
+       "o": "eggs",
+       "name": "eggs"
+      },
+      {
+       "o": "paneer",
+       "name": "or paneer"
+      }
+     ],
+     "cap": "**Frozen peas**, and eggs or paneer",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Pick your cooking cue",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "child",
+       "name": "e.g. school|pickup"
+      }
+     ],
+     "cap": "Pick **one daily cue**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "cook",
+       "pose": "cook"
+      },
+      {
+       "o": "pot",
+       "name": "start cooking",
+       "fill": "dal",
+       "flame": "on"
+      }
+     ],
+     "cap": "Then **start cooking**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "One pot, two meals",
+   "frames": [
+    {
+     "k": "heat",
+     "vessel": "pot",
+     "fill": "dal",
+     "flame": "on",
+     "cap": "**One pot**: khichdi or masoor dal"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "bowl",
+       "name": "meal 1",
+       "fill": "dal"
+      },
+      {
+       "o": "bowl",
+       "name": "meal 2",
+       "fill": "dal"
+      }
+     ],
+     "cap": "**Eat it twice**",
+     "join": "+",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Order without guilt",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "shopbag",
+       "name": "takeaway"
+      },
+      {
+       "o": "paneer",
+       "name": "dal, paneer,|egg or chicken"
+      },
+      {
+       "o": "greens",
+       "name": "vegetable side"
+      }
+     ],
+     "cap": "Order: **protein plus a vegetable** side",
+     "join": "+"
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "A move is a window",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "house",
+       "name": "new home"
+      },
+      {
+       "o": "c_calendar",
+       "name": "new habits",
+       "label": "Window",
+       "mark": "3 mo"
+      }
+     ],
+     "cap": "A hint: a window of about **three months**",
+     "arrows": [
+      [
+       140,
+       180
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.3": {
+   "title": "Five staples, one pot",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "shopbag",
+       "name": "stock 5 staples"
+      },
+      {
+       "o": "pot",
+       "name": "cook one pot",
+       "fill": "dal",
+       "flame": "on"
+      }
+     ],
+     "cap": "**One pot** that first week",
+     "arrows": [
+      [
+       140,
+       180
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

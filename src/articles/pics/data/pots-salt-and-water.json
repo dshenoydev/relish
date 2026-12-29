@@ -1,0 +1,212 @@
+{
+ "slug": "pots-salt-and-water",
+ "strips": {
+  "plan.0": {
+   "title": "Ask your specialist",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Specialist",
+       "icon": "chat",
+       "name": "this week"
+      },
+      {
+       "o": "c_bubble",
+       "text": "Fluid? Salt?|What form?"
+      },
+      {
+       "o": "doctor",
+       "name": "sets the|amounts"
+      }
+     ],
+     "cap": "**Ask: fluid, salt**, what form?",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Water in reach",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "chair",
+       "name": "where|you sit"
+      },
+      {
+       "o": "shopbag",
+       "name": "in your bag"
+      },
+      {
+       "o": "bed",
+       "name": "by the bed"
+      },
+      {
+       "o": "bottlewater",
+       "level": 1,
+       "name": "bottle"
+      }
+     ],
+     "cap": "**A water bottle** at every spot",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Two smaller meals",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_plate",
+      "parts": [
+       {
+        "food": "rice",
+        "frac": 0.5
+       },
+       {
+        "food": "rice",
+        "frac": 0.4
+       }
+      ],
+      "name": "one big|rice plate"
+     },
+     "in": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        }
+       ],
+       "name": "meal 1"
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "veg",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        },
+        {
+         "food": "rice",
+         "frac": 0.25
+        }
+       ],
+       "name": "meal 2"
+      }
+     ],
+     "join": "+",
+     "cap": "**Two smaller meals**, more sabzi and dal",
+     "done": true
+    }
+   ]
+  },
+  "s1.1": {
+   "title": "No DIY salt",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Heart, kidney, blood pressure trouble? **No DIY extra salt.**",
+     "items": [
+      {
+       "o": "bag",
+       "label": "Salt",
+       "name": "extra salt?"
+      },
+      {
+       "o": "doctor",
+       "name": "ask first"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.2": {
+   "title": "What POTS does",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "stand up: heart|races, head light",
+       "pose": "stand"
+      }
+     ],
+     "cap": "**POTS**: stand up and your heart races"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Plan in writing",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "My plan",
+       "lines": [
+        "Fluid",
+        "Salt",
+        "Form"
+       ],
+       "name": "in writing"
+      },
+      {
+       "o": "doctor",
+       "name": "your|specialist"
+      }
+     ],
+     "cap": "Get your **plan in writing**"
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "A small crossover test",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "14 people",
+       "pose": "stand"
+      },
+      {
+       "o": "jar",
+       "name": "high salt",
+       "label": "Salt",
+       "color": "#F4F1E8"
+      },
+      {
+       "o": "c_calendar",
+       "label": "Each",
+       "mark": "6 days"
+      }
+     ],
+     "cap": "**14 people**: high salt and very low, 6 days each"
+    }
+   ]
+  }
+ }
+}

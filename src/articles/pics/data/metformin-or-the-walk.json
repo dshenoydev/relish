@@ -1,0 +1,203 @@
+{
+ "slug": "metformin-or-the-walk",
+ "strips": {
+  "plan.0": {
+   "title": "Walk after a meal",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "greens",
+         "frac": 0.5
+        }
+       ],
+       "name": "easiest meal"
+      },
+      {
+       "o": "person",
+       "pose": "walk",
+       "name": "20 to 25 min"
+      }
+     ],
+     "arrows": [
+      [
+       130,
+       185
+      ]
+     ],
+     "cap": "Walk **20 to 25 minutes** after a meal"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "This week",
+       "mark": "daily"
+      },
+      {
+       "o": "shoe",
+       "name": "every day"
+      }
+     ],
+     "cap": "**Every day** this week",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Ask about B12",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "metformin,|for years"
+      },
+      {
+       "o": "doctor",
+       "name": "next visit"
+      },
+      {
+       "o": "c_bubble",
+       "text": "B12 check?"
+      }
+     ],
+     "cap": "On it for years? Ask: **B12 check?**",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Call before changing food",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "insulin or|sulfonylurea"
+      },
+      {
+       "o": "c_phone",
+       "title": "Doctor",
+       "icon": "call",
+       "name": "call first"
+      },
+      {
+       "o": "c_plate",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "veg",
+         "frac": 0.5
+        }
+       ],
+       "name": "then change"
+      }
+     ],
+     "arrows": [
+      [
+       207,
+       228
+      ]
+     ],
+     "cap": "**Call your doctor** before changing food"
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Two big trials",
+   "frames": [
+    {
+     "k": "equal",
+     "a": {
+      "o": "person",
+      "pose": "walk",
+      "name": "lifestyle"
+     },
+     "b": {
+      "o": "pills",
+      "name": "metformin"
+     },
+     "sign": ">",
+     "cap": "In the US trial, lifestyle **beat the pill**"
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "Usually both",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "the pill"
+      },
+      {
+       "o": "person",
+       "name": "the walk",
+       "pose": "walk"
+      },
+      {
+       "o": "door",
+       "name": "same room:|blood sugar"
+      }
+     ],
+     "cap": "Same room: blood sugar. The walk **never cancels** the pill",
+     "arrows": [
+      [
+       200,
+       230
+      ]
+     ]
+    }
+   ]
+  },
+  "s2.1": {
+   "title": "Long follow-up",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "label": "Years",
+       "mark": "15"
+      },
+      {
+       "o": "person",
+       "name": "lifestyle"
+      },
+      {
+       "o": "pills",
+       "name": "metformin"
+      }
+     ],
+     "cap": "After 15 years, **the gaps narrowed**"
+    }
+   ]
+  }
+ }
+}

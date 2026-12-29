@@ -1,0 +1,16 @@
+/* the citrus slice (src/ui/CitrusHome.jsx): an overlay that ignores pointers, so a click during it still reaches the link */
+.rl-cit { position: fixed; inset: 0; z-index: 1300; pointer-events: none; overflow: hidden; }
+.rl-cit-zoom { transition: transform .42s cubic-bezier(.2, .8, .2, 1); }
+.rl-cit-w { transition: transform .42s cubic-bezier(.2, .8, .2, 1); }
+.rl-cit.is-pre .rl-cit-zoom, .rl-cit.is-pre .rl-cit-w { transition: none; }
+.rl-cit.is-out .rl-cit-w { transition: transform .42s cubic-bezier(.55, 0, .9, .5); }
+.rl-cit-rind { fill: #d9661b; stroke: #fbf3e4; stroke-width: 5; stroke-linejoin: round; }
+.rl-cit-pulp { fill: #f6a23a; }
+.rl-cit-juice { fill: #ffc766; }
+.rl-cit-centre { transition: opacity .2s ease; }
+.rl-cit-centre circle { fill: #fbf6ea; }
+.rl-cit-centre.is-gone { opacity: 0; }
+/* reduced motion, calm and "keep things still": a plain fade to the page */
+.rl-cit-fade { position: fixed; inset: 0; z-index: 1300; background: var(--rl-paper, #fbfaf7); opacity: 0; transition: opacity .22s ease; pointer-events: none; }
+.rl-cit-fade.is-in, .rl-cit-fade.is-wait { opacity: 1; }
+.rl-cit-fade.is-out { opacity: 0; }

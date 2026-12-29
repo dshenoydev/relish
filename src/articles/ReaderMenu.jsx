@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { VOICES, AUTO, voiceOk } from "./voices";
 import Icon from "../ui/Icon.jsx";
 import { W } from "../ui/world.jsx";
+import { TOOLS, EXPLAIN } from "../ui/kitchen/tools.js";
 
 export default function ReaderMenu({ explicit, setVoice, sensitive, tags, has, full, setFull }) {
   const ref = useRef(null);
@@ -38,13 +39,19 @@ export default function ReaderMenu({ explicit, setVoice, sensitive, tags, has, f
         <div className="rl-menu-sep" />
         <div className="rl-menu-label">Length</div>
         <div role="radiogroup" aria-label="Length">
-          {[[false, "Short", "The trimmed text; each section has a Full version button."], [true, "Full", "The original, complete text in every section."]].map(([v, name, blurb]) => (
+          {[[false, "Short"], [true, "Full"]].map(([v, name]) => (
             <button key={name} type="button" role="radio" aria-checked={full === v} className="ar2-aa-opt" onClick={() => { setFull(v); if (ref.current) ref.current.open = false; }}>
               <span className="ar2-aa-dot" aria-hidden="true">{full === v ? <Icon name="check" size={15} /> : null}</span>
-              <span><b>{name}</b><small>{blurb}</small></span>
+              <span><b>{name}</b></span>
             </button>
           ))}
         </div>
+        <div className="rl-menu-sep" />
+        <div className="rl-menu-label">Line tools</div>
+        <p className="ar2-aa-tools">{sensitive ? "Press and hold a line to select it; Batch keeps it." : "Press and hold a line to select it."}</p>
+        {(sensitive ? TOOLS.filter((t) => t.id === "batch") : TOOLS).map((t) => (
+          <details key={t.id} className="ar2-aa-tool"><summary>{t.label}: {t.short}</summary><p>{EXPLAIN[t.id].what}</p></details>
+        ))}
       </div>
     </details>
   );

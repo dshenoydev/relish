@@ -247,7 +247,7 @@ export default function WorldMap({ nutrient, setNutrient, onOpenNutrient }) {
         <div className="season-notes">
           <h4>{MONTHS[month - 1]}: what the season is doing</h4>
           {showVitD && (
-            <p className="prose small">Hatched latitudes: the noon sun stays below 45°, your shadow is longer than you are, and skin makes little or no vitamin D. Slide the month and watch the line migrate.</p>
+            <p className="prose small">Hatched latitudes: the noon sun stays below 45°, your shadow is longer than you are, and skin makes little or no vitamin D.</p>
           )}
           {seasonNotes.length ? (
             <ul>
@@ -258,7 +258,37 @@ export default function WorldMap({ nutrient, setNutrient, onOpenNutrient }) {
           ) : (!showVitD && <p className="prose small">No seasonal notes for this nutrient and month.</p>)}
         </div>
       </div>
+
+      <ZoneList list={zones.filter((z) => matchN(z.nutrient))} onOpenNutrient={onOpenNutrient} />
     </div>
+  );
+}
+
+// The why-zones in words, so no cause is hidden behind a small mark. Follows the nutrient picker above the map.
+function ZoneList({ list, onOpenNutrient }) {
+  if (!list.length) return null;
+  return (
+    <details className="fold map-list">
+      <summary><span className="fold-title">Why each zone, as a list</span><span className="fold-meta">{list.length}</span><span className="fold-chev" /></summary>
+      <ul className="fold-body">
+        {list.map((z) => (
+          <li key={z.id}>
+            <div className="dp-kicker">{KIND_LABEL[z.kind]} · {nutrientName(z.nutrient)}</div>
+            <h4>{z.name}</h4>
+            {has(z.cause) && <p className="prose"><b>Why.</b> {z.cause}</p>}
+            {(has(z.consequence) || has(z.refs)) && (
+              <details className="fold fold-l2"><summary><span className="fold-title">What follows, and sources</span><span className="fold-chev" /></summary>
+                <div className="fold-body">
+                  {has(z.consequence) && <p className="prose">{z.consequence}</p>}
+                  <NutrientChips ids={z.nutrient} onOpenNutrient={onOpenNutrient} />
+                  {has(z.refs) && <Refs ids={z.refs.map((r) => r.id || r)} local={z._refs} />}
+                </div>
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -299,7 +329,7 @@ function NutrientChips({ ids, onOpenNutrient }) {
 }
 
 function DetailPanel({ sel, onClose, onOpenNutrient }) {
-  if (!sel) return <div className="dp dp-empty"><p className="prose small">Choose a mark on the map. Circles are places where geology, climate or ocean chemistry decide what is on the plate; dots are living things; diamonds are civilizations; triangles are populations whose genes changed the arithmetic.</p></div>;
+  if (!sel) return null;
   const it = sel.item;
   const local = it._refs;
   let kicker, title, body;

@@ -32,18 +32,8 @@ export function NerdOut({ links = [], label = "Nerd out" }) {
   );
 }
 
-/** "4 sourced facts, then a quick quiz": what this chapter holds, counted from the copy. */
-function whatsHere(chapter, ui) {
-  const facts = (chapter.steps || []).filter((s) => s.fact?.src?.url).length;
-  const then = ui?.then?.[chapter.checkpoint?.type];
-  const f = facts && ui?.facts ? ui.facts(facts) : "";
-  if (f && then) return `${f}, then ${then}.`;
-  return f ? `${f}.` : then ? `${then[0].toUpperCase()}${then.slice(1)}.` : "";
-}
-
 /** One chapter: plain kicker ("Chapter 3 of 10 · Food pairings"), handwritten title, what's here, the scrolly, the checkpoint. */
 export function Chapter({ chapter, side, Scene, icons, ui, total, children }) {
-  const what = whatsHere(chapter, ui);
   return (
     <section className={`st-chapter st-ch-${chapter.id}`} id={`ch-${chapter.id}`} aria-labelledby={`t-${chapter.id}`} data-label={chapter.label || chapter.title} data-n={chapter.n}>
       <header className={`st-ch-head st-side-${side}`}>
@@ -57,7 +47,6 @@ export function Chapter({ chapter, side, Scene, icons, ui, total, children }) {
         )}
         <HandTitle id={`t-${chapter.id}`} text={chapter.title} />
         <HandSprinkle hand={chapter.hand} />
-        {what && <p className="st-ch-what">{what}</p>}
         <Cameo kind={CAMEOS[(chapter.n || 0) % CAMEOS.length]} from={side === "right" ? "left" : "right"} className={`st-ch-cameo st-ch-cameo-${side === "right" ? "l" : "r"}`} size={72} voxel />
       </header>
       <Scrolly steps={chapter.steps || []} side={side} Scene={Scene} sceneProps={{ chapter }} icons={icons} />

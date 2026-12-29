@@ -1,0 +1,77 @@
+/* Picture strips (src/articles/pics). The drawing keeps its own fixed colours in both worlds, like a photograph;
+   the frame around it reads --rl-* tokens. Motion: elements sit in their final state and only animate IN, so the
+   site's still switch (animation-duration ~0) and reduced motion leave a finished picture. */
+.pic { margin: 10px 0 16px; padding: 0; max-width: 34rem; }
+.pic-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0 0 6px; }
+.pic-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font: 700 12.5px/1.3 var(--rl-sans); border: 1px solid var(--rl-line); background: var(--rl-card); color: var(--rl-ink); }
+.pic-badge.is-tested { border-color: color-mix(in srgb, var(--rl-good) 55%, var(--rl-line)); }
+.pic-badge.is-tradition { border-style: dashed; border-color: var(--rl-ink); }
+.pic-have { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pic-have-q { font: 700 13px/1.3 var(--rl-sans); color: var(--rl-ink); }
+.pic-have button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--rl-line); background: var(--rl-card); color: var(--rl-ink); font: 600 13.5px/1 var(--rl-sans); cursor: pointer; }
+.pic-have button[aria-pressed="true"] { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-accent-ink, #fff); font-weight: 700; }
+.pic-stage { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 14px; cursor: pointer; line-height: 0; -webkit-tap-highlight-color: transparent; }
+div.pic-stage { cursor: default; }
+.pic-stage:focus-visible, .pic-have button:focus-visible, .pic-ctl:focus-visible, .pic-dots button:focus-visible, .pic-x:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.pic-svg { display: block; width: 100%; height: auto; border-radius: 14px; font-family: var(--rl-sans, system-ui, sans-serif); }
+.pic-cap { margin: 7px 2px 0; font: 500 16px/1.4 var(--rl-sans); color: var(--rl-ink); min-height: 2.8em; text-wrap: balance; }
+.pic-cap b { font-weight: 800; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--rl-warm) 38%, transparent) 62%); }
+.pic-glue { white-space: nowrap; }
+.pic-n { position: absolute; left: 8px; top: 8px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #2C2A26; color: #fff; font: 700 12.5px/1 var(--rl-sans); }
+.pic-n.is-in { position: static; display: inline-grid; vertical-align: 2px; margin-right: 2px; background: var(--rl-accent); color: var(--rl-accent-ink, #fff); }
+.pic-bar { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+.pic-sp { flex: 1; }
+.pic-ctl { white-space: nowrap; display: inline-grid; grid-auto-flow: column; place-items: center; gap: 5px; min-width: 40px; min-height: 40px; padding: 0 8px; border: 0; border-radius: 999px; background: none; color: var(--rl-ink); font: 700 13px/1 var(--rl-sans); cursor: pointer; }
+.pic-ctl:hover { background: var(--rl-accent-soft); }
+.pic-ctl[disabled] { cursor: default; opacity: 1; }
+.pic-pause { width: 11px; height: 13px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; }
+.pic-dots { display: inline-flex; }
+.pic-dots button { display: grid; place-items: center; width: 26px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+.pic-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--rl-ink); }
+.pic-dots [aria-current] i { width: 20px; background: var(--rl-ink); border-radius: 6px; }
+
+/* storyboard: the still form, and the enlarged view */
+.pic-board { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.pic-board li { margin: 0; padding: 0; }
+.pic-board .pic-cap { min-height: 0; }
+.pic-board.is-big { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.pic-board.is-big .pic-cap { font-size: 17px; }
+@media (min-width: 720px) { .pic-board.is-big { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.pic-zoom { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 12px; background: rgba(20, 18, 14, .62); }
+.pic-zoom-in { width: min(100%, 46rem); max-height: 100%; overflow: auto; padding: 14px 16px 18px; border-radius: 16px; background: var(--rl-paper); color: var(--rl-ink); outline: none; }
+.pic-zoom-in header { display: flex; align-items: start; gap: 10px; margin-bottom: 10px; }
+.pic-zoom-in h3 { flex: 1; margin: 6px 0 0; font: 700 18px/1.3 var(--rl-sans); }
+.pic-x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--rl-card); color: var(--rl-ink); cursor: pointer; }
+
+/* under a plan step, and inside a section */
+.arc-plan li > .pic { margin: 8px 0 6px; }
+.ar2-text .pic + p { margin-top: 0; }
+.ar2-step { margin: 0 0 22px; padding: 0 0 0 12px; border-left: 3px solid var(--rl-line); }
+.ar2-step:last-child { margin-bottom: 0; }
+.ar2-step > p { margin: 0; }
+
+/* motion: "from" only */
+.pic-svg .pic-pop, .pic-svg .pic-tilt, .pic-svg .pic-hand, .pic-svg .pic-liq { transform-box: fill-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .pic-svg .pic-pop { transform-origin: 50% 100%; animation: pic-pop .5s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+  .pic-svg .pic-fade { animation: pic-fade .45s ease-out backwards; }
+  .pic-svg .pic-dim { animation: pic-dim .5s ease-out backwards; }
+  .pic-svg .pic-draw { stroke-dasharray: 1; animation: pic-draw .35s ease-out backwards; }
+  .pic-svg .pic-tilt { transform-box: view-box; animation: pic-tilt .7s ease-out backwards; }
+  .pic-svg .pic-hand { transform-box: view-box; animation: pic-hand 2.2s .3s ease-in-out backwards; }
+  .pic-svg .pic-liq { transform-origin: 50% 100%; animation: pic-rise 1.7s .6s ease-in-out backwards; }
+  .pic-svg .pic-walk { animation: pic-walk 1.6s .3s ease-in-out backwards; }
+  .pic-svg .pic-late { animation: pic-fade 1.2s 1.4s ease-out backwards; }
+  .pic-svg .pic-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: pic-flick .5s ease-in-out 6 alternate; }
+}
+.pic-svg .pic-dim { opacity: .62; }
+@keyframes pic-pop { from { opacity: 0; transform: translateY(10px) scale(.7); } }
+@keyframes pic-fade { from { opacity: 0; } }
+@keyframes pic-dim { from { opacity: 1; } }
+@keyframes pic-draw { from { stroke-dashoffset: 1; } }
+@keyframes pic-tilt { from { transform: rotate(-38deg); } }
+@keyframes pic-hand { from { transform: rotate(var(--turn, -30deg)); } }
+@keyframes pic-rise { from { transform: scaleY(var(--from, 0)); } }
+@keyframes pic-walk { from { transform: translateX(-70px); } }
+@keyframes pic-flick { from { transform: scaleY(.8); } }

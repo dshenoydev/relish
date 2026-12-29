@@ -284,10 +284,10 @@ export default function Accounts() {
 
   const signedIn = !!user && !!profile;
   const head = signedIn
-    ? { kicker: { real: "Account", cozy: "Your spot" }, title: { real: "Your Relish account", cozy: "Your Relish corner" },
-        lede: { real: `Signed in as ${user.email || "you"}. Your progress saves to your account.`, cozy: `Hi, ${user.email || "you"}! Your progress saves as you go.` } }
-    : { kicker: { real: "Account", cozy: "Your spot" }, title: { real: "Save your progress", cozy: "Keep your progress safe" },
-        lede: { real: "Sign in to keep your reading and plate on any device.", cozy: "Sign in and pick up right where you left off, on any device." } };
+    ? { title: { real: "Your Relish account", cozy: "Your Relish corner" },
+        lede: { real: `Signed in as ${user.email || "you"}.`, cozy: `Hi, ${user.email || "you"}!` } }
+    : { title: { real: "Save your progress", cozy: "Keep your progress safe" },
+        lede: { real: "Use it on any device.", cozy: "Pick up on any device." } };
 
   return (
     <div className="rl-page ac-page">
@@ -355,7 +355,7 @@ export default function Accounts() {
             {!gateOk && mode !== "needEmail" && (
               <p className="ac-hint"><W real="Tick both boxes to continue." cozy="Tick both boxes and you're good to go." /></p>
             )}
-            <p className="ac-hint"><W real="Signing in is optional: everything on Relish works without it." cozy="Signing in is totally optional. Everything works without it." /></p>
+            <p className="ac-hint"><W real="Optional: Relish works without it." cozy="Totally optional. Everything works without it." /></p>
             <p className="ac-hint"><W real="Had an account but can't sign in any more?" cozy="Had an account but can't get in?" />{" "}
               <Link to="/privacy#delete" className="ac-link"><W real="Ask us to delete it by email" cozy="Ask us to delete it" /></Link></p>
           </section>
@@ -372,7 +372,7 @@ export default function Accounts() {
 
         {user && profile === null && mode === "setup" && (
           <section className="ac-card">
-            <p className="ac-quiet"><W real="One step left before anything is saved." cozy="Almost there! One last step before we save anything." /></p>
+            <p className="ac-quiet"><W real="One step left before anything is saved." cozy="One last step before we save anything." /></p>
             <Gate ageOk={ageOk} setAgeOk={setAgeOk} consent={consent} setConsent={setConsent} />
             <div className="ac-actions">
               <button className="rl-btn ac-wide" type="button" onClick={finishSetup} disabled={!gateOk || busy}><W real="Start saving" cozy="Start saving" /></button>
@@ -384,8 +384,7 @@ export default function Accounts() {
         {signedIn && (
           <>
             <p className="ac-status" role="status"><SyncLine status={status} /></p>
-            <Fold icon="book" title={{ real: "What's saved", cozy: "What we keep for you" }}
-              preview={{ real: "Your reading, plate and arcade progress; what stays on this device.", cozy: "Your reading, your plate, your stickers, and what never leaves this device." }}>
+            <Fold icon="book" title={{ real: "What's saved", cozy: "What we keep for you" }}>
               <Saved list={api ? api.sync.savedList() : []} />
               <label className="ac-check">
                 <input type="checkbox" checked={bodyOk} onChange={(e) => toggleBody(e.target.checked)} />
@@ -407,8 +406,8 @@ export default function Accounts() {
                 <div className="ac-confirm">
                   <p><W real="This deletes, in this order: your active mode data on Relish's server, every document saved to your account, then your sign-in. Each part is checked afterwards. It can't be undone."
                     cozy="This deletes your active mode stuff on our server, everything saved to your account, then your sign-in, and checks each one. It's for good." /></p>
-                  <p className="ac-quiet"><W real="Want a copy first? It's optional."
-                    cozy="Want a copy first? Totally optional." />{" "}
+                  <p className="ac-quiet"><W real="Want a copy first?"
+                    cozy="Want a copy first?" />{" "}
                     <button className="ac-linkbtn" type="button" onClick={download} disabled={busy}><W real="Download my data" cozy="Download my stuff" /></button></p>
                   {parts && <Parts parts={parts} />}
                   {parts && Object.values(parts).includes("fail") && (

@@ -1,0 +1,198 @@
+{
+ "slug": "pickup-not-delivery",
+ "strips": {
+  "plan.0": {
+   "title": "Order ahead, grab it",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Restaurant",
+       "icon": "list",
+       "lines": [
+        "order ahead"
+       ]
+      }
+     ],
+     "cap": "**Order ahead** from one place."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "pose": "walk",
+       "name": "way home"
+      },
+      {
+       "o": "shopbag",
+       "name": "pick up"
+      },
+      {
+       "o": "house",
+       "name": "home"
+      }
+     ],
+     "arrows": [
+      [
+       105,
+       128
+      ],
+      [
+       195,
+       218
+      ]
+     ],
+     "cap": "**Grab it** on your way home.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Decide, then search",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_bubble",
+       "text": "Which|dish?"
+      },
+      {
+       "o": "c_phone",
+       "title": "Search",
+       "icon": "search",
+       "lines": [
+        "dish name"
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ],
+     "cap": "Decide first, **search by name**.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Fridge the second",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_box",
+       "label": "meal 1"
+      },
+      {
+       "o": "c_box",
+       "label": "meal 2"
+      }
+     ],
+     "join": "+",
+     "cap": "Order **two meals**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_box",
+       "label": "meal 2",
+       "name": "within|2 hours"
+      },
+      {
+       "o": "c_fridge",
+       "open": true,
+       "name": "fridge"
+      }
+     ],
+     "arrows": [
+      [
+       135,
+       185
+      ]
+     ],
+     "cap": "Fridge it **within 2 hours**.",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "Same bowl, bigger bill",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Delivery, MA",
+       "lines": [
+        "15% of",
+        "subtotal"
+       ],
+       "name": "most orders"
+      }
+     ],
+     "cap": "**15% service fee** on most orders."
+    }
+   ]
+  },
+  "s1.3": {
+   "title": "Group order",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "pose": "stand",
+       "x": 194,
+       "s": 0.85
+      },
+      {
+       "o": "person",
+       "pose": "stand",
+       "x": 238,
+       "s": 0.85,
+       "name": "group order, one fee"
+      },
+      {
+       "o": "person",
+       "pose": "stand",
+       "x": 282,
+       "s": 0.85
+      }
+     ],
+     "cap": "Do one **group order**; share one fee.",
+     "s": 1
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Delivery can be right",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "thermometer",
+       "label": "sick"
+      },
+      {
+       "o": "window",
+       "sky": "snow",
+       "name": "snowed in"
+      }
+     ],
+     "cap": "Sick or snowed in? **Delivery is right.**"
+    }
+   ]
+  }
+ }
+}

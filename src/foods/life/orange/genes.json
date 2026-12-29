@@ -1,0 +1,438 @@
+{
+  "id": "genes",
+  "title": "Where sweet oranges come from",
+  "line": "Two wild citrus parents, a cross that was made by people, and then a long run of copies made by grafting.",
+  "cards": [
+    {
+      "id": "ge-wild",
+      "title": "The wild parents",
+      "line": "Sweet orange is a hybrid whose two main wild parents are the pummelo and the mandarin.",
+      "more": [
+        "The pummelo, Citrus maxima, is one of the two wild parents named by the genome studies. The mandarin, Citrus reticulata, is the other. Liu and colleagues sampled 226 citrus accessions, including 43 pummelos and 15 mandarins; their sour orange analysis used mountain sites in southern China.",
+        "A hybrid carries DNA from both parents. The genome study by Wu and colleagues read the DNA of many citrus types and found that cultivated pummelos come from one pummelo source, while cultivated mandarins carry pummelo DNA mixed into the old mandarin."
+      ],
+      "facts": [],
+      "src": [
+        "ge-wu2014"
+      ],
+      "links": [
+        "ge-hybrid"
+      ]
+    },
+    {
+      "id": "ge-hybrid",
+      "title": "How sweet orange was made",
+      "line": "The current best model: a sour orange crossed with a mandarin, and the sour orange was itself a cross of pummelo and mandarin.",
+      "more": [
+        "Sour orange is an F1 hybrid, the first generation from a cross between two pure parents. Wu and colleagues found it came from pure pummelo and pure mandarin parents. A sweet orange, by contrast, is the offspring of earlier mixed individuals.",
+        "Liu and colleagues (2025) sequenced 226 citrus accessions and built haplotype-resolved genomes. A haplotype is the one copy of each chromosome. Keeping the two copies apart shows which parent each stretch of DNA came from. They proposed sour orange as the mother and a Ponkan-like mandarin as the father, and then made the cross by hand. Most of the hybrids showed a high proportion of heterozygous sites."
+      ],
+      "facts": [
+        {
+          "k": "Sweet orange model proposed (mother, father)",
+          "v": "sour orange (mother) x Ponkan-like mandarin (father)",
+          "src": [
+            "ge-liu2025"
+          ]
+        },
+        {
+          "k": "Hybrid seedlings from the test cross, confirmed by DNA",
+          "v": "215 of 892 rescued embryos",
+          "src": [
+            "ge-liu2025"
+          ]
+        }
+      ],
+      "src": [
+        "ge-liu2025",
+        "ge-wu2014"
+      ],
+      "links": [
+        "ge-wild",
+        "ge-sport"
+      ],
+      "test": {
+        "hypothesis": "Sweet orange arose from a cross between sour orange and a Ponkan-like mandarin, so that a sour orange by mandarin cross should produce hybrids with sweet orange-like DNA mixes.",
+        "procedure": "Cross a sour orange (mother) with a Ponkan mandarin (father), rescue the young embryos before they abort, confirm each hybrid with whole-genome sequencing, then compare each hybrid's DNA mix with sweet orange.",
+        "controls": {
+          "untreated": {
+            "what": "Seedlings from the sour orange mother alone, grown without a pollen parent",
+            "why": "Shows the mother's own DNA mix, so any shift in the hybrids can be assigned to the cross."
+          },
+          "negative": {
+            "what": "A cross between two mandarins, which should not carry the sour orange's mix",
+            "why": "If this cross also looked like sweet orange, the test could not tell the two models apart."
+          },
+          "positive": {
+            "what": "The known natural sweet orange genome itself (Valencia)",
+            "why": "It is the target shape: a hybrid that matches it supports the model."
+          }
+        },
+        "readout": "Fraction of each hybrid genome that matches pummelo, mandarin, or the mixed state, scored by species-specific DNA markers.",
+        "ifRight": "Hybrids show a mixed DNA pattern close to sweet orange across many chromosome segments.",
+        "ifWrong": "Hybrids show a pattern that matches neither sour orange nor the mandarin, pointing to a different parent or a longer chain of crosses.",
+        "cost": "Weeks of greenhouse and embryo work plus sequencing; a laboratory job, not a home test."
+      }
+    },
+    {
+      "id": "ge-sport",
+      "title": "Bud sports and copying by grafting",
+      "line": "Most sweet orange varieties are copies of one tree, made by grafting a bud, and a few changed when a branch picked up a DNA change.",
+      "more": [
+        "A bud sport is a branch that differs from the rest of its tree because one growing point picked up a change in its DNA, called a somatic mutation. Growers copy the branch by grafting buds onto rootstock, so each new tree is a clone of it. Wu and colleagues note that these cultivar groups propagate by grafting and apomixis, seed formation without fertilisation.",
+        "Wu and colleagues (2025) used short pieces of DNA that jump around, called transposons, as markers. They found six families that had become far more active in modern cultivars, up to 8974.2-fold. The insertions they left behind mark each cultivar group."
+      ],
+      "facts": [
+        {
+          "k": "Sweet orange accessions in the transposon survey",
+          "v": "127",
+          "src": [
+            "ge-wu2026"
+          ]
+        },
+        {
+          "k": "Transposon families whose activity rose in modern cultivars",
+          "v": "6, by up to 8974.2-fold",
+          "src": [
+            "ge-wu2026"
+          ]
+        }
+      ],
+      "src": [
+        "ge-wu2026",
+        "ge-wu2014",
+        "ge-butelli"
+      ],
+      "links": [
+        "ge-hybrid",
+        "ge-navel",
+        "ge-valencia",
+        "ge-blood"
+      ]
+    },
+    {
+      "id": "ge-navel",
+      "title": "Navel: a Brazilian bud sport",
+      "line": "The Washington navel's origin is uncertain: the UC Riverside page says it is believed to be a bud sport in a Selecta tree in the early 1800s. A 1917 USDA view places it near Bahia, Brazil; the page's author thought the parent was a Portuguese navel. It reached the USDA in 1870 and became California's leading orange.",
+      "more": [
+        "Navel oranges have a second small fruit at the blossom end, which looks like a navel. They are seedless, which is why growers planted them. The University of California citrus collection records the Washington navel as also called Bahia, after the Brazilian city it came from.",
+        "The collection says its origin is uncertain. It is believed to be a bud sport found in a Selecta orange tree in the early 1800s. The USDA propagated it, and trees went to Eliza Tibbets in Riverside, California. Within a decade it was the most planted variety there."
+      ],
+      "facts": [
+        {
+          "k": "Year the budwood reached the USDA",
+          "v": "1870",
+          "src": [
+            "ge-ucr-navel"
+          ]
+        }
+      ],
+      "src": [
+        "ge-ucr-navel",
+        "ge-wu2026"
+      ],
+      "links": [
+        "ge-sport"
+      ]
+    },
+    {
+      "id": "ge-valencia",
+      "title": "Valencia: named for a city it probably did not come from",
+      "line": "Valencia is a late sweet orange traced to an English nursery and the Azores; its true origin is unknown.",
+      "more": [
+        "The English nurseryman Thomas Rivers imported a cultivar from the Azores and listed it in 1865 as Excelsior. Trees went to Florida and California. In Florida in 1877 it was named Hart's Tardiff; in California a Spanish visitor linked a late variety to the region of Valencia, and the name stuck.",
+        "Soost (1986) reviewed the history and wrote that its origin is unknown. Some researchers linked it to southwest China or to an old Portuguese cultivar, but no evidence settled it. The Valencia name is a history of the name, not of the tree."
+      ],
+      "facts": [],
+      "src": [
+        "ge-ucr-valencia",
+        "ge-soost"
+      ],
+      "links": [
+        "ge-sport",
+        "ge-blood"
+      ]
+    },
+    {
+      "id": "ge-blood",
+      "title": "Blood orange: a jumping gene that switches on red",
+      "line": "A blood orange got its red colour when a jumping piece of DNA landed beside the Ruby gene.",
+      "more": [
+        "The Ruby gene is a switch that turns on anthocyanin, a red pigment. Butelli and colleagues (2012) found that the Sicilian blood orange arose when a Copia-like retrotransposon, a piece of DNA that copies itself, inserted beside Ruby.",
+        "The inserted piece is cold-dependent: it switches on more under cold, so colour depends on the weather. A blood orange of Chinese origin carries an independent, similar insertion."
+      ],
+      "facts": [],
+      "src": [
+        "ge-butelli"
+      ],
+      "links": [
+        "ge-sport",
+        "ge-valencia"
+      ]
+    }
+  ],
+  "terms": {
+    "ARS": "Agricultural Research Service: the USDA's own research arm.",
+    "navel": "A sweet orange with a small second fruit at its blossom end.",
+    "IAC": "The initials of a Brazilian research institute's citrus programme, as the source writes them.",
+    "CRC": "The catalogue prefix of the UC Riverside citrus variety collection, as the source writes its numbers.",
+    "PMC11906365": "A PubMed Central record number: one paper's free full-text copy, found by searching this number on PubMed Central (pmc.ncbi.nlm.nih.gov). The paper is cited where this number appears.",
+    "PMC12196667": "A PubMed Central record number: one paper's free full-text copy, found by searching this number on PubMed Central (pmc.ncbi.nlm.nih.gov). The paper is cited where this number appears.",
+    "PMC12203252": "A PubMed Central record number: one paper's free full-text copy, found by searching this number on PubMed Central (pmc.ncbi.nlm.nih.gov). The paper is cited where this number appears.",
+    "PMC12365825": "A PubMed Central record number: one paper's free full-text copy, found by searching this number on PubMed Central (pmc.ncbi.nlm.nih.gov). The paper is cited where this number appears.",
+    "PMC13250042": "A PubMed Central record number: one paper's free full-text copy, found by searching this number on PubMed Central (pmc.ncbi.nlm.nih.gov). The paper is cited where this number appears.",
+    "PMC3336134": "A PubMed Central record number: one paper's free full-text copy, found by searching this number on PubMed Central (pmc.ncbi.nlm.nih.gov). The paper is cited where this number appears.",
+    "PMC4113729": "A PubMed Central record number: one paper's free full-text copy, found by searching this number on PubMed Central (pmc.ncbi.nlm.nih.gov). The paper is cited where this number appears.",
+    "pummelo": "The large citrus species, Citrus maxima, with thick skin and mild flesh; one of sweet orange's two wild parents.",
+    "mandarin": "The small, loose-skinned citrus species, Citrus reticulata; the other wild parent of sweet orange.",
+    "sour orange": "A citrus that is an F1 hybrid of pure pummelo and pure mandarin; too sour to eat fresh.",
+    "F1 hybrid": "The first generation of a cross between two pure parents, carrying one copy of each parent's DNA.",
+    "hybrid": "An offspring of two different parents, carrying DNA from both.",
+    "bud sport": "A branch that differs from its tree because a growing point picked up a DNA change.",
+    "somatic mutation": "A change in the DNA of one body cell, which can be passed on to the cells that cell builds.",
+    "clone": "A plant with the same DNA as the one it was copied from.",
+    "apomixis": "Seed formation without fertilisation, so the seed is a copy of the mother tree.",
+    "rootstock": "The young plant that supplies the roots of a grafted tree.",
+    "haplotype": "One of the two copies of each chromosome, kept separate so that each parent's DNA can be followed.",
+    "heterozygous": "Carrying two different spellings of a gene, one from each parent.",
+    "transposon": "A piece of DNA that can move from one spot in the genome to another, leaving a copy behind.",
+    "retrotransposon": "A transposon that copies itself through an RNA step and inserts the copy elsewhere.",
+    "Copia-like": "A family of retrotransposons, the name used for the type that inserted beside Ruby in Sicilian blood oranges.",
+    "Ruby": "A gene for a switch (a MYB transcription factor) that turns on red pigment production in the fruit.",
+    "anthocyanin": "A red, purple or blue plant pigment made by a chain of chemical steps.",
+    "Selecta": "An orange type named in early Brazilian records; the Washington navel is believed to be a bud sport of it.",
+    "USDA": "United States Department of Agriculture, the federal agency that introduced the Washington navel.",
+    "genome": "The full set of DNA in an organism.",
+    "accession": "One plant or seed sample held in a collection, with its own number.",
+    "Ponkan": "A mandarin type named in the Liu 2025 study as the proposed father of sweet orange.",
+    "DNA": "Deoxyribonucleic acid: the molecule that carries a cell's genetic code, written in four letters."
+  },
+  "sources": {
+    "ge-wu2014": {
+      "label": "Wu et al. 2014, Sequencing of diverse mandarin, pummelo and orange genomes reveals complex history of admixture during citrus domestication, Nature Biotechnology",
+      "href": "https://europepmc.org/article/PMC/PMC4113729",
+      "type": "paper",
+      "year": 2014,
+      "read": "PART",
+      "quote": "sour orange is an F1 hybrid of pure C. maxima and C. reticulata parents"
+    },
+    "ge-liu2025": {
+      "label": "Liu et al. 2025, Origin and de novo domestication of sweet orange, Nature Genetics",
+      "href": "https://europepmc.org/article/PMC/PMC11906365",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "we inferred that sweet orange originated from a sour orange × mandarin cross and confirmed this model using artificial hybridization experiments"
+    },
+    "ge-wu2026": {
+      "label": "Wu et al. 2025, Comprehensive transposon-insertion profiling unravels the asexual breeding history of sweet orange cultivars, Plant Communications",
+      "href": "https://europepmc.org/article/PMC/PMC12365825",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "identified six transposon families whose activity is increased up to 8974.2-fold in modern cultivars"
+    },
+    "ge-butelli": {
+      "label": "Butelli et al. 2012, Retrotransposons Control Fruit-Specific, Cold-Dependent Accumulation of Anthocyanins in Blood Oranges, The Plant Cell",
+      "href": "https://europepmc.org/article/PMC/PMC3336134",
+      "type": "paper",
+      "year": 2012,
+      "read": "ABSTRACT",
+      "quote": "We show that Sicilian blood orange arose by insertion of a Copia-like retrotransposon adjacent to a gene encoding Ruby, a MYB transcriptional activator of anthocyanin production."
+    },
+    "ge-ucr-navel": {
+      "label": "University of California Riverside, Givaudan Citrus Variety Collection, Parent Washington navel orange (CRC 1241B)",
+      "href": "https://citrusvariety.ucr.edu/crc1241B",
+      "type": "dataset",
+      "year": null,
+      "read": "PART",
+      "quote": "Although its origins are uncertain, it is believed to come from a bud sport found in a Selecta orange tree in the early 1800s."
+    },
+    "ge-ucr-valencia": {
+      "label": "University of California Riverside, Givaudan Citrus Variety Collection, Valencia Late orange (CRC 4077), quoting The Citrus Industry vol. 1 (1967)",
+      "href": "https://citrusvariety.ucr.edu/crc4077",
+      "type": "dataset",
+      "year": null,
+      "read": "PART",
+      "quote": "The English nurseryman, Thomas Rivers of Sawbridgeworth, imported this variety from the Azores Islands and catalogued it in 1865 under the name Excelsior"
+    },
+    "ge-soost": {
+      "label": "Soost 1986, History of the Valencia Orange in the U.S., Fruit Varieties Journal 40(3):66-67",
+      "href": "https://journal.americanpomological.org/index.php/jofaps/article/download/1683/1687/3725",
+      "type": "paper",
+      "year": 1986,
+      "read": "PART",
+      "quote": "the origin of the Valencia is unknown"
+    }
+  },
+  "timeline": [
+    {
+      "id": "wild",
+      "kind": "wild",
+      "name": "Pummelo and mandarin",
+      "when": "before people planted them",
+      "genes": [],
+      "onSale": "no",
+      "card": "ge-wild"
+    },
+    {
+      "id": "sour",
+      "kind": "domestication",
+      "name": "Sour orange, a pummelo x mandarin F1",
+      "when": "early breeding stock",
+      "genes": [],
+      "onSale": "no",
+      "card": "ge-hybrid"
+    },
+    {
+      "id": "sweet",
+      "kind": "domestication",
+      "name": "Sweet orange, sour orange x Ponkan-like mandarin (proposed)",
+      "when": "a long time ago, date not stated in the source",
+      "genes": [],
+      "onSale": "no",
+      "card": "ge-hybrid"
+    },
+    {
+      "id": "navel",
+      "kind": "breeding",
+      "name": "Washington navel (Bahia), a bud sport",
+      "when": "reached the USDA in 1870",
+      "genes": [],
+      "onSale": "yes: budwood through the Citrus Clonal Protection Program in California",
+      "card": "ge-navel"
+    },
+    {
+      "id": "valencia",
+      "kind": "breeding",
+      "name": "Valencia",
+      "when": "imported from the Azores, catalogued 1865",
+      "genes": [],
+      "onSale": "yes: budwood through the Citrus Clonal Protection Program in California",
+      "card": "ge-valencia"
+    }
+  ],
+  "varieties": [
+    {
+      "name": "Washington navel",
+      "engineered": false,
+      "parents": "bud sport of a Selecta-type orange (believed)",
+      "note": "Bud sport; origin uncertain per the UC collection.",
+      "src": [
+        "ge-ucr-navel"
+      ]
+    },
+    {
+      "name": "Valencia",
+      "engineered": false,
+      "parents": "unknown",
+      "note": "Origin unknown; introduction traced to Thomas Rivers and the Azores.",
+      "src": [
+        "ge-ucr-valencia",
+        "ge-soost"
+      ]
+    },
+    {
+      "name": "Sicilian blood orange",
+      "engineered": false,
+      "parents": "not stated; a natural retrotransposon insertion beside Ruby",
+      "note": "A natural DNA insertion, not a human-made change.",
+      "src": [
+        "ge-butelli"
+      ]
+    }
+  ],
+  "unknown": [
+    "Not searched yet: the breeding programmes of the USDA, the University of Florida (UF/IFAS, Citrus Research and Education Center) and Brazil's citrus institutes, and what each released. A UF/IFAS page on B9-65 and EV-1 Valencia selections surfaced in a web search, but the page was not opened, so it is not cited here.",
+    "The Brazilian Pera IAC sweet orange genome (Scientific Data, 2026) appeared in a Europe PMC search. Only its title was seen; its content is not used.",
+    "How many distinct bud sports (separate lines each traced to one bud change) exist is not stated as a total in the transposon paper; the paper groups 127 accessions into cultivar groups.",
+    "Origin dates of the Washington navel vary by source (about 1810 to 1829 for the find, 1869 to 1870 for the USDA receipt). The UC page gives the early 1800s; the 1870 date is the one it states for import.",
+    "Other cultivar groups (Jincheng, Bingtangcheng and others named in the transposon paper) were not checked for origin, parentage or sales.",
+    "Sales status of blood orange varieties was not checked.",
+    "Genetically engineered and gene-edited sweet oranges: not written yet, left for Amit. The absence here is not evidence that none exist.",
+    "Full texts of the Liu 2025, Wu 2014, Wu 2025 and Butelli 2012 papers were read in part (abstract and key passages); the Butelli abstract was the only part read of that paper.",
+    "Whether a shopper can tell a bred orange from a natural one at the shop: not covered."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC full-text search, sweet orange origin pummelo mandarin; full-text XML fetched for Liu 2025 (PMC11906365) and Wu 2025 (PMC12365825); NCBI efetch for Wu 2014 (PMC4113729) and Butelli 2012 (PMC3336134). Read in part."
+    },
+    {
+      "kind": "papers",
+      "status": "found, not opened",
+      "note": "Europe PMC: Plants (Basel) 'Diversity of Pummelos and Grapefruits' (PMC12196667, 2025); Pera IAC genome (PMC13250042, 2026); Breed Sci 'Genomics unlocks the potential of genetic resources for citrus breeding' (PMC12203252)"
+    },
+    {
+      "kind": "papers",
+      "status": "searched, empty",
+      "note": "Europe PMC query on navel bud sport and Bahia, Brazil: only unrelated dairy and public-health hits. Query on blood orange Tarocco and Moro: 0 hits."
+    },
+    {
+      "kind": "extension",
+      "status": "read",
+      "note": "UC Riverside Givaudan Citrus Variety Collection pages for Washington navel (CRC 1241B) and Valencia Late (CRC 4077)"
+    },
+    {
+      "kind": "extension",
+      "status": "found, not opened",
+      "note": "UF/IFAS Citrus Research and Education Center pages on Valencia selections (B9-65, EV-1) and newsletters 2009 and 2015; surfaced in a web search only"
+    },
+    {
+      "kind": "other",
+      "status": "read",
+      "note": "Soost 1986, Fruit Varieties Journal, history of the Valencia orange in the U.S. (PDF from the American Pomological Society journal)"
+    },
+    {
+      "kind": "other",
+      "status": "found, not opened",
+      "note": "Navel orange history: USDA ARS magazine feature on Saunders (2013), and a US Department of Agriculture 1937 yearbook quote from a web search; not opened"
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "datasets",
+      "status": "not searched",
+      "note": "NCBI genome records for the sweet orange assemblies not checked"
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": "Brazilian and Chinese citrus institute reports not searched"
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    }
+  ]
+}

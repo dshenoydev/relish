@@ -1,0 +1,228 @@
+{
+ "slug": "run-a-fair-test",
+ "strips": {
+  "plan.0": {
+   "title": "Write it first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "question",
+       "title": "Question",
+       "lines": [
+        "my one",
+        "question"
+       ]
+      }
+     ],
+     "cap": "Today write **one question**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "worked means",
+       "title": "Worked",
+       "lines": [
+        "sleep up",
+        "one point"
+       ]
+      },
+      {
+       "o": "bed",
+       "name": "sleep"
+      }
+     ],
+     "cap": "Write what **worked** means: sleep up one point.",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Flip for order",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "coin",
+       "name": "coin flip"
+      }
+     ],
+     "cap": "**Flip a coin** for the order."
+    },
+    {
+     "k": "choose",
+     "items": [
+      {
+       "o": "mug",
+       "name": "chai after 3|for a week",
+       "label": "Chai"
+      },
+      {
+       "o": "mug",
+       "name": "chai after 3",
+       "cross": true,
+       "label": "Chai"
+      }
+     ],
+     "join": "or",
+     "cap": "A week of **chai after 3, or none**.",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Score every morning",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "sun",
+       "name": "morning"
+      },
+      {
+       "o": "c_notebook",
+       "name": "your log",
+       "title": "Sleep",
+       "lines": [
+        "1 to 5"
+       ]
+      }
+     ],
+     "cap": "Each morning score sleep **1 to 5**."
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "chai",
+       "label": "Round",
+       "mark": "1"
+      },
+      {
+       "o": "c_calendar",
+       "name": "none",
+       "label": "Round",
+       "mark": "1"
+      },
+      {
+       "o": "c_calendar",
+       "name": "chai",
+       "label": "Round",
+       "mark": "2"
+      },
+      {
+       "o": "c_calendar",
+       "name": "none",
+       "label": "Round",
+       "mark": "2"
+      }
+     ],
+     "cap": "**At least two rounds** of each.",
+     "done": true
+    }
+   ]
+  },
+  "s0.1": {
+   "title": "A fair one-person test",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "mug",
+       "name": "chai",
+       "label": "Chai"
+      },
+      {
+       "o": "person",
+       "name": "only you",
+       "pose": "stand"
+      },
+      {
+       "o": "mug",
+       "name": "chai",
+       "cross": true,
+       "label": "Chai"
+      }
+     ],
+     "cap": "**Switch back and forth**, same person.",
+     "arrows": [
+      [
+       90,
+       122
+      ],
+      [
+       230,
+       198
+      ]
+     ]
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "Run it at home",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "coin",
+       "name": "coin order"
+      },
+      {
+       "o": "c_calendar",
+       "name": "each round",
+       "label": "Weeks",
+       "mark": "1–2"
+      },
+      {
+       "o": "c_calendar",
+       "name": "of each",
+       "label": "Rounds",
+       "mark": "2+"
+      }
+     ],
+     "cap": "**2+ rounds** of each, 1–2 weeks a round, coin order."
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Know the limits",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "pills",
+       "name": "medicine",
+       "cross": true
+      },
+      {
+       "o": "plate",
+       "name": "meals",
+       "cross": true
+      },
+      {
+       "o": "c_notebook",
+       "title": "Food group",
+       "lines": [
+        "cut whole",
+        "group"
+       ],
+       "name": "food group",
+       "cross": true
+      }
+     ],
+     "cap": "**Never test** stopping medicine, skipping meals, cutting groups."
+    }
+   ]
+  }
+ }
+}

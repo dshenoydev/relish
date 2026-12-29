@@ -42,4 +42,5 @@ export const WHY = {
   nutrient: "for reading this nutrient write-up to the end",
   check: "for finishing a quick check",
   arcade: "for finishing a round",
+  step: "for reading one more step of the guide",
 };

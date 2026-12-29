@@ -12,7 +12,7 @@ export default function ActiveSwitch({ className = "" }) {
       <Link to="/active" className={`rl-music-menu ${className}`} aria-label={prefs ? "Active mode off. Start it" : "Active mode off. Set it up"}>
         <Icon name="bolt" size={18} />
         <span>Active mode: off</span>
-        <small>{prefs ? "Small missions for this week" : "Tell me about your days"}</small>
+        <small>Small missions for this week</small>
       </Link>
     );
   }
@@ -21,7 +21,6 @@ export default function ActiveSwitch({ className = "" }) {
     <button type="button" className={`rl-music-menu ${className}`} aria-pressed="true" aria-label="Active mode on. Turn off" onClick={off}>
       <Icon name="bolt" size={18} />
       <span>Active mode: on</span>
-      <small>Tap to turn off</small>
     </button>
   );
 }

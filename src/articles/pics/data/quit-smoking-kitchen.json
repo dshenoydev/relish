@@ -1,0 +1,206 @@
+{
+ "slug": "quit-smoking-kitchen",
+ "strips": {
+  "plan.0": {
+   "title": "Fill a craving jar",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "jar",
+       "name": "craving jar",
+       "label": "Crunch",
+       "s": 1.2
+      },
+      {
+       "o": "bowl",
+       "name": "roasted|chana",
+       "fill": "besan"
+      },
+      {
+       "o": "cucumber",
+       "name": "cucumber|sticks"
+      },
+      {
+       "o": "herb",
+       "name": "saunf"
+      }
+     ],
+     "cap": "**Fill a jar** with crunchy snacks",
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Three meals on time",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "window",
+       "name": "breakfast",
+       "sky": "dawn"
+      },
+      {
+       "o": "c_plate",
+       "name": "real meal",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.4
+        },
+        {
+         "food": "curd",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "cap": "Start with **breakfast**"
+    },
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_plate",
+       "name": "breakfast",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.4
+        }
+       ]
+      },
+      {
+       "o": "c_plate",
+       "name": "lunch",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.4
+        },
+        {
+         "food": "dal",
+         "frac": 0.3
+        }
+       ]
+      },
+      {
+       "o": "c_plate",
+       "name": "dinner",
+       "parts": [
+        {
+         "food": "roti",
+         "frac": 0.3
+        },
+        {
+         "food": "veg",
+         "frac": 0.4
+        }
+       ]
+      }
+     ],
+     "cap": "**Three real meals** at set times",
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "Swap the smoke break",
+   "frames": [
+    {
+     "k": "swap",
+     "out": {
+      "o": "c_box",
+      "name": "smoke break",
+      "label": "Smoke"
+     },
+     "in": [
+      {
+       "o": "person",
+       "name": "short walk",
+       "pose": "walk"
+      },
+      {
+       "o": "teacup",
+       "name": "chai with|a friend"
+      }
+     ],
+     "cap": "Swap **one smoke break** a day",
+     "join": "or",
+     "done": true
+    }
+   ]
+  },
+  "s0.4": {
+   "title": "You quit. Worth it",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "person",
+       "name": "you quit",
+       "pose": "wave"
+      },
+      {
+       "o": "c_notebook",
+       "title": "Heart risk",
+       "lines": [
+        "no diabetes:",
+        "about half"
+       ],
+       "s": 1.2
+      }
+     ],
+     "cap": "No diabetes: quitting **about halved heart risk**"
+    }
+   ]
+  },
+  "s1.0": {
+   "title": "Busy hands, busy mouth",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "c_notebook",
+       "title": "Busy",
+       "lines": [
+        "straw or",
+        "toothpick"
+       ],
+       "s": 1.2
+      },
+      {
+       "o": "carrot",
+       "name": "carrot, celery|sticks"
+      }
+     ],
+     "cap": "Give your hands **another job**"
+    }
+   ]
+  },
+  "s2.0": {
+   "title": "Fruit first",
+   "frames": [
+    {
+     "k": "scene",
+     "items": [
+      {
+       "o": "orange",
+       "name": "cold orange"
+      },
+      {
+       "o": "dates",
+       "name": "dates, peanut|butter, chikki"
+      }
+     ],
+     "cap": "Sweet craving? **Fruit first**"
+    }
+   ]
+  }
+ }
+}

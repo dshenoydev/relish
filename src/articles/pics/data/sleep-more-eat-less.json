@@ -1,0 +1,245 @@
+{
+ "slug": "sleep-more-eat-less",
+ "strips": {
+  "plan.0": {
+   "title": "One fixed wake time",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Tonight: **set one wake time**",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Alarm",
+       "lines": [
+        "same time",
+        "daily"
+       ],
+       "icon": "alarm"
+      },
+      {
+       "o": "bed",
+       "name": "bed"
+      }
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "Keep it for **seven days**",
+     "items": [
+      {
+       "o": "c_calendar",
+       "name": "wake time",
+       "label": "7 days",
+       "mark": "same"
+      },
+      {
+       "o": "sun",
+       "name": "wake up"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.1": {
+   "title": "Last cup, earlier",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Last cup **6 hours before bed**",
+     "items": [
+      {
+       "o": "mug",
+       "name": "chai or|coffee",
+       "label": "Chai"
+      },
+      {
+       "o": "c_phone",
+       "title": "Before bed",
+       "lines": [
+        "6 hours"
+       ],
+       "icon": "timer",
+       "name": "6 hours"
+      },
+      {
+       "o": "bed",
+       "name": "bedtime"
+      }
+     ],
+     "arrows": [
+      [
+       92,
+       122
+      ],
+      [
+       198,
+       228
+      ]
+     ],
+     "done": true
+    }
+   ]
+  },
+  "plan.2": {
+   "title": "After a short night",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Short night? **Normal breakfast**",
+     "items": [
+      {
+       "o": "moon",
+       "name": "short night"
+      },
+      {
+       "o": "c_plate",
+       "name": "breakfast",
+       "parts": [
+        {
+         "food": "protein",
+         "frac": 0.25
+        },
+        {
+         "food": "fruit",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       100,
+       188
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "cap": "**Decide lunch early**",
+     "items": [
+      {
+       "o": "c_notebook",
+       "name": "plan early",
+       "title": "Lunch",
+       "lines": [
+        "decided"
+       ]
+      },
+      {
+       "o": "tiffin",
+       "name": "lunch"
+      }
+     ],
+     "done": true
+    }
+   ]
+  },
+  "s0.3": {
+   "title": "The sleep trial",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "A trial: **more sleep**, ate less",
+     "items": [
+      {
+       "o": "bed",
+       "name": "more sleep"
+      },
+      {
+       "o": "c_plate",
+       "name": "ate less",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        },
+        {
+         "food": "veg",
+         "frac": 0.25
+        }
+       ]
+      }
+     ],
+     "arrows": [
+      [
+       118,
+       200
+      ]
+     ]
+    }
+   ]
+  },
+  "s1.2": {
+   "title": "What doesn't fix it",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Sunday lie-ins **don't settle the bill**",
+     "items": [
+      {
+       "o": "sun",
+       "name": "Sunday|lie-in",
+       "cross": true
+      },
+      {
+       "o": "moon",
+       "name": "short nights|return"
+      },
+      {
+       "o": "c_plate",
+       "name": "late-evening|eating",
+       "parts": [
+        {
+         "food": "rice",
+         "frac": 0.25
+        },
+        {
+         "food": "dal",
+         "frac": 0.25
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "s2.2": {
+   "title": "Pick one change",
+   "frames": [
+    {
+     "k": "scene",
+     "cap": "Pick **one**: wake, screens or cup",
+     "items": [
+      {
+       "o": "c_phone",
+       "title": "Wake",
+       "lines": [
+        "fixed time"
+       ],
+       "icon": "alarm"
+      },
+      {
+       "o": "c_phone",
+       "title": "Screens",
+       "lines": [
+        "down"
+       ],
+       "icon": "alarm"
+      },
+      {
+       "o": "mug",
+       "name": "last cup",
+       "label": "Chai"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

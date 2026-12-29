@@ -19,10 +19,10 @@ export default function SurveyPage() {
   return (
     <div className={"rl-page sv-page" + (lang === "hi" ? " is-hi" : "")} lang={lang}>
       <TopBar here="/survey" />
-      <PageHead title={t.q} lede={t.lede} />
+      <PageHead keepLede title={t.q} />
       <main className="sv-main">
         {answer === null ? (
-          <AnswerBox question={t.q} suggestions={t.options} typed={t.typed} onAnswer={setAnswer} />
+          <AnswerBox hideQuestion question={t.q} suggestions={t.options} typed={t.typed} onAnswer={setAnswer} />
         ) : (
           <section className="sv-result" aria-live="polite">
             <p className="sv-line">{line}</p>

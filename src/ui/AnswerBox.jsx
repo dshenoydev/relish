@@ -4,7 +4,7 @@
 import { useId, useState } from "react";
 import "./answer-box.css";
 
-export default function AnswerBox({ question, suggestions, typed, onAnswer, disabled = false }) {
+export default function AnswerBox({ question, suggestions, typed, onAnswer, disabled = false, hideQuestion = false }) {
   const [text, setText] = useState("");
   const id = useId();
   const send = (e) => {
@@ -14,7 +14,7 @@ export default function AnswerBox({ question, suggestions, typed, onAnswer, disa
   };
   return (
     <div className="ab">
-      <h2 className="ab-q" id={`${id}-q`}>{question}</h2>
+      <h2 className={hideQuestion ? "rl-sr" : "ab-q"} id={`${id}-q`}>{question}</h2>
       <ul className="ab-sugg" aria-labelledby={`${id}-q`}>
         {suggestions.map(([key, label]) => (
           <li key={key}>

@@ -1,0 +1,15 @@
+/* A nutrient page opened over the current page (NutrientSheets.jsx). Under the source panel (950) and word cards (1000+). */
+.ns-root { position: fixed; inset: 0; z-index: 900; }
+.ns-scrim { position: absolute; inset: 0; background: rgba(18, 24, 20, .55); }
+.ns-sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 28px; display: flex; flex-direction: column; margin: 0 auto; max-width: 760px; overflow: hidden;
+  border-radius: var(--rl-radius, 16px) var(--rl-radius, 16px) 0 0; background: var(--rl-bg, #fbfaf6); color: var(--rl-ink, #16211b); outline: none; box-shadow: 0 -12px 40px rgba(18, 24, 20, .3); }
+.ns-bar { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-bottom: 1px solid var(--rl-line, #e4e2db); background: var(--rl-card, #fff); }
+.ns-bar button, .ns-bar a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--rl-accent, #1f3d2e); font: 700 15px/1.2 var(--rl-sans, system-ui, sans-serif); cursor: pointer; }
+.ns-bar .ns-full { margin-left: auto; }
+.ns-body { flex: 1; overflow: auto; overscroll-behavior: contain; }
+.ns-body .np-page { min-height: 0; }
+.ns-root ~ .calm-btn, :root:has(.ns-root) .calm-btn, :root:has(.ns-root) .gd-offer, :root:has(.ns-root) .tt, :root:has(.ns-root) .tt-ring { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ns-sheet { animation: ns-up .24s cubic-bezier(.2, .7, .3, 1); }
+  @keyframes ns-up { from { transform: translateY(32px); opacity: 0; } }
+}

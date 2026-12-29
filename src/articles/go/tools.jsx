@@ -50,7 +50,7 @@ function Timed({ step, text, slug, i, a, url, open = true, place = "" }) {
   const others = useMemo(() => Object.entries(go.planned).filter(([k]) => !blocks.some((b) => b.id === k)).map(([k, p]) => ({ id: k, ...fromSaved(p) })).filter((b) => b.day != null), [go.planned, blocks]);
   if (step.c && !blocks.length) return (
     <div className="go-cond">
-      <p><b>This one waits for its moment.</b> It only applies when the occasion comes, so there's no day to put in a calendar.</p>
+      <p><b>No set day for this one.</b></p>
       <button type="button" className="go-mini" onClick={() => setBlocks(blocksFor({ step: { ...step, c: 0, w: "week" }, text, slug, i, a }))}><Icon name="calendar" size={14} /> I know when. Pick a time</button>
     </div>
   );
@@ -123,12 +123,12 @@ function Card({ step, text, slug, i, url, a }) {
   const keep = () => {
     const ok = addNote({ key, slug, title: a.title, text: line.trim(), img: pad.current?.image() || "", strokes: pad.current?.strokes() || [] });
     setAsked(/\b(make|have|eat|cook)\b/i.test(line) || (step.d || []).length ? dishIn(line) : "");
-    setMsg(ok ? "Saved on this device, drawing and words together." : "Your browser wouldn't store the drawing (storage is full or private). The words are still here: copy them.");
+    setMsg(ok ? "Saved on this device." : "Your browser wouldn't store the drawing (storage is full or private). The words are still here: copy them.");
   };
   return (
     <div className="go-cardtool">
       <Sketch ref={pad} initial={mine?.strokes || []} onChange={(s) => setInked(s.length > 0)} />
-      <label className="go-line"><span>Your card, typed <small>(this line is what Relish reads; a drawing is kept as a picture)</small></span>
+      <label className="go-line"><span>Your card, typed <small>(Relish reads this line, not the drawing)</small></span>
         <textarea rows={2} value={line} onChange={(e) => setLine(e.target.value)} maxLength={240} placeholder={step.q || "Write it your way"} /></label>
       <div className="go-actions">
         <button type="button" className="rl-btn" onClick={keep} disabled={!line.trim() && !inked}><Icon name="check" size={16} /> Keep this card</button>
@@ -143,7 +143,7 @@ function Card({ step, text, slug, i, url, a }) {
             <li key={n.id}>{n.img && <img src={n.img} alt="Your drawing" width="128" height="72" />}<div><p>{n.text || "(drawing only)"}</p><small>{n.title}</small></div>
               <button type="button" className="go-mini" onClick={() => dropNote(n.id)} aria-label="Delete this card"><Icon name="close" size={14} /></button></li>
           ))}</ul>
-          <p className="go-fine">Cards and drawings stay on this device. Nothing is uploaded. When sign-in opens, saving them to your account will be a separate choice you make.</p>
+          <p className="go-fine">Cards and drawings stay on this device. Nothing is uploaded.</p>
         </details>
       )}
     </div>
@@ -190,7 +190,7 @@ function Stock({ step, text, slug, i, url, a }) {
       ) : <p className="go-allset"><Icon name="check" size={16} /> You have everything. Nothing to buy.</p>}
       {need.length > 0 && <>
         <details className="go-fold"><summary><Icon name="map" size={15} /> Find a store</summary><StoreFinder wantDesi={groups.some(([s]) => s === "desi")} onStore={setStore} store={store} /></details>
-        <Timed step={step} text={text} slug={slug} i={i} a={a} url={url} open={false} place={store || ""} />
+        <Timed step={step} text={text} slug={slug} i={i} a={a} url={url} place={store || ""} />
       </>}
     </div>
   );
@@ -204,7 +204,7 @@ function Say({ step, text, slug, i, a, url }) {
   return (
     <div className="go-say">
       {tel && <p className="go-phone"><a className="rl-btn" href={tel}><Icon name="chat" size={16} /> Call {step.p}</a><small>Opens your phone's dialler. Relish is not on the call and is told nothing.</small></p>}
-      <label className="go-line"><span>{step.t === "reach" ? "What you'll say or ask" : "Your line"} <small>(yours to change; it stays on this page)</small></span>
+      <label className="go-line"><span>{step.t === "reach" ? "What you'll say or ask" : "Your line"} <small>(stays on this page)</small></span>
         <textarea rows={3} value={line} onChange={(e) => setLine(e.target.value)} maxLength={400} placeholder={step.t === "reach" ? "Write the one thing you want to ask" : "Write it in your own words, then say it out loud once"} /></label>
       <div className="go-actions">
         <button type="button" className="go-mini" disabled={!line.trim()} onClick={async () => setMsg((await copyText(line)) ? "Copied. Paste it into a message, or keep it in your notes." : "Couldn't reach the clipboard.")}><Icon name="copy" size={14} /> Copy the words</button>
@@ -229,7 +229,7 @@ function Notice({ step, text, slug, i, a, url }) {
       </form>
       {rows.length > 0 ? (
         <ul className="go-log">{rows.map((r) => <li key={r.at}><time>{new Date(r.at).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}</time><span>{r.text}</span><button type="button" className="go-mini" onClick={() => dropLog(key, r.at)} aria-label="Delete this line"><Icon name="close" size={13} /></button></li>)}</ul>
-      ) : <p className="go-fine">Each line gets the day and time. Nothing is scored or counted, and it stays on this device.</p>}
+      ) : <p className="go-fine">Stays on this device.</p>}
       <Timed step={{ ...step, t: "notice" }} text={text} slug={slug} i={i} a={a} url={url} open={false} />
     </div>
   );
@@ -258,19 +258,19 @@ function Cook({ step, text, slug, i, a, url }) {
 const Plain = ({ children }) => <div className="go-plain">{children}</div>;
 
 export const TOOLS = {
-  choose: { label: "Choose", icon: "list", C: Choose, hint: "Flick through, tap what you'd eat, or type your own." },
-  card: { label: "Write a card", icon: "type", C: Card, hint: "Draw it, type it, or both. The card keeps them together." },
-  stock: { label: "Stock up", icon: "cart", C: Stock, hint: "Tick what you have. The rest becomes your list." },
-  shop: { label: "Shop", icon: "cart", C: (p) => <><details className="go-fold" open><summary><Icon name="map" size={15} /> Find a store</summary><StoreFinder wantDesi /></details><Timed {...p} /></>, hint: "Pick a store and a time." },
-  cook: { label: "Cook", icon: "bowl", C: Cook, hint: "A recipe to follow and a time to cook." },
-  prep: { label: "Prep", icon: "clock", C: Timed, hint: "A few minutes ahead of time. Pick when." },
-  move: { label: "Move", icon: "run", C: Timed, hint: "Give it a slot, and it happens." },
-  eat: { label: "At the meal", icon: "bowl", C: Eat, hint: "A nudge at the meal it belongs to." },
-  reach: { label: "Call or book", icon: "chat", C: Say, hint: "The words ready, and a time to make the call." },
-  say: { label: "Say it", icon: "chat", C: Say, hint: "Get the line ready before you need it." },
-  notice: { label: "Notice", icon: "search", C: Notice, hint: "Jot what you see. Dated lines, nothing scored." },
-  set: { label: "Do once", icon: "check", C: (p) => <Timed {...p} open={false} />, hint: "A one-off. Tick it when it's done." },
-  safety: { label: "For the moment", icon: "info", C: ({ step }) => <Plain>{step.p && <p className="go-phone"><a className="rl-btn" href={`tel:${step.p.replace(/[^\d+]/g, "")}`}><Icon name="chat" size={16} /> Call {step.p}</a></p>}<p><b>Nothing to plan.</b> This step is for the moment it happens, so it gets no calendar slot and no game. Read it once now, so it's familiar then.</p></Plain>, hint: "No tool needed: this is for when it happens." },
-  none: { label: "No task", icon: "heart", C: () => <Plain><p><b>Nothing to do here.</b> This line is permission, not a task.</p></Plain>, hint: "No tool needed." },
+  choose: { label: "Choose", icon: "list", C: Choose },
+  card: { label: "Write a card", icon: "type", C: Card },
+  stock: { label: "Stock up", icon: "cart", C: Stock },
+  shop: { label: "Shop", icon: "cart", C: (p) => <><details className="go-fold" open><summary><Icon name="map" size={15} /> Find a store</summary><StoreFinder wantDesi /></details><Timed {...p} /></> },
+  cook: { label: "Cook", icon: "bowl", C: Cook },
+  prep: { label: "Prep", icon: "clock", C: Timed },
+  move: { label: "Move", icon: "run", C: Timed },
+  eat: { label: "At the meal", icon: "bowl", C: Eat },
+  reach: { label: "Call or book", icon: "chat", C: Say },
+  say: { label: "Say it", icon: "chat", C: Say },
+  notice: { label: "Notice", icon: "search", C: Notice },
+  set: { label: "Do once", icon: "check", C: (p) => <Timed {...p} /> },
+  safety: { label: "For the moment", icon: "info", C: ({ step }) => <Plain>{step.p && <p className="go-phone"><a className="rl-btn" href={`tel:${step.p.replace(/[^\d+]/g, "")}`}><Icon name="chat" size={16} /> Call {step.p}</a></p>}<p><b>Nothing to plan.</b> Read it once now, so it's familiar then.</p></Plain> },
+  none: { label: "No task", icon: "heart", C: () => <Plain><p><b>Nothing to do here.</b></p></Plain> },
 };
 export { TIMED, KIND };

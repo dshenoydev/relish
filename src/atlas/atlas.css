@@ -105,6 +105,10 @@
 .plate-body { padding: 0 0 40px; }
 .plate-head { display: grid; grid-template-columns: 1fr; gap: 4px 24px; margin-bottom: 22px; }
 .plate-dek { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: 18px; }
+/* a closed "i" takes no line of its own: the plate's first content wraps beside it, or it sits on the art's corner */
+.plate-head:not(:has(.rl-i[aria-expanded="true"])):not(:has(.plate-art)) { float: right; margin: 0 0 4px 8px; }
+.plate-head:not(:has(.rl-i[aria-expanded="true"])):has(.plate-art) { position: relative; }
+.plate-head:not(:has(.rl-i[aria-expanded="true"])):has(.plate-art) .plate-dek { position: absolute; top: 0; right: 0; z-index: 1; }
 @media (max-width: 720px) {
   .plate-sum { gap: 12px; padding: 14px 0; }
   .plate-no { width: 44px; height: 36px; font-size: 16px; }
@@ -138,10 +142,10 @@ button.chip:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); 
 
 /* evidence / verdict */
 .ev, .verdict { display: inline-block; font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; vertical-align: 2px; }
-.ev-strong, .v-supported { background: rgba(31, 92, 90, 0.14); color: var(--teal); }
+.ev-strong, .v-supported { background: rgba(31, 92, 90, 0.14); color: color-mix(in srgb, var(--teal) 70%, #16211b); }
 .ev-moderate, .v-mixed { background: rgba(184, 134, 43, 0.18); color: #7b5716; }
 .ev-weak { background: rgba(125, 117, 99, 0.18); color: var(--ink-2); }
-.ev-none, .v-unsupported { background: rgba(142, 47, 35, 0.13); color: var(--oxblood); }
+.ev-none, .v-unsupported { background: rgba(142, 47, 35, 0.13); color: color-mix(in srgb, var(--oxblood) 80%, #16211b); }
 
 /* refs */
 .refs { margin: 8px 0 0; padding-left: 22px; font-size: 14px; line-height: 1.45; }
@@ -331,6 +335,10 @@ button.chip:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); 
 .season-notes h4 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0 0 8px; }
 .season-notes ul { padding-left: 18px; margin: 0; font-size: 15px; }
 .season-notes li { margin-bottom: 8px; }
+.map-list { margin-top: 18px; }
+.map-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px 24px; }
+.map-list li { min-width: 0; overflow-wrap: anywhere; }
+.map-list h4 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 2px 0 6px; }
 
 /* ─── hidden hunger ───────────────────────────────────────────────────────── */
 .hh { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--rule-2); border-left: 1px solid var(--rule-2); }

@@ -38,7 +38,7 @@ export function MythsPlate() {
           {VERDICTS.filter(([k]) => d.myths.some((m) => m.verdict === k)).map(([k, l]) => <Chip key={k} active={verdict === k} onClick={() => setVerdict(k)}>{l}</Chip>)}
         </div>
       </div>
-      <p className="prose small">{list.length} of {d.myths.length} claims.</p>
+      {list.length !== d.myths.length && <p className="prose small">{list.length} of {d.myths.length} claims.</p>}
       <MoreGrid className="mythgrid" items={list} initial={6} noun="claims" render={(m) => (
           <article key={m.id} className={`myth v-${m.verdict}`}>
             <div className="myth-top"><span className="myth-v">{VERDICT_LABEL[m.verdict] || m.verdict}</span>{has(m.era) && <span className="myth-era">{m.era}</span>}</div>
@@ -154,7 +154,7 @@ export function ShortsPlate() {
     <div>
       <Sections list={d.sections} />
       <Sub title="Treats worth making">
-        <p className="prose small">Videos play from the creator's own channel. Ingredients come from the recipe the creator wrote down; the steps are ours. The plan builder can slot these in as extras.</p>
+        <p className="prose small">Videos play from the creator's own channel. Ingredients come from the recipe the creator wrote down; the steps are ours.</p>
         <div className="chips">
           <Chip active={cuisine === "all"} onClick={() => setCuisine("all")}>All</Chip>
           {cuisines.map((c) => <Chip key={c} active={cuisine === c} onClick={() => setCuisine(c)}>{c}</Chip>)}

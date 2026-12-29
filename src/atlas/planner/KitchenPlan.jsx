@@ -1,9 +1,13 @@
 // The practical layer of the plan builder: how you cook, who you feed, what you need, and how to take
 // the plan with you (Notion export, a Claude automation prompt, checklists with store links).
+import { heightText, weightText } from "../../ui/units.jsx";
 import { useMemo, useState } from "react";
 import { annotations, kitchenData, householdData, triageData, foodTable, has } from "../data";
 import { Refs, Chip, Fold } from "../ui";
+import Info from "../../ui/Info.jsx";
 import { CADENCES } from "./engine";
+import { ALLERGY_CHIPS } from "./allergy";
+import { exportPlan, deletePlan } from "./planStore";
 import { householdMultiplier, ayurFlavors } from "./plannerData";
 
 export const COOK_TYPES = [
@@ -14,7 +18,31 @@ export const COOK_TYPES = [
   { id: "necessity", label: "I cook because I have to", cadence: "weekly", timeCost: 0.9, maxActive: 30 },
 ];
 const FLAVORS = ["spicy", "savory", "tangy", "sweet", "herby", "smoky", "umami", "mild", "creamy", "crunchy"];
-const ALLERGENS = [["milk", "Milk"], ["egg", "Egg"], ["fish", "Fish"], ["shellfish", "Shellfish"], ["tree-nuts", "Tree nuts"], ["peanuts", "Peanuts"], ["wheat", "Wheat"], ["gluten", "Gluten"], ["soy", "Soy"], ["sesame", "Sesame"], ["mustard", "Mustard"]];
+const ALLERGENS = ALLERGY_CHIPS; // the same list the hard filter reads (allergy.js)
+
+// Download or delete the plate answers kept on this device. Delete is two taps, and says what it does to an account copy.
+function PlanAnswers() {
+  const [sure, setSure] = useState(false);
+  const download = () => {
+    const blob = new Blob([exportPlan()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "relish-plate-answers.json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  return (
+    <div className="pt-store-row">
+      <button type="button" className="chip" onClick={download}>Download my plate answers</button>
+      {!sure
+        ? <button type="button" className="chip" onClick={() => setSure(true)}>Delete my plate answers</button>
+        : <>
+            <p className="prose small">This resets your plate answers on this device. If you are signed in, your account copy is replaced at its next sync.</p>
+            <button type="button" className="chip" onClick={() => { deletePlan(); setSure(false); }}>Yes, delete them</button>
+            <button type="button" className="chip" onClick={() => setSure(false)}>Keep them</button>
+          </>}
+    </div>
+  );
+}
 const RAILS = [["never", "Rarely"], ["monthly", "About once a month"], ["biweekly", "Every other week"], ["weekly", "Most weeks"]];
 const DAYS = ["", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -47,7 +75,10 @@ export function KitchenControls({ s, set }) {
       </div>
       <div className="me-row"><span className="mini-k">Allergies at the table</span><div className="chips">
         {ALLERGENS.map(([k, l]) => <Chip key={k} active={s.allergies.includes(k)} onClick={() => set({ allergies: s.allergies.includes(k) ? s.allergies.filter((x) => x !== k) : [...s.allergies, k] })}>{l}</Chip>)}
-      </div></div>
+      </div>
+        {s.allergies.length > 0 && <p className="prose small">Dishes that contain one of these are left out, and so is any dish with no allergen data on record (check labels). Your answers stay on this device, except that Ask Relish sends your plan, allergies included, with each question you ask it.</p>}
+        <PlanAnswers />
+      </div>
       <div className="members">
         <span className="mini-k">Also eating</span>
         {(s.members || []).map((m, i) => (
@@ -113,7 +144,7 @@ export function KitchenOutputs({ s, set, plan, t, profile }) {
   const prompt = `You are my weekly meal-prep assistant. Set up a recurring task that emails me the day before each prep. Use my email and calendar connectors if they are available; if one is missing, tell me what to connect.
 
 ABOUT ME
-- ${profile.sex === "male" ? "Man" : "Woman"}, ${profile.age}, ${profile.weightKg} kg, ${profile.heightCm} cm. Goal: ${{ maintain: "hold steady", lean: "lean out slowly", gain: "build strength and muscle" }[profile.goal]}.
+- ${profile.sex === "male" ? "Man" : "Woman"}, ${profile.age}, ${weightText(profile.weightKg)}, ${heightText(profile.heightCm)}. Goal: ${{ maintain: "hold steady", lean: "lean out slowly", gain: "build strength and muscle" }[profile.goal]}.
 - Activities: ${profile.prototypes.map((p) => `${p.id} ${p.sessions}×/week, ${p.minutes} min, ${p.intensity}`).join("; ") || "none set"}.
 - Eats: ${profile.pattern}. Leave out: ${[...(profile.excludes || []), ...s.allergies].join(", ") || "nothing"}. ALLERGIES ARE STRICT: never suggest a dish or swap containing ${s.allergies.join(", ") || "(none listed)"}; check labels for hidden sources.
 - Flavours I love: ${[...s.flavors, ...ayurFlavors(s.dosha)].join(", ") || "anything"}. How I cook: ${COOK_TYPES.find((c) => c.id === s.cookType)?.label}.
@@ -191,7 +222,7 @@ Ask me once to confirm all of this, then set it up.`;
           <button type="button" className="btn-line" onClick={() => download("relish-shopping.csv", shopCSV)}>Shopping lists (CSV)</button>
           <button type="button" className="btn-line" onClick={() => copy(mealsMD, "md")}>{copied === "md" ? "Copied" : "Copy as a Notion page"}</button>
         </div>
-        <p className="prose small">In Notion, import the CSV as a database (Import → CSV), or paste the copied text into any page to get checkboxes.</p>
+        <Info about="importing into Notion">In Notion, import the CSV as a database (Import → CSV), or paste the copied text into any page to get checkboxes.</Info>
         <h4 className="col-h">Your automation prompt</h4>
         <p className="prose small">Paste this into Claude (any Claude that can use your email and calendar and run scheduled tasks). It carries your preferences, your month, your allergies and what to do when a week falls apart.</p>
         <textarea className="prompt" readOnly value={prompt} rows={14} onFocus={(e) => e.target.select()} />

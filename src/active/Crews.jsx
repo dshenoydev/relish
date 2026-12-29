@@ -60,7 +60,7 @@ export default function Crews({ signedIn }) {
   };
   return (
     <div className="am-crews">
-      <p className="am-soft">A crew fills one jar together each week. No ranks: everyone shows up as a made-up name, and each person counts up to their own enough.</p>
+      <p className="am-soft">A crew fills one jar together each week. Members show as made-up names.</p>
       {msg && <p className="am-msg" role="status">{msg}</p>}
       {(crews || []).map((c) => (
         <div key={c.code} className="am-crew">

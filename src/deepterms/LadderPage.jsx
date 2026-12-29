@@ -30,7 +30,6 @@ export default function LadderPage({ id = "niacin" }) {
     <TopBar />
     <main className="ld">
       <h1>{d.title}</h1>
-      <p className="ld-lede">{d.lede}</p>
       <nav className="ld-nav" aria-label="Layers">
         {d.sections.map((s) => <a key={s.id} href={`#${s.id}`}>{s.title}</a>)}
         <a href={`#${w.id}`}>The word “{w.term.toLowerCase()}”</a>

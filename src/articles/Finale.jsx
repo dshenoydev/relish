@@ -11,6 +11,8 @@ import { getLook } from "../guide/look.js";
 import { isStill } from "../ui/still.js";
 import { total, EVENT as NOURISH } from "../insights/nourish.js";
 import { BY_SLUG } from "./meta";
+import { artReal, artScene } from "./art";
+import { W } from "../ui/world.jsx";
 import { load as wantLoad, save as wantSave } from "../start/want.js";
 import "./finale.css";
 
@@ -20,7 +22,6 @@ const KIND = {
   anatomy: { verb: "Cut it open", icon: "leaf" }, festival: { verb: "A festival", icon: "calendar" },
   plate: { verb: "Build it on a plate", icon: "bowl" }, words: { verb: "Look a word up", icon: "type" }, home: { verb: "There is more", icon: "heart" },
 };
-const THREAD = { sleep: "Sleep", train: "Movement", stretch: "Movement", mind: "Wellbeing", rescue: "Wellbeing", life: "Wellbeing" };
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: lasts for this page */ } };
 
@@ -33,15 +34,27 @@ function arrange(doors, last) {
   return r;
 }
 
-function Door({ d, big }) {
+function Pic({ slug, k, big }) {
+  const ph = slug && artReal(slug), sc = slug && artScene(slug);
+  // the credit is not drawn on the picture: a disclosure under it keeps it one tap away
+  const img = (x, credit) => x && <><img className="fin-img" src={x.src} alt="" width={x.w} height={x.h} loading="lazy" decoding="async" />{credit && x.credit && <details className="fin-credit"><summary>Photo credit</summary><span>{x.credit}</span></details>}</>;
+  return (
+    <span className="fin-pic">
+      <W real={img(ph, true) || img(sc)} cozy={img(sc) || img(ph, true)} />
+      <span className="fin-glyph"><Icon name={k.icon} size={big ? 54 : 38} /></span><i /><i /><i />
+    </span>
+  );
+}
+
+function Door({ d, big, here }) {
   const k = KIND[d.kind] || KIND.read;
   return (
     <li className={`fin-door fin-k-${d.kind}${big ? " is-big" : ""}`}>
       <Link to={d.to} className="fin-door-link" data-kind={d.kind} onClick={() => put("relish.finale.last", d.kind)}>
-        <span className="fin-pic" aria-hidden="true"><span className="fin-glyph"><Icon name={k.icon} size={big ? 54 : 38} /></span><i /><i /><i /></span>
+        <Pic slug={d.slug || here} k={k} big={big} />
         <span className="fin-verb">{k.verb}</span>
         <span className="fin-title">{d.title}</span>
-        <span className="fin-why">{d.reason}</span>
+        
         <span className="fin-go">Go <Icon name="arrow" size={16} /></span>
       </Link>
     </li>
@@ -84,29 +97,28 @@ export default function Finale({ a, quiet, first }) {
   const lead = useMemo(() => {
     if (!doors) return [];
     const d = quiet ? doors.filter((x) => x.kind === "read").slice(0, 1) : doors;
-    return first && !quiet ? [{ kind: "home", to: "/?start=0", title: "Take me to Relish", reason: "That was your first one. There is a whole kitchen behind it." }, ...d] : d;
+    return first && !quiet ? [{ kind: "home", to: "/?start=0", title: "Take me to Relish", reason: "The rest of the kitchen." }, ...d] : d;
   }, [doors, quiet, first]);
   const point = a.arc?.point || (a.skim || [])[0] || a.dek;
   const still = typeof document !== "undefined" && isStill();
   const next = (dir) => { const r = rail.current; if (r) r.scrollBy({ left: dir * (r.firstChild?.getBoundingClientRect().width || 280), behavior: still ? "auto" : "smooth" }); };
   const ahead = (doors || []).filter((d) => d.kind !== "words").slice(0, 3);
-  const thread = THREAD[a.kind] || "Food";
 
   if (quiet) return (
     <section ref={root} className="fin fin-quiet" id="finale" aria-labelledby="fin-t">
       <h2 id="fin-t">Take your time</h2>
       <p className="fin-line">There is nothing to finish. When you are ready, here is one gentle place to go next.</p>
-      {lead[0] && <ul className="fin-rail is-single"><Door d={lead[0]} big /></ul>}
+      {lead[0] && <ul className="fin-rail is-single"><Door d={lead[0]} big here={slug} /></ul>}
       <p className="fin-alt"><Link to="/articles">Browse the library</Link></p>
     </section>
   );
 
   return (
-    <section ref={root} className={`fin${shown ? " is-on" : ""}`} id="finale" aria-labelledby="fin-t">
+    <section ref={root} className={`fin${shown ? " is-on" : ""}`} id="finale" aria-label="The end of this article">
       <div className="fin-moment">
         <div className="fin-sprite" aria-hidden="true"><Sprite body={look.body} costume={look.costume} pose="cheer" size={88} />{!still && <span className="fin-pop"><i /><i /><i /><i /><i /><i /></span>}</div>
         <div className="fin-said">
-          <h2 id="fin-t">You got to the end.</h2>
+          
           <p className="fin-take"><b>One thing to keep:</b> {point}</p>
           <p className="fin-nour" role="status">
             <span className="fin-nour-n">{pts}</span> nourishment{gain > 0 && <b className="fin-gain"> +{gain} for this one</b>}
@@ -118,8 +130,8 @@ export default function Finale({ a, quiet, first }) {
       {lead.length > 0 && (
         <div className="fin-doorway">
           <h3 className="fin-h">Where to next?</h3>
-          <ul className="fin-rail" ref={rail} tabIndex={0} aria-label="Next steps, swipe sideways for more">{lead.map((d, i) => <Door key={d.to + d.kind} d={d} big={i === 0} />)}</ul>
-          {lead.length > 1 && <div className="fin-arrows"><button type="button" onClick={() => next(-1)} aria-label="Previous next step"><Icon name="back" size={18} /></button><span>{lead.length} ways on</span><button type="button" onClick={() => next(1)} aria-label="More next steps"><Icon name="arrow" size={18} /></button></div>}
+          <ul className="fin-rail" ref={rail} tabIndex={0} aria-label="Next steps, swipe sideways for more">{lead.map((d, i) => <Door key={d.to + d.kind} d={d} big={i === 0} here={slug} />)}</ul>
+          {lead.length > 1 && <div className="fin-arrows"><button type="button" onClick={() => next(-1)} aria-label="Previous next step"><Icon name="back" size={18} /></button><button type="button" onClick={() => next(1)} aria-label="More next steps"><Icon name="arrow" size={18} /></button></div>}
         </div>
       )}
 
@@ -130,7 +142,7 @@ export default function Finale({ a, quiet, first }) {
           <li className="fin-stone is-here" aria-current="step"><span>{a.title}</span></li>
           {ahead.map((d) => <li key={d.to} className="fin-stone is-ahead"><Link to={d.to}>{d.title}</Link></li>)}
         </ol>
-        <p className="fin-thread">This one sits under <b>{thread}</b>. Food, sleep, movement and wellbeing all meet on the plate: <Link to="/plate/build">build one</Link>.</p>
+        <p className="fin-thread"><Link to="/plate/build">Build a plate</Link></p>
       </div>
     </section>
   );

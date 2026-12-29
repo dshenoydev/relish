@@ -4,7 +4,9 @@
 // and does not block the page: you can ignore it and carry on. Not started under "Plainer" or "One thing at a time".
 import { useEffect, useRef, useState } from "react";
 import { PAGE, SHARED } from "./tours.js";
+import "./tabintro.css";   // the pointer's own styles; nothing else loads this file
 import { take, done as turnDone } from "../ui/turns.js";
+import "./tabintro.css";   // .tt styles: TabIntro, which used to import them, is no longer mounted
 
 const KEY = "relish.tour.v1";
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
@@ -76,7 +78,7 @@ export default function Tour() {
       const below = r.bottom + 12 + h < H || r.top < h + 12;
       setBox({
         ring: { left: r.left - 5, top: r.top - 5, width: r.width + 10, height: Math.min(r.height + 10, H * 0.7) },
-        tip: { left: Math.max(9, Math.min(W - w - 9, r.left + r.width / 2 - w / 2)), ...(below ? { top: Math.min(H - h, Math.min(r.bottom, r.top + H * 0.7) + 12) } : { bottom: H - r.top + 12 }) },
+        tip: { left: Math.max(9, Math.min(W - w - 9, r.left + r.width / 2 - w / 2)), ...(below ? { top: Math.max(70, Math.min(H - h, Math.min(r.bottom, r.top + H * 0.7) + 12)) } : { bottom: H - r.top + 12 }) },
       });
     };
     place();

@@ -1,0 +1,245 @@
+{
+  "slug": "fasting-through-the-workday",
+  "strips": {
+    "plan.0": {
+      "title": "Water from iftar, easy on chai",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "waterbottle",
+              "name": "sip water"
+            }
+          ],
+          "cap": "Tonight, **sip water** from iftar to suhoor."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "chai",
+              "name": "easy on chai"
+            }
+          ],
+          "done": true,
+          "cap": "Go easy on **chai**."
+        }
+      ]
+    },
+    "plan.1": {
+      "title": "Suhoor: oats or roti, eggs or dahi",
+      "frames": [
+        {
+          "k": "choose",
+          "items": [
+            {
+              "o": "bowl",
+              "fill": "#E8D9B0",
+              "name": "oats"
+            },
+            {
+              "o": "rotis",
+              "name": "roti"
+            }
+          ],
+          "join": "or",
+          "cap": "Suhoor: **oats or roti**."
+        },
+        {
+          "k": "choose",
+          "items": [
+            {
+              "o": "eggs",
+              "name": "eggs"
+            },
+            {
+              "o": "tub",
+              "label": "Dahi",
+              "name": "dahi"
+            }
+          ],
+          "join": "or",
+          "cap": "With **eggs or dahi**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "apple",
+              "name": "fruit"
+            }
+          ],
+          "done": true,
+          "cap": "Plus **fruit**."
+        }
+      ]
+    },
+    "plan.2": {
+      "title": "Hard meetings, moved to morning",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "calendar",
+              "day": "Meetings",
+              "name": "hard meetings"
+            }
+          ],
+          "cap": "This week's **hard meetings**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "moon",
+              "name": "afternoon"
+            },
+            {
+              "o": "sun",
+              "name": "morning"
+            }
+          ],
+          "arrows": [
+            [
+              120,
+              190
+            ]
+          ],
+          "done": true,
+          "cap": "Ask to move them to **the morning**."
+        }
+      ]
+    },
+    "s0.0": {
+      "title": "Check first: should you fast?",
+      "frames": [
+        {
+          "k": "talk",
+          "say": "Should I fast|today at all?",
+          "reply": "Check first.",
+          "done": true,
+          "cap": "Should you fast today? **Check first.**"
+        }
+      ]
+    },
+    "s1.1": {
+      "title": "Six to eight glasses, iftar to suhoor",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "glass",
+              "fill": "water",
+              "level": 0.8,
+              "name": "iftar to suhoor"
+            }
+          ],
+          "cap": "Drink water **steadily** from iftar to suhoor."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "glass",
+              "fill": "water",
+              "level": 0.8,
+              "name": "Six to eight|glasses"
+            }
+          ],
+          "done": true,
+          "cap": "**Six to eight glasses**, go easy on tea."
+        }
+      ]
+    },
+    "s1.3": {
+      "title": "Pack what your fast allows",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "box",
+              "label": "Makhana",
+              "name": "makhana"
+            },
+            {
+              "o": "apple",
+              "name": "fruit"
+            },
+            {
+              "o": "tub",
+              "label": "Curd",
+              "name": "curd"
+            }
+          ],
+          "done": true,
+          "cap": "Pack **makhana, fruit and curd**."
+        }
+      ]
+    },
+    "s2.0": {
+      "title": "Break it: dates, water, soup, plate",
+      "frames": [
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "bowl",
+              "fill": "#8E5A2B",
+              "name": "dates"
+            },
+            {
+              "o": "glass",
+              "fill": "water",
+              "level": 0.8,
+              "name": "water"
+            }
+          ],
+          "join": "+",
+          "cap": "Break it with **dates and water**."
+        },
+        {
+          "k": "choose",
+          "items": [
+            {
+              "o": "bowl",
+              "fill": "#E3B23C",
+              "name": "light soup"
+            },
+            {
+              "o": "greens",
+              "name": "salad"
+            }
+          ],
+          "join": "or",
+          "cap": "Then a light **soup or salad**."
+        },
+        {
+          "k": "scene",
+          "items": [
+            {
+              "o": "greens",
+              "name": "vegetables"
+            },
+            {
+              "o": "egg",
+              "name": "protein"
+            },
+            {
+              "o": "bowl",
+              "fill": "rice",
+              "heap": true,
+              "name": "grain"
+            }
+          ],
+          "join": "+",
+          "done": true,
+          "cap": "Then a **balanced plate**."
+        }
+      ]
+    }
+  }
+}

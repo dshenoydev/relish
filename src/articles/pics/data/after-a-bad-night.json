@@ -1,0 +1,54 @@
+{
+  "slug": "after-a-bad-night",
+  "strips": {
+    "plan.0": {
+      "title": "Keep the morning-after foods ready",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "eggs", "name": "eggs" }, { "o": "bag", "label": "Besan", "color": "#EBD08A", "name": "besan batter" }, { "o": "tub", "label": "Dahi", "name": "dahi" } ], "cap": "Keep **eggs, besan batter or dahi** ready." }
+      ]
+    },
+    "plan.1": {
+      "title": "Choose lunch before 9 am",
+      "frames": [
+        { "k": "remind", "line": "Before 9 am|choose lunch", "show": { "o": "list", "name": "lunch, decided" }, "cap": "Before **9 am**, choose lunch." }
+      ]
+    },
+    "plan.2": {
+      "title": "Snack in the bag for 4 pm",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "can", "label": "Chana", "name": "chana" }, { "o": "banana", "name": "fruit" }, { "o": "tiffin", "name": "in your bag" } ], "cap": "Chana and fruit in your bag for **4 pm**." }
+      ]
+    },
+    "s0.1": {
+      "title": "Protein first, then coffee",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "eggs", "name": "two eggs" }, { "o": "bag", "label": "Besan", "color": "#EBD08A", "name": "a besan chilla" }, { "o": "tub", "label": "Dahi", "name": "dahi, peanuts, banana" } ], "join": "or", "cap": "**Protein first**, then the coffee, with food." }
+      ]
+    },
+    "s0.2": {
+      "title": "Lunch decided now",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "tiffin", "name": "leftover dal-rice" }, { "o": "paneer", "name": "a paneer roll" }, { "o": "plate", "name": "canteen thali" } ], "join": "or", "cap": "**Decide lunch now**: leftover dal-rice, a paneer roll, the thali." }
+      ]
+    },
+    "s1.1": {
+      "title": "Short nights, bigger hunger",
+      "frames": [
+        { "k": "sleep", "big": "Two short nights", "small": "hunger rises", "cap": "**Two short nights** raise hunger." }
+      ]
+    },
+    "s2.0": { "same": "plan.2", "title": "Snack in the bag for 4 pm" },
+    "s2.1": {
+      "title": "A normal dinner, early lights out",
+      "frames": [
+        { "k": "sleep", "big": "Early night", "small": "normal dinner", "cap": "**Normal dinner**, then lights out early." }
+      ]
+    },
+    "s2.2": {
+      "title": "Write one fallback card",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "card", "title": "If-then", "lines": ["If I wake up", "wrecked, then", "eggs or chilla"], "name": "one fallback" } ], "cap": "**One fallback**: eggs or chilla before coffee." }
+      ]
+    }
+  }
+}

@@ -5,7 +5,7 @@
 //   Plan 4 weeks (Rotation.jsx, lazy): days of breakfast/lunch/dinner plates in prep batches, and the 4-week insights.
 // Health rules (CLAUDE.md): energy is per plate, never summed into a day; no targets, "left today", streaks or food
 // log; saved plates are recipes; energy can be hidden.
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import TopBar from "../../ui/TopBar.jsx";
 import { PageHead, Fold } from "../../ui/Fold.jsx";
 import SiteFooter from "../../ui/SiteFooter.jsx";
@@ -13,11 +13,19 @@ import Icon from "../../ui/Icon.jsx";
 import { W, useWorld } from "../../ui/world.jsx";
 import { totals, shoppingList, recipe, encodePlate, decodePlate, loadStore, saveStore, uid } from "./lib.js";
 import { Workbench, photoFor } from "./Workbench.jsx";
+import PortionBar from "./PortionBar.jsx";
 import { Nutrition, Recipe, Shopping, Saved, How } from "./Folds.jsx";
 import { drawCard } from "./card.js";
+import RollingPlate from "../meals/RollingPlate.jsx";
+import ShowMe from "../meals/ShowMe.jsx";
+import { loadPrefs } from "../meals/store.js";
+import { barred } from "../meals/rules.js";
+import { food as foodOf } from "./lib.js";
+import TabIntro from "../../alive/TabIntro.jsx";
 import "./build.css";
 
 const Rotation = lazy(() => import("./Rotation.jsx"));
+const ChooseForMe = lazy(() => import("../meals/ChooseForMe.jsx"));
 
 const ENERGY_KEY = "relish-plate-energy";
 const MODE_KEY = "relish-plate-mode";
@@ -49,6 +57,8 @@ export default function BuildPage() {
         </div>
         {mode === "one" ? <OnePlate showEnergy={showEnergy} setShowEnergy={setShowEnergy} /> : (
           <Suspense fallback={<p className="bp-note" aria-busy="true">Opening the planner…</p>}>
+            <ChooseForMe onOpenMonth={() => { setMode("one"); setTimeout(() => window.dispatchEvent(new Event("relish-showme")), 350); }} />
+            <h2 className="rt-h2 bp-own"><W real="Or design your own" cozy="Or plan it yourself" /></h2>
             <Rotation showEnergy={showEnergy} setShowEnergy={setShowEnergy} />
           </Suspense>
         )}
@@ -64,6 +74,11 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   const [plate, setPlate] = useState(() => store.draft || emptyPlate());
   const [banner, setBanner] = useState("");
   const [shareMsg, setShareMsg] = useState("");
+  const [editing, setEditing] = useState(null);   // a meal from "Show me" opened on the plate
+  const saveRef = useRef(null);
+  const [editMsg, setEditMsg] = useState("");
+  // a food the reader said to leave out (Show me answers) is flagged, never silently kept on the plate
+  const leftOut = useMemo(() => { const o = loadPrefs().out; return plate.items.filter((it) => barred({ ing: [[it.k, 1]] }, o)).map((it) => foodOf(it.k)?.name || it.k); }, [plate.items]);
 
   // a shared plate in the URL hash (#s=…) opens as a new, unsaved plate
   useEffect(() => {
@@ -128,6 +143,14 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   return (
     <>
       {banner && <p className="bp-banner" role="status">{banner} <button type="button" className="bp-link" onClick={() => setBanner("")}>OK</button></p>}
+      <RollingPlate plate={plate} setPlate={setPlate} />
+      {leftOut.length > 0 && <p className="bp-banner" role="status">You said to leave out: {[...new Set(leftOut)].join(", ")}. It is on this plate; remove it or keep it, your call.</p>}
+      <ShowMe plate={plate} setPlate={setPlate} editing={editing} setEditing={setEditing} saveRef={saveRef} />
+      {editing && (
+        <p id="rp-edit" className="bp-banner" role="status">Editing {editing.date} ({editing.slot === "b" ? "breakfast" : editing.slot === "l" ? "lunch" : editing.slot === "d" ? "dinner" : editing.slot === "s" ? "snack" : "drink"}). Swap any food below; its numbers, recipe and shopping list follow.{" "}
+          <button type="button" className="bp-link" onClick={() => setEditMsg(saveRef.current?.() || "")}>Save to my month</button>{" "}
+          <button type="button" className="bp-link" onClick={() => { setEditing(null); setEditMsg(""); }}>Cancel</button>{editMsg && <> <b>{editMsg}</b></>}</p>)}
+      <PortionBar />
       <Workbench plate={plate} setPlate={setPlate} showEnergy={showEnergy} setShowEnergy={setShowEnergy}>
         <div className="bp-actions" data-group="actions">
           <button type="button" className="rl-btn" onClick={save} disabled={!has || !dirty}>
@@ -147,25 +170,25 @@ function OnePlate({ showEnergy, setShowEnergy }) {
         </div>
       </Workbench>
 
+      <div className="bp-intro-replay"><TabIntro id="/plate/build" /></div>
       <div className="bp-folds">
         <Fold id="nutrition" icon="leaf" title={{ real: "Nutrition", cozy: "What's in it" }}
-          preview={has ? { real: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre, ${fmt(t.iron, 1)} mg iron, and more, from ${plate.items.length} foods.`, cozy: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre and lots more!` } : { real: "Add foods to see every nutrient.", cozy: "Add some food first!" }}>
+          preview={has ? { real: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre, ${fmt(t.iron, 1)} mg iron, and more, from ${plate.items.length} foods.`, cozy: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre and lots more!` } : null}>
           <Nutrition plate={plate} t={t} showEnergy={showEnergy} />
         </Fold>
         <Fold id="recipe" icon="bowl" title={{ real: "Recipe", cozy: "How to make it" }}
-          preview={has ? { real: `${rec.ingredients.length} ingredients, ${rec.steps.length} steps, for ${plate.serves}.`, cozy: `${rec.steps.length} easy steps!` } : { real: "Your plate, written out as a recipe.", cozy: "I'll write it up as a recipe." }}>
-          <Recipe rec={rec} serves={plate.serves} setServes={(serves) => setPlate((p) => ({ ...p, serves }))} />
+          preview={has ? { real: `${rec.ingredients.length} ingredients, ${rec.steps.length} steps, for ${plate.serves}.`, cozy: `${rec.steps.length} easy steps!` } : undefined}>
+          <Recipe rec={rec} name={plate.name || "Relish plate"} serves={plate.serves} setServes={(serves) => setPlate((p) => ({ ...p, serves }))} />
         </Fold>
         <Fold id="shopping" icon="cart" title={{ real: "Shopping list", cozy: "Shopping list" }}
-          preview={has ? { real: `${shop.reduce((a, g) => a + g.lines.length, 0)} things to buy, by aisle, for ${plate.serves}.`, cozy: `${shop.reduce((a, g) => a + g.lines.length, 0)} things for the basket!` } : { real: "What to buy, dry weights for rice and dal.", cozy: "What to put in the basket." }}>
+          preview={has ? { real: `${shop.reduce((a, g) => a + g.lines.length, 0)} things to buy, by shop, for ${plate.serves}.`, cozy: `${shop.reduce((a, g) => a + g.lines.length, 0)} things for the basket!` } : undefined}>
           <Shopping shop={shop} serves={plate.serves} title={`${plate.name || "Relish plate"}: shopping list for ${plate.serves}`} />
         </Fold>
         <Fold id="saved" icon="heart" title={{ real: "Saved plates", cozy: "My plates" }}
-          preview={store.saved.length ? `${store.saved.length} saved on this device.` : { real: "Plates you save appear here.", cozy: "Save a plate and it lives here." }}>
+          preview={store.saved.length ? `${store.saved.length} saved on this device.` : undefined}>
           <Saved list={store.saved} onOpen={openSaved} onDelete={deleteSaved} />
         </Fold>
-        <Fold id="how" icon="info" title={{ real: "Where the numbers come from", cozy: "Where the numbers come from" }}
-          preview={{ real: "Public food tables, cup and spoon weights they measured, and what an estimate can't tell you.", cozy: "Real lab numbers, and what they can't tell you." }}>
+        <Fold id="how" icon="info" title={{ real: "Where the numbers come from", cozy: "Where the numbers come from" }}>
           <How />
         </Fold>
       </div>

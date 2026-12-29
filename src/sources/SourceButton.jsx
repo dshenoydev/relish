@@ -7,18 +7,18 @@
 import { lazy, Suspense, useEffect, useSyncExternalStore } from "react";
 import { useLocation } from "react-router-dom";
 import { openSource, closeSource, subscribe, getOpen } from "./store.js";
-import { closeAll } from "../glossary/Term.jsx"; // a source opened from inside a word card: the card closes, the panel takes over
+import { closeAll } from "../glossary/stack.js"; // a source opened from inside a word card: the card closes, the panel takes over
 import "./sources.css";
 
 const Panel = lazy(() => import("./SourcePanel.jsx"));
 
-export default function SourceButton({ src, rest, quotes, n, className = "", children, label }) {
+export default function SourceButton({ src, rest, quotes, figure, n, className = "", children, label }) {
   if (!src?.url) return null;
   const name = src.title || "source";
   return (
     <button type="button" className={`${n ? "src-num " : ""}${className}`.trim()} aria-haspopup="dialog"
       aria-label={label || (n ? `Source ${n}: ${name}. Opens here.` : `Source: ${name}. Opens here.`)} title={src.title}
-      onClick={(ev) => { ev.preventDefault(); ev.stopPropagation(); const b = ev.currentTarget; if (b.closest(".gl-pop")) closeAll(); openSource(src, rest, b, quotes); }}>
+      onClick={(ev) => { ev.preventDefault(); ev.stopPropagation(); const b = ev.currentTarget; if (b.closest(".gl-pop")) closeAll(); openSource(src, rest, b, quotes, figure); }}>
       {children ?? n}
     </button>
   );
@@ -30,5 +30,5 @@ export function SourceHost() {
   const { pathname } = useLocation();
   useEffect(() => () => { if (getOpen()) closeSource(); }, [pathname]); // a new page starts with no panel
   if (!cur) return null;
-  return <Suspense fallback={null}><Panel key={cur.src.url} {...cur} /></Suspense>;
+  return <Suspense fallback={null}><Panel key={cur.src.url + (cur.figure?.id || "")} {...cur} /></Suspense>;
 }

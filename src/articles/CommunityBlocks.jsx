@@ -17,7 +17,7 @@ export function AgentsCant() {
   const c = COMMUNITY.agentsCant;
   if (!c?.enabled) return null;
   return (
-    <Fold icon={<WorldIcon name="people" size={20} />} title={pair(c, "title")} preview={pair(c, "intro")} className="ar2-agents">
+    <Fold icon={<WorldIcon name="people" size={20} />} title={pair(c, "title")} className="ar2-agents">
       <ul className="ar2-agents-list">
         {(c.items || []).map((x, i) => <li key={i}>{x}</li>)}
       </ul>
@@ -43,7 +43,6 @@ export function DiyaBlock({ sensitive = false }) {
           {d.cta?.label && <Href href={d.cta.href} className="rl-btn">{d.cta.label}</Href>}
           {d.secondary?.label && <Href href={d.secondary.href} className="ar2-link">{d.secondary.label}</Href>}
         </div>
-        {d.fineprint && <p className="ar2-fine">{d.fineprint}</p>}
       </div>
     </section>
   );

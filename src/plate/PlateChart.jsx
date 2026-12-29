@@ -111,14 +111,14 @@ export default function PlateChart({ items }) {
           <p className="pl-legend">
             <W
               real={<><i className="pl-sw pl-sw-veg" />½ vegetables and fruit <i className="pl-sw pl-sw-grain" />¼ whole grains <i className="pl-sw pl-sw-prot" />¼ protein</>}
-              cozy="Half veg and fruit, a quarter grains, a quarter protein. That's the plate's shape!" />
+              cozy="Half veg and fruit, a quarter grains, a quarter protein." />
           </p>
         </div>
       </div>
       <W real={<Bars items={items} />} cozy={<Tubes items={items} />} />
       <figcaption className="pl-cap">
-        <W real="Share of your daily target from food alone. Tap a nutrient to read about it."
-          cozy="A full tube means your body got everything it asked for. Tap one to meet it!" />
+        <W real="Share of your daily target, from food alone."
+          cozy="A full tube is your daily target, from food alone." />
       </figcaption>
     </figure>
   );

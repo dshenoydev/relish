@@ -1,0 +1,40 @@
+{
+  "slug": "dont-wait-for-monday",
+  "strips": {
+    "plan.0": {
+      "title": "Pick tomorrow's breakfast tonight",
+      "frames": [
+        { "k": "choose", "items": [ { "o": "eggs", "name": "eggs" }, { "o": "bowl", "fill": "#F3E6C2", "name": "poha|with peanuts" }, { "o": "tub", "label": "Dahi", "name": "dahi|with fruit" } ], "join": "or", "done": true, "cap": "Tonight, pick **tomorrow's breakfast** from these." }
+      ]
+    },
+    "plan.1": {
+      "title": "One card: 'from Monday' means next meal",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "card", "title": "If-then", "lines": ["If I say", "from Monday,", "then next meal"], "name": "write one card" } ], "cap": "Write **one card**: if, then." },
+        { "k": "talk", "say": "From Monday?", "reply": "Next meal.|Choose that.", "done": true, "cap": "If I say **from Monday**, I choose the next meal." }
+      ]
+    },
+    "plan.2": {
+      "title": "Cook one pot for Monday's lunch",
+      "frames": [
+        { "k": "heat", "vessel": "pot", "fill": "#D98A3A", "flame": "on", "tag": "Sunday evening", "add": [ { "o": "legumes", "color": "#D9A93A", "name": "rajma|chana|dal" } ], "cap": "Sunday evening: cook **one pot** of rajma, chana or dal." },
+        { "k": "scene", "items": [ { "o": "box", "label": "Lunch", "name": "Monday's lunch" } ], "cap": "**One pot** covers Monday's lunch.", "done": true }
+      ]
+    },
+    "s0.1": { "same": "plan.0" },
+    "s0.2": {
+      "title": "Eat Monday's breakfast too",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "calendar", "day": "Monday" }, { "o": "eggs", "name": "breakfast" } ], "cap": "Eat **Monday's breakfast** too.", "done": true }
+      ]
+    },
+    "s1.2": {
+      "title": "A lost weekend isn't zero",
+      "frames": [
+        { "k": "scene", "items": [ { "o": "calendar", "day": "Weekend", "cross": true, "name": "one missed" } ], "cap": "A lost weekend: **one miss** doesn't reset you." },
+        { "k": "scene", "items": [ { "o": "calendar", "day": "Monday", "tick": true, "name": "carry on" } ], "cap": "Next day, carry on. **Not zero.**", "done": true }
+      ]
+    },
+    "s2.0": { "same": "plan.1" }
+  }
+}

@@ -1,9 +1,13 @@
 // The plate builder's folds (docs/plate-builder.md): nutrition, recipe, shopping list, saved plates, sources.
 // Shared by the single plate (BuildPage) and the rotation planner.
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FOODS, NUTRIENTS, SOURCE, ATWATER, food, totals, itemEnergy, gramsOf, describe, niceGrams } from "./lib.js";
 import { FoodIcon } from "./Workbench.jsx";
 import ShopExport from "../../shop/ShopExport.jsx";
+import { ExportButtons } from "../../articles/Takeaway.jsx";
+import "../../articles/reader.css";
+import { storeOf } from "../../articles/go/match.js";
 
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: 0 }) : "—");
 
@@ -46,7 +50,18 @@ export function Nutrition({ plate, t, showEnergy }) {
   );
 }
 
-export function Recipe({ rec, serves, setServes }) {
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// The written-out recipe as something to take away. No `items`: a notes app gets the whole recipe, not only names.
+function recipePayload(rec, serves, name) {
+  const title = `${name}: recipe for ${serves} ${serves === 1 ? "plate" : "plates"}`;
+  const need = rec.ingredients.map((x) => `${x.amount} ${x.name.toLowerCase()} (${niceGrams(x.grams)})`);
+  const text = [title, "", "You need:", ...need.map((x) => `- [ ] ${x}`), "", "Method:", ...rec.steps.map((s, i) => `${i + 1}. ${s}`)].join("\n");
+  const html = `<h1>${esc(title)}</h1><h2>You need</h2><ul>${need.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><h2>Method</h2><ol>${rec.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  return { title, text, markdown: `# ${text}`, html, printHtml: `<!doctype html><meta charset="utf-8"><title>${esc(title)}</title><body>${html}</body>`, slug: "relish-recipe" };
+}
+
+export function Recipe({ rec, serves, setServes, name = "Relish plate" }) {
   if (!rec.ingredients.length) return <p className="bp-note">Nothing on the plate yet.</p>;
   return (
     <div className="bp-rec">
@@ -62,20 +77,43 @@ export function Recipe({ rec, serves, setServes }) {
       <h3 className="bp-h3">Method</h3>
       <ol className="bp-steps">{rec.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
       <p className="bp-note">Amounts per plate are the ones you set; the nutrition above is for one plate.</p>
+      <ExportButtons ids={["share", "copy", "notes", "notion", "print", "md"]} getPayload={() => recipePayload(rec, serves, name)} labels={{ copy: "Copy recipe", share: "Share…" }} first={3} />
     </div>
   );
 }
 
+// Two shopping stops. storeOf guesses from the food's name; the reader can move any line, kept on this device.
+const STOPS = [["desi", "Indian or South Asian store"], ["any", "Any supermarket"], ["world", "Specialist or international store"]];
+const STOP_KEY = "relish-shop-stops-v1";
+const readMoved = () => { try { return JSON.parse(localStorage.getItem(STOP_KEY)) || {}; } catch { return {}; } };
+
 export function Shopping({ shop, serves, title }) {
+  const [moved, setMoved] = useState(readMoved);
   if (!shop.length) return <p className="bp-note">Nothing on the plate yet.</p>;
-  const items = shop.flatMap((g) => g.lines.map((l) => ({ name: l.name, qty: Math.round(l.g), unit: "g", label: l.label })));
+  const stopOf = (l) => moved[l.key] || storeOf(l.name);
+  const move = (l) => {
+    const n = { ...moved, [l.key]: stopOf(l) === "desi" ? "any" : "desi" };
+    setMoved(n);
+    try { localStorage.setItem(STOP_KEY, JSON.stringify(n)); } catch { /* blocked */ }
+  };
+  const lines = shop.flatMap((g) => g.lines);
+  const stops = STOPS.map(([id, name]) => ({ id, name, lines: lines.filter((l) => stopOf(l) === id) })).filter((s) => s.lines.length);
+  const items = stops.flatMap((s) => s.lines.map((l) => ({ name: l.name, qty: Math.round(l.g), unit: "g", label: l.label, stop: s.name })));
   return (
     <div className="bp-shop">
       <p className="bp-note">For {serves} {serves === 1 ? "plate" : "plates"}. Cooked rice, dal, pasta and grains are listed as the dry weight to buy.</p>
-      {shop.map((g) => (
-        <div key={g.aisle} className="bp-aisle">
-          <h3 className="bp-h3">{g.title}</h3>
-          <ul>{g.lines.map((l) => <li key={l.key}><label><input type="checkbox" /> <span>{l.name}</span> <b>{l.label}</b></label></li>)}</ul>
+      <p className="bp-note">The store is a guess from each food's name.</p>
+      {stops.map((s) => (
+        <div key={s.id} className="bp-aisle">
+          <h3 className="bp-h3">{s.name}</h3>
+          <ul>{s.lines.map((l) => (
+            <li key={l.key} className="bp-stop-line">
+              <label><input type="checkbox" /> <span>{l.name}</span> <b>{l.label}</b></label>
+              <button type="button" className="bp-link" onClick={() => move(l)} aria-label={`Move ${l.name} to ${s.id === "desi" ? "Any supermarket" : "Indian or South Asian store"}`}>
+                {s.id === "desi" ? "to supermarket" : "to Indian store"}
+              </button>
+            </li>
+          ))}</ul>
         </div>
       ))}
       <p className="bp-note">Dry weights are worked out from USDA's energy per 100 g of the cooked and the dry food (cooking adds or loses water, not
@@ -87,7 +125,7 @@ export function Shopping({ shop, serves, title }) {
 
 export function Saved({ list, onOpen, onDelete }) {
   if (!list.length) return <p className="bp-note">No saved plates yet. Saved plates stay in this browser{" "}
-    and, if you <Link to="/account">sign in</Link>, on your account. They are recipes, not a food diary.</p>;
+    and, if you <Link to="/account">sign in</Link>, on your account.</p>;
   return (
     <ul className="bp-saved">
       {list.map((p) => {
@@ -121,7 +159,7 @@ export function How() {
       <p><b>Speaking to the page</b> uses your browser's own speech recognition (in Chrome, Google's speech service; in Safari, Apple's). Relish
         only receives the words, and keeps nothing on a server. Shared links carry the plate in the part of the address after “#”,
         which browsers do not send to any server.</p>
-      <p><b>{FOODS.length} foods so far.</b> Missing something? It joins once its USDA record has the cup or piece weights.</p>
+      <p><b>{FOODS.length} foods so far.</b></p>
     </div>
   );
 }

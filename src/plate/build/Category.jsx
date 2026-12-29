@@ -66,7 +66,7 @@ export default function Category({ zone, onPick, onClose, onAdd, onPlate, FoodIc
       <header className="bp-cat-head">
         <div>
           <h2 id="bp-cat-h" ref={head} tabIndex={-1}>{g.name}</h2>
-          <p>{g.plate} · {list.length} foods here</p>
+          <p>{`${g.plate} · ${list.length} foods here`}</p>
           {onAside && <button type="button" className="bp-cat-aside" aria-pressed={!!aside} onClick={onAside}>{aside ? "Put this part back on the plate" : "Set this part aside"}</button>}
         </div>
         <button type="button" className="bp-cat-x" onClick={onClose} aria-label="Close"><Icon name="close" size={20} /></button>
@@ -107,7 +107,6 @@ export default function Category({ zone, onPick, onClose, onAdd, onPlate, FoodIc
           {tab === "time" && <>
             <p className="bp-cat-lead">{g.time.short} <Badge level={g.time.level} /></p>
             {g.time.claims.map((id) => <Claim key={id} id={id} />)}
-            {!g.time.claims.length && <p>We would rather say that than guess. Eat it when it fits your day.</p>}
             {g.breakfast.length > 0 && <details className="bp-cat-more"><summary>Ways to get it into breakfast</summary><ul>{g.breakfast.map((t) => <li key={t}>{t}</li>)}</ul></details>}
           </>}
           {tab === "know" && <>
@@ -115,7 +114,7 @@ export default function Category({ zone, onPick, onClose, onAdd, onPlate, FoodIc
             {!g.tips.length && <p>Nothing here yet that we have read closely enough to say.</p>}
           </>}
           {nutrients.length > 0 && (
-            <p className="bp-cat-nut">Go deeper on a nutrient: {nutrients.map((n) => <Link key={n} to={"/nutrients/" + n}>{pretty(n)}</Link>)}</p>
+            <p className="bp-cat-nut"><span>Go deeper on a nutrient:</span> {nutrients.map((n) => <Link key={n} to={"/nutrients/" + n}>{pretty(n)}</Link>)}</p>
           )}
         </GlossaryScope>
       </div>

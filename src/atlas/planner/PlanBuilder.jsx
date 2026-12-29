@@ -7,6 +7,7 @@ import { PRESETS, usePlanState, usePlanModel, n0, KEY_TO_ID as INDEX_ID } from "
 import { PATTERNS, GOALS, gapNotes } from "./plannerData";
 import ShopExport from "../../shop/ShopExport.jsx";
 import { BodySlider } from "../../ui/units.jsx";
+import { checkLine, mergeChecks } from "../../lib/labelCheck.js";
 
 const INTENSITY = [["light", "Easy"], ["moderate", "Steady"], ["vigorous", "Hard"]];
 const EXCLUDES = [["dairy", "No dairy"], ["gluten", "No gluten"], ["nuts", "No nuts"], ["soy", "No soy"], ["sesame", "No sesame"]];
@@ -124,6 +125,7 @@ function Dish({ d, days }) {
         </div>
       </div>
       {has(d.why) && <p className="prose small">{d.why}</p>}
+      {d.check?.length > 0 && <p className="prose small">{checkLine(d.check)}</p>}
       {shortKeep && <p className="keepwarn">Keeps {d.keeps.fridgeDays} day{d.keeps.fridgeDays > 1 ? "s" : ""} in the fridge. {d.keeps.freezes ? "Freeze the rest in portions within an hour of cooking and thaw one the night before." : "Cook this one fresh on the day, or swap it."}</p>}
       <Fold title="How to make it" level={2} when={has(d.steps)}>
         <ol className="dish-steps">{d.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
@@ -148,7 +150,7 @@ function Batch({ b, t, onOpenNutrient }) {
       </header>
       <div className="batch-dishes">{b.dishes.map((d) => <Dish key={d.id} d={d} days={b.days} />)}</div>
       {b.addons.length > 0 && (
-        <p className="batch-addons"><span>Add each day</span>{b.addons.map((a) => a.name).join(" and ")}.</p>
+        <p className="batch-addons"><span>Add each day</span>{b.addons.map((a) => a.name).join(" and ")}. {checkLine(mergeChecks(b.addons))}</p>
       )}
       <Fold title="What a day of this batch covers" level={2}><Bars day={b.day} targets={t} onOpenNutrient={onOpenNutrient} /></Fold>
       <Fold title="Shopping list for this batch" meta={`${b.shop.length} items`} level={2}>
@@ -157,7 +159,7 @@ function Batch({ b, t, onOpenNutrient }) {
             <li key={s.food}><span>{s.as || foodTable[s.food]?.name}</span><b>{s.grams >= 1000 ? `${fmt(s.grams / 1000, 1)} kg` : `${fmt(s.grams)} g`}</b></li>
           ))}
         </ul>
-        <ShopExport title={`Relish shopping list: week ${b.week}, ${b.cookDay}`}
+        <ShopExport title={`Relish shopping list: week ${b.week}, ${b.cookDay}`} check={mergeChecks([...b.dishes, ...b.addons])}
           items={b.shop.map((s) => ({ name: s.as || foodTable[s.food]?.name || "", qty: Math.round(s.grams), unit: "g",
             label: s.grams >= 1000 ? `${fmt(s.grams / 1000, 1)} kg` : `${fmt(s.grams)} g`,
             query: String(s.as || foodTable[s.food]?.name || "").split(",")[0] }))} />

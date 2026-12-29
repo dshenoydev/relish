@@ -7,12 +7,15 @@
 //   - "Send to Instacart" posts food names and amounts to /api/instacart (Instacart adds its own tracking). Hidden for
 //     the high-school band, outside the US, and once the endpoint answers 503 (not configured).
 //   - No prices, ever.
-// props: items [{ name, qty, unit, label?, query? }], title
+// props: items [{ name, qty, unit, label?, query? }], title,
+//   check: the dishes' "check the label" reasons (added to what the item names themselves raise)
+//   quiet: the page already shows the line beside this list, so only the exported text carries it
 import { useMemo, useState } from "react";
 import RETAILERS from "../content/retailers.json";
 import Icon from "../ui/Icon.jsx";
 import { copyText, download } from "../lib/clip";
-import { REGIONS, retailersFor, searchLink, disclosureFor, instacartState, listText, listCsv, instacartItems, region as guessRegion, searchTerm, isMinor } from "./links.js";
+import { labelChecks, checkLine } from "../lib/labelCheck.js";
+import { REGIONS, retailersFor, searchLink, disclosureFor, instacartState, listText, listCsv, csvField, instacartItems, region as guessRegion, searchTerm, isMinor } from "./links.js";
 import "./shop.css";
 
 const ENV = import.meta.env || {};
@@ -32,7 +35,7 @@ function readBand() {
 }
 const slugOf = (t) => (String(t || "relish-shopping-list").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "relish-shopping-list");
 
-export default function ShopExport({ items = [], title = "Relish shopping list" }) {
+export default function ShopExport({ items = [], title = "Relish shopping list", check = [], quiet = false }) {
   const list = useMemo(() => items.filter((it) => it && String(it.name || "").trim()), [items]);
   const [prefs, setPrefs] = useState(readPrefs);
   const [band] = useState(readBand);
@@ -50,7 +53,9 @@ export default function ShopExport({ items = [], title = "Relish shopping list" 
   if (!list.length) return null;
 
   const save = (patch) => { const n = { ...prefs, ...patch }; setPrefs(n); writePrefs(n); };
-  const text = () => listText(list, title);
+  const checks = [...new Set([...check, ...list.flatMap((it) => labelChecks(it.name))])];
+  const label = checkLine(checks);
+  const text = () => [listText(list, title), label].filter(Boolean).join("\n\n");
 
   const doCopy = async () => setMsg((await copyText(text())) ? "Shopping list copied." : "Couldn't reach the clipboard; try Download .txt.");
   const doShare = async () => {
@@ -74,7 +79,7 @@ export default function ShopExport({ items = [], title = "Relish shopping list" 
     f.contentWindow.print();
     setTimeout(() => f.remove(), 60000);
   };
-  const doCsv = () => { download(`${slugOf(title)}.csv`, listCsv(list), "text/csv"); setMsg("Downloaded."); };
+  const doCsv = () => { download(`${slugOf(title)}.csv`, listCsv(list) + (label ? `${csvField(label)},,\r\n` : ""), "text/csv"); setMsg("Downloaded."); };
   const doInstacart = async () => {
     // Open the tab inside the click so pop-up blockers allow it, then point it at the list once it exists.
     const w = window.open("about:blank", "_blank");
@@ -106,6 +111,7 @@ export default function ShopExport({ items = [], title = "Relish shopping list" 
 
   return (
     <div className="shx">
+      {label && !quiet && <p className="shx-note">{label}</p>}
       <div className="shx-row" role="group" aria-label="Take the shopping list with you">
         <button type="button" className="shx-btn" onClick={doCopy}><Icon name="copy" size={16} /> Copy list</button>
         <button type="button" className="shx-btn" onClick={doShare}><Icon name="share" size={16} /> Share</button>

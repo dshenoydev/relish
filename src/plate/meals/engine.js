@@ -8,7 +8,8 @@
 import { DISHES, dishById } from "./dishes.js";
 import { barred, patternOk, DV } from "./rules.js";
 import { food, totals } from "../build/lib.js";
-import { itemsOf } from "./rules.js";
+import { itemsOf, checksOf } from "./rules.js";
+import { checkLine } from "../../lib/labelCheck.js";
 import PICS from "./dish-pics.json";
 import { dishBand, needsOf } from "./costs.js";
 
@@ -214,7 +215,7 @@ export function toIcs(month, now = new Date()) {
     if (!c) continue; const dish = dishById[c.dish]; const [h, m] = HOUR[slot]; const ymd = d.date.replace(/-/g, "");
     const end = `${pad(h)}${pad(m + 30 >= 60 ? 0 : m + 30)}00`, endH = m + 30 >= 60 ? h + 1 : h;
     L.push("BEGIN:VEVENT", `UID:${d.date}-${slot}@relish-meals`, `DTSTAMP:${stamp}`, `DTSTART:${ymd}T${pad(h)}${pad(m)}00`, `DTEND:${ymd}T${pad(endH)}${end.slice(2)}`,
-      `SUMMARY:${esc((c.name || dish.name))}`, `DESCRIPTION:${esc(c.reason || "")}\\nFrom your Relish month. Numbers are estimates from public food tables.`, "END:VEVENT");
+      `SUMMARY:${esc((c.name || dish.name))}`, `DESCRIPTION:${esc([c.reason, checkLine(checksOf(dish, c.items, c.name))].filter(Boolean).join(" "))}\\nFrom your Relish month. Numbers are estimates from public food tables.`, "END:VEVENT");
   } });
   L.push("END:VCALENDAR");
   return L.join("\r\n") + "\r\n";

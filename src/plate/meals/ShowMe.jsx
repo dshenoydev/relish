@@ -5,7 +5,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { food, totals, shoppingList } from "../build/lib.js";
 import { DISHES, dishById, SLOT_NAME } from "./dishes.js";
-import { ALLERGENS, PATTERNS, itemsOf, barred, DV, MACROS } from "./rules.js";
+import { ALLERGENS, PATTERNS, itemsOf, barred, DV, MACROS, checksOf } from "./rules.js";
+import { checkLine } from "../../lib/labelCheck.js";
 import { generateMonth, reroll, reshuffle, auditMonth, toIcs, dayName, dateOf, iso, SLOTS, monthItems } from "./engine.js";
 import { loadPrefs, savePrefs, hasPrefs, clearAll } from "./store.js";
 import { picOf } from "./RollingPlate.jsx";
@@ -34,13 +35,16 @@ export function DishTile({ id, size = 56, alt = true }) {
 }
 const tOf = (cell) => totals((cell.items || itemsOf(dishById[cell.dish])).map((i) => ({ ...i, unit: i.unit || "g" })));
 
+/** Every label to check across a month's meals, each said once. */
+const monthChecks = (m) => [...new Set((m?.days || []).flatMap((d) => Object.values(d.meals).filter(Boolean).flatMap((c) => checksOf(dishById[c.dish], c.items, c.name))))];
+
 function Questions({ prefs, setPrefs, onDone, onSkipAll }) {
   const [i, setI] = useState(0);
   const set = (patch) => setPrefs((p) => ({ ...p, ...patch }));
   const [foodText, setFoodText] = useState("");
   const addFood = () => { const t = foodText.trim().toLowerCase(); if (!t) return; const hit = DISHES.flatMap((d) => d.ing.map(([k]) => k)).find((k) => k === t.replace(/\s+/g, "-") || food(k)?.name.toLowerCase().startsWith(t)); if (hit) set({ out: { ...prefs.out, foods: [...new Set([...prefs.out.foods, hit])] } }); setFoodText(""); };
   const steps = [
-    { t: "Anything to leave out?", sub: "These never appear, including inside sauces and spice mixes.", body: (<>
+    { t: "Anything to leave out?", sub: "These never appear. Where only some brands carry one, the dish says to check the label.", body: (<>
       <div className="sm-chips">{ALLERGENS.map(([id, l]) => <Chip key={id} on={prefs.out.allergens.includes(id)} onClick={() => set({ out: { ...prefs.out, allergens: toggle(prefs.out.allergens, id) } })}>{l}</Chip>)}
         <Chip on={prefs.out.noPork} onClick={() => set({ out: { ...prefs.out, noPork: !prefs.out.noPork } })}>Pork</Chip>
         <Chip on={prefs.out.noBeef} onClick={() => set({ out: { ...prefs.out, noBeef: !prefs.out.noBeef } })}>Beef</Chip></div>
@@ -83,7 +87,7 @@ function Questions({ prefs, setPrefs, onDone, onSkipAll }) {
 }
 
 function MealCard({ cell, dayIdx, slot, date, act, kept }) {
-  const d = dishById[cell.dish]; const t = tOf(cell);
+  const d = dishById[cell.dish]; const t = tOf(cell); const check = checksOf(d, cell.items, cell.name);
   return (
     <div className={"sm-meal" + (cell.state !== "auto" ? " is-" + cell.state : "")}>
       <DishTile id={cell.dish} size={72} />
@@ -91,6 +95,7 @@ function MealCard({ cell, dayIdx, slot, date, act, kept }) {
         <p className="sm-meal-slot">{dayName(date)} · {SLOT_NAME[slot]}{cell.cook === "leftover" ? " · leftover" : cell.cook === "cook" ? " · cook once" : ""}{cell.state === "kept" ? " · kept" : cell.state === "edited" ? " · edited" : ""}</p>
         <p className="sm-meal-name">{cell.name || d.name}</p>
         <p className="sm-meal-why">{cell.reason}</p>
+        {check.length > 0 && <p className="sm-small">{checkLine(check)}</p>}
         <p className="sm-meal-n">{MACROS.map(([k, l]) => `${Math.round(t[k])} g ${l.toLowerCase()}`).join(" · ")}</p>
         <div className="sm-meal-act">
           <button type="button" onClick={() => act("reroll", dayIdx, slot)} disabled={cell.state !== "auto"} aria-label={`Re-roll ${SLOT_NAME[slot]} on ${dayName(date)}`}>Re-roll</button>
@@ -157,7 +162,7 @@ export default function ShowMe({ plate, setPlate, editing, setEditing, saveRef }
     savePrefs(next); const r = reshuffle(month, next, kind); prevPrefs.current = next; setMonth(r.month,
       `${kind === "k" ? "Drinks" : kind === "s" ? "Snacks" : "Your answers"} changed: ${r.changed} slot${r.changed === 1 ? "" : "s"} re-picked${r.dropped ? `, ${r.dropped} removed` : ""}. Meals you kept or edited were left alone.`);
   };
-  const exportData = () => { const blob = new Blob([JSON.stringify({ prefs, month }, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "relish-meals.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
+  const exportData = () => { const blob = new Blob([JSON.stringify({ prefs, month, labelCheck: checkLine(monthChecks(month)) }, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "relish-meals.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
   const download = () => { const blob = new Blob([toIcs(month)], { type: "text/calendar" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "relish-meals.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); setMsg("Calendar file saved. Open it to add the month to Apple, Outlook or Google Calendar."); };
   const wipe = () => { clearAll(); setMonthState(null); setHist([]); setPrefs(loadPrefs()); setPhase("ask"); setMsg("Your answers and month were deleted from this device."); };
 
@@ -201,6 +206,7 @@ export default function ShowMe({ plate, setPlate, editing, setEditing, saveRef }
                   </div>
                 </details>))}
               {month && <details className="sm-shop"><summary>Shopping list for the month, for {month.people || 1} {(month.people || 1) === 1 ? "person" : "people"}</summary>
+                {monthChecks(month).length > 0 && <p className="sm-small">{checkLine(monthChecks(month))}</p>}
                 {shoppingList(monthItems(month), month.people || 1).map((grp) => (<div key={grp.aisle}><p className="sm-lab">{grp.title}</p><ul>{grp.lines.map((l) => <li key={l.key}>{l.name}: {l.label}</li>)}</ul></div>))}
               </details>}
               <p className="sm-small">Each meal's numbers are estimates from public food tables (USDA). Pictures are AI-made from the ingredient lists; a dish with no picture yet shows its foods. This is a menu to cook from, not a prescription.</p>

@@ -129,6 +129,15 @@ body[data-gd-on] .calm-panel { bottom: calc(8.2rem + env(safe-area-inset-bottom,
 .gd-offer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .gd-offer button { min-height: 44px; border-radius: 12px; font: inherit; cursor: pointer; }
 .gd-offer .gd-next { min-width: 0; font-size: .95rem !important; }
+/* how to read: the title stop's four choices (each a 44px target; the chosen one is marked) */
+.gd-modes { display: grid; gap: .4rem; }
+.gd-modes .gd-bubble-say { margin-bottom: .2rem; }
+.gd-modes button { min-height: 44px; border-radius: 12px; border: 2px solid var(--rl-accent); background: var(--rl-paper); color: var(--rl-ink); font: 600 .95rem/1.2 var(--rl-sans, system-ui), sans-serif; cursor: pointer; text-align: left; padding: 0 .75rem; }
+.gd-modes button[aria-pressed="true"] { background: var(--rl-accent); color: var(--rl-accent-ink, #fff); }
+.gd-modes button:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+.gd-bubble-more { font-size: .92em; opacity: .92; margin-top: .3rem; }
+.gd-reread { min-height: 44px; margin-top: .2rem; padding: 0 .4rem; border: 0; background: none; color: var(--rl-ink); font: 600 .85rem/1.2 var(--rl-sans, system-ui), sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gd-reread:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
 /* the hello flies in from the side with squash and overshoot, then hops twice to say hello (off under reduced motion) */
 @keyframes gd-fly { 0% { opacity: 0; transform: translateX(-115%) rotate(-10deg) scale(.7, 1.2); } 55% { opacity: 1; transform: translateX(7%) rotate(3deg) scale(1.08, .92); } 75% { transform: translateX(-2%) scale(.97, 1.04); } 100% { transform: none; } }
 @keyframes gd-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) scale(.96, 1.06); } 60% { transform: translateY(0) scale(1.1, .9); } }

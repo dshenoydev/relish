@@ -21,7 +21,16 @@ await c.ev(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem('
 
 // A: go to stop 4
 await c.go(B + A_ROUTE + q, 3500);
-for (let i = 0; i < 3; i++) await next(c);
+// the title is stop 1: four ways to read, and choosing one moves on to stop 2
+check("A opens on the title (stop 1)", stopOf(await count(c)), "1");
+check("title offers four ways to read", String(await c.ev(`document.querySelectorAll('.gd-modes button').length`)), "4");
+await c.ev(`[...document.querySelectorAll('.gd-modes button')].find((b) => b.textContent === 'Researcher')?.click()`);
+await sleep(1100);
+check("choosing a way moves on to stop 2", stopOf(await count(c)), "2");
+check("the choice is kept on the device", await c.ev(`localStorage.getItem('relish.guide.read')`), "research");
+await c.go(B + A_ROUTE + q, 3500);
+check("A resumes at stop 2 after the title", stopOf(await count(c)), "2");
+for (let i = 0; i < 2; i++) await next(c);
 const aTotal = (await count(c)).split(" of ")[1];
 check("A at stop 4", stopOf(await count(c)), "4");
 

@@ -26,6 +26,12 @@ import { speak as speakText, supported as voiceSupported, watchVoices, subRange 
 import "./guide.css";
 
 const MODE = "relish.guide", VOICE = "relish.guide.voice", AT = "relish.guide.at";
+// How the reader wants to read an article (Amit, 29 Dec 2026): chosen at the title stop, remembered on the device,
+// changed any time from the bar. hurry and curious show the takeaway line; learn adds the full sentence; research
+// shows the full sentence (its numbers and caveats) in place of the line.
+const READ = "relish.guide.read";
+const READ_MODES = [["hurry", "In a hurry"], ["curious", "Just curious"], ["learn", "Here to learn"], ["research", "Researcher"]];
+const TITLE_STOP = { id: "title", kind: "title", chunk: "h1", key: "h1", say: null, line: "How do you want to read this?" };
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const set = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private mode */ } };
 const SAFE = ".ar2-care, [data-gd-safe], .sf-card, .help-card";
@@ -121,6 +127,7 @@ function GuideInner() {
   const [look, setLookState] = useState(() => (typeof window === "undefined" ? { body: "cardamom", costume: "none" } : getLook()));
   const [list, setList] = useState(null);
   const [at, setAt] = useState(0);
+  const [readMode, setReadMode] = useState(() => get(READ) || "");
   const [done, setDone] = useState(false);
   const [paused, setPaused] = useState(false);
   const [calm, setCalm] = useState(0);
@@ -155,7 +162,9 @@ function GuideInner() {
     firstMove.current = true; spot.current = null; resumed.current = false;
     loadSteps(pathname).then((l) => {
       if (!live) return;
-      const ok = l && l.stops?.length ? { ...l, all: l.stops } : null;
+      // an article opens on its title: the title is stop 1 and the total grows by one
+      const stops = l?.stops?.length ? (pathname.startsWith("/articles/") ? [TITLE_STOP, ...l.stops] : l.stops) : null;
+      const ok = stops ? { ...l, stops, all: stops } : null;
       let start = 0;
       try { const s = JSON.parse(get(AT) || "{}")[pathname]; if (ok && s > 0 && s < ok.stops.length) { start = s; resumed.current = true; } } catch { /* none */ }
       setAt(start); setList(ok ? { ...ok, path: pathname } : ok);
@@ -440,6 +449,8 @@ function GuideInner() {
     markFoldRead(s.read, true); window.dispatchEvent(new CustomEvent("rl-fold-read", { detail: s.read }));
     if (!quiet && !isStill() && sprite.current) { const r = sprite.current.getBoundingClientRect(); sparkle(r.left + scrollX + r.width / 2, r.top + scrollY + r.height * 0.35, false, "#9be37a"); }
   };
+  // choosing a way to read moves the walk on to the first stop, so the reader never has to press Next as well
+  const pickMode = (id) => { set(READ, id); setReadMode(id); go(at + 1); };
   const go = (i) => {
     if (!stops.length) return;
     move.current?.finish();                                  // Next always answers at once
@@ -529,7 +540,22 @@ function GuideInner() {
           </div>
           <div ref={bubble} className={"gd-bubble" + (tucked ? " is-tucked" : "")}>
             {label && <p className="gd-bubble-label">{label}</p>}
-            <p className="gd-bubble-say">{view.line}</p>
+            {view.stop.kind === "title" ? (
+              <div className="gd-modes" role="group" aria-label="How do you want to read this?">
+                <p className="gd-bubble-say">How do you want to read this?</p>
+                {READ_MODES.map(([id, label]) => (
+                  <button key={id} type="button" aria-pressed={readMode === id} onClick={() => pickMode(id)}>{label}</button>
+                ))}
+              </div>
+            ) : (
+              <p className="gd-bubble-say">{readMode === "research" && view.stop.say ? view.stop.say : view.line}</p>
+            )}
+            {view.stop.kind !== "title" && readMode === "learn" && view.stop.say && <p className="gd-bubble-more">{view.stop.say}</p>}
+            {view.stop.kind !== "title" && list?.stops?.[0]?.kind === "title" && (
+              <button type="button" className="gd-reread" onClick={() => { setDone(false); setAt(0); }}>
+                Reading: {READ_MODES.find(([id]) => id === readMode)?.[1] || "not chosen"} · change
+              </button>
+            )}
             {extra && <p className="gd-bubble-extra">{extra}</p>}
             {voiceSupported() && (
               <button type="button" className="gd-voice" aria-pressed={voice} onClick={() => { setVoice(!voice); setChoosing(false); }} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>

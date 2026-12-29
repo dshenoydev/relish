@@ -150,7 +150,13 @@ function GuideInner() {
   const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]), auraAt = useRef(null);
   const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
 
-  const setMode = (m) => { set(MODE, m); setModeState(m); };
+  const setMode = (m) => { set(MODE, m); setModeState(m); window.dispatchEvent(new CustomEvent("relish-guide-mode", { detail: m })); };
+  // the reading switch (src/modes) turns the walk on and off from outside
+  useEffect(() => {
+    const on = (e) => { set(MODE, e.detail); setModeState(e.detail); setPaused(false); };
+    window.addEventListener("relish-guide-set", on);
+    return () => window.removeEventListener("relish-guide-set", on);
+  }, []);
   const setVoice = (v) => { set(VOICE, v ? "1" : null); setVoiceState(v); if (!v) { window.speechSynthesis?.cancel(); setChoosing(false); } };
   const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
   const clearTimers = () => { timers.current.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers.current = []; };
@@ -472,7 +478,7 @@ function GuideInner() {
     el.animate([{ transform: "translate(-50%, 0)", opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px), ${dy}px)`, opacity: 0 }], { duration: 900, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => el.remove();
   };
   // choosing a way to read moves the walk on to the first stop, so the reader never has to press Next as well
-  const pickMode = (id) => { set(READ, id); setReadMode(id); go(at + 1); };
+  const pickMode = (id) => { set(READ, id); setReadMode(id); window.dispatchEvent(new Event("relish-guide-read")); go(at + 1); };
   const go = (i) => {
     if (!stops.length) return;
     move.current?.finish();                                  // Next always answers at once

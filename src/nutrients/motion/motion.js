@@ -1,9 +1,14 @@
 // Shared, DOM-free helpers for moving structures. Coordinates arrive as base64 16-bit integers in hundredths of an
 // angstrom (1 angstrom = a ten-billionth of a metre), frames x points x 3; points are the residues' CA atoms, then ions.
-export function decodeFrames(d) {
-  const bin = atob(d.coords), bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const view = new DataView(bytes.buffer), per = (d.residues.length + d.ions.length) * 3, n = bytes.length / 2 / per;
+// d.coords is either an object {file, shape, dtype, scale}: the bytes are in `buf` (an ArrayBuffer of that file), or,
+// for older data, a base64 string holding the same bytes.
+export function decodeFrames(d, buf) {
+  let bytes;
+  if (typeof d.coords === "string") { const bin = atob(d.coords); bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); }
+  else { if (!buf) throw new Error("coordinate file not loaded"); bytes = new Uint8Array(buf); }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), per = (d.residues.length + d.ions.length) * 3, n = bytes.length / 2 / per;
+  if (typeof d.coords === "object" && (d.coords.dtype !== "int16" || d.coords.shape?.[1] * 3 !== per || d.coords.shape?.[0] !== d.times.length))
+    throw new Error("coordinate file shape does not match the index");
   if (!Number.isInteger(n) || n !== d.times.length) throw new Error("coordinates do not match the frame count");
   const frames = [];
   for (let f = 0; f < n; f++) { const a = new Float32Array(per); for (let k = 0; k < per; k++) a[k] = view.getInt16((f * per + k) * 2, true) / 100; frames.push(a); }

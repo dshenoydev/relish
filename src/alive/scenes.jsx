@@ -72,7 +72,7 @@ export function BallScene({ on, loop, run, set, size = "intro" }) {
             style={{ "--al-dia": v.d / 100, "--al-d": `${n * 130}ms`, "--al-hue": (n * 47) % 360 }}>
             {v.short && <span className="al-ball-note"><Pct rec={PCT[i === 3 && food[v.id] ? food[v.id].rec : `i-${v.id}`]} /></span>}
             <span className="al-ball-slot"><span className="al-ball"><span className="al-face" aria-hidden="true" /></span></span>
-            <span className="al-ball-l"><b>{v.sym}</b><small>{v.text}</small></span>
+            <span className="al-ball-l"><b>{v.sym}</b> <small>{v.text}</small></span>
           </li>
         ))}
       </ul>

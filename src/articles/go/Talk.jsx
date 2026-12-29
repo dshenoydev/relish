@@ -73,7 +73,6 @@ export function TalkEnd({ a }) {
             ? <a className="rl-btn" href={BOOKING} target="_blank" rel="noopener noreferrer">Open {first}'s booking page <Icon name="external" size={15} /></a>
             : <><span className="rl-btn is-off" aria-disabled="true">Open {first}'s booking page</span><Placeholder /></>}
           <p className="go-fine"><b>What is sent:</b> nothing, unless you send it. The button opens {first}'s page in a new tab. Relish passes on no name, no note, and not which article you read.</p>
-          {D.fineprint && <p className="go-fine">{D.fineprint}</p>}
           <button type="button" className="go-mini" onClick={() => setTalk(a.slug, false)}>Not now</button>
         </section>
       ) : <TalkChoice a={a} where="end" />}

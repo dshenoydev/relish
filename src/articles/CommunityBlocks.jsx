@@ -43,7 +43,6 @@ export function DiyaBlock({ sensitive = false }) {
           {d.cta?.label && <Href href={d.cta.href} className="rl-btn">{d.cta.label}</Href>}
           {d.secondary?.label && <Href href={d.secondary.href} className="ar2-link">{d.secondary.label}</Href>}
         </div>
-        {d.fineprint && <p className="ar2-fine">{d.fineprint}</p>}
       </div>
     </section>
   );

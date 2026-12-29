@@ -188,7 +188,6 @@ function Finish({ g, result, onAgain }) {
         <aside className="pk-fin-coach">
           <p>{d.name} turns this into your own week: your kitchen, your schedule, your bad Tuesdays.</p>
           <a className="rl-btn" href={d.cta.href}>{d.cta.label}</a>
-          <small>{d.fineprint}</small>
         </aside>
       )}
       <div className="pk-fin-row">

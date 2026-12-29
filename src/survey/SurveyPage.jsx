@@ -1,6 +1,7 @@
 // /survey and /hi/survey (draft, section 2 of relish-happy-path-1222.md). One question: tap a suggested answer or type your own.
 // Text lives in strings.js; the answer box is the shared src/ui/AnswerBox.jsx; the language switch and head tags come from i18n/lang.js.
-// Below it: one optional setting, where the reader's meals come from. It is saved on the device only and changes the tailored advice.
+// Below it: three optional questions (where meals come from, how often you cook, what you cook with). They are saved on the device
+// only and change the tailored advice. English only for now; hidden on /hi/survey until translated.
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import TopBar from "../ui/TopBar.jsx";
@@ -9,7 +10,8 @@ import AnswerBox from "../ui/AnswerBox.jsx";
 import { S } from "./strings.js";
 import { langOf, otherLangPath, pick, useLangHead } from "../i18n/lang.js";
 import { SITUATIONS, SURVEY_SETTING } from "../tailor/situations.js";
-import { setSituation, useSituation } from "../tailor/useTailor.js";
+import { setSituation, setProfileField, useProfile } from "../tailor/useTailor.js";
+import { readProfile } from "../tailor/profile.js";
 import "./survey.css";
 
 export default function SurveyPage() {
@@ -17,13 +19,22 @@ export default function SurveyPage() {
   const lang = langOf(pathname);
   const t = pick(S, lang);
   const [answer, setAnswer] = useState(null);
-  const situation = useSituation();
+  const profile = useProfile();
   const [cleared, setCleared] = useState(false);
   useLangHead(lang, pathname);
   const line = answer ? (answer.typed ? t.typed.result : t.result[answer.id]) : null;
   const sv = S.en.setting; // English until a fluent reader translates the setting
   const choose = (id) => { setCleared(false); setSituation(id); };
   const clear = () => { setSituation(null); setCleared(true); };
+  const toggleEquip = (id) => {
+    setCleared(false);
+    const now = readProfile(window.localStorage).equipment || [];
+    let next;
+    if (id === "none") next = now.includes("none") ? [] : ["none"];
+    else next = now.includes(id) ? now.filter((x) => x !== id) : [...now.filter((x) => x !== "none"), id];
+    setProfileField("equipment", next.length ? next : null);
+  };
+  const equipOn = (id) => (profile.equipment || []).includes(id);
   return (
     <div className={"rl-page sv-page" + (lang === "hi" ? " is-hi" : "")} lang={lang}>
       <TopBar here="/survey" />
@@ -44,15 +55,38 @@ export default function SurveyPage() {
             <ul className="sv-setting-list">
               {SURVEY_SETTING.map((id) => (
                 <li key={id}>
-                  <button type="button" className="rl-btn" aria-pressed={situation === id} onClick={() => choose(id)}>
+                  <button type="button" className="rl-btn" aria-pressed={profile.situation === id} onClick={() => choose(id)}>
                     {SITUATIONS[id].answer}
                   </button>
                 </li>
               ))}
             </ul>
-            <button type="button" className="rl-btn" aria-pressed={situation === null} onClick={clear}>{sv.skip}</button>
+
+            <h2 className="sv-setting-q">{sv.cooksQ}</h2>
+            <ul className="sv-setting-list">
+              {sv.cooks.map(([id, label]) => (
+                <li key={id}>
+                  <button type="button" className="rl-btn" aria-pressed={profile.cooks === id} onClick={() => { setCleared(false); setProfileField("cooks", id); }}>
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <h2 className="sv-setting-q">{sv.equipQ}</h2>
+            <ul className="sv-setting-list">
+              {sv.equip.map(([id, label]) => (
+                <li key={id}>
+                  <button type="button" className="rl-btn" aria-pressed={equipOn(id)} onClick={() => toggleEquip(id)}>
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <button type="button" className="rl-btn" aria-pressed={profile.situation === null && !profile.cooks && !profile.equipment} onClick={() => { clear(); setProfileField("cooks", null); setProfileField("equipment", null); }}>{sv.skip}</button>
             <p className="sv-setting-note" aria-live="polite">
-              {cleared ? sv.cleared : situation ? sv.saved : ""}
+              {cleared ? sv.cleared : profile.situation || profile.cooks || profile.equipment ? sv.saved : ""}
             </p>
           </section>
         )}

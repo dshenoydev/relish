@@ -28,8 +28,29 @@ export function useSituation() {
 
 /** Save the reader's situation on this device (null = not sure), and tell every open block. */
 export function setSituation(situationId) {
-  writeProfile(store(), { situation: situationId });
+  setProfileField("situation", situationId);
+}
+
+/** Set one survey answer ("situation", "cooks" or "equipment") on this device, keeping the others. */
+export function setProfileField(key, value) {
+  const current = readProfile(store());
+  writeProfile(store(), { ...current, [key]: value });
   window.dispatchEvent(new Event(TAILOR_EVENT));
+}
+
+/** The whole saved profile (each answer null when not sure). Updates live. */
+export function useProfile() {
+  const [p, setP] = useState(() => readProfile(store()));
+  useEffect(() => {
+    const sync = () => setP(readProfile(store()));
+    window.addEventListener(TAILOR_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(TAILOR_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+  return p;
 }
 
 /** For one article: returns pick(path, defaultText) -> { text, default, reason, situation }. */

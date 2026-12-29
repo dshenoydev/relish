@@ -19,6 +19,7 @@ import { plan, run, pictures, dipWord, sparkle, burst, popNumber, nearStart } fr
 import { paintMark } from "./mark.js";
 import { paintAura, clearAura, auraLook } from "./aura.js";
 import CHEER from "./cheer.json";
+import PERSONALITY from "./personality.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden, earn } from "../insights/nourish.js";
 import VoiceChooser from "./VoiceChooser.jsx";
@@ -112,8 +113,10 @@ function dimAround(chunk) {
 }
 /** One encouragement line for a moment, never one of the last few used. */
 const recent = [];
-function cheerFor(kind, quiet) {
-  const bank = quiet ? (CHEER.quiet[kind] || []) : (CHEER[kind] || []);
+// each skin has its own voice (src/guide/personality.json): its lines come first, the shared lines after; quiet pages use the shared quiet set only
+function cheerFor(kind, quiet, body) {
+  const mine = quiet ? [] : (PERSONALITY[body]?.lines?.[kind] || []);
+  const bank = quiet ? (CHEER.quiet[kind] || []) : [...mine, ...(CHEER[kind] || [])];
   const fresh = bank.filter((x) => !recent.includes(x));
   const pick = (fresh.length ? fresh : bank)[Math.floor(Math.random() * (fresh.length || bank.length))];
   if (pick) { recent.push(pick); if (recent.length > 6) recent.shift(); }
@@ -364,7 +367,7 @@ function GuideInner() {
     const n = stops.length, i = stops.indexOf(view.stop), words = (view.chunk.innerText || "").split(/\s+/).length;
     const moment = i === 0 && !resumed.current && visited.current.size === 0 ? "start" : resumed.current && visited.current.size === 0 ? "back"
       : i === Math.floor(n / 2) && n > 5 ? "half" : view.stop.kind === "part" && words > 150 ? "long" : "";
-    setExtra(moment && !view.stop.safe ? cheerFor(moment, quiet) : "");
+    setExtra(moment && !view.stop.safe ? cheerFor(moment, quiet, look.body) : "");
     const still = isStill();
     // speak the sentence: mouth opens and closes with each word, the spoken word is lit on the page
     const sayIt = () => {
@@ -475,7 +478,7 @@ function GuideInner() {
       setDone(true);
       const careLast = !!stop?.safe;
       // the care message keeps the screen: no cheer and no "well done" over a helpline
-      if (!careLast) setExtra(cheerFor("finish", quiet));
+      if (!careLast) setExtra(cheerFor("finish", quiet, look.body));
       if (!quiet && !careLast && !isStill()) { setPose("cheer"); later(() => setPose("idle"), 1600); }
       window.dispatchEvent(new CustomEvent("relish-guide-done", { detail: { page: list.page, visited: [...visited.current] } }));
       return;

@@ -20,19 +20,14 @@ export default function VoiceChooser({ voices, onVoices, onHear, onClose }) {
   return (
     <section ref={box} tabIndex={-1} className="gd-vc" role="dialog" aria-label="Reading voice" data-no-gloss>
       <p className="gd-vc-h">Reading voice</p>
-      {voices.length === 0
-        ? <p className="gd-vc-note">Looking for voices on your device…</p>
-        : list.length === 0
-          ? <p className="gd-vc-note">Your device has no voice for this page's language.</p>
-          : (
-            <label className="gd-vc-row">
-              <span>Voice</span>
-              <select value={pick && list.some((v) => v.voiceURI === pick) ? pick : ""} onChange={(e) => change(e.target.value)}>
-                <option value="">Best for this page{now ? ` (${label(now)})` : ""}</option>
-                {list.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{label(v)}</option>)}
-              </select>
-            </label>
-          )}
+      <label className="gd-vc-row">
+        <span>Voice</span>
+        <select value={pick && list.some((v) => v.voiceURI === pick) ? pick : ""} onChange={(e) => change(e.target.value)}>
+          <option value="">Relish voice (AI, recorded){now ? `, else ${label(now)}` : ""}</option>
+          {list.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{label(v)}</option>)}
+        </select>
+      </label>
+      {voices.length > 0 && list.length === 0 && <p className="gd-vc-note">Your device has no voice for this page's language.</p>}
       <div className="gd-vc-row">
         <span>Speed</span>
         <div className="gd-vc-seg" role="radiogroup" aria-label="Speed">
@@ -40,7 +35,7 @@ export default function VoiceChooser({ voices, onVoices, onHear, onClose }) {
         </div>
       </div>
       <div className="gd-vc-end">
-        <p className="gd-vc-note">An AI voice from your device, not a person.</p>
+        <p className="gd-vc-note">AI voices, not a person. Voices on the list come from your device.</p>
         <button type="button" className="gd-vc-hear" onClick={onHear}>Hear it</button>
         <button type="button" onClick={onClose}>Done</button>
       </div>

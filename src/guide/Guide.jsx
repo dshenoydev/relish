@@ -11,7 +11,7 @@ import { useTurn, onTurn, holderNow } from "../ui/turns.js";
 import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
-import { loadSteps } from "./steps.js";
+import { loadSteps, stepsKey } from "./steps.js";
 import Sprite, { META_OF } from "./Sprite.jsx";
 import Look from "./Look.jsx";
 import { getLook, LOOK_EVENT } from "./look.js";
@@ -375,7 +375,7 @@ function GuideInner() {
       const same = whole && whole.toString() === view.sentence;
       let t = 0;
       return speakText(view.sentence, {
-        voices, calm: !!view.stop.safe,
+        voices, calm: !!view.stop.safe, page: stepsKey(pathname).join("/"),
         onstart: () => setSpeaking(true),
         onend: () => { setSpeaking(false); clearTimeout(t); setPose("idle"); window.CSS?.highlights?.delete("gd-word"); },
         onword: (i, len) => {

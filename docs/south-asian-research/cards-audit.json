@@ -1,0 +1,317 @@
+[
+  {
+    "id": "audit-1",
+    "title": "Dal is not short of leucine",
+    "tendency": "In Indian Food Composition Tables 2017 (6 regions of India per food), every dal listed has more leucine per gram of protein than the WHO adult requirement pattern of 59 mg/g.",
+    "verdict": "not supported",
+    "population": "Indian Food Composition Tables 2017 (National Institute of Nutrition, Hyderabad): raw pulses sampled from 6 regions of India per food; WHO/FAO/UNU 2007 adult requirement pattern.",
+    "measure": "Amino acids as g per 100 g protein (IFCT Table 8), times 10 = mg/g protein, compared with the WHO adult requirement pattern (Table 49). Arithmetic, leucine mg/g protein (percent of 59): lentil dal 7.10x10 = 71.0 (120%); red gram (toor) dal 67.3 (114%); Bengal gram (chana) dal 69.1 (117%); black gram (urad) dal 79.3 (134%); green gram (moong) dal 79.0 (134%).",
+    "number": "Leucine 67-79 mg per g protein in five dals vs 59 mg/g adult pattern (114-134%)",
+    "source": {
+      "cite": "Longvah et al. 2017 Indian Food Composition Tables (NIN/ICMR), Table 8; WHO/FAO/UNU 2007 TRS 935, Table 49",
+      "title": "Indian Food Composition Tables 2017; Protein and amino acid requirements in human nutrition",
+      "doi": "",
+      "pmid": "18330140",
+      "url": "https://nin.res.in/ebooks/IFCT2017.pdf",
+      "read": "FULL",
+      "quote": "B013 Lentil dal (Lens culinaris) 6 1.93+-0.32 3.74+-0.91 7.10+-0.86 6.12+-0.71 0.54+-0.19 0.55+-0.07 [His Ile Leu Lys Met Cys]"
+    },
+    "also": [
+      {"cite": "WHO TRS 935 (2007) p.245 Table 49 row: 'Leucine 39 59' (mg/kg/day, mg/g protein) - adult requirement", "url": "https://iris.who.int/handle/10665/43411", "read": "FULL (page text extracted from PDF copy at lenews.ch/wp-content/uploads/2017/03/WHO_TRS_935_eng_Protein.pdf)"},
+      {"cite": "Feedipedia lentil seeds table lists leucine ~7.6% of protein (seen only in a search snippet, headers unclear)", "url": "https://feedipedia.review.fao.org/node/12248", "read": "NOT READ"}
+    ],
+    "caveat": "Values are for raw dal and a chemical score only: digestibility, cooking losses and anti-nutrients are not included. Leucine per gram of protein is high, but a serving of dal is dilute in protein, so total leucine per meal is a different question (about 1.5-1.9 g leucine per 100 g RAW dal, from protein 21.7-24.4 g/100 g times the leucine share). The origin of the 'dal lacks leucine' idea was not found; it may be a garbling of 'pulses are short of methionine' (inference, not sourced).",
+    "food_link": "Dal is a good leucine source relative to what the body needs per gram of protein; it is not the amino acid to worry about when planning a plate.",
+    "terms": [
+      {"term": "leucine", "plain": "One of nine amino acids your body cannot make. Muscle builds with it, and it acts as a signal that 'protein has arrived'."},
+      {"term": "amino acid", "plain": "A small building block. Proteins are long chains of 20 kinds of these."},
+      {"term": "requirement pattern", "plain": "How many mg of each essential amino acid you need per gram of protein eaten, set by an expert panel."},
+      {"term": "IFCT", "plain": "Indian Food Composition Tables: India's national lab-measured food nutrient book."}
+    ],
+    "nutrients": ["protein"],
+    "tags": ["hypothesis-H1", "amino-acids", "dal", "audit"]
+  },
+  {
+    "id": "audit-2",
+    "title": "What dal really runs short of: sulfur amino acids",
+    "tendency": "In IFCT 2017 raw-dal data, the methionine plus cystine (sulfur amino acids) content is 50-89% of the WHO adult pattern of 22 mg/g protein, so this, not leucine, is the limiting amino acid.",
+    "verdict": "supported",
+    "population": "IFCT 2017, raw dals, 6 regions of India per food; WHO 2007 adult pattern.",
+    "measure": "Met + Cys (g/100 g protein x 10) vs 22 mg/g. Lentil dal: (0.54+0.55)x10 = 10.9 = 50%. Red gram dal: (0.87+0.67)x10 = 15.4 = 70%. Green gram dal: (1.05+0.43)x10 = 14.8 = 67%. Black gram dal: (1.31+0.49)x10 = 18.0 = 82%. Bengal gram dal: (1.12+0.84)x10 = 19.6 = 89%.",
+    "number": "10.9 to 19.6 mg/g protein vs 22 mg/g (50-89%)",
+    "source": {
+      "cite": "Longvah et al. 2017 Indian Food Composition Tables, Table 8; WHO/FAO/UNU 2007 TRS 935 Table 49",
+      "title": "Indian Food Composition Tables 2017",
+      "doi": "",
+      "pmid": "18330140",
+      "url": "https://nin.res.in/ebooks/IFCT2017.pdf",
+      "read": "FULL",
+      "quote": "Methionine + cysteine 15 22"
+    },
+    "also": [
+      {"cite": "Frontiers lentil review (PMC9016278) states lentil proteins are low in sulfur amino acids; read through a page-digest tool, so SUMMARY", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9016278", "read": "SUMMARY"}
+    ],
+    "caveat": "Acid hydrolysis in the lab partly destroys methionine and cystine, so measured sulfur amino acids can read low; the true gap may be smaller. Chemical score, not digestibility-corrected.",
+    "food_link": "Cereals (wheat, rice) carry plenty of sulfur amino acids, which is why dal-with-roti or dal-with-rice fits together.",
+    "terms": [
+      {"term": "sulfur amino acids", "plain": "Methionine and cysteine, the two amino acids that contain a sulfur atom."},
+      {"term": "limiting amino acid", "plain": "The essential amino acid present in the smallest amount compared with need; it caps how well the whole protein is used."}
+    ],
+    "nutrients": ["protein"],
+    "tags": ["amino-acids", "dal", "audit"]
+  },
+  {
+    "id": "audit-3",
+    "title": "Cereal plus dal fills each other's gaps (arithmetic)",
+    "tendency": "In IFCT 2017 data, whole-wheat atta is short of lysine (54% of WHO pattern) and dal is short of sulfur amino acids; equal-protein amounts of lentil dal and atta reach 95% of lysine and 116% of sulfur amino acids.",
+    "verdict": "supported",
+    "population": "IFCT 2017 lentil dal (B013) and wheat flour atta (A019), raw, 6 regions each.",
+    "measure": "Atta: Lys 2.42x10 = 24.2 mg/g (54% of 45); Met+Cys (1.77+2.24)x10 = 40.1 (182% of 22). Lentil dal: Lys 61.2 (136%); Met+Cys 10.9 (50%). Mix with equal protein from each (average): Lys (61.2+24.2)/2 = 42.7 = 95%; Met+Cys (10.9+40.1)/2 = 25.5 = 116%; Leu (71.0+61.3)/2 = 66.2 = 112%.",
+    "number": "Equal-protein mix: lysine 95%, sulfur amino acids 116%, leucine 112% of WHO adult pattern",
+    "source": {
+      "cite": "Longvah et al. 2017 Indian Food Composition Tables, Table 8 (rows A019, B013)",
+      "title": "Indian Food Composition Tables 2017",
+      "doi": "",
+      "pmid": "",
+      "url": "https://nin.res.in/ebooks/IFCT2017.pdf",
+      "read": "FULL",
+      "quote": "A019 Wheat flour, atta (Triticum aestivum) 6 2.56 3.78 6.13 2.42 1.77 2.24"
+    },
+    "also": [],
+    "caveat": "A real plate is rarely 50:50 by protein; the 1:1 mix is an illustration of the principle, not a recommended ratio. Digestibility not applied; the mix is a calculation, not a feeding study.",
+    "food_link": "A grain and a pulse in the same day (or meal) is the old pairing; the table shows why it works.",
+    "terms": [
+      {"term": "complementary proteins", "plain": "Two foods whose weak spots are different amino acids, so together they cover more."},
+      {"term": "atta", "plain": "Whole-wheat flour used for roti and chapati."}
+    ],
+    "nutrients": ["protein"],
+    "tags": ["amino-acids", "dal", "audit"]
+  },
+  {
+    "id": "audit-4",
+    "title": "Leucine varies by dal type and by study, so 'always enough' is too strong",
+    "tendency": "A review table of cultivated lentil lists leucine at 5.21-7.72 g/100 g protein (52-77 mg/g), a range that straddles the WHO adult 59 mg/g.",
+    "verdict": "mixed",
+    "population": "Cultivated lentil (Lens culinaris), values compiled from Sayeed and Njaa 1985, Shekib et al. 1986 and Kahraman 2018 in a 2022 review.",
+    "measure": "Review table, g per 100 g protein. Leu 5.21-7.72; Met 0.90-2.23; Cys 0.60-1.62. Arithmetic: 52.1/59 = 88% at the low end, 77.2/59 = 131% at the high end; Met+Cys 15.0-38.5 mg/g vs 22.",
+    "number": "Leucine 52-77 mg/g protein (88-131% of 59)",
+    "source": {
+      "cite": "Frontiers in Plant Science 2022 lentil review (Table 2)",
+      "title": "Lentil (review, Frontiers in Plant Science 2022)",
+      "doi": "10.3389/fpls.2022.869713",
+      "pmid": "",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9016278",
+      "read": "SUMMARY",
+      "quote": "Leu 5.21-7.72"
+    },
+    "also": [],
+    "caveat": "Read only through a page-digest tool (a summary, not verbatim). It is a secondary compilation of old papers; I did not open the three primary studies. The same page also says 'all essential amino acids except Lys are deficient in lentils', which contradicts its own Table 2 and IFCT; I treat that sentence as unreliable. IFCT (audit-1) is the primary measurement for Indian pulses.",
+    "food_link": "Leucine is probably fine across ordinary dals, but variety and growing conditions change the numbers; the stronger, consistent shortfall is the sulfur amino acids.",
+    "terms": [
+      {"term": "secondary source", "plain": "A review that collects other people's results, as opposed to the lab that measured them."}
+    ],
+    "nutrients": ["protein"],
+    "tags": ["amino-acids", "dal", "audit", "digest-read"]
+  },
+  {
+    "id": "audit-5",
+    "title": "Low vitamin D is common in South Asian study samples, but the figure depends on the cutoff",
+    "tendency": "Across 65 mostly cross-sectional studies (44,717 adults, 5 South Asian countries, 2001-2019), the pooled share below 20 ng/mL (50 nmol/L) was 68%.",
+    "verdict": "mixed",
+    "population": "Adults 18+, India (39 studies, 38,672 people), Pakistan (18), Bangladesh (5), Nepal (2), Sri Lanka (1); 35 of 65 studies hospital-based; 59 of 65 gave no socioeconomic status.",
+    "measure": "Random-effects pooled prevalence of serum 25-hydroxyvitamin D below 20 ng/mL (Endocrine Society cut-off); weighted mean 19.15 ng/mL. India 67% (61-73), Pakistan 73% (63-83), Bangladesh 67% (50-83), Nepal 57%, Sri Lanka 48% (one study).",
+    "number": "68% (95% CI 64-72%), I-squared 98%",
+    "source": {
+      "cite": "Badhan et al. 2021 BMC Public Health (systematic review of South Asian adults)",
+      "title": "High prevalence of vitamin D deficiency among the South Asian adults: a systematic review and meta-analysis",
+      "doi": "10.1186/s12889-021-11888-1",
+      "pmid": "34627207",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501935/",
+      "read": "FULL",
+      "quote": "the pooled prevalence of deficiency was 68% [95% CI: 64 to 72%] with significant heterogeneity"
+    },
+    "also": [
+      {"cite": "Same paper: individual studies' prevalence ranged 17-99% and mean level 4.7-32 ng/mL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501935/", "read": "FULL"}
+    ],
+    "caveat": "A pooled number with I-squared 98% means the studies disagree hugely; the pool is not one population. Hospital samples, mixed assays (RIA, ELISA, CLIA...), and a 20 ng/mL cutoff that the US Institute of Medicine would call 'inadequate' rather than 'deficient' (see audit-6). No study from Bhutan, Maldives or Afghanistan. Authors report funnel-plot asymmetry (publication bias) though Egger's test was not significant. The author-listed explanations (clothing, indoor time, skin colour) are hypotheses; the paper did not test them.",
+    "food_link": "Few foods carry much vitamin D; if you are curious about your own level, ask a clinician or pharmacist about a test and about supplements.",
+    "terms": [
+      {"term": "25-hydroxyvitamin D", "plain": "The form of vitamin D measured in blood; it shows how much you have stored."},
+      {"term": "meta-analysis", "plain": "A study that pools the numbers of many earlier studies."},
+      {"term": "heterogeneity (I-squared)", "plain": "How much the pooled studies disagree; 98% means almost all the spread is real difference between studies, not chance."},
+      {"term": "ng/mL and nmol/L", "plain": "Two units for the same blood level; multiply ng/mL by about 2.5 to get nmol/L."}
+    ],
+    "nutrients": ["vitaminD"],
+    "tags": ["hypothesis-H2", "vitaminD", "south-asia", "audit"]
+  },
+  {
+    "id": "audit-6",
+    "title": "Same blood levels, different 'deficiency' rate: the cutoff decides",
+    "tendency": "In 42 indoor hospital staff in Kolkata, 81% were below 20 ng/mL but only 33% below 12 ng/mL.",
+    "verdict": "supported",
+    "population": "Indoor controls (faculty doctors, nurses, dieticians; mean age 30.9, 22 of 42 male) and 128 outdoor workers with type 2 diabetes (mean age 50.1, 95% male), Kolkata, India, blood drawn December 2019.",
+    "measure": "Cureus Table 2 counts: indoor sufficient (>=20 ng/mL) 8 (19.05%), insufficient (12-19.99) 20 (47.62%), deficient (<12) 14 (33.33%); 8+20+14 = 42. So below 20 ng/mL = 100-19.05 = 80.95%. Outdoor: 73+52+3 = 128; below 20 = 100-57.03 = 42.97%.",
+    "number": "Indoor: 81% below 20 ng/mL vs 33% below 12 ng/mL (same 42 people)",
+    "source": {
+      "cite": "Goswami et al. 2022 Cureus",
+      "title": "Absence of Vitamin D Deficiency Among Outdoor Workers With Type 2 Diabetes Mellitus in Southern West Bengal, India",
+      "doi": "10.7759/cureus.22107",
+      "pmid": "35308667",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8920821/",
+      "read": "FULL",
+      "quote": "The mean serum 25(OH)D of indoor controls was significantly lower at 16.67 \u00b1 9.82 ng/mL (p = 0.003), with 33.33% being vitamin D deficient."
+    },
+    "also": [
+      {"cite": "Badhan 2021 used <20 ng/mL as 'deficiency' (Endocrine Society); this paper used IOM: <12 deficient, 12-20 insufficient", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501935/", "read": "FULL"}
+    ],
+    "caveat": "Small, unmatched groups (controls younger, no diabetes, hospital staff). The point is the arithmetic of cutoffs, not the prevalence in any population. Which cutoff is medically right is argued by guideline bodies; I did not read those guidelines here.",
+    "food_link": "When you see a 'percent deficient' headline, ask which line they drew; a stricter line gives a smaller number from the same blood tests.",
+    "terms": [
+      {"term": "Institute of Medicine cut-offs", "plain": "A US expert panel's lines: under 12 ng/mL is deficient, 12-20 inadequate for some, 20 and above adequate for most."},
+      {"term": "Endocrine Society cut-off", "plain": "A different panel that calls under 20 ng/mL deficient, which makes the percentage look bigger."}
+    ],
+    "nutrients": ["vitaminD"],
+    "tags": ["hypothesis-H2", "vitaminD", "method", "audit"]
+  },
+  {
+    "id": "audit-7",
+    "title": "Working indoors goes with lower vitamin D than working outdoors (Delhi, Kolkata)",
+    "tendency": "In 573 outdoor workers vs 72 bank employees in Delhi, indoor workers had lower mean 25(OH)D; the same direction held in Kolkata (n=128 outdoor vs 42 indoor).",
+    "verdict": "supported",
+    "population": "Delhi: hawkers 144, auto-rickshaw drivers 113, rickshaw pullers 49, fuel-station attendants 84, gardeners 96, traffic police 87 vs bank employees 72 (summer and winter). Kolkata: as in audit-6.",
+    "measure": "Serum 25(OH)D. Delhi means: outdoors 44.8 +- 19.6 nmol/L (about 17.9 ng/mL) vs indoors 30.6 +- 23.2 nmol/L (about 12.2 ng/mL); 77.5% of outdoors were not below 30 nmol/L, i.e. 22.5% were. Kolkata means: 21.79 vs 16.67 ng/mL (p=0.003).",
+    "number": "Delhi indoor bank staff 30.6 vs outdoor 44.8 nmol/L; Kolkata 16.67 vs 21.79 ng/mL",
+    "source": {
+      "cite": "Dharmshaktu et al. 2019 Clin Endocrinol",
+      "title": "Absence of vitamin D deficiency among common outdoor workers in Delhi",
+      "doi": "10.1111/cen.14012",
+      "pmid": "31087795",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31087795/",
+      "read": "ABSTRACT",
+      "quote": "The mean serum 25(OH)D (30.6 \u00b1 23.2 nmol/L) of indoors though lower by 12.7 nmol/L than outdoors was above the cut-off of VDD."
+    },
+    "also": [
+      {"cite": "Goswami et al. 2022 Cureus, indoor vs outdoor, Kolkata (full text read)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8920821/", "read": "FULL"},
+      {"cite": "Goswami et al. 2000 AJCN Delhi: 'All groups except one with maximum direct sunlight exposure had subnormal concentrations of 25(OH)D.'", "url": "https://pubmed.ncbi.nlm.nih.gov/10919943/", "read": "ABSTRACT"}
+    ],
+    "caveat": "Only the abstract of the Delhi paper was read. Its stated difference (12.7 nmol/L) does not equal the subtraction of the two means it gives (44.8-30.6 = 14.2), possibly an adjusted figure; I report it as stated. Bank staff are a small comparison group (n=72). Neither study is specifically 'desk workers in suburbs', and the Delhi authors' own headline is that most OUTDOOR workers were NOT deficient by the IOM line, and even indoors the mean sat above the 30 nmol/L line. Indoor mean 30.6 nmol/L sits right at that line.",
+    "food_link": "Time outdoors in daylight is where most vitamin D comes from; for office days, ask a clinician or pharmacist whether a test or supplement makes sense for you.",
+    "terms": [
+      {"term": "UVB", "plain": "The part of sunlight that lets skin make vitamin D; glass and clouds block much of it."},
+      {"term": "iPTH", "plain": "Intact parathyroid hormone; it rises when vitamin D is low, so doctors use it as a body-side check on the blood test."}
+    ],
+    "nutrients": ["vitaminD"],
+    "tags": ["hypothesis-H2", "vitaminD", "occupation", "audit"]
+  },
+  {
+    "id": "audit-8",
+    "title": "'Suburban living' as a vitamin D risk: nothing found",
+    "tendency": "None of the sources read here compared suburban with city or rural living in South Asian adults, so that part of the idea is not supported by what was read.",
+    "verdict": "not supported",
+    "population": "Not applicable (no study found). The meta-analysis tagged 25 studies urban, 3 rural, 11 both, 26 unstated.",
+    "measure": "Not found by: PubMed searches 'vitamin D outdoor workers indoor workers India', 'vitamin D sunlight exposure occupation farmers office workers' (0 hits), '25-hydroxyvitamin D indoor workers urban India sun exposure' (0 hits), and a read of the 65-study meta-analysis, which reports no urban/rural pooled result (59 of 65 gave no socioeconomic status).",
+    "number": null,
+    "source": {
+      "cite": "Badhan et al. 2021 BMC Public Health",
+      "title": "High prevalence of vitamin D deficiency among the South Asian adults: a systematic review and meta-analysis",
+      "doi": "10.1186/s12889-021-11888-1",
+      "pmid": "34627207",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501935/",
+      "read": "FULL",
+      "quote": "Most of the studies that matched our selection criteria (59out of 65) did not mention the socioeconomic conditions"
+    },
+    "also": [],
+    "caveat": "This is 'not found by these searches', not 'does not exist': PubMed search syntax with many AND terms returns zero easily, and a lifestyle idea may be tested in sources I did not search (UK ethnic-minority surveys, Indian national surveys, grey literature). 'Suburb' is also not a variable most vitamin D studies record.",
+    "food_link": "Nothing about food follows from this; wording on the site should say 'time indoors' rather than 'suburban'.",
+    "terms": [
+      {"term": "absence of evidence", "plain": "Not finding a study is different from finding a study that shows no effect."}
+    ],
+    "nutrients": ["vitaminD"],
+    "tags": ["hypothesis-H2", "negative-claim", "audit"]
+  },
+  {
+    "id": "audit-9",
+    "title": "Women's rate looks higher than men's, but the groups are not comparable",
+    "tendency": "Female-only studies pooled to 76% below 20 ng/mL (25 studies, 4,112 adults) vs 51% in male-only studies (5 studies, 1,039 adult men, all Indian).",
+    "verdict": "mixed",
+    "population": "Adults in South Asian studies 2001-2019 (see audit-5); female-only studies from India 15, Pakistan 5, Bangladesh 4, Nepal 1; male-only all Indian.",
+    "measure": "Random-effects pooled prevalence of 25(OH)D <20 ng/mL by sex of study sample. Weighted mean levels 14.68 vs 22.13 ng/mL. Mixed-sex studies 65% (35 studies, 39,566).",
+    "number": "76% (68-82) women-only vs 51% (33-71) men-only",
+    "source": {
+      "cite": "Badhan et al. 2021 BMC Public Health",
+      "title": "High prevalence of vitamin D deficiency among the South Asian adults: a systematic review and meta-analysis",
+      "doi": "10.1186/s12889-021-11888-1",
+      "pmid": "34627207",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501935/",
+      "read": "FULL",
+      "quote": "76% [95% CI: 68 to 82%] of study participants were vitamin D deficient"
+    },
+    "also": [],
+    "caveat": "The 95% intervals overlap (68-82 vs 33-71), the male pool is only 5 studies from one country, and men and women were not compared within the same study. The authors' explanation (less time outdoors, clothing) is a hypothesis in their discussion.",
+    "food_link": "Nothing in food data here; the point for the site is not to say 'women are'.",
+    "terms": [
+      {"term": "confidence interval", "plain": "A range that the true value probably sits in; overlapping ranges mean the difference might be chance."}
+    ],
+    "nutrients": ["vitaminD"],
+    "tags": ["hypothesis-H2", "sex-differences", "audit"]
+  },
+  {
+    "id": "audit-10",
+    "title": "UK South Asians over 40: dietary vitamin D is small and most do not take a supplement",
+    "tendency": "Among 8,024 UK Biobank South Asians aged 40-69, median dietary vitamin D was 1.0-3.0 micrograms a day, and 23% of men and 39% of women took a supplement.",
+    "verdict": "supported",
+    "population": "UK Biobank, Bangladeshi, Indian and Pakistani adults aged 40-69 living in the UK, n=8,024 (recruited 2006-2010).",
+    "measure": "Self-reported supplement use and diet questionnaire. By group: 22% of Bangladeshis, 32% of Indians, 25% of Pakistanis took a vitamin D supplement. Blood vitamin D was not the outcome.",
+    "number": "23% of men, 39% of women used a vitamin D supplement; diet 1.0-3.0 micrograms/day",
+    "source": {
+      "cite": "Darling et al. 2018 Public Health Nutrition",
+      "title": "Vitamin D supplement use and associated demographic, dietary and lifestyle factors in 8024 South Asians aged 40-69 years: analysis of the UK Biobank cohort",
+      "doi": "10.1017/S1368980018001404",
+      "pmid": "29936916",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10260769/",
+      "read": "ABSTRACT",
+      "quote": "Median vitamin D intakes from diet were low at 1.0-3.0 micrograms per day"
+    },
+    "also": [],
+    "caveat": "The abstract's opening line that deficiency is 'extremely common in western-dwelling South Asians' is background, not something this paper measured; I did not find the measured UK prevalence in the sources I opened. UK Biobank volunteers are healthier and more affluent than the general UK population. Only the abstract was read.",
+    "food_link": "Food alone gives a small amount of vitamin D; whether a supplement is right for you is for a clinician or pharmacist.",
+    "terms": [
+      {"term": "microgram", "plain": "One millionth of a gram; vitamin D is measured in these because the body needs only a tiny amount."},
+      {"term": "cohort", "plain": "A group of volunteers followed and measured over time."}
+    ],
+    "nutrients": ["vitaminD"],
+    "tags": ["hypothesis-H2", "uk", "diaspora", "audit"]
+  },
+  {
+    "id": "audit-11",
+    "title": "'Turmeric needs black pepper to be absorbed': one small old study, at supplement doses",
+    "tendency": "The famous '2000% more' comes from a 1998 study in healthy human volunteers given 2 g of curcumin with or without 20 mg of piperine; it does not test a pinch of turmeric in cooking.",
+    "verdict": "mixed",
+    "population": "Rats and healthy human volunteers, St John's Medical College, Bangalore, India, 1998 (number of volunteers not stated in the abstract).",
+    "measure": "Serum curcumin after 2 g curcumin alone vs plus 20 mg piperine. Rats: bioavailability +154%. Humans: 'increase in bioavailability was 2000%' (alone, levels 'undetectable or very low', so the ratio is from a near-zero baseline).",
+    "number": "+2000% (humans), +154% (rats)",
+    "source": {
+      "cite": "Shoba et al. 1998 Planta Medica",
+      "title": "Influence of piperine on the pharmacokinetics of curcumin in animals and human volunteers",
+      "doi": "10.1055/s-2006-957450",
+      "pmid": "9619120",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9619120/",
+      "read": "ABSTRACT",
+      "quote": "the increase in bioavailability was 2000%"
+    },
+    "also": [
+      {"cite": "Volak et al. 2013 Br J Clin Pharmacol: 8 healthy volunteers, 4 g curcuminoids + 24 mg piperine; 'unconjugated concentrations were consistently below the assay thresholds' (study asked a different question: drug interactions)", "url": "https://pubmed.ncbi.nlm.nih.gov/22725836/", "read": "ABSTRACT"},
+      {"cite": "Meta-research of 165 curcumin RCTs: piperine was the most common enhancer; few compared pharmacokinetics (seen in a search summary, not opened)", "url": "https://mdpi.com/1424-8247/15/8/939", "read": "NOT READ"}
+    ],
+    "caveat": "Abstract only. 2 g of curcumin is far more than a spoon of turmeric in a dish; how much curcumin is in kitchen turmeric was not verified in my sources (UNVERIFIED). The 2000% is a ratio from an almost-zero starting level. Whether pepper in a home-cooked meal changes absorption has not been shown in the sources I read. Abstract states rat dose as '2 g/kg' which looks like a typo. Volak 2013 did not test whether piperine raises curcumin; it shows free (unconjugated) curcumin stays undetectable in blood even with piperine, which is context, not a direct refutation. The paper's mechanism (piperine blocks liver and gut glucuronidation) is the authors' claim.",
+    "food_link": "Pepper in a turmeric dish is a fine taste choice; the claim that it unlocks turmeric's benefits is not shown for ordinary cooking.",
+    "terms": [
+      {"term": "bioavailability", "plain": "The share of what you swallow that reaches the blood."},
+      {"term": "piperine", "plain": "The sharp-tasting compound in black pepper."},
+      {"term": "curcumin", "plain": "The yellow compound in turmeric that most studies are about."},
+      {"term": "glucuronidation", "plain": "The liver and gut attaching a sugar-acid tag to a molecule so it can be thrown out quickly."}
+    ],
+    "nutrients": [],
+    "tags": ["third-claim", "turmeric", "audit"]
+  }
+]

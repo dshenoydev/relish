@@ -1,7 +1,7 @@
 // The instructive top of an article: the point, the proof, why it happens, what to do this week, and what it means
 // for women when the evidence is mostly from men. Data: `arc` in the article JSON (scripts/articles/merge-arc.mjs).
 // Each plan step is a button: it opens the tool that fits it, in place (src/articles/go/). The sentence itself is
-// never changed, and before the step types load (or without JavaScript) the plan reads as the plain list it was.
+// never changed, and before the step types load (or without JavaScript) the plan reads as the plain list it was.
 import { Figs, useFigs } from "./Figs.jsx";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { W } from "../ui/world.jsx";
@@ -58,7 +58,7 @@ function Plan({ a, pics }) {
                 <span className={`go-chip is-${steps[i].t}`}><Icon name={done ? "check" : icon} size={13} /> {done ? "Done" : label}</span>
               </button>
               <Pic pics={pics} slug={a.slug} k={`plan.${i}`} />
-              <ActionTools a={a} text={x} strip={pics?.[`plan.${i}`]} />
+              <ActionTools a={a} i={i} text={x} strip={pics?.[`plan.${i}`]} />
             </li>
           );
         })}

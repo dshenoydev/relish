@@ -15,6 +15,7 @@ import { Link, useParams } from "react-router-dom";
 import { GAMES, gameFor } from "./games";
 import { DEFAULT_VOICE, useVoice, voiceOk, applyVoice, worldVoice } from "./voices";
 import SectionText, { Src } from "./ReadScrolly";
+import { FigRecords, Figs } from "./Figs.jsx";
 import ReaderMenu from "./ReaderMenu";
 import Checkpoint from "./Checkpoint";
 import Takeaway from "./Takeaway";
@@ -160,7 +161,7 @@ export default function ArticlePage() {
       <TopBar here="/articles" extra={a && (
         <ReaderMenu explicit={pickedOk} setVoice={setVoice} sensitive={sensitive} tags={tags} has={has} full={fullAll} setFull={setFullAll} />
       )} />
-      {children}
+      <FigRecords slug={slug}>{children}</FigRecords>
       <SiteFooter />
     </div>
   );
@@ -192,7 +193,7 @@ export default function ArticlePage() {
       <header className="ar2-head">
         <p className="ar2-kicker"><WorldIcon name={KIND_ICON[a.kind] || "leaf"} size={15} /> {KIND_LABEL[a.kind] || a.kind}</p>
         <h1 className="ar2-title">{a.title}</h1>
-        <p className="ar2-dek"><W real={words.real.dek} cozy={words.cozy.dek} /></p>
+        <p className="ar2-dek"><W real={<Figs text={words.real.dek} />} cozy={<Figs text={words.cozy.dek} />} /></p>
         <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}<LaterButton slug={slug} /></p>
         <MoodRow explicit={pickedOk} full={fullAll} setVoice={setVoice} setFull={setFullAll} has={has} sensitive={sensitive} tags={tags} />
       </header>
@@ -208,7 +209,7 @@ export default function ArticlePage() {
       {a.arc ? <Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} pics={pics} /> : skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">
           <h2 id="ar2-skim-t">The 10-second version</h2>
-          <ul>{skim.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          <ul>{skim.map((x, i) => <li key={i}><Figs text={x} /></li>)}</ul>
         </section>
       )}
 

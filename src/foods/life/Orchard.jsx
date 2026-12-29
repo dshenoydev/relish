@@ -4,6 +4,7 @@ import { useState } from "react";
 import { arr, num } from "./data.js";
 import { CardButton, Gaps, Tiles, rest } from "./bits.jsx";
 import { Cites } from "./Sources.jsx";
+import { Rich } from "./Text.jsx";
 
 const KINDS = [["weather", "Weather"], ["bee", "Bees"], ["work", "Grower's work"], ["insect", "Insects"], ["disease", "Diseases"], ["spray", "Sprays"]];
 const NEAR = 10; // days either side of the slider
@@ -94,13 +95,13 @@ function Residues({ rows }) {
         <p>US Department of Agriculture samples{years ? `, ${years}` : ""}. The dot is the highest amount found in any sample; the bar is the legal limit.</p>
         <details className="lf-drop">
           <summary>How to read this</summary>
-          <p>ppm means parts per million: 1 ppm is 1 milligram in 1 kilogram of fruit. Each step along the line is ten times the one before. The legal limit is called the tolerance.</p>
+          <p><Rich text="ppm means parts per million: 1 ppm is 1 milligram in 1 kilogram of fruit. Each step along the line is ten times the one before. The legal limit is called the tolerance." /></p>
         </details>
       </figcaption>
       <ul data-no-gloss>
         {(all ? list : list.slice(0, 8)).map((r, i) => (
           <li key={i}>
-            <p><b>{r.pesticide}</b> <span>{r.what}</span></p>
+            <p><b>{r.pesticide}</b> <span><Rich text={r.what} /></span></p>
             <div className="lf-log" role="img" data-no-zoom aria-label={`${r.pesticide}: highest ${r.maxPpm ?? "not reported"} ppm, legal limit ${r.tolerancePpm ?? "not reported"} ppm`}>
               {r.maxPpm > 0 && <span className="lf-log-run" style={{ width: at(r.maxPpm) }} />}
               {r.tolerancePpm > 0 && <span className="lf-log-limit" style={{ left: at(r.tolerancePpm) }} />}

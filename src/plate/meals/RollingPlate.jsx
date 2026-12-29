@@ -10,7 +10,8 @@ import { FOODS, food, totals, recipe, spotFor, PLATE_ZONES, zoneOf, uid, citeOf,
 import { photoFor } from "../build/Workbench.jsx";
 import { useReducedMotion } from "../../alive/kit.jsx";
 import { DISHES, SLOT_NAME } from "./dishes.js";
-import { itemsOf, DV, DV_SOURCE, MACROS, barred, patternOk } from "./rules.js";
+import { itemsOf, DV, DV_SOURCE, MACROS, barred, patternOk, checksOf } from "./rules.js";
+import { checkLine } from "../../lib/labelCheck.js";
 import { loadPrefs } from "./store.js";
 import PICS from "./dish-pics.json";
 import "./meals.css";
@@ -157,6 +158,8 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
 
   // a chosen meal still drops its food onto the plate; it just does not roll on by itself afterwards
   const step = (d) => { setMine(false); setPlaying(false); setPaused(false); setMode("meal"); setLanded(still ? 99 : 0); setPic(still); setMi((x) => (x + d + list.length) % list.length); };
+  // things that carry an allergen only in some brands: said wherever a dish or your plate is shown
+  const label = mode === "meal" && dish ? checkLine(checksOf(dish, yours ? items : null, yours ? plate.name || "Your plate" : dish.name)) : "";
   const useThis = () => {
     const placed = []; const base = plate.items.slice();
     for (const it of items) { const f = food(it.k); const sp = spotFor([...base, ...placed], f); placed.push({ ...it, id: uid(), ...sp }); }
@@ -222,6 +225,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
       <header className="rp-head">
         <p className="rp-kicker">{yours ? "Now" : <>{SLOT_NAME[dish.slots[0]]} · {dish.cu[0].replace("-", " ")}</>}</p>
         <h2 className="rp-title" aria-live={playing ? "off" : "polite"}>{yours ? plate.name || "Your plate" : dish.name}</h2>
+        {label && <p className="rp-check" role="note">{label}</p>}
       </header>
 
       <div className="rp-stage">

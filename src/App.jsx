@@ -19,6 +19,7 @@ import CitrusHome from './ui/CitrusHome.jsx';
 // The first-visit pointer tour lives in src/tabintro/Tour.jsx and keeps its menu-pause fix.
 const PointerTour = lazy(() => import('./tabintro/Tour.jsx'));
 const Guide = lazy(() => import('./guide/Guide.jsx'));
+const Modes = lazy(() => import('./modes/Modes.jsx'));   // guide, whole page, or one thing at a time
 const Montage = lazy(() => import('./montage/Montage.jsx'));
 const Home = lazy(() => import('./home/Home'));
 const HomeNext = lazy(() => import('./home/HomeNext.jsx'));
@@ -83,6 +84,7 @@ export default function App() {
     <Motion />
     <Calm />
     <Suspense fallback={null}><Guide /></Suspense>
+    <Suspense fallback={null}><Modes /></Suspense>
     <ReadMarks />
     <Christmas card={pathname === "/"} />
     <Gate />

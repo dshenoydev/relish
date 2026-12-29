@@ -58,7 +58,8 @@ export function run(el, mv, from, to, ctx, onPose) {
   const handle = { finish: () => anims.forEach((a) => { try { a.finish(); } catch { /* done */ } }), done: Promise.resolve() };
   el.style.transform = T(to.x, to.y);
   el.style.clipPath = "";
-  if (mv.kind === "appear") { onPose("idle"); return handle; }
+  // still / calm: nothing moves, so the landing is now (the caller waits on it, so it must be a promise)
+  if (mv.kind === "appear") { onPose("idle"); handle.landed = Promise.resolve(); return handle; }
   const sq = (x, y, sx, sy) => T(x, y, ` scale(${sx}, ${sy})`);
   const land = (d0) => [ // takeoff squash, stretch in the air, land squash, settle
     { transform: sq(to.x, to.y, 1.12, 0.86), offset: d0 },

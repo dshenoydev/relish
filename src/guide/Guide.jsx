@@ -158,12 +158,13 @@ function GuideInner() {
       const ok = l && l.stops?.length ? { ...l, all: l.stops } : null;
       let start = 0;
       try { const s = JSON.parse(get(AT) || "{}")[pathname]; if (ok && s > 0 && s < ok.stops.length) { start = s; resumed.current = true; } } catch { /* none */ }
-      setAt(start); setList(ok);
+      setAt(start); setList(ok ? { ...ok, path: pathname } : ok);
     });
     return () => { live = false; };
   }, [pathname]);
   useEffect(() => {
-    if (!list) return;
+    // only the list of THIS page may save: on a route change the old page's stop is still in state for one render
+    if (!list || list.path !== pathname) return;
     try { const all = JSON.parse(get(AT) || "{}"); if (done) delete all[pathname]; else all[pathname] = at; set(AT, JSON.stringify(all)); } catch { /* private mode */ }
   }, [at, done, list, pathname]);
 

@@ -36,7 +36,7 @@
 .gd-aura.is-card .gd-au-glow, .gd-aura.is-card .gd-au-shadow, .gd-aura.is-card .gd-au-sweep { display: none; }
 .gd-au-card { position: absolute; border-radius: 12px; background: color-mix(in srgb, var(--rl-paper) 94%, var(--gd-aura) 6%);
   border: 1px solid color-mix(in srgb, var(--gd-aura) 45%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 1px 2px rgba(0, 0, 0, .10), 0 5px 10px -4px rgba(0, 0, 0, .26), 0 16px 24px -8px rgba(0, 0, 0, .30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 1px 2px rgba(0, 0, 0, .10), 0 4px 0 color-mix(in srgb, var(--gd-aura) 66%, var(--rl-ink)), 0 6px 10px -4px rgba(0, 0, 0, .26), 0 18px 26px -10px rgba(0, 0, 0, .30);
   animation: gd-card-rise .42s cubic-bezier(.2, .8, .3, 1) both; }
 @keyframes gd-card-rise { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
 :root[data-aura-look="card"]::highlight(gd-aura) { text-shadow: none; }

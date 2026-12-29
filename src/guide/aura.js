@@ -72,9 +72,19 @@ export function paintAura(host, range, { look = "halo", live = false, intro = fa
       add("gd-au-shadow");
       add("gd-au-sweep", `animation-delay:${i * 140}ms`);
       add("gd-au-glow", "opacity:.5;");
-    } else if (look === "card") add("gd-au-card");   // the passage lifted off the page, as the stack cards are
+    } else if (look === "card") { /* one block for the whole passage: drawn once, below */ }
     else add("gd-au-glow");   // halo and ink: one warm glow per line
   });
+
+  // card: one raised block around the whole passage (not a pill per line), with a lit top edge and a cast shadow
+  if (look === "card" && boxes.length) {
+    const x0 = Math.min(...boxes.map((b) => b.x)) - padX, y0 = Math.min(...boxes.map((b) => b.y)) - padY;
+    const x1 = Math.max(...boxes.map((b) => b.x + b.w)) + padX, y1 = Math.max(...boxes.map((b) => b.y + b.h)) + padY;
+    const s = document.createElement("span");
+    s.className = "gd-au-card";
+    s.style.cssText = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px;`;
+    layer.appendChild(s);
+  }
 
   // ink: the motes drift off the first line, from near the touch point
   if (look === "ink" && boxes.length) {

@@ -1,0 +1,226 @@
+{
+ "nutrient": "zinc",
+ "agent": "zn-journey",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "zinc",
+  "file": "wt/src/nutrients/deep/zinc.json",
+  "href": "/nutrients/zinc",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "safety": "Amounts are described, not prescribed. People with kidney or heart conditions, diabetes, or on certain medicines (including some diuretics and blood-pressure drugs) should ask their clinician before changing zinc intake. No supplement advice. Symptoms: talk to a clinician.",
+ "sources": [
+  {"id": "pmc10874324", "title": "Stiles LI, Ferrao K, Mehta KJ, Role of zinc in health and disease (Clin Exp Med 2024; 24:38)", "read": "FULL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10874324/", "doi": "10.1007/s10238-024-01302-6", "note": "Full text read via PubMed Central tool. Passages used: absorption and bioavailability, ZIP and ZnT tables, albumin share, excretion routes, MT section, acrodermatitis enteropathica, recommended intakes."},
+  {"id": "pmc6722515", "title": "Kondaiah P, Yaduvanshi PS, Sharp PA, Pullakhandam R, Iron and Zinc Homeostasis and Interactions (Nutrients 2019; 11:1885)", "read": "FULL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6722515/", "doi": "10.3390/nu11081885", "note": "Full text read. Passages used: ZIP4 as predominant enterocyte transporter, ZnT1 basolateral export, metallothionein storage, pancreatic zinc and zymogen granules, albumin and plasma uptake, enteric excretion figures."},
+  {"id": "pmid41514099", "title": "Bahadoran Z et al., Rethinking Zinc Requirements in Diabetes Mellitus (Biol Trace Elem Res 2026; 204:3896-3912)", "read": "ABSTRACT", "url": "https://doi.org/10.1007/s12011-025-04939-w", "doi": "10.1007/s12011-025-04939-w", "note": "Abstract only. The full text was not opened in this pass; figures quoted here come from the abstract."},
+  {"id": "pmid21462113", "title": "King JC, Does zinc absorption reflect zinc status? (Int J Vitam Nutr Res 2010; 80:300-6)", "read": "ABSTRACT", "url": "https://doi.org/10.1024/0300-9831/a000037", "doi": "10.1024/0300-9831/a000037", "note": "Abstract only. The 9 mg per day threshold is from the abstract."},
+  {"id": "pmid27655758", "title": "Hennigar SR, McClung JP, Hepcidin Attenuates Zinc Efflux in Caco-2 Cells (J Nutr 2016; 146:2167-2173)", "read": "ABSTRACT", "url": "https://doi.org/10.3945/jn.116.237081", "doi": "10.3945/jn.116.237081", "note": "Abstract only. Full text not opened; the abstract gives the numbers used."},
+  {"id": "pmid26598882", "title": "Kambe T et al., Overview of Inherited Zinc Deficiency in Infants and Children (J Nutr Sci Vitaminol 2015; 61 Suppl:S44-6)", "read": "ABSTRACT", "url": "https://doi.org/10.3177/jnsv.61.S44", "doi": "10.3177/jnsv.61.S44", "note": "Abstract only. Used for the ZIP4 mutation statement, which is also in PMC10874324."},
+  {"id": "usda-sr", "title": "USDA FoodData Central, SR Legacy (April 2018 CSV release): lentils, mature seeds, cooked, boiled, without salt (FDC 172421; zinc 1.27 mg per 100 g; cup = 198 g); milk, whole, 3.25% with added vitamin D (FDC 171265; zinc 0.37 mg per 100 g; cup = 244 g)", "read": "DATASET", "url": "https://fdc.nal.usda.gov/", "note": "Read from the USDA CSV zip by the script in fetch/zn-journey/scripts/zn_fdc.py (standard library). Nutrient id 1095 = zinc. US government work."},
+  {"id": "uniprot-q6p5w5", "title": "UniProtKB Q6P5W5 (SLC39A4, zinc transporter ZIP4), 647 residues, function and tissue annotations", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q6P5W5.json", "note": "Licence CC BY 4.0. Read 29 Dec 2026."},
+  {"id": "uniprot-q9y6m5", "title": "UniProtKB Q9Y6M5 (SLC30A1, zinc transporter 1, ZnT1), 507 residues, function annotation", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q9Y6M5.json", "note": "Licence CC BY 4.0. Read 29 Dec 2026."},
+  {"id": "uniprot-p02795", "title": "UniProtKB P02795 (MT2A, metallothionein-2), 61 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P02795.json", "note": "Licence CC BY 4.0."},
+  {"id": "uniprot-p02768", "title": "UniProtKB P02768 (ALB, serum albumin), 609 residues, zinc-binding annotation", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P02768.json", "note": "Licence CC BY 4.0. States about 80% of plasma zinc is bound (cites PubMed 19021548); conflicts with PMC10874324 (70%)."},
+  {"id": "uniprot-p00730", "title": "UniProtKB P15085 (CPA1, carboxypeptidase A1), residue count open (human record not yet read), pancreas, cofactor Zn2+", "read": "NOT FETCHED (accession corrected from bovine P00730; human record to be read)", "url": "https://rest.uniprot.org/uniprotkb/P15085.json", "note": "Licence CC BY 4.0."},
+  {"id": "rcsb-znt1", "title": "RCSB PDB entries for UniProt Q9Y6M5 (ZnT1): 8XM6 (cryo-EM, human ZnT1 wild type without zinc, outward-facing), 8XMA (cryo-EM, with zinc, outward-facing), 8ZB0 (cryo-EM, human ZnT1), 8J2G (cryo-EM, ZnT1 D47N/D255N mutant), 9HRS (X-ray, ZnT1 C-terminal domain regulation); 12 entries returned", "read": "DATABASE RECORD", "url": "https://www.rcsb.org/", "note": "Titles and methods read from the RCSB core entry API. The structures were not opened. RCSB terms: check before reuse."},
+  {"id": "alphafold-q6p5w5", "title": "AlphaFold DB prediction AF-Q6P5W5-F1 (ZIP4), model v2.0 pipeline, average confidence 74.9", "read": "DATABASE RECORD", "url": "https://alphafold.ebi.ac.uk/entry/Q6P5W5", "note": "A prediction, not an experimental structure. Confidence is pLDDT (predicted local distance difference test), a 0 to 100 score."}
+ ],
+ "walls": [
+  {"host": "ods.od.nih.gov", "what": "NIH Office of Dietary Supplements zinc fact sheet", "result": "Not read. The same host returned a bot check in the phosphorus pass; not retried. Zinc intake figures here come from PMC10874324 and PMID 41514099."},
+  {"host": "rcsb.org (ZIP4)", "what": "RCSB search for ZIP4 (UniProt Q6P5W5)", "result": "Empty result: no experimental entry returned. Not found by an accession search; the AlphaFold model is the only ZIP4 structure record found in this pass."}
+ ],
+ "serving": {
+  "name": "One cup cooked lentils: 198 g (USDA FDC 172421)",
+  "grams": 198,
+  "mg": 2.51,
+  "mmol": 0.0385,
+  "atoms": "2.32 x 10^19 zinc atoms",
+  "arithmetic": "1.27 mg zinc per 100 g x 1.98 (198 g / 100 g) = 2.515 mg. Divide by atomic mass 65.38 g/mol: 2.515 mg / 65.38 mg per mmol = 0.0385 mmol. Multiply by Avogadro's number 6.022 x 10^23 per mol: 3.85 x 10^-5 mol x 6.022 x 10^23 = 2.32 x 10^19 atoms. Script: fetch/zn-journey/scripts/zn_fdc.py (reads the USDA SR Legacy CSV zip).",
+  "src": ["usda-sr"],
+  "ledger": "The same amount of zinc in one glass of whole milk (244 g, 0.37 mg per 100 g) is 0.90 mg, about 8.3 x 10^18 atoms (0.0138 mmol). Absorbed amounts are not computed here: the share taken up depends on phytate, protein and citrate in the meal (PMC10874324) and on intake size (PMID 21462113)."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "The lentil cup: zinc held by protein and phytate",
+   "line": "About 2.5 mg of zinc in a cup of cooked lentils. How much of it reaches the gut wall depends on what it is bound to.",
+   "form": "Zinc in food is a Zn2+ ion bound to protein and to phytate (phytic acid). Phytate forms insoluble complexes with zinc in the intestine (PMC10874324, FULL). The share of this lentil's zinc that is phytate-bound is open.",
+   "movers": [{"name": "phytic acid (phytate) and food protein", "gene": null, "card": "zinc-food-matrix"}],
+   "control": ["Not hormonal. What the meal contains (protein, citrate, phytate, calcium, casein) changes how much is released (PMC10874324, FULL)."],
+   "fraction": {"text": "Lentil zinc: 2.51 mg per cup. Share absorbed: not sourced in this pass. Protein breakdown and citrate are reported to raise uptake; phytate, casein and calcium lower it.", "src": ["usda-sr", "pmc10874324"]},
+   "next": ["stomach"],
+   "cards": ["zinc-food-matrix", "zinc-ion"],
+   "scene": {
+    "caption": "A cup of lentils: zinc held in the seed's protein and phosphate-rich phytate.",
+    "actors": [
+     {"name": "zinc ion (Zn2+)", "shape": "single metal ion", "size_nm": "open: size source to add", "count_relative": "about 2.3 x 10^19 atoms in the cup (arithmetic on this page)", "motion": "bound to protein and phytate in the food"},
+     {"name": "phytic acid (phytate)", "shape": "inositol ring with six phosphate arms", "size_nm": "open", "count_relative": "open", "motion": "binds zinc and calcium in the seed; forms insoluble complexes in the gut"}
+    ],
+    "events": ["Zinc is held by food protein and phytate", "Phytate binds zinc in the gut and forms insoluble complexes (PMC10874324)"]
+   }
+  },
+  {
+   "id": "stomach",
+   "title": "Stomach: acid and digestion release the zinc (the stomach step is open)",
+   "line": "Digestion releases zinc from food as free ions. The stomach's own part in that release is not read in this pass.",
+   "form": "Zinc released from food is free Zn2+ ion, which must cross the gut wall through transporters (PMC6722515, FULL; the sentence is general, not stomach-specific).",
+   "movers": [{"name": "free zinc ion (Zn2+) from food", "gene": null, "card": "zinc-ion"}],
+   "control": ["Open: how gastric acid and pepsin secretion are set, and their effect on zinc, not read."],
+   "fraction": {"text": "Open: the fraction released in the stomach is not sourced.", "src": []},
+   "next": ["intestine"],
+   "cards": ["zinc-ion"],
+   "scene": {
+    "caption": "The stomach: food is churned and acid is added. The zinc release here is open.",
+    "actors": [],
+    "events": ["Open: how much zinc is released in the stomach versus the duodenum"]
+   }
+  },
+  {
+   "id": "intestine",
+   "title": "Small intestine: ZIP4 pulls zinc into the gut-wall cell",
+   "line": "The importer ZIP4 sits on the top surface of the gut-wall cell and pulls zinc in. At low intake this carrier does most of the work.",
+   "form": "Zn2+ is taken from the gut lumen through ZIP4 at the apical (lumen-facing) membrane of enterocytes. ZIP4 is the predominant enterocyte transporter (PMC6722515, FULL).",
+   "movers": [
+    {"name": "ZIP4 (SLC39A4), 647 residues", "gene": "SLC39A4", "card": "zip4"},
+    {"name": "passive route between cells (not sourced here)", "gene": null, "card": "zinc-absorption-saturation"}
+   ],
+   "control": ["ZIP4 is made more when cell zinc is low and pulled inside and destroyed when zinc is plentiful (PMC6722515, FULL).", "At intakes below about 9 mg per day, absorption is mainly this saturable carrier (PMID 21462113, ABSTRACT)."],
+   "fraction": {"text": "Share of food zinc taken up here: not sourced in this pass. The saturation threshold is from the King abstract.", "src": ["pmid21462113", "pmc6722515"]},
+   "next": ["enterocyte"],
+   "cards": ["zip4", "zinc-absorption-saturation"],
+   "answer_for_touch": "ZIP4 is a membrane protein with a channel-like path for Zn2+. Which part of the protein holds the ion is open in this pass.",
+   "scene": {
+    "caption": "Gut-wall cell: ZIP4 at the lumen side pulls zinc in when the cell is short of it.",
+    "actors": [
+     {"name": "ZIP4 (SLC39A4)", "shape": "membrane protein, 647 residues (UniProt Q6P5W5)", "size_nm": "open: size source to add", "count_relative": "open", "motion": "pulls Zn2+ into the cell down its gradient (UniProt, DATABASE RECORD)"},
+     {"name": "zinc ion", "shape": "Zn2+", "size_nm": "open", "count_relative": "open", "motion": "enters from the lumen"}
+    ],
+    "events": ["ZIP4 takes up zinc when the cell is low", "Zinc is pulled inside and ZIP4 is destroyed when zinc is plentiful (PMC6722515)"]
+   }
+  },
+  {
+   "id": "enterocyte",
+   "title": "Inside the gut-wall cell: metallothionein stores it, ZnT1 exports it",
+   "line": "Inside the cell, zinc either goes into metallothionein, a sponge protein, or is pumped out at the blood side by ZnT1.",
+   "form": "Metallothionein (MT) is a 61-residue protein rich in cysteine; ZnT1 is a 507-residue exporter at the basolateral (blood-facing) membrane (UniProt, DATABASE RECORDS).",
+   "movers": [
+    {"name": "metallothionein (MT2A), 61 residues", "gene": "MT2A", "card": "metallothionein"},
+    {"name": "ZnT1 (SLC30A1), 507 residues", "gene": "SLC30A1", "card": "znt1"}
+   ],
+   "control": ["Hepcidin lowers ZnT1 protein by 75% in Caco-2 cells through lysosomal degradation (PMID 27655758, ABSTRACT).", "Zinc raises ZnT1 mRNA through MTF-1 (metal-response transcription factor 1) in liver and cell models (PMC10874324, FULL, ZnT table)."],
+   "fraction": {"text": "Share of absorbed zinc that goes to MT versus ZnT1: open. The cell study is in Caco-2 cells, not in people.", "src": ["pmc6722515", "pmid27655758"]},
+   "next": ["pancreas", "blood"],
+   "cards": ["metallothionein", "znt1"],
+   "scene": {
+    "caption": "Gut-wall cell: zinc is parked on metallothionein or pumped out to the blood by ZnT1.",
+    "actors": [
+     {"name": "metallothionein (MT2A)", "shape": "small cysteine-rich protein, 61 residues (UniProt P02795)", "size_nm": "open", "count_relative": "open", "motion": "holds zinc inside the cell"},
+     {"name": "ZnT1 (SLC30A1)", "shape": "membrane protein, 507 residues (UniProt Q9Y6M5)", "size_nm": "open", "count_relative": "open", "motion": "exchanges zinc out for protons; sits at the blood-facing membrane"}
+    ],
+    "events": ["Zinc is parked on metallothionein", "ZnT1 pumps zinc out to the blood side", "Hepcidin lowers ZnT1 (PMID 27655758)"]
+   }
+  },
+  {
+   "id": "pancreas",
+   "title": "Pancreas: zinc goes back into the gut in the juice",
+   "line": "The pancreas holds more zinc than most organs and sends some of it into the gut in its juice. Several digestive enzymes need zinc to work.",
+   "form": "Zinc is stored in zymogen granules (pancreatic enzyme packets) with ZnT2 pumping it in (PMC6722515, FULL). Carboxypeptidase A1 is a zinc enzyme (UniProt P15085, record not yet read).",
+   "movers": [
+    {"name": "ZnT2 (zinc transporter 2) into zymogen granules", "gene": null, "card": "zymogen-zinc"},
+    {"name": "carboxypeptidase A1 (CPA1), zinc enzyme, residue count open (human record not yet read)", "gene": "CPA1", "card": "zinc-enzymes"}
+   ],
+   "control": ["Dietary zinc restriction lowers pancreatic zinc (PMC6722515, FULL).", "Pancreatic zinc output is part of the gut's endogenous loss, which is set by zinc status (PMC6722515, FULL)."],
+   "fraction": {"text": "About 2 mg per day lost through pancreatic secretions (PMC6722515, FULL, an estimate). Gut-released zinc in the stomach and pancreas is otherwise open.", "src": ["pmc6722515"]},
+   "next": ["liver", "losses"],
+   "cards": ["zymogen-zinc", "zinc-enzymes"],
+   "scene": {
+    "caption": "Pancreatic cell: zinc is packed into granules that go out with the juice.",
+    "actors": [
+     {"name": "carboxypeptidase A1 (CPA1)", "shape": "enzyme, residue count open (human record not yet read) (UniProt P15085)", "size_nm": "open", "count_relative": "many in each granule", "motion": "packed in granules; needs zinc to cut protein chains"},
+     {"name": "ZnT2", "shape": "membrane transporter (Kondaiah: in zymogen granules)", "size_nm": "open", "count_relative": "open", "motion": "pumps zinc into the granule"}
+    ],
+    "events": ["ZnT2 packs zinc into granules", "Granules release enzymes and zinc into the gut", "About 2 mg per day leaves this way (estimate)"]
+   }
+  },
+  {
+   "id": "liver",
+   "title": "Liver: takes zinc from the blood and gives it back when the body is short",
+   "line": "The liver takes up zinc from the blood, and releases it back when plasma zinc needs holding up.",
+   "form": "Zinc in plasma is bound to albumin or free; the liver is one of the tissues that takes it up (PMC6722515, FULL).",
+   "movers": [{"name": "plasma zinc taken up by liver cells (transporter not sourced here)", "gene": null, "card": "zinc-stores"}],
+   "control": ["During insufficiency, liver, bone marrow and testes release zinc into plasma; heart, skeletal muscle, skin and kidney conserve it (PMC6722515, FULL, Figure 2 legend)."],
+   "fraction": {"text": "Share of body zinc in the liver: open. Zinc is highest in muscle and bone, followed by liver (PMC6722515, FULL).", "src": ["pmc6722515"]},
+   "next": ["blood"],
+   "cards": ["zinc-stores", "albumin-zinc"],
+   "scene": {
+    "caption": "Liver: a reservoir that takes zinc from the blood and returns it when needed.",
+    "actors": [],
+    "events": ["Liver takes zinc up from plasma", "Liver releases zinc when plasma is low (PMC6722515)"]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: zinc rides on albumin, and muscle and bone hold the bulk",
+   "line": "Most zinc in blood rides on albumin. Most of the body's zinc sits in muscle and bone, which change slowly.",
+   "form": "Plasma zinc is mostly bound to albumin, the most abundant blood protein (609 residues including signal; UniProt P02768, DATABASE RECORD). The two sources disagree on the share: 70% (PMC10874324, FULL) against about 80% (UniProt).",
+   "movers": [{"name": "albumin (ALB), 609 residues", "gene": "ALB", "card": "albumin-zinc"}],
+   "control": ["Zinc is released from liver, bone marrow and testes into plasma during deficiency (PMC6722515, FULL)."],
+   "fraction": {"text": "Albumin-bound share of plasma zinc: 70% or about 80%, disputed (open). Majority of body zinc in muscle and bone (PMC10874324, FULL).", "src": ["pmc10874324", "uniprot-p02768"]},
+   "next": ["losses"],
+   "cards": ["albumin-zinc", "zinc-stores"],
+   "scene": {
+    "caption": "Blood: zinc hitches a ride on albumin; the big stores are in muscle and bone.",
+    "actors": [
+     {"name": "albumin (ALB)", "shape": "blood protein, 609 residues including signal (UniProt P02768)", "size_nm": "open", "count_relative": "most plasma zinc is on it (share disputed)", "motion": "carries zinc through the blood"}
+    ],
+    "events": ["Zinc binds albumin in plasma", "Muscle and bone release zinc slowly"]
+   }
+  },
+  {
+   "id": "losses",
+   "title": "Losses: faeces, urine, sweat",
+   "line": "Most zinc leaves in faeces, mostly from gut secretions that were not absorbed. Urine loss rises with high blood sugar and some medicines.",
+   "form": "Zinc excretion routes: faeces (predominantly), urine, sweat, menstrual flow and semen (PMC10874324, FULL).",
+   "movers": [
+    {"name": "enteric (gut) zinc: diet plus bile and pancreatic juice", "gene": null, "card": "zinc-faecal-losses"},
+    {"name": "urinary zinc through the kidney", "gene": null, "card": "zinc-hyperzincuria"}
+   ],
+   "control": ["Faecal excretion rises with dietary zinc and falls with deficiency; the gut mainly adjusts losses rather than absorption (PMC6722515, FULL).", "Diabetes and some drugs raise urinary zinc (PMID 41514099, ABSTRACT; PMC10874324, FULL)."],
+   "fraction": {"text": "Daily amounts in faeces, urine and sweat: open in this pass.", "src": []},
+   "next": [],
+   "cards": ["zinc-faecal-losses", "zinc-hyperzincuria"],
+   "scene": {
+    "caption": "Exit: faeces, urine and sweat.",
+    "actors": [],
+    "events": ["Most zinc leaves in faeces", "Urine zinc rises with high blood sugar or some drugs (PMID 41514099)"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "The stomach is where zinc is absorbed.", "answer": "Absorption happens in the small intestine, through ZIP4 (PMC6722515, FULL). The stomach's part is release from food, which is not read in this pass.", "card": "zip4"},
+  {"guess": "Zinc is absorbed by the same door as iron.", "answer": "Not shown. The review says zinc is not a substrate of DMT1 in Caco-2 cells, and that zinc and iron interact through other mechanisms (PMC6722515, FULL).", "card": "zip4"},
+  {"guess": "Eating more zinc means more absorbed.", "answer": "Total absorbed rises with intake, but the share absorbed falls (PMID 21462113, ABSTRACT).", "card": "zinc-absorption-saturation"}
+ ],
+ "ledger_amounts": [
+  {"a": "Serving is 198 g cooked lentils (USDA FDC 172421, one cup)", "alternative": "A different portion or a different pulse", "effect": "Scales linearly: 1.27 mg per 100 g gives 2.51 mg per cup."},
+  {"a": "Zinc 1.27 mg per 100 g (SR Legacy)", "alternative": "Another database (for example, a fortified product)", "effect": "Varies with product; not compared here."},
+  {"a": "Atomic mass 65.38 g/mol; Avogadro 6.022 x 10^23", "alternative": "Counting in a different unit", "effect": "No change to the mass; the atom count is exact to the inputs."},
+  {"a": "Absorbed share of food zinc: not computed", "alternative": "A fixed absorption fraction (for example, a published mean)", "effect": "Would change the absorbed amount directly. Open: depends on meal composition (PMC10874324) and intake size (PMID 21462113)."}
+ ],
+ "card_ids_needed": ["zinc-food-matrix", "zinc-ion", "zip4", "znt1", "metallothionein", "zinc-enzymes", "zymogen-zinc", "albumin-zinc", "zinc-stores", "zinc-hyperzincuria", "zinc-faecal-losses", "zinc-absorption-saturation"],
+ "open": [
+  "Stomach: how much zinc is released by gastric acid and pepsin (not read).",
+  "Share of food zinc that is phytate-bound in lentils and other seeds (not sourced).",
+  "Absorbed fraction of food zinc at typical intakes (not sourced in this pass).",
+  "Albumin share of plasma zinc: 70% (review) versus about 80% (UniProt); not resolved.",
+  "Daily urine, faecal and sweat zinc amounts for adults (not read in full).",
+  "ZIP4 structure: no experimental entry by RCSB accession search; only an AlphaFold prediction (not an experimental structure).",
+  "NIH Office of Dietary Supplements zinc fact sheet: not read (host returned a bot check previously; not retried).",
+  "Sizes of transporters and ions in the scenes: no nm size source read; residue counts only.",
+  "Which residues bind zinc in ZIP4, ZnT1 and metallothionein (not read in this pass)."
+ ],
+ "corrections": [
+  "Two sources disagree on albumin's share of plasma zinc (70% against about 80%); both are shown and the conflict is open."
+ ],
+ "method": "Records read by PubMed Central (full text), PubMed abstracts, UniProt REST, RCSB search and entry APIs, AlphaFold DB API, and the USDA SR Legacy CSV zip (already on disk from the calcium pass). Read methods are recorded per source. Only the open full texts were read in full; abstract-only sources are labelled ABSTRACT."
+}

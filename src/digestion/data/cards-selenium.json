@@ -1,0 +1,155 @@
+{
+ "nutrient": "selenium",
+ "agent": "se-journey",
+ "updated": "2026-12-29",
+ "note": "Cards for follow-selenium.json card_ids_needed. Every quote is taken from a passage read (review-pmc12936836 full text, PubMed abstracts, UniProt records). Abstract-only and database-record sources are labelled in read. Background that is not from a read passage is labelled 'general background'.",
+ "licences": "UniProt records: CC BY 4.0 (check the UniProt licence page before reuse). PubMed abstracts: cite with the DOI. Review full text: its own licence, see the article page.",
+ "sources_ref": ["review-pmc12936836", "pubmed-3987481", "pubmed-3944653", "pubmed-13915702", "pubmed-19875182", "pubmed-26411781", "pubmed-8852418", "pubmed-212095", "pubmed-11879936", "pubmed-22015433", "pubmed-17562467", "pubmed-18827575", "pubmed-39489716", "uniprot-P49908", "uniprot-P07203", "uniprot-Q16881", "uniprot-Q695T7"],
+ "cards": [
+  {
+   "id": "selenium-forms-food",
+   "title": "Selenium in food: the element comes inside amino acids",
+   "line": "Food selenium is mostly carried inside amino acids, where selenium replaces sulfur.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it is", "text": "Selenium (Se) is a trace element. In food it is usually found inside one of two amino acids: selenomethionine (SeMet), which is methionine with Se in place of the sulfur atom, or selenocysteine (Sec), which is cysteine with Se in place of sulfur.", "refs": ["pubmed-19875182", "review-pmc12936836"]},
+    {"heading": "Which form", "text": "In the aquatic food chain SeMet is described as the dominant form at every level (pubmed-19875182). In plant foods SeMet can be converted to selenocysteine through the trans-sulfuration pathway (review-pmc12936836, section 2.2).", "refs": ["pubmed-19875182", "review-pmc12936836"]},
+    {"heading": "Brazil nut example", "text": "One South African sample set measured 36.1 plus or minus 0.4 micrograms of selenium per gram in Brazil nuts. Brazil nuts were the only nut in that set with a high selenium level (pubmed-17562467). The sample count and nut mass are not in the abstract.", "refs": ["pubmed-17562467"]},
+    {"heading": "Caveat", "text": "A single sample set is one measurement, not a national average. Brazil nut selenium varies with the soil the tree grew in; the 2025 review of Brazil nuts also calls their selenium content very high (pubmed-39489716).", "refs": ["pubmed-39489716"]}
+   ]
+  },
+  {
+   "id": "selenomethionine",
+   "title": "Selenomethionine: methionine with selenium in place of sulfur",
+   "line": "SeMet is the main food form of selenium, and it is absorbed faster than the inorganic forms.",
+   "status": "established",
+   "sections": [
+    {"heading": "Why it is absorbed well", "text": "In a dog jejunum perfusion, SeMet was absorbed at 1.97 percent of the dose per centimetre, against 1.15 for selenocystine and 0.51 for selenite (pubmed-3987481, abstract).", "refs": ["pubmed-3987481"]},
+    {"heading": "Methionine's shadow", "text": "In hamster intestine, 75Se-SeMet accumulated identically with 35S-methionine when carrier methionine was present (pubmed-13915702, abstract). This is consistent with a shared gut route (inference from that result).", "refs": ["pubmed-13915702"]},
+    {"heading": "In the body", "text": "SeMet appeared in the vascular effluent largely unchanged after intestinal absorption (pubmed-8852418, abstract). It is also converted to selenocysteine (review-pmc12936836, section 2.2).", "refs": ["pubmed-8852418", "review-pmc12936836"]},
+    {"heading": "Teaching point", "text": "The same atom behaves differently depending on which molecule carries it. Selenium in SeMet rides the methionine route; selenium in selenite is handled differently and is metabolised during absorption (pubmed-8852418).", "refs": ["pubmed-8852418"]}
+   ]
+  },
+  {
+   "id": "selenocysteine",
+   "title": "Selenocysteine: a selenium amino acid built by reading a stop codon",
+   "line": "Selenocysteine is built into a few enzymes at a site where the cell normally stops protein building.",
+   "status": "established",
+   "sections": [
+    {"heading": "The codon", "text": "Sec is inserted co-translationally at UGA codons, which normally signal translation termination (review-pmc12936836, section 2.1).", "refs": ["review-pmc12936836"]},
+    {"heading": "The machinery", "text": "The Sec transfer RNA, tRNA[Ser]Sec, is structurally distinct from canonical tRNAs (review-pmc12936836, section 2.1). All 25 known human selenoprotein genes are characterised by a SECIS element.", "refs": ["review-pmc12936836"]},
+    {"heading": "Why it matters", "text": "The selenocysteine in GPX1, TXNRD1 and SELENOP is what makes those enzymes work (see their cards).", "refs": ["uniprot-P07203", "uniprot-Q16881", "uniprot-P49908"]},
+    {"heading": "General background", "text": "The SECIS element is a folded RNA signal (a hairpin shape) in the messenger RNA that recruits the Sec machinery to the UGA codon. This is general background and not from a read passage; the review states the presence of the element, not its shape.", "refs": []}
+   ]
+  },
+  {
+   "id": "b0at1-slc6a19",
+   "title": "SLC6A19 (B0AT1): the gut and kidney amino acid carrier",
+   "line": "SLC6A19 takes neutral amino acids into intestinal and kidney cells, using the sodium gradient.",
+   "status": "open",
+   "sections": [
+    {"heading": "What the record says", "text": "B0AT1 is a sodium-dependent neutral amino acid transporter of 634 residues with 12 membrane-crossing helices. It mediates resorption of neutral amino acids across the apical membrane of renal and intestinal epithelial cells. The uptake is sodium-dependent and chloride-independent (UniProt Q695T7).", "refs": ["uniprot-Q695T7"]},
+    {"heading": "Link to selenomethionine", "text": "Open. The mammalian SeMet absorption route is stated in a background sentence of a fish paper as the sodium-dependent neutral amino acid transporter (pubmed-19875182). A search of PubMed for SeMet with SLC6A19 or B0AT1 returned no hits (searched, not found). We have not confirmed that SLC6A19 is the SeMet carrier.", "refs": ["pubmed-19875182"]},
+    {"heading": "How to test it", "text": "A cell line that expresses SLC6A19 can be loaded with SeMet and with an uptake control. Positive control: methionine uptake in the same cells. Negative control: cells without the transporter. Readout: selenium in cells by mass spectrometry. Expected if right: SeMet uptake falls when SLC6A19 is removed. Expected if wrong: SeMet uptake is unchanged. (A designed test; not run.)", "refs": []}
+   ]
+  },
+  {
+   "id": "selenomethionine-in-protein",
+   "title": "Selenomethionine in protein: a stand-in for methionine",
+   "line": "Cells build SeMet into proteins where methionine would sit, and that changes the proteins they make.",
+   "status": "established",
+   "sections": [
+    {"heading": "Cell evidence", "text": "In isolated rat reticulocytes and hepatoma cells, SeMet produced heat-labile phosphoenolpyruvate carboxykinase; equimolar methionine nullified the abnormality (pubmed-212095, abstract).", "refs": ["pubmed-212095"]},
+    {"heading": "Bird evidence", "text": "L-selenomethionine accumulates in tissue protein and in egg white protein of adult birds (pubmed-11879936, abstract).", "refs": ["pubmed-11879936"]},
+    {"heading": "Open", "text": "The mechanism by which the protein-building machinery accepts SeMet is not in any passage read here (open).", "refs": []}
+   ]
+  },
+  {
+   "id": "sec-trna-secis",
+   "title": "tRNA[Ser]Sec and the SECIS element: reading UGA as selenocysteine",
+   "line": "A special transfer RNA and a signal in the messenger RNA together turn a stop codon into selenocysteine.",
+   "status": "established",
+   "sections": [
+    {"heading": "The reading", "text": "UGA normally ends translation. Sec is inserted there instead, co-translationally (review-pmc12936836, section 2.1).", "refs": ["review-pmc12936836"]},
+    {"heading": "The parts", "text": "tRNA[Ser]Sec is structurally distinct from canonical tRNAs. All 25 known human selenoprotein genes carry a SECIS element (review-pmc12936836, section 2.1).", "refs": ["review-pmc12936836"]},
+    {"heading": "General background", "text": "The SECIS element folds into a hairpin shape that recruits the Sec machinery. The review states that the element exists; the hairpin description is general background, not from a read passage.", "refs": []}
+   ]
+  },
+  {
+   "id": "selenop",
+   "title": "Selenoprotein P (SELENOP): the blood carrier with ten selenocysteines",
+   "line": "SELENOP is made mostly in the liver, secreted into blood, and carries selenium to tissues.",
+   "status": "established",
+   "sections": [
+    {"heading": "The record", "text": "SELENOP has 381 residues and 10 selenocysteines, at positions 59, 300, 318, 330, 345, 352, 367, 369, 376 and 378 (UniProt P49908).", "refs": ["uniprot-P49908"]},
+    {"heading": "Where it is made", "text": "Made in the liver and heart and secreted into plasma (UniProt P49908). The review names the secretion of SELENOP into plasma as one of its key functions (review-pmc12936836, section 2.2).", "refs": ["uniprot-P49908", "review-pmc12936836"]},
+    {"heading": "What it does", "text": "UniProt says it might be responsible for some of the extracellular antioxidant properties of selenium or might be involved in selenium transport, and may supply selenium to tissues such as brain and testis. The word 'might' is UniProt's; it is not settled.", "refs": ["uniprot-P49908"]},
+    {"heading": "Kidney return", "text": "See the kidney card (LRP2).", "refs": ["uniprot-P49908"]}
+   ]
+  },
+  {
+   "id": "albumin-selenium",
+   "title": "Albumin and plasma selenium",
+   "line": "In a high-selenium population, most plasma selenium was bound to albumin.",
+   "status": "established",
+   "sections": [
+    {"heading": "The finding", "text": "In subjects living in a high-selenium area of China, most plasma selenium was associated with albumin, which the authors attribute to high dietary SeMet intake (pubmed-8852418, abstract).", "refs": ["pubmed-8852418"]},
+    {"heading": "Caveat", "text": "This is one population, reported in a review. The share in other populations is open. Cracked fingernails and hair loss were the toxicity symptoms reported in that population.", "refs": ["pubmed-8852418"]}
+   ]
+  },
+  {
+   "id": "gpx1",
+   "title": "Glutathione peroxidase 1 (GPX1): selenocysteine cleans up peroxide",
+   "line": "GPX1 uses selenocysteine to reduce hydrogen peroxide, with glutathione as the reducing partner.",
+   "status": "established",
+   "sections": [
+    {"heading": "The record", "text": "GPX1 has 203 residues and selenocysteine at position 49. It catalyses the reduction of hydroperoxides in a glutathione-dependent manner, regulating cellular redox homeostasis (UniProt P07203).", "refs": ["uniprot-P07203"]},
+    {"heading": "The review", "text": "Cellular GPX was already known as an enzyme highly efficient in the glutathione-dependent reduction of hydrogen peroxide (review-pmc12936836, section 1.2).", "refs": ["review-pmc12936836"]},
+    {"heading": "Redox partners", "text": "SeMet can also remove hydroperoxides, with glutathione or a thioredoxin reductase system, and the oxidised SeMet is recycled back to SeMet (pubmed-22015433, abstract). Methionine does not do this under the same conditions.", "refs": ["pubmed-22015433"]},
+    {"heading": "Teaching point", "text": "Redox means a pair of electron exchanges: one molecule gives electrons, another takes them. Selenium in GPX1 and in SeMet is the atom that accepts the oxygen from peroxide and passes it on to glutathione or thioredoxin reductase to be recycled.", "refs": ["pubmed-22015433", "uniprot-P07203"]}
+   ]
+  },
+  {
+   "id": "txnrd1",
+   "title": "Thioredoxin reductase 1 (TXNRD1): selenocysteine at the tail end",
+   "line": "TXNRD1 uses a selenocysteine at the end of its chain to reduce thioredoxin and selenium forms.",
+   "status": "established",
+   "sections": [
+    {"heading": "The record", "text": "TXNRD1 has 649 residues; selenocysteine is at position 648. A selenocysteine residue at the C-terminal active site is essential for catalysis (probable) (UniProt Q16881).", "refs": ["uniprot-Q16881"]},
+    {"heading": "The review", "text": "The third selenoenzyme family discovered in human cells was thioredoxin reductase (TXNRD1) (review-pmc12936836, section 1.4). Selenite and selenodiglutathione can be reduced to selenide by the TXNRD1 system (section 2.2).", "refs": ["review-pmc12936836"]}
+   ]
+  },
+  {
+   "id": "lrp2-megalin",
+   "title": "LRP2 (megalin): the kidney receptor that takes SELENOP back",
+   "line": "A large receptor on kidney tube cells pulls selenoprotein P out of the filtrate.",
+   "status": "established",
+   "sections": [
+    {"heading": "The record", "text": "SELENOP passes from plasma into the glomerular filtrate and is removed by endocytosis mediated by LRP2 in the proximal tubule epithelium (UniProt P49908).", "refs": ["uniprot-P49908"]},
+    {"heading": "The review", "text": "LRP8 (also called ApoER2) and LRP2 (megalin) are named as receptors for SELENOP uptake (review-pmc12936836, section 2.2).", "refs": ["review-pmc12936836"]},
+    {"heading": "Mechanism in one line", "text": "A receptor is a membrane protein with a pocket that binds its cargo; endocytosis is the cell folding its membrane around the bound cargo to take it inside.", "refs": ["uniprot-P49908"]}
+   ]
+  },
+  {
+   "id": "urinary-selenium-metabolites",
+   "title": "Urinary selenium metabolites: selenosugars and trimethylselenonium",
+   "line": "The kidney excretes selenium mostly as methylated and sugar-linked forms.",
+   "status": "established",
+   "sections": [
+    {"heading": "The forms", "text": "Selenosugars such as 1-beta-methylseleno-N-acetyl-d-galactosamine are excreted into urine. Trimethylselenonium is excreted in urine (review-pmc12936836, section 2.2).", "refs": ["review-pmc12936836"]},
+    {"heading": "Dose context", "text": "A 1996 review estimated a low adverse effect level of about 1540 micrograms a day in a high-selenium population (pubmed-8852418). That is a historical estimate, not a current limit.", "refs": ["pubmed-8852418"]},
+    {"heading": "Open", "text": "Urine and stool amounts, and the NIH reference intake and upper limit, are open: the NIH fact sheet returned HTTP 403 and was not read.", "refs": []}
+   ]
+  },
+  {
+   "id": "selenium-tissue-stores",
+   "title": "Selenium stores in the body",
+   "line": "Selenium sits in body proteins, and some tissues receive it through SELENOP.",
+   "status": "open",
+   "sections": [
+    {"heading": "What is known", "text": "SeMet accumulates in tissue protein (pubmed-11879936). SELENOP might supply selenium to tissues such as brain and testis (UniProt P49908).", "refs": ["pubmed-11879936", "uniprot-P49908"]},
+    {"heading": "Open", "text": "The share of body selenium in each tissue (liver, muscle, brain, testis) is not in any passage read here.", "refs": []}
+   ]
+  }
+ ]
+}

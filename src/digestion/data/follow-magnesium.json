@@ -1,0 +1,272 @@
+{
+ "nutrient": "magnesium (Mg2+)",
+ "agent": "mg-journey",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "magnesium",
+  "file": "wt/src/nutrients/deep/magnesium.json",
+  "href": "/nutrients/magnesium",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "safety": "Amounts are described, not prescribed. People with kidney or heart conditions, or on certain medicines, should ask their clinician before changing magnesium intake. No supplement advice. Symptoms: talk to a clinician.",
+ "sources": [
+  {"id": "usda-sr", "title": "USDA FoodData Central, SR Legacy (2018-04 CSV release): lentils, mature seeds, cooked, boiled, without salt (FDC 172421); nutrient 1090 Magnesium, Mg; portion 1 cup = 198 g", "read": "DATASET", "url": "https://fdc.nal.usda.gov/"},
+  {"id": "usda-sr-almond", "title": "USDA FoodData Central, SR Legacy: almonds (FDC 170567), Mg 270 mg per 100 g; 1 oz = 28.35 g (used only in the ledger)", "read": "DATASET", "url": "https://fdc.nal.usda.gov/"},
+  {"id": "pmc13765440", "title": "Vormann J, Kisters K, Micke O, Kolisek M. Mechanisms of Magnesium Transport Through Cell Membranes: The Primacy of the Free Divalent Cation and Implications for Magnesium Supplementation (Nutrients 2026, 18(21):3651; CC BY 4.0)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765440/", "note": "Full XML fetched from NCBI PMC efetch (Europe PMC fullTextXML returned HTTP 500 and 502 during this run). Passages read: abstract, sections on dissolution, paracellular and transcellular absorption, plasma fractions, intracellular forms, TRPM7, the kidney, bone and the protein network. Reference list not used."},
+  {"id": "pmc13825885", "title": "Choukri H et al., Beyond low phytate: phytic acid-mineral balance (2026)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13825885/", "note": "Passage on globoids in seed storage vacuoles (read in the phosphorus pass as well). A crop review: its human gut content was not read."},
+  {"id": "ods-mg", "title": "NIH Office of Dietary Supplements, Magnesium: Health Professional Fact Sheet", "read": "PART", "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/", "note": "Page returned its text (about 50,000 characters) with no bot check. Read passages: absorption share from food, food sources, serum range, kidney excretion, bone. The rest not read."},
+  {"id": "uniprot-q9bx84", "title": "UniProtKB Q9BX84, TRPM6 (human), 2022 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/Q9BX84"},
+  {"id": "uniprot-q96qt4", "title": "UniProtKB Q96QT4, TRPM7 (human), 1865 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/Q96QT4"},
+  {"id": "uniprot-q9y5i7", "title": "UniProtKB Q9Y5I7, CLDN16 / claudin-16 (human), 235 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/Q9Y5I7"},
+  {"id": "uniprot-q8n6f1", "title": "UniProtKB Q8N6F1, CLDN19 / claudin-19 (human), 224 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/Q8N6F1"},
+  {"id": "uniprot-q6p4q7", "title": "UniProtKB Q6P4Q7, CNNM4 (human), 775 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/Q6P4Q7"},
+  {"id": "uniprot-p19367", "title": "UniProtKB P19367, hexokinase-1 (human), 917 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/P19367"},
+  {"id": "uniprot-p14618", "title": "UniProtKB P14618, pyruvate kinase PKM (human), 531 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/P14618"},
+  {"id": "uniprot-p05023", "title": "UniProtKB P05023, ATP1A1 sodium pump alpha-1 (human), 1023 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/P05023"},
+  {"id": "uniprot-p12277", "title": "UniProtKB P12277, creatine kinase B-type (human), 381 residues", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/uniprotkb/P12277"},
+  {"id": "uniprot-count", "title": "UniProtKB REST query: cc_cofactor_chebi:\"CHEBI:18420\" AND organism_id:9606 AND reviewed:true, run 2026-12-29, X-Total-Results 752", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/"},
+  {"id": "rcsb", "title": "RCSB PDB records: 6BWF, 5ZX5, 6BWD, 8SI2, 8W2L (TRPM7 cryo-EM titles and methods); full-text search 'TRPM7' returned 16 entries; 'TRPM6' full-text and UniProt-accession searches returned none; human CLDN16 and CLDN19 accession searches returned none", "read": "DATABASE RECORD", "url": "https://www.rcsb.org/", "note": "Titles and methods only. The structures were not opened. 8SI2 and 8W2L organisms were not read."},
+  {"id": "ols-chebi", "title": "EMBL-EBI OLS search: CHEBI:18420 = magnesium(2+)", "read": "DATABASE RECORD", "url": "https://www.ebi.ac.uk/ols4/"}
+ ],
+ "walls": [
+  {"host": "europepmc.org / ebi.ac.uk (Europe PMC REST fullTextXML)", "what": "Europe PMC full text endpoint", "result": "HTTP 500 and 502 during this run. Not worked round: the same article was fetched from NCBI PMC efetch, which returns the open full text."},
+  {"host": "api.nal.usda.gov (FoodData Central API)", "what": "USDA FDC API with DEMO_KEY", "result": "HTTP 429 (rate limit). Not worked round: the SR Legacy CSV release was downloaded instead."}
+ ],
+ "serving": {
+  "name": "One cup (198 g) of cooked lentils, boiled, without salt (USDA SR Legacy, FDC 172421)",
+  "grams": 198,
+  "mg": 71.28,
+  "mmol": 2.93,
+  "atoms": "1.77 x 10^21 magnesium atoms",
+  "arithmetic": "36 mg Mg per 100 g (USDA, nutrient 1090) x 1.98 (198 g / 100 g) = 71.28 mg. Divide by the atomic mass 24.305 g/mol (so 24.305 mg per mmol): 71.28 mg / 24.305 mg per mmol = 2.93 mmol. Multiply by Avogadro's number 6.022 x 10^23 per mol: 2.93 x 10^-3 mol x 6.022 x 10^23 = 1.77 x 10^21 atoms. Script: not yet written to the repo; the same SR Legacy CSV fields as the phosphorus pass (minerals_fdc.py) apply.",
+  "src": ["usda-sr"],
+  "ledger": "Of that magnesium, the NIH ODS says about 30% to 40% of magnesium from food and drink is absorbed (ods-mg). Applied to this cup, that is roughly 21 to 28 mg, a calculation and not a measured value. The phytate in the lentil is the main reason the share can be low (cards mg-phytate)."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "The bowl: magnesium held in the seed",
+   "line": "A cup of cooked lentils holds about 71 mg of magnesium. Much of it sits in phytate stores inside the seed, which people cannot easily open.",
+   "form": "Magnesium in a seed is held in globoids, storage bodies in which phytate is bound together with potassium and magnesium ions. The share of this lentil's magnesium that is phytate-bound is not sourced here (open).",
+   "movers": [{"name": "phytate (inositol hexakisphosphate)", "gene": null, "card": "mg-phytate"}],
+   "control": ["Not hormonal. Release depends on phytase enzymes from seeds, some bacteria and fungi."],
+   "fraction": {"text": "Lentil magnesium: 36 mg per 100 g (USDA), so 71.28 mg per cup. The phytate share of it is open.", "src": ["usda-sr", "pmc13825885"]},
+   "next": ["lumen"],
+   "cards": ["mg-phytate"],
+   "scene": {
+    "caption": "A spoon of cooked lentils: magnesium held in stores inside the seed.",
+    "actors": [
+     {"name": "magnesium ion (Mg2+)", "shape": "small positively charged ion, carried in water as a hydrated ion", "size_nm": "open: ion size source to add", "count_relative": "about 2.9 mmol per cup (arithmetic above)", "motion": "bound to phytate inside globoids until phytase or acid releases it"},
+     {"name": "phytate (InsP6)", "shape": "one inositol ring with six phosphate arms", "size_nm": "open", "count_relative": "open", "motion": "holds minerals together inside the seed"}
+    ],
+    "events": ["Chewing breaks the seed wall", "Stomach acid begins to free some magnesium (open: amount not sourced here)"]
+   }
+  },
+  {
+   "id": "lumen",
+   "title": "Stomach and gut lumen: free ion or locked up",
+   "line": "Only free magnesium ions can be absorbed. Acid helps free them; bicarbonate can lock them back into a solid.",
+   "form": "Magnesium must be dissolved as the free ion Mg2+ to be absorbed. Phytate lowers absorption in a dose-dependent manner.",
+   "movers": [
+    {"name": "gastric acid (hydrochloric acid)", "gene": null, "card": "mg-lumen"},
+    {"name": "bicarbonate (precipitates Mg2+ as MgCO3)", "gene": null, "card": "mg-lumen"}
+   ],
+   "control": ["Proton-pump inhibitors reduce acid, and the review says they may also reduce intestinal magnesium transport (pmc13765440)."],
+   "fraction": {"text": "The NIH ODS gives about 30% to 40% of magnesium from food and beverages as absorbed. The share for this lentil in this stomach is not sourced.", "src": ["ods-mg"]},
+   "next": ["paracellular", "transcellular"],
+   "cards": ["mg-lumen", "mg-free-ion"],
+   "scene": {
+    "caption": "The gut water: acid frees the magnesium ions, bicarbonate can lock some away.",
+    "actors": [
+     {"name": "free Mg2+", "shape": "hydrated ion", "size_nm": "open", "count_relative": "open", "motion": "drifts in the gut water until a channel or a claudin pore takes it"},
+     {"name": "magnesium carbonate precipitate (MgCO3)", "shape": "solid particle", "size_nm": "open", "count_relative": "open", "motion": "settles out, removing free ion from the pool"}
+    ],
+    "events": ["Acid dissolves magnesium salts", "Bicarbonate can precipitate magnesium (pmc13765440)"]
+   }
+  },
+  {
+   "id": "paracellular",
+   "title": "Between the cells: the paracellular route",
+   "line": "Magnesium slips between gut cells through pores in the tight-junction seal. This is often the bigger share, and it grows when more magnesium is in the gut.",
+   "form": "Claudin proteins line a narrow water-filled pore. Charge decides which ions pass; the pore does not recognise an organic magnesium complex.",
+   "movers": [
+    {"name": "claudin-7 and claudin-12 (candidate pore proteins)", "gene": "CLDN7, CLDN12", "card": "claudin-7-12"},
+    {"name": "tight junction (sealed seam between cells)", "gene": null, "card": "mg-paracellular"}
+   ],
+   "control": ["Omeprazole lowered claudin-7 and claudin-12 and passive Mg2+ transport in Caco-2 cells (pmc13765440)."],
+   "fraction": {"text": "The paracellular share is often cited as 80 to 90 percent, but the review says it should not be treated as fixed. This pass does not fix a number for this lentil.", "src": ["pmc13765440"]},
+   "next": ["blood"],
+   "cards": ["mg-paracellular", "claudin-7-12"],
+   "scene": {
+    "caption": "A gut seam: charged pores let the magnesium ion squeeze between two cells.",
+    "actors": [
+     {"name": "claudin-7 and claudin-12", "shape": "tetraspan membrane proteins that form strands (CLDN7 and CLDN12 residue counts open)", "size_nm": "open", "count_relative": "open", "motion": "hold the seal; their pore is the candidate route"},
+     {"name": "Mg2+ (hydrated)", "shape": "hydrated ion", "size_nm": "open", "count_relative": "open", "motion": "passes down the voltage and concentration gradient"}
+    ],
+    "events": ["Positive voltage in the lumen pulls cations through", "Pore charge decides which ions pass (pmc13765440)"]
+   }
+  },
+  {
+   "id": "transcellular",
+   "title": "Through the cell: TRPM6 and TRPM7 channels",
+   "line": "The cell takes magnesium in through two channel proteins. They are switched down when the cell already has enough.",
+   "form": "Mg2+ enters the enterocyte through apical TRPM6/TRPM7 channels, mainly in the distal small intestine and colon. Heteromers of TRPM6 and TRPM7 carry most of the epithelial uptake.",
+   "movers": [
+    {"name": "TRPM6 (2022 residues, UniProt Q9BX84)", "gene": "TRPM6", "card": "trpm6"},
+    {"name": "TRPM7 (1865 residues, UniProt Q96QT4)", "gene": "TRPM7", "card": "trpm7"}
+   ],
+   "control": ["Intracellular free Mg2+ and MgATP inhibit the channels (feedback). EGF, insulin and oestradiol raise TRPM6 expression; calcineurin inhibitors and acidosis lower it (pmc13765440)."],
+   "fraction": {"text": "The transcellular share for this lentil is not sourced. The review says the channels are saturable.", "src": ["pmc13765440"]},
+   "next": ["exit"],
+   "cards": ["trpm6", "trpm7", "mg-transcellular"],
+   "scene": {
+    "caption": "A gut cell: two channel doors on the gut side let magnesium in.",
+    "actors": [
+     {"name": "TRPM6", "shape": "channel with an intrinsic kinase domain (2022 residues)", "size_nm": "open: size in nm not sourced", "count_relative": "open", "motion": "opens to let Mg2+ in; closes when intracellular Mg2+ and MgATP rise"},
+     {"name": "TRPM7", "shape": "tetrameric channel (1865 residues; mouse cryo-EM structures exist)", "size_nm": "open", "count_relative": "open", "motion": "same gating logic; forms heteromers with TRPM6"}
+    ],
+    "events": ["Mg2+ enters through the apical channels", "Feedback from intracellular Mg2+ limits further entry"]
+   }
+  },
+  {
+   "id": "exit",
+   "title": "The far side: getting magnesium out of the cell",
+   "line": "After the cell takes magnesium in, it has to push it out to the blood side. CNNM4 is the main candidate, and the mechanism is still open.",
+   "form": "Basolateral extrusion is thought to be mainly CNNM4, with a possible role for SLC41A1. The sodium coupling of these exchangers is not settled.",
+   "movers": [
+    {"name": "CNNM4 (775 residues, UniProt Q6P4Q7)", "gene": "CNNM4", "card": "cnnm4-slc41a1"},
+    {"name": "SLC41A1 (proposed Na+/Mg2+ exchanger)", "gene": "SLC41A1", "card": "cnnm4-slc41a1"}
+   ],
+   "control": ["The sodium gradient that these models assume is kept by the sodium pump (Na+/K+-ATPase)."],
+   "fraction": {"text": "Open: the share of absorbed magnesium that leaves through CNNM4 or SLC41A1 is not quantified in the review.", "src": []},
+   "next": ["blood"],
+   "cards": ["cnnm4-slc41a1", "na-k-atpase"],
+   "scene": {
+    "caption": "The blood side of a gut cell: magnesium is pushed out, the mechanism still debated.",
+    "actors": [
+     {"name": "CNNM4", "shape": "membrane transporter-regulator (775 residues)", "size_nm": "open", "count_relative": "open", "motion": "proposed to pump Mg2+ out; its role as a transporter or regulator is still debated"},
+     {"name": "sodium pump (Na+/K+-ATPase alpha-1, 1023 residues, UniProt P05023)", "shape": "ATP-driven pump", "size_nm": "open", "count_relative": "open", "motion": "keeps sodium low inside"}
+    ],
+    "events": ["Mg2+ leaves the cell on the blood side (mechanism open)"]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: three fractions of one ion",
+   "line": "About 55 percent of blood magnesium is free and active. The rest is parked on albumin or held by small anions.",
+   "form": "Free Mg2+ (about 55 percent), albumin-bound (about 30 percent), complexed with citrate, phosphate and similar (about 15 percent).",
+   "movers": [{"name": "albumin (binds about 30 percent of plasma Mg)", "gene": null, "card": "mg-plasma"}],
+   "control": ["Albumin binding is pH-dependent: as pH rises, free Mg2+ falls (pmc13765440)."],
+   "fraction": {"text": "Normal serum range 0.75 to 0.95 mmol/L (NIH ODS). Fractions as above (Vormann et al.).", "src": ["ods-mg", "pmc13765440"]},
+   "next": ["kidney", "stores"],
+   "cards": ["mg-plasma"],
+   "scene": {
+    "caption": "Blood: most magnesium is free, some is parked on albumin.",
+    "actors": [
+     {"name": "free Mg2+", "shape": "hydrated ion", "size_nm": "open", "count_relative": "about 55% of plasma magnesium", "motion": "the only fraction that talks to channels and transporters"},
+     {"name": "albumin", "shape": "blood protein", "size_nm": "open", "count_relative": "about 30% of plasma magnesium bound", "motion": "holds magnesium in equilibrium with the free pool"}
+    ],
+    "events": ["Free Mg2+ is the signal", "Albumin buffers the free pool"]
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney: the filter that keeps or loses",
+   "line": "The kidney filters most magnesium out of the blood and takes most of it back. Claudin-16 and claudin-19 do the work in the thick ascending limb, and TRPM6 in the distal tubule.",
+   "form": "About 70 to 80 percent of circulating magnesium is ultrafilterable. Protein-bound magnesium is largely kept back.",
+   "movers": [
+    {"name": "claudin-16 (235 residues, UniProt Q9Y5I7)", "gene": "CLDN16", "card": "claudin-16"},
+    {"name": "claudin-19 (224 residues, UniProt Q8N6F1)", "gene": "CLDN19", "card": "claudin-19"},
+    {"name": "TRPM6 (distal convoluted tubule)", "gene": "TRPM6", "card": "trpm6"},
+    {"name": "Ca2+/Mg2+-sensing receptor", "gene": "CASR", "card": "casr"}
+   ],
+   "control": ["High plasma Mg2+ activates the Ca2+/Mg2+-sensing receptor, which reduces paracellular reabsorption (pmc13765440)."],
+   "fraction": {"text": "The kidney typically excretes about 120 mg of magnesium into the urine each day (NIH ODS). That number is a typical value, not a measure for this cup.", "src": ["ods-mg"]},
+   "next": ["losses", "stores"],
+   "cards": ["claudin-16", "claudin-19", "casr", "mg-kidney-excretion"],
+   "scene": {
+    "caption": "A thick ascending limb: two claudin seals let magnesium back into the blood.",
+    "actors": [
+     {"name": "claudin-16 and claudin-19", "shape": "tetraspan proteins that form cation-selective strands together", "size_nm": "open", "count_relative": "open", "motion": "build the paracellular pore for magnesium and calcium"},
+     {"name": "TRPM6 in the distal tubule", "shape": "channel with kinase domain", "size_nm": "open", "count_relative": "open", "motion": "downregulated when magnesium is in excess"}
+    ],
+    "events": ["About 70 to 80 percent of plasma Mg is filtered", "Most is taken back (pmc13765440)", "Excess is excreted in urine"]
+   }
+  },
+  {
+   "id": "stores",
+   "title": "Stores: bone and the inside of cells",
+   "line": "Most of the body's magnesium is in bone and inside cells, bound to ATP and the crystal. Only a small free pool signals.",
+   "form": "Bone: about 60 percent of body magnesium, in the hydroxyapatite lattice where it stands in for calcium. Inside cells: most is bound to nucleotides; the free pool is 0.5 to 1.0 mM.",
+   "movers": [
+    {"name": "hydroxyapatite (bone mineral)", "gene": null, "card": "mg-bone-reservoir"},
+    {"name": "MgATP (bound magnesium in the cell)", "gene": null, "card": "mg-cell-stores"}
+   ],
+   "control": ["The review says serum is kept steady at the expense of bone and intracellular stores (pmc13765440)."],
+   "fraction": {"text": "Bone about 60 percent, muscle about 25 percent, soft tissues about 14 percent of about 25 g total (Vormann et al.).", "src": ["pmc13765440"]},
+   "next": ["enzymes"],
+   "cards": ["mg-bone-reservoir", "mg-cell-stores"],
+   "scene": {
+    "caption": "Two stores: bone holds most, the cell holds its magnesium bound to ATP.",
+    "actors": [
+     {"name": "bone hydroxyapatite lattice", "shape": "crystal lattice of calcium phosphate", "size_nm": "open", "count_relative": "about 60% of body magnesium", "motion": "slow exchange with blood"},
+     {"name": "MgATP", "shape": "magnesium held in the phosphate groups of ATP", "size_nm": "open", "count_relative": "most intracellular magnesium", "motion": "the true substrate of most kinases and ATPases"}
+    ],
+    "events": ["Bone trades magnesium with the blood slowly", "Free intracellular Mg2+ is only 0.5 to 1.0 mM and acts as a signal"]
+   }
+  },
+  {
+   "id": "enzymes",
+   "title": "Enzymes that need magnesium",
+   "line": "More than 600 enzymatic reactions need Mg2+. Four examples here are sourced from database records and the review.",
+   "form": "Mg2+ sits at the active site or carries ATP into it. A database count gives a floor: 752 reviewed human UniProt entries carry Mg2+ as an annotated cofactor.",
+   "movers": [
+    {"name": "hexokinase-1 (917 residues, UniProt P19367)", "gene": "HK1", "card": "hexokinase-1"},
+    {"name": "pyruvate kinase PKM (531 residues, UniProt P14618)", "gene": "PKM", "card": "pyruvate-kinase-pkm"},
+    {"name": "sodium pump alpha-1 (1023 residues, UniProt P05023)", "gene": "ATP1A1", "card": "na-k-atpase"},
+    {"name": "creatine kinase B (381 residues, UniProt P12277)", "gene": "CKB", "card": "creatine-kinase-b"}
+   ],
+   "control": ["Free Mg2+ and MgATP switch some enzymes and channels (pmc13765440)."],
+   "fraction": {"text": "Over 600 enzymatic reactions require Mg2+ (review). 752 reviewed human UniProt entries annotate Mg2+ as a cofactor (query on the source list). Both are counts of different things; neither is the total number of Mg-binding proteins.", "src": ["pmc13765440", "uniprot-count"]},
+   "next": [],
+   "cards": ["mg-enzymes", "hexokinase-1", "pyruvate-kinase-pkm", "na-k-atpase", "creatine-kinase-b"],
+   "scene": {
+    "caption": "A cell's work bench: many enzymes hold a magnesium ion to grip ATP.",
+    "actors": [
+     {"name": "hexokinase-1", "shape": "enzyme, 917 residues", "size_nm": "open", "count_relative": "open", "motion": "phosphorylates glucose to start glycolysis"},
+     {"name": "pyruvate kinase PKM", "shape": "enzyme, 531 residues", "size_nm": "open", "count_relative": "open", "motion": "makes ATP at the end of glycolysis"}
+    ],
+    "events": ["Mg2+ carries ATP into the active site (mechanism per enzyme)", "Over 600 enzymatic reactions use Mg2+ (review)"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "Magnesium is absorbed as whatever salt it came in.", "answer": "It is absorbed as the free Mg2+ ion. The anion of the salt is handled separately (pmc13765440).", "card": "mg-free-ion"},
+  {"guess": "Your blood level tells you how much magnesium you have.", "answer": "Mostly no: most magnesium is in bone and inside cells, and the kidney holds serum steady at their expense (pmc13765440).", "card": "mg-bone-reservoir"},
+  {"guess": "The channel TRPM7 pumps excess magnesium out of the cell.", "answer": "No. It can only let Mg2+ in at physiological voltage. Its brake is intracellular Mg2+ and MgATP (pmc13765440).", "card": "trpm7"}
+ ],
+ "ledger_amounts": [
+  {"a": "Serving is 198 g (1 cup, cooked, USDA)", "alternative": "A different portion", "effect": "Scales linearly: 100 g gives 36 mg magnesium."},
+  {"a": "Lentil magnesium 36 mg per 100 g (USDA SR Legacy)", "alternative": "A different cooking or variety", "effect": "Varies with product; not compared here."},
+  {"a": "Atomic mass 24.305 g/mol as supplied in the brief", "alternative": "Using the molar mass of MgCl2 or other salts", "effect": "Would change the mmol count of a salt, not of the food's magnesium. Atomic mass is not checked against a read passage (open)."},
+  {"a": "Absorbed share 30 to 40 percent of food magnesium (ODS)", "alternative": "The paracellular share the review cites as 80 to 90 percent of absorption", "effect": "The two numbers answer different questions (share of intake absorbed, versus share of absorbed flux that is paracellular); they are not combined here."},
+  {"a": "Example food: 1 oz almonds (28.35 g), 270 mg Mg per 100 g (USDA FDC 170567)", "alternative": "Almonds instead of lentils", "effect": "76.5 mg per ounce, 3.15 mmol, about 1.90 x 10^21 atoms. Phytate and fibre content differ, and so does the absorbed share (not sourced here)."}
+ ],
+ "card_ids_needed": ["mg-free-ion", "mg-phytate", "mg-lumen", "mg-paracellular", "claudin-7-12", "mg-transcellular", "trpm6", "trpm7", "cnnm4-slc41a1", "mg-plasma", "claudin-16", "claudin-19", "casr", "mg-kidney-excretion", "mg-bone-reservoir", "mg-cell-stores", "mg-enzymes", "hexokinase-1", "pyruvate-kinase-pkm", "na-k-atpase", "creatine-kinase-b"],
+ "open": [
+  "Ion and hydrated-ion sizes for the scenes (no size source read).",
+  "Share of lentil magnesium that is phytate-bound, and how much of it phytase or acid frees (not quantified in the sources read).",
+  "Absorbed fraction for this food in this gut (ODS gives 30 to 40 percent for food in general, not per food).",
+  "Relative paracellular and transcellular share at a given intake (the review says it varies and gives no fixed number).",
+  "Whether CNNM4 or SLC41A1 couples to sodium, and in what ratio (review says not established).",
+  "Human TRPM6 and TRPM7 structures: none found for TRPM6 (full-text and accession searches); TRPM7 structures found are mouse. Human TRPM7 structure not verified (8SI2 organism not read).",
+  "Human CLDN16 and CLDN19 structures: none found by accession search. Full-text 'claudin-16' returned 38 entries, not opened.",
+  "Urine and stool magnesium amounts for an individual (outside this journey; ODS gives a typical urinary value only).",
+  "Atomic mass 24.305 g/mol: taken from the brief, not from a read passage.",
+  "Effect of gut fermentation of fibre on magnesium absorption: the review reports it mainly in animal studies."
+ ],
+ "corrections": [
+  "The phosphorus pass recorded a bot check on the NIH ODS phosphorus fact sheet. The magnesium fact sheet on the same host returned its full text this run, so it was read (PART). No bypass was used."
+ ],
+ "checks": "Card quotes checked as exact substrings of the saved text (fetch/mg-journey/corpus-*.txt) by a check script: 45 of 45 pass, 0 failed."
+}

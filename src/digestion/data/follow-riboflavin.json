@@ -1,0 +1,150 @@
+{
+ "nutrient": "riboflavin",
+ "agent": "b-vit-a",
+ "updated": "2026-12-29",
+ "travel_type": "water-soluble vitamin",
+ "nutrient_card": {"id": "riboflavin", "href": "/nutrients/riboflavin", "note": "Linked, not repeated: this file covers the journey only."},
+ "read_method": "PART for the NIH fact sheet and the 2025 transporter review (passages read from full text); DATABASE RECORD for UniProt. No abstract-only sources used.",
+ "sources": ["ods-riboflavin", "epmc-transport-review", "uniprot-slc52a1", "uniprot-slc52a2", "uniprot-slc52a3", "rcsb-8XSM"],
+ "serving": {
+  "name": "3 oz pan-fried beef liver (about 85 g)",
+  "grams": 85,
+  "mg": 2.9,
+  "ions": null,
+  "arithmetic": "2.9 mg / 1.3 mg (adult man RDA, and the label DV) = 223%; 2.9 mg / 1.1 mg (adult woman) = 264%. If the NIH figure applies (about 95% of food FAD and FMN is bioavailable, up to about 27 mg per meal): 2.9 x 0.95 = 2.8 mg absorbed, about 212% of the man's RDA. The 95% applies to FAD and FMN, and the liver's form split is not stated.",
+  "src": ["q-rib-9", "q-rib-10", "q-rib-11", "q-rib-5"],
+  "ledger": "Bioavailability assumes the liver riboflavin is FAD or FMN (q-rib-2 says over 90% of food riboflavin is in that form). Amounts are described, not prescribed."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "In the food: FAD and FMN, the cofactor forms",
+   "line": "Most riboflavin in food is already in its cofactor forms, FAD and FMN, not the free vitamin.",
+   "form": "FAD and FMN bound to proteins in the food.",
+   "movers": [{"name": "FAD and FMN in food", "gene": null, "card": "fad-fmn"}],
+   "control": ["The release of FAD and FMN from proteins in the gut is not sourced in our reads (open)."],
+   "fraction": {"text": "More than 90% of dietary riboflavin is in the form of FAD or FMN; the remaining 10% is comprised of the free form and glycosides or esters.", "src": ["q-rib-2"]},
+   "next": ["upper-intestine"],
+   "cards": ["riboflavin", "fad-fmn", "riboflavin-food-share"],
+   "scene": {
+    "caption": "A slice of liver: riboflavin sits on FAD and FMN, each a flavin ring with a tail.",
+    "actors": [
+     {"name": "FAD", "accession": null, "shape": "flavin ring plus adenine nucleotide", "size_nm": "open", "count_relative": "most of the food riboflavin", "motion": "bound to food proteins"},
+     {"name": "FMN", "accession": null, "shape": "flavin ring plus phosphate", "size_nm": "open", "count_relative": "part of the food riboflavin", "motion": "bound to food proteins"}
+    ],
+    "events": ["Cofactor forms in the food", "Released in the gut (open step)"]
+   }
+  },
+  {
+   "id": "upper-intestine",
+   "title": "Proximal small intestine: most of the uptake",
+   "line": "The first part of the small intestine absorbs most riboflavin, and little passes if a single dose is large.",
+   "form": "Free riboflavin at the brush border of the upper small intestine.",
+   "movers": [{"name": "proximal small intestine (site)", "gene": null, "card": "rfvt3-slc52a3"}],
+   "control": ["Single doses beyond about 27 mg are absorbed poorly (q-rib-4)."],
+   "fraction": {"text": "Most riboflavin is absorbed in the proximal small intestine.", "src": ["q-rib-3"]},
+   "next": ["rfvt3"],
+   "cards": ["rfvt3-slc52a3", "riboflavin"],
+   "scene": {
+    "caption": "The upper gut: most of the riboflavin is taken in here, near the start of the tube.",
+    "actors": [
+     {"name": "free riboflavin", "accession": null, "shape": "yellow flavin ring", "size_nm": "open", "count_relative": "the released load", "motion": "enters the gut wall"}
+    ],
+    "events": ["Most absorbed here", "Little absorbed above about 27 mg per dose"]
+   }
+  },
+  {
+   "id": "rfvt3",
+   "title": "RFVT3 (SLC52A3): the main gut carrier",
+   "line": "A carrier on the gut-facing side of the cell takes riboflavin in.",
+   "form": "Free riboflavin at the apical membrane.",
+   "movers": [{"name": "RFVT3 (SLC52A3)", "gene": "SLC52A3", "card": "rfvt3-slc52a3"}],
+   "control": ["Sodium depletion at neutral pH reduces uptake (q-rfvt3-3).", "The review calls RFVT3 primary; UniProt lists SLC52A1 too as high in small intestine (disagreement noted on the card)."],
+   "fraction": {"text": "RFVT3 is the primary transporter responsible for intestinal Rf uptake, a process influenced by pH levels.", "src": ["q-rev-2"]},
+   "next": ["basolateral-exit"],
+   "cards": ["rfvt3-slc52a3", "rfvt1-slc52a1"],
+   "scene": {
+    "caption": "A gut cell: an RFVT3 carrier on the gut side pulls riboflavin in with a pH-driven gradient.",
+    "actors": [
+     {"name": "RFVT3 (SLC52A3)", "accession": "UniProt Q9NQ40", "shape": "membrane carrier, 469 residues", "size_nm": "open", "count_relative": "a set number", "motion": "takes riboflavin in"},
+     {"name": "free riboflavin", "accession": null, "shape": "flavin ring", "size_nm": "open", "count_relative": "the released load", "motion": "enters the cell"}
+    ],
+    "events": ["Riboflavin taken in"]
+   }
+  },
+  {
+   "id": "basolateral-exit",
+   "title": "Out to the blood: RFVT1 and RFVT2",
+   "line": "Two other carriers move riboflavin from the far side of the cell into the blood.",
+   "form": "Riboflavin at the basolateral side, facing the blood.",
+   "movers": [
+    {"name": "RFVT1 (SLC52A1)", "gene": "SLC52A1", "card": "rfvt1-slc52a1"},
+    {"name": "RFVT2 (SLC52A2)", "gene": "SLC52A2", "card": "rfvt2-slc52a2"}
+   ],
+   "control": ["Affinity values differ: KM 0.33 uM (RFVT2), 0.98 uM (RFVT3), 1.38 uM (RFVT1)."],
+   "fraction": {"text": "In contrast, RFVT1 and RFVT2 predominantly mediate Rf transport from the basolateral side into the portal circulation.", "src": ["q-rev-3"]},
+   "next": ["cell-cofactor"],
+   "cards": ["rfvt1-slc52a1", "rfvt2-slc52a2"],
+   "scene": {
+    "caption": "The far side of a gut cell: two carriers push riboflavin out into the blood vessel beside the gut.",
+    "actors": [
+     {"name": "RFVT1 (SLC52A1)", "accession": "UniProt Q9NWF4", "shape": "membrane carrier, 448 residues", "size_nm": "open", "count_relative": "a set number", "motion": "exports riboflavin to blood"},
+     {"name": "RFVT2 (SLC52A2)", "accession": "UniProt Q9HAB3; RCSB 8XSM (EM, 3.01 Angstrom)", "shape": "membrane carrier, 445 residues", "size_nm": "open", "count_relative": "a set number", "motion": "exports riboflavin to blood"}
+    ],
+    "events": ["Riboflavin exported", "Into the portal blood"]
+   }
+  },
+  {
+   "id": "cell-cofactor",
+   "title": "Inside the cell: back to FAD and FMN",
+   "line": "Cells rebuild the cofactors from riboflavin, and FAD and FMN then sit inside enzymes.",
+   "form": "FAD and FMN bound to enzymes in the cytoplasm and mitochondria.",
+   "movers": [{"name": "FAD and FMN", "gene": null, "card": "fad-fmn"}],
+   "control": ["The enzyme that builds FAD and FMN from riboflavin is not named in our reads (open)."],
+   "fraction": {"text": "This vitamin is an essential component of two major coenzymes, flavin mononucleotide (FMN; also known as riboflavin-5'-phosphate) and flavin adenine dinucleotide (FAD).", "src": ["q-rib-1"]},
+   "next": ["cofactor-job"],
+   "cards": ["fad-fmn", "flavoproteins"],
+   "scene": {
+    "caption": "Inside the cell: riboflavin is rebuilt into FMN and FAD, which sit in enzyme pockets.",
+    "actors": [
+     {"name": "FAD", "accession": null, "shape": "flavin ring with an adenine tail", "size_nm": "open", "count_relative": "many", "motion": "bound to enzymes"}
+    ],
+    "events": ["Riboflavin becomes FMN or FAD", "Bound to enzymes"]
+   }
+  },
+  {
+   "id": "cofactor-job",
+   "title": "The cofactor job: over 90 enzymes, and two handoffs",
+   "line": "FAD and FMN carry electrons in more than 90 enzymes, and they also feed the niacin and B6 routes.",
+   "form": "Flavin cofactors inside flavoproteins.",
+   "movers": [{"name": "flavoproteins", "gene": null, "card": "flavoproteins"}],
+   "control": ["Riboflavin transporter deficiency shows what happens when the carriers fail (q-rib-8)."],
+   "fraction": {"text": "These flavin derivatives are vital cofactors for over 90 flavoproteins, including 75 that require FAD, 9 that depend on FMN, and 6 that serve as Rf transporters or cytosolic enzymes.", "src": ["q-rev-4"]},
+   "next": [],
+   "cards": ["flavoproteins", "riboflavin-transporter-deficiency", "niacin-deficiency-and-tryptophan", "b6"],
+   "scene": {
+    "caption": "Many enzymes, one cofactor family: FAD and FMN carry electrons between them.",
+    "actors": [
+     {"name": "flavoproteins (over 90)", "accession": null, "shape": "enzymes with a flavin", "size_nm": "open", "count_relative": "over 90 kinds", "motion": "pass electrons along"}
+    ],
+    "events": ["Electron passed", "Tryptophan to niacin needs FAD", "B6 to PLP needs FMN"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "Riboflavin in food is the free vitamin.", "answer": "More than 90% of food riboflavin is FAD or FMN, bound to proteins, so the gut must release it first (q-rib-2).", "card": "fad-fmn"},
+  {"guess": "Riboflavin transporters only feed the blood.", "answer": "Two carriers do export to blood, but the gut-side carrier RFVT3 does the main uptake (q-rev-2, q-rev-3).", "card": "rfvt3-slc52a3"},
+  {"guess": "A big dose is absorbed like a food dose.", "answer": "Absorption is limited: little is taken up from single doses beyond about 27 mg (q-rib-4).", "card": "riboflavin"}
+ ],
+ "ledger_amounts": [
+  {"a": "Liver riboflavin treated as 95% bioavailable (FAD and FMN form)", "alternative": "Use the whole 2.9 mg as intake", "effect": "2.8 mg vs 2.9 mg absorbed-or-intake; about 212% vs 223% of the men's RDA."},
+  {"a": "RFVT3 as primary gut carrier (review)", "alternative": "RFVT1 and RFVT3 both high in small intestine (UniProt)", "effect": "Which carrier does most of the work is a judgement; the card says so."}
+ ],
+ "open": [
+  "Enzyme that releases FAD and FMN from food proteins in the gut.",
+  "Enzyme that builds FAD and FMN from riboflavin in cells (not named in our reads).",
+  "Liver riboflavin storage: the fact sheet says only small amounts are stored in liver, heart and kidneys.",
+  "Structure for RFVT3: the UniProt record lists 8XSN; not read as a structure here. For RFVT1 and RFVT2 see their own records."
+ ],
+ "card_ids_needed": ["riboflavin", "fad-fmn", "riboflavin-food-share", "rfvt3-slc52a3", "rfvt1-slc52a1", "rfvt2-slc52a2", "flavoproteins", "riboflavin-transporter-deficiency", "niacin-deficiency-and-tryptophan", "b6", "rcsb-8XSM"]
+}

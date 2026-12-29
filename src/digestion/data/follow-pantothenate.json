@@ -1,0 +1,542 @@
+{
+ "nutrient": "pantothenate",
+ "vitamin": "B5",
+ "agent": "b-vit-b",
+ "updated": "2026-12-29",
+ "status_note": "Journey drafted from passages read in this pass. Read methods are per source. Anything not read is listed under open.",
+ "caveat": "Amounts here are described, not prescribed. If you have a kidney or heart condition, or take medicines, talk to a clinician before changing intake. No supplement advice.",
+ "nutrient_card": {
+  "id": "pantothenate",
+  "href": "/nutrients/pantothenate"
+ },
+ "sources": [
+  {
+   "id": "ods-panto",
+   "title": "NIH Office of Dietary Supplements, Pantothenic Acid: Fact Sheet for Health Professionals",
+   "read": "PART",
+   "read_detail": "Main text on CoA and ACP, absorption, Table 1 (AI), Table 2 (food content), urinary status and deficiency passages read; reference list and the excess-intake section not read.",
+   "url": "https://ods.od.nih.gov/factsheets/PantothenicAcid-HealthProfessional/",
+   "licence": "US government work (public domain in the US)"
+  },
+  {
+   "id": "smvt-struct-2026",
+   "title": "Zhen, Wang, Zhang et al. 2026, Structural basis for multivitamin recognition and transport by human SMVT (Nat Commun 17:8036), PMC13454448",
+   "read": "PART",
+   "read_detail": "Europe PMC full-text XML, open access. Read: abstract, the D-PA binding mode, the IC50 comparison, the sodium-site section. Methods and molecular dynamics supplement not read.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13454448/",
+   "licence": "CC BY-NC-ND 4.0. Figures are not reproduced here; text paraphrased and linked out only."
+  },
+  {
+   "id": "uniprot-smvt",
+   "title": "UniProt Q9Y289, SLC5A6 (sodium-dependent multivitamin transporter), human",
+   "read": "DATABASE RECORD",
+   "read_detail": "Function, name, sequence length and mass read from the flat-file record.",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9Y289.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-pank2",
+   "title": "UniProt Q9BZ23, PANK2 (pantothenate kinase 2, mitochondrial), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9BZ23.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-pank1",
+   "title": "UniProt Q8TE04, PANK1 (pantothenate kinase 1), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q8TE04.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-ppcs",
+   "title": "UniProt Q9HAB8, PPCS (phosphopantothenate--cysteine ligase), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9HAB8.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-ppcdc",
+   "title": "UniProt Q96CD2, PPCDC (phosphopantothenoylcysteine decarboxylase), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q96CD2.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-coasy",
+   "title": "UniProt Q13057, COASY (bifunctional coenzyme A synthase), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q13057.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  },
+  {
+   "id": "uniprot-ndufab1",
+   "title": "UniProt O14561, NDUFAB1 (acyl carrier protein, mitochondrial), human",
+   "read": "DATABASE RECORD",
+   "read_detail": "Function, modified-residue annotation (Ser112 phosphopantetheine) and sequence length read.",
+   "url": "https://rest.uniprot.org/uniprotkb/O14561.txt",
+   "licence": "CC BY 4.0 (UniProt)"
+  }
+ ],
+ "serving": {
+  "name": "Chicken breast, skinless, roasted, 3 ounces (ODS Table 2)",
+  "grams": null,
+  "mg": 1.3,
+  "mcg": null,
+  "ions": null,
+  "arithmetic": "1.3 mg ÷ 5 mg (adult Adequate Intake, 19+ years; also the Daily Value) = 0.26, so about 26%. ODS gives the same 26% as its Daily Value percentage.",
+  "src": ["ods-panto"],
+  "ledger": "ODS gives food values per serving in ounces, so no gram weight is computed. ODS also says the body absorbs about 40 to 61% (roughly half) of food pantothenate, so the 1.3 mg is the content, not the amount absorbed. Food processing can lose 20 to nearly 80% (ods-panto)."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "Food: most pantothenate is hidden inside CoA",
+   "line": "Most food pantothenate is not free. It is locked inside coenzyme A and related molecules, which the gut has to break down first.",
+   "form": "Coenzyme A and phosphopantetheine in the food matrix; some free pantothenate.",
+   "movers": [],
+   "control": [
+    "Food processing can remove 20 to nearly 80% of pantothenate (ods-panto).",
+    "Limited data indicate the body absorbs 40 to 61% of pantothenate from foods (ods-panto)."
+   ],
+   "fraction": {
+    "text": "About 85% of dietary pantothenic acid is in the form of CoA or phosphopantetheine (ods-panto).",
+    "src": ["ods-panto"]
+   },
+   "next": ["lumen-release"],
+   "cards": ["pantothenic-acid", "coenzyme-a", "dietary-intake-pantothenate"],
+   "scene": {
+    "caption": "A piece of chicken: pantothenate is mostly hidden inside coenzyme A.",
+    "actors": [
+     {
+      "name": "coenzyme A (food form)",
+      "accession": "open (small molecule; no single record read)",
+      "shape": "pantothenate linked to a phosphate and an adenine nucleotide",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "about 85% of the food pantothenate",
+      "motion": "held until the gut breaks it apart"
+     },
+     {
+      "name": "free pantothenate",
+      "accession": "open",
+      "shape": "small molecule",
+      "size_nm": "open",
+      "size_sourced": "219 Da (smvt-struct-2026)",
+      "count_relative": "the small remainder",
+      "motion": "ready to be taken up"
+     }
+    ],
+    "events": [
+     "Most pantothenate is locked in CoA",
+     "Gut enzymes free it"
+    ]
+   }
+  },
+  {
+   "id": "lumen-release",
+   "title": "Gut lumen: enzymes strip CoA back to pantothenate",
+   "line": "Enzymes in the gut lumen and gut cells remove the parts of coenzyme A, leaving free pantothenate. Pantetheine is taken up by gut cells and converted.",
+   "form": "Pantothenate and pantetheine in the intestinal lumen and at the gut-cell surface.",
+   "movers": [
+    {
+     "name": "nucleosidases, peptidases and phosphorylases (digestive enzymes)",
+     "gene": null,
+     "card": "pantothenate-release"
+    }
+   ],
+   "control": [
+    "Intestinal flora also produce pantothenate; its contribution to absorbed pantothenate is not known (ods-panto)."
+   ],
+   "fraction": {
+    "text": "Digestive enzymes (nucleosidases, peptidases and phosphorylases) convert CoA and phosphopantetheine to pantothenic acid in the lumen and intestinal cells. Pantetheine is taken up by intestinal cells and converted to pantothenate before reaching the blood (ods-panto).",
+    "src": ["ods-panto"]
+   },
+   "next": ["smvt-uptake"],
+   "cards": ["pantothenate-release", "coenzyme-a", "pantetheine"],
+   "scene": {
+    "caption": "The lumen: enzymes trim coenzyme A down to free pantothenate.",
+    "actors": [
+     {
+      "name": "digestive phosphorylases, nucleosidases and peptidases",
+      "accession": "open (enzyme classes named by ODS; no single record read)",
+      "shape": "enzymes",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "a set number",
+      "motion": "strip CoA to pantothenate"
+     },
+     {
+      "name": "pantetheine",
+      "accession": "open",
+      "shape": "pantothenate linked to cysteamine",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "a share of the food load",
+      "motion": "taken up by gut cells, then converted"
+     }
+    ],
+    "events": [
+     "Enzymes strip the CoA",
+     "Pantetheine enters gut cells"
+    ]
+   }
+  },
+  {
+   "id": "smvt-uptake",
+   "title": "Brush border: SMVT takes pantothenate in with sodium",
+   "line": "The same transporter that takes in biotin also takes in pantothenate, pulling in sodium with it.",
+   "form": "Free pantothenate at the brush border of the small intestine.",
+   "movers": [
+    {
+     "name": "SMVT (SLC5A6), sodium-coupled",
+     "gene": "SLC5A6",
+     "card": "smvt-slc5a6"
+    },
+    {
+     "name": "sodium ion",
+     "gene": null,
+     "card": "sodium-coupled-symport"
+    }
+   ],
+   "control": [
+    "ODS describes pantothenate absorption as active transport, and possibly simple diffusion at higher doses. ODS does not name SMVT; the SMVT role comes from UniProt (uniprot-smvt)."
+   ],
+   "fraction": {
+    "text": "SMVT is required for pantothenate uptake in the intestine across the brush border membrane (UniProt Q9Y289 function, citing PubMed:19211916).",
+    "src": ["uniprot-smvt"]
+   },
+   "next": ["smvt-binding"],
+   "cards": ["smvt-slc5a6", "sodium-coupled-symport", "pantothenic-acid"],
+   "scene": {
+    "caption": "The brush border: SMVT carries pantothenate in while two sodium ions flow in with it.",
+    "actors": [
+     {
+      "name": "SMVT (SLC5A6)",
+      "accession": "UniProt Q9Y289",
+      "shape": "membrane transporter",
+      "size_nm": "open",
+      "size_sourced": "635 aa, 68.6 kDa (uniprot-smvt)",
+      "count_relative": "many on the brush border",
+      "motion": "binds pantothenate with sodium, then opens inside"
+     },
+     {
+      "name": "sodium ion",
+      "accession": "open",
+      "shape": "Na+",
+      "size_nm": "negligible",
+      "size_sourced": "open",
+      "count_relative": "high outside the cell",
+      "motion": "two sodium per substrate (smvt-struct-2026)"
+     },
+     {
+      "name": "pantothenate (D-PA)",
+      "accession": "open",
+      "shape": "small molecule",
+      "size_nm": "open",
+      "size_sourced": "219 Da (smvt-struct-2026)",
+      "count_relative": "the released load",
+      "motion": "carried in"
+     }
+    ],
+    "events": [
+     "SMVT binds pantothenate and sodium",
+     "Two sodium per pantothenate"
+    ]
+   }
+  },
+  {
+   "id": "smvt-binding",
+   "title": "Inside SMVT: pantothenate's acid end is pinned, its head group held by three residues",
+   "line": "The transporter's pocket is the same one biotin uses. Pantothenate's carboxyl end is pinned to a helix kink, and its head group is held by a polar triad.",
+   "form": "Pantothenate (D-PA) in the occluded state of SMVT.",
+   "movers": [
+    {
+     "name": "SMVT transmembrane helix 1 (kinked, TM1)",
+     "gene": "SLC5A6",
+     "card": "smvt-slc5a6"
+    }
+   ],
+   "control": [
+    "Pantothenate inhibits biotin transport with IC50 89.7 µM (smvt-struct-2026, Fig 3a). This shows it competes for the same site."
+   ],
+   "fraction": {
+    "text": "The D-PA carboxyl forms electrostatic contacts with the main-chain amino groups of Ser81 and Ala84 and a hydrogen bond with Tyr156. Its head is coordinated by a polar triad of Gln80, Tyr106 and Gln301; the terminal hydroxyl of the pantoic acid part hydrogen-bonds these residues (smvt-struct-2026, Fig 3f text).",
+    "src": ["smvt-struct-2026"]
+   },
+   "next": ["ppk-first-step"],
+   "cards": ["smvt-slc5a6", "pantothenic-acid"],
+   "scene": {
+    "caption": "Inside SMVT: the carboxyl end of pantothenate is pinned, the head sits in a three-residue cup.",
+    "actors": [
+     {
+      "name": "SMVT binding pocket",
+      "accession": "UniProt Q9Y289",
+      "shape": "pocket in the membrane core",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "one per transporter",
+      "motion": "holds the acid end at a kink, the head in a polar triad"
+     },
+     {
+      "name": "pantothenate (D-PA)",
+      "accession": "open",
+      "shape": "carboxyl end, pantoic acid head",
+      "size_nm": "open",
+      "size_sourced": "219 Da (smvt-struct-2026)",
+      "count_relative": "one per site",
+      "motion": "carboxyl pinned, head in the triad"
+     }
+    ],
+    "events": [
+     "Carboxyl pinned to the helix kink",
+     "Head held by Gln80, Tyr106, Gln301"
+    ]
+   }
+  },
+  {
+   "id": "ppk-first-step",
+   "title": "Cell: pantothenate kinase makes the first committed step",
+   "line": "Inside the cell, pantothenate kinase adds a phosphate to pantothenate. This is the first step of coenzyme A synthesis and the rate-limiting one.",
+   "form": "Pantothenate and ATP in the cytosol and mitochondria.",
+   "movers": [
+    {
+     "name": "pantothenate kinase 1 (PANK1)",
+     "gene": "PANK1",
+     "card": "pank"
+    },
+    {
+     "name": "pantothenate kinase 2 (PANK2, mitochondrial)",
+     "gene": "PANK2",
+     "card": "pank"
+    }
+   ],
+   "control": [
+    "ODS: pantothenate kinase is essential for CoA and phosphopantetheine synthesis (ods-panto)."
+   ],
+   "fraction": {
+    "text": "PANK2 catalyzes the phosphorylation of pantothenate to 4'-phosphopantothenate, the first and rate-determining step of CoA synthesis (UniProt Q9BZ23). PANK1 does the same first and rate-determining step (UniProt Q8TE04).",
+    "src": ["uniprot-pank2", "uniprot-pank1"]
+   },
+   "next": ["cysteine-steps"],
+   "cards": ["pank", "coenzyme-a"],
+   "scene": {
+    "caption": "The first kinase: a phosphate is added to pantothenate, the rate-setting step.",
+    "actors": [
+     {
+      "name": "pantothenate kinase (PANK1 or PANK2)",
+      "accession": "UniProt Q8TE04 (PANK1), Q9BZ23 (PANK2)",
+      "shape": "enzyme",
+      "size_nm": "open",
+      "size_sourced": "PANK1 598 aa, 64.3 kDa; PANK2 570 aa, 62.7 kDa (uniprot-pank1, uniprot-pank2)",
+      "count_relative": "a set number",
+      "motion": "adds a phosphate to pantothenate"
+     }
+    ],
+    "events": [
+     "Pantothenate becomes 4'-phosphopantothenate",
+     "This is the rate-setting step"
+    ]
+   }
+  },
+  {
+   "id": "cysteine-steps",
+   "title": "Cell: three enzymes turn pantothenate into coenzyme A",
+   "line": "PPCS attaches a cysteine, PPCDC removes its carboxyl group to leave 4'-phosphopantetheine, and COASY adds adenosine and then a second phosphate. The result is coenzyme A.",
+   "form": "4'-phosphopantothenate, then 4-phosphopantothenoylcysteine, then 4'-phosphopantetheine, then dephospho-CoA, then CoA.",
+   "movers": [
+    {
+     "name": "phosphopantothenate--cysteine ligase (PPCS)",
+     "gene": "PPCS",
+     "card": "ppcs"
+    },
+    {
+     "name": "phosphopantothenoylcysteine decarboxylase (PPCDC)",
+     "gene": "PPCDC",
+     "card": "ppcdc"
+    },
+    {
+     "name": "bifunctional coenzyme A synthase (COASY)",
+     "gene": "COASY",
+     "card": "coasy"
+    }
+   ],
+   "control": [
+    "PPCS has a preference for ATP over CTP (uniprot-ppcs, partial read).",
+    "Coenzyme A is then the donor of acetyl and acyl groups in many reactions (ods-panto)."
+   ],
+   "fraction": {
+    "text": "PPCS conjugates cysteine to 4'-phosphopantothenate (UniProt Q9HAB8). PPCDC decarboxylates the cysteine moiety to form 4'-phosphopantetheine (UniProt Q96CD2). COASY catalyzes the fourth step, adenylation of 4'-phosphopantetheine, and the fifth, phosphorylation of dephospho-CoA to CoA (UniProt Q13057).",
+    "src": ["uniprot-ppcs", "uniprot-ppcdc", "uniprot-coasy"]
+   },
+   "next": ["acp-and-coa-use"],
+   "cards": ["ppcs", "ppcdc", "coasy", "coenzyme-a"],
+   "scene": {
+    "caption": "Three steps: a cysteine is hooked on, its acid end is cut off, then adenosine and a phosphate complete CoA.",
+    "actors": [
+     {
+      "name": "PPCS",
+      "accession": "UniProt Q9HAB8",
+      "shape": "ligase enzyme",
+      "size_nm": "open",
+      "size_sourced": "311 aa, 34.0 kDa (uniprot-ppcs)",
+      "count_relative": "a set number",
+      "motion": "joins cysteine to the phosphopantothenate"
+     },
+     {
+      "name": "PPCDC",
+      "accession": "UniProt Q96CD2",
+      "shape": "decarboxylase enzyme",
+      "size_nm": "open",
+      "size_sourced": "204 aa, 22.4 kDa (uniprot-ppcdc)",
+      "count_relative": "a set number",
+      "motion": "removes the cysteine carboxyl"
+     },
+     {
+      "name": "COASY",
+      "accession": "UniProt Q13057",
+      "shape": "bifunctional enzyme (two active sites)",
+      "size_nm": "open",
+      "size_sourced": "564 aa, 62.3 kDa (uniprot-coasy)",
+      "count_relative": "a set number",
+      "motion": "adenylates, then phosphorylates"
+     }
+    ],
+    "events": [
+     "Cysteine is attached",
+     "Carboxyl group is removed",
+     "Adenosine then phosphate make CoA"
+    ]
+   }
+  },
+  {
+   "id": "acp-and-coa-use",
+   "title": "Acyl carrier protein: the pantothenate arm that holds the growing fatty acid",
+   "line": "Pantothenate is also the arm of the acyl carrier protein. A serine on that protein carries the arm, and the growing fatty acid chain hangs on its tip.",
+   "form": "Acyl carrier protein with phosphopantetheine on a serine; CoA as the general acyl donor.",
+   "movers": [
+    {
+     "name": "acyl carrier protein, mitochondrial (NDUFAB1)",
+     "gene": "NDUFAB1",
+     "card": "acyl-carrier-protein"
+    }
+   ],
+   "control": [
+    "ODS: acyl carrier protein's main role is in fatty acid synthesis; most pantothenate in tissues is CoA (ods-panto)."
+   ],
+   "fraction": {
+    "text": "NDUFAB1 carries the growing fatty acid chain in fatty acid biosynthesis. Its residue Ser112 is modified to O-(pantetheine 4'-phosphoryl)serine (UniProt O14561). It is also an accessory subunit of mitochondrial complex I (UniProt O14561).",
+    "src": ["uniprot-ndufab1", "ods-panto"]
+   },
+   "next": ["urine-status"],
+   "cards": ["acyl-carrier-protein", "coenzyme-a", "phosphopantetheine"],
+   "scene": {
+    "caption": "The acyl carrier: a pantetheine arm swings a growing fatty acid between enzymes.",
+    "actors": [
+     {
+      "name": "NDUFAB1 (acyl carrier protein)",
+      "accession": "UniProt O14561",
+      "shape": "small protein with a phosphopantetheine arm on Ser112",
+      "size_nm": "open",
+      "size_sourced": "156 aa, 17.4 kDa (uniprot-ndufab1)",
+      "count_relative": "many in mitochondria",
+      "motion": "arm swings the fatty acid chain to each enzyme in turn"
+     },
+     {
+      "name": "growing fatty acid chain",
+      "accession": "open",
+      "shape": "chain",
+      "size_nm": "open",
+      "size_sourced": "open",
+      "count_relative": "the synthesis load",
+      "motion": "attached at the arm's tip"
+     }
+    ],
+    "events": [
+     "Arm on Ser112 holds the chain",
+     "Chain passes between enzymes"
+    ]
+   }
+  },
+  {
+   "id": "urine-status",
+   "title": "Urine: the body's leftover pantothenate shows its status",
+   "line": "Pantothenate not used by the body leaves in urine. Urine is the most reliable status clue for pantothenate.",
+   "form": "Free pantothenate in urine.",
+   "movers": [],
+   "control": [
+    "Typical American diet: about 2.6 mg/day in urine. Less than 1 mg/day suggests deficiency (ods-panto).",
+    "Typical US mixed-diet intake is estimated at about 6 mg/day (ods-panto, citing a study)."
+   ],
+   "fraction": {
+    "text": "Urinary concentrations are the most reliable indicators of pantothenate status; the typical urinary excretion rate is about 2.6 mg/day (ods-panto).",
+    "src": ["ods-panto"]
+   },
+   "next": [],
+   "cards": ["pantothenate-status-urine", "pantothenic-acid", "dietary-intake-pantothenate"],
+   "scene": {
+    "caption": "Urine: a steady trickle of leftover pantothenate reflects recent intake.",
+    "actors": [
+     {
+      "name": "urinary pantothenate",
+      "accession": "open",
+      "shape": "small molecule",
+      "size_nm": "open",
+      "size_sourced": "219 Da (smvt-struct-2026)",
+      "count_relative": "the leftover load",
+      "motion": "filtered out in urine"
+     }
+    ],
+    "events": [
+     "Typical excretion about 2.6 mg/day",
+     "Under 1 mg/day suggests deficiency"
+    ]
+   }
+  }
+ ],
+ "flips": [
+  {
+   "guess": "Pantothenate is absorbed as the coenzyme itself, intact.",
+   "answer": "Most food pantothenate is in CoA, but gut enzymes break CoA down first; pantothenate is then absorbed (ods-panto).",
+   "card": "coenzyme-a"
+  },
+  {
+   "guess": "The enzyme that makes coenzyme A from pantothenate is a single step.",
+   "answer": "It takes five steps. PANK starts it, PPCS and PPCDC handle the cysteine, and COASY finishes with two steps (uniprot-coasy and the PANK, PPCS and PPCDC records).",
+   "card": "pank"
+  },
+  {
+   "guess": "The acyl carrier protein is a different molecule from coenzyme A.",
+   "answer": "ACP carries the same pantetheine arm as CoA, attached to a serine of the protein (uniprot-ndufab1, ods-panto).",
+   "card": "acyl-carrier-protein"
+  }
+ ],
+ "ledger_amounts": [
+  {
+   "a": "Adult AI 5 mg/day (ods-panto, Table 1); Daily Value 5 mg",
+   "alternative": "Typical US intake about 6 mg/day (ods-panto, citing a study)",
+   "effect": "A typical intake sits near the AI; the 26% figure is one serving, not a day's total."
+  },
+  {
+   "a": "Food pantothenate absorbed 40 to 61% (ods-panto)",
+   "alternative": "Supplement pantothenate, which ODS says has no comparative bioavailability study with food forms",
+   "effect": "The food absorption range is not applied to supplements here."
+  }
+ ],
+ "card_ids_needed": [
+  "pantothenic-acid", "coenzyme-a", "dietary-intake-pantothenate", "pantothenate-release", "pantetheine",
+  "smvt-slc5a6", "sodium-coupled-symport",
+  "pank", "ppcs", "ppcdc", "coasy",
+  "acyl-carrier-protein", "phosphopantetheine",
+  "pantothenate-status-urine"
+ ],
+ "open": [
+  "Pantothenate kinase reaction partners (ATP, rate-limiting regulation) beyond the function line: not read in this pass.",
+  "PANK3 and PANK4 roles: not read.",
+  "Mitochondrial versus cytosolic CoA pools: not sourced here.",
+  "Excess pantothenate effects (ODS section not read): not covered.",
+  "Gram weight of the chicken serving: ODS gives ounces only.",
+  "How much of gut-made pantothenate (flora) is absorbed: ODS says not known.",
+  "Structures of human PPCS, PPCDC, COASY and PANK in the PDB: not checked in this pass."
+ ]
+}

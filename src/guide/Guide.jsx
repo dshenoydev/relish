@@ -551,7 +551,7 @@ function GuideInner() {
     <>
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
-          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
+          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />

@@ -131,7 +131,7 @@ export default function ChooseForMe({ onOpenMonth }) {
     const p = prefsOf(ans); write(CHOOSE_KEY, ans); savePrefs(p);
     const m = { ...generateMonth(p, { seed }), chosen: true };
     if (auditMonth(m, p).length) return;      // a month with a left-out food in it is never shown
-    write(MONTH_KEY, m); setMonth(m); setAt(0);
+    write(MONTH_KEY, m); setMonth(m); setAt(0); setOpen(true);
   };
   const prefs = useMemo(() => prefsOf(ans), [ans]);   // eslint-disable-line
   const picks = useMemo(() => {

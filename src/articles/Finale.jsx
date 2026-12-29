@@ -36,9 +36,10 @@ function arrange(doors, last) {
 
 function Pic({ slug, k, big }) {
   const ph = slug && artReal(slug), sc = slug && artScene(slug);
-  const img = (x, credit) => x && <><img className="fin-img" src={x.src} alt="" width={x.w} height={x.h} loading="lazy" decoding="async" />{credit && x.credit && <span className="fin-credit">{x.credit}</span>}</>;
+  // the credit is not drawn on the picture: a disclosure under it keeps it one tap away
+  const img = (x, credit) => x && <><img className="fin-img" src={x.src} alt="" width={x.w} height={x.h} loading="lazy" decoding="async" />{credit && x.credit && <details className="fin-credit"><summary>Photo credit</summary><span>{x.credit}</span></details>}</>;
   return (
-    <span className="fin-pic" aria-hidden="true">
+    <span className="fin-pic">
       <W real={img(ph, true) || img(sc)} cozy={img(sc) || img(ph, true)} />
       <span className="fin-glyph"><Icon name={k.icon} size={big ? 54 : 38} /></span><i /><i /><i />
     </span>

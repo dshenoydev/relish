@@ -83,4 +83,6 @@
 .fin-pic:has(.fin-img)::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--k, #2f7a5f) 30%, transparent); }
 .fin-pic:has(.fin-img) .fin-glyph { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .fin-pic:has(.fin-img) i { display: none; }
-.fin-credit { position: absolute; z-index: 1; left: 6px; bottom: 4px; right: 6px; font-size: 10px; line-height: 1.2; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.8); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fin-credit { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--rl-muted, #5c6b62); }
+.fin-credit summary { cursor: pointer; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.fin-credit summary:focus-visible { outline: 2px solid var(--rl-accent, #2f6b4f); outline-offset: 2px; }

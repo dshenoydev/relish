@@ -19,11 +19,10 @@ export function ArticleThumb({ a, big = false }) {
   const plain = photo
     ? <img className="ar-thumb-photo" src={photo.src} alt="" width={photo.w} height={photo.h} loading="lazy" decoding="async" />
     : still || <span className="ar-thumb-plain"><Icon name={kindIcon} size={big ? 40 : 30} /></span>;
-  // a photograph gives its author and licence; how the illustrations are made is said once, in the footer (About the pictures)
-  const tag = (t) => <span className="ar-thumb-credit">{t}</span>;
+  // no credit is drawn on a thumbnail (Amit, 29 Dec). A photograph's author and licence sit in the article, one tap away
   return (
     <span className={`ar-thumb${big ? " is-big" : ""}`} aria-hidden="true">
-      <W real={<>{plain}{photo?.credit && tag(photo.credit)}</>} cozy={<>{still || <span className="ar-thumb-plain"><WorldIcon name={kindIcon} size={big ? 38 : 28} /></span>}</>} />
+      <W real={<>{plain}</>} cozy={<>{still || <span className="ar-thumb-plain"><WorldIcon name={kindIcon} size={big ? 38 : 28} /></span>}</>} />
     </span>
   );
 }

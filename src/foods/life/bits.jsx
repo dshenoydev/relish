@@ -2,6 +2,7 @@
 import Icon from "../../ui/Icon.jsx";
 import { Fold } from "../../ui/Fold.jsx";
 import { arr, useLife } from "./data.js";
+import { Rich } from "./Text.jsx";
 
 export function Section({ id, n, title, line, data, children }) {
   return (
@@ -52,7 +53,7 @@ export function Gaps({ data }) {
     <div className="lf-gaps">
       {unknown.length > 0 && (
         <Fold level={3} icon={<Icon name="info" size={18} />} title="What we do not know">
-          <ul className="lf-list">{unknown.map((u, i) => <li key={i}>{typeof u === "string" ? u : u.text}</li>)}</ul>
+          <ul className="lf-list">{unknown.map((u, i) => <li key={i}><Rich text={typeof u === "string" ? u : u.text} /></li>)}</ul>
         </Fold>
       )}
       {ledger.length > 0 && (
@@ -62,7 +63,7 @@ export function Gaps({ data }) {
               <li key={i}>
                 <b>{l.kind}</b>
                 <span className={`lf-st lf-st-${String(l.status).split(/[ ,]/)[0]}`}>{l.status}</span>
-                {l.note && <small>{l.note}</small>}
+                {l.note && <small><Rich text={l.note} /></small>}
               </li>
             ))}
           </ul>

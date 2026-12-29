@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { arr, num } from "./data.js";
 import { Cites } from "./Sources.jsx";
+import { Rich } from "./Text.jsx";
 import { CardButton, Gaps, Section, Tiles, rest } from "./bits.jsx";
 import Orchard from "./Orchard.jsx";
 import Truck from "./Truck.jsx";
@@ -67,7 +68,7 @@ function Variety({ v }) {
     <details className={`lf-variety${v.engineered ? " is-eng" : ""}`}>
       <summary><b>{v.name}</b><span>{v.engineered ? "genetically engineered" : "bred"}</span></summary>
       {v.parents && <p>Parents: {v.parents}</p>}
-      {v.note && <p>{v.note}</p>}
+      {v.note && <p><Rich text={v.note} /></p>}
       <VarietySources ids={[].concat(v.src || [])} />
     </details>
   );

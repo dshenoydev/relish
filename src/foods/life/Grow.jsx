@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { arr, num, reducedMotion } from "./data.js";
 import { CardButton, Gaps, Section, Tiles, rest } from "./bits.jsx";
 import { Cites } from "./Sources.jsx";
+import { Rich } from "./Text.jsx";
 
 const MEASURES = [["diameterMm", "Width", "mm"], ["massG", "Weight", "g"]];
 
@@ -85,7 +86,7 @@ export default function Grow({ data, n }) {
                 <details className="lf-drop">
                   <summary>How the curve was fitted</summary>
                   {data.fit.equation && <p><code>{data.fit.equation}</code></p>}
-                  {data.fit.note && <p>{data.fit.note}</p>}
+                  {data.fit.note && <p><Rich text={data.fit.note} /></p>}
                   <Assumptions list={data.fit.assumptions} />
                 </details>
               )}

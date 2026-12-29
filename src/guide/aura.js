@@ -10,7 +10,7 @@
 import { lineBoxes, clearMark } from "./mark.js";
 
 export const LOOKS = ["lift", "halo", "ink", "depth", "emboss", "glow3d"];   // depth, emboss, glow3d: 3D candidates (29 Dec)
-export const DEFAULT_LOOK = "ink";
+export const DEFAULT_LOOK = "depth";   // picked 29 Dec from the 1280 px comparison (depth has real stacked steps; the others are flat glows at this size)
 const KEY = "relish.guide.aura";
 const CLASS = "gd-aura";
 const MOTES = 6;

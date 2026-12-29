@@ -11,6 +11,7 @@ import { useGo, stepKey } from "./go/store.js";
 import { TalkChoice } from "./go/Talk.jsx";
 import { loadSteps } from "./go/steps.js";
 import "./go/go.css";
+import ActionTools from "./actions/ActionTools.jsx";
 
 const GoSheet = lazy(() => import("./go/GoSheet.jsx"));
 const PicStrip = lazy(() => import("./pics/PicStrip.jsx"));
@@ -57,6 +58,7 @@ function Plan({ a, pics }) {
                 <span className={`go-chip is-${steps[i].t}`}><Icon name={done ? "check" : icon} size={13} /> {done ? "Done" : label}</span>
               </button>
               <Pic pics={pics} slug={a.slug} k={`plan.${i}`} />
+              <ActionTools a={a} text={x} strip={pics?.[`plan.${i}`]} />
             </li>
           );
         })}

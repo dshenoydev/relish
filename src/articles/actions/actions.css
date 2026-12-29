@@ -1,0 +1,11 @@
+/* One action, one card: the sentence, its pictures and its buttons sit inside the same numbered item. */
+.arc-plan.is-go li { border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-paper); overflow: hidden; box-shadow: 0 2px 0 var(--rl-line); }
+.arc-plan.is-go li > .arc-step { border: 0; border-radius: 0; background: transparent; }
+.arc-plan.is-go li > .arc-step:hover { background: var(--rl-accent-soft); }
+.arc-plan.is-go li > .pic { margin: 0 14px 8px 52px; }
+.act-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 14px 12px 52px; }
+.act-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: var(--rl-bw) solid var(--rl-line); background: var(--rl-card); color: var(--rl-ink); font: 600 14px/1.2 var(--rl-sans); cursor: pointer; }
+.act-btn:hover { border-color: var(--rl-accent); color: var(--rl-accent); }
+.act-btn:focus-visible { outline: none; box-shadow: var(--rl-focus); }
+.act-note { font: 600 13.5px/1.4 var(--rl-sans); color: var(--rl-accent); }
+@media (max-width: 480px) { .arc-plan.is-go li > .pic { margin-left: 14px; } .act-bar { padding-left: 14px; } }

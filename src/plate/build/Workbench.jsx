@@ -8,6 +8,7 @@ import { W, useWorld } from "../../ui/world.jsx";
 import {
   food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, zoneOf, zoneFill, uid,
 } from "./lib.js";
+import { inSection } from "./section.js";
 import { canListen, useSpeech, useTween, useReducedMotion } from "./hooks.js";
 import { usePortion } from "./PortionBar.jsx";
 import { HepView, MacroMap } from "./Views.jsx";
@@ -685,7 +686,7 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
     const items = [...now.current.items];
     const added = [];
     for (const x of list) {
-      const pos = at && list.length === 1 ? at : spotFor(items, food(x.k));
+      const pos = at && list.length === 1 ? inSection(at.x, at.y, zoneOf(food(x.k))) : spotFor(items, food(x.k));   // dropped anywhere, it lands on its own section
       const it = { id: uid(), k: x.k, q: x.q, unit: x.unit, ...pos };
       items.push(it); added.push(it);
     }
@@ -774,7 +775,7 @@ export function Workbench({ plate, setPlate, showEnergy = true, setShowEnergy = 
         return;
       }
       if (!d.moved) { setSelected((s) => (s === d.what.id ? null : d.what.id)); return; }
-      if (inside) setItems((items) => items.map((i) => (i.id === d.what.id ? { ...i, ...pos } : i)));
+      if (inside) setItems((items) => items.map((i) => (i.id === d.what.id ? { ...i, ...inSection(pos.x, pos.y, zoneOf(food(i.k))) } : i)));
       else removeItem(d.what.id);
     };
     window.addEventListener("pointermove", move, { passive: false });

@@ -34,15 +34,27 @@ function Ring() {
 export default function Arrival() {
   const { pathname } = useLocation();
   const [a, setA] = useState(() => { const got = getArrival(); return got && got.to === window.location.pathname ? got : null; });
-  const [past, setPast] = useState(false);
-  useEffect(() => { const got = getArrival(); setA(got && got.to === pathname ? got : null); setPast(false); if (got && got.to !== pathname && Date.now() - got.t > 6000) clearArrival(); }, [pathname]);
-  useTurn("arrival", !!a && !past);
+  const gotIt = useRef(null), box = useRef(null);
+  useEffect(() => { const got = getArrival(); setA(got && got.to === pathname ? got : null); if (got && got.to !== pathname && Date.now() - got.t > 6000) clearArrival(); }, [pathname]);
+  useTurn("arrival", !!a);
+  // a true modal: the page behind is blurred and cannot be used until "Got it" or "Change my answer"
   useEffect(() => {
-    if (!a || past) return undefined;
-    const on = () => { if (window.scrollY > 520) setPast(true); };
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, [a, past]);
+    if (!a) return undefined;
+    const root = document.documentElement, was = root.style.overflow;
+    root.style.overflow = "hidden"; root.classList.add("fv-modal-open");
+    gotIt.current?.focus();
+    const key = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab" || !box.current) return;
+      const f = [...box.current.querySelectorAll("button, a[href], summary")].filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("keydown", key); root.style.overflow = was; root.classList.remove("fv-modal-open"); };
+  }, [a]);
   if (!a) return null;
   const R = flow.reasons.find((r) => r.id === a.rid), H = R?.hard.find((h) => h.id === a.hid);
   if (!H) return null;
@@ -50,10 +62,11 @@ export default function Arrival() {
   const said = SHORT[H.id] || H.label;
   const close = () => { clearArrival(); setA(null); };
   return (
-    <aside className="fv-arrive" role="note" aria-label="Why you are on this page" data-no-gloss>
+    <div className="fv-arrive-scrim">
+    <aside className="fv-arrive" role="dialog" aria-modal="true" aria-labelledby="fv-arrive-said" data-no-gloss ref={box}>
       <div className="fv-arrive-in">
         <Ring />
-        <p className="fv-arrive-said">You said <q>{said}</q>. So you are on this page{H.minutes ? `, a ${H.minutes}-minute read` : ""}.</p>
+        <p className="fv-arrive-said" id="fv-arrive-said">You said <q>{said}</q>. So you are on this page{H.minutes ? `, a ${H.minutes}-minute read` : ""}.</p>
         <p className="fv-arrive-why">Why this one: <b>{H.aha}</b></p>
         {(c || a.care || H.lapse || H.referral) && (
           <div className="fv-arrive-more">
@@ -67,10 +80,11 @@ export default function Arrival() {
           </div>
         )}
         <div className="fv-arrive-row">
-          <button type="button" onClick={close}>Got it</button>
+          <button type="button" ref={gotIt} onClick={close}>Got it</button>
           <a href="/?start=1">Change my answer</a>
         </div>
       </div>
     </aside>
+    </div>
   );
 }

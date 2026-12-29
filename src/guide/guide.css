@@ -129,6 +129,12 @@ body[data-gd-on] .calm-panel { bottom: calc(8.2rem + env(safe-area-inset-bottom,
 .gd-offer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .gd-offer button { min-height: 44px; border-radius: 12px; font: inherit; cursor: pointer; }
 .gd-offer .gd-next { min-width: 0; font-size: .95rem !important; }
+/* the hello flies in from the side with squash and overshoot, then hops twice to say hello (off under reduced motion) */
+@keyframes gd-fly { 0% { opacity: 0; transform: translateX(-115%) rotate(-10deg) scale(.7, 1.2); } 55% { opacity: 1; transform: translateX(7%) rotate(3deg) scale(1.08, .92); } 75% { transform: translateX(-2%) scale(.97, 1.04); } 100% { transform: none; } }
+@keyframes gd-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) scale(.96, 1.06); } 60% { transform: translateY(0) scale(1.1, .9); } }
+.gd-offer.is-hello { animation: gd-fly .9s .15s cubic-bezier(.2, .9, .3, 1.15) both; }
+.gd-offer.is-hello .gd-sprite { transform-origin: 50% 100%; animation: gd-hop .7s 1.2s 2 both; }
+@media (prefers-reduced-motion: reduce) { .gd-offer.is-hello, .gd-offer.is-hello .gd-sprite { animation: none !important; } }
 .gd-plain { padding: 0 .9rem; border: 1px solid color-mix(in srgb, var(--rl-ink) 35%, transparent); background: transparent; color: var(--rl-ink); }
 
 /* guide off: one small button, bottom left (the calm button owns bottom right) */

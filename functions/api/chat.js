@@ -90,6 +90,8 @@ function contextLines(ctx) {
   if (dishes.length) lines.push(`This batch (cook on ${clip(b.cookDay, 12) || "the cook day"}, eats for ${num(b.days, 1, 31) || "a few"} days): ${dishes.join("; ")}${addons.length ? `; daily add-ons: ${addons.join(", ")}` : ""}.`);
   const month = list(ctx.monthDishes, 30, 90);
   if (month.length) lines.push(`Other dishes later in the month: ${month.join("; ")}.`);
+  const checks = list(ctx.labelChecks, 14, 120);
+  if (checks.length) lines.push(`Label checks for dishes in this plan (brand-dependent allergens): ${checks.join("; ")}.`);
   return lines.join("\n") || "No plan details were shared.";
 }
 
@@ -118,7 +120,7 @@ NUTRIENT IDS (id = name): ${NUTRIENTS.map(([id, name]) => `${id} = ${name}`).joi
 THE READER'S PLAN (from the atlas plan builder; use it to make answers personal, and say "your plan" when you refer to it):
 ${contextLines(ctx)}
 
-When the plan is short of something, suggest specific everyday foods and simple swaps that fit their diet pattern and this batch's dishes (e.g. a squeeze of lemon on palak dal, a handful of roasted chana, curd with lunch). Never contradict their allergies or diet pattern.`;
+When the plan is short of something, suggest specific everyday foods and simple swaps that fit their diet pattern and this batch's dishes (e.g. a squeeze of lemon on palak dal, a handful of roasted chana, curd with lunch). Never contradict their allergies or diet pattern. If the reader has an allergy, or asks about one, and a label check above applies, tell them to check that label. Never say a dish or food is safe or free of an allergen, even when no label check is listed: the list covers only some brand risks and leaves out allergens a recipe contains outright.`;
 }
 
 function cleanMessages(raw) {

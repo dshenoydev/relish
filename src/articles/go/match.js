@@ -103,7 +103,7 @@ export function foodFor(item, foods) {
 /** Shopping-list lines for a recipe: [{ name, display }] */
 export const recipeItems = (r) => (r?.ing || []).map(([as, g, amt]) => ({ name: String(as).replace(/\s*\([^)]*\d[^)]*\)/g, "").split(",")[0], qty: g || undefined, unit: g ? "g" : undefined, display: `${as}${g ? ` (${g} g)` : amt ? ` (${amt})` : ""}`, grams: g }));
 export function recipeText(r, url = "") {
-  return [r.name, "", r.serves ? `Amounts for ${r.serves} serving${r.serves > 1 ? "s" : ""}.` : "", r.minutes ? `About ${r.minutes} minutes.` : "", `Contains: ${r.contains.length ? r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") : "none of the listed allergens; check your own labels"}.`, "",
+  return [r.name, "", r.serves ? `Amounts for ${r.serves} serving${r.serves > 1 ? "s" : ""}.` : "", r.minutes ? `About ${r.minutes} minutes.` : "", `Contains: ${r.contains.length ? r.contains.map((c) => ALLERGEN_LABEL[c] || c).join(", ") : "none of the listed allergens; check your own labels"}.`, ...(r.check?.length ? [`Check the label: ${r.check.join("; ")}.`] : []), "",
     "You need:", ...r.ing.map(([as, g, amt]) => `- ${as}${g ? ` (${g} g)` : amt ? ` (${amt})` : ""}`), "", "Method:", ...r.steps.map((s, i) => `${i + 1}. ${s}`), "", r.keeps ? `Keeping: ${r.keeps}` : "", url ? `From Relish: ${url}` : ""].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
 }
 

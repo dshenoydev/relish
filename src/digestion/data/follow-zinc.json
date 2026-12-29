@@ -21,7 +21,7 @@
   {"id": "uniprot-q9y6m5", "title": "UniProtKB Q9Y6M5 (SLC30A1, zinc transporter 1, ZnT1), 507 residues, function annotation", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q9Y6M5.json", "note": "Licence CC BY 4.0. Read 29 Dec 2026."},
   {"id": "uniprot-p02795", "title": "UniProtKB P02795 (MT2A, metallothionein-2), 61 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P02795.json", "note": "Licence CC BY 4.0."},
   {"id": "uniprot-p02768", "title": "UniProtKB P02768 (ALB, serum albumin), 609 residues, zinc-binding annotation", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P02768.json", "note": "Licence CC BY 4.0. States about 80% of plasma zinc is bound (cites PubMed 19021548); conflicts with PMC10874324 (70%)."},
-  {"id": "uniprot-p00730", "title": "UniProtKB P15085 (CPA1, carboxypeptidase A1), residue count open (human record not yet read), pancreas, cofactor Zn2+", "read": "NOT FETCHED (accession corrected from bovine P00730; human record to be read)", "url": "https://rest.uniprot.org/uniprotkb/P15085.json", "note": "Licence CC BY 4.0."},
+  {"id": "uniprot-p00730", "title": "UniProtKB P15085 (CPA1, carboxypeptidase A1, human), 419 residues, pancreas, cofactor Zn2+", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P15085.json", "note": "Licence CC BY 4.0. Read 29 Dec 2026. Human record, 419 residues, saved as fetch/zn-journey/P15085.json. The id still says P00730 (the bovine accession it was first entered under); the record read is P15085."},
   {"id": "rcsb-znt1", "title": "RCSB PDB entries for UniProt Q9Y6M5 (ZnT1): 8XM6 (cryo-EM, human ZnT1 wild type without zinc, outward-facing), 8XMA (cryo-EM, with zinc, outward-facing), 8ZB0 (cryo-EM, human ZnT1), 8J2G (cryo-EM, ZnT1 D47N/D255N mutant), 9HRS (X-ray, ZnT1 C-terminal domain regulation); 12 entries returned", "read": "DATABASE RECORD", "url": "https://www.rcsb.org/", "note": "Titles and methods read from the RCSB core entry API. The structures were not opened. RCSB terms: check before reuse."},
   {"id": "alphafold-q6p5w5", "title": "AlphaFold DB prediction AF-Q6P5W5-F1 (ZIP4), model v2.0 pipeline, average confidence 74.9", "read": "DATABASE RECORD", "url": "https://alphafold.ebi.ac.uk/entry/Q6P5W5", "note": "A prediction, not an experimental structure. Confidence is pLDDT (predicted local distance difference test), a 0 to 100 score."}
  ],
@@ -124,10 +124,10 @@
    "id": "pancreas",
    "title": "Pancreas: zinc goes back into the gut in the juice",
    "line": "The pancreas holds more zinc than most organs and sends some of it into the gut in its juice. Several digestive enzymes need zinc to work.",
-   "form": "Zinc is stored in zymogen granules (pancreatic enzyme packets) with ZnT2 pumping it in (PMC6722515, FULL). Carboxypeptidase A1 is a zinc enzyme (UniProt P15085, record not yet read).",
+   "form": "Zinc is stored in zymogen granules (pancreatic enzyme packets) with ZnT2 pumping it in (PMC6722515, FULL). Carboxypeptidase A1 is a zinc enzyme of 419 residues (UniProt P15085, DATABASE RECORD, human).",
    "movers": [
     {"name": "ZnT2 (zinc transporter 2) into zymogen granules", "gene": null, "card": "zymogen-zinc"},
-    {"name": "carboxypeptidase A1 (CPA1), zinc enzyme, residue count open (human record not yet read)", "gene": "CPA1", "card": "zinc-enzymes"}
+    {"name": "carboxypeptidase A1 (CPA1), zinc enzyme, 419 residues (UniProt P15085, human)", "gene": "CPA1", "card": "zinc-enzymes"}
    ],
    "control": ["Dietary zinc restriction lowers pancreatic zinc (PMC6722515, FULL).", "Pancreatic zinc output is part of the gut's endogenous loss, which is set by zinc status (PMC6722515, FULL)."],
    "fraction": {"text": "About 2 mg per day lost through pancreatic secretions (PMC6722515, FULL, an estimate). Gut-released zinc in the stomach and pancreas is otherwise open.", "src": ["pmc6722515"]},
@@ -136,7 +136,7 @@
    "scene": {
     "caption": "Pancreatic cell: zinc is packed into granules that go out with the juice.",
     "actors": [
-     {"name": "carboxypeptidase A1 (CPA1)", "shape": "enzyme, residue count open (human record not yet read) (UniProt P15085)", "size_nm": "open", "count_relative": "many in each granule", "motion": "packed in granules; needs zinc to cut protein chains"},
+     {"name": "carboxypeptidase A1 (CPA1)", "shape": "enzyme, 419 residues (UniProt P15085, human)", "size_nm": "open", "count_relative": "many in each granule", "motion": "packed in granules; needs zinc to cut protein chains"},
      {"name": "ZnT2", "shape": "membrane transporter (Kondaiah: in zymogen granules)", "size_nm": "open", "count_relative": "open", "motion": "pumps zinc into the granule"}
     ],
     "events": ["ZnT2 packs zinc into granules", "Granules release enzymes and zinc into the gut", "About 2 mg per day leaves this way (estimate)"]

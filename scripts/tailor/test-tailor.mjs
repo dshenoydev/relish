@@ -91,21 +91,27 @@ test("every Q1 answer that maps to a situation is a real situation", () => {
   }
 });
 
-test("first slice data: vegetarian-muscle has a default and two real situations, and every variant is non-empty", () => {
-  const url = new URL("../../src/tailor/variants/vegetarian-muscle.json", import.meta.url);
-  const data = JSON.parse(readFileSync(url, "utf8"));
-  const block = data.blocks["skim.0"];
-  assert.ok(block.default && block.default.length > 20);
-  assert.equal(Object.keys(block.variants).length, 2, "exactly two situation variants on the first slice");
+test("first slice data: every block's default equals the article's own text, and every variant passes the guards", () => {
+  const tailorUrl = new URL("../../src/tailor/variants/vegetarian-muscle.json", import.meta.url);
+  const articleUrl = new URL("../../src/articles/content/vegetarian-muscle.json", import.meta.url);
+  const data = JSON.parse(readFileSync(tailorUrl, "utf8"));
+  const article = JSON.parse(readFileSync(articleUrl, "utf8"));
   const meat = /\b(chicken|beef|mutton|lamb|pork|fish|prawn|deli|ham|turkey|bacon|meat)\b/i;
   const numericTarget = /\b\d+\s*(kcal|cal|calories|kj|kJ|grams?|g)\b/i;
   const shaming = /\b(lose|burn|cheat|guilt|clean eating|detox|bad food|sinful)\b/i;
-  for (const [sid, text] of Object.entries(block.variants)) {
-    assert.ok(SITUATION_IDS.includes(sid), `variant for unknown situation ${sid}`);
-    assert.ok(text.length > 20, `variant ${sid} too short`);
-    assert.ok(!meat.test(text), `meat word in vegetarian article variant ${sid}`);
-    assert.ok(!numericTarget.test(text), `numeric target in ${sid}`);
-    assert.ok(!shaming.test(text), `shaming or weight wording in ${sid}`);
+  const pathValue = (p) => p.split(".").reduce((o, k) => (o == null ? undefined : o[k]), article);
+  assert.ok(Object.keys(data.blocks).length >= 3, "skim line plus the two plan lines");
+  for (const [path, block] of Object.entries(data.blocks)) {
+    // skim.0 is the article's own skim line; arc.plan.N is the article's own plan line.
+    const own = path.startsWith("skim.") ? article.skim[Number(path.split(".")[1])] : pathValue(path);
+    assert.equal(block.default, own, `default for ${path} must equal the article's text`);
+    assert.equal(Object.keys(block.variants).length, 2, `${path}: exactly two situation variants`);
+    for (const [sid, text] of Object.entries(block.variants)) {
+      assert.ok(SITUATION_IDS.includes(sid), `variant for unknown situation ${sid} at ${path}`);
+      assert.ok(text.length > 20, `variant ${sid} at ${path} too short`);
+      assert.ok(!meat.test(text), `meat word in vegetarian article variant ${sid} at ${path}`);
+      assert.ok(!numericTarget.test(text), `numeric target in ${sid} at ${path}`);
+      assert.ok(!shaming.test(text), `shaming or weight wording in ${sid} at ${path}`);
+    }
   }
-  assert.ok(block.variants.dining_hall && block.variants.home_kitchen);
 });

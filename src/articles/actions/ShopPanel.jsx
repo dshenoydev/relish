@@ -1,18 +1,28 @@
 // Shopping for one action: the reader's shopping day (asked once, changeable), a reminder for their own calendar, where
 // each thing usually sits, and what the step says to leave behind.
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Icon from "../../ui/Icon.jsx";
 import { download } from "../../lib/clip";
 import { DAYS, shopIcs } from "./remind.js";
 import AISLES from "./data/aisles.json";
 
 const KEY = "relish.act.shopday";
-const readDay = () => { try { const v = localStorage.getItem(KEY); return v === null ? null : Number(v); } catch { return null; } };
+// One shopping day for the whole page: every open panel reads and follows the same value.
+const readDay = () => { try { const v = localStorage.getItem(KEY); return /^[0-6]$/.test(v) ? Number(v) : null; } catch { return null; } };
+let shopDay; // undefined until first read; kept here so it still works when storage is blocked
+const listeners = new Set();
+const getDay = () => (shopDay === undefined ? (shopDay = readDay()) : shopDay);
+const subscribe = (f) => { listeners.add(f); return () => listeners.delete(f); };
+const saveDay = (d) => {
+  shopDay = d;
+  try { if (d === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(d)); } catch { /* storage blocked */ }
+  listeners.forEach((f) => f());
+};
 
 export default function ShopPanel({ slug, i, act, note }) {
-  const [day, setDay] = useState(readDay);
+  const day = useSyncExternalStore(subscribe, getDay, () => null);
   const [msg, setMsg] = useState("");
-  const pick = (v) => { const d = v === "" ? null : Number(v); setDay(d); setMsg(""); try { if (d === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(d)); } catch { /* storage blocked */ } };
+  const pick = (v) => { saveDay(v === "" ? null : Number(v)); setMsg(""); };
   const title = act.remind || `Buy ${act.items.join(", ")}`;
   const remind = () => {
     download(`relish-${slug}-shop.ics`, shopIcs({ slug, i, title, note, day }), "text/calendar");

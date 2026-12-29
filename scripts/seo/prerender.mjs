@@ -408,7 +408,7 @@ const GAMES = extractConst("src/play/registry.js", "GAMES", { lazy: () => null }
 {
   const route = "/you";
   const trail = [[SITE_NAME, "/"], ["Future You", route]];
-  const description = extractText("src/you/YouPage.jsx", /className="yu-dek">([\s\S]*?)<\/p>/) || "Build a character and see who you'll be in a few months.";
+  const description = "See the habits you could build in 3, 6 or 12 months.";
   const body = [
     `<main class="seo-static">`, navHtml(trail), `  <h1>Future You</h1>`, `  <p>${esc(description)}</p>`,
     `  <p><a href="/play">The Relish Arcade</a> · <a href="/articles">All articles</a></p>`,

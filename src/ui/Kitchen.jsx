@@ -76,9 +76,9 @@ function Note({ n, a, quiet, close, taste, setTaste, S, M, easy, flash }) {
     body = (<>
       <p className="ks-lbl">Salt: the key point</p>
       <p className="ks-big">{simple && sim ? sim : <Hi s={s.point} m={s.mark} />}</p>
-      <p className="ks-row2">
-        {sim ? <button type="button" className="ks-ghost" onClick={() => setSimple(!simple)}>{simple ? "Back to the key point" : "Simpler"}</button> : null}
-      </p>
+      {sim && <p className="ks-row2">
+        <button type="button" className="ks-ghost" onClick={() => setSimple(!simple)}>{simple ? "Back to the key point" : "Simpler"}</button>
+      </p>}
     </>);
   } else if (n.tool === "season") {
     const r = S ? seasonOf(S, text, taste) : null;
@@ -362,7 +362,7 @@ export default function KitchenTools({ a }) {
           {info && <Explain tool={info} onClose={() => setInfo(null)} />}
         </div>
       )}
-      {note && note.pending && host.current && createPortal(<div className="ks-note"><Explain tool="mix" onClose={() => setNote(null)} /></div>, host.current)}
+      {note && note.pending && host.current && createPortal(<div className="ks-note"><Explain tool="mix" onClose={() => setNote(null)} /><p className="ks-ok" role="status">Line kept for mixing. Choose a second line.</p></div>, host.current)}
       {note && !note.pending && host.current && createPortal(<Note n={note} a={a} quiet={quiet} close={(keep) => (keep ? setNote({ ...note, explain: false }) : setNote(null))} taste={taste} setTaste={setTaste} S={data.S} M={data.M} easy={data.easy} flash={flash} />, host.current)}
     </>
   );

@@ -172,7 +172,8 @@ export default function Modes() {
       const el = list[next]?.els[0]; if (!el) return;
       ownScroll.current = Date.now() + 900;
       // a phone on its side has no room to spare: the top bar scrolls away and the page starts at the top edge
-      if (dir === "side") window.scrollTo(0, innerHeight <= 500 ? (mainOf()?.getBoundingClientRect().top ?? 0) + scrollY : 0);
+      const under = document.querySelector(".rl-top")?.offsetHeight ?? 0;   // the header stays stuck to the top
+      if (dir === "side") window.scrollTo(0, innerHeight <= 500 ? (mainOf()?.getBoundingClientRect().top ?? 0) + scrollY - under : 0);
       else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.22, behavior: still() ? "auto" : "smooth" });
       if (!focus) return;   // pressed on the bar: stay there, the count is read out
       // lend a tab stop only to what has none, and take it back on the way out
@@ -210,7 +211,7 @@ export default function Modes() {
   // arrows everywhere in one-at-a-time; sideways also swipes and taps at the edges
   useEffect(() => {
     if (!stepping) return undefined;
-    const layered = () => !!document.querySelector(".gl-pop,[role=dialog][aria-modal=true],dialog[open],.lb-back,.gl-zoom");
+    const layered = () => !!document.querySelector(".gl-pop,[aria-modal=true],dialog[open]");
     const sideways = (el) => { for (; el && el !== document.body; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true; return false; };
     // a tap that closes a word card must not also turn the page: look before the card closes
     let under = false;

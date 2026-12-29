@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import Icon from "../../ui/Icon.jsx";
 import { W, useWorld } from "../../ui/world.jsx";
 import {
-  food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, ZONE_TARGET, zoneOf, zoneFill, uid,
+  food, fdcUrl, citeOf, search, interpret, phraseName, onRegister, totals, itemEnergy, unitsFor, gramsOf, defaultAmount, describe, freeSpot, spotFor, PLATE_ZONES, PLATE_SIDES, SIDE_STONES, ZONE_TARGET, zoneOf, zoneFill, sideFill, uid,
 } from "./lib.js";
 import { inSection } from "./section.js";
 import { canListen, useSpeech, useTween, useReducedMotion } from "./hooks.js";
@@ -273,7 +273,10 @@ const PREF3D = "relish.plate3d";
 const weighed = (z, scale) => Object.fromEntries(Object.entries(ZONE_TARGET).map(([k, t]) => [k, Math.min(z.levels[k], (z.ml[k] || 0) / (Math.max(60, t * 300) * scale))]));
 // the same state in words (for everyone, and for screen readers); more than a share is only said, never judged
 const stateOf = (z, k, aside) => (aside.has(k) ? "set aside" : !z.ml[k] ? "empty" : z.enough[k] ? (z.ml[k] / z.total > 1.5 * ZONE_TARGET[k] ? "full, more than its share" : "full") : "part full");
-const weakDevice = () => (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 1;
+// the same for the stones beside the plate; a food that does not fit is named by what would, with no judging
+const LIGHTS = { dairy: "lights with milk or yogurt", oil: "lights with a liquid oil", drink: "lights with water, tea or coffee" };
+const sideStateOf = (s, k) => (!s.has[k] ? "empty" : s.enough[k] ? (s.fit[k] > 1.5 ? "full, more than one serving" : "full") : s.fit[k] ? "part full" : LIGHTS[k]);
+const weakDevice =() => (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 1;
 const forced3d = () => typeof location !== "undefined" && /[?&]plate3d=1/.test(location.search);
 function webglOk() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } }
 
@@ -303,7 +306,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
       if (dead || !canvasRef.current) return;
       try {
         api = createPlate(canvasRef.current, {
-          zones: PLATE_ZONES, world, still: reduceMotion, force: forced3d(),
+          zones: PLATE_ZONES, stones: Object.fromEntries(SIDE_STONES.map((k) => [k, PLATE_SIDES[k].spots])), world, still: reduceMotion, force: forced3d(),
           onLost: () => { setBroken(true); setReady(false); if (apiRef) apiRef.current = null; },
           place(spots, project) {
             const root = plateRef.current; if (!root) return;
@@ -332,7 +335,9 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   useEffect(() => { if (ready) apiRef.current?.open(cat); }, [ready, cat, apiRef]);
   useEffect(() => { if (ready) apiRef.current?.onUnlock((on) => setUnlockedMsg(on)); }, [ready, apiRef]);
   const fill = useMemo(() => zoneFill(plate.items, portion.scale), [plate.items, portion.scale]);
-  useEffect(() => { if (ready) apiRef.current?.fill(fill.enough, aside, fill.roomy, weighed(fill, portion.scale)); }, [ready, fill, aside, apiRef, portion.scale]);
+  const sides = useMemo(() => sideFill(plate.items), [plate.items]);
+  useEffect(() => { if (ready) apiRef.current?.fill(fill.enough, aside, fill.roomy, weighed(fill, portion.scale), sides); }, [ready, fill, sides, aside, apiRef, portion.scale]);
+  const isFull = (k) => (ZONE_TARGET[k] ? !!fill.enough[k] && !aside.has(k) : !!sides.enough[k]);
   const toggleAside = useCallback((k) => setAside((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; }), []);
   useEffect(() => { if (!unlockedMsg) return undefined; const t = setTimeout(() => setUnlockedMsg(false), 6000); return () => clearTimeout(t); }, [unlockedMsg]);
   // which part of the plate is under a screen point: a section of the circle, or one of the things standing beside it
@@ -357,7 +362,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
   for (const m of combos) for (const id of m.ids) if (colorOf[id] == null) colorOf[id] = m.color;
   const pairOf = {};
   if (pairing) for (const m of combos) if (m.ids.includes(pairing.id)) for (const id of m.ids) if (id !== pairing.id && pairOf[id] == null) pairOf[id] = m.color;
-  const fullParts = GROUP_KEYS.filter((k) => ZONE_TARGET[k] && fill.enough[k] && !aside.has(k)).map((k) => groupName(k));
+  const fullParts = GROUP_KEYS.filter(isFull).map((k) => groupName(k));
   const stage = (
     <>
       {setName && <input className="bp-name" spellCheck={false} value={name} maxLength={60} onChange={(e) => setName(e.target.value)} aria-label="Plate name"
@@ -402,7 +407,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
     <>
       <p className="bp-sr" role="status">{fullParts.length ? `Full: ${fullParts.join(", ")}.` : ""}</p>
       <div className="bp-explore" role="group" aria-label="Open a part of the plate">
-        {GROUP_KEYS.map((k) => <button key={k} type="button" className={"bp-3d-btn bp-x-" + k + (ZONE_TARGET[k] && fill.enough[k] && !aside.has(k) ? " is-full" : "")} aria-haspopup="dialog" aria-expanded={cat === k} onClick={() => openCat(cat === k ? null : k)}>{groupName(k)}{ZONE_TARGET[k] && plate.items.length > 0 ? <small>{stateOf(fill, k, aside)}</small> : null}</button>)}
+        {GROUP_KEYS.map((k) => <button key={k} type="button" className={"bp-3d-btn bp-x-" + k + (isFull(k) ? " is-full" : "")} aria-haspopup="dialog" aria-expanded={cat === k} onClick={() => openCat(cat === k ? null : k)}>{groupName(k)}{plate.items.length > 0 ? <small>{ZONE_TARGET[k] ? stateOf(fill, k, aside) : sideStateOf(sides, k)}</small> : null}</button>)}
       </div>
       <p className={"bp-unlock" + (unlockedMsg ? " is-on" : "")} role="status">{unlockedMsg ? <W real="Every part of the plate has enough. It unlocked." cozy="Every slab is happy! The plate unlocked!" /> : ""}</p>
       {cat && <Category zone={cat} onPick={setCat} onClose={closeCat} onAdd={onAdd} onPlate={onPlateKeys} FoodIcon={FoodIcon} aside={aside.has(cat)} onAside={PLATE_ZONES[cat] ? () => toggleAside(cat) : null} />}

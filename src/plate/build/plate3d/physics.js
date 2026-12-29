@@ -8,6 +8,8 @@ import { inSection, SECTION_R } from "../section.js";
 
 export const MAX_BODIES = 70;       // keeps a phone smooth; more food makes fewer pieces each (foods.js)
 export const STEP = 1 / 60;
+const RAD = Math.PI / 180;
+const EDGE = 0.003, SINK = 0.008;   // gap left beside a section's side; how far a drawn point may dip into the plate
 const GRAVITY = -6.5;
 const KIND = {                      // friction and bounce against the plate; damping is how fast rolling dies away
   roll: { friction: 0.3, bounce: 0.38, ang: 0.2, lin: 0.1 },
@@ -31,8 +33,8 @@ export function createSim() {
   const floor = new Body({ mass: 0, shape: new Plane(), material: plate });
   floor.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
   world.addBody(floor);
-  // no walls: a wall between two narrow sections jammed wide pieces in mid-air. keep() holds each piece's whole
-  // drawn width inside its section instead, so nothing crosses and everything can fall to the plate.
+  // no walls: a wall between two narrow sections jammed wide pieces in mid-air. keep() holds each piece's drawn
+  // points inside its section instead, so nothing crosses and everything can fall to the plate.
 
   const items = new Map();   // id -> { zone, bits: [{ body, spec, r, at }] }
   let time = 0, queue = [];
@@ -65,18 +67,50 @@ export function createSim() {
       if (spec.upright) body.angularFactor.set(0, 1, 0);
       else body.angularVelocity.set((next() - 0.5) * 7, (next() - 0.5) * 4, (next() - 0.5) * 7);
       body.velocity.set((next() - 0.5) * 0.5, -0.4, (next() - 0.5) * 0.5);
-      return { body, spec, r, ext, in: false, since: 0 };
+      return { body, spec, r, ext, k, hull: spec.hull, in: false, since: 0 };
     });
     items.set(id, { zone, bits });
     bits.forEach((bit, i) => queue.push({ id, bit, at: time + delay + i * gap }));
     return bits;
   }
-  // nothing may end up outside its section, however hard it was squeezed
+  // nothing may end up outside its section or under the plate, however hard it was squeezed. What counts is what is
+  // drawn (spec.hull, turned the way the piece lies now), not the simpler shape the physics collides.
+  const turn = new Vec3(), at = new Vec3();
+  function fence(bit, z) {
+    const { body, hull, k } = bit, P = body.position, v = body.velocity;
+    const a0 = z.a0 * RAD, a1 = z.a1 * RAD;
+    const ax = Math.cos(a0), az = Math.sin(a0), bx = -Math.cos(a1), bz = -Math.sin(a1);   // inward normals of the two sides
+    let da = -Infinity, db = -Infinity, low = Infinity;                                   // how far the worst point is past each
+    for (let i = 0; i < hull.length; i += 3) {
+      turn.set(hull[i] * k, hull[i + 1] * k, hull[i + 2] * k); body.quaternion.vmult(turn, at);
+      const x = P.x + at.x, y = P.y + at.y, zz = P.z + at.z;
+      da = Math.max(da, EDGE - (ax * x + az * zz)); db = Math.max(db, EDGE - (bx * x + bz * zz)); low = Math.min(low, y);
+    }
+    if (low < -SINK) { P.y += -SINK - low; if (v.y < 0) v.y = 0; }
+    if (da > 0 || db > 0) {
+      const dot = ax * bx + az * bz;
+      let s = 0, t = 0;                                  // the shortest move that puts both sides right
+      if (da > 0 && da * dot >= db) s = da;
+      else if (db > 0 && db * dot >= da) t = db;
+      else { const det = 1 - dot * dot; s = (da - dot * db) / det; t = (db - dot * da) / det; }
+      P.x += s * ax + t * bx; P.z += s * az + t * bz;
+      for (const [on, nx, nz] of [[s, ax, az], [t, bx, bz]]) { const into = v.x * nx + v.z * nz; if (on > 0.004 && into < 0) { v.x -= 1.3 * into * nx; v.z -= 1.3 * into * nz; } }
+    }
+    let past = 0, ox = 0, oz = 0;                        // and not out over the rim
+    for (let i = 0; i < hull.length; i += 3) {
+      turn.set(hull[i] * k, hull[i + 1] * k, hull[i + 2] * k); body.quaternion.vmult(turn, at);
+      const x = P.x + at.x, zz = P.z + at.z, d = Math.hypot(x, zz);
+      if (d - SECTION_R > past) { past = d - SECTION_R; ox = x / d; oz = zz / d; }
+    }
+    if (past > 0) { P.x -= past * ox; P.z -= past * oz; const out = v.x * ox + v.z * oz; if (out > 0) { v.x -= 1.3 * out * ox; v.z -= 1.3 * out * oz; } }
+  }
   function keep() {
     for (const it of items.values()) {
-      if (!PLATE_ZONES[it.zone]) continue;
-      for (const { body, ext, in: on } of it.bits) {
-        if (!on || body.sleepState === Body.SLEEPING) continue;
+      const z = PLATE_ZONES[it.zone]; if (!z) continue;
+      for (const bit of it.bits) {
+        const { body, ext } = bit;
+        if (!bit.in || body.sleepState === Body.SLEEPING) continue;
+        if (bit.hull) { fence(bit, z); continue; }
         const x = body.position.x / 2 + 0.5, y = body.position.z / 2 + 0.5, p = inSection(x, y, it.zone, ext);
         if (Math.abs(p.x - x) + Math.abs(p.y - y) > 0.004) { body.position.x = (p.x - 0.5) * 2; body.position.z = (p.y - 0.5) * 2; body.velocity.x *= -0.3; body.velocity.z *= -0.3; }
       }

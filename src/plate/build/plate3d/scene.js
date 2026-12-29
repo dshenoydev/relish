@@ -2,9 +2,10 @@
 // and screen readers work exactly as on the flat plate). Each section of the plate is a stone slab on a spring. Food
 // falls onto its own section as real pieces (physics.js), the slab sinks as the amount adds up, and with enough on it
 // it bottoms out with a soft thud, glows its own colour and sends a beam of light up. It draws only while something
-// moves and stops when off screen. `place` is called after each frame so the buttons sit on the foods they belong to.
+// moves and stops when off screen. Dairy, oil and drink each have a small round stone beside the plate that behaves
+// the same way (sideFill in lib.js says when). `place` is called after each frame so the buttons sit on the foods they belong to.
 import {
-  ACESFilmicToneMapping, CanvasTexture, CylinderGeometry, DirectionalLight, DoubleSide, Group, HemisphereLight, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap,
+  ACESFilmicToneMapping, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide, Group, HemisphereLight, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap,
   PerspectiveCamera, Plane, PlaneGeometry, PMREMGenerator, Raycaster, RingGeometry, Scene, ShadowMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -19,12 +20,15 @@ const SKIN = {
   real: { rim: "#fdfcf8", line: "#c9c4b6", well: "#ffffff", china: "#fbfaf5", zone: .3, under: "#efece3" },
   cozy: { rim: "#d2553a", line: "#ffffff", well: "#fffaf2", china: "#fff3e2", zone: .34, under: "#b23f26" },
 };
-const ZONE = { real: { grains: "#9a6a3f", protein: "#d9822b", fruit: "#b03a48", veg: "#4f9a3a" }, cozy: { grains: "#c9915a", protein: "#ffa040", fruit: "#e8546a", veg: "#62bd4a" } };
+const ZONE = {
+  real: { grains: "#9a6a3f", protein: "#d9822b", fruit: "#b03a48", veg: "#4f9a3a", dairy: "#7d6bb0", oil: "#a08f1c", drink: "#2f86b0" },
+  cozy: { grains: "#c9915a", protein: "#ffa040", fruit: "#e8546a", veg: "#62bd4a", dairy: "#9d86e0", oil: "#c9b32a", drink: "#41a9dc" },
+};
 const outCubic = (t) => 1 - Math.pow(1 - t, 3);
 // a slab floats at FLOAT and is stopped by the plate at BOTTOM; its top face is THICK above its middle
-const FLOAT = .125, BOTTOM = .012, THICK = .045, SLAB_R = .82, BEAM_H = .75;
+const FLOAT = .125, BOTTOM = .012, THICK = .045, SLAB_R = .82, BEAM_H = .75, STONE_R = .17;
 
-export function createPlate(canvas, { zones, world, still, place, onLost, force }) {
+export function createPlate(canvas, { zones, stones: sideSpots = {}, world, still, place, onLost, force }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: !force });
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.setClearColor(0, 0);
@@ -63,7 +67,26 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     const beamM = new MeshBasicMaterial({ transparent: true, opacity: 0, alphaMap: fadeTex, side: DoubleSide, depthWrite: false, toneMapped: false });
     const beam = new Mesh(new CylinderGeometry(SLAB_R * .9, SLAB_R * .98, BEAM_H, 48, 1, true, start + .02, len - .04).translate(0, BEAM_H / 2, 0), beamM);
     beam.visible = false; beam.renderOrder = 3; turntable.add(beam);
-    wedges.set(k, { m, beam, beamM, cv, map, top, side, label: z.label, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), amt: 0, vel: 0, wait: 0, sink: 0, sv: 0, glow: 0, light: 0, away: 0, lift: FLOAT, level: 0, enough: false, aside: false, hit: false, hop: 0, phase: Math.random() * 6.28 });
+    // the rim wall alone is lost on the front sections (it rises across their own slab), so each also sends up a
+    // shaft from its middle, in a fuller colour so it shows against the pale plate
+    const shaftM = beamM.clone();
+    const shaft = new Mesh(new CylinderGeometry(.07, .12, BEAM_H * 1.7, 24, 1, true).translate(0, BEAM_H * .85, 0), shaftM);
+    shaft.visible = false; shaft.renderOrder = 4; turntable.add(shaft);
+    wedges.set(k, { shaft, shaftM, m, beam, beamM,cv, map, top, side, label: z.label, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), amt: 0, vel: 0, wait: 0, sink: 0, sv: 0, glow: 0, light: 0, away: 0, lift: FLOAT, level: 0, enough: false, aside: false, hit: false, hop: 0, phase: Math.random() * 6.28 });
+  }
+  // the stones beside the plate stand on the table (they do not turn), each at its side's first spot, the front ones
+  // drawn in a little so perspective does not cut them off
+  const stones = new Map();
+  for (const [k, spots] of Object.entries(sideSpots)) {
+    const [x, y] = spots[0];
+    const top = new MeshStandardMaterial({ roughness: .3, emissiveIntensity: 0 }), side = new MeshStandardMaterial({ roughness: .4, emissiveIntensity: 0 });
+    const m = new Mesh(new CylinderGeometry(STONE_R, STONE_R - .016, .09, 40), [side, top, side]);
+    m.castShadow = true; m.receiveShadow = true; const front = y > .5, wx = MathUtils.clamp((x - .5) * 2, front ? -.81 : -.84, front ? .81 : .84), wz = Math.min((y - .5) * 2, .77);
+    m.castShadow = true; m.position.set(wx, FLOAT, wz); table.add(m);
+    const beamM = new MeshBasicMaterial({ transparent: true, opacity: 0, alphaMap: fadeTex, side: DoubleSide, depthWrite: false, toneMapped: false });
+    const beam = new Mesh(new CylinderGeometry(STONE_R * .86, STONE_R * .96, BEAM_H * .5, 32, 1, true).translate(0, BEAM_H * .25, 0), beamM);
+    beam.visible = false; beam.renderOrder = 3; table.add(beam);
+    stones.set(k, { m, beam, beamM, top, side, x, y, wx, wz, sink: 0, sv: 0, glow: 0, light: 0, lift: FLOAT, level: 0, enough: false, aside: false, hit: false, bump: 0, rider: null, n: 0, phase: Math.random() * 6.28 });
   }
   let unlocked = false, flashAt = 0, onUnlock = null, idleT = 0, filled = false;
   let opened = null, hovered = null, introduced = false;
@@ -73,6 +96,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
   const foods = new Map();   // id -> { phys, objs, group, body, r, h, k, scale, x, y, zone, key, born, gone }
   const physMs = { n: 0, sum: 0 };
   let frames = 0;
+  const white = new Color("#ffffff");
   const ray = new Raycaster(), v = new Vector3(), ndc = new Vector2(), plane = new Plane(new Vector3(0, 1, 0), 0), dirV = new Vector3();
 
   function paint() {
@@ -104,7 +128,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       c.fillStyle = "rgba(0,0,0,.34)"; c.fillText(ln, -.8, y - .9);
       c.fillStyle = name === "cozy" ? "#6a2412" : "#1d2a22"; c.globalAlpha = .82; c.fillText(ln, 0, y); c.globalAlpha = 1; });
     c.restore(); wd.map.needsUpdate = true;
-    wd.side.color.set(col).multiplyScalar(.78); wd.side.emissive.set(col); wd.top.emissive.set(col); wd.beamM.color.set(col).offsetHSL(0, .1, .12);
+    wd.side.color.set(col).multiplyScalar(.78); wd.side.emissive.set(col); wd.top.emissive.set(col); wd.beamM.color.set(col).offsetHSL(0, .1, .12); wd.shaftM.color.set(col).offsetHSL(0, .3, .03);
   }
   function aim() {   // the closest camera that keeps the whole table square in view
     const el = MathUtils.degToRad(TILT + lean[1]), az = MathUtils.degToRad(lean[0]), dir = dirV.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
@@ -121,6 +145,39 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
   const toWorld = (x, y, out) => { const X = (x - .5) * 2, Z = (y - .5) * 2; return Math.hypot(X, Z) >= 1 ? out.set(X, 0, Z) : turned(X, Z, out, .045); };
   const px = (p) => { p.project(cam); return [(p.x + 1) * W / 2, (1 - p.y) * H / 2]; };
   const openShift = (wd) => (wd ? [Math.sin(wd.mid) * .15 * wd.amt, wd.lift + THICK + .15 * wd.amt, -Math.cos(wd.mid) * .15 * wd.amt] : [0, FLOAT + THICK, 0]);
+
+  // a slab or a stone: the spring sinks it part of the way in proportion to the amount, all the way once there is
+  // enough, when it bottoms out (onHit) and lights. True while it is still moving.
+  function press(s, t, dt, onHit) {
+    let busy = false;
+    const sinkTo = s.aside ? 0 : s.enough ? 1.12 : .72 * s.level, stop = s.enough && !s.aside;
+    if (quiet) { s.sink = Math.min(1, sinkTo); s.sv = 0; }
+    else {
+      s.sv += ((sinkTo - s.sink) * 90 - s.sv * 8) * dt; s.sink += s.sv * dt;
+      if (stop && s.sink >= 1) {   // bottomed out on the stone
+        s.sink = 1;
+        if (!s.hit) { s.hit = true; if (filled) { onHit(t); sfx.thud(); } }
+        s.sv = s.sv > .5 ? -s.sv * .28 : 0;
+      }
+      if (Math.abs((stop ? 1 : sinkTo) - s.sink) > .004 || Math.abs(s.sv) > .02) busy = true; else { s.sink = stop ? 1 : sinkTo; s.sv = 0; }
+    }
+    if (!stop) s.hit = false;
+    return busy;
+  }
+  const isLit = (s) => s.enough && !s.aside && (s.hit || quiet) && s.sink > .96;
+  function shine(s, lit, target, dt) {
+    s.glow += (target - s.glow) * (quiet ? 1 : 1 - Math.exp(-dt * 8));
+    s.light += ((lit ? 1 : 0) - s.light) * (quiet ? 1 : 1 - Math.exp(-dt * 4));
+    return Math.abs(target - s.glow) > .01 || Math.abs((lit ? 1 : 0) - s.light) > .01;
+  }
+  function beamAt(s, t, x, y, z) {
+    s.beam.visible = s.light > .02;
+    if (s.shaft) s.shaft.visible = s.beam.visible;
+    if (!s.beam.visible) return false;
+    const pulse = quiet ? 1 : .88 + .12 * Math.sin(t / 420 + s.phase);
+    s.beam.position.set(x, y, z); s.beam.scale.y = .25 + .75 * s.light; s.beamM.opacity = .72 * s.light * pulse;
+    return !quiet;
+  }
 
   function drop(f, id) {
     const p = f.group.parent ? f.group : null; if (p) p.removeFromParent();
@@ -144,37 +201,34 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       if (quiet) { wd.amt = to; wd.vel = 0; wd.wait = 0; }
       else if (wd.wait > t) busy = true;
       else { wd.vel += ((to - wd.amt) * 170 - wd.vel * 17) * dt; wd.amt += wd.vel * dt; if (Math.abs(to - wd.amt) > .004 || Math.abs(wd.vel) > .02) busy = true; else { wd.amt = to; wd.vel = 0; } }
-      // the spring: part of the way down in proportion to the amount, all the way once there is enough
-      const sinkTo = wd.aside ? 0 : wd.enough ? 1.12 : .72 * wd.level, stop = wd.enough && !wd.aside;
-      if (quiet) { wd.sink = Math.min(1, sinkTo); wd.sv = 0; }
-      else {
-        wd.sv += ((sinkTo - wd.sink) * 90 - wd.sv * 8) * dt; wd.sink += wd.sv * dt;
-        if (stop && wd.sink >= 1) {   // bottomed out on the stone
-          wd.sink = 1;
-          if (!wd.hit) { wd.hit = true; if (filled) { sim.thud(k); sfx.thud(); } }
-          wd.sv = wd.sv > .5 ? -wd.sv * .28 : 0;
-        }
-        if (Math.abs((stop ? 1 : sinkTo) - wd.sink) > .004 || Math.abs(wd.sv) > .02) busy = true; else { wd.sink = stop ? 1 : sinkTo; wd.sv = 0; }
-      }
-      if (!stop) wd.hit = false;
+      if (press(wd, t, dt, () => sim.thud(k))) busy = true;
       const awayTo = wd.aside ? 1 : 0;
       wd.away += (awayTo - wd.away) * (quiet ? 1 : 1 - Math.exp(-dt * 6)); if (Math.abs(awayTo - wd.away) > .004) busy = true; else wd.away = awayTo;
       const hopP = flashAt && !quiet ? (t - flashAt - wi * 110) / 520 : 2; wd.hop = hopP > 0 && hopP < 1 ? Math.sin(hopP * Math.PI) * .09 : 0;
-      const lit = stop && (wd.hit || quiet) && wd.sink > .96;
-      const target = lit ? .5 : hovered === k ? .3 : 0;
-      wd.glow += (target - wd.glow) * (quiet ? 1 : 1 - Math.exp(-dt * 8)); if (Math.abs(target - wd.glow) > .01) busy = true;
-      wd.light += ((lit ? 1 : 0) - wd.light) * (quiet ? 1 : 1 - Math.exp(-dt * 4)); if (Math.abs((lit ? 1 : 0) - wd.light) > .01) busy = true;
+      const lit = isLit(wd);
+      if (shine(wd, lit, lit ? .5 : hovered === k ? .3 : 0, dt)) busy = true;
       const lvl = Math.min(1.1, wd.glow + flash * .9 + (unlocked ? .12 : 0));
       wd.top.emissiveIntensity = wd.side.emissiveIntensity = lvl * .85;
       const op = 1 - .5 * wd.away; wd.top.opacity = wd.side.opacity = op; wd.top.transparent = wd.side.transparent = op < .999;
       wd.lift = (FLOAT - (FLOAT - BOTTOM) * wd.sink) * (1 - wd.away * .9) + wd.hop;
       wd.m.position.set(Math.sin(wd.mid) * .15 * wd.amt, wd.lift + .15 * wd.amt, -Math.cos(wd.mid) * .15 * wd.amt);
-      wd.beam.visible = wd.light > .02;
-      if (wd.beam.visible) {
-        const pulse = quiet ? 1 : .88 + .12 * Math.sin(t / 420 + wd.phase);
-        wd.beam.position.set(wd.m.position.x, wd.m.position.y + THICK, wd.m.position.z); wd.beam.scale.y = .25 + .75 * wd.light; wd.beamM.opacity = .72 * wd.light * pulse;
-      }
-      if (!quiet && wd.beam.visible) idle = true;
+      if (beamAt(wd, t, wd.m.position.x, wd.m.position.y + THICK, wd.m.position.z)) idle = true;
+      if (wd.shaft.visible) { const r = .56 * SLAB_R; wd.shaft.position.set(wd.m.position.x + Math.sin(wd.mid) * r, wd.m.position.y + THICK, wd.m.position.z - Math.cos(wd.mid) * r); wd.shaft.scale.y = wd.beam.scale.y; wd.shaftM.opacity = .8 * wd.beamM.opacity; }
+    }
+    for (const s of stones.values()) { s.rider = null; s.n = 0; }
+    for (const [id, f] of foods) {   // the food nearest a stone's middle rides it
+      const s = stones.get(f.zone); if (!s || f.gone) continue;
+      const d = Math.hypot(f.x - s.x, f.y - s.y); if (!s.rider || d < s.near) { s.rider = id; s.near = d; }
+    }
+    for (const [k, s] of stones) {
+      if (press(s, t, dt, (now) => { s.bump = now; })) busy = true;
+      const lit = isLit(s);
+      if (shine(s, lit, lit ? .5 : hovered === k ? .3 : 0, dt)) busy = true;
+      s.top.emissiveIntensity = s.side.emissiveIntensity = s.glow * .85;
+      const hop = s.bump && !quiet ? (t - s.bump) / 260 : 2; if (hop < 1) busy = true; else s.bump = 0;
+      s.lift = FLOAT - (FLOAT - BOTTOM) * s.sink; s.hop = hop < 1 ? Math.sin(hop * Math.PI) * .05 : 0;
+      s.m.position.y = s.lift;
+      if (beamAt(s, t, s.m.position.x, s.lift + THICK, s.m.position.z)) idle = true;
     }
 
     const t0 = performance.now(); if (sim.step(dt)) { busy = true; physMs.n++; physMs.sum += performance.now() - t0; }
@@ -203,17 +257,21 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
         f.scale += (f.k - f.scale) * (quiet ? 1 : 1 - Math.exp(-dt * 12)); if (Math.abs(f.k - f.scale) > .002) busy = true; else f.scale = f.k;
         let lift = held === id ? .16 : 0;
         if (!quiet && f.born) { const p = (t - f.born) / 520; if (p < 0) { f.group.visible = false; busy = true; continue; } if (p < 1) { lift = (1 - p * p) * 1.2; busy = true; } else f.born = 0; }
-        f.group.visible = true; toWorld(f.x, f.y, f.group.position); ground = f.group.position.y; if (f.zone === "center") ground += FLOAT; f.group.position.y = ground + lift;
-        f.group.scale.setScalar(Math.max(.001, f.scale * shrink));
+        const st = stones.get(f.zone), rides = st?.rider === id;
+        f.group.visible = true; if (rides) f.group.position.set(st.wx, 0, st.wz); else toWorld(f.x, f.y, f.group.position);
+        ground = f.group.position.y; if (f.zone === "center") ground += FLOAT; if (rides) { ground = st.lift + THICK; lift += st.hop; } f.group.position.y = ground + lift;
+        const fit = rides ? Math.min(1, (STONE_R * .95) / Math.max(.01, f.r * f.scale)) : 1;   // never wider than its stone
+        f.group.scale.setScalar(Math.max(.001, f.scale * fit * shrink));
         if (f.gone) continue;
-        cx = f.group.position.x; cz = f.group.position.z; R = f.r * f.scale;
+        cx = f.group.position.x; cz = f.group.position.z; R = f.r * f.scale * fit; hgt = f.h * f.scale * fit;
       }
       if (selected === id) { mark.visible = true; mark.position.set(cx, ground + .008, cz); mark.scale.setScalar(Math.max(.12, R * 1.08)); }
       const [sx, sy] = px(v.set(cx, ground + hgt * .4, cz)), [ex] = px(v.set(cx + R, ground + hgt * .4, cz)), [, ty] = px(v.set(cx, ground + hgt, cz - R * .4)), [, by] = px(v.set(cx, ground, cz + R));
       spots.set(id, { x: sx, y: (ty + by) / 2, w: Math.abs(ex - sx) * 2, h: by - ty, z: Math.round(sy) });
     }
     filled = true;
-    renderer.render(scene, cam); place(spots, (x, y) => px(toWorld(x, y, v)));
+    renderer.render(scene, cam);
+    place(spots, (x, y) => { toWorld(x, y, v); for (const s of stones.values()) if (s.x === x && s.y === y) v.set(s.wx, s.lift + THICK, s.wz); return px(v); });
     if (busy && seen && !document.hidden) kick();
     else if (idle && seen && !document.hidden && !idleT) idleT = setTimeout(() => { idleT = 0; kick(); }, 90);   // the beams shimmer: about 11 frames a second
   }
@@ -226,6 +284,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
 
   const api = {
     skin(w) { name = w === "cozy" ? "cozy" : "real"; skin = SKIN[name]; underM.color.set(skin.under); mark.material.color.set(name === "cozy" ? "#b23f26" : "#1f3d2e"); paint(); for (const k of wedges.keys()) paintSlab(k);
+      for (const [k, s] of stones) { const col = ZONE[name][k]; s.top.color.set(col).lerp(white, .42); s.side.color.set(col).multiplyScalar(.82); s.top.emissive.set(col); s.side.emissive.set(col); s.beamM.color.set(col).offsetHSL(0, .1, .12); }
       if (!introduced && !quiet) { introduced = true; let i = 0; const t0 = performance.now(); for (const wd of wedges.values()) { wd.amt = .9; wd.wait = t0 + 250 + 130 * i++; } } kick(); },
     /** items: [{ id, zone, food, grams, x, y, delay }] */
     sync(items, opt = {}) {
@@ -270,9 +329,11 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       const r = Math.hypot(v.x, v.z), a = r < 1 ? MathUtils.degToRad(turn) : 0, X = v.x * Math.cos(a) - v.z * Math.sin(a), Z = v.x * Math.sin(a) + v.z * Math.cos(a); return { x: X / 2 + .5, y: Z / 2 + .5 };
     },
     hold(id) { held = id; kick(80); },
-    /** enough: { veg: true, ... }; aside: Set of parts set aside; levels: how far each slab is weighed down, 0 to 1.
+    /** enough: { veg: true, ... }; aside: Set of parts set aside; levels: how far each slab is weighed down, 0 to 1;
+        sides: { enough, levels } for the stones beside the plate (they are no part of the unlock).
         Flashes once when every part not set aside has enough. */
-    fill(enough, aside = new Set(), minTotal = true, levels = {}) {
+    fill(enough, aside = new Set(), minTotal = true, levels = {}, sides = {}) {
+      for (const [k, s] of stones) { s.enough = !!sides.enough?.[k]; s.level = Math.min(1, Math.max(0, +sides.levels?.[k] || 0)); }
       for (const [k, wd] of wedges) { wd.enough = !!enough[k]; wd.aside = aside.has(k); wd.level = Math.min(1, Math.max(0, +levels[k] || 0)); }
       const lv = [...wedges.values()].filter((w) => !w.aside), all = minTotal && lv.length > 0 && lv.every((w) => w.enough);
       if (all && !unlocked) { flashAt = performance.now(); onUnlock?.(true); } else if (!all && unlocked) onUnlock?.(false);
@@ -284,8 +345,8 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     turnBy(d) { turnTo = MathUtils.clamp(turnTo + d, -MAX_TURN, MAX_TURN); kick(); return turnTo; },
     lean(x, y) { if (quiet) return; leanTo = [x * 5, y * 4]; kick(); },
     still(s) { quiet = s; if (s) sim.settle(); kick(); },
-    stats: () => ({ frames: frames, simFrames: physMs.n, awake: [...sim.items.values()].reduce((a, i) => a + i.bits.filter((b) => b.body.sleepState !== 2).length, 0), foods: foods.size, bodies: sim.count(), physicsMs: physMs.n ? +(physMs.sum / physMs.n).toFixed(2) : 0, turn: Math.round(turn), tris: renderer.info.render.triangles, calls: renderer.info.render.calls, slabs: Object.fromEntries([...wedges].map(([k, w]) => [k, +w.sink.toFixed(2)])) }),
-    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const [id, f] of foods) drop(f, id); foods.clear(); kit.dispose(); [floor, top, under, mark, ...[...wedges.values()].flatMap((w) => [w.m, w.beam])].forEach((m) => { m.geometry.dispose(); [m.material].flat().forEach((x) => x.dispose()); }); for (const w of wedges.values()) w.map.dispose(); tex.dispose(); fadeTex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
+    stats: () => ({ frames: frames, simFrames: physMs.n, awake: [...sim.items.values()].reduce((a, i) => a + i.bits.filter((b) => b.body.sleepState !== 2).length, 0), foods: foods.size, bodies: sim.count(), physicsMs: physMs.n ? +(physMs.sum / physMs.n).toFixed(2) : 0, turn: Math.round(turn), tris: renderer.info.render.triangles, calls: renderer.info.render.calls, slabs: Object.fromEntries([...wedges].map(([k, w]) => [k, +w.sink.toFixed(2)])), stones: Object.fromEntries([...stones].map(([k, s]) => [k, { sink: +s.sink.toFixed(2), light: +s.light.toFixed(2) }])) }),
+    dispose() { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); canvas.removeEventListener("webglcontextlost", lost); for (const [id, f] of foods) drop(f, id); foods.clear(); kit.dispose(); [floor, top, under, mark, ...[...wedges.values(), ...stones.values()].flatMap((w) => [w.m, w.beam])].forEach((m) => { m.geometry.dispose(); [m.material].flat().forEach((x) => x.dispose()); }); for (const w of wedges.values()) w.map.dispose(); tex.dispose(); fadeTex.dispose(); env.dispose(); renderer.dispose(); renderer.forceContextLoss(); },
   };
   canvas.plateApi = api;            // browser tests read api.stats()
   fit(); api.skin(world); return api;

@@ -47,7 +47,9 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       const r = host.current.getBoundingClientRect(), c = s.canvas.getBoundingClientRect();
       // the spot, from the guide (r is the cell's top left corner)
       // a little up and to the left of the point asked for, so the hand rests beside the first letter and not over it
-      const gx = at ? at.x - r.left - 7 : size * 0.4, gy = at ? at.y - r.top - 5 : size * 0.98;
+      // (further for a boxing glove, which is wider than a hand)
+      const out = s.character?.costume === "boxing" ? 9 : 0;
+      const gx = at ? at.x - r.left - 13 - out : size * 0.4, gy = at ? at.y - r.top - 10 - out : size * 0.98;
       const x = gx - size / 2, S = x < 0 ? "L" : "R";
       s.wake(); s.stop("point"); s.stop("touch"); // near the left edge of the screen it bows less and stretches more, so it stays in view
       // onContact: the action's own clock says the hand has arrived (travel.js marks TOUCH_AT), never a timer

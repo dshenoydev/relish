@@ -118,7 +118,7 @@ function create() {
       const k = 1 + (stretch - 1) * w;
       f.position.copy(ch.rest["fore_" + goal.S].p).multiplyScalar(k);
       h.position.copy(ch.rest["hand_" + goal.S].p).multiplyScalar(k);
-      h.scale.copy(ch.rest["hand_" + goal.S].s).multiplyScalar(1 + 0.45 * w);   // a bigger hand, to be seen on a phone
+      h.scale.copy(ch.rest["hand_" + goal.S].s).multiplyScalar(1 + (ch.costume === "boxing" ? 0 : 0.45) * w);   // a bigger hand, to be seen on a phone (a glove already is)
     }
   }
   const still = new Quaternion();

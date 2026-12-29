@@ -3,6 +3,7 @@
 :root, [data-world="real"] {
   --al-bg: linear-gradient(180deg, #f3f5ef, #fbfaf7);
   --al-ease: cubic-bezier(.22, .8, .3, 1);
+  --al-t: .5s;
   --al-hop: 0px;
   --al-ball-l: 62%; --al-ball-s: 30%; --al-ball-hue: 118; --al-ball-mix: .18;
   --al-face: 0;
@@ -12,7 +13,7 @@
 }
 [data-world="cozy"] {
   --al-bg: radial-gradient(circle at 18% 20%, #ffe2c4 0 70px, transparent 71px), radial-gradient(circle at 88% 80%, #dff0d2 0 90px, transparent 91px), #fff3e4;
-  --al-ease: cubic-bezier(.3, 1.7, .5, 1);
+  --al-ease: cubic-bezier(.3, 1.25, .5, 1);
   --al-hop: -9px;
   --al-ball-l: 66%; --al-ball-s: 78%; --al-ball-hue: 0; --al-ball-mix: 1;
   --al-face: 1;
@@ -71,7 +72,7 @@
 /* balls to scale (--al-dia is a share of the largest ball's diameter; --al-unit is that ball in px) */
 .al-balls { display: grid; align-content: center; gap: 10px; padding: 16px 12px; overflow: visible; --al-unit: 118px; }
 .al-ball-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 6px 8px; }
-.al-ball-cell { position: relative; display: grid; justify-items: center; gap: 4px; min-width: 40px; opacity: 0; transform: translateY(-140px) scale(.4); transition: transform .7s var(--al-ease) var(--al-d), opacity .2s var(--al-d); }
+.al-ball-cell { position: relative; display: grid; justify-items: center; gap: 4px; min-width: 40px; opacity: 0; transform: translateY(-24px) scale(.92); transition: transform var(--al-t) var(--al-ease) var(--al-d), opacity var(--al-t) var(--al-ease) var(--al-d); }
 .al-ball-cell.is-in { opacity: 1; transform: none; }
 .al-ball-slot { display: grid; place-items: end center; min-height: 20px; }
 .al-ball { position: relative; display: block; width: calc(var(--al-unit) * var(--al-dia)); aspect-ratio: 1; border-radius: 50%;
@@ -82,16 +83,18 @@
     radial-gradient(ellipse 16% 9% at 50% 64%, #3b2a24 0 96%, transparent); border-radius: 50%; }
 .al-ball-l { display: grid; justify-items: center; font: 600 12px/1.15 var(--rl-sans); }
 .al-ball-l b { font-size: 14px; } .al-ball-l small { font-size: 11px; color: var(--rl-muted); white-space: nowrap; }
-.al-ball-note { position: absolute; bottom: 100%; margin-bottom: 4px; padding: 2px 7px; border-radius: 999px; font: 700 12.5px/1.2 var(--rl-sans); background: var(--rl-low); color: #fff; opacity: 0; transition: opacity .3s; z-index: 1; }
+.al-ball-note { position: absolute; bottom: 100%; margin-bottom: 4px; padding: 2px 7px; border-radius: 999px; font: 700 12.5px/1.2 var(--rl-sans); background: var(--rl-low); color: #fff; opacity: 0; transition: opacity var(--al-t) var(--al-ease); z-index: 1; }
 .is-short .al-ball-note, .is-fed .al-ball-note { opacity: 1; }
 .is-fed .al-ball-note { background: var(--rl-good); }
 .is-step2 .al-ball-cell:not(.is-short), .is-step3 .al-ball-cell:not(.is-fed) { opacity: .38; transition-delay: 0s; }
-@keyframes al-cower { 0%, 100% { transform: scale(.94, .74) rotate(-2deg); } 50% { transform: scale(.97, .7) translateX(2px) rotate(2deg); } }
-@keyframes al-jump { 0%, 100% { transform: scale(1.06, .9); } 45% { transform: translateY(-20px) scale(.97, 1.06); } }
-.is-short .al-ball { animation: al-cower .28s linear infinite; }
-.is-fed .al-ball { animation: al-jump .7s cubic-bezier(.3, 0, .5, 1) var(--al-d) infinite; }
+/* one move per caption, then still: a short one sinks a little, a fed one hops once */
+.al-ball { transition: transform var(--al-t) var(--al-ease); }
+.al-ball-cell { transition-property: transform, opacity; }
+.is-short .al-ball { transform: scale(.94, .84); }
+@keyframes al-jump { 45% { transform: translateY(-10px); } }
+.is-fed .al-ball { animation: al-jump .6s var(--al-ease) var(--al-d) 1; }
 .al-feed { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 34px; }
-.al-feed li { padding: 5px 11px; border-radius: 999px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); font: 600 13.5px/1.25 var(--rl-sans); opacity: 0; transform: translateY(-26px); transition: transform .5s var(--al-ease) var(--al-d), opacity .2s var(--al-d); }
+.al-feed li { padding: 5px 11px; border-radius: 999px; background: var(--rl-card); border: var(--rl-bw) solid var(--rl-line); font: 600 13.5px/1.25 var(--rl-sans); opacity: 0; transform: translateY(-10px); transition: transform var(--al-t) var(--al-ease) var(--al-d), opacity var(--al-t) var(--al-ease) var(--al-d); }
 .al-feed li b { color: var(--rl-accent); }
 .al-feed.is-in li { opacity: 1; transform: none; }
 

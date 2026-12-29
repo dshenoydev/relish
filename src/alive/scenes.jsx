@@ -70,7 +70,7 @@ export function BallScene({ on, loop, run, set, size = "intro" }) {
       <ul className="al-ball-row">
         {items.map((v, n) => (
           <li key={v.id} className={cls("al-ball-cell", i > 0 && "is-in", v.short && i === 2 && "is-short", v.short && i === 3 && "is-fed")}
-            style={{ "--al-dia": v.d / 100, "--al-d": `${n * 130}ms`, "--al-hue": (n * 47) % 360 }}>
+            style={{ "--al-dia": v.d / 100, "--al-d": `${n * 55}ms`, "--al-hue": (n * 47) % 360 }}>
             {v.short && <span className="al-ball-note"><Pct rec={PCT[i === 3 && food[v.id] ? food[v.id].rec : `i-${v.id}`]} /></span>}
             <span className="al-ball-slot"><span className="al-ball"><span className="al-face" aria-hidden="true" /></span></span>
             <Link data-no-gloss className="al-ball-l" to={`/nutrients/${v.id}`} aria-label={`${v.name}, ${v.text} a day`}><b>{v.sym}</b> <small>{v.text}</small></Link>
@@ -82,7 +82,7 @@ export function BallScene({ on, loop, run, set, size = "intro" }) {
         <ul>{items.filter((v) => v.short).map((v) => <li key={v.id}><Link data-no-gloss to={`/nutrients/${v.id}`}><b>{v.name}</b></Link> <Pct rec={PCT[`i-${v.id}`]} /></li>)}</ul>
       </div>
       <ul className={cls("al-feed", i === 3 && "is-in")}>
-        {closers.map((c, n) => <li key={c.nutrient} style={{ "--al-d": `${n * 220}ms` }}><b>{c.sym}</b> <Link data-no-gloss to={`/nutrients/${c.nutrient}#foods`} aria-label={`${c.food}: more foods like it`}>{c.food}</Link>: <Pct rec={PCT[c.rec]} /> of a day</li>)}
+        {closers.map((c, n) => <li key={c.nutrient} style={{ "--al-d": `${n * 90}ms` }}><b>{c.sym}</b> <Link data-no-gloss to={`/nutrients/${c.nutrient}#foods`} aria-label={`${c.food}: more foods like it`}>{c.food}</Link>: <Pct rec={PCT[c.rec]} /> of a day</li>)}
       </ul>
     </div>
   );

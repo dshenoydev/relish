@@ -31,7 +31,7 @@ export default function DigestionPage() {
     const s = sections;
     const enzymes = [s["protein-enzymes"], s["other-enzymes"]].filter(Boolean);
     if (arr(s.journey?.stops).length) parts.push(["journey", "The bite", (n) => <Journey n={n} data={s.journey} />]);
-    const follow = ["follow-calcium", "follow-sodium", "follow-potassium"].map((k) => s[k]).filter(Boolean);
+    const follow = ["follow-calcium", "follow-sodium", "follow-potassium", "follow-phosphorus", "follow-iron", "follow-vitamin-c", "follow-folate", "follow-vitamin-b12"].map((k) => s[k]).filter(Boolean);
     if (follow.length) parts.push(["follow", "Follow a nutrient", (n) => <FollowNutrient n={n} files={follow} />]);
     if (merged.rows.length) parts.push(["enzymes", "Enzymes", (n) => <Enzymes n={n} sections={enzymes} rows={merged.rows} />]);
     if (s.trypsin) parts.push(["trypsin", "Trypsin", (n) => <Trypsin n={n} data={s.trypsin} />]);

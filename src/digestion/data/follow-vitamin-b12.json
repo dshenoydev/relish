@@ -1,0 +1,516 @@
+{
+ "nutrient": "vitamin-b12",
+ "agent": "water-vit",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "vitamin-b12",
+  "file": "wt/src/nutrients/deep/vitamin-b12.json",
+  "href": "/nutrients/vitamin-b12",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "sources": [
+  {
+   "id": "ods-b12",
+   "title": "NIH Office of Dietary Supplements, Vitamin B12: Fact Sheet for Health Professionals",
+   "read": "FULL",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+  },
+  {
+   "id": "rudy-2026",
+   "title": "Rudy 2026, Bioavailability of Nutrients from Animal-Derived Foods (Nutrients 18:2882), review",
+   "read": "PART",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13567421/"
+  },
+  {
+   "id": "guo-2026-cd320",
+   "title": "Guo et al. 2026, CD320 transcobalamin receptor oligomer (J Biol Chem, PMC13382787)",
+   "read": "PART",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13382787/"
+  },
+  {
+   "id": "uniprot-cubn",
+   "title": "UniProt O60494, CUBN (cubilin), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/O60494.txt"
+  },
+  {
+   "id": "uniprot-amn",
+   "title": "UniProt Q9BXJ7, AMN (amnionless), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9BXJ7.txt"
+  },
+  {
+   "id": "uniprot-cblif",
+   "title": "UniProt P27352, CBLIF (gastric intrinsic factor), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P27352.txt"
+  },
+  {
+   "id": "uniprot-tcn2",
+   "title": "UniProt P20062, TCN2 (transcobalamin-2), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/P20062.txt"
+  },
+  {
+   "id": "uniprot-cd320",
+   "title": "UniProt Q9NPF0, CD320 (transcobalamin receptor), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9NPF0.txt"
+  }
+ ],
+ "serving": {
+  "name": "Not computed in this pass: no food composition record read for this vitamin yet",
+  "grams": null,
+  "mg": null,
+  "ions": null,
+  "arithmetic": "open: a serving needs a USDA FoodData Central record read (not yet done for this vitamin)",
+  "src": [],
+  "ledger": "Serving-based amounts are open for this journey."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "Food: B12 is bound to protein",
+   "line": "B12 in food is tied to protein and must be freed before the gut can take it.",
+   "form": "Cobalamin bound to food protein.",
+   "movers": [
+    {
+     "name": "cobalamin in food protein",
+     "gene": null,
+     "card": "cobalamin"
+    }
+   ],
+   "control": [
+    "Dairy B12 absorbs about three times better than meat, fish or poultry (ods-b12)."
+   ],
+   "fraction": {
+    "text": "The bioavailability of vitamin B12 appears to be about three times higher in dairy products than in meat, fish, and poultry.",
+    "src": [
+     "ods-b12"
+    ]
+   },
+   "next": [
+    "mouth-stomach"
+   ],
+   "cards": [
+    "cobalamin",
+    "dairy-b12",
+    "cyanocobalamin"
+   ],
+   "scene": {
+    "caption": "A bite of cheese or beef: the B12 is locked to food protein.",
+    "actors": [
+     {
+      "name": "cobalamin",
+      "shape": "cobalt-centred molecule",
+      "size_nm": "open",
+      "count_relative": "the food dose",
+      "motion": "bound to protein until released"
+     }
+    ],
+    "events": [
+     "B12 bound to food",
+     "Dairy absorbs better"
+    ]
+   }
+  },
+  {
+   "id": "mouth-stomach",
+   "title": "Mouth and stomach: acid frees it, haptocorrin catches it, intrinsic factor is made",
+   "line": "Saliva and stomach acid release B12, haptocorrin binds it, and the stomach lining makes intrinsic factor for the ileum.",
+   "form": "Free B12 bound to haptocorrin; intrinsic factor secreted by parietal cells.",
+   "movers": [
+    {
+     "name": "haptocorrin (saliva)",
+     "gene": null,
+     "card": "haptocorrin"
+    },
+    {
+     "name": "stomach acid and pepsin (release)",
+     "gene": null,
+     "card": "food-release"
+    },
+    {
+     "name": "intrinsic factor (GIF/CBLIF)",
+     "gene": "CBLIF",
+     "card": "intrinsic-factor"
+    }
+   ],
+   "control": [
+    "Pernicious anemia destroys the parietal cells that make intrinsic factor (ods-b12)."
+   ],
+   "fraction": {
+    "text": "More vitamin B12 is released from its food matrix by the activity of hydrochloric acid and gastric protease in the stomach.",
+    "src": [
+     "ods-b12"
+    ]
+   },
+   "next": [
+    "duodenum"
+   ],
+   "cards": [
+    "haptocorrin",
+    "food-release",
+    "intrinsic-factor",
+    "pernicious-anemia"
+   ],
+   "scene": {
+    "caption": "Mouth to stomach: B12 is freed and caught by haptocorrin; parietal cells supply intrinsic factor.",
+    "actors": [
+     {
+      "name": "haptocorrin",
+      "shape": "binding protein",
+      "size_nm": "open",
+      "count_relative": "the catch-all",
+      "motion": "holds free B12"
+     },
+     {
+      "name": "intrinsic factor",
+      "shape": "binding protein",
+      "size_nm": "open",
+      "count_relative": "a fixed supply from parietal cells",
+      "motion": "waits for B12 in the gut"
+     }
+    ],
+    "events": [
+     "Acid and pepsin free B12",
+     "Haptocorrin catches it"
+    ]
+   }
+  },
+  {
+   "id": "duodenum",
+   "title": "Duodenum: enzymes swap B12 onto intrinsic factor",
+   "line": "Pancreatic enzymes cut haptocorrin, and B12 passes to intrinsic factor, which is then absorbed in the ileum.",
+   "form": "Free B12 bound to intrinsic factor.",
+   "movers": [
+    {
+     "name": "pancreatic proteases (trypsin, chymotrypsin)",
+     "gene": null,
+     "card": "duodenum-enzymes"
+    },
+    {
+     "name": "intrinsic factor",
+     "gene": "CBLIF",
+     "card": "intrinsic-factor"
+    }
+   ],
+   "control": [
+    "Intrinsic factor capacity sets the limit: at 1–2 mcg the absorption falls sharply (ods-b12)."
+   ],
+   "fraction": {
+    "text": "Absorption decreases drastically when the capacity of intrinsic factor is exceeded (at 1–2 mcg of vitamin B12).",
+    "src": [
+     "ods-b12"
+    ]
+   },
+   "next": [
+    "ileum"
+   ],
+   "cards": [
+    "duodenum-enzymes",
+    "intrinsic-factor",
+    "absorption-by-dose"
+   ],
+   "scene": {
+    "caption": "Duodenum: the B12 moves from the saliva carrier to intrinsic factor.",
+    "actors": [
+     {
+      "name": "trypsin and chymotrypsin",
+      "shape": "proteases",
+      "size_nm": "open",
+      "count_relative": "many",
+      "motion": "cut haptocorrin away"
+     },
+     {
+      "name": "B12-intrinsic factor complex",
+      "shape": "complex",
+      "size_nm": "open",
+      "count_relative": "limited by intrinsic factor supply",
+      "motion": "carried to ileum"
+     }
+    ],
+    "events": [
+     "Haptocorrin is cut",
+     "B12 meets intrinsic factor"
+    ]
+   }
+  },
+  {
+   "id": "ileum",
+   "title": "Ileum: cubilin and amnionless take in the complex",
+   "line": "In the distal ileum, the cubilin-amnionless receptor catches the complex and the cell swallows it.",
+   "form": "B12-intrinsic factor complex at the ileal brush border.",
+   "movers": [
+    {
+     "name": "cubilin (CUBN)",
+     "gene": "CUBN",
+     "card": "cubilin"
+    },
+    {
+     "name": "amnionless (AMN)",
+     "gene": "AMN",
+     "card": "amnionless"
+    },
+    {
+     "name": "endocytosis",
+     "gene": null,
+     "card": "endocytosis"
+    },
+    {
+     "name": "basolateral export (carrier open)",
+     "gene": null,
+     "card": "basolateral-export"
+    }
+   ],
+   "control": [
+    "Absorption at small doses is about 50%; at 500 mcg about 2% (ods-b12)."
+   ],
+   "fraction": {
+    "text": "Absorption is about 50% at doses below intrinsic factor capacity; only about 2% at 500 mcg.",
+    "src": [
+     "ods-b12"
+    ]
+   },
+   "next": [
+    "blood"
+   ],
+   "cards": [
+    "cubilin",
+    "amnionless",
+    "endocytosis",
+    "basolateral-export",
+    "absorption-by-dose"
+   ],
+   "scene": {
+    "caption": "Zoom to an ileal cell: cubilin and amnionless catch intrinsic factor and B12; the membrane folds in.",
+    "actors": [
+     {
+      "name": "cubilin",
+      "shape": "large receptor, CUB domains",
+      "size_nm": "open",
+      "count_relative": "many",
+      "motion": "binds the complex"
+     },
+     {
+      "name": "amnionless",
+      "shape": "membrane partner",
+      "size_nm": "open",
+      "count_relative": "paired with cubilin",
+      "motion": "brings cubilin to the surface"
+     },
+     {
+      "name": "B12-intrinsic factor complex",
+      "shape": "complex",
+      "size_nm": "open",
+      "count_relative": "the dose",
+      "motion": "endocytosed into the cell"
+     }
+    ],
+    "events": [
+     "Cubilin catches the complex",
+     "Cell swallows it",
+     "Free B12 leaves toward blood"
+    ]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: transcobalamin carries B12 to cells, CD320 takes it in",
+   "line": "B12 leaves the gut in blood bound to transcobalamin; cells take it up with the CD320 receptor.",
+   "form": "Holo-transcobalamin in plasma; CD320 on the cell surface.",
+   "movers": [
+    {
+     "name": "transcobalamin (TCN2)",
+     "gene": "TCN2",
+     "card": "transcobalamin"
+    },
+    {
+     "name": "CD320 (transcobalamin receptor)",
+     "gene": "CD320",
+     "card": "cd320"
+    },
+    {
+     "name": "methionine synthase (used in cells)",
+     "gene": "MTR",
+     "card": "methionine-synthase"
+    }
+   ],
+   "control": [
+    "CD320 mediates cellular uptake of B12 bound to transcobalamin (guo-2026-cd320)."
+   ],
+   "fraction": {
+    "text": "CD320 also known as the transcobalamin receptor is a key receptor that mediates the cellular uptake of circulating vitamin B 12 bound to transcobalamin.",
+    "src": [
+     "guo-2026-cd320"
+    ]
+   },
+   "next": [
+    "liver-store"
+   ],
+   "cards": [
+    "transcobalamin",
+    "cd320",
+    "methionine-synthase"
+   ],
+   "scene": {
+    "caption": "Blood: transcobalamin carries B12; a cell-surface CD320 receptor catches it.",
+    "actors": [
+     {
+      "name": "transcobalamin",
+      "shape": "carrier protein",
+      "size_nm": "open",
+      "count_relative": "a fixed supply",
+      "motion": "delivers B12"
+     },
+     {
+      "name": "CD320",
+      "shape": "cell-surface receptor",
+      "size_nm": "open",
+      "count_relative": "a set number",
+      "motion": "binds transcobalamin-B12"
+     }
+    ],
+    "events": [
+     "Transcobalamin carries B12",
+     "CD320 takes it in"
+    ]
+   }
+  },
+  {
+   "id": "liver-store",
+   "title": "Liver and store: a multi-year reserve, recycled through bile",
+   "line": "The body keeps about 1 to 5 mg of B12, enough for years; B12 in bile is recycled.",
+   "form": "Stored B12; the liver share is open in our reads.",
+   "movers": [],
+   "control": [
+    "Pernicious anemia reduces absorption of recycled biliary B12 as well (ods-b12)."
+   ],
+   "fraction": {
+    "text": "Because the body stores about 1 to 5 milligrams (mg) vitamin B12, the symptoms of deficiency can take several years to appear.",
+    "src": [
+     "ods-b12"
+    ]
+   },
+   "next": [
+    "kidney"
+   ],
+   "cards": [
+    "liver-store",
+    "pernicious-anemia"
+   ],
+   "scene": {
+    "caption": "The reserve: a store that buys years before deficiency shows.",
+    "actors": [
+     {
+      "name": "stored B12",
+      "shape": "molecule",
+      "size_nm": "open",
+      "count_relative": "1 to 5 mg",
+      "motion": "held for years"
+     }
+    ],
+    "events": [
+     "1 to 5 mg store",
+     "Recycled through bile"
+    ]
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney: megalin takes back B12 from the filtrate",
+   "line": "In the kidney, megalin on the tubule surface reclaims B12.",
+   "form": "B12 in the kidney filtrate.",
+   "movers": [
+    {
+     "name": "megalin",
+     "gene": "LRP2",
+     "card": "megalin"
+    }
+   ],
+   "control": [],
+   "fraction": {
+    "text": "In the kidney, vitamin B 12 reabsorption is carried out by megalin on the luminal surface of the proximal tubules.",
+    "src": [
+     "guo-2026-cd320"
+    ]
+   },
+   "next": [],
+   "cards": [
+    "megalin"
+   ],
+   "scene": {
+    "caption": "A nephron: megalin takes B12 back from the filtrate.",
+    "actors": [
+     {
+      "name": "megalin",
+      "shape": "receptor",
+      "size_nm": "open",
+      "count_relative": "many on the tubule surface",
+      "motion": "reclaims B12"
+     }
+    ],
+    "events": [
+     "Megalin reclaims B12"
+    ]
+   }
+  }
+ ],
+ "flips": [
+  {
+   "guess": "Intrinsic factor is an enzyme that cuts B12 free.",
+   "answer": "It is a binding and delivery protein made by the stomach lining. It does not cut anything; it wraps B12 so the ileum receptor can take it in (uniprot-cblif).",
+   "card": "intrinsic-factor"
+  },
+  {
+   "guess": "A B12 tablet is absorbed the same way as food B12.",
+   "answer": "A supplement is already free and does not need the release step (ods-b12). At large doses only a few percent gets through (about 2% at 500 mcg).",
+   "card": "absorption-by-dose"
+  },
+  {
+   "guess": "B12 is stored in the blood.",
+   "answer": "Blood carries it bound to transcobalamin. The store of about 1 to 5 mg sits in the body and lasts years.",
+   "card": "liver-store"
+  }
+ ],
+ "ledger_amounts": [
+  {
+   "a": "Absorption about 50% below intrinsic factor capacity (ods-b12)",
+   "alternative": "Other estimates of the fraction at food doses",
+   "effect": "Changes amounts absorbed; not computed here."
+  },
+  {
+   "a": "Store 1 to 5 mg (ods-b12)",
+   "alternative": "Store size in other sources",
+   "effect": "Changes how long a deficiency takes to show."
+  }
+ ],
+ "card_ids_needed": [
+  "cobalamin",
+  "dairy-b12",
+  "cyanocobalamin",
+  "haptocorrin",
+  "food-release",
+  "intrinsic-factor",
+  "pernicious-anemia",
+  "duodenum-enzymes",
+  "absorption-by-dose",
+  "cubilin",
+  "amnionless",
+  "endocytosis",
+  "basolateral-export",
+  "transcobalamin",
+  "cd320",
+  "methionine-synthase",
+  "liver-store",
+  "megalin"
+ ],
+ "open": [
+  "Liver share of B12 store: not sourced in this pass.",
+  "Exporter of free cobalamin across the basolateral membrane: not named in our reads.",
+  "Exact cubilin binding site for the complex: not read here.",
+  "Serving amounts for B12 (USDA record): not computed.",
+  "Structures of CUBN with CBLIF: UniProt cross-references list records (3KQ4, 2PMV); not read.",
+  "Relation to relish-dynamics trajectories: none yet."
+ ]
+}

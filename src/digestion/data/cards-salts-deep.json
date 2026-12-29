@@ -1,0 +1,254 @@
+{
+ "id": "cards-salts-deep",
+ "updated": "2026-12-29",
+ "agent": "minerals-na-k",
+ "note": "New cards and sources for the deepened sodium and potassium journeys. No existing card id was edited.",
+ "cards": [
+  {
+   "id": "na-b0at1",
+   "title": "B(0)AT1 (SLC6A19): sodium-linked amino acid carrier in the gut",
+   "line": "A second sodium-coupled carrier on the gut's entry face: it takes neutral amino acids into the cell only while sodium flows in with them.",
+   "more": [
+    "UniProt Q695T7 (human, 634 residues, 71 kDa) moves neutral amino acids across the apical membrane of kidney and intestinal cells. The uptake is sodium-dependent and chloride-independent.",
+    "It works only with partners: in the intestine it needs ACE2 for surface delivery and activity; in the kidney it needs CLTRN (UniProt Q695T7, SUBUNIT).",
+    "This card is about sodium travelling with a nutrient. Sodium coupling here is the same principle as SGLT1 in na-sglt1: the sodium gradient pays for the uptake."
+   ],
+   "facts": [
+    {
+     "k": "Species and length",
+     "v": "Human, 634 residues, 71,110 Da (UniProt Q695T7)",
+     "src": [
+      "deep-uni-q695t7"
+     ]
+    },
+    {
+     "k": "Coupling",
+     "v": "Sodium-dependent, chloride-independent amino acid uptake",
+     "src": [
+      "deep-uni-q695t7"
+     ]
+    }
+   ],
+   "src": [
+    "deep-uni-q695t7"
+   ],
+   "links": [
+    "na-sglt1",
+    "na-nhe3"
+   ],
+   "status": "established",
+   "evidence": "human (transporter record); not a measured intestinal sodium fraction",
+   "unknown": [
+    "Share of sodium absorbed through B(0)AT1 versus SGLT1 and NHE3 in human small intestine: not read."
+   ]
+  },
+  {
+   "id": "k-trek1",
+   "title": "TREK-1 (KCNK2): a background potassium leak that sets resting voltage in neurons",
+   "line": "A two-pore potassium channel that stays open at rest and lets potassium leak out, pulling the inside of the neuron negative.",
+   "more": [
+    "UniProt O95069 (KCNK2, human, 426 residues, 47 kDa) converts to a voltage-independent leak conductance on stimulation (UniProt FUNCTION).",
+    "A 2026 review (PMC13192137, keyword passages read) states that TREK-1 contributes to the background leak current that sets the neuronal resting membrane potential, and acts as a brake on firing.",
+    "Why this and not the bacterial model: KcsA (in k-neuron-channels) is a bacterial channel used to show the selectivity filter. It is not a neuron channel. TREK-1 is a human channel in neurons, so it answers the question the journey asks."
+   ],
+   "facts": [
+    {
+     "k": "Accession",
+     "v": "O95069 (KCNK2), 426 residues",
+     "src": [
+      "deep-uni-o95069"
+     ]
+    },
+    {
+     "k": "Role at rest",
+     "v": "Background K+ leak; sets resting membrane potential (review passage)",
+     "src": [
+      "deep-pmc13192137"
+     ]
+    }
+   ],
+   "src": [
+    "deep-uni-o95069",
+    "deep-pmc13192137"
+   ],
+   "links": [
+    "k-neuron-channels",
+    "k-membrane-voltage",
+    "k-pump"
+   ],
+   "status": "open",
+   "evidence": "human (channel record and review); mouse and cell data not read here",
+   "unknown": [
+    "Which channel dominates resting potential in a given human neuron type: not settled by the passages read. Kir2.1 (k-kir2) also contributes in some neurons and in muscle."
+   ],
+   "verify": "The review hedges the neuron link (\"Potentially related to these findings\") and cites an unread primary study; left open until that study is read."
+  },
+  {
+   "id": "k-kir2",
+   "title": "Kir2.1 (KCNJ2): an inward rectifier that sets excitability in neurons and muscle",
+   "line": "An inward-rectifier channel: it lets potassium flow in more easily than out, which keeps the resting voltage near the potassium level.",
+   "more": [
+    "UniProt P63252 (KCNJ2, human, 427 residues, 48 kDa) is a homotetramer. Its inward rectification comes mainly from internal magnesium blocking outward current (UniProt FUNCTION).",
+    "UniProt says it probably establishes action-potential waveform and excitability of neuronal and muscle tissues. Its best-known role is in heart and skeletal muscle; the neuron role here is stated as 'probably', not measured in the passages read."
+   ],
+   "facts": [
+    {
+     "k": "Accession",
+     "v": "P63252 (KCNJ2), 427 residues, homotetramer",
+     "src": [
+      "deep-uni-p63252"
+     ]
+    }
+   ],
+   "src": [
+    "deep-uni-p63252"
+   ],
+   "links": [
+    "k-trek1",
+    "k-membrane-voltage"
+   ],
+   "status": "established",
+   "evidence": "human (channel record); neuron role not measured in passages read",
+   "unknown": [
+    "Kir2.1 share of the neuron resting conductance versus TREK-1: open."
+   ]
+  },
+  {
+   "id": "na-sodium-coupled-carriers",
+   "title": "Which intestinal carriers are sodium-coupled (and the SLC5A1 check)",
+   "line": "The name SLC5A1 says glucose, but the protein is sodium-coupled: it carries two sodium with each glucose. Three intestinal carriers use sodium this way or exchange it.",
+   "more": [
+    "Check result: SLC5A1 encodes SGLT1, the sodium-glucose cotransporter. UniProt P13866 gives a 2:1 Na+ to sugar coupling ratio and says transport is driven by the sodium gradient the pump sets. So SLC5A1 is sodium-coupled, not 'glucose not sodium'.",
+    "NHE3 (SLC9A3, UniProt P48764) is an exchanger, not a cotransporter: it swaps one intracellular H+ for one extracellular Na+ (1:1). No net charge moves, so it is electroneutral.",
+    "B(0)AT1 (SLC6A19, UniProt Q695T7) carries neutral amino acids with sodium, and does not need chloride.",
+    "Rule behind all three: a membrane protein can move a molecule uphill only if another gradient pays for it. Here the sodium gradient, set by the Na+/K+ pump, is that payment."
+   ],
+   "facts": [
+    {
+     "k": "SLC5A1 coupling",
+     "v": "2 Na+ per glucose or galactose (UniProt P13866)",
+     "src": [
+      "deep-uni-p13866"
+     ]
+    },
+    {
+     "k": "NHE3 stoichiometry",
+     "v": "1 Na+ in for 1 H+ out (UniProt P48764)",
+     "src": [
+      "deep-uni-p48764"
+     ]
+    }
+   ],
+   "src": [
+    "deep-uni-p13866",
+    "deep-uni-p48764",
+    "deep-uni-q695t7"
+   ],
+   "links": [
+    "na-sglt1",
+    "na-nhe3",
+    "na-b0at1",
+    "k-pump"
+   ],
+   "status": "established",
+   "evidence": "human (transporter records)",
+   "unknown": [
+    "Relative sodium load through each carrier in a meal: open."
+   ]
+  }
+ ],
+ "sources": {
+  "deep-uni-p13866": {
+   "label": "UniProt P13866, SLC5A1 (SGLT1), Swiss-Prot, human, 664 aa, 73,498 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P13866.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Na(+) to sugar coupling ratio of 2:1\"; \"Responsible for the absorption of D-glucose or D-galactose across the apical brush-border membrane of enterocytes\""
+  },
+  "deep-uni-p48764": {
+   "label": "UniProt P48764, SLC9A3 (NHE3), Swiss-Prot, human, 834 aa, 92,855 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P48764.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Exchanges intracellular H(+) ions for extracellular Na(+) in 1:1 stoichiometry\"; \"Major apical Na(+)/H(+) exchanger in kidney and intestine\""
+  },
+  "deep-uni-q695t7": {
+   "label": "UniProt Q695T7, SLC6A19 (B(0)AT1), Swiss-Prot, human, 634 aa, 71,110 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/Q695T7.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Transporter that mediates resorption of neutral amino acids across the apical membrane of renal and intestinal epithelial cells\"; \"This uptake is sodium-dependent and chloride-independent\""
+  },
+  "deep-uni-p37088": {
+   "label": "UniProt P37088, SCNN1A (ENaC alpha), Swiss-Prot, human, 669 aa, 75,704 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P37088.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Heterotrimer; containing an alpha/SCNN1A, a beta/SCNN1B and a gamma/SCNN1G subunit\"; \"electrogenic sodium reabsorption in the kidneys\""
+  },
+  "deep-uni-p05023": {
+   "label": "UniProt P05023, ATP1A1 (Na+/K+-ATPase alpha-1), Swiss-Prot, human, 1023 aa, 112,896 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P05023.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"exporting 3 Na(+) and importing 2 K(+) per cycle\""
+  },
+  "deep-uni-p05026": {
+   "label": "UniProt P05026, ATP1B1 (Na+/K+-ATPase beta-1), Swiss-Prot, human, 303 aa, 35,061 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P05026.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"an auxiliary non-catalytic beta subunit\""
+  },
+  "deep-uni-o95069": {
+   "label": "UniProt O95069, KCNK2 (TREK-1), Swiss-Prot, human, 426 aa, 47,093 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/O95069.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Converts to voltage-independent 'leak' conductance mode upon stimulation\""
+  },
+  "deep-uni-p63252": {
+   "label": "UniProt P63252, KCNJ2 (Kir2.1), Swiss-Prot, human, 427 aa, 48,288 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P63252.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Probably participates in establishing action potential waveform and excitability of neuronal and muscle tissues\""
+  },
+  "deep-uni-p0dte7": {
+   "label": "UniProt P0DTE7, AMY1B (salivary alpha-amylase), Swiss-Prot, human, 511 aa, 57,768 Da. P04745 (AMY1A) is inactive: demerged into P0DTE7, P0DTE8, P0DUB6",
+   "href": "https://rest.uniprot.org/uniprotkb/P0DTE7.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "entryType Inactive for P04745: \"DEMERGED\", mergeDemergeTo P0DTE7, P0DTE8, P0DUB6"
+  },
+  "deep-pmc13192137": {
+   "label": "Role for TREK-1 as a polymodal sensor and regulator of cell activity (2026; PMC13192137)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13192137/",
+   "type": "paper",
+   "read": "PART",
+   "quote": "\"TREK−1 contributes to the background 'leak' current responsible for establishing the neuronal resting membrane potential\"; \"As a background K + channel, TREK-1 sets the resting membrane potential and opposes depolarization\"",
+   "note": "Keyword-passage read (full-text XML, search for resting potential). Not a full read."
+  },
+  "deep-pmc13247731": {
+   "label": "Kv7 and K2P potassium channels in thalamocortical function (2026; PMC13247731)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13247731/",
+   "type": "paper",
+   "read": "NOT READ",
+   "note": "Fetched, but the full-text XML was not parsed (the first pass timed out). Not cited for any claim."
+  },
+  "deep-ods-k": {
+   "label": "NIH ODS Potassium fact sheet (already read PART in the potassium pass; cited again for ~90% absorption and 5 mmol urine minimum)",
+   "href": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+   "type": "agency",
+   "read": "PART",
+   "quote": "\"About 90% of ingested potassium is absorbed\""
+  },
+  "deep-pmc13511492": {
+   "label": "Potassium homeostasis and intracellular potassium deficiency (Biomolecules 2026; PMC13511492; already read PART)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511492/",
+   "type": "paper",
+   "read": "PART",
+   "quote": "\"Approximately 98% of total body potassium resides within the intracellular compartment\""
+  }
+ }
+}

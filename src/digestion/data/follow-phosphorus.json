@@ -1,0 +1,234 @@
+{
+ "nutrient": "phosphorus (as inorganic phosphate, Pi)",
+ "agent": "minerals-pi",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "phosphorus",
+  "file": "wt/src/nutrients/deep/phosphorus.json",
+  "href": "/nutrients/phosphorus",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "safety": "Amounts are described, not prescribed. People with kidney or heart conditions, or on certain medicines, should ask their clinician before changing phosphate intake. No supplement advice. Symptoms: talk to a clinician.",
+ "sources": [
+  {"id": "usda-sr", "title": "USDA FoodData Central, SR Legacy: milk whole 3.25% with added vitamin D (FDC 171265); lentils, mature seeds, cooked, boiled, without salt (FDC 172421)", "read": "DATASET", "url": "https://fdc.nal.usda.gov/"},
+  {"id": "pmc11013626", "title": "Huppertz et al., Dairy Matrix Effects (Nutrients 2024)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11013626/", "note": "Passages on calcium phosphate inside casein micelles, read in the calcium pass and re-read here."},
+  {"id": "pmc13858709", "title": "Detoni MAA, Meyer-Fernandes JR, Aging-Related Hyperphosphatemia (Cells 2026)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13858709/", "note": "Passages read: transporter families, intestinal absorption routes, hormones, reference range, bone reservoir."},
+  {"id": "pmc12144537", "title": "Wagner CA et al., Updates on renal phosphate transport (Curr Opin Nephrol Hypertens 2025)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12144537/", "note": "Passages read: transporter roles in kidney and intestine, PTH and FGF23 internalisation, NaPi-IIb expression sites."},
+  {"id": "pmc13825885", "title": "Choukri H et al., Beyond low phytate: phytic acid-mineral balance (2026)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13825885/", "note": "Passages read: phytate as a phosphorus store, phytase release of Pi. This is a crop review; its human-gut content was not read."},
+  {"id": "pmc13466008", "title": "Roth-Walter F et al., Iron Physiology and Its Impact on Atopic Diseases: EAACI Taskforce Report (Allergy 2026)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13466008/", "note": "Used for phytate and iron complexes, not for phosphate. Cited here only for the phytate statement that microbes can degrade phytate in the colon."},
+  {"id": "uniprot", "title": "UniProtKB records: O95436 (SLC34A2), Q06495 (SLC34A1), Q08357 (SLC20A2), Q8WUM9 (SLC20A1), Q9GZV9 (FGF23)", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/", "note": "Gene names, protein names and lengths. Licence CC BY 4.0; check the UniProt licence page before reuse."},
+  {"id": "rcsb", "title": "RCSB PDB entry 2P39 (human FGF23 crystal structure) and 5W21 (FGF23-FGFR1c-alpha-Klotho ternary complex), titles and methods", "read": "DATABASE RECORD", "url": "https://www.rcsb.org/", "note": "Title and method only; the structures were not opened."},
+  {"id": "alphafold", "title": "AlphaFold DB prediction record for O95436 (SLC34A2)", "read": "DATABASE RECORD", "url": "https://alphafold.ebi.ac.uk/", "note": "Shows that a predicted model exists. A prediction is not an experimental structure."}
+ ],
+ "walls": [
+  {"host": "ods.od.nih.gov", "what": "NIH Office of Dietary Supplements Phosphorus fact sheet", "result": "Cloudflare bot check (not read). Not worked round. Phosphorus intake figures are open until another channel is available."}
+ ],
+ "serving": {
+  "name": "One glass: 1 cup (244 g) whole milk, 3.25% fat, with added vitamin D (USDA SR Legacy, FDC 171265)",
+  "grams": 244,
+  "mg": 205.0,
+  "mmol": 6.62,
+  "atoms": "3.98 x 10^21 phosphorus atoms (about 4 sextillion)",
+  "arithmetic": "84 mg P per 100 g x 2.44 (244 g / 100 g) = 204.96 mg. Divide by atomic mass 30.974 g/mol: 204.96 mg / 30.974 mg per mmol = 6.62 mmol. Multiply by Avogadro's number 6.022 x 10^23 per mol: 6.62 x 10^-3 mol x 6.022 x 10^23 = 3.98 x 10^21 atoms. Each atom of phosphorus is one phosphate group once in water. Script: wt/scripts/digestion/minerals_fdc.py (reads the USDA SR Legacy zip).",
+  "src": ["usda-sr"],
+  "ledger": "The same glass holds 205 mg phosphorus against 276 mg calcium (calcium journey). Phosphate is carried inside the same casein micelles as calcium (pmc11013626)."
+ },
+ "stops": [
+  {
+   "id": "glass",
+   "title": "The glass: phosphate in milk, carried with the calcium",
+   "line": "About 205 mg of phosphorus in the glass. Much of it is sold as phosphate that travels inside the same casein micelles that hold the calcium.",
+   "form": "Phosphate in milk is inorganic phosphate in calcium phosphate clusters (micellar calcium phosphate), plus phosphate in the protein chains and other molecules. The split between these forms is not quantified in our sources (open).",
+   "movers": [{"name": "casein micelle (calcium phosphate cluster)", "gene": null, "card": "micellar-phosphate"}],
+   "control": ["Not hormonal: this is the food matrix. How much dissolves depends on pH and on what else is present."],
+   "fraction": {"text": "Only the micelle-bound fraction of milk phosphate is sourced here, through the calcium pass (about two thirds of milk calcium is micellar calcium phosphate). The phosphate share of each form is open.", "src": ["pmc11013626"]},
+   "next": ["phytate", "mouth"],
+   "cards": ["phosphate", "micellar-phosphate"],
+   "scene": {
+    "caption": "A glass of milk: the same micelles that hold calcium also hold phosphate.",
+    "actors": [
+     {"name": "inorganic phosphate (Pi)", "shape": "small tetrahedron, P with four oxygens", "size_nm": "open: ion size source to add", "count_relative": "about 4 x 10^21 phosphorus atoms per glass (arithmetic on this page)", "motion": "thermal jitter in water; bound inside micelles for most of the phosphate"},
+     {"name": "casein micelle", "shape": "porous sphere of protein chains", "size_nm": "open: diameter source to add", "count_relative": "many thousands per ml (open)", "motion": "drifts, does not settle (as in the calcium scene)"}
+    ],
+    "events": ["Most phosphate is held inside micelles with calcium", "Some phosphate is free in the water"]
+   }
+  },
+  {
+   "id": "phytate",
+   "title": "Grain and seed: phosphate locked as phytate",
+   "line": "In seeds, much of the phosphorus is stored as phytate: a sugar ring with six phosphate groups. People cannot easily release it with their own enzymes.",
+   "form": "Phytic acid, also called inositol hexakisphosphate (InsP6), is the main phosphorus store in many seeds. Its six phosphate groups are bound to the ring and to minerals such as potassium, magnesium and calcium inside storage bodies called globoids (pmc13825885).",
+   "movers": [{"name": "phytate (InsP6)", "gene": null, "card": "phytate"}],
+   "control": ["Not hormonal. Its release depends on phytase enzymes, which seeds, some bacteria and fungi make."],
+   "fraction": {"text": "In seeds InsP6 is described as the phosphorus storage form. The share of food phosphorus that is phytate in a lentil or in a grain is not sourced in this pass (open).", "src": ["pmc13825885"]},
+   "next": ["mouth"],
+   "cards": ["phytate"],
+   "scene": {
+    "caption": "A lentil seed: a store of phosphate rings wrapped around minerals.",
+    "actors": [
+     {"name": "phytate (InsP6)", "shape": "one inositol ring with six phosphate arms", "size_nm": "open: size source to add", "count_relative": "one of six phosphates per molecule", "motion": "bound to minerals inside the seed until phytase cuts it"}
+    ],
+    "events": ["Phytase removes phosphate one group at a time", "Each cut frees inorganic phosphate (Pi) and any mineral bound to it"]
+   }
+  },
+  {
+   "id": "mouth",
+   "title": "Mouth: no saliva enzyme in our reading cuts phosphate out of food",
+   "line": "Saliva enzymes cut starch and fat. Our reading did not find one that frees phosphate from food, so the mouth is treated here as not changing the phosphate (open: not searched in full).",
+   "form": "Food is chewed into a bolus. Phosphate stays in the same forms it had in the glass or the seed.",
+   "movers": [{"name": "NaPi-IIb (SLC34A2), present in salivary glands", "gene": "SLC34A2", "card": "napi-iib"}],
+   "control": ["Not hormonal in the mouth."],
+   "fraction": {"text": "Phosphate absorbed in the mouth: none sourced. The salivary NaPi-IIb is a transporter that moves phosphate into cells; it is not an enzyme and it is not shown to act on food here.", "src": ["pmc12144537"]},
+   "next": ["stomach"],
+   "cards": ["napi-iib", "phytate"],
+   "scene": {
+    "caption": "A bite of milk-soaked cereal. Nothing in the mouth is shown cutting the phosphate.",
+    "actors": [
+     {"name": "NaPi-IIb (SLC34A2)", "shape": "membrane transporter, 690 residues", "size_nm": "open: size source to add", "count_relative": "open", "motion": "moves phosphate with sodium into cells (mechanism below)"}
+    ],
+    "events": ["Chewing mixes food with saliva", "No enzyme shown cutting phosphate (open)"]
+   }
+  },
+  {
+   "id": "stomach",
+   "title": "Stomach: acid and pepsin (what they do to phosphate is open)",
+   "line": "The stomach is acidic. What that does to phosphate in milk and in phytate is not yet read in this pass, so this stop is open.",
+   "form": "Open: the acid release of phosphate from micelle clusters and from phytate has not been read in full.",
+   "movers": [{"name": "gastric acid (hydrochloric acid)", "gene": null, "card": "gastric-acid"}],
+   "control": ["Gastric acid and pepsin secretion are controlled by hormones and nerves (open: source not read)."],
+   "fraction": {"text": "Open.", "src": []},
+   "next": ["intestine"],
+   "cards": ["gastric-acid"],
+   "scene": {
+    "caption": "The stomach: acid and churning. The phosphate release is still open.",
+    "actors": [],
+    "events": ["Open: what acid does to micellar phosphate and phytate"]
+   }
+  },
+  {
+   "id": "intestine",
+   "title": "Small intestine: two routes across the gut wall",
+   "line": "Phosphate crosses the gut wall in two ways: slipping between cells (passive) and going through cells with sodium-linked transporters. The transporter NaPi-IIb is the one the gut can turn up.",
+   "form": "Phosphate is the anion H2PO4- or HPO4 2- (depending on pH); the transporters move it into the cell.",
+   "movers": [
+    {"name": "paracellular route (between cells, through tight junctions)", "gene": null, "card": "paracellular-phosphate"},
+    {"name": "NaPi-IIb (SLC34A2)", "gene": "SLC34A2", "card": "napi-iib"},
+    {"name": "PiT-1 (SLC20A1) and PiT-2 (SLC20A2)", "gene": "SLC20A1, SLC20A2", "card": "pit-1-pit-2"}
+   ],
+   "control": ["Renal calcitriol (active vitamin D) increases NaPi-IIb expression in the intestine (pmc13858709).", "The intestine's own control of phosphate is only partly regulated; the kidney is the main gatekeeper (pmc12144537)."],
+   "fraction": {"text": "The fraction of food phosphate absorbed here is not sourced in this pass (open). The partial regulation is sourced.", "src": ["pmc12144537", "pmc13858709"]},
+   "next": ["blood"],
+   "cards": ["paracellular-phosphate", "napi-iib", "pit-1-pit-2", "calcitriol"],
+   "answer_for_touch": "Phosphate is an ion, so no enzyme cuts it. It is carried: NaPi-IIb and the PiT transporters move it in with sodium (PiT-1 and PiT-2 are also reported in the intestine, pmc13858709).",
+   "scene": {
+    "caption": "Villus cell: two doors for phosphate, one between cells and one through the cell.",
+    "actors": [
+     {"name": "NaPi-IIb (SLC34A2)", "shape": "membrane protein, 690 residues (UniProt O95436)", "size_nm": "open: size source to add", "count_relative": "open", "motion": "binds sodium and phosphate on one side, releases them inside"},
+     {"name": "PiT-1 and PiT-2", "shape": "membrane transporters, 679 and 652 residues (UniProt)", "size_nm": "open", "count_relative": "open", "motion": "move phosphate with sodium"},
+     {"name": "tight junction", "shape": "sealed seam between cells", "size_nm": "open", "count_relative": "one line along each cell", "motion": "leaks a little phosphate"}
+    ],
+    "events": ["Phosphate passes between cells slowly", "NaPi-IIb moves phosphate in with sodium", "Calcitriol raises the amount of NaPi-IIb (pmc13858709)"]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: the hormones that set the level",
+   "line": "Blood phosphate is held in a narrow band. Three hormones and one kidney pathway do most of the setting: FGF23 from bone, PTH from the parathyroid, and calcitriol.",
+   "form": "Inorganic phosphate in plasma, mostly as HPO4 2- and H2PO4- ions.",
+   "movers": [
+    {"name": "FGF23 (fibroblast growth factor 23), made by osteocytes", "gene": "FGF23", "card": "fgf23"},
+    {"name": "PTH (parathyroid hormone)", "gene": "PTH", "card": "pth"},
+    {"name": "calcitriol (active vitamin D)", "gene": null, "card": "calcitriol"}
+   ],
+   "control": ["FGF23 and PTH lower phosphate reabsorption in the kidney (pmc13858709).", "Acute phosphate loading raises blood phosphate and PTH within minutes, and FGF23 takes 3 to 4 hours (pmc12144537)."],
+   "fraction": {"text": "Adult reference range for serum inorganic phosphate is 2.5 to 4.5 mg/dL (0.80 to 1.45 mmol/L) (pmc13858709).", "src": ["pmc13858709"]},
+   "next": ["kidney", "bone"],
+   "cards": ["phosphate-blood-range", "fgf23", "pth", "calcitriol"],
+   "scene": {
+    "caption": "Blood: a steady level of phosphate, set by three hormones and the kidney.",
+    "actors": [
+     {"name": "FGF23", "shape": "secreted protein, 251 residues precursor (UniProt Q9GZV9)", "size_nm": "open", "count_relative": "low", "motion": "travels in blood to kidney"},
+     {"name": "PTH", "shape": "hormone peptide", "size_nm": "open", "count_relative": "low", "motion": "travels in blood to kidney and bone"}
+    ],
+    "events": ["FGF23 rises when phosphate is high (open: rate not sourced here)", "PTH rises fast after a phosphate load (pmc12144537)"]
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney: the gatekeeper, where most phosphate is saved or lost",
+   "line": "In the kidney's first tube the transporters NaPi-IIa and NaPi-IIc take most phosphate back. FGF23 and PTH tell them to leave the membrane.",
+   "form": "Filtered phosphate is taken back by sodium-driven transporters in the proximal tubule.",
+   "movers": [
+    {"name": "NaPi-IIa (SLC34A1)", "gene": "SLC34A1", "card": "napi-iia"},
+    {"name": "Klotho (co-receptor for FGF23)", "gene": "KL", "card": "klotho"}
+   ],
+   "control": ["PTH and FGF23 stimulate internalisation of NaPi-IIa and NaPi-IIc, routing them to lysosomes (pmc12144537)."],
+   "fraction": {"text": "Renal phosphate reabsorption is mostly by NaPi-IIa and NaPi-IIc (pmc12144537).", "src": ["pmc12144537"]},
+   "next": ["bone", "losses"],
+   "cards": ["napi-iia", "klotho", "fgf23", "pth"],
+   "scene": {
+    "caption": "A proximal tubule cell: the membrane transporters are pulled inside when the hormones say so.",
+    "actors": [
+     {"name": "NaPi-IIa (SLC34A1)", "shape": "membrane transporter, 639 residues (UniProt Q06495)", "size_nm": "open", "count_relative": "many on the brush border", "motion": "pulled into the cell, then to lysosome, when FGF23 or PTH act"}
+    ],
+    "events": ["FGF23 and PTH signal", "NaPi-IIa is pulled inside", "Less phosphate returns to the blood; more is urinated"]
+   }
+  },
+  {
+   "id": "bone",
+   "title": "Bone: the reservoir",
+   "line": "Bone holds most of the body's phosphate as mineral. It exchanges phosphate with the blood, and alkaline phosphatase is part of that release.",
+   "form": "Phosphate in bone is part of the calcium phosphate mineral of the skeleton (hydroxyapatite in the calcium journey).",
+   "movers": [{"name": "alkaline phosphatase", "gene": "ALPL (open: not confirmed in this pass)", "card": "alkaline-phosphatase"}],
+   "control": ["PTH and FGF23 act on bone as well (pmc13858709)."],
+   "fraction": {"text": "Bone is described as the major phosphate reservoir. The share of total body phosphate in bone is not sourced here (open).", "src": ["pmc13858709"]},
+   "next": ["losses"],
+   "cards": ["bone-phosphate-reservoir", "alkaline-phosphatase"],
+   "scene": {
+    "caption": "Bone: a reservoir that trades phosphate with the blood.",
+    "actors": [],
+    "events": ["Phosphate leaves bone when the blood level falls (open: quantities not sourced here)"]
+   }
+  },
+  {
+   "id": "losses",
+   "title": "Losses: urine and stool",
+   "line": "Phosphate that is not absorbed leaves in stool. Phosphate that the kidney does not take back leaves in urine.",
+   "form": "Urine phosphate and stool phosphate.",
+   "movers": [],
+   "control": ["Kidney control as above."],
+   "fraction": {"text": "Urine and stool amounts are open in this pass.", "src": []},
+   "next": [],
+   "cards": ["phosphate-losses"],
+   "scene": {
+    "caption": "Exit: urine and stool.",
+    "actors": [],
+    "events": ["Open: urine and stool amounts"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "The kidney decides everything about phosphate.", "answer": "Mostly, but not all. The intestine is only partly regulated, and that is why the kidney is called the gatekeeper and not the sole controller (pmc12144537).", "card": "phosphate"},
+  {"guess": "Phosphate is locked in milk the same way calcium is.", "answer": "Partly. Some phosphate sits inside the calcium phosphate clusters of the micelle; the rest is in other molecules whose split is open here.", "card": "micellar-phosphate"},
+  {"guess": "Your enzymes can free the phosphate in a seed.", "answer": "Not easily: human saliva and gut enzymes do not release most of the phytate phosphate in the sources read here. Phytase from seeds and microbes does that (pmc13825885).", "card": "phytate"}
+ ],
+ "ledger_amounts": [
+  {"a": "Serving is 244 g (1 cup, USDA)", "alternative": "A different pour", "effect": "Scales linearly: 100 g of milk gives 84 mg phosphorus."},
+  {"a": "Milk, whole 3.25%, USDA SR Legacy: 84 mg P per 100 g", "alternative": "A different milk or fortified product", "effect": "Varies with the product. Not compared here."},
+  {"a": "Phosphorus atomic mass 30.974 g/mol; Avogadro 6.022 x 10^23", "alternative": "Counting phosphate groups instead of atoms", "effect": "No change: one phosphorus atom is one phosphate group in water."},
+  {"a": "Example food: 1 cup cooked lentils (198 g, FDC 172421), 180 mg P per 100 g", "alternative": "Lentils instead of milk", "effect": "356 mg phosphorus per cup (1.8 times the glass). Most of it is in phytate, and the phytate fraction is open."}
+ ],
+ "card_ids_needed": ["phosphate", "micellar-phosphate", "phytate", "gastric-acid", "napi-iib", "paracellular-phosphate", "pit-1-pit-2", "calcitriol", "phosphate-blood-range", "fgf23", "pth", "napi-iia", "klotho", "bone-phosphate-reservoir", "alkaline-phosphatase", "phosphate-losses"],
+ "open": [
+  "Stomach: what acid and pepsin do to micellar phosphate and to phytate (not read).",
+  "Human phytate-phosphorus absorption: how much is released by gut microbes and by any human enzyme (not read in full).",
+  "NaPi-IIb and PiT stoichiometry: how many sodium ions per phosphate (Wagner says the transporters differ; numbers not read).",
+  "Phosphate share in bone, blood and soft tissue (not read).",
+  "Urine and stool phosphate amounts (ODS fact sheet walled: bot check).",
+  "Sizes of transporters and ions in the scenes (no size source read).",
+  "Structures: no RCSB entry by accession for SLC34A2, SLC34A1, SLC20A1, SLC20A2 was returned in the search; AlphaFold predictions exist (existence only). Experimental structures of these transporters are open."
+ ],
+ "corrections": [
+  "The brief names SLC34A1 as NaPi-IIb. It is not: SLC34A1 encodes NaPi-IIa (renal), and NaPi-IIb is SLC34A2 (UniProt O95436; pmc12144537 uses the same names)."
+ ]
+}

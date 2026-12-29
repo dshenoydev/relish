@@ -1,0 +1,138 @@
+{
+  "title": "One bite of egg, mouth to colon",
+  "line": "Follow the protein in one serving of cooked egg from the lips to the colon, zooming from organ to cell to molecule. Partly built: most mechanism claims are not yet source-checked (see sources.unchecked).",
+  "food": {
+    "id": "egg",
+    "name": "Hen's egg, cooked (the protein in the white and the yolk)",
+    "why": "Egg protein is the textbook example of a highly digestible protein, which makes it a good test of how much protein is still left when the bite reaches the colon. Our food data (USDA FoodData Central, SR Legacy, raw whole egg) gives 12.56 g protein per 100 g; a 50 g egg therefore holds about 6.3 g of protein before cooking."
+  },
+  "status": "partly-built",
+  "sources": {
+    "read": [
+      {"id": "s1", "cite": "Evenepoel P, Claus D, Geypens B, et al. Amount and fate of egg protein escaping assimilation in the small intestine of humans. Am J Physiol 1999;277:G935-43.", "doi": "10.1152/ajpgi.1999.277.5.G935", "read": "ABSTRACT", "quote": "Amounts of 5.73% and 35.10% (P < 0.005) of cooked and raw test meal, respectively, escaped digestion and absorption in the small intestine.", "design": "10 healthy volunteers; 25 g of stable-isotope-labelled egg protein, cooked and raw, on separate days; tracers in breath and urine. Not an ileostomy study."},
+      {"id": "s2", "cite": "Evenepoel P, Geypens B, Luypaerts A, et al. Digestibility of cooked and raw egg protein in humans as assessed by stable isotope techniques. J Nutr 1998;128:1716-22.", "doi": "10.1093/jn/128.10.1716", "read": "ABSTRACT", "quote": "The true ileal digestibility of cooked and raw egg protein amounted to 90.9 +/- 0.8 and 51.3 +/- 9.8%, respectively.", "design": "5 ileostomy patients (a surgical opening where the end of the small intestine is brought out through the abdominal wall, so the effluent can be collected); 25 g labelled egg protein, cooked and raw; effluent sampled and breath 13C measured."},
+      {"id": "s3", "cite": "Rohm F, Daniel H, Spanier B. Transport Versus Hydrolysis: Reassessing Intestinal Assimilation of Di- and Tripeptides by LC-MS/MS Analysis. Mol Nutr Food Res 2019;63:e1900263.", "doi": "10.1002/mnfr.201900263", "read": "ABSTRACT", "quote": "For peptides possessing less polar N-terminal residues, hydrolysis usually dominates over transport via PEPT1. For other peptides with high intrinsic hydrolysis resistance ... PEPT1 is the main determinant for appearance in peripheral blood.", "design": "Caco-2 cell monolayers, PEPT1-knockout and wild-type mice, and human intestinal samples; LC-MS/MS measures each peptide and its fragments."},
+      {"id": "s4", "cite": "Guha S, Alvarez S, Majumder K. Transport of Dietary Anti-Inflammatory Peptide, gamma-Glutamyl Valine, across the Intestinal Caco-2 Monolayer. Nutrients 2021;13:1448.", "doi": "10.3390/nu13051448", "read": "ABSTRACT", "quote": "The results indicated that γ-EV was nontoxic to the Caco-2 cells ... and could be transported across the intestinal cells intact ... the transport route of γ-EV could be via both PepT1-mediated and paracellular.", "design": "Caco-2 monolayers with inhibitors (cytochalasin-D to open tight junctions, Gly-Sar as a PEPT1 competitor)."},
+      {"id": "s5", "cite": "Richter C, Tanaka T, Yada RY. Mechanism of activation of the gastric aspartic proteinases: pepsinogen, progastricsin and prochymosin. Biochem J 1998;335:481-90.", "doi": "10.1042/bj3350481", "read": "ABSTRACT", "quote": "The gastric zymogens each contain a prosegment ... that serves to stabilize the inactive form and prevent entry of the substrate to the active site ... This activation reaction is initiated by the disruption of electrostatic interactions between the prosegment and the active enzyme moiety at acidic pH values.", "design": "Review."},
+      {"id": "s6", "cite": "USDA FoodData Central, Egg, whole, raw, fresh (FDC 171287), SR Legacy April 2018.", "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients", "read": "DATA", "quote": "protein 12.56 g per 100 g (from src/foods/data/egg.json, field whole.per100g.protein)", "design": "Food-composition table; values are for raw egg."}
+    ],
+    "unchecked": [
+      "Every mechanism claim not tied to s1 to s5 above (HCl and the proton pump, pepsin cleavage specificity, pancreatic zymogen activation, brush-border peptidases, the named amino acid transporters and their genes, colon fermentation products). These are written from general biochemistry knowledge and must be checked against a primary paper before the page is published. Their card ids point to cards not yet written.",
+      "The cooking chemistry (denaturation of ovalbumin and other white proteins by heat) is not yet read from a primary source."
+    ],
+    "searched_and_not_found": [
+      "PubMed query 'intact peptide absorption PEPT1 dipeptide transporter' returned 11 hits; 4 read at abstract level; the rest not yet opened."
+    ]
+  },
+  "stops": [
+    {
+      "id": "mouth",
+      "title": "Mouth",
+      "line": "Chewing cuts the egg into pieces and mixes it with saliva. Saliva starts no protein digestion of importance; the protein is still whole.",
+      "status": "unchecked",
+      "ph": "Saliva about pH 6.2 to 7.4 (unchecked; general physiology)",
+      "time": "Roughly 10 to 30 seconds of chewing (unchecked)",
+      "arrives": ["a bite of cooked egg: protein folded into a compact, heat-set network (denatured, see the zoom)", "water, fat, minerals and the small amount of cholesterol from the yolk"],
+      "actors": [
+        {"name": "Chewing muscles (masseter, temporalis)", "card": null, "does": "Break the egg into pieces and increase surface area. Nothing is changed at the molecular level."},
+        {"name": "Salivary alpha-amylase", "card": "salivary-amylase", "does": "Cuts starch, not protein. Egg has essentially no starch, so it has nothing to act on here."}
+      ],
+      "leaves": ["the same protein, now in pieces mixed with saliva, swallowed as a bolus"],
+      "absorbed": [],
+      "zoom": ["egg-mouth-organ", "egg-mouth-wall", "egg-mouth-cell", "egg-mouth-molecule"],
+      "cards": ["salivary-amylase"]
+    },
+    {
+      "id": "stomach",
+      "title": "Stomach",
+      "line": "Acid unfolds the protein and switches on pepsin, which cuts long protein chains into shorter peptides.",
+      "status": "partly-checked",
+      "ph": "Gastric juice about pH 1.5 to 3.5 in the fed stomach (unchecked range; general physiology)",
+      "time": "Egg meal half-emptied from the stomach in roughly 1 to 2 hours (unchecked; the human emptying data for solid food vary with meal size)",
+      "arrives": ["pieces of cooked egg in a bolus", "saliva"],
+      "actors": [
+        {"name": "Hydrochloric acid (HCl), from parietal cells", "card": null, "does": "Lowers the pH. The acid protonates (adds H+ to) the protein's carboxylate groups and breaks the salt bridges that held the folded network together. Unchecked as to the detail; see the zoom."},
+        {"name": "Parietal-cell H+/K+-ATPase (the proton pump)", "card": null, "does": "Pumps H+ into the stomach lumen against a steep gradient, using ATP, in exchange for K+. Unchecked; this is the mechanism that makes the stomach acidic."},
+        {"name": "Pepsin (from pepsinogen)", "card": "pepsin", "does": "An aspartic protease. Pepsinogen is the inactive zymogen: its prosegment blocks the active site. At low pH the prosegment comes off and pepsin cuts peptide bonds next to aromatic residues (phenylalanine, tyrosine, tryptophan, leucine). Source s5 describes the activation step: electrostatic interactions between prosegment and enzyme break at acidic pH. Cleavage specificity is unchecked."}
+      ],
+      "leaves": ["a mixture of long and medium peptides, free amino acids in small amounts, and the still-unhydrolysed bulk of the egg protein"],
+      "absorbed": [],
+      "zoom": ["egg-stomach-organ", "egg-stomach-wall", "egg-stomach-cell", "egg-stomach-molecule"],
+      "cards": ["pepsin"]
+    },
+    {
+      "id": "small-intestine",
+      "title": "Small intestine",
+      "line": "Pancreatic enzymes, switched on by a cascade that starts at the brush border, finish cutting the peptides; the resulting di- and tripeptides and amino acids are taken into the wall of the gut by transporters.",
+      "status": "partly-checked",
+      "ph": "Duodenum neutralised to about pH 6 to 7 by bicarbonate from the pancreas (unchecked)",
+      "time": "Most of the protein absorbed in the first several hours of the small intestine (unchecked)",
+      "arrives": ["peptides and some free amino acids from the stomach", "pancreatic juice (trypsinogen, chymotrypsinogen, proelastase, procarboxypeptidases, bicarbonate)", "bile (salts and bile acids; bile acts on fat, not on protein)"],
+      "actors": [
+        {"name": "Enteropeptidase (enterokinase)", "card": "enteropeptidase", "does": "A brush-border protease. It cuts one bond in trypsinogen, releasing trypsin. Unchecked detail: the cut site and its specificity."},
+        {"name": "Trypsin", "card": "trypsin", "does": "Cuts after lysine and arginine. It also activates the other pancreatic zymogens (chymotrypsinogen, proelastase, procarboxypeptidases). Unchecked detail."},
+        {"name": "Chymotrypsin, elastase, carboxypeptidases A and B", "card": "chymotrypsin", "does": "Chymotrypsin cuts after aromatic residues; carboxypeptidases remove single amino acids from the C-terminal end. Unchecked."},
+        {"name": "Brush-border peptidases (aminopeptidase N, dipeptidyl-peptidase-4)", "card": "aminopeptidase-n", "does": "Trim peptides at the ends so that many leave as dipeptides and tripeptides. Unchecked."},
+        {"name": "Bile salts (not an enzyme)", "card": "bile-salts", "does": "Emulsify fat. They do not cut protein. Stated here only to correct a common belief."}
+      ],
+      "leaves": ["free amino acids", "di- and tripeptides", "in the colon: the protein that was not absorbed (see below)"],
+      "absorbed": [
+        {"what": "Dipeptides and tripeptides (intact)", "transporter": "PEPT1 (proton-coupled peptide transporter)", "gene": "SLC15A1", "where": "apical membrane of enterocytes (villus absorptive cells)", "card": "pept1", "status": "partly-checked: s3 and s4 show intact transport is real and structure-dependent; the proportion carried intact versus hydrolysed is debated, see the debate card"},
+        {"what": "Free amino acids", "transporter": "Several amino acid transporters (unchecked; the named genes are not yet verified)", "gene": null, "where": "enterocytes", "card": "amino-acid-transporters", "status": "unchecked"}
+      ],
+      "zoom": ["egg-smallint-organ", "egg-smallint-wall", "egg-smallint-cell", "egg-smallint-molecule"],
+      "cards": ["trypsin", "enteropeptidase", "chymotrypsin", "aminopeptidase-n", "pept1"]
+    },
+    {
+      "id": "colon",
+      "title": "Colon",
+      "line": "Protein that escaped the small intestine is fermented by the gut microbes, which produce short-chain fatty acids and other compounds from it.",
+      "status": "partly-checked",
+      "ph": "Colon pH is lower than in the small intestine in the presence of fermentation (unchecked)",
+      "time": "Hours to a day or more in the colon (unchecked)",
+      "arrives": ["the part of the egg protein that was not absorbed in the small intestine"],
+      "actors": [
+        {"name": "Gut bacteria", "card": null, "does": "Ferment the amino acids and peptides into amines, phenols, cresols and short-chain fatty acids. Source s1 measured these as urinary metabolites (phenol and cresol). The species involved are not named here yet; see the microbes section."}
+      ],
+      "leaves": ["faeces", "fermentation products that the colon absorbs or that leave in urine (s1)"],
+      "absorbed": [],
+      "zoom": ["egg-colon-organ", "egg-colon-wall", "egg-colon-cell", "egg-colon-molecule"],
+      "cards": []
+    }
+  ],
+  "amounts": {
+    "how_much_reaches_colon": {
+      "cooked_healthy_volunteers": "5.73% of the 25 g test meal escaped digestion and absorption in the small intestine (s1; n = 10).",
+      "raw_healthy_volunteers": "35.10% escaped (s1).",
+      "ileal_true_digestibility_cooked": "90.9 +/- 0.8% (s2; n = 5 ileostomy patients).",
+      "ileal_true_digestibility_raw": "51.3 +/- 9.8% (s2).",
+      "note": "These are different measurements: s1 measures escape from the whole small intestine using breath and urine tracers in healthy volunteers, and s2 measures ileal effluent in ileostomy patients. The numbers agree in direction but are not interchangeable."
+    }
+  },
+  "flips": [
+    {"guess": "Bile digests protein.", "answer": "Bile salts emulsify fat. They do not cut protein. The enzymes that cut protein are proteases.", "card": "bile-salts"},
+    {"guess": "Saliva digests the egg.", "answer": "Saliva's main enzyme is amylase, which cuts starch. Egg has very little starch, so saliva does almost nothing to the egg here.", "card": "salivary-amylase"},
+    {"guess": "Raw and cooked egg protein digest the same.", "answer": "Heat changes the protein's folding; cooked egg is far more digestible (s2: about 91% versus about 51% in ileostomy patients).", "card": null}
+  ],
+  "cards": [
+    {"id": "egg-mouth-organ", "title": "Mouth (organ level)", "line": "The mouth breaks the food apart mechanically.", "status": "unchecked", "evidence": null, "src": []},
+    {"id": "egg-stomach-organ", "title": "Stomach (organ level)", "line": "The stomach is an acid bath where pepsin starts cutting protein.", "status": "partly-checked", "src": ["s5"]},
+    {"id": "egg-smallint-organ", "title": "Small intestine (organ level)", "line": "Most protein is absorbed here, after pancreatic enzymes finish the cutting.", "status": "unchecked", "src": []},
+    {"id": "egg-colon-organ", "title": "Colon (organ level)", "line": "Protein that escaped absorption is fermented by microbes.", "status": "partly-checked", "src": ["s1"]},
+    {"id": "pepsin", "title": "Pepsin and its zymogen pepsinogen", "line": "Pepsin is made as an inactive precursor so that it does not digest the stomach wall before food arrives.", "status": "partly-checked", "src": ["s5"]},
+    {"id": "trypsin", "title": "Trypsin", "line": "Trypsin cuts after lysine and arginine and activates the other pancreatic zymogens.", "status": "unchecked", "src": [], "note": "The protein-enzymes agent owns the full card; this entry links to it."},
+    {"id": "enteropeptidase", "title": "Enteropeptidase (enterokinase)", "line": "A brush-border enzyme that switches on trypsin.", "status": "unchecked", "src": []},
+    {"id": "chymotrypsin", "title": "Chymotrypsin", "line": "Cuts after large aromatic residues.", "status": "unchecked", "src": []},
+    {"id": "aminopeptidase-n", "title": "Aminopeptidase N", "line": "Removes amino acids one at a time from the N-terminal end.", "status": "unchecked", "src": []},
+    {"id": "salivary-amylase", "title": "Salivary amylase", "line": "Cuts starch; not protein.", "status": "unchecked", "src": []},
+    {"id": "bile-salts", "title": "Bile salts (not an enzyme)", "line": "Emulsify fat; they do not cut protein.", "status": "unchecked", "src": []},
+    {"id": "pept1", "title": "PEPT1 (SLC15A1), the peptide transporter", "line": "PEPT1 carries di- and tripeptides into the enterocyte, using the proton gradient.", "status": "partly-checked", "evidence": "in vitro", "src": ["s3", "s4"]},
+    {"id": "amino-acid-transporters", "title": "Amino acid transporters", "line": "Several transporters carry single amino acids across the brush border; their names and genes are not yet checked.", "status": "unchecked", "src": []},
+    {"id": "egg-debate-intact-peptides", "title": "Debate: how much protein crosses the wall intact", "line": "Some peptides cross intact via PEPT1; many are hydrolysed first. The size of each share is contested.", "status": "partly-checked", "src": ["s3", "s4"]}
+  ],
+  "gaps": [
+    "Cards for the enzyme mechanisms (trypsin, chymotrypsin, pepsin) are owned by the protein agent; the entries here are links only.",
+    "No source yet for: HCl and the proton pump, enteropeptidase cut site, the named amino acid transporter genes, colon bacterial species, and the mouth and stomach transit times.",
+    "The brief asked for the Evenepoel ileostomy comparison: s2 is that study. s1 is a different design (healthy volunteers), and the brief's description applies to s2 only."
+  ]
+}

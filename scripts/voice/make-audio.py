@@ -47,12 +47,13 @@ def main():
         wav = np.concatenate([np.asarray(x[2]) for x in pipe(markup(t), voice='af_heart')])
         sf.write(f'{CLIPS}/{a.lang}/{i}.mp3', wav, 24000, format='MP3', subtype='MPEG_LAYER_III', compression_level=0.8)
         if n % 50 == 0: print(f'  {n}/{len(need)} {round(time.time()-t0)}s', flush=True)
+    HOLD = set(open(HERE + '/holdback-ids.txt').read().split()) if os.path.exists(HERE + '/holdback-ids.txt') else set()  # readback said a word comes out as a different word in a health-critical sentence: device voice speaks it instead
     sizes = []
     for p in pages:
         k, n = p.split('/', 1); idx = {}; buf = bytearray()
         for t in page_sentences(k, n):
             i = sid(t)
-            if i in idx: continue
+            if i in idx or i in HOLD: continue
             b = open(f'{CLIPS}/{a.lang}/{i}.mp3', 'rb').read(); idx[i] = [len(buf), len(buf) + len(b)]; buf += b
         d = f'{OUT}/{a.lang}/{os.path.dirname(p)}'; os.makedirs(d, exist_ok=True)
         open(f'{OUT}/{a.lang}/{p}.mp3', 'wb').write(buf); json.dump(idx, open(f'{OUT}/{a.lang}/{p}.json', 'w'), separators=(',', ':')); sizes.append(len(buf))

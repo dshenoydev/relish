@@ -4,6 +4,8 @@ import Icon from "../../ui/Icon.jsx";
 import { copyText } from "../../lib/clip";
 import { actionText, subSteps } from "./text.js";
 import { articleUrl } from "../articleExports.js";
+import { actionFor } from "./forSituation.js";
+import { getVariantBlock } from "../../tailor/variants/index.js";
 import "./actions.css";
 
 const ShopPanel = lazy(() => import("./ShopPanel.jsx"));
@@ -23,13 +25,18 @@ function useAction(slug, i) {
 const HAVE = "relish.pics.have";
 const haveFor = (id) => { try { return JSON.parse(localStorage.getItem(HAVE))?.[id]; } catch { return undefined; } };
 
-export default function ActionTools({ a, i, text, strip }) {
+export default function ActionTools({ a, i, text, strip, situation }) {
   const [note, setNote] = useState("");
   const [open, setOpen] = useState(null); // "shop" | "cook"
-  const act = useAction(a.slug, i);
+  const { act, own } = actionFor(useAction(a.slug, i), getVariantBlock(a.slug, `arc.plan.${i}`), situation);
+  // A panel built for another line closes. Reset during render, not in an effect: an effect runs too late, after the
+  // open panel has already rendered with the new action (which may have no items or recipe).
+  const [shownFor, setShownFor] = useState(situation);
+  if (shownFor !== situation) { setShownFor(situation); setOpen(null); setNote(""); }
+  const panel = (open === "shop" && act?.items?.length) || (open === "cook" && act?.recipe) ? open : null;
   const toggle = (k) => setOpen((o) => (o === k ? null : k));
   const extra = [act?.items?.length ? `Buy: ${act.items.join(", ")}` : "", act?.avoid ? `Skip: ${act.avoid}` : ""].filter(Boolean);
-  const build = () => actionText({ text, subs: subSteps(strip, text, strip?.choice && haveFor(strip.choice.id)), extra, title: a.title, url: articleUrl(a) });
+  const build = () => actionText({ text, subs: own ? subSteps(strip, text, strip?.choice && haveFor(strip.choice.id)) : [], extra, title: a.title, url: articleUrl(a) });
   const canShare = typeof navigator !== "undefined" && !!navigator.share && matchMedia("(pointer: coarse)").matches;
   const copy = async () => setNote((await copyText(build())) ? "Copied. Paste it into your notes." : "Could not copy. Select the text and copy it.");
   const share = () => navigator.share({ title: a.title, text: build() }).catch(() => {});
@@ -42,9 +49,9 @@ export default function ActionTools({ a, i, text, strip }) {
       {canShare && <button type="button" className="act-btn" onClick={share}><Icon name="share" size={15} /> Share</button>}
       <span className="act-note" role="status" aria-live="polite">{note}</span>
     </div>
-    {open && (
+    {panel && (
       <Suspense fallback={<p className="act-panel act-note">Opening…</p>}>
-        {open === "shop" ? <ShopPanel slug={a.slug} i={i} act={act} note={build()} /> : <CookPanel id={act.recipe} url={articleUrl(a)} />}
+        {panel === "shop" ? <ShopPanel slug={a.slug} i={i} act={act} note={build()} /> : <CookPanel id={act.recipe} url={articleUrl(a)} />}
       </Suspense>
     )}
     </>

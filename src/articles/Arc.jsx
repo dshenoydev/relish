@@ -13,6 +13,8 @@ import { TalkChoice } from "./go/Talk.jsx";
 import { loadSteps } from "./go/steps.js";
 import "./go/go.css";
 import ActionTools from "./actions/ActionTools.jsx";
+import { actionFor } from "./actions/forSituation.js";
+import { getVariantBlock } from "../tailor/variants/index.js";
 import { useTailorPick } from "../tailor/useTailor.js";
 import TailorChip from "../tailor/TailorChip.jsx";
 
@@ -58,7 +60,11 @@ function Plan({ a, pics }) {
           const t = pick(`arc.plan.${i}`, x);
           const shown = seeDefault[i] ? t.default : t.text;
           const chip = <TailorChip t={t} showDefault={!!seeDefault[i]} onToggle={() => setSeeDefault((s) => ({ ...s, [i]: !s[i] }))} />;
-          if (!ready) return <li key={i} data-g={`plan.${i}`}>{shown}{chip}<Pic pics={pics} slug={a.slug} k={`plan.${i}`} /></li>;
+          const situation = seeDefault[i] ? null : t.situation;
+          // the pictures draw the article's own action, so they go when the reader's line is a different one
+          const own = actionFor(null, getVariantBlock(a.slug, `arc.plan.${i}`), situation).own;
+          const pic = own ? <Pic pics={pics} slug={a.slug} k={`plan.${i}`} /> : null;
+          if (!ready) return <li key={i} data-g={`plan.${i}`}>{shown}{chip}{pic}</li>;
           const [label, icon] = CHIP[steps[i].t] || CHIP.none, done = !!go.done[stepKey(a.slug, i)];
           return (
             <li key={i} className={done ? "is-done" : ""}>
@@ -67,8 +73,8 @@ function Plan({ a, pics }) {
                 <span className={`go-chip is-${steps[i].t}`}><Icon name={done ? "check" : icon} size={13} /> {done ? "Done" : label}</span>
               </button>
               {chip}
-              <Pic pics={pics} slug={a.slug} k={`plan.${i}`} />
-              <ActionTools a={a} i={i} text={shown} strip={pics?.[`plan.${i}`]} />
+              {pic}
+              <ActionTools a={a} i={i} text={shown} strip={pics?.[`plan.${i}`]} situation={situation} />
             </li>
           );
         })}

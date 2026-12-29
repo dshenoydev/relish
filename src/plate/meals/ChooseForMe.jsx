@@ -94,13 +94,15 @@ function Slide({ id, cell, month, onPrev, onNext, i, n, onSwap }) {
   const rich = COVER_KEYS.filter((k) => t.known[k] !== false && (t[k] || 0) / DV[k].v >= 0.2).slice(0, 4);
   const rec = useMemo(() => recipe(itemsOf(d).map((x) => ({ ...x, unit: "g" })), 1), [d]);
   const n2 = needsOf(d);
+  const line = /Brings|Leftover|Cook once|you said/.test(cell.reason || "") ? cell.reason
+    : `${rich.length ? `Rich in ${rich.slice(0, 3).map((k) => NUT[k].toLowerCase()).join(", ")}` : "A light plate"}${d.gear === "ip" ? ", cooks in the pressure cooker" : d.gear === "oven" ? ", bakes with other oven dishes" : ""}${d.batch > 1 ? `, keeps ${d.batch} days` : ""}.`;
   return (
     <article className="cf-slide" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}>
       <DishTile id={id} size={220} />
       <div className="cf-body">
         <p className="sm-meal-slot">{SLOT_NAME[cell.slot]} · {d.min} min{d.gear === "ip" ? " · pressure cooker" : d.gear === "oven" ? " · oven" : ""} · {BAND_NAME[dishBand(d)]}</p>
         <h3 className="cf-name">{d.name}</h3>
-        <details className="cf-reason"><summary>{cell.reason}</summary>
+        <details className="cf-reason"><summary>{line}</summary>
           <p className="sm-small">{rich.length ? `Rich in ${rich.map((k) => NUT[k].toLowerCase()).join(", ")} on one plate.` : "A lighter plate on the nutrients we track."} {BAND_NAME[dishBand(d)]} is a rough rank among our dishes, not a price. {n2.sa.length ? `Easiest to find at a South Asian grocery: ${n2.sa.join(", ")}.` : ""}</p>
           {d.batch > 1 && <p className="sm-small">Keeps for {d.batch} days: cook once, eat again.</p>}
         </details>

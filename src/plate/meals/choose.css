@@ -5,7 +5,7 @@
 .cf-slide .sm-tile { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 16px; object-fit: cover; }
 .cf-slide .sm-emoji { display: grid; place-items: center; font-size: 3rem; min-height: 160px; }
 .cf-name { margin: .1rem 0 .3rem; font: 800 1.25rem/1.15 "Unbounded", var(--rl-sans); }
-.cf-reason > summary, .cf-rec > summary, .cf-card > summary, .cf-why > details > summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; cursor: pointer; font: 600 14px/1.35 var(--rl-sans); }
+.cf-reason > summary, .cf-rec > summary, .cf-card > summary, .cf-why > details > summary { min-height: 44px; display: block; padding: .55rem 0; cursor: pointer; font: 600 14px/1.35 var(--rl-sans); }
 .cf-reason > summary { color: var(--rl-accent); text-decoration: underline; text-underline-offset: 3px; }
 .cf-ai { font: 500 12px/1.4 var(--rl-sans); color: var(--rl-muted); margin: .4rem 0; }
 .cf-dots { display: flex; gap: 6px; justify-content: center; margin: .6rem 0 0; } .cf-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--rl-line); } .cf-dots i.on { background: var(--rl-accent); width: 22px; border-radius: 8px; }
@@ -28,3 +28,5 @@
 @media (prefers-reduced-motion: no-preference) { .cf-slide { animation: cf-in .35s ease both; } @keyframes cf-in { from { opacity: 0; transform: translateY(8px); } } }
 
 .cf-group { border-top: 1px solid var(--rl-line); } .cf-group > summary { min-height: 48px; display: flex; align-items: center; gap: .5rem; cursor: pointer; font: 700 14px var(--rl-sans); } .cf-ct { font: 600 12px var(--rl-sans); padding: .1rem .5rem; border-radius: 99px; background: var(--rl-accent-soft); }
+
+.cf-card > summary .cf-vd { display: inline-block; margin: 0 .5rem .25rem 0; } .cf-card > summary b { display: block; font-size: 15px; line-height: 1.3; }

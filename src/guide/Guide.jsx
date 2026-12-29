@@ -20,7 +20,7 @@ import { paintMark } from "./mark.js";
 import { paintAura, clearAura, auraLook } from "./aura.js";
 import CHEER from "./cheer.json";
 import { markFoldRead } from "../ui/Fold.jsx";
-import { EVENT as NOURISH, WHY, isHidden as pointsHidden } from "../insights/nourish.js";
+import { EVENT as NOURISH, WHY, isHidden as pointsHidden, earn } from "../insights/nourish.js";
 import VoiceChooser from "./VoiceChooser.jsx";
 import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 import "./guide.css";
@@ -449,6 +449,17 @@ function GuideInner() {
     markFoldRead(s.read, true); window.dispatchEvent(new CustomEvent("rl-fold-read", { detail: s.read }));
     if (!quiet && !isStill() && sprite.current) { const r = sprite.current.getBoundingClientRect(); sparkle(r.left + scrollX + r.width / 2, r.top + scrollY + r.height * 0.35, false, "#9be37a"); }
   };
+  // the "+1" leaves the Next button and flies to the sprite (still and reduced motion: no flight, the bubble line says it)
+  const flyPoint = () => {
+    const b = document.querySelector(".gd-bar .gd-next")?.getBoundingClientRect(), s = sprite.current?.getBoundingClientRect();
+    if (!b || !s || isStill()) return;
+    const el = document.createElement("span");
+    el.className = "gd-plus"; el.textContent = "+1"; el.setAttribute("aria-hidden", "true");
+    el.style.left = `${b.left + b.width / 2}px`; el.style.top = `${b.top}px`;
+    document.body.appendChild(el);
+    const dx = s.left + s.width / 2 - (b.left + b.width / 2), dy = s.top - b.top;
+    el.animate([{ transform: "translate(-50%, 0)", opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px), ${dy}px)`, opacity: 0 }], { duration: 900, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => el.remove();
+  };
   // choosing a way to read moves the walk on to the first stop, so the reader never has to press Next as well
   const pickMode = (id) => { set(READ, id); setReadMode(id); go(at + 1); };
   const go = (i) => {
@@ -456,6 +467,10 @@ function GuideInner() {
     move.current?.finish();                                  // Next always answers at once
     stopVoice.current?.(); stopVoice.current = null;         // and the voice stops at once
     if (i > at) { finishPart(stop); visited.current.add(stop.id); }
+    // +1 nourishment for each new stop reached going forward: once per article and stop (the ledger keeps it once), never on quiet pages
+    if (i > at && i < stops.length && !quiet && stops[i]) {
+      if (earn("step", `${pathname}:${stops[i].id}`, list.page)) flyPoint();
+    }
     if (i >= stops.length) {
       setDone(true);
       const careLast = !!stop?.safe;

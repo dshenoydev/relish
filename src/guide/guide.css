@@ -129,6 +129,18 @@ body[data-gd-on] .calm-panel { bottom: calc(8.2rem + env(safe-area-inset-bottom,
 .gd-offer-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .gd-offer button { min-height: 44px; border-radius: 12px; font: inherit; cursor: pointer; }
 .gd-offer .gd-next { min-width: 0; font-size: .95rem !important; }
+/* Next invites a click: a soft multi-colour glow turns slowly around its edge (our own colours and CSS, no Google asset).
+   The glow is a layer under the button's fill, so the white label always sits on solid colour. Back has none. */
+@property --gd-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes gd-spin { to { --gd-spin: 360deg; } }
+.gd-bar .gd-next { position: relative; isolation: isolate; background: transparent !important; color: var(--rl-accent-ink, #fff) !important; }
+.gd-bar .gd-next::before, .gd-bar .gd-next::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.gd-bar .gd-next::before { inset: -6px; z-index: -2; filter: blur(8px) saturate(1.3); opacity: 1;
+  background: conic-gradient(from var(--gd-spin), var(--gd-aura, #f2b632), var(--rl-accent, #1f4d3c), #e0744f, #7aa6d8, var(--gd-aura, #f2b632));
+  animation: gd-spin 7s linear infinite; }
+.gd-bar .gd-next::after { z-index: -1; background: var(--rl-accent, #1f4d3c); }
+@media (prefers-reduced-motion: reduce) { .gd-bar .gd-next::before { animation: none; --gd-spin: 90deg; } }
+.gd-plus { position: fixed; z-index: 1500; pointer-events: none; font: 700 1rem/1 var(--rl-sans, system-ui), sans-serif; color: var(--rl-accent, #1f4d3c); text-shadow: 0 0 6px var(--gd-aura, #f2b632); }
 /* how to read: the title stop's four choices (each a 44px target; the chosen one is marked) */
 .gd-modes { display: grid; gap: .4rem; }
 .gd-modes .gd-bubble-say { margin-bottom: .2rem; }

@@ -58,6 +58,7 @@ export function run(el, mv, from, to, ctx, onPose) {
   const handle = { finish: () => anims.forEach((a) => { try { a.finish(); } catch { /* done */ } }), done: Promise.resolve() };
   el.style.transform = T(to.x, to.y);
   el.style.clipPath = "";
+  el.dispatchEvent(new CustomEvent("gd-move", { bubbles: true, detail: { kind: mv.kind } }));   // the 3D body acts it out (three/Live3D.jsx)
   // still / calm: nothing moves, so the landing is now (the caller waits on it, so it must be a promise)
   if (mv.kind === "appear") { onPose("idle"); handle.landed = Promise.resolve(); return handle; }
   const sq = (x, y, sx, sy) => T(x, y, ` scale(${sx}, ${sy})`);

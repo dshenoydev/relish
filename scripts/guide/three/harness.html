@@ -1,0 +1,117 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>guide harness</title>
+<body style="margin:0;background:#fbfaf7">
+<canvas id="c" width="600" height="600"></canvas>
+<script type="module">
+import { WebGLRenderer, Scene, InstancedMesh, BoxGeometry, MeshStandardMaterial, MeshPhysicalMaterial, Object3D, Color, Vector3, PMREMGenerator, MeshBasicMaterial, Float32BufferAttribute } from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { loadGltf, loadWear, dress, makeCharacter, applyPose, addLights, setCostume } from "../../../src/guide/three/rig.js";
+import { animator, blank, ACTS } from "../../../src/guide/three/acts.js";
+import { cellCamera } from "../../../src/guide/three/frame.js";
+
+const renderer = new WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+const chars = {};
+async function get(body, style) {
+  const key = body + style;
+  if (!chars[key]) {
+    const gltf = await loadGltf(body);
+    const scene = new Scene(); addLights(scene);
+    const ch = makeCharacter({ scene: (await import("three/examples/jsm/utils/SkeletonUtils.js")).clone(gltf.scene) }, style);
+    scene.add(ch.group);
+    if (style === "gloss") {
+      const env = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+      ch.model.traverse((o) => { if (o.isMesh && o.material.name !== "eye") o.material = new MeshPhysicalMaterial({ name: o.material.name, vertexColors: true, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.12, envMap: env, envMapIntensity: 0.25, side: o.material.side }); });
+    }
+    if (style === "voxel") voxelise(ch);
+    chars[key] = { scene, ch };
+  }
+  return chars[key];
+}
+// a still of the same model in small cubes, for the style sheet only
+function voxelise(ch, s = 0.055) {
+  const cells = new Map(), v = [new Vector3(), new Vector3(), new Vector3()], col = new Color();
+  ch.group.updateMatrixWorld(true);
+  ch.model.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry, pos = g.attributes.position, c = g.attributes.color, ix = g.index, front = o.material.name !== "skin";
+    for (let f = 0; f < ix.count; f += 3) {
+      const id = [ix.getX(f), ix.getX(f + 1), ix.getX(f + 2)];
+      id.forEach((i, k) => { v[k].fromBufferAttribute(pos, i); o.applyBoneTransform(i, v[k]); v[k].applyMatrix4(o.matrixWorld); });
+      for (let a = 0; a <= 4; a++) for (let b = 0; a + b <= 4; b++) {
+        const p = new Vector3().addScaledVector(v[0], a / 4).addScaledVector(v[1], b / 4).addScaledVector(v[2], 1 - a / 4 - b / 4);
+        const key = [Math.round(p.x / s), Math.round(p.y / s), Math.round(p.z / s)].join();
+        const pri = o.material.name === "mouth" ? 3 : front ? 2 : 1;
+        const old = cells.get(key);
+        if (!old || pri > old.pri || (pri === old.pri && p.z > old.z)) cells.set(key, { pri, z: p.z, c: [c.getX(id[0]), c.getY(id[0]), c.getZ(id[0])] });
+      }
+    }
+    o.visible = false;
+  });
+  const m = new InstancedMesh(new BoxGeometry(s * 0.97, s * 0.97, s * 0.97), new MeshStandardMaterial({ roughness: 0.7 }), cells.size), d = new Object3D();
+  let i = 0;
+  for (const [key, cell] of cells) {
+    const [x, y, z] = key.split(",").map(Number);
+    d.position.set(x * s, y * s, z * s); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i++, col.setRGB(...cell.c));
+  }
+  ch.group.add(m);
+}
+window.render = async ({ costume = "none", body = "cardamom", style = "clay", act = "idle", t = 0.5, yaw = 0, size = 480, pitch = 0, opts = {}, shadow = true, face = {} }) => {
+  const { scene, ch } = await get(body, style);
+  renderer.setPixelRatio(1); renderer.setSize(size, size, false);
+  const cam = cellCamera();
+  const pose = animator().still(act, t, opts); Object.assign(pose.face, face);
+  dress(ch, costume, await loadWear(body, costume));
+  if (costume !== "none" && !ch.extras[`c_${costume}`]) throw new Error(`no costume file: ${body}-${costume}.glb`);
+  setCostume(ch, costume); applyPose(ch, pose);
+  ch.group.rotation.y = yaw; ch.group.rotation.x = pitch; ch.shadow.visible = shadow;
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+// the five poses in a row, the same layout as the block sprites, for phones that do not run the model
+window.sheet = async (body, costume = "none", cell = 288) => {
+  const c = document.createElement("canvas"); c.width = cell * 5; c.height = cell;
+  const g = c.getContext("2d");
+  const poses = [{ act: "idle" }, { act: "idle", face: { lid: 1 } }, { act: "talk", t: 0.17 }, { act: "hop", t: 0.18 }, { act: "cheer", t: 1.36 }];
+  for (let i = 0; i < 5; i++) {
+    const img = new Image(); img.src = await window.render({ body, costume, size: cell, shadow: false, ...poses[i] }); await img.decode();
+    g.drawImage(img, i * cell, 0);
+  }
+  return c.toDataURL("image/webp", 0.9);
+};
+// How much of each eye the arms and held things cover, over many moments of many acts (eyes.mjs). Flat colours only:
+// eyes red (the reader's left) and green, everything else black. Compared with the same pose with the arms shrunk away.
+window.eyes = async (body, costume, jobs, size = 160) => {
+  const { scene, ch } = await get(body, "clay");
+  dress(ch, costume, await loadWear(body, costume)); setCostume(ch, costume);
+  if (costume !== "none" && !ch.extras[`c_${costume}`]) throw new Error(`no costume file: ${body}-${costume}.glb`);
+  if (!ch.ids) {
+    const black = new MeshBasicMaterial({ color: 0, side: 2 }), eyeMat = new MeshBasicMaterial({ vertexColors: true }), v = new Vector3();
+    ch.ids = { black, eyeMat }; applyPose(ch, blank()); ch.group.updateMatrixWorld(true);
+    ch.model.traverse((o) => {
+      if (!o.isMesh || o.material.name !== "eye") return;
+      const g = o.geometry.clone(), n = g.attributes.position.count, col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(g.attributes.position, i); o.applyBoneTransform(i, v); v.applyMatrix4(o.matrixWorld); col[i * 3 + (v.x < 0 ? 0 : 1)] = 1; }
+      g.setAttribute("color", new Float32BufferAttribute(col, 3)); o.userData.eye = g;
+    });
+  }
+  const was = [];
+  ch.model.traverse((o) => { if (!o.isMesh) return; was.push([o, o.material, o.geometry]); o.material = o.userData.eye ? ch.ids.eyeMat : ch.ids.black; if (o.userData.eye) o.geometry = o.userData.eye; });
+  renderer.setPixelRatio(1); renderer.setSize(size, size, false); renderer.setClearColor(0x000000, 1); ch.shadow.visible = false;
+  const cam = cellCamera(); cam.setViewOffset(100, 100, -20, -35, 140, 140);
+  const gl = renderer.getContext(), buf = new Uint8Array(size * size * 4);
+  const count = () => { renderer.render(scene, cam); gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, buf); let l = 0, r = 0; for (let i = 0; i < buf.length; i += 4) { if (buf[i] > 128) l++; else if (buf[i + 1] > 128) r++; } return [l, r]; };
+  const out = jobs.map(({ act, t, k = 1, opts = {}, yaw = 0, held }) => {
+    const pose = blank(); ACTS[act].fn(pose, t, k, opts); if (held) pose.bones.hand_R = [0, 0, 0, ...held, 1, 1, 1];      // held: a made-up hand position, to test this test
+    ch.group.rotation.set(0, yaw, 0); applyPose(ch, pose);
+    const seen = count();
+    for (const S of ["L", "R"]) ch.bones["arm_" + S].scale.setScalar(0.001);
+    const ref = count();
+    return Math.max(...[0, 1].map((e) => (ref[e] > 15 ? 1 - seen[e] / ref[e] : 0)));
+  });
+  for (const [o, m, g] of was) { o.material = m; o.geometry = g; }
+  renderer.setClearColor(0x000000, 0); ch.shadow.visible = true; ch.group.rotation.set(0, 0, 0);
+  return out;
+};
+window.ready = true;
+</script>

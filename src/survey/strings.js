@@ -19,6 +19,13 @@ export const S = {
     again: "Start again",
     draft: "Draft: the next step is not written yet.",
     typed: { label: "Or write it in your own words", placeholder: "", submit: "Send", result: "Start with the smallest step you can name today." },
+    // Optional setting (English only until a fluent reader translates it). Saved on this device; nothing is sent.
+    setting: {
+      q: "Where do most of your meals come from?",
+      skip: "Not sure, skip",
+      saved: "Saved on this device only. Right now it changes the advice in one article, Muscle, no meat required. Change it here any time; Not sure, skip clears it.",
+      cleared: "Cleared. You will see the default advice.",
+    },
     switch: "हिन्दी | English",
   },
   hi: {

@@ -31,11 +31,12 @@ export const SITUATIONS = {
 };
 
 // The first survey question (Q1) maps its answers to a situation id, or null.
+// Only the two situations that have variants on the site are offered on the survey for now.
+export const SURVEY_SETTING = ["dining_hall", "home_kitchen"];
+
 export const Q1_ANSWERS = {
   dining_hall: "dining_hall",
-  shared_kitchen: "shared_kitchen",
-  own_kitchen: "own_kitchen",
-  someone_else: "someone_else",
+  home_kitchen: "home_kitchen",
   mix: null,
   prefer_not: null,
 };

@@ -10,7 +10,7 @@ import { useLocation } from "react-router-dom";
 import { loadSteps } from "../guide/steps.js";
 import { onTurn, holderNow } from "../ui/turns.js";
 import { isStill } from "../ui/still.js";
-import { KEEP, CARE, mainOf, unitsOf, unitHolding } from "./units.js";
+import { KEEP, CARE, chrome, mainOf, unitsOf, unitHolding } from "./units.js";
 import "./modes.css";
 
 const MODE = "relish.read.mode", DIR = "relish.read.dir", AT = "relish.read.at";
@@ -38,6 +38,9 @@ export default function Modes() {
   const [hasGuide, setHasGuide] = useState(false);
   const asking = useSyncExternalStore(onTurn, () => holderNow() === "welcome", () => false);
   const atRef = useRef(0), unitsRef = useRef([]), ownScroll = useRef(0), panel = useRef(null), chip = useRef(null);
+  // the root chosen when the page was cut: asking again once pieces are hidden would give a different answer
+  const rootRef = useRef(null);
+  const rootNow = () => (rootRef.current?.isConnected ? rootRef.current : mainOf());
   atRef.current = at; unitsRef.current = units;
 
   const canStep = !NO_STEPS.test(pathname);
@@ -70,7 +73,7 @@ export default function Modes() {
   useEffect(() => {
     if (mode !== "plain" && mode !== "steps") return undefined;
     const opened = new Set();
-    const openAll = () => mainOf()?.querySelectorAll("details.rl-fold:not([open])").forEach((d) => {
+    const openAll = () => rootNow()?.querySelectorAll("details.rl-fold:not([open])").forEach((d) => {
       if (opened.has(d) || d.closest(".fin-more") || d.id === "sources") return;
       d.open = true; opened.add(d);
     });
@@ -81,12 +84,13 @@ export default function Modes() {
 
   // cut the page into units, and again when its content changes (lazy routes, a part opening)
   useEffect(() => {
-    setUnits([]); setAt(0);
+    setUnits([]); setAt(0); rootRef.current = null;
     if (!stepping) return undefined;
-    let t = 0, first = true;
+    let t = 0, first = true, root = null;
     const cut = () => {
-      const main = mainOf(); if (!main || main.matches("[aria-busy=true]")) return;
+      if (document.querySelector("main[aria-busy=true]")) return;
       clearMarks();   // measure the page as it is, not with our own spacing and hiding on it
+      const main = root = rootRef.current = mainOf(); if (!main) return;
       const next = unitsOf(main);
       // stay with what has focus, else what was on screen, else the same number (React may have swapped the node)
       const held = document.activeElement, prev = unitsRef.current[atRef.current]?.els[0];
@@ -104,7 +108,8 @@ export default function Modes() {
     const later = () => { clearTimeout(t); t = setTimeout(cut, first ? 200 : 500); };
     later();
     // our own marks are attributes, so they never wake this
-    const mo = new MutationObserver((recs) => { if (recs.some((r) => r.target.closest?.("main"))) later(); });
+    const mo = new MutationObserver((recs) => { // (or when something arrives beside it: a title or opening section that loads after <main>)
+      if (recs.some((r) => !root?.isConnected || root.contains(r.target) || (r.target !== document.body && r.target.contains(root)))) later(); });
     mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "open"] });
     // a phone keyboard resizes the page: do not re-cut under someone who is typing
     const resized = () => { if (!document.activeElement?.matches("input,textarea,select,[contenteditable]")) later(); };
@@ -127,7 +132,7 @@ export default function Modes() {
     if (!side) return undefined;
     const plain = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function into(...args) {
-      const i = mainOf()?.contains(this) ? unitHolding(unitsRef.current, this) : -1;
+      const i = rootNow()?.contains(this) ? unitHolding(unitsRef.current, this) : -1;
       if (i >= 0 && i !== atRef.current) { atRef.current = i; flushSync(() => setAt(i)); }
       return plain.apply(this, args);
     };
@@ -137,8 +142,9 @@ export default function Modes() {
   // mark the page for the current unit
   useLayoutEffect(() => {
     if (!stepping || !units.length) return;
-    const main = mainOf(); if (!main) return;
+    const main = rootNow(); if (!main) return;
     clearMarks();
+    main.setAttribute("data-rm-root", "");
     const now = units[at] || units[0];
     now.els.forEach((e) => e.setAttribute("data-rm-now", ""));
     main.querySelectorAll(KEEP).forEach((e) => e.setAttribute("data-rm-keep", ""));
@@ -150,7 +156,7 @@ export default function Modes() {
       path.forEach((e) => { if (!now.els.includes(e)) e.setAttribute("data-rm-path", ""); });
       [main, ...path].forEach((p) => {
         if (now.els.includes(p) || p.matches("[data-rm-keep]")) return;
-        for (const k of p.children) if (!path.has(k)) k.setAttribute("data-rm-off", "");
+        for (const k of p.children) if (!path.has(k) && !chrome(k)) k.setAttribute("data-rm-off", "");
       });
     } else {
       units.forEach((u, i) => {
@@ -173,7 +179,7 @@ export default function Modes() {
       ownScroll.current = Date.now() + 900;
       // a phone on its side has no room to spare: the top bar scrolls away and the page starts at the top edge
       const under = document.querySelector(".rl-top")?.offsetHeight ?? 0;   // the header stays stuck to the top
-      if (dir === "side") window.scrollTo(0, innerHeight <= 500 ? (mainOf()?.getBoundingClientRect().top ?? 0) + scrollY - under : 0);
+      if (dir === "side") window.scrollTo(0, innerHeight <= 500 ? (rootNow()?.getBoundingClientRect().top ?? 0) + scrollY - under : 0);
       else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.22, behavior: still() ? "auto" : "smooth" });
       if (!focus) return;   // pressed on the bar: stay there, the count is read out
       // lend a tab stop only to what has none, and take it back on the way out
@@ -306,6 +312,6 @@ export default function Modes() {
 }
 
 function clearMarks() {
-  for (const a of ["data-rm-now", "data-rm-keep", "data-rm-path", "data-rm-off", "data-rm-past", "data-rm-wait", "data-rm-gap"])
+  for (const a of ["data-rm-now", "data-rm-keep", "data-rm-path", "data-rm-off", "data-rm-past", "data-rm-wait", "data-rm-gap", "data-rm-root"])
     document.querySelectorAll(`[${a}]`).forEach((e) => e.removeAttribute(a));
 }

@@ -6,6 +6,7 @@ import { Obj3D, useClock, useReducedMotion } from "./kit.jsx";
 import DATA from "./data.json";
 import NF from "./nutrient-foods.json";
 import Pct from "../sources/Pct.jsx";
+import { Link } from "react-router-dom";
 import PCT from "../sources/percentages.json";
 
 const cls = (...x) => x.filter(Boolean).join(" ");
@@ -72,13 +73,13 @@ export function BallScene({ on, loop, run, set, size = "intro" }) {
             style={{ "--al-dia": v.d / 100, "--al-d": `${n * 130}ms`, "--al-hue": (n * 47) % 360 }}>
             {v.short && <span className="al-ball-note"><Pct rec={PCT[i === 3 && food[v.id] ? food[v.id].rec : `i-${v.id}`]} /></span>}
             <span className="al-ball-slot"><span className="al-ball"><span className="al-face" aria-hidden="true" /></span></span>
-            <span className="al-ball-l"><b>{v.sym}</b> <small>{v.text}</small></span>
+            <Link data-no-gloss className="al-ball-l" to={`/nutrients/${v.id}`} aria-label={`${v.name}, ${v.text} a day`}><b>{v.sym}</b> <small>{v.text}</small></Link>
           </li>
         ))}
       </ul>
       <div className={cls("al-short", i >= 2 && "is-in")}>
         <p>{w(shortHead)}</p>
-        <ul>{items.filter((v) => v.short).map((v) => <li key={v.id}><b>{v.name}</b> <Pct rec={PCT[`i-${v.id}`]} /></li>)}</ul>
+        <ul>{items.filter((v) => v.short).map((v) => <li key={v.id}><Link data-no-gloss to={`/nutrients/${v.id}`}><b>{v.name}</b></Link> <Pct rec={PCT[`i-${v.id}`]} /></li>)}</ul>
       </div>
       <ul className={cls("al-feed", i === 3 && "is-in")}>
         {closers.map((c, n) => <li key={c.nutrient} style={{ "--al-d": `${n * 220}ms` }}><b>{c.sym}</b> {c.food}: <Pct rec={PCT[c.rec]} /> of a day</li>)}
@@ -109,6 +110,16 @@ export const MINERALS = {
   ],
 };
 
+// A food's share of a day: computed from USDA figures and recomputed by a second reader (2026-12-29).
+// Two caveats it found: 320 mg magnesium is the figure from age 31; the 25 g fibre target could not be confirmed.
+const foodRec = (n, need, x) => ({
+  id: `food-${n.id}-${x.fdc}`, fig: `${x.pct}%`, status: n.id === "fiber" ? "unverified" : "verified",
+  url: `https://fdc.nal.usda.gov/food-details/${x.fdc}/nutrients`, title: "USDA FoodData Central, SR Legacy", read: "DATABASE",
+  means: `${x.food[0].toUpperCase()}${x.food.slice(1)} (${x.g} g) has ${x.pct}% of the ${n.name.toLowerCase()} a woman aged ${n.id === "magnesium" ? "31 to 50" : "19 to 50"} is advised to eat in a day.`,
+  sum: `The amount in ${x.g} g of the food, from a USDA laboratory analysis, divided by ${need} a day = ${x.pct}%`,
+  note: n.id === "magnesium" ? "At ages 19 to 30 the figure is 310 mg, so the share is a little higher." : n.id === "calcium" && /tofu/.test(x.food) ? "Holds for firm tofu set with calcium sulfate; other tofu has far less." : undefined,
+});
+
 // ---- One nutrient: foods fill a day's need ----
 export function FillScene({ on, loop, run, n }) {
   const fill = fillData(n);
@@ -116,10 +127,10 @@ export function FillScene({ on, loop, run, n }) {
   const k = Math.min(Math.max(0, i - 1), fill.foods.length - 1), f = fill.foods[k];
   return (
     <div className="al-scene al-fill al-intro">
-      <div className="al-jar" style={{ "--al-h": i === 0 ? 0 : Math.min(1, f.pct / 100) }}><span className="al-jar-in" /><b>{i === 0 ? "0%" : `${f.pct}%`}</b></div>
+      <div className="al-jar" style={{ "--al-h": i === 0 ? 0 : Math.min(1, f.pct / 100) }}><span className="al-jar-in" /><b>{i === 0 ? "0%" : <Pct rec={foodRec(n, fill.need, f)} />}</b></div>
       <div className="al-fill-t">
         <p className="al-fill-need"><W real={`A day's need: ${fill.need}`} cozy={`You need ${fill.need} a day`} /></p>
-        <ul>{fill.foods.map((x, m) => <li key={x.food} className={cls(i > 0 && m === k && "is-on", i > 0 && m <= k && "is-in")}><b>{x.food}</b><span>{x.pct}% of a day</span></li>)}</ul>
+        <ul>{fill.foods.map((x, m) => <li key={x.food} className={cls(i > 0 && m === k && "is-on", i > 0 && m <= k && "is-in")}><b>{x.food}</b><span><Pct rec={foodRec(n, fill.need, x)} /> of a day</span></li>)}</ul>
       </div>
     </div>
   );

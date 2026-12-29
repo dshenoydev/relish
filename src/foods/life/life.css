@@ -214,9 +214,9 @@
 .lf-lorry { fill: var(--lf-hue); }
 .lf-stack { display: flex; gap: 2px; height: 18px; border-radius: 999px; overflow: hidden; }
 .lf-stack span:first-child { background: var(--lf-hue); } .lf-stack span:last-child { background: var(--rl-chart-3); }
-.lf-sliders { display: grid; gap: 8px; margin-top: 14px; }
-@media (min-width: 700px) { .lf-sliders { grid-template-columns: 1fr 1fr; gap: 8px 24px; } }
-.lf-sliders label > span { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.lf-sliders { display: grid; gap: 8px; margin-top: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .lf-sliders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; } }
+.lf-sliders label > span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 14px; }
 .lf-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14.5px; }
 .lf-check input { width: 20px; height: 20px; }
 .lf-truck code { overflow-wrap: anywhere; font-size: 12.5px; }

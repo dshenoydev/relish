@@ -7,7 +7,8 @@
 import { useMemo, useState } from "react";
 import { totals, recipe, food } from "../build/lib.js";
 import { dishById, SLOT_NAME } from "./dishes.js";
-import { DV, itemsOf, ALLERGENS, barred } from "./rules.js";
+import { DV, itemsOf, ALLERGENS, barred, checksOf } from "./rules.js";
+import { checkLine } from "../../lib/labelCheck.js";
 import { generateMonth, auditMonth } from "./engine.js";
 import { loadPrefs, savePrefs } from "./store.js";
 import { coverage, prepGroups, prepLine, COVER_KEYS } from "./coverage.js";
@@ -17,6 +18,7 @@ import COOKERS from "./cookers.json";
 import GAPS from "./gaps.json";
 import "./showme.css";
 import "./choose.css";
+import Info from "../../ui/Info.jsx";
 
 const MONTH_KEY = "relish-month-v1", CHOOSE_KEY = "relish-choose-v1";
 const BUDGET = [["lean", "Keep it lean", "Dried beans and lentils, rice, eggs, seasonal vegetables"], ["mid", "Some room", "Add fish, nuts or cheese now and then"], ["any", "No limit", "Whatever suits the month"]];
@@ -102,6 +104,7 @@ function Slide({ id, cell, month, onPrev, onNext, i, n, onSwap }) {
       <div className="cf-body">
         <p className="sm-meal-slot">{SLOT_NAME[cell.slot]} · {d.min} min{d.gear === "ip" ? " · pressure cooker" : d.gear === "oven" ? " · oven" : ""} · {BAND_NAME[dishBand(d)]}</p>
         <h3 className="cf-name">{d.name}</h3>
+        {checksOf(d).length > 0 && <p className="sm-small">{checkLine(checksOf(d))}</p>}
         <details className="cf-reason"><summary>{line}</summary>
           <p className="sm-small">{rich.length ? `Rich in ${rich.map((k) => NUT[k].toLowerCase()).join(", ")} on one plate.` : "A lighter plate on the nutrients we track."} {BAND_NAME[dishBand(d)]} is a rough rank among our dishes, not a price. {n2.sa.length ? `Easiest to find at a South Asian grocery: ${n2.sa.map((k) => (food(k)?.name || k).toLowerCase()).join(", ")}.` : ""}</p>
           {d.batch > 1 && <p className="sm-small">Keeps for {d.batch} days: cook once, eat again.</p>}
@@ -154,7 +157,7 @@ export default function ChooseForMe({ onOpenMonth }) {
     <section className="sm cf" aria-labelledby="cf-h">
       <div className="sm-panel">
         <div className="sm-top"><h2 id="cf-h">Choose for me</h2>{month && <button type="button" className="sm-link" onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</button>}</div>
-        <p className="sm-small">Tell Relish a little, and it lays out a month of dishes you can cook, with pictures and recipes. Change any answer, any time; it stays on this device.</p>
+        <p className="sm-small">Tell Relish a little, and it lays out a month of dishes you can cook, with pictures and recipes. <Info about="your answers">Change any answer, any time. It stays on this device.</Info></p>
         <p className="cf-never">Never on your plate: {never.length ? never.join(", ") : "nothing set yet"}. <button type="button" className="sm-link" onClick={() => window.dispatchEvent(new Event("relish-showme"))}>Change on the Show me questions</button></p>
         {(!month || open) && (<>
           <p className="sm-lab">Money</p><div className="sm-chips">{BUDGET.map(([id, l]) => <Chip key={id} on={ans.budget === id} onClick={() => set({ budget: id })}>{l}</Chip>)}</div>

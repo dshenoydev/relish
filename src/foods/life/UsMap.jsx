@@ -5,6 +5,7 @@ import { geoAlbersUsa, geoPath } from "d3-geo";
 import { arr, num, useLife } from "./data.js";
 import { Gaps, Section, Tiles, rest } from "./bits.jsx";
 import { Cites } from "./Sources.jsx";
+import { Rich } from "./Text.jsx";
 
 const fmt = (v) => (num(v) === null ? "withheld" : Math.round(v).toLocaleString("en-US"));
 
@@ -68,7 +69,7 @@ export default function UsMap({ data, n }) {
         )}
         <p className="lf-small" data-no-gloss>
           <span className="lf-key is-ramp">more acres, darker</span>{farms.length > 0 && <span className="lf-key is-farm">named orchard</span>}
-          <span>US Census of Agriculture{data.year ? ` ${data.year}` : ""}, bearing and not-yet-bearing apple acres <Cites ids={src.filter((s) => /census|nass|quick/i.test(data.sources[s].label || ""))} /></span>
+          <span>US Census of Agriculture{data.year ? ` ${data.year}` : ""}, {data.caption || "bearing and not-yet-bearing apple acres"} <Cites ids={src.filter((s) => /census|nass|quick/i.test(data.sources[s].label || ""))} /></span>
         </p>
         {picked && (
           <div className="lf-picked" aria-live="polite">
@@ -87,7 +88,7 @@ export default function UsMap({ data, n }) {
         </ol>
         {states.length > 8 && <button type="button" className="rl-more-btn" onClick={() => setAll(!all)}>{all ? "Show fewer" : "Show every state"}</button>}
       </div>
-      {data.credit && <p className="lf-small">{data.credit}</p>}
+      {data.credit && <p className="lf-small"><Rich text={data.credit} /></p>}
       {farms.length > 0 && (
         <details className="lf-drop">
           <summary>Named orchards ({farms.length})</summary>

@@ -1,0 +1,22 @@
+/* The studio and your own plate together. Narrow portrait: your plate is pinned under the top bar while the studio
+   scrolls below it. Wide or landscape: the studio on the left, your plate pinned on the right. */
+.bp-duo { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "you" "studio"; gap: 0 20px; margin-bottom: 12px; }
+.bp-duo > .bp-stage { grid-area: you; position: sticky; top: 60px; z-index: 6; margin: 0 -4px 8px; padding: 4px 4px 6px; background: var(--rl-paper); }
+.bp-duo > .bp-duo-studio { grid-area: studio; min-width: 0; }
+.bp-duo .bp-plate { width: min(100%, 34vh, 520px); min-width: 250px; }
+.bp-stage-rest { margin-bottom: 16px; }
+.bp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* narrow: a control reached by keyboard scrolls to below the pinned plate, not behind it */
+@media (max-width: 899px) and (orientation: portrait) {
+  .bp-duo-studio :is(button, summary, a, input, select) { scroll-margin-top: calc(34vh + 190px); }
+}
+@media (min-width: 900px), (orientation: landscape) and (min-width: 640px) {
+  .bp-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "studio you"; align-items: start; }
+  .bp-duo > .bp-stage { margin: 0; }
+  .bp-duo .bp-plate { width: min(100%, 68vh, 560px); }
+  .bp-duo .rp { display: block; }
+}
+.bp-explore .bp-3d-btn small { display: block; font-size: 12px; color: var(--rl-muted); }
+/* a part with enough on it: a tick and a light tint, so it never reads as a picked choice */
+.bp-explore .bp-3d-btn.is-full { border-color: var(--rl-accent); background: color-mix(in srgb, var(--rl-accent) 14%, var(--rl-paper)); }
+.bp-explore .bp-3d-btn.is-full small::before { content: "\2713  " / ""; font-weight: 700; }

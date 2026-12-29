@@ -19,6 +19,28 @@ export const S = {
     again: "Start again",
     draft: "Draft: the next step is not written yet.",
     typed: { label: "Or write it in your own words", placeholder: "", submit: "Send", result: "Start with the smallest step you can name today." },
+    // Optional setting (English only until a fluent reader translates it). Saved on this device; nothing is sent.
+    setting: {
+      q: "Where do most of your meals come from?",
+      skip: "Not sure, skip",
+      saved: "Saved on this device only. Right now only where your meals come from changes the advice, in one article: Muscle, no meat required. Change it here any time; Not sure, skip clears all three.",
+      cleared: "Cleared. You will see the default advice.",
+      cooksQ: "How often do you cook a meal yourself?",
+      cooks: [
+        ["most_days", "Most days"],
+        ["few_a_week", "A few times a week"],
+        ["rarely", "Rarely"],
+        ["never", "Never"],
+      ],
+      equipQ: "What do you have to cook with? Pick any.",
+      equip: [
+        ["stove", "A stove or hob"],
+        ["oven", "An oven"],
+        ["microwave", "A microwave"],
+        ["kettle_only", "A kettle only"],
+        ["none", "None of these"],
+      ],
+    },
     switch: "हिन्दी | English",
   },
   hi: {

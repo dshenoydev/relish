@@ -1,7 +1,7 @@
 // The deep card on /nutrients/:id: what the molecule is, a 3D viewer, its name and journey up front; everything else in
 // drop-downs (docs: C:/Temp/relish-nutrient-cards/deliver/SCHEMA.md). Every claim carries numbered citations that open the
 // exact quoted passage; only sources read in full (or database records) are ever in the data (scripts/nutrients/import-deep.mjs).
-import { lazy, Suspense, useState, createContext, useContext } from "react";
+import { lazy, Suspense, useState, createContext, useContext, Fragment } from "react";
 import { Link } from "react-router-dom";
 import { Fold } from "../../ui/Fold.jsx";
 import "./deep.css";
@@ -10,7 +10,10 @@ import { canSee } from "../lib.js";
 import SourceButton from "../../sources/SourceButton.jsx";
 import Pct from "../../sources/Pct.jsx";
 import { PCT_RE } from "../Pcts.jsx";
+import { checked } from "../../sources/checked.js";
 const Viewer = lazy(() => import("./Viewer.jsx"));
+import moving from "../motion/have.json";
+const MotionBlock = lazy(() => import("../motion/MotionBlock.jsx"));
 // A close relative that has its own Relish page gets a link to it. Matched on the whole name only, after dropping a
 // bracketed note, anything past a comma, "ion" and a charge: "Zinc ion (Zn2+)" is zinc, "Calcium pantothenate" is not.
 const bare = (s) => s.toLowerCase().replace(/\([^)]*\)/g, "").split(",")[0].replace(/\bion\b/g, "").trim();
@@ -48,13 +51,16 @@ function P({ t, refs }) {
     const hit = cited.find((c) => c.q && want.every((n) => numbers(c.q).includes(n)));
     const c = hit || cited[0];
     const rec = c && { id: `deep-${m.index}-${fig}`, fig, status: hit ? "verified" : "unverified", url: c.s.url, title: c.s.title, read: c.s.read, means: t, quote: hit?.q };
-    out.push(t.slice(at, m.index), <Pct key={m.index} rec={rec || { fig }} rest={t}>{fig}</Pct>);
+    out.push(t.slice(at, m.index), <Pct key={m.index} rec={checked(t, fig) || rec || { fig }} rest={t}>{fig}</Pct>);
     at = m.index + fig.length;
   }
   out.push(t.slice(at));
   return <>{out}</>;
 }
-const Claim = ({ c, as: As = "p" }) => (c?.text ? <As><P t={c.text} refs={c.refs} /><Cite refs={c.refs} /></As> : null);
+const Claim = ({ c, as: As = "p" }) => (c?.text ? <><As><P t={c.text} refs={c.refs} /><Cite refs={c.refs} /></As><More v={c} /></> : null);
+// The rest of a long paragraph: the card's first paragraph stays short; its remaining sentences sit in a closed drop-down
+// right under it (v.more = [{ text, refs }], each paragraph under 80 words). Nothing is removed from the card.
+const More = ({ v }) => (v?.more?.length ? <Fold title="Read on" level={4}>{v.more.map((m, i) => <p key={i}>{m.text}<Cite refs={m.refs} /></p>)}</Fold> : null);
 
 // a text field may be plain or carry its own citations ({ text, refs }): card writers do both
 const plain = (v) => (v && typeof v === "object" ? v.text : v);
@@ -73,7 +79,7 @@ function Journey({ j }) {
       <ol className="dc-strip" aria-label="Where it goes">{used.map((s) => <li key={s}><button type="button" aria-pressed={sel === s} onClick={() => setSel(s)}>{STAGE_LABEL[s] || s}</button></li>)}</ol>
       {j.steps.filter((x) => x.stage === sel).map((x, i) => (
         <div key={i} className="dc-step">
-          <p><P t={x.what} refs={x.refs} /><Cite refs={x.refs} /></p>
+          <p><P t={x.what} refs={x.refs} /><Cite refs={x.refs} /></p><More v={x} />
           <p className="dc-meta"><P t={[x.where && `where: ${x.where}`, x.mover && x.mover !== "none" && `carried by: ${x.mover}`, x.time && `time: ${x.time}`, x.species && `measured in: ${x.species}`].filter(Boolean).join(" · ")} refs={x.refs} />{x.fraction && <> · how much: <P t={x.fraction} refs={x.refs} /></>}</p>
         </div>
       ))}
@@ -95,13 +101,14 @@ export default function DeepCard({ card }) {
           {views.map((v, i) => <button key={v.id} role="tab" aria-selected={i === vi} className="dc-chip" onClick={() => setVi(i)}>{v.label}</button>)}
         </div>
         <Suspense fallback={<div className="dc-viewer"><p className="dc-vmsg">Loading…</p></div>}><Viewer key={view.id} view={view} label={`${view.label}: ${view.caption.text.slice(0, 120)}`} /></Suspense>
-        <p className="dc-cap"><P t={view.caption.text} refs={view.caption.refs} /><Cite refs={view.caption.refs} /></p>
+        <p className="dc-cap"><P t={view.caption.text} refs={view.caption.refs} /><Cite refs={view.caption.refs} /></p><More v={view.caption} />
         <p className="dc-meta">{view.sourceDb} {view.sourceId} · {view.origin.replace(/-/g, " ")}{view.resolution ? ` · ${view.resolution}` : ""}{view.organism ? ` · ${view.organism}` : ""} · <SourceButton className="src-link" src={{ url: view.url, title: `${view.sourceDb} record ${view.sourceId}` }}>record</SourceButton> · {view.licence.split(";")[0].slice(0, 90)}</p>
+        {moving.includes(card.id) && <Suspense fallback={null}><MotionBlock id={card.id} /></Suspense>}
         <h3 className="dc-h3">The name</h3><p><P t={nm.short} /></p>
         <h3 className="dc-h3">Its journey</h3>
         <Claim c={card.journey.summary} />
         <Journey j={card.journey} />
-        {card.journey.correction?.text && <p className="dc-note"><b>Common belief, corrected.</b> <P t={card.journey.correction.text} refs={card.journey.correction.refs} /><Cite refs={card.journey.correction.refs} /></p>}
+        {card.journey.correction?.text && <p className="dc-note"><b>Common belief, corrected.</b> <P t={card.journey.correction.text} refs={card.journey.correction.refs} /><Cite refs={card.journey.correction.refs} /></p>}{card.journey.correction && <More v={card.journey.correction} />}
         <div className="dc-folds">
           <Fold title="The name, part by part" level={3}>
             <ul className="dc-list">{nm.parts.map((p, i) => <li key={i}><b>{p.part}</b>: <P t={p.meaning} refs={p.refs} /><Cite refs={p.refs} /></li>)}</ul>
@@ -115,7 +122,7 @@ export default function DeepCard({ card }) {
             {card.structure.notes?.map((c, i) => <Claim key={i} c={c} />)}
           </Fold>
           <Fold title="The journey in detail" level={3}>
-            {STAGES.filter((s) => card.journey.steps.some((x) => x.stage === s)).map((s) => <div key={s}><h4 className="dc-h4">{STAGE_LABEL[s]}</h4>{card.journey.steps.filter((x) => x.stage === s).map((x, i) => <p key={i}><P t={x.what} refs={x.refs} /><Cite refs={x.refs} /> <span className="dc-meta"><P t={[x.mover !== "none" && x.mover, x.time, x.species].filter(Boolean).join(" · ")} refs={x.refs} />{x.fraction && <> · <P t={x.fraction} refs={x.refs} /></>}</span></p>)}</div>)}
+            {STAGES.filter((s) => card.journey.steps.some((x) => x.stage === s)).map((s) => <div key={s}><h4 className="dc-h4">{STAGE_LABEL[s]}</h4>{card.journey.steps.filter((x) => x.stage === s).map((x, i) => <Fragment key={i}><p><P t={x.what} refs={x.refs} /><Cite refs={x.refs} /></p><p className="dc-meta"><P t={[x.mover !== "none" && x.mover, x.time, x.species].filter(Boolean).join(" · ")} refs={x.refs} />{x.fraction && <> · <P t={x.fraction} refs={x.refs} /></>}</p></Fragment>)}</div>)}
           </Fold>
           <Fold title="Proteins that grip it" meta={`${card.binders.items.length}`} level={3}>
             <Claim c={card.binders.note} />
@@ -135,21 +142,21 @@ export default function DeepCard({ card }) {
               </div>))}
           </Fold>
           <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>
-            <ul className="dc-list">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}<br /><T v={r.differs} refs={r.refs} /> <i><T v={r.changes} refs={r.refs} /></i><Cite refs={r.refs} />{page && page.id !== card.id && canSee(page.id) && <><br /><Link data-no-gloss to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></>}</li>; })}</ul>
+            <div className="dc-rels">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <div key={i} className="dc-rel"><p><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}</p><p><T v={r.differs} refs={r.refs} /></p><p><i><T v={r.changes} refs={r.refs} /></i><Cite refs={r.refs} /></p>{page && page.id !== card.id && canSee(page.id) && <p><Link data-no-gloss to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></p>}</div>; })}</div>
           </Fold>
           <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
             {un.items.map((u, i) => (
               <div key={i} className="dc-item"><h4 className="dc-h4">{u.title} {EVL[plain(u.evidence)] && <small className="dc-ev">{EVL[plain(u.evidence)]}</small>}</h4>
-                <p><T v={u.observation} refs={u.refs} /><Cite refs={u.refs} /></p><p className="dc-meta">Who was studied: <T v={u.who} refs={u.refs} /></p>
+                <p><T v={u.observation} refs={u.refs} /><Cite refs={u.refs} /></p><More v={u} /><p className="dc-meta">Who was studied: <T v={u.who} refs={u.refs} /></p>
                 {u.hypotheses?.map((h, k) => <p key={k}><b>Idea:</b> <T v={h.idea} refs={h.refs} /> <small>({plain(h.proposedBy)})</small><Cite refs={h.refs} /></p>)}
                 {u.wouldSettle && <p><b>What would settle it:</b> <T v={u.wouldSettle} refs={u.refs} /></p>}
               </div>))}
             {un.aiHypotheses?.length > 0 && <aside className="dc-ai"><h4 className="dc-h4">AI hypotheses <small>made by a model, not established facts</small></h4>
-              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b><T v={a.idea} /></b></p><p><i>How it was put together:</i> <T v={a.synthesis} /> <small>(joins {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")})</small></p><p><i>A test:</i> <T v={a.test} /></p><p><i>Why it may not have been tried:</i> <T v={a.whyNotTried} /></p></div>)}</aside>}
-            <p className="dc-meta">Where we looked: {un.searched.join(" ")}</p>
+              {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b><T v={a.idea} /></b></p><p><i>How it was put together:</i> <T v={a.synthesis} /> <small>(joins {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")})</small></p><More v={a} /><p><i>A test:</i> <T v={a.test} /></p><p><i>Why it may not have been tried:</i> <T v={a.whyNotTried} /></p></div>)}</aside>}
+            <p className="dc-meta">Where we looked:</p>{un.searched.map((s, i) => <p key={i} className="dc-meta">{s}</p>)}
           </Fold>
           <Fold title="Chemistry" level={3}>
-            <dl className="dc-dl">{Object.entries(ch).map(([k, v]) => k === "cooking" ? null : k === "stability" ? Object.entries(v).map(([kk, vv]) => <div key={kk}><dt>stability: {kk}</dt><dd><T v={vv} /></dd></div>) : <div key={k}><dt>{k}</dt><dd>{Array.isArray(v) ? v.map((x, i) => <div key={i}><T v={x} /></div>) : <T v={v} />}</dd></div>)}</dl>
+            <dl className="dc-dl">{Object.entries(ch).map(([k, v]) => k === "cooking" ? null : k === "stability" ? Object.entries(v).map(([kk, vv]) => <div key={kk}><dt>stability: {kk}</dt><dd><T v={vv} /></dd></div>) : <div key={k}><dt>{k}</dt><dd>{Array.isArray(v) ? v.map((x, i) => <div key={i}><T v={x} /></div>) : <T v={v} />}<More v={v} /></dd></div>)}</dl>
             {ch.cooking?.map((c, i) => <Claim key={i} c={c} />)}
           </Fold>
           <Fold title="Words used here" meta={`${card.glossary.length}`} level={3}>

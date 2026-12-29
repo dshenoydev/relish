@@ -67,15 +67,20 @@ export default function Calm() {
     else if (wasOpen.current) btn.current?.focus();
     wasOpen.current = open;
   }, [open]);
+  // The panel is one history entry: Back closes it (it does not leave the page), and closing it steps back over that entry.
+  const openPanel = () => { window.history.pushState({ ...window.history.state, rlCalm: 1 }, ""); setOpen(true); };
+  const closePanel = () => { if (window.history.state?.rlCalm) window.history.back(); else setOpen(false); };
   useEffect(() => {
-    const key = (ev) => { if (ev.key === "Escape") setOpen(false); };
-    document.addEventListener("keydown", key); return () => document.removeEventListener("keydown", key);
+    const key = (ev) => { if (ev.key === "Escape") closePanel(); };
+    const pop = () => { if (!window.history.state?.rlCalm) setOpen(false); };
+    document.addEventListener("keydown", key); window.addEventListener("popstate", pop);
+    return () => { document.removeEventListener("keydown", key); window.removeEventListener("popstate", pop); };
   }, []);
   const pick = (n) => { write("relish.calm", n); setLevel(n); if ((n > 0) !== isStill()) setStill(n > 0); };
   return (
     <div className="calm" data-no-gloss>
       {/* the button comes before the panel in the page order, so Tab from the button reaches the panel's controls */}
-      <button ref={btn} type="button" className="calm-btn" aria-label={open ? undefined : "Calm: I’m overstimulated"} aria-expanded={open} aria-controls={open ? "calm-panel" : undefined} onClick={() => setOpen(!open)}>{open ? "Close" : <><span className="calm-long">I’m overstimulated</span><span className="calm-short">Calm</span></>}</button>
+      <button ref={btn} type="button" className="calm-btn" aria-label={open ? undefined : "Calm: I’m overstimulated"} aria-expanded={open} aria-controls={open ? "calm-panel" : undefined} onClick={() => (open ? closePanel() : openPanel())}>{open ? "Close" : <><span className="calm-long">I’m overstimulated</span><span className="calm-short">Calm</span></>}</button>
       {level === 3 && <Focus />}
       {open && (
         <div id="calm-panel" ref={panel} className="calm-panel" role="dialog" aria-label="Make this page easier">

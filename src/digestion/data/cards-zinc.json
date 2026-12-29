@@ -1,0 +1,209 @@
+{
+ "id": "cards-zinc",
+ "title": "Zinc: follow-the-nutrient cards",
+ "line": "Cards for the zinc journey. Each card opens to its mechanism, its sources and, where it can be tested, a hypothesis with three controls.",
+ "safety": "Amounts here are described, not prescribed. People with kidney or heart conditions, diabetes, or on certain medicines (including some diuretics and blood-pressure drugs) should ask their clinician before changing zinc intake. No supplement advice. Symptoms: talk to a clinician.",
+ "note": "Quotes are from passages read by builder zn-journey. Read methods: FULL = the full open-access text was read; ABSTRACT = only the PubMed abstract was read; DATABASE RECORD = UniProt, RCSB PDB or AlphaFold record fields read.",
+ "licences": "Europe PMC open-access articles: each article's own licence (PMC10874324, PMC6722515; licence not checked in this pass). UniProt: CC BY 4.0. RCSB PDB: check its terms before reuse. USDA FoodData Central SR Legacy: US government work.",
+ "cards": [
+  {
+   "id": "zinc-food-matrix",
+   "title": "Food: what the zinc is bound to",
+   "line": "Zinc in food is mostly bound to protein, and to phytate in seeds. What is released in the gut decides how much can be taken up.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it is", "text": "Zinc is a metal ion, Zn2+, that food holds on to through its proteins and its phosphate-rich phytate. Zinc cannot be stored in significant amounts, so regular intake matters (PMC10874324, FULL).", "refs": ["pmc10874324"]},
+    {"heading": "What raises or lowers it", "text": "Putative promoters of absorption include amino acids released from protein digestion and citrate. Dietary phytates, casein and calcium can reduce bioavailability. Phytic acid forms insoluble complexes with zinc in the intestine (PMC10874324, FULL; the phytate mechanism is also stated in PMC6722515, FULL).", "refs": ["pmc10874324", "pmc6722515"]},
+    {"heading": "Our number", "text": "A cup of cooked lentils (198 g) holds 1.27 mg zinc per 100 g, so 2.51 mg per cup (USDA SR Legacy, FDC 172421). Whole milk holds 0.37 mg per 100 g, so 0.90 mg per 244 g glass (FDC 171265). Per serving, the lentil cup holds about 2.8 times the zinc of the milk glass (2.51 divided by 0.90).", "refs": ["usda-sr"]}
+   ],
+   "unknown": ["The share of food zinc that is phytate-bound in a lentil is not sourced in this pass."]
+  },
+  {
+   "id": "zinc-ion",
+   "title": "Zinc ion: a metal that wants a partner",
+   "line": "Zinc in the body is the ion Zn2+. Transporters move it in two families: ZIP raises cytosolic zinc, ZnT lowers it.",
+   "status": "established",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "Why this matters for transport", "text": "ZIP proteins transport zinc from the extracellular space and organelles into the cytoplasm, while ZnT proteins export intracellular zinc (PMC6722515, FULL). Which donor atoms hold the ion inside each protein is open: not read in this pass.", "refs": ["pmc6722515"]},
+    {"heading": "Free versus bound", "text": "During digestion zinc is released from food as free Zn2+ ions, which must then cross the gut wall through transporters (PMC6722515, FULL; the sentence is general and not specific to the stomach).", "refs": ["pmc6722515"]}
+   ]
+  },
+  {
+   "id": "zip4",
+   "title": "ZIP4 (SLC39A4): the door zinc comes through",
+   "line": "ZIP4 is the main zinc importer on the top of the small-intestine cell. It is a 647-residue membrane protein that pulls zinc in when cell zinc is low.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it does", "text": "ZIP4 is the predominant zinc transporter in enterocytes (the absorbing cells of the gut wall). Gene mutations in humans and knock-down experiments in mice both show that it mediates intestinal zinc absorption (PMC6722515, FULL). It is a selective uniporter: it moves Zn2+ into the cell down its gradient (UniProt Q6P5W5, DATABASE RECORD).", "refs": ["pmc6722515", "uniprot-q6p5w5"]},
+    {"heading": "How it is switched", "text": "ZIP4 is made more when cell zinc is low and pulled inside and destroyed when zinc is plentiful, by endocytosis and degradation (PMC6722515, FULL; the regulatory table in PMC10874324, FULL).", "refs": ["pmc6722515", "pmc10874324"]},
+    {"heading": "Where it sits", "text": "Highly expressed in kidney, small intestine, stomach, colon, jejunum and duodenum (UniProt Q6P5W5, DATABASE RECORD). Structure: no experimental entry was returned by an RCSB accession search for Q6P5W5 (searched 29 Dec 2026). A predicted AlphaFold model exists (AF-Q6P5W5-F1, average confidence 74.9 on a 0 to 100 scale). A prediction is not an experimental structure.", "refs": ["uniprot-q6p5w5", "alphafold-q6p5w5"]},
+    {"heading": "Mistake and what it looks like", "text": "Mutations in SLC39A4 cause acrodermatitis enteropathica, an inherited zinc deficiency that presents from birth (PMC10874324, FULL; PMID 26598882, ABSTRACT).", "refs": ["pmc10874324", "pmid26598882"]}
+   ],
+   "test": {
+    "hypothesis": "If ZIP4 is the main door for dietary zinc, then a cell that lacks ZIP4 takes up much less zinc from the medium than a cell that has it, and adding zinc to the medium changes uptake only in cells that have ZIP4.",
+    "procedure": "Grow intestinal cells (Caco-2, a human colon line that forms a gut-lining-like layer) with and without ZIP4 knocked down, expose each to the same radioactive zinc (zinc-67) for a fixed time, and count the zinc that enters.",
+    "controls": {
+      "untreated": {"what": "Cells with normal ZIP4, no zinc added beyond the medium", "why": "Sets the baseline uptake."},
+      "negative": {"what": "Cells with a scrambled small RNA (a sequence that matches no gene) in place of the ZIP4 knock-down", "why": "Shows that the knock-down procedure alone does not change uptake."},
+      "positive": {"what": "Cells starved of zinc with a chelator (a molecule that grabs zinc), which should raise ZIP4 and uptake", "why": "Shows the assay can detect a known increase."}
+    },
+    "readout": "Zinc-67 counted per milligram of cell protein after 30 to 60 minutes.",
+    "ifRight": "Knock-down cells take up clearly less zinc than controls, and the difference grows as medium zinc falls.",
+    "ifWrong": "Uptake is the same with and without ZIP4, which would mean another importer carries most of the flux.",
+    "cost": "About two to four weeks in a cell-culture lab, a few hundred pounds of reagents. Needs a lab; not a home test."
+   }
+  },
+  {
+   "id": "znt1",
+   "title": "ZnT1 (SLC30A1): the door zinc leaves by",
+   "line": "ZnT1 pumps zinc out of the top-side cell, into the blood. It is a 507-residue membrane protein.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it does", "text": "ZnT1 transports zinc ions from the enterocyte into the circulation (PMC10874324, FULL). It is a zinc:proton antiporter: it swaps one zinc ion for protons, moving zinc out against its gradient (UniProt Q9Y6M5, DATABASE RECORD). Its abundance at the basolateral surface (the side facing the blood) of the intestine, and severe deficiency from its mutations, point to a specific exit role (PMC6722515, FULL).", "refs": ["pmc10874324", "uniprot-q9y6m5", "pmc6722515"]},
+    {"heading": "Where it sits", "text": "Ubiquitous, most abundant in duodenum, jejunum and kidney. Plasma membrane (basolateral in epithelial cells, apical in pancreatic acinar cells) and vesicles (PMC10874324, FULL, the ZnT table).", "refs": ["pmc10874324"]},
+    {"heading": "Switched down by hepcidin", "text": "In Caco-2 cells, 1 micromolar hepcidin (the liver peptide that regulates iron) reduced ZnT1 protein by 75%, cut zinc export 26%, and raised cell retention 27%. The effect went through lysosomal degradation of ZnT1 (PMID 27655758, ABSTRACT; not full text).", "refs": ["pmid27655758"]},
+    {"heading": "Structure", "text": "Cryo-electron microscopy (a method that freezes a protein and images it with electrons) entries for human ZnT1 exist in the RCSB PDB, including 8XM6 (wild type without zinc, outward-facing) and 8XMA (with zinc, outward-facing). Twelve entries were returned for accession Q9Y6M5 (RCSB search, 29 Dec 2026).", "refs": ["rcsb-znt1"]}
+   ],
+   "test": {
+    "hypothesis": "If ZnT1 carries most zinc out of the enterocyte, then cells with ZnT1 knocked down retain more zinc and send less of it to the basolateral side than cells with ZnT1.",
+    "procedure": "In Caco-2 cells grown on a porous insert (apical side up, basolateral side down), knock down ZnT1 and load the apical side with zinc-67; measure zinc in the basolateral medium and inside the cells after a fixed time.",
+    "controls": {
+      "untreated": {"what": "Cells with normal ZnT1 and the same zinc load", "why": "Sets the baseline export."},
+      "negative": {"what": "Scrambled small-RNA knock-down", "why": "Shows the knock-down procedure alone does not change export."},
+      "positive": {"what": "Hepcidin 1 micromolar for 24 hours, which the Caco-2 study reports lowers ZnT1 by 75%", "why": "Shows the assay can detect a known drop in export."}
+    },
+    "readout": "Basolateral zinc-67 as a share of the apical load, and labile zinc in the cell with a fluorescent zinc dye.",
+    "ifRight": "ZnT1 knock-down lowers basolateral zinc and raises cell zinc, the same direction as hepcidin.",
+    "ifWrong": "Export is unchanged, so another exporter or the metallothionein store carries the zinc.",
+    "cost": "About three to four weeks in a cell lab. Needs a lab."
+   }
+  },
+  {
+   "id": "metallothionein",
+   "title": "Metallothionein: the zinc sponge inside the cell",
+   "line": "Metallothionein (MT) is a small protein, 61 residues in MT2A, full of cysteine, which grips zinc and other metals so they stay out of the way until needed.",
+   "status": "established",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "What it does", "text": "The zinc absorbed by enterocytes is either stored as metallothionein or pumped out by ZnT1 (PMC6722515, FULL). MTs have a high affinity for zinc and copper, a family of proteins expressed in most tissues (PMC10874324, FULL, the MT section).", "refs": ["pmc6722515", "pmc10874324"]},
+    {"heading": "How it grips", "text": "The protein has a high cysteine content and binds heavy metals through it (UniProt P02795, DATABASE RECORD, MT2A, 61 residues). Which cysteines hold each zinc is open: the structure was not read in this pass.", "refs": ["uniprot-p02795"]},
+    {"heading": "Measured change", "text": "In the Caco-2 study, hepcidin raised metallothionein mRNA by about 50% and lowered labile zinc (PMID 27655758, ABSTRACT).", "refs": ["pmid27655758"]}
+   ]
+  },
+  {
+   "id": "zinc-enzymes",
+   "title": "Zinc enzymes in the gut: a metal in the catalytic site",
+   "line": "Many digestive enzymes hold a zinc ion in their active site. Remove the zinc and the enzyme stops cutting.",
+   "status": "established",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "Mechanism", "text": "Carboxypeptidase A1 is a zinc enzyme (cofactor Zn2+) that releases the C-terminal amino acid of a protein chain (UniProt P15085, DATABASE RECORD, human, 419 residues; pancreas). The chemical step at the zinc is open: not read in this pass.", "refs": ["uniprot-p00730"]},
+    {"heading": "Pancreas", "text": "Zymogen granules (the storage packets in pancreatic cells that hold digestive enzymes) contain enzymes for digestion, and for many of them activity depends on zinc (PMC6722515, FULL). Alkaline phosphatase is a zinc-dependent enzyme (PMC10874324, FULL).", "refs": ["pmc6722515", "pmc10874324"]}
+   ]
+  },
+  {
+   "id": "zymogen-zinc",
+   "title": "Pancreas: zinc pumped into the juice",
+   "line": "The pancreas holds more zinc than most organs and sends some of it into the gut in its juice, roughly 2 mg per day by one estimate.",
+   "status": "established",
+   "evidence": "animal",
+   "sections": [
+    {"heading": "How it gets there", "text": "ZnT2 (zinc transporter 2) pumps zinc into zymogen granules, and its expression rises with zinc through the MTF-1 pathway (PMC6722515, FULL). ZnT2 is also found in the granules of the pancreas and the small intestine (PMC10874324, FULL, ZnT table).", "refs": ["pmc6722515", "pmc10874324"]},
+    {"heading": "How much", "text": "The review estimates that 1 to 2 mg per day of zinc enters the gut from the exocrine pancreas (PMC6722515, FULL, citing earlier work) and about 2 mg per day through pancreatic secretions, from a 2.5 litre daily juice volume (PMC6722515, FULL). These are estimates from animal and human tracer studies, not a measurement in every person.", "refs": ["pmc6722515"]},
+    {"heading": "Why it is part of control", "text": "Dietary zinc restriction lowers pancreatic zinc. Fecal zinc excretion is linked to dietary intake and to host zinc status, so the gut adjusts losses rather than absorption as the main lever (PMC6722515, FULL).", "refs": ["pmc6722515"]}
+   ],
+   "unknown": ["The 1 to 2 mg and 2 mg estimates are not measured in each person; the sources were not read end to end for the original tracer data."]
+  },
+  {
+   "id": "albumin-zinc",
+   "title": "Albumin: most of the zinc in blood rides on it",
+   "line": "Most zinc in the blood is carried by albumin, the most common blood protein, so it moves with the albumin rather than free in the water.",
+   "status": "open",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The share", "text": "The review states that 70% of zinc in circulation is bound to albumin (PMC10874324, FULL). UniProt states that albumin binds about 80% of all plasma zinc (UniProt P02768, DATABASE RECORD, citing PubMed 19021548). The two figures disagree. We have not resolved which is right, so the card shows both.", "refs": ["pmc10874324", "uniprot-p02768"]},
+    {"heading": "Length", "text": "Albumin is 609 residues including the signal peptide (UniProt P02768, DATABASE RECORD).", "refs": ["uniprot-p02768"]},
+    {"heading": "Where it goes", "text": "Plasma zinc, bound to albumin or free, is taken up by liver, bone marrow, testis, kidney, skin, heart, skeletal muscle and pancreas (PMC6722515, FULL, Figure 2 legend). Liver, bone marrow and testes release zinc into plasma when the body is short of it (PMC6722515, FULL).", "refs": ["pmc6722515"]}
+   ],
+   "unknown": ["The 70 versus 80 percent disagreement is open."]
+  },
+  {
+   "id": "zinc-stores",
+   "title": "Stores: muscle and bone hold most of the body's zinc",
+   "line": "Most of the body's zinc sits in muscle and bone, not in the blood. Those stores are slow to change.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Where it sits", "text": "The majority of body zinc is in skeletal muscle and bone (PMC10874324, FULL). Zinc is highest in muscle and bone, followed by liver (PMC6722515, FULL).", "refs": ["pmc10874324", "pmc6722515"]},
+    {"heading": "Why it matters for the journey", "text": "During deficiency, the body conserves zinc in heart, skeletal muscle, skin and kidney, and releases it from liver and bone marrow into plasma (PMC6722515, FULL, Figure 2 legend). So a stop at the store is a stop at a slow reservoir, not a delivery point.", "refs": ["pmc6722515"]}
+   ]
+  },
+  {
+   "id": "zinc-hyperzincuria",
+   "title": "Urine: zinc lost through the kidney",
+   "line": "The kidney returns most filtered zinc to the blood. When blood sugar is high, or some drugs act, more zinc is lost in urine.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What raises urine zinc", "text": "In diabetes, hyperglycaemia drives an osmotic diuresis (more urine from sugar in the kidney filter) and glycosuria, which raise urinary zinc. Some antidiabetic and antihypertensive medicines add to it (PMID 41514099, ABSTRACT; the zinc-diabetes review).", "refs": ["pmid41514099"]},
+    {"heading": "Medicines", "text": "Long-term use of distal-tube diuretics such as chlortalidone can cause significant zinc depletion through increased urinary zinc (PMC10874324, FULL). Angiotensin-converting enzyme inhibitors or angiotensin-receptor blockers may also cause zinc deficiency (PMC10874324, FULL).", "refs": ["pmc10874324"]},
+    {"heading": "Our numbers", "text": "Urine zinc amounts per day were not read in full in this pass. The diabetes review reports ratios (for example, 1.6 to 5 times higher in human type 1 diabetes), not absolute amounts.", "refs": ["pmid41514099"]}
+   ],
+   "unknown": ["Absolute urine zinc per day for a typical adult is not sourced in this pass."],
+   "test": {
+    "hypothesis": "If raised blood sugar drives urinary zinc loss, then in an animal model zinc loss in urine rises with glucose and falls when glucose is brought back down, with zinc intake held constant.",
+    "procedure": "Use a diabetic mouse model and a matched control; hold diet zinc constant; collect urine over 24 hours in metabolic cages; measure zinc; then lower blood glucose with insulin and collect again.",
+    "controls": {
+      "untreated": {"what": "Non-diabetic littermates on the same diet", "why": "Baseline urine zinc."},
+      "negative": {"what": "Diabetic mice given insulin before collection (sugar lowered, same disease)", "why": "Tests whether glucose, rather than diabetes itself, drives the loss."},
+      "positive": {"what": "Mice given a diuretic (raises urine volume) at a fixed dose", "why": "Shows the assay can detect increased urine zinc."}
+    },
+    "readout": "Zinc per 24 hours of urine, measured by atomic absorption spectroscopy (a method that measures metal atoms by light absorption).",
+    "ifRight": "Urine zinc falls when glucose is lowered, with diet zinc fixed.",
+    "ifWrong": "Urine zinc stays high after insulin, so diabetes itself or kidney damage carries the loss.",
+    "cost": "About six to eight weeks of animal work. Needs an animal facility; not a home test."
+   }
+  },
+  {
+   "id": "zinc-faecal-losses",
+   "title": "Faeces and other exits: where most zinc leaves",
+   "line": "Most zinc leaves the body in faeces, mainly from the gut secretions that were never absorbed.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Route", "text": "Zinc excretion is via faeces (predominantly), urine, sweat, menstrual flow and semen (PMC10874324, FULL).", "refs": ["pmc10874324"]},
+    {"heading": "Why faeces dominate", "text": "Enteric zinc is dietary zinc plus zinc from bile and pancreatic juice. Faecal excretion responds to dietary zinc and to host zinc status. In rats given radioactive zinc intravenously, about 80% of the zinc that appeared in the gut was in the small intestine (PMC6722515, FULL).", "refs": ["pmc6722515"]},
+    {"heading": "Amounts", "text": "Daily faecal, sweat and urine amounts were not read in full in this pass.", "refs": ["pmc6722515"]}
+   ],
+   "unknown": ["Daily faecal and sweat zinc amounts for adults are open in this pass."]
+  },
+  {
+   "id": "zinc-absorption-saturation",
+   "title": "Absorption at low intake: a carrier that saturates",
+   "line": "At low intake zinc is taken up by carriers that can be filled. At high intake, more zinc goes in, but a smaller share is taken up.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The rule", "text": "At intakes below about 9 mg per day, zinc absorption is mainly a saturable carrier process involving ZIP4 and ZnT1 (PMID 21462113, ABSTRACT). As dietary zinc rises, total absorbed zinc rises but the percentage falls (PMID 21462113, ABSTRACT).", "refs": ["pmid21462113"]},
+    {"heading": "Recommended amounts", "text": "Recommended intakes quoted in the diabetes review are 8 mg per day for adult women and 11 mg per day for adult men (PMID 41514099, ABSTRACT), and a review of recommendations gives a range from 7.4 to 15 mg per day across countries (PMC10874324, FULL). These are reference figures, not targets for an individual.", "refs": ["pmid41514099", "pmc10874324"]}
+   ],
+   "test": {
+    "hypothesis": "If zinc absorption at low intake is a carrier that can saturate, then percent absorbed falls as the dose rises, and the total absorbed plateaus at high doses.",
+    "procedure": "Give a fixed-size zinc-stable-isotope dose (a non-radioactive form) at three or more sizes to fasting volunteers, with a food-free water base; collect blood and urine label for several hours; calculate absorbed fraction.",
+    "controls": {
+      "untreated": {"what": "The lowest dose, to set the baseline percent absorbed", "why": "Gives the reference fraction."},
+      "negative": {"what": "A dose with a non-absorbable marker (a tracer that is not taken up), to measure background", "why": "Shows how much label is not absorbed."},
+      "positive": {"what": "A dose with a known enhancer such as citrate in the same water base", "why": "Shows the assay can detect a known increase."}
+    },
+    "readout": "Stable isotope enrichment in plasma and urine over 4 to 6 hours.",
+    "ifRight": "Percent absorbed falls with dose; total absorbed rises then flattens.",
+    "ifWrong": "Percent absorbed stays flat across doses, which would mean the carrier does not saturate in the range tested.",
+    "cost": "A human study with ethics approval; months and substantial funding. Needs a clinical unit. Not for an individual to try."
+   }
+  }
+ ]
+}

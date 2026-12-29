@@ -1,0 +1,438 @@
+{
+  "id": "zoom",
+  "title": "Zoom in",
+  "line": "From the whole rice grain down to the starch molecules inside one storage cell, and to the gene for granule-bound starch synthase 1 (GBSS1, also called Wx), the enzyme that builds amylose. Species: rice, Oryza sativa.",
+  "levels": [
+    {
+      "id": "whole",
+      "title": "Whole grain",
+      "line": "A rice grain is a caryopsis: one seed fused to the wall of its fruit, inside an inedible husk.",
+      "scale": "size not in our sources. Not to scale.",
+      "cards": ["z-grain"],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "tissue",
+      "title": "Bran or endosperm tissue",
+      "line": "Around the starchy core lie the brown bran layers; the core itself is the endosperm, which white rice is made of.",
+      "scale": "layer thickness not stated in the passages read. Not to scale.",
+      "cards": ["z-bran", "z-endosperm"],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "cell",
+      "title": "One starch cell",
+      "line": "Inside an endosperm cell, starch is built into granules within amyloplasts, plastids that specialise in storing starch.",
+      "scale": "granule size and granules per cell are not stated in the passages read (see what we do not know). Not to scale.",
+      "cards": ["z-starch-cell"],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "molecule",
+      "title": "Starch molecules",
+      "line": "In rice, starch granules are generally made of two glucose polymers: amylose and amylopectin.",
+      "scale": "chain length, given as degree of polymerization (DP, the number of glucose units in one chain), is not stated in the rice passages read.",
+      "cards": ["z-amylose", "z-amylopectin"],
+      "model": null,
+      "hotspots": [],
+      "molecules": [
+        {
+          "name": "Amylose",
+          "cid": null,
+          "card": "z-amylose",
+          "note": "No PubChem compound ID (CID) is cited in the rice sources read, so no 3D file is given."
+        },
+        {
+          "name": "Amylopectin",
+          "cid": null,
+          "card": "z-amylopectin",
+          "note": "No PubChem compound ID (CID) is cited in the rice sources read, so no 3D file is given."
+        }
+      ]
+    },
+    {
+      "id": "gene",
+      "title": "Gene: GBSS1 (Wx)",
+      "line": "One gene, GBSS1, also called Wx, makes granule-bound starch synthase 1. Its enzyme adds glucose units to amylose chains.",
+      "scale": "about 5.1 thousand bases on chromosome 6 (positions 1,922,742 to 1,927,857 on NC_089040.1, from the NCBI Gene record); 14 exons. Not to scale.",
+      "cards": ["z-gbss"],
+      "model": null,
+      "hotspots": [],
+      "genes": [
+        {
+          "symbol": "LOC4340018 (the record's official name; GBSS1 is an alias, with GBSSI, Wx and waxy)",
+          "ncbi": "4340018",
+          "chromosome": "6 (accession NC_089040.1, Oryza sativa Japonica Group)",
+          "does": "The record's description is granule-bound starch synthase 1, chloroplastic/amyloplastic-like. The enzyme adds glucose units to amylose chains; that role is stated in the 2026 FLO6 study (its methods say GBSS “catalyzes the transfer of glucose from adenosine 5′-diphosphate (ADP)–glucose to a starch primer (glucan)”), see the card. Species: rice.",
+          "card": "z-gbss"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "z-grain",
+      "title": "The whole grain: one seed inside a husk",
+      "line": "A rice grain is one seed, fused to its fruit wall, held inside an inedible husk.",
+      "more": [
+        "A caryopsis is a dry fruit in which one seed is fused with the wall of the ripened ovary, the flower part that becomes the fruit. The fused wall is the pericarp, the outer layer of the grain. This definition is general plant biology, not from a source we read.",
+        "The 2020 study says a rice caryopsis consists of pericarp, testa, aleurone, embryo and starchy endosperm. The testa is the seed coat, and the aleurone is a thin layer of cells just inside it.",
+        "The husk is the inedible case around the grain. It is removed to make brown rice. The husk's parts are on the anatomy page, not repeated here.",
+        "The anatomy page's caption says its drawings are simplified and show shapes, not measured sizes, so no size is given for the whole grain."
+      ],
+      "facts": [
+        {
+          "k": "Parts named by the 2020 study (listed, not put in order)",
+          "v": "pericarp, testa, aleurone, embryo, starchy endosperm",
+          "src": ["z-ultra20"]
+        },
+        {
+          "k": "Brown rice contains",
+          "v": "a bran layer (pericarp, seed coat and aleurone layer), embryo and endosperm",
+          "src": ["z-seed26"]
+        }
+      ],
+      "src": ["z-ultra20", "z-seed26"],
+      "links": ["z-bran", "z-endosperm", "z-starch-cell"]
+    },
+    {
+      "id": "z-bran",
+      "title": "Bran: the brown layers that milling removes",
+      "line": "Bran is the brown layers around the starchy core. In glutinous rice, one 2026 study finds fibre and minerals are mainly in it.",
+      "more": [
+        "The pericarp is the outer wall, the seed coat (testa) lies under it, and the aleurone is the layer of cells just inside the seed coat. The 2026 seed-imaging study treats these three as one bran layer when it describes brown rice.",
+        "Sources disagree about the edges of bran. The 2026 bran paper says rice bran is made of the germ, pericarp, aleurone and subaleurone layers, the subaleurone being the zone just under the aleurone. It also says bran is 5 to 8 per cent of all rice grains; that is the paper's own figure, and its source was not opened.",
+        "Bran is a by-product of milling, the process that polishes the grain. The 2026 milling study, on glutinous rice only, says dietary fibre, phenolic compounds, oryzanol, vitamins and minerals are mainly concentrated in the bran layer and decrease as the bran is removed during milling. Oryzanol is a plant compound found in rice bran."
+      ],
+      "facts": [
+        {
+          "k": "Share of all rice grains",
+          "v": "5 to 8 per cent (the 2026 bran paper's figure; its own source not opened)",
+          "src": ["z-bran26"]
+        },
+        {
+          "k": "Nutrients concentrated in bran (glutinous rice only)",
+          "v": "dietary fibre, phenolic compounds, oryzanol, vitamins and minerals; they fall as bran is removed",
+          "src": ["z-mill26"]
+        }
+      ],
+      "src": ["z-seed26", "z-bran26", "z-mill26"],
+      "links": ["z-grain", "z-endosperm", "z-starch-cell"]
+    },
+    {
+      "id": "z-endosperm",
+      "title": "Endosperm: the starchy core that white rice is made of",
+      "line": "The endosperm is the starchy core. White rice is the endosperm alone, because milling removes the bran and embryo.",
+      "more": [
+        "The endosperm stores food for the seedling; that is general definition. The 2020 study lists the starchy endosperm as one of the grain's five named parts, next to the pericarp, testa, aleurone and embryo.",
+        "The 2026 seed study's table, in its row for white rice, gives the definition “Husking and milling: all of the bran and embryo have been removed.” What is left is the endosperm.",
+        "The 2020 rice study says the innermost endosperm layer “was highly organized by polyhedral starch granule (SG)”, and that starch granules cluster into compound starch granules. That cluster step is covered on the starch cell card."
+      ],
+      "facts": [
+        {
+          "k": "Named parts of the caryopsis",
+          "v": "starchy endosperm, one of five named parts",
+          "src": ["z-ultra20"]
+        },
+        {
+          "k": "White rice (2026 table definition)",
+          "v": "all of the bran and embryo have been removed",
+          "src": ["z-seed26"]
+        }
+      ],
+      "src": ["z-ultra20", "z-seed26"],
+      "links": ["z-bran", "z-starch-cell", "z-grain"]
+    },
+    {
+      "id": "z-starch-cell",
+      "title": "A starch cell: granules inside amyloplasts",
+      "line": "In the endosperm, starch is built into granules inside amyloplasts, the plastids that store it.",
+      "more": [
+        "A plastid is a small compartment inside a plant cell with its own membranes; that is general biology. An amyloplast is a plastid that specialises in storing starch. The 2026 SBEIIb study says the rice enzyme SBEIIb (starch branching enzyme IIb) is essential for targeting it to the amyloplast, which it calls the site of starch biosynthesis (starch being made).",
+        "The 2020 study says starch granules “tightly clustered into compound starch granule” (CSG), a cluster of many granules packed together. The CSG shape was “polyhedral to spherical” (many-faced to round), and CSG sizes ran from 3.01 μm (Tulaipanji) to 23.65 μm (Ranjit). The size of a single granule, and how many a cell holds, are not stated in the passages we read.",
+        "Losing one gene that regulates starch synthesis changes the grain. The 2026 FLO6 study (FLO6 is Floury Endosperm 6) calls FLO6 “a non-enzymatic factor regulating starch synthesis”; loss of its function gives a floury endosperm, with “round and loosely packed starch granules” in its knockout grains, and reduced starch and amylose."
+      ],
+      "facts": [
+        {
+          "k": "Where starch is made",
+          "v": "in the amyloplast, the site of starch biosynthesis",
+          "src": ["z-sbe26"]
+        },
+        {
+          "k": "Granule shape in the cluster",
+          "v": "polyhedral to spherical (2020 study; quote stored on its source record)",
+          "src": ["z-ultra20"]
+        }
+      ],
+      "src": ["z-sbe26", "z-ultra20", "z-flo26"],
+      "links": ["z-endosperm", "z-amylose", "z-amylopectin", "z-gbss"]
+    },
+    {
+      "id": "z-amylose",
+      "title": "Amylose: the glucose chain that GBSS1 extends",
+      "line": "Amylose is one of the two starch molecules: a glucan, a chain of glucose units, that the GBSS1 enzyme extends.",
+      "more": [
+        "A glucose unit is one sugar ring. In amylose, neighbouring rings are joined by alpha-1,4 bonds, joints from carbon 1 of one ring to carbon 4 of the next. The chain then coils into a helix, a spiral like a spring. This is general biochemistry, not from a source we read.",
+        "The 2026 FLO6 study ties amylose to grain quality: loss of FLO6 function gives reduced starch and amylose content, and a floury endosperm. The study's amylose number for rice is not in the passage we read.",
+        "Amylose is one of the two starch molecules; its partner, amylopectin, is on the next card. The rice passages we read do not give how long amylose chains are, measured as degree of polymerization (DP, the number of glucose units in one chain)."
+      ],
+      "facts": [
+        {
+          "k": "Amylose content when FLO6 is lost",
+          "v": "reduced (no percentage read in the passage)",
+          "src": ["z-flo26"]
+        },
+        {
+          "k": "Share of starch (general statement in a rice paper, not measured for rice)",
+          "v": "amylose 0 to 30 per cent; amylopectin 70 per cent or more",
+          "src": ["z-ultra20"]
+        }
+      ],
+      "src": ["z-flo26", "z-ultra20"],
+      "links": ["z-amylopectin", "z-gbss", "z-starch-cell"]
+    },
+    {
+      "id": "z-amylopectin",
+      "title": "Amylopectin: the branched glucose molecule",
+      "line": "Amylopectin is the branched starch molecule; in rice, the enzyme SBEIIb makes its branch points.",
+      "more": [
+        "Branch points are made by alpha-1,6 bonds, which join carbon 6 of one glucose ring to the next chain, instead of carbon 4. The enzymes that make these branches are starch branching enzymes (general biochemistry). The 2026 SBEIIb study says that \"OsSBEIIb plays a central role in amylopectin biosynthesis by introducing α-1,6 branch points into glucan chains\".",
+        "The 2026 SBEIIb study calls targeting SBEIIb to the amyloplast \"essential\" and calls the amyloplast \"the site of starch biosynthesis\". That the branching therefore happens inside the amyloplast is our inference from those words, not a quote.",
+        "The 2020 rice study's figure for amylopectin, 70 per cent or more, is a general starch statement, not measured for rice (see the amylose card)."
+      ],
+      "facts": [
+        {
+          "k": "Amylopectin share of starch (not measured for rice)",
+          "v": "70 per cent or more (general starch statement in the 2020 rice study)",
+          "src": ["z-ultra20"]
+        }
+      ],
+      "src": ["z-sbe26", "z-ultra20"],
+      "links": ["z-amylose", "z-starch-cell", "z-gbss"]
+    },
+    {
+      "id": "z-gbss",
+      "title": "GBSS1 (Wx): the gene for the enzyme that builds amylose",
+      "line": "GBSS1, also called Wx, is the rice gene for granule-bound starch synthase 1, which adds glucose units to amylose chains while staying attached to the granule.",
+      "more": [
+        "A gene is a stretch of DNA that carries the instructions for one protein. An enzyme is a protein that speeds up one chemical reaction. The NCBI Gene record, ID 4340018, gives the official name LOC4340018. The symbol search for GBSS1 and for Wx both returned this record; GBSS1 is one of its aliases (other names).",
+        "Granule-bound means the enzyme stays attached to the starch granule while it works. The 2026 FLO6 study says FLO6 condensates “adhere to the surface of starch granules” and “are capable of recruiting GBSS1”, and that GBSS1 is “specifically functioning in grain amylose synthesis”.",
+        "The record places the gene on chromosome 6, positions 1,922,742 to 1,927,857, in 14 exons (the pieces of a gene that are kept in its message). The record gives no protein length and no summary text."
+      ],
+      "facts": [
+        {
+          "k": "Gene record",
+          "v": "ID 4340018; description granule-bound starch synthase 1, chloroplastic/amyloplastic-like; chromosome 6; NC_089040.1, 1922742 to 1927857; 14 exons; Oryza sativa Japonica Group",
+          "src": ["z-gene-gbss"]
+        }
+      ],
+      "src": ["z-gene-gbss", "z-flo26"],
+      "links": ["z-amylose", "z-amylopectin", "z-starch-cell"],
+      "test": {
+        "hypothesis": "Removing GBSS1 from rice endosperm lowers amylose in the starch, and the drop follows the amount of GBSS1 protein.",
+        "procedure": "Make a GBSS1 knockout (a line with the gene switched off by genome editing, a method for changing DNA at a chosen site) in one rice variety, and keep the unedited parent. Grow both in the same field plots. Harvest mature grains, extract starch from at least five plants per line, and measure amylose by an iodine-binding assay (iodine turns amylose blue, and the colour is read as amylose content).",
+        "controls": {
+          "untreated": {
+            "what": "The unedited parent line, grown in the same plots.",
+            "why": "It is the baseline amylose level that the knockout is compared with."
+          },
+          "negative": {
+            "what": "A line put through the same transformation step with an empty construct (the DNA carrier without the editing tool).",
+            "why": "It shows the transformation step by itself does not lower amylose."
+          },
+          "positive": {
+            "what": "A known amylose-free rice line, such as a waxy reference line that breeders use (general practice; not from a source read here).",
+            "why": "It should read near zero. If it does not, the amylose assay is not measuring what we think."
+          }
+        },
+        "readout": "Amylose as a percentage of starch in each grain sample, and GBSS1 protein level by protein blot (a test that detects the protein with antibodies).",
+        "ifRight": "Amylose falls to near zero in the knockout, while the parent and empty-construct lines stay high.",
+        "ifWrong": "Amylose stays high in the knockout, which would mean another enzyme makes it, or that the assay is wrong.",
+        "cost": "One genome-edited rice line, one growing season in plots or a greenhouse, a protein blot and an iodine assay. Rough estimate: several months. Not sourced; our estimate."
+      }
+    }
+  ],
+  "terms": {
+    "caryopsis": "A dry fruit in which one seed is fused to the wall of its fruit. A rice grain is a caryopsis.",
+    "husk": "The inedible outer case around a rice grain. It is removed to make brown rice.",
+    "pericarp": "The outer layer of the grain: the wall of the ovary, fused to the seed.",
+    "testa": "The seed coat, the layer under the pericarp.",
+    "aleurone": "The layer of cells just inside the seed coat, filled with lipid bodies and protein bodies.",
+    "embryo": "The young plant inside the seed. It is removed in white rice.",
+    "endosperm": "The starchy tissue that stores food for the seedling. White rice is made of it.",
+    "bran": "The brown layers around the starchy core. Milling removes them.",
+    "subaleurone": "The zone just under the aleurone. Sources disagree whether it belongs to the bran or the endosperm.",
+    "by-product": "A material left over from making something else, here the bran from milling.",
+    "milling": "Polishing the grain to remove its outer layers, leaving white rice.",
+    "fibre": "Plant material the human gut does not digest.",
+    "oryzanol": "A plant compound found in rice bran, along with fibre and vitamins.",
+    "NCBI": "The National Center for Biotechnology Information, a US government database of genes and sequences.",
+    "plastid": "A small compartment inside a plant cell with its own membranes.",
+    "amyloplast": "A plastid that specialises in making and storing starch.",
+    "starch granule": "A compact grain of starch, built inside a plastid.",
+    "compound starch granule": "A cluster of many starch granules packed together.",
+    "starch biosynthesis": "The making of starch from sugar, inside a plant cell.",
+    "SBEIIb": "Starch branching enzyme IIb, a rice enzyme that helps make the branch points of starch.",
+    "FLO6": "Floury Endosperm 6, a rice gene. Losing it gives a floury, loosely packed endosperm.",
+    "floury": "Describes the floury endosperm: loosely packed starch granules, with less starch and amylose in the FLO6 study's knockout grains.",
+    "glucose": "A simple sugar. Starch is a chain of glucose units.",
+    "amylose": "A glucan, a chain of glucose units; one of the two main starch molecules.",
+    "amylopectin": "The branched starch molecule. In rice, the enzyme SBEIIb makes its branch points.",
+    "alpha-1,4 bond": "The joint between carbon 1 of one glucose ring and carbon 4 of the next, which makes a straight chain.",
+    "alpha-1,6 bond": "The joint at carbon 6 of a glucose ring, which makes a branch point.",
+    "helix": "A spiral, like a spring.",
+    "degree of polymerization": "The number of glucose units in one chain. Written DP.",
+    "DP": "Degree of polymerization: the number of glucose units in one chain.",
+    "enzyme": "A protein that speeds up one chemical reaction.",
+    "gene": "A stretch of DNA that carries the instructions for one protein.",
+    "GBSS1": "Granule-bound starch synthase 1, the enzyme that adds glucose units to make amylose.",
+    "granule-bound": "Attached to the starch granule. Describes where the GBSS1 enzyme stays while it works.",
+    "Wx": "The rice gene symbol for the waxy locus, the same gene as GBSS1 in this record.",
+    "waxy": "A name for the rice gene that makes amylose. It is also an alias in the NCBI record.",
+    "chromosome": "One of the long DNA molecules that carry a genome.",
+    "exon": "A piece of a gene that is kept in its finished message.",
+    "knockout": "A line in which a gene has been switched off, usually by editing its DNA.",
+    "genome editing": "Changing DNA at a chosen site with a molecular tool.",
+    "empty construct": "A DNA carrier with no editing piece in it. It is the negative control for a transformation.",
+    "transformation": "Adding new DNA to a cell or plant, and growing it into a line.",
+    "iodine": "A chemical that turns amylose blue, used to estimate it.",
+    "protein blot": "A test that detects a protein with antibodies, so its amount can be seen.",
+    "DNA": "Deoxyribonucleic acid, the molecule that carries genetic instructions."
+  },
+  "sources": {
+    "z-ultra20": {
+      "label": "2020 study, Assessment of Genetic Heritability in Rice Breeding Lines Based on Morphological Traits and Caryopsis Ultrastructure, Scientific Reports (doi 10.1038/s41598-020-63976-8)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7210993/",
+      "type": "paper",
+      "year": 2020,
+      "read": "PART",
+      "quote": "Rice caryopsis consists of pericarp, testa, aleurone, embryo and starchy endosperm. … The innermost endosperm layer (EL) was compact without intracellular voids. The EL was highly organized by polyhedral starch granule (SG) … Compound starch granules (CSG) size varies from smallest (3.01 μm in Tulaipanji) to largest in Ranjit (23.65 μm) … Shape of the CSG was polyhedral to spherical with different size (5.64 μm to 16.50 μm) … Generally starch granules are consisting of amylose (0–30%) and amylopectin (70% or more than 70%)."
+    },
+    "z-seed26": {
+      "label": "2026 study, Simultaneous Quantification of Multiple Quality Traits Hidden in Living White/Pigmented Rice Seeds Both at 2D and 3D Level, Plants (doi 10.3390/plants15203123)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13708598/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Brown rice is composed of a bran layer (pericarp, seed coat and aleurone layer), embryo and endosperm. … Husking and milling: all of the bran and embryo have been removed"
+    },
+    "z-bran26": {
+      "label": "2026 study, Effects of rice bran milling fractions on the eating quality, starch digestion properties, and flavor characteristics of steamed bread, Food Chemistry: X (doi 10.1016/j.fochx.2026.104177)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13382036/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Rice bran, which accounts for 5–8% of all rice grains and consists of the germ, pericarp, aleurone, and subaleurone layers, is a major by-product obtained during rice milling."
+    },
+    "z-mill26": {
+      "label": "2026 study, Exploring an appropriate degree of milling for glutinous rice through LASSO-assisted multivariate quality evaluation, Food Chemistry: X (doi 10.1016/j.fochx.2026.104852)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13849137/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "dietary fiber, phenolic compounds, oryzanol, vitamins, and minerals are mainly concentrated in the bran layer and decrease as the bran is removed during milling"
+    },
+    "z-flo26": {
+      "label": "2026 study, Differential condensation of FLO6 influences grain amylose synthesis in rice, Science Advances (doi 10.1126/sciadv.aec8768)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13475482/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Loss of FLO6 function results in a floury endosperm phenotype, characterized by reduced starch and amylose content … with GBSS1 specifically functioning in grain amylose synthesis … condensates that adhere to the surface of starch granules, and these condensates are capable of recruiting GBSS1"
+    },
+    "z-sbe26": {
+      "label": "2026 study, Genome editing of OsSBEIIb rewires starch architecture to lower predicted glycemic index and enhance protein quality in rice endosperm, Current Research in Food Science (doi 10.1016/j.crfs.2026.101513)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453489/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "essential for targeting SBEIIb to the amyloplast, the site of starch biosynthesis"
+    },
+    "z-gene-gbss": {
+      "label": "NCBI Gene record 4340018, Oryza sativa Japonica Group (taxid 39947); found by symbol search GBSS1[sym] AND Oryza sativa[Organism] (1 record). Wx[sym] and Waxy[sym] returned the same ID; GBSS[sym] AND Oryza sativa[Organism] returned 0. Cached as D:/scratch/relish-anatomy/rice/esummary-gene-4340018.json",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/4340018",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"name\": \"LOC4340018\", \"description\": \"granule-bound starch synthase 1, chloroplastic/amyloplastic-like\", \"otheraliases\": \"OSNPB_060133000, 134P10.7, GBSS-I, GBSS1, GBSSI, OsGBSS1, WX-mq, WX1, WX1-1, Wx, Wx-b, Wx-oz, waxy\", \"chromosome\": \"6\", \"genomicinfo\": [{\"chrloc\": \"6\", \"chraccver\": \"NC_089040.1\", \"chrstart\": 1922742, \"chrstop\": 1927857, \"exoncount\": 14}]"
+    }
+  },
+  "unknown": [
+    "Single-granule size and granules per cell in rice endosperm: not stated in the passages read. Compound granule sizes are given by the 2020 study (see the starch-cell card).",
+    "Shape of single starch granules (not clusters): not stated in the passages read.",
+    "Subaleurone: the 2026 bran paper counts it in the bran; the endosperm is described as having a protein-rich outer zone. The sources disagree and the stored quotes do not settle it.",
+    "The 2026 FLO6 study was read by keyword passages (read PART), not end to end. Its GBSS1 sentences are quoted; other passages of the study were not read.",
+    "Amylose and amylopectin shares measured in rice: not in the passages read. The 2020 study's 0 to 30 per cent and 70 per cent or more is a general starch statement.",
+    "Amylose chain length (DP) in rice: not read.",
+    "PubChem compound IDs (CIDs) for amylose and amylopectin: none cited in any rice source read, so no 3D molecule file was made.",
+    "The husk's parts (lemma and palea) are on the anatomy page and are not in a stored quote for this ladder.",
+    "The NCBI Gene record's official name is LOC4340018, and its summary field is empty. Protein length is not in the record. The record was read once (esummary, fetched 2026-12-29); the full gene page was not opened.",
+    "The waxy name's origin (the waxy look of the grain) is general knowledge and was not read in any source here.",
+    "The 2026 FLO6 study's amylose figure and sample counts were not read; the passage read gives only the reduced-amylose direction."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC open-access full text, keyword passages read (PART) in the anatomy unit: PMC13708598, PMC7210993, PMC13382036, PMC13849137, PMC13475482, PMC13453489. Quotes were copied from anatomy.json source records, and in the fix unit each quoted passage was located in the saved full-text XML under D:/scratch/relish-anatomy/fetch/rice/. The papers were not read end to end, so the read method stays PART."
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "NCBI Gene (E-utilities, esearch then esummary, tool name relish-anatomy, cached in D:/scratch/relish-anatomy/rice/): GBSS1[sym] AND Oryza sativa[Organism] returned 1 record (ID 4340018); Wx[sym], Waxy[sym] and GBSSI[sym] returned the same ID; GBSS[sym] AND Oryza sativa[Organism] returned 0 (searched and empty). PubChem for amylose and amylopectin: not searched, because no CID is cited in any rice source read."
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "extension",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
+  ]
+}

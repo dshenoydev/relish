@@ -75,6 +75,7 @@ export const sfx = {
   pop: (pitch = 0) => tone(520 + pitch * 60, { dur: 0.09, type: "triangle", slide: 240 }),
   tap: () => tone(330, { dur: 0.05, type: "square", gain: 0.05 }),
   good: () => { tone(660, { dur: 0.1, type: "triangle" }); tone(880, { dur: 0.14, type: "triangle", delay: 0.08 }); },
+  thud: () => tone(96, { dur: 0.22, type: "sine", gain: 0.16, slide: -44 }),
   bad: () => tone(220, { dur: 0.18, type: "sawtooth", gain: 0.05, slide: -80 }),
   whoosh: () => tone(900, { dur: 0.22, type: "sine", gain: 0.05, slide: -700 }),
   win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, { dur: 0.18, type: "triangle", delay: i * 0.09 })),

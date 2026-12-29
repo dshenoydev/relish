@@ -1,0 +1,756 @@
+{
+  "id": "zoom",
+  "title": "Zoom in",
+  "line": "From the whole wheat kernel down to the Wx gene that helps make its starch. Species: wheat, Triticum aestivum (bread wheat); where a claim comes from another species, the card names it.",
+  "levels": [
+    {
+      "id": "whole",
+      "title": "Whole kernel",
+      "line": "A wheat kernel is a caryopsis: a dry fruit that holds one seed, with fruit-wall layers around the starchy core.",
+      "scale": "Size not in the passages we read. Not to scale.",
+      "cards": [
+        "z-kernel"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "tissue",
+      "title": "Bran or endosperm tissue",
+      "line": "Around the starchy core lie the bran layers, which milling removes. The core is the endosperm, the storage tissue of the seed.",
+      "scale": "Layer thickness not in the passages we read. Not to scale.",
+      "cards": [
+        "z-bran",
+        "z-endosperm"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "cell",
+      "title": "Starch and protein inside one cell",
+      "line": "Inside endosperm cells, starch is packed into granules within amyloplasts, and in some tissue the granules sit in a protein matrix.",
+      "scale": "Granule size and number per cell are not in the passages we read (see what we do not know). Not to scale.",
+      "cards": [
+        "z-starch-cell",
+        "z-gluten-network"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "molecule",
+      "title": "Starch and gluten molecules",
+      "line": "Starch is made of two glucose polymers, amylose and amylopectin. Gluten is made of gliadins and glutenins.",
+      "scale": "Not to scale. Chain lengths (degree of polymerization, DP) are not in the passages we read.",
+      "cards": [
+        "z-amylose",
+        "z-gliadin-glutenin"
+      ],
+      "model": null,
+      "hotspots": [],
+      "molecules": [
+        {
+          "name": "Amylose",
+          "cid": null,
+          "card": "z-amylose",
+          "note": "Not looked up in PubChem in this unit, so no compound ID (CID) is given and no 3D file is made."
+        },
+        {
+          "name": "Amylopectin",
+          "cid": null,
+          "card": "z-amylose",
+          "note": "Not looked up in PubChem in this unit, so no compound ID (CID) is given and no 3D file is made."
+        },
+        {
+          "name": "Glutenin polymer",
+          "cid": null,
+          "card": "z-gliadin-glutenin",
+          "note": "A protein polymer, not a single compound; PubChem not searched in this unit, so no compound ID (CID) and no 3D file."
+        }
+      ]
+    },
+    {
+      "id": "gene",
+      "title": "Gene: Wx (granule-bound starch synthase)",
+      "line": "Symbol search for Wx in bread wheat (Triticum aestivum) returned three NCBI Gene records; none is chosen here. All three are described as granule-bound starch synthase 1, an enzyme that adds glucose units to starch chains.",
+      "scale": "About 3.9 to 4.2 thousand bases per record, from the record positions. Not to scale.",
+      "cards": [
+        "z-wx"
+      ],
+      "model": null,
+      "hotspots": [],
+      "genes": [
+        {
+          "symbol": "Wx (record aliases: Wx-A1, waxy-A); official name LOC543395",
+          "ncbi": "543395",
+          "chromosome": "7A (NC_057812.1), 38,008,715 to 38,012,859",
+          "does": "Described as granule-bound starch synthase 1, a starch-making enzyme.",
+          "card": "z-wx"
+        },
+        {
+          "symbol": "LOC100037526 (record aliases include Wx and waxy-B)",
+          "ncbi": "100037526",
+          "chromosome": "4A (NC_057803.1), 690,270,386 to 690,266,525 (the record lists start above stop)",
+          "does": "Granule-bound starch synthase, a starch-making enzyme. Its record description lacks the words '-like' that the other two carry.",
+          "card": "z-wx"
+        },
+        {
+          "symbol": "LOC543484 (record aliases include Wx-D1 and waxy-D)",
+          "ncbi": "543484",
+          "chromosome": "7D (NC_057814.1), 37,363,626 to 37,359,445 (the record lists start above stop)",
+          "does": "Granule-bound starch synthase, a starch-making enzyme. The record lists its start position above its stop position.",
+          "card": "z-wx"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "z-kernel",
+      "title": "The whole kernel: one seed inside fruit-wall layers",
+      "line": "A wheat kernel is a caryopsis: a dry fruit that holds one seed, wrapped in layers that milling later separates.",
+      "more": [
+        "A caryopsis is a dry fruit with one seed. The 2025 imaging study says the wheat grain is \"a caryopsis, a dry fruit containing a unique seed\". Its parts are an embryo (the young plant), a storage tissue called endosperm, and outer tissues it names as the nucellar epidermis, testa and pericarp.",
+        "The pericarp is the fruit wall, the outer layer of the grain. The testa is the seed coat. The 2025 fracture study lists four bran layers: pericarp, testa, nucellar layer and aleurone layer. Milling separates the bran layers from the endosperm: the 2025 fracture study refers to \"the efficient separation of endosperm from bran layers\".",
+        "The sources read do not give the size of a kernel, so this card has no size. The joining of the seed coat to the fruit wall is general plant biology, not a detail the passages read describe."
+      ],
+      "facts": [
+        {
+          "k": "Kernel type",
+          "v": "caryopsis: a dry fruit containing a unique seed",
+          "src": [
+            "z-bot25"
+          ]
+        },
+        {
+          "k": "Parts the 2025 imaging study names",
+          "v": "embryo; endosperm; outer tissues: nucellar epidermis, testa, pericarp",
+          "src": [
+            "z-bot25"
+          ]
+        },
+        {
+          "k": "Bran layers the 2025 fracture study lists",
+          "v": "pericarp, testa, nucellar layer, aleurone layer",
+          "src": [
+            "z-bran25"
+          ]
+        }
+      ],
+      "src": [
+        "z-bot25",
+        "z-bran25",
+        "z-bran25b"
+      ],
+      "links": [
+        "z-bran",
+        "z-endosperm",
+        "z-starch-cell"
+      ]
+    },
+    {
+      "id": "z-bran",
+      "title": "Bran: the outer layers that milling removes",
+      "line": "Bran is the set of outer layers that milling separates from the starchy core. The aleurone, one of those layers, can act as a line along which kernels crack.",
+      "more": [
+        "Milling is the process of grinding the grain and separating its parts. The 2025 fracture study refers to \"the efficient separation of endosperm from bran layers\", which is the job milling does.",
+        "The aleurone is one of the four bran layers the 2025 fracture study lists. The 2025 fracture study says the aleurone layer \"though nutritionally valuable, can act as a fracture boundary during milling\". A fracture boundary is a line where a crack tends to run.",
+        "The pericarp, the fruit wall, is the outermost bran layer. Its named cell types, epidermis, hypodermis and cross and tube cells, are listed by the study; the passages read do not describe their shapes."
+      ],
+      "facts": [
+        {
+          "k": "Bran layers, in the order the 2025 fracture study gives",
+          "v": "pericarp (with epidermis, hypodermis, cross and tube cells), testa, nucellar layer, aleurone layer",
+          "src": [
+            "z-bran25"
+          ]
+        },
+        {
+          "k": "Purpose of milling, in the study's words",
+          "v": "the efficient separation of endosperm from bran layers",
+          "src": [
+            "z-bran25b"
+          ]
+        },
+        {
+          "k": "Aleurone during milling",
+          "v": "can act as a fracture boundary",
+          "src": [
+            "z-bran25c"
+          ]
+        }
+      ],
+      "src": [
+        "z-bran25",
+        "z-bran25b",
+        "z-bran25c"
+      ],
+      "links": [
+        "z-kernel",
+        "z-endosperm",
+        "z-starch-cell"
+      ]
+    },
+    {
+      "id": "z-endosperm",
+      "title": "Endosperm: the starchy core",
+      "line": "The endosperm is the storage tissue of the seed: the starchy core inside the bran.",
+      "more": [
+        "The 2025 imaging study calls the endosperm \"a storage tissue named endosperm\". A storage tissue keeps food reserves that the young plant uses when it starts to grow.",
+        "The 2025 spatial transcriptomics study reads which genes are active at each spot on a thin slice of tissue. It sorted the developing seed into named zones: the sub-aleurone (the layer just under the aleurone), the central endosperm, the inner endosperm and the transfer cells.",
+        "A transfer cell has extra wall folds that help move sugar across its membrane; that is general biology, not from the paper.",
+        "The 2026 endosperm study says: \"Some starch granules in native endosperm tissue are initially embedded within a continuous protein matrix or trapped inside composite fragments.\" It does not name gluten in that sentence, so this card does not assume the matrix is gluten."
+      ],
+      "facts": [
+        {
+          "k": "Zones the 2025 spatial study names",
+          "v": "sub-aleurone, central endosperm, inner endosperm, transfer cells",
+          "src": [
+            "z-spat25"
+          ]
+        },
+        {
+          "k": "Starch and protein, in the 2026 endosperm study's words",
+          "v": "starch granules embedded in a continuous protein matrix, or trapped in composite fragments",
+          "src": [
+            "z-endo26"
+          ]
+        }
+      ],
+      "src": [
+        "z-spat25",
+        "z-endo26",
+        "z-bot25"
+      ],
+      "links": [
+        "z-bran",
+        "z-starch-cell",
+        "z-gluten-network",
+        "z-kernel"
+      ]
+    },
+    {
+      "id": "z-starch-cell",
+      "title": "Starch granules inside amyloplasts",
+      "line": "Starch is built into granules inside amyloplasts, the plastids that store it. The first large granules form about 4 to 6 days after flowering.",
+      "more": [
+        "A plastid is a small compartment inside a plant cell, with its own membranes (general biology). The 2026 Science Advances study says the starch polymers \"assemble into insoluble, semicrystalline starch granules in plastids\". Insoluble means it does not dissolve in water. Semicrystalline means part of it packs in ordered rows.",
+        "The study says the first granules form \"approximately 4 to 6 days after flowering (DAF) in the main body of the amyloplast, which produces large, lenticular A-type granules\". Lenticular means shaped like a lens. Days after flowering (DAF) counts from the day the flower opened.",
+        "The second kind, small round granules, are \"B-type granules, which are small and spherical\". The grain-size numbers and the count of granules per cell are in figures the passages read did not give (see what we do not know)."
+      ],
+      "facts": [
+        {
+          "k": "Two granule types",
+          "v": "A-type: large and lens-shaped; B-type: small and spherical",
+          "src": [
+            "z-starch26",
+            "z-starch26b"
+          ]
+        },
+        {
+          "k": "Where starch is made",
+          "v": "in the amyloplast, the plastid that stores it",
+          "src": [
+            "z-starch26"
+          ]
+        },
+        {
+          "k": "Timing of the first granules (2026 study)",
+          "v": "about 4 to 6 days after flowering (DAF)",
+          "src": [
+            "z-starch26"
+          ]
+        }
+      ],
+      "src": [
+        "z-starch26",
+        "z-starch26b",
+        "z-starch26c",
+        "z-endo26"
+      ],
+      "links": [
+        "z-endosperm",
+        "z-gluten-network",
+        "z-amylose",
+        "z-wx"
+      ]
+    },
+    {
+      "id": "z-gluten-network",
+      "title": "The gluten network: protein around the starch",
+      "line": "Gluten is wheat's main storage protein. It gives dough elastic extensibility (its stretch); its two protein families are gliadins and glutenins.",
+      "more": [
+        "The 2024 study calls gluten \"the main storage protein of wheat grains\", and says it \"endows elastic extensibility to dough\". A storage protein is a protein the seed keeps as a food reserve.",
+        "The 2022 study says \"gluten proteins (i.e. gliadins and glutenins) confer the unique viscoelastic properties of wheat dough\". The abbreviation i.e. means \"that is\". Viscoelastic means the dough both stretches like a solid and flows like a liquid.",
+        "The 2024 study describes \"a glutenin polymer linked by disulfide bonds\". A disulfide bond is a bridge between two sulfur atoms, which holds protein chains together. Inside the living seed, starch granules sit in the protein matrix in some tissue (see the starch card).",
+        "Mixing flour with water is what turns the proteins into the network; that is general cereal chemistry, not from a source read here."
+      ],
+      "facts": [
+        {
+          "k": "Main storage protein",
+          "v": "gluten, in the 2024 study's words",
+          "src": [
+            "z-glut24"
+          ]
+        },
+        {
+          "k": "Two families that make the network",
+          "v": "gliadins and glutenins",
+          "src": [
+            "z-glia22"
+          ]
+        },
+        {
+          "k": "Network bond",
+          "v": "a glutenin polymer linked by disulfide bonds",
+          "src": [
+            "z-glut24b"
+          ]
+        }
+      ],
+      "src": [
+        "z-glut24",
+        "z-glut24b",
+        "z-glia22",
+        "z-endo26"
+      ],
+      "links": [
+        "z-starch-cell",
+        "z-gliadin-glutenin",
+        "z-endosperm"
+      ]
+    },
+    {
+      "id": "z-amylose",
+      "title": "Amylose and amylopectin: two glucose polymers",
+      "line": "Starch is made of two glucose polymers: amylose and amylopectin.",
+      "more": [
+        "A glucose unit is one sugar ring. The 2026 Science Advances study says starch \"is synthesized by plants and composed of amylose and amylopectin, which are glucose polymers\". A polymer is a long chain of repeating units; here the unit is glucose.",
+        "Neighbouring glucose rings join by alpha-1,4 bonds, which link carbon 1 of one ring to carbon 4 of the next. That makes a straight chain that coils into a helix, a spiral like a spring. Branch points use alpha-1,6 bonds at carbon 6 (general biochemistry, not from a source read here).",
+        "Amylose content differs between wheat cultivars. A 2026 grain-filling study reports \"cultivar-specific differences in protein fractions, amylose content, starch granule characteristics, and starch structure became increasingly evident during development\". The sources read give no share of amylose in wheat starch and no chain length (see what we do not know)."
+      ],
+      "facts": [
+        {
+          "k": "Starch composition",
+          "v": "amylose and amylopectin, which are glucose polymers",
+          "src": [
+            "z-starch26c"
+          ]
+        },
+        {
+          "k": "Amylose content",
+          "v": "differs between cultivars during grain filling; no percentage in the passage read",
+          "src": [
+            "z-foods26"
+          ]
+        }
+      ],
+      "src": [
+        "z-starch26c",
+        "z-foods26"
+      ],
+      "links": [
+        "z-gliadin-glutenin",
+        "z-starch-cell",
+        "z-wx"
+      ]
+    },
+    {
+      "id": "z-gliadin-glutenin",
+      "title": "Gliadins and glutenins: the protein molecules of gluten",
+      "line": "Gluten is built from two protein families, gliadins and glutenins. Glutenins link into very large polymers.",
+      "more": [
+        "The 2022 study names the two families, gliadins and glutenins (its quote is on the gluten card). Both are gluten proteins that give dough its stretch and its flow.",
+        "The 2024 study says the gluten matrix is \"virtually the largest protein molecule in nature, which is a glutenin polymer linked by disulfide bonds\". Here a polymer means many glutenin units joined end to end by disulfide bonds. The study gives no molecular weight in the sentence we read.",
+        "The sources read do not give the size, sequence or count of gliadin molecules, so this card says nothing about them beyond their family name (see what we do not know)."
+      ],
+      "facts": [
+        {
+          "k": "Families",
+          "v": "gliadins and glutenins",
+          "src": [
+            "z-glia22"
+          ]
+        },
+        {
+          "k": "Glutenin polymer, in the 2024 study's words",
+          "v": "virtually the largest protein molecule in nature",
+          "src": [
+            "z-glut24b"
+          ]
+        }
+      ],
+      "src": [
+        "z-glia22",
+        "z-glut24b"
+      ],
+      "links": [
+        "z-gluten-network",
+        "z-amylose",
+        "z-starch-cell"
+      ]
+    },
+    {
+      "id": "z-wx",
+      "title": "Wx: the gene for granule-bound starch synthase",
+      "line": "Wx encodes granule-bound starch synthase, the enzyme that adds glucose units to starch chains. A symbol search for Wx in bread wheat returned three NCBI Gene records (chromosomes 7A, 4A and 7D); none is chosen here.",
+      "more": [
+        "A gene is a stretch of DNA that carries the instructions for one protein. An enzyme is a protein that speeds up one chemical reaction. Granule-bound means the enzyme stays attached to the starch granule while it works.",
+        "A symbol search of the NCBI Gene database for Wx in Triticum aestivum (bread wheat) returned three records. Two are described as \"granule-bound starch synthase 1, chloroplastic/amyloplastic-like\", and one as \"granule-bound starch synthase 1, chloroplastic/amyloplastic\". A search for the symbol GBSS1 in wheat returned none.",
+        "The records' official names are LOC543395, LOC543484 and LOC100037526; their aliases include Wx and waxy.",
+        "A 2026 Plants study on heat in two Korean wheat cultivars says: \"Starch is the major storage component of wheat grains, and its biosynthesis involves several enzymes, including soluble starch synthase (SS), granule-bound starch synthase (GBSS), and starch branching enzyme (SBE)\".",
+        "Its gene for the wheat GBSS enzyme, TaGBSSI (Ta stands for Triticum aestivum), \"generally showed lower expression in plants exposed to 35 and 40 °C than in the 25 °C control\". Expression means how strongly a gene is switched on.",
+        "For wheat, the sources read place GBSS in starch making but do not measure its amylose role; that is the open point. A rice study on this point was listed, but its text was not saved, so this card does not use it."
+      ],
+      "facts": [
+        {
+          "k": "Gene records (NCBI Gene; 12 exons each)",
+          "v": "543395 on 7A; 100037526 on 4A; 543484 on 7D",
+          "src": [
+            "z-gene-wx"
+          ]
+        },
+        {
+          "k": "Position of record 543395 (chromosome 7A)",
+          "v": "38,008,715 to 38,012,859 (NC_057812.1)",
+          "src": [
+            "z-gene-wx"
+          ]
+        },
+        {
+          "k": "Role in wheat",
+          "v": "a starch-making enzyme; TaGBSSI generally showed lower expression at 35 and 40 °C than in the 25 °C control, at several sampling times",
+          "src": [
+            "z-gbss-temp",
+            "z-gbss-temp2"
+          ]
+        }
+      ],
+      "src": [
+        "z-gene-wx",
+        "z-gbss-temp",
+        "z-gbss-temp2"
+      ],
+      "links": [
+        "z-amylose",
+        "z-starch-cell",
+        "z-gliadin-glutenin"
+      ],
+      "test": {
+        "hypothesis": "Team design, not from a published source. In bread wheat grain, switching off all three Wx gene records lowers amylose in the starch, and the drop follows how much GBSS protein is left.",
+        "procedure": "Team design, not from a published source. Compare mature grain from a wheat line with all three Wx gene records switched off (a knockout, made by genome editing, a method that changes DNA at a chosen site) with its parent variety, grown in the same plot. Extract starch from at least five plants per line and measure amylose with an iodine assay (iodine binds amylose and turns blue; the colour strength is read as amylose).",
+        "controls": {
+          "untreated": {
+            "what": "The parent variety, grown in the same plot.",
+            "why": "It is the baseline amylose level that the switched-off line is compared with."
+          },
+          "negative": {
+            "what": "A line taken through the same tissue culture and transformation steps (adding DNA to plant cells) with an empty construct, a DNA carrier that has no editing tool in it.",
+            "why": "It shows the steps alone do not change amylose."
+          },
+          "positive": {
+            "what": "No waxy wheat reference line is named in any source read here, so none is chosen yet. Name the line and its source before the test runs.",
+            "why": "It is meant to show the assay responds to a line with no GBSS protein. Until a line is named, this control cannot be run."
+          }
+        },
+        "readout": "Amylose as a percentage of starch in each grain sample, and GBSS protein level by protein blot (an antibody test that detects the protein).",
+        "ifRight": "Amylose falls to near zero in the switched-off line, while the parent and empty-construct lines stay high.",
+        "ifWrong": "Amylose stays high in the switched-off line. That would point to another enzyme making amylose, or to a faulty assay.",
+        "cost": "Several months: one growing season in plots or a greenhouse, then a protein blot and an iodine assay. Our estimate, not sourced."
+      }
+    }
+  ],
+  "terms": {
+    "caryopsis": "A dry fruit in which one seed is held inside the fruit wall. A wheat kernel is a caryopsis.",
+    "fruit": "The part of a flowering plant that develops from the ovary after flowering and holds the seed.",
+    "seed": "The part of a plant that holds a young plant and its food store.",
+    "embryo": "The young plant inside the seed.",
+    "endosperm": "The starchy storage tissue of the seed. It fills most of the inside of the kernel.",
+    "pericarp": "The fruit wall: the outer layer of the grain.",
+    "testa": "The seed coat, the layer that wraps the seed.",
+    "nucellar layer": "A layer of tissue around the seed, named as one of the bran layers in the 2025 fracture study.",
+    "nucellar epidermis": "The outer skin layer of the nucellus, a tissue that surrounds the young seed.",
+    "aleurone": "One of the bran layers. The 2025 fracture study calls it nutritionally valuable and says it can act as a fracture boundary in milling.",
+    "bran": "The outer layers of the grain. Milling separates them from the starchy core.",
+    "milling": "Grinding the grain and separating its layers, so the starchy core can be used as flour.",
+    "epidermis": "The outer skin layer of a tissue.",
+    "hypodermis": "The layer of cells just under an epidermis.",
+    "cross and tube cells": "Named cell shapes in the fruit wall. The passages read name them but do not describe their shape.",
+    "fracture boundary": "A line where a crack tends to run.",
+    "spatial transcriptomics": "A method that reads which genes are active at each spot on a thin slice of tissue.",
+    "sub-aleurone": "The layer just under the aleurone.",
+    "transfer cell": "A cell with extra wall folds that help move sugar across its membrane.",
+    "storage tissue": "Tissue that keeps food reserves for the young plant.",
+    "storage protein": "A protein the seed keeps as a food reserve.",
+    "plastid": "A small compartment inside a plant cell, with its own membranes.",
+    "amyloplast": "A plastid that specialises in making and storing starch.",
+    "starch granule": "A compact grain of starch, packed inside a plastid.",
+    "A-type granule": "A large, lens-shaped starch granule that forms first.",
+    "B-type granule": "A small, round starch granule.",
+    "lenticular": "Shaped like a lens.",
+    "insoluble": "Does not dissolve in water.",
+    "semicrystalline": "Partly packed in ordered rows, like a crystal, and partly loose.",
+    "DAF": "Days after flowering: days counted from the day the flower opened.",
+    "polymer": "A long chain of repeating units.",
+    "glucose": "A simple sugar. Starch is a chain of glucose units.",
+    "amylose": "One of the two starch polymers, a chain of glucose units. Its shape (mostly straight) is general biochemistry, not from a source read here.",
+    "amylopectin": "The other starch polymer, a chain of glucose units. Its branching is general biochemistry, not from a source read here.",
+    "alpha-1,4 bond": "The joint between carbon 1 of one glucose ring and carbon 4 of the next. It makes a straight chain.",
+    "alpha-1,6 bond": "The joint at carbon 6 of a glucose ring. It makes a branch point.",
+    "helix": "A spiral, like a spring.",
+    "gluten": "Wheat's main storage protein. Its gliadin and glutenin parts form a network in dough.",
+    "gliadin": "One of the two gluten protein families.",
+    "glutenin": "The other gluten protein family. Its molecules link into very large polymers.",
+    "disulfide bond": "A bridge between two sulfur atoms, which holds protein chains together.",
+    "viscoelastic": "Both stretchy like a solid and flowing like a liquid.",
+    "i.e.": "Short for the Latin 'id est', meaning 'that is'.",
+    "gene": "A stretch of DNA that carries the instructions for one protein.",
+    "enzyme": "A protein that speeds up one chemical reaction.",
+    "starch synthase": "An enzyme that adds glucose units to a starch chain.",
+    "starch branching enzyme": "An enzyme that makes the branch points of starch.",
+    "granule-bound": "Attached to the starch granule while the enzyme works.",
+    "NCBI": "The National Center for Biotechnology Information, a US government database of genes and sequences.",
+    "symbol search": "Searching a gene database by a short official-style name, such as Wx.",
+    "Triticum aestivum": "The scientific name of bread wheat.",
+    "chromosome": "One of the long DNA molecules that carry a genome.",
+    "genome": "The complete set of DNA of an organism.",
+    "exon": "A piece of a gene that is kept in its finished message.",
+    "expression": "How strongly a gene is switched on, measured as the amount of its message.",
+    "TaGBSSI": "The wheat gene for granule-bound starch synthase I. Ta stands for Triticum aestivum.",
+    "GBSS": "Granule-bound starch synthase, the enzyme that adds glucose units to starch chains. Its role in making amylose in wheat is not measured in any source read here.",
+    "Wx": "The gene symbol searched in NCBI Gene for bread wheat. All three records list Wx as an alias.",
+    "waxy": "An alias in the NCBI records for the Wx gene: waxy-A, waxy-B and waxy-D are listed for its three records.",
+    "Oryza sativa": "The scientific name of rice.",
+    "knockout": "A line in which a gene has been switched off, usually by editing its DNA.",
+    "genome editing": "Changing DNA at a chosen site with a molecular tool.",
+    "transformation": "Adding new DNA to plant cells and growing them into a line.",
+    "empty construct": "A DNA carrier with no editing tool in it. It is the negative control for a transformation.",
+    "iodine assay": "A test in which iodine binds amylose and turns blue; the colour strength is read as amylose.",
+    "protein blot": "A test that detects a protein with antibodies after separating it by size."
+  },
+  "sources": {
+    "z-bot25": {
+      "label": "2025 imaging study, Exploring the structural variability in developing wheat grains using autofluorescence multispectral imaging at the macroscopic scale, Frontiers in Plant Science (doi 10.3389/fpls.2025.1580426)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222247/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "Botanically, the wheat grain is a caryopsis, a dry fruit containing a unique seed. It is composed of an embryo and a storage tissue named endosperm, surrounded by several outer tissues called the nucellar epidermis, testa, and pericarp."
+    },
+    "z-bran25": {
+      "label": "2025 study, Fracture Behavior and Mechanisms of Wheat Kernels Under Mechanical Loading, Foods (doi 10.3390/foods14183174)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12468816/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "wheat bran comprises multiple histologically distinct layers—the pericarp (including epidermis, hypodermis, and cross/tube cells), testa, nucellar layer, and aleurone layer"
+    },
+    "z-bran25b": {
+      "label": "2025 study, Fracture Behavior and Mechanisms of Wheat Kernels Under Mechanical Loading, Foods (doi 10.3390/foods14183174)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12468816/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "the efficient separation of endosperm from bran layers"
+    },
+    "z-bran25c": {
+      "label": "2025 study, Fracture Behavior and Mechanisms of Wheat Kernels Under Mechanical Loading, Foods (doi 10.3390/foods14183174)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12468816/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "though nutritionally valuable, can act as a fracture boundary during milling"
+    },
+    "z-spat25": {
+      "label": "2025 study, Spatial Transcriptomics of Developing Wheat Seed Reveals Concentric Gene Expression Zones and Subgenome Biased Expression of Key Genes, Plant Biotechnology Journal (doi 10.1111/pbi.70351)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12665067/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "These were the pericarp (Figure 2B), the sub‐aleurone (Figure 2C), the central endosperm (Figure 2D), the inner endosperm (Figure 2E), the transfer cells (Figure 2F), the outer crease (Figure 2G), the inner crease (Figure 2H) and the embryo (Figure 2I)."
+    },
+    "z-endo26": {
+      "label": "2026 study, Microstructure-informed stage characterization of wheat endosperm refinement during shear comminution, Current Research in Food Science (doi 10.1016/j.crfs.2026.101523)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13476545/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Some starch granules in native endosperm tissue are initially embedded within a continuous protein matrix or trapped inside composite fragments."
+    },
+    "z-starch26": {
+      "label": "2026 study, Targeting granule initiation and amyloplast structure to create giant starch granules in wheat, Science Advances (doi 10.1126/sciadv.aeh2735)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330829/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The first occurs approximately 4 to 6 days after flowering (DAF) in the main body of the amyloplast, which produces large, lenticular A-type granules"
+    },
+    "z-starch26b": {
+      "label": "2026 study, Targeting granule initiation and amyloplast structure to create giant starch granules in wheat, Science Advances (doi 10.1126/sciadv.aeh2735)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330829/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "B-type granules, which are small and spherical"
+    },
+    "z-starch26c": {
+      "label": "2026 study, Targeting granule initiation and amyloplast structure to create giant starch granules in wheat, Science Advances (doi 10.1126/sciadv.aeh2735)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330829/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "It is synthesized by plants and composed of amylose and amylopectin, which are glucose polymers. These polymers assemble into insoluble, semicrystalline starch granules in plastids"
+    },
+    "z-glut24": {
+      "label": "2024 study, Identification and mechanism of wheat protein disulfide isomerase-promoted gluten network formation, PNAS Nexus (doi 10.1093/pnasnexus/pgae356)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11376372/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "As the main storage protein of wheat grains, gluten has been part of the flour-based food that endows elastic extensibility to dough"
+    },
+    "z-glut24b": {
+      "label": "2024 study, Identification and mechanism of wheat protein disulfide isomerase-promoted gluten network formation, PNAS Nexus (doi 10.1093/pnasnexus/pgae356)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11376372/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "The matrix and major component of gluten is virtually the largest protein molecule in nature, which is a glutenin polymer linked by disulfide bonds"
+    },
+    "z-glia22": {
+      "label": "2022 study, Unprocessed wheat γ-gliadin reduces gluten accumulation associated with the endoplasmic reticulum stress and elevated cell death, New Phytologist (doi 10.1111/nph.18316)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9544600/",
+      "type": "paper",
+      "year": 2022,
+      "read": "PART",
+      "quote": "Gluten proteins (i.e. gliadins and glutenins) confer the unique viscoelastic properties of wheat dough"
+    },
+    "z-foods26": {
+      "label": "2026 study, Protein Composition and Starch Structural Differentiation During Wheat Grain Filling Are Associated with Mature Grain Quality, Foods (doi 10.3390/foods15183340)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13606141/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "cultivar-specific differences in protein fractions, amylose content, starch granule characteristics, and starch structure became increasingly evident during development"
+    },
+    "z-gbss-temp": {
+      "label": "2026 study, Heat Stress Responses During Grain Filling in Two Korean Wheat Cultivars as Affected by Developmental Stage and Exposure Duration, Plants (doi 10.3390/plants15203130)",
+      "href": "https://www.mdpi.com/2223-7747/15/20/3130",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Starch is the major storage component of wheat grains, and its biosynthesis involves several enzymes, including soluble starch synthase (SS), granule-bound starch synthase (GBSS), and starch branching enzyme (SBE)"
+    },
+    "z-gbss-temp2": {
+      "label": "2026 study, Heat Stress Responses During Grain Filling in Two Korean Wheat Cultivars as Affected by Developmental Stage and Exposure Duration, Plants (doi 10.3390/plants15203130)",
+      "href": "https://www.mdpi.com/2223-7747/15/20/3130",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The starch biosynthesis-related genes TaSSI, TaSBEII, and TaGBSSI generally showed lower expression in plants exposed to 35 and 40 °C than in the 25 °C control at several sampling times"
+    },
+    "z-flo26-rice": {
+      "label": "2026 study (rice, Oryza sativa), Differential condensation of FLO6 influences grain amylose synthesis in rice, Science Advances (doi 10.1126/sciadv.aec8768). Not read: its full text is not in the saved folders, and no claim on this ladder uses it.",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13475482/",
+      "type": "paper",
+      "year": 2026,
+      "read": "NOT READ",
+      "quote": ""
+    },
+    "z-gene-wx": {
+      "label": "NCBI Gene records 543395, 543484 and 100037526 (Triticum aestivum); found by symbol search Wx[sym] AND Triticum aestivum[Organism] (3 records). Cached at D:/scratch/relish-anatomy/wheat/ncbi/esummary-wx-3.json",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/543395",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"description\":\"granule-bound starch synthase 1, chloroplastic/amyloplastic-like\""
+    }
+  },
+  "unknown": [
+    "Kernel size and the thickness of each bran layer: not in the passages read.",
+    "Number of A-type and B-type granules per cell, and their size ranges, in wheat endosperm: the 2026 Science Advances study reports them in figures; the numbers were not extracted.",
+    "The timing of B-type granules relative to A-type granules in wheat: not extracted from the passages read.",
+    "Share of amylose in wheat starch, and amylose chain length (degree of polymerization): not in the passages read.",
+    "Sizes and sequences of gliadin molecules, and the molecular weight of glutenin: not in the passages read.",
+    "Role of GBSS in making amylose in wheat: not measured in any source read here. A rice study on the point was listed but not saved; it is not used.",
+    "Protein length of the wheat GBSS enzyme: the NCBI Gene records give no protein length.",
+    "PubChem compound IDs for amylose, amylopectin and the glutenin polymer: not looked up in this unit; no 3D molecule file was made.",
+    "Strand direction of the chromosome 4A and 7D records: the record lists start above stop; its strand is not stated in our copy.",
+    "Cell shapes of the cross and tube cells, and of the scutellum (a small tissue beside the embryo): named in the sources, not described in the passages read.",
+    "Papers were read by keyword passages (PART), not end to end; a full read could change the details of the bran and starch cards.",
+    "Waxy wheat reference lines (for the test on the gene card): the names and sources were not read here; the test is our design."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC open-access full texts, saved under D:/scratch/relish-anatomy/wheat/xml and wheat/fetch. Each quote on this ladder was located in the saved text by a script. The rice paper's text was not saved, so its quote was removed. Keyword passages only (PART), not end to end."
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "NCBI Gene via E-utilities (tool name relish-anatomy, no personal details). Symbol search Wx[sym] AND Triticum aestivum[Organism]: 3 records (543395, 543484, 100037526); esummary read in full, cached at D:/scratch/relish-anatomy/wheat/ncbi/esummary-wx-3.json."
+    },
+    {
+      "kind": "datasets",
+      "status": "searched, empty",
+      "note": "GBSS1[sym] AND Triticum aestivum[Organism]: 0 records. Glu-1[sym] AND Triticum aestivum[Organism]: 0 records (cached at D:/scratch/relish-anatomy/wheat/ncbi/). The gene card uses Wx."
+    },
+    {
+      "kind": "datasets",
+      "status": "not searched",
+      "note": "PubChem for amylose, amylopectin and the glutenin polymer."
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "extension",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
+  ]
+}

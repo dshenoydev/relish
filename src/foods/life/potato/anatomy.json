@@ -1,0 +1,245 @@
+{
+  "id": "anatomy",
+  "title": "Parts of a potato tuber",
+  "line": "A potato tuber is a swollen underground stem: a skin of cork-like layers (the periderm) over a storage tissue full of starch granules, with buds (eyes) that come from the stolon nodes and a scar at the stolon end (the heel).",
+  "caption": "Simplified drawing: the shapes show the parts. They are not measured sizes.",
+  "parts": [
+    { "id": "skin", "name": "Skin (periderm)", "card": "p-skin" },
+    { "id": "cortex", "name": "Flesh (cortex, storage tissue)", "card": "p-cortex" },
+    { "id": "eyes", "name": "Eyes (buds)", "card": "p-eyes" },
+    { "id": "heel", "name": "Heel (stolon end)", "card": "p-heel" }
+  ],
+  "cards": [
+    {
+      "id": "p-skin",
+      "title": "Skin (periderm, the cork layers)",
+      "line": "The skin is a periderm: a thin cork-like jacket of three cell layers, whose outer cells are waterproofed with suberin.",
+      "more": [
+        "The periderm forms under the epidermis, the first skin layer, starting from the hypodermis, the layer of cells just beneath it. Those cells switch back to growing and dividing.",
+        "That growing layer is the phellogen, also called the cork cambium. Its outward divisions make the phellem, the outer cork cells, which the 2022 review says accumulate suberin and then die. Its inward divisions make the phelloderm, a layer of parenchyma-like cells (the 2022 review's term) that gives carbohydrate to the phellogen.",
+        "Suberin is a lipid-phenolic polymer. Its polyphenolic part sits in the cell wall and its polyaliphatic part is laid down in the middle lamella, the glue layer between cells. The 2025 trial says these domains help control gas and water exchange and resist pathogens."
+      ],
+      "facts": [
+        { "k": "Layers, outside to inside", "v": "phellem (protective), phellogen (growing layer), phelloderm (storage)", "src": ["s-periderm25", "s-periderm22"] },
+        { "k": "Where it starts", "v": "from the hypodermis, beneath the epidermis", "src": ["s-periderm25"] },
+        { "k": "Phellem count", "v": "stabilised at about 100 days after planting in the 2021 field trial; shear strength kept rising until vine kill", "src": ["s-periderm25"] }
+      ],
+      "src": ["s-periderm25", "s-periderm22"],
+      "links": ["p-cortex", "p-heel"],
+      "test": {
+        "hypothesis": "Skin strength (the force to shear the periderm off the flesh) keeps rising after the phellem cell count levels off at about 100 days after planting, as the 2025 field trial reports.",
+        "procedure": "From one field plot, hand-dig tubers on each date from 59 days after planting onward. On each date, test 40 intact tubers for shear force at the equator with a torque screwdriver fitted with 120-grit sandpaper, following the 2025 trial's modified protocol. On the same dates, cut 4 tubers in half lengthwise and count phellem cells under ultraviolet light, since the suberin glows.",
+        "controls": {
+          "untreated": { "what": "Tubers from the same dig that are cut for cell counts only, with no shear test.", "why": "Shows that the cell count is not changed by the shear test itself." },
+          "negative": { "what": "The shear rig run on the rubber stopper with no tuber.", "why": "Should record no torque. Any reading means the rig is slipping or measuring friction." },
+          "positive": { "what": "A cultivar the 2025 trial ranked as strong in periderm, such as Alturas, tested on the same dates.", "why": "Shows the method can separate strong from weaker skins before the flesh numbers are judged." }
+        },
+        "readout": "Shear torque in millinewton metres per date and cultivar, and phellem cell count per date.",
+        "ifRight": "Cell count flattens near 100 days while shear torque keeps rising to vine kill.",
+        "ifWrong": "Cell count and shear torque both flatten at the same time, which would mean the skin stops strengthening when the cells stop forming.",
+        "cost": "A field plot, a torque screwdriver rig, a cutting board, a fluorescence microscope or UV torch, and one growing season. Field trials need a farm or extension plot."
+      }
+    },
+    {
+      "id": "p-cortex",
+      "title": "Flesh (cortex, the storage tissue)",
+      "line": "Under the skin, the flesh is storage tissue of parenchyma cells, and the periderm sits directly on it.",
+      "more": [
+        "Parenchyma, a general biology term that the 2025 trial does not define, means thin-walled living cells that store and move material. The 2025 field trial treats the tuber's storage tissue as parenchyma, and it calls the surface the periderm is separated from the tuber cortex.",
+        "During active bulking the periderm must stay flexible to allow for growth. The 2025 trial says new phellem cells must keep being produced to cover the enlarging parenchyma.",
+        "We did not find an open source in our reads that counts the cell layers of the cortex, or gives its thickness or colour zones. Those details are not confirmed here."
+      ],
+      "facts": [
+        { "k": "Storage tissue", "v": "parenchyma", "src": ["s-periderm25"] },
+        { "k": "Periderm sits on", "v": "the tuber cortex, from which it is sheared in the field test", "src": ["s-periderm25"] }
+      ],
+      "src": ["s-periderm25"],
+      "links": ["p-skin", "p-starch"]
+    },
+    {
+      "id": "p-starch",
+      "title": "Starch granules in the cells",
+      "line": "Starch is stored as granules inside plastids called amyloplasts, in the storage cells of the flesh.",
+      "more": [
+        "Starch is a granular store of glucose units, built as alpha-glucan chains: sugar units joined by alpha bonds, with branches. The 2023 tuber-disc study describes it as a complex granular structure, and it says the storage starch is made in the amyloplasts of the storage tissue cells.",
+        "Amyloplasts are plastids (a general biology term, not defined in the 2023 study), small compartments inside a plant cell. The 2023 study says starch synthesis is confined to them, so sugar has to pass through the amyloplast envelope, the membrane around the plastid, before it can be built into starch.",
+        "How many granules sit in each cell, and how big they are, is not stated in the texts we read. The 2025 trial cites a 2016 study on bud-end and stem-end granule size, but we did not open it, so no granule size is given."
+      ],
+      "facts": [
+        { "k": "Where starch is made", "v": "inside amyloplasts of storage parenchyma", "src": ["s-starch"] },
+        { "k": "Structure", "v": "a complex granular structure of alpha-1,4 and alpha-1,6 linked glucose chains", "src": ["s-starch"] }
+      ],
+      "src": ["s-starch", "s-periderm25"],
+      "links": ["p-cortex", "p-heel"]
+    },
+    {
+      "id": "p-eyes",
+      "title": "Eyes (axillary buds)",
+      "line": "Each eye is a bud from a stolon node. The 2026 review suggests the youngest bud, nearest the stolon tip, is the last to enter endodormancy, the deep rest that stops a bud growing even in good conditions.",
+      "more": [
+        "General plant biology, not from the 2026 review: an axillary bud sits in the angle between a leaf or stem and the stem it grows from. On the stolon, one such bud sits at each node. As the tuber forms, these buds develop into the eyes.",
+        "The 2026 dormancy review says that endodormancy prevents bud growth even under favourable conditions. It says the youngest bud, formed closest to the tip of the stolon, is the last to enter endodormancy, and that the other buds may follow once it sets in.",
+        "The review does not give a count of eyes per tuber or their spacing, so no count is stated here."
+      ],
+      "facts": [
+        { "k": "Origin of eyes", "v": "axillary buds at each stolon node develop into the eyes", "src": ["s-dorm26"] },
+        { "k": "Dormancy order", "v": "the review suggests the youngest bud (nearest the stolon tip) enters endodormancy last", "src": ["s-dorm26"] }
+      ],
+      "src": ["s-dorm26"],
+      "links": ["p-heel", "p-skin"]
+    },
+    {
+      "id": "p-heel",
+      "title": "Heel (stolon end)",
+      "line": "The heel is the end that was joined to the stolon, also called the stem end. The stem end has more dry matter at harvest than the bud end.",
+      "more": [
+        "The stolon is the underground stem that a tuber grows from. The 2026 review says the stolon undergoes radial expansion as the tuber develops, while its buds become eyes.",
+        "The 2025 trial reports, from earlier work, that dry matter at harvest is higher at the stem end than at the bud end. It also says the bud end has higher starch synthesis gene expression and lower sucrose transport gene expression, which the trial reads as most tuber growth at harvest occurring at the bud end.",
+        "The 2025 trial cites those findings to a 2016 study we did not open. We do not describe the heel's cells or its vascular link, because no read source does."
+      ],
+      "facts": [
+        { "k": "Dry matter at harvest", "v": "higher at the stem end than the bud end (as reported by the 2025 trial, citing earlier work)", "src": ["s-periderm25"] },
+        { "k": "Bud-end growth", "v": "most tuber growth at harvest is reported at the bud end", "src": ["s-periderm25"] }
+      ],
+      "src": ["s-periderm25", "s-dorm26"],
+      "links": ["p-eyes", "p-starch"]
+    },
+    {
+      "id": "p-nutrients",
+      "title": "What the skin adds (USDA numbers)",
+      "line": "Per 100 grams, baked skin holds more fibre, potassium, iron, vitamin C, vitamin B6 and magnesium than baked flesh, according to the USDA values in our data file (not re-read against the live USDA record).",
+      "more": [
+        "These numbers are per 100 grams of each part, baked without salt, from the US Department of Agriculture's FoodData Central (FDC), the SR Legacy reference set.",
+        "General nutrition definitions, not from the FoodData Central record: fibre is material the human gut does not digest. Potassium and iron are minerals; vitamin C and vitamin B6 are vitamins.",
+        "The numbers are copied from our existing data file, wt/src/foods/data/potato.json (FDC 170034, 170033). They were not re-read against the live USDA record for this card; see the unknowns."
+      ],
+      "facts": [
+        { "k": "Fibre, skin vs flesh", "v": "7.9 g vs 1.5 g per 100 g", "src": ["s-fdc"] },
+        { "k": "Potassium, skin vs flesh", "v": "573 mg vs 391 mg per 100 g", "src": ["s-fdc"] },
+        { "k": "Iron, skin vs flesh", "v": "7.04 mg vs 0.35 mg per 100 g", "src": ["s-fdc"] },
+        { "k": "Vitamin C, skin vs flesh", "v": "13.5 mg vs 12.8 mg per 100 g", "src": ["s-fdc"] },
+        { "k": "Vitamin B6, skin vs flesh", "v": "0.614 mg vs 0.301 mg per 100 g", "src": ["s-fdc"] },
+        { "k": "Magnesium, skin vs flesh", "v": "43 mg vs 25 mg per 100 g", "src": ["s-fdc"] }
+      ],
+      "src": ["s-fdc"],
+      "links": ["p-skin", "p-cortex"]
+    }
+  ],
+  "terms": {
+    "EMBL-EBI": "The European Bioinformatics Institute, the data arm of the European Molecular Biology Laboratory in Hinxton, UK. It runs Europe PMC, the open archive we searched, so its server errors stopped our fetches.",
+    "periderm": "The protective outer jacket of a tuber or stem, made of cork-like layers that form under the first skin as the organ grows.",
+    "epidermis": "The first outer layer of cells on a plant organ.",
+    "hypodermis": "The layer of cells just under the epidermis.",
+    "phellem": "The outer cork cells of the periderm, which accumulate suberin and then die.",
+    "phellogen": "The growing layer of the periderm, also called the cork cambium. It divides outward to make phellem and inward to make phelloderm.",
+    "phelloderm": "The inner layer of the periderm: living, parenchyma-like cells that store carbohydrate.",
+    "suberin": "A lipid-phenolic polymer, a waxy plastic made of fat-like and phenol-like parts, that waterproofs cell walls.",
+    "middle lamella": "The thin layer of material that glues neighbouring cell walls together.",
+    "cortex": "In a tuber, the storage tissue under the skin.",
+    "parenchyma": "Thin-walled living plant cells that store and move material. General definition, not checked against a saved text.",
+    "pith": "The soft central tissue of a stem-like organ.",
+    "vascular ring": "The ring of pipe bundles (xylem and phloem) that carries water and sugar through the tuber.",
+    "xylem": "The pipes that carry water and minerals up from the roots.",
+    "phloem": "The pipes that carry sugar from where it is made to where it is used.",
+    "stolon": "The underground stem that a tuber grows from.",
+    "heel": "The scar at the end of a tuber where it was joined to its stolon. Also called the stem end.",
+    "bud end": "The end of the tuber opposite the stolon. The 2025 trial reports that growth at harvest is most active there.",
+    "stem end": "The end of the tuber that was joined to the stolon.",
+    "axillary bud": "A bud in the angle between a leaf or stem and the stem it grows from. General definition, not checked against a saved text.",
+    "eye": "A bud on a tuber. Eyes come from axillary buds at the stolon nodes.",
+    "endodormancy": "A deep rest in which a bud will not grow even in good conditions.",
+    "vine kill": "The point at which the above-ground vines are killed, which ends tuber growth in the field.",
+    "shear": "A force that slides one layer over another. Here, the force that slides the skin off the flesh.",
+    "phellem count": "The number of cork cell layers counted under a microscope.",
+    "starch granule": "A grain of starch, a compact store of sugar chains, built inside a plastid.",
+    "amyloplast": "A plastid specialised for storing starch.",
+    "plastid": "A small compartment inside a plant cell, such as a chloroplast or an amyloplast.",
+    "alpha-glucan": "A chain of glucose units joined by alpha bonds. Starch is made of these.",
+    "fibre": "Plant material that the human gut does not digest, such as cellulose.",
+    "USDA": "United States Department of Agriculture, the federal agency that publishes the national food composition data.",
+    "FDC": "FoodData Central: the USDA's online food composition database.",
+    "SR Legacy": "Standard Reference Legacy: the USDA's fixed reference set of food values.",
+    "mg": "Milligram: one thousandth of a gram.",
+    "g": "Gram.",
+    "FULL": "Read in full: the whole text was read.",
+    "PART": "Read in part: the full text was searched by keyword, and only the passages found were read, not every line.",
+    "ABSTRACT": "Summary only: the short abstract at the top of a paper.",
+    "NOT READ": "Cited from a record or data file, but the primary page was not opened in this unit."
+  },
+  "sources": {
+    "s-periderm25": {
+      "label": "2025 field trial, Dynamic Field Assessment of Canopy Development and Periderm Maturation in Potato (Solanum tuberosum L.), Plants (doi 10.3390/plants14172780)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12431376/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "The native periderm initially forms from the hypodermis beneath the epidermis, developing into three specialized layers: the phelloderm (storage), phellogen (meristematic), and phellem (protective)"
+    },
+    "s-periderm22": {
+      "label": "2022 review, Potato Periderm Development and Tuber Skin Quality, Plants (doi 10.3390/plants11162099)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9415511/",
+      "type": "paper",
+      "year": 2022,
+      "read": "PART",
+      "quote": "The outer layers are composed of suberized phellem cells. The inner layers, the phelloderm, are made up of parenchyma-like cells."
+    },
+    "s-dorm26": {
+      "label": "2026 review, Environmental, genetic and physiological factors governing potato endodormancy: from tuber development to endodormancy break, Frontiers in Plant Science (doi 10.3389/fpls.2026.1858517)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13697010/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "During potato tuber development, the stolon undergoes radial expansion, whilst axillary buds located at each node develop into the eyes of the tuber."
+    },
+    "s-starch": {
+      "label": "2023 study, The Plastidial Glucan Phosphorylase Affects the Maltooligosaccharide Metabolism in Parenchyma Cells of Potato (Solanum tuberosum L.) Tuber Discs, Plant and Cell Physiology (doi 10.1093/pcp/pcac174)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10109208/",
+      "type": "paper",
+      "year": 2023,
+      "read": "PART",
+      "quote": "Starch is accumulated as a complex granular structure made of α-glucans (α-1,4 linked and α-1,6 branched) both in the leaf cell chloroplast (transitory starch) and in the amyloplast of the plant storage tissue cell (storage starch)"
+    },
+    "s-fdc": {
+      "label": "USDA FoodData Central, SR Legacy records 170034 (potatoes, baked, skin, without salt), 170033 (flesh), 170093 (flesh and skin). Values copied from wt/src/foods/data/potato.json; not re-read against the live record.",
+      "href": "https://fdc.nal.usda.gov/food-details/170034/nutrients",
+      "type": "dataset",
+      "year": 2018,
+      "read": "NOT READ",
+      "quote": ""
+    }
+  },
+  "unknown": [
+    "Cortex layers and cell sizes of the potato tuber: no open text we read describes them.",
+    "Vascular ring and pith: not described in any source read, so no card is written for either and the drawing has no part for them.",
+    "Starch granules per cell and granule size: not stated in the texts read. The 2016 bud-end and stem-end granule study is cited by the 2025 trial but was not opened.",
+    "Number of eyes per tuber and their spacing: not stated in the texts read.",
+    "Heel anatomy (cells and vascular link at the stolon scar): not described in any source read.",
+    "Stem end: the 2025 trial uses the term without restating its definition in the passage read. We take it to mean the end joined to the stolon, which is the usual meaning; not confirmed from the paper itself.",
+    "USDA values (all six nutrients, skin and flesh): copied from the file potato.json (FDC 170034, 170033). The live USDA records were NOT READ in this unit and must be opened and checked before publication.",
+    {"text": "Fetches that returned an EMBL-EBI server error (500) and were not used: {PMC11772324} (2025, starch granule morphogenesis in potato tubers) and {PMC13283846} (2026, tuber skin texture genetics). Both are on the open-access list and should be retried later.", "links": [{"id": "PMC11772324", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11772324/"}, {"id": "PMC13283846", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13283846/"}]},
+    {"text": "Searched and read, but no anatomy used: {PMC11548462} (2024 wound healing, suberin biosynthesis) and {PMC12197256} (2025 wound healing and sprout emergence).", "links": [{"id": "PMC11548462", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11548462/"}, {"id": "PMC12197256", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12197256/"}]}
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC open-access searches on potato tuber periderm, cortex, vascular ring, eyes, stolon end and starch granules; passages from {PMC12431376}, {PMC9415511}, {PMC13697010} and {PMC10109208} read by keyword search (read depth PART).", "links": [{"id": "PMC12431376", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12431376/"}, {"id": "PMC9415511", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9415511/"}, {"id": "PMC13697010", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13697010/"}, {"id": "PMC10109208", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10109208/"}]
+    },
+    {
+      "kind": "papers",
+      "status": "found, not opened",
+      "note": "{PMC11772324} and {PMC13283846}: full-text fetch returned an EMBL-EBI server error (500). Not used.", "links": [{"id": "PMC11772324", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11772324/"}, {"id": "PMC13283846", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13283846/"}]
+    },
+    { "kind": "preprints", "status": "not searched", "note": "" },
+    { "kind": "theses", "status": "not searched", "note": "" },
+    { "kind": "patents", "status": "not searched", "note": "" },
+    { "kind": "regulator", "status": "not searched", "note": "USDA potato grading and skin standards not searched for this section." },
+    { "kind": "extension", "status": "not searched", "note": "Land-grant potato extension pages on tuber anatomy not searched." },
+    { "kind": "datasets", "status": "found, not opened", "note": "USDA FoodData Central records 170034, 170033, 170093: values taken from potato.json; live pages not read in this unit." },
+    { "kind": "trade press", "status": "not searched", "note": "" },
+    { "kind": "company pages", "status": "not searched", "note": "" },
+    { "kind": "other languages", "status": "not searched", "note": "" },
+    { "kind": "talks and video", "status": "not searched", "note": "" },
+    { "kind": "forums", "status": "not searched", "note": "" }
+  ]
+}

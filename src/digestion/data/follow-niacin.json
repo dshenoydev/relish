@@ -1,0 +1,146 @@
+{
+ "nutrient": "niacin",
+ "agent": "b-vit-a",
+ "updated": "2026-12-29",
+ "travel_type": "water-soluble vitamin",
+ "nutrient_card": {"id": "niacin", "href": "/nutrients/niacin", "note": "Linked, not repeated: this file covers the journey only."},
+ "read_method": "PART for the NIH fact sheet and the 2025 transporter review (passages read from full text); DATABASE RECORD for UniProt SLC5A8 and RCSB 7SL9. No abstract-only sources used.",
+ "sources": ["ods-niacin", "epmc-transport-review", "uniprot-slc5a8", "rcsb-7SL9"],
+ "serving": {
+  "name": "3 oz grilled chicken breast (meat only)",
+  "grams": 85,
+  "mg": 10.3,
+  "ions": null,
+  "arithmetic": "10.3 mg / 16 mg NE (adult man, 19 and older, RDA) = 64%. Tryptophan adds to the NE count at 60 mg tryptophan = 1 mg NE, so the food niacin alone understates the total; the tryptophan in this serving is not stated in the passages read. The gram figure is a unit conversion (1 oz = 28.35 g).",
+  "src": ["q-nia-9", "q-nia-11", "q-nia-10", "q-nia-7"],
+  "ledger": "Niacin in food is given as mg niacin, not NE; the RDA is in NE. Adult woman RDA is 14 mg NE, which would give 74%. Amounts are described, not prescribed."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "In the food: nicotinamide, NAD, and tryptophan",
+   "line": "Niacin arrives as nicotinic acid, nicotinamide, or NAD and NADP, and tryptophan in protein can also be converted.",
+   "form": "Niacin in the food matrix, and tryptophan in protein.",
+   "movers": [{"name": "nicotinic acid, nicotinamide, NAD and NADP", "gene": null, "card": "niacin"}],
+   "control": ["How much tryptophan a given food makes into niacin is not measured in our reads (open)."],
+   "fraction": {"text": "Most dietary niacin is in the form of nicotinic acid and nicotinamide, but some foods contain small amounts of NAD and NADP.", "src": ["q-nia-3"]},
+   "next": ["stomach-and-small-intestine"],
+   "cards": ["niacin", "nicotinic-acid", "nicotinamide", "tryptophan-to-nad"],
+   "scene": {
+    "caption": "A chicken breast: niacin in several forms, and tryptophan in the protein around it.",
+    "actors": [
+     {"name": "nicotinic acid", "accession": null, "shape": "pyridine ring with a carboxylic acid", "size_nm": "open", "count_relative": "most of the food niacin", "motion": "carried in the food"},
+     {"name": "NAD", "accession": null, "shape": "two linked nucleotides", "size_nm": "open", "count_relative": "small share", "motion": "broken down in the gut"}
+    ],
+    "events": ["Niacin forms in the food", "Tryptophan in the protein"]
+   }
+  },
+  {
+   "id": "stomach-and-small-intestine",
+   "title": "Stomach and small intestine: NAD becomes nicotinamide",
+   "line": "NAD and NADP are converted to nicotinamide in the gut, and most niacin is absorbed in the small intestine.",
+   "form": "Nicotinamide and nicotinic acid in the gut lumen.",
+   "movers": [{"name": "gut conversion (enzymes not named in our reads)", "gene": null, "card": "nicotinamide"}],
+   "control": ["Some niacin is absorbed in the stomach as well, but the small intestine does most (q-nia-5)."],
+   "fraction": {"text": "Ingested niacin is absorbed primarily in the small intestine, but some is absorbed in the stomach.", "src": ["q-nia-5"]},
+   "next": ["slc5a8"],
+   "cards": ["nicotinamide", "niacin"],
+   "scene": {
+    "caption": "The gut: NAD is trimmed to nicotinamide, which slides across the lining.",
+    "actors": [
+     {"name": "nicotinamide", "accession": null, "shape": "pyridine ring with an amide", "size_nm": "open", "count_relative": "the released load", "motion": "absorbed"}
+    ],
+    "events": ["NAD to nicotinamide", "Absorbed mainly in the small intestine"]
+   }
+  },
+  {
+   "id": "slc5a8",
+   "title": "SLC5A8 (SMCT1): the sodium-driven niacin carrier",
+   "line": "A carrier in the lower small intestine pulls nicotinic acid in on a sodium current, several sodium ions per molecule.",
+   "form": "Nicotinate in the lumen, sodium ions outside.",
+   "movers": [{"name": "SLC5A8 (SMCT1)", "gene": "SLC5A8", "card": "slc5a8"}],
+   "control": ["The review calls SMCT1 the primary high-affinity niacin carrier in the jejunum and ileum (q-rev-6). Transporter ratio is 4:1 to 2:1 sodium to substrate (q-slc5a8-1)."],
+   "fraction": {"text": "Sodium-coupled monocarboxylate transporter 1 (SMCT1), encoded by SLC5A8, serves as the primary high-affinity NA transporter in the terminal jejunum and ileum.", "src": ["q-rev-6"]},
+   "next": ["liver"],
+   "cards": ["slc5a8", "nicotinic-acid", "iodide-slc5a8"],
+   "scene": {
+    "caption": "A gut cell: sodium flows in and drags a niacin molecule with it.",
+    "actors": [
+     {"name": "SLC5A8 (SMCT1)", "accession": "UniProt Q8N695; RCSB 7SL9 (cryo-EM, 3.5 Angstrom)", "shape": "membrane carrier, 610 residues", "size_nm": "open", "count_relative": "a set number", "motion": "couples sodium with niacin"},
+     {"name": "sodium ion", "accession": null, "shape": "Na+", "size_nm": "open", "count_relative": "high outside the cell", "motion": "flows in and pulls the carrier"}
+    ],
+    "events": ["Sodium flows in", "Niacin goes in with it"]
+   }
+  },
+  {
+   "id": "liver",
+   "title": "Liver: tryptophan becomes NAD",
+   "line": "Beyond the food, the liver mainly converts spare tryptophan into NAD, and it methylates any extra niacin for disposal.",
+   "form": "Tryptophan and nicotinamide in liver cells.",
+   "movers": [{"name": "tryptophan route (kynurenine pathway)", "gene": null, "card": "tryptophan-to-nad"}],
+   "control": ["The share of the body's niacin the liver holds is open (niacin-liver-share). The FAD requirement links to riboflavin (q-rib-6)."],
+   "fraction": {"text": "can be converted to NAD, mainly in the liver", "src": ["q-nia-6"]},
+   "next": ["nad-pool"],
+   "cards": ["tryptophan-to-nad", "n1-methylnicotinamide", "niacin-liver-share"],
+   "scene": {
+    "caption": "A liver cell: tryptophan goes through a chain of steps to NAD.",
+    "actors": [
+     {"name": "tryptophan", "accession": null, "shape": "amino acid with an indole ring", "size_nm": "open", "count_relative": "spare amount beyond protein needs", "motion": "converted through several steps"}
+    ],
+    "events": ["Tryptophan in", "NAD out"]
+   }
+  },
+  {
+   "id": "nad-pool",
+   "title": "The NAD pool: over 400 enzymes",
+   "line": "NAD carries electrons in more enzyme reactions than any other vitamin-derived coenzyme.",
+   "form": "NAD and NADH inside cells.",
+   "movers": [{"name": "NAD", "gene": null, "card": "nad-pool"}],
+   "control": ["Three synthesis routes feed the pool: kynurenine, Preiss-Handler and salvage (preiss-handler)."],
+   "fraction": {"text": "More than 400 enzymes require NAD to catalyze reactions in the body, which is more than for any other vitamin-derived coenzyme.", "src": ["q-nia-2"]},
+   "next": ["reserve-and-clearance"],
+   "cards": ["nad-pool", "preiss-handler", "niacin"],
+   "scene": {
+    "caption": "Inside a cell: NAD shuttles electrons between many enzyme reactions.",
+    "actors": [
+     {"name": "NAD", "accession": null, "shape": "two nucleotides joined", "size_nm": "open", "count_relative": "more than 400 enzyme uses", "motion": "carries electrons"}
+    ],
+    "events": ["NAD takes electrons", "NADH hands them on"]
+   }
+  },
+  {
+   "id": "reserve-and-clearance",
+   "title": "Reserve and clearance: red cells and the liver",
+   "line": "Excess niacin is parked in red blood cells, and the rest is methylated and sent out in urine.",
+   "form": "Niacin in red cells, and methylated metabolites in urine.",
+   "movers": [{"name": "red-cell reserve", "gene": null, "card": "red-cell-reserve"}],
+   "control": ["Blood levels are not a reliable status measure; urine metabolites are (q-nia-8)."],
+   "fraction": {"text": "Some excess niacin is taken up by red blood cells to form a circulating reserve pool.", "src": ["q-nia-8"]},
+   "next": [],
+   "cards": ["red-cell-reserve", "n1-methylnicotinamide"],
+   "scene": {
+    "caption": "Red blood cells carry a small reserve; the liver methylates the surplus for the urine.",
+    "actors": [
+     {"name": "N1-methyl-nicotinamide", "accession": null, "shape": "methylated niacin", "size_nm": "open", "count_relative": "the surplus", "motion": "excreted in urine"}
+    ],
+    "events": ["Reserve in red cells", "Surplus methylated and excreted"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "Niacin in food is all niacin.", "answer": "Some niacin is tryptophan-derived. The NE count adds 1 mg per 60 mg tryptophan (q-nia-7, q-nia-10).", "card": "tryptophan-to-nad"},
+  {"guess": "SLC5A8 is only a niacin carrier.", "answer": "UniProt says it also moves iodide from the thyroid cell into the colloid (q-slc5a8-3).", "card": "iodide-slc5a8"},
+  {"guess": "Nicotinic acid and nicotinamide do the same thing.", "answer": "Nicotinic acid in supplements can cause skin flushing (q-nia-12); nicotinamide does not (q-nia-16).", "card": "nicotinic-acid"}
+ ],
+ "ledger_amounts": [
+  {"a": "Chicken niacin counted as 10.3 mg niacin, RDA in NE", "alternative": "Count tryptophan at 60 mg = 1 NE", "effect": "Adds NE; tryptophan in this serving is not stated, so the total is a floor."},
+  {"a": "Men's RDA 16 mg NE", "alternative": "Women's 14 mg NE", "effect": "64% becomes 74%."}
+ ],
+ "open": [
+  "Tryptophan content of this serving (not stated in the passages read).",
+  "Share of body niacin held in the liver (niacin-liver-share).",
+  "Gut enzyme that converts NAD to nicotinamide (not named).",
+  "Tumour-suppressor claim for SLC5A8: UniProt names it; not checked here beyond the record."
+ ],
+ "card_ids_needed": ["niacin", "nicotinic-acid", "nicotinamide", "tryptophan-to-nad", "slc5a8", "iodide-slc5a8", "n1-methylnicotinamide", "niacin-liver-share", "nad-pool", "preiss-handler", "red-cell-reserve", "niacin-deficiency-and-tryptophan", "rcsb-7SL9"]
+}

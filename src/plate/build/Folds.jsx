@@ -8,6 +8,7 @@ import ShopExport from "../../shop/ShopExport.jsx";
 import { ExportButtons } from "../../articles/Takeaway.jsx";
 import "../../articles/reader.css";
 import { storeOf } from "../../articles/go/match.js";
+import { labelChecks, checkLine } from "../../lib/labelCheck.js";
 
 const fmt = (x, d = 0) => (Number.isFinite(x) ? x.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: 0 }) : "—");
 
@@ -52,12 +53,15 @@ export function Nutrition({ plate, t, showEnergy }) {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+const recipeCheck = (rec) => checkLine(labelChecks([...rec.ingredients.map((x) => x.name), ...rec.steps]));
+
 // The written-out recipe as something to take away. No `items`: a notes app gets the whole recipe, not only names.
 function recipePayload(rec, serves, name) {
   const title = `${name}: recipe for ${serves} ${serves === 1 ? "plate" : "plates"}`;
   const need = rec.ingredients.map((x) => `${x.amount} ${x.name.toLowerCase()} (${niceGrams(x.grams)})`);
-  const text = [title, "", "You need:", ...need.map((x) => `- [ ] ${x}`), "", "Method:", ...rec.steps.map((s, i) => `${i + 1}. ${s}`)].join("\n");
-  const html = `<h1>${esc(title)}</h1><h2>You need</h2><ul>${need.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><h2>Method</h2><ol>${rec.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  const check = recipeCheck(rec);
+  const text = [title, "", ...(check ? [check, ""] : []), "You need:", ...need.map((x) => `- [ ] ${x}`), "", "Method:", ...rec.steps.map((s, i) => `${i + 1}. ${s}`)].join("\n");
+  const html = `<h1>${esc(title)}</h1>${check ? `<p>${esc(check)}</p>` : ""}<h2>You need</h2><ul>${need.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><h2>Method</h2><ol>${rec.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
   return { title, text, markdown: `# ${text}`, html, printHtml: `<!doctype html><meta charset="utf-8"><title>${esc(title)}</title><body>${html}</body>`, slug: "relish-recipe" };
 }
 
@@ -72,6 +76,7 @@ export function Recipe({ rec, serves, setServes, name = "Relish plate" }) {
         <button type="button" className="bp-step" onClick={() => setServes(Math.min(12, serves + 1))} aria-label="More plates">+</button>
         <span>{serves === 1 ? "plate" : "plates"}</span>
       </div>
+      {recipeCheck(rec) && <p className="bp-note">{recipeCheck(rec)}</p>}
       <h3 className="bp-h3">Ingredients</h3>
       <ul className="bp-ing">{rec.ingredients.map((x, i) => <li key={i}><FoodIcon k={x.k} size={24} /><span><b>{x.amount}</b> {x.name.toLowerCase()} <small>({niceGrams(x.grams)})</small></span></li>)}</ul>
       <h3 className="bp-h3">Method</h3>

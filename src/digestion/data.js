@@ -2,7 +2,7 @@
 // file only removes what it would have drawn.
 import { useEffect, useState } from "react";
 
-const FILES = import.meta.glob("./data/{journey,protein-enzymes,trypsin,other-enzymes,microbes,animals,variation,debates,follow-calcium,follow-sodium,follow-potassium,cards-calcium,cards-salts}.json");
+const FILES = import.meta.glob("./data/{journey,protein-enzymes,trypsin,other-enzymes,microbes,animals,variation,debates,follow-calcium,follow-sodium,follow-potassium,follow-phosphorus,follow-iron,follow-vitamin-c,follow-folate,follow-vitamin-b12,follow-magnesium,follow-zinc,follow-iodine,follow-selenium,follow-thiamine,follow-riboflavin,follow-niacin,follow-b6,follow-biotin,follow-pantothenate,cards-calcium,cards-salts,cards-salts-deep,cards-salts-deep2,cards-water-vit,cards-minerals-pi,cards-magnesium,cards-zinc,cards-iodine,cards-selenium,cards-b-vit-a,cards-b-vit-b,follow-copper,follow-manganese,follow-chromium,follow-molybdenum,follow-fluoride,follow-choline,cards-copper,cards-manganese,cards-chromium-molybdenum,cards-fluoride,cards-choline}.json");
 
 export const arr = (v) => (Array.isArray(v) ? v : []);
 /** a source or id list that may have been written as one string */

@@ -14,6 +14,7 @@ import "../nutrients/deep/deep.css"; // the 3D viewer's own base styles (.dc-vie
 import SourceButton from "../sources/SourceButton.jsx";
 import Pct from "../sources/Pct.jsx";
 import { PCT_RE } from "../nutrients/Pcts.jsx";
+import { checked } from "../sources/checked.js";
 
 // Each percentage in a card opens what it rests on: "verified" only when its numbers are in a passage the line cites
 const numbers = (s) => (s.match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(/,/g, ""));
@@ -26,7 +27,7 @@ function withPcts(text, src, sources, words, key, line) {
     const want = numbers(m[0]), hit = cited.find((c) => c.q && want.every((n) => numbers(c.q).includes(n))), c = hit || cited[0];
     const whole = line.split(/(?<=[.!?])\s+/).find((x) => x.includes(m[0])) || text;
     const rec = c ? { id: `rc-${key}-${m.index}-${m[0]}`, fig: m[0], status: hit ? "verified" : "unverified", url: c.s.url, title: c.s.title, read: c.s.read, means: whole, quote: hit?.q } : { fig: m[0] };
-    out.push(<span key={`t${j}`}>{words(text.slice(at, m.index), `${key}-${j}`)}</span>, <Pct key={`p${j}`} rec={rec} rest={whole}>{m[0]}</Pct>);
+    out.push(<span key={`t${j}`}>{words(text.slice(at, m.index), `${key}-${j}`)}</span>, <Pct key={`p${j}`} rec={checked(line, m[0]) || rec} rest={whole}>{m[0]}</Pct>);
     at = m.index + m[0].length;
   });
   out.push(<span key="end">{words(text.slice(at), `${key}-end`)}</span>);

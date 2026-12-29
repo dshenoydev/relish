@@ -9,7 +9,7 @@
 
 import { lineBoxes, clearMark } from "./mark.js";
 
-export const LOOKS = ["lift", "halo", "ink", "depth", "emboss", "glow3d", "slab"];   // slab: bolder, crisp 3D (30 Dec)   // depth, emboss, glow3d: 3D candidates (29 Dec)
+export const LOOKS = ["lift", "halo", "ink", "depth", "emboss", "glow3d", "slab", "card"];   // card: a raised card with a cast shadow (30 Dec)   // slab: bolder, crisp 3D (30 Dec)   // depth, emboss, glow3d: 3D candidates (29 Dec)
 export const DEFAULT_LOOK = "depth";   // picked 29 Dec from the 1280 px comparison (depth has real stacked steps; the others are flat glows at this size)
 const KEY = "relish.guide.aura";
 const CLASS = "gd-aura";
@@ -30,6 +30,9 @@ export function auraLook() {
 export function clearAura(host) {
   if (!host) return;
   host.querySelectorAll(`:scope > .${CLASS}`).forEach((n) => n.remove());
+  // the card look gives its block some air below (padding, not a move: the text keeps its place); restored here
+  if (host.dataset.gdPadB !== undefined) { host.style.paddingBottom = host.dataset.gdPadB; delete host.dataset.gdPadB; }
+  if (host.dataset.gdBgB !== undefined) { host.style.background = host.dataset.gdBgB; delete host.dataset.gdBgB; }
   window.CSS?.highlights?.delete("gd-aura");
   delete document.documentElement.dataset.auraLook;
   clearMark(host);
@@ -46,6 +49,7 @@ export function paintAura(host, range, { look = "halo", live = false, intro = fa
   if (!boxes.length) return null;
   if (getComputedStyle(host).position === "static") { host.dataset.gdPos = host.style.position; host.dataset.gdZ = host.style.zIndex; host.style.position = "relative"; }
   host.dataset.gdMarkHost = "1"; host.style.zIndex = "0";
+  if (look === "card") { host.dataset.gdPadB = host.style.paddingBottom; host.style.paddingBottom = "14px"; host.dataset.gdBgB = host.style.background; host.style.background = "transparent"; }
 
   const layer = document.createElement("div");
   document.documentElement.dataset.auraLook = look;   // the word style reads it (guide.css)
@@ -72,8 +76,19 @@ export function paintAura(host, range, { look = "halo", live = false, intro = fa
       add("gd-au-shadow");
       add("gd-au-sweep", `animation-delay:${i * 140}ms`);
       add("gd-au-glow", "opacity:.5;");
-    } else add("gd-au-glow");   // halo and ink: one warm glow per line
+    } else if (look === "card") { /* one block for the whole passage: drawn once, below */ }
+    else add("gd-au-glow");   // halo and ink: one warm glow per line
   });
+
+  // card: one raised block around the whole passage (not a pill per line), with a lit top edge and a cast shadow
+  if (look === "card" && boxes.length) {
+    const x0 = Math.min(...boxes.map((b) => b.x)) - padX, y0 = Math.min(...boxes.map((b) => b.y)) - padY;
+    const x1 = Math.max(...boxes.map((b) => b.x + b.w)) + padX, y1 = Math.max(...boxes.map((b) => b.y + b.h)) + padY;
+    const s = document.createElement("span");
+    s.className = "gd-au-card";
+    s.style.cssText = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px;`;
+    layer.appendChild(s);
+  }
 
   // ink: the motes drift off the first line, from near the touch point
   if (look === "ink" && boxes.length) {

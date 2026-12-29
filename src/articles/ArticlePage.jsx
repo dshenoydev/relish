@@ -15,6 +15,7 @@ import { Link, useParams } from "react-router-dom";
 import { GAMES, gameFor } from "./games";
 import { DEFAULT_VOICE, useVoice, voiceOk, applyVoice, worldVoice } from "./voices";
 import SectionText, { Src } from "./ReadScrolly";
+import { FigRecords, Figs } from "./Figs.jsx";
 import ReaderMenu from "./ReaderMenu";
 import Checkpoint from "./Checkpoint";
 import Takeaway from "./Takeaway";
@@ -22,12 +23,15 @@ import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
 import ArticleNudge from "../active/ArticleNudge.jsx";
 import { ArticleCard } from "./ArticleCard";
 import ReadControl from "../read/ReadControl.jsx";
+import LaterButton from "../read/LaterButton.jsx";
 import Finale from "./Finale.jsx";
 import MoodRow from "./Mood.jsx";
 import { load as wantLoad, save as wantSave } from "../start/want.js";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
-import { artScene, artReal } from "./art";
+import { artScene, artReal, ARTICLE_CLIP } from "./art";
+import ArticleArt from "./ArticleArt";
 import { beatsOf } from "./beats";
+import { halves } from "./halves.js";
 import { Fold } from "../ui/Fold.jsx";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
@@ -92,6 +96,9 @@ function resolve(a) {
   };
 }
 
+// a closed part's teaser: its first sentence, and only a short one (a long one repeated the text below it in the heading)
+const teaser = (t, title = "") => { const s = (String(t).match(/^.*?[.!?]['"’”]?(?=\s|$)/) || [t])[0]; return s.split(/\s+/).length + String(title).split(/\s+/).length <= 10 ? s : ""; };
+
 /** One world's trimmed words per section: { title, preview, texts } where texts is null when it equals the original. */
 function worldWords(a, ov, voice) {
   const v = voice === DEFAULT_VOICE ? a : applyVoice(a, ov?.[voice]);
@@ -105,7 +112,7 @@ function worldWords(a, ov, voice) {
       });
       const same = texts.every((t, j) => t === s.steps[j].text);
       const first = texts[0] === s.steps[0]?.text ? s.steps[0] : vs.steps?.[0];
-      return { title: vs.title || s.title, preview: beatsOf(first || {})[0] || "", texts: same ? null : texts };
+      return { title: vs.title || s.title, preview: teaser(beatsOf(first || {})[0] || "", vs.title || s.title), texts: same ? null : texts };
     }),
   };
 }
@@ -158,7 +165,7 @@ export default function ArticlePage() {
       <TopBar here="/articles" extra={a && (
         <ReaderMenu explicit={pickedOk} setVoice={setVoice} sensitive={sensitive} tags={tags} has={has} full={fullAll} setFull={setFullAll} />
       )} />
-      {children}
+      <FigRecords slug={slug}>{children}</FigRecords>
       <SiteFooter />
     </div>
   );
@@ -181,6 +188,7 @@ export default function ArticlePage() {
   const ph = artReal(slug);
   const photo = ph && { src: ph.src, alt: ph.alt, w: ph.w, h: ph.h,
     credit: ph.page ? <a href={ph.page} target="_blank" rel="noopener noreferrer">{ph.credit}</a> : ph.credit };
+  const clip = ARTICLE_CLIP[slug];
   const n = a.sections.length;
   const cpCount = a.checkpoint?.items?.length || 0;
 
@@ -189,16 +197,23 @@ export default function ArticlePage() {
       <header className="ar2-head">
         <p className="ar2-kicker"><WorldIcon name={KIND_ICON[a.kind] || "leaf"} size={15} /> {KIND_LABEL[a.kind] || a.kind}</p>
         <h1 className="ar2-title">{a.title}</h1>
-        <p className="ar2-dek"><W real={words.real.dek} cozy={words.cozy.dek} /></p>
-        <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}</p>
+        <p className="ar2-dek"><W real={<Figs text={words.real.dek} />} cozy={<Figs text={words.cozy.dek} />} /></p>
+        <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}<LaterButton slug={slug} /></p>
         <MoodRow explicit={pickedOk} full={fullAll} setVoice={setVoice} setFull={setFullAll} has={has} sensitive={sensitive} tags={tags} />
       </header>
-      {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
+      {clip ? (
+        // Approachable plays the article's clip; Grounded keeps its photo (the still where there is none)
+        <figure className="rl-figure rl-wimg ar2-fig is-top">
+          <W real={(photo || art) && <><img src={(photo || art).src} alt={(photo || art).alt || ""} width={(photo || art).w} height={(photo || art).h} />
+            {(photo || art).credit && <figcaption><span className="rl-credit">{(photo || art).credit}</span></figcaption>}</>}
+            cozy={<ArticleArt key={clip} name={clip} className="ar2-clip" alt={art?.alt} />} />
+        </figure>
+      ) : (art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 
       {a.arc ? <Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} pics={pics} /> : skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">
           <h2 id="ar2-skim-t">The 10-second version</h2>
-          <ul>{skim.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          <ul>{skim.map((x, i) => <li key={i}><Figs text={x} /></li>)}</ul>
         </section>
       )}
 
@@ -224,7 +239,7 @@ export default function ArticlePage() {
       <div className="ar2-end">
         {a.careLine && (
           <aside className="ar2-care" aria-label="When to call in a pro">
-            <p><b><W real="When to see a professional." cozy="When to call in a pro." /></b> {a.careLine}</p>
+            {halves(a.careLine).map((t, i) => <p key={i}>{i === 0 && <><b><W real="When to see a professional." cozy="When to call in a pro." /></b>{" "}</>}{t}</p>)}
           </aside>
         )}
         <Finale key={slug} a={a} quiet={isQuiet(a)} first={first} />

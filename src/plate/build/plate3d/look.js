@@ -37,7 +37,7 @@ const L = {
   garlic: whole("#faf3e4", 5, { sy: .9, small: 1 }), ginger: whole("#d8b27a", 12, { sx: 1.5, sy: .7, small: 1 }), coriander: heap("leaf", "#4fa043", .06), seaweed: heap("leaf", "#1f3d2c", .07),
   apple: whole("#cf2f2a", 180, { sy: .9, stalk: "#6b4a2a", gloss: 1 }), banana: { kind: "banana", color: "#f6d23c", unit: 118 }, orange: whole("#f6921e", 140, { sy: .96, stalk: "#5f8f3a" }),
   mango: whole("#f3a528", 200, { sx: 1.35, sy: .8, gloss: 1 }), grapes: heap("ball", "#6f3f86", .05, { gloss: 1 }), strawberries: heap("berry", "#dc2c38", .065, { stem: "#4f9a3c" }), blueberries: heap("ball", "#3f4f94", .038),
-  pomegranate: heap("ball", "#b51a37", .026, { gloss: 1 }), guava: whole("#a9c957", 100, { sy: .95 }), papaya: heap("cube", "#f5853a", .065), pineapple: heap("cube", "#f8d24a", .065),
+  "brussels-sprouts": heap("ball", "#8fb84a", .062, { bits: 1 }), pomegranate: heap("ball", "#b51a37", .026, { gloss: 1 }), guava: whole("#a9c957", 100, { sy: .95 }), papaya: heap("cube", "#f5853a", .065), pineapple: heap("cube", "#f8d24a", .065),
   watermelon: heap("cube", "#ea4650", .075), kiwi: heap("coin", "#8fbf3c", .07, { edge: "#7a5a35" }), pear: whole("#c6cf56", 178, { sy: 1.25, taper: 1, stalk: "#6b4a2a" }), peach: whole("#f39b6d", 150, { sy: .92, stalk: "#5f8f3a" }),
   dates: heap("bean", "#6b3a1e", .055, { gloss: 1 }), raisins: heap("bean", "#4c2a35", .026), avocado: { kind: "avocado", color: "#d7e08a", unit: 100 },
   "lemon-juice": dish("#f7e27a"), "orange-juice": glass("#f9a52a"), almonds: heap("nut", "#a8683a", .038), walnuts: heap("puff", "#a97a4c", .05), cashews: heap("curl", "#ecd3a3", .042), peanuts: heap("bean", "#c48b50", .032),
@@ -51,6 +51,7 @@ L.mozzarella.gloss = 1;
 
 // foods outside the core list (the world pantry, pasted recipes, combined dishes): read the name, then the food group
 const BY_NAME = [
+  [/brussels|sprouts?\b/i, heap("ball", "#8fb84a", .062)],
   [/\b(water|juice|soda|cola|lassi|smoothie|milkshake|beer|wine|drink|sharbat|chaas|buttermilk)\b/i, glass("#f0c27a")],
   [/\b(tea|chai|coffee|latte|cocoa)\b/i, { kind: "mug", color: "#a8682f" }],
   [/\b(dosa|roti|chapati|paratha|naan|puri|poori|tortilla|pancake|crepe|injera|pita|flatbread|uttapam|thepla|omelet|omelette|pizza|quesadilla)\b/i, flat("#dcae66", 60, { spots: "#9c6230" })],

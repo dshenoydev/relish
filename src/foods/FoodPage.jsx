@@ -124,6 +124,7 @@ function Charts({ food }) {
   const proxies = food.parts.filter((p) => p.data === "proxy");
   return (
     <div className="fd-charts">
+      <p className="fd-caption"><W real="USDA values per 100 g." cozy="Each part in bars." /></p>
       <p className="fd-note"><W real="Each bar is the USDA value per 100 g of that part, so parts compare like for like; it is not how much of the whole food each part holds."
         cozy="Bars compare equal 100 g scoops of each part (not how much of the food each part makes up)." /></p>
       <div className="fd-chart-grid">
@@ -160,7 +161,7 @@ function Sources({ food }) {
       <p><Gloss food={food} text={food.sourceNote} /></p>
       <ol>
         {rows.map((r) => (
-          <li key={r.fdc}><a href={r.url} target="_blank" rel="noreferrer">{r.description}</a> <span className="fd-muted">FDC {r.fdc}</span></li>
+          <li key={r.fdc}><a href={r.url} target="_blank" rel="noreferrer">{r.description}</a> <span className="fd-muted"><Gloss food={food} text={`FDC ${r.fdc}`} /></span></li>
         ))}
       </ol>
       <p className="fd-muted"><W real="Images: procedural 3D models rendered in Blender for Relish. They show the arrangement of the parts; sizes and proportions are approximate."

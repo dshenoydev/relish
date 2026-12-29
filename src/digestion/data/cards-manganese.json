@@ -1,0 +1,186 @@
+{
+ "id": "manganese-journey-cards",
+ "agent": "mn-journey",
+ "updated": "2026-12-29",
+ "safety": "Amounts are described, not prescribed. Manganese from supplements can exceed the upper intake level (11 mg per day for adults, NIH ODS). People with liver or kidney disease, or a bile-flow problem, and anyone on medicines, should ask their clinician before changing manganese intake. No supplement advice. Symptoms: talk to a clinician.",
+ "note": "Cards for the manganese journey (follow-manganese.json). Source ids refer to the sources list in follow-manganese.json.",
+ "licences": "UniProt records CC BY 4.0. USDA FoodData Central is a US government work. NIH ODS text is a US government publication. Europe PMC articles are cited by their own licences (see sources).",
+ "cards": [
+  {
+   "id": "manganese-food",
+   "title": "Food: the manganese a seed holds",
+   "line": "Plant seeds, legumes and whole grains carry most dietary manganese. A cup of cooked lentils holds about 0.98 mg.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it is", "text": "Manganese (Mn) is a metal. In food and in the body it mostly exists as the Mn2+ ion, the form the review calls the dominant biologically active form because it is soluble and mobile (PMC13272668).", "refs": ["pmc13272668"]},
+    {"heading": "Where it is", "text": "Diet is the main source. Whole grains, nuts, seeds, legumes, most vegetables and tea carry most of it; refined grains and animal foods carry little (PMC13272668).", "refs": ["pmc13272668"]},
+    {"heading": "Our number", "text": "Cooked lentils (USDA FDC 172421) hold 0.494 mg per 100 g across 20 data points. One cup is 198 g, so 0.494 x 1.98 = 0.978 mg per cup.", "refs": ["usda-sr"]}
+   ],
+   "unknown": ["How the seed matrix (fibre, phytate, protein) holds the ion was not read in this pass."]
+  },
+  {
+   "id": "mn-absorption-fraction",
+   "title": "How much is absorbed: 1 to 5%",
+   "line": "Adults absorb only 1% to 5% of the manganese they eat. Most of the rest leaves in faeces.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The figure", "text": "Humans absorb only about 1% to 5% of dietary manganese. Infants absorb more; formula-fed infants retain about 20% (ODS).", "refs": ["ods-mn"]},
+    {"heading": "Our number", "text": "For one cup of lentils (0.978 mg), 1% to 5% is about 9.8 to 49 micrograms, or 1.07 x 10^17 to 5.4 x 10^17 atoms.", "refs": ["ods-mn", "usda-sr"]},
+    {"heading": "What changes it", "text": "Men absorb dietary manganese less efficiently than women, possibly because men usually have higher iron status (ODS).", "refs": ["ods-mn"]}
+   ],
+   "unknown": ["The absorbed share of this lentil in particular is not sourced; the 1% to 5% range is a population figure."]
+  },
+  {
+   "id": "dmt1",
+   "title": "DMT1 (SLC11A2): the iron door that may carry manganese",
+   "line": "DMT1 moves a metal ion into the cell together with a proton. In healthy mice, removing it changed nothing about manganese absorption.",
+   "status": "open",
+   "evidence": "animal",
+   "sections": [
+    {"heading": "What it does", "text": "DMT1 is a proton-coupled symporter: it moves one divalent metal ion and one proton into the cell (1:1). It prefers Cd2+, then Fe2+, then Co2+ and Mn2+ (grouped together after Fe2+) (UniProt P49281, 568 residues).", "refs": ["uniprot-p49281"]},
+    {"heading": "The evidence", "text": "In ZnT10-deficient mice, removing intestinal DMT1 lowered manganese absorption and overload (PMC12264432). In wild-type mice, intestinal DMT1 deficiency had no impact (PMC13094726). The editorial calls DMT1 absorption a non-physiological condition (PMC12198036).", "refs": ["pmc12264432", "pmc13094726", "pmc12198036"]},
+    {"heading": "Why it matters", "text": "The gut's iron door looks like the obvious route for manganese. The data say the healthy route is not settled, so it is marked open.", "refs": ["pmc13094726"]}
+   ],
+   "unknown": ["Which transporter takes dietary manganese into enterocytes in healthy people (PMC13094726 asks the same question)."]
+  },
+  {
+   "id": "zip8",
+   "title": "ZIP8 (SLC39A8): a bicarbonate-coupled door for manganese",
+   "line": "ZIP8 carries manganese into the cell with bicarbonate, not ATP. It sits on the gut side, the liver's bile side and the brain's blood barrier.",
+   "status": "established",
+   "evidence": "animal",
+   "sections": [
+    {"heading": "What it does", "text": "ZIP8 is an electroneutral symporter: it moves an uncharged complex of one metal ion with two bicarbonate ions into the cell. The bicarbonate gradient supplies the energy; the review notes ZIP8 lacks ATP-binding domains (UniProt Q9C0K1, 460 residues; PMC13272668).", "refs": ["uniprot-q9c0k1", "pmc13272668"]},
+    {"heading": "Where it sits", "text": "In the gut it absorbs manganese from the small intestine. At the liver's canalicular (bile-facing) membrane it reclaims manganese from bile (PMC13272668). Its expression is raised by manganese itself (UniProt Q9C0K1, citing PubMed 29453449).", "refs": ["pmc13272668", "uniprot-q9c0k1"]},
+    {"heading": "Mouse and human evidence", "text": "Liver and intestine knockouts lower blood and tissue manganese (PMC13272668, citing mouse work). Loss of ZIP8 in liver and kidney reduced arginase activity. A human SLC39A8 deficiency gives a strikingly low whole-blood manganese (PMC13759992).", "refs": ["pmc13272668", "pmc13759992"]}
+   ],
+   "unknown": ["The metal-binding residues of ZIP8 were not read."]
+  },
+  {
+   "id": "mn-plasma-carriers",
+   "title": "In the blood: albumin and alpha-2-macroglobulin carry most manganese",
+   "line": "Most plasma manganese is Mn2+ bound to big carrier proteins, not to iron's carrier.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "Who carries it", "text": "Once in circulation, manganese exists mainly as Mn2+ bound to alpha-2-macroglobulin and albumin, with small fractions bound to citrate or as transferrin-bound Mn3+ (PMC12747974, FULL).", "refs": ["pmc12747974"]},
+    {"heading": "Albumin", "text": "Serum albumin (609 residues in UniProt P02768) is a large soluble protein that binds many metals in plasma.", "refs": ["uniprot-p02768"]}
+   ],
+   "unknown": ["Shares of plasma manganese on albumin and on alpha-2-macroglobulin are not sourced as numbers.", "Accession for alpha-2-macroglobulin (A2M) was not fetched."]
+  },
+  {
+   "id": "tf-tfr-mn",
+   "title": "Transferrin and its receptor: a minor manganese door",
+   "line": "Transferrin carries iron. About 1% of plasma manganese rides on it, and it can enter cells through the transferrin receptor.",
+   "status": "established",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "The share", "text": "Very little circulating manganese (around 1%) is bound to transferrin (PMC12747974, citing Kippler and Oskarsson 2024; the primary was not opened).", "refs": ["pmc12747974"]},
+    {"heading": "The route", "text": "Transferrin-bound Mn3+ enters by transferrin-receptor endocytosis. Inside the endosome Mn3+ is reduced to Mn2+, which leaves through DMT1 into the cytosol (PMC13272668; PMC12747974, in vitro).", "refs": ["pmc13272668", "pmc12747974"]},
+    {"heading": "Is it needed?", "text": "Mice with very low transferrin still accumulated brain 54Mn like controls. Transferrin is not essential for manganese homeostasis (PMC12747974; PMC13094726).", "refs": ["pmc12747974", "pmc13094726"]},
+    {"heading": "Iron's transferrin", "text": "Transferrin holds two Fe3+ ions with a bicarbonate anion (UniProt P02787, 698 residues). The UniProt record does not mention manganese, so the manganese binding comes from the reviews only.", "refs": ["uniprot-p02787"]}
+   ],
+   "unknown": ["Accession for the transferrin receptor (TFRC) was not fetched."]
+  },
+  {
+   "id": "zip14",
+   "title": "ZIP14 (SLC39A14): the liver's blood-side door for manganese",
+   "line": "ZIP14 pulls manganese out of blood into liver cells. Where it is missing, manganese stays in the blood and reaches the brain.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it does", "text": "ZIP14 is a membrane transporter (492 residues, UniProt Q15043) that takes up Zn, Mn and Fe. It sits on the blood-facing (sinusoidal) membrane of the hepatocyte and clears manganese from portal and systemic blood (PMC13759992, FULL).", "refs": ["uniprot-q15043", "pmc13759992"]},
+    {"heading": "Under excess", "text": "Under manganese excess, hepatic ZIP14 takes up more manganese from blood (PMC12747974; PMC13094726).", "refs": ["pmc12747974", "pmc13094726"]},
+    {"heading": "The disease", "text": "SLC39A14 deficiency, also called hypermanganesemia with dystonia type 2 (HMNDYT2), causes childhood-onset parkinsonism-dystonia. Manganese never enters the liver, so it stays in blood and is redistributed to the brain (PMC13759992).", "refs": ["pmc13759992"]}
+   ],
+   "unknown": ["Blood manganese numbers from patients were not extracted."]
+  },
+  {
+   "id": "znt10",
+   "title": "ZnT10 (SLC30A10): the manganese exporter to bile",
+   "line": "ZnT10 pushes manganese out of liver and gut cells into bile, trading it for calcium. Its loss traps manganese in the body.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it does", "text": "ZnT10 is a calcium:manganese antiporter: it moves manganese out of the cell while calcium moves in, so the calcium gradient drives it (UniProt Q6XR72, 485 residues). The record says it mediates efflux of intracellular manganese coupled to extracellular calcium exchange.", "refs": ["uniprot-q6xr72"]},
+    {"heading": "The biliary route", "text": "ZnT10 sits on the hepatocyte's apical canalicular membrane, facing the bile channel. Manganese not used by the liver is excreted into bile through it (PMC13759992; PMC13272668). Hepatic uptake by ZIP14 comes first (PMC13759992).", "refs": ["pmc13759992", "pmc13272668"]},
+    {"heading": "The disease", "text": "SLC30A10 deficiency, also called hypermanganesemia with dystonia type 1 (HMNDYT1), or cirrhosis, dystonia, polycythaemia and hypermanganesaemia (CDPH), was the first manganese-accumulation disorder recognised. Manganese is trapped in the liver (PMC13759992).", "refs": ["pmc13759992"]},
+    {"heading": "Mouse evidence", "text": "In six-week-old Znt10 knockout mice, liver manganese was about 20 to 60 times wild-type (PMC12747974, citing Liu et al.).", "refs": ["pmc12747974"]}
+   ],
+   "unknown": ["The intestinal share of ZnT10 export is not quantified in this pass."]
+  },
+  {
+   "id": "mn-bile-excretion",
+   "title": "Bile and faeces: most absorbed manganese leaves this way",
+   "line": "More than 90% of absorbed manganese leaves in bile and then faeces. Urine carries very little.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The figure", "text": "More than 90% of absorbed manganese is excreted via bile into the faeces, and a small amount is reabsorbed (ODS).", "refs": ["ods-mn"]},
+    {"heading": "How", "text": "Hepatocytes export it through ZnT10 at the canalicular membrane. In the small intestine it can be reabsorbed or passed in faeces, and ZnT10 at the enterocyte apical membrane also helps (PMC13272668). ZIP8 recovers some from bile (PMC13272668).", "refs": ["pmc13272668"]},
+    {"heading": "The body store", "text": "The body holds about 10 to 20 mg of manganese, with 25% to 40% in bone (ODS). Tissue levels are held steady by regulating absorption and excretion (ODS).", "refs": ["ods-mn"]}
+   ],
+   "unknown": ["Daily faecal and urinary amounts were not sourced."]
+  },
+  {
+   "id": "ferroportin-mn",
+   "title": "Ferroportin and manganese: contested, and not an ATP pump",
+   "line": "Ferroportin exports iron. Whether it also exports manganese is disputed, and it is not powered by ATP.",
+   "status": "open",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "What is known", "text": "Ferroportin (SLC40A1, 571 residues) is the only known iron exporter. Its UniProt record names iron, not manganese, as the substrate (UniProt Q9NP59).", "refs": ["uniprot-q9np59"]},
+    {"heading": "The dispute", "text": "One study found human ferroportin an inefficient manganese transporter, with low efflux and low affinity. Another found no manganese efflux from oocytes expressing it. Some studies propose a role; others say it works mainly in iron (PMC12747974, citing Mitchell 2013, Li 2020 and Azucenas 2023).", "refs": ["pmc12747974"]},
+    {"heading": "The mouse data", "text": "In ZnT10-deficient mice, removing intestinal ferroportin lowered manganese absorption and overload (PMC12264432, FULL; mouse evidence).", "refs": ["pmc12264432"]},
+    {"heading": "Not ATP", "text": "No passage read describes ferroportin as ATP-powered. The brief's phrase 'ATP-dependent export by ferroportin' is not supported and is corrected in follow-manganese.json.", "refs": ["pmc12747974", "pmc13272668"]}
+   ],
+   "unknown": ["Whether ferroportin exports manganese in healthy people: not settled."]
+  },
+  {
+   "id": "mn-organelle-pumps",
+   "title": "ATP pumps that move manganese inside the cell",
+   "line": "Some ATP-powered pumps move manganese into organelles such as the Golgi and lysosome. They do not export it from the cell.",
+   "status": "established",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "Who", "text": "SERCA2, SPCA1 and the lysosomal ATP13A2 are involved in keeping subcellular manganese steady (PMC13272668). ATP13A2 is a cation-transporting ATPase; mutations in it are linked to juvenile atypical Parkinson's disease (PMC13272668).", "refs": ["pmc13272668"]},
+    {"heading": "Why it matters", "text": "These pumps are the ATP-driven step in manganese handling. They are inside the cell, which is why they are separate from the export step (ZnT10).", "refs": ["pmc13272668"]}
+   ],
+   "unknown": ["Which of these pumps is the main route for Golgi manganese was not settled in the reviews read."]
+  },
+  {
+   "id": "mnsod",
+   "title": "MnSOD (SOD2): manganese in the enzyme that disarms superoxide",
+   "line": "Mitochondria use a manganese ion at the centre of their superoxide enzyme to turn a damaging radical into hydrogen peroxide.",
+   "status": "established",
+   "sections": [
+    {"heading": "Chemistry", "text": "Superoxide is oxygen with one extra electron, a damaging radical. MnSOD has a manganese ion at its active site that cycles between oxidation states to convert superoxide into hydrogen peroxide. Glutathione peroxidase or peroxiredoxins then reduce that to water (UniProt P04179, 222 residues; PMC13272668).", "refs": ["uniprot-p04179", "pmc13272668"]},
+    {"heading": "Why it matters", "text": "MnSOD is the mitochondrial defence against superoxide. Reduced MnSOD activity is linked to oxidative stress and atherogenesis in animal studies (PMC13272668).", "refs": ["pmc13272668"]}
+   ],
+   "unknown": ["Structure of MnSOD was not searched in RCSB in this pass."]
+  },
+  {
+   "id": "arginase-1",
+   "title": "Arginase-1 (ARG1): manganese in the urea cycle's last step",
+   "line": "Arginase-1 uses manganese to split arginine into urea and ornithine, the final step of the urea cycle in liver.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it does", "text": "Arginase-1 hydrolyses L-arginine to urea and L-ornithine, the last step of the urea cycle, mainly in liver. Mn2+ is its cofactor (UniProt P05089, 322 residues).", "refs": ["uniprot-p05089"]},
+    {"heading": "Manganese and the enzyme", "text": "Mn serves as a structural component of arginase (PMC13272668). In mice, loss of ZIP8 lowered arginase activity in liver and kidney (PMC13272668, citing mouse work).", "refs": ["pmc13272668"]}
+   ],
+   "unknown": ["Structure of arginase-1 was not searched in RCSB in this pass."]
+  },
+  {
+   "id": "mn-intake-ai",
+   "title": "Intake reference and upper limit",
+   "line": "The NIH sets an intake level for adults (2.3 mg men, 1.8 mg women, ages 19 to 50) and an upper limit (11 mg). These are reference points, not targets.",
+   "status": "established",
+   "sections": [
+    {"heading": "The levels", "text": "Adequate Intakes (AI): 2.3 mg for men and 1.8 mg for women aged 19 to 50 (ODS table 1; other ages and pregnancy are in the same table). Tolerable Upper Intake Level (UL): 11 mg per day for adults 19 and over (ODS table 3).", "refs": ["ods-mn"]},
+    {"heading": "Our comparison", "text": "One cup of lentils (0.978 mg) is about 43% of the male AI and about 54% of the female AI. An AI is an intake level, not a target (ODS).", "refs": ["ods-mn", "usda-sr"]}
+   ],
+   "unknown": ["Not a target. The safety line on each page applies."]
+  }
+ ]
+}

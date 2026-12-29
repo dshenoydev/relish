@@ -7,6 +7,7 @@
 // only); never auto-send a prompt. Personal numbers (age, weight, height) never go into a URL: builders that take
 // `includeBody` only put those numbers into text that is copied; URL-prefill targets always get the body-free text.
 import { coverageRows, lowestRows, batchTitle, daysLabel, listName, shopName } from "../atlas/chat/exports";
+import { checkLine, labelChecks, mergeChecks } from "../lib/labelCheck.js";
 import { PATTERNS, GOALS } from "../atlas/planner/PlanBuilder";
 import { NUTRIENTS } from "../atlas/planner/engine";
 
@@ -19,6 +20,8 @@ export { EXPORT_TARGETS, SHOP_TARGETS, COACH_TARGETS, MEAL_TARGETS, AMAZON_AFX, 
 const label = (pairs, k) => pairs.find(([x]) => x === k)?.[1] || k;
 const fmtG = (g) => (g >= 1000 ? `${(Math.round(g / 100) / 10).toLocaleString()} kg` : `${Math.max(1, Math.round(g))} g`);
 // ---------- the three meals ----------
+/** The "check the label" line for one of the solver's meals ("" when nothing to check). */
+export const mealCheck = (m) => checkLine(labelChecks([...(m.items || []).map((i) => i.as), m.method || "", /\b(masala|curry)\b/i.test(m.name) ? "spice blend" : ""]));
 const SLOT = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 const COV_LABEL = Object.fromEntries(NUTRIENTS.map(([k, l]) => [k, l]));
 const EXTRA = { vitaminK: "Vitamin K", choline: "Choline", vitaminB6: "Vitamin B6" };
@@ -32,6 +35,7 @@ export function mealsMarkdown(sol, title = "The bare-minimum three") {
     if (m.cuisine) out.push(`_${m.cuisine}_`, "");
     for (const i of m.items || []) out.push(`- [ ] ${Math.max(1, Math.round(i.grams))} g ${i.as}`);
     out.push("");
+    if (mealCheck(m)) out.push(mealCheck(m), "");
     if (m.method) out.push(`**Method.** ${m.method}`, "");
     if (m.keeps) out.push(`**Keeps.** ${m.keeps}`, "");
   }
@@ -51,7 +55,7 @@ export function mealsCsv(sol) {
   // one row per meal (imports into Notion as a database: rows -> pages, columns -> properties)
   const rows = [["Day", "Meal", "Dish", "Ingredients", "Method", "Prep note"]];
   for (const m of sol.complete?.meals || []) {
-    rows.push(["Every day", SLOT[m.slot] || m.slot, m.name, (m.items || []).map((i) => `${Math.max(1, Math.round(i.grams))} g ${i.as}`).join("; "), m.method || "", m.keeps || ""]);
+    rows.push(["Every day", SLOT[m.slot] || m.slot, m.name, (m.items || []).map((i) => `${Math.max(1, Math.round(i.grams))} g ${i.as}`).join("; "), m.method || "", [m.keeps, mealCheck(m)].filter(Boolean).join(" ")]);
   }
   return "﻿" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
 }
@@ -70,7 +74,7 @@ const fold = (line) => { const out = []; let s = line; while (s.length > 74) { o
 
 export const PREP_RULE = "FREQ=WEEKLY;BYDAY=SU,WE;COUNT=8";
 function prepDetails(sol) {
-  return (sol?.complete?.meals || []).map((m) => `${SLOT[m.slot] || m.slot}: ${m.name}${m.keeps ? ` (${m.keeps})` : ""}`).join("\n");
+  return (sol?.complete?.meals || []).map((m) => `${SLOT[m.slot] || m.slot}: ${m.name}${m.keeps ? ` (${m.keeps})` : ""}${mealCheck(m) ? `. ${mealCheck(m)}` : ""}`).join("\n");
 }
 
 export function mealsIcs(sol, title = "Relish prep: the three meals") {
@@ -103,7 +107,7 @@ export function mealsHtml(sol, title = "The bare-minimum three") {
   if (!sol) return "";
   const meals = (sol.complete?.meals || []).map((m) => `<h2>${esc(SLOT[m.slot] || m.slot)}: ${esc(m.name)}</h2>${m.cuisine ? `<p><i>${esc(m.cuisine)}</i></p>` : ""}`
     + `<ul>${(m.items || []).map((i) => `<li><input type="checkbox" disabled> ${Math.max(1, Math.round(i.grams))} g ${esc(i.as)}</li>`).join("")}</ul>`
-    + `${m.method ? `<p><b>Method.</b> ${esc(m.method)}</p>` : ""}${m.keeps ? `<p><b>Keeps.</b> ${esc(m.keeps)}</p>` : ""}`).join("");
+    + `${mealCheck(m) ? `<p>${esc(mealCheck(m))}</p>` : ""}${m.method ? `<p><b>Method.</b> ${esc(m.method)}</p>` : ""}${m.keeps ? `<p><b>Keeps.</b> ${esc(m.keeps)}</p>` : ""}`).join("");
   const cov = sol.complete?.coverage || {};
   const table = Object.keys(cov).length
     ? `<h2>Coverage</h2><table><thead><tr><th>Nutrient</th><th>% of target</th></tr></thead><tbody>${Object.entries(cov).map(([k, v]) => `<tr><td>${esc(COV_LABEL[k] || EXTRA[k] || k)}</td><td>${v}%</td></tr>`).join("")}</tbody></table>`
@@ -117,7 +121,7 @@ export function mealsPrintHtml(sol, title = "The bare-minimum three") {
   const meals = (sol.complete?.meals || []).map((m) => `
     <section><h2>${esc(SLOT[m.slot] || m.slot)}: ${esc(m.name)}</h2>${m.cuisine ? `<p class="c">${esc(m.cuisine)}</p>` : ""}
     <ul>${(m.items || []).map((i) => `<li>☐ ${Math.max(1, Math.round(i.grams))} g ${esc(i.as)}</li>`).join("")}</ul>
-    ${m.method ? `<p><b>Method.</b> ${esc(m.method)}</p>` : ""}${m.keeps ? `<p><b>Keeps.</b> ${esc(m.keeps)}</p>` : ""}</section>`).join("");
+    ${mealCheck(m) ? `<p>${esc(mealCheck(m))}</p>` : ""}${m.method ? `<p><b>Method.</b> ${esc(m.method)}</p>` : ""}${m.keeps ? `<p><b>Keeps.</b> ${esc(m.keeps)}</p>` : ""}</section>`).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>
     body{font:15px/1.5 Georgia,serif;color:#1a1a17;max-width:720px;margin:32px auto;padding:0 16px}
     h1{font-weight:400;font-size:32px;margin:0 0 4px}h2{font-size:18px;margin:24px 0 4px}.c,.l{color:#6f6a5c;margin:0}
@@ -130,9 +134,10 @@ export function mealsPrintHtml(sol, title = "The bare-minimum three") {
 /** The batch's shop list as editable rows. */
 export const shopRows = (b) => (b?.shop || []).map((s) => ({ id: s.food, name: shopName(s), display: listName(s), grams: Math.round(s.grams) }));
 
-export function shopText(rows, title) {
+export function shopText(rows, title, check = []) {
   const lines = [title || "Relish shopping list", ""];
   for (const r of rows) lines.push(`- ${r.display}: ${fmtG(r.grams)}`);
+  if (check.length) lines.push("", checkLine(check));
   return lines.join("\n");
 }
 export const shopTitle = (b) => `Relish shopping list${b ? `: ${batchTitle(b)}` : ""}`;
@@ -167,6 +172,7 @@ export function coachPrompt(s, model, { intro = "", includeBody = false } = {}) 
     rows.length ? (low.length ? `Lowest: ${low.map((r) => `${r.label} (${r.pct}%)`).join(", ")}.` : "Every tracked nutrient is met.") : "",
     "",
     b ? `This batch, ${batchTitle(b)}: ${b.dishes.map((d) => d.name).join("; ")}${b.addons.length ? `; daily add-ons: ${b.addons.map((a) => a.name).join(", ")}` : ""}.` : "",
+    b ? checkLine(mergeChecks([...b.dishes, ...b.addons])) : "",
     "",
     "Source of the plan: the Relish Nutrient Atlas.",
     "",

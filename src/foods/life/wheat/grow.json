@@ -1,0 +1,454 @@
+{
+  "dayFrom": "anthesis",
+  "id": "grow",
+  "title": "From sowing to harvest-ready grain (wheat)",
+  "line": "A wheat grain is built in about five weeks after flowering: it gains dry weight fastest around 12.7 to 16.2 days after anthesis (flowering) in the fitted curves and stops gaining at physiological maturity, when the grain is cut off from the plant. The open papers we read give the grain-filling clock well, but no sowing, tillering or harvest-moisture day with a number.",
+  "timeBasis": "Days after anthesis (DAA) is the only clock with dated wheat data in the sources we read. Anthesis is day 0. Sowing, tillering and heading are not dated in any full-text source we read, so they are listed as gaps, not placed on a day scale.",
+  "measuredPoints": "None. No full-text source we read prints a dated grain weight as a number in its text or tables. The dated weights are in figures, which we did not read as numbers.",
+  "cards": [
+    {
+      "id": "g-w-sow",
+      "title": "Sowing, emergence and tillering: not dated in the sources we read",
+      "line": "Tillers are side shoots from the base of the stem. Each productive tiller carries one ear, so the number of tillers sets how many grains a field can make. We did not find a full-text wheat source with a dated tiller count.",
+      "more": [
+        "A tiller is a shoot that grows from a node at the base of the main stem. Each one that survives to produce an ear (the spike that holds the grains, also called the head) adds to the grain count of the field.",
+        "The grain-filling papers below mention irrigation at jointing (when the stem's lower internodes begin to lengthen) and at anthesis, but they give no date for either in days from sowing.",
+        "Two extension pages sit in our folder (Penn State, University of Minnesota, University of Nebraska), but we did not use them: we did not confirm who fetched them, and they do not give a dated tillering series."
+      ],
+      "facts": [
+        {
+          "k": "Days from sowing to emergence, to tillering, and to jointing in a full-text source",
+          "v": "not stated in any full-text source we read",
+          "src": [
+            "g-w-shandong-2025"
+          ]
+        }
+      ],
+      "src": [
+        "g-w-shandong-2025"
+      ],
+      "links": [
+        "g-w-head",
+        "g-w-fill"
+      ]
+    },
+    {
+      "id": "g-w-head",
+      "title": "Heading and anthesis: the ear emerges, then flowers open",
+      "line": "Heading is when the ear pushes out of the top leaf sheath. Anthesis, the opening of the flowers and their pollination, comes a few days later, and grain filling is counted from anthesis.",
+      "more": [
+        "A flower (floret) is pollinated inside its husk, and from that day the developing grain starts to take up sugar from the leaves and store it as starch. Every grain-filling source we read counts from anthesis, so this page does too.",
+        "A Korean heat study (Saekeumkang and Hwanggeumal) imposed high temperatures at 10 and 20 days after heading (DAH). It reports grain shape, not a dry-weight series, and gives no control-day weight in its text, so we use it only to show that heading is the usual reference for heat timing in this crop."
+      ],
+      "facts": [
+        {
+          "k": "Days from heading to anthesis",
+          "v": "not stated in the sources we read",
+          "src": [
+            "g-w-korea-2026"
+          ]
+        },
+        {
+          "k": "Heat treatment timing in the Korean study",
+          "v": "initiated at 10 and 20 days after heading",
+          "src": [
+            "g-w-korea-2026"
+          ]
+        }
+      ],
+      "src": [
+        "g-w-korea-2026"
+      ],
+      "links": [
+        "g-w-sow",
+        "g-w-fill"
+      ]
+    },
+    {
+      "id": "g-w-fill",
+      "title": "Grain filling: starch is stored and dry weight climbs for about five weeks",
+      "line": "After anthesis each grain stores starch and protein, and its dry weight rises along an S-shaped curve. The grains of a field are sampled at fixed days after anthesis and weighed after drying.",
+      "more": [
+        "The grain is a seed that becomes a store. Sugar made by the flag leaf and the stem is carried to the grain, where the starch-making enzymes join the sugars into long chains that pack into granules.",
+        "Dry weight counts what is left once the water has been driven off in an oven, so it measures the stored material, not the water.",
+        "Three full-text studies sampled grain at fixed days after anthesis: Shandong (Jimai 22, Yanzhou, 2019 to 2021) at 7, 14, 21, 28 and 35 DAA; Shandong (Yannong1212, Jining, 2020 to 2022) at 7-day intervals using 40 spikes per plot; and Jining (2021 to 2023) with weights fitted against days after anthesis.",
+        "Their dated weights are in figures, so we do not print them as numbers here."
+      ],
+      "facts": [
+        {
+          "k": "Sampling days after anthesis, Jimai 22, Shandong, 2019 to 2021",
+          "v": "7, 14, 21, 28 and 35 DAA",
+          "src": [
+            "g-w-shandong-2025"
+          ]
+        },
+        {
+          "k": "Sampling interval, Yannong1212, Shandong, 2020 to 2022",
+          "v": "every 7 days, 40 spikes per plot",
+          "src": [
+            "g-w-jining-2025"
+          ]
+        },
+        {
+          "k": "Yangling, Shaanxi, 2024 to 2025: hundred-grain fresh and dry weight sampling days",
+          "v": "10, 16, 23 and 29 DAA",
+          "src": [
+            "g-w-yangling-2026"
+          ]
+        }
+      ],
+      "src": [
+        "g-w-shandong-2025",
+        "g-w-jining-2025",
+        "g-w-jining-2026",
+        "g-w-yangling-2026"
+      ],
+      "links": [
+        "g-w-rate",
+        "g-w-maturity",
+        "g-w-fitcheck"
+      ]
+    },
+    {
+      "id": "g-w-rate",
+      "title": "Fastest filling: about 14 to 16 days after anthesis in the fitted curves",
+      "line": "In the three fitted studies, the grain gains weight fastest between about 12.7 and 16.2 days after anthesis. A different paper puts the peak of its filling rate at 25 to 30 days, which shows that 'peak rate' depends on how it is measured.",
+      "more": [
+        "The curve fitted by the Shandong and Jining groups is a logistic function, y = a / (1 + b e^(-c x)). Here a is the final weight, x is days after anthesis, and c sets how steep the rise is.",
+        "The day of fastest gain is the midpoint of the S, which equals ln(b) / c.",
+        "The Shandong and Yannong1212 papers report it as Tmax, between 14.2 and 16.2 days across their treatments; the Jining 2021 to 2023 paper reports 12.7 to 14.9 days (its Table 2).",
+        "The Wenxi study (Yunhan 618, Shanxi, 2019 to 2021) reports that its grain-filling rate 'followed a uni-modal curve with days after anthesis, peaking at 25 to 30 day'. This is a rate read from the observed curve, not from a fitted equation.",
+        "The two statements can both be true: a rate calculated from a fitted curve peaks where the S is steepest, whereas a rate taken as the day-to-day change in measured weights can peak later when sampling is coarse."
+      ],
+      "facts": [
+        {
+          "k": "Time to fastest filling in the Shandong and Yannong1212 fits (Tmax)",
+          "v": "14.2 to 16.2 days after anthesis across treatments and seasons",
+          "src": [
+            "g-w-jining-2025",
+            "g-w-shandong-2025"
+          ]
+        },
+        {
+          "k": "Time to fastest filling in the Jining 2021 to 2023 fits (Tmax, author fit)",
+          "v": "12.7 to 14.9 days after anthesis across treatments",
+          "src": [
+            "g-w-jining-2026"
+          ]
+        },
+        {
+          "k": "Peak grain-filling rate, Wenxi, Shanxi, Yunhan 618",
+          "v": "25 to 30 days after anthesis, all sowing-rate treatments",
+          "src": [
+            "g-w-wenxi-2025"
+          ]
+        }
+      ],
+      "src": [
+        "g-w-jining-2025",
+        "g-w-shandong-2025",
+        "g-w-jining-2026",
+        "g-w-wenxi-2025"
+      ],
+      "links": [
+        "g-w-fill",
+        "g-w-fitcheck"
+      ],
+      "test": {
+        "hypothesis": "The 14 to 16 day peak and the 25 to 30 day peak are the same curve read two ways: the first is the steepest point of the fitted S, the second is the peak of measured day-to-day gain when weights are sampled every 7 days.",
+        "procedure": "Sample at least 20 grains per date every 2 days from 10 to 35 days after anthesis on one cultivar, weigh them after oven drying at 80 degrees Celsius, and fit the same logistic curve. Compute the rate from the fit and also from the raw differences between adjacent dates. Repeat the raw-difference calculation using only every seventh day, as in the Shandong and Jining sampling.",
+        "controls": {
+          "untreated": {
+            "what": "The full every-2-day series, fitted and differenced",
+            "why": "The best estimate of the true rate curve, to compare each subset against."
+          },
+          "negative": {
+            "what": "Grains shuffled across dates before differencing",
+            "why": "If the shuffled rates also show a peak, the method creates peaks by chance."
+          },
+          "positive": {
+            "what": "A synthetic logistic curve with a known peak at 15 days, sampled at 7-day intervals",
+            "why": "Shows whether the sampling interval alone can move the peak to later days."
+          }
+        },
+        "readout": "Peak day of the fitted rate and of the raw-difference rate, for the full series and for the 7-day subset.",
+        "ifRight": "The fitted peak sits near 15 days in every case, and the 7-day raw-difference peak moves later, toward 25 to 30 days.",
+        "ifWrong": "The 7-day subset gives the same peak as the full series, so sampling interval does not explain the difference.",
+        "cost": "One season, one cultivar, about 300 grains per week, an oven and a balance, a spreadsheet for the fit."
+      }
+    },
+    {
+      "id": "g-w-maturity",
+      "title": "Physiological maturity: the day the grain stops gaining weight",
+      "line": "Physiological maturity is the day dry weight stops rising. In the fitted curves it falls between about 30 and 37 days after anthesis (30.2 to 37.3 days across two papers), but this is a model value, not an observed date.",
+      "more": [
+        "At maturity the grain is cut off from the plant's supply of sugar, so the store is closed and the dry weight stays put.",
+        "The authors define the duration of grain filling, T, as the time for the fitted curve to reach 99 percent of its final weight. That is a stand-in for maturity, chosen by the model, not a day anyone saw the grain stop.",
+        "Reported T values: 33.5 to 37.3 days (Yannong1212, Jining, 2020 to 2022; the 24.5 to 27.6 day figures in its table are D, the 5 to 95 percent window, not T); 30.2 to 35.8 days (Jining, 2021 to 2023, across treatments); the Shandong duration D is a different quantity and is not used here.",
+        "The Jining 2021 to 2023 paper harvested each plot 'when the crop reached physiological maturity', but gives no date for that harvest."
+      ],
+      "facts": [
+        {
+          "k": "Grain filling duration T, Yannong1212 (author fit)",
+          "v": "33.5 to 37.3 days, 2020 to 2022",
+          "src": [
+            "g-w-jining-2025"
+          ]
+        },
+        {
+          "k": "Grain filling duration T, Jining 2021 to 2023 (author fit)",
+          "v": "30.2 to 35.8 days across treatments",
+          "src": [
+            "g-w-jining-2026"
+          ]
+        },
+        {
+          "k": "Date of physiological maturity in any source read",
+          "v": "not stated (harvest was at maturity; no day given)",
+          "src": [
+            "g-w-jining-2026"
+          ]
+        }
+      ],
+      "src": [
+        "g-w-jining-2025",
+        "g-w-jining-2026"
+      ],
+      "links": [
+        "g-w-moisture",
+        "g-w-fitcheck"
+      ]
+    },
+    {
+      "id": "g-w-moisture",
+      "title": "Harvest moisture: the grain dries as it fills, but the number is not in the text",
+      "line": "Moisture is the share of the grain's fresh weight that is water. The grain loses water as it matures, so harvest moisture is set by the day the crop is cut, not by a fixed number.",
+      "more": [
+        "Grain moisture is calculated as (fresh weight minus dry weight) divided by fresh weight, times 100. The Yangling study used this formula on hundred-grain samples and reports that moisture falls with days after anthesis for all four cultivars, but its moisture values are in a figure.",
+        "A harvest-moisture target (the moisture at which the grain is combined) is set by agronomy extension practice, not by the growth papers we read. We did not find a full-text wheat source that gives a harvest moisture as a number, so none is given here."
+      ],
+      "facts": [
+        {
+          "k": "Grain moisture by days after anthesis, Yangling (QM725, FM8, WL169, XN9198)",
+          "v": "falls with DAA; values in figure only",
+          "src": [
+            "g-w-yangling-2026"
+          ]
+        },
+        {
+          "k": "Harvest moisture (percent) in any full-text source read",
+          "v": "not stated",
+          "src": [
+            "g-w-yangling-2026"
+          ]
+        }
+      ],
+      "src": [
+        "g-w-yangling-2026"
+      ],
+      "links": [
+        "g-w-maturity"
+      ]
+    },
+    {
+      "id": "g-w-fitcheck",
+      "title": "Checking the authors' curves: the peak day holds, the duration does not",
+      "line": "We recomputed the peak day from each printed curve. 13 of 18 printed peak days agree with ours to within 0.2 days; 5 differ by 0.3 to 1.6 days. The duration does not match the authors' own definition.",
+      "more": [
+        "We took each printed logistic equation and its coefficients, and computed Tmax as ln(b) divided by c. Of the 18 printed Tmax values in the Shandong and Jining tables, 13 sit within 0.2 days of ours.",
+        "The other 5 differ: Jimai 22 (2019) W2 by 0.45 days and W5 by 1.51 days; Jimai 22 (2020) W5 by 1.59 days; Yannong N150 by 0.31 days in both seasons. We report the spread as it is.",
+        "For the duration, the authors define D as the time from 5 to 95 percent of the final weight, which for a logistic is 2 ln(19) divided by c.",
+        "The printed D values were not re-run in full, so the size of their gap to this formula is not confirmed here; we do not use the printed D.",
+        "This check uses only the printed coefficients. It is not a new fit, and it does not replace the measured weights, which are in figures. The script is at wheat/scripts/check_logistic.py in our scratch folder."
+      ],
+      "facts": [
+        {
+          "k": "Tmax recomputed from printed coefficients, 18 rows",
+          "v": "13 within 0.2 days of printed Tmax; 5 differ by 0.3 to 1.6 days",
+          "src": [
+            "g-w-shandong-2025",
+            "g-w-jining-2025"
+          ]
+        },
+        {
+          "k": "Printed D compared with 2 ln(19)/c (UNVERIFIED: not re-run in full)",
+          "v": "the authors' figure of up to about 3.6 days; not confirmed by our recomputation",
+          "src": [
+            "g-w-shandong-2025",
+            "g-w-jining-2025"
+          ]
+        }
+      ],
+      "src": [
+        "g-w-shandong-2025",
+        "g-w-jining-2025"
+      ],
+      "links": [
+        "g-w-rate",
+        "g-w-maturity"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "anthesis",
+      "from": 0,
+      "to": 0,
+      "name": "Anthesis (flowering): day 0 for every grain-filling clock",
+      "card": "g-w-head"
+    },
+    {
+      "id": "fill-fast",
+      "from": 0,
+      "to": 16.2,
+      "name": "Fastest filling, model Tmax 12.7 to 16.2 days (author fits)",
+      "card": "g-w-rate"
+    },
+    {
+      "id": "fill-end",
+      "from": 30.2,
+      "to": 37.3,
+      "name": "End of filling, model T 30.2 to 37.3 days (author fits; maturity is not observed)",
+      "card": "g-w-maturity"
+    }
+  ],
+  "undated": [
+    "Sowing, emergence, tillering, jointing, stem elongation, heading: no dated full-text value in the sources read (card g-w-sow, g-w-head)",
+    "Harvest moisture: no number in the sources read (card g-w-moisture)"
+  ],
+  "publishedFits": [
+    {
+      "source": "g-w-jining-2025",
+      "equation": "y = a / (1 + b e^(-c x)), x = days after anthesis (the Shandong and Jining papers define the symbols in their Methods, which we did not fully read; the Jining 2021 to 2023 paper states x as days after anthesis)",
+      "note": "Author's own fit, printed in Table 2. Not our fit, not drawn. Coefficients for N0 2020-21: a 39.24, b 29.75, c 0.23."
+    },
+    {
+      "source": "g-w-shandong-2025",
+      "equation": "y = a / (1 + b e^(-c x)), x = days after anthesis (inferred from the sampling and the text 'the grain weight of different days after anthesis'; the symbol is not defined in the text we read)",
+      "note": "Author's own fit, printed in Table 2 for W1 to W5 in two seasons. Not drawn."
+    }
+  ],
+  "fit": {
+    "status": "none",
+    "note": "No fit is drawn. Our rule needs at least three dated grain-weight points printed as numbers in a full-text source. The sources we read print their dated weights only in figures. The authors' own curves are listed in publishedFits, labelled as theirs."
+  },
+  "terms": {
+    "DAA": "days after anthesis: the number of days since the flowers opened and were pollinated",
+    "anthesis": "the opening of the flowers and their pollination",
+    "tiller": "a side shoot from the base of the stem; each productive tiller carries one ear",
+    "logistic": "an S-shaped curve that rises slowly, then fastest, then levels off at a final value",
+    "Tmax": "the day in a fitted curve when the grain gains weight fastest",
+    "physiological maturity": "the point at which dry weight stops rising because the grain is cut off from the plant",
+    "dry weight": "the mass left after the water is driven off in an oven at 80 degrees Celsius"
+  },
+  "sources": {
+    "g-w-shandong-2025": {
+      "label": "Shandong study, Jimai 22, Yanzhou (Ji'ning), 2019 to 2021, Frontiers in Plant Science 2025, doi 10.3389/fpls.2025.1527224",
+      "href": "https://doi.org/10.3389/fpls.2025.1527224",
+      "type": "paper",
+      "year": 2025,
+      "read": "FULL",
+      "quote": "The grain sample were taken at 7, 14, 21, 28, 35 days after anthesis in both growth season."
+    },
+    "g-w-jining-2025": {
+      "label": "Shandong study, Yannong1212, Jining, 2020 to 2022, Frontiers in Plant Science 2025, doi 10.3389/fpls.2025.1565446",
+      "href": "https://doi.org/10.3389/fpls.2025.1565446",
+      "type": "paper",
+      "year": 2025,
+      "read": "FULL",
+      "quote": "40 spikes were taken from each plot at 7-d intervals."
+    },
+    "g-w-jining-2026": {
+      "label": "Shandong study, Xiaomeng station, Jining, 2021 to 2023, Frontiers in Plant Science 2026, doi 10.3389/fpls.2026.1776299",
+      "href": "https://doi.org/10.3389/fpls.2026.1776299",
+      "type": "paper",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "where x is the number of days after anthesis, y is the grain weight"
+    },
+    "g-w-yangling-2026": {
+      "label": "Northwest A&F University, four cultivars, Yangling, Shaanxi, 2024 to 2025, Foods 2026, doi 10.3390/foods15183340",
+      "href": "https://doi.org/10.3390/foods15183340",
+      "type": "paper",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "Normally developed grains from the middle portion of the tagged spikes were collected at 10, 16, 23, and 29 days after anthesis (DAA)."
+    },
+    "g-w-wenxi-2025": {
+      "label": "Shanxi Agricultural University, Yunhan 618, Wenxi, 2019 to 2021, Scientific Reports 2026, doi 10.1038/s41598-026-60142-4",
+      "href": "https://doi.org/10.1038/s41598-026-60142-4",
+      "type": "paper",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "Grain filling rate of winter wheat followed a uni-modal curve with days after anthesis, peaking at 25–30 day across all sowing rate treatments"
+    },
+    "g-w-korea-2026": {
+      "label": "Korean heat-stress study, Saekeumkang and Hwanggeumal, Plants 2026, doi 10.3390/plants15203130",
+      "href": "https://doi.org/10.3390/plants15203130",
+      "type": "paper",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "When high-temperature treatment was initiated at 10 days after heading (10 DAH)"
+    }
+  },
+  "unknown": [
+    "Dated grain dry weight or fresh weight as numbers: the Shandong (2019 to 2021), Jining (2020 to 2022), Jining (2021 to 2023) and Yangling papers print them only in figures. A dated series needs the figure data or the authors' raw data.",
+    "Sowing date, emergence, tillering curve and jointing date: no full-text wheat source with dated numbers found in this pass.",
+    "Harvest moisture as a number: not in any full-text source read.",
+    "Cultivar and site for the Jining 2021 to 2023 paper: not extracted from its Methods in this pass.",
+    {
+      "text": "Full text not returned by Europe PMC for {PMC12877789}, {PMC12875960}, {PMC13649509} (short records only); not read.",
+      "links": [
+        {
+          "id": "PMC12877789",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12877789/"
+        },
+        {
+          "id": "PMC12875960",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12875960/"
+        },
+        {
+          "id": "PMC13649509",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13649509/"
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC full-text XML: 6 wheat papers read in full (g-w-* sources); 2 open papers read in part for tables; 2 full-text requests returned no article text"
+    },
+    {
+      "kind": "papers",
+      "status": "searched, empty",
+      "note": "Europe PMC open-access query for wheat with grain weight and anthesis, 2012 to 2025 (40 hits, screened by title)"
+    },
+    {
+      "kind": "papers",
+      "status": "searched, empty",
+      "note": "Europe PMC open-access query for wheat with black layer or physiological maturity and grain moisture: no wheat maturity-moisture paper among the hits"
+    },
+    {
+      "kind": "extension",
+      "status": "found, not opened",
+      "note": "Penn State, University of Minnesota and University of Nebraska wheat pages are in the Wheat folder; their origin is not confirmed, so they are not cited"
+    },
+    {
+      "kind": "regulator",
+      "status": "not searched",
+      "note": "Official wheat variety and harvest-moisture guidance from state extension services"
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": "No preprint search in this pass"
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": "Chinese-language field trial reports, where most of the dated data sits, were not searched"
+    }
+  ]
+}

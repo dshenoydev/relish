@@ -133,14 +133,14 @@ function GuideInner() {
   const [at, setAt] = useState(0);
   const [readMode, setReadMode] = useState(() => get(READ) || "");
   const [done, setDone] = useState(false);
-  const [readPaused, setReadPaused] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [calm, setCalm] = useState(0);
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState(null);            // { stop, chunk, key, sentence, line }
   const [pose, setPose] = useState("idle");
   const [speaking, setSpeaking] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [readPaused, setReadPaused] = useState(false);
   const [voices, setVoices] = useState([]);
   const [choosing, setChoosing] = useState(false);
   const stopVoice = useRef(null), sayRef = useRef(null);
@@ -152,7 +152,13 @@ function GuideInner() {
   const sprite = useRef(null), bubble = useRef(null), spot = useRef(null), move = useRef(null), timers = useRef([]), auraAt = useRef(null);
   const visited = useRef(new Set()), firstMove = useRef(true), resumed = useRef(false);
 
-  const setMode = (m) => { set(MODE, m); setModeState(m); };
+  const setMode = (m) => { set(MODE, m); setModeState(m); window.dispatchEvent(new CustomEvent("relish-guide-mode", { detail: m })); };
+  // the reading switch (src/modes) turns the walk on and off from outside
+  useEffect(() => {
+    const on = (e) => { set(MODE, e.detail); setModeState(e.detail); setPaused(false); };
+    window.addEventListener("relish-guide-set", on);
+    return () => window.removeEventListener("relish-guide-set", on);
+  }, []);
   const setVoice = (v) => { set(VOICE, v ? "1" : null); setVoiceState(v); if (!v) { window.speechSynthesis?.cancel(); setChoosing(false); } };
   const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
   const clearTimers = () => { timers.current.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers.current = []; };
@@ -204,6 +210,14 @@ function GuideInner() {
   }, []);
   // the page's own intro (src/tabintro) and first-visit tour come first
   useEffect(() => { const look2 = () => setBusy(!!document.querySelector(".ti, .tt")); look2(); const id = setInterval(look2, 500); return () => clearInterval(id); }, []);
+  // a right answer in a quiz (dispatched by story/checkpoints/Quiz.jsx): the sprite does a short cheer hop
+  const [cheer, setCheer] = useState(false);
+  useEffect(() => {
+    let t;
+    const on = () => { setCheer(false); requestAnimationFrame(() => setCheer(true)); clearTimeout(t); t = setTimeout(() => setCheer(false), 700); };
+    window.addEventListener("relish-answer", on);
+    return () => { window.removeEventListener("relish-answer", on); clearTimeout(t); };
+  }, []);
   useEffect(() => { const on = (e) => setLookState(e.detail || getLook()); window.addEventListener(LOOK_EVENT, on); return () => window.removeEventListener(LOOK_EVENT, on); }, []);
 
   const active = mode === "on" && !!list && ready && calm < 3 && !paused && !busy;
@@ -371,7 +385,7 @@ function GuideInner() {
       : i === Math.floor(n / 2) && n > 5 ? "half" : view.stop.kind === "part" && words > 150 ? "long" : "";
     setExtra(moment && !view.stop.safe ? cheerFor(moment, quiet, look.body) : "");
     const still = isStill();
-    // the narrator reads the sentence: the spoken word is lit on the page. The sprite is NOT the one talking: no mouth sync, it just listens
+    // speak the sentence: mouth opens and closes with each word, the spoken word is lit on the page
     const sayIt = () => {
       const whole = window.CSS?.highlights && window.Highlight ? rangeOf(view.key, view.sentence) : null;
       const same = whole && whole.toString() === view.sentence;
@@ -381,19 +395,15 @@ function GuideInner() {
         onstart: () => { setSpeaking(true); setReadPaused(false); setNarrating(true); },
         onend: () => { setSpeaking(false); setReadPaused(false); setNarrating(false); clearTimeout(t); setPose("idle"); window.CSS?.highlights?.delete("gd-word"); },
         onword: (i, len) => {
+          // the sprite is not the narrator: its mouth does not follow the words (Amit, 29 Dec)
           const r = same ? subRange(whole, i, len) : null;
           if (r) CSS.highlights.set("gd-word", new window.Highlight(r));
         },
       });
     };
-    const talkMs = Math.min(2400, 500 + view.line.split(/\s+/).length * 140);
-    const voiced = voice && voiceSupported();   // with sound on, the mouth follows the voice instead of a timer
-    later(() => {
-      if (still || voiced) { setPose("idle"); return; }
-      let flip = 0; const id = setInterval(() => setPose(flip++ % 2 ? "idle" : "speak"), 150);
-      timers.current.push(id);
-      later(() => { clearInterval(id); setPose("idle"); }, talkMs);
-    }, still ? 0 : 700);
+    const voiced = voice && voiceSupported();   // read-aloud is on only when the reader switched it on (default off)
+    // the sprite does not talk for the narrator: no mouth timer, no mouth sync; it stays idle (listening) while the narrator reads
+    later(() => setPose("idle"), still ? 0 : 700);
     sayRef.current = sayIt;
     if (voiced) stopVoice.current = sayIt();
     return () => { alive = false; clearTimeout(touchTimer); clearTimers(); stopVoice.current?.(); stopVoice.current = null; watch?.disconnect(); relayout?.disconnect(); clearAura(view.key); view.key.classList?.add("gd-read"); if (hl) CSS.highlights.delete("gd-say"); window.CSS?.highlights?.delete("gd-word"); };
@@ -465,7 +475,7 @@ function GuideInner() {
     el.animate([{ transform: "translate(-50%, 0)", opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px), ${dy}px)`, opacity: 0 }], { duration: 900, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => el.remove();
   };
   // choosing a way to read moves the walk on to the first stop, so the reader never has to press Next as well
-  const pickMode = (id) => { set(READ, id); setReadMode(id); go(at + 1); };
+  const pickMode = (id) => { set(READ, id); setReadMode(id); window.dispatchEvent(new Event("relish-guide-read")); go(at + 1); };
   const go = (i) => {
     if (!stops.length) return;
     move.current?.finish();                                  // Next always answers at once
@@ -547,17 +557,20 @@ function GuideInner() {
   }, [active, view, cell]);
 
   if (typeof document === "undefined" || !list) return null;
+  // what the bubble would say, and whether the highlighted passage already says it (then the bubble stays away)
+  const sayLine = view && view.stop.kind !== "title" ? (readMode === "research" && view.stop.say ? view.stop.say : view.line) : "";
+  const sayOnPage = !!(view && sayLine && squash(view.sentence || "").includes(squash(sayLine)));
   const speakIcon = <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
   return createPortal(
     <>
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
-          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
+          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (cheer ? " is-cheer" : "")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
           </div>
-          <div ref={bubble} className={"gd-bubble" + (tucked ? " is-tucked" : "")}>
+          <div ref={bubble} className={"gd-bubble" + (tucked || away !== 0 ? " is-tucked" : "")}>
             {label && <p className="gd-bubble-label">{label}</p>}
             {view.stop.kind === "title" ? (
               <div className="gd-modes" role="group" aria-label="How do you want to read this?">
@@ -567,14 +580,9 @@ function GuideInner() {
                 ))}
               </div>
             ) : (
-              <p className="gd-bubble-say" hidden={!view.line && !(readMode === "research" && view.stop.say)}>{readMode === "research" && view.stop.say ? view.stop.say : view.line}</p>
+              <p className="gd-bubble-say" hidden={sayOnPage || !sayLine}>{sayLine}</p>
             )}
             {view.stop.kind !== "title" && readMode === "learn" && view.stop.say && <p className="gd-bubble-more">{view.stop.say}</p>}
-            {view.stop.kind !== "title" && list?.stops?.[0]?.kind === "title" && (
-              <button type="button" className="gd-reread" onClick={() => { setDone(false); setAt(0); }}>
-                Reading: {READ_MODES.find(([id]) => id === readMode)?.[1] || "not chosen"} · change
-              </button>
-            )}
             {extra && <p className="gd-bubble-extra">{extra}</p>}
             {voiceSupported() && (
               <button type="button" className="gd-voice" aria-pressed={voice} onClick={() => { setVoice(!voice); setChoosing(false); }} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>
@@ -601,10 +609,10 @@ function GuideInner() {
           const sp = spot.current; if (sp) window.scrollTo({ top: Math.max(0, sp.y - innerHeight * 0.35), behavior: isStill() ? "auto" : "smooth" });
           setAway(0);
         }}>
-          <span aria-hidden="true">{away < 0 ? "↑" : "↓"}</span> {away < 0 ? "We were up here" : "We were down here"}
+          <span aria-hidden="true">{away < 0 ? "↑" : "↓"}</span> We were here
         </button>
       )}
-      {active && editing && !choosing && <Look onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
+      {active && editing && !choosing && <Look readMode={readMode} readModes={READ_MODES} onReadMode={(id) => { set(READ, id); setReadMode(id); }} onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
       {active && (
         <nav className="gd-bar" aria-label="Reading guide" data-no-gloss>
           <div className="gd-progress" aria-hidden="true"><span style={{ width: `${((done ? n : at + 1) / n) * 100}%` }} /></div>
@@ -617,7 +625,7 @@ function GuideInner() {
         </nav>
       )}
       {offer && (
-        <aside className="gd-offer is-hello" aria-label="Reading guide" data-no-gloss>
+        <aside className="gd-offer is-hello" aria-label="Reading guide" data-no-gloss data-gd-entrance={PERSONALITY[look.body]?.entrance || "fly"}>
           <Sprite body={look.body} costume={look.costume} size={72} />
           <div>
             <p><b>Want a walk through this page?</b></p>

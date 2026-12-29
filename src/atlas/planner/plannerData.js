@@ -11,6 +11,7 @@ import householdJson from "../data/household.json";
 import shortsJson from "../data/shorts.json";
 import costJson from "../data/cost.json";
 import groceriesJson from "../data/groceries.json";
+import { recipeChecks } from "../../lib/labelCheck.js";
 
 export const planner = plannerJson || null;
 export const foodTable = foodsJson?.foods || {};
@@ -24,7 +25,7 @@ export const recipes = [
     ...x, isShort: true, slot: x.slot || "addon", name: x.title, prepMinutes: x.prepMinutes || 25,
     ingredients: x.ingredients.map((g) => ({ ...g, grams: (Number(g.grams) || 0) / Math.max(1, Number(x.servings) || 1) })),
   })),
-];
+].map((r) => ({ ...r, check: recipeChecks(r) })); // brand-dependent allergens, shown wherever the dish is
 export const annotations = annotationsJson?.recipes || {};
 export const householdData = householdJson || null;
 /** USD price per gram, merged from cost.json and groceries.json (first sourced price wins). */

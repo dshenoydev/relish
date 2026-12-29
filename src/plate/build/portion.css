@@ -1,16 +1,14 @@
-/* The portion bar (PortionBar.jsx). Plain layout; colours and type come from the page's --rl-* tokens. */
-.pt-bar { margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid var(--rl-line, #c9c4b6); border-radius: 12px; background: var(--rl-card, #fbfaf5); }
-.pt-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
-.pt-label { font-weight: 600; }
-.pt-range { flex: 1 1 200px; min-width: 0; accent-color: var(--rl-accent, #1f3d2e); }
-.pt-scale { font-size: .85rem; opacity: .75; white-space: nowrap; }
-.pt-help { font-size: .88rem; margin: .4rem 0; opacity: .85; }
-.pt-note { font-size: .92rem; margin: .4rem 0; padding: .4rem .6rem; border-left: 3px solid var(--rl-accent, #1f3d2e); }
-.pt-msg { font-size: .9rem; margin: .4rem 0; font-weight: 600; }
-.pt-fit, .pt-store { margin-top: .5rem; }
-.pt-fit > summary, .pt-store > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
-.pt-q { border: 0; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-.pt-q > legend { font-weight: 600; margin-bottom: .3rem; width: 100%; }
-.pt-chip { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: .3rem .7rem; border: 1px solid var(--rl-line, #c9c4b6); border-radius: 999px; cursor: pointer; font-size: .9rem; }
-.pt-btns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+/* The portion bar (PortionBar.jsx). Layout only; chips, range, buttons and folds are styled in build.css ("controls"). */
+.pt-bar { margin: 0 0 1rem; padding: .9rem 1rem; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); box-shadow: var(--rl-card-shadow); }
+.pt-row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
+.pt-label { font: 700 15px/1.4 var(--rl-sans); }
+.pt-range { flex: 1 1 200px; min-width: 0; }
+.pt-scale { font: var(--rl-caption); color: var(--rl-muted); white-space: nowrap; }
+.pt-help { font: var(--rl-caption); color: var(--rl-muted); margin: .4rem 0; }
+.pt-note { font: 500 14.5px/1.45 var(--rl-sans); margin: .5rem 0; padding: .55rem .8rem; border-left: 3px solid var(--rl-accent); border-radius: 0 var(--rl-radius-sm) var(--rl-radius-sm) 0; background: var(--rl-accent-soft); }
+.pt-msg { font: 700 14px/1.45 var(--rl-sans); margin: .4rem 0; }
+.pt-fit, .pt-store { margin-top: .25rem; }
+.pt-q { border: 0; padding: 0; margin: .7rem 0 0; min-width: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.pt-q > legend { font: 700 14px/1.4 var(--rl-sans); padding: 0; margin-bottom: .4rem; width: 100%; }
+.pt-btns { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
 @media (max-width: 420px) { .pt-scale { display: none; } }

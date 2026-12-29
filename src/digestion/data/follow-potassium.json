@@ -1,215 +1,757 @@
 {
-  "id": "follow-potassium",
-  "nutrient": "potassium",
-  "title": "Following the potassium from a banana",
-  "line": "Most of a banana's potassium is dissolved inside its cells, and the cell wall is the packaging that holds the cells together. Chewing breaks the packaging; absorption is mostly passive; the body then keeps the blood level in a narrow range, with the cells as the store.",
-  "food": {"id": "banana", "name": "a medium banana", "fdc": 173944},
-  "serving": {
-    "name": "one medium banana",
-    "grams": 118,
-    "mg": 422,
-    "ions": "about 6.5 x 10^21 potassium ions (K+)",
-    "arithmetic": "118 g x 358 mg per 100 g = 422 mg. 0.422 g / 39.10 g per mol = 0.0108 mol. 0.0108 mol x 6.022 x 10^23 ions per mol = 6.5 x 10^21 K+ ions. Protein is not counted here.",
-    "src": ["k-fdc", "k-portion"]
+ "id": "follow-potassium",
+ "nutrient": "potassium",
+ "title": "Following the potassium from a banana",
+ "line": "Most of a banana's potassium is dissolved inside its cells, and the cell wall is the packaging that holds the cells together. Chewing breaks the packaging; absorption is mostly passive; the body then keeps the blood level in a narrow range, with the cells as the store.",
+ "food": {
+  "id": "banana",
+  "name": "a medium banana",
+  "fdc": 173944
+ },
+ "serving": {
+  "name": "one medium banana",
+  "grams": 118,
+  "mg": 422,
+  "ions": "about 6.5 x 10^21 potassium ions (K+)",
+  "arithmetic": "118 g x 358 mg per 100 g = 422 mg. 0.422 g / 39.10 g per mol = 0.0108 mol. 0.0108 mol x 6.022 x 10^23 ions per mol = 6.5 x 10^21 K+ ions. Protein is not counted here.",
+  "src": [
+   "k-fdc",
+   "k-portion"
+  ]
+ },
+ "stops": [
+  {
+   "id": "banana-tissue",
+   "title": "1. Inside the banana: cells, walls, water and potassium",
+   "line": "The pulp is thousands of cells packed together. Each cell has a stiff wall outside a thin living membrane. The potassium is dissolved in the water inside the cell, not stuck to the wall.",
+   "form": "dissolved K+ ions in cell water, inside walls made of polysaccharides",
+   "movers": [],
+   "control": [
+    "Ripening (ethylene gas) softens the pulp and turns starch into sugar, but does not remove the potassium"
+   ],
+   "fraction": {
+    "text": "Not measured for banana pulp in the sources read. Plant-cell general: the cytosol (the cell's water-based interior) holds about 100 mM K+, and the vacuole (a large water-filled storage bag inside the cell) holds more.",
+    "src": [
+     "k-plant-review"
+    ]
+   },
+   "next": [
+    "chewing"
+   ],
+   "cards": [
+    "k-banana-cell-wall",
+    "k-potassium-ion",
+    "k-cytosol"
+   ],
+   "scene": {
+    "caption": "Pulp cells: an elongated cell with a cell wall, water and dissolved ions. Potassium ions drawn as dots inside the water, not inside the wall.",
+    "actors": [
+     {
+      "name": "cellulose microfibril",
+      "shape": "long straight rope of glucose chains",
+      "size_nm": null,
+      "count_relative": "many, in layers",
+      "motion": "static, the scaffold"
+     },
+     {
+      "name": "pectin and hemicellulose",
+      "shape": "branched sugar polymers filling the wall",
+      "size_nm": null,
+      "count_relative": "many",
+      "motion": "static; cross-linked"
+     },
+     {
+      "name": "K+ ion",
+      "shape": "sphere",
+      "size_nm": null,
+      "count_relative": "about 6.5 x 10^21 in one banana",
+      "motion": "fast random drift in water"
+     }
+    ],
+    "events": [
+     "A potassium ion drifts across the cell interior; it does not stick to the cellulose"
+    ],
+    "image": "/digestion/scenes/follow-potassium-banana-tissue.png"
+   }
   },
-  "stops": [
+  {
+   "id": "chewing",
+   "title": "2. Mouth: chewing breaks the cells open",
+   "line": "Chewing does not dissolve the potassium. It tears the cell walls, so the cell water is released and mixes with saliva.",
+   "form": "crushed cells and free cell water",
+   "movers": [
     {
-      "id": "banana-tissue",
-      "title": "1. Inside the banana: cells, walls, water and potassium",
-      "line": "The pulp is thousands of cells packed together. Each cell has a stiff wall outside a thin living membrane. The potassium is dissolved in the water inside the cell, not stuck to the wall.",
-      "form": "dissolved K+ ions in cell water, inside walls made of polysaccharides",
-      "movers": [],
-      "control": ["Ripening (ethylene gas) softens the pulp and turns starch into sugar, but does not remove the potassium"],
-      "fraction": {"text": "Not measured for banana pulp in the sources read. Plant-cell general: the cytosol (the cell's water-based interior) holds about 100 mM K+, and the vacuole (a large water-filled storage bag inside the cell) holds more.", "src": ["k-plant-review"]},
-      "next": ["chewing"],
-      "cards": ["k-banana-cell-wall", "k-potassium-ion", "k-cytosol"],
-      "scene": {
-        "caption": "Pulp cells: an elongated cell with a cell wall, water and dissolved ions. Potassium ions drawn as dots inside the water, not inside the wall.",
-        "actors": [
-          {"name": "cellulose microfibril", "shape": "long straight rope of glucose chains", "size_nm": null, "count_relative": "many, in layers", "motion": "static, the scaffold"},
-          {"name": "pectin and hemicellulose", "shape": "branched sugar polymers filling the wall", "size_nm": null, "count_relative": "many", "motion": "static; cross-linked"},
-          {"name": "K+ ion", "shape": "sphere", "size_nm": null, "count_relative": "about 6.5 x 10^21 in one banana", "motion": "fast random drift in water"}
-        ],
-        "events": ["A potassium ion drifts across the cell interior; it does not stick to the cellulose"]
-      }
-    },
-    {
-      "id": "chewing",
-      "title": "2. Mouth: chewing breaks the cells open",
-      "line": "Chewing does not dissolve the potassium. It tears the cell walls, so the cell water is released and mixes with saliva.",
-      "form": "crushed cells and free cell water",
-      "movers": [{"name": "teeth and tongue (mechanical, no enzyme)", "gene": null, "card": "k-chewing"}],
-      "control": ["Chewing force and how long you chew; soft, ripe fruit breaks more easily than unripe fruit"],
-      "fraction": {"text": "Not quantified in the sources read; the paper that examined banana cell walls describes the cells as elongated and with cell-to-cell adhesion, which is what chewing must overcome.", "src": ["k-cellwall-paper"]},
-      "next": ["saliva"],
-      "cards": ["k-chewing", "k-cell-adhesion"],
-      "scene": {
-        "caption": "Teeth crush the pulp; cell walls split and cell water spills out.",
-        "actors": [
-          {"name": "molars", "shape": "crushing surface", "size_nm": null, "count_relative": "2 sets", "motion": "up and down, sideways grind"},
-          {"name": "cell wall fragments", "shape": "flat sheets of polysaccharide", "size_nm": null, "count_relative": "many", "motion": "tear"}
-        ],
-        "events": ["A cell wall tears; its water and dissolved potassium leave the cell"]
-      }
-    },
-    {
-      "id": "saliva",
-      "title": "3. Saliva: the enzyme in saliva does not touch potassium",
-      "line": "Saliva's main enzyme, alpha-amylase, cuts starch into shorter sugars. Potassium is an ion, and there is no enzyme that breaks it, so saliva only dilutes and carries it.",
-      "form": "dissolved K+ in a watery mix of food and saliva",
-      "movers": [{"name": "salivary alpha-amylase", "gene": "AMY1", "card": "salivary-amylase"}],
-      "control": ["Saliva flow, which the nervous system controls"],
-      "fraction": {"text": "Amylase acts on starch, not on K+; the potassium passes through the mouth unchanged.", "src": ["k-plant-review"]},
-      "next": ["stomach"],
-      "cards": ["salivary-amylase", "k-potassium-ion"],
-      "scene": {
-        "caption": "Saliva enters the bolus. Amylase (white) acts on starch chains; the K+ ions (dots) pass by untouched.",
-        "actors": [
-          {"name": "alpha-amylase", "shape": "globe with a cleft", "size_nm": null, "count_relative": "many", "motion": "drifts; binds starch"},
-          {"name": "K+ ion", "shape": "sphere", "size_nm": null, "count_relative": "many", "motion": "drifts unchanged"}
-        ],
-        "events": ["An amylase binds a starch chain; a K+ ion passes it without any bond change"]
-      }
-    },
-    {
-      "id": "stomach",
-      "title": "4. Stomach: acid softens the mix; the ion stays dissolved",
-      "line": "Stomach acid and churning break the rest of the cell walls and mix the contents. The potassium remains a free ion.",
-      "form": "dissolved K+ in acidic, broken-down pulp",
-      "movers": [{"name": "stomach contents (acid and churning)", "gene": null, "card": "k-stomach"}],
-      "control": ["Stomach emptying rate, which controls how fast the mix reaches the small intestine"],
-      "fraction": {"text": "Not quantified for potassium in the sources read.", "src": []},
-      "next": ["small-intestine"],
-      "cards": ["k-stomach"],
-      "scene": {
-        "caption": "The stomach churns the bolus; cell fragments shrink; K+ ions stay in solution.",
-        "actors": [{"name": "stomach acid (H+ and Cl-)", "shape": "small ions", "size_nm": null, "count_relative": "many", "motion": "fast drift"}],
-        "events": ["Acid lowers the pH; the K+ stays dissolved"]
-      }
-    },
-    {
-      "id": "small-intestine",
-      "title": "5. Small intestine: the potassium crosses the gut wall, mostly by passive diffusion",
-      "line": "Potassium mostly crosses the lining of the small intestine by passive diffusion, which means it moves down its concentration gradient without the cell spending energy to push it.",
-      "form": "dissolved K+ crossing the lining cells or between them",
-      "movers": [{"name": "passive diffusion (no single named carrier established here)", "gene": null, "card": "k-passive-absorption"}],
-      "control": ["Gradients, not a hormone; the kidney adjusts later"],
-      "fraction": {"text": "About 90% of ingested potassium is absorbed in the healthy adult, per the NIH fact sheet. For one banana that is about 380 mg of the 422 mg.", "src": ["k-ods"]},
-      "next": ["blood"],
-      "cards": ["k-passive-absorption", "k-ods-fraction"],
-      "scene": {
-        "caption": "Small intestine lining: K+ ions move through the cell layer into the blood side, mostly by passive drift.",
-        "actors": [{"name": "K+ ion", "shape": "sphere", "size_nm": null, "count_relative": "about 5.9 x 10^21 absorbed per banana", "motion": "passive drift down the gradient"}],
-        "events": ["A K+ ion slips through a gap or channel; no ATP is spent on the crossing itself"]
-      }
-    },
-    {
-      "id": "blood",
-      "title": "6. Blood: a narrow range, with the cells as the store",
-      "line": "Only about 2% of the body's potassium is in the fluid outside cells. The blood level is held in a narrow range, so most of what you eat goes into cells or out in urine.",
-      "form": "dissolved K+ in blood plasma",
-      "movers": [{"name": "Na+/K+-ATPase (the pump)", "gene": "ATP1A1", "card": "k-pump"}],
-      "control": ["Insulin (moves K+ into cells; not yet sourced here, see unknown)", "aldosterone (kidney hormone; see kidney stop)"],
-      "fraction": {"text": "About 98% of total body potassium is inside cells; about 2% is outside.", "src": ["k-intracellular"]},
-      "next": ["pump", "kidney"],
-      "cards": ["k-serum-range", "k-pump", "k-insulin"],
-      "scene": {
-        "caption": "Blood carries a small share of the potassium; most sits inside the cells in the body.",
-        "actors": [{"name": "plasma K+", "shape": "sphere", "size_nm": null, "count_relative": "about 2% of body K+", "motion": "carried in the blood flow"}],
-        "events": ["The blood level stays within a narrow range; the cells hold the rest"]
-      }
-    },
-    {
-      "id": "pump",
-      "title": "7. Cells: the pump takes three sodium out and two potassium in",
-      "line": "The Na+/K+-ATPase is a protein in the membrane that uses one ATP per cycle to push three sodium ions out and bring two potassium ions in. That keeps potassium high inside and sodium low inside, which is how a cell holds its voltage.",
-      "form": "K+ bound to the pump's outer side, then released inside the cell",
-      "movers": [{"name": "Na+/K+-ATPase alpha subunit", "gene": "ATP1A1", "card": "k-pump"}],
-      "control": ["ATP supply (the pump needs ATP); the cell's own sodium level"],
-      "fraction": {"text": "Each pump cycle moves 2 K+ in per ATP. The cell's gradient is the price of keeping the cell's voltage.", "src": ["k-pump-ratio"]},
-      "next": ["neurons"],
-      "cards": ["k-pump", "k-membrane-voltage"],
-      "scene": {
-        "caption": "Pump: an alpha subunit with a cytoplasmic side and an outside side. K+ ions bind outside, then are released inside; Na+ are released outside. ATP drives the cycle.",
-        "actors": [
-          {"name": "Na+/K+-ATPase", "shape": "ring-shaped membrane protein with a long cytoplasmic loop", "size_nm": 15.4, "count_relative": "many per neuron", "motion": "cycles between two shapes (E1 and E2); PDB 4HQJ (Na-bound) and 2ZXE (K-bound, E2)"},
-          {"name": "ATP", "shape": "small molecule", "size_nm": null, "count_relative": "one per cycle", "motion": "binds and is split"}
-        ],
-        "events": ["K+ binds outside; ATP is split; the pump flips; K+ is released inside"]
-      }
-    },
-    {
-      "id": "neurons",
-      "title": "8. Neurons: potassium channels set the voltage; the pump keeps the gradient",
-      "line": "A nerve cell's voltage depends on potassium leaking out through potassium channels. The pump keeps the potassium high inside so the leak works. Brain sodium pumping is a large share of its oxygen use.",
-      "form": "K+ in the cell, leaking out through channels",
-      "movers": [
-        {"name": "potassium channel (bacterial model KcsA; human channels are a different family)", "gene": "kcsA (bacterial)", "card": "k-neuron-channels"},
-        {"name": "voltage-gated sodium channel (Nav1.4 structure as an example)", "gene": "SCN4A", "card": "k-neuron-channels"}
-      ],
-      "control": ["Membrane voltage; neurotransmitters; ATP"],
-      "fraction": {"text": "In rabbit brain slices, blocking the pump with ouabain cut oxygen use by 50%. A later measure found pumping was 55% of the brain's oxygen use under one anaesthetic condition.", "src": ["k-neuron-energy"]},
-      "next": ["kidney"],
-      "cards": ["k-neuron-channels", "k-neuron-energy"],
-      "scene": {
-        "caption": "Neuron membrane: K+ leaks out through channels; the pump restores the gradient. The KcsA filter (bacterial model) selects K+ over Na+.",
-        "actors": [
-          {"name": "KcsA potassium channel", "shape": "four-fold symmetric pore", "size_nm": 6.2, "count_relative": "model of one class", "motion": "gates open and shut; PDB 1BL8 (bacterial)"},
-          {"name": "Nav1.4 sodium channel", "shape": "one large protein with four domains", "size_nm": 12.4, "count_relative": "per axon", "motion": "opens to let Na+ in; PDB 6AGF"}
-        ],
-        "events": ["K+ leaves the cell through a channel; the membrane voltage falls back"]
-      }
-    },
-    {
-      "id": "kidney",
-      "title": "9. Kidney: the body's dial for potassium loss",
-      "line": "The kidney filters potassium out of the blood and then reabsorbs or secretes it, which is how the body sets the amount lost in urine.",
-      "form": "K+ in filtrate, then in urine",
-      "movers": [{"name": "kidney tubule transport (not itemised here)", "gene": null, "card": "k-kidney"}],
-      "control": ["Dietary intake (higher intake, more urinary loss); kidney disease and some medicines change this; aldosterone (not yet sourced here)"],
-      "fraction": {"text": "A minimum of 5 mmol (about 195 mg) of potassium is lost in urine each day in healthy adults, per the NIH fact sheet.", "src": ["k-ods"]},
-      "next": [],
-      "cards": ["k-kidney", "k-serum-range"],
-      "scene": {
-        "caption": "Kidney tubules: potassium is handled in step with intake; urine carries the surplus.",
-        "actors": [{"name": "urine K+", "shape": "dissolved ions", "size_nm": null, "count_relative": "at least 5 mmol per day", "motion": "carried in urine"}],
-        "events": ["A high intake is excreted quickly in healthy people, unless body stores are low"]
-      }
+     "name": "teeth and tongue (mechanical, no enzyme)",
+     "gene": null,
+     "card": "k-chewing"
     }
-  ],
-  "flips": [
-    {"guess": "Banana potassium is locked into fibrous polypeptides (protein fibres) and polysaccharide clusters.", "answer": "The wall is mostly polysaccharide (cellulose, hemicellulose, pectin). The potassium is not bound to the fibre; it is dissolved in the cell water inside the cell. Structural proteins are a small part of the wall.", "card": "k-banana-cell-wall"},
-    {"guess": "Saliva enzymes free the potassium.", "answer": "Saliva's amylase acts on starch. Chewing frees the potassium by tearing cells.", "card": "k-chewing"},
-    {"guess": "A pump moves potassium out of the gut into the blood.", "answer": "Absorption is mostly passive diffusion; the pump does its work later, inside the cells.", "card": "k-passive-absorption"},
-    {"guess": "Potassium goes straight from the gut to the neurons.", "answer": "It enters the blood, where its level is held in a narrow range. Most of the body's potassium is inside cells, and the pump keeps it there; neurons get theirs from the blood like every other cell.", "card": "k-serum-range"}
-  ],
-  "ledger_amounts": [
-    {"a": "Serving is one medium banana, 118 g", "alternative": "Use 100 g or a banana of another size", "effect": "422 mg becomes 358 mg per 100 g, or scales with mass"},
-    {"a": "Potassium content 358 mg per 100 g (USDA SR Legacy)", "alternative": "Another USDA entry or a different cultivar", "effect": "Banana potassium ranges by variety and ripeness; not measured here"},
-    {"a": "About 90% of ingested potassium is absorbed", "alternative": "100% absorbed", "effect": "380 mg becomes 422 mg reaching the blood"},
-    {"a": "Potassium is absorbed by passive diffusion", "alternative": "Some active transport", "effect": "Changes how many ATP per absorbed ion, not the total"}
-  ],
-  "sources": {
-    "k-fdc": {"label": "USDA FoodData Central, Bananas, raw (FDC ID 173944, SR Legacy); values as cached in the site's atlas data (wt/src/atlas/data/foods.json)", "href": "https://fdc.nal.usda.gov/food-details/173944/nutrients", "type": "dataset", "year": 2019, "read": "PART", "quote": "\"name\": \"Bananas, raw\" ... \"potassium\": 358"},
-    "k-portion": {"label": "USDA FoodData Central portion for banana: medium (7 to 7-7/8 in long), 118 g, as in the site's food data (wt/src/body/foods.json)", "href": "https://fdc.nal.usda.gov/food-details/173944/nutrients", "type": "dataset", "year": 2019, "read": "PART", "quote": "\"fdcText\": \"medium (7\\\" to 7-7/8\\\" long)\", \"grams\": 118"},
-    "k-ods": {"label": "NIH Office of Dietary Supplements, Potassium fact sheet, health professional", "href": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/", "type": "agency", "year": 2022, "read": "PART", "quote": "Potassium is absorbed via passive diffusion, primarily in the small intestine [2,4,5]. About 90% of ingested potassium is absorbed and used to maintain its normal intracellular and extracellular concentrations [3,5]. The kidneys can adapt to variable potassium intakes in healthy individuals, but a minimum of 5 mmol (about 195 mg) potassium is excreted daily in urine [3]."},
-    "k-intracellular": {"label": "Potassium Homeostasis and the Systemic Consequences of Intracellular Potassium Deficiency (Biomolecules 2026; PMC13511492)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511492/", "type": "paper", "year": 2026, "read": "PART", "quote": "Approximately 98% of total body potassium resides within the intracellular compartment, whereas only about 2% is present in the extracellular fluid, where serum potassium concentration is tightly regulated within a narrow physiological range"},
-    "k-cellwall-paper": {"label": "Cell Wall Polymer Composition and Spatial Distribution in Ripe Banana and Mango Fruit (Front Plant Sci 2019; PMC6629905)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6629905/", "type": "paper", "year": 2019, "read": "PART", "quote": "Banana cells showed distinctively elongated shapes with distinct distribution of pectin and hemicellulose epitopes at the cell surface."},
-    "k-plant-review": {"label": "Plant potassium and chloride transport review (New Phytologist Tansley review, PMC11617655)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11617655/", "type": "paper", "year": 2024, "read": "PART", "quote": "During the depolarization, K + and Cl − are released by ion channels in the plasma and vacuolar membranes"},
-    "k-pump": {"label": "Na+,K+-ATPase crystal structures (PDB 4HQJ, Na-bound; 2ZXE, E2 K-bound), coordinates read and bounding box computed by us", "href": "https://www.rcsb.org/structure/4HQJ", "type": "dataset", "year": 2013, "read": "FULL", "quote": "PDB titles: 'Crystal structure of Na+,K+-ATPase in the Na+-bound state' (4HQJ); 'Crystal structure of the sodium - potassium pump in the E2.2K+.Pi state' (2ZXE)"},
-    "k-pump-ratio": {"label": "Sodium-potassium pump review (J Physiol symposium; PMC4560575)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4560575/", "type": "paper", "year": 2015, "read": "PART", "quote": "which pumps three sodium ions out of a cell in exchange for shuttling two potassium ions into it."},
-    "k-neuron-energy": {"label": "Sodium-potassium pump review (J Physiol symposium; PMC4560575)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4560575/", "type": "paper", "year": 2015, "read": "PART", "quote": "they found that sodium pumping was responsible for 55% of the brain's oxygen usage, relative to the oxygen use in animals anaesthetised with halothane"},
-    "k-kidney-review": {"label": "Na/K-ATPase in the renal proximal tubule cell (Front Physiol 2026; PMC13494715)", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494715/", "type": "paper", "year": 2026, "read": "PART", "quote": "The contribution of the proximal nephron in this process is major, with the RPT responsible for the reabsorption of about 65% of the filtered load"},
-    "k-ion-structure": {"label": "KcsA potassium channel crystal structure (PDB 1BL8, Streptomyces lividans); bounding box computed by us", "href": "https://www.rcsb.org/structure/1BL8", "type": "dataset", "year": 1998, "read": "FULL", "quote": "PDB title: 'POTASSIUM CHANNEL (KCSA) FROM STREPTOMYCES LIVIDANS'"},
-    "k-nav": {"label": "Nav1.4 sodium channel with beta1 (PDB 6AGF); bounding box computed by us", "href": "https://www.rcsb.org/structure/6AGF", "type": "dataset", "year": 2018, "read": "FULL", "quote": "PDB title: 'Structure of the human voltage-gated sodium channel Nav1.4 in complex with beta1'"}
+   ],
+   "control": [
+    "Chewing force and how long you chew; soft, ripe fruit breaks more easily than unripe fruit"
+   ],
+   "fraction": {
+    "text": "Not quantified in the sources read; the paper that examined banana cell walls describes the cells as elongated and with cell-to-cell adhesion, which is what chewing must overcome.",
+    "src": [
+     "k-cellwall-paper"
+    ]
+   },
+   "next": [
+    "saliva"
+   ],
+   "cards": [
+    "k-chewing",
+    "k-cell-adhesion"
+   ],
+   "scene": {
+    "caption": "Teeth crush the pulp; cell walls split and cell water spills out.",
+    "actors": [
+     {
+      "name": "molars",
+      "shape": "crushing surface",
+      "size_nm": null,
+      "count_relative": "2 sets",
+      "motion": "up and down, sideways grind"
+     },
+     {
+      "name": "cell wall fragments",
+      "shape": "flat sheets of polysaccharide",
+      "size_nm": null,
+      "count_relative": "many",
+      "motion": "tear"
+     }
+    ],
+    "events": [
+     "A cell wall tears; its water and dissolved potassium leave the cell"
+    ],
+    "image": "/digestion/scenes/follow-potassium-chewing.png"
+   }
   },
-  "unknown": [
-    "Which carrier or channel does the potassium use to cross the small intestine wall; the NIH fact sheet says passive diffusion but names no specific protein. Not yet sourced.",
-    "How much of a banana's potassium is free versus bound to cell-wall material, in the fruit itself; not measured in the banana paper read.",
-    "Insulin's role in moving potassium into cells: the mechanism is in the literature but not yet read from a source for this page.",
-    "Aldosterone's role in the kidney's potassium handling: not yet read from a source for this page (the sodium-side source names it).",
-    "Banana cell and potassium-ion sizes (size_nm null): not yet read from a source; a computed value would need a published dimension.",
-    "The count of proteins that need potassium is not on this page; the sibling project (relish-dynamics) owns the proteome-wide count."
-  ],
-  "safety": "Potassium amounts here are described, not prescribed. People with kidney or heart conditions, or on certain medicines, should ask their clinician before changing potassium intake. This page gives no supplement advice. Symptoms: talk to a clinician."
+  {
+   "id": "saliva",
+   "title": "3. Saliva: the enzyme in saliva does not touch potassium",
+   "line": "Saliva's main enzyme, alpha-amylase, cuts starch into shorter sugars. Potassium is an ion, and there is no enzyme that breaks it, so saliva only dilutes and carries it.",
+   "form": "dissolved K+ in a watery mix of food and saliva",
+   "movers": [
+    {
+     "name": "salivary alpha-amylase",
+     "gene": "AMY1",
+     "card": "salivary-amylase",
+     "accession": "P0DTE7",
+     "residues": 511,
+     "kda": 57.8,
+     "size_nm": "open",
+     "note": "Active salivary amylase record (AMY1B). P04745 is inactive: demerged into P0DTE7, P0DTE8, P0DUB6."
+    }
+   ],
+   "control": [
+    "Saliva flow, which the nervous system controls"
+   ],
+   "fraction": {
+    "text": "Amylase acts on starch, not on K+; the potassium passes through the mouth unchanged.",
+    "src": [
+     "k-plant-review"
+    ]
+   },
+   "next": [
+    "stomach"
+   ],
+   "cards": [
+    "salivary-amylase",
+    "k-potassium-ion"
+   ],
+   "scene": {
+    "caption": "Saliva enters the bolus. Amylase (white) acts on starch chains; the K+ ions (dots) pass by untouched.",
+    "actors": [
+     {
+      "name": "alpha-amylase",
+      "shape": "globe with a cleft",
+      "size_nm": null,
+      "count_relative": "many",
+      "motion": "drifts; binds starch"
+     },
+     {
+      "name": "K+ ion",
+      "shape": "sphere",
+      "size_nm": null,
+      "count_relative": "many",
+      "motion": "drifts unchanged"
+     }
+    ],
+    "events": [
+     "An amylase binds a starch chain; a K+ ion passes it without any bond change"
+    ],
+    "image": "/digestion/scenes/follow-potassium-saliva.png"
+   }
+  },
+  {
+   "id": "stomach",
+   "title": "4. Stomach: acid softens the mix; the ion stays dissolved",
+   "line": "Stomach acid and churning break the rest of the cell walls and mix the contents. The potassium remains a free ion.",
+   "form": "dissolved K+ in acidic, broken-down pulp",
+   "movers": [
+    {
+     "name": "stomach contents (acid and churning)",
+     "gene": null,
+     "card": "k-stomach"
+    }
+   ],
+   "control": [
+    "Stomach emptying rate, which controls how fast the mix reaches the small intestine"
+   ],
+   "fraction": {
+    "text": "Not quantified for potassium in the sources read.",
+    "src": []
+   },
+   "next": [
+    "small-intestine"
+   ],
+   "cards": [
+    "k-stomach"
+   ],
+   "scene": {
+    "caption": "The stomach churns the bolus; cell fragments shrink; K+ ions stay in solution.",
+    "actors": [
+     {
+      "name": "stomach acid (H+ and Cl-)",
+      "shape": "small ions",
+      "size_nm": null,
+      "count_relative": "many",
+      "motion": "fast drift"
+     }
+    ],
+    "events": [
+     "Acid lowers the pH; the K+ stays dissolved"
+    ],
+    "image": "/digestion/scenes/follow-potassium-stomach.png"
+   }
+  },
+  {
+   "id": "small-intestine",
+   "title": "5. Small intestine: the potassium crosses the gut wall, mostly by passive diffusion",
+   "line": "Potassium mostly crosses the lining of the small intestine by passive diffusion, which means it moves down its concentration gradient without the cell spending energy to push it.",
+   "form": "dissolved K+ crossing the lining cells or between them",
+   "movers": [
+    {
+     "name": "passive diffusion (no single named carrier established here)",
+     "gene": null,
+     "card": "k-passive-absorption"
+    }
+   ],
+   "control": [
+    "Gradients, not a hormone; the kidney adjusts later"
+   ],
+   "fraction": {
+    "text": "About 90% of ingested potassium is absorbed in the healthy adult, per the NIH fact sheet. For one banana that is about 380 mg of the 422 mg.",
+    "src": [
+     "k-ods",
+     "deep-ods-k"
+    ]
+   },
+   "next": [
+    "blood"
+   ],
+   "cards": [
+    "k-passive-absorption",
+    "k-ods-fraction"
+   ],
+   "scene": {
+    "caption": "Small intestine lining: K+ ions move through the cell layer into the blood side, mostly by passive drift.",
+    "actors": [
+     {
+      "name": "K+ ion",
+      "shape": "sphere",
+      "size_nm": null,
+      "count_relative": "about 5.9 x 10^21 absorbed per banana",
+      "motion": "passive drift down the gradient"
+     }
+    ],
+    "events": [
+     "A K+ ion slips through a gap or channel; no ATP is spent on the crossing itself"
+    ],
+    "image": "/digestion/scenes/follow-potassium-small-intestine.png"
+   }
+  },
+  {
+   "id": "blood",
+   "title": "6. Blood: a narrow range, with the cells as the store",
+   "line": "Only about 2% of the body's potassium is in the fluid outside cells. The blood level is held in a narrow range, so most of what you eat goes into cells or out in urine.",
+   "form": "dissolved K+ in blood plasma",
+   "movers": [
+    {
+     "name": "Na+/K+-ATPase (the pump)",
+     "gene": "ATP1A1",
+     "card": "k-pump"
+    }
+   ],
+   "control": [
+    "Insulin (moves K+ into cells; not yet sourced here, see unknown)",
+    "aldosterone (kidney hormone; see kidney stop)"
+   ],
+   "fraction": {
+    "text": "About 98% of total body potassium is inside cells; about 2% is outside.",
+    "src": [
+     "k-intracellular",
+     "deep-pmc13511492"
+    ]
+   },
+   "next": [
+    "pump",
+    "kidney"
+   ],
+   "cards": [
+    "k-serum-range",
+    "k-pump",
+    "k-insulin"
+   ],
+   "scene": {
+    "caption": "Blood carries a small share of the potassium; most sits inside the cells in the body.",
+    "actors": [
+     {
+      "name": "plasma K+",
+      "shape": "sphere",
+      "size_nm": null,
+      "count_relative": "about 2% of body K+",
+      "motion": "carried in the blood flow"
+     }
+    ],
+    "events": [
+     "The blood level stays within a narrow range; the cells hold the rest"
+    ],
+    "image": "/digestion/scenes/follow-potassium-blood.png"
+   }
+  },
+  {
+   "id": "pump",
+   "title": "7. Cells: the pump takes three sodium out and two potassium in",
+   "line": "The Na+/K+-ATPase is a protein in the membrane that uses one ATP per cycle to push three sodium ions out and bring two potassium ions in. That keeps potassium high inside and sodium low inside, which is how a cell holds its voltage.",
+   "form": "K+ bound to the pump's outer side, then released inside the cell",
+   "movers": [
+    {
+     "name": "Na+/K+-ATPase alpha subunit",
+     "gene": "ATP1A1",
+     "card": "k-pump",
+     "accession": "P05023",
+     "residues": 1023,
+     "kda": 112.9,
+     "size_nm": 15.4
+    }
+   ],
+   "control": [
+    "ATP supply (the pump needs ATP); the cell's own sodium level"
+   ],
+   "fraction": {
+    "text": "Each pump cycle moves 2 K+ in per ATP. The cell's gradient is the price of keeping the cell's voltage.",
+    "src": [
+     "k-pump-ratio",
+     "deep-uni-p05023"
+    ]
+   },
+   "next": [
+    "neurons"
+   ],
+   "cards": [
+    "k-pump",
+    "k-membrane-voltage"
+   ],
+   "scene": {
+    "caption": "Pump: an alpha subunit with a cytoplasmic side and an outside side. K+ ions bind outside, then are released inside; Na+ are released outside. ATP drives the cycle.",
+    "actors": [
+     {
+      "name": "Na+/K+-ATPase",
+      "shape": "ring-shaped membrane protein with a long cytoplasmic loop",
+      "size_nm": 15.4,
+      "count_relative": "many per neuron",
+      "motion": "cycles between two shapes (E1 and E2); PDB 4HQJ (Na-bound) and 2ZXE (K-bound, E2)"
+     },
+     {
+      "name": "ATP",
+      "shape": "small molecule",
+      "size_nm": null,
+      "count_relative": "one per cycle",
+      "motion": "binds and is split"
+     }
+    ],
+    "events": [
+     "K+ binds outside; ATP is split; the pump flips; K+ is released inside"
+    ],
+    "image": "/digestion/scenes/follow-potassium-pump.png"
+   },
+   "structure": {
+    "file": "nka-4hqj.json",
+    "pdb": "4HQJ",
+    "caption": "Real structure: RCSB PDB 4HQJ (Na+,K+-ATPase, crystal, Na+-bound). Backbone trace and bound ligands only; colour by element, not to scale."
+   }
+  },
+  {
+   "id": "neurons",
+   "title": "8. Neurons: potassium channels set the voltage; the pump keeps the gradient",
+   "line": "A nerve cell's voltage depends on potassium leaking out through potassium channels. The pump keeps the potassium high inside so the leak works. Brain sodium pumping is a large share of its oxygen use.",
+   "form": "K+ in the cell, leaking out through channels",
+   "movers": [
+    {
+     "name": "potassium channel (bacterial model KcsA; human channels are a different family)",
+     "gene": "kcsA (bacterial)",
+     "card": "k-neuron-channels",
+     "note": "Bacterial model of the K+ selectivity filter. It is not a human neuron channel; the human channels are the rows above."
+    },
+    {
+     "name": "voltage-gated sodium channel (Nav1.4 structure as an example)",
+     "gene": "SCN4A",
+     "card": "k-neuron-channels"
+    },
+    {
+     "name": "TREK-1, two-pore background K+ leak channel",
+     "gene": "KCNK2",
+     "card": "k-trek1",
+     "accession": "O95069",
+     "residues": 426,
+     "kda": 47.1,
+     "size_nm": "open",
+     "note": "Sets resting membrane potential in neurons (UniProt O95069; review PMC13192137, read in part)."
+    },
+    {
+     "name": "Kir2.1, inward rectifier",
+     "gene": "KCNJ2",
+     "card": "k-kir2",
+     "accession": "P63252",
+     "residues": 427,
+     "kda": 48.3,
+     "size_nm": "open",
+     "note": "Excitability of neuronal and muscle tissue (UniProt P63252, 'probably'). Neuron resting role not measured in passages read."
+    }
+   ],
+   "control": [
+    "Membrane voltage; neurotransmitters; ATP"
+   ],
+   "fraction": {
+    "text": "In rabbit brain slices, blocking the pump with ouabain cut oxygen use by 50%. A later measure found pumping was 55% of the brain's oxygen use under one anaesthetic condition. Which background channel sets the resting voltage most: TREK-1 is the channel the review passage names; Kir2.1 contributes in some cells (open).",
+    "src": [
+     "k-neuron-energy",
+     "deep-pmc13192137",
+     "deep-uni-o95069",
+     "deep-uni-p63252"
+    ]
+   },
+   "next": [
+    "kidney"
+   ],
+   "cards": [
+    "k-neuron-channels",
+    "k-neuron-energy",
+    "k-trek1",
+    "k-kir2"
+   ],
+   "scene": {
+    "caption": "Neuron membrane: K+ leaks out through channels; the pump restores the gradient. The KcsA filter (bacterial model) selects K+ over Na+.",
+    "actors": [
+     {
+      "name": "KcsA potassium channel",
+      "shape": "four-fold symmetric pore",
+      "size_nm": 6.2,
+      "count_relative": "model of one class",
+      "motion": "gates open and shut; PDB 1BL8 (bacterial)"
+     },
+     {
+      "name": "Nav1.4 sodium channel",
+      "shape": "one large protein with four domains",
+      "size_nm": 12.4,
+      "count_relative": "per axon",
+      "motion": "opens to let Na+ in; PDB 6AGF"
+     }
+    ],
+    "events": [
+     "K+ leaves the cell through a channel; the membrane voltage falls back"
+    ],
+    "image": "/digestion/scenes/follow-potassium-neurons.png"
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "9. Kidney: the body's dial for potassium loss",
+   "line": "The kidney filters potassium out of the blood and then reabsorbs or secretes it, which is how the body sets the amount lost in urine.",
+   "form": "K+ in filtrate, then in urine",
+   "movers": [
+    {
+     "name": "kidney tubule transport (not itemised here)",
+     "gene": null,
+     "card": "k-kidney",
+     "note": "Tubule transporters not itemised here (open): the specific potassium carriers in the kidney are not read in this pass."
+    }
+   ],
+   "control": [
+    "Dietary intake (higher intake, more urinary loss); kidney disease and some medicines change this; aldosterone (not yet sourced here)"
+   ],
+   "fraction": {
+    "text": "A minimum of 5 mmol (about 195 mg) of potassium is lost in urine each day in healthy adults, per the NIH fact sheet.",
+    "src": [
+     "k-ods",
+     "deep-ods-k"
+    ]
+   },
+   "next": [],
+   "cards": [
+    "k-kidney",
+    "k-serum-range"
+   ],
+   "scene": {
+    "caption": "Kidney tubules: potassium is handled in step with intake; urine carries the surplus.",
+    "actors": [
+     {
+      "name": "urine K+",
+      "shape": "dissolved ions",
+      "size_nm": null,
+      "count_relative": "at least 5 mmol per day",
+      "motion": "carried in urine"
+     }
+    ],
+    "events": [
+     "A high intake is excreted quickly in healthy people, unless body stores are low"
+    ],
+    "image": "/digestion/scenes/follow-potassium-kidney.png"
+   }
+  }
+ ],
+ "flips": [
+  {
+   "guess": "Banana potassium is locked into fibrous polypeptides (protein fibres) and polysaccharide clusters.",
+   "answer": "The wall is mostly polysaccharide (cellulose, hemicellulose, pectin). The potassium is not bound to the fibre; it is dissolved in the cell water inside the cell. Structural proteins are a small part of the wall.",
+   "card": "k-banana-cell-wall"
+  },
+  {
+   "guess": "Saliva enzymes free the potassium.",
+   "answer": "Saliva's amylase acts on starch. Chewing frees the potassium by tearing cells.",
+   "card": "k-chewing"
+  },
+  {
+   "guess": "A pump moves potassium out of the gut into the blood.",
+   "answer": "Absorption is mostly passive diffusion; the pump does its work later, inside the cells.",
+   "card": "k-passive-absorption"
+  },
+  {
+   "guess": "Potassium goes straight from the gut to the neurons.",
+   "answer": "It enters the blood, where its level is held in a narrow range. Most of the body's potassium is inside cells, and the pump keeps it there; neurons get theirs from the blood like every other cell.",
+   "card": "k-serum-range"
+  }
+ ],
+ "ledger_amounts": [
+  {
+   "a": "Serving is one medium banana, 118 g",
+   "alternative": "Use 100 g or a banana of another size",
+   "effect": "422 mg becomes 358 mg per 100 g, or scales with mass"
+  },
+  {
+   "a": "Potassium content 358 mg per 100 g (USDA SR Legacy)",
+   "alternative": "Another USDA entry or a different cultivar",
+   "effect": "Banana potassium ranges by variety and ripeness; not measured here"
+  },
+  {
+   "a": "About 90% of ingested potassium is absorbed",
+   "alternative": "100% absorbed",
+   "effect": "380 mg becomes 422 mg reaching the blood"
+  },
+  {
+   "a": "Potassium is absorbed by passive diffusion",
+   "alternative": "Some active transport",
+   "effect": "Changes how many ATP per absorbed ion, not the total"
+  }
+ ],
+ "sources": {
+  "k-fdc": {
+   "label": "USDA FoodData Central, Bananas, raw (FDC ID 173944, SR Legacy); values as cached in the site's atlas data (wt/src/atlas/data/foods.json)",
+   "href": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+   "type": "dataset",
+   "year": 2019,
+   "read": "PART",
+   "quote": "\"name\": \"Bananas, raw\" ... \"potassium\": 358"
+  },
+  "k-portion": {
+   "label": "USDA FoodData Central portion for banana: medium (7 to 7-7/8 in long), 118 g, as in the site's food data (wt/src/body/foods.json)",
+   "href": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+   "type": "dataset",
+   "year": 2019,
+   "read": "PART",
+   "quote": "\"fdcText\": \"medium (7\\\" to 7-7/8\\\" long)\", \"grams\": 118"
+  },
+  "k-ods": {
+   "label": "NIH Office of Dietary Supplements, Potassium fact sheet, health professional",
+   "href": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+   "type": "agency",
+   "year": 2022,
+   "read": "PART",
+   "quote": "Potassium is absorbed via passive diffusion, primarily in the small intestine [2,4,5]. About 90% of ingested potassium is absorbed and used to maintain its normal intracellular and extracellular concentrations [3,5]. The kidneys can adapt to variable potassium intakes in healthy individuals, but a minimum of 5 mmol (about 195 mg) potassium is excreted daily in urine [3]."
+  },
+  "k-intracellular": {
+   "label": "Potassium Homeostasis and the Systemic Consequences of Intracellular Potassium Deficiency (Biomolecules 2026; PMC13511492)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511492/",
+   "type": "paper",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Approximately 98% of total body potassium resides within the intracellular compartment, whereas only about 2% is present in the extracellular fluid, where serum potassium concentration is tightly regulated within a narrow physiological range"
+  },
+  "k-cellwall-paper": {
+   "label": "Cell Wall Polymer Composition and Spatial Distribution in Ripe Banana and Mango Fruit (Front Plant Sci 2019; PMC6629905)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6629905/",
+   "type": "paper",
+   "year": 2019,
+   "read": "PART",
+   "quote": "Banana cells showed distinctively elongated shapes with distinct distribution of pectin and hemicellulose epitopes at the cell surface."
+  },
+  "k-plant-review": {
+   "label": "Plant potassium and chloride transport review (New Phytologist Tansley review, PMC11617655)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11617655/",
+   "type": "paper",
+   "year": 2024,
+   "read": "PART",
+   "quote": "During the depolarization, K + and Cl − are released by ion channels in the plasma and vacuolar membranes"
+  },
+  "k-pump": {
+   "label": "Na+,K+-ATPase crystal structures (PDB 4HQJ, Na-bound; 2ZXE, E2 K-bound), coordinates read and bounding box computed by us",
+   "href": "https://www.rcsb.org/structure/4HQJ",
+   "type": "dataset",
+   "year": 2013,
+   "read": "FULL",
+   "quote": "PDB titles: 'Crystal structure of Na+,K+-ATPase in the Na+-bound state' (4HQJ); 'Crystal structure of the sodium - potassium pump in the E2.2K+.Pi state' (2ZXE)"
+  },
+  "k-pump-ratio": {
+   "label": "Sodium-potassium pump review (J Physiol symposium; PMC4560575)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4560575/",
+   "type": "paper",
+   "year": 2015,
+   "read": "PART",
+   "quote": "which pumps three sodium ions out of a cell in exchange for shuttling two potassium ions into it."
+  },
+  "k-neuron-energy": {
+   "label": "Sodium-potassium pump review (J Physiol symposium; PMC4560575)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4560575/",
+   "type": "paper",
+   "year": 2015,
+   "read": "PART",
+   "quote": "they found that sodium pumping was responsible for 55% of the brain's oxygen usage, relative to the oxygen use in animals anaesthetised with halothane"
+  },
+  "k-kidney-review": {
+   "label": "Na/K-ATPase in the renal proximal tubule cell (Front Physiol 2026; PMC13494715)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494715/",
+   "type": "paper",
+   "year": 2026,
+   "read": "PART",
+   "quote": "The contribution of the proximal nephron in this process is major, with the RPT responsible for the reabsorption of about 65% of the filtered load"
+  },
+  "k-ion-structure": {
+   "label": "KcsA potassium channel crystal structure (PDB 1BL8, Streptomyces lividans); bounding box computed by us",
+   "href": "https://www.rcsb.org/structure/1BL8",
+   "type": "dataset",
+   "year": 1998,
+   "read": "FULL",
+   "quote": "PDB title: 'POTASSIUM CHANNEL (KCSA) FROM STREPTOMYCES LIVIDANS'"
+  },
+  "k-nav": {
+   "label": "Nav1.4 sodium channel with beta1 (PDB 6AGF); bounding box computed by us",
+   "href": "https://www.rcsb.org/structure/6AGF",
+   "type": "dataset",
+   "year": 2018,
+   "read": "FULL",
+   "quote": "PDB title: 'Structure of the human voltage-gated sodium channel Nav1.4 in complex with beta1'"
+  },
+  "deep-uni-p13866": {
+   "label": "UniProt P13866, SLC5A1 (SGLT1), Swiss-Prot, human, 664 aa, 73,498 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P13866.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Na(+) to sugar coupling ratio of 2:1\"; \"Responsible for the absorption of D-glucose or D-galactose across the apical brush-border membrane of enterocytes\""
+  },
+  "deep-uni-p48764": {
+   "label": "UniProt P48764, SLC9A3 (NHE3), Swiss-Prot, human, 834 aa, 92,855 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P48764.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Exchanges intracellular H(+) ions for extracellular Na(+) in 1:1 stoichiometry\"; \"Major apical Na(+)/H(+) exchanger in kidney and intestine\""
+  },
+  "deep-uni-q695t7": {
+   "label": "UniProt Q695T7, SLC6A19 (B(0)AT1), Swiss-Prot, human, 634 aa, 71,110 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/Q695T7.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Transporter that mediates resorption of neutral amino acids across the apical membrane of renal and intestinal epithelial cells\"; \"This uptake is sodium-dependent and chloride-independent\""
+  },
+  "deep-uni-p37088": {
+   "label": "UniProt P37088, SCNN1A (ENaC alpha), Swiss-Prot, human, 669 aa, 75,704 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P37088.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Heterotrimer; containing an alpha/SCNN1A, a beta/SCNN1B and a gamma/SCNN1G subunit\"; \"electrogenic sodium reabsorption in the kidneys\""
+  },
+  "deep-uni-p05023": {
+   "label": "UniProt P05023, ATP1A1 (Na+/K+-ATPase alpha-1), Swiss-Prot, human, 1023 aa, 112,896 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P05023.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"exporting 3 Na(+) and importing 2 K(+) per cycle\""
+  },
+  "deep-uni-p05026": {
+   "label": "UniProt P05026, ATP1B1 (Na+/K+-ATPase beta-1), Swiss-Prot, human, 303 aa, 35,061 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P05026.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"an auxiliary non-catalytic beta subunit\""
+  },
+  "deep-uni-o95069": {
+   "label": "UniProt O95069, KCNK2 (TREK-1), Swiss-Prot, human, 426 aa, 47,093 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/O95069.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Converts to voltage-independent 'leak' conductance mode upon stimulation\""
+  },
+  "deep-uni-p63252": {
+   "label": "UniProt P63252, KCNJ2 (Kir2.1), Swiss-Prot, human, 427 aa, 48,288 Da",
+   "href": "https://rest.uniprot.org/uniprotkb/P63252.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "\"Probably participates in establishing action potential waveform and excitability of neuronal and muscle tissues\""
+  },
+  "deep-uni-p0dte7": {
+   "label": "UniProt P0DTE7, AMY1B (salivary alpha-amylase), Swiss-Prot, human, 511 aa, 57,768 Da. P04745 (AMY1A) is inactive: demerged into P0DTE7, P0DTE8, P0DUB6",
+   "href": "https://rest.uniprot.org/uniprotkb/P0DTE7.json",
+   "type": "database",
+   "read": "FULL",
+   "quote": "entryType Inactive for P04745: \"DEMERGED\", mergeDemergeTo P0DTE7, P0DTE8, P0DUB6"
+  },
+  "deep-pmc13192137": {
+   "label": "Role for TREK-1 as a polymodal sensor and regulator of cell activity (2026; PMC13192137)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13192137/",
+   "type": "paper",
+   "read": "PART",
+   "quote": "\"TREK−1 contributes to the background 'leak' current responsible for establishing the neuronal resting membrane potential\"; \"As a background K + channel, TREK-1 sets the resting membrane potential and opposes depolarization\"",
+   "note": "Keyword-passage read (full-text XML, search for resting potential). Not a full read."
+  },
+  "deep-pmc13247731": {
+   "label": "Kv7 and K2P potassium channels in thalamocortical function (2026; PMC13247731)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13247731/",
+   "type": "paper",
+   "read": "NOT READ",
+   "note": "Fetched, but the full-text XML was not parsed (the first pass timed out). Not cited for any claim."
+  },
+  "deep-ods-k": {
+   "label": "NIH ODS Potassium fact sheet (already read PART in the potassium pass; cited again for ~90% absorption and 5 mmol urine minimum)",
+   "href": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+   "type": "agency",
+   "read": "PART",
+   "quote": "\"About 90% of ingested potassium is absorbed\""
+  },
+  "deep-pmc13511492": {
+   "label": "Potassium homeostasis and intracellular potassium deficiency (Biomolecules 2026; PMC13511492; already read PART)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511492/",
+   "type": "paper",
+   "read": "PART",
+   "quote": "\"Approximately 98% of total body potassium resides within the intracellular compartment\""
+  }
+ },
+ "unknown": [
+  "Which carrier or channel does the potassium use to cross the small intestine wall; the NIH fact sheet says passive diffusion but names no specific protein. Not yet sourced.",
+  "How much of a banana's potassium is free versus bound to cell-wall material, in the fruit itself; not measured in the banana paper read.",
+  "Insulin's role in moving potassium into cells: the mechanism is in the literature but not yet read from a source for this page.",
+  "Aldosterone's role in the kidney's potassium handling: not yet read from a source for this page (the sodium-side source names it).",
+  "Banana cell and potassium-ion sizes (size_nm null): not yet read from a source; a computed value would need a published dimension.",
+  "The count of proteins that need potassium is not on this page; the sibling project (relish-dynamics) owns the proteome-wide count."
+ ],
+ "safety": "Potassium amounts here are described, not prescribed. People with kidney or heart conditions, or on certain medicines, should ask their clinician before changing potassium intake. This page gives no supplement advice. Symptoms: talk to a clinician."
 }

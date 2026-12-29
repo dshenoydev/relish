@@ -1,0 +1,523 @@
+{
+  "id": "zoom",
+  "title": "Zoom in",
+  "line": "From the whole avocado down to one oil cell, the main fat molecule and persin, a fatty-acid-derived molecule, and the genes the sources name.",
+  "levels": [
+    {
+      "id": "whole",
+      "title": "Whole fruit",
+      "line": "One large seed, a creamy edible middle and a thick bumpy skin, with the seed taking a fifth to a quarter of the weight in one cultivar.",
+      "scale": "a medium fruit weighs about 136 grams; width not read in any source opened",
+      "cards": [
+        "z-whole-fruit",
+        "z-whole-seed"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "tissue",
+      "title": "Tissue",
+      "line": "The skin, the outer layer that is mostly water, and the flesh, the middle layer where most of the fat is.",
+      "scale": "skin and flesh thickness were not read in any source we opened",
+      "cards": [
+        "z-skin-tissue",
+        "z-flesh-tissue"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "cell",
+      "title": "One cell",
+      "line": "A large oil cell in the flesh, about twice as big as its neighbours, holding one drop of fat.",
+      "scale": "about 80 micrometres across (2017 study); one micrometre is a thousandth of a millimetre",
+      "cards": [
+        "z-oil-cell"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "molecule",
+      "title": "Molecules",
+      "line": "Oleic acid, the fat that dominates the flesh, and persin, the acetogenin (fatty-acid-derived molecule) that the 2017 study measured.",
+      "scale": "no molecule size was read in any source we opened",
+      "cards": [
+        "z-oleic-acid",
+        "z-persin"
+      ],
+      "model": null,
+      "hotspots": [],
+      "molecules": [
+        {
+          "name": "Oleic acid",
+          "cid": null,
+          "card": "z-oleic-acid",
+          "note": "PubChem compound ID (CID) not cited in any source we read, so no 3D file is given"
+        },
+        {
+          "name": "Persin",
+          "cid": null,
+          "card": "z-persin",
+          "note": "PubChem compound ID (CID) not cited in any source we read, so no 3D file is given"
+        }
+      ]
+    },
+    {
+      "id": "gene",
+      "title": "Genes",
+      "line": "Two genes named in the 2017 study: avfae1, an avocado enzyme that lengthens fat chains, and sdp1, a fat-breakdown enzyme the study describes through Arabidopsis (a small model plant). Neither has an NCBI Gene record found by symbol.",
+      "scale": "gene length not read: no NCBI Gene record was found by symbol search",
+      "cards": [
+        "z-gene-avfae1",
+        "z-gene-sdp1"
+      ],
+      "model": null,
+      "hotspots": [],
+      "genes": [
+        {
+          "symbol": "avfae1",
+          "ncbi": "not found by symbol search",
+          "chromosome": "",
+          "does": "Named in avocado as an elongase, an enzyme that adds carbon units to a fatty acid chain; its expression is said to go with persin levels.",
+          "card": "z-gene-avfae1"
+        },
+        {
+          "symbol": "sdp1",
+          "ncbi": "not found by symbol search",
+          "chromosome": "",
+          "does": "Named in the 2017 study only through Arabidopsis SUGAR-DEPENDENT1 (SDP1), a lipase cited for breaking stored fat; no avocado sdp1 was read.",
+          "card": "z-gene-sdp1"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "z-whole-fruit",
+      "title": "The whole fruit",
+      "line": "Three parts from outside in: a thick bumpy skin, a creamy edible flesh, and one large seed.",
+      "more": [
+        "The weight, about 136 grams for a medium fruit, comes from the 2024 review (the record is in the sources list). No source we opened gave the width of the fruit.",
+        "The skin is the exocarp, the outermost layer of the fruit wall. The flesh is the mesocarp, the middle layer, and it is the part people eat. The seed is a single large seed, surrounded by the flesh, as the 2024 review describes it.",
+        "The 2024 review describes the whole fruit this way: a single large seed, a creamy, smooth-textured edible flesh, and a thick, bumpy skin. Those three parts are the whole picture at this scale."
+      ],
+      "facts": [
+        {
+          "k": "Parts of the fruit",
+          "v": "one large seed, a creamy edible mesocarp (flesh), a thick bumpy skin",
+          "src": [
+            "z-review24"
+          ]
+        }
+      ],
+      "src": [
+        "z-review24",
+        "z-peel25"
+      ],
+      "links": [
+        "z-whole-seed",
+        "z-skin-tissue",
+        "z-flesh-tissue"
+      ]
+    },
+    {
+      "id": "z-whole-seed",
+      "title": "The seed: a fifth to a quarter of the fruit",
+      "line": "In the Criollo cultivar the seed is about 23% of the fruit's weight, and it is more than half water.",
+      "more": [
+        "A cultivar is a named variety that growers select and keep. Here the 2021 study measured one, Criollo. Weight per weight (w/w) means grams of a part per 100 grams of the whole fruit.",
+        "Moisture is the water share of a weight. The same study gives the seed's moisture at 56.80%, so more than half of the seed is water."
+      ],
+      "facts": [
+        {
+          "k": "Seed share of fruit weight (Criollo)",
+          "v": "22.93 plus or minus 1.98% (w/w)",
+          "src": [
+            "z-seedfa21"
+          ]
+        },
+        {
+          "k": "Seed moisture (Criollo)",
+          "v": "56.80 plus or minus 2.59%",
+          "src": [
+            "z-seedfa21"
+          ]
+        }
+      ],
+      "src": [
+        "z-seedfa21"
+      ],
+      "links": [
+        "z-whole-fruit",
+        "z-flesh-tissue"
+      ]
+    },
+    {
+      "id": "z-skin-tissue",
+      "title": "The skin: a thick, mostly water layer",
+      "line": "The raw skin is about two-thirds water by its wet weight, and it is a by-product that studies now mine for compounds.",
+      "more": [
+        "The skin, or peel, is the exocarp: the outermost layer of the fruit wall. Its wet weight is the weight with its water still in it.",
+        "The 2025 peel study measured the raw peel at 65.7% moisture on a wet basis. Only the raw peel's moisture is quoted here; the study also reports dried peel values that we did not use."
+      ],
+      "facts": [
+        {
+          "k": "Raw peel moisture",
+          "v": "65.7% on a wet basis",
+          "src": [
+            "z-peel25"
+          ]
+        }
+      ],
+      "src": [
+        "z-peel25",
+        "z-review24"
+      ],
+      "links": [
+        "z-whole-fruit",
+        "z-flesh-tissue"
+      ]
+    },
+    {
+      "id": "z-flesh-tissue",
+      "title": "The flesh: fat that is mostly monounsaturated",
+      "line": "The flesh is the edible middle layer. Its fat is about two-thirds monounsaturated, and oleic acid is the largest share.",
+      "more": [
+        "The flesh is the mesocarp. The 2024 review says avocado is rich in fat, about 15% by weight, and that its monounsaturated fatty acids (fats with one double bond in the chain) are 62.8 to 63.6% of the total fatty acids.",
+        "The fat share is not settled across sources: the review's 15% is a weight share, and the same review also says the pulp \"contains about 60% oil\", a figure on a different basis, so this card does not use it. That is why this card gives the fatty acid share and not a single oil figure."
+      ],
+      "facts": [
+        {
+          "k": "Monounsaturated share of flesh fatty acids",
+          "v": "62.8 to 63.6% of total fatty acid content, with oleic acid the largest",
+          "src": [
+            "z-review24"
+          ]
+        },
+        {
+          "k": "Fat in avocado (one review)",
+          "v": "about 15% by weight (basis conflicts across sources)",
+          "src": [
+            "z-review24"
+          ]
+        }
+      ],
+      "src": [
+        "z-review24"
+      ],
+      "links": [
+        "z-oil-cell",
+        "z-oleic-acid",
+        "z-skin-tissue"
+      ]
+    },
+    {
+      "id": "z-oil-cell",
+      "title": "The oil cell (idioblast)",
+      "line": "A large flesh cell, about 80 micrometres across, holds one drop of fat, and the flesh's other cells hold most of its fat.",
+      "more": [
+        "The 2017 study calls these cells idioblasts: specialised cells that look different from the cells around them. They are large, about 80 micrometres across, and make up to 2% of the edible volume.",
+        "Inside, the study's stain showed a lipid droplet, a ball of fat. The cell is about twice as big as an ordinary parenchyma cell, the general filler cell of the flesh.",
+        "The oil cells held only 4.1% of the flesh's fatty acids after saponification (a chemical step that breaks fats into fatty acids). Most of the flesh's fat is outside these cells."
+      ],
+      "facts": [
+        {
+          "k": "Oil-cell size",
+          "v": "about 80 micrometres across",
+          "src": [
+            "z-idio17"
+          ]
+        },
+        {
+          "k": "Oil-cell share of flesh volume",
+          "v": "up to 2% of the edible portion",
+          "src": [
+            "z-idio17"
+          ]
+        },
+        {
+          "k": "Oil-cell fatty acids",
+          "v": "4.1% of the mesocarp's saponified fatty acids",
+          "src": [
+            "z-idio17"
+          ]
+        }
+      ],
+      "src": [
+        "z-idio17"
+      ],
+      "links": [
+        "z-flesh-tissue",
+        "z-oleic-acid",
+        "z-persin"
+      ]
+    },
+    {
+      "id": "z-oleic-acid",
+      "title": "Oleic acid: the main fat in the flesh",
+      "line": "Oleic acid is the monounsaturated fatty acid that dominates avocado fat. A fatty acid is a chain of carbon atoms with an acid group at one end.",
+      "more": [
+        "The fatty acid is the building block of fats and oils. A monounsaturated one has a single double bond in its carbon chain. The double bond bends the chain, so the molecules pack loosely and the fat stays liquid at room temperature (general chemistry, not from a source we read).",
+        "A medium avocado of 136 grams holds about 13 grams of oleic acid, the 2024 review says, about the same as two tablespoons (26 grams) of olive oil."
+      ],
+      "facts": [
+        {
+          "k": "Oleic acid in a medium avocado",
+          "v": "about 13 grams per 136-gram fruit",
+          "src": [
+            "z-review24"
+          ]
+        }
+      ],
+      "src": [
+        "z-review24"
+      ],
+      "links": [
+        "z-flesh-tissue",
+        "z-persin"
+      ]
+    },
+    {
+      "id": "z-persin",
+      "title": "Persin: a fatty-acid-derived acetogenin",
+      "line": "Persin is a long fatty-acid-derived molecule with two double bonds, and the 2017 study links its level to the enzymes that edit fatty acid chains.",
+      "more": [
+        "An acetogenin is a long chain molecule built from fatty acids. The 2017 study names persin, written in chemical shorthand as (Z,Z)-1-acetyloxy-2-hydroxy-12,15-heneicosadien-4-one. Z means the two chain pieces sit on the same side of a double bond, which bends the chain (general chemistry, not from a source we read).",
+        "Persin concentrations go up and down with the enzymes that add or move double bonds in fatty acids, the desaturases; the study measured them together."
+      ],
+      "facts": [
+        {
+          "k": "Persin level and fatty-acid editing enzymes",
+          "v": "correlate positively with their expression",
+          "src": [
+            "z-idio17"
+          ]
+        }
+      ],
+      "src": [
+        "z-idio17"
+      ],
+      "links": [
+        "z-oil-cell",
+        "z-gene-avfae1",
+        "z-oleic-acid"
+      ]
+    },
+    {
+      "id": "z-gene-avfae1",
+      "title": "avfae1: an elongase in avocado",
+      "line": "avfae1 is named as an avocado gene for an elongase, an enzyme that lengthens fatty acid chains. No NCBI Gene record was found by its symbol.",
+      "more": [
+        "An elongase adds two carbon units at a time to the end of a fatty acid chain (general biochemistry, not from a source we read). Reference 33 of the 2017 study is a 2004 paper we did not open, so nothing it says is checked here.",
+        "NCBI Gene is the National Center for Biotechnology Information's gene database. A symbol search for avfae1 in the Persea genus (avocado's genus) returned no record, so its chromosome and coordinates are not given here."
+      ],
+      "facts": [
+        {
+          "k": "avfae1 in the 2017 study",
+          "v": "named as an elongase (an enzyme that lengthens fatty acid chains) in avocado",
+          "src": [
+            "z-idio17"
+          ]
+        }
+      ],
+      "src": [
+        "z-idio17"
+      ],
+      "links": [
+        "z-persin",
+        "z-gene-sdp1"
+      ]
+    },
+    {
+      "id": "z-gene-sdp1",
+      "title": "sdp1: a fat-breakdown lipase, known from Arabidopsis",
+      "line": "The 2017 study names sdp1 only through its Arabidopsis version, a gene that breaks stored fat. No avocado sdp1 was read.",
+      "more": [
+        "A lipase is an enzyme that cuts a fat into fatty acids. Transcript abundance is how much of a gene's RNA copy is present, read as a measure of how active the gene is (general definition, not from a source we read).",
+        "In a sentence in its Arabidopsis paragraph, with no species named, the 2017 study reports that sdp1 transcript abundance rises at the start of seed maturation. The study cites Arabidopsis (a small model plant) for the lipase's role. An NCBI Gene symbol search in Persea returned no record, so the avocado gene's identity is not confirmed here."
+      ],
+      "facts": [
+        {
+          "k": "sdp1 transcript abundance (2017 study, Arabidopsis paragraph)",
+          "v": "increases at the beginning of seed maturation (the sentence names no species)",
+          "src": [
+            "z-idio17"
+          ]
+        }
+      ],
+      "src": [
+        "z-idio17"
+      ],
+      "links": [
+        "z-gene-avfae1",
+        "z-whole-seed"
+      ]
+    }
+  ],
+  "terms": {
+    "exocarp": "The outermost layer of a fruit: the skin and the cells just under it.",
+    "mesocarp": "The middle layer of a fruit wall. In avocado it is the edible flesh.",
+    "idioblast": "A large, specialised plant cell that looks different from the cells around it.",
+    "parenchyma": "The general filler cells of a plant tissue, with thin walls, that store and make things.",
+    "lipid droplet": "A ball of fat inside a cell, wrapped in a thin layer of protein and fat-like molecules.",
+    "fatty acid": "A chain of carbon atoms with an acid group at one end. Fatty acids are the building blocks of fats and oils.",
+    "monounsaturated fatty acid": "A fatty acid with one double bond in its carbon chain.",
+    "oleic acid": "The main monounsaturated fatty acid in avocado flesh.",
+    "acetogenin": "A long chain molecule made from fatty acids, found in avocado and a few related plants.",
+    "persin": "An acetogenin named in the 2017 study; its chemical name gives two double bonds in the chain, at positions 12 and 15.",
+    "double bond": "A pair of carbon atoms joined by two bonds. It makes the chain kink at that point.",
+    "desaturase": "An enzyme that adds a double bond to a fatty acid chain.",
+    "elongase": "An enzyme that adds two carbon units at a time to the end of a fatty acid chain.",
+    "lipase": "An enzyme that cuts a fat into fatty acids.",
+    "saponification": "A chemical step that breaks fats into fatty acids, so their amounts can be counted.",
+    "cultivar": "A named variety of a crop, selected and kept by growers. Criollo is one avocado cultivar.",
+    "moisture": "The water share of a food, as a percentage of its weight.",
+    "wet basis": "A weight as the food is, with its water in it.",
+    "transcript abundance": "How much of a gene's RNA copy is present in a tissue, read as a measure of how active the gene is.",
+    "NCBI Gene": "The National Center for Biotechnology Information's gene database, searched here by gene symbol (the short name of a gene).",
+    "NCED9": "a plant gene symbol: NCED stands for 9-cis-epoxycarotenoid dioxygenase, an enzyme that helps make abscisic acid, a stress hormone. No avocado record was found for it.",
+    "FAD2": "a plant gene symbol: the enzyme fatty acid desaturase 2 adds a double bond to oleic acid, making linoleic acid. No avocado record was found for it.",
+    "D12": "delta-12 desaturase: the enzyme (the product of FAD2) that adds the second double bond to oleic acid.",
+    "SDP1": "SUGAR-DEPENDENT1: a lipase, an enzyme that cuts stored fat into fatty acids, named from the model plant Arabidopsis. No avocado record was read.",
+    "AVFAE1": "a gene symbol for an avocado elongase, an enzyme that lengthens fatty-acid chains. No avocado record was found by symbol search.",
+    "CID": "PubChem compound ID: the number PubChem gives each chemical; the number opens that compound's page."
+  },
+  "sources": {
+    "z-review24": {
+      "label": "2024 review, The Pulp, Peel, Seed, and Food Products of Persea americana as Sources of Bioactive Phytochemicals with Cardioprotective Properties, International Journal of Molecular Sciences (doi 10.3390/ijms252413622)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11728118/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "particularly monounsaturated fatty acids (MUFAs) (9.6% by wt.), which constitute 62.8 to 63.6% of total fatty acid content, with a predominance of oleic acid."
+    },
+    "z-idio17": {
+      "label": "2017 study, Avocado fruit maturation and ripening: dynamics of aliphatic acetogenins and lipidomic profiles from mesocarp, idioblasts and seed, BMC Plant Biology (doi 10.1186/s12870-017-1103-6)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623960/",
+      "type": "paper",
+      "year": 2017,
+      "read": "PART",
+      "quote": "lipid-containing idioblasts, large (~80 μm) specialized cells, distributed uniformly in the mesocarp which make up to 2 % volume of the edible portion"
+    },
+    "z-seedfa21": {
+      "label": "2021 study, Avocado seeds (Persea americana cv. Criollo sp.): Lipophilic compounds profile and biological activities, Saudi Journal of Biological Sciences (doi 10.1016/j.sjbs.2021.02.087)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8176034/",
+      "type": "paper",
+      "year": 2021,
+      "read": "PART",
+      "quote": "The seed is near 22.93 ± 1.98% (w/w) of the fruit total weight (56.80 ± 2.59% of moisture)."
+    },
+    "z-peel25": {
+      "label": "2025 study, Avocado (Persea americana) peel: a promising source of bioactive compounds, Frontiers in Nutrition (doi 10.3389/fnut.2025.1642969)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520954/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "The raw peel, oven-dried peel, and freeze-dried peel contain 65.7, 4.0, and 2.3% moisture on a wet basis (%WB)"
+    }
+  },
+  "unknown": [
+    "Gene symbol search: avfae1 (2017 study) returned no NCBI Gene record for Persea or Persea americana, not found by symbol search. Searched 2026-12-29 with a generic client.",
+    "Gene symbol search: sdp1 in Persea returned no NCBI Gene record; the avocado gene's identity is not confirmed. Arabidopsis SDP1 is named in the 2017 text but its NCBI record was not opened.",
+    "Gene symbol searches NCED9 and FAD2 in Persea also returned no record. Their symbols are named in other avocado texts we read (abscission 2026 study, and the 2017 desaturase mention), but the 2017 study did not give a symbol for the D12 desaturase, so no gene card is made for it.",
+    "PubChem compound IDs: none of the sources we read gives one for oleic acid or persin, so no 3D molecule file was saved. PubChem was not searched.",
+    "Oil basis conflicts: the 2024 review gives about 15% fat by weight, another review gives 60 to 70% of dry weight, and the 2024 pulp study measured 24.3% fat with no basis stated in our reads. Not settled; see the anatomy section.",
+    "Flesh parenchyma cell size and wall: not described in any source we read. The oil-cell card gives only the comparison in the 2017 study.",
+    "Fruit size and width: no source we opened gives the width or length of a whole avocado, so the whole-fruit scale is by weight only.",
+    "Skin and flesh thickness: not described in any open text we read.",
+    "Persin molecular size and shape beyond the chemical name: not read.",
+    "Molecule sizes in nanometres for oleic acid and persin: not read in any source we opened."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Four open full texts fetched from Europe PMC ({PMC11728118}, {PMC5623960}, {PMC8176034}, {PMC12520954}) and quotes checked against the fetched text. Passages were located by keyword search, so read depth is PART, not line by line.",
+      "links": [
+        {
+          "id": "PMC11728118",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11728118/"
+        },
+        {
+          "id": "PMC5623960",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5623960/"
+        },
+        {
+          "id": "PMC8176034",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8176034/"
+        },
+        {
+          "id": "PMC12520954",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12520954/"
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "status": "searched, empty",
+      "note": "NCBI Gene esearch by symbol with Persea[Organism]: avfae1, sdp1, FAD2, NCED9, AVFAE1; no avocado record. Queries run 2026-12-29 through the E-utilities endpoint."
+    },
+    {
+      "kind": "datasets",
+      "status": "not searched",
+      "note": "PubChem was not searched, because no CID is cited in any source we read; USDA FoodData Central not searched for this section."
+    },
+    {
+      "kind": "papers",
+      "status": "found, not opened",
+      "note": "Reference 33 of the 2017 study (a 2004 avfae1 expression paper) and reference 32 (a 2004 D12 desaturase paper): cited, not opened."
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "extension",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
+  ]
+}

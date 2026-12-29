@@ -9,6 +9,7 @@ import { Refs, Evidence, Chip } from "../ui";
 import { NUTRIENTS, coverage } from "./engine";
 import { PRESETS, usePlanState, usePlanModel, KEY_TO_ID } from "./planStore";
 import { PATTERNS, GOALS, gapNotes } from "./PlanBuilder";
+import { checkLine, mergeChecks } from "../../lib/labelCheck.js";
 
 const SYMBOL = {
   protein: "Pro", fiber: "Fib", iron: "Fe", calcium: "Ca", folate: "B9", vitaminB12: "B12", vitaminC: "C", vitaminA: "A",
@@ -231,7 +232,7 @@ export default function QuickStart({ onOpenNutrient, onJump }) {
         <ol>
           {first && (
             <li>
-              <b>Cook first, week 1, {first.cookDay}:</b> {first.dishes.map((d) => d.name).join(", ")}{first.addons.length > 0 ? `, plus ${first.addons.map((a) => a.name).join(" and ")} each day` : ""}.{" "}
+              <b>Cook first, week 1, {first.cookDay}:</b> {first.dishes.map((d) => d.name).join(", ")}{first.addons.length > 0 ? `, plus ${first.addons.map((a) => a.name).join(" and ")} each day` : ""}. {checkLine(mergeChecks([...first.dishes, ...first.addons]))}{" "}
               <button type="button" className="xlink" onClick={() => onJump("plan")}>Recipes and shopping list →</button>
             </li>
           )}

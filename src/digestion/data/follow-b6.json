@@ -1,0 +1,171 @@
+{
+ "nutrient": "vitamin B6",
+ "agent": "b-vit-a",
+ "updated": "2026-12-29",
+ "travel_type": "water-soluble vitamin",
+ "nutrient_card": {"id": "b6", "href": "/nutrients/vitamin-b6", "note": "Linked, not repeated: this file covers the journey only."},
+ "read_method": "PART for the NIH fact sheet and the 2022 B6 review (passages read from full text); PART for the SLC19 structure paper; DATABASE RECORD for UniProt (PDXP, PNPO, ALPL, SLC19A2) and RCSB. No abstract-only sources used.",
+ "sources": ["ods-b6", "epmc-slc19", "epmc-b6-review", "uniprot-pdxp", "uniprot-pnpo", "uniprot-alpl", "uniprot-slc19a2", "rcsb-1NRG", "rcsb-2CFR", "rcsb-7YIV"],
+ "serving": {
+  "name": "1 cup canned chickpeas",
+  "grams": null,
+  "mg": 1.1,
+  "ions": null,
+  "arithmetic": "1.1 mg / 1.3 mg (adult man or woman aged 19 to 50, RDA) = 85%. Against the label Daily Value of 1.7 mg: 1.1 / 1.7 = 65%. Adult women's RDA is also 1.3 mg, so the same 85%.",
+  "src": ["q-b6-7", "q-b6-9", "q-b6-10"],
+  "ledger": "Food B6 is counted as the reported mg, which for a vitamer mix may understate or overstate PLP; the food-table value is per listed serving. Amounts are described, not prescribed."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "In the food: six forms, one vitamin",
+   "line": "Vitamin B6 in food comes in six related forms (vitamers); some are phosphorylated and must be trimmed or oxidised before they work.",
+   "form": "Pyridoxine, pyridoxal, pyridoxamine, and their phosphates, in food.",
+   "movers": [{"name": "B6 vitamers and their phosphates", "gene": null, "card": "b6"}],
+   "control": ["Richest sources (fish, liver, starchy vegetables, non-citrus fruit) per q-b6-4."],
+   "fraction": {"text": "It is the generic name for six compounds (vitamers) with vitamin B6 activity.", "src": ["q-b6-1"]},
+   "next": ["jejunum"],
+   "cards": ["b6", "pyridoxal-phosphate", "pnp-pmp", "b6-food-chickpeas"],
+   "scene": {
+    "caption": "A bowl of chickpeas: B6 in six related forms, some wearing phosphate.",
+    "actors": [
+     {"name": "pyridoxine 5'-phosphate (PNP)", "accession": null, "shape": "pyridine ring with CH2OH and a phosphate", "size_nm": "open", "count_relative": "part of the food B6", "motion": "in the food matrix"},
+     {"name": "pyridoxal 5'-phosphate (PLP)", "accession": null, "shape": "pyridine ring with an aldehyde and a phosphate", "size_nm": "open", "count_relative": "part of the food B6", "motion": "in the food matrix"}
+    ],
+    "events": ["Six forms in the food", "Phosphate on some"]
+   }
+  },
+  {
+   "id": "jejunum",
+   "title": "Jejunum: the absorption site",
+   "line": "The middle of the small intestine takes up vitamin B6, after the phosphates are removed.",
+   "form": "Free B6 vitamers in the jejunum.",
+   "movers": [{"name": "jejunum (site)", "gene": null, "card": "jejunum"}],
+   "control": ["Dephosphorylation before absorption (q-b6-3). Which enzyme does this is open in our reads."],
+   "fraction": {"text": "The human body absorbs vitamin B6 in the jejunum.", "src": ["q-b6-2"]},
+   "next": ["carriers-or-diffusion"],
+   "cards": ["jejunum", "b6-passive"],
+   "scene": {
+    "caption": "The middle small intestine: phosphates come off, and free B6 is taken in.",
+    "actors": [
+     {"name": "free B6 vitamers", "accession": null, "shape": "small pyridine molecules", "size_nm": "open", "count_relative": "the released load", "motion": "enter the gut wall"}
+    ],
+    "events": ["Phosphates removed", "B6 taken in"]
+   }
+  },
+  {
+   "id": "carriers-or-diffusion",
+   "title": "The uptake route: two sources disagree",
+   "line": "The NIH sheet says free B6 passes by passive diffusion; a structure paper says SLC19A2 and SLC19A3 carry most dietary B6.",
+   "form": "Pyridoxine (a cation at normal pH) at the gut wall.",
+   "movers": [
+    {"name": "SLC19A2 (THTR1)", "gene": "SLC19A2", "card": "slc19a2"},
+    {"name": "SLC19A3 (THTR2)", "gene": "SLC19A3", "card": "slc19-vitamin-carriers"}
+   ],
+   "control": ["Pyridoxine is moved with protons by SLC19A2 (q-slc19a2-2). The disagreement is open (b6-passive)."],
+   "fraction": {"text": "The dietary uptake of vitamins B1 and B6 is mainly carried out by SLC19A2/A3 transporters.", "src": ["q-slc19-1"]},
+   "next": ["cell-pnpo"],
+   "cards": ["slc19-vitamin-carriers", "b6-passive", "slc19a2"],
+   "scene": {
+    "caption": "The gut wall: a carrier pulls pyridoxine in with a proton, while a second route may leak it through.",
+    "actors": [
+     {"name": "SLC19A2 (THTR1)", "accession": "UniProt O60779", "shape": "membrane carrier", "size_nm": "open", "count_relative": "a set number", "motion": "pulls pyridoxine in with protons"},
+     {"name": "pyridoxine", "accession": null, "shape": "pyridine ring with CH2OH groups", "size_nm": "open", "count_relative": "the released load", "motion": "enters"}
+    ],
+    "events": ["Carrier takes pyridoxine in", "Disagreement on the diffusion share"]
+   }
+  },
+  {
+   "id": "cell-pnpo",
+   "title": "Inside the cell: PNPO makes PLP",
+   "line": "An oxidase, using oxygen, turns the phosphorylated food forms into PLP, the active cofactor.",
+   "form": "PNP and PMP in the cytoplasm.",
+   "movers": [{"name": "PNPO (pyridoxine-5'-phosphate oxidase)", "gene": "PNPO", "card": "pnpo"}],
+   "control": ["PNPO needs FMN for this step (q-rib-7 on the riboflavin journey). The reaction gives off hydrogen peroxide (pnpo)."],
+   "fraction": {"text": "Catalyzes the oxidation of either pyridoxine 5'-phosphate (PNP) or pyridoxamine 5'-phosphate (PMP) into pyridoxal 5'-phosphate (PLP).", "src": ["q-pnpo-1"]},
+   "next": ["plp-work"],
+   "cards": ["pnpo", "pnp-pmp", "pyridoxal-phosphate"],
+   "scene": {
+    "caption": "Inside the cell: PNPO takes PNP and PMP, uses oxygen and FMN, and makes PLP.",
+    "actors": [
+     {"name": "PNPO", "accession": "UniProt Q9NVS9; RCSB 1NRG (X-ray, 1.95 Angstrom)", "shape": "enzyme, 261 residues", "size_nm": "open", "count_relative": "a set number", "motion": "oxidises PNP or PMP"}
+    ],
+    "events": ["PNP in", "PLP out", "Hydrogen peroxide made"]
+   }
+  },
+  {
+   "id": "plp-work",
+   "title": "The job: PLP is a cofactor for over 160 enzymes",
+   "line": "PLP sits in enzymes that move amino groups and make neurotransmitters; it is the most used form of B6.",
+   "form": "PLP bound to enzymes.",
+   "movers": [{"name": "PLP-dependent enzymes", "gene": null, "card": "b6-cofactor-count"}],
+   "control": ["Neurological effects of deficiency are described in the review (q-b6-rev-count)."],
+   "fraction": {"text": "Beyond its role as a cofactor for over 160 enzymes, B6 deficiency alters neurological functioning via depressed NMDA receptor function.", "src": ["q-b6-rev-count"]},
+   "next": ["liver-phosphatases"],
+   "cards": ["b6-cofactor-count", "pyridoxal-phosphate"],
+   "scene": {
+    "caption": "Many enzymes, each holding a PLP: the phosphate and the pyridine ring do the chemistry.",
+    "actors": [
+     {"name": "PLP-dependent enzymes", "accession": null, "shape": "enzymes with a PLP cofactor", "size_nm": "open", "count_relative": "over 160 kinds", "motion": "move amino groups"}
+    ],
+    "events": ["PLP binds", "Amino group moves"]
+   }
+  },
+  {
+   "id": "liver-phosphatases",
+   "title": "Liver and brain: phosphatases shape the form that moves",
+   "line": "PDXP removes phosphate from PLP in the liver; ALPL makes pyridoxal, the transportable form, to supply the brain.",
+   "form": "PLP cut to pyridoxal, the form the blood carries.",
+   "movers": [
+    {"name": "PDXP (chronophin)", "gene": "PDXP", "card": "pdxp"},
+    {"name": "ALPL (TNAP)", "gene": "ALPL", "card": "alpl"}
+   ],
+   "control": ["PDXP prefers PLP over PNP and PMP (q-pdxp-1). ALPL's role in the brain is stated in UniProt (q-alpl-1)."],
+   "fraction": {"text": "Catalyzes dephosphorylation of PLP to pyridoxal (PL), the transportable form of vitamin B6, in order to provide a sufficient amount of PLP in the brain.", "src": ["q-alpl-1"]},
+   "next": ["status"],
+   "cards": ["pdxp", "alpl", "b6-liver-and-phosphatase"],
+   "scene": {
+    "caption": "Liver and brain: PLP loses its phosphate to become pyridoxal, which travels and is re-phosphorylated.",
+    "actors": [
+     {"name": "PDXP (chronophin)", "accession": "UniProt Q96GD0; RCSB 2CFR (X-ray, 2.4 Angstrom)", "shape": "phosphatase, 296 residues", "size_nm": "open", "count_relative": "high in liver", "motion": "removes phosphate from PLP"},
+     {"name": "ALPL (TNAP)", "accession": "UniProt P05186; RCSB 7YIV (X-ray, 3.18 Angstrom)", "shape": "alkaline phosphatase, 524 residues", "size_nm": "open", "count_relative": "a set number", "motion": "removes phosphate from PLP in the brain"}
+    ],
+    "events": ["PLP to pyridoxal", "Pyridoxal travels"]
+   }
+  },
+  {
+   "id": "status",
+   "title": "The measure: PLP in blood",
+   "line": "Blood PLP is the usual status measure; the cut-off changed between the older and the newer panel.",
+   "form": "PLP in plasma.",
+   "movers": [],
+   "control": ["Traditional cut-off was above 30 nmol/L; the FNB used 20 nmol/L (q-b6-5, q-b6-6). Isolated deficiency is uncommon (b6-deficiency)."],
+   "fraction": {"text": "PLP concentrations of more than 30 nmol/L have been traditional indicators of adequate vitamin B6 status in adults.", "src": ["q-b6-5"]},
+   "next": [],
+   "cards": ["pyridoxal-phosphate", "b6-deficiency"],
+   "scene": {
+    "caption": "A blood sample: PLP is counted against a line on a graph.",
+    "actors": [
+     {"name": "plasma PLP", "accession": null, "shape": "molecule in plasma", "size_nm": "open", "count_relative": "nmol/L level", "motion": "measured"}
+    ],
+    "events": ["Above 30 nmol/L: traditional adequate", "20 nmol/L: FNB cut-off"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "B6 in food is ready to use.", "answer": "Some B6 is phosphorylated. PNP and PMP must be oxidised to PLP by PNPO before cells can use them (q-pnpo-1).", "card": "pnp-pmp"},
+  {"guess": "Phosphatases destroy B6.", "answer": "PDXP and ALPL remove phosphate from PLP to make pyridoxal, the form that travels in the blood (q-alpl-1).", "card": "alpl"},
+  {"guess": "B6 deficiency comes alone.", "answer": "Isolated deficiency is uncommon; low B6 usually comes with low B12 or folate (q-b6-11).", "card": "b6-deficiency"}
+ ],
+ "ledger_amounts": [
+  {"a": "Free B6 enters by passive diffusion (NIH)", "alternative": "Mostly carrier-mediated (SLC19A2/A3 review)", "effect": "Changes how the B6 journey is drawn at the gut wall; left open."},
+  {"a": "Adult RDA 1.3 mg", "alternative": "Label DV 1.7 mg", "effect": "85% vs 65% for the same chickpeas."}
+ ],
+ "open": [
+  "Which of the two B6 routes (carrier or passive) carries most of the gut share.",
+  "Gut enzyme that removes phosphate before absorption (not named in our reads).",
+  "Liver share of body B6 storage: not sourced in the passages read.",
+  "Adult UL 100 mg (q-b6-8) is read but the safety discussion was not read in full."
+ ],
+ "card_ids_needed": ["b6", "pyridoxal-phosphate", "pnp-pmp", "b6-food-chickpeas", "jejunum", "b6-passive", "slc19-vitamin-carriers", "slc19a2", "pnpo", "b6-cofactor-count", "pdxp", "alpl", "b6-liver-and-phosphatase", "b6-deficiency", "b6-ul", "rcsb-1NRG"]
+}

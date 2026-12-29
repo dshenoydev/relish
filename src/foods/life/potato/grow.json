@@ -1,0 +1,493 @@
+{
+ "id": "grow",
+ "title": "From planted tuber to harvest and skin set (potato)",
+ "line": "A potato grows from a planted tuber. Stolons (underground runners) form, then new tubers start at their tips, and the tubers then gain dry weight for about 50 to 80 days before harvest. We have dated tuber dry weight from two seasons in Poland and from one trial in Bangladesh; no source we could read gives fresh weight by day.",
+ "timeBasis": "Two clocks. Days after emergence (DAE) for the Polish series, counted from the day the crop was fully up; the paper gives no emergence date, so DAE cannot be turned into days after planting. Days from sowing (DAS, the Bangladesh clock) and days after planting (DAP, the US skin-set clock) are otherwise used as the sources give them. Planting and sowing mean the same thing for a seed tuber.",
+ "cards": [
+  {
+   "id": "g-p-plant",
+   "title": "Planting to emergence: 12 to 17 days",
+   "line": "The shoot reaches the soil surface about two weeks after planting, in the Bangladesh trial.",
+   "more": [
+    "In the Bangladesh trial, seed tubers were hand-planted 5 cm deep in furrows. Seedling emergence was recorded as the day when about 90 percent of plants were above the soil. Across the eight planting-schedule and variety combinations, emergence took 12 to 17 days.",
+    "What happens underground between planting and emergence (sprouting, the growth of shoots from the eyes of the seed tuber) is not described in the sources we read. We did not fill that gap from memory; see the unknown list."
+   ],
+   "facts": [
+    {
+     "k": "Days from sowing to seedling emergence (8 combinations)",
+     "v": "12 to 17 days",
+     "src": ["g-p-bangladesh-2026"]
+    }
+   ],
+   "src": ["g-p-bangladesh-2026"],
+   "links": ["g-p-stolon", "g-p-gap"]
+  },
+  {
+   "id": "g-p-stolon",
+   "title": "Stolons and tuber initiation: the first tubers, 16 to 30 days",
+   "line": "Stolons are thin underground runners from the stem. Tubers start at their tips, in the Bangladesh trial between 16 and 30 days after sowing.",
+   "more": [
+    "The Bangladesh study recorded stolon initiation (the first stolons seen) by checking three plants per plot two or three times a week from two weeks after emergence. Stolon initiation came 16 to 20 days after sowing across the eight combinations.",
+    "Tuber initiation is the first visible swelling of a tuber on a stolon. The same study recorded it at 19 to 30 days after sowing. In the Polish trial, Table 1 has no tuber dry weight at 15 or 25 DAE (its regression models 'do not take into account the data from the 25 DAE'), so the first recorded tuber values are at 35 DAE, when they were 73.4 g per square metre in 2006 and 158.0 g in 2007."
+   ],
+   "facts": [
+    {
+     "k": "Days from sowing to stolon initiation (8 combinations)",
+     "v": "16 to 20 days",
+     "src": ["g-p-bangladesh-2026"]
+    },
+    {
+     "k": "Days from sowing to tuber initiation (8 combinations)",
+     "v": "19 to 30 days",
+     "src": ["g-p-bangladesh-2026"]
+    },
+    {
+     "k": "First recorded tuber dry weight, Poland (Zeus), 35 DAE",
+     "v": "73.4 g per m2 (2006); 158.0 g per m2 (2007)",
+     "src": ["g-p-poland-2022"]
+    }
+   ],
+   "src": ["g-p-bangladesh-2026", "g-p-poland-2022"],
+   "links": ["g-p-bulk", "g-p-plant"],
+   "test": {
+    "hypothesis": "Tuber initiation comes earlier when the plants are grown at a lower soil temperature, not a higher one, because the stolon tips switch to tuber growth once the nights are cool enough.",
+    "procedure": "Plant one seed-tuber lot of one cultivar on four dates, two weeks apart, in one field. From emergence, check three marked plants per plot every two days, dig a stolon tip at each check and score it under a hand lens as swollen or not. Log the daily minimum soil temperature at 10 cm depth from a logger beside the plot. Compare the day of first swollen tip with the mean night temperature over the same days.",
+    "controls": {
+      "untreated": {
+        "what": "A plot at the normal planting date for the district, dug and scored the same way",
+        "why": "The usual timing, to measure the other dates against."
+      },
+      "negative": {
+        "what": "Stolon tips dug from plants held in a dark, uniformly warm chamber for a week",
+        "why": "A non-tuberising reference. Swelling in the chamber would mean the score measures something other than tuber initiation."
+      },
+      "positive": {
+        "what": "Plants given a known tuber-inducing short-day or cool-night treatment in the chamber",
+        "why": "Should bring tuber swelling early; if it does not, the scoring misses real initiation."
+      }
+    },
+    "readout": "Days from planting to the first swollen stolon tip, per date, against mean night soil temperature.",
+    "ifRight": "Later planting dates into warmer soil show later first swelling.",
+    "ifWrong": "Swelling dates are the same across planting dates once days are counted from emergence.",
+    "cost": "One season, four plantings, one soil logger, a hand lens, about three hours of checking a week."
+   }
+  },
+  {
+   "id": "g-p-bulk",
+   "title": "Bulking: tuber dry weight climbs about 20 grams per square metre per day",
+   "line": "Once tubers start, their dry weight rises almost in a straight line for about six weeks in Poland, then levels off near harvest.",
+   "more": [
+    "Bulking means the tubers gain weight quickly as they fill. The Polish study (Zeus, Kicin, Poland, 2006 and 2007) sampled eight plants per plot every 10 days from 15 DAE. It reports that 'the seasonal trend of TTB was linear', TTB being total tuber biomass. Its own fit is TTB = 22.49 DAE minus 661.2, with R squared 0.99 and n = 8.",
+    "Our straight line through the 35 to 85 DAE points gives 22.9 g per square metre per day in 2006 and 18.6 in 2007. The 2006 slope matches the paper's 22.5. Dry weight is the mass left after the water is driven off in an oven. The Bangladesh study dried its tubers at 80 degrees Celsius for 72 hours; the Polish paper says only that its results are on a dry weight basis."
+   ],
+   "facts": [
+    {
+     "k": "Tuber dry weight at harvest, Poland 2006 (105 DAE)",
+     "v": "1686.7 g per m2, about 16.9 t per ha of dry tuber",
+     "src": ["g-p-poland-2022"]
+    },
+    {
+     "k": "Tuber dry weight at harvest, Poland 2007 (105 DAE)",
+     "v": "1608.0 g per m2",
+     "src": ["g-p-poland-2022"]
+    },
+    {
+     "k": "Tuber dry weight, Bangladesh, 75 DAS (8 combinations)",
+     "v": "448.5 to 676.7 g per m2 (highest: 30 November, BARI Alu-41)",
+     "src": ["g-p-bangladesh-2026"]
+    },
+    {
+     "k": "Drought and potassium study, tuber dry weight at 70, 90 and 110 DAP",
+     "v": "measured, but numbers only in a figure we could not read; not used",
+     "src": ["g-p-kdrought-2026"]
+    }
+   ],
+   "src": ["g-p-poland-2022", "g-p-bangladesh-2026", "g-p-kdrought-2026"],
+   "links": ["g-p-dm", "g-p-fit", "g-p-harvest"]
+  },
+  {
+   "id": "g-p-dm",
+   "title": "Dry matter and fresh weight: what we could and could not find",
+   "line": "Every dated tuber number we could read is dry weight. The fresh weight by day, and the dry matter percentage by day, are not in any source we opened.",
+   "more": [
+    "Dry matter (DM) is the leftover weight after water is driven off. A tuber's fresh weight is its dry weight divided by its DM fraction, so a dry weight series alone cannot give fresh weight without a DM series. The Polish paper's 'Tuber's Harvest Index' column is not a DM percentage: it is the tuber share of total dry biomass, a different ratio.",
+    "The Bangladesh trial gives harvest tuber yield of 21.4 to 37.1 tonnes per hectare, but the paper does not say whether that is fresh or dry weight, so we did not convert it. The Buckley study gives tuber yield in tonnes per hectare with the same unstated basis, and its tubers averaged 163 to 214 g each at vine kill."
+   ],
+   "facts": [
+    {
+     "k": "Dated fresh weight of tubers",
+     "v": "none in the sources read",
+     "src": ["g-p-poland-2022", "g-p-bangladesh-2026"]
+    },
+    {
+     "k": "Dated tuber DM percentage",
+     "v": "none in the sources read",
+     "src": ["g-p-poland-2022", "g-p-bangladesh-2026"]
+    }
+   ],
+   "src": ["g-p-poland-2022", "g-p-bangladesh-2026", "g-p-skin-2025"],
+   "links": ["g-p-bulk", "g-p-gap"]
+  },
+  {
+   "id": "g-p-skin",
+   "title": "Skin set: the periderm stops thickening about 100 days after planting",
+   "line": "The periderm is the cork-like skin of the tuber. Its layers stop multiplying around 100 days after planting, but it keeps getting tougher until vine kill.",
+   "more": [
+    "The periderm is built from phellem, a layer of dead cork cells sealed with suberin, a waxy polymer that blocks water and microbes. Skin set means this layer has matured enough that the skin no longer rubs off at harvest and handling.",
+    "In a 2021 field study in Washington State (USA) of three cultivars, Buckley et al. found that phellem cell-layer number and thickness levelled off by about 100 DAP. Shear resistance, the torque needed to peel the skin off the cortex, kept rising until vine kill at 155 DAP. The paper proposes the periderm strength at 50 percent harvest index as a benchmark for skin set in early harvests."
+   ],
+   "facts": [
+    {
+     "k": "Phellem structure stabilises (US, three cultivars)",
+     "v": "about 100 DAP",
+     "src": ["g-p-skin-2025"]
+    },
+    {
+     "k": "Vine kill, when tuber growth stopped (US, 2021)",
+     "v": "155 DAP",
+     "src": ["g-p-skin-2025"]
+    }
+   ],
+   "src": ["g-p-skin-2025"],
+   "links": ["g-p-harvest", "g-p-gap"],
+   "test": {
+    "hypothesis": "Skin set in a cultivar is complete when its phellem layer count stops rising, and that point comes before the shear resistance stops rising.",
+    "procedure": "In one field, dig 10 plants of each of three cultivars every 7 days from 80 DAP to vine kill. From each tuber, cut a 1 cm section of skin, stain it with a suberin dye, and count phellem cell layers under a microscope. Test each tuber's skin for shear resistance with a torque meter. Plot both against DAP and find the day each one levels off.",
+    "controls": {
+      "untreated": {
+        "what": "The same measurements on tubers dug at the same days from a plot left to grow normally",
+        "why": "The natural rise, against which any treatment is judged."
+      },
+      "negative": {
+        "what": "Tubers from a plot whose vines were killed at 80 DAP",
+        "why": "Growth stops early, so skin should not mature; if it does, the count is picking up something else."
+      },
+      "positive": {
+        "what": "Phellem counted in a cultivar already known from the Buckley study to have a thick periderm",
+        "why": "Should show the thick layer; if not, the counting method is missing it."
+      }
+    },
+    "readout": "Phellem cell layers and shear resistance (millinewton metres) against DAP, per cultivar.",
+    "ifRight": "Phellem count levels off near 100 DAP while shear resistance keeps rising to vine kill.",
+    "ifWrong": "Both measures level off together, or shear resistance levels off first.",
+    "cost": "One season, three cultivars, 10 plants per visit, a microscope and a torque meter; about two days a week in the field and lab."
+   }
+  },
+  {
+   "id": "g-p-harvest",
+   "title": "Harvest: when the leaves yellow",
+   "line": "The Bangladesh trial harvested at leaf yellowing, 79 to 102 days after sowing; the Polish trial at 105 days after emergence.",
+   "more": [
+    "The Bangladesh study defined physiological maturity as the onset of leaf yellowing, and harvested after that. Days to harvest ranged from 79 to 102 across the eight combinations; the longest seasons, 102 days, were BARI Alu-41 sown on 20 and on 30 November.",
+    "The Polish crop was harvested mechanically at 105 days after emergence. The Buckley study's US tubers were still gaining weight at vine kill, 155 DAP, so harvest timing depends on whether a grower wants skin set or early yield."
+   ],
+   "facts": [
+    {
+     "k": "Days from sowing to harvest (8 combinations)",
+     "v": "79 to 102 days",
+     "src": ["g-p-bangladesh-2026"]
+    },
+    {
+     "k": "Harvest, Poland (Zeus)",
+     "v": "105 days after emergence",
+     "src": ["g-p-poland-2022"]
+    }
+   ],
+   "src": ["g-p-bangladesh-2026", "g-p-poland-2022", "g-p-skin-2025"],
+   "links": ["g-p-skin", "g-p-bulk"]
+  },
+  {
+   "id": "g-p-fit",
+   "title": "The curves we drew, and where they miss",
+   "line": "A straight line fits the middle of the bulking phase well; an S-shaped curve misses the early weeks, when the tubers are still small.",
+   "more": [
+    "We fitted two curves to each Polish season, using the eight dated tuber points from 35 to 105 DAE. The S-shaped (logistic) curve has three settings: a ceiling K, a rate r and a midpoint t0. The straight line uses only the 35 to 85 DAE points, where growth looked steady. The 2006 straight line gives 22.9 g per square metre per day, R squared 0.99; the 2007 line gives 18.6, R squared 0.985. The curves are not drawn on this page: the chart has no reader for this series' tuber dry weight key, so the measured points appear only in the file.",
+    "The S-curve misses the early weeks in 2006: at 35 DAE it predicts about 213 g per square metre of tuber dry weight, against 73.4 measured, so it assumes more early growth than the crop made. Its ceiling K is poorly fixed by the data (plus or minus about 200 g in 2006), because the 2006 harvest came before growth had clearly levelled off."
+   ],
+   "facts": [
+    {
+     "k": "Logistic fit 2006: ceiling K, rate r, midpoint t0",
+     "v": "1909 g per m2 (SE 203), 0.056 per day, DAE 71.9; RMSE 62 g per m2",
+     "src": ["g-p-poland-2022"]
+    },
+    {
+     "k": "Logistic fit 2007: ceiling K, rate r, midpoint t0",
+     "v": "2280 g per m2 (SE 232), 0.046 per day, DAE 87.1; RMSE 26 g per m2",
+     "src": ["g-p-poland-2022"]
+    },
+    {
+     "k": "Straight-line bulking rate, 35 to 85 DAE",
+     "v": "22.9 g per m2 per day (2006); 18.6 g per m2 per day (2007)",
+     "src": ["g-p-poland-2022"]
+    }
+   ],
+   "src": ["g-p-poland-2022"],
+   "links": ["g-p-bulk", "g-p-gap"]
+  },
+  {
+   "id": "g-p-gap",
+   "title": "What we could not find",
+   "line": "No source we read gives fresh weight by day, the emergence date that would turn DAE into DAP, or the sprouting period.",
+   "more": [
+    "The two dated tuber series give dry weight only. The Bangladesh series has three dates per combination, so a line through them has no spare point to test it; we did not fit it.",
+    "The two datasets were made for DSSAT and APSIM, crop-growth computer models, so their tables are built for model calibration rather than for a growth narrative. The Polish study is one field, one cultivar, two seasons. The Bangladesh study is one trial of two cultivars, a single season, and the paper says the dataset is 'relatively small'. Neither covers the stages before emergence."
+   ],
+   "facts": [
+    {
+     "k": "Dated fresh weight of tubers",
+     "v": "none in the sources read",
+     "src": ["g-p-poland-2022", "g-p-bangladesh-2026"]
+    }
+   ],
+   "src": ["g-p-poland-2022", "g-p-bangladesh-2026"],
+   "links": ["g-p-dm", "g-p-fit"]
+  }
+ ],
+ "stages": [
+  {
+   "id": "emerge",
+   "from": 0,
+   "to": 13,
+   "name": "Planting to emergence (12 to 17 days after sowing; sprouting not measured)",
+   "card": "g-p-plant"
+  },
+  {
+   "id": "stolon",
+   "from": 13,
+   "to": 17,
+   "name": "Stolon initiation (16 to 20 days after sowing)",
+   "card": "g-p-stolon"
+  },
+  {
+   "id": "tuber-init",
+   "from": 17,
+   "to": 27,
+   "name": "Tuber initiation (19 to 30 days after sowing)",
+   "card": "g-p-stolon"
+  },
+  {
+   "id": "bulking",
+   "from": 27,
+   "to": 90,
+   "name": "Bulking: tuber dry weight rises (bulking begins 22 to 32 days after sowing)",
+   "card": "g-p-bulk"
+  },
+  {
+   "id": "harvest",
+   "from": 79,
+   "to": 102,
+   "name": "Harvest at leaf yellowing (79 to 102 days after sowing)",
+   "card": "g-p-harvest"
+  },
+  {
+   "id": "skin-set",
+   "from": 100,
+   "to": 155,
+   "name": "Skin set, US cultivars (periderm stable by about 100 DAP; vine kill at 155 DAP)",
+   "card": "g-p-skin"
+  }
+ ],
+ "measures": [{ "key": "tuberDryGm2", "label": "Tuber dry weight", "unit": "g per m²" }],
+ "dayFrom": "emergence",
+ "points": [
+  { "series": "Poland, Kicin, cv Zeus, 2006", "day": 35, "diameterMm": null, "massG": null, "tuberDryGm2": 73.4, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2006", "day": 45, "diameterMm": null, "massG": null, "tuberDryGm2": 400.5, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2006", "day": 55, "diameterMm": null, "massG": null, "tuberDryGm2": 604.9, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2006", "day": 65, "diameterMm": null, "massG": null, "tuberDryGm2": 770.2, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2006", "day": 75, "diameterMm": null, "massG": null, "tuberDryGm2": 1027.3, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2006", "day": 85, "diameterMm": null, "massG": null, "tuberDryGm2": 1269.6, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2006", "day": 95, "diameterMm": null, "massG": null, "tuberDryGm2": 1469.0, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2006", "day": 105, "diameterMm": null, "massG": null, "tuberDryGm2": 1686.7, "stage": "Tuber dry weight, dry basis; harvest; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2007", "day": 35, "diameterMm": null, "massG": null, "tuberDryGm2": 158.0, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2007", "day": 45, "diameterMm": null, "massG": null, "tuberDryGm2": 277.4, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2007", "day": 55, "diameterMm": null, "massG": null, "tuberDryGm2": 426.1, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2007", "day": 65, "diameterMm": null, "massG": null, "tuberDryGm2": 645.9, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2007", "day": 75, "diameterMm": null, "massG": null, "tuberDryGm2": 828.4, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2007", "day": 85, "diameterMm": null, "massG": null, "tuberDryGm2": 1087.5, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2007", "day": 95, "diameterMm": null, "massG": null, "tuberDryGm2": 1299.3, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
+  { "series": "Poland, Kicin, cv Zeus, 2007", "day": 105, "diameterMm": null, "massG": null, "tuberDryGm2": 1608.0, "stage": "Tuber dry weight, dry basis; harvest; day = DAE", "src": ["g-p-poland-2022"] }
+ ],
+ "measuredDAS": [
+  { "combo": "20 Nov, BARI Alu-25", "planting": "20 November 2023", "emergenceDay": 17, "stolonDay": 19, "tuberInitDay": 27, "bulkingDay": 31, "harvestDay": 92, "tuberDryGm2": { "45": 110.2, "60": 399.2, "75": 448.5 }, "src": ["g-p-bangladesh-2026"] },
+  { "combo": "20 Nov, BARI Alu-41", "planting": "20 November 2023", "emergenceDay": 14, "stolonDay": 17, "tuberInitDay": 30, "bulkingDay": 32, "harvestDay": 102, "tuberDryGm2": { "45": 140.7, "60": 406.1, "75": 505.8 }, "src": ["g-p-bangladesh-2026"] },
+  { "combo": "30 Nov, BARI Alu-25", "planting": "30 November 2023", "emergenceDay": 13, "stolonDay": 17, "tuberInitDay": 22, "bulkingDay": 26, "harvestDay": 84, "tuberDryGm2": { "45": 110.8, "60": 302.8, "75": 529.6 }, "src": ["g-p-bangladesh-2026"] },
+  { "combo": "30 Nov, BARI Alu-41", "planting": "30 November 2023", "emergenceDay": 12, "stolonDay": 16, "tuberInitDay": 27, "bulkingDay": 31, "harvestDay": 102, "tuberDryGm2": { "45": 162.3, "60": 412.7, "75": 676.7 }, "src": ["g-p-bangladesh-2026"] },
+  { "combo": "10 Dec, BARI Alu-25", "planting": "10 December 2023", "emergenceDay": 14, "stolonDay": 17, "tuberInitDay": 19, "bulkingDay": 22, "harvestDay": 80, "tuberDryGm2": { "45": 117.2, "60": 392.2, "75": 583.1 }, "src": ["g-p-bangladesh-2026"] },
+  { "combo": "10 Dec, BARI Alu-41", "planting": "10 December 2023", "emergenceDay": 14, "stolonDay": 18, "tuberInitDay": 27, "bulkingDay": 29, "harvestDay": 85, "tuberDryGm2": { "45": 71.0, "60": 489.5, "75": 552.4 }, "src": ["g-p-bangladesh-2026"] },
+  { "combo": "20 Dec, BARI Alu-25", "planting": "20 December 2023", "emergenceDay": 12, "stolonDay": 18, "tuberInitDay": 22, "bulkingDay": 25, "harvestDay": 79, "tuberDryGm2": { "45": 103.8, "60": 386.9, "75": 527.7 }, "src": ["g-p-bangladesh-2026"] },
+  { "combo": "20 Dec, BARI Alu-41", "planting": "20 December 2023", "emergenceDay": 13, "stolonDay": 20, "tuberInitDay": 27, "bulkingDay": 30, "harvestDay": 85, "tuberDryGm2": { "45": 97.1, "60": 485.2, "75": 664.1 }, "src": ["g-p-bangladesh-2026"] }
+ ],
+ "fit": {
+  "status": "none",
+  "equation": "Logistic: W(t) = K / (1 + exp(-r (t - t0))), W = tuber dry weight in g per m2, t = DAE. Straight line: W = a + b t, fitted on 35 to 85 DAE.",
+  "params": {
+   "2006": { "logistic": { "K": 1908.8, "r": 0.0562, "t0": 71.9, "rmse": 61.8 }, "line_35_85": { "a": -685.0, "b": 22.93, "r2": 0.992, "n": 6 } },
+   "2007": { "logistic": { "K": 2279.5, "r": 0.046, "t0": 87.1, "rmse": 25.9 }, "line_35_85": { "a": -547.2, "b": 18.63, "r2": 0.985, "n": 6 } }
+  },
+  "note": "Not drawn on this page: the fit status is none, so the fitted curves are stored here for reference only. A fit, not a measurement. Fitted by script (D:/scratch/relish-anatomy/potato/fit-potato.py, scratch; not in the repo) to the eight dated points of each Polish season (Grzebisz et al. 2022, Table 1, means pooled over nitrogen and sulfur). Bangladesh has only three dates per combination and is not fitted. The logistic misses 2006 at 35 DAE by 140 g per m2.",
+  "assumptions": [
+    { "a": "Day axis is days after emergence (DAE); the paper gives no emergence date, so no conversion to days after planting", "alternative": "days after planting = DAE plus the (unknown) emergence interval", "effect": "Shifts every Polish point along the day axis by that interval; the shape of the curve does not change." },
+    { "a": "Table 1 values are means over the N and S treatments of the trial", "alternative": "a curve for each nitrogen or sulfur treatment", "effect": "A treatment curve could bulk faster or slower; the paper reports reduced tuber growth in 2007 on plots given nitrogen without sulfur." },
+    { "a": "One cultivar (Zeus), one field, two seasons", "alternative": "other cultivars, soils or seasons", "effect": "Bangladesh combinations differ by up to 147 g per m2 at 75 DAS (30 November, the two cultivars), so cultivar and sowing date can move the curve." },
+    { "a": "Dry weight in g per m2 is the quantity; fresh weight is not fitted", "alternative": "fresh weight = dry weight divided by DM fraction", "effect": "No DM fraction by day was measured here, so no fresh-weight curve can be drawn." },
+    { "a": "The 15 and 25 DAE values are absent from Table 1, not zero; the paper's regression models do not use the 25 DAE data", "alternative": "zero tuber weight", "effect": "Excluded from the fit; a zero would bend the early curve." },
+    { "a": "Logistic shape: slow start, fast middle, plateau", "alternative": "straight line from 35 to 85 DAE", "effect": "The logistic misses the early weeks; the line misses the plateau after 85 DAE. Both are shown." },
+    { "a": "The 2006 harvest at 105 DAE came before growth clearly levelled off", "alternative": "a longer season", "effect": "The ceiling K (1909 g per m2, SE 203) is poorly fixed; the real end weight is uncertain by hundreds of grams per m2." }
+  ]
+ },
+ "terms": {
+    "REST": "Representational State Transfer: a common style of web service. You ask with a plain web address that carries your search words, and the service sends back data. This archive's search service works this way.",
+    "haulm": "the potato plant's above-ground stems and leaves (the vines), as opposed to the tubers below ground.",
+  "dry matter": "The part of the tuber left after the water is driven off in an oven. Here, all tuber weights are dry weight.",
+  "DM": "Dry matter, the leftover weight after drying, as a share of the fresh weight.",
+  "fresh weight": "The weight of the tuber as dug, with its water.",
+  "DAE": "Days after emergence: counted from the day the crop was fully up through the soil.",
+  "DAP": "Days after planting: counted from the day the seed tuber went into the soil.",
+  "DAS": "Days from sowing: the Bangladesh clock. In potato, sowing and planting are the same act.",
+  "emergence": "The day about 90 percent of plants have their shoots above the soil.",
+  "sprouting": "Shoots growing from the eyes (buds) of the seed tuber before they reach the surface. Not measured in these sources.",
+  "stolon": "A thin underground runner that grows out from the stem; tubers form at its tips.",
+  "stolon initiation": "The first stolons seen on the plants.",
+  "tuber initiation": "The first visible swelling of a tuber on a stolon tip.",
+  "bulking": "The stage when tubers gain dry weight quickly as they fill.",
+  "harvest index": "The share of the total dry biomass that ends up in the tubers. The Polish paper's column of that name is not a dry matter percentage.",
+  "periderm": "The protective skin of the tuber, made of cork-like layers.",
+  "phellem": "The cork layer of the periderm: dead cells sealed with suberin.",
+  "suberin": "A waxy polymer that seals cell walls in cork and blocks water and microbes.",
+  "skin set": "The stage when the periderm is mature enough that the skin does not rub off at harvest and handling.",
+  "vine kill": "Killing the foliage (the vines) before harvest, which stops tuber growth.",
+  "shear resistance": "The torque needed to peel the skin off the tuber cortex, a measure of how firmly the skin is attached.",
+  "logistic": "An S-shaped curve: slow at first, fast in the middle, then flat.",
+  "linear": "A straight line, one rate of change.",
+  "RMSE": "Root mean square error: the typical size of the miss between the fitted curve and the points, in the same units.",
+  "R squared": "The share of the spread in the data that a line explains. 1 is perfect, 0 is none.",
+  "SE": "Standard error: how uncertain a fitted number is, in the same units.",
+  "DSSAT": "Decision Support System for Agrotechnology Transfer: a family of crop-growth models the Bangladesh data were made to calibrate.",
+  "APSIM": "Agricultural Production Systems sIMulator: another crop-growth model.",
+  "cultivar": "A named variety of a crop, bred and kept for its traits."
+ },
+ "sources": {
+  "g-p-poland-2022": {
+   "label": "Grzebisz et al. 2022, Does Elemental Sulfur Act as an Effective Measure to Control the Seasonal Growth Dynamics of Potato Tubers (Solanum tuberosum L.)? Plants (Basel) 11(3):248, doi 10.3390/plants11030248; PMC8839987",
+   "href": "https://doi.org/10.3390/plants11030248",
+   "type": "paper",
+   "year": 2022,
+   "read": "FULL",
+   "quote": "The tubers were harvested mechanically 105 days after emergence from an area of 19.5 m 2 (13 × 1.5 m)."
+  },
+  "g-p-bangladesh-2026": {
+   "label": "Talukder et al. 2026, Dataset on potato phenology, growth, and yield for DSSAT/APSIM crop model calibration at central region of Bangladesh. Data in Brief, doi 10.1016/j.dib.2025.112363; PMC12775870. Raw data: Mendeley Data doi 10.17632/4pt9tdjy3z.1 (not opened)",
+   "href": "https://doi.org/10.1016/j.dib.2025.112363",
+   "type": "paper",
+   "year": 2026,
+   "read": "FULL",
+   "quote": "Key phenological stages (seedling emergence, stolon initiation, tuber initiation, and bulking of tuber) were recorded as days from sowing using three replicated plants"
+  },
+  "g-p-skin-2025": {
+   "label": "Buckley et al. 2025, Dynamic Field Assessment of Canopy Development and Periderm Maturation in Potato (Solanum tuberosum L.). Plants (Basel), doi 10.3390/plants14172780; PMC12431376",
+   "href": "https://doi.org/10.3390/plants14172780",
+   "type": "paper",
+   "year": 2025,
+   "read": "PART",
+   "quote": "Phellem structure, measured by cell layer number and thickness, stabilized by approximately 100 days after planting, yet shear strength continued to increase until vine kill."
+  },
+  "g-p-kdrought-2026": {
+   "label": "Sang et al. 2026, Genotypic Differences in Potato Yield and Starch Content Response to Potassium Fertilization Under Drought Stress. Plants (Basel), doi 10.3390/plants15152386; PMC13468504",
+   "href": "https://doi.org/10.3390/plants15152386",
+   "type": "paper",
+   "year": 2026,
+   "read": "PART",
+   "quote": "T2 significantly reduced tuber dry weight at all three measurement time points (70, 90, and 110 DAP)."
+  }
+ },
+ "unknown": [
+  "Fresh weight of tubers by day, for any potato cultivar, in any open source we read. Both dated series give dry weight only.",
+  "Dry matter percentage of tubers by day. Not in the sources read.",
+  "The emergence date for the Polish 2006 and 2007 crops. The paper gives planting dates (24 April 2006, 19 April 2007) and DAE, not the emergence day, so DAE cannot be turned into DAP.",
+  "Sprouting (growth of shoots from the seed tuber before emergence): duration and what drives it. Not measured in the sources read.",
+  "Buckley et al. 2025: tuber yield and shear resistance by date are in Figures 1 and 2 only; the figure values were not read as numbers.",
+  "Buckley et al. 2025, Table 1: the quadratic tuber fit gives a peak of 186.4 for Alturas and 116.5 for Russet Burbank at 169 DAP, but the text reports 168.30 and 103.57 t per ha for the same day. The table and text disagree; the Russet Burbank quadratic coefficient is also not consistent with its listed peak. The text values are the ones quoted; the fit was not used.",
+  "Buckley et al. 2025: the paper's quadratic fits are the authors' own; they were not refitted here.",
+  "Bangladesh 2026: the table headers mix 'days after planting' (DAP) and 'days after sowing' (DAS) for the same dates. The data-collection text says days from sowing; we read the dates as DAS.",
+  "Bangladesh 2026: tuber dry weight at 45, 60 and 75 DAS is three dates per combination; a fit would have no spare point. The raw data on Mendeley (not opened) may hold more dates.",
+  "Sang et al. 2026 (drought and potassium, China): tuber dry weight at 70, 90 and 110 DAP is shown in Figure 4 only; the figure was not readable as numbers.",
+  "Frontiers 2026 nitrogen and heat study (Zhongshu 5, China): screened by search; its tuber dry weight by date was not extracted and is not used.",
+  "Why the Polish S-curve misses the early weeks: the paper does not explain its early growth; the reason we give is an interpretation, not a finding.",
+  "Potato sprouting, skin set and harvest maturity in tropical or temperate regions other than the three studies here: not searched in this pass."
+ ],
+ "ledger": [
+  {
+   "kind": "papers",
+   "status": "read",
+   "note": "Europe PMC full text read FULL: {PMC8839987} (Poland) and {PMC12775870} (Bangladesh). All 12 December Table 7 values were re-checked against the saved text and match.",
+   "links": [{"id": "PMC8839987", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8839987/"}, {"id": "PMC12775870", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12775870/"}]
+  },
+  {
+   "kind": "papers",
+   "status": "read",
+   "note": "Read PART: {PMC12431376} (Buckley, periderm; read by section and keyword search, not start to end) and {PMC13468504} (Sang, drought; text only, figure values not read).",
+   "links": [{"id": "PMC12431376", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12431376/"}, {"id": "PMC13468504", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13468504/"}]
+  },
+  {
+   "kind": "papers",
+   "status": "searched",
+   "note": "Screened by text, not used for numbers: {PMC13290516} (Frontiers 2026, nitrogen and heat), {PMC11080262} (Cholistan, end-of-season only), {PMC11901846} (abstract only, 213 words), {PMC13364137} (tuberisation and drought, screened by search only). Excluded as not potato: {PMC13226005} (yam).",
+   "links": [{"id": "PMC13290516", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13290516/"}, {"id": "PMC11080262", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11080262/"}, {"id": "PMC11901846", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11901846/"}, {"id": "PMC13364137", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13364137/"}, {"id": "PMC13226005", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13226005/"}]
+  },
+  {
+   "kind": "papers",
+   "status": "searched",
+   "note": "Europe PMC REST searches, about 10 queries across three waves (tuber dry matter and days after planting; tuber initiation and stolon; periderm and skin set; tuber fresh weight growth curve; bulking rate and harvest index; dry matter percentage; tuber yield table fresh weight; haulm biomass partitioning; tuberization time course; first wave without an open-access filter, later waves with OPEN_ACCESS:Y)."
+  },
+  {
+   "kind": "datasets",
+   "status": "found, not opened",
+   "note": "Mendeley Data doi 10.17632/4pt9tdjy3z.1 (the Bangladesh raw data, cited by {PMC12775870}). Not opened in this pass.", "links": [{"id": "PMC12775870", "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12775870/"}]
+  },
+  {
+   "kind": "preprints",
+   "status": "not searched",
+   "note": "not searched in this pass"
+  },
+  {
+   "kind": "theses",
+   "status": "not searched",
+   "note": "not searched in this pass"
+  },
+  {
+   "kind": "patents",
+   "status": "not searched",
+   "note": "not relevant to growth timing; not searched"
+  },
+  {
+   "kind": "regulator",
+   "status": "not searched",
+   "note": "USDA potato grade standards not queried in this pass"
+  },
+  {
+   "kind": "extension",
+   "status": "not searched",
+   "note": "university extension potato growth-stage pages (Idaho, Washington State, Maine, Wisconsin) not queried in this pass"
+  },
+  {
+   "kind": "trade press",
+   "status": "not searched",
+   "note": "not searched"
+  },
+  {
+   "kind": "other languages",
+   "status": "not searched",
+   "note": "Polish and Chinese potato-growth literature not searched in this pass"
+  },
+  {
+   "kind": "talks and video",
+   "status": "not searched",
+   "note": "not searched"
+  },
+  {
+   "kind": "forums",
+   "status": "not searched",
+   "note": "not searched"
+  }
+ ]
+}

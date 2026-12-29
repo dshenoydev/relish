@@ -1,0 +1,170 @@
+{
+ "nutrient": "thiamine",
+ "agent": "b-vit-a",
+ "updated": "2026-12-29",
+ "travel_type": "water-soluble vitamin",
+ "nutrient_card": {"id": "thiamine", "href": "/nutrients/thiamine", "note": "Linked, not repeated: this file covers the journey only."},
+ "read_method": "PART for the NIH fact sheet and the two reviews (passages read from full text); DATABASE RECORD for UniProt and RCSB. No abstract-only sources used.",
+ "sources": ["ods-thiamin", "uniprot-slc19a2", "uniprot-slc19a3", "uniprot-tpk1", "epmc-slc19", "epmc-tpp", "rcsb-3S4Y", "rcsb-8S4U", "rcsb-8Z7Z"],
+ "serving": {
+  "name": "3 oz broiled bone-in pork chop (about 85 g)",
+  "grams": 85,
+  "mg": 0.4,
+  "ions": null,
+  "arithmetic": "0.4 mg / 1.2 mg (adult man, 19 to 50, RDA) = 33%; 0.4 mg / 1.1 mg (adult woman, 19 to 50) = 36%. The label Daily Value of 1.2 mg gives the same 33%. The gram figure is a unit conversion (1 oz = 28.35 g), not a measured value.",
+  "src": ["q-thi-7", "q-thi-9", "q-thi-8"],
+  "ledger": "Food thiamine absorption is not measured in these passages (q-thi-6), so the figure is intake, not absorbed amount. Amounts are described, not prescribed."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "In the food: thiamine wears phosphate caps",
+   "line": "Most thiamine in food is carrying phosphate groups, so the gut must remove them before the vitamin can pass the wall.",
+   "form": "Phosphorylated thiamine in the food matrix (the food's own structure around the vitamin).",
+   "movers": [{"name": "thiamine phosphates", "gene": null, "card": "thiamine-phosphates"}],
+   "control": ["How much of the food thiamine is absorbed is poorly measured (thiamine-food-bioavailability, open)."],
+   "fraction": {"text": "Most dietary thiamin is in phosphorylated forms, and intestinal phosphatases hydrolyze them to free thiamin before the vitamin is absorbed.", "src": ["q-thi-2"]},
+   "next": ["phosphatase"],
+   "cards": ["thiamine", "thiamine-phosphates", "daily-value", "thiamine-food-bioavailability"],
+   "scene": {
+    "caption": "A pork chop in the mouth: thiamine molecules each wear a phosphate cap.",
+    "actors": [
+     {"name": "thiamine phosphate", "accession": null, "shape": "thiamine ring with one or more phosphate groups", "size_nm": "open", "count_relative": "the food load", "motion": "carried in the food matrix"}
+    ],
+    "events": ["Phosphate caps on thiamine", "Still in the food"]
+   }
+  },
+  {
+   "id": "phosphatase",
+   "title": "The gut wall: phosphatases strip the caps",
+   "line": "Enzymes in the gut lining cut the phosphate off, so the free vitamin is what enters.",
+   "form": "Free thiamine at the gut surface.",
+   "movers": [{"name": "intestinal phosphatases (which enzyme is open)", "gene": null, "card": "intestinal-phosphatases"}],
+   "control": ["The specific phosphatase is not named in the passages read (open)."],
+   "fraction": {"text": "Intestinal phosphatases hydrolyze the phosphorylated forms to free thiamin before the vitamin is absorbed.", "src": ["q-thi-2"]},
+   "next": ["small-intestine"],
+   "cards": ["intestinal-phosphatases", "thiamine-phosphates"],
+   "scene": {
+    "caption": "A phosphatase enzyme on the gut lining cuts a phosphate off a thiamine molecule.",
+    "actors": [
+     {"name": "intestinal phosphatase", "accession": "open (not named in the passages read)", "shape": "enzyme on the surface", "size_nm": "open", "count_relative": "many along the lining", "motion": "snips the phosphate off"}
+    ],
+    "events": ["Phosphate cut off", "Free thiamine released"]
+   }
+  },
+  {
+   "id": "small-intestine",
+   "title": "Small intestine: two uptake routes",
+   "line": "At food amounts the gut takes thiamine in with a carrier that needs energy; at big doses it leaks in by diffusion.",
+   "form": "Free thiamine in the upper small intestine.",
+   "movers": [
+    {"name": "SLC19A2 (THTR1)", "gene": "SLC19A2", "card": "slc19a2"},
+    {"name": "SLC19A3 (THTR2)", "gene": "SLC19A3", "card": "slc19a3"}
+   ],
+   "control": [
+    "Active transport at food doses, passive diffusion at drug doses (thiamine-active-transport, passive-diffusion).",
+    "Which carrier does most of the gut work is open in our reads."
+   ],
+   "fraction": {"text": "Ingested thiamin from food and dietary supplements is absorbed by the small intestine through active transport at nutritional doses and by passive diffusion at pharmacologic doses.", "src": ["q-thi-1"]},
+   "next": ["carrier-mechanism"],
+   "cards": ["thiamine-active-transport", "passive-diffusion", "slc19a2", "slc19a3", "slc19-vitamin-carriers"],
+   "scene": {
+    "caption": "Gut cell surface: thiamine goes in through a carrier, and a little leaks through the membrane.",
+    "actors": [
+     {"name": "SLC19A2 (THTR1)", "accession": "UniProt O60779", "shape": "membrane carrier, 497 residues", "size_nm": "open", "count_relative": "a set number", "motion": "pulls thiamine in with protons"},
+     {"name": "SLC19A3 (THTR2)", "accession": "UniProt Q9BZV2", "shape": "membrane carrier, 496 residues", "size_nm": "open", "count_relative": "a set number", "motion": "pulls thiamine in, probably by exchanging protons"},
+     {"name": "thiamine", "accession": null, "shape": "small cation (positively charged)", "size_nm": "open", "count_relative": "the released load", "motion": "enters"}
+    ],
+    "events": ["Carrier takes thiamine in", "Passive leak at high dose"]
+   }
+  },
+  {
+   "id": "carrier-mechanism",
+   "title": "Why these carriers: thiamine is a cation",
+   "line": "Thiamine carries a positive charge at normal pH, which is why it uses the SLC19 family and not the folate carrier.",
+   "form": "Thiamine cation inside the carrier's pocket.",
+   "movers": [{"name": "SLC19A2 and SLC19A3 (cation carriers)", "gene": "SLC19A2", "card": "slc19-vitamin-carriers"}],
+   "control": ["Pocket shape and binding details come from the cryo-EM structures (rcsb-8S4U, rcsb-8Z7Z); not read in detail here."],
+   "fraction": {"text": "SLC19A2 and SLC19A3 shuttle cationic thiamine and pyridoxine under physiological pH conditions.", "src": ["q-slc19-2"]},
+   "next": ["blood-and-tissues"],
+   "cards": ["slc19-vitamin-carriers", "slc19a2", "slc19a3"],
+   "scene": {
+    "caption": "Inside the carrier: a positive thiamine sits in a pocket that opens to each side in turn.",
+    "actors": [
+     {"name": "SLC19A3 structure", "accession": "RCSB 8S4U (cryo-EM, 3.09 Angstrom)", "shape": "membrane protein, outward-open", "size_nm": "open", "count_relative": "one copy per carrier", "motion": "switches from outward-open to inward-open"}
+    ],
+    "events": ["Outward-open: pocket faces outside", "Inward-open: pocket faces cell"]
+   }
+  },
+  {
+   "id": "blood-and-tissues",
+   "title": "Blood and tissues: thiamine travels, then is re-capped",
+   "line": "Inside cells, the enzyme TPK1 attaches a pyrophosphate to make the working form, TPP.",
+   "form": "Free thiamine in the cytoplasm of a tissue cell.",
+   "movers": [{"name": "TPK1 (thiamine pyrophosphokinase 1)", "gene": "TPK1", "card": "tpk1"}],
+   "control": ["UniProt says TPK1 uses UTP; ATP and CTP work in vitro far less well (tpk1)."],
+   "fraction": {"text": "Catalyzes the phosphorylation of thiamine to thiamine pyrophosphate (TPP) utilizing UTP.", "src": ["q-tpk1-1"]},
+   "next": ["mitochondria"],
+   "cards": ["tpk1", "tpp"],
+   "scene": {
+    "caption": "In the cytoplasm, TPK1 takes a UTP and attaches its pyrophosphate to a thiamine.",
+    "actors": [
+     {"name": "TPK1", "accession": "UniProt Q9H3S4; RCSB 3S4Y (X-ray, 1.8 Angstrom)", "shape": "enzyme, 243 residues", "size_nm": "open", "count_relative": "a set number", "motion": "transfers pyrophosphate"}
+    ],
+    "events": ["Thiamine plus UTP", "TPP made"]
+   }
+  },
+  {
+   "id": "mitochondria",
+   "title": "Mitochondria: TPP gets a ticket in",
+   "line": "The mitochondria cannot make TPP, so a carrier swaps it in, one for one.",
+   "form": "TPP in the cytoplasm, going into the mitochondrion.",
+   "movers": [{"name": "SLC25A19 (TPC), the mitochondrial TPP importer", "gene": "SLC25A19", "card": "slc25a19"}],
+   "control": ["Deficiency of SLC25A19 causes a rare mitochondrial disorder (q-tpp-4)."],
+   "fraction": {"text": "SLC25A19 (TPC) is a strict antiporter with transport capacity for dATP (radioactive form available), ThPP and ThMP.", "src": ["q-tpp-3"]},
+   "next": ["pdh"],
+   "cards": ["slc25a19", "tpp"],
+   "scene": {
+    "caption": "A mitochondrion: a carrier swaps cytoplasmic TPP in for an outgoing molecule.",
+    "actors": [
+     {"name": "SLC25A19 (TPC)", "accession": "open (accession not read; the review names the gene)", "shape": "membrane carrier", "size_nm": "open", "count_relative": "a set number", "motion": "exchanges molecules one for one"}
+    ],
+    "events": ["TPP in", "Partner out"]
+   }
+  },
+  {
+   "id": "pdh",
+   "title": "The job: pyruvate dehydrogenase",
+   "line": "TPP sits in the first enzyme of the pyruvate dehydrogenase complex, the step that turns sugar breakdown into fuel.",
+   "form": "TPP bound inside the E1 subunit.",
+   "movers": [{"name": "pyruvate dehydrogenase E1", "gene": null, "card": "pyruvate-dehydrogenase"}],
+   "control": ["Alcohol can cut thiamine at three steps (q-thi-5); see thiamine-alcohol. Brain and heart effects are not stated in the passages read here."],
+   "fraction": {"text": "TDP serves as an essential cofactor for five enzymes involved in glucose, amino acid, and lipid metabolism.", "src": ["q-thi-4"]},
+   "next": [],
+   "cards": ["tpp", "pyruvate-dehydrogenase", "thiamine-alcohol"],
+   "scene": {
+    "caption": "The E1 subunit holds TPP's thiazole ring, which grabs a two-carbon fragment from pyruvate.",
+    "actors": [
+     {"name": "pyruvate dehydrogenase E1 with TPP", "accession": "open (subunit accession not read)", "shape": "enzyme subunit with a TPP cofactor", "size_nm": "open", "count_relative": "many in mitochondria", "motion": "transfers a two-carbon fragment"}
+    ],
+    "events": ["Pyruvate binds", "Two-carbon fragment passes on"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "Thiamine is taken up as its active form.", "answer": "Most food thiamine is phosphorylated and must be stripped by intestinal phosphatases before absorption. The active TPP is made inside the cell (q-thi-2).", "card": "thiamine-phosphates"},
+  {"guess": "Thiamine enters the gut only through a carrier.", "answer": "At food doses it uses active transport; at drug doses it also enters by passive diffusion (q-thi-1).", "card": "passive-diffusion"},
+  {"guess": "ATP makes TPP in the cell.", "answer": "UniProt's TPK1 record says it uses UTP; ATP and CTP work in vitro, but far less efficiently.", "card": "tpk1"}
+ ],
+ "ledger_amounts": [
+  {"a": "Food thiamine share absorbed: not measured here", "alternative": "Treat the food figure as intake, not absorbed dose", "effect": "The serving line gives intake only; absorbed amount stays open."},
+  {"a": "Adult RDA for men 1.2 mg, women 1.1 mg", "alternative": "Use the label DV of 1.2 mg for both", "effect": "Percent changes by 3 points for women (33% vs 36%)."}
+ ],
+ "open": [
+  "Name of the intestinal phosphatase (thiamine-phosphates step).",
+  "Which carrier (SLC19A2 or SLC19A3) carries most gut thiamine: not stated in the passages read.",
+  "Food thiamine bioavailability: very limited data (q-thi-6).",
+  "SLC25A19 accession not read from UniProt in this pass."
+ ],
+ "card_ids_needed": ["thiamine", "thiamine-phosphates", "intestinal-phosphatases", "thiamine-active-transport", "passive-diffusion", "slc19a2", "slc19a3", "slc19-vitamin-carriers", "tpk1", "tpp", "slc25a19", "pyruvate-dehydrogenase", "thiamine-alcohol", "daily-value", "thiamine-food-bioavailability", "rcsb-3S4Y"]
+}

@@ -29,7 +29,7 @@ function save(next) {
 export const usePrizes = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state, () => EMPTY);
 
 /** Award a game's sticker. Returns { isNew, nowShiny } so the shell can celebrate the right thing. */
-export function award(gameId, { shiny = false, score } = {}) {
+export function award(gameId, { shiny = false, score, nourish } = {}) {
   const had = state.stickers[gameId];
   const nowShiny = shiny && !had?.shiny;
   const stickers = { ...state.stickers, [gameId]: { at: had?.at || Date.now(), shiny: !!(had?.shiny || shiny) } };
@@ -37,6 +37,9 @@ export function award(gameId, { shiny = false, score } = {}) {
   if (typeof score === "number" && (best[gameId] == null || score > best[gameId])) best[gameId] = score;
   save({ stickers, best });
   plant(`play-${gameId}`, shiny ? "flower" : "sprout");
-  earn("arcade", gameId);   // nourishment: once per game, for finishing a round
+  // nourishment: once per game, for finishing a round. A game that scales its reward per run passes nourish:
+  // { ref: "<run id>", points: n } and earns once per run at that amount (capped at the arcade amount).
+  if (nourish?.ref) earn("arcade", `${gameId}:${nourish.ref}`, gameId, nourish.points);
+  else earn("arcade", gameId);
   return { isNew: !had, nowShiny };
 }

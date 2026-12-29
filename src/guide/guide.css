@@ -31,6 +31,16 @@
 /* 3D candidates for the word (29 Dec): the letters are raised by stacked shadows; the dark steps are the gold mixed with ink */
 :root[data-aura-look="depth"]::highlight(gd-aura) { text-shadow: 0 1px 0 color-mix(in srgb, var(--gd-aura) 82%, var(--rl-ink)), 0 2px 0 color-mix(in srgb, var(--gd-aura) 70%, var(--rl-ink)), 0 3px 0 color-mix(in srgb, var(--gd-aura) 58%, var(--rl-ink)), 0 4px 0 color-mix(in srgb, var(--gd-aura) 46%, var(--rl-ink)), 0 7px 10px var(--gd-aura-ink), 0 0 .5em var(--gd-aura); }
 :root[data-aura-look="emboss"]::highlight(gd-aura) { text-shadow: 0 -1px 0 var(--gd-aura-hi), 0 1px 0 color-mix(in srgb, var(--gd-aura) 55%, var(--rl-ink)), 0 2px 1px var(--gd-aura-ink), 0 0 .6em var(--gd-aura); }
+/* card: the highlighted passage is a raised card (a real cast shadow and a lit top edge), like the stack cards; the letters keep
+   their ink colour on it, so the words stay plain and readable */
+.gd-aura.is-card .gd-au-glow, .gd-aura.is-card .gd-au-shadow, .gd-aura.is-card .gd-au-sweep { display: none; }
+.gd-au-card { position: absolute; border-radius: 12px; background: color-mix(in srgb, var(--rl-paper) 94%, var(--gd-aura) 6%);
+  border: 1px solid color-mix(in srgb, var(--gd-aura) 45%, transparent);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .95), inset 0 -2px 0 rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .12), 0 5px 0 color-mix(in srgb, var(--gd-aura) 66%, var(--rl-ink)), 0 12px 16px -6px rgba(0, 0, 0, .38), 0 24px 32px -12px rgba(0, 0, 0, .34);
+  animation: gd-card-rise .42s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes gd-card-rise { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+:root[data-aura-look="card"]::highlight(gd-aura) { text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .gd-au-card { animation: none; } }
 /* the slab look shows only its stepped letters: the soft glow and shadow layers would hide the steps */
 .gd-aura.is-slab .gd-au-glow, .gd-aura.is-slab .gd-au-shadow, .gd-aura.is-slab .gd-au-sweep { display: none; }
 :root[data-aura-look="slab"]::highlight(gd-aura) { text-shadow: 0 -1px 0 var(--gd-aura-hi), 0 1px 0 color-mix(in srgb, var(--gd-aura) 86%, var(--rl-ink)), 0 2px 0 color-mix(in srgb, var(--gd-aura) 74%, var(--rl-ink)), 0 3px 0 color-mix(in srgb, var(--gd-aura) 62%, var(--rl-ink)), 0 4px 0 color-mix(in srgb, var(--gd-aura) 50%, var(--rl-ink)), 0 5px 0 color-mix(in srgb, var(--gd-aura) 40%, var(--rl-ink)), 0 8px 3px var(--gd-aura-ink); }
@@ -63,6 +73,13 @@
 .gd-poke:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
 .gd-sprite-art { display: block; background-repeat: no-repeat; image-rendering: auto; }
 .gd-sprite.is-moving .gd-sprite-art { animation: gd-bob 2.6s ease-in-out infinite; }
+/* each skin has its own idle motion (personality.json "motion"): glide sways slowly and low, hop is quicker and higher */
+.gd-sprite[data-gd-motion="glide"].is-moving .gd-sprite-art { animation: gd-glide 4.2s ease-in-out infinite; }
+.gd-sprite[data-gd-motion="hop"].is-moving .gd-sprite-art { animation: gd-hopidle 1.5s ease-in-out infinite; }
+@keyframes gd-glide { 0%, 100% { transform: translate(0, 0) rotate(-1deg); } 50% { transform: translate(1px, -2px) rotate(1deg); } }
+.gd-sprite[data-gd-motion].is-cheer .gd-sprite-art { animation: gd-cheer .6s cubic-bezier(.3, 1.3, .5, 1) 1; }
+@keyframes gd-cheer { 0% { transform: none; } 35% { transform: translateY(-12px) scale(.96, 1.05); } 65% { transform: translateY(0) scale(1.08, .92); } 100% { transform: none; } }
+@keyframes gd-hopidle { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } 60% { transform: translateY(0) scaleY(.96); } }
 @keyframes gd-bob { 50% { transform: translateY(-3px); } }
 
 .gd-bubble { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: .5rem 2.4rem .5rem .75rem; border-radius: 18px;
@@ -90,13 +107,21 @@
 .gd-dip { position: absolute; z-index: 27; pointer-events: none; white-space: pre; background: color-mix(in srgb, #ffd666 70%, var(--rl-paper)); transform-origin: 50% 100%; }
 .gd-pop { position: absolute; z-index: 27; pointer-events: none; white-space: pre; background: var(--gd-mark); border-radius: 4px; transform-origin: 50% 60%; }
 /* read so far: a faint underline in the mark's colour, cleared when the guide closes (Guide.jsx) */
+/* read so far: a faint underline in the mark's colour, cleared when the guide closes (Guide.jsx) */
 .gd-read { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gd-mark) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .gd-spark { position: absolute; z-index: 29; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 2px; pointer-events: none; box-shadow: 0 0 6px currentColor; }
 
 /* the look editor: opens in place above the bar */
 .gd-look { position: fixed; left: .5rem; right: .5rem; bottom: calc(8.2rem + env(safe-area-inset-bottom, 0px)); z-index: 1450; max-width: 30rem; margin: 0 auto;
   display: flex; gap: .6rem; align-items: flex-start; padding: .7rem; border-radius: 16px; background: var(--rl-paper); color: var(--rl-ink);
-  border: 2px solid var(--rl-accent); box-shadow: 0 12px 34px #0004; font: 500 .9rem/1.4 var(--rl-sans, system-ui), sans-serif; max-height: 70vh; overflow: auto; }
+  border: 2px solid var(--rl-accent); box-shadow: 0 12px 34px #0004; font: 500 .9rem/1.4 var(--rl-sans, system-ui), sans-serif;
+  max-height: min(70vh, calc(100dvh - 9rem - env(safe-area-inset-bottom, 0px))); overflow: hidden; }
+/* the options scroll; Done and Surprise me stay pinned at the bottom of the sheet, always in view */
+.gd-look-pick { display: flex; flex-direction: column; min-height: 0; max-height: calc(min(70vh, 100dvh - 9rem - env(safe-area-inset-bottom, 0px)) - 1.6rem); }
+.gd-look-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-right: .2rem; }
+.gd-look-foot { flex: none; display: flex; gap: .4rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; padding-top: .5rem; margin-top: .3rem; border-top: 1px solid color-mix(in srgb, var(--rl-ink) 14%, transparent); background: var(--rl-paper); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.gd-look-foot .gd-next { margin-left: auto; }
+@media (max-height: 520px) { .gd-look { max-height: calc(100dvh - 5rem); } .gd-look-pick { max-height: calc(100dvh - 5rem - 1.6rem); } .gd-look-preview { display: none; } }
 .gd-look-preview { flex: none; }
 .gd-look-pick { flex: 1; min-width: 0; }
 .gd-look-h { margin: 0 0 .2rem; font-weight: 700; font-size: .8rem; color: var(--rl-muted); }
@@ -164,12 +189,18 @@ body[data-gd-on] .calm-panel { bottom: calc(8.2rem + env(safe-area-inset-bottom,
 .gd-modes button[aria-pressed="true"] { background: var(--rl-accent); color: var(--rl-accent-ink, #fff); }
 .gd-modes button:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
 .gd-bubble-more { font-size: .92em; opacity: .92; margin-top: .3rem; }
-.gd-reread { min-height: 44px; margin-top: .2rem; padding: 0 .4rem; border: 0; background: none; color: var(--rl-ink); font: 600 .85rem/1.2 var(--rl-sans, system-ui), sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.gd-reread:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
 /* the hello flies in from the side with squash and overshoot, then hops twice to say hello (off under reduced motion) */
 @keyframes gd-fly { 0% { opacity: 0; transform: translateX(-115%) rotate(-10deg) scale(.7, 1.2); } 55% { opacity: 1; transform: translateX(7%) rotate(3deg) scale(1.08, .92); } 75% { transform: translateX(-2%) scale(.97, 1.04); } 100% { transform: none; } }
 @keyframes gd-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) scale(.96, 1.06); } 60% { transform: translateY(0) scale(1.1, .9); } }
 .gd-offer.is-hello { animation: gd-fly .9s .15s cubic-bezier(.2, .9, .3, 1.15) both; }
+/* each skin arrives its own way (personality.json "entrance"): drift glides in, drop falls and settles, roll turns in as it lands */
+.gd-offer.is-hello[data-gd-entrance="drift"] { animation: gd-drift .8s .15s ease-out both; }
+.gd-offer.is-hello[data-gd-entrance="drop"] { animation: gd-dropin .7s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
+.gd-offer.is-hello[data-gd-entrance="roll"] { animation: gd-rollin .9s .15s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes gd-drift { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes gd-dropin { from { opacity: 0; transform: translateY(-40px); } 70% { opacity: 1; transform: translateY(4px); } to { transform: none; } }
+@keyframes gd-rollin { from { opacity: 0; transform: translateX(-60px) rotate(-120deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gd-offer.is-hello[data-gd-entrance] { animation: none !important; } }
 .gd-offer.is-hello .gd-sprite { transform-origin: 50% 100%; animation: gd-hop .7s 1.2s 2 both; }
 @media (prefers-reduced-motion: reduce) { .gd-offer.is-hello, .gd-offer.is-hello .gd-sprite { animation: none !important; } }
 .gd-plain { padding: 0 .9rem; border: 1px solid color-mix(in srgb, var(--rl-ink) 35%, transparent); background: transparent; color: var(--rl-ink); }

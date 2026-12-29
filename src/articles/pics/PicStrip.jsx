@@ -30,6 +30,8 @@ function useHave(id, fallback) {
 }
 
 const plain = (cap = "") => cap.replace(/\*\*/g, "");
+// Frames are lettered, never numbered: the only numbers in an action block are the plan steps. One frame, no letter.
+const letter = (i) => String.fromCharCode(97 + i);
 /** "Wait **5 minutes**." -> words with the bold part bold, and glossary words tappable. */
 function Cap({ text = "" }) {
   return text.split("**").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : <span key={i}>{glue(glossify(part, { key: `pic${i}` }))}</span>));
@@ -52,7 +54,7 @@ function Board({ frames, uid, big }) {
     <ol className={`pic-board${big ? " is-big" : ""}`}>
       {frames.map((f, i) => (
         <li key={i}>
-          <div className="pic-stage"><Frame f={f} label={plain(f.cap)} id={`${uid}-b${big ? "z" : ""}${i}`} /><span className="pic-n" aria-hidden="true">{i + 1}</span></div>
+          <div className="pic-stage"><Frame f={f} label={plain(f.cap)} id={`${uid}-b${big ? "z" : ""}${i}`} />{frames.length > 1 && <span className="pic-n" aria-hidden="true">{letter(i)}</span>}</div>
           <p className="pic-cap"><Cap text={f.cap} /></p>
         </li>
       ))}
@@ -139,7 +141,7 @@ export default function PicStrip({ strip, slug, k }) {
           <button type="button" className="pic-stage" onClick={() => go(i + 1)} aria-label={`Picture ${i + 1} of ${n}: ${plain(f.cap)}. Next picture`}>
             <Frame key={`${have}-${i}`} f={f} label="" id={`${uid}-${i}`} />
           </button>
-          <figcaption className="pic-cap" aria-live="polite"><span className="pic-n is-in" aria-hidden="true">{i + 1}</span> <Cap text={f.cap} /></figcaption>
+          <figcaption className="pic-cap" aria-live="polite">{n > 1 && <span className="pic-n is-in" aria-hidden="true">{letter(i)}</span>} <Cap text={f.cap} /></figcaption>
         </>
       )}
       <div className="pic-bar">

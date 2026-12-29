@@ -1,0 +1,1766 @@
+{
+ "agent": "b-vit-a",
+ "updated": "2026-12-29",
+ "note": "Cards for the B1 thiamine, B2 riboflavin, B3 niacin and B6 journeys. Every quote is an exact substring of the text read (see the quotes list; the checker re-tests each one against the saved download). PART means the passages quoted were read in a full-text download but not every sentence; DATABASE RECORD means the UniProt or RCSB entry fields quoted were read.",
+ "licences": "UniProt: CC BY 4.0. NIH Office of Dietary Supplements: US government work. Europe PMC articles: each article's own licence (see the article page); quotes are short and attributed. RCSB PDB: the entry's own terms (open data).",
+ "sources": {
+  "ods-thiamin": {
+   "label": "NIH Office of Dietary Supplements, Thiamin: Fact Sheet for Health Professionals",
+   "href": "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/",
+   "read": "PART",
+   "read_note": "Whole page downloaded; the sentences quoted and Tables 1 and 2 read."
+  },
+  "ods-riboflavin": {
+   "label": "NIH Office of Dietary Supplements, Riboflavin: Fact Sheet for Health Professionals",
+   "href": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+   "read": "PART",
+   "read_note": "Whole page downloaded; the sentences quoted and Tables 1 and 2 read."
+  },
+  "ods-niacin": {
+   "label": "NIH Office of Dietary Supplements, Niacin: Fact Sheet for Health Professionals",
+   "href": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+   "read": "PART",
+   "read_note": "Whole page downloaded; the sentences quoted and Tables 1 and 2 read."
+  },
+  "ods-b6": {
+   "label": "NIH Office of Dietary Supplements, Vitamin B6: Fact Sheet for Health Professionals",
+   "href": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/",
+   "read": "PART",
+   "read_note": "Whole page downloaded; the sentences quoted and Tables 1, 2 and 3 read."
+  },
+  "uniprot-slc19a2": {
+   "label": "UniProt O60779, SLC19A2 (thiamine transporter 1), human",
+   "href": "https://rest.uniprot.org/uniprotkb/O60779.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function, catalytic, tissue and structure fields read."
+  },
+  "uniprot-slc19a3": {
+   "label": "UniProt Q9BZV2, SLC19A3 (thiamine transporter 2), human",
+   "href": "https://rest.uniprot.org/uniprotkb/Q9BZV2.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function, catalytic, tissue and structure fields read."
+  },
+  "uniprot-slc52a1": {
+   "label": "UniProt Q9NWF4, SLC52A1 (riboflavin transporter 1), human",
+   "href": "https://rest.uniprot.org/uniprotkb/Q9NWF4.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function, catalytic, tissue and interaction fields read."
+  },
+  "uniprot-slc52a2": {
+   "label": "UniProt Q9HAB3, SLC52A2 (riboflavin transporter 2), human",
+   "href": "https://rest.uniprot.org/uniprotkb/Q9HAB3.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function, catalytic, location and tissue fields read."
+  },
+  "uniprot-slc52a3": {
+   "label": "UniProt Q9NQ40, SLC52A3 (riboflavin transporter 3), human",
+   "href": "https://rest.uniprot.org/uniprotkb/Q9NQ40.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function, catalytic, location and tissue fields read."
+  },
+  "uniprot-slc5a8": {
+   "label": "UniProt Q8N695, SLC5A8 (sodium-coupled monocarboxylate transporter 1), human",
+   "href": "https://rest.uniprot.org/uniprotkb/Q8N695.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function and tissue fields read; the function field is long and was read in full."
+  },
+  "uniprot-tpk1": {
+   "label": "UniProt Q9H3S4, TPK1 (thiamine pyrophosphokinase 1), human",
+   "href": "https://rest.uniprot.org/uniprotkb/Q9H3S4.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function, catalytic, tissue and pathway fields read."
+  },
+  "uniprot-pdxp": {
+   "label": "UniProt Q96GD0, PDXP (chronophin, pyridoxal phosphate phosphatase), human",
+   "href": "https://rest.uniprot.org/uniprotkb/Q96GD0.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function and tissue fields read."
+  },
+  "uniprot-pnpo": {
+   "label": "UniProt Q9NVS9, PNPO (pyridoxine-5'-phosphate oxidase), human",
+   "href": "https://rest.uniprot.org/uniprotkb/Q9NVS9.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Function, catalytic, tissue and structure fields read."
+  },
+  "uniprot-alpl": {
+   "label": "UniProt P05186, ALPL (tissue-nonspecific alkaline phosphatase), human",
+   "href": "https://rest.uniprot.org/uniprotkb/P05186.txt",
+   "read": "DATABASE RECORD",
+   "read_note": "Name and function fields read (the record is long; the function paragraph read in full)."
+  },
+  "epmc-slc19": {
+   "label": "Zhu et al. 2024, Substrate transport and drug interaction of human thiamine transporters SLC19A2/A3 (Nature Communications), PMC11686366",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11686366/",
+   "read": "PART",
+   "read_note": "Full text XML downloaded from Europe PMC; the passages quoted read, plus the summary sentences."
+  },
+  "epmc-transport-review": {
+   "label": "2025 review, Transporters in vitamin uptake and cellular metabolism: impacts on health and disease, PMC12121362",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121362/",
+   "read": "PART",
+   "read_note": "Review. Full text XML downloaded from Europe PMC; the passages on B2, B3 and the flavoproteins read by keyword search, not every page."
+  },
+  "epmc-tpp": {
+   "label": "Review on the mitochondrial transport and metabolism of thiamine pyrophosphate, coenzyme A and related cofactors (2022), PMC9311062",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9311062/",
+   "read": "PART",
+   "read_note": "Review. Full text XML downloaded from Europe PMC; the passages on thiamine pyrophosphate read by keyword search."
+  },
+  "rcsb-3S4Y": {
+   "label": "RCSB PDB 3S4Y, crystal structure of human thiamin pyrophosphokinase 1",
+   "href": "https://www.rcsb.org/structure/3S4Y",
+   "read": "DATABASE RECORD",
+   "read_note": "Entry title, method and resolution read (RCSB data API)."
+  },
+  "rcsb-7SL9": {
+   "label": "RCSB PDB 7SL9, cryo-EM structure of SMCT1 (SLC5A8)",
+   "href": "https://www.rcsb.org/structure/7SL9",
+   "read": "DATABASE RECORD",
+   "read_note": "Entry title, method and resolution read (RCSB data API)."
+  },
+  "epmc-b6-review": {
+   "label": "2022 review on vitamin B6 and one-carbon and cancer metabolism (Simplifying the B Complex), PMC9609401",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9609401/",
+   "read": "PART",
+   "read_note": "Review. Full text XML downloaded from Europe PMC; the passage on the PLP enzyme count read by keyword search."
+  },
+  "rcsb-8S4U": {
+   "label": "RCSB PDB 8S4U, cryo-EM structure of apo human SLC19A3 in the outward-open state",
+   "href": "https://www.rcsb.org/structure/8S4U",
+   "read": "DATABASE RECORD",
+   "read_note": "Entry title, method and resolution read (RCSB data API)."
+  },
+  "rcsb-8Z7Z": {
+   "label": "RCSB PDB 8Z7Z, SLC19A2 in the thiamine-bound inward state",
+   "href": "https://www.rcsb.org/structure/8Z7Z",
+   "read": "DATABASE RECORD",
+   "read_note": "Entry title, method and resolution read (RCSB data API)."
+  },
+  "rcsb-8XSM": {
+   "label": "RCSB PDB 8XSM, cryo-EM structure of SLC52A2 (riboflavin transporter 2)",
+   "href": "https://www.rcsb.org/structure/8XSM",
+   "read": "DATABASE RECORD",
+   "read_note": "Entry method and resolution read (RCSB data API); the title is only the word 'transporter'."
+  },
+  "rcsb-1NRG": {
+   "label": "RCSB PDB 1NRG, recombinant human pyridoxine-5'-phosphate oxidase",
+   "href": "https://www.rcsb.org/structure/1NRG",
+   "read": "DATABASE RECORD",
+   "read_note": "Entry title, method and resolution read (RCSB data API)."
+  },
+  "rcsb-2CFR": {
+   "label": "RCSB PDB 2CFR, crystal structure of human pyridoxal 5'-phosphate phosphatase",
+   "href": "https://www.rcsb.org/structure/2CFR",
+   "read": "DATABASE RECORD",
+   "read_note": "Entry title, method and resolution read (RCSB data API)."
+  },
+  "rcsb-7YIV": {
+   "label": "RCSB PDB 7YIV, crystal structure of human tissue-nonspecific alkaline phosphatase at basic pH",
+   "href": "https://www.rcsb.org/structure/7YIV",
+   "read": "DATABASE RECORD",
+   "read_note": "Entry title, method and resolution read (RCSB data API)."
+  }
+ },
+ "quotes": [
+  {
+   "id": "q-thi-1",
+   "source": "ods-thiamin",
+   "quote": "Ingested thiamin from food and dietary supplements is absorbed by the small intestine through active transport at nutritional doses and by passive diffusion at pharmacologic doses"
+  },
+  {
+   "id": "q-thi-2",
+   "source": "ods-thiamin",
+   "quote": "Most dietary thiamin is in phosphorylated forms, and intestinal phosphatases hydrolyze them to free thiamin before the vitamin is absorbed"
+  },
+  {
+   "id": "q-thi-3",
+   "source": "ods-thiamin",
+   "quote": "About 80% of the approximately 25–30 mg of thiamin in the adult human body is in the form of thiamin diphosphate (TDP; also known as thiamin pyrophosphate), the main metabolically active form of thiamin"
+  },
+  {
+   "id": "q-thi-4",
+   "source": "ods-thiamin",
+   "quote": "TDP serves as an essential cofactor for five enzymes involved in glucose, amino acid, and lipid metabolism"
+  },
+  {
+   "id": "q-thi-5",
+   "source": "ods-thiamin",
+   "quote": "Up to 80% of people with chronic alcoholism develop thiamin deficiency because ethanol reduces gastrointestinal absorption of thiamin, thiamin stores in the liver, and thiamin phosphorylation"
+  },
+  {
+   "id": "q-thi-6",
+   "source": "ods-thiamin",
+   "quote": "Data on the bioavailability of thiamin from food are very limited"
+  },
+  {
+   "id": "q-thi-7",
+   "source": "ods-thiamin",
+   "quote": "Pork chop, bone in, broiled, 3 ounces 0.4 33"
+  },
+  {
+   "id": "q-thi-8",
+   "source": "ods-thiamin",
+   "quote": "The DV for thiamin is 1.2 mg for adults and children age 4 years and older"
+  },
+  {
+   "id": "q-thi-9",
+   "source": "ods-thiamin",
+   "quote": "19–50 years 1.2 mg 1.1 mg"
+  },
+  {
+   "id": "q-slc19-1",
+   "source": "epmc-slc19",
+   "quote": "The dietary uptake of vitamins B1 and B6 is mainly carried out by SLC19A2/A3 transporters."
+  },
+  {
+   "id": "q-slc19-2",
+   "source": "epmc-slc19",
+   "quote": "unlike SLC19A1 which distributes the anionic folate, SLC19A2 and SLC19A3 shuttle cationic thiamine and pyridoxine under physiological pH conditions"
+  },
+  {
+   "id": "q-slc19-3",
+   "source": "epmc-slc19",
+   "quote": "SLC19A3 is most abundant in placenta followed by liver, kidney, and heart"
+  },
+  {
+   "id": "q-slc19-4",
+   "source": "epmc-slc19",
+   "quote": "SLC19A2 is widely distributed in human tissues but is highly enriched in the skeletal muscle"
+  },
+  {
+   "id": "q-slc19-5",
+   "source": "epmc-slc19",
+   "quote": "Genetic mutations of SLC19A2 cause a thiamine-responsive megaloblastic anemia syndrome (TRMA)"
+  },
+  {
+   "id": "q-slc19a2-1",
+   "source": "uniprot-slc19a2",
+   "quote": "High-affinity transporter for the intake of thiamine"
+  },
+  {
+   "id": "q-slc19a2-2",
+   "source": "uniprot-slc19a2",
+   "quote": "Mediates H(+)-dependent pyridoxine transport"
+  },
+  {
+   "id": "q-slc19a2-3",
+   "source": "uniprot-slc19a2",
+   "quote": "KM=2.5 uM for thiamine"
+  },
+  {
+   "id": "q-slc19a2-4",
+   "source": "uniprot-slc19a2",
+   "quote": "Medium expression in placenta, heart, liver and kidney, low in lung"
+  },
+  {
+   "id": "q-slc19a3-1",
+   "source": "uniprot-slc19a3",
+   "quote": "Mediates high affinity thiamine uptake, probably via a proton anti-port mechanism"
+  },
+  {
+   "id": "q-slc19a3-2",
+   "source": "uniprot-slc19a3",
+   "quote": "Has no folate transport activity"
+  },
+  {
+   "id": "q-slc19a3-3",
+   "source": "uniprot-slc19a3",
+   "quote": "KM=2.36 uM for thiamine (at pH 7.4)"
+  },
+  {
+   "id": "q-slc19a3-4",
+   "source": "uniprot-slc19a3",
+   "quote": "Widely expressed but most abundant in placenta, kidney and liver"
+  },
+  {
+   "id": "q-tpk1-1",
+   "source": "uniprot-tpk1",
+   "quote": "Catalyzes the phosphorylation of thiamine to thiamine pyrophosphate (TPP) utilizing UTP"
+  },
+  {
+   "id": "q-tpk1-2",
+   "source": "uniprot-tpk1",
+   "quote": "By producing thiamine pyrophosphate, a cofactor of the mitochondrial pyruvate dehydrogenase indirectly regulates pyruvate oxidation and lipogenesis"
+  },
+  {
+   "id": "q-tpk1-3",
+   "source": "uniprot-tpk1",
+   "quote": "Although it can also catalyze thiamine phosphorylation using ATP and CTP in vitro, it does so with significantly lower efficiency"
+  },
+  {
+   "id": "q-tpk1-4",
+   "source": "uniprot-tpk1",
+   "quote": "Detected in heart, kidney, testis, small intestine"
+  },
+  {
+   "id": "q-tpk1-5",
+   "source": "rcsb-3S4Y",
+   "quote": "Crystal structure of human thiamin pyrophosphokinase 1"
+  },
+  {
+   "id": "q-tpp-1",
+   "source": "epmc-tpp",
+   "quote": "Once imported into the cytoplasm of animal cells, thiamine is transformed into ThPP by thiamine pyrophosphokinase"
+  },
+  {
+   "id": "q-tpp-2",
+   "source": "epmc-tpp",
+   "quote": "the E1 components of pyruvate dehydrogenase"
+  },
+  {
+   "id": "q-tpp-3",
+   "source": "epmc-tpp",
+   "quote": "SLC25A19 (TPC) is a strict antiporter with transport capacity for dATP (radioactive form available), ThPP and ThMP"
+  },
+  {
+   "id": "q-tpp-4",
+   "source": "epmc-tpp",
+   "quote": "SLC25A19 (TPC) deficiency is caused by mutations in the gene encoding the mitochondrial ThPP importer"
+  },
+  {
+   "id": "q-tpp-5",
+   "source": "epmc-tpp",
+   "quote": "have been found in SLC19A2, SLC19A3, SLC44A44 and TPK1"
+  },
+  {
+   "id": "q-rib-1",
+   "source": "ods-riboflavin",
+   "quote": "This vitamin is an essential component of two major coenzymes, flavin mononucleotide (FMN; also known as riboflavin-5'-phosphate) and flavin adenine dinucleotide (FAD)"
+  },
+  {
+   "id": "q-rib-2",
+   "source": "ods-riboflavin",
+   "quote": "More than 90% of dietary riboflavin is in the form of FAD or FMN; the remaining 10% is comprised of the free form and glycosides or esters"
+  },
+  {
+   "id": "q-rib-3",
+   "source": "ods-riboflavin",
+   "quote": "Most riboflavin is absorbed in the proximal small intestine"
+  },
+  {
+   "id": "q-rib-4",
+   "source": "ods-riboflavin",
+   "quote": "The body absorbs little riboflavin from single doses beyond 27 mg and stores only small amounts of riboflavin in the liver, heart, and kidneys"
+  },
+  {
+   "id": "q-rib-5",
+   "source": "ods-riboflavin",
+   "quote": "About 95% of riboflavin in the form of FAD or FMN from food is bioavailable up to a maximum of about 27 mg of riboflavin per meal or dose"
+  },
+  {
+   "id": "q-rib-6",
+   "source": "ods-riboflavin",
+   "quote": "The conversion of the amino acid tryptophan to niacin (sometimes referred to as vitamin B3) requires FAD"
+  },
+  {
+   "id": "q-rib-7",
+   "source": "ods-riboflavin",
+   "quote": "Similarly, the conversion of vitamin B6 to the coenzyme pyridoxal 5'-phosphate needs FMN."
+  },
+  {
+   "id": "q-rib-8",
+   "source": "ods-riboflavin",
+   "quote": "Riboflavin transporter deficiency (formerly known as Brown-Vialetto-Van Laere or Fazio-Londe syndrome) is a rare neurological disorder"
+  },
+  {
+   "id": "q-rib-9",
+   "source": "ods-riboflavin",
+   "quote": "Beef liver, pan fried, 3 ounces 2.9 223"
+  },
+  {
+   "id": "q-rib-10",
+   "source": "ods-riboflavin",
+   "quote": "The DV for riboflavin is 1.3 mg for adults and children age 4 years and older"
+  },
+  {
+   "id": "q-rib-11",
+   "source": "ods-riboflavin",
+   "quote": "19–50 years 1.3 mg 1.1 mg"
+  },
+  {
+   "id": "q-rib-12",
+   "source": "ods-riboflavin",
+   "quote": "ultraviolet and visible light can rapidly inactivate riboflavin and its derivatives"
+  },
+  {
+   "id": "q-rev-1",
+   "source": "epmc-transport-review",
+   "quote": "Vitamin B2 absorption occurs primarily at the brush border of the small intestine through specific Rf transporters (RFTs)"
+  },
+  {
+   "id": "q-rev-2",
+   "source": "epmc-transport-review",
+   "quote": "RFVT3 is the primary transporter responsible for intestinal Rf uptake, a process influenced by pH levels."
+  },
+  {
+   "id": "q-rev-3",
+   "source": "epmc-transport-review",
+   "quote": "In contrast, RFVT1 and RFVT2 predominantly mediate Rf transport from the basolateral side into the portal circulation"
+  },
+  {
+   "id": "q-rev-4",
+   "source": "epmc-transport-review",
+   "quote": "These flavin derivatives are vital cofactors for over 90 flavoproteins, including 75 that require FAD, 9 that depend on FMN, and 6 that serve as Rf transporters or cytosolic enzymes."
+  },
+  {
+   "id": "q-rev-5",
+   "source": "epmc-transport-review",
+   "quote": "Mutations in the SLC52A2 and SLC52A3 genes impair Rf transport, leading to flavoprotein dysfunction and neuromuscular diseases"
+  },
+  {
+   "id": "q-rev-6",
+   "source": "epmc-transport-review",
+   "quote": "Sodium-coupled monocarboxylate transporter 1 (SMCT1), encoded by SLC5A8, serves as the primary high-affinity NA transporter in the terminal jejunum and ileum."
+  },
+  {
+   "id": "q-rev-7",
+   "source": "epmc-transport-review",
+   "quote": "the de novo kynurenine pathway (from Trp), (ii) the Preiss-Handler pathway (from NA), and (iii) the salvage pathway"
+  },
+  {
+   "id": "q-rev-8",
+   "source": "epmc-transport-review",
+   "quote": "Both act as precursors for NAD"
+  },
+  {
+   "id": "q-rfvt1",
+   "source": "uniprot-slc52a1",
+   "quote": "Highly expressed in the testis, placenta and small intestine"
+  },
+  {
+   "id": "q-rfvt1-2",
+   "source": "uniprot-slc52a1",
+   "quote": "KM=1.38 uM for riboflavin"
+  },
+  {
+   "id": "q-rfvt1-3",
+   "source": "uniprot-slc52a1",
+   "quote": "Humans are unable to synthesize vitamin B2/riboflavin and must obtain it via intestinal absorption"
+  },
+  {
+   "id": "q-rfvt2-1",
+   "source": "uniprot-slc52a2",
+   "quote": "Highly expressed in brain, fetal brain and salivary gland"
+  },
+  {
+   "id": "q-rfvt2-2",
+   "source": "uniprot-slc52a2",
+   "quote": "KM=0.33 uM for riboflavin"
+  },
+  {
+   "id": "q-rfvt3-1",
+   "source": "uniprot-slc52a3",
+   "quote": "Highly expressed in small intestine and prostate"
+  },
+  {
+   "id": "q-rfvt3-2",
+   "source": "uniprot-slc52a3",
+   "quote": "KM=0.98 uM for riboflavin"
+  },
+  {
+   "id": "q-rfvt3-3",
+   "source": "uniprot-slc52a3",
+   "quote": "Riboflavin transport is Na(+)-independent at low pH but significantly reduced by Na(+) depletion under neutral pH conditions"
+  },
+  {
+   "id": "q-rfvt3-4",
+   "source": "uniprot-slc52a3",
+   "quote": "Apical cell membrane"
+  },
+  {
+   "id": "q-nia-1",
+   "source": "ods-niacin",
+   "quote": "All tissues in the body convert absorbed niacin into its main metabolically active form, the coenzyme nicotinamide adenine dinucleotide (NAD)"
+  },
+  {
+   "id": "q-nia-2",
+   "source": "ods-niacin",
+   "quote": "More than 400 enzymes require NAD to catalyze reactions in the body, which is more than for any other vitamin-derived coenzyme"
+  },
+  {
+   "id": "q-nia-3",
+   "source": "ods-niacin",
+   "quote": "Most dietary niacin is in the form of nicotinic acid and nicotinamide, but some foods contain small amounts of NAD and NADP"
+  },
+  {
+   "id": "q-nia-4",
+   "source": "ods-niacin",
+   "quote": "When NAD and NADP are consumed in foods, they are converted to nicotinamide in the gut and then absorbed"
+  },
+  {
+   "id": "q-nia-5",
+   "source": "ods-niacin",
+   "quote": "Ingested niacin is absorbed primarily in the small intestine, but some is absorbed in the stomach"
+  },
+  {
+   "id": "q-nia-6",
+   "source": "ods-niacin",
+   "quote": "can be converted to NAD, mainly in the liver"
+  },
+  {
+   "id": "q-nia-7",
+   "source": "ods-niacin",
+   "quote": "The most commonly used estimate of efficiency for tryptophan conversion to NAD is 1:60 (i.e., 1 mg niacin [NAD] from 60 mg tryptophan)"
+  },
+  {
+   "id": "q-nia-8",
+   "source": "ods-niacin",
+   "quote": "Some excess niacin is taken up by red blood cells to form a circulating reserve pool"
+  },
+  {
+   "id": "q-nia-9",
+   "source": "ods-niacin",
+   "quote": "Chicken breast, meat only, grilled, 3 ounces 10.3 64"
+  },
+  {
+   "id": "q-nia-10",
+   "source": "ods-niacin",
+   "quote": "The FNB defines 1 NE as 1 mg niacin or 60 mg of the amino acid tryptophan"
+  },
+  {
+   "id": "q-nia-11",
+   "source": "ods-niacin",
+   "quote": "19+ years 16 mg NE 14 mg NE"
+  },
+  {
+   "id": "q-nia-12",
+   "source": "ods-niacin",
+   "quote": "Nicotinic acid in supplemental amounts beyond nutritional needs can cause skin flushing"
+  },
+  {
+   "id": "q-nia-13",
+   "source": "ods-niacin",
+   "quote": "People who do not consume enough riboflavin (vitamin B2), pyridoxine (vitamin B6), or iron convert less tryptophan to niacin because enzymes in the metabolic pathway for this conversion depend on these nutrients to function"
+  },
+  {
+   "id": "q-nia-14",
+   "source": "ods-niacin",
+   "quote": "The liver methylates any remaining excess to N1-methyl-nicotinamide, N1-methyl-2-pyridone-5-carboxamide, and other pyridone oxidation products, which are then excreted in the urine."
+  },
+  {
+   "id": "q-nia-15",
+   "source": "ods-niacin",
+   "quote": "The most sensitive and reliable measure of niacin status is the urinary excretion of its two major methylated metabolites, N1-methyl-nicotinamide and N1-methyl-2-pyridone-5-carboxamide"
+  },
+  {
+   "id": "q-nia-16",
+   "source": "ods-niacin",
+   "quote": "Nicotinamide does not cause skin flushing and has fewer adverse effects than nicotinic acid, and these effects typically begin with much higher doses"
+  },
+  {
+   "id": "q-slc5a8-1",
+   "source": "uniprot-slc5a8",
+   "quote": "with a Na(+):substrate stoichiometry of between 4:1 and 2:1"
+  },
+  {
+   "id": "q-slc5a8-2",
+   "source": "uniprot-slc5a8",
+   "quote": "Catalyzes passive carrier mediated diffusion of iodide"
+  },
+  {
+   "id": "q-slc5a8-3",
+   "source": "uniprot-slc5a8",
+   "quote": "Mediates iodide transport from the thyrocyte into the colloid lumen through the apical membrane"
+  },
+  {
+   "id": "q-slc5a8-4",
+   "source": "rcsb-7SL9",
+   "quote": "CryoEM structure of SMCT1"
+  },
+  {
+   "id": "q-b6-1",
+   "source": "ods-b6",
+   "quote": "It is the generic name for six compounds (vitamers) with vitamin B6 activity"
+  },
+  {
+   "id": "q-b6-2",
+   "source": "ods-b6",
+   "quote": "The human body absorbs vitamin B6 in the jejunum"
+  },
+  {
+   "id": "q-b6-3",
+   "source": "ods-b6",
+   "quote": "Phosphorylated forms of the vitamin are dephosphorylated, and the pool of free vitamin B6 is absorbed by passive diffusion"
+  },
+  {
+   "id": "q-b6-4",
+   "source": "ods-b6",
+   "quote": "The richest sources of vitamin B6 include fish, beef liver and other organ meats, potatoes and other starchy vegetables, and fruit (other than citrus)"
+  },
+  {
+   "id": "q-b6-5",
+   "source": "ods-b6",
+   "quote": "PLP concentrations of more than 30 nmol/L have been traditional indicators of adequate vitamin B6 status in adults"
+  },
+  {
+   "id": "q-b6-6",
+   "source": "ods-b6",
+   "quote": "used a plasma PLP level of 20 nmol/L as the major indicator of adequacy"
+  },
+  {
+   "id": "q-b6-7",
+   "source": "ods-b6",
+   "quote": "Chickpeas, canned, 1 cup 1.1 65"
+  },
+  {
+   "id": "q-b6-8",
+   "source": "ods-b6",
+   "quote": "19+ years 100 mg 100 mg 100 mg 100 mg"
+  },
+  {
+   "id": "q-b6-9",
+   "source": "ods-b6",
+   "quote": "19–50 years 1.3 mg 1.3 mg 1.9 mg 2.0 mg"
+  },
+  {
+   "id": "q-b6-10",
+   "source": "ods-b6",
+   "quote": "The DV for vitamin B6 is 1.7 mg for adults and children age 4 years and older"
+  },
+  {
+   "id": "q-b6-11",
+   "source": "ods-b6",
+   "quote": "Isolated vitamin B6 deficiency is uncommon"
+  },
+  {
+   "id": "q-pdxp-1",
+   "source": "uniprot-pdxp",
+   "quote": "Functions as a pyridoxal phosphate (PLP) phosphatase, which also catalyzes the dephosphorylation of pyridoxine 5'-phosphate (PNP) and pyridoxamine 5'-phosphate (PMP)"
+  },
+  {
+   "id": "q-pdxp-2",
+   "source": "uniprot-pdxp",
+   "quote": "Also expressed at high level in liver and testis"
+  },
+  {
+   "id": "q-pdxp-3",
+   "source": "rcsb-2CFR",
+   "quote": "crystal structure of human pyridoxal 5'-phosphate phosphatase"
+  },
+  {
+   "id": "q-pnpo-1",
+   "source": "uniprot-pnpo",
+   "quote": "Catalyzes the oxidation of either pyridoxine 5'-phosphate (PNP) or pyridoxamine 5'-phosphate (PMP) into pyridoxal 5'-phosphate (PLP)"
+  },
+  {
+   "id": "q-pnpo-2",
+   "source": "uniprot-pnpo",
+   "quote": "Ubiquitous. Expressed in liver, brain, lung, prostate and stomach (at protein level)"
+  },
+  {
+   "id": "q-pnpo-3",
+   "source": "rcsb-1NRG",
+   "quote": "Structure and Properties of Recombinant Human Pyridoxine-5'-Phosphate Oxidase"
+  },
+  {
+   "id": "q-b6-rev-count",
+   "source": "epmc-b6-review",
+   "quote": "Beyond its role as a cofactor for over 160 enzymes, B6 deficiency alters neurological functioning via depressed N-methyl-D-aspartate (NMDA) receptor function"
+  },
+  {
+   "id": "q-alpl-1",
+   "source": "uniprot-alpl",
+   "quote": "Catalyzes dephosphorylation of PLP to pyridoxal (PL), the transportable form of vitamin B6, in order to provide a sufficient amount of PLP in the brain"
+  },
+  {
+   "id": "q-alpl-2",
+   "source": "uniprot-alpl",
+   "quote": "Alkaline phosphatase liver/bone/kidney isozyme"
+  },
+  {
+   "id": "q-alpl-3",
+   "source": "rcsb-7YIV",
+   "quote": "The Crystal Structure of Human Tissue Nonspecific Alkaline Phosphatase (ALPL) at Basic pH"
+  }
+ ],
+ "cards": [
+  {
+   "id": "thiamine",
+   "title": "Thiamine (vitamin B1)",
+   "line": "A small water-soluble vitamin that the body turns into a working cofactor for sugar burning.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "What it is",
+     "text": "About 80% of the 25 to 30 mg of thiamine in an adult body is in the form of thiamine diphosphate (TDP), the active form. Thiamine's active form is a cofactor: a small helper molecule that an enzyme needs in order to work.",
+     "refs": [
+      "q-thi-3"
+     ]
+    },
+    {
+     "heading": "How much",
+     "text": "The adult Recommended Dietary Allowance (RDA, the amount that meets the needs of nearly all healthy people) is 1.2 mg for men and 1.1 mg for women, aged 19 to 50.",
+     "refs": [
+      "q-thi-9"
+     ]
+    }
+   ],
+   "terms": {
+    "cofactor": "a helper molecule, often a vitamin derivative, that an enzyme needs to do its chemistry.",
+    "diphosphate": "a molecule carrying two phosphate groups, which store energy in their bonds."
+   }
+  },
+  {
+   "id": "thiamine-phosphates",
+   "title": "Thiamine phosphates in food",
+   "line": "Most thiamine in food is wrapped in phosphate groups, which the gut must remove first.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Why it matters",
+     "text": "Most dietary thiamine is in phosphorylated forms. Phosphorylated means carrying a phosphate group (a phosphorus atom bonded to oxygens), which is too bulky and too charged to pass the gut wall as it is.",
+     "refs": [
+      "q-thi-2"
+     ]
+    }
+   ],
+   "terms": {
+    "phosphorylated": "carrying a phosphate group, attached by an enzyme that transfers it from a donor molecule."
+   }
+  },
+  {
+   "id": "intestinal-phosphatases",
+   "title": "Intestinal phosphatases: the step that removes phosphate",
+   "line": "Enzymes in the gut wall snip off the phosphate so the free vitamin can be taken in.",
+   "status": "open",
+   "sections": [
+    {
+     "heading": "What is known",
+     "text": "The NIH fact sheet says intestinal phosphatases hydrolyze the phosphorylated forms to free thiamine before absorption. The specific enzyme is not named in the passages we read.",
+     "refs": [
+      "q-thi-2"
+     ]
+    }
+   ],
+   "terms": {
+    "hydrolyze": "split a bond by adding water.",
+    "phosphatase": "an enzyme that removes a phosphate group."
+   }
+  },
+  {
+   "id": "thiamine-active-transport",
+   "title": "Thiamine uptake: active transport at food doses",
+   "line": "At normal food amounts, the gut pulls thiamine in with a carrier that uses energy; at large doses it leaks in.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Two routes",
+     "text": "The small intestine absorbs thiamine by active transport at nutritional doses and by passive diffusion at pharmacologic doses. Active transport needs a carrier and energy; passive diffusion just needs a concentration difference.",
+     "refs": [
+      "q-thi-1"
+     ]
+    }
+   ],
+   "terms": {
+    "active transport": "moving a molecule against its concentration gradient using energy.",
+    "passive diffusion": "molecules moving down their concentration gradient with no energy and no carrier."
+   }
+  },
+  {
+   "id": "passive-diffusion",
+   "title": "Passive diffusion: the leak route",
+   "line": "Molecules drift across a membrane down their concentration gradient, without help.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "At high dose",
+     "text": "At pharmacologic (drug-level) doses thiamine enters by passive diffusion, which is why large doses are absorbed in a different way from food amounts.",
+     "refs": [
+      "q-thi-1"
+     ]
+    }
+   ],
+   "terms": {
+    "concentration gradient": "the difference in how much of a substance is on each side of a membrane."
+   }
+  },
+  {
+   "id": "slc19a2",
+   "title": "SLC19A2 (THTR1): the first thiamine carrier",
+   "line": "A carrier in the cell membrane that pulls thiamine in by using a proton gradient, with the protons carried in the same direction.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "What it does",
+     "text": "SLC19A2 is a high-affinity thiamine transporter. It also moves pyridoxine (vitamin B6). The protein's name is solute carrier family 19, member 2; the older name THTR1 refers to the same gene.",
+     "refs": [
+      "q-slc19a2-1",
+      "q-slc19a2-2"
+     ]
+    },
+    {
+     "heading": "Where it is",
+     "text": "Its tissue pattern is broad. The UniProt record lists medium expression in placenta, heart, liver and kidney, and the review says it is enriched in skeletal muscle.",
+     "refs": [
+      "q-slc19a2-4",
+      "q-slc19-4"
+     ]
+    },
+    {
+     "heading": "Gene damage",
+     "text": "Mutations in this gene cause thiamine-responsive megaloblastic anemia (TRMA), a syndrome of large red blood cells, diabetes and deafness.",
+     "refs": [
+      "q-slc19-5"
+     ]
+    }
+   ],
+   "terms": {
+    "high-affinity": "the carrier grabs its substrate even at very low concentration.",
+    "proton gradient": "more hydrogen ions (H+) outside than inside a cell, which carriers can use as an energy source.",
+    "megaloblastic anemia": "a blood disorder in which red cells are large and few, often from a vitamin shortage."
+   }
+  },
+  {
+   "id": "slc19a3",
+   "title": "SLC19A3 (THTR2): the second thiamine carrier",
+   "line": "A close relative of SLC19A2 that also carries thiamine and pyridoxine, and is most abundant in the placenta.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "What it does",
+     "text": "SLC19A3 mediates high-affinity thiamine uptake, probably by exchanging protons. It does not carry folate.",
+     "refs": [
+      "q-slc19a3-1",
+      "q-slc19a3-2"
+     ]
+    },
+    {
+     "heading": "Where it is",
+     "text": "It is most abundant in the placenta and then in liver, kidney and heart. Its gut share is not stated in the passages we read.",
+     "refs": [
+      "q-slc19-3",
+      "q-slc19a3-4"
+     ]
+    },
+    {
+     "heading": "Structure",
+     "text": "Cryo-electron microscopy structures exist for this carrier, including a apo (empty) outward-open form. The RCSB record for 8S4U gives the method and 3.09 Angstrom resolution.",
+     "refs": [
+      "rcsb-8S4U"
+     ]
+    }
+   ],
+   "terms": {
+    "cryo-electron microscopy": "freezing a protein in ice and photographing it with electrons to get its three-dimensional shape.",
+    "outward-open": "a shape in which the binding site faces outside the cell."
+   }
+  },
+  {
+   "id": "tpk1",
+   "title": "TPK1: the enzyme that makes the active thiamine",
+   "line": "Attaches a pyrophosphate to thiamine, making thiamine pyrophosphate (TPP), the working form.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The chemistry",
+     "text": "The UniProt record says TPK1 phosphorylates thiamine to TPP using UTP (uridine triphosphate), which ties thiamine to the pyrimidine (nucleotide) pathway. It also says ATP and CTP work in vitro, but far less well.",
+     "refs": [
+      "q-tpk1-1",
+      "q-tpk1-3"
+     ]
+    },
+    {
+     "heading": "Where it is",
+     "text": "Detected in heart, kidney, testis and small intestine, among others.",
+     "refs": [
+      "q-tpk1-4"
+     ]
+    },
+    {
+     "heading": "Structure",
+     "text": "The 3S4Y entry is a crystal structure of this enzyme at 1.8 Angstrom resolution.",
+     "refs": [
+      "q-tpk1-5",
+      "rcsb-3S4Y"
+     ]
+    }
+   ],
+   "terms": {
+    "pyrophosphate": "two phosphates joined together, a high-energy unit.",
+    "pyrimidine": "one of the two families of nucleotide bases (C, T, U) in RNA and DNA.",
+    "crystal structure": "a 3D shape of a protein solved from the pattern of X-rays scattered by its crystal."
+   }
+  },
+  {
+   "id": "tpp",
+   "title": "Thiamine pyrophosphate (TPP): the working cofactor",
+   "line": "A helper molecule that carries a reactive two-carbon fragment for five enzymes that burn sugars and amino acids.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Its jobs",
+     "text": "TDP is an essential cofactor for five enzymes involved in glucose, amino acid and lipid metabolism. One of these is the pyruvate dehydrogenase complex.",
+     "refs": [
+      "q-thi-4"
+     ]
+    }
+   ],
+   "terms": {
+    "pyruvate dehydrogenase": "the enzyme complex that turns pyruvate (a sugar-breakdown product) into acetyl-CoA, the fuel for the citric acid cycle."
+   }
+  },
+  {
+   "id": "slc25a19",
+   "title": "SLC25A19: the carrier that moves TPP into mitochondria",
+   "line": "The mitochondria (the cell's power plants) cannot make TPP themselves, so a carrier imports it.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The import",
+     "text": "SLC25A19 is a strict antiporter, swapping its substrates one for one, with capacity for dATP, ThPP and ThMP. Its deficiency is caused by mutations in the gene.",
+     "refs": [
+      "q-tpp-3",
+      "q-tpp-4"
+     ]
+    }
+   ],
+   "terms": {
+    "antiporter": "a carrier that swaps one molecule out for another as it moves it in.",
+    "mitochondria": "the organelle inside cells that makes most of the cell's ATP."
+   }
+  },
+  {
+   "id": "pyruvate-dehydrogenase",
+   "title": "Pyruvate dehydrogenase: where thiamine's job shows",
+   "line": "The enzyme that turns pyruvate into acetyl-CoA needs TPP to start the reaction.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The place TPP acts",
+     "text": "The E1 component of pyruvate dehydrogenase uses TPP. In the reaction, the thiazole ring of TPP holds a reactive carbon that can accept the two-carbon fragment from pyruvate.",
+     "refs": [
+      "q-tpp-2",
+      "q-tpk1-2"
+     ]
+    }
+   ],
+   "terms": {
+    "E1 component": "the first subunit of a three-part enzyme complex, the one that uses TPP.",
+    "thiazole ring": "a five-membered ring holding nitrogen and sulfur, the part of TPP that does the chemistry."
+   }
+  },
+  {
+   "id": "thiamine-alcohol",
+   "title": "Alcohol and thiamine: three places it goes wrong",
+   "line": "Alcohol cuts thiamine at the gut, in the liver store, and at the step that makes TPP.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The three steps",
+     "text": "Up to 80% of people with chronic alcoholism develop thiamine deficiency. Ethanol reduces absorption, the liver store and phosphorylation (the step that attaches the phosphate group).",
+     "refs": [
+      "q-thi-5"
+     ]
+    }
+   ],
+   "terms": {
+    "ethanol": "drinking alcohol."
+   }
+  },
+  {
+   "id": "daily-value",
+   "title": "Daily Value (DV): the label's yardstick",
+   "line": "A label percentage, set by the FDA, that compares one food to a fixed adult reference amount.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Use",
+     "text": "Thiamine's DV is 1.2 mg for adults and children aged 4 and older. A DV is a labelling number, not the same as an individual's requirement.",
+     "refs": [
+      "q-thi-8"
+     ]
+    }
+   ],
+   "terms": {
+    "DV": "Daily Value, the FDA's label reference amount (abbreviation expanded here)."
+   }
+  },
+  {
+   "id": "thiamine-food-bioavailability",
+   "title": "How much thiamine food gives us: the open question",
+   "line": "The fraction of food thiamine that is actually absorbed is poorly measured.",
+   "status": "open",
+   "sections": [
+    {
+     "heading": "What we have",
+     "text": "Data on the bioavailability (the fraction absorbed) of thiamine from food are very limited, according to the NIH fact sheet.",
+     "refs": [
+      "q-thi-6"
+     ]
+    }
+   ],
+   "terms": {
+    "bioavailability": "the fraction of an ingested amount that reaches the blood in active form."
+   }
+  },
+  {
+   "id": "riboflavin",
+   "title": "Riboflavin (vitamin B2)",
+   "line": "A yellow, light-sensitive vitamin that becomes two cofactors, FMN and FAD, used in many oxidation reactions.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "What it becomes",
+     "text": "Riboflavin is an essential component of two coenzymes: flavin mononucleotide (FMN) and flavin adenine dinucleotide (FAD).",
+     "refs": [
+      "q-rib-1"
+     ]
+    },
+    {
+     "heading": "How much",
+     "text": "The adult RDA is 1.3 mg for men and 1.1 mg for women, aged 19 to 50.",
+     "refs": [
+      "q-rib-11"
+     ]
+    }
+   ],
+   "terms": {
+    "coenzyme": "a cofactor that is itself changed by the reaction and must be regenerated.",
+    "oxidation": "the loss of electrons from a molecule."
+   }
+  },
+  {
+   "id": "fad-fmn",
+   "title": "FMN and FAD: the cofactor job",
+   "line": "FMN and FAD carry electrons in a reaction, the way a battery carries charge between devices.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The share",
+     "text": "More than 90% of dietary riboflavin is in the form of FAD or FMN, and the rest is free riboflavin or glycosides (riboflavin with a sugar attached).",
+     "refs": [
+      "q-rib-2"
+     ]
+    },
+    {
+     "heading": "Work for other vitamins",
+     "text": "FAD is needed to convert tryptophan to niacin, and FMN is needed to convert vitamin B6 to the active PLP form.",
+     "refs": [
+      "q-rib-6",
+      "q-rib-7"
+     ]
+    }
+   ],
+   "terms": {
+    "FMN": "flavin mononucleotide, riboflavin with a phosphate group.",
+    "FAD": "flavin adenine dinucleotide, riboflavin joined to an AMP unit.",
+    "PLP": "pyridoxal 5'-phosphate, the active form of vitamin B6."
+   }
+  },
+  {
+   "id": "flavoproteins",
+   "title": "Flavoproteins: over 90 enzymes that use flavins",
+   "line": "Riboflavin's cofactors sit inside more than 90 different enzymes.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The count",
+     "text": "The 2025 review counts over 90 flavoproteins, including 75 that require FAD, 9 that depend on FMN, and 6 that serve as riboflavin transporters or cytosolic enzymes.",
+     "refs": [
+      "q-rev-4"
+     ]
+    }
+   ],
+   "terms": {
+    "flavoprotein": "a protein that contains a flavin cofactor."
+   }
+  },
+  {
+   "id": "rfvt1-slc52a1",
+   "title": "RFVT1 (SLC52A1): the riboflavin carrier that exports to blood",
+   "line": "A carrier in the cell membrane for riboflavin, mostly seen on the blood side of the gut.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Role",
+     "text": "The review says RFVT1 and RFVT2 mostly carry riboflavin from the basolateral side (the side facing the blood) into the portal circulation.",
+     "refs": [
+      "q-rev-3"
+     ]
+    },
+    {
+     "heading": "Tissue",
+     "text": "UniProt lists high expression in testis, placenta and small intestine.",
+     "refs": [
+      "q-rfvt1"
+     ]
+    },
+    {
+     "heading": "Affinity",
+     "text": "The measured affinity (KM, the concentration that gives half the maximum speed) is 1.38 micromolar for riboflavin.",
+     "refs": [
+      "q-rfvt1-2"
+     ]
+    }
+   ],
+   "terms": {
+    "basolateral": "the side of an epithelial cell facing the blood, opposite the gut lumen.",
+    "KM": "the Michaelis constant: substrate concentration at half of a carrier's top speed."
+   }
+  },
+  {
+   "id": "rfvt2-slc52a2",
+   "title": "RFVT2 (SLC52A2): riboflavin carrier of the brain",
+   "line": "A riboflavin carrier that is highest in brain and salivary gland, with the highest measured affinity of the three.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Role",
+     "text": "The review places RFVT2 with RFVT1 in carrying riboflavin from the basolateral side into the blood.",
+     "refs": [
+      "q-rev-3"
+     ]
+    },
+    {
+     "heading": "Tissue and affinity",
+     "text": "Highly expressed in brain, fetal brain and salivary gland. KM 0.33 micromolar, the strongest binding of the three in the UniProt record.",
+     "refs": [
+      "q-rfvt2-1",
+      "q-rfvt2-2"
+     ]
+    }
+   ],
+   "terms": {
+    "salivary gland": "the glands that make saliva."
+   }
+  },
+  {
+   "id": "rfvt3-slc52a3",
+   "title": "RFVT3 (SLC52A3): the main gut riboflavin carrier",
+   "line": "The carrier that the review says does most of the uptake of riboflavin from the gut,.",
+   "status": "open",
+   "sections": [
+    {
+     "heading": "Role in the gut",
+     "text": "RFVT3 is the primary transporter responsible for intestinal riboflavin uptake, a process influenced by pH.",
+     "refs": [
+      "q-rev-2"
+     ]
+    },
+    {
+     "heading": "Where and how",
+     "text": "It sits on the apical membrane (the side facing the gut lumen). It is highly expressed in small intestine and prostate. Riboflavin transport does not need sodium at low pH, but sodium depletion reduces it at neutral pH. KM 0.98 micromolar.",
+     "refs": [
+      "q-rfvt3-4",
+      "q-rfvt3-1",
+      "q-rfvt3-3",
+      "q-rfvt3-2"
+     ]
+    },
+    {
+     "heading": "Disagreement to note",
+     "text": "The UniProt record lists SLC52A1 (RFVT1) too as highly expressed in small intestine, so 'primary' is the review's word and is not a measured split between carriers.",
+     "refs": [
+      "q-rfvt1"
+     ]
+    }
+   ],
+   "terms": {
+    "apical membrane": "the side of a cell facing the lumen (the open tube of the gut).",
+    "pH": "the acidity scale: lower numbers mean more hydrogen ions."
+   }
+  },
+  {
+   "id": "riboflavin-transporter-deficiency",
+   "title": "Riboflavin transporter deficiency",
+   "line": "A rare inherited illness of the nervous system caused by faulty riboflavin carriers.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "What goes wrong",
+     "text": "Mutations in SLC52A2 and SLC52A3 impair riboflavin transport, leading to flavoprotein dysfunction and neuromuscular disease. The NIH sheet names the syndrome Brown-Vialetto-Van Laere.",
+     "refs": [
+      "q-rev-5",
+      "q-rib-8"
+     ]
+    }
+   ],
+   "terms": {
+    "neuromuscular": "involving nerves and the muscles they drive."
+   }
+  },
+  {
+   "id": "riboflavin-light",
+   "title": "Light destroys riboflavin",
+   "line": "Riboflavin is yellow and fluorescent, and light breaks it down.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Practical",
+     "text": "Ultraviolet and visible light can rapidly inactivate riboflavin and its derivatives, the NIH sheet says.",
+     "refs": [
+      "q-rib-12"
+     ]
+    }
+   ],
+   "terms": {
+    "fluorescent": "absorbing light and re-emitting it at a longer wavelength."
+   }
+  },
+  {
+   "id": "riboflavin-food-share",
+   "title": "The riboflavin in a liver serving",
+   "line": "A serving of liver contains far more riboflavin than an adult needs in a day.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The number",
+     "text": "Beef liver, pan fried, 3 ounces gives 2.9 mg, which is 223% of the FDA's daily value of 1.3 mg.",
+     "refs": [
+      "q-rib-9",
+      "q-rib-10"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "niacin",
+   "title": "Niacin (vitamin B3)",
+   "line": "A vitamin the body turns into NAD, which takes part in more than 400 enzyme reactions.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "What it becomes",
+     "text": "All tissues convert absorbed niacin into NAD, the coenzyme nicotinamide adenine dinucleotide.",
+     "refs": [
+      "q-nia-1"
+     ]
+    },
+    {
+     "heading": "How much",
+     "text": "The adult RDA is 16 mg niacin equivalents (NE) for men and 14 mg NE for women, aged 19 and older.",
+     "refs": [
+      "q-nia-11"
+     ]
+    }
+   ],
+   "terms": {
+    "niacin equivalent (NE)": "1 mg of niacin, or 60 mg of tryptophan, which the body can convert to niacin.",
+    "NAD": "nicotinamide adenine dinucleotide, a redox coenzyme."
+   }
+  },
+  {
+   "id": "nicotinamide",
+   "title": "Nicotinamide: the form that the gut absorbs",
+   "line": "The food forms of niacin reach the body as nicotinamide, which NAD is built from.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The step",
+     "text": "When NAD and NADP are eaten in food, they are converted to nicotinamide in the gut and then absorbed.",
+     "refs": [
+      "q-nia-4"
+     ]
+    }
+   ],
+   "terms": {
+    "NADP": "nicotinamide adenine dinucleotide phosphate, NAD with an extra phosphate; used for building and defence reactions."
+   }
+  },
+  {
+   "id": "nicotinic-acid",
+   "title": "Nicotinic acid and nicotinamide: the two supplement forms",
+   "line": "Food and supplements contain niacin as nicotinic acid or nicotinamide. Nicotinic acid can cause flushing at high dose.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Forms",
+     "text": "Most dietary niacin is in the form of nicotinic acid and nicotinamide.",
+     "refs": [
+      "q-nia-3"
+     ]
+    },
+    {
+     "heading": "Flushing",
+     "text": "Nicotinic acid in supplemental amounts beyond nutritional needs can cause skin flushing.",
+     "refs": [
+      "q-nia-12"
+     ]
+    }
+   ],
+   "terms": {
+    "flushing": "a warm, red skin reaction caused by blood vessels widening."
+   }
+  },
+  {
+   "id": "slc5a8",
+   "title": "SLC5A8 (SMCT1): the sodium-driven niacin carrier",
+   "line": "A carrier that uses the sodium gradient to take niacin into the gut cell.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Where and what",
+     "text": "The review says SMCT1, encoded by SLC5A8, is the primary high-affinity niacin transporter in the terminal jejunum and ileum (the lower small intestine).",
+     "refs": [
+      "q-rev-6"
+     ]
+    },
+    {
+     "heading": "Mechanism",
+     "text": "UniProt describes it as an electrogenic, sodium-coupled transporter with a stoichiometry of 4:1 to 2:1 sodium to substrate, so each molecule costs several sodium ions moving in with it.",
+     "refs": [
+      "q-slc5a8-1"
+     ]
+    },
+    {
+     "heading": "Structure",
+     "text": "The RCSB entry 7SL9 is a cryo-EM structure of SMCT1 at 3.5 Angstrom resolution.",
+     "refs": [
+      "q-slc5a8-4"
+     ]
+    }
+   ],
+   "terms": {
+    "electrogenic": "moving net charge, so the transport changes the cell's voltage.",
+    "stoichiometry": "the fixed ratio in which molecules are moved together."
+   }
+  },
+  {
+   "id": "iodide-slc5a8",
+   "title": "The same carrier moves iodide in the thyroid",
+   "line": "SLC5A8 is not only a niacin carrier; it also moves iodide, an element the thyroid needs.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Flip to know",
+     "text": "UniProt says SLC5A8 mediates iodide transport from the thyroid cell into the colloid lumen through the apical membrane, and carries iodide passively.",
+     "refs": [
+      "q-slc5a8-3",
+      "q-slc5a8-2"
+     ]
+    }
+   ],
+   "terms": {
+    "colloid": "the storage fluid inside the thyroid follicle, where thyroid hormone is made."
+   }
+  },
+  {
+   "id": "tryptophan-to-nad",
+   "title": "Tryptophan to NAD: the second niacin source",
+   "line": "The body can make niacin from the amino acid tryptophan, mainly in the liver.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The route",
+     "text": "When tryptophan is present beyond what protein synthesis needs, it can be converted to NAD, mainly in the liver.",
+     "refs": [
+      "q-nia-6"
+     ]
+    },
+    {
+     "heading": "The ratio",
+     "text": "The usual estimate is 1 mg niacin from 60 mg tryptophan (1:60). The enzyme chain needs FAD, and so the riboflavin and vitamin B6 supply can limit it.",
+     "refs": [
+      "q-nia-7",
+      "q-rib-6",
+      "q-nia-13"
+     ]
+    }
+   ],
+   "terms": {
+    "kynurenine pathway": "the chain of reactions that breaks tryptophan down into a route to NAD, the de novo (from scratch) route."
+   }
+  },
+  {
+   "id": "preiss-handler",
+   "title": "Three ways to make NAD",
+   "line": "The kynurenine, Preiss-Handler and salvage routes all feed the same NAD pool.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Routes",
+     "text": "NAD is made by three main pathways: the de novo kynurenine pathway from tryptophan, the Preiss-Handler pathway from nicotinic acid, and the salvage pathway from nicotinamide, nicotinamide riboside or nicotinamide mononucleotide.",
+     "refs": [
+      "q-rev-7"
+     ]
+    }
+   ],
+   "terms": {
+    "salvage pathway": "recycling a molecule back into the same product instead of building from scratch."
+   }
+  },
+  {
+   "id": "nad-pool",
+   "title": "The NAD pool: more than 400 enzymes",
+   "line": "NAD is the most-used vitamin-derived coenzyme in the body.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Use",
+     "text": "More than 400 enzymes require NAD to catalyze reactions in the body, more than for any other vitamin-derived coenzyme.",
+     "refs": [
+      "q-nia-2"
+     ]
+    }
+   ],
+   "terms": {
+    "coenzyme": "a helper molecule that is changed by the reaction and must be regenerated."
+   }
+  },
+  {
+   "id": "red-cell-reserve",
+   "title": "The red-cell niacin reserve",
+   "line": "Extra niacin is parked in red blood cells, a store that is not stored fat.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Reserve",
+     "text": "Some excess niacin is taken up by red blood cells to form a circulating reserve pool.",
+     "refs": [
+      "q-nia-8"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "n1-methylnicotinamide",
+   "title": "How the liver clears extra niacin",
+   "line": "The liver methylates excess niacin, and the urine carries its products away.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Clearance",
+     "text": "The liver methylates any remaining excess to N1-methyl-nicotinamide and related products. Urine excretion of these is the most sensitive measure of niacin status in the NIH sheet.",
+     "refs": [
+      "q-nia-14",
+      "q-nia-15"
+     ]
+    }
+   ],
+   "terms": {
+    "methylation": "adding a methyl group (one carbon with three hydrogens) to a molecule."
+   }
+  },
+  {
+   "id": "niacin-deficiency-and-tryptophan",
+   "title": "Why niacin shortage follows a B2 or B6 shortage",
+   "line": "A tryptophan-to-niacin route needs FAD and vitamin B6, so shortage of either slows it.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Dependency",
+     "text": "People who do not consume enough riboflavin, vitamin B6 or iron convert less tryptophan to niacin, because enzymes in the pathway depend on these nutrients.",
+     "refs": [
+      "q-nia-13"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "niacin-liver-share",
+   "title": "The liver's share of niacin: open",
+   "line": "How much of the body's niacin the liver holds or makes is not quantified in our reads.",
+   "status": "open",
+   "sections": [
+    {
+     "heading": "Gap",
+     "text": "The NIH sheet says tryptophan is converted to NAD mainly in the liver, but gives no split of the body pool between organs.",
+     "refs": [
+      "q-nia-6"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "b6",
+   "title": "Vitamin B6 (pyridoxine family)",
+   "line": "Six vitamers (forms) of one vitamin, all turned into pyridoxal 5'-phosphate (PLP) for enzyme work.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The family",
+     "text": "It is the generic name for six compounds (vitamers) with vitamin B6 activity.",
+     "refs": [
+      "q-b6-1"
+     ]
+    },
+    {
+     "heading": "How much",
+     "text": "The adult RDA is 1.3 mg for men and women aged 19 to 50 (women 1.3 mg, pregnancy 1.9 mg).",
+     "refs": [
+      "q-b6-9"
+     ]
+    }
+   ],
+   "terms": {
+    "vitamer": "one of the chemical forms that share a vitamin's activity."
+   }
+  },
+  {
+   "id": "pyridoxal-phosphate",
+   "title": "Pyridoxal 5'-phosphate (PLP): the active B6",
+   "line": "The working form of B6, a cofactor that many enzymes use to move amino groups.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Measure",
+     "text": "The NIH sheet says PLP concentrations above 30 nmol/L have been the traditional indicator of adequacy, and the FNB used 20 nmol/L as the major indicator.",
+     "refs": [
+      "q-b6-5",
+      "q-b6-6"
+     ]
+    }
+   ],
+   "terms": {
+    "nmol/L": "nanomoles per litre, a count of molecules per volume (a nanomole is a billionth of a mole)."
+   }
+  },
+  {
+   "id": "pnp-pmp",
+   "title": "Pyridoxine 5'-phosphate and pyridoxamine 5'-phosphate",
+   "line": "The phosphorylated food forms, which must be oxidised before they become PLP.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Two forms",
+     "text": "PNP and PMP are the phosphate-bearing forms that PNPO converts into PLP.",
+     "refs": [
+      "q-pnpo-1"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "pnpo",
+   "title": "PNPO: the enzyme that makes PLP from the food forms",
+   "line": "An oxidase, using oxygen, that turns PNP and PMP into active PLP.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The reaction",
+     "text": "PNPO catalyzes the oxidation of PNP or PMP into PLP. It is an oxidase, so it uses oxygen and gives off hydrogen peroxide.",
+     "refs": [
+      "q-pnpo-1"
+     ]
+    },
+    {
+     "heading": "Where",
+     "text": "Expressed ubiquitously, including liver, brain, lung, prostate and stomach at protein level.",
+     "refs": [
+      "q-pnpo-2"
+     ]
+    },
+    {
+     "heading": "Structure",
+     "text": "The RCSB entry 1NRG is a crystal structure of recombinant human PNPO at 1.95 Angstrom resolution.",
+     "refs": [
+      "q-pnpo-3"
+     ]
+    }
+   ],
+   "terms": {
+    "oxidase": "an enzyme that removes hydrogen from a molecule and passes it to oxygen.",
+    "hydrogen peroxide": "H2O2, a reactive oxygen molecule the cell must break down."
+   }
+  },
+  {
+   "id": "pdxp",
+   "title": "PDXP (chronophin): the phosphatase that cuts phosphate off PLP",
+   "line": "Removes the phosphate from PLP, PNP and PMP, to make a form the cell can use or hand on.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Function",
+     "text": "Functions as a pyridoxal phosphate phosphatase, and also dephosphorylates PNP and PMP, with order of preference PLP > PNP > PMP.",
+     "refs": [
+      "q-pdxp-1"
+     ]
+    },
+    {
+     "heading": "Where",
+     "text": "Also expressed at high level in liver and testis.",
+     "refs": [
+      "q-pdxp-2"
+     ]
+    }
+   ],
+   "terms": {
+    "dephosphorylation": "removing a phosphate group."
+   }
+  },
+  {
+   "id": "alpl",
+   "title": "ALPL (TNAP): the phosphatase that makes transportable B6 in the brain",
+   "line": "Removes the phosphate from PLP to make pyridoxal, the form that moves through the blood.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Function",
+     "text": "Catalyzes dephosphorylation of PLP to pyridoxal, the transportable form of vitamin B6, in order to provide a sufficient amount of PLP in the brain.",
+     "refs": [
+      "q-alpl-1"
+     ]
+    },
+    {
+     "heading": "Name",
+     "text": "The UniProt name includes 'liver/bone/kidney isozyme', one form of the enzyme in those organs.",
+     "refs": [
+      "q-alpl-2"
+     ]
+    },
+    {
+     "heading": "Structure",
+     "text": "The RCSB entry 7YIV is a crystal structure of ALPL at basic pH, 3.18 Angstrom resolution.",
+     "refs": [
+      "q-alpl-3"
+     ]
+    }
+   ],
+   "terms": {
+    "isozyme": "one of several versions of the same enzyme, coded by different genes or differently made."
+   }
+  },
+  {
+   "id": "slc19-vitamin-carriers",
+   "title": "SLC19 carriers take in B1 and B6",
+   "line": "The same two carriers that move thiamine also move pyridoxine, because both are cations (positively charged) at normal pH.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Charge matters",
+     "text": "Unlike SLC19A1 (the folate carrier), which handles anionic (negatively charged) folate, SLC19A2 and SLC19A3 shuttle cationic thiamine and pyridoxine at normal pH.",
+     "refs": [
+      "q-slc19-2"
+     ]
+    },
+    {
+     "heading": "Share",
+     "text": "The dietary uptake of vitamins B1 and B6 is mainly carried out by SLC19A2 and SLC19A3, according to the review.",
+     "refs": [
+      "q-slc19-1"
+     ]
+    }
+   ],
+   "terms": {
+    "cation": "a molecule with a net positive charge.",
+    "anion": "a molecule with a net negative charge."
+   }
+  },
+  {
+   "id": "b6-passive",
+   "title": "Free B6 by passive diffusion: the disagreement",
+   "line": "The NIH sheet says free B6 enters by passive diffusion; a 2024 structure paper says SLC19A2 and SLC19A3 carry most of the dietary share. Both cannot hold in full in the gut unless each covers a different share of intake.",
+   "status": "open",
+   "sections": [
+    {
+     "heading": "Two sources",
+     "text": "The NIH fact sheet says the free vitamin pool is absorbed by passive diffusion after dephosphorylation. The review of SLC19A2 and SLC19A3 says their carriers mainly move dietary B1 and B6. We have not resolved which part of B6 uses which route.",
+     "refs": [
+      "q-b6-3",
+      "q-slc19-1"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "jejunum",
+   "title": "The jejunum: where B6 is taken in",
+   "line": "The middle part of the small intestine, where the body absorbs most of the B6.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Place",
+     "text": "The human body absorbs vitamin B6 in the jejunum.",
+     "refs": [
+      "q-b6-2"
+     ]
+    }
+   ],
+   "terms": {
+    "jejunum": "the middle section of the small intestine."
+   }
+  },
+  {
+   "id": "b6-food-chickpeas",
+   "title": "Chickpeas: a B6 serving in numbers",
+   "line": "One cup of canned chickpeas gives 85% of an adult man's RDA.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Arithmetic",
+     "text": "1.1 mg divided by the RDA of 1.3 mg is 0.85, so 85%. Divided by the 1.7 mg daily value it is 65%.",
+     "refs": [
+      "q-b6-7",
+      "q-b6-10"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "b6-ul",
+   "title": "The upper limit for B6",
+   "line": "The highest daily intake for adults that the panel judged unlikely to cause harm is 100 mg.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Number",
+     "text": "The Tolerable Upper Intake Level (UL) for adults 19 and older is 100 mg per day, from both food and supplements.",
+     "refs": [
+      "q-b6-8"
+     ]
+    }
+   ],
+   "terms": {
+    "UL": "Tolerable Upper Intake Level, the highest daily amount unlikely to cause harm."
+   }
+  },
+  {
+   "id": "b6-liver-and-phosphatase",
+   "title": "The liver: PNPO and PDXP are both high there",
+   "line": "The liver expresses both the oxidase that makes PLP and the phosphatase that removes its phosphate.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Place",
+     "text": "PNPO is expressed in liver (protein level), and PDXP is also expressed at high level in liver.",
+     "refs": [
+      "q-pnpo-2",
+      "q-pdxp-2"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "b6-cofactor-count",
+   "title": "How many enzymes need PLP",
+   "line": "PLP is a cofactor for over 160 enzymes, according to a 2022 review.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "The count",
+     "text": "Beyond its role as a cofactor for over 160 enzymes, B6 deficiency alters neurological functioning via depressed NMDA receptor function (NMDA: a brain receptor for the signal glutamate).",
+     "refs": [
+      "q-b6-rev-count"
+     ]
+    }
+   ],
+   "terms": {}
+  },
+  {
+   "id": "b6-deficiency",
+   "title": "Isolated B6 deficiency: uncommon",
+   "line": "Low B6 usually shows up with low B12 or folate, not alone.",
+   "status": "established",
+   "sections": [
+    {
+     "heading": "Pattern",
+     "text": "Isolated vitamin B6 deficiency is uncommon; inadequate status is usually associated with low concentrations of other B-complex vitamins, such as vitamin B12 and folic acid.",
+     "refs": [
+      "q-b6-11"
+     ]
+    }
+   ],
+   "terms": {
+    "B-complex": "the group of B vitamins that often travel together in food."
+   }
+  }
+ ]
+}

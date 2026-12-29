@@ -2,6 +2,7 @@
 // means more points. Once you answer, the microbe's card opens in place with its evidence and how strong that evidence is.
 // Data: src/digestion/data/microbes.json (schema in D:/scratch/relish-digestion/CONTRACT.md). Nothing here is typed by hand.
 import { useMemo, useState } from "react";
+import { AMOUNTS } from "../../insights/nourish.js";
 import { burstAt } from "../kit/fx";
 import { sfx } from "../kit/sfx";
 import Sources from "../kit/Sources";
@@ -21,6 +22,10 @@ const CLUE_CAP = 5;                         // the five written clues, hardest f
 const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
 const list = (v) => (Array.isArray(v) && v.length ? v.join(", ") : typeof v === "string" && v ? v : "not stated");
 export const pointsFor = (used) => Math.max(1, 6 - used);   // 1 clue = 5 points, 5 clues = 1 point
+const ROUNDS_MAX_POINTS = LEVELS.length * pointsFor(1);     // 6 rounds x 5 = 30 points, the most a run can score
+const ARCADE_CEILING = Number(AMOUNTS.arcade) || 5;         // the arcade's nourishment amount (nourish-amounts.json "arcade")
+/** nourishment for one whole run: scales with the points, so fewer clues per round gives more; at least 1 for finishing */
+export const nourishFor = (score) => Math.max(1, Math.round((ARCADE_CEILING * score) / ROUNDS_MAX_POINTS));
 
 /** the card id the sheet opens for a microbe (its own `card` field when the data gives one) */
 const cardId = (m) => m.card || `microbe-${m.id}`;
@@ -86,6 +91,7 @@ function Clue({ step, n, total }) {
 
 export default function NameThatMicrobe({ onFinish }) {
   const [rounds] = useState(deal);
+  const [runId] = useState(() => `run-${Date.now().toString(36)}`);   // one nourishment award per run, keyed by this
   const [n, setN] = useState(0);
   const [shownClues, setShownClues] = useState(1);
   const [answer, setAnswer] = useState(null);       // { id, ok, used, pts }
@@ -119,7 +125,7 @@ export default function NameThatMicrobe({ onFinish }) {
       setOver(true);
       const shiny = results.filter((r) => r.ok && r.used <= 2).length >= 4;   // registry challenge: 4 of 6 with two clues or fewer
       const learned = [...new Set(results.map((r) => `${r.name} is a ${LEVEL_NAME[r.level]?.toLowerCase() || "real"} gut microbe; ${r.ok ? `you named it with ${r.used} ${r.used === 1 ? "clue" : "clues"}` : "this round went to the answer"}.`))].slice(-3);
-      onFinish({ score, shiny, learned });
+      onFinish({ score, shiny, learned, nourish: { ref: runId, points: nourishFor(score) } });
       return;
     }
     setN(n + 1); setShownClues(1); setAnswer(null);

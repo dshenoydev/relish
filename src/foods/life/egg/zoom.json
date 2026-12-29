@@ -1,0 +1,1276 @@
+{
+  "id": "zoom",
+  "title": "Zoom in",
+  "line": "From the whole egg down to the shell and white tissues, one cell in each, the proteins those cells make, and the genes behind them.",
+  "levels": [
+    {
+      "id": "whole",
+      "title": "Whole egg",
+      "line": "The egg as you crack it, and the tube that builds it: the oviduct, a row of five regions.",
+      "scale": "a few centimetres long (rough; no egg size was read)",
+      "cards": [
+        "z-whole-egg",
+        "z-oviduct",
+        "z-shell-time"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "tissue",
+      "title": "Tissue",
+      "line": "A layered shell built on a protein scaffold, and the magnum lining packed with glands that make the white.",
+      "scale": "the shell is about 0.3 to 0.4 mm thick (from the 2026 Animals study); the magnum lining scale was not read",
+      "cards": [
+        "z-shell-layers",
+        "z-magnum-tissue"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "cell",
+      "title": "One cell",
+      "line": "A tubular gland cell that packs protein into granules, and the shell-gland region where the mineral is laid down.",
+      "scale": "cell size was not read in any source (no number given)",
+      "cards": [
+        "z-tubular-cell",
+        "z-shell-gland-cell"
+      ],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "molecule",
+      "title": "Molecules",
+      "line": "The main white protein, the enzyme-blocking protein that is also an allergen, and the calcium carbonate of the shell.",
+      "scale": "about a few nanometres across for a protein of this length (rough; no size in nanometres was read)",
+      "cards": [
+        "z-ovalbumin",
+        "z-ovomucoid",
+        "z-calcium-carbonate"
+      ],
+      "model": null,
+      "hotspots": [],
+      "molecules": [
+        {
+          "name": "Calcium carbonate",
+          "cid": 10112,
+          "card": "z-calcium-carbonate"
+        }
+      ]
+    },
+    {
+      "id": "gene",
+      "title": "Genes",
+      "line": "The chromosome-2 gene for ovalbumin and the chromosome-13 gene for ovomucoid, both switched on in the magnum.",
+      "scale": "about 7.6 thousand bases for OVAL, from NCBI coordinates (a computed span, not a measurement)",
+      "cards": [
+        "z-oval-gene",
+        "z-ovm-gene"
+      ],
+      "model": null,
+      "hotspots": [],
+      "genes": [
+        {
+          "symbol": "OVAL",
+          "ncbi": "396058",
+          "chromosome": "2",
+          "does": "Makes ovalbumin, the main egg-white protein; highly expressed in the mature magnum.",
+          "card": "z-oval-gene"
+        },
+        {
+          "symbol": "SPINK7",
+          "alias": "OVM",
+          "ncbi": "416236",
+          "chromosome": "13",
+          "does": "Makes ovomucoid, the trypsin-blocking allergen; listed among the magnum secretion genes.",
+          "card": "z-ovm-gene"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "z-whole-egg",
+      "title": "The whole egg",
+      "line": "A calcite shell wraps two membranes, a white in layers, a yolk and an air cell at the blunt end.",
+      "more": [
+        "From outside in: the shell, a proteinaceous (protein-containing) layer called the cuticle on the outer shell, two shell membranes, the white (albumen), and the yolk inside its own thin vitelline membrane.",
+        "The shell is mostly mineral. The 2024 review gives 95% inorganic minerals, 3.5% organic material and 1.5% water, and says calcium carbonate makes up to 98.5% of those minerals. That 3.5% is organic material, the category the 2024 review reports; it is not a protein figure."
+      ],
+      "facts": [
+        {
+          "k": "Shell makeup",
+          "v": "95% inorganic minerals, 3.5% organic material, 1.5% water",
+          "src": [
+            "z-s1"
+          ]
+        },
+        {
+          "k": "Calcium carbonate share of the minerals",
+          "v": "up to 98.5%",
+          "src": [
+            "z-s2"
+          ]
+        },
+        {
+          "k": "Shell thickness",
+          "v": "0.3 to 0.4 mm",
+          "src": [
+            "z-s22"
+          ]
+        }
+      ],
+      "src": [
+        "z-s1",
+        "z-s2",
+        "z-s22",
+        "z-s49"
+      ],
+      "links": [
+        "z-oviduct",
+        "z-shell-time",
+        "z-shell-layers",
+        "z-magnum-tissue",
+        "z-ovalbumin"
+      ]
+    },
+    {
+      "id": "z-oviduct",
+      "title": "The oviduct: a row of five regions",
+      "line": "The hen's egg tube has five regions in a row; the white is made in one, and the shell is built in another.",
+      "more": [
+        "The oviduct comprises five regions in order from the front end to the back end: the infundibulum, magnum, isthmus, uterus and vagina. The egg moves through them in that order.",
+        "The magnum is the longest and most highly coiled region, where the ovum normally remains for approximately 3 hours. The uterus, after the isthmus, is where the shell is built."
+      ],
+      "facts": [
+        {
+          "k": "Oviduct regions in order",
+          "v": "infundibulum, magnum, isthmus, uterus, vagina",
+          "src": [
+            "z-s9"
+          ]
+        },
+        {
+          "k": "Time the ovum stays in the magnum",
+          "v": "approximately 3 hours",
+          "src": [
+            "z-s10"
+          ]
+        },
+        {
+          "k": "Where the mineral is laid down",
+          "v": "the uterus, where biomineralization takes place",
+          "src": [
+            "z-s24"
+          ]
+        }
+      ],
+      "src": [
+        "z-s9",
+        "z-s10",
+        "z-s24"
+      ],
+      "links": [
+        "z-whole-egg",
+        "z-shell-time",
+        "z-magnum-tissue",
+        "z-tubular-cell",
+        "z-shell-gland-cell"
+      ]
+    },
+    {
+      "id": "z-shell-time",
+      "title": "18 to 20 hours to build a shell",
+      "line": "A hen builds a whole shell in 18 to 20 hours, laying mineral on a protein scaffold while the egg is in the uterus.",
+      "more": [
+        "Biomineralization means a living animal builds a mineral. Here the mineral is calcium carbonate, laid on a protein scaffold, and the 2026 study says the hen does this within 18 to 20 hours.",
+        "An extra calcium source is the dissolution of medullary bone, the spongy bone that stores calcium. The calcium is carried in the blood to the uterus. Crystals start on the inner shell membrane and turn into calcite."
+      ],
+      "facts": [
+        {
+          "k": "Time to build a shell",
+          "v": "18 to 20 hours",
+          "src": [
+            "z-s22"
+          ]
+        },
+        {
+          "k": "Extra calcium source",
+          "v": "dissolution of medullary bone, per the study",
+          "src": [
+            "z-s23"
+          ]
+        },
+        {
+          "k": "Crystal start",
+          "v": "calcium carbonate begins on the inner eggshell membrane, then turns into calcite",
+          "src": [
+            "z-s26",
+            "z-s27"
+          ]
+        }
+      ],
+      "src": [
+        "z-s22",
+        "z-s23",
+        "z-s24",
+        "z-s26",
+        "z-s27"
+      ],
+      "links": [
+        "z-oviduct",
+        "z-shell-gland-cell",
+        "z-calcium-carbonate",
+        "z-shell-layers"
+      ]
+    },
+    {
+      "id": "z-shell-layers",
+      "title": "Shell layers: stacked mineral",
+      "line": "The shell is stacked layers of calcite crystals, starting at knobs on the membrane and ending with a waxy cuticle outside.",
+      "more": [
+        "Structurally, the eggshell consists of several distinct layers. Its shell membranes give a fibrous protein scaffold for mineral deposition. The mammillary layer, the innermost, is made of conical calcite knobs that act as nucleation sites, the places where crystals begin.",
+        "The palisade layer, which accounts for most of the eggshell, is made of upright calcite crystals packed in an organic matrix. Calcite is the crystal form of calcium carbonate, and the matrix is the protein scaffold the crystals grow in."
+      ],
+      "facts": [
+        {
+          "k": "Crystal form",
+          "v": "columnar calcite in an organic proteinaceous matrix",
+          "src": [
+            "z-s5"
+          ]
+        },
+        {
+          "k": "Layers, inside to outside",
+          "v": "mammillary layer, palisade layer, cuticle",
+          "src": [
+            "z-s6",
+            "z-s8"
+          ]
+        }
+      ],
+      "src": [
+        "z-s5",
+        "z-s6",
+        "z-s8",
+        "z-s1"
+      ],
+      "links": [
+        "z-whole-egg",
+        "z-shell-gland-cell",
+        "z-calcium-carbonate",
+        "z-shell-time"
+      ]
+    },
+    {
+      "id": "z-magnum-tissue",
+      "title": "Magnum lining: the white factory",
+      "line": "The magnum lining is packed with tubular glands, and their cells make most of the egg white.",
+      "more": [
+        "The luminal epithelium, the sheet of cells that faces the tube's hollow centre, is mainly ciliated (hair-like) and secretory cells. Under it, the lamina propria, a layer of connective tissue, holds densely packed tubular glands.",
+        "Tubular glands are the most highly developed structures in the magnum, and their glandular cells synthesize, store and secrete most egg albumen proteins. In a young chick the magnum has no differentiated tubular glands, and estrogen and progesterone drive their development."
+      ],
+      "facts": [
+        {
+          "k": "Where most albumen proteins are made",
+          "v": "tubular gland cells of the magnum",
+          "src": [
+            "z-s11",
+            "z-s12"
+          ]
+        },
+        {
+          "k": "Lining",
+          "v": "luminal epithelium over a lamina propria with tubular glands",
+          "src": [
+            "z-s13"
+          ]
+        },
+        {
+          "k": "Young chick magnum",
+          "v": "no differentiated tubular glands",
+          "src": [
+            "z-s14",
+            "z-s15"
+          ]
+        }
+      ],
+      "src": [
+        "z-s11",
+        "z-s12",
+        "z-s13",
+        "z-s14",
+        "z-s15"
+      ],
+      "links": [
+        "z-tubular-cell",
+        "z-oviduct",
+        "z-ovalbumin",
+        "z-ovomucoid"
+      ]
+    },
+    {
+      "id": "z-tubular-cell",
+      "title": "Tubular gland cell: the protein factory",
+      "line": "A protein-making cell that packs albumen proteins into granules, releases them, and rebuilds for the next cycle.",
+      "more": [
+        "Under hormonal regulation these cells synthesize large quantities of albumen proteins. The proteins are folded in the rough endoplasmic reticulum, a membrane network studded with ribosomes, then packed into secretory granules (small protein packets) by the Golgi apparatus, and released into the magnum.",
+        "The 2026 review sorts these cells into three states: type A is a protein-storage state full of electron-dense granules, type B is a transitional state, and type C is rebuilding after release. The review says these are states of one cycle, not three cell lines. The review describes these states in the adult hen magnum (chicken). It does not name the species of the two studies it takes the three states from (its refs 17 and 22)."
+      ],
+      "facts": [
+        {
+          "k": "Protein route inside the cell",
+          "v": "rough endoplasmic reticulum, then Golgi apparatus, then secretory granules",
+          "src": [
+            "z-s18"
+          ]
+        },
+        {
+          "k": "Cell states",
+          "v": "type A (storage), type B (transitional), type C (rebuilding)",
+          "src": [
+            "z-s17",
+            "z-s19"
+          ]
+        },
+        {
+          "k": "Ovalbumin share of newly made soluble protein in chicks, after 5 days of estrogen",
+          "v": "35%; gland formation began only after 36 hours",
+          "src": [
+            "z-s16"
+          ]
+        }
+      ],
+      "src": [
+        "z-s16",
+        "z-s17",
+        "z-s18",
+        "z-s19",
+        "z-s21"
+      ],
+      "links": [
+        "z-magnum-tissue",
+        "z-ovalbumin",
+        "z-oval-gene",
+        "z-ovm-gene"
+      ]
+    },
+    {
+      "id": "z-shell-gland-cell",
+      "title": "Shell-gland region: where the mineral starts",
+      "line": "In the uterus, calcite forms in a viscous phase on the inner membrane, and the cells that do it are not described in our reads.",
+      "more": [
+        "The 2026 study says calcite biomineralization in the inner shell appears to occur within a viscous phase, which is the uterine environment. The mineral begins on the inner eggshell membrane, the membrane that encloses the white and yolk.",
+        "The last layer laid is a waxy layer, secreted last in the shell gland. It is the cuticle on the outside of the shell. Which cells make the calcium and carbonate, and their pumps and transporters, is not in the texts we read."
+      ],
+      "facts": [
+        {
+          "k": "Where calcite biomineralization happens",
+          "v": "the uterus, in a viscous uterine environment",
+          "src": [
+            "z-s25"
+          ]
+        },
+        {
+          "k": "Last layer secreted",
+          "v": "a waxy layer (the cuticle)",
+          "src": [
+            "z-s7"
+          ]
+        }
+      ],
+      "src": [
+        "z-s7",
+        "z-s25",
+        "z-s26"
+      ],
+      "links": [
+        "z-shell-layers",
+        "z-shell-time",
+        "z-calcium-carbonate",
+        "z-oviduct"
+      ]
+    },
+    {
+      "id": "z-ovalbumin",
+      "title": "Ovalbumin: the main white protein",
+      "line": "A chain of 386 amino acids and the most abundant protein in egg white (54%); a serpin that stores protein rather than blocking enzymes.",
+      "more": [
+        "Ovalbumin is 54% of the white's proteins, according to the 2024 review, which makes it the largest share. The UniProt record gives a chain of 386 amino acids (the building blocks of protein) and a mass of 42,881 daltons, about 42.9 kilodaltons.",
+        "Ovalbumin belongs to the serpin family. UniProt marks it as non-inhibitory: it is the storage protein of egg white. The magnum makes it, and the record says so at the protein level."
+      ],
+      "facts": [
+        {
+          "k": "Chain length",
+          "v": "386 amino acids; 42,881 daltons",
+          "src": [
+            "z-s31"
+          ]
+        },
+        {
+          "k": "Share of white protein",
+          "v": "54%",
+          "src": [
+            "z-s3"
+          ]
+        },
+        {
+          "k": "Family and role",
+          "v": "serpin, Ov-serpin subfamily; non-inhibitory storage protein",
+          "src": [
+            "z-s28",
+            "z-s30"
+          ]
+        },
+        {
+          "k": "Where it is made",
+          "v": "magnum of the oviduct, at protein level",
+          "src": [
+            "z-s29"
+          ]
+        }
+      ],
+      "src": [
+        "z-s3",
+        "z-s28",
+        "z-s29",
+        "z-s30",
+        "z-s31",
+        "z-s38"
+      ],
+      "links": [
+        "z-tubular-cell",
+        "z-oval-gene",
+        "z-ovomucoid",
+        "z-magnum-tissue"
+      ]
+    },
+    {
+      "id": "z-ovomucoid",
+      "title": "Ovomucoid: the trypsin blocker and an allergen",
+      "line": "A protein with three blocking domains that stops trypsin, a digestive enzyme, and it is a main egg allergen.",
+      "more": [
+        "Ovomucoid is 11% of the white's proteins, according to the 2024 review. UniProt gives a precursor of 210 amino acids with a signal peptide, a short tag at the front that routes the protein out of the cell. The mature protein runs from amino acid 25 to 210.",
+        "Avian ovomucoid consists of three homologous, tandem Kazal domains, and UniProt lists its function as inhibiting trypsin. The 2024 review calls it the primary source of egg allergies in humans, and UniProt records that it can cause an allergic reaction in humans."
+      ],
+      "facts": [
+        {
+          "k": "Chain",
+          "v": "precursor 210 amino acids; mature protein 25 to 210",
+          "src": [
+            "z-s33",
+            "z-s34"
+          ]
+        },
+        {
+          "k": "Function",
+          "v": "serine protease inhibitor that inhibits trypsin",
+          "src": [
+            "z-s32"
+          ]
+        },
+        {
+          "k": "Domains",
+          "v": "three tandem Kazal domains",
+          "src": [
+            "z-s36"
+          ]
+        },
+        {
+          "k": "Allergen",
+          "v": "primary source of egg allergies in humans",
+          "src": [
+            "z-s4",
+            "z-s35"
+          ]
+        }
+      ],
+      "src": [
+        "z-s4",
+        "z-s32",
+        "z-s33",
+        "z-s34",
+        "z-s35",
+        "z-s36",
+        "z-s37"
+      ],
+      "links": [
+        "z-ovalbumin",
+        "z-ovm-gene",
+        "z-whole-egg",
+        "z-magnum-tissue"
+      ]
+    },
+    {
+      "id": "z-calcium-carbonate",
+      "title": "Calcium carbonate: the shell's mineral",
+      "line": "The chalk-like mineral of the shell, one calcium atom bonded to a carbonate unit; in the shell it is laid as calcite.",
+      "more": [
+        "PubChem record 10112 gives the formula CaCO3, with a calcium atom and a carbonate unit (one carbon and three oxygens). Calcite is one crystal form of the same compound, and the shell uses it in stacked columns.",
+        "The shell is up to 98.5% calcium carbonate among its minerals, according to the 2024 review. The 2026 study says crystals of calcium carbonate begin on the inner membrane and then turn into calcite."
+      ],
+      "facts": [
+        {
+          "k": "PubChem record for calcium carbonate",
+          "v": "CID 10112; formula CCaO3",
+          "src": [
+            "z-s47",
+            "z-s48"
+          ]
+        },
+        {
+          "k": "Calcium carbonate share of the minerals",
+          "v": "up to 98.5%",
+          "src": [
+            "z-s2"
+          ]
+        }
+      ],
+      "src": [
+        "z-s2",
+        "z-s26",
+        "z-s27",
+        "z-s47",
+        "z-s48"
+      ],
+      "links": [
+        "z-shell-layers",
+        "z-shell-gland-cell",
+        "z-shell-time"
+      ]
+    },
+    {
+      "id": "z-oval-gene",
+      "title": "OVAL: the ovalbumin gene",
+      "line": "The official NCBI symbol is OVAL, gene 396058, on chicken chromosome 2; the magnum runs it hard.",
+      "more": [
+        "NCBI Gene lists the official symbol OVAL, gene ID 396058, in Gallus gallus (chicken), on chromosome 2, with the other name SERPINB14. The coordinates span about 7,578 DNA letters (bases), and the gene has 8 exons, the parts that are kept in the message.",
+        "The 2026 review says OVAL is highly expressed in the mature magnum, together with OVM, LYZ (lysozyme) and AVD, which the review does not expand."
+      ],
+      "facts": [
+        {
+          "k": "NCBI Gene ID and symbol",
+          "v": "396058; OVAL (ovalbumin, SERPINB14)",
+          "src": [
+            "z-s39",
+            "z-s40",
+            "z-s41"
+          ]
+        },
+        {
+          "k": "Chromosome",
+          "v": "2 (chicken genome assembly NC_052533.1)",
+          "src": [
+            "z-s42",
+            "z-s41"
+          ]
+        },
+        {
+          "k": "Expression in the mature magnum",
+          "v": "highly expressed with OVM, LYZ and AVD",
+          "src": [
+            "z-s20"
+          ]
+        },
+        {
+          "k": "UniProt cross-reference",
+          "v": "ovalbumin record lists gene ID 396058",
+          "src": [
+            "z-s38"
+          ]
+        }
+      ],
+      "src": [
+        "z-s20",
+        "z-s38",
+        "z-s39",
+        "z-s40",
+        "z-s41",
+        "z-s42",
+        "z-s48"
+      ],
+      "links": [
+        "z-ovalbumin",
+        "z-tubular-cell",
+        "z-ovm-gene"
+      ]
+    },
+    {
+      "id": "z-ovm-gene",
+      "title": "OVM, now SPINK7: the ovomucoid gene",
+      "line": "The chicken gene for ovomucoid is officially SPINK7, gene 416236; OVM is an older alias that papers still use.",
+      "more": [
+        "Searching NCBI Gene for the symbol OVM in chicken (taxonomy ID 9031) returns gene 416236. Its official symbol is SPINK7, and OVM is listed as an alias. The UniProt ovomucoid record cross-references the same ID, 416236.",
+        "The gene has 8 exons and sits on chromosome 13 in NCBI's record. The 2026 review lists OVM among the magnum secretion genes highly expressed in mature tissue. The texts we read do not say how the cell switches this gene on or off."
+      ],
+      "facts": [
+        {
+          "k": "Official symbol and ID",
+          "v": "SPINK7, gene 416236 (alias OVM)",
+          "src": [
+            "z-s43",
+            "z-s44",
+            "z-s45"
+          ]
+        },
+        {
+          "k": "Chromosome",
+          "v": "13",
+          "src": [
+            "z-s46"
+          ]
+        },
+        {
+          "k": "UniProt cross-reference",
+          "v": "ovomucoid record lists gene ID 416236",
+          "src": [
+            "z-s37"
+          ]
+        },
+        {
+          "k": "Expression in the mature magnum",
+          "v": "OVM among the highly expressed secretion genes",
+          "src": [
+            "z-s20"
+          ]
+        }
+      ],
+      "src": [
+        "z-s20",
+        "z-s37",
+        "z-s43",
+        "z-s44",
+        "z-s45",
+        "z-s46"
+      ],
+      "links": [
+        "z-ovomucoid",
+        "z-oval-gene",
+        "z-tubular-cell"
+      ]
+    }
+  ],
+  "terms": {
+    "PART": "read in part: only some passages of the paper were read, not the whole text. The opposite of FULL.",
+    "FULL": "read in full: the whole text of the paper was read, not only its summary or some passages.",
+    "OVM": "an older name for the gene that makes ovomucoid. The current name is SPINK7, shown next to it.",
+    "SPINK7": "the current official name of the gene that makes ovomucoid (older name OVM). SPINK stands for serine protease inhibitor, Kazal type.",
+    "P01012": "UniProt record P01012: the ID of one protein entry in UniProt, the protein sequence database. This entry is chicken ovalbumin, the main white protein.",
+    "P01005": "UniProt record P01005: the ID of one protein entry in UniProt, the protein sequence database. This entry is chicken ovomucoid, one of the white proteins.",
+    "AVD": "a short name for a protein that the 2026 review lists next to ovalbumin and lysozyme. The review does not spell it out, so this page does not say what it does.",
+    "LYZ": "the gene name for lysozyme, one of the egg-white proteins named on the card.",
+    "REST": "the web-address style that a database uses to hand out one record. Here a saved copy of the PubChem record was read.",
+    "SDF": "structure-data file: a text file that lists a molecule's atoms and bonds, with their 3D positions.",
+    "PMC11048217": "PubMed Central record: one free full-text paper in PubMed Central, the open archive of the US National Library of Medicine. The link opens the paper.",
+    "PMC12800369": "PubMed Central record: one free full-text paper in PubMed Central, the open archive of the US National Library of Medicine. The link opens the paper.",
+    "PMC13763279": "PubMed Central record: one free full-text paper in PubMed Central, the open archive of the US National Library of Medicine. The link opens the paper.",
+    "PMC13663341": "PubMed Central record: one free full-text paper in PubMed Central, the open archive of the US National Library of Medicine. The link opens the paper.",
+    "oviduct": "The egg tube of a hen. Each region adds a part of the egg in order, from the front end to the back end.",
+    "infundibulum": "The first, funnel-shaped region of the oviduct, at the front end.",
+    "magnum": "The longest and most highly coiled region of the oviduct, where the white is made.",
+    "isthmus": "The narrow region of the oviduct between the magnum and the uterus.",
+    "uterus": "The oviduct region after the isthmus, where the shell is built. It is also called the shell gland.",
+    "vagina": "The last region of the oviduct, at the back end, through which the egg leaves the hen.",
+    "biomineralization": "The making of a mineral by a living animal, step by step, usually with a protein scaffold.",
+    "albumen": "The white of the egg.",
+    "tubular gland": "A coiled gland in the magnum lining whose cells make most of the white's proteins.",
+    "epithelium": "A sheet of cells that covers a surface or lines a tube.",
+    "luminal": "Facing the hollow centre of a tube.",
+    "ciliated": "Covered in cilia, hair-like threads that beat to move material.",
+    "lamina propria": "A layer of connective tissue under a lining, holding blood vessels and glands.",
+    "connective tissue": "Tissue that holds other tissues together and gives them support.",
+    "estrogen": "A female sex hormone that drives growth of the oviduct.",
+    "progesterone": "A hormone that works with estrogen to control the oviduct's development.",
+    "calcite": "The crystal form of calcium carbonate used to build the shell.",
+    "calcium carbonate": "A mineral made of calcium and carbonate, written CaCO3; it is the main mineral of the shell.",
+    "mammillary layer": "The innermost shell layer, made of conical calcite knobs.",
+    "palisade layer": "The thickest shell layer, made of upright calcite crystals.",
+    "nucleation": "The first step in forming a crystal, where a small seed starts to grow.",
+    "matrix": "The protein scaffold that a mineral grows in.",
+    "membrane": "A thin sheet of protein or fat that wraps a structure.",
+    "cuticle": "The thin waxy film on the outside of the shell.",
+    "medullary bone": "The spongy bone of a laying hen that stores calcium for the shell.",
+    "viscous": "Thick and slow to flow, like honey.",
+    "secretory granule": "A small packet inside a cell in which a protein is stored before release.",
+    "electron-dense": "Dark under an electron microscope, which means packed with material.",
+    "endoplasmic reticulum": "A membrane network inside a cell where proteins are first folded.",
+    "Golgi apparatus": "A stack of membrane sacs in a cell that packs and labels proteins for release.",
+    "estrogen and progesterone": "Two hormones that together control the development of the magnum.",
+    "ovum": "The egg cell itself, before the shell and white are added.",
+    "serpin": "A family of proteins that usually block enzymes; ovalbumin belongs to it but does not block.",
+    "protease": "An enzyme that cuts other proteins into pieces.",
+    "trypsin": "A digestive protease that cuts proteins.",
+    "allergen": "A protein that can make the immune system react strongly in some people.",
+    "Kazal domain": "A folded protein unit that can block a protease. The three in chicken ovomucoid are 64, 65 and 55 amino acids long (UniProt P01005, domain lines 25 to 88, 89 to 153 and 156 to 210).",
+    "signal peptide": "A short string of amino acids at the front of a protein that sends it out of the cell.",
+    "precursor": "A longer form of a protein that is cut down to its final, mature form.",
+    "mature protein": "The final protein after the signal peptide is cut off.",
+    "amino acid": "One of the building blocks that link into a protein chain.",
+    "dalton": "A unit of mass for molecules; one dalton is about the mass of one hydrogen atom.",
+    "kilodalton": "One thousand daltons.",
+    "gene": "A stretch of DNA that holds the recipe for one protein or RNA.",
+    "DNA": "The long molecule that carries genetic instructions, built from four bases.",
+    "exon": "A part of a gene that is kept in the messenger RNA and read to make the protein.",
+    "chromosome": "A long, coiled DNA molecule that carries many genes.",
+    "messenger RNA": "A copy of a gene's DNA recipe that the cell reads to build a protein.",
+    "NCBI Gene": "The National Center for Biotechnology Information's database of genes, each with an ID number.",
+    "alias": "Another name a gene is known by, besides its official symbol.",
+    "symbol": "The short official name of a gene, such as OVAL.",
+    "UniProt": "A public database of protein records, each with an accession number.",
+    "PubChem": "A public database of chemical compounds, each with a number.",
+    "CID": "PubChem's compound identifier number for one molecule.",
+    "Gallus gallus": "The scientific name of the chicken.",
+    "taxonomy ID": "The number NCBI uses to name a species; chicken is 9031.",
+    "RNA": "A single-stranded molecule copied from DNA, used to make proteins.",
+    "scaffold": "A structure that other material is built on.",
+    "dissolution": "The breaking down of a solid into its parts in a liquid."
+  },
+  "sources": {
+    "z-s1": {
+      "label": "Egg review 2024, The Chicken Egg: An Advanced Material for Tissue Engineering, Biomolecules (doi 10.3390/biom14040439)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048217/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "The shell is composed of 95% inorganic minerals, 3.5% organic material, and 1.5% water."
+    },
+    "z-s2": {
+      "label": "Egg review 2024 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048217/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "It has been reported that calcium carbonate makes up to 98.5% of the inorganic minerals."
+    },
+    "z-s3": {
+      "label": "Egg review 2024 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048217/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "Ovalbumin is a major protein that makes up 54% of the total EW proteins"
+    },
+    "z-s4": {
+      "label": "Egg review 2024 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048217/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "Another major protein of EW is ovomucoid, which is highly significant as it is the primary source of egg allergies in humans"
+    },
+    "z-s5": {
+      "label": "Egg shell 2026, Ultrastructural changes in eggshell during incubation, Poultry Science (doi 10.1016/j.psj.2025.106314)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800369/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Eggshell is a bio-ceramic material composed of columnar calcite crystals embedded in an organic proteinaceous matrix."
+    },
+    "z-s6": {
+      "label": "Egg shell 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800369/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Structurally, the eggshell consists of several distinct layers"
+    },
+    "z-s7": {
+      "label": "Egg shell 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800369/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "A waxy layer secreted last in the shell gland."
+    },
+    "z-s8": {
+      "label": "Egg shell 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800369/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The palisade layer, which accounts for most of the eggshell"
+    },
+    "z-s9": {
+      "label": "Egg albumen 2026, From Magnum Secretion to Egg Albumen Quality, Foods (doi 10.3390/foods15213839)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The oviduct comprises five regions (Table 1), namely the infundibulum, magnum, isthmus, uterus, and vagina from cranial to caudal"
+    },
+    "z-s10": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The magnum is the longest and most highly coiled oviductal region, where the ovum normally remains for approximately 3 h."
+    },
+    "z-s11": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Tubular glands are the most highly developed and functionally specialized structures in the magnum, and their glandular cells synthesize, store, and secrete most egg albumen proteins"
+    },
+    "z-s12": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The oviduct magnum is the principal site of egg albumen protein synthesis and secretion"
+    },
+    "z-s13": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The luminal epithelium contains mainly ciliated and non-ciliated secretory cells, whereas the lamina propria contains densely distributed tubular glands"
+    },
+    "z-s14": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "the chick magnum consists only of a simple luminal epithelium and stroma, with rarely developed cilia and no differentiated tubular glands"
+    },
+    "z-s15": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Cellular differentiation in the magnum is regulated primarily by estrogen and progesterone."
+    },
+    "z-s16": {
+      "label": "Egg albumen 2026 (as above; the chick study it cites is Ref 28)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "After 5 days of continuous injection, ovalbumin accounted for 35% of newly synthesized soluble protein, whereas tubular gland formation did not begin until 36 h after injection."
+    },
+    "z-s17": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Type A cells contain abundant electron-dense secretory granules and mainly represent a protein-storage and pre-secretory state."
+    },
+    "z-s18": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Major albumen proteins are translated and initially folded in the rough endoplasmic reticulum, then further processed, concentrated, and packaged into secretory granules by the Golgi apparatus"
+    },
+    "z-s19": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "may represent different functional states within the secretory cycle rather than three completely independent cell lineages"
+    },
+    "z-s20": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "albumen secretion-related genes, including OVAL, OVM, LYZ, and AVD, are highly expressed in the mature magnum"
+    },
+    "z-s21": {
+      "label": "Egg albumen 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13763279/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Under hormonal regulation, these cells synthesize large quantities of albumen proteins"
+    },
+    "z-s22": {
+      "label": "Eggshell 2026, Phosphate and Carbonate in the Biomineralization of Chicken Eggshells, Animals (Basel) (doi 10.3390/ani16193023)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663341/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Laying hens accomplish the remarkable feat of biomineralizing an eggshell within a period of 18–20 h, producing a shell with a thickness ranging from 0.3 to 0.4 mm"
+    },
+    "z-s23": {
+      "label": "Eggshell 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663341/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "An additional source of calcium for eggshell formation is the dissolution of medullary bone"
+    },
+    "z-s24": {
+      "label": "Eggshell 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663341/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "followed by its transport through the bloodstream to the uterus, where biomineralization takes place."
+    },
+    "z-s25": {
+      "label": "Eggshell 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663341/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "appears to occur within a viscous phase, which is the uterine environment"
+    },
+    "z-s26": {
+      "label": "Eggshell 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663341/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "the nucleation of amorphous and/or crystalline calcium carbonate begins on the inner eggshell membrane"
+    },
+    "z-s27": {
+      "label": "Eggshell 2026 (as above)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663341/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "followed by its transformation into calcite"
+    },
+    "z-s28": {
+      "label": "UniProt P01012, Ovalbumin, chicken (OVAL_CHICK)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01012.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Non-inhibitory serpin. Storage protein of egg white."
+    },
+    "z-s29": {
+      "label": "UniProt P01012 (as above)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01012.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Major protein of egg white. Expressed in the magnum"
+    },
+    "z-s30": {
+      "label": "UniProt P01012 (as above)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01012.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Belongs to the serpin family. Ov-serpin subfamily."
+    },
+    "z-s31": {
+      "label": "UniProt P01012 (as above)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01012.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "386 AA;  42881 MW"
+    },
+    "z-s32": {
+      "label": "UniProt P01005, Ovomucoid, chicken (IOVO_CHICK)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01005.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Serine protease inhibitor. Inhibits trypsin."
+    },
+    "z-s33": {
+      "label": "UniProt P01005 (as above)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01005.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "210 AA;  22591 MW"
+    },
+    "z-s34": {
+      "label": "UniProt P01005 (as above)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01005.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "SIGNAL 1..24"
+    },
+    "z-s35": {
+      "label": "UniProt P01005 (as above)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01005.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Causes an allergic reaction in human."
+    },
+    "z-s36": {
+      "label": "UniProt P01005 (as above)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01005.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Avian ovomucoid consists of three homologous, tandem Kazal"
+    },
+    "z-s37": {
+      "label": "UniProt P01005 (as above; cross-reference lines)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01005.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "GeneID; 416236"
+    },
+    "z-s38": {
+      "label": "UniProt P01012 (as above; cross-reference lines)",
+      "href": "https://rest.uniprot.org/uniprotkb/P01012.txt",
+      "type": "dataset",
+      "year": 2026,
+      "read": "PART",
+      "quote": "GeneID; 396058"
+    },
+    "z-s39": {
+      "label": "NCBI Gene 396058, OVAL, Gallus gallus (esummary, cached)",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/396058",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"nomenclaturesymbol\":\"OVAL\""
+    },
+    "z-s40": {
+      "label": "NCBI Gene 396058 (as above)",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/396058",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "nomenclaturename\":\"ovalbumin (SERPINB14)"
+    },
+    "z-s41": {
+      "label": "NCBI Gene 396058 (as above; genomic coordinates)",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/396058",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"chrstart\":67432268,\"chrstop\":67424690,\"exoncount\":8"
+    },
+    "z-s42": {
+      "label": "NCBI Gene 396058 (as above)",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/396058",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"chromosome\":\"2\""
+    },
+    "z-s43": {
+      "label": "NCBI Gene esearch, symbol OVM with taxonomy 9031 (cached)",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/?term=OVM+9031",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"idlist\":[\"416236\"]"
+    },
+    "z-s44": {
+      "label": "NCBI Gene 416236, SPINK7 (esummary, cached)",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/416236",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"nomenclaturesymbol\":\"SPINK7\""
+    },
+    "z-s45": {
+      "label": "NCBI Gene 416236 (as above; aliases)",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/416236",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"otheraliases\":\"OM, OVM, SPIK7\""
+    },
+    "z-s46": {
+      "label": "NCBI Gene 416236 (as above)",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/416236",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"chromosome\":\"13\""
+    },
+    "z-s47": {
+      "label": "PubChem compound 10112, calcium carbonate (REST, cached)",
+      "href": "https://pubchem.ncbi.nlm.nih.gov/compound/10112",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"Title\": \"Calcium Carbonate\""
+    },
+    "z-s48": {
+      "label": "PubChem compound 10112 (as above)",
+      "href": "https://pubchem.ncbi.nlm.nih.gov/compound/10112",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"MolecularFormula\": \"CCaO3\""
+    },
+    "z-s49": {
+      "label": "Egg shell 2026 (as above; cuticle sentence)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800369/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "cuticle, a proteinaceous layer on the outer shell"
+    }
+  },
+  "unknown": [
+    "Egg size: no size of a whole hen's egg was read; the scale line is rough.",
+    "Shell-gland cells: which cells make the calcium and carbonate, and their pumps and transporters, are not in any text we read. The cell card stops at the viscous uterine space and the waxy outer layer.",
+    "Shell-gland and uterus: this ladder uses one region for both names, from the 2026 papers' use of the word uterus; no quoted sentence says the two names are the same region.",
+    "Shell sub-layer thickness in micrometres (mammillary, palisade): not read.",
+    "Magnum lining cell size, gland count and tubule diameter: not read.",
+    "Chick study behind the 35% ovalbumin figure (Ref 28 in the 2026 review): not opened; the figure is the review's report of it, at protein level.",
+    "Estrogen effect on OVAL messenger RNA: only the protein-level result (35%) was read; no gene-level measurement was quoted.",
+    "Ovalbumin 3D structure: no PDB (Protein Data Bank) structure was read, so the molecule card has no shape detail. No molecule file (SDF) was downloaded; this worker writes only zoom.json, and no egg 3D model exists yet (model null, hotspots empty).",
+    "PubChem CIDs for ovalbumin and ovomucoid: none given. Proteins are listed by UniProt accession (P01012, P01005); PubChem was not searched for protein records.",
+    "Gene length of OVAL (about 7.6 thousand bases): a computed span from NCBI coordinates, not a measured length.",
+    "NCBI Gene name search for ovalbumin with the chicken filter returned 0 hits on its first try; the symbol search OVAL with taxonomy 9031 returned 396058 and is the one used.",
+    "OVM is an alias, not the official symbol. The 2026 review's OVM is taken to be gene 416236 (SPINK7), since the UniProt ovomucoid record cross-references that ID; the review itself does not name the ID.",
+    "Lysozyme (LYZ) and avidin-like AVD: named only by their initials in the review; AVD is not expanded anywhere we read, so it is left unexpanded.",
+    "Shell build time (18 to 20 hours) and shell thickness (0.3 to 0.4 mm) come from one 2026 study read by passages, not confirmed by a second source.",
+    "Oviduct regions: the five-region list is from the 2026 Foods review's text; its Table 1 was not read in table form.",
+    "The 2024 review's 95% mineral figure and the 2026 review's layer names are not checked against the original papers they cite (not opened).",
+    "Mature protein range (25 to 210) and signal peptide (1 to 24) are UniProt feature positions as listed; the record was read by its lines, not each feature line in full.",
+    "Read depth: every paper source was read in part (PART) by passage search of the open full text; no source was read line by line. PART is kept as the anatomy records have it; it is not in the four-value list of the brief, and it is not upgraded to FULL.",
+    "Calcium carbonate CID 10112 is cited from PubChem's record for the compound name; the record's title and formula were read, not its full property list.",
+    "Ledger items not searched: preprints, theses, patents, regulators, land-grant extension, trade press, company pages, other languages, talks and video, and forums for this section."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Five egg-section full texts already on disk ({PMC11048217}, {PMC12800369}, {PMC13763279}, {PMC13663341}; {PMC9265051} is turkey and not used here). Read by passage search, PART.",
+      "links": [
+        {
+          "id": "PMC11048217",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11048217/"
+        },
+        {
+          "id": "PMC12800369",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12800369/"
+        },
+        {
+          "id": "PMC13763279",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13763279/"
+        },
+        {
+          "id": "PMC13663341",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13663341/"
+        },
+        {
+          "id": "PMC9265051",
+          "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9265051/"
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "NCBI Gene esummary for {396058} (OVAL) and {416236} (SPINK7, alias OVM) and esearch for OVAL and OVM with taxonomy 9031, 29 Dec 2026, cached in egg/zoom-cache/.",
+      "links": [
+        {
+          "id": "396058",
+          "href": "https://www.ncbi.nlm.nih.gov/gene/396058"
+        },
+        {
+          "id": "416236",
+          "href": "https://www.ncbi.nlm.nih.gov/gene/416236"
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "UniProt entries {P01012} (ovalbumin) and {P01005} (ovomucoid) by REST, read by their lines; PART.",
+      "links": [
+        {
+          "id": "P01012",
+          "href": "https://www.uniprot.org/uniprotkb/P01012"
+        },
+        {
+          "id": "P01005",
+          "href": "https://www.uniprot.org/uniprotkb/P01005"
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "PubChem compound {10112} (calcium carbonate) by REST name lookup, 29 Dec 2026.",
+      "links": [
+        {
+          "id": "10112",
+          "href": "https://pubchem.ncbi.nlm.nih.gov/compound/10112"
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "status": "searched, empty",
+      "note": "NCBI Gene name search for ovalbumin with the chicken filter: 0 hits on the first try (see unknown)."
+    },
+    {
+      "kind": "papers",
+      "status": "found, not opened",
+      "note": "Ref 28 chick study (ovalbumin after estrogen), Ref 21 magnum and Bain-type original studies cited inside the reviews: not opened."
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "not searched",
+      "note": "Egg grading rules not relevant to the zoom ladder."
+    },
+    {
+      "kind": "extension",
+      "status": "not searched",
+      "note": "Land-grant poultry extension pages on oviduct or shell formation not searched for this section."
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
+  ]
+}

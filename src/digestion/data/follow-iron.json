@@ -1,0 +1,203 @@
+{
+ "nutrient": "iron",
+ "agent": "minerals-pi",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "iron",
+  "file": "wt/src/nutrients/deep/iron.json",
+  "href": "/nutrients/iron",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "safety": "Amounts are described, not prescribed. Iron is harmful in excess for some people; people with haemochromatosis, kidney or heart conditions, or on certain medicines (including iron tablets and acid-reducing medicines) should ask their clinician before changing iron intake. No supplement advice. Symptoms: talk to a clinician.",
+ "sources": [
+  {"id": "usda-sr", "title": "USDA FoodData Central, SR Legacy: lentils, mature seeds, cooked, boiled, without salt (FDC 172421; 1 cup = 198 g); beef, ground, 85% lean, patty, cooked, broiled (FDC 174032)", "read": "DATASET", "url": "https://fdc.nal.usda.gov/"},
+  {"id": "pmc13466008", "title": "Roth-Walter F et al., Iron Physiology and Its Impact on Atopic Diseases: EAACI Taskforce Report (Allergy 2026)", "read": "PART", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13466008/", "note": "Full text retrieved; passages read: iron forms, absorption factors, heme and non-heme uptake, ferroportin, hepcidin, transferrin, losses. Review-level, not primary papers; its own citations were not opened."},
+  {"id": "uniprot", "title": "UniProtKB records: P49281 (SLC11A2, DMT1), Q9NP59 (SLC40A1, ferroportin), P81172 (HAMP, hepcidin), Q96NT5 (SLC46A1, HCP1)", "read": "DATABASE RECORD", "url": "https://www.uniprot.org/", "note": "Gene names, protein names and lengths. Licence CC BY 4.0; check the UniProt licence page before reuse."},
+  {"id": "rcsb", "title": "RCSB PDB entries 6W4S (apo human ferroportin, cryo-EM, 3.2 A), 6WBV (human ferroportin with hepcidin and cobalt, cryo-EM, 2.5 A), 5F0L (retromer with a DMT1 peptide), 2KEF and 1M4E (hepcidin NMR)", "read": "DATABASE RECORD", "url": "https://www.rcsb.org/", "note": "Titles, methods and resolutions only; the structures were not opened."},
+  {"id": "alphafold", "title": "AlphaFold DB prediction records for P49281, Q9NP59, P81172, Q96NT5", "read": "DATABASE RECORD", "url": "https://alphafold.ebi.ac.uk/", "note": "Existence only. A prediction is not an experimental structure."}
+ ],
+ "walls": [
+  {"host": "ods.od.nih.gov", "what": "NIH Office of Dietary Supplements Iron fact sheet", "result": "Cloudflare bot check (not read). Not worked round. Iron intake reference figures are open until another channel is available."}
+ ],
+ "serving": {
+  "name": "One cup (198 g) cooked lentils, boiled without salt (USDA SR Legacy, FDC 172421)",
+  "grams": 198,
+  "mg": 6.59,
+  "mmol": 0.118,
+  "atoms": "7.1 x 10^19 iron atoms",
+  "arithmetic": "3.33 mg Fe per 100 g x 1.98 (198 g / 100 g) = 6.59 mg. Divide by atomic mass 55.845 g/mol: 6.59 mg / 55.845 mg per mmol = 0.118 mmol. Multiply by Avogadro's number 6.022 x 10^23 per mol: 1.18 x 10^-4 mol x 6.022 x 10^23 = 7.1 x 10^19 atoms. Script: wt/scripts/digestion/minerals_fdc.py.",
+  "src": ["usda-sr"],
+  "ledger": "How much of the 6.59 mg crosses the gut is not sourced for lentils. The review gives a radiolabelled-meal figure of about 9% for vegetables (pmc13466008); applied to this cup it would be about 0.6 mg. That is an inference from a food group, not a lentil measurement, and it is marked open in the page. Example alternative: 100 g of cooked beef patty (85% lean, broiled) has 2.6 mg Fe (FDC 174032), so one cup of lentils (6.6 mg) has about 2.5 times the iron of 100 g of the patty (2.6 mg). The patty's iron is heme; the lentils' is non-heme."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "The food: iron in two forms, heme and non-heme",
+   "line": "Lentils have about 6.6 mg of iron per cup, all of it non-heme, and mostly bound to phytate. Meat carries heme. The two forms take different routes.",
+   "form": "Dietary iron is heme (in haemoglobin and myoglobin of meat and fish) or non-heme (iron salts, iron bound to citrate, amino acids, peptides, phenolics and phytate). Phytate forms large stable complexes that strongly reduce absorption (pmc13466008).",
+   "movers": [{"name": "phytate (iron-phytate complex)", "gene": null, "card": "phytate"}],
+   "control": ["Diet and food form. Not hormonal at this stop."],
+   "fraction": {"text": "Average daily intake is 10 to 20 mg, of which about 10% is absorbed (pmc13466008). The 10% is a population average, not a lentil figure.", "src": ["pmc13466008"]},
+   "next": ["mouth"],
+   "cards": ["non-heme-iron", "heme-iron", "phytate"],
+   "scene": {
+    "caption": "A cup of lentils: iron sits on phytate rings and inside seed proteins, not in a red blood pigment.",
+    "actors": [
+     {"name": "non-heme iron (Fe3+)", "shape": "iron ion bound to organic ligands", "size_nm": "open: size source to add", "count_relative": "about 7 x 10^19 iron atoms per cup (arithmetic on this page)", "motion": "held by phytate or citrate until acid or reduction frees it"},
+     {"name": "phytate", "shape": "inositol ring with six phosphate arms", "size_nm": "open", "count_relative": "open", "motion": "binds iron tightly into large complexes"}
+    ],
+    "events": ["Iron is bound, not free", "Phytate binds iron into large complexes"]
+   }
+  },
+  {
+   "id": "mouth",
+   "title": "Mouth: saliva does not act on iron in our reading",
+   "line": "Saliva enzymes cut starch and fat. Our reading did not find a saliva enzyme that frees iron from food, so this stop is treated as not changing the iron (open: not searched in full).",
+   "form": "Chewed food with saliva; iron forms unchanged.",
+   "movers": [],
+   "control": ["Not hormonal in the mouth."],
+   "fraction": {"text": "Iron absorbed in the mouth: none sourced.", "src": []},
+   "next": ["stomach"],
+   "cards": ["saliva-iron"],
+   "scene": {
+    "caption": "A bite of lentils: the iron is still bound when it reaches the stomach.",
+    "actors": [],
+    "events": ["No saliva step shown freeing iron (open)"]
+   }
+  },
+  {
+   "id": "stomach",
+   "title": "Stomach: acid frees iron from its carriers",
+   "line": "The stomach's acid breaks down some iron carriers, the iron-sulphur protein fragments and peptide chelates, so the iron can be taken up later. Acid-reducing medicines weaken this step.",
+   "form": "Peptide and amino acid chelates of iron derive from iron-sulphur cluster proteins that break down in the acidic environment of the stomach (pmc13466008).",
+   "movers": [{"name": "gastric acid (hydrochloric acid)", "gene": null, "card": "gastric-acid"}],
+   "control": ["Acid output is controlled by hormones and nerves (open: source not read here)."],
+   "fraction": {"text": "Share of iron freed by stomach acid: open.", "src": []},
+   "next": ["duodenum"],
+   "cards": ["gastric-acid", "antacids"],
+   "scene": {
+    "caption": "Stomach: acid loosens the iron from its protein and peptide carriers.",
+    "actors": [],
+    "events": ["Acid breaks down iron-sulphur fragments (pmc13466008)"]
+   }
+  },
+  {
+   "id": "duodenum",
+   "title": "Duodenum: reduce, then cross the brush border",
+   "line": "Most iron is taken up in the first part of the small intestine, where the acid is still pH 4 to 5. Ferric iron must be reduced to ferrous iron before the gut's transporter takes it. Vitamin C does the reducing; it does not add iron.",
+   "form": "Ferric Fe3+ becomes ferrous Fe2+ on the gut cell surface. Heme enters a separate route.",
+   "movers": [
+    {"name": "duodenal cytochrome b (Dcytb, CYBRD1)", "gene": "CYBRD1", "card": "dcytb"},
+    {"name": "ascorbic acid (vitamin C)", "gene": null, "card": "ascorbic-acid"},
+    {"name": "DMT1 (SLC11A2)", "gene": "SLC11A2", "card": "dmt1"},
+    {"name": "HCP1 (SLC46A1), proposed heme carrier", "gene": "SLC46A1", "card": "hcp1"},
+    {"name": "HRG1 (SLC48A1) and heme oxygenase-1", "gene": "SLC48A1", "card": "heme-oxygenase-1"},
+    {"name": "FLVCR1, heme export", "gene": "FLVCR1", "card": "flvcr1"}
+   ],
+   "control": ["Iron absorption is controlled by the body's stores through hepcidin (see the enterocyte stop).", "The acidic duodenum is essential for optimal iron absorption (pmc13466008)."],
+   "fraction": {"text": "Iron absorption is mainly in the duodenum and proximal jejunum (pmc13466008). The absorbed fraction for lentil iron is open.", "src": ["pmc13466008"]},
+   "next": ["enterocyte"],
+   "cards": ["dcytb", "ascorbic-acid", "dmt1", "hcp1", "heme-oxygenase-1", "flvcr1"],
+   "answer_for_touch": "Iron is a metal ion, not a bond, so no enzyme cuts it. The gut's reductase (Dcytb, or vitamin C) changes its charge from Fe3+ to Fe2+, and DMT1 carries Fe2+ in. Heme is a ring with iron at its centre; the heme route is not settled (see the HCP1 card).",
+   "scene": {
+    "caption": "Gut cell surface: a reducer changes the iron's charge, then a transporter lets it in.",
+    "actors": [
+     {"name": "DMT1 (SLC11A2)", "shape": "membrane transporter, 568 residues (UniProt P49281)", "size_nm": "open", "count_relative": "open", "motion": "carries Fe2+ into the cell"},
+     {"name": "Dcytb (CYBRD1)", "shape": "membrane reductase", "size_nm": "open", "count_relative": "open", "motion": "changes Fe3+ to Fe2+"},
+     {"name": "HCP1 (SLC46A1)", "shape": "membrane transporter, 459 residues (UniProt Q96NT5)", "size_nm": "open", "count_relative": "open", "motion": "proposed to carry heme; debated"}
+    ],
+    "events": ["Vitamin C or Dcytb reduces Fe3+ to Fe2+", "DMT1 carries Fe2+ into the cell", "Heme route not settled"]
+   }
+  },
+  {
+   "id": "enterocyte",
+   "title": "Inside the gut cell: store it or send it out",
+   "line": "Inside the cell iron is stored in ferritin or sent out through ferroportin. Hepcidin, a hormone made in response to the body's iron stores and inflammation, closes that exit by pulling ferroportin away.",
+   "form": "Ferritin is the store. Ferroportin exports Fe2+, which needs oxidation to Fe3+ by hephaestin or ceruloplasmin before transferrin can load it.",
+   "movers": [
+    {"name": "ferritin", "gene": "FTH1, FTL", "card": "ferritin"},
+    {"name": "ferroportin (SLC40A1)", "gene": "SLC40A1", "card": "ferroportin"},
+    {"name": "hephaestin and ceruloplasmin", "gene": "HEPH, CP", "card": "hephaestin"},
+    {"name": "hepcidin (HAMP)", "gene": "HAMP", "card": "hepcidin"}
+   ],
+   "control": ["Hepcidin binds ferroportin and internalises and degrades it, in enterocytes, macrophages and hepatocytes (pmc13466008, in functional iron deficiency and inflammation alike)."],
+   "fraction": {"text": "Balanced absorption is about 1 to 2 mg per day (pmc13466008).", "src": ["pmc13466008"]},
+   "next": ["blood"],
+   "cards": ["ferritin", "ferroportin", "hephaestin", "hepcidin"],
+   "scene": {
+    "caption": "Gut cell: ferritin stores iron; ferroportin is the single exit, and hepcidin can pull it inside and destroy it.",
+    "actors": [
+     {"name": "ferroportin (SLC40A1)", "shape": "membrane exporter, 571 residues (UniProt Q9NP59); human cryo-EM structure 6W4S, and 6WBV with hepcidin (RCSB)", "size_nm": "open", "count_relative": "open", "motion": "exports Fe2+; internalised when hepcidin binds"},
+     {"name": "hepcidin", "shape": "peptide hormone, 84-residue precursor (UniProt P81172)", "size_nm": "open", "count_relative": "open", "motion": "binds ferroportin and triggers its removal"}
+    ],
+    "events": ["Iron moves into ferritin for storage", "Ferroportin exports Fe2+", "Hepcidin binds and removes ferroportin"]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: transferrin carries the iron",
+   "line": "After export the iron is oxidised and loaded onto transferrin, which delivers it to tissues.",
+   "form": "Transferrin carries Fe3+ in the blood; heme in the blood is taken up by hemopexin.",
+   "movers": [{"name": "transferrin", "gene": "TF", "card": "transferrin"}, {"name": "hemopexin", "gene": "HPX", "card": "hemopexin"}],
+   "control": ["Serum iron and transferrin fall in deficiency and in inflammation (pmc13466008)."],
+   "fraction": {"text": "Transferrin delivers circulating iron to most tissues (pmc13466008).", "src": ["pmc13466008"]},
+   "next": ["recycle"],
+   "cards": ["transferrin", "hemopexin"],
+   "scene": {
+    "caption": "Blood: transferrin is the taxi; the iron is carried in its Fe3+ form.",
+    "actors": [],
+    "events": ["Transferrin takes iron to tissues", "Hemopexin takes free heme"]
+   }
+  },
+  {
+   "id": "recycle",
+   "title": "Recycling: most iron is reused, not absorbed",
+   "line": "Most of the body's iron comes from old red blood cells that macrophages break down, not from food. Food iron replaces the small daily loss.",
+   "form": "Macrophages take up senescent red cells, then return iron through ferroportin.",
+   "movers": [{"name": "macrophage (spleen, liver)", "gene": null, "card": "macrophage-recycling"}],
+   "control": ["Hepcidin controls how much iron leaves macrophages (pmc13466008)."],
+   "fraction": {"text": "Macrophage recycling is about 20 to 25 mg per day; macrophage export about 5 to 10 mg per day in inflammation (pmc13466008).", "src": ["pmc13466008"]},
+   "next": ["losses"],
+   "cards": ["macrophage-recycling"],
+   "scene": {
+    "caption": "Spleen and liver: old red cells are broken down and their iron is returned.",
+    "actors": [],
+    "events": ["About 20 to 25 mg recycled per day (pmc13466008)"]
+   }
+  },
+  {
+   "id": "losses",
+   "title": "Losses: skin, gut cells, bleeding",
+   "line": "Iron leaves through skin and gut-cell shedding and small bleeds. Food replaces these losses.",
+   "form": "Losses are small; the review does not give a daily figure for lentil-based intake here.",
+   "movers": [],
+   "control": ["Losses are not hormonal."],
+   "fraction": {"text": "Losses are described qualitatively in the review; the daily loss figure is open.", "src": ["pmc13466008"]},
+   "next": [],
+   "cards": ["iron-losses"],
+   "scene": {"caption": "Exit: skin, gut cells and bleeding.", "actors": [], "events": ["Open: daily loss amounts"]}
+  }
+ ],
+ "flips": [
+  {"guess": "Heme iron is always absorbed much better than plant iron.", "answer": "Often considered, but radiolabelled meal studies showed similar bioavailability: about 12% for overcooked meat, 27% for fried meat, and 9% for vegetables (pmc13466008).", "card": "heme-iron"},
+  {"guess": "Vitamin C adds iron to food.", "answer": "No. It reduces ferric iron (Fe3+) to ferrous iron (Fe2+) so the gut transporter can take it in (pmc13466008).", "card": "ascorbic-acid"},
+  {"guess": "Stomach acid is the main place iron is absorbed.", "answer": "No. Stomach acid frees some carriers; the main uptake is in the duodenum, where the pH is 4 to 5 (pmc13466008).", "card": "gastric-acid"}
+ ],
+ "ledger_amounts": [
+  {"a": "Serving is 198 g (1 cup cooked, USDA)", "alternative": "A different portion", "effect": "Scales linearly: 100 g gives 3.33 mg."},
+  {"a": "Lentils cooked, boiled without salt: 3.33 mg Fe per 100 g (FDC 172421)", "alternative": "Beef patty 85% lean, broiled: 2.6 mg per 100 g (FDC 174032)", "effect": "A cup of lentils and 100 g of patty give 6.6 mg and 2.6 mg; the forms differ (non-heme vs heme)."},
+  {"a": "Absorbed fraction: about 10% average (pmc13466008)", "alternative": "About 9% for vegetables from radiolabelled meals (pmc13466008)", "effect": "Applied to 6.59 mg gives 0.6 mg. Inference only, see the page."},
+  {"a": "Iron atomic mass 55.845 g/mol; Avogadro 6.022 x 10^23", "alternative": "Counting Fe2+ or Fe3+", "effect": "No change in atom count."}
+ ],
+ "card_ids_needed": ["non-heme-iron", "heme-iron", "phytate", "saliva-iron", "gastric-acid", "antacids", "dcytb", "ascorbic-acid", "dmt1", "hcp1", "heme-oxygenase-1", "flvcr1", "ferritin", "ferroportin", "hephaestin", "hepcidin", "transferrin", "hemopexin", "macrophage-recycling", "iron-losses"],
+ "open": [
+  "Saliva and iron: whether any salivary component changes iron form (not searched in full).",
+  "Hepcidin production site (the review does not state it in the passages read; liver is the usual source but is not sourced here).",
+  "HCP1 heme transport: the review calls it debated and not settled; no primary paper read.",
+  "Absorbed fraction for lentil iron: no measurement read.",
+  "Iron-losses numbers in the daily budget (not read).",
+  "Structures: 6W4S and 6WBV exist (ferroportin, human, cryo-EM); no RCSB structure for DMT1, HCP1 or HRG1 by accession (5F0L is a retromer complex with a DMT1 peptide); AlphaFold predictions exist for all four (existence only).",
+  "Sizes of ions and proteins in the scenes (no size source read).",
+  "ODS iron fact sheet walled (bot check)."
+ ]
+}

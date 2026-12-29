@@ -1,0 +1,387 @@
+{
+ "nutrient": "vitamin-c",
+ "agent": "water-vit",
+ "updated": "2026-12-29",
+ "nutrient_card": {
+  "id": "vitamin-c",
+  "file": "wt/src/nutrients/deep/vitamin-c.json",
+  "href": "/nutrients/vitamin-c",
+  "note": "Linked, not repeated: this file covers the journey only."
+ },
+ "sources": [
+  {
+   "id": "ods-vitc",
+   "title": "NIH Office of Dietary Supplements, Vitamin C: Fact Sheet for Health Professionals",
+   "read": "FULL",
+   "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
+  },
+  {
+   "id": "rev-vitc",
+   "title": "Dhotre, Thanawala and Shah 2025, Optimizing Oral Vitamin C Supplementation (Pharmaceutics 17:1458), mini-review",
+   "read": "PART",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12655283/"
+  },
+  {
+   "id": "rev-vitc-crc",
+   "title": "Vitamin C in colorectal cancer review (Cancers 2026, PMC12939454)",
+   "read": "PART",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12939454/"
+  },
+  {
+   "id": "uniprot-svct1",
+   "title": "UniProt Q9UHI7, SLC23A1 (SVCT1), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9UHI7.txt"
+  },
+  {
+   "id": "uniprot-svct2",
+   "title": "UniProt Q9UGH3, SLC23A2 (SVCT2), human",
+   "read": "DATABASE RECORD",
+   "url": "https://rest.uniprot.org/uniprotkb/Q9UGH3.txt"
+  }
+ ],
+ "serving": {
+  "name": "Not computed in this pass: no food composition record read for this vitamin yet",
+  "grams": null,
+  "mg": null,
+  "ions": null,
+  "arithmetic": "open: a serving needs a USDA FoodData Central record read (not yet done for this vitamin)",
+  "src": [],
+  "ledger": "Serving-based amounts are open for this journey."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "The food and the pill: the same molecule either way",
+   "line": "Vitamin C is one molecule, ascorbic acid, whether it comes from an orange or a tablet. What the gut takes depends on the dose.",
+   "form": "Ascorbic acid in food or in a supplement tablet, dissolved in the stomach contents.",
+   "movers": [
+    {
+     "name": "ascorbic acid",
+     "gene": null,
+     "card": "vitamin-c"
+    },
+    {
+     "name": "dehydroascorbic acid (DHA), the oxidised partner",
+     "gene": null,
+     "card": "dehydroascorbic-acid"
+    }
+   ],
+   "control": [
+    "Bioavailability of ascorbic acid from food and from supplements is equivalent (ods-vitc)."
+   ],
+   "fraction": {
+    "text": "Approximately 70% to 90% of vitamin C is absorbed at moderate intakes of 30 to 180 milligrams (mg)/day.",
+    "src": [
+     "ods-vitc"
+    ]
+   },
+   "next": [
+    "small-intestine"
+   ],
+   "cards": [
+    "vitamin-c",
+    "vitamin-c-forms",
+    "dehydroascorbic-acid"
+   ],
+   "scene": {
+    "caption": "A tablet and an orange dissolve into the same stomach contents; the molecule is the same.",
+    "actors": [
+     {
+      "name": "ascorbic acid",
+      "shape": "six-carbon molecule with an enediol ring",
+      "size_nm": "open",
+      "count_relative": "the dose",
+      "motion": "dissolves in water"
+     },
+     {
+      "name": "DHA",
+      "shape": "oxidised form",
+      "size_nm": "open",
+      "count_relative": "small share",
+      "motion": "drifts with the others"
+     }
+    ],
+    "events": [
+     "Same molecule from food and supplement",
+     "Moderate doses: most absorbed"
+    ]
+   }
+  },
+  {
+   "id": "small-intestine",
+   "title": "Small intestine: SVCT1 pulls vitamin C in with sodium",
+   "line": "Sodium-linked carriers on the gut cell surface take vitamin C in. Each carrier is busy for a fixed time, so at high doses the uptake stops rising.",
+   "form": "Ascorbate in the lumen; the gut lining (brush border) carries SVCT1.",
+   "movers": [
+    {
+     "name": "SVCT1 (SLC23A1)",
+     "gene": "SLC23A1",
+     "card": "svct1"
+    },
+    {
+     "name": "Na+/K+ ATPase (sodium gradient)",
+     "gene": "ATP1A1",
+     "card": "sodium-gradient"
+    }
+   ],
+   "control": [
+    "Saturation: above about 1 g a day less than half of the dose is absorbed (ods-vitc).",
+    "The sodium gradient powers the carrier (rev-vitc)."
+   ],
+   "fraction": {
+    "text": "Above 1 gram (g)/day, absorption falls to less than 50%.",
+    "src": [
+     "ods-vitc"
+    ]
+   },
+   "next": [
+    "enterocyte"
+   ],
+   "cards": [
+    "svct1",
+    "sodium-gradient",
+    "saturation-curve"
+   ],
+   "scene": {
+    "caption": "The apical membrane of a gut cell: SVCT1 pulls vitamin C in and sodium comes in with it.",
+    "actors": [
+     {
+      "name": "SVCT1",
+      "shape": "membrane carrier, two sodium per ascorbate",
+      "size_nm": "open",
+      "count_relative": "a fixed number of carriers",
+      "motion": "pulls ascorbate and sodium in together"
+     },
+     {
+      "name": "sodium ion",
+      "shape": "ion",
+      "size_nm": "open",
+      "count_relative": "high outside",
+      "motion": "flows in down its gradient"
+     },
+     {
+      "name": "ascorbate",
+      "shape": "molecule",
+      "size_nm": "open",
+      "count_relative": "the dose",
+      "motion": "carried in"
+     }
+    ],
+    "events": [
+     "Two sodium in, one ascorbate in",
+     "Carriers saturate at high dose"
+    ]
+   }
+  },
+  {
+   "id": "enterocyte",
+   "title": "Inside the gut cell: DHA returns to vitamin C",
+   "line": "Oxidised DHA enters through glucose carriers and is turned back into vitamin C inside the cell.",
+   "form": "Ascorbate inside the enterocyte; DHA enters through GLUT1 and GLUT3.",
+   "movers": [
+    {
+     "name": "GLUT1 and GLUT3 (DHA)",
+     "gene": "SLC2A1, SLC2A3",
+     "card": "glut1-glut3"
+    },
+    {
+     "name": "SVCT2 (SLC23A2)",
+     "gene": "SLC23A2",
+     "card": "svct2"
+    }
+   ],
+   "control": [
+    "DHA is reduced back to ascorbic acid inside the cell (rev-vitc)."
+   ],
+   "fraction": {
+    "text": "DHA enters through GLUT1 and GLUT3, mainly as a share of the oxidised pool (rev-vitc-crc).",
+    "src": [
+     "rev-vitc-crc"
+    ]
+   },
+   "next": [
+    "blood"
+   ],
+   "cards": [
+    "dehydroascorbic-acid",
+    "glut1-glut3",
+    "svct2"
+   ],
+   "scene": {
+    "caption": "A gut cell. Ascorbate is held inside; DHA arrives by the glucose carriers and is reduced.",
+    "actors": [
+     {
+      "name": "DHA",
+      "shape": "oxidised molecule",
+      "size_nm": "open",
+      "count_relative": "a share of the pool",
+      "motion": "enters through GLUT1/GLUT3"
+     },
+     {
+      "name": "GLUT1 / GLUT3",
+      "shape": "glucose carrier",
+      "size_nm": "open",
+      "count_relative": "many",
+      "motion": "carries DHA as well as glucose"
+     }
+    ],
+    "events": [
+     "DHA in through glucose carriers",
+     "Reduced back inside"
+    ]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: a plateau, not a rising tank",
+   "line": "Vitamin C rises in blood to a plateau after a few daily doses. Tissues take it up according to need.",
+   "form": "Plasma ascorbate, reaching a plateau near 70–80 μM (rev-vitc).",
+   "movers": [
+    {
+     "name": "SVCT2 in tissues",
+     "gene": "SLC23A2",
+     "card": "svct2"
+    }
+   ],
+   "control": [
+    "Tissue concentrations differ more than 100-fold (rev-vitc)."
+   ],
+   "fraction": {
+    "text": "Oral doses above 400 mg/day yield only modest increases in plasma ascorbate.",
+    "src": [
+     "rev-vitc"
+    ]
+   },
+   "next": [
+    "kidney"
+   ],
+   "cards": [
+    "plasma-plateau",
+    "tissue-saturation"
+   ],
+   "scene": {
+    "caption": "Blood plasma: a level that stops rising; cells take what they need.",
+    "actors": [
+     {
+      "name": "plasma ascorbate",
+      "shape": "molecule",
+      "size_nm": "open",
+      "count_relative": "rises to a plateau",
+      "motion": "circulates"
+     },
+     {
+      "name": "tissue cells",
+      "shape": "cells",
+      "size_nm": "open",
+      "count_relative": "many",
+      "motion": "take up by need"
+     }
+    ],
+    "events": [
+     "Plateau at a few daily doses",
+     "Tissues take up by need"
+    ]
+   }
+  },
+  {
+   "id": "kidney",
+   "title": "Kidney: SVCT1 takes back what is needed, and the rest goes out",
+   "line": "Above the renal threshold the kidney lets the excess go into urine.",
+   "form": "Filtrate in the tubule; SVCT1 reclaims ascorbate below the threshold.",
+   "movers": [
+    {
+     "name": "SVCT1 in the proximal tubule",
+     "gene": "SLC23A1",
+     "card": "svct1"
+    }
+   ],
+   "control": [
+    "Below about 70–100 µmol/L plasma the kidney reclaims ascorbate; above it, excess goes into urine (rev-vitc)."
+   ],
+   "fraction": {
+    "text": "After 400 mg of vitamin C, between 56% and 80% of the dose was excreted in urine (rev-vitc, one depletion-repletion study).",
+    "src": [
+     "rev-vitc"
+    ]
+   },
+   "next": [],
+   "cards": [
+    "renal-threshold",
+    "ascorbate-urine"
+   ],
+   "scene": {
+    "caption": "A nephron: the filter reclaims vitamin C up to the threshold, then lets the excess out.",
+    "actors": [
+     {
+      "name": "ascorbate in filtrate",
+      "shape": "molecule",
+      "size_nm": "open",
+      "count_relative": "the filtered load",
+      "motion": "reclaimed by SVCT1 or passed"
+     }
+    ],
+    "events": [
+     "Below threshold: reclaimed",
+     "Above threshold: urine"
+    ]
+   }
+  }
+ ],
+ "flips": [
+  {
+   "guess": "A 1 gram vitamin C tablet gives you the full gram.",
+   "answer": "Less than half, on the Office of Dietary Supplements figure: above 1 g a day absorption falls to less than 50%. The rest is excreted in urine.",
+   "card": "saturation-curve"
+  },
+  {
+   "guess": "Vitamin C is stored in the body like fat, so you can bank it.",
+   "answer": "It is water-soluble and is not stored extensively in the body (rev-vitc). The tissues take what they need and the kidney lets out the rest.",
+   "card": "vitamin-c"
+  },
+  {
+   "guess": "The sugar carrier cannot touch vitamin C.",
+   "answer": "Its oxidised partner DHA goes in through GLUT1 and GLUT3, the glucose carriers, and is turned back into vitamin C inside.",
+   "card": "glut1-glut3"
+  }
+ ],
+ "ledger_amounts": [
+  {
+   "a": "Absorption fractions from the Office of Dietary Supplements (70–90% at 30–180 mg; under 50% above 1 g)",
+   "alternative": "Review figure: up to 90% at 30–180 mg; under 50% beyond 1000 mg/day (rev-vitc)",
+   "effect": "The two agree at the threshold of 1 g; no change to the story."
+  },
+  {
+   "a": "Renal threshold about 70–100 µmol/L (rev-vitc)",
+   "alternative": "Plasma plateau 70–80 µM in the same review",
+   "effect": "Threshold and plateau are close; the story is the same."
+  },
+  {
+   "a": "Dose figures in a review, not a single trial",
+   "alternative": "The depletion-repletion study the review cites",
+   "effect": "Excretion numbers come from one study cited second-hand; open until read at primary level."
+  }
+ ],
+ "card_ids_needed": [
+  "vitamin-c",
+  "vitamin-c-forms",
+  "dehydroascorbic-acid",
+  "svct1",
+  "sodium-gradient",
+  "svct2",
+  "glut1-glut3",
+  "saturation-curve",
+  "plasma-plateau",
+  "tissue-saturation",
+  "renal-threshold",
+  "ascorbate-urine"
+ ],
+ "open": [
+  "Location of SVCT1 on the gut cell: the review says the distal ileum; not checked against a primary paper.",
+  "SVCT2 role in moving vitamin C from gut cell to blood: not established in our reads.",
+  "Serving amounts (USDA food records) for vitamin C: not computed in this pass.",
+  "Structure of SVCT2: UniProt lists none.",
+  "Liposomal and slow-release forms: review says advantage inconsistent; not verified.",
+  "Relation to relish-dynamics trajectories: none yet."
+ ]
+}

@@ -10,6 +10,7 @@ import SiteFooter from "../ui/SiteFooter.jsx";
 import { W, WorldIcon } from "../ui/world.jsx";
 import { NUTRIENTS, coverage } from "../atlas/planner/engine";
 import { PRESETS, usePlanState, usePlanModel, KEY_TO_ID } from "../atlas/planner/planStore";
+import { checkLine, mergeChecks } from "../lib/labelCheck.js";
 import { PATTERNS, GOALS, gapNotes, planner, resolvePlannerRefs } from "../atlas/planner/plannerData";
 import PlateChart from "./PlateChart.jsx";
 import "./plate.css";
@@ -99,7 +100,7 @@ function Insights({ s, t, plan, items, monthAvg, onMore }) {
         {first && (
           <li>
             <b><W real={`Cook first, week 1, ${first.cookDay}:`} cozy={`Start here, week 1, ${first.cookDay}:`} /></b>{" "}
-            {first.dishes.map((d) => d.name).join(", ")}{first.addons.length > 0 ? `, plus ${first.addons.map((a) => a.name).join(" and ")} each day` : ""}.{" "}
+            {first.dishes.map((d) => d.name).join(", ")}{first.addons.length > 0 ? `, plus ${first.addons.map((a) => a.name).join(" and ")} each day` : ""}. {checkLine(mergeChecks([...first.dishes, ...first.addons]))}{" "}
             <button type="button" className="pl-link" onClick={onMore}><W real="Recipes and shopping list" cozy="Show me the recipes" /> →</button>
           </li>
         )}

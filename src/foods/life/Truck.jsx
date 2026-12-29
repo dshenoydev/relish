@@ -32,8 +32,8 @@ export default function Truck({ truck }) {
           <div className="lf-stack" role="img" data-no-zoom aria-label={`Driving ${Math.round(drive)} litres, cooling ${Math.round(cool)} litres`}>
             <span style={{ flexGrow: drive }} /><span style={{ flexGrow: cool }} />
           </div>
-          <p className="lf-small"><span className="lf-key is-drive">driving {Math.round(drive)} L</span><span className="lf-key is-cool">cooling {Math.round(cool)} L</span>
-            <span><b>{(total / v.load_t).toFixed(1)} L</b> for each tonne of apples, over {hours.toFixed(0)} hours each way</span></p>
+          <p className="lf-small"><span className="lf-key is-drive">driving {Math.round(drive)} L</span> <span className="lf-key is-cool">cooling {Math.round(cool)} L</span>{" "}
+            <span><b>{(total / v.load_t).toFixed(1)} L</b> for each tonne of {truck.load_word || "apples"}, over {hours.toFixed(0)} hours each way</span></p>
         </>
       )}
       <div className="lf-sliders">

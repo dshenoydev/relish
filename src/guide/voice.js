@@ -109,7 +109,7 @@ export function speak(text, { voices = [], onstart, onend, onword, calm = false,
     const u = new SpeechSynthesisUtterance(text);
     const v = chosen(voices.length ? voices : ss.getVoices());
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = pageLang();
-    u.rate = savedRate() * (calm ? 0.92 : 1);
+    u.rate = savedRate() * (calm ? 0.88 : 0.94);
     u.onstart = () => onstart?.();
     u.onboundary = (e) => { if (e.name === "word" || e.name === undefined) onword?.(e.charIndex, e.charLength || (text.slice(e.charIndex).match(/^\S+/) || [""])[0].length); };
     u.onend = u.onerror = done;
@@ -121,7 +121,7 @@ export function speak(text, { voices = [], onstart, onend, onword, calm = false,
       url = await clipUrl(page, text);
       if (stopped) { if (url) URL.revokeObjectURL(url); return; }
       if (url) {
-        audio = new Audio(url); audio.playbackRate = savedRate() * (calm ? 0.92 : 1);
+        audio = new Audio(url); audio.playbackRate = savedRate() * (calm ? 0.88 : 0.94);
         const words = [...text.matchAll(/\S+/g)].map((m) => [m.index, m[0].length]); let last = -1;
         const tick = () => {                      // no word marks in a recording: light words in proportion to the time
           if (stopped || ended || !audio.duration) { raf = requestAnimationFrame(tick); return; }

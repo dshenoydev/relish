@@ -180,7 +180,8 @@ function Layers({ n, focus }) {
 function Deep({ n }) {
   const d = n.deep, refs = n.refs;
   const T = (text, ids) => <Pcts text={text} refs={cited(ids, refs)} />;
-  const P = ({ text, ids }) => (text ? <p>{T(text, ids)} <Sup ids={ids} refs={refs} /></p> : null);
+  // a blank line in the text starts a new paragraph (keeps long bodies under the 80-word paragraph rule)
+  const P = ({ text, ids }) => (text ? <>{String(text).split("\n\n").map((t, i, a) => <p key={i}>{T(t, ids)}{i === a.length - 1 && <> <Sup ids={ids} refs={refs} /></>}</p>)}</> : null);
   return (
     <Fold id="deep" icon="book" title={{ real: "Deep dive: the full atlas entry", cozy: "The nerdy deep dive" }}>
       <div className="np-deep">

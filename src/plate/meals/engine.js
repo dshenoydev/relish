@@ -10,6 +10,7 @@ import { barred, patternOk, DV } from "./rules.js";
 import { food, totals } from "../build/lib.js";
 import { itemsOf } from "./rules.js";
 import PICS from "./dish-pics.json";
+import { dishBand, needsOf } from "./costs.js";
 
 export const SLOTS = ["b", "l", "d", "s", "k"];
 const DAY_NAME = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -45,12 +46,14 @@ export const poolFor = (slot, prefs) => DISHES.filter((d) => eligible(d, slot, p
 const nutrientsOf = (dish) => totals(itemsOf(dish));
 const NAMES = Object.fromEntries(Object.entries(DV).map(([k, d]) => [k, d.label.toLowerCase()]));
 const WEEK_KEYS = ["protein", "fiber", "iron", "calcium", "magnesium", "potassium", "folate", "vitaminC", "vitaminA"];
+// "choose for me" also watches these, because they are the ones typical dal-and-rice weeks tend to run low on (see gaps.json)
+const GAP_KEYS = ["zinc", "vitaminB12", "vitaminD"];
 
 /** Running shares of a daily value across the days already planned this week (average per day). */
-function weekShare(days, i) {
-  const start = i - (i % 7), acc = Object.fromEntries(WEEK_KEYS.map((k) => [k, 0]));
+function weekShare(days, i, keys = WEEK_KEYS) {
+  const start = i - (i % 7), acc = Object.fromEntries(keys.map((k) => [k, 0]));
   let n = 0;
-  for (let j = start; j < i; j++) { n++; for (const c of Object.values(days[j].meals)) if (c?.dish && c.cook !== "leftover" || c?.cook === "leftover") { const t = nutrientsOf(dishById[c.dish]); for (const k of WEEK_KEYS) acc[k] += (t[k] || 0) / DV[k].v; } }
+  for (let j = start; j < i; j++) { n++; for (const c of Object.values(days[j].meals)) if (c?.dish && c.cook !== "leftover" || c?.cook === "leftover") { const t = nutrientsOf(dishById[c.dish]); for (const k of keys) acc[k] += (t[k] || 0) / DV[k].v; } }
   return { acc, n };
 }
 
@@ -64,13 +67,18 @@ function pick(slot, i, ctx) {
   let fresh = pool.filter((d) => !recent.has(d.id));
   if (!fresh.length) fresh = pool.filter((d) => !avoid.includes(d.id));
   if (!fresh.length) fresh = pool;
-  const { acc, n } = weekShare(days, i);
+  const keys = prefs.lean ? [...WEEK_KEYS, ...GAP_KEYS] : WEEK_KEYS;
+  const { acc, n } = weekShare(days, i, keys);
   // the nutrient this week has been shortest on (lowest average share so far)
-  const short = n >= 2 ? WEEK_KEYS.map((k) => [k, acc[k] / n]).sort((a, b) => a[1] - b[1])[0][0] : null;
+  const short = n >= 2 ? keys.map((k) => [k, acc[k] / n]).sort((a, b) => a[1] - b[1])[0][0] : null;
   const likes = new Set(prefs.cuisines || []), flav = new Set(prefs.flavours || []);
   let best = null, bs = -1, why = "";
   for (const d of fresh) {
     let sc = 1 + rand() * 1.4 + (PICS[d.id] ? 0.45 : 0);   // a dish with a picture is a little more likely until every dish has one
+    // choose-for-me answers: a lean toward one cuisine family, a cost band, and where the reader shops (all soft nudges, never a hard rule)
+    if (prefs.lean) { const home = d.cu.includes(prefs.lean); sc += home ? 1.1 : (prefs.openness ?? 0.5) * 0.8; }
+    if (prefs.budget === "lean") sc -= (dishBand(d) - 1) * 0.9; else if (prefs.budget === "mid") sc -= Math.max(0, dishBand(d) - 2) * 0.7;
+    if (prefs.shops?.length) { const n = needsOf(d); const sa = prefs.shops.includes("sa"), spec = prefs.shops.includes("spec"); if (!sa) sc -= n.sa.length * 0.5; if (!spec) sc -= n.spec.length * 0.5; }
     const cm = d.cu.filter((c) => likes.has(c));
     if (cm.length) sc += 1.6; else if (likes.size && !prefs.surprise) sc -= 0.6;
     for (const f of d.fl) if (flav.has(f)) sc += 0.35;

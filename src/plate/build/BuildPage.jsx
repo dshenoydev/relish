@@ -25,6 +25,7 @@ import TabIntro from "../../alive/TabIntro.jsx";
 import "./build.css";
 
 const Rotation = lazy(() => import("./Rotation.jsx"));
+const ChooseForMe = lazy(() => import("../meals/ChooseForMe.jsx"));
 
 const ENERGY_KEY = "relish-plate-energy";
 const MODE_KEY = "relish-plate-mode";
@@ -56,6 +57,8 @@ export default function BuildPage() {
         </div>
         {mode === "one" ? <OnePlate showEnergy={showEnergy} setShowEnergy={setShowEnergy} /> : (
           <Suspense fallback={<p className="bp-note" aria-busy="true">Opening the planner…</p>}>
+            <ChooseForMe onOpenMonth={() => { setMode("one"); setTimeout(() => window.dispatchEvent(new Event("relish-showme")), 350); }} />
+            <h2 className="rt-h2 bp-own"><W real="Or design your own" cozy="Or plan it yourself" /></h2>
             <Rotation showEnergy={showEnergy} setShowEnergy={setShowEnergy} />
           </Suspense>
         )}

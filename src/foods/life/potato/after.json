@@ -1,0 +1,719 @@
+{
+  "id": "after",
+  "title": "From field to shelf: potatoes",
+  "line": "Lifted, the skin is healed in a warm, humid cure, washed and sorted, then held cold so the tubers stay dormant, with a sprout inhibitor where needed. Cold makes starch turn to sugar, and the truck leg is a sketch with stated assumptions.",
+  "cards": [
+    {
+      "id": "f-pot-lift",
+      "title": "Lifting: skin damage at harvest",
+      "line": "At lifting, the skin is often torn or scuffed. The tuber then has to heal the wound before it can be stored well.",
+      "more": [
+        "Potato tuber skin is often damaged during mechanical harvest or because the skin did not fully set. The 2022 periderm review says these skinning injuries are healed by a wound periderm, a new protective layer that grows under the damaged spot.",
+        "The review names mechanical harvest as a cause of skin damage. It gives no damage rate per machine, so no figure is stated here.",
+        "What we did not read: harvester types, damage per tonne, and how long tubers sit in the field before lifting. These were not in the sources opened."
+      ],
+      "facts": [
+        {
+          "k": "Skin injuries at harvest",
+          "v": "often from mechanical harvest or an incomplete skin set; healed by a wound periderm",
+          "src": [
+            "f-p-wound22"
+          ]
+        }
+      ],
+      "src": [
+        "f-p-wound22"
+      ],
+      "links": [
+        "f-pot-cure",
+        "f-pot-pack"
+      ]
+    },
+    {
+      "id": "f-pot-cure",
+      "title": "Curing: a new skin in 10 to 12 days",
+      "line": "Curing is a warm, humid hold after harvest. Inside it the tuber lays down suberin, a waxy polyester, under the wound, and the skin may take about 10 to 12 days to seal at 12 °C.",
+      "more": [
+        "The wound periderm is built from suberin: a polyester of aromatic and aliphatic chains, cross-linked by glycerol, laid down on the walls of the outer cells. The 2022 review says suberized cells are filled with air, which insulates them, and the suberized walls keep out microbes.",
+        "Healing is set by temperature and oxygen. The review says periderm forms fastest near 20 to 25 °C, slows at 10 to 15 °C, and stops at 35 °C. Low oxygen at or below 1% inhibits it when the store is at 15 °C or warmer.",
+        "In a 2025 cultivar study, tubers were healed at 12 °C and 95% relative humidity (the air holds almost all the water it can). The study says suberization may take 10 to 12 days at 12 °C. In the lab, one cultivar resisted drying more, and that tracked with an earlier rise in feruloyl transferase, an enzyme that builds suberin and wax."
+      ],
+      "facts": [
+        {
+          "k": "Wound healing time at 12 °C, 95% relative humidity",
+          "v": "about 10 to 12 days (the study's general statement)",
+          "src": [
+            "f-p-wound25"
+          ]
+        },
+        {
+          "k": "Periderm formation by temperature",
+          "v": "fastest at about 20 to 25 °C; slower at 10 to 15 °C; inhibited at 35 °C",
+          "src": [
+            "f-p-wound22"
+          ]
+        },
+        {
+          "k": "Oxygen that inhibits healing",
+          "v": "1% or lower when stored at 15 °C or above",
+          "src": [
+            "f-p-wound22"
+          ]
+        }
+      ],
+      "src": [
+        "f-p-wound22",
+        "f-p-wound25"
+      ],
+      "links": [
+        "f-pot-lift",
+        "f-pot-pack",
+        "f-pot-store"
+      ],
+      "test": {
+        "hypothesis": "Curing tubers at 12 °C and 95% humidity for 10 to 12 days forms a suberized skin that cuts water loss in a desiccation test, compared with uncured tubers.",
+        "procedure": "Cut tuber discs from one lot. Hold one set uncured (0 days), and cure others at 12 °C and 95% relative humidity for 2, 4, 8 and 12 days. Put each set through a fixed hot-air drying step (42 °C for 80 minutes) and weigh the fresh-weight loss at set intervals.",
+        "controls": {
+          "untreated": {
+            "what": "Discs cut and held uncured for zero days.",
+            "why": "It is the no-healing reference; any drop in water loss after curing is measured against it."
+          },
+          "negative": {
+            "what": "Discs held at 12 °C with no humidity control (drier air).",
+            "why": "Dry air should not seal the skin; if it does, the seal comes from something other than curing."
+          },
+          "positive": {
+            "what": "A cultivar already known to heal quickly, cured in the same run.",
+            "why": "It shows the test can detect fast healing; if it fails, a flat result says nothing about the cure."
+          }
+        },
+        "readout": "Fresh-weight loss (percent) over 80 minutes of hot-air drying, per cure length.",
+        "ifRight": "Water loss falls as the cure gets longer, levelling out near 10 to 12 days.",
+        "ifWrong": "Water loss does not change with cure length, so the cure is not sealing the skin under these conditions.",
+        "cost": "Potato tubers, a warm humid room, a drying oven and a balance; about two weeks for one run. Not a home test."
+      }
+    },
+    {
+      "id": "f-pot-pack",
+      "title": "The packhouse: destoning, washing, sorting",
+      "line": "Tubers are destoned and washed on arrival, then sorted. The grading rules that decide what passes were not read.",
+      "more": [
+        "A US life-cycle protocol for processed potatoes describes the processor gate: the raw potatoes are handled, then destoning (removing stones and clods) and washing take place, before the tubers go to the peeler. This is a processing plant, not a fresh-table packhouse.",
+        "The same protocol assumes raw potatoes are held at the processor in a refrigerated store. It does not give washing water use or sorting rules.",
+        "Grading (size, skin, defects) and the US grade standard were not read. The USDA page returned a 403 error, which is a wall, so it is listed as unread."
+      ],
+      "facts": [
+        {
+          "k": "Processor handling steps",
+          "v": "destoning and washing on arrival, then to the peeler",
+          "src": [
+            "f-p-lca"
+          ]
+        },
+        {
+          "k": "Raw potatoes at the processor",
+          "v": "held in a refrigerated store (assumed in the model)",
+          "src": [
+            "f-p-lca"
+          ]
+        }
+      ],
+      "src": [
+        "f-p-lca"
+      ],
+      "links": [
+        "f-pot-cure",
+        "f-pot-store",
+        "f-pot-truck"
+      ]
+    },
+    {
+      "id": "f-pot-store",
+      "title": "Cold storage: temperature sets the goal",
+      "line": "Storage temperature depends on the end use. Ware tubers for chips and other high-temperature processing are kept above 8 °C to avoid sugar build-up; table and seed stock are kept cooler, under 7 °C.",
+      "more": [
+        "Dormancy is a resting state the tuber stays in after harvest. A 2026 review calls the resting state under cool storage 'store quiescence' (processing tubers, above 8 °C) and under cold storage 'chilling response' (table and seed tubers, under 7 °C). The two differ in what the tuber does.",
+        "Processing tubers are kept above 8 °C because cold makes sugars build up, which lowers chip and fry quality. The review says seed tubers are held at 3 to 4 °C, where sugar build-up is not the concern.",
+        "These two bands are the review's working definition from its figure, not one national standard. No single US table-potato temperature was read."
+      ],
+      "facts": [
+        {
+          "k": "Store quiescence (processing tubers)",
+          "v": "above 8 °C",
+          "src": [
+            "f-p-dorm26"
+          ]
+        },
+        {
+          "k": "Chilling response (table and seed tubers)",
+          "v": "under 7 °C",
+          "src": [
+            "f-p-dorm26"
+          ]
+        },
+        {
+          "k": "Seed tuber storage",
+          "v": "3 to 4 °C",
+          "src": [
+            "f-p-dorm26"
+          ]
+        }
+      ],
+      "src": [
+        "f-p-dorm26"
+      ],
+      "links": [
+        "f-pot-sweet",
+        "f-pot-sprout",
+        "f-pot-truck"
+      ]
+    },
+    {
+      "id": "f-pot-sweet",
+      "title": "Cold-induced sweetening: why cold makes sugar",
+      "line": "Cold turns starch into sugar. Starch is broken down by enzymes called beta-amylases, and sucrose is split by invertase, so glucose and fructose build up. In fried potatoes these sugars brown and form acrylamide.",
+      "more": [
+        "Starch is a long chain of glucose units. Beta-amylase enzymes cut it into smaller sugars, and invertase splits sucrose into glucose and fructose. The 2025 study reports that cold storage raises the genes for these enzymes (StBAM1, StBAM9, StVInv) and lowers starch-making genes.",
+        "The result is more reducing sugars, which are glucose and fructose (sugars that can donate electrons to other molecules). When such a potato is fried, those sugars react with the amino acid asparagine in the Maillard reaction, the browning chemistry that forms acrylamide, a compound that forms during high-temperature processing.",
+        "The 2025 study stored the cultivar Netherlands No. 15 at about 4 °C and at 20 °C for up to 15 days. The 2026 review says the same cold sweetening is the reason processors keep ware tubers above 8 °C."
+      ],
+      "facts": [
+        {
+          "k": "Cold storage effect on reducing sugars",
+          "v": "a marked increase during cold storage at about 4 °C (cultivar Netherlands No. 15)",
+          "src": [
+            "f-p-cis25"
+          ]
+        },
+        {
+          "k": "Acrylamide main route in potato",
+          "v": "asparagine and reducing sugars, through the Maillard reaction",
+          "src": [
+            "f-p-acryl26"
+          ]
+        }
+      ],
+      "src": [
+        "f-p-cis25",
+        "f-p-dorm26",
+        "f-p-acryl26"
+      ],
+      "links": [
+        "f-pot-store",
+        "f-pot-sprout"
+      ],
+      "test": {
+        "hypothesis": "Storing tubers at about 4 °C raises reducing sugars and acrylamide after frying, compared with storage at 8 °C or above.",
+        "procedure": "Store one lot at 4 °C and one at 8 °C in the dark for 0, 5, 10 and 15 days. Measure reducing sugars in each sample and fry slices at a fixed temperature and time, then measure acrylamide by a validated method.",
+        "controls": {
+          "untreated": {
+            "what": "Tubers held at 8 °C, the processing reference, measured at each time.",
+            "why": "It shows the sugar level that processors already accept; the 4 °C result is read against it."
+          },
+          "negative": {
+            "what": "Tubers at 20 °C for the same days.",
+            "why": "The warm room should show little sugar build-up. If it does, the rise is not cold-specific."
+          },
+          "positive": {
+            "what": "A reference sample of known reducing sugar content, measured in the same run.",
+            "why": "It checks that the sugar assay works; if the reference drifts, the sugar numbers are not usable."
+          }
+        },
+        "readout": "Reducing sugars (grams per 100 grams fresh weight) and acrylamide (micrograms per kilogram) in fried slices, per storage day and temperature.",
+        "ifRight": "Reducing sugars and acrylamide rise over days at 4 °C more than at 8 °C or 20 °C.",
+        "ifWrong": "The 4 °C and 8 °C lots match, so cold does not drive sugar build-up in this cultivar at these times.",
+        "cost": "A few kilograms of tubers, a cold room, fryer and a mass-spectrometry lab for acrylamide; about four weeks. Not a home test."
+      }
+    },
+    {
+      "id": "f-pot-sprout",
+      "title": "Sprout control: CIPC, DMN and ethylene",
+      "line": "Sprouts are controlled in store. CIPC was the long-used inhibitor, banned in the EU in 2019; 1,4-dimethylnaphthalene (DMN) is a sprout suppressant in use; ethylene also holds sprouts back but can add sugar.",
+      "more": [
+        "A sprout is a bud that breaks out of dormancy and grows a shoot. General background, not from a source read: sprouts use the tuber's stored starch and water, so a sprouted tuber shrinks and softens.",
+        "The 2026 endodormancy review says CIPC (chlorpropham) was historically used because it was cheap and effective, and that the EU banned it in 2019. DMN, a naphthalene compound, appears to hold the meristem (the growing bud tissue) in the G1/S phase, the step before DNA copying, by blocking cyclin-CDK activity.",
+        "The same review says 1-MCP (1-methylcyclopropene) mitigated ethylene-induced sweetening whilst largely preserving ethylene-mediated sprout suppression. The US label status of CIPC, DMN and spearmint oil was not read in this pass."
+      ],
+      "facts": [
+        {
+          "k": "CIPC (chlorpropham) status",
+          "v": "historically used; banned in the EU in 2019",
+          "src": [
+            "f-p-endo26"
+          ]
+        },
+        {
+          "k": "DMN mechanism (review's words)",
+          "v": "keeps meristem cells in G1/S arrest, likely by blocking cyclin-CDK activity",
+          "src": [
+            "f-p-endo26"
+          ]
+        },
+        {
+          "k": "Ethylene and sweetening",
+          "v": "1-MCP mitigated ethylene-induced sweetening and largely preserved ethylene-mediated sprout suppression",
+          "src": [
+            "f-p-endo26"
+          ]
+        }
+      ],
+      "src": [
+        "f-p-endo26"
+      ],
+      "links": [
+        "f-pot-store",
+        "f-pot-sweet"
+      ]
+    },
+    {
+      "id": "f-pot-truck",
+      "title": "The truck leg",
+      "line": "The US potato leg is modelled at 1,200 km from processor to retail. We use it as the default, with the borrowed truck values marked.",
+      "more": [
+        "The US life-cycle protocol assumes the processor-to-retail leg is 1,200 km, and that the farm-to-processor leg averages 267 km. Both are model assumptions, not measured distances.",
+        "A 2001 Iowa study measured produce trucks arriving in Chicago in 1998 at an average of 1,518 miles (2,443 km). A semitrailer of produce carried 38,000 lb (17.24 tonnes) and used one gallon per 6.1 miles.",
+        "Truck speed and fuel economy come from ATRI, a US trucking research body: 6.9 mpg for the 70,000 to 80,000 lb class (2023) and a 2023 average speed of 40.20 mph. These are general trucking, not potato, so they are marked BORROWED."
+      ],
+      "facts": [
+        {
+          "k": "Processor-to-retail leg, US potato LCA",
+          "v": "1,200 km (assumed in the model)",
+          "src": [
+            "f-p-lca"
+          ]
+        },
+        {
+          "k": "Produce arriving by truck in Chicago, 1998",
+          "v": "1,518 miles on average",
+          "src": [
+            "f-p-pirog"
+          ]
+        },
+        {
+          "k": "Produce load on a semitrailer, as modelled",
+          "v": "38,000 lb (17.24 tonnes)",
+          "src": [
+            "f-p-pirog"
+          ]
+        },
+        {
+          "k": "Truck fuel economy, 70,000 to 80,000 lb class, 2023",
+          "v": "6.9 miles per US gallon",
+          "src": [
+            "f-p-atri"
+          ]
+        },
+        {
+          "k": "Average truck speed, 2023",
+          "v": "40.20 miles per hour",
+          "src": [
+            "f-p-atri"
+          ]
+        }
+      ],
+      "src": [
+        "f-p-lca",
+        "f-p-pirog",
+        "f-p-atri",
+        "f-p-nyserda"
+      ],
+      "links": [
+        "f-pot-fuel",
+        "f-pot-store",
+        "f-pot-shelf"
+      ]
+    },
+    {
+      "id": "f-pot-fuel",
+      "title": "How much diesel for the truck?",
+      "line": "On the default leg, about 458 litres of diesel: about 409 to drive and about 49 to cool, roughly 27 litres per tonne. The cooling rate is unverified.",
+      "more": [
+        "Driving diesel is the distance in miles divided by miles per gallon, then times 3.785 litres per gallon: 1,200 km is 745.6 miles, which at 6.9 mpg is about 108 gallons, or about 409 litres.",
+        "Cooling diesel is the hours on the road times the transport refrigeration unit (TRU, the small diesel-run cooler on a reefer trailer). At 64.7 km/h the 1,200 km takes about 18.5 hours, and at 2.65 litres per hour that is about 49 litres.",
+        "The cooling rate is the weak link and is UNVERIFIED. Its source is not identified: the NYSERDA 2005 page we tried returned an error and was not read, and no saved record contains this number. Using the 6.1 mpg semitrailer figure from the Iowa study instead of 6.9 raises driving diesel to about 463 litres."
+      ],
+      "facts": [
+        {
+          "k": "Default diesel, potato leg (computed)",
+          "v": "about 458 litres in total, about 27 litres per tonne (the total depends on the unverified cooling rate)",
+          "src": [
+            "f-p-lca",
+            "f-p-pirog",
+            "f-p-atri"
+          ]
+        }
+      ],
+      "src": [
+        "f-p-lca",
+        "f-p-pirog",
+        "f-p-atri",
+        "f-p-nyserda"
+      ],
+      "links": [
+        "f-pot-truck",
+        "f-pot-shelf"
+      ]
+    },
+    {
+      "id": "f-pot-shelf",
+      "title": "On the shelf",
+      "line": "From the distribution centre to the store, the shelf stage was not read for potatoes.",
+      "more": [
+        "After the truck, potatoes go to a distribution centre and then to a store. How long they wait, and whether the display is cooled, was not read for potatoes in this pass.",
+        "Light exposure on the shelf (greening) was not read in the sources opened here, so this page does not say how it changes quality."
+      ],
+      "facts": [],
+      "src": [],
+      "links": [
+        "f-pot-truck",
+        "f-pot-store"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "lift",
+      "title": "Lift",
+      "line": "Tubers are dug up; the skin is often scuffed, and healing starts.",
+      "card": "f-pot-lift",
+      "days": "not timed in our sources"
+    },
+    {
+      "id": "cure",
+      "title": "Cure the skin",
+      "line": "A warm, humid hold; suberin seals the wound.",
+      "card": "f-pot-cure",
+      "days": "about 10 to 12 days at 12 °C"
+    },
+    {
+      "id": "pack",
+      "title": "Destone, wash, sort",
+      "line": "Destoning and washing on arrival, then sorting; grading rules not read.",
+      "card": "f-pot-pack",
+      "days": "not timed in our sources"
+    },
+    {
+      "id": "store",
+      "title": "Cold store",
+      "line": "Above 8 °C for processing tubers; under 7 °C for table stock.",
+      "card": "f-pot-store",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "sprout",
+      "title": "Sprout control",
+      "line": "CIPC is banned in the EU; DMN and ethylene are the named alternatives.",
+      "card": "f-pot-sprout",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "truck",
+      "title": "Refrigerated truck",
+      "line": "A semitrailer carries about 17.24 tonnes of produce (all-produce figure, borrowed); the default model drives 1,200 km.",
+      "card": "f-pot-truck",
+      "days": "about 18.5 hours of driving on the default leg"
+    },
+    {
+      "id": "shop",
+      "title": "Shop shelf",
+      "line": "Distribution centre, then store.",
+      "card": "f-pot-shelf",
+      "days": "not stated in our sources"
+    }
+  ],
+  "truck": {
+    "inputs": [
+      {
+        "id": "distance_km",
+        "label": "One-way distance: 1,200 km = 746 miles, processor to retail (US potato LCA assumption, not measured; the Iowa 1998 Chicago average was 1,518 miles)",
+        "value": 1200,
+        "unit": "km",
+        "min": 160,
+        "max": 5000,
+        "src": [
+          "f-p-lca"
+        ]
+      },
+      {
+        "id": "load_t",
+        "label": "Load: 17.24 tonnes (38,000 lb) per semitrailer of produce (BORROWED: all-produce study, not potato)",
+        "value": 17.24,
+        "unit": "tonnes",
+        "min": 1,
+        "max": 20,
+        "src": [
+          "f-p-pirog"
+        ]
+      },
+      {
+        "id": "mpg",
+        "label": "Truck fuel economy: 6.9 miles per US gallon, 70,000 to 80,000 lb class, 2023 (BORROWED: general trucking; the Iowa study's 6.1 mpg is an older semitrailer)",
+        "value": 6.9,
+        "unit": "miles per US gallon",
+        "min": 5,
+        "max": 8,
+        "src": [
+          "f-p-atri"
+        ]
+      },
+      {
+        "id": "reefer_lph",
+        "label": "Refrigeration unit fuel: 2.65 litres per hour (0.7 US gallons per hour) (UNVERIFIED and BORROWED: origin not identified; no saved record contains this rate, the NYSERDA page cited on the sources list returned an error and was not read, and no potato rate was read). The upper bound, 3.41 litres per hour (0.9 US gallons per hour), has no source and is an illustration only.",
+        "value": 2.65,
+        "unit": "litres per hour",
+        "min": 2.65,
+        "max": 3.41,
+        "src": []
+      },
+      {
+        "id": "speed_kmh",
+        "label": "Average speed: 64.7 km/h = 40.20 mph, 2023, a GPS-derived average speed from the U.S. Bureau of Transportation Statistics, as the passage read describes it (BORROWED: general trucking; whether traffic is included was not read)",
+        "value": 64.7,
+        "unit": "km per hour",
+        "min": 40,
+        "max": 100,
+        "src": [
+          "f-p-atri"
+        ]
+      }
+    ],
+    "formula": "Driving litres = distance_km / 1.609344 / mpg x 3.785411784. Cooling litres = distance_km / speed_kmh x reefer_lph. Total litres = driving + cooling. Per tonne of load = total / load_t. Default: 409 + 49 = about 458 litres; 458 / 17.24 = about 27 litres per tonne.",
+    "assumptions": [
+      {
+        "a": "The distance is the 1,200 km processor-to-retail leg from the US potato LCA: an assumption in that model, not a measured route.",
+        "alternative": "The 1998 Chicago produce average of 1,518 miles (2,443 km), measured in the Iowa study.",
+        "effect": "At 2,443 km, driving diesel is about 833 litres and cooling about 100 litres; the total is roughly double the default."
+      },
+      {
+        "a": "The load is 17.24 tonnes, a full produce semitrailer, borrowed from an all-produce study.",
+        "alternative": "A potato load by weight from a packhouse or distributor, not read.",
+        "effect": "The total does not change with load in this formula; only the per-tonne figure does, so a half-full trailer doubles per-tonne diesel."
+      },
+      {
+        "a": "The fuel economy is 6.9 mpg, the 2023 average for the 70,000 to 80,000 lb class (general trucking).",
+        "alternative": "6.1 mpg, the heavy semitrailer rate in the Iowa study (older, 1998 to 2000 era).",
+        "effect": "Driving diesel rises from about 409 to about 463 litres."
+      },
+      {
+        "a": "The reefer rate is 2.65 litres per hour, origin not identified (no saved record contains it). No potato or table-stock rate was read.",
+        "alternative": "The upper bound in the range, 3.41 litres per hour (an unsourced illustration), or a lower rate for a warmer hold if a source is found.",
+        "effect": "Cooling diesel moves from about 49 litres to about 63 litres at 3.41 litres per hour."
+      },
+      {
+        "a": "The speed is the 2023 average of 40.20 mph (64.7 km/h), a GPS-derived average speed from the U.S. Bureau of Transportation Statistics; the passage read does not say whether traffic is included.",
+        "alternative": "A highway-only speed of about 90 km/h, which would shorten the trip and the cooling time.",
+        "effect": "Cooling diesel falls in proportion to the hours on the road."
+      },
+      {
+        "a": "The empty return trip is not counted.",
+        "alternative": "The truck drives back empty at the same fuel per mile.",
+        "effect": "Adds roughly the driving diesel again, about 409 litres."
+      },
+      {
+        "a": "The result is litres of diesel only. No carbon dioxide is computed, because the emission factor for diesel was not re-read in this pass.",
+        "alternative": "A carbon figure from a verified emission factor.",
+        "effect": "The page shows litres only until a factor is read."
+      }
+    ]
+  },
+  "terms": {
+    "periderm": "The protective skin a tuber builds under a wound or on its surface; the wound periderm is the new layer that seals a cut or scuffed spot.",
+    "suberin": "A waxy polyester in the walls of periderm cells; it is made of aromatic and aliphatic chains linked by glycerol and keeps out water and microbes.",
+    "curing": "A warm, humid hold after harvest that lets the wound periderm form.",
+    "dormancy": "A resting state in which a tuber's buds do not grow, even when conditions are right.",
+    "sprout": "A bud on a tuber that breaks out of dormancy and grows a shoot.",
+    "reducing sugars": "Glucose and fructose; sugars that can donate electrons to other molecules, and so take part in browning.",
+    "cold-induced sweetening": "The build-up of reducing sugars in a potato held at low temperature.",
+    "invertase": "An enzyme that splits sucrose into glucose and fructose.",
+    "beta-amylase": "An enzyme that cuts starch chains into smaller sugar units.",
+    "Maillard reaction": "The browning chemistry between sugars and amino acids in hot food.",
+    "acrylamide": "A compound that forms in starchy food fried or baked at high heat, through the Maillard reaction.",
+    "asparagine": "An amino acid that, with reducing sugars, forms acrylamide during high-heat cooking.",
+    "CIPC": "Chlorpropham, a sprout inhibitor used in potato stores; the EU banned it in 2019.",
+    "DMN": "1,4-dimethylnaphthalene, a sprout suppressant; it holds the bud's dividing cells in a resting step.",
+    "1-MCP": "1-methylcyclopropene, a gas that blocks the ethylene response in a store.",
+    "ethylene": "A small plant gas that signals ripening and sprouting; it can also add sugar in cold-stored potatoes.",
+    "ware tubers": "Potatoes grown for eating or processing, as opposed to seed tubers.",
+    "store quiescence": "The resting state of processing tubers in cool storage, above 8 °C.",
+    "chilling response": "The stress response of table and seed tubers in cold storage, under 7 °C.",
+    "packhouse": "The building where fruit or vegetables are washed, sorted and packed before sale.",
+    "destoning": "Removing stones and clods from the tubers as they arrive.",
+    "LCA": "Life-cycle assessment: a method that adds up the energy, fuel and emissions of each step from farm to end use.",
+    "reefer": "A refrigerated truck trailer or container.",
+    "TRU": "Transport refrigeration unit: the small diesel-run cooler on a reefer trailer.",
+    "mpg": "Miles per US gallon: how far a truck drives on one gallon of diesel.",
+    "tonne": "A metric tonne: 1,000 kilograms.",
+    "ATRI": "American Transportation Research Institute, a US trucking research body that publishes fuel economy and speed figures.",
+    "AMS": "Agricultural Marketing Service, a USDA office. Its role in US grade standards for produce is general background: the AMS page returned a 403 error and was not read.",
+    "BORROWED": "Taken from a study of a different food or of general trucking, not from potato. The page marks it on each input.",
+    "UNVERIFIED": "Carried from another record but not re-read in this pass. Treat as a hint, not a checked value.",
+    "NYSERDA": "New York State Energy Research and Development Authority, a New York State public agency.",
+    "CFR": "Code of Federal Regulations, the US rulebook."
+  },
+  "sources": {
+    "f-p-wound22": {
+      "label": "Potato Periderm Development and Tuber Skin Quality, Plants 2022, doi 10.3390/plants11162099 (PMC9415511)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9415511/",
+      "type": "paper",
+      "year": 2022,
+      "read": "PART",
+      "quote": "Potato tuber skin is often damaged during mechanical harvest or due to an incomplete skin set. These skinning injuries are healed by the development of a wound periderm."
+    },
+    "f-p-wound25": {
+      "label": "Potato (Solanum tuberosum L.) Cultivars Interact with Wound Healing Period to Modulate Sprout Emergence, Crop Stand, and Productivity, Plants 2025, doi 10.3390/plants14121830 (PMC12197256)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12197256/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "The total duration of suberization, and by extent wound healing, is dependent on temperature and genotype, which may take 10–12 days at 12 °C (95% RH)."
+    },
+    "f-p-cis25": {
+      "label": "Cui et al. 2025, Deciphering the regulatory mechanisms of potato cold-induced sweetening via integrated time-course transcriptome and metabolome analysis, Frontiers in Plant Science (PMC12037366; doi 10.3389/fpls.2025.1551265)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12037366/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "Our results reveal significant alterations in carbohydrate metabolism, with a marked increase in reducing sugars during cold storage."
+    },
+    "f-p-dorm26": {
+      "label": "Re-examining potato dormancy in the context of commercial tuber storage, Journal of Experimental Botany 2026, doi 10.1093/jxb/eraf407 (PMC12794247)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12794247/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Ecodormancy sub-divided into chilling response (winter conditions or commercial cold storage of table and seed tubers, <7°C) and store quiescence (mild autumn/fall conditions or commercial cool storage of processing tubers, >8°C)."
+    },
+    "f-p-endo26": {
+      "label": "Environmental, genetic and physiological factors governing potato endodormancy: from tuber development to endodormancy break, Frontiers in Plant Science 2026, doi 10.3389/fpls.2026.1858517 (PMC13697010)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13697010/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Historically, these traits were controlled using chlorpropham (CIPC); however, following its ban in 2019 in the European Union, research aimed at understanding and managing dormancy and sprouting has increased substantially."
+    },
+    "f-p-acryl26": {
+      "label": "Mechanism-guided mitigation of acrylamide in thermally processed foods, Frontiers in Nutrition 2026, doi 10.3389/fnut.2026.1981497 (PMC13729798)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13729798/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The reaction between asparagine and reducing sugars is the principal pathway for AA formation in potato- and cereal-based foods."
+    },
+    "f-p-lca": {
+      "label": "Protocol for life cycle assessment modeling of US fruit and vegetable supply chains: cases of processed potato and tomato products, Data in Brief 2021, doi 10.1016/j.dib.2020.106639 (PMC7749376)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7749376/",
+      "type": "paper",
+      "year": 2021,
+      "read": "PART",
+      "quote": "the first stage was the handling of the raw potato (received at processor gate), where processes such as destoning and washing take place, followed by delivering potatoes to the peeling unit."
+    },
+    "f-p-pirog": {
+      "label": "Pirog et al. 2001, Food, Fuel, and Freeways: An Iowa perspective on how far food travels, fuel usage, and greenhouse gas emissions, Leopold Center for Sustainable Agriculture (Iowa State repository, PDF)",
+      "href": "https://dr.lib.iastate.edu/entities/publication/51ef6421-3062-487f-af1a-29125328f7a5",
+      "type": "extension",
+      "year": 2001,
+      "read": "PART",
+      "quote": "Five percent of the load would be container weight, for a total produce weight per truck of 38,000 pounds. These heavy-duty trucks would use a gallon of diesel fuel for every 6.1 miles they travel."
+    },
+    "f-p-atri": {
+      "label": "American Transportation Research Institute 2024, An Analysis of the Operational Costs of Trucking: 2024 Update (2023 data), Table 18 and speed section (PDF)",
+      "href": "https://truckingresearch.org/wp-content/uploads/2024/06/ATRI-Operational-Cost-of-Trucking-06-2024.pdf",
+      "type": "dataset",
+      "year": 2024,
+      "read": "PART",
+      "quote": "The 2023 average speed was 40.20 miles per hour (MPH), approximately 0.12 MPH slower than in 2022."
+    },
+    "f-p-nyserda": {
+      "label": "NYSERDA 2005, Electric-powered trailer refrigeration unit: market study. Host returned an error when this page was fetched; NOT READ. No potato or table-stock rate was found in a primary source.",
+      "href": "https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Publications/Research/Transportation/electric-powered-trailer-refrigeration.pdf",
+      "type": "agency",
+      "year": 2005,
+      "read": "NOT READ",
+      "quote": ""
+    }
+  },
+  "unknown": [
+    "USDA potato grade standard (grading criteria for size, skin and defects): the USDA AMS page returned 403 Forbidden, a wall; not read.",
+    "Packhouse sorting, washing water use, and grading steps for fresh table potatoes (as opposed to a processing plant): not read in this pass.",
+    "Sprout inhibitor US label status for CIPC, DMN and spearmint oil, and their application rates: not read. The 2021 sprout suppressant review (PMC8624915) returned a server error.",
+    "Potato-specific reefer diesel rate: no primary source read. The value used (2.65 litres per hour) has no identified origin; the NYSERDA page returned an error and was not read.",
+    "A single cited table-potato storage temperature for the US: the sources give bands (above 8 °C for processing, under 7 °C for table and chilling response), not one figure.",
+    "Curing duration in commercial practice: the 10 to 12 day figure is from a cultivar study at 12 °C, not an industry standard.",
+    "Distribution-centre and store leg for potatoes: distance, load, store display temperature and shelf time: not read.",
+    "Greening and light exposure on the shelf: not searched in this pass.",
+    "Carbon dioxide per litre of diesel: not re-read this pass, so no carbon figure is given.",
+    "Insects, rots and pests in store (for example dry rot or tuber moth): not in scope here; not searched."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC full text read in part (grep of methods, results and discussion): PMC9415511 (2022 periderm review), PMC12197256 (2025 wound-healing cultivar study), PMC12037366 (2025 cold-induced sweetening), PMC12794247 (2026 storage dormancy review), PMC13697010 (2026 endodormancy review), PMC13729798 (2026 acrylamide review), PMC7749376 (2021 US potato LCA protocol)."
+    },
+    {
+      "kind": "papers",
+      "status": "searched",
+      "note": "Queries (open access, Europe PMC): 'potato wound healing suberization curing'; 'potato tuber sprout suppressant spearmint oil 1,4-dimethylnaphthalene CIPC storage'; 'potato cold-induced sweetening acid invertase storage temperature 8 C'; 'potato life cycle assessment storage transport diesel'; 'potato supply chain life cycle inventory refrigerated truck fuel'; 'refrigerated truck diesel consumption litres per hour transport refrigeration unit'."
+    },
+    {
+      "kind": "papers",
+      "status": "found, not opened",
+      "note": "PMC8624915, 2021 sprout suppressant review (Gumbo et al.): the Europe PMC page returned a server error; not read."
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "found, not opened",
+      "note": "USDA AMS potato grade standards (403, a wall). US EPA label records for CIPC, DMN and spearmint oil: not searched in this pass."
+    },
+    {
+      "kind": "extension",
+      "status": "not searched",
+      "note": "University potato storage and sprout-control extension guides (for example Idaho, Washington, Maine, Minnesota) were not searched in this pass; a gap for the storage bands and label status."
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "ATRI 2024 PDF read (Table 18 for 6.9 mpg; speed section for 40.20 mph). Iowa 2001 Pirog report read (produce load 38,000 lb; 6.1 mpg; 1,518 miles to Chicago). NYSERDA 2005: found, host returned an error; not read."
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
+  ]
+}

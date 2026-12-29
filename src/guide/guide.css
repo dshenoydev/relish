@@ -12,9 +12,46 @@
 [data-gd-key]:focus { outline: none; }
 [data-gd-key]:focus-visible { outline: 3px solid color-mix(in srgb, var(--rl-accent) 55%, transparent); outline-offset: 4px; border-radius: 6px; }
 /* the block in focus is lifted like a card under a lamp: the focus is obvious without making the rest unreadable */
+/* the section lifts a little while it is read: no ring, no slab. The sprite's brush (below) is the only mark. */
 [data-gd-chunk] { position: relative; z-index: 1; background-color: var(--rl-paper); border-radius: 14px;
-  box-shadow: 0 0 0 10px var(--rl-paper), 0 0 0 11px color-mix(in srgb, var(--rl-accent) 30%, transparent), 0 18px 40px -8px #0004; transition: box-shadow .25s ease; }
+  box-shadow: 0 6px 18px -14px #0005; transition: box-shadow .25s ease; }
+/* the brush stroke: one soft wash per line, behind the text (z-index -1 inside the section's stacking context) */
+:root, [data-world="real"] { --gd-mark: color-mix(in srgb, var(--rl-chart-3) 78%, var(--rl-paper)); }
+[data-world="cozy"] { --gd-mark: color-mix(in srgb, var(--rl-warm) 62%, var(--rl-paper)); }
+.gd-mark { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.gd-mark > span { will-change: transform; }
+.gd-mark > span { position: absolute; display: block; background: var(--gd-mark); }
 ::highlight(gd-say) { background-color: color-mix(in srgb, #ffd666 70%, transparent); color: var(--rl-ink); }
+
+/* the aura (src/guide/aura.js): the key words gain light, not a box. Colours come from the page; animations are transform,
+   opacity, background-position and clip-path only. Still and calm: the static glow and shadow, nothing moves. */
+:root, [data-world="real"] { --gd-aura: color-mix(in srgb, #f2b632 92%, var(--rl-paper)); --gd-aura-hi: color-mix(in srgb, #fff1b8 80%, var(--rl-paper)); --gd-aura-ink: color-mix(in srgb, var(--rl-ink) 30%, transparent); }
+[data-world="cozy"] { --gd-aura: color-mix(in srgb, var(--rl-warm) 58%, var(--rl-paper)); --gd-aura-hi: color-mix(in srgb, var(--rl-warm) 30%, var(--rl-paper)); --gd-aura-ink: color-mix(in srgb, var(--rl-ink) 26%, transparent); }
+::highlight(gd-aura) { text-shadow: 0 0 .5em var(--gd-aura), 0 0 .18em var(--gd-aura-hi); }
+/* 3D candidates for the word (29 Dec): the letters are raised by stacked shadows; the dark steps are the gold mixed with ink */
+:root[data-aura-look="depth"]::highlight(gd-aura) { text-shadow: 0 1px 0 color-mix(in srgb, var(--gd-aura) 82%, var(--rl-ink)), 0 2px 0 color-mix(in srgb, var(--gd-aura) 70%, var(--rl-ink)), 0 3px 0 color-mix(in srgb, var(--gd-aura) 58%, var(--rl-ink)), 0 4px 0 color-mix(in srgb, var(--gd-aura) 46%, var(--rl-ink)), 0 7px 10px var(--gd-aura-ink), 0 0 .5em var(--gd-aura); }
+:root[data-aura-look="emboss"]::highlight(gd-aura) { text-shadow: 0 -1px 0 var(--gd-aura-hi), 0 1px 0 color-mix(in srgb, var(--gd-aura) 55%, var(--rl-ink)), 0 2px 1px var(--gd-aura-ink), 0 0 .6em var(--gd-aura); }
+:root[data-aura-look="glow3d"]::highlight(gd-aura) { text-shadow: 0 0 .15em var(--gd-aura-hi), 0 0 .45em var(--gd-aura), 0 0 1em var(--gd-aura), 0 3px 2px var(--gd-aura-ink); }
+/* the aura is the step's indicator, so the focus ring (a box) is hidden while the aura is painted on that key */
+[data-gd-key]:has(> .gd-aura):focus-visible { outline: none; }
+.gd-aura { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.gd-aura > span { position: absolute; display: block; }
+.gd-au-glow { border-radius: 50%; background: radial-gradient(closest-side, var(--gd-aura) 0%, color-mix(in srgb, var(--gd-aura) 55%, transparent) 55%, transparent 100%); filter: blur(4px); opacity: .95; }
+.gd-au-shadow { border-radius: 40%; background: var(--gd-aura-ink); filter: blur(4px); opacity: .42; transform: translateY(3px); }
+.gd-au-sweep { border-radius: 40%; background: linear-gradient(100deg, transparent 38%, var(--gd-aura-hi) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: soft-light; opacity: 0; }
+.gd-au-mote { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--gd-aura-hi); box-shadow: 0 0 6px var(--gd-aura); opacity: 0; }
+.gd-aura.is-live .gd-au-glow { animation: gd-au-breathe 3.2s ease-in-out infinite; }
+.gd-aura.is-intro.is-lift .gd-au-shadow { animation: gd-au-rise .42s ease-out both; }
+.gd-aura.is-intro.is-lift .gd-au-sweep { animation: gd-au-sweep .85s ease-in-out both; }
+.gd-aura.is-ink.is-intro .gd-au-glow { animation: gd-au-grow .6s cubic-bezier(.2,.7,.2,1) both; }
+.gd-aura.is-ink.is-intro.is-live .gd-au-glow { animation: gd-au-grow .6s cubic-bezier(.2,.7,.2,1) both, gd-au-breathe 3.2s ease-in-out .6s infinite; }
+.gd-aura.is-ink.is-intro .gd-au-mote { animation: gd-au-mote 1.4s ease-out both; }
+@keyframes gd-au-breathe { 0%, 100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes gd-au-grow { from { clip-path: circle(0px at var(--ox) var(--oy)); } to { clip-path: circle(150% at var(--ox) var(--oy)); } }
+@keyframes gd-au-rise { from { opacity: 0; transform: translateY(-1px); } to { opacity: .42; transform: translateY(3px); } }
+@keyframes gd-au-sweep { 0% { opacity: 0; background-position: 130% 0; } 20% { opacity: .85; } 100% { opacity: 0; background-position: -30% 0; } }
+@keyframes gd-au-mote { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 30% { opacity: .95; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .gd-aura *, .gd-aura > span { animation: none !important; } .gd-aura .gd-au-mote { display: none; } }
 
 /* order: page, sprite and bubble (27-29), top banners (30-50), guide bar (1400), then an open menu or basket (1500) */
 .gd-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 28; }
@@ -25,9 +62,9 @@
 .gd-sprite.is-moving .gd-sprite-art { animation: gd-bob 2.6s ease-in-out infinite; }
 @keyframes gd-bob { 50% { transform: translateY(-3px); } }
 
-.gd-bubble { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: .5rem 2.4rem .5rem .75rem; border-radius: 14px;
-  background: var(--rl-paper); color: var(--rl-ink); border: 2px solid var(--rl-accent); box-shadow: 0 6px 18px #0002;
-  font: 500 .95rem/1.35 var(--rl-sans, system-ui), sans-serif; }
+.gd-bubble { position: absolute; left: 0; top: 0; box-sizing: border-box; padding: .5rem 2.4rem .5rem .75rem; border-radius: 18px;
+  background: var(--rl-card, var(--rl-paper)); color: var(--rl-ink); border: 1px solid color-mix(in srgb, var(--rl-ink) 12%, transparent);
+  box-shadow: 0 10px 26px -12px #0005; font: 500 .95rem/1.35 var(--rl-sans, system-ui), sans-serif; }
 .gd-bubble::before { content: ""; position: absolute; bottom: 12px; width: 12px; height: 12px; background: var(--rl-paper); transform: rotate(45deg); }
 .gd-bubble[data-side="right"]::before { left: -8px; border-left: 2px solid var(--rl-accent); border-bottom: 2px solid var(--rl-accent); }
 .gd-bubble[data-side="left"]::before { right: -8px; border-right: 2px solid var(--rl-accent); border-top: 2px solid var(--rl-accent); }
@@ -47,6 +84,9 @@
 
 /* the word the sprite lands on dips: a copy of the word laid over it (src/guide/moves.js dipWord) */
 .gd-dip { position: absolute; z-index: 27; pointer-events: none; white-space: pre; background: color-mix(in srgb, #ffd666 70%, var(--rl-paper)); transform-origin: 50% 100%; }
+.gd-pop { position: absolute; z-index: 27; pointer-events: none; white-space: pre; background: var(--gd-mark); border-radius: 4px; transform-origin: 50% 60%; }
+/* read so far: a faint underline in the mark's colour, cleared when the guide closes (Guide.jsx) */
+.gd-read { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gd-mark) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .gd-spark { position: absolute; z-index: 29; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 2px; pointer-events: none; box-shadow: 0 0 6px currentColor; }
 
 /* the look editor: opens in place above the bar */
@@ -101,6 +141,33 @@ body[data-gd-on] .calm-panel { bottom: calc(8.2rem + env(safe-area-inset-bottom,
 }
 /* pages with an "Ask" button lift the calm button (calm.css): the offer sits above it, not under it */
 @media (max-width: 700px) { body:has(.ar-launch) .gd-offer { bottom: calc(7.6rem + env(safe-area-inset-bottom, 0px)); } }
+/* Next invites a click: a soft multi-colour glow turns slowly around its edge (our own colours and CSS, no Google asset).
+   The glow is a layer under the button's fill, so the white label always sits on solid colour. Back has none. */
+@property --gd-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes gd-spin { to { --gd-spin: 360deg; } }
+.gd-bar .gd-next { position: relative; isolation: isolate; background: transparent !important; color: var(--rl-accent-ink, #fff) !important; }
+.gd-bar .gd-next::before, .gd-bar .gd-next::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.gd-bar .gd-next::before { inset: -6px; z-index: -2; filter: blur(8px) saturate(1.3); opacity: 1;
+  background: conic-gradient(from var(--gd-spin), var(--gd-aura, #f2b632), var(--rl-accent, #1f4d3c), #e0744f, #7aa6d8, var(--gd-aura, #f2b632));
+  animation: gd-spin 7s linear infinite; }
+.gd-bar .gd-next::after { z-index: -1; background: var(--rl-accent, #1f4d3c); }
+@media (prefers-reduced-motion: reduce) { .gd-bar .gd-next::before { animation: none; --gd-spin: 90deg; } }
+.gd-plus { position: fixed; z-index: 1500; pointer-events: none; font: 700 1rem/1 var(--rl-sans, system-ui), sans-serif; color: var(--rl-accent, #1f4d3c); text-shadow: 0 0 6px var(--gd-aura, #f2b632); }
+/* how to read: the title stop's four choices (each a 44px target; the chosen one is marked) */
+.gd-modes { display: grid; gap: .4rem; }
+.gd-modes .gd-bubble-say { margin-bottom: .2rem; }
+.gd-modes button { min-height: 44px; border-radius: 12px; border: 2px solid var(--rl-accent); background: var(--rl-paper); color: var(--rl-ink); font: 600 .95rem/1.2 var(--rl-sans, system-ui), sans-serif; cursor: pointer; text-align: left; padding: 0 .75rem; }
+.gd-modes button[aria-pressed="true"] { background: var(--rl-accent); color: var(--rl-accent-ink, #fff); }
+.gd-modes button:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+.gd-bubble-more { font-size: .92em; opacity: .92; margin-top: .3rem; }
+.gd-reread { min-height: 44px; margin-top: .2rem; padding: 0 .4rem; border: 0; background: none; color: var(--rl-ink); font: 600 .85rem/1.2 var(--rl-sans, system-ui), sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gd-reread:focus-visible { outline: 3px solid var(--rl-accent); outline-offset: 2px; }
+/* the hello flies in from the side with squash and overshoot, then hops twice to say hello (off under reduced motion) */
+@keyframes gd-fly { 0% { opacity: 0; transform: translateX(-115%) rotate(-10deg) scale(.7, 1.2); } 55% { opacity: 1; transform: translateX(7%) rotate(3deg) scale(1.08, .92); } 75% { transform: translateX(-2%) scale(.97, 1.04); } 100% { transform: none; } }
+@keyframes gd-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) scale(.96, 1.06); } 60% { transform: translateY(0) scale(1.1, .9); } }
+.gd-offer.is-hello { animation: gd-fly .9s .15s cubic-bezier(.2, .9, .3, 1.15) both; }
+.gd-offer.is-hello .gd-sprite { transform-origin: 50% 100%; animation: gd-hop .7s 1.2s 2 both; }
+@media (prefers-reduced-motion: reduce) { .gd-offer.is-hello, .gd-offer.is-hello .gd-sprite { animation: none !important; } }
 .gd-plain { padding: 0 .9rem; border: 1px solid color-mix(in srgb, var(--rl-ink) 35%, transparent); background: transparent; color: var(--rl-ink); }
 
 /* guide off: one small button, bottom left (the calm button owns bottom right) */
@@ -129,3 +196,13 @@ html[data-contrast="high"] [data-gd-dim], html[data-contrast="high"] [data-gd-di
 .gd-vc-seg button { min-width: 0; padding: 0 .1rem; border: 0; border-radius: 9px; color: var(--rl-ink); font-size: .82rem; }
 .gd-vc-seg button[aria-checked="true"], .gd-vc .gd-vc-hear { background: var(--rl-accent); color: var(--rl-accent-ink); }
 ::highlight(gd-word) { background-color: color-mix(in srgb, var(--rl-accent) 35%, #ffd666); color: var(--rl-ink); text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* follow-along: a still note when the guide's spot is off screen; one tap scrolls back (Guide.jsx) */
+.gd-away { position: fixed; left: 50%; transform: translateX(-50%); z-index: 1100; display: inline-flex; gap: .4rem; align-items: center; padding: .45rem .9rem; border-radius: 999px; background: var(--rl-paper); color: var(--rl-ink); border: 1px solid color-mix(in srgb, var(--rl-ink) 25%, transparent); box-shadow: 0 4px 14px color-mix(in srgb, var(--rl-ink) 14%, transparent); font: inherit; font-size: .9rem; cursor: pointer; white-space: nowrap; }
+.gd-away.is-up { top: 4.25rem; }
+.gd-away.is-down { bottom: calc(5.9rem + env(safe-area-inset-bottom, 0px)); }
+.gd-bubble.is-away { opacity: 0; pointer-events: none; transition: opacity 160ms; }
+.gd-sprite.is-tucked, .gd-bubble.is-tucked { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 150ms; }
+@media (prefers-reduced-motion: reduce) {
+.gd-sprite.is-tucked, .gd-bubble.is-tucked { transition: none; } }
+.gd-away:focus-visible { outline: 2px solid var(--rl-accent); outline-offset: 2px; }

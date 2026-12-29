@@ -25,7 +25,7 @@ export const ROUTES = {
   account: "/account", creator: "/creator", diya: "/diya", survey: "/survey",
   "home-next": "/home-next", "home-diya": "/home-diya", article: "/article", start: "/start", foods: "/foods",
   articles: "/articles", play: "/play", "certified-track": "/certified/track/nestle", "hi-survey": "/hi/survey",
-  "certified-route": "/certified/exam-facts", festivities: "/festivities/christmas",
+  "certified-route": "/certified/exam-facts", festivities: "/festivities/christmas", mysteries: "/mysteries",
 };
 const TOOLS = new Set(["plate-build", "play-game", "play", "you", "active", "atlas", "body", "survey", "account", "creator", "start", "hi-survey", "festivities"]);
 const SKIP_HEAD = /^(sources?|references|more|menu|contents|on this page|share|related)$/i;

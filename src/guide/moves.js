@@ -29,7 +29,9 @@ export function plan(from, to, ctx) {
   const bodyH = ctx.c * (ctx.m.feet - ctx.m.box[1]);
   if (!from || ctx.first) {
     // a picture just above the target (on screen once we scroll there) that the sprite can hide behind
-    const pic = ctx.pics.filter((p) => p.top < to.y + bodyH && p.top > to.y - vh * 0.7 && p.width > ctx.c * 0.8).sort((a, b) => b.top - a.top)[0];
+    // the picture must still be on screen after the scroll to the spot (the scroll target is the same one place() uses)
+    const top = Math.max(0, Math.min(to.by ?? to.y, to.y + ctx.c * ctx.m.box[1]) - Math.min(120, vh * 0.16));
+    const pic = ctx.pics.filter((p) => p.top < to.y + bodyH && p.top > to.y - vh * 0.7 && p.top > top + 70 && p.top < top + vh * 0.8 && p.width > ctx.c * 0.8).sort((a, b) => b.top - a.top)[0];
     if (pic) return { kind: "peek", pic };
     return { kind: "drop" };
   }
@@ -42,6 +44,13 @@ export function plan(from, to, ctx) {
   return { kind: "float" };
 }
 
+/** Long moves start just outside the view they travel to, so the sprite is never off screen mid-flight. */
+export function nearStart(from, to, vh) {
+  const dy = from.y - to.y;
+  if (Math.abs(dy) < vh * 0.85) return from;
+  return { ...from, y: to.y + Math.sign(dy) * vh * 0.6 };
+}
+
 /** Run a move on the sprite element `el` (absolutely placed, transform-origin set by CSS). Returns { finish, done }. */
 export function run(el, mv, from, to, ctx, onPose) {
   const anims = [];
@@ -49,7 +58,8 @@ export function run(el, mv, from, to, ctx, onPose) {
   const handle = { finish: () => anims.forEach((a) => { try { a.finish(); } catch { /* done */ } }), done: Promise.resolve() };
   el.style.transform = T(to.x, to.y);
   el.style.clipPath = "";
-  if (mv.kind === "appear") { onPose("idle"); return handle; }
+  // still / calm: nothing moves, so the landing is now (the caller waits on it, so it must be a promise)
+  if (mv.kind === "appear") { onPose("idle"); handle.landed = Promise.resolve(); return handle; }
   const sq = (x, y, sx, sy) => T(x, y, ` scale(${sx}, ${sy})`);
   const land = (d0) => [ // takeoff squash, stretch in the air, land squash, settle
     { transform: sq(to.x, to.y, 1.12, 0.86), offset: d0 },
@@ -74,7 +84,7 @@ export function run(el, mv, from, to, ctx, onPose) {
     const p = mv.pic, edge = p.top - to.y;                     // picture top in sprite-local pixels at the end spot
     const sx = Math.min(Math.max(p.left + 10, to.x), p.right - ctx.c);   // peek where the picture is
     const below = p.top - ctx.c * ctx.m.box[1] + 4;            // fully hidden: head just under the edge
-    const eyes = p.top - ctx.c * (ctx.m.box[1] + 0.22);        // up to the eyes
+    const eyes = p.top - ctx.c * (ctx.m.box[1] + 0.38);        // up to the eyes (lowered from 0.22 so the peek shows: relish-sprite, 27 Dec)
     const clip = (y) => `inset(0 0 ${Math.max(0, ctx.c - (p.top - y))}px 0)`;
     onPose("idle");
     a = add(el, [
@@ -84,7 +94,7 @@ export function run(el, mv, from, to, ctx, onPose) {
       { transform: T(sx, p.top - ctx.c * ctx.m.feet), clipPath: "inset(0 0 0 0)", offset: 0.75 },
       { transform: T((sx + to.x) / 2, Math.min(p.top - ctx.c * ctx.m.feet, to.y) - 60, " rotate(6deg)"), clipPath: "inset(0 0 0 0)", offset: 0.88 },
       { transform: T(to.x, to.y), clipPath: "inset(0 0 0 0)" },
-    ], { duration: 1900, easing: "ease-in-out" });
+    ], { duration: 2200, easing: "ease-in-out" });
     void edge;
   } else if (mv.kind === "crawl") {
     // down the left margin, small side-to-side steps, then a hop onto the word
@@ -108,6 +118,9 @@ export function run(el, mv, from, to, ctx, onPose) {
     a = add(el, frames, { duration: 1600, easing: "ease-in-out" });
   }
   handle.done = a ? a.finished.then(() => { el.style.clipPath = ""; }, () => {}) : Promise.resolve();
+  // the landing moment (relish-sprite: the word dips at keyframe 0.78 for a drop, 0.86 for a hop or a crawl)
+  const dur = a ? a.effect.getTiming().duration : 0;
+  handle.landed = a ? new Promise((r) => setTimeout(r, dur * (mv.kind === "drop" ? 0.78 : 0.86))) : Promise.resolve();
   return handle;
 }
 
@@ -149,4 +162,75 @@ export function sparkle(x, y, still, colour = "#ffd34d") {
     s.animate([{ transform: "translate(0,0) scale(.4)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) scale(1) rotate(45deg)`, opacity: 0 }],
       { duration: 700 + (i % 3) * 120, easing: "cubic-bezier(.2,.8,.3,1)" }).finished.then(() => s.remove(), () => s.remove());
   }
+}
+
+/** What each body's flourish is made of, so the burst at the end of the stroke comes from the body itself. */
+const MATERIAL = {
+  cardamom: "seed", staranise: "star", turmeric: "dot", cinnamon: "sliver", cumin: "sliver", mustard: "dot", chilli: "fleck",
+  clove: "nail", vanilla: "speck", peppercorn: "dot", laddoo: "crumb", jalebi: "drop", mochi: "puff", samosa: "tri", popcorn: "puff", pretzel: "salt",
+};
+const SHAPE_CSS = {
+  seed: "width:7px;height:3.5px;border-radius:50%",
+  star: "width:8px;height:8px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)",
+  dot: "width:4px;height:4px;border-radius:50%",
+  sliver: "width:9px;height:2px;border-radius:2px",
+  fleck: "width:5px;height:5px;border-radius:1px",
+  nail: "width:3px;height:8px;border-radius:2px",
+  speck: "width:2px;height:2px;border-radius:50%",
+  crumb: "width:4px;height:4px;border-radius:1px",
+  drop: "width:5px;height:6px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%",
+  puff: "width:8px;height:8px;border-radius:50%",
+  tri: "width:8px;height:7px;clip-path:polygon(50% 0,100% 100%,0 100%)",
+  salt: "width:4px;height:4px;border-radius:1px",
+};
+
+/** The flourish at the end of the stroke: a few pieces of the body's own material, out and down, under 500 ms. */
+export function burst(x, y, body, still, colour = "#ffd34d") {
+  if (still) return;
+  const shape = SHAPE_CSS[MATERIAL[body]] || SHAPE_CSS.dot;
+  for (let i = 0; i < 7; i++) {
+    const s = document.createElement("span");
+    s.className = "gd-spark"; s.setAttribute("aria-hidden", "true");
+    s.style.cssText += `;left:${x}px;top:${y}px;background:${colour};${shape};box-shadow:none;margin:0`;
+    document.body.appendChild(s);
+    const a = -Math.PI / 2 + (i - 3) * 0.42, d = 22 + (i % 2) * 10;
+    s.animate([{ transform: "translate(0,0) scale(.5)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 8}px) rotate(${i * 50}deg)`, opacity: 0 }],
+      { duration: 420 + (i % 3) * 30, easing: "cubic-bezier(.2,.7,.3,1)" }).finished.then(() => s.remove(), () => s.remove());
+  }
+}
+
+// a number that carries the sentence: a figure with a unit or a percentage (the first one only, once per step)
+const KEY_NUMBER = /\d[\d.,]*\s?(?:%|mg|mcg|µg|g|kg|ml|kcal|IU|hours?|minutes?|days?|weeks?|years?|times?|°C)(?![A-Za-z])/;
+
+/** Pop the one key number of a sentence: a copy of it laid over the original, grows and settles. Returns false if none. */
+export function popNumber(range, sentence, still) {
+  if (still || !range || !sentence || range.toString() !== sentence) return false;
+  const m = KEY_NUMBER.exec(sentence);
+  if (!m) return false;
+  const root = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let pos = 0, node, hit = null;
+  while ((node = walker.nextNode())) {
+    if (!range.intersectsNode(node)) continue;
+    const from = node === range.startContainer ? range.startOffset : 0;
+    const to = node === range.endContainer ? range.endOffset : node.length;
+    const text = node.data.slice(from, to);
+    const at = m.index - pos;
+    if (!hit && at >= 0 && at + m[0].length <= text.length) hit = { node, start: from + at, len: m[0].length };
+    pos += text.length;
+  }
+  if (!hit) return false;
+  const probe = document.createRange();
+  probe.setStart(hit.node, hit.start); probe.setEnd(hit.node, hit.start + hit.len);
+  const wr = probe.getBoundingClientRect();
+  if (!wr.width) return false;
+  const host = hit.node.parentElement, cs = getComputedStyle(host);
+  const s = document.createElement("span");
+  s.className = "gd-pop"; s.textContent = probe.toString(); s.setAttribute("aria-hidden", "true");
+  Object.assign(s.style, { left: `${wr.left + scrollX}px`, top: `${wr.top + scrollY}px`, width: `${wr.width}px`, height: `${wr.height}px`,
+    font: cs.font, letterSpacing: cs.letterSpacing, color: cs.color, lineHeight: `${wr.height}px` });
+  document.body.appendChild(s);
+  s.animate([{ transform: "scale(.96)" }, { transform: "scale(1.22)", offset: 0.4 }, { transform: "scale(1)" }],
+    { duration: 480, easing: "cubic-bezier(.3,.7,.3,1)" }).finished.then(() => s.remove(), () => s.remove());
+  return true;
 }

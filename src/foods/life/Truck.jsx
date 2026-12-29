@@ -3,6 +3,7 @@ import { useState } from "react";
 import { arr, num } from "./data.js";
 import { Cites } from "./Sources.jsx";
 import { Assumptions } from "./Grow.jsx";
+import { Rich } from "./Text.jsx";
 
 const KM_PER_MILE = 1.609344, L_PER_GAL = 3.785411784;
 const NEED = ["distance_km", "load_t", "mpg", "reefer_lph", "speed_kmh"];
@@ -39,7 +40,7 @@ export default function Truck({ truck }) {
         {inputs.map((i) => (
           <div key={i.id}>
             <label>
-              <span>{i.label}<b>{v[i.id]} {i.unit}</b></span>
+              <span><Rich text={i.label} /><b>{v[i.id]} {i.unit}</b></span>
               <input type="range" min={i.min} max={i.max} step={(i.max - i.min) > 50 ? 1 : 0.1} value={v[i.id] ?? i.min} onChange={(e) => setV({ ...v, [i.id]: +e.target.value })} />
             </label>
             <Cites ids={[].concat(i.src || [])} />
@@ -49,7 +50,7 @@ export default function Truck({ truck }) {
       <label className="lf-check"><input type="checkbox" checked={both} onChange={(e) => setBoth(e.target.checked)} /> Count the empty drive back</label>
       <details className="lf-drop">
         <summary>The sum, and what it assumes</summary>
-        {truck.formula && <p>{truck.formula}</p>}
+        {truck.formula && <p><Rich text={truck.formula} /></p>}
         {ok && <p><code>driving: {v.distance_km} km ÷ {KM_PER_MILE} ÷ {v.mpg} miles per gallon × {L_PER_GAL.toFixed(3)}{both ? " × 2" : ""} = {drive.toFixed(0)} L<br />
           cooling: {v.reefer_lph} L per hour × ({v.distance_km} ÷ {v.speed_kmh}) hours = {cool.toFixed(0)} L</code></p>}
         <Assumptions list={truck.assumptions} />

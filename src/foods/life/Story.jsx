@@ -31,16 +31,16 @@ function Lineage({ data }) {
       <ol className="lf-timeline">
         {timeline.map((t) => (
           <li key={t.id} className={`is-${t.kind}`}>
-            <p className="lf-when"><span>{KINDS[t.kind] || t.kind}</span> {t.when}</p>
+            <p className="lf-when"><span>{KINDS[t.kind] || t.kind}</span> <Rich text={t.when} /></p>
             <CardButton id={t.card} label={t.name} />
             {!data.cards?.some((c) => c.id === t.card) && <p><b>{t.name}</b></p>}
             {arr(t.genes).length > 0 && (
               <details className="lf-drop">
                 <summary>Genes: {t.genes.map((g) => g.symbol).join(", ")}</summary>
-                <ul className="lf-list">{t.genes.map((g, i) => <li key={i}><b>{g.symbol}</b> {g.what}{g.method && <small>How: {g.method}</small>}</li>)}</ul>
+                <ul className="lf-list">{t.genes.map((g, i) => <li key={i}><b>{g.symbol}</b> <Rich text={g.what} />{g.method && <small>How: <Rich text={g.method} /></small>}</li>)}</ul>
               </details>
             )}
-            {t.onSale && <p className="lf-sale">On sale: {t.onSale}</p>}
+            {t.onSale && <p className="lf-sale">On sale: <Rich text={t.onSale} /></p>}
           </li>
         ))}
       </ol>

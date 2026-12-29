@@ -1,0 +1,872 @@
+{
+ "id": "zoom",
+ "title": "Zoom in",
+ "line": "From the whole orange down to its tissues, one juice-sac cell, its molecules and its genes.",
+ "levels": [
+  {
+   "id": "whole",
+   "title": "Whole orange",
+   "line": "Peel, a ring of segments, juice sacs and seeds, as you hold it.",
+   "scale": "a few centimetres across (rough; no orange size was read)",
+   "cards": [
+    "z-whole",
+    "z-stem",
+    "z-seeds"
+   ],
+   "model": null,
+   "hotspots": []
+  },
+  {
+   "id": "tissue",
+   "title": "Tissue",
+   "line": "A slice from the peel through the white layer into the juice sacs: layers, pipes and oil glands.",
+   "scale": "a few millimetres across (rough)",
+   "cards": [
+    "z-peel",
+    "z-albedo",
+    "z-pipes",
+    "z-sacs"
+   ],
+   "model": null,
+   "hotspots": []
+  },
+  {
+   "id": "cell",
+   "title": "One cell",
+   "line": "One juice-sac cell with its big vacuole, and the oil cavity in the peel.",
+   "scale": "well under a millimetre (rough; no orange cell size was read)",
+   "cards": [
+    "z-sac-cell",
+    "z-oilcavity"
+   ],
+   "model": null,
+   "hotspots": []
+  },
+  {
+   "id": "molecule",
+   "title": "Molecules",
+   "line": "What gives the peel its smell and colour, and what makes juice sour.",
+   "scale": "about a nanometre across each (a nanometre is a millionth of a millimetre; rough, not measured here)",
+   "cards": [
+    "z-limonene",
+    "z-citrate",
+    "z-carotenoid",
+    "z-cutin"
+   ],
+   "model": null,
+   "hotspots": [],
+   "molecules": [
+    {
+     "name": "Limonene",
+     "cid": 22311,
+     "card": "z-limonene"
+    },
+    {
+     "name": "Citric acid",
+     "cid": 311,
+     "card": "z-citrate"
+    },
+    {
+     "name": "Beta-cryptoxanthin",
+     "cid": 5281235,
+     "card": "z-carotenoid"
+    }
+   ]
+  },
+  {
+   "id": "gene",
+   "title": "Genes",
+   "line": "The DNA switches and recipes behind cutin, wax, extra embryos and oil glands in citrus.",
+   "scale": "gene length not read for these citrus genes",
+   "cards": [
+    "z-myb",
+    "z-dcr-kcs2",
+    "z-rwp",
+    "z-lmi1"
+   ],
+   "model": null,
+   "hotspots": [],
+   "genes": [
+    {
+     "symbol": "CitMYB16",
+     "ncbi": "",
+     "chromosome": "",
+     "does": "Transcription factor; binds the promoters of CitDCR and CitKCS2 and turns them on (abstract only).",
+     "card": "z-myb"
+    },
+    {
+     "symbol": "CitDCR",
+     "ncbi": "",
+     "chromosome": "",
+     "does": "Key gene in cutin monomer formation.",
+     "card": "z-dcr-kcs2"
+    },
+    {
+     "symbol": "CitKCS2",
+     "ncbi": "",
+     "chromosome": "",
+     "does": "Involved in wax biosynthesis.",
+     "card": "z-dcr-kcs2"
+    },
+    {
+     "symbol": "CitRWP",
+     "ncbi": "",
+     "chromosome": "",
+     "does": "A MITE insertion in its promoter resulted in polyembryony (Citrus grandis).",
+     "card": "z-rwp"
+    },
+    {
+     "symbol": "FhRWP",
+     "ncbi": "",
+     "chromosome": "",
+     "does": "A MITE insertion in its promoter resulted in polyembryony (Fortunella hindsii, kumquat).",
+     "card": "z-rwp"
+    },
+    {
+     "symbol": "PpLMI1 ortholog (Citrus)",
+     "ncbi": "",
+     "chromosome": "",
+     "does": "Controls the development of oil glands (secretory cavities) in Citrus.",
+     "card": "z-lmi1"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "z-whole",
+   "title": "The whole orange",
+   "line": "A ring of segments inside a coloured peel; the juice lives in sacs inside the segments.",
+   "more": [
+    "Peel a citrus fruit and you pass the coloured flavedo, then the white albedo, and reach the segments. Each segment's juice sacs grow from its inner wall.",
+    "Sucrose is the main sugar moved from the leaves into the fruit. The vascular system that carries it ends in the albedo, and the juice sacs are not joined to that system, so sugar must cross the albedo first."
+   ],
+   "facts": [
+    {
+     "k": "Juice sacs connected to the pipe system",
+     "v": "no; the pipes end in the albedo",
+     "src": [
+      "z-s1"
+     ]
+    },
+    {
+     "k": "Main sugar sink",
+     "v": "the juice sac, which is disconnected from the pipes",
+     "src": [
+      "z-s1"
+     ]
+    }
+   ],
+   "src": [
+    "z-s1"
+   ],
+   "links": [
+    "z-stem",
+    "z-peel",
+    "z-albedo",
+    "z-sacs",
+    "z-seeds"
+   ]
+  },
+  {
+   "id": "z-stem",
+   "title": "Stem end: the seed bundle",
+   "line": "In citrus fruit, one seed bundle runs from the stalk (the fruit pedicle) to the centre.",
+   "more": [
+    "The review describes one seed bundle, a bundle of pipes, running from the fruit pedicle (the stalk) to the centre of the fruit.",
+    "How sugar leaves the phloem and enters the juice tissue has not been measured directly in citrus."
+   ],
+   "facts": [
+    {
+     "k": "Main sugar sink in the fruit",
+     "v": "the juice sac; the pipes end in the albedo",
+     "src": [
+      "z-s1"
+     ]
+    }
+   ],
+   "src": [
+    "z-s1"
+   ],
+   "links": [
+    "z-whole",
+    "z-pipes",
+    "z-sacs"
+   ]
+  },
+  {
+   "id": "z-seeds",
+   "title": "Seeds that need no father",
+   "line": "Some citrus varieties make seeds with several embryos, and the extra embryos come from the mother's own tissue.",
+   "more": [
+    "Citrus can form embryos from the nucellus, the tissue around the egg sac, without fertilization. This is nucellar polyembryony, a form of apomixis, meaning seed without sex.",
+    "A small mobile piece of DNA, a MITE, inserted in the switch region of the CitRWP gene switched on extra embryos in pomelo. A similar insertion was found in Fortunella hindsii, a kumquat."
+   ],
+   "facts": [
+    {
+     "k": "Embryos per seed in nucellar polyembryony",
+     "v": "more than one asexual embryo can form from the mother's tissue",
+     "src": [
+      "z-s7"
+     ]
+    },
+    {
+     "k": "Cause in pomelo and kumquat",
+     "v": "MITE insertion in the promoter of CitRWP or FhRWP",
+     "src": [
+      "z-s8"
+     ]
+    }
+   ],
+   "src": [
+    "z-s7",
+    "z-s8"
+   ],
+   "links": [
+    "z-whole",
+    "z-rwp"
+   ]
+  },
+  {
+   "id": "z-peel",
+   "title": "Peel: colour and oil",
+   "line": "The coloured outer layer holds carotenoid pigment and the oil glands that make the smell.",
+   "more": [
+    "The outer peel is the flavedo. Its colour comes from carotenoids, yellow-to-orange pigments. In a 2025 study of a citrus chimera, the two colours belong to two parent plants: grapefruit (light yellow, because of low carotenoid) and Owari satsuma mandarin (deep orange, because of high carotenoid).",
+    "The oil glands sit under the surface. In a Sardinian citrus, Pompia, the cavities lie 16 to 2100 micrometres from the skin, so their depth varies a lot. A 2025 review reports that a Citrus gene, an ortholog of PpLMI1, controls how these glands develop."
+   ],
+   "facts": [
+    {
+     "k": "Flavedo colour by parent variety (citrus chimera study)",
+     "v": "grapefruit: light yellow (low carotenoid); Owari satsuma mandarin: deep orange (high carotenoid)",
+     "src": [
+      "z-s10"
+     ]
+    },
+    {
+     "k": "Oil gland depth from the skin (Pompia, not sweet orange)",
+     "v": "16 to 2100 micrometres",
+     "src": [
+      "z-s2"
+     ]
+    },
+    {
+     "k": "Peel oil yield, orange (one 2026 study)",
+     "v": "1.95 to 1.99 mL per 100 g of peel",
+     "src": [
+      "z-s5"
+     ]
+    }
+   ],
+   "src": [
+    "z-s10",
+    "z-s2",
+    "z-s5",
+    "z-s3"
+   ],
+   "links": [
+    "z-oilcavity",
+    "z-limonene",
+    "z-carotenoid",
+    "z-albedo"
+   ]
+  },
+  {
+   "id": "z-albedo",
+   "title": "Albedo: the white spongy layer",
+   "line": "In citrus, between the peel and the juice: mostly middle-wall cells, and it is where the pipes end.",
+   "more": [
+    "The albedo is the white, spongy layer between the flavedo and the juice. Most of its cells are mesocarp, the middle of the fruit wall. The innermost two or three layers are endocarp, the inner wall.",
+    "The pipe bundles end here, so this is where sugar is first unloaded. In a 2022 lemon peel impact study, the major damage was in the tissue around the oil glands, in the upper flavedo and in the albedo."
+   ],
+   "facts": [
+    {
+     "k": "Where the pipes end",
+     "v": "in the albedo",
+     "src": [
+      "z-s1"
+     ]
+    },
+    {
+     "k": "Lemon peel impact damage (lemon, not orange)",
+     "v": "around the oil glands, upper flavedo and albedo",
+     "src": [
+      "z-s4"
+     ]
+    }
+   ],
+   "src": [
+    "z-s1",
+    "z-s4"
+   ],
+   "links": [
+    "z-peel",
+    "z-pipes",
+    "z-whole"
+   ]
+  },
+  {
+   "id": "z-pipes",
+   "title": "Pipe bundles",
+   "line": "In citrus, each segment has three main pipe bundles that carry water and sugar, and they end in the albedo.",
+   "more": [
+    "Each segment has three main bundles, one on its back and two side ones, according to the 2019 review (read in part). The bundles stop in the albedo, and the juice sacs are not joined to them."
+   ],
+   "facts": [
+    {
+     "k": "Pipe bundles end",
+     "v": "in the albedo, not in the juice sacs",
+     "src": [
+      "z-s1"
+     ]
+    }
+   ],
+   "src": [
+    "z-s1"
+   ],
+   "links": [
+    "z-albedo",
+    "z-sacs",
+    "z-stem"
+   ]
+  },
+  {
+   "id": "z-sacs",
+   "title": "Juice sacs",
+   "line": "In citrus, the juice grows in sacs inside each segment, and the sacs are the main sugar sink.",
+   "more": [
+    "A juice sac is several layers of cells, not one bag. Each sac starts as a small outgrowth of the segment's inner wall. The review calls the sac the major fruit sink, the place that takes sugar in most.",
+    "Because the sacs are not joined to the pipes, the sugar has to leave the albedo and reach the sacs by a route that has not been measured directly in citrus."
+   ],
+   "facts": [
+    {
+     "k": "Juice sac as the main sugar sink",
+     "v": "the major fruit sink, disconnected from the pipe system",
+     "src": [
+      "z-s1"
+     ]
+    }
+   ],
+   "src": [
+    "z-s1"
+   ],
+   "links": [
+    "z-sac-cell",
+    "z-pipes",
+    "z-albedo"
+   ]
+  },
+  {
+   "id": "z-sac-cell",
+   "title": "A juice-sac cell: the vacuole tank",
+   "line": "In citrus, a living cell whose big vacuole stores citrate, the acid that makes juice sour.",
+   "more": [
+    "A juice-sac cell is a living cell with a large water-filled vacuole, the cell's storage space. The review says about 90 percent of the cell's citrate is in that vacuole at maturity."
+   ],
+   "facts": [
+    {
+     "k": "Citrate location in a juice-sac cell",
+     "v": "stored in the vacuole",
+     "src": [
+      "z-s1"
+     ]
+    }
+   ],
+   "src": [
+    "z-s1",
+    "z-s12"
+   ],
+   "links": [
+    "z-citrate",
+    "z-sacs",
+    "z-oilcavity"
+   ]
+  },
+  {
+   "id": "z-oilcavity",
+   "title": "Oil gland: a cavity in the peel",
+   "line": "In citrus, a hollow pocket in the flavedo where essential oil is made and kept, close under the skin.",
+   "more": [
+    "Each oil gland is a secretory cavity, a hollow space inside the flavedo where essential oil is produced and stored. In a 2026 study of sweet orange (Citrus sinensis) peel oil, the oil was monoterpene hydrocarbons, with limonene dominating (81.16 percent).",
+    "A 2025 review reports that a PpLMI1 ortholog controls how the glands develop in Citrus. The review cites a Science paper that we did not open."
+   ],
+   "facts": [
+    {
+     "k": "Gene that controls oil gland development",
+     "v": "a PpLMI1 ortholog, in Citrus",
+     "src": [
+      "z-s3"
+     ]
+    }
+   ],
+   "src": [
+    "z-s3",
+    "z-s6",
+    "z-s5"
+   ],
+   "links": [
+    "z-peel",
+    "z-limonene",
+    "z-lmi1"
+   ]
+  },
+  {
+   "id": "z-limonene",
+   "title": "Limonene: the citrus smell",
+   "line": "In citrus peel, one of the small oily molecules in the volatile mix.",
+   "more": [
+    "The 2024 review of citrus peel chemistry names limonene as a monoterpene among the volatile constituents.",
+    "The peel's volatile constituents are a mix of monoterpenes, including limonene, sesquiterpene hydrocarbons and their oxygenated forms."
+   ],
+   "facts": [
+    {
+     "k": "PubChem record for limonene",
+     "v": "CID 22311",
+     "src": [
+      "z-s11"
+     ]
+    }
+   ],
+   "src": [
+    "z-s6",
+    "z-s11"
+   ],
+   "links": [
+    "z-oilcavity",
+    "z-peel"
+   ]
+  },
+  {
+   "id": "z-citrate",
+   "title": "Citric acid and citrate",
+   "line": "In citrus, the acid that makes juice sour, stored in the vacuole of a juice-sac cell.",
+   "more": [
+    "The review says about 90 percent of the cell's citrate is in the vacuole at maturity.",
+    "The compound identifier for citric acid is given below."
+   ],
+   "facts": [
+    {
+     "k": "PubChem record for citric acid",
+     "v": "CID 311",
+     "src": [
+      "z-s12"
+     ]
+    }
+   ],
+   "src": [
+    "z-s12",
+    "z-s1"
+   ],
+   "links": [
+    "z-sac-cell"
+   ]
+  },
+  {
+   "id": "z-carotenoid",
+   "title": "Carotenoids: the orange colour",
+   "line": "Yellow-to-orange pigments; the amount in the flavedo sets the colour.",
+   "more": [
+    "In the 2025 citrus chimera study, the parent with high carotenoid (Owari satsuma mandarin) was deep orange, and the parent with low carotenoid (grapefruit) was light yellow. The more carotenoid in the flavedo, the deeper the orange, as the chimera study shows.",
+    "The 2025 chimera study's title names beta-cryptoxanthin, a specific carotenoid, as a regulated pigment in citrus."
+   ],
+   "facts": [
+    {
+     "k": "Flavedo colour by parent variety (citrus chimera study)",
+     "v": "grapefruit: light yellow (low carotenoid); Owari satsuma mandarin: deep orange (high carotenoid)",
+     "src": [
+      "z-s10"
+     ]
+    },
+    {
+     "k": "PubChem record for beta-cryptoxanthin",
+     "v": "CID 5281235",
+     "src": [
+      "z-s13"
+     ]
+    }
+   ],
+   "src": [
+    "z-s10",
+    "z-s13"
+   ],
+   "links": [
+    "z-peel"
+   ]
+  },
+  {
+   "id": "z-cutin",
+   "title": "Cutin: a target of CitMYB16",
+   "line": "A transcription factor that raises the making of cutin and wax in citrus.",
+   "more": [
+    "CitMYB16, a transcription factor (a protein that switches genes on by binding DNA), binds the promoters of CitDCR, a key gene in cutin monomer formation, and of CitKCS2, which is involved in wax biosynthesis. The study's citrus was trifoliate orange and mandarin, not sweet orange. The result rests on the abstract only."
+   ],
+   "facts": [
+    {
+     "k": "Genes bound by CitMYB16",
+     "v": "CitDCR (cutin monomer formation) and CitKCS2 (wax)",
+     "src": [
+      "z-s9"
+     ]
+    }
+   ],
+   "src": [
+    "z-s9"
+   ],
+   "links": [
+    "z-myb",
+    "z-dcr-kcs2",
+    "z-peel"
+   ]
+  },
+  {
+   "id": "z-myb",
+   "title": "CitMYB16: the switch",
+   "line": "A transcription factor that turns on the genes for cutin and wax.",
+   "more": [
+    "CitMYB16 is a transcription factor. It binds the promoters, the switch regions just before a gene, of two genes and turns them on, so more cutin and wax are built.",
+    "The 2025 study showed this by overexpression, forcing a gene to run harder, in tomato, and by transient transformation, a short-term gene change, in citrus fruit (trifoliate orange and mandarin, not sweet orange). We read the abstract only."
+   ],
+   "facts": [
+    {
+     "k": "Effect on cutin and wax",
+     "v": "binds and activates CitDCR and CitKCS2",
+     "src": [
+      "z-s9"
+     ]
+    }
+   ],
+   "src": [
+    "z-s9"
+   ],
+   "links": [
+    "z-cutin",
+    "z-dcr-kcs2"
+   ]
+  },
+  {
+   "id": "z-dcr-kcs2",
+   "title": "CitDCR and CitKCS2: the builders",
+   "line": "Two genes that CitMYB16 switches on, one for cutin and one for wax.",
+   "more": [
+    "CitDCR is a key gene in cutin monomer formation, the making of the small units that link into cutin. CitKCS2 is involved in wax biosynthesis, the making of wax.",
+    "Both were bound and activated by CitMYB16 in citrus (trifoliate orange and mandarin) in the 2025 abstract, which is all we read."
+   ],
+   "facts": [
+    {
+     "k": "Role of CitDCR and CitKCS2",
+     "v": "cutin monomer formation; wax biosynthesis",
+     "src": [
+      "z-s9"
+     ]
+    }
+   ],
+   "src": [
+    "z-s9"
+   ],
+   "links": [
+    "z-myb",
+    "z-cutin"
+   ]
+  },
+  {
+   "id": "z-rwp",
+   "title": "CitRWP: a jumping DNA piece and extra embryos",
+   "line": "A small mobile piece of DNA near this gene switched on extra embryos in pomelo.",
+   "more": [
+    "A MITE is a miniature inverted-repeat transposable element: a small piece of DNA that can jump to a new place in a genome.",
+    "An insertion of one in the promoter of CitRWP, in Citrus grandis, and of FhRWP, in Fortunella hindsii, resulted in polyembryony, several embryos in one seed."
+   ],
+   "facts": [
+    {
+     "k": "Insertion that causes polyembryony",
+     "v": "MITE in the promoter of CitRWP or FhRWP",
+     "src": [
+      "z-s8"
+     ]
+    }
+   ],
+   "src": [
+    "z-s8"
+   ],
+   "links": [
+    "z-seeds"
+   ]
+  },
+  {
+   "id": "z-lmi1",
+   "title": "PpLMI1 ortholog: building the oil glands",
+   "line": "A gene whose citrus ortholog controls how oil glands develop.",
+   "more": [
+    "The name here comes from a peach gene, PpLMI1.",
+    "In Citrus, a PpLMI1 ortholog has been found to control the development of oil glands. The review cites a Science paper that we did not open."
+   ],
+   "facts": [
+    {
+     "k": "Oil gland control in Citrus",
+     "v": "a PpLMI1 ortholog controls secretory cavity development",
+     "src": [
+      "z-s3"
+     ]
+    }
+   ],
+   "src": [
+    "z-s3"
+   ],
+   "links": [
+    "z-oilcavity"
+   ]
+  }
+ ],
+ "terms": {
+  "(PART)": "A read-depth label from our own record: the paper was read in part, not all the way through. The label is kept as written.",
+  "SDF": "Structure-Data File: a plain-text file that lists where each atom of a molecule sits in 3D.",
+  "GLB": "A single-file 3D model format for the web (GL Transmission Format, binary). One file holds the shapes, colours and parts of a model.",
+  "PUG REST": "PubChem's web-address interface. A link with /rest/pug/ asks PubChem for a compound by name or number; PUG stands for PubChem's Power User Gateway.",
+  "flavedo": "The coloured outer peel of a citrus fruit: the layer you zest.",
+  "albedo": "The white, spongy layer between the coloured peel and the juice.",
+  "mesocarp": "The middle layer of a fruit wall, between the outer skin and the inner wall.",
+  "endocarp": "The innermost layer of the fruit wall, next to the segments.",
+  "segment": "One wedge of the orange.",
+  "juice sac": "A sac of juice cells that grows inside a segment. The part you drink.",
+  "sink": "A plant part that takes sugar in, such as a growing fruit.",
+  "source": "A plant part that makes sugar, such as a leaf in sunlight.",
+  "vascular bundle": "A bundle of pipes (xylem and phloem) that carries water and sugar.",
+  "xylem": "The pipes that carry water and minerals up from the roots.",
+  "phloem": "The pipes that carry sugar from where it is made to where it is used.",
+  "pedicel": "The stalk that holds a flower or fruit on a branch.",
+  "ion": "An electrically charged atom or small molecule, such as potassium or calcium.",
+  "fertilization": "The fusion of an egg and a sperm cell to start a seed.",
+  "embryo": "The young plant inside a seed.",
+  "nucellus": "The tissue of the ovule that surrounds the embryo sac; the mother's own tissue.",
+  "apomixis": "Seed formed without the fusion of an egg and sperm, so the seed is a copy of the mother.",
+  "polyembryony": "More than one embryo in a single seed.",
+  "DNA": "The long molecule that carries a cell's genetic instructions, built from four bases.",
+  "MITE": "A miniature inverted-repeat transposable element: a small piece of DNA that can jump to a new place in a genome.",
+  "promoter": "The DNA region just before a gene where switches bind to turn it on or off.",
+  "transcription factor": "A protein that binds DNA and switches genes on or off.",
+  "ortholog": "A gene in one species that descends from the same ancestral gene as a gene in another species.",
+  "overexpression": "Forcing a gene to make more of its product than normal, to see what it does.",
+  "transient transformation": "A short-term change of a plant's genes, without making a new plant line.",
+  "pomelo": "A large citrus fruit; Citrus grandis is the name the paper uses for it.",
+  "kumquat": "A small citrus-related fruit; Fortunella hindsii is the name the paper uses for it.",
+  "carotenoid": "A yellow-to-orange pigment.",
+  "chimera": "A plant made of two genetically different layers, often from a graft.",
+  "oil gland": "A cavity in the peel that makes and stores essential oil.",
+  "secretory cavity": "A hollow space in a plant that makes and stores an oil or resin.",
+  "essential oil": "The volatile, strong-smelling oil from a plant, made of small molecules.",
+  "monoterpene": "A class of small oily molecules, each built from two five-carbon units. Limonene is one example.",
+  "sesquiterpene": "A larger oily molecule built from three five-carbon units.",
+  "limonene": "The main monoterpene of orange peel oil; it gives the citrus smell.",
+  "volatile": "Able to leave a liquid and reach the air, so you can smell it.",
+  "vacuole": "The large water-filled storage space inside a plant cell.",
+  "citrate": "The charged form (ion) of citric acid.",
+  "citric acid": "An organic acid: a small acid molecule made by living cells.",
+  "PubChem": "A public database of chemical compounds that gives each one a number.",
+  "CID": "PubChem's compound identifier number for one molecule.",
+  "cutin": "A polymer: a long chain of linked fatty-acid units.",
+  "cuticle": "The waxy film on the outside of a fruit, built on the outer layer of cells.",
+  "wax": "Long-chain fatty compounds.",
+  "biosynthesis": "The making of a molecule by a living cell, step by step.",
+  "monomer": "One small repeating unit that links into a polymer.",
+  "polymer": "A long chain of repeated units, like beads on a string.",
+  "micrometre": "A thousandth of a millimetre."
+ },
+ "sources": {
+  "z-s1": {
+   "label": "Sadka, Shlizerman, Kamara and Blumwald 2019, Primary Metabolism in Citrus Fruit as Affected by Its Unique Structure, Frontiers in Plant Science (review)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6775482/",
+   "type": "paper",
+   "year": 2019,
+   "read": "PART",
+   "quote": "The juice sac is considered the major fruit sink; however, it is disconnected from the vascular system, which ends in the albedo"
+  },
+  "z-s2": {
+   "label": "Cocco and Giorgi 2025, Histology of Pompia Peel and Bioactivity of Its Essential Oil, Pharmaceuticals (Basel); Sardinian citrus, not sweet orange",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12472668/",
+   "type": "paper",
+   "year": 2025,
+   "read": "PART",
+   "quote": "Pompia showed a greater variability in relation to the distance of the secretory cavities from the epidermis, ranging from 16 μm to 2100 μm"
+  },
+  "z-s3": {
+   "label": "2025 review, Decoding the genetic basis of secretory tissues in plants, Horticulture Research (doi 10.1093/hr/uhae263)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11718388/",
+   "type": "paper",
+   "year": 2025,
+   "read": "PART",
+   "quote": "In Citrus, a PpLMI1 ortholog has been found to control the development of secretory cavities or oil glands in a study recently published in Science"
+  },
+  "z-s4": {
+   "label": "2022 study, Functional Anatomy, Impact Behavior and Energy Dissipation of the Peel of Citrus x limon, Plants (Basel); lemon, not orange",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9002614/",
+   "type": "paper",
+   "year": 2022,
+   "read": "PART",
+   "quote": "The major damage from impact loading occurred in the tissue around the oil glands, in the upper flavedo and in the albedo"
+  },
+  "z-s5": {
+   "label": "2026 study, Effects of Enzymatic Pretreatment on Yield and Volatile Composition of Citrus Peel Essential Oils, Molecules",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12943379/",
+   "type": "paper",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Among the investigated citrus peels, orange consistently produced the highest essential oil yield (1.95–1.99 mL/100 g peel)"
+  },
+  "z-s6": {
+   "label": "2024 review, Unveiling the Chemistry of Citrus Peel, Foods (MDPI)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11172398/",
+   "type": "paper",
+   "year": 2024,
+   "read": "PART",
+   "quote": "The volatile constituents are a combination of monoterpene (limonene), sesquiterpene hydrocarbons and their oxygenated derivatives"
+  },
+  "z-s7": {
+   "label": "2024 review, Recent Progress on Plant Apomixis for Genetic Improvement, International Journal of Molecular Sciences",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11545481/",
+   "type": "paper",
+   "year": 2024,
+   "read": "PART",
+   "quote": "citrus nucellar polyembryony (NPE) is a type of sporophytic apomixis in which adventitious embryogenesis from somatic nucellar cells forms asexual embryos"
+  },
+  "z-s8": {
+   "label": "The same 2024 apomixis review, on the CitRWP promoter insertion",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11545481/",
+   "type": "paper",
+   "year": 2024,
+   "read": "PART",
+   "quote": "an MITE insertion in the promoter of the CitRWP (Citrus grandis) and FhRWP (Fortunella hindsii) genes resulted in polyembryony"
+  },
+  "z-s9": {
+   "label": "2025 study, Transcription factor CitMYB16 positively regulates cutin and wax biosynthesis in citrus, The Plant Journal (doi 10.1111/tpj.70324; PubMed 40749173)",
+   "href": "https://pubmed.ncbi.nlm.nih.gov/40749173/",
+   "type": "paper",
+   "year": 2025,
+   "read": "ABSTRACT",
+   "quote": "CitMYB16 directly binds to the promoters of DEFECTIVE IN CUTICULAR RIDGES (CitDCR, a key gene in cutin monomer formation) and CitKCS2 (involved in wax biosynthesis) and activates their expression"
+  },
+  "z-s10": {
+   "label": "2025 study, A Study on the Cell Layer Patterns of a Citrus Periclinal Chimera Reveals beta-Cryptoxanthin Regulation in Citrus, Advanced Science (doi 10.1002/advs.202503177)",
+   "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12591197/",
+   "type": "paper",
+   "year": 2025,
+   "read": "PART",
+   "quote": "CCC has light-yellow flavedo and pulp because of low carotenoid; in contrast, OOO exhibits a deep-orange color due to high concentrations of carotenoids"
+  },
+  "z-s11": {
+   "label": "PubChem compound record, limonene (CID 22311), fetched by name through the PubChem REST API",
+   "href": "https://pubchem.ncbi.nlm.nih.gov/compound/22311",
+   "type": "dataset",
+   "year": 2026,
+   "read": "FULL",
+   "quote": "22311"
+  },
+  "z-s12": {
+   "label": "PubChem compound record, citric acid (CID 311), fetched by name through the PubChem REST API",
+   "href": "https://pubchem.ncbi.nlm.nih.gov/compound/311",
+   "type": "dataset",
+   "year": 2026,
+   "read": "FULL",
+   "quote": "311"
+  },
+  "z-s13": {
+   "label": "PubChem compound record, beta-cryptoxanthin (CID 5281235), fetched by name through the PubChem REST API",
+   "href": "https://pubchem.ncbi.nlm.nih.gov/compound/5281235",
+   "type": "dataset",
+   "year": 2026,
+   "read": "FULL",
+   "quote": "5281235"
+  }
+ },
+ "unknown": [
+  "Sweet-orange (Citrus sinensis) specifics: the sources read are on lemon, pomelo (Citrus maxima or Citrus grandis), grapefruit, Satsuma mandarin and Pompia. Treat sweet-orange detail as unconfirmed.",
+  "Number of segments in a sweet orange: not stated in any open source we read.",
+  "Calyx (the cup of sepals at the blossom end): not covered by any open source read for orange.",
+  "Stem-end abscission zone (the separation layer at the stalk): not found in an open full text for the fruit.",
+  "Sweet-orange cuticle thickness: no measurement in the open text read; the cuticle evidence is an abstract only.",
+  "Cutin monomer named in the anatomy card (9(10),16-dihydroxy hexadecanoic acid): not confirmed in any source record held for orange, so it is left off the molecule level.",
+  "Oil gland formation (cell death or cell separation): not stated in the open texts read; the Science paper on PpLMI1 was not opened.",
+  "Carbon-14 tracer result (about 60 percent of label in juice sacs after a week, grapefruit and Satsuma): the anatomy card gives it, but no quoted sentence is recorded, so it is left off the cards until quoted.",
+  "Citrate in lemon juice-sac vacuoles (up to 0.3 molar, pH about 2.0): no quoted sentence recorded; left off the cards until quoted.",
+  "Pomelo oil gland depth (9 to 216 micrometres): no quoted sentence recorded; left off.",
+  "Albedo cell division ending 4 to 5 weeks after flowering: no quoted sentence recorded; left off.",
+  "Paraphrase flag: several structural sentences (segment layout, sac origin, three pipe bundles per segment, citrate in the vacuole, source-to-sink change in ripening, citric acid as the main juice acid, carotenoid chemistry) are paraphrased from the cited 2019 review or from other cited records; the stored quote does not contain them. Quote them from full text before publishing.",
+  "Whether juice vesicles are modified hairs (trichomes): not confirmed in the open text read.",
+  "Bain 1958, the original Valencia orange study behind the three growth stages: not opened.",
+  "Whether sweet-orange seeds carry the CitRWP insertion: reported in pomelo and a kumquat only.",
+  "Cell parts other than the vacuole (wall, middle lamella, membrane, cytoplasm, nucleus, plastid, mitochondrion) in orange cells: no source read covers them, so the cell level shows the vacuole and the oil cavity only.",
+  "NCBI Gene: a symbol search with Citrus[organism] returned 0 hits for CitMYB16, CitDCR, CitKCS2, CitRWP and PpLMI1 (29 Dec 2026): not found by symbol search. The accession numbers and chromosomes are not read.",
+  "FhRWP (Fortunella hindsii, kumquat): not searched in NCBI Gene; accession and chromosome not read.",
+  "Citrus ortholog of PpLMI1: its gene symbol is unknown; the search was for PpLMI1 only.",
+  "No orange 3D model exists in this set, so model is null and hotspots are empty. The models owner would need to draw an orange GLB before tapping parts.",
+  "Size scales (whole, tissue, cell, gene length) are rough words, not measurements from a source.",
+  "PubChem 3D structure files (SDF) were not downloaded for the three molecule CIDs; this worker writes only the zoom file.",
+  "Read depth: the anatomy records were read in part (PART) or from the abstract (ABSTRACT). Full texts were not reopened in this pass. (PART) is kept as recorded; the requested label set has no (PART) value."
+ ],
+ "ledger": [
+  {
+   "kind": "papers",
+   "status": "read",
+   "note": "Carried from the orange anatomy card: 8 open full texts read in relevant passages (PART), 1 abstract (PubMed 40749173, ABSTRACT)."
+  },
+  {
+   "kind": "datasets",
+   "status": "read",
+   "note": "PubChem PUG REST name lookup for limonene (CID 22311), citric acid (311) and beta-cryptoxanthin (5281235), 29 Dec 2026."
+  },
+  {
+   "kind": "datasets",
+   "status": "searched, empty",
+   "note": "NCBI Gene esearch db=gene for CitMYB16, CitDCR, CitKCS2, CitRWP, PpLMI1 with Citrus[organism]: 0 hits each (not found by symbol search). FhRWP not searched."
+  },
+  {
+   "kind": "preprints",
+   "status": "not searched",
+   "note": ""
+  },
+  {
+   "kind": "theses",
+   "status": "not searched",
+   "note": ""
+  },
+  {
+   "kind": "patents",
+   "status": "not searched",
+   "note": ""
+  },
+  {
+   "kind": "regulator",
+   "status": "not searched",
+   "note": "Anatomy only."
+  },
+  {
+   "kind": "extension",
+   "status": "not searched",
+   "note": "Land-grant citrus extension pages not searched for this section."
+  },
+  {
+   "kind": "trade press",
+   "status": "not searched",
+   "note": ""
+  },
+  {
+   "kind": "company pages",
+   "status": "not searched",
+   "note": ""
+  },
+  {
+   "kind": "other languages",
+   "status": "not searched",
+   "note": ""
+  },
+  {
+   "kind": "talks and video",
+   "status": "not searched",
+   "note": ""
+  },
+  {
+   "kind": "forums",
+   "status": "not searched",
+   "note": ""
+  }
+ ]
+}

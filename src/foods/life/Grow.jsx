@@ -85,17 +85,17 @@ export default function Grow({ data, n }) {
               {data.fit && (
                 <details className="lf-drop">
                   <summary>How the curve was fitted</summary>
-                  {data.fit.equation && <p><code>{data.fit.equation}</code></p>}
+                  {data.fit.equation && <p><code><Rich text={data.fit.equation} /></code></p>}
                   {data.fit.note && <p><Rich text={data.fit.note} /></p>}
                   <Assumptions list={data.fit.assumptions} />
                 </details>
               )}
               <details className="lf-drop">
                 <summary>The numbers ({points.length} measurement days)</summary>
-                <table className="lf-table">
+                <div className="lf-table-wrap"><table className="lf-table">
                   <thead><tr><th>Day</th><th>Width (mm)</th><th>Weight (g)</th></tr></thead>
                   <tbody>{points.map((p, i) => <tr key={i}><td>{p.day}</td><td>{p.diameterMm ?? "–"}</td><td>{p.massG ?? "–"}</td></tr>)}</tbody>
-                </table>
+                </table></div>
               </details>
             </figure>
           )}
@@ -123,9 +123,9 @@ export function Assumptions({ list }) {
     <dl className="lf-assume">
       {list.map((a, i) => (
         <div key={i}>
-          <dt>We assume: {a.a}</dt>
-          {a.alternative && <dd><b>Instead:</b> {a.alternative}</dd>}
-          {a.effect && <dd><b>Effect:</b> {a.effect}</dd>}
+          <dt>We assume: <Rich text={a.a} /></dt>
+          {a.alternative && <dd><b>Instead:</b> <Rich text={a.alternative} /></dd>}
+          {a.effect && <dd><b>Effect:</b> <Rich text={a.effect} /></dd>}
         </div>
       ))}
     </dl>

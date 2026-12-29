@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import Sprite, { BODIES, COSTUMES } from "./Sprite.jsx";
 import { getLook, setLook, surprise, NAMES, FAMILY, REGIONS, REGION_NAMES, getRegionChoice, setRegionChoice, detectRegion } from "./look.js";
 import BODY_LINES from "./body-lines.json";
+import { MODELS, CLASSIC, isClassic } from "./three/support.js";
+import SHEET from "./sprites.json";   // the drawn (block) sheets cover fewer costumes than the models
 
 export default function Look({ onClose, readMode, readModes = [], onReadMode }) {
   const [look, setL] = useState(getLook);
@@ -62,9 +64,22 @@ export default function Look({ onClose, readMode, readModes = [], onReadMode }) 
             ))}
           </div>
           {BODY_LINES[look.body]?.en && <p className="gd-look-note gd-look-about">{BODY_LINES[look.body].en}</p>}
+          {MODELS.includes(look.body) && (
+            <>
+              <p className="gd-look-h">Drawn as</p>
+              <div className="gd-look-row" role="group" aria-label="Drawn as">
+                {[[false, "Soft 3D"], [true, "Classic blocks"]].map(([old, name]) => (
+                  <button key={name} type="button" aria-pressed={isClassic() === old}
+                    onClick={tap(isClassic() === old, () => { try { if (old) localStorage.setItem(CLASSIC, "1"); else localStorage.removeItem(CLASSIC); } catch { /* private mode */ } pick({ ...look }); })}>
+                    <span>{name}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
           <p className="gd-look-h">Wearing</p>
           <div className="gd-look-row" role="group" aria-label="Wearing">
-            {COSTUMES.map((c) => (
+            {COSTUMES.filter((c) => (MODELS.includes(look.body) && !isClassic()) || SHEET.costumes.includes(c)).map((c) => (
               <button key={c} type="button" aria-pressed={look.costume === c} onClick={tap(look.costume === c, () => pick({ ...look, costume: c }))}>
                 <Sprite body={look.body} costume={c} size={48} /><span>{NAMES[c] || c}</span>
               </button>

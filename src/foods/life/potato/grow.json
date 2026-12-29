@@ -287,6 +287,8 @@
    "card": "g-p-skin"
   }
  ],
+ "measures": [{ "key": "tuberDryGm2", "label": "Tuber dry weight", "unit": "g per m²" }],
+ "dayFrom": "emergence",
  "points": [
   { "series": "Poland, Kicin, cv Zeus, 2006", "day": 35, "diameterMm": null, "massG": null, "tuberDryGm2": 73.4, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
   { "series": "Poland, Kicin, cv Zeus, 2006", "day": 45, "diameterMm": null, "massG": null, "tuberDryGm2": 400.5, "stage": "Tuber dry weight, dry basis; day = DAE", "src": ["g-p-poland-2022"] },
@@ -322,7 +324,7 @@
    "2006": { "logistic": { "K": 1908.8, "r": 0.0562, "t0": 71.9, "rmse": 61.8 }, "line_35_85": { "a": -685.0, "b": 22.93, "r2": 0.992, "n": 6 } },
    "2007": { "logistic": { "K": 2279.5, "r": 0.046, "t0": 87.1, "rmse": 25.9 }, "line_35_85": { "a": -547.2, "b": 18.63, "r2": 0.985, "n": 6 } }
   },
-  "note": "Not drawn on this page: the chart reads only the width and weight keys (diameterMm, massG), and this series has neither, so the fitted curves are stored here for reference only. A fit, not a measurement. Fitted by script (D:/scratch/relish-anatomy/potato/fit-potato.py, scratch; not in the repo) to the eight dated points of each Polish season (Grzebisz et al. 2022, Table 1, means pooled over nitrogen and sulfur). Bangladesh has only three dates per combination and is not fitted. The logistic misses 2006 at 35 DAE by 140 g per m2.",
+  "note": "Not drawn on this page: the fit status is none, so the fitted curves are stored here for reference only. A fit, not a measurement. Fitted by script (D:/scratch/relish-anatomy/potato/fit-potato.py, scratch; not in the repo) to the eight dated points of each Polish season (Grzebisz et al. 2022, Table 1, means pooled over nitrogen and sulfur). Bangladesh has only three dates per combination and is not fitted. The logistic misses 2006 at 35 DAE by 140 g per m2.",
   "assumptions": [
     { "a": "Day axis is days after emergence (DAE); the paper gives no emergence date, so no conversion to days after planting", "alternative": "days after planting = DAE plus the (unknown) emergence interval", "effect": "Shifts every Polish point along the day axis by that interval; the shape of the curve does not change." },
     { "a": "Table 1 values are means over the N and S treatments of the trial", "alternative": "a curve for each nitrogen or sulfur treatment", "effect": "A treatment curve could bulk faster or slower; the paper reports reduced tuber growth in 2007 on plots given nitrogen without sulfur." },

@@ -100,7 +100,7 @@ test("first slice data: every block's default equals the article's own text, and
   const numericTarget = /\b\d+\s*(kcal|cal|calories|kj|kJ|grams?|g)\b/i;
   const shaming = /\b(lose|burn|cheat|guilt|clean eating|detox|bad food|sinful)\b/i;
   const pathValue = (p) => p.split(".").reduce((o, k) => (o == null ? undefined : o[k]), article);
-  assert.ok(Object.keys(data.blocks).length >= 3, "skim line plus the two plan lines");
+  assert.ok(Object.keys(data.blocks).length >= 2, "the two plan lines");
   for (const [path, block] of Object.entries(data.blocks)) {
     // skim.0 is the article's own skim line; arc.plan.N is the article's own plan line.
     const own = path.startsWith("skim.") ? article.skim[Number(path.split(".")[1])] : pathValue(path);

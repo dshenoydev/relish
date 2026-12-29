@@ -18,7 +18,7 @@ body[data-gd-on] .rm-panel { bottom: calc(9.4rem + env(safe-area-inset-bottom, 0
 .rm-bar > button { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1px solid var(--rl-line, #d8d3c6); background: var(--rl-card, #fff); color: inherit; font: 600 .95rem var(--rl-sans, system-ui), sans-serif; cursor: pointer; }
 .rm-bar > .rm-chip { border-radius: 12px; box-shadow: none; padding: 0; }
 .rm-bar > .rm-next { padding: 0 .8rem; background: var(--rl-accent, #2f5d3a); border-color: var(--rl-accent, #2f5d3a); color: var(--rl-paper, #fff); white-space: nowrap; }
-.rm-bar > button:disabled { opacity: .4; cursor: default; }
+.rm-bar > button[aria-disabled="true"] { opacity: .4; cursor: default; }
 .rm-mid { flex: 1; min-width: 0; }
 .rm-mid p { margin: .3rem 0 0; font-size: .75rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rm-track { position: relative; height: 7px; border-radius: 9px; background: color-mix(in srgb, var(--rl-ink, #1d2a22) 14%, transparent); overflow: hidden; }
@@ -33,7 +33,7 @@ html[data-rm="down"] [data-rm-gap] { margin-top: 24vh !important; }
 html[data-rm="down"] :is([data-rm-now], [data-rm-past], [data-rm-wait]) { transition: opacity .45s ease, translate .45s cubic-bezier(.2, .8, .3, 1); }
 html[data-rm="down"] [data-rm-wait] { opacity: 0 !important; translate: 0 28px; }
 html[data-rm="down"] [data-rm-past] { opacity: .38 !important; }
-html[data-rm="down"] [data-rm-past]:is(:hover, :focus-within) { opacity: 1 !important; }
+html[data-rm="down"] [data-rm-past]:is(:hover, :focus-within), html[data-rm="down"] [data-rm-wait]:focus-within { opacity: 1 !important; translate: none; }
 html[data-rm="down"] main { padding-bottom: 40vh; }
 
 /* sideways: one screen per unit */
@@ -42,7 +42,8 @@ html[data-rm="side"] [data-rm-path]:not(table, tbody) { display: block !importan
 html[data-rm="side"] summary[data-rm-off] { display: none !important; }
 html[data-rm="side"] thead[data-rm-off] { display: table-header-group !important; }   /* a row keeps its column names */
 html[data-rm="side"] main { display: flex !important; flex-direction: column; justify-content: safe center; min-height: 72vh; min-height: 72dvh; touch-action: pan-y pinch-zoom; }
-html[data-rm="side"] .rl-foot, html[data-rm="side"] footer:not(main footer) { display: none; }
+html[data-rm="side"]:not([data-rm-end]) .rl-foot, html[data-rm="side"]:not([data-rm-end]) footer:not(main footer) { display: none; }
+html[data-rm] .fx-next { display: none; }   /* the bar already has Next */
 html[data-rm="side"] [data-rm-now] { animation: rm-in-fwd .28s cubic-bezier(.2, .8, .3, 1) both; }
 html[data-rm="side"][data-rm-go="back"] [data-rm-now] { animation-name: rm-in-back; }
 html[data-rm="side"] [data-rm-now] :is(img, video) { max-height: 62vh; object-fit: contain; }
@@ -53,14 +54,14 @@ html[data-rm="side"] [data-rm-now] :is(img, video) { max-height: 62vh; object-fi
 @media (orientation: landscape) and (max-height: 500px) {
   .rm-bar { max-width: 34rem; padding: .25rem; bottom: .2rem; }
   .rm-mid p { margin-top: .15rem; }
-  html[data-rm="side"] main { min-height: 60vh; }
+  html[data-rm="side"] main { min-height: 100vh; min-height: 100dvh; padding-bottom: 4.5rem !important; }
   html[data-rm="side"] [data-rm-now] :is(img, video) { max-height: 56vh; }
   html[data-rm="down"] [data-rm-gap] { margin-top: 32vh !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { html[data-rm] :is([data-rm-now], [data-rm-past], [data-rm-wait]), .rm-track span { transition: none !important; animation: none !important; translate: none !important; } }
 html[data-still] :is([data-rm-now], [data-rm-past], [data-rm-wait]) { transition: none !important; animation: none !important; translate: none !important; }
-@media print { .rm-float, .rm-bar, .rm-panel { display: none !important; } [data-rm-off] { display: revert !important; } [data-rm-wait], [data-rm-past] { opacity: 1 !important; } }
+
 
 /* one at a time has its own bar: the sprite's offer waits, and focus moved by Next draws no box round a paragraph */
 html[data-rm] .gd-offer { display: none; }
@@ -70,3 +71,22 @@ html[data-rm] .gd-offer { display: none; }
 /* a hidden list item must still count, or step 2 is numbered 1 on its own screen */
 html[data-rm="side"] li[data-rm-off] { display: list-item !important; visibility: hidden; position: absolute; width: 1px; height: 1px; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip-path: inset(50%); }
 html[data-rm="side"] li[data-rm-off] * { visibility: hidden !important; animation: none !important; }
+
+/* a phone on its side, turning pages: a step's words on the left and its picture on the right, like an open book */
+@media (orientation: landscape) and (max-height: 500px) {
+  html[data-rm="side"] :is(li, .ar2-step)[data-rm-now]:has(img, svg.pic, figure, canvas, [class*="pic"]) { display: grid !important; grid-template-columns: 1fr 1fr; align-items: center; gap: .8rem; }
+}
+
+/* paper gets the whole page. Kept last and at least as specific as the screen rules above */
+@media print {
+  .rm-float, .rm-bar, .rm-panel { display: none !important; }
+  html[data-rm] [data-rm-off]:not(#_) { display: revert !important; visibility: visible !important; position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip-path: none !important; }
+  html[data-rm] li[data-rm-off]:not(#_) { display: list-item !important; }
+  html[data-rm] li[data-rm-off]:not(#_) * { visibility: visible !important; }
+  html[data-rm] :is([data-rm-wait], [data-rm-past]):not(#_) { opacity: 1 !important; translate: none !important; }
+  html[data-rm] [data-rm-gap]:not(#_) { margin-top: 0 !important; }
+  html[data-rm] .rl-foot { display: block !important; }
+}
+
+/* the site's look question sits above the reading bar, not on it */
+html[data-rm] .rl-ask { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important; }

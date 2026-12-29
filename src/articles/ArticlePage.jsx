@@ -31,6 +31,7 @@ import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
 import { artScene, artReal, ARTICLE_CLIP } from "./art";
 import ArticleArt from "./ArticleArt";
 import { beatsOf } from "./beats";
+import { halves } from "./halves.js";
 import { Fold } from "../ui/Fold.jsx";
 import TopBar from "../ui/TopBar.jsx";
 import SiteFooter from "../ui/SiteFooter.jsx";
@@ -95,6 +96,9 @@ function resolve(a) {
   };
 }
 
+// a closed part's teaser: its first sentence, and only a short one (a long one repeated the text below it in the heading)
+const teaser = (t) => { const s = (String(t).match(/^.*?[.!?]['"’”]?(?=\s|$)/) || [t])[0]; return s.split(/\s+/).length <= 8 ? s : ""; };
+
 /** One world's trimmed words per section: { title, preview, texts } where texts is null when it equals the original. */
 function worldWords(a, ov, voice) {
   const v = voice === DEFAULT_VOICE ? a : applyVoice(a, ov?.[voice]);
@@ -108,7 +112,7 @@ function worldWords(a, ov, voice) {
       });
       const same = texts.every((t, j) => t === s.steps[j].text);
       const first = texts[0] === s.steps[0]?.text ? s.steps[0] : vs.steps?.[0];
-      return { title: vs.title || s.title, preview: beatsOf(first || {})[0] || "", texts: same ? null : texts };
+      return { title: vs.title || s.title, preview: teaser(beatsOf(first || {})[0] || ""), texts: same ? null : texts };
     }),
   };
 }
@@ -235,7 +239,7 @@ export default function ArticlePage() {
       <div className="ar2-end">
         {a.careLine && (
           <aside className="ar2-care" aria-label="When to call in a pro">
-            <p><b><W real="When to see a professional." cozy="When to call in a pro." /></b> {a.careLine}</p>
+            {halves(a.careLine).map((t, i) => <p key={i}>{i === 0 && <><b><W real="When to see a professional." cozy="When to call in a pro." /></b>{" "}</>}{t}</p>)}
           </aside>
         )}
         <Finale key={slug} a={a} quiet={isQuiet(a)} first={first} />

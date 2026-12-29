@@ -10,7 +10,7 @@ import { useLocation } from "react-router-dom";
 import { loadSteps } from "../guide/steps.js";
 import { onTurn, holderNow } from "../ui/turns.js";
 import { isStill } from "../ui/still.js";
-import { KEEP, mainOf, unitsOf, unitHolding } from "./units.js";
+import { KEEP, CARE, mainOf, unitsOf, unitHolding } from "./units.js";
 import "./modes.css";
 
 const MODE = "relish.read.mode", DIR = "relish.read.dir", AT = "relish.read.at";
@@ -88,8 +88,11 @@ export default function Modes() {
       const main = mainOf(); if (!main || main.matches("[aria-busy=true]")) return;
       clearMarks();   // measure the page as it is, not with our own spacing and hiding on it
       const next = unitsOf(main);
-      const prev = unitsRef.current[atRef.current]?.els[0];
-      let i = prev?.isConnected ? unitHolding(next, prev) : -1;
+      // stay with what has focus, else what was on screen, else the same number (React may have swapped the node)
+      const held = document.activeElement, prev = unitsRef.current[atRef.current]?.els[0];
+      let i = held && held !== main && main.contains(held) ? unitHolding(next, held) : -1;
+      if (i < 0 && prev?.isConnected) i = unitHolding(next, prev);
+      if (i < 0) i = atRef.current;
       if (first && next.length) {
         first = false;
         const target = location.hash && document.getElementById(location.hash.slice(1));
@@ -102,16 +105,34 @@ export default function Modes() {
     later();
     // our own marks are attributes, so they never wake this
     const mo = new MutationObserver((recs) => { if (recs.some((r) => r.target.closest?.("main"))) later(); });
-    mo.observe(document.body, { childList: true, subtree: true });
-    window.addEventListener("resize", later); window.addEventListener("hashchange", later);
-    return () => { clearTimeout(t); mo.disconnect(); window.removeEventListener("resize", later); window.removeEventListener("hashchange", later); clearMarks(); };
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "open"] });
+    // a phone keyboard resizes the page: do not re-cut under someone who is typing
+    const resized = () => { if (!document.activeElement?.matches("input,textarea,select,[contenteditable]")) later(); };
+    const jump = () => {
+      const target = document.getElementById(location.hash.slice(1)), i = target ? unitHolding(unitsRef.current, target) : -1;
+      if (i >= 0) { atRef.current = i; setAt(i); }
+    };
+    window.addEventListener("resize", resized); window.addEventListener("hashchange", jump);
+    return () => { clearTimeout(t); mo.disconnect(); window.removeEventListener("resize", resized); window.removeEventListener("hashchange", jump); clearMarks(); };
   }, [stepping, dir, pathname]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!stepping) return undefined;
     document.documentElement.setAttribute("data-rm", dir);
-    return () => document.documentElement.removeAttribute("data-rm");
+    return () => { const root = document.documentElement; root.removeAttribute("data-rm"); root.removeAttribute("data-rm-go"); root.removeAttribute("data-rm-end"); };
   }, [stepping, dir]);
+
+  // sideways, a jump button aimed at a hidden piece turns to its page first (scrollIntoView does nothing on a hidden one)
+  useEffect(() => {
+    if (!side) return undefined;
+    const plain = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function into(...args) {
+      const i = mainOf()?.contains(this) ? unitHolding(unitsRef.current, this) : -1;
+      if (i >= 0 && i !== atRef.current) { atRef.current = i; flushSync(() => setAt(i)); }
+      return plain.apply(this, args);
+    };
+    return () => { Element.prototype.scrollIntoView = plain; };
+  }, [side]);
 
   // mark the page for the current unit
   useLayoutEffect(() => {
@@ -121,6 +142,8 @@ export default function Modes() {
     const now = units[at] || units[0];
     now.els.forEach((e) => e.setAttribute("data-rm-now", ""));
     main.querySelectorAll(KEEP).forEach((e) => e.setAttribute("data-rm-keep", ""));
+    document.documentElement.toggleAttribute("data-rm-end", at >= units.length - 1);   // the footer comes with the last page
+    const safe = (e) => e.closest(`${KEEP},${CARE}`) || e.querySelector(`${KEEP},${CARE}`);
     if (side) {
       const path = new Set();
       [...now.els, ...main.querySelectorAll("[data-rm-keep]")].forEach((e) => { for (let x = e; x && x !== main; x = x.parentElement) path.add(x); });
@@ -132,14 +155,13 @@ export default function Modes() {
     } else {
       units.forEach((u, i) => {
         if (i) u.els[0].setAttribute("data-rm-gap", "");
-        if (i < at) u.els.forEach((e) => e.setAttribute("data-rm-past", ""));
-        if (i > at) u.els.forEach((e) => { if (!e.querySelector(KEEP) && !e.matches(KEEP)) e.setAttribute("data-rm-wait", ""); });
+        if (i !== at) u.els.forEach((e) => { if (!safe(e)) e.setAttribute(i < at ? "data-rm-past" : "data-rm-wait", ""); });
       });
     }
     try { const all = JSON.parse(sessionStorage.getItem(AT) || "{}"); all[pathname] = at; sessionStorage.setItem(AT, JSON.stringify(all)); } catch { /* private mode */ }
   }, [stepping, side, units, at, pathname]);
 
-  const go = useCallback((i, move = true) => {
+  const go = useCallback((i, move = true, focus = true) => {
     const list = unitsRef.current;
     const next = Math.min(Math.max(i, 0), list.length - 1);
     if (next === atRef.current || next < 0) return;
@@ -149,9 +171,15 @@ export default function Modes() {
     requestAnimationFrame(() => {
       const el = list[next]?.els[0]; if (!el) return;
       ownScroll.current = Date.now() + 900;
-      if (dir === "side") window.scrollTo(0, 0);
+      // a phone on its side has no room to spare: the top bar scrolls away and the page starts at the top edge
+      if (dir === "side") window.scrollTo(0, innerHeight <= 500 ? (mainOf()?.getBoundingClientRect().top ?? 0) + scrollY : 0);
       else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.22, behavior: still() ? "auto" : "smooth" });
-      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+      if (!focus) return;   // pressed on the bar: stay there, the count is read out
+      // lend a tab stop only to what has none, and take it back on the way out
+      if (!el.matches("a[href],button,input,select,textarea,summary,[tabindex]")) {
+        el.setAttribute("tabindex", "-1");
+        el.addEventListener("blur", () => el.removeAttribute("tabindex"), { once: true });
+      }
       el.focus({ preventScroll: true });
     });
   }, [dir]);
@@ -183,29 +211,35 @@ export default function Modes() {
   useEffect(() => {
     if (!stepping) return undefined;
     const layered = () => !!document.querySelector(".gl-pop,[role=dialog][aria-modal=true],dialog[open],.lb-back,.gl-zoom");
+    const sideways = (el) => { for (; el && el !== document.body; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true; return false; };
+    // a tap that closes a word card must not also turn the page: look before the card closes
+    let under = false;
+    const before = () => { under = layered(); };
     const key = (e) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input,textarea,select,[contenteditable],[role=slider],[role=tablist],[role=radiogroup]") || layered()) return;
-      const d = e.key === "ArrowRight" || (side && e.key === "PageDown") ? 1 : e.key === "ArrowLeft" || (side && e.key === "PageUp") ? -1 : 0;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input,textarea,select,video,audio,[contenteditable],[role=slider],[role=tablist],[role=radiogroup],[role=listbox],[role=grid]") || sideways(e.target) || layered()) return;
+      // Page Up and Down read the rest of a tall page first, then turn it
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      const d = e.key === "ArrowRight" || (side && e.key === "PageDown" && bottom) ? 1 : e.key === "ArrowLeft" || (side && e.key === "PageUp" && scrollY < 4) ? -1 : 0;
       if (d) { e.preventDefault(); go(atRef.current + d); }
     };
     document.addEventListener("keydown", key);
     if (!side) return () => document.removeEventListener("keydown", key);
     let from = null, swiped = 0;
-    const sideways = (el) => { for (; el && el !== document.body; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true; return false; };
-    const start = (e) => { const t = e.touches[0]; from = e.touches.length === 1 && !layered() && !e.target.closest("canvas,input,[role=slider]") && !sideways(e.target) ? [t.clientX, t.clientY] : null; };
+    window.addEventListener("pointerdown", before, true);
+    const start = (e) => { const t = e.touches[0]; from = e.touches.length === 1 && !under && !layered() && !e.target.closest("canvas,input,[role=slider]") && !sideways(e.target) ? [t.clientX, t.clientY] : null; };
     const end = (e) => {
       if (!from) return;
       const t = e.changedTouches[0], dx = t.clientX - from[0], dy = t.clientY - from[1]; from = null;
       if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) { swiped = Date.now(); go(atRef.current + (dx < 0 ? 1 : -1)); }
     };
     const tap = (e) => {
-      if (Date.now() - swiped < 400 || e.defaultPrevented || layered() || e.target.closest(CONTROL) || String(getSelection())) return;
+      if (Date.now() - swiped < 400 || e.defaultPrevented || under || layered() || e.target.closest(CONTROL) || String(getSelection())) return;
       if (!e.target.closest("main,.rl-page")) return;
       const x = e.clientX / innerWidth;
       if (x > 0.8) go(atRef.current + 1); else if (x < 0.2) go(atRef.current - 1);
     };
     document.addEventListener("touchstart", start, { passive: true }); document.addEventListener("touchend", end, { passive: true }); document.addEventListener("click", tap);
-    return () => { document.removeEventListener("keydown", key); document.removeEventListener("touchstart", start); document.removeEventListener("touchend", end); document.removeEventListener("click", tap); };
+    return () => { window.removeEventListener("pointerdown", before, true); document.removeEventListener("keydown", key); document.removeEventListener("touchstart", start); document.removeEventListener("touchend", end); document.removeEventListener("click", tap); };
   }, [stepping, side, go]);
 
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -251,7 +285,7 @@ export default function Modes() {
       {stepping && n > 0 ? (
         <nav className="rm-bar" aria-label="One thing at a time">
           {chooser}
-          <button type="button" className="rm-back" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Back">←</button>
+          <button type="button" className="rm-back" onClick={() => go(at - 1, true, false)} aria-disabled={at === 0} aria-label="Back">←</button>
           <div className="rm-mid">
             <div className="rm-track" aria-hidden="true">
               <span style={{ width: `${((at + 1) / n) * 100}%` }} />
@@ -262,7 +296,7 @@ export default function Modes() {
               {toCheck > 0 ? ` · ${toCheck} to ${nextCheck < 0 ? "the end" : units[nextCheck].head || "the next part"}` : at === n - 1 ? " · The end" : " · New part next"}
             </p>
           </div>
-          <button type="button" className="rm-next" onClick={() => go(at + 1)} disabled={at === n - 1}>Next →</button>
+          <button type="button" className="rm-next" onClick={() => go(at + 1, true, false)} aria-disabled={at === n - 1}>Next →</button>
         </nav>
       ) : <div className="rm-float">{chooser}</div>}
     </div>,

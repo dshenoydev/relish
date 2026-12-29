@@ -28,8 +28,8 @@ const get = (k) => { try { return localStorage.getItem(k); } catch { return null
 const set = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* private mode */ } };
 const SAFE = ".ar2-care, [data-gd-safe], .sf-card, .help-card";
 const VOICES = ["sister", "quick", "easy", "playful", "deep"];
-const PROMPT = { plan: "This week's plan, line by line.", point: "The point, in one line.", proof: "Here's how we know.", why: "What's going on underneath.",
-  women: "What the research found for women.", part: "The line to remember here.", care: "Who to talk to, if you need it." };
+const PROMPT = { plan: "This week's plan, line by line.", proof: "Here's how we know.", why: "What's going on underneath.",
+  women: "What the research found for women.", care: "Who to talk to, if you need it." };
 const isStill = () => typeof window !== "undefined" && (!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
   || Number(document.documentElement.dataset.calm || 0) >= 1 || document.documentElement.dataset.still !== undefined);
 const calmLevel = () => Number(document.documentElement.dataset.calm || 0);
@@ -442,7 +442,7 @@ function GuideInner() {
           </div>
           <div ref={bubble} className="gd-bubble">
             {label && <p className="gd-bubble-label">{label}</p>}
-            <p className="gd-bubble-say">{view.line}</p>
+            {view.line && <p className="gd-bubble-say">{view.line}</p>}
             {extra && <p className="gd-bubble-extra">{extra}</p>}
             {voiceSupported() && (
               <button type="button" className="gd-voice" aria-pressed={voice} onClick={() => { setVoice(!voice); setChoosing(false); }} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>

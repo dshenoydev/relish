@@ -142,7 +142,7 @@ export default function DeepCard({ card }) {
               </div>))}
           </Fold>
           <Fold title="Close relatives" meta={`${card.relatives.length}`} level={3}>
-            <ul className="dc-list">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <li key={i}><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}<br /><T v={r.differs} refs={r.refs} /> <i><T v={r.changes} refs={r.refs} /></i><Cite refs={r.refs} />{page && page.id !== card.id && canSee(page.id) && <><br /><Link data-no-gloss to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></>}</li>; })}</ul>
+            <div className="dc-rels">{card.relatives.map((r, i) => { const page = PAGES.get(bare(r.name)); return <div key={i} className="dc-rel"><p><b>{r.name}</b> {r.formula && <small>{r.formula}</small>}{r.pubchemCid && <> <SourceButton className="src-link" src={{ url: `https://pubchem.ncbi.nlm.nih.gov/compound/${r.pubchemCid}`, title: `PubChem compound ${r.pubchemCid}` }}>PubChem</SourceButton></>}</p><p><T v={r.differs} refs={r.refs} /></p><p><i><T v={r.changes} refs={r.refs} /></i><Cite refs={r.refs} /></p>{page && page.id !== card.id && canSee(page.id) && <p><Link data-no-gloss to={`/nutrients/${page.id}`}>Open the {page.name} card</Link></p>}</div>; })}</div>
           </Fold>
           <Fold title="Still unexplained" meta={`${un.items.length}`} level={3}>
             {un.items.map((u, i) => (
@@ -153,7 +153,7 @@ export default function DeepCard({ card }) {
               </div>))}
             {un.aiHypotheses?.length > 0 && <aside className="dc-ai"><h4 className="dc-h4">AI hypotheses <small>made by a model, not established facts</small></h4>
               {un.aiHypotheses.map((a, i) => <div key={i} className="dc-item"><p><b><T v={a.idea} /></b></p><p><i>How it was put together:</i> <T v={a.synthesis} /> <small>(joins {a.joins.map((s) => ctx.n(s)).filter(Boolean).map((x) => `[${x}]`).join(" ")})</small></p><More v={a} /><p><i>A test:</i> <T v={a.test} /></p><p><i>Why it may not have been tried:</i> <T v={a.whyNotTried} /></p></div>)}</aside>}
-            <p className="dc-meta">Where we looked: {un.searched.join(" ")}</p>
+            <p className="dc-meta">Where we looked:</p>{un.searched.map((s, i) => <p key={i} className="dc-meta">{s}</p>)}
           </Fold>
           <Fold title="Chemistry" level={3}>
             <dl className="dc-dl">{Object.entries(ch).map(([k, v]) => k === "cooking" ? null : k === "stability" ? Object.entries(v).map(([kk, vv]) => <div key={kk}><dt>stability: {kk}</dt><dd><T v={vv} /></dd></div>) : <div key={k}><dt>{k}</dt><dd>{Array.isArray(v) ? v.map((x, i) => <div key={i}><T v={x} /></div>) : <T v={v} />}<More v={v} /></dd></div>)}</dl>

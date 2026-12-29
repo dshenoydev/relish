@@ -10,7 +10,9 @@ import Icon from "../ui/Icon.jsx";
 import { ArticleCard } from "../articles/ArticleCard.jsx";
 import LITE from "../articles/catalog-lite.json";
 import TRACKS from "./tracks.json";
+import CopyPlan from "./CopyPlan.jsx";
 import "../articles/library.css";
+import "../articles/actions/actions.css";
 import "./home.css";
 
 const BY = new Map((Array.isArray(LITE) ? LITE : Object.values(LITE)).map((a) => [a.slug, a]));
@@ -30,6 +32,7 @@ export default function TrackPage({ id }) {
       <main className="rl-wrap track-main">
         <img className="track-art" src={`/articles/scene/track-${id}.webp`} alt="" width="1024" height="720" decoding="async" />
         {t.care && <p className="track-care"><Icon name="heart" size={20} /><span>{t.care} <Link to="/articles/is-this-binge-eating">Is this binge eating?</Link></span></p>}
+        <CopyPlan t={t} />
         <ol className="track-steps">
           {t.steps.map((s, i) => (
             <li key={s.slug}>

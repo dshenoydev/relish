@@ -24,7 +24,10 @@ for (const f of fs.readdirSync(dataDir).filter((x) => /^recipes-.*\.json$/.test(
   for (const r of read(`src/atlas/data/${f}`).recipes || []) {
     const bad = (r.contains || []).filter((c) => !ALLERGENS.includes(c));
     if (bad.length) throw new Error(`${f} ${r.id}: unknown allergen ${bad}`);
-    recipes.push({ id: r.id, name: r.name, aka: r.aka || [], cuisine: r.cuisine || "", slot: r.slot || "any", diet: r.diet || "", contains: r.contains || [],
+    // mustard is a declarable allergen (UK, EU): read it off the ingredients and method, so a recipe cannot omit it
+    const mustard = /mustard|sarson/i.test([...(r.ingredients || []).map((x) => x.as), ...(r.steps || [])].join(" "));
+    const contains = mustard && !(r.contains || []).includes("mustard") ? [...(r.contains || []), "mustard"] : r.contains || [];
+    recipes.push({ id: r.id, name: r.name, aka: r.aka || [], cuisine: r.cuisine || "", slot: r.slot || "any", diet: r.diet || "", contains,
       minutes: r.prepMinutes || null, ing: (r.ingredients || []).map((x) => [x.as, x.grams]), steps: r.steps || [], keeps: r.keeps?.note || "" });
   }
 }

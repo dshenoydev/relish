@@ -2,8 +2,10 @@
 export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const pad = (n) => String(n).padStart(2, "0");
 const stamp = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-const fold = (line) => { const out = []; let s = line; while (s.length > 74) { out.push(s.slice(0, 74)); s = ` ${s.slice(74)}`; } out.push(s); return out.join("\r\n"); };
+const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n");
+// RFC 5545 3.1: at most 75 octets a line (the leading space of a continuation counts), never splitting a character.
+const octets = (c) => { const p = c.codePointAt(0); return p < 0x80 ? 1 : p < 0x800 ? 2 : p < 0x10000 ? 3 : 4; };
+const fold = (line) => { let out = "", n = 0; for (const c of line) { const w = octets(c); if (n + w > 75) { out += "\r\n "; n = 1; } out += c; n += w; } return out; };
 
 /** The next time it is `day` (0 = Sunday) at 10:00; today counts only while 10:00 is still ahead. */
 export function nextDay(day, now = new Date()) {

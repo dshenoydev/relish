@@ -12,7 +12,7 @@ let ACTIONS = null;
 function useAction(slug, i) {
   const [all, setAll] = useState(ACTIONS);
   useEffect(() => {
-    if (ACTIONS) return undefined;
+    if (ACTIONS) { setAll(ACTIONS); return undefined; }
     let live = true;
     import("./data/actions.json").then((m) => { ACTIONS = m.default; if (live) setAll(ACTIONS); }).catch(() => {});
     return () => { live = false; };

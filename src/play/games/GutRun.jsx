@@ -935,7 +935,7 @@ export default function GutRun({ onFinish }) {
         </AnimatePresence>
       </div>
       <p className="gr-source">
-        Every glow is a fact copied from a Relish article, with its source on the card:{" "}
+        Glow facts come from:{" "}
         {usedArticles.map((slug, i) => (
           <span key={slug}>{i > 0 && " · "}<Link to={`/articles/${slug}`}>{BY_SLUG[slug]?.title ?? slug}</Link></span>
         ))}

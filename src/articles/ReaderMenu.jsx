@@ -50,7 +50,7 @@ export default function ReaderMenu({ explicit, setVoice, sensitive, tags, has, f
         <div className="rl-menu-label">Line tools</div>
         <p className="ar2-aa-tools">{sensitive ? "Press and hold a line to select it; Batch keeps it." : "Press and hold a line to select it."}</p>
         {(sensitive ? TOOLS.filter((t) => t.id === "batch") : TOOLS).map((t) => (
-          <details key={t.id} className="ar2-aa-tool"><summary>{t.label}: {t.short}</summary><p>{EXPLAIN[t.id].what}</p><p><i>Why the name?</i> {EXPLAIN[t.id].why}</p></details>
+          <details key={t.id} className="ar2-aa-tool"><summary>{t.label}: {t.short}</summary><p>{EXPLAIN[t.id].what}</p></details>
         ))}
       </div>
     </details>

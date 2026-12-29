@@ -25,7 +25,7 @@ export default function NudgeCard({ slug }) {
       <div className="an-row">
         {e?.kind === "done" ? (
           <>
-            <span className="an-done"><Icon name="check" size={16} /> {t.enough ? "Done. That's enough for this week." : "Done. Nice."}</span>
+            <span className="an-done"><Icon name="check" size={16} /> {t.enough ? "Done. That's enough for this week." : "Done."}</span>
             <button type="button" className="an-link" onClick={() => undo(e.id)}>Undo</button>
           </>
         ) : (

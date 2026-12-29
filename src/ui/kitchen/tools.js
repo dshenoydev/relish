@@ -16,7 +16,7 @@ export const TOOLS = [
 /** The i-card for each tool: one sentence, a two-second demo on a sample line, and why it is named that. */
 export const EXPLAIN = {
   salt: {
-    what: "Salt shows the one thing to take from a line, in the words we wrote for it. Tap again for a simpler version.",
+    what: "Salt shows the one thing to take from a line, in the words we wrote for it.",
     why: "Salt does not add a flavour. It makes the one already there easier to taste.",
     sample: ["Spinach has iron, but ", "your body takes in less of it", " than from meat, and tea or coffee with a meal lowers it more."],
     after: "The key point: your body takes in less iron from spinach.",
@@ -28,16 +28,16 @@ export const EXPLAIN = {
     after: "In your kitchen: a lentil dish from the cuisine you picked.",
   },
   mix: {
-    what: "Mix puts two lines, foods or words side by side and shows a sourced line on this site that names both. If we have none, it says so.",
+    what: "Mix puts two lines, foods or words side by side and shows a sourced line on this site that names both.",
     why: "Cooks mix things to see what they make together. Here you mix two ideas to see where the site already ties them.",
     sample: ["iron", " + ", "vitamin C"],
-    after: "Example: a sourced line that names both, with its source.",
+    after: "",
   },
   batch: {
     what: "Batch keeps a line so you can come back to it. It stays on this device and opens back at its place.",
     why: "Batch cooking is cooking once and eating all week. Here you read once and keep what matters.",
     sample: ["Cook once, ", "eat all week", "."],
-    after: "Kept. It opens back at this line.",
+    after: "",
   },
 };
 

@@ -102,7 +102,6 @@ export function TalkThrough({ start, onHeard, onCancel }) {
   return (
     <section className="am-panel" aria-labelledby="am-talk-h">
       <h2 id="am-talk-h" className="am-h2"><W real="Tell me about your days" cozy="Tell me about your days" /></h2>
-      <p className="am-soft"><W real="Home, kitchen, time, moving you enjoy." cozy="Home, kitchen, time, moving you like." /></p>
       <div className="am-talk">
         <textarea className="am-text" value={text} onChange={(e) => setText(e.target.value)} rows={5} readOnly={speech.on}
           placeholder={speech.on ? "Listening…" : "I'm in a dorm with a microwave, I have about 15 minutes, I like dancing but hate running…"}
@@ -116,7 +115,7 @@ export function TalkThrough({ start, onHeard, onCancel }) {
       </div>
       {speech.on && <p className="am-soft" role="status">Listening. Say "that's all" or tap the mic to stop.</p>}
       {speech.error === "blocked" && <p className="am-soft" role="status">The microphone is blocked for this site; typing works just as well.</p>}
-      <Fold icon="list" title="Or tap a few" preview="Life stage, kitchen, time, budget, moves you like.">
+      <Fold icon="list" title="Or tap a few">
         {QUICK.map(([slot, opts, words]) => (
           <Chips key={slot} label={SLOT_TITLE[slot]} value={draft[slot]} options={opts} words={words} onPick={(v) => pick(slot, v)} />
         ))}
@@ -172,7 +171,6 @@ export function Heard({ prefs: start, heard, picked, perWeek: goal0, onStart, on
           <span aria-live="polite"><b>{perWeek}</b> missions</span>
           <button type="button" className="am-chip" onClick={() => setPerWeek((n) => Math.min(10, n + 1))} aria-label="One more">+</button>
         </div>
-        <small className="am-soft">Reach it and you're done for the week.</small>
       </fieldset>
       <Chips label="Keep active mode on" value={until} options={["today", "week"]} words={{ today: "Just today", week: "This week" }} onPick={setUntil} />
       <div className="am-row">

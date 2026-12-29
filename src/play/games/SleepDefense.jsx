@@ -643,7 +643,7 @@ export default function SleepDefense({ onFinish, relaxed }) {
       </div>
 
       <div className="sd-legend">
-        <span className="sd-k">Who walks in tonight (tap to read why)</span>
+        <span className="sd-k">Who walks in tonight</span>
         <div className="sd-legend-row">
           {Object.entries(THREATS).map(([k, T]) => (
             <button key={k} type="button" className="sd-legend-btn" style={{ "--c": T.color }} onClick={() => openCard({ kind: "threat", key: k })}>

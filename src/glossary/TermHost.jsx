@@ -242,7 +242,7 @@ function Media({ m, name, folded }) {
   if (m.kind === "structure" && /\.sdf$/i.test(src)) {
     body = show
       ? <Suspense fallback={<p>Loading the model…</p>}><Structure src={src} alt={alt} parts={m.parts || []} onPart={(x) => { const to = typeof x === "string" ? x : x?.card; const el = document.querySelector(`.gl-pop [data-term="${to}"]`); if (to && el) openTerm(uidOf(el), to, el, depthOf(el)); }} /></Suspense>
-      : <button type="button" className="gl-show" onClick={() => setShow(true)}><Icon name="search" size={14} /> Show the molecule, to turn with a finger</button>;
+      : <button type="button" className="gl-show" onClick={() => setShow(true)}><Icon name="search" size={14} /> Show the molecule</button>;
   } else if (m.kind === "interactive" || /\.html$/i.test(src)) {
     body = show
       ? <iframe src={src} title={alt} loading="lazy" sandbox="allow-scripts" style={{ height: Math.min(m.height || 420, 620) }} />

@@ -107,7 +107,6 @@ export default function Category({ zone, onPick, onClose, onAdd, onPlate, FoodIc
           {tab === "time" && <>
             <p className="bp-cat-lead">{g.time.short} <Badge level={g.time.level} /></p>
             {g.time.claims.map((id) => <Claim key={id} id={id} />)}
-            {!g.time.claims.length && <p>Eat it when it fits your day.</p>}
             {g.breakfast.length > 0 && <details className="bp-cat-more"><summary>Ways to get it into breakfast</summary><ul>{g.breakfast.map((t) => <li key={t}>{t}</li>)}</ul></details>}
           </>}
           {tab === "know" && <>

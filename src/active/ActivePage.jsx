@@ -66,7 +66,7 @@ function Meter({ s }) {
       </div>
       <p className="am-meter-t">
         {t.enough
-          ? <b>That's enough for this week. Rest counts too.</b>
+          ? <b>That's enough for this week.</b>
           : <><b>{t.week} of {t.perWeek}</b> <W real="this week" cozy="this week, at your pace" /></>}
       </p>
       <p className="am-meter-s">{t.points} done since you started</p>
@@ -87,7 +87,7 @@ function MissionCard({ m, s }) {
       <div className="am-acts">
         {e ? (
           <>
-            <span className="am-state">{e.kind === "done" ? <><Icon name="check" size={16} /> Done{e.by !== "me" ? ` (from ${e.by.slice(6)})` : ""}</> : "Not today. That's fine."}</span>
+            <span className="am-state">{e.kind === "done" ? <><Icon name="check" size={16} /> Done{e.by !== "me" ? ` (from ${e.by.slice(6)})` : ""}</> : "Not today."}</span>
             <button type="button" className="am-link" onClick={() => undo(e.id)}>Undo</button>
           </>
         ) : (
@@ -158,13 +158,12 @@ function Missions({ s, onChange }) {
       <Fold id="crews" icon="people" title={{ real: "Crews and the community jar", cozy: "Your crew's jar" }}>
         <Crews signedIn={signedIn} />
       </Fold>
-      <Fold id="for-you" icon="book" title={{ real: "Articles for you", cozy: "Reads for you" }} preview="Picked from your answers and what you've done.">
+      <Fold id="for-you" icon="book" title={{ real: "Articles for you", cozy: "Reads for you" }}>
         <Suspense fallback={<p className="am-soft" aria-busy="true">Finding a few…</p>}>
           <ActiveArticles prefs={s.prefs} recentSlugs={recentSlugs} />
         </Suspense>
       </Fold>
-      <Fold id="connect" icon="calendar" title={{ real: "Calendar and agents", cozy: "Your calendar and helpers" }}
-        preview={signedIn ? undefined : "Download this week as a calendar file."}>
+      <Fold id="connect" icon="calendar" title={{ real: "Calendar and agents", cozy: "Your calendar and helpers" }}>
         <Connect signedIn={signedIn} />
       </Fold>
       <Fold id="enough" icon="heart" title={{ real: "Your enough and your answers", cozy: "Your enough and your answers" }} preview={`${s.goal.perWeek} missions is a full week.`}>

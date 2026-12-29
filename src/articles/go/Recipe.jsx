@@ -3,7 +3,6 @@
 // When nothing is close it says so and offers the nearest as "not the same dish".
 import { useEffect, useMemo, useState } from "react";
 import Icon from "../../ui/Icon.jsx";
-import Info from "../../ui/Info.jsx";
 import { ExportButtons } from "../Takeaway.jsx";
 import ShopExport from "../../shop/ShopExport.jsx";
 import { matchRecipes, recipeItems, recipeText, ALLERGEN_LABEL } from "./match.js";
@@ -72,7 +71,6 @@ export function RecipeCard({ hit, url, onSwap, others = [] }) {
         <ExportButtons ids={["share", "copy", "notes", "notion", "print", "md"]} getPayload={() => payload(r, url)} labels={{ copy: "Copy recipe and list", share: "Share…" }} first={3} />
         <p className="go-sub">Shopping list for this recipe</p>
         <ShopExport items={recipeItems(r)} title={`Relish list: ${r.name}`} />
-        <div className="go-fine"><Info about="the shop buttons">Instacart's one-tap list switches on when Relish has its Instacart key. Until then, "Shop at…" opens a store search for each item.</Info></div>
       </details>
       {others.length > 0 && (
         <div className="go-others"><p className="go-sub">Or one of these</p>

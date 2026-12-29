@@ -372,7 +372,7 @@ export default function Accounts() {
 
         {user && profile === null && mode === "setup" && (
           <section className="ac-card">
-            <p className="ac-quiet"><W real="One step left before anything is saved." cozy="Almost there! One last step before we save anything." /></p>
+            <p className="ac-quiet"><W real="One step left before anything is saved." cozy="One last step before we save anything." /></p>
             <Gate ageOk={ageOk} setAgeOk={setAgeOk} consent={consent} setConsent={setConsent} />
             <div className="ac-actions">
               <button className="rl-btn ac-wide" type="button" onClick={finishSetup} disabled={!gateOk || busy}><W real="Start saving" cozy="Start saving" /></button>

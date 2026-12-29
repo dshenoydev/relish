@@ -47,15 +47,14 @@ function grains(kind, x, y, host) {
   }
 }
 
-/* ---- the little "i" card: one sentence, a two-second demo, and why it is named that ---- */
+/* ---- the little "i" card: one sentence, a two-second demo ---- */
 function Explain({ tool, onClose }) {
   const e = EXPLAIN[tool], t = TOOLS.find((x) => x.id === tool);
   return (
     <div className="ks-ex" role="group" aria-label={`What ${t.label} does`}>
       <p className="ks-ex-what"><b>{t.label}.</b> {e.what}</p>
       <p className="ks-ex-demo" aria-hidden="true">{e.sample[0]}<mark className="ks-ex-mark">{e.sample[1]}</mark>{e.sample[2]}</p>
-      <p className="ks-ex-after">{e.after}</p>
-      <p className="ks-ex-why"><i>Why the name?</i> {e.why}</p>
+      {e.after && <p className="ks-ex-after">{e.after}</p>}
       {onClose && <button type="button" className="ks-ghost" onClick={onClose}>Got it</button>}
     </div>
   );
@@ -78,9 +77,8 @@ function Note({ n, a, quiet, close, taste, setTaste, S, M, easy, flash }) {
       <p className="ks-lbl">Salt: the key point</p>
       <p className="ks-big">{simple && sim ? sim : <Hi s={s.point} m={s.mark} />}</p>
       <p className="ks-row2">
-        {sim ? <button type="button" className="ks-ghost" onClick={() => setSimple(!simple)}>{simple ? "Back to the key point" : "Simpler"}</button> : <span className="ks-small">That is already as simple as we have it.</span>}
+        {sim ? <button type="button" className="ks-ghost" onClick={() => setSimple(!simple)}>{simple ? "Back to the key point" : "Simpler"}</button> : null}
       </p>
-      <p className="ks-small">Same facts, fewer words. Nothing is added or changed.</p>
     </>);
   } else if (n.tool === "season") {
     const r = S ? seasonOf(S, text, taste) : null;
@@ -364,7 +362,7 @@ export default function KitchenTools({ a }) {
           {info && <Explain tool={info} onClose={() => setInfo(null)} />}
         </div>
       )}
-      {note && note.pending && host.current && createPortal(<div className="ks-note"><Explain tool="mix" onClose={() => setNote(null)} /><p className="ks-ok" role="status">Line kept for mixing. Choose a second line.</p></div>, host.current)}
+      {note && note.pending && host.current && createPortal(<div className="ks-note"><Explain tool="mix" onClose={() => setNote(null)} /></div>, host.current)}
       {note && !note.pending && host.current && createPortal(<Note n={note} a={a} quiet={quiet} close={(keep) => (keep ? setNote({ ...note, explain: false }) : setNote(null))} taste={taste} setTaste={setTaste} S={data.S} M={data.M} easy={data.easy} flash={flash} />, host.current)}
     </>
   );

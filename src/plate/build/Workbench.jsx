@@ -217,7 +217,6 @@ function Composer({ onStartDrag, onAddFood, inputRef, plateNow, replaceItems, ad
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAddFood(f.k, e.currentTarget); setText(""); } }}>
                   <FoodIcon k={f.k} size={34} />
                   <span className="bp-result-t">{f.name}<small>{describe(f, d)} · {fmt(itemEnergy({ k: f.k, ...d }))} kcal{c ? ` · ${c.label}` : ""}</small></span>
-                  <span className="bp-result-drag" aria-hidden="true"><W real="Drag or tap" cozy="Drag me!" /></span>
                 </button>
               </li>
             );
@@ -404,8 +403,6 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
           ))}
         </ul>
       )}
-      {combos.length > 0 && <p className="bp-note bp-combo-tip"><W real="Drop a sparkling food on a glowing one to make a dish, or say “combine them”."
-        cozy="Drop a sparkly food on a glowing buddy, or say “combine them”!" /></p>}
     </div>
   );
 }

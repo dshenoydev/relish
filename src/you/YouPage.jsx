@@ -78,8 +78,6 @@ function Shell({ children }) {
       } />
       {children}
       <footer className="yu-foot">
-        <p><W real="The stats are a picture of habits, not a measurement of you."
-          cozy="The game stats are a picture of habits, not a measurement of you." /></p>
         <p data-group="foot-links"><Link to="/articles">All articles</Link> · <Link to="/for">Find your corner</Link> · <Link to="/play">The arcade</Link></p>
       </footer>
     </div>
@@ -214,7 +212,6 @@ function Create({ s, set, next }) {
 
           <section className="yu-card" aria-labelledby="yu-now-t">
             <h2 id="yu-now-t"><W real="Starting point" cozy="Where you are now" /></h2>
-            <p><W real="Rough answers are fine." cozy="Rough answers are perfect." /></p>
             <Radios label="Moving on purpose" value={s.now.moveDays} onChange={(v) => set((p) => ({ now: { ...p.now, moveDays: v } }))} options={MOVE_OPTS} />
             <Radios label="Dinners you cook in a week" value={s.now.cookNights} onChange={(v) => set((p) => ({ now: { ...p.now, cookNights: v } }))} options={COOK_OPTS} />
             <Radios label="Sleep lately" value={s.now.sleep} onChange={(v) => set((p) => ({ now: { ...p.now, sleep: v } }))} options={SLEEP_OPTS} />
@@ -457,7 +454,7 @@ function ShareBox({ e, onClose }) {
         <button type="button" className="yu-mini" onClick={onClose}>Close</button>
       </div>
       {said && <p className="yu-status" role="status">{said}</p>}
-      <small className="yu-help" style={{ margin: 0 }}>You send it; Relish never messages anyone. Why bother? {R["friends-stick"].text}</small>
+      <small className="yu-help" style={{ margin: 0 }}>You send it; Relish never messages anyone. {R["friends-stick"].text}</small>
     </div>
   );
 }
@@ -575,7 +572,7 @@ function WeekCalendar({ plan, busy, setBusy, months }) {
           </li>
         ))}
       </ul>
-      <p className="yu-note">Calendar files are read and made in your browser; nothing is uploaded. Links and files carry only titles and times. <Info about="Google and Outlook">Connecting them directly needs app verification the owner hasn't set up. Google Calendar export: Settings → Import &amp; export → Export, then unzip.</Info></p>
+      <p className="yu-note">Calendar files are read and made in your browser; nothing is uploaded. Links and files carry only titles and times. <Info about="Google and Outlook">Google Calendar export: Settings → Import &amp; export → Export, then unzip.</Info></p>
     </section>
   );
 }
@@ -720,8 +717,8 @@ function Reveal({ s, set, edit, restart, noteSafety }) {
       ) : d?.enabled && (
         <aside className="yu-coach" aria-labelledby="yu-coach-t">
           <span className="yu-kicker">{d.kicker}</span>
-          <h2 id="yu-coach-t">This is the plan if nothing goes wrong. {d.name.split(" ")[0]} is for when things do.</h2>
-          <p>{d.bio} She turns this into your actual week: your kitchen, your schedule, your bad Tuesdays.</p>
+          <h2 id="yu-coach-t">Plan it with {d.name.split(" ")[0]}</h2>
+          <p>{d.bio} She turns this into your week.</p>
           <a className="rl-btn" href={d.cta.href}>{d.cta.label}</a>
         </aside>
       )}
@@ -761,8 +758,6 @@ export default function YouPage() {
           <header className="yu-hero">
             <p className="yu-kicker"><W real="Future You · habit planner" cozy="Build your character" /></p>
             <h1 className="yu-title">Future <span className="yu-title-pop">You</span></h1>
-            <div className="rl-w-real"><p className="yu-dek">See the habits you could build in 3, 6 or 12 months.</p></div>
-            <div className="rl-w-cozy"><p className="yu-dek">Meet who you'll be in a few months.</p></div>
           </header>
         )}
         {step === "reveal" && <h1 className="yu-kicker yu-kicker-c">Future You</h1>}

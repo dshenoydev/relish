@@ -186,7 +186,7 @@ function Finish({ g, result, onAgain }) {
       )}
       {d?.enabled && (
         <aside className="pk-fin-coach">
-          <p>{d.name} turns this into your own week: your kitchen, your schedule, your bad Tuesdays.</p>
+          <p>{d.name} turns this into your own week.</p>
           <a className="rl-btn" href={d.cta.href}>{d.cta.label}</a>
         </aside>
       )}
@@ -229,7 +229,6 @@ function Frame({ g }) {
         <AnimatePresence mode="wait">
           {stage === "intro" && (
             <motion.section key="intro" className="pk-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <p className="pk-intro-blurb">{g.blurb}</p>
               <p><b>How:</b> {g.how}</p>
               <p><b>Shiny sticker (optional):</b> {g.challenge}</p>
               <div className="pk-fin-row is-left">

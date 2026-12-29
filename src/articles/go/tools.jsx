@@ -50,7 +50,7 @@ function Timed({ step, text, slug, i, a, url, open = true, place = "" }) {
   const others = useMemo(() => Object.entries(go.planned).filter(([k]) => !blocks.some((b) => b.id === k)).map(([k, p]) => ({ id: k, ...fromSaved(p) })).filter((b) => b.day != null), [go.planned, blocks]);
   if (step.c && !blocks.length) return (
     <div className="go-cond">
-      <p><b>This one waits for its moment.</b> No day to put in a calendar.</p>
+      <p><b>No set day for this one.</b></p>
       <button type="button" className="go-mini" onClick={() => setBlocks(blocksFor({ step: { ...step, c: 0, w: "week" }, text, slug, i, a }))}><Icon name="calendar" size={14} /> I know when. Pick a time</button>
     </div>
   );
@@ -271,6 +271,6 @@ export const TOOLS = {
   notice: { label: "Notice", icon: "search", C: Notice },
   set: { label: "Do once", icon: "check", C: (p) => <Timed {...p} /> },
   safety: { label: "For the moment", icon: "info", C: ({ step }) => <Plain>{step.p && <p className="go-phone"><a className="rl-btn" href={`tel:${step.p.replace(/[^\d+]/g, "")}`}><Icon name="chat" size={16} /> Call {step.p}</a></p>}<p><b>Nothing to plan.</b> Read it once now, so it's familiar then.</p></Plain> },
-  none: { label: "No task", icon: "heart", C: () => <Plain><p><b>Nothing to do here.</b> This line is permission, not a task.</p></Plain> },
+  none: { label: "No task", icon: "heart", C: () => <Plain><p><b>Nothing to do here.</b></p></Plain> },
 };
 export { TIMED, KIND };

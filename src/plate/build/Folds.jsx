@@ -102,7 +102,7 @@ export function Shopping({ shop, serves, title }) {
   return (
     <div className="bp-shop">
       <p className="bp-note">For {serves} {serves === 1 ? "plate" : "plates"}. Cooked rice, dal, pasta and grains are listed as the dry weight to buy.</p>
-      <p className="bp-note">The stop is a guess from each food's name. Tap a line's shop button to move it.</p>
+      <p className="bp-note">The store is a guess from each food's name.</p>
       {stops.map((s) => (
         <div key={s.id} className="bp-aisle">
           <h3 className="bp-h3">{s.name}</h3>
@@ -125,7 +125,7 @@ export function Shopping({ shop, serves, title }) {
 
 export function Saved({ list, onOpen, onDelete }) {
   if (!list.length) return <p className="bp-note">No saved plates yet. Saved plates stay in this browser{" "}
-    and, if you <Link to="/account">sign in</Link>, on your account. They are recipes, not a food diary.</p>;
+    and, if you <Link to="/account">sign in</Link>, on your account.</p>;
   return (
     <ul className="bp-saved">
       {list.map((p) => {
@@ -159,7 +159,7 @@ export function How() {
       <p><b>Speaking to the page</b> uses your browser's own speech recognition (in Chrome, Google's speech service; in Safari, Apple's). Relish
         only receives the words, and keeps nothing on a server. Shared links carry the plate in the part of the address after “#”,
         which browsers do not send to any server.</p>
-      <p><b>{FOODS.length} foods so far.</b> Missing something? It joins once its USDA record has the cup or piece weights.</p>
+      <p><b>{FOODS.length} foods so far.</b></p>
     </div>
   );
 }

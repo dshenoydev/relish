@@ -20,9 +20,9 @@ export const isTeen = (age) => age === "13-17";
 export const isAdult = (age) => age === "18-60" || age === "61-64" || age === "65+";
 
 export const EFFORTS = [
-  { id: 0, label: "Light", blurb: "Two sessions a week. A start you can keep on a bad month.", sessions: 2, mult: 0.6, minutes: 30 },
-  { id: 1, label: "Steady", blurb: "Three sessions a week, plus strength basics. The sweet spot for most people.", sessions: 3, mult: 0.85, minutes: 45 },
-  { id: 2, label: "All in", blurb: "Five sessions a week. Great if your life has room; it's fine to step back down.", sessions: 5, mult: 1, minutes: 40 },
+  { id: 0, label: "Light", blurb: "Two sessions a week.", sessions: 2, mult: 0.6, minutes: 30 },
+  { id: 1, label: "Steady", blurb: "Three sessions a week, plus strength basics.", sessions: 3, mult: 0.85, minutes: 45 },
+  { id: 2, label: "All in", blurb: "Five sessions a week. Fine to step back down.", sessions: 5, mult: 1, minutes: 40 },
 ];
 
 // Our modelling assumptions. Shown on screen with the label "our assumption"; never presented as research.

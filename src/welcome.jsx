@@ -8,7 +8,7 @@ const STATES = {
   },
   unsubscribed: {
     h: "You're unsubscribed.",
-    p: "You won't get another email from us. The site has no sign-up form right now, so there is nothing else you need to do.",
+    p: "You won't get another email from us.",
   },
   unknown: {
     h: "We couldn't find that link.",
@@ -16,7 +16,7 @@ const STATES = {
   },
   error: {
     h: "Something went wrong on our side.",
-    p: "Nothing was changed. Try the link again in a minute; if it keeps failing, reply to any Relish email and a human will fix it.",
+    p: "Nothing was changed. Try the link again in a minute; if it keeps failing, reply to any Relish email.",
   },
 };
 

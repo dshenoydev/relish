@@ -10,6 +10,7 @@ import { canSee } from "../lib.js";
 import SourceButton from "../../sources/SourceButton.jsx";
 import Pct from "../../sources/Pct.jsx";
 import { PCT_RE } from "../Pcts.jsx";
+import { checked } from "../../sources/checked.js";
 const Viewer = lazy(() => import("./Viewer.jsx"));
 // A close relative that has its own Relish page gets a link to it. Matched on the whole name only, after dropping a
 // bracketed note, anything past a comma, "ion" and a charge: "Zinc ion (Zn2+)" is zinc, "Calcium pantothenate" is not.
@@ -48,7 +49,7 @@ function P({ t, refs }) {
     const hit = cited.find((c) => c.q && want.every((n) => numbers(c.q).includes(n)));
     const c = hit || cited[0];
     const rec = c && { id: `deep-${m.index}-${fig}`, fig, status: hit ? "verified" : "unverified", url: c.s.url, title: c.s.title, read: c.s.read, means: t, quote: hit?.q };
-    out.push(t.slice(at, m.index), <Pct key={m.index} rec={rec || { fig }} rest={t}>{fig}</Pct>);
+    out.push(t.slice(at, m.index), <Pct key={m.index} rec={checked(t, fig) || rec || { fig }} rest={t}>{fig}</Pct>);
     at = m.index + fig.length;
   }
   out.push(t.slice(at));

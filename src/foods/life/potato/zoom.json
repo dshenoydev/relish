@@ -1,0 +1,435 @@
+{
+  "id": "zoom",
+  "title": "Zoom in",
+  "line": "From the whole potato tuber down to the starch granules in one storage cell, the two starch polymers (amylose and amylopectin), and the gene for granule-bound starch synthase (GBSS), the enzyme that builds amylose.",
+  "levels": [
+    {
+      "id": "whole",
+      "title": "Whole tuber",
+      "line": "A tuber is a swollen underground stem with a skin, a flesh, eyes (buds) and a heel (general usage for the end joined to the stolon; not confirmed by a source we read).",
+      "scale": "width and mass were not read in any source opened; the drawing is simplified and not to scale",
+      "cards": ["z-tuber"],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "tissue",
+      "title": "Skin and flesh",
+      "line": "The skin is a cork-like jacket of three cell layers over the flesh, a storage tissue of living cells.",
+      "scale": "the periderm has three layers of cells (2025 field trial); layer thickness was not read in any source opened",
+      "cards": ["z-skin", "z-flesh"],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "cell",
+      "title": "One starch cell",
+      "line": "Inside a flesh cell, starch is built into granules within amyloplasts, plastids that act as starch factories.",
+      "scale": "granule size and granules per cell are not stated in the texts read (see what we do not know)",
+      "cards": ["z-starch-cell"],
+      "model": null,
+      "hotspots": []
+    },
+    {
+      "id": "molecule",
+      "title": "Starch polymers",
+      "line": "A starch granule is mostly two glucose polymers: amylose, long and mostly linear, and amylopectin, branched.",
+      "scale": "the Gels paper's 'long' amylose class is 5,000 to 20,000 glucose units per chain (degree of polymerization, DP); the passage read does not report a measured longest chain",
+      "cards": ["z-amylose", "z-amylopectin"],
+      "model": null,
+      "hotspots": [],
+      "molecules": [
+        {
+          "name": "Amylose",
+          "cid": null,
+          "card": "z-amylose",
+          "note": "PubChem compound ID (CID) not cited in any source we read, so no 3D file is given"
+        },
+        {
+          "name": "Amylopectin",
+          "cid": null,
+          "card": "z-amylopectin",
+          "note": "PubChem compound ID (CID) not cited in any source we read, so no 3D file is given"
+        }
+      ]
+    },
+    {
+      "id": "gene",
+      "title": "Gene: GBSS",
+      "line": "One gene, GBSS, makes granule-bound starch synthase. Its enzyme adds glucose units into amylose.",
+      "scale": "genomic span from the NCBI Gene record (genomicinfo field): contig NW_006238976.1, positions 91,429 to 95,113, about 3.7 thousand bases; 14 exons. Not drawn to scale.",
+      "cards": ["z-gbss"],
+      "model": null,
+      "hotspots": [],
+      "genes": [
+        {
+          "symbol": "GBSS",
+          "ncbi": "102577459",
+          "chromosome": "Un (unplaced in the NCBI record: not assigned to a numbered chromosome)",
+          "does": "The record gives the name GBSS, the description granule-bound starch synthase, and the aliases GBSS-I, GBSSI, WAXY, amf; it has no function text. The 2026 low-amylose study (PMC13873408) says granule-bound starch synthase I catalyzes amylose synthesis in amyloplasts. Species: potato, Solanum tuberosum.",
+          "card": "z-gbss"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "z-tuber",
+      "title": "The whole tuber: a swollen stem with eyes and a heel",
+      "line": "A potato tuber is an underground stem that swelled into a storage organ, and its eyes are buds.",
+      "more": [
+        "A stolon is an underground stem that grows sideways from the base of the plant. The 2026 dormancy review says that during tuber development the stolon undergoes radial expansion, meaning it swells outward.",
+        "Eyes are buds. Each node on the stolon carries a bud, and the review says these buds develop into the eyes of the tuber. The review suggests the youngest bud, nearest the stolon tip, is the last to enter endodormancy, the deep rest that stops a bud growing even in good conditions.",
+        "The heel is the end that was joined to the stolon. That meaning is general usage, not confirmed by a source we read. Its cells and its vascular link were not described in any source we read."
+      ],
+      "facts": [
+        {
+          "k": "Origin of eyes",
+          "v": "axillary buds at each stolon node develop into the eyes of the tuber",
+          "src": ["z-dorm26"]
+        },
+        {
+          "k": "Starch share of dry matter",
+          "v": "typically 50 to 80% in sweet potato; potato and tapioca are given only as similar high proportions, with no number",
+          "src": ["z-gels26"]
+        }
+      ],
+      "src": ["z-dorm26", "z-gels26"],
+      "links": ["z-skin", "z-flesh", "z-starch-cell"]
+    },
+    {
+      "id": "z-skin",
+      "title": "The skin: a three-layer cork jacket",
+      "line": "The skin is a periderm: three layers of cork-like cells, the outer ones waterproofed with suberin.",
+      "more": [
+        "The periderm forms under the epidermis, the first skin layer, starting from the hypodermis, the layer of cells just beneath it. The 2025 field trial says it develops into three specialised layers: the phelloderm (storage), phellogen (growing) and phellem (protective).",
+        "The 2022 review says the outer layers are suberised phellem cells, meaning their walls carry suberin, and that the inner phelloderm cells are parenchyma-like, thin-walled cells. The word 'store' is the 2025 field trial's label for this layer, not the 2022 review's.",
+        "As tubers expand, the 2025 trial says, new phellem cells are produced to cover the growing surface and replace cells that are shed."
+      ],
+      "facts": [
+        {
+          "k": "Layers, outside to inside",
+          "v": "phellem (protective), phellogen (growing layer), phelloderm (storage)",
+          "src": ["z-periderm25", "z-periderm22"]
+        },
+        {
+          "k": "Where it starts",
+          "v": "from the hypodermis, beneath the epidermis",
+          "src": ["z-periderm25"]
+        }
+      ],
+      "src": ["z-periderm25", "z-periderm22"],
+      "links": ["z-flesh", "z-tuber"]
+    },
+    {
+      "id": "z-flesh",
+      "title": "The flesh: storage cells under the skin",
+      "line": "The flesh is a storage tissue of parenchyma, living thin-walled cells, and the skin sits directly on it.",
+      "more": [
+        "The 2025 field trial calls the storage tissue parenchyma. It measures the skin's grip as the torque needed to shear the periderm from the tuber cortex, the outer region of the flesh.",
+        "We did not find an open source in our reads that counts the cell layers of the cortex, or gives its thickness or colour zones. Those details are not confirmed here."
+      ],
+      "facts": [
+        {
+          "k": "Storage tissue",
+          "v": "parenchyma",
+          "src": ["z-periderm25"]
+        },
+        {
+          "k": "Skin is sheared from",
+          "v": "the tuber cortex (field test, 2025)",
+          "src": ["z-periderm25"]
+        }
+      ],
+      "src": ["z-periderm25"],
+      "links": ["z-skin", "z-starch-cell"]
+    },
+    {
+      "id": "z-starch-cell",
+      "title": "A starch cell: granules inside amyloplasts",
+      "line": "In the storage cells, starch is a granular store of glucose chains, made inside amyloplasts.",
+      "more": [
+        "A plastid is a compartment inside a plant cell that is bounded by membranes (general biology; no source read or cited for this sentence; the 2023 study uses the term without defining it). The 2023 study on potato tuber discs says starch is accumulated as a complex granular structure of alpha-glucans, glucose chains with alpha bonds, in the amyloplast of the storage cell.",
+        "The same study says that in potato tubers, starch synthesis is confined to the amyloplasts. So sugar must cross the amyloplast envelope, the membrane around the plastid, before it can be built into starch.",
+        "How many granules a cell holds, and how big they are, is not stated in the texts we read. A 2025 study cites a 2016 study on granule size that we did not open."
+      ],
+      "facts": [
+        {
+          "k": "Where starch is made",
+          "v": "inside amyloplasts of storage parenchyma",
+          "src": ["z-starch23"]
+        },
+        {
+          "k": "Structure",
+          "v": "a complex granular structure of alpha-1,4 and alpha-1,6 linked glucose chains",
+          "src": ["z-starch23"]
+        }
+      ],
+      "src": ["z-starch23"],
+      "links": ["z-flesh", "z-amylose", "z-amylopectin"]
+    },
+    {
+      "id": "z-amylose",
+      "title": "Amylose: the long, mostly linear glucose chain",
+      "line": "Amylose is a starch polymer of glucose units joined by alpha-1,4 bonds, in long chains.",
+      "more": [
+        "The 2026 low-amylose study defines amylose as alpha-D-glucan chains linked by alpha-1,4 bonds. General knowledge, no source read or cited for this sentence: each bond joins carbon 1 of one glucose unit to carbon 4 of the next, and the chain coils into a helix, which is why iodine turns starch blue.",
+        "The 2026 Gels paper, which compares potato, sweet potato and tapioca starch, sorts amylose by degree of polymerization (DP, the number of glucose units in one chain): short 100 to 500, medium 500 to 5,000, long 5,000 to 20,000.",
+        "Total amylose was 21.98% in the potato starch and 28.11% in the tapioca starch of that paper. The potato starch (PS) was obtained from a commercial supplier; the passage read does not say how many samples there were or which variety, so the figure is not potato in general."
+      ],
+      "facts": [
+        {
+          "k": "Total amylose, potato starch (commercial supplier; sample count not stated in the passage read)",
+          "v": "21.98% (variety not named in the text read)",
+          "src": ["z-gels26"]
+        },
+        {
+          "k": "Amylose chain classes",
+          "v": "short DP 100 to 500; medium DP 500 to 5,000; long DP 5,000 to 20,000",
+          "src": ["z-gels26"]
+        }
+      ],
+      "src": ["z-gels26", "z-lowamy26"],
+      "links": ["z-amylopectin", "z-gbss", "z-starch-cell"]
+    },
+    {
+      "id": "z-amylopectin",
+      "title": "Amylopectin: the branched glucose polymer",
+      "line": "Amylopectin is branched: short alpha-1,4 chains joined by alpha-1,6 bonds at branch points.",
+      "more": [
+        "The 2026 low-amylose study defines amylopectin as composed of relatively short alpha-1,4 glucan chains joined together by alpha-1,6 bonds at branch points. General knowledge, no source read or cited for this sentence: the branch bond is the same kind of joint, made at carbon 6 instead of carbon 4.",
+        "In the 2026 Gels paper, potato starch had notably more amylopectin in the medium chain range (DP 13 to 24, 40.80%) than sweet potato or tapioca starch.",
+        "The 2026 low-amylose study says that in potatoes, while varieties differ, the typical ratio of amylose to amylopectin is approximately 25:75. That ratio cites a source we did not open, so we report it as the study's statement only."
+      ],
+      "facts": [
+        {
+          "k": "Branch bond",
+          "v": "alpha-1,6 at branch points",
+          "src": ["z-lowamy26"]
+        },
+        {
+          "k": "Amylose to amylopectin in potatoes (as stated, citing an unopened source)",
+          "v": "approximately 25:75, varieties differ",
+          "src": ["z-lowamy26"]
+        }
+      ],
+      "src": ["z-lowamy26", "z-gels26"],
+      "links": ["z-amylose", "z-starch-cell", "z-gbss"]
+    },
+    {
+      "id": "z-gbss",
+      "title": "GBSS: the enzyme that builds amylose inside the granule",
+      "line": "GBSS, granule-bound starch synthase, adds glucose units to a growing chain to make amylose. Granule-bound means it stays attached to the starch granule.",
+      "more": [
+        "An enzyme is a protein that speeds one chemical reaction. The 2026 low-amylose study says granule-bound starch synthase I (GBSSI) catalyzes amylose synthesis in amyloplasts. The reaction (glucose added one unit at a time to the chain end) is general biochemistry, not from that study.",
+        "The same study made a potato line named t33, in which GBSSI was suppressed by RdDM-mediated transcriptional gene silencing: a chemical mark on the DNA (DNA methylation) switched the gene's activity down without changing its letters. Fraction I, which mainly contains amylose, was 13.9% of wild-type starch and 8.0% of t33 starch.",
+        "We read this as one study's single values. We did not read replicate numbers or error values from its results tables."
+      ],
+      "facts": [
+        {
+          "k": "Fraction I (mainly amylose), potato wild type vs t33 line",
+          "v": "13.9% vs 8.0% (gel-permeation chromatography; one study, no error values read)",
+          "src": ["z-lowamy26"]
+        },
+        {
+          "k": "Gene record",
+          "v": "GBSS, NCBI Gene ID 102577459, Solanum tuberosum (potato); contig NW_006238976.1, 91,429 to 95,113, 14 exons",
+          "src": ["z-gene-gbss"]
+        }
+      ],
+      "src": ["z-lowamy26", "z-gene-gbss"],
+      "links": ["z-amylose", "z-amylopectin", "z-starch-cell"],
+      "test": {
+        "hypothesis": "Lowering GBSS in potato tubers lowers the amylose share of the starch, measured as fraction I by gel-permeation chromatography.",
+        "procedure": "Grow wild-type potato, the t33 line and one independent GBSS-silenced line side by side under the same conditions. Harvest at maturity. Extract the starch from at least 5 tubers per line, debranch it with isoamylase (an enzyme that cuts the branch bonds), and run gel-permeation chromatography, which separates chains by size, to get the share of fraction I.",
+        "controls": {
+          "untreated": {
+            "what": "Wild-type tubers grown in the same bed as the silenced lines.",
+            "why": "The baseline share of fraction I that every silenced line is compared against."
+          },
+          "negative": {
+            "what": "A line transformed with an empty construct (the same DNA carrier without the silencing piece).",
+            "why": "Shows that going through the transformation step does not by itself lower amylose."
+          },
+          "positive": {
+            "what": "A potato line confirmed to lack GBSS protein by a protein blot (a test that uses antibodies to detect the protein).",
+            "why": "Should show a near-zero fraction I. If it does not, the assay is not measuring amylose."
+          }
+        },
+        "readout": "Fraction I as a percentage of total starch per tuber, and GBSS protein level by protein blot.",
+        "ifRight": "Fraction I falls in the silenced lines in step with the protein level, and stays near wild type in the empty-construct line.",
+        "ifWrong": "Fraction I does not fall with the protein, which would mean that the amylose in this assay comes from another enzyme, or that the separation does not measure amylose.",
+        "cost": "A set of potato lines (existing or new), one growing season in a greenhouse or field, and a size-exclusion column. Rough estimate: about 2 months of lab work after the plants are grown; making new transformed lines adds months."
+      }
+    }
+  ],
+  "terms": {
+    "stolon": "An underground stem that grows sideways from the base of the plant. A potato tuber swells from the tip of one.",
+    "heel": "The end of a tuber that was joined to the stolon (general usage; not confirmed by a source we read). Sometimes called the stem end; see what we do not know.",
+    "eyes": "Buds on the tuber. Each one grows from a bud at a stolon node.",
+    "periderm": "The protective outer jacket of a tuber or stem, made of cork-like layers that form under the first skin as the organ grows.",
+    "epidermis": "The first outer layer of cells on a plant organ.",
+    "hypodermis": "The layer of cells just under the epidermis.",
+    "phellem": "The outer cork cells of the periderm. They carry suberin in their walls.",
+    "phellogen": "The growing layer of the periderm, which divides to make the cork cells on the outside and the phelloderm on the inside.",
+    "phelloderm": "The inner layer of the periderm, made of parenchyma-like cells. The 2025 field trial calls it the storage layer.",
+    "cortex": "The outer region of the flesh, just under the skin.",
+    "parenchyma": "Thin-walled living plant cells that store and move material. The general filler tissue of many organs.",
+    "suberin": "A waxy material that blocks water and gas movement. Its polymer chains are laid into the walls of cork cells.",
+    "dry matter": "What is left of a food or plant after all its water is removed.",
+    "plastid": "A compartment inside a plant cell that has its own membranes.",
+    "amyloplast": "A plastid that makes and stores starch.",
+    "alpha-glucan": "A chain of glucose units joined by alpha bonds. Starch is made of alpha-glucans.",
+    "amylose": "The starch polymer of long, mostly linear chains of glucose units joined by alpha-1,4 bonds.",
+    "amylopectin": "The branched starch polymer: short alpha-1,4 chains joined by alpha-1,6 bonds at branch points.",
+    "degree of polymerization": "The number of glucose units in one chain. Written DP.",
+    "DP": "Degree of polymerization: the number of glucose units in one chain.",
+    "tapioca": "Starch from cassava, a root crop. Named here to compare with potato starch.",
+    "fraction I": "The first peak of a size separation, which the 2026 low-amylose study says mainly contains amylose.",
+    "gel-permeation chromatography": "A method that sorts molecules by size as they pass through a porous column; bigger molecules come out first.",
+    "isoamylase": "An enzyme that cuts the branch bonds of amylopectin, leaving straight chains to measure.",
+    "GBSS": "Granule-bound starch synthase: the enzyme that adds glucose units to make amylose.",
+    "granule-bound": "Attached to the starch granule. The name of the GBSS enzyme.",
+    "NCBI": "The National Center for Biotechnology Information, a US government database of genes and sequences.",
+    "DNA methylation": "A chemical mark (a methyl group) added to DNA that can switch a gene's activity down without changing its letters.",
+    "wild type": "The unmodified original plant, used as the comparison.",
+    "t33": "The name of one potato line in the 2026 low-amylose study. A line is a family of plants from one modified parent."
+  },
+  "sources": {
+    "z-dorm26": {
+      "label": "2026 review, Environmental, genetic and physiological factors governing potato endodormancy: from tuber development to endodormancy break, Frontiers in Plant Science (doi 10.3389/fpls.2026.1858517)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13697010/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "During potato tuber development, the stolon undergoes radial expansion, whilst axillary buds located at each node develop into the eyes of the tuber."
+    },
+    "z-periderm25": {
+      "label": "2025 field trial, Dynamic Field Assessment of Canopy Development and Periderm Maturation in Potato (Solanum tuberosum L.), Plants (doi 10.3390/plants14172780)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12431376/",
+      "type": "paper",
+      "year": 2025,
+      "read": "PART",
+      "quote": "The native periderm initially forms from the hypodermis beneath the epidermis, developing into three specialized layers: the phelloderm (storage), phellogen (meristematic), and phellem (protective)"
+    },
+    "z-periderm22": {
+      "label": "2022 review, Potato Periderm Development and Tuber Skin Quality, Plants (doi 10.3390/plants11162099)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9415511/",
+      "type": "paper",
+      "year": 2022,
+      "read": "PART",
+      "quote": "The outer layers are composed of suberized phellem cells. The inner layers, the phelloderm, are made up of parenchyma-like cells."
+    },
+    "z-starch23": {
+      "label": "2023 study, The Plastidial Glucan Phosphorylase Affects the Maltooligosaccharide Metabolism in Parenchyma Cells of Potato (Solanum tuberosum L.) Tuber Discs, Plant and Cell Physiology (doi 10.1093/pcp/pcac174)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10109208/",
+      "type": "paper",
+      "year": 2023,
+      "read": "PART",
+      "quote": "Starch is accumulated as a complex granular structure made of α-glucans (α-1,4 linked and α-1,6 branched) both in the leaf cell chloroplast (transitory starch) and in the amyloplast of the plant storage tissue cell (storage starch)"
+    },
+    "z-gels26": {
+      "label": "2026 study, A Systematic Comparative Study of Potato, Sweet Potato, and Tapioca Starches: From Molecular Architecture to Processing Performance, Gels (doi 10.3390/gels12100939)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13704648/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "The total amylose content ranged from 21.98% (PS) to 28.11% (TS), indicating a marked variety difference."
+    },
+    "z-lowamy26": {
+      "label": "2026 study, Characteristics of Potato Starch with Half the Amylose Content and its Suitability as an Ingredient, Journal of Applied Glycoscience (doi 10.5458/jag.7304102)",
+      "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873408/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Granule-bound starch synthase I (GBSSI) catalyzes the synthesis of amylose in amyloplasts. The accumulation level and activity of GBSS protein have a strong effect on the ratio between amylose and amylopectin in starch"
+    },
+    "z-gene-gbss": {
+      "label": "NCBI Gene record 102577459, GBSS, Solanum tuberosum (potato, taxid 4113); found by symbol search GBSS[sym] AND Solanum tuberosum[Organism]; quote is copied verbatim from the cached esummary JSON fields",
+      "href": "https://www.ncbi.nlm.nih.gov/gene/102577459",
+      "type": "dataset",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "\"name\": \"GBSS\", \"description\": \"granule-bound starch synthase\", \"otheraliases\": \"GBSS-I, GBSSI, WAXY, amf\", \"chromosome\": \"Un\", \"genomicinfo\": [{\"chraccver\": \"NW_006238976.1\", \"chrstart\": 91429, \"chrstop\": 95113, \"exoncount\": 14}]"
+    }
+  },
+  "unknown": [
+    "Starch granules per cell and granule size: not stated in the texts we read. The 2016 granule-size study is cited by the 2025 field trial but was not opened. A 2025 study on starch granule formation (PMC11772324) returned a server error (500) on two fetch attempts, so it was not used.",
+    "Cortex layers, cell sizes and thickness: not described in any open text we read.",
+    "Whole tuber width and mass: not read in any source opened.",
+    "Amylose share in potato starch across varieties: we hold one value (21.98%, commercial supplier; sample count and variety not stated in the passage read). The 25:75 amylose-to-amylopectin ratio cites a source we did not open.",
+    "PubChem compound IDs (CIDs) for amylose and amylopectin: none cited in any source we read, so no 3D molecule file was made. Polymers of unspecified length may not have a single CID.",
+    "GBSS gene: the record places it as Un (unplaced) and its summary field is empty. Protein length is not in the record; the exon count (14) and coordinates are in it.",
+    "The t33 numbers (13.9% vs 8.0%) are single values from one paper; replicate counts and error values from its results tables were not read.",
+    "Heel anatomy: the cells and vascular link at the stolon scar are not described in any source we read.",
+    "Number of eyes per tuber and their spacing: not stated in the texts read.",
+    "Stem end: the 2025 field trial uses the term without restating it in the passage read; we take it to mean the end joined to the stolon. Not confirmed from the paper itself."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC open-access full text, keyword passages read (PART): PMC13704648 (2026, Gels), PMC13873408 (2026, low-amylose), PMC10109208 (2023), PMC12431376 (2025), PMC13697010 (2026), PMC9415511 (2022). UNVERIFIED (no saved search log in potato/): search 'granule-bound starch synthase potato amylose' found PMC13873408 as the open hit used; UNVERIFIED (access status not checked, no saved record): a 2025 GBSSI loss-of-function paper in Carbohydrate Polymers (doi 10.1016/j.carbpol.2025.123681) is not open access and was not read."
+    },
+    {
+      "kind": "papers",
+      "status": "found, not opened",
+      "note": "PMC11772324 (2025, starch granule formation in potato tubers): server error 500 on two fetch attempts."
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "extension",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "NCBI Gene: GBSS[sym] AND Solanum tuberosum[Organism] returned 1 record (ID 102577459). GBSS1[sym] AND Solanum tuberosum[Organism] returned 0 records (searched and empty). PubChem for amylose and amylopectin: not searched, because no CID is cited in any source read."
+    },
+    {
+      "kind": "trade press",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
+  ]
+}

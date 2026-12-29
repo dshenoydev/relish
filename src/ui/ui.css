@@ -53,10 +53,11 @@
   --rl-muted: #7a645a;
   --rl-line: #f0dcc6;
   --rl-accent: #b23f26;
+  --rl-tab-mix: 92%;
   --rl-accent-ink: #ffffff;
   --rl-accent-soft: #ffe6d6;
   --rl-warm: #f2a93b;
-  --rl-good: #5fae4a; --rl-near: #f2a93b; --rl-low: #e86a5a;
+  --rl-good: #3b7a29; --rl-near: #f2a93b; --rl-low: #b83d2e;
   --rl-chart-1: #b23f26; --rl-chart-2: #f2a93b; --rl-chart-3: #5fae4a; --rl-chart-grid: #f6e6d4;
   --rl-radius: 20px;
   --rl-radius-sm: 14px;
@@ -244,9 +245,10 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 .rl-tabs { display: flex; gap: 4px; padding: 4px; border: var(--rl-bw) solid var(--rl-line); border-radius: 999px; background: var(--rl-card);
   width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .rl-tabs::-webkit-scrollbar { display: none; }
-.rl-tabs button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--rl-ink);
+.rl-tabs button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--rl-accent) var(--rl-tab-mix, 76%), #fff); color: #fff;
   font: 700 14.5px/1 var(--rl-sans); white-space: nowrap; cursor: pointer; }
-.rl-tabs button[aria-selected="true"] { background: var(--rl-accent); color: var(--rl-accent-ink); }
+/* every tab is a filled control with white text; the chosen one is the deepest and carries a warm bar */
+.rl-tabs button[aria-selected="true"] { background: var(--rl-accent); color: var(--rl-accent-ink); box-shadow: inset 0 -3px 0 var(--rl-warm); }
 .rl-figure { margin: 18px 0; }
 .rl-figure img { display: block; width: 100%; height: auto; border-radius: var(--rl-radius); background: var(--rl-accent-soft); box-shadow: var(--rl-img-frame); }
 .rl-figure figcaption { margin-top: 8px; font: var(--rl-caption); color: var(--rl-muted); }
@@ -349,3 +351,9 @@ a.rl-card:focus-visible { outline: none; box-shadow: var(--rl-focus); }
 @media (max-width: 700px) { .rl-ask { bottom: calc(62px + env(safe-area-inset-bottom, 0px)); } }
 /* counts sit on tinted folds too (a finished one is green), so they use a deeper ink than muted text on paper */
 .rl-fold-meta { color: color-mix(in srgb, var(--rl-muted) 60%, var(--rl-ink)) !important; }
+
+/* A control that cannot be used yet keeps its words readable: a dashed edge says so, never a fade. */
+button:disabled, button[disabled] { opacity: 1 !important; border-style: dashed !important; cursor: default; }
+
+/* icons on a filled tab are white like its words */
+.rl-tabs button .rl-px * { fill: #fff; }

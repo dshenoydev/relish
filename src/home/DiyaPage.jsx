@@ -1,3 +1,4 @@
+import Info from "../ui/Info.jsx";
 // "/diya" — Work with Diya. Every word about Diya comes from src/content/community.json (the same block that closes every
 // article): no invented credentials, prices or testimonials. The button goes to /consult,
 // which holds the booking link once there is one. ≤ 6 entities on the first screen.
@@ -57,7 +58,7 @@ export default function DiyaPage() {
 
         <p><Link className="rl-btn" to="/plate/build"><W real="Build your plate" cozy="Build your plate" /></Link></p>
 
-        <p className="diya-fine">{D.fineprint}</p>
+        <p className="diya-fine"><Info about="medical questions">{D.fineprint}</Info></p>
       </main>
       <SiteFooter />
     </div>

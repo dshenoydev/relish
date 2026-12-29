@@ -725,7 +725,6 @@ function Reveal({ s, set, edit, restart, noteSafety }) {
           <h2 id="yu-coach-t">This is the plan if nothing goes wrong. {d.name.split(" ")[0]} is for when things do.</h2>
           <p>{d.bio} She turns this into your actual week: your kitchen, your schedule, your bad Tuesdays.</p>
           <a className="rl-btn" href={d.cta.href}>{d.cta.label}</a>
-          <small>{d.fineprint}</small>
         </aside>
       )}
 

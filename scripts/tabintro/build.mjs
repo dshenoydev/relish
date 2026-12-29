@@ -152,10 +152,10 @@ const out = {};
   const c = J("src/content/community.json");
   out["/diya"] = {
     title: "Work with Diya", kicker: c.diya.kicker, choreo: "path",
-    facts: [c.diya.invite, c.diya.fineprint.split(". ")[0] + ".", c.diya.cta.label + "."],
+    facts: [c.diya.invite, c.diya.cta.label + "."],
     short: c.diya.invite,
     groups: [], actors: ["Say hello", "Talk it through", "One small change", "Check in"].map((t, i) => ({ t: String(i + 1), n: t, g: 0 })),
-    src: ["src/content/community.json (diya.kicker, diya.invite, diya.fineprint, diya.cta.label)"],
+    src: ["src/content/community.json (diya.kicker, diya.invite, diya.cta.label)"],
     note: "The four stepping stones are our drawing of a conversation, not a described programme. No photo, no results line.",
   };
 }

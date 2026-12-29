@@ -44,7 +44,6 @@ export default function ConsultPage() {
           <ul className="consult-list">{BRING.map(([i, t, d]) => <li key={t}><Icon name={i} size={22} /><span><b>{t}</b>{d}</span></li>)}</ul>
         </section>
         <p className="consult-next"><Link className="rl-btn" to="/plate/build"><W real="Next: build your plate" cozy="Next: build your own plate" /></Link></p>
-        <p className="diya-fine">{D.fineprint}</p>
       </main>
       <SiteFooter />
     </div>

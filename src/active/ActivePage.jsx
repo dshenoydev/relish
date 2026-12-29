@@ -73,6 +73,31 @@ function Meter({ s }) {
   );
 }
 
+// This week beside your own earlier weeks, and nobody else's. Only weeks with something done are listed (a quiet week
+// is not shown as a gap), and there is no verdict either way. Nothing renders until an earlier week exists.
+function PastWeeks({ s }) {
+  const now = weekKey(Date.now());
+  const by = {};
+  for (const e of s.log) if (e.kind === "done") { const k = weekKey(e.at); by[k] = (by[k] || 0) + 1; }
+  const past = Object.keys(by).filter((k) => k < now).sort().reverse().slice(0, 6);
+  if (!past.length) return null;
+  const rows = [now, ...past];
+  const top = Math.max(1, ...rows.map((k) => by[k] || 0));
+  return (
+    <Fold id="weeks" icon="list" title={{ real: "Your past weeks", cozy: "Your past weeks" }} preview="This week beside your own earlier ones.">
+      <ul className="am-weeks">
+        {rows.map((k) => (
+          <li key={k}>
+            <span>{k === now ? "This week so far" : `Week of ${niceDate(k)}`}</span>
+            <i aria-hidden="true"><b style={{ width: `${((by[k] || 0) / top) * 100}%` }} /></i>
+            <span>{by[k] || 0} done</span>
+          </li>
+        ))}
+      </ul>
+    </Fold>
+  );
+}
+
 function MissionCard({ m, s }) {
   const e = entryFor(m.id, s);
   return (
@@ -153,6 +178,8 @@ function Missions({ s, onChange }) {
         <button type="button" className="rl-btn is-ghost" onClick={() => newBatch(Date.now())}><Icon name="spark" size={16} /> New batch</button>
         <ShareButton s={s} />
       </div>
+
+      <PastWeeks s={s} />
 
       <Fold id="crews" icon="people" title={{ real: "Crews and the community jar", cozy: "Your crew's jar" }}
         preview={signedIn ? "Fill one jar together with friends, by invite code." : "Fill a jar together, plus what everyone did this week."}>

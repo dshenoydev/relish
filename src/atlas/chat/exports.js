@@ -53,6 +53,7 @@ export function chatContext(s, model, batchIdx = 0) {
     lowest: lowestRows(rows).map((r) => r.label),
     batch: b ? { cookDay: b.cookDay, days: b.days, dishes: b.dishes.map((d) => d.name), addons: b.addons.map((a) => a.name) } : null,
     monthDishes: [...new Set(later)].slice(0, 30),
+    labelChecks: mergeChecks((plan?.batches || []).flatMap(dishesOf)),
   };
 }
 

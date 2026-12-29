@@ -4,8 +4,8 @@
 import { food } from "../build/lib.js";
 
 const A = {
-  egg: "egg boiled-egg scrambled-egg mayonnaise",
-  milk: "milk milk-2 yogurt greek-yogurt kefir cottage-cheese cheddar mozzarella feta parmesan ricotta cream butter ghee ice-cream dark-chocolate",
+  egg: "egg boiled-egg scrambled-egg mayonnaise noodles",
+  milk: "milk milk-2 yogurt greek-yogurt kefir cottage-cheese cheddar mozzarella feta parmesan ricotta cream butter ghee ice-cream dark-chocolate pizza scrambled-egg naan",
   gluten: "pasta pasta-dry noodles soba couscous couscous-dry bulgur bulgur-dry wholewheat-bread white-bread roti wholewheat-roti naan flour-tortilla soy-sauce granola oats miso pizza minestrone",
   soy: "tofu tempeh edamame soy-milk soy-sauce miso dark-chocolate",
   peanut: "peanut-butter peanuts",
@@ -13,6 +13,7 @@ const A = {
   sesame: "sesame tahini hummus",
   fish: "salmon cod tilapia tuna sardines",
   shellfish: "shrimp",
+  mustard: "mayonnaise",
   pork: "bacon",
   beef: "beef-mince",
 };
@@ -20,15 +21,33 @@ const OF = {};
 for (const [al, keys] of Object.entries(A)) for (const k of keys.split(" ")) (OF[k] ||= new Set()).add(al);
 export const ALLERGENS = [
   ["egg", "Egg"], ["milk", "Milk and dairy"], ["gluten", "Wheat and gluten"], ["soy", "Soy"], ["peanut", "Peanut"],
-  ["treenut", "Tree nuts"], ["sesame", "Sesame"], ["fish", "Fish"], ["shellfish", "Shellfish"],
+  ["treenut", "Tree nuts"], ["sesame", "Sesame"], ["fish", "Fish"], ["shellfish", "Shellfish"], ["mustard", "Mustard"],
 ];
 const MEAT = new Set("chicken-breast chicken-thigh bacon beef-mince lamb-mince".split(" "));
 const baseKey = (k) => String(k).replace(/-dry$/, "");
 
+// Foods from the world tables have no hand-checked entry: their name can raise a flag, but never clear one.
+const NAMED = {
+  egg: /\b(eggs?|omelet\w*|mayonnaise)\b/i, milk: /\b(milk|cheese|yogurt|curd|butter|cream|paneer|ghee|lasagn\w*)\b/i,
+  gluten: /\b(wheat|bread|pasta|noodles?|lasagn\w*|naan|roti|couscous)\b/i, soy: /\b(soy\w*|tofu)\b/i, peanut: /\b(peanuts?|groundnuts?|satay)\b/i,
+  treenut: /\b(almonds?|walnuts?|cashews?|pistachios?)\b/i, sesame: /\b(sesame|tahini)\b/i, fish: /\b(fish|tuna|salmon|sardines?|anchov\w*)\b/i,
+  shellfish: /\b(shrimps?|prawns?|crab|lobster)\b/i, mustard: /\b(mustard|sarson)\b/i,
+};
+/** The plain ingredient keys behind a key: a dish built on the plate is opened into what went into it. */
+function parts(k, seen = new Set()) {
+  const sub = food(k)?.dish?.ingredients;
+  if (!sub?.length || seen.has(k)) return [k];
+  seen.add(k);
+  return sub.flatMap((x) => parts(x.k, seen));
+}
+const listed = (k) => OF[k] || OF[baseKey(k)] || (String(k).includes(":") ? Object.keys(NAMED).filter((a) => NAMED[a].test(food(k)?.name || "")) : []);
+/** True when a food (or anything inside it) comes from a table nobody has checked for allergens. */
+export const unchecked = (k) => parts(k).some((x) => String(x).includes(":"));
+
 /** Every allergen in a dish, with the ingredient that brings it. */
 export function allergensOf(dish) {
   const out = {};
-  for (const [k] of dish.ing) for (const a of OF[k] || OF[baseKey(k)] || []) (out[a] ||= []).push(k);
+  for (const [k] of dish.ing) for (const p of parts(k)) for (const a of listed(p)) (out[a] ||= []).push(k);
   return out;
 }
 export const hasMeat = (dish) => dish.ing.some(([k]) => MEAT.has(k));

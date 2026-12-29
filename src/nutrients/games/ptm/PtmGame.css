@@ -1,0 +1,83 @@
+/* Game C styles. Colours come from the --rl-* tokens in src/ui/ui.css, with fallbacks. Phone first (390 px). */
+.pk-g-ptm-sites {
+  font: var(--rl-caption, 400 15px/1.5 system-ui, sans-serif);
+  color: var(--rl-ink, #16211b);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.pk-g-ptm-sites :where(p, dl, ul) { margin: 0 0 12px; }
+.pk-g-ptm-sites .ptm-score { color: var(--rl-muted, #56625b); font-size: 14px; margin: 0; }
+.pk-g-ptm-sites .ptm-prompt { margin: 0 0 14px; }
+.pk-g-ptm-sites .ptm-note, .pk-g-ptm-sites .ptm-muted, .pk-g-ptm-sites .ptm-credit { color: var(--rl-muted, #56625b); font-size: 14px; }
+.pk-g-ptm-sites .ptm-credit { margin-top: 20px; }
+
+/* The window: 25 residues on one line, each cell a fixed share of the width (no sideways scroll). */
+.pk-g-ptm-sites .ptm-window {
+  display: grid;
+  grid-template-columns: repeat(25, minmax(0, 1fr));
+  gap: 2px;
+  padding: 12px 8px;
+  background: var(--rl-card, #fff);
+  border: var(--rl-bw, 1px) solid var(--rl-line, #e4e2db);
+  border-radius: var(--rl-radius, 12px);
+  font: 600 15px/1 ui-monospace, Consolas, monospace;
+  text-align: center;
+}
+.pk-g-ptm-sites .ptm-res { padding: 6px 0; border-radius: 4px; }
+.pk-g-ptm-sites .ptm-res.is-centre {
+  background: var(--rl-accent, #1f3d2e);
+  color: var(--rl-accent-ink, #fff);
+  outline: 2px solid var(--rl-accent, #1f3d2e);
+  outline-offset: 1px;
+  font-weight: 700;
+}
+
+/* Choices: two columns on a phone, every button at least 44 px tall. */
+.pk-g-ptm-sites .ptm-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+.pk-g-ptm-sites .ptm-btn {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: var(--rl-bw, 1px) solid var(--rl-line, #cfcbc0);
+  border-radius: var(--rl-radius-sm, 8px);
+  background: var(--rl-card, #fff);
+  color: var(--rl-ink, #16211b);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+}
+.pk-g-ptm-sites .ptm-btn:disabled { cursor: default; }
+.pk-g-ptm-sites .ptm-btn-wide { grid-column: 1 / -1; }
+.pk-g-ptm-sites .ptm-btn.is-picked { border: 2px solid var(--rl-accent, #1f3d2e); background: var(--rl-accent-soft, #e8efe9); }
+.pk-g-ptm-sites .ptm-btn.is-answer { border: 2px solid var(--rl-good, #2f7a4f); background: var(--rl-accent-soft, #e8efe9); }
+.pk-g-ptm-sites .ptm-btn-next { width: 100%; margin-top: 12px; background: var(--rl-accent, #1f3d2e); color: var(--rl-accent-ink, #fff); }
+.pk-g-ptm-sites .ptm-btn:focus-visible { outline: 3px solid var(--rl-warm, #c25a38); outline-offset: 2px; }
+
+/* Reveal */
+.pk-g-ptm-sites .ptm-verdict { font-weight: 600; margin: 8px 0; }
+.pk-g-ptm-sites .ptm-verdict.is-right { color: var(--rl-good, #2f7a4f); }
+.pk-g-ptm-sites .ptm-facts { display: grid; grid-template-columns: 1fr; gap: 4px 0; }
+.pk-g-ptm-sites .ptm-facts dt { font-weight: 600; margin-top: 8px; color: var(--rl-muted, #56625b); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.pk-g-ptm-sites .ptm-facts dd { margin: 0 0 4px; }
+.pk-g-ptm-sites .ptm-code { display: block; }
+.pk-g-ptm-sites .ptm-alts { padding-left: 18px; }
+.pk-g-ptm-sites .ptm-thin { padding-left: 18px; }
+.pk-g-ptm-sites .ptm-thin li { margin-bottom: 8px; }
+.pk-g-ptm-sites a { color: var(--rl-accent, #1f3d2e); }
+
+@media (min-width: 640px) {
+  .pk-g-ptm-sites .ptm-choices { grid-template-columns: repeat(3, 1fr); }
+  .pk-g-ptm-sites .ptm-btn-wide { grid-column: auto; }
+  .pk-g-ptm-sites .ptm-facts { grid-template-columns: 180px 1fr; }
+  .pk-g-ptm-sites .ptm-facts dt { margin-top: 6px; }
+}

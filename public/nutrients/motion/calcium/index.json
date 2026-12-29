@@ -1,0 +1,80 @@
+{
+ "id": "calcium",
+ "intro": "Calmodulin is a small protein of 148 amino acids. The two movies show it in two simulated runs on a computer. Each bead is one amino acid, at its central carbon (the alpha-carbon). The first run is labelled CaCl2 50 mM, as given in the Zenodo record of Delcroix and Martinez-Seara 2020; the paper's methods were not read (no peer-reviewed paper with methods was found). The coordinate file of this run (the .gro) names 119 potassium counter-ions (residue K_s; the name reads as potassium) and 155 chloride counter-ions (residue Cl_s; read as chloride), and 34 atoms named MK. It has 0 residues named as calcium. The file also holds potassium and chloride; it also holds potassium and chloride. The MK atoms are the only candidates for calcium, and their identity is not confirmed. Its coloured balls are four sites where an ion, named MK in the file, identity not confirmed. Where such an ion sits, several oxygen atoms from the protein's side chains close around it; the ion-site note checks this by distance. The second run has no MK ions (apo means without a bound ion). Every number is computed from the files named under 'How this movie was made'.",
+ "views": [
+  {
+   "id": "ca-bound",
+   "label": "CaCl2 50 mM, as given in the Zenodo record of Delcroix and Martinez-Seara 2020",
+   "caption": "Calmodulin in the run the Zenodo record gives as 50 mM CaCl2: 100 frames from one run, 0 to 1,144.7 ns. Four ion sites (atoms named MK, identity not confirmed) are drawn.",
+   "file": "ca-bound.json",
+   "how": [
+    {
+     "k": "Source",
+     "v": "Delcroix P, Martinez-Seara H. Simulation data for calmodulin in solution with 50 mM CaCl2. Zenodo, 2020. Licence CC-BY-4.0 (Zenodo record). Files: 02-total_center_nonECC.gro and 02-total_center_nonECC_sampled100.xtc.",
+     "url": "https://doi.org/10.5281/zenodo.3888333"
+    },
+    {
+     "k": "Frames used",
+     "v": "All 100 frames of the sampled xtc, times 0.0 to 1,144.7 ns (about 11.6 ns apart on average). The archive the sample comes from runs to about 1.15 microseconds (a microsecond is a millionth of a second); the sampling step is not stated in the files read here."
+    },
+    {
+     "k": "Ion sites",
+     "v": "Four atoms named MK with 5 to 7 protein oxygens within 2.9 Å in the first frame. Element and identity not confirmed: the files give no mass or charge, and mdtraj labels the element VS (a placeholder). No charge is assigned here."
+    },
+    {
+     "k": "Method",
+     "v": "Frames superposed on the alpha-carbons of frame 0; DSSP secondary structure per frame; RMSF per residue (whole protein, and per lobe); lobe distance; linker helicity; one residue-pair comparison. Script: analysis/motion_calmodulin.py."
+    },
+    {
+     "k": "Counter-ions",
+     "v": "The coordinate file of this run (the .gro) names 119 potassium counter-ions (residue K_s; the name reads as potassium) and 155 chloride counter-ions (residue Cl_s; read as chloride), and 34 atoms named MK. It has 0 residues named as calcium. The file also holds potassium and chloride; it also holds potassium and chloride. The MK atoms are the only candidates for calcium, and their identity is not confirmed. The viewer draws only the protein and the MK atoms; the K_s and Cl_s ions are not drawn."
+    },
+    {
+     "k": "Numbering",
+     "v": "Residue 1 is alanine (Met removed). UniProt P0DP23 counts the Met, so add 1."
+    },
+    {
+     "k": "Cannot show",
+     "v": "The target peptide, a second run of this state, the ECC variant (not downloaded), or disorder (no disorder calculation was run, so there is no disorder layer)."
+    }
+   ]
+  },
+  {
+   "id": "apo",
+   "label": "No MK ions (apo), KCl 100 mM, as given in the Zenodo record of Sandelin and Ollila 2024",
+   "caption": "Apo calmodulin (no MK ions), replica model 1: 100 frames spanning 0 to 1,000 ns, chosen evenly from the 1,001 frames read (one per ns). The same protein in a different force field.",
+   "file": "apo.json",
+   "how": [
+    {
+     "k": "Source",
+     "v": "Sandelin AE, Ollila S. Calmodulin simulation with amber99SB-disp force field (5 replicas). Zenodo, 2024. Licence CC-BY-4.0 (Zenodo record). Files: md_calmodulin_amber99SB-disp_model1.gro and _model1_nojump.xtc (every 100th frame used).",
+     "url": "https://doi.org/10.5281/zenodo.13235667"
+    },
+    {
+     "k": "Frames used",
+     "v": "Every 100th of 100,001 frames (one per ns) gives 1,001 frames, 0 to 1,000 ns; 100 of them are shown, chosen evenly."
+    },
+    {
+     "k": "Two coordinate sources",
+     "v": "These are two different files, not one structure. The .gro (md_calmodulin_amber99SB-disp_model1.gro) is a single coordinate snapshot. The xtc (md_calmodulin_amber99SB-disp_model1_nojump.xtc) is a compressed trajectory of 1,001 frames, every 100th frame of the run. The .gro is not frame 0 of the xtc. Undoing the box splits in the .gro (moving each alpha-carbon by whole periodic-box lengths so that consecutive alpha-carbons are 0.37 to 0.40 nm apart) changes its lobe distance, as the numbers below show."
+    },
+    {
+     "k": "Start structure",
+     "v": "Lobe distance (the average position of the alpha-carbons of residues 1 to 67, to that of residues 93 to 148), in Å: 36.7 in the .gro with the box splits undone; 32.3 in the .gro as read (wrapped); 32.4 in xtc frame 0, the movie's start. The unwrapped .gro and xtc frame 0 differ by 4.3 Å. The script does not establish why the two files differ, so no cause is given. The two files do not superimpose: the fitted alpha-carbon distance between the .gro and xtc frame 0 is 24.2 Å as read and 11.1 Å with the box splits undone (computed by analysis/motion_calmodulin.py). So the .gro is not a snapshot of the same frame the movie shows, and the lobe-distance gap is not the only difference. The viewer reads only the xtc, so the movie starts from xtc frame 0 regardless. Compared with 1CFC (a calcium-free calmodulin structure solved by solution NMR, nuclear magnetic resonance, in solution; model 1 from RCSB, computed by analysis/motion_calmodulin.py), the whole-chain alpha-carbon fit of xtc frame 0 is 1.14 Å after superposition, and 76 of 148 residues are more than 1 Å off. The .gro is not used as the movie's starting structure."
+    },
+    {
+     "k": "Replicas",
+     "v": "Replicas 5, 10 and 15 also exist in the record; only model 1 is shown. Model 10 was downloaded; not used here."
+    },
+    {
+     "k": "Method",
+     "v": "As the CaCl2 view. Analysis script: analysis/motion_calmodulin.py."
+    },
+    {
+     "k": "Cannot show",
+     "v": "Ion binding (no MK ions in this run). The two runs use different force fields, so differences between the views mix the ion effect with the method."
+    }
+   ]
+  }
+ ]
+}

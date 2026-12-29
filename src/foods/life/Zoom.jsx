@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { arr, asset, useLife } from "./data.js";
 import { CardButton, Gaps, Section, Tiles, rest } from "./bits.jsx";
 import Stage3D from "./Stage3D.jsx";
+import { Rich } from "./Text.jsx";
 
 const Structure = lazy(() => import("../../glossary/structure/StructureView.jsx"));
 
@@ -34,7 +35,7 @@ export default function Zoom({ data, n }) {
             </div>
             <div>
               <h3 className="lf-h3">{lv.title}{lv.scale && <span className="lf-scale">{lv.scale}</span>}</h3>
-              {lv.line && <p className="lf-lead">{lv.line}</p>}
+              {lv.line && <p className="lf-lead"><Rich text={lv.line} /></p>}
               <Tiles ids={lv.cards} />
               <div className="lf-step">
                 {i > 0 && <button type="button" onClick={() => setI(i - 1)}>Zoom out</button>}
@@ -86,7 +87,7 @@ function Genes({ list }) {
           <button type="button" disabled={!cards[g.card]} onClick={() => open(g.card)} aria-haspopup="dialog">
             <b>{g.symbol}</b>
             {g.chromosome && <small>chromosome {g.chromosome}</small>}
-            {g.does && <span>{g.does}</span>}
+            {g.does && <span><Rich text={g.does} /></span>}
           </button>
           {g.ncbi && (
             <a href={/^\d+$/.test(g.ncbi) ? `https://www.ncbi.nlm.nih.gov/gene/${g.ncbi}` : `https://www.ncbi.nlm.nih.gov/nuccore/${g.ncbi}`} target="_blank" rel="noreferrer">

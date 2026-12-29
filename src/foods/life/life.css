@@ -8,7 +8,7 @@
   --lf-sky-day: linear-gradient(#bfe0f5, #eef7fb); --lf-sky-night: linear-gradient(#0d1733, #2b3a66);
 }
 [data-world="cozy"] {
-  --lf-anatomy: #c33b3b; --lf-zoom: #2f78b8; --lf-grow: #4c8f35; --lf-genes: #8c55b0; --lf-orchard: #b8740f; --lf-after: #178a8a; --lf-map: #a35f2c;
+  --lf-anatomy: #c33b3b; --lf-zoom: #2f78b8; --lf-grow: #3f7d2c; --lf-genes: #8c55b0; --lf-orchard: #b8740f; --lf-after: #178a8a; --lf-map: #a35f2c;
   --lf-stage-bg: radial-gradient(circle at 50% 35%, #6b3f4e 0, #3b2433 60%, #2a1b26 100%);
   --lf-stage-ink: #fff6ea;
   --lf-apple: #e8453c; --lf-unripe: #a9cf4a; --lf-leaf: #5fae4a; --lf-petal: #ffd9e2;
@@ -108,7 +108,7 @@
 .lf-rung { width: calc(34px - var(--k) * 5px); height: calc(34px - var(--k) * 5px); margin: calc(var(--k) * 2.5px) 0; border-radius: 50%; border: 3px solid var(--lf-hue); background: color-mix(in srgb, var(--lf-hue) calc(12% + var(--k) * 16%), transparent); }
 .lf-level { animation: lf-zoom .35s ease-out; }
 @keyframes lf-zoom { from { opacity: 0; scale: .94; } }
-.lf-scale { margin-left: 10px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--lf-hue) 14%, transparent); font: 700 13px/1.4 var(--rl-sans); vertical-align: middle; white-space: nowrap; }
+.lf-scale { margin-left: 10px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--lf-hue) 14%, transparent); font: 700 13px/1.4 var(--rl-sans); vertical-align: middle; white-space: normal; max-width: 100%; display: inline-block; margin-top: 4px; }
 .lf-genes { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .lf-genes li { padding: 12px; border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius); background: var(--rl-card); }
 .lf-genes li > button { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 0; border: 0; background: none; text-align: left; line-height: 1.45; }
@@ -290,3 +290,8 @@
 
 @media (prefers-reduced-motion: reduce) { .lf-sheet, .lf-scrim, .lf-level { animation: none; } .lf-sheet, .lf-tile, .lf-sky, .lf-labels button { transition: none; } }
 @media print { .lf-nav, .lf-sheets, .lf-stage-tools { display: none; } }
+
+/* Wide content scrolls inside its own box, never the whole page (phone gate: no sideways scroll). */
+.lf-table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lf-drop, .lf-panel, .lf-sub, .lf-level, .lf-narrow, .lf-ladder > *, .lf-road li, .lf-timeline li, .lf-genes li { min-width: 0; }
+.lf-ladder button, .lf-drop, .lf-residues li, .lf-assume dd, .lf-source { overflow-wrap: anywhere; }

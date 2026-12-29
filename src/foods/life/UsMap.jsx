@@ -68,7 +68,7 @@ export default function UsMap({ data, n }) {
         )}
         <p className="lf-small" data-no-gloss>
           <span className="lf-key is-ramp">more acres, darker</span>{farms.length > 0 && <span className="lf-key is-farm">named orchard</span>}
-          <span>US Census of Agriculture{data.year ? ` ${data.year}` : ""}, {data.caption || "bearing and not-yet-bearing apple acres"} <Cites ids={src.filter((s) => /census|nass|quick/i.test(data.sources[s].label || ""))} /></span>
+          <span>US Census of Agriculture{data.year ? ` ${data.year}` : ""}, bearing and not-yet-bearing apple acres <Cites ids={src.filter((s) => /census|nass|quick/i.test(data.sources[s].label || ""))} /></span>
         </p>
         {picked && (
           <div className="lf-picked" aria-live="polite">

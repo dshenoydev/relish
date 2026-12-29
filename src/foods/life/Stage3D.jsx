@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { arr, asset, reducedMotion, useLife, useNear } from "./data.js";
 
-export default function Stage3D({ model, parts, explode = false, alt, caption }) {
+export default function Stage3D({ model, parts, explode = false, alt }) {
   const { food, open, cards } = useLife();
   const box = useRef(null), canvas = useRef(null), api = useRef(null), labels = useRef(null);
   const near = useNear(box);
@@ -77,7 +77,7 @@ export default function Stage3D({ model, parts, explode = false, alt, caption })
           <label><span className="rl-sr">How far apart</span><input type="range" min="0" max="100" value={apart} onChange={(e) => setApart(+e.target.value)} /></label>
         </div>
       )}
-      <figcaption className="lf-small">{caption || "3D render made for Relish; shapes are simplified."}</figcaption>
+      <figcaption className="lf-small">3D render made for Relish; shapes are simplified.</figcaption>
       {list.length > 0 && (
         <ul className="lf-partlist" data-no-gloss>
           {list.map((p) => (

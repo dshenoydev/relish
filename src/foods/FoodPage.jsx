@@ -160,7 +160,7 @@ function Sources({ food }) {
       <p><Gloss food={food} text={food.sourceNote} /></p>
       <ol>
         {rows.map((r) => (
-          <li key={r.fdc}><a href={r.url} target="_blank" rel="noreferrer">{r.description}</a> <span className="fd-muted"><Gloss food={food} text={`FDC ${r.fdc}`} /></span></li>
+          <li key={r.fdc}><a href={r.url} target="_blank" rel="noreferrer">{r.description}</a> <span className="fd-muted">FDC {r.fdc}</span></li>
         ))}
       </ol>
       <p className="fd-muted"><W real="Images: procedural 3D models rendered in Blender for Relish. They show the arrangement of the parts; sizes and proportions are approximate."

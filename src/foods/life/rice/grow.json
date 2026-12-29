@@ -1,0 +1,382 @@
+{
+ "id": "grow",
+ "title": "From seedling to harvest-ready grain (rice)",
+ "line": "A rice plant tillers after it is transplanted, heads (flowers), and then fills its grains over about 23 to 38 days from anthesis (flowering) to physiological maturity. The sources we read give dated tiller counts, a grain-filling clock and a moisture threshold, but no fresh weight by day and no panicle-initiation date.",
+ "timeBasis": "Three clocks. Days after anthesis (DAA) for grain filling, the clock used by the Jiangsu and Hainan field study. Days after transplanting (DAT) for tillering, used by the Yangtze early-season study. Calendar dates for the tiller peak. The sources give no sowing date that would link DAT to days from sowing, so the clocks are kept apart.",
+ "cards": [
+  {
+   "id": "g-r-plant",
+   "title": "Transplanting and tillering: new shoots from the base",
+   "line": "After transplanting, the plant sends up tillers (side shoots from the base of the stem). In the Yangtze early-season study the tiller count was taken from 10 days after transplanting, every 5 days, until it stopped rising.",
+   "more": [
+    "A tiller is a side shoot that grows from a node at the base of the main stem. Each tiller can carry its own panicle (the flower cluster that becomes the grain head), so the number of tillers that survive sets how many panicles a field will have.",
+    "In the Yangtze study (two early-season cultivars, Lingliangyou 211 and Zhongzao 39, transplanted in 2021 and 2022), the highest tiller count per square metre came on about 1 June for Zhongzao 39 and about 6 June for Lingliangyou 211. Severe root trimming at transplanting (roots cut to 1 cm) cut the peak tiller count by 10 to 21 percent across both varieties, and by 12 percent in Lingliangyou 211 in both years. The per-variety figure for Zhongzao 39 was not read from its table. Mild trimming (to 2 cm) did not change the peak in most comparisons."
+   ],
+   "facts": [
+    {
+     "k": "Peak tiller number per square metre, early-season cultivars, Yangtze (2021 and 2022)",
+     "v": "Zhongzao 39 about 1 June; Lingliangyou 211 about 6 June (text gives the date; the counts are in a figure, not read as numbers)",
+     "src": ["g-r-yangtze-2026"]
+    },
+    {
+     "k": "Tiller count monitoring schedule",
+     "v": "from 10 days after transplanting, then every 5 days until the count fell",
+     "src": ["g-r-yangtze-2026"]
+    }
+   ],
+   "src": ["g-r-yangtze-2026"],
+   "links": ["g-r-head", "g-r-gap"]
+  },
+  {
+   "id": "g-r-head",
+   "title": "Heading: the panicle emerges and flowers open",
+   "line": "Heading is when the panicle emerges from the top leaf sheath. Anthesis, the flowering of the spikelets, follows; the grain-filling clock starts from anthesis, not from heading.",
+   "more": [
+    "A spikelet is one flower and its husk. Anthesis is the day the spikelets open and are pollinated; from that day the grain starts to take up sugars and store starch. Heading and anthesis are close together in time, but the sources we read count grain filling from anthesis, so this page does too.",
+    "In the Jiamusi study (japonica cultivars Longjing 47 and Longjing 3010, Heilongjiang, China, 2023 and 2024), the crop was measured at heading. Total dry matter per square metre at heading rose with nitrogen fertiliser. For Longjing 47 in 2023, it was 475.6 g per m2 with no nitrogen and 825.0 g per m2 at 138 kg N per hectare. The paper does not give the heading day in days from sowing, so these values are stage values, not dated points."
+   ],
+   "facts": [
+    {
+     "k": "Dry matter at heading, Longjing 47, 2023 (0 and 138 kg N per hectare)",
+     "v": "475.6 and 825.0 g per m2",
+     "src": ["g-r-jiamusi-2026"]
+    },
+    {
+     "k": "Heading day in days after transplanting or sowing",
+     "v": "not stated in the Jiamusi paper",
+     "src": ["g-r-jiamusi-2026"]
+    }
+   ],
+   "src": ["g-r-jiamusi-2026"],
+   "links": ["g-r-fill", "g-r-plant"]
+  },
+  {
+   "id": "g-r-fill",
+   "title": "Grain filling: each grain gains dry matter from anthesis to maturity",
+   "line": "After anthesis each grain fills with starch, and its dry weight rises through about 23 to 38 days before physiological maturity. The best source we read measured this with destructive sampling at 15, 20, 25, 32, 39, 46 and 53 days after anthesis.",
+   "more": [
+    "Grain filling is the stage in which the grain stores starch made in the leaves and carried to the panicle. Dry matter is what is left when the water is driven off, so it counts the starch and protein laid down. Physiological maturity is the point where dry matter stops rising, because the grain is cut off from the plant.",
+    "The Jiangsu and Hainan study (Plant Physiology 2026; 187 japonica cultivar and environment combinations in 2021 to 2024, two sites in China) sampled three panicles per plot at each date. It reports that the time from anthesis to physiological maturity spanned 23 to 38 days, and that the final weight of a single grain was 23.07 to 31.93 mg. Those are ranges across all combinations, not one curve."
+   ],
+   "facts": [
+    {
+     "k": "Anthesis to physiological maturity (all combinations)",
+     "v": "23 to 38 days",
+     "src": ["g-r-gmc-2026"]
+    },
+    {
+     "k": "Final dry weight of one grain at maturity (all combinations)",
+     "v": "23.07 to 31.93 mg per grain",
+     "src": ["g-r-gmc-2026"]
+    },
+    {
+     "k": "Destructive sampling dates after anthesis",
+     "v": "15, 20, 25, 32, 39, 46 and 53 DAA (53 only in 2021)",
+     "src": ["g-r-gmc-2026"]
+    }
+   ],
+   "src": ["g-r-gmc-2026"],
+   "links": ["g-r-moist", "g-r-heat", "g-r-gap"],
+   "test": {
+    "hypothesis": "Each grain's dry matter reaches its final value at the same thermal time (accumulated degrees above a base temperature) across cultivars, so a cool site takes longer in days than a warm one but not in heat units.",
+    "procedure": "Plant two japonica cultivars at one site on two sowing dates. From anthesis, sample three panicles per plot at 7-day intervals until the grain stops gaining dry weight. Log the daily mean temperature. Compute cumulative degree-days above 10 degrees Celsius from anthesis. Compare the day count and the degree-day count to maturity across the two sowing dates.",
+    "controls": {
+      "untreated": {
+        "what": "The usual sowing date for the district, sampled the same way",
+        "why": "The normal timing, to measure the other date against."
+      },
+      "negative": {
+        "what": "Panicles tagged at anthesis and left unsampled, with their grains weighed at the same final day",
+        "why": "Shows the final weight does not depend on the sampling itself; a change would mean the sampling is harming the grain."
+      },
+      "positive": {
+        "what": "A cultivar with a known short grain-filling period from a published trial",
+        "why": "Should reach maturity early; if it does not, the maturity call is wrong."
+      }
+    },
+    "readout": "Grain dry weight (mg per grain) against days after anthesis and against degree-days, for each sowing date.",
+    "ifRight": "The two sowing dates reach the same dry weight at about the same degree-days, but at different day counts.",
+    "ifWrong": "They reach maturity at the same day count, so temperature does not set the clock.",
+    "cost": "One season, two sowing dates, a temperature logger, a balance that reads to 0.1 mg, and about one day a week in the field."
+   }
+  },
+  {
+   "id": "g-r-moist",
+   "title": "Grain moisture: how water leaves the grain as it matures",
+   "line": "A grain loses water in the last weeks before maturity. In the Jiangsu and Hainan study the moisture content of the grain reached about 25 percent at physiological maturity, and that value held in 135 of the 187 cultivar and site combinations.",
+   "more": [
+    "Grain moisture content (GMC) here is the water share of the fresh grain: (fresh weight minus dry weight) divided by fresh weight, times 100. A freshly filled grain is mostly water. As dry matter stops rising, the water keeps leaving; the study calls the stage after dry matter stops rising post-maturity drying (we have not yet checked that this exact phrase is the paper's own term).",
+    "The paper fitted a curve of GMC against thermal time (degree-days above 10 degrees Celsius from anthesis) for each combination. It reports that the GMC at physiological maturity is about 25 percent and is stable in 135 of the 187 combinations, and that the time from anthesis to maturity was 23 to 38 days. The study measured physiological maturity from dry matter, not from the grain's water. So the 25 percent figure is a maturity threshold, not a harvest moisture recommendation."
+   ],
+   "facts": [
+    {
+     "k": "Grain moisture at physiological maturity (threshold, 135 of 187 combinations)",
+     "v": "about 25 percent",
+     "src": ["g-r-gmc-2026"]
+    },
+    {
+     "k": "Grain moisture by day after anthesis",
+     "v": "fitted curves reported; per-date values are in figures and were not read as numbers",
+     "src": ["g-r-gmc-2026"]
+    }
+   ],
+   "src": ["g-r-gmc-2026"],
+   "links": ["g-r-fill", "g-r-gap"]
+  },
+  {
+   "id": "g-r-heat",
+   "title": "A heat spell during the milky stage changes where the dry matter goes",
+   "line": "Heat during the milky stage (the early grain-filling period, when the grain is still soft and milky) can speed up or slow down the crop's clock, and it moves dry matter between the leaves, stem, root and grain.",
+   "more": [
+    "The milky stage is the period when the grain fills with a milky liquid that thickens into dough. In a 15-cultivar greenhouse study with heat treatment at the milky stage, the paper reports that heat sometimes shortened the time from milky stage to maturity and sometimes lengthened it, depending on the cultivar.",
+    "The study weighed each organ at physiological maturity only (we have not yet checked this against its methods). It reports that the heat treatment raised dry weight most in one cultivar (RD41, up to 78 percent over its control in root dry weight). The text lists five organ values in one sentence, and we read the 78 percent as root dry weight from the order of that list; the paper's figure has not been checked for this. The same study cut total dry weight most in another cultivar (RD49, by 39 percent). There is one harvest per plant, so this is not a dated growth series; it is shown here to explain why the same clock gives different grain weights."
+   ],
+   "facts": [
+    {
+     "k": "Change under milky-stage heat, most responsive cultivars",
+     "v": "RD41 root dry weight up to 78 percent (from the list order in the text; figure not yet checked); RD49 total dry weight down 39 percent (relative to control)",
+     "src": ["g-r-heat-2026"]
+    }
+   ],
+   "src": ["g-r-heat-2026"],
+   "links": ["g-r-fill"]
+  },
+  {
+   "id": "g-r-gap",
+   "title": "What we could not find",
+   "line": "No source we read gives a dated fresh weight of rice grain, a panicle-initiation date, a direct-seeding series, or a harvest moisture by day.",
+   "more": [
+    "Panicle initiation, the stage when the young panicle starts to form inside the stem, is the step that sets how many grains a panicle can carry. The sources we read mention it but give no date or count for it, so we did not fill it from memory.",
+    "The Jiangsu and Hainan study measured fresh and dry matter of each sample, so fresh weight by day exists in its data, but the per-date values are in figures and in its supplement, which we did not open. The Jiamusi study is one site, two years, two cultivars. The Yangtze study is one season of two varieties, and its tiller counts are in a figure."
+   ],
+   "facts": [
+    {
+     "k": "Dated panicle-initiation date or count",
+     "v": "none in the sources read",
+     "src": ["g-r-yangtze-2026", "g-r-jiamusi-2026"]
+    },
+    {
+     "k": "Dated fresh weight of rice grain",
+     "v": "none in the text of the sources read; per-date values not read from figures",
+     "src": ["g-r-gmc-2026"]
+    }
+   ],
+   "src": ["g-r-gmc-2026", "g-r-yangtze-2026", "g-r-jiamusi-2026"],
+   "links": ["g-r-moist", "g-r-plant"]
+  }
+ ],
+ "stages": [
+  {
+   "id": "fill",
+   "from": 0,
+   "to": 38,
+   "name": "Grain filling, measured in days after anthesis (23 to 38 days to physiological maturity across combinations; 38 is the top of that range)",
+   "card": "g-r-fill"
+  },
+  {
+   "id": "maturity",
+   "from": 38,
+   "to": 38,
+   "name": "Physiological maturity (dry matter stops; grain moisture about 25 percent; day shown is the top of the 23 to 38 day range across combinations)",
+   "card": "g-r-moist"
+  }
+ ],
+ "points": [],
+ "measuredStages": [
+  { "series": "Jiamusi, Longjing 47, 2023, N 0 kg/ha", "stage": "heading", "day": null, "dryMatterGm2": 475.62, "src": ["g-r-jiamusi-2026"] },
+  { "series": "Jiamusi, Longjing 47, 2023, N 110 kg/ha", "stage": "heading", "day": null, "dryMatterGm2": 733.89, "src": ["g-r-jiamusi-2026"] },
+  { "series": "Jiamusi, Longjing 47, 2023, N 138 kg/ha", "stage": "heading", "day": null, "dryMatterGm2": 825.01, "src": ["g-r-jiamusi-2026"] }
+ ],
+ "fit": {
+  "status": "none",
+  "equation": "",
+  "params": {},
+  "note": "No fit is drawn (checked by reading the code, not by viewing the page). The sources give no series of at least three dated points for one cultivar and site: the Jiangsu and Hainan study's per-date values are in figures, the Jiamusi study has dry matter at heading and at maturity only, and the Yangtze study has tiller counts in a figure. The page shows measured stages and ranges, not a curve.",
+  "assumptions": []
+ },
+ "terms": {
+  "AND": "A search word meaning both sides must match. \"A AND B\" finds only records that contain both A and B.",
+  "REST": "Representational State Transfer: a style of web address that asks a database for its records directly. Europe PMC offers one, and this search used it.",
+  "anthesis": "The flowering of the rice spikelet: the day its anthers release pollen and the grain begins to fill.",
+  "heading": "When the panicle pushes out of the top leaf sheath.",
+  "panicle": "The flower cluster at the top of the rice stem; it becomes the grain head.",
+  "panicle initiation": "The stage when the young panicle starts to form inside the stem. Not dated in the sources read.",
+  "tiller": "A side shoot from a node at the base of the stem. Each productive tiller can carry a panicle.",
+  "tillering": "The stage when the plant produces tillers, usually after transplanting.",
+  "transplanting": "Moving a young seedling from a nursery bed into the field.",
+  "direct seeding": "Sowing seed straight into the field instead of transplanting seedlings. Not covered by the sources read.",
+  "japonica": "A rice subspecies with short, round grains; the group used in the Jiangsu, Hainan and Jiamusi studies.",
+  "indica": "A rice subspecies with long, slender grains; the early-season varieties in the Yangtze study are indica.",
+  "DAA": "Days after anthesis: counted from the day the spikelets flower.",
+  "DAT": "Days after transplanting: counted from the day the seedlings went into the field.",
+  "dry matter": "What is left of a sample after the water is driven off in an oven.",
+  "fresh weight": "The weight of a sample as taken, with its water.",
+  "grain filling": "The period from anthesis to maturity in which the grain stores starch and protein.",
+  "physiological maturity": "The point where the grain stops gaining dry matter, because it is cut off from the plant.",
+  "grain moisture content (GMC)": "The water share of fresh grain: (fresh weight minus dry weight) divided by fresh weight, times 100.",
+  "post-maturity drying": "Water loss from the grain after dry matter has stopped rising; driven by the air, not by the plant.",
+  "thermal time": "Accumulated degrees above a base temperature (here 10 degrees Celsius), counted each day. It is the crop's heat clock.",
+  "milky stage": "The grain-filling stage when the grain holds a milky liquid, before it thickens to dough.",
+  "superior grains": "The grains on the upper part of the panicle, which fill first and most fully.",
+  "source-sink": "Source: the leaves that make sugars. Sink: the grains that store them. The balance between them sets yield."
+ },
+ "sources": {
+  "g-r-gmc-2026": {
+   "label": "Plant Physiology 2026, Physiology-informed high-throughput phenotyping of grain moisture dynamics provides enhanced insights into rice grain weight formation (japonica; Danyang, Jiangsu, and Sanya, Hainan, China; 2021 to 2024). doi 10.1093/plphys/kiag526; PMC13418364",
+   "href": "https://doi.org/10.1093/plphys/kiag526",
+   "type": "paper",
+   "year": 2026,
+   "read": "PART",
+   "quote": "The time from anthesis to physiological maturity spanned 23 to 38 d"
+  },
+  "g-r-jiamusi-2026": {
+   "label": "Ji et al. 2026, Effects of N Application Rates and Ratios on Photosynthetic Characteristics and Dry Matter Production of Different Rice Varieties (japonica; Jiamusi, Heilongjiang, China; 2023 and 2024). Plants 15(14):2217, doi 10.3390/plants15142217; PMC13417445",
+   "href": "https://doi.org/10.3390/plants15142217",
+   "type": "paper",
+   "year": 2026,
+   "read": "PART",
+   "quote": "A two-year field experiment was conducted in the city of Jiamusi, Heilongjiang Province, during 2023–2024, using two representative japonica cultivars"
+  },
+  "g-r-yangtze-2026": {
+   "label": "Frontiers in Plant Science 2026, early-season rice root damage at transplanting (Lingliangyou 211 and Zhongzao 39; Yangtze River Basin, China; 2021 and 2022). doi 10.3389/fpls.2026.1994571; PMC13770822",
+   "href": "https://doi.org/10.3389/fpls.2026.1994571",
+   "type": "paper",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Tiller counting commenced at 10 days after transplanting and was repeated at 5-day intervals until tiller number began to decline"
+  },
+  "g-r-heat-2026": {
+   "label": "Frontiers in Plant Science 2026, heat stress during the milky stage in 15 rice cultivars (greenhouse). doi 10.3389/fpls.2026.1875326; PMC13391291",
+   "href": "https://doi.org/10.3389/fpls.2026.1875326",
+   "type": "paper",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Milky HT influenced partitioning, with RD41 increasing dry weight in all parts"
+  }
+ },
+ "unknown": [
+  "Panicle initiation: date or count, in any source read. The sources name the stage without a date.",
+  "Dated fresh weight of rice grain by day, in any source read. The Jiangsu and Hainan study measured fresh and dry matter per sample, but its per-date values are in figures we did not read as numbers.",
+  "Dated grain dry weight per date (DAA 15 to 53) for the Jiangsu and Hainan study: figure values, and its supplement, were not opened.",
+  "Harvest moisture (the grain moisture at which growers cut the crop) by day. The 25 percent value is a physiological maturity threshold, not a harvest recommendation.",
+  "Direct-seeded rice: no source read covers its tillering or grain-filling timing.",
+  "Heading day in days from transplanting or sowing for the Jiamusi and Yangtze crops: not stated in the text read.",
+  "Yangtze tiller counts per square metre by date: in a figure, not read as numbers.",
+  "The Jiamusi study measured dry matter at heading and at maturity; its maturity dry matter per square metre was not extracted as a dated point, because the stage day is not given.",
+  "The Plant Physiology study's fitted curve parameters were not read; the paper fits thermal time, and its supplement table was not opened.",
+  "Tropical and subtropical rice (other than the Hainan site), and rice grown under flooding in other regions: not searched in this pass.",
+  "Stages with no source for their day count (the transplanting-to-tillering stage and the heading stage) are not drawn on the timeline; their cards stay on the page."
+ ],
+ "ledger": [
+  {
+   "kind": "papers",
+   "status": "read",
+   "note": "Europe PMC full text (PART, read by keyword and section search, not start to end): {PMC13418364} (grain moisture, Plant Physiology), {PMC13417445} (Jiamusi N rates, Plants), {PMC13770822} (Yangtze early-season root damage, Frontiers), {PMC13391291} (milky-stage heat, Frontiers).",
+   "links": [
+    {
+     "id": "PMC13418364",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13418364/"
+    },
+    {
+     "id": "PMC13417445",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13417445/"
+    },
+    {
+     "id": "PMC13770822",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13770822/"
+    },
+    {
+     "id": "PMC13391291",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13391291/"
+    }
+   ]
+  },
+  {
+   "kind": "papers",
+   "status": "searched",
+   "note": "Europe PMC REST search, open-access filter, three queries (the exact wording is in the next row)."
+  },
+  {
+   "kind": "queries",
+   "status": "searched",
+   "note": "'rice grain filling dry matter days after heading'; 'rice grain filling dry weight days after anthesis cultivar field trial'; and '(rice OR Oryza) AND (days after heading OR days after anthesis) AND (grain dry weight OR dry matter)'. AND is a search word that needs both sides to match."
+  },
+  {
+   "kind": "papers",
+   "status": "screened",
+   "note": "Screened, not used for numbers: {PMC13272430} (temperature and light, quality only), {PMC11830607} (early-season carbon and nitrogen; isotope data, no dated series read), {PMC12572432} (ratooning rice; grain-filling mechanism, not read for numbers), {PMC13166904} (highland barley, not rice), {PMC13306753} (leaf rolling, not dated), {PMC11921686} (panicle protein, not read).",
+   "links": [
+    {
+     "id": "PMC13272430",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13272430/"
+    },
+    {
+     "id": "PMC11830607",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11830607/"
+    },
+    {
+     "id": "PMC12572432",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12572432/"
+    },
+    {
+     "id": "PMC13166904",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13166904/"
+    },
+    {
+     "id": "PMC13306753",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13306753/"
+    },
+    {
+     "id": "PMC11921686",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11921686/"
+    }
+   ]
+  },
+  {
+   "kind": "papers",
+   "status": "not searched",
+   "note": "Preprints, theses, and papers without open access were not searched in this pass."
+  },
+  {
+   "kind": "datasets",
+   "status": "found, not opened",
+   "note": "Supplementary material of {PMC13418364} (Table SA.1 dataset summary; Figure SA.1 time to maturity). Not opened in this pass.",
+   "links": [
+    {
+     "id": "PMC13418364",
+     "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13418364/"
+    }
+   ]
+  },
+  {
+   "kind": "regulator",
+   "status": "not searched",
+   "note": "Not searched in this pass."
+  },
+  {
+   "kind": "extension",
+   "status": "not searched",
+   "note": "University extension rice growth-stage pages (for example IRRI, Arkansas, California) not queried in this pass."
+  },
+  {
+   "kind": "trade press",
+   "status": "not searched",
+   "note": "Not searched."
+  },
+  {
+   "kind": "other languages",
+   "status": "not searched",
+   "note": "Chinese-language rice growth literature not searched in this pass."
+  },
+  {
+   "kind": "talks and video",
+   "status": "not searched",
+   "note": "Not searched."
+  },
+  {
+   "kind": "forums",
+   "status": "not searched",
+   "note": "Not searched."
+  }
+ ]
+}

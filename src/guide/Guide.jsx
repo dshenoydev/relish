@@ -23,6 +23,7 @@ import PERSONALITY from "./personality.json";
 import { markFoldRead } from "../ui/Fold.jsx";
 import { EVENT as NOURISH, WHY, isHidden as pointsHidden, earn } from "../insights/nourish.js";
 import VoiceChooser from "./VoiceChooser.jsx";
+import { setNarrating } from "../ui/audioBus.js";
 import { speak as speakText, supported as voiceSupported, watchVoices, subRange } from "./voice.js";
 import "./guide.css";
 
@@ -132,13 +133,14 @@ function GuideInner() {
   const [at, setAt] = useState(0);
   const [readMode, setReadMode] = useState(() => get(READ) || "");
   const [done, setDone] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [readPaused, setReadPaused] = useState(false);
   const [calm, setCalm] = useState(0);
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState(null);            // { stop, chunk, key, sentence, line }
   const [pose, setPose] = useState("idle");
   const [speaking, setSpeaking] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [voices, setVoices] = useState([]);
   const [choosing, setChoosing] = useState(false);
   const stopVoice = useRef(null), sayRef = useRef(null);
@@ -369,17 +371,16 @@ function GuideInner() {
       : i === Math.floor(n / 2) && n > 5 ? "half" : view.stop.kind === "part" && words > 150 ? "long" : "";
     setExtra(moment && !view.stop.safe ? cheerFor(moment, quiet, look.body) : "");
     const still = isStill();
-    // speak the sentence: mouth opens and closes with each word, the spoken word is lit on the page
+    // the narrator reads the sentence: the spoken word is lit on the page. The sprite is NOT the one talking: no mouth sync, it just listens
     const sayIt = () => {
       const whole = window.CSS?.highlights && window.Highlight ? rangeOf(view.key, view.sentence) : null;
       const same = whole && whole.toString() === view.sentence;
       let t = 0;
       return speakText(view.sentence, {
         voices, calm: !!view.stop.safe, page: stepsKey(pathname).join("/"),
-        onstart: () => setSpeaking(true),
-        onend: () => { setSpeaking(false); clearTimeout(t); setPose("idle"); window.CSS?.highlights?.delete("gd-word"); },
+        onstart: () => { setSpeaking(true); setReadPaused(false); setNarrating(true); },
+        onend: () => { setSpeaking(false); setReadPaused(false); setNarrating(false); clearTimeout(t); setPose("idle"); window.CSS?.highlights?.delete("gd-word"); },
         onword: (i, len) => {
-          if (!isStill()) { setPose("speak"); clearTimeout(t); t = setTimeout(() => setPose("idle"), 160); }
           const r = same ? subRange(whole, i, len) : null;
           if (r) CSS.highlights.set("gd-word", new window.Highlight(r));
         },
@@ -580,8 +581,12 @@ function GuideInner() {
             )}
             {voiceSupported() && voice && (
               <div className="gd-voice-row">
+                <span className="gd-reading" role="status">{speaking ? (readPaused ? "Reading aloud (paused)" : "Reading aloud") : "Reading aloud is on"}</span>
                 {speaking
-                  ? <button type="button" onClick={() => { window.speechSynthesis.cancel(); setSpeaking(false); }}>Stop</button>
+                  ? <>
+                      <button type="button" onClick={() => { if (readPaused) { stopVoice.current?.resume?.(); setReadPaused(false); } else { stopVoice.current?.pause?.(); setReadPaused(true); } }}>{readPaused ? "Play" : "Pause"}</button>
+                      <button type="button" onClick={() => { stopVoice.current?.(); stopVoice.current = null; window.speechSynthesis?.cancel(); setSpeaking(false); setReadPaused(false); setNarrating(false); }}>Stop</button>
+                    </>
                   : <button type="button" onClick={hear}>Play</button>}
                 <button type="button" aria-expanded={choosing} aria-haspopup="dialog" onClick={() => { setEditing(false); setChoosing((c) => !c); }}>Voice</button>
               </div>

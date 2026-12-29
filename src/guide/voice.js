@@ -129,7 +129,7 @@ export function speak(text, { voices = [], onstart, onend, onword, calm = false,
           if (k !== last && words[k]) { last = k; onword?.(words[k][0], words[k][1]); }
           raf = requestAnimationFrame(tick);
         };
-        audio.onplay = () => { onstart?.(); raf = requestAnimationFrame(tick); };
+        audio.onplay = () => { onstart?.(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
         audio.onended = audio.onerror = done;
         audio.play().catch(() => { if (!stopped && !ended) { audio = null; device(); } });
         return;
@@ -137,7 +137,10 @@ export function speak(text, { voices = [], onstart, onend, onword, calm = false,
     }
     if (!stopped) device();
   })();
-  return () => { stopped = true; if (audio) { audio.onended = audio.onerror = null; audio.pause(); } ss.cancel(); done(); };
+  const stop = () => { stopped = true; if (audio) { audio.onended = audio.onerror = null; audio.pause(); } ss.cancel(); done(); };
+  stop.pause = () => { if (audio) audio.pause(); else ss.pause(); };    // the reader's own play/pause: the same stopper also carries these
+  stop.resume = () => { if (audio) audio.play().catch(() => {}); else ss.resume(); };
+  return stop;
 }
 
 export const label = (v) => `${v.name.replace(/^(Microsoft|Google)\s+/i, "")} · ${v.lang}${/natural|neural|online|premium|enhanced/i.test(v.name) ? " · high quality" : ""}`;

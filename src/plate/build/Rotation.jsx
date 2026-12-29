@@ -127,10 +127,6 @@ function DayPanel({ plan, setPlan, dayId, setDayId, openMeal, setOpenMeal, showE
         </div>
       ) : (
         <>
-          {!filled && (
-            <p className="rt-note rt-start"><W real="Start with one prep day. The calendar below repeats it in batches."
-              cozy="Plan day one, and I'll spread it over your month." /></p>
-          )}
           <div className="rt-row" role="list">
             {meals.map((m) => (
               <div key={m} className="rt-slot" role="listitem">
@@ -277,8 +273,6 @@ function Rhythm({ plan, setPlan }) {
       <div className="rt-rhythm-pop">
         {step(<W real="Cook for this many days at a time" cozy="One cook-up lasts" />, plan.batch, 1, 7, (v) => setPlan((p) => setBatching(p, { batch: v })))}
         {step(<W real="Eating-out days per week" cozy="Days you eat out" />, plan.outPerWeek, 0, 7, (v) => setPlan((p) => setBatching(p, { outPerWeek: v })))}
-        <p className="rt-note"><W real="Eating out = three meals. Changes here redo the calendar."
-          cozy="Eating out = three meals. Changes here reshuffle the calendar." /></p>
       </div>
     </details>
   );
@@ -394,8 +388,6 @@ export default function Rotation({ showEnergy, setShowEnergy }) {
     <div className="rt">
       <div className="rt-top" data-group="rt-head">
         <Rhythm plan={plan} setPlan={setPlan} />
-        <div className="rt-note rt-rule"><Info about="this plan"><W real="A plan of what to cook. Each plate shows its own numbers; nothing is added up into a day."
-          cozy="Plan what to cook. Each plate has its own numbers; no daily totals here." /></Info></div>
       </div>
       <DayPanel plan={plan} setPlan={setPlan} dayId={dayId} setDayId={setDayId} openMeal={meal} setOpenMeal={setOpenMeal}
         showEnergy={showEnergy} collapsing={collapsing} onFinish={finish} onAddDay={newDay} />

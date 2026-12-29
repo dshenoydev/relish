@@ -38,7 +38,8 @@ const HOW = [
 
 function EntryCard({ to, title, line, order }) {
   return (
-    <div className="pk-card" data-entity="card" style={{ "--d": `${order * -1.7}s`, "--ry": `${(1.5 - order) * 2.5}deg` }}>
+    // one fan for all four: the outer cards lean -3.75deg, the inner -1.25deg (Plate and Work with Diya's angles, now for Read and Nutrients too)
+    <div className="pk-card" data-entity="card" style={{ "--d": `${order * -1.7}s`, "--ry": `${-2.5 * Math.abs(1.5 - order)}deg` }}>
       <Peek section={to} order={order} />
       <Link to={to} className="pk-body">
         <span className="home-card-t">{w(title)} <Icon name="arrow" size={16} /></span>

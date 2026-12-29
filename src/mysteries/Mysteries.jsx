@@ -213,7 +213,7 @@ function TopicMap() {
   return (
     <section className="my-map" aria-label="Topic map">
       <h2>The map: {TM.topics.length} topics so far</h2>
-      <div className="my-note">We do not call this complete.{" "}
+      <div className="my-note">We do not call this complete. None has had the full-page treatment yet unless marked.{" "}
       <Info about="how the map was built">Found by three unlike searches (recent reviews: {c.perFamily["1"]}; official guideline gaps: {c.perFamily["2"]}; live trials, meetings and public debates: {c.perFamily["3"]}). Only {Object.values(c.freq).slice(1).reduce((a, x) => a + x, 0)} turned up in more than one, which means the true list is much longer than this one. Pairing the searches gives rough estimates of {Math.min(p["13"][1], p["12"][1], p["23"][1])} to {Math.max(p["13"][1], p["12"][1], p["23"][1])}, and a harder-to-fool lower bound is about 760.</Info></div>
       <ul className="my-bins" aria-label="Topics by how settled they are">
         {BINS.map((x) => (

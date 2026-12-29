@@ -13,6 +13,8 @@ import { TalkChoice } from "./go/Talk.jsx";
 import { loadSteps } from "./go/steps.js";
 import "./go/go.css";
 import ActionTools from "./actions/ActionTools.jsx";
+import { useTailorPick } from "../tailor/useTailor.js";
+import TailorChip from "../tailor/TailorChip.jsx";
 
 const GoSheet = lazy(() => import("./go/GoSheet.jsx"));
 const PicStrip = lazy(() => import("./pics/PicStrip.jsx"));
@@ -44,22 +46,29 @@ function Plan({ a, pics }) {
   const steps = useSteps(a.slug);
   const go = useGo();
   const [open, setOpen] = useState(null); // null, "week" or a step number
+  const pick = useTailorPick(a.slug); // the reader's own version of a line, when they chose a situation
+  const [seeDefault, setSeeDefault] = useState({}); // plan index -> true when the reader asked for the default text
+  useEffect(() => { setSeeDefault({}); }, [pick]); // a new setting starts from the reader's version again
   const ready = !!steps && steps.every(Boolean);
   return (
     <section className={`arc-plan${ready ? " is-go" : ""}`} data-g="plan">
       <h2><W real="Your plan this week" cozy="Do this, this week" /></h2>
       <ol>
         {arc.plan.map((x, i) => {
-          if (!ready) return <li key={i} data-g={`plan.${i}`}>{x}<Pic pics={pics} slug={a.slug} k={`plan.${i}`} /></li>;
+          const t = pick(`arc.plan.${i}`, x);
+          const shown = seeDefault[i] ? t.default : t.text;
+          const chip = <TailorChip t={t} showDefault={!!seeDefault[i]} onToggle={() => setSeeDefault((s) => ({ ...s, [i]: !s[i] }))} />;
+          if (!ready) return <li key={i} data-g={`plan.${i}`}>{shown}{chip}<Pic pics={pics} slug={a.slug} k={`plan.${i}`} /></li>;
           const [label, icon] = CHIP[steps[i].t] || CHIP.none, done = !!go.done[stepKey(a.slug, i)];
           return (
             <li key={i} className={done ? "is-done" : ""}>
               <button type="button" className="arc-step" onClick={() => setOpen(i)} aria-haspopup="dialog">
-                <span className="arc-step-t" data-g={`plan.${i}`}>{x}</span>
+                <span className="arc-step-t" data-g={`plan.${i}`}>{shown}</span>
                 <span className={`go-chip is-${steps[i].t}`}><Icon name={done ? "check" : icon} size={13} /> {done ? "Done" : label}</span>
               </button>
+              {chip}
               <Pic pics={pics} slug={a.slug} k={`plan.${i}`} />
-              <ActionTools a={a} i={i} text={x} strip={pics?.[`plan.${i}`]} />
+              <ActionTools a={a} i={i} text={shown} strip={pics?.[`plan.${i}`]} />
             </li>
           );
         })}

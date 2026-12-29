@@ -67,7 +67,12 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
     const beamM = new MeshBasicMaterial({ transparent: true, opacity: 0, alphaMap: fadeTex, side: DoubleSide, depthWrite: false, toneMapped: false });
     const beam = new Mesh(new CylinderGeometry(SLAB_R * .9, SLAB_R * .98, BEAM_H, 48, 1, true, start + .02, len - .04).translate(0, BEAM_H / 2, 0), beamM);
     beam.visible = false; beam.renderOrder = 3; turntable.add(beam);
-    wedges.set(k, { m, beam, beamM, cv, map, top, side, label: z.label, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), amt: 0, vel: 0, wait: 0, sink: 0, sv: 0, glow: 0, light: 0, away: 0, lift: FLOAT, level: 0, enough: false, aside: false, hit: false, hop: 0, phase: Math.random() * 6.28 });
+    // the rim wall alone is lost on the front sections (it rises across their own slab), so each also sends up a
+    // shaft from its middle, in a fuller colour so it shows against the pale plate
+    const shaftM = beamM.clone();
+    const shaft = new Mesh(new CylinderGeometry(.07, .12, BEAM_H * 1.7, 24, 1, true).translate(0, BEAM_H * .85, 0), shaftM);
+    shaft.visible = false; shaft.renderOrder = 4; turntable.add(shaft);
+    wedges.set(k, { shaft, shaftM, m, beam, beamM,cv, map, top, side, label: z.label, mid: MathUtils.degToRad((z.a0 + z.a1) / 2), amt: 0, vel: 0, wait: 0, sink: 0, sv: 0, glow: 0, light: 0, away: 0, lift: FLOAT, level: 0, enough: false, aside: false, hit: false, hop: 0, phase: Math.random() * 6.28 });
   }
   // the stones beside the plate stand on the table (they do not turn), each at its side's first spot, the front ones
   // drawn in a little so perspective does not cut them off
@@ -123,7 +128,7 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
       c.fillStyle = "rgba(0,0,0,.34)"; c.fillText(ln, -.8, y - .9);
       c.fillStyle = name === "cozy" ? "#6a2412" : "#1d2a22"; c.globalAlpha = .82; c.fillText(ln, 0, y); c.globalAlpha = 1; });
     c.restore(); wd.map.needsUpdate = true;
-    wd.side.color.set(col).multiplyScalar(.78); wd.side.emissive.set(col); wd.top.emissive.set(col); wd.beamM.color.set(col).offsetHSL(0, .1, .12);
+    wd.side.color.set(col).multiplyScalar(.78); wd.side.emissive.set(col); wd.top.emissive.set(col); wd.beamM.color.set(col).offsetHSL(0, .1, .12); wd.shaftM.color.set(col).offsetHSL(0, .3, .03);
   }
   function aim() {   // the closest camera that keeps the whole table square in view
     const el = MathUtils.degToRad(TILT + lean[1]), az = MathUtils.degToRad(lean[0]), dir = dirV.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
@@ -167,6 +172,7 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
   }
   function beamAt(s, t, x, y, z) {
     s.beam.visible = s.light > .02;
+    if (s.shaft) s.shaft.visible = s.beam.visible;
     if (!s.beam.visible) return false;
     const pulse = quiet ? 1 : .88 + .12 * Math.sin(t / 420 + s.phase);
     s.beam.position.set(x, y, z); s.beam.scale.y = .25 + .75 * s.light; s.beamM.opacity = .72 * s.light * pulse;
@@ -207,6 +213,7 @@ export function createPlate(canvas, { zones, stones: sideSpots = {}, world, stil
       wd.lift = (FLOAT - (FLOAT - BOTTOM) * wd.sink) * (1 - wd.away * .9) + wd.hop;
       wd.m.position.set(Math.sin(wd.mid) * .15 * wd.amt, wd.lift + .15 * wd.amt, -Math.cos(wd.mid) * .15 * wd.amt);
       if (beamAt(wd, t, wd.m.position.x, wd.m.position.y + THICK, wd.m.position.z)) idle = true;
+      if (wd.shaft.visible) { const r = .56 * SLAB_R; wd.shaft.position.set(wd.m.position.x + Math.sin(wd.mid) * r, wd.m.position.y + THICK, wd.m.position.z - Math.cos(wd.mid) * r); wd.shaft.scale.y = wd.beam.scale.y; wd.shaftM.opacity = .8 * wd.beamM.opacity; }
     }
     for (const s of stones.values()) { s.rider = null; s.n = 0; }
     for (const [id, f] of foods) {   // the food nearest a stone's middle rides it

@@ -77,6 +77,18 @@ html[data-rm="side"] li[data-rm-off] * { visibility: hidden !important; animatio
   html[data-rm="side"] :is(li, .ar2-step)[data-rm-now]:has(img, svg.pic, figure, canvas, [class*="pic"]) { display: grid !important; grid-template-columns: 1fr 1fr; align-items: center; gap: .8rem; }
 }
 
+/* a sheet or word card over the page takes the whole screen: the bar and switch step aside */
+body:has(.gl-pop, [aria-modal="true"], dialog[open]) :is(.rm-bar, .rm-float, .rm-panel) { visibility: hidden; }
+/* room under the footer so the switch never sits on a link that cannot be scrolled clear */
+.rl-foot { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)) !important; }
+body[data-gd-on] .rl-foot { padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px)) !important; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  html[data-rm="side"] main { justify-content: flex-start; }
+  html[data-rm="side"] :is(li, .ar2-step)[data-rm-now] { align-items: start !important; }
+  html[data-rm] :is(li, .ar2-step)[data-rm-now] :is(img, svg) { max-height: 40vh; }
+}
+
 /* paper gets the whole page. Kept last and at least as specific as the screen rules above */
 @media print {
   .rm-float, .rm-bar, .rm-panel { display: none !important; }

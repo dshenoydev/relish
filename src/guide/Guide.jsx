@@ -560,17 +560,20 @@ function GuideInner() {
   }, [active, view, cell]);
 
   if (typeof document === "undefined" || !list) return null;
+  // what the bubble would say, and whether the highlighted passage already says it (then the bubble stays away)
+  const sayLine = view && view.stop.kind !== "title" ? (readMode === "research" && view.stop.say ? view.stop.say : view.line) : "";
+  const sayOnPage = !!(view && sayLine && squash(view.sentence || "").includes(squash(sayLine)));
   const speakIcon = <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
   return createPortal(
     <>
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
-          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (cheer ? " is-cheer" : "") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
+          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (cheer ? " is-cheer" : "")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
           </div>
-          <div ref={bubble} className={"gd-bubble" + (tucked ? " is-tucked" : "")}>
+          <div ref={bubble} className={"gd-bubble" + (tucked || away !== 0 ? " is-tucked" : "")}>
             {label && <p className="gd-bubble-label">{label}</p>}
             {view.stop.kind === "title" ? (
               <div className="gd-modes" role="group" aria-label="How do you want to read this?">
@@ -580,14 +583,9 @@ function GuideInner() {
                 ))}
               </div>
             ) : (
-              <p className="gd-bubble-say" hidden={!view.line && !(readMode === "research" && view.stop.say)}>{readMode === "research" && view.stop.say ? view.stop.say : view.line}</p>
+              <p className="gd-bubble-say" hidden={sayOnPage || !sayLine}>{sayLine}</p>
             )}
             {view.stop.kind !== "title" && readMode === "learn" && view.stop.say && <p className="gd-bubble-more">{view.stop.say}</p>}
-            {view.stop.kind !== "title" && list?.stops?.[0]?.kind === "title" && (
-              <button type="button" className="gd-reread" onClick={() => { setDone(false); setAt(0); }}>
-                Reading: {READ_MODES.find(([id]) => id === readMode)?.[1] || "not chosen"} · change
-              </button>
-            )}
             {extra && <p className="gd-bubble-extra">{extra}</p>}
             {voiceSupported() && (
               <button type="button" className="gd-voice" aria-pressed={voice} onClick={() => { setVoice(!voice); setChoosing(false); }} aria-label={voice ? "Reading aloud is on" : "Read aloud"} title={voice ? "Reading aloud is on" : "Read aloud"}>{speakIcon}</button>
@@ -610,10 +608,10 @@ function GuideInner() {
           const sp = spot.current; if (sp) window.scrollTo({ top: Math.max(0, sp.y - innerHeight * 0.35), behavior: isStill() ? "auto" : "smooth" });
           setAway(0);
         }}>
-          <span aria-hidden="true">{away < 0 ? "↑" : "↓"}</span> {away < 0 ? "We were up here" : "We were down here"}
+          <span aria-hidden="true">{away < 0 ? "↑" : "↓"}</span> We were here
         </button>
       )}
-      {active && editing && !choosing && <Look onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
+      {active && editing && !choosing && <Look readMode={readMode} readModes={READ_MODES} onReadMode={(id) => { set(READ, id); setReadMode(id); }} onClose={() => { setEditing(false); sprite.current?.querySelector(".gd-poke")?.focus(); }} />}
       {active && (
         <nav className="gd-bar" aria-label="Reading guide" data-no-gloss>
           <div className="gd-progress" aria-hidden="true"><span style={{ width: `${((done ? n : at + 1) / n) * 100}%` }} /></div>

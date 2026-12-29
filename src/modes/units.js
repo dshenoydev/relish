@@ -3,7 +3,7 @@
 
 const SKIP = "script,style,template,[hidden],.rl-top,.rl-foot,.ar2-skip,.sr-only,.rl-sr,.rl-fold-end";
 // shown as one piece however tall they are
-const WHOLE = "nav,.arc-plan li,.ar2-step,p,figure,tr,thead,svg,canvas,picture,video,iframe,form,fieldset,button,a,label,blockquote,pre,details:not([open]),[role=dialog],[data-rm-whole]";
+const WHOLE = "nav,.arc-plan li,.ar2-step,p,figure,tr,thead,svg,canvas,picture,video,iframe,form,fieldset,button,a,label,blockquote,pre,details:not([open]),[role=dialog],.ar2-game,[data-rm-whole]";
 const HEAD = "h1,h2,h3,h4,summary,dt,.ar2-kicker,.rl-head-row";
 export const KEEP = ".rl-help,.go-talk-care,.help-card,.sf-card,[data-gd-safe]";   // helplines: on every screen
 export const CARE = ".ar2-care,.my-care";   // "when to see someone": never faded or held back
@@ -22,6 +22,8 @@ function kidsOf(el) {
 }
 const height = (el) => el.getBoundingClientRect().height;
 const looseText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim());
+// a row that scrolls sideways is one screen: its cards cannot be stepped through by scrolling the page
+const row = (el) => el.scrollWidth > el.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(el).overflowX);
 const inline = (el) => getComputedStyle(el).display.startsWith("inline") && !el.matches("img,figure");
 
 // something to see: an empty line or a 1 px marker is not a screen of its own
@@ -32,7 +34,7 @@ const CARD = "section,article,li,aside,[class*=card]";
 
 function walk(el, limit, out, card = 0) {
   if (card && el.matches(CARD) && height(el) <= card) { if (seen(el)) out.push(el); return; }
-  if (el.matches(WHOLE) || looseText(el)) { if (seen(el)) out.push(el); return; }
+  if (el.matches(WHOLE) || looseText(el) || (row(el) && !(height(el) > limit && (el.matches("table") || el.querySelector("table"))))) { if (seen(el)) out.push(el); return; }
   const kids = kidsOf(el);
   if (!kids.length || kids.some((k) => inline(k) && !k.matches("a,button"))) { if (seen(el)) out.push(el); return; }
   // a list of cards is taken card by card, however short it is
@@ -67,7 +69,20 @@ export function unitsOf(main) {
     }
   }
   // articles keep one idea a screen; on the long reference pages short neighbours of one part share a screen
-  return article ? units : gather(units, vh);
+  const whole = tidy(units);
+  return article ? whole : gather(whole, vh);
+}
+
+// a lone button, avatar or pair of arrows is not a screen: it rides with what it follows
+const scrap = (u) => u.els.reduce((s, e) => s + height(e), 0) < 100 && u.els.map((e) => e.textContent.trim()).join("").length < 40
+  && !u.els.some((e) => !e.matches("nav") && (e.matches(HEAD) || e.querySelector("h1,h2,h3,summary")));
+function tidy(units) {
+  const out = [];
+  for (const u of units) {
+    const last = out[out.length - 1];
+    if (last && scrap(u)) last.els.push(...u.els); else out.push(u);
+  }
+  return out;
 }
 
 function gather(units, vh) {

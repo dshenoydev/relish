@@ -12,6 +12,7 @@ import { loadPrefs, savePrefs, hasPrefs, clearAll } from "./store.js";
 import { picOf } from "./RollingPlate.jsx";
 import COOKERS from "./cookers.json";
 import "./showme.css";
+import Info from "../../ui/Info.jsx";
 
 const MONTH_KEY = "relish-month-v1";
 const CUISINES = [["indian", "Indian", "🍛"], ["east-asian", "East Asian", "🥢"], ["mexican", "Mexican", "🌮"], ["mediterranean", "Mediterranean", "🫒"], ["middle-eastern", "Middle Eastern", "🧆"],
@@ -227,7 +228,7 @@ function Answers({ prefs, onApply, exportData, wipe }) {
       <p className="sm-lab">Leave out</p><div className="sm-chips">{ALLERGENS.map(([id, l]) => <Chip key={id} on={p.out.allergens.includes(id)} onClick={() => set({ out: { ...p.out, allergens: toggle(p.out.allergens, id) } })}>{l}</Chip>)}</div>
       <p className="sm-lab">Cook once, eat again</p><div className="sm-chips">{[1, 2, 3].map((n) => <Chip key={n} on={p.batch === n} onClick={() => set({ batch: n })}>{n === 1 ? "Fresh each time" : `Cook once, ${n} meals`}</Chip>)}</div>
       <div className="sm-nav"><button type="button" className="sm-go" onClick={() => onApply(p)}>Apply</button><button type="button" className="sm-ghost" onClick={exportData}>Export my answers</button><button type="button" className="sm-ghost" onClick={wipe}>Delete my answers and month</button></div>
-      <p className="sm-small">Everything here stays on this device. Nothing is sent anywhere.</p>
+      <div className="sm-small"><Info about="what happens to your answers">Everything here stays on this device. Nothing is sent anywhere.</Info></div>
     </div>
   );
 }

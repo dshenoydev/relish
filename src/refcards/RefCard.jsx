@@ -12,6 +12,26 @@ import Figure from "./figures.jsx";
 import "./refcards.css";
 import "../nutrients/deep/deep.css"; // the 3D viewer's own base styles (.dc-viewer, .dc-vbar); normally loaded only by the nutrient page
 import SourceButton from "../sources/SourceButton.jsx";
+import Pct from "../sources/Pct.jsx";
+import { PCT_RE } from "../nutrients/Pcts.jsx";
+
+// Each percentage in a card opens what it rests on: "verified" only when its numbers are in a passage the line cites
+const numbers = (s) => (s.match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(/,/g, ""));
+function withPcts(text, src, sources, words, key, line) {
+  const found = [...text.matchAll(PCT_RE)];
+  if (!found.length) return words(text, key);
+  const cited = (src || []).map((r) => { const [sid, k] = r.split(":"); const s = sources[sid]; return s && { s, q: s.quotes?.[+k] }; }).filter(Boolean);
+  const out = []; let at = 0;
+  found.forEach((m, j) => {
+    const want = numbers(m[0]), hit = cited.find((c) => c.q && want.every((n) => numbers(c.q).includes(n))), c = hit || cited[0];
+    const whole = line.split(/(?<=[.!?])\s+/).find((x) => x.includes(m[0])) || text;
+    const rec = c ? { id: `rc-${key}-${m.index}-${m[0]}`, fig: m[0], status: hit ? "verified" : "unverified", url: c.s.url, title: c.s.title, read: c.s.read, means: whole, quote: hit?.q } : { fig: m[0] };
+    out.push(<span key={`t${j}`}>{words(text.slice(at, m.index), `${key}-${j}`)}</span>, <Pct key={`p${j}`} rec={rec} rest={whole}>{m[0]}</Pct>);
+    at = m.index + m[0].length;
+  });
+  out.push(<span key="end">{words(text.slice(at), `${key}-end`)}</span>);
+  return out;
+}
 
 const Viewer = lazy(() => import("../nutrients/deep/Viewer.jsx"));
 const Ctx = createContext(null);
@@ -73,7 +93,7 @@ function Rich({ t, src, as: As = "p", className, lead }) {
       <As className={className}>
         {lead}
         {parts.map((p, i) => typeof p === "string"
-          ? <span key={i}>{glossify(p, { seen, key: "rc" + i, budget: { left: 4 } })}</span>
+          ? <span key={i}>{withPcts(p, src, card.sources, (s, k) => glossify(s, { seen, key: "rc" + k, budget: { left: 4 } }), i, text.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, "$1"))}</span>
           : card.layers[p.id]
             ? <button key={i} type="button" className="rc-ph" aria-expanded={open === p.id} aria-controls={open === p.id ? `${uid}-${[...path, p.id].join("-")}` : undefined} onClick={() => tap(p.id)}>{p.words}<Icon name="chevron" size={12} /></button>
             : <span key={i}>{p.words}</span>)}

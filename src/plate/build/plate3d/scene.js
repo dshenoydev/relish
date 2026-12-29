@@ -136,7 +136,7 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
     const ease = quiet ? 1 : 1 - Math.exp(-dt * 9);
     turn += (turnTo - turn) * ease; lean = lean.map((x, i) => x + (leanTo[i] - x) * ease); if (Math.abs(turnTo - turn) > .05 || lean.some((x, i) => Math.abs(x - leanTo[i]) > .03)) busy = true; else turn = turnTo;
     turntable.rotation.y = MathUtils.degToRad(turn); aim();
-    const flash = flashAt && t - flashAt < 1400 ? 1 - (t - flashAt) / 1400 : 0; if (flash) busy = true;
+    const flash = !quiet && flashAt && t - flashAt < 1400 ? 1 - (t - flashAt) / 1400 : 0; if (flash) busy = true;
     let wi = 0, idle = false;
     for (const [k, wd] of wedges) {
       wi++;
@@ -233,18 +233,22 @@ export function createPlate(canvas, { zones, world, still, place, onLost, force 
       for (const [id, f] of foods) if (!live.has(id) && !f.gone) f.gone = t;
       const onSlabs = Math.max(1, items.filter((i) => zones[i.zone]).length), share = Math.max(2, Math.floor(maxBodies / onSlabs));
       let added = 0;
+      // a section with more food than it has floor draws that food smaller, so it does not pile into a tower
+      const area = {}; for (const i of items) if (zones[i.zone]) { const s = sizeOf(lookOf(i.food), i.grams); area[i.zone] = (area[i.zone] || 0) + Math.PI * k * k * (s.n > 1 && s.one ? Math.max(s.r * s.r, s.n * s.one * s.one) : s.r * s.r); }
+      const tight = (z) => { const room = (SLAB_R ** 2 * MathUtils.degToRad(zones[z].a1 - zones[z].a0)) / 2; return Math.min(1, Math.sqrt(room / (area[z] || room))); };
       for (const it of items) {
         const look = lookOf(it.food), phys = !!zones[it.zone];
-        const key = `${it.food.k}|${Math.round(it.grams * 10)}|${phys ? "" : name}`;
+        const squeeze = phys ? tight(it.zone) : 1;
+        const key = `${it.food.k}|${Math.round(it.grams * 10)}|${phys ? Math.round(squeeze * 8) : name}`;
         let f = foods.get(it.id);
         const moved = f && Math.abs(f.x - it.x) + Math.abs(f.y - it.y) > .01;
         if (f && (f.gone || f.key !== key || f.phys !== phys || (phys && moved))) { drop(f, it.id); foods.delete(it.id); f = null; }
-        const big = Math.min(1, fitRadius(it.zone) / (sizeOf(look, it.grams).r * k));      // one solid thing is never wider than its section
         if (!f) {
           const delay = (it.delay || 0) / 1000 + (filled ? 0 : .16 * added++);
           if (phys) {
-            const room = Math.max(2, Math.min(14, share, maxBodies - sim.count()));
-            const b = buildBits(kit, look, it.grams, it.id, skin.china, room), scale = k * (b.bits.length === 1 ? big : 1);
+            const room = Math.max(1, Math.min(14, share, maxBodies - sim.count()));
+            const b = buildBits(kit, look, it.grams, it.id, skin.china, room), widest = fitRadius(it.zone) * (b.bits.length > 1 ? .55 : 1);   // several pieces need room to lie side by side, or they stack into a tower
+            const scale = Math.min(k * squeeze, widest / Math.max(.01, ...b.bits.map((bit) => bit.ext)));
             const objs = b.bits.map((bit) => bit.obj); for (const o of objs) { o.visible = false; o.scale.setScalar(scale); turntable.add(o); }
             sim.add(it.id, b.bits, { x: it.x, y: it.y, zone: it.zone, k: scale, delay: quiet ? 0 : delay, gap: quiet ? 0 : .08 });
             f = { phys, objs, group: new Group(), body: null, r: b.r, h: b.h, k: scale, x: it.x, y: it.y, key };

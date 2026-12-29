@@ -13,8 +13,8 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
   const page = await browser.newPage();
   await page.setViewport({ width, height, hasTouch: width < 500, isMobile: width < 500 });
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
-  await page.goto(base + "/plate/build?dir=c", { waitUntil: "networkidle2" });
-  await page.evaluate(() => localStorage.clear());
+  await page.goto(base + "/plate/build?dir=c&tour=0&intros=0", { waitUntil: "networkidle2" });
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem("relish.guide", "off"); });   // the walk-through invite would cover the button
   await page.reload({ waitUntil: "networkidle2" });
   await sleep(1500);
   const state = () => page.evaluate(() => ({ title: document.querySelector(".rp-title")?.textContent, food: document.querySelectorAll(".rp-food").length, macro: document.querySelector(".rp-macro b")?.textContent }));

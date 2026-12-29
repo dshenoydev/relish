@@ -1,6 +1,6 @@
 // Live rigid-body physics for the 3D plate (cannon-es, MIT). Every piece of food is a body: a sprout rolls, a carrot
 // coin lands flat or wobbles, rice pours down in little mounds, and they bump into each other and into the walls between
-// the sections. It works in plate units (the plate's radius is 1, coordinates turn with the turntable) on one flat floor:
+// them, each held within its own section. It works in plate units (the plate's radius is 1, coordinates turn with the turntable) on one flat floor:
 // a section's slab sinking is only drawn (scene.js adds the slab's height), so the springs never shake the bodies.
 import { World, Body, Sphere, Box, Cylinder, Plane, Vec3, Material, ContactMaterial, SAPBroadphase } from "cannon-es";
 import { PLATE_ZONES } from "../lib.js";
@@ -31,17 +31,8 @@ export function createSim() {
   const floor = new Body({ mass: 0, shape: new Plane(), material: plate });
   floor.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
   world.addBody(floor);
-  const wall = (x, z, hx, hz, turn) => {
-    const b = new Body({ mass: 0, shape: new Box(new Vec3(hx, 0.6, hz)), material: plate });
-    b.position.set(x, 0.6, z); b.quaternion.setFromEuler(0, turn, 0); world.addBody(b);
-  };
-  // the outer ring, and one wall along every line between two sections
-  const N = 28;
-  for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2; wall(Math.sin(a) * (SECTION_R + 0.04), -Math.cos(a) * (SECTION_R + 0.04), (Math.PI * SECTION_R) / N + 0.02, 0.03, -a); }
-  for (const z of Object.values(PLATE_ZONES)) {
-    const a = (z.a0 * Math.PI) / 180;
-    wall((Math.sin(a) * SECTION_R) / 2, (-Math.cos(a) * SECTION_R) / 2, 0.012, SECTION_R / 2, -a);
-  }
+  // no walls: a wall between two narrow sections jammed wide pieces in mid-air. keep() holds each piece's whole
+  // drawn width inside its section instead, so nothing crosses and everything can fall to the plate.
 
   const items = new Map();   // id -> { zone, bits: [{ body, spec, r, at }] }
   let time = 0, queue = [];
@@ -63,18 +54,18 @@ export function createSim() {
     let h = hash(id);
     const next = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
     const bits = specs.map((spec, i) => {
-      const kind = KIND[spec.mat] || KIND.hard, r = radiusOf(spec.shape, k);
+      const kind = KIND[spec.mat] || KIND.hard, r = radiusOf(spec.shape, k), ext = spec.ext ? spec.ext * k : r;
       const body = new Body({ mass: spec.mass || 1, material: mats[spec.mat] || mats.hard, linearDamping: kind.lin, angularDamping: kind.ang });
       body.addShape(shapeOf(spec.shape, k));
       body.allowSleep = true; body.sleepSpeedLimit = 0.13; body.sleepTimeLimit = 0.3;
       const spread = 0.05 + 0.1 * Math.min(1, specs.length / 8);
-      const p = inSection(x + (next() - 0.5) * spread, y + (next() - 0.5) * spread, zone, r);
+      const p = inSection(x + (next() - 0.5) * spread, y + (next() - 0.5) * spread, zone, ext);
       body.position.set((p.x - 0.5) * 2, 0.55 + next() * 0.15, (p.y - 0.5) * 2);
       body.quaternion.setFromEuler(spec.upright ? 0 : (next() - 0.5) * 1.6, next() * 6.28, spec.upright ? 0 : (next() - 0.5) * 1.6);
       if (spec.upright) body.angularFactor.set(0, 1, 0);
       else body.angularVelocity.set((next() - 0.5) * 7, (next() - 0.5) * 4, (next() - 0.5) * 7);
       body.velocity.set((next() - 0.5) * 0.5, -0.4, (next() - 0.5) * 0.5);
-      return { body, spec, r, in: false, since: 0 };
+      return { body, spec, r, ext, in: false, since: 0 };
     });
     items.set(id, { zone, bits });
     bits.forEach((bit, i) => queue.push({ id, bit, at: time + delay + i * gap }));
@@ -84,19 +75,21 @@ export function createSim() {
   function keep() {
     for (const it of items.values()) {
       if (!PLATE_ZONES[it.zone]) continue;
-      for (const { body, r, in: on } of it.bits) {
+      for (const { body, ext, in: on } of it.bits) {
         if (!on || body.sleepState === Body.SLEEPING) continue;
-        const x = body.position.x / 2 + 0.5, y = body.position.z / 2 + 0.5, p = inSection(x, y, it.zone, r * 0.6);
+        const x = body.position.x / 2 + 0.5, y = body.position.z / 2 + 0.5, p = inSection(x, y, it.zone, ext);
         if (Math.abs(p.x - x) + Math.abs(p.y - y) > 0.004) { body.position.x = (p.x - 0.5) * 2; body.position.z = (p.y - 0.5) * 2; body.velocity.x *= -0.3; body.velocity.z *= -0.3; }
       }
     }
   }
   // a pile can tremble for ever: slow pieces are put to sleep after a while, and everything after a few seconds more
   function tire() {
+    const held = new Set();        // ids of pieces resting on the plate or on a piece below them
+    for (const { bi, bj } of world.contacts) { const [low, high] = bi.position.y <= bj.position.y || bi === floor ? [bi, bj] : [bj, bi]; if (low === floor || low.position.y < high.position.y - 0.005) held.add(high.id); }
     for (const it of items.values()) for (const b of it.bits) {
       if (!b.in || b.body.sleepState === Body.SLEEPING) continue;
       const age = time - b.since;
-      if (age > 6 || (age > 2.5 && b.body.velocity.lengthSquared() < 0.12)) b.body.sleep();
+      if (age > 10 || (held.has(b.body.id) && (age > 6 || (age > 2.5 && b.body.velocity.lengthSquared() < 0.12)))) b.body.sleep();
     }
   }
   /** Advance by dt seconds in fixed steps. True while anything is still falling or rolling. */

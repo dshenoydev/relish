@@ -14,7 +14,7 @@ export function makeKit() {
   const G = (k, f) => { if (!geo.has(k)) geo.set(k, f()); return geo.get(k); };
   const M = (color, o = {}) => {
     const k = color + JSON.stringify(o);
-    if (!mat.has(k)) mat.set(k, new MeshStandardMaterial({ color, roughness: o.gloss ? .28 : .72, metalness: 0, side: o.two ? DoubleSide : undefined, transparent: !!o.alpha, opacity: o.alpha || 1, depthWrite: !o.alpha }));
+    if (!mat.has(k)) mat.set(k, new MeshStandardMaterial({ color, roughness: o.gloss ? .28 : .72, metalness: 0, ...(o.two ? { side: DoubleSide } : {}), transparent: !!o.alpha, opacity: o.alpha || 1, depthWrite: !o.alpha }));
     return mat.get(k);
   };
   const bend = (g, k) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, p.getZ(i) + k * (x * x * 1.6 + y * y * .7) + .07 * Math.sin(y * 9)); } g.computeVertexNormals(); return g; };
@@ -153,6 +153,14 @@ function heapBits(kit, look, sz, rand, max) {
 
 /** { bits, r, h }: the pieces of one food, at most `max` of them. Each piece is centred on its own middle. */
 export function buildBits(kit, look, grams, seed, china, max = 14) {
+  const out = rawBits(kit, look, grams, seed, china, max), box = new Box3(), size = new Vector3();
+  // ext: how far the drawn piece reaches sideways from its middle (what has to stay inside its section)
+  out.bits = out.bits.slice(0, max);
+  // (a piece that can tumble may come to rest on any side, so its longest side counts)
+  for (const b of out.bits) { b.obj.updateMatrixWorld(true); box.setFromObject(b.obj); box.getSize(size); b.ext = b.upright ? Math.hypot(size.x, size.z) / 2 * .96 : Math.max(size.x, size.y, size.z) / 2 * 1.08; }
+  return out;
+}
+function rawBits(kit, look, grams, seed, china, max) {
   const sz = sizeOf(look, grams), rand = rng(seed);
   if (look.kind === "heap") return { bits: heapBits(kit, look, sz, rand, max), r: sz.r, h: sz.h };
   if (["bowl", "dish", "glass", "mug"].includes(look.kind)) {

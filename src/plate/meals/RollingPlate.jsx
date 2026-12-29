@@ -121,7 +121,7 @@ export default function RollingPlate({ plate, setPlate, onUsed }) {
   const yours = mine && has && mode === "meal";
   const items = useMemo(() => (yours ? plate.items.filter((it) => food(it.k)).map((it) => ({ id: it.id, k: it.k, q: gramsOf(food(it.k), it.q, it.unit), x: it.x, y: it.y })) : dish ? itemsOf(dish) : []), [dish, yours, plate.items]);
   const before = useRef(plate.items);
-  useEffect(() => { if (before.current !== plate.items) { before.current = plate.items; setMine(plate.items.length > 0); if (plate.items.length) setMode("meal"); } }, [plate.items]);
+  useEffect(() => { if (before.current !== plate.items) { before.current = plate.items; setMine(plate.items.length > 0); } }, [plate.items]);
   const [landed, setLanded] = useState(still ? 99 : 0);
   const [pic, setPic] = useState(still);
   const [playing, setPlaying] = useState(!still);   // move on to the next meal by itself

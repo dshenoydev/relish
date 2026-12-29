@@ -150,14 +150,17 @@ function OnePlate({ showEnergy, setShowEnergy }) {
   return (
     <>
       {banner && <p className="bp-banner" role="status">{banner} <button type="button" className="bp-link" onClick={() => setBanner("")}>OK</button></p>}
-      {leftOut.length > 0 && <p className="bp-banner" role="status">You said to leave out: {[...new Set(leftOut)].join(", ")}. It is on this plate; remove it or keep it, your call.</p>}
-      {notChecked.length > 0 && <p className="bp-banner" role="status">Not checked for allergens: {[...new Set(notChecked)].join(", ")}. Check the label or recipe.</p>}
       {editing && (
         <p id="rp-edit" className="bp-banner" role="status">Editing {editing.date} ({editing.slot === "b" ? "breakfast" : editing.slot === "l" ? "lunch" : editing.slot === "d" ? "dinner" : editing.slot === "s" ? "snack" : "drink"}). Swap any food below; its numbers, recipe and shopping list follow.{" "}
           <button type="button" className="bp-link" onClick={() => setEditMsg(saveRef.current?.() || "")}>Save to my month</button>{" "}
           <button type="button" className="bp-link" onClick={() => { setEditing(null); setEditMsg(""); }}>Cancel</button>{editMsg && <> <b>{editMsg}</b></>}</p>)}
       <Workbench plate={plate} setPlate={setPlate} showEnergy={showEnergy} setShowEnergy={setShowEnergy}
-        studio={<RollingPlate plate={plate} setPlate={setPlate} />} under={<PortionBar />}>
+        studio={<RollingPlate plate={plate} setPlate={setPlate} />} under={<PortionBar />}
+        /* the allergen warnings sit right above where food is added */
+        warn={<>
+        {leftOut.length > 0 && <p className="bp-banner" role="status">You said to leave out: {[...new Set(leftOut)].join(", ")}. It is on this plate; remove it or keep it, your call.</p>}
+        {notChecked.length > 0 && <p className="bp-banner" role="status">Not checked for allergens: {[...new Set(notChecked)].join(", ")}. Check the label or recipe.</p>}
+        </>}>
         <div className="bp-actions" data-group="actions">
           <button type="button" className="rl-btn" onClick={save} disabled={!has || !dirty}>
             <Icon name="check" size={18} /> {savedHere && !dirty ? "Saved" : "Save plate"}

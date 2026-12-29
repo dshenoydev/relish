@@ -231,7 +231,6 @@ export default function AtlasPage({ embedded = false }) {
       <div className="cover">
         <PageHead icon="map" kicker="Atlas · field guide" title="An Atlas of Nutrients" className="atlas-head">
           <p className="cover-dek">Every nutrient your body cannot make: where it comes from, what it does inside you, and how to eat for it.</p>
-          <a href="/story" className="cover-short">The short version →</a>
           <div className="cover-stats">
             <div><b>{counts.nutrients}</b><span>nutrients</span></div>
             <div><b>{counts.species}</b><span>living things</span></div>

@@ -329,7 +329,7 @@ function NutrientChips({ ids, onOpenNutrient }) {
 }
 
 function DetailPanel({ sel, onClose, onOpenNutrient }) {
-  if (!sel) return <div className="dp dp-empty"><p className="prose small">Circles: places. Dots: living things. Diamonds: civilizations. Triangles: genes that changed a need.</p></div>;
+  if (!sel) return null;
   const it = sel.item;
   const local = it._refs;
   let kicker, title, body;

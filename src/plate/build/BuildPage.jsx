@@ -149,7 +149,7 @@ function OnePlate({ showEnergy, setShowEnergy }) {
 
       <div className="bp-folds">
         <Fold id="nutrition" icon="leaf" title={{ real: "Nutrition", cozy: "What's in it" }}
-          preview={has ? { real: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre, ${fmt(t.iron, 1)} mg iron, and more, from ${plate.items.length} foods.`, cozy: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre and lots more!` } : { real: "Add foods to see every nutrient.", cozy: "Add some food first!" }}>
+          preview={has ? { real: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre, ${fmt(t.iron, 1)} mg iron, and more, from ${plate.items.length} foods.`, cozy: `${fmt(t.protein)} g protein, ${fmt(t.fiber, 1)} g fibre and lots more!` } : null}>
           <Nutrition plate={plate} t={t} showEnergy={showEnergy} />
         </Fold>
         <Fold id="recipe" icon="bowl" title={{ real: "Recipe", cozy: "How to make it" }}

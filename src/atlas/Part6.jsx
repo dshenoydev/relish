@@ -38,7 +38,7 @@ export function MythsPlate() {
           {VERDICTS.filter(([k]) => d.myths.some((m) => m.verdict === k)).map(([k, l]) => <Chip key={k} active={verdict === k} onClick={() => setVerdict(k)}>{l}</Chip>)}
         </div>
       </div>
-      <p className="prose small">{list.length} of {d.myths.length} claims.</p>
+      {list.length !== d.myths.length && <p className="prose small">{list.length} of {d.myths.length} claims.</p>}
       <MoreGrid className="mythgrid" items={list} initial={6} noun="claims" render={(m) => (
           <article key={m.id} className={`myth v-${m.verdict}`}>
             <div className="myth-top"><span className="myth-v">{VERDICT_LABEL[m.verdict] || m.verdict}</span>{has(m.era) && <span className="myth-era">{m.era}</span>}</div>

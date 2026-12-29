@@ -193,7 +193,7 @@ export function CredibilitySummary() {
   if (!byTier.length) return null;
   return (
     <div>
-      <p className="prose small">Every source in this atlas, by the weight it can bear:</p>
+      <p className="prose small">Sources by evidence strength:</p>
       <div className="cred-summary">
         {byTier.map(([t, n]) => (
           <span key={t}><b>{n}</b><span className={`cred cred-${t}`}>{TIERS[t]}</span></span>

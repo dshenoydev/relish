@@ -67,15 +67,14 @@ function Step({ step, n, st, set, isNext, open, onOpen }) {
           </button>
         </h3>
         <div id={body} hidden={!open} className="ct-body">
-          <p>{step.do}</p>
+          {!step.noDo && <p>{step.do}</p>}
           {step.ask && <Ask step={step} st={st} set={set} />}
           {step.note && (
             <label className="ct-note"><span>{step.note}</span>
               <textarea rows={3} maxLength={4000} value={st.notes[step.id] || ""} onChange={(e) => { const v = e.target.value; set((r) => ({ ...r, notes: { ...r.notes, [step.id]: v } })); }} />
             </label>
           )}
-          <p className="ct-why"><b>Why:</b> {step.why}</p>
-          {step.real && <p className="ct-why"><b>Today:</b> about {step.min} minutes gets this started.</p>}
+          {step.why && !step.noWhy && <p className="ct-why"><b>Why:</b> {step.why}</p>}
           {step.link && <p className="ct-go"><SourceLink k={step.link}>Open the official page</SourceLink></p>}
           {step.q.length > 0 ? (
             <details className="ct-src">
@@ -174,7 +173,7 @@ export default function CertifiedPage() {
               <p><b>You can't:</b> {r.cannot}</p>
               <p><b>Time:</b> {r.time}</p>
             </Fold>
-            <Fold icon="list" title="What it costs" preview="Official fees, and what we couldn't find" level={3}>
+            <Fold icon="list" title="What it costs" level={3}>
               <dl className="ct-costs">
                 {r.costs.map(([what, much, k]) => <div key={what}><dt>{what}</dt><dd>{much}{k && <> <SourceLink k={k}>Source</SourceLink></>}</dd></div>)}
               </dl>

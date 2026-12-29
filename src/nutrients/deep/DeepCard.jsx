@@ -132,7 +132,7 @@ export default function DeepCard({ card }) {
             <dl className="dc-dl">{card.glossary.map((g, i) => <div key={i}><dt>{g.term}</dt><dd>{g.plain}</dd></div>)}</dl>
           </Fold>
           <Fold id="dc-sources" title="Sources for this card" meta={`${card.sources.length}`} level={3}>
-            <p className="dc-meta">Every source was read in full or is a database record we opened. Numbers in the text open the exact passage.</p>
+            <p className="dc-meta">Every source was read in full or is a database record we opened.</p>
             <ol className="dc-src">{card.sources.map((s) => <li key={s.id} id={`dc-src-${s.id}`}>{s.authors}{s.authors ? " " : ""}({s.year}). <SourceButton className="src-link" src={s} quotes={s.passages}>{s.title}</SourceButton>. <i>{s.venue}</i> <small>· {s.read === "DATABASE" ? "database record" : "full text"} · {s.licence}</small></li>)}</ol>
             <p className="dc-meta">Checked by {card.check?.by || "—"} on {card.check?.date || "—"}. Card updated {card.updated}. <Link to="/nutrients">All nutrients</Link></p>
           </Fold>

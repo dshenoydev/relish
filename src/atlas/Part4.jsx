@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import Info from "../ui/Info.jsx";
 import {
   regionsData, minimumData, minimumSolved, timingData, tableData, treatsData, modelsData, costData, groceriesData,
   foodTable, nutrientById, nutrientName, has,
@@ -52,7 +53,7 @@ export function ExperimentTracker({ experiments }) {
   if (!state) {
     return (
       <div className="exp">
-        <p className="prose">Pick one change: a week as usual, then a week with the change. Rate a few things each evening, then compare. Answers stay in this browser; nothing is sent.</p>
+        <p className="prose"><Info about="the experiment">Pick one change: a week as usual, then a week with the change. Rate a few things each evening, then compare.</Info> Answers stay in this browser; nothing is sent.</p>
         <div className="exp-pick">
           {list.map((e) => (
             <button key={e.id} type="button" className="exp-card" onClick={() => setState({ id: e.id, start: new Date().toISOString().slice(0, 10), days: {} })}>
@@ -261,7 +262,7 @@ export function MinimumPlate() {
         <button type="button" className={mode === "complete" ? "is-active" : ""} onClick={() => setMode("complete")}>Cover everything</button>
         <button type="button" className={mode === "budget" ? "is-active" : ""} onClick={() => setMode("budget")} disabled={!s.budget}>Cover it cheaply</button>
       </div>
-      <p className="prose small">We tried {s.combinationsTried} breakfast × lunch × dinner combinations and let a linear-programming solver choose the grams, aiming at {s.proteinGPerKg} g of protein per kg and every vitamin and mineral target, inside ordinary portions and under the safe upper limits. Anything below 100% is what three repeated meals honestly cannot reach.</p>
+      <p className="prose small">Anything below 100% is what three repeated meals honestly cannot reach. <Info about="how the grams were chosen">We tried {s.combinationsTried} breakfast × lunch × dinner combinations and let a linear-programming solver choose the grams, aiming at {s.proteinGPerKg} g of protein per kg and every vitamin and mineral target, inside ordinary portions and under the safe upper limits.</Info></p>
       <Solution sol={sol} label={mode} />
       <Sections list={minimumData?.sections} />
     </div>
@@ -378,7 +379,7 @@ export function TreatsPlate() {
   return (
     <div className="treats">
       <Sub first open title="The thinking-trap escape room">
-        <p className="prose">Choose what you would really do; every choice is allowed. Then see the pattern behind the thought, and one small test for tomorrow.</p>
+        <Info about="the escape room">Choose what you would really do; every choice is allowed. Then see the pattern behind the thought, and one small test for tomorrow.</Info>
         <EscapeRoom rooms={t.rooms} />
       </Sub>
       <Sections list={t.sections} />

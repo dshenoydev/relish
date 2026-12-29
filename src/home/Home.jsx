@@ -18,7 +18,7 @@ const ENTRIES = [
   ["/articles", { real: "Read", cozy: "Read something short" },
     { real: "Three-minute articles on food, training and sleep.", cozy: "Three-minute reads on food, training and sleep." }],
   ["/nutrients", { real: "Nutrients", cozy: "Meet the nutrients" },
-    { real: "What each one does for you.", cozy: "What each one does for you." }],
+    null],
   ["/plate", { real: "Plate", cozy: "Play with a plate" },
     { real: "See which nutrients your plate covers.", cozy: "Pick your foods and watch the nutrient bar fill up." }],
   ["/diya", { real: "Work with Diya", cozy: "Work with Diya" },
@@ -31,7 +31,7 @@ const HOW = [
   ["heart", { real: "No supplements, no ads", cozy: "No pills, no powders, no ads" },
     null],
   ["bowl", { real: "Whole foods, South Asian kitchens first", cozy: "Dal, rice, roti, sabzi first" },
-    { real: "Advice starts from the food already in your kitchen.", cozy: "We start from what's already in your kitchen." }],
+    null],
   ["user", { real: "Search stays private", cozy: "Your searches are yours" },
     { real: "What you type in the search box is matched in your own browser.", cozy: "What you type in the search box is matched right here, in your browser." }],
 ];
@@ -43,7 +43,7 @@ function EntryCard({ to, title, line, order }) {
       <Peek section={to} order={order} />
       <Link to={to} className="pk-body">
         <span className="home-card-t">{w(title)} <Icon name="arrow" size={16} /></span>
-        <span className="home-card-d">{w(line)}</span>
+        {line && <span className="home-card-d">{w(line)}</span>}
       </Link>
     </div>
   );

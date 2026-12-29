@@ -87,7 +87,7 @@ export const VITAMINS = {
   captions: [
     { real: "A day's worth of all 13 vitamins. The volume of each ball is to scale.", cozy: "Meet all 13 vitamins! Each ball is as big as the amount you need in a day." },
     { real: "Four run short. This many US adults fall below the average need from food alone.", cozy: "These four are hiding: this many US adults don't get enough from food." },
-    { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple snack each, and look who's jumping!" },
+    { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple snack each." },
   ],
 };
 export const MINERALS = {
@@ -95,7 +95,7 @@ export const MINERALS = {
   captions: [
     { real: "A day's worth of the minerals. The volume of each ball is to scale.", cozy: "The minerals! Each ball is as big as the amount you need in a day." },
     { real: "Two run short. This many people in the US fall below the average need.", cozy: "These two are hiding: this many people in the US don't get enough." },
-    { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple food each, and up they jump!" },
+    { real: "One everyday food each, and how much of the day it covers.", cozy: "One simple food each." },
   ],
 };
 

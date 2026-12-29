@@ -572,7 +572,7 @@ const GLOSS = readJSON("src/content/glossary.json").entries || [];
     CC.map(([c, l]) => `  <h2>${esc(l)}</h2>\n  <ul>\n${CERT.filter((r) => r.country === c).map((r) => `    <li><a href="/certified/${r.id}">${esc(r.name)}</a>: ${esc(r.for)} ${esc(r.time)}</li>`).join("\n")}\n  </ul>`));
   for (const r of CERT) simplePage(`/certified/${r.id}`, r.name, { title: `${r.name}, ${CC.find(([c]) => c === r.country)[1]}: the checklist`, lede: r.for }, [
     `  <p>You can: ${esc(r.can)}</p>\n  <p>You can't: ${esc(r.cannot)}</p>\n  <p>Time: ${esc(r.time)}</p>`,
-    `  <ol>\n${r.steps.map((s) => `    <li><strong>${esc(s.t)}</strong>. ${esc(s.do)} Why: ${esc(s.why)}${s.q.length ? ` Sources: ${[...new Set(s.q.map((x) => x[0]))].map(src).join("; ")}.` : ""}</li>`).join("\n")}\n  </ol>`,
+    `  <ol>\n${r.steps.map((s) => `    <li><strong>${esc(s.t)}</strong>. ${esc(s.do)}${s.why && !s.noWhy ? ` Why: ${esc(s.why)}` : ""}${s.q.length ? ` Sources: ${[...new Set(s.q.map((x) => x[0]))].map(src).join("; ")}.` : ""}</li>`).join("\n")}\n  </ol>`,
     `  <h2>What it costs</h2>\n  <ul>\n${r.costs.map(([w, m, k]) => `    <li>${esc(w)}: ${esc(m)}${k ? ` (${src(k)})` : ""}</li>`).join("\n")}\n  </ul>`,
     `  <h2>What we couldn't check</h2>\n  <ul>\n${r.gaps.map((g) => `    <li>${esc(g)}</li>`).join("\n")}\n  </ul>\n  <p>Official pages read on ${CHECKED}. The official body has the final word. <a href="/certified">All routes</a></p>`,
   ]);

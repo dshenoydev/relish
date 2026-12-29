@@ -4,6 +4,7 @@ import { heightText, weightText } from "../../ui/units.jsx";
 import { useMemo, useState } from "react";
 import { annotations, kitchenData, householdData, triageData, foodTable, has } from "../data";
 import { Refs, Chip, Fold } from "../ui";
+import Info from "../../ui/Info.jsx";
 import { CADENCES } from "./engine";
 import { householdMultiplier, ayurFlavors } from "./plannerData";
 
@@ -192,7 +193,7 @@ Ask me once to confirm all of this, then set it up.`;
           <button type="button" className="btn-line" onClick={() => download("relish-shopping.csv", shopCSV)}>Shopping lists (CSV)</button>
           <button type="button" className="btn-line" onClick={() => copy(mealsMD, "md")}>{copied === "md" ? "Copied" : "Copy as a Notion page"}</button>
         </div>
-        <p className="prose small">In Notion, import the CSV as a database (Import → CSV), or paste the copied text into any page to get checkboxes.</p>
+        <Info about="importing into Notion">In Notion, import the CSV as a database (Import → CSV), or paste the copied text into any page to get checkboxes.</Info>
         <h4 className="col-h">Your automation prompt</h4>
         <p className="prose small">Paste this into Claude (any Claude that can use your email and calendar and run scheduled tasks). It carries your preferences, your month, your allergies and what to do when a week falls apart.</p>
         <textarea className="prompt" readOnly value={prompt} rows={14} onFocus={(e) => e.target.select()} />

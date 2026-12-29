@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 import "./home.css";
 
 const ENTRIES = [["/articles", "Read", "Three-minute articles."], ["/nutrients", "Nutrients", "What each one does for you."],
-  ["/plate", "Plate", "See what your plate covers."], ["/diya", "Work with Diya", "Coaching with Diya Shenoy."]];
+  ["/plate", "Plate", ""], ["/diya", "Work with Diya", "Coaching with Diya Shenoy."]];
 
 const PLACES = [["/articles", "book", "Library"], ["/atlas", "map", "Atlas"], ["/for", "people", "Your corner"], ["/play", "joystick", "Arcade"],
 ["/glossary", "bubble", "Words"], ["/deep/niacin", "sprout", "Niacin, all the way down"], ["/certified", "people", "Get certified"],
@@ -23,7 +23,7 @@ const nest = (
       {ENTRIES.map(([to, title, line], i) => (
         <div key={to} className="pk-card" data-entity="card" style={{ "--d": `${i * -1.7}s`, "--ry": `${(1.5 - i) * 2.5}deg` }}>
           <Peek section={to} order={i} />
-          <Link to={to} className="pk-body"><span className="home-card-t">{title} <Icon name="arrow" size={16} /></span><span className="home-card-d">{line}</span></Link>
+          <Link to={to} className="pk-body"><span className="home-card-t">{title} <Icon name="arrow" size={16} /></span>{line && <span className="home-card-d">{line}</span>}</Link>
         </div>
       ))}
     </div>

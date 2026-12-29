@@ -18,6 +18,7 @@ import TabIntro from "../alive/TabIntro.jsx";
 import NutrientRead from "./NutrientRead.jsx";
 import { GlossaryScope, Glossed } from "../glossary/glossify";
 import Icon from "../ui/Icon.jsx";
+import Info from "../ui/Info.jsx";
 import { cardForNutrient, loadCard } from "../refcards/index.js";
 import "./nutrients.css";
 import SourceButton from "../sources/SourceButton.jsx";
@@ -123,8 +124,8 @@ function Layers({ n }) {
           <H2 k="foods" />
           <Bars label={`Foods with ${n.name}`}
             rows={foods.map((f) => ({ label: f.food, sa: f.sa, text: f.amount, value: f.bar?.value ?? null, sup: <Sup ids={f.refs} refs={refs} /> }))}
-            note={bars ? <W real={`Bars compare foods measured per 100 g, in ${unit}.`} cozy={`Longer bar = more ${unit} in every 100 g.`} /> : null} />
-          {n.foods.length > 5 && <p className="np-more-note"><W real={`${n.foods.length - 5} more foods in the deep dive below.`} cozy={`${n.foods.length - 5} more foods are waiting in the deep dive.`} /></p>}
+            note={null} />
+
           <nav className="np-links" data-group="food-links" aria-label="Foods and plate">
             {n.foodLinks.map((f) => ({ ...f, to: ANATOMY_ID[f.id] || f.id })).filter((f) => ANATOMY.has(f.to)).slice(0, 3)
               .map((f) => <Link key={f.id} to={`/foods/${f.to}`}>{f.name}</Link>)}
@@ -143,7 +144,7 @@ function Layers({ n }) {
           {figs.length >= 2 && (
             <Bars label={`How much ${n.name}, to scale`}
               rows={figs.map((r) => ({ label: r.label, text: r.fig.text, value: r.fig.value }))}
-              note={<W real={`First figure in each row, to scale (${figs[0].fig.unit}).`} cozy={`First number in each row, to scale (${figs[0].fig.unit}).`} />} />
+              note={<Info about="these bars"><W real={`First figure in each row, to scale (${figs[0].fig.unit}).`} cozy={`First number in each row, to scale (${figs[0].fig.unit}).`} /></Info>} />
           )}
         </section>
       )}

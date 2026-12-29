@@ -1,6 +1,7 @@
 // Card-standard layers for a topic (data: deep.json, one entry per topic id, built from C:\Temp\relish-atlas\deep).
 // Closed: one plain sentence + a how-it-works strip. Everything else folds, in the CARD-STANDARD order.
 import { Fold } from "../ui/Fold.jsx";
+import Info from "../ui/Info.jsx";
 
 const LAYERS = [
   ["where", "Where it happens"],
@@ -54,8 +55,8 @@ export default function Deep({ d }) {
       <Fold title={`Sources and how we read them (${d.sources.length})`} level={5}>
         <ul className="my-srclist">{d.sources.map((s) => <li key={s.id}><b>[{s.id}]</b> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> {brief(s.org_or_journal)} {s.year} <i>read: {s.readMethod}{s.whyStillAbstract ? " (" + s.whyStillAbstract + ")" : ""}</i></li>)}</ul>
       </Fold>
-      {d.omitted && Object.keys(d.omitted).length > 0 && (
-        <p className="my-note">Left out: {Object.entries(d.omitted).map(([k, v]) => `${k} (${v})`).join("; ")}.</p>
+      {d.omitted && Object.keys(d.omitted).some((k) => !/^(care|care line|wrong)$/.test(k)) && (
+        <p className="my-note">{Object.entries(d.omitted).filter(([k]) => !/^(care|care line|wrong)$/.test(k)).map(([k, v]) => (k === "glossary_note" ? v : `Left out, ${k}: ${v}`)).join(" ")}</p>
       )}
     </div>
   );

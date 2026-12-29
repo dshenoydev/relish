@@ -102,9 +102,7 @@ export default function GlossaryPage() {
           ))}
         </div>
         <p className="gl-count" aria-live="polite">
-          {all
-            ? <W real={`All ${list.length} terms, A to Z`} cozy={`All ${list.length} words, A to Z`} />
-            : <W real={`${list.length} of ${ENTRIES.length} terms`} cozy={`${list.length} of ${ENTRIES.length} words`} />}
+          {!all && <W real={`${list.length} of ${ENTRIES.length} terms`} cozy={`${list.length} of ${ENTRIES.length} words`} />}
         </p>
         {list.length === 0 && <p className="gl-empty"><W real="No term matches that. Try a shorter search." cozy="No word matches that yet. Try a shorter search." /></p>}
         <MoreList key={kind + "|" + q} className="gl-list" items={list} initial={FIRST}

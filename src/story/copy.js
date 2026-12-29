@@ -79,9 +79,7 @@ export const CHAPTERS = [
     scene: "cover",
     art: ["story-cover"],
     steps: [
-      { text: "Hi. I read the nutrition studies so you don't have to.", cue: "hello" },
-      { text: "Short version: real food, a little planning, and zero guilt trips.", cue: "promise" },
-      { text: "Tap the little dot for the source.", cue: "dot" },
+      { text: "Real food and a little planning.", cue: "promise" },
     ],
     nerdOut: [["start", "Start here in the full atlas"]],
     checkpoint: { type: "intro" },
@@ -94,7 +92,6 @@ export const CHAPTERS = [
     scene: "hunger",
     art: ["story-hunger"],
     steps: [
-      { text: "Your stomach is a drama queen. It yells. Let's learn what it's actually saying.", cue: "stomach" },
       {
         text: "Real hunger builds slowly, and any food will do. Appetite wants one specific thing, right now.",
         cue: "hunger-vs-appetite",
@@ -162,12 +159,11 @@ export const CHAPTERS = [
         cue: "vitamin-d",
         fact: { claim: "Few foods contain vitamin D naturally; skin makes it when UVB strikes it.", src: S.odsVitD, file: "nutrients-vitamins.json" },
       },
-      { text: "Three taps and I'll show your likely three. A planner's estimate, not a diagnosis.", cue: "landing" },
+      { text: "A planner's estimate, not a diagnosis.", cue: "landing" },
     ],
     nerdOut: [["india", "The India lens"], ["regions", "Fill the gap where you live"]],
     checkpoint: {
       type: "plan3",
-      intro: "Where a plan like yours runs short, and what to eat.",
       prompts: { sex: "You are", pattern: "You eat", goal: "You're after" },
       result: "Your likely three. Planner maths, not a blood test.",
       clinicianLine: "Worried about a real deficiency? A clinician with your bloodwork beats any scroll story.",
@@ -244,7 +240,6 @@ export const CHAPTERS = [
     scene: "pairing",
     art: ["story-pairing"],
     steps: [
-      { text: "Foods have chemistry. The dating kind. Some pairs glow up together, some ghost each other.", cue: "meet-cute" },
       {
         text: "Plant iron plus vitamin C in the same meal absorbs better. Lemon on your dal? Hell yes.",
         cue: "lemon-dal",
@@ -260,7 +255,6 @@ export const CHAPTERS = [
         cue: "tadka",
         fact: { claim: "Carotenoids from a salad were barely absorbed with fat-free dressing and absorbed better with oil.", src: S.brown2004, file: "triage.json" },
       },
-      { text: "Your turn: match or clash?", cue: "landing" },
     ],
     nerdOut: [["table", "Chai with dinner? Tea, coffee and iron"], ["chemistry", "The chemistry"]],
     checkpoint: {
@@ -303,7 +297,6 @@ export const CHAPTERS = [
     scene: "meals",
     art: ["story-meals"],
     steps: [
-      { text: "Confession: I'd happily eat the same three meals forever. Turns out that can actually work.", cue: "confession" },
       {
         text: "The same three meals daily can be healthy, if they're built to cover what you need.",
         cue: "same-three",
@@ -324,7 +317,7 @@ export const CHAPTERS = [
         cue: "rotate",
         fact: { claim: "Changing one vegetable, one pulse and one fruit each week widens variety without new recipes.", src: S.faoMddw, file: "minimum.json" },
       },
-      { text: "Your three are below. A default, not a rule. Roz, or whenever you like.", cue: "landing" },
+      { text: "A default, not a rule.", cue: "landing" },
     ],
     nerdOut: [["minimum", "The bare-minimum three"], ["plan", "Build your plan"]],
     checkpoint: {
@@ -350,7 +343,6 @@ export const CHAPTERS = [
     scene: "timing",
     art: ["story-timing"],
     steps: [
-      { text: "Your body runs on a clock. Not your phone. An internal one, and it's a little bossy.", cue: "clock" },
       {
         text: "More meals don't speed up your metabolism. Same food as three meals or six, same energy burned. Six just left people hungrier.",
         cue: "frequency",
@@ -413,8 +405,8 @@ export const CHAPTERS = [
     scene: "myths",
     art: ["story-myths"],
     steps: [
-      { text: "Myths, roasted. Gently, because most of them came from someone who loved you.", cue: "roast" },
-      { text: "Swipe right for true, left for false, up for 'kind of'. Yes, nutrition has a 'kind of'.", cue: "how-to" },
+      { text: "Most of these came from someone who loved you.", cue: "roast" },
+      { text: "Swipe right for true, left for false, up for 'kind of'.", cue: "how-to" },
       { text: "My rule: one study is gossip. A pile of good studies is news.", cue: "rule" },
     ],
     nerdOut: [["myths", "Mythbusters"]],
@@ -468,7 +460,6 @@ export const CHAPTERS = [
     scene: "treats",
     art: ["story-treats"],
     steps: [
-      { text: "Dessert is not a moral event. It's dessert. Let's talk about it like grown-ups.", cue: "not-moral" },
       {
         text: "Sugar doesn't lift your mood. Across 31 trials, people felt more tired within an hour.",
         cue: "sugar-mood",
@@ -489,7 +480,6 @@ export const CHAPTERS = [
         cue: "lapse",
         fact: { claim: "All-or-nothing thinking turns a lapse into a relapse; the next meal is a fresh, ordinary choice.", src: S.larimer, file: "treats.json" },
       },
-      { text: "Pick a thought you've had. I'll hand you a better one. Meetha stays on the menu.", cue: "landing" },
     ],
     nerdOut: [["treats", "Treats and thinking traps"]],
     checkpoint: {
@@ -533,7 +523,6 @@ export const CHAPTERS = [
     scene: "shop",
     art: ["story-shop"],
     steps: [
-      { text: "Main character energy: a list, a plan, and no side quests down the snack aisle.", cue: "entrance" },
       {
         text: "Store brands usually cost 25 to 30% less. For simple staples, the brand premium seems to buy very little.",
         cue: "store-brand",
@@ -549,7 +538,6 @@ export const CHAPTERS = [
         cue: "bulk",
         fact: { claim: "Waste erases the unit-price advantage of large packs; buy bulk in forms that keep.", src: S.ersEconomize, file: "groceries.json" },
       },
-      { text: "Your list is below. Thaila ready? Send it to your notes, a cart, or the fridge door.", cue: "landing" },
     ],
     nerdOut: [["groceries", "Where to buy, and who you feed"], ["cost", "Cost, and eating away from home"]],
     checkpoint: {
@@ -585,7 +573,6 @@ export const CHAPTERS = [
     scene: "coach",
     art: ["story-coach"],
     steps: [
-      { text: "Hire a coach for $0. Fine, an AI coach. Still more organised than your group chat.", cue: "hire" },
       {
         text: "Muscle is built by lifting plus about 1.6 g protein per kg a day. One dessert doesn't undo a session.",
         cue: "strength",
@@ -597,12 +584,11 @@ export const CHAPTERS = [
         fact: { claim: "In type 2 diabetes, a 10-minute walk after each meal lowered after-meal blood sugar more than one daily walk.", src: S.reynolds2016, file: "myths.json" },
       },
       { text: "A good coach asks before telling, checks in weekly, and sends you to a clinician when it should.", cue: "good-coach" },
-      { text: "Copy the prompt below into whichever chatbot you like. It asks you questions first. Shabaash.", cue: "landing" },
+      { text: "The prompt asks you questions first.", cue: "landing" },
     ],
     nerdOut: [["plan", "Build your plan"], ["minimum", "The bare-minimum three"]],
     checkpoint: {
       type: "coach",
-      intro: "A coach prompt with your plan in it.",
       previewLabel: "See the full prompt",
       promptIntro: [
         "You are my personal food and movement coach. Be warm, direct and a little funny, like an older sister who reads the research.",
@@ -631,9 +617,7 @@ export const CHAPTERS = [
     scene: "finale",
     art: ["story-finale"],
     steps: [
-      { text: "Look at you. A whole garden, grown in one scroll.", cue: "garden" },
-      { text: "Everything you saved is in the basket. Take it, use it, share it with your people.", cue: "basket" },
-      { text: "That's the short version. Want the long one? Chalo.", cue: "landing" },
+      { text: "Everything you saved is in the basket.", cue: "basket" },
     ],
     nerdOut: [["start", "The full atlas"], ["method", "Method and sources"]],
     checkpoint: {

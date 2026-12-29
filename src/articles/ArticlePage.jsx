@@ -229,7 +229,7 @@ export default function ArticlePage() {
         )}
         <Finale key={slug} a={a} quiet={isQuiet(a)} first={first} />
         <details className="fin-more">
-          <summary>More from this article <small>{[cpCount > 0 && "check yourself", "take it with you", "ask", refs.length > 0 && "sources"].filter(Boolean).join(" · ")}</small></summary>
+          <summary>More from this article</summary>
         {cpCount > 0 && (
           <Fold id="check" icon={<WorldIcon name="check" size={20} />} title={a.checkpoint.title || "Check yourself"}
             preview={{ real: `${cpCount} questions`, cozy: `${cpCount} quick ones` }}>

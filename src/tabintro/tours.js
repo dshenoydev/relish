@@ -47,13 +47,11 @@ export const PAGE = {
     [".ct-tick", "Tick as you go", "Saved in this browser only."],
     [".ct-src", "Where it says so", "Each step links to the certifying body’s own page."],
   ],
-  "/foods": [[".fd-card", "Pick a food", "Each opens cut in half."]],
   "/foods/:id": [
     [".fd-stage", "Tap a part", "Each part has its own numbers."],
     [".fd-src", "Where the numbers come from", "USDA records, linked."],
   ],
   "/glossary": [
-    [".gl-search", "Find a word", "Type any word you met on the site."],
     [".gl-tabs", "Or browse by kind", "Nutrients, body, food, evidence, habits, culture."],
   ],
   "/play": [
@@ -66,9 +64,6 @@ export const PAGE = {
   ],
   "/consult": [[".consult-list", "Have these ready", "What to bring to a first conversation."]],
   "/for": [[".aud-tile", "Pick who you are", "The same evidence, gathered for one kind of reader."]],
-  "/mysteries": [
-    [".my-pair .my-pairno", "Mysteries and their twins", "Tap a card. You guess first, then the story opens."],
-  ],
   "/fields": [
     [".fa-fields", "Pick a field", "Fields of nutrition science, one at a time."],
     [".fa-tabs", "Its resources", "Tap a name to see what it holds and its sources."],

@@ -56,7 +56,7 @@ export const GAMES = [
   },
   {
     id: "more-or-less", tab: "quick", photo: "Guava", title: "Which Has More?", genre: "Quick quiz", mascot: "char-mango", color: "#b27d2b",
-    blurb: "Six head-to-heads on real numbers. Some of them will surprise you.",
+    blurb: "Six head-to-heads on real numbers.",
     how: "Pick the food with more of the nutrient, per 100 grams.",
     challenge: "Get 5 of 6.",
     articles: ["find-the-protein", "grandma-was-right"], minutes: 1,

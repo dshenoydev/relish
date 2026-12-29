@@ -121,7 +121,7 @@ export default function AudiencePage() {
               {p.jargon.map((j) => (
                 <div key={j.word}>
                   <dt>{j.word}</dt>
-                  <dd>{j.ours}{BY_SLUG[j.slug] && <> · <Link to={`/articles/${j.slug}`}>{BY_SLUG[j.slug].title}</Link></>}</dd>
+                  <dd>{!BY_SLUG[j.slug] ? j.ours : j.ours.startsWith(BY_SLUG[j.slug].title) ? <Link to={`/articles/${j.slug}`}>{j.ours}</Link> : <>{j.ours} · <Link to={`/articles/${j.slug}`}>{BY_SLUG[j.slug].title}</Link></>}</dd>
                 </div>
               ))}
             </dl>

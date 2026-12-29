@@ -41,7 +41,7 @@ export function FocusToggle() {
   return (
     <p className="fx-bar">
       <button type="button" className="fx-btn" aria-pressed={on} onClick={flip}>{on ? "Focus is on" : "Focus"}</button>
-      {!on && <span>Dims the other parts.</span>}
+      
     </p>
   );
 }

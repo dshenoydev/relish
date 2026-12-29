@@ -16,7 +16,7 @@ const BOOKING = /^https:\/\//.test(D.booking || "") ? D.booking : null;
 const BRING = [
   ["bowl", "A normal day of food", "What you really ate yesterday, takeaway included. A photo or two is plenty."],
   ["clock", "Your week", "When you cook, when you can't, and who else eats with you."],
-  ["heart", "One thing you want to change", "It can be as small as breakfast."],
+  ["heart", "One thing you want to change", ""],
   ["info", "Anything your doctor told you", "Allergies, test results you were given, and advice you want to fit around."],
 ];
 

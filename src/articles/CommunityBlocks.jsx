@@ -17,7 +17,7 @@ export function AgentsCant() {
   const c = COMMUNITY.agentsCant;
   if (!c?.enabled) return null;
   return (
-    <Fold icon={<WorldIcon name="people" size={20} />} title={pair(c, "title")} preview={pair(c, "intro")} className="ar2-agents">
+    <Fold icon={<WorldIcon name="people" size={20} />} title={pair(c, "title")} className="ar2-agents">
       <ul className="ar2-agents-list">
         {(c.items || []).map((x, i) => <li key={i}>{x}</li>)}
       </ul>

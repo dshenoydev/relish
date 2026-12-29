@@ -3,7 +3,7 @@
 // page gives it. A missing entry shows "Not published"; nothing is estimated here.
 // Search interest is a separate, labelled proxy and never goes in POPULARITY.
 
-export const DATA_STATUS = "Holder counts, popularity and the what-it-enables matrix are not published yet. Each one shows \u201CNot published\u201D until a sourced figure is added here. Nothing is estimated.";
+export const DATA_STATUS = "Holder counts, popularity and what each credential enables are not published yet. Nothing is estimated.";
 
 export const ACTIVITIES = [
   ["counsel", "Individual nutrition counselling"],

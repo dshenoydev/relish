@@ -44,7 +44,7 @@ function Scene1() {
           <figcaption>{f.name}</figcaption>
         </figure>
       ))}
-      <p className="bs-note"><G t="Snacks, biscuits with chai, a noodle bowl for lunch, a frozen meal. Photos: Wikimedia Commons, credited on this page." k="basket-s1" /></p>
+      <p className="bs-note"><G t="Photos: Wikimedia Commons, credited on this page." k="basket-s1" /></p>
     </div>
   );
 }

@@ -78,7 +78,6 @@ export default function Compare() {
 
         <section className="cp-sec" aria-labelledby="cp-cards">
           <h2 id="cp-cards">The credentials</h2>
-          <p className="cp-help">Tick up to {MAX_PICK} to compare.</p>
           <ul className="cp-cards">
             {shown.map((r) => (
               <li key={r.id} className="cp-card">
@@ -108,7 +107,7 @@ export default function Compare() {
 
         <section className="cp-sec" aria-labelledby="cp-pop">
           <h2 id="cp-pop">Popularity</h2>
-          <p className="cp-help">Counts from the issuing body or a government register. Search interest is not shown.</p>
+          <p className="cp-help">Counts from the issuing body or a government register.</p>
           <div className="cp-scroll">
             <table className="cp-table">
               <thead><tr><th scope="col">Credential</th>{POPULARITY_METRICS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>

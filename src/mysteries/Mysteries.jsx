@@ -97,12 +97,12 @@ function Mystery({ m, twin, onTwin }) {
             <p>{m.observation.whoFirst}</p><p>{m.observation.howMany}</p><p>{m.observation.replicated}</p>
             <Chart data={m.observation.chartData} caption={m.observation.chartCaption} source={m.observation.chartSource} />
           </Fold>
-          <Fold title="2. Everything you need to know first" preview={`${m.prerequisites.length} ideas, each opens`} level={4}><Terms list={m.prerequisites} /></Fold>
-          <Fold title="3. How we got here" preview="What people believed, in order, and what broke each belief" level={4}>
+          <Fold title="2. Everything you need to know first" preview={`${m.prerequisites.length} ideas`} level={4}><Terms list={m.prerequisites} /></Fold>
+          <Fold title="3. How we got here" level={4}>
             <ol className="my-tl">{m.howWeGotHere.map((h, i) => <li key={i}><b>{h.era}</b><p><i>Belief:</i> {h.belief}</p><p><i>What changed it:</i> {h.breakingEvidence} <Cite ids={h.src} src={s} /></p></li>)}</ol>
           </Fold>
           <Fold title="4. Why it is still unexplained" preview={[].concat(m.whyStillOpen.missing).join(", ") + " are missing"} level={4}><p>{m.whyStillOpen.text}</p></Fold>
-          <Fold title="5. The rival explanations" preview={`${m.rivals.length} ideas; each with its best evidence for and against`} level={4}>
+          <Fold title="5. The rival explanations" preview={`${m.rivals.length} ideas`} level={4}>
             {m.rivals.map((r, i) => (
               <Fold key={i} title={r.name} preview={r.idea} level={5}>
                 <p>{r.mechanismDown}</p>
@@ -114,9 +114,8 @@ function Mystery({ m, twin, onTwin }) {
               </Fold>
             ))}
           </Fold>
-          <Fold title="6. The twin that got solved" preview="A puzzle that felt the same, and the move that cracked it" level={4}>
-            <p>A puzzle that felt the same and got solved: <b>{twin.question}</b> <button className="my-link" onClick={onTwin}>Read the twin story →</button></p>
-            <p className="my-note">The matching move is on the twin's page: our own reasoning, not a published plan.</p>
+          <Fold title="6. The twin that got solved" level={4}>
+            <p><b>{twin.question}</b> <button className="my-link" onClick={onTwin}>Read the twin story →</button></p>
           </Fold>
           <Fold title="7. What would settle it" preview={m.experiment.roughCost} level={4}>
             <p>{m.experiment.design}</p>
@@ -149,8 +148,8 @@ function Twin({ t, onMystery }) {
         <p>{t.observation}</p>
         <Chart data={t.chartData} caption={t.chartCaption} source={t.chartSource} />
       </Fold>
-      <Fold title="2. Everything you need to know first" preview={`${t.prerequisites.length} ideas, each opens`} level={4}><Terms list={t.prerequisites} /></Fold>
-      <Fold title="3. How we got here" preview="What people believed, in order, and what broke each belief" level={4}>
+      <Fold title="2. Everything you need to know first" preview={`${t.prerequisites.length} ideas`} level={4}><Terms list={t.prerequisites} /></Fold>
+      <Fold title="3. How we got here" level={4}>
         <ol className="my-tl">{t.howWeGotHere.map((h, i) => <li key={i}><b>{h.era}</b><p><i>Belief:</i> {h.belief}</p><p><i>What changed it:</i> {h.breakingEvidence} <Cite ids={h.src} src={s} /></p></li>)}</ol>
       </Fold>
       <Fold title="Beliefs that were wrong, and why they were reasonable" preview={`${t.wrongBeliefs.length} of them`} level={4}>
@@ -214,7 +213,7 @@ function TopicMap() {
   return (
     <section className="my-map" aria-label="Topic map">
       <h2>The map: {TM.topics.length} topics so far</h2>
-      <div className="my-note">We do not call this complete. Every card below says how its sources were read; none has had the full-page treatment yet unless marked.{" "}
+      <div className="my-note">We do not call this complete.{" "}
       <Info about="how the map was built">Found by three unlike searches (recent reviews: {c.perFamily["1"]}; official guideline gaps: {c.perFamily["2"]}; live trials, meetings and public debates: {c.perFamily["3"]}). Only {Object.values(c.freq).slice(1).reduce((a, x) => a + x, 0)} turned up in more than one, which means the true list is much longer than this one. Pairing the searches gives rough estimates of {Math.min(p["13"][1], p["12"][1], p["23"][1])} to {Math.max(p["13"][1], p["12"][1], p["23"][1])}, and a harder-to-fool lower bound is about 760.</Info></div>
       <ul className="my-bins" aria-label="Topics by how settled they are">
         {BINS.map((x) => (
@@ -260,7 +259,7 @@ export default function Mysteries() {
             <div className="my-pair" key={q.mystery.id} role="group" aria-label={"Pair " + (n + 1)}>
               <span className="my-pairno">Pair {String(n + 1).padStart(2, "0")}</span>
               <Card kind="m" id={q.mystery.id} q={q.mystery.question} hook={hookOf(q.mystery, q.mystery.question)} selected={view.i === n && view.k === "mystery"} on={() => setView({ i: n, k: "mystery" })} />
-              <span className="my-arrow" aria-hidden="true"><i>solved by a twin</i></span>
+              <span className="my-arrow" aria-hidden="true" />
               <Card kind="t" id={q.mystery.id} q={q.twin.question} hook={hookOf(q.twin, q.twin.question)} selected={view.i === n && view.k === "twin"} on={() => setView({ i: n, k: "twin" })} />
             </div>
           ))}
@@ -269,7 +268,7 @@ export default function Mysteries() {
         {view.k === "twin" && <Twin key={t.id} t={t} onMystery={() => { setView({ i: view.i, k: "mystery" }); window.scrollTo(0, 0); }} />}
         <TopicMap />
         {D.more.length > 0 && <Fold title={`Coming next: ${D.more.length} more on the shortlist`} preview="Leads checked once by a second reader; not yet researched in full" level={3}>
-          <p className="my-note">The label shows what the second reader found when trying to explain each one away.</p>
+          <p className="my-note"><Info about="the labels">The label shows what the second reader found when trying to explain each one away.</Info></p>
           <ul className="my-more">{D.more.map((x) => <li key={x.id}><span className={"my-tag " + (x.kind === "breakthrough" ? "b" : "m")}>{x.kind === "breakthrough" ? "solved" : x.status.toLowerCase()}</span> {x.question} <small>(how sure: {x.howSure}{x.fullQuestion ? "; full question: " + x.fullQuestion : ""})</small></li>)}</ul>
         </Fold>}
       </main>

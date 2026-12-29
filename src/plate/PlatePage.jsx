@@ -172,16 +172,13 @@ export default function PlatePage() {
   return (
     <div className="rl-page pl-page">
       <TopBar here="/plate" />
-      <PageHead keepLede icon="bowl" title={{ real: "Your plate", cozy: "Your happy plate" }}
-        lede={{ real: "A month of meals, built from a guess about you.", cozy: "A month of meals, guessed for you." }} />
+      <PageHead icon="bowl" title={{ real: "Your plate", cozy: "Your happy plate" }} />
       <main className="rl-wrap pl-main">
         {ready && t && plan ? (
           <>
             <PlateChart items={items} />
             <Link to="/plate/build" className="rl-card pl-build">
               <h3><W real="Build your plate" cozy="Build your own plate!" /> →</h3>
-              <p><W real="Type or say a meal in cups and spoons."
-                cozy="Say what you're eating and watch it add up." /></p>
             </Link>
             <div className="pl-folds">
               <Fold id="adjust" icon="user" title={{ real: "Adjust for you", cozy: "Make it yours" }}

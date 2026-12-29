@@ -53,7 +53,7 @@ function Door({ d, big, here }) {
         <Pic slug={d.slug || here} k={k} big={big} />
         <span className="fin-verb">{k.verb}</span>
         <span className="fin-title">{d.title}</span>
-        <span className="fin-why">{d.reason}</span>
+        
         <span className="fin-go">Go <Icon name="arrow" size={16} /></span>
       </Link>
     </li>
@@ -113,11 +113,11 @@ export default function Finale({ a, quiet, first }) {
   );
 
   return (
-    <section ref={root} className={`fin${shown ? " is-on" : ""}`} id="finale" aria-labelledby="fin-t">
+    <section ref={root} className={`fin${shown ? " is-on" : ""}`} id="finale" aria-label="The end of this article">
       <div className="fin-moment">
         <div className="fin-sprite" aria-hidden="true"><Sprite body={look.body} costume={look.costume} pose="cheer" size={88} />{!still && <span className="fin-pop"><i /><i /><i /><i /><i /><i /></span>}</div>
         <div className="fin-said">
-          <h2 id="fin-t">You got to the end.</h2>
+          
           <p className="fin-take"><b>One thing to keep:</b> {point}</p>
           <p className="fin-nour" role="status">
             <span className="fin-nour-n">{pts}</span> nourishment{gain > 0 && <b className="fin-gain"> +{gain} for this one</b>}

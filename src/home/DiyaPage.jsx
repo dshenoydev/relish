@@ -48,7 +48,7 @@ export default function DiyaPage() {
 
         {AG?.enabled && (
           <Fold id="people" icon={<WorldIcon name="people" size={20} />} title={{ real: AG.title, cozy: AG.title }}>
-            <p>{AG.intro}</p>
+            {AG.intro && <p>{AG.intro}</p>}
             <ul className="diya-list">{AG.items.map((x) => <li key={x}>{x}</li>)}</ul>
             {AG.outro && <p><b>{AG.outro}</b></p>}
           </Fold>

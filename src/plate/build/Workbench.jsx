@@ -357,7 +357,7 @@ function Plate({ plate, plateRef, selected, onSelect, onStartDrag, fresh, name, 
         <PlateZones items={plate.items} open={cat} onOpen={(k) => openCat(cat === k ? null : k)} />
         <div className="bp-plate-well" aria-hidden="true" />
         {!plate.items.length && (
-          <p className="bp-empty"><span><W real="Drag foods here, or type and press Enter" cozy="Drop yummy things here!" /></span></p>
+          <p className="bp-empty"><span><W real="Drag foods here" cozy="Drop yummy things here!" /></span></p>
         )}
         {plate.items.map((it) => {
           const f = food(it.k);
@@ -541,7 +541,7 @@ function Tally({ t, items, showEnergy, setShowEnergy, ticker, count, mic }) {
           <span className="bp-bigmic-t">
             {mic.on ? <W real="Listening… tap to stop" cozy="I'm listening! Tap to stop" />
               : <W real="Say your plate out loud" cozy="Tap and tell me what's on your plate!" />}
-            <small>{mic.on ? "Say “that's all” when you're done" : "“One cup rice, a bowl of dal… no, I meant rajma”"}</small>
+            {mic.on && <small>Say “that's all” when you're done</small>}
           </span>
         </button>
       )}

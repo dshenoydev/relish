@@ -148,7 +148,7 @@ function Batch({ b, t, onOpenNutrient }) {
       </header>
       <div className="batch-dishes">{b.dishes.map((d) => <Dish key={d.id} d={d} days={b.days} />)}</div>
       {b.addons.length > 0 && (
-        <p className="batch-addons"><span>Add each day</span>{b.addons.map((a) => a.name).join(" and ")}, to close the gap the three dishes leave.</p>
+        <p className="batch-addons"><span>Add each day</span>{b.addons.map((a) => a.name).join(" and ")}.</p>
       )}
       <Fold title="What a day of this batch covers" level={2}><Bars day={b.day} targets={t} onOpenNutrient={onOpenNutrient} /></Fold>
       <Fold title="Shopping list for this batch" meta={`${b.shop.length} items`} level={2}>
@@ -217,7 +217,7 @@ export default function PlanBuilder({ onOpenNutrient }) {
           <dl className="targets">
             <div><dt>Protein</dt><dd>{fmt(t.protein)} g</dd><span>{t.reasons.find((r) => r.key === "protein")?.text}</span></div>
             <div><dt>Carbohydrate</dt><dd>{fmt(t.carbs)} g</dd><span>{t.reasons.find((r) => r.key === "carbs")?.text}</span></div>
-            <div><dt>Fibre</dt><dd>{fmt(t.fiber)} g</dd><span>Scaled to how much you eat</span></div>
+            <div><dt>Fibre</dt><dd>{fmt(t.fiber)} g</dd></div>
             <div><dt>Water, all sources</dt><dd>{fmt(t.water, 1)} L</dd><span>More on hot and training days</span></div>
           </dl>
           {t.bumps.length > 0 && (

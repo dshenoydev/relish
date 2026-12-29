@@ -9,7 +9,7 @@
 
 import { lineBoxes, clearMark } from "./mark.js";
 
-export const LOOKS = ["lift", "halo", "ink"];
+export const LOOKS = ["lift", "halo", "ink", "depth", "emboss", "glow3d"];   // depth, emboss, glow3d: 3D candidates (29 Dec)
 export const DEFAULT_LOOK = "ink";
 const KEY = "relish.guide.aura";
 const CLASS = "gd-aura";
@@ -31,6 +31,7 @@ export function clearAura(host) {
   if (!host) return;
   host.querySelectorAll(`:scope > .${CLASS}`).forEach((n) => n.remove());
   window.CSS?.highlights?.delete("gd-aura");
+  delete document.documentElement.dataset.auraLook;
   clearMark(host);
 }
 
@@ -47,6 +48,7 @@ export function paintAura(host, range, { look = "halo", live = false, intro = fa
   host.dataset.gdMarkHost = "1"; host.style.zIndex = "0";
 
   const layer = document.createElement("div");
+  document.documentElement.dataset.auraLook = look;   // the word style reads it (guide.css)
   layer.className = `${CLASS} is-${look}` + (live ? " is-live" : "") + (intro ? " is-intro" : "");
   layer.setAttribute("aria-hidden", "true");
   if (colour) layer.style.setProperty("--gd-aura", colour);

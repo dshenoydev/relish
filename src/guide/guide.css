@@ -28,6 +28,10 @@
 :root, [data-world="real"] { --gd-aura: color-mix(in srgb, #f2b632 92%, var(--rl-paper)); --gd-aura-hi: color-mix(in srgb, #fff1b8 80%, var(--rl-paper)); --gd-aura-ink: color-mix(in srgb, var(--rl-ink) 30%, transparent); }
 [data-world="cozy"] { --gd-aura: color-mix(in srgb, var(--rl-warm) 58%, var(--rl-paper)); --gd-aura-hi: color-mix(in srgb, var(--rl-warm) 30%, var(--rl-paper)); --gd-aura-ink: color-mix(in srgb, var(--rl-ink) 26%, transparent); }
 ::highlight(gd-aura) { text-shadow: 0 0 .5em var(--gd-aura), 0 0 .18em var(--gd-aura-hi); }
+/* 3D candidates for the word (29 Dec): the letters are raised by stacked shadows; the dark steps are the gold mixed with ink */
+:root[data-aura-look="depth"]::highlight(gd-aura) { text-shadow: 0 1px 0 color-mix(in srgb, var(--gd-aura) 82%, var(--rl-ink)), 0 2px 0 color-mix(in srgb, var(--gd-aura) 70%, var(--rl-ink)), 0 3px 0 color-mix(in srgb, var(--gd-aura) 58%, var(--rl-ink)), 0 4px 0 color-mix(in srgb, var(--gd-aura) 46%, var(--rl-ink)), 0 7px 10px var(--gd-aura-ink), 0 0 .5em var(--gd-aura); }
+:root[data-aura-look="emboss"]::highlight(gd-aura) { text-shadow: 0 -1px 0 var(--gd-aura-hi), 0 1px 0 color-mix(in srgb, var(--gd-aura) 55%, var(--rl-ink)), 0 2px 1px var(--gd-aura-ink), 0 0 .6em var(--gd-aura); }
+:root[data-aura-look="glow3d"]::highlight(gd-aura) { text-shadow: 0 0 .15em var(--gd-aura-hi), 0 0 .45em var(--gd-aura), 0 0 1em var(--gd-aura), 0 3px 2px var(--gd-aura-ink); }
 /* the aura is the step's indicator, so the focus ring (a box) is hidden while the aura is painted on that key */
 [data-gd-key]:has(> .gd-aura):focus-visible { outline: none; }
 .gd-aura { position: absolute; inset: 0; z-index: -1; pointer-events: none; }

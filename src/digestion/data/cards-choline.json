@@ -1,0 +1,262 @@
+{
+ "nutrient": "choline",
+ "agent": "choline-journey",
+ "updated": "2026-12-29",
+ "note": "Cards for follow-choline.json card_ids_needed. Enzyme cards phospholipase-a2 and pancreatic-lipase are owned by the enzyme agents and are not written here. Ids cited as (source id) refer to the sources list in follow-choline.json. Every card here rests on a passage read or a database record; unsourced points are marked open.",
+ "licences": "UniProt records: CC BY 4.0 (check the UniProt licence page before reuse). RCSB PDB entry data: check RCSB terms. NIH ODS: US government work. PubChem: check PubChem terms. Europe PMC full text: each article's own licence, see the article page.",
+ "cards": [
+  {
+   "id": "choline",
+   "title": "Choline: a small charged molecule the body needs for membranes and signals",
+   "line": "Choline is a small molecule with a positive charge, C5H14NO+. The body uses it to build membranes and to make acetylcholine.",
+   "status": "established",
+   "sections": [
+    {"heading": "What it is", "text": "Choline is an essential nutrient that is a source of methyl groups for metabolism, the building block of phosphatidylcholine and sphingomyelin, and the starting part of acetylcholine.", "refs": ["ods-choline"]},
+    {"heading": "Where it comes from", "text": "Choline comes from food in the forms phosphatidylcholine and sphingomyelin (fat-soluble) and phosphocholine, glycerophosphocholine and free choline (water-soluble). The liver can make some choline, mostly as phosphatidylcholine, but not enough to meet needs.", "refs": ["ods-choline"]}
+   ],
+   "terms": {
+    "methyl group": "a carbon with three hydrogens attached, CH3, that can be moved from one molecule to another",
+    "membrane": "the thin double layer of fat that wraps every cell and each compartment inside it"
+   },
+   "sources": ["ods-choline"]
+  },
+  {
+   "id": "choline-molar-mass",
+   "title": "Which choline mass? Cation, salt, and why the numbers differ",
+   "line": "Choline in the body is the cation (positive ion). The mass you use depends on whether you count the ion alone or the salt it comes in.",
+   "status": "established",
+   "sections": [
+    {"heading": "The numbers we read", "text": "Choline cation, C5H14NO+: molecular weight 104.17 g per mol (PubChem CID 305). Choline chloride, the salt, C5H14ClNO: 139.62 g per mol (PubChem CID 6209).", "refs": ["pubchem-cation", "pubchem-chloride-salt"]},
+    {"heading": "The figure we did not confirm", "text": "A figure of 103.16 g per mol for the chloride was not found in any record read. It is not used. The chloride ion on its own was not read in this pass.", "refs": []},
+    {"heading": "Why it matters for the food example", "text": "ODS gives milligrams of choline per food but does not say which chemical form they count. Dividing 356 mg of beef liver by 104.17 gives 3.42 mmol on the cation basis; by 139.62 gives 2.55 mmol on the salt basis. The cation basis is our choice and is marked open in the ledger.", "refs": ["ods-choline"]}
+   ],
+   "terms": {
+    "mmol": "millimole: one thousandth of a mole; a mole is a fixed number of molecules (about 6 times 10 to the 23rd)",
+    "cation": "an ion with a positive charge"
+   },
+   "sources": ["pubchem-cation", "pubchem-chloride-salt", "ods-choline"]
+  },
+  {
+   "id": "choline-intake-reference",
+   "title": "Reference amounts for choline: described, not prescribed",
+   "line": "US reference values exist for choline, set to prevent liver damage. This page describes them and does not set a target for you.",
+   "status": "established",
+   "sections": [
+    {"heading": "What the sources give", "text": "ODS sets Adequate Intakes by age and sex, based on preventing liver damage measured by blood alanine aminotransferase. The FDA Daily Value for choline is 550 mg per day for adults and children from age 4 (ods-choline).", "refs": ["ods-choline"]},
+    {"heading": "Caveat", "text": "Needs depend on methionine, betaine and folate intake, pregnancy, lactation, the body's own synthesis and genetic variants (ods-choline). Ask a clinician about your own needs; this page gives no personal amount.", "refs": ["ods-choline"]}
+   ],
+   "terms": {"alanine aminotransferase": "an enzyme in liver cells; its level in blood rises when liver cells are damaged"},
+   "sources": ["ods-choline"]
+  },
+  {
+   "id": "phosphatidylcholine",
+   "title": "Phosphatidylcholine: the fat molecule that carries most food choline",
+   "line": "Phosphatidylcholine is a phospholipid: two fatty tails on a glycerol backbone, with a choline head group. It is the main form in food and in cell membranes.",
+   "status": "established",
+   "sections": [
+    {"heading": "Share of intake", "text": "About half the choline consumed in the United States is phosphatidylcholine (ods-choline).", "refs": ["ods-choline"]},
+    {"heading": "Lecithin", "text": "Lecithin is a substance rich in phosphatidylcholine made during commercial purification of phospholipids, used as an emulsifier in processed food (ods-choline).", "refs": ["ods-choline"]}
+   ],
+   "terms": {"phospholipid": "a fat molecule with a charged head group and two fatty tails", "emulsifier": "a substance that keeps fat and water mixed"},
+   "sources": ["ods-choline"]
+  },
+  {
+   "id": "bile-phosphatidylcholine",
+   "title": "Bile phosphatidylcholine: choline that returns to the gut",
+   "line": "The liver sends phosphatidylcholine into bile, and that choline is a source of body choline.",
+   "status": "established",
+   "sections": [
+    {"heading": "Export", "text": "The hepatic transporter ABCB4 is responsible for the excretion of choline-containing phospholipids such as phosphatidylcholine into bile (nordic-choline-2023).", "refs": ["nordic-choline-2023"]},
+    {"heading": "Use", "text": "Bile phosphatidylcholine is an important source of body choline need; the review says more human studies are needed to estimate how much is recycled (nordic-choline-2023).", "refs": ["nordic-choline-2023"]}
+   ],
+   "terms": {"bile": "a digestive fluid made by the liver and stored in the gallbladder"},
+   "sources": ["nordic-choline-2023"]
+  },
+  {
+   "id": "chylomicron",
+   "title": "Chylomicron: a fat droplet that carries intact phosphatidylcholine into the lymph",
+   "line": "Chylomicrons are fat droplets made in gut-lining cells. They wrap fats and intact phosphatidylcholine and move them through the lymph.",
+   "status": "established",
+   "sections": [
+    {"heading": "Route", "text": "Phosphatidylcholine and sphingomyelin are absorbed intact, incorporated into chylomicrons, secreted into the lymphatic circulation, and distributed to tissues including the brain and placenta (ods-choline).", "refs": ["ods-choline"]},
+    {"heading": "Timing of free choline", "text": "After a phosphatidylcholine meal, plasma free choline peaks at 3 to 4 hours and is cleared within about 8 hours (nordic-choline-2023).", "refs": ["nordic-choline-2023"]}
+   ],
+   "terms": {"lymph": "a fluid system that runs beside the blood vessels and drains into the blood near the heart"},
+   "sources": ["ods-choline", "nordic-choline-2023"]
+  },
+  {
+   "id": "slc44a1-ctl1",
+   "title": "SLC44A1 (CTL1): the gut-lining choline door",
+   "line": "CTL1 is a membrane protein of 657 amino acids that moves choline into cells in exchange for a proton. It is low-affinity and present in enterocytes.",
+   "status": "established",
+   "sections": [
+    {"heading": "Function", "text": "Choline/H+ antiporter (uniprot-slc44a1, Q8WWI5). Also acts as a high-affinity ethanolamine/H+ antiporter (uniprot-slc44a1).", "refs": ["uniprot-slc44a1"]},
+    {"heading": "Gut", "text": "Choline in the diet is actively taken up by enterocytes via CTL1 (SLC44A1). CTL1 is a low-affinity universal choline transporter present in enterocytes and many other tissues (nordic-choline-2023).", "refs": ["nordic-choline-2023"]},
+    {"heading": "Structure", "text": "Cryo-electron microscopy structures exist: 7WWB at 3.86 Å and 9QU3 at 3.2 Å (rcsb-entries). Ångström (Å) is one ten-billionth of a metre.", "refs": ["rcsb-entries"]}
+   ],
+   "terms": {"antiporter": "a transporter that moves one molecule in while moving another out", "enterocyte": "a cell lining the small intestine that absorbs nutrients", "cryo-electron microscopy": "a method that freezes molecules and images them with electrons to see their shape"},
+   "sources": ["uniprot-slc44a1", "nordic-choline-2023", "rcsb-entries"]
+  },
+  {
+   "id": "slc44a2-ctl2",
+   "title": "SLC44A2 (CTL2): a choline transporter mainly in mitochondria",
+   "line": "CTL2 is a 706-amino-acid choline transporter that UniProt places mainly in mitochondria, the cell's energy compartments.",
+   "status": "open",
+   "sections": [
+    {"heading": "What the record says", "text": "Choline/H+ antiporter, mainly in mitochondria; also a low-affinity ethanolamine/H+ antiporter (uniprot-slc44a2, Q8IWA5).", "refs": ["uniprot-slc44a2"]},
+    {"heading": "Open", "text": "Its role in gut uptake was not shown in the passages read. No PDB structure is listed in UniProt.", "refs": []}
+   ],
+   "terms": {"mitochondrion": "the compartment in a cell that makes most of its energy"},
+   "sources": ["uniprot-slc44a2"]
+  },
+  {
+   "id": "slc5a7-cht1",
+   "title": "SLC5A7 (CHT1): the sodium-driven choline pump of nerve endings",
+   "line": "CHT1 pulls choline into cholinergic nerve endings using sodium. Its speed sets how fast acetylcholine can be made.",
+   "status": "established",
+   "sections": [
+    {"heading": "Function", "text": "High-affinity Na+-coupled choline symporter; the rate-limiting step for acetylcholine production (uniprot-slc5a7, Q9GZV3, 580 amino acids).", "refs": ["uniprot-slc5a7"]},
+    {"heading": "Where it sits", "text": "Predominantly in cholinergic neurons, in intracellular vesicles and at the surface when neurons are active. Blocked by hemicholinium-3 (ijms-choline-2025).", "refs": ["ijms-choline-2025"]},
+    {"heading": "Structure", "text": "Cryo-EM structure 8J74 at 3.6 Å. 8J75 and 8J76 are listed in the search but not confirmed in the records read (open). 8J74 is the HC-3 bound form.", "refs": ["rcsb-entries"]}
+   ],
+   "terms": {"symporter": "a transporter that moves two things in the same direction", "hemicholinium-3": "a molecule that blocks the choline pump"},
+   "sources": ["uniprot-slc5a7", "ijms-choline-2025", "rcsb-entries"]
+  },
+  {
+   "id": "slc18a3-vacht",
+   "title": "SLC18A3 (VAChT): the vesicle pump that loads acetylcholine",
+   "line": "VAChT moves acetylcholine into small vesicles in exchange for protons, so it can be stored until a nerve fires.",
+   "status": "established",
+   "sections": [
+    {"heading": "Function", "text": "Electrogenic antiporter: acetylcholine or choline exchanged for two intravesicular protons, driven by the V-type proton pump (uniprot-slc18a3, Q16572, 532 amino acids).", "refs": ["uniprot-slc18a3"]},
+    {"heading": "Evidence level", "text": "The choline-exchange reaction in that record is marked as evidence by similarity to another species (uniprot-slc18a3).", "refs": ["uniprot-slc18a3"]},
+    {"heading": "Structure", "text": "Cryo-EM structure 8XTW at 3.3 Å with acetylcholine bound (rcsb-entries).", "refs": ["rcsb-entries"]}
+   ],
+   "terms": {"vesicle": "a small membrane bag inside a cell that holds molecules", "proton pump": "a protein that uses energy to push protons across a membrane, building a gradient"},
+   "sources": ["uniprot-slc18a3", "rcsb-entries"]
+  },
+  {
+   "id": "chat",
+   "title": "CHAT: the enzyme that joins choline and acetyl-CoA into acetylcholine",
+   "line": "Choline acetyltransferase (CHAT) takes an acetyl group from acetyl-CoA and attaches it to choline, making acetylcholine.",
+   "status": "established",
+   "sections": [
+    {"heading": "Reaction", "text": "Catalyses the reversible synthesis of acetylcholine from acetyl-CoA and choline (uniprot-chat, P28329, 748 amino acids).", "refs": ["uniprot-chat"]},
+    {"heading": "Structure", "text": "X-ray structures including 2FY2 at 2.25 Å (rcsb-entries).", "refs": ["rcsb-entries"]}
+   ],
+   "terms": {"acetyl-CoA": "a molecule that carries a two-carbon acetyl group; coenzyme A is the handle"},
+   "sources": ["uniprot-chat", "rcsb-entries"]
+  },
+  {
+   "id": "pemt",
+   "title": "PEMT: the liver enzyme that makes phosphatidylcholine from phosphatidylethanolamine",
+   "line": "PEMT transfers three methyl groups from S-adenosylmethionine onto phosphatidylethanolamine, one step at a time, to make phosphatidylcholine.",
+   "status": "established",
+   "sections": [
+    {"heading": "Reaction", "text": "Catalyses the three sequential methylation steps of the pathway that makes phosphatidylcholine (uniprot-pemt, Q9UBM1, 199 amino acids). In the liver it converts phosphatidylethanolamine to phosphatidylcholine (pemt-ko-2026).", "refs": ["uniprot-pemt", "pemt-ko-2026"]},
+    {"heading": "Mouse model", "text": "PEMT knockout mice on chow developed steatosis (fat in the liver) by 6 months, with inflammation and fibrosis, and young knockouts were protected (pemt-ko-2026). This is a mouse study and does not show what happens in people.", "refs": ["pemt-ko-2026"]},
+    {"heading": "Human variants", "text": "Common PEMT loss-of-function variants are linked to increased MASLD risk in observational work cited by pemt-ko-2026. MASLD is metabolic dysfunction-associated steatotic liver disease, the fatty liver disease formerly called NAFLD.", "refs": ["pemt-ko-2026"]}
+   ],
+   "terms": {"methylation": "adding a methyl group to a molecule", "S-adenosylmethionine (SAM)": "the body's main methyl donor, made from methionine and ATP", "steatosis": "fat accumulating inside cells, here in liver cells", "fibrosis": "scarring of tissue"},
+   "sources": ["uniprot-pemt", "pemt-ko-2026"]
+  },
+  {
+   "id": "pemt-estrogen",
+   "title": "Estrogen and PEMT: why premenopausal women need less dietary choline",
+   "line": "Estrogen switches on the PEMT gene, so the liver can make more choline in some people, and common gene variants change how much.",
+   "status": "established",
+   "sections": [
+    {"heading": "What the sources say", "text": "Estrogen induces the gene that catalyses choline synthesis, so premenopausal women might need less dietary choline (ods-choline). One common PEMT variant reduces endogenous synthesis in women induced by estrogen (ods-choline).", "refs": ["ods-choline"]},
+    {"heading": "Caveat", "text": "The ODS page calls these needs influenced by many factors; it does not give a personal amount.", "refs": ["ods-choline"]}
+   ],
+   "terms": {"estrogen": "a family of sex hormones"},
+   "sources": ["ods-choline"]
+  },
+  {
+   "id": "bhmt",
+   "title": "BHMT: the liver enzyme that moves a methyl from betaine to homocysteine",
+   "line": "BHMT passes a methyl group from betaine to homocysteine, making methionine. It is also needed for the irreversible step that oxidises choline.",
+   "status": "established",
+   "sections": [
+    {"heading": "Reaction", "text": "Converts betaine and homocysteine to dimethylglycine and methionine; also required for the irreversible oxidation of choline (uniprot-bhmt, Q93088, 406 amino acids). Binds one zinc ion per subunit (uniprot-bhmt).", "refs": ["uniprot-bhmt"]},
+    {"heading": "Share in the liver", "text": "BHMT contributes up to 50% of homocysteine remethylation in the liver, in a source citing earlier work (bhmt-lko-2026).", "refs": ["bhmt-lko-2026"]},
+    {"heading": "Mouse model", "text": "Liver-specific BHMT knockout mice developed hepatic steatosis, lysosomal dysfunction and early inflammation and fibrosis, which the authors link to lower methylation potential (bhmt-lko-2026). Mouse study.", "refs": ["bhmt-lko-2026"]},
+    {"heading": "Structure", "text": "X-ray structures 1LT7 at 2.15 Å and 4M3P at 1.90 Å (rcsb-entries; UniProt lists four PDB entries for BHMT).", "refs": ["rcsb-entries", "uniprot-bhmt"]}
+   ],
+   "terms": {"remethylation": "turning homocysteine back into methionine by adding a methyl group", "lysosome": "the cell's recycling compartment"},
+   "sources": ["uniprot-bhmt", "bhmt-lko-2026", "rcsb-entries"]
+  },
+  {
+   "id": "betaine",
+   "title": "Betaine: a methyl donor made partly from choline",
+   "line": "Betaine is a small molecule that gives up a methyl group. Choline can be oxidised to betaine, which the liver then uses.",
+   "status": "open",
+   "sections": [
+    {"heading": "What is sourced", "text": "BHMT uses betaine as the methyl donor to make methionine from homocysteine, and choline oxidation is required for the irreversible step that makes betaine's methyl available (uniprot-bhmt). Betaine's role in liver steatosis is discussed in reviews we did not read.", "refs": ["uniprot-bhmt"]},
+    {"heading": "Open", "text": "The enzymes that oxidise choline to betaine (CHDH and BADH) appear only in a figure key in nordic-choline-2023. Their steps are not sourced here.", "refs": ["nordic-choline-2023"]}
+   ],
+   "terms": {"dimethylglycine": "the molecule left after betaine gives up one methyl group"},
+   "sources": ["uniprot-bhmt", "nordic-choline-2023"]
+  },
+  {
+   "id": "homocysteine",
+   "title": "Homocysteine: the amino acid that needs a methyl to become methionine",
+   "line": "Homocysteine is an amino acid that sits one step from methionine. It is turned back into methionine by adding a methyl group from folate or betaine.",
+   "status": "established",
+   "sections": [
+    {"heading": "Route", "text": "BHMT moves a methyl from betaine to homocysteine, giving methionine and dimethylglycine (uniprot-bhmt). BHMT accounts for up to 50% of liver remethylation (bhmt-lko-2026).", "refs": ["uniprot-bhmt", "bhmt-lko-2026"]}
+   ],
+   "terms": {"amino acid": "a building block of proteins"},
+   "sources": ["uniprot-bhmt", "bhmt-lko-2026"]
+  },
+  {
+   "id": "acetylcholine",
+   "title": "Acetylcholine: the nerve messenger made from choline",
+   "line": "Acetylcholine is a messenger that carries signals across nerve junctions. Choline is one of its two building parts.",
+   "status": "established",
+   "sections": [
+    {"heading": "Role", "text": "Acetylcholine is a neurotransmitter for memory, mood and muscle control, made from choline (ods-choline).", "refs": ["ods-choline"]},
+    {"heading": "Limit", "text": "Choline uptake by CHT1 is the rate-limiting step for its production (uniprot-slc5a7, ijms-choline-2025).", "refs": ["uniprot-slc5a7", "ijms-choline-2025"]}
+   ],
+   "terms": {"neurotransmitter": "a chemical a nerve cell releases to signal the next cell", "synapse": "the small gap where one nerve signals another"},
+   "sources": ["ods-choline", "uniprot-slc5a7", "ijms-choline-2025"]
+  },
+  {
+   "id": "trimethylamine",
+   "title": "Trimethylamine: what gut bacteria make from choline that is not absorbed",
+   "line": "Gut bacteria can turn unabsorbed choline into trimethylamine, which the liver converts into trimethylamine-N-oxide (TMAO).",
+   "status": "established",
+   "sections": [
+    {"heading": "Pathway", "text": "Unabsorbed choline is converted by gut bacteria to trimethylamine, which enters the blood and is metabolised in the liver to TMAO (nordic-choline-2023).", "refs": ["nordic-choline-2023"]},
+    {"heading": "Health association", "text": "TMAO has been linked to a higher risk of cardiovascular disease, and ODS describes the evidence as not settled (ods-choline). This is an association, not an established cause, and this page gives no advice about it.", "refs": ["ods-choline"]}
+   ],
+   "terms": {"TMAO": "trimethylamine-N-oxide, the oxidised form made in the liver", "cardiovascular": "relating to the heart and blood vessels"},
+   "sources": ["nordic-choline-2023", "ods-choline"]
+  },
+  {
+   "id": "choline-deficiency-liver",
+   "title": "Choline deficiency and the liver: what ODS reports",
+   "line": "ODS reports that choline deficiency can cause muscle and liver damage. Frank deficiency in healthy adults is rare. This page gives no treatment advice.",
+   "status": "established",
+   "sections": [
+    {"heading": "What ODS reports", "text": "Choline deficiency can cause muscle damage, liver damage and non-alcoholic fatty liver disease. Frank deficiency in healthy men and nonpregnant women is very rare, possibly because the body makes some choline (ods-choline).", "refs": ["ods-choline"]},
+    {"heading": "Why the liver", "text": "Choline, especially phosphatidylcholine, is essential for transporting lipids out of the liver. In deficiency, fat builds up in the liver (ods-choline).", "refs": ["ods-choline"]},
+    {"heading": "Safety", "text": "If you have symptoms of liver or muscle problems, talk to a clinician. Choline is not known to have clinically relevant interactions with medicines (ods-choline).", "refs": ["ods-choline"]}
+   ],
+   "terms": {"non-alcoholic fatty liver disease": "fat in the liver not caused by alcohol"},
+   "sources": ["ods-choline"]
+  },
+  {
+   "id": "folate-choline-methyl",
+   "title": "Folate and choline: overlapping methyl donors",
+   "line": "Folate and choline both supply methyl groups, and they overlap. When folate is short, choline takes a bigger share of the job.",
+   "status": "established",
+   "sections": [
+    {"heading": "What the sources say", "text": "Choline is a methyl donor; when the diet is deficient in folate, the need for dietary choline rises because choline becomes the primary methyl donor (ods-choline).", "refs": ["ods-choline"]},
+    {"heading": "Liver route", "text": "BHMT uses betaine, a choline-derived methyl donor, to remethylate homocysteine (uniprot-bhmt, bhmt-lko-2026). The folate route is covered on the folate journey.", "refs": ["uniprot-bhmt"]}
+   ],
+   "terms": {"methyl donor": "a molecule that gives up a methyl group in a reaction"},
+   "sources": ["ods-choline", "uniprot-bhmt", "bhmt-lko-2026"]
+  }
+ ]
+}

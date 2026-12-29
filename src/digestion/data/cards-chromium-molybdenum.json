@@ -1,0 +1,199 @@
+{
+ "id": "cards-chromium-molybdenum",
+ "agent": "cr-mo-journey",
+ "title": "Chromium and molybdenum: follow-the-nutrient cards",
+ "line": "Cards for the chromium and molybdenum journeys. Each card opens to its mechanism and its sources. Open questions are marked open, not guessed.",
+ "safety": "Amounts here are described, not prescribed. People with kidney or heart conditions, diabetes, or on certain medicines should ask their clinician before changing chromium or molybdenum intake. No supplement advice. Symptoms: talk to a clinician.",
+ "note": "Read methods: FULL = passages read from the NIH Office of Dietary Supplements fact sheet web page (plain fetch); DATABASE RECORD = UniProt REST record fields read. No Europe PMC full text for these topics was read in this pass (the Europe PMC full-text service returned errors); no PubMed abstract was read as a source.",
+ "licences": "UniProt: CC BY 4.0. NIH ODS fact sheets: US government web content. USDA FoodData Central SR Legacy: US government work.",
+ "cards": [
+  {
+   "id": "cr-food-matrix",
+   "title": "Chromium in food: no USDA value yet",
+   "line": "Chromium is a trace element found in many foods. The USDA SR Legacy release holds no chromium value for any food.",
+   "status": "open",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What the USDA file holds", "text": "The SR Legacy 2018-04 release has a nutrient definition for chromium (nutrient id 1096, unit microgram), but no food row carries it: 0 of 7,793 foods. So no food amount for chromium is shown in this pass. Searched: the full food_nutrient table in the calcium pass's SR Legacy zip (fetch/calcium-journey/sr/sr.zip).", "refs": ["usda-sr"]},
+    {"heading": "What the NIH fact sheet says", "text": "Chromium is naturally present in many foods. Dietary absorption is low, about 0.4% to 2.5% of intake (ODS, Chromium Health Professional fact sheet).", "refs": ["ods-cr"]}
+   ],
+   "unknown": ["Chromium content of specific foods: not found by the SR Legacy search; other USDA releases or the fact sheet's food table were not read."]
+  },
+  {
+   "id": "cr-trivalent",
+   "title": "Trivalent chromium: the form that is absorbed poorly",
+   "line": "The chromium in food and supplements is mostly trivalent (+3). The fact sheet is about trivalent chromium only; hexavalent (+6) is a different, toxic form.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it is", "text": "Chromium (Cr) is a trace element. The fact sheet focuses on the trivalent (+3) form, and notes that hexavalent (+6) chromium is a toxic by-product of stainless steel and other manufacturing (ODS, FULL).", "refs": ["ods-cr"]},
+    {"heading": "Why it is absorbed poorly", "text": "The fact sheet gives the absorption figure (0.4% to 2.5%) and lists what raises it (ascorbic acid, prostaglandin inhibitors such as aspirin) and what lowers it (oxalate, antacids). It does not give the molecular reason for the low uptake: that is open.", "refs": ["ods-cr"]}
+   ]
+  },
+  {
+   "id": "cr-absorption-low",
+   "title": "Low absorption: 0.4% to 2.5%",
+   "line": "Only a small fraction of dietary chromium crosses the gut wall. Most of the rest leaves in the stool.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The number", "text": "Dietary chromium absorption ranges from about 0.4% to 2.5% (ODS, FULL, citing two sources). A 100 microgram meal would therefore give roughly 0.4 to 2.5 micrograms absorbed; the amount that stays in the gut is the rest (arithmetic on the ODS range).", "refs": ["ods-cr"]}
+   ],
+   "unknown": ["The gut transporter or passage for trivalent chromium: not found in the sources read."]
+  },
+  {
+   "id": "cr-transferrin",
+   "title": "Transferrin: chromium rides on blood protein",
+   "line": "In blood, most chromium is bound to plasma proteins, particularly transferrin. Only about 5% is unbound.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What the sources say", "text": "In the blood, most chromium is bound to plasma proteins, particularly transferrin, and only about 5% is unbound (ODS, FULL). Transferrin is the iron carrier that holds two Fe3+ ions (UniProt P02787, DATABASE RECORD); that it also carries chromium is stated by ODS, not by UniProt.", "refs": ["ods-cr", "uni-tf"]}
+   ]
+  },
+  {
+   "id": "cr-cell-uptake",
+   "title": "Into the cell: the route is open",
+   "line": "How chromium gets from transferrin into a cell is not established in the sources read. The iron receptor is a candidate, but not shown for chromium here.",
+   "status": "open",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "The candidate", "text": "The transferrin receptor (TFRC) takes up iron by receptor-mediated endocytosis of transferrin (UniProt P02786, DATABASE RECORD, human, 760 residues). Whether chromium bound to transferrin enters the same way has not been read in a source.", "refs": ["uni-tfrc"]}
+   ],
+   "unknown": ["Chromium uptake route (transferrin receptor or other): open. Searched in this pass: ODS fact sheet and UniProt records only."]
+  },
+  {
+   "id": "cr-chromodulin",
+   "title": "Chromodulin: a proposed chromium binder (open)",
+   "line": "A small chromium-binding peptide has been proposed to switch on the insulin receptor. The ODS fact sheet calls it a proposal. Its existence in the body is not settled here.",
+   "status": "open",
+   "evidence": "in vitro",
+   "sections": [
+    {"heading": "What is proposed", "text": "Scientists have proposed that chromium binds an oligopeptide to form chromodulin, a low-molecular-weight chromium-binding substance that binds to and activates the insulin receptor to promote insulin action. The fact sheet says the precise mechanism has not been identified (ODS, FULL).", "refs": ["ods-cr"]},
+    {"heading": "Our status", "text": "Open. The claim is labelled as a proposal by the fact sheet. The chromodulin structure and its function were not checked against primary papers in this pass.", "refs": ["ods-cr"]}
+   ]
+  },
+  {
+   "id": "cr-urine",
+   "title": "Urine: the main exit for chromium",
+   "line": "Chromium leaves the body mainly in urine. Urine levels track recent intake better than they track stored chromium.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The route", "text": "Chromium is excreted mainly in the urine. Urinary chromium is a good indicator of recent absorption, but not of body stores (ODS, FULL). Chromium accumulates mainly in the liver, spleen, soft tissue and bone (ODS, FULL).", "refs": ["ods-cr"]}
+   ],
+   "unknown": ["The daily urinary amount in adults: not read in this pass."]
+  },
+  {
+   "id": "mo-food",
+   "title": "Molybdenum in food: no USDA value yet",
+   "line": "Molybdenum is a trace element in many foods. The USDA SR Legacy release holds no molybdenum value for any food.",
+   "status": "open",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What the USDA file holds", "text": "The SR Legacy 2018-04 release has a nutrient definition for molybdenum (nutrient id 1102, unit microgram), but no food row carries it: 0 of 7,793 foods. So no food amount for molybdenum is shown in this pass.", "refs": ["usda-sr"]},
+    {"heading": "What the NIH fact sheet says", "text": "Molybdenum is naturally present in many foods. Adults absorb 40% to 100% of dietary molybdenum (ODS, FULL).", "refs": ["ods-mo"]}
+   ],
+   "unknown": ["Molybdenum content of specific foods: not found by the SR Legacy search."]
+  },
+  {
+   "id": "mo-molybdate-absorption",
+   "title": "Molybdate: passive absorption, site unknown",
+   "line": "Molybdenum is absorbed by a passive process that does not need a carrier. Adults take up 40% to 100% of it. Where in the gut this happens is not known.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The mechanism given", "text": "Molybdenum appears to be absorbed via a passive, non-mediated process, though where absorption occurs in the intestinal tract is not known. Adults absorb 40% to 100% of dietary molybdenum (ODS, FULL).", "refs": ["ods-mo"]},
+    {"heading": "The ion", "text": "The fact sheet names sodium molybdate among supplement forms, and says no study has compared their bioavailability (ODS, FULL). That the ion crossing the gut wall is molybdate (MoO4 2-) is not stated in this source: open.", "refs": ["ods-mo"]}
+   ],
+   "unknown": ["Molybdate ion in the gut lumen versus other forms: open. No transporter for molybdate in human gut was found in the records read."]
+  },
+  {
+   "id": "mo-moco",
+   "title": "Molybdenum cofactor (MoCo): molybdenum held in a pterin",
+   "line": "The body makes a small pterin ring, molybdopterin, that holds molybdenum. Four enzymes need it. Molybdenum on its own does nothing until it is wrapped in this cofactor.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it is", "text": "Molybdenum is a structural part of molybdopterin, a cofactor the body makes and needs for four enzymes: sulfite oxidase, xanthine oxidase, aldehyde oxidase and the mitochondrial amidoxime reducing component (mARC) (ODS, FULL).", "refs": ["ods-mo"]},
+    {"heading": "Its first step", "text": "The MOCS1 pair forms cyclic pyranopterin monophosphate (cPMP) from GTP (UniProt Q9NZB8, DATABASE RECORD, human, 636 residues). Its later steps are open in this pass.", "refs": ["uni-mocs1"]},
+    {"heading": "Its sulfur step", "text": "MOCOS sulfurates the molybdenum cofactor. Sulfation of molybdenum is essential for xanthine dehydrogenase and aldehyde oxidase in which the cofactor is liganded by one oxygen and one sulfur atom in active form (UniProt Q96EN8, DATABASE RECORD, human, 888 residues).", "refs": ["uni-mocos"]}
+   ],
+   "unknown": ["mARC (mitochondrial amidoxime reducing component) record: not read; only the ODS mention is used."]
+  },
+  {
+   "id": "suox",
+   "title": "Sulfite oxidase: the cofactor's first job",
+   "line": "Sulfite oxidase turns sulfite into sulfate, the last step in breaking down the sulfur amino acids.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it does", "text": "Sulfite oxidase catalyses the oxidation of sulfite to sulfate, the terminal reaction in the oxidative degradation of sulfur-containing amino acids (UniProt P51687, DATABASE RECORD, human, 545 residues; the record cites similarity to other species for this function).", "refs": ["uni-suox"]},
+    {"heading": "What goes wrong", "text": "A genetic change that stops the cofactor being made prevents sulfite oxidase from working. The fact sheet describes this as molybdenum cofactor deficiency, with sulfite building up and leading to brain damage in infancy (ODS, FULL).", "refs": ["ods-mo"]}
+   ]
+  },
+  {
+   "id": "xdh",
+   "title": "Xanthine oxidoreductase: purine breakdown",
+   "line": "Xanthine dehydrogenase/oxidase takes purine breakdown products to uric acid.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it does", "text": "XDH is the key enzyme in purine degradation. It oxidises hypoxanthine to xanthine and xanthine to uric acid, and contributes to reactive oxygen species (UniProt P47989, DATABASE RECORD, human, 1333 residues).", "refs": ["uni-xdh"]}
+   ]
+  },
+  {
+   "id": "aox1",
+   "title": "Aldehyde oxidase: drug and toxin metabolism",
+   "line": "Aldehyde oxidase helps the liver break down many drugs and foreign chemicals.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What it does", "text": "AOX1 primarily oxidises a broad range of drug and xenobiotic (foreign chemical) substrates through oxidative biotransformation (UniProt Q06278, DATABASE RECORD, human, 1338 residues).", "refs": ["uni-aox1"]}
+   ]
+  },
+  {
+   "id": "mo-kidney",
+   "title": "Kidney: the molybdenum regulator",
+   "line": "The kidneys control how much molybdenum the body keeps and how much it loses.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "What the sources say", "text": "The kidneys are the main regulators of molybdenum levels in the body and are responsible for its excretion (ODS, FULL). Molybdenum, in the form of molybdopterin, is stored in the liver, kidney, adrenal glands and bone (ODS, FULL).", "refs": ["ods-mo"]},
+    {"heading": "The transporter", "text": "The kidney transporter that moves molybdate is open. SLC26A1 is a sulfate transporter that also moves other anions (UniProt Q9H2B4, DATABASE RECORD); no source read shows it carries molybdate, so it is not used as a molybdate carrier here.", "refs": ["uni-slc26a1"]}
+   ],
+   "unknown": ["Renal molybdate transporter: open."]
+  },
+  {
+   "id": "mo-excretion",
+   "title": "Urine: molybdenum leaves quickly",
+   "line": "Molybdenum is excreted in urine. Urine levels do not reflect the body's status.",
+   "status": "established",
+   "evidence": "human observational",
+   "sections": [
+    {"heading": "The route", "text": "In healthy people a high dietary intake is usually not a risk, because molybdenum is rapidly excreted in urine (ODS, FULL). The average concentration of urinary molybdenum is 69 ng/mL, but urinary molybdenum does not reflect molybdenum status (ODS, FULL).", "refs": ["ods-mo"]}
+   ]
+  }
+ ],
+ "sources": [
+  {"id": "ods-cr", "title": "NIH Office of Dietary Supplements: Chromium, Health Professional Fact Sheet", "read": "FULL", "url": "https://ods.od.nih.gov/factsheets/Chromium-HealthProfessional/"},
+  {"id": "ods-mo", "title": "NIH Office of Dietary Supplements: Molybdenum, Health Professional Fact Sheet", "read": "FULL", "url": "https://ods.od.nih.gov/factsheets/Molybdenum-HealthProfessional/"},
+  {"id": "usda-sr", "title": "USDA FoodData Central, SR Legacy 2018-04 CSV (nutrient 1096 chromium and 1102 molybdenum: zero food rows)", "read": "DATASET", "url": "https://fdc.nal.usda.gov/"},
+  {"id": "uni-tf", "title": "UniProtKB P02787 (TF, serotransferrin), 698 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P02787.json"},
+  {"id": "uni-tfrc", "title": "UniProtKB P02786 (TFRC, transferrin receptor protein 1), 760 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P02786.json"},
+  {"id": "uni-mocs1", "title": "UniProtKB Q9NZB8 (MOCS1, molybdenum cofactor biosynthesis protein 1), 636 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q9NZB8.json"},
+  {"id": "uni-mocos", "title": "UniProtKB Q96EN8 (MOCOS, molybdenum cofactor sulfurase), 888 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q96EN8.json"},
+  {"id": "uni-suox", "title": "UniProtKB P51687 (SUOX, sulfite oxidase, mitochondrial), 545 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P51687.json"},
+  {"id": "uni-xdh", "title": "UniProtKB P47989 (XDH, xanthine dehydrogenase/oxidase), 1333 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/P47989.json"},
+  {"id": "uni-aox1", "title": "UniProtKB Q06278 (AOX1, aldehyde oxidase), 1338 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q06278.json"},
+  {"id": "uni-slc26a1", "title": "UniProtKB Q9H2B4 (SLC26A1, sulfate anion transporter 1), 701 residues", "read": "DATABASE RECORD", "url": "https://rest.uniprot.org/uniprotkb/Q9H2B4.json"}
+ ],
+ "open": [
+  "Chromium and molybdenum amounts in specific foods: no SR Legacy value (0 of 7,793 foods).",
+  "How trivalent chromium crosses the gut wall: open.",
+  "Chromium uptake into cells from transferrin: open.",
+  "Chromodulin: proposed in the ODS fact sheet, not confirmed in primary papers read here.",
+  "Molybdate transport in gut and kidney: open.",
+  "Europe PMC full-text reviews for chromium and molybdenum physiology: not read (service errors this pass)."
+ ]
+}

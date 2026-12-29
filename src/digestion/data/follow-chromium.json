@@ -1,0 +1,146 @@
+{
+ "nutrient": "chromium",
+ "agent": "cr-mo-journey",
+ "updated": "2026-12-29",
+ "cards_file": "wt/src/digestion/data/cards-chromium-molybdenum.json",
+ "safety": "Amounts are described, not prescribed. People with kidney or heart conditions, diabetes, or on certain medicines should ask their clinician before changing chromium intake. No supplement advice. Symptoms: talk to a clinician.",
+ "sources": ["ods-cr", "usda-sr", "uni-tf", "uni-tfrc"],
+ "serving": {
+  "name": "Food example: open. No food in the USDA SR Legacy 2018-04 release reports chromium (0 of 7,793 foods).",
+  "grams": null,
+  "mg": null,
+  "ions": "Reference only: 35 mcg per day is the adequate intake for males aged 14 to 18 (ODS Table 1). 35 mcg is not a food amount.",
+  "arithmetic": "35 micrograms = 35 x 10^-6 g. Divide by 51.996 g/mol: 6.73 x 10^-7 mol (673 nmol). Multiply by Avogadro's number 6.022 x 10^23 per mol: about 4.05 x 10^17 chromium atoms. The same 35 mcg is absorbed at 0.4% to 2.5% (ODS), so about 0.14 to 0.88 mcg is taken up.",
+  "src": ["ods-cr", "usda-sr"],
+  "ledger": "Molar mass 51.996 g/mol (standard atomic weight of Cr). Absorption range 0.4% to 2.5% (ODS). Food amount: open."
+ },
+ "stops": [
+  {
+   "id": "food",
+   "title": "The food: chromium held in food, amount open",
+   "line": "Chromium is in many foods, but the USDA file gives no number for any of them. Absorption is low whatever the food.",
+   "form": "Trivalent chromium (Cr3+) is the form in food. Most is not absorbed (ODS, FULL, 0.4% to 2.5%).",
+   "movers": [{"name": "trivalent chromium (Cr3+) in food", "gene": null, "card": "cr-trivalent"}],
+   "control": ["Foods and drinks change uptake: ascorbic acid (vitamin C) and aspirin raise it; oxalate and antacids lower it (ODS, FULL)."],
+   "fraction": {"text": "Share absorbed from food: 0.4% to 2.5% (ODS, FULL). Chromium content of specific foods: open.", "src": ["ods-cr", "usda-sr"]},
+   "next": ["stomach-intestine"],
+   "cards": ["cr-food-matrix", "cr-trivalent"],
+   "scene": {
+    "caption": "A meal: chromium is a trace part of the food, not a main nutrient.",
+    "actors": [
+     {"name": "trivalent chromium (Cr3+)", "shape": "single metal ion", "size_nm": "open", "count_relative": "about 4 x 10^17 atoms in a 35 mcg reference amount (arithmetic)", "motion": "bound in the food; released during digestion"}
+    ],
+    "events": ["Chromium is held in the food", "Most of it is not absorbed (0.4% to 2.5%, ODS)"]
+   }
+  },
+  {
+   "id": "stomach-intestine",
+   "title": "Gut: low absorption, and what changes it",
+   "line": "Only a small share of the chromium crosses the gut wall. Vitamin C and aspirin raise the share; oxalate and antacids lower it.",
+   "form": "Trivalent chromium is absorbed poorly. The mechanism for its passage across the gut wall is open in this pass.",
+   "movers": [{"name": "trivalent chromium passing the gut lumen (passage mechanism open)", "gene": null, "card": "cr-absorption-low"}],
+   "control": ["Vitamin C and prostaglandin inhibitors such as aspirin raise absorption; oxalate and antacids lower it (ODS, FULL)."],
+   "fraction": {"text": "0.4% to 2.5% of dietary chromium is absorbed (ODS, FULL). For a 100 mcg meal, 0.4 to 2.5 mcg is absorbed (arithmetic on that range).", "src": ["ods-cr"]},
+   "next": ["gut-wall"],
+   "cards": ["cr-absorption-low"],
+   "scene": {
+    "caption": "Gut lumen: most of the chromium stays in the gut and leaves in the stool.",
+    "actors": [],
+    "events": ["Most chromium stays in the gut", "A small share, 0.4% to 2.5%, crosses the wall (ODS)"]
+   }
+  },
+  {
+   "id": "gut-wall",
+   "title": "Gut-wall cell: the entry route is open",
+   "line": "How trivalent chromium gets through the gut-wall cell is not established in the sources read. It is listed as open.",
+   "form": "No transporter for trivalent chromium is named in the sources read. Passage is open.",
+   "movers": [{"name": "entry route through the gut-wall cell (open)", "gene": null, "card": "cr-absorption-low"}],
+   "control": ["Open: whether the absorbed share is set by any sensing mechanism in the gut."],
+   "fraction": {"text": "The absorbed share is 0.4% to 2.5% (ODS). The route is not sourced.", "src": ["ods-cr"]},
+   "next": ["blood"],
+   "cards": ["cr-absorption-low"],
+   "scene": {
+    "caption": "Gut-wall cell: the entry pathway for trivalent chromium is not known from the sources read.",
+    "actors": [
+     {"name": "gut-wall cell", "shape": "absorbing cell", "size_nm": "open", "count_relative": "open", "motion": "open: entry route for Cr3+"}
+    ],
+    "events": ["Open: which pathway carries Cr3+ across"]
+   }
+  },
+  {
+   "id": "blood",
+   "title": "Blood: chromium rides on transferrin",
+   "line": "In blood, most chromium is bound to proteins, particularly transferrin. Only about 5% is free.",
+   "form": "Chromium in plasma is bound mainly to transferrin, the iron carrier (ODS, FULL). Transferrin holds two Fe3+ ions (UniProt P02787, DATABASE RECORD).",
+   "movers": [{"name": "transferrin (TF), 698 residues", "gene": "TF", "card": "cr-transferrin"}],
+   "control": ["Open: whether iron status changes how much chromium rides on transferrin."],
+   "fraction": {"text": "About 5% unbound; the rest bound to plasma proteins, particularly transferrin (ODS, FULL).", "src": ["ods-cr", "uni-tf"]},
+   "next": ["cell"],
+   "cards": ["cr-transferrin"],
+   "scene": {
+    "caption": "Blood: chromium hitches a ride on transferrin; only a small share is free.",
+    "actors": [
+     {"name": "transferrin (TF)", "shape": "blood protein, 698 residues including signal (UniProt P02787)", "size_nm": "open", "count_relative": "most plasma chromium is on it (ODS)", "motion": "carries chromium through the blood"}
+    ],
+    "events": ["Chromium binds transferrin", "About 5% stays free (ODS)"]
+   }
+  },
+  {
+   "id": "cell",
+   "title": "Into the cell: the route is open; chromodulin is proposed",
+   "line": "How chromium gets from transferrin into the cell is not shown here. A chromium-binding peptide, chromodulin, has been proposed to switch on the insulin receptor. That is a proposal, not a settled step.",
+   "form": "The transferrin receptor (TFRC) takes up iron by endocytosis (UniProt P02786, DATABASE RECORD). Whether it carries chromium is open. Chromodulin is proposed by scientists (ODS, FULL).",
+   "movers": [
+    {"name": "transferrin receptor (TFRC), 760 residues, iron route (chromium route open)", "gene": "TFRC", "card": "cr-cell-uptake"},
+    {"name": "chromodulin (proposed, open)", "gene": null, "card": "cr-chromodulin"}
+   ],
+   "control": ["Open: what sets cell chromium uptake."],
+   "fraction": {"text": "Share of blood chromium that enters cells: open.", "src": []},
+   "next": ["urine"],
+   "cards": ["cr-cell-uptake", "cr-chromodulin"],
+   "scene": {
+    "caption": "Cell: the uptake route and the proposed insulin-receptor binder are both open.",
+    "actors": [
+     {"name": "transferrin receptor (TFRC)", "shape": "membrane protein, 760 residues (UniProt P02786)", "size_nm": "open", "count_relative": "open", "motion": "takes up iron by endocytosis; chromium route open"},
+     {"name": "chromodulin (proposed)", "shape": "oligopeptide with chromium (proposed, not confirmed)", "size_nm": "open", "count_relative": "open", "motion": "proposed to bind and activate the insulin receptor"}
+    ],
+    "events": ["Chromium enters the cell: route open", "Chromodulin is proposed to activate the insulin receptor (ODS)"]
+   }
+  },
+  {
+   "id": "urine",
+   "title": "Urine: the main exit",
+   "line": "Chromium leaves the body mainly in urine. Urinary levels follow recent intake, not stored chromium.",
+   "form": "Chromium is excreted mainly in urine (ODS, FULL). It accumulates in liver, spleen, soft tissue and bone (ODS, FULL).",
+   "movers": [{"name": "urinary chromium through the kidney", "gene": null, "card": "cr-urine"}],
+   "control": ["Urinary levels follow recent absorption, and are not a measure of body stores (ODS, FULL)."],
+   "fraction": {"text": "Daily urinary amount in adults: open in this pass.", "src": []},
+   "next": [],
+   "cards": ["cr-urine"],
+   "scene": {
+    "caption": "Exit: chromium leaves in urine.",
+    "actors": [],
+    "events": ["Chromium is excreted mainly in urine", "Urine tracks recent intake (ODS)"]
+   }
+  }
+ ],
+ "flips": [
+  {"guess": "Chromium is absorbed like iron, so its share is high.", "answer": "Trivalent chromium is absorbed poorly: 0.4% to 2.5% of the dietary amount (ODS, FULL).", "card": "cr-absorption-low"},
+  {"guess": "Chromium in food is the same as the toxic form in the factory.", "answer": "The fact sheet is about trivalent chromium only. Hexavalent (+6) chromium is a toxic by-product of stainless steel and other manufacturing (ODS, FULL).", "card": "cr-trivalent"},
+  {"guess": "Chromodulin is a known molecule that activates the insulin receptor.", "answer": "It is a proposal by scientists. The ODS fact sheet says the precise mechanism has not been identified (ODS, FULL).", "card": "cr-chromodulin"}
+ ],
+ "ledger_amounts": [
+  {"a": "Reference amount 35 mcg (ODS adequate intake, males 14 to 18)", "alternative": "The 19 to 50 male value, or a 100 mcg meal used for illustration", "effect": "Scales the atom count and the absorbed amount linearly. The atom count is exact to the inputs."},
+  {"a": "Absorbed share 0.4% to 2.5%", "alternative": "A single fixed fraction", "effect": "The absorbed amount ranges about 6-fold across the stated range (2.5% against 0.4%)."},
+  {"a": "Molar mass 51.996 g/mol", "alternative": "Another isotope", "effect": "Atom count shifts with the isotope mix; not computed here."}
+ ],
+ "card_ids_needed": ["cr-food-matrix", "cr-trivalent", "cr-absorption-low", "cr-transferrin", "cr-cell-uptake", "cr-chromodulin", "cr-urine"],
+ "open": [
+  "Food amounts for chromium: none in SR Legacy 2018-04 (0 of 7,793 foods).",
+  "Gut passage mechanism for trivalent chromium: open.",
+  "Whether chromium on transferrin enters cells via TFRC: open.",
+  "Chromodulin: proposed in the ODS fact sheet, not confirmed in primary papers.",
+  "Daily urinary chromium for adults: not read."
+ ],
+ "method": "NIH ODS fact sheet read in full (plain fetch of the web page). UniProt REST records read for TF, TFRC. USDA SR Legacy 2018-04: nutrient 1096 exists, no food rows. Europe PMC full-text reviews were not read (service errors this pass); no abstract was used as a source. Read methods recorded per source in cards-chromium-molybdenum.json."
+}

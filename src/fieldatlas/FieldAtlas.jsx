@@ -21,10 +21,34 @@ function Src({ r, ids }) {
   return <span className="fa-src">{list.map((s) => <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer" title={`${s.title} (read: ${s.readMethod})`}>[{s.id}]</a>)}</span>;
 }
 
-function Card({ r, active }) {
+
+// Resource medallion: a CSS 3D disc (rim, face, highlight) tinted by field, with a glyph per field and the resource's initials.
+const HUE = { molecular: 262, anatomy: 12, digestion: 32, neuroscience: 208, absorption: 150 };
+const GLYPH = {
+  molecular: "M12 3l7 4v8l-7 4-7-4V7zM12 3v8m0 0l7-4m-7 4l-7-4m7 4v8",
+  anatomy: "M12 3a3 3 0 110 6 3 3 0 010-6zM6 21v-6l-2-4m14 10v-6l2-4M9 21l3-9 3 9",
+  digestion: "M8 3c0 5 8 3 8 8s-8 3-8 8M16 3c0 3-3 3-3 6",
+  neuroscience: "M12 5c-4-3-9 1-7 5-3 2-1 7 3 6 1 3 6 3 7 0 4 1 6-4 3-6 2-4-3-8-6-5zM12 5v12",
+  absorption: "M4 6h16M7 6v6a5 5 0 0010 0V6M12 17v4M9 10l3 3 3-3",
+};
+function Medal({ fid, name }) {
+  const ini = name.replace(/^The /, "").split(/[\s-]+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase();
+  const h = HUE[fid] ?? 200;
+  return (
+    <span className="fa-medal" aria-hidden="true" style={{ "--mh": h }}>
+      <span className="fa-medal-disc"><i className="fa-medal-rim" /><i className="fa-medal-face">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={GLYPH[fid] || GLYPH.molecular} /></svg>
+        <b>{ini}</b>
+      </i></span>
+    </span>
+  );
+}
+
+function Card({ r, active, fid }) {
   return (
     <article className={"fa-card" + (active ? " is-front" : "")} aria-hidden={!active} aria-label={r.name} data-res={r.id}>
       <header className="fa-card-head">
+        <Medal fid={fid} name={r.name} />
         <h3>{r.name}</h3>
         <p className="fa-one">{r.oneLine}</p>
         <a className="fa-visit" href={r.url} target="_blank" rel="noopener noreferrer">Open {r.name} ↗</a>
@@ -90,7 +114,7 @@ function FieldBody({ f }) {
             </span>
           </div>
           <div className="fa-deck" key={f.resources[i].id}>
-            {f.resources.map((r, k) => k === i ? <Card key={r.id} r={r} active /> : null)}
+            {f.resources.map((r, k) => k === i ? <Card key={r.id} r={r} fid={f.id} active /> : null)}
           </div>
         </div>
       )}

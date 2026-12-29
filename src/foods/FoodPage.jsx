@@ -193,7 +193,7 @@ function FoodView({ id }) {
               <PartList food={food} />
             </Fold>
             <Fold id="nutrients" icon="spark" title={{ real: "Where the nutrients are", cozy: "Where the good stuff lives" }}
-              preview={{ real: "USDA values per 100 g of each part.", cozy: "Each part side by side, in bars." }}>
+              preview={{ real: "USDA values per 100 g.", cozy: "Each part in bars." }}>
               <Charts food={food} />
             </Fold>
             <Fold id="sources" icon="book" title={{ real: "Sources", cozy: "Where the numbers come from" }}

@@ -1,1116 +1,1124 @@
 {
- "id": "after",
- "title": "From tree to shop",
- "line": "Picked by hand, rested in the cold, washed, waxed, sorted and trucked: one apple can take days or most of a year.",
- "cards": [
-  {
-   "id": "f-pick",
-   "title": "Picked by hand",
-   "line": "Apples sold fresh are still picked almost entirely by hand.",
-   "more": [
-    "A picker judges each fruit on the tree, then eases it into a picking bag. The bag is emptied into a large box called a bin.",
-    "A bruise is damage to the flesh under skin that stays whole. The mark may not show until weeks later in storage.",
-    "Machines that shake the tree are used for some cider and processing apples. For fresh apples they still cause too much bruising."
-   ],
-   "facts": [
+  "id": "after",
+  "title": "From tree to shop",
+  "line": "Picked by hand, rested in the cold, washed, waxed, sorted and trucked: one apple can take days or most of a year.",
+  "cards": [
     {
-     "k": "How long the best picking window lasts",
-     "v": "about 10 to 14 days",
-     "src": [
-      "f-harv"
-     ]
+      "id": "f-pick",
+      "title": "Picked by hand",
+      "line": "Apples sold fresh are still picked almost entirely by hand.",
+      "more": [
+        "A picker judges each fruit on the tree, then eases it into a picking bag. The bag is emptied into a large box called a bin.",
+        "A bruise is damage to the flesh under skin that stays whole. The mark may not show until weeks later in storage.",
+        "Machines that shake the tree are used for some cider and processing apples. For fresh apples they still cause too much bruising."
+      ],
+      "facts": [
+        {
+          "k": "How long the best picking window lasts",
+          "v": "about 10 to 14 days",
+          "src": [
+            "f-harv"
+          ]
+        },
+        {
+          "k": "Where bruises start",
+          "v": "picking pressure, fruit knocking in the bag, the drop into the bin",
+          "src": [
+            "f-harv"
+          ]
+        }
+      ],
+      "src": [
+        "f-harv"
+      ],
+      "links": [
+        "f-ripe",
+        "f-bins",
+        "a-flesh"
+      ]
     },
     {
-     "k": "Where bruises start",
-     "v": "picking pressure, fruit knocking in the bag, the drop into the bin",
-     "src": [
-      "f-harv"
-     ]
+      "id": "f-ripe",
+      "title": "Is it ready?",
+      "line": "Growers test starch, firmness and sugar together, because no single test is enough.",
+      "more": [
+        "While an apple grows it stores starch, long chains of glucose. As it ripens, enzymes snip the chains into sugars. The core area and flesh lose their starch in a pattern that differs by variety.",
+        "For the starch-iodine test, a grower cuts an apple across and paints on iodine solution. Where starch remains it turns blue-black. The picture is matched against a chart.",
+        "A penetrometer measures firmness: the push needed to drive a metal plunger into peeled flesh. A refractometer reads soluble solids, mostly sugar, from how much a drop of juice bends light."
+      ],
+      "facts": [
+        {
+          "k": "Starch score, 1 (all starch) to 8 (none)",
+          "v": "3 to 5 for long storage, 6 to 7 to sell fresh (varies by variety and chart)",
+          "src": [
+            "f-umd"
+          ]
+        },
+        {
+          "k": "Firmness at picking",
+          "v": "at least 15 pounds-force to store over 3 months; 13 to 15 for 1 to 2 months",
+          "src": [
+            "f-umd"
+          ]
+        },
+        {
+          "k": "Soluble solids at picking",
+          "v": "about 12% to 14% recommended, varies by variety",
+          "src": [
+            "f-umd"
+          ]
+        },
+        {
+          "k": "Why iodine turns blue",
+          "v": "iodine molecules and iodide ions sit inside the coil of the starch chain and absorb light together",
+          "src": [
+            "f-iod"
+          ]
+        }
+      ],
+      "src": [
+        "f-umd",
+        "f-iod",
+        "f-hb66"
+      ],
+      "links": [
+        "f-pick",
+        "f-store",
+        "a-flesh"
+      ],
+      "test": {
+        "hypothesis": "The starch in an apple's flesh is turned into sugar as it ripens, so a riper apple stains less with iodine.",
+        "procedure": "Buy several firm apples of one variety from one batch. Keep half in the fridge and half at room temperature for two weeks. Cut each across, brush drugstore iodine solution on one face, wait 2 minutes, photograph. An adult handles the iodine; tested apples are thrown away, not eaten or fed to animals.",
+        "controls": {
+          "untreated": {
+            "what": "One apple cut and photographed with no iodine",
+            "why": "Shows what colour the flesh is, including browning, without the stain."
+          },
+          "negative": {
+            "what": "A slice of cucumber with iodine",
+            "why": "It holds very little starch, so a dark stain would mean something other than starch is colouring."
+          },
+          "positive": {
+            "what": "A slice of raw potato with iodine",
+            "why": "It is full of starch and must turn blue-black; if not, the iodine solution has failed."
+          }
+        },
+        "readout": "The share of the cut face that stays blue-black, compared between the two groups.",
+        "ifRight": "The room-temperature apples stain less than the fridge apples.",
+        "ifWrong": "No difference: the apples may already have lost their starch before you bought them, which is itself a result.",
+        "cost": "A few dollars, two weeks."
+      }
+    },
+    {
+      "id": "f-bins",
+      "title": "Bins, and a first rinse of protection",
+      "line": "Bins go from orchard to warehouse, where some loads are showered before storage.",
+      "more": [
+        "A common bin is about 1.2 metres square and 0.64 metres deep, so fruit at the bottom carries the weight of fruit above.",
+        "In some packing houses a truck of bins drives under a drencher, a big shower. It may carry a fungicide, a mould-stopping chemical, such as fludioxonil, thiabendazole or pyrimethanil.",
+        "Some growers also use diphenylamine, an antioxidant, against scald, a browning of the skin that appears in storage."
+      ],
+      "facts": [
+        {
+          "k": "Bin size in one Washington study",
+          "v": "1.2 m x 1.2 m x 0.64 m",
+          "src": [
+            "f-drench"
+          ]
+        },
+        {
+          "k": "When drenching happens",
+          "v": "within a few hours after harvest, where it is used",
+          "src": [
+            "f-drench"
+          ]
+        },
+        {
+          "k": "Why drench water matters",
+          "v": "the shower liquid is recirculated for up to 1,000 bins and can collect dirt and microbes",
+          "src": [
+            "f-drench"
+          ]
+        }
+      ],
+      "src": [
+        "f-drench",
+        "f-ars"
+      ],
+      "links": [
+        "f-store",
+        "o-residues"
+      ]
+    },
+    {
+      "id": "f-store",
+      "title": "Cold, low-oxygen sleep",
+      "line": "A picked apple is still alive and breathing; cold and low oxygen slow that breathing.",
+      "more": [
+        "The apple keeps respiring: it takes in oxygen, burns its own sugars and acids, and gives off carbon dioxide. Cold slows the enzymes that do this.",
+        "In controlled-atmosphere (CA) storage, a sealed cold room is flushed with nitrogen. Oxygen is pushed far below its level in ordinary air, to a few percent, and carbon dioxide is held at a set level.",
+        "Too little oxygen makes cells ferment, and too much carbon dioxide browns them. So every variety has its own recipe."
+      ],
+      "facts": [
+        {
+          "k": "Carbon dioxide given off, autumn apples",
+          "v": "2 to 4 milligrams per kilogram per hour at 0 °C; 15 to 25 at 20 °C",
+          "src": [
+            "f-hb66"
+          ]
+        },
+        {
+          "k": "Ordinary cold storage",
+          "v": "1 to 4 °C, 90% to 95% relative humidity",
+          "src": [
+            "f-hb66"
+          ]
+        },
+        {
+          "k": "Controlled atmosphere, many varieties",
+          "v": "about 1% to 3% oxygen, 0.5% to 3% carbon dioxide, 0 to 2 °C",
+          "src": [
+            "f-hb66"
+          ]
+        },
+        {
+          "k": "Gala, possible months",
+          "v": "2 to 3 in cold air; 5 to 6 in controlled atmosphere",
+          "src": [
+            "f-hb66"
+          ]
+        },
+        {
+          "k": "Fuji, possible months",
+          "v": "4 in cold air; 12 in controlled atmosphere",
+          "src": [
+            "f-hb66"
+          ]
+        },
+        {
+          "k": "A slow start costs time",
+          "v": "1 day at 21 °C before cooling takes 7 to 10 days off a McIntosh's storage life",
+          "src": [
+            "f-hb66"
+          ]
+        }
+      ],
+      "src": [
+        "f-hb66"
+      ],
+      "links": [
+        "f-mcp",
+        "f-ripe",
+        "a-air",
+        "a-lenticels"
+      ],
+      "test": {
+        "hypothesis": "Cold slows respiration, so apples stay firm longer in the fridge than on the counter.",
+        "procedure": "Take 8 apples of one variety from one batch. Put 4 in the fridge and 4 on the counter, each in an open paper bag. Weigh them on day 0 and day 14, then slice and compare crunch without knowing which is which.",
+        "controls": {
+          "untreated": {
+            "what": "2 apples weighed, sliced and tasted on day 0",
+            "why": "The starting point to compare against."
+          },
+          "negative": {
+            "what": "A wet sponge sealed in a jar, kept cold and weighed",
+            "why": "It should not lose weight; if it does, the scale is drifting."
+          },
+          "positive": {
+            "what": "A peeled apple half on the counter",
+            "why": "It must lose water fast; if the scale shows no loss, it cannot detect the change."
+          }
+        },
+        "readout": "Weight lost and a blind crunch ranking.",
+        "ifRight": "Counter apples lose more weight and are ranked softer.",
+        "ifWrong": "No difference: two weeks may be too short for this variety.",
+        "cost": "A few dollars, a kitchen scale, two weeks."
+      }
+    },
+    {
+      "id": "f-mcp",
+      "title": "1-MCP: muffling the ripening signal",
+      "line": "1-MCP sits in the apple's ethylene receptors, so the fruit does not hear the order to ripen.",
+      "more": [
+        "Ethylene is a small gas that apples make and use as a ripening signal. Proteins called receptors on cell membranes sense it and switch on softening and yellowing.",
+        "1-methylcyclopropene (1-MCP) is a gas with a similar shape. It takes ethylene's seat on the receptor. Ripening is slowed and delayed, not stopped for good.",
+        "It is given in a sealed room at parts-per-billion levels. It also quietens some aroma compounds, and it can make fruit more easily hurt by carbon dioxide."
+      ],
+      "facts": [
+        {
+          "k": "Dose for apples",
+          "v": "625 to 1,000 parts per billion in the room air, by country",
+          "src": [
+            "f-hb66"
+          ]
+        },
+        {
+          "k": "Extra firmness in storage",
+          "v": "about 3 to 6 months longer than untreated fruit under controlled atmosphere",
+          "src": [
+            "f-ars"
+          ]
+        },
+        {
+          "k": "US legal limit on residue",
+          "v": "exempt: no numeric limit (tolerance) is set for 1-MCP on fruit and vegetables",
+          "src": [
+            "f-cfr180"
+          ]
+        },
+        {
+          "k": "How long can a shop apple have been stored?",
+          "v": "up to about 11 months after harvest; one Washington study reports 10 to 12",
+          "src": [
+            "f-hb66",
+            "f-pack"
+          ]
+        }
+      ],
+      "src": [
+        "f-hb66",
+        "f-ars",
+        "f-cfr180",
+        "f-pack",
+        "f-mcpq"
+      ],
+      "links": [
+        "f-store",
+        "f-shop"
+      ],
+      "test": {
+        "hypothesis": "Ethylene speeds ripening, and blocking its receptor with 1-MCP delays it.",
+        "procedure": "A laboratory test: split one harvest lot. Treat one group with 1-MCP in a sealed chamber for a day, leave the other untreated, hold both at 20 °C, and measure firmness and ethylene every few days.",
+        "controls": {
+          "untreated": {
+            "what": "Fruit sealed in an identical chamber with plain air",
+            "why": "Shows ripening with the same handling and no gas added."
+          },
+          "negative": {
+            "what": "Chamber with the carrier powder but no 1-MCP",
+            "why": "Shows the powder itself does nothing."
+          },
+          "positive": {
+            "what": "Fruit given extra ethylene",
+            "why": "Must ripen faster; if not, this lot no longer responds and the test says nothing."
+          }
+        },
+        "readout": "Firmness in newtons and ethylene released, over 3 weeks.",
+        "ifRight": "Treated fruit stay firmer and make less ethylene.",
+        "ifWrong": "No difference: the fruit may have started ripening before treatment.",
+        "cost": "University lab equipment (penetrometer, gas chromatograph), about a month."
+      }
+    },
+    {
+      "id": "f-flume",
+      "title": "A ride through water",
+      "line": "Apples float off the bins into moving water, and a sanitiser keeps that water from passing germs around.",
+      "more": [
+        "Apples are tipped into a dump tank and carried along a flume, a water channel.",
+        "Many apples share this water. Packers add a sanitiser, such as chlorine or peracetic acid, which kills microbes by oxidising their molecules.",
+        "Dirt and plant matter use up chlorine, so packers check the level with test strips, titration or automatic dosing."
+      ],
+      "facts": [
+        {
+          "k": "Allowed by US rule",
+          "v": "sodium hypochlorite (chlorine bleach) may be used in produce wash water; this entry sets no number",
+          "src": [
+            "f-cfr173"
+          ]
+        },
+        {
+          "k": "Listeria species on dump tank and flume surfaces",
+          "v": "0.9% of 108 swabs in five Washington packing houses",
+          "src": [
+            "f-pack"
+          ]
+        }
+      ],
+      "src": [
+        "f-pack",
+        "f-cfr173",
+        "f-chem",
+        "f-hb66"
+      ],
+      "links": [
+        "f-brush"
+      ]
+    },
+    {
+      "id": "f-brush",
+      "title": "Spray bars and brushes",
+      "line": "Rolling brushes under spray bars scrub each apple; the brushes need scrubbing too.",
+      "more": [
+        "Out of the flume, apples roll over a bed of spinning brushes while bars spray soap, water and sanitiser from above. Air blowers then dry them.",
+        "Washing and handling disturb the apple's own waxy coat, the cuticle. That is one reason wax is added next.",
+        "Bristles trap wax, fruit bits and moisture, where Listeria, a bacterium that can cause serious illness, may settle. Packers scrub and monitor these surfaces."
+      ],
+      "facts": [
+        {
+          "k": "Listeria species on brushes under spray bars",
+          "v": "0.9% of 227 swabs",
+          "src": [
+            "f-pack"
+          ]
+        },
+        {
+          "k": "Listeria species on polishing brushes at the wax step",
+          "v": "19.6% of 92 swabs. Listeria species is a marker group, not proof of the harmful species",
+          "src": [
+            "f-pack"
+          ]
+        }
+      ],
+      "src": [
+        "f-pack",
+        "f-waxp"
+      ],
+      "links": [
+        "f-flume",
+        "f-wax",
+        "a-cuticle"
+      ]
+    },
+    {
+      "id": "f-wax",
+      "title": "The shine",
+      "line": "Many apples get a thin food-grade wax that slows water loss and adds shine.",
+      "more": [
+        "The wax goes on along the packing line, is spread by polishing brushes and dried in a tunnel. Two common kinds are shellac, a natural resin also called lac-resin, and carnauba, from a Brazilian palm.",
+        "The film slows water and gas moving through the skin. A very tight film can hold in carbon dioxide and make the flesh ferment a little.",
+        "In the US, shops and packers must declare the wax on waxed produce. The apple already makes its own wax; this is a second layer."
+      ],
+      "facts": [
+        {
+          "k": "Main US wax on apples for home sale",
+          "v": "shellac-based, according to a 2019 study",
+          "src": [
+            "f-waxp"
+          ]
+        },
+        {
+          "k": "Carnauba wax",
+          "v": "affirmed as generally recognized as safe (GRAS), including as a surface finish on fresh fruit, at good-practice amounts",
+          "src": [
+            "f-cfr184c"
+          ]
+        },
+        {
+          "k": "Beeswax",
+          "v": "generally recognized as safe as a surface finish; 0.002% or less, as served, in foods not listed by name",
+          "src": [
+            "f-cfr184b"
+          ]
+        },
+        {
+          "k": "Morpholine",
+          "v": "may be used, as a fatty-acid salt, in coatings on fresh fruit and vegetables",
+          "src": [
+            "f-cfr172"
+          ]
+        },
+        {
+          "k": "Required label wording",
+          "v": "for example: coated with food-grade vegetable-, petroleum-, beeswax-, and/or shellac-based wax or resin",
+          "src": [
+            "f-cfr101"
+          ]
+        }
+      ],
+      "src": [
+        "f-waxp",
+        "f-cfr184c",
+        "f-cfr184b",
+        "f-cfr172",
+        "f-cfr101",
+        "f-pack"
+      ],
+      "links": [
+        "a-wax",
+        "a-cuticle",
+        "f-brush",
+        "f-shop"
+      ],
+      "test": {
+        "hypothesis": "A wax coating slows water loss from an apple.",
+        "procedure": "Take matched unwaxed apples. Coat half with a thin layer of melted food-grade beeswax, leaving stem and calyx the same on all. Keep them side by side on a counter and weigh every 3 days for 3 weeks.",
+        "controls": {
+          "untreated": {
+            "what": "Unwaxed apples, not handled",
+            "why": "The normal rate of water loss."
+          },
+          "negative": {
+            "what": "Apples dipped in warm water as warm as the wax and dried",
+            "why": "Shows whether warmth alone changes the skin."
+          },
+          "positive": {
+            "what": "Peeled apples",
+            "why": "Without skin they must lose water much faster, which shows the scale can detect a difference."
+          }
+        },
+        "readout": "Percent weight lost.",
+        "ifRight": "Waxed apples lose less weight.",
+        "ifWrong": "Same loss: the layer may be patchy, or water may be leaving mostly by the stem and calyx.",
+        "cost": "Under 15 dollars, three weeks."
+      }
+    },
+    {
+      "id": "f-sort",
+      "title": "Cameras and invisible light",
+      "line": "Sorting lines look at each apple with cameras, and some shine near-infrared light into it.",
+      "more": [
+        "Cups or rollers turn each apple under cameras that measure size, shape, colour and marks on the skin, and each cup can weigh its fruit.",
+        "Near-infrared (NIR) light is just beyond red. Oxygen-hydrogen and carbon-hydrogen bonds in water and sugar absorb some of it. A model turns the returning light into an estimate of sugar or firmness.",
+        "The estimate has to be checked against cut fruit, and it drifts with variety, season and temperature. Gates then send each apple to its lane."
+      ],
+      "facts": [
+        {
+          "k": "Seen from outside",
+          "v": "size, shape, colour, surface defects",
+          "src": [
+            "f-sort"
+          ]
+        },
+        {
+          "k": "Estimated from light",
+          "v": "soluble solids, dry matter, firmness, maturity",
+          "src": [
+            "f-sort"
+          ]
+        },
+        {
+          "k": "Hidden trouble",
+          "v": "internal browning or watercore may need spectroscopy or X-ray to find",
+          "src": [
+            "f-sort"
+          ]
+        }
+      ],
+      "src": [
+        "f-sort"
+      ],
+      "links": [
+        "f-grade",
+        "f-ripe"
+      ]
+    },
+    {
+      "id": "f-grade",
+      "title": "The grade on paper",
+      "line": "US grades set what may count as Extra Fancy, Fancy or No. 1, and how many misses a lot may have.",
+      "more": [
+        "The United States Department of Agriculture (USDA) writes the standards. Top grades must be mature but not overripe, and free from decay, internal browning and broken skins. Red varieties also need a set share of red.",
+        "Insect marks and disease are looked for too. Apples sold for processing are checked for worm holes. Fruit that misses the fresh grades can go to processing."
+      ],
+      "facts": [
+        {
+          "k": "Misses allowed in a lot, top three grades",
+          "v": "10% may fail; no more than 5% seriously damaged; no more than 1% decay or internal breakdown",
+          "src": [
+            "f-grade"
+          ]
+        },
+        {
+          "k": "Worm holes",
+          "v": "processing grades U.S. No. 1 and No. 2 require freedom from them",
+          "src": [
+            "f-grade"
+          ]
+        },
+        {
+          "k": "Red colour",
+          "v": "tells nothing about ripeness or eating quality",
+          "src": [
+            "f-hb66"
+          ]
+        }
+      ],
+      "src": [
+        "f-grade",
+        "f-hb66"
+      ],
+      "links": [
+        "f-sort",
+        "o-sprays"
+      ]
+    },
+    {
+      "id": "f-truck",
+      "title": "The cold truck",
+      "line": "A refrigerated trailer keeps the apples cold so their breathing stays slow on the road.",
+      "more": [
+        "Packed apples usually travel in cartons of about 40 pounds, stacked on pallets, to a distribution centre and then to shops.",
+        "The trailer has its own small diesel engine that runs a refrigeration unit. It pumps heat out of the box, as a kitchen fridge does.",
+        "If fruit warms while being packed or moved, it can lose firmness. The chain of cold from harvest to home is called the cold chain."
+      ],
+      "facts": [
+        {
+          "k": "Carton",
+          "v": "usually 40 lb (18.2 kg)",
+          "src": [
+            "f-hb66"
+          ]
+        },
+        {
+          "k": "Average truck trip for produce to the Chicago terminal market, 1998",
+          "v": "1,518 miles, all produce, not apples alone",
+          "src": [
+            "f-pirog"
+          ]
+        },
+        {
+          "k": "Produce on one semitrailer, as modelled",
+          "v": "38,000 lb (about 17.2 tonnes)",
+          "src": [
+            "f-pirog"
+          ]
+        }
+      ],
+      "src": [
+        "f-hb66",
+        "f-pirog"
+      ],
+      "links": [
+        "f-fuel",
+        "f-store",
+        "f-shop"
+      ]
+    },
+    {
+      "id": "f-fuel",
+      "title": "How much diesel?",
+      "line": "On our default trip, about 930 litres of diesel move and cool 17.2 tonnes of apples 2,443 kilometres.",
+      "more": [
+        "Two engines burn fuel: the tractor pulls, and the trailer's refrigeration unit cools. Pulling depends on distance and miles per gallon; cooling depends on hours on the road.",
+        "With the defaults: 833 litres to drive and 100 to cool over 38 hours of travel, about 2.5 tonnes of carbon dioxide (CO2), or 0.15 kilograms per kilogram of apples.",
+        "This is a worked estimate, not a measured trip. It counts one way, from warehouse to market, and leaves out orchard, storage electricity and your drive to the shop."
+      ],
+      "facts": [
+        {
+          "k": "Truck fuel economy at 70,000 to 80,000 lb gross weight, 2023",
+          "v": "6.9 miles per US gallon",
+          "src": [
+            "f-atri"
+          ]
+        },
+        {
+          "k": "Average truck speed, 2023",
+          "v": "40.2 miles per hour (64.7 km/h)",
+          "src": [
+            "f-atri"
+          ]
+        },
+        {
+          "k": "Refrigeration unit, holding temperature",
+          "v": "about 0.7 US gallons (2.65 litres) per hour",
+          "src": [
+            "f-nyserda"
+          ]
+        },
+        {
+          "k": "CO2 from burning 1 US gallon of diesel",
+          "v": "10.180 kg",
+          "src": [
+            "f-epa"
+          ]
+        }
+      ],
+      "src": [
+        "f-atri",
+        "f-nyserda",
+        "f-epa",
+        "f-pirog"
+      ],
+      "links": [
+        "f-truck",
+        "m-states"
+      ]
+    },
+    {
+      "id": "f-shop",
+      "title": "On the shelf",
+      "line": "A warm shop display speeds up the ageing of a stored apple.",
+      "more": [
+        "Much fruit is stacked loose on tables without cooling. Warmth speeds breathing and softening, and stacking and handling add bruises.",
+        "The shelf apple may be weeks from the tree or most of a year.",
+        "At home, the fridge is the best way to keep it crisp."
+      ],
+      "facts": [
+        {
+          "k": "Display in US supermarkets",
+          "v": "typically loose stacked fruit, often without refrigeration",
+          "src": [
+            "f-hb66"
+          ]
+        },
+        {
+          "k": "Marketing window from one harvest",
+          "v": "from on-farm sales to 11 months of storage",
+          "src": [
+            "f-hb66"
+          ]
+        }
+      ],
+      "src": [
+        "f-hb66"
+      ],
+      "links": [
+        "f-mcp",
+        "f-store",
+        "f-wax"
+      ]
     }
-   ],
-   "src": [
-    "f-harv"
-   ],
-   "links": [
-    "f-ripe",
-    "f-bins",
-    "a-flesh"
-   ]
-  },
-  {
-   "id": "f-ripe",
-   "title": "Is it ready?",
-   "line": "Growers test starch, firmness and sugar together, because no single test is enough.",
-   "more": [
-    "While an apple grows it stores starch, long chains of glucose. As it ripens, enzymes snip the chains into sugars. The core area and flesh lose their starch in a pattern that differs by variety.",
-    "For the starch-iodine test, a grower cuts an apple across and paints on iodine solution. Where starch remains it turns blue-black. The picture is matched against a chart.",
-    "A penetrometer measures firmness: the push needed to drive a metal plunger into peeled flesh. A refractometer reads soluble solids, mostly sugar, from how much a drop of juice bends light."
-   ],
-   "facts": [
-    {
-     "k": "Starch score, 1 (all starch) to 8 (none)",
-     "v": "3 to 5 for long storage, 6 to 7 to sell fresh (varies by variety and chart)",
-     "src": [
-      "f-umd"
-     ]
-    },
-    {
-     "k": "Firmness at picking",
-     "v": "at least 15 pounds-force to store over 3 months; 13 to 15 for 1 to 2 months",
-     "src": [
-      "f-umd"
-     ]
-    },
-    {
-     "k": "Soluble solids at picking",
-     "v": "about 12% to 14% recommended, varies by variety",
-     "src": [
-      "f-umd"
-     ]
-    },
-    {
-     "k": "Why iodine turns blue",
-     "v": "iodine molecules and iodide ions sit inside the coil of the starch chain and absorb light together",
-     "src": [
-      "f-iod"
-     ]
-    }
-   ],
-   "src": [
-    "f-umd",
-    "f-iod",
-    "f-hb66"
-   ],
-   "links": [
-    "f-pick",
-    "f-store",
-    "a-flesh"
-   ],
-   "test": {
-    "hypothesis": "The starch in an apple's flesh is turned into sugar as it ripens, so a riper apple stains less with iodine.",
-    "procedure": "Buy several firm apples of one variety from one batch. Keep half in the fridge and half at room temperature for two weeks. Cut each across, brush drugstore iodine solution on one face, wait 2 minutes, photograph. An adult handles the iodine; tested apples are thrown away, not eaten or fed to animals.",
-    "controls": {
-     "untreated": {
-      "what": "One apple cut and photographed with no iodine",
-      "why": "Shows what colour the flesh is, including browning, without the stain."
-     },
-     "negative": {
-      "what": "A slice of cucumber with iodine",
-      "why": "It holds very little starch, so a dark stain would mean something other than starch is colouring."
-     },
-     "positive": {
-      "what": "A slice of raw potato with iodine",
-      "why": "It is full of starch and must turn blue-black; if not, the iodine solution has failed."
-     }
-    },
-    "readout": "The share of the cut face that stays blue-black, compared between the two groups.",
-    "ifRight": "The room-temperature apples stain less than the fridge apples.",
-    "ifWrong": "No difference: the apples may already have lost their starch before you bought them, which is itself a result.",
-    "cost": "A few dollars, two weeks."
-   }
-  },
-  {
-   "id": "f-bins",
-   "title": "Bins, and a first rinse of protection",
-   "line": "Bins go from orchard to warehouse, where some loads are showered before storage.",
-   "more": [
-    "A common bin is about 1.2 metres square and 0.64 metres deep, so fruit at the bottom carries the weight of fruit above.",
-    "In some packing houses a truck of bins drives under a drencher, a big shower. It may carry a fungicide, a mould-stopping chemical, such as fludioxonil, thiabendazole or pyrimethanil.",
-    "Some growers also use diphenylamine, an antioxidant, against scald, a browning of the skin that appears in storage."
-   ],
-   "facts": [
-    {
-     "k": "Bin size in one Washington study",
-     "v": "1.2 m x 1.2 m x 0.64 m",
-     "src": [
-      "f-drench"
-     ]
-    },
-    {
-     "k": "When drenching happens",
-     "v": "within a few hours after harvest, where it is used",
-     "src": [
-      "f-drench"
-     ]
-    },
-    {
-     "k": "Why drench water matters",
-     "v": "the shower liquid is recirculated for up to 1,000 bins and can collect dirt and microbes",
-     "src": [
-      "f-drench"
-     ]
-    }
-   ],
-   "src": [
-    "f-drench",
-    "f-ars"
-   ],
-   "links": [
-    "f-store",
-    "o-residues"
-   ]
-  },
-  {
-   "id": "f-store",
-   "title": "Cold, low-oxygen sleep",
-   "line": "A picked apple is still alive and breathing; cold and low oxygen slow that breathing.",
-   "more": [
-    "The apple keeps respiring: it takes in oxygen, burns its own sugars and acids, and gives off carbon dioxide. Cold slows the enzymes that do this.",
-    "In controlled-atmosphere (CA) storage, a sealed cold room is flushed with nitrogen. Oxygen is pushed far below its level in ordinary air, to a few percent, and carbon dioxide is held at a set level.",
-    "Too little oxygen makes cells ferment, and too much carbon dioxide browns them. So every variety has its own recipe."
-   ],
-   "facts": [
-    {
-     "k": "Carbon dioxide given off, autumn apples",
-     "v": "2 to 4 milligrams per kilogram per hour at 0 °C; 15 to 25 at 20 °C",
-     "src": [
-      "f-hb66"
-     ]
-    },
-    {
-     "k": "Ordinary cold storage",
-     "v": "1 to 4 °C, 90% to 95% relative humidity",
-     "src": [
-      "f-hb66"
-     ]
-    },
-    {
-     "k": "Controlled atmosphere, many varieties",
-     "v": "about 1% to 3% oxygen, 0.5% to 3% carbon dioxide, 0 to 2 °C",
-     "src": [
-      "f-hb66"
-     ]
-    },
-    {
-     "k": "Gala, possible months",
-     "v": "2 to 3 in cold air; 5 to 6 in controlled atmosphere",
-     "src": [
-      "f-hb66"
-     ]
-    },
-    {
-     "k": "Fuji, possible months",
-     "v": "4 in cold air; 12 in controlled atmosphere",
-     "src": [
-      "f-hb66"
-     ]
-    },
-    {
-     "k": "A slow start costs time",
-     "v": "1 day at 21 °C before cooling takes 7 to 10 days off a McIntosh's storage life",
-     "src": [
-      "f-hb66"
-     ]
-    }
-   ],
-   "src": [
-    "f-hb66"
-   ],
-   "links": [
-    "f-mcp",
-    "f-ripe",
-    "a-air",
-    "a-lenticels"
-   ],
-   "test": {
-    "hypothesis": "Cold slows respiration, so apples stay firm longer in the fridge than on the counter.",
-    "procedure": "Take 8 apples of one variety from one batch. Put 4 in the fridge and 4 on the counter, each in an open paper bag. Weigh them on day 0 and day 14, then slice and compare crunch without knowing which is which.",
-    "controls": {
-     "untreated": {
-      "what": "2 apples weighed, sliced and tasted on day 0",
-      "why": "The starting point to compare against."
-     },
-     "negative": {
-      "what": "A wet sponge sealed in a jar, kept cold and weighed",
-      "why": "It should not lose weight; if it does, the scale is drifting."
-     },
-     "positive": {
-      "what": "A peeled apple half on the counter",
-      "why": "It must lose water fast; if the scale shows no loss, it cannot detect the change."
-     }
-    },
-    "readout": "Weight lost and a blind crunch ranking.",
-    "ifRight": "Counter apples lose more weight and are ranked softer.",
-    "ifWrong": "No difference: two weeks may be too short for this variety.",
-    "cost": "A few dollars, a kitchen scale, two weeks."
-   }
-  },
-  {
-   "id": "f-mcp",
-   "title": "1-MCP: muffling the ripening signal",
-   "line": "1-MCP sits in the apple's ethylene receptors, so the fruit does not hear the order to ripen.",
-   "more": [
-    "Ethylene is a small gas that apples make and use as a ripening signal. Proteins called receptors on cell membranes sense it and switch on softening and yellowing.",
-    "1-methylcyclopropene (1-MCP) is a gas with a similar shape. It takes ethylene's seat on the receptor. Ripening is slowed and delayed, not stopped for good.",
-    "It is given in a sealed room at parts-per-billion levels. It also quietens some aroma compounds, and it can make fruit more easily hurt by carbon dioxide."
-   ],
-   "facts": [
-    {
-     "k": "Dose for apples",
-     "v": "625 to 1,000 parts per billion in the room air, by country",
-     "src": [
-      "f-hb66"
-     ]
-    },
-    {
-     "k": "Extra firmness in storage",
-     "v": "about 3 to 6 months longer than untreated fruit under controlled atmosphere",
-     "src": [
-      "f-ars"
-     ]
-    },
-    {
-     "k": "US legal limit on residue",
-     "v": "exempt: no numeric limit (tolerance) is set for 1-MCP on fruit and vegetables",
-     "src": [
-      "f-cfr180"
-     ]
-    },
-    {
-     "k": "How long can a shop apple have been stored?",
-     "v": "up to about 11 months after harvest; one Washington study reports 10 to 12",
-     "src": [
-      "f-hb66",
-      "f-pack"
-     ]
-    }
-   ],
-   "src": [
-    "f-hb66",
-    "f-ars",
-    "f-cfr180",
-    "f-pack",
-    "f-mcpq"
-   ],
-   "links": [
-    "f-store",
-    "f-shop"
-   ],
-   "test": {
-    "hypothesis": "Ethylene speeds ripening, and blocking its receptor with 1-MCP delays it.",
-    "procedure": "A laboratory test: split one harvest lot. Treat one group with 1-MCP in a sealed chamber for a day, leave the other untreated, hold both at 20 °C, and measure firmness and ethylene every few days.",
-    "controls": {
-     "untreated": {
-      "what": "Fruit sealed in an identical chamber with plain air",
-      "why": "Shows ripening with the same handling and no gas added."
-     },
-     "negative": {
-      "what": "Chamber with the carrier powder but no 1-MCP",
-      "why": "Shows the powder itself does nothing."
-     },
-     "positive": {
-      "what": "Fruit given extra ethylene",
-      "why": "Must ripen faster; if not, this lot no longer responds and the test says nothing."
-     }
-    },
-    "readout": "Firmness in newtons and ethylene released, over 3 weeks.",
-    "ifRight": "Treated fruit stay firmer and make less ethylene.",
-    "ifWrong": "No difference: the fruit may have started ripening before treatment.",
-    "cost": "University lab equipment (penetrometer, gas chromatograph), about a month."
-   }
-  },
-  {
-   "id": "f-flume",
-   "title": "A ride through water",
-   "line": "Apples float off the bins into moving water, and a sanitiser keeps that water from passing germs around.",
-   "more": [
-    "Apples are tipped into a dump tank and carried along a flume, a water channel.",
-    "Many apples share this water. Packers add a sanitiser, such as chlorine or peracetic acid, which kills microbes by oxidising their molecules.",
-    "Dirt and plant matter use up chlorine, so packers check the level with test strips, titration or automatic dosing."
-   ],
-   "facts": [
-    {
-     "k": "Allowed by US rule",
-     "v": "sodium hypochlorite (chlorine bleach) may be used in produce wash water; this entry sets no number",
-     "src": [
-      "f-cfr173"
-     ]
-    },
-    {
-     "k": "Listeria species on dump tank and flume surfaces",
-     "v": "0.9% of 108 swabs in five Washington packing houses",
-     "src": [
-      "f-pack"
-     ]
-    }
-   ],
-   "src": [
-    "f-pack",
-    "f-cfr173",
-    "f-chem",
-    "f-hb66"
-   ],
-   "links": [
-    "f-brush"
-   ]
-  },
-  {
-   "id": "f-brush",
-   "title": "Spray bars and brushes",
-   "line": "Rolling brushes under spray bars scrub each apple; the brushes need scrubbing too.",
-   "more": [
-    "Out of the flume, apples roll over a bed of spinning brushes while bars spray soap, water and sanitiser from above. Air blowers then dry them.",
-    "Washing and handling disturb the apple's own waxy coat, the cuticle. That is one reason wax is added next.",
-    "Bristles trap wax, fruit bits and moisture, where Listeria, a bacterium that can cause serious illness, may settle. Packers scrub and monitor these surfaces."
-   ],
-   "facts": [
-    {
-     "k": "Listeria species on brushes under spray bars",
-     "v": "0.9% of 227 swabs",
-     "src": [
-      "f-pack"
-     ]
-    },
-    {
-     "k": "Listeria species on polishing brushes at the wax step",
-     "v": "19.6% of 92 swabs. Listeria species is a marker group, not proof of the harmful species",
-     "src": [
-      "f-pack"
-     ]
-    }
-   ],
-   "src": [
-    "f-pack",
-    "f-waxp"
-   ],
-   "links": [
-    "f-flume",
-    "f-wax",
-    "a-cuticle"
-   ]
-  },
-  {
-   "id": "f-wax",
-   "title": "The shine",
-   "line": "Many apples get a thin food-grade wax that slows water loss and adds shine.",
-   "more": [
-    "The wax goes on along the packing line, is spread by polishing brushes and dried in a tunnel. Two common kinds are shellac, a natural resin also called lac-resin, and carnauba, from a Brazilian palm.",
-    "The film slows water and gas moving through the skin. A very tight film can hold in carbon dioxide and make the flesh ferment a little.",
-    "In the US, shops and packers must declare the wax on waxed produce. The apple already makes its own wax; this is a second layer."
-   ],
-   "facts": [
-    {
-     "k": "Main US wax on apples for home sale",
-     "v": "shellac-based, according to a 2019 study",
-     "src": [
-      "f-waxp"
-     ]
-    },
-    {
-     "k": "Carnauba wax",
-     "v": "affirmed as generally recognized as safe (GRAS), including as a surface finish on fresh fruit, at good-practice amounts",
-     "src": [
-      "f-cfr184c"
-     ]
-    },
-    {
-     "k": "Beeswax",
-     "v": "generally recognized as safe as a surface finish; 0.002% or less, as served, in foods not listed by name",
-     "src": [
-      "f-cfr184b"
-     ]
-    },
-    {
-     "k": "Morpholine",
-     "v": "may be used, as a fatty-acid salt, in coatings on fresh fruit and vegetables",
-     "src": [
-      "f-cfr172"
-     ]
-    },
-    {
-     "k": "Required label wording",
-     "v": "for example: coated with food-grade vegetable-, petroleum-, beeswax-, and/or shellac-based wax or resin",
-     "src": [
-      "f-cfr101"
-     ]
-    }
-   ],
-   "src": [
-    "f-waxp",
-    "f-cfr184c",
-    "f-cfr184b",
-    "f-cfr172",
-    "f-cfr101",
-    "f-pack"
-   ],
-   "links": [
-    "a-wax",
-    "a-cuticle",
-    "f-brush",
-    "f-shop"
-   ],
-   "test": {
-    "hypothesis": "A wax coating slows water loss from an apple.",
-    "procedure": "Take matched unwaxed apples. Coat half with a thin layer of melted food-grade beeswax, leaving stem and calyx the same on all. Keep them side by side on a counter and weigh every 3 days for 3 weeks.",
-    "controls": {
-     "untreated": {
-      "what": "Unwaxed apples, not handled",
-      "why": "The normal rate of water loss."
-     },
-     "negative": {
-      "what": "Apples dipped in warm water as warm as the wax and dried",
-      "why": "Shows whether warmth alone changes the skin."
-     },
-     "positive": {
-      "what": "Peeled apples",
-      "why": "Without skin they must lose water much faster, which shows the scale can detect a difference."
-     }
-    },
-    "readout": "Percent weight lost.",
-    "ifRight": "Waxed apples lose less weight.",
-    "ifWrong": "Same loss: the layer may be patchy, or water may be leaving mostly by the stem and calyx.",
-    "cost": "Under 15 dollars, three weeks."
-   }
-  },
-  {
-   "id": "f-sort",
-   "title": "Cameras and invisible light",
-   "line": "Sorting lines look at each apple with cameras, and some shine near-infrared light into it.",
-   "more": [
-    "Cups or rollers turn each apple under cameras that measure size, shape, colour and marks on the skin, and each cup can weigh its fruit.",
-    "Near-infrared (NIR) light is just beyond red. Oxygen-hydrogen and carbon-hydrogen bonds in water and sugar absorb some of it. A model turns the returning light into an estimate of sugar or firmness.",
-    "The estimate has to be checked against cut fruit, and it drifts with variety, season and temperature. Gates then send each apple to its lane."
-   ],
-   "facts": [
-    {
-     "k": "Seen from outside",
-     "v": "size, shape, colour, surface defects",
-     "src": [
-      "f-sort"
-     ]
-    },
-    {
-     "k": "Estimated from light",
-     "v": "soluble solids, dry matter, firmness, maturity",
-     "src": [
-      "f-sort"
-     ]
-    },
-    {
-     "k": "Hidden trouble",
-     "v": "internal browning or watercore may need spectroscopy or X-ray to find",
-     "src": [
-      "f-sort"
-     ]
-    }
-   ],
-   "src": [
-    "f-sort"
-   ],
-   "links": [
-    "f-grade",
-    "f-ripe"
-   ]
-  },
-  {
-   "id": "f-grade",
-   "title": "The grade on paper",
-   "line": "US grades set what may count as Extra Fancy, Fancy or No. 1, and how many misses a lot may have.",
-   "more": [
-    "The United States Department of Agriculture (USDA) writes the standards. Top grades must be mature but not overripe, and free from decay, internal browning and broken skins. Red varieties also need a set share of red.",
-    "Insect marks and disease are looked for too. Apples sold for processing are checked for worm holes. Fruit that misses the fresh grades can go to processing."
-   ],
-   "facts": [
-    {
-     "k": "Misses allowed in a lot, top three grades",
-     "v": "10% may fail; no more than 5% seriously damaged; no more than 1% decay or internal breakdown",
-     "src": [
-      "f-grade"
-     ]
-    },
-    {
-     "k": "Worm holes",
-     "v": "processing grades U.S. No. 1 and No. 2 require freedom from them",
-     "src": [
-      "f-grade"
-     ]
-    },
-    {
-     "k": "Red colour",
-     "v": "tells nothing about ripeness or eating quality",
-     "src": [
-      "f-hb66"
-     ]
-    }
-   ],
-   "src": [
-    "f-grade",
-    "f-hb66"
-   ],
-   "links": [
-    "f-sort",
-    "o-sprays"
-   ]
-  },
-  {
-   "id": "f-truck",
-   "title": "The cold truck",
-   "line": "A refrigerated trailer keeps the apples cold so their breathing stays slow on the road.",
-   "more": [
-    "Packed apples usually travel in cartons of about 40 pounds, stacked on pallets, to a distribution centre and then to shops.",
-    "The trailer has its own small diesel engine that runs a refrigeration unit. It pumps heat out of the box, as a kitchen fridge does.",
-    "If fruit warms while being packed or moved, it can lose firmness. The chain of cold from harvest to home is called the cold chain."
-   ],
-   "facts": [
-    {
-     "k": "Carton",
-     "v": "usually 40 lb (18.2 kg)",
-     "src": [
-      "f-hb66"
-     ]
-    },
-    {
-     "k": "Average truck trip for produce to the Chicago terminal market, 1998",
-     "v": "1,518 miles, all produce, not apples alone",
-     "src": [
-      "f-pirog"
-     ]
-    },
-    {
-     "k": "Produce on one semitrailer, as modelled",
-     "v": "38,000 lb (about 17.2 tonnes)",
-     "src": [
-      "f-pirog"
-     ]
-    }
-   ],
-   "src": [
-    "f-hb66",
-    "f-pirog"
-   ],
-   "links": [
-    "f-fuel",
-    "f-store",
-    "f-shop"
-   ]
-  },
-  {
-   "id": "f-fuel",
-   "title": "How much diesel?",
-   "line": "On our default trip, about 930 litres of diesel move and cool 17.2 tonnes of apples 2,443 kilometres.",
-   "more": [
-    "Two engines burn fuel: the tractor pulls, and the trailer's refrigeration unit cools. Pulling depends on distance and miles per gallon; cooling depends on hours on the road.",
-    "With the defaults: 833 litres to drive and 100 to cool over 38 hours of travel, about 2.5 tonnes of carbon dioxide (CO2), or 0.15 kilograms per kilogram of apples.",
-    "This is a worked estimate, not a measured trip. It counts one way, from warehouse to market, and leaves out orchard, storage electricity and your drive to the shop."
-   ],
-   "facts": [
-    {
-     "k": "Truck fuel economy at 70,000 to 80,000 lb gross weight, 2023",
-     "v": "6.9 miles per US gallon",
-     "src": [
-      "f-atri"
-     ]
-    },
-    {
-     "k": "Average truck speed, 2023",
-     "v": "40.2 miles per hour (64.7 km/h)",
-     "src": [
-      "f-atri"
-     ]
-    },
-    {
-     "k": "Refrigeration unit, holding temperature",
-     "v": "about 0.7 US gallons (2.65 litres) per hour",
-     "src": [
-      "f-nyserda"
-     ]
-    },
-    {
-     "k": "CO2 from burning 1 US gallon of diesel",
-     "v": "10.180 kg",
-     "src": [
-      "f-epa"
-     ]
-    }
-   ],
-   "src": [
-    "f-atri",
-    "f-nyserda",
-    "f-epa",
-    "f-pirog"
-   ],
-   "links": [
-    "f-truck",
-    "m-states"
-   ]
-  },
-  {
-   "id": "f-shop",
-   "title": "On the shelf",
-   "line": "A warm shop display speeds up the ageing of a stored apple.",
-   "more": [
-    "Much fruit is stacked loose on tables without cooling. Warmth speeds breathing and softening, and stacking and handling add bruises.",
-    "The shelf apple may be weeks from the tree or most of a year.",
-    "At home, the fridge is the best way to keep it crisp."
-   ],
-   "facts": [
-    {
-     "k": "Display in US supermarkets",
-     "v": "typically loose stacked fruit, often without refrigeration",
-     "src": [
-      "f-hb66"
-     ]
-    },
-    {
-     "k": "Marketing window from one harvest",
-     "v": "from on-farm sales to 11 months of storage",
-     "src": [
-      "f-hb66"
-     ]
-    }
-   ],
-   "src": [
-    "f-hb66"
-   ],
-   "links": [
-    "f-mcp",
-    "f-store",
-    "f-wax"
-   ]
-  }
- ],
- "steps": [
-  {
-   "id": "pick",
-   "title": "Harvest",
-   "line": "Picked by hand when tests say ready.",
-   "card": "f-pick",
-   "days": "a picking window of about 10 to 14 days"
-  },
-  {
-   "id": "ripe",
-   "title": "Maturity check",
-   "line": "Starch, firmness and sugar on sample fruit.",
-   "card": "f-ripe",
-   "days": "weekly from 4 to 5 weeks before expected harvest"
-  },
-  {
-   "id": "bins",
-   "title": "Into bins",
-   "line": "Carried to the warehouse; some loads drenched.",
-   "card": "f-bins",
-   "days": "drench, if used, within hours"
-  },
-  {
-   "id": "store",
-   "title": "Cold storage",
-   "line": "Cold air, or a low-oxygen room, sometimes with 1-MCP.",
-   "card": "f-store",
-   "days": "days to about 11 months"
-  },
-  {
-   "id": "flume",
-   "title": "Water flume",
-   "line": "Floated in sanitised water.",
-   "card": "f-flume",
-   "days": "not stated in our sources"
-  },
-  {
-   "id": "brush",
-   "title": "Wash and brush",
-   "line": "Spray bars, brushes, dryers.",
-   "card": "f-brush",
-   "days": "not stated in our sources"
-  },
-  {
-   "id": "wax",
-   "title": "Wax",
-   "line": "A thin food-grade coat, then a drying tunnel.",
-   "card": "f-wax",
-   "days": "not stated in our sources"
-  },
-  {
-   "id": "sort",
-   "title": "Sort and grade",
-   "line": "Cameras, near-infrared light, USDA grades.",
-   "card": "f-sort",
-   "days": "not stated in our sources"
-  },
-  {
-   "id": "truck",
-   "title": "Cold truck",
-   "line": "Cartons in a refrigerated trailer to a distribution centre.",
-   "card": "f-truck",
-   "days": "about 38 hours of travel on our default trip"
-  },
-  {
-   "id": "shop",
-   "title": "Shop shelf",
-   "line": "On display, then home.",
-   "card": "f-shop",
-   "days": "not stated in our sources"
-  }
- ],
- "truck": {
-  "inputs": [
-   {
-    "id": "distance_km",
-    "label": "One-way distance",
-    "value": 2443,
-    "unit": "km",
-    "min": 50,
-    "max": 5000,
-    "src": [
-     "f-pirog"
-    ]
-   },
-   {
-    "id": "load_t",
-    "label": "Apples on the truck",
-    "value": 17.2,
-    "unit": "tonnes",
-    "min": 1,
-    "max": 20,
-    "src": [
-     "f-pirog"
-    ]
-   },
-   {
-    "id": "mpg",
-    "label": "Truck fuel economy",
-    "value": 6.9,
-    "unit": "miles per US gallon",
-    "min": 5,
-    "max": 8,
-    "src": [
-     "f-atri"
-    ]
-   },
-   {
-    "id": "reefer_lph",
-    "label": "Refrigeration unit fuel",
-    "value": 2.65,
-    "unit": "litres per hour",
-    "min": 1.5,
-    "max": 5.3,
-    "src": [
-     "f-nyserda"
-    ]
-   },
-   {
-    "id": "speed_kmh",
-    "label": "Average moving speed, traffic included",
-    "value": 64.7,
-    "unit": "km per hour",
-    "min": 40,
-    "max": 100,
-    "src": [
-     "f-atri"
-    ]
-   },
-   {
-    "id": "co2_kg_per_l",
-    "label": "CO2 per litre of diesel",
-    "value": 2.689,
-    "unit": "kg",
-    "min": 2.689,
-    "max": 2.689,
-    "src": [
-     "f-epa"
-    ]
-   }
   ],
-  "formula": "Driving fuel plus cooling fuel. litres = distance_km / 1.609344 / mpg x 3.785411784 + distance_km / speed_kmh x reefer_lph. CO2 in kg = litres x co2_kg_per_l. Per kg of apples = CO2 / (load_t x 1000).",
-  "assumptions": [
-   {
-    "a": "The trip is 1,518 miles, a 1998 average for all produce trucked to Chicago.",
-    "alternative": "A nearby orchard, 160 km away.",
-    "effect": "Diesel falls from about 933 to about 61 litres for the same load."
-   },
-   {
-    "a": "The empty or reloaded trip back is not counted.",
-    "alternative": "The truck drives the same distance back empty, using no more fuel per mile than when loaded.",
-    "effect": "Adds up to about 833 litres of driving fuel, giving at most about 1766."
-   },
-   {
-    "a": "6.9 miles per gallon, the 2023 industry figure for 70,000 to 80,000 lb. We assume truck plus this load falls in that class.",
-    "alternative": "6.1 miles per gallon, as used in the 2001 food-miles study.",
-    "effect": "About 1042 litres."
-   },
-   {
-    "a": "The cooling unit burns 0.7 gallons an hour, a figure for holding frozen-food temperatures; apples are held warmer.",
-    "alternative": "0.4 gallons an hour (low end in the same report).",
-    "effect": "About 890 litres."
-   },
-   {
-    "a": "The cooling unit runs only while the truck is moving at the average speed.",
-    "alternative": "It also runs through 20 extra hours of loading and driver rest.",
-    "effect": "Adds about 53 litres."
-   },
-   {
-    "a": "The truck carries 17.2 tonnes of apples.",
-    "alternative": "Half a load, with the same fuel per mile (a simplification).",
-    "effect": "CO2 per kilogram of apples roughly doubles, from 0.15 to 0.29 kg."
-   }
+  "steps": [
+    {
+      "id": "pick",
+      "title": "Harvest",
+      "line": "Picked by hand when tests say ready.",
+      "card": "f-pick",
+      "days": "a picking window of about 10 to 14 days"
+    },
+    {
+      "id": "ripe",
+      "title": "Maturity check",
+      "line": "Starch, firmness and sugar on sample fruit.",
+      "card": "f-ripe",
+      "days": "weekly from 4 to 5 weeks before expected harvest"
+    },
+    {
+      "id": "bins",
+      "title": "Into bins",
+      "line": "Carried to the warehouse; some loads drenched.",
+      "card": "f-bins",
+      "days": "drench, if used, within hours"
+    },
+    {
+      "id": "store",
+      "title": "Cold storage",
+      "line": "Cold air, or a low-oxygen room, sometimes with 1-MCP.",
+      "card": "f-store",
+      "days": "days to about 11 months"
+    },
+    {
+      "id": "flume",
+      "title": "Water flume",
+      "line": "Floated in sanitised water.",
+      "card": "f-flume",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "brush",
+      "title": "Wash and brush",
+      "line": "Spray bars, brushes, dryers.",
+      "card": "f-brush",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "wax",
+      "title": "Wax",
+      "line": "A thin food-grade coat, then a drying tunnel.",
+      "card": "f-wax",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "sort",
+      "title": "Sort and grade",
+      "line": "Cameras, near-infrared light, USDA grades.",
+      "card": "f-sort",
+      "days": "not stated in our sources"
+    },
+    {
+      "id": "truck",
+      "title": "Cold truck",
+      "line": "Cartons in a refrigerated trailer to a distribution centre.",
+      "card": "f-truck",
+      "days": "about 38 hours of travel on our default trip"
+    },
+    {
+      "id": "shop",
+      "title": "Shop shelf",
+      "line": "On display, then home.",
+      "card": "f-shop",
+      "days": "not stated in our sources"
+    }
+  ],
+  "truck": {
+    "inputs": [
+      {
+        "id": "distance_km",
+        "label": "One-way distance",
+        "value": 2443,
+        "unit": "km",
+        "min": 50,
+        "max": 5000,
+        "src": [
+          "f-pirog"
+        ]
+      },
+      {
+        "id": "load_t",
+        "label": "Apples on the truck",
+        "value": 17.2,
+        "unit": "tonnes",
+        "min": 1,
+        "max": 20,
+        "src": [
+          "f-pirog"
+        ]
+      },
+      {
+        "id": "mpg",
+        "label": "Truck fuel economy",
+        "value": 6.9,
+        "unit": "miles per US gallon",
+        "min": 5,
+        "max": 8,
+        "src": [
+          "f-atri"
+        ]
+      },
+      {
+        "id": "reefer_lph",
+        "label": "Refrigeration unit fuel",
+        "value": 2.65,
+        "unit": "litres per hour",
+        "min": 1.5,
+        "max": 5.3,
+        "src": [
+          "f-nyserda"
+        ]
+      },
+      {
+        "id": "speed_kmh",
+        "label": "Average moving speed, traffic included",
+        "value": 64.7,
+        "unit": "km per hour",
+        "min": 40,
+        "max": 100,
+        "src": [
+          "f-atri"
+        ]
+      },
+      {
+        "id": "co2_kg_per_l",
+        "label": "CO2 per litre of diesel",
+        "value": 2.689,
+        "unit": "kg",
+        "min": 2.689,
+        "max": 2.689,
+        "src": [
+          "f-epa"
+        ]
+      }
+    ],
+    "formula": "Driving fuel plus cooling fuel. litres = distance_km / 1.609344 / mpg x 3.785411784 + distance_km / speed_kmh x reefer_lph. CO2 in kg = litres x co2_kg_per_l. Per kg of apples = CO2 / (load_t x 1000).",
+    "assumptions": [
+      {
+        "a": "The trip is 1,518 miles, a 1998 average for all produce trucked to Chicago.",
+        "alternative": "A nearby orchard, 160 km away.",
+        "effect": "Diesel falls from about 933 to about 61 litres for the same load."
+      },
+      {
+        "a": "The empty or reloaded trip back is not counted.",
+        "alternative": "The truck drives the same distance back empty, using no more fuel per mile than when loaded.",
+        "effect": "Adds up to about 833 litres of driving fuel, giving at most about 1766."
+      },
+      {
+        "a": "6.9 miles per gallon, the 2023 industry figure for 70,000 to 80,000 lb. We assume truck plus this load falls in that class.",
+        "alternative": "6.1 miles per gallon, as used in the 2001 food-miles study.",
+        "effect": "About 1042 litres."
+      },
+      {
+        "a": "The cooling unit burns 0.7 gallons an hour, a figure for holding frozen-food temperatures; apples are held warmer.",
+        "alternative": "0.4 gallons an hour (low end in the same report).",
+        "effect": "About 890 litres."
+      },
+      {
+        "a": "The cooling unit runs only while the truck is moving at the average speed.",
+        "alternative": "It also runs through 20 extra hours of loading and driver rest.",
+        "effect": "Adds about 53 litres."
+      },
+      {
+        "a": "The truck carries 17.2 tonnes of apples.",
+        "alternative": "Half a load, with the same fuel per mile (a simplification).",
+        "effect": "CO2 per kilogram of apples roughly doubles, from 0.15 to 0.29 kg."
+      }
+    ]
+  },
+  "terms": {
+    "bin": "A large box, about a metre across, that carries picked fruit.",
+    "penetrometer": "A hand tool that measures the force needed to push a small plunger into fruit flesh.",
+    "refractometer": "A small device that reads dissolved sugar from how much juice bends light.",
+    "soluble solids": "Everything dissolved in the juice, mostly sugars, given as a percentage.",
+    "starch": "Long chains of glucose that a plant stores as food.",
+    "fungicide": "A substance that stops moulds from growing.",
+    "respiring": "Using oxygen to release energy from sugars, giving off carbon dioxide and water.",
+    "controlled-atmosphere": "A sealed cold room where oxygen and carbon dioxide are held at chosen levels.",
+    "Ethylene": "A small gas, two carbon atoms joined by a double bond, that plants use as a ripening signal.",
+    "receptors": "Proteins that catch a particular molecule and pass its message into the cell.",
+    "flume": "A channel of moving water that carries the fruit.",
+    "peracetic acid": "A sanitiser related to vinegar, with one extra oxygen atom that makes it oxidising.",
+    "cuticle": "The thin waxy film the apple itself makes over its skin.",
+    "Listeria": "A group of soil and water bacteria; one species can cause serious illness.",
+    "shellac": "A natural resin used in food waxes, also called lac-resin on labels.",
+    "Near-infrared": "Light with a slightly longer wavelength than red, which eyes cannot see.",
+    "watercore": "Patches where the air spaces in the flesh fill with sugary liquid and look glassy.",
+    "cold chain": "Keeping food cold at every step from harvest to home.",
+    "USDA": "the United States Department of Agriculture, the federal agency that publishes food, crop and pesticide data",
+    "CO2": "carbon dioxide, the gas that fuel burning releases; here, the climate gas counted per litre of diesel",
+    "PMC9784209": "PubMed Central paper 9784209: a free full-text copy of this research article, found by its number",
+    "PMC13511900": "PubMed Central paper 13511900: a free full-text copy of this research article, found by its number",
+    "PMC11693708": "PubMed Central paper 11693708: a free full-text copy of this research article, found by its number",
+    "PMC8091025": "PubMed Central paper 8091025: a free full-text copy of this research article, found by its number",
+    "PMC6704171": "PubMed Central paper 6704171: a free full-text copy of this research article, found by its number",
+    "PMC13606810": "PubMed Central paper 13606810: a free full-text copy of this research article, found by its number"
+  },
+  "sources": {
+    "f-umd": {
+      "label": "Farcuh 2021, How can growers determine apple fruit maturity and optimal harvest dates? University of Maryland Extension FS-1180",
+      "href": "https://extension.umd.edu/sites/extension.umd.edu/files/publications/91.%20Apple_fruit_maturity_FS-1180.pdf",
+      "type": "extension",
+      "year": 2021,
+      "read": "FULL",
+      "quote": "No single maturity index alone can explain true maturity"
+    },
+    "f-iod": {
+      "label": "Pesek et al. 2022, On the origin of the blue color in the iodine/iodide/starch supramolecular complex, Molecules",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9784209/",
+      "type": "paper",
+      "year": 2022,
+      "read": "ABSTRACT",
+      "quote": "a mixture of I2 molecules and iodide anions reside there and are responsible for the intense charge-transfer bands"
+    },
+    "f-harv": {
+      "label": "Li et al. 2026, Damage-safety trade-offs in the transition of apple harvesting methods, Foods (review)",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13511900/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "apples destined for the fresh market are still picked almost entirely by hand"
+    },
+    "f-hb66": {
+      "label": "Watkins, Kupferman and Rosenberger, Apple; and Watkins, 1-Methylcyclopropene; USDA Agriculture Handbook 66 (revised 2016)",
+      "href": "https://www.ars.usda.gov/arsuserfiles/oc/np/commercialstorage/commercialstorage.pdf",
+      "type": "agency",
+      "year": 2016,
+      "read": "PART",
+      "quote": "marketing across the globe after 11 months of storage"
+    },
+    "f-mcpq": {
+      "label": "Watkins, 1-Methylcyclopropene (1-MCP), in USDA Agriculture Handbook 66 (revised 2016)",
+      "href": "https://www.ars.usda.gov/arsuserfiles/oc/np/commercialstorage/commercialstorage.pdf",
+      "type": "agency",
+      "year": 2016,
+      "read": "PART",
+      "quote": "by competitively binding to ethylene receptors"
+    },
+    "f-ars": {
+      "label": "USDA Agricultural Research Service 2007, ARS studied gas helps apples stay crisp",
+      "href": "https://www.ars.usda.gov/news-events/news/research-news/2007/ars-studied-gas-helps-apples-stay-crisp/",
+      "type": "agency",
+      "year": 2007,
+      "read": "FULL",
+      "quote": "1-MCP-treated apples generally stayed firm for three to six months longer than untreated controls in CA-storage conditions."
+    },
+    "f-drench": {
+      "label": "Amiri et al. 2024, Efficiency of a non-recycling postharvest fungicide drencher, Frontiers in Microbiology",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11693708/",
+      "type": "paper",
+      "year": 2024,
+      "read": "PART",
+      "quote": "the fungicide solution in the drencher is collected and recirculated to treat up to 1,000 bins of fruit"
+    },
+    "f-pack": {
+      "label": "Ruiz-Llacsahuanga et al. 2021, Prevalence of Listeria species on food contact surfaces in Washington State apple packinghouses, Applied and Environmental Microbiology",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8091025/",
+      "type": "paper",
+      "year": 2021,
+      "read": "PART",
+      "quote": "These sanitizers ensure the adequate microbial quality of wash water and reduce the likelihood of cross-contamination"
+    },
+    "f-chem": {
+      "label": "Ruiz-Llacsahuanga et al. 2021, same study: how sanitiser levels were watched",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8091025/",
+      "type": "paper",
+      "year": 2021,
+      "read": "PART",
+      "quote": "used test strips or titration kits to monitor the concentration of these sanitizers"
+    },
+    "f-waxp": {
+      "label": "Macarisin et al. 2019, Survival of Listeria monocytogenes on whole apples as affected by cultivar and wax coating, Scientific Reports",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6704171/",
+      "type": "paper",
+      "year": 2019,
+      "read": "PART",
+      "quote": "In the United States, shellac-based waxes are primarily used for coating apples intended for the domestic market"
+    },
+    "f-cfr173": {
+      "label": "21 CFR 173.315, Chemicals used in washing or to assist in the peeling of fruits and vegetables",
+      "href": "https://www.ecfr.gov/current/title-21/section-173.315",
+      "type": "regulation",
+      "year": 2026,
+      "read": "PART",
+      "quote": "May be used in the washing or to assist in the lye peeling of fruits and vegetables."
+    },
+    "f-cfr172": {
+      "label": "21 CFR 172.235, Morpholine",
+      "href": "https://www.ecfr.gov/current/title-21/section-172.235",
+      "type": "regulation",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "as a component of protective coatings applied to fresh fruits and vegetables"
+    },
+    "f-cfr184c": {
+      "label": "21 CFR 184.1978, Carnauba wax",
+      "href": "https://www.ecfr.gov/current/title-21/section-184.1978",
+      "type": "regulation",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "fresh fruits and fruit juices as defined in"
+    },
+    "f-cfr184b": {
+      "label": "21 CFR 184.1973, Beeswax",
+      "href": "https://www.ecfr.gov/current/title-21/section-184.1973",
+      "type": "regulation",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "0.002 percent or less for all other food categories."
+    },
+    "f-cfr101": {
+      "label": "21 CFR 101.4(b)(22), Wax and resin ingredients on fresh produce",
+      "href": "https://www.ecfr.gov/current/title-21/section-101.4",
+      "type": "regulation",
+      "year": 2026,
+      "read": "PART",
+      "quote": "Wax and resin ingredients on fresh produce when such produce is held for retail sale"
+    },
+    "f-cfr180": {
+      "label": "40 CFR 180.1220, 1-Methylcyclopropene; exemption from the requirement of a tolerance",
+      "href": "https://www.ecfr.gov/current/title-40/section-180.1220",
+      "type": "regulation",
+      "year": 2026,
+      "read": "FULL",
+      "quote": "An exemption from the requirement of a tolerance is established for residues of the 1-Methylcyclopropene in or on fruits and vegetables"
+    },
+    "f-grade": {
+      "label": "7 CFR 51 subpart, United States Standards for Grades of Apples (and Apples for Processing)",
+      "href": "https://www.ecfr.gov/current/title-7/part-51",
+      "type": "regulation",
+      "year": 2026,
+      "read": "PART",
+      "quote": "10 percent of the apples in any lot may fail to meet the requirements of the grade"
+    },
+    "f-sort": {
+      "label": "Hu et al. 2026, Postharvest fruit grading technologies and equipment: a review, Foods",
+      "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13606810/",
+      "type": "paper",
+      "year": 2026,
+      "read": "PART",
+      "quote": "model performance is readily affected by cultivar, origin, season, temperature, peel characteristics, and measurement position."
+    },
+    "f-pirog": {
+      "label": "Pirog et al. 2001, Food, fuel, and freeways, Leopold Center for Sustainable Agriculture (Iowa State University repository copy)",
+      "href": "https://dr.lib.iastate.edu/entities/publication/51ef6421-3062-487f-af1a-29125328f7a5",
+      "type": "extension",
+      "year": 2001,
+      "read": "PART",
+      "quote": "total produce weight per truck of 38,000 pounds"
+    },
+    "f-atri": {
+      "label": "American Transportation Research Institute 2024, An analysis of the operational costs of trucking: 2024 update (2023 data)",
+      "href": "https://truckingresearch.org/wp-content/uploads/2024/06/ATRI-Operational-Cost-of-Trucking-06-2024.pdf",
+      "type": "dataset",
+      "year": 2024,
+      "read": "PART",
+      "quote": "The 2023 average speed was 40.20 miles per hour (MPH)"
+    },
+    "f-nyserda": {
+      "label": "New York State Energy Research and Development Authority 2005, Electric-powered trailer refrigeration unit: market study and technology assessment",
+      "href": "https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Publications/Research/Transportation/electric-powered-trailer-refrigeration.pdf",
+      "type": "agency",
+      "year": 2005,
+      "read": "PART",
+      "quote": "Diesel TRUs use, on average, 0.7-0.9 gallons of diesel fuel per hour"
+    },
+    "f-epa": {
+      "label": "United States Environmental Protection Agency, Greenhouse gas equivalencies calculator: calculations and references",
+      "href": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references",
+      "type": "agency",
+      "year": 2026,
+      "read": "PART",
+      "quote": "10,180 grams of CO 2 /gallon of diesel"
+    }
+  },
+  "unknown": [
+    "How long apples wait at a distribution centre or on a shop shelf: no source found.",
+    "How old a particular shop apple is, and what share of apples get 1-MCP or each wax: no figure found.",
+    "How much sanitiser packing houses actually run, measured beside the legal limit: not read from a primary source. The same for chlorine and peracetic acid limits in their own rules.",
+    "The weight of a filled bin and the hand motion pickers are taught: no source read.",
+    "A trip distance for apples alone: the default is a 1998 average for all produce.",
+    "Fuel burned by a cooling unit set to apple temperature: the figure used is for frozen loads.",
+    "Flies or worms found at packing: the grade rules name insect damage and worm holes, but no rate at packing houses was found."
+  ],
+  "ledger": [
+    {
+      "kind": "papers",
+      "status": "read",
+      "note": "Europe PMC open-access searches: maturity, packing line and Listeria, 1-MCP, sorting, wax, iodine-starch"
+    },
+    {
+      "kind": "preprints",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "theses",
+      "status": "found, not opened",
+      "note": "Washington State University theses on chlorine and peracetic acid in dump tanks: https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Evaluation-of-chlorine-and-peroxyacetic-acid/99901220324501842"
+    },
+    {
+      "kind": "patents",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "regulator",
+      "status": "read",
+      "note": "eCFR 7 CFR 51, 21 CFR 101, 172, 173, 184, 40 CFR 180; EPA; USDA ARS and Handbook 66"
+    },
+    {
+      "kind": "extension",
+      "status": "read",
+      "note": "University of Maryland FS-1180; Leopold Center food-miles report"
+    },
+    {
+      "kind": "datasets",
+      "status": "read",
+      "note": "ATRI truck operating costs, 2024 update"
+    },
+    {
+      "kind": "trade press",
+      "status": "found, not opened",
+      "note": "Reefer and truck fuel-economy articles; https://www.ttnews.com/articles/reefer-diesel-double-whammy"
+    },
+    {
+      "kind": "company pages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "other languages",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "talks and video",
+      "status": "not searched",
+      "note": ""
+    },
+    {
+      "kind": "forums",
+      "status": "not searched",
+      "note": ""
+    }
   ]
- },
- "terms": {
-  "bin": "A large box, about a metre across, that carries picked fruit.",
-  "penetrometer": "A hand tool that measures the force needed to push a small plunger into fruit flesh.",
-  "refractometer": "A small device that reads dissolved sugar from how much juice bends light.",
-  "soluble solids": "Everything dissolved in the juice, mostly sugars, given as a percentage.",
-  "starch": "Long chains of glucose that a plant stores as food.",
-  "fungicide": "A substance that stops moulds from growing.",
-  "respiring": "Using oxygen to release energy from sugars, giving off carbon dioxide and water.",
-  "controlled-atmosphere": "A sealed cold room where oxygen and carbon dioxide are held at chosen levels.",
-  "Ethylene": "A small gas, two carbon atoms joined by a double bond, that plants use as a ripening signal.",
-  "receptors": "Proteins that catch a particular molecule and pass its message into the cell.",
-  "flume": "A channel of moving water that carries the fruit.",
-  "peracetic acid": "A sanitiser related to vinegar, with one extra oxygen atom that makes it oxidising.",
-  "cuticle": "The thin waxy film the apple itself makes over its skin.",
-  "Listeria": "A group of soil and water bacteria; one species can cause serious illness.",
-  "shellac": "A natural resin used in food waxes, also called lac-resin on labels.",
-  "Near-infrared": "Light with a slightly longer wavelength than red, which eyes cannot see.",
-  "watercore": "Patches where the air spaces in the flesh fill with sugary liquid and look glassy.",
-  "cold chain": "Keeping food cold at every step from harvest to home."
- },
- "sources": {
-  "f-umd": {
-   "label": "Farcuh 2021, How can growers determine apple fruit maturity and optimal harvest dates? University of Maryland Extension FS-1180",
-   "href": "https://extension.umd.edu/sites/extension.umd.edu/files/publications/91.%20Apple_fruit_maturity_FS-1180.pdf",
-   "type": "extension",
-   "year": 2021,
-   "read": "FULL",
-   "quote": "No single maturity index alone can explain true maturity"
-  },
-  "f-iod": {
-   "label": "Pesek et al. 2022, On the origin of the blue color in the iodine/iodide/starch supramolecular complex, Molecules",
-   "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9784209/",
-   "type": "paper",
-   "year": 2022,
-   "read": "ABSTRACT",
-   "quote": "a mixture of I2 molecules and iodide anions reside there and are responsible for the intense charge-transfer bands"
-  },
-  "f-harv": {
-   "label": "Li et al. 2026, Damage-safety trade-offs in the transition of apple harvesting methods, Foods (review)",
-   "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13511900/",
-   "type": "paper",
-   "year": 2026,
-   "read": "PART",
-   "quote": "apples destined for the fresh market are still picked almost entirely by hand"
-  },
-  "f-hb66": {
-   "label": "Watkins, Kupferman and Rosenberger, Apple; and Watkins, 1-Methylcyclopropene; USDA Agriculture Handbook 66 (revised 2016)",
-   "href": "https://www.ars.usda.gov/arsuserfiles/oc/np/commercialstorage/commercialstorage.pdf",
-   "type": "agency",
-   "year": 2016,
-   "read": "PART",
-   "quote": "marketing across the globe after 11 months of storage"
-  },
-  "f-mcpq": {
-   "label": "Watkins, 1-Methylcyclopropene (1-MCP), in USDA Agriculture Handbook 66 (revised 2016)",
-   "href": "https://www.ars.usda.gov/arsuserfiles/oc/np/commercialstorage/commercialstorage.pdf",
-   "type": "agency",
-   "year": 2016,
-   "read": "PART",
-   "quote": "by competitively binding to ethylene receptors"
-  },
-  "f-ars": {
-   "label": "USDA Agricultural Research Service 2007, ARS studied gas helps apples stay crisp",
-   "href": "https://www.ars.usda.gov/news-events/news/research-news/2007/ars-studied-gas-helps-apples-stay-crisp/",
-   "type": "agency",
-   "year": 2007,
-   "read": "FULL",
-   "quote": "1-MCP-treated apples generally stayed firm for three to six months longer than untreated controls in CA-storage conditions."
-  },
-  "f-drench": {
-   "label": "Amiri et al. 2024, Efficiency of a non-recycling postharvest fungicide drencher, Frontiers in Microbiology",
-   "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11693708/",
-   "type": "paper",
-   "year": 2024,
-   "read": "PART",
-   "quote": "the fungicide solution in the drencher is collected and recirculated to treat up to 1,000 bins of fruit"
-  },
-  "f-pack": {
-   "label": "Ruiz-Llacsahuanga et al. 2021, Prevalence of Listeria species on food contact surfaces in Washington State apple packinghouses, Applied and Environmental Microbiology",
-   "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8091025/",
-   "type": "paper",
-   "year": 2021,
-   "read": "PART",
-   "quote": "These sanitizers ensure the adequate microbial quality of wash water and reduce the likelihood of cross-contamination"
-  },
-  "f-chem": {
-   "label": "Ruiz-Llacsahuanga et al. 2021, same study: how sanitiser levels were watched",
-   "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8091025/",
-   "type": "paper",
-   "year": 2021,
-   "read": "PART",
-   "quote": "used test strips or titration kits to monitor the concentration of these sanitizers"
-  },
-  "f-waxp": {
-   "label": "Macarisin et al. 2019, Survival of Listeria monocytogenes on whole apples as affected by cultivar and wax coating, Scientific Reports",
-   "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6704171/",
-   "type": "paper",
-   "year": 2019,
-   "read": "PART",
-   "quote": "In the United States, shellac-based waxes are primarily used for coating apples intended for the domestic market"
-  },
-  "f-cfr173": {
-   "label": "21 CFR 173.315, Chemicals used in washing or to assist in the peeling of fruits and vegetables",
-   "href": "https://www.ecfr.gov/current/title-21/section-173.315",
-   "type": "regulation",
-   "year": 2026,
-   "read": "PART",
-   "quote": "May be used in the washing or to assist in the lye peeling of fruits and vegetables."
-  },
-  "f-cfr172": {
-   "label": "21 CFR 172.235, Morpholine",
-   "href": "https://www.ecfr.gov/current/title-21/section-172.235",
-   "type": "regulation",
-   "year": 2026,
-   "read": "FULL",
-   "quote": "as a component of protective coatings applied to fresh fruits and vegetables"
-  },
-  "f-cfr184c": {
-   "label": "21 CFR 184.1978, Carnauba wax",
-   "href": "https://www.ecfr.gov/current/title-21/section-184.1978",
-   "type": "regulation",
-   "year": 2026,
-   "read": "FULL",
-   "quote": "fresh fruits and fruit juices as defined in"
-  },
-  "f-cfr184b": {
-   "label": "21 CFR 184.1973, Beeswax",
-   "href": "https://www.ecfr.gov/current/title-21/section-184.1973",
-   "type": "regulation",
-   "year": 2026,
-   "read": "FULL",
-   "quote": "0.002 percent or less for all other food categories."
-  },
-  "f-cfr101": {
-   "label": "21 CFR 101.4(b)(22), Wax and resin ingredients on fresh produce",
-   "href": "https://www.ecfr.gov/current/title-21/section-101.4",
-   "type": "regulation",
-   "year": 2026,
-   "read": "PART",
-   "quote": "Wax and resin ingredients on fresh produce when such produce is held for retail sale"
-  },
-  "f-cfr180": {
-   "label": "40 CFR 180.1220, 1-Methylcyclopropene; exemption from the requirement of a tolerance",
-   "href": "https://www.ecfr.gov/current/title-40/section-180.1220",
-   "type": "regulation",
-   "year": 2026,
-   "read": "FULL",
-   "quote": "An exemption from the requirement of a tolerance is established for residues of the 1-Methylcyclopropene in or on fruits and vegetables"
-  },
-  "f-grade": {
-   "label": "7 CFR 51 subpart, United States Standards for Grades of Apples (and Apples for Processing)",
-   "href": "https://www.ecfr.gov/current/title-7/part-51",
-   "type": "regulation",
-   "year": 2026,
-   "read": "PART",
-   "quote": "10 percent of the apples in any lot may fail to meet the requirements of the grade"
-  },
-  "f-sort": {
-   "label": "Hu et al. 2026, Postharvest fruit grading technologies and equipment: a review, Foods",
-   "href": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13606810/",
-   "type": "paper",
-   "year": 2026,
-   "read": "PART",
-   "quote": "model performance is readily affected by cultivar, origin, season, temperature, peel characteristics, and measurement position."
-  },
-  "f-pirog": {
-   "label": "Pirog et al. 2001, Food, fuel, and freeways, Leopold Center for Sustainable Agriculture (Iowa State University repository copy)",
-   "href": "https://dr.lib.iastate.edu/entities/publication/51ef6421-3062-487f-af1a-29125328f7a5",
-   "type": "extension",
-   "year": 2001,
-   "read": "PART",
-   "quote": "total produce weight per truck of 38,000 pounds"
-  },
-  "f-atri": {
-   "label": "American Transportation Research Institute 2024, An analysis of the operational costs of trucking: 2024 update (2023 data)",
-   "href": "https://truckingresearch.org/wp-content/uploads/2024/06/ATRI-Operational-Cost-of-Trucking-06-2024.pdf",
-   "type": "dataset",
-   "year": 2024,
-   "read": "PART",
-   "quote": "The 2023 average speed was 40.20 miles per hour (MPH)"
-  },
-  "f-nyserda": {
-   "label": "New York State Energy Research and Development Authority 2005, Electric-powered trailer refrigeration unit: market study and technology assessment",
-   "href": "https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Publications/Research/Transportation/electric-powered-trailer-refrigeration.pdf",
-   "type": "agency",
-   "year": 2005,
-   "read": "PART",
-   "quote": "Diesel TRUs use, on average, 0.7-0.9 gallons of diesel fuel per hour"
-  },
-  "f-epa": {
-   "label": "United States Environmental Protection Agency, Greenhouse gas equivalencies calculator: calculations and references",
-   "href": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references",
-   "type": "agency",
-   "year": 2026,
-   "read": "PART",
-   "quote": "10,180 grams of CO 2 /gallon of diesel"
-  }
- },
- "unknown": [
-  "How long apples wait at a distribution centre or on a shop shelf: no source found.",
-  "How old a particular shop apple is, and what share of apples get 1-MCP or each wax: no figure found.",
-  "How much sanitiser packing houses actually run, measured beside the legal limit: not read from a primary source. The same for chlorine and peracetic acid limits in their own rules.",
-  "The weight of a filled bin and the hand motion pickers are taught: no source read.",
-  "A trip distance for apples alone: the default is a 1998 average for all produce.",
-  "Fuel burned by a cooling unit set to apple temperature: the figure used is for frozen loads.",
-  "Flies or worms found at packing: the grade rules name insect damage and worm holes, but no rate at packing houses was found."
- ],
- "ledger": [
-  {
-   "kind": "papers",
-   "status": "read",
-   "note": "Europe PMC open-access searches: maturity, packing line and Listeria, 1-MCP, sorting, wax, iodine-starch"
-  },
-  {
-   "kind": "preprints",
-   "status": "not searched",
-   "note": ""
-  },
-  {
-   "kind": "theses",
-   "status": "found, not opened",
-   "note": "Washington State University theses on chlorine and peracetic acid in dump tanks: https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Evaluation-of-chlorine-and-peroxyacetic-acid/99901220324501842"
-  },
-  {
-   "kind": "patents",
-   "status": "not searched",
-   "note": ""
-  },
-  {
-   "kind": "regulator",
-   "status": "read",
-   "note": "eCFR 7 CFR 51, 21 CFR 101, 172, 173, 184, 40 CFR 180; EPA; USDA ARS and Handbook 66"
-  },
-  {
-   "kind": "extension",
-   "status": "read",
-   "note": "University of Maryland FS-1180; Leopold Center food-miles report"
-  },
-  {
-   "kind": "datasets",
-   "status": "read",
-   "note": "ATRI truck operating costs, 2024 update"
-  },
-  {
-   "kind": "trade press",
-   "status": "found, not opened",
-   "note": "Reefer and truck fuel-economy articles; https://www.ttnews.com/articles/reefer-diesel-double-whammy"
-  },
-  {
-   "kind": "company pages",
-   "status": "not searched",
-   "note": ""
-  },
-  {
-   "kind": "other languages",
-   "status": "not searched",
-   "note": ""
-  },
-  {
-   "kind": "talks and video",
-   "status": "not searched",
-   "note": ""
-  },
-  {
-   "kind": "forums",
-   "status": "not searched",
-   "note": ""
-  }
- ]
 }

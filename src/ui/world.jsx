@@ -77,10 +77,12 @@ export function WorldImage({ real, cozy, caption, className = "", loading = "laz
   const r = real || cozy, c = cozy || real;
   if (!r) return null;
   const im = (x) => <img src={x.src} alt={x.alt || ""} loading={loading} width={x.w} height={x.h} />;
-  const cap = (x, words) => (words || x.credit) ? <figcaption>{words}{x.credit ? <span className="rl-credit"> {x.credit}</span> : null}</figcaption> : null;
+  // the credit is not drawn on the picture: tapping the picture (or the "Photo credit" line) drops it down under it
+  const cap = (x, words) => (words || x.credit) ? <figcaption>{words}{x.credit ? <details className="rl-credit-more"><summary>Photo credit</summary><span className="rl-credit">{x.credit}</span></details> : null}</figcaption> : null;
+  const tapPic = (e) => { if (e.target.tagName !== "IMG") return; const d = e.currentTarget.querySelector("details.rl-credit-more"); if (d) d.open = !d.open; };
   const capR = isPair(caption) ? caption.real : caption, capC = isPair(caption) ? (caption.cozy ?? caption.real) : caption;
   return (
-    <figure className={"rl-figure rl-wimg " + className}>
+    <figure className={"rl-figure rl-wimg " + className} onClick={tapPic}>
       <W real={<>{im(r)}{cap(r, capR)}</>} cozy={r === c && capR === capC ? undefined : <>{im(c)}{cap(c, capC)}</>} />
     </figure>
   );

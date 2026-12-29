@@ -26,6 +26,7 @@ const keepLocal = (cloudRaw, localRaw, fields) => {
 };
 // the plan's goal (e.g. "lean out") travels with weight and height: only with the body box
 const PLATE_BODY = ["weightKg", "heightCm", "goal"];
+const PLATE_ON_DEVICE = ["allergies"];
 // Future You: height and weight, the imported calendar, and the free-text note stay on the device
 const YOU_LOCAL = ["body", "busy", "note"];
 const bodyOk = () => lsGet(BODY_OK) === "1";
@@ -79,8 +80,16 @@ export const SPECS = [
   {
     key: "relish-plan-v2", doc: "plate", field: "plan",
     what: { real: "Your plate plan (preferences, pattern, household; not weight, height or goal)", cozy: "Your plate plan (never weight, height or goal)" },
-    out: (raw) => (bodyOk() ? raw : without(raw, PLATE_BODY)),
-    in: (c, l) => keepLocal(c, l, PLATE_BODY),
+    // allergies never leave the device (the same rule as the body numbers): a second device must pick them again
+    out: (raw) => without(bodyOk() ? raw : without(raw, PLATE_BODY), PLATE_ON_DEVICE),
+    in: (c, l) => {
+      // this device's allergies win; a legacy cloud copy's allergies are dropped, never applied here
+      const merged = JSON.parse(keepLocal(c, l, PLATE_BODY) || "null");
+      if (!merged || typeof merged !== "object") return c;
+      const local = parse(l);
+      for (const f of PLATE_ON_DEVICE) { if (local && typeof local === "object" && f in local) merged[f] = local[f]; else delete merged[f]; }
+      return JSON.stringify(merged);
+    },
   },
   { key: "relish-plates-v1", doc: "plate", field: "built", what: { real: "Plates you built and saved (recipes, not a food log)", cozy: "Your saved plates" } },
   { key: "relish-rotation-v1", doc: "plate", field: "rotation", what: { real: "Your 4-week meal plan (a plan, not a food log)", cozy: "Your month of meals" } },

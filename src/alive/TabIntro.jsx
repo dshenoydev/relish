@@ -205,5 +205,6 @@ export function RouteIntro() {
     const t = setTimeout(() => window.dispatchEvent(new CustomEvent("relish:tabintro-done", { detail: { key: p } })), 1500);
     return () => clearTimeout(t);
   }, [p]);
+  if (id === "/plate/build") return null;   // the rolling plate is this page's first thing; the intro replays lower down (BuildPage)
   return INTROS[id] ? <TabIntro key={id} id={id} /> : null;
 }

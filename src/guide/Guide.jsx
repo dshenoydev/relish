@@ -11,7 +11,7 @@ import { useTurn, onTurn, holderNow } from "../ui/turns.js";
 import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
-import { loadSteps } from "./steps.js";
+import { loadSteps, stepsKey } from "./steps.js";
 import Sprite, { META_OF } from "./Sprite.jsx";
 import Look from "./Look.jsx";
 import { getLook, LOOK_EVENT } from "./look.js";
@@ -375,7 +375,7 @@ function GuideInner() {
       const same = whole && whole.toString() === view.sentence;
       let t = 0;
       return speakText(view.sentence, {
-        voices, calm: !!view.stop.safe,
+        voices, calm: !!view.stop.safe, page: stepsKey(pathname).join("/"),
         onstart: () => setSpeaking(true),
         onend: () => { setSpeaking(false); clearTimeout(t); setPose("idle"); window.CSS?.highlights?.delete("gd-word"); },
         onword: (i, len) => {
@@ -551,7 +551,7 @@ function GuideInner() {
     <>
       {active && view && (
         <div className={"gd-layer" + (quiet ? " is-quiet" : "")} data-no-gloss>
-          <div ref={sprite} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
+          <div ref={sprite} data-gd-motion={PERSONALITY[look.body]?.motion || "bob"} className={"gd-sprite" + (isStill() ? "" : " is-moving") + (tucked ? " is-tucked" : "")} style={{ width: cell, height: cell }}>
             <Sprite body={look.body} costume={look.costume} pose={pose} size={cell} />
             <button type="button" className="gd-poke" onClick={() => { setChoosing(false); setEditing((e) => !e); }} aria-label="Change how your guide looks"
               style={{ left: `${m.box[0] * 100}%`, top: `${m.box[1] * 100}%`, width: `${(m.box[2] - m.box[0]) * 100}%`, height: `${(m.feet - m.box[1]) * 100}%` }} />
@@ -612,7 +612,7 @@ function GuideInner() {
         </nav>
       )}
       {offer && (
-        <aside className="gd-offer is-hello" aria-label="Reading guide" data-no-gloss>
+        <aside className="gd-offer is-hello" aria-label="Reading guide" data-no-gloss data-gd-entrance={PERSONALITY[look.body]?.entrance || "fly"}>
           <Sprite body={look.body} costume={look.costume} size={72} />
           <div>
             <p><b>Want a walk through this page?</b></p>

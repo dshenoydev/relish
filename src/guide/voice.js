@@ -62,20 +62,82 @@ export function chosen(voices, lang = pageLang()) {
   return (uri && voices.find((v) => v.voiceURI === uri)) || rank(voices, lang)[0] || null;
 }
 
+
+// ---- Relish's own recorded voice (Kokoro af_heart; made ahead of time, see scripts/voice/make-audio.py and AUDIO-IDS.md) ----
+// One mp3 + one json index per page: /audio/<lang>/<page-key>.mp3|json. Nothing is fetched until sound is on and a line is spoken.
+export const SITE = "site";
+const norm = (t) => t.normalize("NFC").replace(/\s+/g, " ").trim();
+export async function clipId(text) {
+  if (!globalThis.crypto?.subtle) return null;
+  const b = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(norm(text)));
+  return [...new Uint8Array(b)].slice(0, 6).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+const indexes = new Map();
+const audioLang = () => (pageLang().startsWith("hi") ? "hi" : "en");
+function indexFor(page) {
+  const k = audioLang() + "/" + page;
+  if (!indexes.has(k)) indexes.set(k, fetch(`/audio/${k}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  return indexes.get(k);
+}
+const wholes = new Map();   // page -> Blob, when the host ignores Range and sends the whole file (Cloudflare Pages does): fetched once, then sliced
+async function clipUrl(page, text) {
+  if (!page) return null;
+  const idx = await indexFor(page), id = await clipId(text), at = idx && id ? idx[id] : null;
+  if (!at) return null;
+  const k = `${audioLang()}/${page}`, mk = (b) => URL.createObjectURL(new Blob([b], { type: "audio/mpeg" }));
+  try {
+    if (wholes.has(k)) return mk((await wholes.get(k)).slice(at[0], at[1]));
+    const r = await fetch(`/audio/${k}.mp3`, { headers: { Range: `bytes=${at[0]}-${at[1] - 1}` } });
+    if (!r.ok) return null;
+    const b = await r.blob();
+    if (r.status === 206) return mk(b);
+    wholes.set(k, Promise.resolve(b));
+    return mk(b.slice(at[0], at[1]));
+  } catch { return null; }
+}
+// the reader wants the recorded voice unless they picked a device voice
+export const wantsSite = () => savedName() === null || savedName() === SITE;
+
 // speak(text, hooks): returns a stopper. calm = steadier pace for the sensitive pages.
-export function speak(text, { voices = [], onstart, onend, onword, calm = false } = {}) {
+export function speak(text, { voices = [], onstart, onend, onword, calm = false, page = null } = {}) {
   if (!supported()) return () => {};
   const ss = window.speechSynthesis;
+  let stopped = false, audio = null, raf = 0, url = null, ended = false;
+  const done = () => { if (ended) return; ended = true; cancelAnimationFrame(raf); if (url) URL.revokeObjectURL(url); onend?.(); };
+  const device = () => {
+    ss.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = chosen(voices.length ? voices : ss.getVoices());
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = pageLang();
+    u.rate = savedRate() * (calm ? 0.92 : 1);
+    u.onstart = () => onstart?.();
+    u.onboundary = (e) => { if (e.name === "word" || e.name === undefined) onword?.(e.charIndex, e.charLength || (text.slice(e.charIndex).match(/^\S+/) || [""])[0].length); };
+    u.onend = u.onerror = done;
+    ss.speak(u);
+  };
   ss.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const v = chosen(voices.length ? voices : ss.getVoices());
-  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = pageLang();
-  u.rate = savedRate() * (calm ? 0.92 : 1);
-  u.onstart = () => onstart?.();
-  u.onboundary = (e) => { if (e.name === "word" || e.name === undefined) onword?.(e.charIndex, e.charLength || (text.slice(e.charIndex).match(/^\S+/) || [""])[0].length); };
-  u.onend = u.onerror = () => onend?.();
-  ss.speak(u);
-  return () => { ss.cancel(); onend?.(); };
+  (async () => {
+    if (wantsSite()) {
+      url = await clipUrl(page, text);
+      if (stopped) { if (url) URL.revokeObjectURL(url); return; }
+      if (url) {
+        audio = new Audio(url); audio.playbackRate = savedRate() * (calm ? 0.92 : 1);
+        const words = [...text.matchAll(/\S+/g)].map((m) => [m.index, m[0].length]); let last = -1;
+        const tick = () => {                      // no word marks in a recording: light words in proportion to the time
+          if (stopped || ended || !audio.duration) { raf = requestAnimationFrame(tick); return; }
+          const k = Math.min(words.length - 1, Math.floor((audio.currentTime / audio.duration) * words.length));
+          if (k !== last && words[k]) { last = k; onword?.(words[k][0], words[k][1]); }
+          raf = requestAnimationFrame(tick);
+        };
+        audio.onplay = () => { onstart?.(); raf = requestAnimationFrame(tick); };
+        audio.onended = audio.onerror = done;
+        audio.play().catch(() => { if (!stopped && !ended) { audio = null; device(); } });
+        return;
+      }
+    }
+    if (!stopped) device();
+  })();
+  return () => { stopped = true; if (audio) { audio.onended = audio.onerror = null; audio.pause(); } ss.cancel(); done(); };
 }
 
 export const label = (v) => `${v.name.replace(/^(Microsoft|Google)\s+/i, "")} · ${v.lang}${/natural|neural|online|premium|enhanced/i.test(v.name) ? " · high quality" : ""}`;

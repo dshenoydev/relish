@@ -4,8 +4,8 @@
 //   steps  one thing at a time: scrolling down (new pieces arrive as you reach them, the NYT pattern used by
 //          src/story/scrollyCore.jsx) or sideways like a book (swipe, arrow keys, tap the edges)
 // Units come from the page's own structure (units.js). Nothing is removed from the page: leaving a mode restores it.
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal, flushSync } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { loadSteps } from "../guide/steps.js";
 import { onTurn, holderNow } from "../ui/turns.js";
@@ -17,7 +17,7 @@ const MODE = "relish.read.mode", DIR = "relish.read.dir", AT = "relish.read.at";
 const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 // pages that are one tool or one form, not a sequence: one-at-a-time would hide the controls they work with
-const NO_STEPS = /^\/(play\/.+|plate\/build|account|survey|hi\/survey|welcome)\/?$/;
+const NO_STEPS = /^\/(play\/.+|plate\/build|account|survey|hi\/survey|welcome|start)\/?$/;
 const still = () => isStill() || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CONTROL = "a,button,summary,input,label,select,textarea,[role=button],[role=dialog],canvas,video,.gl-pop,.gd-layer";
 
@@ -37,7 +37,7 @@ export default function Modes() {
   const [at, setAt] = useState(0);
   const [hasGuide, setHasGuide] = useState(false);
   const asking = useSyncExternalStore(onTurn, () => holderNow() === "welcome", () => false);
-  const atRef = useRef(0), unitsRef = useRef([]), panel = useRef(null), chip = useRef(null);
+  const atRef = useRef(0), unitsRef = useRef([]), ownScroll = useRef(0), panel = useRef(null), chip = useRef(null);
   atRef.current = at; unitsRef.current = units;
 
   const canStep = !NO_STEPS.test(pathname);
@@ -83,12 +83,11 @@ export default function Modes() {
   useEffect(() => {
     setUnits([]); setAt(0);
     if (!stepping) return undefined;
-    let t = 0, sig = null, first = true;
+    let t = 0, first = true;
     const cut = () => {
       const main = mainOf(); if (!main || main.matches("[aria-busy=true]")) return;
       clearMarks();   // measure the page as it is, not with our own spacing and hiding on it
       const next = unitsOf(main);
-      const s = next.map((u) => u.els.length).join() + "|" + (next[0]?.els[0]?.textContent || "").slice(0, 40);
       const prev = unitsRef.current[atRef.current]?.els[0];
       let i = prev?.isConnected ? unitHolding(next, prev) : -1;
       if (first && next.length) {
@@ -97,7 +96,7 @@ export default function Modes() {
         if (target) i = unitHolding(next, target);
         else { try { i = JSON.parse(sessionStorage.getItem(AT) || "{}")[pathname] ?? 0; } catch { i = 0; } }
       }
-      sig = s; setUnits(next); setAt(Math.min(Math.max(i, 0), Math.max(0, next.length - 1)));
+      flushSync(() => { setUnits(next); setAt(Math.min(Math.max(i, 0), Math.max(0, next.length - 1))); });
     };
     const later = () => { clearTimeout(t); t = setTimeout(cut, first ? 200 : 500); };
     later();
@@ -115,7 +114,7 @@ export default function Modes() {
   }, [stepping, dir]);
 
   // mark the page for the current unit
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!stepping || !units.length) return;
     const main = mainOf(); if (!main) return;
     clearMarks();
@@ -149,6 +148,7 @@ export default function Modes() {
     if (!move) return;
     requestAnimationFrame(() => {
       const el = list[next]?.els[0]; if (!el) return;
+      ownScroll.current = Date.now() + 900;
       if (dir === "side") window.scrollTo(0, 0);
       else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.22, behavior: still() ? "auto" : "smooth" });
       if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
@@ -164,6 +164,7 @@ export default function Modes() {
       raf = 0;
       const down = scrollY > last, up = scrollY < last; last = scrollY;
       const line = innerHeight * 0.68, list = unitsRef.current;
+      if (Date.now() < ownScroll.current) return;
       const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
       let i = 0;
       for (let j = 0; j < list.length; j++) if (list[j].els[0].getBoundingClientRect().top < line) i = j;
@@ -171,8 +172,11 @@ export default function Modes() {
       if ((down && i > atRef.current) || (up && i < atRef.current)) go(i, false);
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(look); };
+    // the reader's own wheel or finger takes over at once
+    const mine = () => { ownScroll.current = 0; };
     window.addEventListener("scroll", on, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); };
+    window.addEventListener("wheel", mine, { passive: true }); window.addEventListener("touchstart", mine, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); window.removeEventListener("wheel", mine); window.removeEventListener("touchstart", mine); };
   }, [stepping, side, units, go]);
 
   // arrows everywhere in one-at-a-time; sideways also swipes and taps at the edges

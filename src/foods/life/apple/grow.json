@@ -1,0 +1,547 @@
+{
+ "id": "grow",
+ "title": "From flower to fruit",
+ "line": "An apple starts as one flower, becomes a fruit in two bursts of growth, and is picked when it is ready, not when it is big.",
+ "cards": [
+  {
+   "id": "g-bud",
+   "title": "Bud",
+   "line": "The flower bud sits dormant on the tree for days before it opens.",
+   "more": [
+    "A flower bud is a short shoot that holds the flower parts folded up tight. Its growth pauses before bloom. In one Gala study, the sampling window ran from 4 days before bloom (DBB) onward.",
+    "The growth that resumes at bud break is driven by cell production, not yet by enlargement. The flower's base, the carpel and floral tube, grows as cells divide."
+   ],
+   "facts": [
+    {
+     "k": "Sampling before bloom",
+     "v": "from 4 days before full bloom",
+     "src": [
+      "g-cellcycle-2011"
+     ]
+    }
+   ],
+   "src": [
+    "g-cellcycle-2011"
+   ],
+   "links": [
+    "g-bloom",
+    "g-divide"
+   ]
+  },
+  {
+   "id": "g-bloom",
+   "title": "Bloom and pollination",
+   "line": "Full bloom is day 0. Pollen has to reach the stigma and fertilise the egg before the fruit starts to grow.",
+   "more": [
+    "Full bloom, written DAFB for days after full bloom, is the day most flowers in the tree are open. Day 0 is our clock for everything else on this page.",
+    "Pollination means pollen grains land on the stigma, the sticky tip of the carpel. Each grain grows a tube down the style to the ovule, where fertilisation makes the seed. The seeds are what send the signal to grow the fruit."
+   ],
+   "facts": [
+    {
+     "k": "Pollination and fertilisation",
+     "v": "typically several days after bloom",
+     "src": [
+      "g-cellcycle-2011"
+     ]
+    }
+   ],
+   "src": [
+    "g-cellcycle-2011"
+   ],
+   "links": [
+    "g-pollination",
+    "g-divide"
+   ]
+  },
+  {
+   "id": "g-pollination",
+   "title": "Self-incompatibility",
+   "line": "Most apple varieties cannot fertilise themselves, so an orchard needs a different pollinator variety.",
+   "more": [
+    "Apple uses gametophytic self-incompatibility, a rule written into the pollen itself. The style makes a toxic enzyme called S-RNase. A pollen grain whose own S gene matches one of the two copies in the style is stopped, because S-RNase breaks down its RNA and the tube cannot grow.",
+    "A pollen grain from a different S-allele gets through. That is why orchards plant two compatible varieties and why bees carry pollen between rows."
+   ],
+   "facts": [
+    {
+     "k": "Apple breeding system",
+     "v": "self-incompatible: pollen cannot fertilise its own egg cell",
+     "src": [
+      "g-fruitgrowth-review"
+     ]
+    }
+   ],
+   "src": [
+    "g-fruitgrowth-review"
+   ],
+   "links": [
+    "g-bloom",
+    "g-measure"
+   ],
+   "test": {
+    "hypothesis": "Flowers pollinated with pollen from the same variety set fewer fruits than flowers pollinated with pollen from a compatible different variety.",
+    "procedure": "Tag open flowers on several trees of one variety at full bloom. Hand-pollinate groups of flowers with own-variety pollen, with a compatible variety's pollen, or leave them unpollinated and bagged. Count fruitlets 30 days later.",
+    "controls": {
+     "untreated": {
+      "what": "Bagged flowers with no hand-pollination",
+      "why": "Shows fruit set with no pollen at all, the floor."
+     },
+     "negative": {
+      "what": "Own-variety pollen on flowers of a known self-incompatible variety",
+      "why": "Should match the untreated floor; if it does not, pollen contamination or bag leakage is the cause."
+     },
+     "positive": {
+      "what": "Compatible different variety's pollen",
+      "why": "Shows the fruit set a working cross can reach, the ceiling this test compares to."
+     }
+    },
+    "readout": "Fruit set, as the percent of tagged flowers that still hold a fruitlet at 30 days after full bloom.",
+    "ifRight": "Own-variety fruit set stays near the untreated floor; the compatible cross is clearly higher.",
+    "ifWrong": "Own-variety pollen sets fruit as well as the compatible cross, which would point to a variety whose S-alleles differ from the ones assumed.",
+    "cost": "About 300 flowers across 3 trees and 3 treatments, one season, a few hours of tagging and one count per flower; no special equipment."
+   }
+  },
+  {
+   "id": "g-divide",
+   "title": "Cell division phase",
+   "line": "For the first weeks after bloom the fruit grows by making new cells, not by making them bigger.",
+   "more": [
+    "Cell production means cell division: one cell splits into two, and each new cell copies the DNA first. In apple, pollination and fertilisation turn on this division again after the flower has been dormant.",
+    "The division phase starts around 8 days after full bloom and runs to about day 24 in a Gala study, and to about day 30 in a second study. After that, cells stop dividing and only grow."
+   ],
+   "facts": [
+    {
+     "k": "Cell division window",
+     "v": "about 8 to 24 DAFB (Gala, one study); about 8 to 30 DAFB (second study)",
+     "src": [
+      "g-cellcycle-2011",
+      "g-cortex-2020"
+     ]
+    }
+   ],
+   "src": [
+    "g-cellcycle-2011",
+    "g-cortex-2020"
+   ],
+   "links": [
+    "g-expand",
+    "g-pollination"
+   ]
+  },
+  {
+   "id": "g-expand",
+   "title": "Cell expansion",
+   "line": "After the divisions stop, each cell swells with water and the fruit gets big.",
+   "more": [
+    "Cell expansion is the cell taking up water into its vacuole, the large central water store. The vacuole pushes against the cell wall, which stretches as the wall's cellulose fibres slide apart. Turgor pressure is the name for that push.",
+    "In Royal Gala the rapid-growth stage covers about day 20 to day 60. Growth then slows as the fruit matures. The cortex, the fleshy outer part, carries most of the gain."
+   ],
+   "facts": [
+    {
+     "k": "Rapid growth, Royal Gala",
+     "v": "about 20 to 60 DAFB",
+     "src": [
+      "g-auxin-2012"
+     ]
+    }
+   ],
+   "src": [
+    "g-auxin-2012",
+    "g-cortex-2020"
+   ],
+   "links": [
+    "g-measure",
+    "g-ripen"
+   ]
+  },
+  {
+   "id": "g-measure",
+   "title": "The measured curve",
+   "line": "The only absolute diameters we could read as text are from late season, at one orchard and one year.",
+   "more": [
+    "A 2024 trial on eight-year-old Gala trees in Quebec measured diameter at harvests from 100 to 134 days after full bloom. Three crop load levels, which set how many fruit each tree carried, gave mean diameters of 62.3, 55.6 and 49.2 mm.",
+    "The same trial reports a daily diameter gain of 0.6 to 0.7 mm at 100 days and 0.1 to 0.2 mm after 115 days. Fewer fruit on a tree means bigger fruit, the crop load effect in one line."
+   ],
+   "facts": [
+    {
+     "k": "Mean diameter, standard crop load",
+     "v": "55.6 mm ± 3.2",
+     "src": [
+      "g-quebec-2026"
+     ]
+    },
+    {
+     "k": "Daily gain at 100 DAFB",
+     "v": "0.6 to 0.7 mm/day",
+     "src": [
+      "g-quebec-2026"
+     ]
+    }
+   ],
+   "src": [
+    "g-quebec-2026"
+   ],
+   "links": [
+    "g-fit",
+    "g-ripen"
+   ]
+  },
+  {
+   "id": "g-fit",
+   "title": "The fitted curve",
+   "line": "A smooth curve drawn through the measured points and their slopes. It is a fit, not a measurement.",
+   "more": [
+    "We used a Gompertz curve, the usual S-shape for tissue that first multiplies its cells and then only enlarges them. Its slope is high in the middle and flattens at the top, the asymptote, which is the mature size.",
+    "The asymptote was not given by any source. We set it to 70 mm and ran 60 and 80 mm beside it. Before about day 100 the fit depends on that choice, so treat the early shape as unknown."
+   ],
+   "facts": [
+    {
+     "k": "Main fit, day 100 diameter",
+     "v": "about 42 mm (fit output, not measured)",
+     "src": []
+    }
+   ],
+   "src": [
+    "g-quebec-2026"
+   ],
+   "links": [
+    "g-measure",
+    "g-expand"
+   ]
+  },
+  {
+   "id": "g-ripen",
+   "title": "Ripening to harvest",
+   "line": "Late in the season the fruit softens and changes colour, and the grower picks it when it is ready.",
+   "more": [
+    "Ripening starts with a burst of ethylene, a gas the fruit makes itself. In Royal Gala the ripening process starts around day 132, and tree-ripe eating apples are reached at day 146.",
+    "Picking day is a judgement by the grower on starch, firmness and sugar, not a fixed count of days. Harvest in the Quebec trial ran from 100 to 134 days, so the same tree spans several picks."
+   ],
+   "facts": [
+    {
+     "k": "Ripening start, Royal Gala",
+     "v": "about 132 DAFB; tree-ripe at 146 DAFB",
+     "src": [
+      "g-auxin-2012"
+     ]
+    }
+   ],
+   "src": [
+    "g-auxin-2012",
+    "g-quebec-2026"
+   ],
+   "links": [
+    "g-measure",
+    "g-expand"
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "id": "bud",
+   "from": -4,
+   "to": 0,
+   "name": "Bud",
+   "card": "g-bud"
+  },
+  {
+   "id": "bloom",
+   "from": 0,
+   "to": 8,
+   "name": "Bloom and pollination",
+   "card": "g-bloom"
+  },
+  {
+   "id": "division",
+   "from": 8,
+   "to": 24,
+   "name": "Cell division",
+   "card": "g-divide"
+  },
+  {
+   "id": "expansion",
+   "from": 24,
+   "to": 60,
+   "name": "Cell expansion",
+   "card": "g-expand"
+  },
+  {
+   "id": "maturing",
+   "from": 60,
+   "to": 132,
+   "name": "Maturing, slower growth",
+   "card": "g-expand"
+  },
+  {
+   "id": "ripening",
+   "from": 132,
+   "to": 146,
+   "name": "Ripening to tree-ripe",
+   "card": "g-ripen"
+  }
+ ],
+ "points": [
+  {
+   "day": 134,
+   "diameterMm": 62.3,
+   "massG": null,
+   "stage": "Low crop load, mean ± 2.8 mm. Day 134 is our assumption: the sentence gives no day.",
+   "src": [
+    "g-quebec-2026"
+   ]
+  },
+  {
+   "day": 134,
+   "diameterMm": 55.6,
+   "massG": null,
+   "stage": "Standard crop load, mean ± 3.2 mm. Day 134 is our assumption.",
+   "src": [
+    "g-quebec-2026"
+   ]
+  },
+  {
+   "day": 134,
+   "diameterMm": 49.2,
+   "massG": null,
+   "stage": "High crop load, mean ± 2.1 mm. Day 134 is our assumption.",
+   "src": [
+    "g-quebec-2026"
+   ]
+  }
+ ],
+ "fit": {
+  "equation": "D(t) = A · exp(−b · exp(−c · t)), t in days after full bloom, D in mm. A = mature diameter (assumed 70 mm), b and c fitted.",
+  "params": {
+   "A_mm": 70.0,
+   "b": 5.1576,
+   "c_per_day": 0.0232
+  },
+  "note": "A FIT, not a measurement. Written by wt/scripts/foods/life/fit-growth.py, which rewrites params, checks and scenarios from the three constraints: D(134) = 55.6 mm, slope 0.65 mm/day at day 100, 0.15 mm/day at day 120. The fitted slope at day 120 is about 0.38 mm/day, not 0.15, so the late fit misses that target; see checks.",
+  "assumptions": [
+   {
+    "a": "Mature diameter A = 70 mm",
+    "alternative": "60 mm or 80 mm",
+    "effect": "Day 6 diameter moves from about 0 mm (60 mm) to 3.5 mm (80 mm); the day 26 to day 6 ratio moves from about 15,000 to 2.4. The text says more than 6, which only the 70 mm case roughly meets (5.3). Early shape is not identified by these data."
+   },
+   {
+    "a": "Day 134 is the day of the trial means",
+    "alternative": "Any other last harvest day",
+    "effect": "Shifts the whole curve earlier or later in time."
+   },
+   {
+    "a": "Slopes applied as midpoints: 0.65 mm/day at day 100, 0.15 mm/day at day 120",
+    "alternative": "0.6 to 0.7 and 0.1 to 0.2",
+    "effect": "Changes the fitted day 100 slope only slightly (0.48 to 0.51); the day 120 slope stays near 0.37 to 0.38 under all three choices, because the Gompertz form cannot reach 0.15 with these inputs."
+   },
+   {
+    "a": "The Quebec Gala trial stands for apple in general",
+    "alternative": "Other varieties, climates and years",
+    "effect": "Growth speed, the day of ripening and the asymptote all differ between varieties and seasons; the Royal Gala and Empire papers give different timings."
+   }
+  ],
+  "checks": {
+   "D134_input_mm": 55.6,
+   "slope100_target": 0.65,
+   "slope120_target": 0.15,
+   "main_asymptote_assumed_mm": 70.0,
+   "main": {
+    "A_mm": 70.0,
+    "b": 5.1576,
+    "c_per_day": 0.0232,
+    "D6_mm": 0.7875,
+    "D26_mm": 4.166,
+    "ratio_26_over_6": 5.29,
+    "D100_mm": 42.17,
+    "slope100_mm_per_day": 0.496,
+    "slope120_mm_per_day": 0.376,
+    "inflection_day": 70.7,
+    "asymptote_mm": 70.0,
+    "residual_sq": 0.07498261
+   },
+   "ratio_26_over_6_text": "more than 6 (PMC12642101, Empire; not used in the fit)"
+  },
+  "scenarios": {
+   "A_60mm": {
+    "A_mm": 60.0,
+    "b": 21.7562,
+    "c_per_day": 0.0422,
+    "D6_mm": 0.0,
+    "D26_mm": 0.042,
+    "ratio_26_over_6": 15173.39,
+    "D100_mm": 43.58,
+    "slope100_mm_per_day": 0.588,
+    "slope120_mm_per_day": 0.303,
+    "inflection_day": 73.0,
+    "asymptote_mm": 60.0,
+    "residual_sq": 0.02737463
+   },
+   "A_80mm": {
+    "A_mm": 80.0,
+    "b": 3.4562,
+    "c_per_day": 0.0168,
+    "D6_mm": 3.5157,
+    "D26_mm": 8.576,
+    "ratio_26_over_6": 2.44,
+    "D100_mm": 42.01,
+    "slope100_mm_per_day": 0.455,
+    "slope120_mm_per_day": 0.39,
+    "inflection_day": 73.8,
+    "asymptote_mm": 80.0,
+    "residual_sq": 0.09598659
+   },
+   "slow_100_fast_120": {
+    "A_mm": 70.0,
+    "b": 4.8885,
+    "c_per_day": 0.0228,
+    "D6_mm": 0.9852,
+    "D26_mm": 4.694,
+    "ratio_26_over_6": 4.76,
+    "D100_mm": 42.46,
+    "slope100_mm_per_day": 0.484,
+    "slope120_mm_per_day": 0.368,
+    "inflection_day": 69.6,
+    "asymptote_mm": 70.0
+   },
+   "fast_100_slow_120": {
+    "A_mm": 70.0,
+    "b": 5.4416,
+    "c_per_day": 0.0236,
+    "D6_mm": 0.6221,
+    "D26_mm": 3.678,
+    "ratio_26_over_6": 5.91,
+    "D100_mm": 41.88,
+    "slope100_mm_per_day": 0.508,
+    "slope120_mm_per_day": 0.384,
+    "inflection_day": 71.8,
+    "asymptote_mm": 70.0
+   }
+  }
+ },
+ "terms": {
+  "DAFB": "Days after full bloom: the count of days from the day most flowers in the orchard are open. Day 0 is the start of this page's clock.",
+  "self-incompatibility": "A genetic rule that stops a flower being fertilised by pollen carrying the same S-allele as its own style.",
+  "cell division": "One cell splitting into two; each new cell copies its DNA first.",
+  "cell expansion": "A cell taking up water into its vacuole, which stretches the cell wall.",
+  "crop load": "How many fruit a tree carries; fewer fruit usually means bigger fruit.",
+  "Gompertz curve": "An S-shaped growth curve with a slope that peaks and then flattens toward a ceiling, the asymptote.",
+  "asymptote": "The level a growth curve approaches but does not reach, here the mature diameter."
+ },
+ "sources": {
+  "g-fruitgrowth-review": {
+   "label": "Fruit growth and development in apple: a molecular, genomics and epigenetics perspective. Frontiers in Plant Science, 2023. doi 10.3389/fpls.2023.1122397",
+   "href": "https://doi.org/10.3389/fpls.2023.1122397",
+   "type": "paper",
+   "year": 2023,
+   "read": "FULL",
+   "quote": "Apple is self-incompatible, where the pollen grain is incapable of fertilizing its own egg cell."
+  },
+  "g-cellcycle-2011": {
+   "label": "Expression profiling of cell cycle genes reveals key facilitators of cell production during carpel development, fruit set, and fruit growth in apple. J Exp Bot, 2011. doi 10.1093/jxb/erq258",
+   "href": "https://doi.org/10.1093/jxb/erq258",
+   "type": "paper",
+   "year": 2011,
+   "read": "FULL",
+   "quote": "Fruit set re-activated cell production between 8 d and 11 d after full bloom (DAFB) and triggered fruit growth. The early phase of fruit growth involved rapid cell production followed by exit from cell proliferation at ∼24 DAFB."
+  },
+  "g-auxin-2012": {
+   "label": "A genomics approach to understanding the role of auxin in apple (Malus x domestica) fruit size control. BMC Plant Biology, 2012. doi 10.1186/1471-2229-12-7",
+   "href": "https://doi.org/10.1186/1471-2229-12-7",
+   "type": "paper",
+   "year": 2012,
+   "read": "FULL",
+   "quote": "In 'Royal Gala' apples, Stage 1 takes 0-25 days after full bloom (DAFB), rapid growth (Stage 2) covers 20-60 DAFB"
+  },
+  "g-cortex-2020": {
+   "label": "Higher growth of the apple (Malus x domestica Borkh.) fruit cortex is supported by resource intensive metabolism during early development. BMC Plant Biology, 2020. doi 10.1186/s12870-020-2280-2",
+   "href": "https://doi.org/10.1186/s12870-020-2280-2",
+   "type": "paper",
+   "year": 2020,
+   "read": "FULL",
+   "quote": "Early fruit growth involves intensive cell production (generation of new cells in a population through cell division) [7], and extends from ~ 8 until ~ 30 days after full bloom (DAFB)"
+  },
+  "g-quebec-2026": {
+   "label": "Integration of X-Ray CT, Sensor Fusion, and Machine Learning for Advanced Modeling of Preharvest Apple Growth Dynamics. Sensors, 2026. doi 10.3390/s26020623",
+   "href": "https://doi.org/10.3390/s26020623",
+   "type": "paper",
+   "year": 2026,
+   "read": "FULL",
+   "quote": "the low-crop fruits achieving the largest diameter (62.3 ± 2.8 mm), followed by standard (55.6 ± 3.2 mm) and high crop treatments (49.2 ± 2.1 mm)"
+  },
+  "g-empire-2025": {
+   "label": "Growth regulation during early fruit development in apple (Malus x domestica Borkh.): a temporal event map of transcriptome and phytohormone changes. BMC Plant Biology, 2025. doi 10.1186/s12870-025-07632-1",
+   "href": "https://doi.org/10.1186/s12870-025-07632-1",
+   "type": "paper",
+   "year": 2025,
+   "read": "FULL",
+   "quote": "Fruit diameter increased by over six-fold, fruit length by 3.5-fold, and fruit volume by over 150-fold between 6 and 26 DAFB (Fig. 1A)."
+  }
+ },
+ "unknown": [
+  "Absolute fruit diameter between full bloom and day 100 for Gala or any variety in the texts we read; the growth figures sit in figures we did not read.",
+  "Fruit mass (grams) over time: none of the texts read gave a mass series in numbers, so massG is null everywhere.",
+  "The exact day of each Quebec harvest mean: the sentence does not say, so day 134 is an assumption.",
+  "Mature diameter of any named variety under any named climate in a primary source we read; the asymptote is assumed.",
+  "Harvest day for a commercial apple: it varies by variety and by the grower's judgement, and no source we read gives one day."
+ ],
+ "ledger": [
+  {
+   "kind": "papers",
+   "status": "read",
+   "note": "Five papers read at full text (PMC and open XML): PMC2993910, PMC3398290, PMC7020378, PMC12845755, PMC12642101 (Empire, quote only, CC BY-NC-ND), plus the 2023 review in Frontiers."
+  },
+  {
+   "kind": "papers",
+   "status": "found, not opened",
+   "note": "PMC4225529 (Royal Gala and Scifresh, CC BY 2.0). Its Figure 1B holds fruit weight over time. The figure image was not retrieved: the Europe PMC and PMC image links returned web pages, not the picture. Reading it is a next step."
+  },
+  {
+   "kind": "datasets",
+   "status": "not searched",
+   "note": "No dataset search done for this section yet (for example USDA or open tree-fruit growth data)."
+  },
+  {
+   "kind": "preprints",
+   "status": "not searched",
+   "note": "No preprint search done for this section."
+  },
+  {
+   "kind": "theses",
+   "status": "not searched",
+   "note": "No thesis search done for this section."
+  },
+  {
+   "kind": "extension",
+   "status": "not searched",
+   "note": "No land-grant extension search done for this section; extension bulletins often publish bloom-to-harvest day counts by variety."
+  },
+  {
+   "kind": "trade press",
+   "status": "not searched",
+   "note": "No trade press search done for this section."
+  },
+  {
+   "kind": "other languages",
+   "status": "not searched",
+   "note": "No non-English search done."
+  },
+  {
+   "kind": "talks and video",
+   "status": "not searched",
+   "note": "No talks or videos searched for this section."
+  },
+  {
+   "kind": "forums",
+   "status": "not searched",
+   "note": "No forums searched for this section."
+  },
+  {
+   "kind": "patents",
+   "status": "not searched",
+   "note": "Not relevant to this section; not searched."
+  },
+  {
+   "kind": "regulator",
+   "status": "not searched",
+   "note": "Not relevant to this section; not searched."
+  }
+ ]
+}

@@ -14,7 +14,7 @@ for (const f of fs.readdirSync(new URL("content/", root)).filter((x) => x.endsWi
     const at = `${a.slug}.${i}`;
     if (!["swap", "shop", "cook", "do"].includes(x.kind)) errs.push(`${at}: kind ${x.kind}`);
     if (x.kind === "do" && (x.items || x.recipe)) errs.push(`${at}: a "do" step has items or a recipe`);
-    if (x.recipe && !recipes.has(x.recipe)) errs.push(`${at}: unknown recipe ${x.recipe}`);
+    for (const id of [].concat(x.recipe || [])) if (!recipes.has(id)) errs.push(`${at}: unknown recipe ${id}`);
     if (x.remind && x.remind.length > 60) errs.push(`${at}: reminder over 60 characters`);
     for (const it of x.items || []) if (!aisles[it]) errs.push(`${at}: no aisle for ${it}`);
   });

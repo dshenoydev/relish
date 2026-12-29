@@ -1,0 +1,518 @@
+{
+ "id": "orchard",
+ "title": "In the orchard",
+ "line": "What the USDA measured on whole oranges bought in shops, beside the legal limit for each compound.",
+ "cards": [
+  {
+   "id": "o-residues",
+   "title": "What was measured on oranges",
+   "line": "Of 708 orange samples, 11 of the 225 compounds tested were found at least once; none was above its tolerance.",
+   "more": [
+    "The USDA Pesticide Data Program (PDP) collects fresh oranges from terminal and wholesale markets and chain-store distribution centres, using retail stores only as proxy sites. In 2025 it analysed 708 orange samples. Each row is one compound found at least once: how many samples were tested, how many had a detection, and the highest level found. The table shows 11 of the 225 compounds tested; the other 214 were not detected in the 708 samples.",
+    "A detection means the lab measured an amount above its limit of detection (LOD), the smallest amount its method reports reliably. Levels are in parts per million (ppm): milligrams of compound in each kilogram of orange.",
+    "The tolerance is the most residue the law allows on that food. The table gives the Code of Federal Regulations (CFR) value for oranges. The summary's own footnotes: FH means food handling, OT means restricted use, MP means the tolerance was taken from a parent compound, NT means no tolerance was set."
+   ],
+   "facts": [
+    {
+     "k": "Orange samples tested",
+     "v": "708",
+     "src": [
+      "o-pdp"
+     ]
+    },
+    {
+     "k": "Compounds tested on oranges",
+     "v": "225",
+     "src": [
+      "o-pdp"
+     ]
+    },
+    {
+     "k": "Compounds found at least once",
+     "v": "11",
+     "src": [
+      "o-pdp"
+     ]
+    },
+    {
+     "k": "Detections added up over all compounds and samples",
+     "v": "1,807 (a count of detections, not of samples)",
+     "src": [
+      "o-pdp"
+     ]
+    },
+    {
+     "k": "Samples with a level above a tolerance",
+     "v": "none",
+     "src": [
+      "o-pdp"
+     ]
+    },
+    {
+     "k": "Samples with a residue that has no tolerance",
+     "v": "none",
+     "src": [
+      "o-pdp"
+     ]
+    }
+   ],
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "links": [
+    "o-timing",
+    "o-shows"
+   ],
+   "test": {
+    "hypothesis": "The levels in the table are the levels a shopper would find on a whole orange, not an underestimate caused by the way the sample is prepared.",
+    "procedure": "Take 20 whole oranges from one store lot. Analyse each as PDP does (cold water rinse, peel, homogenize) and, from the same fruit, analyse peel and pulp separately.",
+    "controls": {
+     "untreated": {
+      "what": "Oranges from a source the lab confirms carries no postharvest fungicide, if one can be found",
+      "why": "Shows the level when no treatment was applied."
+     },
+     "negative": {
+      "what": "Blank samples (nothing added) run through every step",
+      "why": "Shows the method does not create a false detection."
+     },
+     "positive": {
+      "what": "Peel and pulp spiked with a known amount of imazalil",
+      "why": "Shows the method recovers a known amount, so a low reading means low residue, not a failed test."
+     }
+    },
+    "readout": "Imazalil, thiabendazole and azoxystrobin in micrograms per kilogram, by liquid chromatography with tandem mass spectrometry (LC-MS/MS), per fruit, peel and pulp separately.",
+    "ifRight": "Peel and pulp readings differ clearly, and the whole-fruit value sits between them in proportion to the peel mass.",
+    "ifWrong": "Whole-fruit values are far from the mass-weighted peel and pulp values, meaning the homogenizing step changes the result.",
+    "cost": "Needs a contract lab for about 20 fruits plus blanks and spikes. Sending samples out and paying is Amit's yes."
+   }
+  },
+  {
+   "id": "o-timing",
+   "title": "Why most detections are postharvest fungicides",
+   "line": "Imazalil was found on 90% of samples and thiabendazole on 79%; both are used after picking, in the packing house.",
+   "more": [
+    "A postharvest treatment is applied after picking, before fruit is shipped. The summary gives azoxystrobin, imazalil, o-phenylphenol and thiabendazole as examples of postharvest fungicides. A fungicide is a chemical that stops fungi, here the moulds that rot fruit in storage.",
+    "PDP samples come from terminal and wholesale markets and chain-store distribution centres, so the table includes residues from after packing and transport as well as from the grove. The summary says some detections most likely reflect postharvest applications to the raw fruit.",
+    "The table cannot separate postharvest use from preharvest use of the same compound, because the same compound can be used both ways. The summary notes that PDP data capture both."
+   ],
+   "facts": [
+    {
+     "k": "Imazalil detected",
+     "v": "640 of 708 samples (90.4%), highest 0.73 ppm, tolerance 10 ppm",
+     "src": [
+      "o-pdp",
+      "o-cfr"
+     ]
+    },
+    {
+     "k": "Thiabendazole detected",
+     "v": "562 of 708 samples (79.4%), highest 0.55 ppm, tolerance 10 ppm",
+     "src": [
+      "o-pdp",
+      "o-cfr"
+     ]
+    },
+    {
+     "k": "Azoxystrobin detected",
+     "v": "231 of 708 samples (32.6%), highest 0.32 ppm, tolerance 15 ppm",
+     "src": [
+      "o-pdp",
+      "o-cfr"
+     ]
+    }
+   ],
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "links": [
+    "o-residues",
+    "o-shows"
+   ]
+  },
+  {
+   "id": "o-shows",
+   "title": "What the table shows, and what it does not",
+   "line": "A detection says a compound was present above a tiny threshold. It does not say how much a person eats, or that a law was broken.",
+   "more": [
+    "What it shows: what a shopper could find on a whole orange at the store, in the two years sampled. Before testing, PDP analysts wash each sample for 15 to 20 seconds in gently running cold water, as a consumer may do. No chemicals, soap or special wash is used.",
+    "What it does not show: how much residue a person takes in. The summary's orange entry says to peel each fruit and remove excess white membrane; the lab then homogenizes (grinds into one even mix) the fruit, so the table cannot say how much sits on the peel or in the pulp.",
+    "What it does not show: origin, variety or organic status. The summary says samples were picked without regard to country, variety, season or organic label, so the table cannot split oranges by any of them."
+   ],
+   "facts": [
+    {
+     "k": "Sample",
+     "v": "one whole orange sample, about 5 pounds (2.3 kg)",
+     "src": [
+      "o-pdp"
+     ]
+    },
+    {
+     "k": "Sampling period for oranges",
+     "v": "January 2024 to December 2025",
+     "src": [
+      "o-pdp"
+     ]
+    }
+   ],
+   "src": [
+    "o-pdp"
+   ],
+   "links": [
+    "o-residues",
+    "o-timing"
+   ]
+  }
+ ],
+ "season": [],
+ "residues": [
+  {
+   "pesticide": "Imazalil",
+   "what": "fungicide",
+   "samples": 708,
+   "detections": 640,
+   "detectedPct": 90.4,
+   "rangePpm": [
+    0.01,
+    0.73
+   ],
+   "maxPpm": 0.73,
+   "limitOfDetectionPpm": 0.01,
+   "tolerancePpm": 10.0,
+   "tolerancePdpPpm": 10.0,
+   "tolNote": "PDP lists 10.0 ppm with OT (restricted use; consult CFR).",
+   "cfr": "40 CFR 180.413, Fruit, citrus, postharvest: 10.0 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 121"
+  },
+  {
+   "pesticide": "Thiabendazole",
+   "what": "fungicide",
+   "samples": 708,
+   "detections": 562,
+   "detectedPct": 79.4,
+   "rangePpm": [
+    0.01,
+    0.55
+   ],
+   "maxPpm": 0.55,
+   "limitOfDetectionPpm": 0.01,
+   "tolerancePpm": 10.0,
+   "tolerancePdpPpm": 10.0,
+   "tolNote": "PDP lists 10 ppm.",
+   "cfr": "40 CFR 180.242, Fruit, citrus, group 10-10: 10 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 186"
+  },
+  {
+   "pesticide": "Fludioxonil",
+   "what": "fungicide",
+   "samples": 708,
+   "detections": 268,
+   "detectedPct": 37.9,
+   "rangePpm": [
+    0.005,
+    0.25
+   ],
+   "maxPpm": 0.25,
+   "limitOfDetectionPpm": 0.005,
+   "tolerancePpm": 10.0,
+   "tolerancePdpPpm": 10.0,
+   "tolNote": "PDP lists 10 ppm.",
+   "cfr": "40 CFR 180.516, Fruit, citrus, group 10-10: 10 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 110"
+  },
+  {
+   "pesticide": "Azoxystrobin",
+   "what": "fungicide",
+   "samples": 708,
+   "detections": 231,
+   "detectedPct": 32.6,
+   "rangePpm": [
+    0.002,
+    0.32
+   ],
+   "maxPpm": 0.32,
+   "limitOfDetectionPpm": 0.002,
+   "tolerancePpm": 15.0,
+   "tolerancePdpPpm": 15.0,
+   "tolNote": "PDP lists 15.0 ppm.",
+   "cfr": "40 CFR 180.507, Fruit, citrus, group 10-10: 15.0 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 56"
+  },
+  {
+   "pesticide": "Pyrimethanil",
+   "what": "fungicide",
+   "samples": 708,
+   "detections": 87,
+   "detectedPct": 12.3,
+   "rangePpm": [
+    0.003,
+    0.23
+   ],
+   "maxPpm": 0.23,
+   "limitOfDetectionPpm": 0.003,
+   "tolerancePpm": 10.0,
+   "tolerancePdpPpm": 10.0,
+   "tolNote": "PDP lists 10 ppm.",
+   "cfr": "40 CFR 180.518, Fruit, citrus, group 10-10: 10 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 169"
+  },
+  {
+   "pesticide": "Acetamiprid",
+   "what": "insecticide",
+   "samples": 708,
+   "detections": 6,
+   "detectedPct": 0.8,
+   "rangePpm": [
+    0.011,
+    0.02
+   ],
+   "maxPpm": 0.02,
+   "limitOfDetectionPpm": 0.01,
+   "tolerancePpm": 1.0,
+   "tolerancePdpPpm": 1.0,
+   "tolNote": "PDP lists 1.0 ppm.",
+   "cfr": "40 CFR 180.578, Fruit, citrus, group 10-10: 1.0 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 49"
+  },
+  {
+   "pesticide": "Propiconazole",
+   "what": "fungicide",
+   "samples": 708,
+   "detections": 5,
+   "detectedPct": 0.7,
+   "rangePpm": [
+    0.01,
+    0.033
+   ],
+   "maxPpm": 0.033,
+   "limitOfDetectionPpm": 0.01,
+   "tolerancePpm": 8.0,
+   "tolerancePdpPpm": 8.0,
+   "tolNote": "PDP lists 8.0 ppm.",
+   "cfr": "40 CFR 180.434, Fruit, citrus, group 10-10: 8.0 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 164"
+  },
+  {
+   "pesticide": "Imidacloprid",
+   "what": "insecticide",
+   "samples": 708,
+   "detections": 4,
+   "detectedPct": 0.6,
+   "rangePpm": [
+    0.011,
+    0.014
+   ],
+   "maxPpm": 0.014,
+   "limitOfDetectionPpm": 0.01,
+   "tolerancePpm": 0.7,
+   "tolerancePdpPpm": 0.7,
+   "tolNote": "PDP lists 0.70 ppm.",
+   "cfr": "40 CFR 180.472, Fruit, citrus, group 10: 0.70 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 122"
+  },
+  {
+   "pesticide": "Piperonyl butoxide",
+   "what": "insecticide",
+   "samples": 708,
+   "detections": 2,
+   "detectedPct": 0.3,
+   "rangePpm": [
+    0.005,
+    0.006
+   ],
+   "maxPpm": 0.006,
+   "limitOfDetectionPpm": 0.005,
+   "tolerancePpm": 8.0,
+   "tolerancePdpPpm": 10.0,
+   "tolNote": "PDP lists 10 ppm with FH (food handling, applies where no higher or specific tolerance exists). The orange-specific 8 ppm is used here.",
+   "cfr": "40 CFR 180.127, Orange, postharvest: 8 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 158"
+  },
+  {
+   "pesticide": "Clothianidin",
+   "what": "insecticide",
+   "samples": 708,
+   "detections": 1,
+   "detectedPct": 0.1,
+   "rangePpm": [
+    0.032,
+    0.032
+   ],
+   "maxPpm": 0.032,
+   "limitOfDetectionPpm": 0.01,
+   "tolerancePpm": 0.4,
+   "tolerancePdpPpm": 0.4,
+   "tolNote": "PDP lists 0.40 ppm with MP (tolerance taken from the parent compound, the higher value).",
+   "cfr": "40 CFR 180.565 (thiamethoxam, parent), Fruit, citrus, group 10: 0.40 ppm; clothianidin's own limit at 180.586 is 0.07 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 73"
+  },
+  {
+   "pesticide": "Pyraclostrobin",
+   "what": "fungicide",
+   "samples": 708,
+   "detections": 1,
+   "detectedPct": 0.1,
+   "rangePpm": [
+    0.01,
+    0.01
+   ],
+   "maxPpm": 0.01,
+   "limitOfDetectionPpm": 0.003,
+   "tolerancePpm": 2.0,
+   "tolerancePdpPpm": 2.0,
+   "tolNote": "PDP lists 2.0 ppm.",
+   "cfr": "40 CFR 180.582, Fruit, citrus, group 10-10: 2.0 ppm",
+   "year": 2025,
+   "src": [
+    "o-pdp",
+    "o-cfr"
+   ],
+   "pdpTable": "PDP 2025 Annual Summary, Appendix B, PDF page 166"
+  }
+ ],
+ "terms": {
+  "tolerance": "The most residue of a compound that the law allows on a food. Set per compound and per food.",
+  "ppm": "Parts per million: one milligram of compound in each kilogram of food.",
+  "LOD": "Limit of detection: the smallest amount a test reports reliably. Below it, the lab cannot say the compound is there.",
+  "PDP": "Pesticide Data Program: the USDA's yearly testing of foods bought in shops.",
+  "CFR": "Code of Federal Regulations: the US rulebook. Part 180 of Title 40 holds the pesticide tolerances.",
+  "postharvest": "After picking. A postharvest treatment is applied in the packing house or store, not in the field.",
+  "fungicide": "A chemical that stops fungi, including the moulds that rot fruit.",
+  "homogenize": "To grind a whole sample into one even mix, so every part of it is tested together.",
+  "FH": "Food handling: a tolerance that covers food-handling establishments for commodities without a specific tolerance.",
+  "OT": "Restricted use: the tolerance has conditions; the CFR must be consulted.",
+  "MP": "Tolerance taken from a parent compound, the higher of the two values.",
+  "NT": "No tolerance set for that compound on that food.",
+  "USDA": "United States Department of Agriculture: the federal agency that runs PDP and publishes the summary.",
+  "LC-MS/MS": "Liquid chromatography with tandem mass spectrometry: a liquid flow separates the mix, then the instrument weighs each fragment of a molecule twice to identify it."
+ },
+ "sources": {
+  "o-pdp": {
+   "label": "USDA Agricultural Marketing Service (AMS), Pesticide Data Program Annual Summary, Calendar Year 2025 (PDF, 406 pages; Appendix B tables for fruit and vegetables)",
+   "href": "https://www.ams.usda.gov/sites/default/files/media/PDP2025AnnualSummary.pdf",
+   "type": "agency",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Commodities that did not have any samples exceeding the established tolerances were the following:"
+  },
+  "o-cfr": {
+   "label": "40 CFR part 180, tolerances for pesticide residues (eCFR, title 40, up to date as of 23 December 2026); sections 180.127, 180.242, 180.413, 180.434, 180.472, 180.507, 180.516, 180.518, 180.565, 180.578, 180.582, 180.586",
+   "href": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-E/part-180",
+   "type": "regulation",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Orange, postharvest"
+  }
+ },
+ "unknown": [
+  "Insects on or in oranges: not written yet.",
+  "Diseases of orange trees and fruit: not written yet.",
+  "Field work (planting, growing, picking) and sprays used on oranges in the grove, by name and timing: not written yet.",
+  "Typical number of compounds on one orange (median per sample): the summary gives counts per compound, not per sample, so it was not computed.",
+  "Whether peel is removed before homogenizing: answered by the summary, which says to peel each orange and remove excess white membrane (PDF page 25).",
+  "How a postharvest fungicide binds to the peel: the molecular account is not sourced yet.",
+  "Origin split of orange samples (domestic or imported): the summary shows the monthly pattern (Figure 3) but the counts were not extracted.",
+  "Organic split for oranges: not available; the summary says samples were selected without regard to organic labelling (PDF page 7).",
+  "Tolerances after 2025: the summary says its tolerances apply to 2025; the CFR values were read as of 23 December 2026.",
+  "Walls: none met. The 2025 raw data files (DOI 10.15482/USDA.ADC/1520764) were not opened; the summary tables were used.",
+  "Earlier years: not read; the task asked for the most recent annual summary (2025)."
+ ],
+ "ledger": [
+  {
+   "kind": "datasets",
+   "status": "read",
+   "note": "PDP 2025 Annual Summary, Appendix B: the 225 orange rows, read by word position on each PDF page (pages 49 to 186)"
+  },
+  {
+   "kind": "regulator",
+   "status": "read",
+   "note": "40 CFR part 180 via eCFR XML (api/versioner/v1, title 40, part 180, date 2026-12-23): 11 compound sections and their citrus rows"
+  },
+  {
+   "kind": "datasets",
+   "status": "found, not opened",
+   "note": "Ag Data Commons, DOI 10.15482/USDA.ADC/1520764 (raw 2025 files)"
+  },
+  {
+   "kind": "regulator",
+   "status": "found, not opened",
+   "note": "AMS PDP page https://www.ams.usda.gov/datasets/pdp (links read; data files not opened)"
+  },
+  {
+   "kind": "papers",
+   "status": "not searched",
+   "note": "not in this unit"
+  },
+  {
+   "kind": "trade press",
+   "status": "not searched",
+   "note": "not in this unit"
+  },
+  {
+   "kind": "other languages",
+   "status": "not searched",
+   "note": "not in this unit"
+  },
+  {
+   "kind": "talks and video",
+   "status": "not searched",
+   "note": "not in this unit"
+  },
+  {
+   "kind": "forums",
+   "status": "not searched",
+   "note": "not in this unit"
+  }
+ ]
+}

@@ -1,0 +1,490 @@
+{
+ "id": "grow",
+ "title": "From flower to fruit (orange)",
+ "line": "A sweet orange starts as one flower, divides its cells for about eight weeks, then swells for months; the measured Valencia fruit was picked at harvest maturity on day 250.",
+ "cards": [
+  {
+   "id": "g-o-bloom",
+   "title": "Flower and fruit set",
+   "line": "Citrus flowers open over several weeks, so one tree holds fruit of many sizes at once.",
+   "more": [
+    "A citrus flower opens, its pollen reaches the stigma, and the ovary at its base starts to swell into a fruit if it is fertilised. Not every flower sets fruit; most fall.",
+    "Timing differs by place. The Corsica study says that 'In Corsica, citrus flowering is spread over 4–6 weeks, depending on the spring climate.' Fruit from early and late flowers therefore sit side by side on one tree, which is why the early-stage samples in that study came in many sizes."
+   ],
+   "facts": [
+    {
+     "k": "Flowering spread (Corsica)",
+     "v": "4 to 6 weeks, depending on spring climate",
+     "src": [
+      "g-size-classes-2024"
+     ]
+    }
+   ],
+   "src": [
+    "g-size-classes-2024"
+   ],
+   "links": [
+    "g-o-divide",
+    "g-o-gap"
+   ]
+  },
+  {
+   "id": "g-o-divide",
+   "title": "Cell division phase",
+   "line": "For about eight weeks after flowering the fruit grows by making new cells, not by making them bigger.",
+   "more": [
+    "Cell division means one cell splitting into two, and each new cell copies its DNA first. The fruit gains cells, not yet size per cell.",
+    "The Corsica paper states the phase: 'The development of citrus fruits occurs in three distinct phases: cell division, lasting about 8 weeks after flowering; cell enlargement, spanning 3 to 6 months; and ripening.' This is a statement in that paper that cites earlier work, not a number we measured on our own fruit."
+   ],
+   "facts": [
+    {
+     "k": "Cell division window",
+     "v": "about 8 weeks after flowering (stated, citing earlier work)",
+     "src": [
+      "g-size-classes-2024"
+     ]
+    }
+   ],
+   "src": [
+    "g-size-classes-2024"
+   ],
+   "links": [
+    "g-o-gap",
+    "g-o-bloom"
+   ],
+   "test": {
+    "hypothesis": "The fruit's count of cells rises fastest in the first eight weeks and slows after; the size gain after that comes from cell enlargement.",
+    "procedure": "Tag 30 fruitlets at full bloom on untreated trees. From week 2 to week 14, take 5 fruitlets a week, cut thin slices, and count cells per unit area under a microscope; in parallel record the diameter of the tagged fruit.",
+    "controls": {
+     "untreated": {
+      "what": "Fruit on the same trees that are not sampled",
+      "why": "Shows the natural curve without the cost of cutting."
+     },
+     "negative": {
+      "what": "Slices from fruit already past 120 days, where division is said to be over",
+      "why": "Cell counts there should not rise; if they do, the counting method is at fault."
+     },
+     "positive": {
+      "what": "A slice of a known cell-count standard, such as a reference tissue",
+      "why": "Shows the counter finds a change when one is there."
+     }
+    },
+    "readout": "Cells per square millimetre of slice, per week, against diameter.",
+    "ifRight": "Cell count per area climbs through week 8 and flattens; diameter keeps rising after that.",
+    "ifWrong": "Cell count keeps rising past week 8, or diameter rises before cell count does.",
+    "cost": "About 150 fruitlets over 14 weeks, one season, a microscope and a sectioning method; several days of lab work a week."
+   }
+  },
+  {
+   "id": "g-o-gap",
+   "title": "The unmeasured early and middle growth (day 0 to 120)",
+   "line": "No source we read gives a measured size for orange fruit between the end of cell division and the first measured day, 120.",
+   "more": [
+    "This is the window where the cell-enlargement phase starts. Our model draws a curve through it, but no measured point sits there.",
+    "This is the main gap on this page. A reader should treat the curve between day 0 and day 120 as a guess shaped by the Gompertz form, not as data."
+   ],
+   "facts": [
+    {
+     "k": "Measured diameter in this window",
+     "v": "none found in the sources read",
+     "src": [
+      "g-valencia-2026"
+     ]
+    }
+   ],
+   "src": [
+    "g-valencia-2026",
+    "g-size-classes-2024"
+   ],
+   "links": [
+    "g-o-divide",
+    "g-o-enlarge"
+   ]
+  },
+  {
+   "id": "g-o-enlarge",
+   "title": "Cell enlargement and the measured growth",
+   "line": "From day 120 to day 250 the Valencia fruit gains about 16 mm of width and nearly 110 g of fresh weight.",
+   "more": [
+    "Cell enlargement means each cell takes up water into its vacuole, the large central store. The cell wall stretches and the fruit swells, so size grows while cell count changes little.",
+    "In the Antalya trial, width rose from 54.73 ± 3.0 mm at day 120 to 70.70 ± 4.91 mm at day 250, and fresh weight from 75.80 ± 8.95 g to 185.67 ± 33.49 g. Length rose less: 58.94 mm at day 120 and 64.45 mm at day 180; the paper says length did not change significantly after stage III. So, by our inference (the paper does not state it), the fruit grows wider than long with age."
+   ],
+   "facts": [
+    {
+     "k": "Width, day 120 to 250",
+     "v": "54.73 mm to 70.70 mm (mean, 30 fruits)",
+     "src": [
+      "g-valencia-2026"
+     ]
+    },
+    {
+     "k": "Fresh weight, day 120 to 250",
+     "v": "75.80 g to 185.67 g",
+     "src": [
+      "g-valencia-2026"
+     ]
+    }
+   ],
+   "src": [
+    "g-valencia-2026",
+    "g-vpd-2023"
+   ],
+   "links": [
+    "g-o-ripen",
+    "g-o-gap"
+   ]
+  },
+  {
+   "id": "g-o-ripen",
+   "title": "Peel colour and harvest maturity",
+   "line": "The peel turns from green to orange over the last 40 days, and the source calls day 250 harvest maturity.",
+   "more": [
+    "Colour comes from pigments in the peel changing as chlorophyll, the green pigment, breaks down. In the Antalya trial, day 210 is the onset of peel colouring, day 230 'approaches physiological maturity', and day 250 'reaches harvest maturity'.",
+    "Harvest maturity is the grower's and the paper's word for the stage at which the fruit is judged ready to pick. It is not the same as the largest size the fruit could reach; the curve keeps rising if the fruit is left on the tree."
+   ],
+   "facts": [
+    {
+     "k": "Harvest maturity (this trial)",
+     "v": "day 250 after flowering, 4 January 2025",
+     "src": [
+      "g-valencia-2026"
+     ]
+    }
+   ],
+   "src": [
+    "g-valencia-2026"
+   ],
+   "links": [
+    "g-o-enlarge"
+   ]
+  },
+  {
+   "id": "g-o-measure",
+   "title": "How the size was measured",
+   "line": "An electronic caliper gave width and length on each of 30 fruits; a balance gave fresh weight.",
+   "more": [
+    "A caliper is a pair of jaws that closes on the fruit; the reading is the distance between them. The paper measured length and width with an electronic caliper on all 30 fruits at each stage.",
+    "Fresh weight is the mass just after picking, before water is lost. The paper weighed each fruit on a precision balance."
+   ],
+   "facts": [
+    {
+     "k": "Sample per stage",
+     "v": "30 fruits (10 per replicate, from five trees); other fruit taken for other analyses",
+     "src": [
+      "g-valencia-2026"
+     ]
+    }
+   ],
+   "src": [
+    "g-valencia-2026"
+   ],
+   "links": [
+    "g-o-fit"
+   ]
+  },
+  {
+   "id": "g-o-fit",
+   "title": "The curve we drew, and where it misses",
+   "line": "A smooth S-shaped curve passes through the measured width and mass at days 120 and 250; before day 120 it is an extrapolation that no early measurement checks.",
+   "more": [
+    "The fit uses the Gompertz form from the apple page, D(t) = A · exp(−b · exp(−c · t)). A is the ceiling the fruit approaches, b sets where the curve starts, and c sets how fast it turns. The apple page explains each term.",
+    "We fixed A at 80 mm as an assumption; no source gives a mature diameter for this trial. With A fixed, the two measured days fix b and c exactly. Mass uses the same form, with a ceiling scaled from A by assuming the fruit is a sphere (mass proportional to diameter cubed). That sphere rule predicts 86 g at day 120 from the measured width, against 75.8 g measured: the fruit is not a perfect sphere, so the mass ceiling is also an assumption."
+   ],
+   "facts": [
+    {
+     "k": "Fitted diameter at day 0",
+     "v": "about 27 mm (model, not data; 17 to 32 mm across the ceilings tried)",
+     "src": [
+      "g-valencia-2026"
+     ]
+    },
+    {
+     "k": "Fitted diameter at day 250",
+     "v": "about 70 mm (matches the measured 70.7 mm by construction)",
+     "src": [
+      "g-valencia-2026"
+     ]
+    }
+   ],
+   "src": [
+    "g-valencia-2026",
+    "g-size-classes-2024"
+   ],
+   "links": [
+    "g-o-gap",
+    "g-o-measure"
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "id": "division",
+   "from": 0,
+   "to": 56,
+   "name": "Cell division",
+   "card": "g-o-divide"
+  },
+  {
+   "id": "gap",
+   "from": 56,
+   "to": 120,
+   "name": "Unmeasured: enlargement starts",
+   "card": "g-o-gap"
+  },
+  {
+   "id": "enlargement",
+   "from": 120,
+   "to": 210,
+   "name": "Enlargement (measured)",
+   "card": "g-o-enlarge"
+  },
+  {
+   "id": "ripening",
+   "from": 210,
+   "to": 250,
+   "name": "Colouring to harvest maturity",
+   "card": "g-o-ripen"
+  }
+ ],
+ "points": [
+  {
+   "day": 120,
+   "diameterMm": 54.73,
+   "massG": 75.8,
+   "stage": "Measured: width 54.73 ± 3.0 mm, mass 75.8 ± 8.95 g, n = 30; length 58.94 ± 4.09 mm. The paper labels this stage 'small, immature green fruit', which does not fit these sizes (about 77% of the day-250 width); see unknown.",
+   "src": [
+    "g-valencia-2026"
+   ]
+  },
+  {
+   "day": 180,
+   "diameterMm": null,
+   "massG": null,
+   "stage": "Stage III. Only length is stated in the text: 64.45 ± 2.71 mm. Width and mass for this stage are in a figure we could not read as numbers.",
+   "src": [
+    "g-valencia-2026"
+   ]
+  },
+  {
+   "day": 250,
+   "diameterMm": 70.7,
+   "massG": 185.67,
+   "stage": "Stage VI, harvest maturity (the paper's label). Width 70.70 ± 4.91 mm, mass 185.67 ± 33.49 g, n = 30.",
+   "src": [
+    "g-valencia-2026"
+   ]
+  }
+ ],
+ "fit": {
+  "equation": "D(t) = A · exp(−b · exp(−c · t)), t in days after flowering (DAF), D in mm (diameter, width); the same form for mass in g with its own ceiling.",
+  "params": {
+   "A_mm": 80.0,
+   "b": 1.0697,
+   "c_per_day": 0.008633,
+   "mass_ceiling_g": 269.0,
+   "mass_b": 3.9371,
+   "mass_c_per_day": 0.009451
+  },
+  "note": "A FIT, not a measurement. Two measured days per curve, so the fit is exact there. Written by orange/build-grow-orange.py. Harvest day 250 is the source's own label; the mature diameter (80 mm) and the mass ceiling are assumptions.",
+  "checks": {
+   "main": {
+    "A": 80.0,
+    "b": 1.0697,
+    "c_per_day": 0.008633,
+    "at_day_0": 27.45,
+    "at_day_56": 41.36,
+    "at_day_120": 54.73,
+    "at_day_180": 63.81,
+    "at_day_250": 70.7,
+    "slope_day_120_mm_per_day": 0.179,
+    "slope_day_200_mm_per_day": 0.109,
+    "inflection_day": 7.8
+   },
+   "mass_main": {
+    "A": 269.0,
+    "b": 3.9371,
+    "c_per_day": 0.009451,
+    "at_day_0": 5.25,
+    "at_day_56": 26.46,
+    "at_day_120": 75.8,
+    "at_day_180": 131.14,
+    "at_day_250": 185.67,
+    "slope_day_120_mm_per_day": 0.907,
+    "slope_day_200_mm_per_day": 0.834,
+    "inflection_day": 145.0
+   },
+   "sphere_prediction_mass_day120_g": 86.13,
+   "sphere_prediction_mass_day120_from_fitted_curve_g": 86.13,
+   "measured_mass_day120_g": 75.8
+  },
+  "scenarios": {
+   "diameter_A_75mm": {
+    "A": 75.0,
+    "b": 1.4782,
+    "c_per_day": 0.012881,
+    "at_day_0": 17.1,
+    "at_day_56": 36.56,
+    "at_day_120": 54.73,
+    "at_day_180": 64.85,
+    "at_day_250": 70.7,
+    "slope_day_120_mm_per_day": 0.222,
+    "slope_day_200_mm_per_day": 0.097,
+    "inflection_day": 30.3
+   },
+   "diameter_A_85mm": {
+    "A": 85.0,
+    "b": 0.9839,
+    "c_per_day": 0.006702,
+    "at_day_0": 31.78,
+    "at_day_56": 43.23,
+    "at_day_120": 54.73,
+    "at_day_180": 63.32,
+    "at_day_250": 70.7,
+    "slope_day_120_mm_per_day": 0.161,
+    "slope_day_200_mm_per_day": 0.113,
+    "inflection_day": -2.4
+   }
+  },
+  "assumptions": [
+   {
+    "a": "Mature diameter A = 80 mm (ceiling of the curve)",
+    "alternative": "75 mm or 85 mm",
+    "effect": "Day 0 diameter moves from about 27 mm (80) to 17 mm (75) or 32 mm (85); the day 120 and day 250 values do not move. Early shape is not identified by two measured days."
+   },
+   {
+    "a": "Harvest day = 250 DAF, the source's 'harvest maturity' label for this trial",
+    "alternative": "a later commercial pick, which the source does not state",
+    "effect": "Shifts where the curve is read as finished. Fruit still grows after day 250 if left on the tree; the model does not extend past it."
+   },
+   {
+    "a": "Width is the diameter",
+    "alternative": "mean of length and width",
+    "effect": "At day 120 length is about 4 mm larger than width (58.94 vs 54.73 mm). Width at day 180 is not stated in the text, so the day 120 to 180 difference is unknown. A mean diameter would lift each size by about 2 mm."
+   },
+   {
+    "a": "Mass ceiling = day 250 mass scaled by (A/width)^3",
+    "alternative": "any other ceiling, e.g. 260 or 300 g",
+    "effect": "Changes the mass curve's shape before day 120 and after 250; the measured points are unchanged."
+   },
+   {
+    "a": "One orchard, one season (Antalya, Türkiye, 2024-25) stands for orange in general",
+    "alternative": "Florida, Spain, California or other seasons",
+    "effect": "Timing and final size differ by place and season; the Valencia clone and the sour-orange rootstock also set size."
+   }
+  ]
+ },
+ "terms": {
+  "DAF": "Days after flowering: the count of days from the day the paper calls flowering. In this trial that is 29 April 2024, when all open flowers had withered.",
+  "Gompertz curve": "An S-shaped growth curve. Growth is slow, then fast, then flat near a ceiling.",
+  "asymptote": "The level a curve approaches but never quite reaches; here, the ceiling for size.",
+  "cell division": "One cell splitting into two; each new cell copies its DNA first.",
+  "cell enlargement": "A cell taking up water into its vacuole, so the cell wall stretches.",
+  "vacuole": "The large water store in the middle of a plant cell.",
+  "caliper": "A measuring tool with two jaws; the reading is the gap between them.",
+  "fresh weight": "The mass of the fruit as picked, before it dries.",
+  "harvest maturity": "The stage at which a grower or paper judges a fruit ready to pick.",
+  "peel colouring": "The change from green to orange as green pigment breaks down and orange pigments build up.",
+  "chlorophyll": "The green pigment that captures light for photosynthesis.",
+  "Valencia": "A sweet orange variety (cultivar) grown for juice, picked late in the season.",
+  "rootstock": "The root system a grafted tree is grown on; the scion (the top) is the variety.",
+  "sour orange": "Citrus aurantium, a common rootstock for sweet orange.",
+  "VPD": "Vapour pressure deficit: how dry the air is, the pull on water leaving leaves and fruit.",
+  "sphere": "A ball shape; a sphere's volume scales with the cube of its diameter.",
+  "PMC": "PubMed Central: a free archive of full-text research papers, each with a number."
+ },
+ "sources": {
+  "g-valencia-2026": {
+   "label": "Developmental Dynamics of Bioactive Composition and Biological Activities of Methanolic Extracts from Orange (Citrus sinensis) Peel. Plants (Basel), 2026. doi 10.3390/plants15193017; PMC13667150",
+   "href": "https://doi.org/10.3390/plants15193017",
+   "type": "paper",
+   "year": 2026,
+   "read": "FULL",
+   "quote": "The flowering date was designated as Apr 29, 2024, when all bloomed flowers withered, and the sampling stages corresponded to 120, 150, 180, 210, 230, and 250 DAF, respectively."
+  },
+  "g-size-classes-2024": {
+   "label": "Metabolite Variations during the First Weeks of Growth of Immature Citrus sinensis and Citrus reticulata. Molecules, 2024. doi 10.3390/molecules29163718; PMC11357260",
+   "href": "https://doi.org/10.3390/molecules29163718",
+   "type": "paper",
+   "year": 2024,
+   "read": "FULL",
+   "quote": "The development of citrus fruits occurs in three distinct phases: cell division, lasting about 8 weeks after flowering; cell enlargement, spanning 3 to 6 months; and ripening."
+  },
+  "g-vpd-2023": {
+   "label": "Testing effects of vapor pressure deficit on fruit growth: a comparative approach using peach, mango, olive, orange, and loquat. Frontiers in Plant Science, 2023. doi 10.3389/fpls.2023.1294195; PMC10765498",
+   "href": "https://doi.org/10.3389/fpls.2023.1294195",
+   "type": "paper",
+   "year": 2023,
+   "read": "FULL",
+   "quote": "In ‘Valencia’ orange, 15 fruits (one per tree) were monitored in two periods, at the time when cell division mechanisms prevailed from 24 to 31 May (early cell division) and from 16 to 21 June (late cell division)."
+  }
+ },
+ "unknown": [
+  "Measured diameter or mass between day 0 and day 120: none in the sources read. The curve there is a model.",
+  "Width and mass at days 150, 180, 210 and 230 in the Antalya trial: shown only in a figure, not as numbers in the text. Only length at 180 is stated.",
+  "Label versus size in the Antalya trial: day 120 fruit is called 'small, immature green' but measures 55 to 59 mm and 76 g. We did not resolve this; the numbers are reported as printed.",
+  "Whether 'harvest maturity' at day 250 is the same as a commercial picking date in Florida, Spain, California or other orange regions: the paper does not say.",
+  "The USDA standards for oranges (grades and minimum sizes, an official source): the page returned an HTTP 403 (access refused) to our fetch. Not read; not used. We did not retry.",
+  "A Valencia Florida source (University of Florida extension, Coggins, fruit development): the lead's PDF returned HTTP 404. Not read.",
+  "Keenan-Valencia diameter series (Horticulturae 2024, fortnightly diameter, Europe PMC search for its title and terms found nothing). Only a search summary was read; the paper itself was not opened. Not used.",
+  "Avanza, Bramardi and Mazza (Valencia late, Argentina, fitted growth models by days after full flowering) and Bain 1958 (Valencia, Australia, fruit radius): leads from a search summary. Not opened; not used.",
+  "Mandarin studies (Shatangju, PMC11478557; Zaomi, PMC11834597): read; mandarin not sweet orange, and the growth numbers are in figures. Not used as orange data.",
+  "Cell-count and cell-size data for orange fruit over time: not found in the sources read."
+ ],
+ "ledger": [
+  {
+   "kind": "papers",
+   "status": "read",
+   "note": "Europe PMC searches (5 queries on orange or Citrus sinensis fruit growth, development, diameter, DAF or DAFB). 3 papers read in full text: PMC13667150, PMC11357260, PMC10765498. Other hits were off-topic or not orange."
+  },
+  {
+   "kind": "preprints",
+   "status": "not searched",
+   "note": "not searched in this pass"
+  },
+  {
+   "kind": "theses",
+   "status": "not searched",
+   "note": "not searched in this pass"
+  },
+  {
+   "kind": "patents",
+   "status": "not searched",
+   "note": "not relevant to growth curves; not searched"
+  },
+  {
+   "kind": "regulator",
+   "status": "found, not opened",
+   "note": "USDA AMS orange standard: refused (HTTP 403) on fetch; not retried."
+  },
+  {
+   "kind": "extension",
+   "status": "found, not opened",
+   "note": "UF IFAS Coggins fruit development PDF: HTTP 404. The search summary also pointed to the Florida NASS (USDA) size survey, not opened."
+  },
+  {
+   "kind": "datasets",
+   "status": "not searched",
+   "note": "USDA NASS and FoodData Central were not queried for orange size or weight by day"
+  },
+  {
+   "kind": "trade press",
+   "status": "not searched",
+   "note": "not searched"
+  },
+  {
+   "kind": "other languages",
+   "status": "not searched",
+   "note": "Spanish and Italian citrus growth literature not searched"
+  },
+  {
+   "kind": "talks and video",
+   "status": "not searched",
+   "note": "not searched"
+  },
+  {
+   "kind": "forums",
+   "status": "not searched",
+   "note": "not searched"
+  }
+ ]
+}

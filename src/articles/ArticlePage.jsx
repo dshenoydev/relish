@@ -22,6 +22,7 @@ import { AgentsCant, DiyaBlock } from "./CommunityBlocks";
 import ArticleNudge from "../active/ArticleNudge.jsx";
 import { ArticleCard } from "./ArticleCard";
 import ReadControl from "../read/ReadControl.jsx";
+import LaterButton from "../read/LaterButton.jsx";
 import Finale from "./Finale.jsx";
 import MoodRow from "./Mood.jsx";
 import { load as wantLoad, save as wantSave } from "../start/want.js";
@@ -192,7 +193,7 @@ export default function ArticlePage() {
         <p className="ar2-kicker"><WorldIcon name={KIND_ICON[a.kind] || "leaf"} size={15} /> {KIND_LABEL[a.kind] || a.kind}</p>
         <h1 className="ar2-title">{a.title}</h1>
         <p className="ar2-dek"><W real={words.real.dek} cozy={words.cozy.dek} /></p>
-        <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}</p>
+        <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}<LaterButton slug={slug} /></p>
         <MoodRow explicit={pickedOk} full={fullAll} setVoice={setVoice} setFull={setFullAll} has={has} sensitive={sensitive} tags={tags} />
       </header>
       {clip ? (

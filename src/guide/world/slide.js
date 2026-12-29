@@ -66,15 +66,15 @@ export default {
     });
 
     // 1. up onto the tip of the letter
-    await hop(home.x, homeSoles, cx, top, big, 1, 560, 30);
+    await hop(home.x, homeSoles, cx, top, big, 1, 480, 30);
     // 2. tiptoe, arms going
-    await tween(380, (t) => {
+    await tween(150, (t) => {
       const w = Math.sin(t * Math.PI * 4) * (0.08 + 0.2 * t);
       r.pose({ x: cx + w * H * 0.12, soles: top, rot: w, frame: Math.floor(t * 7) % 2 ? FRAME.cheer : FRAME.hop });
     });
     // 3. feet shoot out; a hand catches the side of the stroke
     const caught = top + tall * 0.3;
-    await tween(170, (t) => {
+    await tween(110, (t) => {
       r.pose({ x: mix(cx, hang, io(t)), soles: mix(top, caught, t * t), rot: -side * 0.5 * Math.sin(Math.PI * t * 0.8), frame: FRAME.hop }, t > 0.5 ? p.mask : null);
       if (t === 1) contact("grab", face, caught - H * 0.4, 0.4);
     });
@@ -91,20 +91,19 @@ export default {
       r.pose({ x: hang + Math.sin(t * 40) * shiver, soles: y, sx: 0.94, sy: 1.07, rot: side * 0.07, frame: FRAME.idle }, p.mask, scrape(y, shiver > 0.3 ? 1 : 0.4));
     });
     const stuckAt = top + tall * 0.58;
-    await leg(caught, stuckAt, 250, (t) => t * t, 0.9);
-    await tween(200, (t) => r.pose({ x: hang, soles: stuckAt + t * 1.2, sx: 0.96, sy: 1.04, rot: side * 0.07, frame: FRAME.blink }, p.mask));
-    await tween(210, (t) => {
+    await leg(caught, stuckAt, 120, (t) => t * t, 0.9);
+    await tween(60, (t) => r.pose({ x: hang, soles: stuckAt + t * 1.2, sx: 0.96, sy: 1.04, rot: side * 0.07, frame: FRAME.blink }, p.mask));
+    await tween(130, (t) => {
       const y = mix(stuckAt + 1.2, base, t * t);
       r.pose({ x: hang, soles: y, sx: 0.92, sy: 1.1, rot: side * 0.05, frame: FRAME.speak }, p.mask, t < 1 ? scrape(y, 1) : null);
       if (t === 1) contact("land", face + side * 3, base, 0.8);   // on the baseline, this frame
     });
     // 5. splat, blink, laugh
-    await tween(280, (t) => {
+    await tween(110, (t) => {
       const k = Math.sin(Math.PI * Math.min(1, t * 1.25)) * (1 - t * 0.3);
       r.pose({ x: hang + side * 2 * t, soles: base, sx: 1 + 0.3 * k, sy: 1 - 0.32 * k, frame: FRAME.blink });
     });
-    await tween(330, (t) => r.pose({ x: hang + side * 2, soles: base - Math.abs(Math.sin(t * Math.PI * 2)) * 5, frame: FRAME.cheer }));
     // 6. leave the words at once
-    await hop(hang + side * 2, base, home.x, homeSoles, 1, big, 500, 44);
+    await hop(hang + side * 2, base, home.x, homeSoles, 1, big, 320, 44);
   },
 };

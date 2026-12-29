@@ -87,6 +87,7 @@ export default function Live3D({ body, costume = "none", pose, size, onReady }) 
       // being read; the chooser skips it) gets tugged out. Once a page, and never two pages running unasked.
       const game = () => {
         const el = host.current.closest(".gd-sprite");
+        if (document.querySelector("canvas.gd-world")) return;   // a page behaviour is playing (world/)
         if (!el || document.hidden || trick.current || playedThisPage === location.pathname || !canPlay() || !mayPlayAlone()) return;
         const r = el.getBoundingClientRect();
         const near = letters(document.querySelector("main"), { want: WANT.tug, skip: "[data-gd-chunk]" })

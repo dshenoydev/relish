@@ -27,7 +27,7 @@ const act = {
   },
   screen(g, t, env, s) {
     if (t > 0.55 && t < 1.15) {                         // alarm
-      const x = s.x - env.W * 0.55, y = s.y - env.W * 0.6;
+      const x = Math.min(env.vw - 8, s.x), y = s.y - env.W * 0.95;
       g.strokeStyle = "#c8362b"; g.lineWidth = 3; g.lineCap = "round";
       g.beginPath(); g.moveTo(x, y - 9); g.lineTo(x + 1, y); g.moveTo(x + 1.6, y + 6); g.lineTo(x + 1.6, y + 6.2); g.stroke();
     }
@@ -36,9 +36,9 @@ const act = {
       const hx = env.vw - 3, hy = env.lane(0.62) - env.W * 0.75;
       const fx = s.x + env.W * 0.2, fy = s.y - env.W * 0.05;
       const u = reach * (1 - letGo), ex = mix(fx, hx, u), ey = mix(fy, hy, u);
-      g.strokeStyle = "#7f9a35"; g.lineWidth = Math.max(3, env.W * 0.09); g.lineCap = "round";
+      g.strokeStyle = env.skin.colour; g.lineWidth = Math.max(3, env.W * 0.09); g.lineCap = "round";
       g.beginPath(); g.moveTo(fx, fy); g.quadraticCurveTo((fx + ex) / 2 + 7 * letGo, (fy + ey) / 2, ex, ey); g.stroke();
-      g.fillStyle = "#93b044"; g.beginPath(); g.arc(ex, ey, Math.max(3.5, env.W * 0.11), 0, 7); g.fill();
+      g.fillStyle = env.skin.dark; g.beginPath(); g.arc(ex, ey, Math.max(3.5, env.W * 0.11), 0, 7); g.fill();
     }
     laughMarks(g, env, s, span(t, 2.4, 3.45));
   },

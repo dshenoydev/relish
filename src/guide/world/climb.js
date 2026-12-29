@@ -3,6 +3,7 @@
 import { FRAME } from "./actor.js";
 import { torso, pointOn, limb } from "./limbs.js";
 import { place } from "./map.js";
+import { free } from "./room.js";
 
 const STEMS = /[lhbkdHIBDEFKLMNPRT1]/;
 const NO = "[data-gd-key], a, summary, label, button";
@@ -30,7 +31,7 @@ export default {
         if (r.height < 30 || r.top < v.top + 40 || r.bottom > v.bottom - 70 || r.left < v.left + 14 || r.right > v.right - 24) continue;
         if (c.el.closest(NO) || (opts.in && !c.el.closest(opts.in))) continue;
         const first = c.i === 0 || /\s/.test(c.node.nodeValue[c.i - 1]);      // room beside the first letter of a word
-        out.push({ kind: "letter", c, el: c.el, score: r.height + (first ? 30 : 0) + (r.left < v.left + 40 ? 25 : 0) + Math.random() * 25 });
+        out.push({ kind: "letter", map, c, el: c.el, score: r.height + (first ? 30 : 0) + (r.left < v.left + 40 ? 25 : 0) + Math.random() * 25 });
       }
     }
     if (opts.what !== "letter") {
@@ -38,7 +39,7 @@ export default {
         const low = Math.min(b.bottom, v.bottom - 30);
         if (b.width < 140 || low - b.top < 70 || b.top < v.top + 70 || b.left < v.left + 8) continue;
         if (b.el.closest("a, summary, [data-gd-key]") || (opts.in && !b.el.closest(opts.in)) || !edged(b.el)) continue;
-        out.push({ kind: "card", b, el: b.el, score: 60 + Math.random() * 60 });
+        out.push({ kind: "card", map, b, el: b.el, score: 60 + Math.random() * 60 });
       }
     }
     return out.sort((a, b) => b.score - a.score);
@@ -52,21 +53,29 @@ export default {
       const h = p.ink.bottom - p.ink.top;
       if (h < 20) return null;
       const tall = Math.max(34, Math.min(56, h * 1.15));
+      const edge = p.ink.left + Math.max(1, p.size * 0.04), wide = tall * ratio;
+      // it hangs here for seconds: only beside blank paper, and at most a third of it off the screen
+      if (edge - wide * 0.9 < f.map.view.left - wide * 0.3 || !free(f.map, { left: edge - wide * 0.9, right: edge - 2, top: p.ink.top - tall * 0.1, bottom: p.ink.bottom })) return null;
+      const perch = p.ink.left + Math.min(p.ink.right - p.ink.left, tall * 0.6) / 2;
       return {
-        what: "letter", ch: p.ch, size: p.size, glyph: f.c, edge: p.ink.left + Math.max(1, p.size * 0.04), foot: p.ink.bottom, top: p.ink.top,
-        tall, wide: tall * ratio, perch: p.ink.left + Math.min(p.ink.right - p.ink.left, tall * 0.6) / 2,
+        what: "letter",
+        stand: free(f.map, { left: perch - wide / 2, right: perch + wide / 2, top: p.ink.top - tall - 7, bottom: p.ink.top - 2 }), ch: p.ch, size: p.size, glyph: f.c, edge, foot: p.ink.bottom, top: p.ink.top,
+        tall, wide, perch,
         area: { left: p.ink.left - tall, right: p.ink.right + 8, top: p.ink.top - tall, bottom: p.ink.bottom },
       };
     }
     const { b } = f, v = { bottom: scrollY + innerHeight };
     const tall = 52, edge = b.left + 1;
-    const free = (y) => { const hit = document.elementFromPoint(edge + 3 - scrollX, y - scrollY); return !!hit && (hit === b.el || b.el.contains(hit)); };
+    const uncovered = (y) => { const hit = document.elementFromPoint(edge + 3 - scrollX, y - scrollY); return !!hit && (hit === b.el || b.el.contains(hit)); };
     // start no lower than the card can be seen: a sheet or a floating bar may lie over its foot
     let foot = Math.min(b.bottom, v.bottom - 30, b.top + 190);
-    while (foot - b.top >= 70 && !free(foot + 8)) foot -= 14;
-    if (foot - b.top < 70 || !free(b.top + 6)) return null;
+    while (foot - b.top >= 70 && !uncovered(foot + 8)) foot -= 14;
+    if (foot - b.top < 70 || !uncovered(b.top + 6)) return null;
+    const wide = tall * ratio;
+    if (!free(f.map, { left: edge - wide * 0.9, right: edge + 3, top: b.top - tall * 0.1, bottom: foot })) return null;
     return {
-      what: "card", edge, foot, top: b.top, tall, wide: tall * ratio, perch: edge + 24,
+      stand: free(f.map, { left: edge + 24 - wide / 2, right: edge + 24 + wide / 2, top: b.top - tall - 7, bottom: b.top - 2 }),
+      what: "card", edge, foot, top: b.top, tall, wide, perch: edge + 24,
       watch: () => { const r = b.el.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY]; },
       area: { left: edge - tall * 0.7, right: edge + 40, top: b.top - tall, bottom: foot },
     };
@@ -146,6 +155,12 @@ export default {
     }
     // 3. heave over the top and stand on it
     const lip = { x: hangX, y: centre(feet) }, up = { x: p.perch, y: p.top - small.h / 2 };
+    // words above the top: a glad look with its chin over the edge, and away, rather than standing on them
+    if (!p.stand) {
+      await tween(300, (k) => climbing({ x: hangX, y: lip.y - Math.sin(Math.PI * k) * 3, ...small, rot: 0.08 * Math.sin(k * 9) }, hands, toes, glad));
+      await fly(lip, home, 480, small, full, 24, FRAME.hop);
+      return;
+    }
     await tween(420, (k) => {
       const u = io(k), s = { x: mix(lip.x, up.x, io(Math.max(0, k * 1.5 - 0.5))), y: mix(lip.y, up.y, u) - Math.sin(Math.PI * k) * 6, ...small, rot: 0.3 * Math.sin(Math.PI * k) };
       if (k < 0.55) climbing(s, [p.top + 1, p.top + 3], [s.y + small.h * 0.45, s.y + small.h * 0.3], t);

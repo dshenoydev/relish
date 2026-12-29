@@ -103,9 +103,10 @@ Stuck (about 1 in 3): stops half way, wriggles harder, strains, pops out. Contac
 | text moved under the act | the frame clock re-reads the letter every 8 frames; over 1 px cancels |
 | never the sentence being read | letters inside `[data-gd-key]` are not candidates |
 | never a control | letters in links, buttons, summaries, labels are not candidates; canvas is pointer-events none |
-| never covers words for long | 0.3 to 1.5 s at any spot, and it shrinks to letter size where it lingers |
+| never covers words for long | at most about 1 s on any one word: acts hang or sit only on blank paper (`room.js` `free`), else are brief or refused |
+| one show at a time | refused while the guide moves; a guide move or a letter trick ends the act |
 | no reflow, no edits | one absolute canvas on `body`, clipped to the page's width |
-| runs rarely | on its own only with the walk on, after 9 s without scroll, tap or key, once per page |
+| runs rarely | on its own only on article and nutrient pages with the walk on, after 9 s without scroll, tap or key, once per page |
 
 ## Picking and timing (index.js)
 On its own only with the walk on: 9 s without scroll, tap or key, at most 2 acts a page, 60 s apart. Weighted random

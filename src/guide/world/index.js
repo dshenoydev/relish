@@ -37,7 +37,9 @@ const history = [];        // names, newest last
 const usedSpots = new WeakSet();
 
 const quietNow = () => !!getCtx()?.quiet || !!document.querySelector(".gd-layer.is-quiet");
-const blocked = () => (isStill() ? "still" : quietNow() ? "quiet" : document.hidden ? "hidden" : [...document.querySelectorAll(".gd-stage, .gd-hello, .gd-look, .gd-vc, [aria-modal='true'], dialog[open]")].some(onScreen) ? "busy" : "");
+const blocked = () => (isStill() ? "still" : quietNow() ? "quiet" : document.hidden ? "hidden" : getCtx()?.moving ? "moving" : [...document.querySelectorAll(".gd-stage, .gd-hello, .gd-look, .gd-vc, [aria-modal='true'], dialog[open]")].some(onScreen) ? "busy" : "");
+// on its own only on pages that are for reading, never over a form, a tool or a game
+const READING = /^\/(articles|nutrients)\//;
 // some pages keep closed sheets and dialogs in the document: only one the reader can see counts
 const onScreen = (e) => {
   if (e.classList.contains("gd-stage")) return true;
@@ -87,6 +89,7 @@ export async function play(name = "through-o", opts = {}) {
     // a reader who moves on while we are still looking must stop us too
     for (const t of b.scrolls ? ["resize"] : ["scroll", "pointerdown", "touchstart", "keydown", "resize", "wheel"]) on(window, t);
     on(document, "visibilitychange");
+    on(window, "popstate");
     await document.fonts?.ready;
     const t0 = performance.now();
     const map = b.needsMap === false ? null : await prepare();
@@ -127,6 +130,8 @@ export async function play(name = "through-o", opts = {}) {
       let t0f = 0;
       const step = (now) => {
         t0f ||= now;
+        // one show at a time: the guide setting off, or a letter trick starting, ends this one
+        if (getCtx()?.moving || document.querySelector(".gd-stage")) return run.cancel("guide");
         // the text moved under us (a fold opened, a card loaded): stop rather than crawl through empty paper
         if (home && ++n % 8 === 0) { const [x, y] = where(); if (Math.abs(x - home[0]) > 1 || Math.abs(y - home[1]) > 1) return run.cancel("reflow"); }
         const k = Math.min(1, (now - t0f) / ms);
@@ -135,7 +140,8 @@ export async function play(name = "through-o", opts = {}) {
       };
       raf = requestAnimationFrame(step);
     });
-    actor.draw({ x: sprite.from?.x ?? -999, y: sprite.from?.y ?? -999, w: actor.full.w, h: actor.full.h, frame: 0 });
+    // (a fixed canvas is in screen px, the sprite's place in page px)
+    if (!plan.fixed) actor.draw({ x: sprite.from?.x ?? -999, y: sprite.from?.y ?? -999, w: actor.full.w, h: actor.full.h, frame: 0 });
     if (el) el.style.visibility = "hidden";
     history.push(name); if (history.length > 8) history.shift();
     if (plan.spot) usedSpots.add(plan.spot);
@@ -170,14 +176,14 @@ export function startWorld(get) {
   const count = new Map();            // path -> acts played on their own
   let timer = 0, lastEnd = 0, gone = false;
   const stops = [];
-  const api = { play, cancel, get: () => getCtx(), blocked };
+  const api = { play, cancel, get: () => getCtx(), blocked: () => (READING.test(location.pathname) ? blocked() : "page") };
   loadAll().then(() => { if (!gone) for (const b of behaviours.values()) { const off = b.setup?.(api); if (off) stops.push(off); } });
   // on its own: rarely, after the reader has been still for a while, and only with the walk on
   const arm = () => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
       const c = getCtx(), path = location.pathname;
-      if (c?.active && !c.moving && (count.get(path) || 0) < PER_PAGE && performance.now() - lastEnd > (lastEnd ? GAP_MS : 0) && !blocked() && realSprite().el) {
+      if (c?.active && !c.moving && READING.test(path) && (count.get(path) || 0) < PER_PAGE && performance.now() - lastEnd > (lastEnd ? GAP_MS : 0) && !blocked() && realSprite().el) {
         await loadAll();
         for (const name of pickOrder()) {
           const r = await play(name, { auto: true });

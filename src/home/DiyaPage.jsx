@@ -1,4 +1,5 @@
 import Info from "../ui/Info.jsx";
+import ConsultDemos from "./consult/ConsultDemos.jsx";
 // "/diya" — Work with Diya. Every word about Diya comes from src/content/community.json (the same block that closes every
 // article): no invented credentials, prices or testimonials. The button goes to /consult,
 // which holds the booking link once there is one. ≤ 6 entities on the first screen.
@@ -38,6 +39,8 @@ export default function DiyaPage() {
             <Link className="rl-btn" to="/consult">{D.cta.label}</Link>
           </div>
         </section>
+
+        <ConsultDemos />
 
         {D.results?.text && (
           <Fold id="story" icon={<WorldIcon name="heart" size={20} />} title={{ real: "Her family's results", cozy: "Where it started" }}>

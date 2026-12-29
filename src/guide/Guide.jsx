@@ -612,7 +612,7 @@ function GuideInner() {
         </nav>
       )}
       {offer && (
-        <aside className="gd-offer is-hello" aria-label="Reading guide" data-no-gloss>
+        <aside className="gd-offer is-hello" aria-label="Reading guide" data-no-gloss data-gd-entrance={PERSONALITY[look.body]?.entrance || "fly"}>
           <Sprite body={look.body} costume={look.costume} size={72} />
           <div>
             <p><b>Want a walk through this page?</b></p>

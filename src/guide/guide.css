@@ -31,6 +31,16 @@
 /* 3D candidates for the word (29 Dec): the letters are raised by stacked shadows; the dark steps are the gold mixed with ink */
 :root[data-aura-look="depth"]::highlight(gd-aura) { text-shadow: 0 1px 0 color-mix(in srgb, var(--gd-aura) 82%, var(--rl-ink)), 0 2px 0 color-mix(in srgb, var(--gd-aura) 70%, var(--rl-ink)), 0 3px 0 color-mix(in srgb, var(--gd-aura) 58%, var(--rl-ink)), 0 4px 0 color-mix(in srgb, var(--gd-aura) 46%, var(--rl-ink)), 0 7px 10px var(--gd-aura-ink), 0 0 .5em var(--gd-aura); }
 :root[data-aura-look="emboss"]::highlight(gd-aura) { text-shadow: 0 -1px 0 var(--gd-aura-hi), 0 1px 0 color-mix(in srgb, var(--gd-aura) 55%, var(--rl-ink)), 0 2px 1px var(--gd-aura-ink), 0 0 .6em var(--gd-aura); }
+/* card: the highlighted passage is a raised card (a real cast shadow and a lit top edge), like the stack cards; the letters keep
+   their ink colour on it, so the words stay plain and readable */
+.gd-aura.is-card .gd-au-glow, .gd-aura.is-card .gd-au-shadow, .gd-aura.is-card .gd-au-sweep { display: none; }
+.gd-au-card { position: absolute; border-radius: 12px; background: color-mix(in srgb, var(--rl-paper) 94%, var(--gd-aura) 6%);
+  border: 1px solid color-mix(in srgb, var(--gd-aura) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 1px 2px rgba(0, 0, 0, .10), 0 4px 0 color-mix(in srgb, var(--gd-aura) 66%, var(--rl-ink)), 0 6px 10px -4px rgba(0, 0, 0, .26), 0 18px 26px -10px rgba(0, 0, 0, .30);
+  animation: gd-card-rise .42s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes gd-card-rise { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+:root[data-aura-look="card"]::highlight(gd-aura) { text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .gd-au-card { animation: none; } }
 /* the slab look shows only its stepped letters: the soft glow and shadow layers would hide the steps */
 .gd-aura.is-slab .gd-au-glow, .gd-aura.is-slab .gd-au-shadow, .gd-aura.is-slab .gd-au-sweep { display: none; }
 :root[data-aura-look="slab"]::highlight(gd-aura) { text-shadow: 0 -1px 0 var(--gd-aura-hi), 0 1px 0 color-mix(in srgb, var(--gd-aura) 86%, var(--rl-ink)), 0 2px 0 color-mix(in srgb, var(--gd-aura) 74%, var(--rl-ink)), 0 3px 0 color-mix(in srgb, var(--gd-aura) 62%, var(--rl-ink)), 0 4px 0 color-mix(in srgb, var(--gd-aura) 50%, var(--rl-ink)), 0 5px 0 color-mix(in srgb, var(--gd-aura) 40%, var(--rl-ink)), 0 8px 3px var(--gd-aura-ink); }
@@ -174,6 +184,14 @@ body[data-gd-on] .calm-panel { bottom: calc(8.2rem + env(safe-area-inset-bottom,
 @keyframes gd-fly { 0% { opacity: 0; transform: translateX(-115%) rotate(-10deg) scale(.7, 1.2); } 55% { opacity: 1; transform: translateX(7%) rotate(3deg) scale(1.08, .92); } 75% { transform: translateX(-2%) scale(.97, 1.04); } 100% { transform: none; } }
 @keyframes gd-hop { 0%, 100% { transform: none; } 40% { transform: translateY(-14px) scale(.96, 1.06); } 60% { transform: translateY(0) scale(1.1, .9); } }
 .gd-offer.is-hello { animation: gd-fly .9s .15s cubic-bezier(.2, .9, .3, 1.15) both; }
+/* each skin arrives its own way (personality.json "entrance"): drift glides in, drop falls and settles, roll turns in as it lands */
+.gd-offer.is-hello[data-gd-entrance="drift"] { animation: gd-drift .8s .15s ease-out both; }
+.gd-offer.is-hello[data-gd-entrance="drop"] { animation: gd-dropin .7s .15s cubic-bezier(.3, 1.4, .5, 1) both; }
+.gd-offer.is-hello[data-gd-entrance="roll"] { animation: gd-rollin .9s .15s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes gd-drift { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes gd-dropin { from { opacity: 0; transform: translateY(-40px); } 70% { opacity: 1; transform: translateY(4px); } to { transform: none; } }
+@keyframes gd-rollin { from { opacity: 0; transform: translateX(-60px) rotate(-120deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gd-offer.is-hello[data-gd-entrance] { animation: none !important; } }
 .gd-offer.is-hello .gd-sprite { transform-origin: 50% 100%; animation: gd-hop .7s 1.2s 2 both; }
 @media (prefers-reduced-motion: reduce) { .gd-offer.is-hello, .gd-offer.is-hello .gd-sprite { animation: none !important; } }
 .gd-plain { padding: 0 .9rem; border: 1px solid color-mix(in srgb, var(--rl-ink) 35%, transparent); background: transparent; color: var(--rl-ink); }

@@ -22,8 +22,9 @@ export function readProfile(store) {
 }
 
 export function writeProfile(store, profile) {
+  if (!store) return false;
   try {
-    store?.setItem(PROFILE_KEY, JSON.stringify(cleanProfile(profile)));
+    store.setItem(PROFILE_KEY, JSON.stringify(cleanProfile(profile)));
     return true;
   } catch {
     return false;

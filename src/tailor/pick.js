@@ -7,14 +7,17 @@
 import { SITUATIONS } from "./situations.js";
 
 export function pickVariant(block, situationId) {
+  if (block == null) block = { default: "", variants: {} };
   if (typeof block === "string") block = { default: block, variants: {} };
-  const variants = block?.variants || {};
-  const hasVariant = situationId && Object.prototype.hasOwnProperty.call(variants, situationId);
+  const variants = block.variants || {};
+  const known = Boolean(situationId) && SITUATIONS[situationId] !== undefined;
+  const chosen = variants[situationId];
+  const hasVariant = known && typeof chosen === "string" && chosen.trim() !== "";
   if (!hasVariant) {
-    return { text: block.default, situation: null, reason: null, others: otherIds(variants, null) };
+    return { text: block.default ?? "", situation: null, reason: null, others: otherIds(variants, null) };
   }
   return {
-    text: variants[situationId],
+    text: chosen,
     situation: situationId,
     reason: `because you said ${SITUATIONS[situationId]?.label || situationId}`,
     others: otherIds(variants, situationId),

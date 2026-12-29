@@ -64,6 +64,27 @@ test("picker: a bare string block is treated as the default", () => {
   assert.equal(pickVariant("plain", "dining_hall").text, "plain");
 });
 
+test("picker: a missing block does not crash and gives empty text", () => {
+  assert.equal(pickVariant(null, "dining_hall").text, "");
+  assert.equal(pickVariant(undefined, null).text, "");
+});
+
+test("picker: an empty-string variant falls back to the default", () => {
+  const r = pickVariant({ default: "D", variants: { dining_hall: "   " } }, "dining_hall");
+  assert.equal(r.text, "D");
+  assert.equal(r.reason, null);
+});
+
+test("picker: an unknown situation id falls back to the default, with no raw id in the reason", () => {
+  const r = pickVariant({ default: "D", variants: { xyz: "X" } }, "xyz");
+  assert.equal(r.text, "D");
+  assert.equal(r.reason, null);
+});
+
+test("profile: writing with no store returns false (nothing was saved)", () => {
+  assert.equal(writeProfile(undefined, { situation: "dining_hall" }), false);
+});
+
 test("every Q1 answer that maps to a situation is a real situation", () => {
   for (const [, sid] of Object.entries(Q1_ANSWERS)) {
     if (sid !== null) assert.ok(SITUATION_IDS.includes(sid), `unknown situation ${sid}`);
@@ -75,10 +96,16 @@ test("first slice data: vegetarian-muscle has a default and two real situations,
   const data = JSON.parse(readFileSync(url, "utf8"));
   const block = data.blocks["skim.0"];
   assert.ok(block.default && block.default.length > 20);
+  assert.equal(Object.keys(block.variants).length, 2, "exactly two situation variants on the first slice");
+  const meat = /\b(chicken|beef|mutton|lamb|pork|fish|prawn|deli|ham|turkey|bacon|meat)\b/i;
+  const numericTarget = /\b\d+\s*(kcal|cal|calories|kj|kJ|grams?|g)\b/i;
+  const shaming = /\b(lose|burn|cheat|guilt|clean eating|detox|bad food|sinful)\b/i;
   for (const [sid, text] of Object.entries(block.variants)) {
     assert.ok(SITUATION_IDS.includes(sid), `variant for unknown situation ${sid}`);
     assert.ok(text.length > 20, `variant ${sid} too short`);
-    assert.ok(!/\b\d+\s*(kcal|calories|g of protein)\b/i.test(text), `numeric target in ${sid}`);
+    assert.ok(!meat.test(text), `meat word in vegetarian article variant ${sid}`);
+    assert.ok(!numericTarget.test(text), `numeric target in ${sid}`);
+    assert.ok(!shaming.test(text), `shaming or weight wording in ${sid}`);
   }
   assert.ok(block.variants.dining_hall && block.variants.home_kitchen);
 });

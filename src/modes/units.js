@@ -1,11 +1,12 @@
 // Cuts any page's <main> into "one thing at a time" units from its own structure (headings, cards, paragraphs, list items),
 // so no page needs hand-editing. A unit is a list of elements that are shown together. See Modes.jsx.
 
-const SKIP = "script,style,template,nav,[hidden],.rl-top,.rl-foot,.ar2-skip,.sr-only,.rl-sr,.rl-fold-end";
+const SKIP = "script,style,template,[hidden],.rl-top,.rl-foot,.ar2-skip,.sr-only,.rl-sr,.rl-fold-end";
 // shown as one piece however tall they are
-const WHOLE = "p,figure,tr,thead,svg,canvas,picture,video,iframe,form,fieldset,button,a,label,blockquote,pre,details:not([open]),[role=dialog],[data-rm-whole]";
+const WHOLE = "nav,.arc-plan li,.ar2-step,p,figure,tr,thead,svg,canvas,picture,video,iframe,form,fieldset,button,a,label,blockquote,pre,details:not([open]),[role=dialog],[data-rm-whole]";
 const HEAD = "h1,h2,h3,h4,summary,dt,.ar2-kicker,.rl-head-row";
-export const KEEP = ".help-card,.sf-card,[data-gd-safe]";   // helplines: on every screen
+export const KEEP = ".rl-help,.go-talk-care,.help-card,.sf-card,[data-gd-safe]";   // helplines: on every screen
+export const CARE = ".ar2-care,.my-care";   // "when to see someone": never faded or held back
 
 export const mainOf = () => document.querySelector("main") || document.querySelector("#root .rl-page");
 
@@ -48,7 +49,9 @@ export function unitsOf(main) {
     const eh = height(el);
     const starts = el.matches("h2,summary,section") || !!el.querySelector(":scope>h2,:scope>summary");
     // headings lead the next piece; scraps of a line or two ride together
-    const join = cur && !starts && (cur.onlyHead || (h < 90 && eh < 90 && h + eh < vh * 0.4));
+    // two short paragraphs from the same block are one screen, not two
+    const prose = cur && el.matches("p") && cur.els.every((e) => e.matches("p") && e.parentElement === el.parentElement);
+    const join = cur && !starts && (cur.onlyHead || (h < 90 && eh < 90 && h + eh < vh * 0.4) || (prose && h + eh < vh * 0.34));
     if (join) { cur.els.push(el); h += eh; cur.onlyHead = cur.onlyHead && isHead; }
     else {
       cur = { els: [el], onlyHead: isHead, check: starts, head: "" }; h = eh; units.push(cur);

@@ -12,7 +12,11 @@ export default function MotionViewer({ url, onCard }) {
   useEffect(() => {
     let dead = false; setData(null); setErr(null);
     fetch(url).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then((d) => { if (!dead) setData(decodeFrames(d)); }).catch((e) => { if (!dead) setErr(e.message); });
+      .then(async (d) => {
+        // coordinates live in a binary file beside the JSON (see analysis/motion_calmodulin.py write_coords)
+        const buf = typeof d.coords === "object" ? await fetch(url.slice(0, url.lastIndexOf("/") + 1) + d.coords.file).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status + " for the coordinates"); return r.arrayBuffer(); }) : null;
+        if (!dead) setData(decodeFrames(d, buf));
+      }).catch((e) => { if (!dead) setErr(e.message); });
     return () => { dead = true; };
   }, [url]);
   if (err) return <p className="mv-msg">Could not load this movie ({err}).</p>;

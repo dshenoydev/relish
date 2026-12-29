@@ -55,11 +55,11 @@ for (const w of [390, 1280]) {
   ok(`${w}: no errors`, !errs.length, errs.slice(0, 3).join(" | "));
   await c.close();
 }
-for (const [name, opts] of [["reduced motion", { reduced: true }], ["quiet page", { url: `${base}/articles/after-the-diagnosis?guide=cardamom` }]]) {
+for (const [name, opts] of [["reduced motion", { reduced: true }], ["quiet page", { url: `${base}/articles/after-the-diet?guide=cardamom` }]]) {
   const c = await page(opts);
   await sleep(7000);
   await c.shot(`${shots}/${name.replace(" ", "-")}.png`);
-  ok(`${name}: no flight, no canvas, no letter play`, await c.ev("!document.querySelector('.gd-greeter, .gd-canvas, .gd-stage') && !CSS.highlights.has('gd-gone')"));
+  ok(`${name}: no flight, no canvas, no letter play`, await c.ev("!!document.querySelector('main h1') && !/not found/i.test(document.querySelector('main h1').textContent) && !document.querySelector('.gd-greeter, .gd-canvas, .gd-stage') && !CSS.highlights.has('gd-gone')"));
   await c.close();
 }
 console.log(bad ? `${bad} FAILED` : "all passed");

@@ -1,0 +1,23 @@
+/* Name That Microbe. Clues in a list, the picture as one more clue, four name tiles. World differences come from --nm-* tokens. */
+:root, [data-world="real"] { --nm-ink: #16211b; --nm-clue: #dfe3da; --nm-ok: #86a24c; }
+[data-world="cozy"] { --nm-ink: #2a1b26; --nm-clue: #fff3d6; --nm-ok: #86a24c; }
+
+.pk-g-name-microbe .nm-board { display: grid; gap: 12px; color: var(--pk-fg-c); font-family: var(--pk-ui); }
+.pk-g-name-microbe .nm-ask { margin: 0; font: 700 17px/1.35 var(--pk-ui); }
+.pk-g-name-microbe .nm-clues { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pk-g-name-microbe .nm-clue { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--pk-r); background: var(--nm-clue); color: var(--nm-ink); line-height: 1.5; }
+.pk-g-name-microbe .nm-n { font: 600 12px var(--pk-mono); color: #4a5a50; }
+.pk-g-name-microbe .nm-picture { margin: 0; display: grid; gap: 6px; }
+.pk-g-name-microbe .nm-picture img { width: 100%; max-height: 240px; object-fit: contain; border-radius: var(--pk-r); background: var(--nm-clue); }
+.pk-g-name-microbe .nm-picture figcaption { color: var(--pk-dim-c); font-size: 12.5px; }
+.pk-g-name-microbe .nm-clue-pic { list-style: none; }
+.pk-g-name-microbe .nm-more { min-height: 44px; justify-self: start; }
+.pk-g-name-microbe .nm-more small { font-weight: 400; opacity: .8; }
+.pk-g-name-microbe .nm-hand { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.pk-g-name-microbe .nm-choice { min-height: 48px; font: 700 15px var(--pk-ui); }
+.pk-g-name-microbe .nm-why { display: grid; gap: 10px; padding: 12px; border-radius: var(--pk-r); background: var(--pk-screen-2); }
+.pk-g-name-microbe .nm-why p { margin: 0; line-height: 1.5; }
+.pk-g-name-microbe .nm-verdict { font: 700 18px var(--pk-ui); }
+.pk-g-name-microbe .nm-verdict[data-ok="true"] { color: var(--nm-ok); }
+.pk-g-name-microbe .nm-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pk-g-name-microbe .nm-open { min-height: 44px; font: 700 15px var(--pk-ui); }

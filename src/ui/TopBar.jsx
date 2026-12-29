@@ -28,6 +28,7 @@ export const SITE_LINKS = [
 export const MORE_LINKS = [
   ["/plate/build", "bowl", "Build your plate"],
   ["/foods", "leaf", "Food anatomy"],
+  ["/digestion", "bowl", "Digestion"],
   ["/atlas", "map", "Full atlas (original)"],
   ["/mysteries", "spark", "Nobody knows yet"],
   ["/glossary", "info", "Glossary"],

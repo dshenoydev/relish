@@ -1,0 +1,51 @@
+/* Cut Here. Beads for amino acids, a tappable gap for each bond. World differences come from --ec-* tokens. */
+:root, [data-world="real"] { --ec-bead: #dfe3da; --ec-ink: #16211b; --ec-plus: #b9c9e8; --ec-minus: #e8c1b5; --ec-enz: #3a4a40; }
+[data-world="cozy"] { --ec-bead: #fff3d6; --ec-ink: #2a1b26; --ec-plus: #a9c8ff; --ec-minus: #ffb3a1; --ec-enz: #6b3f74; }
+
+.pk-g-enzyme-cut .ec-board { display: grid; gap: 12px; outline: none; color: var(--pk-fg-c); font-family: var(--pk-ui); }
+.pk-g-enzyme-cut .ec-from { margin: 0; color: var(--pk-dim-c); font-size: 14px; }
+.pk-g-enzyme-cut .ec-ask { margin: 0; font: 700 18px/1.35 var(--pk-ui); }
+.pk-g-enzyme-cut .ec-hand { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.pk-g-enzyme-cut .ec-card, .pk-g-enzyme-cut .ec-open { min-height: 48px; font: 700 15px var(--pk-ui); }
+.pk-g-enzyme-cut .ec-card[aria-pressed="true"] { outline: 3px solid var(--pk-lemon); outline-offset: 1px; }
+.pk-g-enzyme-cut .is-right { outline: 3px solid var(--pk-pea); }
+.pk-g-enzyme-cut .is-wrong { outline: 3px dashed var(--pk-tomato); }
+.pk-g-enzyme-cut .ec-ribbon, .pk-g-enzyme-cut .ec-chainrow { display: flex; flex-wrap: wrap; align-items: center; row-gap: 10px; }
+.pk-g-enzyme-cut .ec-unit { display: inline-flex; align-items: center; }
+.pk-g-enzyme-cut .ec-aa { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ec-bead); color: var(--ec-ink); font: 700 15px var(--pk-mono); text-decoration: none; }
+.pk-g-enzyme-cut .ec-aa.is-plus { background: var(--ec-plus); }
+.pk-g-enzyme-cut .ec-aa.is-minus { background: var(--ec-minus); }
+.pk-g-enzyme-cut .ec-bond { position: relative; width: 26px; height: 44px; padding: 0; border: 0; background: none; color: var(--pk-fg-c); cursor: pointer; }
+.pk-g-enzyme-cut .ec-bond::before { content: ""; position: absolute; left: 0; right: 0; top: 21px; border-top: 3px solid var(--pk-screen-line); }
+.pk-g-enzyme-cut .ec-bond:not(:disabled):hover::before, .pk-g-enzyme-cut .ec-bond:focus-visible::before { border-top-color: var(--pk-lemon); }
+.pk-g-enzyme-cut .ec-bond:disabled { cursor: default; }
+.pk-g-enzyme-cut .ec-bond i { position: relative; font-style: normal; font-size: 16px; }
+.pk-g-enzyme-cut .ec-bond.is-cut::before { border-top-color: var(--pk-pea); }
+.pk-g-enzyme-cut .ec-bond.is-maybe::before { border-top: 3px dashed var(--pk-mango); }
+.pk-g-enzyme-cut .ec-bond.is-picked { background: var(--pk-screen-line); border-radius: 6px; }
+.pk-g-enzyme-cut .ec-sugar { padding: 9px 10px; border-radius: 10px; background: var(--ec-bead); color: var(--ec-ink); font: 700 13px var(--pk-ui); }
+.pk-g-enzyme-cut .ec-link { min-height: 44px; min-width: 44px; padding: 4px 6px; border: 1px solid var(--pk-screen-line); border-radius: 8px; background: none; color: var(--pk-fg-c); font: 600 12.5px var(--pk-mono); cursor: pointer; }
+.pk-g-enzyme-cut .ec-link:disabled { cursor: default; }
+.pk-g-enzyme-cut .ec-link.is-cut { border: 2px solid var(--pk-pea); }
+.pk-g-enzyme-cut .ec-link.is-picked { background: var(--pk-screen-line); }
+.pk-g-enzyme-cut .ec-chainrow.is-fat { display: grid; justify-items: start; gap: 6px; }
+.pk-g-enzyme-cut .ec-why { display: grid; gap: 10px; padding: 12px; border-radius: var(--pk-r); background: var(--pk-screen-2); }
+.pk-g-enzyme-cut .ec-why p { margin: 0; line-height: 1.5; }
+.pk-g-enzyme-cut .ec-verdict { font: 700 18px var(--pk-ui); }
+.pk-g-enzyme-cut .ec-verdict[data-ok="true"] { color: var(--pk-lemon); }
+.pk-g-enzyme-cut .ec-key { color: var(--pk-dim-c); font-size: 13px; }
+.pk-g-enzyme-cut .ec-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pk-g-enzyme-cut .lf-term { color: inherit; }
+.pk-g-enzyme-cut .ec-pocket { margin: 0 auto; width: min(100%, 260px); text-align: center; }
+.pk-g-enzyme-cut .ec-pocket svg { width: 100%; height: auto; }
+.pk-g-enzyme-cut .ec-pocket figcaption { color: var(--pk-dim-c); font-size: 12.5px; }
+.pk-g-enzyme-cut .ec-enz { fill: var(--ec-enz); }
+.pk-g-enzyme-cut .ec-chain, .pk-g-enzyme-cut .ec-stalk { stroke: var(--ec-bead); stroke-width: 5; fill: none; stroke-linecap: round; }
+.pk-g-enzyme-cut .ec-res { fill: var(--ec-bead); }
+.pk-g-enzyme-cut .ec-drop text { fill: var(--ec-ink); font: 700 17px var(--pk-mono); }
+.pk-g-enzyme-cut .ec-neg circle { fill: var(--ec-minus); }
+.pk-g-enzyme-cut .ec-neg text { fill: var(--ec-ink); font: 700 16px var(--pk-mono); }
+.pk-g-enzyme-cut .ec-oil circle { fill: var(--pk-mango); opacity: .7; }
+.pk-g-enzyme-cut .ec-drop { animation: ec-drop .7s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes ec-drop { from { transform: translateY(-34px); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .pk-g-enzyme-cut .ec-drop { animation: none; } }

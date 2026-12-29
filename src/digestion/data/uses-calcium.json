@@ -1,0 +1,691 @@
+{
+ "id": "uses-calcium",
+ "title": "Who uses calcium",
+ "line": "Calcium is a signal, a clamp, a helper for enzymes and a building material.",
+ "method": {
+  "text": "Counts come from the sibling proteome analysis. The one number below is copied from it, not recomputed; its per-definition calcium counts are added when checked.",
+  "database": "UniProt reviewed human proteins (release 2026_04), Gene Ontology annotations, Reactome pathways",
+  "query": "organism_id:9606 AND reviewed:true",
+  "evidence": "known = experiment, 3D structure or curator-traced record; predicted = similarity, sequence rule, automatic or keyword record",
+  "groupsFrom": "Example proteins hand-picked from their UniProt entries; the groups are our own and are not a partition of the count."
+ },
+ "counts": [
+  {
+   "definition": "Broadest only: any calcium record, known or predicted (Gene Ontology term, Reactome pathway naming calcium, or UniProt cofactor, binding site or keyword), out of 20,429 reviewed human proteins",
+   "n": 1358,
+   "src": [
+    "cu-proteome"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "Signalling: proteins that notice calcium",
+   "what they do": "Calcium arrives inside a cell as a brief pulse, and these proteins turn the pulse into an action.",
+   "n": null,
+   "examples": [
+    {
+     "gene": "CALM1",
+     "uniprot": "P0DP23",
+     "does": "Has four calcium sites. Holding calcium switches it on, and it then controls many enzymes and channels.",
+     "card": "cu-sensors",
+     "src": [
+      "cu-P0DP23"
+     ]
+    },
+    {
+     "gene": "SYT1",
+     "uniprot": "P21579",
+     "does": "Holds calcium and helps trigger a nerve cell to release its chemical messenger.",
+     "card": "cu-sensors",
+     "src": [
+      "cu-P21579"
+     ]
+    },
+    {
+     "gene": "PRKCA",
+     "uniprot": "P17252",
+     "does": "A kinase (an enzyme that adds phosphate tags to proteins) that calcium helps switch on.",
+     "card": "cu-sensors",
+     "src": [
+      "cu-P17252"
+     ]
+    },
+    {
+     "gene": "NCS1",
+     "uniprot": "P62166",
+     "does": "A calcium sensor in nerve cells.",
+     "card": "cu-sensors",
+     "src": [
+      "cu-P62166"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Muscle contraction",
+   "what they do": "A pulse of calcium is the start signal for muscle to contract.",
+   "n": null,
+   "examples": [
+    {
+     "gene": "RYR1",
+     "uniprot": "P21817",
+     "does": "The release channel: lets calcium out of the store in skeletal muscle.",
+     "card": "cu-muscle",
+     "src": [
+      "cu-P21817"
+     ]
+    },
+    {
+     "gene": "TNNC1",
+     "uniprot": "P63316",
+     "does": "Binding calcium removes the brake, so the filaments can pull.",
+     "card": "cu-muscle",
+     "src": [
+      "cu-P63316"
+     ]
+    },
+    {
+     "gene": "ATP2A2",
+     "uniprot": "P16615",
+     "does": "A pump that spends ATP (the cell's fuel molecule) to put calcium back in the store.",
+     "card": "cu-muscle",
+     "src": [
+      "cu-P16615"
+     ]
+    },
+    {
+     "gene": "CACNA1C",
+     "uniprot": "Q13936",
+     "does": "A channel in the outer membrane that lets calcium in, important in heart muscle.",
+     "card": "cu-muscle",
+     "src": [
+      "cu-Q13936"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Moving, buffering and measuring calcium",
+   "what they do": "Channels, carriers and sensors that take calcium up and keep its level steady.",
+   "n": null,
+   "examples": [
+    {
+     "gene": "TRPV6",
+     "uniprot": "Q9H1D0",
+     "does": "A channel that lets calcium into cells, including gut lining cells.",
+     "card": "cu-moving",
+     "src": [
+      "cu-Q9H1D0"
+     ]
+    },
+    {
+     "gene": "CALB1",
+     "uniprot": "P05937",
+     "does": "Holds calcium inside the cell, which keeps the free level low.",
+     "card": "cu-moving",
+     "src": [
+      "cu-P05937"
+     ]
+    },
+    {
+     "gene": "TRPV5",
+     "uniprot": "Q9NQA5",
+     "does": "A channel involved in taking calcium back in the kidney.",
+     "card": "cu-moving",
+     "src": [
+      "cu-Q9NQA5"
+     ]
+    },
+    {
+     "gene": "CASR",
+     "uniprot": "P41180",
+     "does": "The body's calcium gauge. High blood calcium makes the parathyroid glands release less parathyroid hormone.",
+     "card": "cu-moving",
+     "src": [
+      "cu-P41180"
+     ]
+    },
+    {
+     "gene": "ALB",
+     "uniprot": "P02768",
+     "does": "Albumin, a blood protein, carries part of the calcium in blood (UniProt marks this as inferred by similarity).",
+     "card": "cu-moving",
+     "src": [
+      "cu-P02768"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Blood clotting",
+   "what they do": "Several clotting proteins need calcium to sit on a membrane or to work.",
+   "n": null,
+   "examples": [
+    {
+     "gene": "F2",
+     "uniprot": "P00734",
+     "does": "Prothrombin: calcium lets it dock on a membrane, where it is turned into thrombin.",
+     "card": "cu-clotting",
+     "src": [
+      "cu-P00734"
+     ]
+    },
+    {
+     "gene": "F10",
+     "uniprot": "P00742",
+     "does": "Factor X: in its active form, cuts prothrombin with calcium's help.",
+     "card": "cu-clotting",
+     "src": [
+      "cu-P00742"
+     ]
+    },
+    {
+     "gene": "F9",
+     "uniprot": "P00740",
+     "does": "Factor IX: holds calcium on its gamma-carboxyglutamate residues.",
+     "card": "cu-clotting",
+     "src": [
+      "cu-P00740"
+     ]
+    },
+    {
+     "gene": "F13A1",
+     "uniprot": "P00488",
+     "does": "Factor XIII: once switched on, stitches the clot's fibres together.",
+     "card": "cu-clotting",
+     "src": [
+      "cu-P00488"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bone matrix",
+   "what they do": "Bone stores calcium as mineral, and some proteins grip that mineral.",
+   "n": null,
+   "examples": [
+    {
+     "gene": "BGLAP",
+     "uniprot": "P02818",
+     "does": "Osteocalcin: once modified with vitamin K's help, grips calcium and apatite (the bone mineral).",
+     "card": "cu-bone",
+     "src": [
+      "cu-P02818"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Digestive enzymes",
+   "what they do": "Several enzymes that digest food hold a calcium ion.",
+   "n": null,
+   "examples": [
+    {
+     "gene": "AMY1A",
+     "uniprot": "P0DUB6",
+     "does": "Salivary amylase: binds one calcium ion and starts cutting starch in the mouth.",
+     "card": "cu-digestion",
+     "src": [
+      "cu-P0DUB6"
+     ]
+    },
+    {
+     "gene": "PLA2G1B",
+     "uniprot": "P04054",
+     "does": "Pancreatic phospholipase A2: needs calcium to cut food phospholipids in the small intestine.",
+     "card": "cu-digestion",
+     "src": [
+      "cu-P04054"
+     ]
+    },
+    {
+     "gene": "PRSS1",
+     "uniprot": "P07477",
+     "does": "Trypsin: binds one calcium ion. The entry's cofactor note does not say what the ion does.",
+     "card": "cu-digestion",
+     "src": [
+      "cu-P07477"
+     ]
+    },
+    {
+     "gene": "DNASE1",
+     "uniprot": "P24855",
+     "does": "Deoxyribonuclease 1: cuts DNA and prefers calcium or magnesium.",
+     "card": "cu-digestion",
+     "src": [
+      "cu-P24855"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Other enzymes that calcium switches on",
+   "what they do": "Some enzymes inside cells stay quiet until calcium rises.",
+   "n": null,
+   "examples": [
+    {
+     "gene": "CAPN1",
+     "uniprot": "P07384",
+     "does": "Calpain 1: a protein-cutting enzyme controlled by calcium.",
+     "card": "cu-enzymes",
+     "src": [
+      "cu-P07384"
+     ]
+    },
+    {
+     "gene": "PPP3R1",
+     "uniprot": "P63098",
+     "does": "The calcium-sensing part of calcineurin, an enzyme that removes phosphate tags.",
+     "card": "cu-enzymes",
+     "src": [
+      "cu-P63098"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Holding cells together, and folding proteins",
+   "what they do": "Outside cells calcium stiffens adhesion proteins; inside one compartment a calcium-binding helper folds new proteins.",
+   "n": null,
+   "examples": [
+    {
+     "gene": "CDH1",
+     "uniprot": "P12830",
+     "does": "E-cadherin: calcium stiffens it so cells can hold on to each other.",
+     "card": "cu-structure",
+     "src": [
+      "cu-P12830"
+     ]
+    },
+    {
+     "gene": "CALR",
+     "uniprot": "P27797",
+     "does": "Calreticulin: binds calcium and helps newly made proteins fold.",
+     "card": "cu-structure",
+     "src": [
+      "cu-P27797"
+     ]
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "cu-sensors",
+   "title": "Signalling: proteins that notice calcium",
+   "line": "Calcium arrives inside a cell as a brief pulse, and these proteins turn the pulse into an action.",
+   "status": "established",
+   "more": [
+    "A calcium ion carries two positive charges. Negatively charged oxygen atoms on a protein can wrap around it.",
+    "When the ion lands, the protein changes shape. The new shape can grip or switch on a partner."
+   ],
+   "facts": [],
+   "src": [
+    "cu-P0DP23",
+    "cu-P21579",
+    "cu-P17252",
+    "cu-P62166"
+   ],
+   "links": []
+  },
+  {
+   "id": "cu-muscle",
+   "title": "Muscle contraction",
+   "line": "A pulse of calcium is the start signal for muscle to contract.",
+   "status": "established",
+   "more": [
+    "A channel opens in the muscle cell's internal calcium store. Calcium floods into the cell fluid.",
+    "Calcium binds troponin C. That lifts a brake on the actin filament. A pump then pushes calcium back into the store."
+   ],
+   "facts": [],
+   "src": [
+    "cu-P21817",
+    "cu-P63316",
+    "cu-P16615",
+    "cu-Q13936"
+   ],
+   "links": []
+  },
+  {
+   "id": "cu-moving",
+   "title": "Moving, buffering and measuring calcium",
+   "line": "Channels, carriers and sensors that take calcium up and keep its level steady.",
+   "status": "established",
+   "more": [
+    "Membranes do not let a charged ion through by itself. It needs a protein with a path across.",
+    "These proteins move calcium or watch it. They are how the calcium from food is taken up and kept in range."
+   ],
+   "facts": [],
+   "src": [
+    "cu-Q9H1D0",
+    "cu-P05937",
+    "cu-Q9NQA5",
+    "cu-P41180",
+    "cu-P02768"
+   ],
+   "links": []
+  },
+  {
+   "id": "cu-clotting",
+   "title": "Blood clotting",
+   "line": "Several clotting proteins need calcium to sit on a membrane or to work.",
+   "status": "established",
+   "more": [
+    "Some clotting factors carry an unusual amino acid, gamma-carboxyglutamate. Vitamin K is needed to make it.",
+    "Its two acid groups hold calcium. The calcium then bridges the protein to a negatively charged cell surface."
+   ],
+   "facts": [],
+   "src": [
+    "cu-P00734",
+    "cu-P00742",
+    "cu-P00740",
+    "cu-P00488"
+   ],
+   "links": []
+  },
+  {
+   "id": "cu-bone",
+   "title": "Bone matrix",
+   "line": "Bone stores calcium as mineral, and some proteins grip that mineral.",
+   "status": "established",
+   "more": [
+    "The mineral itself is not a protein. Proteins around it shape where and how it forms."
+   ],
+   "facts": [],
+   "src": [
+    "cu-P02818"
+   ],
+   "links": []
+  },
+  {
+   "id": "cu-digestion",
+   "title": "Digestive enzymes",
+   "line": "Several enzymes that digest food hold a calcium ion.",
+   "status": "established",
+   "more": [
+    "In these enzymes calcium is a built-in part, called a cofactor.",
+    "The job differs between enzymes. An ion can steady the folded shape or take part at the active site."
+   ],
+   "facts": [],
+   "src": [
+    "cu-P0DUB6",
+    "cu-P04054",
+    "cu-P07477",
+    "cu-P24855"
+   ],
+   "links": []
+  },
+  {
+   "id": "cu-enzymes",
+   "title": "Other enzymes that calcium switches on",
+   "line": "Some enzymes inside cells stay quiet until calcium rises.",
+   "status": "established",
+   "more": [
+    "Keeping the free calcium level low inside cells makes a rise easy to detect."
+   ],
+   "facts": [],
+   "src": [
+    "cu-P07384",
+    "cu-P63098"
+   ],
+   "links": []
+  },
+  {
+   "id": "cu-structure",
+   "title": "Holding cells together, and folding proteins",
+   "line": "Outside cells calcium stiffens adhesion proteins; inside one compartment a calcium-binding helper folds new proteins.",
+   "status": "established",
+   "more": [
+    "Cadherins link neighbouring cells. Calcium sits between their repeated segments and holds them rigid."
+   ],
+   "facts": [],
+   "src": [
+    "cu-P12830",
+    "cu-P27797"
+   ],
+   "links": []
+  }
+ ],
+ "terms": {
+  "cofactor": "A small helper, such as a metal ion, that an enzyme holds in order to work.",
+  "kinase": "An enzyme that attaches a phosphate group to another molecule, often switching it on or off.",
+  "troponin": "The protein complex on muscle filaments that blocks contraction until calcium arrives.",
+  "gamma-carboxyglutamate": "The amino acid glutamate with a second acid group added, which lets it grip calcium."
+ },
+ "sources": {
+  "cu-P0DP23": {
+   "label": "UniProt P0DP23 (CALM1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P0DP23/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Calcium-binding is required for the activation of calmodulin"
+  },
+  "cu-P21579": {
+   "label": "UniProt P21579 (SYT1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P21579/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Calcium sensor that participates in triggering neurotransmitter release at the synapse"
+  },
+  "cu-P17252": {
+   "label": "UniProt P17252 (PRKCA), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P17252/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Calcium-activated, phospholipid- and diacylglycerol (DAG)-dependent serine/threonine-protein kinase"
+  },
+  "cu-P62166": {
+   "label": "UniProt P62166 (NCS1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P62166/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Neuronal calcium sensor"
+  },
+  "cu-P21817": {
+   "label": "UniProt P21817 (RYR1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P21817/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "mediates the release of Ca(2+) from the sarcoplasmic reticulum into the cytosol"
+  },
+  "cu-P63316": {
+   "label": "UniProt P63316 (TNNC1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P63316/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "The binding of calcium to Tn-C abolishes the inhibitory action of Tn on actin filaments"
+  },
+  "cu-P16615": {
+   "label": "UniProt P16615 (ATP2A2), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P16615/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "translocation of calcium from the cytosol to the sarcoplasmic reticulum lumen"
+  },
+  "cu-Q13936": {
+   "label": "UniProt Q13936 (CACNA1C), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/Q13936/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Mediates influx of calcium ions into the cytoplasm"
+  },
+  "cu-Q9H1D0": {
+   "label": "UniProt Q9H1D0 (TRPV6), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/Q9H1D0/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "mediates Ca(2+) uptake in various tissues, including the intestine"
+  },
+  "cu-P05937": {
+   "label": "UniProt P05937 (CALB1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P05937/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Buffers cytosolic calcium"
+  },
+  "cu-Q9NQA5": {
+   "label": "UniProt Q9NQA5 (TRPV5), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/Q9NQA5/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "involved in Ca(2+) reabsorption in kidney and intestine"
+  },
+  "cu-P41180": {
+   "label": "UniProt P41180 (CASR), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P41180/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "activated by elevated circulating calcium, leading to decreased parathyroid hormone (PTH) secretion"
+  },
+  "cu-P02768": {
+   "label": "UniProt P02768 (ALB), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P02768/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "binds approximately 45% of circulating calcium and magnesium in plasma"
+  },
+  "cu-P00734": {
+   "label": "UniProt P00734 (F2), reviewed human entry, ptm comment",
+   "href": "https://www.uniprot.org/uniprotkb/P00734/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "necessary for the calcium-dependent interaction with a negatively charged phospholipid surface"
+  },
+  "cu-P00742": {
+   "label": "UniProt P00742 (F10), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P00742/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "converts prothrombin to thrombin in the presence of factor Va, calcium and phospholipid"
+  },
+  "cu-P00740": {
+   "label": "UniProt P00740 (F9), reviewed human entry, domain comment",
+   "href": "https://www.uniprot.org/uniprotkb/P00740/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Calcium binds to the gamma-carboxyglutamic acid (Gla) residues in the Gla domain"
+  },
+  "cu-P00488": {
+   "label": "UniProt P00488 (F13A1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P00488/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Factor XIII is activated by thrombin and calcium ion"
+  },
+  "cu-P02818": {
+   "label": "UniProt P02818 (BGLAP), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P02818/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Binds strongly to apatite and calcium upon gamma-carboxylation"
+  },
+  "cu-P0DUB6": {
+   "label": "UniProt P0DUB6 (AMY1A), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P0DUB6/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Calcium-binding enzyme that initiates starch digestion in the oral cavity"
+  },
+  "cu-P04054": {
+   "label": "UniProt P04054 (PLA2G1B), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P04054/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Secretory calcium-dependent phospholipase A2 that primarily targets dietary phospholipids in the intestinal tract"
+  },
+  "cu-P07477": {
+   "label": "UniProt P07477 (PRSS1), reviewed human entry, cofactor comment",
+   "href": "https://www.uniprot.org/uniprotkb/P07477/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Binds 1 Ca(2+) ion per subunit."
+  },
+  "cu-P24855": {
+   "label": "UniProt P24855 (DNASE1), reviewed human entry, cofactor comment",
+   "href": "https://www.uniprot.org/uniprotkb/P24855/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Divalent metal cations. Prefers Ca(2+) or Mg(2+)."
+  },
+  "cu-P07384": {
+   "label": "UniProt P07384 (CAPN1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P07384/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Calcium-regulated non-lysosomal thiol-protease"
+  },
+  "cu-P63098": {
+   "label": "UniProt P63098 (PPP3R1), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P63098/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Regulatory subunit of calcineurin, a calcium-dependent, calmodulin stimulated protein phosphatase"
+  },
+  "cu-P12830": {
+   "label": "UniProt P12830 (CDH1), reviewed human entry, domain comment",
+   "href": "https://www.uniprot.org/uniprotkb/P12830/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Three calcium ions are usually bound at the interface of each cadherin domain and strengthen the connections"
+  },
+  "cu-P27797": {
+   "label": "UniProt P27797 (CALR), reviewed human entry, function comment",
+   "href": "https://www.uniprot.org/uniprotkb/P27797/entry",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART",
+   "quote": "Calcium-binding chaperone that promotes folding"
+  },
+  "cu-proteome": {
+   "label": "UniProt reviewed human proteome, release 2026_04",
+   "href": "https://www.uniprot.org/uniprotkb?query=organism_id%3A9606+AND+reviewed%3Atrue",
+   "type": "dataset",
+   "year": 2026,
+   "read": "PART"
+  }
+ },
+ "unknown": [
+  "The general mechanism sentences in the group cards are not each backed by a quoted source; the per-protein lines are.",
+  "Calcium counts under each narrower definition: not yet available.",
+  "What the bound calcium ion does in trypsin: not stated in the UniProt cofactor note.",
+  "A record naming calcium does not always mean the protein binds it: channels, regulators and pathway members are included in the broad count."
+ ],
+ "ledger": [
+  {
+   "kind": "datasets",
+   "status": "read",
+   "note": "UniProt reviewed human entries for the example proteins (function, cofactor, domain and modification comments)."
+  },
+  {
+   "kind": "papers",
+   "status": "not searched",
+   "note": "The papers UniProt cites for these comments were not opened."
+  }
+ ]
+}

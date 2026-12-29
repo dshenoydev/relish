@@ -26,7 +26,8 @@ import Finale from "./Finale.jsx";
 import MoodRow from "./Mood.jsx";
 import { load as wantLoad, save as wantSave } from "../start/want.js";
 import { BY_SLUG, KIND_LABEL, KIND_ICON } from "./meta";
-import { artScene, artReal } from "./art";
+import { artScene, artReal, ARTICLE_CLIP } from "./art";
+import ArticleArt from "./ArticleArt";
 import { beatsOf } from "./beats";
 import { Fold } from "../ui/Fold.jsx";
 import TopBar from "../ui/TopBar.jsx";
@@ -181,6 +182,7 @@ export default function ArticlePage() {
   const ph = artReal(slug);
   const photo = ph && { src: ph.src, alt: ph.alt, w: ph.w, h: ph.h,
     credit: ph.page ? <a href={ph.page} target="_blank" rel="noopener noreferrer">{ph.credit}</a> : ph.credit };
+  const clip = ARTICLE_CLIP[slug];
   const n = a.sections.length;
   const cpCount = a.checkpoint?.items?.length || 0;
 
@@ -193,7 +195,14 @@ export default function ArticlePage() {
         <p className="ar2-meta">{a.minutes || 3} min read{refs.length > 0 && <> · {refs.length} sources</>}</p>
         <MoodRow explicit={pickedOk} full={fullAll} setVoice={setVoice} setFull={setFullAll} has={has} sensitive={sensitive} tags={tags} />
       </header>
-      {(art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
+      {clip ? (
+        // Approachable plays the article's clip; Grounded keeps its photo (the still where there is none)
+        <figure className="rl-figure rl-wimg ar2-fig is-top">
+          <W real={(photo || art) && <><img src={(photo || art).src} alt={(photo || art).alt || ""} width={(photo || art).w} height={(photo || art).h} />
+            {(photo || art).credit && <figcaption><span className="rl-credit">{(photo || art).credit}</span></figcaption>}</>}
+            cozy={<ArticleArt key={clip} name={clip} className="ar2-clip" alt={art?.alt} />} />
+        </figure>
+      ) : (art || photo) && <WorldImage real={photo || art} cozy={art || photo} className="ar2-fig is-top" />}
 
       {a.arc ? <><Arc a={a} arc={a.arc} refs={a.refs || {}} gloss={gloss} pics={pics} /><p className="ar2-more"><W real="The detail, with every source" cozy="Want the whole story? Open any part" /></p></> : skim.length > 0 && (
         <section className="ar2-skim" aria-labelledby="ar2-skim-t">

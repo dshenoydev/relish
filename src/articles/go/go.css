@@ -10,8 +10,8 @@
 .go-chip.is-none { background: transparent; color: var(--rl-muted); border-color: var(--rl-line); }
 
 /* ---- the plan in the article ---- */
-.arc-plan.is-go ol { list-style: none; padding: 0; counter-reset: step; gap: 8px; }
-.arc-plan.is-go li { counter-increment: step; }
+.arc-plan.is-go > ol { list-style: none; padding: 0; counter-reset: step; gap: 8px; }
+.arc-plan.is-go > ol > li { counter-increment: step; }
 .arc-step { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; width: 100%; padding: 12px 14px; text-align: left; cursor: pointer;
   background: var(--rl-paper); color: var(--rl-ink); border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); font: inherit; }
 .arc-step::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--rl-accent); color: var(--rl-accent-ink); font: 700 14px/1 var(--rl-sans); }

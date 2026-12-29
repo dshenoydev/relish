@@ -1,5 +1,43 @@
 # The page as a world
 
+## Behaviour plug-in interface (stable; w1 owns it, ask before relying on anything not listed)
+Add one file `world/<name>.js`. **Nothing else to edit**: every module here (except index, map, actor, glyphs) whose
+default export has `name` and `run` is loaded and offered. Export one behaviour or an array. Do not import index.js.
+A module that fails to load is left out with a console warning.
+
+```js
+export default {
+  name: "l-slide",
+  features(map, ctx, opts) { return candidates; },   // best first; give each `el` (never the same el twice per page)
+  plan(candidate, ctx, opts) { return plan || null; }, // geometry; null = try the next (12 tried, yields between)
+  bounds(plan, ctx) { return { left, right, top, bottom }; },   // canvas area, document px (viewport px if plan.fixed)
+  async run(plan, { actor, tween, contact, look, sprite, cancelled }) {},   // may return { silent: true }: no home thud
+  // optional
+  weight: 1,            // chance when the planner picks on its own
+  auto: true,           // false: never picked on its own, only by play()
+  scrolls: false,       // true: survives scroll, wheel, tap and key (still cancels on a width change and hidden page;
+                        // a height-only resize, the phone's address bar, never cancels any act)
+  needsMap: true,       // false: no collision map is built; features(null, ...)
+  maxMs: 12000,         // hard stop
+  setup({ play, cancel, get, blocked }) { return stop; },   // once at start, for your own triggers (scroll etc.)
+};
+```
+- `tween(ms, k => actor.draw(state, behind?, { under, over }))`, k from 0 to 1. Every tween rejects on cancel; do not
+  catch it (or re-throw), then the planner cleans up. It is the only clock to use.
+- `actor.draw(state, behind, extra)`: state `{ x, y (body centre), w, h, rot, frame, alpha, flip, art }` (`art`: a square picture
+  framed like one sheet cell, e.g. the limbless torso from `limbs.js`, which also draws posable arms and legs); `actor.full` is
+  the sprite's normal `{ w, h }`; `behind` `{ ink, x, y, w, h, splitX }` hides the sprite behind ink left of splitX;
+  `extra.under(g)` / `extra.over(g)` draw limbs and props in the same coordinates. Frames: `FRAME` in actor.js.
+- `contact(kind, x, y, strength 0..1, el, dir)`: "land", "bump", "grab", "pop".
+- `ctx`: `{ from: {x,y}|null (real sprite), cell, look, sprite, clear(rect, margin?) }`.
+- `map`: `{ lines, glyphs (letters with holes), blocks, top, view }`, rects in document px with `el`;
+  `map.chars(/l/)` any other characters; `map.place(c)` = `{ base, size, ink:{left,right,top,bottom}, mask, g }` or
+  null (use it for where a letter's ink really is; `mask` + your `splitX` is a `behind`).
+- `plan.glyph` (a map entry) or `plan.watch = () => [x, y]` is re-read during the act; if it moves, the act stops.
+- `plan.area` (document rect where the sprite lingers; default the glyph's box): the planner refuses it within 28 px
+  of the sentence being read. Also skip links, buttons, summaries and labels in `features`.
+- Test: `__gdWorld.play("name", opts)` (`opts.allowKey` ignores the sentence rule), `__gdWorld.names()`.
+
 The guide sprite treats nearby text as solid shapes. First behaviour: `through-o`, crawl through a letter's hole,
 sometimes stick, wriggle, pop free. The page is only read: no text node, style or layout in `main` changes.
 
@@ -9,8 +47,9 @@ sometimes stick, wriggle, pop free. The page is only read: no text node, style o
 | `glyphs.js` | what one letter looks like: its ink mask and its holes |
 | `map.js` | where letters, lines and blocks are (collision map), and when that is stale |
 | `actor.js` | the sprite on its own overlay canvas: stretch, rotate, hide behind strokes |
-| `through.js` | the behaviour |
-| `index.js` | planner: when to run, frame clock, cancel, give the real sprite back; `window.__gdWorld` |
+| `through.js`, `climb.js`, `full-stop.js` | behaviours (and any other module here) |
+| `limbs.js` | torso without its baked limbs, and posable arms and legs |
+| `index.js` | planner: finds behaviours, picks one, frame clock, cancel, gives the real sprite back; `window.__gdWorld` |
 
 ## Glyph outlines: canvas and flood fill, not font files
 Article pages load Google Fonts (index.html): headings are Instrument Serif 400 (42 px on a phone), body text is
@@ -60,7 +99,7 @@ Stuck (about 1 in 3): stops half way, wriggles harder, strains, pops out. Contac
 | rule | kept by |
 |---|---|
 | reduced motion, calm, quiet pages | `blocked()` in index.js refuses to start |
-| page hidden, scroll, tap, key, wheel, resize | capture listeners cancel; canvas removed, real sprite shown again at once |
+| page hidden, scroll, tap, key, wheel, width change | capture listeners cancel; canvas removed, real sprite shown again at once |
 | text moved under the act | the frame clock re-reads the letter every 8 frames; over 1 px cancels |
 | never the sentence being read | letters inside `[data-gd-key]` are not candidates |
 | never a control | letters in links, buttons, summaries, labels are not candidates; canvas is pointer-events none |
@@ -68,23 +107,12 @@ Stuck (about 1 in 3): stops half way, wriggles harder, strains, pops out. Contac
 | no reflow, no edits | one absolute canvas on `body`, clipped to the page's width |
 | runs rarely | on its own only with the walk on, after 9 s without scroll, tap or key, once per page |
 
-## Planner interface for later behaviours
-```js
-register({
-  name: "climb",
-  features(map, ctx, opts) { return candidates; },     // best first; ctx = { from: {x,y} | null, cell }
-  plan(candidate, ctx, opts) { return plan || null; }, // geometry; null = try the next one
-  bounds(plan, ctx) { return { left, right, top, bottom }; },  // canvas area, document px
-  async run(plan, { actor, tween, contact }) {},       // tween(ms, t => actor.draw(state, mask?))
-});
-```
-Cancel is free for a behaviour: every `tween` rejects, and the planner cleans up. `plan.glyph` (if set) is watched
-for reflow. Ideas and what each needs from the map: climb a tall letter or card edge (`glyphs` box / `blocks`);
-slip and catch (`lines` top); bump the head on the line above and rub it (`lines` bottom, `contact` bump up);
-sit on a full stop (add `.` to glyph boxes); slide down an `l` (lazy per-line letters); scroll jump and slide
-(a behaviour that must survive scroll: needs an opt-out of the scroll cancel); bandana wall slide (a `blocks` edge
-and a costume frame); ghost float and pretend fall (no map).
+## Picking and timing (index.js)
+On its own only with the walk on: 9 s without scroll, tap or key, at most 2 acts a page, 60 s apart. Weighted random
+over `auto` behaviours; never the one just played, the one before only as a last resort; never the same element twice.
+The map is built in slices of about 5 ms in idle callbacks (`prepare()`), so no rebuild blocks a frame.
 
 ## Testing
 `__gdWorld.play("through-o", { letter: "O", in: "h1", stuck: true })`, also `allowKey: true`;
-`__gdWorld.map()` forces a rebuild and returns `{ ms, glyphs, lines }`; `__gdWorld.state()`, `.cancel()`.
+`__gdWorld.map()` forces a rebuild at once, `__gdWorld.prepare()` a sliced one; both return
+`{ ms, slices, maxSlice, glyphs, lines }`. `__gdWorld.state()`, `.cancel()`.

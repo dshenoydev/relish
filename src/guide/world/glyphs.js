@@ -35,7 +35,7 @@ export function counters(a, w, h) {
 
 /**
  * The glyph `ch` in `font` (from fontOf). CSS pixels relative to the pen origin on the baseline (y down):
- * { asc, desc, ink: { canvas, x, y, w, h }, holes: [{ x0, y0, x1, y1, cx, cy }] }
+ * { asc, desc, adv, box: { x0, y0, x1, y1 } (ink bounds), ink: { canvas, x, y, w, h }, holes: [{ x0, y0, x1, y1, cx, cy }] }
  */
 export function glyph(ch, font) {
   const key = font.css + "|" + ch;
@@ -51,13 +51,18 @@ export function glyph(ch, font) {
   const m = c.measureText(ch);
   const data = c.getImageData(0, 0, side, side).data;
   const a = new Uint8Array(side * side);
-  for (let i = 0; i < a.length; i++) a[i] = data[i * 4 + 3] >= INK ? 1 : 0;
+  let x0 = side, x1 = 0, y0 = side, y1 = 0;
+  for (let i = 0; i < a.length; i++) if ((a[i] = data[i * 4 + 3] >= INK ? 1 : 0)) {
+    const x = i % side, y = (i - x) / side;
+    if (x < x0) x0 = x; if (x >= x1) x1 = x + 1; if (y < y0) y0 = y; if (y >= y1) y1 = y + 1;
+  }
+  const box = x1 > x0 ? { x0: x0 / ss - pad, x1: x1 / ss - pad, y0: y0 / ss - base, y1: y1 / ss - base } : null;
   const holes = counters(a, side, side).map((h) => ({
     x0: h.x0 / ss - pad, x1: h.x1 / ss - pad, y0: h.y0 / ss - base, y1: h.y1 / ss - base,
     cx: h.sx / h.n / ss - pad, cy: h.sy / h.n / ss - base,
   }));
-  g = { asc: m.fontBoundingBoxAscent, desc: m.fontBoundingBoxDescent, adv: m.width, ink: { canvas, x: -pad, y: -base, w: side / ss, h: side / ss }, holes };
-  if (cache.size > 120) cache.delete(cache.keys().next().value);
+  g = { asc: m.fontBoundingBoxAscent, desc: m.fontBoundingBoxDescent, adv: m.width, ink: { canvas, x: -pad, y: -base, w: side / ss, h: side / ss }, holes, box };
+  if (cache.size > 200) cache.delete(cache.keys().next().value);
   cache.set(key, g);
   return g;
 }

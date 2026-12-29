@@ -57,7 +57,7 @@
 .go-done.is-on { background: var(--rl-good); color: #fff; }
 .go-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .go-sheet .rl-btn { min-height: 46px; }
-.rl-btn.is-off { opacity: .5; cursor: not-allowed; }
+.rl-btn.is-off { border-style: dashed; cursor: not-allowed; }
 
 /* folds and "how it works" notes */
 .go-fold, .go-how { border: var(--rl-bw) solid var(--rl-line); border-radius: var(--rl-radius-sm); background: var(--rl-paper); }
@@ -203,3 +203,6 @@
 .go-sheet h2, .go-sheet h3, .go-sheet h4, .go-sheet p { text-wrap: pretty; }
 .go-card-note { margin: 0; padding: 8px 10px; border-left: 3px solid var(--rl-near); font: var(--rl-small, 14px/1.45 var(--rl-sans)); color: var(--rl-ink); }
 .go-allergens small.go-check { color: var(--rl-ink); font-size: 13.5px; }
+/* white words on a warm block need a deeper warm; the store tag needs deeper letters */
+.go-blk.is-reach, .go-blk.is-say { background: color-mix(in srgb, var(--rl-warm) 62%, #000); }
+.go-tag { color: color-mix(in srgb, var(--rl-warm) 38%, var(--rl-ink)); }

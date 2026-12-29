@@ -536,10 +536,10 @@ div.bp-page :is(.bp-views, .ri-tabs, .rp-switch), .bp-cat .bp-cat-tabs {
   display: flex; gap: 4px; padding: 4px; border: var(--rl-bw) solid var(--rl-line); border-radius: 999px; background: var(--rl-card);
   width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 div.bp-page :is(.bp-views, .ri-tabs, .rp-switch) button, .bp-cat .bp-cat-tabs button {
-  min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: none; box-shadow: none; color: var(--rl-ink);
+  min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--rl-accent, #1f3d2e) var(--rl-tab-mix, 76%), #fff); box-shadow: none; color: #fff;
   font: 700 14px/1 var(--rl-sans); white-space: nowrap; cursor: pointer; }
 div.bp-page :is(.bp-views, .ri-tabs) button[aria-selected="true"], div.bp-page .rp-switch button[aria-pressed="true"], .bp-cat .bp-cat-tabs button[aria-selected="true"] {
-  background: var(--rl-accent); color: var(--rl-accent-ink); }
+  background: var(--rl-accent); color: var(--rl-accent-ink); box-shadow: inset 0 -3px 0 var(--rl-warm); }
 .bp-cat .bp-cat-tabs { align-self: center; flex: none; }
 
 /* ---- round icon buttons ---- */
